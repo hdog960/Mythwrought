@@ -1,0 +1,101 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1467945716:3:-1",
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:market-square:desert:large:03",
+    "sourceVersion": "13aaea4fa2acf070720c84cdbad9f95ea3ecc95bbdf93cfc126329a8179875e2",
+    "origin": [
+      2717,
+      11,
+      -347
+    ],
+    "turns": 1
+  },
+  "placementSha256": "e4abb4dabd7e6bd3245b4599b71c0ee679a027e31a66de47dd3df9c8be5796b3",
+  "pavementSha256": "0ccb4b68305bbe633e6b97a4c31cda39e4b54f99f3c86bd583e07469e9d10d24",
+  "naturalBearingSamples": 25,
+  "builtBearingSamples": 23,
+  "initialWorkplaceIds": [
+    "civ:surface-v1:1467945716:3:-1:sunbarter-western-stalls:market-vendor",
+    "civ:surface-v1:1467945716:3:-1:sunbarter-eastern-stalls:market-vendor"
+  ],
+  "workers": [
+    {
+      "id": "civ:surface-v1:1467945716:3:-1:sunbarter-western-stalls:market-vendor",
+      "publicCell": [
+        2736,
+        13,
+        -335
+      ],
+      "reached": {
+        "id": "civ_3_-1_sunbarter-western-stalls",
+        "label": "Sunbarter Caravan Bazaar",
+        "canonicalId": "r2:market-square:desert:large:03",
+        "sourceVersion": "13aaea4fa2acf070720c84cdbad9f95ea3ecc95bbdf93cfc126329a8179875e2",
+        "stall": "Western shaded stalls",
+        "sourceRevision": 0,
+        "point": [
+          2736,
+          13,
+          -335
+        ]
+      },
+      "groundedFrames": 2184,
+      "completedCycles": 1,
+      "snapshot": {
+        "shift": 0,
+        "waypoint": 8,
+        "wait": 0.016666666666666666,
+        "position": [
+          2738.488282665802,
+          13,
+          -334.6069697256838
+        ],
+        "completedCycles": 1
+      }
+    },
+    {
+      "id": "civ:surface-v1:1467945716:3:-1:sunbarter-eastern-stalls:market-vendor",
+      "publicCell": [
+        2738,
+        13,
+        -315
+      ],
+      "reached": {
+        "id": "civ_3_-1_sunbarter-eastern-stalls",
+        "label": "Sunbarter Caravan Bazaar",
+        "canonicalId": "r2:market-square:desert:large:03",
+        "sourceVersion": "13aaea4fa2acf070720c84cdbad9f95ea3ecc95bbdf93cfc126329a8179875e2",
+        "stall": "Eastern shaded stalls",
+        "sourceRevision": 0,
+        "point": [
+          2738,
+          13,
+          -315
+        ]
+      },
+      "groundedFrames": 2192,
+      "completedCycles": 1,
+      "snapshot": {
+        "shift": 0,
+        "waypoint": 8,
+        "wait": 0.016666666666666666,
+        "position": [
+          2740.4914713682124,
+          13,
+          -314.59985596957324
+        ],
+        "completedCycles": 1
+      }
+    }
+  ],
+  "nativeOnly": true,
+  "productionQualified": false,
+  "failures": [
+    "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n-   'civ:surface-v1:1467945716:3:-1:sunbarter-western-stalls:market-vendor',\n    'civ:surface-v1:1467945716:3:-1:sunbarter-eastern-stalls:market-vendor'\n  ]\n"
+  ],
+  "elapsedMilliseconds": 10584
+}

@@ -13,6 +13,7 @@ import { originalForestBathhouses } from './original-forest-bathhouses.mjs';
 import { originalRegionalGrainBarns } from './original-grain-barns.mjs';
 import { originalRegionalInns } from './original-regional-inns.mjs';
 import { originalScreeledgeBath } from './original-screeledge-bath.mjs';
+import { hasOriginalSunbarterMarket, openOriginalSunbarterMarketStaff } from './original-sunbarter-market.mjs';
 import { readVillageCohortPlacements } from './placement-stage.mjs';
 import { openRedwashStockCommerce } from './redwash-stock-commerce.mjs';
 import { openMountainTownLodging } from './regional-town-services.mjs';
@@ -95,13 +96,14 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
         await openPlacedSunspireSchool(activePorts, receipts, catalog) : null;
       return { library, blacksmith, civic, sunspire };
     }
-    const [residents, school, produce, workplaces, auxiliary, shops] = await Promise.all([
+    const [residents, school, produce, workplaces, auxiliary, shops, sunbarter] = await Promise.all([
       sameReviewedPopulation ? reviewedPopulation.residents : openOrdinaryVillageResidents(activePorts, receipts, biome),
       import('./saffrongate-teacher.mjs').then(({ openOrdinarySaffrongateSchool }) => openOrdinarySaffrongateSchool(activePorts, receipts)),
       openCinnabarProduceMarket(activePorts, receipts),
       openCityWorkplaces(),
       openDesertSettlementWorkplaces(activePorts, receipts),
       hasShops ? openOriginalDesertShops(activePorts, receipts) : [],
+      plots.some(hasOriginalSunbarterMarket) ? openOriginalSunbarterMarketStaff(activePorts, receipts) : [],
     ]);
     if (!isCurrent()) return null;
     const { library, blacksmith, civic, sunspire } = workplaces;
@@ -109,11 +111,13 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
       ...shops.map(({ commerce }) => commerce)].filter(Boolean));
     const workers = [produce?.citizen, library?.citizen, blacksmith?.citizen, civic?.citizen].filter(Boolean);
     return Object.freeze({ site: scope.site, citizens: [...residents, ...(school?.citizens ?? []), ...(sunspire?.citizens ?? []), ...workers,
-      ...auxiliary.workplaces.map(({ citizen }) => citizen), ...shops.map(({ citizen }) => citizen)],
+      ...auxiliary.workplaces.map(({ citizen }) => citizen), ...shops.map(({ citizen }) => citizen),
+      ...sunbarter.map(({ citizen }) => citizen)],
       temple, schoolLesson: school?.lesson, libraryLesson: library?.lesson, civicLesson: civic?.lesson, blacksmith,
       observe: () => temple?.read() ?? school?.lesson.observe() ?? sunspire?.observe() ?? library?.lesson.observe() ??
         civic?.lesson.observe() ?? blacksmith?.observe() ?? auxiliary.barn?.observe() ??
-        shops.find(workplace => workplace.observe())?.observe() ?? null, isCurrent,
+        shops.find(workplace => workplace.observe())?.observe() ??
+        sunbarter[0]?.observe() ?? sunbarter[1]?.observe() ?? null, isCurrent,
       readWarmRoom: auxiliary.readWarmRoom,
       get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
       openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable });

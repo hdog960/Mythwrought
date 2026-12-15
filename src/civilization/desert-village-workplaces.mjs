@@ -141,14 +141,20 @@ export async function openVillageWorkplaces(ports, { scope, placement, placement
         ...(contract.publicService && { service: contract.publicService }),
         ...(contract.stall && { stall: contract.stall }) },
     })?.read();
-    const citizen = await openWorkplaceCitizen({ ...ports, indexedDB: mountainV8DatabaseFactory(ports.indexedDB),
+    const registration = openWorkplaceCitizen({ ...ports, indexedDB: mountainV8DatabaseFactory(ports.indexedDB),
       scope: ownerScope, placement: { scope, digest: placementSha256 }, placementReceipt: placement, reference,
-      scopeToSite: true, registryGeneration: 'civ-' + biome + '-village-' + occupation, workplace: scope.site + ':' + key,
+      scopeToSite: true, registryGeneration: contract.registryGeneration ?? 'civ-' + biome + '-village-' + occupation,
+      workplace: scope.site + ':' + key,
       biome, appearance: contract.appearance ?? appearance, displayName, participates: routeClear, trackCycles: tracksDelivery,
       serviceShift: publicShift, servesAtStation: () => ports.canTrade?.() === true && Boolean(readPublic()) &&
         (!tracksDelivery || (citizen.readCompletedCycles() ?? 0) > 0),
       assignment: { id, occupation, home: route[0], station, placement: placementSha256 },
       shifts: [route.slice(1), route.slice(0, -1).reverse()], intents,
+    });
+    // Independently scoped workers can fail or retry without losing another workplace.
+    const citizen = contract.registryGeneration === undefined ? await registration : await registration.catch(error => {
+      console.warn('Original workplace registration failed for ' + id, error);
+      return null;
     });
     if (!citizen) return null;
     const observe = publicCell ? () => {
