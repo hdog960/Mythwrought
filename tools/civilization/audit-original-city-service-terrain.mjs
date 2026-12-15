@@ -10,11 +10,13 @@ import { MANUAL14_MAX_CELLS } from '../../src/builder-assets/manual14-layer.mjs'
 import { Manual14ChunkBudgetExceeded } from '../../src/builder-assets/manual14-mesh.mjs';
 import { Pack3UncertifiedRotation, resolveAuthoredPack3Asset, resolvePack3BuilderAsset } from '../../src/builder-assets/pack3.mjs';
 import { Pack3ChunkBudgetExceeded } from '../../src/builder-assets/pack3-runtime.mjs';
+import { brassfanWorkplace } from '../../src/civilization/brassfan-reception.mjs';
 import { prepareSurveyedRoadPlacement } from '../../src/civilization/combined-settlement-region.mjs';
 import { inspectSettlementHomes } from '../../src/civilization/desert-village-residents.mjs';
 import { inspectDesertVillageWorkplaces, inspectVillageWorkplaces } from '../../src/civilization/desert-village-workplaces.mjs';
 import { validateHearthManual14Budget, validateHearthRoofBudget } from '../../src/civilization/hearth-materializer.mjs';
 import { inspectRegionalStableShelter } from '../../src/civilization/icetrail-animal-shelter.mjs';
+import { readLodgingPolicy } from '../../src/civilization/lodging-policy.mjs';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { originalFiberBarns } from '../../src/civilization/original-fiber-barns.mjs';
 import { inspectOriginalGroundedInstitutionCourse } from '../../src/civilization/original-library-course.mjs';
@@ -78,6 +80,7 @@ const priorOption = selection.find(value => value.startsWith('--prior-approach-r
 const priorBytes = priorOption && await readFile(priorOption.slice(priorOption.indexOf('=') + 1));
 const priorReport = priorBytes && JSON.parse(priorBytes);
 const serviceReport = forestReport ?? hearthReport ?? shelterReport;
+const innWorkplaces = [...originalRegionalInns, brassfanWorkplace];
 const serviceBiome = forestReport ? 'enchanted-forest' :
   cityHearth || hearthOption?.startsWith('--desert-services=') ? 'desert' : null;
 const townTradeProbe = selection.includes('--town-trade-probe');
@@ -284,8 +287,9 @@ for (const canonicalId of ids) {
   const authoredTrade = authoredTradeFixtures.get(canonicalId);
   const scopedService = serviceReport?.results.find(row => row.canonicalId === canonicalId && row.sourceVersion === source?.version);
   const stable = entry?.category === 'stable';
-  const inn = hearthReport && entry?.category === 'inn' && originalRegionalInns.find(row =>
+  const inn = hearthReport && entry?.category === 'inn' && innWorkplaces.find(row =>
     row.canonicalId === canonicalId && row.sourceVersion === source?.version && row.turns === scopedService?.turns);
+  const brassfan = inn === brassfanWorkplace;
   const eligibleScopedService = scopedService && (forestBathsOnly ? entry.category === 'bathhouse' : hearthReport ?
     (inn || ['bathhouse', 'farm-barn'].includes(entry.category)) && isSettlementSizeEligible(classification, entry.size) :
     shelterReport ? stable && isSettlementSizeEligible(classification, entry.size) : ['bathhouse', 'farm-barn', 'stable'].includes(entry.category));
@@ -319,15 +323,24 @@ for (const canonicalId of ids) {
   try {
     if (scopedService) {
       const binding = inn || scopedService.workday?.nativeBinding;
-      const verified = inn ? scopedService.reception?.liveCoverage :
-        hearthReport ? binding : stable ? scopedService.shelter?.liveCoverage : scopedService.workday?.liveCoverage;
+      const verified = brassfan ? scopedService.reception?.verifiedMovementTicks?.length === 2 &&
+        scopedService.reception.verifiedMovementTicks.every(ticks => ticks > 0) :
+        inn ? scopedService.reception?.liveCoverage :
+          hearthReport ? binding : stable ? scopedService.shelter?.liveCoverage : scopedService.workday?.liveCoverage;
       assert.ok(scopedService.state === 'native-compatible' && scopedService.nativeAccess.walkableCellsChecked > 0 && verified);
       if (hearthReport) assert.deepEqual([binding.canonicalId, binding.sourceVersion, binding.turns],
         [canonicalId, sourceVersion, scopedService.turns]);
       if (inn) {
         const { fixture, route, publicCell } = scopedService.reception;
-        assert.deepEqual([fixture, route, publicCell], [inn.fixture, inn.route, inn.publicCell]);
-        assert.deepEqual(scopedService.rooms.map(room => room.room).sort(), inn.rooms.map(room => room.id).sort());
+        const lodging = readLodgingPolicy(inn);
+        assert.ok(lodging, 'Expected the original lodging policy');
+        if (brassfan) {
+          const [table] = inn.fixtures;
+          assert.deepEqual([fixture.at, fixture.orientation, fixture.numericId], [table.at, table.orientation, table.numericId]);
+        } else {
+          assert.deepEqual([fixture, route, publicCell], [inn.fixture, inn.route, inn.publicCell]);
+        }
+        assert.deepEqual(scopedService.rooms.map(room => room.room).sort(), lodging.rooms.map(room => room.id).sort());
       }
       assert.deepEqual(scopedService.producer, { path: source.sourcePath, blob: source.sourceBlob });
       hearthEntry = scopedService;
@@ -561,6 +574,19 @@ for (const canonicalId of ids) {
           const { floor, fixture, route, publicCell } = scopedService.reception;
           assert.deepEqual([reception.floor, reception.fixture, reception.route, reception.publicCell],
             [floor, fixture, route, publicCell]);
+          if (brassfan) {
+            const query = createWorldQuery(createM7MobCollisionReader(cold), { resident: () => true });
+            const { species: worker } = ELDERWOOD_WORKERS.find(({ id }) => id === inn.appearance);
+            const species = { ...worker, movement: { ...worker.movement, stepHeight: 0 } };
+            const outward = walkResidentRoute(query, desk.route, seed, species);
+            const returning = walkResidentRoute(query, desk.route.toReversed(), seed, species);
+            assert.ok(outward.ok && returning.ok, JSON.stringify({ reason: 'original-brassfan-workday', outward, returning }));
+            const path = desk.route.map(([x, feet, z]) => ({ x: x - .5, feet, z: z - .5 }));
+            const visitorOut = traverseRetainedDescent(cold, path);
+            const visitorReturn = traverseRetainedDescent(cold, path.toReversed());
+            assert.ok(visitorOut.ok && visitorReturn.ok, 'The Brassfan supper room and workday course must stay grounded');
+            reception.originalWorkday = { outward, returning, visitorOut, visitorReturn };
+          }
           const move = point => point.map((value, axis) => value + plan.origin[axis] - scopedService.nativeOrigin[axis]);
           const rooms = scopedService.rooms.map(({ room, bed, route, bedRotation, bedVariant }) => {
             const mounted = guestRooms.rooms.find(({ id }) => id === room);
