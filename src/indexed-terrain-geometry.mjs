@@ -1,5 +1,6 @@
 const components = 9;
-const maximumUint16Vertices = 65536;
+// WebGL2 reserves 0xffff for fixed primitive restart, including triangle lists.
+export const MAX_INDEXED_TERRAIN_VERTICES = 0xffff;
 
 function terrainInputCount(parts) {
   if (!Array.isArray(parts) || parts.some(part => !(part instanceof Float32Array) || part.length % (3 * components)))
@@ -18,7 +19,7 @@ function writeTerrainIndices(parts, indices, vertices) {
       if (matching < current) {
         indices[indexed + current] = indices[indexed + matching];
       } else {
-        if (written === maximumUint16Vertices) throw new RangeError('Indexed terrain section exceeds addressable vertices');
+        if (written === MAX_INDEXED_TERRAIN_VERTICES) throw new RangeError('Indexed terrain section exceeds addressable vertices');
         if (vertices) {
           const start = current * components;
           vertices.set(part.subarray(start, start + components), written * components);
@@ -49,7 +50,7 @@ export function indexTerrainTrianglesInFinalBuffers(parts, suffix, requireOutput
   const indices = new Uint16Array(indexCount);
   const prefixVertices = writeTerrainIndices(parts, indices);
   const vertexCount = prefixVertices + (suffix?.vertices.length ?? 0) / components;
-  if (vertexCount > maximumUint16Vertices) throw new RangeError('Indexed terrain section exceeds addressable vertices');
+  if (vertexCount > MAX_INDEXED_TERRAIN_VERTICES) throw new RangeError('Indexed terrain section exceeds addressable vertices');
   requireOutputBudget(minimumBytes + prefixVertices * components * Float32Array.BYTES_PER_ELEMENT);
   const vertices = new Float32Array(vertexCount * components);
   let written = 0, indexed = 0;

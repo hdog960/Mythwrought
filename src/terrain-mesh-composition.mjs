@@ -1,6 +1,6 @@
 import { combinePack3ChunkMesh, PACK3_MAX_ADDED_VERTICES_PER_CHUNK } from './builder-assets/pack3-live.mjs';
 import { PACK3_RUNTIME_INDEX_INPUT_LIMIT } from './builder-assets/pack3-runtime.mjs';
-import { indexTerrainTriangles, indexTerrainTrianglesInFinalBuffers } from './indexed-terrain-geometry.mjs';
+import { indexTerrainTriangles, indexTerrainTrianglesInFinalBuffers, MAX_INDEXED_TERRAIN_VERTICES } from './indexed-terrain-geometry.mjs';
 import { UPPER_STAGE_BYTES, UpperTerrainBudgetExceeded } from './world-height-budget.mjs';
 
 const vertexBytes = 9 * Float32Array.BYTES_PER_ELEMENT;
@@ -47,7 +47,7 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
     const indexed = indexTerrainTriangles(parts);
     if (!compact) return indexed;
     const vertexOffset = indexed.vertices.length / 9;
-    if (vertexOffset + compact.vertices.length / 9 > 65536) throw new RangeError('Indexed terrain section exceeds addressable vertices');
+    if (vertexOffset + compact.vertices.length / 9 > MAX_INDEXED_TERRAIN_VERTICES) throw new RangeError('Indexed terrain section exceeds addressable vertices');
     const indexCount = indexed.indices.length + compact.indices.length;
     const vertices = combineTerrainVertices(indexed.vertices, compact.vertices);
     const indices = new Uint16Array(indexCount);
