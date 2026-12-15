@@ -20,6 +20,19 @@ The independent corrected run passed on release `20261214-brassfan-and-surface-f
 
 This qualifies the scoped native and installed observation route, editable expanded save, and worker recovery. Ordinary Town generation and population, full exterior visual acceptance, production admission, and physical iPhone evidence remain open.
 
+## Grounded optical continuation
+
+The earlier approach image shows the original upper facade and the lookout image shows the original deck and parapet. The prepared optical supplement frames the full south and north exterior with 33 and 28 exact first-hit source markers. The stair view has seven original tread markers across at least three levels. The static signal view shows five surrounding original deck and parapet markers and the exact empty signal coordinate above its authored stone slab. The source explicitly provides a placeholder at the signal coordinate. The native plan uses the real 596 by 369 framebuffer of the 932 by 430 stock mobile layout. It records grounded stance and camera coordinates for all four views. [Exact optical plan](original-temperate-watchtower-v1268-optical-plan.json.gz)
+
+The continuation clones the previously closed passing v1268 profile and opens the clone disconnected. It verifies final revision 3 and its revision 2 previous-good, both receipts, and the exclusive save lease before capturing the four views. It uses stock balanced rendering and daylight controls. It compares the original closed profile's Local Storage and IndexedDB digests and the clone's exact before and after game owners and receipts. This run requires no new terrain placement, stock walk, or construction edit. The exact compressed plan SHA-256 is `099a592a31bbeea870bd0024a692c625a801db57f7634e2bb5446f0ead38ada3`.
+
+~~~powershell
+node tools/civilization/prepare-original-watchtower-optics.mjs PINNED_BUILDER FRESH_PLAN.json.gz
+node tests/civ-original-watchtower-optical-browser.mjs CLOSED_V1268_PROFILE EXACT_PLAN.json.gz FRESH_REPORT.json FRESH_PICTURE_DIRECTORY --prepare
+~~~
+
+Omit `--prepare` to capture the visual supplement with the existing Playwright and Chromium setup. Reuse the origin and exact v1268 worker preserved by the earlier installed qualification. When the source browser profile is unavailable, regenerate it through the exact installed runner and keep it closed for cloning.
+
 ~~~powershell
 node tools/civilization/audit-original-expanded-watchtower.mjs PINNED_BUILDER FRESH_REPORT.json FRESH_PLACEMENT.json.gz
 node tools/civilization/prepare-original-expanded-watchtower-stock.mjs FRESH_STOCK_FIXTURE.json.gz
