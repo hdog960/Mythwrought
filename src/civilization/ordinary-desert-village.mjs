@@ -10,6 +10,7 @@ import { openOriginalDesertShops, originalDesertShopWorkplaces } from './origina
 import { openOriginalMountainMarketStaff } from './original-mountain-market-workday.mjs';
 import { originalFiberBarns } from './original-fiber-barns.mjs';
 import { originalForestBathhouses } from './original-forest-bathhouses.mjs';
+import { forestLumberyardWorkday } from './original-forest-lumberyard.mjs';
 import { originalRegionalGrainBarns } from './original-grain-barns.mjs';
 import { originalRegionalInns } from './original-regional-inns.mjs';
 import { originalScreeledgeBath } from './original-screeledge-bath.mjs';
@@ -134,6 +135,13 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
     return Object.freeze({ site: scope.site, citizens: [...residents, ...workers], isCurrent, observe: market?.observe,
       readLodgingOffer: inn?.lodging.readOffer, readGuestRest: inn?.lodging.readRest,
       isTradeAvailable: () => false });
+  }
+  if (classification === 'town' && biome === 'enchanted-forest') {
+    const [yard] = await openVillageWorkplaces(activePorts, receipts, { biome, contracts: [forestLumberyardWorkday] });
+    if (!yard || !isCurrent()) return null;
+    const residents = await openOrdinaryVillageResidents(activePorts, receipts, biome);
+    if (!isCurrent()) return null;
+    return Object.freeze({ site: scope.site, citizens: [...residents, yard.citizen], isCurrent, isTradeAvailable: () => false });
   }
   const desertTown = classification === 'town' && biome === 'desert';
   if (classification !== 'village' && !desertTown) return null;
