@@ -115,7 +115,9 @@ try {
     const committed = await service.resumeGeneratedVillageCohort({ ...options, record, indexedDB: indexed, transactionScope });
     require(committed.ok, 'The original workplace receipt failed: ' + committed.reason);
     const { world } = runtime.openM2World(storage, runtime.planM2WorldChoice(String(scope.seed)));
-    materializer.mountSettlementConstruction(world, storage, { allowCompactPack1: true });
+    materializer.mountSettlementConstruction(world, storage, {
+      allowCompactPack1: true, includePack3: Object.hasOwn(native.staged, 'pack3'),
+    });
     const poseAt = ([x, feet, z]) => ({ x, feet, z, onGround: true });
     let pose = poseAt(proof.route[0]), mobs;
     const ports = { indexedDB, storage, getWorld: () => world, readPlayer: () => pose,
@@ -147,6 +149,7 @@ try {
       let ticks = 0;
       while (!available() && ticks < 3600) { mobs.advance(.05); ticks++; }
       const citizen = mobs.citizenStatus(workplace.citizen.id);
+      require(available(), 'The original service stayed unavailable after ' + ticks + ' ticks: ' + JSON.stringify(citizen));
       const expected = shop ? proof.publicIntent :
         barn ? 'attend-cart-receiving' : forestBath ? 'attend-bathing-court' : 'attend-warm-room';
       require(citizen.actor.grounded && citizen.intent === expected, 'The original workday did not finish: ' + JSON.stringify(citizen));

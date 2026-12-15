@@ -35,6 +35,10 @@ page.on('pageerror',error=>report.errors.push(error.message));
 const ready=()=>page.waitForFunction(({seed,generator})=>{const t=window.__mythwroughtTest,p=t?.fourBiomeProfile();
   return p?.seed===seed&&p.generator===generator&&t?.m5ObservedPose()?.creative===false&&document.querySelector('#notice').hidden;
 },scope,{timeout:150000});
+const waitForFixtureMount=()=>page.waitForFunction(anchors=>{
+  const game=window.__mythwroughtTest;
+  return anchors.every(at=>Boolean(game?.pack5Block(...at)));
+},fixtures.map(({at})=>at),{timeout:30000});
 const readOwners=()=>page.evaluate(async ({seed,fixtures,includePack3})=>{
  const [{readVillagePlacementSave},{mountainV8Storage}]=await Promise.all([import('/src/civilization/placement-save-repair.mjs'),import('/src/manual-biomes/mountain-v8-isolated-storage.mjs')]);
  const t=window.__mythwroughtTest;
@@ -54,6 +58,8 @@ try{
   if(expectedRelease)assert.equal(report.release,expectedRelease);
   await context.setOffline(true);
   if(await page.locator('#closeHelp').isVisible())await page.locator('#closeHelp').tap();
+  // Pack 5 restoration finishes asynchronously after the stock profile loads.
+  await waitForFixtureMount();
   const start=route[0];
   const entrance=start.map(Math.floor);
   await page.evaluate(at=>window.__mythwroughtTest.teleportCave(...at),entrance);
@@ -81,6 +87,7 @@ try{
   assert.equal(response?.fromServiceWorker(),true);
   await ready();
   assert.equal(await page.evaluate(()=>navigator.onLine),false);
+  await waitForFixtureMount();
   assert.deepEqual(await readOwners(),before);
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),legacy[0]),legacy[1]);
   assert.deepEqual(report.errors,[]);

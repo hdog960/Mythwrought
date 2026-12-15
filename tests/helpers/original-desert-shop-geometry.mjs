@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
+import { originalDesertShopWorkplaces } from '../../src/civilization/original-desert-shop-workplaces.mjs';
 import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { openPinnedBuilderSources } from '../../tools/civilization/pinned-builder-sources.mjs';
@@ -38,7 +39,16 @@ export async function prepareOriginalDesertShopGeometry(reportPath, canonicalId,
   }
   // Workday path points already include the native turn. Fixture anchors still use source cells.
   const route = witness.route.map(translate);
-  const fixtures = witness.fixtures.map(({ at, asset, variant, orientation }) =>
+  const workplace = originalDesertShopWorkplaces.find(contract => contract.canonicalId === canonicalId &&
+    contract.sourceVersion === entry.sourceVersion && contract.turns === turns);
+  // Retain every native workday anchor and verify the rest of this exact receiving contract.
+  const fixtureAnchors = new Map(witness.fixtures.map(fixture => [fixture.at.join(','), fixture]));
+  for (const fixture of workplace?.fixtures ?? []) {
+    const key = fixture.at.join(',');
+    if (fixtureAnchors.has(key)) assert.deepEqual(fixtureAnchors.get(key), fixture);
+    else fixtureAnchors.set(key, fixture);
+  }
+  const fixtures = Array.from(fixtureAnchors.values(), ({ at, asset, variant, orientation }) =>
     ({ at: orient(at), symbolicId: asset, variant, rotation: (orientation + turns) % 4 }));
   return { entry, scope, stage, route, fixtures };
 }

@@ -54,7 +54,7 @@ export async function readPinnedBlueprint(inherited, original, geometryDirectory
 
 export async function openPinnedBuilderSources(builder) {
   const builderHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
-  const git = (...args) => execFileSync('git', args, { cwd: builder, encoding: 'utf8' }).trim();
+  const git = (...args) => execFileSync('git', args, { cwd: builder, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
   assert.equal(git('rev-parse', 'HEAD'), builderHead);
   assert.equal(git('status', '--porcelain'), '');
   const builderTree = git('rev-parse', 'HEAD^{tree}');
