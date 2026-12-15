@@ -5,12 +5,14 @@ export function capturePack3TerrainSources() {
   prototype.shaderSource = function (shader, source) {
     if (source.includes('flat out int vRoofAxes;') && /vRoofAnchor=(?:aPos|d);/.test(source)) sources.vertex = source;
     if (source.includes('float veilreachArtFilter(') && source.includes('bool compactRoof=')) sources.fragment = source;
+    if (source.includes('in float aRoofMode;')) sources.instanceVertex = source;
+    if (source.includes('in float vRoofSky;') && source.includes('const int vMat=3;')) sources.instanceFragment = source;
     return shaderSource.call(this, shader, source);
   };
 }
 
 export async function compareCompactPack3Roof({ raw, seed, count, observedCells, assets, indexLimit, vertexLimit,
-  expectedVisibleVertices, contactUnderlay, probeBaseline, replayRise = 32, ordinaryIndexed = false, skyArt = true }) {
+  expectedVisibleVertices, contactUnderlay, probeBaseline, replayRise = 32, ordinaryIndexed = false, skyArt = true, instanced }) {
   const digest = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),
     byte => byte.toString(16).padStart(2, '0')).join('');
   const [{ createPack3RuntimeStage, meshPack3PhysicalAsset, pack3HasFullRoofUnderlay },
@@ -19,7 +21,7 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
     import('/src/builder-assets/pack3-runtime.mjs'), import('/src/builder-assets/pack3-roof-contact.mjs'), import('/src/world-height.mjs'),
     import('/src/builder-assets/pack3-roof-compaction.mjs'),
   ]);
-  const { vertex, fragment } = window.__pack3RoofParitySources;
+  const { vertex, fragment, instanceVertex, instanceFragment } = window.__pack3RoofParitySources;
   if (!vertex || !fragment?.includes('veilreachArtFilter(roofArtUv)')) throw Error('The installed terrain shader lacks compact-roof art reconstruction');
   const encoder = new TextEncoder();
   const installedAssets = {};
@@ -36,11 +38,12 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
   // Retain the exact stock layout. Lower fixtures move into one upper owner;
   // an already upper live fixture can replay at its original elevation.
   const rise = replayRise;
+  const options = { worldId: document.worldId, allowIndexed: true, allowRoofInstancing: Boolean(instanced) };
   const runtime = createPack3RuntimeStage({ seed, edits: new Map(), get: () => 0 },
-    { worldId: document.worldId, allowIndexed: true });
+    options);
   if (runtime.restore(raw) !== count) throw Error('The original verified overlay did not restore');
   const lifted = createPack3RuntimeStage({ seed, edits: new Map(), get: () => 0 },
-    { worldId: document.worldId, allowIndexed: true });
+    options);
   const cells = runtime.entries().map(({ at: [x, y, z], asset, yaw, authoredRoof }) => ({
     at: [x, y + rise, z], asset, orientation: yaw, ...(authoredRoof && { authoredRoof }),
   }));
@@ -55,11 +58,18 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
     const { indexTerrainTriangles } = await import('/src/indexed-terrain-geometry.mjs');
     packed = indexTerrainTriangles([lifted.chunkMesh(...owner, { maxVertices: indexLimit })]);
   }
-  if (!packed || packed.indices.length > indexLimit || packed.vertices.length / 9 > vertexLimit ||
-      packed.vertices.byteLength + packed.indices.byteLength > vertexLimit * 36) throw Error('No indexed roof within the original GPU budgets');
-  if (packed.indices.length !== expectedVisibleVertices) throw Error('The indexed roof differs from its pinned physical input count');
+  if (!packed) throw Error('No indexed roof within the original GPU budgets');
+  const instancePort = instanced && await import('/src/builder-assets/pack3-roof-instance-gpu.mjs');
+  const transformed = instanced ? packed.roofInstances.length / 9 * 5 : 0;
+  const packedBytes = packed.vertices.byteLength + packed.indices.byteLength +
+    (instanced ? packed.roofInstances.byteLength + 20 : 0);
+  if (packed.indices.length + transformed > indexLimit || packed.vertices.length / 9 + transformed > vertexLimit ||
+      packedBytes + (instanced ? packed.indices.byteLength : 0) > vertexLimit * 36)
+    throw Error('The packed roof exceeds the original physical limits');
+  if (instanced ? packed.indices.length + transformed !== instanced.physicalInputs :
+      packed.indices.length !== expectedVisibleVertices) throw Error('The indexed roof differs from its pinned physical input count');
   const entries = lifted.entries(), masks = contactUnderlay ? touchingRoofUnderlays(entries, pack3HasFullRoofUnderlay) : new Map();
-  const original = new Float32Array(packed.indices.length * 9);
+  const original = new Float32Array(expectedVisibleVertices * 9);
   let written = 0;
   for (const entry of entries) {
     const mesh = meshPack3PhysicalAsset(entry.asset, entry.yaw, entry.authoredRoof).vertices;
@@ -71,6 +81,9 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
     written += source.length;
   }
   if (written !== original.length || contactUnderlay && !masks.size) throw Error('The original visible triangle stream differs');
+  if (instanced && (await digest(original) !== instanced.sourceAttributes || await digest(packed.vertices) !== instanced.prefixVertexSha256 ||
+      await digest(packed.indices) !== instanced.prefixIndexSha256 || await digest(packed.roofInstances) !== instanced.instancesSha256))
+    throw Error('The installed literal prefix or original instance data differs from the authenticated native source');
 
   let maxUvError = 0;
   let literalTriangles = 0;
@@ -137,6 +150,8 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
   gl.attachShader(program, fs);
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+  const roofGpu = instanced && instancePort.createPack3RoofInstanceGpu(gl, { vertexSource: instanceVertex, fragmentSource: instanceFragment });
+  const roofPart = instanced && instancePort.uploadPack3RoofInstances(gl, roofGpu, packed.roofInstances, packed.indices.byteLength);
   gl.useProgram(program);
   const vao = gl.createVertexArray(), vbo = gl.createBuffer(), ibo = gl.createBuffer();
   gl.bindVertexArray(vao);
@@ -169,11 +184,20 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
   const normalize = values => values.map(v => v / Math.hypot(...values));
   const cross = ([a, b, c], [d, e, f]) => [b * f - c * e, c * d - a * f, a * e - b * d];
   const pixel = () => new Uint8Array(canvas.width * canvas.height * 4);
+  let roofView;
   const draw = (vertices, indexed) => {
+    gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
     gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    if (indexed) gl.drawElements(gl.TRIANGLES, packed.indices.length, gl.UNSIGNED_SHORT, 0);
-    else gl.drawArrays(gl.TRIANGLES, 0, original.length / 9);
+    if (indexed) {
+      gl.drawElements(gl.TRIANGLES, packed.indices.length, gl.UNSIGNED_SHORT, 0);
+      if (instanced) instancePort.drawPack3RoofInstances(gl, roofGpu, roofPart, program, () => {
+        setWorld(roofGpu.program);
+        setView(...roofView, roofGpu.program);
+        scalar('uArtQuality', 1, roofGpu.program);
+      });
+    } else gl.drawArrays(gl.TRIANGLES, 0, original.length / 9);
   };
   const render = (vertices, indexed, art) => {
     scalar('uArtQuality', art);
@@ -281,6 +305,7 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
   try {
     for (const [title, offset, tanHalfFov] of [['above-detail', [.75, 2, -1.1], .3], ['beneath', [-7, -10, 12], .58]]) {
       setView(offset, tanHalfFov, program);
+      roofView = [offset, tanHalfFov];
       const reference = render(original, false, 1), indexed = render(packed.vertices, true, 1), economy = render(original, false, 0);
       let visible = 0, silhouette = 0, changed = 0, aboveTolerance = 0, maxRgbDelta = 0, artPixels = 0;
       const firstFailures = [];
@@ -314,16 +339,22 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
     }
     const debug = gl.getExtension('WEBGL_debug_renderer_info');
     return { scope: 'installed upper roof shader replay', rise, owner, observedCells: observedCells.length,
-      contactUnderlay, visibleInputs: packed.indices.length,
+      contactUnderlay, visibleInputs: packed.indices.length + transformed,
       overlaySha256, installedAssets,
-      shaders: { vertex: await digest(encoder.encode(vertex)), fragment: await digest(encoder.encode(fragment)) },
+      shaders: { vertex: await digest(encoder.encode(vertex)), fragment: await digest(encoder.encode(fragment)),
+        ...(instanced && { instanceVertex: await digest(encoder.encode(instanceVertex)), instanceFragment: await digest(encoder.encode(instanceFragment)) }) },
       renderer: gl.getParameter(debug?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER),
       varyingVectors: gl.getParameter(gl.MAX_VARYING_VECTORS), glError,
-      attributes: { triangles: packed.indices.length / 3, packedVertices: packed.vertices.length / 9, literalTriangles,
-        packedBytes: packed.vertices.byteLength + packed.indices.byteLength, uvTolerance, maxUvError,
+      attributes: { triangles: original.length / 27, packedVertices: packed.vertices.length / 9 + transformed, literalTriangles,
+        packedBytes, uvTolerance, maxUvError, ...(instanced && { instanceVertices: transformed, instanceQuads: roofPart.count }),
         sourceSha256: await digest(original), packedSha256: await digest(packed.vertices), indicesSha256: await digest(packed.indices) },
       framebuffer: [canvas.width, canvas.height], rgbTolerance: 1, silhouetteTolerance: 0, views, ...(diagnostic && { diagnostic }) };
   } finally {
+    if (roofPart) {
+      instancePort.deletePack3RoofInstances(gl, roofPart);
+      gl.deleteBuffer(roofGpu.selector);
+      gl.deleteProgram(roofGpu.program);
+    }
     gl.deleteBuffer(ibo);
     gl.deleteBuffer(vbo);
     gl.deleteVertexArray(vao);
