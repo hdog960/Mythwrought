@@ -2,13 +2,13 @@ import { OPEN_FLUE_MASONRY } from '../block-packs/pack-4/hearth-civic.mjs';
 import { PAIRED_STONE_SLAB, STONE_SHAPE_IDS } from '../block-packs/pack-1/stone-shapes.mjs';
 import { saveFingerprint } from '../persistence.mjs';
 import { physicalCellY, runtimeSectionBounds } from '../world-height.mjs';
-import { MANUAL14_FORMAT, MANUAL14_MAX_CELLS } from './manual14-layer.mjs';
+import { MANUAL14_EXPANDED_MAX_CELLS, MANUAL14_FORMAT, MANUAL14_MAX_CELLS } from './manual14-layer.mjs';
 import { manual14ChunkKey } from './manual14-mesh.mjs';
 import { MANUAL_FIVE_PACK_CATALOG } from './manual-five-pack.mjs';
 
 export const MANUAL14_EXPANDED_FORMAT = 'mythwrought.manual-block-packs-1-and-4.v2';
 export const MANUAL14_EXPANDED_MAX_RECORD = 500_000;
-export const MANUAL14_EXPANDED_MAX_ROWS = 6144;
+export const MANUAL14_EXPANDED_MAX_ROWS = MANUAL14_EXPANDED_MAX_CELLS;
 export const MANUAL14_EXPANDED_MAX_PAGE_ROWS = 1024;
 const fencePrefix = 'mythwrought.manual14.construction-fence.v2:';
 const shaPattern = /^[a-f0-9]{64}$/;

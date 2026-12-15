@@ -93,6 +93,7 @@ import {mountFixedPhoto} from './polish/photo/live.mjs';
 import {GAME_RELEASE,installGameUpdater} from './app-update.mjs';
 import {openCombinedVillagePlayLease,reviewedSettlementReservationKey,villagePlacementWitnessKey,withReviewedSettlementStartup}
   from './civilization/placement-owner.mjs';
+import {readManual14ConstructionFence} from './builder-assets/manual14-expanded-documents.mjs';
 import {createLiveMobSession} from './mobs/live-game.mjs';
 import {createNeedlewatchLiveEncounter} from './age-of-integration/needlewatch-live-encounter.mjs';
 import {buildNeedlewatchWardenModel} from './veilreach-expansion/needlewatch-warden.mjs';
@@ -459,13 +460,23 @@ async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
     if(!extended.ok)throw Error('Original schoolhouse preparation paused ('+extended.state+'). The reviewed city is still available');
   }
   if(!verifyCurrent())throw Error('Selected world changed. Reload to reopen it.');
-  const descriptorKey=authoredTerrainSlotKey(seed),descriptor=storage.getItem(descriptorKey);
+  const descriptorKey=authoredTerrainSlotKey(seed),storedDescriptor=storage.getItem(descriptorKey);
   const generator=readFourRegionProfile(storage,seed)?.profile.generator;
+  const expansion=readManual14ConstructionFence(storedDescriptor,{seed,generator});
+  const descriptor=expansion?expansion.legacyAuthoredTerrain:storedDescriptor;
   const groupedGates=descriptor!==null&&seed===-88&&generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR&&
     (await import('./civilization/reviewed-authored-source.mjs')).reviewedAuthoredDescriptorVersion(seed,generator,descriptor)===2;
-  const lease=await openCombinedVillagePlayLease({storage:raw,seed,exclusive:groupedGates});
+  const lease=await openCombinedVillagePlayLease({storage:raw,seed,exclusive:groupedGates||Boolean(expansion)});
   try{
-    if(storage.getItem(descriptorKey)!==descriptor||!verifyCurrent())throw Error('World changed before the save lock opened.');
+    if(storage.getItem(descriptorKey)!==storedDescriptor||!verifyCurrent())throw Error('World changed before the save lock opened.');
+    let active=lease;
+    if(expansion){
+      const {openExpandedManual14World}=await import('./civilization/manual14-expanded-world.mjs');
+      const expandedManual14=await openExpandedManual14World(storage,{seed,generator,constructionFence:storedDescriptor,
+        hasWriteAuthority:()=>lease.isCurrent()&&(verifyCurrent()||raw.getItem(V8_ACTIVE_KEY)==='1'&&
+          storage.getItem(SELECTED_SEED_KEY)===String(seed))});
+      active=Object.freeze({...lease,expandedManual14});
+    }
     if(descriptor===null){
       if(seed===-88&&readFourRegionProfile(storage,seed)?.profile.generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR){
         const {hasReviewedAuthoredReceiptPairs}=await import('./civilization/reviewed-authored-startup.mjs');
@@ -473,19 +484,19 @@ async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
           generator:WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,isCurrent:()=>lease.isCurrent()&&verifyCurrent()}))
           throw Error('World requires its saved authored terrain reference');
       }
-      return lease;
+      return active;
     }
     if(!groupedGates&&preparedTerrain&&verifyCurrent()&&descriptor===authoredTerrainSlotRecord(preparedTerrain))
-      return Object.freeze({...lease,authoredTerrain:preparedTerrain});
+      return Object.freeze({...active,authoredTerrain:preparedTerrain});
     const {openReadyReviewedAuthoredSlot}=await import('./civilization/reviewed-authored-startup.mjs');
     const ready=await openReadyReviewedAuthoredSlot({storage:raw,indexedDB:globalThis.indexedDB,seed,
-      generator,isCurrent:()=>lease.isCurrent()&&verifyCurrent()});
+      generator,isCurrent:()=>lease.isCurrent()&&verifyCurrent(),worldStorage:active.expandedManual14?.storage});
     if(!ready)throw Error('World requires its verified settlement source and receipts');
-    if(!groupedGates)return Object.freeze({...lease,authoredTerrain:ready.authoredTerrain});
+    if(!groupedGates)return Object.freeze({...active,authoredTerrain:ready.authoredTerrain});
     const {openReviewedWallGates}=await import('./civilization/reviewed-wall-gates.mjs');
     const wallGates=openReviewedWallGates(ready);
     if(!wallGates)throw Error('World requires its verified original city gates');
-    return Object.freeze({...lease,authoredTerrain:ready.authoredTerrain,wallGates});
+    return Object.freeze({...active,authoredTerrain:ready.authoredTerrain,wallGates});
   }catch(error){lease.close();throw error;}
 }
 
@@ -619,7 +630,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const isolatedMountain=!temporalSlot&&mountainEnabled&&rawStorage.getItem(V8_ACTIVE_KEY)==='1';
   // Bind once for the lifetime of this game session; no closure can retain an
   // ordinary storage writer after entering the isolated candidate.
-  const localStorage=temporalPorts?.storage??developmentHost?.storage??(isolatedMountain?mountainV8Storage(rawStorage):rawStorage);
+  let destinationPlayLease=null;
+  const ordinaryStorage=isolatedMountain?mountainV8Storage(rawStorage):rawStorage;
+  const constructionLease=()=>destinationPlayLease??villagePlayLease;
+  const currentStorage=()=>constructionLease()?.expandedManual14?.storage??ordinaryStorage;
+  const localStorage=temporalPorts?.storage??developmentHost?.storage??(isolatedMountain?Object.freeze({
+    get length(){return currentStorage().length;},key:index=>currentStorage().key(index),
+    getItem:key=>currentStorage().getItem(key),setItem:(key,raw)=>currentStorage().setItem(key,raw),
+    removeItem:key=>currentStorage().removeItem(key),
+  }):ordinaryStorage);
   const rawDatabase=developmentHost?.databaseFactory??globalThis.indexedDB;
   const databaseFactory=temporalPorts?.indexedDB??(isolatedMountain?mountainV8DatabaseFactory(rawDatabase):rawDatabase);
   const authoredSnapshots=new Map();
@@ -657,8 +676,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(!current())
         throw Error('Active world changed before the destination opened');
       if(lease.authoredTerrain)authoredSnapshots.set(seed,lease.authoredTerrain);
+      destinationPlayLease=lease;
       enter(lease.authoredTerrain);
     }finally{
+      destinationPlayLease=null;
       if(villagePlayLease===previous&&world!==active&&world.seed===seed){villagePlayLease=lease;previous.close();}
       else lease.close();
     }
@@ -1513,7 +1534,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     // No mutation of legacy world ID storage: all authored manual 1/4 pieces
     // reside in their own checked, seed-scoped construction sidecar.
     manual14MeshCache.clear();
-    manual14=createManual14SavedBridge(world,localStorage,{rebuild:refreshManual14Cells,allowCompactPack1:alphaPreview});
+    const lease=constructionLease();
+    const expanded=lease?.seed===world.seed&&lease.expandedManual14;
+    manual14=expanded?expanded.mount(world,{pack3Bridge:pack3,rebuildManual14:refreshManual14Cells,allowCompactPack1:alphaPreview}):
+      createManual14SavedBridge(world,localStorage,{rebuild:refreshManual14Cells,allowCompactPack1:alphaPreview});
     world.manual14Layer=manual14.layer;
     world.manual14Collision=box=>manual14.collision(box);
     const stat=document.getElementById('manual14Status');

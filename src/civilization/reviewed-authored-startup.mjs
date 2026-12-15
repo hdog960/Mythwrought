@@ -108,8 +108,9 @@ export async function finishReviewedAuthoredStartup({ storage: raw, indexedDB, s
 }
 
 /** Resolve a bound slot on cold startup without ever replaying physical writes. */
-export async function openReadyReviewedAuthoredSlot({ storage: raw, indexedDB, seed, generator, isCurrent }) {
-  const storage = mountainV8Storage(raw);
+export async function openReadyReviewedAuthoredSlot({ storage: raw, indexedDB, seed, generator, isCurrent,
+  worldStorage = mountainV8Storage(raw) }) {
+  const storage = worldStorage;
   const key = authoredTerrainSlotKey(seed), descriptor = storage.getItem(key);
   if (descriptor === null || !isCurrent()) return null;
   const version = reviewedAuthoredDescriptorVersion(seed, generator, descriptor);

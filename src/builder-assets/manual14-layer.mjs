@@ -16,6 +16,7 @@ import {OPEN_FLUE_MASONRY,PACK4_CIVIC_IDS} from '../block-packs/pack-4/hearth-ci
 
 export const MANUAL14_FORMAT='mythwrought.manual-block-packs-1-and-4.v1';
 export const MANUAL14_MAX_CELLS=2048;
+export const MANUAL14_EXPANDED_MAX_CELLS=3*MANUAL14_MAX_CELLS;
 export const MANUAL14_STORAGE_PREFIX='mythwrought.manual14.seed.';
 const choices=new Map(MANUAL_FIVE_PACK_CATALOG.filter(x=>x.pack===1||x.pack===4)
   .map(x=>[x.numericId,x]));
@@ -351,6 +352,7 @@ export function createManual14ExpandedBridge(world,store,{
   get upperRevision(){return view.upperRevision;},
   get:at=>view.get(at),readShape:(...args)=>view.readShape(...args),
   entries:()=>view.entries(),entriesInSection:(...args)=>view.entriesInSection(...args),
+  snapshot:()=>store.view,
   size:()=>view.size(),residency:()=>view.residency(),upperOccupied:key=>view.upperOccupied(key),
   supportsLegacyCell:at=>view.supportsLegacyCell(at),
   collision:body=>view.collision(body),target:(...args)=>view.target(...args),
@@ -403,7 +405,7 @@ export function createManual14ExpandedBridge(world,store,{
   }
  }
  function placeMany(records,{playerBody=null}={}){
-  if(!Array.isArray(records)||!records.length||records.length>MANUAL14_MAX_CELLS)
+  if(!Array.isArray(records)||!records.length||records.length>MANUAL14_EXPANDED_MAX_CELLS)
    return {ok:false,reason:'Invalid manual 1/4 blueprint batch'};
   try{
    const changes=records.map(raw=>{

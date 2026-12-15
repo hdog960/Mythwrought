@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261214-sunspire-and-section-view-rc1';
-const ASSET_RELEASE='20261214-sunspire-and-section-view-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261214-sirocco-and-versioned-construction-rc1';
+const ASSET_RELEASE='20261214-sirocco-and-versioned-construction-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -732,6 +732,9 @@ const SOURCE_ASSETS=[
   "./src/civilization/settlement-identity.mjs",
   "./src/civilization/settlement-fit.mjs",
   "./src/civilization/settlement-entrance-cuts.mjs",
+  "./src/civilization/settlement-footprint-cuts.mjs",
+  "./src/civilization/manual14-construction-world-storage.mjs",
+  "./src/civilization/manual14-expanded-world.mjs",
   "./src/civilization/settlement-footing-fills.mjs",
   "./src/civilization/terrain-preparation-protection.mjs",
   "./src/age-of-integration/frontier-ashlar-observation.mjs",
@@ -799,6 +802,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/village-lodging.mjs",
   "./src/civilization/ordinary-desert-production.mjs",
   "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+  "./assets/civilization/ordinary-desert-production/services/603cce996b46dd0a7726872d5c9140f0d9c625e87fe61c29a573e3e0e0088fce.json.gz",
   "./assets/civilization/ordinary-desert-production/services/7bf9c28bdcab8aeb0696f8afd35dff5380f814b77bc45ea9b86b7ab1d90d7b6d.json.gz",
   "./assets/civilization/ordinary-desert-production/services/07cf6befd8e57c83d4e0562e0e89e02e0dd474918c6fd4a7f7f1aa0e5e742e1e.json.gz",
   "./assets/civilization/ordinary-desert-production/services/49a7f293703bb405fd9d4b423ee415f90b0d9f146c26831516b67edc46531344.json.gz",
@@ -1312,6 +1316,8 @@ const SOURCE_ASSETS=[
   "./src/builder-assets/manual-five-pack-live.mjs",
   "./src/builder-assets/manual-five-pack.mjs",
   "./src/builder-assets/manual14-layer.mjs",
+  "./src/builder-assets/manual14-expanded-documents.mjs",
+  "./src/builder-assets/manual14-expanded-store.mjs",
   "./src/builder-assets/manual14-mesh.mjs",
   "./src/builder-assets/manual-pack1-compact.mjs",
   "./src/builder-assets/pack2.mjs",
