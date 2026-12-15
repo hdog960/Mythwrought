@@ -1,0 +1,13 @@
+# Original eight-plot Desert Village retained native replay
+
+The older Snow road refusal on seed `27193`, region `[-8,-5]`, was resolved by the historical v503 archive. The six original origins and turns match the v500 refusal exactly. The resolved v52 stage retains five linked routes, 552 paved cells, and its original Desert predecessor receipt. The greenhouse setback correction and both native walking directions already have their own evidence. [Original refusal](../2026-12-11/v500-v52-snow-six-plot-route-refusal.json) · [Resolved historical road stage](../2026-12-11/v503-v52-snow-village-native.json)
+
+The distinct uncounted Desert Village on seed `1467945716` lies in region `[-2,3]` on generator `mythwrought-world-ascension-v120`. Current v1253 implementation `29017e60` and its 195-source production catalog rechecked the exact eight archived original plots at their original elevations, turns and positions. The recheck reopened all 11 verified bedrooms and the required native services, with seven connected roads. It used eight original geometry reads and 17.355 seconds in the native survey. The starting terrain and all source save fields match the historical archive byte for byte.
+
+The current stage preserves every original building identity and the exact staged profile, Pack 2, Manual 1/4 and Pack 5 state. Its thirteen staged terrain changes and newly evaluated approach network produce a distinct physical approval scope. The seven roads retain 542 paving cells, with sixty additions and fifty-seven removals against the 539-cell historical archive. The current placement SHA-256 is `90683d092f4af432447340e1f0dca8a00abbf09c607585ca4bae3ac003044ffc`. The current paving hash is `087bac1b478a567d790a1f437280bfdd9f2b796f425b6af97311685d80273418`. The historical receipts or route evidence must stay on their original build. [Historical production draft](../2026-12-13/ordinary-desert-production-eight-native.json.gz) · [Exact before and staged differences](ordinary-desert-1467945716-south-v1253-held-comparison.json)
+
+```sh
+node tools/civilization/audit-ordinary-village-cohort.mjs NEW_REPORT.json desert 1 0 --production --count=8 --seed=1467945716 --region=-2,3 --generator=mythwrought-world-ascension-v120 --exact-layout=docs/developer-checkpoints/evidence/2026-12-14/ordinary-desert-1467945716-south-retained-input.json
+```
+
+The retained search verifies the physical layout and cold services. Actual stock discovery, grounded spawn and services, installed offline recovery and individual device gates remain independent. The historical v52 Snow archive remains in its reviewed scope.
