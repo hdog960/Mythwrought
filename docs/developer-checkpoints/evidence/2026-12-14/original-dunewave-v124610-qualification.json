@@ -1,0 +1,70 @@
+{
+  "status": "First exact private stock and separate offline Chromium catalog checks passed.",
+  "privateBuild": "20261214-v124610",
+  "release": "20261214-dunewave-private-catalog-rc1",
+  "manifestSha256": "50ca2ee0a57e4bab3eddcde23c9176b1c7f92b4c716c5a30d89b2fbc23ccf755",
+  "pendingCanonicalReview": true,
+  "productionQualified": false,
+  "wholeSettlementQualified": false,
+  "legacyCatalogApprovals": 193,
+  "verificationCatalogVersions": 194,
+  "originalVersions": 3030,
+  "qualifyingCandidate": {
+    "canonicalId": "r1:bathhouse:desert:small:003",
+    "sourceVersion": "4b5e60dd820ad182612937b8845f9a926b1d9e6c0335ff8bbf7bd2edffdbe473",
+    "classes": [
+      "village"
+    ],
+    "turns": [
+      0
+    ]
+  },
+  "distinctGeometryFetchesPerContext": 1,
+  "sourceFlags": {
+    "duneshiftWithheld": true,
+    "concurrentBrowserLane": 1
+  },
+  "testedWorld": {
+    "seed": -1763390187,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "playwright": "1.58.2",
+  "chromium": "159.0.8154.58",
+  "platform": "Windows",
+  "elapsedSeconds": {
+    "stockTotal": 58.4860331,
+    "stockCreation": 48.427,
+    "separateColdContext": 26.3581332,
+    "sum": 84.8441663
+  },
+  "previousAuthenticGate": {
+    "paidReport": "original-duneshift-dunewave-v1246-grain-court-cold-installed.json.gz",
+    "reviewedVisual": "original-dunewave-v1246-canonical-visual-review.json",
+    "reviewSha256": "186ad4d17c3a2f8db5696e17eb31f9a2c6f56b7ce3409227c18ebcb8ac6debf8"
+  },
+  "privateAssembly": {
+    "path": "original-dunewave-v124610-private-stage.json",
+    "sha256": "3c4f914d349772df499d7ad1e12b3fa9f1f26fe09e30d714e5efd5ebc243a6ee",
+    "decisionSha256": "42b8e0c4cd10deea9168c1f8cdcf1f7acadb7eb64c51b119a9c344ed6580abbe",
+    "candidateProductionFilesSha256": {
+      "catalog.json.gz": "11ad70befc39539c96b89c64de35a22ed130ca477340ddd7b6ff5ee2f7fec91c",
+      "production-approvals.json.gz": "55d9dc1f1092a9bbae57920fb7ab5d27310bc02c0903bf2a223d31abcf64372a",
+      "catalog-pins.mjs": "05b13f5ba98c4f49efb7abcced3ee567093ca4eb7db53ca91524a11109f3ce61",
+      "service-receiving.mjs": "d163b81f11459472b2a3426aa5e148708b180adf0b30d7f19f87334fa63f17bf",
+      "services/4b5e60dd820ad182612937b8845f9a926b1d9e6c0335ff8bbf7bd2edffdbe473.json.gz": "b86b036d693429450fc4fc5ba85dc61692a6900f221d9cd1006e0bd18e3e0be8"
+    }
+  },
+  "checks": [
+    {
+      "path": "original-dunewave-v124610-stock-catalog-installed.json.gz",
+      "jsonSha256": "0e17f13e402769901f915945de458be0cbfe47b5f7a6166a0f0a21d46bce30c9",
+      "gzipSha256": "bc44ac6769bca53fd2e4e2efc4cc4af423ac482cbd0e33dd40c3b1a749a8804a"
+    },
+    {
+      "path": "original-dunewave-v124610-separate-cold-catalog-installed.json.gz",
+      "jsonSha256": "297fad602019977f3bce35553a06b8f06e77a4ee5a5f2c18bae0868f5ad8fd96",
+      "gzipSha256": "3e8e5161adbb5cb38cadb7248b40edcfc4f95c0280f0839e76bac6f5c27a5296"
+    }
+  ],
+  "approvalBoundary": "One exact original Village source and turn. Both stock and independent cold installed-browser lookups are scoped private admission evidence. Canonical integration and iPhone release remain separate."
+}
