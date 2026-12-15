@@ -38,6 +38,7 @@ const scope = instanced ? 'Installed exact original Forest roof with native stri
   'Installed exact original Clay roof and natural upper terrain composition';
 const report = { scope, source, sourceVersion, seed,
   generator, owner, key, stance, aim, stage: 'install exact composed owner', expectedUpload: upload,
+  ...(instanced && { drawBounds: fixture.drawBounds }),
   manifest: { version, sha256: manifestSha256, assets: installedAssets }, errors: [] };
 await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
 
@@ -59,6 +60,17 @@ try {
     const game = window.__mythwroughtTest, profile = game?.fourBiomeProfile();
     return profile?.seed === seed && profile.generator === generator;
   }, { seed, generator });
+  const readWorkerRelease = () => page.evaluate(async () => {
+    const worker = navigator.serviceWorker.controller;
+    if (!worker) throw Error('No controlling installed worker');
+    const channel = new MessageChannel();
+    const result = await new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => reject(Error('Controlling worker release receipt timed out')), 5000);
+      channel.port1.onmessage = event => { clearTimeout(timeout); resolve(event.data); };
+      worker.postMessage('mythwrought-worker-release', [channel.port2]);
+    }).finally(() => channel.port1.close());
+    return { release: result, script: worker.scriptURL };
+  });
   const position = async () => {
     if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
     await page.evaluate(({ stance, aim }) => {
@@ -101,6 +113,10 @@ try {
     return (await ensureM5OfflineCache()).supported;
   }), true);
   await wait(() => Boolean(navigator.serviceWorker.controller));
+  if (instanced) {
+    report.onlineWorker = await readWorkerRelease();
+    assert.equal(report.onlineWorker.release, release);
+  }
   await context.setOffline(true);
   report.stage = 'draw the exact natural owner and original indexed roof';
   await position();
@@ -115,6 +131,10 @@ try {
   report.stage = 'recover the exact composed owner cold offline';
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
   await rendererReady();
+  if (instanced) {
+    report.coldWorker = await readWorkerRelease();
+    assert.deepEqual(report.coldWorker, report.onlineWorker);
+  }
   await position();
   const after = await read();
   assert.equal(after.raw, before.raw);
@@ -130,7 +150,7 @@ try {
   const optical = await page.evaluate(compareCompactPack3Roof, { raw: after.raw, seed, count: geometry.length,
     observedCells: after.cells, assets: installedAssets, indexLimit: PACK3_RUNTIME_INDEX_INPUT_LIMIT,
     vertexLimit: PACK3_RUNTIME_CHUNK_VERTEX_LIMIT, expectedVisibleVertices: fixture.instanced?.oldInputs ?? fixture.opticalReference?.inputs ?? 23052,
-    contactUnderlay: !ordinaryIndexed, replayRise: 0, ordinaryIndexed, instanced: fixture.instanced });
+    contactUnderlay: !ordinaryIndexed, replayRise: 0, ordinaryIndexed, instanced: fixture.instanced, instanceBounds: fixture.drawBounds?.[1] });
   report.artParity = optical;
   assert.equal(optical.overlaySha256, report.overlaySha256);
   assert.equal(optical.glError, 0);

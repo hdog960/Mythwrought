@@ -12,7 +12,7 @@ export function capturePack3TerrainSources() {
 }
 
 export async function compareCompactPack3Roof({ raw, seed, count, observedCells, assets, indexLimit, vertexLimit,
-  expectedVisibleVertices, contactUnderlay, probeBaseline, replayRise = 32, ordinaryIndexed = false, skyArt = true, instanced }) {
+  expectedVisibleVertices, contactUnderlay, probeBaseline, replayRise = 32, ordinaryIndexed = false, skyArt = true, instanced, instanceBounds }) {
   const digest = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),
     byte => byte.toString(16).padStart(2, '0')).join('');
   const [{ createPack3RuntimeStage, meshPack3PhysicalAsset, pack3HasFullRoofUnderlay },
@@ -194,7 +194,7 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
       gl.drawElements(gl.TRIANGLES, packed.indices.length, gl.UNSIGNED_SHORT, 0);
       if (instanced) instancePort.drawPack3RoofInstances(gl, roofGpu, roofPart, program, () => {
         setWorld(roofGpu.program);
-        setView(...roofView, roofGpu.program);
+        setView(roofView.offset, roofView.tanHalfFov, roofGpu.program, roofView.focus);
         scalar('uArtQuality', 1, roofGpu.program);
       });
     } else gl.drawArrays(gl.TRIANGLES, 0, original.length / 9);
@@ -206,10 +206,10 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
     gl.readPixels(0, 0, canvas.width, canvas.height, gl.RGBA, gl.UNSIGNED_BYTE, output);
     return output;
   };
-  const setView = (offset, tanHalfFov, active) => {
+  const setView = (offset, tanHalfFov, active, focus = target) => {
     const forward = normalize(offset.map(v => -v)), right = normalize(cross([0, 1, 0], forward));
     scalar('uTan', tanHalfFov, active);
-    vector('uEye', target.map((v, axis) => v + offset[axis]), active);
+    vector('uEye', focus.map((v, axis) => v + offset[axis]), active);
     vector('uForward', forward, active);
     vector('uRight', right, active);
     vector('uUp', cross(forward, right), active);
@@ -303,9 +303,14 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
   let detail;
   let diagnostic;
   try {
-    for (const [title, offset, tanHalfFov] of [['above-detail', [.75, 2, -1.1], .3], ['beneath', [-7, -10, 12], .58]]) {
-      setView(offset, tanHalfFov, program);
-      roofView = [offset, tanHalfFov];
+    const compareViews = [['above-detail', [.75, 2, -1.1], .3, target], ['beneath', [-7, -10, 12], .58, target]];
+    if (instanced) {
+      const suffix = instanceBounds.slice(0, 3).map((low, axis) => (low + instanceBounds[axis + 3]) * .5);
+      compareViews.push(['suffix-above-detail', [1.15, 1.8, -.85], .3, suffix], ['suffix-beneath', [-1.4, -1.75, 1.3], .58, suffix]);
+    }
+    for (const [title, offset, tanHalfFov, focus] of compareViews) {
+      setView(offset, tanHalfFov, program, focus);
+      roofView = { offset, tanHalfFov, focus };
       const reference = render(original, false, 1), indexed = render(packed.vertices, true, 1), economy = render(original, false, 0);
       let visible = 0, silhouette = 0, changed = 0, aboveTolerance = 0, maxRgbDelta = 0, artPixels = 0;
       const firstFailures = [];

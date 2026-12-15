@@ -14,14 +14,18 @@ import { collides, meshChunk, raycast } from '../../src/voxel.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
 import { openPinnedBuilderSources, readPinnedBlueprint } from '../../tools/civilization/pinned-builder-sources.mjs';
 import { validateUpperSectionGeometry } from '../../src/world-height-budget.mjs';
+import { veilreachProductionVP } from '../../src/veilreach/native-volume-appearance.mjs';
+import { veilreachOutsideSideFrustum, veilreachSideFrustum, veilreachUploadedBounds } from '../../src/veilreach/native-volume-frustum.mjs';
 import { indexedRoofFixtures, readOriginalRoof } from './pack3-indexed-roof-fixtures.mjs';
 
 export const upperWitnessDigest = bytes => createHash('sha256').update(bytes).digest('hex');
 const digestView = values => upperWitnessDigest(Buffer.from(values.buffer, values.byteOffset, values.byteLength));
 
-function groundedRoofView(world, geometry, [cx, cz], top, aimHeight = .18) {
-  const roofCells = new Set(geometry.map(({ at }) => at.join(',')));
-  const targets = geometry.map(({ at: [x, y, z] }) => [x + .5, y + aimHeight, z + .5]);
+function groundedRoofView(world, geometry, [cx, cz], top, aimHeight = .18, drawBounds) {
+  const suffix = drawBounds?.[1];
+  const visibleScope = suffix ? geometry.filter(({ at }) => at.every((value, axis) => value + 1 > suffix[axis] && value < suffix[axis + 3])) : geometry;
+  const roofCells = new Set(visibleScope.map(({ at }) => at.join(',')));
+  const targets = visibleScope.map(({ at: [x, y, z] }) => [x + .5, y + aimHeight, z + .5]);
   for (let y = top + 1; y >= top - 9; y--) for (let x = cx * 16; x < (cx + 1) * 16; x++)
     for (let z = cz * 16; z < (cz + 1) * 16; z++) {
     if (collides(world, x + .5, y + .01, z + .5) || !collides(world, x + .5, y - .02, z + .5)) continue;
@@ -31,10 +35,34 @@ function groundedRoofView(world, geometry, [cx, cz], top, aimHeight = .18) {
       const length = Math.hypot(...direction);
       if (length < 4 || length > 12) continue;
       const hit = raycast(world, eye, direction.map(value => value / length), length + .5);
-      if (roofCells.has(hit?.hit?.join(','))) return { stance: [x, y, z], aim: hit.hit };
+      if (!roofCells.has(hit?.hit?.join(','))) continue;
+      if (drawBounds) {
+        const target = hit.hit.map(value => value + .5);
+        const [dx, dy, dz] = target.map((coord, axis) => coord - eye[axis]);
+        const yaw = Math.atan2(dx, dz), pitch = Math.atan2(dy, Math.hypot(dx, dz));
+        const plane = veilreachSideFrustum(veilreachProductionVP({ eye,
+          forward: [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)],
+          right: [-Math.cos(yaw), 0, Math.sin(yaw)],
+          up: [-Math.sin(pitch) * Math.sin(yaw), Math.cos(pitch), -Math.sin(pitch) * Math.cos(yaw)],
+          aspect: 668 / 375, tan: Math.tan(72 * Math.PI / 360) }));
+        if (drawBounds.some(bounds => veilreachOutsideSideFrustum(plane, bounds))) continue;
+      }
+      return { stance: [x, y, z], aim: hit.hit };
     }
   }
   throw Error('No original body-clear grounded view of the upper roof');
+}
+
+function roofInstanceBounds(instances) {
+  const corners = [];
+  for (let offset = 0; offset < instances.length; offset += 9) {
+    const [x, y, z, uEnd, vEnd, , , , mode] = instances.subarray(offset, offset + 9);
+    const p0 = [x, y, z], p2 = [...p0];
+    p2[mode % 9 % 3] = uEnd;
+    p2[Math.floor(mode % 9 / 3)] = vEnd;
+    corners.push(...p0, 0, 0, 0, 0, 0, 0, ...p2, 0, 0, 0, 0, 0, 0);
+  }
+  return veilreachUploadedBounds(corners);
 }
 
 export async function prepareUpperCompactRoofWitness({ dense = false } = {}) {
@@ -138,7 +166,8 @@ async function prepareUpperRoofWitness(expected, seed, fixtureName, requiredAsse
     assert.equal(upload.indices, expected.assembled.indexSha256);
   }
   assert.equal(validateUpperSectionGeometry(mesh.vertices, water, mesh.indices, undefined, mesh.roofInstances), expected.uploadBytes);
-  const view = groundedRoofView(world, geometry, expected.owner, expected.top, expected.ordinaryInputs || expected.instanced ? .5 : .18);
+  const drawBounds = expected.instanced ? [veilreachUploadedBounds(mesh.vertices), roofInstanceBounds(mesh.roofInstances)] : null;
+  const view = groundedRoofView(world, geometry, expected.owner, expected.top, expected.ordinaryInputs ? .5 : .18, drawBounds);
   storage.setItem(SELECTED_SEED_KEY, String(seed));
   setMountainV8Active(raw, true);
   const legacyKey = worldSlotKey(179), legacy = JSON.stringify({ schema: 1, seed: 179, edits: [[42, 64, -42, 3]] });
@@ -148,7 +177,7 @@ async function prepareUpperRoofWitness(expected, seed, fixtureName, requiredAsse
   return { source: source.canonicalId, sourceVersion: source.sourceVersion, seed, generator: VEILREACH_GENERATOR, geometry,
     owner: expected.owner, key: runtimeMeshKey(cx, cz, section), ...view, upload, entries: [...values],
     overlayKey: roof.key, overlaySha256: upperWitnessDigest(overlay), legacyKey, legacy, requiredAssets, opticalReference,
-    instanced: expected.instanced };
+    instanced: expected.instanced, drawBounds };
 }
 
 // Observe the actual installed draw. The offscreen parity replay happens only after this receipt.
