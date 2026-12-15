@@ -59,6 +59,30 @@ const ordinaryCases = [
 const empty = new Float32Array();
 const hash = values => createHash('sha256').update(Buffer.from(values.buffer, values.byteOffset, values.byteLength)).digest('hex');
 
+test('mixed indexed fittings retain ordered terrain, furniture and compact roof at the exact staging cap', () => {
+  const triangles = (material, triangles = 2) => Float32Array.from({ length: triangles * 27 },
+    (_, index) => index % 9 === 8 ? material : (index % 27) / 8);
+  const terrain = triangles(2);
+  const fittings = indexTerrainTriangles([triangles(31)]);
+  const furniture = triangles(0, 1);
+  const roof = indexTerrainTriangles([triangles(9)]);
+  const roofOwner = { chunkNeedsIndex: () => true, compactChunkMesh: () => roof };
+  const assemble = input => composeTerrainMesh(input, roofOwner, empty, furniture, 0, 0, 1, null, fittings);
+  const output = assemble(terrain);
+  const expanded = [];
+  for (const index of output.indices) expanded.push(...output.vertices.subarray(index * 9, index * 9 + 9));
+  assert.deepEqual(expanded, [...terrain, ...triangles(31), ...furniture, ...triangles(9)]);
+  const backing = [terrain, fittings.vertices, fittings.indices, furniture, roof.vertices, roof.indices,
+    output.vertices, output.indices].reduce((total, part) => total + part.buffer.byteLength, 0);
+  const padded = extra => {
+    const input = new Float32Array(terrain.length + (UPPER_STAGE_BYTES - backing) / 4 + extra);
+    input.set(terrain);
+    return input.subarray(0, terrain.length);
+  };
+  assert.deepEqual(assemble(padded(0)), output);
+  assert.throws(() => assemble(padded(1)), UpperTerrainBudgetExceeded);
+});
+
 function positionRoof(geometry, cx, cz, top) {
   const localTop = Math.max(...geometry.map(row => row.at[1]));
   return geometry.map(({ at: [x, y, z], ...row }) => ({ ...row, at: [16 * cx + x, top - localTop + y, 16 * cz + z] }));

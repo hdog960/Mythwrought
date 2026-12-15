@@ -4316,8 +4316,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         for(const section of new Set([y-1,y,y+1].map(runtimeSectionForY))){
           const key=runtimeMeshKey(cx,cz,section);
           if(chunks.has(key))continue;
-          const mesh=meshPlayableChunk(cx,cz,section),water=meshPlayableWater(cx,cz,section,mesh.packedOpaque);
-          if(mesh.packedOpaque){
+          const mesh=meshPlayableChunk(cx,cz,section),water=meshPlayableWater(cx,cz,section,mesh);
+          if(mesh.packedOpaque||mesh.indexedManual14){
             const admission=admitUpperGpuBatch(chunks,[{key,section,...mesh,water}]);
             nearbyIslandTerrain.fit(admission.bytes);
           }
@@ -5135,8 +5135,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const key=runtimeMeshKey(cx,cz,section);
     const fittings=manual14AtChunk(cx,cz,section);
     const upper=section>0?(upperPack5Override??world.pack5Layer?.upperMesh?.(key)):null;
-    return {...composeTerrainMesh(original,pack3.runtime,fittings.opaque,upper,cx,cz,section,fittings.packedOpaque),
-      packedOpaque:fittings.packedOpaque,manualVertices:fittings.vertices,manualInstances:fittings.instances};
+    return {...composeTerrainMesh(original,pack3.runtime,fittings.opaque,upper,cx,cz,section,fittings.packedOpaque,fittings.indexedOpaque),
+      packedOpaque:fittings.packedOpaque,indexedManual14:Boolean(fittings.indexedOpaque),
+      manualVertices:fittings.vertices,manualInstances:fittings.instances};
   }
   function meshPlayableChunk(cx,cz,section,upperPack5Override=null,readBlock){
     const key=runtimeMeshKey(cx,cz,section);
@@ -5148,11 +5149,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   function* prepareNearbyIslandMesh(cx,cz,section){
     const original=yield*prepareChunkMesh(world,cx,cz,section);
     const mesh=finishPlayableMesh(original,cx,cz,section);
-    return {...mesh,water:meshPlayableWater(cx,cz,section,mesh.packedOpaque)};
+    return {...mesh,water:meshPlayableWater(cx,cz,section,mesh)};
   }
-  function meshPlayableWater(cx,cz,section,packedOpaque){
+  function meshPlayableWater(cx,cz,section,mesh){
     const natural=pack2WaterSectionVertices(world,cx,cz,section);
-    return packedOpaque?natural:combineTerrainVertices(natural,manual14AtChunk(cx,cz,section).transparent);
+    return mesh?.packedOpaque||mesh?.indexedManual14?natural:combineTerrainVertices(natural,manual14AtChunk(cx,cz,section).transparent);
   }
   // Synchronous real renderer owner: retain all old loaded entries until
   // the complete upload batch is ready. No awaits, save writes or callbacks
@@ -5209,8 +5210,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const mesh=traceMeasure?
           traceMeasure('cpuOpaqueMesh',()=>meshPlayableChunk(cx,cz,section,null,readBlock)):
           meshPlayableChunk(cx,cz,section,null,readBlock);
-        const water=traceMeasure?traceMeasure('cpuWaterMesh',()=>meshPlayableWater(cx,cz,section,mesh.packedOpaque)):
-          meshPlayableWater(cx,cz,section,mesh.packedOpaque);
+        const water=traceMeasure?traceMeasure('cpuWaterMesh',()=>meshPlayableWater(cx,cz,section,mesh)):
+          meshPlayableWater(cx,cz,section,mesh);
         staged.add({key,cx,cz,section,...mesh,water});
       }
     const ready=publishEditedChunkBatch(staged.finish());
@@ -5226,7 +5227,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     for(const key of affected){
       const [cx,cz,s]=key.slice(4).split(',').map(Number),section=s+1;
       const mesh=meshPlayableChunk(cx,cz,section,next.get(key)??new Float32Array());
-      const water=meshPlayableWater(cx,cz,section,mesh.packedOpaque);
+      const water=meshPlayableWater(cx,cz,section,mesh);
       staged.add({key,cx,cz,section,...mesh,water});
     }
     publishEditedChunkBatch(staged.finish());
@@ -5239,7 +5240,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const cx=chunkCoord(x),cz=chunkCoord(z),key=runtimeMeshKey(cx,cz,section);
     if(!chunks.has(key)&&section<=0)return;
     const mesh=meshPlayableChunk(cx,cz,section);
-    const water=meshPlayableWater(cx,cz,section,mesh.packedOpaque);
+    const water=meshPlayableWater(cx,cz,section,mesh);
     if(section>0)validateUpperSectionGeometry(mesh.vertices,water,mesh.indices,mesh.packedOpaque);
     if(!chunks.has(key)){nearbyIslandTerrain.invalidate([key]);return;}
     publishEditedChunkBatch([{key,cx,cz,section,...mesh,water}]);
@@ -5265,7 +5266,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const staged=createUpperBatchBuilder(key=>chunks.has(key));
     for(const item of unique.values()){
       const mesh=meshPlayableChunk(item.cx,item.cz,item.section);
-      staged.add({...item,...mesh,water:meshPlayableWater(item.cx,item.cz,item.section,mesh.packedOpaque)});
+      staged.add({...item,...mesh,water:meshPlayableWater(item.cx,item.cz,item.section,mesh)});
     }
     const ready=publishEditedChunkBatch(staged.finish());
     nearbyIslandTerrain.invalidate(unique.keys());
@@ -5887,7 +5888,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       try{
         if(section>0)nearbyIslandTerrain.reserveStaging(2*UPPER_SECTION_BYTES);
         const data=meshPlayableChunk(x,z,section);
-        const water=meshPlayableWater(x,z,section,data.packedOpaque);
+        const water=meshPlayableWater(x,z,section,data);
         // Swap physical owners only after their replacement has uploaded.
         const retiring=bufferedSky?planVeilreachRetirement(chunks,wanted,player,
           {section,bytes:section>0?validateUpperSectionGeometry(data.vertices,water,data.indices,data.packedOpaque):

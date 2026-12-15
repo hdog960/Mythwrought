@@ -20,9 +20,26 @@ export function combineTerrainVertices(base, extra) {
 }
 
 /** Assemble the same physical mesh for a proposed settlement and the stock renderer. */
-export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, section, packedOpaque) {
+export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, section, packedOpaque, indexedFittings) {
   const packedSources = packedOpaque ? [packedOpaque.vertices.buffer, packedOpaque.indices.buffer] : [];
-  if (roof?.chunkNeedsIndex(cx, cz, section)) {
+  const roofNeedsIndex = roof?.chunkNeedsIndex(cx, cz, section);
+  if (indexedFittings) {
+    const compactRoof = roofNeedsIndex ? roof.compactChunkMesh?.(cx, cz, section) : null;
+    const roofVertices = !compactRoof && roof?.chunkMesh(cx, cz, section, {
+      maxVertices: roofNeedsIndex ? PACK3_RUNTIME_INDEX_INPUT_LIMIT : PACK3_MAX_ADDED_VERTICES_PER_CHUNK,
+    });
+    // Keep the stock opaque ordering, including the existing packed roof suffix.
+    const parts = [original, roofVertices, fittings, indexedFittings, furniture, compactRoof].filter(Boolean);
+    const sources = new Set(packedSources);
+    for (const part of parts) {
+      if (part instanceof Float32Array) sources.add(part.buffer);
+      else sources.add(part.vertices.buffer).add(part.indices.buffer);
+    }
+    let retainedBytes = 0;
+    for (const source of sources) retainedBytes += source.byteLength;
+    return indexTerrainTrianglesInFinalBuffers(parts, null, outputBytes => requireUpperStaging(retainedBytes + outputBytes));
+  }
+  if (roofNeedsIndex) {
     const compact = roof.compactChunkMesh?.(cx, cz, section);
     const parts = compact ? [original, fittings] :
       [original, roof.chunkMesh(cx, cz, section, { maxVertices: PACK3_RUNTIME_INDEX_INPUT_LIMIT }), fittings];

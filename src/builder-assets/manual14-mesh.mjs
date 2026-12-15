@@ -116,19 +116,21 @@ function geometry(asset,compact=false){
 }
 
 const meshVertices=parts=>(parts.opaque.length+parts.transparent.length)/9;
+function indexedManualOpaque({opaque},constantMaterial=false){
+ let part=indexedOpaqueCache.get(opaque);
+ if(!part){
+  part=indexTerrainTriangles([opaque]);
+  if(constantMaterial)for(let i=8;i<part.vertices.length;i+=9)if(!Object.is(part.vertices[i],MATERIAL_COLOR))
+   throw Error('Invalid opaque Pack 4 material');
+  indexedOpaqueCache.set(opaque,part);
+ }
+ return part;
+}
+
 function indexedPack4Section(entries,parts,inputs,maxVertices,section){
  if(section<=0||inputs>packedOpaqueInputs||
     entries.some(entry=>entry.sourcePack!==4)||parts.some(part=>part.transparent.length))return null;
- const indexed=parts.map(({opaque})=>{
-  let part=indexedOpaqueCache.get(opaque);
-  if(!part){
-   part=indexTerrainTriangles([opaque]);
-   for(let i=8;i<part.vertices.length;i+=9)if(!Object.is(part.vertices[i],MATERIAL_COLOR))
-    throw Error('Invalid opaque Pack 4 material');
-   indexedOpaqueCache.set(opaque,part);
-  }
-  return part;
- });
+ const indexed=parts.map(part=>indexedManualOpaque(part,true));
  const vertices=indexed.reduce((sum,part)=>sum+part.vertices.length/9,0);
  const bytes=vertices*packedOpaqueStride*Float32Array.BYTES_PER_ELEMENT+inputs*Uint16Array.BYTES_PER_ELEMENT;
  if(vertices>maxVertices||bytes>maxVertices*9*Float32Array.BYTES_PER_ELEMENT)return null;
@@ -143,8 +145,20 @@ function sectionGeometry(entries,maxVertices,allowCompactPack1,section){
   vertices=parts.reduce((sum,part)=>sum+meshVertices(part),0);
   compact=true;
  }
- const packed=vertices>maxVertices?indexedPack4Section(entries,parts,vertices,maxVertices,section):null;
- return {vertices:packed?.vertices??vertices,parts,compact,packed};
+ if(vertices<=maxVertices)return {vertices,parts,compact};
+ const packed=indexedPack4Section(entries,parts,vertices,maxVertices,section);
+ if(packed)return {vertices:packed.vertices,parts,compact,packed};
+ const mixed=section>0&&vertices<=packedOpaqueInputs&&entries.some(row=>row.sourcePack===1)&&
+  entries.some(row=>row.sourcePack===4)&&!parts.some(part=>part.transparent.length);
+ if(!mixed)return {vertices,parts,compact};
+ // Removing every fitting must leave a valid original Pack 1 section.
+ const pack1Inputs=parts.reduce((sum,part,i)=>sum+(entries[i].sourcePack===1?part.opaque.length/9:0),0);
+ if(pack1Inputs>maxVertices)return {vertices,parts,compact};
+ const indexed=parts.map((part,i)=>indexedManualOpaque(part,entries[i].sourcePack===4));
+ const storedVertices=indexed.reduce((sum,part)=>sum+part.vertices.length/9,0);
+ const bytes=storedVertices*9*Float32Array.BYTES_PER_ELEMENT+vertices*Uint16Array.BYTES_PER_ELEMENT;
+ if(storedVertices>maxVertices||bytes>maxVertices*9*Float32Array.BYTES_PER_ELEMENT)return {vertices,parts,compact};
+ return {vertices:storedVertices,parts,compact,indexedOpaque:{vertices:storedVertices,inputs:vertices,indexed}};
 }
 
 export function meshManual14Chunk(layer,cx,cz,section=0,{maxVertices=MANUAL14_VERTICES_PER_CHUNK}={}){
@@ -157,24 +171,28 @@ export function meshManual14Chunk(layer,cx,cz,section=0,{maxVertices=MANUAL14_VE
   x>=worldX&&x<worldX+CHUNK_SIZE&&z>=worldZ&&z<worldZ+CHUNK_SIZE&&y>=minY&&y<=maxY);
  const compiled=sectionGeometry(entries,maxVertices,layer.allowCompactPack1===true,section);
  if(compiled.vertices>maxVertices)throw RangeError('Manual 1/4 chunk exceeds bounded iPhone triangle budget');
- if(compiled.packed){
-  const {indexed,inputs,vertices:count}=compiled.packed;
-  const vertices=new Float32Array(count*packedOpaqueStride),indices=new Uint16Array(inputs);
+ const indexedSection=compiled.packed??compiled.indexedOpaque;
+ if(indexedSection){
+  const {indexed,inputs,vertices:count}=indexedSection;
+  const stride=compiled.packed?packedOpaqueStride:9;
+  const vertices=new Float32Array(count*stride),indices=new Uint16Array(inputs);
   let vertexOffset=0,indexOffset=0;
   for(const [index,{at:[x,y,z]}] of entries.entries()){
    const part=indexed[index];
    for(let i=0;i<part.vertices.length;i+=9){
-    const offset=(vertexOffset+i/9)*packedOpaqueStride;
+    const offset=(vertexOffset+i/9)*stride;
     vertices[offset]=part.vertices[i]+x;
     vertices[offset+1]=part.vertices[i+1]+y;
     vertices[offset+2]=part.vertices[i+2]+z;
-    vertices.set(part.vertices.subarray(i+3,i+8),offset+3);
+    vertices.set(part.vertices.subarray(i+3,i+stride),offset+3);
    }
    for(const value of part.indices)indices[indexOffset++]=vertexOffset+value;
    vertexOffset+=part.vertices.length/9;
   }
-  return Object.freeze({opaque:new Float32Array(),transparent:new Float32Array(),packedOpaque:{vertices,indices},
-   instances:entries.length,vertices:count,compactPack1:false,authoringSource:'original-Pack1-pixels-and-Pack4-material-meshes'});
+  const draw=compiled.packed?{packedOpaque:{vertices,indices}}:{indexedOpaque:{vertices,indices}};
+  return Object.freeze({opaque:new Float32Array(),transparent:new Float32Array(),...draw,
+   instances:entries.length,vertices:count,compactPack1:!compiled.packed&&compiled.compact,
+   authoringSource:'original-Pack1-pixels-and-Pack4-material-meshes'});
  }
  for(const [index,asset] of entries.entries()){
   const [x,y,z]=asset.at,parts=compiled.parts[index];

@@ -195,10 +195,10 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
       const [cx, cz, index] = key.slice(4).split(',').map(Number), section = index + 1;
       try {
         const fittings = meshManual14Chunk(manual14.layer, cx, cz, section);
-        if (!fittings.packedOpaque && !upperFurnitureOwners.has(key) && !upperTradeOwners.has(key)) continue;
+        if (!fittings.packedOpaque && !fittings.indexedOpaque && !upperFurnitureOwners.has(key) && !upperTradeOwners.has(key)) continue;
         const original = meshChunk(world, cx, cz, section);
         const { vertices, indices } = composeTerrainMesh(original, pack3?.runtime, fittings.opaque,
-          pack5.layer.upperMesh(key), cx, cz, section, fittings.packedOpaque);
+          pack5.layer.upperMesh(key), cx, cz, section, fittings.packedOpaque, fittings.indexedOpaque);
         const water = combineTerrainVertices(pack2WaterSectionVertices(world, cx, cz, section), fittings.transparent);
         measured.push({ key, bytes: validateUpperSectionGeometry(vertices, water, indices, fittings.packedOpaque) });
       } catch (error) {

@@ -8,8 +8,7 @@ function terrainInputCount(parts) {
   return parts.reduce((sum, part) => sum + part.length / components, 0);
 }
 
-function writeTerrainIndices(parts, indices, vertices) {
-  let written = 0, indexed = 0;
+function writeTerrainIndices(parts, indices, vertices, written = 0, indexed = 0) {
   for (const part of parts) {
     const bits = new Uint32Array(part.buffer, part.byteOffset, part.length);
     const length = part.length / components;
@@ -41,31 +40,52 @@ export function indexTerrainTriangles(parts) {
   return { vertices: vertices.subarray(0, written * components), indices };
 }
 
-/** Allocate only the exact joined draw buffers when the normal staging copy is too costly. */
+/** Join ordinary and indexed triangle spans in source order with bounded draw buffers. */
 export function indexTerrainTrianglesInFinalBuffers(parts, suffix, requireOutputBudget) {
-  const count = terrainInputCount(parts);
-  const indexCount = count + (suffix?.indices.length ?? 0);
-  const minimumBytes = indexCount * Uint16Array.BYTES_PER_ELEMENT + (suffix?.vertices.byteLength ?? 0);
+  const spans = (suffix ? [...parts, suffix] : parts).map(part => {
+    if (part instanceof Float32Array) return { raw: part, count: terrainInputCount([part]) };
+    if (!(part?.vertices instanceof Float32Array) || part.vertices.length % components ||
+        !(part.indices instanceof Uint16Array) || part.indices.length % 3)
+      throw new TypeError('Expected complete indexed terrain triangles');
+    return { packed: part, count: part.indices.length };
+  });
+  const indexCount = spans.reduce((sum, span) => sum + span.count, 0);
+  const elementBytes = indexCount * Uint16Array.BYTES_PER_ELEMENT;
+  const minimumBytes = spans.reduce((sum, span) => sum + (span.packed?.vertices.byteLength ?? 0), elementBytes);
   requireOutputBudget(minimumBytes);
   const indices = new Uint16Array(indexCount);
-  const prefixVertices = writeTerrainIndices(parts, indices);
-  const vertexCount = prefixVertices + (suffix?.vertices.length ?? 0) / components;
-  if (vertexCount > MAX_INDEXED_TERRAIN_VERTICES) throw new RangeError('Indexed terrain section exceeds addressable vertices');
-  requireOutputBudget(minimumBytes + prefixVertices * components * Float32Array.BYTES_PER_ELEMENT);
+  let vertexCount = 0, indexOffset = 0;
+  for (const span of spans) {
+    span.vertexOffset = vertexCount;
+    span.indexOffset = indexOffset;
+    if (span.packed) {
+      const count = span.packed.vertices.length / components;
+      if (vertexCount + count > MAX_INDEXED_TERRAIN_VERTICES)
+        throw new RangeError('Indexed terrain section exceeds addressable vertices');
+      for (const value of span.packed.indices) {
+        if (value >= count) throw new RangeError('Indexed terrain triangle refers to an unavailable vertex');
+        indices[indexOffset++] = vertexCount + value;
+      }
+      vertexCount += count;
+    } else {
+      vertexCount = writeTerrainIndices([span.raw], indices, undefined, vertexCount, indexOffset);
+      indexOffset += span.count;
+    }
+  }
+  requireOutputBudget(elementBytes + vertexCount * components * Float32Array.BYTES_PER_ELEMENT);
   const vertices = new Float32Array(vertexCount * components);
-  let written = 0, indexed = 0;
-  for (const part of parts) {
-    for (let start = 0; start < part.length; start += components) {
-      // A newly assigned index is the next unused vertex in traversal order.
+  for (const { raw, packed, vertexOffset, indexOffset } of spans) {
+    if (packed) {
+      vertices.set(packed.vertices, vertexOffset * components);
+      continue;
+    }
+    let written = vertexOffset, indexed = indexOffset;
+    for (let start = 0; start < raw.length; start += components) {
       if (indices[indexed++] === written) {
-        vertices.set(part.subarray(start, start + components), written * components);
+        vertices.set(raw.subarray(start, start + components), written * components);
         written++;
       }
     }
-  }
-  if (suffix) {
-    vertices.set(suffix.vertices, prefixVertices * components);
-    for (const [index, value] of suffix.indices.entries()) indices[count + index] = prefixVertices + value;
   }
   return { vertices, indices };
 }
