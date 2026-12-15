@@ -22,3 +22,13 @@ node tests/civ-pack3-ordered-strip-bound-native.mjs <pinned-builder> docs/develo
 ~~~
 
 The next scoped experiment is a source-exact sealed interior face audit on the authenticated near-limit roof tiles. Start from current canonical renderer ownership and use an isolated read-only calculation of physical AABB air connectivity. An exact visual reduction must preserve the original source UVs, all collision and selection, and every view after legal surrounding edits. Advance this recovery to installed work only if a genuinely device-native representation and the existing qualification can be demonstrated.
+
+## Sealed interior alternative
+
+The [exact opaque AABB flood](sealed-interior-native.json) tests the 72 preserved north `pack3:023` cells in the closest Forest source section. Each part contributes its physical boxes. The partition contains every box boundary, and external air flows through face-adjacent open subcells from an enclosing padding layer. Existing legitimate underlay contacts remain in effect. The first exact stock asset by itself has zero enclosed empty subcells. The full stocked roof section has zero closed air, zero additional covered quads, and zero partly exposed quads. All 4,026 source quads need their original geometry and UVs, yielding 24,156 ordered inputs at the unchanged 24,000 limit.
+
+The check grants no occlusion from separate source owners. Removing a different editable construction cell cannot uncover geometry omitted by this check because the result omits none. The result provides no basis to alter collision, opacity, UV interpolation, or the reachability of ordinary edits. First execution took 43 ms. Reproduce with the exact checked-in fixture and a new output path.
+
+~~~text
+node tests/civ-pack3-sealed-interior-native.mjs docs/developer-checkpoints/evidence/2026-12-14/pack3-literal-fan-native/forest-stock-fixture.json <new-sealed-report.json>
+~~~
