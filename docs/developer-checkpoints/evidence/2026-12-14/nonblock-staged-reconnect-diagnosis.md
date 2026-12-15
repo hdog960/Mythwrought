@@ -1,0 +1,16 @@
+# Staged offline reconnect diagnosis
+
+The full Chromium job at implementation `72c142de59cd9b0668592f327a07c4ddacb5faaa` completed the previous-good offline load, save check and screenshot. It timed out when that retained tab waited for the repaired `20261214-v1250` controller after network reconnection. The log exposes the failed handshake and the wait location. It provides no request or candidate lifecycle data to distinguish an ineffective update from a failed install. [Original CI job](https://github.com/hdog960/Mythwrought/actions/runs/49425752379/job/152137557935)
+
+The browser fixture and registration matched the historical source at checkpoint 1286 `1cac8a94843fe041c05b9d7b5e91c60c486194bc`. The checked-in worker differed in release constants. The native witness runs that worker against actual on-disk staged shell assets and the browser fixture's simulated version reuse, broken bytes and repair. It supplies controlled fetch and Cache Storage interfaces through Node and records every phase and bank.
+
+| Source | Worker SHA-256 | Staged manifest SHA-256 | Assets | Deliberately broken fetches | Repaired fetches |
+| --- | --- | --- | ---: | ---: | ---: |
+| v1248 | `dbc658a83e71b1faf0d660cd074c38e93efa708d987c745f2c0dbd132ae63461` | `e07d82a1f6dd883847be1fcfe08f8868e771115c092c344de9b9fbcf9ebd388c` | 1,484 | 1,099 | 1,485 |
+| v1254 | `397702ae2b637f9f084df293d261d29a0264b12ce2b767c5476678e0bd27c869` | `69e0eefdacabf226e897a675bbb578ab3c721295a41c997abb84463b1f941ce8` | 1,490 | 1,105 | 1,491 |
+
+Both repaired fixtures installed complete shell banks, verified the cached worker digest and answered the expected version message after a claim. Both rejected version reuse before fetching new bytes and rejected the altered effects asset. Both retained the previous verified bank and the future sentinel. Run `node docs/developer-checkpoints/evidence/2026-12-14/nonblock-staged-reconnect-native.mjs <checkout-path>` from the evidence checkout. The optional argument selects the exact source checkout and defaults to the current directory. The witness uses only Node and produces JSON on stdout.
+
+The harness now verifies the repaired network bytes from the previously offline tab and observes actual update state. A single bounded recheck is available after a resolved request with no observed candidate, because a browser can coalesce equivalent update jobs. An observed redundant candidate remains a terminal failure. The repaired controller must still answer the actual message within the existing 90-second deadline. [Service Worker update scheduling](https://www.w3.org/TR/service-workers/#schedule-job)
+
+Local checks passed with `node --test tests/nonblock-staged-controller.test.mjs tests/ci/nonblock-cache-manifest.test.mjs tests/ci/nonblock-evidence.test.mjs` and `node --check tests/nonblock-cache-recovery-browser.mjs`. Actual Chromium recovery and regression qualification are pending. Run `node tests/nonblock-cache-recovery-browser.mjs` using Playwright 1.58.2, its installed Chromium and a fresh `NONBLOCK_RECOVERY_ARTIFACT_DIR`. The runner starts its own loopback server and context, records the first repair attempt, validates both complete banks and worker digests, and then validates a fresh cold offline load, the future bank and unchanged save bytes.
