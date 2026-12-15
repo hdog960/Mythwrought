@@ -1,16 +1,21 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
+import { basename, join, resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
+import { routePosition } from '../src/civilization/workplace-citizen.mjs';
+import { saveFingerprint } from '../src/persistence.mjs';
 import { describeProceduralSettlement } from '../src/civilization/settlement-identity.mjs';
 import { openVillagePlacementStage } from '../src/civilization/placement-stage.mjs';
 import { walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
-const [fixturePath, seedText, profile, output, ...extra] = process.argv.slice(2);
+const [fixturePath, seedText, profile, output, opticalPath, pictureDirectory, opticalSelection, ...extra] = process.argv.slice(2);
 const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath, SUNSPIRE_MANIFEST_SHA256: manifestSha256 } = process.env;
-assert.ok(fixturePath && profile && output && !extra.length && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin) &&
+const optical = Boolean(opticalPath);
+assert.ok(fixturePath && profile && output && !extra.length && optical === Boolean(pictureDirectory) && (!opticalSelection || optical) && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin) &&
   /^[a-f0-9]{64}$/.test(manifestSha256 ?? ''));
 const release = '20261214-sunspire-private-rc1';
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -36,9 +41,9 @@ const launch = origin + '?alpha-preview';
 let context, page;
 const save = () => writeFile(output, JSON.stringify(report, null, 2) + '\n');
 const began = performance.now();
-async function open(offline) {
-  context = await chromium.launchPersistentContext(profile, { executablePath, offline,
-    viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true });
+async function open(offline, layout = { width: 844, height: 390 }, directory = profile) {
+  context = await chromium.launchPersistentContext(directory, { executablePath, offline,
+    viewport: layout, isMobile: true, hasTouch: true });
   report.browser = context.browser()?.version();
   page = context.pages()[0] ?? await context.newPage();
   page.on('pageerror', error => report.errors.push(error.message));
@@ -53,9 +58,9 @@ async function ready() {
       owner?.site?.site === site && document.querySelector('#scene').dataset.mobWriter === 'active' && { status, owner };
   }, identity, 180000);
 }
-async function stand([x, feet, z]) {
-  await page.evaluate(([x, feet, z]) => window.__mythwroughtTest.teleportCave(
-    Math.floor(x), feet, Math.floor(z), { offsetX: x - Math.floor(x), offsetZ: z - Math.floor(z) }), [x, feet, z]);
+async function stand([x, feet, z], teleportY = feet) {
+  await page.evaluate(([x, teleportY, z]) => window.__mythwroughtTest.teleportCave(
+    Math.floor(x), teleportY, Math.floor(z), { offsetX: x - Math.floor(x), offsetZ: z - Math.floor(z) }), [x, teleportY, z]);
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
   return wait(({ point: [x, feet, z], seed }) => {
     const game = window.__mythwroughtTest, pose = game.m5ObservedPose();
@@ -94,11 +99,163 @@ function verifiedVisit(site) {
   const visit = game?.ordinarySunspireVisit(site);
   return workday?.actor?.grounded && workday.intent === 'teach-in-classroom' && visit && { workday, visit, player: game.m5ObservedPose() };
 }
-try {
-  report.stage = 'verify the isolated stage manifest before launching';
+async function profileStores(profileDirectory) {
+  const files = [];
+  async function visit(directory) {
+    const entries = await readdir(join(profileDirectory, directory), { withFileTypes: true });
+    for (const entry of entries.sort((a,b) => a.name.localeCompare(b.name))) {
+      const path = join(directory, entry.name);
+      if (entry.isDirectory()) await visit(path);
+      else if (entry.isFile()) files.push([path, sha(await readFile(join(profileDirectory, path)))]);
+    }
+  }
+  await visit(join('Default', 'Local Storage', 'leveldb'));
+  await visit(join('Default', 'IndexedDB'));
+  return sha(JSON.stringify(files));
+}
+
+function verifiedSchedule(raw) {
+  const { payload, checksum } = JSON.parse(raw);
+  assert.equal(saveFingerprint(payload), checksum);
+  const { version, id, placement, movement } = JSON.parse(payload);
+  assert.deepEqual([version, id, placement], [1, teacherId, placementSha256]);
+  const { route } = row.courses.workday;
+  assert.ok(routePosition(movement, route[0], [route.slice(1), route.slice(0,-1).reverse()]));
+  return movement;
+}
+
+async function captureOptics() {
+  const packed = await readFile(opticalPath);
+  const planBytes = opticalPath.endsWith('.gz') ? gunzipSync(packed) : packed;
+  const plan = JSON.parse(planBytes);
+  assert.deepEqual([plan.original, plan.version, plan.pairSha256], [row.plot.canonicalId, row.plot.sourceVersion, sha(bytes)]);
+  const views = plan.scopes.find(({ identity: scope }) => scope.site === identity.site);
+  assert.deepEqual([views.identity, views.plot, views.placementSha256, views.pavingSha256], [identity, row.plot, placementSha256, pavingSha256]);
+  const evidence = new URL('../docs/developer-checkpoints/evidence/2026-12-14/', import.meta.url);
+  const facing = row.plot.turns === 0 ? 'north' : 'south';
+  const priorBytes = gunzipSync(await readFile(new URL('original-sunspire-v125601-' + facing + '-stock-cold.json.gz', evidence)));
+  const prior = JSON.parse(priorBytes);
+  assert.deepEqual([sha(priorBytes), prior.identity, prior.original, prior.pass, prior.manifestSha256,
+    prior.cold.exactReceiptsScheduleAndConstruction, prior.fixtureSha256], [views.installedProofSha256, identity, row.plot,
+    true, manifestSha256, true, sha(bytes)]);
+  const captureIds = ['front','rear','entrance-threshold','paved-access','classroom','teacher-area','shared-study','visitor-bench','work-table'];
+  assert.deepEqual(views.captures.map(view => view.id), captureIds);
+  const requested = opticalSelection ? opticalSelection.split(',') : captureIds;
+  assert.ok(new Set(requested).size === requested.length && requested.every(id => captureIds.includes(id)));
+  const oldProfile = resolve(profile);
+  const originalStores = await profileStores(oldProfile);
+  report.stage = 'clone the closed authenticated profile for optical review';
   await save();
-  const response = await fetch(origin + 'nonblock-stage-assets.json');
-  assert.equal(sha(Buffer.from(await response.arrayBuffer())), manifestSha256);
+  const copy = join(await mkdtemp(join(tmpdir(), 'mw-sunspire-optics-')), 'profile');
+  assert.notEqual(resolve(copy), oldProfile);
+  await cp(oldProfile, copy, { recursive: true, force: false, errorOnExist: true,
+    filter: path => !['SingletonLock', 'SingletonCookie', 'SingletonSocket', 'lockfile'].includes(basename(path)) });
+  await mkdir(pictureDirectory);
+  report.scope = 'Read-only optical observations from an isolated copy of the already qualified installed profile';
+  report.visual = { pendingReview: true, priorProofSha256: sha(priorBytes), planSha256: sha(planBytes), viewport: plan.viewport,
+    preset: 'balanced', requested, captures: [] };
+  report.stage = 'reopen the exact installed profile copy disconnected';
+  await save();
+  await open(true, plan.viewport, copy);
+  assert.ok((await page.goto(launch, { waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  report.live = await ready();
+  const before = await readState();
+  assert.deepEqual(before.placed, [placementSha256, pavingSha256]);
+  assert.ok(before.offline);
+  assert.deepEqual([sha(before.placementLedger), sha(before.staffLedger), sha(JSON.stringify(before.world))],
+    [prior.saved.placementLedgerSha256, prior.saved.staffLedgerSha256, prior.saved.constructionSha256]);
+  const beforeWorkday = verifiedSchedule(before.schedule);
+  if (before.schedule !== prior.saved.schedule) {
+    const observation = prior.cold.groundedVisit.workday;
+    assert.deepEqual([observation.id, observation.intent, observation.restored, observation.actor.grounded],
+      [teacherId, 'teach-in-classroom', true, true]);
+    assert.deepEqual([beforeWorkday.shift, beforeWorkday.waypoint, beforeWorkday.position],
+      [0, row.courses.workday.route.length - 2, observation.actor.position]);
+    assert.ok(beforeWorkday.wait > 0);
+  }
+  report.visual.openedSchedule = { sha256: sha(before.schedule), checkpoint: beforeWorkday,
+    matchesStockSave: before.schedule === prior.saved.schedule, matchesPriorTerminalClassroom: before.schedule !== prior.saved.schedule };
+  const mounted = await page.evaluate(({ geometry, doors, road }) => {
+    const game = window.__mythwroughtTest;
+    const mismatch = geometry.filter(({ point, block, asset, variant, orientation }) => {
+      if (game.block(...point) !== block) return true;
+      if (!asset) return false;
+      const fitting = game.manual14Block(...point);
+      return fitting?.asset !== asset || fitting.orientation !== orientation || fitting.variant !== variant;
+    }).slice(0, 10);
+    const badDoors = doors.filter(({ point, block }) => game.block(...point) !== block);
+    const badPaving = road.filter(({ point, block }) => game.block(...point) !== block);
+    return { geometry: geometry.length, fittings: geometry.filter(cell => cell.asset).length, doors: doors.length, paving: road.length,
+      mismatch, badDoors, badPaving };
+  }, views);
+  assert.deepEqual([mounted.mismatch, mounted.badDoors, mounted.badPaving], [[], [], []]);
+  report.visual.mounted = mounted;
+  const outdoors = () => {
+    const { skyClockPhaseMs, skySunAltitude } = document.querySelector('#scene').dataset;
+    return Number(skyClockPhaseMs) >= 720000 && Number(skyClockPhaseMs) < 750000 && Number(skySunAltitude) > .25;
+  };
+  async function daylight(force = false) {
+    if (!force && await page.evaluate(outdoors)) return;
+    if (!await page.locator('#closeHelp').isVisible()) await page.locator('#menu').tap();
+    const advanced = page.locator('#advancedMenu');
+    if (!await advanced.evaluate(menu => menu.open)) await advanced.locator('summary').tap();
+    if (force) await page.locator('#renderPreset').selectOption('balanced');
+    await page.locator('#skySetDay').tap();
+    await page.locator('#closeHelp').tap();
+    await wait(outdoors, undefined, 15000);
+  }
+  await daylight(true);
+  for (const view of views.captures.filter(view => requested.includes(view.id))) {
+    report.stage = 'capture exact Sunspire ' + view.id;
+    report.visual.pending = { id: view.id, stance: view.stance, aim: view.aim };
+    await save();
+    await stand(view.stance, view.teleportY);
+    if (view.id === 'teacher-area') {
+      report.visual.pending.teacher = await wait(({ site, room }) => {
+        const teacher = window.__mythwroughtTest.ordinaryVillageWorkday('teacher', site);
+        const actor = teacher?.actor;
+        return teacher?.restored && teacher.intent === 'prepare-at-teacher-area' && actor?.grounded &&
+          Math.hypot(...actor.position.map((value, axis) => value-room[axis])) < .18 && teacher;
+      }, { site: identity.site, room: teacherArea }, 80000);
+    }
+    await daylight();
+    const frames = await page.evaluate(aim => {
+      window.__mythwroughtTest.aimAtStagedPoint(...aim);
+      return Number(document.querySelector('#scene').dataset.renderedFrames);
+    }, view.aim);
+    const observed = await wait(({ stance, frames, seed }) => {
+      const game = window.__mythwroughtTest, scene = document.querySelector('#scene'), data = scene.dataset;
+      const pose = game.m5ObservedPose(), phase = Number(data.skyClockPhaseMs), sun = Number(data.skySunAltitude);
+      if (navigator.onLine || pose.seed !== seed || !pose.onGround || pose.creative || !game.flightInfo().resident ||
+          Math.hypot(pose.x-stance[0],pose.feet-stance[1],pose.z-stance[2]) >= .06 || Number(data.renderedFrames) <= frames+4 ||
+          Number(data.pendingChunks) !== 0 || !(Number(data.renderedMeshVertices)>0) || data.renderPreset !== 'balanced' ||
+          phase < 720000 || phase >= 750000 || !(sun > .25) || !document.querySelector('#notice').hidden) return null;
+      const { glError, contextLost } = game.mobAcceptanceSnapshot();
+      return { pose, framebuffer:[scene.width,scene.height], phase, sun, pending:Number(data.pendingChunks),
+        vertices:Number(data.renderedMeshVertices), glError, contextLost, faults:game.gpuUploadFaults(), offline:true };
+    }, { stance:view.stance, frames, seed:identity.seed }, 20000);
+    assert.deepEqual(observed.framebuffer, plan.framebuffer);
+    assert.deepEqual([observed.glError, observed.contextLost, observed.faults], [0, false, []]);
+    const filename = view.id + '.png';
+    const image = await page.screenshot({ path: join(pictureDirectory, filename) });
+    report.visual.captures.push({ ...view, observed, filename, sha256: sha(image),
+      ...(report.visual.pending.teacher && { teacher: report.visual.pending.teacher }) });
+    delete report.visual.pending;
+    await save();
+  }
+  const after = await readState();
+  assert.deepEqual({ ...after, schedule: null }, { ...before, schedule: null });
+  const afterWorkday = verifiedSchedule(after.schedule);
+  report.visual.closingSchedule = { sha256:sha(after.schedule), checkpoint:afterWorkday, cloneProgressed:after.schedule!==before.schedule };
+  assert.equal(await profileStores(oldProfile), originalStores);
+  assert.deepEqual(report.errors, []);
+  report.visual.exactOriginalSaveAndReceiptStores = originalStores;
+  report.visual.exactCloneTerrainAndReceiptReadback = true;
+  report.stage = 'original Sunspire optical views captured for individual review';
+  report.pass = true;
+}
+
+async function qualifyStock() {
   await open(false);
   report.stage = 'install the private scope with the unchanged production catalog';
   await save();
@@ -185,6 +342,15 @@ try {
   assert.deepEqual(report.errors, []);
   report.stage = 'original Sunspire teacher and grounded classroom visit verified with exact offline cold readback';
   report.pass = true;
+}
+
+try {
+  report.stage = 'verify the isolated stage manifest before launching';
+  await save();
+  const response = await fetch(origin + 'nonblock-stage-assets.json');
+  assert.equal(sha(Buffer.from(await response.arrayBuffer())), manifestSha256);
+  if (optical) await captureOptics();
+  else await qualifyStock();
 } catch (error) {
   report.failure = error.message;
   if (page && !page.isClosed()) {
