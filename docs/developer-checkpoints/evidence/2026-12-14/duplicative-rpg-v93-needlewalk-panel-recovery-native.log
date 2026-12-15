@@ -83,3 +83,13 @@ Node v26.15.0 commands:
 
 After tightening the live projection to the in-flight accepted outcome reference,
 the exact focused panel regression passed 1/1 again in 9.701 s.
+
+Additional exact fault run after 7aef0046:
+  node --test tests/duplicative-rpg-needlewalk-panel.test.mjs
+  1/1 passed. Node v26.15.0, 8.267 s total.
+The model refused the second physical removal. The first was restored, all nine
+cells stayed sealed and no renderer invalidation escaped; the eight authoritative
+GI2 rows were already durably accepted. Recovery in the same process retried the
+original pending outcome, opened exactly the nine cells, then hit the original
+induced final checkpoint failure. The existing cold checks subsequently reopened
+with one reveal, preserved GI2 bytes, and recovered the historical opening.

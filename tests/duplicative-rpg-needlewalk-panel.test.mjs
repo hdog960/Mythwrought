@@ -21,7 +21,7 @@ test('the exact original Register panel survives the final checkpoint failure an
   assert.equal(registerReceipts.length, 8);
   assert.equal(remove.length, 9);
 
-  let armAbort = false, aborted = 0;
+  let armAbort = false, aborted = 0, rejectedCell;
   const {indexedDB, databases} = nativeJournalDatabases({abortPut(database, table, key, value) {
     if (!armAbort || database !== 'mythwrought-duplicative-rpg-checkpoints-v1' || table !== 'heads' ||
         key !== String(seed) || value.current.runtime.pending !== null) return false;
@@ -36,7 +36,18 @@ test('the exact original Register panel survives the final checkpoint failure an
   Object.defineProperty(globalThis, 'IDBKeyRange', {configurable: true, value: {bound: (lower, upper) => ({lower, upper})}});
   const changed = [];
   const stock = {indexedDB, seed, changed: (dimension, cell) => changed.push([dimension, cell]),
-    openNative: () => new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)))};
+    openNative() {
+      const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+      const set = world.set.bind(world);
+      world.set = (x, y, z, id, rotation) => {
+        if (id === BLOCK.AIR && rejectedCell && [x, y, z].every((coordinate, axis) => coordinate === rejectedCell[axis])) {
+          rejectedCell = null;
+          return false;
+        }
+        return set(x, y, z, id, rotation);
+      };
+      return world;
+    }};
   const firstLifeDb = 'mythwrought-duplicative-rpg-life-v1:' + seed + ':1:' + GAMEPLAY_DB;
   const readLedger = () => databases.get(firstLifeDb).get(GAMEPLAY_STORE)
     .get(JSON.stringify(JSON.stringify(['world:' + seed, generator, layoutDigest])));
@@ -87,9 +98,21 @@ test('the exact original Register panel survives the final checkpoint failure an
     assert.equal(mine.ok, false);
     assert.match(mine.reason, /concealed stone panel is sealed/);
     assert.equal(owner.interaction()?.source, reveal.request.source);
+    rejectedCell = remove[1];
+    await assert.rejects(owner.use(), /authored Needlewalk panel could not be opened/);
+    assert.equal(rejectedCell, null);
+    assert.ok(slot.paused);
+    assert.deepEqual(board(), original);
+    assert.deepEqual(edits(), []);
+    assert.deepEqual(changed, []);
+    const acceptedBytes = readLedger();
+    assert.deepEqual(JSON.parse(acceptedBytes).receipts, registerReceipts);
+    owner.dispose();
+    owner = null;
     armAbort = true;
-    await assert.rejects(owner.use(), /Checkpoint transaction aborted/);
+    await assert.rejects(open(), /Checkpoint transaction aborted/);
     assert.equal(aborted, 1);
+    assert.equal(readLedger(), acceptedBytes);
     assert.ok(slot.paused);
     assert.deepEqual(edits(), expectedEdits);
     assert.deepEqual(board(), Array(9).fill(BLOCK.AIR));
