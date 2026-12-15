@@ -1,0 +1,187 @@
+{
+  "status": "Read-only terrain pilot selection from exact recorded failures. No changed terrain or newly qualified outcome.",
+  "authority": "8cd67173",
+  "analyzedFromCanonicalHead": "72c142de59cd9b0668592f327a07c4ddacb5faaa",
+  "historicalImplementation": "288f9b284ce2078051a2db4aa13c95fe9bcc4cdc",
+  "historicalCatalogVersions": 184,
+  "currentCatalogVersionsAtAnalysis": 193,
+  "cityScope": {
+    "site": "civ:surface-v1:-1763390187:0:-1",
+    "seed": -1763390187,
+    "generator": "mythwrought-world-ascension-v120",
+    "biome": "desert",
+    "class": "city",
+    "district": 2,
+    "center": [
+      510,
+      8,
+      -305
+    ]
+  },
+  "evidence": {
+    "originalCounts": {
+      "path": "ordinary-neg1763390187-city-v1227-district-reconciliation.json",
+      "sha256": "ebad2d7fb1ed620e2e51999a66e17956c41305a49fa13857ad2333676f8b5539"
+    },
+    "exactOriginalRun": {
+      "path": "ordinary-neg1763390187-city-v1227-district-2-native.json.gz",
+      "sha256": "5ec462ff17d02d9133a582fec90e5853d9032d34bf079798924918c5dbe7c4ba"
+    },
+    "laterIndependentPlacementAndReservationCheck": {
+      "path": "ordinary-neg1763390187-city-v1232-catalog-district-2-housing-constraint.json",
+      "sha256": "9680961a37be343e125b0971113c31b2096dc8a54b99a52ca7ef2339bc663085"
+    },
+    "protectedResidenceControl": {
+      "path": "ordinary-neg1763390187-city-v1239-house-014-keeps-residence-native.json",
+      "sha256": "12db8c909b1e6eb7c0375d0eae85685aa5aa19f91d82c96df1d9cd6cade49c63"
+    },
+    "protectedTempleControl": {
+      "path": "ordinary-neg1763390187-city-v1238-house-014-keeps-temple-native.json",
+      "sha256": "a8322d81fee57b004b3b17a2eb97a4d3105b75037589e6c7fdaae79eb0415849"
+    }
+  },
+  "historicalResult": {
+    "state": "incomplete-settlement",
+    "elapsedMs": 170570,
+    "nativeMs": 145068,
+    "geometryReads": 20,
+    "builtPlots": 18,
+    "requiredPlots": 20,
+    "plottedBeds": 27,
+    "requiredBeds": 32,
+    "missingRequiredFunctions": [],
+    "jointNaturalStreetVerified": false,
+    "admissions": 0
+  },
+  "cases": [
+    {
+      "canonicalId": "r1:house:desert:large:014",
+      "sourceVersion": "ccf35219cc0a4e18aee71b75cb6ae6b35118b59244d4839581da7ee7869c1756",
+      "eligibleCityOrientations": [
+        1
+      ],
+      "historical": {
+        "searches": 40,
+        "centers": 320,
+        "attempts": 25295,
+        "refusals": {
+          "foundation-depth": 6099,
+          "surface-rise": 14700,
+          "plot-surface": 4431,
+          "foundation-budget": 53,
+          "plot-reserved": 11
+        },
+        "indexedRefusals": 25204,
+        "fits": 1
+      },
+      "pilotUse": "Missing residence. Terrain depth and rise, overall volume, and conflicts with reserved houses and sacred space are independently measurable."
+    },
+    {
+      "canonicalId": "r1:house:desert:large:018",
+      "sourceVersion": "cb08671cb1d2b7a4a6254c19eb2da2b080e64bf9c94d5f1eee1586ca2fc76b8e",
+      "eligibleCityOrientations": [
+        1
+      ],
+      "historical": {
+        "searches": 42,
+        "centers": 336,
+        "attempts": 40701,
+        "refusals": {
+          "foundation-depth": 11018,
+          "surface-rise": 14834,
+          "foundation-budget": 436,
+          "plot-surface": 13436,
+          "plot-reserved": 734,
+          "housing-reservation-displacement": 60,
+          "road": 179,
+          "entrance": 4
+        },
+        "indexedRefusals": 39463
+      },
+      "pilotUse": "Missing residence with separate excavation and approach opportunities and 60 protected-placement displacement refusals."
+    },
+    {
+      "canonicalId": "r2:temple:desert:medium:03",
+      "sourceVersion": "02915ecd13b4a53e0048f1f0b67128841a5c19e243cd0107adc0c42abece9f98",
+      "eligibleCityOrientations": [
+        0
+      ],
+      "historical": {
+        "searches": 1,
+        "centers": 8,
+        "attempts": 400,
+        "refusals": {
+          "road": 48,
+          "entrance": 101,
+          "foundation-depth": 55,
+          "plot-reserved": 123,
+          "plot-surface": 72
+        },
+        "fits": 1,
+        "indexedRefusals": 105
+      },
+      "pilotUse": "Heterogeneous approach control. Preserve its already identified functional plot and its actual religious service."
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:018",
+      "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+      "eligibleCityOrientations": [
+        3
+      ],
+      "historical": {
+        "searches": 5,
+        "centers": 40,
+        "attempts": 410,
+        "refusals": {
+          "road": 90,
+          "entrance": 20,
+          "surface-rise": 220,
+          "foundation-depth": 75
+        },
+        "fits": 5,
+        "indexedRefusals": 235
+      },
+      "pilotUse": "Heterogeneous access control with independent entrance, road and support observations."
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:003",
+      "sourceVersion": "97cb15f6c6689bb2677a1756cf707cae1dc9eb9657f52e0801e6c55d578824b8",
+      "eligibleCityOrientations": [
+        0
+      ],
+      "historical": {
+        "searches": 13,
+        "centers": 104,
+        "attempts": 8424,
+        "refusals": {
+          "plot-render-budget": 6772,
+          "unconnected-plot": 11,
+          "plot-surface": 437,
+          "surface-rise": 535,
+          "foundation-depth": 194,
+          "road": 14,
+          "plot-reserved": 461
+        },
+        "indexedRefusals": 1166,
+        "screenedPoseRefusals": 6772
+      },
+      "pilotUse": "Renderer control. Report its renderer refusals separately from support and street-access preparation."
+    }
+  ],
+  "firstComparison": [
+    "Take the untouched original v120 save and the same already approved current source cohort. Run the existing City entry with identical seed, area, orientation, search budget, original class rules and current implementation. Use the natural-only mode as the live baseline because historical runtime and admissions have changed.",
+    "Toggle only the authorized structural preparation in an isolated draft, with matching search/cold setup and the same protected footprints, cave and dungeon volumes, landmarks, authoring reservations and player edits. Keep standard mount, section, grounding, occupational route, population and release criteria.",
+    "Compare distinct attempted and accepted origins, rejection classes, excavation/fill volume and touched columns, actual native elapsed time and recovered exact placement/paving/service receipts. Dedupe repeated poses by identity for any speed claim and record fallback attempts independently.",
+    "An authentic partial mounting success does not add a whole City or an original catalog approval. Only report a new qualified City after ordinary stock journey, required legal connected roads and services, exact population and cold reopening."
+  ],
+  "baselineCommand": "node tools/civilization/audit-ordinary-village-cohort.mjs <NEW_JSON> desert 1 0 --production --class=city --count=20 --seed=-1763390187 --region=0,-1 --city-site=2",
+  "blockersKeptIndependent": [
+    "A historical small sealed room, foundation total or noisy slope bucket cannot authorize changing protected cells. The current owner must independently adjudicate each proposed preparation before writing.",
+    "Historical large :014 and :018 independent private mounts preserved three rooms each; both original physical packages are known viable without changing source, but independently accepted footprints overlap existing things under the strongest retained cohort.",
+    "Keep structural renderer and reservation displacement failures distinct. A successful grade does not upgrade either or reduce the per-owner section and recovery gates."
+  ],
+  "actualNewDesignEligible": 0,
+  "actualNewNativeQualified": 0,
+  "actualNewInstalledQualified": 0,
+  "actualNewProductionAdmitted": 0
+}
