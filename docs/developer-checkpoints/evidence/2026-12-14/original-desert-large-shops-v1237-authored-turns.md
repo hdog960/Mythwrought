@@ -46,3 +46,9 @@ node tests/civ-original-desert-shop-geometry-browser.mjs $nativeReport 'r2:books
 ```
 
 The corresponding jeweler identity is `r2:jeweler:desert:large:03`. Both still need an installed geometry run, reviewed visuals and original service registration before their individual production decisions.
+
+## Shared staffed commerce owner
+
+The current receiving implementation binds Duneleaf Open Folio Bookshop and Brassscarab Twin Court Jeweler to the same grounded shop and commerce owner that serves the prior two medium shops. It uses each frozen native route, its rotated public counter and separate workday stock. Duneleaf sells the existing travel volume from its authored travel shelf. Brassscarab's original scarab display supplies the Desert Scarab Ornament. Both retain the existing staffed delivery, wallet, inventory and atomic purchase rules. Stock is unavailable before the owner reaches the counter. Admission and natural offering remain separate from this service binding.
+
+`node --test tests/civilization-original-rotated-desert-shops.test.mjs tests/civ-commerce-inventory.test.mjs` passed all seven checks in 16.370 seconds. All four exact saved placements reopened, matched the original Pack 5 fixtures and workday positions, refused north for both original rotated sources, and kept the saved world unchanged. The commerce checks include an independent source stock policy and a single inventory definition per item. The installed receiving runner now accepts the exact compressed stage artifacts and uses the source transform for the real public stance. The two existing medium-shop production reports retain their scope.

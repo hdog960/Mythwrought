@@ -67,6 +67,50 @@ export const originalDesertShopWorkplaces = [
     ],
     intents: {"travel": ["walk-to-sales-counter", "return-to-stockroom"], "rest": ["staff-jewelry-counter", "inspect-finished-jewelry"]},
   },
+  {
+    key: 'duneleaf', canonicalId: 'r2:bookshop:desert:large:03',
+    sourceVersion: '40b64ff1de62f7367694ce1d67c8e882ae63141bdcbe6beae4ab7de9b799df2c',
+    turns: 2, extents: { x: 45, z: 37 }, building: 'Duneleaf Open Folio Bookshop',
+    displayName: 'Bookseller', occupation: 'bookseller', appearance: 'aw:root-archivist',
+    floor: BLOCK.WOOD, publicCell: [17, 2, 7], publicShift: 0,
+    stockPolicyRevision: wares.get('r2:bookshop:desert:large:03').policy,
+    fixtures: [
+      { asset: 'pack5:086', at: [17, 2, 6], orientation: 0, variant: 'ledger-service' },
+      { asset: 'pack5:084', at: [4, 2, 18], orientation: 0, variant: 'scholar-oak-stack' },
+      { asset: 'pack5:084', at: [24, 2, 33], orientation: 0, variant: 'scholar-oak-stack' },
+    ],
+    route: [
+      [20, 2, 31], [19, 2, 31], [19, 2, 30], [19, 2, 29], [19, 2, 28], [19, 2, 27],
+      [19, 2, 26], [19, 2, 25], [20, 2, 25], [20, 2, 24], [20, 2, 23], [20, 2, 22],
+      [20, 2, 21], [20, 2, 20], [20, 2, 19], [20, 2, 18], [20, 2, 17], [20, 2, 16],
+      [20, 2, 15], [20, 2, 14], [20, 2, 13], [20, 2, 12], [19, 2, 12], [18, 2, 12],
+      [18, 2, 11], [18, 2, 10], [18, 2, 9], [18, 2, 8], [18, 2, 7], [18, 2, 6], [18, 2, 5], [17, 2, 5],
+    ],
+    intents: { travel: ['walk-to-sales-counter', 'return-to-stockroom'],
+      rest: ['staff-bookshop-counter', 'bind-original-folios'] },
+  },
+  {
+    key: 'brassscarab', canonicalId: 'r2:jeweler:desert:large:03',
+    sourceVersion: '938d47d21100f8ba1a9ae14271ba0524a11e4680e241ec2cd29cb812cb64f8e4',
+    turns: 1, extents: { x: 42, z: 37 }, building: 'Brassscarab Twin Court Jeweler',
+    displayName: 'Jeweler', occupation: 'jeweler', appearance: 'aw:seed-trader',
+    floor: BLOCK.WOOD, publicCell: [14, 2, 7], publicShift: 0,
+    stockPolicyRevision: wares.get('r2:jeweler:desert:large:03').policy,
+    fixtures: [
+      { asset: 'pack5:086', at: [14, 2, 6], orientation: 0, variant: 'ledger-service' },
+      { asset: 'pack5:087', at: [20, 2, 5], orientation: 0, variant: 'stepped-market-tray' },
+      { asset: 'pack5:086', at: [32, 2, 27], orientation: 0, variant: 'ledger-service' },
+    ],
+    route: [
+      [9, 2, 21], [10, 2, 21], [11, 2, 21], [12, 2, 21], [13, 2, 21], [14, 2, 21],
+      [15, 2, 21], [16, 2, 21], [17, 2, 21], [17, 2, 20], [17, 2, 19], [17, 2, 18],
+      [17, 2, 17], [18, 2, 17], [18, 2, 16], [18, 2, 15], [18, 2, 14], [18, 2, 13],
+      [18, 2, 12], [17, 2, 12], [16, 2, 12], [15, 2, 12], [15, 2, 11], [15, 2, 10],
+      [15, 2, 9], [15, 2, 8], [15, 2, 7], [15, 2, 6], [15, 2, 5], [14, 2, 5],
+    ],
+    intents: { travel: ['walk-to-sales-counter', 'return-to-stockroom'],
+      rest: ['staff-jewelry-counter', 'polish-original-jewelry'] },
+  },
 ];
 
 export async function openOriginalDesertShops(ports, receipts) {

@@ -1,8 +1,15 @@
-// The original Ochreprint shelves carry travel volumes. The original
-// Ochrefacet counter sells wares from the bead and pendant displays.
+const desertTravelVolume = Object.freeze({
+  id: 'artifice:material:desert-travel-volume', name: 'Desert Travel Volume', stackMax: 16,
+});
+
+// Each shop owns its workday stock. Both original bookshops have travel shelves.
 export const originalShopWares = Object.freeze([
   Object.freeze({ canonicalId: 'r2:bookshop:desert:medium:04', policy: 'adventure:ad6:ochreprint-workday-v1',
-    item: Object.freeze({ id: 'artifice:material:desert-travel-volume', name: 'Desert Travel Volume', stackMax: 16 }), capacity: 8 }),
+    item: desertTravelVolume, capacity: 8 }),
   Object.freeze({ canonicalId: 'r2:jeweler:desert:medium:04', policy: 'adventure:ad6:ochrefacet-workday-v1',
     item: Object.freeze({ id: 'artifice:material:desert-bead-strand', name: 'Desert Bead Strand', stackMax: 16 }), capacity: 8 }),
+  Object.freeze({ canonicalId: 'r2:bookshop:desert:large:03', policy: 'adventure:ad6:duneleaf-workday-v1',
+    item: desertTravelVolume, capacity: 8 }),
+  Object.freeze({ canonicalId: 'r2:jeweler:desert:large:03', policy: 'adventure:ad6:brassscarab-workday-v1',
+    item: Object.freeze({ id: 'artifice:material:desert-scarab-ornament', name: 'Desert Scarab Ornament', stackMax: 16 }), capacity: 8 }),
 ]);

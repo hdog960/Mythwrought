@@ -2,11 +2,16 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
+import { gunzipSync } from 'node:zlib';
+import { originalDesertShopWorkplaces } from '../src/civilization/original-desert-shop-workplaces.mjs';
+import { originalShopWares } from '../src/civilization/original-shop-wares.mjs';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
+import { tradePlacementTransform } from '../src/civilization/trade-materializer.mjs';
 import { storageForVillageImage } from '../tools/civilization/village-plot-replay.mjs';
 
 const [terrainPath, canonicalId, output] = process.argv.slice(2);
-const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath } = process.env;
+const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
+  CIV_ORIGINAL_SHOP_RELEASE: expectedRelease, CIV_ORIGINAL_SHOP_MANIFEST_SHA256: expectedManifest } = process.env;
 assert.ok(terrainPath && canonicalId && output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const terrain = JSON.parse(await readFile(terrainPath));
@@ -15,10 +20,28 @@ assert.ok(row?.accepted.interiors.publicCell || row?.accepted.interiors.workday?
 const forestBath = terrain.site?.biome === 'enchanted-forest';
 if (forestBath) assert.equal(row.accepted.interiors.occupation, 'bath-attendant');
 const shop = Boolean(row.accepted.interiors.workday);
+const contract = shop && originalDesertShopWorkplaces.find(entry => entry.canonicalId === canonicalId);
+const shopWare = shop && originalShopWares.find(entry => entry.canonicalId === canonicalId);
+if (shop) {
+  assert.equal(row.sourceVersion, contract?.sourceVersion);
+  assert.equal(row.accepted.turns, contract.turns);
+  assert.ok(shopWare);
+}
+if (shop && contract.turns) assert.ok(expectedRelease && expectedManifest, 'Rotated shops require the exact installed manifest');
+if (expectedManifest) {
+  const manifest = await fetch(new URL('nonblock-stage-assets.json', origin));
+  assert.ok(manifest.ok);
+  assert.equal(sha(Buffer.from(await manifest.arrayBuffer())), expectedManifest);
+}
 const at = local => local.map((coordinate, axis) => coordinate + row.accepted.origin[axis]);
-const proof = shop ? { route: row.accepted.interiors.workday.route.map(at), publicCell: at(row.accepted.interiors.workday.visitor.cell) } :
+const proof = shop ? { route: row.accepted.interiors.workday.route.map(at),
+  publicCell: tradePlacementTransform(contract, row.accepted)(row.accepted.interiors.workday.visitor.cell) } :
   row.accepted.interiors;
-const record = await readFile(terrainPath + '.' + canonicalId.replaceAll(':', '-') + '.stage.json', 'utf8');
+const recordPath = terrainPath + '.' + canonicalId.replaceAll(':', '-') + '.stage.json';
+const record = await readFile(recordPath, 'utf8').catch(async error => {
+  if (error.code !== 'ENOENT') throw error;
+  return gunzipSync(await readFile(recordPath + '.gz')).toString('utf8');
+});
 assert.equal(sha(record), row.accepted.stageSha256);
 const identity = villagePlacementStageScope(record);
 const { stage } = openVillagePlacementStage(record, identity);
@@ -28,6 +51,7 @@ const entries = Array.from({ length: saved.length }, (_, index) => {
   return [key, saved.getItem(key)];
 });
 const report = { identity, canonicalId, sourceVersion: row.sourceVersion, stageSha256: row.accepted.stageSha256,
+  ...(expectedManifest && { manifestSha256: expectedManifest }),
   scope: forestBath ? 'Representative installed Forest bathhouse on original generated terrain' :
     'Representative installed City workplace on original generated terrain', stage: 'install the exact workplace candidate', errors: [] };
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -58,6 +82,7 @@ try {
   await write();
   await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' });
   report.release = await page.locator('meta[data-mw-release]').getAttribute('content');
+  if (expectedRelease) assert.equal(report.release, expectedRelease);
   assert.equal(await page.evaluate(async () => {
     const { ensureM5OfflineCache } = await import('/src/manual-biomes/m5-offline-registration.mjs');
     return (await ensureM5OfflineCache()).supported;
@@ -131,8 +156,8 @@ try {
       if (venue) {
         const merchant = await venue.openCommerce();
         const quote = await merchant?.requestQuote('buy');
-        require(quote?.ok && quote.totalUnits === 120, 'The original grain quote did not verify');
-        require((await merchant.submitTrade({ quoteId: quote.quoteId, offerId: 'buy' })).committed, 'The original grain purchase failed');
+        require(quote?.ok && quote.totalUnits === 120, 'The original merchant quote did not verify');
+        require((await merchant.submitTrade({ quoteId: quote.quoteId, offerId: 'buy' })).committed, 'The original purchase failed');
         trade = { wallet: merchant.readWallet(), stock: merchant.readInventory().stock };
       }
       pose = poseAt(proof.route[0]);
@@ -149,13 +174,12 @@ try {
   const before = await coldRead(report.workday);
   const receipts = JSON.parse(before.ledger).receipts;
   if (shop || proof.occupation === 'barn-worker') {
-    const itemId = shop ? (canonicalId.includes(':bookshop:') ? 'artifice:material:desert-travel-volume' :
-      'artifice:material:desert-bead-strand') : 'artifice:material:threshed-grain';
+    const itemId = shop ? shopWare.item.id : 'artifice:material:threshed-grain';
     assert.deepEqual([report.workday.trade.wallet, report.workday.trade.stock[itemId]], [880, 1]);
     report.output = receipts.find(row => row.request.source === 'civ:commerce:restock');
     report.purchase = receipts.find(row => row.request.source === 'civ:commerce:action');
     assert.equal(JSON.parse(report.output.outcome).merchantId, canonicalId);
-    assert.equal(JSON.parse(report.purchase.outcome).quantity, 1);
+    assert.deepEqual([JSON.parse(report.purchase.outcome).itemId, JSON.parse(report.purchase.outcome).quantity], [itemId, 1]);
   }
   assert.equal((await page.reload({ waitUntil: 'domcontentloaded' }))?.fromServiceWorker(), true);
   assert.deepEqual(await coldRead(report.workday), before);

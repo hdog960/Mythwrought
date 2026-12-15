@@ -35,7 +35,11 @@ const { catalog, packet, geometry } = await openOriginalServiceProduction(produc
 const { createTradeFixtureContract } = await import(pathToFileURL(resolve(builder, 'tools/building-pool/fixture-placement-contracts.mjs')));
 const entries = [], payloads = new Map();
 let archiveReads = 0;
-for (const contract of originalDesertShopWorkplaces) {
+// This packet's two reports and representative optical review cover the
+// historically admitted medium storefronts only.
+const mediumShops = originalDesertShopWorkplaces.filter(({ canonicalId }) => canonicalId.includes(':medium:'));
+assert.equal(mediumShops.length, 2);
+for (const contract of mediumShops) {
   const { canonicalId, sourceVersion, turns, route, publicCell } = contract;
   const original = sources.get(canonicalId);
   assert.equal(original.version, sourceVersion);
