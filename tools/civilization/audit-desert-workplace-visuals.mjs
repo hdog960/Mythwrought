@@ -19,15 +19,18 @@ const [builder, output, ...options] = process.argv.slice(2);
 const supplement = options.includes('--supplement'), rearOnly = options.includes('--rear'), entranceOnly = options.includes('--entrance');
 const nextPair = options.includes('--duneshift-dunewave');
 const nextEntrances = options.includes('--duneshift-dunewave-entrances');
-const scopedOptions = ['--supplement', '--rear', '--entrance', '--duneshift-dunewave', '--duneshift-dunewave-entrances'];
-const scopes = [supplement, rearOnly, entranceOnly, nextPair, nextEntrances].filter(Boolean).length;
+const saffronacre = options.includes('--saffronacre-duneshift');
+const scopedOptions = ['--supplement', '--rear', '--entrance', '--duneshift-dunewave',
+  '--duneshift-dunewave-entrances', '--saffronacre-duneshift'];
+const scopes = [supplement, rearOnly, entranceOnly, nextPair, nextEntrances, saffronacre].filter(Boolean).length;
 const transfers = options.filter(value => !scopedOptions.includes(value));
 const [transfer] = transfers;
 assert.ok(builder && output && scopes <= 1 && transfers.length <= 1 && options.length === transfers.length + scopes,
   'Pass BUILDER OUTPUT and optionally one visual scope plus a verified geometry transfer directory');
 const evidence = new URL('../../docs/developer-checkpoints/evidence/2026-12-14/', import.meta.url);
-const fixturePath = new URL(nextPair || nextEntrances ? 'original-duneshift-dunewave-copperfold-joint-native-stage.json.gz' :
-  'original-sunbreak-sunharp-copperfold-joint-native-stage.json.gz', evidence);
+const fixturePath = new URL(saffronacre ? 'original-duneshift-dunewave-saffronacre-joint-native-stage.json.gz' :
+  nextPair || nextEntrances ? 'original-duneshift-dunewave-copperfold-joint-native-stage.json.gz' :
+    'original-sunbreak-sunharp-copperfold-joint-native-stage.json.gz', evidence);
 const intrinsicPath = new URL('mythwrought-v1198-original-hearth-runtime-binding-final-native.json.gz', evidence);
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const [fixture, intrinsic, { builderHead, builderTree, inherited, sources }] = await Promise.all([
@@ -135,8 +138,18 @@ if (entranceProof) {
 const entranceCamera = entranceProof && {
   [entranceProof.source.canonicalId]: { entrance: entranceProof.candidate, interiors: [] },
 };
-const selectedCameras = entranceCamera || (nextEntrances ? nextEntranceCameras : nextPair ? nextPairCameras :
-  rearOnly ? rearCamera : supplement ? supplementalCameras : cameras);
+const duneshiftId = 'r1:farm-barn:desert:small:002';
+const saffronacreCameras = {
+  [duneshiftId]: {
+    front: { stance: [-1151.5, 13, 1046.5], aim: [-1153, 18.7, 1080], width: .8 },
+    rear: { stance: [-1151.5, 10, 1121.5], aim: [-1153, 18.7, 1090.45], width: .8 },
+    entrance: { stance: [-1151.5, 13, 1046.5], opening: [-1154, 11, 1070], aim: [-1153.5, 10.28, 1066] },
+    interiors: nextPairCameras[duneshiftId].interiors.map(([purpose, [x, y, z]]) =>
+      [purpose, [x - 2500, y - 2, z - 3167]]),
+  },
+};
+const selectedCameras = entranceCamera || (saffronacre ? saffronacreCameras : nextEntrances ? nextEntranceCameras :
+  nextPair ? nextPairCameras : rearOnly ? rearCamera : supplement ? supplementalCameras : cameras);
 const originals = await Promise.all(stage.plots.filter(plot => selectedCameras[plot.canonicalId]).map(async plot => {
   const { canonicalId, sourceVersion, turns } = plot;
   const contract = originalDesertHearthWorkplaces.find(row => row.canonicalId === canonicalId);
@@ -213,15 +226,17 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
   }
   const owner = ([x, y, z]) => runtimeMeshKey(chunkCoord(x), chunkCoord(z), runtimeSectionForY(y));
   const exterior = ['front', 'rear'].filter(id => camera[id]).map(id => {
-    const { stance, aim, width, opening } = camera[id];
-    grounded(stance);
-    const [x, y, z] = stance;
+    const { stance: requested, aim, width, opening } = camera[id];
+    const [x, requestedY, z] = requested;
     const bearing = readSettlementPlotBearing(world, Math.floor(x), Math.floor(z), 'desert');
+    const y = saffronacre ? bearing?.topY + 1 : requestedY;
+    const stance = [x, y, z];
+    grounded(stance);
     assert.ok(bearing && !bearing.water && y === bearing.topY + 1);
     let sightlines = facadeTargets(id === 'front').map(target => ({ aim: target, firstHit: hit(stance, target) }))
       .filter(({ firstHit }) => firstHit && originalCells.has(firstHit.join(',')));
     let residentOwners;
-    if (nextPair) {
+    if (nextPair || saffronacre) {
       const stock = new Set(planHeightStream(world, { x, feet: y, z }, chunkWindow(x, z).map(row => ({ ...row, section: 0 })))
         .map(row => runtimeMeshKey(row.cx, row.cz, row.section)));
       sightlines = sightlines.filter(({ firstHit }) => stock.has(owner(firstHit)));
@@ -232,7 +247,7 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
     const xs = sightlines.map(({ firstHit }) => firstHit[0]);
     const span = (Math.max(...xs) - Math.min(...xs)) / (blueprint.footprint.width - 1);
     assert.ok(sightlines.length >= 3 && span >= width, plot.canonicalId + ' ' + id + ' original facade coverage was ' + span);
-    if (supplement || rearOnly || nextPair) assert.ok(withinCameraFrame(stance, aim, blueprint.placements.map(cell => center(at(cell.at)))),
+    if (supplement || rearOnly || nextPair || saffronacre) assert.ok(withinCameraFrame(stance, aim, blueprint.placements.map(cell => center(at(cell.at)))),
       'The full authored structure needs margin inside the actual game frame');
     let doorway;
     if (opening) {
@@ -258,8 +273,8 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
     assert.equal(world.get(...opening), BLOCK.AIR);
     assert.equal(world.get(...solidSourceSupport), BLOCK.STONE);
     exterior.push({ id: 'entrance', stance, aim, visiblePaving: road, threshold: opening });
-  } else if (nextEntrances) {
-    const { stance, opening } = camera.entrance;
+  } else if (nextEntrances || saffronacre) {
+    const { stance, opening, aim: requestedAim } = camera.entrance;
     const [x, y, z] = opening, [cameraX, cameraY, cameraZ] = stance;
     const bearing = readSettlementPlotBearing(world, Math.floor(cameraX), Math.floor(cameraZ), 'desert');
     assert.ok(bearing && !bearing.water && cameraY === bearing.topY + 1);
@@ -269,13 +284,14 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
     const support = [x, y - 1, z], supportFace = [x + .5, y - .015, z - .015];
     assert.ok(originalCells.has(support.join(',')), 'The threshold support must belong to the original source');
     assert.deepEqual([world.get(...opening), world.get(...support)], [BLOCK.AIR, BLOCK.STONE]);
-    const aim = [x + .5, y + .46, z + .15];
+    const openingAim = [x + .5, y + .46, z + .15];
+    const aim = requestedAim ?? openingAim;
     const eye = [cameraX, cameraY + 1.55, cameraZ];
     function visible(point) {
       const ray = point.map((value, axis) => value - eye[axis]);
       return withinCameraFrame(stance, aim, [point], .84) && !raycast(world, eye, ray, Math.hypot(...ray) - .015);
     }
-    assert.ok(visible(aim) && visible(supportFace), 'The actual opening and support face must be clear');
+    assert.ok(visible(openingAim) && visible(supportFace), 'The actual opening and support face must be clear');
     const aperture = [.22, .5, .78].flatMap(a => [.08, .25, .55, .76].map(b => [x + a, y + b, z + .5])).filter(visible);
     assert.ok(aperture.length >= 8 && aperture.some(point => point[1] === y + .08),
       'The lower part of the original doorway must be visibly clear');
@@ -284,7 +300,8 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
     assert.ok(stock.has(owner(opening)) && stock.has(owner(support)), 'The actual threshold must reside in the stock render plan');
     const visibleRoad = stage.road.filter(({ at: point, state }) => {
       const [rx, ry, rz] = point;
-      if (state.id !== VILLAGE_ROAD_PAVING_ID || Math.abs(rx - x) > 12 || rz >= z || rz < z - 27 || !stock.has(owner(point))) return false;
+      if (state.id !== VILLAGE_ROAD_PAVING_ID || Math.abs(rx - x) > (saffronacre ? 16 : 12) || rz >= z || rz < z - 27 ||
+          !stock.has(owner(point))) return false;
       assert.deepEqual(world.getPack2State(...point), state);
       return visible([rx + .5, pavedRoadPosition(world, rx, ry + 1, rz).feet + .015, rz + .5]);
     }).map(row => row.at);
@@ -311,7 +328,7 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
     const aim = center(fixture.at);
     assert.deepEqual(hit(stance, aim), fixture.at);
     let clearCorners;
-    if (supplement || nextPair) {
+    if (supplement || nextPair || saffronacre) {
       const [x, y, z] = fixture.at;
       const points = [.2, .8].flatMap(a => [.15, .85].flatMap(b => [.2, .8].map(c => [x + a, y + b, z + c])));
       for (const point of points) assert.deepEqual(hit(stance, point), fixture.at, id + ': original fixture is obscured');
@@ -327,7 +344,7 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
 const report = {
   status: 'native capture locations verified', pendingCanonicalReview: true, productionQualified: false, scope, builderHead, builderTree,
   ...(supplement && { supplemental: true }), ...(rearOnly && { rearOnly: true }),
-  ...(nextEntrances && { nextPairEntrances: true }),
+  ...(nextEntrances && { nextPairEntrances: true }), ...(saffronacre && { saffronacreDuneshift: true }),
   ...(entranceOnly && { entranceOnly: true, entranceEvidenceSha256: sha(entranceBytes) }),
   fixtureSha256: sha(fixture), placementSha256: sha(placement), pavingSha256: sha(paving),
   archiveReads: originals.filter(row => row.archiveRead).length, selections,
