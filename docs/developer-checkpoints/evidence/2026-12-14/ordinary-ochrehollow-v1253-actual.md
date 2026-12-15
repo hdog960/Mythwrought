@@ -107,3 +107,12 @@ node tools/civilization/audit-ordinary-production-entry.mjs --cold-cohort "$fixt
 
 - Exact recovered stage pair SHA-256 `0f357c2e399827882cc134fa3c71a69622c6a81c1c72cde1735de2942e607b05`.
 - Fresh native stock cold cohort SHA-256 `e7786f9a90f03bea855a30bafebcc84fe4f4256e7e69763563fbe990ffb7648a`.
+
+## Exact v1253 installed stock and cold qualification
+
+The original stock profile reopened at spawn offline and walked the 1,251 grounded return stops in 859,418 ms. The run matched both reconstructed stock stage digests and all eight original placements, observed the same 12 citizens, followed 19 public-road stops, and discovered Ochrehollow. At the original counters, Redwash sold a twig for 120 coins and bought it back for 80, and Datewind's grounded worker completed a grain cycle before the player bought the original grain for 120 coins. The remaining wallet was 840 coins. The player reached Saffron Court's original staffed warm room and used it. A cold offline reopen preserved both receipts, the full exact service ledger, the village and bath map markers, and all 12 citizens. The runner exited 0 with zero observed browser page errors.
+
+The unchanged strict settlement checker accepted this individual Desert Village candidate with eight plots, seven roads, 12 citizens, 1,526 grounded stops and 259 visited chunks. The earlier Copperfold site uses the same seed. Ochrehollow covers a separate region and adds a site, while the independent-seed count remains unchanged. [Installed acceptance](ordinary-ochrehollow-v1253-installed-acceptance.json.gz) · [Selective strict intake](ordinary-ochrehollow-v1253-strict-intake.json)
+
+- Installed raw SHA-256 `6370e9be57003c56f68ddf34c80cc30a9545295e6016398940512de954a77963`.
+- Installed archive SHA-256 `6831f1bf99f3644059c82435152249da499e3af41194c7acbb6fc7e48af7a9b4`.
