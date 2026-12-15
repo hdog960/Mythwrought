@@ -99,11 +99,12 @@ async function openProcess(offline) {
   return page;
 }
 async function installedState(page) {
-  return page.evaluate(async ({ identity, key, markerId, historical }) => {
+  return page.evaluate(async ({ identity, key, markerId, historical, expectedImage }) => {
     const [{ combinedVillagePlacementScope, inspectCombinedVillagePlacement }, { GAMEPLAY_DB, GAMEPLAY_STORE },
-      { mountainV8Storage, V8_STORAGE_PREFIX }, { NAVIGATION_LANDMARK_STORAGE_PREFIX }] = await Promise.all([
+      { mountainV8Storage, V8_STORAGE_PREFIX }, { NAVIGATION_LANDMARK_STORAGE_PREFIX }, { readVillagePlacementSave }] = await Promise.all([
       import('/src/civilization/service-placement.mjs'), import('/src/age-of-integration/gameplay-transactions.mjs'),
       import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'), import('/src/navigation00/navigation-observation-catalog.mjs'),
+      import('/src/civilization/placement-save-repair.mjs'),
     ]);
     const host = { indexedDB, identity, isCurrent: () => true, includePaving: true };
     const receipt = await inspectCombinedVillagePlacement(host);
@@ -121,12 +122,14 @@ async function installedState(page) {
     const storage = mountainV8Storage(localStorage), markKey = NAVIGATION_LANDMARK_STORAGE_PREFIX + identity.seed;
     const saved = storage.getItem(key), map = storage.getItem(markKey) ?? localStorage.getItem(markKey);
     const game = window.__mythwroughtTest;
-    return { receipts: [receipt.placementSha256, receipt.pavedStageSha256], historicalUnchanged: localStorage.getItem(historical.key) === historical.bytes,
+    const image = readVillagePlacementSave(storage, identity.seed, { includePack3: Object.hasOwn(expectedImage, 'pack3') });
+    return { verifiedOwners: Object.keys(expectedImage).filter(owner => JSON.stringify(image[owner]) === JSON.stringify(expectedImage[owner])),
+      receipts: [receipt.placementSha256, receipt.pavedStageSha256], historicalUnchanged: localStorage.getItem(historical.key) === historical.bytes,
       landmark: map ? JSON.parse(map).marks.find(row => row.id === markerId) ?? null : null,
       schedule: saved ? JSON.parse(JSON.parse(saved).payload) : null, gpuErrors: game.gpuUploadFaults(),
       journalActions: JSON.parse(ledger).receipts.map(row => row.request.source), offline: !navigator.onLine,
       terrain: game.fourBiomeProfile(), acceptance: game.ordinaryVillageAcceptance(identity.site) };
-  }, { identity, key: scheduleKey, markerId: marker.id, historical });
+  }, { identity, key: scheduleKey, markerId: marker.id, historical, expectedImage: stage.staged });
 }
 async function waitForOwner(page) {
   await page.waitForFunction(({ identity, worker }) => {
@@ -138,6 +141,7 @@ async function waitForOwner(page) {
 const assertReadback = state => {
   assert.ok(state.offline && state.historicalUnchanged);
   assert.deepEqual(state.receipts, expected);
+  assert.deepEqual(state.verifiedOwners, Object.keys(stage.staged));
   assert.deepEqual(state.gpuErrors, []);
   assert.deepEqual(state.acceptance.citizens, [workday.id]);
   assert.equal(state.acceptance.tradeAvailable, false);
