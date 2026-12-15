@@ -347,7 +347,7 @@ async function craftHalflightAshlarBrush(advanced, inventory, proof) {
 
   report.stage = 'craft the original 25-tick Ashlar Brush with exact stock inputs';
   await openFrontierInventory(advanced);
-  await inventory.getByText('1 ? Bellfloat Thread', { exact: true }).waitFor();
+  await inventory.getByText('1 \u00d7 Bellfloat Thread', { exact: true }).waitFor();
   assert.ok(await craft.isEnabled());
   await craft.tap();
   const crafted = await receipt(gathering, row => row.request.source === recipe.id);
@@ -356,7 +356,7 @@ async function craftHalflightAshlarBrush(advanced, inventory, proof) {
   const outcome = JSON.parse(crafted.outcome);
   assert.deepEqual(outcome.ingredients, ingredients);
   assert.deepEqual(outcome.outputs, outputs);
-  await inventory.getByText('1 ? Ashlar Brush', { exact: true }).waitFor();
+  await inventory.getByText('1 \u00d7 Ashlar Brush', { exact: true }).waitFor();
   assert.ok(await craft.isDisabled());
   const final = JSON.parse(await read(gathering));
   const expected = { ...stock(gathered), [brush]: 1 };
@@ -376,7 +376,7 @@ async function verifyAshlarBrushCold(advanced, inventory, proof) {
   assert.equal(await block(proof.supportCell), proof.support);
   assert.equal(createHash('sha256').update(await halflightTerrain()).digest('hex'), proof.terrainSha256);
   await openFrontierInventory(advanced);
-  await inventory.getByText('1 ? Ashlar Brush', { exact: true }).waitFor();
+  await inventory.getByText('1 \u00d7 Ashlar Brush', { exact: true }).waitFor();
   assert.ok(await inventory.getByRole('button', { name: 'Craft Ashlar Brush', exact: true }).isDisabled());
   await closeHelp();
   proof.offline = { exactGatheringBytes: true, exactTerrain: true, exactHistoricalSave: true, ashlarBrushVisible: true };
