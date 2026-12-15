@@ -451,4 +451,103 @@ export const originalDesertHearthWorkplaces = [
       rest: ['attend-bathing-court', 'attend-changing-room'],
     },
   },
+  {
+    "key": "r1-farm-barn-desert-large-001",
+    "canonicalId": "r1:farm-barn:desert:large:001",
+    "sourceVersion": "49a7f293703bb405fd9d4b423ee415f90b0d9f146c26831516b67edc46531344",
+    "turns": 0,
+    "extents": {
+      "x": 29,
+      "z": 31
+    },
+    "building": "Oasiscourt Three-Wing Granary",
+    "displayName": "Oasiscourt Three-Wing Granary Barn Worker",
+    "occupation": "barn-worker",
+    "appearance": "aw:seed-trader",
+    "routeOffset": [
+      [
+        14.5,
+        1,
+        15.5
+      ],
+      [
+        14.5,
+        1,
+        14.5
+      ],
+      [
+        14.5,
+        1,
+        13.5
+      ],
+      [
+        14.5,
+        1,
+        12.5
+      ],
+      [
+        14.5,
+        1,
+        11.5
+      ],
+      [
+        14.5,
+        1,
+        10.5
+      ],
+      [
+        14.5,
+        1,
+        9.5
+      ],
+      [
+        14.5,
+        1,
+        8.5
+      ],
+      [
+        14.5,
+        1,
+        7.5
+      ],
+      [
+        15.5,
+        1,
+        7.5
+      ],
+      [
+        15.5,
+        1,
+        6.5
+      ],
+      [
+        15.5,
+        1,
+        5.5
+      ],
+      [
+        15.5,
+        1,
+        4.5
+      ]
+    ],
+    "publicCell": [
+      14,
+      1,
+      4
+    ],
+    "floor": 3,
+    "publicShift": 0,
+    "intents": {
+      "travel": [
+        "walk-to-grain-reception",
+        "return-to-grain-store"
+      ],
+      "rest": [
+        "attend-grain-reception",
+        "work-in-grain-store"
+      ]
+    },
+    "stockPolicyRevision": "adventure:ad6:r1-farm-barn-desert-large-001-grain-v1"
+  },
 ];
