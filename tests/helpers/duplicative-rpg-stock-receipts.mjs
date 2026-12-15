@@ -1,5 +1,5 @@
-export function readStockFrontierReceipts(page, seed, lifetime, generation = 'frontier-survival-v1') {
-  return page.evaluate(async ({ seed, lifetime, generation }) => {
+export function readStockFrontierReceipts(page, seed, lifetime, generation = 'frontier-survival-v1', includeRequest = false) {
+  return page.evaluate(async ({ seed, lifetime, generation, includeRequest }) => {
     const [{ duplicativeLifePorts }, { GAMEPLAY_DB, GAMEPLAY_STORE }] = await Promise.all([
       import('/src/duplicative-rpg/stock-world-slots.mjs'), import('/src/age-of-integration/gameplay-transactions.mjs'),
     ]);
@@ -20,10 +20,10 @@ export function readStockFrontierReceipts(page, seed, lifetime, generation = 'fr
         transaction.oncomplete = () => resolve(query.result);
       });
       return JSON.parse(stored).receipts.map(({ request, claim, revision, outcome }) => ({
-        source: request.source, claim, revision, outcome: JSON.parse(outcome),
+        source: request.source, claim, revision, outcome: JSON.parse(outcome), ...(includeRequest && {request}),
       }));
     } finally { database.close(); }
-  }, { seed, lifetime, generation });
+  }, { seed, lifetime, generation, includeRequest });
 }
 
 export function readRecordedQuestRows(page, seed, questId, sealed = false) {

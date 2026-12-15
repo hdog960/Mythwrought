@@ -8,6 +8,7 @@ import { TICKS_PER_SECOND } from '../src/duplicative-rpg/session.mjs';
 import { aimStockVoxel, overlandStops, walkStockStop } from './helpers/aetherwilds-stock-walk.mjs';
 import { readCheckpointLifecycle, verifyCheckpointLifecycle } from './helpers/duplicative-rpg-checkpoint-lifecycle.mjs';
 import { readRecordedQuestRows, readRecordedVoxelRows, readStockFrontierReceipts } from './helpers/duplicative-rpg-stock-receipts.mjs';
+import { armRushCheckpointAbort, readRushCheckpointAbort, readStockRushCheckpoint } from './helpers/duplicative-rpg-stock-rush-recovery.mjs';
 
 const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
   DUPLICATIVE_STOCK_REPORT: output, DUPLICATIVE_STOCK_PROFILE: directory,
@@ -55,9 +56,9 @@ assert.equal(Boolean(crewReplayFile && !chapterResumeFile), Boolean(crewGroundFi
 assert.equal(Boolean(wedgeGroundFile), Boolean(wedgeUpperFile));
 assert.ok(!wedgeGroundFile || mode === 'duplicative-rpg' && !replayFile && !groundFile && !resumeFile && damageFixture === 'goblin');
 assert.ok(!wedgeResumeFile || wedgeGroundFile);
-assert.ok(!rushGoal || ['approach', 'acquire'].includes(rushGoal) && mode === 'duplicative-rpg' && groundFile &&
+assert.ok(!rushGoal || ['approach', 'acquire', 'recover'].includes(rushGoal) && mode === 'duplicative-rpg' && groundFile &&
   !resumeFile && !hollowFile && !replayFile && !wedgeGroundFile && !damageFixture && !verifyBuild && !verifyWindcut);
-assert.ok(!rushResumeFile || rushGoal === 'acquire' && !expectedInstalledRelease);
+assert.ok(!rushResumeFile || ['acquire', 'recover'].includes(rushGoal) && !expectedInstalledRelease);
 const journey = groundFile && await Promise.all([groundFile, upperFile].map(async file => JSON.parse(await readFile(file))));
 let windRideEnvironment;
 if (verifyWindRide) {
@@ -246,18 +247,14 @@ async function verifySingleRush() {
   }, {seed, cell: rushRoute.cell, rushId: GLEAMSTEP_RUSH_ID});
   assert.equal(report.rushAim.actualSupport, report.rushAim.expectedSupport, 'Original authored rush support must be intact');
   assert.ok(report.rushAim.accepted, 'The stock ray must hit the exact rush before mining');
+  if (rushGoal === 'recover') return verifyRushPendingRecovery();
+
   report.stage = 'gather the original Gleamstep rush once through the stock control';
   const acquisition = await gatherRush(true);
   assert.equal(await readRushBlock(), 0);
   assert.ok(acquisition.revision > report.rushApproach.revision);
   const owner = await acceptedRush(1);
-  const rows = await readRecordedVoxelRows(page, seed, rushRoute.cell);
-  assert.equal(rows.length, 1);
-  const [recorded] = rows;
-  assert.deepEqual(recorded.receipt.outcome, { cell: rushRoute.cell, before: GLEAMSTEP_RUSH_ID, after: 0 });
-  assert.deepEqual(recorded.receipt.inventory, [[plantFiber, { count: 1 }]]);
-  const { source, claim, revision } = recorded.receipt.provenance;
-  assert.deepEqual({ source, claim, revision }, { source: owner.source, claim: owner.claim, revision: owner.revision });
+  const recorded = await recordedStockRush(owner);
   report.rushAcquired = { acquisition, owner, recorded };
   report.saved = await saveActiveLifetime();
   report.stage = 'reopen the exact stock rush outcome entirely offline';
@@ -277,6 +274,76 @@ async function verifySingleRush() {
   assert.deepEqual(await readRecordedVoxelRows(page, seed, rushRoute.cell), [recorded]);
   assert.equal(await historicalBytes(), historical);
   assert.equal(await page.evaluate(() => navigator.onLine), false);
+}
+
+async function recordedStockRush(owner) {
+  const rows = await readRecordedVoxelRows(page, seed, rushRoute.cell);
+  assert.equal(rows.length, 1);
+  const [recorded] = rows;
+  assert.deepEqual(recorded.receipt.outcome, {cell: rushRoute.cell, before: GLEAMSTEP_RUSH_ID, after: 0});
+  assert.deepEqual(recorded.receipt.inventory, [[plantFiber, {count: 1}]]);
+  const {source, claim, revision} = recorded.receipt.provenance;
+  assert.deepEqual({source, claim, revision}, {source: owner.source, claim: owner.claim, revision: owner.revision});
+  return recorded;
+}
+
+async function verifyRushPendingRecovery() {
+  report.stage = 'interrupt only the final temporal save after the original rush owner accepts';
+  await save();
+  await armRushCheckpointAbort(page, seed, rushRoute.cell, report.rushApproach.revision);
+  await page.locator('#dig').tap();
+  await wait(() => window.__stockRushCheckpointAbort?.aborted === true, null, 30000);
+  await page.getByText(/gathering could not be saved/).waitFor({timeout: 30000});
+  const abort = await readRushCheckpointAbort(page);
+  const staged = await readStockRushCheckpoint(page, seed);
+  const owner = await acceptedRush(1);
+  const ownerRows = () => readStockFrontierReceipts(page, seed, 1, undefined, true);
+  const exactOwner = await ownerRows();
+  const live = await page.evaluate(() => window.__mythwroughtTest.duplicativeStatus());
+  report.rushInterrupted = {abort, staged, owner: exactOwner, live};
+  await save();
+  assert.equal(exactOwner.length, 1);
+  assert.deepEqual(staged.pending.request, exactOwner[0].request);
+  assert.deepEqual(staged.pending, abort.pending);
+  assert.equal(staged.clock, staged.pending.at);
+  assert.equal(staged.revision, abort.stagedRevision);
+  assert.deepEqual(staged.active, abort.stagedActive);
+  assert.equal(staged.activeSha256, abort.stagedSha256);
+  assert.equal(abort.attemptedActive.count, staged.active.count + 1);
+  assert.deepEqual(await readRecordedVoxelRows(page, seed, rushRoute.cell), []);
+  assert.equal(live.paused, true);
+  assert.equal(await historicalBytes(), historical);
+
+  async function reopenPendingRush() {
+    assert.ok((await page.reload({waitUntil: 'domcontentloaded'}))?.fromServiceWorker());
+    assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), report.release);
+    const status = await wait(({revision, item}) => {
+      const game = window.__mythwroughtTest, state = game?.duplicativeStatus();
+      return state?.revision === revision && !state.paused && state.inventory[item] === 1 &&
+        game.duplicativeActor(state.player.id)?.inventory[item]?.count === 1 && state;
+    }, {revision: abort.attemptedRevision, item: plantFiber}, 60000);
+    const checkpoint = await readStockRushCheckpoint(page, seed);
+    assert.equal(checkpoint.revision, abort.attemptedRevision);
+    assert.equal(checkpoint.pending, null);
+    assert.deepEqual(checkpoint.original, staged.original);
+    assert.equal(checkpoint.clock, staged.clock);
+    assert.deepEqual(checkpoint.active, abort.attemptedActive);
+    assert.equal(checkpoint.activeSha256, abort.attemptedSha256);
+    const recorded = await recordedStockRush(owner);
+    assert.equal(recorded.at, staged.clock);
+    assert.deepEqual(await ownerRows(), exactOwner);
+    assert.equal(await readRushBlock(), 0);
+    assert.equal(await historicalBytes(), historical);
+    assert.equal(await page.evaluate(() => navigator.onLine), false);
+    return {status, checkpoint, recorded};
+  }
+  report.stage = 'recover the original pending rush receipt through the disconnected stock worker';
+  await save();
+  report.rushRecovered = await reopenPendingRush();
+  report.stage = 'verify a second disconnected boot makes no duplicate rush write';
+  await save();
+  report.rushReopenedAgain = await reopenPendingRush();
+  assert.deepEqual(report.rushReopenedAgain.checkpoint, report.rushRecovered.checkpoint);
 }
 
 async function combatDeath() {
@@ -1150,6 +1217,7 @@ try {
   assert.deepEqual(report.errors, []);
   report.stage = rushGoal === 'approach' ? 'stock original rush approach saved without gathering' :
     rushGoal === 'acquire' ? 'stock original rush acquisition, receipts and offline voxel recovery verified' :
+    rushGoal === 'recover' ? 'stock original rush recovered its exact pending receipt once through two offline boots' :
     chapterReplay ? `stock ${replayChapter.name} historical outcomes and offline recovery verified` :
     wedge ? 'stock Bound Wedge gathering, equipment and historical recovery verified' :
     hollow ? 'stock Under the Crown progression and offline recovery verified' :

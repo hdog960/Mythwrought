@@ -443,12 +443,13 @@ test('current player uses native physics and only accepted motion reveals column
 function nativeStockFixture({seed = 179, generator = CURRENT_GENERATOR} = {}) {
   // Model the IndexedDB request boundary and cloning of checkpoint metadata.
   // This case keeps one active life and does not read the completed-life store.
-  let head;
+  let head, abortFinal = false;
   const indexedDB = {
     open() {
       const request = {result: {
         close() {},
         transaction() {
+          let write;
           const tx = {
             objectStore(name) {
               if (name === 'lives') return {};
@@ -459,11 +460,19 @@ function nativeStockFixture({seed = 179, generator = CURRENT_GENERATOR} = {}) {
                   queueMicrotask(() => lookup.onsuccess());
                   return lookup;
                 },
-                put(value) { head = structuredClone(value); },
+                put(value) { write = structuredClone(value); },
               };
             },
           };
-          setImmediate(() => tx.oncomplete());
+          setImmediate(() => {
+            if (abortFinal && write?.previous?.runtime?.pending && write.current.runtime.pending === null) {
+              abortFinal = false;
+              tx.onabort();
+              return;
+            }
+            if (write) head = write;
+            tx.oncomplete();
+          });
           return tx;
         },
       }};
@@ -472,7 +481,7 @@ function nativeStockFixture({seed = 179, generator = CURRENT_GENERATOR} = {}) {
     },
   };
   const openNative = () => new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
-  return {indexedDB, seed, openNative};
+  return {indexedDB, seed, openNative, abortFinalCheckpoint() { abortFinal = true; }};
 }
 
 test('cold stock recovery refuses a missing checkpoint database without creating it', async () => {
@@ -702,7 +711,7 @@ test('stock retries earlier accepted GI2 outcomes without changing current inven
   }
 });
 
-test('stock recovery completes a previously accepted Frontier voxel projection in the same lifetime', async () => {
+async function verifyStockRushRecovery(interruptCheckpoint) {
   const settings = nativeStockFixture({seed: 1775983142, generator: WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR});
   const live = await openStockDuplicativeWorld({...settings, create: true});
   const checkpoint = await openCheckpointStore(settings.indexedDB, 'mythwrought-duplicative-rpg-checkpoints-v1');
@@ -719,7 +728,7 @@ test('stock recovery completes a previously accepted Frontier voxel projection i
   });
   const request = {actorId: 'player', source: 'harvest:foraging:gleamstep-rush', sourceRevision: '0',
     attemptId: 'frontier-harvest-refused-projection', expectedRevision: 0, evidence: '{}'};
-  let projections = 0, recovered;
+  let projections = 0, recovering = live, reopened;
   const binding = {ledger: 'gi2:frontier-gathering', owner: {
     commit: input => transition('commit', input), recover: input => transition('recover', input),
     read: () => transition('read'),
@@ -727,13 +736,14 @@ test('stock recovery completes a previously accepted Frontier voxel projection i
     return {domain: 'gather', operation: 'base-voxel', outcome: result, inventory: [['fiber', {count: JSON.parse(state).fiber}]]};
   }, project({outcome: {cell, after}}) {
     projections++;
-    if (projections === 1) throw Error('Original harvested cell refused projection');
-    assert.ok(live.world.set(...cell, after));
+    if (!interruptCheckpoint && projections === 1) throw Error('Original harvested cell refused projection');
+    assert.ok(recovering.world.set(...cell, after));
   }};
   try {
     const initial = live.session.checkpoint();
-    await assert.rejects(live.commitOwner(binding, request), /refused projection/);
-    assert.equal(live.world.get(...cell), before);
+    if (interruptCheckpoint) settings.abortFinalCheckpoint();
+    await assert.rejects(live.commitOwner(binding, request), interruptCheckpoint ? /transaction aborted/ : /refused projection/);
+    assert.equal(live.world.get(...cell), interruptCheckpoint ? BLOCK.AIR : before);
     assert.equal(live.paused, true);
     assert.equal(transition('read').revision, 1);
     const accepted = live.session.checkpoint();
@@ -741,23 +751,40 @@ test('stock recovery completes a previously accepted Frontier voxel projection i
     assert.deepEqual(staged.runtime.pending.request, request);
     assert.deepEqual(staged.state, initial.state);
 
-    assert.equal((await live.recoverOwner(binding)).receipt.revision, 1);
-    assert.equal(live.world.get(...cell), BLOCK.AIR);
+    if (interruptCheckpoint) {
+      live.close();
+      recovering = await openStockDuplicativeWorld(settings);
+      assert.equal(recovering.revision, staged.revision);
+      assert.equal(recovering.paused, true);
+      assert.equal(recovering.world.get(...cell), before);
+    }
+    assert.equal((await recovering.recoverOwner(binding)).receipt.revision, 1);
+    assert.equal(recovering.world.get(...cell), BLOCK.AIR);
     assert.equal(projections, 2);
-    assert.equal(live.paused, false);
-    assert.deepEqual(live.session.checkpoint(), accepted);
-    assert.equal(live.session.actorState(1).inventory.get('fiber').count, 1);
-    recovered = await openStockDuplicativeWorld(settings);
-    assert.equal(recovered.world.get(...cell), BLOCK.AIR);
-    assert.equal(recovered.paused, false);
-    assert.deepEqual(recovered.session.checkpoint(), accepted);
+    assert.equal(recovering.paused, false);
+    assert.equal(recovering.revision, staged.revision + 1);
+    assert.deepEqual(recovering.session.checkpoint(), accepted);
+    assert.equal(recovering.session.actorState(1).inventory.get('fiber').count, 1);
+    recovering.close();
+    reopened = await openStockDuplicativeWorld(settings);
+    assert.equal(reopened.world.get(...cell), BLOCK.AIR);
+    assert.equal(reopened.paused, false);
+    assert.deepEqual(reopened.session.checkpoint(), accepted);
+    assert.equal((await checkpoint.load(String(settings.seed))).runtime.pending, null);
     assert.equal(transition('read').revision, 1);
   } finally {
-    recovered?.close();
+    reopened?.close();
+    if (recovering !== live) recovering.close();
     checkpoint.close();
     live.close();
   }
-});
+}
+
+test('stock recovery completes a previously accepted Frontier voxel projection in the same lifetime',
+  () => verifyStockRushRecovery(false));
+
+test('stock cold recovery captures the original pending rush after the final checkpoint transaction aborts',
+  () => verifyStockRushRecovery(true));
 
 test('stock can recover the same GI2 attempt after both owner replies are unavailable', async () => {
   const settings = nativeStockFixture();
