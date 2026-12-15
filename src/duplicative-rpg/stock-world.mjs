@@ -213,6 +213,12 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
     get inputBlocked() { return this.paused || driver.backlog; },
     get session() { return session; },
     readWorldTimeMs: () => Math.floor(session.worldTime / 1000),
+    // Reobserve the same physical witness while its own accepted input is paused.
+    authorizesOwnerRead(ledger, request) {
+      return Boolean(request && busy && !closed && !session.fault && !driver.backlog && pending?.ledger === ledger &&
+        pending.at === session.clock && pending.lifetime === session.player.id &&
+        JSON.stringify(immutableJSON(request)) === JSON.stringify(pending.request));
+    },
     movementState: driver.movementState,
     step(input, budget) {
       return !this.paused && driver.step(input, budget);

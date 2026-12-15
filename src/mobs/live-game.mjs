@@ -76,7 +76,8 @@ export function createLiveMobSession({
   initialHealth=100,
   sourceRevision,canonicalRoster,trackNaturalStarter=false,starterWitnessLimit=1,canonicalHealth=null,protectedCitizens=[],
   encounterAuthority=null,frontierEncounter=null,persistEncounterActors=true,readEquipment=null,onWeaponImpact=()=>{},
-  consumeDungeonTrap=null,nativeFauna=null,allowNativeFauna=()=>true,allowLivestockGrowth=()=>false,onLivestockBirth=()=>{},
+  consumeDungeonTrap=null,nativeFauna=null,allowNativeFauna=()=>true,allowMoltSettlementRead=()=>false,
+  allowLivestockGrowth=()=>false,onLivestockBirth=()=>{},
   onNativeDefense=null
 }={}){
   if(!world||typeof world.get!=='function'||(world.seed!==undefined&&world.seed!==seed)||
@@ -485,18 +486,21 @@ export function createLiveMobSession({
   // protected current world. Suspend unsaved creature simulation and actions
   // until the actual world's synchronous authority returns primitive true.
   // Never poison or replace intact save bytes merely because it is revoked.
-  function canAct({quarantineOnAuthorityError=false}={}){
+  function canUseHost(permission,quarantineOnAuthorityError=false){
     // Both the real world identity and its write authority can be temporarily
     // unavailable during a switch or recovery. Direct saves and simulation
     // fail closed WITHOUT damaging healthy old-world checksums. A provisional
     // Creative egg transaction must still propagate an unexpected authority
     // exception to the existing rollback/quarantine handler.
     if(disposed||readOnly)return false;
-    try{return world.seed===seed&&allowWrites()===true&&(canonicalHealth===null||canonicalHealth.isCurrent()===true);}
+    try{return world.seed===seed&&permission()===true&&(canonicalHealth===null||canonicalHealth.isCurrent()===true);}
     catch(error){
       if(quarantineOnAuthorityError)throw error;
       return false;
     }
+  }
+  function canAct({quarantineOnAuthorityError=false}={}){
+    return canUseHost(allowWrites,quarantineOnAuthorityError);
   }
   async function settleDamage(event){
     if(!canAct()||!canonicalHealth)return null;
@@ -1045,7 +1049,8 @@ export function createLiveMobSession({
   const physicalBodies=()=>disposed?null:engine.all().map(({position:[x,y,z],species:{body:{radius,height}}})=>
     [x-radius,y,z-radius,x+radius,y+height,z+radius]);
   const session={advance,drawEntities,attack,aimedMob,ownedAnimalShelter,careForAnimal,ownedAnimalCare,interact,spawnCreative,save,dispose,status,revive,useCanonicalHealth,settleDamage,
-    ...(moltOwner?{nearbyFaunaMolt:()=>allowNativeFauna()===true&&canAct()&&player.alive?
+    ...(moltOwner?{nearbyFaunaMolt:request=>allowNativeFauna()===true&&player.alive&&
+      (canAct()||request!==undefined&&canUseHost(()=>allowMoltSettlementRead(request)))?
       moltOwner.nearbyMolt(query,player.position):[]}:{}),
     ...(faunaSlots.length?{
       nativeFaunaStatus:()=>engine.get(faunaSlots[0].actorId)??null,

@@ -279,7 +279,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     if(!available()||!pendingMolt||readRevision()!==Number(request.sourceRevision)||
        JSON.stringify(request)!==JSON.stringify(pendingMolt))return false;
     const {origin,bird,landedAt,airborneAt}=JSON.parse(request.evidence);
-    return readNearbyMolts().some(proof=>proof.bird===bird&&proof.landedAt===landedAt&&
+    return readNearbyMolts(request).some(proof=>proof.bird===bird&&proof.landedAt===landedAt&&
       (!molt.resourceId||proof.airborneAt===airborneAt&&proof.species===molt.species)&&
       proof.origin.every((value,axis)=>value===origin[axis]));
   }

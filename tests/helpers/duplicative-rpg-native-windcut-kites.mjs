@@ -3,7 +3,7 @@ import {createLiveMobSession} from '../../src/mobs/live-game.mjs';
 import {sampleSkyAtmosphere} from '../../src/sky-atmosphere.mjs';
 import {openWindcutKite, WINDCUT_KITE_MOLT_FLIGHT_HEIGHT} from '../../src/veilreach-expansion/mounted-windcut-kite.mjs';
 
-export function mountNativeWindcutKites(slot, storage, readTime) {
+export function mountNativeWindcutKites(slot, storage, readTime, host = {}) {
   const {world, readWorldTimeMs} = slot;
   const pose = () => slot.session.player.pose;
   const kite = openWindcutKite(world, {readTime});
@@ -23,7 +23,7 @@ export function mountNativeWindcutKites(slot, storage, readTime) {
       const {daylight, sunDirection} = sampleSkyAtmosphere(readWorldTimeMs());
       return {light: Math.max(.42, Math.min(1, daylight)), dayPhase: daylight > .8 ? 'day' : daylight < .17 ? 'night' :
         sunDirection[0] > 0 ? 'dawn' : 'dusk'};
-    }});
+    }, ...host});
 }
 
 export function observeOriginalKiteReturns(fauna, step, {species, origins}, limit) {
