@@ -37,7 +37,7 @@ test('original v93 Register, spike floor and Warden use the live owners and pers
   const options = {indexedDB, seed, openNative: () => new Pack2LiveWorld(new FourRegionWorld(seed, profile))};
   const originalKeyRange = Object.getOwnPropertyDescriptor(globalThis, 'IDBKeyRange');
   Object.defineProperty(globalThis, 'IDBKeyRange', {configurable: true, value: {bound: (lower, upper) => ({lower, upper})}});
-  let slot, register, trap, mobs, warden;
+  let slot, register, trap, mobs, warden, mounted = true, uiBlocked = false, blockSettlement = false, settlementReads = 0;
   const hitRenders = [], damage = [];
   const viewport = () => slot.session.view();
   const resident = ([x, , z]) => viewport().hasColumn(Math.floor(x), Math.floor(z));
@@ -57,8 +57,19 @@ test('original v93 Register, spike floor and Warden use the live owners and pers
     const ports = duplicativeLifePorts(storage, indexedDB, seed, slot.session.player.id);
     const notify = text => hitRenders.push(text);
     trap = mountNeedlewalkVaultTrap({world, readPlayer, isCurrent: current, resident, notify});
+    const registerPlayer = () => mounted && !uiBlocked ? readPlayer() : null;
     register = await openNeedlewalkRegister({world, indexedDB: ports.indexedDB, temporalCapture: slot, resident,
-      readPlayer, isCurrent: () => true, readWardenDefeat: () => warden?.downed()});
+      readPlayer: () => slot.inputBlocked ? null : registerPlayer(),
+      readSettlingPlayer(request) {
+        assert.ok(slot.authorizesOwnerRead(needlewalkRegisterLedger, request));
+        assert.equal(slot.authorizesOwnerRead(needlewalkRegisterLedger, {...request, attemptId: 'other-station'}), false);
+        assert.equal(slot.authorizesOwnerRead(needlewalkRegisterLedger, {...request, sourceRevision: 'old-layout'}), false);
+        assert.equal(slot.authorizesOwnerRead('gi2:other-owner', request), false);
+        if (blockSettlement) return null;
+        settlementReads++;
+        return registerPlayer();
+      },
+      isCurrent: () => mounted && slot.world === world, readWardenDefeat: () => warden?.downed()});
     const sourceRevision = createMobSourceRevision(world);
     warden = createNeedlewatchLiveEncounter({world, readPlayer, resident, readRevision: sourceRevision,
       notify, readRegister: () => register.read(), readEngine: () => mobs?.engine});
@@ -77,7 +88,7 @@ test('original v93 Register, spike floor and Warden use the live owners and pers
   async function use(receipt) {
     registerAt(receipt.request);
     assert.equal(register.interaction()?.source, receipt.request.source);
-    assert.deepEqual(await register.use(), JSON.parse(receipt.outcome));
+    assert.deepEqual(await register.use(), JSON.parse(receipt.outcome), 'The original control must settle during its own write lock');
   }
   function advanceTrap(frames) {
     for (let index = 0; index < frames; index++) {
@@ -93,6 +104,23 @@ test('original v93 Register, spike floor and Warden use the live owners and pers
     slot = await openStockDuplicativeWorld({...options, create: true});
     await mount();
     assert.equal(await register.use(), null);
+    registerAt(expected[0].request);
+    for (const protect of ['stale world', 'open menu']) {
+      mounted = protect !== 'stale world';
+      uiBlocked = protect === 'open menu';
+      assert.equal(register.interaction(), null);
+      assert.equal(await register.use(), null);
+    }
+    mounted = true;
+    uiBlocked = false;
+    const saving = slot.save();
+    assert.ok(slot.inputBlocked);
+    assert.equal(await register.use(), null);
+    await saving;
+    blockSettlement = true;
+    assert.equal(await register.use(), null);
+    assert.equal(slot.session.canonicalRevision(needlewalkRegisterLedger), 0);
+    blockSettlement = false;
     await use(expected[0]);
     const {x, feet, z, yaw} = trapProof.bypass;
     place([x, feet, z], yaw);
@@ -229,6 +257,7 @@ test('original v93 Register, spike floor and Warden use the live owners and pers
       assert.equal(slot.session.actorState(2).inventory.has(item), false);
     }
     assert.equal(readRegister(), bytes);
+    assert.ok(settlementReads >= expected.length);
   } finally {
     close();
     if (originalKeyRange) Object.defineProperty(globalThis, 'IDBKeyRange', originalKeyRange);

@@ -2696,12 +2696,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       needlewalkRegisterWorld=next;
       if(next){
         const current=()=>world===next&&needlewalkRegisterWorld===next&&!storageReadOnly&&!temporalReset;
-        const readPlayer=()=>g2CreativeEnabled||nativeDimension||temporalSlot?.inputBlocked?null:shrinePlayer();
+        const readSettlingPlayer=()=>g2CreativeEnabled||nativeDimension?null:shrinePlayer();
+        const readPlayer=()=>temporalSlot?.inputBlocked?null:readSettlingPlayer();
         const loadOwner=frontierDungeon?
           import('./age-of-integration/frontier-dungeon-owner.mjs').then(module=>module.openFrontierDungeon):
           import('./age-of-integration/needlewalk-register.mjs').then(module=>module.openNeedlewalkRegister);
         void loadOwner.then(async openOwner=>{
-          const owner=await openOwner({indexedDB:databaseFactory,world:next,readPlayer,isCurrent:current,temporalCapture:temporalSlot,
+          const owner=await openOwner({indexedDB:databaseFactory,world:next,readPlayer,readSettlingPlayer,isCurrent:current,temporalCapture:temporalSlot,
             resident:([x,y,z])=>(!temporalView||temporalView.hasColumn(x,z))&&
               chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))),
             readWardenDefeat:()=>world===next?needlewatchEncounter?.downed():null,

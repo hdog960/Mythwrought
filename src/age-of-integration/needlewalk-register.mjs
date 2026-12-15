@@ -17,7 +17,8 @@ const relaySource = 'adventure:inscription:needlewatch-relay';
 const relayId = 'needlewatch-relay';
 const wardenSource = 'artifice:loot:needlewatch-warden';
 
-export async function openNeedlewalkRegister({ indexedDB, world, readPlayer, resident, isCurrent, onOpen, readWardenDefeat = () => null, temporalCapture }) {
+export async function openNeedlewalkRegister({ indexedDB, world, readPlayer, readSettlingPlayer = readPlayer,
+  resident, isCurrent, onOpen, readWardenDefeat = () => null, temporalCapture }) {
   const base = world.base ?? world;
   const vault = base.celestialFrontierNeedlewalkVault;
   if (!vault || !isCurrent()) return null;
@@ -71,8 +72,11 @@ export async function openNeedlewalkRegister({ indexedDB, world, readPlayer, res
     } catch { return false; }
   }
 
-  function currentBody() {
-    const p = isCurrent() ? readPlayer() : null;
+  function currentBody(request) {
+    if (!isCurrent()) return null;
+    // The stock action remains blocked while its exact stored intent rechecks the physical stance.
+    const p = request && temporalCapture?.authorizesOwnerRead(needlewalkRegisterLedger, request) ?
+      readSettlingPlayer(request) : readPlayer();
     if (p?.onGround !== true || collides(world, p.x, p.feet, p.z) || !collides(world, p.x, p.feet - .002, p.z)) return null;
     return [p.x, p.feet, p.z];
   }
@@ -89,14 +93,14 @@ export async function openNeedlewalkRegister({ indexedDB, world, readPlayer, res
         native(...cell)===BLOCK.AIR&&!world.edits?.has(worldKey(...cell)));
   }
 
-  function observeLevel(state){
+  function observeLevel(state, request){
     if(!inspection||state.levelInspected||state.inventory?.stock[surveyorsSpiritLevel.id]!==1)return null;
-    const body=currentBody();
+    const body=currentBody(request);
     return body&&inChamber(body)?{source:levelInspectSource,station:chamber.id,body}:null;
   }
 
-  function observe(state) {
-    const body = currentBody();
+  function observe(state, request) {
+    const body = currentBody(request);
     if (!body) return null;
     if (relay?.inscription && observeNeedlewatchRelay(world,
       { x: body[0], feet: body[1], z: body[2], onGround: true }, (...cell) => resident(cell))) {
@@ -187,7 +191,7 @@ export async function openNeedlewalkRegister({ indexedDB, world, readPlayer, res
   }
 
   const plan = (request, raw) => {
-    const state = JSON.parse(raw), live = request.source===levelInspectSource?observeLevel(state):observe(state);
+    const state = JSON.parse(raw), live = request.source===levelInspectSource?observeLevel(state, request):observe(state, request);
     if (!live || request.actorId !== actorId || request.sourceRevision !== sourceVersion ||
         request.source !== live.source || request.attemptId !== attemptId(live, state)) return null;
     const witness = JSON.parse(request.evidence);
