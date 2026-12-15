@@ -49,3 +49,9 @@ The observed rear image contains both building edges and the original pitched ro
 - [East bed](brassfan-v1260-copperfold-visual-attempt-01/east-guest.png)
 
 The first installed archive SHA-256 is `547da41a6f6c34d4015140da4d9958272a4d59ce12bd8125fffbe601a637df71`. Each original PNG was verified against its raw report before archival.
+
+## Wider native supplement pending installed review
+
+The follow-up native camera calculation uses the actual gameplay canvas inside the regular grips and console bezels at a 932 by 430 viewport. The west front and east rear include the complete projected original silhouette within the canvas margin and retain 18 and 23 unobstructed mounted source witnesses. Their grounded positions are `[1171.5,10,4274.5]` and `[1246.5,8,4274.5]`. Each of the three wider bedside cameras projects the full original two-cell furniture in frame and sees both native Pack 5 parts. This supplement has no installed execution. The plan preserves the first installed night frames and calls for the existing naturally lit daytime when the two exterior views are repeated. [Native supplement](original-brassfan-v1260-copperfold-native-visual-supplement.json.gz)
+
+Rebuild with `node tools/civilization/audit-brassfan-paid-visuals.mjs NEW_SUPPLEMENT.json.gz --supplemental`. The current installed browser runner supports the first seven-view plan. The five-view supplement needs an explicit capture-mode guard for the first raw visual identity, wider exact geometry and observed natural daylight before it is executed.

@@ -2,17 +2,21 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { gunzipSync, gzipSync } from 'node:zlib';
+import { orientedParts } from '../../src/block-packs/pack-5/fixture.mjs';
 import { brassfanWorkplace } from '../../src/civilization/brassfan-reception.mjs';
 import { resolveHearthCell } from '../../src/civilization/hearth-materializer.mjs';
 import { consecutiveVillageRoadStages } from '../../src/civilization/placement-stage.mjs';
 import { readSettlementPlotBearing } from '../../src/civilization/site-discovery.mjs';
 import { tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { inspectVillageGuestRooms } from '../../src/civilization/village-lodging.mjs';
+import { calculateGripWidth } from '../../src/layout.mjs';
+import { resolvePack5BuilderAsset } from '../../src/pack5-integration/catalog.mjs';
 import { BLOCK, collides, raycast } from '../../src/voxel.mjs';
 import { inspectSavedVillageStage } from './village-plot-replay.mjs';
 
-const [output, ...extra] = process.argv.slice(2);
-assert.ok(output && !extra.length, 'Pass a fresh Brassfan plan path.');
+const [output, option, ...extra] = process.argv.slice(2);
+const supplemental = option === '--supplemental';
+assert.ok(output && (!option || supplemental) && !extra.length, 'Pass a fresh Brassfan plan path and optionally --supplemental.');
 const sha = value => createHash('sha256').update(value).digest('hex');
 const evidence = new URL('../../docs/developer-checkpoints/evidence/', import.meta.url);
 const read = async url => {
@@ -74,7 +78,8 @@ const difference = (a, b) => a.map((value, axis) => value - b[axis]);
 const unit = vector => vector.map(value => value / Math.hypot(...vector));
 const eyes = ([x, feet, z]) => [x, feet + 1.55, z];
 const cross = ([a, b, c], [x, y, z]) => [b * z - c * y, c * x - a * z, a * y - b * x];
-const tan = Math.tan(Math.PI / 5), aspect = 932 / 430;
+const canvas = { width: 932 - calculateGripWidth(932, 430, 'regular') * 2, height: 430 - 30 - 25 - 6 };
+const tan = Math.tan(Math.PI / 5), aspect = supplemental ? canvas.width / canvas.height : 932 / 430;
 function projection(stance, aim, sample) {
   const eye = eyes(stance), forward = unit(difference(aim, eye));
   const right = unit(cross([0, 1, 0], forward)), up = cross(forward, right);
@@ -101,6 +106,10 @@ const planned = await inspectSavedVillageStage(paving, world => {
     return depth > 0 && Math.max(Math.abs(x), Math.abs(y)) < maximum;
   };
   const close = (stance, target) => voxel(stance, center(target))?.hit.join(',') === target.join(',');
+  const corners = (min, max) => [min[0], max[0]].flatMap(x =>
+    [min[1], max[1]].flatMap(y => [min[2], max[2]].map(z => [x,y,z])));
+  const [ox, oy, oz] = exact.origin;
+  const silhouette = corners([ox, oy, oz], [ox + original.extents.z, oy + 10, oz + original.extents.x]);
   const facade = (id, side, target) => {
     const aim = center(at(target));
     const samples = material.filter(({ at: [x, y, z], role }) => y >= 1 &&
@@ -109,12 +118,14 @@ const planned = await inspectSavedVillageStage(paving, world => {
       .map(cell => ({ cell: at(cell.at), role: cell.role }));
     const candidateShots = [], refusals = [];
     const baseX = aim[0];
-    for (const distance of [19, 23, 27, 31, 35]) for (const z of [4264, 4269, 4274, 4279, 4284]) {
+    const distances = supplemental ? [21, 23, 25, 27, 29, 31, 33, 35] : [19, 23, 27, 31, 35];
+    for (const distance of distances) for (const z of [4264, 4269, 4274, 4279, 4284]) {
       const x = Math.floor(baseX + (side === 1 ? -distance : distance));
       const bearing = readSettlementPlotBearing(world, x, z, 'desert');
       if (!bearing || bearing.water) continue;
       const stance = [x + .5, bearing.topY + 1, z + .5];
       if (!grounded(stance)) continue;
+      if (supplemental && !silhouette.every(point => inFrame(stance, aim, point, .78))) continue;
       const visible = samples.filter(({ cell }) => close(stance, cell) && inFrame(stance, aim, center(cell)));
       const lowest = visible.filter(({ role }) => role === 'wall');
       const visibleRoof = visible.filter(({ role }) => role === 'roof');
@@ -131,8 +142,43 @@ const planned = await inspectSavedVillageStage(paving, world => {
     assert.ok(selected, id + ': broad grounded facade and roof view unavailable ' + JSON.stringify(refusals));
     return selected;
   };
-  const front = facade('front-west-facade', 1, [17,4,1]);
-  const rear = facade('rear-east-facade-roof', 30, [18,4,30]);
+  const front = facade(supplemental ? 'front-west-complete' : 'front-west-facade', 1, [17,4,1]);
+  const rear = facade(supplemental ? 'rear-east-day' : 'rear-east-facade-roof', 30, [18,4,30]);
+  if (supplemental) {
+    const guests = rooms.map(({ id, bed, stance: earlier, variant, rotation }) => {
+      const { descriptor } = resolvePack5BuilderAsset('pack5:082', variant);
+      const parts = orientedParts(descriptor, rotation).map(part => {
+        const cell = part.cell.map((value, axis) => value + bed[axis]);
+        const boxes = part.boxes.map(box => box.map((value, index) => value + cell[index % 3]));
+        return { cell, boxes };
+      });
+      assert.equal(parts.length, 2);
+      const all = parts.flatMap(part => part.boxes);
+      const extent = [0, 1, 2].map(axis => [Math.min(...all.map(box => box[axis])), Math.max(...all.map(box => box[axis+3]))]);
+      const aim = extent.map(([min, max]) => (min + max) / 2);
+      const frame = all.flatMap(box => corners(box.slice(0, 3), box.slice(3)));
+      const witness = (part, stance) => part.boxes.some(box => {
+        if (box[4] < bed[1] + .48) return false;
+        const target = [(box[0]+box[3])/2, box[4]-.005, (box[2]+box[5])/2];
+        const eye = eyes(stance), ray = difference(target, eye);
+        const hit = world.pack5Layer.raycast(eye, ray, Math.hypot(...ray) + .025);
+        return hit?.anchor.join(',') === bed.join(',') && hit.cell.join(',') === part.cell.join(',');
+      });
+      const candidates = [];
+      for (const dx of [-2,-1.5,-1,-.5,0,.5,1,1.5,2]) for (const dz of [-3,-2.5,-2,-1.5,-1,.5,1,1.5,2,2.5,3]) {
+        const stance = [earlier[0]+dx, earlier[1], earlier[2]+dz];
+        if (!grounded(stance) || !frame.every(point => inFrame(stance, aim, point, .78)) ||
+            !parts.every(part => witness(part, stance))) continue;
+        const framing = Math.max(...frame.flatMap(point => projection(stance, aim, point).slice(0, 2).map(Math.abs)));
+        candidates.push({ id: id + '-complete', stance, aim, bed, variant, rotation,
+          bedCells: parts.map(part => part.cell), framing });
+      }
+      candidates.sort((a,b) => Math.abs(a.framing - .5) - Math.abs(b.framing - .5));
+      assert.ok(candidates[0], id + ': a grounded composition must frame and see both original bed cells');
+      return candidates[0];
+    });
+    return { views: [{ ...front, daylight: .82 }, { ...rear, daylight: .82 }, ...guests] };
+  }
   const hostAim = [host[0], host[1] + 1, host[2]];
   const tableAim = [table[0]+.5, table[1]+.52, table[2]+.5];
   const receptionAim = hostAim.map((value, axis) => (value + tableAim[axis]) / 2);
@@ -165,11 +211,20 @@ const planned = await inspectSavedVillageStage(paving, world => {
   priorExterior: { priorVisualSha256: previousExterior.sha256, translatedStance: shifted,
     remainsGrounded: grounded(shifted), translatedAim: translate(previousExterior.view.aim) } };
 }, { allowCompactPack1: true });
+let firstVisualSha256;
+if (supplemental) {
+  const initial = await read(new URL('2026-12-14/original-brassfan-v1260-copperfold-visual-attempt-01.json.gz', evidence));
+  assert.deepEqual([initial.data.scope, initial.data.release, initial.data.fixtureSha256, initial.data.receipts],
+    [scope, release, sha(fixture.bytes), [placementSha256, pavingSha256]]);
+  assert.ok(initial.data.exactPaidLedgerAndRefusalsRetained && initial.data.visual.length === 7);
+  firstVisualSha256 = sha(initial.bytes);
+}
 const report = { status: 'native optics verified; installed visual review pending', release, scope,
   original: { canonicalId: original.canonicalId, sourceVersion: original.sourceVersion, turns: exact.turns },
   fixtureSha256: sha(fixture.bytes), placementSha256, pavingSha256, stockSha256: sha(stock.bytes), coldSha256: sha(cold.bytes),
   exactPaidLedgerSha256: sha(coldReport.lodging.ledgerAfterRest), previousReviewedViewsSha256: sha(priorViews.bytes),
-  viewport: { width: 932, height: 430 }, roof: { asset: 'live:wood', id: BLOCK.WOOD, cells: roof }, manual, ...planned };
+  viewport: { width: 932, height: 430 }, roof: { asset: 'live:wood', id: BLOCK.WOOD, cells: roof }, manual,
+  ...(supplemental && { canvas, firstVisualSha256 }), ...planned };
 const bytes = Buffer.from(JSON.stringify(report) + '\n');
 await writeFile(output, output.endsWith('.gz') ? gzipSync(bytes, { level: 9 }) : bytes, { flag: 'wx' });
 console.log(JSON.stringify({ scope, roofCells: roof.length, manual: manual.length, views: planned.views.map(view =>
