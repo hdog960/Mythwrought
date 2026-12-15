@@ -34,8 +34,9 @@ const { VEILREACH_ORIGIN: origin, CIV_SNOW_WORKPLACE_REPORT: output, CHROMIUM_EX
   CIV_DESERT_HEARTH_SUNGATE_BATH_COLD_PROOF: sungateBathColdProof } = process.env;
 const [option, ...extra] = process.argv.slice(2);
 const preflight = option === '--native-preflight';
-assert.ok((!option || preflight && (alderlampsPath || desertPath)) && !extra.length);
-assert.ok(preflight || output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
+const capturePreflight = option === '--qasr-capture-preflight';
+assert.ok((!option || preflight && (alderlampsPath || desertPath) || capturePreflight && desertPlanPath && sungateBathPaidProof) && !extra.length);
+assert.ok(preflight || capturePreflight || output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 assert.ok([workplacePath, frostgatePath, alderlampsPath, desertPath].filter(Boolean).length <= 1);
 assert.ok(!(frostgateVisual || frostgatePaid) || frostgatePath);
 assert.ok(!(alderlampsVisual || alderlampsPaid || alderlampsVisualPlan) ||
@@ -90,10 +91,10 @@ if (sungate) {
     (sungateBath || Boolean(desertPictures) === Boolean(reuseScopedFixture)));
   assert.equal(sha(bytes), '9959b831689085eeba6901d4a1c50812d7ed2b38cbbeb5a3bce104edd0a975a2');
 }
-assert.ok(!sungateBath || sungate && !desertPictures && !desertResumePath &&
+assert.ok(!sungateBath || sungate && !desertResumePath && !desertInitialProof &&
   sungateBathPaidProof !== output && (preflight || reuseScopedFixture),
   'Qasr requires the existing paid Sungate profile and a separate bath-only report');
-assert.ok(!sungateBathColdProof || sungateBath && reuseScopedFixture && !preflight && sungateBathColdProof !== output,
+assert.ok(!sungateBathColdProof || sungateBath && reuseScopedFixture && !preflight && !desertPictures && sungateBathColdProof !== output,
   'A separate cold process requires the exact completed bath proof');
 assert.ok(!saffronacreMode || saffronacre && desertPair === desertPairs[1] &&
   !desertResumePath && !desertCourtPath && !desertInitialProof && !desertPreviousSupplementPath,
@@ -244,21 +245,34 @@ if (desertPlan) {
   assert.ok(!desertInitial || desertPair === desertPairs[0] || nextPairEntrances || sungateSupplement,
     'Desert supplements must use their own authenticated original plan');
   assert.equal(Boolean(desertPlan.saffronacreDuneshift), saffronacre);
-  assert.equal(Boolean(desertPlan.sungateOasiscourt), sungate);
+  assert.equal(Boolean(desertPlan.sungateOasiscourt), sungate && !sungateBath);
+  assert.equal(Boolean(desertPlan.sungateQasr), sungateBath);
   assert.equal(sungateSupplement, Boolean(sungate && desertInitial));
-  const chosenPlots = grainOnly || finalView === 'rear' ? [selection[0]] : finalView === 'entrance' ? [selection[1]] : selection;
+  const chosenPlots = grainOnly || finalView === 'rear' ? [selection[0]] :
+    finalView === 'entrance' || sungateBath ? [selection[1]] : selection;
   assert.deepEqual(desertPlan.selections.map(({ plot }) => plot), chosenPlots);
   assert.equal(Boolean(desertPlan.supplemental || finalView || nextPairEntrances), Boolean(desertInitial));
-  assert.equal(Boolean(finalView || !grainOnly && desertDaylight), Boolean(desertPriorSupplement));
-  assert.ok(!desertDaylight || nextPairEntrances || grainOnly, 'Daylight controls require a scoped original approach');
+  assert.equal(Boolean(finalView || !grainOnly && !sungateBath && desertDaylight), Boolean(desertPriorSupplement));
+  assert.ok(!desertDaylight || nextPairEntrances || grainOnly || sungateBath, 'Daylight controls require a scoped original approach');
   assert.deepEqual(desertPlan.selections.map(({ visibleSources, views }) => [visibleSources.length, views.length]),
-    sungate ? [[682, sungateSupplement ? 3 : 11]] : saffronacre ? [[656, 10]] :
+    sungateBath ? [[781, 12]] : sungate ? [[682, sungateSupplement ? 3 : 11]] : saffronacre ? [[656, 10]] :
       finalView === 'rear' ? [[913, 1]] : finalView === 'entrance' ? [[570, 1]] :
       nextPairEntrances ? [[656, 1], [936, 1]] : desertInitial ? [[913, 4], [570, 3]] : desertPair.firstVisualCounts);
   if (saffronacre) assert.deepEqual(desertPlan.selections[0].views.map(({ id }) => id),
     ['front', 'rear', 'entrance', 'dry-sand-feed-ledger', 'empty-desert-grain-counter', 'unpowered-trailer-scale',
       'cactus-hay-label', 'silent-transport-sign', 'storage-route-map', 'old-silo-ticket']);
-  if (sungate) assert.deepEqual(desertPlan.selections[0].views.map(({ id }) => id), sungateSupplement ?
+  if (sungateBath) {
+    assert.equal(desertDaylight, '1');
+    assert.deepEqual(desertPlan.selections[0].views.map(({ id }) => id),
+      ['front', 'rear', 'entrance', 'dry-towel-shelf', 'sunshade-register', 'sun-open-stone-concourse',
+        'stone-linen-cupboard', 'dry-laundry-tray', 'waterless-west-basin', 'waterless-west-basin-reverse',
+        'waterless-east-basin', 'waterless-east-basin-reverse']);
+    assert.deepEqual([desertPaid.scopedOriginal, desertPaid.release, desertPaid.cold.ledgerSha256],
+      [{ canonicalId: pairBath.canonicalId, sourceVersion: pairBath.sourceVersion, turns: pairBath.turns },
+        desertUpdatedRelease, sungatePaid.cold.ledgerSha256]);
+    assert.ok(desertPaid.firstBathTap && desertPaid.bathService.exactColdLandmark && desertPaid.resumedFrom.purchaseReplayed === false);
+  }
+  if (sungate && !sungateBath) assert.deepEqual(desertPlan.selections[0].views.map(({ id }) => id), sungateSupplement ?
     ['rear', 'entrance', 'threshing-plinth-no-crops'] :
     ['front', 'rear', 'entrance', 'barley-stack-west', 'barley-stack-east', 'date-grain-crate', 'empty-palm-seed-bin-west',
       'empty-palm-seed-bin-east', 'wagon-tools', 'shade-cloth-rack', 'threshing-plinth-no-crops']);
@@ -296,6 +310,13 @@ if (desertPlan) {
         [plot, captures.map(({ id }) => id)]), selection.map(plot => [plot, ['entrance']]));
       assert.equal(desertPriorSupplement.visual.exactPaidLedgerAndBathLandmarkRetained, true);
     }
+  }
+  if (capturePreflight) {
+    console.log(JSON.stringify({ stage: 'exact native Qasr visual capture preflight passed', build: desertUpdatedRelease,
+      original: desertPaid.scopedOriginal, planSha256: sha(desertPlanBytes), paidSha256: sha(desertVisualBytes),
+      geometry: desertPlan.selections[0].visibleSources.length,
+      views: desertPlan.selections[0].views.map(({ id }) => id) }));
+    process.exit(0);
   }
 }
 if (desertResume) {
@@ -839,7 +860,7 @@ async function runQualification() {
   if (reopenPair) {
     report.stage = 'cold reopen the existing ' + pairLabel + ' browser profile';
     await save();
-    if (desertResume || sungatePaid) await upgradeDesertServiceProfile(launch, (desertResume ?? sungatePaid).release);
+    if (desertResume || sungatePaid && !desertPaid) await upgradeDesertServiceProfile(launch, (desertResume ?? sungatePaid).release);
     else {
       await context.setOffline(true);
       const response = await page.goto(launch, { waitUntil: 'domcontentloaded' });

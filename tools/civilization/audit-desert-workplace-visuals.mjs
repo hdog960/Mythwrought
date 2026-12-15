@@ -22,10 +22,11 @@ const nextEntrances = options.includes('--duneshift-dunewave-entrances');
 const saffronacre = options.includes('--saffronacre-duneshift');
 const sungateInitial = options.includes('--sungate-oasiscourt');
 const sungateSupplement = options.includes('--sungate-oasiscourt-supplement');
-const sungate = sungateInitial || sungateSupplement;
+const sungateQasr = options.includes('--sungate-qasr');
+const sungate = sungateInitial || sungateSupplement || sungateQasr;
 const scopedOptions = ['--supplement', '--rear', '--entrance', '--duneshift-dunewave',
-  '--duneshift-dunewave-entrances', '--saffronacre-duneshift', '--sungate-oasiscourt', '--sungate-oasiscourt-supplement'];
-const scopes = [supplement, rearOnly, entranceOnly, nextPair, nextEntrances, saffronacre, sungateInitial, sungateSupplement].filter(Boolean).length;
+  '--duneshift-dunewave-entrances', '--saffronacre-duneshift', '--sungate-oasiscourt', '--sungate-oasiscourt-supplement', '--sungate-qasr'];
+const scopes = [supplement, rearOnly, entranceOnly, nextPair, nextEntrances, saffronacre, sungateInitial, sungateSupplement, sungateQasr].filter(Boolean).length;
 const transfers = options.filter(value => !scopedOptions.includes(value));
 const [transfer] = transfers;
 assert.ok(builder && output && scopes <= 1 && transfers.length <= 1 && options.length === transfers.length + scopes,
@@ -176,7 +177,26 @@ const sungateSupplementCameras = {
     interiors: [['threshing-plinth-no-crops', [2687.5, 11, -289.5], [12, 1, 12]]],
   },
 };
-const selectedCameras = entranceCamera || (sungateSupplement ? sungateSupplementCameras : sungate ? sungateCameras : saffronacre ? saffronacreCameras :
+const qasrCameras = {
+  'r1:bathhouse:desert:large:001': {
+    front: { stance: [2749.5, 10, -353], aim: [2749.5, 16.6, -321], width: .8 },
+    rear: { stance: [2739.5, 6, -278], aim: [2749.5, 16.6, -311], width: .8 },
+    entrance: { stance: [2739.5, 10, -343.5], opening: [2749, 11, -332], aim: [2749.5, 11.35, -332] },
+    interiors: [
+      ['dry-towel-shelf', [2744.5, 11, -329.5]],
+      ['sunshade-register', [2754.5, 11, -329.5]],
+      ['sun-open-stone-concourse', [2751.5, 11, -319.5]],
+      ['stone-linen-cupboard', [2743.5, 11, -307.5]],
+      ['dry-laundry-tray', [2755.5, 11, -307.5]],
+    ],
+    basins: [
+      ['waterless-west-basin', [2741.5, 11, -322.5], [2738.5, 11, -311.5]],
+      ['waterless-east-basin', [2757.5, 11, -322.5], [2760.5, 11, -311.5]],
+    ],
+  },
+};
+const selectedCameras = entranceCamera || (sungateQasr ? qasrCameras : sungateSupplement ? sungateSupplementCameras :
+  sungate ? sungateCameras : saffronacre ? saffronacreCameras :
   nextEntrances ? nextEntranceCameras : nextPair ? nextPairCameras : rearOnly ? rearCamera : supplement ? supplementalCameras : cameras);
 const originals = await Promise.all(stage.plots.filter(plot => selectedCameras[plot.canonicalId]).map(async plot => {
   const { canonicalId, sourceVersion, turns } = plot;
@@ -284,6 +304,11 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
       assert.equal(hit(stance, doorway), null, 'The original front portal must be unobstructed');
     }
     let lowerWall;
+    if (sungateQasr) {
+      lowerWall = sightlines.map(({ firstHit }) => firstHit).filter(point => point[1] <= plot.origin[1] + 3);
+      assert.ok(new Set(lowerWall.map(([column]) => column)).size >= 7,
+        'The original Qasr wall must read across its full lower facade');
+    }
     if (sungateSupplement && id === 'rear') {
       const authored = blueprint.placements.filter(cell => cell.role === 'wall' && cell.at[2] >= 29);
       lowerWall = [.035, .15, .28, .41, .55, .69, .82, .965].flatMap(fraction => [1, 2, 3].map(level => {
@@ -333,12 +358,13 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
       return withinCameraFrame(stance, aim, [point], .84) && !raycast(world, eye, ray, Math.hypot(...ray) - .015);
     }
     assert.ok(visible(openingAim) && visible(supportFace), 'The actual opening and support face must be clear');
-    const across = sungate ? [-.54, -.24, .19, .5, .81, 1.24, 1.54] : [.22, .5, .78];
-    const aperture = across.flatMap(a => [.08, .25, .55, .76].map(b => [x + a, y + b, z + .5])).filter(visible);
+    const across = sungate && !sungateQasr ? [-.54, -.24, .19, .5, .81, 1.24, 1.54] : [.22, .5, .78];
+    const levels = sungateQasr ? [.08, .28, .5, .75, 1.15] : [.08, .25, .55, .76];
+    const aperture = across.flatMap(a => levels.map(b => [x + a, y + b, z + .5])).filter(visible);
     const lower = aperture.filter(point => point[1] === y + .08);
-    assert.ok(aperture.length >= (sungate ? 12 : 8) && lower.length >= (sungate ? 3 : 1),
+    assert.ok(aperture.length >= (sungateQasr ? 15 : sungate ? 12 : 8) && lower.length >= (sungate ? 3 : 1),
       'The lower part of the original doorway must be visibly clear');
-    if (sungate) assert.deepEqual([...new Set(lower.map(point => Math.floor(point[0])))].sort(), [x - 1, x, x + 1]);
+    if (sungate) assert.deepEqual([...new Set(lower.map(point => Math.floor(point[0])))].sort(), sungateQasr ? [x] : [x - 1, x, x + 1]);
     const stock = new Set(planHeightStream(world, { x: cameraX, feet: cameraY, z: cameraZ },
       chunkWindow(cameraX, cameraZ).map(row => ({ ...row, section: 0 }))).map(row => runtimeMeshKey(row.cx, row.cz, row.section)));
     assert.ok(stock.has(owner(opening)) && stock.has(owner(support)), 'The actual threshold must reside in the stock render plan');
@@ -392,16 +418,42 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
     }
     return { id, stance, aim, firstHit: fixture.at, ...(clearCorners && { clearCorners }), ...(court && { court }) };
   });
+  const basins = (camera.basins ?? []).flatMap(([purpose, ...stances]) => {
+    const rim = visibleSources.filter(cell => cell.purpose === purpose && cell.asset === 'live:stone');
+    assert.equal(rim.length, 17);
+    const aim = [0, 2].map(axis => rim.reduce((sum, { at }) => sum + at[axis] + .5, 0) / rim.length);
+    aim.splice(1, 0, plot.origin[1] + 1.68);
+    const ground = rim[0].at[1] + .02;
+    const dryFloor = [-.3, .38].flatMap(x => [-.05, .88].map(z => [aim[0] + x, ground, aim[2] + z]));
+    const views = stances.map((stance, index) => {
+      grounded(stance);
+      const eye = [stance[0], stance[1] + 1.55, stance[2]];
+      const shown = rim.map(cell => cell.at).filter(([x, y, z]) => {
+        const top = [x + .5, y + .975, z + .5];
+        return withinCameraFrame(stance, aim, [top], .86) && hit(stance, top)?.join(',') === [x, y, z].join(',');
+      });
+      const hollow = dryFloor.filter(point => {
+        const ray = point.map((value, axis) => value - eye[axis]);
+        return withinCameraFrame(stance, aim, [point], .8) && !raycast(world, eye, ray, Math.hypot(...ray) - .02);
+      });
+      assert.ok(shown.length >= 14 && (index !== 0 || hollow.length === 4));
+      return { id: purpose + (index === 0 ? '' : '-reverse'), stance, aim, shown, dryFloor: hollow };
+    });
+    assert.equal(new Set(views.flatMap(view => view.shown.map(point => point.join(',')))).size, rim.length,
+      'Both grounded angles must cover every original dry basin rim cell');
+    return views;
+  });
   const publicCell = at(contract.publicCell);
   grounded([publicCell[0] + .5, publicCell[1], publicCell[2] + .5]);
-  return { plot, producerBlob: source.sourceBlob, publicCell, visibleSources, views: [...exterior, ...interiors] };
+  return { plot, producerBlob: source.sourceBlob, publicCell, visibleSources, views: [...exterior, ...interiors, ...basins] };
 }), { allowCompactPack1: true });
 
 const report = {
   status: 'native capture locations verified', pendingCanonicalReview: true, productionQualified: false, scope, builderHead, builderTree,
   ...(supplement && { supplemental: true }), ...(rearOnly && { rearOnly: true }),
   ...(nextEntrances && { nextPairEntrances: true }), ...(saffronacre && { saffronacreDuneshift: true }),
-  ...(sungate && { sungateOasiscourt: true }), ...(sungateSupplement && { sungateOasiscourtSupplement: true, supplemental: true }),
+  ...(sungate && !sungateQasr && { sungateOasiscourt: true }), ...(sungateQasr && { sungateQasr: true }),
+  ...(sungateSupplement && { sungateOasiscourtSupplement: true, supplemental: true }),
   ...(entranceOnly && { entranceOnly: true, entranceEvidenceSha256: sha(entranceBytes) }),
   fixtureSha256: sha(fixture), placementSha256: sha(placement), pavingSha256: sha(paving),
   archiveReads: originals.filter(row => row.archiveRead).length, selections,

@@ -28,3 +28,19 @@ node tests/civ-original-snow-workplaces-browser.mjs
 ~~~
 
 Node needs the repository's existing Playwright 1.58.2 setup and compatible Chromium executable. The clean private source preflight succeeded. The previous grain-only branch still passed its native preflight on the earlier receiving baseline. A foreign visual review supplied as paid evidence refused at the raw hash check before opening Chromium. The first actual stock bath and independent offline return passed on the copied profile. The earlier metadata refusal remains in that evidence. To run a separate cold verification after a successful stock report, close the first browser, retain the profile, set `CIV_DESERT_HEARTH_SUNGATE_BATH_COLD_PROOF` to the successful stock JSON or gzip, and provide a new report path. The separate verification performs neither transaction. Original physical visuals, whole Sungate acceptance and catalog promotion have independent gates. [Installed bath and independent cold](original-qasr-v125612-stock-bath-and-independent-cold.json)
+
+## Exact original daytime capture
+
+The pinned source has 734 original roof cells, eight windows and 39 fittings. The native plan checks all 781 mounted cells and 12 grounded views. The whole lower walls, lawful paved opening, each of five original timber fittings and both dry basin rims retain direct stock-camera sightlines. Two complementary angles in each basin cover all 17 stone cells and expose the original dry floor. [Native Qasr plan](original-qasr-sungate-native-visual-plan.json.gz)
+
+Rebuild the exact plan from the existing frozen Builder source or its verified geometry transfer. Reuse the v125612 profile after the successful bath and independent offline return. Set the original bath proof as visual input and choose the normal stock daylight control. This path performs only capture. The independent acceptance review still needs each real frame.
+
+~~~text
+node tools/civilization/audit-desert-workplace-visuals.mjs PINNED_BUILDER NATIVE_PLAN.json.gz --sungate-qasr [GEOMETRY_TRANSFER]
+CIV_DESERT_HEARTH_DAYLIGHT=1
+CIV_DESERT_HEARTH_VISUAL_DIR=FRESH_SCREENSHOT_DIRECTORY
+CIV_DESERT_HEARTH_VISUAL_PLAN=NATIVE_PLAN.json.gz
+CIV_DESERT_HEARTH_VISUAL_PAID_PROOF=docs/developer-checkpoints/evidence/2026-12-14/original-qasr-v125612-stock-bath-first-action.json.gz
+node tests/civ-original-snow-workplaces-browser.mjs --qasr-capture-preflight
+node tests/civ-original-snow-workplaces-browser.mjs
+~~~
