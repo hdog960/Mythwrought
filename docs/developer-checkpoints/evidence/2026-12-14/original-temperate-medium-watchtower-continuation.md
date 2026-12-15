@@ -24,3 +24,24 @@ The source-reference projection verifies the precise original recipe fingerprint
 node tools/civilization/audit-original-watchtower-medium-continuation.mjs PINNED_BUILDER FRESH_WIRE_REPORT.json --wire
 node tools/civilization/audit-original-watchtower-medium-continuation.mjs PINNED_BUILDER FRESH_NATIVE_REPORT.json FRESH_STAGE_PAIR.json.gz
 ~~~
+
+
+## Compact native receiving and downgrade protection
+
+Implementation `145b7e0e0ffe13199a0c7753dadde747218c268d` received the first north pose at `[-440,8,-1046]`. The ordinary selector staged version 12 with 749 lawful foundation cells and paved five cells on the verified City approach. Original stair and lookout traversal reached all 53 positions in each direction before publishing. A clean native world then mounted both originals. It verified all 2,381 new original shapes or blocks, all 2,628 older Manual 1/4 rows, the older base, Pack 2 and Pack 3 rows, the exact unchanged profile, Pack 5 and fence images, the paved road and entrance, and an unrelated schema-1 control slot. The validator accepted all 15 active physical upper render sections. The largest reported section occupied 440,856 bytes under its applicable combined section budget.
+
+| Exact continuation artifact | SHA-256 |
+| --- | --- |
+| Placement stage | e6cb6a1e40b1fcdc3c95cf8f4e0c138a6a2ef1c8136a88d8a3affda6e85328e9 |
+| Paving stage | bcfe724f384f6aa9d421702c253e99b253bdbc83979b22103a9c69aee9ed0bb4 |
+| Revision 4 primary, 132,994 ASCII bytes | 5244b201133b9e516f7658b2f559d7cd13cce73e4d1dd1fd66adb05827440f38 |
+| Exact retained revision 3 literal, 324,026 ASCII bytes | 5e8c20b40be333bd8f45a3f00e930cc0c667d9c26e8d5000890848aa27108d9a |
+| Portable stage pair with traversal and source controls | 1f180c161a2752cd33f632e5e90bffe40dc7c8ac09bd85d55a7c302a64fec1e8 |
+| Anchored native result | ffa6de07d364cd078139fb1b109b7c3c44a80918b63ab98cae2fa4dc0525fadf |
+| v1270 native downgrade result | 475e929795ccf392f7c9bd0bee0f3d6ad3c3577ae200fce016e95ba91c1d3ea2 |
+
+The first successful native execution took 17.988 seconds. The anchored repeat took 17.917 seconds and retained the same stage and owner digests. The versioned image reduces the measured combined pair from 870,406 projected literal bytes to 457,020 bytes while restoring the blocked native continuation. This measures storage and records the cost of the native check. [Exact native result](original-temperate-medium-watchtower-compact-native.json) · [Portable stage pair](original-temperate-medium-watchtower-native-v12-fixture.json.gz)
+
+A separate native run against exact v1270 implementation `d000083d03b408d77f8c0a2baace5c1456c220cb` exercised the stock expanded startup gate with the same final image. It stopped before play, refused to decode the compact placement witness, and exposed only the exact revision 3 previous-good through the store's read-only recovery result. Neither primary nor backup nor any unrelated save image changed. The instrumented storage received zero write requests. The check took 59 ms. [v1270 downgrade evidence](original-temperate-medium-watchtower-v1270-compact-downgrade.json)
+
+Use `--export-cold FRESH_STAGE_PAIR.json.gz FRESH_COLD_SNAPSHOT.json` with the compact runtime. Use the same harness with `--verify-v1270-downgrade FRESH_COLD_SNAPSHOT.json FRESH_DOWNGRADE_RESULT.json` in a detached v1270 checkout. The portable fixture lists all exact navigation samples as `result.navigation.route` and retains the stock exterior and road routes as `exterior` and `originalRoad`, with one exact source control per Manual 1/4 section. The stock browser continuation, independent visual acceptance and individual production decision remain pending.
