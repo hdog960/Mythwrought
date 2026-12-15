@@ -134,6 +134,7 @@ import {meshManual14Chunk} from './builder-assets/manual14-mesh.mjs';
 import {uploadCompactPack1Atlas,withCompactPack1Sampling} from './builder-assets/manual-pack1-compact.mjs';
 import {createManualFivePackLiveBuilder,savedPack5EditBlocker} from './builder-assets/manual-five-pack-live.mjs';
 import {createPack3LiveBridge,isPack3BlockId} from './builder-assets/pack3-live.mjs';
+import {createPack3RoofInstanceGpu,deletePack3RoofInstances,drawPack3RoofInstances,pack3RoofInstanceShaders,uploadPack3RoofInstances} from './builder-assets/pack3-roof-instance-gpu.mjs';
 import {withCompactPack3RoofSampling,withCompactPack3RoofVertex} from './builder-assets/pack3-roof-compaction.mjs';
 import {installPack3Palette} from './builder-assets/pack3-palette.mjs';
 import {exportPack3Portable,inspectPack3Portable,restorePack3Portable} from './builder-assets/pack3-portable.mjs';
@@ -730,7 +731,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     storageReadOnly=true;world=new Pack2LiveWorld(new VoxelWorld(DEFAULT_WORLD_SEED));
     recoveryNote='SAVE PROTECTION: '+err.message+' Choose a different seed or import backup.';
   }
-  let pack3=createPack3LiveBridge(world,localStorage);
+  const allowRoofInstancing=alphaPreview&&launchOptions.has('pack3-roof-instancing');
+  const mountPack3=owner=>createPack3LiveBridge(owner,localStorage,{allowRoofInstancing});
+  let pack3=mountPack3(world);
   let nonblockWorld,nonblockChunk,nonblockScene,nonblockBuffer,nonblockDrawKey='',nonblockVertexCount=0;
   let nonblockParents=new Set();
   let effectBuffer,effectBytes=0,effectVertexCount=0,lastEffectUpload=-Infinity,worldEffects=null;
@@ -1052,7 +1055,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       'outColor=vec4(vColor,vPack2Alpha*(1.0-f)); return; }'
     ).replaceAll('smoothstep(29.0,68.0,vDistance)','worldFog(vDistance)');
   const FS=withCompactPack3RoofSampling(alphaPreview?withCompactPack1Sampling(terrainFragment):terrainFragment);
-  let program,skyProgram,atPos,atColor,atUv,atMat,U,skyU,outlineBuffer,skyVao;
+  let program,skyProgram,atPos,atColor,atUv,atMat,U,skyU,outlineBuffer,skyVao,roofInstanceGpu;
   function initializeGpuPipeline(){
     const lunarFragment=refineLunarShader(SKY_FRAGMENT_SHADER,{enabled:true});
     const resources=buildGpuPipeline(gl,{
@@ -1077,6 +1080,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     // The fullscreen sky uses gl_VertexID, never the terrain attribute state.
     skyVao=gl.createVertexArray();
     if(!skyVao)throw Error('WebGL sky VAO allocation failed');
+    if(allowRoofInstancing)roofInstanceGpu=createPack3RoofInstanceGpu(gl,pack3RoofInstanceShaders(terrainFragment));
     gl.viewport(0,0,canvas.width,canvas.height);
   }
   try{initializeGpuPipeline();}
@@ -5156,11 +5160,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       gl.deleteBuffer(chunk.packedOpaque.buffer);
       gl.deleteBuffer(chunk.packedOpaque.index);
     }
+    if(chunk.instancedRoof)deletePack3RoofInstances(gl,chunk.instancedRoof);
   }
   // Both buffers stage before publishing; on failure neither can leak.
-  function uploadPack2Chunk({vertices,indices,packedOpaque:packed,manualVertices=0,manualInstances=0},water,section=0){
-    let buffer=null,waterBuffer=null,indexBuffer=null,packedOpaque=null;
+  function uploadPack2Chunk({vertices,indices,packedOpaque:packed,roofInstances,manualVertices=0,manualInstances=0},water,section=0){
+    let buffer=null,waterBuffer=null,indexBuffer=null,packedOpaque=null,instancedRoof=null;
     try{
+      if(roofInstances)validateUpperSectionGeometry(vertices,water,indices,packed,roofInstances);
       if(section<=0||vertices.length)buffer=uploadChunkBuffer(gl,vertices,traceMeasure);
       if(water.length)waterBuffer=uploadChunkBuffer(gl,water,traceMeasure);
       if(indices?.length)indexBuffer=uploadChunkIndexBuffer(gl,indices,traceMeasure);
@@ -5168,8 +5174,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         packedOpaque=uploadPackedOpaqueTerrain(gl,packed,traceMeasure);
         packedOpaque.bounds=veilreachUploadedBounds(packed.vertices,8);
       }
+      if(roofInstances)instancedRoof=uploadPack3RoofInstances(gl,roofInstanceGpu,roofInstances,indices.byteLength,traceMeasure);
       const result={buffer,count:vertices.length/9,indexBuffer,indexCount:indices?.length??0,waterBuffer,waterCount:water.length/9,
-        packedOpaque,manualVertices,manualInstances,
+        packedOpaque,instancedRoof,manualVertices,manualInstances,
         visualBounds:section>0||world.base?.upperSourceProfile?veilreachUploadedBounds(vertices):null,waterVisualBounds:world.base?.upperSourceProfile?veilreachUploadedBounds(water):null};
       if(section>0)rendererFlightCapture?.uploadUpper(terrainGpuChunkBytes(result));
       return result;
@@ -5181,6 +5188,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         gl.deleteBuffer(packedOpaque.buffer);
         gl.deleteBuffer(packedOpaque.index);
       }
+      if(instancedRoof)deletePack3RoofInstances(gl,instancedRoof);
       throw error;
     }
   }
@@ -5248,7 +5256,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
     for(const item of ready)chunks.set(item.key,{x:item.cx,z:item.cz,section:item.section,
       buffer:item.buffer,count:item.count,indexBuffer:item.indexBuffer,indexCount:item.indexCount,
-      packedOpaque:item.packedOpaque,manualVertices:item.manualVertices,manualInstances:item.manualInstances,
+      packedOpaque:item.packedOpaque,instancedRoof:item.instancedRoof,manualVertices:item.manualVertices,manualInstances:item.manualInstances,
       waterBuffer:item.waterBuffer,waterCount:item.waterCount,visualBounds:item.visualBounds,waterVisualBounds:item.waterVisualBounds});
     // All replacements are visible before any old handle is retired.
     if(!gl.isContextLost())for(const old of originals)deleteChunkBuffers(old);
@@ -5307,7 +5315,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(!chunks.has(key)&&section<=0)return;
     const mesh=meshPlayableChunk(cx,cz,section);
     const water=meshPlayableWater(cx,cz,section,mesh);
-    if(section>0)validateUpperSectionGeometry(mesh.vertices,water,mesh.indices,mesh.packedOpaque);
+    if(section>0||mesh.roofInstances)validateUpperSectionGeometry(mesh.vertices,water,mesh.indices,mesh.packedOpaque,mesh.roofInstances);
     if(!chunks.has(key)){nearbyIslandTerrain.invalidate([key]);return;}
     publishEditedChunkBatch([{key,cx,cz,section,...mesh,water}]);
     nearbyIslandTerrain.invalidate([key]);
@@ -5889,7 +5897,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let lastStreamingCenter='';
   let wanted=new Set();
   let islandRangeProbes=[],islandRangeChanged=false;
-  const nearbyIslandTerrain=createVeilreachNearbyTerrain(gl);
+  const nearbyIslandTerrain=createVeilreachNearbyTerrain(gl,{
+    uploadInstancedRoof:(instances,indexBytes)=>uploadPack3RoofInstances(gl,roofInstanceGpu,instances,indexBytes,traceMeasure)
+  });
   let veilreachStreamStats=null;
   function stream(){return traceMeasure?traceMeasure('stream',streamOriginal):streamOriginal();}
   function streamOriginal(){
@@ -5969,7 +5979,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const water=meshPlayableWater(x,z,section,data);
         // Swap physical owners only after their replacement has uploaded.
         const retiring=bufferedSky?planVeilreachRetirement(chunks,wanted,player,
-          {section,bytes:section>0?validateUpperSectionGeometry(data.vertices,water,data.indices,data.packedOpaque):
+          {section,bytes:section>0?validateUpperSectionGeometry(data.vertices,water,data.indices,data.packedOpaque,data.roofInstances):
             data.vertices.byteLength+water.byteLength+(data.indices?.byteLength??0)}):[];
         const finalResidents=retiring.length?new Map(chunks):chunks;
         for(const key of retiring)finalResidents.delete(key);
@@ -6331,27 +6341,29 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }
       gl.enable(gl.DEPTH_TEST);
       gl.useProgram(program);
-      gl.uniform3fv(U.uEye,veilreachCamera.eye);
-      gl.uniform3fv(U.uForward,veilreachCamera.forward);
-      gl.uniform3fv(U.uRight,veilreachCamera.right);
-      gl.uniform3fv(U.uUp,veilreachCamera.up);
-      gl.uniform1f(U.uAspect,w/h);
-      gl.uniform1f(U.uTan,Math.tan(72*Math.PI/360));
-      if(caveShade>0)gl.uniform3fv(U.uFog,fog);
-      else{
-        gl.uniform3fv(U.uFog,atmosphere.fog);
-        if(s6Biome)gl.uniform3fv(U.uFog,s6Mood.fog);
-      }
-      gl.uniform1f(U.uCaveHaze,caveShade);
-      gl.uniform1f(U.uVeilreachWorld,world.base?.upperSourceProfile?1:0);
-      gl.uniform1f(U.uIslandView,extendedIslandView(player.feet));
-      // Preserve S2's exact live ambient uniform path, then layer only the
-      // bounded S3 lunar contribution if at least one moon illuminates night.
-      gl.uniform3fv(U.uSkyLight,atmosphere.light);
-      if(lunar.moonlight>0)gl.uniform3fv(U.uSkyLight,skyLight);
-      if(caveShade>0)
-        gl.uniform3fv(U.uSkyLight,fadeCave(lunar.moonlight>0?skyLight:atmosphere.light,[.76,.81,.91]));
-      gl.uniform1f(U.uArtQuality,renderPreset==='economy'?0:1);
+      const setTerrainUniforms=uniforms=>{
+        gl.uniform3fv(uniforms.uEye,veilreachCamera.eye);
+        gl.uniform3fv(uniforms.uForward,veilreachCamera.forward);
+        gl.uniform3fv(uniforms.uRight,veilreachCamera.right);
+        gl.uniform3fv(uniforms.uUp,veilreachCamera.up);
+        gl.uniform1f(uniforms.uAspect,w/h);
+        gl.uniform1f(uniforms.uTan,Math.tan(72*Math.PI/360));
+        if(caveShade>0)gl.uniform3fv(uniforms.uFog,fog);
+        else{
+          gl.uniform3fv(uniforms.uFog,atmosphere.fog);
+          if(s6Biome)gl.uniform3fv(uniforms.uFog,s6Mood.fog);
+        }
+        gl.uniform1f(uniforms.uCaveHaze,caveShade);
+        gl.uniform1f(uniforms.uVeilreachWorld,world.base?.upperSourceProfile?1:0);
+        gl.uniform1f(uniforms.uIslandView,extendedIslandView(player.feet));
+        // Preserve the live ambient, lunar and cave lighting in both draws.
+        gl.uniform3fv(uniforms.uSkyLight,atmosphere.light);
+        if(lunar.moonlight>0)gl.uniform3fv(uniforms.uSkyLight,skyLight);
+        if(caveShade>0)
+          gl.uniform3fv(uniforms.uSkyLight,fadeCave(lunar.moonlight>0?skyLight:atmosphere.light,[.76,.81,.91]));
+        gl.uniform1f(uniforms.uArtQuality,renderPreset==='economy'?0:1);
+      };
+      setTerrainUniforms(U);
       if(frame%12===0){
         canvas.dataset.skySunAltitude=String(atmosphere.elevation.toFixed(4));
         canvas.dataset.skySunScreen=JSON.stringify(sunScreen.map(v=>Number(v.toFixed(4))));
@@ -6445,10 +6457,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       canvas.dataset.chunkCenter=lastStreamingCenter;
       canvas.dataset.meshEditBatches=String(editMeshBatches);
       canvas.dataset.lastEditedChunks=lastEditMeshKeys.join(';');
-      canvas.dataset.renderedMeshVertices=String([...chunks.values()].reduce((sum,c)=>sum+c.count+(c.packedOpaque?.vertexCount??0),0));
+      const residentVertexCount=c=>c.count+(c.packedOpaque?.vertexCount??0)+(c.instancedRoof?.vertexCount??0);
+      canvas.dataset.renderedMeshVertices=String([...chunks.values()].reduce((sum,c)=>sum+residentVertexCount(c),0));
       canvas.dataset.upperReadySections=String([...chunks.values()].filter(c=>c.section>0).length);
       canvas.dataset.upperMeshVertices=String([...chunks.values()].filter(c=>c.section>0)
-        .reduce((n,c)=>n+c.count+(c.packedOpaque?.vertexCount??0),0));
+        .reduce((n,c)=>n+residentVertexCount(c),0));
       const upperStats=upperGpuStats(chunks);
       canvas.dataset.upperGpuBytes=String(upperStats.bytes);
       canvas.dataset.upperGpuOwners=String(upperStats.owners);
@@ -6470,7 +6483,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       // residency, collision, masks, edits and retirement remain untouched.
       const upperPlanes=world.base?.upperSourceProfile?veilreachSideFrustum(veilreachProductionVP(veilreachCamera)):null;
       let upperCulled=0,upperCulledVertices=0,upperDrawnVertices=0,groundCulled=0,groundCulledVertices=0;
-      let pack3IndexedDraws=0,packedOpaqueDraws=0;
+      let pack3IndexedDraws=0,packedOpaqueDraws=0,instancedRoofDraws=0;
       const visibleIslandOwners=loopback?[]:null;
       const terrainAttributes={atPos,atColor,atUv,atMat};
       const nearbyIslandStats=nearbyIslandTerrain.stats();
@@ -6487,26 +6500,32 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);
         }else gl.drawArrays(gl.TRIANGLES,0,count);
       };
+      const drawInstancedRoof=part=>{
+        drawPack3RoofInstances(gl,roofInstanceGpu,part,program,instancedRoofDraws?null:setTerrainUniforms);
+        instancedRoofDraws++;
+      };
       for(const [key,c] of chunks){
-        const primary=Boolean(c.buffer&&c.count),packed=c.packedOpaque;
-        if(!primary&&!packed)continue;
+        const primary=Boolean(c.buffer&&c.count),packed=c.packedOpaque,instanced=c.instancedRoof;
+        if(!primary&&!packed&&!instanced)continue;
         const primaryVisible=primary&&(!upperPlanes||!veilreachOutsideSideFrustum(upperPlanes,c.visualBounds));
         const packedVisible=packed&&(!upperPlanes||!veilreachOutsideSideFrustum(upperPlanes,packed.bounds));
+        const instancedVisible=instanced&&(!upperPlanes||!veilreachOutsideSideFrustum(upperPlanes,instanced.bounds));
         if(primaryVisible){
           drawTerrainBuffer(c.buffer,c.count,c.indexBuffer,c.indexCount);
           if(loopback&&c.indexBuffer)pack3IndexedDraws++;
         }
+        if(instancedVisible)drawInstancedRoof(instanced);
         if(packedVisible){
           drawPackedOpaqueTerrain(gl,packed,terrainAttributes);
           packedOpaqueDraws++;
         }
         if(c.section>0){
-          const drawn=(primaryVisible?c.count:0)+(packedVisible?packed.vertexCount:0);
+          const drawn=(primaryVisible?c.count:0)+(packedVisible?packed.vertexCount:0)+(instancedVisible?instanced.vertexCount:0);
           upperDrawnVertices+=drawn;
-          upperCulledVertices+=c.count+(packed?.vertexCount??0)-drawn;
+          upperCulledVertices+=residentVertexCount(c)-drawn;
           if(drawn)visibleIslandOwners?.push(key);
           else upperCulled++;
-        }else if(!primaryVisible){
+        }else if(!primaryVisible&&!instancedVisible){
           groundCulled++;
           groundCulledVertices+=c.count;
         }
@@ -6519,6 +6538,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           if(!nearbyIslandTerrain.draw(part,terrainAttributes))drawTerrainBuffer(part.buffer,part.count);
           if(loopback&&part.exact)pack3IndexedDraws++;
           upperDrawnVertices+=part.count;
+          drawn=true;
+        }
+        if(c.instancedRoof&&!veilreachOutsideSideFrustum(upperPlanes,c.instancedRoof.bounds)){
+          drawInstancedRoof(c.instancedRoof);
+          upperDrawnVertices+=c.instancedRoof.vertexCount;
           drawn=true;
         }
         if(c.packedOpaque&&!veilreachOutsideSideFrustum(upperPlanes,c.packedOpaque.bounds)){
@@ -6535,6 +6559,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(loopback){
         canvas.dataset.veilreachVisibleOwners=visibleIslandOwners.join(';');
         canvas.dataset.pack3IndexedDraws=String(pack3IndexedDraws);
+        canvas.dataset.pack3RoofInstanceDraws=String(instancedRoofDraws);
         canvas.dataset.pack4OpaqueIndexedDraws=String(packedOpaqueDraws);
       }
       if(relicRuntime)canvas.dataset.aetherwildsRodVertices=String(relicRuntime.drawRod());
@@ -7838,7 +7863,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     gpuRetry.clear();
     outlineKey='';outlineCount=0;lastEditMeshKeys=[];
     disposeLiveMobSession();g2NewWorld();caveFarGpu.invalidate();
-    world=candidate;world.nextPack2State=pack2Selection;pack3=createPack3LiveBridge(world,localStorage);
+    world=candidate;world.nextPack2State=pack2Selection;pack3=mountPack3(world);
     resetManual14ForWorld();resetPack5ForWorld();storageReadOnly=false;changed=false;
     reactivateSkyClock();resetLiveMobSession();
     clearMirrorDownload();
@@ -7967,7 +7992,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     chunks.clear();pending.clear();lastStreamingCenter='';wanted.clear();
     gpuRetry.clear();
     outlineKey='';outlineCount=0;lastEditMeshKeys=[];
-    disposeLiveMobSession();g2NewWorld();world=candidate;world.nextPack2State=pack2Selection;pack3=createPack3LiveBridge(world,localStorage);resetManual14ForWorld();resetPack5ForWorld();resetLiveMobSession();changed=false;respawnPrototype();
+    disposeLiveMobSession();g2NewWorld();world=candidate;world.nextPack2State=pack2Selection;pack3=mountPack3(world);resetManual14ForWorld();resetPack5ForWorld();resetLiveMobSession();changed=false;respawnPrototype();
     reactivateSkyClock();
     seedLabel.textContent='WORLD '+seed;
     saveHealth.textContent='Verified mirror restored to original schema-1 canonical storage; previous-good backup retained.';
@@ -8008,7 +8033,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       disposeLiveMobSession();g2NewWorld();world=selected.world;caveOps=loadedOps;
       caveFarGpu.invalidate();caveSession=selected;
       world.nextPack2State=pack2Selection;
-      pack3=createPack3LiveBridge(world,localStorage);
+      pack3=mountPack3(world);
       resetManual14ForWorld();resetPack5ForWorld();
       storageReadOnly=false;resetLiveMobSession();changed=false;respawnPrototype();
       Object.assign(player,spawn,{vX:0,vY:0,vZ:0,onGround:true});
@@ -8098,7 +8123,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     disposeLiveMobSession();g2NewWorld();
     caveFarGpu.invalidate();caveSession=null;world=candidate;world.nextPack2State=pack2Selection;
     stockGameMode=nextMode;canvas.dataset.gameMode=nextMode;g2CreativeEnabled=nextMode==='freeplay';g2Sync();
-    pack3=createPack3LiveBridge(world,localStorage);
+    pack3=mountPack3(world);
     reactivateSkyClock(); // S1/S3/S6 must rebind after an explicit profiled M5 world is committed.
     // Register *after* the explicit unused-seed v5 creation is safely saved.
     if(shouldRegisterWorldOfflineCache())void ensureWorldOfflineCache();
@@ -8361,7 +8386,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         chunks.clear();pending.clear();lastStreamingCenter='';wanted.clear();
         gpuRetry.clear();
         outlineKey='';outlineCount=0;lastEditMeshKeys=[];
-        disposeLiveMobSession();g2NewWorld();world=candidate;caveSession=null;world.nextPack2State=pack2Selection;pack3=createPack3LiveBridge(world,localStorage);resetManual14ForWorld();resetPack5ForWorld();resetLiveMobSession();
+        disposeLiveMobSession();g2NewWorld();world=candidate;caveSession=null;world.nextPack2State=pack2Selection;pack3=mountPack3(world);resetManual14ForWorld();resetPack5ForWorld();resetLiveMobSession();
         storageReadOnly=false;changed=false;respawnPrototype();
         reactivateSkyClock();
         clearMirrorDownload();
@@ -8499,7 +8524,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(!outcome.ok)throw Error(outcome.reason);
       const overlay=savePack2LiveWorld(localStorage,candidate);
       if(!overlay.ok)throw Error('Pack 2 sidecar not written; previous verified data retained: '+overlay.reason);
-      disposeLiveMobSession();g2NewWorld();world=candidate;caveSession=null;world.nextPack2State=pack2Selection;pack3=createPack3LiveBridge(world,localStorage);resetManual14ForWorld();resetPack5ForWorld();resetLiveMobSession();storageReadOnly=false;changed=false;
+      disposeLiveMobSession();g2NewWorld();world=candidate;caveSession=null;world.nextPack2State=pack2Selection;pack3=mountPack3(world);resetManual14ForWorld();resetPack5ForWorld();resetLiveMobSession();storageReadOnly=false;changed=false;
       clearMirrorDownload();
       for(const c of chunks.values())deleteChunkBuffers(c);
       chunks.clear();pending.clear();lastStreamingCenter='';wanted.clear();
@@ -8527,6 +8552,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     cameraEffects?.reset();
     clearPrivateCast();
     skyVao=null; // Context owns invalid handles; initializeGpuPipeline rebuilds it.
+    roofInstanceGpu=null;
     mobRenderer=null;
     caveFarGpu?.resetForLostContext();
     pack5Gpu?.invalidate();

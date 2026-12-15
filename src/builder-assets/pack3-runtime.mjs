@@ -432,14 +432,18 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     }
     return false;
   }
-  function compactChunkMesh(cx,cz,section=0){
+  function compactChunkMesh(cx,cz,section=0,{requireRoofInstanceStaging}={}){
     if(!allowIndexed)return null;
     const entries=[...(byChunk.get(`${cx},${cz},${section}`)?.values()??[])].sort(compare);
     const totals=measureChunk(entries,true);
     if(fitsIndexed(totals.vertices,totals.bytes))return null;
     const compact=compactSection(entries,totals.raw,allowRoofInstancing);
     if(!compact)return null;
-    if(compact.instances)return buildPack3RoofInstances(compact.instances);
+    if(compact.instances){
+      const {bytes,scratchBytes,sourceBytes}=compact.instances;
+      requireRoofInstanceStaging?.(bytes+scratchBytes+sourceBytes);
+      return buildPack3RoofInstances(compact.instances);
+    }
     const literalTotals=entries.some(entry=>entry.at[1]>=PACK3_LITERAL_ROOF_MIN_Y)
       ?measureChunk(entries,true,{compact:true,contacts:compact.contacts,literal:true,battlements:compact.battlements}):null;
     const literal=literalTotals&&fitsCompact(literalTotals);

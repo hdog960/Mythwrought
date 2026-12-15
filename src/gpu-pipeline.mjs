@@ -12,7 +12,7 @@ function compiledShader(gl,type,source){
   }
   return shader;
 }
-function linkedProgram(gl,vs,fs){
+export function linkedProgram(gl,vs,fs){
   const vertex=compiledShader(gl,gl.VERTEX_SHADER,vs);
   let fragment=null,program=null;
   try{
