@@ -10,7 +10,7 @@ export function capturePack3TerrainSources() {
 }
 
 export async function compareCompactPack3Roof({ raw, seed, count, observedCells, assets, indexLimit, vertexLimit,
-  expectedVisibleVertices, contactUnderlay, probeBaseline, replayRise = 32, ordinaryIndexed = false }) {
+  expectedVisibleVertices, contactUnderlay, probeBaseline, replayRise = 32, ordinaryIndexed = false, skyArt = true }) {
   const digest = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),
     byte => byte.toString(16).padStart(2, '0')).join('');
   const [{ createPack3RuntimeStage, meshPack3PhysicalAsset, pack3HasFullRoofUnderlay },
@@ -46,8 +46,8 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
   }));
   if (lifted.placeMany(cells, { allowAuthoredRoofs: true }) !== count) throw Error('The translated source layout did not mount');
   const [x, y, z] = cells[0].at, owner = [Math.floor(x / 16), Math.floor(z / 16), runtimeSectionForY(y)];
-  if (cells.some(({ at: [x, y, z] }) => y < 35 || Math.floor(x / 16) !== owner[0] ||
-      Math.floor(z / 16) !== owner[1] || runtimeSectionForY(y) !== owner[2])) throw Error('The optical fixture crosses an upper owner');
+  if (cells.some(({ at: [x, y, z] }) => (y >= 35) !== skyArt || Math.floor(x / 16) !== owner[0] ||
+      Math.floor(z / 16) !== owner[1] || runtimeSectionForY(y) !== owner[2])) throw Error('The optical fixture crosses its owner or declared art elevation');
   const compact = lifted.compactChunkMesh(...owner);
   let packed = compact;
   if (ordinaryIndexed) {
