@@ -3296,6 +3296,28 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }).then(result=>{if(sealedRegisterMount===mount&&result!==false)sealedRegisterMount=null;});
     sealedRegisterMount=mount;
   }
+  function mountNeedleSettles(ports,journalFor,readRegister,readHarvest){
+    const sealed=sealedRegisterAdventure;
+    const current=()=>ports.isCurrent()&&sealedRegisterAdventure===sealed&&sealed?.status()==='completed'&&
+      Boolean(readRegister())&&Boolean(readHarvest());
+    if(settlesNeedleMount||settlesNeedleAdventure||!current())return;
+    const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
+      import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
+      if(!current())return;
+      const owner=await adventure.openNeedleSettles(ports,current,readRegister,readHarvest);
+      if(!owner)return;
+      if(settlesNeedleMount!==mount||!current()){owner.dispose();return;}
+      settlesNeedleAdventure=owner;
+      settlesNeedleJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.settlesNeedleQuest,
+        'Inspect the recovered Spirit Level, craft its replacement bearing and return to the Needlewatch sighting line.');
+    }).catch(()=>{
+      if(current()){
+        message('The Spirit Level journal record is unavailable');
+        return false;
+      }
+    }).then(result=>{if(settlesNeedleMount===mount&&result!==false)settlesNeedleMount=null;});
+    settlesNeedleMount=mount;
+  }
   function updateTemporalWindcutAdventure(){
     const currentWorld=world;
     const isCurrent=()=>world===currentWorld&&!document.hidden&&!graphicsLost&&!storageReadOnly&&!temporalReset;
@@ -3321,6 +3343,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const observeConcealed=()=>readPlayer()&&needlewalkRegisterWorld===currentWorld?
       needlewalkRegister?.observeConcealed?.()??null:null;
     mountSealedRegister(ports,journalFor,readRegister,observeConcealed);
+    mountNeedleSettles(ports,journalFor,readRegister,readHarvest);
     if(!readPlayer()){
       returnAdventure?.resetMovement();
       if(lanterncapAction)lanterncapAction.hidden=true;
@@ -3329,7 +3352,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(lanterncapAction)lanterncapAction.hidden=!hollowAdventure?.canInspect();
     for(const [owner,journal] of [[windcutAdventure,windcutJournal],[hollowAdventure,hollowJournal],
       [returnAdventure,returnJournal],[crewAdventure,crewJournal],[returnMarkAdventure,returnMarkJournal],
-      [readingNeedleAdventure,readingNeedleJournal],[sealedRegisterAdventure,sealedRegisterJournal]]){
+      [readingNeedleAdventure,readingNeedleJournal],[sealedRegisterAdventure,sealedRegisterJournal],
+      [settlesNeedleAdventure,settlesNeedleJournal]]){
       const advanced=owner?.advance();
       if(!advanced)continue;
       void advanced.then(updated=>{if(updated&&isCurrent())journal?.refresh();})
@@ -3555,27 +3579,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(updated&&sealedRegisterAdventure===owner)sealedRegisterJournal?.refresh();
       }).catch(()=>{});
     }
-    const sealed=sealedRegisterAdventure;
-    if(!settlesNeedleMount&&!settlesNeedleAdventure&&isCurrent()&&sealed?.status()==='completed'&&readRegister()&&readHarvest()){
-      const current=()=>isCurrent()&&sealedRegisterAdventure===sealed&&sealed.status()==='completed'&&
-        Boolean(readRegister())&&Boolean(readHarvest());
-      const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
-        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
-        if(!current())return;
-        const owner=await adventure.openNeedleSettles(ports,current,readRegister,readHarvest);
-        if(!owner)return;
-        if(settlesNeedleMount!==mount||!current()){owner.dispose();return;}
-        settlesNeedleAdventure=owner;
-        settlesNeedleJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.settlesNeedleQuest,
-          'Inspect the recovered Spirit Level, craft its replacement bearing and return to the Needlewatch sighting line.');
-      }).catch(()=>{
-        if(current()){
-          message('The Spirit Level journal record is unavailable');
-          return false;
-        }
-      }).then(result=>{if(settlesNeedleMount===mount&&result!==false)settlesNeedleMount=null;});
-      settlesNeedleMount=mount;
-    }
+    mountNeedleSettles(ports,journalFor,readRegister,readHarvest);
     if(settlesNeedleAdventure&&isCurrent()){
       const owner=settlesNeedleAdventure,advance=owner.advance();
       if(advance)void advance.then(updated=>{

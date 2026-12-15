@@ -24,6 +24,7 @@ const windcutQuestLedgers = new Map([
   [needlewatchMysteryQuests[0].id, 'gi2:adventure:needlewatch-return-mark'],
   [needlewatchMysteryQuests[1].id, 'gi2:adventure:needlewatch-reading'],
   [needlewatchMysteryQuests[2].id, 'gi2:adventure:needlewatch-register'],
+  [needlewatchMysteryQuests[3].id, 'gi2:adventure:needlewatch-level'],
 ]);
 
 function acceptsWindcutQuest({ receipt }) {
