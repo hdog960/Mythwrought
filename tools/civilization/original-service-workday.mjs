@@ -83,6 +83,55 @@ function originalShopCounter(world, blueprint, plan, orient, grounded, visitor, 
   });
 }
 
+const sunbarter = {
+  id: 'r2:market-square:desert:large:03',
+  version: '13aaea4fa2acf070720c84cdbad9f95ea3ecc95bbdf93cfc126329a8179875e2',
+  stalls: [
+    { name: 'Western shaded stalls', use: 'vendor-stalls', counter: 'western stall counter', display: 'dried produce display' },
+    { name: 'Eastern shaded stalls', use: 'east-stalls', counter: 'eastern stall counter', display: 'eastern vendor display' },
+  ],
+};
+
+function sunbarterMarketStalls(blueprint, plan) {
+  return blueprint.id === sunbarter.id && plan.sourceVersion === sunbarter.version ? sunbarter.stalls : [];
+}
+
+function originalRegionalStall(world, blueprint, plan, orient, grounded, group) {
+  const room = blueprint.rooms.find(({ name, uses }) => name === group.name && uses.includes(group.use));
+  if (!room?.bounds) return [];
+  const { x0, x1, z0, z1 } = room.bounds;
+  const inHall = ([x, , z]) => x >= x0 && x <= x1 && z >= z0 && z <= z1;
+  const exactFixtures = (role, asset, variant) => blueprint.voxels
+    .filter(cell => cell.kind === 'fixture' && cell.role === role && cell.material === asset &&
+      cell.physicalVariant === variant && inHall(point(cell)))
+    .map(cell => {
+      const at = point(cell), mountedAt = orient(at), orientation = cell.orientation ?? 0;
+      const mounted = world.pack5Layer?.cell(mountedAt);
+      return mounted?.symbolicId === asset && mounted.variant === variant &&
+        mounted.rotation === (orientation + plan.turns) % 4 && mounted.anchor?.join() === mountedAt.join()
+        ? { at, asset, orientation, variant } : null;
+    });
+
+  const counters = exactFixtures(group.counter, 'pack5:086', 'ledger-service');
+  const displays = exactFixtures(group.display, 'pack5:087', 'stepped-market-tray');
+  if (counters.length !== 1 || !counters[0] || !displays.length || displays.includes(null)) return [];
+  const [counter] = counters;
+  const aisle = ({ at: [x, y, z], orientation }, side) => {
+    const [dx, dz] = [[0, 1], [-1, 0], [0, -1], [1, 0]][orientation];
+    return [x + side * dx, y, z + side * dz];
+  };
+  const visitorAt = aisle(counter, 1), station = aisle(counter, -1);
+  if (![visitorAt, station].every(at => inHall(at) && grounded(at))) return [];
+  const [x, y, z] = visitorAt;
+  return displays.flatMap(display => {
+    const staffAt = aisle(display, 1);
+    if (!inHall(staffAt) || !grounded(staffAt) || [visitorAt, station].some(at => at.join() === staffAt.join())) return [];
+    const [staffX, staffY, staffZ] = staffAt;
+    return [{ visitor: { name: group.name, x, y, z }, staff: { name: group.display, x: staffX, y: staffY, z: staffZ },
+      serving: [station], sourceAnchors: { counter: counter.at, stock: display.at }, fixtures: [counter, display], inHall }];
+  });
+}
+
 function authoredMarketStalls(blueprint, targets, grounded, { world, plan, orient }) {
   let fixtureChoices;
   const mountedFixture = cell => {
@@ -366,7 +415,10 @@ export function verifyAuthoredServiceWorkday(world, blueprint, plan, { marketSta
   const workstations = produceCounter ? originalProduceStall(world, blueprint, plan, orient, grounded) :
     shopCounter && visitor && staff ? originalShopCounter(world, blueprint, plan, orient, grounded, visitor, staff) :
     !marketStalls && visitor && staff ? [{ visitor, staff, serving: horizontalNeighbors(point(visitor)).filter(grounded) }] :
-    blueprint.category === 'market-square' ? authoredMarketStalls(blueprint, targets, grounded, { world, plan, orient }) : [];
+    blueprint.category === 'market-square' ? [
+      ...authoredMarketStalls(blueprint, targets, grounded, { world, plan, orient }),
+      ...sunbarterMarketStalls(blueprint, plan).flatMap(group => originalRegionalStall(world, blueprint, plan, orient, grounded, group)),
+    ] : [];
   assert.ok(marketStalls || workstations.length, 'Original rooms and fixtures do not identify both public and staff areas');
   const certified = (a, b) => {
     const result = findRoute(query, movement, a, b, { quota: 6, radius: 2 });
@@ -400,7 +452,7 @@ export function verifyAuthoredServiceWorkday(world, blueprint, plan, { marketSta
             station: current.local, route: route.map(at => at.map((value, axis) => value - plan.origin[axis])),
             verifiedMovementTicks: [forward.ticks, reverse.ticks],
             ...(workday.sourceAnchors && { sourceAnchors: workday.sourceAnchors }),
-            ...((produceCounter || shopCounter) && { localRoute, fixtures: workday.fixtures }) };
+            ...(workday.fixtures && { localRoute, fixtures: workday.fixtures }) };
           if (!marketStalls) return witness;
           verifiedStalls.set(workday.visitor.name, witness);
           continue workstation;
@@ -427,6 +479,7 @@ export function verifyAuthoredServiceWorkday(world, blueprint, plan, { marketSta
   if (marketStalls) {
     const names = new Set(blueprint.voxels.flatMap(({ role, material }) =>
       material === 'pack5:086' && role?.endsWith('-trade-counter') ? [role.slice(0, -'-trade-counter'.length)] : []));
+    for (const { name } of sunbarterMarketStalls(blueprint, plan)) names.add(name);
     const groundedStalls = new Set(workstations.map(({ visitor }) => visitor.name));
     return [...names].map(name => verifiedStalls.get(name) ?? { name,
       refusal: groundedStalls.has(name) ? 'unreachable-station' : 'unverified-source-anchors' });
