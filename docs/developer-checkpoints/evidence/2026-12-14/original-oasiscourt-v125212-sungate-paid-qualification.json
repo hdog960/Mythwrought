@@ -1,0 +1,107 @@
+{
+  "status": "First exact City scoped installed Oasiscourt paid service and cold recovery passed.",
+  "privateStage": {
+    "path": "original-oasiscourt-v125212-private-stage.json",
+    "sha256": "d796365f0d6cdc455a54c3d45e5f00ea52c45da22bfc6aab8c06d1e5f410121e",
+    "build": "20261214-v125212",
+    "release": "20261214-oasiscourt-sungate-private-rc1",
+    "basis": "660abb1b986ff1f0b7b09d62158bbc5b097a1ce9",
+    "manifestSha256": "1af804f7a52c13bf16085ad3d2f97f1d9774a6cab3238d882fcba129a7f835ae"
+  },
+  "original": {
+    "canonicalId": "r1:farm-barn:desert:large:001",
+    "sourceVersion": "49a7f293703bb405fd9d4b423ee415f90b0d9f146c26831516b67edc46531344",
+    "turns": 0
+  },
+  "scope": {
+    "site": "civ:surface-v1:1467945716:3:-1",
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "settlement": "Sungate",
+  "classification": "city",
+  "authenticatedReceipts": {
+    "placementSha256": "35d464921e684a20c0bdd5e8e253a8486fcaee7aef3866a589c568caa8c82f84",
+    "pavedStageSha256": "e51c43c8cff8264b95feb478e912f07c5e1dc75097f78e30ac2cbc9a9f760cfe"
+  },
+  "nativeLinkedRoadCells": 91,
+  "routePositions": 93,
+  "supportingOriginal": "r1:bathhouse:desert:large:001",
+  "actualStock": {
+    "originalCatalogVersions": 194,
+    "originalInventoryVersions": 3030,
+    "activeWorker": {
+      "id": "civ:surface-v1:1467945716:3:-1:r1-farm-barn-desert-large-001:barn-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-grain-reception",
+      "restored": false,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-o9z65w-1",
+        "position": [
+          2692.4999053117904,
+          11,
+          -294.38197831785953
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "publicStance": {
+      "x": 2691.5,
+      "z": -294.5,
+      "feet": 11.01,
+      "yaw": 0,
+      "seed": 1467945716,
+      "creative": false,
+      "onGround": true
+    },
+    "restock": {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r1:farm-barn:desert:large:001",
+      "itemId": "artifice:material:threshed-grain",
+      "cycle": 1,
+      "quantity": 1
+    },
+    "transaction": {
+      "kind": "adventure-trade",
+      "pendingRevision": "0455a626-7e69-4d79-8075-fdd9892e6f96",
+      "quoteId": "0455a626-7e69-4d79-8075-fdd9892e6f96",
+      "merchantId": "r1:farm-barn:desert:large:001",
+      "itemId": "artifice:material:threshed-grain",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    },
+    "remainingWallet": 880
+  },
+  "cold": {
+    "exactLedger": true,
+    "exactReceipts": true,
+    "ledgerSha256": "8dac779cd9a4a47a0efe8afafba701f87b8db086d2cd07d6e1de63caf7ff8302",
+    "offline": true,
+    "glError": 0,
+    "contextLost": false,
+    "stockTransactions": 1
+  },
+  "trial": {
+    "firstProfile": true,
+    "host": "Windows",
+    "chromium": "159.0.8154.58",
+    "playwright": "1.58.2",
+    "elapsedSeconds": 67.2924664,
+    "actions": "One original worker workday, one original earned restock and one genuine paid transaction in the stock interface."
+  },
+  "firstRaw": {
+    "path": "original-oasiscourt-v125212-sungate-grain-cold-installed.json.gz",
+    "jsonSha256": "da1ef7cd9a976bb4aead241aeb3686bda440c7483a9b869e066f22c49b825494",
+    "gzipSha256": "a7efb484fa51d5a2f840d4a34b895143e29fb4de868e6062a1b2f8279bb43837"
+  },
+  "newScopedInstalledWorkplaces": 1,
+  "newlyProductionAdmitted": 0,
+  "wholeSettlementQualified": false,
+  "productionQualified": false,
+  "remaining": "Qualify original physical visuals, private stock and separate cold catalog lookup for only the approved City source and turn. The complete naturally generated and visited Sungate settlement remains a separate requirement."
+}
