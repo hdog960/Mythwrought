@@ -22,3 +22,7 @@ node tests/frontier-springhare-fleece-browser.mjs NEW_INSTALLED_REPORT.json
 ```
 
 Once the installed report contains `completed`, a closed exact profile can resume the disconnected phase with the same environment and `node tests/frontier-springhare-fleece-browser.mjs NEW_COLD_REPORT.json --cold-from PRESERVED_INSTALLED_REPORT.json`. The runner verifies the saved release and receipt bytes before the cold approach.
+
+## Exact v1273 installed result
+
+The immutable `8727d57ef21a755d664be5b0c1d365c5d244f560` package selected the original v118 scenario from the stock RPG New World control. The local watch and observation stances were prepared as documented. The actual Springhare browsed at its original Skyroot Saddle perch. Stock ground input reached collection range, and Collect awarded one original Fleece at receipt `springhare-fleece:546:156:527:1`. Daylight and immediate repeat attempts refused. A separate fully disconnected launch recovered the same watch records, exact Gathering receipt, terrain, inventory and historical schema-1 control, with zero page or WebGL errors. The final result was written 13.258 seconds after the first report write. Padded Sleeve, Seep Case, and broader Frontier integration still require their own gameplay evidence. [Exact stock and separate cold](original-skyroot-springhare-v1273-stock-and-cold.json)
