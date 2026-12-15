@@ -61,6 +61,10 @@ export const bellfloatThreadResource='veilreach:resource:bellfloat-thread';
 export const frontierBellfloatThread=Object.freeze({
   id:frontierFieldBindings[bellfloatThreadResource],name:'Bellfloat Thread',stackMax:32,
 });
+export const springhareFleeceResource='veilreach:resource:springhare-fleece';
+export const frontierSpringhareFleece=Object.freeze({
+  id:frontierFieldBindings[springhareFleeceResource],name:'Springhare Fleece',stackMax:32,
+});
 export const frontierAshlarBrushRecipe=frontierFieldRecipes.find(recipe=>recipe.id==='artifice:recipe:frontier-ashlar-brush');
 export const frontierAshlarBrush=Object.freeze({id:frontierAshlarBrushRecipe.outputs[0].itemId,name:'Ashlar Brush',stackMax:1});
 export const wallrunnerPadScaleResource='veilreach:resource:wallrunner-pad-scale';
@@ -85,7 +89,7 @@ const instrumentParts=[frontierRimeSightWindow,frontierLichenMordant,frontierKit
   frontierSparBearing,frontierFieldVial,frontierColdSampler,lightDustMarker,frontierAshlarBrush,frontierSleetLining,frontierWinterHandlingPouch];
 const extractedItems=[...frontierMineralItems,...frontierAncientItems];
 const atmosphereItems=new Map(frontierAtmosphereBindings.map(({resourceId,item})=>[resourceId,item]));
-const gatheredItems=[...extractedItems,frontierNeedlebeakFeather,frontierBellfloatThread,frontierWallrunnerPadScale,
+const gatheredItems=[...extractedItems,frontierNeedlebeakFeather,frontierBellfloatThread,frontierSpringhareFleece,frontierWallrunnerPadScale,
   ...atmosphereItems.values()];
 const threshedGrain=Object.freeze({id:'artifice:material:threshed-grain',name:'Threshed Grain',stackMax:32});
 const shopItems=[...new Map(originalShopWares.map(({ item })=>[item.id,item])).values()];
@@ -173,6 +177,10 @@ export function grantPrivateNeedlebeakFeather(inventory) {
 
 export function grantPrivateBellfloatThread(inventory) {
   return grantPrivateSourceItem(inventory,frontierBellfloatThread);
+}
+
+export function grantPrivateSpringhareFleece(inventory) {
+  return grantPrivateSourceItem(inventory,frontierSpringhareFleece);
 }
 
 export function grantPrivateWallrunnerPadScale(inventory) {

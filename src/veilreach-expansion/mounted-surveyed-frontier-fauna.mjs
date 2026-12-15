@@ -6,7 +6,7 @@ import {model} from '../../mob-preview/models.mjs';
 import {archipelagoWildlife,findArchipelagoWildlifeSite} from './frontier-archipelago-wildlife.mjs';
 import {FRONTIER_FAUNA_SEED,frontierFaunaLayoutForGenerator} from './frontier-archipelago-catalog.mjs';
 import {worldGeneratorForArchipelagoBotany} from './frontier-botany-catalog.mjs';
-import {frontierScenarioForGenerator} from './frontier-scenario-profiles.mjs';
+import {frontierScenarioForGenerator,worldGeneratorForFrontierScenario} from './frontier-scenario-profiles.mjs';
 import {worldGeneratorForStructure} from './frontier-structure-catalog.mjs';
 
 const cloudwell='cloudwell-ring';
@@ -14,6 +14,8 @@ const cloudwellGenerator=worldGeneratorForArchipelagoBotany(cloudwell);
 const halflightGenerator=worldGeneratorForStructure('halflight-cairns');
 const lanternConfluence='lantern-confluence';
 export const BELLFLOAT_SPECIES='frontier-astral-bellfloat';
+export const SPRINGHARE_SPECIES='frontier-skyroot-springhare';
+const springhareGenerator=worldGeneratorForFrontierScenario('springhare-dusk');
 const halflightResidents=[
   {id:BELLFLOAT_SPECIES,island:'lantern-basin',perch:[634.5,142,594.5],phase:'night',territorial:true},
 ];
@@ -35,7 +37,7 @@ const layouts=new Map([
     {id:'frontier-hollowstone-ringbat',island:'bell-ledge',perch:[600.5,152,587.5],phase:'dusk'},
   ]],
   ['skyroot-fork',[
-    {id:'frontier-skyroot-springhare',island:'skyroot-saddle',perch:[546.5,156,527.5],phase:'dusk'},
+    {id:SPRINGHARE_SPECIES,island:'skyroot-saddle',perch:[546.5,156,527.5],phase:'dusk'},
   ]],
   [cloudwell,[
     {id:WALLRUNNER_SPECIES,island:'cloudwell-terraces',perch:[577.5,152,521.5],retreat:wallrunnerRetreat},
@@ -59,6 +61,12 @@ export function bellfloatShedPerch(world){
   const base=world.base??world;
   return base.seed===FRONTIER_FAUNA_SEED&&base.generationProfile?.generator===halflightGenerator&&
     base.celestialFrontierArchipelago?.id===lanternConfluence?halflightResidents[0].perch:null;
+}
+
+export function springhareShedPerch(world){
+  const base=world.base??world;
+  return base.seed===FRONTIER_FAUNA_SEED&&base.generationProfile?.generator===springhareGenerator&&
+    base.celestialFrontierArchipelago?.id==='skyroot-fork'?layouts.get('skyroot-fork')[0].perch:null;
 }
 
 export function wallrunnerEncounterPerch(world){
@@ -90,11 +98,11 @@ export function surveyedFrontierFauna(world,{readTime=Date.now}={}){
     const selected=findArchipelagoWildlifeSite({...source,archipelago:{...archipelago,islands:[island]}},row.id,
       physical,row.phase??'day',allowedSupport);
     if(!samePoint(selected?.point,row.perch))return [];
-    return [openResident(profile,selected.point,originalSupport,readTime,row)];
+    return [openResident(profile,selected.point,originalSupport,readTime,row,generator===springhareGenerator)];
   });
 }
 const models=new Map();
-function openResident(profile,perch,originalSupport,readTime,{retreat:retreatPlan,territorial=false}){
+function openResident(profile,perch,originalSupport,readTime,{retreat:retreatPlan,territorial=false},springhareShed){
   const {species}=profile,flyer=isFlyer(profile);
   if(!models.has(species.id))models.set(species.id,model(profile.shape));
   const [px,py,pz]=perch;
@@ -102,6 +110,9 @@ function openResident(profile,perch,originalSupport,readTime,{retreat:retreatPla
     originalSupport(Math.floor(px),py-1,Math.floor(pz));
   const molt=species.id===NEEDLEBEAK_MOLT_SPECIES||species.id===BELLFLOAT_SPECIES?
     trackAirborneYield(species.id,perch,canPerch,readTime):null;
+  const groundedShed=springhareShed&&species.id===SPRINGHARE_SPECIES?
+    trackGroundedShed(species,perch,originalSupport,canPerch,readTime):null;
+  const yieldOwner=molt??groundedShed;
   const retreat=retreatPlan&&openCliffRetreat(retreatPlan,species,originalSupport);
   return Object.freeze({
     species,perch,flyer,count:1,mesh:models.get(species.id),
@@ -111,7 +122,7 @@ function openResident(profile,perch,originalSupport,readTime,{retreat:retreatPla
       return distance>=2&&distance<=19&&canPerch(query)?perch:null;
     },
     ...(flyer?{resumeAtPerch(){molt?.clearAirborne();}}:{}),
-    ...(molt?{afterMovement:molt.afterMovement,nearbyMolt:molt.nearbyMolt}:{}),
+    ...(yieldOwner?{afterMovement:yieldOwner.afterMovement,nearbyMolt:yieldOwner.nearbyMolt}:{}),
     ...(territorial||retreat?{territorialCombat:true}:{}),
     ...(retreat?{
       climbableAt:retreat.climbableAt,
@@ -140,11 +151,17 @@ function openResident(profile,perch,originalSupport,readTime,{retreat:retreatPla
       if(territorial&&distance<=species.perception.sight&&
          Math.hypot(observer[0]-px,observer[1]-py,observer[2]-pz)<=species.behavior.territory)return null;
       if(!flyer){
-        if(distance<2.5)return {state:'warn',heading:[0,0]};
+        if(distance<2.5){
+          groundedShed?.recordIntent(mob,'warn');
+          return {state:'warn',heading:[0,0]};
+        }
         const angle=age*.52,dx=px+Math.sin(angle)*1.55-x,dz=pz+Math.cos(angle)*1.55-z;
         const range=Math.hypot(dx,dz);
-        if(range<.12||!query.grounded([x+dx/range*.38,y,z+dz/range*.38],species.body))
+        if(range<.12||!query.grounded([x+dx/range*.38,y,z+dz/range*.38],species.body)){
+          groundedShed?.recordIntent(mob,'forage');
           return {state:'forage',heading:[0,0]};
+        }
+        groundedShed?.recordIntent(mob,'roam');
         return {state:'roam',heading:{direction:[dx/range,dz/range],mode:'walk',pace:.55}};
       }
       const cycle=age%20;
@@ -200,6 +217,43 @@ function openCliffRetreat({foot,lip,face},species,originalSupport){
   };
 }
 
+function nearOriginalYield(query,observer,perch,canPerch){
+  return canPerch(query)&&Math.abs(perch[1]-observer[1])<.65&&
+    Math.hypot(perch[0]-observer[0],perch[2]-observer[2])<1.65&&
+    query.lineOfSight([observer[0],observer[1]+1.35,observer[2]],[perch[0],perch[1]+.09,perch[2]]);
+}
+
+function trackGroundedShed(species,perch,originalSupport,canPerch,readTime){
+  const sourceCell=perch.map(Math.floor);
+  let intent=null,walk=null,shed=null;
+  return {
+    recordIntent(mob,state){
+      intent={creature:mob.id,state,position:mob.position};
+    },
+    afterMovement(mob,query){
+      const [x,y,z]=mob.position;
+      const cell=[Math.floor(x),Math.floor(y),Math.floor(z)];
+      if(!samePoint(mob.origin,perch)||mob.health<=0||intent?.creature!==mob.id||!canPerch(query)||
+         !mob.grounded||!query.grounded(mob.position,species.body)||
+         !originalSupport(cell[0],Math.floor(y-.035),cell[2])){
+        walk=null;
+        return;
+      }
+      const time=readTime();
+      if(!Number.isSafeInteger(time)||time<0)return;
+      if(intent.state==='roam'&&Math.hypot(x-intent.position[0],z-intent.position[2])>.001){
+        if(walk?.creature!==mob.id)walk={creature:mob.id,walkedAt:time};
+      }
+      if(intent.state!=='forage'||!samePoint(cell,sourceCell)||walk?.creature!==mob.id||time<=walk.walkedAt)return;
+      shed=Object.freeze({origin:perch,species:species.id,creature:mob.id,walkedAt:walk.walkedAt,shedAt:time});
+      walk=null;
+    },
+    nearbyMolt(query,observer){
+      return shed&&nearOriginalYield(query,observer,perch,canPerch)?[shed]:[];
+    },
+  };
+}
+
 function trackAirborneYield(species,perch,canPerch,readTime){
   let airborne=null, molted=null;
   return {
@@ -221,10 +275,7 @@ function trackAirborneYield(species,perch,canPerch,readTime){
       airborne=null;
     },
     nearbyMolt(query,observer){
-      if(!molted||!canPerch(query)||Math.abs(perch[1]-observer[1])>=.65||
-         Math.hypot(perch[0]-observer[0],perch[2]-observer[2])>=1.65||
-         !query.lineOfSight([observer[0],observer[1]+1.35,observer[2]],[perch[0],perch[1]+.09,perch[2]]))return [];
-      return [molted];
+      return molted&&nearOriginalYield(query,observer,perch,canPerch)?[molted]:[];
     },
   };
 }

@@ -7,6 +7,7 @@ import { applyPrivateInventoryDelta, craftPrivateHandcraft, privateCivilizationA
   frontierKiteQuill, frontierKiteVane, frontierVaneFletching, grantPrivateWindcutQuill,
   frontierNeedlebeakFeather, grantPrivateNeedlebeakFeather,
   frontierBellfloatThread, grantPrivateBellfloatThread, bellfloatThreadResource, frontierAshlarBrush, frontierAshlarBrushRecipe,
+  frontierSpringhareFleece, grantPrivateSpringhareFleece, springhareFleeceResource,
   frontierWallrunnerPadScale, grantPrivateWallrunnerPadScale, wallrunnerPadScaleResource, grantPrivateFrontierAtmosphere,
   frontierColdSampler, frontierColdSamplerRecipe, frontierSleetLining, frontierWinterHandlingPouch, frontierWinterHandlingPouchRecipe,
   frontierWindReader, frontierWindReaderRecipe, frontierSparBearing, frontierSparBearingRecipe,
@@ -17,8 +18,8 @@ import { GLEAMSTEP_RUSH_ID, veilreachBotanicalId } from '../veilreach/flora.mjs'
 import { BLOCK, collides, raycast, worldKey } from '../voxel.mjs';
 import { SKY_DAY_MS } from '../world-clock.mjs';
 import { windcutKitePerches } from './mounted-windcut-kite.mjs';
-import { BELLFLOAT_SPECIES, NEEDLEBEAK_MOLT_SPECIES, WALLRUNNER_SPECIES, bellfloatShedPerch, needlebeakMoltPerch,
-  wallrunnerEncounterPerch } from './mounted-surveyed-frontier-fauna.mjs';
+import { BELLFLOAT_SPECIES, NEEDLEBEAK_MOLT_SPECIES, SPRINGHARE_SPECIES, WALLRUNNER_SPECIES,
+  bellfloatShedPerch, needlebeakMoltPerch, springhareShedPerch, wallrunnerEncounterPerch } from './mounted-surveyed-frontier-fauna.mjs';
 import { frontierAncientItem, frontierAncientSource, frontierClayLump, frontierMineralItems, frontierNativeMaterial,
   frontierStarterItems } from './frontier-material-sources.mjs';
 import { observeAncientFrontierMaterial, observeArchipelagoOrganic } from './frontier-rare-materials.mjs';
@@ -124,6 +125,7 @@ export function frontierInventoryCatalog(world) {
       ...(mining?[...frontierMineralItems,flintFlake,privateSurveyMarkerPlates,stoneGrit,frontierRimeSightWindow]:[]),
       ...(ancient?[ancient]:[]),...(needlebeakMoltPerch(world)?[frontierNeedlebeakFeather]:[]),
       ...(bellfloat?[frontierBellfloatThread,frontierAshlarBrush]:[]),
+      ...(springhareShedPerch(world)?[frontierSpringhareFleece]:[]),
       ...(wallrunner?[frontierWallrunnerPadScale]:[]),...(field&&wallrunner?[frontierColdSampler]:[]),
       ...(hasLichen?[frontierLichenMordant]:[]),...(kites?[frontierKiteQuill,frontierVaneFletching]:[]),
       ...(kites||field?[peg]:[]),...(field?[frontierClayLump,blank,frontierFieldVial,...atmosphere]:[]),
@@ -195,7 +197,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     ...(readyAt===null?{}:{readyAt})});
   let revision = 0, inventory = readPrivateInventory(initialState,actorId), harvested = new Map();
   const kitePerches=windcutKitePerches(world), needlebeak=needlebeakMoltPerch(world), bellfloat=bellfloatShedPerch(world);
-  const wallrunner=wallrunnerEncounterPerch(world);
+  const wallrunner=wallrunnerEncounterPerch(world),springhare=springhareShedPerch(world);
   const actorPattern=new RegExp('^mob-'+(base.seed>>>0).toString(36)+'-[1-9a-z][0-9a-z]*$');
   const molt=kitePerches.length?{perches:kitePerches,source:'harvest:foraging:windcut-kite-molt',prefix:'kite-molt',
     item:frontierKiteQuill,grant:grantPrivateWindcutQuill,label:'Collect molted quill'}:
@@ -204,7 +206,10 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
       species:NEEDLEBEAK_MOLT_SPECIES,kind:'verified-molt'}:
       bellfloat?{perches:[bellfloat],source:'harvest:foraging:bellfloat-thread',prefix:'bellfloat-thread',
         item:frontierBellfloatThread,grant:grantPrivateBellfloatThread,label:'Collect Bellfloat Thread',resourceId:bellfloatThreadResource,
-        species:BELLFLOAT_SPECIES,kind:'verified-shed'}:null;
+        species:BELLFLOAT_SPECIES,kind:'verified-shed'}:
+        springhare?{perches:[springhare],source:'harvest:foraging:springhare-fleece',prefix:'springhare-fleece',
+          item:frontierSpringhareFleece,grant:grantPrivateSpringhareFleece,label:'Collect Springhare Fleece',
+          resourceId:springhareFleeceResource,species:SPRINGHARE_SPECIES,kind:'verified-shed',grounded:true}:null;
   let quills=new Map(),pendingMolt=null;
   let settledEncounters=new Set(),pendingEncounter=null;
   let atmosphereSamples=new Map(),pendingAtmosphere=null;
@@ -249,35 +254,56 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     return {key,attemptId,cycle,readyAt:takenAt+SKY_DAY_MS,
       evidence:JSON.stringify({origin,bird,landedAt,takenAt,...(molt.resourceId?{airborneAt}:{})})};
   }
+  function springhareShedIdentity({origin,creature,walkedAt,shedAt},takenAt,previous){
+    const cycle=nextCycle(previous,takenAt);
+    if(cycle===null||typeof creature!=='string'||!actorPattern.test(creature)||!validTime(walkedAt)||!validTime(shedAt)||walkedAt>=shedAt||
+       shedAt>takenAt||previous&&shedAt<previous.readyAt||
+       !molt.perches.some(point=>Array.isArray(origin)&&origin.length===3&&point.every((value,axis)=>value===origin[axis])))return null;
+    const key=origin.join(':'),attemptId=molt.prefix+':'+origin.map(Math.floor).join(':')+':'+cycle;
+    return {key,attemptId,cycle,readyAt:takenAt+SKY_DAY_MS,
+      evidence:JSON.stringify({origin,creature,walkedAt,shedAt,takenAt})};
+  }
+  function observedMoltIdentity(witness,takenAt,known){
+    if(!Array.isArray(witness.origin))return null;
+    const previous=known.get(witness.origin.join(':'));
+    return molt.grounded?springhareShedIdentity(witness,takenAt,previous):
+      moltIdentity(witness.origin,witness.bird,witness.landedAt,takenAt,previous,witness.airborneAt);
+  }
   function currentMolt(){
     if(!available()||!molt||(inventory.stock[molt.item.id]??0)>=molt.item.stackMax)return null;
     const takenAt=readTime();
-    for(const {origin,bird,landedAt,airborneAt,species} of readNearbyMolts()){
+    for(const witness of readNearbyMolts()){
+      const {species}=witness;
       if(molt.resourceId){
         const source={profile:base.upperSourceProfile,archipelago:base.celestialFrontierArchipelago};
         const receipt={profile:source.profile,species,kind:molt.kind,mode:'survival'};
         if(observeArchipelagoOrganic({source,receipt,verifyYield:row=>row===receipt&&species===molt.species})
           ?.id!==molt.resourceId)continue;
       }
-      const proof=moltIdentity(origin,bird,landedAt,takenAt,quills.get(origin.join(':')),airborneAt);
+      const proof=observedMoltIdentity(witness,takenAt,quills);
       if(proof)return proof;
     }
     return null;
   }
   function replayMolt(request,raw,known){
-    const {origin,bird,landedAt,takenAt,airborneAt}=JSON.parse(request.evidence),epoch=Number(request.sourceRevision);
-    if(!Array.isArray(origin)||request.actorId!==actorId||!Number.isSafeInteger(epoch)||epoch<0||
+    const witness=JSON.parse(request.evidence),epoch=Number(request.sourceRevision);
+    if(request.actorId!==actorId||!Number.isSafeInteger(epoch)||epoch<0||
        request.sourceRevision!==String(epoch))return null;
-    const proof=moltIdentity(origin,bird,landedAt,takenAt,known.get(origin.join(':')),airborneAt);
+    const proof=observedMoltIdentity(witness,witness.takenAt,known);
     if(!proof||request.attemptId!==proof.attemptId||request.evidence!==proof.evidence)return null;
     const inventory=molt.grant(readPrivateInventory(raw,actorId));
     const state=inventory&&replacePrivateInventory(raw,actorId,inventory);
     return state&&{proof,claim:proof.attemptId,state,outcome:JSON.stringify({kind:'harvest-collected',
-      origin,itemId:molt.item.id,quantity:1,readyAt:proof.readyAt})};
+      origin:witness.origin,itemId:molt.item.id,quantity:1,readyAt:proof.readyAt})};
   }
   function atMolt(request){
     if(!available()||!pendingMolt||readRevision()!==Number(request.sourceRevision)||
        JSON.stringify(request)!==JSON.stringify(pendingMolt))return false;
+    if(molt.grounded){
+      const {takenAt}=JSON.parse(request.evidence);
+      return readNearbyMolts(request).some(witness=>witness.species===molt.species&&
+        observedMoltIdentity(witness,takenAt,quills)?.evidence===request.evidence);
+    }
     const {origin,bird,landedAt,airborneAt}=JSON.parse(request.evidence);
     return readNearbyMolts(request).some(proof=>proof.bird===bird&&proof.landedAt===landedAt&&
       (!molt.resourceId||proof.airborneAt===airborneAt&&proof.species===molt.species)&&
