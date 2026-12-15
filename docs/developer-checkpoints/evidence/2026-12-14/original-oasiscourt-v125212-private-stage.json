@@ -1,0 +1,37 @@
+{
+  "status": "Exact private v1252 derivative prepared for the original installed Sungate paid workload.",
+  "canonicalBaseline": "660abb1b986ff1f0b7b09d62158bbc5b097a1ce9",
+  "baselineRuntime": "eaa1f638",
+  "baselineManifestSha256": "52c7bfdca969aaba3725ef8ef2d25a0635f0d1f4ef639ff46323f4ddb330e504",
+  "activeWriter": "personal-20261214-alpha-takeover-01",
+  "canonicalSequence": 1285,
+  "sourceBindingCommit": "c58d267c7169ec5acec48447e0ec25b76fee81db",
+  "runnerCommit": "4e284d0efa6844c9595732f3c457643136505c8c",
+  "build": "20261214-v125212",
+  "release": "20261214-oasiscourt-sungate-private-rc1",
+  "manifestSha256": "1af804f7a52c13bf16085ad3d2f97f1d9774a6cab3238d882fcba129a7f835ae",
+  "manifestAssets": 1489,
+  "privateManifestDiff": {
+    "added": [],
+    "removed": [],
+    "sharedChanges": [
+      "./assets/civilization/ordinary-desert-production/hearth-workplaces.mjs",
+      "./",
+      "./index.html",
+      "./src/app-update.mjs",
+      "./sw-m5.js",
+      "./sw-nonblock-stage.js"
+    ]
+  },
+  "exactOriginalCatalogApprovalsSha256": "55d9dc1f1092a9bbae57920fb7ab5d27310bc02c0903bf2a223d31abcf64372a",
+  "originalCatalogApprovedCount": 194,
+  "recoverySha256": "264640fd650be0b6895f8f647587db3ac46cdf32a5f43be0f798be276c748d0d",
+  "recoveryModuleSha256": "c0b96849cb236f01f3a6ae5ecee7ec30373b67f949be6d48502f8caa5441c63d",
+  "native": {
+    "path": "original-oasiscourt-v1252-native-receiving.json",
+    "sha256": "18b8c462e3f1d3fc8d0dfa42b25464d379a7363c46bdb5d50eb0c90c2e85e5b8"
+  },
+  "scopedFixtureInstalledPendingAtAssembly": true,
+  "productionQualified": false,
+  "wholeSettlementQualified": false
+}
