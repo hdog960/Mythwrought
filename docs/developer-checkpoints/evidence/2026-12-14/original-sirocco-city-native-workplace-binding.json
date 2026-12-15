@@ -1,0 +1,233 @@
+{
+  "status": "Exact original Sirocco service authority accepts both signed Desert City native controls",
+  "source": {
+    "canonicalId": "r1:bathhouse:desert:large:002",
+    "sourceVersion": "603cce996b46dd0a7726872d5c9140f0d9c625e87fe61c29a573e3e0e0088fce",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+    "producer": {
+      "path": "src/building-pool/roadmap-1b/m2m-regional-source.mjs",
+      "blob": "653cdb3529cb40f769e65f06a939200aa86cc77b"
+    },
+    "fixtureOrdinal": 4045,
+    "authoredFixture": {
+      "at": [
+        24,
+        1,
+        7
+      ],
+      "role": "furnishing",
+      "asset": "pack5:080",
+      "orientation": "north",
+      "occupancy": {
+        "kind": "unresolved",
+        "bounds": null,
+        "reason": "pack5:080 requires physical source AABB, orientation, transparent collision and supporting-mount acceptance"
+      },
+      "purpose": "sunstone-facade-sample",
+      "fullPhysicalBoundsApproved": false,
+      "orientationABIApproved": false
+    },
+    "received": {
+      "variant": "hearth-running-bond"
+    }
+  },
+  "historicalSourceEvidence": {
+    "path": "mythwrought-v1198-original-hearth-runtime-binding-final-native.json.gz",
+    "sha256": "107bee8ad28fea8533bccb572f80808d6ec21840004f72130b776dfbcfdf597d",
+    "roofAlignment": {
+      "roofCells": 264,
+      "count": 955,
+      "origin": [
+        11,
+        7,
+        9
+      ],
+      "peak": 10584
+    }
+  },
+  "authRuntime": {
+    "occupation": "bath-attendant",
+    "service": "bathhouse",
+    "installedStockAction": "Use the bathing court",
+    "authoredStaffRoom": "rear-sandstone-cloak-house",
+    "authoredVisitorRoom": "east-shallow-hot-stone",
+    "wrongFixtureSourceRejected": true
+  },
+  "archiveReads": 0,
+  "transferReads": 1,
+  "elapsedSeconds": 15.256867,
+  "sites": [
+    {
+      "scope": {
+        "site": "civ:surface-v1:1467945716:3:-1",
+        "seed": 1467945716,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "plot": {
+        "canonicalId": "r1:bathhouse:desert:large:002",
+        "sourceVersion": "603cce996b46dd0a7726872d5c9140f0d9c625e87fe61c29a573e3e0e0088fce",
+        "origin": [
+          2666,
+          12,
+          -279
+        ],
+        "turns": 0
+      },
+      "terrainEvidence": "original-large-desert-hearth-1467945716-city-native.json.gz",
+      "terrainSha256": "61a16574a3315f10e6be3ffe906bfe9b462f691d17a3cc814ac3a2f1844aa0ce",
+      "pairEvidence": "original-large-desert-hearth-1467945716-city.r1-bathhouse-desert-large-002.stage-pair.json.gz",
+      "pairSha256": "bf8c01e031fedfeb15d5e7a4670edb5f997d5cb40db290234f993d086f4ceaf8",
+      "placementSha256": "ba65ef27dff4569507254f7e1f74ce89259f8f37a79938e452d1d43a66c8f05d",
+      "pavingSha256": "a441f769632452413492e3ff0ca01fe7abb71045dfd55ab198dba3b794d06ad6",
+      "pavingCells": 5,
+      "routePositions": 71,
+      "start": [
+        2690.5,
+        13,
+        -241.5
+      ],
+      "staff": [
+        2700.5,
+        13,
+        -261.5
+      ],
+      "visitor": [
+        2699,
+        13,
+        -262
+      ],
+      "support": [
+        2699,
+        12,
+        -262
+      ],
+      "mountedFixture": {
+        "anchor": [
+          2690,
+          13,
+          -272
+        ],
+        "symbolicId": "pack5:080",
+        "variant": "hearth-running-bond",
+        "rotation": 0
+      },
+      "forward": {
+        "ok": true,
+        "reached": 71,
+        "ticks": 2300,
+        "position": [
+          2700.499993486456,
+          13,
+          -261.5941371851609
+        ],
+        "grounded": true
+      },
+      "reverse": {
+        "ok": true,
+        "reached": 71,
+        "ticks": 2300,
+        "position": [
+          2690.416674656889,
+          13,
+          -241.50000000000003
+        ],
+        "grounded": true
+      },
+      "wrongSourceRefused": true,
+      "wrongTurnRefused": true,
+      "wrongFixtureRefused": true,
+      "airborneRefused": true,
+      "adjacentRefused": true,
+      "saveUnchanged": true
+    },
+    {
+      "scope": {
+        "site": "civ:surface-v1:1775983142:1:2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "plot": {
+        "canonicalId": "r1:bathhouse:desert:large:002",
+        "sourceVersion": "603cce996b46dd0a7726872d5c9140f0d9c625e87fe61c29a573e3e0e0088fce",
+        "origin": [
+          1129,
+          12,
+          1881
+        ],
+        "turns": 0
+      },
+      "terrainEvidence": "original-large-desert-hearth-1775983142-city-native.json.gz",
+      "terrainSha256": "8364d531844740f29a2439083724029aab50bdec756e2c969ea02dd28f3ce7d9",
+      "pairEvidence": "original-large-desert-hearth-1775983142-city.r1-bathhouse-desert-large-002.stage-pair.json.gz",
+      "pairSha256": "3a84fd6d4b8a268f3bf9c41dfdd063e1507f4552e56ef0e1747ab3d251274e15",
+      "placementSha256": "3d4996c5356a2adb82a710b5200e9521a05195a74937241a495478197d6a4bf5",
+      "pavingSha256": "7342b05698668c1aea267132bbee8e5135a4bf17c72d9f8b1f775eb1628c0f43",
+      "pavingCells": 5,
+      "routePositions": 71,
+      "start": [
+        1153.5,
+        13,
+        1918.5
+      ],
+      "staff": [
+        1163.5,
+        13,
+        1898.5
+      ],
+      "visitor": [
+        1162,
+        13,
+        1898
+      ],
+      "support": [
+        1162,
+        12,
+        1898
+      ],
+      "mountedFixture": {
+        "anchor": [
+          1153,
+          13,
+          1888
+        ],
+        "symbolicId": "pack5:080",
+        "variant": "hearth-running-bond",
+        "rotation": 0
+      },
+      "forward": {
+        "ok": true,
+        "reached": 71,
+        "ticks": 2300,
+        "position": [
+          1163.4999934864563,
+          13,
+          1898.4058628148382
+        ],
+        "grounded": true
+      },
+      "reverse": {
+        "ok": true,
+        "reached": 71,
+        "ticks": 2300,
+        "position": [
+          1153.4166746568853,
+          13,
+          1918.4999999999998
+        ],
+        "grounded": true
+      },
+      "wrongSourceRefused": true,
+      "wrongTurnRefused": true,
+      "wrongFixtureRefused": true,
+      "airborneRefused": true,
+      "adjacentRefused": true,
+      "saveUnchanged": true
+    }
+  ],
+  "proofScope": "Two independent isolated single-building City receipts and paving stages",
+  "installedStockActions": 0,
+  "visualsApproved": false,
+  "productionQualified": false,
+  "wholeSettlementQualified": false
+}
