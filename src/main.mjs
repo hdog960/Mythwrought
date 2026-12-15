@@ -3206,6 +3206,31 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }).then(result=>{if(returnMarkMount===mount&&result!==false)returnMarkMount=null;});
     returnMarkMount=mount;
   }
+  function mountReadingNeedle(ports,journalFor,readHarvest){
+    const mark=returnMarkAdventure;
+    const current=()=>ports.isCurrent()&&returnMarkAdventure===mark&&mark?.status()==='completed'&&Boolean(readHarvest());
+    const base=ports.world.base;
+    if(readingNeedleMount||readingNeedleAdventure||!base?.celestialFrontierNeedlewalkVault||
+       !base.celestialFrontierBotany||!current())return;
+    const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
+      import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
+      if(!current())return;
+      const owner=await adventure.openReadingNeedle(ports,current,readHarvest);
+      if(!owner)return;
+      if(readingNeedleMount!==mount||!current()){owner.dispose();return;}
+      readingNeedleAdventure=owner;
+      readingNeedleJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.readingNeedleQuest,
+        'Assemble a Wind Reader, then descend the original stair to the Survey Vault.');
+    }).catch(()=>{
+      if(current()){
+        message('Needlewalk survey records are unavailable');
+        return false;
+      }
+    }).then(result=>{
+      if(readingNeedleMount===mount&&result!==false)readingNeedleMount=null;
+    });
+    readingNeedleMount=mount;
+  }
   function updateTemporalWindcutAdventure(){
     const currentWorld=world;
     const isCurrent=()=>world===currentWorld&&!document.hidden&&!graphicsLost&&!storageReadOnly&&!temporalReset;
@@ -3226,6 +3251,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const readHarvest=()=>frontierHarvestWorld===currentWorld?frontierHarvest?.adventureEvidence():null;
     mountCrewCordage(ports,journalFor,readHarvest);
     mountMissingReturnMark(ports,journalFor,readHarvest);
+    mountReadingNeedle(ports,journalFor,readHarvest);
     if(!readPlayer()){
       returnAdventure?.resetMovement();
       if(lanterncapAction)lanterncapAction.hidden=true;
@@ -3233,7 +3259,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
     if(lanterncapAction)lanterncapAction.hidden=!hollowAdventure?.canInspect();
     for(const [owner,journal] of [[windcutAdventure,windcutJournal],[hollowAdventure,hollowJournal],
-      [returnAdventure,returnJournal],[crewAdventure,crewJournal],[returnMarkAdventure,returnMarkJournal]]){
+      [returnAdventure,returnJournal],[crewAdventure,crewJournal],[returnMarkAdventure,returnMarkJournal],
+      [readingNeedleAdventure,readingNeedleJournal]]){
       const advanced=owner?.advance();
       if(!advanced)continue;
       void advanced.then(updated=>{if(updated&&isCurrent())journal?.refresh();})
@@ -3442,27 +3469,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(updated&&returnMarkAdventure===owner)returnMarkJournal?.refresh();
       }).catch(()=>{});
     }
-    const mark=returnMarkAdventure;
-    if(!readingNeedleMount&&!readingNeedleAdventure&&isCurrent()&&mark?.status()==='completed'&&
-       currentWorld.base?.celestialFrontierNeedlewalkVault&&currentWorld.base?.celestialFrontierBotany&&readHarvest()){
-      const current=()=>isCurrent()&&returnMarkAdventure===mark&&mark.status()==='completed'&&Boolean(readHarvest());
-      const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
-        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
-        if(!current())return;
-        const owner=await adventure.openReadingNeedle(ports,current,readHarvest);
-        if(!owner)return;
-        if(readingNeedleMount!==mount||!current()){owner.dispose();return;}
-        readingNeedleAdventure=owner;
-        readingNeedleJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.readingNeedleQuest,
-          'Assemble a Wind Reader, then descend the original stair to the Survey Vault.');
-      }).catch(()=>{
-        if(current()){
-          message('Needlewalk survey records are unavailable');
-          return false;
-        }
-      }).then(result=>{if(readingNeedleMount===mount&&result!==false)readingNeedleMount=null;});
-      readingNeedleMount=mount;
-    }
+    mountReadingNeedle(ports,journalFor,readHarvest);
     if(readingNeedleAdventure&&isCurrent()){
       const owner=readingNeedleAdventure,advance=owner.advance();
       if(advance)void advance.then(updated=>{

@@ -20,6 +20,7 @@ const windcutQuestLedgers = new Map([
   [frontierSurveyQuests[2].id, 'gi2:adventure:gleamstep-return-route'],
   [frontierSurveyQuests[3].id, 'gi2:adventure:gleamstep-crew-cordage'],
   [needlewatchMysteryQuests[0].id, 'gi2:adventure:needlewatch-return-mark'],
+  [needlewatchMysteryQuests[1].id, 'gi2:adventure:needlewatch-reading'],
 ]);
 
 function acceptsWindcutQuest({ receipt }) {
