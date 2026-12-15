@@ -84,9 +84,11 @@ const paveWorkplaces = selection.find(value => value === '--pave-hearth-workplac
 const authoredTradeOption = selection.find(value => value === '--authored-trade-fixtures');
 const diagnoseApproaches = selection.find(value => value === '--diagnose-public-approaches');
 const wideCityOption = selection.find(value => value === '--wide-city-survey');
+const boundedFooting = selection.includes('--bounded-footing');
 const wideSurvey = Boolean(homeReport || wideCityOption);
 const ids = selection.filter(value => ![directoryOption, orientationOption, turnReportOption, homeOption, villageHomeOption, forestOption, hearthOption, shelterOption, retainedOption,
-  priorOption, siteOption, authoredTradeOption, diagnoseApproaches, wideCityOption, paveWorkplaces, reservedLotsOption].includes(value));
+  priorOption, siteOption, authoredTradeOption, diagnoseApproaches, wideCityOption, paveWorkplaces, reservedLotsOption,
+  '--bounded-footing'].includes(value));
 const seed = Number(seedText), region = regionText?.split(',').map(Number);
 assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && seed === (seed | 0) &&
   region?.length === 2 && region.every(Number.isSafeInteger) && ids.length > 0 && ids.length <= 8 && new Set(ids).size === ids.length &&
@@ -96,8 +98,9 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
   Number(Boolean(orientationOption)) + Number(Boolean(homeOption)) + Number(Boolean(villageHomeOption)) +
   Number(Boolean(forestOption)) + Number(Boolean(hearthOption)) + Number(Boolean(shelterOption)) + Number(Boolean(retainedOption)) + Number(Boolean(siteOption)) +
   Number(Boolean(priorOption)) + Number(Boolean(turnReportOption)) + Number(Boolean(authoredTradeOption)) + Number(Boolean(diagnoseApproaches)) +
-  Number(Boolean(wideCityOption)) + Number(Boolean(paveWorkplaces)) + Number(Boolean(reservedLotsOption)) &&
+  Number(Boolean(wideCityOption)) + Number(Boolean(paveWorkplaces)) + Number(Boolean(reservedLotsOption)) + Number(boundedFooting) &&
   (!(wideCityOption || authoredTradeOption) || classification === 'city') &&
+  (!boundedFooting || wideCityOption && ids.length === 1) &&
   (!paveWorkplaces || hearthReport && (classification === 'village' || cityHearth)) &&
   [homeOption, villageHomeOption, forestOption, hearthOption, shelterOption].filter(Boolean).length <= 1 &&
   (!retainedOption || !priorOption && (retainedWorkplace ? hearthReport : shelterReport)) &&
@@ -192,7 +195,7 @@ if (retainedReport) assert.deepEqual([retainedReport.builderHead, retainedReport
   retainedReport.site.id, retainedReport.saveUnchanged], [builderHead, builderTree, seed, generator, site.id, true]);
 if (priorReport) assert.deepEqual([priorReport.builderHead, priorReport.builderTree, priorReport.seed, priorReport.generator,
   priorReport.site, priorReport.saveUnchanged], [builderHead, builderTree, seed, generator, site, true]);
-mountSettlementConstruction(world, storage, { allowCompactPack1: true });
+mountSettlementConstruction(world, storage, { allowCompactPack1: true, includePack3: boundedFooting });
 const snapshot = () => JSON.stringify([world.save(), world.pack2Snapshot(), [...values]]);
 const before = snapshot();
 const bearing = (x, z) => readSettlementPlotBearing(world, x, z, site.biome);
@@ -421,11 +424,12 @@ for (const canonicalId of ids) {
     }
     return materialAlignments.get(alignment);
   }
-  let attempts = 0, indexedRefusals = 0, screenedPoseRefusals = 0;
+  let attempts = 0, indexedRefusals = 0, screenedPoseRefusals = 0, footingProbes = 0;
   for (let offset = 0; offset < centers.length && promising.length < 4; offset += 8) {
     const search = scanHearthPlot(world, site, contract, planBuildingPlacement, classification, {
       centers: centers.slice(offset, offset + 8), radius: retained ? 1 : homeReport ? 16 : 8, stride: 1, tradeApproach: !hearthEntry,
       supportApproach: Boolean(hearthEntry), detourApproach: Boolean(hearthEntry),
+      adaptFootingTerrain: boundedFooting,
       ...(wideSurvey && { isReserved: outsideSearch }),
       screenFoundation: (x, z, turns) => retained ?
         x === retained.origin[0] && z === retained.origin[2] ? undefined : 'different-retained-pose' :
@@ -446,6 +450,7 @@ for (const canonicalId of ids) {
     attempts += step.value.attempts;
     indexedRefusals += step.value.indexedRefusals ?? 0;
     screenedPoseRefusals += step.value.screenedPoseRefusals ?? 0;
+    footingProbes += step.value.footingAdaptationProbes ?? 0;
     for (const [reason, count] of Object.entries(step.value.refusals)) refusals[reason] = (refusals[reason] ?? 0) + count;
   }
   const mountedRefusals = [];
@@ -532,6 +537,7 @@ for (const canonicalId of ids) {
       }
       const artifact = output + '.' + canonicalId.replaceAll(':', '-');
       const placementEvidence = { origin: plan.origin, turns: plan.turns, foundations: plan.foundationCells,
+        ...(candidate.footingFills?.length && { footingFills: candidate.footingFills, totalFoundationCells: candidate.totalFoundationCells }),
         stageSha256: createHash('sha256').update(stage.record).digest('hex'), mountedEntrances: plan.entrances, interiors };
       if (retained) assert.equal(placementEvidence.stageSha256, retained.stageSha256, 'Retained placement bytes changed before road qualification');
       if (shelterReport || retainedWorkplace || inn || paveWorkplaces) {
@@ -551,7 +557,8 @@ for (const canonicalId of ids) {
   }
   const result = { canonicalId, sourceVersion, ...producer, role, ...(authoredTrade && { authoredTrade: authoredTrade.evidence }),
     state: accepted ? 'native-placement' : 'exception', centers: centers.length,
-    attempts, indexedRefusals, screenedPoseRefusals, refusals, mountedRefusals, ...(refusedTurns.length && { refusedTurns }), accepted };
+    attempts, indexedRefusals, screenedPoseRefusals, ...(boundedFooting && { footingProbes }), refusals, mountedRefusals,
+    ...(refusedTurns.length && { refusedTurns }), accepted };
   results.push(result);
   console.log(JSON.stringify(result));
 }
