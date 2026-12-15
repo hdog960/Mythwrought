@@ -1,8 +1,12 @@
+import { deliveryStockForPolicy } from '../age-of-discovery/commerce-settlement.mjs';
 import { openVillageWorkplaces } from './desert-village-workplaces.mjs';
 import { BLOCK } from '../voxel.mjs';
+import { sunbarterWesternProduceStall } from './market-stall-identity.mjs';
+import { sunbarterWesternProduceWare } from './original-shop-wares.mjs';
+import { redwashTerms } from './redwash-stock-commerce.mjs';
+import { openWorkdaySettlementCommerce } from './stock-settlement-commerce.mjs';
 
-const canonicalId = 'r2:market-square:desert:large:03';
-const sourceVersion = '13aaea4fa2acf070720c84cdbad9f95ea3ecc95bbdf93cfc126329a8179875e2';
+const { canonicalId, sourceVersion } = sunbarterWesternProduceStall;
 const source = Object.freeze({
   canonicalId, sourceVersion, turns: 1, extents: { x: 45, z: 39 }, floor: BLOCK.WOOD,
   building: 'Sunbarter Caravan Bazaar', occupation: 'market-vendor', publicShift: 0,
@@ -18,7 +22,7 @@ const source = Object.freeze({
 export const sunbarterMarketWorkdays = Object.freeze([
   Object.freeze({
     ...source, key: 'sunbarter-western-stalls', registryGeneration: 'civ-desert-sunbarter-western-vendor',
-    stall: 'Western shaded stalls', displayName: 'Sunbarter Western Vendor',
+    stall: sunbarterWesternProduceStall.name, displayName: 'Sunbarter Western Vendor',
     publicCell: [12, 2, 19],
     route: [
       [6, 2, 23], [7, 2, 23], [8, 2, 23], [9, 2, 22], [9, 2, 21],
@@ -48,6 +52,20 @@ export function hasOriginalSunbarterMarket(plot) {
   return plot.canonicalId === canonicalId && plot.sourceVersion === sourceVersion && plot.turns === source.turns;
 }
 
-export function openOriginalSunbarterMarketStaff(ports, receipts) {
-  return openVillageWorkplaces(ports, receipts, { biome: 'desert', contracts: sunbarterMarketWorkdays });
+export async function openOriginalSunbarterMarketStaff(ports, receipts) {
+  const workplaces = await openVillageWorkplaces(ports, receipts, { biome: 'desert', contracts: sunbarterMarketWorkdays });
+  const [westernContract] = sunbarterMarketWorkdays;
+  const westernWorker = receipts.scope.site + ':' + westernContract.key + ':' + westernContract.occupation;
+  const western = workplaces.find(({ citizen }) => citizen.id === westernWorker);
+  if (!western || !ports.isCurrent()) return workplaces;
+  const { policy, stall } = sunbarterWesternProduceWare;
+  const delivery = deliveryStockForPolicy(policy);
+  const commerce = await openWorkdaySettlementCommerce(ports, receipts, western, {
+    label: westernContract.building + ' · ' + stall.name,
+    terms: { ...redwashTerms, itemId: delivery.itemId, merchantId: delivery.merchantId,
+      placementVersion: western.sourceVersion, catalogRevision: 'civ:sunbarter-western-produce:wares-v1',
+      valuationRevision: 'adventure:ad5:sunbarter-western-produce-v1', stockPolicyRevision: policy,
+      stockCapacity: delivery.capacity, stock: 0, originalStall: { buildingId: western.canonicalId, name: stall.name } },
+  });
+  return commerce ? workplaces.map(workplace => workplace === western ? { ...western, commerce } : workplace) : workplaces;
 }

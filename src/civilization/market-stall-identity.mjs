@@ -1,6 +1,9 @@
 export const cinnabarProduceStall = Object.freeze({ canonicalId: 'r2:market-square:desert:medium:04',
   sourceVersion: '24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38', name: 'produce' });
 
+export const sunbarterWesternProduceStall = Object.freeze({ canonicalId: 'r2:market-square:desert:large:03',
+  sourceVersion: '13aaea4fa2acf070720c84cdbad9f95ea3ecc95bbdf93cfc126329a8179875e2', name: 'Western shaded stalls' });
+
 // Original stall names and exact versions from the verified native market family ledger and authored counter checks.
 const originalMarkets = [
   ["r2:market-square:enchanted-forest:medium:01", "4c1b6ca2c53eab11df91c23953c38342ab3d503193277f5dfd65a08aa11212e9", [
@@ -19,13 +22,16 @@ const originalMarkets = [
     "west-salt", "east-textiles", "west-grain", "east-pottery", "north-scrolls", "north-metals"
   ]],
   [cinnabarProduceStall.canonicalId, cinnabarProduceStall.sourceVersion, [cinnabarProduceStall.name]],
+  [sunbarterWesternProduceStall.canonicalId, sunbarterWesternProduceStall.sourceVersion,
+    [[sunbarterWesternProduceStall.name, 'western-shaded-stalls']]],
 ];
 
 const marketStalls = new Map(originalMarkets.map(([canonicalId, version, stalls]) =>
-  [canonicalId, { version, stalls: new Set(stalls) }]));
+  [canonicalId, { version, stalls: new Map(stalls.map(stall => typeof stall === 'string' ? [stall, stall] : stall)) }]));
 
 export function originalStallMerchantId(canonicalId, sourceVersion, stall) {
   const market = marketStalls.get(canonicalId);
-  if (!market || market.version !== sourceVersion || !market.stalls.has(stall)) return null;
-  return canonicalId + '/stall/' + stall;
+  if (!market || market.version !== sourceVersion) return null;
+  const identifier = market.stalls.get(stall);
+  return identifier ? canonicalId + '/stall/' + identifier : null;
 }

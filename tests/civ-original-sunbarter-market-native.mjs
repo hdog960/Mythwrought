@@ -2,9 +2,12 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
+import { deliveryStockForPolicy, merchantRestockQuantity } from '../src/age-of-discovery/commerce-settlement.mjs';
 import { GAMEPLAY_STORE } from '../src/age-of-integration/gameplay-transactions.mjs';
 import { inspectVillageWorkplaces, openVillageWorkplaces } from '../src/civilization/desert-village-workplaces.mjs';
+import { originalStallMerchantId } from '../src/civilization/market-stall-identity.mjs';
 import { openOrdinarySettlement } from '../src/civilization/ordinary-desert-village.mjs';
+import { sunbarterWesternProduceWare } from '../src/civilization/original-shop-wares.mjs';
 import { hasOriginalSunbarterMarket, sunbarterMarketWorkdays } from '../src/civilization/original-sunbarter-market.mjs';
 import { withVillagePlacementOwner } from '../src/civilization/placement-owner.mjs';
 import { consecutiveVillageRoadStages, openVillagePlacementStage, villagePlacementSiteWorldId, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
@@ -38,6 +41,17 @@ const scope = villagePlacementStageScope(placement);
 const { seed, generator } = scope;
 const { stage } = openVillagePlacementStage(placement, scope);
 const [plot] = stage.plots;
+const ware = sunbarterWesternProduceWare;
+const merchantId = 'r2:market-square:desert:large:03/stall/western-shaded-stalls';
+assert.equal(originalStallMerchantId(plot.canonicalId, plot.sourceVersion, ware.stall.name), merchantId);
+assert.equal(originalStallMerchantId(plot.canonicalId, plot.sourceVersion, 'Eastern shaded stalls'), null);
+assert.equal(originalStallMerchantId(plot.canonicalId, '0'.repeat(64), ware.stall.name), null);
+assert.equal(ware.item.id, 'artifice:material:dried-produce');
+assert.deepEqual(deliveryStockForPolicy(ware.policy), { merchantId, itemId: ware.item.id, capacity: 8 });
+const supplyTerms = { stockCapacity: ware.capacity, stockPolicyRevision: ware.policy };
+assert.equal(merchantRestockQuantity(supplyTerms, 0, 0, 0), 0);
+assert.equal(merchantRestockQuantity(supplyTerms, 0, 0, 8), 8);
+assert.equal(merchantRestockQuantity(supplyTerms, 0, 8, 9), 0);
 const routeWitness = JSON.parse(exactRoutes);
 assert.deepEqual([scope, plot, sha(placement), sha(exactRoutes)], [routeWitness.scope, routeWitness.plot,
   'e4abb4dabd7e6bd3245b4599b71c0ee679a027e31a66de47dd3df9c8be5796b3',
@@ -130,6 +144,13 @@ const report = {
   initialWorkplaceIds: [], workers: [], nativeOnly: true, productionQualified: false, failures: [],
 };
 
+function commerceJournal() {
+  const key = JSON.stringify([villagePlacementSiteWorldId(scope), generator, 'combined-civ-placement-v1']);
+  const records = [...databases.values()].map(stores => stores.get(GAMEPLAY_STORE)?.get(JSON.stringify(key))).filter(Boolean);
+  assert.equal(records.length, 1);
+  return records[0];
+}
+
 function registration(generation) {
   const key = JSON.stringify(registryKey(generation));
   const rows = [...databases.values()].flatMap(store => {
@@ -199,6 +220,9 @@ try {
   verifyRegistration(legacyGeneration, legacyId, 'market-vendor');
   report.legacyScopeControl = { generation: legacyGeneration, id: legacyId, role: 'market-vendor', revision: 1 };
   assert.equal(city.isTradeAvailable(), false);
+  const initialCommerce = commerceJournal();
+  assert.equal(await city.openCommerce(), null);
+  assert.equal(commerceJournal(), initialCommerce);
   for (let i = 0; i < city.citizens.length; i++) {
     const citizen = city.citizens[i];
     const { contract, publicCell } = offices[i];
@@ -214,6 +238,8 @@ try {
       if (walk.completedCycles > 0) visit = city.observe();
     }
     assert.ok(visit?.stall === contract.stall && frame > 0);
+    assert.equal(city.isTradeAvailable(), false);
+    assert.equal(await city.openCommerce(), null);
     assert.ok(contract.intents.rest.every(intent => seen.has(intent)));
     const snapshot = walk.snapshot(read().position);
     assert.ok(citizen.saveWorkday(snapshot));
@@ -230,8 +256,35 @@ try {
     customer.x++;
     assert.equal(city.observe(), null);
     customer.x--;
+    if (contract.stall === ware.stall.name) {
+      assert.equal(city.isTradeAvailable(), true);
+      const merchant = await city.openCommerce();
+      assert.ok(merchant?.isAvailable());
+      assert.equal(city.commerceLabel, 'Sunbarter Caravan Bazaar · Western shaded stalls');
+      const quote = await merchant.requestQuote('buy');
+      assert.ok(quote.ok);
+      assert.deepEqual([quote.totalUnits, quote.currencyLabel], [120, 'coins']);
+      const action = { quoteId: quote.quoteId, offerId: 'buy' };
+      assert.equal((await merchant.submitTrade(action)).committed, true);
+      assert.notEqual((await merchant.submitTrade(action)).committed, true);
+      const result = JSON.parse(commerceJournal());
+      const sales = result.receipts.filter(row => row.request.source === 'civ:commerce:action');
+      const supply = result.receipts.filter(row => row.request.source === 'civ:commerce:restock');
+      assert.deepEqual([sales.length, supply.length], [1, 1]);
+      const outcome = JSON.parse(sales[0].outcome), account = JSON.parse(result.state);
+      assert.deepEqual([outcome.itemId, outcome.merchantId, outcome.quantity, outcome.totalUnits,
+        account.inventory.stock[ware.item.id], account.merchantAccount.wallet], [ware.item.id, merchantId, 1, 120, 1, 880]);
+      assert.equal(JSON.parse(supply[0].outcome).merchantId, merchantId);
+      report.westernPurchase = { purchase: sales[0], restock: supply[0], wallet: account.merchantAccount.wallet };
+    } else {
+      const beforeEast = commerceJournal();
+      assert.equal(city.isTradeAvailable(), false);
+      assert.equal(await city.openCommerce(), null);
+      assert.equal(commerceJournal(), beforeEast);
+    }
     report.workers.push({ id: citizen.id, publicCell, reached: visit, groundedFrames: frame, completedCycles: 1, snapshot });
   }
+  const purchasedJournal = commerceJournal();
   world = reopen(storage);
   readbacks.clear();
   assert.equal(city.observe(), null);
@@ -245,7 +298,10 @@ try {
     assert.ok(walk.restored);
     assert.equal(citizen.readCompletedCycles(), 1);
     assert.equal(cold.observe()?.stall, contract.stall);
+    assert.equal(cold.isTradeAvailable(), contract.stall === ware.stall.name);
   }
+  assert.equal(commerceJournal(), purchasedJournal);
+  report.westernPurchase.exactColdJournalSha256 = sha(purchasedJournal);
   for (const [key, value] of originalStores) assert.equal(values.get(key), value);
   const after = sunbarterMarketWorkdays.map(({ registryGeneration }, index) =>
     verifyRegistration(registryGeneration, expectedIds[index], 'market-vendor'));

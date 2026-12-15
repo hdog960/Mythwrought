@@ -109,7 +109,7 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
     if (!isCurrent()) return null;
     const { library, blacksmith, civic, sunspire } = workplaces;
     const trade = routeStockSettlementVenues([produce?.commerce, blacksmith?.commerce, ...auxiliary.grains,
-      ...shops.map(({ commerce }) => commerce)].filter(Boolean));
+      ...shops.map(({ commerce }) => commerce), ...sunbarter.map(({ commerce }) => commerce)].filter(Boolean));
     const workers = [produce?.citizen, library?.citizen, blacksmith?.citizen, civic?.citizen].filter(Boolean);
     return Object.freeze({ site: scope.site, citizens: [...residents, ...(school?.citizens ?? []), ...(sunspire?.citizens ?? []), ...workers,
       ...auxiliary.workplaces.map(({ citizen }) => citizen), ...shops.map(({ citizen }) => citizen),

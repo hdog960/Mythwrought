@@ -46,8 +46,10 @@ const staffedDeliveries = new Map([
   [desertLumberyardStockPolicy, Object.freeze({ canonicalId: 'r3:lumberyard:desert:small:1',
     itemId: 'artifice:material:splitwood-slat', capacity: 8 })],
   ...blacksmithDeliveries,
-  ...originalShopWares.map(({ canonicalId, policy, item, capacity }) =>
-    [policy, Object.freeze({ canonicalId, itemId: item.id, capacity })]),
+  ...originalShopWares.map(({ canonicalId, policy, item, capacity, stall }) => {
+    const owner = stall ? { merchantId: originalStallMerchantId(canonicalId, stall.sourceVersion, stall.name) } : { canonicalId };
+    return [policy, Object.freeze({ ...owner, itemId: item.id, capacity })];
+  }),
 ]);
 export const deliveryStockForPolicy = policy => staffedDeliveries.get(policy) ?? barnProduction.get(policy);
 export const allowsRegisteredMerchantWare = terms => Boolean(terms.originalStall) ||

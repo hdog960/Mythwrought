@@ -1,8 +1,15 @@
+import { sunbarterWesternProduceStall } from './market-stall-identity.mjs';
+
 const desertTravelVolume = Object.freeze({
   id: 'artifice:material:desert-travel-volume', name: 'Desert Travel Volume', stackMax: 16,
 });
 
-// Each shop owns its workday stock. Both original bookshops have travel shelves.
+// The frozen western tray names dried produce and leaves individual crops unspecified.
+export const sunbarterWesternProduceWare = Object.freeze({ canonicalId: sunbarterWesternProduceStall.canonicalId,
+  stall: sunbarterWesternProduceStall, policy: 'adventure:ad6:sunbarter-western-produce-workday-v1',
+  item: Object.freeze({ id: 'artifice:material:dried-produce', name: 'Dried Produce', stackMax: 16 }), capacity: 8 });
+
+// Each original shop or stall owns its workday stock. Both bookshops have travel shelves.
 export const originalShopWares = Object.freeze([
   Object.freeze({ canonicalId: 'r2:bookshop:desert:medium:04', policy: 'adventure:ad6:ochreprint-workday-v1',
     item: desertTravelVolume, capacity: 8 }),
@@ -14,4 +21,5 @@ export const originalShopWares = Object.freeze([
     item: Object.freeze({ id: 'artifice:material:desert-scarab-ornament', name: 'Desert Scarab Ornament', stackMax: 16 }), capacity: 8 }),
   Object.freeze({ canonicalId: 'r2:butcher:desert:large:03', policy: 'adventure:ad6:carmineford-workday-v1',
     item: Object.freeze({ id: 'artifice:material:salted-provisions', name: 'Salted Provisions', stackMax: 16 }), capacity: 8 }),
+  sunbarterWesternProduceWare,
 ]);
