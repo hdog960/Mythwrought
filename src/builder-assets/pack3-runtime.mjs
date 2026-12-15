@@ -12,6 +12,7 @@ import {biome130Block,isBiome130BlockId} from '../biome130-registry.mjs';
 import {isPack2LiveId,pack2ShapeOf} from '../pack2-integration.mjs';
 import {indexTerrainTriangles} from '../indexed-terrain-geometry.mjs';
 import {compactPack3LiteralSurface,compactPack3Surface,PACK3_LITERAL_ROOF_MIN_Y} from './pack3-roof-compaction.mjs';
+import {buildPack3RoofInstances,planPack3RoofInstances} from './pack3-roof-instancing.mjs';
 import {removeHiddenRoofUnderlayFaces,touchingRoofUnderlays} from './pack3-roof-contact.mjs';
 import {PHYSICAL_MIN_Y as WORLD_MIN_Y,PHYSICAL_MAX_Y as WORLD_MAX_Y,runtimeSectionBounds as sectionBounds,runtimeSectionForY as sectionForY,UpperIndexedMap} from '../world-height.mjs';
 
@@ -190,7 +191,7 @@ export const pack3HasFullRoofUnderlay=({asset,yaw,authoredRoof})=>{
   return shape.kind==='roof-surface'&&shape.parts.some(({box})=>box.every((value,axis)=>value===fullRoofUnderlay[axis]));
 };
 
-function compactSection(entries,raw){
+function compactSection(entries,raw,allowRoofInstancing=false){
   if(raw<=PACK3_RUNTIME_INDEX_INPUT_LIMIT){
     const totals=measureChunk(entries,true,{compact:true});
     if(fitsCompact(totals))return {totals};
@@ -200,19 +201,32 @@ function compactSection(entries,raw){
     const totals=measureChunk(entries,true,{compact:true,contacts});
     if(fitsCompact(totals))return {totals,contacts};
   }
-  if(!entries.some(({asset})=>asset===sunwardBattlement))return null;
-  // The exact original battlement uses the existing literal material ABI.
-  // It changes only stored vertex records, with no face changes or neighbor inputs.
-  if(raw<=PACK3_RUNTIME_INDEX_INPUT_LIMIT){
-    const totals=measureChunk(entries,true,{compact:true,battlements:true});
-    if(fitsCompact(totals))return {totals,battlements:true};
+  if(entries.some(({asset})=>asset===sunwardBattlement)){
+    // The exact original battlement uses the existing literal material ABI.
+    if(raw<=PACK3_RUNTIME_INDEX_INPUT_LIMIT){
+      const totals=measureChunk(entries,true,{compact:true,battlements:true});
+      if(fitsCompact(totals))return {totals,battlements:true};
+    }
+    if(contacts.size){
+      const totals=measureChunk(entries,true,{compact:true,contacts,battlements:true});
+      if(fitsCompact(totals))return {totals,contacts,battlements:true};
+    }
   }
-  if(!contacts.size)return null;
-  const totals=measureChunk(entries,true,{compact:true,contacts,battlements:true});
-  return fitsCompact(totals)?{totals,contacts,battlements:true}:null;
+  if(!allowRoofInstancing||raw<=PACK3_RUNTIME_INDEX_INPUT_LIMIT||
+      entries.some(({asset,yaw,authoredRoof})=>!authoredRoof||resolveAsset(asset,yaw,authoredRoof).kind!=='roof-surface'))return null;
+  const tiles=[...entries].sort(compare).map(entry=>{
+    const {at,asset,yaw,authoredRoof}=entry,mask=contacts.get(entry)??0;
+    return {at,packed:compactRoofMesh(asset,yaw,authoredRoof,mask,true),readSource(){
+      const {vertices}=meshPack3PhysicalAsset(asset,yaw,authoredRoof);
+      return mask?removeHiddenRoofUnderlayFaces(vertices,mask):vertices;
+    }};
+  });
+  const instances=planPack3RoofInstances(tiles,{inputs:PACK3_RUNTIME_INDEX_INPUT_LIMIT,
+    vertices:PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,bytes:chunkByteLimit});
+  return instances?{instances}:null;
 }
 
-function requirePack3ChunkBudget(entries,existingInBucket=()=>undefined,allowIndexed=false){
+function requirePack3ChunkBudget(entries,existingInBucket=()=>undefined,allowIndexed=false,allowRoofInstancing=false){
   const groups=new Map();
   for(const entry of entries){
     const bucket=bucketKey(entry.at);
@@ -223,18 +237,18 @@ function requirePack3ChunkBudget(entries,existingInBucket=()=>undefined,allowInd
     group.push(...(existingInBucket(bucket)?.values()??[]));
     const totals=measureChunk(group,allowIndexed);
     if(totals.raw<=PACK3_RUNTIME_CHUNK_VERTEX_LIMIT||allowIndexed&&fitsIndexed(totals.vertices,totals.bytes))continue;
-    if(allowIndexed&&compactSection(group,totals.raw))continue;
+    if(allowIndexed&&compactSection(group,totals.raw,allowRoofInstancing))continue;
     throw new Pack3ChunkBudgetExceeded(bucket);
   }
 }
 
 // Intrinsic GPU cost for a proposed group, independently of existing edits
 // and collision. The writer checks occupied buckets again at placement time.
-export function validatePack3ChunkVertexBudget(records,{allowIndexed=false}={}){
+export function validatePack3ChunkVertexBudget(records,{allowIndexed=false,allowRoofInstancing=false}={}){
   if(!Array.isArray(records)||records.length>PACK3_RUNTIME_LIMIT)
     throw new RangeError('Invalid construction placements');
   requirePack3ChunkBudget(records.map(({at,asset,orientation,authoredRoof})=>
-    ({at:coord(at),asset,yaw:orientation,authoredRoof:authoredRoof===true})),undefined,allowIndexed);
+    ({at:coord(at),asset,yaw:orientation,authoredRoof:authoredRoof===true})),undefined,allowIndexed,allowRoofInstancing);
 }
 
 function validWorld(world){
@@ -249,7 +263,7 @@ function worldIdentity(worldId){
 // Stage for eventual integration: fully shaped read/target/fit/mesh and
 // separate bounded orientation persistence. Does NOT mutate the live game
 // or claim to replace VoxelWorld.set / schema-1 saves.
-export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCells=PACK3_RUNTIME_LIMIT,allowIndexed=false}={}){
+export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCells=PACK3_RUNTIME_LIMIT,allowIndexed=false,allowRoofInstancing=false}={}){
   validWorld(world);worldIdentity(worldId);
   if(!Number.isSafeInteger(maxCells)||maxCells<1||maxCells>PACK3_RUNTIME_LIMIT)
     throw new RangeError('Invalid construction overlay budget');
@@ -305,7 +319,7 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     // overlay changes, rather than leaving an unrenderable, saved settlement.
     // Count only touched (chunk, vertical section) buckets and include any
     // already committed physical blocks in each bucket.
-    requirePack3ChunkBudget(planned.values(),bucket=>byChunk.get(bucket),allowIndexed);
+    requirePack3ChunkBudget(planned.values(),bucket=>byChunk.get(bucket),allowIndexed,allowRoofInstancing);
     if(playerBody){
       const proposed=(x,y,z)=>{
         const k=[x,y,z].join(','),e=planned.get(k);
@@ -423,8 +437,9 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     const entries=[...(byChunk.get(`${cx},${cz},${section}`)?.values()??[])].sort(compare);
     const totals=measureChunk(entries,true);
     if(fitsIndexed(totals.vertices,totals.bytes))return null;
-    const compact=compactSection(entries,totals.raw);
+    const compact=compactSection(entries,totals.raw,allowRoofInstancing);
     if(!compact)return null;
+    if(compact.instances)return buildPack3RoofInstances(compact.instances);
     const literalTotals=entries.some(entry=>entry.at[1]>=PACK3_LITERAL_ROOF_MIN_Y)
       ?measureChunk(entries,true,{compact:true,contacts:compact.contacts,literal:true,battlements:compact.battlements}):null;
     const literal=literalTotals&&fitsCompact(literalTotals);

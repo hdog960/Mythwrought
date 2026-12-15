@@ -1,0 +1,115 @@
+{
+  "scope": "Native isolated prototype. No installed browser, iPhone, settlement or production approval.",
+  "base": "6e0703ce43b01d2a8798706a18dc5680bffac3d9",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorEvidenceSha256": "b34f09ae456cd4d92b5f0d31ccb9976d07c5f97bfa3a9f7b9a8ebf1aaa423472",
+  "cases": [
+    {
+      "id": "r1:house:enchanted-forest:small:006",
+      "version": "7113541838cf29af3fd09c56788f973f518ee37d8aceded1a44ff503b279bab5",
+      "alignment": [
+        8,
+        13,
+        11
+      ],
+      "overlayCells": 393,
+      "physicalSections": 8,
+      "results": [
+        {
+          "section": "0,1,1",
+          "oldInputs": 24156,
+          "physicalInputs": 24000,
+          "physicalVertices": 9939,
+          "sectionBytes": 381800,
+          "metalPrefixBytes": 46440,
+          "tiles": 72,
+          "instances": 156,
+          "sourceAttributes": "4c8cc6ab995089d31cb030eaf1ede8b269a92b547578c5350a0d7766ccb5634f",
+          "prefixVertexSha256": "dc169aeff23661481ac804c9789bfbd6e53499f9c7e8f8591619c1b72a708641",
+          "prefixIndexSha256": "15f353a94bc3efcb04fb8aef6f7e398ebe19f71e96d8a77b66163363a2fa4e72",
+          "instancesSha256": "aef07927aa63894d382ed2788521726e6c9ec067f8751d2d7b9e2fe7aa2319e6"
+        }
+      ],
+      "saveSha256": "c4cf3fed37ea5e150fc5cba791bc276e58af3f131c1a9ebd0d81827d4ce70211",
+      "coldAndEditMatch": true
+    },
+    {
+      "id": "r1:house:snow:small:006",
+      "version": "d43a1493d59e7eb1139775cf87d3f5a1b14b86b3fbd117b690abcbc230426e0a",
+      "alignment": [
+        11,
+        13,
+        6
+      ],
+      "overlayCells": 474,
+      "physicalSections": 10,
+      "results": [
+        {
+          "section": "1,0,0",
+          "oldInputs": 24648,
+          "physicalInputs": 24000,
+          "physicalVertices": 11476,
+          "sectionBytes": 361364,
+          "metalPrefixBytes": 41520,
+          "tiles": 96,
+          "instances": 648,
+          "sourceAttributes": "8f6fba9b38b93448cb9c0c770fbce66d4056c06a51a6b211e9123c28a4c823cf",
+          "prefixVertexSha256": "e6ac547a98ad715bdd0fe78a3fdad7d94a4846ec47b822b5cffbabda6e7109c3",
+          "prefixIndexSha256": "eef1b463b5277ae78f04edcf45935ffea0148bc199eedca7236557e1e6bb1009",
+          "instancesSha256": "d862cc3bd425f3d86a86cc839d614515794b3fe3438ca6ea1485929ad7299ac2"
+        }
+      ],
+      "saveSha256": "96e4c330cee210f3515871fe39dc0985cee5151177e3c86707f3ae7f20083717",
+      "coldAndEditMatch": true
+    },
+    {
+      "id": "r1:house:temperate:small:005",
+      "version": "04be9e4f292fab09ec1fedb79daa203f920583c62a84f24f273d4e0d8d6003c3",
+      "alignment": [
+        5,
+        13,
+        5
+      ],
+      "overlayCells": 420,
+      "refusedBeforePublication": true
+    }
+  ],
+  "limits": {
+    "inputs": 24000,
+    "vertices": 12000,
+    "bytes": 432000
+  },
+  "controls": {
+    "blankRefused": true,
+    "mixedMaterialRefused": true
+  },
+  "natural": {
+    "seed": 180,
+    "owner": [
+      2,
+      1,
+      6
+    ],
+    "top": 115,
+    "exactStagingBoundary": true,
+    "coldBuffersMatch": true,
+    "staging": 1404804,
+    "committedAndMetalBytes": 714680,
+    "terrainSha256": "408aa633a58574c91681fb1077acd501401b98bc63ccf2b6bc5a4c4446b46691",
+    "attributes": {
+      "oldInputs": 24156,
+      "physicalInputs": 24000,
+      "physicalVertices": 9939,
+      "sectionBytes": 381800,
+      "metalPrefixBytes": 46440,
+      "tiles": 72,
+      "instances": 156,
+      "sourceAttributes": "105f231ae2b9bcc05ebb3093ec8a09efbf78b5cab7d852229606d2819f4e5800",
+      "prefixVertexSha256": "07958bf80ae45d358b492b9690b2cba1e3dfb92d92a96b67117a583618f434f7",
+      "prefixIndexSha256": "15f353a94bc3efcb04fb8aef6f7e398ebe19f71e96d8a77b66163363a2fa4e72",
+      "instancesSha256": "7b4a7c2a9b76549f5ad21aa9b6ed6ad0603ac3254038489a32e3378a7f623d5c"
+    }
+  },
+  "elapsedMs": 2271
+}
