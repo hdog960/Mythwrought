@@ -3275,6 +3275,27 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     });
     readingNeedleMount=mount;
   }
+  function mountSealedRegister(ports,journalFor,readRegister,observeConcealed){
+    const reading=readingNeedleAdventure;
+    const current=()=>ports.isCurrent()&&readingNeedleAdventure===reading&&reading?.status()==='completed'&&Boolean(readRegister());
+    if(sealedRegisterMount||sealedRegisterAdventure||!current())return;
+    const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
+      import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
+      if(!current())return;
+      const owner=await adventure.openSealedRegister(ports,current,readRegister,observeConcealed);
+      if(!owner)return;
+      if(sealedRegisterMount!==mount||!current()){owner.dispose();return;}
+      sealedRegisterAdventure=owner;
+      sealedRegisterJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.sealedRegisterQuest,
+        'Inspect the solved Wind Register, then enter the concealed part of the Vault.');
+    }).catch(()=>{
+      if(current()){
+        message('The sealed register record is unavailable');
+        return false;
+      }
+    }).then(result=>{if(sealedRegisterMount===mount&&result!==false)sealedRegisterMount=null;});
+    sealedRegisterMount=mount;
+  }
   function updateTemporalWindcutAdventure(){
     const currentWorld=world;
     const isCurrent=()=>world===currentWorld&&!document.hidden&&!graphicsLost&&!storageReadOnly&&!temporalReset;
@@ -3296,6 +3317,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     mountCrewCordage(ports,journalFor,readHarvest);
     mountMissingReturnMark(ports,journalFor,readHarvest);
     mountReadingNeedle(ports,journalFor,readHarvest);
+    const readRegister=()=>needlewalkRegisterWorld===currentWorld?needlewalkRegister?.adventureEvidence?.()??null:null;
+    const observeConcealed=()=>readPlayer()&&needlewalkRegisterWorld===currentWorld?
+      needlewalkRegister?.observeConcealed?.()??null:null;
+    mountSealedRegister(ports,journalFor,readRegister,observeConcealed);
     if(!readPlayer()){
       returnAdventure?.resetMovement();
       if(lanterncapAction)lanterncapAction.hidden=true;
@@ -3304,7 +3329,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(lanterncapAction)lanterncapAction.hidden=!hollowAdventure?.canInspect();
     for(const [owner,journal] of [[windcutAdventure,windcutJournal],[hollowAdventure,hollowJournal],
       [returnAdventure,returnJournal],[crewAdventure,crewJournal],[returnMarkAdventure,returnMarkJournal],
-      [readingNeedleAdventure,readingNeedleJournal]]){
+      [readingNeedleAdventure,readingNeedleJournal],[sealedRegisterAdventure,sealedRegisterJournal]]){
       const advanced=owner?.advance();
       if(!advanced)continue;
       void advanced.then(updated=>{if(updated&&isCurrent())journal?.refresh();})
@@ -3520,29 +3545,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(updated&&readingNeedleAdventure===owner)readingNeedleJournal?.refresh();
       }).catch(()=>{});
     }
-    const reading=readingNeedleAdventure;
     const readRegister=()=>needlewalkRegisterWorld===currentWorld?needlewalkRegister?.adventureEvidence?.()??null:null;
     const observeConcealed=()=>readPlayer()&&needlewalkRegisterWorld===currentWorld?
       needlewalkRegister?.observeConcealed?.()??null:null;
-    if(!sealedRegisterMount&&!sealedRegisterAdventure&&isCurrent()&&reading?.status()==='completed'&&readRegister()){
-      const current=()=>isCurrent()&&readingNeedleAdventure===reading&&reading.status()==='completed'&&Boolean(readRegister());
-      const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
-        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
-        if(!current())return;
-        const owner=await adventure.openSealedRegister(ports,current,readRegister,observeConcealed);
-        if(!owner)return;
-        if(sealedRegisterMount!==mount||!current()){owner.dispose();return;}
-        sealedRegisterAdventure=owner;
-        sealedRegisterJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.sealedRegisterQuest,
-          'Inspect the solved Wind Register, then enter the concealed part of the Vault.');
-      }).catch(()=>{
-        if(current()){
-          message('The sealed register record is unavailable');
-          return false;
-        }
-      }).then(result=>{if(sealedRegisterMount===mount&&result!==false)sealedRegisterMount=null;});
-      sealedRegisterMount=mount;
-    }
+    mountSealedRegister(ports,journalFor,readRegister,observeConcealed);
     if(sealedRegisterAdventure&&isCurrent()){
       const owner=sealedRegisterAdventure,advance=owner.advance();
       if(advance)void advance.then(updated=>{
