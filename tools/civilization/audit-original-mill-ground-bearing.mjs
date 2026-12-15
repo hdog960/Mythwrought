@@ -12,17 +12,39 @@ import {readVillagePlacementSave} from '../../src/civilization/placement-save-re
 import {openM2World,planM2WorldChoice} from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import {discoverProceduralSettlementSite,readSettlementPlotBearing,settlementBiomeAt,settlementRegionContains} from '../../src/civilization/site-discovery.mjs';
 import {surveyCityServicePlot} from '../../src/civilization/village-plot.mjs';
-// node tools/civilization/audit-original-mill-ground-bearing.mjs <pinned-builder> <new-report.json> [authenticated-transfer-cache]
-const [builder,output,cache]=process.argv.slice(2), start=performance.now();
-assert.ok(builder&&output);
+// Pass the pinned Builder checkout and a fresh report path. The optional source-only mode generates no terrain.
+const [builder,output,...args]=process.argv.slice(2), start=performance.now();
+assert.ok(builder&&output&&args.length<=2&&new Set(args).size===args.length);
+const sourceOnly=args.includes('--function-only');
+const cache=args.find(value=>!value.startsWith('--'));
+assert.equal(args.length,Number(sourceOnly)+Number(Boolean(cache)));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const {sources,inherited,builderHead,builderTree}=await openPinnedBuilderSources(builder);
 const original=sources.get('r3:mill:desert:medium:1'),{blueprint}=await readPinnedBlueprint(inherited,original,cache);
 const windRotor=blueprint.features.find(row=>row.name==='wind-rotor');
 assert.ok(windRotor?.assetRef===null&&windRotor.unresolvedDependency);
+const file=new URL('../../docs/developer-checkpoints/evidence/2026-12-14/',import.meta.url);
+if(sourceOnly){
+ const saved=readFileSync(new URL('original-desert-medium-mill-expanded-composed-native.json',file));
+ const composedSha256=sha(saved);
+ assert.equal(composedSha256,'3ede883b889744c7d6a262aa4c715999a27f6a00433758d2ffc403644d5fb7db');
+ const composed=JSON.parse(saved);
+ assert.deepEqual([composed.id,composed.sourceVersion,composed.builderHead,composed.builderTree],
+  [original.canonicalId,original.version,builderHead,builderTree]);
+ assert.deepEqual(composed.refusals,[]);
+ const cells=new Map(blueprint.modules.flatMap(module=>module.cells.map(cell=>[cell.slice(0,3).join(','),cell])));
+ assert.equal(cells.size,composed.originalCells);
+ const features=blueprint.features.map(row=>({...row,physicalCell:cells.get(row.position.join(','))??null}));
+ assert.equal(features.find(row=>row.name==='wind-rotor').physicalCell,null);
+ writeFileSync(output,JSON.stringify({scope:'Exact authenticated source roles with inherited scoped native construction evidence',
+  original:original.canonicalId,sourceVersion:original.version,producer:{path:original.sourcePath,blob:original.sourceBlob},
+  builderHead,builderTree,composedSha256,composedScope:composed.scope,manualRows:composed.manualRows,touchedSections:composed.touchedSections,
+  authoredMaterials:blueprint.dependencies,features,gameplayDependency:windRotor.unresolvedDependency,
+  elapsedMs:Math.round(performance.now()-start)},null,2)+'\n',{flag:'wx'});
+ process.exit(0);
+}
 const {createPlacementContract,planBuildingPlacement}=await import(pathToFileURL(resolve(builder,'src/building-pool/unified/placement.mjs')));
 const contract=createPlacementContract(originalModulePlacement(blueprint,original.version,'desert'));
-const file=new URL('../../docs/developer-checkpoints/evidence/2026-12-14/',import.meta.url);
 const binding=JSON.parse(readFileSync(new URL('original-sirocco-city-native-workplace-binding.json',file)));
 const districtPair='ordinary-neg1763390187-city-v1232-catalog-district-2-house-018-placement.json.gz';
 const districtScope={site:'civ:surface-v1:-1763390187:0:-1',seed:-1763390187,generator:'mythwrought-world-ascension-v120'};
