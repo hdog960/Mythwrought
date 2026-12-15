@@ -120,7 +120,8 @@ export async function openOrdinarySettlement(ports, scope, { catalog, reviewedPo
   if (classification === 'town' && biome === 'mountain') {
     const market = await openOriginalMountainMarketStaff(activePorts, receipts);
     if (!market) return null;
-    return Object.freeze({ site: scope.site, citizens: [market.citizen], isCurrent, observe: market.observe });
+    return Object.freeze({ site: scope.site, citizens: [market.citizen], isCurrent, observe: market.observe,
+      isTradeAvailable: () => false });
   }
   const desertTown = classification === 'town' && biome === 'desert';
   if (classification !== 'village' && !desertTown) return null;

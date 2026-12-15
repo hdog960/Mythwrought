@@ -125,6 +125,7 @@ const [citizen] = town.citizens;
 assert.equal(town.citizens.length, 1);
 assert.equal(citizen.id, scope.site + ':switchback-cliff-ore-counter:market-vendor');
 assert.equal(town.openCommerce, undefined);
+assert.equal(town.isTradeAvailable(), false);
 
 const observer = offices[0].publicCell;
 customer = { x: observer[0] + .5, feet: observer[1], z: observer[2] + .5, onGround: true };
