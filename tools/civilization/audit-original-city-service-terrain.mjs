@@ -18,6 +18,7 @@ import { validateHearthManual14Budget, validateHearthRoofBudget } from '../../sr
 import { inspectRegionalStableShelter } from '../../src/civilization/icetrail-animal-shelter.mjs';
 import { readLodgingPolicy } from '../../src/civilization/lodging-policy.mjs';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
+import { inspectOriginalCivicHall } from '../../src/civilization/original-civic-hall.mjs';
 import { originalFiberBarns } from '../../src/civilization/original-fiber-barns.mjs';
 import { inspectOriginalGroundedInstitutionCourse } from '../../src/civilization/original-library-course.mjs';
 import { isOriginalInstitutionBlueprint } from '../../src/civilization/original-institution.mjs';
@@ -96,6 +97,7 @@ const authoredTradeOption = selection.find(value => value === '--authored-trade-
 const diagnoseApproaches = selection.find(value => value === '--diagnose-public-approaches');
 const wideCityOption = selection.find(value => value === '--wide-city-survey');
 const schoolCourses = selection.includes('--school-courses');
+const civicCourse = selection.includes('--civic-course');
 const boundedFooting = selection.includes('--bounded-footing');
 const sourceStageFlag = selection.find(value => value.startsWith('--source-stage='));
 const terrainReachFlag = selection.find(value => value.startsWith('--terrain-reach='));
@@ -110,7 +112,7 @@ const wideSurvey = Boolean(homeReport || wideCityOption);
 const ids = selection.filter(value => ![directoryOption, orientationOption, turnReportOption, homeOption, villageHomeOption, forestOption, hearthOption, shelterOption, retainedOption,
   priorOption, siteOption, authoredTradeOption, diagnoseApproaches, wideCityOption, paveWorkplaces, reservedLotsOption,
   terrainReachFlag, terrainCenterFlag, maxBaseYFlag, minBaseYFlag, sourceStageFlag,
-  '--bounded-footing', '--school-courses', '--town-trade-probe'].includes(value));
+  '--bounded-footing', '--school-courses', '--civic-course', '--town-trade-probe'].includes(value));
 const seed = Number(seedText), region = regionText?.split(',').map(Number);
 assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && seed === (seed | 0) &&
   region?.length === 2 && region.every(Number.isSafeInteger) && ids.length > 0 && ids.length <= 8 && new Set(ids).size === ids.length &&
@@ -120,10 +122,12 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
   Number(Boolean(orientationOption)) + Number(Boolean(homeOption)) + Number(Boolean(villageHomeOption)) +
   Number(Boolean(forestOption)) + Number(Boolean(hearthOption)) + Number(Boolean(shelterOption)) + Number(Boolean(retainedOption)) + Number(Boolean(siteOption)) +
   Number(Boolean(priorOption)) + Number(Boolean(turnReportOption)) + Number(Boolean(authoredTradeOption)) + Number(Boolean(diagnoseApproaches)) +
-  Number(Boolean(wideCityOption)) + Number(schoolCourses) + Number(Boolean(paveWorkplaces)) + Number(Boolean(reservedLotsOption)) + Number(boundedFooting) +
+  Number(Boolean(wideCityOption)) + Number(schoolCourses) + Number(civicCourse) + Number(Boolean(paveWorkplaces)) +
+  Number(Boolean(reservedLotsOption)) + Number(boundedFooting) +
   Number(Boolean(terrainReachFlag)) + Number(Boolean(maxBaseYFlag)) + Number(Boolean(minBaseYFlag)) + Number(Boolean(terrainCenterFlag)) +
   Number(townTradeProbe) + Number(Boolean(sourceStageFlag)) &&
-  (!sourceStageFlag || !priorReport && !retainedReport && terrainReachFlag && sourceStageFlag.length > '--source-stage='.length) &&
+  (!sourceStageFlag || !priorReport && !retainedReport && sourceStageFlag.length > '--source-stage='.length) &&
+  (!(schoolCourses || civicCourse) || classification === 'city' && !(schoolCourses && civicCourse)) &&
   (!townTradeProbe || !serviceReport && !villageHomeOption && ids.length === 1 && ids[0].startsWith('r2:') && terrainReachFlag) &&
   (!terrainCenterFlag || terrainReachFlag && terrainCenter?.every(Number.isSafeInteger) && settlementRegionContains(...region, ...terrainCenter)) &&
   (!terrainReachFlag || ids.length === 1 && !wideSurvey && !retainedOption &&
@@ -283,6 +287,7 @@ function prepareScopedAccess(world, storage, survey, candidate) {
 for (const canonicalId of ids) {
   const entry = inherited.get(canonicalId), source = sources.get(canonicalId);
   assert.ok(!schoolCourses || entry?.category === 'schoolhouse', 'School course verification requires original schoolhouse sources');
+  assert.ok(!civicCourse || entry?.category === 'civic-hall', 'Council workday verification requires original civic halls');
   const requestedTurn = turns.get(canonicalId) ?? commonTurn;
   const authoredTrade = authoredTradeFixtures.get(canonicalId);
   const scopedService = serviceReport?.results.find(row => row.canonicalId === canonicalId && row.sourceVersion === source?.version);
@@ -616,6 +621,16 @@ for (const canonicalId of ids) {
         }
       } else if (institution) {
         interiors = verifyOriginalInstitution(cold, blueprint, institution, plan, hearthsDoorCrossing);
+        if (civicCourse) {
+          const workday = inspectOriginalCivicHall(cold, blueprint, { ...plan, canonicalId, sourceVersion });
+          assert.ok(workday, 'Expected the exact original records and council workday with all furnishings');
+          const query = createWorldQuery(createM7MobCollisionReader(cold), { resident: () => true });
+          const { species } = ELDERWOOD_WORKERS.find(({ id }) => id === 'aw:root-archivist');
+          const outward = walkResidentRoute(query, workday.route, seed, species);
+          const returning = walkResidentRoute(query, workday.route.toReversed(), seed, species);
+          assert.ok(outward.ok && returning.ok, JSON.stringify({ reason: 'original-civic-course', outward, returning }));
+          interiors.civicCourse = { ...workday, outward, returning };
+        }
         if (schoolCourses) {
           const plot = { ...plan, sourceVersion };
           const workday = inspectOriginalGroundedInstitutionCourse(cold, blueprint, plot, 'teacher-area', 'classroom');
@@ -677,7 +692,7 @@ await writeFile(output, JSON.stringify({ builderHead, builderTree, seed, generat
   ...(hearthBytes && { hearthEvidenceSha256: createHash('sha256').update(hearthBytes).digest('hex') }),
   ...(priorBytes && { priorApproachEvidenceSha256: createHash('sha256').update(priorBytes).digest('hex') }),
   ...(reservedLotsBytes && { reservedLotsEvidenceSha256: createHash('sha256').update(reservedLotsBytes).digest('hex') }),
-  ...(schoolCourses && { schoolCourses: true }),
+  ...(schoolCourses && { schoolCourses: true }), ...(civicCourse && { civicCourse: true }),
   worldMilliseconds, ...(retainedWorld && { retainedWorldReceiptSha256: retainedWorld.digest }),
   ...(archivedSource && { sourcePlacementStage: { scope: archivedSource.scope, archiveSha256: archivedSource.sha256, slot: 'before' } }),
   saveUnchanged: true, productionQualified: false,
