@@ -14,6 +14,7 @@ import {duplicativeLifePorts} from '../src/duplicative-rpg/stock-world-slots.mjs
 import {FourRegionWorld, fourRegionProfile} from '../src/manual-biomes/profile-world.mjs';
 import {createMobSourceRevision} from '../src/mobs/source-edit-epoch.mjs';
 import {Pack2LiveWorld} from '../src/pack2-world.mjs';
+import {worldSlotKey} from '../src/seeds.mjs';
 import {crewCordageQuest, openCrewCordageQuest} from '../src/veilreach-expansion/gleamstep-crew-cordage-quest.mjs';
 import {observeFrontierHarvest, openGleamstepHarvest} from '../src/veilreach-expansion/gleamstep-harvest.mjs';
 import {gleamstepVent, readFrontierLift, windcutVent} from '../src/veilreach-expansion/windcut-lift.mjs';
@@ -31,7 +32,13 @@ const readOriginal = async ({file, sha256}) => {
 };
 const exactLeg = ({route, routeSha256, forward, reverse}) => digest(route) === routeSha256 && forward.ok && reverse.ok;
 
-test('v93 stock temporal input earns all eight original chapters in one life from spawn', async () => {
+test('v93 stock temporal input earns and recovers all eight original chapters in one life from spawn', async t => {
+  const priorKeyRange = Object.getOwnPropertyDescriptor(globalThis, 'IDBKeyRange');
+  Object.defineProperty(globalThis, 'IDBKeyRange', {configurable: true, value: {bound: (lower, upper) => ({lower, upper})}});
+  t.after(() => {
+    if (priorKeyRange) Object.defineProperty(globalThis, 'IDBKeyRange', priorKeyRange);
+    else delete globalThis.IDBKeyRange;
+  });
   const [ground, branch, stockUpper, original, gleamstepApproach, rushRoute, relayRoute, markRoute, readerRoute, kites, registerSource,
     sparSource, originalRushes] = await Promise.all([
     '2026-12-14/duplicative-rpg-bound-wedge-v1082-native-ground.json',
@@ -87,12 +94,15 @@ test('v93 stock temporal input earns all eight original chapters in one life fro
   assert.ok(approach > 0);
   const route = [...ground.legs[0].route, ...ground.legs[1].route.slice(1, approach + 1), ...branch.route.slice(1)];
   const {indexedDB, databases} = nativeJournalDatabases();
-  const world = new FourRegionWorld(seed, fourRegionProfile(seed, generator));
-  const slot = await openStockDuplicativeWorld({indexedDB, seed, create: true, openNative: () => new Pack2LiveWorld(world)});
+  const profile = fourRegionProfile(seed, generator);
+  const stock = {indexedDB, seed, openNative: () => new Pack2LiveWorld(new FourRegionWorld(seed, profile))};
+  let slot = await openStockDuplicativeWorld({...stock, create: true});
+  const world = slot.world.base;
+  const legacy = worldSlotKey(179), oldSave = JSON.stringify({schema: 1, seed: 179, edits: [[42, 64, -42, 3]]});
   const rawStorage = {
-    length: 0,
-    key: () => null,
-    getItem: () => null,
+    length: 1,
+    key: index => index === 0 ? legacy : null,
+    getItem: key => key === legacy ? oldSave : null,
     setItem() { assert.fail('Unexpected local-storage write'); },
     removeItem() { assert.fail('Unexpected local-storage removal'); },
   };
@@ -107,16 +117,19 @@ test('v93 stock temporal input earns all eight original chapters in one life fro
   };
   const ports = {indexedDB: lifeDb, world: slot.world, temporalCapture: slot, isCurrent: () => true,
     readPlayer, readSight, resident: (x, _y, z) => slot.session.view().hasColumn(x, z)};
-  const owner = await openFirstAscent(ports);
+  let owner = await openFirstAscent(ports);
   const name = 'mythwrought-duplicative-rpg-life-v1:' + seed + ':1:' + GAMEPLAY_DB;
-  function receiptRows(scope) {
-    const bytes = databases.get(name).get(GAMEPLAY_STORE).get(JSON.stringify(JSON.stringify(['world:' + seed, generator, scope])));
-    return JSON.parse(bytes).receipts;
-  }
+  const ledgerBytes = scope => databases.get(name).get(GAMEPLAY_STORE).get(JSON.stringify(JSON.stringify(['world:' + seed, generator, scope])));
+  const receiptRows = scope => JSON.parse(ledgerBytes(scope)).receipts;
   const receipts = scope => receiptRows(scope).map(({claim, outcome}) => [claim, JSON.parse(outcome)]);
   let hollow, crossing, gathering, crew, mark, fauna, reading, register, trap, sealed, ending;
   const priorFrame = Object.getOwnPropertyDescriptor(globalThis, 'requestAnimationFrame');
   Object.defineProperty(globalThis, 'requestAnimationFrame', {configurable: true, value: callback => setImmediate(callback)});
+  function closeOwners() {
+    for (const current of [ending, sealed, register, reading, fauna, crew, mark, gathering, crossing, hollow, owner]) current?.dispose();
+    ending = sealed = register = reading = fauna = crew = mark = gathering = crossing = hollow = owner = trap = null;
+  }
+  const completed = owner => () => owner?.status() === 'completed';
   try {
     const gate = world.celestialFrontierGate;
     assert.deepEqual({...windcutVent(gate),lower:gate.launch}, vent);
@@ -186,7 +199,6 @@ test('v93 stock temporal input earns all eight original chapters in one life fro
     assert.equal(slot.session.actorState(1).quests.get(firstAscentQuest.id).status, 'completed');
     const ascentTicks = ticks;
 
-    const completed = owner => () => owner?.status() === 'completed';
     hollow = await openUnderCrown(ports, completed(owner));
     assert.ok(hollow);
     assert.equal(await openReturnRoute(ports, completed(hollow)), null);
@@ -576,6 +588,85 @@ test('v93 stock temporal input earns all eight original chapters in one life fro
     assert.deepEqual(slot.world.base.save().edits.toSorted(), expectedEdits.map(cell => [...cell, 0]).toSorted());
     assert.equal(slot.health, 100);
     assert.deepEqual(slot.world.pack2Snapshot().cells, []);
+
+    const scopes = ['adventure:windcut-first-ascent', 'adventure:windcut-under-crown', 'adventure:gleamstep-return-route',
+      'adventure:gleamstep-crew-cordage', 'adventure:needlewatch-return-mark', 'adventure:needlewatch-reading',
+      'adventure:needlewatch-register', 'adventure:needlewatch-level', 'frontier-survival-v1', vault.sourceVersion];
+    const ledgers = scopes.map(ledgerBytes);
+    const savedState = slot.session.checkpoint().state;
+    const savedTime = slot.readWorldTimeMs();
+    const savedPose = slot.session.player.pose;
+    const actorState = id => {
+      const actor = slot.session.actorState(id);
+      return {quests: [...(actor.quests ?? [])], inventory: [...actor.inventory], equipment: [...actor.equipment]};
+    };
+    const previousLife = actorState(1);
+    await slot.save();
+    const finalRevision = slot.revision;
+    closeOwners(); slot.close();
+    const coldStart = performance.now();
+    slot = await openStockDuplicativeWorld(stock);
+    const activeOpenMs = performance.now() - coldStart;
+    assert.equal(slot.revision, finalRevision);
+    assert.equal(slot.readWorldTimeMs(), savedTime);
+    assert.deepEqual(slot.session.checkpoint().state, savedState);
+    assert.deepEqual(slot.session.player.pose, savedPose);
+    assert.deepEqual(actorState(1), previousLife);
+
+    const cold = {...ports, world: slot.world, temporalCapture: slot};
+    gathering = await openGleamstepHarvest({...cold, readTarget: () => null, readCraftPose: () => null,
+      readTime: slot.readWorldTimeMs, readRevision: createMobSourceRevision(slot.world),
+      projectHarvest: () => assert.fail('Cold Gathering must recover its original temporal projection')});
+    owner = await openFirstAscent(cold);
+    hollow = await openUnderCrown(cold, completed(owner));
+    crossing = await openReturnRoute(cold, completed(hollow));
+    crew = await openCrewCordageQuest({...cold, isCurrent: completed(crossing), readHarvest: gathering.adventureEvidence});
+    mark = await openMissingReturnMark(cold, completed(crew), gathering.adventureEvidence);
+    reading = await openReadingNeedle(cold, completed(mark), gathering.adventureEvidence);
+    register = await openNeedlewalkRegister({...cold, resident: ([x, y, z]) => cold.resident(x, y, z)});
+    sealed = await openSealedRegister(cold, completed(reading), register.adventureEvidence, register.observeConcealed);
+    ending = await openNeedleSettles(cold, completed(sealed), register.adventureEvidence, gathering.adventureEvidence);
+    assert.equal(gathering.adventureEvidence().revision, 35);
+    assert.deepEqual(register.read().openDoors, ['concealed-stone']);
+    for (const [current, quest] of [[owner, firstAscentQuest], [hollow, underCrownQuest], [crossing, returnRouteQuest],
+      [crew, crewCordageQuest], [mark, missingReturnMarkQuest], [reading, readingNeedleQuest], [sealed, sealedRegisterQuest],
+      [ending, settlesNeedleQuest]]) {
+      assert.equal(current?.status(), 'completed');
+      assert.deepEqual(current.readJournal('completed').rows.map(({title, status}) => [title, status]), [[quest.name, 'completed']]);
+      assert.equal(await current.complete(), false);
+    }
+    assert.deepEqual(scopes.map(ledgerBytes), ledgers);
+    assert.deepEqual(slot.world.base.save().edits.toSorted(), expectedEdits.map(cell => [...cell, 0]).toSorted());
+    assert.deepEqual(slot.world.pack2Snapshot().cells, []);
+    assert.equal(slot.health, 100);
+    assert.equal(rawStorage.getItem(legacy), oldSave);
+    console.log(JSON.stringify({activeCold: true, activeOpenMs, finalRevision, ledgerLengths: ledgers.map(bytes => bytes.length),
+      activeRecordingBytes: savedState.active.data.length, activeRecordingEvents: savedState.active.count}));
+
+    closeOwners();
+    assert.ok(slot.step({}));
+    await slot.endLife('fall');
+    const ended = slot.session.checkpoint().recordings[0];
+    const blank = {quests: [], inventory: [], equipment: []};
+    assert.equal(slot.session.player.id, 2);
+    assert.deepEqual(actorState(2), blank);
+    assert.deepEqual(actorState(1), {...blank, quests: [[firstAscentQuest.id, {status: 'active', stage: 0}]]});
+    while (!slot.session.advanceTo(savedState.clock, {eventBudget: 4096}).reached) {}
+    assert.equal(slot.readWorldTimeMs(), savedTime);
+    assert.deepEqual(actorState(1), previousLife);
+    assert.deepEqual(actorState(2), blank);
+    await slot.save();
+    slot.close();
+    const historyStart = performance.now();
+    slot = await openStockDuplicativeWorld(stock);
+    const historyOpenMs = performance.now() - historyStart;
+    assert.equal(slot.session.player.id, 2);
+    assert.equal(slot.readWorldTimeMs(), savedTime);
+    assert.deepEqual(actorState(1), previousLife);
+    assert.deepEqual(actorState(2), blank);
+    assert.deepEqual(slot.session.checkpoint().recordings[0], ended);
+    assert.deepEqual(scopes.map(ledgerBytes), ledgers);
+    assert.equal(rawStorage.getItem(legacy), oldSave);
     console.log(JSON.stringify({seed, generator, groundPoints: route.length, groundSha256: digest(route),
       crownPoints: stockUpper.route.length, groundTicks, ascentTicks, hollowTicks, approachTicks, crossingTicks, crewTicks, sightingTicks,
       markTicks, moltTimes, readerTicks, readingTicks, registerTicks, ticks,
@@ -586,20 +677,11 @@ test('v93 stock temporal input earns all eight original chapters in one life fro
       originalReaderCells: readerMaterials.map(({cell}) => cell), originalReadingNeedle: true, originalVestibule: vault.landmark.point,
       originalRegister: true, originalChamber: [chamberX, chamberY, chamberZ], exactPanelCells: vault.hiddenPanel,
       spiritLevelInspected: true, trapObserved, health: slot.health,
-      originalBearing: true, originalBearingSpar: spar, endingRelay: relay.sightingLine}));
+      originalBearing: true, originalBearingSpar: spar, endingRelay: relay.sightingLine,
+      historicalCold: true, historyOpenMs, archivedRecordingBytes: ended.data.length}));
   } finally {
-    ending?.dispose();
-    sealed?.dispose();
-    register?.dispose();
-    reading?.dispose();
-    fauna?.dispose();
-    mark?.dispose();
-    crew?.dispose();
-    gathering?.dispose();
-    crossing?.dispose();
-    hollow?.dispose();
-    owner.dispose();
-    slot.close();
+    closeOwners();
+    slot?.close();
     if (priorFrame) Object.defineProperty(globalThis, 'requestAnimationFrame', priorFrame);
     else delete globalThis.requestAnimationFrame;
   }
