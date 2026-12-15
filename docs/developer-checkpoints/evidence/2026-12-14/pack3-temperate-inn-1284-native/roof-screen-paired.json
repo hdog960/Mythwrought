@@ -1,0 +1,90 @@
+{
+  "scope": "Equivalent intrinsic original roof placement-screen workloads on one Windows Node process",
+  "base": "30565c29276e4e53720b364744a7cdd424dd3ed6",
+  "version": "ad57903327d85ecd67e16185d266051cfd79760ddab05199856f62ca2aa57149",
+  "implementationSha256": "29c54245fcaaabcae176a4e9520b2bf40848775041e90696d39da16664a609c4",
+  "casesPerExecution": 4864,
+  "oneFixtureTransfer": 1,
+  "builderArchiveReads": 0,
+  "freshScreenPerExecution": true,
+  "warmupPairsDiscarded": 1,
+  "outcomeMatch": true,
+  "results": {
+    "before": [
+      {
+        "digest": "a560f537ac2f9ecf20e29770da7c06626e1aa32cbaef42d79360549131e638a3",
+        "stats": {
+          "ok": 52,
+          "section": 4812
+        },
+        "setupMs": 3.152200000000448,
+        "elapsedMs": 24878.503,
+        "cpuMs": 25251
+      },
+      {
+        "digest": "a560f537ac2f9ecf20e29770da7c06626e1aa32cbaef42d79360549131e638a3",
+        "stats": {
+          "ok": 52,
+          "section": 4812
+        },
+        "setupMs": 2.6349000000045635,
+        "elapsedMs": 31771.409100000004,
+        "cpuMs": 31813
+      },
+      {
+        "digest": "a560f537ac2f9ecf20e29770da7c06626e1aa32cbaef42d79360549131e638a3",
+        "stats": {
+          "ok": 52,
+          "section": 4812
+        },
+        "setupMs": 3.99210000000312,
+        "elapsedMs": 30366.5573,
+        "cpuMs": 30672
+      }
+    ],
+    "after": [
+      {
+        "digest": "a560f537ac2f9ecf20e29770da7c06626e1aa32cbaef42d79360549131e638a3",
+        "stats": {
+          "ok": 52,
+          "section": 4812
+        },
+        "setupMs": 3.3623999999981606,
+        "elapsedMs": 5420.314999999995,
+        "cpuMs": 5390
+      },
+      {
+        "digest": "a560f537ac2f9ecf20e29770da7c06626e1aa32cbaef42d79360549131e638a3",
+        "stats": {
+          "ok": 52,
+          "section": 4812
+        },
+        "setupMs": 1.577499999999418,
+        "elapsedMs": 6168.884599999998,
+        "cpuMs": 6140
+      },
+      {
+        "digest": "a560f537ac2f9ecf20e29770da7c06626e1aa32cbaef42d79360549131e638a3",
+        "stats": {
+          "ok": 52,
+          "section": 4812
+        },
+        "setupMs": 2.574900000006892,
+        "elapsedMs": 6398.716400000005,
+        "cpuMs": 6532
+      }
+    ]
+  },
+  "medians": {
+    "before": {
+      "setupMs": 3.152200000000448,
+      "elapsedMs": 30366.5573,
+      "cpuMs": 30672
+    },
+    "after": {
+      "setupMs": 2.574900000006892,
+      "elapsedMs": 6168.884599999998,
+      "cpuMs": 6140
+    }
+  }
+}
