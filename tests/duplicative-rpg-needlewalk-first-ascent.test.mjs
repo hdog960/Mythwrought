@@ -3,8 +3,9 @@ import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import test from 'node:test';
 import {GAMEPLAY_DB, GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
-import {firstAscentQuest, missingReturnMarkQuest, openFirstAscent, openMissingReturnMark, openReturnRoute, openUnderCrown, readWindcutSurveyorLore,
-  returnRouteQuest, underCrownQuest} from '../src/age-of-integration/windcut-survey-adventure.mjs';
+import {firstAscentQuest, missingReturnMarkQuest, openFirstAscent, openMissingReturnMark, openReadingNeedle,
+  openReturnRoute, openUnderCrown, readingNeedleQuest, readWindcutSurveyorLore, returnRouteQuest,
+  underCrownQuest} from '../src/age-of-integration/windcut-survey-adventure.mjs';
 import {forwardVector} from '../src/camera.mjs';
 import {openStockDuplicativeWorld} from '../src/duplicative-rpg/stock-world.mjs';
 import {duplicativeLifePorts} from '../src/duplicative-rpg/stock-world-slots.mjs';
@@ -16,13 +17,21 @@ import {observeFrontierHarvest, openGleamstepHarvest} from '../src/veilreach-exp
 import {gleamstepVent, readFrontierLift, windcutVent} from '../src/veilreach-expansion/windcut-lift.mjs';
 import {raycast} from '../src/voxel.mjs';
 import {nativeJournalDatabases} from './helpers/duplicative-rpg-native-journal-db.mjs';
+import {mountNativeWindcutKites, observeOriginalKiteReturns} from './helpers/duplicative-rpg-native-windcut-kites.mjs';
 
 const digest = route => createHash('sha256').update(JSON.stringify(route)).digest('hex');
 const readBytes = file => readFile(new URL('../docs/developer-checkpoints/evidence/' + file, import.meta.url));
 const read = async file => JSON.parse(await readBytes(file));
+const readOriginal = async ({file, sha256}) => {
+  const bytes = await readBytes('2026-12-12/' + file);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), sha256);
+  return JSON.parse(bytes);
+};
+const exactLeg = ({route, routeSha256, forward, reverse}) => digest(route) === routeSha256 && forward.ok && reverse.ok;
 
-test('v93 stock temporal input earns the original five survey chapters in one life from spawn', async () => {
-  const [ground, branch, stockUpper, original, gleamstepApproach, rushRoute, relayRoute, markRoute, originalRushes] = await Promise.all([
+test('v93 stock temporal input earns the real Wind Reader and first six chapters from spawn', async () => {
+  const [ground, branch, stockUpper, original, gleamstepApproach, rushRoute, relayRoute, markRoute, readerRoute, kites,
+    originalRushes] = await Promise.all([
     '2026-12-14/duplicative-rpg-bound-wedge-v1082-native-ground.json',
     '2026-12-14/duplicative-rpg-v93-original-lower-windcut-branch.json',
     '2026-12-14/duplicative-rpg-original-windcut-upper-v1044-native.json',
@@ -31,6 +40,8 @@ test('v93 stock temporal input earns the original five survey chapters in one li
     '2026-12-14/duplicative-rpg-v93-original-crew-route.json',
     '2026-12-14/duplicative-rpg-v93-original-bearing-relay-route.json',
     '2026-12-14/duplicative-rpg-v93-original-marker-route.json',
+    '2026-12-14/duplicative-rpg-v93-original-reader-route.json',
+    '2026-12-12/v688-native-windcut-kite.json',
   ].map(read).concat(readBytes('2026-12-12/v676-botanical-crew-rush-witnesses.json')));
   const {seed, generator, vent} = branch;
   assert.deepEqual([original.seed, original.generator], [seed, generator]);
@@ -48,17 +59,22 @@ test('v93 stock temporal input earns the original five survey chapters in one li
   assert.deepEqual([relayRoute.seed, relayRoute.generator], [seed, generator]);
   assert.equal(digest(relayRoute.route), 'f72a80cc579eb8455cafac323c463f714d5a426fe1cabb91be1c13a3c3d830df');
   assert.deepEqual([markRoute.seed, markRoute.generator, markRoute.terrainAndPack2Exact], [seed, generator, true]);
-  const [starterSource, flintSource, wedgeSource] = await Promise.all(markRoute.sources.map(async ({file, sha256}) => {
-    const bytes = await readBytes('2026-12-12/' + file);
-    assert.equal(createHash('sha256').update(bytes).digest('hex'), sha256);
-    return JSON.parse(bytes);
-  }));
+  const [starterSource, flintSource, wedgeSource] = await Promise.all(markRoute.sources.map(readOriginal));
   const {twig, flintAndFiber, slate, upperExit} = markRoute.groups;
   const markMaterials = [...twig, ...flintAndFiber, ...slate];
-  assert.ok([...markMaterials, upperExit].every(leg => digest(leg.route) === leg.routeSha256 && leg.forward.ok && leg.reverse.ok));
+  assert.ok([...markMaterials, upperExit].every(exactLeg));
   assert.deepEqual(markMaterials.map(({cell, aim}) => ({cell, aim})),
     [starterSource.twig, ...starterSource.shards, flintSource.knapping, wedgeSource.wedgeFiber, starterSource.fiber,
       ...flintSource.markSlates].map(({cell, aim}) => ({cell, aim})));
+  assert.deepEqual([readerRoute.seed, readerRoute.generator, readerRoute.terrainAndPack2Exact], [seed, generator, true]);
+  const [twigs, glass, extraFlint] = await Promise.all(readerRoute.sources.map(readOriginal));
+  const {twigShelf, twigOutlier, glass: readerGlass, lichen, upperExit: glassExit} = readerRoute.groups;
+  const readerMaterials = [...lichen, ...twigShelf, ...twigOutlier, ...readerGlass];
+  assert.deepEqual(readerRoute.priorHarvestCells, [...rushRoute.legs, ...markMaterials].map(({cell}) => cell));
+  assert.ok([...readerMaterials, glassExit].every(exactLeg));
+  assert.deepEqual(readerMaterials.map(({cell, aim}) => ({cell, aim})),
+    [...glass.lichen, ...twigs.twigs.slice(1), extraFlint.found, ...glass.quartz].map(({cell, aim}) => ({cell, aim})));
+  assert.equal(kites.seed, seed);
   assert.ok(ground.legs.every(leg => digest(leg.route) === leg.routeSha256 && leg.forward.ok && leg.reverse.ok));
   const approach = ground.legs[1].route.findIndex(point => point.join(',') === branch.start.join(','));
   assert.ok(approach > 0);
@@ -91,7 +107,7 @@ test('v93 stock temporal input earns the original five survey chapters in one li
     return JSON.parse(bytes).receipts;
   }
   const receipts = scope => receiptRows(scope).map(({claim, outcome}) => [claim, JSON.parse(outcome)]);
-  let hollow, crossing, gathering, crew, mark;
+  let hollow, crossing, gathering, crew, mark, fauna, reading;
   const priorFrame = Object.getOwnPropertyDescriptor(globalThis, 'requestAnimationFrame');
   Object.defineProperty(globalThis, 'requestAnimationFrame', {configurable: true, value: callback => setImmediate(callback)});
   try {
@@ -104,7 +120,10 @@ test('v93 stock temporal input earns the original five survey chapters in one li
     const movement = {readWind: player => readFrontierLift(slot.world, player),
       sampleMovement: (before, after, state) => crossing?.sampleMovement(before, after, state)};
     let ticks = 0;
-    function step(input) {assert.ok(slot.step(input, movement)); ticks++;}
+    function step(input = {}) {
+      assert.ok(slot.step(input, movement));
+      if (++ticks % 3 === 0) fauna?.advance(.03);
+    }
     function toward(x, feet, z, tolerance = .14) {
       const start = readPlayer();
       const limit = Math.max(600, Math.ceil(Math.hypot(x - start.x, z - start.z) * 35));
@@ -219,7 +238,7 @@ test('v93 stock temporal input earns the original five survey chapters in one li
     const readTarget = () => observeFrontierHarvest({world: slot.world, player: readPlayer(), ...readSight(),
       residentAt: ports.resident, creative: false, revision: revision(), tool: readEquipped()});
     gathering = await openGleamstepHarvest({...ports, readTarget, readEquipped, readRevision: revision,
-      readTime: () => Math.floor(slot.session.worldTime / 1000),
+      readTime: slot.readWorldTimeMs, readNearbyMolts: () => readPlayer().onGround ? fauna?.nearbyFaunaMolt() ?? [] : [],
       projectHarvest: changes => changes.every(([x, y, z, id]) => slot.world.get(x, y, z) === id || slot.world.set(x, y, z, id)),
       readCraftPose() {
         const {x, feet, z, onGround} = readPlayer();
@@ -337,14 +356,108 @@ test('v93 stock temporal input earns the original five survey chapters in one li
     assert.deepEqual(receiptRows('adventure:needlewatch-return-mark'), expectedMark);
     assert.equal(slot.session.actorState(1).quests.get(missingReturnMarkQuest.id).status, 'completed');
     assert.deepEqual(slot.world.base.save().edits.toSorted(), [...rushRoute.legs, ...markMaterials].map(({cell}) => [...cell, 0]).toSorted());
+    const markTicks = ticks;
+
+    for (const {route} of slate.toReversed()) walk(route.toReversed().slice(1));
+    const [kiteX, kiteFeet, kiteZ] = kites.approach;
+    toward(kiteX, kiteFeet, kiteZ);
+    for (const [dx, dz] of [[0, -10], [-3, -10], [-3, 0], [0, 0], [3, 0], [3, -10], [0, -10], [0, 0]])
+      toward(kiteX + dx, kiteFeet, kiteZ + dz);
+    const faunaStorage = new Map();
+    fauna = mountNativeWindcutKites(slot, {getItem: key => faunaStorage.get(key) ?? null,
+      setItem: (key, value) => faunaStorage.set(key, value)}, slot.readWorldTimeMs);
+    assert.equal(gathering.moltAvailable(), false);
+    const perchArrival = slot.readWorldTimeMs();
+    observeOriginalKiteReturns(fauna, step, kites, 32000);
+    for (const [x, feet, z] of kites.origins) {
+      toward(x, feet, z + .85);
+      fauna.advance(.03);
+      assert.ok(fauna.nearbyFaunaMolt().some(({origin}) => origin.join() === [x, feet, z].join()));
+      assert.equal((await gathering.collectMolt()).ok, true);
+      assert.equal((await gathering.collectMolt()).ok, false);
+    }
+    fauna.dispose(); fauna = null;
+    const moltRows = receiptRows('frontier-survival-v1').slice(markArtifice.length);
+    assert.deepEqual(moltRows.map(({request}) => request.source), kites.origins.map(() => 'harvest:foraging:windcut-kite-molt'));
+    assert.deepEqual(moltRows.map(({outcome}) => JSON.parse(outcome).origin), kites.origins);
+    const moltTimes = moltRows.map(({request}) => {
+      const {landedAt, takenAt} = JSON.parse(request.evidence);
+      assert.ok(landedAt >= perchArrival && takenAt >= landedAt);
+      return [landedAt, takenAt];
+    });
+    console.log(JSON.stringify({seed, generator, originalMoltOrigins: kites.origins, moltTimes, ticks}));
+    toward(kiteX, kiteFeet, kiteZ + .5);
+    for (const leg of lichen) await gather(leg);
+    for (const {route} of lichen.toReversed()) walk(route.toReversed().slice(1));
+    toward(kiteX, kiteFeet, stockUpper.route[0][2] + .5);
+    descend(vent);
+    walk(branch.route.toReversed().slice(1));
+    walk(ground.legs[1].route.slice(0, approach).toReversed());
+    for (const leg of twigShelf) await gather(leg);
+    for (const {route} of twigShelf.toReversed()) walk(route.toReversed().slice(1));
+    walk(ground.legs[0].route.toReversed().slice(1));
+    await gather(twigOutlier[0]);
+    walk(twigOutlier[0].route.toReversed().slice(1));
+    walk(ground.legs[0].route.slice(1));
+    walk(ground.legs[1].route.slice(1));
+    toward(north.x, north.lower, north.z);
+    ride(north, north.upper, false, 0);
+    for (const leg of readerGlass) await gather(leg);
+    const originalReader = original.readingNeedle.originalReader;
+    for (const recipe of ['wooden-peg', 'frontier-kite-vane', 'stone-grit', 'frontier-cut-wind-window',
+      'frontier-lichen-dye', 'splitwood-slat', 'frontier-wind-reader']) {
+      assert.equal(await gathering.craft('artifice:recipe:' + recipe), true, recipe);
+    }
+    const readerArtifice = receiptRows('frontier-survival-v1');
+    const reader = readerArtifice.at(-1);
+    assert.deepEqual(readerArtifice.slice(markArtifice.length).flatMap(({outcome}) => {
+      const cell = JSON.parse(outcome).cell;
+      return cell ? [cell] : [];
+    }), readerMaterials.map(({cell}) => cell));
+    assert.equal(reader.request.source, originalReader.request.source);
+    assert.equal(reader.revision, originalReader.revision);
+    assert.equal(reader.outcome, originalReader.outcome);
+    assert.equal(JSON.parse(reader.request.evidence).elapsedTicks, JSON.parse(originalReader.request.evidence).elapsedTicks);
+    assert.deepEqual(slot.session.actorState(1).inventory.get('artifice:tool:frontier-wind-reader'), {count: 1});
+
+    reading = await openReadingNeedle(ports, completed(mark), readHarvest);
+    assert.ok(reading);
+    assert.equal(await reading.accept(), true);
+    assert.equal(await reading.advance(), true);
+    assert.equal(await reading.advance(), false);
+    assert.equal(await reading.complete(), false);
+    const readerTicks = ticks;
+    walk(glassExit.route.slice(1));
+    descend(north);
+    walk(gleamstepApproach.route.toReversed().slice(1));
+    toward(vent.x, vent.lower, vent.z);
+    ride(vent, vent.upper, false, 0);
+    walk(stockUpper.route);
+    toward(spur.x + .5, sill, gateZ + .5);
+    const vault = world.celestialFrontierNeedlewalkVault;
+    const [vaultX, vaultFeet, vaultZ] = vault.landmark.point;
+    toward(vaultX + .5, vaultFeet, vaultZ + .6);
+    assert.equal(await reading.advance(), true);
+    assert.equal(await reading.complete(), true);
+    const expectedReading = structuredClone(original.readingNeedle.receipts);
+    const liveReader = JSON.stringify({id: reader.request.source, claim: reader.claim, revision: reader.revision});
+    expectedReading[1].request.evidence = expectedReading[1].outcome = liveReader;
+    assert.deepEqual(receiptRows('adventure:needlewatch-reading'), expectedReading);
+    assert.equal(slot.session.actorState(1).quests.get(readingNeedleQuest.id).status, 'completed');
+    assert.deepEqual(slot.world.base.save().edits.toSorted(), [...rushRoute.legs, ...markMaterials, ...readerMaterials]
+      .map(({cell}) => [...cell, 0]).toSorted());
     assert.deepEqual(slot.world.pack2Snapshot().cells, []);
     console.log(JSON.stringify({seed, generator, groundPoints: route.length, groundSha256: digest(route),
-      crownPoints: stockUpper.route.length, groundTicks, ascentTicks, hollowTicks, approachTicks, crossingTicks, crewTicks, sightingTicks, ticks,
+      crownPoints: stockUpper.route.length, groundTicks, ascentTicks, hollowTicks, approachTicks, crossingTicks, crewTicks, sightingTicks,
+      markTicks, moltTimes, readerTicks, ticks,
       stockMotion: true, originalFirstAscent: true, originalUnderCrown: true, lanterncap: cell,
       originalReturnRoute: true, gleamstepApproachPoints: gleamstepApproach.route.length,
       originalCrewCordage: true, crewRoutePoints: rushRoute.legs.map(({route}) => route.length),
-      originalRelaySighting: relay.sightingLine, originalMarkerCells: markMaterials.map(({cell}) => cell), originalReturnMark: true}));
+      originalRelaySighting: relay.sightingLine, originalMarkerCells: markMaterials.map(({cell}) => cell), originalReturnMark: true,
+      originalReaderCells: readerMaterials.map(({cell}) => cell), originalReadingNeedle: true, originalVestibule: vault.landmark.point}));
   } finally {
+    reading?.dispose();
+    fauna?.dispose();
     mark?.dispose();
     crew?.dispose();
     gathering?.dispose();

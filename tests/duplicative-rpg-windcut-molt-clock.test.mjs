@@ -5,15 +5,13 @@ import {GAMEPLAY_DB, GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-tr
 import {openStockDuplicativeWorld} from '../src/duplicative-rpg/stock-world.mjs';
 import {duplicativeLifePorts} from '../src/duplicative-rpg/stock-world-slots.mjs';
 import {FourRegionWorld, fourRegionProfile} from '../src/manual-biomes/profile-world.mjs';
-import {createLiveMobSession} from '../src/mobs/live-game.mjs';
 import {createMobSourceRevision} from '../src/mobs/source-edit-epoch.mjs';
 import {Pack2LiveWorld} from '../src/pack2-world.mjs';
 import {worldSlotKey} from '../src/seeds.mjs';
-import {sampleSkyAtmosphere} from '../src/sky-atmosphere.mjs';
 import {frontierMaterial} from '../src/veilreach-expansion/frontier-recipes.mjs';
 import {openGleamstepHarvest} from '../src/veilreach-expansion/gleamstep-harvest.mjs';
-import {openWindcutKite, WINDCUT_KITE_MOLT_FLIGHT_HEIGHT} from '../src/veilreach-expansion/mounted-windcut-kite.mjs';
 import {nativeJournalDatabases} from './helpers/duplicative-rpg-native-journal-db.mjs';
+import {mountNativeWindcutKites, observeOriginalKiteReturns} from './helpers/duplicative-rpg-native-windcut-kites.mjs';
 
 const seed = 27206, generator = 'mythwrought-world-ascension-v93-windfold-needlewalk';
 const source = 'harvest:foraging:windcut-kite-molt', item = frontierMaterial('molted-kite-quill');
@@ -45,20 +43,7 @@ test('both original Kite molts use the live Duplicative clock and recover only i
     async function mount() {
       const {world, readWorldTimeMs} = slot;
       const life = duplicativeLifePorts(storage, indexedDB, seed, slot.session.player.id);
-      const kite = openWindcutKite(world, formerClock ? undefined : {readTime: readWorldTimeMs});
-      assert.ok(kite);
-      fauna = createLiveMobSession({world, seed, storage: life.storage, nativeFauna: [kite], physicalSections: true,
-        playerAt() { const {x, y, z} = pose(); return [x, y, z]; }, playerGrounded: grounded,
-        resident(cx, cz) {
-          const {x, z} = pose();
-          return Math.abs(cx - Math.floor(x / 16)) <= 1 && Math.abs(cz - Math.floor(z / 16)) <= 1;
-        },
-        biomeAt: () => 'alpine', caveAt: () => ({underground: false}), allowNativeFauna: () => true,
-        skyAt() {
-          const {daylight, sunDirection} = sampleSkyAtmosphere(readWorldTimeMs());
-          return {light: Math.max(.42, Math.min(1, daylight)), dayPhase: daylight > .8 ? 'day' : daylight < .17 ? 'night' :
-            sunDirection[0] > 0 ? 'dawn' : 'dusk'};
-        }});
+      fauna = mountNativeWindcutKites(slot, life.storage, formerClock ? undefined : readWorldTimeMs);
       gathering = await openGleamstepHarvest({world, indexedDB: life.indexedDB, isCurrent: () => slot.world === world,
         temporalCapture: slot, readRevision: createMobSourceRevision(world), readTime: readWorldTimeMs,
         readNearbyMolts: () => grounded() ? fauna.nearbyFaunaMolt() : [], readTarget: () => null,
@@ -90,25 +75,13 @@ test('both original Kite molts use the live Duplicative clock and recover only i
         walk(x + dx, z + dz);
       assert.ok(original.origins.every(([x, , z]) => slot.session.view().hasColumn(Math.floor(x), Math.floor(z))));
       await mount();
-      const actors = () => fauna.nativeFaunaActors(original.species);
-      const flew = new Set(), returned = new Set();
-      for (let tick = 0; tick < 4000 && returned.size < original.origins.length; tick++) {
-        step();
-        for (const actor of actors()) {
-          if (actor.motionMode === 'fly' && !actor.grounded && actor.position[1] > actor.origin[1] + WINDCUT_KITE_MOLT_FLIGHT_HEIGHT)
-            flew.add(actor.id);
-          if (actor.grounded && flew.has(actor.id) &&
-              Math.hypot(...actor.position.map((value, index) => value - actor.origin[index])) < .16) returned.add(actor.id);
-        }
-      }
-      assert.equal(returned.size, 2, JSON.stringify({flew: [...flew], returned: [...returned], actors: actors()}));
-      assert.deepEqual(actors().map(({origin}) => origin).sort((a, b) => b[2] - a[2]), original.origins);
+      observeOriginalKiteReturns(fauna, step, original, 4000);
       const evidence = [];
       for (const origin of original.origins) {
         walk(origin[0], origin[2] + .85);
         fauna.advance(.03);
         const molt = fauna.nearbyFaunaMolt().find(row => row.origin.join() === origin.join());
-        assert.ok(molt, JSON.stringify({origin, pose: pose(), actors: actors()}));
+        assert.ok(molt, JSON.stringify({origin, pose: pose(), actors: fauna.nativeFaunaActors(original.species)}));
         evidence.push({origin, landedAt: molt.landedAt, takenAt: slot.readWorldTimeMs()});
         assert.equal(gathering.moltAvailable(), !formerClock);
         assert.equal((await gathering.collectMolt()).ok, !formerClock);
