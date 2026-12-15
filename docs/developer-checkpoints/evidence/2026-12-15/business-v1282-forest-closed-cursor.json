@@ -1,0 +1,49 @@
+{
+  "profile": "/dev/shm/mythwrought-forest-v1282-business-warm-diagnostic-1314",
+  "origin": "http://127.0.0.1:4524",
+  "storeFiles": {
+    "CURRENT": {
+      "bytes": 16,
+      "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443"
+    },
+    "MANIFEST-000001": {
+      "bytes": 156,
+      "sha256": "246af91dd7bdf3aa43060c23c4975958d01821d6493e482e2a31e5ae03606b42"
+    },
+    "000005.ldb": {
+      "bytes": 45667,
+      "sha256": "5fc67e7e0c3af018c8d661391a404887871957641ade3d7d9eb459c5050eff93"
+    },
+    "000004.log": {
+      "bytes": 20213,
+      "sha256": "24f116a0fd437fb4ae9e64aafb95d0f5f8afa926664b777576f04e491015a162"
+    }
+  },
+  "controls": {
+    "isolatedSelected": 27206,
+    "historical179Exact": true
+  },
+  "scheduleHistory": [],
+  "schedule": null,
+  "terminalActor": {
+    "id": "civ:surface-v1:27206:-2:9:forest-lumberyard:lumber-worker",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "walk-to-sapling-depot",
+    "restored": false,
+    "actor": {
+      "id": "mob-kzq-7",
+      "position": [
+        -1286.5262901256574,
+        12,
+        7338.499080914329
+      ],
+      "state": "active",
+      "grounded": true
+    }
+  },
+  "priorStationRefusals": [
+    "attend-sapling-depot",
+    "attend-livingwood-rack-grove"
+  ]
+}
