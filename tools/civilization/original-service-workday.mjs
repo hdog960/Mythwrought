@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
+import { readOriginalMarketFixtures } from '../../src/civilization/original-trade-shop-fixtures.mjs';
 import { housePositions } from '../../src/civilization/hearth-materializer.mjs';
 import { readOriginalTradeRouteTargets, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { createM7MobCollisionReader } from '../../src/mobs/ecosystem-world-geometry.mjs';
@@ -82,7 +83,19 @@ function originalShopCounter(world, blueprint, plan, orient, grounded, visitor, 
   });
 }
 
-function authoredMarketStalls(blueprint, targets, grounded) {
+function authoredMarketStalls(blueprint, targets, grounded, { world, plan, orient }) {
+  let fixtureChoices;
+  const mountedFixture = cell => {
+    fixtureChoices ??= new Map(readOriginalMarketFixtures(blueprint, fixture =>
+      fixture.kind === 'fixture' && /-(trade-counter|stock-display)$/.test(fixture.role))?.map(choice => [choice.at.join(','), choice]));
+    const local = point(cell);
+    const choice = fixtureChoices.get(local.join(','));
+    if (!choice) return undefined;
+    const at = orient(local), mounted = world.pack5Layer?.cell(at);
+    if (mounted?.symbolicId === choice.asset && mounted.variant === choice.variant &&
+        mounted.rotation === (choice.orientation + plan.turns) % 4 && mounted.anchor?.join(',') === at.join(',')) return choice;
+    return undefined;
+  };
   const sections = blueprint.rooms.filter(room => room.uses?.includes('vendor-stalls')).map(room => room.bounds);
   const within = ([x, , z], { x0, x1, z0, z1 }) => x >= x0 && x <= x1 && z >= z0 && z <= z1;
   for (const bounds of sections) {
@@ -93,9 +106,14 @@ function authoredMarketStalls(blueprint, targets, grounded) {
     const visitorAt = point(visitor);
     if (!grounded(visitorAt)) return [];
     const counters = blueprint.voxels.filter(cell => cell.material === 'pack5:086' && cell.role === visitor.name + '-trade-counter');
-    const supplies = blueprint.voxels.filter(cell => cell.role === visitor.name + '-stock' || cell.role === visitor.name + '-supply');
+    const display = visitor.name + '-stock-display';
+    const legacySupplies = blueprint.voxels.filter(cell => cell.role === visitor.name + '-stock' || cell.role === visitor.name + '-supply');
+    const supplies = legacySupplies.length ? legacySupplies : blueprint.voxels.filter(cell =>
+      cell.role === display && cell.kind === 'fixture' && cell.material === 'pack5:087');
     if (!counters.length || supplies.length !== 1) return [];
-    const stock = supplies[0];
+    const stock = supplies[0], usesDisplay = stock.role === display;
+    const mountedDisplay = usesDisplay ? mountedFixture(stock) : undefined;
+    if (usesDisplay && !mountedDisplay) return [];
     let section = sections.find(bounds => bounds && within(visitorAt, bounds));
     if (!section && sections.length === 1 && sections[0] === undefined) {
       // Older stall groups name the counter, stock and visitor but omit room bounds.
@@ -106,12 +124,15 @@ function authoredMarketStalls(blueprint, targets, grounded) {
         section = { x0: x0 - 1, x1: x1 + 1, z0: z0 - 1, z1: z1 + 1 };
     }
     if (!section || !within(point(stock), section)) return [];
+    const staffCells = usesDisplay ? [mountedDisplay.aisle] : horizontalNeighbors(point(stock));
     return horizontalNeighbors(visitorAt).flatMap(station => {
       if (!within(station, section) || !grounded(station)) return [];
-      const counter = counters.find(cell => horizontalNeighbors(point(cell)).some(at => at.join(',') === station.join(',')));
+      const stationKey = station.join(',');
+      const counter = usesDisplay ? counters.find(cell => mountedFixture(cell)?.aisle.join(',') === stationKey) :
+        counters.find(cell => horizontalNeighbors(point(cell)).some(at => at.join(',') === stationKey));
       if (!counter) return [];
-      return horizontalNeighbors(point(stock)).filter(at => within(at, section) && grounded(at) &&
-        at.join(',') !== station.join(',') && at.join(',') !== visitorAt.join(',')).map(([x, y, z]) => ({
+      return staffCells.filter(at => within(at, section) && grounded(at) &&
+        at.join(',') !== stationKey && at.join(',') !== visitorAt.join(',')).map(([x, y, z]) => ({
         visitor, staff: { name: stock.role, x, y, z }, serving: [station],
         sourceAnchors: { counter: point(counter), stock: point(stock) },
       }));
@@ -345,7 +366,7 @@ export function verifyAuthoredServiceWorkday(world, blueprint, plan, { marketSta
   const workstations = produceCounter ? originalProduceStall(world, blueprint, plan, orient, grounded) :
     shopCounter && visitor && staff ? originalShopCounter(world, blueprint, plan, orient, grounded, visitor, staff) :
     !marketStalls && visitor && staff ? [{ visitor, staff, serving: horizontalNeighbors(point(visitor)).filter(grounded) }] :
-    blueprint.category === 'market-square' ? authoredMarketStalls(blueprint, targets, grounded) : [];
+    blueprint.category === 'market-square' ? authoredMarketStalls(blueprint, targets, grounded, { world, plan, orient }) : [];
   assert.ok(marketStalls || workstations.length, 'Original rooms and fixtures do not identify both public and staff areas');
   const certified = (a, b) => {
     const result = findRoute(query, movement, a, b, { quota: 6, radius: 2 });
