@@ -220,13 +220,20 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
   world.manual14Collision = manual14.collision;
   world.pack5Layer = pack5.layer;
   world.pack5Collision = pack5.collision;
+  if (!expandedManual14Store) for (const name of manual14.layer.sectionKeys()) {
+    const [cx, cz, section] = name.split(',').map(Number);
+    if (section === 0) surfaceOwners.add(runtimeMeshKey(cx, cz, section));
+  }
   function validateUpperFurnishings() {
     const measured = [];
     for (const key of new Set([...upperFurnitureOwners, ...upperFittingOwners, ...upperTradeOwners, ...surfaceOwners])) {
       const upper = key.startsWith('sky:');
       const [cx, cz, index] = (upper ? key.slice(4) : key).split(',').map(Number), section = upper ? index + 1 : 0;
       try {
-        if (!upper && !manual14.layer.entriesInSection(cx, cz, section).length) continue;
+        if (!upper) {
+          const rows = manual14.layer.entriesInSection(cx, cz, section);
+          if (!rows.some(row => row.sourcePack === 1) || !rows.some(row => row.sourcePack === 4)) continue;
+        }
         const fittings = meshManual14Chunk(manual14.layer, cx, cz, section);
         if (!upper && !fittings.indexedOpaque) continue;
         if (upper && !expandedManual14Store && !fittings.packedOpaque && !fittings.indexedOpaque &&

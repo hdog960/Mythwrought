@@ -83,12 +83,17 @@ test('indexed surface construction preflights the actual combined backing before
     });
     assert.equal(construction.manual14.placeMany(rows).ok,true);
     assert.ok(meshManual14Chunk(construction.manual14.layer,3,3,0).indexedOpaque);
-    return { construction,values };
+    const reopen=()=>mountSettlementConstruction(new Pack2LiveWorld(VoxelWorld.restore(world.save()),
+      world.pack2Snapshot().cells),storage,{ allowCompactPack1:true });
+    return { construction,values,reopen };
   };
   const small=make(false);
   assert.deepEqual(small.construction.validateUpperFurnishings(),[]);
+  assert.deepEqual(small.reopen().validateUpperFurnishings(),[]);
   const busy=make(true),before=[...busy.values];
-  assert.throws(()=>busy.construction.validateUpperFurnishings(),error=>
-    error instanceof SettlementLayoutRefusal&&error.sectionKey==='3,3'&&error.message==='Indexed upper terrain exceeds the staging budget');
+  const refused=error=>error instanceof SettlementLayoutRefusal&&error.sectionKey==='3,3'&&
+    error.message==='Indexed upper terrain exceeds the staging budget';
+  assert.throws(()=>busy.construction.validateUpperFurnishings(),refused);
+  assert.throws(()=>busy.reopen().validateUpperFurnishings(),refused);
   assert.deepEqual([...busy.values],before);
 });

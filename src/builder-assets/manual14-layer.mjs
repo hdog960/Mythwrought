@@ -220,6 +220,7 @@ export function createManual14Layer(world,{maxCells=MANUAL14_MAX_CELLS,externalC
    snapshot,restore,supportsLegacyCell,size:()=>placed.size,
    upperOccupied:key=>placed.upperOccupied(key),get upperRevision(){return upperRevision;},
    entries:()=>Object.freeze([...placed.values()]),
+   sectionKeys:()=>sections.keys(),
    entriesInSection:(cx,cz,section)=>sections.get([cx,cz,section].join(','))??emptySection});
 }
 
