@@ -55,6 +55,8 @@ const scopes = plans.map(({ input, road, manualAt, roofAt }) => {
 });
 assert.deepEqual(scopes.map(scope => scope.plots), [20, 14]);
 const expectedRoof = scopes[0].roof;
+const editSupport = scopes[1].stops[2].at;
+const editCell = [editSupport[0], editSupport[1] + 1, editSupport[2]];
 const before = { ...receipt.before[0], constructionFence: [null] };
 const priorRaw = continuation && await readFile(priorPath);
 const prior = priorRaw && JSON.parse(priorRaw);
@@ -68,8 +70,8 @@ if (prior) {
 }
 if (priorPlace) {
   assert.deepEqual([priorPlace.firstPassingRunSha256, priorPlace.immutable, priorPlace.continuation,
-    priorPlace.stockEdit.manualRevision, priorPlace.stockEdit.pack3],
-  [sha(priorRaw), prior.immutable, '--resume-edit', prior.cold.manualRevision + 1, prior.cold.pack3]);
+    priorPlace.stockEdit.manualRevision, priorPlace.stockEdit.pack3, priorPlace.stockEdit.cell],
+  [sha(priorRaw), prior.immutable, '--resume-edit', prior.cold.manualRevision + 1, prior.cold.pack3, editCell]);
 }
 const report = { identity, scopes: scopes.map(({ expectedPlots, ...scope }) => scope), expectedOwners: totalFinalOwnerRows,
   ...(prior && { firstPassingRunSha256: sha(priorRaw), continuation: mode }),
@@ -214,8 +216,8 @@ function sameOutsideManual(a, b) {
 async function placeStockCell(before) {
   report.stage = 'stock place a removable Manual 1/4 test cell above a signed Town paver';
   await save();
-  const [x, y, z] = scopes[1].stops[2].at;
-  const cell = [x, y + 1, z], support = [x, y, z];
+  const [x, y, z] = editSupport;
+  const cell = editCell, support = editSupport;
   await page.locator('#menu').tap();
   if (await page.locator('#advancedMenu').getAttribute('open') === null) await page.locator('#advancedMenu summary').tap();
   await page.locator('#manual14Select').selectOption('10');
