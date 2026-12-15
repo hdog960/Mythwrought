@@ -1,0 +1,237 @@
+{
+  "scope": "signed v1280 native rerun of original local stock route from observed beforeGuard pose with controlled GPU residency, exact browser capture not repeated",
+  "failedRunSha256": "e3785c214ceb0eb36a66f1b6a9a0605d88de41c92df8266a4d6668a0dfcb43af",
+  "version": "20261214-v1280",
+  "manifestSha256": "077789184ebea5ae16b31885ec5d5939793dec9090811fc687a45836bbe2532f",
+  "verifiedAssets": {
+    "main.mjs": "a1b57c628e51b6db7233fb2abee137f2389b08a77b8b520e840889af23729884",
+    "duplicative-rpg/stock-world.mjs": "f072d2919f9cbe6b357fce727c584b557951921e67e200caa775ea4fcae707e0",
+    "duplicative-rpg/columns.mjs": "1f10800a6ef5d09359e8dce5734e876be22b241c0f0b0e8db1f84e9beb2736a6",
+    "manual-biomes/profile-world.mjs": "8077c1ecc6ff6d2e0fa2d54c8c21168a01efdc2cc9a1406abad6f3fa05ad02fe",
+    "pack2-world.mjs": "0e3857c339b38b05c66438677a861b568b91a3d4c31f030bd570d3cbb1fca8e2",
+    "mobs/live-game.mjs": "ee59fc288b495a5ce8621599ebfd1126271846d0ebed1f1ffad1798d286b82bb",
+    "mobs/world-query.mjs": "9c92deedc70757daccfc8ffc30dac0b4ca54d7b90e8d905f13e689517dbdbd27",
+    "mobs/host-view.mjs": "9c9825b54e3da7b49db92ffebefd6a0e960595858b1843a2d3352f0c138da544",
+    "mobs/ecosystem-world-geometry.mjs": "3111976173359b5f21e70be95ea0c97024133ba437f116fc3674cf90ff2bf49c",
+    "mobs/source-edit-epoch.mjs": "34cbcb329c779f4db94bb7be702a3c783b76cd659149e5d6971bb08a6bc46530",
+    "veilreach-expansion/mounted-surveyed-frontier-fauna.mjs": "3dd0b8f322d69fabac1a2ab32e71ab42b120a4e220904a28a70eb8f1b428ecc9"
+  },
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v92-cloudwell-ring",
+  "sourceVersion": "celestial-frontier-botany-cloudwell-ring-v1",
+  "recordedWait": {
+    "position": [
+      576.5090380439557,
+      151.99999021606448,
+      523.5246728923931
+    ],
+    "distance": 2.2541752193683857,
+    "firstSky": {
+      "daylight": 1,
+      "light": 1,
+      "dayPhase": "day"
+    },
+    "failedSky": {
+      "daylight": 1,
+      "light": 1,
+      "dayPhase": "day"
+    }
+  },
+  "perch": [
+    577.5,
+    152,
+    521.5
+  ],
+  "support": [
+    577,
+    151,
+    521
+  ],
+  "ownerKey": "sky:36,32,8",
+  "body": {
+    "radius": 0.29,
+    "height": 0.52,
+    "collision": "aabb"
+  },
+  "stepCounts": [
+    26,
+    24,
+    34,
+    33,
+    54,
+    26,
+    37,
+    24,
+    24,
+    23,
+    54,
+    24,
+    52,
+    84
+  ],
+  "revealSteps": 84,
+  "returnSteps": 57,
+  "observations": [
+    {
+      "label": "stock wait in annulus with same resident region",
+      "pose": [
+        576.5092563968892,
+        151.99999021606448,
+        523.4820377113601
+      ],
+      "distance": 2.215862445291763,
+      "perchColumn": false,
+      "knownGpuRegion": true,
+      "nativeSupport": 401,
+      "stockSupport": 0,
+      "volume": "clear",
+      "grounded": false,
+      "ownerObservation": null,
+      "sourceRevision": 0,
+      "actors": [],
+      "ticks": 20,
+      "status": {
+        "enabled": true,
+        "species": 41,
+        "counts": {
+          "total": 0,
+          "awake": 0
+        },
+        "health": 100,
+        "readonly": false,
+        "damaged": false,
+        "companions": 0,
+        "mounted": false,
+        "creativeSpawned": 0,
+        "gpuSafe": true,
+        "elapsed": 0.6000000000000003
+      }
+    },
+    {
+      "label": "next original grounded route point inside minimum spawn distance",
+      "pose": [
+        577.5093258567903,
+        150.999990177002,
+        522.4829588098347
+      ],
+      "distance": 1.402253414875164,
+      "perchColumn": true,
+      "knownGpuRegion": true,
+      "nativeSupport": 401,
+      "stockSupport": 401,
+      "volume": "clear",
+      "grounded": true,
+      "ownerObservation": null,
+      "sourceRevision": 0,
+      "actors": [],
+      "ticks": 20,
+      "status": {
+        "enabled": true,
+        "species": 41,
+        "counts": {
+          "total": 0,
+          "awake": 0
+        },
+        "health": 100,
+        "readonly": false,
+        "damaged": false,
+        "companions": 0,
+        "mounted": false,
+        "creativeSpawned": 0,
+        "gpuSafe": true,
+        "elapsed": 1.2000000000000008
+      }
+    },
+    {
+      "label": "return to annulus with physical column but no GPU region",
+      "pose": [
+        576.6034381151368,
+        152.000626895752,
+        523.4910620212336
+      ],
+      "distance": 2.183609758813716,
+      "perchColumn": true,
+      "knownGpuRegion": false,
+      "nativeSupport": 401,
+      "stockSupport": 401,
+      "volume": "unknown",
+      "grounded": false,
+      "ownerObservation": null,
+      "sourceRevision": 0,
+      "actors": [],
+      "ticks": 20,
+      "status": {
+        "enabled": true,
+        "species": 41,
+        "counts": {
+          "total": 0,
+          "awake": 0
+        },
+        "health": 100,
+        "readonly": false,
+        "damaged": false,
+        "companions": 0,
+        "mounted": false,
+        "creativeSpawned": 0,
+        "gpuSafe": true,
+        "elapsed": 1.8000000000000014
+      }
+    },
+    {
+      "label": "same annulus with original stock column and resident GPU region",
+      "pose": [
+        576.6034381151368,
+        152.000626895752,
+        523.4910620212336
+      ],
+      "distance": 2.183609758813716,
+      "perchColumn": true,
+      "knownGpuRegion": true,
+      "nativeSupport": 401,
+      "stockSupport": 401,
+      "volume": "clear",
+      "grounded": true,
+      "ownerObservation": [
+        577.5,
+        152,
+        521.5
+      ],
+      "sourceRevision": 0,
+      "actors": [
+        {
+          "id": "mob-kzq-1",
+          "position": [
+            577.5,
+            152,
+            521.5
+          ],
+          "origin": [
+            577.5,
+            152,
+            521.5
+          ]
+        }
+      ],
+      "ticks": 20,
+      "status": {
+        "enabled": true,
+        "species": 41,
+        "counts": {
+          "total": 1,
+          "awake": 1
+        },
+        "health": 100,
+        "readonly": false,
+        "damaged": false,
+        "companions": 0,
+        "mounted": false,
+        "creativeSpawned": 0,
+        "gpuSafe": true,
+        "elapsed": 2.399999999999999
+      }
+    }
+  ],
+  "worldEditsUnchanged": true,
+  "browserStarts": 0,
+  "elapsedMs": 5385.800022
+}
