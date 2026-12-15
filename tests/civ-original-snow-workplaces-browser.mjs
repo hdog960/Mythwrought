@@ -30,7 +30,8 @@ const { VEILREACH_ORIGIN: origin, CIV_SNOW_WORKPLACE_REPORT: output, CHROMIUM_EX
   CIV_DESERT_HEARTH_VISUAL_PAID_PROOF: desertVisualProof, CIV_DESERT_HEARTH_INITIAL_VISUAL_PROOF: desertInitialProof,
   CIV_DESERT_HEARTH_PRIOR_SUPPLEMENT: desertPreviousSupplementPath, CIV_DESERT_HEARTH_DAYLIGHT: desertDaylight,
   CIV_DESERT_HEARTH_SAFFRONACRE: saffronacreMode, CIV_DESERT_HEARTH_SUNGATE: sungateMode,
-  CIV_DESERT_HEARTH_SUNGATE_BATH_PAID_PROOF: sungateBathPaidProof } = process.env;
+  CIV_DESERT_HEARTH_SUNGATE_BATH_PAID_PROOF: sungateBathPaidProof,
+  CIV_DESERT_HEARTH_SUNGATE_BATH_COLD_PROOF: sungateBathColdProof } = process.env;
 const [option, ...extra] = process.argv.slice(2);
 const preflight = option === '--native-preflight';
 assert.ok((!option || preflight && (alderlampsPath || desertPath)) && !extra.length);
@@ -92,6 +93,8 @@ if (sungate) {
 assert.ok(!sungateBath || sungate && !desertPictures && !desertResumePath &&
   sungateBathPaidProof !== output && (preflight || reuseScopedFixture),
   'Qasr requires the existing paid Sungate profile and a separate bath-only report');
+assert.ok(!sungateBathColdProof || sungateBath && reuseScopedFixture && !preflight && sungateBathColdProof !== output,
+  'A separate cold process requires the exact completed bath proof');
 assert.ok(!saffronacreMode || saffronacre && desertPair === desertPairs[1] &&
   !desertResumePath && !desertCourtPath && !desertInitialProof && !desertPreviousSupplementPath,
   'Saffronacre requires the exact standalone original Duneshift action and its own paid profile');
@@ -105,6 +108,15 @@ const desertServiceStage = desertPair && (sungateBath ? 'original Qasr staffed b
   sungate ? 'original Oasiscourt grain trade recovered offline in scoped Sungate City fixture' : saffronacre ?
   'original Duneshift grain trade recovered offline in scoped Saffronacre fixture' :
   'original ' + desertPair.grainName + ' grain trade and ' + desertPair.bathName + ' bath recovered offline in scoped Desert service fixture');
+const sungateBathColdBytes = sungateBathColdProof && await readFile(sungateBathColdProof);
+const sungateBathCold = sungateBathColdBytes && JSON.parse(sungateBathColdProof.endsWith('.gz') ?
+  gunzipSync(sungateBathColdBytes) : sungateBathColdBytes);
+if (sungateBathCold) {
+  assert.deepEqual([sungateBathCold.scope, sungateBathCold.receipts, sungateBathCold.release, sungateBathCold.stage, sungateBathCold.errors],
+    [scope, { placementSha256, pavedStageSha256 }, desertUpdatedRelease, desertServiceStage, []]);
+  assert.ok(sungateBathCold.firstBathTap && sungateBathCold.bathService.exactColdLandmark && sungateBathCold.cold.offline &&
+    sungateBathCold.cold.exactLedger && sungateBathCold.cold.exactReceipts && sungateBathCold.cold.stockTransactions === 1);
+}
 const isolated = Boolean(original || pairPath);
 const biome = desertPath ? 'desert' : alderlampsPath ? 'enchanted-forest' : 'snow';
 const regionLabel = desertPath ? 'Desert' : alderlampsPath ? 'Forest' : 'Snow';
@@ -134,6 +146,7 @@ if (sungatePaid) {
   assert.match(desertUpdatedRelease, /^\d{8}-[a-z0-9-]+$/);
   assert.notEqual(desertUpdatedRelease, sungatePaid.release);
   assert.equal(companion?.publicService, 'bathhouse');
+  if (sungateBathCold) assert.equal(sungateBathCold.cold.ledgerSha256, sungatePaid.cold.ledgerSha256);
 }
 if (pairPath) {
   const { qualification } = scoped;
@@ -780,8 +793,48 @@ async function capturePairedInn(receiptBytes) {
 }
 page.on('pageerror', error => report.errors.push(error.message));
 page.on('dialog', dialog => dialog.accept());
+async function independentlyReopenQasr(launch) {
+  const target = new URL(launch);
+  target.searchParams.set('civ-offline-reopen', desertUpdatedRelease + '-qasr-independent-cold');
+  await context.setOffline(true);
+  assert.ok((await page.goto(target.href, { waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
+  assert.equal(report.release, desertUpdatedRelease);
+  await wait(({ seed, generator }) => {
+    const game = window.__mythwroughtTest;
+    const profile = game?.fourBiomeProfile();
+    return !navigator.onLine && profile?.seed === seed && profile.generator === generator &&
+      game.ordinarySettlementStatus().saveLease && document.querySelector('#scene').dataset.mobWriter === 'active';
+  }, scope, 420000);
+  assert.ok(await reuseExactScopedFixture());
+  report.receipts = { placementSha256, pavedStageSha256 };
+  const before = await ledger(scope);
+  assert.equal(sha(before), sungateBathCold.cold.ledgerSha256);
+  const recovered = await readDesertCourtService();
+  assert.deepEqual(recovered.landmark, sungateBathCold.bathService.landmark);
+  const workers = [];
+  for (const [occupation, expected] of [['barn-worker', sungateBathCold.barnWorkday], ['bath-attendant', sungateBathCold.bathWorkday]]) {
+    const worker = await wait(({ occupation, site, id, registrationRevision, placementRevision }) => {
+      const current = window.__mythwroughtTest?.ordinaryVillageWorkday(occupation, site);
+      return current?.id === id && current.registrationRevision === registrationRevision &&
+        current.placementRevision === placementRevision && current;
+    }, { occupation, site: scope.site, id: expected.id, registrationRevision: expected.registrationRevision,
+      placementRevision: expected.placementRevision }).then(handle => handle.jsonValue());
+    workers.push({ occupation, id: worker.id, registrationRevision: worker.registrationRevision,
+      placementRevision: worker.placementRevision });
+  }
+  assert.equal(await ledger(scope), before);
+  const { glError, contextLost } = await page.evaluate(() => window.__mythwroughtTest.mobAcceptanceSnapshot());
+  assert.deepEqual([glError, contextLost, report.errors], [0, false, []]);
+  report.stage = 'original Qasr bath landmark, paid grain ledger and workdays recovered in an independent offline context';
+  report.independentCold = { installedBathProofSha256: sha(sungateBathColdBytes), ledgerSha256: sha(before),
+    receiptSetUnchanged: true, purchaseReplayed: false, bathReplayed: false, offline: true, glError, contextLost, workers,
+    bathService: recovered };
+}
+
 async function runQualification() {
   const launch = origin + (scoped ? '?alpha-preview' : '?alpha-preview&civ-qualification=reviewed-procedural-snow-38612');
+  if (sungateBathCold) return independentlyReopenQasr(launch);
   const reopenPair = Boolean(pairPath && reuseScopedFixture);
   if (reopenPair) {
     report.stage = 'cold reopen the existing ' + pairLabel + ' browser profile';
@@ -859,23 +912,32 @@ async function runQualification() {
       return profile?.seed === seed && profile.generator === generator && status?.enabled && status.saveLease &&
         !navigator.onLine && { seed, generator, saveLease: status.saveLease, offline: true };
     }, scope).then(value => value.jsonValue());
-    const installedCatalog = await page.evaluate(async ({ barn, other, classification }) => {
+    const installedCatalog = await page.evaluate(async ({ barn, other, classification, sungateBath }) => {
       const { openOrdinaryDesertProduction } = await import('/src/civilization/ordinary-desert-production.mjs');
       const { catalog, qualifiedVersions } = await openOrdinaryDesertProduction();
       const barnEntry = catalog.get(barn), companionEntry = catalog.get(other);
+      let bathBinding;
+      if (sungateBath) {
+        const { originalDesertHearthWorkplaces } = await import('/assets/civilization/ordinary-desert-production/hearth-workplaces.mjs');
+        const { sourceVersion, turns, publicService } = originalDesertHearthWorkplaces.find(row => row.canonicalId === other);
+        bathBinding = { sourceVersion, turns, publicService };
+      }
       return { originalVersions: catalog.query({}).length, qualifiedVersions, barnVersion: barnEntry.sourceVersion,
         barnTurns: barnEntry.placement?.orientations ?? null, barnEligible: barnEntry.settlements.includes(classification),
         companionVersion: companionEntry.sourceVersion, companionEligible: companionEntry.settlements.includes(classification),
-        offline: !navigator.onLine };
-    }, { barn: pairBarn.canonicalId, other: companion.canonicalId, classification });
-    const { companionVersion, companionEligible, ...catalogFields } = installedCatalog;
+        offline: !navigator.onLine, ...(bathBinding && { bathBinding }) };
+    }, { barn: pairBarn.canonicalId, other: companion.canonicalId, classification, sungateBath });
+    const { companionVersion, companionEligible, bathBinding, ...catalogFields } = installedCatalog;
     report.productionCatalog = { ...catalogFields, ...(desertPath ? { bathEligible: companionEligible } : { innEligible: companionEligible }),
-      ...(sungateBath && { bathVersion: companionVersion }) };
+      ...(sungateBath && { bathCatalogVersion: companionVersion, bathBinding }) };
     const { originalVersions, barnVersion, barnTurns, barnEligible, offline } = catalogFields;
     const expectedBarnEligibility = !desertPath || sungateBath;
     assert.deepEqual([originalVersions, barnEligible, companionEligible, offline], [3030, expectedBarnEligibility, saffronacre, true]);
     if (expectedBarnEligibility) assert.deepEqual([barnVersion, barnTurns], [pairBarn.sourceVersion, [pairBarn.turns]]);
-    if (sungateBath) assert.deepEqual([catalogFields.qualifiedVersions, companionVersion], [196, pairBath.sourceVersion]);
+    if (sungateBath) {
+      assert.deepEqual([catalogFields.qualifiedVersions, companionVersion], [196, null]);
+      assert.deepEqual(bathBinding, { sourceVersion: pairBath.sourceVersion, turns: pairBath.turns, publicService: 'bathhouse' });
+    }
   }
   const advanced = page.locator('#advancedMenu');
   if (!await page.locator('#closeHelp').isVisible()) await page.locator('#menu').tap();
