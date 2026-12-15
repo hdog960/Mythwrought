@@ -4,7 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { originalDesertHearthWorkplaces } from '../../assets/civilization/ordinary-desert-production/hearth-workplaces.mjs';
 import { resolveHearthCell } from '../../src/civilization/hearth-materializer.mjs';
-import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
+import { consecutiveVillageRoadStages, openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { readSettlementPlotBearing } from '../../src/civilization/site-discovery.mjs';
 import { tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from '../../src/civilization/village-road.mjs';
@@ -23,18 +23,20 @@ const saffronacre = options.includes('--saffronacre-duneshift');
 const sungateInitial = options.includes('--sungate-oasiscourt');
 const sungateSupplement = options.includes('--sungate-oasiscourt-supplement');
 const qasrThreshold = options.includes('--sungate-qasr-threshold');
+const sirocco = options.includes('--ochrekeep-sirocco');
 const sungateQasr = options.includes('--sungate-qasr') || qasrThreshold;
 const sungate = sungateInitial || sungateSupplement || sungateQasr;
 const scopedOptions = ['--supplement', '--rear', '--entrance', '--duneshift-dunewave',
   '--duneshift-dunewave-entrances', '--saffronacre-duneshift', '--sungate-oasiscourt', '--sungate-oasiscourt-supplement',
-  '--sungate-qasr', '--sungate-qasr-threshold'];
+  '--sungate-qasr', '--sungate-qasr-threshold', '--ochrekeep-sirocco'];
 const scopes = options.filter(value => scopedOptions.includes(value)).length;
 const transfers = options.filter(value => !scopedOptions.includes(value));
 const [transfer] = transfers;
 assert.ok(builder && output && scopes <= 1 && transfers.length <= 1 && options.length === transfers.length + scopes,
   'Pass BUILDER OUTPUT and optionally one visual scope plus a verified geometry transfer directory');
 const evidence = new URL('../../docs/developer-checkpoints/evidence/2026-12-14/', import.meta.url);
-const fixturePath = new URL(sungate ? 'original-large-desert-hearth-1467945716-joint-city-native-stage.json.gz' :
+const fixturePath = new URL(sirocco ? 'original-large-desert-hearth-1775983142-city.r1-bathhouse-desert-large-002.stage-pair.json.gz' :
+  sungate ? 'original-large-desert-hearth-1467945716-joint-city-native-stage.json.gz' :
   saffronacre ? 'original-duneshift-dunewave-saffronacre-joint-native-stage.json.gz' :
   nextPair || nextEntrances ? 'original-duneshift-dunewave-copperfold-joint-native-stage.json.gz' :
     'original-sunbreak-sunharp-copperfold-joint-native-stage.json.gz', evidence);
@@ -44,11 +46,18 @@ const [fixture, intrinsic, { builderHead, builderTree, inherited, sources }] = a
   readFile(fixturePath), readFile(intrinsicPath), openPinnedBuilderSources(builder),
 ]);
 const { qualification, placement, paving } = JSON.parse(gunzipSync(fixture));
-const { scope } = qualification;
-assert.deepEqual([qualification.builderHead, qualification.builderTree, sha(placement), sha(paving), sha(intrinsic)],
+const cityWitness = sirocco && JSON.parse(await readFile(new URL('original-sirocco-city-native-workplace-binding.json', evidence)));
+const city = cityWitness && cityWitness.sites.find(site => site.scope.seed === 1775983142);
+const scope = sirocco ? city.scope : qualification.scope;
+if (sirocco) {
+  assert.deepEqual([cityWitness.source.builderHead, cityWitness.source.builderTree, city.pairSha256, city.placementSha256,
+    city.pavingSha256, cityWitness.historicalSourceEvidence.sha256], [builderHead, builderTree, sha(fixture),
+    sha(placement), sha(paving), sha(intrinsic)]);
+  assert.ok(consecutiveVillageRoadStages(placement, paving, scope));
+} else assert.deepEqual([qualification.builderHead, qualification.builderTree, sha(placement), sha(paving), sha(intrinsic)],
   [builderHead, builderTree, qualification.placementSha256, qualification.pavingSha256, qualification.intrinsicSha256]);
 const { stage } = openVillagePlacementStage(paving, scope);
-assert.deepEqual(stage.plots, qualification.plots);
+assert.deepEqual(stage.plots, sirocco ? [city.plot] : qualification.plots);
 const { results } = JSON.parse(gunzipSync(intrinsic));
 
 const cameras = {
@@ -204,7 +213,24 @@ const qasrThresholdCameras = {
     { id: 'front-base', stance: [2741, 11, -347.5], aim: [2745, 10.15, -333.95], paving: 11, levels: 2 },
   ] },
 };
-const selectedCameras = entranceCamera || (qasrThreshold ? qasrThresholdCameras : sungateQasr ? qasrCameras :
+const siroccoCameras = {
+  'r1:bathhouse:desert:large:002': {
+    front: { stance: [1151.5, 8, 1858], aim: [1151, 22.08, 1895.1], width: .8 },
+    rear: { stance: [1151.5, 10, 1946], aim: [1151, 22.08, 1911.08], width: .78 },
+    entrance: { stance: [1149.5, 9, 1866.5], opening: [1149, 13, 1882], aim: [1149.5, 13.26, 1882] },
+    nearEntrance: { stance: [1148.5, 11, 1878.5], aim: [1149.5, 12.72, 1881] },
+    interiors: [
+      ['inert-sun-basin', [1143.5, 13, 1890.5]],
+      ['desert-thermal-record', [1151.5, 13, 1884.5]],
+      ['dry-water-well', [1131.5, 13, 1899.5]],
+      ['unheated-relief-bench', [1160.5, 13, 1897.5]],
+      ['archived-sauna-chart', [1153.5, 13, 1908.5]],
+      ['stone-cloak-locker', [1146.5, 13, 1922.5]],
+      ['sunstone-facade-sample', [1149.5, 13, 1886.5]],
+    ],
+  },
+};
+const selectedCameras = entranceCamera || (sirocco ? siroccoCameras : qasrThreshold ? qasrThresholdCameras : sungateQasr ? qasrCameras :
   sungateSupplement ? sungateSupplementCameras :
   sungate ? sungateCameras : saffronacre ? saffronacreCameras :
   nextEntrances ? nextEntranceCameras : nextPair ? nextPairCameras : rearOnly ? rearCamera : supplement ? supplementalCameras : cameras);
@@ -273,10 +299,13 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
     return raycast(world, eye, ray, Math.hypot(...ray) + .05)?.hit ?? null;
   }
   function facadeTargets(front) {
-    const { width, depth } = blueprint.footprint, z = front ? 2 : depth - 3;
+    const { width, depth } = blueprint.footprint;
+    const z = sirocco ? front ? 1 : depth - 1 : front ? 2 : depth - 3;
     const authored = blueprint.placements.filter(cell => ['roof', 'wall', 'window'].includes(cell.role) &&
       (front ? cell.at[2] < depth / 2 : cell.at[2] > depth / 2));
-    return [.04, .13, .29, .43, .53, .67, .82, .95].flatMap(x => [2, 5, 8, 12].map(y => {
+    const columns = sirocco ? [.04, .12, .2, .34, .45, .58, .7, .82, .9, .96] : [.04, .13, .29, .43, .53, .67, .82, .95];
+    const heights = sirocco ? [1, 3, 6, 10, 14, 18, 21] : [2, 5, 8, 12];
+    return columns.flatMap(x => heights.map(y => {
       const distance = ({ at: [a, b, c] }) => Math.abs(a - x * width) * 3 + Math.abs(b - y) * 1.8 + Math.abs(c - z) * .72;
       const target = authored.reduce((closest, cell) => distance(cell) < distance(closest) ? cell : closest);
       return center(at(target.at));
@@ -294,7 +323,7 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
     let sightlines = facadeTargets(id === 'front').map(target => ({ aim: target, firstHit: hit(stance, target) }))
       .filter(({ firstHit }) => firstHit && originalCells.has(firstHit.join(',')));
     let residentOwners;
-    if (nextPair || saffronacre || sungate) {
+    if (nextPair || saffronacre || sungate || sirocco) {
       const stock = new Set(planHeightStream(world, { x, feet: y, z }, chunkWindow(x, z).map(row => ({ ...row, section: 0 })))
         .map(row => runtimeMeshKey(row.cx, row.cz, row.section)));
       sightlines = sightlines.filter(({ firstHit }) => stock.has(owner(firstHit)));
@@ -305,7 +334,7 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
     const xs = sightlines.map(({ firstHit }) => firstHit[0]);
     const span = (Math.max(...xs) - Math.min(...xs)) / (blueprint.footprint.width - 1);
     assert.ok(sightlines.length >= 3 && span >= width, plot.canonicalId + ' ' + id + ' original facade coverage was ' + span);
-    if (supplement || rearOnly || nextPair || saffronacre || sungate) assert.ok(withinCameraFrame(stance, aim, blueprint.placements.map(cell => center(at(cell.at)))),
+    if (supplement || rearOnly || nextPair || saffronacre || sungate || sirocco) assert.ok(withinCameraFrame(stance, aim, blueprint.placements.map(cell => center(at(cell.at)))),
       'The full authored structure needs margin inside the actual game frame');
     let doorway;
     if (opening) {
@@ -314,10 +343,12 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
       assert.equal(hit(stance, doorway), null, 'The original front portal must be unobstructed');
     }
     let lowerWall;
-    if (sungateQasr) {
+    if (sungateQasr || sirocco) {
       lowerWall = sightlines.map(({ firstHit }) => firstHit).filter(point => point[1] <= plot.origin[1] + 3);
       assert.ok(new Set(lowerWall.map(([column]) => column)).size >= 7,
-        'The original Qasr wall must read across its full lower facade');
+        'The original City workplace wall must read across its lower facade');
+      if (sirocco && id === 'front') assert.ok(sightlines.filter(({ firstHit }) =>
+        originalCells.get(firstHit.join(',')).asset.startsWith('pack3:')).length >= 12, 'The original clipped roof surface must be visible');
     }
     if (sungateSupplement && id === 'rear') {
       const authored = blueprint.placements.filter(cell => cell.role === 'wall' && cell.at[2] >= 29);
@@ -348,7 +379,7 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
     assert.equal(world.get(...opening), BLOCK.AIR);
     assert.equal(world.get(...solidSourceSupport), BLOCK.STONE);
     exterior.push({ id: 'entrance', stance, aim, visiblePaving: road, threshold: opening });
-  } else if (!qasrThreshold && (nextEntrances || saffronacre || sungate)) {
+  } else if (!qasrThreshold && (nextEntrances || saffronacre || sungate || sirocco)) {
     const { stance, opening, aim: requestedAim } = camera.entrance;
     const [x, y, z] = opening, [cameraX, cameraY, cameraZ] = stance;
     const bearing = readSettlementPlotBearing(world, Math.floor(cameraX), Math.floor(cameraZ), 'desert');
@@ -369,10 +400,10 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
     }
     assert.ok(visible(openingAim) && visible(supportFace), 'The actual opening and support face must be clear');
     const across = sungate && !sungateQasr ? [-.54, -.24, .19, .5, .81, 1.24, 1.54] : [.22, .5, .78];
-    const levels = sungateQasr ? [.08, .28, .5, .75, 1.15] : [.08, .25, .55, .76];
+    const levels = sirocco ? [.08, .26, .5, .7, 1.1] : sungateQasr ? [.08, .28, .5, .75, 1.15] : [.08, .25, .55, .76];
     const aperture = across.flatMap(a => levels.map(b => [x + a, y + b, z + .5])).filter(visible);
     const lower = aperture.filter(point => point[1] === y + .08);
-    assert.ok(aperture.length >= (sungateQasr ? 15 : sungate ? 12 : 8) && lower.length >= (sungate ? 3 : 1),
+    assert.ok(aperture.length >= (sungateQasr || sirocco ? 15 : sungate ? 12 : 8) && lower.length >= (sungate || sirocco ? 3 : 1),
       'The lower part of the original doorway must be visibly clear');
     if (sungate) assert.deepEqual([...new Set(lower.map(point => Math.floor(point[0])))].sort(), sungateQasr ? [x] : [x - 1, x, x + 1]);
     const stock = new Set(planHeightStream(world, { x: cameraX, feet: cameraY, z: cameraZ },
@@ -385,9 +416,28 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
       assert.deepEqual(world.getPack2State(...point), state);
       return visible([rx + .5, pavedRoadPosition(world, rx, ry + 1, rz).feet + .015, rz + .5]);
     }).map(row => row.at);
-    assert.ok(visibleRoad.length >= 8, 'At least eight actual connected paved cells must be visible');
-    exterior.push({ id: 'entrance', stance, aim, threshold: opening, originalSupport: support, aperture,
-      visiblePaving: visibleRoad.slice(0, 8), totalVisiblePaving: visibleRoad.length });
+    if (sirocco) {
+      const lip = [.2, .5, .8].flatMap(a => [.04, .15, .25].map(b => [x + a, y - b, z - .015])).filter(visible);
+      assert.deepEqual([lip.length, visibleRoad.length], [9, stage.road.length], 'The whole original Ochrekeep sill and paved approach must read');
+      exterior.push({ id: 'entrance', stance, aim, threshold: opening, originalSupport: support, aperture, lip, visiblePaving: visibleRoad });
+      const { stance: close, aim: closeAim } = camera.nearEntrance;
+      const closeBearing = readSettlementPlotBearing(world, Math.floor(close[0]), Math.floor(close[2]), 'desert');
+      assert.ok(closeBearing && !closeBearing.water && close[1] === closeBearing.topY + 1);
+      grounded(close);
+      const closeEye = [close[0], close[1] + 1.55, close[2]];
+      const closeOwners = new Set(planHeightStream(world, { x: close[0], feet: close[1], z: close[2] },
+        chunkWindow(close[0], close[2]).map(row => ({ ...row, section: 0 }))).map(row => runtimeMeshKey(row.cx, row.cz, row.section)));
+      assert.ok(closeOwners.has(owner(opening)) && closeOwners.has(owner(support)));
+      assert.ok([...aperture, ...lip].every(point => {
+        const ray = point.map((value, axis) => value - closeEye[axis]);
+        return withinCameraFrame(close, closeAim, [point], .84) && !raycast(world, closeEye, ray, Math.hypot(...ray) - .015);
+      }), 'The near stock-grounded view must resolve the original sill and true opening');
+      exterior.push({ id: 'entrance-sill', stance: close, aim: closeAim, threshold: opening, originalSupport: support, aperture, lip });
+    } else {
+      assert.ok(visibleRoad.length >= 8, 'At least eight actual connected paved cells must be visible');
+      exterior.push({ id: 'entrance', stance, aim, threshold: opening, originalSupport: support, aperture,
+        visiblePaving: visibleRoad.slice(0, 8), totalVisiblePaving: visibleRoad.length });
+    }
   } else if (camera.entrance) {
     const { pavement, aim } = camera.entrance, [x, y, z] = pavement;
     const cell = stage.road.find(row => row.at.join(',') === pavement.join(','));
@@ -450,15 +500,22 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
     grounded(stance);
     const target = localCell && at(localCell).join(',');
     const fixture = visibleSources.find(cell => target ? cell.role === 'furnishing' && cell.at.join(',') === target : cell.purpose === id);
-    assert.equal(fixture?.asset, 'live:wood');
+    const pack5 = sirocco && fixture?.asset === 'pack5:080';
+    assert.equal(fixture?.asset, pack5 ? city.mountedFixture.symbolicId : 'live:wood');
     if (localCell) assert.ok(id === fixture.purpose || id.startsWith(fixture.purpose + '-'));
     const aim = center(fixture.at);
-    assert.deepEqual(hit(stance, aim), fixture.at);
+    const firstHit = point => {
+      if (!pack5) return hit(stance, point);
+      const eye = [stance[0], stance[1] + 1.55, stance[2]], direction = point.map((value, index) => value - eye[index]);
+      const target = world.pack5Layer.raycast(eye, direction, Math.hypot(...direction) + .05);
+      return target?.symbolicId === fixture.asset ? target.anchor : null;
+    };
+    assert.deepEqual(firstHit(aim), fixture.at);
     let clearCorners;
-    if (supplement || nextPair || saffronacre || sungate) {
+    if (supplement || nextPair || saffronacre || sungate || sirocco) {
       const [x, y, z] = fixture.at;
       const points = [.2, .8].flatMap(a => [.15, .85].flatMap(b => [.2, .8].map(c => [x + a, y + b, z + c])));
-      for (const point of points) assert.deepEqual(hit(stance, point), fixture.at, id + ': original fixture is obscured');
+      for (const point of points) assert.deepEqual(firstHit(point), fixture.at, id + ': original fixture is obscured');
       clearCorners = points.length;
     }
     let court;
@@ -508,7 +565,7 @@ const report = {
   ...(supplement && { supplemental: true }), ...(rearOnly && { rearOnly: true }),
   ...(nextEntrances && { nextPairEntrances: true }), ...(saffronacre && { saffronacreDuneshift: true }),
   ...(sungate && !sungateQasr && { sungateOasiscourt: true }), ...(sungateQasr && { sungateQasr: true }),
-  ...(qasrThreshold && { qasrThreshold: true, supplemental: true }),
+  ...(qasrThreshold && { qasrThreshold: true, supplemental: true }), ...(sirocco && { ochrekeepSirocco: true }),
   ...(sungateSupplement && { sungateOasiscourtSupplement: true, supplemental: true }),
   ...(entranceOnly && { entranceOnly: true, entranceEvidenceSha256: sha(entranceBytes) }),
   fixtureSha256: sha(fixture), placementSha256: sha(placement), pavingSha256: sha(paving),

@@ -1,22 +1,29 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { gunzipSync } from 'node:zlib';
 import { originalDesertHearthWorkplaces } from '../assets/civilization/ordinary-desert-production/hearth-workplaces.mjs';
 import { fixtureOverlays } from '../assets/civilization/ordinary-desert-production/service-receiving.mjs';
 import { consecutiveVillageRoadStages, openVillagePlacementStage } from '../src/civilization/placement-stage.mjs';
 import { describeProceduralSettlement, settlementLandmarkId } from '../src/civilization/settlement-identity.mjs';
+import { VILLAGE_ROAD_PAVING_ID } from '../src/civilization/village-road.mjs';
 import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
 const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath, CIV_CITY_BATH_PROFILE: directory,
-  CIV_CITY_BATH_REPORT: output, CIV_CITY_BATH_RELEASE: release, CIV_CITY_BATH_STOCK_PROOF: stockProof } = process.env;
+  CIV_CITY_BATH_REPORT: output, CIV_CITY_BATH_RELEASE: release, CIV_CITY_BATH_STOCK_PROOF: stockProof,
+  CIV_CITY_BATH_VISUAL_PLAN: visualPlan, CIV_CITY_BATH_VISUAL_DIR: images } = process.env;
 const [mode, ...extra] = process.argv.slice(2);
 const preflight = mode === '--native-preflight';
 const independentCold = mode === '--independent-cold';
-assert.ok(!extra.length && (!mode || preflight || independentCold));
-assert.ok(Boolean(stockProof) === independentCold && (!stockProof || stockProof !== output));
-assert.ok(preflight || directory && output && release && /^http:\/\/127\.0\.0\.1:\d+\/$/.test(origin));
+const capture = mode === '--visual';
+const visualPreflight = mode === '--visual-preflight';
+const visual = capture || visualPreflight;
+assert.ok(!extra.length && (!mode || preflight || independentCold || visual));
+assert.ok(Boolean(stockProof) === (independentCold || visual) && (!stockProof || stockProof !== output));
+assert.ok(Boolean(visualPlan) === visual && (!capture || images));
+assert.ok(preflight || visualPreflight && release || directory && output && release && /^http:\/\/127\.0\.0\.1:\d+\/$/.test(origin));
 const canonicalId = 'r1:bathhouse:desert:large:002';
 const sourceVersion = '603cce996b46dd0a7726872d5c9140f0d9c625e87fe61c29a573e3e0e0088fce';
 const scope = { site: 'civ:surface-v1:1775983142:1:2', seed: 1775983142, generator: 'mythwrought-world-ascension-v120' };
@@ -49,7 +56,7 @@ if (preflight) {
   process.exit(0);
 }
 const terminalStockStage = 'original Sirocco stock bathing court served and recovered offline at scoped Ochrekeep City';
-const stockBytes = independentCold && await readFile(stockProof);
+const stockBytes = stockProof && await readFile(stockProof);
 const stock = stockBytes && JSON.parse(stockProof.endsWith('.gz') ? gunzipSync(stockBytes) : stockBytes);
 if (stock) {
   assert.deepEqual([stock.stage, stock.scope, stock.original, stock.receipts, stock.release, stock.errors],
@@ -57,14 +64,31 @@ if (stock) {
   assert.ok(stock.action.once && stock.landmark && stock.cold.offline && stock.cold.exactLandmark && stock.cold.exactReceipts);
   assert.equal(stock.cold.commerceActions, 0);
 }
+const planBytes = visualPlan && await readFile(visualPlan);
+const plan = planBytes && JSON.parse(visualPlan.endsWith('.gz') ? gunzipSync(planBytes) : planBytes);
+if (visual) {
+  assert.deepEqual([plan.status, plan.ochrekeepSirocco, plan.pendingCanonicalReview, plan.scope, plan.fixtureSha256,
+    plan.placementSha256, plan.pavingSha256, plan.selections.length],
+  ['native capture locations verified', true, true, scope, sha(fixture), ...expected, 1]);
+  const selection = plan.selections[0];
+  assert.deepEqual([selection.plot, selection.visibleSources.length, selection.views.map(view => view.id)], [native.plot, 1148,
+    ['front', 'rear', 'entrance', 'entrance-sill', 'inert-sun-basin', 'desert-thermal-record', 'dry-water-well',
+      'unheated-relief-bench', 'archived-sauna-chart', 'stone-cloak-locker', 'sunstone-facade-sample']]);
+  if (visualPreflight) {
+    console.log(JSON.stringify({ original: selection.plot, scope, release, planSha256: sha(planBytes), stockSha256: sha(stockBytes),
+      views: selection.views.map(view => view.id), mountedSourceChecks: selection.visibleSources.length }));
+    process.exit(0);
+  }
+}
 const remnant = await readdir(directory).catch(error => {
   if (error.code === 'ENOENT') return [];
   throw error;
 });
-if (independentCold) assert.ok(remnant.length, 'Cold readback requires the installed Sirocco profile');
+if (stock) assert.ok(remnant.length, 'Readback requires the installed Sirocco profile');
 else assert.deepEqual(remnant, [], 'Use a fresh disposable Sirocco profile for the first stock action');
 const { chromium } = createRequire(import.meta.url)('playwright');
-const context = await chromium.launchPersistentContext(directory, { executablePath, viewport: { width: 668, height: 375 },
+const viewport = capture ? { width: 932, height: 430 } : { width: 668, height: 375 };
+const context = await chromium.launchPersistentContext(directory, { executablePath, viewport,
   isMobile: true, hasTouch: true });
 const page = await context.newPage();
 await Promise.all(context.pages().filter(tab => tab !== page).map(tab => tab.close()));
@@ -126,6 +150,80 @@ async function readIndependentCold() {
   report.landmark = used.landmark;
   report.independentCold = { stockProofSha256: sha(stockBytes), bathReplayed: false, commerceReplayed: false, exactWorker: stock.worker.id };
   report.stage = 'original Sirocco bathing landmark and attendant recovered in a separate offline context';
+}
+async function captureOriginal() {
+  await readIndependentCold();
+  const before = await readSaved();
+  const { plot, visibleSources, views } = plan.selections[0];
+  report.visual = { plot, viewport, nativePlanSha256: sha(planBytes), stockProofSha256: sha(stockBytes),
+    captures: [], pendingCanonicalReview: true };
+  await mkdir(images);
+  if (!await page.locator('#closeHelp').isVisible()) await page.locator('#menu').tap();
+  const menu = page.locator('#advancedMenu');
+  if (!await menu.evaluate(row => row.open)) await menu.locator('summary').tap();
+  await page.locator('#skySetDay').tap();
+  await page.locator('#closeHelp').tap();
+  for (const view of views) {
+    report.stage = 'capture original Sirocco ' + view.id;
+    report.visual.pending = view.id;
+    await save();
+    await page.evaluate(([x, y, z]) => window.__mythwroughtTest.teleportCave(Math.floor(x), y, Math.floor(z),
+      { offsetX: x - Math.floor(x), offsetZ: z - Math.floor(z) }), view.stance);
+    await wait(([x, y, z]) => {
+      const pose = window.__mythwroughtTest.m5ObservedPose();
+      return pose.onGround && !pose.creative && Math.hypot(pose.x - x, pose.feet - y, pose.z - z) < .055;
+    }, view.stance);
+    const firstFrame = await page.evaluate(aim => {
+      window.__mythwroughtTest.aimAtStagedPoint(...aim);
+      return Number(document.querySelector('#scene').dataset.renderedFrames);
+    }, view.aim);
+    await wait(before => {
+      const canvas = document.querySelector('#scene');
+      return Number(canvas.dataset.renderedFrames) > before + 4 && Number(canvas.dataset.pendingChunks) === 0;
+    }, firstFrame);
+    if (!report.visual.originalCells) {
+      const mismatches = await page.evaluate(rows => {
+        const game = window.__mythwroughtTest;
+        return rows.filter(({ at, asset, numericId, orientation, owner, variant }) => {
+          if (owner === 'live') return game.block(...at) !== numericId;
+          if (owner === 'pack3') {
+            const cell = game.pack3Block(...at);
+            return cell?.asset !== asset || cell.yaw !== orientation;
+          }
+          if (owner === 'manual14') {
+            const cell = game.manual14Block(...at);
+            return cell?.asset !== asset || cell.numericId !== numericId || cell.orientation !== orientation;
+          }
+          const cell = game.pack5Block(...at);
+          return cell?.symbolicId !== asset || cell.variant !== variant || cell.rotation !== orientation || cell.anchor.join(',') !== at.join(',');
+        }).slice(0, 8);
+      }, visibleSources);
+      assert.deepEqual(mismatches, [], 'Stock visual scene must mount all exact original materials and orientations');
+      report.visual.originalCells = visibleSources.length;
+    }
+    if (view.visiblePaving) {
+      const tiles = await page.evaluate(rows => rows.map(at => window.__mythwroughtTest.block(...at)), view.visiblePaving);
+      assert.ok(tiles.every(id => id === VILLAGE_ROAD_PAVING_ID));
+    }
+    const observed = await page.evaluate(() => {
+      const game = window.__mythwroughtTest, scene = document.querySelector('#scene').dataset;
+      const { glError, contextLost } = game.mobAcceptanceSnapshot();
+      return { pose: game.m5ObservedPose(), glError, contextLost, faults: game.gpuUploadFaults(), offline: !navigator.onLine,
+        terrainVertices: Number(scene.renderedMeshVertices), phaseMs: Number(scene.skyClockPhaseMs), sunAltitude: Number(scene.skySunAltitude) };
+    });
+    assert.ok(observed.offline && observed.pose.onGround && !observed.pose.creative && observed.terrainVertices > 0 &&
+      observed.phaseMs >= 720000 && observed.phaseMs < 750000 && observed.sunAltitude > .25);
+    assert.deepEqual([observed.glError, observed.contextLost, observed.faults], [0, false, []]);
+    const filename = canonicalId.replaceAll(':', '-') + '-' + view.id + '.png';
+    const image = await page.screenshot({ path: join(images, filename) });
+    report.visual.captures.push({ id: view.id, filename, sha256: sha(image), observed });
+    delete report.visual.pending;
+    await save();
+  }
+  assert.deepEqual(await readSaved(), before);
+  assert.deepEqual(report.errors, []);
+  report.visual.exactLedgerAndLandmarkRetained = true;
+  report.stage = 'original Sirocco daylight coverage captured for independent review';
 }
 async function runStock() {
   report.stage = 'install the exact private Sirocco release';
@@ -202,7 +300,8 @@ async function runStock() {
   report.stage = terminalStockStage;
 }
 try {
-  if (independentCold) await readIndependentCold();
+  if (capture) await captureOriginal();
+  else if (independentCold) await readIndependentCold();
   else await runStock();
 } catch (error) {
   report.failure = error.message;
