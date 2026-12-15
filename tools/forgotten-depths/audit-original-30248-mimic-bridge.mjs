@@ -15,9 +15,9 @@ import { runtimeSectionForY } from '../../src/world-height.mjs';
 import { createNativeDungeonDatabase } from './native-dungeon-database.mjs';
 
 const args = process.argv.slice(2);
-const combatOnly = args[0] === '--combat';
-const [output, ...extra] = combatOnly ? args.slice(1) : args;
-assert.ok(output && !extra.length, 'Pass a fresh native report path with optional --combat');
+const combatOnly = args[0] === '--combat', linked = args[0] === '--linked';
+const [output, ...extra] = combatOnly || linked ? args.slice(1) : args;
+assert.ok(output && !output.startsWith('--') && !extra.length, 'Pass a fresh native report path with optional --combat or --linked');
 const started = performance.now();
 const basis = new URL('../../docs/developer-checkpoints/evidence/2026-12-14/', import.meta.url);
 const installedBytes = await readFile(new URL('original-underworld-30248-v56-v1237-stock-installed.json.gz', basis));
@@ -58,7 +58,13 @@ const mountWorld = storage => mountClosedV41Entrance(
 const sectionResident = (cx, cz, section) => cx >= 50 && cx <= 52 && cz >= 7 && cz <= 9 &&
   section >= -11 && section <= -9;
 const resident = ([x, y, z]) => sectionResident(chunkCoord(x), chunkCoord(z), runtimeSectionForY(y));
+const installedBridge = linked ? await readInstalledBridgeApproach() : null;
 const player = { ...groundedPose };
+if (installedBridge) {
+  const { x, feet, z, yaw, onGround } = installedBridge.stance;
+  // The installed stance reports no momentum. Start the continuation standing still.
+  Object.assign(player, { x, feet, z, yaw, onGround, vX: 0, vY: 0, vZ: 0 });
+}
 const playerPoint = () => [player.x, player.feet, player.z];
 const pose = () => ({ point: playerPoint(), grounded: player.onGround, velocity: [player.vX, player.vY, player.vZ] });
 const notices = [], damages = [], stages = [];
@@ -73,6 +79,22 @@ assert.deepEqual([spec.roomId, spec.socket.center, spec.walkway.deck], ['r1.15',
 const { x, y, z, deck } = spec.walkway;
 const actorId = dungeon.id + '/' + dungeon.graph + '/encounter:' + spec.id + ':member:0';
 const deckBlocks = () => deck.map(cell => world.get(...cell));
+
+async function readInstalledBridgeApproach() {
+  const gzip = await readFile(new URL('original-underworld-30248-v1260-spawn-to-mimic-cold-installed.json.gz', basis));
+  const evidenceSha256 = '40fd89ca48d546e67747a4482b823ab0a8f1e8b58a7eab3f784ed318e5bb61f9';
+  assert.equal(sha(gzip), evidenceSha256);
+  const raw = gunzipSync(gzip);
+  assert.equal(sha(raw), 'dc46bfc98c8ee3c211c24a9cec7aa6481b33ba9d5aa6d137cdff0c094c976b15');
+  const report = JSON.parse(raw), bridgeApproach = report.bridgeApproach, stance = bridgeApproach.end;
+  assert.deepEqual([report.stage, report.seed, report.generator, report.hub.dungeon, report.hub.receiptBytes,
+    report.ordinaryCreation, report.originDisconnected, report.coldReceiptsExact, report.historicalPreserved, report.errors],
+    ['complete', seed, generator, dungeon, installed.hub.receiptBytes, true, true, true, true, []]);
+  assert.deepEqual([bridgeApproach.receiptSha256, bridgeApproach.deckIntact, bridgeApproach.exactColdRecovery,
+    stance.seed, stance.creative, stance.onGround], [approachReceiptSha, true, true, seed, false, true]);
+  assert.ok(Math.hypot(stance.x - groundedPose.x, stance.feet - groundedPose.feet, stance.z - groundedPose.z) < .02);
+  return { evidenceSha256, release: report.release, receiptSha256: bridgeApproach.receiptSha256, stance };
+}
 
 async function readBridgeRecovery() {
   const bytes = await readFile(new URL('original-underworld-30248-v56-mimic-bridge-native.json', basis));
@@ -163,7 +185,7 @@ async function walk(target, label) {
 }
 
 async function verifyBridge() {
-  let completed;
+  let completed, liveRaw, admittedActor;
   try {
     assert.equal(owner.read().revision, 15);
     assert.equal(world.forgottenDepthsLayout.roomAt(player)?.id, spec.roomId);
@@ -199,58 +221,65 @@ async function verifyBridge() {
     assert.deepEqual([outcomes[1].record.id, outcomes[1].record.receipt.speciesId], [spec.id, mob.species.id]);
     assert.deepEqual(notices.map(entry => entry.notice), ['The stone walkway is twitching', 'The stone walkway collapsed']);
     assert.equal(notices[1].frame - notices[0].frame, 45);
-    const coldRows = new Map(cards);
-    const coldStorage = memoryStorage();
-    const coldWorld = mountWorld(coldStorage);
-    const cold = await mountOwner(coldWorld, coldRows, coldStorage, () => {}, () => {});
-    try {
-      assert.equal(cold.owner.read().revision, 17);
-      assert.deepEqual(coldRows, cards);
-      assert.deepEqual(deck.map(cell => coldWorld.get(...cell)), deck.map(() => BLOCK.AIR));
-      assert.equal(cold.owner.readAdmittedDeception(spec.id)?.actorId, outcomes[1].record.receipt.actorId);
-      assert.equal(cold.encounter.admit(), actorId);
-      assert.deepEqual([cold.mobs.engine.get(actorId)?.grounded, cold.mobs.engine.get(actorId)?.origin], [true, bridge.socket]);
-      assert.deepEqual(coldRows, cards);
-      assert.equal(JSON.stringify(coldWorld.save()), terrainBytes);
-    } finally { cold.mobs.dispose(); cold.owner.dispose(); }
+    if (!linked) {
+      const coldRows = new Map(cards);
+      const coldStorage = memoryStorage();
+      const coldWorld = mountWorld(coldStorage);
+      const cold = await mountOwner(coldWorld, coldRows, coldStorage, () => {}, () => {});
+      try {
+        assert.equal(cold.owner.read().revision, 17);
+        assert.deepEqual(coldRows, cards);
+        assert.deepEqual(deck.map(cell => coldWorld.get(...cell)), deck.map(() => BLOCK.AIR));
+        assert.equal(cold.owner.readAdmittedDeception(spec.id)?.actorId, outcomes[1].record.receipt.actorId);
+        assert.equal(cold.encounter.admit(), actorId);
+        assert.deepEqual([cold.mobs.engine.get(actorId)?.grounded, cold.mobs.engine.get(actorId)?.origin], [true, bridge.socket]);
+        assert.deepEqual(coldRows, cards);
+        assert.equal(JSON.stringify(coldWorld.save()), terrainBytes);
+      } finally { cold.mobs.dispose(); cold.owner.dispose(); }
+    }
     assert.equal(JSON.stringify(world.save()), terrainBytes);
     completed = { revision: owner.read().revision, exactReceiptSha256: sha(finalRaw), outcomes, addedReceipts,
       currentActor: { id: mob.id, species: mob.species.id, health: mob.health, grounded: mob.grounded, origin: mob.origin, position: mob.position },
-      coldNativeExact: true, terrainSaveExact: true };
+      ...(!linked && { coldNativeExact: true }), terrainSaveExact: true };
+    liveRaw = finalRaw;
+    admittedActor = mob;
   } catch (error) {
     console.error(JSON.stringify({ frames, notices, stages, damages, pose: pose(), revision: owner.read().revision,
       room: world.forgottenDepthsLayout.roomAt(player)?.id, actors: mobs.engine.all().map(actor => [actor.id, actor.position]),
       deck: deckBlocks() }, null, 2));
     throw error;
-  } finally { mobs.dispose(); owner.dispose(); }
+  }
 
   const report = { scope: 'native original seed 30248 v56 bridge mechanism after exact prior approach',
     elapsedMs: performance.now() - started, seed, generator, dungeon, bridge, installedFixtureSha256: installedSha,
     approachEvidenceSha256: sha(approachBytes), inheritedReceiptSha256: approachReceiptSha, inheritedRevision: 15,
-    inheritedPose: groundedPose, inheritedFramesReplayed: 0, frames, stages, damages, notices, completed,
+    inheritedPose: installedBridge?.stance ?? groundedPose, inheritedFramesReplayed: 0, frames, stages: [...stages],
+    damages: [...damages], notices: [...notices], completed,
     installedBridgeQualified: false, combatOrLethalQualified: false,
   };
-  await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
-  console.log(JSON.stringify({ revision: completed.revision, exactReceiptSha256: completed.exactReceiptSha256,
-    currentActor: completed.currentActor, coldNativeExact: completed.coldNativeExact, terrainSaveExact: completed.terrainSaveExact,
-    outcomes: completed.outcomes.map(outcome => outcome.kind),
-    frames, elapsedMs: report.elapsedMs }));
+  return { report, raw: liveRaw, admittedActor };
 }
 
-async function verifyCombat() {
+async function verifyCombat(predecessor) {
   const encounterId = 'encounter:' + spec.id;
-  const start = pose();
+  const start = pose(), initialFrames = frames, initialStages = stages.length, initialDamages = damages.length;
   const attacks = [], damageFrames = [];
   let warning = null, completed;
   try {
     assert.equal(owner.read().revision, 17);
-    assert.equal(encounter.admit(), actorId);
+    if (!linked) assert.equal(encounter.admit(), actorId);
     const original = mobs.engine.get(actorId);
-    assert.deepEqual([original.species.id, original.grounded, original.position, original.health],
+    assert.ok(original);
+    if (linked) {
+      assert.deepEqual(original, predecessor.actor);
+      assert.deepEqual(start, predecessor.stance);
+    }
+    assert.deepEqual([original.species.id, original.grounded, original.origin, original.health],
       ['fd-species:dungeon-mimic', true, bridge.socket, 42]);
+    if (!linked) assert.deepEqual(original.position, bridge.socket);
     assert.equal(await owner.recordEncounterDefeat(), false);
     await walk([x + 5.5, y + 1, z - 4.2], 'original snap-lunge reach');
-    for (let step = 0; step < 160 && !damages.length; step++) {
+    for (let step = 0; step < 160 && damages.length === initialDamages; step++) {
       const count = damages.length;
       await frame();
       mobs.drawEntities();
@@ -259,13 +288,14 @@ async function verifyCombat() {
       if (damages.length > count) damageFrames.push({ damage: damages.at(-1), after: pose() });
     }
     assert.ok(warning, 'Original snap-lunge did not publish its native warning');
-    assert.equal(damages.length, 1, 'Original snap-lunge did not strike the grounded player');
-    assert.deepEqual(damages[0].event, { health: 90, amount: original.species.combat.damage, down: false });
+    assert.equal(damages.length - initialDamages, 1, 'Original snap-lunge did not strike the grounded player');
+    assert.deepEqual(damages[initialDamages].event, { health: 90, amount: original.species.combat.damage, down: false });
     const stationaryDamage = damageFrames[0];
     assert.deepEqual(stationaryDamage.damage.pose, stationaryDamage.after);
     assert.ok(Math.hypot(...stationaryDamage.after.velocity) < .01);
     assert.equal(owner.read().revision, 17);
     for (let index = 0; index < 6; index++) {
+      assert.equal(player.onGround, true);
       const mob = mobs.engine.get(actorId);
       const eye = [player.x, player.feet + 1.55, player.z];
       const ray = mob.position.map((value, axis) => value - eye[axis] + (axis === 1 ? mob.species.body.height * .58 : 0));
@@ -294,7 +324,7 @@ async function verifyCombat() {
     assert.equal(await owner.recordEncounterDefeat(), false);
     const finalRaw = cards.get(aggregate.scope);
     const finalReceipts = JSON.parse(finalRaw).receipts;
-    assert.deepEqual(finalReceipts.slice(0, 17), JSON.parse(priorBridge.raw).receipts);
+    assert.deepEqual(finalReceipts.slice(0, 17), JSON.parse(predecessor.raw).receipts);
     const defeat = finalReceipts[17];
     const { kind, receipt } = JSON.parse(defeat.outcome);
     assert.deepEqual([defeat.request.source, kind, receipt.receiptId, receipt.actorIds, receipt.encounterId],
@@ -307,6 +337,7 @@ async function verifyCombat() {
     try {
       assert.equal(cold.owner.read().revision, 18);
       assert.equal(cold.owner.isEncounterTerminal(actorId, encounterId), true);
+      assert.deepEqual(deck.map(cell => coldWorld.get(...cell)), deck.map(() => BLOCK.AIR));
       assert.equal(cold.encounter.admit(), null);
       assert.equal(cold.mobs.engine.get(actorId), undefined);
       assert.equal(await cold.owner.recordEncounterDefeat(), false);
@@ -319,18 +350,45 @@ async function verifyCombat() {
     console.error(JSON.stringify({ frames, stages, pose: pose(), damages, warning, attacks, damageFrames,
       revision: owner.read().revision, actors: mobs.engine.all().map(actor => [actor.id, actor.position, actor.health, actor.state]) }, null, 2));
     throw error;
-  } finally { mobs.dispose(); owner.dispose(); }
-  const report = { scope: 'native original v56 bridge Mimic combat after exact rev17 bridge outcome',
-    seed, generator, dungeon, bridge, start, referencePose: priorBridge.stance,
-    sourceEvidenceSha256: priorBridge.evidenceSha256, inheritedReceiptSha256: priorBridge.receiptSha256,
-    inheritedRevision: 17, earlierMovementFramesReplayed: 0, frames, stages, warning, damages, damageFrames, attacks, completed,
+  }
+  return { scope: 'native original v56 bridge Mimic combat after exact rev17 bridge outcome',
+    seed, generator, dungeon, bridge, start, referencePose: predecessor.stance,
+    sourceEvidenceSha256: predecessor.evidenceSha256, inheritedReceiptSha256: predecessor.receiptSha256,
+    inheritedRevision: 17, earlierMovementFramesReplayed: 0, frames: frames - initialFrames,
+    stages: stages.slice(initialStages), warning, damages: damages.slice(initialDamages), damageFrames, attacks, completed,
     knockbackObserved: false, persistedPlayerHealthQualified: false, installedCombatQualified: false,
     elapsedMs: performance.now() - started };
-  await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
-  console.log(JSON.stringify({ revision: completed.revision, exactReceiptSha256: completed.exactReceiptSha256,
-    coldTerminalExact: completed.coldTerminalExact, playerHealth: completed.livePlayerHealth, strikes: attacks.length,
-    frames, elapsedMs: report.elapsedMs, knockbackObserved: report.knockbackObserved }));
 }
 
-if (combatOnly) await verifyCombat();
-else await verifyBridge();
+let report;
+try {
+  if (combatOnly) report = await verifyCombat(priorBridge);
+  else {
+    const bridgeRun = await verifyBridge();
+    report = bridgeRun.report;
+    if (linked) {
+      const predecessor = { raw: bridgeRun.raw, receiptSha256: sha(bridgeRun.raw), stance: pose(), actor: bridgeRun.admittedActor };
+      const combat = await verifyCombat(predecessor);
+      const retained = await readFile(new URL('original-underworld-30248-v56-mimic-defeat-native.json', basis));
+      assert.equal(sha(retained), 'd1676abf6c4a8835c3f35bb64c2de415693aaa661d1f4d5bcdcc2de14f85e808');
+      const expected = JSON.parse(retained);
+      assert.equal(predecessor.receiptSha256, expected.inheritedReceiptSha256);
+      assert.equal(combat.completed.exactReceiptSha256, expected.completed.exactReceiptSha256);
+      assert.deepEqual(combat.completed.defeat, expected.completed.defeat);
+      report = { scope: 'native continuous bridge combat from the v1260 installed revision-15 approach',
+        seed, generator, installedBridge, initialVelocity: [0, 0, 0], inheritedRevision: 15, bridge: bridgeRun.report,
+        combat, frames, elapsedMs: performance.now() - started, completed: combat.completed,
+        installedLinkedCombatQualified: false };
+    }
+  }
+  await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
+  const { completed } = report;
+  console.log(JSON.stringify({ revision: completed.revision, exactReceiptSha256: completed.exactReceiptSha256,
+    currentActor: completed.currentActor, coldNativeExact: completed.coldNativeExact, terrainSaveExact: completed.terrainSaveExact,
+    outcomes: completed.outcomes?.map(outcome => outcome.kind), coldTerminalExact: completed.coldTerminalExact,
+    playerHealth: completed.livePlayerHealth, strikes: report.combat?.attacks.length ?? report.attacks?.length,
+    frames, elapsedMs: report.elapsedMs, knockbackObserved: report.knockbackObserved }));
+} finally {
+  mobs.dispose();
+  owner.dispose();
+}
