@@ -21,7 +21,9 @@ const batch = proven.map(({ id, version }) => {
 });
 const result = await qualifyHearthBatch({ ...pinned, builder, batch, allowCompactPack1: true, roofInstanceWitnesses: witnesses });
 await writeFile(output, JSON.stringify({ scope: 'Exact whole original detached Hearth receiving, original signed sources and fixed approved native alignment evidence. The synthetic native fixture is separate from ordinary procedural terrain and installed acceptance.',
-  candidateStage: 'f0a98a4faca0ad6baa50ccc8a142e94c47c982f8', builderHead: pinned.builderHead, builderTree: pinned.builderTree,
+  baseStage: 'f0a98a4faca0ad6baa50ccc8a142e94c47c982f8', builderHead: pinned.builderHead, builderTree: pinned.builderTree,
+  inputs: { pack3Runtime: createHash('sha256').update(await readFile(new URL('../src/builder-assets/pack3-runtime.mjs', import.meta.url))).digest('hex'),
+    hearthQualifier: createHash('sha256').update(await readFile(new URL('../tools/civilization/qualify-residential-building-family.mjs', import.meta.url))).digest('hex') },
   evidence: { path, sha256: createHash('sha256').update(evidenceBytes).digest('hex') }, group, result }, null, 2) + '\n', { flag: 'wx' });
 for (const row of result.results) console.log(JSON.stringify({ id: row.canonicalId, state: row.state, failedCheck: row.failedCheck,
   reason: row.reason, parts: row.composedRoof?.map(({ key, bytes, instances }) => ({ key, bytes, instances })), nativeSnapshot: row.nativeSnapshot,

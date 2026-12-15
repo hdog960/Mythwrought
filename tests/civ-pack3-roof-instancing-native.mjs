@@ -143,6 +143,13 @@ for (const id of ids) {
   const saved = warm.serialize();
   assert.equal(cold.restore(saved), rows.length);
   assert.equal(cold.serialize(), saved);
+  const ordinary = make(), ordinaryCold = make();
+  const certifiedRows = rows.map(({ authoredRoof, ...record }) => record);
+  assert.equal(ordinary.placeMany(certifiedRows), rows.length);
+  const ordinarySave = ordinary.serialize();
+  assert.deepEqual(JSON.parse(saved).entries.map(({ authoredRoof, ...record }) => record), JSON.parse(ordinarySave).entries);
+  assert.equal(ordinaryCold.restore(ordinarySave), rows.length);
+  assert.equal(ordinaryCold.serialize(), ordinarySave);
   const sections = new Map();
   for (const row of rows) {
     const [x, y, z] = row.at;
@@ -150,12 +157,15 @@ for (const id of ids) {
     if (!sections.has(section)) sections.set(section, []);
     sections.get(section).push(row);
     assert.deepEqual(warm.readShape(...row.at), cold.readShape(...row.at));
+    assert.deepEqual(warm.readShape(...row.at), ordinary.readShape(...row.at));
   }
   const results = [];
   for (const [section, sectionRows] of sections) {
     const at = section.split(',').map(Number);
     const mesh = warm.compactChunkMesh(...at);
     assert.deepEqual(cold.compactChunkMesh(...at), mesh);
+    assert.deepEqual(ordinary.compactChunkMesh(...at), mesh);
+    assert.deepEqual(ordinaryCold.compactChunkMesh(...at), mesh);
     if (!mesh?.roofInstances) continue;
     const proof = auditMesh(sectionRows, mesh);
     const prior = sectionRows[0], originalShape = warm.readShape(...prior.at);
@@ -180,7 +190,7 @@ for (const id of ids) {
   }
   assert.equal(results.length, 1);
   cases.push({ id, version: source.version, alignment, overlayCells: rows.length, physicalSections: sections.size, results,
-    saveSha256: hash(saved), coldAndEditMatch: true });
+    saveSha256: hash(saved), ordinarySaveSha256: hash(ordinarySave), certifiedOrdinaryShapeAndMeshMatch: true, coldAndEditMatch: true });
 }
 await writeFile(output, JSON.stringify({ scope: 'Native isolated prototype. No installed browser, iPhone, settlement or production approval.',
   base: '6e0703ce43b01d2a8798706a18dc5680bffac3d9', builderHead: pinned.builderHead, builderTree: pinned.builderTree,

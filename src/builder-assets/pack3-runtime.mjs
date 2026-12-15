@@ -212,8 +212,10 @@ function compactSection(entries,raw,allowRoofInstancing=false){
       if(fitsCompact(totals))return {totals,contacts,battlements:true};
     }
   }
+  // Certification still belongs to the selected resolver. Ordinary certified
+  // north roofs and authored roofs can have the same opaque physical surface.
   if(!allowRoofInstancing||raw<=PACK3_RUNTIME_INDEX_INPUT_LIMIT||
-      entries.some(({asset,yaw,authoredRoof})=>!authoredRoof||resolveAsset(asset,yaw,authoredRoof).kind!=='roof-surface'))return null;
+      entries.some(({asset,yaw,authoredRoof})=>resolveAsset(asset,yaw,authoredRoof).kind!=='roof-surface'))return null;
   const tiles=[...entries].sort(compare).map(entry=>{
     const {at,asset,yaw,authoredRoof}=entry,mask=contacts.get(entry)??0;
     return {at,packed:compactRoofMesh(asset,yaw,authoredRoof,mask,true),readSource(){

@@ -266,6 +266,10 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
       placeHouse(world, layers, overlay, plan, positions.at);
       if (roofWitness) {
         check = 'native-strip-receiving-composition';
+        const actualRoofs = layers.pack3.runtime.entries();
+        result.roofOwner = { cells: actualRoofs.length,
+          authoredCells: actualRoofs.filter(row => row.authoredRoof === true).length,
+          orientations: [...new Set(actualRoofs.map(row => row.yaw))].sort((a, b) => a - b) };
         result.composedRoof = readInstancedHearthComposition(world, layers, roofWitness.sections);
       }
       check = 'cold-native-save';
