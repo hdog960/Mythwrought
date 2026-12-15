@@ -111,6 +111,30 @@ export const originalDesertShopWorkplaces = [
     intents: { travel: ['walk-to-sales-counter', 'return-to-stockroom'],
       rest: ['staff-jewelry-counter', 'polish-original-jewelry'] },
   },
+  {
+    key: 'carmineford', canonicalId: 'r2:butcher:desert:large:03',
+    sourceVersion: '730ac0b052b4630f7c01a33c1f29d7a7fbaf5505c29399a89a89ce7e1dbad8aa',
+    turns: 1, extents: { x: 45, z: 39 }, building: 'Carmineford Provision Courtyard',
+    displayName: 'Butcher', occupation: 'butcher', appearance: 'aw:seed-trader',
+    floor: BLOCK.WOOD, publicCell: [8, 2, 7], publicShift: 0,
+    stockPolicyRevision: wares.get('r2:butcher:desert:large:03').policy,
+    fixtures: [
+      { asset: 'pack5:086', at: [8, 2, 6], orientation: 0, variant: 'ledger-service' },
+      { asset: 'pack5:087', at: [15, 2, 6], orientation: 0, variant: 'stepped-market-tray' },
+      { asset: 'pack5:086', at: [36, 2, 24], orientation: 0, variant: 'ledger-service' },
+      { asset: 'pack5:087', at: [29, 2, 25], orientation: 0, variant: 'stepped-market-tray' },
+    ],
+    route: [
+      [26, 2, 20], [25, 2, 20], [24, 2, 20], [23, 2, 20], [23, 2, 19], [22, 2, 19],
+      [21, 2, 19], [20, 2, 19], [19, 2, 19], [18, 2, 19], [18, 2, 18], [17, 2, 18],
+      [16, 2, 18], [15, 2, 18], [14, 2, 18], [13, 2, 18], [13, 2, 17], [13, 2, 16],
+      [12, 2, 16], [11, 2, 16], [10, 2, 16], [10, 2, 15], [10, 2, 14], [10, 2, 13],
+      [10, 2, 12], [10, 2, 11], [10, 2, 10], [10, 2, 9], [10, 2, 8], [9, 2, 8],
+      [9, 2, 7], [9, 2, 6], [9, 2, 5], [8, 2, 5],
+    ],
+    intents: { travel: ['walk-to-provisioning-counter', 'return-to-preparation-hall'],
+      rest: ['staff-provisioning-counter', 'prepare-provision-cuts'] },
+  },
 ];
 
 export async function openOriginalDesertShops(ports, receipts) {

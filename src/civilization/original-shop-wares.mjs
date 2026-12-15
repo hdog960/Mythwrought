@@ -12,4 +12,6 @@ export const originalShopWares = Object.freeze([
     item: desertTravelVolume, capacity: 8 }),
   Object.freeze({ canonicalId: 'r2:jeweler:desert:large:03', policy: 'adventure:ad6:brassscarab-workday-v1',
     item: Object.freeze({ id: 'artifice:material:desert-scarab-ornament', name: 'Desert Scarab Ornament', stackMax: 16 }), capacity: 8 }),
+  Object.freeze({ canonicalId: 'r2:butcher:desert:large:03', policy: 'adventure:ad6:carmineford-workday-v1',
+    item: Object.freeze({ id: 'artifice:material:salted-provisions', name: 'Salted Provisions', stackMax: 16 }), capacity: 8 }),
 ]);

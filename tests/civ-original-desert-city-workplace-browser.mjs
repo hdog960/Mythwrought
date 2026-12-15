@@ -35,7 +35,8 @@ if (expectedManifest) {
 }
 const at = local => local.map((coordinate, axis) => coordinate + row.accepted.origin[axis]);
 const proof = shop ? { route: row.accepted.interiors.workday.route.map(at),
-  publicCell: tradePlacementTransform(contract, row.accepted)(row.accepted.interiors.workday.visitor.cell) } :
+  publicCell: tradePlacementTransform(contract, row.accepted)(row.accepted.interiors.workday.visitor.cell),
+  publicIntent: contract.intents.rest[contract.publicShift] } :
   row.accepted.interiors;
 const recordPath = terrainPath + '.' + canonicalId.replaceAll(':', '-') + '.stage.json';
 const record = await readFile(recordPath, 'utf8').catch(async error => {
@@ -146,7 +147,7 @@ try {
       let ticks = 0;
       while (!available() && ticks < 3600) { mobs.advance(.05); ticks++; }
       const citizen = mobs.citizenStatus(workplace.citizen.id);
-      const expected = shop ? workplace.occupation === 'bookseller' ? 'staff-bookshop-counter' : 'staff-jewelry-counter' :
+      const expected = shop ? proof.publicIntent :
         barn ? 'attend-cart-receiving' : forestBath ? 'attend-bathing-court' : 'attend-warm-room';
       require(citizen.actor.grounded && citizen.intent === expected, 'The original workday did not finish: ' + JSON.stringify(citizen));
       const visit = workplace.observe();
