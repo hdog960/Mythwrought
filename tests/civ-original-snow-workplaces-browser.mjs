@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { gunzipSync } from 'node:zlib';
@@ -10,7 +10,7 @@ import { pack3OverlayKey } from '../src/builder-assets/pack3-live.mjs';
 import { originalFiberBarns } from '../src/civilization/original-fiber-barns.mjs';
 import { originalRegionalInns } from '../src/civilization/original-regional-inns.mjs';
 import { originalSnowHearthWorkplaces } from '../src/civilization/original-snow-hearth-workplaces.mjs';
-import { openVillagePlacementStage, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
+import { consecutiveVillageRoadStages, openVillagePlacementStage, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
 import { describeProceduralSettlement, settlementLandmarkId } from '../src/civilization/settlement-identity.mjs';
 import { tradePlacementTransform } from '../src/civilization/trade-materializer.mjs';
 import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from '../src/civilization/village-road.mjs';
@@ -31,11 +31,22 @@ const { VEILREACH_ORIGIN: origin, CIV_SNOW_WORKPLACE_REPORT: output, CHROMIUM_EX
   CIV_DESERT_HEARTH_PRIOR_SUPPLEMENT: desertPreviousSupplementPath, CIV_DESERT_HEARTH_DAYLIGHT: desertDaylight,
   CIV_DESERT_HEARTH_SAFFRONACRE: saffronacreMode, CIV_DESERT_HEARTH_SUNGATE: sungateMode,
   CIV_DESERT_HEARTH_SUNGATE_BATH_PAID_PROOF: sungateBathPaidProof,
-  CIV_DESERT_HEARTH_SUNGATE_BATH_COLD_PROOF: sungateBathColdProof } = process.env;
+  CIV_DESERT_HEARTH_SUNGATE_BATH_COLD_PROOF: sungateBathColdProof,
+  CIV_WHITEHOOK_RELEASE: whitehookRelease, CIV_WHITEHOOK_MANIFEST_SHA256: whitehookManifest,
+  CIV_WHITEHOOK_PAID_PROOF: whitehookPaidProof, CIV_WHITEHOOK_VISUAL_PLAN: whitehookPlanPath,
+  CIV_WHITEHOOK_VISUAL_DIR: whitehookVisualDir } = process.env;
 const [option, ...extra] = process.argv.slice(2);
 const preflight = option === '--native-preflight';
 const capturePreflight = option === '--qasr-capture-preflight';
-assert.ok((!option || preflight && (alderlampsPath || desertPath) || capturePreflight && desertPlanPath && sungateBathPaidProof) && !extra.length);
+const whitehookId = 'r1:farm-barn:snow:small:003';
+const whitehook = originalId === whitehookId;
+assert.ok((!option || preflight && (alderlampsPath || desertPath || whitehook) ||
+  capturePreflight && desertPlanPath && sungateBathPaidProof) && !extra.length);
+assert.ok(!(whitehookRelease || whitehookManifest || whitehookPaidProof || whitehookPlanPath || whitehookVisualDir) || whitehook);
+assert.ok(!whitehook || workplacePath && (preflight || directory && whitehookRelease && /^[a-f0-9]{64}$/.test(whitehookManifest)) &&
+  Boolean(reuseScopedFixture) === Boolean(whitehookPaidProof));
+assert.ok(Boolean(whitehookPlanPath) === Boolean(whitehookVisualDir) &&
+  (!whitehookPlanPath || whitehookPaidProof && !preflight));
 assert.ok(preflight || capturePreflight || output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 assert.ok([workplacePath, frostgatePath, alderlampsPath, desertPath].filter(Boolean).length <= 1);
 assert.ok(!(frostgateVisual || frostgatePaid) || frostgatePath);
@@ -44,7 +55,7 @@ assert.ok(!(alderlampsVisual || alderlampsPaid || alderlampsVisualPlan) ||
 assert.ok(!(desertPictures || desertPlanPath || desertVisualProof || desertInitialProof || desertPreviousSupplementPath) ||
   desertPath && desertPictures && desertPlanPath && desertVisualProof && reuseScopedFixture && !desertResumePath && !preflight);
 const innVisualDirectory = frostgateVisual ?? alderlampsVisual;
-const visualDirectory = innVisualDirectory ?? desertPictures;
+const visualDirectory = innVisualDirectory ?? desertPictures ?? whitehookVisualDir;
 const paidProof = frostgatePaid ?? alderlampsPaid;
 assert.equal(Boolean(paidProof), Boolean(innVisualDirectory && reuseScopedFixture),
   'A visual-only reopen requires the accepted paid-service report and its disposable profile');
@@ -61,11 +72,63 @@ assert.ok(Boolean(desertResumePath || sungateBathPaidProof) === Boolean(desertUp
 assert.ok(!desertCourtPath || desertResumePath && desertCourtPath !== output);
 assert.ok(!(alderlampsPath || desertPath) || preflight || directory, 'Use a disposable persistent profile for the exact service pair');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+const whitehookPaidBytes = whitehookPaidProof && await readFile(whitehookPaidProof);
+const whitehookPaid = whitehookPaidBytes && JSON.parse(whitehookPaidProof.endsWith('.gz') ? gunzipSync(whitehookPaidBytes) : whitehookPaidBytes);
+const whitehookPlanBytes = whitehookPlanPath && await readFile(whitehookPlanPath);
+const whitehookPlan = whitehookPlanBytes && JSON.parse(whitehookPlanPath.endsWith('.gz') ? gunzipSync(whitehookPlanBytes) : whitehookPlanBytes);
 const { scope, placementSha256, pavedStageSha256, selection } = scoped ? {
   scope: villagePlacementStageScope(scoped.placement), placementSha256: sha(scoped.placement),
   pavedStageSha256: sha(scoped.paving), selection: openVillagePlacementStage(scoped.placement,
     villagePlacementStageScope(scoped.placement)).stage.plots,
 } : review;
+const whitehookPaidStage = 'original Whitehook staffed grain purchase and same-context offline recovery verified';
+let whitehookImmutable;
+if (whitehook) {
+  assert.equal(sha(bytes), '5dd2ca040767c6bbfbe23cd5c5ea9dd37c3640d86feddc6529d90ac76b4c8dfb');
+  assert.deepEqual(scope, { site: 'civ:surface-v1:1518278573:-1:3', seed: 1518278573, generator: 'mythwrought-world-ascension-v120' });
+  assert.deepEqual(selection, [{ canonicalId: whitehookId, sourceVersion: original.sourceVersion, origin: [-530, 10, 2795], turns: 0 }]);
+  const { stage: road } = openVillagePlacementStage(scoped.paving, scope);
+  assert.ok(consecutiveVillageRoadStages(scoped.placement, scoped.paving, scope));
+  assert.deepEqual([road.plots, road.road.length], [selection, 5]);
+  if (preflight) {
+    assert.equal(original.routeOffset.length, 33);
+    console.log(JSON.stringify({ scope, selection, placementSha256, pavedStageSha256,
+      signedRoadCells: road.road.length, workdayStances: original.routeOffset.length, productionQualified: false }));
+    process.exit(0);
+  }
+  if (whitehookPaid) {
+    assert.notEqual(whitehookPaidProof, output);
+    assert.deepEqual([whitehookPaid.scope, whitehookPaid.receipts, whitehookPaid.stage, whitehookPaid.immutable.release,
+      whitehookPaid.immutable.manifest, whitehookPaid.errors, whitehookPaid.productionQualified],
+    [scope, { placementSha256, pavedStageSha256 }, whitehookPaidStage, whitehookRelease, whitehookManifest, [], false]);
+    assert.ok(whitehookPaid.grain.purchase && whitehookPaid.cold.exactLedger && whitehookPaid.cold.exactReceipts &&
+      whitehookPaid.cold.stockTransactions === 1);
+  } else {
+    const existing = await readdir(directory).catch(error => {
+      if (error.code === 'ENOENT') return [];
+      throw error;
+    });
+    assert.deepEqual(existing, [], 'Use a fresh isolated Whitehook profile for the first paid action');
+  }
+  if (whitehookPlan) {
+    assert.deepEqual([whitehookPlan.fixtureSha256, whitehookPlan.scope, whitehookPlan.plot],
+      [sha(bytes), scope, selection[0]]);
+    assert.ok(whitehookPlan.views.length >= 5 && whitehookPlan.visibleSources.length > 0);
+  }
+  const get = async path => {
+    const response = await fetch(new URL(path, origin), { signal: AbortSignal.timeout(15000) });
+    assert.equal(response.status, 200, path);
+    return Buffer.from(await response.arrayBuffer());
+  };
+  const [html, manifest] = await Promise.all([get('index.html'), get('nonblock-stage-assets.json')]);
+  assert.ok(html.toString().includes('content="' + whitehookRelease + '"'));
+  assert.equal(sha(manifest), whitehookManifest);
+  const assets = JSON.parse(manifest).assets;
+  assert.ok(Object.keys(assets).some(path => path.endsWith('src/civilization/original-snow-hearth-workplaces.mjs')));
+  whitehookImmutable = { release: whitehookRelease, manifest: whitehookManifest, totalAssets: Object.keys(assets).length };
+  await writeFile(output, JSON.stringify({ stage: 'exact held Whitehook source and immutable preview verified', scope, whitehookImmutable }) + '\n',
+    { flag: 'wx' });
+}
 const sungatePair = { barn: 'r1:farm-barn:desert:large:001', bath: 'r1:bathhouse:desert:large:001',
   grainName: 'Oasiscourt', bathName: 'Qasr', pavingCells: 91, ticks: [[390, 392], [1202, 1202]] };
 const sungateInfrastructure = { canonicalId: sungatePair.bath,
@@ -375,7 +438,9 @@ const old = context.pages();
 const page = await context.newPage();
 await Promise.all(old.map(tab => tab.close()));
 const report = { stage: 'install and commission original ' + regionLabel + ' services', scope, errors: [],
-  ...((alderlampsPath || desertPath) && { productionQualified: false, wholeSettlementQualified: false }),
+  ...((alderlampsPath || desertPath || whitehook) && { productionQualified: false, wholeSettlementQualified: false }),
+  ...(whitehook && { pendingCanonicalReview: true, immutable: whitehookImmutable, fixtureSha256: sha(bytes),
+    timingStartsAt: new Date().toISOString() }),
   ...(reuseScopedFixture && { reusedScopedFixture: true }),
   ...(grainOnly && { scopedOriginal: { canonicalId: pairBarn.canonicalId, sourceVersion: pairBarn.sourceVersion, turns: pairBarn.turns } }),
   ...(sungate && { classification, supportingPlot: sungateBath ? pairBarn.canonicalId : sungateInfrastructure.canonicalId }),
@@ -860,18 +925,103 @@ async function independentlyReopenQasr(launch) {
     bathService: recovered };
 }
 
+async function reopenWhitehookProof() {
+  const known = whitehookPaid.barnWorkday;
+  const worker = await wait(({ site, id, registrationRevision, placementRevision }) => {
+    const observed = window.__mythwroughtTest?.ordinaryVillageWorkday('barn-worker', site);
+    return observed?.id === id && observed.registrationRevision === registrationRevision &&
+      observed.placementRevision === placementRevision && observed;
+  }, { site: scope.site, id: known.id, registrationRevision: known.registrationRevision,
+    placementRevision: known.placementRevision }).then(handle => handle.jsonValue());
+  const paid = await ledger(scope);
+  const { receipts: saved } = JSON.parse(paid);
+  assert.equal(sha(paid), whitehookPaid.cold.ledgerSha256);
+  assert.deepEqual(saved.filter(({ request }) => request.source === 'civ:commerce:action'), [whitehookPaid.grain.purchase]);
+  assert.deepEqual(saved.filter(({ request }) => request.source === 'civ:commerce:restock').map(({ outcome }) => JSON.parse(outcome)),
+    [whitehookPaid.grain.restock]);
+  const gpu = await page.evaluate(() => window.__mythwroughtTest.mobAcceptanceSnapshot());
+  assert.deepEqual([await page.evaluate(() => navigator.onLine), gpu.glError, gpu.contextLost, report.errors], [false, 0, false, []]);
+  report.independentCold = { paidProofSha256: sha(whitehookPaidBytes), ledgerSha256: sha(paid), exactReceipts: true,
+    paidActionReplayed: false, stockTransactions: 1, offline: true, worker };
+  report.stage = 'original Whitehook workday, grain receipt, and signed road recovered in an independent offline context';
+  if (whitehookPlan) await captureWhitehook(paid);
+}
+async function captureWhitehook(paid) {
+  await mkdir(whitehookVisualDir);
+  report.visual = { pendingCanonicalReview: true, planSha256: sha(whitehookPlanBytes), captures: [], viewport: viewport.viewport };
+  const mismatches = await page.evaluate(rows => {
+    const game = window.__mythwroughtTest;
+    return rows.filter(({ at, asset, owner, numericId, orientation }) => {
+      if (owner === 'live') return game.block(...at) !== numericId;
+      if (owner === 'pack3') {
+        const surface = game.pack3Block(...at);
+        return surface?.asset !== asset || surface.yaw !== orientation;
+      }
+      const fixture = game.manual14Block(...at);
+      return fixture?.asset !== asset || fixture.numericId !== numericId || fixture.orientation !== orientation;
+    }).slice(0, 10);
+  }, whitehookPlan.visibleSources);
+  assert.deepEqual(mismatches, [], 'The installed Whitehook roof and fittings must match the original cap and template');
+  report.visual.mountedOriginals = whitehookPlan.visibleSources.length;
+  await page.locator('#menu').click();
+  if (!await page.locator('#advancedMenu').evaluate(menu => menu.open)) {
+    await page.locator('#advancedMenu > summary').click();
+  }
+  await page.locator('#skySetDay').click();
+  await page.locator('#closeHelp').click();
+  for (const { id, stance, aim, grounded, visiblePaving } of whitehookPlan.views) {
+    report.stage = 'capture original Whitehook ' + id;
+    report.visual.pending = { id, stance, aim };
+    await save();
+    await stand(stance, grounded);
+    const frame = await page.evaluate(point => {
+      window.__mythwroughtTest.aimAtStagedPoint(...point);
+      return Number(document.querySelector('#scene').dataset.renderedFrames);
+    }, aim);
+    await wait(prior => {
+      const scene = document.querySelector('#scene').dataset;
+      return Number(scene.renderedFrames) > prior + 4 && Number(scene.pendingChunks) === 0 &&
+        Number(scene.skyClockPhaseMs) >= 720000 && Number(scene.skyClockPhaseMs) < 750000 && Number(scene.skySunAltitude) > .25;
+    }, frame);
+    if (visiblePaving) {
+      const actual = await page.evaluate(cells => cells.map(at => window.__mythwroughtTest.block(...at)), visiblePaving);
+      assert.ok(visiblePaving.length >= 3 && actual.every(id => id === VILLAGE_ROAD_PAVING_ID));
+    }
+    const observed = await page.evaluate(() => {
+      const game = window.__mythwroughtTest, scene = document.querySelector('#scene').dataset;
+      const { glError, contextLost } = game.mobAcceptanceSnapshot();
+      return { pose: game.m5ObservedPose(), offline: !navigator.onLine, glError, contextLost, faults: game.gpuUploadFaults(),
+        terrainVertices: Number(scene.renderedMeshVertices), indexedSections: Number(scene.pack3IndexedSections),
+        daylight: { phaseMs: Number(scene.skyClockPhaseMs), sunAltitude: Number(scene.skySunAltitude) } };
+    });
+    assert.ok(observed.pose.onGround && !observed.pose.creative && observed.offline && observed.terrainVertices > 0);
+    assert.deepEqual([observed.glError, observed.contextLost, observed.faults], [0, false, []]);
+    const name = 'whitehook-' + id + '.png';
+    report.visual.captures.push({ id, name, sha256: sha(await page.screenshot({ path: join(whitehookVisualDir, name) })), observed });
+    delete report.visual.pending;
+    await save();
+  }
+  assert.deepEqual(report.errors, []);
+  assert.equal(await ledger(scope), paid);
+  report.visual.exactPaidLedgerRetained = true;
+  report.stage = 'original Whitehook daylight views captured for individual review';
+}
+
 async function runQualification() {
   const launch = origin + (scoped ? '?alpha-preview' : '?alpha-preview&civ-qualification=reviewed-procedural-snow-38612');
   if (sungateBathCold) return independentlyReopenQasr(launch);
-  const reopenPair = Boolean(pairPath && reuseScopedFixture);
+  const reopenPair = Boolean((pairPath || whitehook) && reuseScopedFixture);
   if (reopenPair) {
     report.stage = 'cold reopen the existing ' + pairLabel + ' browser profile';
     await save();
     if (desertResume || sungatePaid && !desertPaid) await upgradeDesertServiceProfile(launch, (desertResume ?? sungatePaid).release);
     else {
       await context.setOffline(true);
-      const response = await page.goto(launch, { waitUntil: 'domcontentloaded' });
+      const target = new URL(launch);
+      if (whitehook) target.searchParams.set('civ-offline-reopen', whitehookRelease + (whitehookPlan ? '-whitehook-visual' : '-whitehook-independent'));
+      const response = await page.goto(target.href, { waitUntil: 'domcontentloaded' });
       assert.ok(response?.fromServiceWorker());
+      if (whitehook) report.openedOfflineWorkerDocument = true;
     }
   } else if (isolated) {
     const bootstrap = origin + 'native-stage-start';
@@ -925,6 +1075,7 @@ async function runQualification() {
   if (isolated) {
     report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content', { timeout: 120000 });
     assert.ok(report.release);
+    if (whitehook) assert.equal(report.release, whitehookRelease);
   }
   const placed = await receipts(scope);
   assert.deepEqual([placed.placementSha256, placed.pavedStageSha256], [placementSha256, pavedStageSha256]);
@@ -932,6 +1083,13 @@ async function runQualification() {
   if (isolated) {
     report.settlement = await page.evaluate(site => window.__mythwroughtTest.ordinaryVillageAcceptance(site), scope.site);
     assert.deepEqual([report.settlement.site, report.settlement.name], [{ ...scope, isolated: true }, originalSettlement.name]);
+  }
+  if (whitehook) {
+    if (whitehookPaid) {
+      await reopenWhitehookProof();
+      return;
+    }
+    report.unpaidLedgerSha256 = expectUnpaidPair(await ledger(scope));
   }
   if (alderlampsPath || desertPath) {
     if (!acceptedStay && !desertResume && !desertPaid && !sungatePaid) report.unpaidLedgerSha256 = expectUnpaidPair(await ledger(scope));
@@ -1012,7 +1170,7 @@ async function runQualification() {
       report.firstVisit = await workplace('barn-worker');
       if (report.firstVisit?.workday?.completedCycles === 0) assert.equal(report.firstVisit.tradeAvailable, false);
     }
-    const hostileSpecies = pairPath && speciesRegistry.filter(species => species.classification === 'hostile').map(({ id }) => id);
+    const hostileSpecies = (pairPath || whitehook) && speciesRegistry.filter(species => species.classification === 'hostile').map(({ id }) => id);
     const service = await wait(({ site, staffIntent, hostileSpecies, stance }) => {
       const game = window.__mythwroughtTest;
       const observed = site ? game?.ordinaryVillageWorkday('barn-worker', site) : game?.stockSnowWorkplace?.('barn-worker');
@@ -1035,10 +1193,10 @@ async function runQualification() {
     }, { site: scoped && scope.site, staffIntent, hostileSpecies, stance: report.barnStance },
     240000).then(handle => handle.jsonValue());
     if (service.observations) report[desertPair ? desertPair.grainName.toLowerCase() + 'HealthObservations' :
-      alderlampsPath ? 'fernhookHealthObservations' : 'fircrestHealthObservations'] = service.observations;
+      alderlampsPath ? 'fernhookHealthObservations' : whitehook ? 'whitehookHealthObservations' : 'fircrestHealthObservations'] = service.observations;
     if (service.interrupted) {
       report.barnInterruption = service.interrupted;
-      throw Error('Survival left the original ' + (desertPair?.grainName ?? (alderlampsPath ? 'Fernhook' : 'Fircrest')) + ' counter before service');
+      throw Error('Survival left the original ' + (desertPair?.grainName ?? (alderlampsPath ? 'Fernhook' : whitehook ? 'Whitehook' : 'Fircrest')) + ' counter before service');
     }
     report.barnWorkday = service.observed;
     await save();
@@ -1077,7 +1235,7 @@ async function runQualification() {
       JSON.parse(receipt.outcome).merchantId === merchantId);
     assert.ok(restock && JSON.parse(restock.outcome).cycle > 0);
     const tradeReport = { account: state.merchantAccount, inventory: state.inventory, restock: JSON.parse(restock.outcome) };
-    if (desertPath) assert.deepEqual([tradeReport.restock.cycle, tradeReport.restock.quantity], [1, 1]);
+    if (desertPath || whitehook) assert.deepEqual([tradeReport.restock.cycle, tradeReport.restock.quantity], [1, 1]);
     report[alderlampsPath ? 'fiber' : 'grain'] = tradeReport;
     if (barn) {
       const purchase = gameplay.receipts.find(receipt => receipt.request.source === 'civ:commerce:action' &&
@@ -1088,6 +1246,12 @@ async function runQualification() {
       tradeReport.purchase = purchase;
     }
     expectedLedger = tradeBytes;
+    if (whitehook) {
+      assert.deepEqual(JSON.parse(tradeBytes).receipts.map(({ request }) => request.source),
+        ['civ:placement', 'civ:road', 'civ:commerce:restock', 'civ:commerce:action']);
+      report.paidLedgerSha256 = sha(tradeBytes);
+      await save();
+    }
     purchaseWallet = state.merchantAccount.wallet;
   }
 
@@ -1165,6 +1329,10 @@ async function runQualification() {
     report.cold = { exactLedger: true, exactReceipts: true, recoveredWorker: worker.id,
       offline: true, glError: gpu.glError, contextLost: gpu.contextLost };
     report.stage = 'original Snow workplace staffed, served its visitor and recovered offline';
+    if (whitehook) {
+      report.cold = { ...report.cold, ledgerSha256: sha(coldLedger), stockTransactions: 1 };
+      report.stage = whitehookPaidStage;
+    }
   } else if (pairPath) {
     const staffed = [['barn-worker', report.barnWorkday]];
     if (!grainOnly) staffed.push(desertPath ? ['bath-attendant', report.bathWorkday] : ['innkeeper', report.lodging.innkeeper]);
@@ -1216,6 +1384,7 @@ try {
   }).catch(() => null);
   throw error;
 } finally {
+  if (whitehook) report.endedAt = new Date().toISOString();
   await save();
   await context.close();
   await browser?.close();
