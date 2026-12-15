@@ -1,0 +1,16 @@
+# Protected grading for an original Mountain house
+
+Seed `167826651` on `mythwrought-world-ascension-v120` independently discovers the natural Village at region `[9,8]`. The [signed terrain source](screeledge-craggrove-v120-native/native-stage-pair.json.gz) supplies the untouched before-image. The production catalog supplies `r1:house:mountain:small:001`, source `29b522fed7503c16f9c05ee64a3aec13c7372cdfaee849d475f8353965583542`, its sole turn 0 and its original 576-cell footing budget. The archival bath in the signed receipt is not present in the before-image used for this experiment.
+
+All 12 exactly screened natural poses refused. The six-cut comparison also refused all 12. The protected 24-cell terrace admitted three of the same exact poses. Each accepted one used 22 original one-deep cuts, with original combined terrain and support counts 26, 34 and 46. One used four protected support fills. None needed an external entrance cut. The ordinary natural and six-cut paths retained their refusals. [Individual original comparisons](craggrove-original-house-bounded-footprint-native.json)
+
+The detached writer accepted the exact original house at `[7350,17,6460]`. Its 22 original material-502 cells are all within its authenticated footprint. The writer clears them and then the original house floor occupies those positions with stone. Cold recovery read 22 stone cells at those exact coordinates. The original shape and two door pairs passed stock collision checks at all 54 original walkable cells. The original outside lane took 95 stock movement frames and one step up. Source save and construction records stayed byte-identical. The recorded base save grew from 40 to 3,473 bytes for the entire house including preparation. No isolated memory or terrain-only storage measurement was taken. [Cold native evidence](craggrove-original-house-bounded-footprint-cold.json) and [detached original placement stage](craggrove-original-house-bounded-footprint-stage.json.gz)
+
+The first receiving harness run reached the cold primary and then refused an incorrect open-portal expectation. The backing original Builder confirms two paired dynamic doors. The successful rerun uses the existing stock crossing proof for those paired doors. A subsequent export independently regenerated the same placement digest `970230cc1ab56fbf2cf8abdd5145cec770b241e729b9f56e404239c20f5055c6` to retain the exact stage.
+
+```text
+node tools/civilization/audit-original-footprint-preparation.mjs NEW_NATIVE.json
+node tools/civilization/audit-original-footprint-preparation.mjs NEW_COLD.json --receiving ORIGINAL_BUILDER_CHECKOUT NEW_PLACEMENT.json.gz
+```
+
+The latest protected footing control independently reproduced all three historical :018 placement stage digests, the original mounted shape and 576 stock walkable cells using the existing `bounded-original-footing-pilot.mjs --receiving` command. The separate signed Desert wall remains refused on its unchanged 1,976-source-contact and budget requirements. This Craggrove house is a native placement and cold recovery result. Full Village composition, services, and an installed ordinary gameplay run remain open.

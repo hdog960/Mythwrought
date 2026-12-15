@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
-import { gunzipSync } from 'node:zlib';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { gunzipSync, gzipSync } from 'node:zlib';
 import { prepareHearthVillageCohort } from '../../src/civilization/cohort-placement.mjs';
 import { housePositions } from '../../src/civilization/hearth-materializer.mjs';
 import { openOrdinaryDesertProduction } from '../../src/civilization/ordinary-desert-production.mjs';
@@ -12,11 +14,12 @@ import { prepareHearthVillagePlacement, surveyHearthVillagePlot } from '../../sr
 import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { worldKey } from '../../src/voxel.mjs';
 import { walkHouse } from './mounted-hearth-access.mjs';
+import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
-const [output, mode, ...extra] = process.argv.slice(2);
-assert.ok(output && !extra.length && (mode === undefined || mode === '--receiving'),
-  'Supply a fresh output JSON path, optionally --receiving');
+const [output, mode, builder, stages, ...extra] = process.argv.slice(2);
+assert.ok(output && !extra.length && (mode === undefined || mode === '--receiving' && builder),
+  'Supply a fresh output JSON path, optionally --receiving ORIGINAL_BUILDER_CHECKOUT [NEW_PLACEMENT_STAGE_GZ]');
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const evidence = '../../docs/developer-checkpoints/evidence/2026-12-14/screeledge-craggrove-v120-native/';
@@ -112,8 +115,11 @@ if (mode === '--receiving') {
   assert.equal(sha(JSON.stringify(blueprint)), sourceVersion);
   const overlay = buildHearthsDoorSuccessor(blueprint);
   const positions = housePositions(overlay, placed);
-  assert.equal(overlay.doors.length, 0, 'Generated original open portal expected');
-  const walk = walkHouse(cold.world, { plan: placed, approach: approaches[0], overlay, ...positions });
+  const pinned = await openPinnedBuilderSources(builder);
+  assert.equal(pinned.sources.get(canonicalId).version, sourceVersion);
+  const doors = await import(pathToFileURL(resolve(builder, 'src/building-pool/builder-b-hearths/session08-door-successors.mjs')));
+  assert.equal(overlay.doors.length, 2);
+  const walk = walkHouse(cold.world, { plan: placed, approach: approaches[0], overlay, ...positions }, doors.hearthsDoorCrossing);
   const coldCuts = footprintCuts.map(({ at, material }) => {
     assert.equal(world.get(...at), material);
     assert.ok(cold.world.base.edits.has(worldKey(...at)), 'Cold save must bind every planned footprint cut');
@@ -123,8 +129,10 @@ if (mode === '--receiving') {
   assert.deepEqual(persisted.plots, [{ canonicalId, sourceVersion, origin: placed.origin, turns: placed.turns }]);
   const sourceBytes = Buffer.byteLength(persisted.before.base[0]);
   const finalBytes = Buffer.byteLength(persisted.staged.base[0]);
-  receiving = { nativePlacementSha256: sha(mounted.record), sourceBytes, finalBytes, coldCuts, walk };
+  receiving = { nativePlacementSha256: sha(mounted.record), builderHead: pinned.builderHead, builderTree: pinned.builderTree,
+    sourceBytes, finalBytes, coldCuts, walk };
   assert.deepEqual(snapshot(), before);
+  if (stages) await writeFile(stages, gzipSync(mounted.record), { flag: 'wx' });
 }
 await writeFile(output, JSON.stringify({ scope, canonicalId, sourceVersion, fixtureSha256,
   geometryContract: { dimensions: contract.dimensions, orientations: contract.orientations, maxFoundationCells: contract.maxFoundationCells },
