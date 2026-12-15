@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, readdir, rename, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
 import { groundShape } from '../src/block-packs/pack-2/ground.mjs';
 import { decodeManual14ExpandedDocument } from '../src/builder-assets/manual14-expanded-documents.mjs';
 import { openVillagePlacementStage, villagePlacementReceiptReference } from '../src/civilization/placement-stage.mjs';
@@ -9,12 +10,17 @@ import { worldSlotKey } from '../src/seeds.mjs';
 import { openManual14CityTownReceipts } from '../tools/civilization/inspect-manual14-city-town-receipts.mjs';
 import { walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 
-const [output, ...flags] = process.argv.slice(2);
-const preflight = flags.includes('--preflight');
-const stockEdit = flags.includes('--stock-edit');
-assert.ok(output && flags.length === Number(preflight) + Number(stockEdit));
+const [output, mode, priorPath, ...extra] = process.argv.slice(2);
+const preflight = mode === '--preflight';
+const stockEdit = mode === '--stock-edit';
+const resumeEdit = mode === '--resume-edit';
+const missingFence = mode === '--missing-fence';
+const continuation = resumeEdit || missingFence;
+assert.ok(output && !extra.length && (mode === undefined || preflight || stockEdit || continuation) &&
+  Boolean(priorPath) === continuation);
 const { VEILREACH_ORIGIN: origin, CIV_CITY_TOWN_V2_PROFILE: profile, CIV_CITY_TOWN_V2_RELEASE: release,
-  CIV_CITY_TOWN_V2_MANIFEST_SHA256: manifest, CHROMIUM_EXECUTABLE_PATH: executablePath } = process.env;
+  CIV_CITY_TOWN_V2_MANIFEST_SHA256: manifest, CIV_CITY_TOWN_V2_ORIGINAL_PROFILE: originalProfile,
+  CHROMIUM_EXECUTABLE_PATH: executablePath } = process.env;
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const receipt = await openManual14CityTownReceipts();
 const { seed, generator, totalFinalOwnerRows } = receipt.report;
@@ -49,7 +55,16 @@ const scopes = plans.map(({ input, road, manualAt, roofAt }) => {
 assert.deepEqual(scopes.map(scope => scope.plots), [20, 14]);
 const expectedRoof = scopes[0].roof;
 const before = { ...receipt.before[0], constructionFence: [null] };
+const priorRaw = continuation && await readFile(priorPath);
+const prior = priorRaw && JSON.parse(priorRaw);
+if (prior) {
+  assert.deepEqual([prior.identity, prior.immutable?.release, prior.immutable?.manifest, prior.stage, prior.errors,
+    prior.sunford.walked.completed.length, prior.town.walked.completed.length, prior.cold, prior.stockEdit],
+  [identity, release, manifest, 'stock joint reviewed construction, scoped paved walks and separate cold worker verified',
+    [], 4, 4, prior.first, undefined]);
+}
 const report = { identity, scopes: scopes.map(({ expectedPlots, ...scope }) => scope), expectedOwners: totalFinalOwnerRows,
+  ...(prior && { firstPassingRunSha256: sha(priorRaw), continuation: mode }),
   stage: 'exact receipt and paving inputs verified', pendingCanonicalReview: true, errors: [] };
 await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
 if (preflight) process.exit(0);
@@ -60,7 +75,10 @@ const fresh = await readdir(profile).catch(error => {
   if (error.code === 'ENOENT') return [];
   throw error;
 });
-assert.deepEqual(fresh, [], 'Use a new isolated profile for this first stock attempt');
+if (continuation) {
+  assert.ok(originalProfile && resolve(profile) !== resolve(originalProfile) && fresh.includes('Local State'),
+    'Provide an independent closed copy of the proven profile');
+} else assert.deepEqual(fresh, [], 'Use a new isolated profile for this first stock attempt');
 const get = async path => {
   const response = await fetch(new URL(path, origin), { signal: AbortSignal.timeout(15000) });
   assert.equal(response.status, 200, path);
@@ -121,11 +139,12 @@ async function capture() {
       reservation: local.getItem(owner.reviewedSettlementReservationKey(identity.seed)) };
   }, { identity, scopes: scopes.map(({ references }) => ({ references })), historical });
 }
-function checkReady(state, count) {
+function checkReady(state, count, offline = true) {
   const { image, receipts } = state;
   assert.equal(state.historical, historical.bytes);
   assert.equal(state.reservation, null);
-  assert.ok(state.offline && image.constructionFence[0]);
+  assert.equal(state.offline, offline);
+  assert.ok(image.constructionFence[0]);
   assert.deepEqual(JSON.parse(image.base[0]), { schema: 1, seed, edits: [] });
   assert.equal(JSON.parse(image.pack2[0]).cells.length, totalFinalOwnerRows.pack2);
   assert.equal(JSON.parse(image.pack5[0]).entries.length, totalFinalOwnerRows.pack5);
@@ -176,7 +195,126 @@ async function visit(scope, walk = true) {
   return { placedTestPose: true, live, walked };
 }
 
-try {
+function sameOutsideManual(a, b) {
+  for (const owner of Object.keys(a.image).filter(owner => owner !== 'manual14')) {
+    assert.deepEqual(b.image[owner], a.image[owner]);
+  }
+  assert.deepEqual([b.receipts, b.historical, b.reservation], [a.receipts, a.historical, a.reservation]);
+}
+
+async function placeStockCell(before) {
+  report.stage = 'stock place a removable Manual 1/4 test cell above a signed Town paver';
+  await save();
+  const [x, y, z] = scopes[1].stops[2].at;
+  const cell = [x, y + 1, z], support = [x, y, z];
+  await page.locator('#menu').tap();
+  if (await page.locator('#advancedMenu').getAttribute('open') === null) await page.locator('#advancedMenu summary').tap();
+  await page.locator('#manual14Select').selectOption('10');
+  if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
+  await page.evaluate(({ x, y, z }) => window.__mythwroughtTest.aimAtStagedPoint(x + .5, y + .88, z + .5), { x, y, z });
+  await page.waitForFunction(({ support, cell }) => window.__mythwroughtTest.block(...cell) === 0 &&
+    document.querySelector('#scene').dataset.targetBlock === support.join(','), { support, cell }, timeout);
+  await page.locator('#place').tap();
+  await page.waitForFunction(cell => window.__mythwroughtTest.block(...cell) === 10, cell, timeout);
+  const after = await capture();
+  const changed = decodeManual14ExpandedDocument(after.image.manual14[0], identity);
+  const added = changed.pages.flatMap(entry => entry.changes).find(change => change.at.join(',') === cell.join(','));
+  assert.deepEqual(added, { at: cell, row: { asset: 'pack1:002', numericId: 10, at: cell, orientation: 0, variant: 'lower' } });
+  assert.equal(after.image.manual14[1], before.image.manual14[0]);
+  assert.equal(changed.revision, decodeManual14ExpandedDocument(before.image.manual14[0], identity).revision + 1);
+  sameOutsideManual(before, after);
+  report.stockEdit = { cell, ...checkReady(after, 2136) };
+  return { cell, after };
+}
+
+async function reopen(mode) {
+  await context.close();
+  context = null;
+  await launch(true);
+  await boot(mode);
+  return capture();
+}
+
+async function runEditResume() {
+  report.stage = 'disconnected reopen of the cloned untouched stock proof';
+  await save();
+  await launch(true);
+  await boot('edit-before');
+  const pristine = await capture();
+  assert.deepEqual(checkReady(pristine, 2135), prior.cold);
+  report.actionApproach = await visit(scopes[1], false);
+  const { cell, after: placed } = await placeStockCell(pristine);
+  report.stage = 'separate worker cold recovery reads the new exact owned cell';
+  await save();
+  const placedCold = await reopen('edit-placed-cold');
+  assert.deepEqual(placedCold, placed);
+  report.placedCold = checkReady(placedCold, 2136);
+  assert.equal(await page.evaluate(cell => window.__mythwroughtTest.block(...cell), cell), 10);
+
+  report.stage = 'stock Mine removes only the new auxiliary Manual 1/4 cell';
+  await save();
+  await visit(scopes[1], false);
+  await page.evaluate(([x, y, z]) => window.__mythwroughtTest.aimAtStagedPoint(x + .5, y + .55, z + .5), cell);
+  await page.waitForFunction(cell => window.__mythwroughtTest.block(...cell) === 10 &&
+    document.querySelector('#scene').dataset.targetBlock === cell.join(','), cell, timeout);
+  await page.locator('#dig').tap();
+  await page.waitForFunction(cell => window.__mythwroughtTest.block(...cell) === 0, cell, timeout);
+  const mined = await capture();
+  const final = decodeManual14ExpandedDocument(mined.image.manual14[0], identity);
+  const original = decodeManual14ExpandedDocument(pristine.image.manual14[0], identity);
+  assert.equal(mined.image.manual14[1], placed.image.manual14[0]);
+  assert.equal(final.revision, original.revision + 2);
+  assert.deepEqual([final.pages, final.sources], [original.pages, original.sources]);
+  sameOutsideManual(pristine, mined);
+  report.mined = checkReady(mined, 2135);
+  report.stage = 'separate worker cold recovery reads the exact Mine outcome';
+  await save();
+  const minedCold = await reopen('edit-mined-cold');
+  assert.deepEqual(minedCold, mined);
+  assert.equal(await page.evaluate(cell => window.__mythwroughtTest.block(...cell), cell), 0);
+  report.minedCold = checkReady(minedCold, 2135);
+  assert.deepEqual(report.errors, []);
+  report.stage = 'stock Place, Mine and both exact offline recoveries verified on the independent clone';
+}
+
+async function runMissingFence() {
+  report.stage = 'remove only the construction fence from a separate closed profile copy';
+  await save();
+  await launch(false);
+  const setupUrl = new URL('__city_town_v2_fence_clone', origin).href;
+  await context.route(setupUrl, route => route.fulfill({ contentType: 'text/html', body: '<title>Verify a private missing fence</title>' }));
+  await page.goto(setupUrl);
+  const original = await capture();
+  assert.deepEqual(checkReady(original, 2135, false), prior.cold);
+  const protectedBefore = await page.evaluate(async ({ seed }) => {
+    const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+    const { authoredTerrainSlotKey } = await import('/src/persistence.mjs');
+    const storage = mountainV8Storage(localStorage);
+    const key = authoredTerrainSlotKey(seed), before = storage.getItem(key);
+    if (!before) throw Error('The clone lost its original fence before the experiment');
+    storage.removeItem(key);
+    if (storage.getItem(key) !== null) throw Error('Clone fence removal did not read back');
+    return before;
+  }, identity);
+  assert.equal(sha(protectedBefore), prior.cold.fence);
+  await context.unroute(setupUrl);
+  await context.setOffline(true);
+  report.stage = 'stock offline startup refuses the missing construction fence';
+  await save();
+  const response = await page.goto(new URL('?alpha-preview&civ-city-town-v2=missing-fence', origin).href, { waitUntil: 'domcontentloaded' });
+  assert.equal(response?.fromServiceWorker(), true);
+  await page.waitForFunction(() => document.querySelector('#notice')?.textContent.includes(
+    'World requires its verified expanded construction fence'), null, timeout);
+  const rejected = await capture();
+  assert.deepEqual(rejected, { ...original, offline: true, image: { ...original.image, constructionFence: [null] } });
+  report.notice = await page.locator('#notice').textContent();
+  report.refused = { offline: true, serviceWorker: true, survivingOwnerHashes: prior.cold,
+    originalReceiptsUnchanged: true, historicalSchema1Unchanged: true };
+  assert.deepEqual(report.errors, []);
+  report.stage = 'stock missing-fence refusal preserved all other exact owners and receipts in the clone';
+}
+
+async function runFirst() {
   report.stage = 'verify exact private source pins and seed only the pristine before-image';
   await save();
   await launch(false);
@@ -235,30 +373,8 @@ try {
 
   let expected = traversed;
   if (stockEdit) {
-    report.stage = 'stock place one removable Manual 1/4 test cell above the signed Town paver';
-    await save();
-    const [x, y, z] = scopes[1].stops[2].at;
-    const cell = [x, y + 1, z], support = [x, y, z];
-    await page.locator('#menu').tap();
-    if (await page.locator('#advancedMenu').getAttribute('open') === null) await page.locator('#advancedMenu summary').tap();
-    await page.locator('#manual14Select').selectOption('10');
-    if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
-    await page.evaluate(({ x, y, z }) => window.__mythwroughtTest.aimAtStagedPoint(x + .5, y + .88, z + .5), { x, y, z });
-    await page.waitForFunction(({ support, cell }) => window.__mythwroughtTest.block(...cell) === 0 &&
-      document.querySelector('#scene').dataset.targetBlock === support.join(','), { support, cell }, timeout);
-    await page.locator('#place').tap();
-    await page.waitForFunction(cell => window.__mythwroughtTest.block(...cell) === 10, cell, timeout);
-    expected = await capture();
-    const changed = decodeManual14ExpandedDocument(expected.image.manual14[0], identity);
-    const added = changed.pages.flatMap(entry => entry.changes).find(change => change.at.join(',') === cell.join(','));
-    assert.deepEqual(added, { at: cell, row: { asset: 'pack1:002', numericId: 10, at: cell, orientation: 0, variant: 'lower' } });
-    assert.equal(expected.image.manual14[1], warm.image.manual14[0]);
-    assert.equal(changed.revision, report.first.manualRevision + 1);
-    for (const owner of Object.keys(warm.image).filter(owner => owner !== 'manual14')) {
-      assert.deepEqual(expected.image[owner], warm.image[owner]);
-    }
-    assert.deepEqual(expected.receipts, warm.receipts);
-    report.stockEdit = { cell, ...checkReady(expected, 2136) };
+    const { after } = await placeStockCell(traversed);
+    expected = after;
   }
   await context.close();
   context = null;
@@ -274,6 +390,12 @@ try {
   assert.deepEqual(await capture(), cold);
   assert.deepEqual(report.errors, []);
   report.stage = 'stock joint reviewed construction, scoped paved walks and separate cold worker verified';
+}
+
+try {
+  if (resumeEdit) await runEditResume();
+  else if (missingFence) await runMissingFence();
+  else await runFirst();
 } catch (error) {
   report.failure = error.message;
   report.failureState = await page?.evaluate(() => Object.fromEntries(['notice', 'status', 'seedMessage', 'scene'].map(
