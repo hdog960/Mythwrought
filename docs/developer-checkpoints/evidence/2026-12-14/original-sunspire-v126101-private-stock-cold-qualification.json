@@ -1,0 +1,116 @@
+{
+  "release": "20261214-sunspire-production-candidate-rc1",
+  "build": "20261214-v126101",
+  "canonicalProductBasis": "a74f31893a13cfdc9805acfc2a71a8083e41bd75",
+  "baseManifestSha256": "18faee31ab9852b5c8281f8516d1d0a138241fca92516ccba001c6e293db3854",
+  "manifestSha256": "a31f04a696f4f100748808029589d83abd394347d8749722b8ce2ca55c3575a9",
+  "assets": 1494,
+  "shellHashes": {
+    "index.html": "0eb9a6903e21abbf8290813cbdeed0318e8fb89578ce9e10a7e3e93c56d50765",
+    "recover.html": "0e6eb3a211fd69be71a1961d7f5020469d47fbe4bb93bf6dc9bd369a9cc8ae9e",
+    "sw-m5.js": "8b74ef0060ebe7c3ee088bed416a7ea116b1dedee6dd3353dab307ea26870d33",
+    "sw-nonblock-stage.js": "e9832a52b5d52b9a2ce232091066dc3d45cda333c99174ed53bc9e1a4aeb86ee"
+  },
+  "artifactHashes": {
+    "catalog-pins.mjs": "4e1d3bc6d31087214b1707198456433cc3e504316b502a72abbcc14cb51ee025",
+    "catalog.json.gz": "9f90ef3c3c279d23bc6b2e7c550d98e4814b7561def2c70dd3fdd2a15e69fec5",
+    "production-approvals.json.gz": "92a6a9cdd31fa37f82ead8bf39269311e9036aefee2e340fa96defb83d2b438f",
+    "service-receiving.mjs": "90fa5e86d13e58b93913accfeda1876fa088b25eb3f8d9d332cf6dd1d19871bf",
+    "services/7bf9c28bdcab8aeb0696f8afd35dff5380f814b77bc45ea9b86b7ab1d90d7b6d.json.gz": "f2d70cdcf17e6311fa12d44a6f972498c7df06094442689abe6a0b971260f170"
+  },
+  "environment": {
+    "chrome": "159.0.8154.58",
+    "node": "v26.15.0",
+    "playwright": "1.58.2",
+    "viewport": [
+      668,
+      375
+    ],
+    "isMobile": true,
+    "hasTouch": true
+  },
+  "candidate": {
+    "canonicalId": "r4:schoolhouse:desert:large:01",
+    "sourceVersion": "7bf9c28bdcab8aeb0696f8afd35dff5380f814b77bc45ea9b86b7ab1d90d7b6d",
+    "classes": [
+      "city"
+    ],
+    "turns": [
+      0,
+      2
+    ]
+  },
+  "pendingCanonicalReview": true,
+  "productionQualified": false,
+  "wholeSettlementQualified": false,
+  "physicalDeviceQualified": false,
+  "previousProductionCount": 197,
+  "privateQualifiedCount": 198,
+  "originalCatalogCount": 3030,
+  "unchangedReceivingRows": 8,
+  "soleGeometryRead": "/assets/civilization/ordinary-desert-production/services/7bf9c28bdcab8aeb0696f8afd35dff5380f814b77bc45ea9b86b7ab1d90d7b6d.json.gz",
+  "exactSites": [
+    {
+      "seed": 1467945716,
+      "region": [
+        3,
+        -1
+      ],
+      "turns": 0
+    },
+    {
+      "seed": 1417612859,
+      "region": [
+        0,
+        -4
+      ],
+      "turns": 2
+    }
+  ],
+  "visualReview": "original-sunspire-v125601-canonical-visual-review.json",
+  "visualReviewSha256": "fc43356c70b5b6b6d664e5d372e49cf085a0ea7a2d56b57beed1f4526d621d95",
+  "decision": "original-sunspire-v126101-private-decision.json",
+  "decisionSha256": "bdac39e8abc6c9bb2c4fbb8bdb5edc1bffce6a2f6c87d33394901542ffdced39",
+  "capacity": "original-sunspire-v126101-private-capacity.json",
+  "capacitySha256": "b35c7a301a6aa98be06aaf7aab90ba8eff0d4f60b5e856731533d0c7b1c87baf",
+  "stockWorld": {
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "stock": {
+    "exit": 0,
+    "elapsedSeconds": 21.0333197,
+    "creationMilliseconds": 12312,
+    "lease": true,
+    "replayedControlledDraws": 1,
+    "offline": true,
+    "report": {
+      "path": "original-sunspire-v126101-private-stock.json.gz",
+      "jsonSha256": "b80feaecfec4fbd6be799f0ffb6406df753b3d4a8698d6c2fc64806c30141641",
+      "gzipSha256": "0d2d63b3df02f25814a7a4bc93a0c6f13fce6d9cfa1df568ce5fa1ceb8804849",
+      "rawBytes": 3178,
+      "gzipBytes": 880
+    }
+  },
+  "independentCold": {
+    "exit": 0,
+    "elapsedSeconds": 8.09092,
+    "separateBrowserProcess": true,
+    "serviceWorkerDocument": true,
+    "offline": true,
+    "report": {
+      "path": "original-sunspire-v126101-private-cold.json.gz",
+      "jsonSha256": "4c539ebf825ec5a9f429b833ccb4e5a8446f3bb0928ccd257390db7a8c1eb8c3",
+      "gzipSha256": "82bde1e40647a6cbf05e5553dfe0340c2db5186f1034074ea50fad1807581186",
+      "rawBytes": 2631,
+      "gzipBytes": 676
+    }
+  },
+  "firstBrowserAttemptFailures": [],
+  "timings": [
+    "START first Sunspire private stock 2026-12-14T19:55:44.7375414-06:00",
+    "END Sunspire private stock exit=0 elapsedSeconds=21.0333197 2026-12-14T19:56:05.7710702-06:00",
+    "START Sunspire separate disconnected cold 2026-12-14T19:56:05.7750870-06:00",
+    "END Sunspire separate disconnected cold exit=0 elapsedSeconds=8.09092 2026-12-14T19:56:13.8662679-06:00"
+  ]
+}

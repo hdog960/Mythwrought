@@ -1,0 +1,77 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 197,
+  "status": "pending-canonical-review",
+  "candidateVersions": 1,
+  "entries": [
+    {
+      "canonicalId": "r4:schoolhouse:desert:large:01",
+      "sourceVersion": "7bf9c28bdcab8aeb0696f8afd35dff5380f814b77bc45ea9b86b7ab1d90d7b6d",
+      "turns": [
+        0,
+        2
+      ],
+      "classes": [
+        "city"
+      ],
+      "role": "authored Sunspire teacher and grounded classroom service",
+      "source": {
+        "path": "src/building-pool/roadmap-4b/m3-schoolhouses-first5.mjs",
+        "blob": "ea652d538a7f22e4ba23d4b5563c260e093018c5"
+      },
+      "native": "sha256:027090187612b0d005193e9efdeb08eae8bd78283451fb177ecdfa540f330f17#r4:schoolhouse:desert:large:01",
+      "terrainEvidence": [
+        {
+          "terrain": "9d3a13b8fb76970a4d42ce51e8e9ff97ea99394d86cac0b4a2fbe13f6b62058f",
+          "installed": "516512166cb8af65b0f51dff4b9131540952354155ac9afc59fcc777a84aeda5",
+          "installedRaw": "895d5a1be30870390b30d21c8abc039020f05dedf338ccd228f9b7968b0d6b18",
+          "identity": {
+            "site": "civ:surface-v1:1467945716:3:-1",
+            "seed": 1467945716,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "plot": {
+            "canonicalId": "r4:schoolhouse:desert:large:01",
+            "sourceVersion": "7bf9c28bdcab8aeb0696f8afd35dff5380f814b77bc45ea9b86b7ab1d90d7b6d",
+            "origin": [
+              2488,
+              10,
+              -249
+            ],
+            "turns": 0
+          },
+          "placementSha256": "1d7faeae4e6f7581dd4f3c1f59dd1bb76e9d74d44f0c99f316a05b2d462e092b",
+          "pavingSha256": "37a9b0cd808457a323b973bc50773d2d5733fe9ed220ad763c5d241c2fb60cd5"
+        },
+        {
+          "terrain": "f03ff66fad2e784daaaacef7b709ffe1c3e2215a924751738534c22a928d000a",
+          "installed": "df711628dd5537085e61338c65e239684e5301b10ade717aba461d01eb672d54",
+          "installedRaw": "03fdafa03d36a49961aef5df537ac88d5a78ec0d7ae818065b54e5a133c83557",
+          "identity": {
+            "site": "civ:surface-v1:1417612859:0:-4",
+            "seed": 1417612859,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "plot": {
+            "canonicalId": "r4:schoolhouse:desert:large:01",
+            "sourceVersion": "7bf9c28bdcab8aeb0696f8afd35dff5380f814b77bc45ea9b86b7ab1d90d7b6d",
+            "origin": [
+              592,
+              11,
+              -2703
+            ],
+            "turns": 2
+          },
+          "placementSha256": "afd6181f6e1b16c0e8d828ee5072ab3b88d499c92b1800b6b50b172ccb30fcb3",
+          "pavingSha256": "fa2ef4fa4a90c4c77d134c9523b65670ae824df837b97923cfcae46c89f47056"
+        }
+      ],
+      "functional": "sha256:516512166cb8af65b0f51dff4b9131540952354155ac9afc59fcc777a84aeda5#r4:schoolhouse:desert:large:01",
+      "independentFunctional": "sha256:df711628dd5537085e61338c65e239684e5301b10ade717aba461d01eb672d54#r4:schoolhouse:desert:large:01",
+      "originalVisual": "sha256:fc43356c70b5b6b6d664e5d372e49cf085a0ea7a2d56b57beed1f4526d621d95#r4:schoolhouse:desert:large:01",
+      "placementContractSha256": "3eca551de7ac7833c15e2e655078bec08259b4335c5f6e0eeec2ad7da89b07ec"
+    }
+  ]
+}
