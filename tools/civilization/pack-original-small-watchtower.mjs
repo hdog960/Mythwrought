@@ -44,8 +44,8 @@ assert.deepEqual([road.forward.ok, road.reverse.ok, road.forward.reached, road.r
   [true, true, 52, 52, 4, 52]);
 const stock = installed.body, review = visual.body;
 assert.deepEqual([stock.identity, stock.tower, stock.fixtureSha256, stock.receipts, stock.errors, stock.originalRows,
-  stock.originalSignal, stock.ordinaryTownQualified, stock.runtime.manifest],
-[scope, tower, fixture.digest, receipts, [], 1192, 'static original mount', false, manifest]);
+  stock.originalSignal, stock.ordinaryTownQualified, stock.runtime.manifest, stock.stockLeaseMode],
+[scope, tower, fixture.digest, receipts, [], 1192, 'static original mount', false, manifest, 'shared']);
 assert.deepEqual(stock.cold, { offline: true, originalRows: 1192, baselineOwnerBytesExact: true, receipts, glError: 0, contextLost: false });
 for (const { positions } of [stock.forward, stock.reverse]) {
   assert.equal(positions.length, 51);

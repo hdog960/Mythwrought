@@ -155,7 +155,7 @@ const verifyOwners = (result, initial, offline) => {
   assert.deepEqual(result.receipts, initial.receipts);
   assert.deepEqual(result.revisions, [1, 2]);
   assert.deepEqual(result.stageDigests, expected);
-  assert.deepEqual(result.leaseModes, ['exclusive']);
+  assert.deepEqual(result.leaseModes, [smallOriginal ? 'shared' : 'exclusive']);
   assert.equal(result.offline, offline);
   assert.equal(result.historical, historical.bytes);
   assert.deepEqual(result.gpu, []);
@@ -263,6 +263,7 @@ try {
   await save();
   const stock = await openStock(false);
   const initial = await capture(stock);
+  report.stockLeaseMode = initial.leaseModes[0];
   verifyOwners(initial, initial, false);
   assert.deepEqual(initial.image, roads.staged);
   await standAt(stock, walk[0]);
