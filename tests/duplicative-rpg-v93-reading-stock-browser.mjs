@@ -112,7 +112,12 @@ const ready = () => wait(({seed, generator}) => {
 }, {seed, generator});
 const legacy = () => page.evaluate(keys => keys.map(key => [key, localStorage.getItem(key)]), legacySlots.map(([key]) => key));
 const journal = () => page.getByRole('dialog', {name: /^(?:The First Ascent|Adventure Journal)$/});
-const openJournal = () => page.getByRole('button', {name: 'Adventure Journal', exact: true}).tap();
+async function openJournal() {
+  const closeSettings = page.locator('#closeHelp');
+  if (await closeSettings.isVisible()) await closeSettings.tap();
+  await page.getByRole('button', {name: 'Adventure Journal', exact: true}).tap();
+  await journal().waitFor();
+}
 const closeJournal = () => journal().getByRole('button', {name: 'Close', exact: true}).tap();
 const progress = (phase, status, stage) => wait(({id, status, stage}) => {
   const game = window.__mythwroughtTest, value = game?.duplicativeActor(1)?.quests[id];

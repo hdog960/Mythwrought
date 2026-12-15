@@ -4,6 +4,8 @@ The portable runner continues the same Duplicative RPG life that earned both ori
 
 The continuation begins The First Ascent after the two quills were collected. The player returns to the original lower Windcut launch and ascends again during the accepted chapter. The original v737 reference collected the two quills later, so the subsequent Crew and Return Mark evidence carries the two actual earlier Gathering revisions. All unchanged claims, quest outcomes, source cells and ingredient lists are checked against the accepted original record. The fresh handcraft claims come from the live ledger. Signed ground and upper routes are compared to their native v93 evidence and the original witness maps before launch.
 
+On the exact v1272 runtime, First Ascent starts `available` with no prior quest row. The stock Journal opens only from the current world with Settings closed and lifetime input available. The button's exact name is `Begin The First Ascent`. Its first receipt uses source `adventure:quest:accept`, claim `discovery:quest:frontier-survey-first-ascent`, and revision 1. The original v737 installed run validated the same action, row and receipt sequence.
+
 The first command verifies fixture digests and served stock bytes without starting Chromium. Use one installed lane for the second command. The last numeral selects the final chapter in this run, from 1 through 7. The following example runs through Under the Crown. Change the source profile and report to the preceding successful continuation for later chapters and use new destination paths each time.
 
 ```powershell
