@@ -156,7 +156,8 @@ for (const { region, origin } of candidates) {
     const materializer = await prepareSettlementMaterializer({ world, survey, catalog,
       buildHearthsDoorSuccessor: () => assert.fail('The watchtower owns its original module plan') });
     let readback;
-    const draft = await materializer.stageExpanded(storage, resolver, value => { readback = value; });
+    const draft = await materializer.stageForWorld(storage, { resolveManual14Source: resolver.resolveSource },
+      value => { readback = value; });
     assert.ok(draft.ok, JSON.stringify(draft));
     const { stage } = openVillagePlacementStage(draft.record, scope);
     assert.deepEqual(readVillagePlacementSave(readback.storage, seed, owners), stage.staged);

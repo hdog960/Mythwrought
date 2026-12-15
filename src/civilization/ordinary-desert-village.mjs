@@ -59,7 +59,7 @@ export async function openOrdinaryCityWallGates(ports, location, catalog, storag
 }
 
 /** Attach an actual generated settlement to the existing actor and trade owners. */
-export async function openOrdinarySettlement(ports, scope, { catalog, reviewedPopulation } = {}) {
+export async function openOrdinarySettlement(ports, scope, { catalog, readCatalog, reviewedPopulation } = {}) {
   const world = ports.getWorld();
   const isCurrent = () => ports.isCurrent() && ports.getWorld() === world;
   if (world?.seed !== scope.seed || world.base?.generationProfile?.generator !== scope.generator || !isCurrent()) return null;
@@ -118,9 +118,12 @@ export async function openOrdinarySettlement(ports, scope, { catalog, reviewedPo
       openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable });
   }
   if (classification === 'town' && biome === 'mountain') {
-    const market = await openOriginalMountainMarketStaff(activePorts, receipts);
-    if (!market) return null;
-    return Object.freeze({ site: scope.site, citizens: [market.citizen], isCurrent, observe: market.observe,
+    const [market, residents] = await Promise.all([openOriginalMountainMarketStaff(activePorts, receipts),
+      plots.some(({ canonicalId }) => canonicalId.includes(':house:')) ?
+        openOrdinaryVillageResidents(activePorts, receipts, biome) : []]);
+    if (!isCurrent() || !market && !residents.length) return null;
+    return Object.freeze({ site: scope.site, citizens: market ? [...residents, market.citizen] : residents,
+      isCurrent, observe: market?.observe,
       isTradeAvailable: () => false });
   }
   const desertTown = classification === 'town' && biome === 'desert';
@@ -171,12 +174,16 @@ export async function openOrdinarySettlement(ports, scope, { catalog, reviewedPo
       readWarmRoom: () => ports.canTrade?.() === true ? baths?.observe() ?? null : null,
       readLodgingOffer: lodging?.readOffer, readGuestRest: lodging?.readRest });
   }
-  const [residents, services, auxiliary, produce, yard] = await Promise.all([
+  const hasSmallForge = desertTown && plots.some(({ canonicalId, sourceVersion }) =>
+    canonicalId === 'r3:blacksmith:desert:small:1' && hasOriginalBlacksmithHearth(canonicalId, sourceVersion));
+  const [residents, services, auxiliary, produce, yard, smallForgeWorker] = await Promise.all([
     housing,
     openReviewedTownServices({ ...activePorts, scopeToSite: true }, receipts),
     openDesertSettlementWorkplaces(activePorts, receipts),
     desertTown ? openCinnabarProduceMarket(activePorts, receipts) : null,
     desertTown ? openDesertLumberyard(activePorts, receipts) : null,
+    hasSmallForge ? import('./original-blacksmith-workplace.mjs').then(async ({ openPlacedDesertSmallBlacksmithWorker }) =>
+      openPlacedDesertSmallBlacksmithWorker(activePorts, receipts, plots, catalog ?? await readCatalog?.())) : null,
   ]);
   if (!isCurrent()) return null;
   const redwash = services?.readStaffedCounter ? await openRedwashStockCommerce({
@@ -190,7 +197,7 @@ export async function openOrdinarySettlement(ports, scope, { catalog, reviewedPo
   function observe() {
     return barn?.observe() ?? yard?.observe() ?? services?.observe() ?? null;
   }
-  const producers = [produce?.citizen, yard?.citizen].filter(Boolean);
+  const producers = [produce?.citizen, yard?.citizen, smallForgeWorker].filter(Boolean);
   return Object.freeze({ site: scope.site, citizens: [...residents, ...(services?.citizens ?? []), ...workplaces.map(site => site.citizen), ...producers],
     get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
     openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable,

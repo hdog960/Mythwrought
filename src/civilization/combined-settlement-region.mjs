@@ -96,7 +96,7 @@ export function prepareProceduralSettlementRegion(host, scheduling) {
 // Run before admitting a normal gameplay lease for this slot.
 async function prepareSettlementRegion({
   storage, indexedDB, locks, verifyWriteAuthority, buildHearthsDoorSuccessor, verifyPavedNavigation = false,
-  verifyServices, manual14Expansion, ...surveyOptions
+  verifyServices, manual14Expansion, resolveManual14Source, ...surveyOptions
 }, scheduling, reviewed) {
   const { getWorld, regionX, regionZ, catalog } = surveyOptions;
   const world = getWorld();
@@ -121,8 +121,9 @@ async function prepareSettlementRegion({
       materializer = await prepareSettlementMaterializer({ world, survey, catalog, buildHearthsDoorSuccessor });
       const scopedStorage = mountainV8Storage(storage);
       const capture = verified => { readback = verified; };
-      draft = manual14Expansion ? await materializer.stageExpanded(scopedStorage, manual14Expansion, capture) :
-        materializer.stage(scopedStorage, capture);
+      draft = await materializer.stageForWorld(scopedStorage, {
+        manual14Expansion, resolveManual14Source: reviewed ? undefined : resolveManual14Source,
+      }, capture);
     } catch (error) {
       if (!surveyOptions.retryObstructedLayouts || !(error instanceof SettlementLayoutRefusal)) throw error;
       return { ok: false, state: 'construction-layout-refused', reason: error.message,
@@ -146,7 +147,7 @@ async function prepareSettlementRegion({
       const services = await verifyServices(reopened.world, survey.site, stage.plots, survey.plots);
       if (services?.ok !== true) return { ok: false, ...services, state: 'incomplete-settlement-services' };
     }
-    return { ok: true, cohort, materializer, draft, road };
+    return { ok: true, cohort, materializer, draft, road, expanded: Boolean(readback?.expandedManual14Store) };
   }
 
   const getCurrentWorld = () => isCurrent() ? world : null;
@@ -165,8 +166,8 @@ async function prepareSettlementRegion({
   if (!survey.ok) return survey;
   preview ??= await previewLayout(survey);
   if (!preview.ok) return preview;
-  const { cohort, materializer, draft, road } = preview;
-  const writeNative = reviewed || manual14Expansion ? storage => {
+  const { cohort, materializer, draft, road, expanded } = preview;
+  const writeNative = reviewed || expanded ? storage => {
     const { stage } = openVillagePlacementStage(draft.record, draft.scope);
     if (!stage || !writeReviewedVillageSave(storage, stage)) throw Error('Reviewed settlement source changed');
   } : materializer.writeNative;

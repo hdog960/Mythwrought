@@ -993,6 +993,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/original-cinnabar-produce.mjs",
   "./src/civilization/original-desert-lumberyard.mjs",
   "./src/civilization/original-mountain-market.mjs",
+  "./src/civilization/original-mountain-market-workday.mjs",
   "./src/civilization/original-trade-shop-fixtures.mjs",
   "./src/civilization/original-wall-gate-assemblies.mjs",
   "./src/civilization/wall-gate-actuator.mjs",

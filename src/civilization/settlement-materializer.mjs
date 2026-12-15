@@ -264,7 +264,7 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
 }
 
 // Rotation and terrain elevation cannot change how many exact instances a seed owns.
-export function requireSettlementOverlayCapacity(layers, positioned) {
+function settlementOverlayAdditions(positioned) {
   const added = { manual14: 0, pack3: 0, pack5: 0 };
   function count(asset) {
     if (asset.startsWith('pack1:') || asset.startsWith('pack4:')) added.manual14++;
@@ -281,6 +281,14 @@ export function requireSettlementOverlayCapacity(layers, positioned) {
       }
     }
   }
+  return added;
+}
+
+export function requireSettlementOverlayCapacity(layers, positioned) {
+  requireOverlayCapacity(layers, settlementOverlayAdditions(positioned));
+}
+
+function requireOverlayCapacity(layers, added) {
   const limits = [
     ['Manual 1/4', layers.manual14.layer.size() + added.manual14, layers.manual14Capacity ?? MANUAL14_MAX_CELLS, 'cells'],
     ['Pack 3', (layers.pack3?.runtime.size() ?? 0) + added.pack3, PACK3_RUNTIME_LIMIT, 'cells'],
@@ -373,13 +381,14 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
   const mixedOwners = positioned.some(place => place.overlay && hearthUsesPack3(place));
   const includePack3 = mixedOwners || positioned.some(place => place.blueprint?.voxels.some(cell => cell.material.startsWith('pack3:'))) ||
     Boolean(priorSave && Object.hasOwn(priorSave, 'pack3'));
+  const additions = settlementOverlayAdditions(positioned);
   const allowCompactPack1 = world.manual14Layer?.allowCompactPack1 === true;
   const { seed, generationProfile: { generator } } = world.base;
   function place(candidateWorld, layers) {
     requireCurrent();
     if (candidateWorld === world || candidateWorld.seed !== seed || candidateWorld.base.generationProfile?.generator !== generator)
       throw Error('Settlement materializer requires a matching draft world');
-    requireSettlementOverlayCapacity(layers, positioned);
+    requireOverlayCapacity(layers, additions);
     applyPreparedSettlementTerrain(candidateWorld, site, terrainCandidates,
       layers.pack3 === null ? { knownEmptyOwners: ['pack3'] } : undefined);
     if (mixedOwners) placeHouses(candidateWorld, layers, positioned.filter(plot => plot.overlay));
@@ -500,5 +509,13 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     return Object.freeze({ ok: true, record, scope });
   }
 
-  return Object.freeze({ includePack3, place, stage, stageExpanded, writeNative });
+  function stageForWorld(storage, { manual14Expansion, resolveManual14Source }, takeReadback) {
+    if (manual14Expansion) return stageExpanded(storage, manual14Expansion, takeReadback);
+    const manual14Cells = (world.manual14Layer?.size() ?? 0) + additions.manual14;
+    if (manual14Cells > MANUAL14_MAX_CELLS && typeof resolveManual14Source === 'function')
+      return stageExpanded(storage, { resolveSource: resolveManual14Source }, takeReadback);
+    return stage(storage, takeReadback);
+  }
+
+  return Object.freeze({ includePack3, place, stage, stageExpanded, stageForWorld, writeNative });
 }

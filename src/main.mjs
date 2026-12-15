@@ -1311,7 +1311,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
                 wallGates=await openOrdinaryCityWallGates(ports,location,catalog,localStorage);
               }
               const verified=await verifyOrdinarySettlementLocation(rawDatabase,location,current);
-              const owner=verified?await openOrdinarySettlement(ports,location.scope,{catalog,reviewedPopulation:population}):null;
+              const owner=verified?await openOrdinarySettlement(ports,location.scope,{catalog,reviewedPopulation:population,
+                readCatalog:async()=>(await readOrdinaryProduction()).catalog}):null;
               return owner||wallGates?{location,owner,wallGates}:null;
             }))).filter(Boolean);
             ordinary=opened.filter(site=>site.owner);
@@ -3706,7 +3707,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         canvas.dataset.ordinaryVillagePhase='surveying';
       }
       const ready=deferred?.ready??await generation.prepareExploredSettlement({...rules,...region,getWorld:()=>world,storage:rawStorage,
-        indexedDB:rawDatabase,locks:navigator.locks,verifyWriteAuthority:matches,manual14Expansion:lease.expandedManual14});
+        indexedDB:rawDatabase,locks:navigator.locks,verifyWriteAuthority:matches,manual14Expansion:lease.expandedManual14,
+        async resolveManual14Source(source){
+          const {resolveOriginalManual14Construction}=await import('./civilization/manual14-expanded-world.mjs');
+          return resolveOriginalManual14Construction(rules.catalog,source);
+        }});
       if(!current())return;
       if(ready.state!=='ready'){
         if(loopback)canvas.dataset.ordinaryVillagePhase=ready.state;

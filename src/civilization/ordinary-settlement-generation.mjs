@@ -27,7 +27,7 @@ export function observeOrdinarySettlementRegion(world, pose, isResident) {
 /** Draft on the active terrain. A later exclusive owner commits the original pair. */
 export async function prepareExploredSettlement({
   getWorld, regionX, regionZ, catalog, residentCapacity, buildHearthsDoorSuccessor,
-  storage, indexedDB, locks, verifyWriteAuthority, acceptsSite, verifyServices, manual14Expansion,
+  storage, indexedDB, locks, verifyWriteAuthority, acceptsSite, verifyServices, manual14Expansion, resolveManual14Source,
 }, scheduling) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'unsuitable-site' };
@@ -41,13 +41,14 @@ export async function prepareExploredSettlement({
   const screenPoses = site.biome !== 'desert' || site.classification !== 'village';
   const plotBudget = site.classification === 'city' ? createCityPlotBudgetScreen(catalog, buildHearthsDoorSuccessor,
     { allowCompactPack1: world.manual14Layer?.allowCompactPack1 === true,
-      ...(manual14Expansion && { manual14Capacity: MANUAL14_EXPANDED_MAX_ROWS }) }) :
+      ...((manual14Expansion || typeof resolveManual14Source === 'function') && { manual14Capacity: MANUAL14_EXPANDED_MAX_ROWS }) }) :
     screenPoses ? createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) : null;
   let approachRefusal = false, footingRefusal = false, foundationBudgetRefusal = false;
   const prepareAt = (siteCandidate, budget = plotBudget, widerForestDistricts = false, terrain = {}) =>
     prepareProceduralSettlementRegion({
       getWorld, regionX, regionZ, siteCandidate, catalog, residentCapacity, buildHearthsDoorSuccessor,
-      storage, indexedDB, locks, verifyWriteAuthority, manual14Expansion, isGeographicallyEligible: entry => entry.biome === site.biome,
+      storage, indexedDB, locks, verifyWriteAuthority, manual14Expansion, resolveManual14Source,
+      isGeographicallyEligible: entry => entry.biome === site.biome,
       rankExactVillageFoundations: screenPoses,
       ...(budget ? { verifyPlot: budget.verifyPlot, screenPlotPose: budget.screenPose ?? budget.verifyPose } : {}), verifyServices,
       ...(openBearing ? { observeBearingColumn: openBearing() } : {}),

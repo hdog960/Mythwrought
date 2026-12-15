@@ -79,7 +79,7 @@ const survey = { site, plots: [{ contract, candidate, ...terrain }], links: [rou
   isCurrent: () => signed.before.base[0] === JSON.stringify(world.save()) &&
     signed.before.base[0] === raw(storage, signed.before).base[0] };
 const materializer = await prepareSettlementMaterializer({ world, survey, catalog, buildHearthsDoorSuccessor });
-const legacy = materializer.stage(storage);
+const legacy = await materializer.stageForWorld(storage, { resolveManual14Source: resolver.resolveSource });
 assert.ok(legacy.ok, legacy.state);
 const archivedLegacy = gunzipSync(await readFile(new URL('craggrove-original-house-bounded-footprint-stage.json.gz', evidence))).toString();
 assert.equal(hash(archivedLegacy), '970230cc1ab56fbf2cf8abdd5145cec770b241e729b9f56e404239c20f5055c6');
@@ -185,7 +185,7 @@ const priorSurvey = { ...survey, isCurrent: () => priorImage.base[0] === JSON.st
   priorImage.manual14[0] === priorStore.view.raw };
 const subsequent = await prepareSettlementMaterializer({ world: prior.world, survey: priorSurvey, catalog, buildHearthsDoorSuccessor });
 let nextReadback;
-const continued = await subsequent.stageExpanded(priorDisk, resolver, result => { nextReadback = result; });
+const continued = await subsequent.stageForWorld(priorDisk, { manual14Expansion: resolver }, result => { nextReadback = result; });
 assert.ok(continued.ok, JSON.stringify(continued));
 const { stage: next } = openVillagePlacementStage(continued.record, scope);
 assert.deepEqual(next.before, priorImage);
