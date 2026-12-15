@@ -404,6 +404,28 @@ test('flight retirement keeps required owners and prefers owners with published 
   assert.throws(()=>planVeilreachRetirement(chunks,new Set(keys),player,incoming,()=>true),/residency budgets/);
 });
 
+test('temporal remeshing replaces the same physical slot at the upper and total residency limits',()=>{
+  const player={x:575.5,feet:152,z:521.5},section=runtimeSectionForY(player.feet);
+  const chunks=new Map();
+  for(let x=31;x<39;x++){
+    const key=runtimeMeshKey(x,32,section);
+    chunks.set(key,{x,z:32,section,count:24576,waterCount:0});
+  }
+  for(let x=22;x<39;x++){
+    const key=runtimeMeshKey(x,32,0);
+    chunks.set(key,{x,z:32,section:0,count:30,waterCount:0});
+  }
+  const wanted=new Set(chunks.keys()), before=[...chunks];
+  assert.equal(chunks.size,25);
+  assert.deepEqual(planVeilreachRetirement(chunks,wanted,player,
+    {key:runtimeMeshKey(36,32,section),section,bytes:884736}),[]);
+  assert.deepEqual(planVeilreachRetirement(chunks,wanted,player,
+    {key:runtimeMeshKey(36,32,0),section:0,bytes:1080}),[]);
+  assert.throws(()=>planVeilreachRetirement(chunks,wanted,player,
+    {key:runtimeMeshKey(39,32,section),section,bytes:1080}),/residency budgets/);
+  assert.deepEqual([...chunks],before);
+});
+
 test('natural trunks and foliage remove transactionally without overwriting player edits',()=>{
   const seed=180,plan=createSkylands(seed);
   const {x,z}=plan.region(0,0)[0];

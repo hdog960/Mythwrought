@@ -122,12 +122,15 @@ export function veilreachCoveredExchange(chunks,wanted,hasVisual){
 export function planVeilreachRetirement(chunks,wanted,player,incoming,hasVisual=()=>false,protectedKeys=null){
   const upper=upperGpuStats(chunks);
   const incomingUpper=incoming.section>0?incoming.bytes:0;
-  let total=chunks.size+1,owners=upper.owners+Number(incomingUpper>0),bytes=upper.bytes+incomingUpper;
+  const replaced=chunks.get(incoming.key);
+  const priorUpper=replaced?.section>0?terrainGpuChunkBytes(replaced):0;
+  let total=chunks.size+Number(!replaced),owners=upper.owners+Number(incomingUpper>0)-Number(priorUpper>0),
+    bytes=upper.bytes+incomingUpper-priorUpper;
   const fits=()=>total<=maxOwners&&owners<=UPPER_GPU_OWNERS&&bytes<=UPPER_RESIDENT_BYTES;
   if(fits())return [];
   const outgoing=[];
   for(const [key,owner] of chunks){
-    if(protectedKeys?.has(key))continue;
+    if(key===incoming.key||protectedKeys?.has(key))continue;
     const optional=wanted.has(key);
     const safe=!owner.count||hasVisual(key);
     if(optional&&(!protectedKeys||!safe))continue;
