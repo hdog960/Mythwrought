@@ -731,7 +731,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     storageReadOnly=true;world=new Pack2LiveWorld(new VoxelWorld(DEFAULT_WORLD_SEED));
     recoveryNote='SAVE PROTECTION: '+err.message+' Choose a different seed or import backup.';
   }
-  const allowRoofInstancing=alphaPreview&&launchOptions.has('pack3-roof-instancing');
+  const allowRoofInstancing=developerWorldFixtures&&launchOptions.has('pack3-roof-instancing');
   const mountPack3=owner=>createPack3LiveBridge(owner,localStorage,{allowRoofInstancing});
   let pack3=mountPack3(world);
   let nonblockWorld,nonblockChunk,nonblockScene,nonblockBuffer,nonblockDrawKey='',nonblockVertexCount=0;
