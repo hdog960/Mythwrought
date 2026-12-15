@@ -263,7 +263,7 @@ test('v93 stock temporal input earns and recovers all eight original chapters in
     const readTarget = () => observeFrontierHarvest({world: slot.world, player: readPlayer(), ...readSight(),
       residentAt: ports.resident, creative: false, revision: revision(), tool: readEquipped()});
     gathering = await openGleamstepHarvest({...ports, readTarget, readEquipped, readRevision: revision,
-      readTime: slot.readWorldTimeMs, readNearbyMolts: () => readPlayer().onGround ? fauna?.nearbyFaunaMolt() ?? [] : [],
+      readTime: slot.readWorldTimeMs, readNearbyMolts: request => readPlayer().onGround ? fauna?.nearbyFaunaMolt(request) ?? [] : [],
       projectHarvest: changes => changes.every(([x, y, z, id]) => slot.world.get(x, y, z) === id || slot.world.set(x, y, z, id)),
       readCraftPose() {
         const {x, feet, z, onGround} = readPlayer();
@@ -390,7 +390,10 @@ test('v93 stock temporal input earns and recovers all eight original chapters in
       toward(kiteX + dx, kiteFeet, kiteZ + dz);
     const faunaStorage = new Map();
     fauna = mountNativeWindcutKites(slot, {getItem: key => faunaStorage.get(key) ?? null,
-      setItem: (key, value) => faunaStorage.set(key, value)}, slot.readWorldTimeMs);
+      setItem: (key, value) => faunaStorage.set(key, value)}, slot.readWorldTimeMs, {
+      allowWrites: () => !slot.inputBlocked,
+      allowMoltSettlementRead: request => slot.authorizesOwnerRead('gi2:frontier-gathering', request),
+    });
     assert.equal(gathering.moltAvailable(), false);
     const perchArrival = slot.readWorldTimeMs();
     observeOriginalKiteReturns(fauna, step, kites, 32000);
