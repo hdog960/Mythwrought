@@ -160,3 +160,55 @@ test('the prototype persists exact sparse edits and cold-recovers both legitimat
   }
   assert.deepEqual(originalSlots(storage), before);
 });
+
+test('the prototype requires a cold reopen after a competing primary defeats rollback', async () => {
+  const storage = legacyFixture(), legacy = new Map(storage.bytes);
+  const pilot = await openManual14CarpenterPilot(reopenLegacy(storage), storage);
+  pilot.initialize();
+  assert.ok(pilot.edit(crate, 'rotate-east'));
+  const prior = new Map(storage.bytes);
+
+  const competitorStorage = storageFor(prior);
+  const competitor = await openManual14CarpenterPilot(reopenLegacy(competitorStorage), competitorStorage);
+  assert.ok(competitor.edit(crate, 'restore'));
+  const winner = new Map(competitorStorage.bytes);
+  const normalSet = storage.setItem;
+  let competed = false;
+  storage.setItem = (slot, raw) => {
+    if (slot === key && !competed) {
+      competed = true;
+      assert.equal(storage.getItem(backup), prior.get(key), 'The old primary is durable before the contested write');
+      assert.notEqual(raw, winner.get(key));
+      normalSet(backup, winner.get(backup));
+      normalSet(key, winner.get(key));
+      return;
+    }
+    normalSet(slot, raw);
+  };
+
+  assert.throws(() => pilot.edit(second, 'remove'), error =>
+    error.rollbackVerified === false && /Prototype rollback could not be verified/.test(error.message));
+  assert.deepEqual(storage.bytes, winner);
+  assert.deepEqual(originalSlots(storage), legacy);
+
+  const coldWinner = await openManual14CarpenterPilot(reopenLegacy(storage), storage);
+  assert.deepEqual(coldWinner.snapshot(), competitor.snapshot());
+  assert.equal(coldWinner.readCell(crate).orientation, 0);
+  assert.ok(coldWinner.readCell(second));
+
+  // Recovery can later restore the old, valid pair exactly. The live handle
+  // that lost the write must still require a fresh open.
+  storage.setItem = normalSet;
+  normalSet(key, prior.get(key));
+  normalSet(backup, prior.get(backup));
+  assert.throws(() => pilot.edit(second, 'remove'), /Reopen the prototype after an unverified rollback/);
+  assert.deepEqual(storage.bytes, prior);
+
+  const recovered = await openManual14CarpenterPilot(reopenLegacy(storage), storage);
+  assert.equal(recovered.readCell(crate).orientation, 1);
+  assert.ok(recovered.edit(second, 'remove'));
+  const cold = await openManual14CarpenterPilot(reopenLegacy(storage), storage);
+  assert.equal(cold.readCell(second), null);
+  assert.equal(cold.readCell(crate).orientation, 1);
+  assert.deepEqual(originalSlots(storage), legacy);
+});

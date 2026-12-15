@@ -6,6 +6,16 @@ The offline package stores a 3,040-byte immutable source recipe indexed into 12 
 
 The separate prototype save contains the pinned source, placement, world generator, save generation and at most 32 exact deltas for this experiment. Its primary is 445 bytes at generation zero, 482 bytes after a legal user-style east turn of the original crate, and 516 bytes after removing exactly one original stone-brick coordinate. The current previous-good image is 482 bytes. The test verifies the edit's authored selection and collision shapes, exact deletion, a fresh seed read, compound owner and player collision refusals, foreign same-seed profiles, competing generation handling, and rollback on a torn write. A genuine prefix containing the just-written backup opens the last committed primary. A torn primary reads the same verified previous-good generation and protects the damaged bytes. The prototype keys are distinct. Existing schema-1, Pack 2 and Manual 1/4 primary, journal and previous-good bytes remain byte-identical. [Native test](../../../../tests/manual14-carpenter-pilot.test.mjs)
 
+A competing-write follow-up exercised the original crate and stone cells on checkpoint 1289. An independent prototype handle prepared a valid next generation with the restored crate. The test installed those exact competing bytes during a different candidate write, after the previous-good slot had been recorded. The shared paired writer preserved both winning slots and reported that it could not verify rollback. The first regression run reproduced a fault when the older exact pair later reappeared and the stale handle tried to write again.
+
+The isolated handle now requires a fresh open after an unverified rollback. A cold handle reopened the winning generation and verified the restored crate and untouched stone. After controlled restoration of the previous exact pair, the obsolete handle refused a write. A new cold handle then committed and cold-reopened the stone removal with the original east-facing crate preserved. The legacy slots stayed byte-identical at every boundary. The save format and residency checks are the same as the initial pilot. [Competing-write regression](../../../../tests/manual14-carpenter-pilot.test.mjs)
+
+~~~powershell
+node --test --test-concurrency=1 tests/manual14-carpenter-pilot.test.mjs tests/manual14-layer.test.mjs tests/manual14-mesh.test.mjs tests/shared-world-height-h3-budget.test.mjs
+~~~
+
+The focused follow-up passed all 31 native cases in 3.981 seconds. It reused the existing fingerprinted recipe.
+
 The supplied fixture deliberately exercises the isolated Manual 1/4 foundation and original crate bearing in a private host. Native GPU sizes describe that fixture and its resident budget checks. The full original's Pack 2 shell, Pack 3 roof and ordinary terrain may bring additional constraints. Default world creation, the production catalog, installed gameplay and physical iPhone qualification retain their existing gates.
 
 ~~~powershell

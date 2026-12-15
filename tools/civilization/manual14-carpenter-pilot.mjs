@@ -170,7 +170,7 @@ export async function openManual14CarpenterPilot(world, storage, { residentChunk
       return seal(expected) === raw ? expected : null;
     } catch { return null; }
   }
-  let slots = read(), state = decode(slots[0]);
+  let slots = read(), state = decode(slots[0]), writeBlocked = false;
 
   const previousGood = decode(slots[1]);
   if (state && slots[1] !== null && (!previousGood || previousGood.generation > state.generation ||
@@ -186,6 +186,7 @@ export async function openManual14CarpenterPilot(world, storage, { residentChunk
   };
   const current = () => {
     verifyWorld();
+    if (writeBlocked) throw Error('Reopen the prototype after an unverified rollback');
     if (source === 'previous-good') throw Error('Recovered prototype is read-only until its primary is restored');
     assert.deepEqual(read(), slots, 'Prototype save generation changed');
   };
@@ -193,9 +194,16 @@ export async function openManual14CarpenterPilot(world, storage, { residentChunk
     current();
     const raw = seal(next);
     if (raw.length > 4096) throw RangeError('Prototype serialized edit budget exceeded');
-    saveConstructionPair(storage, { key, backupKey, previous: slots[0], next: raw, allowWritePrefix: true,
-      staleSave: 'Prototype save generation changed', backupMismatch: 'Prototype previous-good readback failed',
-      primaryMismatch: 'Prototype primary readback failed', rollbackUnverified: 'Prototype rollback could not be verified' });
+    try {
+      saveConstructionPair(storage, { key, backupKey, previous: slots[0], next: raw, allowWritePrefix: true,
+        staleSave: 'Prototype save generation changed', backupMismatch: 'Prototype previous-good readback failed',
+        primaryMismatch: 'Prototype primary readback failed', rollbackUnverified: 'Prototype rollback could not be verified' });
+    } catch (error) {
+      // Equal slots can reappear after another writer recovers. Only a new
+      // open can authorize writes after this handle lost rollback authority.
+      if (error.rollbackVerified === false) writeBlocked = true;
+      throw error;
+    }
     slots = [raw, slots[0] ?? slots[1]];
     state = next;
   }
