@@ -1,0 +1,40 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 196,
+  "status": "pending-canonical-review",
+  "candidateVersions": 1,
+  "entries": [
+    {
+      "canonicalId": "r1:bathhouse:desert:large:001",
+      "sourceVersion": "07cf6befd8e57c83d4e0562e0e89e02e0dd474918c6fd4a7f7f1aa0e5e742e1e",
+      "turns": 0,
+      "classes": [
+        "city"
+      ],
+      "role": "staffed original bathing court",
+      "source": {
+        "path": "src/building-pool/roadmap-1b/m2-diverse-regions.mjs",
+        "blob": "cf4526cec43e1211d0175998c9e9d257857dc63b"
+      },
+      "terrainEvidence": [
+        {
+          "seed": 1467945716,
+          "report": "61a16574a3315f10e6be3ffe906bfe9b462f691d17a3cc814ac3a2f1844aa0ce",
+          "stage": "90dae2fbd896068e16601060bbc3921bce837110f54481a3f859440c58fc8558"
+        },
+        {
+          "seed": 1775983142,
+          "report": "8364d531844740f29a2439083724029aab50bdec756e2c969ea02dd28f3ce7d9",
+          "stage": "7e9ea85890f0d8c597d40431dc3defd400a464baca2e4a93a688c5def01a3324"
+        }
+      ],
+      "native": "sha256:b8c611edf527d2d13b91625215020dcbe28862effd5ac4878b071c956821c969#r1:bathhouse:desert:large:001",
+      "placementReceipt": "sha256:9959b831689085eeba6901d4a1c50812d7ed2b38cbbeb5a3bce104edd0a975a2#r1:bathhouse:desert:large:001",
+      "functional": "sha256:7a254ae59aacc79012440c0540a92061b4b34796b12e19175809b0459d20eeb3#r1:bathhouse:desert:large:001",
+      "originalVisual": "sha256:f912b92b0be7071e92ca0f2b2e7903c3498af7bf7850883a86286b040a9a5f13#r1:bathhouse:desert:large:001",
+      "placementContractSha256": "edb553e8de207430e6a2cc57b5d82f806b864d9bf0d2c2462351dcbf8d481bad"
+    }
+  ]
+}
