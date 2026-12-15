@@ -1,23 +1,26 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { createManual14Layer, MANUAL14_MAX_CELLS } from '../../src/builder-assets/manual14-layer.mjs';
 import { validateManual14ChunkBudgets } from '../../src/builder-assets/manual14-mesh.mjs';
 import { fingerprintManual14Rows, manual14ExpandedKeys, openManual14ExpandedStore, prepareManual14Expansion }
   from '../../src/builder-assets/manual14-expanded-store.mjs';
 import { createPack3LiveBridge } from '../../src/builder-assets/pack3-live.mjs';
-import { createPack3RuntimeStage, PACK3_RUNTIME_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
+import { createPack3RuntimeStage, PACK3_RUNTIME_CHUNK_VERTEX_LIMIT, PACK3_RUNTIME_INDEX_INPUT_LIMIT, PACK3_RUNTIME_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { Pack2LiveWorld, validatePack2Snapshot } from '../../src/pack2-world.mjs';
-import { BLOCK, collides, VoxelWorld } from '../../src/voxel.mjs';
+import { meshManual14Chunk } from '../../src/builder-assets/manual14-mesh.mjs';
+import { pack2WaterSectionVertices } from '../../src/pack2-integration.mjs';
+import { BLOCK, collides, meshChunk, VoxelWorld } from '../../src/voxel.mjs';
 import { validateHearthManual14Budget, validateHearthRoofBudget } from '../../src/civilization/hearth-materializer.mjs';
 import { mountSettlementConstruction, originalModuleStaticPlacements } from '../../src/civilization/settlement-materializer.mjs';
+import { UPPER_SECTION_BYTES, UPPER_STAGE_BYTES } from '../../src/world-height-budget.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 const [builder, mode, output, ...extra] = process.argv.slice(2);
-assert.ok(builder && !extra.length && (!mode || ['--expanded', '--prepare-expanded'].includes(mode) && output),
-  'Pass the pinned Builder checkout, optionally --expanded FRESH_REPORT.json or --prepare-expanded FRESH_REPORT.json');
+assert.ok(builder && !extra.length && (!mode || ['--expanded', '--prepare-expanded', '--measure-refusal'].includes(mode) && output),
+  'Pass the pinned Builder checkout, optionally with --expanded, --prepare-expanded or --measure-refusal and a fresh report path');
 const id = 'r3:gatehouse:temperate:small:1';
 const version = '012edd5fbbda042dd59aa2451dccf2f231c4b4327cdebbc3b0880caaace6b4f1';
 const { builderHead, inherited } = await openPinnedBuilderSources(builder);
@@ -220,7 +223,20 @@ async function auditExpanded(prepareOnly) {
   const expanded = await open();
   assert.equal(expanded.state, 'current');
   const mounted = mountSettlementConstruction(cold, storage, { includePack3: true, allowCompactPack1: true, expandedManual14Store: expanded });
-  const sections = mounted.validateUpperFurnishings();
+  if (mode === '--measure-refusal') {
+    const measured = await measureOriginalRejectedSection(cold, mounted);
+    await writeFile(output, JSON.stringify({ ...report, measured, elapsedMs: Math.round(performance.now() - started) }, null, 2) + '\n',
+      { flag: 'wx' });
+    return;
+  }
+  let sections;
+  try {
+    sections = mounted.validateUpperFurnishings();
+  } catch (error) {
+    await writeFile(output, JSON.stringify({ ...report, firstComposedRefusal: { section: error.sectionKey ?? null, reason: error.message },
+      elapsedMs: Math.round(performance.now() - started) }, null, 2) + '\n', { flag: 'wx' });
+    throw error;
+  }
   assert.deepEqual(cold.save(), base);
   assert.deepEqual(cold.pack2Snapshot(), pack2);
   assert.deepEqual([...data], owners);
@@ -255,4 +271,71 @@ async function auditExpanded(prepareOnly) {
     elapsedMs: Math.round(performance.now() - started) };
   await writeFile(output, JSON.stringify(result, null, 2) + '\n', { flag: 'wx' });
   if (result.coursesPassed !== courses.length) process.exitCode = 1;
+}
+
+/** Trace the original compositor callback in an isolated copy without changing its bounds. */
+async function measureOriginalRejectedSection(world, mounted) {
+  const key = 'sky:2,1,0', [cx, cz, section] = [2, 1, 1];
+  const moduleURL = new URL('../../src/terrain-mesh-composition.mjs', import.meta.url);
+  const sourceText = await readFile(moduleURL, 'utf8');
+  const stock = await import(moduleURL);
+  const probeSource = sourceText.replace(/(from\s+)(['"])(\.[^'"]+)\2/g,
+    (_match, token, quote, name) => token + quote + new URL(name, moduleURL).href + quote);
+  const integral = 'outputBytes => requireUpperStaging(retainedBytes + outputBytes)';
+  assert.equal(probeSource.split(integral).length, 3);
+  const adaptation = probeSource.replaceAll(integral, 'outputBytes => observe(retainedBytes, outputBytes)') +
+    '\nexport const staging = [];' +
+    '\nfunction observe(retainedBytes, outputBytes) {' +
+    '\n  staging.push({ retainedBytes, outputBytes, totalBytes: retainedBytes + outputBytes });' +
+    '\n  requireUpperStaging(retainedBytes + outputBytes);\n}\n';
+  const probed = await import('data:text/javascript;base64,' + Buffer.from(adaptation).toString('base64'));
+  const fittings = meshManual14Chunk(mounted.manual14.layer, cx, cz, section);
+  const original = meshChunk(world, cx, cz, section);
+  const furniture = mounted.pack5.layer.upperMesh(key);
+  const roof = mounted.pack3.runtime;
+  const water = pack2WaterSectionVertices(world, cx, cz, section);
+  const args = [original, roof, fittings.opaque, furniture, cx, cz, section, fittings.packedOpaque, fittings.indexedOpaque];
+  const rejected = { name: 'RangeError', message: 'Indexed upper terrain exceeds the staging budget' };
+  let stockRefusal, tracedRefusal;
+  const capture = error => ({ name: error.name, message: error.message });
+  try { stock.composeTerrainMesh(...args); } catch (error) { stockRefusal = capture(error); }
+  try { probed.composeTerrainMesh(...args); } catch (error) { tracedRefusal = capture(error); }
+  assert.deepEqual(stockRefusal, rejected);
+  assert.deepEqual(tracedRefusal, stockRefusal);
+  assert.ok(probed.staging.length >= 1 && probed.staging.length <= 2);
+  const { retainedBytes } = probed.staging[0], last = probed.staging.at(-1);
+  assert.equal(last.retainedBytes, retainedBytes);
+  assert.ok(last.totalBytes > UPPER_STAGE_BYTES);
+  const roofNeedsIndex = roof.chunkNeedsIndex(cx, cz, section);
+  const compactRoof = roofNeedsIndex && roof.compactChunkMesh(cx, cz, section);
+  const roofVertices = !compactRoof && roof.chunkMesh(cx, cz, section,
+    { maxVertices: roofNeedsIndex ? PACK3_RUNTIME_INDEX_INPUT_LIMIT : PACK3_RUNTIME_CHUNK_VERTEX_LIMIT });
+  const packed = item => item ? { vertices: item.vertices.byteLength, indices: item.indices.byteLength, indexCount: item.indices.length } : null;
+  const indexCounts = [original.length / 9, fittings.opaque.length / 9, (furniture?.length ?? 0) / 9,
+    compactRoof ? compactRoof.indices.length : roofVertices.length / 9, fittings.indexedOpaque?.indices.length ?? 0];
+  const indices = indexCounts.reduce((total, count) => total + count, 0);
+  const completeCount = probed.staging.length === 2;
+  const outputVertices = completeCount ? (last.outputBytes - 2 * indices) / 36 : null;
+  if (completeCount) assert.ok(Number.isSafeInteger(outputVertices) && outputVertices >= 0);
+  assert.ok(completeCount && !compactRoof && !fittings.packedOpaque && !fittings.indexedOpaque && !furniture?.length);
+  const raw = [original, roofVertices, fittings.opaque];
+  const exact = new Set();
+  const attributes = 9;
+  for (const part of raw) {
+    const bits = new Uint32Array(part.buffer, part.byteOffset, part.length);
+    for (let cursor = 0; cursor < bits.length; cursor += attributes)
+      exact.add(bits.subarray(cursor, cursor + attributes).join(','));
+  }
+  const exactSharedOutput = exact.size * 36 + 2 * indices;
+  const excludedUploads = water.byteLength + fittings.transparent.byteLength +
+    (fittings.packedOpaque?.vertices.byteLength ?? 0) + (fittings.packedOpaque?.indices.byteLength ?? 0);
+  return { key, stockRefusal, compositorSha256: createHash('sha256').update(sourceText).digest('hex'),
+    inputs: { scalar: original.byteLength, manualOpaque: fittings.opaque.byteLength,
+      manualIndexed: packed(fittings.indexedOpaque), manualPacked: packed(fittings.packedOpaque), roofRaw: roofVertices?.byteLength ?? 0,
+      roofPacked: packed(compactRoof), furniture: furniture?.byteLength ?? 0, water: water.byteLength, manualTransparent: fittings.transparent.byteLength },
+    staging: probed.staging, measuredIndexCount: indices, measuredOutputVertices: outputVertices,
+    inheritedStagingBytes: UPPER_STAGE_BYTES, stagingOverage: last.totalBytes - UPPER_STAGE_BYTES,
+    completeProjectedUploadBytes: completeCount ? last.outputBytes + excludedUploads : null, inheritedPerSectionUploadBytes: UPPER_SECTION_BYTES,
+    exactFullVertexEquality: { uniqueRows: exact.size, unchangedIndexCount: indices, indexedOutputBytes: exactSharedOutput,
+      inputAndOutputBytes: retainedBytes + exactSharedOutput, uploadBytes: exactSharedOutput + excludedUploads } };
 }

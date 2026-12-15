@@ -12,4 +12,14 @@ node tools/civilization/audit-temperate-gatehouse.mjs PINNED_BUILDER --prepare-e
 node tools/civilization/audit-temperate-gatehouse.mjs PINNED_BUILDER --expanded FRESH_GATEHOUSE_NATIVE.json
 ~~~
 
-The full gatehouse replay waits for native host headroom. It covers a single prepared physical phase. Natural terrain, complete gatehouse functionality and admission retain their own checks.
+## First whole Gatehouse replay
+
+The whole native replay used `e71b9556` and runner `b17f2fda` at the previously qualified intrinsic phase. It reached the cold-mounted construction and received the real composed staging refusal at `sky:2,1,0`. The complete static collision route and final save equality occur after the refused stage. The first run had 2,335 MiB free and zero managed Chromium processes. [First whole-body refusal](original-temperate-small-gatehouse-first-composed-refusal.json) · [Exact process log](original-temperate-small-gatehouse-first-composed-refusal.log.gz)
+
+A one-section diagnostic at the same pose called the existing compositor and traced its own exact budget requests in an isolated module copy. Scalar, Manual 1/4 and Pack 3 retained 269,568, 427,680 and 573,480 bytes respectively. The intact ordered index stream needs 35,298 UInt16 elements and 27,492 nine-float vertices. The 1,060,308-byte packet independently exceeds the 884,736-byte upload cap by 175,572 bytes. Retained inputs and the exact output require 2,331,036 staging bytes, 233,884 above the 2 MiB limit. The first one-section probe took 391 ms. [Measured staging and upload](original-temperate-small-gatehouse-composed-staging.json)
+
+With this section's exact element count and current byte layout, the final upload can hold at most 22,615 vertices. A stage that keeps all current sources can hold at most 20,995. Even eliminating the entire element array mathematically leaves 989,712 vertex bytes. The 462 ms follow-up found 25,828 globally unique rows using exact bit equality across all nine existing fields. Keeping the full 35,298 indices would still require 1,000,404 upload bytes and 2,271,132 staged bytes, respectively 115,668 and 173,980 over their limits. An exact hypothetical 32-byte vertex would need 897,092 upload bytes at the same ideal sharing count, 12,356 over the cap. The complete current pose therefore needs a different exact physical representation or an independently qualified physical alignment. Current receiving fixes this design's north orientation and relative source cells. Other terrain and physical phases, the movable gate, installed behavior and admission remain open.
+
+~~~powershell
+node tools/civilization/audit-temperate-gatehouse.mjs PINNED_BUILDER --measure-refusal FRESH_STAGING_REPORT.json
+~~~
