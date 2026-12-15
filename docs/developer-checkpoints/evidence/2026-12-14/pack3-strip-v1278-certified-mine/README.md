@@ -12,4 +12,3 @@ The replacement used the existing indexed terrain draw with 34,080 indices. Its 
 - [Grounded disconnected edit recovery](cold.png) SHA-256 `be9e45418f0120e103c68e46e4f3c7ac9b8034f85a26e9364436abe3e8af8697`.
 
 This covers the certified default-off renderer pilot, its stock edit, exact owner retirement and disconnected save recovery. The [separate RC2 optical result](../pack3-order-exact-instance-v127602-installed/) retains its own source, shader and strict four-view evidence. Whole buildings, ordinary placement, physical iPhone performance and production admission remain separate gates.
-
