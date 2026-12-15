@@ -1,22 +1,39 @@
 import assert from 'node:assert/strict';
 
-export async function witnessRetreat({page,wait,report,id}){
-  await wait(()=>window.__mythwroughtTest.mobStatus()?.health===96,null,20000);
-  await page.evaluate(id=>{
-    window.wallrunnerRetreatFrames=[];
-    window.trackWallrunnerRetreat=true;
-    function track(){
-      if(!window.trackWallrunnerRetreat)return;
-      const game=window.__mythwroughtTest,actor=game.frontierWildlife(id)[0];
-      if(actor){
-        const [x,y,z]=actor.position;
-        game.aimAtStagedPoint(x,y+actor.species.body.height*.58,z);
-        if(actor.motionMode==='climb')window.wallrunnerRetreatFrames.push(actor.position);
-      }
-      requestAnimationFrame(track);
+function aimWallrunner({id,point,trackRetreat=false,stockCamera=false}){
+  const game=window.__mythwroughtTest;
+  function aim(x,y,z){
+    if(!stockCamera){game.aimAtStagedPoint(x,y,z);return;}
+    const pose=game.m5ObservedPose();
+    const dx=x-pose.x,dz=z-pose.z;
+    game.setOrientation(Math.atan2(dx,dz),Math.atan2(y-pose.feet-1.55,Math.hypot(dx,dz)));
+  }
+  function aimAtActor(actor){
+    const [x,y,z]=actor.position;
+    aim(x,y+actor.species.body.height*.58,z);
+  }
+  if(point){
+    aim(point[0],game.m5ObservedPose().feet+1.55,point[2]);
+    return;
+  }
+  if(!trackRetreat){aimAtActor(game.frontierWildlife(id)[0]);return;}
+  window.wallrunnerRetreatFrames=[];
+  window.trackWallrunnerRetreat=true;
+  function track(){
+    if(!window.trackWallrunnerRetreat)return;
+    const actor=game.frontierWildlife(id)[0];
+    if(actor){
+      aimAtActor(actor);
+      if(actor.motionMode==='climb')window.wallrunnerRetreatFrames.push(actor.position);
     }
     requestAnimationFrame(track);
-  },id);
+  }
+  requestAnimationFrame(track);
+}
+
+export async function witnessRetreat({page,wait,report,id,stockCamera=false}){
+  await wait(()=>window.__mythwroughtTest.mobStatus()?.health===96,null,20000);
+  await page.evaluate(aimWallrunner,{id,trackRetreat:true,stockCamera});
   try{
     await wait(()=>Number(document.querySelector('#scene').dataset.mobDrawCalls)>0);
     await page.locator('#dig').tap();
@@ -37,17 +54,14 @@ export async function witnessRetreat({page,wait,report,id}){
   }
 }
 
-export async function collectPadScale({page,wait,report,records,waitReceipt,id}){
+export async function collectPadScale({page,wait,report,records,waitReceipt,id,stockCamera=false}){
   const generation='frontier-survival-v1',itemId='artifice:material:frontier-wallrunner-pad-scale';
   const collect=page.getByRole('button',{name:'Collect Wallrunner Pad Scale',exact:true});
   assert.equal(await collect.isVisible(),false);
   const course=[[577.5,152,521.5],[577.5,151,522.5],[577.5,153,524.5]],landings=[];
   report.padScaleApproach={course,landings};
   for(const [index,point] of course.entries()){
-    await page.evaluate(([x,_feet,z])=>{
-      const game=window.__mythwroughtTest;
-      game.aimAtStagedPoint(x,game.m5ObservedPose().feet+1.55,z);
-    },point);
+    await page.evaluate(aimWallrunner,{point,stockCamera});
     await page.keyboard.down('w');
     try{
       await page.waitForFunction(({axis,target})=>{
@@ -62,11 +76,7 @@ export async function collectPadScale({page,wait,report,records,waitReceipt,id})
     landings.push(await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose()));
   }
   for(const health of [16,12,8,4,0]){
-    await page.evaluate(id=>{
-      const game=window.__mythwroughtTest,actor=game.frontierWildlife(id)[0];
-      const [x,y,z]=actor.position;
-      game.aimAtStagedPoint(x,y+actor.species.body.height*.58,z);
-    },id);
+    await page.evaluate(aimWallrunner,{id,stockCamera});
     await page.locator('#dig').tap();
     await wait(({id,health})=>window.__mythwroughtTest.frontierWildlife(id)[0]?.health===health,{id,health},10000);
     if(health)assert.equal(await collect.isVisible(),false);

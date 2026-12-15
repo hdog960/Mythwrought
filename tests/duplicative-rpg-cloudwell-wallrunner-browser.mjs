@@ -159,9 +159,10 @@ async function saveLife(){
 }
 const cache=()=>page.evaluate(name=>caches.has(name),cacheName);
 const observe=()=>page.evaluate(id=>{
-  const game=window.__mythwroughtTest;
+  const game=window.__mythwroughtTest,scene=document.querySelector('#scene');
   return {pose:game?.m5ObservedPose(),state:game?.duplicativeStatus(),actor:game?.frontierWildlife(id),
-    health:game?.mobStatus()?.health,sky:document.querySelector('#scene')?.dataset.skyClockTime,errors:game?.gpuUploadFaults()};
+    health:game?.mobStatus()?.health,sky:scene?.dataset.skyClockTime,errors:game?.gpuUploadFaults(),
+    profile:game?.fourBiomeProfile(),gameMode:scene?.dataset.gameMode,offline:!navigator.onLine};
 },id);
 function proof(includeRecording=false){
   return page.evaluate(async ({seed,generator,source,gathering,legacy,includeRecording,dbName,storeName})=>{
@@ -307,7 +308,7 @@ try{
   report.admission.naturalActor=await wait(({id,perch,cells})=>{
     const game=window.__mythwroughtTest;
     const [support,body]=game.frontierFormationResidency(cells);
-    return support.value===401&&(body.resident||body.nearbyResident)&&
+    return support.value===401&&body.resident&&
       game.frontierWildlife(id).find(actor=>actor.origin.join()===perch.join());
   },{id,perch:originalPerch,cells:perchCells},12000).then(handle=>handle.jsonValue());
   report.admission.residentAtSpawn=await perchResidency();
@@ -315,8 +316,9 @@ try{
   report.guardEntry=await observe();
   assert.ok(report.guardEntry.pose.onGround && !report.guardEntry.pose.creative);
   await preserve('verify the original guard strike, climb, downing and pending Gathering settlement');
-  await witnessRetreat({page,wait,report,id});
-  await collectPadScale({page,wait,report,id,records:generation=>{assert.equal(generation,gathering);return proof();},waitReceipt:receipt});
+  await witnessRetreat({page,wait,report,id,stockCamera:true});
+  await collectPadScale({page,wait,report,id,stockCamera:true,
+    records:generation=>{assert.equal(generation,gathering);return proof();},waitReceipt:receipt});
   const encountered=await observe();
   assert.equal(encountered.state.player.id,1);
   assert.equal(encountered.state.inventory[itemId],1);
