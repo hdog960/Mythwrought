@@ -13,8 +13,9 @@ import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runti
 import { BLOCK, collides, raycast } from '../../src/voxel.mjs';
 import { openPinnedBuilderSources, readPinnedBlueprint } from './pinned-builder-sources.mjs';
 
-const [builder, output, ...extra] = process.argv.slice(2);
-assert.ok(builder && output && !extra.length, 'Pass PINNED_BUILDER FRESH_OPTICAL_PLAN.json.gz');
+const [builder, output, mode, ...extra] = process.argv.slice(2);
+assert.ok(builder && output && !extra.length && (mode === undefined || mode === '--detail'),
+  'Pass PINNED_BUILDER FRESH_OPTICAL_PLAN.json.gz [--detail]');
 const started = performance.now();
 const evidence = new URL('../../docs/developer-checkpoints/evidence/2026-12-14/', import.meta.url);
 const packed = await readFile(new URL('original-temperate-watchtower-expanded-stock-fixture.json.gz', evidence));
@@ -138,7 +139,54 @@ function pickSignal() {
   assert.fail('No grounded view of the empty original signal anchor with its authored floor and parapet');
 }
 
-const captures = [pickExterior('front-south', 1), pickExterior('back-north', -1), pickStair(), pickSignal()];
+function pickRearDetail() {
+  const lowest = [1, 4, 7, 10, 13, 16, 19, 21].map(x => {
+    const point = at([x, 0, 0]), sample = at([x + .5, .48, .035]);
+    assert.equal(supported(point), BLOCK.STONE);
+    return { point, sample, asset: 'builtin:stone', role: 'foundation', numericId: BLOCK.STONE, sourceY: 0 };
+  });
+  const aim = at([11, 7.8, 8.5]);
+  const stances = [17, 21, 25, 29, 33, 37, 41].flatMap(distance =>
+    [-18, -13, -8, -3, 3, 7, 11, 16, 21, 25, 29, 34, 39].map(x => natural(x, -distance))).filter(Boolean)
+    .sort((a, b) => b[1] - a[1] || Math.hypot(...minus(a, aim)) - Math.hypot(...minus(b, aim)));
+  const wall = geometry.filter(({ local: [x, y, z], role }) => ['wall', 'battlement'].includes(role) && z <= 1 &&
+    x % 4 === 0 && [2, 6, 10, 13, 15].includes(y));
+  for (const stance of stances) {
+    if (!grounded(stance) || !corners.every(point => inFrame(stance, aim, point))) continue;
+    if (!lowest.every(({ point, sample }) => inFrame(stance, aim, sample) && same(cast(stance, sample)?.hit, point))) continue;
+    const upper = targetsInFrame(stance, aim, wall);
+    if (upper.length >= 6 && upper.some(marker => marker.sourceY >= 13))
+      return { id: 'rear-foundation', stance, aim, targets: [...lowest, ...upper] };
+  }
+  assert.fail('No grounded rear view shows all eight original north foundation markers');
+}
+
+function pickStairDetail() {
+  const rows = geometry.filter(({ role }) => role === 'stair');
+  const [x0, y0, z0] = tower.origin;
+  const stances = look.filter(([x, y, z]) => x >= x0 + 3.25 && x <= x0 + 9.5 && y <= y0 + 15 &&
+    z >= z0 + 2 && z <= z0 + 19).filter(grounded);
+  const details = [];
+  for (const stance of stances) {
+    const eye = eyeOf(stance);
+    const near = rows.filter(({ local }) => Math.hypot(...minus(center(at(local)), eye)) <= 9);
+    const aims = near.filter(({ local }) => local[0] === 3).map(({ local: [, y, z] }) => at([4, y + .55, z + .5]))
+      .filter(aim => Math.hypot(...minus(aim, eye)) > 2.25);
+    for (const aim of aims) {
+      const targets = targetsInFrame(stance, aim, near);
+      const levels = new Set(targets.map(marker => marker.sourceY));
+      if (targets.length < 4 || levels.size < 3) continue;
+      const distance = targets.reduce((sum, { sample }) => sum + Math.hypot(...minus(sample, eye)), 0) / targets.length;
+      details.push({ id: 'stair-treads', stance, aim, targets, distance, levels: levels.size });
+    }
+  }
+  const best = details.sort((a, b) => a.distance - b.distance || b.targets.length - a.targets.length)[0];
+  assert.ok(best, 'No isolated grounded stair detail shows three nearby original tread levels');
+  return best;
+}
+
+const captures = mode === '--detail' ? [pickRearDetail(), pickStairDetail()] :
+  [pickExterior('front-south', 1), pickExterior('back-north', -1), pickStair(), pickSignal()];
 const elapsedMs = Math.round(performance.now() - started);
 const plan = { identity, tower, receipts: expected, fixtureSha256, builderHead, builderTree, viewport, framebuffer, captures,
   sourceScope: 'Grounded visual evidence only on the prior exact native and stock scope' };

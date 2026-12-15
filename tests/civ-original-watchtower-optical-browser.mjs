@@ -15,7 +15,13 @@ const [planBytes, fixtureBytes, priorBytes] = await Promise.all([readFile(planPa
   readFile(new URL('original-temperate-watchtower-expanded-stock-fixture.json.gz', evidence)),
   readFile(new URL('original-temperate-watchtower-v1268-stock-and-cold.json.gz', evidence)),
 ]);
-assert.equal(hash(planBytes), '099a592a31bbeea870bd0024a692c625a801db57f7634e2bb5446f0ead38ada3');
+const planPins = new Map([
+  ['099a592a31bbeea870bd0024a692c625a801db57f7634e2bb5446f0ead38ada3',
+    ['front-south', 'back-north', 'original-stair', 'static-signal-anchor']],
+  ['26775bf388e21697bd591f94ff44f6c2ba3c2046826cc8b439241adf12f806fc', ['rear-foundation', 'stair-treads']],
+]);
+const expectedCaptures = planPins.get(hash(planBytes));
+assert.ok(expectedCaptures, 'Unknown exact Watchtower optical plan');
 const plan = JSON.parse(gunzipSync(planBytes)), fixture = JSON.parse(gunzipSync(fixtureBytes));
 const rawPrior = gunzipSync(priorBytes), prior = JSON.parse(rawPrior);
 const priorSha256 = '1dd68a12788b920801c46c14137d9a118ccf21f398dd6f41bbc1936dc310474e';
@@ -24,7 +30,7 @@ const { identity, tower, captures } = plan;
 assert.deepEqual([identity, tower, plan.receipts, plan.fixtureSha256], [prior.identity, prior.tower, prior.receipts, hash(fixtureBytes)]);
 assert.equal(prior.cold.revision, 3);
 assert.deepEqual([prior.cold.primary, prior.cold.previousGood], [fixture.edit.hashes[1], fixture.edit.hashes[0]]);
-assert.deepEqual(captures.map(view => view.id), ['front-south', 'back-north', 'original-stair', 'static-signal-anchor']);
+assert.deepEqual(captures.map(view => view.id), expectedCaptures);
 assert.deepEqual(plan.framebuffer, [596, 369]);
 const { stage: paving } = openVillagePlacementStage(fixture.paving, identity);
 const { origin, release, manifest } = prior.runtime;

@@ -30,8 +30,11 @@ The first clone opened the stock document through the disconnected worker and st
 
 The south image shows the complete front and natural pedestal. The signal image shows the exact original empty mount between parapets. Foreground grass still obscures the lower north base in the centered rear image. The stair overview shows the original ascent but its treads occupy a narrow strip. A rear and stair detail supplement remains open. [South exterior](original-temperate-watchtower-v1268-optics/front-south.png) · [Initial north exterior](original-temperate-watchtower-v1268-optics/back-north.png) · [Initial stair](original-temperate-watchtower-v1268-optics/original-stair.png) · [Static signal anchor](original-temperate-watchtower-v1268-optics/static-signal-anchor.png)
 
+The grounded rear detail plan verifies all eight source foundation samples along the north face and 29 original wall and crown samples in one complete frame. The first close stair search found no qualifying view when looking exclusively ahead from the center of the original ascent. The second scan reused the verified original walking positions and found four near tread samples at three levels from a grounded offset. Run the existing optical browser command with the two-view detail plan to capture only these views. [Exact two-view continuation plan](original-temperate-watchtower-v1268-optical-detail-plan.json.gz)
+
 ~~~powershell
 node tools/civilization/prepare-original-watchtower-optics.mjs PINNED_BUILDER FRESH_PLAN.json.gz
+node tools/civilization/prepare-original-watchtower-optics.mjs PINNED_BUILDER FRESH_DETAIL_PLAN.json.gz --detail
 node tests/civ-original-watchtower-optical-browser.mjs CLOSED_V1268_PROFILE EXACT_PLAN.json.gz FRESH_REPORT.json FRESH_PICTURE_DIRECTORY --prepare
 ~~~
 
