@@ -16,12 +16,13 @@ import { pack2WaterSectionVertices } from '../../src/pack2-integration.mjs';
 import { BLOCK, collides, meshChunk, VoxelWorld } from '../../src/voxel.mjs';
 import { validateHearthManual14Budget, validateHearthRoofBudget } from '../../src/civilization/hearth-materializer.mjs';
 import { mountSettlementConstruction, originalModuleStaticPlacements } from '../../src/civilization/settlement-materializer.mjs';
+import { encodeUpperSectionPalette, readUpperSectionPalette } from '../../src/terrain-section-palette.mjs';
 import { UPPER_SECTION_BYTES, UPPER_STAGE_BYTES } from '../../src/world-height-budget.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 const [builder, mode, output, ...extra] = process.argv.slice(2);
-assert.ok(builder && !extra.length && (!mode || ['--expanded', '--prepare-expanded', '--measure-refusal'].includes(mode) && output),
-  'Pass the pinned Builder checkout, optionally with --expanded, --prepare-expanded or --measure-refusal and a fresh report path');
+assert.ok(builder && !extra.length && (!mode || ['--expanded', '--prepare-expanded', '--measure-refusal', '--direct-palette'].includes(mode) && output),
+  'Pass the pinned Builder checkout, optionally with --expanded, --prepare-expanded, --measure-refusal or --direct-palette and a fresh report path');
 const id = 'r3:gatehouse:temperate:small:1';
 const version = '012edd5fbbda042dd59aa2451dccf2f231c4b4327cdebbc3b0880caaace6b4f1';
 const { builderHead, inherited } = await openPinnedBuilderSources(builder);
@@ -224,8 +225,8 @@ async function auditExpanded(prepareOnly) {
   const expanded = await open();
   assert.equal(expanded.state, 'current');
   const mounted = mountSettlementConstruction(cold, storage, { includePack3: true, allowCompactPack1: true, expandedManual14Store: expanded });
-  if (mode === '--measure-refusal') {
-    const measured = await measureOriginalRejectedSection(cold, mounted);
+  if (mode === '--measure-refusal' || mode === '--direct-palette') {
+    const measured = await measureOriginalRejectedSection(cold, mounted, mode === '--direct-palette');
     await writeFile(output, JSON.stringify({ ...report, measured, elapsedMs: Math.round(performance.now() - started) }, null, 2) + '\n',
       { flag: 'wx' });
     return;
@@ -275,7 +276,7 @@ async function auditExpanded(prepareOnly) {
 }
 
 /** Trace the original compositor callback in an isolated copy without changing its bounds. */
-async function measureOriginalRejectedSection(world, mounted) {
+async function measureOriginalRejectedSection(world, mounted, direct) {
   const key = 'sky:2,1,0', [cx, cz, section] = [2, 1, 1];
   const moduleURL = new URL('../../src/terrain-mesh-composition.mjs', import.meta.url);
   const sourceText = await readFile(moduleURL, 'utf8');
@@ -328,7 +329,8 @@ async function measureOriginalRejectedSection(world, mounted) {
       exact.add(bits.subarray(cursor, cursor + attributes).join(','));
   }
   const exactSharedOutput = exact.size * 36 + 2 * indices;
-  const palette = measureExactVertexPalette(raw, outputVertices, indices, retainedBytes);
+  const palette = direct ? measureDirectVertexPalette(raw, outputVertices, indices, retainedBytes) :
+    measureExactVertexPalette(raw, outputVertices, indices, retainedBytes);
   const excludedUploads = water.byteLength + fittings.transparent.byteLength +
     (fittings.packedOpaque?.vertices.byteLength ?? 0) + (fittings.packedOpaque?.indices.byteLength ?? 0);
   return { key, stockRefusal, compositorSha256: createHash('sha256').update(sourceText).digest('hex'),
@@ -416,4 +418,35 @@ function measureExactVertexPalette(raw, expectedRows, expectedIndices, retainedB
     projectedRgbaAlignedPalette: { paddingBytes: alignedRgbPadding, uploadBytes: gpuBytes + alignedRgbPadding,
       stagingBytes: stagingBytes + alignedRgbPadding },
   };
+}
+
+function measureDirectVertexPalette(raw, expectedRows, expectedIndices, retainedBytes) {
+  const started = performance.now();
+  const section = encodeUpperSectionPalette(raw);
+  const { rows, elements, rgbPalette, materialPalette, stats } = section;
+  assert.deepEqual([stats.vertexCount, stats.elementCount, stats.rgbEntries, stats.materialEntries, stats.retainedInputBytes],
+    [expectedRows, expectedIndices, 49, 3, retainedBytes]);
+  const elementBytes = new Uint8Array(elements.buffer, elements.byteOffset, elements.byteLength);
+  const stockElementSha256 = '755c639ea00d35e873cceeb1369bdc9923416f3df4905bb2d1cbd1f8eaf40843';
+  assert.equal(createHash('sha256').update(elementBytes).digest('hex'), stockElementSha256);
+  const reader = readUpperSectionPalette(section), restored = new Uint32Array(9);
+  let order = 0;
+  for (const part of raw) {
+    const bits = new Uint32Array(part.buffer, part.byteOffset, part.length);
+    for (let at = 0; at < bits.length; at += restored.length) {
+      reader.readBits(elements[order++], restored);
+      for (let field = 0; field < restored.length; field++) assert.equal(restored[field], bits[at + field]);
+    }
+  }
+  assert.equal(order, expectedIndices);
+  assert.equal(rows.byteLength, expectedRows * 24);
+  assert.equal(stats.uploadBytes, rows.byteLength + elements.byteLength + rgbPalette.byteLength + materialPalette.byteLength);
+  assert.equal(stats.stagingBytes, retainedBytes + rows.byteLength + elements.byteLength +
+    rgbPalette.buffer.byteLength + materialPalette.buffer.byteLength);
+  assert.ok(stats.uploadBytes <= UPPER_SECTION_BYTES && stats.stagingBytes <= UPPER_STAGE_BYTES);
+  return { ...stats, rebuiltSourceRows: order, exactAllNineFieldBits: true, stockElementSha256,
+    refusedExtraFloatOutputAllocated: false, rowBytes: 24, packedVertexBytes: rows.byteLength,
+    elementBytes: elements.byteLength, alignedRgbBytes: rgbPalette.byteLength, materialBytes: materialPalette.byteLength,
+    sectionUploadHeadroom: UPPER_SECTION_BYTES - stats.uploadBytes, sectionStagingHeadroom: UPPER_STAGE_BYTES - stats.stagingBytes,
+    elapsedMs: Math.round(performance.now() - started) };
 }
