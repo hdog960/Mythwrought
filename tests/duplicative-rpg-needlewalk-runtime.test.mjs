@@ -196,6 +196,39 @@ test('original v93 Register, spike floor and Warden use the live owners and pers
     assert.equal(mobs.engine.get(warden.actorId), undefined);
     assert.equal(register.canInspectLevel(), false);
     assert.equal(await register.use(), null);
+
+    const earnedAt = slot.session.clock;
+    mobs.dispose();
+    register.dispose();
+    mobs = register = null;
+    slot.session.advanceTo(earnedAt + 10000);
+    await slot.endLife('fall');
+    assert.equal(slot.session.player.id, 2);
+    await mount();
+    assert.equal(slot.health, 100);
+    assert.equal(register.level(), null);
+    while (!slot.session.advanceTo(earnedAt, {eventBudget: 1024}).reached) {}
+    for (const item of [spirit, wardenProof.itemId]) {
+      assert.deepEqual(slot.session.actorState(1).inventory.get(item), {count: 1});
+      assert.equal(slot.session.actorState(2).inventory.has(item), false);
+    }
+    assert.equal(slot.health, 100);
+    assert.equal(slot.session.canonicalRevision(needlewalkRegisterLedger), 0);
+    assert.equal(register.level(), null);
+    assert.equal(readRegister(), bytes);
+    await slot.save();
+    close();
+    slot = await openStockDuplicativeWorld(options);
+    await mount();
+    assert.equal(slot.session.player.id, 2);
+    assert.equal(slot.health, 100);
+    assert.equal(mobs.status().health, 100);
+    assert.equal(register.level(), null);
+    for (const item of [spirit, wardenProof.itemId]) {
+      assert.deepEqual(slot.session.actorState(1).inventory.get(item), {count: 1});
+      assert.equal(slot.session.actorState(2).inventory.has(item), false);
+    }
+    assert.equal(readRegister(), bytes);
   } finally {
     close();
     if (originalKeyRange) Object.defineProperty(globalThis, 'IDBKeyRange', originalKeyRange);
