@@ -3,7 +3,8 @@ import { STEP_HEIGHT } from '../physics.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
 import { maxSettlementEntranceCuts, maxSettlementTerrainCutDepth, planSettlementEntranceCut,
   previewSettlementEntranceCuts } from './settlement-entrance-cuts.mjs';
-import { maxSettlementFootprintCuts, planSettlementFootprintCuts } from './settlement-footprint-cuts.mjs';
+import { footprintCutsWithinPlan, maxSettlementFootprintCuts, planSettlementFootprintCuts, prepareSettlementVegetationColumn,
+  previewSettlementFootprintCuts, settlementFootprintBounds } from './settlement-footprint-cuts.mjs';
 import { maxSettlementFootingFills, planBoundedFootingFill, previewSettlementFootingFills,
   settlementFootingContacts } from './settlement-footing-fills.mjs';
 import {
@@ -204,13 +205,25 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     const inPlot = (px, pz) => px >= x - setback && px < x + width + setback &&
       pz >= z - setback && pz < z + depth + setback;
     let highest = -Infinity;
+    let vegetation, vegetatedSurfaces;
     // The highest natural top inside the rotated clearance rectangle determines
     // the lowest no-cut elevation. Builder still checks every source contact.
     for (let pz = z - setback; pz < z + depth + setback; pz++) {
       for (let px = x - setback; px < x + width + setback; px++) {
         if (isReserved(px, pz)) return { ok: false, reason: 'plot-reserved' };
-        const surface = surfaceAt(px, pz);
-        if (surface?.kind !== surfaceKind) return { ok: false, reason: 'plot-surface' };
+        let surface = surfaceAt(px, pz);
+        if (surface?.kind !== surfaceKind) {
+          if (site.biome !== 'mountain' || px < x || px >= x + width || pz < z || pz >= z + depth ||
+              !Number.isSafeInteger(maxFootprintCuts) || maxFootprintCuts < 2 || maxFootprintCuts > maxSettlementFootprintCuts ||
+              (!vegetation && !canAdaptFootprint())) return { ok: false, reason: 'plot-surface' };
+          const proposed = prepareSettlementVegetationColumn(world, site, px, pz,
+            { reservedAt: (vx, _y, vz) => isReserved(vx, vz) });
+          if (!proposed || proposed.cuts.length + (vegetation?.length ?? 0) > maxFootprintCuts)
+            return { ok: false, reason: 'plot-surface' };
+          (vegetation ??= []).push(...proposed.cuts);
+          surface = { topY: proposed.bearing.topY, bearing: true, kind: surfaceKind };
+          (vegetatedSurfaces ??= new Map()).set(px + ',' + pz, surface);
+        }
         highest = Math.max(highest, surface.topY);
       }
     }
@@ -222,7 +235,16 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
       canConnectRoad: anchor => approach(anchor, approachLength, inPlot, undefined, grade).route.length === approachLength,
     });
     let plan, grading, footprint, grade;
-    if (screened === 'pack3-section-budget' && supportApproach && !tradeApproach && contract.canonicalId?.startsWith('r1:')) {
+    if (vegetation) {
+      const [width, , depth] = contract.dimensions, source = { width, depth };
+      const bounds = settlementFootprintBounds(source, minimum);
+      if (!footprintCutsWithinPlan(minimum, source, bounds, vegetation, { vegetation: true }))
+        return { ok: false, reason: 'plot-surface' };
+      footprint = { bounds, cuts: vegetation, vegetation: true };
+      grade = { columns: vegetatedSurfaces, world: previewSettlementFootprintCuts(world, vegetation),
+        surfaceAt: (px, pz) => vegetatedSurfaces.get(px + ',' + pz) ?? surfaceAt(px, pz) };
+    }
+    if (!footprint && screened === 'pack3-section-budget' && supportApproach && !tradeApproach && contract.canonicalId?.startsWith('r1:')) {
       // Keep the natural footprint and try only the source's existing range of support.
       for (let rise = 1; rise <= contract.maxFoundationDepth; rise++) {
         const pose = { origin: [x, minimum.origin[1] + rise, z], turns };
@@ -237,8 +259,8 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     if (!plan) {
       if (screened === false || typeof screened === 'string')
         return { ok: false, reason: screened || 'plot-render-budget' };
-      plan = planAt(minimum);
-      if (isBoundedFootingRefusal(plan.reason) && canAdaptFooting()) {
+      plan = planAt(minimum, grade?.surfaceAt ?? surfaceAt, grade);
+      if (!footprint && isBoundedFootingRefusal(plan.reason) && canAdaptFooting()) {
         const preparation = planBoundedFootingFill(world, site, contract, settlementFootingContacts(contract, minimum),
           minimum.origin[1], { maxGradeCells, reservedAt: (px, _y, pz) => isReserved(px, pz) });
         if (preparation.ok && preparation.fills.length) {
@@ -253,7 +275,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
         }
       }
     }
-    if (!plan.ok && isBoundedFootprintRefusal(plan.reason) && canAdaptFootprint()) {
+    if (!plan.ok && !footprint && isBoundedFootprintRefusal(plan.reason) && canAdaptFootprint()) {
       const reservedAt = (px, _y, pz) => isReserved(px, pz);
       for (let depth = 1; depth <= maxSettlementTerrainCutDepth; depth++) {
         const pose = { origin: [x, highest + 1 - depth, z], turns };
@@ -284,6 +306,8 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
       }
     }
     if (!plan.ok) return plan;
+    if (footprint?.vegetation && plan.foundationCells + vegetation.length > contract.maxFoundationCells)
+      return { ok: false, reason: 'footing-terrain-budget' };
     const lanes = plan.entrances.map(anchor => approach(anchor, approachLength, inPlot, plan.origin[1], grade));
     const entranceCuts = lanes.flatMap(lane => lane.cuts);
     if (entranceCuts.length > maxSettlementEntranceCuts ||
@@ -292,6 +316,8 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     return { ok: true, candidate: { plan, approaches: lanes.map(lane => lane.route),
       ...(entranceCuts.length ? { entranceCuts } : {}),
       ...(footprint ? { footprintCuts: footprint.cuts, footprintBounds: footprint.bounds } : {}),
+      ...(footprint?.vegetation ? { footprintVegetation: true, totalFoundationCells: plan.foundationCells + vegetation.length,
+        footingBudget: contract.maxFoundationCells } : {}),
       ...(grading ? { footingFills: grading.fills, totalFoundationCells: grading.totalFoundationCells + (footprint?.cuts.length ?? 0),
         footingBudget: contract.maxFoundationCells } : {}),
       ...(gradeApproach ? { approachFill: approachFillBeyondFoundation(lanes, plan.foundation) } : {}) } };
@@ -416,7 +442,8 @@ export function* scanHearthPlot(world, site, contract, planBuildingPlacement, cl
       const canGrade = adaptFootingTerrain && maxGradeCells > 0 && isBoundedFootingRefusal(staticRefusal) &&
         (result.footingAdaptationProbes ?? 0) < maxFootingAdaptationProbes;
       const impossibleGrade = canGrade && screenFootingFoundation?.(x, z, turns, maxGradeCells);
-      const canCut = adaptFootprintTerrain && maxFootprintCuts > 0 && isBoundedFootprintRefusal(staticRefusal) &&
+      const canCut = adaptFootprintTerrain && maxFootprintCuts > 0 &&
+        (isBoundedFootprintRefusal(staticRefusal) || site.biome === 'mountain' && staticRefusal === 'plot-surface') &&
         (result.footprintAdaptationProbes ?? 0) < maxFootingAdaptationProbes;
       const indexedRefusal = staticRefusal && (!canGrade || impossibleGrade) && !canCut;
       const plot = indexedRefusal ? { ok: false, reason: staticRefusal } : tryPlot(x, z, turns);

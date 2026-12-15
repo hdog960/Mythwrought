@@ -1,9 +1,10 @@
+import { WORLD_MAX_Y } from '../depth.mjs';
 import { BLOCK, worldKey } from '../voxel.mjs';
 import { physicalCellY } from '../world-height.mjs';
 import { inSettlementSiteRegion, maxSettlementTerrainCutDepth,
   previewSettlementEntranceCuts } from './settlement-entrance-cuts.mjs';
-import { readSettlementPlotBearing } from './site-discovery.mjs';
-import { inspectTerrainPreparationCell } from './terrain-preparation-protection.mjs';
+import { readSettlementPlotBearing, settlementBiomeAt } from './site-discovery.mjs';
+import { inspectSettlementVegetation, inspectTerrainPreparationCell, settlementVegetationPair } from './terrain-preparation-protection.mjs';
 
 export const maxSettlementFootprintCuts = 24;
 
@@ -16,13 +17,26 @@ export function settlementFootprintBounds({ width, depth }, { origin: [x, , z], 
 const inside = ({ min, max }, x, z) => x >= min[0] && x < max[0] && z >= min[1] && z < max[1];
 
 /** Validate the recorded extent against the loaded original blueprint, not the survey alone. */
-export function footprintCutsWithinPlan(plan, footprint, bounds, cuts) {
+export function footprintCutsWithinPlan(plan, footprint, bounds, cuts, { vegetation = false } = {}) {
   const expected = settlementFootprintBounds(footprint, plan);
   if (JSON.stringify(bounds) !== JSON.stringify(expected) || !Array.isArray(cuts) ||
       !cuts.length || cuts.length > maxSettlementFootprintCuts) return false;
   const baseY = plan.origin[1], columns = new Map();
+  const coordinates = row => Array.isArray(row?.at) && row.at.length === 3 && row.at.every(Number.isSafeInteger);
+  if (vegetation) {
+    if (cuts.length % 2) return false;
+    for (let index = 0; index < cuts.length; index += 2) {
+      const [stem, bloom] = [cuts[index], cuts[index + 1]];
+      if (!coordinates(stem) || !coordinates(bloom) || !settlementVegetationPair(stem.material, bloom.material)) return false;
+      const [x, y, z] = stem.at, column = x + ',' + z;
+      if (!inside(expected, x, z) || columns.has(column) || !(y === baseY - 1 || y === baseY) ||
+          bloom.at[0] !== x || bloom.at[1] !== y + 1 || bloom.at[2] !== z) return false;
+      columns.set(column, true);
+    }
+    return true;
+  }
   for (const row of cuts) {
-    if (row?.at?.length !== 3 || !row.at.every(Number.isSafeInteger)) return false;
+    if (!coordinates(row)) return false;
     const [x, y, z] = row.at;
     if (!inside(expected, x, z) || y < baseY || y >= baseY + maxSettlementTerrainCutDepth) return false;
     const column = x + ',' + z;
@@ -32,13 +46,30 @@ export function footprintCutsWithinPlan(plan, footprint, bounds, cuts) {
   }
   return true;
 }
-
 /** Read-only terrain projection for the original clearance and bearing readers. */
 export function previewSettlementFootprintCuts(world, cuts) {
   const keys = new Set(cuts.map(({ at }) => worldKey(...at)));
   return { ...previewSettlementEntranceCuts(world, keys), seed: world.seed, base: world.base ?? world };
 }
 
+/** Recheck the complete shallow plant against the ordinary bearing owner. */
+export function prepareSettlementVegetationColumn(world, site, x, z, protection) {
+  if (site.biome !== 'mountain' || settlementBiomeAt(x, z, world.seed) !== site.biome ||
+      !inSettlementSiteRegion(site, x, z)) return null;
+  const base = world.base ?? world;
+  const terrace = base.shatteredPeaksTerraceTopY?.(x, z);
+  for (let y = Math.max(WORLD_MAX_Y, terrace ?? WORLD_MAX_Y); y >= 3; y--) {
+    const bloom = world.get(x, y, z);
+    if (bloom === BLOCK.AIR) continue;
+    if (!settlementVegetationPair(world.get(x, y - 1, z), bloom)) return null;
+    const observed = inspectSettlementVegetation(world, [x, y - 1, z], protection);
+    if (!observed.ok) return null;
+    const prepared = previewSettlementFootprintCuts(world, observed.cuts);
+    const bearing = readSettlementPlotBearing(prepared, x, z, site.biome);
+    return bearing?.topY === y - 2 ? { bearing, cuts: observed.cuts } : null;
+  }
+  return null;
+}
 /** Survey one bounded lower grade. The ordinary Builder still owns the fit. */
 export function planSettlementFootprintCuts(world, site, contract, pose, {
   bearingAt = (x, z) => readSettlementPlotBearing(world, x, z, site.biome),

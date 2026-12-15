@@ -26,7 +26,7 @@ import { SettlementLayoutRefusal } from './settlement-fit.mjs';
 import { entranceCutWithinPlan, inSettlementSiteRegion, maxSettlementEntranceCuts } from './settlement-entrance-cuts.mjs';
 import { maxSettlementFootingFills } from './settlement-footing-fills.mjs';
 import { footprintCutsWithinPlan, maxSettlementFootprintCuts } from './settlement-footprint-cuts.mjs';
-import { inspectTerrainPreparationCell } from './terrain-preparation-protection.mjs';
+import { inspectSettlementVegetation, inspectTerrainPreparationCell } from './terrain-preparation-protection.mjs';
 import { placeVillageTrade, tradeNativeMaterialOverrides, tradePlacementTransform } from './trade-materializer.mjs';
 
 export const hearthUsesPack3 = ({ overlay }) => overlay.staticPlacements.some(cell => cell.asset.startsWith('pack3:'));
@@ -301,18 +301,18 @@ function requireOverlayCapacity(layers, added) {
 /** Check all source cells before writing the existing detached placement draft. */
 export function applyPreparedSettlementTerrain(world, site, candidates, protection) {
   const pending = new Map();
-  let fillCount = 0, footprintCutCount = 0;
-  function stage({ at, material }, action, permitted) {
+  let fillCount = 0, footprintCutCount = 0, preparedFoundationAir;
+  function stage({ at, material }, action, permitted, checked) {
     const [x, , z] = at, key = worldKey(...at);
     if (!permitted || !inSettlementSiteRegion(site, x, z) || pending.has(key))
       throw new SettlementLayoutRefusal('Settlement terrain preparation extent changed');
-    const observed = inspectTerrainPreparationCell(world, at, action, protection);
+    const observed = checked ?? inspectTerrainPreparationCell(world, at, action, protection);
     if (!observed.ok || observed.material !== material)
       throw new SettlementLayoutRefusal('Settlement terrain preparation source changed: ' + (observed.reason ?? 'material'));
     pending.set(key, { at, value: action === 'cut' ? BLOCK.AIR : BLOCK.STONE });
   }
   for (const { plan, approaches, entranceCuts = [], footingFills = [], footprintCuts = [],
-    footprintBounds, footprintSource, totalFoundationCells, footingBudget } of candidates) {
+    footprintBounds, footprintSource, footprintVegetation = false, totalFoundationCells, footingBudget } of candidates) {
     fillCount += footingFills.length;
     footprintCutCount += footprintCuts.length;
     const preparationCells = footingFills.length + footprintCuts.length;
@@ -322,10 +322,24 @@ export function applyPreparedSettlementTerrain(world, site, candidates, protecti
           totalFoundationCells !== plan.foundationCells + preparationCells))
       throw new SettlementLayoutRefusal('Settlement terrain preparation budget changed');
     if (footprintCuts.length && (!footprintSource || footprintSource.maxFoundationCells !== footingBudget ||
-        !footprintCutsWithinPlan(plan, footprintSource, footprintBounds, footprintCuts)))
+        !footprintCutsWithinPlan(plan, footprintSource, footprintBounds, footprintCuts, { vegetation: footprintVegetation })))
       throw new SettlementLayoutRefusal('Settlement footprint preparation extent or source changed');
     for (const cut of entranceCuts) stage(cut, 'cut', entranceCutWithinPlan(plan, approaches, cut.at));
-    for (const cut of footprintCuts) stage(cut, 'cut', true);
+    if (footprintVegetation) {
+      if (site.biome !== 'mountain') throw new SettlementLayoutRefusal('Settlement vegetation source biome changed');
+      for (let index = 0; index < footprintCuts.length; index += 2) {
+        const expected = footprintCuts.slice(index, index + 2);
+        const observed = inspectSettlementVegetation(world, expected[0].at, protection);
+        if (!observed.ok)
+          throw new SettlementLayoutRefusal('Settlement vegetation source changed: ' + observed.reason);
+        for (const [member, cut] of expected.entries()) {
+          stage(cut, 'cut', true, { ok: true, material: observed.cuts[member].material });
+          (preparedFoundationAir ??= new Set()).add(worldKey(...cut.at));
+        }
+      }
+    } else {
+      for (const cut of footprintCuts) stage(cut, 'cut', true);
+    }
     for (const fill of footingFills) {
       const [x, y, z] = fill.at;
       stage(fill, 'fill', plan.foundation.some(row => row.x === x && row.z === z && row.fromY - 1 === y));
@@ -334,6 +348,7 @@ export function applyPreparedSettlementTerrain(world, site, candidates, protecti
   for (const { at, value } of pending.values()) {
     if (!world.set(...at, value)) throw new SettlementLayoutRefusal('Settlement terrain preparation write was refused');
   }
+  return preparedFoundationAir;
 }
 
 export async function prepareSettlementMaterializer({ world, survey, catalog, buildHearthsDoorSuccessor, priorSave }) {
@@ -389,13 +404,13 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     if (candidateWorld === world || candidateWorld.seed !== seed || candidateWorld.base.generationProfile?.generator !== generator)
       throw Error('Settlement materializer requires a matching draft world');
     requireOverlayCapacity(layers, additions);
-    applyPreparedSettlementTerrain(candidateWorld, site, terrainCandidates,
+    const preparedFoundationAir = applyPreparedSettlementTerrain(candidateWorld, site, terrainCandidates,
       layers.pack3 === null ? { knownEmptyOwners: ['pack3'] } : undefined);
-    if (mixedOwners) placeHouses(candidateWorld, layers, positioned.filter(plot => plot.overlay));
+    if (mixedOwners) placeHouses(candidateWorld, layers, positioned.filter(plot => plot.overlay), preparedFoundationAir);
     const mounted = positioned.map(plot => {
       if (!plot.overlay) return { ...plot, ...placeVillageTrade(candidateWorld, layers, plot.blueprint, plot.candidate, plot.orient) };
       if (!mixedOwners) placeHouse(candidateWorld, layers, plot.overlay, plot.plan, plot.at, plot.approachFill,
-        { writePack5: plot.writePack5 });
+        { writePack5: plot.writePack5, preparedFoundationAir });
       return plot;
     });
     layers.validateUpperFurnishings();

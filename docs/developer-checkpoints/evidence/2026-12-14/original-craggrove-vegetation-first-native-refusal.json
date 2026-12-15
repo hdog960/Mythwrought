@@ -1,0 +1,22 @@
+{
+  "runtimeBase": "d0c9e785",
+  "seed": 167826651,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": "civ:surface-v1:167826651:9:8",
+  "canonicalId": "r1:house:mountain:small:001",
+  "sourceVersion": "29b522fed7503c16f9c05ee64a3aec13c7372cdfaee849d475f8353965583542",
+  "beforeImageSha256": "485cded643a14ce5e4aad96ff00741a314cddc68e87ec7772d0591b1a22f3d00",
+  "origin": [7365, 13, 6527],
+  "turns": 0,
+  "vegetation": [
+    { "at": [7371, 12, 6533], "material": 507 },
+    { "at": [7371, 13, 6533], "material": 508 }
+  ],
+  "strictPreflight": "plot-surface",
+  "adaptedPreflight": "passed exact original footprint and approach",
+  "firstDetachedReceiving": "House foundation differs from its plan",
+  "cause": "The original dry-run foundation replaced one authenticated explicit stem AIR edit with Stone. The old Hearth assertion expected that replacement to insert a new schema-1 key.",
+  "writesToOriginal": 0,
+  "nativeDurationMs": 11209,
+  "focusedNeighboringTestsPassed": 10
+}

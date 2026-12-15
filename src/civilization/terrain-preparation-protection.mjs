@@ -2,7 +2,7 @@ import { isBiome130BlockId } from '../biome130-registry.mjs';
 import { LEGACY_WORLD_MIN_Y, WORLD_MAX_Y } from '../depth.mjs';
 import { environmentGround } from '../environment-ground.mjs';
 import { isCandidateGeologyMaterial } from '../living-underworld/protected-entrance-envelope.mjs';
-import { mountainV8Material } from '../manual-biomes/mountain-v8-materials.mjs';
+import { MOUNTAIN_V8_MATERIAL, mountainV8Material } from '../manual-biomes/mountain-v8-materials.mjs';
 import { veilreachPlant } from '../veilreach/flora.mjs';
 import { BLOCK, baseBlock, terrainHeight, worldKey } from '../voxel.mjs';
 import { physicalCellY } from '../world-height.mjs';
@@ -17,6 +17,13 @@ const knownMaterial = id => Number.isSafeInteger(id) && (id >= BLOCK.AIR && id <
   isBiome130BlockId(id) || !!environmentGround(id) || !!mountainV8Material(id) || !!veilreachPlant(id));
 const isOrdinarySolid = id => id !== BLOCK.AIR &&
   (isCandidateGeologyMaterial(id) || mountainV8Material(id)?.terrain === true);
+
+const ordinaryVegetation = new Map([
+  [MOUNTAIN_V8_MATERIAL.flower, MOUNTAIN_V8_MATERIAL['flower-petal']],
+  [MOUNTAIN_V8_MATERIAL.heather, MOUNTAIN_V8_MATERIAL['heather-tip']],
+]);
+
+export const settlementVegetationPair = (stem, bloom) => ordinaryVegetation.get(stem) === bloom && ordinaryVegetation.has(stem);
 
 function legacySourceAt(base, [x, y, z]) {
   const raw = baseBlock(x, y, z, base.seed);
@@ -103,7 +110,11 @@ function protectedTerrainAt(world, base, at) {
  * An absent construction layer is clear only when its owning store was independently verified empty.
  * The caller still owns supported placement, total terrain extent and the checked write transaction.
  */
-export function inspectTerrainPreparationCell(world, at, action, { reservedAt = null, knownEmptyOwners = [] } = {}) {
+export function inspectTerrainPreparationCell(world, at, action, options) {
+  return inspectNaturalCell(world, at, action, options, isOrdinarySolid);
+}
+
+function inspectNaturalCell(world, at, action, { reservedAt = null, knownEmptyOwners = [] } = {}, canCut) {
   if (!validCell(at) || !['cut', 'fill'].includes(action) || reservedAt !== null && typeof reservedAt !== 'function' ||
       !Array.isArray(knownEmptyOwners)) return blocked('invalid-proposal', at);
   const base = world?.base ?? world;
@@ -127,7 +138,7 @@ export function inspectTerrainPreparationCell(world, at, action, { reservedAt = 
         return blocked('unknown-natural-occupancy', cell, material);
       if (dx === 0 && dy === 0 && dz === 0) {
         material = current;
-        if (action === 'cut' ? !isOrdinarySolid(material) : material !== BLOCK.AIR)
+        if (action === 'cut' ? !canCut(material) : material !== BLOCK.AIR)
           return blocked(action === 'cut' ? 'not-ordinary-solid' : 'not-natural-air', at, material);
       }
     }
@@ -135,4 +146,26 @@ export function inspectTerrainPreparationCell(world, at, action, { reservedAt = 
   } catch {
     return blocked('unknown-world-source', at, material);
   }
+}
+
+/** Only complete native two-cell meadow plants are removable through this placement path. */
+export function inspectSettlementVegetation(world, stemAt, options) {
+  const stem = inspectNaturalCell(world, stemAt, 'cut', options, id => ordinaryVegetation.has(id));
+  if (!stem.ok) return stem;
+  const [x, y, z] = stemAt, bloomAt = [x, y + 1, z], ground = [x, y - 1, z];
+  const bloom = inspectNaturalCell(world, bloomAt, 'cut', options, id => settlementVegetationPair(stem.material, id));
+  if (!bloom.ok) return bloom;
+  const bearing = inspectTerrainPreparationCell(world, ground, 'cut', options);
+  if (!bearing.ok) return bearing;
+  if (bearing.material !== MOUNTAIN_V8_MATERIAL['alpine-grass'])
+    return blocked('unverified-vegetation-ground', ground, bearing.material);
+  try {
+    const owned = (world.base ?? world).mountainV8SupportedTreeCells?.(...stemAt);
+    if (!Array.isArray(owned) || owned.length !== 2 || !owned.every(validCell) ||
+        ![stemAt, bloomAt].every(at => owned.some(cell => worldKey(...at) === worldKey(...cell))))
+      return blocked('unverified-natural-vegetation', stemAt, stem.material);
+  } catch {
+    return blocked('unverified-natural-vegetation', stemAt, stem.material);
+  }
+  return { ok: true, cuts: [{ at: stemAt, material: stem.material }, { at: bloomAt, material: bloom.material }] };
 }

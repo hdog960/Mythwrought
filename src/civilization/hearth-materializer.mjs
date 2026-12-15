@@ -5,7 +5,7 @@ import { PACK3_RUNTIME_LIMIT, Pack3ChunkBudgetExceeded, validatePack3ChunkVertex
 import { Pack3UncertifiedRotation, resolveAuthoredPack3Asset } from '../builder-assets/pack3.mjs';
 import { biome130Block } from '../biome130-registry.mjs';
 import { PACK5_FIRED_BRICK } from '../pack5-integration/construction-layer.mjs';
-import { BLOCK, CHUNK_SIZE, chunkCoord } from '../voxel.mjs';
+import { BLOCK, CHUNK_SIZE, chunkCoord, worldKey } from '../voxel.mjs';
 import { physicalCellY, runtimeSectionForY } from '../world-height.mjs';
 import { isOriginalInstitutionBlueprint, originalInstitutionPlacement } from './original-institution.mjs';
 import { requireFittedConstruction, SettlementLayoutRefusal } from './settlement-fit.mjs';
@@ -135,11 +135,11 @@ export function createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) {
   });
 }
 
-export function placeHouse(world, layers, overlay, plan, at, approachFill, { writePack5 = true } = {}) {
-  placeHouses(world, layers, [{ overlay, plan, at, approachFill, writePack5 }]);
+export function placeHouse(world, layers, overlay, plan, at, approachFill, { writePack5 = true, preparedFoundationAir } = {}) {
+  placeHouses(world, layers, [{ overlay, plan, at, approachFill, writePack5 }], preparedFoundationAir);
 }
 
-export function placeHouses(world, { manual14, pack5, pack3 }, plots) {
+export function placeHouses(world, { manual14, pack5, pack3 }, plots, preparedFoundationAir) {
   // A layout can combine individually supported originals and still exhaust the seed overlay.
   let roofCells = 0;
   for (const { overlay } of plots) for (const { asset } of overlay.staticPlacements) {
@@ -155,7 +155,7 @@ export function placeHouses(world, { manual14, pack5, pack3 }, plots) {
 
   const manualRows = [], roofRows = [], furnishingRows = [];
   for (const { overlay, plan, at, approachFill = [] } of plots)
-    placeHearthShell(world, overlay, plan, at, approachFill, manualRows, roofRows, furnishingRows);
+    placeHearthShell(world, overlay, plan, at, approachFill, manualRows, roofRows, furnishingRows, preparedFoundationAir);
   if (roofRows.length) requireFittedConstruction(pack3.placeMany(roofRows, { allowAuthoredRoofs: true }));
   function placeFurnishing({ asset, position, orientation, variant }) {
     const result = pack5.layer.place(asset, position, orientation, variant);
@@ -179,15 +179,22 @@ export function placeHouses(world, { manual14, pack5, pack3 }, plots) {
   if (plots.some(({ writePack5 = true }) => writePack5)) pack5.save();
 }
 
-function placeHearthShell(world, overlay, plan, at, approachFill, manualRows, roofRows, furnishingRows) {
+function placeHearthShell(world, overlay, plan, at, approachFill, manualRows, roofRows, furnishingRows, preparedFoundationAir) {
   const originalEditCount = world.edits.size;
+  let placed = 0, inserted = 0;
   for (const { x, z, fromY, toYExclusive } of plan.foundation) {
     for (let y = fromY; y < toYExclusive; y++) {
+      const key = worldKey(x, y, z), prior = world.edits.get(key);
       requirePlacement(world.get(x, y, z) === BLOCK.AIR, 'House foundation is occupied');
-      requirePlacement(world.set(x, y, z, BLOCK.STONE), 'House foundation was refused');
+      const verifiedAir = preparedFoundationAir?.has(key) === true;
+      requirePlacement(verifiedAir ? prior === BLOCK.AIR : !world.edits.has(key), 'House foundation has an unrelated saved edit');
+      requirePlacement(world.set(x, y, z, BLOCK.STONE) && world.edits.get(key) === BLOCK.STONE, 'House foundation was refused');
+      placed++;
+      if (!verifiedAir) inserted++;
     }
   }
-  requirePlacement(world.edits.size === originalEditCount + plan.foundationCells, 'House foundation differs from its plan');
+  requirePlacement(placed === plan.foundationCells && world.edits.size === originalEditCount + inserted,
+    'House foundation differs from its plan');
   for (const { x, z, fromY, toYExclusive } of approachFill) {
     for (let y = fromY; y < toYExclusive; y++) {
       requirePlacement(world.get(x, y, z) === BLOCK.AIR, 'House approach is occupied');
