@@ -46,3 +46,17 @@ Future linked runs require a fresh `ALPHA_WA_ADVENTURE_PROFILE` directory. The s
 - [First raw installed report](original-underworld-30248-v1260-linked-mimic-first-installed-tick-refusal.json.gz), raw SHA-256 `be4e31f2257ec2a006fae8152632051f2ee0891bf4d016c300613ec4fd5fab95`
 - [First installed terminal log](original-underworld-30248-v1260-linked-mimic-first-installed-tick-refusal.log.gz), raw SHA-256 `f618c33629582cbdd6c117480026c449281659064f568c1a593ff91ec97c615b`
 - First installed runner `013db22b723e9c1ae9e293bfa560544f80884b15`
+
+## Recreating the exact installed package
+
+The immutable v1260 product commit `93591f8c34884c473e20fd53ccc136a563ba8ddb` is reachable from the canonical development branch. Its manifest, main module, primary worker and index are byte-identical to the verified loopback package used here. The manifest validator verified all 1,493 cached source assets. The current checkout contains the runner and evidence. Use a separate detached product checkout to serve v1260.
+
+~~~text
+git fetch origin dev/business/mythwrought-alpha-civilization-20261203
+git worktree add --detach <fresh-product-checkout> 93591f8c34884c473e20fd53ccc136a563ba8ddb
+cd <fresh-product-checkout>
+node scripts/ci/build-stage-cache-manifest.mjs --check
+node tools/devkit/preview.mjs <free-loopback-port>
+~~~
+
+Return to the runner checkout for the browser command above. Use an approved browser installation and Playwright from the existing repository setup, a unique persistent profile and a fresh raw report path. Browser credentials and local runtime state are independent of this reproducible package.
