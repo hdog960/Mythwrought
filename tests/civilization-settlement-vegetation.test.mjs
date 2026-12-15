@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import test from 'node:test';
-import { gunzipSync } from 'node:zlib';
+import { gunzipSync, gzipSync } from 'node:zlib';
 import { createHearthRoofScreen, placeHouses } from '../src/civilization/hearth-materializer.mjs';
 import { openOrdinaryDesertProduction } from '../src/civilization/ordinary-desert-production.mjs';
 import { withVillagePlacementOwner } from '../src/civilization/placement-owner.mjs';
@@ -139,6 +139,7 @@ test('one original Craggrove house reuses its terrain witness after clearing an 
 
   const owner = { storage, isolated: false, scope, verifyWriteAuthority: identity =>
     identity.seed === seed && identity.generator === scope.generator && identity.site === scope.site };
+  const writes = [];
   await withVillagePlacementOwner(owner, async writer => {
     assert.equal((await writer.prepare(draft.record)).state, 'prior');
     await assert.rejects(writer.apply(port => {
@@ -146,10 +147,12 @@ test('one original Craggrove house reuses its terrain witness after clearing an 
       materializer.writeNative({ ...port, setItem(key, raw) {
         if (key === primary) throw Error('Interrupted native terrain primary');
         port.setItem(key, raw);
+        writes.push([key, raw]);
       } });
     }), /Settlement native save failed/);
     assert.equal(writer.read().state, 'journal-recoverable');
   });
+  const interrupted = ownerImages();
   await withVillagePlacementOwner(owner, async writer => {
     assert.deepEqual(writer.repair(), { ok: true, state: 'staged', repaired: true });
   });
@@ -167,6 +170,13 @@ test('one original Craggrove house reuses its terrain witness after clearing an 
   assert.ok(hasWalkableSettlementEntrance(cold.world, candidate));
   assert.deepEqual(world.save(), worldBefore);
   assert.equal(storage.getItem(historyKey), history);
+  if (process.env.CRAGGROVE_VEGETATION_EXPORT) {
+    const archivedStage = '33d46fb5f0ce04d4b307bba464e71dd11b7868e1dccd57c838c19a29d94f5781';
+    assert.equal(sha(draft.record), archivedStage, 'Reproduce the native commissioning witness before exporting it');
+    await writeFile(process.env.CRAGGROVE_VEGETATION_EXPORT, gzipSync(JSON.stringify({
+      identity: scope, record: draft.record, candidate, journal: { writes, interrupted }, controls: { ground, historyKey, history },
+    })), { flag: 'wx' });
+  }
   console.log(JSON.stringify({ scope, origin, cuts, foundation: candidate.plan.foundationCells, recovery: sha(draft.record),
     stageVersion: JSON.parse(draft.record).version, coldCells, terrainBytes: [before.base[0].length, verified.staged.base[0].length] }));
 });
