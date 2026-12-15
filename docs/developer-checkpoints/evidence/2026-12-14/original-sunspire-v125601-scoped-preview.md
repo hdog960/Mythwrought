@@ -37,3 +37,7 @@ node tests/civ-sunspire-school-browser.mjs $fixture 1417612859 (Join-Path $scope
 ```
 
 The online installation uses a fresh profile and then disconnects before mounting the reviewed receipt pair. The runner stages only the initial grounded exterior stance before walking the original course with stock input. Cold verification closes Chromium and opens the same profile with networking disabled. The second staged stance is the original classroom so its recovered teacher can serve the player when the normal world respawns elsewhere.
+
+## First installed north placement
+
+Sungate passed its first installed Chromium run in 95.569 seconds with Chrome `159.0.8154.58`, Playwright `1.58.2` and Node `26.15.0`. The stock battery preset and 844 by 390 CSS viewport are the scope of the Survival test. The player passed 42 grounded stops to the original classroom. The existing teacher completed the actual classroom and teacher-area shifts. Its grounded service returned point `[2501,12,-232]`, and stock settings Save wrote its one existing-model citizen registration and current workday. The first Chromium process closed, and the disconnected replacement reopened the exact placement and road ledgers, teacher registration, schedule and construction. The restored teacher served the classroom again. The run recorded zero page errors or GPU upload faults. [Raw north installed and cold report](original-sunspire-v125601-north-stock-cold.json.gz), uncompressed SHA-256 `895d5a1be30870390b30d21c8abc039020f05dedf338ccd228f9b7968b0d6b18`.
