@@ -4,8 +4,10 @@ import { readFile, readdir, rename, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import { groundShape } from '../src/block-packs/pack-2/ground.mjs';
-import { decodeManual14ExpandedDocument } from '../src/builder-assets/manual14-expanded-documents.mjs';
+import { decodeManual14ExpandedDocument, encodeManual14ConstructionFence } from '../src/builder-assets/manual14-expanded-documents.mjs';
 import { openVillagePlacementStage, villagePlacementReceiptReference } from '../src/civilization/placement-stage.mjs';
+import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
+import { authoredTerrainSlotKey, authoredTerrainSlotRecord } from '../src/persistence.mjs';
 import { worldSlotKey } from '../src/seeds.mjs';
 import { openManual14CityTownReceipts } from '../tools/civilization/inspect-manual14-city-town-receipts.mjs';
 import { walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
@@ -308,33 +310,28 @@ async function mineStockCell(cell, placed) {
 async function runMissingFence() {
   report.stage = 'remove only the construction fence from a separate closed profile copy';
   await save();
-  await launch(false);
-  const setupUrl = new URL('__city_town_v2_fence_clone', origin).href;
-  await context.route(setupUrl, route => route.fulfill({ contentType: 'text/html', body: '<title>Verify a private missing fence</title>' }));
-  await page.goto(setupUrl);
-  const original = await capture();
-  assert.deepEqual(checkReady(original, 2135, false), prior.cold);
-  const protectedBefore = await page.evaluate(async ({ seed }) => {
-    const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
-    const { authoredTerrainSlotKey } = await import('/src/persistence.mjs');
-    const storage = mountainV8Storage(localStorage);
-    const key = authoredTerrainSlotKey(seed), before = storage.getItem(key);
-    if (!before) throw Error('The clone lost its original fence before the experiment');
-    storage.removeItem(key);
-    if (storage.getItem(key) !== null) throw Error('Clone fence removal did not read back');
-    return before;
-  }, identity);
-  assert.equal(sha(protectedBefore), prior.cold.fence);
-  await context.unroute(setupUrl);
-  await context.setOffline(true);
+  const sites = Object.freeze(receipt.sources.map(({ site, sha256 }) => ({ site, sha256 })));
+  const descriptor = authoredTerrainSlotRecord(Object.freeze({ ...identity, version: 1, sites }));
+  const fence = encodeManual14ConstructionFence(identity, descriptor);
+  assert.equal(sha(fence), prior.cold.fence);
+  await launch(true);
+  await page.addInitScript(({ siteOrigin, key, expected }) => {
+    if (window !== window.top || location.origin !== siteOrigin) return;
+    const original = localStorage.getItem(key);
+    if (original === expected) localStorage.removeItem(key);
+    window.__jointCityTownFenceObservation = { originalMatched: original === expected, removed: localStorage.getItem(key) === null };
+  }, { siteOrigin: new URL(origin).origin, key: V8_STORAGE_PREFIX + authoredTerrainSlotKey(seed), expected: fence });
   report.stage = 'stock offline startup refuses the missing construction fence';
   await save();
   const response = await page.goto(new URL('?alpha-preview&civ-city-town-v2=missing-fence', origin).href, { waitUntil: 'domcontentloaded' });
   assert.equal(response?.fromServiceWorker(), true);
   await page.waitForFunction(() => document.querySelector('#notice')?.textContent.includes(
     'World requires its verified expanded construction fence'), null, timeout);
+  assert.deepEqual(await page.evaluate(() => window.__jointCityTownFenceObservation), { originalMatched: true, removed: true });
   const rejected = await capture();
-  assert.deepEqual(rejected, { ...original, offline: true, image: { ...original.image, constructionFence: [null] } });
+  assert.deepEqual(rejected.image.constructionFence, [null]);
+  const verified = checkReady({ ...rejected, image: { ...rejected.image, constructionFence: [fence] } }, 2135);
+  assert.deepEqual(verified, prior.cold);
   report.notice = await page.locator('#notice').textContent();
   report.refused = { offline: true, serviceWorker: true, survivingOwnerHashes: prior.cold,
     originalReceiptsUnchanged: true, historicalSchema1Unchanged: true };
