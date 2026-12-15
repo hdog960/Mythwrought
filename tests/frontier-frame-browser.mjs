@@ -3,6 +3,8 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { GAMEPLAY_DB, GAMEPLAY_STORE } from '../src/age-of-integration/gameplay-transactions.mjs';
+import { frontierBrushObservationGeneration } from '../src/age-of-integration/frontier-ashlar-observation.mjs';
+import { frontierLandmarkGeneration } from '../src/age-of-integration/frontier-landmark-owner.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 import { WINDFOLD_FRAME_GENERATOR } from '../src/veilreach-expansion/frontier-structure-catalog.mjs';
@@ -13,7 +15,8 @@ import { collectPadScale, witnessRetreat } from './frontier-wallrunner-stock.mjs
 import { frontierAshlarBrush, frontierAshlarBrushRecipe, frontierBellfloatThread } from '../src/age-of-integration/private-inventory-ports.mjs';
 import { walkStockStop } from './helpers/aetherwilds-stock-walk.mjs';
 
-const ashlarBrush = process.argv.includes('--halflight-ashlar-brush');
+const ashlarBrushEffect = process.argv.includes('--halflight-ashlar-brush-effect');
+const ashlarBrush = ashlarBrushEffect || process.argv.includes('--halflight-ashlar-brush');
 const origin = process.env.VEILREACH_ORIGIN ?? 'http://127.0.0.1:4327/';
 const evidence = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 
@@ -32,6 +35,10 @@ const halflightSlat = ashlarBrush
 const brushRoute = ashlarBrush
   ? await evidence('../docs/developer-checkpoints/evidence/2026-12-14/original-halflight-bellfloat-thread-route-native.json')
   : null;
+const brushLandmark = ashlarBrushEffect
+  ? (await evidence('../docs/developer-checkpoints/evidence/2026-12-12/v798-frontier-native-landmark-awards.json'))
+    .results.find(({ id }) => id === 'halflight-cairns')
+  : null;
 const dew = process.env.FRONTIER_DEW_PLAN ? JSON.parse(await readFile(process.env.FRONTIER_DEW_PLAN, 'utf8')) : null;
 const layout = process.env.FRONTIER_ATMOSPHERE_LAYOUT;
 const atmosphericPlan = layout ? JSON.parse(await readFile(process.env.FRONTIER_ATMOSPHERE_PLAN, 'utf8')) : null;
@@ -45,6 +52,12 @@ if (layout) assert.ok(dew && seed === atmosphericPlan.seed && samples.length,
   'Atmosphere qualification needs the exact mounted sources and native vial ingredients');
 if (markPlan) assert.ok(layout === 'windfold-chain' && markPlan.generator === generator && markPlan.lichen.length >= 2);
 if (coldSampler) assert.ok(layout === 'cloudwell-ring' && dew.mud.length >= 5);
+if (ashlarBrushEffect) {
+  assert.deepEqual([brushLandmark.generator, brushLandmark.island.seen.point, brushLandmark.originalGeometry.approach,
+    brushLandmark.point, brushLandmark.originalGeometry.signature], [
+    generator, [554, 155, 516], [627, 142, 589], [631, 142, 589], [630, 146, 587],
+  ]);
+}
 let brushStage;
 if (brushRoute) {
   const { track, perch, species, forward, reverse } = brushRoute;
@@ -75,6 +88,9 @@ const report = { seed, generator, ancientCell: ancient.target, errors: [],
   ...(brushStage ? { installation: brushStage, node: process.version, browser: browser.version() } : {}) };
 const gathering = 'frontier-survival-v1', achievements = 'adventure:frontier-achievements';
 const award = 'veilreach:achievement:from-the-original-frame';
+const brushClaim = 'halflight-cairns:ashlar-brush', returnCairn = 'veilreach:achievement:return-cairn';
+const brushEdge = [630.03, 146.5, 587.97];
+const brushOccluded = [630, 145, 587];
 const wait = (predicate, arg, timeout = 90000) => page.waitForFunction(predicate, arg, { timeout, polling: 120 });
 const active = () => wait(generator => window.__mythwroughtTest?.fourBiomeProfile()?.generator === generator &&
   document.querySelector('#notice')?.hidden && Number(document.querySelector('#scene')?.dataset.loadedChunks) >= 18, generator);
@@ -143,7 +159,8 @@ async function verifyFrame() {
   const sourceAction = ancient.sourceAction ?? 'harvest:mining:windfold-beam-tenon';
   const name = ancient.name ?? 'Windfold Beam Tenon';
   const hasAward = ancient.id === 'fallen-beam-court';
-  const generations = hasAward ? [gathering, achievements] : [gathering];
+  const generations = [gathering, ...(hasAward || ashlarBrushEffect ? [achievements] : []),
+    ...(ashlarBrushEffect ? [frontierLandmarkGeneration, frontierBrushObservationGeneration] : [])];
   const frame = { ...ancient.stances[0], cell: ancient.target };
   report.stage = 'verify bare-hand refusal at the original signature';
   await wait(() => Boolean(document.querySelector('#frontierInventory')));
@@ -195,6 +212,10 @@ async function verifyFrame() {
     report.ashlarBrush = { stockPreparation: 'staged original Wedge, Washer and Slat inputs',
       stagedObservation: center(brushRoute.track[0]), nativeCourse: brushRoute.track };
     await craftHalflightAshlarBrush(advanced, inventory, report.ashlarBrush);
+    if (ashlarBrushEffect) {
+      report.ashlarBrush.effect = {};
+      await useAshlarBrush(advanced, inventory, report.ashlarBrush.effect, report.ashlarBrush.crafted);
+    }
   }
   const saves = await Promise.all(generations.map(read));
 
@@ -210,6 +231,11 @@ async function verifyFrame() {
   assert.equal(await block(frame.cell), ancient.block);
   assert.equal(await page.evaluate(key => localStorage.getItem(key), slot.key), slot.save);
   if (brushRoute) await verifyAshlarBrushCold(advanced, inventory, report.ashlarBrush);
+  if (ashlarBrushEffect) {
+    await verifyAshlarBrushEffectCold(advanced, inventory, report.ashlarBrush.effect);
+    assert.deepEqual(await Promise.all(generations.map(read)), saves);
+    assert.equal(await block(frame.cell), ancient.block);
+  }
   assert.deepEqual(report.errors, []);
   Object.assign(report, { stage: 'complete', pass: true, bareHandRefused: true, cutstonePreserved: true, liveInventory: true, wedge, sample,
     awarded, digest: saves.map(raw => createHash('sha256').update(raw).digest('hex')), exactOfflineRecovery: true });
@@ -380,6 +406,154 @@ async function verifyAshlarBrushCold(advanced, inventory, proof) {
   assert.ok(await inventory.getByRole('button', { name: 'Craft Ashlar Brush', exact: true }).isDisabled());
   await closeHelp();
   proof.offline = { exactGatheringBytes: true, exactTerrain: true, exactHistoricalSave: true, ashlarBrushVisible: true };
+}
+
+const brushAction = () => page.getByRole('button', { name: 'Brush inscription', exact: true });
+const readInscriptionAction = () => page.getByRole('button', { name: 'Read inscription', exact: true });
+
+async function equipFrontierTool(advanced, inventory, name) {
+  await openFrontierInventory(advanced);
+  const equipped = inventory.getByRole('button', { name: 'Unequip ' + name, exact: true });
+  if (!await equipped.isVisible()) await inventory.getByRole('button', { name: 'Equip ' + name, exact: true }).tap();
+  await equipped.waitFor();
+  assert.equal(await equipped.getAttribute('aria-pressed'), 'true');
+  await closeHelp();
+}
+
+async function walkToBrushInscription() {
+  const start = center(brushLandmark.originalGeometry.approach);
+  await place(start);
+  const actual = await walkStockStop(page, center(brushLandmark.point));
+  return { stagedApproach: start, actual };
+}
+
+async function observeBrushTarget(aim, target) {
+  const startFrame = await page.evaluate(aim => {
+    if (aim) {
+      const [x, y, z] = aim, game = window.__mythwroughtTest, pose = game.m5ObservedPose();
+      game.setOrientation(Math.atan2(x - pose.x, z - pose.z),
+        Math.atan2(y - pose.feet - 1.55, Math.hypot(x - pose.x, z - pose.z)));
+    }
+    return Number(document.querySelector('#scene').dataset.renderedFrames);
+  }, aim);
+  return wait(({ startFrame, target, point }) => {
+    const game = window.__mythwroughtTest, player = game.m5ObservedPose(), scene = document.querySelector('#scene');
+    const [x, feet, z] = point;
+    if (Number(scene.dataset.renderedFrames) >= startFrame + 13 && scene.dataset.targetBlock === target &&
+        player.onGround && !player.creative && game.flightInfo().resident &&
+        Math.abs(player.feet - feet) < .025 && Math.hypot(player.x - x, player.z - z) < .14) {
+      return { player, target: scene.dataset.targetBlock, frame: Number(scene.dataset.renderedFrames) };
+    }
+  }, { startFrame, target: target.join(','), point: center(brushLandmark.point) }, 30000).then(handle => handle.jsonValue());
+}
+
+async function useAshlarBrush(advanced, inventory, proof, crafted) {
+  const { island, point, sourceVersion, originalGeometry: { signature } } = brushLandmark;
+  const readLandmark = () => read(frontierLandmarkGeneration);
+  const readStroke = () => read(frontierBrushObservationGeneration);
+  const brush = brushAction(), inscription = readInscriptionAction();
+  const source = brushLandmark.id, kind = 'frontier-inscription-brushed';
+  const landmarkRef = { generation: frontierLandmarkGeneration, kind: 'frontier-structure-observed', source, revision: 2 };
+  const terrain = await halflightTerrain(), inventoryBytes = await read(gathering);
+  assert.equal(await readStroke(), null);
+  assert.ok(terrain && inventoryBytes);
+
+  report.stage = 'record the original High Saddle prerequisite and walk the Cairns approach';
+  await wait(() => document.querySelector('#scene')?.dataset.mobWriter === 'active');
+  await selectSky('#skySetDay');
+  proof.stagedHighSaddle = center(island.seen.point);
+  await place(proof.stagedHighSaddle);
+  proof.highSaddle = await receipt(frontierLandmarkGeneration, row => row.claim === island.seen.id);
+  assert.equal(proof.highSaddle.revision, 1);
+  assert.deepEqual(JSON.parse(proof.highSaddle.outcome), {
+    kind: 'frontier-site-visited', source: island.seen.id, point: island.seen.point,
+  });
+  proof.approach = await walkToBrushInscription();
+
+  report.stage = 'refuse the equipped Brush until the original inscription is recorded';
+  await equipFrontierTool(advanced, inventory, frontierAshlarBrush.name);
+  proof.beforeReading = await observeBrushTarget(brushEdge, signature);
+  await inscription.waitFor();
+  assert.equal(await brush.isVisible(), false);
+  assert.equal(await readStroke(), null);
+  await inscription.tap();
+  proof.inscription = await receipt(frontierLandmarkGeneration, row => row.claim === source);
+  assert.equal(proof.inscription.revision, landmarkRef.revision);
+  assert.equal(proof.inscription.request.sourceRevision, sourceVersion);
+  assert.deepEqual(JSON.parse(proof.inscription.outcome), { kind: landmarkRef.kind, source, point });
+  const historical = await readLandmark();
+  assert.deepEqual(JSON.parse(historical).receipts, [proof.highSaddle, proof.inscription]);
+  proof.returnCairn = await receipt(achievements, row => row.claim === returnCairn);
+  assert.deepEqual(JSON.parse(proof.returnCairn.outcome).landmarks, [
+    { kind: 'frontier-site-visited', source: island.seen.id, revision: 1, generation: frontierLandmarkGeneration },
+    { kind: landmarkRef.kind, source, revision: 2, generation: frontierLandmarkGeneration },
+  ]);
+  const historicalAward = await read(achievements);
+
+  report.stage = 'refuse the original face with the Bound Wedge and the blocked center aim with the Brush';
+  await equipFrontierTool(advanced, inventory, 'Bound Wedge');
+  proof.boundWedge = await observeBrushTarget(brushEdge, signature);
+  assert.equal(await brush.isVisible(), false);
+  assert.equal(await readStroke(), null);
+  await equipFrontierTool(advanced, inventory, frontierAshlarBrush.name);
+  proof.occludedCenter = await observeBrushTarget(signature.map(value => value + .5), brushOccluded);
+  assert.equal(await brush.isVisible(), false);
+  assert.equal(await readStroke(), null);
+
+  report.stage = 'brush the unobstructed original face using the visible stock action';
+  proof.beforeStroke = await observeBrushTarget(brushEdge, signature);
+  await brush.waitFor();
+  assert.ok(await brush.isEnabled() && await inscription.isVisible());
+  const originalStone = await block(signature), lowerStone = await block(brushOccluded);
+  assert.equal(originalStone, ancient.block);
+  await brush.tap();
+  proof.stroke = await receipt(frontierBrushObservationGeneration, row => row.claim === brushClaim);
+  await wait(() => document.querySelector('#status')?.textContent.includes('Inscription brushed'));
+  proof.afterStroke = await observeBrushTarget(null, signature);
+  await brush.waitFor({ state: 'hidden' });
+  assert.ok(await inscription.isVisible());
+  const sibling = JSON.parse(await readStroke()), result = JSON.parse(proof.stroke.outcome);
+  assert.equal(sibling.revision, 1);
+  assert.deepEqual(sibling.receipts, [proof.stroke]);
+  assert.equal(sibling.state, proof.stroke.outcome);
+  assert.equal(proof.stroke.revision, 1);
+  assert.deepEqual(proof.stroke.request, { actorId: 'player:veilreach', source: kind, sourceRevision: sourceVersion,
+    attemptId: brushClaim, expectedRevision: 0, evidence: proof.stroke.outcome });
+  assert.ok(Number.isSafeInteger(result.worldRevision) && result.worldRevision >= 0);
+  assert.deepEqual(result, {
+    kind, context: { worldId: 'world:' + seed, profileId: generator, generation: frontierBrushObservationGeneration,
+      actorId: 'player:veilreach', sourceVersion },
+    tool: frontierAshlarBrush.id, point, signature, inscription: landmarkRef,
+    gatheringRevision: crafted.revision, craftRevision: crafted.revision, craftClaim: crafted.claim,
+    worldRevision: result.worldRevision, face: [630, 146, 588],
+  });
+  assert.equal(await readLandmark(), historical);
+  assert.equal(await read(achievements), historicalAward);
+  assert.equal(await read(gathering), inventoryBytes);
+  assert.equal(await halflightTerrain(), terrain);
+  assert.equal(await block(signature), originalStone);
+  assert.equal(await block(brushOccluded), lowerStone);
+  Object.assign(proof, { historicalLandmarksSha256: createHash('sha256').update(historical).digest('hex'),
+    historicalAwardSha256: createHash('sha256').update(historicalAward).digest('hex'),
+    exactHistoricalLandmarks: true, exactHistoricalAward: true, originalStone, lowerStone,
+    exactGatheringAndTerrain: true, duplicateRefused: true });
+}
+
+async function verifyAshlarBrushEffectCold(advanced, inventory, proof) {
+  report.stage = 'recover the exact Halflight landmark and Brush ledgers and refuse a cold duplicate';
+  await wait(() => document.querySelector('#scene')?.dataset.mobWriter === 'active');
+  const journal = page.locator('dialog.adventure-fixture-dialog');
+  await page.getByRole('button', { name: 'Adventure Journal', exact: true }).tap();
+  await journal.getByRole('heading', { name: 'Return Cairn', exact: true }).waitFor();
+  await journal.getByRole('button', { name: 'Close', exact: true }).tap();
+  proof.coldApproach = await walkToBrushInscription();
+  await equipFrontierTool(advanced, inventory, frontierAshlarBrush.name);
+  proof.coldTarget = await observeBrushTarget(brushEdge, brushLandmark.originalGeometry.signature);
+  assert.ok(await readInscriptionAction().isVisible());
+  assert.equal(await brushAction().isVisible(), false);
+  assert.equal(await block(brushLandmark.originalGeometry.signature), proof.originalStone);
+  assert.equal(await block(brushOccluded), proof.lowerStone);
+  proof.coldDuplicateRefused = true;
 }
 
 async function craftFieldVial() {
