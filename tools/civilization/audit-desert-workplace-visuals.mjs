@@ -118,10 +118,10 @@ const nextPairCameras = {
 };
 const nextEntranceCameras = {
   'r1:farm-barn:desert:small:002': {
-    entrance: { stance: [1358.5, 10, 4217.5], opening: [1346, 13, 4237] }, interiors: [],
+    entrance: { stance: [1357.5, 10, 4218.5], opening: [1346, 13, 4237] }, interiors: [],
   },
   'r1:bathhouse:desert:small:003': {
-    entrance: { stance: [1216.5, 7, 4245.5], opening: [1208, 11, 4267] }, interiors: [],
+    entrance: { stance: [1206.5, 7, 4248.5], opening: [1208, 11, 4267] }, interiors: [],
   },
 };
 const entrancePath = new URL('sunharp-v1242-native-entrance-visibility.json', evidence);

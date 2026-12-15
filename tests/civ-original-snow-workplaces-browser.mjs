@@ -28,7 +28,7 @@ const { VEILREACH_ORIGIN: origin, CIV_SNOW_WORKPLACE_REPORT: output, CHROMIUM_EX
   CIV_DESERT_HEARTH_COMPLETED_COURT: desertCourtPath,
   CIV_DESERT_HEARTH_VISUAL_DIR: desertPictures, CIV_DESERT_HEARTH_VISUAL_PLAN: desertPlanPath,
   CIV_DESERT_HEARTH_VISUAL_PAID_PROOF: desertVisualProof, CIV_DESERT_HEARTH_INITIAL_VISUAL_PROOF: desertInitialProof,
-  CIV_DESERT_HEARTH_PRIOR_SUPPLEMENT: desertPreviousSupplementPath } = process.env;
+  CIV_DESERT_HEARTH_PRIOR_SUPPLEMENT: desertPreviousSupplementPath, CIV_DESERT_HEARTH_DAYLIGHT: desertDaylight } = process.env;
 const [option, ...extra] = process.argv.slice(2);
 const preflight = option === '--native-preflight';
 assert.ok((!option || preflight && (alderlampsPath || desertPath)) && !extra.length);
@@ -71,8 +71,11 @@ const desertPairs = [
 const desertPair = desertPath && desertPairs.find(({ barn, bath }) =>
   selection.length === 2 && selection.some(plot => plot.canonicalId === barn) && selection.some(plot => plot.canonicalId === bath));
 assert.ok(!desertPath || desertPair, 'The exact Desert workplace pair is required');
-assert.ok(!(desertResumePath || desertPreviousSupplementPath) || desertPair === desertPairs[0],
-  'Earlier interrupted or repeated supplemental evidence belongs to Sunbreak and Sunharp');
+assert.ok(!desertResumePath || desertPair === desertPairs[0], 'Earlier interrupted payment evidence belongs to Sunbreak and Sunharp');
+assert.ok(!desertDaylight || desertDaylight === '1' && desertPair === desertPairs[1] && desertPlanPath && desertPreviousSupplementPath,
+  'Daylight entrance recovery requires the exact prior Duneshift and Dunewave visual supplement');
+assert.ok(!desertPreviousSupplementPath || desertPair === desertPairs[0] || desertDaylight,
+  'Prior supplemental evidence must remain bound to its original visual pair');
 const desertServiceStage = desertPair &&
   'original ' + desertPair.grainName + ' grain trade and ' + desertPair.bathName + ' bath recovered offline in scoped Desert service fixture';
 const isolated = Boolean(original || pairPath);
@@ -181,7 +184,8 @@ if (desertPlan) {
   const chosenPlots = finalView === 'rear' ? [selection[0]] : finalView === 'entrance' ? [selection[1]] : selection;
   assert.deepEqual(desertPlan.selections.map(({ plot }) => plot), chosenPlots);
   assert.equal(Boolean(desertPlan.supplemental || finalView || nextPairEntrances), Boolean(desertInitial));
-  assert.equal(Boolean(finalView), Boolean(desertPriorSupplement));
+  assert.equal(Boolean(finalView || desertDaylight), Boolean(desertPriorSupplement));
+  assert.ok(!desertDaylight || nextPairEntrances, 'Daylight controls are scoped to the two original entrances');
   assert.deepEqual(desertPlan.selections.map(({ visibleSources, views }) => [visibleSources.length, views.length]),
     finalView === 'rear' ? [[913, 1]] : finalView === 'entrance' ? [[570, 1]] :
       nextPairEntrances ? [[656, 1], [936, 1]] : desertInitial ? [[913, 4], [570, 3]] : desertPair.firstVisualCounts);
@@ -208,6 +212,12 @@ if (desertPlan) {
     assert.equal(desertPriorSupplement.stage, 'original Desert workplace supplemental visual evidence captured for review');
     assert.deepEqual([desertPriorSupplement.visual.initialVisualProofSha256, desertPriorSupplement.visual.paidEvidenceSha256,
       desertPriorSupplement.visual.paidLedgerSha256], [sha(desertInitialBytes), sha(desertVisualBytes), desertPaid.cold.ledgerSha256]);
+    if (desertDaylight) {
+      assert.equal(desertPriorSupplement.visual.planSha256, '0db6bb0c92ebae65d85748c845d134b212d2ffe25e8fdc86094b92b1dd7b0a38');
+      assert.deepEqual(desertPriorSupplement.visual.selections.map(({ plot, captures }) =>
+        [plot, captures.map(({ id }) => id)]), selection.map(plot => [plot, ['entrance']]));
+      assert.equal(desertPriorSupplement.visual.exactPaidLedgerAndBathLandmarkRetained, true);
+    }
   }
 }
 if (desertResume) {
@@ -524,6 +534,20 @@ async function captureDesertWorkplaces(receiptBytes) {
     ...(desertInitialBytes && { initialVisualProofSha256: sha(desertInitialBytes) }),
     ...(desertPriorSupplementBytes && { priorSupplementSha256: sha(desertPriorSupplementBytes) }) };
   await mkdir(desertPictures);
+  if (desertDaylight) {
+    await page.locator('#menu').click();
+    if (!await page.locator('#advancedMenu').evaluate(menu => menu.open)) {
+      await page.locator('#advancedMenu > summary').click();
+    }
+    await page.locator('#skySetDay').click();
+    await page.locator('#closeHelp').click();
+    await wait(() => {
+      const { skyClockPhaseMs, skySunAltitude } = document.querySelector('#scene').dataset;
+      return Number(skyClockPhaseMs) >= 720000 && Number(skyClockPhaseMs) < 750000 && Number(skySunAltitude) > .25 &&
+        document.querySelector('#notice').hidden;
+    }, undefined, 15000);
+    report.visual.daylight = 'Selected noon through the stock Advanced menu SET DAY control';
+  }
   for (const { plot, visibleSources, views } of desertPlan.selections) {
     const { canonicalId } = plot;
     const step = { plot, captures: [] };
@@ -563,13 +587,18 @@ async function captureDesertWorkplaces(receiptBytes) {
         const mounted = await page.evaluate(rows => rows.map(at => window.__mythwroughtTest.block(...at)), visiblePaving);
         assert.ok(mounted.every(block => block === VILLAGE_ROAD_PAVING_ID));
       }
-      const observation = await page.evaluate(() => {
+      const observation = await page.evaluate(daylight => {
         const game = window.__mythwroughtTest, scene = document.querySelector('#scene').dataset;
         const { glError, contextLost } = game.mobAcceptanceSnapshot();
         return { pose: game.m5ObservedPose(), terrainVertices: Number(scene.renderedMeshVertices),
           indexedDraws: Number(scene.pack3IndexedDraws), indexedSections: Number(scene.pack3IndexedSections),
-          faults: game.gpuUploadFaults(), glError, contextLost, offline: !navigator.onLine, health: game.mobStatus()?.health };
-      });
+          faults: game.gpuUploadFaults(), glError, contextLost, offline: !navigator.onLine, health: game.mobStatus()?.health,
+          ...(daylight && { sky: { clock: scene.skyClockTime, phaseMs: Number(scene.skyClockPhaseMs), sunAltitude: Number(scene.skySunAltitude) } }) };
+      }, Boolean(desertDaylight));
+      if (desertDaylight) {
+        assert.ok(observation.sky.phaseMs >= 720000 && observation.sky.phaseMs < 750000 && observation.sky.sunAltitude > .25,
+          'The actual original entrance capture must retain clear daytime lighting');
+      }
       assert.ok(observation.pose.onGround && !observation.pose.creative && observation.offline && observation.terrainVertices > 0);
       assert.ok(Math.hypot(observation.pose.x - groundedStance[0], observation.pose.feet - groundedStance[1],
         observation.pose.z - groundedStance[2]) < .06);
