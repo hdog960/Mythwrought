@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
+import { originalDesertHearthWorkplaces } from '../assets/civilization/ordinary-desert-production/hearth-workplaces.mjs';
 import { overlandStops, walkStockStop, walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 import { settlementLandmarkId } from '../src/civilization/settlement-identity.mjs';
@@ -42,6 +43,19 @@ const expectedSite = street?.scope.site ?? route.approach.site ?? ('civ:surface-
 const draft = native?.rows.find(row => row.seed === seed && row.generator === generator && row.site.id === expectedSite &&
   row.state === 'native-draft' && row.verifiedServices.ok);
 if(native)assert.ok(draft);
+const saltwind = {
+  canonicalId: 'r1:farm-barn:desert:medium:001',
+  sourceVersion: '62f4d20c7d167e1000331b68c227dca707a8a03af9fc05af2cdc9cca864298be',
+  turns: 0,
+  building: 'Saltwind Threshing Store',
+  publicShift: 0,
+  intents: { rest: ['attend-cart-receiving'] },
+};
+const barnPlacement = draft?.plots.find(plot => plot.canonicalId.split(':')[1] === 'farm-barn');
+const originalBarn = !draft ? saltwind : [saltwind, ...originalDesertHearthWorkplaces].find(contract =>
+  contract.canonicalId === barnPlacement?.canonicalId && contract.sourceVersion === barnPlacement.sourceVersion &&
+  contract.turns === barnPlacement.turns);
+if (barn) assert.ok(originalBarn, 'The native draft must identify the exact original grain barn');
 const residents = draft?.verifiedHomes.map(home => home.id) ?? [];
 const minimumCitizens = residents.length ? residents.length + 3 : 11;
 const resumePath = process.env.CIV_ORDINARY_RESUME_EXPLORATION;
@@ -418,16 +432,16 @@ try {
         if (report[field].length % 10 === 0) await save();
       }
     }
-    report.stage = 'ordinary walk to Saltwind cart reception';
+    report.stage = 'ordinary walk to ' + originalBarn.building;
     if (doorway) {
       for (const point of doorway.route.toReversed().slice(1)) await walkStockStop(page, point, walkPitch);
     }
     await walkWorkplace(barn, 'barnStops');
-    report.stage = 'Saltwind worker supplies the original cart counter';
+    report.stage = originalBarn.building + ' worker supplies the original counter';
     await save();
-    const barnStatus = await waitForWorkplace('barn-worker', 'attend-cart-receiving', 1, true);
+    const barnStatus = await waitForWorkplace('barn-worker', originalBarn.intents.rest[originalBarn.publicShift], 1, true);
     const trade = page.getByRole('button', { name: 'Trade', exact: true });
-    const panel = page.getByRole('dialog', { name: 'Trade at Saltwind Threshing Store' });
+    const panel = page.getByRole('dialog', { name: 'Trade at ' + originalBarn.building });
     await trade.tap();
     await panel.locator('article').filter({ hasText: 'Buy Threshed Grain' })
       .getByRole('button', { name: 'Review offer', exact: true }).tap();
@@ -439,14 +453,14 @@ try {
     const state = JSON.parse(bought.state);
     assert.equal(state.inventory.stock['artifice:material:threshed-grain'], 1);
     const wallet = state.merchantAccount.wallet;
-    const barnId = 'r1:farm-barn:desert:medium:001';
+    const barnId = originalBarn.canonicalId;
     const account = exterior ? state.additionalMerchants.find(row => row.binding.terms.merchantId === barnId).account :
       state.merchantAccount;
     assert.equal(wallet, exterior ? 840 : 880);
     assert.equal(account.funds, 1120);
     const supply = bought.receipts.find(receipt => receipt.request.source === 'civ:commerce:restock' &&
       JSON.parse(receipt.outcome).merchantId === barnId);
-    assert.ok(supply, 'Saltwind must have its own committed replenishment receipt');
+    assert.ok(supply, originalBarn.building + ' must have its own committed replenishment receipt');
     const grain = JSON.parse(supply.outcome);
     assert.equal(grain.merchantId, barnId);
     assert.equal(grain.itemId, 'artifice:material:threshed-grain');
