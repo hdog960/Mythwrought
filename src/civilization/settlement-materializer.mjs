@@ -1,6 +1,8 @@
 import { MANUAL14_EXPANDED_MAX_ROWS } from '../builder-assets/manual14-expanded-documents.mjs';
 import { createManual14ExpandedBridge, createManual14SavedBridge, MANUAL14_MAX_CELLS,
   prepareManual14MasonryRecovery } from '../builder-assets/manual14-layer.mjs';
+import { manual14ExpandedKeys, openManual14ExpandedStore, prepareManual14Expansion,
+  readManual14ConstructionFence } from '../builder-assets/manual14-expanded-store.mjs';
 import { Manual14ChunkBudgetExceeded, meshManual14Chunk } from '../builder-assets/manual14-mesh.mjs';
 import { createPack3LiveBridge, pack3OverlayKey } from '../builder-assets/pack3-live.mjs';
 import { PACK3_RUNTIME_LIMIT } from '../builder-assets/pack3-runtime.mjs';
@@ -14,6 +16,7 @@ import { physicalCellY, runtimeMeshKey, runtimeSectionForY, UPPER_MIN_Y } from '
 import { UpperTerrainBudgetExceeded, validateUpperSectionGeometry } from '../world-height-budget.mjs';
 import { createHearthRoofScreen, housePositions, placeHouse, placeHouses, validateHearthManual14Budget } from './hearth-materializer.mjs';
 import { originalBlacksmithHearthPlacements } from './original-blacksmith-hearth.mjs';
+import { openManual14ConstructionWorldStorage } from './manual14-construction-world-storage.mjs';
 import { isOriginalInstitutionBlueprint, originalInstitutionPlacement } from './original-institution.mjs';
 import { isOriginalMountainMarket, prepareOriginalMountainMarket } from './original-mountain-market.mjs';
 import { readOriginalWallDoors } from './original-wall-gate-assemblies.mjs';
@@ -109,7 +112,8 @@ export function originalModuleStaticPlacements(blueprint, sourceVersion) {
 }
 
 /** Screen exact craft-module geometry with its existing per-section mesh limits. */
-function createOriginalModuleBudgetScreen(catalog, { allowCompactPack1 = false } = {}) {
+function createOriginalModuleBudgetScreen(catalog, { allowCompactPack1 = false,
+  manual14Capacity = MANUAL14_MAX_CELLS } = {}) {
   const profiles = new Map();
   return Object.freeze({
     async preparePlot(entry, site) {
@@ -121,7 +125,7 @@ function createOriginalModuleBudgetScreen(catalog, { allowCompactPack1 = false }
         return;
       }
       const cells = originalModuleStaticPlacements(blueprint, entry.sourceVersion).filter(({ asset }) => /^pack[14]:/.test(asset));
-      if (cells.length > MANUAL14_MAX_CELLS) {
+      if (cells.length > manual14Capacity) {
         profiles.set(entry, { overCapacity: true });
         return;
       }
@@ -422,5 +426,63 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     return Object.freeze({ ok: true, record, scope });
   }
 
-  return Object.freeze({ includePack3, place, stage, writeNative });
+  // This draft owns only memory. The existing placement witness is the sole
+  // live publisher of both the compatibility fence and all paired save owners.
+  async function stageExpanded(storage, { resolveSource }, takeReadback) {
+    requireCurrent();
+    const owners = { allowCompactPack1, includeConstructionFence: true, includePack3:
+      includePack3 || Boolean(world.pack3Runtime?.size()) || storage.getItem(pack3OverlayKey(seed)) !== null };
+    const before = readVillagePlacementSave(storage, seed, owners), pack2 = world.pack2Snapshot();
+    if (before.base[0] !== JSON.stringify(world.save()) ||
+        (before.pack2[0] === null ? pack2.cells.length !== 0 : before.pack2[0] !== JSON.stringify(pack2)))
+      return { ok: false, state: 'unsaved-source' };
+    const draft = draftVillagePlacementStorage(seed, before), keys = manual14ExpandedKeys(seed);
+    const durableScope = { seed, generator };
+    const priorFence = before.constructionFence[0], expanding = !readManual14ConstructionFence(priorFence, durableScope);
+    const storeHost = { ...durableScope, resolveSource, hasWriteAuthority: () => survey.isCurrent() };
+    if (expanding) {
+      const live = world.manual14Layer?.snapshot();
+      if (before.manual14[0] !== (live?.entries?.length ? JSON.stringify(live) : null) &&
+          before.manual14[0] !== JSON.stringify(live)) return { ok: false, state: 'unsaved-source' };
+      const conversion = await prepareManual14Expansion(draft, { ...durableScope, legacyAuthoredTerrain: priorFence });
+      for (const key of ['fence', 'previousGood', 'primary']) draft.setItem(keys[key], conversion.staged[key]);
+    }
+    let store = await openManual14ExpandedStore(draft, storeHost);
+    if (store.state !== 'current') return { ok: false, state: 'unsaved-source' };
+    if (!expanding && world.manual14Layer?.snapshot()?.raw !== store.view.raw)
+      return { ok: false, state: 'unsaved-source' };
+    const baseline = store.view, constructionFence = draft.getItem(keys.fence);
+    const worldPort = () => openManual14ConstructionWorldStorage(draft, { ...durableScope, constructionFence,
+      hasWriteAuthority: storeHost.hasWriteAuthority, manual14() {
+        const { primary, previousGood } = store.currentImages();
+        return [primary, previousGood];
+      } });
+    const port = worldPort(), candidate = openSource(port);
+    const layers = mountSettlementConstruction(candidate, port, { ...owners, expandedManual14Store: store });
+    const pack5Snapshot = layers.pack5.snapshot();
+    const pack5Exact = world.pack5Layer ? JSON.stringify(pack5Snapshot) === JSON.stringify(world.pack5Layer.snapshot()) :
+      pack5Snapshot.entries.length === 0;
+    if (!pack5Exact ||
+        (layers.pack3 && (world.pack3Runtime ? layers.pack3.runtime.serialize() !== world.pack3Runtime.serialize() :
+          layers.pack3.runtime.size() !== 0))) return { ok: false, state: 'unsaved-source' };
+    saveNative(port, candidate, layers);
+    const finalPages = store.view.pages;
+    if (store.view.revision !== baseline.revision) {
+      // Several plots may use the owner in one detached draft. Publish one
+      // exact revision and previous-good for the entire placement receipt.
+      draft.setItem(keys.previousGood, baseline.raw);
+      draft.setItem(keys.primary, baseline.prepareEdits(finalPages).raw);
+      store = await openManual14ExpandedStore(draft, storeHost);
+      if (store.state !== 'current') throw Error('Expanded settlement draft could not reopen its final save');
+    }
+    requireCurrent();
+    const scope = Object.freeze({ ...durableScope, site: site.id });
+    const staged = readVillagePlacementSave(draft, seed, owners), scopedStorage = worldPort();
+    const reopened = openM2World(scopedStorage, planM2WorldChoice(String(seed)), { authoredTerrain: world.base.authoredTerrain });
+    const record = encodeVillagePlacementStage({ ...scope, plans: positioned.map(plot => plot.plan), before, staged });
+    takeReadback?.({ storage: draft, reopened, allowCompactPack1, expandedManual14Store: store });
+    return Object.freeze({ ok: true, record, scope });
+  }
+
+  return Object.freeze({ includePack3, place, stage, stageExpanded, writeNative });
 }

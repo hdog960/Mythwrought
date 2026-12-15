@@ -1,5 +1,6 @@
 import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
-import { validateManual14ChunkBudgets } from '../builder-assets/manual14-mesh.mjs';
+import { MANUAL14_MAX_CELLS } from '../builder-assets/manual14-layer.mjs';
+import { manual14ChunkKey, validateManual14ChunkBudgets } from '../builder-assets/manual14-mesh.mjs';
 import { PACK3_RUNTIME_LIMIT, Pack3ChunkBudgetExceeded, validatePack3ChunkVertexBudget } from '../builder-assets/pack3-runtime.mjs';
 import { Pack3UncertifiedRotation, resolveAuthoredPack3Asset } from '../builder-assets/pack3.mjs';
 import { biome130Block } from '../biome130-registry.mjs';
@@ -31,13 +32,28 @@ function manualHearthRow(cell, shape, orientation, at) {
 }
 
 export function validateHearthManual14Budget(cells, plan, at, allowCompactPack1) {
-  const records = cells.map(cell => {
+  const record = cell => {
     const original = resolveHearthCell(cell);
     const orientation = (original.orientation + plan.turns) % 4;
     const shape = plan.turns === 0 ? original : resolveHearthCell({ ...cell, orientation });
     return { ...manualHearthRow(cell, shape, orientation, at), shape };
-  });
-  return validateManual14ChunkBudgets(records, { allowCompactPack1 });
+  };
+  if (cells.length <= MANUAL14_MAX_CELLS)
+    return validateManual14ChunkBudgets(cells.map(record), { allowCompactPack1 });
+  const sections = new Map();
+  for (const cell of cells) {
+    const name = manual14ChunkKey(at(cell.at));
+    if (!sections.has(name)) sections.set(name, []);
+    sections.get(name).push(cell);
+  }
+  let busiestVertices = 0, maxVertices;
+  for (const section of sections.values()) {
+    const measured = validateManual14ChunkBudgets(section.map(record), { allowCompactPack1 });
+    busiestVertices = Math.max(busiestVertices, measured.busiestVertices);
+    maxVertices = measured.maxVertices;
+  }
+  return Object.freeze({ instances: cells.length, chunkSections: sections.size, busiestVertices, maxVertices,
+    allSectionsWithinBudget: true });
 }
 
 export function validateHearthRoofBudget(overlay, plan, at) {

@@ -2,6 +2,7 @@ import { openM2World, planM2WorldChoice } from '../manual-biomes/m2-runtime-brid
 import { mountainV8Storage } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { draftVillagePlacementStorage, writeReviewedVillageSave } from './placement-save-repair.mjs';
 import { openVillagePlacementStage, openVillagePlacementStageForPlans } from './placement-stage.mjs';
+import { openManual14ConstructionWorldStorage } from './manual14-construction-world-storage.mjs';
 import { prepareCityRoadPlacement, prepareTownRoadPlacement, prepareVillageRoadPlacement } from './road-placement.mjs';
 import { inspectCombinedVillagePlacement, placeCombinedVillageCohort, placeCombinedVillagePaving } from './service-placement.mjs';
 import { describeProceduralSettlement } from './settlement-identity.mjs';
@@ -16,13 +17,15 @@ const roadBySettlement = {
   city: prepareCityRoadPlacement,
 };
 
-export function prepareSurveyedRoadPlacement({ survey, world, storage, retainNaturalApproaches, verifyNavigation, isReserved = () => false }) {
+export function prepareSurveyedRoadPlacement({ survey, world, storage, retainNaturalApproaches, verifyNavigation,
+  expandedManual14Store, isReserved = () => false }) {
   const reservations = survey.plots.map(({ candidate }) => hearthPlotReservation(candidate));
   const oasisApproach = new Set(survey.oasisAccess?.route.map(([x, , z]) => x + ',' + z));
   const reserved = (x, z) => isReserved(x, z) || oasisApproach.has(x + ',' + z) || reservations.some(check => check(x, z));
   const prepare = roadBySettlement[survey.site.classification];
   const plan = prepare({ getWorld: () => world, storage, site: survey.site,
-    plots: survey.plots.map(({ candidate }) => candidate.plan), routes: survey.links, reserved, retainNaturalApproaches, verifyNavigation });
+    plots: survey.plots.map(({ candidate }) => candidate.plan), routes: survey.links, reserved,
+    retainNaturalApproaches, verifyNavigation, expandedManual14Store });
   return { plan, reserved };
 }
 
@@ -38,13 +41,14 @@ function prepareSettlementRoad({ scope, record, survey, isReserved, verifyNaviga
   const { stage } = openVillagePlacementStageForPlans(record, scope, plans);
   if (!stage) return { ok: false, state: 'unmatched-stage' };
   const storage = readback?.storage ?? draftVillagePlacementStorage(scope.seed, stage.staged);
+  const expandedManual14Store = readback?.expandedManual14Store;
   const { world, source } = readback?.reopened ?? openM2World(storage, planM2WorldChoice(String(scope.seed)));
   if (source !== 'primary' || world.base.generationProfile?.generator !== scope.generator)
     return { ok: false, state: 'unsaved-source' };
   mountSettlementConstruction(world, storage, { includePack3: Object.hasOwn(stage.staged, 'pack3'),
-    allowCompactPack1: readback?.allowCompactPack1 ?? allowCompactPack1 });
+    allowCompactPack1: readback?.allowCompactPack1 ?? allowCompactPack1, expandedManual14Store });
   const { plan } = prepareSurveyedRoadPlacement({ survey, world, storage, retainNaturalApproaches: true,
-    verifyNavigation, isReserved });
+    verifyNavigation, isReserved, expandedManual14Store });
   return plan.ok ? Object.freeze({ ok: true, record: plan.record }) : plan;
 }
 
@@ -92,7 +96,7 @@ export function prepareProceduralSettlementRegion(host, scheduling) {
 // Run before admitting a normal gameplay lease for this slot.
 async function prepareSettlementRegion({
   storage, indexedDB, locks, verifyWriteAuthority, buildHearthsDoorSuccessor, verifyPavedNavigation = false,
-  verifyServices, ...surveyOptions
+  verifyServices, manual14Expansion, ...surveyOptions
 }, scheduling, reviewed) {
   const { getWorld, regionX, regionZ, catalog } = surveyOptions;
   const world = getWorld();
@@ -115,7 +119,10 @@ async function prepareSettlementRegion({
     let materializer;
     try {
       materializer = await prepareSettlementMaterializer({ world, survey, catalog, buildHearthsDoorSuccessor });
-      draft = materializer.stage(mountainV8Storage(storage), verified => { readback = verified; });
+      const scopedStorage = mountainV8Storage(storage);
+      const capture = verified => { readback = verified; };
+      draft = manual14Expansion ? await materializer.stageExpanded(scopedStorage, manual14Expansion, capture) :
+        materializer.stage(scopedStorage, capture);
     } catch (error) {
       if (!surveyOptions.retryObstructedLayouts || !(error instanceof SettlementLayoutRefusal)) throw error;
       return { ok: false, state: 'construction-layout-refused', reason: error.message,
@@ -128,11 +135,14 @@ async function prepareSettlementRegion({
     if (verifyServices) {
       const { stage } = openVillagePlacementStage(road.record, draft.scope);
       const snapshot = draftVillagePlacementStorage(draft.scope.seed, stage.staged);
-      const reopened = openM2World(snapshot, planM2WorldChoice(String(draft.scope.seed)));
+      const store = readback?.expandedManual14Store;
+      const port = store ? openManual14ConstructionWorldStorage(snapshot, { ...draft.scope,
+        constructionFence: stage.staged.constructionFence[0], manual14: stage.staged.manual14 }) : snapshot;
+      const reopened = openM2World(port, planM2WorldChoice(String(draft.scope.seed)), { authoredTerrain: world.base.authoredTerrain });
       if (reopened.source !== 'primary' || reopened.world.base.generationProfile?.generator !== draft.scope.generator)
         return { ok: false, state: 'unsaved-source' };
-      mountSettlementConstruction(reopened.world, snapshot, { includePack3: Object.hasOwn(stage.staged, 'pack3'),
-        allowCompactPack1: readback?.allowCompactPack1 });
+      mountSettlementConstruction(reopened.world, port, { includePack3: Object.hasOwn(stage.staged, 'pack3'),
+        allowCompactPack1: readback?.allowCompactPack1, expandedManual14Store: store });
       const services = await verifyServices(reopened.world, survey.site, stage.plots, survey.plots);
       if (services?.ok !== true) return { ok: false, ...services, state: 'incomplete-settlement-services' };
     }
@@ -156,7 +166,7 @@ async function prepareSettlementRegion({
   preview ??= await previewLayout(survey);
   if (!preview.ok) return preview;
   const { cohort, materializer, draft, road } = preview;
-  const writeNative = reviewed ? storage => {
+  const writeNative = reviewed || manual14Expansion ? storage => {
     const { stage } = openVillagePlacementStage(draft.record, draft.scope);
     if (!stage || !writeReviewedVillageSave(storage, stage)) throw Error('Reviewed settlement source changed');
   } : materializer.writeNative;

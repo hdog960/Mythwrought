@@ -3693,7 +3693,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         canvas.dataset.ordinaryVillagePhase='surveying';
       }
       const ready=deferred?.ready??await generation.prepareExploredSettlement({...rules,...region,getWorld:()=>world,storage:rawStorage,
-        indexedDB:rawDatabase,locks:navigator.locks,verifyWriteAuthority:matches});
+        indexedDB:rawDatabase,locks:navigator.locks,verifyWriteAuthority:matches,manual14Expansion:lease.expandedManual14});
       if(!current())return;
       if(ready.state!=='ready'){
         if(loopback)canvas.dataset.ordinaryVillagePhase=ready.state;
@@ -3726,7 +3726,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             async beforePlacement(){
               const {inspectCombinedVillagePlacement}=await import('./civilization/service-placement.mjs');
               const status=await inspectCombinedVillagePlacement({indexedDB:rawDatabase,identity:scope,isCurrent:matches});
-              return status.ok&&status.state==='empty'&&matches(scope)&&storeOrdinarySettlementLocation(localStorage,location);
+              return status.ok&&status.state==='empty'&&matches(scope)&&storeOrdinarySettlementLocation(ordinaryStorage,location);
             },
           });
         }catch(error){failure=error;}

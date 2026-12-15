@@ -3,6 +3,7 @@ import { createHearthRoofScreen } from './hearth-materializer.mjs';
 import { withReviewedSettlementStartup } from './placement-owner.mjs';
 import { villagePlacementStageScope } from './placement-stage.mjs';
 import { createCityPlotBudgetScreen } from './settlement-materializer.mjs';
+import { MANUAL14_EXPANDED_MAX_ROWS } from '../builder-assets/manual14-expanded-documents.mjs';
 import { createRegionalBearingReader, proceduralSettlementSites, readSettlementPlotBearing,
   settlementBiomeAt, settlementRegionAt } from './site-discovery.mjs';
 
@@ -26,7 +27,7 @@ export function observeOrdinarySettlementRegion(world, pose, isResident) {
 /** Draft on the active terrain. A later exclusive owner commits the original pair. */
 export async function prepareExploredSettlement({
   getWorld, regionX, regionZ, catalog, residentCapacity, buildHearthsDoorSuccessor,
-  storage, indexedDB, locks, verifyWriteAuthority, acceptsSite, verifyServices,
+  storage, indexedDB, locks, verifyWriteAuthority, acceptsSite, verifyServices, manual14Expansion,
 }, scheduling) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'unsuitable-site' };
@@ -39,13 +40,14 @@ export async function prepareExploredSettlement({
   const openBearing = hasRegionalAlternates ? createRegionalBearingReader(world, regionX, regionZ, site.biome) : null;
   const screenPoses = site.biome !== 'desert' || site.classification !== 'village';
   const plotBudget = site.classification === 'city' ? createCityPlotBudgetScreen(catalog, buildHearthsDoorSuccessor,
-    { allowCompactPack1: world.manual14Layer?.allowCompactPack1 === true }) :
+    { allowCompactPack1: world.manual14Layer?.allowCompactPack1 === true,
+      ...(manual14Expansion && { manual14Capacity: MANUAL14_EXPANDED_MAX_ROWS }) }) :
     screenPoses ? createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) : null;
   let approachRefusal = false, footingRefusal = false, foundationBudgetRefusal = false;
   const prepareAt = (siteCandidate, budget = plotBudget, widerForestDistricts = false, terrain = {}) =>
     prepareProceduralSettlementRegion({
       getWorld, regionX, regionZ, siteCandidate, catalog, residentCapacity, buildHearthsDoorSuccessor,
-      storage, indexedDB, locks, verifyWriteAuthority, isGeographicallyEligible: entry => entry.biome === site.biome,
+      storage, indexedDB, locks, verifyWriteAuthority, manual14Expansion, isGeographicallyEligible: entry => entry.biome === site.biome,
       rankExactVillageFoundations: screenPoses,
       ...(budget ? { verifyPlot: budget.verifyPlot, screenPlotPose: budget.screenPose ?? budget.verifyPose } : {}), verifyServices,
       ...(openBearing ? { observeBearingColumn: openBearing() } : {}),

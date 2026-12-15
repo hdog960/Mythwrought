@@ -1,7 +1,9 @@
 import { matchesPack3OverlayGeneration } from '../builder-assets/pack3-live.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../manual-biomes/m2-runtime-bridge.mjs';
 import { withVillagePlacementOwner } from './placement-owner.mjs';
-import { bindVillagePack3Save, draftVillagePlacementStorage, readVillagePlacementSave } from './placement-save-repair.mjs';
+import { bindVillagePack3Save, draftVillagePlacementStorage, readVillagePlacementSave, writeReviewedVillageSave }
+  from './placement-save-repair.mjs';
+import { openManual14ConstructionWorldStorage } from './manual14-construction-world-storage.mjs';
 import { encodeVillagePlacementStage, openVillagePlacementStage } from './placement-stage.mjs';
 import { mountSettlementConstruction } from './settlement-materializer.mjs';
 import { SettlementLayoutRefusal } from './settlement-fit.mjs';
@@ -10,13 +12,18 @@ import { verifyPavedVillageConnections } from './village-connection.mjs';
 import { paveVillageRoad, prepareCityRoad, prepareTownRoad, prepareVillageRoad } from './village-road.mjs';
 import { BLOCK } from '../voxel.mjs';
 
-const writeRoad = (storage, scope, cells, roof, verifyRoutes, constructionOwners) => {
+const writeRoad = (storage, scope, cells, roof, verifyRoutes, constructionOwners, snapshot) => {
   if (!roof.matches(storage)) return { ok: false };
-  const { world, base, source } = openM2World(storage, planM2WorldChoice(String(scope.seed)));
+  const expanded = constructionOwners?.expandedManual14Store;
+  const port = expanded ? openManual14ConstructionWorldStorage(storage, { ...scope,
+    constructionFence: snapshot.constructionFence[0], manual14: snapshot.manual14, hasWriteAuthority: () => true }) : storage;
+  const { world, base, source } = openM2World(port, planM2WorldChoice(String(scope.seed)),
+    { authoredTerrain: constructionOwners?.authoredTerrain });
+  const mounted = expanded && mountSettlementConstruction(world, port, constructionOwners);
   if (source !== 'primary' || base.generationProfile?.generator !== scope.generator || !paveVillageRoad(world, cells))
     return { ok: false };
   if (verifyRoutes) {
-    const construction = mountSettlementConstruction(world, storage, constructionOwners);
+    const construction = mounted || mountSettlementConstruction(world, port, constructionOwners);
     const navigation = verifyPavedVillageConnections(world, verifyRoutes);
     if (!navigation.ok) return { ok: false, navigation };
     try { construction.validateUpperFurnishings(); }
@@ -29,9 +36,9 @@ const writeRoad = (storage, scope, cells, roof, verifyRoutes, constructionOwners
     if (!roof.matches(storage)) throw Error('Paving construction source changed');
   };
   const saves = {
-    getItem: key => storage.getItem(key),
-    setItem(key, bytes) { requireRoof(); storage.setItem(key, bytes); },
-    removeItem(key) { requireRoof(); storage.removeItem(key); },
+    getItem: key => port.getItem(key),
+    setItem(key, bytes) { requireRoof(); port.setItem(key, bytes); },
+    removeItem(key) { requireRoof(); port.removeItem(key); },
   };
   const result = saveM2World(saves, world);
   return roof.matches(storage) ? result : { ok: false };
@@ -40,6 +47,10 @@ const writeRoad = (storage, scope, cells, roof, verifyRoutes, constructionOwners
 export function writeStagedVillagePaving(storage, scope, record) {
   const { stage } = openVillagePlacementStage(record, scope);
   if (!stage?.road) throw Error('The exact village paving could not be applied');
+  if (Object.hasOwn(stage.before, 'constructionFence')) {
+    if (!writeReviewedVillageSave(storage, stage)) throw Error('The fenced village paving could not be applied');
+    return;
+  }
   const roof = bindVillagePack3Save(storage, scope.seed, stage.before.pack3 ?? [null, null]);
   if (!writeRoad(storage, scope, stage.road, roof).ok) throw Error('The exact village paving could not be applied');
 }
@@ -95,7 +106,7 @@ export function prepareVillageBridgePlacement({ getWorld, storage, site, start, 
 }
 
 function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, routes, reserved, plots,
-  retainNaturalApproaches, verifyNavigation = false },
+  retainNaturalApproaches, verifyNavigation = false, expandedManual14Store },
   extendExistingStreet = false) {
   const world = getWorld(), { seed } = world;
   const scope = Object.freeze({ site: site.id, seed, generator: world.base.generationProfile?.generator });
@@ -103,7 +114,8 @@ function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, rou
   if (!plan) return { ok: false, state: 'road-preflight' };
   const roof = bindVillagePack3Save(storage, seed);
   const includePack3 = Boolean(world.pack3Runtime?.size()) || roof.bytes.some(bytes => bytes !== null);
-  const saveOwners = { includePack3, allowCompactPack1: world.manual14Layer?.allowCompactPack1 === true };
+  const saveOwners = { includePack3, includeConstructionFence: Boolean(expandedManual14Store), expandedManual14Store,
+    authoredTerrain: world.base.authoredTerrain, allowCompactPack1: world.manual14Layer?.allowCompactPack1 === true };
   const before = readVillagePlacementSave(storage, seed, saveOwners);
   const pack2 = world.pack2Snapshot();
   if (before.base[0] !== JSON.stringify(world.save()) ||
@@ -112,7 +124,7 @@ function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, rou
   if (!roof.matches(storage) || includePack3 && !matchesPack3OverlayGeneration(world.pack3Runtime, roof.bytes[0]))
     return { ok: false, state: 'unsaved-source' };
   const staging = draftVillagePlacementStorage(seed, before);
-  const result = writeRoad(staging, scope, plan.cells, roof, verifyNavigation ? routes ?? [route] : undefined, saveOwners);
+  const result = writeRoad(staging, scope, plan.cells, roof, verifyNavigation ? routes ?? [route] : undefined, saveOwners, before);
   if (result.navigation) return { ok: false, state: 'road-navigation', ...result.navigation };
   if (!result.ok) return { ok: false, state: 'road-staging',
     ...(result.sectionKey && { sectionKey: result.sectionKey, reason: result.reason }) };
@@ -130,7 +142,9 @@ function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, rou
       verifyWriteAuthority: identity => verifyWriteAuthority(identity) === true && sameSource() }, async owner => {
       if (!isCurrent()) return { ok: false, state: 'stale-road' };
       const result = await owner.prepare(record);
-      return result.state === 'prior' ? owner.apply(writes => writeRoad(writes, scope, plan.cells, roof)) : result;
+      return result.state === 'prior' ? owner.apply(writes => expandedManual14Store ?
+        writeReviewedVillageSave(writes, { ...scope, before, staged, road: plan.cells }) :
+        writeRoad(writes, scope, plan.cells, roof)) : result;
     });
   }
   return Object.freeze({ ok: true, record, ...(extension ? { extension } : {}), place });
