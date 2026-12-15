@@ -10,10 +10,12 @@ import { describeProceduralSettlement, settlementLandmarkId } from '../src/civil
 import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
 const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath, CIV_CITY_BATH_PROFILE: directory,
-  CIV_CITY_BATH_REPORT: output, CIV_CITY_BATH_RELEASE: release } = process.env;
+  CIV_CITY_BATH_REPORT: output, CIV_CITY_BATH_RELEASE: release, CIV_CITY_BATH_STOCK_PROOF: stockProof } = process.env;
 const [mode, ...extra] = process.argv.slice(2);
 const preflight = mode === '--native-preflight';
-assert.ok(!extra.length && (!mode || preflight));
+const independentCold = mode === '--independent-cold';
+assert.ok(!extra.length && (!mode || preflight || independentCold));
+assert.ok(Boolean(stockProof) === independentCold && (!stockProof || stockProof !== output));
 assert.ok(preflight || directory && output && release && /^http:\/\/127\.0\.0\.1:\d+\/$/.test(origin));
 const canonicalId = 'r1:bathhouse:desert:large:002';
 const sourceVersion = '603cce996b46dd0a7726872d5c9140f0d9c625e87fe61c29a573e3e0e0088fce';
@@ -46,11 +48,21 @@ if (preflight) {
   console.log(JSON.stringify({ ...report, publicCell: native.visitor, mountedFixture: native.mountedFixture, paidStockActions: 0 }));
   process.exit(0);
 }
+const terminalStockStage = 'original Sirocco stock bathing court served and recovered offline at scoped Ochrekeep City';
+const stockBytes = independentCold && await readFile(stockProof);
+const stock = stockBytes && JSON.parse(stockProof.endsWith('.gz') ? gunzipSync(stockBytes) : stockBytes);
+if (stock) {
+  assert.deepEqual([stock.stage, stock.scope, stock.original, stock.receipts, stock.release, stock.errors],
+    [terminalStockStage, scope, native.plot, report.receipts, release, []]);
+  assert.ok(stock.action.once && stock.landmark && stock.cold.offline && stock.cold.exactLandmark && stock.cold.exactReceipts);
+  assert.equal(stock.cold.commerceActions, 0);
+}
 const remnant = await readdir(directory).catch(error => {
   if (error.code === 'ENOENT') return [];
   throw error;
 });
-assert.deepEqual(remnant, [], 'Use a fresh disposable Sirocco profile for the first stock action');
+if (independentCold) assert.ok(remnant.length, 'Cold readback requires the installed Sirocco profile');
+else assert.deepEqual(remnant, [], 'Use a fresh disposable Sirocco profile for the first stock action');
 const { chromium } = createRequire(import.meta.url)('playwright');
 const context = await chromium.launchPersistentContext(directory, { executablePath, viewport: { width: 668, height: 375 },
   isMobile: true, hasTouch: true });
@@ -84,7 +96,38 @@ async function readSaved() {
       landmark: map ? JSON.parse(map).marks.find(row => row.id === key) ?? null : null };
   }, { scope, key: landmarkId });
 }
-try {
+async function assertCold(used, worker) {
+  await wait(() => !navigator.onLine && document.querySelector('#scene').dataset.mobWriter === 'active');
+  assert.deepEqual(await readSaved(), used);
+  await wait(({ site, id, registrationRevision, placementRevision }) => {
+    const current = window.__mythwroughtTest?.ordinaryVillageWorkday('bath-attendant', site);
+    return current?.id === id && current.registrationRevision === registrationRevision && current.placementRevision === placementRevision;
+  }, { site: scope.site, id: worker.id, registrationRevision: worker.registrationRevision, placementRevision: worker.placementRevision });
+  const { glError, contextLost } = await page.evaluate(() => window.__mythwroughtTest.mobAcceptanceSnapshot());
+  assert.deepEqual([glError, contextLost, report.errors], [0, false, []]);
+  report.cold = { offline: true, exactLandmark: true, exactReceipts: true, ledgerSha256: sha(used.ledger),
+    commerceActions: 0, glError, contextLost };
+}
+async function readIndependentCold() {
+  report.stage = 'read the original Sirocco landmark and staffed service in a separate offline context';
+  await save();
+  const launch = new URL('?alpha-preview&civ-sirocco-independent-cold=1', origin);
+  await context.setOffline(true);
+  assert.ok((await page.goto(launch.href, { waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
+  assert.equal(report.release, release);
+  await wait(({ seed, generator }) => {
+    const game = window.__mythwroughtTest, profile = game?.fourBiomeProfile();
+    return !navigator.onLine && profile?.seed === seed && profile.generator === generator && game.ordinarySettlementStatus().saveLease;
+  }, scope);
+  const used = await readSaved();
+  assert.deepEqual([used.receipts, used.landmark, sha(used.ledger)], [stock.receipts, stock.landmark, stock.cold.ledgerSha256]);
+  await assertCold(used, stock.worker);
+  report.landmark = used.landmark;
+  report.independentCold = { stockProofSha256: sha(stockBytes), bathReplayed: false, commerceReplayed: false, exactWorker: stock.worker.id };
+  report.stage = 'original Sirocco bathing landmark and attendant recovered in a separate offline context';
+}
+async function runStock() {
   report.stage = 'install the exact private Sirocco release';
   await save();
   const blank = new URL('native-stage-start', origin).href;
@@ -155,18 +198,12 @@ try {
   report.landmark = used.landmark;
   await save();
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
-  await wait(() => !navigator.onLine && document.querySelector('#scene').dataset.mobWriter === 'active');
-  assert.deepEqual(await readSaved(), used);
-  await wait(({ site, id, registrationRevision, placementRevision }) => {
-    const current = window.__mythwroughtTest?.ordinaryVillageWorkday('bath-attendant', site);
-    return current?.id === id && current.registrationRevision === registrationRevision && current.placementRevision === placementRevision;
-  }, { site: scope.site, id: report.worker.id, registrationRevision: report.worker.registrationRevision,
-    placementRevision: report.worker.placementRevision });
-  const { glError, contextLost } = await page.evaluate(() => window.__mythwroughtTest.mobAcceptanceSnapshot());
-  assert.deepEqual([glError, contextLost, report.errors], [0, false, []]);
-  report.cold = { offline: true, exactLandmark: true, exactReceipts: true, ledgerSha256: sha(used.ledger),
-    commerceActions: 0, glError, contextLost };
-  report.stage = 'original Sirocco stock bathing court served and recovered offline at scoped Ochrekeep City';
+  await assertCold(used, report.worker);
+  report.stage = terminalStockStage;
+}
+try {
+  if (independentCold) await readIndependentCold();
+  else await runStock();
 } catch (error) {
   report.failure = error.message;
   throw error;
