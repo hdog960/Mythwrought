@@ -76,7 +76,7 @@ Use `evidence … --cache <directory>` only when archive bytes are required. It 
 
 ## Release and publication
 
-For repeated installed checks, generate and check the existing stage cache manifest, then run `node tools/devkit/materialize-stage.mjs STAGE_DIRECTORY --reuse=IMMUTABLE_PREVIOUS_STAGE` from the candidate checkout. The command verifies every destination file and reports the exact manifest digest. Keep the stage directories immutable so later candidates can share verified files. Give concurrent Chromium runs separate disposable profiles.
+For repeated installed checks, generate and check the existing stage cache manifest, then run `node tools/devkit/materialize-stage.mjs STAGE_DIRECTORY --reuse=IMMUTABLE_PREVIOUS_STAGE` from the candidate checkout. The command verifies every destination file and reports the exact manifest digest. It copies writable files from older stages before sealing them, and shares only read-only files whose bytes verify. If a previous file has drifted it verifies a fresh copy from the candidate checkout. Give concurrent Chromium runs separate disposable profiles.
 
 Use the existing integration queue to agree on the repository, expected base and head, affected owners, exact qualification inputs and creator decision. A coordinated release verifies one normal Create World, historical save and generator compatibility, shared height and owner budgets, actual installed upgrade and rollback, exact asset inventory and offline cold boot. Run the current manifest validator and the applicable real browser fixtures. Review the required aggregate and any manual gates. Keep the expected head and protected refs in the decision and recheck them immediately before any separately authorized merge.
 

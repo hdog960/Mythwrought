@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdtemp, readFile, rm, rmdir, writeFile } from 'node:fs/promises';
+import { link, mkdir, mkdtemp, readFile, rm, rmdir, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -46,6 +46,44 @@ test('materialized stages carry both network recovery assets without changing th
       recoverySha256: sha(recovery), recoveryModuleSha256: sha(module) });
     assert.deepEqual(await Promise.all(['recover.html', 'recover.mjs', 'nonblock-stage-assets.json']
       .map(file => readFile(join(candidate, file), 'utf8'))), [recovery, module, manifest]);
+  } finally { await rm(root, { recursive: true }); }
+});
+
+test('stage reuse isolates writable aliases and replaces corrupted previous assets', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'mw-devkit-stage-reuse-'));
+  const source = fileURLToPath(new URL('../../tools/devkit/materialize-stage.mjs', import.meta.url));
+  const legacy = join(root, 'legacy'), sealed = join(root, 'sealed'), next = join(root, 'next');
+  const manifestName = 'nonblock-stage-assets.json';
+  const original = '<html>Verified</html>';
+  const worker = 'const verified = true;';
+  const sha = value => createHash('sha256').update(value).digest('hex');
+  const manifest = JSON.stringify({ version: '20261215-v1282', assets: {
+    './': sha(original), './worker.mjs': sha(worker),
+  } });
+  const run = (destination, prior) => {
+    const result = spawnSync(process.execPath, [source, destination, '--reuse=' + prior], { cwd: root, encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    return JSON.parse(result.stdout);
+  };
+  try {
+    await mkdir(legacy);
+    await Promise.all([
+      writeFile(join(root, manifestName), manifest),
+      writeFile(join(root, 'index.html'), original),
+      writeFile(join(root, 'worker.mjs'), worker),
+      writeFile(join(legacy, manifestName), manifest),
+      writeFile(join(legacy, 'worker.mjs'), 'Edited old package'),
+    ]);
+    await link(join(root, 'index.html'), join(legacy, 'index.html'));
+    const initial = run(sealed, legacy);
+    assert.deepEqual([initial.linked, initial.copied], [0, 2]);
+    await writeFile(join(root, 'index.html'), 'New checkout content');
+    assert.equal(await readFile(join(legacy, 'index.html'), 'utf8'), 'New checkout content');
+    assert.equal(await readFile(join(sealed, 'index.html'), 'utf8'), original);
+    assert.equal(await readFile(join(sealed, 'worker.mjs'), 'utf8'), worker);
+    const reused = run(next, sealed);
+    assert.deepEqual([reused.linked, reused.copied], [2, 0]);
+    assert.equal(await readFile(join(next, 'index.html'), 'utf8'), original);
   } finally { await rm(root, { recursive: true }); }
 });
 

@@ -1,6 +1,6 @@
 import { constants } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { copyFile, lstat, link, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { chmod, copyFile, lstat, link, mkdir, mkdtemp, readFile, rename, rm, unlink, writeFile } from 'node:fs/promises';
 import { basename, dirname, resolve } from 'node:path';
 
 const [arg, priorArg, ...extra] = process.argv.slice(2);
@@ -23,6 +23,30 @@ const previousAssets = prior ? JSON.parse(await readFile(resolve(prior, manifest
 if (await lstat(stage).then(() => true, error => { if (error.code !== 'ENOENT') throw error; return false; }))
   throw Error('The stage directory already exists');
 
+const copy = (source, target) => copyFile(source, target, constants.COPYFILE_FICLONE | constants.COPYFILE_EXCL);
+async function reuseAsset(source, target, sha) {
+  const stat = await lstat(source).catch(error => {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  });
+  if (!stat?.isFile()) return null;
+  let shared = false;
+  // Writable legacy stages may share inodes with their source checkout.
+  if ((stat.mode & 0o222) === 0) {
+    try {
+      await link(source, target);
+      shared = true;
+    } catch (error) {
+      if (!['EXDEV', 'EPERM', 'ENOTSUP', 'EMLINK'].includes(error.code)) throw error;
+    }
+  }
+  if (!shared) await copy(source, target);
+  const bytes = await readFile(target);
+  if (digest(bytes) === sha) return { bytes, shared };
+  await unlink(target);
+  return null;
+}
+
 const temporary = await mkdtemp(resolve(dirname(stage), '.' + basename(stage) + '-'));
 let linked = 0, copied = 0, assetBytes = 0;
 let recoverySha256, recoveryModuleSha256;
@@ -32,23 +56,20 @@ try {
       const relative = path === './' ? 'index.html' : path;
       const target = resolve(temporary, relative);
       const reusable = prior && previousAssets[path] === sha;
-      const source = resolve(reusable ? prior : '.', relative);
       await mkdir(dirname(target), { recursive: true });
-      let shared = false;
-      if (reusable) {
-        try {
-          await link(source, target);
-          shared = true;
-        } catch (error) {
-          if (!['EXDEV', 'EPERM', 'ENOTSUP', 'EMLINK'].includes(error.code)) throw error;
-        }
+      const reused = reusable ? await reuseAsset(resolve(prior, relative), target, sha) : null;
+      let bytes = reused?.bytes;
+      if (!reused) {
+        await copy(resolve(relative), target);
+        bytes = await readFile(target);
+        if (digest(bytes) !== sha) throw Error('Stage asset bytes differ from the manifest: ' + path);
       }
-      if (!shared) await copyFile(source, target, constants.COPYFILE_FICLONE | constants.COPYFILE_EXCL);
-      const bytes = await readFile(target);
-      if (digest(bytes) !== sha) throw Error('Stage asset bytes differ from the manifest: ' + path);
       assetBytes += bytes.byteLength;
-      if (shared) linked++;
-      else copied++;
+      if (reused?.shared) linked++;
+      else {
+        await chmod(target, 0o444);
+        copied++;
+      }
     }));
     const failed = batch.find(result => result.status === 'rejected');
     if (failed) throw failed.reason;
@@ -69,13 +90,13 @@ try {
       const moduleCached = Object.hasOwn(assets, './recover.mjs');
       const module = await readFile(moduleCached ? moduleTarget : 'recover.mjs');
       if (!module.length) throw Error('Stage recovery module is empty');
-      if (!cached) await writeFile(target, recovery, { flag: 'wx' });
-      if (!moduleCached) await writeFile(moduleTarget, module, { flag: 'wx' });
+      if (!cached) await writeFile(target, recovery, { flag: 'wx', mode: 0o444 });
+      if (!moduleCached) await writeFile(moduleTarget, module, { flag: 'wx', mode: 0o444 });
       recoverySha256 = digest(recovery);
       recoveryModuleSha256 = digest(module);
     }
   }
-  await writeFile(resolve(temporary, manifestName), manifest, { flag: 'wx' });
+  await writeFile(resolve(temporary, manifestName), manifest, { flag: 'wx', mode: 0o444 });
   await rename(temporary, stage);
 } catch (error) {
   await rm(temporary, { recursive: true, force: true });
