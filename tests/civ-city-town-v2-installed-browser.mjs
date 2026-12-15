@@ -10,14 +10,15 @@ import { worldSlotKey } from '../src/seeds.mjs';
 import { openManual14CityTownReceipts } from '../tools/civilization/inspect-manual14-city-town-receipts.mjs';
 import { walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 
-const [output, mode, priorPath, ...extra] = process.argv.slice(2);
+const [output, mode, priorPath, placedPath, ...extra] = process.argv.slice(2);
 const preflight = mode === '--preflight';
 const stockEdit = mode === '--stock-edit';
 const resumeEdit = mode === '--resume-edit';
+const resumeMine = mode === '--resume-mine';
 const missingFence = mode === '--missing-fence';
-const continuation = resumeEdit || missingFence;
+const continuation = resumeEdit || resumeMine || missingFence;
 assert.ok(output && !extra.length && (mode === undefined || preflight || stockEdit || continuation) &&
-  Boolean(priorPath) === continuation);
+  Boolean(priorPath) === continuation && Boolean(placedPath) === resumeMine);
 const { VEILREACH_ORIGIN: origin, CIV_CITY_TOWN_V2_PROFILE: profile, CIV_CITY_TOWN_V2_RELEASE: release,
   CIV_CITY_TOWN_V2_MANIFEST_SHA256: manifest, CIV_CITY_TOWN_V2_ORIGINAL_PROFILE: originalProfile,
   CHROMIUM_EXECUTABLE_PATH: executablePath } = process.env;
@@ -57,14 +58,22 @@ const expectedRoof = scopes[0].roof;
 const before = { ...receipt.before[0], constructionFence: [null] };
 const priorRaw = continuation && await readFile(priorPath);
 const prior = priorRaw && JSON.parse(priorRaw);
+const placedRaw = resumeMine && await readFile(placedPath);
+const priorPlace = placedRaw && JSON.parse(placedRaw);
 if (prior) {
   assert.deepEqual([prior.identity, prior.immutable?.release, prior.immutable?.manifest, prior.stage, prior.errors,
     prior.sunford.walked.completed.length, prior.town.walked.completed.length, prior.cold, prior.stockEdit],
   [identity, release, manifest, 'stock joint reviewed construction, scoped paved walks and separate cold worker verified',
     [], 4, 4, prior.first, undefined]);
 }
+if (priorPlace) {
+  assert.deepEqual([priorPlace.firstPassingRunSha256, priorPlace.immutable, priorPlace.continuation,
+    priorPlace.stockEdit.manualRevision, priorPlace.stockEdit.pack3],
+  [sha(priorRaw), prior.immutable, '--resume-edit', prior.cold.manualRevision + 1, prior.cold.pack3]);
+}
 const report = { identity, scopes: scopes.map(({ expectedPlots, ...scope }) => scope), expectedOwners: totalFinalOwnerRows,
   ...(prior && { firstPassingRunSha256: sha(priorRaw), continuation: mode }),
+  ...(priorPlace && { priorPlaceRunSha256: sha(placedRaw) }),
   stage: 'exact receipt and paving inputs verified', pendingCanonicalReview: true, errors: [] };
 await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
 if (preflight) process.exit(0);
@@ -108,15 +117,15 @@ async function launch(offline) {
   page.on('crash', () => report.errors.push('Browser renderer crashed'));
   if (offline) await context.setOffline(true);
 }
-async function boot(mode) {
+async function boot(mode, expectedManual = 2135) {
   const response = await page.goto(new URL('?alpha-preview&civ-city-town-v2=' + mode, origin).href, { waitUntil: 'domcontentloaded' });
   assert.equal(response?.fromServiceWorker(), true);
   assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), release);
-  await page.waitForFunction(({ seed, generator }) => {
+  await page.waitForFunction(({ seed, generator, expectedManual }) => {
     const game = window.__mythwroughtTest, profile = game?.fourBiomeProfile();
     return profile?.seed === seed && profile.generator === generator && game.ordinarySettlementStatus()?.saveLease &&
-      navigator.serviceWorker.controller && Number(document.querySelector('#scene').dataset.manual14PhysicalCount) === 2135;
-  }, identity, timeout);
+      navigator.serviceWorker.controller && Number(document.querySelector('#scene').dataset.manual14PhysicalCount) === expectedManual;
+  }, { ...identity, expectedManual }, timeout);
 }
 async function capture() {
   return page.evaluate(async ({ identity, scopes, historical }) => {
@@ -227,11 +236,11 @@ async function placeStockCell(before) {
   return { cell, after };
 }
 
-async function reopen(mode) {
+async function reopen(mode, expectedManual) {
   await context.close();
   context = null;
   await launch(true);
-  await boot(mode);
+  await boot(mode, expectedManual);
   return capture();
 }
 
@@ -246,11 +255,28 @@ async function runEditResume() {
   const { cell, after: placed } = await placeStockCell(pristine);
   report.stage = 'separate worker cold recovery reads the new exact owned cell';
   await save();
-  const placedCold = await reopen('edit-placed-cold');
+  const placedCold = await reopen('edit-placed-cold', 2136);
   assert.deepEqual(placedCold, placed);
   report.placedCold = checkReady(placedCold, 2136);
   assert.equal(await page.evaluate(cell => window.__mythwroughtTest.block(...cell), cell), 10);
 
+  await mineStockCell(cell, placed);
+}
+
+async function runMineResume() {
+  const { cell, ...expected } = priorPlace.stockEdit;
+  report.stage = 'separate worker cold recovery verifies the already committed stock Place';
+  await save();
+  await launch(true);
+  await boot('edit-already-placed', 2136);
+  const placed = await capture();
+  report.placedCold = checkReady(placed, 2136);
+  assert.deepEqual(report.placedCold, expected);
+  assert.equal(await page.evaluate(cell => window.__mythwroughtTest.block(...cell), cell), 10);
+  await mineStockCell(cell, placed);
+}
+
+async function mineStockCell(cell, placed) {
   report.stage = 'stock Mine removes only the new auxiliary Manual 1/4 cell';
   await save();
   await visit(scopes[1], false);
@@ -261,11 +287,11 @@ async function runEditResume() {
   await page.waitForFunction(cell => window.__mythwroughtTest.block(...cell) === 0, cell, timeout);
   const mined = await capture();
   const final = decodeManual14ExpandedDocument(mined.image.manual14[0], identity);
-  const original = decodeManual14ExpandedDocument(pristine.image.manual14[0], identity);
+  const original = decodeManual14ExpandedDocument(placed.image.manual14[1], identity);
   assert.equal(mined.image.manual14[1], placed.image.manual14[0]);
   assert.equal(final.revision, original.revision + 2);
   assert.deepEqual([final.pages, final.sources], [original.pages, original.sources]);
-  sameOutsideManual(pristine, mined);
+  sameOutsideManual(placed, mined);
   report.mined = checkReady(mined, 2135);
   report.stage = 'separate worker cold recovery reads the exact Mine outcome';
   await save();
@@ -381,7 +407,7 @@ async function runFirst() {
   report.stage = 'separate disconnected stock process reopens the exact joint construction';
   await save();
   await launch(true);
-  await boot('cold');
+  await boot('cold', stockEdit ? 2136 : 2135);
   const cold = await capture();
   assert.deepEqual(cold, expected);
   report.cold = checkReady(cold, stockEdit ? 2136 : 2135);
@@ -394,6 +420,7 @@ async function runFirst() {
 
 try {
   if (resumeEdit) await runEditResume();
+  else if (resumeMine) await runMineResume();
   else if (missingFence) await runMissingFence();
   else await runFirst();
 } catch (error) {
