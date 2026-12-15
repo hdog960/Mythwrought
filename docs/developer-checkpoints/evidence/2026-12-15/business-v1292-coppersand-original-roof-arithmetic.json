@@ -1,0 +1,619 @@
+{
+  "checkout": "8d5ae881130adedd81cd50e8852c11ea2063e64b",
+  "source": {
+    "id": "r1:house:desert:medium:016",
+    "version": "4455846fc7065e3f2ce84c8f2118092c0bdaebae556f4b6865aa6b69bcdab955",
+    "beds": [
+      {
+        "at": [
+          30,
+          1,
+          15
+        ],
+        "role": "furnishing",
+        "asset": "pack5:082",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "unresolved",
+          "bounds": null,
+          "reason": "pack5:082 physical AABB/support/rotation/load and save ABI pending central acceptance"
+        },
+        "room": "windcatcher-guest-quarters",
+        "variant": "wanderer-quilt"
+      },
+      {
+        "at": [
+          18,
+          1,
+          30
+        ],
+        "role": "furnishing",
+        "asset": "pack5:082",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "unresolved",
+          "bounds": null,
+          "reason": "pack5:082 physical AABB/support/rotation/load and save ABI pending central acceptance"
+        },
+        "room": "protected-sleeping-loggia",
+        "variant": "wanderer-quilt"
+      }
+    ],
+    "localRoofHeights": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "site": {
+    "id": "civ:surface-v1:-1763390187:0:-1",
+    "classification": "city",
+    "biome": "desert",
+    "center": [
+      510,
+      8,
+      -305
+    ],
+    "radius": 48,
+    "minY": 5,
+    "maxY": 13,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      3,
+      257,
+      258,
+      260,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "retained": [
+    {
+      "canonicalId": "r1:house:desert:medium:002",
+      "sourceVersion": "44cf4e2008c32dc16da4366ed5814ca6d09be7d002f424c83ec20b0349a6cc95",
+      "origin": [
+        487,
+        10,
+        -277
+      ],
+      "turns": 0,
+      "bounds": [
+        486,
+        -278,
+        505,
+        -261
+      ]
+    },
+    {
+      "canonicalId": "r2:market-square:desert:medium:04",
+      "sourceVersion": "24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38",
+      "origin": [
+        496,
+        10,
+        -191
+      ],
+      "turns": 2,
+      "bounds": [
+        495,
+        -192,
+        535,
+        -156
+      ]
+    },
+    {
+      "canonicalId": "r3:blacksmith:desert:medium:1",
+      "sourceVersion": "b613ecfcafdd6a8a65f4843c416fd7d3b5d63e782ae767ef66c89e02aef7ef2d",
+      "origin": [
+        477,
+        13,
+        -385
+      ],
+      "turns": 0,
+      "bounds": [
+        476,
+        -386,
+        498,
+        -365
+      ]
+    },
+    {
+      "canonicalId": "r4:civic-hall:desert:medium:01",
+      "sourceVersion": "0e9a93e319aebf03966844b0af09c992d42d7ef8154a3dafe04ec7559c375818",
+      "origin": [
+        480,
+        11,
+        -352
+      ],
+      "turns": 3,
+      "bounds": [
+        479,
+        -353,
+        506,
+        -326
+      ]
+    },
+    {
+      "canonicalId": "r4:library:desert:medium:04",
+      "sourceVersion": "b9335b98608840b38ba8324ca7152bca5aba92c59fc8e769e200c9742b3df520",
+      "origin": [
+        585,
+        11,
+        -516
+      ],
+      "turns": 0,
+      "bounds": [
+        584,
+        -517,
+        629,
+        -475
+      ]
+    },
+    {
+      "canonicalId": "r2:temple:desert:medium:03",
+      "sourceVersion": "02915ecd13b4a53e0048f1f0b67128841a5c19e243cd0107adc0c42abece9f98",
+      "origin": [
+        460,
+        10,
+        -260
+      ],
+      "turns": 0,
+      "bounds": [
+        459,
+        -261,
+        505,
+        -221
+      ]
+    },
+    {
+      "canonicalId": "r1:house:desert:large:017",
+      "sourceVersion": "e3477dacadd0066d64e8d6c7dc6b87ea7fa4b8ea48f96f0e77abd4823e360029",
+      "origin": [
+        554,
+        11,
+        -468
+      ],
+      "turns": 1,
+      "bounds": [
+        553,
+        -469,
+        602,
+        -424
+      ]
+    },
+    {
+      "canonicalId": "r1:house:desert:large:001",
+      "sourceVersion": "035a6ef0229702bde554376cb05ff06402f1fc2efcfaf94068c3fac5e41f6014",
+      "origin": [
+        488,
+        11,
+        -117
+      ],
+      "turns": 1,
+      "bounds": [
+        487,
+        -118,
+        533,
+        -63
+      ]
+    },
+    {
+      "canonicalId": "r1:house:desert:large:012",
+      "sourceVersion": "68e2e9f4a419a93f9984f5469b1872deac1732d3e188a0668919ade3e9502c89",
+      "origin": [
+        502,
+        10,
+        -319
+      ],
+      "turns": 1,
+      "bounds": [
+        501,
+        -320,
+        554,
+        -280
+      ]
+    },
+    {
+      "canonicalId": "r1:house:desert:large:013",
+      "sourceVersion": "84804de0a1a0978e241d8e4c8db3a0899211882ad4944092f63e09f3c2b5870d",
+      "origin": [
+        295,
+        9,
+        -334
+      ],
+      "turns": 1,
+      "bounds": [
+        294,
+        -335,
+        333,
+        -277
+      ]
+    },
+    {
+      "canonicalId": "r2:bookshop:desert:medium:04",
+      "sourceVersion": "dbe37159a5fe73dd0833c60b169f5e7d680533f0f1a63fb29b6f3ad411f7be27",
+      "origin": [
+        668,
+        10,
+        -436
+      ],
+      "turns": 0,
+      "bounds": [
+        667,
+        -437,
+        703,
+        -396
+      ]
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:011",
+      "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+      "origin": [
+        685,
+        9,
+        -197
+      ],
+      "turns": 2,
+      "bounds": [
+        684,
+        -198,
+        716,
+        -157
+      ]
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:010",
+      "sourceVersion": "36770197b6debcb95140b6f3c8c6b39d0031c56874f15b0a5435be211e6ce2fc",
+      "origin": [
+        426,
+        9,
+        -335
+      ],
+      "turns": 0,
+      "bounds": [
+        425,
+        -336,
+        466,
+        -301
+      ]
+    },
+    {
+      "canonicalId": "r2:jeweler:desert:medium:04",
+      "sourceVersion": "06f39e12bcbcbdfbc50613758d4cf6001bdbec6f12ec7354ae4d7cd1454d3463",
+      "origin": [
+        413,
+        8,
+        -291
+      ],
+      "turns": 0,
+      "bounds": [
+        412,
+        -292,
+        449,
+        -256
+      ]
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:018",
+      "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+      "origin": [
+        515,
+        9,
+        -378
+      ],
+      "turns": 3,
+      "bounds": [
+        514,
+        -379,
+        543,
+        -331
+      ]
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:014",
+      "sourceVersion": "30803a4ee222d920a6478970ff142489fc2ad710215da89616ba6ce1b6aed978",
+      "origin": [
+        372,
+        13,
+        -336
+      ],
+      "turns": 0,
+      "bounds": [
+        371,
+        -337,
+        414,
+        -299
+      ]
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:015",
+      "sourceVersion": "b256f2e8b47e266823c8c33e2ceec5c7d4c23a42524473cb0745fb31105744e2",
+      "origin": [
+        515,
+        13,
+        -224
+      ],
+      "turns": 1,
+      "bounds": [
+        514,
+        -225,
+        559,
+        -193
+      ]
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:019",
+      "sourceVersion": "d2d49f26517d9c94aa7b74225de49e63c9963f437924bbd2514b3a997904ee0b",
+      "origin": [
+        567,
+        12,
+        -365
+      ],
+      "turns": 0,
+      "bounds": [
+        566,
+        -366,
+        605,
+        -324
+      ]
+    }
+  ],
+  "cohort": [
+    {
+      "id": "r1:house:desert:medium:016",
+      "version": "4455846fc7065e3f2ce84c8f2118092c0bdaebae556f4b6865aa6b69bcdab955",
+      "dimensions": [
+        39,
+        12,
+        38
+      ],
+      "beds": [
+        [
+          30,
+          1,
+          15
+        ],
+        [
+          18,
+          1,
+          30
+        ]
+      ],
+      "asset": "pack3:023",
+      "roofRows": 1157,
+      "prior": {
+        "state": "exception",
+        "report": "original-desert-v1172-residential-cohort-native.json.gz",
+        "digest": "43458614612fc7e3cafd4a31021a4b42b2f1b15b3381cbb27c628316a86c3ea4",
+        "currentDependencies": false,
+        "failedCheck": "native-roof-alignment",
+        "reason": "Pack 3 section limit across bounded roof alignments"
+      }
+    },
+    {
+      "id": "r1:house:desert:large:007",
+      "version": "6ead053de07be232c20d0239dbb95c4e719357c5dba9199e7f8dd321304dc02a",
+      "dimensions": [
+        37,
+        12,
+        32
+      ],
+      "beds": [
+        [
+          4,
+          1,
+          25
+        ],
+        [
+          26,
+          1,
+          25
+        ]
+      ],
+      "asset": "pack3:024",
+      "roofRows": 1024,
+      "prior": {
+        "state": "exception",
+        "report": "original-desert-v1172-residential-cohort-native.json.gz",
+        "digest": "43458614612fc7e3cafd4a31021a4b42b2f1b15b3381cbb27c628316a86c3ea4",
+        "currentDependencies": false,
+        "failedCheck": "native-roof-alignment",
+        "reason": "Pack 3 section limit across bounded roof alignments"
+      }
+    },
+    {
+      "id": "r1:house:desert:large:008",
+      "version": "b7a9dd95d5a059d21da52cfda76a1d7421faf08b3b26f786288dd9dce6b90876",
+      "dimensions": [
+        38,
+        12,
+        34
+      ],
+      "beds": [
+        [
+          4,
+          1,
+          23
+        ],
+        [
+          27,
+          1,
+          26
+        ]
+      ],
+      "asset": "pack3:024",
+      "roofRows": 1160,
+      "prior": {
+        "state": "exception",
+        "report": "original-desert-v1172-residential-cohort-native.json.gz",
+        "digest": "43458614612fc7e3cafd4a31021a4b42b2f1b15b3381cbb27c628316a86c3ea4",
+        "currentDependencies": false,
+        "failedCheck": "native-roof-alignment",
+        "reason": "Pack 3 section limit across bounded roof alignments"
+      }
+    }
+  ],
+  "touchedTerrain": false,
+  "worldGenerations": 0,
+  "archiveGeometryReads": 0,
+  "cachedGeometryReads": 1,
+  "qualifiedBeds": 0,
+  "stage": "computed the strict private strip necessary input ceiling from existing exact original transfer without world generation",
+  "arithmetic": {
+    "phaseCount": 1280,
+    "physicalBaseYValues": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "verticalSectionPatterns": 5,
+    "stockInputLimit": 24000,
+    "stockVertexLimit": 12000,
+    "stockByteLimit": 432000,
+    "stripNecessaryInputCeiling": 26400,
+    "withinNecessaryBound": 0,
+    "best": [
+      {
+        "alignment": [
+          11,
+          13,
+          1
+        ],
+        "baseYs": [
+          13
+        ],
+        "sections": 18,
+        "worstInput": 49974,
+        "worstSection": "1,0,1"
+      },
+      {
+        "alignment": [
+          12,
+          13,
+          1
+        ],
+        "baseYs": [
+          13
+        ],
+        "sections": 18,
+        "worstInput": 51282,
+        "worstSection": "2,0,1"
+      },
+      {
+        "alignment": [
+          8,
+          13,
+          3
+        ],
+        "baseYs": [
+          13
+        ],
+        "sections": 15,
+        "worstInput": 52212,
+        "worstSection": "2,1,1"
+      },
+      {
+        "alignment": [
+          10,
+          13,
+          1
+        ],
+        "baseYs": [
+          13
+        ],
+        "sections": 18,
+        "worstInput": 52320,
+        "worstSection": "1,0,1"
+      },
+      {
+        "alignment": [
+          11,
+          13,
+          0
+        ],
+        "baseYs": [
+          13
+        ],
+        "sections": 18,
+        "worstInput": 52698,
+        "worstSection": "2,0,1"
+      }
+    ],
+    "passingBound": [],
+    "tileInputs": [
+      [
+        10,
+        342
+      ],
+      [
+        14,
+        336
+      ],
+      [
+        6,
+        342
+      ],
+      [
+        11,
+        336
+      ],
+      [
+        15,
+        330
+      ],
+      [
+        7,
+        336
+      ],
+      [
+        13,
+        336
+      ],
+      [
+        9,
+        342
+      ],
+      [
+        5,
+        342
+      ],
+      [
+        2,
+        348
+      ],
+      [
+        3,
+        342
+      ],
+      [
+        1,
+        348
+      ],
+      [
+        8,
+        348
+      ],
+      [
+        12,
+        342
+      ],
+      [
+        4,
+        348
+      ],
+      [
+        0,
+        354
+      ]
+    ],
+    "scope": "North only. Real renderer section partition and section-local exact certified roof contacts. The strip ceiling is necessary for this representation and supplies no ordinary placement, full roof budget, complete structure or navigation proof."
+  },
+  "elapsedMs": 9579
+}

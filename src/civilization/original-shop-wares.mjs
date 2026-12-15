@@ -1,4 +1,5 @@
-import { sunbarterWesternProduceStall, switchbackCliffOreStall } from './market-stall-identity.mjs';
+import { sunbarterWesternProduceStall, switchbackCliffOreStall, switchbackCliffWoolStall,
+  switchbackMountainProvisionsStall } from './market-stall-identity.mjs';
 
 const desertTravelVolume = Object.freeze({
   id: 'artifice:material:desert-travel-volume', name: 'Desert Travel Volume', stackMax: 16,
@@ -9,10 +10,15 @@ export const sunbarterWesternProduceWare = Object.freeze({ canonicalId: sunbarte
   stall: sunbarterWesternProduceStall, policy: 'adventure:ad6:sunbarter-western-produce-workday-v1',
   item: Object.freeze({ id: 'artifice:material:dried-produce', name: 'Dried Produce', stackMax: 16 }), capacity: 8 });
 
-// The frozen counter names Cliff Ore without specifying a mineral species.
-export const switchbackCliffOreWare = Object.freeze({ canonicalId: switchbackCliffOreStall.canonicalId,
-  stall: switchbackCliffOreStall, policy: 'adventure:ad6:switchback-cliff-ore-workday-v1',
-  item: Object.freeze({ id: 'artifice:material:cliff-ore', name: 'Cliff Ore', stackMax: 16 }), capacity: 8 });
+// These three commodities are named on the original Switchback counter, display and supply fixtures.
+function switchbackWare(stall, name) {
+  return Object.freeze({ canonicalId: stall.canonicalId, stall,
+    policy: 'adventure:ad6:switchback-' + stall.name + '-workday-v1',
+    item: Object.freeze({ id: 'artifice:material:' + stall.name, name, stackMax: 16 }), capacity: 8 });
+}
+export const switchbackCliffOreWare = switchbackWare(switchbackCliffOreStall, 'Cliff Ore');
+export const switchbackCliffWoolWare = switchbackWare(switchbackCliffWoolStall, 'Cliff Wool');
+export const switchbackMountainProvisionsWare = switchbackWare(switchbackMountainProvisionsStall, 'Mountain Provisions');
 
 // Each original shop or stall owns its workday stock. Both bookshops have travel shelves.
 export const originalShopWares = Object.freeze([
@@ -28,4 +34,6 @@ export const originalShopWares = Object.freeze([
     item: Object.freeze({ id: 'artifice:material:salted-provisions', name: 'Salted Provisions', stackMax: 16 }), capacity: 8 }),
   sunbarterWesternProduceWare,
   switchbackCliffOreWare,
+  switchbackCliffWoolWare,
+  switchbackMountainProvisionsWare,
 ]);

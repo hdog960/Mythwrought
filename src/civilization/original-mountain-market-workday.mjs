@@ -1,7 +1,8 @@
 import { deliveryStockForPolicy } from '../age-of-discovery/commerce-settlement.mjs';
 import { openVillageWorkplaces } from './desert-village-workplaces.mjs';
-import { originalStallMerchantId, switchbackCliffOreStall } from './market-stall-identity.mjs';
-import { switchbackCliffOreWare } from './original-shop-wares.mjs';
+import { switchbackCliffOreStall } from './market-stall-identity.mjs';
+import { switchbackCliffOreWare, switchbackCliffWoolWare,
+  switchbackMountainProvisionsWare } from './original-shop-wares.mjs';
 import { redwashTerms } from './redwash-stock-commerce.mjs';
 import { openWorkdaySettlementCommerce } from './stock-settlement-commerce.mjs';
 
@@ -28,27 +29,72 @@ export const switchbackCliffOreWorkday = Object.freeze({
   },
 });
 
-const merchantId = originalStallMerchantId(canonicalId, sourceVersion, stall);
-const { policy } = switchbackCliffOreWare;
-const delivery = deliveryStockForPolicy(policy);
-export const switchbackCliffOreTerms = Object.freeze({
-  ...redwashTerms, itemId: delivery.itemId, merchantId,
-  placementVersion: sourceVersion, catalogRevision: 'civ:switchback-cliff-ore:wares-v1',
-  valuationRevision: 'adventure:ad5:switchback-cliff-ore-v1', stockPolicyRevision: policy,
-  stockCapacity: delivery.capacity, stock: 0, originalStall: Object.freeze({ buildingId: canonicalId, name: stall }),
-});
 
-export async function openOriginalMountainMarketStaff(ports, receipts) {
-  const [workplace] = await openVillageWorkplaces(ports, receipts,
-    { biome: 'mountain', contracts: [switchbackCliffOreWorkday] });
-  if (!workplace || !ports.isCurrent()) return null;
-  const commerce = await openWorkdaySettlementCommerce(ports, receipts, workplace,
-    { label: 'Cliff Ore Counter', terms: switchbackCliffOreTerms });
+function neighboringStall(ware, x, z) {
+  const original = switchbackCliffOreWorkday;
+  const stall = ware.stall.name;
+  const translate = ([u, y, v]) => [u + x, y, v + z];
   return Object.freeze({
-    citizen: workplace.citizen, commerce,
-    observe() {
-      const counter = ports.canTrade?.() === true ? workplace.observe() : null;
-      return counter && { ...counter, merchantId };
+    ...original,
+    stall,
+    key: 'switchback-' + stall + '-counter',
+    displayName: ware.item.name + ' Vendor',
+    registryGeneration: 'civ-mountain-switchback-' + stall + '-vendor',
+    publicCell: translate(original.publicCell),
+    route: original.route.map(translate),
+    routeOffset: original.routeOffset.map(translate),
+    fixtures: [
+      ...original.fixtures.map(fixture => ({ ...fixture, at: translate(fixture.at) })),
+      { at: translate([3, 2, 8]), asset: 'pack5:087', variant: 'stepped-market-tray', orientation: 2 },
+    ],
+    intents: {
+      travel: ['walk-to-' + stall + '-counter', 'return-to-' + stall + '-supply'],
+      rest: ['staff-' + stall + '-counter', 'attend-' + stall + '-supply'],
     },
   });
+}
+
+export const switchbackMarketWorkdays = Object.freeze([
+  switchbackCliffOreWorkday,
+  neighboringStall(switchbackCliffWoolWare, 26, 0),
+  neighboringStall(switchbackMountainProvisionsWare, 0, 18),
+]);
+
+function switchbackTerms(ware) {
+  const { policy, stall: original } = ware;
+  const delivery = deliveryStockForPolicy(policy);
+  return Object.freeze({
+    ...redwashTerms, itemId: delivery.itemId, merchantId: delivery.merchantId,
+    placementVersion: original.sourceVersion, catalogRevision: 'civ:switchback-' + original.name + ':wares-v1',
+    valuationRevision: 'adventure:ad5:switchback-' + original.name + '-v1', stockPolicyRevision: policy,
+    stockCapacity: delivery.capacity, stock: 0,
+    originalStall: Object.freeze({ buildingId: original.canonicalId, name: original.name }),
+  });
+}
+
+export const switchbackCliffOreTerms = switchbackTerms(switchbackCliffOreWare);
+const marketWares = [
+  { label: 'Cliff Ore Counter', terms: switchbackCliffOreTerms },
+  { label: 'Cliff Wool Counter', terms: switchbackTerms(switchbackCliffWoolWare) },
+  { label: 'Mountain Provisions Counter', terms: switchbackTerms(switchbackMountainProvisionsWare) },
+];
+
+export async function openOriginalMountainMarketStaff(ports, receipts) {
+  const workplaces = await openVillageWorkplaces(ports, receipts,
+    { biome: 'mountain', contracts: switchbackMarketWorkdays });
+  if (!ports.isCurrent()) return [];
+  const offers = new Map(switchbackMarketWorkdays.map(({ key, occupation }, index) =>
+    [receipts.scope.site + ':' + key + ':' + occupation, marketWares[index]]));
+  return Promise.all(workplaces.map(async workplace => {
+    const { citizen } = workplace;
+    const offer = offers.get(citizen.id);
+    const commerce = await openWorkdaySettlementCommerce(ports, receipts, workplace, offer);
+    return Object.freeze({
+      citizen, commerce,
+      observe() {
+        const counter = ports.canTrade?.() === true ? workplace.observe() : null;
+        return counter && { ...counter, merchantId: offer.terms.merchantId };
+      },
+    });
+  }));
 }

@@ -1,0 +1,108 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1518278573:0:-4",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:market-square:mountain:medium:01",
+    "sourceVersion": "e0cab7bbb2e597132777d6a1ff1d398503c0331f5156247aeab0d6c8a996b8e5",
+    "origin": [
+      178,
+      11,
+      -2853
+    ],
+    "turns": 0
+  },
+  "stagePair": "9b73b4bebe53671be47a05c22b48e6b9f37a75e068dc34f09ae8d9d5102aeb43",
+  "placement": "2bddfaf1eeeb7d66a4b9e1fe47b3252f3b0b61491172c54e182a1dea440c3430",
+  "paving": "39a0d464b53c2a46f730ed7f9aded49d0373756baba2dbed43121cee7d4dd33f",
+  "originalPaidJournal": "a23158e1ae9617cc7200b0c5038a521561a8b3d5376e039207ada2cd441cbef8",
+  "worldsMounted": 1,
+  "runs": [
+    {
+      "legacy": false,
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "initialJournal": "3cd33c72482f0658f09b2e7bfafd8a5456c46c01e0a3495fc673a653b07fba10",
+      "positions": [
+        {
+          "stall": "cliff-wool",
+          "position": [
+            208,
+            13,
+            -2846
+          ],
+          "groundedFrames": 1580
+        },
+        {
+          "stall": "mountain-provisions",
+          "position": [
+            182,
+            13,
+            -2828
+          ],
+          "groundedFrames": 1580
+        },
+        {
+          "stall": "cliff-ore",
+          "position": [
+            182,
+            13,
+            -2846
+          ],
+          "groundedFrames": 1580
+        }
+      ],
+      "sales": [
+        {
+          "revision": 6,
+          "kind": "adventure-trade",
+          "pendingRevision": "1cd3d07c-409f-40f6-9447-ad47a8b19936",
+          "quoteId": "1cd3d07c-409f-40f6-9447-ad47a8b19936",
+          "merchantId": "r2:market-square:mountain:medium:01/stall/cliff-wool",
+          "itemId": "artifice:material:cliff-wool",
+          "side": "buy",
+          "quantity": 1,
+          "currencyRef": "adventure:coin",
+          "totalUnits": 120
+        },
+        {
+          "revision": 11,
+          "kind": "adventure-trade",
+          "pendingRevision": "7dda5b64-3ff1-4b25-8591-1a0724866e7c",
+          "quoteId": "7dda5b64-3ff1-4b25-8591-1a0724866e7c",
+          "merchantId": "r2:market-square:mountain:medium:01/stall/mountain-provisions",
+          "itemId": "artifice:material:mountain-provisions",
+          "side": "buy",
+          "quantity": 1,
+          "currencyRef": "adventure:coin",
+          "totalUnits": 120
+        },
+        {
+          "revision": 16,
+          "kind": "adventure-trade",
+          "pendingRevision": "429b4b25-1b00-40e1-bb8d-bd6fbc41c5d2",
+          "quoteId": "429b4b25-1b00-40e1-bb8d-bd6fbc41c5d2",
+          "merchantId": "r2:market-square:mountain:medium:01/stall/cliff-ore",
+          "itemId": "artifice:material:cliff-ore",
+          "side": "buy",
+          "quantity": 1,
+          "currencyRef": "adventure:coin",
+          "totalUnits": 120
+        }
+      ],
+      "wallet": 640,
+      "journal": "0a14f5cb5ad8e5d1cff36e2d11c7762e8a0fadecbeb5351334d2ca9534c2f9c3",
+      "originalSavedOwnerBytesPreserved": true
+    }
+  ],
+  "installed": false,
+  "ordinaryTownQualified": false,
+  "geometryArchiveReads": 0,
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n2 !== undefined\n\n    at file:///dev/shm/mythwrought-duneleaf-receiving.AkA2zcPR/verified-canonical/tests/civ-original-switchback-stalls-native.mjs:133:14",
+  "nativeMilliseconds": 49478
+}
