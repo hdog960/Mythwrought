@@ -12,6 +12,7 @@ const manualCaptureMs=3150;
 const manualCaptureMaxMs=4500;
 const manualMinimumActiveMs=2450;
 const offline=process.argv.includes('--offline');
+const traceStartup=process.argv.includes('--trace-startup')||process.env.RECORDER_TRACE_STARTUP==='1';
 const defaultGpu=process.argv.includes('--default-gpu');
 const firstRecorderGesture=process.argv.includes('--first-rec-gesture');
 const {chromium}=createRequire(import.meta.url)('playwright');
@@ -219,6 +220,99 @@ async function runManualCapture(){
   assert.ok(timing.movementStartedAtMs>=timing.activatedAtMs&&timing.movementStartedAtMs<timing.stopClickedAtMs,
     'Trusted gameplay movement did not begin during the manual recording');
 }
+async function traceManualCapture(){
+  if(!traceStartup){
+    await runManualCapture();
+    return getClip();
+  }
+  const prefix='mythwrought-recorder-startup:';
+  await browser.startTracing(page,{categories:['blink.user_timing','media']});
+  try{
+    await page.evaluate(prefix=>{
+      const canvas=document.querySelector('#scene'),button=document.querySelector('#captureToggle');
+      const captureStream=canvas.captureStream,recorderStart=MediaRecorder.prototype.start;
+      const streams=new WeakSet(),events=[],listeners=new AbortController();
+      const options={signal:listeners.signal};
+      const mark=(name,detail={})=>{
+        const atMs=performance.now(),renderedFrames=Number(canvas.dataset.renderedFrames);
+        events.push({name,atMs,renderedFrames,...detail});
+        performance.mark(prefix+name,{startTime:atMs});
+      };
+
+      let frameMarks=0;
+      const frameObserver=new MutationObserver(()=>{
+        if(++frameMarks>144){frameObserver.disconnect();return;}
+        mark('scene-counter');
+      });
+      frameObserver.observe(canvas,{attributes:true,attributeFilter:['data-rendered-frames']});
+      button.addEventListener('click',event=>{
+        if(event.isTrusted)mark(button.getAttribute('aria-pressed')==='true'?'trusted-stop':'trusted-rec');
+      },{...options,capture:true});
+
+      canvas.captureStream=function(...args){
+        mark('capture-stream-call',{fps:args[0],width:this.width,height:this.height});
+        const stream=Reflect.apply(captureStream,this,args);
+        streams.add(stream);
+        mark('capture-stream-return',{videoTracks:stream.getVideoTracks().length,audioTracks:stream.getAudioTracks().length});
+        return stream;
+      };
+      MediaRecorder.prototype.start=function(...args){
+        if(!streams.has(this.stream))return Reflect.apply(recorderStart,this,args);
+        this.addEventListener('start',()=>mark('native-start-event',{mime:this.mimeType,state:this.state}),
+          {...options,once:true});
+        this.addEventListener('dataavailable',function firstNonemptyData(event){
+          if(!event.data?.size)return;
+          mark('first-nonempty-data',{bytes:event.data.size,mime:event.data.type,timecode:event.timecode});
+          event.currentTarget.removeEventListener('dataavailable',firstNonemptyData);
+        },options);
+        this.addEventListener('stop',()=>mark('native-stop-event'),{...options,once:true});
+        this.addEventListener('error',event=>mark('native-error',{message:event.error?.message}),
+          {...options,once:true});
+        mark('native-start-call',{timeslice:args[0],mime:this.mimeType});
+        const value=Reflect.apply(recorderStart,this,args);
+        mark('native-start-return',{state:this.state});
+        return value;
+      };
+      window.__recorderStartupTrace=()=>{
+        frameObserver.disconnect();
+        listeners.abort();
+        delete canvas.captureStream;
+        MediaRecorder.prototype.start=recorderStart;
+        delete window.__recorderStartupTrace;
+        return {events,frameMarksTruncated:frameMarks>144};
+      };
+    },prefix);
+    await runManualCapture();
+    return await getClip();
+  }finally{
+    const pageTimeline=await page.evaluate(()=>window.__recorderStartupTrace?.())
+      .catch(error=>({error:String(error?.message||error)}));
+    try{
+      const raw=await browser.stopTracing(), path=OUT+'/original-video-startup-trace.json';
+      await writeFile(path,raw);
+      const {traceEvents=[]}=JSON.parse(raw);
+      const request=traceEvents.find(event=>event.name===prefix+'trusted-rec');
+      const nativeEvents=new Set([
+        'VideoTrackRecorderImpl::VideoTrackRecorderImpl','VideoTrackRecorderImpl::OnEncoderSupportKnown',
+        'VideoTrackRecorderImpl::OnVideoFrame','VideoTrackRecorderImpl::InitializeEncoder',
+        'Encoder::StartFrameEncode','PreEncodeFrame','OnEncodedVideo',
+      ]);
+      const relevant=traceEvents.filter(event=>request&&event.pid===request.pid&&
+        Number.isFinite(event.ts)&&event.ts>=request.ts&&event.ph!=='E'&&event.ph!=='e'&&
+        (nativeEvents.has(event.name)||event.name?.startsWith(prefix)));
+      const first={};
+      for(const event of relevant.toSorted((a,b)=>a.ts-b.ts)){
+        const row=first[event.name]??={count:0,fromTrustedRecMs:(event.ts-request.ts)/1000};
+        row.count++;
+      }
+      report.manualRecorderStartupTrace={path,sha256:sha256Of(raw),bytes:raw.length,pageTimeline,
+        alignedTrustedRequest:Boolean(request),events:first};
+    }catch(error){
+      report.manualRecorderStartupTrace={error:String(error?.message||error),pageTimeline};
+    }
+  }
+}
+
 async function getClip(){
   await page.waitForFunction(()=>{
     const panel=document.querySelector('#capturePanel');
@@ -332,8 +426,7 @@ try{
   const firstFrame=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
   const shortCanvas=await canvasSize();
   if(!firstRecorderGesture)await settleOriginalGameplay();
-  await runManualCapture();
-  const short=await getClip();
+  const short=await traceManualCapture();
   assert.ok(short.bytes>2048,'3-second recording has no encoded video bytes');
   assert.ok(short.width>200&&short.height>100,'3-second recording is missing actual scene pixels');
   checkVideoSize(short,shortCanvas);
