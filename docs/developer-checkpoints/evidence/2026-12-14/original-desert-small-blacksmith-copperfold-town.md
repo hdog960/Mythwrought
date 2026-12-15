@@ -14,4 +14,6 @@ node tools/civilization/audit-original-small-blacksmith-town.mjs PINNED_BUILDER 
 
 The first setup used the signed City and its existing minimum-size rule refused the Small version. A separate Town attempt invoked the entrance verifier with the wrong argument shape. The corrected Town run and the clean archive replay produced the same exact native stage. [City catalog refusal](original-desert-small-blacksmith-city-scope-refusal.json) · [Town harness refusal](original-desert-small-blacksmith-town-harness-first-refusal.json)
 
-Required next gates are private installed renderer and separate offline recovery on the immutable runtime, original staff and commerce, reviewed visuals, and ordinary production admission. The current artifact is an isolated native geometry, navigation and persistence witness.
+The existing workplace owner verifies the exact prepared anvil and hearth. Its 13-position worker route passes both directions in 388 ticks, with separate grounded visitor access. The stock policy and ordinary Town registration still need implementation and qualification. [Native workday and installed buffer targets](original-desert-small-blacksmith-copperfold-town-draw-and-workday.json)
+
+Required next gates include private installed renderer and separate offline recovery on the immutable runtime, staffed commerce, reviewed visuals, and ordinary production admission. The current artifact is an isolated native geometry, navigation and persistence witness.
