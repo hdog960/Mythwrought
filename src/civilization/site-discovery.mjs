@@ -19,7 +19,7 @@ const forestClearingOffsets = [[0, -48], [-48, 0], [48, 0], [0, 48], [-48, -48],
   [0, -96], [-96, 0], [96, 0], [0, 96]];
 const nearbyForestClearingOffsets = [[0, -24], [-24, 0], [24, 0], [0, 24],
   [-24, -24], [24, -24], [-24, 24], [24, 24]];
-const desertDistrictOffsets = [[0, -120], [-120, 0], [120, 0], [0, 120], [-120, -120], [120, -120], [-120, 120], [120, 120]];
+const regionalDistrictOffsets = [[0, -120], [-120, 0], [120, 0], [0, 120], [-120, -120], [120, -120], [-120, 120], [120, 120]];
 const siteLimits = {
   village: { radius: 16, relief: 6 },
   town: { radius: 30, relief: 7 },
@@ -187,11 +187,11 @@ export function* proceduralSettlementSites(world, regionX, regionZ) {
       return;
     }
   }
-  if (!primary || primary.biome === 'desert' && primary.classification !== 'village')
-    yield* desertDistrictAlternates(world, regionX, regionZ);
+  if (!primary || primary.classification !== 'village')
+    yield* regionalDistrictAlternates(world, regionX, regionZ);
 }
 
-function* desertDistrictAlternates(world, regionX, regionZ) {
+function* regionalDistrictAlternates(world, regionX, regionZ) {
   const base = world.base ?? world, { seed } = base;
   if (!isConnectedUnderworldGenerator(base.generationProfile?.generator) ||
       !Number.isSafeInteger(regionX) || !Number.isSafeInteger(regionZ) ||
@@ -199,9 +199,10 @@ function* desertDistrictAlternates(world, regionX, regionZ) {
   const classification = settlementClassAtRegion(seed, regionX, regionZ);
   if (classification === 'village') return;
   const [x, z] = primarySettlementCenter(seed, regionX, regionZ);
-  if (settlementBiomeAt(x, z, seed) !== 'desert') return;
-  for (const [dx, dz] of desertDistrictOffsets) {
-    if (settlementBiomeAt(x + dx, z + dz, seed) !== 'desert') continue;
+  const biome = settlementBiomeAt(x, z, seed);
+  if (biome !== 'desert' && biome !== 'enchanted-forest') return;
+  for (const [dx, dz] of regionalDistrictOffsets) {
+    if (settlementBiomeAt(x + dx, z + dz, seed) !== biome) continue;
     const alternate = readSettlementSite(world, seed, regionX, regionZ, classification, x + dx, z + dz);
     if (alternate) yield alternate;
   }

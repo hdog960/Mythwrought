@@ -33,8 +33,9 @@ export async function prepareExploredSettlement({
   const candidates = proceduralSettlementSites(world, regionX, regionZ);
   const site = candidates.next().value;
   if (!site || !acceptsSite(site)) return { ok: false, state: 'unsuitable-site' };
-  const forestVillage = site.biome === 'enchanted-forest' && site.classification === 'village';
-  const hasRegionalAlternates = forestVillage || site.biome === 'desert' && site.classification !== 'village';
+  const forest = site.biome === 'enchanted-forest';
+  const forestVillage = forest && site.classification === 'village';
+  const hasRegionalAlternates = forest || site.biome === 'desert' && site.classification !== 'village';
   const openBearing = hasRegionalAlternates ? createRegionalBearingReader(world, regionX, regionZ, site.biome) : null;
   const screenPoses = site.biome !== 'desert' || site.classification !== 'village';
   const plotBudget = site.classification === 'city' ? createCityPlotBudgetScreen(catalog, buildHearthsDoorSuccessor,
