@@ -24,3 +24,11 @@ node tests/world-ascension-ordinary-adventure-browser.mjs --rotated-surface-to-h
 ```
 
 Use the same immutable v1260 loopback origin through `VEILREACH_ORIGIN`. The route data confers native proof. The installed result requires its own complete report. [Exact earlier v1255 combat scope](original-underworld-30248-v56-mimic-bridge-v1255-stock.json)
+
+## Exact v1260 installed result
+
+The first installed run exited successfully in approximately 555 seconds on the pinned v1260 release. Normal stock seed creation began grounded at the original spawn. The player reached 214 grouped surface stops, 85 toward First Descent, 331 through the lowest landing course, and 62 in the original hub approach. The lower route remained continuous. At the original hub the first two Dungeon receipts were byte-identical to the pinned predecessor.
+
+The installed player then used normal movement and the stock key and hatch actions to settle all 13 expected additional receipts in order. The final journal was revision 15 with SHA-256 `26b5fc22bf0168cd3bcdbd75a4faf296a82528e9556512da3e5c0d62d595375c`. The final stance was grounded at the original bridge and all six authored deck cells remained intact. The code recovered that same journal, unchanged terrain save and landing marker after origin-disconnected reload. It preserved the separate historical schema-1 slot and reported zero page errors. The bridge encounter from this continuous spawn is a separate gate. [Raw installed first attempt and cold recovery](original-underworld-30248-v1260-spawn-to-mimic-cold-installed.json.gz)
+
+The raw report SHA-256 is `dc46bfc98c8ee3c211c24a9cec7aa6481b33ba9d5aa6d137cdff0c094c976b15`. The stored gzip SHA-256 is `40fd89ca48d546e67747a4482b823ab0a8f1e8b58a7eab3f784ed318e5bb61f9`.
