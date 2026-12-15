@@ -16,7 +16,7 @@ assert.ok(output && release && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(
 assert.ok(witness === undefined || ['dense-clay', 'ordinary-snow-medium', 'instances-forest-small'].includes(witness), 'Unknown upper composition witness');
 const ordinaryIndexed = witness === 'ordinary-snow-medium';
 const instanced = witness === 'instances-forest-small';
-const installUrl = instanced ? new URL('?alpha-preview&pack3-roof-instancing', origin) : origin;
+const installUrl = instanced ? new URL('?pack3-roof-instancing', origin) : origin;
 const staged = await fetch(new URL('nonblock-stage-assets.json', origin));
 assert.ok(staged.ok);
 const manifestBytes = Buffer.from(await staged.arrayBuffer());
