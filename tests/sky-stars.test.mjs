@@ -79,8 +79,9 @@ test('S4 binds only sky-owned uniforms and reads the unchanged S1 clock per fram
   assert.match(main,/gl\.uniform2fv\(skyU\.cloudShiftA,nightCanvas\.cloudA\)/);
   assert.match(main,/gl\.uniform2fv\(skyU\.cloudShiftB,nightCanvas\.cloudB\)/);
   assert.match(main,/gl\.uniform1fv\(skyU\.lunarVisibility,lunar\.moons\.map\(m=>m\.visibility\*\(1-caveShade\)\)\)/);
-  assert.match(main,/gl\.uniform3fv\(U\.uFog,atmosphere\.fog\)/);
-  assert.match(main,/gl\.uniform3fv\(U\.uSkyLight,atmosphere\.light\)/);
+  assert.match(main,/gl\.uniform3fv\(uniforms\.uFog,atmosphere\.fog\)/);
+  assert.match(main,/gl\.uniform3fv\(uniforms\.uSkyLight,atmosphere\.light\)/);
+  assert.match(main,/setTerrainUniforms\(U\)/);
   for(const key of ['starVisibility','twinkleAngle','cloudShiftA','cloudShiftB'])
     assert.ok(gpu.includes(key+':gl.getUniformLocation'),key);
   assert.doesNotMatch(readFileSync(new URL('../src/sky-stars.mjs',import.meta.url),'utf8'),
