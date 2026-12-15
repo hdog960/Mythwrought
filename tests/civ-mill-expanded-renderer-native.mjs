@@ -13,9 +13,10 @@ import { biome130Block } from '../src/biome130-registry.mjs';
 import { originalModuleStaticPlacements } from '../src/civilization/settlement-materializer.mjs';
 import { pack2WaterSectionVertices } from '../src/pack2-integration.mjs';
 import { Pack2LiveWorld } from '../src/pack2-world.mjs';
-import { BLOCK, VoxelWorld, meshChunk } from '../src/voxel.mjs';
+import { BLOCK, VoxelWorld, chunkWindow, collides, meshChunk, raycast } from '../src/voxel.mjs';
 import { composeTerrainMesh } from '../src/terrain-mesh-composition.mjs';
 import { runtimeMeshKey } from '../src/world-height.mjs';
+import { planHeightStream } from '../src/world-height-stream.mjs';
 import { UPPER_STAGE_BYTES, UpperTerrainBudgetExceeded, admitUpperGpuBatch, createUpperBatchBuilder, validateUpperSectionGeometry } from '../src/world-height-budget.mjs';
 
 // node tests/civ-mill-expanded-renderer-native.mjs <pinned-builder-root> <new-report.json> [authenticated-transfer-cache]
@@ -80,6 +81,7 @@ const store=await open(), ready=await store.prepare({sources:[ref],pages:[]});
 assert.deepEqual(store.publish(ready),{ok:true,revision:1,count:rows.length});
 const bridge=createManual14ExpandedBridge(world,store,{allowCompactPack1:true});
 world.manual14Layer=bridge.layer;
+world.manual14Collision=body=>bridge.collision(body);
 assert.equal(bridge.layer.size(),rows.length);
 
 const legacy=world.save(), placementPack2=world.pack2Snapshot();
@@ -151,7 +153,43 @@ function referenceMesh(layer, xyz, mesh, takeContact){
   }
   same(expanded,Float32Array.from(opaqueFittings));
   return { masonry:mesh.opaque.length/9,fittingInputs:expanded.length/9,culledInputs:missing,
-    masonrySha256:digest(bytes(mesh.opaque)),expandedFittingsSha256:digest(bytes(expanded)) };
+    masonrySha256:digest(bytes(mesh.opaque)),expandedFittingsSha256:digest(bytes(expanded)),
+    ...(mesh.packedOpaque&&{ fittingVertexSha256:digest(bytes(mesh.packedOpaque.vertices)),
+      fittingIndexSha256:digest(bytes(mesh.packedOpaque.indices)) }) };
+}
+
+function groundedView(owner){
+  const targets=rows.filter(({ at,asset })=>asset==='pack4:057'&&manual14ChunkKey(at)===owner);
+  const points=targets.flatMap(({ at })=>[[.5,.5,.2],[.5,.8,.5]].map(offset=>at.map((value,i)=>value+offset[i])));
+  const [cx,cz,section]=owner.split(',').map(Number), key=runtimeMeshKey(cx,cz,section);
+  const center=points.reduce((sum,point)=>sum.map((value,i)=>value+point[i]/points.length),[0,0,0]);
+  const candidates=[];
+  for(let x=Math.floor(center[0])-6;x<=center[0]+6;x++)for(let z=Math.floor(center[2])-6;z<=center[2]+6;z++){
+    for(const feet of [34,34.5,35,35.5,36,36.5]){
+      const stance=[x+.5,feet,z+.5];
+      if(collides(world,...stance)||!collides(world,stance[0],feet-.002,stance[2]))continue;
+      const eye=[stance[0],feet+1.55,stance[2]], front=center.map((value,i)=>value-eye[i]);
+      const distance=Math.hypot(...front);
+      if(distance<3||distance>12)continue;
+      const forward=front.map(value=>value/distance), level=Math.hypot(forward[0],forward[2]);
+      const right=[forward[2]/level,0,-forward[0]/level],up=[-forward[0]*forward[1]/level,level,-forward[2]*forward[1]/level];
+      const dot=(left,right)=>left.reduce((sum,value,axis)=>sum+value*right[axis],0);
+      const visible=new Set();
+      for(const point of points){
+        const ray=point.map((value,i)=>value-eye[i]),depth=dot(ray,forward);
+        const limit=Math.tan(Math.PI/5)*.83;
+        if(depth<=0||Math.abs(dot(ray,right))>depth*limit*668/375||Math.abs(dot(ray,up))>depth*limit)continue;
+        const hit=raycast(world,eye,ray,Math.hypot(...ray)+.2)?.hit;
+        if(hit&&manual14ChunkKey(hit)===owner&&type.get(hit.join(','))==='pack4:057')visible.add(hit.join(','));
+      }
+      if(visible.size<3)continue;
+      const resident=planHeightStream(world,{x:stance[0],feet,z:stance[2]},chunkWindow(stance[0],stance[2])
+        .map(row=>({...row,section:0}))).map(row=>runtimeMeshKey(row.cx,row.cz,row.section));
+      if(resident.includes(key))candidates.push({ stance,aim:center,owner:key,visible:[...visible].sort(),resident });
+    }
+  }
+  candidates.sort((left,right)=>right.visible.length-left.visible.length);
+  return candidates[0]??{owner:key,reason:'No three-piece grounded native view found in the bounded source search'};
 }
 
 const cold=await reopen(), snapshots=[], refusals=[], directComposed=[], directUploads=[];
@@ -191,7 +229,8 @@ for(const key of new Set(cells.map(row=>manual14ChunkKey(row.at)))){
     for(const [index,value] of mesh.indices.entries())expanded.set(mesh.vertices.subarray(value*9,value*9+9),index*9);
     same(expanded,reference);
     directComposed.push({key,legacyBytes:reference.byteLength+water.byteLength,gpuBytes,stageBytes,
-      rawSha256:digest(bytes(reference)),indices:mesh.indices.length});
+      rawSha256:digest(bytes(reference)),vertexSha256:digest(bytes(mesh.vertices)),indexSha256:digest(bytes(mesh.indices)),
+      indices:mesh.indices.length});
     directUploads.push({key:name,section,...mesh,water});
   }
   if(!phasesThatChanged.includes(key))continue;
@@ -210,6 +249,7 @@ assert.equal(secondUpload.owners,2);
 const allAffected=new Map([...assembled.finish(),...directUploads].map(item=>[item.key,item]));
 assert.throws(()=>admitUpperGpuBatch(new Map(),[...allAffected.values()]),/aggregate GPU budget exceeded/);
 assert.equal(refusals.length,0);
+const splitViews=['0,0,2','1,0,2'].map(groundedView);
 const editSection=[1,0,2];
 const editRow=bridge.layer.entriesInSection(...editSection).find(row=>row.sourcePack===1&&!bridge.layer.supportsLegacyCell(row.at));
 assert.ok(editRow);
@@ -223,7 +263,7 @@ const report={ exactBase:base, historicalMeshSha256:digest(historicalBytes), bui
  scope:'Prepared native source, real in-memory expanded store, composition and cold rebuild for every touched section',
  id,sourceVersion:source.version,origin,archiveRead,originalCells:cells.length,manualRows:rows.length,terrain,pack2,
  touchedSections:new Set(cells.map(row=>manual14ChunkKey(row.at))).size,
- firstMixedRefusals:phasesThatChanged, snapshots, directComposed, refusals, upload, secondUpload,
+ firstMixedRefusals:phasesThatChanged, snapshots, directComposed, refusals, splitViews, upload, secondUpload,
  allAffectedSingleBatch:'Refused by inherited staging cap',
  edit:{at:editRow.at,revision:store.view.revision,...editedReference},
  elapsedMs:Math.round(performance.now()-begin) };

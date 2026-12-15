@@ -1,0 +1,217 @@
+{
+  "exactBase": "9d2ab21d",
+  "historicalMeshSha256": "dbfbcadff2cc354f3d9898faedc94b57975182dae3a15404aeb1e806c396c6f9",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "scope": "Prepared native source, real in-memory expanded store, composition and cold rebuild for every touched section",
+  "id": "r3:mill:desert:medium:1",
+  "sourceVersion": "c877c428155e0878f4d8e88c0e8d60a89a349012ea01735225197ba7b0464cd5",
+  "origin": [
+    8,
+    33,
+    9
+  ],
+  "archiveRead": true,
+  "originalCells": 3871,
+  "manualRows": 2267,
+  "terrain": 1324,
+  "pack2": 280,
+  "touchedSections": 18,
+  "firstMixedRefusals": [
+    "0,0,2",
+    "1,0,2",
+    "2,1,2"
+  ],
+  "snapshots": [
+    {
+      "key": "0,0,2",
+      "manualVertices": 11472,
+      "manualBytes": 405648,
+      "gpuBytes": 405648,
+      "stageBytes": 405648,
+      "masonry": 4128,
+      "fittingInputs": 11016,
+      "culledInputs": 1308,
+      "masonrySha256": "8d78a9b922acabbe2617d3ce1a9d60884d599871ad7a6c1244024fdfa3500be7",
+      "expandedFittingsSha256": "f6200efe10c27b6710344d2bf131fe93311770c9fff1de4b4da9c85f8b1aa934",
+      "fittingVertexSha256": "dd0bebaa3cf531e7c41211910f05408dc15a527f4f5fca5140ef5887d4471883",
+      "fittingIndexSha256": "a593c9aa294054860a199a3091d0f91e397bcc134d196797dc3650841bedaa37"
+    },
+    {
+      "key": "1,0,2",
+      "manualVertices": 11892,
+      "manualBytes": 420768,
+      "gpuBytes": 420768,
+      "stageBytes": 420768,
+      "masonry": 4548,
+      "fittingInputs": 11016,
+      "culledInputs": 1536,
+      "masonrySha256": "cc6b1da7fc9bdbfe089b822ae563f2dcb896aee97c3da385479097796577c305",
+      "expandedFittingsSha256": "cdf0b1cb2f40ce2a40b79dd1c596f0807fecb878c42404cb994b73f2dc10c2fe",
+      "fittingVertexSha256": "576a0fe9c99f494948c7d0be512cc77bdc58865f00ad957433597b9f5077ac29",
+      "fittingIndexSha256": "a593c9aa294054860a199a3091d0f91e397bcc134d196797dc3650841bedaa37"
+    },
+    {
+      "key": "2,1,2",
+      "manualVertices": 10752,
+      "manualBytes": 387072,
+      "gpuBytes": 797952,
+      "stageBytes": 1724160,
+      "masonry": 10752,
+      "fittingInputs": 0,
+      "culledInputs": 2688,
+      "masonrySha256": "9bf049a9eba64ca0c8e2046349ee57675592a35f4d4b1d3dd51562037259d546",
+      "expandedFittingsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "directComposed": [
+    {
+      "key": "1,0,1",
+      "legacyBytes": 921456,
+      "gpuBytes": 673992,
+      "stageBytes": 1595448,
+      "rawSha256": "9019ad3e33dc3e142fdc1e4029a445205df5ed8cb31cd4e7ab270372dcd1816d",
+      "vertexSha256": "ca2a0f4eb43d660209881af21483f059ef5eecc35770f6f0fbac9b177f35f9e8",
+      "indexSha256": "3d0e1b6b7e497d648a1707811ef1d77e602bbc266094ff0331b3c9ee924988c4",
+      "indices": 25596
+    },
+    {
+      "key": "2,1,2",
+      "legacyBytes": 926208,
+      "gpuBytes": 797952,
+      "stageBytes": 1724160,
+      "rawSha256": "62443dac4cd2ba6b9fd41fec3b8764d89819856ff156523174de1123596eaf89",
+      "vertexSha256": "cbad0725c503e429f635febb85d31bbeb8b07ee71533605ac2d01385a6f42709",
+      "indexSha256": "63ee81f3bbc531b80c709058441653c2f4256f77f9745b463d4529a9371b1159",
+      "indices": 25728
+    }
+  ],
+  "refusals": [],
+  "splitViews": [
+    {
+      "stance": [
+        9.5,
+        35,
+        19.5
+      ],
+      "aim": [
+        14.499999999999996,
+        36.650000000000006,
+        14.35
+      ],
+      "owner": "sky:0,0,1",
+      "visible": [
+        "13,36,13",
+        "13,36,14",
+        "13,36,15",
+        "14,36,13",
+        "14,36,15",
+        "15,36,15"
+      ],
+      "resident": [
+        "sky:0,1,0",
+        "sky:0,1,1",
+        "0,1",
+        "0,0",
+        "-1,1",
+        "1,1",
+        "0,2",
+        "-1,0",
+        "1,0",
+        "-1,2",
+        "1,2",
+        "sky:0,0,0",
+        "sky:0,0,1",
+        "sky:1,1,0",
+        "sky:1,1,1",
+        "sky:1,0,0",
+        "sky:1,0,1",
+        "sky:-1,1,0",
+        "sky:-1,1,1",
+        "sky:-1,0,0",
+        "sky:-1,0,1",
+        "sky:-1,2,0",
+        "sky:-1,2,1",
+        "0,-1",
+        "-2,1"
+      ]
+    },
+    {
+      "stance": [
+        21.5,
+        35,
+        19.5
+      ],
+      "aim": [
+        17.5,
+        36.650000000000006,
+        14.35
+      ],
+      "owner": "sky:1,0,1",
+      "visible": [
+        "16,36,15",
+        "17,36,14",
+        "17,36,15",
+        "18,36,13",
+        "18,36,14",
+        "18,36,15"
+      ],
+      "resident": [
+        "sky:1,1,0",
+        "sky:1,1,1",
+        "1,1",
+        "1,0",
+        "0,1",
+        "2,1",
+        "1,2",
+        "0,0",
+        "2,0",
+        "0,2",
+        "2,2",
+        "sky:1,0,0",
+        "sky:1,0,1",
+        "sky:0,1,0",
+        "sky:0,1,1",
+        "sky:0,0,0",
+        "sky:0,0,1",
+        "1,-1",
+        "-1,1",
+        "3,1",
+        "1,3",
+        "0,-1",
+        "2,-1",
+        "-1,0",
+        "3,0"
+      ]
+    }
+  ],
+  "upload": {
+    "bytes": 1624368,
+    "owners": 3,
+    "staged": 1624368,
+    "peak": 1624368
+  },
+  "secondUpload": {
+    "bytes": 1471944,
+    "owners": 2,
+    "staged": 1471944,
+    "peak": 1471944
+  },
+  "allAffectedSingleBatch": "Refused by inherited staging cap",
+  "edit": {
+    "at": [
+      16,
+      36,
+      9
+    ],
+    "revision": 2,
+    "masonry": 4536,
+    "fittingInputs": 11016,
+    "culledInputs": 1512,
+    "masonrySha256": "fd32ba4376c46038978953f50f0ac58ae17be6900045ebb5785ea6f417e9721e",
+    "expandedFittingsSha256": "cdf0b1cb2f40ce2a40b79dd1c596f0807fecb878c42404cb994b73f2dc10c2fe",
+    "fittingVertexSha256": "576a0fe9c99f494948c7d0be512cc77bdc58865f00ad957433597b9f5077ac29",
+    "fittingIndexSha256": "a593c9aa294054860a199a3091d0f91e397bcc134d196797dc3650841bedaa37"
+  },
+  "elapsedMs": 3672
+}
