@@ -2,7 +2,7 @@ import { applyBlockAction, inspectBlockTarget } from '../blocks.mjs';
 import { isPack2LiveId } from '../pack2-integration.mjs';
 import { COYOTE_TIME, JUMP_BUFFER, validWindRideSnapshot } from '../physics.mjs';
 import { BLOCK } from '../voxel.mjs';
-import { frontierSurveyQuests } from '../veilreach-expansion/frontier-quests.mjs';
+import { frontierSurveyQuests, needlewatchMysteryQuests } from '../veilreach-expansion/frontier-quests.mjs';
 import { SKY_DAY_TARGET_MS } from '../world-clock.mjs';
 import { bindCanonicalOwner } from './canonical-receipts.mjs';
 import { openCheckpointStore } from './checkpoint-store.mjs';
@@ -19,6 +19,7 @@ const windcutQuestLedgers = new Map([
   [frontierSurveyQuests[1].id, 'gi2:adventure:windcut-under-crown'],
   [frontierSurveyQuests[2].id, 'gi2:adventure:gleamstep-return-route'],
   [frontierSurveyQuests[3].id, 'gi2:adventure:gleamstep-crew-cordage'],
+  [needlewatchMysteryQuests[0].id, 'gi2:adventure:needlewatch-return-mark'],
 ]);
 
 function acceptsWindcutQuest({ receipt }) {

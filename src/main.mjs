@@ -3185,6 +3185,27 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }).then(result=>{if(crewMount===mount&&result!==false)crewMount=null;});
     crewMount=mount;
   }
+  function mountMissingReturnMark(ports,journalFor,readHarvest){
+    const crew=crewAdventure;
+    const current=()=>ports.isCurrent()&&crewAdventure===crew&&crew?.status()==='completed'&&Boolean(readHarvest());
+    if(returnMarkMount||returnMarkAdventure||!ports.world.base?.celestialFrontierNeedlewatchRelay||!current())return;
+    const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
+      import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
+      if(!current())return;
+      const owner=await adventure.openMissingReturnMark(ports,current,readHarvest);
+      if(!owner)return;
+      if(returnMarkMount!==mount||!current()){owner.dispose();return;}
+      returnMarkAdventure=owner;
+      returnMarkJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.missingReturnMarkQuest,
+        'Find the original Needlewatch sighting line and craft the Survey Marker Plates.');
+    }).catch(()=>{
+      if(current()){
+        message('Needlewatch survey records are unavailable');
+        return false;
+      }
+    }).then(result=>{if(returnMarkMount===mount&&result!==false)returnMarkMount=null;});
+    returnMarkMount=mount;
+  }
   function updateTemporalWindcutAdventure(){
     const currentWorld=world;
     const isCurrent=()=>world===currentWorld&&!document.hidden&&!graphicsLost&&!storageReadOnly&&!temporalReset;
@@ -3202,7 +3223,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         'Follow the survey crew from the lower Windcut launch.',
         ()=>adventure.readWindcutSurveyorLore(windcutAdventure,hollowAdventure,returnAdventure)));
     mountWindcutFollowups(ports,journalFor);
-    mountCrewCordage(ports,journalFor,()=>frontierHarvestWorld===currentWorld?frontierHarvest?.adventureEvidence():null);
+    const readHarvest=()=>frontierHarvestWorld===currentWorld?frontierHarvest?.adventureEvidence():null;
+    mountCrewCordage(ports,journalFor,readHarvest);
+    mountMissingReturnMark(ports,journalFor,readHarvest);
     if(!readPlayer()){
       returnAdventure?.resetMovement();
       if(lanterncapAction)lanterncapAction.hidden=true;
@@ -3210,7 +3233,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
     if(lanterncapAction)lanterncapAction.hidden=!hollowAdventure?.canInspect();
     for(const [owner,journal] of [[windcutAdventure,windcutJournal],[hollowAdventure,hollowJournal],
-      [returnAdventure,returnJournal],[crewAdventure,crewJournal]]){
+      [returnAdventure,returnJournal],[crewAdventure,crewJournal],[returnMarkAdventure,returnMarkJournal]]){
       const advanced=owner?.advance();
       if(!advanced)continue;
       void advanced.then(updated=>{if(updated&&isCurrent())journal?.refresh();})
@@ -3412,26 +3435,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(updated&&crewAdventure===crew)crewJournal?.refresh();
       }).catch(()=>{});
     }
-    if(!returnMarkMount&&!returnMarkAdventure&&isCurrent()&&crew?.status()==='completed'&&
-        currentWorld.base?.celestialFrontierNeedlewatchRelay&&readHarvest()){
-      const current=()=>isCurrent()&&crewAdventure===crew&&crew.status()==='completed'&&Boolean(readHarvest());
-      const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
-        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
-        if(!current())return;
-        const owner=await adventure.openMissingReturnMark({...ports,isCurrent:current},current,readHarvest);
-        if(!owner)return;
-        if(returnMarkMount!==mount||!current()){owner.dispose();return;}
-        returnMarkAdventure=owner;
-        returnMarkJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.missingReturnMarkQuest,
-          'Find the original Needlewatch sighting line and craft the Survey Marker Plates.');
-      }).catch(()=>{
-        if(current()){
-          message('Needlewatch survey records are unavailable');
-          return false;
-        }
-      }).then(result=>{if(returnMarkMount===mount&&result!==false)returnMarkMount=null;});
-      returnMarkMount=mount;
-    }
+    mountMissingReturnMark(ports,journalFor,readHarvest);
     if(returnMarkAdventure&&isCurrent()){
       const owner=returnMarkAdventure,advance=owner.advance();
       if(advance)void advance.then(updated=>{
