@@ -1,0 +1,5 @@
+page.evaluate: Error: The repaired staged worker became redundant {"expected":"20261214-v1257","updates":[{"state":"resolved"}],"candidates":[{"states":["installing","redundant"]}],"networkSha256":"70069b97a76c7d434de1ce4e96a1f3d9f12465edbe96b2a724f9bf90f504e253"}
+    at fail (eval at evaluate (:290:30), <anonymous>:11:11)
+    at waitForStagedController (eval at evaluate (:290:30), <anonymous>:91:9)
+    at async <anonymous>:316:30
+    at C:\Users\Hunter\.codex\worktrees\alpha1287-staged-offline\Mythwrought\tests\nonblock-cache-recovery-browser.mjs:195:31
