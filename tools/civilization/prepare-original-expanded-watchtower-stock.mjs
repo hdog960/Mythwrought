@@ -18,21 +18,26 @@ import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runti
 import { BLOCK, raycast } from '../../src/voxel.mjs';
 
 const [output, ...extra] = process.argv.slice(2);
-assert.ok(output && !extra.length, 'Pass NEW_STOCK_FIXTURE.json.gz');
+const smallOriginal = extra[0] === '--small-original';
+assert.ok(output && extra.length === Number(smallOriginal), 'Pass NEW_STOCK_FIXTURE.json.gz [--small-original]');
 const started = performance.now();
 const dir = new URL('../../docs/developer-checkpoints/evidence/2026-12-14/', import.meta.url);
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const identity = { seed: -1777979795, generator: 'mythwrought-world-ascension-v120', site: 'civ:surface-v1:-1777979795:-4:-2' };
 const { seed } = identity;
-const options = { includePack3: true, allowCompactPack1: true, includeConstructionFence: true };
+const options = { includePack3: true, allowCompactPack1: true, includeConstructionFence: !smallOriginal };
 const choice = planM2WorldChoice(String(seed));
 const [savedBytes, nativeBytes] = await Promise.all([
-  readFile(new URL('original-temperate-watchtower-expanded-placement.json.gz', dir)),
-  readFile(new URL('original-temperate-watchtower-expanded-native.json', dir)),
+  readFile(new URL(smallOriginal ? 'original-temperate-small1-watchtower-v1272-native-placement.json.gz' :
+    'original-temperate-watchtower-expanded-placement.json.gz', dir)),
+  readFile(new URL(smallOriginal ? 'original-temperate-small1-watchtower-v1272-native.json' : 'original-temperate-watchtower-expanded-native.json', dir)),
 ]);
-assert.equal(hash(savedBytes), '6fc9b6865c33b3d3fb5b60c1d32f98a166464955bba3ce68b2dc38ebbc7f4cdb');
+assert.equal(hash(savedBytes), smallOriginal ? '3d1bdf3a10e91bcd893008af623d6264c44b93accd22896dea81e984c3dca05f' :
+  '6fc9b6865c33b3d3fb5b60c1d32f98a166464955bba3ce68b2dc38ebbc7f4cdb');
+if (smallOriginal) assert.equal(hash(nativeBytes), '4eab5eaaf6aef7962e79bf26914bbcec3ccd9c05a6c49bc114081963908e0f25');
 const placement = gunzipSync(savedBytes).toString();
-const placementSha256 = '66fcc3ffe34c2232b7a849fcae6f5eb1ee1b267d9cab09cda1c4dc52be79640c';
+const placementSha256 = smallOriginal ? 'eecaaac9e743a372c53892b49f5ddf89a2ff78d8e78d448e6b7cbdcb39dce0e5' :
+  '66fcc3ffe34c2232b7a849fcae6f5eb1ee1b267d9cab09cda1c4dc52be79640c';
 assert.equal(hash(placement), placementSha256);
 const { stage } = openVillagePlacementStage(placement, identity);
 const [tower] = stage.plots;
@@ -42,9 +47,9 @@ assert.deepEqual(tower.origin, accepted.origin);
 
 async function open(snapshot, hasWriteAuthority) {
   const storage = draftVillagePlacementStorage(seed, snapshot);
-  const construction = await openManual14ExpandedStore(storage, { ...identity, hasWriteAuthority });
-  assert.equal(construction.state, 'current');
-  const port = openManual14ConstructionWorldStorage(storage, { ...identity,
+  const construction = smallOriginal ? undefined : await openManual14ExpandedStore(storage, { ...identity, hasWriteAuthority });
+  if (construction) assert.equal(construction.state, 'current');
+  const port = smallOriginal ? storage : openManual14ConstructionWorldStorage(storage, { ...identity,
     constructionFence: snapshot.constructionFence[0], manual14: snapshot.manual14 });
   const reopened = openM2World(port, choice);
   assert.equal(reopened.source, 'primary');
@@ -59,7 +64,8 @@ assert.equal(untouched.source, 'primary');
 const site = discoverSettlementSite(untouched.world, -4, -2);
 assert.deepEqual([site?.id, site?.classification, site?.biome], [identity.site, 'town', 'temperate']);
 const approaches = accepted.approaches;
-const plot = { plan: { bounds: { min: tower.origin, max: tower.origin.map((value, axis) => value + [23, 24, 28][axis]) } },
+const siteSize = smallOriginal ? [15, 20, 20] : [23, 24, 28];
+const plot = { plan: { bounds: { min: tower.origin, max: tower.origin.map((value, axis) => value + siteSize[axis]) } },
   approaches };
 const reserved = hearthPlotReservation(plot);
 const start = approaches[0].at(-1);
@@ -91,7 +97,8 @@ assert.ok(road && route, JSON.stringify(failures));
 assert.ok(consecutiveVillageRoadStages(placement, road, identity));
 const { stage: paving } = openVillagePlacementStage(road, identity);
 assert.deepEqual(paving.before, stage.staged);
-assert.equal(JSON.parse(road).version, 12);
+if (!smallOriginal) assert.equal(JSON.parse(road).version, 12);
+else assert.ok(!Object.hasOwn(paving.staged, 'constructionFence'));
 const auditDisk = draftVillagePlacementStorage(seed, paving.before);
 assert.equal(writeReviewedVillageSave(auditDisk, paving, { hasWriteAuthority: () => true }), true);
 assert.deepEqual(readVillagePlacementSave(auditDisk, seed, options), paving.staged);
@@ -106,6 +113,18 @@ const walk = [...outdoor, ...approach, ...look];
 const forward = traverseRetainedDescent(paved.world, walk), reverse = traverseRetainedDescent(paved.world, walk.toReversed());
 assert.ok(forward.ok && reverse.ok, JSON.stringify({ forward, reverse }));
 
+const expected = [placementSha256, hash(road)];
+const native = { forward, reverse, roadStops: outdoor.length, originalObservationStops: look.length,
+  pavingCells: paving.road.length, failedRoadCandidates: failures };
+const positions = walk.map(({ x, feet, z }) => [x + .5, feet, z + .5]);
+if (smallOriginal) {
+  assert.equal(paved.layer.manual14.layer.size(), 1192);
+  await writeFile(output, gzipSync(JSON.stringify({ identity, tower, placement, paving: road, expected, walk: positions,
+    native, qualification: 'Original north-facing lookout and consecutive road in the exact ordinary legacy construction scope',
+    installedQualified: false, productionQualified: false })), { flag: 'wx' });
+  console.log(JSON.stringify({ identity, expected, native, elapsedMs: Math.round(performance.now() - started) }));
+  process.exit(0);
+}
 let edit;
 const selectedRow = { asset: 'pack1:002', numericId: 10, orientation: 0, variant: 'lower' };
 const eyeHeight = 1.55;
@@ -137,9 +156,6 @@ for (const stance of outdoor) {
   }
 }
 assert.ok(edit, 'The stock road needs a valid exact Place and Mine ray');
-const expected = [placementSha256, hash(road)];
-const native = { forward, reverse, roadStops: outdoor.length, originalObservationStops: look.length,
-  pavingCells: paving.road.length, failedRoadCandidates: failures };
 await writeFile(output, gzipSync(JSON.stringify({ identity, tower, placement, paving: road, expected,
-  walk: walk.map(({ x, feet, z }) => [x + .5, feet, z + .5]), edit, native })), { flag: 'wx' });
+  walk: positions, edit, native })), { flag: 'wx' });
 console.log(JSON.stringify({ identity, expected, native, edit, elapsedMs: Math.round(performance.now() - started) }));
