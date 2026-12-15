@@ -18,7 +18,7 @@ import { scanHearthPlot } from '../../src/civilization/village-plot.mjs';
 import { createMountainV8CandidateWorld } from '../../src/manual-biomes/mountain-v8-new-world-admission.mjs';
 import { collides } from '../../src/voxel.mjs';
 import { PHYSICAL_MAX_Y } from '../../src/world-height.mjs';
-import { verifyAuthoredServiceWorkday } from './original-service-workday.mjs';
+import { originalRegionalMarketStallNames, verifyAuthoredServiceWorkday } from './original-service-workday.mjs';
 import { authenticatePinnedBlueprint, openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { inspectSavedVillageStage } from './village-plot-replay.mjs';
 
@@ -176,9 +176,12 @@ for (const site of sites) {
           const at = tradePlacementTransform(blueprint, plan), routeTargets = readOriginalTradeRouteTargets(blueprint);
           const circulation = traceTradeNavigation({ ...blueprint, routeTargets }, point => !collides(cold, ...at(point, 0)));
           const workday = verifyAuthoredServiceWorkday(cold, blueprint, plan);
-          const stallNames = original.stalls ?? original.marketStalls?.map(({ visitor }) => visitor.name) ?? [];
+          const inheritedStalls = original.stalls ?? original.marketStalls?.map(({ visitor }) => visitor.name) ?? [];
+          const stallNames = [...new Set([...inheritedStalls, ...originalRegionalMarketStallNames(blueprint, plan)])];
           const stalls = stallNames.length ? verifyAuthoredServiceWorkday(cold, blueprint, plan, { marketStalls: true }) : [];
-          assert.deepEqual(stalls.map(({ visitor }) => visitor.name).sort(), [...stallNames].sort());
+          const exceptions = stalls.filter(row => row.refusal);
+          assert.ok(!exceptions.length, 'Original named market stalls refused: ' + JSON.stringify(exceptions));
+          assert.deepEqual(stalls.map(({ visitor }) => visitor.name).sort(), stallNames.sort());
           let produce;
           // This inherited market carries an explicit room, counter and stock display.
           if (canonicalId === 'r2:market-square:desert:medium:04') {

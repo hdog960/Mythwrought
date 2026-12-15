@@ -96,6 +96,10 @@ function sunbarterMarketStalls(blueprint, plan) {
   return blueprint.id === sunbarter.id && plan.sourceVersion === sunbarter.version ? sunbarter.stalls : [];
 }
 
+export function originalRegionalMarketStallNames(blueprint, plan) {
+  return sunbarterMarketStalls(blueprint, plan).map(group => group.name);
+}
+
 function originalRegionalStall(world, blueprint, plan, orient, grounded, group) {
   const room = blueprint.rooms.find(({ name, uses }) => name === group.name && uses.includes(group.use));
   if (!room?.bounds) return [];
