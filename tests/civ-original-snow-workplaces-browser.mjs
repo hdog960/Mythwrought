@@ -29,7 +29,7 @@ const { VEILREACH_ORIGIN: origin, CIV_SNOW_WORKPLACE_REPORT: output, CHROMIUM_EX
   CIV_DESERT_HEARTH_VISUAL_DIR: desertPictures, CIV_DESERT_HEARTH_VISUAL_PLAN: desertPlanPath,
   CIV_DESERT_HEARTH_VISUAL_PAID_PROOF: desertVisualProof, CIV_DESERT_HEARTH_INITIAL_VISUAL_PROOF: desertInitialProof,
   CIV_DESERT_HEARTH_PRIOR_SUPPLEMENT: desertPreviousSupplementPath, CIV_DESERT_HEARTH_DAYLIGHT: desertDaylight,
-  CIV_DESERT_HEARTH_SAFFRONACRE: saffronacreMode } = process.env;
+  CIV_DESERT_HEARTH_SAFFRONACRE: saffronacreMode, CIV_DESERT_HEARTH_SUNGATE: sungateMode } = process.env;
 const [option, ...extra] = process.argv.slice(2);
 const preflight = option === '--native-preflight';
 assert.ok((!option || preflight && (alderlampsPath || desertPath)) && !extra.length);
@@ -63,16 +63,30 @@ const { scope, placementSha256, pavedStageSha256, selection } = scoped ? {
   pavedStageSha256: sha(scoped.paving), selection: openVillagePlacementStage(scoped.placement,
     villagePlacementStageScope(scoped.placement)).stage.plots,
 } : review;
+const sungatePair = { barn: 'r1:farm-barn:desert:large:001', bath: 'r1:bathhouse:desert:large:001',
+  grainName: 'Oasiscourt', pavingCells: 91, ticks: [[390, 392], [1202, 1202]] };
+const sungateInfrastructure = { canonicalId: sungatePair.bath,
+  sourceVersion: '07cf6befd8e57c83d4e0562e0e89e02e0dd474918c6fd4a7f7f1aa0e5e742e1e', turns: 0 };
 const desertPairs = [
   { barn: 'r1:farm-barn:desert:medium:002', bath: 'r1:bathhouse:desert:small:002', grainName: 'Sunbreak', bathName: 'Sunharp',
     pavingCells: 151, ticks: [[682, 680], [838, 838]], firstVisualCounts: [[913, 8], [570, 7]] },
   { barn: 'r1:farm-barn:desert:small:002', bath: 'r1:bathhouse:desert:small:003', grainName: 'Duneshift', bathName: 'Dunewave',
     pavingCells: 166, ticks: [[680, 680], [1076, 1076]], firstVisualCounts: [[656, 9], [936, 8]] },
+  sungatePair,
 ];
 const desertPair = desertPath && desertPairs.find(({ barn, bath }) =>
   selection.length === 2 && selection.some(plot => plot.canonicalId === barn) && selection.some(plot => plot.canonicalId === bath));
 assert.ok(!desertPath || desertPair, 'The exact Desert workplace pair is required');
 const saffronacre = saffronacreMode === '1';
+const sungate = sungateMode === '1';
+const grainOnly = saffronacre || sungate;
+assert.ok((!sungateMode || sungate) && sungate === (desertPair === sungatePair),
+  'Sungate requires its own exact original City fixture and separate paid scope');
+if (sungate) {
+  assert.ok(!desertResumePath && !desertCourtPath && !desertPictures && !desertPlanPath && !desertVisualProof &&
+    !desertInitialProof && !desertPreviousSupplementPath && !desertDaylight && !reuseScopedFixture);
+  assert.equal(sha(bytes), '9959b831689085eeba6901d4a1c50812d7ed2b38cbbeb5a3bce104edd0a975a2');
+}
 assert.ok(!saffronacreMode || saffronacre && desertPair === desertPairs[1] &&
   !desertResumePath && !desertCourtPath && !desertInitialProof && !desertPreviousSupplementPath,
   'Saffronacre requires the exact standalone original Duneshift action and its own paid profile');
@@ -82,23 +96,25 @@ assert.ok(!desertDaylight || desertDaylight === '1' && desertPair === desertPair
   'Daylight capture requires the authentic Desert entrance plan and its own paid evidence');
 assert.ok(!desertPreviousSupplementPath || desertPair === desertPairs[0] || desertDaylight,
   'Prior supplemental evidence must remain bound to its original visual pair');
-const desertServiceStage = desertPair && (saffronacre ?
+const desertServiceStage = desertPair && (sungate ? 'original Oasiscourt grain trade recovered offline in scoped Sungate City fixture' : saffronacre ?
   'original Duneshift grain trade recovered offline in scoped Saffronacre fixture' :
   'original ' + desertPair.grainName + ' grain trade and ' + desertPair.bathName + ' bath recovered offline in scoped Desert service fixture');
 const isolated = Boolean(original || pairPath);
 const biome = desertPath ? 'desert' : alderlampsPath ? 'enchanted-forest' : 'snow';
 const regionLabel = desertPath ? 'Desert' : alderlampsPath ? 'Forest' : 'Snow';
-const pairLabel = desertPair ? desertPair.grainName + ' and ' + desertPair.bathName : alderlampsPath ? 'Alderlamps' : 'Frostgate';
+const pairLabel = desertPair ? desertPair.grainName + (sungate ? '' : ' and ' + desertPair.bathName) :
+  alderlampsPath ? 'Alderlamps' : 'Frostgate';
 const pairBarns = desertPair ? originalDesertHearthWorkplaces.filter(row => row.canonicalId === desertPair.barn) :
   alderlampsPath ? originalFiberBarns.filter(({ key }) => key === 'fernhook') : originalSnowHearthWorkplaces;
-const originalSettlement = isolated && describeProceduralSettlement({ id: scope.site, biome, classification: 'village' });
+const classification = sungate ? 'city' : 'village';
+const originalSettlement = isolated && describeProceduralSettlement({ id: scope.site, biome, classification });
 if (isolated) assert.ok(originalSettlement);
 const exactPlot = contract => selection.some(plot => plot.canonicalId === contract.canonicalId &&
   plot.sourceVersion === contract.sourceVersion && plot.turns === contract.turns);
 const pairBarn = pairPath && pairBarns.find(contract => contract.occupation === 'barn-worker' && exactPlot(contract));
 const pairInn = lodgingPath && originalRegionalInns.find(({ key }) => key === pairLabel.toLowerCase());
 const pairBath = desertPair && originalDesertHearthWorkplaces.find(row => row.canonicalId === desertPair.bath);
-const companion = pairInn || pairBath;
+const companion = sungate ? sungateInfrastructure : pairInn || pairBath;
 if (pairPath) {
   const { qualification } = scoped;
   assert.ok(pairBarn && companion && exactPlot(companion));
@@ -109,13 +125,15 @@ if (pairPath) {
 }
 if (desertPath) {
   const { qualification } = scoped, { stage: paving } = openVillagePlacementStage(scoped.paving, scope);
-  assert.deepEqual(scope, saffronacre ? { site: 'civ:surface-v1:1518278573:-2:1', seed: 1518278573, generator: 'mythwrought-world-ascension-v120' } :
-    { site: 'civ:surface-v1:1417612859:1:5', seed: 1417612859, generator: 'mythwrought-world-ascension-v120' });
+  assert.deepEqual(scope, sungate ? { site: 'civ:surface-v1:1467945716:3:-1', seed: 1467945716, generator: 'mythwrought-world-ascension-v120' } :
+    saffronacre ? { site: 'civ:surface-v1:1518278573:-2:1', seed: 1518278573, generator: 'mythwrought-world-ascension-v120' } :
+      { site: 'civ:surface-v1:1417612859:1:5', seed: 1417612859, generator: 'mythwrought-world-ascension-v120' });
+  if (sungate) assert.deepEqual([qualification.classification, originalSettlement.name, qualification.routePositions], ['city', 'Sungate', 93]);
   assert.deepEqual([selection.length, paving.road.length, qualification.installedWorkdaysVerified, qualification.status],
     [2, saffronacre ? 199 : desertPair.pavingCells, false, 'joint-native-workdays-verified']);
   assert.deepEqual(paving.plots, selection);
   assert.deepEqual(qualification.workdays.map(({ canonicalId, forward, reverse }) => [canonicalId, forward.ticks, reverse.ticks]),
-    [[pairBarn.canonicalId, ...desertPair.ticks[0]], [pairBath.canonicalId, ...desertPair.ticks[1]]]);
+    [[pairBarn.canonicalId, ...desertPair.ticks[0]], [companion.canonicalId, ...desertPair.ticks[1]]]);
 }
 if (alderlampsPath) {
   assert.deepEqual(scope, { seed: -1928978366, generator: 'mythwrought-world-ascension-v120', site: 'civ:surface-v1:-1928978366:-2:-4' });
@@ -143,9 +161,9 @@ if (preflight) {
       return new Response(await readFile(new URL(path, assets)));
     },
   })).catalog;
-  const pendingCompanion = catalog.get(companion.canonicalId).settlements.includes('village');
+  const pendingCompanion = catalog.get(companion.canonicalId).settlements.includes(classification);
   if (!saffronacre) assert.equal(pendingCompanion, false, 'The exact candidate service remains outside the production catalog');
-  if (desertPath) assert.equal(catalog.get(pairBarn.canonicalId).settlements.includes('village'), false);
+  if (desertPath) assert.equal(catalog.get(pairBarn.canonicalId).settlements.includes(classification), false);
   else {
     const barn = await catalog.inspectPlacementSource(pairBarn.canonicalId, pairBarn.sourceVersion);
     assert.equal(barn?.blueprint.id, pairBarn.canonicalId);
@@ -288,7 +306,8 @@ await Promise.all(old.map(tab => tab.close()));
 const report = { stage: 'install and commission original ' + regionLabel + ' services', scope, errors: [],
   ...((alderlampsPath || desertPath) && { productionQualified: false, wholeSettlementQualified: false }),
   ...(reuseScopedFixture && { reusedScopedFixture: true }),
-  ...(saffronacre && { scopedOriginal: { canonicalId: pairBarn.canonicalId, sourceVersion: pairBarn.sourceVersion, turns: pairBarn.turns } }) };
+  ...(grainOnly && { scopedOriginal: { canonicalId: pairBarn.canonicalId, sourceVersion: pairBarn.sourceVersion, turns: pairBarn.turns } }),
+  ...(sungate && { classification, supportingPlot: sungateInfrastructure.canonicalId }) };
 if (original) {
   const plot = selection.find(({ canonicalId }) => canonicalId === original.canonicalId);
   assert.deepEqual([plot?.sourceVersion, plot?.turns], [original.sourceVersion, original.turns]);
@@ -803,14 +822,14 @@ async function runQualification() {
       return profile?.seed === seed && profile.generator === generator && status?.enabled && status.saveLease &&
         !navigator.onLine && { seed, generator, saveLease: status.saveLease, offline: true };
     }, scope).then(value => value.jsonValue());
-    const installedCatalog = await page.evaluate(async ({ barn, other }) => {
+    const installedCatalog = await page.evaluate(async ({ barn, other, classification }) => {
       const { openOrdinaryDesertProduction } = await import('/src/civilization/ordinary-desert-production.mjs');
       const { catalog, qualifiedVersions } = await openOrdinaryDesertProduction();
       const barnEntry = catalog.get(barn), companionEntry = catalog.get(other);
       return { originalVersions: catalog.query({}).length, qualifiedVersions, barnVersion: barnEntry.sourceVersion,
-        barnTurns: barnEntry.placement?.orientations ?? null, barnEligible: barnEntry.settlements.includes('village'),
-        companionEligible: companionEntry.settlements.includes('village'), offline: !navigator.onLine };
-    }, { barn: pairBarn.canonicalId, other: companion.canonicalId });
+        barnTurns: barnEntry.placement?.orientations ?? null, barnEligible: barnEntry.settlements.includes(classification),
+        companionEligible: companionEntry.settlements.includes(classification), offline: !navigator.onLine };
+    }, { barn: pairBarn.canonicalId, other: companion.canonicalId, classification });
     const { companionEligible, ...catalogFields } = installedCatalog;
     report.productionCatalog = { ...catalogFields, ...(desertPath ? { bathEligible: companionEligible } : { innEligible: companionEligible }) };
     const { originalVersions, barnVersion, barnTurns, barnEligible, offline } = catalogFields;
@@ -939,7 +958,7 @@ async function runQualification() {
     report.bathService = await readDesertCourtService();
     report.bathService.resumedFrom = { sha256: sha(desertCourtBytes), useReplayed: false };
     await save();
-  } else if (desertPath && !saffronacre || !pairPath && (!original || original.occupation === 'bath-attendant')) {
+  } else if (desertPath && !grainOnly || !pairPath && (!original || original.occupation === 'bath-attendant')) {
     const bath = pairBath || original;
     const bathLabel = bath?.building ?? 'Hearthfrost Winter Baths';
     report.stage = 'staffed ' + regionLabel + ' bathhouse';
@@ -983,7 +1002,7 @@ async function runQualification() {
   assert.deepEqual([reopened.placementSha256, reopened.pavedStageSha256], [placementSha256, pavedStageSha256]);
   const coldLedger = await ledger(scope);
   assert.equal(coldLedger, expectedLedger);
-  if (desertPath && !saffronacre) {
+  if (desertPath && !grainOnly) {
     const { landmark } = report.bathService;
     assert.deepEqual(await readBathLandmark(landmark.id), landmark);
     report.bathService.exactColdLandmark = true;
@@ -1003,7 +1022,7 @@ async function runQualification() {
     report.stage = 'original Snow workplace staffed, served its visitor and recovered offline';
   } else if (pairPath) {
     const staffed = [['barn-worker', report.barnWorkday]];
-    if (!saffronacre) staffed.push(desertPath ? ['bath-attendant', report.bathWorkday] : ['innkeeper', report.lodging.innkeeper]);
+    if (!grainOnly) staffed.push(desertPath ? ['bath-attendant', report.bathWorkday] : ['innkeeper', report.lodging.innkeeper]);
     for (const [occupation, worker] of staffed) {
       await wait(({ site, occupation, id, registrationRevision }) => {
         const citizen = window.__mythwroughtTest?.ordinaryVillageWorkday(occupation, site);
@@ -1015,7 +1034,7 @@ async function runQualification() {
     if (report.lodging) report.lodging.exactCold = true;
     report.cold = { exactLedger: true, exactReceipts: true, ledgerSha256: sha(coldLedger),
       offline: true, glError: gpu.glError, contextLost: gpu.contextLost };
-    if (saffronacre) {
+    if (grainOnly) {
       const saved = JSON.parse(coldLedger);
       const purchases = saved.receipts.filter(receipt => receipt.request.source === 'civ:commerce:action');
       const restocks = saved.receipts.filter(receipt => receipt.request.source === 'civ:commerce:restock');
