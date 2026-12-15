@@ -47,3 +47,24 @@ The corrected actual ordinary preparation returned `ready` and named the origina
 - Raw ready report archive SHA-256 `27b12a2fe4a2ce3274dcf377dd034c0574c273caff3425fd50514cb9bc6533fb`.
 - Exact shared stage archive SHA-256 `de6079686cda4ddcd4dc7b2df129b21949bfafe58b031257f8e1597a925bd4bf`.
 - `node --test tests/civ-plot-surface-kind.test.mjs tests/civ-hearth-door-fixture.test.mjs tests/civ-settlement-composition.test.mjs tests/civ-pack3-placement-owner.test.mjs` passed all 37 tests on the corrected owner.
+
+
+## Exact grounded Mosswick journey
+
+The native stock controller used the verified original spawn approach and the actual ordinary stage pair. All four continuous legs pass forward and reverse with unchanged terrain and Pack 2. The physical course includes six original paving stations.
+
+| Leg | Positions | Forward frames | Reverse frames |
+| --- | ---: | ---: | ---: |
+| Actual spawn to first village road | 280 | 5,664 | 5,790 |
+| Road to staffed original fiber barn | 173 | 3,019 | 3,012 |
+| Fiber barn to original bath attendant | 183 | 3,230 | 3,257 |
+| Bath attendant to original stable pen | 482 | 8,887 | 8,857 |
+
+The three original service endpoints are `[-317,11,-240]`, `[-157,14,-260]` and `[-275,10,-352]`. This verifies the physical approach and service course. Installed new-world discovery, work and product pickup, bath and animal interactions, persistence and cold recovery remain separate stock gates. The installed browser runner expects the uncompressed ready report and journey JSON files, together with the original stock creation report.
+
+```sh
+node tools/civilization/audit-ordinary-desert-village-journey.mjs NEW_JOURNEY.json docs/developer-checkpoints/evidence/2026-12-14/ordinary-eastern-forest-v1246-stock-entry/wide-native-stage-pair.json.gz docs/developer-checkpoints/evidence/2026-12-14/ordinary-eastern-forest-v1246-stock-entry/owner-ready-report.json.gz docs/developer-checkpoints/evidence/2026-12-14/ordinary-eastern-forest-v1235-approach-native.json.gz
+```
+
+- Native journey archive SHA-256 `a37c84d55af92d3c080b4e35e2052a6e10f8f27c7c1d3321ad5b71af41b1431f`.
+- Installed runner `tests/civ-ordinary-regional-village-browser.mjs` with a fresh isolated origin, the exact ordinary-generation build, and new stock seed `17666723` on generator `mythwrought-world-ascension-v120`.
