@@ -40,7 +40,8 @@ if(mode==='--native-preflight'){
 }
 
 const {VEILREACH_ORIGIN:origin,CHROMIUM_EXECUTABLE_PATH:executablePath,CIV_SMALL_FORGE_RELEASE:release,
-  CIV_SMALL_FORGE_MANIFEST_SHA256:manifestSha256}=process.env;
+  CIV_SMALL_FORGE_MANIFEST_SHA256:manifestSha256,CIV_SMALL_FORGE_EXPECT_WORKER:workerMode}=process.env;
+const expectWorker=workerMode==='1';
 assert.ok(profile&&output&&/^http:\/\/127\.0\.0\.1:\d+\/$/.test(origin)&&release&&/^[a-f0-9]{64}$/.test(manifestSha256));
 assert.equal(Boolean(warmReportPath),cold);
 const list=await readdir(profile).catch(error=>{if(error.code==='ENOENT')return [];throw error;});
@@ -60,9 +61,10 @@ const checkedAssets=Object.fromEntries(await Promise.all(requiredAssets.map(asyn
 })));
 const report={scope,original:building,stage:'verified immutable preview and matching native receipt pair',mode,release,manifestSha256,version,
   assets:checkedAssets,fixtureSha256:sha(archive),nativePlanSha256:sha(proofBytes),receipts:expected,
-  productionQualified:false,functionalQualified:false,errors:[],walk:[]};
+  ...(expectWorker&&{expectWorker:true}),productionQualified:false,functionalQualified:false,errors:[],walk:[]};
 if(cold)assert.deepEqual([warm.stage,warm.scope,warm.receipts,warm.release,warm.manifestSha256,warm.errors],
   ['original Small forge stock draw and circulation verified',scope,expected,release,manifestSha256,[]]);
+if(cold&&expectWorker)assert.ok(warm.worker.workday.movement.completedCycles>=1);
 const legacyKey=worldSlotKey(179);
 const independentSave=JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]});
 await writeFile(output,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
@@ -142,6 +144,30 @@ async function verifySaved(){
     exactImage:true,legacy:true,ownership:actual.ownership};
 }
 
+async function verifyWorker(){
+  const id=scope.site+':blacksmith';
+  const station=target.workday.route.at(-1);
+  const citizen=await wait(({scope,id,station,cold,minimum})=>{
+    const row=window.__mythwroughtTest.ordinaryVillageWorkday('blacksmith',scope.site);
+    if(row?.id!==id||!row.actor?.grounded||row.completedCycles<minimum)return false;
+    if(cold)return row.restored&&row;
+    return row.intent==='work-at-anvil'&&Math.hypot(...row.actor.position.map((value,i)=>value-station[i]))<.18&&row;
+  },{scope,id,station,cold,minimum:warm?.worker?.workday.movement.completedCycles??1});
+  const savedWorkday=await page.evaluate(async ({scope,id})=>{
+    const [{mountainV8Storage},{saveFingerprint}]=await Promise.all([
+      import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'),import('/src/persistence.mjs')]);
+    const bytes=mountainV8Storage(localStorage).getItem('mythwrought-civ-'+id+'-workday-v1:'+scope.seed);
+    const row=JSON.parse(bytes);
+    if(saveFingerprint(row.payload)!==row.checksum)throw Error('Small forge workday checksum differs');
+    return JSON.parse(row.payload);
+  },{scope,id});
+  assert.deepEqual([savedWorkday.id,savedWorkday.placement],[id,expected[0]]);
+  assert.ok(savedWorkday.movement.completedCycles>=1);
+  if(cold)assert.deepEqual([citizen.registrationRevision,citizen.placementRevision],
+    [warm.worker.citizen.registrationRevision,warm.worker.citizen.placementRevision]);
+  return {citizen,workday:savedWorkday};
+}
+
 try{
   if(!cold){
     report.stage='install exact worker and commit the scoped reviewed stage pair';
@@ -198,6 +224,11 @@ try{
   }
   report.recovery=await verifySaved();
   assert.deepEqual(report.recovery,before);
+  if(expectWorker){
+    report.stage=cold?'verify the exact original forge worker resumed his saved route':'observe a completed original forge workday at the anvil';
+    await saved();
+    report.worker=await verifyWorker();
+  }
   assert.deepEqual(report.errors,[]);
   report.stage=cold?'original Small forge exact draw and save recovered in a separate offline launch':
     'original Small forge stock draw and circulation verified';
