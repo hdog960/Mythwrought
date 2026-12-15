@@ -4359,7 +4359,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           const key=runtimeMeshKey(cx,cz,section);
           if(chunks.has(key))continue;
           const mesh=meshPlayableChunk(cx,cz,section),water=meshPlayableWater(cx,cz,section,mesh);
-          if(mesh.packedOpaque||mesh.indexedManual14){
+          if(mesh.packedOpaque||mesh.indexedManual14||mesh.indexedUpperFittings){
             const admission=admitUpperGpuBatch(chunks,[{key,section,...mesh,water}]);
             nearbyIslandTerrain.fit(admission.bytes);
           }

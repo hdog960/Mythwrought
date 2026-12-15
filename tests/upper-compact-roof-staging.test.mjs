@@ -59,6 +59,26 @@ const ordinaryCases = [
 const empty = new Float32Array();
 const hash = values => createHash('sha256').update(Buffer.from(values.buffer, values.byteOffset, values.byteLength)).digest('hex');
 
+test('indexed upper fittings support an existing section cap overflow without exceeding staging', () => {
+  const terrain = new Float32Array(18000 * 9);
+  const fittings = new Float32Array(7000 * 9 + 18).fill(31);
+  const furniture = new Float32Array(27).fill(9);
+  const compose = source=>composeTerrainMesh(source, null, fittings, furniture, 0, 0, 1);
+  const mesh=compose(terrain);
+  assert.equal(mesh.indexedUpperFittings,true);
+  let indexOffset=0;
+  for(const source of [terrain,fittings,furniture]){
+    for(let i=0;i<source.length;i+=9){
+      const vertex=mesh.indices[indexOffset++]*9;
+      assert.equal(mesh.vertices[vertex],source[i]);
+      assert.equal(mesh.vertices[vertex+8],source[i+8]);
+    }
+  }
+  assert.ok(mesh.vertices.byteLength+mesh.indices.byteLength<=UPPER_SECTION_BYTES);
+  const padded=new Float32Array(UPPER_STAGE_BYTES/4).subarray(0,terrain.length);
+  assert.throws(()=>compose(padded),UpperTerrainBudgetExceeded);
+});
+
 test('mixed indexed fittings retain ordered terrain, furniture and compact roof at the exact staging cap', () => {
   const triangles = (material, triangles = 2) => Float32Array.from({ length: triangles * 27 },
     (_, index) => index % 9 === 8 ? material : (index % 27) / 8);
