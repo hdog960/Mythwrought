@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261214-mosswick-protected-entrances-rc1';
-const ASSET_RELEASE='20261214-mosswick-protected-entrances-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261214-dunewave-forest-clearing-rc1';
+const ASSET_RELEASE='20261214-dunewave-forest-clearing-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -795,6 +795,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/village-lodging.mjs",
   "./src/civilization/ordinary-desert-production.mjs",
   "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+  "./assets/civilization/ordinary-desert-production/services/4b5e60dd820ad182612937b8845f9a926b1d9e6c0335ff8bbf7bd2edffdbe473.json.gz",
   "./assets/civilization/ordinary-desert-production/services/501559c83313776b1ab4a4bbac5b2468ba0e5a3a25b4869e56f8ae8e996141b4.json.gz",
   "./assets/civilization/ordinary-desert-production/services/e044287890473f66c6ff745a61108b8da08580d52c7a42ec5708087341f7d9e6.json.gz",
   "./assets/civilization/ordinary-desert-production/services/2a828ac5b52347cdf357328fe1a2d8103c051ce570066199a4aae4445e4dae1f.json.gz",
