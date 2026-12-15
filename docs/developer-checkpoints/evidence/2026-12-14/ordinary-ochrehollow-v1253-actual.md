@@ -70,7 +70,7 @@ The first installed Survival route completed all 1,251 browser stops in 893,842 
 
 ## First stock layout and exact native readback
 
-The first normal stock generation committed eight original plots. Seven poses, all source versions and turns, and the order matched the uncapped native preflight. Original house `r1:house:desert:small:011` used `[-1163,9,2545]` instead of the preflight's `[-1161,9,2553]`. The strict comparison refused the first journey after all 1,251 grounded stops and before the public services ran. It reported zero browser errors. [First raw refusal](ordinary-ochrehollow-v1253-first-stock-layout-refusal.json.gz)
+The first normal stock generation committed eight original plots. Seven poses, all source versions and turns, and the order matched the standard native preflight. Original house `r1:house:desert:small:011` used `[-1163,9,2545]` instead of the preflight's `[-1161,9,2553]`. The strict comparison refused the first journey after all 1,251 grounded stops and before the public services ran. It reported zero browser errors. [First raw refusal](ordinary-ochrehollow-v1253-first-stock-layout-refusal.json.gz)
 
 The same original profile opened offline through the exact v1253 service worker with the original save lease. Its world-local index and both committed receipts verified. The game started at grounded spawn again. The observed site had 709 original paved cells and these exact stage digests:
 
@@ -90,3 +90,20 @@ node tools/civilization/audit-ordinary-desert-village-journey.mjs NEW_JOURNEY.js
 The verification command reads archived evidence only. To observe an original disposable profile again, use `tests/civ-ordinary-stock-receipt-browser.mjs OUTPUT PROFILE RELEASE SEED GENERATOR SITE` with the same independently validated preview origin, pinned Playwright installation and closed profile. The tool uses the existing offline worker, reads only this world's ordinary index, two receipts and construction owners, and closes the profile. A recovery step requires the original profile itself. The archived owner images are native verification inputs and confer no authorization to inject a game save.
 
 The next installed run resumes the same closed profile. Use the earlier browser command with the proven stock native journey, omit `CIV_ORDINARY_RANDOM_REPORT` and `CIV_ORDINARY_NATIVE_DRAFT`, set `CIV_ORDINARY_RESUME_EXPLORATION` to the uncompressed first refusal, and use a fresh report path. The runner requires the complete actual first grounded walk and exact independently corroborated live receipts. Its restored position chooses either the same trusted endpoint or the original plain Survival spawn and a full grounded return. This checkpoint does not claim installed service actions, cold service ledger recovery, or strict settlement acceptance.
+
+## Reconstructed exact stock stage pair and complete road graph
+
+The seven actual road connections are the earlier native production paths with the path to the shifted `:011` house recovered from the separate exact-pose replay. Their ordered, deduplicated interior coordinates reproduce all 709 observed stock pavers. Their lengths are `[47,83,97,121,138,76,161]`. The original paved-navigation verifier crossed all seven exact roads both ways on the actual cold world.
+
+The portable native reconstruction opens the original before-image and the real retained placement and paving saves in memory. The canonical save owner restores the exact placement journals and the existing paving owner reconstructs the original ordered cells. Both deterministically encoded stages match the exact SHA-256 commitments from the installed Civic placement and paving receipts. The stages also pass the standard consecutive-stage validation. This recovers the exact committed originals from evidence. It does not claim another installed placement or modify a browser profile.
+
+The unmodified production cold-cohort checker mounted those original stages, verified all eight exact stock plots, and recovered all nine bedrooms and complete native services. The reconstructed native cold cohort can therefore use the existing strict acceptance reader when an installed terminal service capture is available. [Exact owner report](ordinary-ochrehollow-v1253-stock-recovered-owner.json.gz) · [Exact original stages](ordinary-ochrehollow-v1253-stock-recovered-stages.json.gz) · [Fresh cold native cohort](ordinary-ochrehollow-v1253-stock-recovered-cohort.json.gz)
+
+```powershell
+$fixture = 'docs/developer-checkpoints/evidence/2026-12-14/ordinary-ochrehollow-v1253'
+node tools/civilization/recover-ordinary-stock-receipt-evidence.mjs "$fixture-stock-cold-receipts.json.gz" "$fixture-actual-owner.json.gz" "$fixture-actual-stage-pair.json.gz" "$fixture-stock-poses-retained-native.json.gz" NEW_OWNER.json.gz NEW_STAGES.json.gz
+node tools/civilization/audit-ordinary-production-entry.mjs --cold-cohort "$fixture-stock-recovered-owner.json.gz" 40b34ab5e3dffd53b0e30b5ee337801ace2ec2c934d86a4e8dc43c1652abf538 "$fixture-stock-recovered-stages.json.gz" NEW_COHORT.json.gz
+```
+
+- Exact recovered stage pair SHA-256 `0f357c2e399827882cc134fa3c71a69622c6a81c1c72cde1735de2942e607b05`.
+- Fresh native stock cold cohort SHA-256 `e7786f9a90f03bea855a30bafebcc84fe4f4256e7e69763563fbe990ffb7648a`.
