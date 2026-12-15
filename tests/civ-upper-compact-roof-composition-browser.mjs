@@ -17,7 +17,8 @@ assert.ok(witness === undefined || ['dense-clay', 'ordinary-snow-medium', 'insta
 const ordinaryIndexed = witness === 'ordinary-snow-medium';
 const instanced = witness === 'instances-forest-small';
 const mine = process.env.CIV_PACK3_INSTANCE_MINE === '1';
-assert.ok(!mine || instanced, 'The stock edit requires the exact Forest strip witness');
+const certified = process.env.CIV_PACK3_INSTANCE_CERTIFIED === '1';
+assert.ok(!(mine || certified) || instanced, 'The certified or edited roof scope requires the exact Forest strip witness');
 const installUrl = instanced ? new URL('?pack3-roof-instancing', origin) : origin;
 const staged = await fetch(new URL('nonblock-stage-assets.json', origin));
 assert.ok(staged.ok);
@@ -30,7 +31,7 @@ if (instanced) paths.push('./src/builder-assets/pack3-roof-instancing.mjs', './s
   './src/veilreach/nearby-terrain.mjs', './src/world-height-budget.mjs', './src/gpu-pipeline.mjs', './src/builder-assets/pack3-live.mjs');
 const installedAssets = Object.fromEntries(paths.map(path => [path, assets[path]]));
 for (const digest of Object.values(installedAssets)) assert.match(digest, /^[0-9a-f]{64}$/);
-const fixture = instanced ? await prepareUpperPack3InstanceWitness(process.env.CIV_PACK3_INSTANCE_BUILDER, { planMine: mine }) :
+const fixture = instanced ? await prepareUpperPack3InstanceWitness(process.env.CIV_PACK3_INSTANCE_BUILDER, { planMine: mine, certified }) :
   ordinaryIndexed ? await prepareUpperOrdinaryIndexedRoofWitness() :
   await prepareUpperCompactRoofWitness({ dense: witness === 'dense-clay' });
 for (const [path, digest] of Object.entries(fixture.requiredAssets ?? {})) assert.equal(installedAssets['./' + path], digest);
@@ -40,7 +41,7 @@ const scope = instanced ? 'Installed exact original Forest roof with native stri
   'Installed exact original Clay roof and natural upper terrain composition';
 const report = { scope, source, sourceVersion, seed,
   generator, owner, key, stance, aim, stage: 'install exact composed owner', expectedUpload: upload,
-  ...(instanced && { drawBounds: fixture.drawBounds }),
+  ...(instanced && { drawBounds: fixture.drawBounds, certified }),
   ...(mine && { edit: { ...fixture.edit, backup: upperWitnessDigest(fixture.edit.backup) } }),
   manifest: { version, sha256: manifestSha256, assets: installedAssets }, errors: [] };
 await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
@@ -130,6 +131,7 @@ try {
   await position();
   const before = await read();
   assert.equal(upperWitnessDigest(before.raw), fixture.overlaySha256);
+  if (instanced) assert.ok(JSON.parse(before.raw).entries.every(row => certified ? !Object.hasOwn(row, 'authoredRoof') : row.authoredRoof === true));
   const material = resolvePack3BuilderAsset(geometry[0].asset).blockId;
   assert.ok(before.cells.every(cell => cell?.id === material && cell.yaw === 0));
   assert.equal(before.legacy, fixture.legacy);

@@ -94,7 +94,7 @@ export async function prepareUpperOrdinaryIndexedRoofWitness() {
   return prepareUpperRoofWitness(expected, proof.seed, row.fixture, proof.candidateDigests);
 }
 
-export async function prepareUpperPack3InstanceWitness(builder, { planMine = false } = {}) {
+export async function prepareUpperPack3InstanceWitness(builder, { planMine = false, certified = false } = {}) {
   const path = '../../docs/developer-checkpoints/evidence/2026-12-14/pack3-order-exact-instance-native.json';
   const proof = JSON.parse(await readFile(new URL(path, import.meta.url)));
   const expected = proof.cases.find(({ id }) => id === 'r1:house:enchanted-forest:small:006');
@@ -110,13 +110,13 @@ export async function prepareUpperPack3InstanceWitness(builder, { planMine = fal
     const at = (row.at ?? [row.x, row.y, row.z]).map((value, axis) => value + expected.alignment[axis]);
     if (Math.floor(at[0] / 16) !== priorOwner[0] || Math.floor(at[2] / 16) !== priorOwner[1] ||
         runtimeSectionForY(at[1]) !== priorOwner[2]) return [];
-    return [{ at, asset, orientation: row.orientation ?? 'north', authoredRoof: true }];
+    return [{ at, asset, orientation: row.orientation ?? 'north', ...(!certified && { authoredRoof: true }) }];
   });
   const natural = proof.natural, [x, z] = natural.owner;
   const rise = natural.top - Math.max(...rows.map(({ at }) => at[1]));
   const geometry = rows.map(({ at, ...row }) => ({ ...row, at: [at[0] + 16 * (x - priorOwner[0]), at[1] + rise, at[2] + 16 * (z - priorOwner[1])] }));
   assert.equal(geometry.length, record.tiles);
-  return prepareUpperRoofWitness({ owner: natural.owner, top: natural.top, stockSha256: natural.terrainSha256, planMine,
+  return prepareUpperRoofWitness({ owner: natural.owner, top: natural.top, stockSha256: natural.terrainSha256, planMine, certified,
     sourceVersion: source.version, uploadBytes: natural.committedAndMetalBytes, instanced: natural.attributes,
     original: { canonicalId: source.canonicalId, sourceVersion: source.version, geometry } }, natural.seed);
 }
@@ -179,7 +179,7 @@ async function prepareUpperRoofWitness(expected, seed, fixtureName, requiredAsse
   const witness = { source: source.canonicalId, sourceVersion: source.sourceVersion, seed, generator: VEILREACH_GENERATOR, geometry,
     owner: expected.owner, key: runtimeMeshKey(cx, cz, section), ...view, upload, entries: [...values],
     overlayKey: roof.key, overlaySha256: upperWitnessDigest(overlay), legacyKey, legacy, requiredAssets, opticalReference,
-    instanced: expected.instanced, drawBounds };
+    instanced: expected.instanced, drawBounds, certified: Boolean(expected.certified) };
   if (expected.planMine) witness.edit = prepareMineWitness(world, roof, storage, terrain, expected, geometry, overlay);
   return witness;
 }
