@@ -24,3 +24,17 @@ node tools/civilization/manual14-carpenter-pilot.mjs PINNED_BUILDER_CHECKOUT
 ~~~
 
 The tests run locally from the packaged recipe with existing Node built-ins. The second command authenticates and rebuilds the fixture from the read-only pinned Builder checkout. It prints the exact single JSON line with a trailing newline, and is only needed to reverify the source recipe. The recorded final native run passed all 25 selected tests, and regenerating the recipe reproduced the same bytes.
+
+## Expanded persistence owner
+
+The expanded writer uses the same Manual 1/4 primary and previous-good keys with a typed v2 document. Migration prepares exact before and staged bytes without writing. The caller owns the placement receipt and exclusive whole-world lease, installs the disjoint compatibility fence first in the existing authored-terrain slot, and preserves the original descriptor bytes inside the fence. The old world loader and base and Pack 2 writers refuse the fenced slot. The old Manual 1/4 reader refuses the v2 primary. Valid previous-good opens read-only if the current primary is missing or damaged. The first expanded world mount, detached placement receipt and gameplay still require current runtime integration.
+
+Opening verifies the exact recipe and its full canonically ordered row digest before exposing synchronous section or cell reads. Unchanged-source edits prepare an independent immutable row view and publish synchronously under exact whole-pair readback, including the fence and live write authority. A null change suppresses an original row. Removing a loose row drops its page change. Quota rejection, a torn write, an invalid source, a competing writer and an unverified rollback all retain their tested recovery boundaries. [Document codec](../../../../src/builder-assets/manual14-expanded-documents.mjs) · [Paired owner](../../../../src/builder-assets/manual14-expanded-store.mjs) · [Native controls](../../../../tests/manual14-expanded-store.test.mjs)
+
+The exact 2,055 Carpenter descriptor rows and all 2,048 legacy rows reopened together across 20 pages. The largest page held 256 rows. After rotating the original crate and removing one original brick, the primary and previous-good used 244,680 and 244,493 ASCII units. The existing 500,000-unit per-record limit remains in effect. A separate controlled directory reached 6,144 logical rows and permitted one-for-one replacement while refusing a new row. Its primary and previous-good used 725 and 522 ASCII units. Those counts cover persisted row descriptors. The active decoded geometry and staging budget belongs to the composed section owner.
+
+The first source-control assertion used the placement origin as if it were an occupied wall cell and correctly received no row. The corrected test selects an authenticated brick coordinate and exercises the same exact original rows.
+
+```text
+node --test --test-concurrency=1 tests/manual14-expanded-store.test.mjs tests/manual14-carpenter-pilot.test.mjs tests/manual14-layer.test.mjs tests/manual14-mesh.test.mjs tests/shared-world-height-h3-budget.test.mjs
+```

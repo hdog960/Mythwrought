@@ -1,0 +1,250 @@
+import { OPEN_FLUE_MASONRY } from '../block-packs/pack-4/hearth-civic.mjs';
+import { PAIRED_STONE_SLAB, STONE_SHAPE_IDS } from '../block-packs/pack-1/stone-shapes.mjs';
+import { saveFingerprint } from '../persistence.mjs';
+import { physicalCellY, runtimeSectionBounds } from '../world-height.mjs';
+import { MANUAL14_FORMAT, MANUAL14_MAX_CELLS } from './manual14-layer.mjs';
+import { manual14ChunkKey } from './manual14-mesh.mjs';
+import { MANUAL_FIVE_PACK_CATALOG } from './manual-five-pack.mjs';
+
+export const MANUAL14_EXPANDED_FORMAT = 'mythwrought.manual-block-packs-1-and-4.v2';
+export const MANUAL14_EXPANDED_MAX_RECORD = 500_000;
+export const MANUAL14_EXPANDED_MAX_ROWS = 6144;
+export const MANUAL14_EXPANDED_MAX_PAGE_ROWS = 1024;
+const fencePrefix = 'mythwrought.manual14.construction-fence.v2:';
+const shaPattern = /^[a-f0-9]{64}$/;
+const ascii = /^[ -~]+$/;
+const integer = Number.isSafeInteger;
+const byNumericId = new Map(MANUAL_FIVE_PACK_CATALOG
+  .filter(({ pack }) => pack === 1 || pack === 4).map(row => [row.numericId, row]));
+const empty = Object.freeze([]);
+const exact = (row, fields) => row && typeof row === 'object' && !Array.isArray(row) &&
+  Object.keys(row).length === fields.length && fields.every(field => Object.hasOwn(row, field));
+const order = (a, b) => a[1] - b[1] || a[2] - b[2] || a[0] - b[0];
+const orderText = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+const turn = value => [0, 1, 2, 3].includes(value);
+const sectionPattern = /^(-?(?:0|[1-9][0-9]*)),(-?(?:0|[1-9][0-9]*)),(-?(?:0|[1-9][0-9]*))$/;
+const coordinate = at => Array.isArray(at) && at.length === 3 && at.every(integer) && physicalCellY(at[1]);
+const recordText = raw => typeof raw === 'string' && raw.length <= MANUAL14_EXPANDED_MAX_RECORD && ascii.test(raw);
+
+export function manual14ExpandedScope({ seed, generator } = {}) {
+  if (!integer(seed) || seed !== (seed | 0) || typeof generator !== 'string' || !/^[a-z0-9:-]{1,128}$/.test(generator))
+    throw TypeError('Invalid expanded Manual 1/4 world identity');
+  return { seed, generator };
+}
+
+export function encodeManual14ConstructionFence(scope, legacyAuthoredTerrain) {
+  if (legacyAuthoredTerrain !== null && !recordText(legacyAuthoredTerrain))
+    throw TypeError('Invalid original authored terrain descriptor bytes');
+  const body = JSON.stringify({ ...manual14ExpandedScope(scope), legacyAuthoredTerrain });
+  const raw = fencePrefix + JSON.stringify({ body, checksum: saveFingerprint(body) });
+  if (!recordText(raw)) throw RangeError('Expanded construction fence exceeds its record budget');
+  return raw;
+}
+
+/** A disjoint tag in the existing whole-world compatibility slot. */
+export function readManual14ConstructionFence(raw, expected) {
+  if (typeof raw !== 'string' || !raw.startsWith(fencePrefix)) return null;
+  if (!recordText(raw)) throw Error('Damaged expanded construction fence');
+  const packet = JSON.parse(raw.slice(fencePrefix.length));
+  if (!exact(packet, ['body', 'checksum']) || typeof packet.body !== 'string' ||
+      packet.checksum !== saveFingerprint(packet.body)) throw Error('Damaged expanded construction fence');
+  const value = JSON.parse(packet.body);
+  if (!exact(value, ['seed', 'generator', 'legacyAuthoredTerrain']) ||
+      encodeManual14ConstructionFence(value, value.legacyAuthoredTerrain) !== raw)
+    throw Error('Invalid expanded construction fence');
+  if (expected && (value.seed !== expected.seed || value.generator !== expected.generator))
+    throw Error('Expanded construction fence belongs to a different world');
+  return Object.freeze(value);
+}
+
+function shapeRow(row) {
+  if (!row || typeof row !== 'object' || Array.isArray(row) ||
+      !Object.keys(row).every(field => ['asset', 'numericId', 'at', 'orientation', 'variant', 'supportAt'].includes(field)) ||
+      !coordinate(row.at) || !integer(row.numericId)) throw TypeError('Invalid expanded Manual 1/4 row');
+  const entry = byNumericId.get(row.numericId), orientation = row.orientation ?? 0;
+  if (!entry || entry.symbol !== row.asset || !turn(orientation))
+    throw TypeError('Unknown expanded Manual 1/4 asset or orientation');
+  const variant = row.variant ?? (entry.pack === 1 ? 'lower' : null);
+  if (entry.pack === 1 ?
+    !(variant === 'lower' || variant === 'upper' && [STONE_SHAPE_IDS.SLAB, STONE_SHAPE_IDS.STAIR].includes(row.numericId) ||
+      variant === PAIRED_STONE_SLAB && row.numericId === STONE_SHAPE_IDS.SLAB) :
+    !(variant === null || variant === OPEN_FLUE_MASONRY))
+    throw TypeError('Invalid expanded Manual 1/4 asset variant');
+  if (row.supportAt != null && !coordinate(row.supportAt)) throw TypeError('Invalid expanded Manual 1/4 support coordinate');
+  return Object.freeze({ asset: row.asset, numericId: row.numericId, at: Object.freeze([...row.at]), orientation,
+    ...(variant !== null && { variant }), ...(row.supportAt != null && { supportAt: Object.freeze([...row.supportAt]) }) });
+}
+
+function sectionKey(key) {
+  const match = typeof key === 'string' && sectionPattern.exec(key);
+  if (!match) throw TypeError('Invalid expanded Manual 1/4 section key');
+  const [x, z, section] = match.slice(1).map(Number);
+  if (![x, z, section].every(integer) || [x, z, section].join(',') !== key ||
+      !runtimeSectionBounds(section)) throw TypeError('Invalid expanded Manual 1/4 section key');
+  return key;
+}
+
+function normalizeRows(rows) {
+  if (!Array.isArray(rows) || rows.length > MANUAL14_EXPANDED_MAX_ROWS)
+    throw RangeError('Expanded Manual 1/4 directory row budget exceeded');
+  const next = rows.map(shapeRow).sort((a, b) => order(a.at, b.at));
+  if (next.some((row, i) => i && order(row.at, next[i - 1].at) === 0))
+    throw TypeError('Duplicate expanded Manual 1/4 cell');
+  return next;
+}
+
+async function digest(bytes) {
+  const raw = typeof bytes === 'string' ? new TextEncoder().encode(bytes) :
+    bytes instanceof ArrayBuffer ? new Uint8Array(bytes) : bytes;
+  if (!(raw instanceof Uint8Array)) throw TypeError('An authenticated Manual 1/4 recipe needs exact bytes');
+  return Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256', raw)),
+    byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
+export function fingerprintManual14Rows(rows) {
+  return digest(JSON.stringify(normalizeRows(rows)));
+}
+
+function normalizeSource(source) {
+  if (!exact(source, ['canonicalId', 'sourceVersion', 'recipeSha256', 'rowsSha256', 'origin', 'turns', 'count']) ||
+      typeof source.canonicalId !== 'string' || !/^r[1-4][a-z]?:[a-z0-9:-]{1,120}$/.test(source.canonicalId) ||
+      ![source.sourceVersion, source.recipeSha256, source.rowsSha256].every(value => typeof value === 'string' && shaPattern.test(value)) ||
+      !coordinate(source.origin) || !turn(source.turns) || !integer(source.count) || source.count < 1 ||
+      source.count > MANUAL14_EXPANDED_MAX_ROWS) throw TypeError('Invalid original Manual 1/4 source reference');
+  const { canonicalId, sourceVersion, recipeSha256, rowsSha256, origin, turns, count } = source;
+  return { canonicalId, sourceVersion, recipeSha256, rowsSha256, origin: [...origin], turns, count };
+}
+
+function normalizePages(pages) {
+  if (!Array.isArray(pages) || pages.length > MANUAL14_EXPANDED_MAX_ROWS)
+    throw RangeError('Expanded Manual 1/4 page directory budget exceeded');
+  let changes = 0;
+  const result = pages.map(page => {
+    if (!exact(page, ['key', 'changes']) || !Array.isArray(page.changes) || !page.changes.length ||
+        page.changes.length > MANUAL14_EXPANDED_MAX_PAGE_ROWS)
+      throw TypeError('Invalid expanded Manual 1/4 page');
+    const key = sectionKey(page.key);
+    changes += page.changes.length;
+    if (changes > MANUAL14_EXPANDED_MAX_ROWS) throw RangeError('Expanded Manual 1/4 edit budget exceeded');
+    const rows = page.changes.map(change => {
+      if (!exact(change, ['at', 'row']) || !coordinate(change.at) || manual14ChunkKey(change.at) !== key)
+        throw TypeError('Expanded Manual 1/4 edit is outside its exact page');
+      const row = change.row === null ? null : shapeRow(change.row);
+      if (row && order(row.at, change.at) !== 0) throw TypeError('Expanded Manual 1/4 edit moved a saved row');
+      return { at: [...change.at], row };
+    }).sort((a, b) => order(a.at, b.at));
+    if (rows.some((row, i) => i && order(row.at, rows[i - 1].at) === 0))
+      throw TypeError('Duplicate expanded Manual 1/4 edit');
+    return { key, changes: rows };
+  }).sort((a, b) => orderText(a.key, b.key));
+  if (result.some((page, i) => i && page.key === result[i - 1].key))
+    throw TypeError('Duplicate expanded Manual 1/4 page');
+  return result;
+}
+
+export function encodeManual14ExpandedDocument(scope, revision, { sources, pages }) {
+  if (!integer(revision) || revision < 0 || !Array.isArray(sources) || sources.length > MANUAL14_EXPANDED_MAX_ROWS)
+    throw TypeError('Invalid expanded Manual 1/4 revision or source directory');
+  const sourceRows = sources.map(normalizeSource).sort((a, b) => order(a.origin, b.origin) ||
+    orderText(a.canonicalId, b.canonicalId) || a.turns - b.turns || orderText(a.sourceVersion, b.sourceVersion));
+  if (sourceRows.reduce((sum, row) => sum + row.count, 0) > MANUAL14_EXPANDED_MAX_ROWS)
+    throw RangeError('Expanded Manual 1/4 source directory row budget exceeded');
+  const state = { format: MANUAL14_EXPANDED_FORMAT, ...manual14ExpandedScope(scope), revision,
+    sources: sourceRows, pages: normalizePages(pages) };
+  const raw = JSON.stringify({ state, checksum: saveFingerprint(JSON.stringify(state)) });
+  if (!recordText(raw)) throw RangeError('Expanded Manual 1/4 record exceeds its ASCII save budget');
+  return raw;
+}
+
+export function decodeManual14ExpandedDocument(raw, scope) {
+  if (!recordText(raw)) throw Error('Missing, damaged or oversized expanded Manual 1/4 image');
+  const packet = JSON.parse(raw), state = packet?.state;
+  if (!exact(packet, ['state', 'checksum']) || !exact(state, ['format', 'seed', 'generator', 'revision', 'sources', 'pages']) ||
+      state.format !== MANUAL14_EXPANDED_FORMAT || state.seed !== scope.seed || state.generator !== scope.generator ||
+      encodeManual14ExpandedDocument(scope, state.revision, state) !== raw)
+    throw Error('Foreign or corrupt expanded Manual 1/4 image');
+  return state;
+}
+
+/** Convert verified v1 row meaning into section pages while retaining the source bytes for the caller. */
+export function prepareManual14LegacyPages(raw, scope) {
+  if (raw === null) return [];
+  if (!recordText(raw)) throw Error('Damaged Manual 1/4 legacy image');
+  const doc = JSON.parse(raw);
+  if (!exact(doc, ['format', 'seed', 'entries']) || doc.format !== MANUAL14_FORMAT || doc.seed !== scope.seed ||
+      !Array.isArray(doc.entries) || doc.entries.length > MANUAL14_MAX_CELLS)
+    throw Error('Foreign or oversized Manual 1/4 legacy image');
+  const pages = new Map();
+  for (const row of normalizeRows(doc.entries)) {
+    const key = manual14ChunkKey(row.at);
+    if (!pages.has(key)) pages.set(key, { key, changes: [] });
+    pages.get(key).changes.push({ at: row.at, row });
+  }
+  return [...pages.values()];
+}
+
+/** Authenticate all row descriptors before publishing any section or cell reader. */
+export async function verifyManual14ExpandedDocument(raw, scope, resolveSource) {
+  const state = decodeManual14ExpandedDocument(raw, scope);
+  const sourceRows = new Map();
+  for (const source of state.sources) {
+    if (typeof resolveSource !== 'function') throw Error('Expanded Manual 1/4 source resolver is unavailable');
+    const resolved = await resolveSource(Object.freeze({ ...source, origin: Object.freeze(source.origin) }));
+    const recipe = resolved?.recipeBytes;
+    const length = recipe?.byteLength ?? recipe?.length;
+    if (!integer(length) || length < 1 || length > MANUAL14_EXPANDED_MAX_RECORD ||
+        await digest(recipe) !== source.recipeSha256)
+      throw Error('Original Manual 1/4 recipe fingerprint differs');
+    const exactRows = normalizeRows(resolved.rows);
+    if (exactRows.length !== source.count || await digest(JSON.stringify(exactRows)) !== source.rowsSha256)
+      throw Error('Original Manual 1/4 expanded rows differ');
+    for (const row of exactRows) {
+      const key = row.at.join(',');
+      if (sourceRows.has(key)) throw Error('Original Manual 1/4 source placements overlap');
+      sourceRows.set(key, row);
+    }
+  }
+  return sectionView(raw, state, sourceRows);
+}
+
+function sectionView(raw, state, sourceRows) {
+  const rows = new Map(sourceRows);
+  for (const page of state.pages) for (const { at, row } of page.changes) {
+    const key = at.join(',');
+    if (row === null) {
+      if (!rows.delete(key)) throw Error('Expanded Manual 1/4 tombstone has no original row');
+    } else rows.set(key, row);
+  }
+  if (rows.size > MANUAL14_EXPANDED_MAX_ROWS) throw RangeError('Expanded Manual 1/4 logical row budget exceeded');
+  const groups = new Map();
+  for (const row of rows.values()) {
+    const key = manual14ChunkKey(row.at);
+    if (!groups.has(key)) groups.set(key, []);
+    const page = groups.get(key);
+    if (page.length === MANUAL14_EXPANDED_MAX_PAGE_ROWS)
+      throw RangeError('Expanded Manual 1/4 page row budget exceeded');
+    page.push(row);
+  }
+  for (const page of groups.values()) Object.freeze(page.sort((a, b) => order(a.at, b.at)));
+  return Object.freeze({ raw, revision: state.revision, count: rows.size,
+    get sources() { return structuredClone(state.sources); },
+    get pages() { return structuredClone(state.pages); },
+    prepareEdits(pages) {
+      const next = encodeManual14ExpandedDocument(state, state.revision + 1, { sources: state.sources, pages });
+      return sectionView(next, decodeManual14ExpandedDocument(next, state), sourceRows);
+    },
+    get directory() {
+      return new Map([...groups].sort(([a], [b]) => orderText(a, b))
+        .map(([key, page]) => [key, Object.freeze({ count: page.length })]));
+    },
+    readRows: key => groups.get(sectionKey(key)) ?? empty,
+    readRow: at => {
+      if (!coordinate(at)) throw TypeError('Invalid expanded Manual 1/4 cell lookup');
+      return rows.get(at.join(',')) ?? null;
+    },
+    readSourceRow: at => {
+      if (!coordinate(at)) throw TypeError('Invalid expanded Manual 1/4 source cell lookup');
+      return sourceRows.get(at.join(',')) ?? null;
+    },
+  });
+}
