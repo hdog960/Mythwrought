@@ -53,11 +53,12 @@ export function tradeNativeMaterialOverrides(blueprint) {
 }
 
 // Adapt the pinned Builder trade fixture to the receiving native save owners.
-export function placeVillageTrade(world, { manual14, pack3, pack5 }, blueprint, candidate, orient) {
+export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpperTradeCell }, blueprint, candidate, orient) {
   const { plan, approachFill } = candidate;
   for (const { x, z, fromY, toYExclusive } of [...plan.foundation, ...approachFill]) for (let y = fromY; y < toYExclusive; y++) {
     requirePlacement(world.get(x, y, z) === BLOCK.AIR, 'Service foundation is occupied');
     requirePlacement(world.set(x, y, z, BLOCK.STONE), 'Service foundation was refused');
+    registerUpperTradeCell?.(x, y, z);
   }
   const overrides = tradeNativeMaterialOverrides(blueprint);
   const artisans = [], roofs = [], furnishings = [];
@@ -69,6 +70,7 @@ export function placeVillageTrade(world, { manual14, pack3, pack5 }, blueprint, 
     const { x, y, z, material, orientation = 0, physicalVariant } = voxel;
     const local = [x, y, z], key = local.join(','), at = orient(local), native = overrides.get(key);
     requirePlacement(world.get(...at) === BLOCK.AIR, 'Service voxel is occupied');
+    registerUpperTradeCell?.(...at);
     if (native) {
       requirePlacement(world.set(...at, native), 'Native service voxel was refused');
       continue;
@@ -110,7 +112,10 @@ export function placeVillageTrade(world, { manual14, pack3, pack5 }, blueprint, 
   const panel = resolveManualFivePackAsset('pack2:020', { orientation: plan.turns, state });
   const doors = blueprint.openings.filter(opening => opening.type === 'entrance');
   const doorCells = doors.flatMap(({ x, y, z }) => [[x, y, z], [x, y + 1, z]].map(at => orient(at)));
-  for (const at of doorCells) requirePlacement(world.placePack2(...at, panel.numericId, state), 'Service door placement was refused');
+  for (const at of doorCells) {
+    requirePlacement(world.placePack2(...at, panel.numericId, state), 'Service door placement was refused');
+    registerUpperTradeCell?.(...at);
+  }
   pack5.save();
   return { doors, doorCells, fixtureChoices };
 }

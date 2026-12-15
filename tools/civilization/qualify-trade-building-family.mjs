@@ -5,19 +5,15 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { MANUAL14_MAX_CELLS } from '../../src/builder-assets/manual14-layer.mjs';
-import { Manual14ChunkBudgetExceeded, meshManual14Chunk, validateManual14ChunkBudgets } from '../../src/builder-assets/manual14-mesh.mjs';
+import { Manual14ChunkBudgetExceeded, validateManual14ChunkBudgets } from '../../src/builder-assets/manual14-mesh.mjs';
 import { biome130Block } from '../../src/biome130-registry.mjs';
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
-import { SettlementLayoutRefusal } from '../../src/civilization/settlement-fit.mjs';
 import { placeVillageTrade, readOriginalTradeRouteTargets, tradeNativeMaterialOverrides,
   tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { FourRegionWorld, fourRegionProfile, M7_ENVIRONMENT_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
-import { pack2WaterSectionVertices } from '../../src/pack2-integration.mjs';
 import { loadPack2LiveWorld, Pack2LiveWorld, savePack2LiveWorld } from '../../src/pack2-world.mjs';
-import { combineTerrainVertices, composeTerrainMesh } from '../../src/terrain-mesh-composition.mjs';
-import { BLOCK, chunkCoord, collides, meshChunk } from '../../src/voxel.mjs';
-import { validateUpperSectionGeometry } from '../../src/world-height-budget.mjs';
-import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
+import { BLOCK, collides } from '../../src/voxel.mjs';
+import { runtimeSectionForY } from '../../src/world-height.mjs';
 import { authoredServiceWorkdayCategories, verifyAuthoredServiceWorkday } from './original-service-workday.mjs';
 import { chooseNorthRoofOrigin } from './north-roof-budget.mjs';
 import { authenticatePinnedBlueprint, openPinnedBuilderSources } from './pinned-builder-sources.mjs';
@@ -74,33 +70,6 @@ function manual14OriginScreen(blueprint, report) {
     return alignments.get(key);
   };
 }
-function measureTouchedUpperSections(world, layers, blueprint, orient, measured) {
-  // Explicit fixture probes also cover touched sections containing only sparse
-  // manual shapes or native Pack 2 cells, using the stock mesh composition.
-  const sections = new Map();
-  for (const { x, y, z } of blueprint.voxels) {
-    const [wx, wy, wz] = orient([x, y, z]);
-    const section = runtimeSectionForY(wy);
-    if (section <= 0) continue;
-    const cx = chunkCoord(wx), cz = chunkCoord(wz);
-    sections.set(runtimeMeshKey(cx, cz, section), [cx, cz, section]);
-  }
-  for (const { key } of measured) sections.delete(key);
-  for (const [key, [cx, cz, section]] of sections) {
-    try {
-      const { opaque, transparent, packedOpaque } = meshManual14Chunk(layers.manual14.layer, cx, cz, section);
-      const { vertices, indices } = composeTerrainMesh(meshChunk(world, cx, cz, section), layers.pack3?.runtime,
-        opaque, layers.pack5.layer.upperMesh(key), cx, cz, section, packedOpaque);
-      const water = combineTerrainVertices(pack2WaterSectionVertices(world, cx, cz, section), transparent);
-      measured.push({ key, bytes: validateUpperSectionGeometry(vertices, water, indices, packedOpaque) });
-    } catch (error) {
-      if (!(error instanceof RangeError)) throw error;
-      throw new SettlementLayoutRefusal(error.message, key);
-    }
-  }
-  measured.sort((a, b) => a.key.localeCompare(b.key));
-}
-
 const { builderHead, builderTree, git, inherited, sources } = await openPinnedBuilderSources(builder);
 const originalIndex = await readFile(resolve(builder, 'docs/building-pool/unified/qualification/fixture-placement-candidates.json'));
 const retries = new Set();
@@ -210,11 +179,7 @@ for (const { canonicalId, sourceVersion, placement, testedSite } of batch) {
     row.manual14Cells = layers.manual14.layer.size();
     check = 'native-upper-section-budget';
     const upper = layers.validateUpperFurnishings();
-    if (requestedOrigin) {
-      check = 'native-touched-upper-section-budget';
-      measureTouchedUpperSections(world, layers, blueprint, orient, upper);
-    }
-    if (upper.length) row.upperSections = upper;
+    if (upper.length) row.upperSections = upper.sort((a, b) => a.key.localeCompare(b.key));
 
     check = 'native-cold-save';
     assert.ok(savePack2LiveWorld(storage, world).ok);
@@ -229,12 +194,17 @@ for (const { canonicalId, sourceVersion, placement, testedSite } of batch) {
     }
     assert.deepEqual(snapshot, originalSnapshot);
     check = 'native-cold-upper-section-budget';
-    const coldUpper = restored.validateUpperFurnishings();
+    // A cold restore has no placement writes to register. Replay the exact
+    // original cell coverage before checking a requested fixture again.
     if (requestedOrigin) {
-      check = 'native-cold-touched-upper-section-budget';
-      measureTouchedUpperSections(cold, restored, blueprint, orient, coldUpper);
-      assert.deepEqual(coldUpper, upper, 'Original upper section sizes changed on cold restore');
+      for (const { x, y, z } of blueprint.voxels) restored.registerUpperTradeCell(...orient([x, y, z]));
+      for (const at of doorCells) restored.registerUpperTradeCell(...at);
+      for (const { x, z, fromY, toYExclusive } of plan.foundation) {
+        for (let y = fromY; y < toYExclusive; y++) restored.registerUpperTradeCell(x, y, z);
+      }
     }
+    const coldUpper = restored.validateUpperFurnishings().sort((a, b) => a.key.localeCompare(b.key));
+    if (requestedOrigin) assert.deepEqual(coldUpper, upper, 'Original upper section sizes changed on cold restore');
     if (coldUpper.length) row.coldUpperSections = coldUpper;
 
     check = 'native-cold-save';
