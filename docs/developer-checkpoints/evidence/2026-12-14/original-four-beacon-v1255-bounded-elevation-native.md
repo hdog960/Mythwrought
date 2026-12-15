@@ -23,3 +23,16 @@ node tools/civilization/audit-original-trade-section-phases.mjs $builderCheckout
 ~~~
 
 Machine record gzip SHA-256 `61c2d3d5464e2eed601b7aadce55e6a598dfe2fdb10ebdb6ab635bb23b8fad45`. [Exact native footing and Y12 phase evidence](original-four-beacon-v1255-bounded-elevation-native.json.gz)
+
+
+## Independent Town discovery
+
+On the same stock Cragpost seed and generator, regions `[-6,5]` and `[0,-6]` both have Town class and primary Mountain metadata. Both sit outside the earlier v1176 Mountain market region search. Stock discovery refused both sites before loading Four-Beacon geometry or probing a plot. The archived source and owner saves stayed byte-identical.
+
+The archived world reopened in 31.062 seconds and the complete two-site check took 40.148 seconds. These two regions provide independent discovery controls on the same seed. They leave a valid natural Mountain Town parcel and full Four-Beacon service qualification open.
+
+~~~powershell
+node tools/civilization/audit-four-beacon-independent-town.mjs $freshDiscoveryReport
+~~~
+
+Discovery report SHA-256 `cb4efce9ec265f8a233f74baad839e3fc58e3601ce580eceb0ad11fd23c7aaca`. [Exact Town discovery controls](original-four-beacon-v1255-independent-town-native.json)
