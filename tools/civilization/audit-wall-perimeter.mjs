@@ -14,11 +14,13 @@ import { BLOCK } from '../../src/voxel.mjs';
 import { GENERATED_AETHERWILDS_GATEWAY_SEED } from '../../src/world-ascension/aetherwilds-gateway.mjs';
 import { discoverProceduralSettlementSite, discoverSettlementSite, readSettlementBearingColumn, settlementBiomeAt,
   settlementCellProtected } from '../../src/civilization/site-discovery.mjs';
+import { maxSettlementEntranceCuts } from '../../src/civilization/settlement-entrance-cuts.mjs';
 import { authenticatePinnedBlueprint, openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 const [builder, ...flags] = process.argv.slice(2);
 const connectedGalleries = flags.includes('--connected-galleries');
 const allCenterPositions = flags.includes('--all-center-positions');
+const compareFootprintCuts = flags.includes('--compare-footprint-cuts');
 const generatedSite = flags.find(flag => flag.startsWith('--v52-site='));
 const ordinarySite = flags.find(flag => flag.startsWith('--ordinary-site='));
 const ordinaryGenerator = flags.find(flag => flag.startsWith('--generator='));
@@ -32,7 +34,7 @@ const nativeGenerator = ordinaryGenerator?.slice('--generator='.length);
 const district = districtOption ? Number(districtOption.slice('--ordinary-district='.length)) : 0;
 assert.ok(builder && flags.length === new Set(flags).size &&
   flags.every(flag => [generatedSite, ordinarySite, ordinaryGenerator, districtOption, groupOption, wallOption,
-    '--connected-galleries', '--all-center-positions'].includes(flag)) &&
+    '--connected-galleries', '--all-center-positions', '--compare-footprint-cuts'].includes(flag)) &&
   Boolean(ordinarySite) === Boolean(ordinaryGenerator) && (!ordinaryGenerator || nativeGenerator) &&
   (!districtOption || ordinarySite && Number.isSafeInteger(district) && district >= 0 && districtOption === '--ordinary-district=' + district) &&
   (!groupOption || ordinarySite && groupPath) &&
@@ -40,7 +42,8 @@ assert.ok(builder && flags.length === new Set(flags).size &&
   (!ordinarySite || !generatedSite && !connectedGalleries && ordinaryIdentity?.every(Number.isSafeInteger) &&
     ordinaryIdentity[0] === (ordinaryIdentity[0] | 0)) &&
   (!generatedSite || !connectedGalleries && /^--v52-site=-?\d+,-?\d+$/.test(generatedSite)) &&
-  (!allCenterPositions || connectedGalleries || generatedSite || ordinarySite),
+  (!allCenterPositions || connectedGalleries || generatedSite || ordinarySite) &&
+  (!compareFootprintCuts || ordinarySite && wallOption),
   'Pass the pinned Builder checkout and an existing site scope, with --generator=ID for --ordinary-site=SITE. Use --ordinary-district=N for a retained alternate and --wall=ID with grouped wall evidence to select one original.');
 const generator = nativeGenerator ?? (generatedSite ? WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR :
   connectedGalleries ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR);
@@ -114,6 +117,24 @@ function orient(x, z, width, depth, turns) {
   }
 }
 
+// A lowering-only level terrace must clear every contact down to the lowest
+// bearing. Each partial sum is already a lower bound on the final excavation.
+function measureCutLowerBound(contacts, surfaceAt, maxCells, maxColumnDepth) {
+  let lowest = Infinity, highest = -Infinity, sum = 0, count = 0;
+  for (const [x, z] of contacts) {
+    const surface = surfaceAt(x, z);
+    if (!surface) return { refusal: 'missing-bearing' };
+    lowest = Math.min(lowest, surface.topY);
+    highest = Math.max(highest, surface.topY);
+    if (highest - lowest > maxColumnDepth) return { refusal: 'cut-depth-lower-bound' };
+    sum += surface.topY;
+    count++;
+    const cells = sum - count * lowest;
+    if (cells > maxCells) return { refusal: 'cut-count-lower-bound' };
+  }
+  return { topY: lowest, cells: sum - count * lowest };
+}
+
 function survey(world, site, contract, kind) {
   const completeOffsets = allCenterPositions && Array.from({ length: 2 * site.radius + 1 }, (_, index) => index - site.radius);
   const candidateCenters = completeOffsets ? completeOffsets.flatMap(z => completeOffsets.map(x => [x, z])) : centers;
@@ -125,6 +146,10 @@ function survey(world, site, contract, kind) {
   const bearing = bearingByWorld.get(world);
   let attempted = 0, flat = 0, nativeColumnReads = 0, reusedBearingReads = 0;
   let candidate;
+  const cutComparison = compareFootprintCuts ? {
+    maxCells: Math.min(maxSettlementEntranceCuts, contract.placement.maxFoundationCells),
+    maxColumnDepth: 2, tested: 0, refusals: {}, belowBounds: 0, firstBelowBounds: null,
+  } : null;
   function surfaceAt(x, z) {
     const key = x + ',' + z;
     if (!surfaces.has(key)) {
@@ -186,9 +211,20 @@ function survey(world, site, contract, kind) {
         reason = plan.reason;
       }
       refusals[reason] = (refusals[reason] ?? 0) + 1;
+      if (cutComparison && reason === 'surface-rise') {
+        cutComparison.tested++;
+        const result = measureCutLowerBound(placed, (x, z) => surfaceAt(ox + x, oz + z),
+          cutComparison.maxCells, cutComparison.maxColumnDepth);
+        if (result.refusal) cutComparison.refusals[result.refusal] = (cutComparison.refusals[result.refusal] ?? 0) + 1;
+        else {
+          cutComparison.belowBounds++;
+          cutComparison.firstBelowBounds ??= { origin: [ox, result.topY + 1, oz], turns, minimumCuts: result.cells };
+        }
+      }
     }
   }
   return { attempted, flat, ...(allCenterPositions ? { centerWindowRadius: site.radius } : {}),
+    ...(cutComparison && { contactOnlyLoweringComparison: cutComparison }),
     distinctColumnReads: surfaces.size, nativeColumnReads, reusedBearingReads, refusals, candidate: candidate ?? null };
 }
 

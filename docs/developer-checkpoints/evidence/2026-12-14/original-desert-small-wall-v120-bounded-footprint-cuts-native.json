@@ -1,0 +1,122 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "generator": "mythwrought-world-ascension-v120",
+  "ordinaryDistrict": 0,
+  "groupedEvidenceSha256": "844cb37312c0b45d466dce2ca0686a6419fdc7379599eacab31a472fa270d6d9",
+  "geometryReads": 1,
+  "milliseconds": 2546,
+  "productionQualified": false,
+  "offsets": [
+    -48,
+    -40,
+    -32,
+    -24,
+    -16,
+    -8,
+    0,
+    8,
+    16,
+    24,
+    32,
+    40,
+    48
+  ],
+  "coreOffsets": [
+    -16,
+    -15,
+    -14,
+    -13,
+    -12,
+    -11,
+    -10,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "centersPerOrientation": 1233,
+  "results": [
+    {
+      "canonicalId": "r3:city-wall:desert:small:1",
+      "sourceVersion": "5930b81dcf743585745aa9bbea2287bf6dd46bc21b43109570580efa5ced96a5",
+      "dimensions": [
+        113,
+        17,
+        57
+      ],
+      "contacts": 1976,
+      "criteria": {
+        "sourceVersion": "5930b81dcf743585745aa9bbea2287bf6dd46bc21b43109570580efa5ced96a5",
+        "orientations": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "surfaceKinds": [
+          "desert"
+        ],
+        "maxFoundationDepth": 1,
+        "maxSurfaceRise": 0,
+        "maxFoundationCells": 1976
+      },
+      "criteriaBasis": "bounded flat bearing comparison",
+      "cases": [
+        {
+          "id": "civ:surface-v1:1467945716:3:-1",
+          "seed": 1467945716,
+          "center": [
+            2719,
+            8,
+            -333
+          ],
+          "attempted": 4932,
+          "flat": 0,
+          "contactOnlyLoweringComparison": {
+            "maxCells": 6,
+            "maxColumnDepth": 2,
+            "tested": 4502,
+            "refusals": {
+              "cut-depth-lower-bound": 3951,
+              "cut-count-lower-bound": 350,
+              "missing-bearing": 201
+            },
+            "belowBounds": 0,
+            "firstBelowBounds": null
+          },
+          "distinctColumnReads": 13773,
+          "nativeColumnReads": 13695,
+          "reusedBearingReads": 0,
+          "refusals": {
+            "surface-rise": 4502,
+            "surface": 430
+          },
+          "candidate": null
+        }
+      ]
+    }
+  ]
+}
