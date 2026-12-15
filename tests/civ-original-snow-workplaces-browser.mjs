@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
-import { gunzipSync } from 'node:zlib';
+import { gunzipSync, gzipSync } from 'node:zlib';
 import { originalDesertHearthWorkplaces } from '../assets/civilization/ordinary-desert-production/hearth-workplaces.mjs';
 import { review } from '../assets/civilization/seed38612-v55-snow/review.mjs';
 import { pack3OverlayKey } from '../src/builder-assets/pack3-live.mjs';
@@ -34,7 +34,8 @@ const { VEILREACH_ORIGIN: origin, CIV_SNOW_WORKPLACE_REPORT: output, CHROMIUM_EX
   CIV_DESERT_HEARTH_SUNGATE_BATH_COLD_PROOF: sungateBathColdProof,
   CIV_WHITEHOOK_RELEASE: whitehookRelease, CIV_WHITEHOOK_MANIFEST_SHA256: whitehookManifest,
   CIV_WHITEHOOK_PAID_PROOF: whitehookPaidProof, CIV_WHITEHOOK_VISUAL_PLAN: whitehookPlanPath,
-  CIV_WHITEHOOK_VISUAL_DIR: whitehookVisualDir, CIV_WHITEHOOK_RETRY_PROOF: whitehookRetryPath } = process.env;
+  CIV_WHITEHOOK_VISUAL_DIR: whitehookVisualDir, CIV_WHITEHOOK_RETRY_PROOF: whitehookRetryPath,
+  CIV_WHITEHOOK_PAID_SAVE: whitehookPaidSave } = process.env;
 const [option, ...extra] = process.argv.slice(2);
 const preflight = option === '--native-preflight';
 const capturePreflight = option === '--qasr-capture-preflight';
@@ -44,6 +45,7 @@ assert.ok((!option || preflight && (alderlampsPath || desertPath || whitehook) |
   capturePreflight && desertPlanPath && sungateBathPaidProof) && !extra.length);
 assert.ok(!(whitehookRelease || whitehookManifest || whitehookPaidProof || whitehookPlanPath || whitehookVisualDir || whitehookRetryPath) || whitehook);
 assert.ok(!(whitehookRetryPath && whitehookPaidProof));
+assert.ok(!whitehookPaidSave || whitehook && whitehookPaidProof && whitehookPaidSave !== output);
 assert.ok(!whitehook || workplacePath && (preflight || directory && whitehookRelease && /^[a-f0-9]{64}$/.test(whitehookManifest)) &&
   Boolean(reuseScopedFixture) === Boolean(whitehookPaidProof || whitehookRetryPath));
 assert.ok(Boolean(whitehookPlanPath) === Boolean(whitehookVisualDir) &&
@@ -1051,7 +1053,63 @@ async function reopenWhitehookProof() {
   report.stage = 'original Whitehook workday, grain receipt, and signed road recovered in an independent offline context';
   await save();
   if (whitehookPlan) await captureWhitehook(paid);
+  if (whitehookPaidSave) {
+    report.paidSave = await preserveWhitehookPaidStorage(paid, worker.id);
+    await save();
+  }
 }
+async function preserveWhitehookPaidStorage(paid, workerId) {
+  const expected = await page.evaluate(async ({ identity, originalKey }) => {
+    const [{ V8_ACTIVE_KEY, V8_STORAGE_PREFIX }, { villagePlacementSaveKeys }, { worldSlotKey, SELECTED_SEED_KEY },
+      { combinedVillagePlacementScope }, { villagePlacementSiteWorldId }, { GAMEPLAY_DB, GAMEPLAY_STORE }] = await Promise.all([
+      import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'), import('/src/civilization/placement-save-repair.mjs'),
+      import('/src/seeds.mjs'), import('/src/civilization/service-placement.mjs'), import('/src/civilization/placement-stage.mjs'),
+      import('/src/age-of-integration/gameplay-transactions.mjs'),
+    ]);
+    const { seed, generator, site } = identity;
+    const saveKeys = Object.values(villagePlacementSaveKeys(seed, { includePack3: true })).flat();
+    const baseKey = V8_STORAGE_PREFIX + worldSlotKey(seed);
+    const indexKey = baseKey + '-civ-ordinary-sites-v1';
+    const workdayKey = V8_STORAGE_PREFIX + 'mythwrought-civ-' + site + ':' + originalKey + '-workday-v1:' + seed;
+    const locals = [V8_ACTIVE_KEY, V8_STORAGE_PREFIX + SELECTED_SEED_KEY, ...saveKeys.map(key => V8_STORAGE_PREFIX + key),
+      indexKey, workdayKey];
+    const { worldId, profileId, generation } = combinedVillagePlacementScope(identity);
+    const citizenWorldId = villagePlacementSiteWorldId(identity);
+    return { locals, baseKey, indexKey, workdayKey, db: V8_STORAGE_PREFIX + GAMEPLAY_DB, store: GAMEPLAY_STORE,
+      paidKey: JSON.stringify([worldId, profileId, generation]),
+      citizenKey: JSON.stringify([citizenWorldId, generator, 'civ-snow-village-barn-worker']),
+      lineageKeys: [...new Set([JSON.stringify([worldId, profileId]), JSON.stringify([citizenWorldId, generator])])] };
+  }, { identity: scope, originalKey: original.key });
+  const inventory = await context.storageState({ indexedDB: true });
+  const key = new URL(origin).origin;
+  assert.deepEqual(inventory.origins.map(row => row.origin), [key]);
+  const [domain] = inventory.origins;
+  const localStorage = domain.localStorage.filter(({ name }) => expected.locals.includes(name));
+  const local = new Map(localStorage.map(({ name, value }) => [name, value]));
+  assert.ok(local.has(expected.baseKey) && local.has(expected.indexKey) && local.has(expected.workdayKey));
+  const index = JSON.parse(local.get(expected.indexKey));
+  assert.deepEqual(index.sites.map(({ scope, placementSha256, pavedStageSha256 }) => [scope.site, placementSha256, pavedStageSha256]),
+    [[scope.site, placementSha256, pavedStageSha256]]);
+  const workday = JSON.parse(JSON.parse(local.get(expected.workdayKey)).payload);
+  assert.deepEqual([workday.id, workday.placement], [workerId, placementSha256]);
+  const db = domain.indexedDB.find(({ name }) => name === expected.db);
+  const store = db?.stores.find(({ name }) => name === expected.store);
+  const keys = [expected.paidKey, expected.citizenKey, ...expected.lineageKeys];
+  const records = store?.records.filter(({ key }) => keys.includes(key));
+  assert.ok(records);
+  assert.equal(records.find(({ key }) => key === expected.paidKey)?.value, paid);
+  const citizenBytes = records.find(({ key }) => key === expected.citizenKey)?.value;
+  assert.equal(JSON.parse(JSON.parse(citizenBytes).state).id, workerId);
+  const storageState = { cookies: [], origins: [{ origin: key, localStorage,
+    indexedDB: [{ ...db, stores: [{ ...store, records }] }] }] };
+  const archive = gzipSync(JSON.stringify({ schema: 1, origin: key, release: report.release, seed: scope.seed,
+    generator: scope.generator, scope, manifest: whitehookManifest, receiptSha256: sha(paid),
+    placementSha256, pavedStageSha256, terrainSha256: sha(local.get(expected.baseKey)), storageState }));
+  await writeFile(whitehookPaidSave, archive, { flag: 'wx' });
+  return { sha256: sha(archive), bytes: archive.length, localStorageEntries: localStorage.length,
+    indexedDBRecords: records.length, cookies: 0, release: report.release };
+}
+
 async function captureWhitehook(paid) {
   await mkdir(whitehookVisualDir);
   report.visual = { pendingCanonicalReview: true, planSha256: sha(whitehookPlanBytes), captures: [], viewport: viewport.viewport,
