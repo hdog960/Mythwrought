@@ -117,5 +117,16 @@ export const fixtureOverlays = {
         }
       ]
     ]
+  },
+  "r1:farm-barn:desert:small:002": {
+    "sourceVersion": "5a8602154700065a62671a1cf15d1b0734fabb0020cca7dc78c59e1ab0461bdd",
+    "overrides": [
+      [
+        2446,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ]
+    ]
   }
 };
