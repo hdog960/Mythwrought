@@ -1,6 +1,7 @@
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { STEP_HEIGHT } from '../physics.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
+import { maxSettlementEntranceCuts, planSettlementEntranceCut, previewSettlementEntranceCuts } from './settlement-entrance-cuts.mjs';
 import {
   readSettlementPlotBearing, settlementBiomeAt, settlementCellProtected,
 } from './site-discovery.mjs';
@@ -45,7 +46,7 @@ export function createPlotClearanceCache(world) {
 function createPlotPlanner(world, site, contract, planBuildingPlacement, classification, {
   isReserved = () => false, tradeApproach = false, supportApproach = false, detourApproach = false,
   bearingColumnAt = (x, z) => readSettlementPlotBearing(world, x, z, site.biome), screenPose, screenHigherPose = screenPose,
-  clearance = createPlotClearanceCache(world),
+  clearance = createPlotClearanceCache(world), adaptEntranceTerrain = false,
 } = {}) {
   const surfaces = new Map();
   const readRevision = createMobSourceRevision(world);
@@ -72,9 +73,11 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     return true;
   }
 
-  function traceApproach({ at: [x, y, z], facing }, length, straightLength = length, side = 0, sideLength = 0) {
+  function traceApproach({ at: [x, y, z], facing }, length, straightLength = length, side = 0, sideLength = 0, canCut) {
     const [dx, dz] = directions[facing];
     const route = [], fill = [];
+    const cuts = [], cutKeys = canCut && new Set();
+    const prepared = cutKeys ? previewSettlementEntranceCuts(world, cutKeys) : world;
     let previousY = y;
     let previousWasFilled = false;
     // Hearth lanes start beyond the exterior threshold. Trade lanes start
@@ -93,8 +96,14 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
       const continueDescent = supportApproach && !tradeApproach && previousWasFilled && step < length - 1;
       const gradedY = gradeApproach && offset < 4 ? y - offset + first - 1 :
         continueDescent ? previousY - 1 : fromY;
-      const feetY = Math.max(fromY, gradedY);
-      if (Math.abs(feetY - previousY) > STEP_HEIGHT ||
+      let feetY = Math.max(fromY, gradedY);
+      if (feetY - previousY > STEP_HEIGHT && canCut?.(px, pz, step)) {
+        feetY = previousY + 1;
+        const planned = planSettlementEntranceCut(world, prepared, cutKeys, site, px, pz, feetY, fromY,
+          maxSettlementEntranceCuts - cuts.length);
+        if (!planned) break;
+        cuts.push(...planned);
+      } else if (Math.abs(feetY - previousY) > STEP_HEIGHT ||
           feetY - fromY > 4 || !isClear({ min: [px, fromY, pz], max: [px + 1, feetY + 2, pz + 1] }) ||
           collides(world, px + .5, feetY, pz + .5)) break;
       route.push([px, feetY, pz]);
@@ -107,6 +116,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
       // hollow. Fill that hollow when both adjoining surfaces are level.
       for (let index = 1; index < route.length - 1; index++) {
         const [px, feetY, pz] = route[index];
+        if (cuts.some(({ at: [x, , z] }) => x === px && z === pz)) continue;
         const raisedY = feetY + 1;
         if (route[index - 1][1] !== raisedY || route[index + 1][1] !== raisedY) continue;
         const support = fill.find(cell => cell.x === px && cell.z === pz);
@@ -118,10 +128,10 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
         else fill.push({ x: px, z: pz, fromY, toYExclusive: raisedY });
       }
     }
-    return { route, fill };
+    return { route, fill, cuts };
   }
 
-  function approach(anchor, length, inPlot, sourceBaseY) {
+  function naturalApproach(anchor, length, inPlot, sourceBaseY) {
     const straight = traceApproach(anchor, length);
     const beforeTurn = straight.route.length;
     if (!detourApproach || !supportApproach || tradeApproach || beforeTurn === 0) return straight;
@@ -156,6 +166,15 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
       }
     }
     return fallback ?? straight;
+  }
+
+  function approach(anchor, length, inPlot, sourceBaseY) {
+    const natural = naturalApproach(anchor, length, inPlot, sourceBaseY);
+    if (!adaptEntranceTerrain || !gradeApproach || length !== approachLength || natural.route.length === length) return natural;
+    // Keep the original threshold and the natural street connection unchanged.
+    const adapted = traceApproach(anchor, length, length, 0, 0,
+      (px, pz, step) => step > 0 && step < length - 1 && !inPlot(px, pz));
+    return adapted.route.length === length && adapted.cuts.length ? adapted : natural;
   }
 
   return (x, z, turns) => {
@@ -209,7 +228,11 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     }
     if (!plan.ok) return plan;
     const lanes = plan.entrances.map(anchor => approach(anchor, approachLength, inPlot, plan.origin[1]));
+    const entranceCuts = lanes.flatMap(lane => lane.cuts);
+    if (entranceCuts.length > maxSettlementEntranceCuts || new Set(entranceCuts.map(({ at }) => at.join(','))).size !== entranceCuts.length)
+      return { ok: false, reason: 'entrance-terrain-budget' };
     return { ok: true, candidate: { plan, approaches: lanes.map(lane => lane.route),
+      ...(entranceCuts.length ? { entranceCuts } : {}),
       ...(gradeApproach ? { approachFill: approachFillBeyondFoundation(lanes, plan.foundation) } : {}) } };
   };
 }
@@ -278,7 +301,7 @@ export function* scanHearthPlot(world, site, contract, planBuildingPlacement, cl
   isReserved, stride = searchStride, radius = site.radius - site.radius % stride,
   tradeApproach = false, supportApproach = false, detourApproach = false,
   centers = [site.center], acceptPlacement = () => true, bearingColumnAt, clearance, screenFoundation, screenPose,
-  includeFineAlignments = false,
+  includeFineAlignments = false, adaptEntranceTerrain = false,
 } = {}) {
   const result = { attempts: 0, refusals: {}, candidate: null };
   // A physical mesh budget can depend on either coordinate's parity.
@@ -289,7 +312,7 @@ export function* scanHearthPlot(world, site, contract, planBuildingPlacement, cl
   if (!Array.isArray(centers) || !centers.length || centers.length > 8 || typeof acceptPlacement !== 'function' ||
       !centers.every(center => Array.isArray(center) && center.length === 3 && center.every(Number.isSafeInteger))) return result;
   const tryPlot = createPlotPlanner(world, site, contract, planBuildingPlacement, classification, {
-    isReserved, tradeApproach, supportApproach, detourApproach, bearingColumnAt, clearance,
+    isReserved, tradeApproach, supportApproach, detourApproach, bearingColumnAt, clearance, adaptEntranceTerrain,
     screenHigherPose: screenPose,
     screenPose: screenPose && (pose => {
       const resultAtPose = screenPose(pose);

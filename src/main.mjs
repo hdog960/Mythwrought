@@ -3627,8 +3627,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }
       const location=deferred?.location??await describeOrdinarySettlementLocation(ready,scope);
       if(!location||!current()||!ready.survey.isCurrent()||nativeDimension||g2CreativeEnabled||!player.onGround)return;
-      if(ready.survey.plots.some(({candidate:{plan:{bounds:{min,max}}}})=>
-          player.x>=min[0]-1&&player.x<=max[0]+1&&player.z>=min[2]-1&&player.z<=max[2]+1)||
+      if(ready.survey.plots.some(({candidate:{plan:{bounds:{min,max}},entranceCuts=[]}})=>
+          player.x>=min[0]-1&&player.x<=max[0]+1&&player.z>=min[2]-1&&player.z<=max[2]+1||
+          entranceCuts.some(({at:[x,,z]})=>Math.hypot(player.x-x-.5,player.z-z-.5)<2))||
         ready.survey.links.some(link=>link.some(([x,,z])=>Math.hypot(player.x-x-.5,player.z-z-.5)<2))){
         // Keep this immutable draft while the player steps clear of its original lots and roads.
         ordinaryDeferred={id,world:active,lease,site,ready,location};

@@ -18,6 +18,7 @@ import { readOriginalWallDoors } from './original-wall-gate-assemblies.mjs';
 import { draftVillagePlacementStorage, readVillagePlacementSave } from './placement-save-repair.mjs';
 import { encodeVillagePlacementStage } from './placement-stage.mjs';
 import { SettlementLayoutRefusal } from './settlement-fit.mjs';
+import { applySettlementEntranceCuts } from './settlement-entrance-cuts.mjs';
 import { placeVillageTrade, tradeNativeMaterialOverrides, tradePlacementTransform } from './trade-materializer.mjs';
 
 export const hearthUsesPack3 = ({ overlay }) => overlay.staticPlacements.some(cell => cell.asset.startsWith('pack3:'));
@@ -241,8 +242,10 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
   };
   requireCurrent();
   const positioned = [];
+  const terrainCandidates = [];
   for (const { candidate } of survey.plots) {
     const planned = structuredClone(candidate);
+    if (planned.entranceCuts?.length) terrainCandidates.push(planned);
     const { plan, approaches, approachFill } = planned;
     const blueprint = await catalog.loadBlueprint(plan.canonicalId, { settlement: site.classification, version: plan.sourceVersion });
     requireCurrent();
@@ -276,6 +279,8 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     if (candidateWorld === world || candidateWorld.seed !== seed || candidateWorld.base.generationProfile?.generator !== generator)
       throw Error('Settlement materializer requires a matching draft world');
     requireSettlementOverlayCapacity(layers, positioned);
+    applySettlementEntranceCuts(candidateWorld, site, terrainCandidates,
+      layers.pack3 === null ? { knownEmptyOwners: ['pack3'] } : undefined);
     if (mixedOwners) placeHouses(candidateWorld, layers, positioned.filter(plot => plot.overlay));
     const mounted = positioned.map(plot => {
       if (!plot.overlay) return { ...plot, ...placeVillageTrade(candidateWorld, layers, plot.blueprint, plot.candidate, plot.orient) };

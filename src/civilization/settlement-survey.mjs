@@ -173,7 +173,8 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   onPlotSurvey, onRoadSurvey, onLayoutRefusal, requireFunctionalComposition = false, preserveBuildingCount = false, retryObstructedLayouts = false,
   residentCapacity, populationBeforeInfill = false, rankVillageFoundations = false, rankExactVillageFoundations = false, rankTownFoundations = false,
   rankCityFoundations = false, surveyForestDistricts = false, retryDisconnectedTownPlot = false,
-  retryCityResidentialReservations = false, surveyOuterCityHousing = false }, checkLayout = false, loadPlotSource = false) {
+  retryCityResidentialReservations = false, surveyOuterCityHousing = false, adaptEntranceTerrain = false },
+  checkLayout = false, loadPlotSource = false) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'world-unavailable' };
   const sourceRevision = createMobSourceRevision(world);
@@ -297,6 +298,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
     selected.push(entry.canonicalId);
     reservations.push(hearthPlotReservation(candidate));
     placementOptions.push({ contract: entry.placement, candidate: structuredClone(candidate), tradeApproach, supportApproach, detourApproach,
+      adaptEntranceTerrain,
       ...(screenPlotPose ? { screenPose: pose => screenPlotPose(entry, pose) } : {}) });
     roadExits.push(exit);
     usedSearchOptions.push(searchOptions);
@@ -328,7 +330,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
       let exit;
       const search = scanHearthPlot(world, site, entry.placement,
         (_contract, pose, terrain) => planFor(entry, pose, terrain), site.classification, {
-          ...options, isReserved: reservedPlot, bearingColumnAt, clearance: woodlandClearance,
+          ...options, isReserved: reservedPlot, bearingColumnAt, clearance: woodlandClearance, adaptEntranceTerrain,
           ...(screenPlotPose ? { screenPose: pose => screenPlotPose(entry, pose) } : {}),
           ...(screenFoundation && !options.outsideBearingIndex ? {
             screenFoundation: (x, z, turns) => screenFoundation(entry.placement, x, z, turns),
@@ -384,7 +386,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
           supportApproach: true, tradeApproach: false, detourApproach: true };
         const search = scanHearthPlot(world, site, entry.placement,
           (_contract, pose, terrain) => planFor(entry, pose, terrain), site.classification, {
-            ...options, isReserved: newPlot, bearingColumnAt,
+            ...options, isReserved: newPlot, bearingColumnAt, adaptEntranceTerrain,
             ...(screenPlotPose ? { screenPose: pose => screenPlotPose(entry, pose) } : {}),
             screenFoundation: (x, z, turns) => screenFoundation(entry.placement, x, z, turns),
             acceptPlacement(candidate) {
