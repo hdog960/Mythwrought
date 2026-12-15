@@ -78,10 +78,10 @@ export async function readOriginalNeedlewatchCourse() {
   assert.deepEqual(relay.route.at(-1), [214, 147, 264]);
   const cap = original.underCrown.cell, box = veilreachPlant(HOLLOW_LANTERNCAP_ID).boxes[1];
   const hollowAim = cap.map((axis, index) => axis + (box[index] + box[index + 3]) / 2);
-  const phases = [...frontierSurveyQuests, ...needlewatchMysteryQuests.slice(0, 3)].map(({id, name}, index) =>
+  const phases = [...frontierSurveyQuests, ...needlewatchMysteryQuests.slice(0, 3)].map(({id, name, stages}, index) =>
     ({id, name, scope: ['adventure:windcut-first-ascent', 'adventure:windcut-under-crown', 'adventure:gleamstep-return-route',
       'adventure:gleamstep-crew-cordage', 'adventure:needlewatch-return-mark', 'adventure:needlewatch-reading', 'adventure:needlewatch-register'][index],
-    stage: index === 3 ? 3 : 1}));
+    stage: stages.length - 1}));
   return {seed, generator, original, phases, vent, gleamstep, crown: crown.route, ground: ground.legs.map(({route}) => route),
     branch: lower.route, groundJunction, ravineApproach: ravineApproach.route, crew: crew.legs, marker: marker.groups, vestibule,
     reader: reader.groups, relay: relay.route.slice(relayJunction), hollowAim, vault, panelBlocks, register: register.registerReceipts};

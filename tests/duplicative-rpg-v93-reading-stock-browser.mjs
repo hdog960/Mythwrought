@@ -10,7 +10,8 @@ import {readOriginalNeedlewatchCourse} from './helpers/duplicative-rpg-v93-needl
 import {readStockFrontierReceipts} from './helpers/duplicative-rpg-stock-receipts.mjs';
 
 const [mode, input, end = '6'] = process.argv.slice(2);
-assert.ok(mode === '--preflight' && !input || mode === '--resume' && input && /^[1-7]$/.test(end));
+const recoverCrew = mode === '--recover-crew';
+assert.ok(mode === '--preflight' && !input || mode === '--resume' && input && /^[1-7]$/.test(end) || recoverCrew && input && end === '4');
 const through = Number(end);
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const course = await readOriginalNeedlewatchCourse();
@@ -60,12 +61,18 @@ if (upstream.continuation) {
   assert.deepEqual(upstream.upgrade.state, upstream.before.state);
 }
 const previous = upstream.continuation ?? upstream;
-assert.ok(previous.pass && previous.saved && previous.recovered);
+assert.ok(previous.saved);
+if (recoverCrew) {
+  assert.ok(!previous.pass && previous.stage === phases[3].name && previous.failure && previous.pose?.onGround);
+  assert.equal(previous.completed.length, 3);
+} else {
+  assert.ok(previous.pass && previous.recovered);
+  assert.deepEqual(previous.saved, previous.recovered);
+}
 assert.deepEqual([previous.seed, previous.generator, previous.origin, previous.release, previous.build, previous.manifestSha256],
   [seed, generator, origin, release, build, manifestSha256]);
 const from = previous.completed?.length ?? 0;
 assert.ok(from < through && from >= 0);
-assert.deepEqual(previous.saved, previous.recovered);
 if (from === 0) {
   assert.equal(previous.saved.head.revision, 7);
   assert.equal(previous.saved.head.lives, 0);
@@ -82,7 +89,7 @@ assert.ok((await lstat(sourcePath)).isDirectory());
 await assert.rejects(lstat(targetPath), {code: 'ENOENT'}, 'Never overwrite a previous profile');
 const report = {...provenance, origin, release, build, manifestSha256, checkedAssets, from, through,
   resumedFromSha256: digest(priorBytes), completed: previous.completed ?? [], errors: [], confirmations: [],
-  stage: 'copy the closed same-origin stock profile', pass: false, steps: [], movementMs: 0};
+  stage: 'copy the closed same-origin stock profile', pass: false, steps: [], movementMs: 0, ...(recoverCrew && {recoverCrew})};
 const save = (flag = 'w') => writeFile(output, JSON.stringify(report, null, 2) + '\n', {flag});
 await save('wx');
 await cp(sourcePath, targetPath, {recursive: true, errorOnExist: true, force: false});
@@ -314,6 +321,13 @@ const expectedOriginal = (key, live, extraRevisions = 0) => {
   assert.equal(JSON.parse(live.request.evidence).elapsedTicks, JSON.parse(key.request.evidence).elapsedTicks);
   assert.deepEqual(live.outcome, {...JSON.parse(key.outcome), inventoryRevision: live.revision});
 };
+function expectedCrewReceipts(before, cordage) {
+  const expected = structuredClone(original.crewCordage.receipts);
+  expected[0].outcome.before += before;
+  for (const row of expected.slice(1, 5)) row.outcome.revision += before;
+  expected[4].claim = expected[4].outcome.claim = cordage.claim;
+  return expected.map(({claim, outcome}) => [claim, outcome]);
+}
 async function returnToWindcut() {
   await descend(north);
   await walk('reverse the original lower Gleamstep and Windcut approach', groundStops(ravineApproach.toReversed()));
@@ -379,11 +393,7 @@ const phaseRuns = [
     await rise(north);
     await gather(crew);
     const cordage = await craft('cordage', 'Cordage');
-    const expected = structuredClone(original.crewCordage.receipts);
-    expected[0].outcome.before += before;
-    for (const row of expected.slice(1, 5)) row.outcome.revision += before;
-    expected[4].claim = expected[4].outcome.claim = cordage.claim;
-    return expected.map(({claim, outcome}) => [claim, outcome]);
+    return expectedCrewReceipts(before, cordage);
   },
   async phase => {
     await begin(phase);
@@ -483,9 +493,9 @@ const phaseRuns = [
   },
 ];
 
-async function checkpointProof() {
-  return page.evaluate(async ({seed, quests, registerLedger}) => {
-    const [{openCheckpointStore}, {LifetimeRecording}] = await Promise.all([
+async function checkpointProof(prefixClock) {
+  return page.evaluate(async ({seed, quests, registerLedger, prefixClock}) => {
+    const [{openCheckpointStore}, {LifetimeRecording, LifetimeWriter}] = await Promise.all([
       import('/src/duplicative-rpg/checkpoint-store.mjs'), import('/src/duplicative-rpg/recording.mjs'),
     ]);
     const store = await openCheckpointStore(indexedDB, 'mythwrought-duplicative-rpg-checkpoints-v1', {existingOnly: true});
@@ -494,18 +504,27 @@ async function checkpointProof() {
     finally { store.close(); }
     const {revision, state, runtime} = data;
     const questRows = {}, edits = [], gathering = [], register = [];
+    const prefix = prefixClock === undefined ? null : new LifetimeWriter(state.active.id);
+    const boundaryPrefixes = [];
     const cursor = new LifetimeRecording(state.active, false).cursor();
     for (let row; (row = cursor.read());) {
+      if (prefix) {
+        if (row.at >= prefixClock && !boundaryPrefixes.length) boundaryPrefixes.push(prefix.snapshot().data);
+        if (row.at <= prefixClock) prefix.append(row);
+        if (row.at === prefixClock) boundaryPrefixes.push(prefix.snapshot().data);
+      }
       if (quests.includes(row.receipt?.outcome?.questId)) (questRows[row.receipt.outcome.questId] ??= []).push(row);
       if (row.receipt?.operation === 'base-voxel') edits.push(row);
       if (row.receipt?.provenance?.ledger === 'gi2:frontier-gathering') gathering.push(row);
       if (row.receipt?.provenance?.ledger === registerLedger) register.push(row);
     }
-    const sha = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', state.active.data)),
+    if (prefix && !boundaryPrefixes.length) boundaryPrefixes.push(prefix.snapshot().data);
+    const digest = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),
       byte => byte.toString(16).padStart(2, '0')).join('');
-    return {head: {revision, identity: state.identity, clock: state.clock, lives: state.lives, runtime, sha},
-      questRows, edits, gatheringRecording: gathering, ...(register.length && {registerRecording: register})};
-  }, {seed, quests: phases.map(({id}) => id), registerLedger: needlewalkRegisterLedger});
+    return {head: {revision, identity: state.identity, clock: state.clock, lives: state.lives, runtime, sha: await digest(state.active.data)},
+      questRows, edits, gatheringRecording: gathering, ...(register.length && {registerRecording: register}),
+      ...(prefix && {prefixShas: await Promise.all(boundaryPrefixes.map(digest))})};
+  }, {seed, quests: phases.map(({id}) => id), registerLedger: needlewalkRegisterLedger, prefixClock});
 }
 const provenanceTuple = ({source, claim, revision}) => [source, claim, revision];
 async function verifyStorage(count) {
@@ -534,26 +553,60 @@ async function verifyStorage(count) {
   }
   return {...proof, gathering, quests, inventory, equipment, journal, schema1: legacySlots, ...(panel && {panel})};
 }
+async function verifyEarnedCrew(phase) {
+  const prior = previous.saved, expectedBefore = prior.gathering;
+  assert.equal(expectedBefore.length, 2);
+  const earned = previous.steps.filter(step => step.receipt).map(({receipt}) => receipt);
+  assert.equal(earned.length, 4);
+  assert.deepEqual(earned.slice(0, 3).map(row => [row.source, row.revision, row.outcome.cell]),
+    crew.map(({cell}, index) => ['harvest:foraging:gleamstep-rush', index + 3, cell]));
+  const cordage = earned[3];
+  assert.equal(cordage.source, 'artifice:recipe:cordage');
+  assert.equal(cordage.revision, 6);
+  assert.deepEqual(cordage.outcome.outputs, [{itemId: 'artifice:material:cordage', quantity: 1}]);
+  const expected = expectedCrewReceipts(expectedBefore.length, cordage);
+  const state = await ready();
+  assert.ok(Math.hypot(...['x', 'feet', 'z'].map(axis => state.pose[axis] - previous.pose[axis])) < .09);
+  await progress(phase, 'ready', phase.stage);
+  const prefix = await checkpointProof(prior.head.clock);
+  assert.ok(prefix.prefixShas.includes(prior.head.sha), 'The earlier Return Route recording bytes differ');
+  assert.ok(prefix.head.revision > prior.head.revision);
+  assert.deepEqual(prefix.head.identity, prior.head.identity);
+  const current = await verifyStorage(3);
+  assert.deepEqual(current.journal, prior.journal);
+  for (const {id} of phases.slice(0, 3)) assert.deepEqual(current.questRows[id], prior.questRows[id]);
+  assert.deepEqual(current.gatheringRecording.slice(0, expectedBefore.length), prior.gatheringRecording);
+  assert.deepEqual(current.gathering, [...expectedBefore, ...earned]);
+  assert.deepEqual(current.inventory['artifice:material:cordage'], {count: 1});
+  const readyRows = await rows(phase.scope);
+  assert.deepEqual(readyRows.map(({claim, outcome}) => [claim, outcome]), expected.slice(0, -1));
+  assert.deepEqual(current.questRows[phase.id].map(row => provenanceTuple(row.receipt.provenance)), readyRows.map(provenanceTuple));
+  report.earnedCrew = {priorChapterSha: prior.head.sha, ready: current, pose: state.pose, ownerReceipts: readyRows};
+  await save();
+  return expected;
+}
 try {
   report.stage = 'recover the exact prior cold checkpoint in an isolated profile copy';
   report.startedChromium = await openBrowser();
-  const anchor = await checkpointProof();
-  assert.deepEqual(anchor.head, previous.saved.head);
   assert.deepEqual(await legacy(), legacySlots);
-  if (from) assert.deepEqual(await verifyStorage(from), previous.saved);
-  else {
-    assert.deepEqual(anchor.gatheringRecording, previous.saved.recorded);
-    assert.deepEqual(anchor.edits, previous.saved.edits);
-    assert.deepEqual(anchor.questRows, {});
-    const archived = JSON.parse(previous.saved.ledger).receipts;
-    assert.deepEqual(await gatherRows(), archived.map(({claim, revision, request, outcome}) =>
-      ({claim, revision, request, outcome: JSON.parse(outcome), source: request.source})));
+  if (!recoverCrew) {
+    const anchor = await checkpointProof();
+    assert.deepEqual(anchor.head, previous.saved.head);
+    if (from) assert.deepEqual(await verifyStorage(from), previous.saved);
+    else {
+      assert.deepEqual(anchor.gatheringRecording, previous.saved.recorded);
+      assert.deepEqual(anchor.edits, previous.saved.edits);
+      assert.deepEqual(anchor.questRows, {});
+      const archived = JSON.parse(previous.saved.ledger).receipts;
+      assert.deepEqual(await gatherRows(), archived.map(({claim, revision, request, outcome}) =>
+        ({claim, revision, request, outcome: JSON.parse(outcome), source: request.source})));
+    }
   }
   for (let index = from; index < through; index++) {
     const phase = phases[index];
     report.stage = phase.name;
     await save();
-    const expected = await phaseRuns[index](phase);
+    const expected = recoverCrew ? await verifyEarnedCrew(phase) : await phaseRuns[index](phase);
     const quest = await complete(phase);
     assert.deepEqual((await rows(phase.scope)).map(({claim, outcome}) => [claim, outcome]), expected);
     report.completed.push({id: phase.id, name: phase.name, quest});

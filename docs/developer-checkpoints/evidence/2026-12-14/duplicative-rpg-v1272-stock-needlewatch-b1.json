@@ -1,0 +1,4419 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+  "chapters": [
+    "The First Ascent",
+    "Under the Crown",
+    "The Return Route",
+    "A Line for the Next Crew",
+    "The Missing Return Mark",
+    "Reading the Needle",
+    "The Sealed Register"
+  ],
+  "gleamstep": [
+    {
+      "x": 282.5,
+      "z": 486.3,
+      "upper": 165.12,
+      "name": "Gleamstep Updraft",
+      "lower": 9
+    },
+    {
+      "x": 282.5,
+      "z": 531.7,
+      "upper": 165.12,
+      "name": "Gleamstep Updraft",
+      "lower": 9
+    }
+  ],
+  "sourceHarvests": [
+    3,
+    9,
+    8
+  ],
+  "origin": "http://127.0.0.1:49259/",
+  "release": "20261214-construction-cells-and-kite-read-rc1",
+  "build": "20261214-v1272",
+  "manifestSha256": "dd076254f08ebdd54fce9b890c594f8c4374343f804a7260fb4f6e7be2f51669",
+  "checkedAssets": [
+    "./src/main.mjs",
+    "./src/duplicative-rpg/stock-world.mjs",
+    "./src/duplicative-rpg/checkpoint-store.mjs",
+    "./src/veilreach-expansion/frontier-quests.mjs",
+    "./src/age-of-integration/windcut-survey-adventure.mjs",
+    "./src/veilreach-expansion/gleamstep-harvest.mjs",
+    "./src/veilreach-expansion/windcut-lift.mjs",
+    "./src/age-of-integration/needlewalk-register.mjs",
+    "./src/duplicative-rpg/needlewalk-register-projection.mjs",
+    "./src/age-of-integration/needlewalk-vault-traps.mjs"
+  ],
+  "from": 2,
+  "through": 4,
+  "resumedFromSha256": "6830de343ba33f38bd84b55a375d83d57af8eb0c25a32cebe22c2abbf805de8b",
+  "completed": [
+    {
+      "id": "discovery:quest:frontier-survey-first-ascent",
+      "name": "The First Ascent",
+      "quest": {
+        "completionClaim": "discovery:quest:frontier-survey-first-ascent:complete",
+        "stage": 1,
+        "status": "completed"
+      }
+    },
+    {
+      "id": "discovery:quest:frontier-survey-hollow-record",
+      "name": "Under the Crown",
+      "quest": {
+        "completionClaim": "discovery:quest:frontier-survey-hollow-record:complete",
+        "stage": 1,
+        "status": "completed"
+      }
+    },
+    {
+      "id": "discovery:quest:frontier-survey-return-route",
+      "name": "The Return Route",
+      "quest": {
+        "completionClaim": "discovery:quest:frontier-survey-return-route:complete",
+        "stage": 1,
+        "status": "completed"
+      }
+    }
+  ],
+  "errors": [],
+  "confirmations": [],
+  "stage": "A Line for the Next Crew",
+  "pass": false,
+  "steps": [
+    {
+      "name": "leave the original Hollow passage",
+      "stops": [
+        {
+          "point": [
+            289.5,
+            145,
+            275.5
+          ],
+          "reached": {
+            "x": 289.5033313531694,
+            "z": 275.4162253287674,
+            "feet": 144.99999025512696,
+            "yaw": 1.6567435366490852,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            289.5,
+            145,
+            272.35
+          ],
+          "reached": {
+            "x": 289.500093682708,
+            "z": 272.43622691061836,
+            "feet": 144.99999025512696,
+            "yaw": -3.140506186842641,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            287.35,
+            145,
+            272.35
+          ],
+          "reached": {
+            "x": 287.4588109097953,
+            "z": 272.3417636901839,
+            "feet": 144.99999025512696,
+            "yaw": -1.4958326591392175,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            287.35,
+            145,
+            265.35
+          ],
+          "reached": {
+            "x": 287.348202956146,
+            "z": 265.46790702414046,
+            "feet": 144.99999025512696,
+            "yaw": 3.1263526393592245,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            145,
+            265.35
+          ],
+          "reached": {
+            "x": 272.5566493233424,
+            "z": 265.3496435401419,
+            "feet": 144.99999025512696,
+            "yaw": -1.5645040159151762,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            145,
+            272.5
+          ],
+          "reached": {
+            "x": 272.49703109317596,
+            "z": 272.36682162985335,
+            "feet": 144.99999025512696,
+            "yaw": 0.022289018502709385,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "return across the crown",
+      "stops": [
+        {
+          "point": [
+            272.5,
+            145,
+            272.5
+          ],
+          "reached": {
+            "x": 272.49703109317596,
+            "z": 272.36682162985335,
+            "feet": 144.99999025512696,
+            "yaw": 0.022289018502709385,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            145,
+            271.5
+          ],
+          "reached": {
+            "x": 272.4995345888551,
+            "z": 271.6358845093813,
+            "feet": 144.99999025512696,
+            "yaw": 3.1381676176740907,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            145,
+            270.5
+          ],
+          "reached": {
+            "x": 272.4999987674898,
+            "z": 270.5767944764887,
+            "feet": 144.99999025512696,
+            "yaw": 3.141576601044058,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            145,
+            269.5
+          ],
+          "reached": {
+            "x": 272.4999998863147,
+            "z": 269.599326673931,
+            "feet": 144.99999025512696,
+            "yaw": 3.1415915090288076,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            145,
+            268.5
+          ],
+          "reached": {
+            "x": 272.4999999917965,
+            "z": 268.5793271182009,
+            "feet": 144.99999025512696,
+            "yaw": 3.1415925501764024,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            145,
+            267.5
+          ],
+          "reached": {
+            "x": 272.49999999922613,
+            "z": 267.6018271232649,
+            "feet": 144.99999025512696,
+            "yaw": 3.141592645989459,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            145,
+            266.5
+          ],
+          "reached": {
+            "x": 272.49999999991263,
+            "z": 266.6243271233347,
+            "feet": 144.99999025512696,
+            "yaw": 3.1415926528872027,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            145,
+            265.5
+          ],
+          "reached": {
+            "x": 272.49999999999187,
+            "z": 265.6043271233355,
+            "feet": 144.99999025512696,
+            "yaw": 3.141592653511431,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            145,
+            264.5
+          ],
+          "reached": {
+            "x": 272.49999999999903,
+            "z": 264.6268271233351,
+            "feet": 144.99999025512696,
+            "yaw": 3.141592653582548,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            145,
+            263.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 263.56432712333464,
+            "feet": 144.99999025512696,
+            "yaw": 3.141592653589032,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            145,
+            262.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 262.62932712333424,
+            "feet": 144.99999025512696,
+            "yaw": 3.141592653589793,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            145,
+            261.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 261.5668271233338,
+            "feet": 144.99999025512696,
+            "yaw": 3.141592653589793,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            145,
+            260.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 260.58932712333336,
+            "feet": 144.99999025512696,
+            "yaw": 3.141592653589793,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            145,
+            259.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 259.61182712333294,
+            "feet": 144.99999025512696,
+            "yaw": 3.141592653589793,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            145,
+            258.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 258.5918271233325,
+            "feet": 144.99999025512696,
+            "yaw": 3.141592653589793,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            145,
+            257.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 257.6143271233321,
+            "feet": 144.99999025512696,
+            "yaw": 3.141592653589793,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            145,
+            256.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 256.63682712333167,
+            "feet": 144.99999025512696,
+            "yaw": 3.141592653589793,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            145,
+            255.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 255.61682712333152,
+            "feet": 144.99999025512696,
+            "yaw": 3.141592653589793,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            145,
+            254.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 254.63932712333175,
+            "feet": 144.99999025512696,
+            "yaw": 3.141592653589793,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "descend original updraft",
+      "to": {
+        "x": 272.5,
+        "z": 251.3,
+        "upper": 145.12,
+        "lower": 8
+      },
+      "arrival": {
+        "arrived": true,
+        "atRim": true,
+        "pose": {
+          "x": 272.5,
+          "z": 251.45182712333252,
+          "feet": 144.94511025512696,
+          "yaw": 3.141592653589793,
+          "seed": 27206,
+          "creative": false,
+          "onGround": false
+        }
+      },
+      "attempts": [
+        {
+          "x": 272.5,
+          "z": 251.40936862723876,
+          "feet": 144.14511025512684,
+          "yaw": 3.141592653589793,
+          "seed": 27206,
+          "creative": false,
+          "onGround": false
+        }
+      ],
+      "landing": {
+        "x": 272.5,
+        "z": 251.40932712333253,
+        "feet": 8,
+        "yaw": 3.141592653589793,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "name": "walk the original surface between Windcut and Gleamstep",
+      "stops": [
+        {
+          "point": [
+            272.5,
+            8,
+            255.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 255.3668271257686,
+            "feet": 8,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            7,
+            256.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 256.47182712318715,
+            "feet": 6.999990390624999,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            7,
+            268.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 268.37682712318946,
+            "feet": 6.999990390624999,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            7,
+            269.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 269.4393271231899,
+            "feet": 6.999990390624999,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            8,
+            270.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 270.41682712319033,
+            "feet": 8.000627109375,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            8,
+            282.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 282.40182712319546,
+            "feet": 8.000627109375,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            8,
+            294.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 294.4293271232006,
+            "feet": 8.000627109375,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            8,
+            302.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 302.376827123204,
+            "feet": 8.000627109375,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            7,
+            303.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 303.4818271230461,
+            "feet": 6.999990644531249,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            7,
+            309.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 309.43682712304644,
+            "feet": 6.999990644531249,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            6,
+            310.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 310.541827122413,
+            "feet": 5.9999906054687475,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            6,
+            314.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 314.37182712667334,
+            "feet": 5.9999906054687475,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            5,
+            315.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 315.4768271222772,
+            "feet": 4.999990566406247,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            5,
+            325.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 325.42682712227867,
+            "feet": 4.999990566406247,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            6,
+            326.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 326.4043271222791,
+            "feet": 6.000627285156247,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            6,
+            332.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 332.39682712228165,
+            "feet": 6.000627285156247,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            7,
+            333.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 333.4168271222821,
+            "feet": 7.000770839843747,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            7,
+            338.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 338.43182712228423,
+            "feet": 7.000770839843747,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            8,
+            339.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 339.36682712228463,
+            "feet": 8.000914394531247,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            8,
+            347.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 347.4418271222881,
+            "feet": 8.000914394531247,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            7,
+            348.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 348.46182712213016,
+            "feet": 6.9999908203124965,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            7,
+            355.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 355.43682712213035,
+            "feet": 6.9999908203124965,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            8,
+            356.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 356.41432712213077,
+            "feet": 8.000627539062496,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            8,
+            365.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 365.4243271221346,
+            "feet": 8.000627539062496,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            9,
+            366.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 366.36568270663724,
+            "feet": 9.000771093749997,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            9,
+            376.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 376.43682712213655,
+            "feet": 9.000771093749997,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            10,
+            377.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 377.41432712213697,
+            "feet": 10.000914648437497,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            10,
+            389.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 389.3993271221421,
+            "feet": 10.000914648437497,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            9,
+            390.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 390.5043271218259,
+            "feet": 8.999990117187496,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            9,
+            393.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 393.44182733503084,
+            "feet": 8.999990117187496,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            10,
+            394.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 394.376827125362,
+            "feet": 10.000626835937496,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            9,
+            395.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 395.5243271215201,
+            "feet": 8.999990371093745,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            9,
+            407.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 407.3868271215224,
+            "feet": 8.999990371093745,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            9,
+            411.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 411.42432712152413,
+            "feet": 8.999990371093745,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            10,
+            412.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 412.40182712152455,
+            "feet": 10.000627089843745,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            10,
+            413.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 413.421827121525,
+            "feet": 10.000627089843745,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            9,
+            414.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 414.5268271212088,
+            "feet": 8.999990624999993,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            9,
+            426.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 426.38932712121107,
+            "feet": 8.999990624999993,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            272.5,
+            9,
+            430.5
+          ],
+          "reached": {
+            "x": 272.5,
+            "z": 430.4268271212128,
+            "feet": 8.999990624999993,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            273.5,
+            9,
+            431.5
+          ],
+          "reached": {
+            "x": 273.39796362072804,
+            "z": 431.4213668487066,
+            "feet": 8.999990624999993,
+            "yaw": 0.9093371166482391,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            273.5,
+            9,
+            432.5
+          ],
+          "reached": {
+            "x": 273.5209101810615,
+            "z": 432.40376939697506,
+            "feet": 8.999990624999993,
+            "yaw": -0.18724728964049214,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            274.5,
+            9,
+            433.5
+          ],
+          "reached": {
+            "x": 274.41546564874665,
+            "z": 433.4340781179113,
+            "feet": 8.999990624999993,
+            "yaw": 0.8980403252942999,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            274.5,
+            9,
+            434.5
+          ],
+          "reached": {
+            "x": 274.52119308318277,
+            "z": 434.41690481964474,
+            "feet": 8.999990624999993,
+            "yaw": -0.1954870713169914,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            9,
+            435.5
+          ],
+          "reached": {
+            "x": 275.4521705670264,
+            "z": 435.46471614042525,
+            "feet": 8.999990624999993,
+            "yaw": 0.9134420621928108,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            9,
+            437.5
+          ],
+          "reached": {
+            "x": 275.5064465163773,
+            "z": 437.42231396538153,
+            "feet": 8.999990624999993,
+            "yaw": -0.0809830147358795,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            8,
+            438.5
+          ],
+          "reached": {
+            "x": 275.49914512788354,
+            "z": 438.5265673765943,
+            "feet": 7.999990585937493,
+            "yaw": 0.031460649996665466,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            8,
+            439.5
+          ],
+          "reached": {
+            "x": 275.49989771983076,
+            "z": 439.3835347983473,
+            "feet": 7.999990585937493,
+            "yaw": 0.0008782034589936568,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            9,
+            440.5
+          ],
+          "reached": {
+            "x": 275.4999978363162,
+            "z": 440.40158944972177,
+            "feet": 9.000627304687493,
+            "yaw": 0.000021988567521369905,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            9,
+            443.5
+          ],
+          "reached": {
+            "x": 275.49999992298507,
+            "z": 443.3815896266811,
+            "feet": 9.000627304687493,
+            "yaw": 6.504075469088476e-7,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            276.5,
+            10,
+            444.5
+          ],
+          "reached": {
+            "x": 276.44240107003384,
+            "z": 444.4538272072809,
+            "feet": 10.000777695312493,
+            "yaw": 0.8812587249947313,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            276.5,
+            10,
+            451.5
+          ],
+          "reached": {
+            "x": 276.5016878531154,
+            "z": 451.39172118694813,
+            "feet": 10.000777695312493,
+            "yaw": -0.015586765120903727,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            277.5,
+            10,
+            452.5
+          ],
+          "reached": {
+            "x": 277.4462965497476,
+            "z": 452.45786077461355,
+            "feet": 10.000777695312493,
+            "yaw": 0.8897514470089624,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            277.5,
+            9,
+            453.5
+          ],
+          "reached": {
+            "x": 277.51528080968194,
+            "z": 453.48079395660835,
+            "feet": 8.999990019531243,
+            "yaw": -0.24966664131287242,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            277.5,
+            9,
+            457.5
+          ],
+          "reached": {
+            "x": 277.50039629345326,
+            "z": 457.39576566457225,
+            "feet": 8.999990019531243,
+            "yaw": -0.0038019290109148804,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            277.5,
+            8,
+            458.5
+          ],
+          "reached": {
+            "x": 277.49993691353967,
+            "z": 458.50076403981893,
+            "feet": 7.999990937499993,
+            "yaw": 0.0012040344651729016,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            277.5,
+            8,
+            459.5
+          ],
+          "reached": {
+            "x": 277.4999936800445,
+            "z": 459.3998972723674,
+            "feet": 7.999990937499993,
+            "yaw": 0.00006313469809805217,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            8,
+            460.5
+          ],
+          "reached": {
+            "x": 278.41770944926134,
+            "z": 460.4345282647988,
+            "feet": 7.999990937499993,
+            "yaw": 0.8891173849965038,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            7,
+            461.5
+          ],
+          "reached": {
+            "x": 278.5168575819255,
+            "z": 461.460352303585,
+            "feet": 6.999990898437492,
+            "yaw": -0.1988461698484683,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            7,
+            468.5
+          ],
+          "reached": {
+            "x": 278.5002566301927,
+            "z": 468.3928324267734,
+            "feet": 6.999990898437492,
+            "yaw": -0.002394658145577265,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            279.5,
+            7,
+            469.5
+          ],
+          "reached": {
+            "x": 279.44768316365133,
+            "z": 469.45895411895793,
+            "feet": 6.999990898437492,
+            "yaw": 0.8894080968905761,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            279.5,
+            8,
+            470.5
+          ],
+          "reached": {
+            "x": 279.5290220099961,
+            "z": 470.3986750622692,
+            "feet": 8.000627617187492,
+            "yaw": -0.23184264787669437,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            279.5,
+            8,
+            473.5
+          ],
+          "reached": {
+            "x": 279.49963571890856,
+            "z": 473.41142604049395,
+            "feet": 8.000627617187492,
+            "yaw": 0.004105742744734259,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            280.5,
+            8,
+            474.5
+          ],
+          "reached": {
+            "x": 280.3912674099639,
+            "z": 474.4141249711229,
+            "feet": 8.000627617187492,
+            "yaw": 0.8980640991735165,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            280.5,
+            8,
+            476.5
+          ],
+          "reached": {
+            "x": 280.5037872017134,
+            "z": 476.41934000148757,
+            "feet": 8.000627617187492,
+            "yaw": -0.04550036555523566,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            280.5,
+            9,
+            477.5
+          ],
+          "reached": {
+            "x": 280.4982941661974,
+            "z": 477.3966137254388,
+            "feet": 9.000771171874993,
+            "yaw": 0.01321650306158053,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            280.5,
+            9,
+            478.5
+          ],
+          "reached": {
+            "x": 280.50021227267024,
+            "z": 478.4165986678472,
+            "feet": 9.000771171874993,
+            "yaw": -0.0017660620058652893,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            281.5,
+            9,
+            479.5
+          ],
+          "reached": {
+            "x": 281.39332067653777,
+            "z": 479.41644249832484,
+            "feet": 9.000771171874993,
+            "yaw": 0.89863197845742,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            281.5,
+            9,
+            483.5
+          ],
+          "reached": {
+            "x": 281.50208866046154,
+            "z": 483.376848787895,
+            "feet": 9.000771171874993,
+            "yaw": -0.016958212866282445,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            282.5,
+            9,
+            484.5
+          ],
+          "reached": {
+            "x": 282.4392104192613,
+            "z": 484.45097463392017,
+            "feet": 9.000771171874993,
+            "yaw": 0.8791332312231529,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            282.5,
+            9,
+            486.5
+          ],
+          "reached": {
+            "x": 282.5062058375371,
+            "z": 486.4145696052209,
+            "feet": 9.000771171874993,
+            "yaw": -0.07099584458700446,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            282.5,
+            9,
+            486.3
+          ],
+          "reached": {
+            "x": 282.49337180871345,
+            "z": 486.4191838767349,
+            "feet": 9.000771171874993,
+            "yaw": 3.1083463089496792,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "descend original updraft",
+      "to": {
+        "x": 282.5,
+        "z": 531.7,
+        "upper": 165.12,
+        "name": "Gleamstep Updraft",
+        "lower": 9
+      },
+      "arrival": {
+        "arrived": true,
+        "atRim": true,
+        "pose": {
+          "x": 282.4999821199734,
+          "z": 531.577851839958,
+          "feet": 164.92943025512696,
+          "yaw": 0.00014637967701747523,
+          "seed": 27206,
+          "creative": false,
+          "onGround": false
+        }
+      },
+      "attempts": [],
+      "landing": {
+        "x": 282.49998834110966,
+        "z": 531.6203518395026,
+        "feet": 9,
+        "yaw": 0.00014637967701747523,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "name": "descend original updraft",
+      "to": {
+        "x": 282.5,
+        "z": 486.3,
+        "upper": 165.12,
+        "name": "Gleamstep Updraft",
+        "lower": 9
+      },
+      "arrival": {
+        "arrived": true,
+        "atRim": true,
+        "pose": {
+          "x": 282.5000000725625,
+          "z": 486.42608286593884,
+          "feet": 164.94511025512696,
+          "yaw": 3.141592396334722,
+          "seed": 27206,
+          "creative": false,
+          "onGround": false
+        }
+      },
+      "attempts": [],
+      "landing": {
+        "x": 282.5000000834958,
+        "z": 486.3835828659389,
+        "feet": 9,
+        "yaw": 3.141592396334722,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "name": "approach original gathering target 277,166,522",
+      "stops": [
+        {
+          "point": [
+            282.5,
+            165,
+            487.5
+          ],
+          "reached": {
+            "x": 282.5000000033065,
+            "z": 487.42396414915396,
+            "feet": 164.99999025512696,
+            "yaw": -4.444036578875726e-8,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            281.5,
+            165,
+            487.5
+          ],
+          "reached": {
+            "x": 281.60932611207977,
+            "z": 487.5315566410011,
+            "feet": 164.99999025512696,
+            "yaw": -1.8300065820042117,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            280.5,
+            165,
+            487.5
+          ],
+          "reached": {
+            "x": 280.5956863854526,
+            "z": 487.49502871709075,
+            "feet": 164.99999025512696,
+            "yaw": -1.5321750574732813,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            279.5,
+            165,
+            487.5
+          ],
+          "reached": {
+            "x": 279.6183505720226,
+            "z": 487.50057616997924,
+            "feet": 164.99999025512696,
+            "yaw": -1.5743148998691838,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            165,
+            487.5
+          ],
+          "reached": {
+            "x": 278.55585356135407,
+            "z": 487.5000002267691,
+            "feet": 164.99999025512696,
+            "yaw": -1.5708003868600346,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            165,
+            488.5
+          ],
+          "reached": {
+            "x": 278.47470517759416,
+            "z": 488.4290485135965,
+            "feet": 164.99999025512696,
+            "yaw": 0.28311366987486464,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            165,
+            489.5
+          ],
+          "reached": {
+            "x": 278.50802588184587,
+            "z": 489.39875895559106,
+            "feet": 164.99999025512696,
+            "yaw": -0.06200115916779428,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            165,
+            490.5
+          ],
+          "reached": {
+            "x": 278.49888901567505,
+            "z": 490.3758989617127,
+            "feet": 164.99999025512696,
+            "yaw": 0.0076519934053296,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            165,
+            491.5
+          ],
+          "reached": {
+            "x": 278.5000017373766,
+            "z": 491.39589117625553,
+            "feet": 164.99999025512696,
+            "yaw": -0.000016688089037357443,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            165,
+            492.5
+          ],
+          "reached": {
+            "x": 278.5000001992261,
+            "z": 492.37339108510355,
+            "feet": 164.99999025512696,
+            "yaw": -0.000001573554841585686,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            165,
+            493.5
+          ],
+          "reached": {
+            "x": 278.5000000113368,
+            "z": 493.43589108384316,
+            "feet": 164.99999025512696,
+            "yaw": -1.7683726923221022e-7,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            165,
+            494.5
+          ],
+          "reached": {
+            "x": 278.5000000013755,
+            "z": 494.37089108383134,
+            "feet": 164.99999025512696,
+            "yaw": -1.0654046733336986e-8,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            165,
+            495.5
+          ],
+          "reached": {
+            "x": 278.5000000000811,
+            "z": 495.4333910838314,
+            "feet": 164.99999025512696,
+            "yaw": -1.217412443182023e-9,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            165,
+            496.5
+          ],
+          "reached": {
+            "x": 278.50000000000676,
+            "z": 496.4108910838318,
+            "feet": 164.99999025512696,
+            "yaw": -7.541733097781021e-11,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            165,
+            497.5
+          ],
+          "reached": {
+            "x": 278.5000000000007,
+            "z": 497.38839108383223,
+            "feet": 164.99999025512696,
+            "yaw": -6.270488072095947e-12,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            165,
+            498.5
+          ],
+          "reached": {
+            "x": 278.50000000000006,
+            "z": 498.40839108383267,
+            "feet": 164.99999025512696,
+            "yaw": -9.655812417806642e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            165,
+            499.5
+          ],
+          "reached": {
+            "x": 278.50000000000006,
+            "z": 499.3858910838331,
+            "feet": 164.99999025512696,
+            "yaw": -2.854890677680442e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            165,
+            500.5
+          ],
+          "reached": {
+            "x": 278.50000000000006,
+            "z": 500.3633910838335,
+            "feet": 164.99999025512696,
+            "yaw": -3.173678903174325e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            165,
+            501.5
+          ],
+          "reached": {
+            "x": 278.50000000000006,
+            "z": 501.38339108383394,
+            "feet": 164.99999025512696,
+            "yaw": -2.8194893331988303e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            165,
+            502.5
+          ],
+          "reached": {
+            "x": 278.50000000000006,
+            "z": 502.36089108383436,
+            "feet": 164.99999025512696,
+            "yaw": -3.1299905346584025e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            165,
+            503.5
+          ],
+          "reached": {
+            "x": 278.50000000000006,
+            "z": 503.4233910838348,
+            "feet": 164.99999025512696,
+            "yaw": -3.517344228872498e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            165,
+            504.5
+          ],
+          "reached": {
+            "x": 278.50000000000006,
+            "z": 504.40089108383523,
+            "feet": 164.99999025512696,
+            "yaw": -4.0141129810400914e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            165,
+            505.5
+          ],
+          "reached": {
+            "x": 278.50000000000006,
+            "z": 505.42089108383567,
+            "feet": 164.99999025512696,
+            "yaw": -3.4637617619676096e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            165,
+            506.5
+          ],
+          "reached": {
+            "x": 278.50000000000006,
+            "z": 506.3983910838361,
+            "feet": 164.99999025512696,
+            "yaw": -3.0461255565552625e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            165,
+            507.5
+          ],
+          "reached": {
+            "x": 278.50000000000006,
+            "z": 507.38201621897326,
+            "feet": 164.99999025512696,
+            "yaw": -2.807419555222181e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            165,
+            508.5
+          ],
+          "reached": {
+            "x": 278.50000000000006,
+            "z": 508.4434017536539,
+            "feet": 164.99999025512696,
+            "yaw": -4.0145520647624187e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            166,
+            509.5
+          ],
+          "reached": {
+            "x": 278.50000000000006,
+            "z": 509.3783912607962,
+            "feet": 166.00062697387696,
+            "yaw": -2.7512602354619275e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            166,
+            510.5
+          ],
+          "reached": {
+            "x": 278.50000000000006,
+            "z": 510.44089108551435,
+            "feet": 166.00062697387696,
+            "yaw": -3.9444762569064713e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            166,
+            511.5
+          ],
+          "reached": {
+            "x": 278.50000000000006,
+            "z": 511.41839108385915,
+            "feet": 166.00062697387696,
+            "yaw": -3.411787326935611e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            166,
+            512.5
+          ],
+          "reached": {
+            "x": 278.50000000000006,
+            "z": 512.3958910838363,
+            "feet": 166.00062697387696,
+            "yaw": -3.8772143160366904e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            166,
+            513.5
+          ],
+          "reached": {
+            "x": 278.50000000000006,
+            "z": 513.4158910838365,
+            "feet": 166.00062697387696,
+            "yaw": -3.361349605354155e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            166,
+            514.5
+          ],
+          "reached": {
+            "x": 278.50000000000006,
+            "z": 514.393391083837,
+            "feet": 166.00062697387696,
+            "yaw": -2.9666374612977253e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            166,
+            515.5
+          ],
+          "reached": {
+            "x": 278.50000000000006,
+            "z": 515.3708910838374,
+            "feet": 166.00062697387696,
+            "yaw": -3.3123814386736614e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            166,
+            516.5
+          ],
+          "reached": {
+            "x": 278.50000000000006,
+            "z": 516.3908910838378,
+            "feet": 166.00062697387696,
+            "yaw": -2.9284290482204544e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            166,
+            517.5
+          ],
+          "reached": {
+            "x": 278.50000000000006,
+            "z": 517.3683910838382,
+            "feet": 166.00062697387696,
+            "yaw": -2.6242418764675044e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            166,
+            518.5
+          ],
+          "reached": {
+            "x": 278.50000000000006,
+            "z": 518.4308910838387,
+            "feet": 166.00062697387696,
+            "yaw": -3.6885223955042955e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            166,
+            519.5
+          ],
+          "reached": {
+            "x": 278.50000000000006,
+            "z": 519.3658910838391,
+            "feet": 166.00062697387696,
+            "yaw": -2.594299668711314e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            166,
+            520.5
+          ],
+          "reached": {
+            "x": 278.50000000000006,
+            "z": 520.4283910838395,
+            "feet": 166.00062697387696,
+            "yaw": -3.6296412908285153e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            278.5,
+            166,
+            521.5
+          ],
+          "reached": {
+            "x": 278.50000000000006,
+            "z": 521.40589108384,
+            "feet": 166.00062697387696,
+            "yaw": -3.1736789032881414e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "gather original material",
+      "receipt": {
+        "source": "harvest:foraging:gleamstep-rush",
+        "claim": "gleamstep-rush:277:166:522:1",
+        "revision": 3,
+        "outcome": {
+          "kind": "harvest-collected",
+          "cell": [
+            277,
+            166,
+            522
+          ],
+          "itemId": "artifice:material:plant-fiber",
+          "quantity": 1,
+          "readyAt": 2610800
+        },
+        "request": {
+          "actorId": "civ-builder",
+          "source": "harvest:foraging:gleamstep-rush",
+          "attemptId": "gleamstep-rush:277:166:522:1",
+          "sourceRevision": "0",
+          "expectedRevision": 2,
+          "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"actor\":\"civ-builder\",\"attempt\":\"gleamstep-rush:277:166:522:1\",\"source\":\"harvest:foraging:gleamstep-rush\",\"kind\":\"foraging\",\"cell\":[277,166,522],\"expectedRevision\":0,\"outcome\":\"harvest-request\"},\"time\":1170800}"
+        }
+      }
+    },
+    {
+      "name": "approach original gathering target 274,166,493",
+      "stops": [
+        {
+          "point": [
+            278.5,
+            166,
+            521.5
+          ],
+          "reached": {
+            "x": 278.50000000000006,
+            "z": 521.40589108384,
+            "feet": 166.00062697387696,
+            "yaw": -0.7928095373073843,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            277.5,
+            166,
+            521.5
+          ],
+          "reached": {
+            "x": 277.60482209362385,
+            "z": 521.4901353063793,
+            "feet": 166.00062697387696,
+            "yaw": -1.4769637684103545,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            276.5,
+            167,
+            521.5
+          ],
+          "reached": {
+            "x": 276.62987629419484,
+            "z": 521.5036338871574,
+            "feet": 167.00077052856446,
+            "yaw": -1.593961292567276,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            167,
+            521.5
+          ],
+          "reached": {
+            "x": 275.56744835774276,
+            "z": 521.4997523438848,
+            "feet": 167.00077052856446,
+            "yaw": -1.5686119824386924,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            167,
+            520.5
+          ],
+          "reached": {
+            "x": 275.4758240932138,
+            "z": 520.5695982674052,
+            "feet": 167.00077052856446,
+            "yaw": 2.8689514306527264,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            168,
+            519.5
+          ],
+          "reached": {
+            "x": 275.50757891790084,
+            "z": 519.5993240737389,
+            "feet": 168.00091408325196,
+            "yaw": -3.0822138697870667,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            168,
+            518.5
+          ],
+          "reached": {
+            "x": 275.4989273692481,
+            "z": 518.6221546710667,
+            "feet": 168.00091408325196,
+            "yaw": 3.1340923706303276,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            168,
+            517.5
+          ],
+          "reached": {
+            "x": 275.50003691811486,
+            "z": 517.5596619558613,
+            "feet": 168.00091408325196,
+            "yaw": -3.1413531643624695,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            168,
+            516.5
+          ],
+          "reached": {
+            "x": 275.5000065474938,
+            "z": 516.6246620288473,
+            "feet": 168.00091408325196,
+            "yaw": -3.141542745807624,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            169,
+            515.5
+          ],
+          "reached": {
+            "x": 275.50000036189135,
+            "z": 515.5621620302966,
+            "feet": 169.00056447387695,
+            "yaw": -3.1415868318464155,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            169,
+            514.5
+          ],
+          "reached": {
+            "x": 275.5000000288454,
+            "z": 514.5846620303136,
+            "feet": 169.00056447387695,
+            "yaw": -3.1415923128777816,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            169,
+            513.5
+          ],
+          "reached": {
+            "x": 275.50000000284984,
+            "z": 513.6071620303132,
+            "feet": 169.00056447387695,
+            "yaw": -3.1415926269957444,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            169,
+            512.5
+          ],
+          "reached": {
+            "x": 275.50000000022436,
+            "z": 512.5871620303128,
+            "feet": 169.00056447387695,
+            "yaw": -3.1415926510160874,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            169,
+            511.5
+          ],
+          "reached": {
+            "x": 275.5000000000226,
+            "z": 511.6096620303124,
+            "feet": 169.00056447387695,
+            "yaw": -3.1415926533830496,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            169,
+            510.5
+          ],
+          "reached": {
+            "x": 275.5000000000018,
+            "z": 510.58966203031196,
+            "feet": 169.00056447387695,
+            "yaw": -3.1415926535689644,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            169,
+            509.5
+          ],
+          "reached": {
+            "x": 275.5000000000002,
+            "z": 509.61216203031154,
+            "feet": 169.00056447387695,
+            "yaw": -3.1415926535880634,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            169,
+            508.5
+          ],
+          "reached": {
+            "x": 275.5000000000001,
+            "z": 508.6346620303111,
+            "feet": 169.00056447387695,
+            "yaw": -3.1415926535891514,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            168,
+            507.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 507.529662030469,
+            "feet": 167.99999021606448,
+            "yaw": -3.141592653588802,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            168,
+            506.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 506.5883064459664,
+            "feet": 167.99999021606448,
+            "yaw": -3.141592653589464,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            168,
+            505.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 505.61214336999274,
+            "feet": 167.99999021606448,
+            "yaw": -3.141592653589505,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            167,
+            504.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 504.50716196170873,
+            "feet": 166.999990177002,
+            "yaw": -3.1415926535893712,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            167,
+            503.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 503.5658063772061,
+            "feet": 166.999990177002,
+            "yaw": -3.1415926535894148,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            167,
+            502.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 502.63213947920724,
+            "feet": 166.999990177002,
+            "yaw": -3.1415926535895315,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            167,
+            501.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 501.5696617485038,
+            "feet": 166.999990177002,
+            "yaw": -3.141592653589426,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            166,
+            500.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 500.50179721339424,
+            "feet": 165.9999901379395,
+            "yaw": -3.1415926535893504,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            166,
+            499.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 499.5604416288916,
+            "feet": 165.9999901379395,
+            "yaw": -3.1415926535894005,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            166,
+            498.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 498.58427855291797,
+            "feet": 165.9999901379395,
+            "yaw": -3.1415926535894574,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            166,
+            497.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 497.60679695652084,
+            "feet": 165.9999901379395,
+            "yaw": -3.1415926535894125,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            166,
+            496.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 496.5867972104592,
+            "feet": 165.9999901379395,
+            "yaw": -3.1415926535894623,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            166,
+            495.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 495.60929721335384,
+            "feet": 165.9999901379395,
+            "yaw": -3.1415926535895005,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            166,
+            494.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 494.6317972133937,
+            "feet": 165.9999901379395,
+            "yaw": -3.141592653589467,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "gather original material",
+      "receipt": {
+        "source": "harvest:foraging:gleamstep-rush",
+        "claim": "gleamstep-rush:274:166:493:1",
+        "revision": 4,
+        "outcome": {
+          "kind": "harvest-collected",
+          "cell": [
+            274,
+            166,
+            493
+          ],
+          "itemId": "artifice:material:plant-fiber",
+          "quantity": 1,
+          "readyAt": 2619760
+        },
+        "request": {
+          "actorId": "civ-builder",
+          "source": "harvest:foraging:gleamstep-rush",
+          "attemptId": "gleamstep-rush:274:166:493:1",
+          "sourceRevision": "1",
+          "expectedRevision": 3,
+          "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"actor\":\"civ-builder\",\"attempt\":\"gleamstep-rush:274:166:493:1\",\"source\":\"harvest:foraging:gleamstep-rush\",\"kind\":\"foraging\",\"cell\":[274,166,493],\"expectedRevision\":1,\"outcome\":\"harvest-request\"},\"time\":1179760}"
+        }
+      }
+    },
+    {
+      "name": "approach original gathering target 275,167,523",
+      "stops": [
+        {
+          "point": [
+            275.5,
+            166,
+            494.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 494.6317972133937,
+            "feet": 165.9999901379395,
+            "yaw": -2.3926656492658727,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            166,
+            495.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 495.40465358183235,
+            "feet": 165.9999901379395,
+            "yaw": -3.174607734868733e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            166,
+            496.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 496.37933653310785,
+            "feet": 165.9999901379395,
+            "yaw": -3.484004462767739e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            166,
+            497.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 497.44179758626836,
+            "feet": 165.9999901379395,
+            "yaw": -3.969450250147214e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            166,
+            498.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 498.37679721957795,
+            "feet": 165.9999901379395,
+            "yaw": -2.7301950294821725e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            166,
+            499.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 499.4392972134524,
+            "feet": 165.9999901379395,
+            "yaw": -3.9013268186587934e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            166,
+            500.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 500.37429721339464,
+            "feet": 165.9999901379395,
+            "yaw": -2.697801000961724e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            167,
+            501.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 501.3942972133938,
+            "feet": 167.0006268566895,
+            "yaw": -3.835516197941271e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            167,
+            502.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 502.41429721339426,
+            "feet": 167.0006268566895,
+            "yaw": -3.329964319333828e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            167,
+            503.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 503.3917972133947,
+            "feet": 167.0006268566895,
+            "yaw": -3.7718890367747996e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            167,
+            504.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 504.4117972133951,
+            "feet": 167.0006268566895,
+            "yaw": -3.2818997878175013e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            168,
+            505.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 505.38929721339554,
+            "feet": 168.000770411377,
+            "yaw": -2.9045789202626037e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            168,
+            506.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 506.36679721339596,
+            "feet": 168.000770411377,
+            "yaw": -2.6050730032127296e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            168,
+            507.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 507.4292972133964,
+            "feet": 168.000770411377,
+            "yaw": -3.6507643890481325e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            169,
+            508.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 508.3642972133968,
+            "feet": 169.0009139660645,
+            "yaw": -2.575564166437084e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            169,
+            509.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 509.42679721339726,
+            "feet": 169.0009139660645,
+            "yaw": -3.5930731740860615e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            169,
+            510.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 510.36179721339767,
+            "feet": 169.0009139660645,
+            "yaw": -2.546716361658726e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            169,
+            511.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 511.4242972133981,
+            "feet": 169.0009139660645,
+            "yaw": -3.537176925352088e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            169,
+            512.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 512.4017972133985,
+            "feet": 169.0009139660645,
+            "yaw": -3.102759511209613e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            169,
+            513.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 513.3792972133989,
+            "feet": 169.0009139660645,
+            "yaw": -3.4829931549966825e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            169,
+            514.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 514.3992972133993,
+            "feet": 169.0009139660645,
+            "yaw": -3.060989008368154e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            169,
+            515.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 515.3767972133998,
+            "feet": 169.0009139660645,
+            "yaw": -2.730194911845194e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            168,
+            516.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 516.4817972132419,
+            "feet": 167.99999039184578,
+            "yaw": -3.901326816550775e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            168,
+            517.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 517.4231527977441,
+            "feet": 167.99999039184578,
+            "yaw": -3.5255004610263946e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            168,
+            518.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 518.3645083822464,
+            "feet": 167.99999039184578,
+            "yaw": -2.5852083426070016e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            168,
+            519.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 519.4256656529459,
+            "feet": 167.99999039184578,
+            "yaw": -3.56768587886044e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            167,
+            520.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 520.5306528450142,
+            "feet": 166.9999903527833,
+            "yaw": -5.869401878275221e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            167,
+            521.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 521.3876205972313,
+            "feet": 166.9999903527833,
+            "yaw": -3.679748505341224e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            275.5,
+            167,
+            522.5
+          ],
+          "reached": {
+            "x": 275.50000000000006,
+            "z": 522.4056753275153,
+            "feet": 166.9999903527833,
+            "yaw": -3.170039937657618e-13,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "gather original material",
+      "receipt": {
+        "source": "harvest:foraging:gleamstep-rush",
+        "claim": "gleamstep-rush:275:167:523:1",
+        "revision": 5,
+        "outcome": {
+          "kind": "harvest-collected",
+          "cell": [
+            275,
+            167,
+            523
+          ],
+          "itemId": "artifice:material:plant-fiber",
+          "quantity": 1,
+          "readyAt": 2627880
+        },
+        "request": {
+          "actorId": "civ-builder",
+          "source": "harvest:foraging:gleamstep-rush",
+          "attemptId": "gleamstep-rush:275:167:523:1",
+          "sourceRevision": "2",
+          "expectedRevision": 4,
+          "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"actor\":\"civ-builder\",\"attempt\":\"gleamstep-rush:275:167:523:1\",\"source\":\"harvest:foraging:gleamstep-rush\",\"kind\":\"foraging\",\"cell\":[275,167,523],\"expectedRevision\":2,\"outcome\":\"harvest-request\"},\"time\":1187880}"
+        }
+      }
+    },
+    {
+      "name": "stock handcraft",
+      "receipt": {
+        "source": "artifice:recipe:cordage",
+        "claim": "craft:2e86c653-fcc2-4744-b3ea-84c598858b9f",
+        "revision": 6,
+        "outcome": {
+          "kind": "private-handcraft",
+          "recipeId": "artifice:recipe:cordage",
+          "ingredients": [
+            {
+              "itemId": "artifice:material:plant-fiber",
+              "quantity": 3
+            }
+          ],
+          "outputs": [
+            {
+              "itemId": "artifice:material:cordage",
+              "quantity": 1
+            }
+          ],
+          "inventoryRevision": 6
+        },
+        "request": {
+          "actorId": "civ-builder",
+          "source": "artifice:recipe:cordage",
+          "attemptId": "2e86c653-fcc2-4744-b3ea-84c598858b9f",
+          "expectedRevision": 5,
+          "sourceRevision": "5",
+          "evidence": "{\"elapsedTicks\":6,\"worldRevision\":3,\"pose\":[275.50000000000006,166.9999903527833,522.4056753275153]}"
+        }
+      }
+    }
+  ],
+  "movementMs": 98119.27520000006,
+  "startedChromium": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/159.0.8154.58",
+    "revision": "@dddaafb376caed960222ec039fe068737c3bb2db",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "jsVersion": "15.9.128.52"
+  },
+  "saved": {
+    "head": {
+      "revision": 34,
+      "identity": {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "dimension": "overworld",
+        "startTime": 720000000,
+        "spawn": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        },
+        "profile": {
+          "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "kind": "mythwrought-generation-profile",
+          "seed": 27206,
+          "version": 1
+        }
+      },
+      "clock": 420920000,
+      "lives": 0,
+      "runtime": {
+        "health": 100,
+        "movement": {
+          "coyote": 0.09,
+          "jumpBuffer": 0,
+          "onGround": true,
+          "vX": 0,
+          "vY": 0,
+          "vZ": 0
+        },
+        "pending": null,
+        "stepTarget": null
+      },
+      "sha": "287557fe313a53f0a0a0e041d37c3117be4570f6c733406c001818ef01a2d2a3"
+    },
+    "questRows": {
+      "discovery:quest:frontier-survey-first-ascent": [
+        {
+          "at": 179350000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "quest": "discovery:quest:frontier-survey-first-ascent"
+              },
+              "progress": {
+                "stage": 0,
+                "status": "active"
+              },
+              "questId": "discovery:quest:frontier-survey-first-ascent"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "discovery:quest:frontier-survey-first-ascent",
+              "claim": "discovery:quest:frontier-survey-first-ascent",
+              "ledger": "gi2:adventure:windcut-first-ascent",
+              "revision": 1,
+              "source": "adventure:quest:accept",
+              "sourceRevision": "1"
+            }
+          }
+        },
+        {
+          "at": 197860000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "id": "windcut-updraft",
+                "point": [
+                  272,
+                  8,
+                  251
+                ]
+              },
+              "progress": {
+                "stage": 1,
+                "status": "active"
+              },
+              "questId": "discovery:quest:frontier-survey-first-ascent"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "windcut-updraft",
+              "claim": "windcut-updraft",
+              "ledger": "gi2:adventure:windcut-first-ascent",
+              "revision": 2,
+              "source": "frontier-site-visited",
+              "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:windcut-updraft"
+            }
+          }
+        },
+        {
+          "at": 219460000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "id": "windcut-gate",
+                "point": [
+                  272,
+                  145,
+                  272
+                ]
+              },
+              "progress": {
+                "stage": 1,
+                "status": "ready"
+              },
+              "questId": "discovery:quest:frontier-survey-first-ascent"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "windcut-gate",
+              "claim": "windcut-gate",
+              "ledger": "gi2:adventure:windcut-first-ascent",
+              "revision": 3,
+              "source": "frontier-site-visited",
+              "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:windcut-gate"
+            }
+          }
+        },
+        {
+          "at": 220350000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "attempt": 1,
+                "definitionVersion": 1,
+                "objectiveCounts": {
+                  "discovery:objective:frontier-survey-windcut-launch": 1,
+                  "discovery:objective:frontier-survey-windcut-sill": 1
+                },
+                "questId": "discovery:quest:frontier-survey-first-ascent",
+                "scope": {
+                  "actorId": "player:veilreach",
+                  "generation": "adventure:windcut-first-ascent",
+                  "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+                  "worldId": "world:27206"
+                }
+              },
+              "progress": {
+                "completionClaim": "discovery:quest:frontier-survey-first-ascent:complete",
+                "stage": 1,
+                "status": "completed"
+              },
+              "questId": "discovery:quest:frontier-survey-first-ascent"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "discovery:quest:frontier-survey-first-ascent:complete",
+              "claim": "discovery:quest:frontier-survey-first-ascent:complete",
+              "ledger": "gi2:adventure:windcut-first-ascent",
+              "revision": 4,
+              "source": "adventure:quest:complete",
+              "sourceRevision": "1"
+            }
+          }
+        }
+      ],
+      "discovery:quest:frontier-survey-hollow-record": [
+        {
+          "at": 220500000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "quest": "discovery:quest:frontier-survey-hollow-record"
+              },
+              "progress": {
+                "stage": 0,
+                "status": "active"
+              },
+              "questId": "discovery:quest:frontier-survey-hollow-record"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "discovery:quest:frontier-survey-hollow-record",
+              "claim": "discovery:quest:frontier-survey-hollow-record",
+              "ledger": "gi2:adventure:windcut-under-crown",
+              "revision": 1,
+              "source": "adventure:quest:accept",
+              "sourceRevision": "1"
+            }
+          }
+        },
+        {
+          "at": 226950000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "id": "windcut-hollow",
+                "point": [
+                  287,
+                  145,
+                  272
+                ]
+              },
+              "progress": {
+                "stage": 1,
+                "status": "active"
+              },
+              "questId": "discovery:quest:frontier-survey-hollow-record"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "windcut-hollow",
+              "claim": "windcut-hollow",
+              "ledger": "gi2:adventure:windcut-under-crown",
+              "revision": 2,
+              "source": "frontier-site-visited",
+              "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:windcut-hollow"
+            }
+          }
+        },
+        {
+          "at": 229050000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "id": "veilreach:flora:hollow-lanterncap",
+                "point": [
+                  290,
+                  145,
+                  275
+                ]
+              },
+              "progress": {
+                "stage": 1,
+                "status": "ready"
+              },
+              "questId": "discovery:quest:frontier-survey-hollow-record"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "veilreach:flora:hollow-lanterncap",
+              "claim": "veilreach:flora:hollow-lanterncap",
+              "ledger": "gi2:adventure:windcut-under-crown",
+              "revision": 3,
+              "source": "frontier-plant-examined",
+              "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:veilreach:flora:hollow-lanterncap"
+            }
+          }
+        },
+        {
+          "at": 229220000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "attempt": 1,
+                "definitionVersion": 1,
+                "objectiveCounts": {
+                  "discovery:objective:frontier-survey-hollow-cap": 1,
+                  "discovery:objective:frontier-survey-hollow-chamber": 1
+                },
+                "questId": "discovery:quest:frontier-survey-hollow-record",
+                "scope": {
+                  "actorId": "player:veilreach",
+                  "generation": "adventure:windcut-under-crown",
+                  "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+                  "worldId": "world:27206"
+                }
+              },
+              "progress": {
+                "completionClaim": "discovery:quest:frontier-survey-hollow-record:complete",
+                "stage": 1,
+                "status": "completed"
+              },
+              "questId": "discovery:quest:frontier-survey-hollow-record"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "discovery:quest:frontier-survey-hollow-record:complete",
+              "claim": "discovery:quest:frontier-survey-hollow-record:complete",
+              "ledger": "gi2:adventure:windcut-under-crown",
+              "revision": 4,
+              "source": "adventure:quest:complete",
+              "sourceRevision": "1"
+            }
+          }
+        }
+      ],
+      "discovery:quest:frontier-survey-return-route": [
+        {
+          "at": 229750000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "quest": "discovery:quest:frontier-survey-return-route"
+              },
+              "progress": {
+                "stage": 0,
+                "status": "active"
+              },
+              "questId": "discovery:quest:frontier-survey-return-route"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "discovery:quest:frontier-survey-return-route",
+              "claim": "discovery:quest:frontier-survey-return-route",
+              "ledger": "gi2:adventure:gleamstep-return-route",
+              "revision": 1,
+              "source": "adventure:quest:accept",
+              "sourceRevision": "1"
+            }
+          }
+        },
+        {
+          "at": 370660000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "from": [
+                  282,
+                  9,
+                  486
+                ],
+                "id": "gleamstep-north-to-south",
+                "to": [
+                  282,
+                  9,
+                  531
+                ]
+              },
+              "progress": {
+                "stage": 1,
+                "status": "active"
+              },
+              "questId": "discovery:quest:frontier-survey-return-route"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "gleamstep-north-to-south",
+              "claim": "gleamstep-north-to-south",
+              "ledger": "gi2:adventure:gleamstep-return-route",
+              "revision": 2,
+              "source": "frontier-crossing-completed",
+              "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:gleamstep-north-to-south"
+            }
+          }
+        },
+        {
+          "at": 420650000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "from": [
+                  282,
+                  9,
+                  531
+                ],
+                "id": "gleamstep-south-to-north",
+                "to": [
+                  282,
+                  9,
+                  486
+                ]
+              },
+              "progress": {
+                "stage": 1,
+                "status": "ready"
+              },
+              "questId": "discovery:quest:frontier-survey-return-route"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "gleamstep-south-to-north",
+              "claim": "gleamstep-south-to-north",
+              "ledger": "gi2:adventure:gleamstep-return-route",
+              "revision": 3,
+              "source": "frontier-crossing-completed",
+              "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:gleamstep-south-to-north"
+            }
+          }
+        },
+        {
+          "at": 420840000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "attempt": 1,
+                "definitionVersion": 1,
+                "objectiveCounts": {
+                  "discovery:objective:frontier-survey-north-to-south": 1,
+                  "discovery:objective:frontier-survey-south-to-north": 1
+                },
+                "questId": "discovery:quest:frontier-survey-return-route",
+                "scope": {
+                  "actorId": "player:veilreach",
+                  "generation": "adventure:gleamstep-return-route",
+                  "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+                  "worldId": "world:27206"
+                }
+              },
+              "progress": {
+                "completionClaim": "discovery:quest:frontier-survey-return-route:complete",
+                "stage": 1,
+                "status": "completed"
+              },
+              "questId": "discovery:quest:frontier-survey-return-route"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "discovery:quest:frontier-survey-return-route:complete",
+              "claim": "discovery:quest:frontier-survey-return-route:complete",
+              "ledger": "gi2:adventure:gleamstep-return-route",
+              "revision": 4,
+              "source": "adventure:quest:complete",
+              "sourceRevision": "1"
+            }
+          }
+        }
+      ]
+    },
+    "edits": [],
+    "gatheringRecording": [
+      {
+        "at": 178050000,
+        "kind": "action",
+        "receipt": {
+          "domain": "gather",
+          "operation": "frontier-yield",
+          "inventory": [
+            [
+              "artifice:material:frontier-molted-kite-quill",
+              {
+                "count": 1
+              }
+            ]
+          ],
+          "equipment": [],
+          "outcome": {
+            "itemId": "artifice:material:frontier-molted-kite-quill",
+            "kind": "harvest-collected",
+            "origin": [
+              272.5,
+              145,
+              257.5
+            ],
+            "quantity": 1,
+            "readyAt": 2338050
+          },
+          "provenance": {
+            "actor": "civ-builder",
+            "attempt": "kite-molt:272.5:145:257.5:1",
+            "claim": "kite-molt:272.5:145:257.5:1",
+            "ledger": "gi2:frontier-gathering",
+            "revision": 1,
+            "source": "harvest:foraging:windcut-kite-molt",
+            "sourceRevision": "0"
+          }
+        }
+      },
+      {
+        "at": 178760000,
+        "kind": "action",
+        "receipt": {
+          "domain": "gather",
+          "operation": "frontier-yield",
+          "inventory": [
+            [
+              "artifice:material:frontier-molted-kite-quill",
+              {
+                "count": 2
+              }
+            ]
+          ],
+          "equipment": [],
+          "outcome": {
+            "itemId": "artifice:material:frontier-molted-kite-quill",
+            "kind": "harvest-collected",
+            "origin": [
+              272.5,
+              145,
+              255.5
+            ],
+            "quantity": 1,
+            "readyAt": 2338760
+          },
+          "provenance": {
+            "actor": "civ-builder",
+            "attempt": "kite-molt:272.5:145:255.5:1",
+            "claim": "kite-molt:272.5:145:255.5:1",
+            "ledger": "gi2:frontier-gathering",
+            "revision": 2,
+            "source": "harvest:foraging:windcut-kite-molt",
+            "sourceRevision": "0"
+          }
+        }
+      }
+    ],
+    "gathering": [
+      {
+        "source": "harvest:foraging:windcut-kite-molt",
+        "claim": "kite-molt:272.5:145:257.5:1",
+        "revision": 1,
+        "outcome": {
+          "kind": "harvest-collected",
+          "origin": [
+            272.5,
+            145,
+            257.5
+          ],
+          "itemId": "artifice:material:frontier-molted-kite-quill",
+          "quantity": 1,
+          "readyAt": 2338050
+        },
+        "request": {
+          "actorId": "civ-builder",
+          "source": "harvest:foraging:windcut-kite-molt",
+          "attemptId": "kite-molt:272.5:145:257.5:1",
+          "sourceRevision": "0",
+          "expectedRevision": 0,
+          "evidence": "{\"origin\":[272.5,145,257.5],\"bird\":\"mob-kzq-3\",\"landedAt\":892600,\"takenAt\":898050}"
+        }
+      },
+      {
+        "source": "harvest:foraging:windcut-kite-molt",
+        "claim": "kite-molt:272.5:145:255.5:1",
+        "revision": 2,
+        "outcome": {
+          "kind": "harvest-collected",
+          "origin": [
+            272.5,
+            145,
+            255.5
+          ],
+          "itemId": "artifice:material:frontier-molted-kite-quill",
+          "quantity": 1,
+          "readyAt": 2338760
+        },
+        "request": {
+          "actorId": "civ-builder",
+          "source": "harvest:foraging:windcut-kite-molt",
+          "attemptId": "kite-molt:272.5:145:255.5:1",
+          "sourceRevision": "0",
+          "expectedRevision": 1,
+          "evidence": "{\"origin\":[272.5,145,255.5],\"bird\":\"mob-kzq-2\",\"landedAt\":896770,\"takenAt\":898760}"
+        }
+      }
+    ],
+    "quests": {
+      "discovery:quest:frontier-survey-first-ascent": {
+        "completionClaim": "discovery:quest:frontier-survey-first-ascent:complete",
+        "stage": 1,
+        "status": "completed"
+      },
+      "discovery:quest:frontier-survey-hollow-record": {
+        "completionClaim": "discovery:quest:frontier-survey-hollow-record:complete",
+        "stage": 1,
+        "status": "completed"
+      },
+      "discovery:quest:frontier-survey-return-route": {
+        "completionClaim": "discovery:quest:frontier-survey-return-route:complete",
+        "stage": 1,
+        "status": "completed"
+      }
+    },
+    "inventory": {
+      "artifice:material:frontier-molted-kite-quill": {
+        "count": 2
+      }
+    },
+    "equipment": {},
+    "journal": {
+      "discovery:quest:frontier-survey-first-ascent": [
+        {
+          "source": "adventure:quest:accept",
+          "claim": "discovery:quest:frontier-survey-first-ascent",
+          "revision": 1,
+          "outcome": {
+            "quest": "discovery:quest:frontier-survey-first-ascent"
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "adventure:quest:accept",
+            "sourceRevision": "1",
+            "attemptId": "discovery:quest:frontier-survey-first-ascent",
+            "expectedRevision": 0,
+            "evidence": "{\"quest\":\"discovery:quest:frontier-survey-first-ascent\"}"
+          }
+        },
+        {
+          "source": "frontier-site-visited",
+          "claim": "windcut-updraft",
+          "revision": 2,
+          "outcome": {
+            "id": "windcut-updraft",
+            "point": [
+              272,
+              8,
+              251
+            ]
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "frontier-site-visited",
+            "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:windcut-updraft",
+            "attemptId": "windcut-updraft",
+            "expectedRevision": 1,
+            "evidence": "{\"id\":\"windcut-updraft\",\"point\":[272,8,251]}"
+          }
+        },
+        {
+          "source": "frontier-site-visited",
+          "claim": "windcut-gate",
+          "revision": 3,
+          "outcome": {
+            "id": "windcut-gate",
+            "point": [
+              272,
+              145,
+              272
+            ]
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "frontier-site-visited",
+            "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:windcut-gate",
+            "attemptId": "windcut-gate",
+            "expectedRevision": 2,
+            "evidence": "{\"id\":\"windcut-gate\",\"point\":[272,145,272]}"
+          }
+        },
+        {
+          "source": "adventure:quest:complete",
+          "claim": "discovery:quest:frontier-survey-first-ascent:complete",
+          "revision": 4,
+          "outcome": {
+            "questId": "discovery:quest:frontier-survey-first-ascent",
+            "definitionVersion": 1,
+            "attempt": 1,
+            "scope": {
+              "worldId": "world:27206",
+              "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+              "generation": "adventure:windcut-first-ascent",
+              "actorId": "player:veilreach"
+            },
+            "objectiveCounts": {
+              "discovery:objective:frontier-survey-windcut-launch": 1,
+              "discovery:objective:frontier-survey-windcut-sill": 1
+            }
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "adventure:quest:complete",
+            "sourceRevision": "1",
+            "attemptId": "discovery:quest:frontier-survey-first-ascent:complete",
+            "expectedRevision": 3,
+            "evidence": "{\"questId\":\"discovery:quest:frontier-survey-first-ascent\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"generation\":\"adventure:windcut-first-ascent\",\"actorId\":\"player:veilreach\"},\"objectiveCounts\":{\"discovery:objective:frontier-survey-windcut-launch\":1,\"discovery:objective:frontier-survey-windcut-sill\":1}}"
+          }
+        }
+      ],
+      "discovery:quest:frontier-survey-hollow-record": [
+        {
+          "source": "adventure:quest:accept",
+          "claim": "discovery:quest:frontier-survey-hollow-record",
+          "revision": 1,
+          "outcome": {
+            "quest": "discovery:quest:frontier-survey-hollow-record"
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "adventure:quest:accept",
+            "sourceRevision": "1",
+            "attemptId": "discovery:quest:frontier-survey-hollow-record",
+            "expectedRevision": 0,
+            "evidence": "{\"quest\":\"discovery:quest:frontier-survey-hollow-record\"}"
+          }
+        },
+        {
+          "source": "frontier-site-visited",
+          "claim": "windcut-hollow",
+          "revision": 2,
+          "outcome": {
+            "id": "windcut-hollow",
+            "point": [
+              287,
+              145,
+              272
+            ]
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "frontier-site-visited",
+            "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:windcut-hollow",
+            "attemptId": "windcut-hollow",
+            "expectedRevision": 1,
+            "evidence": "{\"id\":\"windcut-hollow\",\"point\":[287,145,272]}"
+          }
+        },
+        {
+          "source": "frontier-plant-examined",
+          "claim": "veilreach:flora:hollow-lanterncap",
+          "revision": 3,
+          "outcome": {
+            "id": "veilreach:flora:hollow-lanterncap",
+            "point": [
+              290,
+              145,
+              275
+            ]
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "frontier-plant-examined",
+            "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:veilreach:flora:hollow-lanterncap",
+            "attemptId": "veilreach:flora:hollow-lanterncap",
+            "expectedRevision": 2,
+            "evidence": "{\"id\":\"veilreach:flora:hollow-lanterncap\",\"point\":[290,145,275]}"
+          }
+        },
+        {
+          "source": "adventure:quest:complete",
+          "claim": "discovery:quest:frontier-survey-hollow-record:complete",
+          "revision": 4,
+          "outcome": {
+            "questId": "discovery:quest:frontier-survey-hollow-record",
+            "definitionVersion": 1,
+            "attempt": 1,
+            "scope": {
+              "worldId": "world:27206",
+              "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+              "generation": "adventure:windcut-under-crown",
+              "actorId": "player:veilreach"
+            },
+            "objectiveCounts": {
+              "discovery:objective:frontier-survey-hollow-chamber": 1,
+              "discovery:objective:frontier-survey-hollow-cap": 1
+            }
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "adventure:quest:complete",
+            "sourceRevision": "1",
+            "attemptId": "discovery:quest:frontier-survey-hollow-record:complete",
+            "expectedRevision": 3,
+            "evidence": "{\"questId\":\"discovery:quest:frontier-survey-hollow-record\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"generation\":\"adventure:windcut-under-crown\",\"actorId\":\"player:veilreach\"},\"objectiveCounts\":{\"discovery:objective:frontier-survey-hollow-chamber\":1,\"discovery:objective:frontier-survey-hollow-cap\":1}}"
+          }
+        }
+      ],
+      "discovery:quest:frontier-survey-return-route": [
+        {
+          "source": "adventure:quest:accept",
+          "claim": "discovery:quest:frontier-survey-return-route",
+          "revision": 1,
+          "outcome": {
+            "quest": "discovery:quest:frontier-survey-return-route"
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "adventure:quest:accept",
+            "sourceRevision": "1",
+            "attemptId": "discovery:quest:frontier-survey-return-route",
+            "expectedRevision": 0,
+            "evidence": "{\"quest\":\"discovery:quest:frontier-survey-return-route\"}"
+          }
+        },
+        {
+          "source": "frontier-crossing-completed",
+          "claim": "gleamstep-north-to-south",
+          "revision": 2,
+          "outcome": {
+            "id": "gleamstep-north-to-south",
+            "from": [
+              282,
+              9,
+              486
+            ],
+            "to": [
+              282,
+              9,
+              531
+            ]
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "frontier-crossing-completed",
+            "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:gleamstep-north-to-south",
+            "attemptId": "gleamstep-north-to-south",
+            "expectedRevision": 1,
+            "evidence": "{\"id\":\"gleamstep-north-to-south\",\"from\":[282,9,486],\"to\":[282,9,531]}"
+          }
+        },
+        {
+          "source": "frontier-crossing-completed",
+          "claim": "gleamstep-south-to-north",
+          "revision": 3,
+          "outcome": {
+            "id": "gleamstep-south-to-north",
+            "from": [
+              282,
+              9,
+              531
+            ],
+            "to": [
+              282,
+              9,
+              486
+            ]
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "frontier-crossing-completed",
+            "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:gleamstep-south-to-north",
+            "attemptId": "gleamstep-south-to-north",
+            "expectedRevision": 2,
+            "evidence": "{\"id\":\"gleamstep-south-to-north\",\"from\":[282,9,531],\"to\":[282,9,486]}"
+          }
+        },
+        {
+          "source": "adventure:quest:complete",
+          "claim": "discovery:quest:frontier-survey-return-route:complete",
+          "revision": 4,
+          "outcome": {
+            "questId": "discovery:quest:frontier-survey-return-route",
+            "definitionVersion": 1,
+            "attempt": 1,
+            "scope": {
+              "worldId": "world:27206",
+              "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+              "generation": "adventure:gleamstep-return-route",
+              "actorId": "player:veilreach"
+            },
+            "objectiveCounts": {
+              "discovery:objective:frontier-survey-north-to-south": 1,
+              "discovery:objective:frontier-survey-south-to-north": 1
+            }
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "adventure:quest:complete",
+            "sourceRevision": "1",
+            "attemptId": "discovery:quest:frontier-survey-return-route:complete",
+            "expectedRevision": 3,
+            "evidence": "{\"questId\":\"discovery:quest:frontier-survey-return-route\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"generation\":\"adventure:gleamstep-return-route\",\"actorId\":\"player:veilreach\"},\"objectiveCounts\":{\"discovery:objective:frontier-survey-north-to-south\":1,\"discovery:objective:frontier-survey-south-to-north\":1}}"
+          }
+        }
+      ]
+    },
+    "schema1": [
+      [
+        "mythwrought-v002-world-179",
+        "{\"schema\":1,\"seed\":179,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-180",
+        "{\"schema\":1,\"seed\":180,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world--743",
+        "{\"schema\":1,\"seed\":-743,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-19",
+        "{\"schema\":1,\"seed\":19,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world--88",
+        "{\"schema\":1,\"seed\":-88,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-27051",
+        "{\"schema\":1,\"seed\":27051,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-27193",
+        "{\"schema\":1,\"seed\":27193,\"edits\":[]}"
+      ]
+    ]
+  },
+  "savedPose": {
+    "x": 282.5000000834958,
+    "z": 486.3835828659389,
+    "feet": 9,
+    "yaw": 3.141592396334722,
+    "seed": 27206,
+    "creative": false,
+    "onGround": true
+  },
+  "failure": "page.waitForFunction: Timeout 120000ms exceeded.\n    at wait (C:\\Users\\Hunter\\.codex\\worktrees\\alpha1263-unification\\Mythwrought\\tests\\duplicative-rpg-v93-reading-stock-browser.mjs:103:57)\n    at progress (C:\\Users\\Hunter\\.codex\\worktrees\\alpha1263-unification\\Mythwrought\\tests\\duplicative-rpg-v93-reading-stock-browser.mjs:122:44)\n    at complete (C:\\Users\\Hunter\\.codex\\worktrees\\alpha1263-unification\\Mythwrought\\tests\\duplicative-rpg-v93-reading-stock-browser.mjs:181:9)\n    at C:\\Users\\Hunter\\.codex\\worktrees\\alpha1263-unification\\Mythwrought\\tests\\duplicative-rpg-v93-reading-stock-browser.mjs:557:25",
+  "pose": {
+    "x": 275.50000000000006,
+    "z": 522.4056753275153,
+    "feet": 166.9999903527833,
+    "yaw": -0.07502395638416538,
+    "seed": 27206,
+    "creative": false,
+    "onGround": true
+  },
+  "elapsedMs": 371739.0143
+}
