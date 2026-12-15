@@ -29,4 +29,19 @@ if ($LASTEXITCODE -eq 0) { node tests/civ-ordinary-brassfan-paid-browser.mjs --c
 
 The stock run mounts only the authenticated private construction and paving pair. It places the tester at the original public road and then uses grounded stock controls to purchase actual Saltwind grain, reach staffed Brassfan, and book West. The fresh ledger must go from 880 to 760 Adventure coins at booking. The tester walks both other original rooms and checks that neither consumes the active West entitlement. The separate browser process starts offline with the same closed disposable profile. It must verify the exact booked entitlement unchanged, walk from the authentic outer approach to West, consume the stay once, refuse a repeat, and cold-reopen with the same final ledger and original placement and paving receipts.
 
-The native preflight passed. Installed stock payment and separate cold recovery await an assigned Chromium lane. Whole-settlement integration, original-art visual review and catalog admission remain separate.
+The native preflight preceded the assigned installed stock and separate cold runs below.
+
+## Exact v1260 installed stock and cold results
+
+The independently verified immutable preview used v1260, release `20261214-return-mark-and-ochrehollow-rc1`, and the 1,493-asset manifest SHA-256 `9fd4d0d802397b4c44fc73967a9c1d9f0bb869d14b0ac016023c291d1de31c56`. Ten served production modules across reception, staffing, lodging, transactions, settlement startup, recovery and the catalog pins matched the receiving checkout and the manifest. The same release served the recovery document and self-contained module.
+
+The fresh stock profile used the original Saltwind worker and receipt to buy one Threshed Grain, then walked the original joint road to Brassfan. The grounded original innkeeper offered all three guest rooms. Booking West spent 120 Adventure coins from the same market purse, moving it from 880 to 760 at receipt revision 8. The tester walked the original Middle and East courses and observed both exact original beds. Both rooms refused rest and left the exact West booking and full ledger unchanged. The run recorded 351 grounded game-input stops. [Stock check-in and refusals](original-brassfan-v1260-copperfold-stock-booked.json.gz)
+
+A separate disconnected Chromium process opened the same closed private profile and recovered the exact paid ledger. It walked 41 grounded game-input stops through the original approach to the West bed. Rest completed at revision 9 and left 120 lodging funds, no active stay and the same 760-coin wallet. The repeat interaction was absent. A further offline reopen matched the entire final ledger and the exact placement and paving receipts. Both processes exited 0 with zero observed page errors, zero sampled WebGL errors and no context loss. [Detached cold rest and ledger recovery](original-brassfan-v1260-copperfold-cold-rest.json.gz)
+
+- Stock archive SHA-256 `d9e15c2046812ae77c3a3f481d1c017ad2998a2da63897a0ea985448faea12c6`.
+- Separate cold archive SHA-256 `956ebd8655021eabe98b276f4611652c633da2e8a8413d937e3f036ceb80b758`.
+- Exact active entitlement ledger SHA-256 `8ead9475aaf0bfe12526d5b7dd906ea87ee7ceb1fac820412876add636f1fa00`.
+- Exact consumed ledger SHA-256 `6dc575ee73b804b285a1ab91693d7285cefff5096825b4a6abffdd72e21f23d3`.
+
+This qualification covers the exact privately mounted Copperfold v120 originals, their shared paid service, all three grounded guest routes, and recovery. Natural whole-settlement integration, production catalog admission and current visual approval remain open. Ochrehollow's exact native stage retains its independent scope.
