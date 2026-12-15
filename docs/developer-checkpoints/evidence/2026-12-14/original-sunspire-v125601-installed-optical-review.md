@@ -8,7 +8,7 @@ Each run began with a separate copy of the exact closed Chromium profile. The ru
 
 | View | Sungate, original north placement | Duneward, original south placement |
 | --- | --- | --- |
-| Front | [Front](sunspire-v125601-optics-north-first/front.png) | [Front](sunspire-v125601-optics-south-first/front.png) |
+| Front | [Front](sunspire-v125601-optics-north-first/front.png) | [Corrected front](sunspire-v125601-optics-south-front-supplement/front-supplement.png) |
 | Rear | [Corrected rear](sunspire-v125601-optics-north-rear-supplement/rear.png) | [Rear](sunspire-v125601-optics-south-first/rear.png) |
 | Entrance threshold | [Threshold](sunspire-v125601-optics-north-first/entrance-threshold.png) | [Threshold](sunspire-v125601-optics-south-first/entrance-threshold.png) |
 | Paved access | [Paving](sunspire-v125601-optics-north-first/paved-access.png) | [Paving](sunspire-v125601-optics-south-first/paved-access.png) |
@@ -24,6 +24,12 @@ The nine first south images took 43.420 seconds. Their uncompressed report SHA-2
 
 The first north invocation stopped before Chrome when Node rejected copying onto an existing empty temporary directory. The existing no-overwrite guard succeeded with a fresh child directory. The first actual browser reopened the exact person, placement and construction, then refused the older pre-cold workday comparison. The closed profile carried the exact terminal classroom pose from the prior cold report. The correction validates that exact terminal pose in the original workday owner, scoped checksum, teacher identity, shift and route instead of substituting a saved checkpoint. No pictures were taken in either refused attempt. [Prelaunch refusal](original-sunspire-v125601-north-optical-prelaunch-refusal.json) and [first actual closed-checkpoint refusal](original-sunspire-v125601-north-optical-closed-checkpoint-refusal.json).
 
+## Duneward front supplement
+
+The independent reviewer found that an existing unrelated stone structure hid the south site's right wing in its first frontal image. The archived first rays show four of that wing's original facade markers blocked near `[622,10,-2635]` and `[622,11,-2635]`. The first bounded scan found 18 of 20 exact facade center rays, and the wider midpoint scan found 19. At the new grounded stance `[625.5,10,-2635.5]`, five blocks closer and five east of the original, the native replay verified all 20 exact original facade markers using rays to visible portions of the original wall faces. The corrected view looks toward `[620.5,16.5,-2660.5]`. The 596 by 369 framebuffer framing still contains the original full facade. Native replay took 14.241 seconds and kept source land, original geometry and the receipt pair exact. [Original occluded front image](sunspire-v125601-optics-south-first/front.png) and [native frontage plan](original-sunspire-v125601-native-optical-south-front-plan.json.gz), raw SHA-256 `9e1cb1301fae4cba678969acf7cd040577bc6f30a8f448e52655aba7abc41352`.
+
+The actual labelled stock capture passed in 16.660 seconds with balanced rendering, grounded daylight, 20 native target witnesses and zero browser or WebGL errors. It shows both original wings. The original closed source profile stores and cloned terrain, placement, paving, registration and workday remained exact. The earlier image and its report remain intact. No other south shot was repeated. [South front supplement](sunspire-v125601-optics-south-front-supplement/front-supplement.png) and [supplement report](sunspire-v125601-optics-south-front-supplement/capture-report.json.gz). The image SHA-256 is `805759a3e9aa36cebaf4998553f3125ae0c9945070d6e9cc4c49d16d933d2106`. The report SHA-256 is `6407fd23b96efa0b7c7317dddda8cc7c4075e5c42bfcc2bc4816d6b6b09eb59e` for the stored gzip and `768a906366a790470101f7d7530c529e692f4a82e1482076cf7a2029b0873001` for the original JSON.
+
 ## Replay from the exact profiles
 
 Use the private preview and prior completed profile from the [installed scope](original-sunspire-v125601-scoped-preview.md#replay). Keep the original preview origin so the installed worker can be used disconnected. Close the source profile. The optical runner clones it automatically in a unique temporary directory. If the closed profile is unavailable, regenerate it with the original installed scope first. With the preview serving port `4227`, use these commands from the repository root with fresh report and picture paths. Omit the optional final view argument to capture all nine. The released originals above retain the exact manifests and source hashes independent of any local browser profile.
@@ -38,4 +44,11 @@ $env:SUNSPIRE_MANIFEST_SHA256='8a5a7b9cc8009c975279c82a06cef10346c8e5bde708dc55b
 node tests/civ-sunspire-school-browser.mjs $fixture 1467945716 $northClosedProfile $northReport $northPictures
 node tests/civ-sunspire-school-browser.mjs $fixture 1417612859 $southClosedProfile $southReport $southPictures
 node tests/civ-sunspire-school-browser.mjs $fixture 1467945716 $northClosedProfile $rearReport $rearPictures rear
+```
+
+Use the supplementary plan from the evidence above with this single-view command when repeating only the Duneward front.
+
+```powershell
+$southPlan = Join-Path $evidence 'original-sunspire-v125601-native-optical-south-front-plan.json.gz'
+node tests/civ-sunspire-school-browser.mjs $fixture 1417612859 $southClosedProfile $frontReport $southPlan $frontPictures front
 ```

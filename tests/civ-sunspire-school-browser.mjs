@@ -141,6 +141,7 @@ async function captureOptics() {
   const captureIds = ['front','rear','entrance-threshold','paved-access','classroom','teacher-area','shared-study','visitor-bench','work-table'];
   assert.deepEqual(views.captures.map(view => view.id), captureIds);
   const requested = opticalSelection ? opticalSelection.split(',') : captureIds;
+  if (plan.southFrontSupplement) assert.deepEqual([row.plot.turns, requested], [2, ['front']]);
   assert.ok(new Set(requested).size === requested.length && requested.every(id => captureIds.includes(id)));
   const oldProfile = resolve(profile);
   const originalStores = await profileStores(oldProfile);
@@ -153,7 +154,7 @@ async function captureOptics() {
   await mkdir(pictureDirectory);
   report.scope = 'Read-only optical observations from an isolated copy of the already qualified installed profile';
   report.visual = { pendingReview: true, priorProofSha256: sha(priorBytes), planSha256: sha(planBytes), viewport: plan.viewport,
-    preset: 'balanced', requested, captures: [] };
+    preset: 'balanced', requested, ...(plan.southFrontSupplement && { southFrontSupplement: true }), captures: [] };
   report.stage = 'reopen the exact installed profile copy disconnected';
   await save();
   await open(true, plan.viewport, copy);
@@ -236,7 +237,7 @@ async function captureOptics() {
     }, { stance:view.stance, frames, seed:identity.seed }, 20000);
     assert.deepEqual(observed.framebuffer, plan.framebuffer);
     assert.deepEqual([observed.glError, observed.contextLost, observed.faults], [0, false, []]);
-    const filename = view.id + '.png';
+    const filename = (plan.southFrontSupplement ? 'front-supplement' : view.id) + '.png';
     const image = await page.screenshot({ path: join(pictureDirectory, filename) });
     report.visual.captures.push({ ...view, observed, filename, sha256: sha(image),
       ...(report.visual.pending.teacher && { teacher: report.visual.pending.teacher }) });

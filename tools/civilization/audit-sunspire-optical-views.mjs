@@ -11,8 +11,9 @@ import { BLOCK, collides, raycast } from '../../src/voxel.mjs';
 import { inspectSavedVillageStage } from './village-plot-replay.mjs';
 
 const started = performance.now();
-const [output, ...extra] = process.argv.slice(2);
-assert.ok(output && !extra.length, 'Pass a new optical plan path');
+const [output, option, ...extra] = process.argv.slice(2);
+const southFront = option === '--south-front';
+assert.ok(output && !extra.length && (option === undefined || southFront), 'Pass a new optical plan path and optional --south-front');
 const evidence = new URL('../../docs/developer-checkpoints/evidence/2026-12-14/', import.meta.url);
 const read = async name => gunzipSync(await readFile(new URL(name + '.json.gz', evidence)));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -93,14 +94,22 @@ for (const [index, row] of draft.rows.entries()) {
     });
     const captures = [];
     function pick(id, candidates, aim, targets, minimum, { context = [], clearTarget = false, ...details } = {}) {
-      let attempted = 0, blockedGround = 0, blockedFrame = 0, best = 0;
+      let attempted = 0, blockedGround = 0, blockedFrame = 0, best = 0, closest;
       for (const stance of candidates) {
         attempted++;
         if (!stance || !grounded(world, stance)) { blockedGround++; continue; }
         if (!cameraContains(stance, aim, [...context, ...targets.map(({ sample }) => sample)])) { blockedFrame++; continue; }
         if (clearTarget && firstHit(world, stance, aim, -.002)) continue;
-        const visible = targets.filter(({ point, sample }) => same(firstHit(world, stance, sample)?.hit, point));
-        best = Math.max(best, visible.length);
+        const rays = targets.map(({ point, sample, exposed = [] }) => {
+          const probes = [sample, ...exposed].map(probe => ({ probe, hit:firstHit(world,stance,probe)?.hit }));
+          const visible = probes.find(({ probe, hit }) => same(hit,point) && cameraContains(stance,aim,[probe]));
+          return { point, hit: visible?.hit ?? probes[0].hit, ...(visible && { sample:visible.probe }) };
+        });
+        const visible = rays.filter(({point,hit}) => same(hit,point));
+        if(visible.length > best) {
+          best = visible.length;
+          closest = { stance, missed: rays.filter(({point,hit}) => !same(hit,point)) };
+        }
         if (visible.length < minimum) continue;
         const [x, y, z] = stance;
         captures.push({ id, stance, teleportY: Math.ceil(y - .002), aim, targets: visible.map(({ point }) => point),
@@ -108,7 +117,7 @@ for (const [index, row] of draft.rows.entries()) {
           visibleChecks: visible.length, ...details });
         return;
       }
-      assert.fail(JSON.stringify({ site: row.identity.site, id, blockedGround, blockedFrame, best, minimum }));
+      assert.fail(JSON.stringify({ site: row.identity.site, id, blockedGround, blockedFrame, best, minimum, closest }));
     }
     function markers(local) {
       return local.map(point => ({ point: at(point), sample: playerAt(center(point)) }));
@@ -116,8 +125,32 @@ for (const [index, row] of draft.rows.entries()) {
     const poses = (x, z, sides, steps) => steps.flatMap(step => sides.map(side => natural([x + side, 0, z + step])));
     const front = [[6,4,8],[22,4,1],[30,4,1],[38,4,1],[50,4,1]];
     const rear = [[7,3,45],[14,4,45],[25,3,45],[37,4,45],[48,3,45]];
-    pick('front', poses(26, 0, [0,-6,6,-12,12], [-24,-30,-36,-42]), playerAt([26.5,5.5,6.5]), markers(front), 4,
-      { context: [[1,0,18],[51,0,1],[1,7,18],[51,7,1],[42,10,17]].map(playerAt) });
+    const frontContext = [[1,0,18],[51,0,1],[1,7,18],[51,7,1],[42,10,17]].map(playerAt);
+    if (southFront && plot.turns === 2) {
+      const frontage = [6,10,16,22,30,34,38,42,46,50].flatMap(x => [3,5].map(y => original.cells
+        .filter(({ at: [a,b], role }) => a === x && b === y && ['wall','window','beam'].includes(role))
+        .map(({ at }) => at).sort((a,b) => a[2]-b[2])[0]));
+      assert.ok(frontage.every(Array.isArray));
+      const previous = natural([26,0,-24]);
+      assert.ok(grounded(world, previous));
+      const earlierBlocked = markers(frontage).flatMap(({ point, sample }) => {
+        const hit = firstHit(world,previous,sample)?.hit;
+        return same(hit,point) ? [] : [{ point, hit }];
+      });
+      assert.ok(earlierBlocked.some(({ point, hit }) => hit && Math.hypot(...vector(point,hit))>8));
+      const sides = [0, ...Array.from({length:16}, (_,i)=>[-i-1,i+1]).flat()];
+      const distances = Array.from({length:22}, (_,i)=>-19-i);
+      const legal = poses(26,0,sides,distances);
+      const face = frontage.map(([x,y,z]) => ({
+        point:at([x,y,z]), sample:playerAt([x+.5,y+.5,z+.5]),
+        exposed:[[.5,.78],[.25,.65],[.75,.65]].map(([a,b]) => playerAt([x+a,y+b,z+.5])),
+      }));
+      pick('front', legal, playerAt([26.5,5.5,6.5]), face, frontage.length,
+        { context:frontContext, sourceFacadeMarkers:frontage.length, previous, earlierBlocked });
+    } else {
+      pick('front', poses(26, 0, [0,-6,6,-12,12], [-24,-30,-36,-42]), playerAt([26.5,5.5,6.5]), markers(front), 4,
+        { context:frontContext });
+    }
     pick('rear', poses(26, 45, [0,-7,7,-14,14], [20,25,30,36]), playerAt([28.5,5.5,43.5]), markers(rear), 4,
       { context: [[6,0,45],[49,0,45],[6,8,45],[49,8,45],[42,10,39]].map(playerAt) });
     const [entry] = entries;
@@ -156,7 +189,7 @@ for (const [index, row] of draft.rows.entries()) {
     pavingSha256: row.pavingSha256, installedProofSha256: sha(priorBytes), ...views });
 }
 function volume([x,y,z,a,b,c]) { return (a-x)*(b-y)*(c-z); }
-const plan = { original: original.id, version, pairSha256: sha(nativeBytes), viewport, framebuffer, status: 'native camera positions and original scene readback verified', scopes };
+const plan = { original: original.id, version, pairSha256: sha(nativeBytes), viewport, framebuffer, ...(southFront && { southFrontSupplement: true }), status: 'native camera positions and original scene readback verified', scopes };
 const bytes = Buffer.from(JSON.stringify(plan) + '\n');
 await writeFile(output, output.endsWith('.gz') ? gzipSync(bytes,{level:9}) : bytes, { flag: 'wx' });
 console.log(JSON.stringify({ milliseconds: Math.round(performance.now()-started), planSha256: sha(bytes), scopes: scopes.map(({ identity,captures,geometry,doors,road }) =>
