@@ -4,7 +4,7 @@
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
 const CACHE_NAME=CACHE_PREFIX+'20261214-original-temperate-watchtower-rc1';
-const ASSET_RELEASE='20261214-original-temperate-watchtower-rc1';
+const ASSET_RELEASE='20261214-bounded-construction-cells-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
