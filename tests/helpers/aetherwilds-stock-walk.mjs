@@ -63,11 +63,13 @@ export async function walkStockStop(page,target,pitch=0){
 }
 
 /** Keep the real forward input held between verified stops on one bounded route. */
-export function walkStockStopBatch(page, targets, pitch = 0) {
+export function walkStockStopBatch(page, targets, pitch = 0, maxMs = null) {
   assert.ok(targets.length > 0 && targets.length <= 64);
-  return page.evaluate(({ targets, pitch }) => new Promise(resolve => {
+  assert.ok(maxMs === null || Number.isFinite(maxMs) && maxMs > 0);
+  return page.evaluate(({ targets, pitch, maxMs }) => new Promise(resolve => {
     document.activeElement?.blur();
     const game = window.__mythwroughtTest, completed = [];
+    const deadline = maxMs === null ? Infinity : performance.now() + maxMs;
     let walking = false, until;
     function forward(next) {
       if (next === walking) return;
@@ -80,6 +82,11 @@ export function walkStockStopBatch(page, targets, pitch = 0) {
       const pose = game.m5ObservedPose(), dx = x - pose.x, dz = z - pose.z;
       const range = Math.hypot(dx, dz), now = performance.now();
       until ??= now + Math.max(24000, range * 5500);
+      if (now >= deadline) {
+        forward(false);
+        resolve({ completed, blocked: { point, pose, deadline: 'movement' } });
+        return;
+      }
       if (pose.onGround && !pose.creative && Math.abs(pose.feet - feet) < .045 && range < .14) {
         completed.push({ point, reached: pose });
         until = undefined;
@@ -101,5 +108,5 @@ export function walkStockStopBatch(page, targets, pitch = 0) {
       requestAnimationFrame(observe);
     }
     requestAnimationFrame(observe);
-  }), { targets, pitch });
+  }), { targets, pitch, maxMs });
 }
