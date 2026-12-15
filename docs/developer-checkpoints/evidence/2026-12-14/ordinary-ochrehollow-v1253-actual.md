@@ -2,7 +2,7 @@
 
 The natural v120 Desert Village at seed `1467945716`, region `[-2,3]`, produced **Ochrehollow** at `[-1184,7,2730]` under implementation `29017e60`. The actual `prepareExploredSettlement` owner used the current 195-source catalog and the signed original before-image from the archived production stage. The runner supplied no positions, building selections, roles, or reviewed receipts to the solver. It verified that all source storage, schema-1 terrain and Pack 2 bytes stayed exact.
 
-The genuine candidate has eight original plots, nine cold bedrooms, all required native services and seven linked roads with 703 paved cells. Its source contracts select Datewind Oasis Grain Shelter, the original Redwash butcher and Saffron Court Bathhouse. Some house versions and most physical positions differ from the separately preserved retained replay of the historical eight homes and services. The native owner took 102.970 seconds with 72 geometry requests. This measures complete native preparation, with no speed comparison. The fresh cold cohort also rechecked the separate nine authored bedrooms and the exact stage pair from the actual preparation.
+The genuine candidate has eight original plots, nine cold bedrooms, all required native services and seven linked roads with 703 paved cells. Its source contracts select Datewind Oasis Grain Shelter, the original Redwash butcher and Saffron Court Bathhouse. Some house versions and most physical positions differ from the separately preserved retained replay of the historical eight-plot layout. The native owner took 102.970 seconds with 72 geometry requests. This measures complete native preparation, with no speed comparison. The fresh cold cohort also rechecked the separate nine authored bedrooms and the exact stage pair from the actual preparation.
 
 | Actual evidence | SHA-256 |
 | --- | --- |
@@ -12,10 +12,45 @@ The genuine candidate has eight original plots, nine cold bedrooms, all required
 | Exact stage pair archive | `8542522c7d0f5f954e9fb2cb582b2953771736b9bc33c9890a3c6d960022ad15` |
 | Fresh cold roster archive | `4c5f8aa00009185dbd0e936c0dcb2e14a2b115e558ae9787851f094ffa667ac3` |
 
-The historical paired archive vault contains the saved before-image without requiring a Personal workspace. Extract the original `placement` string from [the archived original pair](../2026-12-13/ordinary-desert-production-eight-stages.json.gz), gzip it as an input record, and supply its digest to `tools/civilization/audit-ordinary-production-entry.mjs`. The raw actual report includes the local extraction path as capture metadata. The archive and stage hashes provide portable provenance.
+The historical paired archive contains the saved before-image without requiring a Personal workspace. Extract the original `placement` string from [the archived original pair](../2026-12-13/ordinary-desert-production-eight-stages.json.gz), gzip it as an input record, and supply its digest to `tools/civilization/audit-ordinary-production-entry.mjs`. The raw actual report includes the local extraction path as capture metadata. The archive and stage hashes provide portable provenance.
 
 ```sh
 node tools/civilization/audit-ordinary-production-entry.mjs --cold-cohort docs/developer-checkpoints/evidence/2026-12-14/ordinary-ochrehollow-v1253-actual-owner.json.gz 21d30de737cf0d6441fed94952451b4976be5e07258ed93b4fc19dd5810111d8 docs/developer-checkpoints/evidence/2026-12-14/ordinary-ochrehollow-v1253-actual-stage-pair.json.gz NEW_PRODUCTION_COHORT.json.gz
 ```
 
 Datewind’s exact stock test uses the existing grain contract for original `r1:farm-barn:desert:small:001`, source `d307d756c5cded505303775e899dd4816cf05a40d9b9a02cf1ab53b1104a949d`. The ordinary stock harness selects the public interaction and worker intent from the actual admitted plot. It preserves the older Saltwind behavior, canonical pricing and ledger checks. Syntax and native readback passed. Installed play, stock service actions, and physical device checks remain separate.
+
+
+## Original grounded spawn and service controls
+
+The native spawn route verified 2,578 positions in both directions with the stock controller, original generated terrain, Pack 2, and resident scenery. It reached the grounded observation point `[-1115.5,6,2572.5]` at 171.75 meters from the primary clearing. This is within the stock 185-meter discovery gate and 50 meters from the nearest new road. The point is outside all eight reservations. The 84.055-second pass checked 60,653 positions and preserves the three rejected edges and both verification traces. The installed input contains 1,251 physical overland stops.
+
+The separate exact-stage service controls all verified forward and reverse: 53 native positions to the first public road, 163 to Redwash exterior, 13 through the original Redwash doorway, 198 to Datewind’s authored counter, and 78 to Saffron Court’s warm-room stance. These controls verify physical movement on the exact actual production draft. They neither place the stock world nor claim any service transaction. [Native spawn approach](ordinary-ochrehollow-v1253-original-spawn-approach.json.gz) · [Exact native service controls](ordinary-ochrehollow-v1253-native-service-journey.json.gz)
+
+- Spawn approach archive SHA-256 `d3b78bce9396ec0aa0cd663f3a95500c50d2df2f2c00ae0c86c5eb0d38a1e959`.
+- Journey archive SHA-256 `9d14d12137bfafacdaab77df3a9a97e3a191e6b13ef06557c09aa232dfc0a3d5`.
+
+## Prepared installed gate
+
+Use an assigned Chromium lane, an independently verified immutable build with the v1253 ordinary world owner, fresh output and profile, and the same origin for both launchers. The first uses the normal stock New World UI and one controlled original seed draw, then verifies the ordinary v120 Survival spawn offline. The second walks the full original route, waits for the game’s own generation, verifies all eight positions and both live receipts, and uses the original market, grain purchase and bath without save injection. It then reopens the same original profile cold. Neither launcher receives the native placement archive.
+
+```powershell
+$fixture = 'docs/developer-checkpoints/evidence/2026-12-14'
+$run = 'FRESH_EXISTING_OUTPUT_DIRECTORY'
+node --input-type=module -e "import {readFileSync,writeFileSync} from 'node:fs';import {gunzipSync} from 'node:zlib';import {join} from 'node:path';const [fixture,run]=process.argv.slice(1);for(const [source,out] of [['ordinary-ochrehollow-v1253-actual-native-cohort.json.gz','native.json'],['ordinary-ochrehollow-v1253-original-spawn-approach.json.gz','approach.json'],['ordinary-ochrehollow-v1253-native-service-journey.json.gz','journey.json']])writeFileSync(join(run,out),gunzipSync(readFileSync(join(fixture,source))),{flag:'wx'});" $fixture $run
+$env:VEILREACH_ORIGIN = 'VERIFIED_PRIVATE_LOOPBACK_ORIGIN'
+$env:CIV_ORDINARY_CHROMIUM_PROFILE = Join-Path $run 'p'
+$env:CIV_ORDINARY_REPLAY_RANDOM_DRAW = '1467945716'
+$env:CIV_ORDINARY_RANDOM_REPORT = Join-Path $run 'creation.json'
+$env:CIV_ORDINARY_NATIVE_DRAFT = Join-Path $run 'native.json'
+$env:CIV_ORDINARY_STOCK_APPROACH = Join-Path $run 'approach.json'
+$env:CIV_ORDINARY_NATIVE_JOURNEY = Join-Path $run 'journey.json'
+$env:CIV_ORDINARY_VILLAGE_REPORT = Join-Path $run 'first-stock-journey.json'
+$env:CIV_ORDINARY_BATCH_WALK = '1'
+$env:CIV_ORDINARY_RENDER_PRESET = 'battery'
+$env:CIV_ORDINARY_WALK_PITCH = '-1.15'
+node tests/civ-ordinary-random-world-browser.mjs
+if ($LASTEXITCODE -eq 0) { node tests/civ-ordinary-desert-village-browser.mjs }
+```
+
+Use the pinned shared Playwright dependency and Chromium path documented in cross-Codex continuity. This remains ready for the first assigned stock lane. No installed execution or strict settlement credit has been claimed.
