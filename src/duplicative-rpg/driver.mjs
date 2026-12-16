@@ -26,6 +26,12 @@ export function createMotionDriver(session, begin = {}, savedTarget = null, save
     target = null;
     pendingWind = null;
   }
+  function currentPlayer() {
+    const player = session.player;
+    if (player.id !== lifetime || player.dimension !== dimension ||
+        player.pose.x !== actor.x || player.pose.z !== actor.z || player.pose.y !== actor.feet) sync();
+    return player;
+  }
   sync(begin);
   pendingWind = savedWindRide;
   if (savedTarget !== null && (!Number.isSafeInteger(savedTarget) || savedTarget < session.clock ||
@@ -35,11 +41,12 @@ export function createMotionDriver(session, begin = {}, savedTarget = null, save
     sync,
     get backlog() { return target !== null; },
     get stepTarget() { return target; },
-    windRideSnapshot() { return pendingWind ?? captureWindRide(view, actor); },
+    windRideSnapshot() {
+      currentPlayer();
+      return pendingWind ?? captureWindRide(view, actor);
+    },
     step(input, {eventBudget = 1024, readWind, sampleMovement} = {}) {
-      const player = session.player;
-      if (player.id !== lifetime || player.dimension !== dimension ||
-          player.pose.x !== actor.x || player.pose.z !== actor.z || player.pose.y !== actor.feet) sync();
+      const player = currentPlayer();
       target ??= session.clock + PLAYER_STEP;
       if (!session.advanceTo(target, {eventBudget}).reached) return false;
       if (pendingWind) {

@@ -239,7 +239,18 @@ test('the original pair can recover a return interrupted by canonical health', a
     const chunks = [...sections.values()];
     const meshes = () => chunks.map(chunk => slot.meshAetherwildsChunk(...chunk));
     assert.ok(meshes().every(data => data.length === 0));
-    slot.session.arrive(10, realm, playerPose(pose));
+    assert.ok(slot.step({}));
+    assert.ok(slot.step({ jump: true }));
+    assert.ok(slot.movementState().vY > 0);
+    const realmAt = slot.session.clock + 10;
+    slot.session.arrive(realmAt, realm, playerPose(pose));
+    // The accepted landing can be saved before the next input frame.
+    const arrivalRevision = await slot.save();
+    slot.close();
+    slot = await openStockDuplicativeWorld(settings);
+    assert.equal(slot.revision, arrivalRevision);
+    assert.deepEqual(slot.session.player.pose, playerPose(pose));
+    assert.equal(slot.movementState().vY, 0);
     assert.ok(slot.step({}));
     assert.equal(slot.movementState().onGround, true);
     assert.equal(slot.world.get(...ground), support);
@@ -280,7 +291,7 @@ test('the original pair can recover a return interrupted by canonical health', a
     slot.close();
     slot = await openStockDuplicativeWorld(settings);
     assert.deepEqual(slot.session.checkpoint(), sealed);
-    slot.session.advanceTo(10);
+    slot.session.advanceTo(realmAt);
     assert.deepEqual(slot.session.actorState(1).pose, playerPose(pose));
     assert.equal(slot.session.actorState(1).dimension, realm);
     assert.equal(slot.session.player.dimension, 'overworld');

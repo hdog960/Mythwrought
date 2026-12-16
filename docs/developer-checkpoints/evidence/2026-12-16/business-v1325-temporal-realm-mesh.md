@@ -9,3 +9,9 @@ The negative-coordinate chunk seam control reveals 24 triangles when the adjacen
 The stock journey still needs exact per-life GI2 settlement journaling, the canonical realm scene and marker/actor gating. The scene must refresh containing and cardinal adjacent owners across affected sections when a newly admitted block column changes frontier faces. Standard stock RPG continues using the original unrestricted native Aetherwilds mesher.
 
 [v874 original mesh](../2026-12-12/v874-aetherwilds-anchor-equivalence.json) · [Native lifetime realm proof](business-v1324-temporal-realm-collision.md)
+
+## Immediate arrival Save in v1326
+
+A Save immediately after the accepted landing now synchronizes the native motion driver before it samples wind and movement state. The native crossing regression begins with upward momentum in the Overworld, applies the exact authenticated Aetherwilds landing, and saves before stepping again. Cold startup preserves the destination and restores zero inherited vertical velocity. The next native step grounds the actor on the original terrain. Earlier Overworld saves and active Windcut lift restoration passed alongside the new case.
+
+The 35 affected native tests passed in 22.936 wall seconds while the separate stock replay continued. Exact release `20261216-temporal-arrival-save-rc1` verifies 1,518 entries and reuses 1,512 previous read-only files with five copies. Its manifest SHA256 is `dcb0144219e7e555154be52648b04fefd4961663aee830e904c925503a461b1b`. The stock realm scene and life-scoped GI2 crossing journey remain open.
