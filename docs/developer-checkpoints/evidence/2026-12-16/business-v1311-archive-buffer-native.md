@@ -1,0 +1,9 @@
+# Avoid a second archive allocation during stock lifetime recovery
+
+Stock Duplicative RPG loads fresh archive rows from IndexedDB and now transfers the buffer of a privately owned, sealed row into the verified decoder where supported. The regular portable restore and the active recording still make their original copies. Borrowed views and transfer refusal also use the existing copy path. The same checksum, pose and receipt validation applies. The earlier and current builds read and save the same archive and lifetime envelopes. No archive row is removed.
+
+On Linux Node 24.22.3, 10,000 canonical histories allocated about 23.14 MB in ArrayBuffers during hydration with the standard copy, compared with about 0.41 MB with transfer. The dispersed held-out workload allocated about 23.42 MB versus 0.41 MB. Both retained the complete recorded bytes, applied all 670,000 events and 60,000 actions, and matched time slices, draw batches and materialized columns. Median peak RSS from three canonical pairs decreased from 288.91 MiB to 279.72 MiB. CPU results varied between runs. The measurement covers native archive hydration. Stock browser, sustained playback and physical iPhone qualification remain open. [Exact paired measurements](business-v1311-archive-buffer-native.json)
+
+Thirty-five affected native tests passed, including byte-identical active continuation, distinct complete histories, original Warden receipts, and interrupted save handling. A focused rerun verified the copy fallback and the original Warden on the final code. The separate pose-decoder trial was discarded after raising canonical replay CPU from a median 1,309.327 to 1,520.643 milliseconds and regressing the dense held-out case.
+
+Private stage `20261216-v1311`, release `20261216-archive-recovery-rc1`, manifest `6778406be24f8e22db0de0e099f374273418d50dd1002daa5b82f6644f278425` and worker `7fe30b88fdf5633ac7ae840d4c9976a28e479068f5a02e2b21ba39ae6742279b`.

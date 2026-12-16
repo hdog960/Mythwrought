@@ -1,0 +1,379 @@
+{
+  "recordedOn": "Cloud Linux Chromium host, Node 24.22.3 native",
+  "archivedBufferMeasurement": {
+    "canonical": {
+      "control": {
+        "scenario": "canonical",
+        "n": 10000,
+        "events": 670000,
+        "actions": 60000,
+        "encodedBytes": 22722500,
+        "arrayBytesBeforeHydrate": 22860011,
+        "arrayBytesAfterHydrate": 45995217,
+        "hydrateMs": 3415.64,
+        "hydrateCpuMs": 1718.64,
+        "heapAfterHydrateMiB": 42.7,
+        "peakRssMiB": 294.66,
+        "activeAtStart": 10000,
+        "slices": 700,
+        "replayWallMs": 1397.57,
+        "replayCpuMs": 1310.308,
+        "totalDrawBatches": 13790,
+        "replayMs": {
+          "p50": 1.052,
+          "p95": 3.052,
+          "max": 29.718
+        },
+        "collectMs": {
+          "p50": 0.41,
+          "p95": 0.772,
+          "max": 18.779
+        },
+        "combinedSliceMs": {
+          "p50": 1.488,
+          "p95": 4.162,
+          "max": 31.11
+        },
+        "incrementalSnapshotMs": 0.26,
+        "terrainCacheBytes": 99004,
+        "materializedColumns": 106,
+        "result": "PASS"
+      },
+      "candidate": {
+        "scenario": "canonical",
+        "n": 10000,
+        "events": 670000,
+        "actions": 60000,
+        "encodedBytes": 22722500,
+        "arrayBytesBeforeHydrate": 22860011,
+        "arrayBytesAfterHydrate": 23268469,
+        "hydrateMs": 4357.77,
+        "hydrateCpuMs": 1975.394,
+        "heapAfterHydrateMiB": 42.45,
+        "peakRssMiB": 277.34,
+        "activeAtStart": 10000,
+        "slices": 700,
+        "replayWallMs": 1188.64,
+        "replayCpuMs": 1147.852,
+        "totalDrawBatches": 13790,
+        "replayMs": {
+          "p50": 0.855,
+          "p95": 2.16,
+          "max": 24.521
+        },
+        "collectMs": {
+          "p50": 0.372,
+          "p95": 0.774,
+          "max": 20.103
+        },
+        "combinedSliceMs": {
+          "p50": 1.223,
+          "p95": 3.232,
+          "max": 25.759
+        },
+        "incrementalSnapshotMs": 0.16,
+        "terrainCacheBytes": 99004,
+        "materializedColumns": 106,
+        "result": "PASS"
+      }
+    },
+    "dispersed": {
+      "control": {
+        "scenario": "dispersed",
+        "n": 10000,
+        "events": 670000,
+        "actions": 60000,
+        "encodedBytes": 22994994,
+        "arrayBytesBeforeHydrate": 23132505,
+        "arrayBytesAfterHydrate": 46556765,
+        "hydrateMs": 374.32,
+        "hydrateCpuMs": 329.808,
+        "heapAfterHydrateMiB": 23.77,
+        "peakRssMiB": 180.52,
+        "activeAtStart": 10000,
+        "slices": 700,
+        "replayWallMs": 2172.2,
+        "replayCpuMs": 1890.833,
+        "totalDrawBatches": 14111,
+        "replayMs": {
+          "p50": 1.508,
+          "p95": 4.486,
+          "max": 108.877
+        },
+        "collectMs": {
+          "p50": 0.658,
+          "p95": 1.8,
+          "max": 42.636
+        },
+        "combinedSliceMs": {
+          "p50": 2.216,
+          "p95": 7.016,
+          "max": 116.609
+        },
+        "incrementalSnapshotMs": 0.25,
+        "terrainCacheBytes": 478208,
+        "materializedColumns": 1188,
+        "result": "PASS"
+      },
+      "candidate": {
+        "scenario": "dispersed",
+        "n": 10000,
+        "events": 670000,
+        "actions": 60000,
+        "encodedBytes": 22994994,
+        "arrayBytesBeforeHydrate": 23132505,
+        "arrayBytesAfterHydrate": 23540971,
+        "hydrateMs": 1354.51,
+        "hydrateCpuMs": 354.551,
+        "heapAfterHydrateMiB": 23.73,
+        "peakRssMiB": 164.31,
+        "activeAtStart": 10000,
+        "slices": 700,
+        "replayWallMs": 4081.96,
+        "replayCpuMs": 1848.511,
+        "totalDrawBatches": 14111,
+        "replayMs": {
+          "p50": 1.268,
+          "p95": 17.354,
+          "max": 46.796
+        },
+        "collectMs": {
+          "p50": 0.629,
+          "p95": 16.839,
+          "max": 46.659
+        },
+        "combinedSliceMs": {
+          "p50": 1.893,
+          "p95": 29.967,
+          "max": 92.792
+        },
+        "incrementalSnapshotMs": 0.31,
+        "terrainCacheBytes": 478208,
+        "materializedColumns": 1188,
+        "result": "PASS"
+      }
+    }
+  },
+  "pairedCanonicalRss": {
+    "control": {
+      "medianPeakRssMiB": 288.91,
+      "runs": [
+        {
+          "scenario": "canonical",
+          "n": 10000,
+          "events": 670000,
+          "actions": 60000,
+          "encodedBytes": 22722500,
+          "hydrateMs": 4420.91,
+          "hydrateCpuMs": 2029.562,
+          "heapAfterHydrateMiB": 42.84,
+          "peakRssMiB": 280.54,
+          "activeAtStart": 10000,
+          "slices": 700,
+          "replayWallMs": 1567.73,
+          "replayCpuMs": 1361.473,
+          "totalDrawBatches": 13790,
+          "replayMs": {
+            "p50": 1.116,
+            "p95": 2.725,
+            "max": 26.901
+          },
+          "collectMs": {
+            "p50": 0.473,
+            "p95": 0.835,
+            "max": 21.778
+          },
+          "combinedSliceMs": {
+            "p50": 1.636,
+            "p95": 3.461,
+            "max": 27.937
+          },
+          "incrementalSnapshotMs": 0.17,
+          "terrainCacheBytes": 99004,
+          "materializedColumns": 106,
+          "result": "PASS"
+        },
+        {
+          "scenario": "canonical",
+          "n": 10000,
+          "events": 670000,
+          "actions": 60000,
+          "encodedBytes": 22722500,
+          "hydrateMs": 1735.33,
+          "hydrateCpuMs": 1717.299,
+          "heapAfterHydrateMiB": 42.47,
+          "peakRssMiB": 288.91,
+          "activeAtStart": 10000,
+          "slices": 700,
+          "replayWallMs": 1855.58,
+          "replayCpuMs": 1646.099,
+          "totalDrawBatches": 13790,
+          "replayMs": {
+            "p50": 1.262,
+            "p95": 3.99,
+            "max": 74.331
+          },
+          "collectMs": {
+            "p50": 0.459,
+            "p95": 1.025,
+            "max": 16.501
+          },
+          "combinedSliceMs": {
+            "p50": 1.791,
+            "p95": 4.912,
+            "max": 86.704
+          },
+          "incrementalSnapshotMs": 0.26,
+          "terrainCacheBytes": 99004,
+          "materializedColumns": 106,
+          "result": "PASS"
+        },
+        {
+          "scenario": "canonical",
+          "n": 10000,
+          "events": 670000,
+          "actions": 60000,
+          "encodedBytes": 22722500,
+          "hydrateMs": 4285.57,
+          "hydrateCpuMs": 1890.73,
+          "heapAfterHydrateMiB": 42.62,
+          "peakRssMiB": 289.91,
+          "activeAtStart": 10000,
+          "slices": 700,
+          "replayWallMs": 1973.73,
+          "replayCpuMs": 1589.699,
+          "totalDrawBatches": 13790,
+          "replayMs": {
+            "p50": 1.206,
+            "p95": 2.946,
+            "max": 61.528
+          },
+          "collectMs": {
+            "p50": 0.524,
+            "p95": 1,
+            "max": 39.452
+          },
+          "combinedSliceMs": {
+            "p50": 1.767,
+            "p95": 5.709,
+            "max": 64.637
+          },
+          "incrementalSnapshotMs": 0.15,
+          "terrainCacheBytes": 99004,
+          "materializedColumns": 106,
+          "result": "PASS"
+        }
+      ]
+    },
+    "candidate": {
+      "medianPeakRssMiB": 279.72,
+      "runs": [
+        {
+          "scenario": "canonical",
+          "n": 10000,
+          "events": 670000,
+          "actions": 60000,
+          "encodedBytes": 22722500,
+          "hydrateMs": 2823.18,
+          "hydrateCpuMs": 2129.696,
+          "heapAfterHydrateMiB": 42.4,
+          "peakRssMiB": 288.91,
+          "activeAtStart": 10000,
+          "slices": 700,
+          "replayWallMs": 5041.42,
+          "replayCpuMs": 1833.541,
+          "totalDrawBatches": 13790,
+          "replayMs": {
+            "p50": 1.411,
+            "p95": 30.106,
+            "max": 53.745
+          },
+          "collectMs": {
+            "p50": 0.663,
+            "p95": 16.068,
+            "max": 48.905
+          },
+          "combinedSliceMs": {
+            "p50": 2.124,
+            "p95": 36.359,
+            "max": 89.079
+          },
+          "incrementalSnapshotMs": 0.2,
+          "terrainCacheBytes": 99004,
+          "materializedColumns": 106,
+          "result": "PASS"
+        },
+        {
+          "scenario": "canonical",
+          "n": 10000,
+          "events": 670000,
+          "actions": 60000,
+          "encodedBytes": 22722500,
+          "hydrateMs": 4179.39,
+          "hydrateCpuMs": 1703.681,
+          "heapAfterHydrateMiB": 42.64,
+          "peakRssMiB": 268.05,
+          "activeAtStart": 10000,
+          "slices": 700,
+          "replayWallMs": 2037.65,
+          "replayCpuMs": 1355.072,
+          "totalDrawBatches": 13790,
+          "replayMs": {
+            "p50": 1.083,
+            "p95": 6.077,
+            "max": 47.157
+          },
+          "collectMs": {
+            "p50": 0.357,
+            "p95": 1.206,
+            "max": 40.607
+          },
+          "combinedSliceMs": {
+            "p50": 1.505,
+            "p95": 12.95,
+            "max": 57.236
+          },
+          "incrementalSnapshotMs": 0.22,
+          "terrainCacheBytes": 99004,
+          "materializedColumns": 106,
+          "result": "PASS"
+        },
+        {
+          "scenario": "canonical",
+          "n": 10000,
+          "events": 670000,
+          "actions": 60000,
+          "encodedBytes": 22722500,
+          "hydrateMs": 4547.42,
+          "hydrateCpuMs": 1801.401,
+          "heapAfterHydrateMiB": 42.46,
+          "peakRssMiB": 279.72,
+          "activeAtStart": 10000,
+          "slices": 700,
+          "replayWallMs": 5132.6,
+          "replayCpuMs": 1695.077,
+          "totalDrawBatches": 13790,
+          "replayMs": {
+            "p50": 1.153,
+            "p95": 26.137,
+            "max": 61.556
+          },
+          "collectMs": {
+            "p50": 0.49,
+            "p95": 17.005,
+            "max": 80.127
+          },
+          "combinedSliceMs": {
+            "p50": 1.725,
+            "p95": 32.261,
+            "max": 81.079
+          },
+          "incrementalSnapshotMs": 0.29,
+          "terrainCacheBytes": 99004,
+          "materializedColumns": 106,
+          "result": "PASS"
+        }
+      ]
+    }
+  }
+}

@@ -321,14 +321,14 @@ export class DuplicativeSession {
     };
   }
 
-  static restore(saved, ports, {cacheColumns = 512} = {}) {
+  static restore(saved, ports, {cacheColumns = 512, consumeArchive = false} = {}) {
     const {state, recordings} = saved ?? {};
     if (state?.mode !== MODE || state.schema !== SAVE_SCHEMA || !Array.isArray(recordings) ||
         state.lives !== recordings.length || !tick(state.clock)) throw new Error('Unsupported temporal save');
     const active = new LifetimeRecording(state.active, false);
     if (active.id !== state.lives + 1 || active.last > state.clock) throw new Error('Invalid current lifetime');
     const archive = recordings.map((snapshot, index) => {
-      const recording = new LifetimeRecording(snapshot, true, ports.bossOutcome);
+      const recording = new LifetimeRecording(snapshot, true, ports.bossOutcome, consumeArchive);
       if (recording.id !== index + 1) throw new Error('Missing or unordered completed lifetime');
       return recording;
     });

@@ -216,11 +216,19 @@ export class LifetimeRecording {
   #data;
   #appendPose;
 
-  constructor(snapshot, complete, bossOutcome) {
+  constructor(snapshot, complete, bossOutcome, consumeSnapshot = false) {
     if (!tick(snapshot?.id) || snapshot.id === 0 || !tick(snapshot.count) || !tick(snapshot.last) ||
         snapshot.complete !== complete || !(snapshot.data instanceof Uint8Array))
       throw new Error('Invalid lifetime envelope');
-    this.#data = new Uint8Array(snapshot.data);
+    const {data} = snapshot;
+    // Opt in only for the private, freshly cloned archive rows read from IndexedDB.
+    const transferable = complete && consumeSnapshot && typeof structuredClone === 'function' &&
+      data.buffer instanceof ArrayBuffer && data.byteOffset === 0 && data.byteLength === data.buffer.byteLength;
+    if (transferable) {
+      try { this.#data = structuredClone(data, {transfer: [data.buffer]}); }
+      catch (error) { if (error.name !== 'DataCloneError') throw error; }
+    }
+    this.#data ??= new Uint8Array(data);
     if (MAGIC.some((byte, i) => this.#data[i] !== byte) || integrity(this.#data) !== snapshot.hash)
       throw new Error('Corrupted lifetime recording');
     const cursor = new LifetimeCursor(this.#data, true), best = new Map();

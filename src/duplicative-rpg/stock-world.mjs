@@ -149,7 +149,7 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
     const vault = (first.base ?? first).celestialFrontierNeedlewalkVault;
     if (vault) ports.bossOutcome = receipt => needlewatchWardenVictory(receipt, vault, seed);
     if (saved) {
-      session = DuplicativeSession.restore(saved, ports);
+      session = DuplicativeSession.restore(saved, ports, {consumeArchive: true});
       revision = saved.revision;
       pending = saved.runtime?.pending ?? null;
       health = saved.runtime?.health ?? 100;

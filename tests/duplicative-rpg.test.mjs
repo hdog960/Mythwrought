@@ -349,6 +349,43 @@ test('resuming a verified active stream appends byte-identical poses, owner outc
   assert.deepEqual(restored.checkpoint(), live.checkpoint());
 });
 
+test('stock restore can consume privately loaded archives while portable inputs stay intact', () => {
+  const initial = new DuplicativeSession(identity, fixed());
+  initial.action(5, gather());
+  initial.die(15, 'fall');
+  initial.advanceTo(6);
+  const expected = initial.checkpoint();
+  const portable = structuredClone(expected);
+  const owned = structuredClone(expected);
+  assert.deepEqual(DuplicativeSession.restore(portable, fixed()).checkpoint(), expected);
+  assert.deepEqual(portable, expected);
+  const recovered = DuplicativeSession.restore(owned, fixed(), {consumeArchive: true});
+  assert.deepEqual(recovered.checkpoint(), expected);
+  assert.deepEqual(recovered.actorState(1).inventory.get('bag:0'), {item: 'quartz', count: 1});
+  assert.equal(owned.recordings[0].data.byteLength, 0);
+  assert.deepEqual(owned.state.active, expected.state.active);
+
+  // Views into a shared buffer retain the ordinary copy behavior.
+  const borrowed = structuredClone(expected);
+  const backing = new Uint8Array(borrowed.recordings[0].data.length + 2);
+  backing.set(borrowed.recordings[0].data, 1);
+  borrowed.recordings[0].data = backing.subarray(1, backing.length - 1);
+  assert.deepEqual(DuplicativeSession.restore(borrowed, fixed(), {consumeArchive: true}).checkpoint(), expected);
+  assert.equal(backing.byteLength, expected.recordings[0].data.length + 2);
+
+  const clone = globalThis.structuredClone, unsupported = clone(expected);
+  try {
+    globalThis.structuredClone = (_value, {transfer} = {}) => {
+      assert.ok(transfer?.length);
+      throw new DOMException('Archive transfer unavailable', 'DataCloneError');
+    };
+    assert.deepEqual(DuplicativeSession.restore(unsupported, fixed(), {consumeArchive: true}).checkpoint(), expected);
+    assert.deepEqual(unsupported, expected);
+  } finally {
+    globalThis.structuredClone = clone;
+  }
+});
+
 test('recorded quest progress restores for the historical actor and keeps the new lifetime independent', () => {
   const questId = 'discovery:quest:frontier-survey-first-ascent';
   const ledger = 'gi2:adventure:windcut-first-ascent';
