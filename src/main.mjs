@@ -572,9 +572,11 @@ async function startLatestProductionWorld(mountForgottenDepths=null,dungeonModel
         for(const dx of [-1,0,1])for(const dz of [-1,0,1])invalidated.add(chunkKey(chunkCoord(x+dx),chunkCoord(z+dz)));
       };
       temporal=await openSelectedDuplicativeSlot({rawStorage:raw,indexedDB:globalThis.indexedDB,ports:{
-        changed:(_,[x,,z])=>dirty(x,z),
-        columns:({columns})=>columns.forEach(([x,z])=>dirty(x,z)),
+        changed:(dimension,[x,,z])=>{if(dimension==='overworld')dirty(x,z);},
+        columns:({dimension,columns})=>{if(dimension==='overworld')columns.forEach(([x,z])=>dirty(x,z));},
       }});
+      if(temporal.slot.session.player.dimension!=='overworld')
+        throw Error('The saved realm requires its stock renderer');
       start(null,null,mountForgottenDepths,dungeonModels,null,{...temporal,invalidated});
       return;
     }
@@ -630,7 +632,7 @@ async function startLatestProductionWorld(mountForgottenDepths=null,dungeonModel
 function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null,dungeonModels=null,villagePlayLease=null,temporal=null){
   const rawStorage=developmentHost?.rawStorage??window.localStorage;
   const temporalSlot=temporal?.slot??null;
-  const temporalView=temporalSlot?.session.view();
+  const temporalView=temporalSlot?.session.view('overworld');
   const temporalPorts=temporalSlot&&duplicativeLifePorts(rawStorage,globalThis.indexedDB,
     temporalSlot.world.seed,temporalSlot.session.player.id);
   // Combined production profile uses internal storage isolation, not a player opt-in.

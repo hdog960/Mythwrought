@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { settledCrossingDestination } from '../src/aetherwilds/crossing.mjs';
 import { DuplicativeSession } from '../src/duplicative-rpg/session.mjs';
+import { openStockDuplicativeWorld } from '../src/duplicative-rpg/stock-world.mjs';
 import { PHYSICAL_LAYER_COUNT } from '../src/world-height.mjs';
 import { gameplayTransition } from '../src/age-of-integration/gameplay-transactions.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../src/manual-biomes/profile-world.mjs';
@@ -15,8 +16,9 @@ import { createAetherwildsHealthHost, validAetherwildsHealth } from '../src/worl
 import { aetherwildsRodPair } from '../src/world-ascension/aetherwilds-rod.mjs';
 import {runInNewContext} from 'node:vm';
 import {watchGatewayColdNotice} from './helpers/aetherwilds-cold-notice.mjs';
+import { nativeJournalDatabases } from './helpers/duplicative-rpg-native-journal-db.mjs';
 
-test('the original pair can recover a return interrupted by canonical health', async () => {
+test('the original pair can recover a return interrupted by canonical health', async t => {
   const evidence = name => readFileSync(new URL('../docs/developer-checkpoints/evidence/2026-12-04/' + name + '.json', import.meta.url));
   const bytes = evidence('v257-seed19-expedition-crossing-browser');
   assert.equal(createHash('sha256').update(bytes).digest('hex'), '3c1fc85c3d14003755cde080df2cc502bc42a89309781e5661084eb7306e6ef9');
@@ -189,6 +191,61 @@ test('the original pair can recover a return interrupted by canonical health', a
     ['live', realm, 10], ['live', 'overworld', 20], ['historical', realm, 10], ['historical', 'overworld', 20],
   ]);
   assert.equal(raw, completedBytes);
+
+  const keyRange = Object.getOwnPropertyDescriptor(globalThis, 'IDBKeyRange');
+  Object.defineProperty(globalThis, 'IDBKeyRange', { configurable: true, value: {
+    bound: (lower, upper) => ({ lower, upper }),
+  } });
+  t.after(() => {
+    if (keyRange) Object.defineProperty(globalThis, 'IDBKeyRange', keyRange);
+    else delete globalThis.IDBKeyRange;
+  });
+  const { indexedDB } = nativeJournalDatabases();
+  const settings = { indexedDB, seed, openNative: () => new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator))) };
+  let slot = await openStockDuplicativeWorld({ ...settings, create: true });
+  try {
+    const spawn = slot.session.player.pose;
+    const ground = [Math.floor(spawn.x), Math.floor(spawn.y) - 1, Math.floor(spawn.z)];
+    const support = slot.world.get(...ground);
+    const originalWorld = JSON.stringify(slot.world.save());
+    assert.notEqual(support, BLOCK.AIR);
+    assert.equal(slot.session.view(realm).get(x, pose.y - 1, z), BLOCK.AIR);
+    slot.session.arrive(10, realm, playerPose(pose));
+    assert.ok(slot.step({}));
+    assert.equal(slot.movementState().onGround, true);
+    assert.equal(slot.world.get(...ground), support);
+    assert.equal(slot.world.get(x, pose.y - 1, z), BLOCK.AIR);
+    assert.equal(slot.session.view().get(x, pose.y - 1, z), wilds.world.get(x, pose.y - 1, z));
+    const revision = await slot.save();
+    const active = slot.session.player;
+    slot.close();
+    slot = await openStockDuplicativeWorld(settings);
+    assert.equal(slot.revision, revision);
+    assert.deepEqual(slot.session.player, active);
+    assert.equal(slot.world.get(...ground), support);
+    assert.equal(slot.world.get(x, pose.y - 1, z), BLOCK.AIR);
+    assert.equal(slot.session.statistics().materializedColumns, 18);
+    assert.equal(slot.session.view().hasColumn(x + 2, z), false);
+    assert.equal((await slot.editVoxel({})).ok, false);
+    assert.equal(await slot.renewFrontierPlants([[x, pose.y - 1, z, BLOCK.WOOD]]), false);
+    assert.equal(JSON.stringify(slot.world.save()), originalWorld);
+    assert.equal(await slot.recordDamage({ health: 0, amount: 100, down: true }), true);
+    assert.deepEqual(slot.session.player, { id: 2, dimension: 'overworld', pose: spawn });
+    assert.deepEqual(slot.session.mapCoverage(realm, x, z), { historical: 1, physical: 0 });
+    const sealed = slot.session.checkpoint();
+    slot.close();
+    slot = await openStockDuplicativeWorld(settings);
+    assert.deepEqual(slot.session.checkpoint(), sealed);
+    slot.session.advanceTo(10);
+    assert.deepEqual(slot.session.actorState(1).pose, playerPose(pose));
+    assert.equal(slot.session.actorState(1).dimension, realm);
+    assert.equal(slot.session.player.dimension, 'overworld');
+    assert.deepEqual(slot.session.mapCoverage(realm, x, z), { historical: 1, physical: 1 });
+    assert.equal(slot.world.get(...ground), support);
+    assert.equal(JSON.stringify(slot.world.save()), originalWorld);
+  } finally {
+    slot.close();
+  }
 });
 
 test('cold gateway observer records the exact recovery announcement before a competing cave notice',()=>{

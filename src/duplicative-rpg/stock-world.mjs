@@ -1,4 +1,5 @@
 import { applyBlockAction, inspectBlockTarget } from '../blocks.mjs';
+import { DIMENSION as AETHERWILDS } from '../aetherwilds/provider.mjs';
 import { isPack2LiveId } from '../pack2-integration.mjs';
 import { COYOTE_TIME, JUMP_BUFFER, validWindRideSnapshot } from '../physics.mjs';
 import { BLOCK } from '../voxel.mjs';
@@ -101,6 +102,7 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
   const slot = String(seed);
   const store = await openCheckpointStore(indexedDB, storeName, { existingOnly: !create });
   let world, session, driver, revision, health = 100, pending = null, busy = false, closed = false, first;
+  let openAetherwilds;
   let pendingProjection = null, projectRegisterPanel, activeFaunaStrike = null;
   const historicalFaunaStrikes = new Map();
   const openFresh = () => {
@@ -110,6 +112,7 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
     return candidate;
   };
   const source = (identity, requested) => {
+    if (requested === AETHERWILDS && openAetherwilds) return openAetherwilds(identity);
     if (requested !== dimension) throw new Error('No stock temporal projection for ' + requested);
     const native = openFresh();
     const adapter = adaptVoxelWorld(native);
@@ -152,8 +155,19 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
     if (windRide !== undefined && !validWindRideSnapshot(windRide))
       throw new Error('Saved lifetime wind ride requires recovery');
     if (saved && saved.state.identity.seed !== seed) throw new Error('Saved lifetime checkpoint belongs to another seed');
+    if (saved && saved.state.identity.dimension !== dimension) throw new Error('Saved lifetime has an invalid Overworld home');
     first = openFresh();
-    const vault = (first.base ?? first).celestialFrontierNeedlewalkVault;
+    const base = first.base ?? first;
+    if (base.aetherwildsGatewaySite?.artifactEligible) {
+      const { generator } = base.generationProfile;
+      const { createAetherwildsArrival } = await import('../world-ascension/aetherwilds-arrival.mjs');
+      openAetherwilds = identity => {
+        if (identity.generator !== generator) throw new Error('Aetherwilds generator differs from the recorded lifetime');
+        const arrival = createAetherwildsArrival(seed, { generator });
+        return { seed, profile: identity.profile, natural: arrival.world.get };
+      };
+    }
+    const vault = base.celestialFrontierNeedlewalkVault;
     if (vault) ports.bossOutcome = receipt => needlewatchWardenVictory(receipt, vault, seed);
     if (saved) {
       session = DuplicativeSession.restore(saved, ports, {consumeArchive: true});
@@ -168,7 +182,7 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
         dimension, spawn: planCanonicalSpawn(adapter), startTime: SKY_DAY_TARGET_MS * 1000 }, ports);
       revision = await store.commit(slot, session);
     }
-    mountStockColumnGate(world, session.view());
+    mountStockColumnGate(world, session.view(dimension));
     driver = createMotionDriver(session, movement, saved?.runtime?.stepTarget, windRide);
   } catch (error) {
     store?.close();
@@ -185,7 +199,7 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
 
   function resetLife(cause) {
     session.die(session.clock, cause);
-    mountStockColumnGate(world, session.view());
+    mountStockColumnGate(world, session.view(dimension));
     driver.sync();
     health = 100;
   }
@@ -290,6 +304,8 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
     },
     async editVoxel({ eye, direction, mode, selected, player, rotation }) {
       if (this.inputBlocked) throw new Error('Lifetime edits are busy or require recovery');
+      if (session.player.dimension !== dimension)
+        return { ok: false, reason: 'This action needs a qualified physical owner' };
       busy = true;
       try {
         let result;
@@ -343,7 +359,7 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
       } finally { busy = false; }
     },
     async renewFrontierPlants(changes) {
-      if (this.inputBlocked || !changes.length) return false;
+      if (this.inputBlocked || session.player.dimension !== dimension || !changes.length) return false;
       busy = true;
       try {
         const at = session.clock;
