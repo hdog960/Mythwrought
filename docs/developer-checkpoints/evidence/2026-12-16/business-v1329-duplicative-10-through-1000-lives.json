@@ -1,0 +1,103 @@
+{
+  "scope": "Installed stock Alpha with generated historical workloads on Linux Chromium",
+  "release": "20261216-aetherwilds-face-refresh-rc2",
+  "seed": 1775983142,
+  "cases": [
+    {
+      "count": 10,
+      "stage": "all historical lives completed playback in the stock installation",
+      "errors": [],
+      "archive": {
+        "revision": 3,
+        "bytes": 22037,
+        "events": 670
+      },
+      "offlineBootMilliseconds": 5921.051356,
+      "replay": {
+        "frames": 75,
+        "wallMilliseconds": 6249.8,
+        "canonicalMilliseconds": 1400,
+        "p95FrameMilliseconds": 33.400000000000546,
+        "maxFrameMilliseconds": 4833.200000000001,
+        "playingMilliseconds": 1416.5999999999995,
+        "playingP95FrameMilliseconds": 33.399999999999636,
+        "backlogFrames": 0,
+        "peakVisibleActors": 8,
+        "peakSampledJsHeap": 130210728,
+        "materializedColumns": 106
+      }
+    },
+    {
+      "count": 100,
+      "stage": "all historical lives completed playback in the stock installation",
+      "errors": [],
+      "archive": {
+        "revision": 3,
+        "bytes": 219141,
+        "events": 6700
+      },
+      "offlineBootMilliseconds": 5060.986492,
+      "replay": {
+        "frames": 79,
+        "wallMilliseconds": 5666.400000000001,
+        "canonicalMilliseconds": 1400,
+        "p95FrameMilliseconds": 33.29999999999927,
+        "maxFrameMilliseconds": 4283.200000000001,
+        "playingMilliseconds": 1383.1999999999998,
+        "playingP95FrameMilliseconds": 33.29999999999927,
+        "backlogFrames": 0,
+        "peakVisibleActors": 8,
+        "peakSampledJsHeap": 125401589,
+        "materializedColumns": 106
+      }
+    },
+    {
+      "count": 500,
+      "stage": "all historical lives completed playback in the stock installation",
+      "errors": [],
+      "archive": {
+        "revision": 3,
+        "bytes": 1096441,
+        "events": 33500
+      },
+      "offlineBootMilliseconds": 5111.802032,
+      "replay": {
+        "frames": 79,
+        "wallMilliseconds": 5783.099999999999,
+        "canonicalMilliseconds": 1400,
+        "p95FrameMilliseconds": 33.399999999999636,
+        "maxFrameMilliseconds": 4383.2,
+        "playingMilliseconds": 1399.8999999999996,
+        "playingP95FrameMilliseconds": 33.30000000000018,
+        "backlogFrames": 0,
+        "peakVisibleActors": 8,
+        "peakSampledJsHeap": 129098953,
+        "materializedColumns": 106
+      }
+    },
+    {
+      "count": 1000,
+      "stage": "all historical lives completed playback in the stock installation",
+      "errors": [],
+      "archive": {
+        "revision": 3,
+        "bytes": 2193250,
+        "events": 67000
+      },
+      "offlineBootMilliseconds": 5233.667459,
+      "replay": {
+        "frames": 72,
+        "wallMilliseconds": 5916.3,
+        "canonicalMilliseconds": 1400,
+        "p95FrameMilliseconds": 33.400000000000546,
+        "maxFrameMilliseconds": 4499.7,
+        "playingMilliseconds": 1416.6000000000004,
+        "playingP95FrameMilliseconds": 33.399999999999636,
+        "backlogFrames": 0,
+        "peakVisibleActors": 8,
+        "peakSampledJsHeap": 142863935,
+        "materializedColumns": 106
+      }
+    }
+  ]
+}
