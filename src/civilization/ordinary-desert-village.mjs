@@ -213,8 +213,11 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
       readWarmRoom: services?.readWarmRoom, readAnimalShelter });
   }
   if (originalBarns.length || originalInns.length) {
-    const [residents, workplaces] = await Promise.all([housing,
-      openVillageWorkplaces(activePorts, receipts, { biome, contracts: [...originalBarns, ...originalInns, ...originalBaths] })]);
+    const cloverstead = biome === 'temperate' && scope.site === 'civ:surface-v1:-1828312652:2:0' ?
+      import('./cloverstead-publican.mjs').then(({ openCloversteadPublican }) => openCloversteadPublican(activePorts, receipts)) : null;
+    const [residents, workplaces, publican] = await Promise.all([housing,
+      openVillageWorkplaces(activePorts, receipts, { biome, contracts: [...originalBarns, ...originalInns, ...originalBaths] }),
+      cloverstead]);
     if (!isCurrent()) return null;
     const venues = await Promise.all(workplaces.filter(workplace => workplace.occupation === 'barn-worker').map(workplace => {
       const contract = originalBarns.find(barn => barn.canonicalId === workplace.canonicalId);
@@ -229,8 +232,10 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
     if (!isCurrent()) return null;
     const trade = routeStockSettlementVenues(venues.filter(Boolean));
     const temple = biome === 'temperate' ? openOriginalTemperateVillageTemple(activePorts, receipts, plots) : null;
-    return Object.freeze({ site: scope.site, citizens: [...residents, ...workplaces.map(site => site.citizen)], isCurrent,
-      ...(temple ? { temple, observe: temple.read } : {}),
+    return Object.freeze({ site: scope.site, citizens: [...residents, ...workplaces.map(site => site.citizen),
+      ...(publican ? [publican.citizen] : [])], isCurrent,
+      ...(temple ? { temple } : {}),
+      ...(temple || publican ? { observe: () => temple?.read() ?? publican?.observe() ?? null } : {}),
       get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
       openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable,
       readAnimalShelter: openRegionalAnimalShelter(world, plots, isCurrent),

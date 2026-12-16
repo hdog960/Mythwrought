@@ -166,7 +166,7 @@ async function stageVillagePlots(world, plots, priorSave) {
 
 const stageVillagePlot = ({ world, overlay, plan }) => stageVillagePlots(world, [{ overlay, plan }]);
 
-function reopenVillage(world, { storage, staged, layers }) {
+function reopenVillage(world, { storage, staged, layers, constructionOptions }) {
   const { seed } = staged;
   const saved = saveM2World(storage, staged);
   assert.equal(saved.ok, true, saved.reason);
@@ -176,7 +176,7 @@ function reopenVillage(world, { storage, staged, layers }) {
   assert.equal(reopened.source, 'primary');
   assert.deepEqual(reopened.base.generationProfile, world.base.generationProfile);
   const loaded = reopened.world;
-  const reloaded = mountConstruction(loaded, storage, { includePack3: Boolean(layers.pack3) });
+  const reloaded = mountConstruction(loaded, storage, { ...constructionOptions, includePack3: Boolean(layers.pack3) });
   // Pack 5 prefers its journal even when a successful save wrote identical primary bytes.
   assert.equal(reloaded.pack5.load.source, 'journal');
   assert.equal(storage.getItem(pack5SidecarKey(seed)), JSON.stringify(reloaded.pack5.snapshot()));
@@ -1021,7 +1021,8 @@ export function auditRedwashCounter(serviceFixture, extensionFixture, verifyPlac
 
 export function replayVillageExtension({ sourceFixture, expectedSourceSha256, seed, site, additions, planBuildingPlacement,
   buildHearthsDoorSuccessor, hearthsDoorCrossing, traceTradeNavigation, waterAccess, captureStage, measureStage,
-  preparePlot = prepareHearthVillagePlacement, extension = 'first-six', retainedRoutes = [], predecessorHouse }) {
+  preparePlot = prepareHearthVillagePlacement, extension = 'first-six', retainedRoutes = [], predecessorHouse,
+  constructionOptions, prepareTerrain }) {
   assert.equal(createHash('sha256').update(sourceFixture.record).digest('hex'), expectedSourceSha256);
   const identity = villagePlacementStageScope(sourceFixture.record);
   const { stage: previousStage } = openVillagePlacementStage(sourceFixture.record, { ...identity, seed, site: site.id });
@@ -1034,12 +1035,16 @@ export function replayVillageExtension({ sourceFixture, expectedSourceSha256, se
   const { staged: original, plots: previousPlots, generator } = previousStage;
   const storage = storageForVillageImage(seed, original);
   const { world: staged } = openM2World(storage, planM2WorldChoice(String(seed)));
-  const layers = mountConstruction(staged, storage), prior = constructionRows(staged, layers);
-  const targets = typeof additions === 'function' ? additions(staged) : additions;
+  const layers = mountConstruction(staged, storage, constructionOptions), prior = constructionRows(staged, layers);
+  const terrain = prepareTerrain?.(staged, previousStage);
+  const sourceWorld = terrain?.world ?? staged;
+  const targets = typeof additions === 'function' ? additions(sourceWorld) : additions;
+  if (terrain) assert.equal(targets.length, 1, 'Reviewed terrain applies to exactly one extension plot');
   const placed = targets.map(({ blueprint, contract, candidate, reserved, tradeApproach, supportApproach, links, expectedNavigation }) => {
-    const preflight = preparePlot(() => staged, site, contract, planBuildingPlacement, candidate,
+    const preflight = preparePlot(() => sourceWorld, site, contract, planBuildingPlacement, candidate,
       { isReserved: reserved, tradeApproach, supportApproach });
     assert.ok(preflight.ok, preflight.reason);
+    terrain?.apply();
     const { plan, approaches } = candidate;
     if (tradeApproach) {
       const orient = tradePlacementTransform(blueprint, plan);
@@ -1052,7 +1057,7 @@ export function replayVillageExtension({ sourceFixture, expectedSourceSha256, se
     const cells = overlay.staticPlacements.map(placement => at(placement.at));
     return { plan, overlay, approach: approaches[0], approachFill: candidate.approachFill, at, playerAt, links, cells };
   });
-  const { loaded, reloaded } = reopenVillage(staged, { storage, staged, layers });
+  const { loaded, reloaded } = reopenVillage(staged, { storage, staged, layers, constructionOptions });
   assertConstructionRetained(prior, constructionRows(loaded, reloaded));
   function walkLink(route) {
     const points = route.map(([x, feet, z]) => loaded.get(x, feet - 1, z) === VILLAGE_ROAD_PAVING_ID ?
