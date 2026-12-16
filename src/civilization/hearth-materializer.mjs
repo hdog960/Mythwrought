@@ -56,13 +56,13 @@ export function validateHearthManual14Budget(cells, plan, at, allowCompactPack1)
     allSectionsWithinBudget: true });
 }
 
-export function validateHearthRoofBudget(overlay, plan, at) {
+export function validateHearthRoofBudget(overlay, plan, at, { allowRoofInstancing = false } = {}) {
   const roofs = [];
   for (const cell of overlay.staticPlacements) {
     if (!cell.asset.startsWith('pack3:')) continue;
     roofs.push(hearthRoofRow(cell, overlay, plan, at));
   }
-  validatePack3ChunkVertexBudget(roofs, { allowIndexed: true });
+  validatePack3ChunkVertexBudget(roofs, { allowIndexed: true, allowRoofInstancing });
 }
 
 function hearthRoofRow(cell, overlay, plan, at) {
@@ -78,7 +78,7 @@ function hearthRoofRow(cell, overlay, plan, at) {
 }
 
 /** Keep only the verified roof cells while comparing alternate poses in one survey. */
-export function createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) {
+export function createHearthRoofScreen(catalog, buildHearthsDoorSuccessor, { allowRoofInstancing = false } = {}) {
   const profiles = new Map();
   function screenPose(entry, plan) {
     const profile = profiles.get(entry);
@@ -95,7 +95,7 @@ export function createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) {
     if (profile.decisions.has(key)) return profile.decisions.get(key);
     let decision = true;
     try {
-      validateHearthRoofBudget(profile, plan, hearthPositionTransform(profile, plan).at);
+      validateHearthRoofBudget(profile, plan, hearthPositionTransform(profile, plan).at, { allowRoofInstancing });
     } catch (error) {
       if (!(error instanceof Pack3ChunkBudgetExceeded || error instanceof Pack3UncertifiedRotation)) throw error;
       decision = error instanceof Pack3ChunkBudgetExceeded ? 'pack3-section-budget' : false;
@@ -139,7 +139,7 @@ export function placeHouse(world, layers, overlay, plan, at, approachFill, { wri
   placeHouses(world, layers, [{ overlay, plan, at, approachFill, writePack5 }], preparedFoundationAir);
 }
 
-export function placeHouses(world, { manual14, pack5, pack3 }, plots, preparedFoundationAir) {
+export function placeHouses(world, { manual14, pack5, pack3, registerRoofPlacements }, plots, preparedFoundationAir) {
   // A layout can combine individually supported originals and still exhaust the seed overlay.
   let roofCells = 0;
   for (const { overlay } of plots) for (const { asset } of overlay.staticPlacements) {
@@ -156,7 +156,10 @@ export function placeHouses(world, { manual14, pack5, pack3 }, plots, preparedFo
   const manualRows = [], roofRows = [], furnishingRows = [];
   for (const { overlay, plan, at, approachFill = [] } of plots)
     placeHearthShell(world, overlay, plan, at, approachFill, manualRows, roofRows, furnishingRows, preparedFoundationAir);
-  if (roofRows.length) requireFittedConstruction(pack3.placeMany(roofRows, { allowAuthoredRoofs: true }));
+  if (roofRows.length) {
+    requireFittedConstruction(pack3.placeMany(roofRows, { allowAuthoredRoofs: true }));
+    registerRoofPlacements?.(roofRows);
+  }
   function placeFurnishing({ asset, position, orientation, variant }) {
     const result = pack5.layer.place(asset, position, orientation, variant);
     requirePlacement(result.ok, result.reason);

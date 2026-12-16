@@ -4,6 +4,7 @@ import { withReviewedSettlementStartup } from './placement-owner.mjs';
 import { villagePlacementStageScope } from './placement-stage.mjs';
 import { createCityPlotBudgetScreen } from './settlement-materializer.mjs';
 import { createSettlementBearingTerrainReader } from './settlement-foundation-centers.mjs';
+import { supportsStockPack3RoofInstancing } from '../builder-assets/pack3-live.mjs';
 import { MANUAL14_EXPANDED_MAX_ROWS } from '../builder-assets/manual14-expanded-documents.mjs';
 import { createRegionalBearingReader, proceduralSettlementSites, readSettlementPlotBearing,
   settlementBiomeAt, settlementRegionAt } from './site-discovery.mjs';
@@ -41,10 +42,11 @@ export async function prepareExploredSettlement({
   const openBearing = hasRegionalAlternates ? createRegionalBearingReader(world, regionX, regionZ, site.biome) : null;
   const readBearingTerrain = openBearing ? createSettlementBearingTerrainReader(world, openBearing) : undefined;
   const screenPoses = site.biome !== 'desert' || site.classification !== 'village';
+  const roof = { allowRoofInstancing: supportsStockPack3RoofInstancing(world) };
   const plotBudget = site.classification === 'city' ? createCityPlotBudgetScreen(catalog, buildHearthsDoorSuccessor,
-    { allowCompactPack1: world.manual14Layer?.allowCompactPack1 === true,
+    { ...roof, allowCompactPack1: world.manual14Layer?.allowCompactPack1 === true,
       ...((manual14Expansion || typeof resolveManual14Source === 'function') && { manual14Capacity: MANUAL14_EXPANDED_MAX_ROWS }) }) :
-    screenPoses ? createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) : null;
+    screenPoses ? createHearthRoofScreen(catalog, buildHearthsDoorSuccessor, roof) : null;
   let approachRefusal = false, footingRefusal = false, foundationBudgetRefusal = false, mountainBearingRefusal = false;
   const prepareAt = (siteCandidate, budget = plotBudget, widerForestDistricts = false, terrain = {}) =>
     prepareProceduralSettlementRegion({
@@ -71,7 +73,7 @@ export async function prepareExploredSettlement({
   // retry the same natural site using the shared exact roof pose screen.
   if (!screenPoses && result.state === 'construction-layout-refused' && result.sectionKey &&
       result.reason === 'Pack 3 physical chunk GPU budget exceeded' && getWorld() === world) {
-    activeBudget = createHearthRoofScreen(catalog, buildHearthsDoorSuccessor);
+    activeBudget = createHearthRoofScreen(catalog, buildHearthsDoorSuccessor, roof);
     approachRefusal = false;
     footingRefusal = false;
     foundationBudgetRefusal = false;

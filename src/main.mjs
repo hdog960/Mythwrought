@@ -108,7 +108,8 @@ import {getSpecies} from './mobs/species.mjs';
 import {ForegroundFrameDriver,MeshFrameCadence} from './foreground.mjs';
 import {GpuUploadRetry,uploadChunkBuffer,uploadChunkIndexBuffer,uploadPackedOpaqueTerrain,drawPackedOpaqueTerrain} from './gpu-recovery.mjs';
 import {combineTerrainVertices,composeTerrainMesh} from './terrain-mesh-composition.mjs';
-import {buildGpuPipeline} from './gpu-pipeline.mjs';
+import {buildGpuPipeline,linkedProgram} from './gpu-pipeline.mjs';
+import {deleteIndexedTerrainStyle,drawIndexedTerrainStyle,indexedTerrainStyleVertex,uploadIndexedTerrainStyle} from './indexed-terrain-style-gpu.mjs';
 import {refineLunarShader} from './polish/sky/lunar-shader.mjs';
 import {composeTwilightStars} from './polish/sky/twilight-stars.mjs';
 import {createVaultBackup,listVaultBackups,inspectVaultBackup,deleteVaultBackup} from './vault.mjs';
@@ -135,7 +136,7 @@ import {createManual14SavedBridge,prepareManual14MasonryRecovery} from './builde
 import {meshManual14Chunk} from './builder-assets/manual14-mesh.mjs';
 import {uploadCompactPack1Atlas,withCompactPack1Sampling} from './builder-assets/manual-pack1-compact.mjs';
 import {createManualFivePackLiveBuilder,savedPack5EditBlocker} from './builder-assets/manual-five-pack-live.mjs';
-import {createPack3LiveBridge,isPack3BlockId} from './builder-assets/pack3-live.mjs';
+import {createPack3LiveBridge,isPack3BlockId,supportsStockPack3RoofInstancing} from './builder-assets/pack3-live.mjs';
 import {createPack3RoofInstanceGpu,deletePack3RoofInstances,drawPack3RoofInstances,pack3RoofInstanceShaders,uploadPack3RoofInstances} from './builder-assets/pack3-roof-instance-gpu.mjs';
 import {withCompactPack3RoofSampling,withCompactPack3RoofVertex} from './builder-assets/pack3-roof-compaction.mjs';
 import {installPack3Palette} from './builder-assets/pack3-palette.mjs';
@@ -735,7 +736,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   const allowRoofInstancing=developerWorldFixtures&&launchOptions.has('pack3-roof-instancing');
   const mountPack3=owner=>createPack3LiveBridge(owner,localStorage,{allowRoofInstancing:allowRoofInstancing||
-    isWorldAscensionGenerator(owner.base?.generationProfile?.generator)});
+    supportsStockPack3RoofInstancing(owner)});
   let pack3=mountPack3(world);
   let nonblockWorld,nonblockChunk,nonblockScene,nonblockBuffer,nonblockDrawKey='',nonblockVertexCount=0;
   let nonblockParents=new Set();
@@ -1058,9 +1059,18 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       'outColor=vec4(vColor,vPack2Alpha*(1.0-f)); return; }'
     ).replaceAll('smoothstep(29.0,68.0,vDistance)','worldFog(vDistance)');
   const FS=withCompactPack3RoofSampling(alphaPreview?withCompactPack1Sampling(terrainFragment):terrainFragment);
-  let program,skyProgram,atPos,atColor,atUv,atMat,U,skyU,outlineBuffer,skyVao,roofInstanceGpu;
+  let program,skyProgram,atPos,atColor,atUv,atMat,U,skyU,outlineBuffer,skyVao,roofInstanceGpu,styledTerrainGpu;
   function roofGpuForUpload(){
     return roofInstanceGpu??=createPack3RoofInstanceGpu(gl,pack3RoofInstanceShaders(terrainFragment));
+  }
+  function styledTerrainForUpload(){
+    if(styledTerrainGpu)return styledTerrainGpu;
+    const styledProgram=linkedProgram(gl,indexedTerrainStyleVertex(VS),FS);
+    const attributes={atPos:gl.getAttribLocation(styledProgram,'aPos'),atStyle:gl.getAttribLocation(styledProgram,'aStyle')};
+    const uniforms=Object.fromEntries(Object.keys(U).map(name=>[name,gl.getUniformLocation(styledProgram,name)]));
+    styledTerrainGpu={program:styledProgram,attributes,uniforms,sampler:gl.getUniformLocation(styledProgram,'uTerrainStyles'),
+      compactSamples:gl.getUniformLocation(styledProgram,'uCompactPack1Samples')};
+    return styledTerrainGpu;
   }
   function initializeGpuPipeline(){
     const lunarFragment=refineLunarShader(SKY_FRAGMENT_SHADER,{enabled:true});
@@ -1625,7 +1635,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(!p||!['x','y','z'].every(k=>Number.isFinite(p[k]))||
        p.y<WORLD_MIN_Y||p.y>G2_FLIGHT_MAX_FEET||graphicsLost)return false;
     const regions=physicalBodyRegions({x:p.x,feet:p.y,z:p.z,radius:BODY_RADIUS,height:BODY_HEIGHT});
-    return !!regions&&regions.every(r=>{const c=chunks.get(r.key);return !!c&&(!!c.buffer||c.section>0&&c.count===0);});
+    return !!regions&&regions.every(r=>{const c=chunks.get(r.key);return !!c&&(!!c.buffer||!!c.styledOpaque||c.section>0&&c.count===0);});
   }
   function g2Clear(p){
     try{return p&&['x','y','z'].every(k=>Number.isFinite(p[k]))&&
@@ -5205,23 +5215,26 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       gl.deleteBuffer(chunk.packedOpaque.index);
     }
     if(chunk.instancedRoof)deletePack3RoofInstances(gl,chunk.instancedRoof);
+    if(chunk.styledOpaque)deleteIndexedTerrainStyle(gl,chunk.styledOpaque);
   }
   // Both buffers stage before publishing; on failure neither can leak.
-  function uploadPack2Chunk({vertices,indices,packedOpaque:packed,roofInstances,indexedRoofSelectors,manualVertices=0,manualInstances=0},water,section=0){
-    let buffer=null,waterBuffer=null,indexBuffer=null,packedOpaque=null,instancedRoof=null;
+  function uploadPack2Chunk({vertices,indices,packedOpaque:packed,roofInstances,indexedRoofSelectors,styledOpaque:styled,manualVertices=0,manualInstances=0},water,section=0){
+    let buffer=null,waterBuffer=null,indexBuffer=null,packedOpaque=null,instancedRoof=null,styledOpaque=null;
     try{
-      if(roofInstances)validateUpperSectionGeometry(vertices,water,indices,packed,roofInstances,indexedRoofSelectors);
-      if(section<=0||vertices.length)buffer=uploadChunkBuffer(gl,vertices,traceMeasure);
+      if(roofInstances)validateUpperSectionGeometry(vertices,water,indices,packed,roofInstances,indexedRoofSelectors,styled);
+      if(styled)styledOpaque=uploadIndexedTerrainStyle(gl,styled,styledTerrainForUpload().attributes,traceMeasure);
+      else if(section<=0||vertices.length)buffer=uploadChunkBuffer(gl,vertices,traceMeasure);
       if(water.length)waterBuffer=uploadChunkBuffer(gl,water,traceMeasure);
-      if(indices?.length)indexBuffer=uploadChunkIndexBuffer(gl,indices,traceMeasure);
+      if(!styled&&indices?.length)indexBuffer=uploadChunkIndexBuffer(gl,indices,traceMeasure);
       if(packed){
         packedOpaque=uploadPackedOpaqueTerrain(gl,packed,traceMeasure);
         packedOpaque.bounds=veilreachUploadedBounds(packed.vertices,8);
       }
       if(roofInstances)instancedRoof=uploadPack3RoofInstances(gl,roofGpuForUpload(),roofInstances,indices.byteLength,traceMeasure,indexedRoofSelectors);
-      const result={buffer,count:vertices.length/9,indexBuffer,indexCount:indices?.length??0,waterBuffer,waterCount:water.length/9,
-        packedOpaque,instancedRoof,manualVertices,manualInstances,
-        visualBounds:section>0||world.base?.upperSourceProfile?veilreachUploadedBounds(vertices):null,waterVisualBounds:world.base?.upperSourceProfile?veilreachUploadedBounds(water):null};
+      const result={buffer,count:vertices.length/9,indexBuffer,indexCount:indexBuffer?indices.length:0,waterBuffer,waterCount:water.length/9,
+        packedOpaque,instancedRoof,styledOpaque,manualVertices,manualInstances,
+        visualBounds:section>0||world.base?.upperSourceProfile?veilreachUploadedBounds(styled?.positions??vertices,styled?3:9):null,
+        waterVisualBounds:world.base?.upperSourceProfile?veilreachUploadedBounds(water):null};
       if(section>0)rendererFlightCapture?.uploadUpper(terrainGpuChunkBytes(result));
       return result;
     }catch(error){
@@ -5233,6 +5246,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         gl.deleteBuffer(packedOpaque.index);
       }
       if(instancedRoof)deletePack3RoofInstances(gl,instancedRoof);
+      if(styledOpaque)deleteIndexedTerrainStyle(gl,styledOpaque);
       throw error;
     }
   }
@@ -5253,7 +5267,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const key=runtimeMeshKey(cx,cz,section);
     const fittings=manual14AtChunk(cx,cz,section);
     const upper=section>0?(upperPack5Override??world.pack5Layer?.upperMesh?.(key)):null;
-    return {...composeTerrainMesh(original,pack3.runtime,fittings.opaque,upper,cx,cz,section,fittings.packedOpaque,fittings.indexedOpaque),
+    return {...composeTerrainMesh(original,pack3.runtime,fittings.opaque,upper,cx,cz,section,fittings.packedOpaque,fittings.indexedOpaque,{reuseSurfaceSource:true}),
       packedOpaque:fittings.packedOpaque,indexedManual14:Boolean(fittings.indexedOpaque),
       manualVertices:fittings.vertices,manualInstances:fittings.instances};
   }
@@ -5300,7 +5314,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
     for(const item of ready)chunks.set(item.key,{x:item.cx,z:item.cz,section:item.section,
       buffer:item.buffer,count:item.count,indexBuffer:item.indexBuffer,indexCount:item.indexCount,
-      packedOpaque:item.packedOpaque,instancedRoof:item.instancedRoof,manualVertices:item.manualVertices,manualInstances:item.manualInstances,
+      packedOpaque:item.packedOpaque,instancedRoof:item.instancedRoof,styledOpaque:item.styledOpaque,manualVertices:item.manualVertices,manualInstances:item.manualInstances,
       waterBuffer:item.waterBuffer,waterCount:item.waterCount,visualBounds:item.visualBounds,waterVisualBounds:item.waterVisualBounds});
     // All replacements are visible before any old handle is retired.
     if(!gl.isContextLost())for(const old of originals)deleteChunkBuffers(old);
@@ -5359,7 +5373,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(!chunks.has(key)&&section<=0)return;
     const mesh=meshPlayableChunk(cx,cz,section);
     const water=meshPlayableWater(cx,cz,section,mesh);
-    if(section>0||mesh.roofInstances)validateUpperSectionGeometry(mesh.vertices,water,mesh.indices,mesh.packedOpaque,mesh.roofInstances,mesh.indexedRoofSelectors);
+    if(section>0||mesh.roofInstances)validateUpperSectionGeometry(mesh.vertices,water,mesh.indices,mesh.packedOpaque,mesh.roofInstances,mesh.indexedRoofSelectors,mesh.styledOpaque);
     if(!chunks.has(key)){nearbyIslandTerrain.invalidate([key]);return;}
     publishEditedChunkBatch([{key,cx,cz,section,...mesh,water}]);
     nearbyIslandTerrain.invalidate([key]);
@@ -6041,7 +6055,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const water=meshPlayableWater(x,z,section,data);
         // Swap physical owners only after their replacement has uploaded.
         const retiring=bufferedSky?planVeilreachRetirement(chunks,wanted,player,
-          {key:k,section,bytes:section>0?validateUpperSectionGeometry(data.vertices,water,data.indices,data.packedOpaque,data.roofInstances,data.indexedRoofSelectors):
+          {key:k,section,bytes:section>0?validateUpperSectionGeometry(data.vertices,water,data.indices,data.packedOpaque,data.roofInstances,data.indexedRoofSelectors,data.styledOpaque):
             data.vertices.byteLength+water.byteLength+(data.indices?.byteLength??0)}):[];
         const finalResidents=retiring.length?new Map(chunks):chunks;
         for(const key of retiring)finalResidents.delete(key);
@@ -6519,7 +6533,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       canvas.dataset.chunkCenter=lastStreamingCenter;
       canvas.dataset.meshEditBatches=String(editMeshBatches);
       canvas.dataset.lastEditedChunks=lastEditMeshKeys.join(';');
-      const residentVertexCount=c=>c.count+(c.packedOpaque?.vertexCount??0)+(c.instancedRoof?.vertexCount??0);
+      const residentVertexCount=c=>c.count+(c.styledOpaque?.vertexCount??0)+(c.packedOpaque?.vertexCount??0)+(c.instancedRoof?.vertexCount??0);
       canvas.dataset.renderedMeshVertices=String([...chunks.values()].reduce((sum,c)=>sum+residentVertexCount(c),0));
       canvas.dataset.upperReadySections=String([...chunks.values()].filter(c=>c.section>0).length);
       canvas.dataset.upperMeshVertices=String([...chunks.values()].filter(c=>c.section>0)
@@ -6528,7 +6542,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       canvas.dataset.upperGpuBytes=String(upperStats.bytes);
       canvas.dataset.upperGpuOwners=String(upperStats.owners);
       canvas.dataset.pack3PhysicalCount=String(pack3.runtime.size());
-      if(loopback)canvas.dataset.pack3IndexedSections=String([...chunks.values()].filter(chunk=>chunk.indexBuffer).length);
+      if(loopback)canvas.dataset.pack3IndexedSections=String([...chunks.values()].filter(chunk=>chunk.indexBuffer||chunk.styledOpaque).length);
       canvas.dataset.pack3SelectedId=String(isPack3BlockId(selected)?selected:0);
       canvas.dataset.manual14PhysicalCount=String(manual14.layer.size());
       canvas.dataset.manual14SelectedId=String(manual14Ids.has(selected)?selected:0);
@@ -6566,15 +6580,38 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         drawPack3RoofInstances(gl,roofInstanceGpu,part,program,instancedRoofDraws?null:setTerrainUniforms);
         instancedRoofDraws++;
       };
+      let styledUniformsSet=false;
+      const drawStyledTerrain=part=>{
+        const styled=styledTerrainGpu;
+        const previousUnit=gl.getParameter(gl.ACTIVE_TEXTURE);
+        gl.activeTexture(gl.TEXTURE1);
+        const previousTexture=gl.getParameter(gl.TEXTURE_BINDING_2D);
+        gl.useProgram(styled.program);
+        try{
+          if(!styledUniformsSet){
+            setTerrainUniforms(styled.uniforms);
+            gl.uniform1i(styled.sampler,1);
+            gl.uniform1i(styled.compactSamples,0);
+            styledUniformsSet=true;
+          }
+          gl.bindTexture(gl.TEXTURE_2D,part.texture);
+          drawIndexedTerrainStyle(gl,part);
+        }finally{
+          gl.bindTexture(gl.TEXTURE_2D,previousTexture);
+          gl.activeTexture(previousUnit);
+          gl.useProgram(program);
+        }
+      };
       for(const [key,c] of chunks){
-        const primary=Boolean(c.buffer&&c.count),packed=c.packedOpaque,instanced=c.instancedRoof;
+        const styled=c.styledOpaque,primary=Boolean(c.buffer&&c.count||styled),packed=c.packedOpaque,instanced=c.instancedRoof;
         if(!primary&&!packed&&!instanced)continue;
         const primaryVisible=primary&&(!upperPlanes||!veilreachOutsideSideFrustum(upperPlanes,c.visualBounds));
         const packedVisible=packed&&(!upperPlanes||!veilreachOutsideSideFrustum(upperPlanes,packed.bounds));
         const instancedVisible=instanced&&(!upperPlanes||!veilreachOutsideSideFrustum(upperPlanes,instanced.bounds));
         if(primaryVisible){
-          drawTerrainBuffer(c.buffer,c.count,c.indexBuffer,c.indexCount);
-          if(loopback&&c.indexBuffer)pack3IndexedDraws++;
+          if(styled)drawStyledTerrain(styled);
+          else drawTerrainBuffer(c.buffer,c.count,c.indexBuffer,c.indexCount);
+          if(loopback&&(c.indexBuffer||styled))pack3IndexedDraws++;
         }
         if(instancedVisible)drawInstancedRoof(instanced);
         if(packedVisible){
@@ -6589,7 +6626,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           else upperCulled++;
         }else if(!primaryVisible&&!instancedVisible){
           groundCulled++;
-          groundCulledVertices+=c.count;
+          groundCulledVertices+=styled?.vertexCount??c.count;
         }
       }
       for(const [key,c] of nearbyIslandTerrain.entries){
@@ -8615,6 +8652,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     clearPrivateCast();
     skyVao=null; // Context owns invalid handles; initializeGpuPipeline rebuilds it.
     roofInstanceGpu=null;
+    styledTerrainGpu=null;
     mobRenderer=null;
     caveFarGpu?.resetForLostContext();
     pack5Gpu?.invalidate();

@@ -5,6 +5,9 @@ import { deletePack3RoofInstances, drawPack3RoofInstances, pack3RoofInstanceShad
 import { STORYBOOK_MATERIAL_FRAGMENT_SHADER } from '../src/storybook-materials.mjs';
 import { compactPack3LiteralSurface } from '../src/builder-assets/pack3-roof-compaction.mjs';
 import { buildPack3RoofInstances, pack3RoofInstanceBytes, planPack3RoofInstances } from '../src/builder-assets/pack3-roof-instancing.mjs';
+import { planIndexedTerrainFinalBuffers } from '../src/indexed-terrain-geometry.mjs';
+import { encodeIndexedTerrainStyles } from '../src/indexed-terrain-style.mjs';
+import { UPPER_STAGE_BYTES, UpperTerrainBudgetExceeded } from '../src/world-height-budget.mjs';
 
 test('opaque roof instance shader preserves stock material sampling without a flat vertex output', () => {
   const material = STORYBOOK_MATERIAL_FRAGMENT_SHADER.replace('uniform vec3 uFog;',
@@ -209,4 +212,26 @@ test('the indexed roof planner preserves the independent renderer cap on strip r
     readSource: () => assert.fail('The upload guard must refuse before reading roof faces') }];
   assert.equal(planPack3RoofInstances(tiles, { inputs: 24000, vertices: 12000, bytes: 432000 },
     { allowIndexedSelectors: true }), null);
+});
+
+
+test('overfull surface palette keeps one exact index allocation and reuses only its original terrain backing', () => {
+  const vertex = n => [n + .125, -0, n * 2, n / 16, .5, .75, -0, n / 32, 3];
+  const original = Float32Array.from([1, 2, 3, 1, 3, 4].flatMap(vertex));
+  const suffix = {vertices:Float32Array.from([8, 9, 10].flatMap(vertex)), indices:Uint16Array.of(0, 1, 2)};
+  const plan = planIndexedTerrainFinalBuffers([original, suffix], null, () => {});
+  const reference = new Uint32Array(plan.materializeVertices().buffer);
+  const retainedSourceBytes = original.byteLength + suffix.vertices.byteLength + suffix.indices.byteLength;
+  assert.throws(() => encodeIndexedTerrainStyles(plan, original, { residentCompanions: 0,
+    retainedSourceBytes: UPPER_STAGE_BYTES }), UpperTerrainBudgetExceeded);
+  const encoded = encodeIndexedTerrainStyles(plan, original, { residentCompanions: 12, retainedSourceBytes });
+  assert.equal(encoded.indices, plan.indices);
+  assert.equal(encoded.positions.buffer, original.buffer);
+  assert.deepEqual([...encoded.indices], [0, 1, 2, 0, 2, 3, 4, 5, 6]);
+  const positions = new Uint32Array(encoded.positions.buffer, encoded.positions.byteOffset, encoded.positions.length);
+  const texture = new Uint32Array(encoded.texels.buffer);
+  for (const [index, style] of encoded.styleIds.entries()) for (let field = 0; field < 9; field++) {
+    const packed = field < 3 ? positions[index*3+field] : texture[style*8+field-3];
+    assert.equal(packed, reference[index*9+field]);
+  }
 });

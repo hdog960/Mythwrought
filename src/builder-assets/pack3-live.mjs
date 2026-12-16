@@ -4,6 +4,7 @@
 import {createPack3RuntimeStage,PACK3_RUNTIME_LIMIT,PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,Pack3ChunkBudgetExceeded} from './pack3-runtime.mjs';
 import {resolvePack3BuilderAsset,PACK3_BUILDER_SYMBOLS,PACK3_BUILDER_IDS,Pack3UncertifiedRotation} from './pack3.mjs';
 
+import {isWorldAscensionGenerator} from '../environment-ground.mjs';
 import {saveConstructionPair} from '../persistence.mjs';
 
 export const PACK3_OVERLAY_STORAGE_PREFIX='mythwrought-pack3-construction-v1:';
@@ -55,7 +56,12 @@ export function commitPack3Overlay(storage,{backupMismatch='Pack 3 previous-good
 
 // Only this live bridge performs storage writes, with readback verification,
 // rollback and a hard read-only stop on ambiguous storage failure.
-export function createPack3LiveBridge(world,storage,{worldId='seed-'+world?.seed,allowRoofInstancing=false}={}){
+export function supportsStockPack3RoofInstancing(world){
+  return isWorldAscensionGenerator(world?.base?.generationProfile?.generator);
+}
+
+export function createPack3LiveBridge(world,storage,{worldId='seed-'+world?.seed,
+  allowRoofInstancing=supportsStockPack3RoofInstancing(world)}={}){
   if(!world||!Number.isSafeInteger(world.seed)||typeof world.get!=='function'||
       !(world.edits instanceof Map)||!storage||
       typeof storage.getItem!=='function'||typeof storage.setItem!=='function'||

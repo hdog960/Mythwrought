@@ -40,8 +40,8 @@ export function indexTerrainTriangles(parts) {
   return { vertices: vertices.subarray(0, written * components), indices };
 }
 
-/** Join ordinary and indexed triangle spans in source order with bounded draw buffers. */
-export function indexTerrainTrianglesInFinalBuffers(parts, suffix, requireOutputBudget) {
+/** Plan one element stream in the inherited triangle order before allocating its attributes. */
+export function planIndexedTerrainFinalBuffers(parts, suffix, requireIndexBudget) {
   const spans = (suffix ? [...parts, suffix] : parts).map(part => {
     if (part instanceof Float32Array) return { raw: part, count: terrainInputCount([part]) };
     if (!(part?.vertices instanceof Float32Array) || part.vertices.length % components ||
@@ -51,8 +51,8 @@ export function indexTerrainTrianglesInFinalBuffers(parts, suffix, requireOutput
   });
   const indexCount = spans.reduce((sum, span) => sum + span.count, 0);
   const elementBytes = indexCount * Uint16Array.BYTES_PER_ELEMENT;
-  const minimumBytes = spans.reduce((sum, span) => sum + (span.packed?.vertices.byteLength ?? 0), elementBytes);
-  requireOutputBudget(minimumBytes);
+  const packedVertexBytes = spans.reduce((sum, span) => sum + (span.packed?.vertices.byteLength ?? 0), 0);
+  requireIndexBudget(elementBytes, packedVertexBytes);
   const indices = new Uint16Array(indexCount);
   let vertexCount = 0, indexOffset = 0;
   for (const span of spans) {
@@ -72,22 +72,46 @@ export function indexTerrainTrianglesInFinalBuffers(parts, suffix, requireOutput
       indexOffset += span.count;
     }
   }
-  requireOutputBudget(elementBytes + vertexCount * components * Float32Array.BYTES_PER_ELEMENT);
-  const vertices = new Float32Array(vertexCount * components);
-  for (const { raw, packed, vertexOffset, indexOffset } of spans) {
-    if (packed) {
-      vertices.set(packed.vertices, vertexOffset * components);
-      continue;
-    }
-    let written = vertexOffset, indexed = indexOffset;
-    for (let start = 0; start < raw.length; start += components) {
-      if (indices[indexed++] === written) {
-        vertices.set(raw.subarray(start, start + components), written * components);
-        written++;
+  function materializeVertices() {
+    const vertices = new Float32Array(vertexCount * components);
+    for (const { raw, packed, vertexOffset, indexOffset } of spans) {
+      if (packed) {
+        vertices.set(packed.vertices, vertexOffset * components);
+        continue;
+      }
+      let written = vertexOffset, indexed = indexOffset;
+      for (let start = 0; start < raw.length; start += components) {
+        if (indices[indexed++] === written) {
+          vertices.set(raw.subarray(start, start + components), written * components);
+          written++;
+        }
       }
     }
+    return vertices;
   }
-  return { vertices, indices };
+  function visitVertexWords(visitor) {
+    for (const { raw, packed, vertexOffset, indexOffset } of spans) {
+      const input = packed?.vertices ?? raw;
+      const words = new Uint32Array(input.buffer, input.byteOffset, input.length);
+      if (packed) {
+        for (let offset = 0; offset < words.length; offset += components)
+          visitor(words, offset, vertexOffset + offset / components);
+        continue;
+      }
+      let vertex = vertexOffset, index = indexOffset;
+      for (let offset = 0; offset < words.length; offset += components)
+        if (indices[index++] === vertex) visitor(words, offset, vertex++);
+    }
+  }
+  return { indices, vertexCount, materializeVertices, visitVertexWords };
+}
+
+/** Join ordinary and indexed triangle spans in source order with bounded draw buffers. */
+export function indexTerrainTrianglesInFinalBuffers(parts, suffix, requireOutputBudget) {
+  const plan = planIndexedTerrainFinalBuffers(parts, suffix,
+    (elementBytes, packedVertexBytes) => requireOutputBudget(elementBytes + packedVertexBytes));
+  requireOutputBudget(plan.indices.byteLength + plan.vertexCount * components * Float32Array.BYTES_PER_ELEMENT);
+  return { vertices: plan.materializeVertices(), indices: plan.indices };
 }
 
 function sameVertex(bits, first, second) {

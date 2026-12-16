@@ -185,7 +185,7 @@ function createOriginalModuleBudgetScreen(catalog, { allowCompactPack1 = false,
 }
 
 export function createCityPlotBudgetScreen(catalog, buildHearthsDoorSuccessor, options) {
-  const roof = createHearthRoofScreen(catalog, buildHearthsDoorSuccessor);
+  const roof = createHearthRoofScreen(catalog, buildHearthsDoorSuccessor, options);
   const modules = createOriginalModuleBudgetScreen(catalog, options);
   const verifyPose = (entry, pose) => roof.verifyPose(entry, pose) && modules.verifyPose(entry, pose);
   return Object.freeze({
@@ -206,6 +206,13 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
   if (pack3?.blocked) throw Error('Stored Pack 3 construction is damaged');
   // Trade voxels can affect an upper section without packed fittings or furniture.
   const upperFittingOwners = new Set(), upperTradeOwners = new Set(), surfaceOwners = new Set();
+  const roofOwners = new Set();
+  function registerRoofPlacements(rows) {
+    for (const { at: [x, y, z] } of rows) {
+      const section = runtimeSectionForY(y);
+      if (section !== null && section >= 0) roofOwners.add(runtimeMeshKey(chunkCoord(x), chunkCoord(z), section));
+    }
+  }
   function registerCompositionCell(owners, x, y, z) {
     const section = runtimeSectionForY(y);
     if (section > 0) owners.add(runtimeMeshKey(chunkCoord(x), chunkCoord(z), section));
@@ -256,26 +263,28 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
   }
   function validateUpperFurnishings() {
     const measured = [];
-    for (const key of new Set([...upperFurnitureOwners, ...upperFittingOwners, ...upperTradeOwners, ...surfaceOwners])) {
+    for (const key of new Set([...upperFurnitureOwners, ...upperFittingOwners, ...upperTradeOwners, ...surfaceOwners, ...roofOwners])) {
       const upper = key.startsWith('sky:');
       const [cx, cz, index] = (upper ? key.slice(4) : key).split(',').map(Number), section = upper ? index + 1 : 0;
+      const indexedRoofCandidate = roofOwners.has(key) && pack3?.runtime.chunkNeedsIndex(cx, cz, section);
       try {
-        if (!upper) {
+        if (!upper && !indexedRoofCandidate) {
           const rows = manual14.layer.entriesInSection(cx, cz, section);
           if (!rows.some(row => row.sourcePack === 1) || !rows.some(row => row.sourcePack === 4)) continue;
         }
         const fittings = meshManual14Chunk(manual14.layer, cx, cz, section);
-        if (!upper && !fittings.indexedOpaque) continue;
-        if (upper && !expandedManual14Store && !fittings.packedOpaque && !fittings.indexedOpaque &&
+        if (!upper && !indexedRoofCandidate && !fittings.indexedOpaque) continue;
+        if (upper && !indexedRoofCandidate && !expandedManual14Store && !fittings.packedOpaque && !fittings.indexedOpaque &&
             !upperFurnitureOwners.has(key) && !upperTradeOwners.has(key)) continue;
         const original = meshChunk(world, cx, cz, section);
-        const { vertices, indices, roofInstances, indexedRoofSelectors } = composeTerrainMesh(original, pack3?.runtime, fittings.opaque,
-          upper ? pack5.layer.upperMesh(key) : null, cx, cz, section, fittings.packedOpaque, fittings.indexedOpaque);
-        // Surface indexed fittings use the same bounded composition as rendering.
-        // Only upper owners are governed by the separate upper GPU allocation.
-        if (!upper) continue;
-        const water = combineTerrainVertices(pack2WaterSectionVertices(world, cx, cz, section), fittings.transparent);
-        measured.push({ key, bytes: validateUpperSectionGeometry(vertices, water, indices, fittings.packedOpaque, roofInstances, indexedRoofSelectors) });
+        const { vertices, indices, roofInstances, indexedRoofSelectors, styledOpaque } = composeTerrainMesh(original, pack3?.runtime, fittings.opaque,
+          upper ? pack5.layer.upperMesh(key) : null, cx, cz, section, fittings.packedOpaque, fittings.indexedOpaque, { reuseSurfaceSource: true });
+        // The stock uploader also validates surface sections with a roof strip.
+        if (!upper && !roofInstances) continue;
+        const naturalWater = pack2WaterSectionVertices(world, cx, cz, section);
+        const stockRoofUsesNaturalWater = indexedRoofCandidate && roofInstances && (fittings.packedOpaque || fittings.indexedOpaque);
+        const water = stockRoofUsesNaturalWater ? naturalWater : combineTerrainVertices(naturalWater, fittings.transparent);
+        measured.push({ key, bytes: validateUpperSectionGeometry(vertices, water, indices, fittings.packedOpaque, roofInstances, indexedRoofSelectors, styledOpaque) });
       } catch (error) {
         if (!(error instanceof UpperTerrainBudgetExceeded || error instanceof RangeError &&
             (error.message.includes('budget') || error.message === 'Indexed terrain section exceeds addressable vertices')))
@@ -287,10 +296,11 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
     upperFittingOwners.clear();
     upperTradeOwners.clear();
     surfaceOwners.clear();
+    roofOwners.clear();
     return measured;
   }
   const manual14Capacity = expandedManual14Store ? MANUAL14_EXPANDED_MAX_ROWS : MANUAL14_MAX_CELLS;
-  return { manual14, manual14Capacity, pack5, pack3, registerUpperTradeCell, validateUpperFurnishings };
+  return { manual14, manual14Capacity, pack5, pack3, registerUpperTradeCell, registerRoofPlacements, validateUpperFurnishings };
 }
 
 // Rotation and terrain elevation cannot change how many exact instances a seed owns.

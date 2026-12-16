@@ -132,7 +132,7 @@ export function planVeilreachRetirement(chunks,wanted,player,incoming,hasVisual=
   for(const [key,owner] of chunks){
     if(key===incoming.key||protectedKeys?.has(key))continue;
     const optional=wanted.has(key);
-    const safe=!owner.count||hasVisual(key);
+    const safe=!(owner.count||owner.styledOpaque)||hasVisual(key);
     if(optional&&(!protectedKeys||!safe))continue;
     const upperBytes=owner.section>0?terrainGpuChunkBytes(owner):0;
     outgoing.push({key,upperBytes,rank:safe?Number(optional):2,
