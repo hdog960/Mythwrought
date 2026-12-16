@@ -3412,11 +3412,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       needlewalkRegister?.observeConcealed?.(request)??null:null;
     mountSealedRegister(ports,journalFor,readRegister,observeConcealed);
     mountNeedleSettles(ports,journalFor,readRegister,readHarvest);
-    if(returnAdventure?.status()==='completed'||settlesNeedleAdventure?.status()==='completed'||
-       temporalSlot.hasOwnerCheckpoint(frontierAchievementLedger))
+    const readResources=()=>frontierHarvestWorld===currentWorld?frontierHarvest?.resourceEvidence():null;
+    if(!frontierAchievementMount&&!frontierAchievementOwner&&
+       (returnAdventure?.status()==='completed'||settlesNeedleAdventure?.status()==='completed'||
+        temporalSlot.hasOwnerCheckpoint(frontierAchievementLedger)||readResources()?.events.length))
       mountFrontierAchievements(ports,{
         readQuestSettlement:id=>readFrontierQuestSettlement(id,[returnAdventure,settlesNeedleAdventure]),
-        readResources:()=>frontierHarvestWorld===currentWorld?frontierHarvest?.resourceEvidence():null,
+        readResources,
       });
     updateFrontierAchievements(isCurrent,()=>(settlesNeedleJournal??returnJournal??windcutJournal)?.refresh());
     if(!readPlayer()){

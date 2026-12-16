@@ -53,7 +53,7 @@ const definitionById = new Map(definitions.map(definition => [definition.id, def
 const lifetimeQuestAwards = frontierAchievements.filter(({ requires }) => requires[0].kind === 'quest-settled');
 // Read the new award before any stock temporal build starts issuing it.
 const lifetimeReadableAwards = [...lifetimeQuestAwards, weatheredSeams];
-const lifetimeWritableIds = new Set(lifetimeQuestAwards.map(({ id }) => id));
+const lifetimeWritableIds = new Set(lifetimeReadableAwards.map(({ id }) => id));
 const lifetimeReadableIds = new Set(lifetimeReadableAwards.map(({ id }) => id));
 
 function sourceRevision(reference) {
@@ -73,7 +73,7 @@ export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent
   const base = world.base ?? world;
   const profileId = base.generationProfile?.generator;
   if (!profileId || !base.celestialFrontierGate || !isCurrent()) return null;
-  const writableDefinitions = temporalCapture ? lifetimeQuestAwards : definitions;
+  const writableDefinitions = temporalCapture ? lifetimeReadableAwards : definitions;
   const readableDefinitions = temporalCapture ? lifetimeReadableAwards : definitions;
   const readableIds = temporalCapture ? lifetimeReadableIds : definitionById;
   const scope = { worldId: 'world:' + base.seed, profileId, generation };
