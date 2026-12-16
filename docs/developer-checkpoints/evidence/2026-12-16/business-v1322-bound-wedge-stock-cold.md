@@ -13,3 +13,14 @@ An independent current Chromium 156 process opened the exact r202 save through i
 The earlier v1315 exact r202 archive ran at nearly real time. The stock temporal frame clamp and step source are unchanged. The current run did not record enough renderer or scheduling data to distinguish the cause. Before another full replay, sample rendered frames, stock clock, visibility, frame phases, process CPU, chunk queues and backlog for 10–15 seconds during the next scheduled stock session. Keep the normal clock and all acceptance tolerances.
 
 [Preserved partial trace](business-v1322-bound-wedge-ontime-partial.json) · [Earlier live resource samples](business-v1315-weathered-history-stock-replay-resources.jsonl)
+
+
+## On-time stock completion from the original r202 save
+
+The fresh-tab control closed five Chromium-restored tabs and advanced 14.950 game seconds in 15.171 wall seconds at 854 rendered frames, with no sampled replay backlog. The earlier restored-tab sample advanced 0.480 game seconds in 15.051 seconds at 14 frames. This comparison measures the same sealed game and owner history on this Cloud Chromium configuration. The stock clock and acceptance tolerances stayed fixed.
+
+The complete exact v1322 witness reopened the authentic r202 owner through its installed worker and kept a sole fresh tab. Both actors began with empty equipment. The original receipt at tick 976030000 equipped the Bound Wedge on actor 1. The observed live bracket was 975900000 through 976170000, with actor 2 still empty and replay backlog clear. The transition appeared after 977.698 seconds of measured stock playback. The full test took 999.352 wall seconds.
+
+Normal Settings Save produced revision 203 at tick 976370000. The exact 161,566-event completed lifetime has SHA256 `a7376f35840de38fb1112e89fcf5ec0475e1f970ae451cfee35779d27e94ad6e`. A separate Chromium 156 process reopened through the exact installed worker with the origin stopped and matched the new save and owner graph byte for byte. The new active owner hash is `bf1a565c2b3a28e9c627e785fe6d865da3f1a004ccbe5d286b4c2e8a1b583ffb`. The earlier independent r203 witness at clock 1799050000 remains a distinct preserved save.
+
+[On-time stock and cold proof](business-v1322-bound-wedge-stock-ontime.json) · [Closed owner archive](business-v1322-bound-wedge-ontime-r203-closed-owner.tar.gz) · [Exact reproduction and timing controls](business-v1322-bound-wedge-ontime-reproduction.tar.gz)
