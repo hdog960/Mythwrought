@@ -18,3 +18,5 @@ Measured stock discovery took 689.179 seconds. The service, normal Save and in-s
 | Combined Business Cloud evidence archive | `bc8403b56c7368df606243eb3776a03ac33a667a0611b95e8b4da8cc9a3cf4f3` |
 
 The established acceptance index remains the canonical count. The private stage, closed profiles and combined exact archive remain on the originating Business Cloud host. [Current strict acceptance index](../2026-12-13/ordinary-settlement-acceptance-index.json)
+
+The separated native follow-up at `civ:surface-v1:-1794757414:-1:2` reproduced the true six-building V120 draw on the same sealed development source. The strongest draft placed four originals. Its three candidate medium houses had genuine reservation, surface and foundation refusals. The run left the second Village incomplete with no published bed or road proof. It read 13 geometry payloads and took 40.083 seconds at the shell. Native report SHA-256 `22c4cd7abba5af207772fca6483f8ada4fd32d12c8f8b12e4227217ef4349392`. Aldergrove and the strict index retained their earlier counts.
