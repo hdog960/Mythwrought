@@ -1,0 +1,109 @@
+{
+  "stage": "exact prior-life Bound Wedge and empty successor gear recovered in stock offline",
+  "release": "20261216-desert008-gallery-catalog-rc1",
+  "seed": 27206,
+  "hash": "b3e0ff2a10d99a7ecd58e71e119d835b1298f6c039f161f0e80cab60f66ad5cc",
+  "archiveSha": "514f4833b27ed17aaa180cee03079461a33d9dbd33c55be9a59a55ab777b2166",
+  "errors": [],
+  "originRefused": "ECONNREFUSED",
+  "installedMs": 74019,
+  "state": {
+    "prior": {
+      "frontier-tool": {
+        "itemId": "artifice:tool:bound-wedge"
+      }
+    },
+    "current": {},
+    "status": {
+      "revision": 203,
+      "original": {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "dimension": "overworld",
+        "startTime": 720000000,
+        "spawn": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        },
+        "profile": {
+          "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "kind": "mythwrought-generation-profile",
+          "seed": 27206,
+          "version": 1
+        }
+      },
+      "player": {
+        "id": 2,
+        "dimension": "overworld",
+        "pose": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        }
+      },
+      "statistics": {
+        "lifetime": 2,
+        "historicalLives": 1,
+        "currentTime": 1799050000,
+        "totalTime": 3636040000,
+        "activeHistoricalLives": 1,
+        "fastestSuccessful": null,
+        "bossTimes": {},
+        "discoveredColumns": 4731,
+        "materializedColumns": 4731
+      },
+      "paused": false,
+      "replayBacklog": false,
+      "health": 100,
+      "inventory": {}
+    }
+  },
+  "tape": {
+    "matches": [
+      {
+        "at": 976030000,
+        "kind": "action",
+        "receipt": {
+          "domain": "equip",
+          "operation": "frontier-tool-selection",
+          "inventory": [],
+          "equipment": [
+            [
+              "frontier-tool",
+              {
+                "itemId": "artifice:tool:bound-wedge"
+              }
+            ]
+          ],
+          "outcome": null
+        }
+      }
+    ],
+    "last": {
+      "at": 1836990000,
+      "kind": "death",
+      "cause": "combat"
+    },
+    "mode": "duplicative-rpg",
+    "offline": true
+  },
+  "revision": 203,
+  "clock": 1799050000,
+  "retired": {
+    "metadata": {
+      "id": 1,
+      "count": 161566,
+      "last": 1836990000,
+      "complete": true,
+      "hash": 3981635721
+    },
+    "bytes": 2936747,
+    "sha": "a7376f35840de38fb1112e89fcf5ec0475e1f970ae451cfee35779d27e94ad6e"
+  },
+  "elapsedMs": 87365
+}

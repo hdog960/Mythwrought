@@ -58,7 +58,7 @@ The exact v1312 hosted Recorder trace located its remaining delay in the first r
 
 ## Duplicative RPG integration
 
-Exact v1312 recovered the original stock-authored Bound Wedge tape through the native stock health, historical replay and save owners. The new lifetime stayed empty and replay restored the original tool only for the prior actor at its recorded time. A separate fresh installed result remains required. [Original equipment history](evidence/2026-12-16/business-v1312-original-bound-wedge-history.md)
+Exact v1312 recovered the original stock-authored Bound Wedge tape through the native stock health, historical replay and save owners. The new lifetime stayed empty and replay restored the original tool only for the prior actor at its recorded time. Stock v1322 reopened the authentic r203 world in a separate disconnected Chromium and recovered the exact recorded tool on the past actor. Current equipment remained empty. The stock on-time observation from r202 remains separate. [Original equipment history](evidence/2026-12-16/business-v1312-original-bound-wedge-history.md) · [Stock offline gear](evidence/2026-12-16/business-v1322-bound-wedge-stock-cold.md)
 
 Exact v1312 added save compatibility for a previously earned Weathered Seams award. It verified the three original Gathering references, interrupted owner recovery and separate past outcomes. Stock v1312 opened the original r182 profile and normal Save plus independent cold recovered exact r183 and both original quest awards. That installed evidence cleared the reader requirement for the later v1315 writer. [Reader checks and exact package](evidence/2026-12-16/business-v1312-weathered-seams-reader.md)
 
