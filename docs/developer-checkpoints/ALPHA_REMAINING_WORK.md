@@ -28,6 +28,8 @@ Both satellite histories branch from the preserved canonical commit `d3b1a7d3288
 
 ## Qualification state
 
+The current strict acceptance index records 207 production-qualified original building versions and 21 ordinary settlements, with 17 villages, three towns, one city, seven biome/class combinations and 12 independent seeds. Aldergrove passed strict intake on v1307. Stock v1311 naturally generated the six original buildings, exact paving and 11 residents at the separate Ochrehollow site on seed `1417612859`, region `[4,-1]`. The live service and paid recovery witness is still required before that site can enter the strict index. [Aldergrove intake](evidence/2026-12-16/business-v1307-aldergrove-strict.md) · [Ochrehollow stock evidence](evidence/2026-12-16/business-v1311-desert-village-1417612859-4-minus1.md)
+
 | State | Scope and remaining work |
 | --- | --- |
 | Qualified in an exact installed scope | v706 recovered the original Windfold Vault and Warden offline. Eastern Saffroncup passed the original v55 watch and replenishment replays on seed −1247. [Vault](evidence/2026-12-12/v706-original-windfold-vault-stock.json) · [Watch](evidence/2026-12-12/v718-eastern-watch-stock.json) · [Replenishment](evidence/2026-12-12/v718-eastern-supply-stock.json) |
@@ -42,6 +44,8 @@ Both satellite histories branch from the preserved canonical commit `d3b1a7d3288
 
 ## Outstanding work
 
+The exact v1312 hosted Recorder trace located its remaining delay in the first real WebGL canvas transfer, before encoding. An isolated frame-pacing candidate reduced queued transfers but still refused the unchanged manual gate and produced no clips. The canonical version and all real-clip and physical iPhone checks remain in force. [Recorder transfer evidence](evidence/2026-12-16/business-v1312-recorder-first-frame.md)
+
 | Workstream | Remaining work and next receiving check |
 | --- | --- |
 | Celestial Frontier | All 24 original timed watches, all 40 original achievements and the 29-encounter cohort have installed qualification on reviewed profiles. Resolve the remaining CF-01 through CF-40 work against the original sources. Qualify additional native seeds and save profiles, traversals, rooted flora, wildlife, fluids, mineral and recipe sources, original architecture, dungeon editions, traps, puzzles and authenticated rewards. Continue natural integration across regions and the remaining original field recipe effects. [Installed Needlewatch playthrough](evidence/2026-12-12/v739-needlewatch-full-installed.json) · [Content ledger](https://github.com/hdog960/Mythwrought/blob/bd89a261478e4cba4106f0cbce967bd8e53ef03f/docs/developer-checkpoints/parallel/celestial-frontier/CONTENT.md) · [CF-01–CF-40](https://github.com/hdog960/Mythwrought/blob/bd89a261478e4cba4106f0cbce967bd8e53ef03f/docs/developer-checkpoints/parallel/celestial-frontier/DEPENDENCIES.md) · [Receiving guide](https://github.com/hdog960/Mythwrought/blob/bd89a261478e4cba4106f0cbce967bd8e53ef03f/docs/developer-checkpoints/parallel/celestial-frontier/INTEGRATION.md) |
@@ -53,6 +57,8 @@ Both satellite histories branch from the preserved canonical commit `d3b1a7d3288
 | Integrated Alpha qualification | Complete the naturally generated playthrough, save compatibility, offline use, update and rollback, native and installed regressions, mobile controls, performance, Recorder and Share. Keep the accepted v512 renderer as the recorded baseline. Obtain creator qualification of the physical target iPhone Home Screen on the exact integrated candidate and separate production approval. Then deploy and verify that exact build through the existing Home Screen installation path. Preserve the finished Web Alpha as the Unreal reference. [Device and release acceptance](FLOATING_FIX_IPHONE_ACCEPTANCE.md) · [Manual handoff](ALPHA_MANUAL_HANDOFF.md) |
 
 ## Duplicative RPG integration
+
+Exact v1312 recovered the original stock-authored Bound Wedge tape through the native stock health, historical replay and save owners. The new lifetime stayed empty and replay restored the original tool only for the prior actor at its recorded time. A separate fresh installed result remains required. [Original equipment history](evidence/2026-12-16/business-v1312-original-bound-wedge-history.md)
 
 Exact v1312 adds native save compatibility for a previously earned Weathered Seams award. It verifies all three original Gathering references, interrupted owner recovery, and the past actor’s replay while preserving the two existing quest awards. Installed verification on the retained r182 world is required before enabling award writes on a subsequent candidate. [Reader checks and exact package](evidence/2026-12-16/business-v1312-weathered-seams-reader.md)
 
