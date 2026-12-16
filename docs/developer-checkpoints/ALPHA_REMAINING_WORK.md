@@ -28,7 +28,7 @@ Both satellite histories branch from the preserved canonical commit `d3b1a7d3288
 
 ## Qualification state
 
-The current strict acceptance index records 207 production-qualified original building versions and 21 ordinary settlements, with 17 villages, three towns, one city, seven biome/class combinations and 12 independent seeds. Aldergrove passed strict intake on v1307. Stock v1311 naturally generated the six original buildings, exact paving and 11 residents at the separate Ochrehollow site on seed `1417612859`, region `[4,-1]`. The live service and paid recovery witness is still required before that site can enter the strict index. [Aldergrove intake](evidence/2026-12-16/business-v1307-aldergrove-strict.md) · [Ochrehollow stock evidence](evidence/2026-12-16/business-v1311-desert-village-1417612859-4-minus1.md)
+The strict acceptance index records 207/3,030 production-qualified original building versions and 22/150 ordinary settlements, with 18/50 Villages, 3/50 Towns, 1/50 Cities, 7/15 biome/class combinations and 12 independent seeds. At the distinct v1311 Ochrehollow site on seed `1417612859`, region `[4,-1]`, normal Survival discovered six original buildings, five roads and 11 residents. Redwash trade, Datewind agriculture, Saffron Court, normal Save and origin-refused paid recovery passed. [Aldergrove intake](evidence/2026-12-16/business-v1307-aldergrove-strict.md) · [Ochrehollow strict intake](evidence/2026-12-16/business-v1311-desert-village-1417612859-4-minus1.md)
 
 | State | Scope and remaining work |
 | --- | --- |

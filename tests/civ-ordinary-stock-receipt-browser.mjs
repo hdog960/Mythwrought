@@ -53,6 +53,11 @@ try {
     const game = window.__mythwroughtTest, profile = game?.fourBiomeProfile();
     return profile?.seed === seed && profile.generator === generator && game.ordinarySettlementStatus().saveLease;
   }, identity, { timeout: 180000, polling: 200 });
+  if (paid) await page.waitForFunction(({site, citizens}) => {
+    const restored = window.__mythwroughtTest?.ordinaryVillageAcceptance(site);
+    return restored?.phase === 'reopened' && restored.citizens.length === citizens.length &&
+      citizens.every(id => restored.citizens.includes(id));
+  }, {site, citizens: paid.savedCitizens}, {timeout: 180000, polling: 200});
   report.observation = await page.evaluate(async identity => {
     const [service, saves, indices, isolation] = await Promise.all([
       import('/src/civilization/service-placement.mjs'),
