@@ -2,11 +2,14 @@ import {model} from '../../mob-preview/models.mjs';
 import {creatureHazard} from '../forgotten-depths/creature-content.mjs';
 import {BLOCK} from '../voxel.mjs';
 
+export const needlewatchWardenId = 'frontier-needlewatch-warden';
+export const needlewatchWardenReward = 'veilreach:artifact:warden-vane';
+
 const proposal=Object.freeze({
-  id:'frontier-needlewatch-warden',name:'Needlewatch Warden',archetype:'miniboss',
+  id:needlewatchWardenId,name:'Needlewatch Warden',archetype:'miniboss',
   radius:.42,height:1.84,arena:'needlewalk-east-shelf',
   activation:'The original Needlewatch relay inscription has been examined.',
-  reward:'veilreach:artifact:warden-vane',
+  reward:needlewatchWardenReward,
   moves:Object.freeze([
     Object.freeze({ability:'guarded-lunge',cue:'The vane pitches forward and locks onto its illuminated lane.',
       warningTicks:46,recoveryTicks:54}),

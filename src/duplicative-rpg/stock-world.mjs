@@ -11,7 +11,7 @@ import { createMotionDriver, planCanonicalSpawn } from './driver.mjs';
 import { acceptsFrontierFaunaStrike, frontierFaunaCombatLedger, frontierFaunaStrikeOperation,
   verifyFrontierFaunaStrike } from './frontier-fauna-combat.mjs';
 import { acceptsNeedlewalkRegisterReceipt, needlewalkRegisterLedger, needlewalkRevealSource, needlewalkRevealKind,
-  projectNeedlewalkPanel } from './needlewalk-register-projection.mjs';
+  needlewatchWardenVictory, projectNeedlewalkPanel } from './needlewalk-register-projection.mjs';
 import { projectBaseVoxel, projectReceipts } from './projection.mjs';
 import { frontierAchievementLedger, frontierAchievementOperation, frontierAchievementSource, immutableJSON } from './receipts.mjs';
 import { DuplicativeSession } from './session.mjs';
@@ -144,15 +144,17 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
     const windRide = saved?.runtime?.windRide;
     if (windRide !== undefined && !validWindRideSnapshot(windRide))
       throw new Error('Saved lifetime wind ride requires recovery');
+    if (saved && saved.state.identity.seed !== seed) throw new Error('Saved lifetime checkpoint belongs to another seed');
+    first = openFresh();
+    const vault = (first.base ?? first).celestialFrontierNeedlewalkVault;
+    if (vault) ports.bossOutcome = receipt => needlewatchWardenVictory(receipt, vault, seed);
     if (saved) {
-      if (saved.state.identity.seed !== seed) throw new Error('Saved lifetime checkpoint belongs to another seed');
       session = DuplicativeSession.restore(saved, ports);
       revision = saved.revision;
       pending = saved.runtime?.pending ?? null;
       health = saved.runtime?.health ?? 100;
       if (!Number.isFinite(health) || health <= 0 || health > 100) throw new Error('Saved lifetime health requires recovery');
     } else {
-      first = openFresh();
       const adapter = adaptVoxelWorld(first);
       const profile = adapter.profile;
       session = new DuplicativeSession({ seed, generator: profile.generator, profile,

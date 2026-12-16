@@ -184,11 +184,12 @@ export class DuplicativeSession {
         const achievements = actor.achievements ??= new Set();
         achievements.add(receipt.outcome.achievementId);
       }
-      if (!historical && receipt.boss) {
-        const previous = this.#bestBoss.get(receipt.boss) ?? Infinity;
-        if (row.at < previous) this.#bestBoss.set(receipt.boss, row.at);
-        if (receipt.success) this.#fastest = Math.min(this.#fastest ?? Infinity, row.at);
-      }
+      if (historical) return;
+      const result = receipt.boss ? receipt : this.#ports.bossOutcome?.(receipt);
+      if (!result) return;
+      const previous = this.#bestBoss.get(result.boss) ?? Infinity;
+      if (row.at < previous) this.#bestBoss.set(result.boss, row.at);
+      if (result.success) this.#fastest = Math.min(this.#fastest ?? Infinity, row.at);
     }
   }
 
@@ -298,7 +299,7 @@ export class DuplicativeSession {
     this.#perform(() => {
       this.#drain(at, Infinity);
       this.#writer.append(row);
-      this.#recordings.push(new LifetimeRecording(this.#writer.snapshot(), true));
+      this.#recordings.push(new LifetimeRecording(this.#writer.snapshot(), true, this.#ports.bossOutcome));
       this.#elapsed += at;
       this.#projection.dispose?.();
       this.#begin(this.#terrain.fork());
@@ -327,7 +328,7 @@ export class DuplicativeSession {
     const active = new LifetimeRecording(state.active, false);
     if (active.id !== state.lives + 1 || active.last > state.clock) throw new Error('Invalid current lifetime');
     const archive = recordings.map((snapshot, index) => {
-      const recording = new LifetimeRecording(snapshot, true);
+      const recording = new LifetimeRecording(snapshot, true, ports.bossOutcome);
       if (recording.id !== index + 1) throw new Error('Missing or unordered completed lifetime');
       return recording;
     });

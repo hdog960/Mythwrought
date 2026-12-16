@@ -216,7 +216,7 @@ export class LifetimeRecording {
   #data;
   #appendPose;
 
-  constructor(snapshot, complete) {
+  constructor(snapshot, complete, bossOutcome) {
     if (!tick(snapshot?.id) || snapshot.id === 0 || !tick(snapshot.count) || !tick(snapshot.last) ||
         snapshot.complete !== complete || !(snapshot.data instanceof Uint8Array))
       throw new Error('Invalid lifetime envelope');
@@ -231,11 +231,12 @@ export class LifetimeRecording {
       count++;
       last = row.at;
       dead = row.kind === 'death';
-      if (row.kind === 'action' && row.receipt.boss) {
-        const {boss, success} = row.receipt;
-        best.set(boss,Math.min(best.get(boss) ?? Infinity, row.at));
-        if (success) fastest = Math.min(fastest ?? Infinity,row.at);
-      }
+      if (row.kind !== 'action') continue;
+      const result = row.receipt.boss ? row.receipt : bossOutcome?.(row.receipt);
+      if (!result) continue;
+      const {boss, success} = result;
+      best.set(boss,Math.min(best.get(boss) ?? Infinity, row.at));
+      if (success) fastest = Math.min(fastest ?? Infinity,row.at);
     }
     if (count !== snapshot.count || last !== snapshot.last || dead !== complete)
       throw new Error('Incomplete lifetime recording');

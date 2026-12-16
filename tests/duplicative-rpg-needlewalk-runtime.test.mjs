@@ -9,7 +9,7 @@ import {openCheckpointStore} from '../src/duplicative-rpg/checkpoint-store.mjs';
 import {LifetimeRecording} from '../src/duplicative-rpg/recording.mjs';
 import {openStockDuplicativeWorld} from '../src/duplicative-rpg/stock-world.mjs';
 import {duplicativeLifePorts} from '../src/duplicative-rpg/stock-world-slots.mjs';
-import {needlewalkRegisterLedger} from '../src/duplicative-rpg/needlewalk-register-projection.mjs';
+import {needlewalkRegisterLedger, needlewatchWardenVictory} from '../src/duplicative-rpg/needlewalk-register-projection.mjs';
 import {FourRegionWorld, fourRegionProfile} from '../src/manual-biomes/profile-world.mjs';
 import {createLiveMobSession} from '../src/mobs/live-game.mjs';
 import {createMobSourceRevision} from '../src/mobs/source-edit-epoch.mjs';
@@ -176,22 +176,30 @@ test('original v93 Register, spike floor and Warden use the live owners and pers
 
     registerAt(reward.request);
     assert.equal(warden.downed(), null);
-    const hitHealth = [];
-    for (const expectedHealth of wardenProof.hits) {
-      const body = readPlayer(), enemy = mobs.engine.get(warden.actorId);
-      const eye = [body.x, body.feet + 1.55, body.z];
-      const center = [enemy.position[0], enemy.position[1] + enemy.species.body.height / 2, enemy.position[2]];
-      const line = center.map((value, axis) => value - eye[axis]);
-      const facing = line.map(value => value / Math.hypot(...line));
-      assert.equal(mobs.aimedMob(eye, facing)?.id, warden.actorId);
-      const hit = mobs.attack(eye, facing);
-      assert.equal(hit.health, expectedHealth);
-      hitHealth.push(hit.health);
+    assert.equal(await register.use(), null, 'A living Warden must not record a victory');
+    assert.deepEqual(slot.session.statistics().bossTimes, {});
+    assert.equal(slot.session.statistics().fastestSuccessful, null);
+    function defeatWarden() {
+      const hitHealth = wardenProof.hits.map(() => {
+        const body = readPlayer(), enemy = mobs.engine.get(warden.actorId);
+        const eye = [body.x, body.feet + 1.55, body.z];
+        const center = [enemy.position[0], enemy.position[1] + enemy.species.body.height / 2, enemy.position[2]];
+        const line = center.map((value, axis) => value - eye[axis]);
+        const facing = line.map(value => value / Math.hypot(...line));
+        assert.equal(mobs.aimedMob(eye, facing)?.id, warden.actorId);
+        return mobs.attack(eye, facing).health;
+      });
+      assert.deepEqual(hitHealth, wardenProof.hits);
     }
-    assert.deepEqual(hitHealth, wardenProof.hits);
+    defeatWarden();
     assert.equal(warden.downed()?.id, wardenProof.actorId);
+    assert.deepEqual(slot.session.statistics().bossTimes, {});
+    const victoryTime = slot.session.clock;
+    const victoryTimes = {'frontier-needlewatch-warden': victoryTime};
     assert.deepEqual(await register.use(), JSON.parse(reward.outcome));
     assert.equal(warden.downed(), null);
+    assert.deepEqual(slot.session.statistics().bossTimes, victoryTimes);
+    assert.equal(slot.session.statistics().fastestSuccessful, victoryTime);
     assert.equal(slot.session.canonicalRevision(needlewalkRegisterLedger), expected.length);
     assert.deepEqual(JSON.parse(readRegister()).receipts, expected);
     registerAt(levelInspection.request);
@@ -207,7 +215,23 @@ test('original v93 Register, spike floor and Warden use the live owners and pers
     try {
       const saved = await store.load(String(seed));
       const cursor = new LifetimeRecording(saved.state.active, false).cursor(), outcomes = [];
-      for (let row; (row = cursor.read());) if (row.receipt?.operation === 'stock-health') outcomes.push(row.receipt.outcome);
+      let victory;
+      for (let row; (row = cursor.read());) {
+        if (row.receipt?.operation === 'stock-health') outcomes.push(row.receipt.outcome);
+        if (row.receipt?.outcome?.kind === 'needlewatch-warden-defeated') {
+          assert.equal(row.at, victoryTime);
+          assert.equal(victory, undefined);
+          victory = row.receipt;
+        }
+      }
+      assert.deepEqual(victory?.outcome, JSON.parse(reward.outcome));
+      const vault = slot.world.base.celestialFrontierNeedlewalkVault;
+      assert.deepEqual([victory.domain, victory.boss, victory.success], ['explore', undefined, undefined]);
+      assert.deepEqual(needlewatchWardenVictory(victory, vault, seed), {boss: 'frontier-needlewatch-warden', success: true});
+      assert.equal(needlewatchWardenVictory(victory, vault, seed + 1), undefined);
+      assert.equal(needlewatchWardenVictory({...victory, provenance: {...victory.provenance, claim: 'another-warden'}},
+        vault, seed), undefined);
+      assert.equal(needlewatchWardenVictory({...victory, inventory: [[wardenProof.itemId, {count: 2}]]}, vault, seed), undefined);
       assert.deepEqual(outcomes, [
         {before: trapProof.before, after: trapProof.damaged, amount: trapProof.before - trapProof.damaged},
         {before: trapProof.damaged, after: afterLunge, amount: lungeDamage},
@@ -222,6 +246,8 @@ test('original v93 Register, spike floor and Warden use the live owners and pers
     assert.equal(register.level().id, spirit);
     assert.deepEqual(slot.session.actorState(1).inventory.get(wardenProof.itemId), {count: 1});
     assert.equal(mobs.engine.get(warden.actorId), undefined);
+    assert.deepEqual(slot.session.statistics().bossTimes, victoryTimes);
+    assert.equal(slot.session.statistics().fastestSuccessful, victoryTime);
     assert.equal(register.canInspectLevel(), false);
     assert.equal(await register.use(), null);
 
@@ -251,6 +277,8 @@ test('original v93 Register, spike floor and Warden use the live owners and pers
     assert.equal(slot.session.player.id, 2);
     assert.equal(slot.health, 100);
     assert.equal(mobs.status().health, 100);
+    assert.deepEqual(slot.session.statistics().bossTimes, victoryTimes);
+    assert.equal(slot.session.statistics().fastestSuccessful, victoryTime);
     assert.equal(register.level(), null);
     for (const item of [spirit, wardenProof.itemId]) {
       assert.deepEqual(slot.session.actorState(1).inventory.get(item), {count: 1});
@@ -258,6 +286,42 @@ test('original v93 Register, spike floor and Warden use the live owners and pers
     }
     assert.equal(readRegister(), bytes);
     assert.ok(settlementReads >= expected.length);
+
+    mobs.dispose();
+    register.dispose();
+    mobs = register = null;
+    await slot.endLife('fall');
+    assert.equal(slot.session.player.id, 3);
+    await mount();
+    await use(expected[0]);
+    for (const dx of [-1, 1]) for (const dz of [-1, 1]) place([wardenX + dx, wardenY, wardenZ + dz]);
+    place([wardenX - 2, wardenY, wardenZ]);
+    until(() => wardenStatus()?.ability === 'guarded-lunge' && wardenStatus()?.mode === 'warning');
+    registerAt(reward.request);
+    const fasterVictory = slot.session.clock;
+    assert.ok(fasterVictory < victoryTime);
+    assert.equal(slot.session.actorState(1).inventory?.has(wardenProof.itemId) ?? false, false);
+    defeatWarden();
+    assert.deepEqual(await register.use(), JSON.parse(reward.outcome));
+    assert.equal(await register.use(), null, 'An accepted Vane cannot be claimed twice in a life');
+    assert.deepEqual(slot.session.statistics().bossTimes, {'frontier-needlewatch-warden': fasterVictory});
+    while (!slot.session.advanceTo(earnedAt, {eventBudget: 1024}).reached) {}
+    const currentRecord = databases.get(firstLifeDb.replace(':1:', ':3:')).get(GAMEPLAY_STORE)
+      .get(JSON.stringify(JSON.stringify(['world:' + seed, generator, expected[0].request.sourceRevision])));
+    assert.deepEqual(JSON.parse(currentRecord).receipts.map(({outcome}) => JSON.parse(outcome).kind),
+      ['needlewatch-inscription-read', 'needlewatch-warden-defeated']);
+    for (const id of [1, 3]) assert.deepEqual(slot.session.actorState(id).inventory.get(wardenProof.itemId), {count: 1});
+    assert.equal(slot.session.actorState(2), null, 'The completed second life reaches its recorded death');
+    assert.equal(readRegister(), bytes);
+    await slot.save();
+    close();
+    slot = await openStockDuplicativeWorld(options);
+    await mount();
+    assert.equal(slot.session.player.id, 3);
+    assert.equal(slot.session.statistics().fastestSuccessful, fasterVictory);
+    assert.deepEqual(slot.session.statistics().bossTimes, {'frontier-needlewatch-warden': fasterVictory});
+    for (const id of [1, 3]) assert.deepEqual(slot.session.actorState(id).inventory.get(wardenProof.itemId), {count: 1});
+    assert.equal(readRegister(), bytes);
   } finally {
     close();
     if (originalKeyRange) Object.defineProperty(globalThis, 'IDBKeyRange', originalKeyRange);
