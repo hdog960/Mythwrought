@@ -42,7 +42,14 @@ test('Original Needlewalk finale binds the actual Register and chamber to the Re
   assert.deepEqual([journey.seed, journey.generator], [seed, generator]);
   assert.deepEqual(journey.originalCraftStance, JSON.parse(bearing.request.evidence).pose);
 
-  const {indexedDB, databases} = nativeJournalDatabases();
+  let interruptAward = false;
+  const {indexedDB, databases} = nativeJournalDatabases({abortPut(name, store, _key, value) {
+    if (!interruptAward || name !== 'mythwrought-duplicative-rpg-checkpoints-v1' || store !== 'heads' ||
+        value.current.runtime.pending !== null || value.previous.runtime.pending?.ledger !== frontierAchievementLedger)
+      return false;
+    interruptAward = false;
+    return true;
+  }});
   const legacyKey = worldSlotKey(179), legacy = JSON.stringify({schema: 1, seed: 179, edits: [[42, 64, -42, 3]]});
   const rows = new Map([[legacyKey, legacy]]);
   const localStorage = {get length() {return rows.size;}, key: index => [...rows.keys()][index] ?? null,
@@ -295,12 +302,28 @@ test('Original Needlewalk finale binds the actual Register and chamber to the Re
     slot.session.advanceTo(awardTime);
     achievements = await openAchievements();
     assert.deepEqual(achievements.read(), []);
-    assert.equal((await achievements.advance()).id, awardId);
+    interruptAward = true;
+    await assert.rejects(achievements.advance(), /Checkpoint transaction aborted/);
+    assert.equal(interruptAward, false);
+    assert.equal(slot.paused, true);
+    const awardBytes = readLedger(awardScope);
+    close();
+    slot = await openStockDuplicativeWorld(stock);
+    assert.equal(earned(1), undefined);
+    assert.equal(slot.paused, true);
+    register = await openRegister();
+    reading = await openReading();
+    sealed = await openSealed();
+    await mountGathering();
+    settles = await openSettles();
+    assert.equal(settles.settlementEvidence().revision, 5);
+    achievements = await openAchievements();
+    assert.equal(slot.paused, false);
     assert.equal(achievements.advance(), null);
     assert.deepEqual(achievements.read().map(({id}) => id), [awardId]);
     assert.deepEqual(earned(1), new Set([awardId]));
     assert.equal(slot.session.canonicalRevision(frontierAchievementLedger), 1);
-    const awardBytes = readLedger(awardScope);
+    assert.equal(readLedger(awardScope), awardBytes);
     const [awarded] = JSON.parse(awardBytes).receipts;
     assert.equal(awarded.claim, awardId);
     assert.equal(awarded.request.sourceRevision, endingScope + ':5');
