@@ -5,7 +5,7 @@ import { admitEntranceChamber } from '../living-underworld/entrance-chamber.mjs'
 import { actualGallerySectionCosts, GALLERY_CONSTRUCTION_LIMITS } from '../living-underworld/entrance-mesh-costs.mjs';
 import { planGeneratedMiddleStairs } from '../living-underworld/generated-middle-stair.mjs';
 import { planGeneratedDeepStair, planGeneratedLowestStair } from '../living-underworld/generated-deep-stair.mjs';
-import { planGeneratedLowestGallery } from '../living-underworld/generated-lowest-gallery.mjs';
+import { planGeneratedLowestGallery, planGeneratedWestLowestGallery } from '../living-underworld/generated-lowest-gallery.mjs';
 import { measureMiddleStairStaging } from '../living-underworld/middle-stair-staging.mjs';
 import { surveyUnderworldEntrance } from '../living-underworld/ordinary-surface-entrance.mjs';
 import { UNDERWORLD_REGION_SIDE } from '../living-underworld/worldwide-network.mjs';
@@ -168,7 +168,11 @@ export function middleAscensionEntrance(world, rawAt, priorEntrances, {
     return qualified;
   }
 
-  let entrance = null;
+  const protectedDescent = (route, cuts) => route
+    .filter(({ x, feet, z }) => feet < 0 && cuts.has(worldKey(x, feet, z)))
+    .map(({ x, feet, z }) => Object.freeze([x, feet, z]));
+
+  let entrance = null, firstLowest = null;
   // Prior saves take the original search order. Only a refused full route
   // opens another bounded pass through the same physical validators.
   for (const { rx, rz, start, stop } of middleStairSearch(seed, existingRegions, extended, allowRotations && requireGallery)) {
@@ -181,10 +185,11 @@ export function middleAscensionEntrance(world, rawAt, priorEntrances, {
       let gallery = includeGallery && lowest ? planGeneratedLowestGallery(composed, rx, rz, lowest, source, conflicts) : null;
       if (!gallery && includeNorthGallery && lowest)
         gallery = planGeneratedLowestGallery(composed, rx, rz, lowest, source, conflicts, true);
-      if (requireGallery && !gallery) continue;
-      const descentCells = requireGallery ? candidate.route
-        .filter(({ x, feet, z }) => feet < 0 && gallery.cuts.has(worldKey(x, feet, z)))
-        .map(({ x, feet, z }) => Object.freeze([x, feet, z])) : [];
+      if (requireGallery && !gallery) {
+        if (allowRotations && lowest) firstLowest ??= { rx, rz, candidate, lowest };
+        continue;
+      }
+      const descentCells = requireGallery ? protectedDescent(candidate.route, gallery.cuts) : [];
       const retainedRoutes = [];
       if (allowRotations && lowest) {
         retainedRoutes.push(gallery?.route ?? lowest.route);
@@ -196,6 +201,16 @@ export function middleAscensionEntrance(world, rawAt, priorEntrances, {
       break;
     }
     if (entrance) break;
+  }
+  // Reuse one fully checked lowest stair after the established gallery
+  // search exhausts. Earlier admitted v120 worlds keep their exact route.
+  if (!entrance && firstLowest) {
+    const { rx, rz, candidate, lowest } = firstLowest;
+    const gallery = planGeneratedWestLowestGallery(composed, rx, rz, lowest, source, conflicts);
+    if (gallery) {
+      const descentCells = protectedDescent(candidate.route, gallery.cuts);
+      entrance = indexedEntrance(gallery.cuts, candidate.openings, lowest.route[0], descentCells, [gallery.route]);
+    }
   }
   middleEntries.set(key, entrance);
   if (middleEntries.size > 4) middleEntries.delete(middleEntries.keys().next().value);

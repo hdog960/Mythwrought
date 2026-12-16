@@ -36,10 +36,17 @@ function walkBothWays(world, route) {
 }
 
 export function planGeneratedLowestGallery(world, rx, rz, stair, source, conflicts, north = false) {
+  // The north gallery joins the second existing tread above the landing.
+  return planGallery(world, rx, rz, stair, source, conflicts, north ? 30 : 28, north ? 1 : 0);
+}
+
+export function planGeneratedWestLowestGallery(world, rx, rz, stair, source, conflicts) {
+  return planGallery(world, rx, rz, stair, source, conflicts, 26, 0);
+}
+
+function planGallery(world, rx, rz, stair, source, conflicts, pair, join) {
   const { seed } = world;
   const { capsules } = planUnderworldRegion(seed, rx, rz);
-  // The north gallery joins the second existing tread above the landing.
-  const pair = north ? 30 : 28, join = north ? 1 : 0;
   const segments = capsules.slice(pair, pair + 2);
   const footprint = compileGalleryConstructionFootprint({ ok: true, segments });
   if (!footprint.ok) return null;
