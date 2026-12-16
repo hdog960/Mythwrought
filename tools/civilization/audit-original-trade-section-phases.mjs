@@ -4,7 +4,7 @@ import { Manual14ChunkBudgetExceeded } from '../../src/builder-assets/manual14-m
 import { validateHearthManual14Budget } from '../../src/civilization/hearth-materializer.mjs';
 import { tradeNativeMaterialOverrides, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { CHUNK_SIZE } from '../../src/voxel.mjs';
-import { physicalCellY } from '../../src/world-height.mjs';
+import { physicalCellY, runtimeSectionForY } from '../../src/world-height.mjs';
 import { readOriginalGeometryTransfer } from './original-geometry-transfer.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
@@ -15,6 +15,14 @@ export function originalTradeManual14Cells(blueprint) {
     return /^pack[14]:/.test(material) && !overrides.get(at.join(','))
       ? [{ at, asset: material, orientation, variant: physicalVariant }] : [];
   });
+}
+
+export function originalMaterialBudgetAlignment({ origin: [x, y, z], turns }, heights, hasManual14) {
+  const alignment = [turns, x - CHUNK_SIZE * Math.floor(x / CHUNK_SIZE), z - CHUNK_SIZE * Math.floor(z / CHUNK_SIZE)];
+  // Manual 1/4 pairs congruent contacts from even world cells within each section.
+  if (hasManual14) alignment.push(Math.abs(y % 2));
+  alignment.push(...heights.map(height => runtimeSectionForY(y + height)));
+  return alignment.join(',');
 }
 
 if (import.meta.main) {

@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { buildHearthsDoorSuccessor } from '../../assets/civilization/seed42/catalog-runtime.mjs';
-import { originalTradeManual14Cells } from './audit-original-trade-section-phases.mjs';
+import { originalMaterialBudgetAlignment, originalTradeManual14Cells } from './audit-original-trade-section-phases.mjs';
 import { MANUAL14_EXPANDED_MAX_ROWS } from '../../src/builder-assets/manual14-expanded-documents.mjs';
 import { MANUAL14_MAX_CELLS } from '../../src/builder-assets/manual14-layer.mjs';
 import { Manual14ChunkBudgetExceeded } from '../../src/builder-assets/manual14-mesh.mjs';
@@ -43,8 +43,8 @@ import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runti
 import { createM7MobCollisionReader } from '../../src/mobs/ecosystem-world-geometry.mjs';
 import { createWorldQuery } from '../../src/mobs/world-query.mjs';
 import { ELDERWOOD_WORKERS } from '../../src/world-ascension/aetherwilds-workplace-actors.mjs';
-import { CHUNK_SIZE, collides } from '../../src/voxel.mjs';
-import { physicalCellY, runtimeSectionForY } from '../../src/world-height.mjs';
+import { collides } from '../../src/voxel.mjs';
+import { physicalCellY } from '../../src/world-height.mjs';
 import { prepareOriginalInstitution, verifyOriginalInstitution } from './original-institution-placement.mjs';
 import { originalModulePlacement, verifyOriginalModuleNavigation } from './original-module-placement.mjs';
 import { verifyAuthoredInnReception, verifyAuthoredServiceWorkday } from './original-service-workday.mjs';
@@ -531,8 +531,7 @@ for (const canonicalId of ids) {
     if (!materialHeights.length) return;
     if (materialHeights.some(height => !physicalCellY(y + height))) return 'original-fixture-height';
     const alignment = retryModuleBatch ? [plan.turns, x, y, z].join(',') :
-      [plan.turns, x - CHUNK_SIZE * Math.floor(x / CHUNK_SIZE), z - CHUNK_SIZE * Math.floor(z / CHUNK_SIZE),
-        ...materialHeights.map(height => runtimeSectionForY(y + height))].join(',');
+      originalMaterialBudgetAlignment(plan, materialHeights, manualCells.length > 0);
     if (!materialAlignments.has(alignment)) {
       const [width, , depth] = contract.dimensions;
       const at = tradePlacementTransform({ extents: { x: width, z: depth } }, plan);
