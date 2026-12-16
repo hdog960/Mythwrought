@@ -1807,8 +1807,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let discoveryWorld=null,dungeonDiscovery=null,dungeonJournal=null,dungeonPlatformButton=null,dungeonInventory=null;
   let needlewalkTrapWorld=null,needlewalkTrap=null;
   let needlewalkRegisterWorld=null,needlewalkRegister=null;
+  const relayContextActions=document.createElement('div');
+  relayContextActions.className='world-context-actions world-relay-context';
+  canvas.parentElement.append(relayContextActions);
   const needlewalkRegisterControls=document.createElement('div');
-  needlewalkRegisterControls.className='world-context-actions';
   needlewalkRegisterControls.hidden=true;
   const needlewalkRegisterAction=document.createElement('button');
   needlewalkRegisterAction.type='button';
@@ -1818,7 +1820,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   needlewalkLevelInspect.className='action';
   needlewalkLevelInspect.textContent='Inspect Surveyor’s Spirit Level';
   needlewalkRegisterControls.append(needlewalkRegisterAction,needlewalkLevelInspect);
-  if(alphaPreview)canvas.parentElement.append(needlewalkRegisterControls);
+  if(alphaPreview)relayContextActions.append(needlewalkRegisterControls);
   function handleNeedlewalkRegisterFailure(owner,text){
     if(owner!==needlewalkRegister)return;
     if(temporalSlot?.paused&&!temporalReset&&!storageReadOnly){
@@ -2336,7 +2338,6 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           }
           if(owner.supportsWindReading){
             const reading=document.createElement('div'),read=document.createElement('button');
-            reading.className='world-context-actions';
             reading.hidden=true;
             read.type='button';
             read.className='action';
@@ -2349,7 +2350,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
               message(observation.kind==='relay'?'Windcut Updraft '+observation.bearing+'° · '+lift:lift);
             };
             reading.append(read);
-            canvas.parentElement.append(reading);
+            relayContextActions.append(reading);
             frontierWindReaderAction=reading;
           }
           if(owner.supportsFieldVial){

@@ -476,6 +476,19 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   padding-inline: 14px;
 }
 
+.world-relay-context {
+  flex-wrap: wrap;
+  justify-content: center;
+  pointer-events: none;
+}
+.world-relay-context > :not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+
 .adventure-fixture-entry[hidden]{display:none}
 .adventure-fixture-entry{min-height:44px}
 [aria-label="Dungeon inventory"] li img{vertical-align:middle;margin-inline-end:.4rem}
