@@ -23,7 +23,8 @@ const { VEILREACH_ORIGIN: origin, CIV_SNOW_WORKPLACE_REPORT: output, CHROMIUM_EX
   CIV_FROSTGATE_SCOPED_STAGES: frostgatePath, CIV_ALDERLAMPS_SCOPED_STAGES: alderlampsPath, CIV_SNOW_REUSE_SCOPED_FIXTURE: reuseScopedFixture,
   CIV_FROSTGATE_VISUAL_DIR: frostgateVisual, CIV_FROSTGATE_PAID_PROOF: frostgatePaid,
   CIV_ALDERLAMPS_VISUAL_DIR: alderlampsVisual, CIV_ALDERLAMPS_PAID_PROOF: alderlampsPaid,
-  CIV_ALDERLAMPS_VISUAL_PLAN: alderlampsVisualPlan, CIV_DESERT_HEARTH_SCOPED_STAGES: desertPath,
+  CIV_ALDERLAMPS_VISUAL_PLAN: alderlampsVisualPlan, CIV_ALDERLAMPS_ADMITTED_RELEASE: alderlampsAdmittedRelease,
+  CIV_DESERT_HEARTH_SCOPED_STAGES: desertPath,
   CIV_DESERT_HEARTH_PAID_INTERRUPTION: desertResumePath, CIV_DESERT_HEARTH_UPDATED_RELEASE: desertUpdatedRelease,
   CIV_DESERT_HEARTH_COMPLETED_COURT: desertCourtPath,
   CIV_DESERT_HEARTH_VISUAL_DIR: desertPictures, CIV_DESERT_HEARTH_VISUAL_PLAN: desertPlanPath,
@@ -53,6 +54,7 @@ assert.ok(Boolean(whitehookPlanPath) === Boolean(whitehookVisualDir) &&
 assert.ok(preflight || capturePreflight || output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 assert.ok([workplacePath, frostgatePath, alderlampsPath, desertPath].filter(Boolean).length <= 1);
 assert.ok(!(frostgateVisual || frostgatePaid) || frostgatePath);
+assert.ok(!alderlampsAdmittedRelease || alderlampsPath && /^\d{8}-[a-z0-9-]+$/.test(alderlampsAdmittedRelease));
 assert.ok(!(alderlampsVisual || alderlampsPaid || alderlampsVisualPlan) ||
   alderlampsPath && alderlampsVisual && alderlampsPaid && alderlampsVisualPlan && reuseScopedFixture && !preflight);
 assert.ok(!(desertPictures || desertPlanPath || desertVisualProof || desertInitialProof || desertPreviousSupplementPath) ||
@@ -286,6 +288,9 @@ if (desertPath) {
     [[pairBarn.canonicalId, ...desertPair.ticks[0]], [companion.canonicalId, ...desertPair.ticks[1]]]);
 }
 if (alderlampsPath) {
+  if (alderlampsAdmittedRelease) {
+    assert.equal(sha(bytes), '78315b948efbdac97d512411ccc4225766381a5a82173ba2dea9c1fe7dd34e48');
+  }
   assert.deepEqual(scope, { seed: -1928978366, generator: 'mythwrought-world-ascension-v120', site: 'civ:surface-v1:-1928978366:-2:-4' });
   const { stage: paving } = openVillagePlacementStage(scoped.paving, scope);
   assert.equal(selection.length, 2);
@@ -311,8 +316,13 @@ if (preflight) {
       return new Response(await readFile(new URL(path, assets)));
     },
   })).catalog;
-  const pendingCompanion = catalog.get(companion.canonicalId).settlements.includes(classification);
-  if (!saffronacre) assert.equal(pendingCompanion, false, 'The exact candidate service remains outside the production catalog');
+  const companionEligible = catalog.get(companion.canonicalId).settlements.includes(classification);
+  if (!saffronacre) assert.equal(companionEligible, Boolean(alderlampsAdmittedRelease));
+  if (alderlampsAdmittedRelease) {
+    const inn = await catalog.inspectPlacementSource(companion.canonicalId, companion.sourceVersion);
+    assert.equal(inn?.blueprint.id, companion.canonicalId);
+    assert.deepEqual(inn.entry.placement.orientations, [companion.turns]);
+  }
   if (desertPath && !sungateBath) assert.equal(catalog.get(pairBarn.canonicalId).settlements.includes(classification), false);
   else if (!desertPath) {
     const barn = await catalog.inspectPlacementSource(pairBarn.canonicalId, pairBarn.sourceVersion);
@@ -330,7 +340,7 @@ if (preflight) {
   console.log(JSON.stringify({ stage: sungateBath ? 'native Qasr preflight passed; installed bath still pending' :
     'native preflight passed; installed payment still pending', scope,
     ledger: combinedVillagePlacementScope(scope), originalSettlement, placementSha256, pavedStageSha256,
-    ...(desertPath ? { barn: pairBarn.canonicalId, companion: companion.canonicalId } : { admittedBarn: pairBarn.canonicalId, admittedInn: false }),
+    ...(desertPath ? { barn: pairBarn.canonicalId, companion: companion.canonicalId } : { admittedBarn: pairBarn.canonicalId, admittedInn: companionEligible }),
     pavingCells: paving.road.length, ...(sungateBath && { bathAction: 'Use the bathing court',
       inheritedPaidProofSha256: sha(sungatePaidBytes), inheritedLedgerSha256: sungatePaid.cold.ledgerSha256 }) }));
   process.exit(0);
@@ -1242,6 +1252,7 @@ async function runQualification() {
     report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content', { timeout: 120000 });
     assert.ok(report.release);
     if (whitehook) assert.equal(report.release, whitehookRelease);
+    if (alderlampsAdmittedRelease) assert.equal(report.release, alderlampsAdmittedRelease);
   }
   const placed = await receipts(scope);
   assert.deepEqual([placed.placementSha256, placed.pavedStageSha256], [placementSha256, pavedStageSha256]);
@@ -1281,14 +1292,21 @@ async function runQualification() {
       return { originalVersions: catalog.query({}).length, qualifiedVersions, barnVersion: barnEntry.sourceVersion,
         barnTurns: barnEntry.placement?.orientations ?? null, barnEligible: barnEntry.settlements.includes(classification),
         companionVersion: companionEntry.sourceVersion, companionEligible: companionEntry.settlements.includes(classification),
+        companionTurns: companionEntry.placement?.orientations ?? null,
         offline: !navigator.onLine, ...(bathBinding && { bathBinding }) };
     }, { barn: pairBarn.canonicalId, other: companion.canonicalId, classification, sungateBath });
-    const { companionVersion, companionEligible, bathBinding, ...catalogFields } = installedCatalog;
+    const { companionVersion, companionEligible, companionTurns, bathBinding, ...catalogFields } = installedCatalog;
     report.productionCatalog = { ...catalogFields, ...(desertPath ? { bathEligible: companionEligible } : { innEligible: companionEligible }),
-      ...(sungateBath && { bathCatalogVersion: companionVersion, bathBinding }) };
+      ...(sungateBath && { bathCatalogVersion: companionVersion, bathBinding }),
+      ...(alderlampsAdmittedRelease && { innVersion: companionVersion, innTurns: companionTurns }) };
     const { originalVersions, barnVersion, barnTurns, barnEligible, offline } = catalogFields;
     const expectedBarnEligibility = !desertPath || sungateBath;
-    assert.deepEqual([originalVersions, barnEligible, companionEligible, offline], [3030, expectedBarnEligibility, saffronacre, true]);
+    const expectedCompanionEligibility = saffronacre || Boolean(alderlampsAdmittedRelease);
+    assert.deepEqual([originalVersions, barnEligible, companionEligible, offline],
+      [3030, expectedBarnEligibility, expectedCompanionEligibility, true]);
+    if (alderlampsAdmittedRelease) {
+      assert.deepEqual([companionVersion, companionTurns], [companion.sourceVersion, [companion.turns]]);
+    }
     if (expectedBarnEligibility) assert.deepEqual([barnVersion, barnTurns], [pairBarn.sourceVersion, [pairBarn.turns]]);
     if (sungateBath) {
       assert.deepEqual([catalogFields.qualifiedVersions, companionVersion], [196, null]);
