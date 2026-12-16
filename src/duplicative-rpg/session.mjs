@@ -1,7 +1,7 @@
 import {ColumnIndex, TemporalTerrain, crossedColumns} from './columns.mjs';
 import {LifetimeRecording, LifetimeWriter} from './recording.mjs';
 import {ActorSpatialIndex, ReplayQueue} from './replay.mjs';
-import {event, immutableJSON, pose, textId, tick} from './receipts.mjs';
+import {event, frontierAchievementOperation, immutableJSON, pose, textId, tick} from './receipts.mjs';
 import {DUPLICATIVE_RPG_MODE} from './game-mode.mjs';
 
 export const MODE = DUPLICATIVE_RPG_MODE;
@@ -89,7 +89,8 @@ export class DuplicativeSession {
   actorState(id) {
     const actor = id === this.#current.id ? this.#current : this.#actors.get(id);
     return actor ? {dimension: actor.dimension, pose: actor.pose, inventory: new Map(actor.inventory),
-      equipment: new Map(actor.equipment), ...(actor.quests && {quests: new Map(actor.quests)})} : null;
+      equipment: new Map(actor.equipment), ...(actor.quests && {quests: new Map(actor.quests)}),
+      ...(actor.achievements && {achievements: new Set(actor.achievements)})} : null;
   }
 
   statistics() {
@@ -179,6 +180,9 @@ export class DuplicativeSession {
         const {questId, progress} = receipt.outcome;
         const quests = actor.quests ??= new Map();
         quests.set(questId, progress);
+      } else if (receipt.domain === 'quest' && receipt.operation === frontierAchievementOperation) {
+        const achievements = actor.achievements ??= new Set();
+        achievements.add(receipt.outcome.achievementId);
       }
       if (!historical && receipt.boss) {
         const previous = this.#bestBoss.get(receipt.boss) ?? Infinity;

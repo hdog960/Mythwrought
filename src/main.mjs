@@ -3350,6 +3350,39 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }).then(result=>{if(settlesNeedleMount===mount&&result!==false)settlesNeedleMount=null;});
     settlesNeedleMount=mount;
   }
+  function mountFrontierAchievements(ports,evidence){
+    if(frontierAchievementMount||frontierAchievementOwner||!ports.isCurrent())return;
+    const mount=import('./age-of-integration/frontier-achievement-owner.mjs').then(async module=>{
+      if(!ports.isCurrent())return;
+      const owner=await module.openFrontierAchievementOwner({...ports,...evidence});
+      if(frontierAchievementMount!==mount||!ports.isCurrent()){owner?.dispose();return;}
+      frontierAchievementOwner=owner;
+    }).catch(()=>{if(ports.isCurrent())message('Frontier achievements could not be recovered');})
+      .finally(()=>{if(frontierAchievementMount===mount)frontierAchievementMount=null;});
+    frontierAchievementMount=mount;
+  }
+  function updateFrontierAchievements(isCurrent,refreshJournal){
+    const achievement=frontierAchievementOwner;
+    if(achievement&&isCurrent()){
+      const visible=achievement.read().map(definition=>definition.id).join(',');
+      if(visible!==visibleFrontierAchievements){
+        visibleFrontierAchievements=visible;
+        refreshJournal();
+      }
+    }
+    const award=achievement?.advance();
+    if(award)void award.then(definition=>{
+      if(!definition||frontierAchievementOwner!==achievement||!isCurrent())return;
+      message('Achievement earned · '+definition.name);
+    }).catch(()=>{if(frontierAchievementOwner===achievement&&isCurrent())message('The achievement could not be saved');});
+  }
+  function readFrontierQuestSettlement(id,chapters){
+    for(const chapter of chapters){
+      const evidence=chapter?.settlementEvidence();
+      if(evidence?.questId===id)return evidence;
+    }
+    return null;
+  }
   function updateTemporalWindcutAdventure(){
     const currentWorld=world;
     const isCurrent=()=>world===currentWorld&&!document.hidden&&!graphicsLost&&!storageReadOnly&&!temporalReset;
@@ -3359,6 +3392,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       readSight:()=>({eye:eye(),direction:facing()}),temporalCapture:temporalSlot};
     const journalFor=(mount,owner,{id,name},trackingHint,readLore)=>mount({
       root:status.parentElement,owner,readLore,
+      readAchievements:()=>frontierAchievementOwner?.read()??[],
       pauseWorld:()=>isCurrent()&&!temporalSlot.inputBlocked&&pauseAdventure(),resumeWorld:resumeAdventure,
       questId:id,questName:name,trackingHint,
     });
@@ -3376,6 +3410,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       needlewalkRegister?.observeConcealed?.(request)??null:null;
     mountSealedRegister(ports,journalFor,readRegister,observeConcealed);
     mountNeedleSettles(ports,journalFor,readRegister,readHarvest);
+    if(returnAdventure?.status()==='completed'||settlesNeedleAdventure?.status()==='completed')
+      mountFrontierAchievements(ports,{readQuestSettlement:id=>
+        readFrontierQuestSettlement(id,[returnAdventure,settlesNeedleAdventure])});
+    updateFrontierAchievements(isCurrent,()=>(settlesNeedleJournal??returnJournal??windcutJournal)?.refresh());
     if(!readPlayer()){
       returnAdventure?.resetMovement();
       if(lanterncapAction)lanterncapAction.hidden=true;
@@ -3629,38 +3667,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         frontierScenarioOwner?.readEvidence()||
         frontierArenaOwner?.readEvidence()?.receipts.length||
         currentWorld.base?.frontierTreeRenewalEvidence?.()?.renewals.length)){
-      const readQuestSettlement=id=>{
-        for(const chapter of [returnAdventure,settlesNeedleAdventure,...(frontierExpedition?.chapters??[]).map(row=>row.owner)]){
-          const evidence=chapter?.settlementEvidence();
-          if(evidence?.questId===id)return evidence;
-        }
-        return null;
-      };
-      const mount=import('./age-of-integration/frontier-achievement-owner.mjs').then(async module=>{
-        if(!isCurrent())return;
-        const owner=await module.openFrontierAchievementOwner({...ports,readQuestSettlement,readResources,readDungeonSettlement,
-          readRoutes,readLandmarks:()=>frontierLandmarkOwner?.readEvidence(),
-          readFauna:()=>frontierFaunaOwner?.readEvidence(),readScenario:()=>frontierScenarioOwner?.readEvidence(),
-          readEncounters:()=>frontierArenaOwner?.readEvidence()});
-        if(frontierAchievementMount!==mount||!isCurrent()){owner?.dispose();return;}
-        frontierAchievementOwner=owner;
-      }).catch(()=>{if(isCurrent())message('Frontier achievements could not be recovered');})
-        .finally(()=>{if(frontierAchievementMount===mount)frontierAchievementMount=null;});
-      frontierAchievementMount=mount;
+      mountFrontierAchievements(ports,{
+        readQuestSettlement:id=>readFrontierQuestSettlement(id,
+          [returnAdventure,settlesNeedleAdventure,...(frontierExpedition?.chapters??[]).map(row=>row.owner)]),
+        readResources,readDungeonSettlement,readRoutes,readLandmarks:()=>frontierLandmarkOwner?.readEvidence(),
+        readFauna:()=>frontierFaunaOwner?.readEvidence(),readScenario:()=>frontierScenarioOwner?.readEvidence(),
+        readEncounters:()=>frontierArenaOwner?.readEvidence(),
+      });
     }
-    const achievement=frontierAchievementOwner;
-    if(achievement&&isCurrent()){
-      const visible=achievement.read().map(definition=>definition.id).join(',');
-      if(visible!==visibleFrontierAchievements){
-        visibleFrontierAchievements=visible;
-        (returnJournal??windcutJournal??frontierExpeditionJournals[0]??frontierProgressJournal)?.refresh();
-      }
-    }
-    const award=achievement?.advance();
-    if(award)void award.then(definition=>{
-      if(!definition||frontierAchievementOwner!==achievement||!isCurrent())return;
-      message('Achievement earned · '+definition.name);
-    }).catch(()=>{if(frontierAchievementOwner===achievement&&isCurrent())message('The achievement could not be saved');});
+    updateFrontierAchievements(isCurrent,()=>(returnJournal??windcutJournal??frontierExpeditionJournals[0]??frontierProgressJournal)?.refresh());
     if(!readPlayer()){
       if(lanterncapAction)lanterncapAction.hidden=true;
       return;

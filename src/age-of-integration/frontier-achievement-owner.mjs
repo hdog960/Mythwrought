@@ -1,3 +1,5 @@
+import { frontierAchievementLedger, frontierAchievementOperation, frontierAchievementSource as achievementSource }
+  from '../duplicative-rpg/receipts.mjs';
 import { frontierAchievements } from '../veilreach-expansion/frontier-achievements.mjs';
 import { frontierProgressAchievements, proposeFrontierAchievement } from '../veilreach-expansion/frontier-progress-achievements.mjs';
 import { openGameplayTransactions } from './gameplay-transactions.mjs';
@@ -12,7 +14,6 @@ import { frontierEncounterProfiles } from '../veilreach-expansion/frontier-encou
 
 const actorId = 'player:veilreach';
 const generation = 'adventure:frontier-achievements';
-const achievementSource = 'adventure:achievement:claim';
 const initial = '[]';
 const gatheringGeneration = 'frontier-survival-v1';
 const mineralAward = 'veilreach:achievement:weathered-seams';
@@ -49,6 +50,8 @@ const definitions = [...frontierAchievements, ...frontierProgressAchievements]
     isFrontierLandmarkAward(definition.id) || isFrontierFaunaAward(definition.id) || isScenarioAward(definition) ||
     isEncounterAward(definition));
 const definitionById = new Map(definitions.map(definition => [definition.id, definition]));
+const lifetimeQuestAwards = frontierAchievements.filter(({ requires }) => requires[0].kind === 'quest-settled');
+const lifetimeQuestAwardById = new Map(lifetimeQuestAwards.map(definition => [definition.id, definition]));
 
 function gatheringReference(definition, field, rows) {
   if (!Array.isArray(rows)) return null;
@@ -82,10 +85,12 @@ function sourceRevision(reference) {
 }
 
 export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent, readQuestSettlement, readResources,
-  readDungeonSettlement, readRoutes, readLandmarks, readFauna, readScenario, readEncounters }) {
+  readDungeonSettlement, readRoutes, readLandmarks, readFauna, readScenario, readEncounters, temporalCapture }) {
   const base = world.base ?? world;
   const profileId = base.generationProfile?.generator;
   if (!profileId || !base.celestialFrontierGate || !isCurrent()) return null;
+  const activeDefinitions = temporalCapture ? lifetimeQuestAwards : definitions;
+  const activeById = temporalCapture ? lifetimeQuestAwardById : definitionById;
   const scope = { worldId: 'world:' + base.seed, profileId, generation };
   const actorScope = { ...scope, actorId };
   const readContext = () => ({ ...actorScope, mode: 'survival', active: isCurrent(), writable: isCurrent() });
@@ -254,8 +259,8 @@ export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent
 
   function decodeState(raw) {
     const ids = JSON.parse(raw);
-    return Array.isArray(ids) && ids.length <= definitions.length && new Set(ids).size === ids.length &&
-      ids.every(id => definitionById.has(id)) ? ids : null;
+    return Array.isArray(ids) && ids.length <= activeDefinitions.length && new Set(ids).size === ids.length &&
+      ids.every(id => activeById.has(id)) ? ids : null;
   }
 
   function matchesRequest(request, definition, reference, index) {
@@ -266,9 +271,10 @@ export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent
   }
 
   const owner = await openGameplayTransactions({ indexedDB, scope, readContext,
-    canInitialize: isCurrent, initialState: initial, validateState: raw => Boolean(decodeState(raw)),
+    canInitialize: () => isCurrent() && (!temporalCapture || temporalCapture.session.canonicalRevision(frontierAchievementLedger) === 0),
+    initialState: initial, validateState: raw => Boolean(decodeState(raw)),
     plan(request, before) {
-      const ids = decodeState(before), definition = definitionById.get(request.attemptId);
+      const ids = decodeState(before), definition = activeById.get(request.attemptId);
       if (!definition || ids.includes(definition.id)) return null;
       const reference = proposal(definition);
       if (!matchesRequest(request, definition, reference, ids.length)) return null;
@@ -276,12 +282,21 @@ export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent
     },
   });
 
+  const temporalAchievement = temporalCapture && {
+    owner, ledger: frontierAchievementLedger,
+    map(evidence, receipt, ownerState) {
+      const ids = decodeState(ownerState);
+      if (ids?.at(-1) !== receipt.claim) throw Error('Frontier achievement differs from the accepted owner state');
+      return { domain: 'quest', operation: frontierAchievementOperation, outcome: { achievementId: receipt.claim, evidence } };
+    },
+  };
   let awarded = new Map(), pending = false;
   async function refresh() {
     const snapshot = await owner.snapshot();
     if (!snapshot.ok) return false;
     const { state, receipts } = JSON.parse(snapshot.raw), ids = decodeState(state);
-    if (!ids || receipts.length !== ids.length) return false;
+    if (!ids || receipts.length !== ids.length ||
+        temporalAchievement && temporalCapture.session.canonicalRevision(frontierAchievementLedger) !== receipts.length) return false;
     const recovered = new Map();
     for (const [index, receipt] of receipts.entries()) {
       const definition = definitionById.get(ids[index]);
@@ -309,6 +324,7 @@ export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent
   try {
     const read = await owner.read();
     if (!read.ok && read.reason === 'missing-profile') await owner.initialize();
+    if (temporalAchievement) await temporalCapture.recoverOwner(temporalAchievement);
     if (!await refresh()) throw Error('Frontier achievements could not be recovered');
   } catch (error) {
     owner.close();
@@ -318,12 +334,12 @@ export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent
   return Object.freeze({
     read() {
       if (!isCurrent()) return [];
-      return definitions.filter(definition => awarded.has(definition.id) &&
+      return activeDefinitions.filter(definition => awarded.has(definition.id) &&
         awarded.get(definition.id) === JSON.stringify(proposal(definition)));
     },
     advance() {
-      if (pending || !isCurrent()) return null;
-      for (const definition of definitions) {
+      if (pending || !isCurrent() || temporalCapture?.inputBlocked) return null;
+      for (const definition of activeDefinitions) {
         if (awarded.has(definition.id)) continue;
         const reference = proposal(definition);
         if (!reference) continue;
@@ -331,7 +347,9 @@ export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent
           expectedRevision: awarded.size, sourceRevision: sourceRevision(reference),
           evidence: JSON.stringify(reference) };
         pending = true;
-        return owner.commit(request).catch(() => owner.recover(request)).then(async result => {
+        const commit = temporalAchievement ? temporalCapture.commitOwner(temporalAchievement, request) :
+          owner.commit(request).catch(() => owner.recover(request));
+        return commit.then(async result => {
           const loaded = await refresh();
           return loaded && result.ok && !result.replayed ? definition : null;
         }).finally(() => { pending = false; });

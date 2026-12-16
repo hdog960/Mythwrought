@@ -265,7 +265,9 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   const bearingColumns = new Map();
   // Layout reservations change between candidates. The clearance cache covers
   // only source cells and is discarded with this revision-checked survey.
-  const woodlandClearance = exactVillage && site.biome === 'enchanted-forest' ? createPlotClearanceCache(world) : undefined;
+  const reusePlotClearance = site.biome === 'enchanted-forest' || site.biome === 'temperate' &&
+    !adaptEntranceTerrain && !adaptFootingTerrain && !adaptFootprintTerrain;
+  const plotClearance = exactVillage && reusePlotClearance ? createPlotClearanceCache(world) : undefined;
   const sampleBearing = observeBearingColumn ?? readSettlementPlotBearing;
   const bearingColumnAt = (x, z) => {
     const key = x + ',' + z;
@@ -353,7 +355,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
       let exit;
       const search = scanHearthPlot(world, site, entry.placement,
         (_contract, pose, terrain) => planFor(entry, pose, terrain), site.classification, {
-          ...options, isReserved: reservedPlot, bearingColumnAt, clearance: woodlandClearance,
+          ...options, isReserved: reservedPlot, bearingColumnAt, clearance: plotClearance,
           adaptEntranceTerrain, adaptFootingTerrain, adaptFootprintTerrain,
           ...(adaptFootingTerrain || adaptFootprintTerrain ?
             { maxGradeCells: maxSettlementFootingFills - plots.reduce(plannedFootingCells, 0) } : {}),

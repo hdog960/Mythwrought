@@ -36,6 +36,9 @@ export function immutableJSON(value, depth = 0) {
 const DOMAINS = new Set(['gather', 'construct', 'destroy', 'farm', 'craft', 'storage',
   'combat', 'boss', 'magic', 'civilization', 'explore', 'quest', 'equip', 'survival']);
 const QUEST_STATES = new Set(['active', 'ready', 'completed']);
+export const frontierAchievementSource = 'adventure:achievement:claim';
+export const frontierAchievementLedger = 'gi2:adventure:frontier-achievements';
+export const frontierAchievementOperation = 'frontier-quest-achievement';
 
 function slotChanges(value) {
   if (!Array.isArray(value)) throw new Error('Invalid recorded slots');
@@ -57,6 +60,10 @@ export function receipt(value) {
       (!textId(value.outcome?.questId) || !QUEST_STATES.has(value.outcome.progress?.status) ||
        !tick(value.outcome.progress.stage) || !value.provenance))
     throw new Error('Invalid canonical quest progress');
+  if (value.operation === frontierAchievementOperation &&
+      (value.domain !== 'quest' || !textId(value.outcome?.achievementId) ||
+       value.provenance?.ledger !== frontierAchievementLedger))
+    throw new Error('Invalid canonical Frontier achievement');
   if (value.provenance !== undefined && (!textId(value.provenance?.ledger) ||
       !tick(value.provenance.revision) || value.provenance.revision === 0 ||
       !['actor','source','sourceRevision','attempt','claim'].every(key => textId(value.provenance[key]))))

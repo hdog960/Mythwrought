@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import test from 'node:test';
+import {openFrontierAchievementOwner} from '../src/age-of-integration/frontier-achievement-owner.mjs';
+import {frontierAchievementLedger} from '../src/duplicative-rpg/receipts.mjs';
 import {GAMEPLAY_DB, GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
 import {openNeedlewalkRegister} from '../src/age-of-integration/needlewalk-register.mjs';
 import {openNeedleSettles, openReadingNeedle, openSealedRegister, readingNeedleQuest, sealedRegisterQuest, settlesNeedleQuest}
@@ -52,12 +54,12 @@ test('Original Needlewalk finale binds the actual Register and chamber to the Re
   const progress = id => slot.session.actorState(id)?.quests?.get(sealedRegisterQuest.id) ?? null;
   const readLedger = generation => databases.get('mythwrought-duplicative-rpg-life-v1:' + seed + ':1:' + GAMEPLAY_DB)
     .get(GAMEPLAY_STORE).get(JSON.stringify(JSON.stringify(['world:' + seed, generator, generation])));
-  let slot, register, reading, sealed, settles, gathering, aim, hideChamberDuringSettlement = false, settledChamberReads = 0;
+  let slot, register, reading, sealed, settles, achievements, gathering, aim, hideChamberDuringSettlement = false, settledChamberReads = 0;
   const priorFrame = Object.getOwnPropertyDescriptor(globalThis, 'requestAnimationFrame');
   Object.defineProperty(globalThis, 'requestAnimationFrame', {configurable: true, value: callback => setImmediate(callback)});
   function closeOwners() {
-    settles?.dispose(); sealed?.dispose(); reading?.dispose(); register?.dispose(); gathering?.dispose();
-    settles = sealed = reading = register = gathering = null;
+    achievements?.dispose(); settles?.dispose(); sealed?.dispose(); reading?.dispose(); register?.dispose(); gathering?.dispose();
+    achievements = settles = sealed = reading = register = gathering = null;
   }
   const close = () => {closeOwners(); slot?.close();};
   const resident = (x, _y, z) => slot.session.view().hasColumn(x, z);
@@ -86,6 +88,12 @@ test('Original Needlewalk finale binds the actual Register and chamber to the Re
   const openSettles = () => openNeedleSettles(ports(), () => sealed?.status() === 'completed',
     () => register.adventureEvidence(), () => gathering.adventureEvidence());
   const endingProgress = id => slot.session.actorState(id)?.quests?.get(settlesNeedleQuest.id) ?? null;
+  const earned = id => slot.session.actorState(id)?.achievements;
+  const awardId = 'veilreach:achievement:a-steady-reading';
+  const awardScope = 'adventure:frontier-achievements';
+  const openAchievements = () => openFrontierAchievementOwner({...ports(), readQuestSettlement(id) {
+    return id === settlesNeedleQuest.id ? settles?.settlementEvidence() : null;
+  }});
   const arrive = ({x, feet: y, z, yaw = 0}) => {
     slot.session.arrive(slot.session.clock + 10000, 'overworld', {x, y, z, yaw, pitch: 0});
     assert.ok(readPlayer().onGround);
@@ -283,10 +291,37 @@ test('Original Needlewalk finale binds the actual Register and chamber to the Re
     assert.deepEqual(register.read().openDoors, ['concealed-stone']);
     assert.equal(readLedger(scope), sealedBytes);
     assert.equal(readLedger(original.door.request.sourceRevision), registerBytes);
-    closeOwners();
+    const awardTime = finish + 5000;
+    slot.session.advanceTo(awardTime);
+    achievements = await openAchievements();
+    assert.deepEqual(achievements.read(), []);
+    assert.equal((await achievements.advance()).id, awardId);
+    assert.equal(achievements.advance(), null);
+    assert.deepEqual(achievements.read().map(({id}) => id), [awardId]);
+    assert.deepEqual(earned(1), new Set([awardId]));
+    assert.equal(slot.session.canonicalRevision(frontierAchievementLedger), 1);
+    const awardBytes = readLedger(awardScope);
+    const [awarded] = JSON.parse(awardBytes).receipts;
+    assert.equal(awarded.claim, awardId);
+    assert.equal(awarded.request.sourceRevision, endingScope + ':5');
+    assert.deepEqual(JSON.parse(awarded.outcome), {questId: settlesNeedleQuest.id, sourceGeneration: endingScope,
+      revision: 5, claim: settlesNeedleQuest.id + ':complete', requirements: [endingScope + ':5']});
+    await slot.save();
+    close();
+    slot = await openStockDuplicativeWorld(stock);
+    assert.deepEqual(earned(1), new Set([awardId]));
+    assert.equal(readLedger(awardScope), awardBytes);
     slot.session.advanceTo(finish + 10000);
     await slot.endLife('fall');
     while (!slot.session.advanceTo(finish, {eventBudget: 1024}).reached) {}
+    assert.equal(earned(1), undefined);
+    while (!slot.session.advanceTo(awardTime, {eventBudget: 1024}).reached) {}
+    assert.deepEqual(earned(1), new Set([awardId]));
+    assert.equal(earned(2), undefined);
+    assert.equal(slot.session.canonicalRevision(frontierAchievementLedger), 0);
+    achievements = await openAchievements();
+    assert.deepEqual(achievements.read(), []);
+    assert.equal(achievements.advance(), null);
     assert.equal(slot.session.player.id, 2);
     assert.deepEqual(progress(1), completed);
     assert.equal(progress(2), null);
@@ -302,6 +337,9 @@ test('Original Needlewalk finale binds the actual Register and chamber to the Re
     assert.equal(endingProgress(2), null);
     assert.deepEqual(slot.session.actorState(1).inventory.get('artifice:material:frontier-spirit-level-bearing'), {count: 1});
     assert.equal(slot.session.actorState(2).inventory.has('artifice:material:frontier-spirit-level-bearing'), false);
+    assert.deepEqual(earned(1), new Set([awardId]));
+    assert.equal(earned(2), undefined);
+    assert.equal(readLedger(awardScope), awardBytes);
     assert.equal(readLedger('frontier-survival-v1'), artificeBytes);
     assert.equal(readLedger(endingScope), endingBytes);
     assert.equal(readLedger(scope), sealedBytes);
