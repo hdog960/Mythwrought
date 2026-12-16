@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
+import { join } from 'node:path';
+import { paidVillageRecovery, settlementLedger } from './helpers/civ-ordinary-paid-recovery.mjs';
 import { originalDesertHearthWorkplaces } from '../assets/civilization/ordinary-desert-production/hearth-workplaces.mjs';
 import { overlandStops, walkStockStop, walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
@@ -118,28 +120,19 @@ const report = { seed, generator, approach: route.approach, routeSha256: route.r
 const wait = (fn, arg, timeout = 120000) => page.waitForFunction(fn, arg, { timeout, polling: 90 });
 const pose = () => page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
 const village = () => page.evaluate(() => window.__mythwroughtTest.ordinaryVillageAcceptance());
+const visualDirectory = process.env.CIV_ORDINARY_VISUAL_DIR;
+async function captureServiceView(id) {
+  if (!visualDirectory) return;
+  const frames = Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
+  await wait(frames => Number(document.querySelector('#scene').dataset.renderedFrames) >= frames + 2, frames);
+  const file = id + '.png';
+  const bytes = await page.screenshot({path: join(visualDirectory, file)});
+  (report.visuals ??= []).push({file, sha256: createHash('sha256').update(bytes).digest('hex'), pose: await pose()});
+}
 const phase = () => page.locator('#scene').getAttribute('data-ordinary-village-phase');
 const placedReceipts = identity => page.evaluate(async identity => {
   const { inspectCombinedVillagePlacement } = await import('/src/civilization/service-placement.mjs');
   return inspectCombinedVillagePlacement({ indexedDB, identity, isCurrent: () => true, includePaving: true });
-}, identity);
-const settlementLedger = identity => page.evaluate(async identity => {
-  const [{ combinedVillagePlacementScope }, { GAMEPLAY_DB, GAMEPLAY_STORE }, { V8_STORAGE_PREFIX }] = await Promise.all([
-    import('/src/civilization/service-placement.mjs'), import('/src/age-of-integration/gameplay-transactions.mjs'),
-    import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'),
-  ]);
-  const { worldId, profileId, generation } = combinedVillagePlacementScope(identity);
-  return new Promise((resolve, reject) => {
-    const opened = indexedDB.open(V8_STORAGE_PREFIX + GAMEPLAY_DB);
-    opened.onerror = () => reject(opened.error);
-    opened.onsuccess = () => {
-      const database = opened.result;
-      const transaction = database.transaction(GAMEPLAY_STORE);
-      const read = transaction.objectStore(GAMEPLAY_STORE).get(JSON.stringify([worldId, profileId, generation]));
-      transaction.oncomplete = () => { database.close(); resolve(read.result); };
-      transaction.onabort = () => { database.close(); reject(transaction.error); };
-    };
-  });
 }, identity);
 async function followGroundPoint(point) {
   const initial = await phase();
@@ -397,6 +390,7 @@ try {
     await wait(id => document.querySelector('#scene').dataset.ordinaryVillageDiscovered === id, mapId);
     await verifyMap(mapId, report.liveVillage.name);
     report.mapDiscovery = { site: expectedSite, mapId, label: report.liveVillage.name };
+    await captureServiceView('ordinary-village-road');
   }
   if (exterior && doorway) {
     assert.ok(street);
@@ -429,7 +423,7 @@ try {
       await panel.getByRole('button', { name: 'Confirm trade', exact: true }).tap();
       await panel.getByText('Trade confirmed.', { exact: true }).waitFor();
       await panel.getByRole('button', { name: 'Close', exact: true }).tap();
-      return JSON.parse(await settlementLedger(identity));
+      return JSON.parse(await settlementLedger(page, identity));
     }
     const bought = await trade('Buy', 120), boughtState = JSON.parse(bought.state);
     assert.equal(boughtState.inventory.stock['artifice:material:dry-twig'], 1);
@@ -440,6 +434,7 @@ try {
     assert.deepEqual(sold.receipts.slice(0, bought.revision), bought.receipts);
     assert.equal(sold.receipts.filter(receipt => receipt.request.source === 'civ:commerce:action').length, 2);
     report.merchant = { bought: boughtState.merchantAccount, sold: soldState.merchantAccount };
+    await captureServiceView('redwash-original-counter');
   }
   if (barn) {
     async function walkWorkplace(leg, field) {
@@ -471,7 +466,7 @@ try {
     await panel.getByRole('button', { name: 'Confirm trade', exact: true }).tap();
     await panel.getByText('Trade confirmed.', { exact: true }).waitFor();
     await panel.getByRole('button', { name: 'Close', exact: true }).tap();
-    const bought = JSON.parse(await settlementLedger(identity));
+    const bought = JSON.parse(await settlementLedger(page, identity));
     const state = JSON.parse(bought.state);
     assert.equal(state.inventory.stock['artifice:material:threshed-grain'], 1);
     const wallet = state.merchantAccount.wallet;
@@ -490,6 +485,7 @@ try {
     assert.equal(grain.quantity, grain.cycle);
     assert.equal(account.stock, grain.quantity - 1);
     report.barn = { worker: barnStatus, grain, inventory: state.inventory, account: { ...account, wallet } };
+    await captureServiceView('datewind-grain-shelter');
     if (bath) {
       report.stage = 'ordinary walk to Saffron Court warm room';
       await walkWorkplace(bath, 'bathStops');
@@ -503,6 +499,7 @@ try {
       const bathMapId = settlementLandmarkId(expectedSite, 'saffron-court-bathhouse');
       await verifyMap(bathMapId, 'Saffron Court Bathhouse');
       report.bath = { attendant, bathMapId, label: 'Saffron Court Bathhouse' };
+      await captureServiceView('saffron-court-warm-room');
     } else {
       assert.deepEqual(guestRooms.scope, identity);
       assert.deepEqual([guestRooms.placementSha256, guestRooms.pavingSha256], [receipts.placementSha256, receipts.pavedStageSha256]);
@@ -529,7 +526,7 @@ try {
       await offer.getByLabel('Guest room').selectOption(room.room);
       await offer.getByRole('button', { name: 'Rent room for 120 coins' }).tap();
       await wait(() => document.querySelector('#status').textContent === 'Room rented. Rest at your guest bed.');
-      const paidLedger = JSON.parse(await settlementLedger(identity));
+      const paidLedger = JSON.parse(await settlementLedger(page, identity));
       const paidState = JSON.parse(paidLedger.state);
       assert.equal(paidState.merchantAccount.wallet, wallet - 120);
       assert.equal(paidState.lodging.stay.binding.room, room.room);
@@ -544,7 +541,7 @@ try {
       const rest = page.getByRole('button', { name: 'Rest in rented room' });
       await rest.tap();
       await wait(() => document.querySelector('#status').textContent === 'You rest in the west guest room.');
-      const restedLedger = JSON.parse(await settlementLedger(identity));
+      const restedLedger = JSON.parse(await settlementLedger(page, identity));
       const restedState = JSON.parse(restedLedger.state);
       assert.equal(restedLedger.receipts.at(-1).request.source, 'civ:lodging:rest');
       assert.deepEqual(restedState.lodging, { funds: 120, stay: null });
@@ -563,14 +560,18 @@ try {
     if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
     await page.locator('#save').tap();
     await page.getByText('World edits verified and saved', { exact: true }).waitFor();
-    const ledger = await settlementLedger(identity);
+    const ledger = await settlementLedger(page, identity);
     const markers = await village();
+    if (report.bath && report.barn && report.merchant) {
+      report.savedCitizens = markers.citizens.toSorted();
+      report.paidRecovery = await paidVillageRecovery(page, identity, [mapId, report.bath.bathMapId], ledger);
+    }
     const cold = await page.reload({ waitUntil: 'domcontentloaded' });
     assert.ok(cold.fromServiceWorker());
     await wait(completeResidence, { minimumCitizens, residents, cold: true }, 180000);
     assert.equal(await page.evaluate(() => navigator.onLine), false);
     assert.deepEqual((await village()).citizens.toSorted(), markers.citizens.toSorted());
-    assert.equal(await settlementLedger(identity), ledger);
+    assert.equal(await settlementLedger(page, identity), ledger);
     const reopened = await placedReceipts(identity);
     for (const field of ['receipt', 'paving', 'placementSha256', 'pavedStageSha256']) {
       assert.deepEqual(reopened[field], receipts[field]);
