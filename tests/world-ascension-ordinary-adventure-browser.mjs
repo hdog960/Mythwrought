@@ -48,7 +48,15 @@ if(spawnCourse){
     [fullDescent.seed,fullDescent.generator,fullDescent.surface]);
 }
 let mimicStage;
-if(linkedMimic)assert.ok(mimicCourse,'The linked encounter requires the exact source-to-bridge course');
+let mimicKeyCourse;
+if(linkedMimic){
+  assert.ok(mimicCourse,'The linked encounter requires the exact source-to-bridge course');
+  const receipt=await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-16/business-v1260-linked-mimic-k0-native-continuation.json',import.meta.url));
+  assert.equal(sha(receipt),'637befc5d520b54232950fc5f6499d8799154b16e27613965f874bd3780f3cc1');
+  mimicKeyCourse=JSON.parse(receipt);
+  assert.deepEqual([mimicKeyCourse.seed,mimicKeyCourse.generator,mimicKeyCourse.courseSha256],
+    [mimicCourse.seed,mimicCourse.generator,mimicCourse.courseSha256]);
+}
 if(mimicCourse){
   assert.ok(spawnCourse&&rotatedSurface&&!mineOriginalScenery);
   const {seed,generator,dungeon,originalRoom,result,courseSha256}=mimicCourse;
@@ -342,8 +350,28 @@ async function walkOriginalBridgeCourse(hub){
   let cursor=[start.x-.5,start.feet,start.z-.5], visited=[];
   for(const step of result.course){
     if(step.kind==='walk'){
-      visited.push(...await walkGroundedCourse([cursor,step.point]));
-      cursor=step.point;
+      const previous=stages.at(-1);
+      const rearm=mimicKeyCourse?.stage.manifestSha256===mimicStage.manifestSha256&&
+        previous?.kind==='key'&&previous.id==='k0'&&previous.revision===5&&
+        JSON.stringify(mimicKeyCourse.stops.at(-1).point)===JSON.stringify(step.point);
+      if(rearm)assert.deepEqual(cursor,[843,-146,99],'The native k0 control requires its original grounded corridor');
+      const points=rearm?mimicKeyCourse.stops.map(({point})=>point):[step.point];
+      const inputTrace=rearm?(report.bridgeApproach.postKeyTrustedStops=[]):null;
+      for(const point of points){
+        const observation=inputTrace&&{point,startedAtMs:performance.now()};
+        if(observation){
+          inputTrace.push(observation);
+          observation.foreground=await page.evaluate(()=>document.hasFocus()&&!document.hidden);
+        }
+        const leg=await walkGroundedCourse([cursor,point]);
+        visited.push(...leg);
+        cursor=point;
+        if(observation){
+          observation.elapsedMs=performance.now()-observation.startedAtMs;
+          observation.stance=leg.at(-1).stance;
+          await saveReport();
+        }
+      }
       continue;
     }
     assert.ok(step.kind==='observe'||Object.hasOwn(buttons,step.kind));
