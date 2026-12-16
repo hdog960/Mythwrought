@@ -13,6 +13,7 @@ import { settlementLandmarkId } from '../../src/civilization/settlement-identity
 import { originalSettlementBuildingCount, representedSettlementFunctions } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { chunkCoord } from '../../src/voxel.mjs';
 import { verifyDesertCity } from './audit-production-desert-city.mjs';
+import { overlandStops } from '../../tests/helpers/aetherwilds-stock-walk.mjs';
 
 async function readEvidenceBytes(input, { file, sha256, date }) {
   assert.equal(file, basename(file));
@@ -163,6 +164,62 @@ async function verifyRegionalVillage(row, installed, entry, evidence) {
   assert.deepEqual(shelter.errors, []);
   assert.ok(shelter.exactOfflineOwnership && shelter.untamedRefused && shelter.cow.entityId === shelter.recoveredId);
   return ['groundStops', 'barnStops', ...(bathing ? ['bathStops'] : ['lodgingStops', 'guestStops']), 'stableStops'];
+}
+
+async function verifyResumedRegionalApproach(row, installed, entry, journeys, evidence, evidenceBytes) {
+  const [priorBytes, approach, service] = await Promise.all([
+    evidenceBytes(entry.exploration), evidence(entry.approach), evidence(entry.serviceRoutes),
+  ]);
+  const prior = JSON.parse(priorBytes), { priorSha256, previouslyVerifiedStops, grounded } = installed.serviceResume;
+  const { seed, generator, site, placementSha256, pavingSha256 } = row;
+  const scope = { seed, generator, site: site.id }, stages = { placement: placementSha256, paving: pavingSha256 };
+  const digest = route => createHash('sha256').update(JSON.stringify(route)).digest('hex');
+  assert.equal(createHash('sha256').update(priorBytes).digest('hex'), priorSha256);
+  assert.equal(prior.stage, 'stock exploration and exact production placement verified');
+  assert.deepEqual(prior.errors, []);
+  assert.deepEqual([prior.scope, prior.release, prior.spawn], [scope, installed.release, installed.stockSpawn]);
+  assert.deepEqual([prior.live.site, prior.live.name, prior.live.phase], [scope, installed.liveVillage.name, 'placed']);
+  assert.deepEqual([prior.cold.live.site, prior.cold.live.name, prior.cold.live.phase], [scope, prior.live.name, 'reopened']);
+  assert.equal(prior.cold.offline, true);
+  assert.deepEqual(prior.live.citizens, installed.liveVillage.citizens);
+  assert.deepEqual(prior.cold.live.citizens, prior.live.citizens);
+  assert.deepEqual([prior.placementSha256, prior.pavingSha256, prior.cold.placement, prior.cold.paving],
+    [placementSha256, pavingSha256, placementSha256, pavingSha256]);
+  assert.ok(row.verifiedHomes.every(home => prior.live.citizens.includes(home.id)));
+  assert.deepEqual([approach.seed, approach.generator, approach.approach.site], [seed, generator, site.id]);
+  assert.ok(approach.terrainAndPack2Exact && approach.forward.ok && approach.reverse.ok);
+  assert.equal(digest(approach.route), approach.routeSha256);
+  const [spawnX, spawnY, spawnZ] = approach.route[0];
+  assert.deepEqual([prior.spawn.x, prior.spawn.feet, prior.spawn.z], [spawnX + .5, spawnY, spawnZ + .5]);
+
+  assert.deepEqual(service.scope, scope);
+  assert.equal(service.routes.length, journeys.length);
+  const prefixLength = approach.route.length;
+  assert.deepEqual(service.routes[0].route.slice(0, prefixLength), approach.route);
+  const verifyStops = (observed, expected) => {
+    assert.deepEqual(observed.map(stop => stop.point), expected);
+    assert.ok(observed.every(({ point: [x, feet, z], reached }) =>
+      reached.seed === seed && reached.onGround && !reached.creative &&
+      Math.abs(reached.feet - feet) < .045 && Math.hypot(reached.x - x, reached.z - z) < .14));
+  };
+  verifyStops(prior.groundStops, overlandStops(approach.route, []));
+  assert.ok(previouslyVerifiedStops > 0);
+  assert.equal(previouslyVerifiedStops, prior.groundStops.length);
+  const endpoint = prior.groundStops.at(-1).reached;
+  assert.ok(grounded.seed === seed && grounded.onGround && !grounded.creative &&
+    Math.abs(grounded.feet - endpoint.feet) < .045 && Math.hypot(grounded.x - endpoint.x, grounded.z - endpoint.z) < .125);
+
+  for (const [i, leg] of service.routes.entries()) {
+    assert.deepEqual(leg.scope, scope);
+    assert.deepEqual(leg.stages, stages);
+    assert.ok(leg.terrainAndPack2Exact && leg.forward.ok && leg.reverse.ok);
+    assert.equal(digest(leg.route), leg.routeSha256);
+    if (i) assert.deepEqual(leg.route[0], service.routes[i - 1].route.at(-1));
+    const first = i ? 0 : prefixLength - 1;
+    const paved = leg.pavingStops.filter(index => index >= first).map(index => ({ p: leg.route[index] }));
+    verifyStops(journeys[i], overlandStops(leg.route.slice(first), paved));
+  }
+  return prior.groundStops;
 }
 
 const verifiers = {
@@ -335,6 +392,11 @@ export async function auditOrdinarySettlementAcceptance(index, input) {
     assert.deepEqual(installed.mapDiscovery, { site: entry.site, mapId: settlementLandmarkId(entry.site), label: installed.liveVillage.name });
     assert.ok(Object.hasOwn(verifiers, entry.contract));
     const journeys = (await verifiers[entry.contract](row, installed, entry, evidence)).map(field => installed[field]);
+    if (installed.serviceResume) {
+      assert.equal(verifiers[entry.contract], verifyRegionalVillage);
+      const approach = await verifyResumedRegionalApproach(row, installed, entry, journeys, evidence, evidenceBytes);
+      journeys.unshift(approach);
+    }
     qualify(row, installed.liveVillage.name, citizens.size, journeys);
   }
 
