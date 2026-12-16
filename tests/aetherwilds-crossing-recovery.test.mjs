@@ -5,11 +5,11 @@ import test from 'node:test';
 import { settledCrossingDestination } from '../src/aetherwilds/crossing.mjs';
 import { DuplicativeSession } from '../src/duplicative-rpg/session.mjs';
 import { openStockDuplicativeWorld } from '../src/duplicative-rpg/stock-world.mjs';
-import { PHYSICAL_LAYER_COUNT } from '../src/world-height.mjs';
+import { PHYSICAL_LAYER_COUNT, runtimeSectionForY } from '../src/world-height.mjs';
 import { gameplayTransition } from '../src/age-of-integration/gameplay-transactions.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../src/pack2-world.mjs';
-import { BLOCK, collides } from '../src/voxel.mjs';
+import { BLOCK, CHUNK_SIZE, chunkCoord, collides } from '../src/voxel.mjs';
 import { createAetherwildsArrival } from '../src/world-ascension/aetherwilds-arrival.mjs';
 import { createAetherwildsCrossingOwner } from '../src/world-ascension/aetherwilds-crossing-owner.mjs';
 import { createAetherwildsHealthHost, validAetherwildsHealth } from '../src/world-ascension/aetherwilds-health-owner.mjs';
@@ -29,6 +29,26 @@ test('the original pair can recover a return interrupted by canonical health', a
   const actorId = canonical.receipts.at(-1).request.actorId;
   const base = new FourRegionWorld(seed, fourRegionProfile(seed, generator));
   const main = new Pack2LiveWorld(base), wilds = createAetherwildsArrival(seed, { generator });
+  const arrivalSection = runtimeSectionForY(wilds.arrival.feet);
+  const ordinaryMesh = wilds.meshChunk(-123, -127, arrivalSection);
+  assert.equal(createHash('sha256').update(Buffer.from(ordinaryMesh.buffer)).digest('hex'),
+    'ab5dd3d661aa868d56dc8c66b68827f31f455fa48c284bc6658043b2efa63cc3');
+  const seamX = -122 * CHUNK_SIZE, seamZ = Math.floor(wilds.arrival.z);
+  const nearColumn = (x, z) => x === seamX - 1 && z === seamZ;
+  const bothColumns = (x, z) => (x === seamX - 1 || x === seamX) && z === seamZ;
+  const seamTriangles = vertices => {
+    let count = 0;
+    for (let i = 0; i < vertices.length; i += 27) {
+      if ([vertices[i], vertices[i + 9], vertices[i + 18]].every(x => x === seamX)) count++;
+    }
+    return count;
+  };
+  assert.equal(wilds.meshChunk(-122, -127, arrivalSection, undefined, nearColumn).length, 0);
+  assert.ok(wilds.meshChunk(-122, -127, arrivalSection, undefined, bothColumns).length > 0);
+  const exposed = wilds.meshChunk(-123, -127, arrivalSection, undefined, nearColumn);
+  const joined = wilds.meshChunk(-123, -127, arrivalSection, undefined, bothColumns);
+  const exposedFaces = seamTriangles(exposed), joinedFaces = seamTriangles(joined);
+  assert.ok(exposedFaces > joinedFaces);
   const terrainBefore = JSON.stringify(main.save());
   assert.equal(base.aetherwildsGatewaySite.id, fixture.site);
   const pair = aetherwildsRodPair(base.aetherwildsGatewaySite, wilds.arrival);
@@ -210,12 +230,34 @@ test('the original pair can recover a return interrupted by canonical health', a
     const originalWorld = JSON.stringify(slot.world.save());
     assert.notEqual(support, BLOCK.AIR);
     assert.equal(slot.session.view(realm).get(x, pose.y - 1, z), BLOCK.AIR);
+    const section = runtimeSectionForY(pose.y);
+    const sections = new Map();
+    for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) {
+      const chunk = [chunkCoord(x + dx), chunkCoord(z + dz), section];
+      sections.set(chunk.join(','), chunk);
+    }
+    const chunks = [...sections.values()];
+    const meshes = () => chunks.map(chunk => slot.meshAetherwildsChunk(...chunk));
+    assert.ok(meshes().every(data => data.length === 0));
     slot.session.arrive(10, realm, playerPose(pose));
     assert.ok(slot.step({}));
     assert.equal(slot.movementState().onGround, true);
     assert.equal(slot.world.get(...ground), support);
     assert.equal(slot.world.get(x, pose.y - 1, z), BLOCK.AIR);
     assert.equal(slot.session.view().get(x, pose.y - 1, z), wilds.world.get(x, pose.y - 1, z));
+    const visible = meshes();
+    const occupiedMesh = visible.findIndex(data => data.length > 0);
+    assert.notEqual(occupiedMesh, -1);
+    for (const data of visible) {
+      assert.equal(data.length % 27, 0);
+      for (let i = 0; i < data.length; i += 9) {
+        assert.ok(data[i] >= x - 1 && data[i] <= x + 2);
+        assert.ok(data[i + 2] >= z - 1 && data[i + 2] <= z + 2);
+      }
+    }
+    assert.throws(() => slot.meshAetherwildsChunk(...chunks[occupiedMesh], 0), /native owner budget/);
+    t.diagnostic(JSON.stringify({ ordinaryMeshBytes: ordinaryMesh.byteLength, exposedFaces, joinedFaces,
+      occupiedChunks: chunks, meshBytes: visible.map(data => data.byteLength) }));
     const revision = await slot.save();
     const active = slot.session.player;
     slot.close();
@@ -226,12 +268,14 @@ test('the original pair can recover a return interrupted by canonical health', a
     assert.equal(slot.world.get(x, pose.y - 1, z), BLOCK.AIR);
     assert.equal(slot.session.statistics().materializedColumns, 18);
     assert.equal(slot.session.view().hasColumn(x + 2, z), false);
+    assert.deepEqual(meshes(), visible);
     assert.equal((await slot.editVoxel({})).ok, false);
     assert.equal(await slot.renewFrontierPlants([[x, pose.y - 1, z, BLOCK.WOOD]]), false);
     assert.equal(JSON.stringify(slot.world.save()), originalWorld);
     assert.equal(await slot.recordDamage({ health: 0, amount: 100, down: true }), true);
     assert.deepEqual(slot.session.player, { id: 2, dimension: 'overworld', pose: spawn });
     assert.deepEqual(slot.session.mapCoverage(realm, x, z), { historical: 1, physical: 0 });
+    assert.ok(meshes().every(data => data.length === 0));
     const sealed = slot.session.checkpoint();
     slot.close();
     slot = await openStockDuplicativeWorld(settings);
@@ -241,6 +285,7 @@ test('the original pair can recover a return interrupted by canonical health', a
     assert.equal(slot.session.actorState(1).dimension, realm);
     assert.equal(slot.session.player.dimension, 'overworld');
     assert.deepEqual(slot.session.mapCoverage(realm, x, z), { historical: 1, physical: 1 });
+    assert.deepEqual(meshes(), visible);
     assert.equal(slot.world.get(...ground), support);
     assert.equal(JSON.stringify(slot.world.save()), originalWorld);
   } finally {

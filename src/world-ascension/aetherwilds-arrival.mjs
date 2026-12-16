@@ -239,7 +239,11 @@ export function createAetherwildsArrival(seed, { generator } = {}) {
       getVisual(rod.x, rod.y, rod.z) !== BLOCK.AIR || getVisual(rod.x, rod.y + 1, rod.z) !== BLOCK.AIR)
     throw Error('Original Aetherwilds arrival has no supported body and return rod');
 
-  function meshChunk(cx, cz, section, remainingBytes = UPPER_SECTION_BYTES) {
+  function meshChunk(cx, cz, section, remainingBytes = UPPER_SECTION_BYTES, hasColumn = null) {
+    if (hasColumn !== null && typeof hasColumn !== 'function') throw new TypeError('Invalid Aetherwilds column gate');
+    const visibleCell = hasColumn
+      ? (x, y, z) => hasColumn(x, z) ? getVisual(x, y, z) : BLOCK.AIR
+      : getVisual;
     const cap = Math.min(UPPER_SECTION_BYTES, remainingBytes);
     const { minY, maxY } = runtimeSectionBounds(section);
     const firstX = cx * CHUNK_SIZE;
@@ -247,12 +251,13 @@ export function createAetherwildsArrival(seed, { generator } = {}) {
     const cells = new Map();
     function sample(x, y, z) {
       const key = x + ',' + y + ',' + z;
-      if (!cells.has(key)) cells.set(key, getVisual(x, y, z));
+      if (!cells.has(key)) cells.set(key, visibleCell(x, y, z));
       return cells.get(key);
     }
     const vertices = [];
     for (let x = firstX; x < firstX + CHUNK_SIZE; x++)
-      for (let z = firstZ; z < firstZ + CHUNK_SIZE; z++)
+      for (let z = firstZ; z < firstZ + CHUNK_SIZE; z++) {
+        if (hasColumn && !hasColumn(x, z)) continue;
         for (let y = minY; y <= maxY; y++) {
           const id = sample(x, y, z);
           if (id === BLOCK.AIR) continue;
@@ -281,6 +286,7 @@ export function createAetherwildsArrival(seed, { generator } = {}) {
             }
           }
         }
+      }
     return Float32Array.from(vertices);
   }
 

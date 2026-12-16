@@ -102,7 +102,7 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
   const slot = String(seed);
   const store = await openCheckpointStore(indexedDB, storeName, { existingOnly: !create });
   let world, session, driver, revision, health = 100, pending = null, busy = false, closed = false, first;
-  let openAetherwilds;
+  let openAetherwilds, aetherwildsTerrain;
   let pendingProjection = null, projectRegisterPanel, activeFaunaStrike = null;
   const historicalFaunaStrikes = new Map();
   const openFresh = () => {
@@ -124,6 +124,7 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
   const ports = {
     openSource: source,
     openProjection({ terrain }) {
+      aetherwildsTerrain = undefined;
       activeFaunaStrike = null;
       historicalFaunaStrikes.clear();
       projectRegisterPanel = (outcome, dimension) => projectNeedlewalkPanel({outcome, world, terrain, dimension, changed});
@@ -163,8 +164,8 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
       const { createAetherwildsArrival } = await import('../world-ascension/aetherwilds-arrival.mjs');
       openAetherwilds = identity => {
         if (identity.generator !== generator) throw new Error('Aetherwilds generator differs from the recorded lifetime');
-        const arrival = createAetherwildsArrival(seed, { generator });
-        return { seed, profile: identity.profile, natural: arrival.world.get };
+        aetherwildsTerrain = createAetherwildsArrival(seed, { generator });
+        return { seed, profile: identity.profile, natural: aetherwildsTerrain.world.get };
       };
     }
     const vault = base.celestialFrontierNeedlewalkVault;
@@ -281,6 +282,10 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
           accepted.operation !== frontierFaunaStrikeOperation || !verifyFrontierFaunaStrike(world, accepted.outcome))
         throw Error('Original Wallrunner combat projection was refused');
       activeFaunaStrike = accepted.outcome;
+    },
+    meshAetherwildsChunk(cx, cz, section, remainingBytes) {
+      const view = session.view(AETHERWILDS);
+      return aetherwildsTerrain.meshChunk(cx, cz, section, remainingBytes, view.hasColumn);
     },
     movementState: driver.movementState,
     step(input, budget) {
