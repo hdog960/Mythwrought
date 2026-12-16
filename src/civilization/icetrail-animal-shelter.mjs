@@ -113,6 +113,15 @@ export function inspectRegionalStableShelter(world, plots) {
   return regionalShelters(world, plots).some(shelter => shelter.intact());
 }
 
+/** One signed stable without a settlement owner must retain its entire certified canopy and floor. */
+export function openStandaloneStableShelter(world, plot, isCurrent) {
+  const [shelter] = regionalShelters(world, [plot]);
+  if (!shelter || !isCurrent() || !shelter.intact()) return null;
+  const { id, label, floorY, coveredFootprint } = shelter;
+  return (mob, query) => isCurrent() && shelteredAt(mob, query, floorY, coveredFootprint) &&
+    shelter.intact() && isCurrent() ? { id, label } : null;
+}
+
 export function openRegionalAnimalShelter(world, plots, isCurrent) {
   const shelters = regionalShelters(world, plots);
   return shelters.length ? (mob, query) => {

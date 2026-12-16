@@ -1156,7 +1156,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let committedMobRoster=developmentHost?.canonicalRoster;
   const civCitizens=[...(developmentHost?.citizens??[])];
   let desertCityResidents=[],stockDesertCity=null,stockSettlement=null,nativeFauna=[];
-  let ordinaryStock=[],ordinaryWallGates=[],ordinarySurvey=null,ordinaryDeferred=null,ordinaryCatalog=null,ordinaryProbe=0,ordinarySurveyStarts=0;
+  let ordinaryStock=[],ordinaryShelters=[],ordinaryWallGates=[],ordinarySurvey=null,ordinaryDeferred=null,ordinaryCatalog=null,ordinaryProbe=0,ordinarySurveyStarts=0;
   let ordinaryWorld=null,ordinaryEnabled=false,ordinaryLocations=new Map(),ordinaryRefusals=new Set(),ordinaryLastPlacement=null;
   function readOrdinaryProduction() {
     ordinaryCatalog??=import('./civilization/ordinary-desert-production.mjs')
@@ -1304,7 +1304,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     canvas.dataset.mobWriter='pending';
     mobWriterPending=Promise.resolve(mobWriterPending).then(async()=>{
       if(epoch!==mobWriterEpoch)return;
-      let population=null,settlement=null,ordinary=[],walls=[],enabled=false;
+      let population=null,settlement=null,ordinary=[],shelters=[],walls=[],enabled=false;
       const writer=await openLeasedLiveMobSession({...options,locks:navigator.locks,storage:rawStorage,isolated:true,
         async loadCanonicalRoster(storage,isHeld){
           const result=await readOrdinaryCreatureRoster({indexedDB:databaseFactory,world:ownerWorld,storage,
@@ -1336,7 +1336,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
              index?.sites.some(location=>location.scope.site==='civ:surface-v1:-88:-3:-1'))
             population=await loadReviewedPopulation();
           if(index?.sites.length&&ownerWorld.pack5Layer&&current()){
-            const {openOrdinarySettlement,openOrdinaryCityWallGates}=await import('./civilization/ordinary-desert-village.mjs');
+            const {openOrdinarySettlement,openUnstaffedTownShelter,openOrdinaryCityWallGates}=await import('./civilization/ordinary-desert-village.mjs');
             const opened=(await Promise.all(index.sites.map(async location=>{
               let wallGates,catalog;
               if(settlementClassForSite(location.scope.site)==='city'){
@@ -1346,9 +1346,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
               const verified=await verifyOrdinarySettlementLocation(rawDatabase,location,current);
               const owner=verified?await openOrdinarySettlement(ports,location.scope,{catalog,reviewedPopulation:population,
                 readCatalog:async()=>(await readOrdinaryProduction()).catalog}):null;
-              return owner||wallGates?{location,owner,wallGates}:null;
+              const shelter=verified&&!owner?await openUnstaffedTownShelter(ports,location):null;
+              return owner||shelter||wallGates?{location,owner,shelter,wallGates}:null;
             }))).filter(Boolean);
             ordinary=opened.filter(site=>site.owner);
+            shelters=opened.flatMap(site=>site.shelter?[site.shelter]:[]);
             walls=opened.flatMap(site=>site.wallGates?[site.wallGates]:[]);
           }
           const citizens=[...civCitizens,...ordinary.flatMap(({owner})=>owner.citizens)];
@@ -1404,6 +1406,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       stockDesertCity=population;
       stockSettlement=settlement;
       ordinaryStock=ordinary.map(row=>row.owner);
+      ordinaryShelters=shelters;
       ordinaryWallGates=walls;
       ordinaryWorld=ownerWorld;
       ordinaryDeferred=null;
@@ -1427,6 +1430,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     stockDesertCity=null;
     stockSettlement=null;
     ordinaryStock=[];
+    ordinaryShelters=[];
     ordinaryWallGates=[];
     ordinaryEnabled=false;
     if(mobWriter){
@@ -1549,7 +1553,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           const observation=settlement.readAnimalShelter?.(mob,query);
           if(observation)return observation;
         }
-        return stockSettlement?.readAnimalShelter?.(mob,query)??null;
+        const stock=stockSettlement?.readAnimalShelter?.(mob,query);
+        if(stock)return stock;
+        for(const read of ordinaryShelters){
+          const observation=read(mob,query);
+          if(observation)return observation;
+        }
+        return null;
       }):null;
     const care=alphaPreview&&!g2CreativeEnabled&&!nativeDimension&&!mobRuntimeError?
       mobSession?.ownedAnimalCare(eye(),facing()):null;

@@ -2,7 +2,7 @@ import { originalDesertHearthWorkplaces } from '../../assets/civilization/ordina
 import { openBarnStockCommerce } from './barn-stock-commerce.mjs';
 import { openOrdinaryVillageResidents } from './desert-village-residents.mjs';
 import { openDesertVillageWorkplaces, openVillageWorkplaces } from './desert-village-workplaces.mjs';
-import { openPlacedIcetrailShelter, openRegionalAnimalShelter } from './icetrail-animal-shelter.mjs';
+import { openPlacedIcetrailShelter, openRegionalAnimalShelter, openStandaloneStableShelter } from './icetrail-animal-shelter.mjs';
 import { openCinnabarProduceMarket } from './original-cinnabar-produce.mjs';
 import { hasOriginalBlacksmithHearth } from './original-blacksmith-hearth.mjs';
 import { openDesertLumberyard } from './original-desert-lumberyard.mjs';
@@ -20,6 +20,8 @@ import { openRedwashStockCommerce } from './redwash-stock-commerce.mjs';
 import { openMountainTownLodging } from './regional-town-services.mjs';
 import { inspectCombinedVillagePlacement } from './service-placement.mjs';
 import { settlementClassForSite } from './settlement-identity.mjs';
+import { settlementRegionAt } from './site-discovery.mjs';
+import { VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
 import { openOriginalDesertTemple, openOriginalTemperateVillageTemple } from './settlement-temple.mjs';
 import { openSnowVillageWorkplaces } from './snow-village-workplaces.mjs';
 import { openPlacedSunspireSchool, sunspireSchoolId } from './sunspire-school.mjs';
@@ -59,6 +61,38 @@ export async function openOrdinaryCityWallGates(ports, location, catalog, storag
       !isCurrent()) return null;
   const plots = readVillageCohortPlacements(placed.receipt.request.evidence, placed.receipt.outcome);
   return plots && openPlacedWallGateActuator({ world, storage, catalog, plots, isCurrent });
+}
+
+// Existing placement receipts authenticate the stage digest without retaining its road cells.
+// Each reviewed entry binds that digest to the ordered cells decoded from the signed stage.
+const standaloneTownShelterPaving = new Map([
+  ['90eb4aa0860acc73de1561845f45e1d9dcb9c752a6544788329f36c53c8fade3', '4326163b8dbb6f615dbb1cb9912a902fee190d5aeac1f92b5c678d8ef549109c'],
+]);
+
+/** Read shelter alone. Never add this plot to discovery, population or commerce. */
+export async function openUnstaffedTownShelter(ports, location) {
+  const { scope, placementSha256, pavedStageSha256, roads } = location;
+  const world = ports.getWorld();
+  const current = () => ports.isCurrent() && ports.getWorld() === world;
+  const roadDigest = standaloneTownShelterPaving.get(pavedStageSha256);
+  if (!roadDigest || settlementClassForSite(scope.site) !== 'town' || world?.seed !== scope.seed ||
+      world.base?.generationProfile?.generator !== scope.generator || !roads?.length || !current()) return null;
+  const recordedRoad = JSON.stringify(roads);
+  const { settlementStageDigest } = await import('./combined-settlement-region.mjs');
+  if (await settlementStageDigest(recordedRoad) !== roadDigest || !current()) return null;
+  const placed = await inspectCombinedVillagePlacement({
+    indexedDB: ports.indexedDB, identity: scope, isCurrent: current, includePaving: true,
+  });
+  if (!current() || !placed.paving || placed.placementSha256 !== placementSha256 ||
+      placed.pavedStageSha256 !== pavedStageSha256) return null;
+  const plots = readVillageCohortPlacements(placed.receipt.request.evidence, placed.receipt.outcome);
+  if (plots?.length !== 1 || !plots[0].canonicalId.startsWith('r1:stable:mountain:')) return null;
+  const [x, , z] = plots[0].origin;
+  const region = settlementRegionAt(x, z);
+  if (!region || scope.site !== 'civ:surface-v1:' + [scope.seed, region.regionX, region.regionZ].join(':')) return null;
+  const paving = JSON.parse(recordedRoad).map(cell => cell.split(',').map(Number));
+  const paved = () => current() && paving.every(([x, y, z]) => world.get(x, y, z) === VILLAGE_ROAD_PAVING_ID);
+  return openStandaloneStableShelter(world, plots[0], paved);
 }
 
 /** Attach an actual generated settlement to the existing actor and trade owners. */

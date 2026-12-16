@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
 import {VoxelWorld,collides,BLOCK,BODY_RADIUS,BODY_HEIGHT,chunkCoord} from '../../src/voxel.mjs';
 import {findSafeSpawn} from '../../src/physics.mjs';
 import {sectionForY,sectionWindow,sectionChunkRadius,depthMeshKey,
@@ -74,7 +75,27 @@ test('G2B the physical body is sampled at both height and horizontal chunk bound
  assert.ok(high.every(r=>r.kind==='upper'&&[0,1].includes(r.section)));
  assert.ok(main.includes('physicalBodyRegions({x:p.x,feet:p.y,z:p.z,radius:BODY_RADIUS,height:BODY_HEIGHT})'));
  assert.ok(main.includes('regions.every(r=>{const c=chunks.get(r.key)'));
- assert.ok(main.includes('!!c&&(!!c.buffer||c.section>0&&c.count===0)'));
+ const readiness=main.match(/  function g2Ready\(p\)\{[\s\S]*?\n  \}/)?.[0];
+ assert.ok(readiness);
+ const chunks=new Map(regions.map(({key,kind,section})=>[key,{buffer:{},count:1,section:kind==='upper'?section+1:section}]));
+ const ready=runInNewContext('('+readiness+')',{
+  physicalBodyRegions,chunks,WORLD_MIN_Y,G2_FLIGHT_MAX_FEET:PHYSICAL_MAX_Y+1-BODY_HEIGHT,
+  BODY_RADIUS,BODY_HEIGHT,graphicsLost:false,
+ });
+ const body={x:16,y:19.5,z:0};
+ const surface=regions.find(({kind})=>kind==='surface').key;
+ const upper=regions.find(({kind})=>kind==='upper').key;
+ assert.equal(ready(body),true);
+ chunks.set(surface,{section:0,count:0,styledOpaque:{}});
+ chunks.set(upper,{section:1,count:0});
+ assert.equal(ready(body),true,'styled surface and resident empty upper preserve physical readiness');
+ chunks.set(surface,{section:0,count:0});
+ assert.equal(ready(body),false,'empty surface metadata cannot substitute for an uploaded owner');
+ chunks.set(surface,{section:0,count:0,buffer:{}});
+ chunks.set(upper,{section:1,count:1});
+ assert.equal(ready(body),false,'occupied upper owner still needs an upload');
+ chunks.delete(upper);
+ assert.equal(ready(body),false,'an absent neighbor still blocks motion');
 });
 test('G2B flight refuses unknown physical data rather than assuming empty',()=>{
  assert.ok(main.includes('!collides(world,p.x,p.y,p.z)'));
