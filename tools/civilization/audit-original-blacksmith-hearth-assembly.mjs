@@ -22,8 +22,9 @@ for (const canonicalId of ids) {
   const original = sources.get(canonicalId), { sourceVersion } = inherited.get(canonicalId);
   assert.equal(inherited.get(canonicalId).category, 'blacksmith');
   assert.equal(git('rev-parse', builderHead + ':' + original.sourcePath), original.sourceBlob);
-  const blueprint = await inherited.inspectBlueprint(canonicalId, sourceVersion);
-  assert.equal(authenticatePinnedBlueprint(blueprint, original), sourceVersion);
+  const authored = await inherited.inspectBlueprint(canonicalId, sourceVersion);
+  assert.equal(authenticatePinnedBlueprint(authored, original), sourceVersion);
+  const blueprint = authored.id === canonicalId ? authored : { ...authored, id: canonicalId };
   try {
     const [draft] = getM1Pack4Construction({ resolvePack4BuilderBlueprint }, { blueprints: [blueprint] });
     assert.ok(draft.hearthPhysicalContactCertified && draft.physicalPlan.verticalFlueOpen);
