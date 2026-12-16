@@ -144,7 +144,7 @@ test('unknown redundancy consumes the controller deadline without being called a
 
 test('an observed installation continues through activation without another update request', async () => {
   let candidate, registration, serviceWorker;
-  const { platform, actions } = controlledStage({
+  const { platform, actions, original } = controlledStage({
     onUpdate: state => {
       ({ registration, serviceWorker } = state);
       candidate = new Worker(expected);
@@ -154,20 +154,27 @@ test('an observed installation continues through activation without another upda
       identifyCandidate(serviceWorker, candidate, expected);
     },
   });
+  original.postMessage = () => assert.fail('The repair must leave the incumbent worker idle');
   const schedule = platform.setTimeout;
   let polls = 0;
   platform.setTimeout = (run, delay) => schedule(() => {
-    if (delay === 300 && ++polls === 2) {
-      candidate.changeState('activated');
-      registration.installing = null;
-      registration.active = candidate;
-      serviceWorker.controller = candidate;
+    if (delay === 300) {
+      if (++polls === 1) {
+        candidate.changeState('installed');
+        registration.installing = null;
+        registration.waiting = candidate;
+      } else if (polls === 2) {
+        candidate.changeState('activated');
+        registration.waiting = null;
+        registration.active = candidate;
+        serviceWorker.controller = candidate;
+      }
     }
     run();
   }, delay);
   const result = await waitForStagedController({ expected, repairedWorkerSha256: digest }, platform);
   assert.deepEqual(actions, ['fetch', 'check']);
-  assert.deepEqual(result.candidates, [{ states: ['installing', 'activated'], version: expected }]);
+  assert.deepEqual(result.candidates, [{ states: ['installing', 'installed', 'activated'], version: expected }]);
 });
 
 test('incorrect online worker bytes cannot enter the browser update lifecycle', async () => {

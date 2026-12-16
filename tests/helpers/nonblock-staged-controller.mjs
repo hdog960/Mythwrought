@@ -95,7 +95,11 @@ export async function waitForStagedController({ expected, repairedWorkerSha256 }
     }
     while (remaining() > 0) {
       const worker = serviceWorker.controller;
-      const version = worker?.state === 'activated' ? await readVersion(worker) : undefined;
+      // A repair must take control from the previous worker. Probing the
+      // incumbent can wake it up while the installed repair is waiting.
+      const stillOnPriorWorker = repairedWorkerSha256 && worker === previousActive;
+      const version = worker?.state === 'activated' && !stillOnPriorWorker ?
+        await readVersion(worker) : undefined;
       if (diagnostics.candidates.some(candidate => candidate.version === expected && candidate.states.includes('redundant')))
         fail('The repaired staged worker became redundant');
       const request = diagnostics.updates.at(-1);
