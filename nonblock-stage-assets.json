@@ -1,5 +1,5 @@
 {
-  "version": "20261216-v1311",
+  "version": "20261216-v1312",
   "assets": {
     "./src/veilreach/generation.mjs": "c10ef757af309af54924798a1009fb9129f4f28b3d9e810328aff84a2d36b51d",
     "./src/veilreach/source.mjs": "7a1f3de5bfe4be40cfedb9ead230fcbe618af26c32bca0f0e4552c3502f26b0b",
@@ -34,8 +34,9 @@
     "./src/veilreach-expansion/frontier-expedition-quests.mjs": "4292fc32ea5d09c77fe35bb350c32f91bdd56e4e9817611c5554562d5c18db4e",
     "./src/veilreach-expansion/frontier-commissions.mjs": "559aa4b42018f38ffe75ad10a674f84e8e25e0469846fed70a593a4cc492709c",
     "./src/age-of-integration/windcut-survey-adventure.mjs": "398d245581222bc3abcb06f9980afd72d76c073befd2b46a429ae16342c13cc2",
-    "./src/age-of-integration/frontier-achievement-owner.mjs": "4c967da6f2084bf14f9b2d703515116bb21e48e9eb9f981188fbfdda6e1d2d63",
+    "./src/age-of-integration/frontier-achievement-owner.mjs": "164dc2a16e45b0022cec54b83e9a6e514976cec67a7946310d74a2fa7b8304af",
     "./src/veilreach-expansion/frontier-achievements.mjs": "6ff0a6cbb5d2d4502a36489c419e6f4e69b904db8a3f768bfc63721a512b7ca7",
+    "./src/veilreach-expansion/frontier-gathering-achievement.mjs": "0d6203221b0dfdaee52a6ec38402173642d4cbe4eb3810a654cad47ae025abf4",
     "./src/veilreach-expansion/frontier-progress-achievements.mjs": "b546392be4d5f6146bfaf1dca5d04731c03817bf5ac67e8ae4a7e1169ca5d6b3",
     "./src/veilreach-expansion/gleamstep-crossing.mjs": "79eae06495fe3803c15a1bfa7869f9a7480b64351ec4b62ac4c1ec6f97739e3a",
     "./src/veilreach-expansion/gleamstep-crew-cordage-quest.mjs": "eba56b68544ac895a7826d4d28d48ba2a44abfabd3a16f6dcffaa20576e30b58",
@@ -775,7 +776,7 @@
     "./src/duplicative-rpg/replay.mjs": "b7f06a05ea8dc4f0dc5e05987e4cf7b28463da4148bae8aebe50e81f08974715",
     "./src/duplicative-rpg/session.mjs": "c81e0d36353953d118fb0666eb4f1c9b6bea914080a91e6c30acfdbe29917b23",
     "./src/duplicative-rpg/frontier-fauna-combat.mjs": "a06d2d296e0e1c538cf201253a7890983b8398557fa911c4bd9d22a58e25e804",
-    "./src/duplicative-rpg/stock-world.mjs": "255676ddd375bbdf3f91c59c77d38243edb91f9bfd988672a7b531e4b13895f8",
+    "./src/duplicative-rpg/stock-world.mjs": "f60f406711df57c3bcb086356ab88e5682dd7b04c8ea81b77d98c15a465a990c",
     "./src/duplicative-rpg/stock-world-slots.mjs": "a3e9d04560e7b5a44dad36a8333134d31bd35636a9001689d0096d85a83df040",
     "./src/duplicative-rpg/voxel-adapter.mjs": "20ea8d8a71283fa61ef7a6da396e4cfbf162975d3cc7a01ec0f03defe06204fc",
     "./src/civilization/redwash-counter.mjs": "d64c47ce41236062debb326169582978f08253b2348454218ecf84373570131d",
@@ -1214,9 +1215,9 @@
     "./src/sky-stars.mjs": "92c65df7f06b0fb94c6591c8b8a067271c42a88153e60a8437a6ce85df793438",
     "./src/world-clock.mjs": "de6848e90c98f598bfad13a9e4e0dea379d0f75f543c8cb30c5259e5e70370a4",
     "./src/sky-v6-adapter.mjs": "b0a44a8c103a11af026578e47484ecaf3fa19110638dd903b3d4398f853c25dd",
-    "./": "3dd5425ec0c44566bdfa956f10dbed1ab95cbba24f099df70b8d879aa4f6be48",
+    "./": "7dd0a7fafa38e2caca9ca90743dd0d89a6b2e73bb296b0af4cbb179d58137e0a",
     "./assets/icon.svg": "23db589fabc2394a9415cb553465524d3e1041e14363660f80e9fc91c3c4919f",
-    "./index.html": "3dd5425ec0c44566bdfa956f10dbed1ab95cbba24f099df70b8d879aa4f6be48",
+    "./index.html": "7dd0a7fafa38e2caca9ca90743dd0d89a6b2e73bb296b0af4cbb179d58137e0a",
     "./manifest.webmanifest": "0e9e0ab922ba9a1239982ae35b665503dc1f5772737e78e950c9baf0c82fc3b8",
     "./src/auto-block-catalog/biome130/ancient-ruin-details.mjs": "bc9f916c76bd32789ed2b482cf887528f4e519e20e8062592d2d4d0368d0359e",
     "./src/auto-block-catalog/biome130/ancient-ruin-foundations.mjs": "a0be2ccba487cd44db302d95773bbae2dd296efcab51e53b85b0a19837b6a0d5",
@@ -1371,9 +1372,9 @@
     "./src/interactions/shape-edit-transaction.mjs": "6e2605bbaa9894e3a130baff1622f7ee92b46a2e0a1eef47329b8892b859d6b1",
     "./src/layout.mjs": "237a5529c726300291cde7fbed0b7ecc98ae545748aff23e31528aecbc1beea0",
     "./src/live-voxel-world.mjs": "1c48475c9584a66648d34c7b3fce9ac1849a8bf0aaa86aeca50501e8c4f17085",
-    "./src/app-update.mjs": "1b9e7318548678ab854e35371ebb5153d3d6d58d67e589840f01f6b764fd3e82",
+    "./src/app-update.mjs": "b2d96577d362442996c65211bc246e777322118500da47e3c1f53f73bc014535",
     "./src/gameplay-recorder.mjs": "1144dfca026a95ca25777275aeb721ff1bc147dd505bff75727261fa6e415464",
-    "./src/main.mjs": "8d02d62a503cdda0cef5e02a4ea2969b13247d35d7b94e8ae875be0df0089e96",
+    "./src/main.mjs": "639b2ec5400da7e9e09458ce3ba9a6c61f49718485ab4abc9ba517379d2808f4",
     "./src/manual-biomes/desert-m3.mjs": "7fada685d2887a495ee9d097c2d62909408d4cddee764260066d9952eeab518e",
     "./src/manual-biomes/desert-bilateral-rgb.mjs": "7819c6a5ada37da04267dd774e994649c874d891268fd80b71ecd4c7515b6b5e",
     "./src/manual-biomes/desert-seam-vertex-tint.mjs": "4eff1be29be0a18f87050f496d50fb07892b52bf4d69133160ba2a62e9e7ab0f",
@@ -1483,7 +1484,7 @@
     "./src/west-gallery-world.mjs": "916fcf64548e967102a2c57c5109b6629eb0cddd563fc1e0159fc5d781f9f8de",
     "./src/world-atmosphere/canopy-bridges.mjs": "bbe5465cccd8b5e70dbd9cc344f2ff71233df31d0f4ccc4abf14e6c949106dd2",
     "./styles.css": "a74a6e0ce423ba3a95f7c108c11f4904ac9e3d2a0bbe91fafb03ed73c2d8a4a4",
-    "./sw-m5.js": "7fe30b88fdf5633ac7ae840d4c9976a28e479068f5a02e2b21ba39ae6742279b",
+    "./sw-m5.js": "6bf7dd029ee2b1eeb67c9125af9180f4f8c33d9e91acc81029b6ec84a3ad5598",
     "./src/creative-integration/creative-catalog.mjs": "72a76b50e101ae5bea974abc6777c8bb4f764721c77de043f093b66979bbe797",
     "./src/creative-integration/creative-history.mjs": "e37efc8732e8da68af46977db0e4f4b6ade09bd5fc4123b5e08a97d71ff43585",
     "./src/creative-integration/creative-voxel-batch.mjs": "4f917f319753bae1f90ab179d1a7b4829379fa874d2f7d7ec5f7da57081c0548",
@@ -1514,6 +1515,6 @@
     "./src/navigation00/observed-landmarks.mjs": "db1ebda10858507e499d970389fcdeb1cf1817b08691fbb4a0350d254b1948ba",
     "./src/navigation00/observed-navigation.mjs": "367f9eda050601e47c517c96cdd1b692ea1d90788120a5192cd7ec90645b258d",
     "./src/nonblock/stage-offline.mjs": "da998c5e067defd0d9c1b3678ed56bfeba00230e6358328fc095ce72de7597c5",
-    "./sw-nonblock-stage.js": "573cfb625d005b57c31d20f8e7031a92a6b007879b42ebe4e828d64e01cf23fe"
+    "./sw-nonblock-stage.js": "7bc0ab7d75b15db80d18ccdc34fc37525f527c80207c96a100d29d3e0f0357df"
   }
 }

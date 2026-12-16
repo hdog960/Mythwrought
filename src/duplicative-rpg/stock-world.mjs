@@ -3,6 +3,7 @@ import { isPack2LiveId } from '../pack2-integration.mjs';
 import { COYOTE_TIME, JUMP_BUFFER, validWindRideSnapshot } from '../physics.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { frontierAchievements } from '../veilreach-expansion/frontier-achievements.mjs';
+import { gatheringReference, gatheringSourceRevision, weatheredSeams } from '../veilreach-expansion/frontier-gathering-achievement.mjs';
 import { frontierSurveyQuests, needlewatchMysteryQuests } from '../veilreach-expansion/frontier-quests.mjs';
 import { SKY_DAY_TARGET_MS } from '../world-clock.mjs';
 import { bindCanonicalOwner } from './canonical-receipts.mjs';
@@ -30,25 +31,31 @@ const windcutQuestLedgers = new Map([
   [needlewatchMysteryQuests[3].id, 'gi2:adventure:needlewatch-level'],
 ]);
 
-function acceptsWindcutQuest({ receipt }) {
+function acceptsFrontierQuest({ receipt }) {
   if (receipt.operation === 'quest-progress') {
     const ledger = windcutQuestLedgers.get(receipt.outcome?.questId);
     return Boolean(ledger) && receipt.provenance?.ledger === ledger;
   }
   if (receipt.operation !== frontierAchievementOperation) return false;
   const { achievementId, evidence } = receipt.outcome ?? {};
+  const { provenance } = receipt;
+  if (provenance?.ledger !== frontierAchievementLedger || provenance.source !== frontierAchievementSource ||
+      provenance.actor !== 'player:veilreach' || provenance.attempt !== achievementId || provenance.claim !== achievementId)
+    return false;
+  if (achievementId === weatheredSeams.id) {
+    const reference = gatheringReference(weatheredSeams, 'minerals', evidence?.minerals);
+    return Boolean(reference) && provenance.sourceRevision === gatheringSourceRevision(reference, reference.minerals) &&
+      JSON.stringify(evidence) === JSON.stringify(immutableJSON(reference));
+  }
   const definition = frontierAchievements.find(({ id }) => id === achievementId);
   const requirement = definition?.requires[0];
   const { questId, sourceGeneration, revision, claim, requirements } = evidence ?? {};
-  const { provenance } = receipt;
   const sourceRevision = sourceGeneration + ':' + revision;
   return requirement?.kind === 'quest-settled' && requirement.source === questId &&
     windcutQuestLedgers.get(questId) === 'gi2:' + sourceGeneration &&
     Number.isSafeInteger(revision) && revision >= 2 && claim === questId + ':complete' &&
     Array.isArray(requirements) && requirements.length === 1 && requirements[0] === sourceRevision &&
-    provenance?.ledger === frontierAchievementLedger && provenance.source === frontierAchievementSource &&
-    provenance.actor === 'player:veilreach' && provenance.attempt === achievementId &&
-    provenance.claim === achievementId && provenance.sourceRevision === sourceRevision;
+    provenance.sourceRevision === sourceRevision;
 }
 
 function readSavedMovement(runtime) {
@@ -122,7 +129,7 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
         owners: { gather: ({ receipt }) => receipt.operation === 'frontier-yield',
           craft: ({ receipt }) => receipt.operation === 'frontier-handcraft',
           equip: ({ receipt }) => receipt.operation === 'frontier-tool-selection',
-          quest: acceptsWindcutQuest,
+          quest: acceptsFrontierQuest,
           explore: ({receipt, dimension}) =>
             acceptsNeedlewalkRegisterReceipt(receipt, world.base?.celestialFrontierNeedlewalkVault) &&
             (receipt.outcome.kind !== needlewalkRevealKind || projectRegisterPanel(receipt.outcome, dimension)),
@@ -369,6 +376,7 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
       } finally { busy = false; }
     },
     commitOwner(binding, request) { return resolveOwner(binding, request, false); },
+    hasOwnerCheckpoint(ledger) { return pending?.ledger === ledger || session.canonicalRevision(ledger) > 0; },
     recoverOwner(binding) {
       if (pending?.ledger !== binding.ledger) return Promise.resolve(null);
       return resolveOwner(binding, pending.request, true);

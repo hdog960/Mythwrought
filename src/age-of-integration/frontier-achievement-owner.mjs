@@ -1,6 +1,8 @@
 import { frontierAchievementLedger, frontierAchievementOperation, frontierAchievementSource as achievementSource }
   from '../duplicative-rpg/receipts.mjs';
 import { frontierAchievements } from '../veilreach-expansion/frontier-achievements.mjs';
+import { frontierGatheringGeneration as gatheringGeneration, gatheringReference, gatheringSourceRevision, weatheredSeams }
+  from '../veilreach-expansion/frontier-gathering-achievement.mjs';
 import { frontierProgressAchievements, proposeFrontierAchievement } from '../veilreach-expansion/frontier-progress-achievements.mjs';
 import { openGameplayTransactions } from './gameplay-transactions.mjs';
 import { privateCivilizationActor } from './private-inventory-ports.mjs';
@@ -15,8 +17,6 @@ import { frontierEncounterProfiles } from '../veilreach-expansion/frontier-encou
 const actorId = 'player:veilreach';
 const generation = 'adventure:frontier-achievements';
 const initial = '[]';
-const gatheringGeneration = 'frontier-survival-v1';
-const mineralAward = 'veilreach:achievement:weathered-seams';
 const treeAward = 'veilreach:achievement:green-return';
 const treeGeneration = 'frontier-tree-renewal';
 const dungeonActor = 'player:forgotten-depths';
@@ -43,7 +43,7 @@ const isEncounterAward = ({ requires }) => requires.length === 2 &&
   requires.every(({ kind, source }) => kind === 'frontier-encounter-defeated' && encounterSources.has(source));
 const gatheringAwards = new Map([...frontierAchievements, ...frontierProgressAchievements]
   .filter(({ requires }) => requires.every(({ kind }) => gatheringKinds.has(kind)))
-  .map(({ id }) => [id, id === mineralAward ? 'minerals' : 'resources']));
+  .map(({ id }) => [id, id === weatheredSeams.id ? 'minerals' : 'resources']));
 const definitions = [...frontierAchievements, ...frontierProgressAchievements]
   .filter(definition => definition.id === treeAward || definition.id === trapAward || gatheringAwards.has(definition.id) ||
     questSources.has(definition.requires[0].source) || isDungeonAward(definition) || frontierRouteAwards.has(definition.id) ||
@@ -51,26 +51,10 @@ const definitions = [...frontierAchievements, ...frontierProgressAchievements]
     isEncounterAward(definition));
 const definitionById = new Map(definitions.map(definition => [definition.id, definition]));
 const lifetimeQuestAwards = frontierAchievements.filter(({ requires }) => requires[0].kind === 'quest-settled');
-const lifetimeQuestAwardById = new Map(lifetimeQuestAwards.map(definition => [definition.id, definition]));
-
-function gatheringReference(definition, field, rows) {
-  if (!Array.isArray(rows)) return null;
-  const recovered = definition.requires.map(({ source }) => rows.find(row => row?.resourceId === source));
-  for (const [index, row] of recovered.entries()) {
-    if (!Number.isSafeInteger(row?.revision) || row.revision < 1 || typeof row.claim !== 'string') return null;
-    if (definition.requires[index].kind === 'artifice-crafted') {
-      if (!/^craft:[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(row.claim) ||
-          recovered.slice(index + 1).some(later => !(later?.revision > row.revision))) return null;
-      continue;
-    }
-    const prefix = row.resourceId.replace(/^veilreach:(?:flora|resource):/, '') + ':';
-    if (!row.claim.startsWith(prefix) || !/^-?[0-9]+:-?[0-9]+:-?[0-9]+:1$/.test(row.claim.slice(prefix.length))) return null;
-  }
-  if (new Set(recovered.map(row => row.revision)).size !== recovered.length) return null;
-  const selected = recovered.map(({ resourceId, revision, claim }) => ({ resourceId, revision, claim }));
-  return { sourceGeneration: gatheringGeneration, [field]: selected,
-    requirements: selected.map(row => gatheringGeneration + ':' + row.revision) };
-}
+// Read the new award before any stock temporal build starts issuing it.
+const lifetimeReadableAwards = [...lifetimeQuestAwards, weatheredSeams];
+const lifetimeWritableIds = new Set(lifetimeQuestAwards.map(({ id }) => id));
+const lifetimeReadableIds = new Set(lifetimeReadableAwards.map(({ id }) => id));
 
 function sourceRevision(reference) {
   const gathered = reference.minerals ?? reference.resources;
@@ -81,7 +65,7 @@ function sourceRevision(reference) {
   if (reference.trees) return reference.sourceGeneration + ':' + reference.trees.map(row => row.renewedAt).join('.');
   if (reference.warning) return reference.sourceGeneration + ':' + reference.warning.revision + '.' + reference.puzzle.revision;
   if (reference.dungeonId) return reference.sourceGeneration + ':' + reference.puzzle.revision + '.' + reference.reward.revision;
-  return reference.sourceGeneration + ':' + (gathered ? gathered.map(row => row.revision).join('.') : reference.revision);
+  return gathered ? gatheringSourceRevision(reference, gathered) : reference.sourceGeneration + ':' + reference.revision;
 }
 
 export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent, readQuestSettlement, readResources,
@@ -89,8 +73,9 @@ export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent
   const base = world.base ?? world;
   const profileId = base.generationProfile?.generator;
   if (!profileId || !base.celestialFrontierGate || !isCurrent()) return null;
-  const activeDefinitions = temporalCapture ? lifetimeQuestAwards : definitions;
-  const activeById = temporalCapture ? lifetimeQuestAwardById : definitionById;
+  const writableDefinitions = temporalCapture ? lifetimeQuestAwards : definitions;
+  const readableDefinitions = temporalCapture ? lifetimeReadableAwards : definitions;
+  const readableIds = temporalCapture ? lifetimeReadableIds : definitionById;
   const scope = { worldId: 'world:' + base.seed, profileId, generation };
   const actorScope = { ...scope, actorId };
   const readContext = () => ({ ...actorScope, mode: 'survival', active: isCurrent(), writable: isCurrent() });
@@ -259,8 +244,8 @@ export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent
 
   function decodeState(raw) {
     const ids = JSON.parse(raw);
-    return Array.isArray(ids) && ids.length <= activeDefinitions.length && new Set(ids).size === ids.length &&
-      ids.every(id => activeById.has(id)) ? ids : null;
+    return Array.isArray(ids) && ids.length <= readableDefinitions.length && new Set(ids).size === ids.length &&
+      ids.every(id => readableIds.has(id)) ? ids : null;
   }
 
   function matchesRequest(request, definition, reference, index) {
@@ -274,8 +259,8 @@ export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent
     canInitialize: () => isCurrent() && (!temporalCapture || temporalCapture.session.canonicalRevision(frontierAchievementLedger) === 0),
     initialState: initial, validateState: raw => Boolean(decodeState(raw)),
     plan(request, before) {
-      const ids = decodeState(before), definition = activeById.get(request.attemptId);
-      if (!definition || ids.includes(definition.id)) return null;
+      const ids = decodeState(before), definition = definitionById.get(request.attemptId);
+      if (!definition || ids.includes(definition.id) || temporalCapture && !lifetimeWritableIds.has(definition.id)) return null;
       const reference = proposal(definition);
       if (!matchesRequest(request, definition, reference, ids.length)) return null;
       return { claim: definition.id, state: JSON.stringify([...ids, definition.id]), outcome: request.evidence };
@@ -334,12 +319,12 @@ export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent
   return Object.freeze({
     read() {
       if (!isCurrent()) return [];
-      return activeDefinitions.filter(definition => awarded.has(definition.id) &&
+      return readableDefinitions.filter(definition => awarded.has(definition.id) &&
         awarded.get(definition.id) === JSON.stringify(proposal(definition)));
     },
     advance() {
       if (pending || !isCurrent() || temporalCapture?.inputBlocked) return null;
-      for (const definition of activeDefinitions) {
+      for (const definition of writableDefinitions) {
         if (awarded.has(definition.id)) continue;
         const reference = proposal(definition);
         if (!reference) continue;

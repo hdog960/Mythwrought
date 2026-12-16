@@ -37,6 +37,7 @@ import {replayCreativeVoxelBatch} from './creative-integration/creative-voxel-ba
 import {DUPLICATIVE_RPG_MODE,GAME_MODES,persistWorldGameMode,readWorldGameMode,resolveGameMode} from './duplicative-rpg/game-mode.mjs';
 import {activeDuplicativeSeed,createStockDuplicativeSlot,duplicativeLifePorts,openSelectedDuplicativeSlot,selectDuplicativeSeed} from './duplicative-rpg/stock-world-slots.mjs';
 import {TemporalMinimap} from './duplicative-rpg/minimap.mjs';
+import {frontierAchievementLedger} from './duplicative-rpg/receipts.mjs';
 import {frontierFaunaCombatLedger,openFrontierFaunaCombat} from './duplicative-rpg/frontier-fauna-combat.mjs';
 import {LIVE_CREATURE_DRAW_DISTANCE,LIVE_CREATURE_DRAW_LIMIT} from './mobs/live-projectile-budget.mjs';
 import {VoxelWorld,BLOCK,BODY_RADIUS,BODY_HEIGHT,CHUNK_SIZE,chunkCoord,chunkWindow,terrainHeight,meshChunk,prepareChunkMesh,raycast,outlineVertices,collides,worldKey} from './voxel.mjs';
@@ -3411,9 +3412,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       needlewalkRegister?.observeConcealed?.(request)??null:null;
     mountSealedRegister(ports,journalFor,readRegister,observeConcealed);
     mountNeedleSettles(ports,journalFor,readRegister,readHarvest);
-    if(returnAdventure?.status()==='completed'||settlesNeedleAdventure?.status()==='completed')
-      mountFrontierAchievements(ports,{readQuestSettlement:id=>
-        readFrontierQuestSettlement(id,[returnAdventure,settlesNeedleAdventure])});
+    if(returnAdventure?.status()==='completed'||settlesNeedleAdventure?.status()==='completed'||
+       temporalSlot.hasOwnerCheckpoint(frontierAchievementLedger))
+      mountFrontierAchievements(ports,{
+        readQuestSettlement:id=>readFrontierQuestSettlement(id,[returnAdventure,settlesNeedleAdventure]),
+        readResources:()=>frontierHarvestWorld===currentWorld?frontierHarvest?.resourceEvidence():null,
+      });
     updateFrontierAchievements(isCurrent,()=>(settlesNeedleJournal??returnJournal??windcutJournal)?.refresh());
     if(!readPlayer()){
       returnAdventure?.resetMovement();
