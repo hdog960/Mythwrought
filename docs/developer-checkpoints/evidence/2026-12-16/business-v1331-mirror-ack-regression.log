@@ -1,0 +1,22 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Restore verified for seed 179/. Input:
+
+'Verified device mirror for seed 179, 1 edits. The prior verified copy is retained.'
+
+    at file:///workspace/scratch/mythwrought-v1331-landscape.uW2kwD/mirror-regression.mjs:104:9 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'Verified device mirror for seed 179, 1 edits. The prior verified copy is retained.',
+  expected: /Restore verified for seed 179/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v24.22.3
+
+real	0m22.899s
+user	0m2.934s
+sys	0m1.488s

@@ -1987,10 +1987,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
     return raw;
   }
-  function queueMirror(seed,raw){
+  function queueMirror(seed,raw,{announceSuccess=true}={}){
     return mirrorQueue.enqueue(raw,snapshotOptions).then(
-      result=>{mirrorStatus.textContent='Verified device mirror for seed '+seed+
-        ', '+result.edits+' edits. The prior verified copy is retained.';return result;},
+      result=>{
+        if(announceSuccess)mirrorStatus.textContent='Verified device mirror for seed '+seed+
+          ', '+result.edits+' edits. The prior verified copy is retained.';
+        return result;
+      },
       error=>{mirrorStatus.textContent='MIRROR NOT VERIFIED for seed '+seed+': '+String(error)+
         '. Local world save is unchanged; export JSON.';throw error;}
     );
@@ -1998,16 +2001,16 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   function flushMirror(){
     if(mirrorTimer!==null){clearTimeout(mirrorTimer);mirrorTimer=null;}
     const tasks=[...pendingMirrors.entries()];pendingMirrors.clear();
-    return Promise.allSettled(tasks.map(([seed,raw])=>queueMirror(seed,raw)));
+    return Promise.allSettled(tasks.map(([seed,{raw,announceSuccess}])=>queueMirror(seed,raw,{announceSuccess})));
   }
-  function scheduleMirrorForWorld(){
+  function scheduleMirrorForWorld({announceSuccess=true}={}){
     if(!mirrorEnabled)return;
     try{
       const raw=verifiedLiveBytes();
-      pendingMirrors.set(world.seed,raw);
+      pendingMirrors.set(world.seed,{raw,announceSuccess});
       if(mirrorTimer!==null)clearTimeout(mirrorTimer);
       mirrorTimer=setTimeout(()=>{flushMirror();},400);
-      mirrorStatus.textContent='Local save verified; device mirror queued (not yet verified).';
+      if(announceSuccess)mirrorStatus.textContent='Local save verified; device mirror queued (not yet verified).';
     }catch(error){mirrorStatus.textContent='Device mirror pending: '+String(error.message||error);}
   }
   async function settleMirrorWrites(){await flushMirror();await mirrorQueue.idle();}
@@ -8111,8 +8114,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     seedLabel.textContent='WORLD '+seed;
     saveHealth.textContent='Verified mirror restored to original schema-1 canonical storage; previous-good backup retained.';
     message('Restored '+which+' device mirror · '+snap.edits+' edits · saved');
-    scheduleMirrorForWorld();
     mirrorStatus.textContent='Restore verified for seed '+seed+'. Export JSON for storage outside the browser.';
+    scheduleMirrorForWorld({announceSuccess:false});
   });
   const seedInput=document.getElementById('seedInput'),seedMessage=document.getElementById('seedMessage');
   seedInput.value=String(world.seed);
