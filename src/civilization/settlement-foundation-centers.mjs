@@ -246,6 +246,7 @@ function orderBearingCenters(site, contract, terrain, competingFootprints, maxDi
 export function rankExactVillageFoundationCenters(site, contract, terrain, isReserved, competingFootprints = [], maxDistance = 240,
   preferVerifiedContacts = false, screenFoundation = (contract, x, z, turns) => screenIndexedFoundation(terrain, contract, x, z, turns),
   centerLimit = 16) {
+  if (centerLimit <= 0) return [];
   const [width, , depth] = contract.dimensions;
   const { top, size, startX, startZ } = terrain;
   const ranked = orderBearingCenters(site, contract, terrain, competingFootprints, maxDistance);
@@ -257,6 +258,7 @@ export function rankExactVillageFoundationCenters(site, contract, terrain, isRes
     // Coarse corner relief can hide a gully inside a City-sized foundation.
     // Give exact bearings a bounded first pass while preserving ordinary nearby alternatives.
     let examined = 0;
+    const verifiedLimit = Math.min(12, centerLimit);
     for (const offset of ranked) {
       const wx = startX + offset % size, wz = startZ + Math.floor(offset / size);
       if (isReserved(wx, wz)) continue;
@@ -267,8 +269,9 @@ export function rankExactVillageFoundationCenters(site, contract, terrain, isRes
           [left + w - 1, front + d - 1]].some(([x, z]) => isReserved(x, z)) &&
           !screenFoundation(contract, left, front, turn);
       })) append(wx, wz, offset);
-      if (centers.length === 12 || ++examined === 768) break;
+      if (centers.length === verifiedLimit || ++examined === 768) break;
     }
+    if (centers.length >= centerLimit) return centers;
   }
   for (const offset of ranked) {
     const wx = startX + offset % size, wz = startZ + Math.floor(offset / size);

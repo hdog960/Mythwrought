@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
+import { createPack3LiveBridge } from '../src/builder-assets/pack3-live.mjs';
+import { mountSettlementConstruction } from '../src/civilization/settlement-materializer.mjs';
 import { createPack3RuntimeStage, meshPack3PhysicalAsset, pack3HasFullRoofUnderlay,
   Pack3ChunkBudgetExceeded, validatePack3ChunkVertexBudget } from '../src/builder-assets/pack3-runtime.mjs';
 import { compactPack3LiteralSurface, COMPACT_PACK3_ROOF_MATERIAL, PACK3_LITERAL_ROOF_CODE_SCALE,
@@ -202,8 +204,13 @@ function auditNatural(rows, [x, z], old) {
   const originalSave = world.save(), top = Math.max(...rows.map(({ at }) => at[1]));
   const geometry = rows.map(({ at, ...row }) => ({ ...row, at: [at[0] + (owner[0] - x) * 16, at[1] + 115 - top, at[2] + (owner[1] - z) * 16] }));
   assert.ok(geometry.every(({ at }) => !world.get(...at)));
-  const runtime = createPack3RuntimeStage(world, options);
-  assert.equal(runtime.placeMany(geometry, buildOptions), rows.length);
+  const values = new Map();
+  const storage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, String(value)),
+    removeItem: key => values.delete(key) };
+  const pack3 = createPack3LiveBridge(world, storage, options);
+  const { runtime } = pack3;
+  const construction = mountSettlementConstruction(world, storage, { pack3Bridge: pack3 });
+  assert.deepEqual(pack3.placeMany(geometry, buildOptions), { ok: true, added: rows.length });
   const roof = runtime.compactChunkMesh(...owner), terrain = meshChunk(world, ...owner);
   const water = pack2WaterSectionVertices(world, ...owner);
   const attributes = auditMesh(geometry, roof);
@@ -212,6 +219,8 @@ function auditNatural(rows, [x, z], old) {
   const mesh = compose(terrain);
   const bytes = validateUpperSectionGeometry(mesh.vertices, water, mesh.indices, undefined, mesh.roofInstances);
   assert.equal(admitUpperGpuBatch(new Map(), [{ key, section, ...mesh, water }]).staged, bytes);
+  construction.registerUpperTradeCell(...geometry[0].at);
+  assert.deepEqual(construction.validateUpperFurnishings(), [{ key, bytes }]);
   const staging = terrain.buffer.byteLength + roof.vertices.buffer.byteLength + roof.indices.buffer.byteLength +
     pack3RoofInstanceBytes(roof.roofInstances) + roof.roofInstanceScratchBytes + mesh.vertices.buffer.byteLength + mesh.indices.buffer.byteLength;
   const pad = overflow => {
@@ -221,11 +230,16 @@ function auditNatural(rows, [x, z], old) {
   };
   assert.deepEqual(compose(pad(0)), mesh);
   assert.throws(() => compose(pad(1)), UpperTerrainBudgetExceeded);
-  const cold = createPack3RuntimeStage(world, options);
-  assert.equal(cold.restore(runtime.serialize()), rows.length);
-  assert.deepEqual(composeTerrainMesh(terrain, cold, empty, null, ...owner), mesh);
+  const coldWorld = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, VEILREACH_GENERATOR)));
+  const cold = createPack3LiveBridge(coldWorld, storage, options);
+  assert.equal(cold.blocked, null);
+  assert.equal(cold.runtime.size(), rows.length);
+  assert.equal(cold.runtime.serialize(), runtime.serialize());
+  assert.deepEqual(composeTerrainMesh(meshChunk(coldWorld, ...owner), cold.runtime, empty, null, ...owner), mesh);
+  assert.deepEqual(coldWorld.save(), originalSave);
   assert.deepEqual(world.save(), originalSave);
   return { seed, owner, top: 115, exactStagingBoundary: true, coldBuffersMatch: true,
-    staging, committedAndMetalBytes: bytes, terrainSha256: hash(Buffer.from(terrain.buffer, terrain.byteOffset, terrain.byteLength)), attributes };
+    staging, committedAndMetalBytes: bytes, settlementReceivingBytes: bytes,
+    terrainSha256: hash(Buffer.from(terrain.buffer, terrain.byteOffset, terrain.byteLength)), attributes };
 }
 

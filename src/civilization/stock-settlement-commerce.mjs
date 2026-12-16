@@ -21,8 +21,7 @@ export async function openStockSettlementCommerce(host, { label, terms, placemen
   async function adoptOffer() {
     const admitted = await adoptSharedMerchantOffer({ ...host, terms, placementReference });
     if (!admitted.ok || !host.isCurrent()) return null;
-    commerce = await openSharedMerchantCommerce(host);
-    if (commerce) await commerce.refresh();
+    commerce = await openSharedMerchantCommerce(host, { replenishOnOpen: true });
     return commerce;
   }
 

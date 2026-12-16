@@ -121,14 +121,16 @@ try {
           } finally { owner.close(); }
           require((await adoptSharedMerchantOffer(butcher)).ok, 'Original Redwash offer refused');
           require((await adoptSharedMerchantOffer(barn)).ok, 'Original Saltwind offer refused');
-          const commerce = await openSharedMerchantCommerce(barn);
+          let commerce = await openSharedMerchantCommerce(barn);
           require(commerce, 'The farm commerce owner is unavailable');
           const untouched = await read();
           require(await commerce.refresh() && !commerce.readOffers().rows.length && same(await read(), untouched),
             'Unprocessed cargo was offered for sale');
           require(!Object.hasOwn(commerce.readInventory().capacity, itemId), 'Opening the barn changed earlier inventory capacity');
           cycle = 1;
-          require(await commerce.refresh(), 'The first completed workday was refused');
+          commerce = await openSharedMerchantCommerce(barn, { replenishOnOpen: true });
+          require(commerce?.isAvailable() && same(commerce.readOffers().rows, [{ offerId: 'buy', label: 'Buy Threshed Grain' }]),
+            'The first completed workday was refused');
           const first = await read();
           require(JSON.parse(first.receipts.at(-1).outcome).quantity === 1, 'The first cycle produced an incorrect number of lots');
           await commerce.refresh();

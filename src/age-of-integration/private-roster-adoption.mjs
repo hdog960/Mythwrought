@@ -457,7 +457,8 @@ async function restockObservedMerchant({ indexedDB, scope, readCounter, readSupp
   } finally { owner.close(); }
 }
 
-export async function openSharedMerchantCommerce({ indexedDB, scope, seed, merchantId, readCounter, readSupplyCycle, isCurrent }) {
+export async function openSharedMerchantCommerce({ indexedDB, scope, seed, merchantId, readCounter, readSupplyCycle, isCurrent },
+  { replenishOnOpen = false } = {}) {
   const host = { indexedDB, scope, seed, merchantId, readCounter, readSupplyCycle, isCurrent };
   const open = () => readPrivateCreatureRoster(host);
   let saved = await open(), selected = null;
@@ -467,6 +468,11 @@ export async function openSharedMerchantCommerce({ indexedDB, scope, seed, merch
   if (!item) return null;
   const label = typeof terms.currencyLabel === 'string' && terms.currencyLabel.trim() ? terms.currencyLabel : terms.currencyRef;
   const isAvailable = () => saved.ok && Boolean(readBoundMerchantCounter(terms, readCounter, isCurrent));
+  async function replenish() {
+    if (await restockObservedMerchant(host, saved)) saved = await open();
+    return isAvailable();
+  }
+  if (replenishOnOpen) await replenish();
   function readOffers() {
     if (!isAvailable()) return { ok: true, rows: [] };
     const { stock } = saved.merchantAccount ?? initialMerchantAccount(terms);
@@ -485,8 +491,7 @@ export async function openSharedMerchantCommerce({ indexedDB, scope, seed, merch
     readWallet: () => saved.ok && isCurrent() ? (saved.merchantAccount ?? initialMerchantAccount(terms)).wallet : undefined,
     async refresh() {
       saved = await open();
-      if (await restockObservedMerchant(host, saved)) saved = await open();
-      return isAvailable();
+      return replenish();
     },
     readOffers,
     readPending() {

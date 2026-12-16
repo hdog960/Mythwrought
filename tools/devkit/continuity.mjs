@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { closeSync, fstatSync, mkdtempSync, openSync, readFileSync, readSync, renameSync, rmdirSync,
+import { closeSync, existsSync, fstatSync, mkdtempSync, openSync, readFileSync, readSync, renameSync, rmdirSync,
   rmSync, writeFileSync, writeSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -264,7 +264,9 @@ function run() {
   }
   assert.ok(values.record, 'Supply a checkpoint JSON file with --record');
   const record = checkpointRecord(codeHead, state, JSON.parse(readFileSync(values.record, 'utf8')), prior);
-  execFileSync(process.execPath, ['scripts/ci/build-stage-cache-manifest.mjs', '--check']);
+  // Legacy portable checkpoints can contain an offline shell without the staged package.
+  if (existsSync('sw-nonblock-stage.js'))
+    execFileSync(process.execPath, ['scripts/ci/build-stage-cache-manifest.mjs', '--check']);
   return append(head, state, { type: action, codeHead }, state.active, null, record, handoff);
 }
 

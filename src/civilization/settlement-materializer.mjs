@@ -257,13 +257,13 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
         if (upper && !expandedManual14Store && !fittings.packedOpaque && !fittings.indexedOpaque &&
             !upperFurnitureOwners.has(key) && !upperTradeOwners.has(key)) continue;
         const original = meshChunk(world, cx, cz, section);
-        const { vertices, indices } = composeTerrainMesh(original, pack3?.runtime, fittings.opaque,
+        const { vertices, indices, roofInstances } = composeTerrainMesh(original, pack3?.runtime, fittings.opaque,
           upper ? pack5.layer.upperMesh(key) : null, cx, cz, section, fittings.packedOpaque, fittings.indexedOpaque);
         // Surface indexed fittings use the same bounded composition as rendering.
         // Only upper owners are governed by the separate upper GPU allocation.
         if (!upper) continue;
         const water = combineTerrainVertices(pack2WaterSectionVertices(world, cx, cz, section), fittings.transparent);
-        measured.push({ key, bytes: validateUpperSectionGeometry(vertices, water, indices, fittings.packedOpaque) });
+        measured.push({ key, bytes: validateUpperSectionGeometry(vertices, water, indices, fittings.packedOpaque, roofInstances) });
       } catch (error) {
         if (!(error instanceof UpperTerrainBudgetExceeded || error instanceof RangeError &&
             (error.message.includes('budget') || error.message === 'Indexed terrain section exceeds addressable vertices')))

@@ -53,6 +53,27 @@ test('a reservation refusal leaves the same natural bearing available to a later
   assert.deepEqual(rankExactVillageFoundationCenters(site, contract, terrain, () => false), [[4, 6, 4]]);
 });
 
+test('the exact bearing shortlist respects a smaller requested batch before fallback', () => {
+  const size = 49, stride = size + 1;
+  const terrain = { size, stride, startX: 0, startZ: 0,
+    top: new Int16Array(size * size).fill(5), missing: new Uint32Array(stride * stride) };
+  const site = { center: [24, 6, 24] };
+  const contract = { dimensions: [3, 4, 3], orientations: [0], setbacks: 1 };
+  let reads = 0;
+  const rank = (limit, screen) => rankExactVillageFoundationCenters(site, contract, terrain, () => false, [], 40, true,
+    (...args) => { reads++; return screen(...args); }, limit);
+  const defaultOrder = rank(16, () => undefined);
+  const defaultReads = reads;
+  assert.equal(defaultOrder.length, 16);
+  reads = 0;
+  assert.deepEqual(rank(8, () => undefined), defaultOrder.slice(0, 8));
+  assert.ok(reads < defaultReads);
+  const screenFallback = (_contract, x) => x < 22 ? 'foundation-depth' : undefined;
+  assert.deepEqual(rank(8, screenFallback), rank(16, screenFallback).slice(0, 8));
+  const allRefused = () => 'foundation-depth';
+  assert.deepEqual(rank(8, allRefused), rank(16, allRefused).slice(0, 8));
+});
+
 test('procedural discovery reports the same native mountain site that placement uses', () => {
   for (const [seed, rx, rz, kind] of [[-2026, 0, 10, 'town'], [9502, -4, -10, 'city']]) {
     const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
