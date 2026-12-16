@@ -10,6 +10,16 @@ import { isSettlementSizeEligible } from '../../src/civilization/settlement-cata
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
+export function originalServiceReceiptReferences(entry, decisionSha256) {
+  return {
+    structural: entry.native,
+    functional: entry.functional,
+    visual: entry.originalVisual ?? entry.functional,
+    placement: entry.placementReceipt ?? entry.native,
+    approval: 'sha256:' + decisionSha256 + '#' + entry.canonicalId,
+  };
+}
+
 export async function openOriginalServiceProduction(directory, { builderHead, builderTree }) {
   const [{ pins }, catalogBytes, approvalBytes] = await Promise.all([
     import(pathToFileURL(resolve(directory, 'catalog-pins.mjs'))),
@@ -33,15 +43,12 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
   const decision = JSON.stringify({ schema: 'mythwrought.original-service-production.v1', builderHead, builderTree,
     priorProductionVersions: before, ...(pending ? { status: 'pending-canonical-review', candidateVersions: decisions.length } :
       { newlyAdmitted: decisions.length }), entries: decisions }, null, 2) + '\n';
+  const decisionSha256 = sha(decision);
   const index = JSON.stringify(catalog);
   packet.indexSha256 = sha(index);
   for (const entry of entries) {
     packet.admissions.push({ canonicalId: entry.canonicalId, sourceVersion: entry.sourceVersion,
-      settlements: entry.classes, placement: entry.placement, receipts: {
-        structural: entry.native, functional: entry.functional, visual: entry.originalVisual ?? entry.functional,
-        placement: entry.placementReceipt ?? entry.native,
-        approval: 'sha256:' + sha(decision) + '#' + entry.canonicalId,
-      } });
+      settlements: entry.classes, placement: entry.placement, receipts: originalServiceReceiptReferences(entry, decisionSha256) });
   }
   const approvals = JSON.stringify(packet);
   const pins = { expectedBuilderHead: builderHead, expectedIndexBytes: Buffer.byteLength(index), expectedIndexSha256: sha(index),
@@ -82,5 +89,5 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
       'export const fixtureOverlays = ' + JSON.stringify(candidateReceiving, null, 2) + ';\n')] : [])]);
   const counts = pending ? { candidateVersions: entries.length } :
     { newlyAdmitted: entries.length, qualifiedVersions: reopened.qualifiedVersions };
-  return { ...counts, geometryReads, decisionSha256: sha(decision) };
+  return { ...counts, geometryReads, decisionSha256 };
 }

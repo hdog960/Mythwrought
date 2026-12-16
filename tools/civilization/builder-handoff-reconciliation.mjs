@@ -7,7 +7,7 @@ import { MANUAL14_EXPANDED_MAX_ROWS } from '../../src/builder-assets/manual14-ex
 import { MANUAL14_MAX_CELLS } from '../../src/builder-assets/manual14-layer.mjs';
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { classificationContractSha256 } from './original-building-architecture.mjs';
-import { openOriginalServiceProduction } from './write-original-service-production.mjs';
+import { openOriginalServiceProduction, originalServiceReceiptReferences } from './write-original-service-production.mjs';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const readJson = async path => {
@@ -35,6 +35,7 @@ async function readReadyServiceCandidates(directory, { builderHead, builderTree,
   const [{ data, digest }, { catalog, packet }] = await Promise.all([readJson(resolve(directory, 'decision.json')),
     openOriginalServiceProduction(directory, { builderHead, builderTree })]);
   const { schema, priorProductionVersions, newlyAdmitted, entries } = data;
+  assert.ok(data.status === undefined && data.candidateVersions === undefined, 'Service candidate still requires canonical review');
   assert.deepEqual([schema, data.builderHead, data.builderTree, priorProductionVersions, newlyAdmitted, packet.admissions.length],
     ['mythwrought.original-service-production.v1', builderHead, builderTree, approvals.length, entries.length, approvals.length + entries.length]);
   assert.deepEqual(packet.admissions.slice(0, approvals.length), approvals);
@@ -42,16 +43,16 @@ async function readReadyServiceCandidates(directory, { builderHead, builderTree,
   const catalogSources = new Map(catalog.sources.map(row => [row.canonicalId, row]));
   const candidates = new Map();
   for (const entry of entries) {
-    const { canonicalId, sourceVersion, source, classes, placementContractSha256, native, functional } = entry;
+    const { canonicalId, sourceVersion, source, classes, placementContractSha256 } = entry;
     const frozen = sources.get(canonicalId);
     const approval = candidateApprovals.get(canonicalId);
-    const reference = 'sha256:' + digest + '#' + canonicalId;
+    const references = originalServiceReceiptReferences(entry, digest);
     assert.ok(!candidates.has(canonicalId) && frozen && approval && catalogSources.get(canonicalId)?.version === sourceVersion);
     assert.deepEqual([sourceVersion, source.path, source.blob, approval.sourceVersion, approval.settlements],
       [frozen.version, frozen.sourcePath, frozen.sourceBlob, frozen.version, classes]);
-    assert.deepEqual([sha(JSON.stringify(approval.placement)), approval.receipts.placement, approval.receipts.functional, approval.receipts.approval],
-      [placementContractSha256, native, functional, reference]);
-    candidates.set(canonicalId, { classes, reference });
+    assert.equal(sha(JSON.stringify(approval.placement)), placementContractSha256);
+    assert.deepEqual(approval.receipts, references);
+    candidates.set(canonicalId, { classes, reference: references.approval });
   }
   return { candidates, digest };
 }
