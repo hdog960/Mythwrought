@@ -1,15 +1,33 @@
+import { execFile } from 'node:child_process';
 import { constants } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { chmod, copyFile, lstat, link, mkdir, mkdtemp, readFile, rename, rm, unlink, writeFile } from 'node:fs/promises';
 import { basename, dirname, resolve } from 'node:path';
+import { promisify } from 'node:util';
 
-const [arg, priorArg, ...extra] = process.argv.slice(2);
-if (!arg || priorArg && !/^--reuse=.+$/.test(priorArg) || extra.length)
-  throw Error('From the verified checkout, pass STAGE_DIRECTORY and optionally --reuse=IMMUTABLE_STAGE_DIRECTORY');
+const [arg, ...options] = process.argv.slice(2);
+const priorArg = options.find(option => /^--reuse=.+$/.test(option));
+const sourceArg = options.find(option => /^--source-ref=[a-f0-9]{40}$/.test(option));
+if (!arg || options.length !== Number(Boolean(priorArg)) + Number(Boolean(sourceArg)))
+  throw Error('Pass STAGE_DIRECTORY, optionally --reuse=IMMUTABLE_STAGE_DIRECTORY and --source-ref=EXACT_COMMIT_SHA');
 const stage = resolve(arg);
 const prior = priorArg && resolve(priorArg.slice('--reuse='.length));
+const sourceCommit = sourceArg?.slice('--source-ref='.length);
+const git = promisify(execFile);
+if (sourceCommit) {
+  const {stdout} = await git('git', ['cat-file', '-t', sourceCommit]);
+  if (stdout.trim() !== 'commit') throw Error('Stage source must be an exact local commit');
+}
+async function readProduct(relative) {
+  if (sourceCommit) {
+    const {stdout} = await git('git', ['cat-file', 'blob', sourceCommit + ':' + relative],
+      {encoding:'buffer', maxBuffer:Infinity});
+    return stdout;
+  }
+  return readFile(relative);
+}
 const manifestName = 'nonblock-stage-assets.json';
-const manifest = await readFile(manifestName);
+const manifest = await readProduct(manifestName);
 const { version, assets } = JSON.parse(manifest);
 const inventory = Object.entries(assets);
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -60,8 +78,13 @@ try {
       const reused = reusable ? await reuseAsset(resolve(prior, relative), target, sha) : null;
       let bytes = reused?.bytes;
       if (!reused) {
-        await copy(resolve(relative), target);
-        bytes = await readFile(target);
+        if (sourceCommit) {
+          bytes = await readProduct(relative);
+          await writeFile(target, bytes, {flag:'wx', mode:0o444});
+        } else {
+          await copy(resolve(relative), target);
+          bytes = await readFile(target);
+        }
         if (digest(bytes) !== sha) throw Error('Stage asset bytes differ from the manifest: ' + path);
       }
       assetBytes += bytes.byteLength;
@@ -81,14 +104,14 @@ try {
       const release = /^const ASSET_RELEASE='([^']+)';$/m.exec(worker)?.[1];
       const cached = Object.hasOwn(assets, './recover.html');
       const target = resolve(temporary, 'recover.html');
-      const recovery = await readFile(cached ? target : 'recover.html');
+      const recovery = await (cached ? readFile(target) : readProduct('recover.html'));
       const html = recovery.toString();
       if (!release || !html.includes('data-mw-release="' + release + '"'))
         throw Error('Stage recovery document does not match the verified worker release');
       if (!html.includes('src="./recover.mjs"')) throw Error('Stage recovery document does not reference its recovery module');
       const moduleTarget = resolve(temporary, 'recover.mjs');
       const moduleCached = Object.hasOwn(assets, './recover.mjs');
-      const module = await readFile(moduleCached ? moduleTarget : 'recover.mjs');
+      const module = await (moduleCached ? readFile(moduleTarget) : readProduct('recover.mjs'));
       if (!module.length) throw Error('Stage recovery module is empty');
       if (!cached) await writeFile(target, recovery, { flag: 'wx', mode: 0o444 });
       if (!moduleCached) await writeFile(moduleTarget, module, { flag: 'wx', mode: 0o444 });
@@ -103,4 +126,4 @@ try {
   throw error;
 }
 console.log(JSON.stringify({ version, assets: inventory.length, files: entries.length, assetBytes, linked, copied,
-  manifestSha256: digest(manifest), recoverySha256, recoveryModuleSha256 }));
+  sourceCommit, manifestSha256: digest(manifest), recoverySha256, recoveryModuleSha256 }));

@@ -60,3 +60,5 @@ node tools/devkit/preview.mjs <free-loopback-port>
 ~~~
 
 Return to the runner checkout for the browser command above. Use an approved browser installation and Playwright from the existing repository setup, a unique persistent profile and a fresh raw report path. Browser credentials and local runtime state are independent of this reproducible package.
+
+The exact v1260 stage is again available from the verified product SHA without a full detached checkout. The verified read-only v1276 donor supplied 1,441 files across the package. The other 54 files, including the manifest and uncached recovery page, used 1,959,796 raw bytes from the exact Git product. The old manifest validator confirmed all 1,493 entries. The existing linked preflight also verified seed 30248 v56, the six original deck cells, six canonical combat strikes and exact terminal receipt SHA `c87509b6458489e84f33852e7b89ff74f6412f277f7cb26fb3b2a62f602c7f2b`. The new commit-source mode of the same stage materializer recreated the package byte-for-byte as an independent development control. The corrected full installed linked combat and independent terminal recovery remain open.
