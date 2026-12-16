@@ -175,8 +175,13 @@ export function installGameplayRecorder({
       const token=++generation;
       recorder.onstart=()=>{
         if(token!==generation||state!=='starting')return;
+        const activatedAt=performance.now();
+        // An encoder event can run before an overdue timer after a page stall.
+        if(activatedAt-requestedAt>=ENCODER_TIMEOUT_MS){
+          interrupt('Video encoder did not start');return;
+        }
         clearTimeout(watchdog);watchdog=null;
-        startedAt=performance.now();state='recording';buttonState();
+        startedAt=activatedAt;state='recording';buttonState();
       };
       recorder.ondataavailable=event=>{
         if(token!==generation||(state!=='recording'&&state!=='finalizing')||!event.data?.size)return;

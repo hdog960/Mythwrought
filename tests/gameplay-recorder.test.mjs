@@ -112,9 +112,9 @@ function recorderClock(t){
   let now=1000;
   Object.defineProperty(globalThis,'performance',{configurable:true,value:{now:()=>now}});
   t.after(()=>Object.defineProperty(globalThis,'performance',original));
-  return milliseconds=>{
+  return (milliseconds,{runTimers=true}={})=>{
     now+=milliseconds;
-    t.mock.timers.tick(milliseconds);
+    if(runTimers)t.mock.timers.tick(milliseconds);
   };
 }
 
@@ -150,6 +150,27 @@ test('a delayed start after cancellation cannot publish a bogus clip or restart 
   timedOut.onstop();
   assert.equal(recorder.state(),'idle');
   assert.equal(controls.saveLink.hidden,true);
+});
+
+test('an encoder start delivered before overdue timers cannot revive an expired capture',t=>{
+  const advance=recorderClock(t);
+  const {controls,recorder,encoder,tracksStopped}=recorderFixture(t);
+  for(const elapsed of [6000,MAX_CAPTURE_MS+100]){
+    controls.button.dispatchEvent(new Event('click'));
+    const overdue=encoder();
+    assert.equal(recorder.state(),'starting');
+    advance(elapsed,{runTimers:false});
+    overdue.onstart();
+    assert.equal(recorder.state(),'idle');
+    overdue.ondataavailable({data:new Blob([new Uint8Array(4096)])});
+    overdue.onstop();
+    assert.equal(recorder.state(),'idle');
+    assert.equal(controls.button.attributes.get('aria-pressed'),'false');
+    assert.equal(controls.saveLink.hidden,true);
+    assert.equal(controls.shareButton.disabled,true);
+    assert.match(controls.info.textContent,/did not start/);
+  }
+  assert.equal(tracksStopped(),2);
 });
 
 test('confirmed recording rejects a one-frame preview and keeps a genuine quick stop',t=>{
