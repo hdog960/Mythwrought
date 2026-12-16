@@ -1,4 +1,4 @@
-import { adoptSharedMerchantOffer, openSharedMerchantCommerce } from '../age-of-integration/private-roster-adoption.mjs';
+import { adoptAndOpenSharedMerchantCommerce, openSharedMerchantCommerce } from '../age-of-integration/private-roster-adoption.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { combinedVillagePlacementScope } from './service-placement.mjs';
 
@@ -14,16 +14,12 @@ export function openWorkdaySettlementCommerce(ports, { scope, placement }, workp
 
 export async function openStockSettlementCommerce(host, { label, terms, placementReference, atomicFirstDelivery = false }) {
   host = { ...host, merchantId: terms.merchantId };
-  let commerce = await openSharedMerchantCommerce(host);
+  let commerce = await openSharedMerchantCommerce(host, { useCommittedSnapshot: atomicFirstDelivery });
   if (!host.isCurrent()) return null;
   let admission = null;
 
   async function adoptOffer() {
-    const { readSupplyCycle, ...ports } = host;
-    const admitted = await adoptSharedMerchantOffer({ ...ports, terms, placementReference,
-      ...(atomicFirstDelivery && { readSupplyCycle }) });
-    if (!admitted.ok || !host.isCurrent()) return null;
-    commerce = await openSharedMerchantCommerce(host, { replenishOnOpen: true });
+    commerce = await adoptAndOpenSharedMerchantCommerce(host, { terms, placementReference, atomicFirstDelivery });
     return commerce;
   }
 

@@ -343,7 +343,8 @@ export async function recoverSharedMerchantOffer({ indexedDB, scope, seed, isCur
 }
 
 /** Settle an observed quote in one strict write to the civilization aggregate. */
-export async function settleSharedMerchantOffer({ indexedDB, scope, seed, isCurrent, readCounter, quote }) {
+export async function settleSharedMerchantOffer({ indexedDB, scope, seed, isCurrent, readCounter, quote },
+  { includeSnapshot = false } = {}) {
   if (!quote?.ok || !isSharedQuoteId(quote.quoteId) || typeof isCurrent !== 'function' ||
       typeof readCounter !== 'function') return fail('invalid-merchant-quote');
   const { quoteId: token, ...priorQuote } = quote;
@@ -413,8 +414,9 @@ export async function settleSharedMerchantOffer({ indexedDB, scope, seed, isCurr
   const owner = await openGameplayTransactions({ indexedDB, ...host });
   if (!owner) return fail('merchant-offer-unavailable');
   try {
-    const result = await owner.commitSequence([reserve, action, clear]);
-    return result.ok ? { ok: true, status: 'committed', receipt: result.receipts[1] } : result;
+    const result = await owner.commitSequence([reserve, action, clear], { includeSnapshot });
+    return result.ok ? { ok: true, status: 'committed', receipt: result.receipts[1],
+      ...(result.snapshot && { snapshot: result.snapshot }) } : result;
   } finally { owner.close(); }
 }
 
@@ -457,11 +459,24 @@ async function restockObservedMerchant({ indexedDB, scope, readCounter, readSupp
   } finally { owner.close(); }
 }
 
-export async function openSharedMerchantCommerce({ indexedDB, scope, seed, merchantId, readCounter, readSupplyCycle, isCurrent },
-  { replenishOnOpen = false } = {}) {
-  const host = { indexedDB, scope, seed, merchantId, readCounter, readSupplyCycle, isCurrent };
+export async function openSharedMerchantCommerce(host, options) {
+  return openMerchantCommerce(host, options);
+}
+
+export async function adoptAndOpenSharedMerchantCommerce(host, { terms, placementReference, atomicFirstDelivery }) {
+  const { readSupplyCycle, ...ports } = host;
+  const admitted = await adoptSharedMerchantOffer({ ...ports, terms, placementReference,
+    ...(atomicFirstDelivery && { readSupplyCycle }) }, { includeSnapshot: atomicFirstDelivery });
+  if (!admitted.ok || !host.isCurrent()) return null;
+  return openMerchantCommerce(host, { replenishOnOpen: true, useCommittedSnapshot: atomicFirstDelivery },
+    admitted.snapshot);
+}
+
+async function openMerchantCommerce(host, { replenishOnOpen = false, useCommittedSnapshot = false } = {}, snapshot) {
+  const { readCounter, isCurrent } = host;
   const open = () => readPrivateCreatureRoster(host);
-  let saved = await open(), selected = null;
+  let saved = snapshot ? validatePrivateRosterSnapshot(snapshot, host) : await open();
+  let selected = null;
   if (!saved.ok || !saved.merchantOffer) return null;
   const { terms } = saved.merchantOffer;
   const item = privateInventoryItems.find(item => item.id === terms.itemId);
@@ -508,8 +523,8 @@ export async function openSharedMerchantCommerce({ indexedDB, scope, seed, merch
     async submitTrade({ quoteId, offerId }) {
       const quote = selected;
       if (!quote || quote.quoteId !== quoteId || quote.side !== offerId) return { definitiveDenial: true };
-      const result = await settleSharedMerchantOffer({ ...host, quote });
-      saved = await open();
+      const result = await settleSharedMerchantOffer({ ...host, quote }, { includeSnapshot: useCommittedSnapshot });
+      saved = result.snapshot ? validatePrivateRosterSnapshot(result.snapshot, host) : await open();
       return result.ok ? { committed: true } : { definitiveDenial: true };
     },
     async recoverTrade({ quoteId }) {
@@ -616,7 +631,8 @@ export async function reconcileSharedMerchantProduction({ indexedDB, scope, seed
 }
 
 /** Record terms from a reviewed native merchant in the existing civilization aggregate. */
-export async function adoptSharedMerchantOffer({ indexedDB, scope, seed, terms, placementReference, readCounter, readSupplyCycle, isCurrent }) {
+export async function adoptSharedMerchantOffer({ indexedDB, scope, seed, terms, placementReference, readCounter, readSupplyCycle, isCurrent },
+  { includeSnapshot = false } = {}) {
   const binding = { terms: structuredClone(terms), placementReference };
   if (typeof isCurrent !== 'function' || isCurrent() !== true || typeof readCounter !== 'function' ||
       !validSharedMerchantOffer(binding)) return fail('merchant-terms');
@@ -679,7 +695,7 @@ export async function adoptSharedMerchantOffer({ indexedDB, scope, seed, terms, 
       if (planSharedMerchantRestock({ terms: binding.terms, account: slot.account ?? initialMerchantAccount(binding.terms),
         pending: next.adventure?.pendingTrade, request: delivery, primary: slot.primary })) {
         firstDelivery = delivery;
-        return await owner.commitSequence([offer, delivery]);
+        return await owner.commitSequence([offer, delivery], { includeSnapshot });
       }
     }
     return await owner.commit(offer);
@@ -876,70 +892,74 @@ export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurr
     plan: () => null,
   });
   try {
-    const snapshot = await owner.snapshot();
-    if (!isCurrent()) return fail('write-authority');
-    if (!snapshot.ok) return snapshot.reason === 'missing-profile' ? { ok: true } : fail('current-aggregate');
-    const { state: raw, receipts } = JSON.parse(snapshot.raw);
-    const state = JSON.parse(raw);
-    const { roster, attackPending, settlement, inventory, fishingCatch, merchantOffer, merchantAccount,
-      additionalMerchants, adventure, lodging } = state;
-    const placements = scopedPlacementReceipts(receipts, scope, seed, settlement);
-    const records = readSharedMerchantOffers(receipts, placements, state);
-    if (!records) return fail('merchant-offer-receipt');
-    const slot = merchantSlot(state, merchantId);
-    const offer = slot && records.get(slot.binding.terms.merchantId);
-    const trade = merchantQuoteId && receipts.find(row => row.request.source === 'civ:commerce:action' &&
-      row.request.attemptId === merchantQuoteId + ':action');
-    const placementState = { ...(placements.length ? { placementReceipts: placements } : {}),
-      ...(lodging ? { lodging } : {}),
-      ...(offer ? { merchantOffer: slot.binding, merchantOfferReceipt: offer, merchantOfferAggregateRevision: snapshot.revision,
-        merchantPrimary: slot.primary,
-        ...(slot.account ? { merchantAccount: slot.account, merchantPending: adventure?.pendingTrade } : {}),
-        ...(trade ? { merchantTradeReceipt: trade } : {}) } : {}) };
-    const adoption = receipts.find(entry => entry.claim === 'mob:legacy-roster-adopted');
-    const craft = productionRequest && receipts[productionRequest.expectedRevision];
-    const productionReceipt = craft && craft.revision > (adoption?.revision ?? 0) &&
-      privateHandcraftRecipe(craft.request.source) && craft.claim === 'craft:' + productionRequest.attemptId &&
-      sameRequest(productionRequest, craft.request) ? craft : null;
-    const merchantFundingReceipt = productionReceipt && receipts.find(row => row.request.source === sharedFundingSource &&
-      row.claim === fundingClaim(productionReceipt));
-    const primaryOffer = merchantOffer && records.get(merchantOffer.terms.merchantId);
-    const unpaidProduction = primaryOffer ? readUnpaidSharedProduction(receipts, merchantOffer.terms, primaryOffer.revision) : [];
-    const productionState = { ...(productionReceipt ? { productionReceipt } : {}),
-      ...(merchantFundingReceipt ? { merchantFundingReceipt } : {}),
-      ...(unpaidProduction.length ? { unpaidProduction } : {}) };
-    const replayContext = { settlement, seed, scope, inventory, fishingCatch, merchantOffer, merchantAccount, additionalMerchants, adventure, lodging };
-    if (roster == null && !adoption && fishingCatch === undefined) {
-      if (inventory === undefined && merchantAccount === undefined &&
-          !receipts.some(row => sharedCommerceSources.has(row.request.source) || isLodgingSource(row.request.source))) return { ok: true, ...placementState };
-      try {
-        if (primaryOffer && rosterReceiptMatches(receipts, { revision: 0 }, [], replayContext))
-          return { ok: true, inventory, ...placementState, ...productionState };
-      } catch { /* A malformed ledger cannot authorize a merchant. */ }
-      return fail('merchant-commerce-receipt');
-    }
-    try {
-      const outcome = JSON.parse(adoption.outcome), source = JSON.parse(roster);
-      const payload = JSON.parse(source.payload);
-      const births = Object.hasOwn(outcome, 'starterBirths') ? outcome.starterBirths :
-        Object.hasOwn(outcome, 'starterBirth') ? [outcome.starterBirth] : [];
-      if (adoption.request.source === adoptionSource && adoption.request.evidence === outcome.checksum &&
-          adoption.revision === adoption.request.expectedRevision + 1 && outcome.kind === 'legacy-roster-adopted' &&
-          outcome.seed === seed && payload.engine.seed === seed &&
-          Array.isArray(births) && births.length <= NATIVE_STARTER_WITNESS_LIMIT &&
-          (!Object.hasOwn(outcome, 'starterBirths') || births.length > 1 && !Object.hasOwn(outcome, 'starterBirth')) &&
-          rosterReceiptMatches(receipts, adoption, births, { ...replayContext, original: outcome.checksum, checksum: source.checksum, payload })) {
-        const combatOutcomes = readSettledStarterDamage(receipts, scope, actorId);
-        if (combatOutcomes) {
-          return { ok: true, roster, starterBirths: births, attackPending, inventory, combatOutcomes, ...placementState,
-            ...productionState };
-        }
-      }
-    } catch { /* A malformed aggregate cannot authorize an original writer. */ }
-    return fail('roster-receipt');
+    return validatePrivateRosterSnapshot(await owner.snapshot(),
+      { scope, seed, isCurrent, productionRequest, merchantId, merchantQuoteId });
   } finally {
     owner.close();
   }
+}
+
+function validatePrivateRosterSnapshot(snapshot, { scope, seed, isCurrent, productionRequest, merchantId, merchantQuoteId }) {
+  if (!isCurrent()) return fail('write-authority');
+  if (!snapshot.ok) return snapshot.reason === 'missing-profile' ? { ok: true } : fail('current-aggregate');
+  const { state: raw, receipts } = JSON.parse(snapshot.raw);
+  const state = JSON.parse(raw);
+  const { roster, attackPending, settlement, inventory, fishingCatch, merchantOffer, merchantAccount,
+    additionalMerchants, adventure, lodging } = state;
+  const placements = scopedPlacementReceipts(receipts, scope, seed, settlement);
+  const records = readSharedMerchantOffers(receipts, placements, state);
+  if (!records) return fail('merchant-offer-receipt');
+  const slot = merchantSlot(state, merchantId);
+  const offer = slot && records.get(slot.binding.terms.merchantId);
+  const trade = merchantQuoteId && receipts.find(row => row.request.source === 'civ:commerce:action' &&
+    row.request.attemptId === merchantQuoteId + ':action');
+  const placementState = { ...(placements.length ? { placementReceipts: placements } : {}),
+    ...(lodging ? { lodging } : {}),
+    ...(offer ? { merchantOffer: slot.binding, merchantOfferReceipt: offer, merchantOfferAggregateRevision: snapshot.revision,
+      merchantPrimary: slot.primary,
+      ...(slot.account ? { merchantAccount: slot.account, merchantPending: adventure?.pendingTrade } : {}),
+      ...(trade ? { merchantTradeReceipt: trade } : {}) } : {}) };
+  const adoption = receipts.find(entry => entry.claim === 'mob:legacy-roster-adopted');
+  const craft = productionRequest && receipts[productionRequest.expectedRevision];
+  const productionReceipt = craft && craft.revision > (adoption?.revision ?? 0) &&
+    privateHandcraftRecipe(craft.request.source) && craft.claim === 'craft:' + productionRequest.attemptId &&
+    sameRequest(productionRequest, craft.request) ? craft : null;
+  const merchantFundingReceipt = productionReceipt && receipts.find(row => row.request.source === sharedFundingSource &&
+    row.claim === fundingClaim(productionReceipt));
+  const primaryOffer = merchantOffer && records.get(merchantOffer.terms.merchantId);
+  const unpaidProduction = primaryOffer ? readUnpaidSharedProduction(receipts, merchantOffer.terms, primaryOffer.revision) : [];
+  const productionState = { ...(productionReceipt ? { productionReceipt } : {}),
+    ...(merchantFundingReceipt ? { merchantFundingReceipt } : {}),
+    ...(unpaidProduction.length ? { unpaidProduction } : {}) };
+  const replayContext = { settlement, seed, scope, inventory, fishingCatch, merchantOffer, merchantAccount, additionalMerchants, adventure, lodging };
+  if (roster == null && !adoption && fishingCatch === undefined) {
+    if (inventory === undefined && merchantAccount === undefined &&
+        !receipts.some(row => sharedCommerceSources.has(row.request.source) || isLodgingSource(row.request.source))) return { ok: true, ...placementState };
+    try {
+      if (primaryOffer && rosterReceiptMatches(receipts, { revision: 0 }, [], replayContext))
+        return { ok: true, inventory, ...placementState, ...productionState };
+    } catch { /* A malformed ledger cannot authorize a merchant. */ }
+    return fail('merchant-commerce-receipt');
+  }
+  try {
+    const outcome = JSON.parse(adoption.outcome), source = JSON.parse(roster);
+    const payload = JSON.parse(source.payload);
+    const births = Object.hasOwn(outcome, 'starterBirths') ? outcome.starterBirths :
+      Object.hasOwn(outcome, 'starterBirth') ? [outcome.starterBirth] : [];
+    if (adoption.request.source === adoptionSource && adoption.request.evidence === outcome.checksum &&
+        adoption.revision === adoption.request.expectedRevision + 1 && outcome.kind === 'legacy-roster-adopted' &&
+        outcome.seed === seed && payload.engine.seed === seed &&
+        Array.isArray(births) && births.length <= NATIVE_STARTER_WITNESS_LIMIT &&
+        (!Object.hasOwn(outcome, 'starterBirths') || births.length > 1 && !Object.hasOwn(outcome, 'starterBirth')) &&
+        rosterReceiptMatches(receipts, adoption, births, { ...replayContext, original: outcome.checksum, checksum: source.checksum, payload })) {
+      const combatOutcomes = readSettledStarterDamage(receipts, scope, actorId);
+      if (combatOutcomes) {
+        return { ok: true, roster, starterBirths: births, attackPending, inventory, combatOutcomes, ...placementState,
+          ...productionState };
+      }
+    }
+  } catch { /* A malformed aggregate cannot authorize an original writer. */ }
+  return fail('roster-receipt');
 }
 
 export async function readPrivateCraftFundingReceipt({ indexedDB, scope, seed, isCurrent, request, recipeId }) {

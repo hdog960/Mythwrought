@@ -235,6 +235,9 @@ export async function openGameplayTransactions({indexedDB,scope,readContext,canI
      if(Object.hasOwn(step,'next')){
       if(!write)throw Error('Unexpected write');
       store.put(step.next,key);
+      // The caller sees these exact bytes only when the strict transaction completes.
+      if(command.includeSnapshot&&result.ok)
+       result={...result,snapshot:{ok:true,revision:result.receipts.at(-1).revision,raw:step.next}};
      }
     });
    });
@@ -248,10 +251,10 @@ export async function openGameplayTransactions({indexedDB,scope,readContext,canI
   snapshot:()=>transact({kind:'snapshot'},false),
   acknowledge(ack){return transact({kind:'acknowledge',ack:ack&&Object.freeze({...ack})},true);},
   commit(q){const copy=request(q);return copy?transact({kind:'commit',request:copy},true):Promise.resolve(fail('invalid-request'));},
-  commitSequence(requests){
+  commitSequence(requests,{includeSnapshot=false}={}){
    if(!Array.isArray(requests)||requests.length<2||requests.length>4)return Promise.resolve(fail('invalid-sequence'));
    const copies=Array.from(requests,request);
-   return copies.every(Boolean)?transact({kind:'commitSequence',requests:copies},true):Promise.resolve(fail('invalid-request'));
+   return copies.every(Boolean)?transact({kind:'commitSequence',requests:copies,includeSnapshot},true):Promise.resolve(fail('invalid-request'));
   },
   recover(q){const copy=request(q);return copy?transact({kind:'recover',request:copy},false):Promise.resolve(fail('invalid-request'));},
   receiptPage(actorId,afterRevision=0,limit=32){return transact({kind:'receiptPage',actorId,afterRevision,limit},false);},
