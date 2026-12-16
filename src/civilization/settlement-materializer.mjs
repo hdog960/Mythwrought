@@ -9,7 +9,7 @@ import { PACK3_RUNTIME_LIMIT } from '../builder-assets/pack3-runtime.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../manual-biomes/m2-runtime-bridge.mjs';
 import { pack2WaterSectionVertices } from '../pack2-integration.mjs';
 import { createPack5LiveAdapter } from '../pack5-integration/live-adapter.mjs';
-import { PACK5_BUILDER_MAX_INSTANCES } from '../pack5-integration/construction-layer.mjs';
+import { PACK5_BUILDER_MAX_INSTANCES, PACK5_FIRED_BRICK } from '../pack5-integration/construction-layer.mjs';
 import { combineTerrainVertices, composeTerrainMesh } from '../terrain-mesh-composition.mjs';
 import { BLOCK, CHUNK_SIZE, chunkCoord, meshChunk, worldKey } from '../voxel.mjs';
 import { physicalCellY, runtimeMeshKey, runtimeSectionForY } from '../world-height.mjs';
@@ -93,10 +93,21 @@ function originalModulePlot(blueprint, plan) {
   return { overlay: { staticPlacements: originalModuleStaticPlacements(blueprint, plan.sourceVersion), doors: [] }, at };
 }
 
+// The original industry source leaves the Fired Brick course and yaw open.
+// Bind the existing Pack 5 construction default only for these original versions.
+const desertLumberyardBrickVersions = new Map([
+  ['r3:lumberyard:desert:small:4', '759d0d1f8b98a1e8ab17923785accdafffd4971d2aad53e8b78850ca28a9be38'],
+  ['r3:lumberyard:desert:medium:4', '5dc35cbe81887462046d770f04bb05e517427a40a3c7dc1a2a3dab662b38d24e'],
+]);
+
 export function originalModuleStaticPlacements(blueprint, sourceVersion) {
   const { width, height, depth } = blueprint.envelope;
-  const staticPlacements = blueprint.modules.flatMap(({ cells }) => cells.map(([x, y, z, asset, authored, ...extra]) => {
+  const brickVersion = desertLumberyardBrickVersions.get(blueprint.id);
+  const receivesBrick = brickVersion !== undefined && brickVersion === sourceVersion;
+  const staticPlacements = blueprint.modules.flatMap(({ role, cells }) => cells.map(([x, y, z, asset, authored, ...extra]) => {
     const cell = [x, y, z];
+    const brick = receivesBrick && asset === PACK5_FIRED_BRICK && authored === undefined &&
+      (role === 'wall' || role === 'source finished stock reserve');
     const anvil = blueprint.type === 'blacksmith' && asset === 'pack5:088' && blueprint.features?.some(feature =>
       feature.name === 'anvil' && feature.assetRef === asset && feature.position.every((value, axis) => value === cell[axis]));
     const registeredMaterial = /^(?:builtin:(?:stone|wood)|biome130:\d{3}|pack[1-4]:\d{3})$/.test(asset);
@@ -106,8 +117,9 @@ export function originalModuleStaticPlacements(blueprint, sourceVersion) {
         Object.keys(authored).some(key => !['orientation', 'state', 'variant'].includes(key))))
       throw Error('Original module contains a physical state that requires a receiving contract: ' + asset);
     if (extra.length || ![x, y, z].every(Number.isSafeInteger) ||
-        x < 0 || x >= width || y < 0 || y >= height || z < 0 || z >= depth || !(registeredMaterial || anvil || declaredAnvil))
+        x < 0 || x >= width || y < 0 || y >= height || z < 0 || z >= depth || !(registeredMaterial || anvil || declaredAnvil || brick))
       throw Error('Original module cell needs a verified material and orientation: ' + asset);
+    if (brick) return { at: cell, asset, orientation: 'north', variant: 'hearth-running-bond', role };
     const orientation = authored?.orientation, variant = authored?.variant ?? (anvil ? 'blackiron-horn' : undefined);
     return { at: cell, asset, orientation, variant };
   }));

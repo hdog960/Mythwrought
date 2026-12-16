@@ -49,13 +49,15 @@ import { prepareOriginalInstitution, verifyOriginalInstitution } from './origina
 import { originalModulePlacement, verifyOriginalModuleNavigation } from './original-module-placement.mjs';
 import { verifyAuthoredInnReception, verifyAuthoredServiceWorkday } from './original-service-workday.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
-import { readOriginalGeometryTransfer } from './original-geometry-transfer.mjs';
+import { openPinnedOriginalGeometryTransfers, readOriginalGeometryTransfer } from './original-geometry-transfer.mjs';
 import { walkResidentRoute } from './resident-route-traversal.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const [builder, output, seedText, generator, regionText, ...selection] = process.argv.slice(2);
 const directoryOption = selection.find(value => value.startsWith('--geometry-directory='));
 const geometryDirectory = directoryOption?.slice('--geometry-directory='.length);
+const geometryManifestOption = selection.find(value => value.startsWith('--geometry-manifest-sha256='));
+const geometryManifestSha256 = geometryManifestOption?.slice('--geometry-manifest-sha256='.length);
 const homeOption = selection.find(value => value.startsWith('--native-homes='));
 const villageHomeOption = selection.find(value => value.startsWith('--village-homes='));
 const homeReportPath = homeOption?.slice('--native-homes='.length) ?? villageHomeOption?.slice('--village-homes='.length);
@@ -116,17 +118,18 @@ const minBaseYFlag = selection.find(value => value.startsWith('--min-base-y='));
 const maxBaseY = maxBaseYFlag ? Number(maxBaseYFlag.match(/^--max-base-y=(\d+)$/)?.[1]) : undefined;
 const minBaseY = minBaseYFlag ? Number(minBaseYFlag.match(/^--min-base-y=(\d+)$/)?.[1]) : undefined;
 const wideSurvey = Boolean(homeReport || wideCityOption);
-const ids = selection.filter(value => ![directoryOption, orientationOption, turnReportOption, homeOption, villageHomeOption, forestOption, hearthOption, shelterOption, retainedOption,
+const ids = selection.filter(value => ![directoryOption, geometryManifestOption, orientationOption, turnReportOption, homeOption, villageHomeOption, forestOption, hearthOption, shelterOption, retainedOption,
   priorOption, siteOption, authoredTradeOption, diagnoseApproaches, wideCityOption, paveWorkplaces, reservedLotsOption,
   terrainReachFlag, terrainCenterFlag, maxBaseYFlag, minBaseYFlag, sourceStageFlag,
   '--bounded-footing', '--school-courses', '--civic-course', '--town-trade-probe', '--town-module-probe'].includes(value));
 const seed = Number(seedText), region = regionText?.split(',').map(Number);
 assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && seed === (seed | 0) &&
   region?.length === 2 && region.every(Number.isSafeInteger) && ids.length > 0 && ids.length <= 8 && new Set(ids).size === ids.length &&
-  (!directoryOption || geometryDirectory) && (!orientationOption || /^--turn=[0-3]$/.test(orientationOption)) &&
+  (!directoryOption || geometryDirectory) &&
+  (!geometryManifestOption || geometryDirectory && /^[a-f0-9]{64}$/.test(geometryManifestSha256)) && (!orientationOption || /^--turn=[0-3]$/.test(orientationOption)) &&
   (!turnReportOption || turnReportOption.length > '--turns-from='.length && !orientationOption && !retainedOption) &&
   Number.isSafeInteger(alternateSite) && selection.length === ids.length + Number(Boolean(directoryOption)) +
-  Number(Boolean(orientationOption)) + Number(Boolean(homeOption)) + Number(Boolean(villageHomeOption)) +
+  Number(Boolean(geometryManifestOption)) + Number(Boolean(orientationOption)) + Number(Boolean(homeOption)) + Number(Boolean(villageHomeOption)) +
   Number(Boolean(forestOption)) + Number(Boolean(hearthOption)) + Number(Boolean(shelterOption)) + Number(Boolean(retainedOption)) + Number(Boolean(siteOption)) +
   Number(Boolean(priorOption)) + Number(Boolean(turnReportOption)) + Number(Boolean(authoredTradeOption)) + Number(Boolean(diagnoseApproaches)) +
   Number(Boolean(wideCityOption)) + Number(schoolCourses) + Number(civicCourse) + Number(Boolean(paveWorkplaces)) +
@@ -162,6 +165,9 @@ const [{ builderHead, builderTree, git, inherited, sources }, { createPlacementC
   load('src/building-pool/builder-b-hearths/session08-door-successors.mjs'),
   load('tools/building-pool/fixture-placement-contracts.mjs'), load('tools/building-pool/trace-trade-navigation.mjs'),
 ]);
+const loadPinnedTransfer = geometryManifestOption && await openPinnedOriginalGeometryTransfers(geometryDirectory, {
+  builderHead, builderTree, manifestSha256: geometryManifestSha256,
+});
 if (homeReport) assert.deepEqual([homeReport.builderHead, homeReport.builderTree], [builderHead, builderTree]);
 if (serviceReport) assert.deepEqual([serviceReport.builderHead, serviceReport.builderTree], [builderHead, builderTree]);
 const authoredTradeFixtures = new Map();
@@ -342,7 +348,7 @@ for (const canonicalId of ids) {
   if (!producerBlobs.has(source.sourcePath)) producerBlobs.set(source.sourcePath, git('rev-parse', builderHead + ':' + source.sourcePath));
   assert.equal(source.sourceBlob, producerBlobs.get(source.sourcePath));
   const { sourceVersion } = entry;
-  const { blueprint: authoredBlueprint, archiveRead } = await readOriginalGeometryTransfer(inherited, source, geometryDirectory);
+  const { blueprint: authoredBlueprint, archiveRead } = await readOriginalGeometryTransfer(inherited, source, geometryDirectory, loadPinnedTransfer);
   archiveReads += Number(archiveRead);
   transferReads += Number(!archiveRead);
   const producerId = authoredBlueprint.id;
@@ -743,6 +749,7 @@ await writeFile(output, JSON.stringify({ builderHead, builderTree, seed, generat
   ...(townModuleProbe && { townModuleProbe }), ...(townShelterProbe && { townShelterProbe }),
   ...(pristineTownShelterProbe && { pristineTownShelterProbe }),
   archiveReads, transferReads, rejectedBeforeRead, results,
+  ...(geometryManifestSha256 && { geometryManifestSha256 }),
   ...(turnBytes && { requestedTurns: Object.fromEntries(turns), requestedTurnsEvidenceSha256: createHash('sha256').update(turnBytes).digest('hex') }),
   ...(hearthBytes && { hearthEvidenceSha256: createHash('sha256').update(hearthBytes).digest('hex') }),
   ...(priorBytes && { [retryModuleBatch ? 'priorModuleBatchEvidenceSha256' : 'priorApproachEvidenceSha256']:

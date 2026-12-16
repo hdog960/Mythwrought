@@ -12,7 +12,7 @@ import { PACK3_RUNTIME_LIMIT } from '../src/builder-assets/pack3-runtime.mjs';
 import { createManual14SavedBridge } from '../src/builder-assets/manual14-layer.mjs';
 import { placeHouses } from '../src/civilization/hearth-materializer.mjs';
 import { SettlementLayoutRefusal } from '../src/civilization/settlement-fit.mjs';
-import { mountSettlementConstruction, requireSettlementOverlayCapacity } from '../src/civilization/settlement-materializer.mjs';
+import { mountSettlementConstruction, originalModuleStaticPlacements, requireSettlementOverlayCapacity } from '../src/civilization/settlement-materializer.mjs';
 import { villagePlacementWitnessKey, withVillagePlacementOwner } from '../src/civilization/placement-owner.mjs';
 import { readVillagePlacementSave, repairVillagePlacementSave, villagePlacementSaveKeys, writeReviewedVillageSave } from '../src/civilization/placement-save-repair.mjs';
 import { consecutiveVillageRoadStages, encodeVillagePlacementStage, inspectVillagePlacementStage, openVillagePlacementStage,
@@ -24,6 +24,26 @@ import { openM2World, planM2WorldChoice, saveM2World } from '../src/manual-biome
 import { Pack2LiveWorld } from '../src/pack2-world.mjs';
 import { BLOCK, collides } from '../src/voxel.mjs';
 import { openVillageDraft, storageForVillageImage } from '../tools/civilization/village-plot-replay.mjs';
+
+test('the two original Desert lumberyards bind only their exact unmarked brick roles', () => {
+  const [small, medium] = ['759d0d1f8b98a1e8ab17923785accdafffd4971d2aad53e8b78850ca28a9be38',
+    '5dc35cbe81887462046d770f04bb05e517427a40a3c7dc1a2a3dab662b38d24e'];
+  const original = {
+    id: 'r3:lumberyard:desert:small:4', type: 'lumberyard', envelope: { width: 3, height: 3, depth: 3 },
+    modules: [{ role: 'wall', cells: [[1, 1, 1, 'pack5:080']] },
+      { role: 'source finished stock reserve', cells: [[2, 1, 1, 'pack5:080']] }],
+  };
+  const received = original.modules.map(({ role, cells: [[x, y, z, asset]] }) =>
+    ({ at: [x, y, z], asset, orientation: 'north', variant: 'hearth-running-bond', role }));
+  assert.deepEqual(originalModuleStaticPlacements(original, small), received);
+  assert.deepEqual(originalModuleStaticPlacements({ ...original, id: 'r3:lumberyard:desert:medium:4' }, medium), received);
+  const refusesUnverifiedBrick = /Original module cell needs a verified material and orientation: pack5:080/;
+  assert.throws(() => originalModuleStaticPlacements(original, medium), refusesUnverifiedBrick);
+  assert.throws(() => originalModuleStaticPlacements({ ...original, id: 'r3:lumberyard:desert:small:2' }, small), refusesUnverifiedBrick);
+  assert.throws(() => originalModuleStaticPlacements({ ...original,
+    modules: [{ role: 'floor', cells: original.modules[0].cells }],
+  }, small), refusesUnverifiedBrick);
+});
 
 test('a mixed settlement witness owns its original Pack 3 bytes and recovers the interrupted native primary', async () => {
   const file = new URL('../docs/developer-checkpoints/evidence/2026-12-04/v309-snow-cottage-roof.json', import.meta.url);
