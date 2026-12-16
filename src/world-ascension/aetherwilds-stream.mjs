@@ -1,7 +1,7 @@
 import { GpuUploadRetry, stageEditedChunkBuffers } from '../gpu-recovery.mjs';
 import { admitUpperGpuBatch, UPPER_GPU_OWNERS } from '../world-height-budget.mjs';
-import { physicalBodyRegions, physicalRegionAt } from '../world-height.mjs';
-import { BODY_HEIGHT } from '../voxel.mjs';
+import { physicalBodyRegions, physicalMeshKey, physicalRegionAt, physicalSectionBounds } from '../world-height.mjs';
+import { BODY_HEIGHT, CHUNK_SIZE } from '../voxel.mjs';
 
 const empty = new Float32Array();
 const maxRecords = 12;
@@ -91,12 +91,30 @@ export function createAetherwildsStream(gl, meshChunk, mainResidents, initial, i
     return true;
   }
   function requestRefresh(cells, { blockMotion = false } = {}) {
-    for (const cell of cells) {
-      const key = physicalRegionAt(...cell)?.key;
-      if (!owners.has(key)) continue;
-      dirty.add(key);
-      if (blockMotion) blocking.add(key);
+    const neighbors = new Set();
+    for (const [x, y, z] of cells) {
+      const region = physicalRegionAt(x, y, z);
+      if (!region) continue;
+      const { key, cx, cz } = region;
+      if (owners.has(key)) {
+        dirty.add(key);
+        if (blockMotion) blocking.add(key);
+      }
+      // The mesher reads the neighbor across each face to determine visibility.
+      // Queue those owners even if the edited cell's own mesh is not resident.
+      const localX = x - cx * CHUNK_SIZE;
+      const localZ = z - cz * CHUNK_SIZE;
+      if (localX === 0 || localX === CHUNK_SIZE - 1)
+        neighbors.add(physicalMeshKey(cx + (localX === 0 ? -1 : 1), cz, region));
+      if (localZ === 0 || localZ === CHUNK_SIZE - 1)
+        neighbors.add(physicalMeshKey(cx, cz + (localZ === 0 ? -1 : 1), region));
+      const { minY, maxY } = physicalSectionBounds(region);
+      if (y === minY || y === maxY) {
+        const next = physicalRegionAt(x, y + (y === minY ? -1 : 1), z);
+        if (next) neighbors.add(next.key);
+      }
     }
+    for (const key of neighbors) if (owners.has(key)) dirty.add(key);
   }
   function preparePosition(pose, now) {
     const required = supportedRegions(pose);
