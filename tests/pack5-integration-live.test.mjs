@@ -87,6 +87,25 @@ test('original market counter reopens on a full Pack 2 plank and refuses an open
   assert.equal(JSON.stringify(world.save()),before);
   assert.deepEqual(world.pack2Snapshot(),pack2);
 });
+test('the original blackiron anvil keeps its authored Oak deck and exact cold attachment',()=>{
+  const storage=store(),base=new VoxelWorld(27206),anvil=[13,19,11],deck=[13,18,11],blocked=[16,19,11];
+  for(const cell of [anvil,deck,blocked,[16,18,11]])base.set(...cell,BLOCK.AIR);
+  base.set(13,17,11,BLOCK.STONE);
+  const world=new Pack2LiveWorld(base);
+  assert.equal(world.placePack2(...deck,59,{rotation:0}),true);
+  assert.equal(world.placePack2(16,18,11,67,{rotation:0,open:true}),true);
+  const before=JSON.stringify(world.save()),pack2=world.pack2Snapshot();
+  const placed=createPack5LiveAdapter(world,{storage});
+  assert.equal(placed.layer.place('pack5:088',anvil,0,'blackiron-horn').ok,true);
+  assert.deepEqual(placed.layer.place('pack5:088',blocked,0,'blackiron-horn'),
+    {ok:false,reason:'Missing world attachment'});
+  assert.ok(placed.save().ok);
+  const reopened=createPack5LiveAdapter(new Pack2LiveWorld(base,pack2.cells),{storage});
+  assert.equal(reopened.layer.cell(anvil).variant,'blackiron-horn');
+  assert.deepEqual(reopened.snapshot(),placed.snapshot());
+  assert.equal(JSON.stringify(world.save()),before);
+  assert.deepEqual(world.pack2Snapshot(),pack2);
+});
 test('Fired Brick and mounted Pack 1/4 fixtures restore together with both attachment directions intact',()=>{
   const storage=store(),world=plainWorld(),manual=createManual14SavedBridge(world,storage);
   world.manual14Layer=manual.layer;

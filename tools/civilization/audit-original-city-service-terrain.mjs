@@ -705,7 +705,8 @@ for (const canonicalId of ids) {
       accepted = placementEvidence;
       break;
     } catch (error) {
-      mountedRefusals.push({ origin: plan.origin, turns: plan.turns, type: error.name, reason: error.message });
+      mountedRefusals.push({ origin: plan.origin, turns: plan.turns, type: error.name, reason: error.message,
+        ...(error.sectionKey && { sectionKey: error.sectionKey }) });
     }
   }
   const result = { canonicalId, sourceVersion, ...producer, role, ...(authoredTrade && { authoredTrade: authoredTrade.evidence }),
