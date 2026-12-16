@@ -264,6 +264,7 @@ function run() {
   }
   assert.ok(values.record, 'Supply a checkpoint JSON file with --record');
   const record = checkpointRecord(codeHead, state, JSON.parse(readFileSync(values.record, 'utf8')), prior);
+  execFileSync(process.execPath, ['scripts/ci/build-stage-cache-manifest.mjs', '--check']);
   return append(head, state, { type: action, codeHead }, state.active, null, record, handoff);
 }
 
