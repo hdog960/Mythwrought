@@ -6,4 +6,6 @@ On Linux Node 24.22.3, 10,000 canonical histories allocated about 23.14 MB in Ar
 
 Thirty-five affected native tests passed, including byte-identical active continuation, distinct complete histories, original Warden receipts, and interrupted save handling. A focused rerun verified the copy fallback and the original Warden on the final code. The separate pose-decoder trial was discarded after raising canonical replay CPU from a median 1,309.327 to 1,520.643 milliseconds and regressing the dense held-out case.
 
+A separate native rollback reopened the exact two sealed histories and active Warden recording with the preceding v1310 stock reader. It saved there and reopened through v1311. Both versions retained the exact payloads, canonical owner bytes and fastest confirmed victory. [Exact cross-version rollback](business-v1311-archive-buffer-rollback.json)
+
 Private stage `20261216-v1311`, release `20261216-archive-recovery-rc1`, manifest `6778406be24f8e22db0de0e099f374273418d50dd1002daa5b82f6644f278425` and worker `7fe30b88fdf5633ac7ae840d4c9976a28e479068f5a02e2b21ba39ae6742279b`.
