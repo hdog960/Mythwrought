@@ -5,6 +5,7 @@ import { cinnabarProduceWorkday } from './original-cinnabar-produce.mjs';
 import { inspectOriginalCivicHall } from './original-civic-hall.mjs';
 import { originalDesertShopWorkplaces } from './original-desert-shop-workplaces.mjs';
 import { inspectPlacedDesertLibrary } from './original-library-service.mjs';
+import { hasOriginalSunbarterMarket, sunbarterMarketWorkdays } from './original-sunbarter-market.mjs';
 import { inspectOrdinarySaffrongateSchool } from './saffrongate-teacher.mjs';
 import { representedSettlementFunctions } from './settlement-catalog-offer.mjs';
 import { desertTempleServices, inspectPlacedSettlementTemple } from './settlement-temple.mjs';
@@ -25,6 +26,9 @@ export async function inspectOriginalDesertCityServices(world, site, plots, home
   const workplaces = inspectDesertVillageWorkplaces(world, plots);
   const market = inspectVillageWorkplaces(world, plots, [cinnabarProduceWorkday, ...originalDesertShopWorkplaces]);
   const services = new Set([...market, ...workplaces].map(({ contract }) => contract.canonicalId));
+  const sunbarter = plots.find(hasOriginalSunbarterMarket);
+  if (sunbarter && inspectVillageWorkplaces(world, [sunbarter], sunbarterMarketWorkdays).length === sunbarterMarketWorkdays.length)
+    services.add(sunbarter.canonicalId);
   for (const contract of desertTempleServices) {
     if (inspectPlacedSettlementTemple(world, plots, contract)) services.add(contract.canonicalId);
   }
