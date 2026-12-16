@@ -3,20 +3,24 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { connect } from 'node:net';
+import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { walkStockStop } from './helpers/aetherwilds-stock-walk.mjs';
+import { aimStockVoxel, walkStockStop } from './helpers/aetherwilds-stock-walk.mjs';
 import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
 const [origin, manifest, draftPath, profile, output] = process.argv.slice(2);
 const serverPid = Number(process.env.CLOVERSTEAD_PRIVATE_PREVIEW_PID);
-assert.ok(/^(http:\/\/127\.0\.0\.1:\d+\/)$/u.test(origin) && Number.isSafeInteger(serverPid) && serverPid > 1);
+const visualDirectory = process.env.CLOVERSTEAD_COLD_VISUAL_DIR;
+assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+\/$/u);
+assert.ok(visualDirectory ? process.env.CLOVERSTEAD_COLD_SEAL : Number.isSafeInteger(serverPid) && serverPid > 1);
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const { record, report: native } = JSON.parse(gunzipSync(await readFile(draftPath)));
 const { placement, paving } = JSON.parse(gunzipSync(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-14/ordinary-temperate-v1162-recovered-stages.json.gz', import.meta.url))));
 const identity = native.scope;
 assert.deepEqual([sha(placement), sha(paving), sha(record)], [native.placementDigest, native.pavingDigest, native.native.stage.sha256]);
-const publishedManifest = Buffer.from(await (await fetch(origin + 'nonblock-stage-assets.json')).arrayBuffer());
+const publishedManifest = visualDirectory ? await readFile(process.env.CLOVERSTEAD_COLD_SEAL) :
+  Buffer.from(await (await fetch(origin + 'nonblock-stage-assets.json')).arrayBuffer());
 assert.equal(sha(publishedManifest), manifest);
 const seal = JSON.parse(publishedManifest);
 const shellHash = seal.assets['./'];
@@ -221,6 +225,57 @@ async function proveStaffedVisit() {
     assert.deepEqual(report.errors, []);
     await save('Independent worker recovered the signed construction, map and publican');
   } finally { await cold.context.close(); }
+}
+
+async function captureColdVisuals() {
+  const expected = JSON.parse(await readFile(new URL(
+    '../docs/developer-checkpoints/evidence/2026-12-16/business-v1331-cloverstead-publican-stock.json', import.meta.url)));
+  assert.equal(manifest, expected.manifest);
+  report.stoppedOrigin = await refused();
+  const { context, page } = await launch();
+  try {
+    await bootStock(context, page);
+    assert.deepEqual(await checkReceipt(page), expected.independentCold);
+    assert.deepEqual(await marker(page), expected.landmark);
+    report.views = [];
+    for (const { label, stance, aim, staff } of [
+      { label: 'frontage', stance: [1995, 10, 324], aim: [1995, 12, 329] },
+      { label: 'staffed-taproom', stance: [1995, 10, 332], aim: [1992, 11, 332], staff: true },
+    ]) {
+      await stand(page, stance);
+      if (staff) report.publican = await verifiedPublican(page);
+      const frame = await page.locator('#scene').evaluate(canvas => Number(canvas.dataset.renderedFrames));
+      await aimStockVoxel(page, aim);
+      await page.waitForFunction(prior => {
+        const { renderedFrames, pendingChunks } = document.querySelector('#scene').dataset;
+        return Number(renderedFrames) >= prior + 5 && Number(pendingChunks) === 0;
+      }, frame);
+      const observed = await page.evaluate(() => {
+        const game = window.__mythwroughtTest;
+        const { glError, contextLost } = game.mobAcceptanceSnapshot();
+        const { renderedMeshVertices, pack3IndexedDraws } = document.querySelector('#scene').dataset;
+        return { pose: game.m5ObservedPose(), faults: game.gpuUploadFaults(), glError, contextLost,
+          terrainVertices: Number(renderedMeshVertices), indexedDraws: Number(pack3IndexedDraws) };
+      });
+      assert.ok(observed.pose.onGround && !observed.pose.creative && observed.terrainVertices > 0);
+      assert.deepEqual([observed.faults, observed.glError, observed.contextLost], [[], 0, false]);
+      const filename = label + '.png';
+      const screenshot = await page.screenshot({ path: join(visualDirectory, filename) });
+      report.views.push({ label, filename, sha256: sha(screenshot), observed });
+    }
+    report.independentCold = await checkReceipt(page);
+    assert.deepEqual(report.independentCold, expected.independentCold);
+    assert.deepEqual(await marker(page), expected.landmark);
+    assert.equal(await refused(), 'ECONNREFUSED');
+    assert.deepEqual(report.errors, []);
+    await save('Cold stock frontage and staffed taproom');
+  } finally { await context.close(); }
+}
+
+if (visualDirectory) {
+  try { await captureColdVisuals(); }
+  catch (error) { report.error = String(error.stack ?? error); await save('Cold visual proof stopped'); throw error; }
+  process.exit(0);
 }
 
 if (process.env.CLOVERSTEAD_STAFFED === '1') {
