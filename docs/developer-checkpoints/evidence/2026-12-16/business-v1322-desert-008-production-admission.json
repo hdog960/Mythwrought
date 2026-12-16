@@ -1,0 +1,92 @@
+{
+  "schema": "mythwrought.residential-family-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 207,
+  "newlyAdmitted": 1,
+  "entries": [
+    {
+      "canonicalId": "r1:house:desert:small:008",
+      "sourceVersion": "e6c6f5c640f2f4eb67059e1789498802b332dfeb0e519ded696458cb456bf49b",
+      "roles": [
+        "residence"
+      ],
+      "classes": [
+        "village"
+      ],
+      "orientation": 0,
+      "rooms": 1,
+      "native": "sha256:8f86baaf044f08b033d372287a945efe658f68bd4b226737ec59c57fcdd3839d#r1:house:desert:small:008",
+      "nativeSnapshot": "2ca1a6b117810d7933ffb729fc6c75ef899bd3f17bac246e1acfff6b0caa897f",
+      "structuralBasis": {
+        "sourceVersion": "e6c6f5c640f2f4eb67059e1789498802b332dfeb0e519ded696458cb456bf49b",
+        "foundationContacts": 432,
+        "exercisedFoundationCells": 108,
+        "outsidePortals": 1
+      },
+      "familyInstalledEvidence": "sha256:3d95bf4b3c058038e3f06c0dfd537aa7c676c37f16d57fa2ada755dbea9b550a",
+      "galleryMount": {
+        "installed": "sha256:8ac5d05a9560578645917706eda99a07699e0c938063f39ff75c7b2049e18c40#r1:house:desert:small:008",
+        "classification": "village",
+        "placements": [
+          {
+            "scope": {
+              "seed": 1467945716,
+              "site": "civ:surface-v1:1467945716:4:-2",
+              "generator": "mythwrought-world-ascension-v120"
+            },
+            "stageSha256": "50f860d3c5b52c0797bd0001a89410bcb4b462e4690e0b08b0284cfb96adae53",
+            "origin": [
+              3383,
+              13,
+              -1271
+            ],
+            "evidence": "sha256:edc032beba11e3cb8c2cbf6294affe4a14732f247fd6b7f5e46a8fbd2001c312#r1:house:desert:small:008"
+          },
+          {
+            "scope": {
+              "seed": -2096607461,
+              "site": "civ:surface-v1:-2096607461:1:1",
+              "generator": "mythwrought-world-ascension-v120"
+            },
+            "stageSha256": "7e5922ce079bdc03b703cc6673066d5317727e91e2ac208a4050a343464c8215",
+            "origin": [
+              999,
+              13,
+              1145
+            ],
+            "evidence": "sha256:4217ea09ba90f720e728bf70c20add5efbbad069d7271dfbfc31da7c1b17a275#r1:house:desert:small:008"
+          }
+        ],
+        "roofInstancing": {
+          "phase": [
+            7,
+            13,
+            9
+          ],
+          "sections": [
+            "211,-79,0",
+            "212,-80,0"
+          ],
+          "receipts": [
+            "sha256:3579ce72115421f7c657a0bfc6a1710e127754ec8d7c1750540426e8ef19ec43",
+            "sha256:e716e3a35d2dc3737b159c509e16a57b52e8b972695cf52055b5c1c4c319f29f",
+            "sha256:963be49e979d74ffd314c45fa65c28406d86457b80a2f5aabf254731470a80b9",
+            "sha256:90eabbc8e1f5f918e710656748dedaf6b53a6025ba3a27ff59189ad626676e4f",
+            "sha256:5a75e05936f8bbff21a3ecba17b3628010c0bc79b0b9da3ebc476e5f46de6428"
+          ]
+        }
+      },
+      "visual": {
+        "receipt": "sha256:3d95bf4b3c058038e3f06c0dfd537aa7c676c37f16d57fa2ada755dbea9b550a",
+        "scope": "shared installed rendering"
+      },
+      "pack5Bytes": 20456064,
+      "originalSource": {
+        "path": "src/building-pool/roadmap-1a/m2-housing-wave6.mjs",
+        "blob": "765c901609dfc8a834ec8ac3b9c61ca698d7e6d1"
+      }
+    }
+  ],
+  "exceptions": []
+}

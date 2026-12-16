@@ -15,6 +15,7 @@ import { resolvePack5BuilderAsset } from '../../src/pack5-integration/catalog.mj
 import { PACK5_GPU_PAGE_BYTES, pack5TerrainVertices } from '../../src/pack5-integration/terrain-buffer.mjs';
 import { measureNorthRoofSections } from './north-roof-budget.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
+import { stockGalleryRoofSchema, verifyStockGalleryRoof } from './verify-stock-gallery-roof.mjs';
 
 const [builder, priorDirectory, output, ...options] = process.argv.slice(2);
 const evidencePrefix = '--indexed-roof-evidence=';
@@ -33,7 +34,7 @@ const started = performance.now();
 const { builderHead, builderTree, sources } = await openPinnedBuilderSources(builder);
 const evidenceReports = prefix => Promise.all(optionPaths(prefix).map(async path => {
   const bytes = await readFile(path);
-  return { bytes, data: JSON.parse(bytes) };
+  return { path, bytes, data: JSON.parse(bytes) };
 }));
 const [galleryTerrain, galleryInstalled, compactReports] = await Promise.all([
   evidenceReports(galleryTerrainPrefix), evidenceReports(galleryInstalledPrefix), evidenceReports(compactPrefix),
@@ -163,7 +164,7 @@ function indexedRoofReceipts(blueprint, result) {
   return [...receipts].sort();
 }
 
-function verifyGalleryMount(result, overlay) {
+async function verifyGalleryMount(result, overlay, blueprint) {
   const { canonicalId, sourceVersion } = result;
   const mounted = result.fixtureOverrides.flatMap(([index, patch]) => {
     const fixture = overlay.staticPlacements[index];
@@ -177,13 +178,20 @@ function verifyGalleryMount(result, overlay) {
   assert.equal(mounted.length, 1);
   assert.equal(result.turns, 0);
   const proof = galleryInstalled.find(({ data }) => data.canonicalId === canonicalId && data.sourceVersion === sourceVersion);
-  assert.ok(proof && proof.data.stage === 'original gallery mounting, grounded bedroom route and cold stock recovery verified',
-    'Original cross-pack gallery needs its installed physical and recovery evidence');
-  const { scope, stageSha256, recovered, groundStops, errors } = proof.data;
+  assert.ok(proof, 'Original cross-pack gallery needs its installed physical and recovery evidence');
+  const [{ fixture, wall, localBacking, orientation }] = mounted;
+  const needsStockStrips = Boolean(result.roofAlignment?.instancedSections?.length);
+  const exactStock = proof.data.schema === stockGalleryRoofSchema;
+  assert.equal(exactStock, needsStockStrips, 'Original gallery roof must use its exact installed representation evidence');
+  const stock = exactStock ? await verifyStockGalleryRoof({ ...proof, blueprint, result, localLamp: fixture.at, localBacking }) : null;
+  const { scope, stageSha256, recovered, groundStops } = stock ?? proof.data;
   const classification = settlementClassForSite(scope.site);
-  assert.ok(recovered.exactSave && recovered.historical && recovered.offline && recovered.mesh.furnishingVertices > 0);
+  if (!stock) {
+    assert.equal(proof.data.stage, 'original gallery mounting, grounded bedroom route and cold stock recovery verified');
+    assert.ok(recovered.exactSave && recovered.historical && recovered.offline && recovered.mesh.furnishingVertices > 0);
+    assert.deepEqual(proof.data.errors, []);
+  }
   assert.ok(groundStops.length > 3 && groundStops.every(({ reached }) => reached.onGround && !reached.creative));
-  assert.deepEqual(errors, []);
   const placements = galleryTerrain.flatMap(({ bytes, data }) => {
     if (data.site.classification !== classification) return [];
     const row = data.results.find(row => row.canonicalId === canonicalId && row.sourceVersion === sourceVersion && row.state === 'native-placement');
@@ -202,11 +210,15 @@ function verifyGalleryMount(result, overlay) {
   const placement = placements.find(row => row.stageSha256 === stageSha256 && row.scope.site === scope.site &&
     row.scope.seed === scope.seed && row.scope.generator === scope.generator);
   assert.ok(placement);
-  const [{ fixture, wall, localBacking, orientation }] = mounted;
+  if (stock) for (const expected of stock.terrain)
+    assert.ok(placements.some(row => row.stageSha256 === expected.stageSha256 && row.scope.site === expected.scope.site &&
+      row.scope.seed === expected.scope.seed && row.scope.generator === expected.scope.generator &&
+      row.origin.join(',') === expected.origin.join(',')), 'Missing exact independently checked stock strip terrain stage');
   const worldAt = point => point.map((value, axis) => value + placement.origin[axis]);
   assert.deepEqual([recovered.lamp, recovered.backing, recovered.light, recovered.wall.asset, recovered.wall.variant],
     [worldAt(fixture.at), worldAt(localBacking), { asset: fixture.asset, orientation, supports: [worldAt(localBacking)] }, wall.asset, wall.variant]);
-  return { installed: ref(proof.bytes, canonicalId), classification, placements };
+  return { installed: ref(proof.bytes, canonicalId), classification, placements,
+    ...(stock && { roofInstancing: { phase: stock.phase, sections: stock.sections, receipts: stock.receipts } }) };
 }
 const { pins: prior } = await import(pathToFileURL(resolve(priorDirectory, 'catalog-pins.mjs')));
 const [indexBytes, approvalBytes, installedSmall, installedMedium, installedCity, installedCompactPack1] = await Promise.all([
@@ -324,7 +336,9 @@ for (const filename of reports) {
       const fixture = { [blueprint.id]: { sourceVersion, overrides: result.fixtureOverrides } };
       const overlay = buildReviewedHearthOverlay(blueprint, sourceVersion, { fixtureOverlays: fixture }, buildHearthsDoorSuccessor);
       assert.equal(overlay.doors.length, result.nativeAccess.doorPairsChecked);
-      const galleryMount = verifyGalleryMount(result, overlay);
+      const galleryMount = await verifyGalleryMount(result, overlay, blueprint);
+      if (result.roofAlignment?.instancedSections?.length)
+        assert.ok(galleryMount?.roofInstancing, 'Missing exact stock roof instance evidence');
       let pack5Bytes = 0;
       for (const placement of overlay.staticPlacements.filter(cell => cell.asset.startsWith('pack5:'))) {
         const { asset, variant } = placement;
