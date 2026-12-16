@@ -6,7 +6,45 @@ const authoredRoofColumns = (asset, yaw, columns) => columns.map(column => [...c
 const stonebridleColumnsByPen = stonebridlePens.map(({ covered }) =>
   covered.map(([x, roof, z]) => [x, z, roof]));
 
+const rootlanternColumnsByPen = [
+  [
+    [2, 3, 8], [2, 4, 8], [2, 5, 8], [2, 6, 8], [3, 2, 8],
+    [3, 3, 8], [3, 4, 8], [3, 5, 8], [3, 6, 8], [4, 2, 7],
+    [4, 3, 7], [4, 4, 7], [4, 5, 7], [4, 6, 7], [5, 2, 7],
+    [5, 3, 7], [5, 4, 7], [5, 5, 7], [5, 6, 7], [6, 2, 7],
+    [6, 3, 7], [6, 4, 7], [6, 5, 7], [6, 6, 7], [7, 3, 6],
+  ],
+  [
+    [11, 3, 6], [12, 3, 7], [12, 4, 7], [12, 5, 7], [12, 6, 7],
+    [13, 2, 7], [13, 3, 7], [13, 4, 7], [13, 5, 7], [13, 6, 7],
+    [14, 2, 7], [14, 3, 7], [14, 4, 7], [14, 5, 7], [14, 6, 7],
+    [15, 2, 8], [15, 3, 8], [15, 4, 8], [15, 5, 8], [15, 6, 8],
+    [16, 2, 8], [16, 3, 8], [16, 4, 8], [16, 5, 8], [16, 6, 8],
+  ],
+  [
+    [2, 9, 8], [2, 10, 8], [2, 11, 8], [2, 12, 8], [3, 8, 8],
+    [3, 9, 8], [3, 10, 8], [3, 11, 8], [3, 12, 8], [4, 8, 7],
+    [4, 9, 7], [4, 10, 7], [4, 11, 7], [4, 12, 7], [5, 8, 7],
+    [5, 9, 7], [5, 10, 7], [5, 11, 7], [5, 12, 7], [6, 8, 7],
+    [6, 9, 7], [6, 10, 7], [6, 11, 7], [6, 12, 7], [7, 9, 6],
+  ],
+  [
+    [11, 9, 6], [12, 9, 7], [12, 10, 7], [12, 11, 7], [12, 12, 7],
+    [13, 8, 7], [13, 9, 7], [13, 10, 7], [13, 11, 7], [13, 12, 7],
+    [14, 8, 7], [14, 9, 7], [14, 10, 7], [14, 11, 7], [14, 12, 7],
+    [15, 8, 8], [15, 9, 8], [15, 10, 8], [15, 11, 8], [15, 12, 8],
+    [16, 8, 8], [16, 9, 8], [16, 10, 8], [16, 11, 8], [16, 12, 8],
+  ],
+];
+
 export const originalRegionalStableShelters = [
+  {
+    canonicalId: 'r1:stable:enchanted-forest:medium:002', label: 'Rootlantern Shelter',
+    sourceVersion: '3021817f15ab060400324d67f5fc1641e67eaa91bf79344ffb08314d323a4d37', turns: 0,
+    floor: 4, roofAsset: 'pack3:023',
+    penNames: ['west-front', 'east-front', 'west-rear', 'east-rear'],
+    columns: rootlanternColumnsByPen.flat(), columnsByPen: rootlanternColumnsByPen,
+  },
   {
     canonicalId: 'r1:stable:mountain:small:003', label: 'Stonebridle Switch Yard Stable',
     sourceVersion: 'f234f2b3d6b06c9d6493288428f74f1e5dad77503b066d4e176af5aca3b7c012', turns: 0,

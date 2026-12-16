@@ -14,10 +14,10 @@ const query = { grounded: () => true };
 const at = ([x, z, height]) => [baseX + x, floorY + height, baseZ + z].join(',');
 const occupant = ([x, z]) => ({ species: cow, position: [baseX + x + .5, floorY + 1, baseZ + z + .5] });
 
-function stableWorld() {
+function stableWorld(contract = policy) {
   const blocks = new Map(), roofs = new Map();
-  for (const [x, z, height, asset, yaw] of policy.columns) {
-    blocks.set(at([x, z, 0]), BLOCK.STONE);
+  for (const [x, z, height, asset = contract.roofAsset, yaw = contract.turns] of contract.columns) {
+    blocks.set(at([x, z, 0]), contract.floor);
     if (asset === 'live:wood') blocks.set(at([x, z, height]), BLOCK.WOOD);
     else roofs.set(at([x, z, height]), { id: resolvePack3BuilderAsset(asset, yaw).blockId, yaw });
   }
@@ -78,4 +78,23 @@ test('Stonebridle requires the entire animal footprint to stay inside one origin
       { id: stonebridle.canonicalId, label: stonebridle.label });
   }
   assert.equal(shelter({ species: cow, position: [8, 1, 16.5] }, query), null);
+});
+
+test('Rootlantern receives its four authored pens with the exact northern roof', () => {
+  const rootlantern = originalRegionalStableShelters.find(entry => entry.canonicalId === 'r1:stable:enchanted-forest:medium:002');
+  const mounted = { ...plot, canonicalId: rootlantern.canonicalId, sourceVersion: rootlantern.sourceVersion, turns: 0 };
+  const { world, roofs } = stableWorld(rootlantern);
+  const shelter = openRegionalAnimalShelter(world, [mounted], () => true);
+  assert.deepEqual(rootlantern.columnsByPen.map(pen => pen.length), [25, 25, 25, 25]);
+  assert.ok(inspectRegionalStableShelter(world, [mounted]));
+  for (const [column] of rootlantern.columnsByPen) {
+    assert.deepEqual(shelter(occupant(column), query), { id: rootlantern.canonicalId, label: rootlantern.label });
+  }
+  assert.equal(shelter({ species: cow, position: [baseX + 2.25, floorY + 1, baseZ + 3.5] }, query), null);
+  const [column] = rootlantern.columns;
+  roofs.delete(at(column));
+  assert.equal(inspectRegionalStableShelter(world, [mounted]), false);
+  assert.equal(shelter(occupant(column), query), null);
+  assert.equal(openRegionalAnimalShelter(world, [{ ...mounted, turns: 1 }], () => true), null);
+  assert.equal(openRegionalAnimalShelter(world, [{ ...mounted, sourceVersion: 'wrong-original' }], () => true), null);
 });

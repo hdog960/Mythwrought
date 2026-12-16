@@ -367,7 +367,8 @@ for (const canonicalId of ids) {
       hearthEntry = scopedService;
       contract = createPlacementContract(scopedService.placement);
       buildingOverlay = candidate => buildReviewedHearthOverlay(candidate, sourceVersion, {
-        fixtureOverlays: { [canonicalId]: { sourceVersion, overrides: scopedService.fixtureOverrides } },
+        fixtureOverlays: { [canonicalId]: { sourceVersion, overrides: scopedService.fixtureOverrides,
+          ...(scopedService.reviewedDividerPairs && { dividerPairs: scopedService.reviewedDividerPairs }) } },
       }, buildHearthsDoorSuccessor);
     } else if (reviewedHome) {
       assert.ok(reviewedHome.state === 'native-compatible' && reviewedHome.nativeAccess.walkableCellsChecked > 0 && reviewedHome.rooms.length > 0);
