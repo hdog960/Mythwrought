@@ -1,7 +1,7 @@
 import { deliveryStockForPolicy } from '../age-of-discovery/commerce-settlement.mjs';
 import { openVillageWorkplaces } from './desert-village-workplaces.mjs';
 import { originalStallMerchantId, switchbackCliffOreStall } from './market-stall-identity.mjs';
-import { switchbackCliffOreWare, switchbackCliffWoolWare } from './original-shop-wares.mjs';
+import { switchbackCliffOreWare, switchbackCliffWoolWare, switchbackMountainProvisionsWare } from './original-shop-wares.mjs';
 import { redwashTerms } from './redwash-stock-commerce.mjs';
 import { openWorkdaySettlementCommerce } from './stock-settlement-commerce.mjs';
 
@@ -38,7 +38,7 @@ export const switchbackCliffOreTerms = Object.freeze({
   stockCapacity: delivery.capacity, stock: 0, originalStall: Object.freeze({ buildingId: canonicalId, name: stall }),
 });
 
-// Wool uses the verified counterpart of the same original frontage, 26 cells east.
+// Each eligible stall has its own original fixtures and its own grounded frontage.
 function neighboringStall(ware, x, z) {
   const original = switchbackCliffOreWorkday;
   const stall = ware.stall.name;
@@ -64,18 +64,25 @@ function neighboringStall(ware, x, z) {
 }
 
 export const switchbackCliffWoolWorkday = neighboringStall(switchbackCliffWoolWare, 26, 0);
-const woolDelivery = deliveryStockForPolicy(switchbackCliffWoolWare.policy);
-export const switchbackCliffWoolTerms = Object.freeze({
-  ...redwashTerms, itemId: woolDelivery.itemId, merchantId: woolDelivery.merchantId,
-  placementVersion: sourceVersion, catalogRevision: 'civ:switchback-cliff-wool:wares-v1',
-  valuationRevision: 'adventure:ad5:switchback-cliff-wool-v1', stockPolicyRevision: switchbackCliffWoolWare.policy,
-  stockCapacity: woolDelivery.capacity, stock: 0,
-  originalStall: Object.freeze({ buildingId: canonicalId, name: switchbackCliffWoolWare.stall.name }),
-});
+export const switchbackMountainProvisionsWorkday = neighboringStall(switchbackMountainProvisionsWare, 0, 18);
+function siblingTerms(ware) {
+  const delivery = deliveryStockForPolicy(ware.policy);
+  return Object.freeze({
+    ...redwashTerms, itemId: delivery.itemId, merchantId: delivery.merchantId,
+    placementVersion: sourceVersion, catalogRevision: 'civ:switchback-' + ware.stall.name + ':wares-v1',
+    valuationRevision: 'adventure:ad5:switchback-' + ware.stall.name + '-v1', stockPolicyRevision: ware.policy,
+    stockCapacity: delivery.capacity, stock: 0,
+    originalStall: Object.freeze({ buildingId: canonicalId, name: ware.stall.name }),
+  });
+}
+export const switchbackCliffWoolTerms = siblingTerms(switchbackCliffWoolWare);
+const switchbackMountainProvisionsTerms = siblingTerms(switchbackMountainProvisionsWare);
 
 const marketOffers = new Map([
   [switchbackCliffOreWorkday, { label: 'Cliff Ore Counter', terms: switchbackCliffOreTerms }],
   [switchbackCliffWoolWorkday, { label: 'Cliff Wool Counter', terms: switchbackCliffWoolTerms, atomicFirstDelivery: true }],
+  [switchbackMountainProvisionsWorkday, { label: 'Mountain Provisions Counter',
+    terms: switchbackMountainProvisionsTerms, atomicFirstDelivery: true }],
 ]);
 
 export async function openOriginalMountainMarketStaff(ports, receipts) {
