@@ -1,7 +1,7 @@
 import { deliveryStockForPolicy } from '../age-of-discovery/commerce-settlement.mjs';
 import { openVillageWorkplaces } from './desert-village-workplaces.mjs';
 import { originalStallMerchantId, switchbackCliffOreStall } from './market-stall-identity.mjs';
-import { switchbackCliffOreWare } from './original-shop-wares.mjs';
+import { switchbackCliffOreWare, switchbackCliffWoolWare } from './original-shop-wares.mjs';
 import { redwashTerms } from './redwash-stock-commerce.mjs';
 import { openWorkdaySettlementCommerce } from './stock-settlement-commerce.mjs';
 
@@ -38,17 +38,62 @@ export const switchbackCliffOreTerms = Object.freeze({
   stockCapacity: delivery.capacity, stock: 0, originalStall: Object.freeze({ buildingId: canonicalId, name: stall }),
 });
 
-export async function openOriginalMountainMarketStaff(ports, receipts) {
-  const [workplace] = await openVillageWorkplaces(ports, receipts,
-    { biome: 'mountain', contracts: [switchbackCliffOreWorkday] });
-  if (!workplace || !ports.isCurrent()) return null;
-  const commerce = await openWorkdaySettlementCommerce(ports, receipts, workplace,
-    { label: 'Cliff Ore Counter', terms: switchbackCliffOreTerms });
+// Wool uses the verified counterpart of the same original frontage, 26 cells east.
+function neighboringStall(ware, x, z) {
+  const original = switchbackCliffOreWorkday;
+  const stall = ware.stall.name;
+  const translate = ([u, y, v]) => [u + x, y, v + z];
   return Object.freeze({
-    citizen: workplace.citizen, commerce,
-    observe() {
-      const counter = ports.canTrade?.() === true ? workplace.observe() : null;
-      return counter && { ...counter, merchantId };
+    ...original,
+    stall,
+    key: 'switchback-' + stall + '-counter',
+    displayName: ware.item.name + ' Vendor',
+    registryGeneration: 'civ-mountain-switchback-' + stall + '-vendor',
+    publicCell: translate(original.publicCell),
+    route: original.route.map(translate),
+    routeOffset: original.routeOffset.map(translate),
+    fixtures: [
+      ...original.fixtures.map(fixture => ({ ...fixture, at: translate(fixture.at) })),
+      { at: translate([3, 2, 8]), asset: 'pack5:087', variant: 'stepped-market-tray', orientation: 2 },
+    ],
+    intents: {
+      travel: ['walk-to-' + stall + '-counter', 'return-to-' + stall + '-supply'],
+      rest: ['staff-' + stall + '-counter', 'attend-' + stall + '-supply'],
     },
   });
+}
+
+export const switchbackCliffWoolWorkday = neighboringStall(switchbackCliffWoolWare, 26, 0);
+const woolDelivery = deliveryStockForPolicy(switchbackCliffWoolWare.policy);
+export const switchbackCliffWoolTerms = Object.freeze({
+  ...redwashTerms, itemId: woolDelivery.itemId, merchantId: woolDelivery.merchantId,
+  placementVersion: sourceVersion, catalogRevision: 'civ:switchback-cliff-wool:wares-v1',
+  valuationRevision: 'adventure:ad5:switchback-cliff-wool-v1', stockPolicyRevision: switchbackCliffWoolWare.policy,
+  stockCapacity: woolDelivery.capacity, stock: 0,
+  originalStall: Object.freeze({ buildingId: canonicalId, name: switchbackCliffWoolWare.stall.name }),
+});
+
+const marketOffers = new Map([
+  [switchbackCliffOreWorkday, { label: 'Cliff Ore Counter', terms: switchbackCliffOreTerms }],
+  [switchbackCliffWoolWorkday, { label: 'Cliff Wool Counter', terms: switchbackCliffWoolTerms, atomicFirstDelivery: true }],
+]);
+
+export async function openOriginalMountainMarketStaff(ports, receipts) {
+  const contracts = [...marketOffers.keys()];
+  const workplaces = await openVillageWorkplaces(ports, receipts, { biome: 'mountain', contracts });
+  if (!ports.isCurrent()) return [];
+  const offers = new Map(contracts.map(contract =>
+    [receipts.scope.site + ':' + contract.key + ':' + contract.occupation, marketOffers.get(contract)]));
+  return Promise.all(workplaces.map(async workplace => {
+    const { citizen } = workplace;
+    const offer = offers.get(citizen.id);
+    const commerce = await openWorkdaySettlementCommerce(ports, receipts, workplace, offer);
+    return Object.freeze({
+      citizen, commerce,
+      observe() {
+        const counter = ports.canTrade?.() === true ? workplace.observe() : null;
+        return counter && { ...counter, merchantId: offer.terms.merchantId };
+      },
+    });
+  }));
 }

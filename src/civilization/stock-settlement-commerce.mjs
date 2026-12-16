@@ -3,23 +3,25 @@ import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated
 import { combinedVillagePlacementScope } from './service-placement.mjs';
 
 /** A placed workplace offers its registered stock only after a real delivery. */
-export function openWorkdaySettlementCommerce(ports, { scope, placement }, workplace, { label, terms }) {
+export function openWorkdaySettlementCommerce(ports, { scope, placement }, workplace, { label, terms, atomicFirstDelivery = false }) {
   const readSupplyCycle = () => Math.min(workplace.citizen.readCompletedCycles() ?? 0, terms.stockCapacity);
   return openStockSettlementCommerce({
     indexedDB: mountainV8DatabaseFactory(ports.indexedDB), scope: combinedVillagePlacementScope(scope), seed: scope.seed,
     isCurrent: ports.isCurrent, readSupplyCycle,
     readCounter: () => ports.canTrade?.() === true && readSupplyCycle() > 0 ? workplace.observe() : null,
-  }, { label, terms, placementReference: placement.request.evidence });
+  }, { label, terms, placementReference: placement.request.evidence, atomicFirstDelivery });
 }
 
-export async function openStockSettlementCommerce(host, { label, terms, placementReference }) {
+export async function openStockSettlementCommerce(host, { label, terms, placementReference, atomicFirstDelivery = false }) {
   host = { ...host, merchantId: terms.merchantId };
   let commerce = await openSharedMerchantCommerce(host);
   if (!host.isCurrent()) return null;
   let admission = null;
 
   async function adoptOffer() {
-    const admitted = await adoptSharedMerchantOffer({ ...host, terms, placementReference });
+    const { readSupplyCycle, ...ports } = host;
+    const admitted = await adoptSharedMerchantOffer({ ...ports, terms, placementReference,
+      ...(atomicFirstDelivery && { readSupplyCycle }) });
     if (!admitted.ok || !host.isCurrent()) return null;
     commerce = await openSharedMerchantCommerce(host, { replenishOnOpen: true });
     return commerce;

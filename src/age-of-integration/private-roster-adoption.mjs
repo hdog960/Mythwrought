@@ -616,23 +616,33 @@ export async function reconcileSharedMerchantProduction({ indexedDB, scope, seed
 }
 
 /** Record terms from a reviewed native merchant in the existing civilization aggregate. */
-export async function adoptSharedMerchantOffer({ indexedDB, scope, seed, terms, placementReference, readCounter, isCurrent }) {
+export async function adoptSharedMerchantOffer({ indexedDB, scope, seed, terms, placementReference, readCounter, readSupplyCycle, isCurrent }) {
   const binding = { terms: structuredClone(terms), placementReference };
   if (typeof isCurrent !== 'function' || isCurrent() !== true || typeof readCounter !== 'function' ||
       !validSharedMerchantOffer(binding)) return fail('merchant-terms');
   const claim = merchantOfferClaim(binding);
   const evidence = JSON.stringify(binding);
   const access = () => readBoundMerchantCounter(binding.terms, readCounter, isCurrent);
-  let reviewedRevision;
+  let reviewedRevision, firstDelivery, firstDeliveryCycle;
   const owner = await openGameplayTransactions({ indexedDB, scope, existingOnly: true,
     readContext: () => ({ ...scope, actorId, mode: 'survival', active: isCurrent() === true, writable: true }),
     canInitialize: () => false, initialState: '{}', validateState: validPrivateCivilizationState,
     plan(request, raw) {
       const state = JSON.parse(raw);
       const current = access();
-      if (!current || request.source !== merchantOfferSource ||
-          request.attemptId !== claim || request.evidence !== evidence || request.expectedRevision !== reviewedRevision ||
-          request.sourceRevision !== String(current.sourceRevision)) return null;
+      if (!current || request.sourceRevision !== String(current.sourceRevision)) return null;
+      if (firstDelivery && sameRequest(request, firstDelivery)) {
+        const slot = merchantSlot(state, binding.terms.merchantId);
+        if (!slot || JSON.stringify(slot.binding) !== evidence || readSupplyCycle() !== firstDeliveryCycle) return null;
+        const { terms } = slot.binding;
+        const adventure = state.adventure ?? { pendingTrade: null };
+        const plan = planSharedMerchantRestock({ terms, account: slot.account ?? initialMerchantAccount(terms),
+          pending: adventure.pendingTrade, request, primary: slot.primary });
+        return plan && { claim: plan.claim, outcome: plan.outcome,
+          state: JSON.stringify({ ...withMerchantAccount(state, slot, plan.account), adventure }) };
+      }
+      if (request.source !== merchantOfferSource || request.attemptId !== claim ||
+          request.evidence !== evidence || request.expectedRevision !== reviewedRevision) return null;
       const next = withMerchantOffer(state, binding);
       return next && { claim, state: JSON.stringify(next), outcome: merchantOfferOutcome(binding) };
     },
@@ -650,12 +660,29 @@ export async function adoptSharedMerchantOffer({ indexedDB, scope, seed, terms, 
     if (!records) return fail('merchant-offer-receipt');
     const prior = records.get(binding.terms.merchantId);
     if (prior) return prior.request.evidence === evidence ? owner.recover(prior.request) : fail('merchant-offer-conflict');
-    if (!withMerchantOffer(state, binding)) return fail('merchant-offer-conflict');
+    const next = withMerchantOffer(state, binding);
+    if (!next) return fail('merchant-offer-conflict');
     const current = access();
     if (!current) return fail('merchant-unavailable');
     reviewedRevision = snapshot.revision;
-    return await owner.commit({ actorId, source: merchantOfferSource, sourceRevision: String(current.sourceRevision),
-      attemptId: claim, expectedRevision: reviewedRevision, evidence });
+    const offer = { actorId, source: merchantOfferSource, sourceRevision: String(current.sourceRevision),
+      attemptId: claim, expectedRevision: reviewedRevision, evidence };
+    // A proved first delivery can share the offer's strict commit. Both normal
+    // receipts keep their individual revisions and recheck the live counter.
+    firstDeliveryCycle = readSupplyCycle?.();
+    if (Number.isSafeInteger(firstDeliveryCycle) && firstDeliveryCycle > 0) {
+      const slot = merchantSlot(next, binding.terms.merchantId);
+      const merchantId = slot.primary ? undefined : binding.terms.merchantId;
+      const delivery = { actorId, source: sharedRestockSource, attemptId: restockClaim(firstDeliveryCycle, merchantId),
+        expectedRevision: reviewedRevision + 1, sourceRevision: offer.sourceRevision,
+        evidence: restockEvidence(firstDeliveryCycle, merchantId) };
+      if (planSharedMerchantRestock({ terms: binding.terms, account: slot.account ?? initialMerchantAccount(binding.terms),
+        pending: next.adventure?.pendingTrade, request: delivery, primary: slot.primary })) {
+        firstDelivery = delivery;
+        return await owner.commitSequence([offer, delivery]);
+      }
+    }
+    return await owner.commit(offer);
   } finally { owner.close(); }
 }
 

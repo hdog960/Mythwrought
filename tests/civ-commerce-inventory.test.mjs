@@ -6,7 +6,7 @@ import { allowsRegisteredMerchantWare, deliveryStockForPolicy, desertBlacksmithS
   merchantRestockQuantity, saltwindDeliveryLots, saltwindGrainStockPolicy,
   snowrootGrainStockPolicy } from '../src/age-of-discovery/commerce-settlement.mjs';
 import { originalStallMerchantId } from '../src/civilization/market-stall-identity.mjs';
-import { sunbarterWesternProduceWare, switchbackCliffOreWare } from '../src/civilization/original-shop-wares.mjs';
+import { sunbarterWesternProduceWare, switchbackCliffOreWare, switchbackCliffWoolWare } from '../src/civilization/original-shop-wares.mjs';
 
 test('commerce applies one catalog item delta to the existing inventory', () => {
   const inventory = readPrivateInventory('{}', privateCivilizationActor);
@@ -79,6 +79,7 @@ test('authored market lots bind to the exact original stall and its registered c
   const wares = [
     [sunbarterWesternProduceWare, 'r2:market-square:desert:large:03/stall/western-shaded-stalls', 'artifice:material:dried-produce'],
     [switchbackCliffOreWare, 'r2:market-square:mountain:medium:01/stall/cliff-ore', 'artifice:material:cliff-ore'],
+    [switchbackCliffWoolWare, 'r2:market-square:mountain:medium:01/stall/cliff-wool', 'artifice:material:cliff-wool'],
   ];
   for (const [{ stall, policy }, merchantId, itemId] of wares) {
     assert.equal(originalStallMerchantId(stall.canonicalId, stall.sourceVersion, stall.name), merchantId);

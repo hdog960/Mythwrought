@@ -1,0 +1,333 @@
+{
+  "candidate": "20261216-switchback-wool-receiving-rc2",
+  "origin": "http://127.0.0.1:4526/",
+  "manifestPin": "56f8109abe0f36a6ed7aa90c779b1e4b12a22b7d5cf862ce008526e591904857",
+  "workerPin": "eeabee46b4bec50d5fa37f1c9c508ff2f0c8a0c7c35d80bceb24be0022287dbe",
+  "evidencePin": "a4efcb5c0ebd695aa35b95e5a83f36c82f4ee592efc1036504c97dde00f0b0b9",
+  "scope": {
+    "site": "civ:surface-v1:1518278573:0:-4",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:market-square:mountain:medium:01",
+    "sourceVersion": "e0cab7bbb2e597132777d6a1ff1d398503c0331f5156247aeab0d6c8a996b8e5",
+    "origin": [
+      178,
+      11,
+      -2853
+    ],
+    "turns": 0
+  },
+  "receipts": [
+    "2bddfaf1eeeb7d66a4b9e1fe47b3252f3b0b61491172c54e182a1dea440c3430",
+    "39a0d464b53c2a46f730ed7f9aded49d0373756baba2dbed43121cee7d4dd33f"
+  ],
+  "workers": [
+    {
+      "id": "civ:surface-v1:1518278573:0:-4:switchback-cliff-ore-counter:market-vendor",
+      "stall": "cliff-ore",
+      "item": "Cliff Ore",
+      "label": "Cliff Ore Counter",
+      "itemId": "artifice:material:cliff-ore",
+      "merchantId": "r2:market-square:mountain:medium:01/stall/cliff-ore",
+      "registryKey": "[\"world:1518278573:civ:surface-v1:1518278573:0:-4\",\"mythwrought-world-ascension-v120\",\"civ-mountain-village-market-vendor\"]",
+      "scheduleKey": "mythwrought-civ-civ:surface-v1:1518278573:0:-4:switchback-cliff-ore-counter-workday-v1:1518278573",
+      "retail": [
+        182.5,
+        13,
+        -2845.5
+      ],
+      "station": [
+        182.5,
+        13,
+        -2844.5
+      ],
+      "home": [
+        184.5,
+        13,
+        -2844.5
+      ],
+      "intent": "staff-cliff-ore-counter",
+      "landmark": "civ_0_-4_switchback-cliff-ore-counter"
+    },
+    {
+      "id": "civ:surface-v1:1518278573:0:-4:switchback-cliff-wool-counter:market-vendor",
+      "stall": "cliff-wool",
+      "item": "Cliff Wool",
+      "label": "Cliff Wool Counter",
+      "itemId": "artifice:material:cliff-wool",
+      "merchantId": "r2:market-square:mountain:medium:01/stall/cliff-wool",
+      "registryKey": "[\"world:1518278573:civ:surface-v1:1518278573:0:-4\",\"mythwrought-world-ascension-v120\",\"civ-mountain-switchback-cliff-wool-vendor\"]",
+      "scheduleKey": "mythwrought-civ-civ:surface-v1:1518278573:0:-4:switchback-cliff-wool-counter-workday-v1:1518278573",
+      "retail": [
+        208.5,
+        13,
+        -2845.5
+      ],
+      "station": [
+        208.5,
+        13,
+        -2844.5
+      ],
+      "home": [
+        210.5,
+        13,
+        -2844.5
+      ],
+      "intent": "staff-cliff-wool-counter",
+      "landmark": "civ_0_-4_switchback-cliff-wool-counter"
+    }
+  ],
+  "priorRelease": "20261215-switchback-cliff-ore-rc1",
+  "cacheUrls": 1512,
+  "workerKeyset": "3d18cde085c609aa4d61d5ab438977e418ce6910ace359e65ae9e1fbe9b5be19",
+  "originalSale": {
+    "revision": 6,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "civ:commerce:action",
+      "sourceRevision": "0",
+      "attemptId": "bd162338-f522-4851-b7ba-6e2dce0173b5:action",
+      "expectedRevision": 5,
+      "evidence": "{\"scope\":{\"worldId\":\"world:1518278573:civ:surface-v1:1518278573:0:-4\",\"profileId\":\"mythwrought-world-ascension-v120\",\"generation\":\"combined-civ-placement-v1\",\"actorId\":\"civ-builder\"},\"attemptId\":\"bd162338-f522-4851-b7ba-6e2dce0173b5:action\",\"itemId\":\"artifice:material:cliff-ore\",\"merchantId\":\"r2:market-square:mountain:medium:01/stall/cliff-ore\",\"side\":\"buy\",\"quantity\":1,\"expectedAggregateRevision\":5,\"expectedStockRevision\":1,\"expectedCatalogRevision\":\"civ:switchback-cliff-ore:wares-v1\",\"expectedValuationRevision\":\"adventure:ad5:switchback-cliff-ore-v1\",\"expectedStockPolicyRevision\":\"adventure:ad6:switchback-cliff-ore-workday-v1\",\"expectedCurrencyRef\":\"adventure:coin\",\"expectedTotalUnits\":120}"
+    },
+    "claim": "bd162338-f522-4851-b7ba-6e2dce0173b5:action",
+    "outcome": "{\"kind\":\"adventure-trade\",\"pendingRevision\":\"bd162338-f522-4851-b7ba-6e2dce0173b5\",\"quoteId\":\"bd162338-f522-4851-b7ba-6e2dce0173b5\",\"merchantId\":\"r2:market-square:mountain:medium:01/stall/cliff-ore\",\"itemId\":\"artifice:material:cliff-ore\",\"side\":\"buy\",\"quantity\":1,\"currencyRef\":\"adventure:coin\",\"totalUnits\":120}"
+  },
+  "routes": [
+    {
+      "stall": "cliff-wool",
+      "points": [
+        [
+          182.5,
+          13,
+          -2847.5
+        ],
+        [
+          183.5,
+          13,
+          -2847.5
+        ],
+        [
+          184.5,
+          13,
+          -2847.5
+        ],
+        [
+          185.5,
+          13,
+          -2847.5
+        ],
+        [
+          186.5,
+          13,
+          -2847.5
+        ],
+        [
+          187.5,
+          13,
+          -2847.5
+        ],
+        [
+          188.5,
+          13,
+          -2847.5
+        ],
+        [
+          189.5,
+          13,
+          -2847.5
+        ],
+        [
+          190.5,
+          13,
+          -2847.5
+        ],
+        [
+          191.5,
+          13,
+          -2847.5
+        ],
+        [
+          192.5,
+          13,
+          -2847.5
+        ],
+        [
+          193.5,
+          13,
+          -2847.5
+        ],
+        [
+          194.5,
+          13,
+          -2847.5
+        ],
+        [
+          195.5,
+          13,
+          -2847.5
+        ],
+        [
+          196.5,
+          13,
+          -2847.5
+        ],
+        [
+          197.5,
+          13,
+          -2847.5
+        ],
+        [
+          198.5,
+          13,
+          -2847.5
+        ],
+        [
+          199.5,
+          13,
+          -2847.5
+        ],
+        [
+          200.5,
+          13,
+          -2847.5
+        ],
+        [
+          201.5,
+          13,
+          -2847.5
+        ],
+        [
+          202.5,
+          13,
+          -2847.5
+        ],
+        [
+          203.5,
+          13,
+          -2847.5
+        ],
+        [
+          204.5,
+          13,
+          -2847.5
+        ],
+        [
+          205.5,
+          13,
+          -2847.5
+        ],
+        [
+          206.5,
+          13,
+          -2847.5
+        ],
+        [
+          207.5,
+          13,
+          -2847.5
+        ],
+        [
+          208.5,
+          13,
+          -2847.5
+        ],
+        [
+          208.5,
+          13,
+          -2846.5
+        ],
+        [
+          208.5,
+          13,
+          -2845.5
+        ]
+      ]
+    }
+  ],
+  "guardrails": {
+    "tradeActionMs": 8000,
+    "restoredWorkerMs": 120000
+  },
+  "stage": "verify recorded r12 paid stock sale in the original installed package",
+  "errors": [],
+  "installed": false,
+  "ordinaryTownQualified": false,
+  "elapsedMilliseconds": 37516,
+  "warmTransport": "net::ERR_INTERNET_DISCONNECTED",
+  "candidateCache": {
+    "worker": {
+      "release": "20261216-switchback-wool-receiving-rc2",
+      "url": "http://127.0.0.1:4526/sw-m5.js",
+      "candidateCache": true,
+      "priorCache": true,
+      "offline": true
+    },
+    "cache": {
+      "files": 1512,
+      "keyset": "3d18cde085c609aa4d61d5ab438977e418ce6910ace359e65ae9e1fbe9b5be19",
+      "pins": {
+        "./index.html": "2dccb5422c70d95a405f8020eb515b4ff6136b6ae64382f98d367963f672d143",
+        "./src/main.mjs": "01eb3939db79eb8f3788e80431e6d709efac48fe8ea42198a4eeb45d1847b6de",
+        "./src/app-update.mjs": "528e4d65509a013298f3707d3a9c0511c20216f5b151724a4b3c3efda414c8ec",
+        "./src/physics.mjs": "bdfd703f1aadf19fba9d55c8d5d1082d8d453d09c0f5d8d7dc0f06bf2d1c27e0",
+        "./src/mobs/live-game.mjs": "90857e1562f4f8b90ced7cce05c182c178b7ff1f27a866430de4e446f3258af6",
+        "./src/civilization/original-mountain-market-workday.mjs": "158bef61ed12d3e73e43411371f76e9df3dd5f47af804fd2be00d77af3800e63",
+        "./src/civilization/market-stall-identity.mjs": "01a251616b13424405fe627ebbc3ff33fcfeb73ea7f76029175f15215977a0f9",
+        "./src/civilization/original-shop-wares.mjs": "32e93b8fa2b1c91a6cc4faa625cd56d367135fdcb4aa3c54900fc8867b699efd",
+        "./src/civilization/ordinary-desert-village.mjs": "b0a8f6612ca87db1939c1b77ddc478ccdd252fde5f49427894ef30f3c144e4b2",
+        "./src/civilization/desert-village-workplaces.mjs": "8f274ba98c9846137f72371cac179d176e3836076813df3c9459892c1bb2a17f",
+        "./src/civilization/workplace-citizen.mjs": "4d089c5df0c194de22048a1df5e5ada8902ac634fc6e12f2ebb2daab3d221521",
+        "./src/civilization/grounded-service-visit.mjs": "b6f6ecc8ab3de9c65b1d3ca56a513106e20fd458a72273a9f8fe142b4a194075",
+        "./src/civilization/stock-settlement-commerce.mjs": "49dfe87f46b7d52c7eab013d2950323c9c62b2db68fdf4e9eeb2edea25a940ca",
+        "./src/age-of-integration/private-roster-adoption.mjs": "08145880f83e159c7417778bf4dbf0234acdb60fc58c23d4573470c7479cb6bb",
+        "./src/age-of-discovery/commerce-interface.mjs": "fc3459a7136c79d9d9959081de65a77b13f9560bd76eff819d1ad8805e0b4e66",
+        "./src/civilization/service-placement.mjs": "53305577da5e68dc1dac77ded1d6b41a209feedf5a0560d24b426bbbbf25e5d2",
+        "./src/manual-biomes/m5-offline-registration.mjs": "dd42b7b74444ce688a0246a7ae492f3ced66073ecdd32188a8636c050156e001",
+        "./src/manual-biomes/mountain-v8-isolated-storage.mjs": "faa3c54207803a60d2f2c9fb85199565468fb63b27b392804047cbe83a7d5fe0"
+      }
+    }
+  },
+  "paidOwnerInherited": {
+    "journal": "ebc7b83664f20f1f332912f21f637e26fe63b62bf6c5591ac7ed6ac35a16bd8a",
+    "revision": 12
+  },
+  "claims": {
+    "revision": 12,
+    "originalSalePreserved": true,
+    "sales": [
+      {
+        "revision": 11,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "civ:commerce:action",
+          "sourceRevision": "0",
+          "attemptId": "345955a7-2077-4c0c-a9dd-be22686548a1:action",
+          "expectedRevision": 10,
+          "evidence": "{\"scope\":{\"worldId\":\"world:1518278573:civ:surface-v1:1518278573:0:-4\",\"profileId\":\"mythwrought-world-ascension-v120\",\"generation\":\"combined-civ-placement-v1\",\"actorId\":\"civ-builder\"},\"attemptId\":\"345955a7-2077-4c0c-a9dd-be22686548a1:action\",\"itemId\":\"artifice:material:cliff-wool\",\"merchantId\":\"r2:market-square:mountain:medium:01/stall/cliff-wool\",\"side\":\"buy\",\"quantity\":1,\"expectedAggregateRevision\":10,\"expectedStockRevision\":1,\"expectedCatalogRevision\":\"civ:switchback-cliff-wool:wares-v1\",\"expectedValuationRevision\":\"adventure:ad5:switchback-cliff-wool-v1\",\"expectedStockPolicyRevision\":\"adventure:ad6:switchback-cliff-wool-workday-v1\",\"expectedCurrencyRef\":\"adventure:coin\",\"expectedTotalUnits\":120}"
+        },
+        "claim": "345955a7-2077-4c0c-a9dd-be22686548a1:action",
+        "outcome": "{\"kind\":\"adventure-trade\",\"pendingRevision\":\"345955a7-2077-4c0c-a9dd-be22686548a1\",\"quoteId\":\"345955a7-2077-4c0c-a9dd-be22686548a1\",\"merchantId\":\"r2:market-square:mountain:medium:01/stall/cliff-wool\",\"itemId\":\"artifice:material:cliff-wool\",\"side\":\"buy\",\"quantity\":1,\"currencyRef\":\"adventure:coin\",\"totalUnits\":120}"
+      }
+    ],
+    "deliveries": [
+      {
+        "revision": 9,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "civ:commerce:restock",
+          "attemptId": "supply:r2:market-square:mountain:medium:01/stall/cliff-wool:1:restock",
+          "expectedRevision": 8,
+          "sourceRevision": "0",
+          "evidence": "{\"merchantId\":\"r2:market-square:mountain:medium:01/stall/cliff-wool\",\"cycle\":1}"
+        },
+        "claim": "supply:r2:market-square:mountain:medium:01/stall/cliff-wool:1:restock",
+        "outcome": "{\"kind\":\"adventure-merchant-restock\",\"merchantId\":\"r2:market-square:mountain:medium:01/stall/cliff-wool\",\"itemId\":\"artifice:material:cliff-wool\",\"cycle\":1,\"quantity\":1}"
+      }
+    ],
+    "wallet": 760
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: Normal menu touch must hit its visible control\n    at stockTouch (file:///dev/shm/mws.vmvXYL/wool-paid-save-cold.mjs:325:10)\n    at async file:///dev/shm/mws.vmvXYL/wool-paid-save-cold.mjs:352:13"
+}

@@ -1,4 +1,4 @@
-import { sunbarterWesternProduceStall, switchbackCliffOreStall } from './market-stall-identity.mjs';
+import { sunbarterWesternProduceStall, switchbackCliffOreStall, switchbackCliffWoolStall } from './market-stall-identity.mjs';
 
 const desertTravelVolume = Object.freeze({
   id: 'artifice:material:desert-travel-volume', name: 'Desert Travel Volume', stackMax: 16,
@@ -14,6 +14,10 @@ export const switchbackCliffOreWare = Object.freeze({ canonicalId: switchbackCli
   stall: switchbackCliffOreStall, policy: 'adventure:ad6:switchback-cliff-ore-workday-v1',
   item: Object.freeze({ id: 'artifice:material:cliff-ore', name: 'Cliff Ore', stackMax: 16 }), capacity: 8 });
 
+export const switchbackCliffWoolWare = Object.freeze({ canonicalId: switchbackCliffWoolStall.canonicalId,
+  stall: switchbackCliffWoolStall, policy: 'adventure:ad6:switchback-cliff-wool-workday-v1',
+  item: Object.freeze({ id: 'artifice:material:cliff-wool', name: 'Cliff Wool', stackMax: 16 }), capacity: 8 });
+
 // Each original shop or stall owns its workday stock. Both bookshops have travel shelves.
 export const originalShopWares = Object.freeze([
   Object.freeze({ canonicalId: 'r2:bookshop:desert:medium:04', policy: 'adventure:ad6:ochreprint-workday-v1',
@@ -28,4 +32,5 @@ export const originalShopWares = Object.freeze([
     item: Object.freeze({ id: 'artifice:material:salted-provisions', name: 'Salted Provisions', stackMax: 16 }), capacity: 8 }),
   sunbarterWesternProduceWare,
   switchbackCliffOreWare,
+  switchbackCliffWoolWare,
 ]);

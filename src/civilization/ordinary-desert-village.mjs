@@ -125,15 +125,16 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
   }
   if (classification === 'town' && biome === 'mountain') {
     const originalInn = plots.some(({ canonicalId }) => canonicalId.startsWith('r1:inn:mountain:'));
-    const [market, residents, inn] = await Promise.all([openOriginalMountainMarketStaff(activePorts, receipts),
+    const [markets, residents, inn] = await Promise.all([openOriginalMountainMarketStaff(activePorts, receipts),
       plots.some(({ canonicalId }) => canonicalId.includes(':house:')) ?
         openOrdinaryVillageResidents(activePorts, receipts, biome) : [],
       originalInn ? Promise.resolve(catalog ?? readCatalog?.()).then(source =>
         openMountainTownLodging(activePorts, receipts, plots, source)) : null]);
-    if (!isCurrent() || !market && !inn && !residents.length) return null;
-    const workers = [market?.citizen, inn?.citizen].filter(Boolean);
-    const trade = routeStockSettlementVenues(market?.commerce ? [market.commerce] : []);
-    return Object.freeze({ site: scope.site, citizens: [...residents, ...workers], isCurrent, observe: market?.observe,
+    if (!isCurrent() || !markets.length && !inn && !residents.length) return null;
+    const citizens = [...residents, ...markets.map(market => market.citizen), ...inn ? [inn.citizen] : []];
+    const trade = routeStockSettlementVenues(markets.map(market => market.commerce).filter(Boolean));
+    return Object.freeze({ site: scope.site, citizens, isCurrent,
+      observe: () => markets[0]?.observe() ?? markets[1]?.observe() ?? null,
       readAnimalShelter: openRegionalAnimalShelter(world, plots, isCurrent),
       readLodgingOffer: inn?.lodging.readOffer, readGuestRest: inn?.lodging.readRest,
       get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },

@@ -1,0 +1,262 @@
+{
+  "stage": "finished focused two-counter stock diagnostic",
+  "manifest": "d68aa8718fade37df79f5d0d6adb322ded52d1ef2ab6b5a5b4bc78100e3107b3",
+  "release": "20261215-switchback-authored-stalls-rc1",
+  "visits": [
+    {
+      "case": "cliff-ore",
+      "elapsed": 6607,
+      "open": true,
+      "label": "Trade at Cliff Ore Counter",
+      "status": "Move, look, mine and place · ☰ for help",
+      "visibleBuy": "CommerceCloseBuy Cliff OreReview offerSell Cliff OreReview offerChoose an offer.Confirm tradeRecover trade",
+      "disabled": false,
+      "pose": {
+        "x": 182.5,
+        "z": -2845.5,
+        "feet": 13.000996249999998,
+        "yaw": 3.141592653589793,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "at": 65613.10000000149,
+      "journal": "c3ed6d4d4a27dffcb862e3dcd6e78e2363a5b3cca411269907d8c7c71fdccb7f"
+    },
+    {
+      "case": "cliff-wool",
+      "elapsed": 8399.60000000149,
+      "open": false,
+      "label": "Trade at Cliff Ore Counter",
+      "status": "Move, look, mine and place · ☰ for help",
+      "visibleBuy": false,
+      "disabled": true,
+      "pose": {
+        "x": 208.5,
+        "z": -2845.5,
+        "feet": 13.000996249999998,
+        "yaw": 3.141592653589793,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "at": 83318.79999999702,
+      "journal": "667645dc9c87974a8f2bea5ec5ad38204eca8695dd88fefeb7e6f533fbc7386f"
+    }
+  ],
+  "trace": [
+    {
+      "case": "cliff-ore",
+      "name": "trusted-click",
+      "at": 59006.10000000149
+    },
+    {
+      "case": "cliff-ore",
+      "name": "click-entry",
+      "detail": {
+        "site": "civ:surface-v1:1518278573:0:-4",
+        "label": "Cliff Ore Counter"
+      },
+      "at": 59033.29999999702
+    },
+    {
+      "case": "cliff-ore",
+      "name": "click-await",
+      "detail": {
+        "existing": true,
+        "label": "Cliff Ore Counter"
+      },
+      "at": 59033.89999999851
+    },
+    {
+      "case": "cliff-ore",
+      "name": "venue-pick",
+      "detail": "Cliff Ore Counter",
+      "at": 59034.69999999553
+    },
+    {
+      "case": "cliff-ore",
+      "name": "click-await-done",
+      "detail": {
+        "exists": true,
+        "available": true,
+        "same": true
+      },
+      "at": 59710.60000000149
+    },
+    {
+      "case": "cliff-ore",
+      "name": "stock-modal",
+      "detail": "Trade at Cliff Ore Counter",
+      "at": 64857
+    },
+    {
+      "case": "cliff-wool",
+      "name": "trusted-click",
+      "at": 74919.19999999553
+    },
+    {
+      "case": "cliff-wool",
+      "name": "click-entry",
+      "detail": {
+        "site": "civ:surface-v1:1518278573:0:-4",
+        "label": "Cliff Ore Counter"
+      },
+      "at": 74920.29999999702
+    },
+    {
+      "case": "cliff-wool",
+      "name": "click-await",
+      "detail": {
+        "existing": false,
+        "label": "Cliff Ore Counter"
+      },
+      "at": 74921.5
+    },
+    {
+      "case": "cliff-wool",
+      "name": "venue-pick",
+      "detail": "Cliff Wool Counter",
+      "at": 74922.89999999851
+    },
+    {
+      "case": "cliff-wool",
+      "name": "before-load-offer-snapshot",
+      "detail": "r2:market-square:mountain:medium:01/stall/cliff-wool",
+      "at": 75198.69999999553
+    },
+    {
+      "case": "cliff-wool",
+      "name": "offer-snapshot",
+      "detail": {
+        "ok": true,
+        "revision": 8
+      },
+      "at": 76323.79999999702
+    },
+    {
+      "case": "cliff-wool",
+      "name": "offer-live-guard",
+      "detail": "cliff-wool",
+      "at": 76324.39999999851
+    },
+    {
+      "case": "cliff-wool",
+      "name": "offer-commit-plan",
+      "detail": {
+        "stall": "cliff-wool",
+        "revision": 0
+      },
+      "at": 77174.89999999851
+    },
+    {
+      "case": "cliff-wool",
+      "name": "adoption-returned",
+      "detail": {
+        "ok": true,
+        "replayed": false,
+        "receipt": {
+          "revision": 9,
+          "request": {
+            "actorId": "civ-builder",
+            "source": "civ:merchant-offer",
+            "sourceRevision": "0",
+            "attemptId": "offer:r2:market-square:mountain:medium:01/stall/cliff-wool",
+            "expectedRevision": 8,
+            "evidence": "{\"terms\":{\"itemId\":\"artifice:material:cliff-wool\",\"currencyRef\":\"adventure:coin\",\"currencyLabel\":\"coins\",\"catalogRevision\":\"civ:switchback-cliff-wool:wares-v1\",\"valuationRevision\":\"adventure:ad5:switchback-cliff-wool-v1\",\"stockPolicyRevision\":\"adventure:ad6:switchback-cliff-wool-workday-v1\",\"stockCapacity\":8,\"stock\":0,\"items\":0,\"playerFunds\":1000,\"merchantFunds\":1000,\"baseUnits\":100,\"regionBps\":10000,\"rarityBps\":10000,\"conditionBps\":10000,\"merchantId\":\"r2:market-square:mountain:medium:01/stall/cliff-wool\",\"placementVersion\":\"e0cab7bbb2e597132777d6a1ff1d398503c0331f5156247aeab0d6c8a996b8e5\",\"originalStall\":{\"buildingId\":\"r2:market-square:mountain:medium:01\",\"name\":\"cliff-wool\"}},\"placementReference\":\"{\\\"site\\\":\\\"civ:surface-v1:1518278573:0:-4\\\",\\\"seed\\\":1518278573,\\\"generator\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"digest\\\":\\\"2bddfaf1eeeb7d66a4b9e1fe47b3252f3b0b61491172c54e182a1dea440c3430\\\"}\"}"
+          },
+          "claim": "offer:r2:market-square:mountain:medium:01/stall/cliff-wool",
+          "outcome": "{\"kind\":\"civ-merchant-offer\",\"binding\":{\"terms\":{\"itemId\":\"artifice:material:cliff-wool\",\"currencyRef\":\"adventure:coin\",\"currencyLabel\":\"coins\",\"catalogRevision\":\"civ:switchback-cliff-wool:wares-v1\",\"valuationRevision\":\"adventure:ad5:switchback-cliff-wool-v1\",\"stockPolicyRevision\":\"adventure:ad6:switchback-cliff-wool-workday-v1\",\"stockCapacity\":8,\"stock\":0,\"items\":0,\"playerFunds\":1000,\"merchantFunds\":1000,\"baseUnits\":100,\"regionBps\":10000,\"rarityBps\":10000,\"conditionBps\":10000,\"merchantId\":\"r2:market-square:mountain:medium:01/stall/cliff-wool\",\"placementVersion\":\"e0cab7bbb2e597132777d6a1ff1d398503c0331f5156247aeab0d6c8a996b8e5\",\"originalStall\":{\"buildingId\":\"r2:market-square:mountain:medium:01\",\"name\":\"cliff-wool\"}},\"placementReference\":\"{\\\"site\\\":\\\"civ:surface-v1:1518278573:0:-4\\\",\\\"seed\\\":1518278573,\\\"generator\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"digest\\\":\\\"2bddfaf1eeeb7d66a4b9e1fe47b3252f3b0b61491172c54e182a1dea440c3430\\\"}\"}}"
+        }
+      },
+      "at": 77731.60000000149
+    },
+    {
+      "case": "cliff-wool",
+      "name": "admitted-owner-opened",
+      "detail": {
+        "exists": true,
+        "available": true
+      },
+      "at": 79124.5
+    },
+    {
+      "case": "cliff-wool",
+      "name": "click-await-done",
+      "detail": {
+        "exists": true,
+        "available": true,
+        "same": true
+      },
+      "at": 84063.5
+    },
+    {
+      "case": "cliff-wool",
+      "name": "stock-modal",
+      "detail": "Trade at Cliff Wool Counter",
+      "at": 84064.10000000149
+    }
+  ],
+  "errors": [
+    "label is not defined",
+    "label is not defined",
+    "label is not defined"
+  ],
+  "before": "a23158e1ae9617cc7200b0c5038a521561a8b3d5376e039207ada2cd441cbef8",
+  "journal": {
+    "revision": 10,
+    "receipts": [
+      {
+        "claim": "civ:surface-v1:1518278573:0:-4",
+        "revision": 1,
+        "source": "civ:placement"
+      },
+      {
+        "claim": "civ:surface-v1:1518278573:0:-4:road",
+        "revision": 2,
+        "source": "civ:road"
+      },
+      {
+        "claim": "offer:r2:market-square:mountain:medium:01/stall/cliff-ore",
+        "revision": 3,
+        "source": "civ:merchant-offer"
+      },
+      {
+        "claim": "supply:1:restock",
+        "revision": 4,
+        "source": "civ:commerce:restock"
+      },
+      {
+        "claim": "bd162338-f522-4851-b7ba-6e2dce0173b5:reserve",
+        "revision": 5,
+        "source": "civ:commerce:reserve"
+      },
+      {
+        "claim": "bd162338-f522-4851-b7ba-6e2dce0173b5:action",
+        "revision": 6,
+        "source": "civ:commerce:action"
+      },
+      {
+        "claim": "bd162338-f522-4851-b7ba-6e2dce0173b5:clear",
+        "revision": 7,
+        "source": "civ:commerce:clear"
+      },
+      {
+        "claim": "supply:2:restock",
+        "revision": 8,
+        "source": "civ:commerce:restock"
+      },
+      {
+        "claim": "offer:r2:market-square:mountain:medium:01/stall/cliff-wool",
+        "revision": 9,
+        "source": "civ:merchant-offer"
+      },
+      {
+        "claim": "supply:r2:market-square:mountain:medium:01/stall/cliff-wool:1:restock",
+        "revision": 10,
+        "source": "civ:commerce:restock"
+      }
+    ]
+  },
+  "pass": true
+}
