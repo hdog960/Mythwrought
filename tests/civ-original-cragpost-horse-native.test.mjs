@@ -27,20 +27,47 @@ test('Cragpost cold recovery reattaches the same sheltered owned horse to its or
   const bytes = await readFile(fixture);
   assert.equal(digest(bytes), 'ac1826239fed7f23f5a02a49fa2f5009f379bd96b8dcc30c0f7e58e0dbd6134e');
   const { placement, paving } = JSON.parse(gunzipSync(bytes));
+  await verifyColdHorse(t, { placement, paving, includePack3: true,
+    site: 'civ:surface-v1:1518278573:-1:0',
+    receipts: ['7caf56a1fde7a8597accfcf9f708725a80780ac9374f4c60b8d0517753c7f7c8',
+      '44f40eaaf26134c2834d792870c5ab7294624ddd0a46a3f9d77245b60f1c7aa6'],
+    stable: { canonicalId: 'r1:stable:mountain:small:004', origin: [-299, 17, 381], turns: 0,
+      sourceVersion: '4ae09a555cf93f558ff8f6ac914ccf953bbaae7a307c6f6b8f4b2ac8ae04441e' },
+    horseOffset: [2.5, 1, 6.5], playerOffset: [3.5, 1, 6.5],
+    shelterName: 'Cragpost Cliff-Edge Pack Stable', canopy: 'stone',
+  });
+});
+
+test('Stonebridle Town cold recovery retains its four residents and the same owned horse in the original long-stall', async t => {
+  const fixture = new URL('../assets/civilization/seed28473-v55-stonebridle/', import.meta.url);
+  const [placement, paving] = await Promise.all(['placement.json.gz', 'paving.json.gz'].map(async file =>
+    gunzipSync(await readFile(new URL(file, fixture))).toString()));
+  const { review } = await import(new URL('review.mjs', fixture));
+  assert.deepEqual(villagePlacementStageScope(placement), review.scope);
+  const stable = review.selection.find(({ canonicalId }) => canonicalId === 'r1:stable:mountain:small:003');
+  assert.ok(stable);
+  const { first, cold } = await verifyColdHorse(t, { placement, paving, includePack3: review.includePack3,
+    site: 'civ:surface-v1:28473:-1:0', receipts: [review.placementSha256, review.pavedStageSha256], stable,
+    horseOffset: [11.5, 1, 16.5], playerOffset: [11.5, 1, 15.5],
+    shelterName: 'Stonebridle Switch Yard Stable', canopy: 'wood',
+  });
+  const registrations = ({ settlement }) => settlement.citizens.map(({ id, registrationRevision, placementRevision }) =>
+    [id, registrationRevision, placementRevision]);
+  assert.equal(first.settlement.citizens.length, 4);
+  assert.deepEqual(registrations(cold), registrations(first));
+  assert.ok(cold.settlement.citizens.every(citizen => citizen.isCurrent()));
+});
+
+async function verifyColdHorse(t, { placement, paving, includePack3, site, receipts, stable,
+  horseOffset, playerOffset, shelterName, canopy }) {
   const scope = villagePlacementStageScope(placement);
-  const { site, seed, generator } = scope;
-  assert.equal(site, 'civ:surface-v1:1518278573:-1:0');
-  const expectedReceipts = [digest(placement), digest(paving)];
-  assert.deepEqual(expectedReceipts, [
-    '7caf56a1fde7a8597accfcf9f708725a80780ac9374f4c60b8d0517753c7f7c8',
-    '44f40eaaf26134c2834d792870c5ab7294624ddd0a46a3f9d77245b60f1c7aa6',
-  ]);
+  const { seed, generator } = scope;
+  assert.equal(scope.site, site);
+  assert.deepEqual([digest(placement), digest(paving)], receipts);
   assert.ok(consecutiveVillageRoadStages(placement, paving, scope));
   const { stage: placed } = openVillagePlacementStage(placement, scope);
   const { stage: paved } = openVillagePlacementStage(paving, scope);
-  const [stable] = placed.plots;
-  assert.deepEqual(stable, { canonicalId: 'r1:stable:mountain:small:004', origin: [-299, 17, 381], turns: 0,
-    sourceVersion: '4ae09a555cf93f558ff8f6ac914ccf953bbaae7a307c6f6b8f4b2ac8ae04441e' });
+  assert.deepEqual(placed.plots.find(({ canonicalId }) => canonicalId === stable.canonicalId), stable);
 
   const values = new Map();
   const rawStorage = {
@@ -66,27 +93,26 @@ test('Cragpost cold recovery reattaches the same sheltered owned horse to its or
   const construction = () => readVillagePlacementSave(storage, seed, { includePack3: Object.hasOwn(paved.staged, 'pack3') });
   assert.deepEqual(construction(), paved.staged);
   const rosterKey = mobSaveKey(seed);
-  const [x, floor, z] = stable.origin;
-  const position = [x + 2.5, floor + 1, z + 6.5];
-  const player = [x + 3.5, floor + 1, z + 6.5];
+  const position = stable.origin.map((value, axis) => value + horseOffset[axis]);
+  const player = stable.origin.map((value, axis) => value + playerOffset[axis]);
   const eye = [player[0], player[1] + 1.62, player[2]];
   const horseBody = getSpecies('horse').body;
-  const forward = [-1, position[1] + horseBody.height * .5 - eye[1], 0];
+  const forward = [position[0] - eye[0], position[1] + horseBody.height * .5 - eye[1], position[2] - eye[2]];
   const length = Math.hypot(...forward);
   const aim = { eye, forward: forward.map(offset => offset / length) };
   const choice = planM2WorldChoice(String(seed));
-  const shelter = { animal: 'Horse', shelter: 'Cragpost Cliff-Edge Pack Stable' };
+  const shelter = { animal: 'Horse', shelter: shelterName };
 
   let active;
   async function openCold() {
     const { world, source } = openM2World(storage, choice);
     assert.equal(source, 'primary');
     assert.equal(world.base.generationProfile.generator, generator);
-    mountSettlementConstruction(world, storage, { includePack3: true, allowCompactPack1: true });
+    mountSettlementConstruction(world, storage, { includePack3, allowCompactPack1: true });
     active = world;
     assert.equal(inspectRegionalStableShelter(world, paved.plots), true);
     const receipt = await inspectCombinedVillagePlacement({ indexedDB, identity: scope, includePaving: true, isCurrent: () => active === world });
-    assert.deepEqual([receipt.placementSha256, receipt.pavedStageSha256], expectedReceipts);
+    assert.deepEqual([receipt.placementSha256, receipt.pavedStageSha256], receipts);
     const readPlayer = () => ({ x: player[0], feet: player[1], z: player[2], onGround: true });
     const settlement = await openOrdinarySettlement({ indexedDB, storage, getWorld: () => active,
       isCurrent: () => active === world, canTrade: () => true, readPlayer, readCitizen: () => null }, scope);
@@ -137,6 +163,7 @@ test('Cragpost cold recovery reattaches the same sheltered owned horse to its or
   assert.equal(cold.game.ownedAnimalShelter(aim.eye, aim.forward, first.settlement.readAnimalShelter), null);
   assert.equal(storage.getItem(rosterKey), saved);
   assert.deepEqual(construction(), paved.staged);
-  t.diagnostic(JSON.stringify({ scope, stable, receipts: expectedReceipts, horse: horse.id, body: horseBody,
-    position, rosterSha256: digest(saved), originalCanopy: 'stone', exactColdOwnership: true, untamedAndStaleRefused: true }));
-});
+  t.diagnostic(JSON.stringify({ scope, stable, receipts, horse: horse.id, body: horseBody, position,
+    rosterSha256: digest(saved), originalCanopy: canopy, exactColdOwnership: true, untamedAndStaleRefused: true }));
+  return { first, cold };
+}

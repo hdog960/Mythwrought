@@ -134,6 +134,7 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
     const workers = [market?.citizen, inn?.citizen].filter(Boolean);
     const trade = routeStockSettlementVenues(market?.commerce ? [market.commerce] : []);
     return Object.freeze({ site: scope.site, citizens: [...residents, ...workers], isCurrent, observe: market?.observe,
+      readAnimalShelter: openRegionalAnimalShelter(world, plots, isCurrent),
       readLodgingOffer: inn?.lodging.readOffer, readGuestRest: inn?.lodging.readRest,
       get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
       openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable });
