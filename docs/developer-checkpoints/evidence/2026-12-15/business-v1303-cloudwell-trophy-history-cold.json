@@ -1,0 +1,649 @@
+{
+  "seed": 27206,
+  "release": "20261215-cloudwell-combat-rc1",
+  "manifestSha256": "a20572b0fdfc050c8a574806f6f0959261e0daa1314edb3be5a4a828b281fde0",
+  "origin": "http://127.0.0.1:4521/",
+  "target": {
+    "release": "20261216-original-receiving-rc1",
+    "version": "20261216-v1303",
+    "manifestSha": "2740538fc58f11d2be9211ed7df3658e68796f3e8252d2006ac3af8e6b82c68c",
+    "workerSha": "ca7298ca1e716aa08e859e11f7f29065c5f1a481e8c8ad1b8892db3fd4e55bed",
+    "shellSha": "d54792e931458b42bba8d577d1d23e16a30f835acd7588391291c048b324c29a"
+  },
+  "mode": "--cold",
+  "stage": "independent offline historical replay recovered",
+  "startedUtc": "2026-12-16T04:54:58.423Z",
+  "originalProfile": "/dev/shm/mythwrought-business-1312-cloudwell-v1283",
+  "priorPath": "/dev/shm/mw-kite-historic-stock-1333/cloudwell/run-01/warm.json",
+  "priorStartedUtc": "2026-12-16T04:40:17.243Z",
+  "originalRecordingSha": "d998cc59f335ce9c4925bda6ea8f36b81e70bc584271a0b5fe7aee0fc0b3f2a1",
+  "due": [
+    247080000
+  ],
+  "browserErrors": [],
+  "pass": true,
+  "wallMs": 25159,
+  "totalWallMsFromFirstRun": 906340,
+  "warmThroughColdWallMs": 477015,
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/156.0.8078.79",
+    "revision": "@a21ce95c24ce3964416f09ae1862f53f319eb4d0",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "jsVersion": "15.6.75.27"
+  },
+  "transport": "net::ERR_INTERNET_DISCONNECTED",
+  "restored": {
+    "state": {
+      "revision": 33,
+      "original": {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v92-cloudwell-ring",
+        "dimension": "overworld",
+        "startTime": 720000000,
+        "spawn": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        },
+        "profile": {
+          "generator": "mythwrought-world-ascension-v92-cloudwell-ring",
+          "kind": "mythwrought-generation-profile",
+          "seed": 27206,
+          "version": 1
+        }
+      },
+      "player": {
+        "id": 2,
+        "dimension": "overworld",
+        "pose": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        }
+      },
+      "statistics": {
+        "lifetime": 2,
+        "historicalLives": 1,
+        "currentTime": 247770000,
+        "totalTime": 523950000,
+        "activeHistoricalLives": 1,
+        "fastestSuccessful": null,
+        "bossTimes": {},
+        "discoveredColumns": 2957,
+        "materializedColumns": 2957
+      },
+      "paused": false,
+      "replayBacklog": false,
+      "health": 100,
+      "inventory": {}
+    },
+    "pose": {
+      "x": 0.5,
+      "z": 0.5,
+      "feet": 6,
+      "yaw": 3.141592653589793,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "profile": {
+      "kind": "mythwrought-generation-profile",
+      "version": 1,
+      "generator": "mythwrought-world-ascension-v92-cloudwell-ring",
+      "seed": 27206
+    }
+  },
+  "projection": {
+    "state": {
+      "revision": 33,
+      "original": {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v92-cloudwell-ring",
+        "dimension": "overworld",
+        "startTime": 720000000,
+        "spawn": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        },
+        "profile": {
+          "generator": "mythwrought-world-ascension-v92-cloudwell-ring",
+          "kind": "mythwrought-generation-profile",
+          "seed": 27206,
+          "version": 1
+        }
+      },
+      "player": {
+        "id": 2,
+        "dimension": "overworld",
+        "pose": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        }
+      },
+      "statistics": {
+        "lifetime": 2,
+        "historicalLives": 1,
+        "currentTime": 247870000,
+        "totalTime": 524050000,
+        "activeHistoricalLives": 1,
+        "fastestSuccessful": null,
+        "bossTimes": {},
+        "discoveredColumns": 2957,
+        "materializedColumns": 2957
+      },
+      "paused": false,
+      "replayBacklog": false,
+      "health": 100,
+      "inventory": {}
+    },
+    "prior": {
+      "dimension": "overworld",
+      "pose": {
+        "x": 577.5000890849201,
+        "y": 153.00077095825205,
+        "z": 524.3972295456387,
+        "yaw": -2.649835395632679,
+        "pitch": 0.3300012885805698
+      },
+      "inventory": {
+        "artifice:material:frontier-wallrunner-pad-scale": {
+          "count": 1
+        }
+      },
+      "equipment": {}
+    },
+    "current": {
+      "dimension": "overworld",
+      "pose": {
+        "x": 0.5,
+        "y": 6,
+        "z": 0.5,
+        "yaw": 3.141592653589793,
+        "pitch": -0.12
+      },
+      "inventory": {},
+      "equipment": {}
+    }
+  },
+  "afterUi": {
+    "trophyRows": [],
+    "empty": true
+  },
+  "checkpoint": {
+    "revision": 33,
+    "clock": 247530000,
+    "identity": {
+      "seed": 27206,
+      "generator": "mythwrought-world-ascension-v92-cloudwell-ring",
+      "dimension": "overworld",
+      "startTime": 720000000,
+      "spawn": {
+        "x": 0.5,
+        "y": 6,
+        "z": 0.5,
+        "yaw": 3.141592653589793,
+        "pitch": -0.12
+      },
+      "profile": {
+        "generator": "mythwrought-world-ascension-v92-cloudwell-ring",
+        "kind": "mythwrought-generation-profile",
+        "seed": 27206,
+        "version": 1
+      }
+    },
+    "lives": 1,
+    "runtime": {
+      "health": 100,
+      "movement": {
+        "coyote": 0.09,
+        "jumpBuffer": 0,
+        "onGround": true,
+        "vX": 0,
+        "vY": 0,
+        "vZ": 0
+      },
+      "pending": null,
+      "stepTarget": null
+    },
+    "discoverySha": "5dfc89918a896e79f063e0d8c7d0778f0761a5223de489eafe9b2e29666533ab",
+    "legacy": [
+      [
+        "mythwrought-v002-world-179",
+        "{\"schema\":1,\"seed\":179,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-180",
+        "{\"schema\":1,\"seed\":180,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world--743",
+        "{\"schema\":1,\"seed\":-743,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-19",
+        "{\"schema\":1,\"seed\":19,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world--88",
+        "{\"schema\":1,\"seed\":-88,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-27051",
+        "{\"schema\":1,\"seed\":27051,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-27193",
+        "{\"schema\":1,\"seed\":27193,\"edits\":[]}"
+      ]
+    ],
+    "active": {
+      "id": 2,
+      "bytes": 4,
+      "count": 0,
+      "sha": "bf1a565c2b3a28e9c627e785fe6d865da3f1a004ccbe5d286b4c2e8a1b583ffb",
+      "prefixSha": "bf1a565c2b3a28e9c627e785fe6d865da3f1a004ccbe5d286b4c2e8a1b583ffb",
+      "receipts": [],
+      "strikes": [],
+      "edits": []
+    },
+    "archived": [
+      {
+        "id": 1,
+        "bytes": 464528,
+        "count": 23629,
+        "sha": "2f39d13de3c4fcc3b4507f550122441fe64ed65d18df1d7d1eb9460759ed0132",
+        "prefixSha": "d998cc59f335ce9c4925bda6ea8f36b81e70bc584271a0b5fe7aee0fc0b3f2a1",
+        "receipts": [
+          {
+            "at": 247080000,
+            "kind": "action",
+            "receipt": {
+              "domain": "gather",
+              "operation": "frontier-yield",
+              "inventory": [
+                [
+                  "artifice:material:frontier-wallrunner-pad-scale",
+                  {
+                    "count": 1
+                  }
+                ]
+              ],
+              "equipment": [],
+              "outcome": {
+                "creature": "mob-kzq-5",
+                "itemId": "artifice:material:frontier-wallrunner-pad-scale",
+                "kind": "harvest-collected",
+                "quantity": 1
+              },
+              "provenance": {
+                "actor": "civ-builder",
+                "attempt": "mob-kzq-5",
+                "claim": "wallrunner-pad-scale:mob-kzq-5",
+                "ledger": "gi2:frontier-gathering",
+                "revision": 1,
+                "source": "harvest:encounter:wallrunner-pad-scale",
+                "sourceRevision": "0"
+              }
+            }
+          }
+        ],
+        "strikes": [
+          {
+            "at": 240270000,
+            "kind": "action",
+            "receipt": {
+              "domain": "combat",
+              "operation": "frontier-fauna-strike",
+              "inventory": [],
+              "equipment": [],
+              "outcome": {
+                "actor": {
+                  "health": 20,
+                  "homeChunk": null,
+                  "id": "mob-kzq-5",
+                  "important": false,
+                  "juvenile": false,
+                  "origin": [
+                    577.5,
+                    152,
+                    521.5
+                  ],
+                  "position": [
+                    576.1500213057575,
+                    152,
+                    521.4928620130452
+                  ],
+                  "randomState": 387255003,
+                  "species": "frontier-frostcrown-wallrunner",
+                  "state": "idle",
+                  "velocity": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "yaw": -1.5774267521738505
+                },
+                "defeatPoint": null,
+                "healthBefore": 24,
+                "kind": "frontier-fauna-strike",
+                "removed": false,
+                "revision": 1,
+                "sourceVersion": "celestial-frontier-botany-cloudwell-ring-v1",
+                "worldTimeMs": 960270
+              },
+              "provenance": {
+                "actor": "player:veilreach",
+                "attempt": "strike:mob-kzq-5:0",
+                "claim": "strike:mob-kzq-5:0",
+                "ledger": "gi2:frontier-fauna-combat",
+                "revision": 1,
+                "source": "combat:frontier:wallrunner",
+                "sourceRevision": "1"
+              }
+            }
+          },
+          {
+            "at": 245150000,
+            "kind": "action",
+            "receipt": {
+              "domain": "combat",
+              "operation": "frontier-fauna-strike",
+              "inventory": [],
+              "equipment": [],
+              "outcome": {
+                "actor": {
+                  "health": 16,
+                  "homeChunk": null,
+                  "id": "mob-kzq-5",
+                  "important": false,
+                  "juvenile": false,
+                  "origin": [
+                    577.5,
+                    152,
+                    521.5
+                  ],
+                  "position": [
+                    576.4650213057572,
+                    155.00003124999984,
+                    522.4648620130447
+                  ],
+                  "randomState": 387255003,
+                  "species": "frontier-frostcrown-wallrunner",
+                  "state": "idle",
+                  "velocity": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "yaw": 0
+                },
+                "defeatPoint": null,
+                "healthBefore": 20,
+                "kind": "frontier-fauna-strike",
+                "removed": false,
+                "revision": 1,
+                "sourceVersion": "celestial-frontier-botany-cloudwell-ring-v1",
+                "worldTimeMs": 965150
+              },
+              "provenance": {
+                "actor": "player:veilreach",
+                "attempt": "strike:mob-kzq-5:1",
+                "claim": "strike:mob-kzq-5:1",
+                "ledger": "gi2:frontier-fauna-combat",
+                "revision": 2,
+                "source": "combat:frontier:wallrunner",
+                "sourceRevision": "1"
+              }
+            }
+          },
+          {
+            "at": 245500000,
+            "kind": "action",
+            "receipt": {
+              "domain": "combat",
+              "operation": "frontier-fauna-strike",
+              "inventory": [],
+              "equipment": [],
+              "outcome": {
+                "actor": {
+                  "health": 12,
+                  "homeChunk": null,
+                  "id": "mob-kzq-5",
+                  "important": false,
+                  "juvenile": false,
+                  "origin": [
+                    577.5,
+                    152,
+                    521.5
+                  ],
+                  "position": [
+                    576.4650213057572,
+                    155.00003124999984,
+                    522.4648620130447
+                  ],
+                  "randomState": 387255003,
+                  "species": "frontier-frostcrown-wallrunner",
+                  "state": "idle",
+                  "velocity": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "yaw": 0
+                },
+                "defeatPoint": null,
+                "healthBefore": 16,
+                "kind": "frontier-fauna-strike",
+                "removed": false,
+                "revision": 1,
+                "sourceVersion": "celestial-frontier-botany-cloudwell-ring-v1",
+                "worldTimeMs": 965500
+              },
+              "provenance": {
+                "actor": "player:veilreach",
+                "attempt": "strike:mob-kzq-5:2",
+                "claim": "strike:mob-kzq-5:2",
+                "ledger": "gi2:frontier-fauna-combat",
+                "revision": 3,
+                "source": "combat:frontier:wallrunner",
+                "sourceRevision": "1"
+              }
+            }
+          },
+          {
+            "at": 245850000,
+            "kind": "action",
+            "receipt": {
+              "domain": "combat",
+              "operation": "frontier-fauna-strike",
+              "inventory": [],
+              "equipment": [],
+              "outcome": {
+                "actor": {
+                  "health": 8,
+                  "homeChunk": null,
+                  "id": "mob-kzq-5",
+                  "important": false,
+                  "juvenile": false,
+                  "origin": [
+                    577.5,
+                    152,
+                    521.5
+                  ],
+                  "position": [
+                    576.4650213057572,
+                    155.00003124999984,
+                    522.4648620130447
+                  ],
+                  "randomState": 387255003,
+                  "species": "frontier-frostcrown-wallrunner",
+                  "state": "idle",
+                  "velocity": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "yaw": 0
+                },
+                "defeatPoint": null,
+                "healthBefore": 12,
+                "kind": "frontier-fauna-strike",
+                "removed": false,
+                "revision": 1,
+                "sourceVersion": "celestial-frontier-botany-cloudwell-ring-v1",
+                "worldTimeMs": 965850
+              },
+              "provenance": {
+                "actor": "player:veilreach",
+                "attempt": "strike:mob-kzq-5:3",
+                "claim": "strike:mob-kzq-5:3",
+                "ledger": "gi2:frontier-fauna-combat",
+                "revision": 4,
+                "source": "combat:frontier:wallrunner",
+                "sourceRevision": "1"
+              }
+            }
+          },
+          {
+            "at": 246200000,
+            "kind": "action",
+            "receipt": {
+              "domain": "combat",
+              "operation": "frontier-fauna-strike",
+              "inventory": [],
+              "equipment": [],
+              "outcome": {
+                "actor": {
+                  "health": 4,
+                  "homeChunk": null,
+                  "id": "mob-kzq-5",
+                  "important": false,
+                  "juvenile": false,
+                  "origin": [
+                    577.5,
+                    152,
+                    521.5
+                  ],
+                  "position": [
+                    576.4650213057572,
+                    155.00003124999984,
+                    522.4648620130447
+                  ],
+                  "randomState": 387255003,
+                  "species": "frontier-frostcrown-wallrunner",
+                  "state": "idle",
+                  "velocity": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "yaw": 0
+                },
+                "defeatPoint": null,
+                "healthBefore": 8,
+                "kind": "frontier-fauna-strike",
+                "removed": false,
+                "revision": 1,
+                "sourceVersion": "celestial-frontier-botany-cloudwell-ring-v1",
+                "worldTimeMs": 966200
+              },
+              "provenance": {
+                "actor": "player:veilreach",
+                "attempt": "strike:mob-kzq-5:4",
+                "claim": "strike:mob-kzq-5:4",
+                "ledger": "gi2:frontier-fauna-combat",
+                "revision": 5,
+                "source": "combat:frontier:wallrunner",
+                "sourceRevision": "1"
+              }
+            }
+          },
+          {
+            "at": 246590000,
+            "kind": "action",
+            "receipt": {
+              "domain": "combat",
+              "operation": "frontier-fauna-strike",
+              "inventory": [],
+              "equipment": [],
+              "outcome": {
+                "actor": {
+                  "health": 0,
+                  "homeChunk": null,
+                  "id": "mob-kzq-5",
+                  "important": false,
+                  "juvenile": false,
+                  "origin": [
+                    577.5,
+                    152,
+                    521.5
+                  ],
+                  "position": [
+                    576.4650213057572,
+                    155.00003124999984,
+                    522.4648620130447
+                  ],
+                  "randomState": 387255003,
+                  "species": "frontier-frostcrown-wallrunner",
+                  "state": "downed",
+                  "velocity": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "yaw": 0
+                },
+                "defeatPoint": [
+                  576.4650213057572,
+                  155.00003124999984,
+                  522.4648620130447
+                ],
+                "healthBefore": 4,
+                "kind": "frontier-fauna-strike",
+                "removed": false,
+                "revision": 1,
+                "sourceVersion": "celestial-frontier-botany-cloudwell-ring-v1",
+                "worldTimeMs": 966590
+              },
+              "provenance": {
+                "actor": "player:veilreach",
+                "attempt": "strike:mob-kzq-5:5",
+                "claim": "strike:mob-kzq-5:5",
+                "ledger": "gi2:frontier-fauna-combat",
+                "revision": 6,
+                "source": "combat:frontier:wallrunner",
+                "sourceRevision": "1"
+              }
+            }
+          }
+        ],
+        "edits": [],
+        "last": {
+          "at": 276180000,
+          "kind": "death",
+          "cause": "combat"
+        }
+      }
+    ],
+    "oldOwner": {
+      "gathering": "{\"version\":1,\"scope\":\"[\\\"world:27206\\\",\\\"mythwrought-world-ascension-v92-cloudwell-ring\\\",\\\"frontier-survival-v1\\\"]\",\"revision\":1,\"state\":\"{\\\"inventory\\\":{\\\"revision\\\":1,\\\"stock\\\":{\\\"artifice:material:frontier-wallrunner-pad-scale\\\":1},\\\"capacity\\\":{\\\"artifice:equipment:flint-dirk\\\":100,\\\"artifice:equipment:flint-knife\\\":100,\\\"artifice:equipment:splitwood-sword\\\":100,\\\"artifice:equipment:stoneback-seax\\\":100,\\\"artifice:material:clay-lump\\\":100,\\\"artifice:material:dry-twig\\\":100,\\\"artifice:material:flint-shard\\\":100,\\\"artifice:material:plant-fiber\\\":100,\\\"artifice:tool:bound-wedge\\\":100,\\\"artifice:tool:clay-faced-mallet\\\":100,\\\"artifice:tool:flint-edge-chisel\\\":100,\\\"artifice:tool:flint-point-pick\\\":100,\\\"artifice:material:frontier-wallrunner-pad-scale\\\":32}}}\",\"receipts\":[{\"revision\":1,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:encounter:wallrunner-pad-scale\",\"attemptId\":\"mob-kzq-5\",\"sourceRevision\":\"0\",\"expectedRevision\":0,\"evidence\":\"{\\\"species\\\":\\\"frontier-frostcrown-wallrunner\\\",\\\"actorId\\\":\\\"mob-kzq-5\\\",\\\"origin\\\":[577.5,152,521.5],\\\"point\\\":[576.4650213057572,155.00003124999984,522.4648620130447],\\\"healthBefore\\\":4,\\\"revision\\\":1,\\\"sourceVersion\\\":\\\"celestial-frontier-botany-cloudwell-ring-v1\\\"}\"},\"claim\":\"wallrunner-pad-scale:mob-kzq-5\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"creature\\\":\\\"mob-kzq-5\\\",\\\"itemId\\\":\\\"artifice:material:frontier-wallrunner-pad-scale\\\",\\\"quantity\\\":1}\"}]}",
+      "combat": "{\"version\":1,\"scope\":\"[\\\"world:27206\\\",\\\"mythwrought-world-ascension-v92-cloudwell-ring\\\",\\\"frontier-fauna-combat-v1\\\"]\",\"revision\":6,\"state\":\"{\\\"actor\\\":{\\\"health\\\":0,\\\"homeChunk\\\":null,\\\"id\\\":\\\"mob-kzq-5\\\",\\\"important\\\":false,\\\"juvenile\\\":false,\\\"origin\\\":[577.5,152,521.5],\\\"position\\\":[576.4650213057572,155.00003124999984,522.4648620130447],\\\"randomState\\\":387255003,\\\"species\\\":\\\"frontier-frostcrown-wallrunner\\\",\\\"state\\\":\\\"downed\\\",\\\"velocity\\\":[0,0,0],\\\"yaw\\\":0},\\\"defeatPoint\\\":[576.4650213057572,155.00003124999984,522.4648620130447],\\\"healthBefore\\\":4,\\\"kind\\\":\\\"frontier-fauna-strike\\\",\\\"removed\\\":false,\\\"revision\\\":1,\\\"sourceVersion\\\":\\\"celestial-frontier-botany-cloudwell-ring-v1\\\",\\\"worldTimeMs\\\":966590}\",\"receipts\":[{\"revision\":1,\"request\":{\"actorId\":\"player:veilreach\",\"source\":\"combat:frontier:wallrunner\",\"sourceRevision\":\"1\",\"attemptId\":\"strike:mob-kzq-5:0\",\"expectedRevision\":0,\"evidence\":\"{\\\"actor\\\":{\\\"health\\\":20,\\\"homeChunk\\\":null,\\\"id\\\":\\\"mob-kzq-5\\\",\\\"important\\\":false,\\\"juvenile\\\":false,\\\"origin\\\":[577.5,152,521.5],\\\"position\\\":[576.1500213057575,152,521.4928620130452],\\\"randomState\\\":387255003,\\\"species\\\":\\\"frontier-frostcrown-wallrunner\\\",\\\"state\\\":\\\"idle\\\",\\\"velocity\\\":[0,0,0],\\\"yaw\\\":-1.5774267521738505},\\\"defeatPoint\\\":null,\\\"healthBefore\\\":24,\\\"kind\\\":\\\"frontier-fauna-strike\\\",\\\"removed\\\":false,\\\"revision\\\":1,\\\"sourceVersion\\\":\\\"celestial-frontier-botany-cloudwell-ring-v1\\\",\\\"worldTimeMs\\\":960270}\"},\"claim\":\"strike:mob-kzq-5:0\",\"outcome\":\"{\\\"actor\\\":{\\\"health\\\":20,\\\"homeChunk\\\":null,\\\"id\\\":\\\"mob-kzq-5\\\",\\\"important\\\":false,\\\"juvenile\\\":false,\\\"origin\\\":[577.5,152,521.5],\\\"position\\\":[576.1500213057575,152,521.4928620130452],\\\"randomState\\\":387255003,\\\"species\\\":\\\"frontier-frostcrown-wallrunner\\\",\\\"state\\\":\\\"idle\\\",\\\"velocity\\\":[0,0,0],\\\"yaw\\\":-1.5774267521738505},\\\"defeatPoint\\\":null,\\\"healthBefore\\\":24,\\\"kind\\\":\\\"frontier-fauna-strike\\\",\\\"removed\\\":false,\\\"revision\\\":1,\\\"sourceVersion\\\":\\\"celestial-frontier-botany-cloudwell-ring-v1\\\",\\\"worldTimeMs\\\":960270}\"},{\"revision\":2,\"request\":{\"actorId\":\"player:veilreach\",\"source\":\"combat:frontier:wallrunner\",\"sourceRevision\":\"1\",\"attemptId\":\"strike:mob-kzq-5:1\",\"expectedRevision\":1,\"evidence\":\"{\\\"actor\\\":{\\\"health\\\":16,\\\"homeChunk\\\":null,\\\"id\\\":\\\"mob-kzq-5\\\",\\\"important\\\":false,\\\"juvenile\\\":false,\\\"origin\\\":[577.5,152,521.5],\\\"position\\\":[576.4650213057572,155.00003124999984,522.4648620130447],\\\"randomState\\\":387255003,\\\"species\\\":\\\"frontier-frostcrown-wallrunner\\\",\\\"state\\\":\\\"idle\\\",\\\"velocity\\\":[0,0,0],\\\"yaw\\\":0},\\\"defeatPoint\\\":null,\\\"healthBefore\\\":20,\\\"kind\\\":\\\"frontier-fauna-strike\\\",\\\"removed\\\":false,\\\"revision\\\":1,\\\"sourceVersion\\\":\\\"celestial-frontier-botany-cloudwell-ring-v1\\\",\\\"worldTimeMs\\\":965150}\"},\"claim\":\"strike:mob-kzq-5:1\",\"outcome\":\"{\\\"actor\\\":{\\\"health\\\":16,\\\"homeChunk\\\":null,\\\"id\\\":\\\"mob-kzq-5\\\",\\\"important\\\":false,\\\"juvenile\\\":false,\\\"origin\\\":[577.5,152,521.5],\\\"position\\\":[576.4650213057572,155.00003124999984,522.4648620130447],\\\"randomState\\\":387255003,\\\"species\\\":\\\"frontier-frostcrown-wallrunner\\\",\\\"state\\\":\\\"idle\\\",\\\"velocity\\\":[0,0,0],\\\"yaw\\\":0},\\\"defeatPoint\\\":null,\\\"healthBefore\\\":20,\\\"kind\\\":\\\"frontier-fauna-strike\\\",\\\"removed\\\":false,\\\"revision\\\":1,\\\"sourceVersion\\\":\\\"celestial-frontier-botany-cloudwell-ring-v1\\\",\\\"worldTimeMs\\\":965150}\"},{\"revision\":3,\"request\":{\"actorId\":\"player:veilreach\",\"source\":\"combat:frontier:wallrunner\",\"sourceRevision\":\"1\",\"attemptId\":\"strike:mob-kzq-5:2\",\"expectedRevision\":2,\"evidence\":\"{\\\"actor\\\":{\\\"health\\\":12,\\\"homeChunk\\\":null,\\\"id\\\":\\\"mob-kzq-5\\\",\\\"important\\\":false,\\\"juvenile\\\":false,\\\"origin\\\":[577.5,152,521.5],\\\"position\\\":[576.4650213057572,155.00003124999984,522.4648620130447],\\\"randomState\\\":387255003,\\\"species\\\":\\\"frontier-frostcrown-wallrunner\\\",\\\"state\\\":\\\"idle\\\",\\\"velocity\\\":[0,0,0],\\\"yaw\\\":0},\\\"defeatPoint\\\":null,\\\"healthBefore\\\":16,\\\"kind\\\":\\\"frontier-fauna-strike\\\",\\\"removed\\\":false,\\\"revision\\\":1,\\\"sourceVersion\\\":\\\"celestial-frontier-botany-cloudwell-ring-v1\\\",\\\"worldTimeMs\\\":965500}\"},\"claim\":\"strike:mob-kzq-5:2\",\"outcome\":\"{\\\"actor\\\":{\\\"health\\\":12,\\\"homeChunk\\\":null,\\\"id\\\":\\\"mob-kzq-5\\\",\\\"important\\\":false,\\\"juvenile\\\":false,\\\"origin\\\":[577.5,152,521.5],\\\"position\\\":[576.4650213057572,155.00003124999984,522.4648620130447],\\\"randomState\\\":387255003,\\\"species\\\":\\\"frontier-frostcrown-wallrunner\\\",\\\"state\\\":\\\"idle\\\",\\\"velocity\\\":[0,0,0],\\\"yaw\\\":0},\\\"defeatPoint\\\":null,\\\"healthBefore\\\":16,\\\"kind\\\":\\\"frontier-fauna-strike\\\",\\\"removed\\\":false,\\\"revision\\\":1,\\\"sourceVersion\\\":\\\"celestial-frontier-botany-cloudwell-ring-v1\\\",\\\"worldTimeMs\\\":965500}\"},{\"revision\":4,\"request\":{\"actorId\":\"player:veilreach\",\"source\":\"combat:frontier:wallrunner\",\"sourceRevision\":\"1\",\"attemptId\":\"strike:mob-kzq-5:3\",\"expectedRevision\":3,\"evidence\":\"{\\\"actor\\\":{\\\"health\\\":8,\\\"homeChunk\\\":null,\\\"id\\\":\\\"mob-kzq-5\\\",\\\"important\\\":false,\\\"juvenile\\\":false,\\\"origin\\\":[577.5,152,521.5],\\\"position\\\":[576.4650213057572,155.00003124999984,522.4648620130447],\\\"randomState\\\":387255003,\\\"species\\\":\\\"frontier-frostcrown-wallrunner\\\",\\\"state\\\":\\\"idle\\\",\\\"velocity\\\":[0,0,0],\\\"yaw\\\":0},\\\"defeatPoint\\\":null,\\\"healthBefore\\\":12,\\\"kind\\\":\\\"frontier-fauna-strike\\\",\\\"removed\\\":false,\\\"revision\\\":1,\\\"sourceVersion\\\":\\\"celestial-frontier-botany-cloudwell-ring-v1\\\",\\\"worldTimeMs\\\":965850}\"},\"claim\":\"strike:mob-kzq-5:3\",\"outcome\":\"{\\\"actor\\\":{\\\"health\\\":8,\\\"homeChunk\\\":null,\\\"id\\\":\\\"mob-kzq-5\\\",\\\"important\\\":false,\\\"juvenile\\\":false,\\\"origin\\\":[577.5,152,521.5],\\\"position\\\":[576.4650213057572,155.00003124999984,522.4648620130447],\\\"randomState\\\":387255003,\\\"species\\\":\\\"frontier-frostcrown-wallrunner\\\",\\\"state\\\":\\\"idle\\\",\\\"velocity\\\":[0,0,0],\\\"yaw\\\":0},\\\"defeatPoint\\\":null,\\\"healthBefore\\\":12,\\\"kind\\\":\\\"frontier-fauna-strike\\\",\\\"removed\\\":false,\\\"revision\\\":1,\\\"sourceVersion\\\":\\\"celestial-frontier-botany-cloudwell-ring-v1\\\",\\\"worldTimeMs\\\":965850}\"},{\"revision\":5,\"request\":{\"actorId\":\"player:veilreach\",\"source\":\"combat:frontier:wallrunner\",\"sourceRevision\":\"1\",\"attemptId\":\"strike:mob-kzq-5:4\",\"expectedRevision\":4,\"evidence\":\"{\\\"actor\\\":{\\\"health\\\":4,\\\"homeChunk\\\":null,\\\"id\\\":\\\"mob-kzq-5\\\",\\\"important\\\":false,\\\"juvenile\\\":false,\\\"origin\\\":[577.5,152,521.5],\\\"position\\\":[576.4650213057572,155.00003124999984,522.4648620130447],\\\"randomState\\\":387255003,\\\"species\\\":\\\"frontier-frostcrown-wallrunner\\\",\\\"state\\\":\\\"idle\\\",\\\"velocity\\\":[0,0,0],\\\"yaw\\\":0},\\\"defeatPoint\\\":null,\\\"healthBefore\\\":8,\\\"kind\\\":\\\"frontier-fauna-strike\\\",\\\"removed\\\":false,\\\"revision\\\":1,\\\"sourceVersion\\\":\\\"celestial-frontier-botany-cloudwell-ring-v1\\\",\\\"worldTimeMs\\\":966200}\"},\"claim\":\"strike:mob-kzq-5:4\",\"outcome\":\"{\\\"actor\\\":{\\\"health\\\":4,\\\"homeChunk\\\":null,\\\"id\\\":\\\"mob-kzq-5\\\",\\\"important\\\":false,\\\"juvenile\\\":false,\\\"origin\\\":[577.5,152,521.5],\\\"position\\\":[576.4650213057572,155.00003124999984,522.4648620130447],\\\"randomState\\\":387255003,\\\"species\\\":\\\"frontier-frostcrown-wallrunner\\\",\\\"state\\\":\\\"idle\\\",\\\"velocity\\\":[0,0,0],\\\"yaw\\\":0},\\\"defeatPoint\\\":null,\\\"healthBefore\\\":8,\\\"kind\\\":\\\"frontier-fauna-strike\\\",\\\"removed\\\":false,\\\"revision\\\":1,\\\"sourceVersion\\\":\\\"celestial-frontier-botany-cloudwell-ring-v1\\\",\\\"worldTimeMs\\\":966200}\"},{\"revision\":6,\"request\":{\"actorId\":\"player:veilreach\",\"source\":\"combat:frontier:wallrunner\",\"sourceRevision\":\"1\",\"attemptId\":\"strike:mob-kzq-5:5\",\"expectedRevision\":5,\"evidence\":\"{\\\"actor\\\":{\\\"health\\\":0,\\\"homeChunk\\\":null,\\\"id\\\":\\\"mob-kzq-5\\\",\\\"important\\\":false,\\\"juvenile\\\":false,\\\"origin\\\":[577.5,152,521.5],\\\"position\\\":[576.4650213057572,155.00003124999984,522.4648620130447],\\\"randomState\\\":387255003,\\\"species\\\":\\\"frontier-frostcrown-wallrunner\\\",\\\"state\\\":\\\"downed\\\",\\\"velocity\\\":[0,0,0],\\\"yaw\\\":0},\\\"defeatPoint\\\":[576.4650213057572,155.00003124999984,522.4648620130447],\\\"healthBefore\\\":4,\\\"kind\\\":\\\"frontier-fauna-strike\\\",\\\"removed\\\":false,\\\"revision\\\":1,\\\"sourceVersion\\\":\\\"celestial-frontier-botany-cloudwell-ring-v1\\\",\\\"worldTimeMs\\\":966590}\"},\"claim\":\"strike:mob-kzq-5:5\",\"outcome\":\"{\\\"actor\\\":{\\\"health\\\":0,\\\"homeChunk\\\":null,\\\"id\\\":\\\"mob-kzq-5\\\",\\\"important\\\":false,\\\"juvenile\\\":false,\\\"origin\\\":[577.5,152,521.5],\\\"position\\\":[576.4650213057572,155.00003124999984,522.4648620130447],\\\"randomState\\\":387255003,\\\"species\\\":\\\"frontier-frostcrown-wallrunner\\\",\\\"state\\\":\\\"downed\\\",\\\"velocity\\\":[0,0,0],\\\"yaw\\\":0},\\\"defeatPoint\\\":[576.4650213057572,155.00003124999984,522.4648620130447],\\\"healthBefore\\\":4,\\\"kind\\\":\\\"frontier-fauna-strike\\\",\\\"removed\\\":false,\\\"revision\\\":1,\\\"sourceVersion\\\":\\\"celestial-frontier-botany-cloudwell-ring-v1\\\",\\\"worldTimeMs\\\":966590}\"}]}"
+    },
+    "currentOwner": {
+      "gathering": "{\"version\":1,\"scope\":\"[\\\"world:27206\\\",\\\"mythwrought-world-ascension-v92-cloudwell-ring\\\",\\\"frontier-survival-v1\\\"]\",\"revision\":0,\"state\":\"{}\",\"receipts\":[]}",
+      "combat": "{\"version\":1,\"scope\":\"[\\\"world:27206\\\",\\\"mythwrought-world-ascension-v92-cloudwell-ring\\\",\\\"frontier-fauna-combat-v1\\\"]\",\"revision\":0,\"state\":\"null\",\"receipts\":[]}"
+    }
+  },
+  "coldCacheAssets": 1512
+}
