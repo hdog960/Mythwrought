@@ -62,7 +62,8 @@ export function observeIcetrailRoof(world, [originX, floorY, originZ], mob, quer
     return penColumns(column) && penRows(z - originZ) && world.get(x, floorY, z) === BLOCK.STONE &&
       world.get(x, floorY + penRoof[column], z) === BLOCK.WOOD;
   };
-  return shelteredAt(mob, query, floorY, covered) ? { id: stableId, label } : null;
+  return shelteredAt(mob, query, floorY, footprint => footprint.every(([x, z]) => covered(x, z)))
+    ? { id: stableId, label } : null;
 }
 
 function regionalShelters(world, plots) {
@@ -72,22 +73,24 @@ function regionalShelters(world, plots) {
     const [originX, floorY, originZ] = stable.origin;
     const columns = new Map();
     const materials = new Map();
-    for (const [x, z, height, asset = policy.roofAsset, yaw = policy.turns] of policy.columns) {
-      if (![x, z, height, yaw].every(Number.isSafeInteger) || height < 3 || yaw < 0 || yaw > 3) return [];
-      const column = [x + originX, z + originZ].join(',');
-      if (columns.has(column)) return [];
-      const materialKey = [asset, yaw].join(',');
-      if (!materials.has(materialKey)) {
-        const block = Object.hasOwn(nativeCanopies, asset) ? nativeCanopies[asset] : undefined;
-        if (block === undefined && !/^pack3:\d{3}$/.test(asset)) return [];
-        let pack3Id;
-        if (block === undefined) {
-          try { pack3Id = resolvePack3BuilderAsset(asset, yaw).blockId; }
-          catch { return []; }
+    for (const [pen, group] of (policy.columnsByPen ?? [policy.columns]).entries()) {
+      for (const [x, z, height, asset = policy.roofAsset, yaw = policy.turns] of group) {
+        if (![x, z, height, yaw].every(Number.isSafeInteger) || height < 3 || yaw < 0 || yaw > 3) return [];
+        const column = [x + originX, z + originZ].join(',');
+        if (columns.has(column)) return [];
+        const materialKey = [asset, yaw].join(',');
+        if (!materials.has(materialKey)) {
+          const block = Object.hasOwn(nativeCanopies, asset) ? nativeCanopies[asset] : undefined;
+          if (block === undefined && !/^pack3:\d{3}$/.test(asset)) return [];
+          let pack3Id;
+          if (block === undefined) {
+            try { pack3Id = resolvePack3BuilderAsset(asset, yaw).blockId; }
+            catch { return []; }
+          }
+          materials.set(materialKey, { block, pack3Id, yaw });
         }
-        materials.set(materialKey, { block, pack3Id, yaw });
+        columns.set(column, { roofY: floorY + height, pen, ...materials.get(materialKey) });
       }
-      columns.set(column, { roofY: floorY + height, ...materials.get(materialKey) });
     }
     const covered = (x, z) => {
       const column = columns.get([x, z].join(','));
@@ -98,7 +101,11 @@ function regionalShelters(world, plots) {
       return roof?.id === pack3Id && roof.yaw === yaw;
     };
     const intact = () => policy.columns.every(([x, z]) => covered(x + originX, z + originZ));
-    return [{ covered, floorY, id: policy.canonicalId, label: policy.label, intact }];
+    const coveredFootprint = footprint => {
+      const pen = columns.get(footprint[0].join(','))?.pen;
+      return footprint.every(([x, z]) => columns.get([x, z].join(','))?.pen === pen && covered(x, z));
+    };
+    return [{ coveredFootprint, floorY, id: policy.canonicalId, label: policy.label, intact }];
   });
 }
 
@@ -110,7 +117,7 @@ export function openRegionalAnimalShelter(world, plots, isCurrent) {
   const shelters = regionalShelters(world, plots);
   return shelters.length ? (mob, query) => {
     if (!isCurrent()) return null;
-    const shelter = shelters.find(({ covered, floorY }) => shelteredAt(mob, query, floorY, covered));
+    const shelter = shelters.find(({ coveredFootprint, floorY }) => shelteredAt(mob, query, floorY, coveredFootprint));
     return shelter ? { id: shelter.id, label: shelter.label } : null;
   } : null;
 }
@@ -120,10 +127,9 @@ function shelteredAt(mob, query, floorY, covered) {
   const [x, feet, z] = mob.position;
   const { radius } = mob.species.body;
   if (Math.abs(feet - floorY - 1) > .025 || !query.grounded(mob.position, mob.species.body)) return false;
+  const footprint = [];
   for (let px = Math.floor(x - radius); px <= Math.floor(x + radius); px++) {
-    for (let pz = Math.floor(z - radius); pz <= Math.floor(z + radius); pz++) {
-      if (!covered(px, pz)) return false;
-    }
+    for (let pz = Math.floor(z - radius); pz <= Math.floor(z + radius); pz++) footprint.push([px, pz]);
   }
-  return true;
+  return covered(footprint);
 }

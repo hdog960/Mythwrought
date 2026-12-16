@@ -61,3 +61,21 @@ test('mixed shelter columns refuse wrong support, roof material, roof orientatio
   current = false;
   assert.equal(shelter(occupant(wood), query), null);
 });
+
+test('Stonebridle requires the entire animal footprint to stay inside one original pen', () => {
+  const stonebridle = originalRegionalStableShelters.find(entry => entry.canonicalId === 'r1:stable:mountain:small:003');
+  const mounted = { canonicalId: stonebridle.canonicalId, sourceVersion: stonebridle.sourceVersion, turns: 0, origin: [0, 0, 0] };
+  const blocks = new Map();
+  for (const [x, z, roof] of stonebridle.columns) {
+    blocks.set([x, 0, z].join(','), BLOCK.STONE);
+    blocks.set([x, roof, z].join(','), BLOCK.WOOD);
+  }
+  const world = { get: (...position) => blocks.get(position.join(',')) ?? BLOCK.AIR };
+  const shelter = openRegionalAnimalShelter(world, [mounted], () => true);
+  assert.ok(inspectRegionalStableShelter(world, [mounted]));
+  for (const [[x, z]] of stonebridle.columnsByPen) {
+    assert.deepEqual(shelter({ species: cow, position: [x + .5, 1, z + .5] }, query),
+      { id: stonebridle.canonicalId, label: stonebridle.label });
+  }
+  assert.equal(shelter({ species: cow, position: [8, 1, 16.5] }, query), null);
+});

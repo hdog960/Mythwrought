@@ -1,7 +1,19 @@
+import { stonebridlePens } from '../../assets/civilization/seed28473-v55-stonebridle/shelter.mjs';
+
 // Source-local coverage verified on the mounted original pens.
 const authoredRoofColumns = (asset, yaw, columns) => columns.map(column => [...column, asset, yaw]);
 
+const stonebridleColumnsByPen = stonebridlePens.map(({ covered }) =>
+  covered.map(([x, roof, z]) => [x, z, roof]));
+
 export const originalRegionalStableShelters = [
+  {
+    canonicalId: 'r1:stable:mountain:small:003', label: 'Stonebridle Switch Yard Stable',
+    sourceVersion: 'f234f2b3d6b06c9d6493288428f74f1e5dad77503b066d4e176af5aca3b7c012', turns: 0,
+    floor: 3, roofAsset: 'live:wood', linkedPenAisle: 'west-aisle',
+    penNames: stonebridlePens.map(({ id }) => id),
+    columns: stonebridleColumnsByPen.flat(), columnsByPen: stonebridleColumnsByPen,
+  },
   {
     canonicalId: 'r1:stable:mountain:small:001', label: 'Talus Road Stable',
     sourceVersion: '272fc95799e32bb80e52741b2b13808da72b4c0946e95d7fa1e9f1ee271ad53b', turns: 0,
