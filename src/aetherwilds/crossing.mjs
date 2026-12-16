@@ -26,6 +26,31 @@ export function planCrossingCommit({state,intent,receipt,observe}={}){
  if(!validTarget(t,intent.targetRod,intent.pairId,state.revision)||!same(t.landing,intent.destination))return deny('destination-changed');
  return Object.freeze({ok:true,command:Object.freeze({type:'commit-dimensional-location',id:intent.id,expectedRevision:state.revision,destination:copy(intent.destination),pairId:intent.pairId})});
 }
+// Receivers use the canonical finished row. The pending reservation does not authorize arrival.
+export function settledCrossingDestination(receipt, pair) {
+  const request = receipt?.request;
+  if (!id(pair?.id) || pair.a?.dimension !== 'main' || pair.b?.dimension !== DIMENSION ||
+      request?.source !== 'aetherwilds:crossing-settled' || request.sourceRevision !== 'pair:' + pair.id ||
+      !revision(request.expectedRevision) || receipt.revision !== request.expectedRevision + 1 ||
+      typeof request.evidence !== 'string' || typeof receipt.outcome !== 'string') return null;
+  try {
+    const intent = JSON.parse(request.evidence), command = JSON.parse(receipt.outcome);
+    if (!revision(intent?.revision) || intent.revision + 1 !== request.expectedRevision ||
+        intent.id !== 'crossing:' + intent.revision || request.attemptId !== intent.id ||
+        receipt.claim !== 'aw:crossed:' + intent.id || intent.pairId !== pair.id) return null;
+    const from = intent.source?.dimension === 'main' ? pair.a : pair.b;
+    const to = from === pair.a ? pair.b : pair.a;
+    if (!same(intent.sourceRod, from) || !same(intent.targetRod, to) ||
+        !near(intent.source, from) || !near(intent.destination, to) || same(intent.destination, to) ||
+        command?.type !== 'commit-dimensional-location' || command.id !== intent.id ||
+        command.expectedRevision !== request.expectedRevision || command.pairId !== pair.id ||
+        !same(command.destination, intent.destination)) return null;
+    return copy(command.destination);
+  } catch {
+    return null;
+  }
+}
+
 export function recoverCrossing(state){
  if(!state||!revision(state.revision)||!point(state.player))return deny('invalid-state');
  if(!state.pending)return {ok:true,action:'retain-authoritative-location'};

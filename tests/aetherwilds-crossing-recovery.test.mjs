@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { settledCrossingDestination } from '../src/aetherwilds/crossing.mjs';
+import { DuplicativeSession } from '../src/duplicative-rpg/session.mjs';
+import { PHYSICAL_LAYER_COUNT } from '../src/world-height.mjs';
 import { gameplayTransition } from '../src/age-of-integration/gameplay-transactions.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../src/pack2-world.mjs';
@@ -28,6 +31,17 @@ test('the original pair can recover a return interrupted by canonical health', a
   assert.equal(base.aetherwildsGatewaySite.id, fixture.site);
   const pair = aetherwildsRodPair(base.aetherwildsGatewaySite, wilds.arrival);
   assert.deepEqual(pair, prior.rodInstallation);
+  const archivedOutbound = canonical.receipts[15];
+  const archivedReturn = canonical.receipts[18];
+  assert.deepEqual(settledCrossingDestination(archivedOutbound, pair), prior.firstPair.arrival);
+  assert.deepEqual(settledCrossingDestination(archivedReturn, pair), prior.crossing.player);
+  assert.equal(settledCrossingDestination(canonical.receipts[14], pair), null);
+  assert.equal(settledCrossingDestination(archivedOutbound, { ...pair, id: 'aw:other-pair' }), null);
+  assert.equal(settledCrossingDestination({ ...archivedOutbound, revision: archivedOutbound.revision + 1 }, pair), null);
+  assert.equal(settledCrossingDestination({ ...archivedOutbound, outcome: '{' }, pair), null);
+  const changed = JSON.parse(archivedOutbound.outcome);
+  changed.destination.x++;
+  assert.equal(settledCrossingDestination({ ...archivedOutbound, outcome: JSON.stringify(changed) }, pair), null);
   const landing = { main: prior.crossing.player, [pair.b.dimension]: prior.firstPair.arrival };
   for (const rod of [pair.a, pair.b]) {
     const terrain = rod.dimension === 'main' ? main : wilds.world;
@@ -77,7 +91,7 @@ test('the original pair can recover a return interrupted by canonical health', a
   const authority = await health.bind(owner);
   const outbound = await crossing.use(owner);
   assert.equal(outbound.ok, true);
-  pose = JSON.parse(outbound.receipt.outcome).destination;
+  pose = settledCrossingDestination(outbound.receipt, pair);
   assert.deepEqual(pose, landing[pair.b.dimension]);
   const interrupted = await crossing.use(owner);
   assert.deepEqual(interrupted, staleFinish);
@@ -109,7 +123,9 @@ test('the original pair can recover a return interrupted by canonical health', a
   assert.equal(raw, cancelled);
   const returned = await crossing.use(owner);
   assert.equal(returned.ok, true);
-  assert.deepEqual(JSON.parse(returned.receipt.outcome).destination, landing.main);
+  const acceptedReturn = settledCrossingDestination(returned.receipt, pair);
+  assert.deepEqual(acceptedReturn, landing.main);
+  assert.equal(settledCrossingDestination(interrupted.receipt, pair), null);
   const final = JSON.parse(raw), state = JSON.parse(final.state);
   assert.deepEqual(final.receipts.slice(0, 19), canonical.receipts);
   assert.deepEqual(final.receipts.slice(19).map(row => row.request.source), [
@@ -126,6 +142,53 @@ test('the original pair can recover a return interrupted by canonical health', a
   assert.deepEqual(JSON.parse((await crossing.recover(owner)).state).crossing, state.crossing);
   assert.equal(raw, completedBytes);
   authority.retire();
+
+  // Use the actual accepted owner landings on the temporal core's native ports.
+  // This is a separate temporal journey and leaves the stock owner stream exact.
+  const realm = pair.b.dimension, reads = new Map(), transitions = [];
+  const playerPose = point => ({ x: point.x + .5, y: point.y + .001, z: point.z + .5,
+    yaw: point.dimension === realm ? -3 * Math.PI / 4 : 0, pitch: 0 });
+  const ports = {
+    openSource(_identity, dimension) {
+      assert.ok(dimension === 'overworld' || dimension === realm);
+      const terrain = dimension === realm ? wilds.world : main;
+      return { seed, natural(x, y, z) {
+        reads.set(dimension, (reads.get(dimension) ?? 0) + 1);
+        return terrain.get(x, y, z);
+      } };
+    },
+    openProjection: () => ({ apply() {}, transition: arrival => transitions.push(arrival) }),
+  };
+  const temporal = new DuplicativeSession({ seed, generator, dimension: 'overworld', startTime: 0,
+    spawn: playerPose(landing.main) }, ports);
+  const { x, z } = pose;
+  assert.equal(temporal.view(realm).hasColumn(x, z), false);
+  assert.equal(reads.has(realm), false);
+  temporal.arrive(10, realm, playerPose(pose));
+  assert.equal(reads.get(realm), 9 * PHYSICAL_LAYER_COUNT);
+  for (let dx = -2; dx <= 2; dx++) {
+    for (let dz = -2; dz <= 2; dz++) {
+      assert.equal(temporal.view(realm).hasColumn(x + dx, z + dz), Math.max(Math.abs(dx), Math.abs(dz)) <= 1);
+    }
+  }
+  assert.equal(collides(temporal.view(), x + .5, pose.y, z + .5), false);
+  assert.equal(collides(temporal.view(), x + .5, pose.y - .05, z + .5), true);
+  temporal.arrive(20, 'overworld', playerPose(acceptedReturn));
+  temporal.die(30, 'health');
+  assert.deepEqual(temporal.mapCoverage(realm, x, z), { historical: 1, physical: 0 });
+  const restored = DuplicativeSession.restore(temporal.checkpoint(), ports);
+  restored.advanceTo(9);
+  assert.equal(restored.actorState(1).dimension, 'overworld');
+  restored.advanceTo(10);
+  assert.equal(restored.actorState(1).dimension, realm);
+  assert.deepEqual(restored.actorState(1).pose, playerPose(pose));
+  assert.equal(restored.player.dimension, 'overworld');
+  restored.advanceTo(20);
+  assert.deepEqual(restored.actorState(1).pose, playerPose(acceptedReturn));
+  assert.deepEqual(transitions.map(({ origin, dimension, at }) => [origin, dimension, at]), [
+    ['live', realm, 10], ['live', 'overworld', 20], ['historical', realm, 10], ['historical', 'overworld', 20],
+  ]);
+  assert.equal(raw, completedBytes);
 });
 
 test('cold gateway observer records the exact recovery announcement before a competing cave notice',()=>{

@@ -22,6 +22,7 @@ import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnd
   isGleamstepHarvestGenerator} from './environment-ground.mjs';
 import {GENERATED_AETHERWILDS_GATEWAY_SEED,SURVEYED_AETHERWILDS_GATEWAY_SEED,
   NATURAL_FRONTIER_GATEWAY,regionalAetherwildsGateway} from './world-ascension/aetherwilds-gateway.mjs';
+import {settledCrossingDestination} from './aetherwilds/crossing.mjs';
 import {reviewedBrassfanCatalog} from './civilization/brassfan-sites.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './veilreach/native-volume-frustum.mjs';
 import {veilreachProductionVP} from './veilreach/native-volume-appearance.mjs';
@@ -5031,7 +5032,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         else ensureDestination();
         const result=await (await openRelicOwner()).cross();
         if(result.ok){
-          applyCrossingLocation(JSON.parse(result.receipt.outcome).destination);
+          const landing=settledCrossingDestination(result.receipt,pair);
+          if(!landing)throw Error('The gateway receipt does not match the settled crossing');
+          applyCrossingLocation(landing);
           message(nativeDimension?'Entered Aetherwilds':'Returned through the gateway');
           updateControls();
         }else message('Both rods and their landings must be available.');

@@ -1,0 +1,110 @@
+{
+  "stage": "observe the original equipment selection at the unmodified stock clock",
+  "release": "20261216-desert008-gallery-catalog-rc1",
+  "seed": 27206,
+  "hash": "b3e0ff2a10d99a7ecd58e71e119d835b1298f6c039f161f0e80cab60f66ad5cc",
+  "archiveSha": "b96dc25162651944979ab982ae248049dc50bd218819705f41e9891ad74959c3",
+  "errors": [],
+  "originRefused": "ECONNREFUSED",
+  "installedMs": 77816,
+  "state": {
+    "prior": {},
+    "current": {},
+    "status": {
+      "revision": 202,
+      "original": {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "dimension": "overworld",
+        "startTime": 720000000,
+        "spawn": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        },
+        "profile": {
+          "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "kind": "mythwrought-generation-profile",
+          "seed": 27206,
+          "version": 1
+        }
+      },
+      "player": {
+        "id": 2,
+        "dimension": "overworld",
+        "pose": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        }
+      },
+      "statistics": {
+        "lifetime": 2,
+        "historicalLives": 1,
+        "currentTime": 1570000,
+        "totalTime": 1838560000,
+        "activeHistoricalLives": 1,
+        "fastestSuccessful": null,
+        "bossTimes": {},
+        "discoveredColumns": 4731,
+        "materializedColumns": 31
+      },
+      "paused": false,
+      "replayBacklog": false,
+      "health": 100,
+      "inventory": {}
+    }
+  },
+  "tape": {
+    "matches": [
+      {
+        "at": 976030000,
+        "kind": "action",
+        "receipt": {
+          "domain": "equip",
+          "operation": "frontier-tool-selection",
+          "inventory": [],
+          "equipment": [
+            [
+              "frontier-tool",
+              {
+                "itemId": "artifice:tool:bound-wedge"
+              }
+            ]
+          ],
+          "outcome": null
+        }
+      }
+    ],
+    "last": {
+      "at": 1836990000,
+      "kind": "death",
+      "cause": "combat"
+    },
+    "mode": "duplicative-rpg",
+    "offline": true
+  },
+  "revision": 202,
+  "clock": 1570000,
+  "retired": {
+    "metadata": {
+      "id": 1,
+      "count": 161566,
+      "last": 1836990000,
+      "complete": true,
+      "hash": 3981635721
+    },
+    "bytes": 2936747,
+    "sha": "a7376f35840de38fb1112e89fcf5ec0475e1f970ae451cfee35779d27e94ad6e"
+  },
+  "progress": {
+    "tick": 10910000,
+    "elapsedMs": 270685
+  },
+  "failure": "Error: page.evaluate: Target page, context or browser has been closed",
+  "elapsedMs": 367939
+}
