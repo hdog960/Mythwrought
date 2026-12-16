@@ -79,6 +79,9 @@ test('the original pair can recover a return interrupted by canonical health', a
   const { amount, source } = JSON.parse(firstDamage.request.evidence);
   const event = { type: 'damage', amount, source, target: 'player' };
   let pose = landing.main, raw = JSON.stringify(canonical), observedDamage, staleFinish;
+  const lostReplies = new Set(['aetherwilds:crossing-reserved', 'aetherwilds:crossing-settled', 'aetherwilds:crossing-cancelled']);
+  const recoveredReplies = [];
+  let refuseBeforeCommit = false;
   const mountCrossing = () => createAetherwildsCrossingOwner({ pair, actorId, readPose: () => pose,
     observe: rod => ({ loaded: true, rod: true, safe: true, landing: landing[rod.dimension] }) });
   let crossing = mountCrossing();
@@ -106,13 +109,21 @@ test('the original pair can recover a return interrupted by canonical health', a
         staleFinish = run('commit', request);
         return staleFinish;
       }
-      return run('commit', request);
+      if (refuseBeforeCommit) throw new Error('Transaction did not reach the owner');
+      const result = run('commit', request);
+      if (result.ok && lostReplies.delete(request.source)) throw new Error('Committed reply lost');
+      return result;
     },
-    recover: async request => run('recover', request),
+    async recover(request) {
+      const result = run('recover', request);
+      if (result.ok) recoveredReplies.push(result.receipt.revision);
+      return result;
+    },
   };
   const authority = await health.bind(owner);
   const outbound = await crossing.use(owner);
   assert.equal(outbound.ok, true);
+  assert.equal(outbound.replayed, true);
   pose = settledCrossingDestination(outbound.receipt, pair);
   assert.deepEqual(pose, landing[pair.b.dimension]);
   const interrupted = await crossing.use(owner);
@@ -145,6 +156,9 @@ test('the original pair can recover a return interrupted by canonical health', a
   assert.equal(raw, cancelled);
   const returned = await crossing.use(owner);
   assert.equal(returned.ok, true);
+  assert.equal(returned.replayed, false);
+  assert.deepEqual(recoveredReplies, [20, 21, 27]);
+  assert.equal(lostReplies.size, 0);
   const acceptedReturn = settledCrossingDestination(returned.receipt, pair);
   assert.deepEqual(acceptedReturn, landing.main);
   assert.equal(settledCrossingDestination(interrupted.receipt, pair), null);
@@ -163,6 +177,15 @@ test('the original pair can recover a return interrupted by canonical health', a
   crossing = mountCrossing();
   assert.deepEqual(JSON.parse((await crossing.recover(owner)).state).crossing, state.crossing);
   assert.equal(raw, completedBytes);
+  const originalDeparture = pose;
+  pose = acceptedReturn;
+  refuseBeforeCommit = true;
+  const uncommitted = await crossing.use(owner);
+  assert.equal(uncommitted.reason, 'not-committed');
+  assert.equal(raw, completedBytes);
+  assert.deepEqual(recoveredReplies, [20, 21, 27]);
+  pose = originalDeparture;
+  refuseBeforeCommit = false;
   authority.retire();
 
   // Use the actual accepted owner landings on the temporal core's native ports.

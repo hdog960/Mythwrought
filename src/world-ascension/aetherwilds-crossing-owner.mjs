@@ -82,14 +82,22 @@ export function createAetherwildsCrossingOwner({ pair, actorId, readPose, observ
       prior.request.sourceRevision === request.sourceRevision && prior.request.attemptId === request.attemptId &&
       prior.claim === 'aw:reserve:' + request.attemptId && prior.outcome === request.evidence;
   }
+  async function settle(owner, request) {
+    try { return await owner.commit(request); }
+    catch (error) {
+      const recovered = await owner.recover(request);
+      if (!recovered?.ok && recovered?.reason !== 'not-committed') throw error;
+      return recovered;
+    }
+  }
   async function use(owner) {
     const player = readPose();
     const saved = await recover(owner);
     if (!saved.ok || !player) return saved.ok ? { ok: false, reason: 'crossing-not-in-reach' } : saved;
-    const reserved = await owner.commit(requestFor(saved.revision, reserve, 'crossing:' + saved.revision, encode(player)));
+    const reserved = await settle(owner, requestFor(saved.revision, reserve, 'crossing:' + saved.revision, encode(player)));
     if (!reserved.ok) return reserved;
     const { revision, outcome: evidence } = reserved.receipt;
-    return owner.commit(requestFor(revision, finish, reserved.receipt.request.attemptId, evidence));
+    return settle(owner, requestFor(revision, finish, reserved.receipt.request.attemptId, evidence));
   }
   async function recover(owner) {
     const saved = await owner.read();
@@ -97,7 +105,7 @@ export function createAetherwildsCrossingOwner({ pair, actorId, readPose, observ
     const crossing = JSON.parse(saved.state).crossing;
     if (!crossing?.pending) return saved;
     const pending = crossing.pending;
-    const result = await owner.commit(requestFor(saved.revision, cancel, pending.id, encode(pending)));
+    const result = await settle(owner, requestFor(saved.revision, cancel, pending.id, encode(pending)));
     return result.ok ? owner.read() : result;
   }
   return Object.freeze({ handles, validate, plan, verifiesPrior, use, recover });
