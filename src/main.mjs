@@ -4637,11 +4637,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(state.harvestedFlora?.length||state.minedResources?.length){
         const {foliage,solid}=arrivalTerrain.applyHarvest(state.harvestedFlora??[],state.minedResources);
         nativeDimension?.requestRefresh(foliage);
-        nativeDimension?.requestRefresh(solid,{blockMotion:true});
+        nativeDimension?.requestRefresh(solid,{blockMotion:true,includeFaceNeighbors:false});
       }
       for(const growth of [...aetherwildsRenewalRecords(state.willowCuttings),...aetherwildsRenewalRecords(state.rosebellHarvests)]){
         const changed=arrivalTerrain.applyFloraRenewal(growth,readGrowthTime(),nativeDimension?player:state.aetherwildsPosition?.pose);
-        nativeDimension?.requestRefresh(changed,{blockMotion:true});
+        nativeDimension?.requestRefresh(changed,{blockMotion:true,includeFaceNeighbors:false});
       }
       if(state.seedPropagation?.length){
         const changed=arrivalTerrain.applySeedPropagation(state.seedPropagation,readGrowthTime());
@@ -4768,7 +4768,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }).catch(()=>message('The crossing could not be reopened safely.'));
       if(nativeDimension){
         const growthTime=readGrowthTime();
-        nativeDimension.requestRefresh(arrivalTerrain.refreshFlora(growthTime,player),{blockMotion:true});
+        nativeDimension.requestRefresh(arrivalTerrain.refreshFlora(growthTime,player),{blockMotion:true,includeFaceNeighbors:false});
         nativeDimension.requestRefresh(arrivalTerrain.refreshSeedPropagation(growthTime));
         if(regionalTrialState.shadow&&!regionalTrialState.shadow.puzzle.complete&&shrinePlayer()&&
            arrivalTerrain.regionalTrials.trials.shadow.contains(player))shadowElapsed+=dt;

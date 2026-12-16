@@ -1,0 +1,31 @@
+{
+  "scope": "Installed stock Alpha with generated historical workloads on Linux Chromium",
+  "release": "20261216-aetherwilds-face-refresh-rc2",
+  "seed": 1775983142,
+  "cases": [
+    {
+      "count": 10000,
+      "stage": "all historical lives completed playback in the stock installation",
+      "errors": [],
+      "archive": {
+        "revision": 3,
+        "bytes": 21932500,
+        "events": 670000
+      },
+      "offlineBootMilliseconds": 5771.496567,
+      "replay": {
+        "frames": 146,
+        "wallMilliseconds": 7566.4,
+        "canonicalMilliseconds": 1410,
+        "p95FrameMilliseconds": 33.400000000000546,
+        "maxFrameMilliseconds": 4666.5,
+        "playingMilliseconds": 2899.8999999999996,
+        "playingP95FrameMilliseconds": 33.399999999999636,
+        "backlogFrames": 120,
+        "peakVisibleActors": 8,
+        "peakSampledJsHeap": 198848634,
+        "materializedColumns": 106
+      }
+    }
+  ]
+}

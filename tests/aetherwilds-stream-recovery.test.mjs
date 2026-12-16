@@ -6,7 +6,7 @@ import { WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR as generator } 
 import { stageEditedChunkBuffers } from '../src/gpu-recovery.mjs';
 import { BLOCK, BODY_HEIGHT, collides } from '../src/voxel.mjs';
 import { admitUpperGpuBatch } from '../src/world-height-budget.mjs';
-import { physicalBodyRegions, physicalRegionAt } from '../src/world-height.mjs';
+import { physicalBodyRegions, physicalRegionAt, physicalSectionBounds } from '../src/world-height.mjs';
 import { createAetherwildsArrival } from '../src/world-ascension/aetherwilds-arrival.mjs';
 import { createAetherwildsStream } from '../src/world-ascension/aetherwilds-stream.mjs';
 
@@ -105,4 +105,50 @@ test('an original Aetherwilds gallery upload retry does not stall its healthy ph
   assert.equal(stream.contains(at(first)), true);
   assert.equal(removed.has(old.get(failed)), true);
   assert.deepEqual([stream.stats().owners, stream.stats().refreshed], [regions.size, queued.length]);
+});
+
+test('an Aetherwilds edit refreshes resident face neighbors across negative chunk and height seams', () => {
+  const x = -16, z = -1;
+  const section = physicalRegionAt(x, -33, z);
+  const y = physicalSectionBounds(section).minY;
+  const changed = [x, y, z];
+  const residentCells = [changed, [x - 1, y, z], [x, y, z + 1], [x, y - 1, z],
+    [x - 1, y, z + 1], [x, y + 30, z]];
+  const [current, west, south, below, diagonal, above] = residentCells.map(
+    ([x, y, z]) => physicalRegionAt(x, y, z).key);
+  assert.equal(new Set([current, west, south, below, diagonal, above]).size, residentCells.length);
+  const empty = new Float32Array(), original = new Float32Array(27);
+  const initial = residentCells.map(([x, y, z]) => {
+    const { key, cx, cz, section } = physicalRegionAt(x, y, z);
+    return { key, cx, cz, section, vertices: original, water: empty };
+  });
+  const submitted = [];
+  const gl = {
+    NO_ERROR: 0, ARRAY_BUFFER: 34962, STATIC_DRAW: 35044,
+    createBuffer: () => ({}), bindBuffer() {}, bufferData() {}, deleteBuffer() {},
+    isContextLost: () => false, getError: () => 0,
+  };
+  const main = new Map();
+  const withResidents = records => createAetherwildsStream(gl, (_cx, _cz, _section, key) => {
+    submitted.push(key);
+    return original;
+  }, main, stageEditedChunkBuffers(gl, records), admitUpperGpuBatch(main, records), new Set());
+  const stream = withResidents(initial);
+  stream.requestRefresh([changed, changed], { blockMotion: true });
+  for (let frame = 0; frame < residentCells.length; frame++) stream.refresh(frame * 16);
+  assert.deepEqual(submitted, [current, west, south, below]);
+  assert.equal(stream.stats().owners, residentCells.length);
+  // A changed cell in an unresident owner can still expose a resident face.
+  submitted.length = 0;
+  const withoutEditedOwner = withResidents(initial.filter(item => item.key !== current));
+  withoutEditedOwner.requestRefresh([changed]);
+  for (let frame = 0; frame < residentCells.length; frame++) withoutEditedOwner.refresh(frame * 16);
+  assert.deepEqual(submitted, [west, south, below]);
+
+  submitted.length = 0;
+  const alreadyExpanded = withResidents(initial);
+  alreadyExpanded.requestRefresh([changed, [x - 1, y, z], [x, y, z + 1], [x, y - 1, z]],
+    { blockMotion: true, includeFaceNeighbors: false });
+  for (let frame = 0; frame < residentCells.length; frame++) alreadyExpanded.refresh(frame * 16);
+  assert.deepEqual(submitted, [current, west, south, below]);
 });
