@@ -1,3 +1,5 @@
+import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
+
 const cellKey = at => at.join(',');
 
 export function prepareHearthDoorFixtureInput(blueprint, overrides) {
@@ -38,6 +40,46 @@ export function prepareHearthDoorFixtureInput(blueprint, overrides) {
   return walkable.length === blueprint.walkable.length ? blueprint : { ...blueprint, placements, walkable };
 }
 
+function replayReviewedStableDividers(blueprint, staticPlacements, pairs) {
+  const fail = () => { throw Error('Reviewed stable divider footprint changed'); };
+  if (blueprint.schema !== 'mythwrought.building-pool.roadmap-1.v1' || blueprint.category !== 'stable' ||
+      blueprint.architecturalIdentity?.plan !== 'stable' || !Array.isArray(pairs) || !pairs.length) fail();
+  const unresolved = cell => cell?.asset === 'pack5:096' && cell.role === 'partition' &&
+    cell.orientation === 'north' && cell.variant === undefined && cell.occupancy?.kind === 'unresolved';
+  const at = new Map(blueprint.placements.map(cell => [cellKey(cell.at), cell]));
+  const walk = new Set(blueprint.walkable.map(cellKey));
+  const portals = new Set(blueprint.portals.map(cell => cellKey(cell.at)));
+  const reserved = new Set((blueprint.footprintReservations ?? []).flatMap(row => row.extraCells.map(cellKey)));
+  const claimed = new Set(), anchors = new Set(), covered = new Set();
+  const variant = 'oak-stall-divider';
+  const shape = resolveManualFivePackAsset('pack5:096', { orientation: 'north', variant });
+  const placement = new Map(staticPlacements.map(cell => [cellKey(cell.at), cell]));
+  for (const pair of pairs) {
+    if (!Array.isArray(pair) || pair.length !== 2 || pair.some(cell =>
+      !Array.isArray(cell) || cell.length !== 3 || !cell.every(Number.isSafeInteger))) fail();
+    const [anchor, extension] = pair, keys = pair.map(cellKey);
+    const occupied = new Set(shape.occupiedOffsets.map(offset => cellKey(anchor.map((n, axis) => n + offset[axis]))));
+    if (occupied.size !== 2 || new Set(keys).size !== 2 || !keys.every(key => occupied.has(key))) fail();
+    for (const point of pair) {
+      const key = cellKey(point);
+      const floor = at.get(cellKey([point[0], point[1] - 1, point[2]]));
+      if (claimed.has(key) || walk.has(key) || portals.has(key) || reserved.has(key) || !unresolved(at.get(key)) ||
+          !unresolved(placement.get(key)) || !['foundation', 'floor'].includes(floor?.role) ||
+          (floor.occupancy?.kind !== 'full-cell' && floor.asset !== 'pack2:013')) fail();
+      claimed.add(key);
+    }
+    anchors.add(cellKey(anchor));
+    covered.add(cellKey(extension));
+  }
+  if (blueprint.placements.some(cell => cell.asset === 'pack5:096' && cell.role === 'partition' &&
+      cell.variant === undefined && !claimed.has(cellKey(cell.at)))) fail();
+  return staticPlacements.flatMap(cell => {
+    const key = cellKey(cell.at);
+    if (covered.has(key)) return [];
+    return [anchors.has(key) ? { ...cell, variant } : cell];
+  });
+}
+
 export function buildReviewedHearthOverlay(blueprint, sourceVersion, review, buildHearthsDoorSuccessor) {
   const fixture = review.fixtureOverlays?.[blueprint.id];
   if (fixture && fixture.sourceVersion !== sourceVersion) throw Error('Reviewed hearth fixture source changed');
@@ -53,5 +95,6 @@ export function buildReviewedHearthOverlay(blueprint, sourceVersion, review, bui
     if (!staticPlacements[index]) throw Error('Reviewed hearth fixture position changed');
     staticPlacements[index] = { ...staticPlacements[index], ...patch };
   }
-  return { ...authored, staticPlacements };
+  return { ...authored, staticPlacements: fixture.dividerPairs === undefined ? staticPlacements :
+    replayReviewedStableDividers(blueprint, staticPlacements, fixture.dividerPairs) };
 }

@@ -19,7 +19,7 @@ import { validateHearthManual14Budget, validateHearthRoofBudget } from '../../sr
 import { inspectRegionalStableShelter } from '../../src/civilization/icetrail-animal-shelter.mjs';
 import { resolveOriginalManual14Construction } from '../../src/civilization/manual14-expanded-world.mjs';
 import { readLodgingPolicy } from '../../src/civilization/lodging-policy.mjs';
-import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
+import { consecutiveVillageRoadStages, openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { inspectOriginalCivicHall } from '../../src/civilization/original-civic-hall.mjs';
 import { originalFiberBarns } from '../../src/civilization/original-fiber-barns.mjs';
 import { inspectOriginalGroundedInstitutionCourse } from '../../src/civilization/original-library-course.mjs';
@@ -63,9 +63,9 @@ const homeReport = homeReportPath && JSON.parse(await readFile(homeReportPath));
 const reservedLotsOption = selection.find(value => value.startsWith('--reserved-village-lots='));
 const reservedLotsBytes = reservedLotsOption && await readFile(reservedLotsOption.slice('--reserved-village-lots='.length));
 const reservedLots = reservedLotsBytes ? JSON.parse(reservedLotsBytes).held : [];
-assert.ok(!reservedLotsOption || villageHomeOption && Array.isArray(reservedLots) && reservedLots.length > 0 &&
+assert.ok(!reservedLotsOption || Array.isArray(reservedLots) && reservedLots.length > 0 &&
   reservedLots.every(({ bounds }) => Array.isArray(bounds) && bounds.length === 4 && bounds.every(Number.isSafeInteger) &&
-    bounds[0] < bounds[2] && bounds[1] < bounds[3]), 'Retained village lots require original housing evidence and valid boundaries');
+    bounds[0] < bounds[2] && bounds[1] < bounds[3]), 'Retained lots require valid original boundaries');
 const forestBathsOnly = selection.some(value => value.startsWith('--forest-baths='));
 const forestOption = selection.find(value => /^--forest-(baths|services)=/.test(value));
 const forestReport = forestOption && JSON.parse(await readFile(forestOption.slice(forestOption.indexOf('=') + 1)));
@@ -74,8 +74,9 @@ const cityHearth = hearthOption?.startsWith('--city-hearth-workplaces=');
 const hearthReportPath = hearthOption?.slice(hearthOption.indexOf('=') + 1);
 const hearthBytes = hearthReportPath && await readFile(hearthReportPath);
 const hearthReport = hearthBytes && JSON.parse(hearthReportPath.endsWith('.gz') ? gunzipSync(hearthBytes) : hearthBytes);
-const shelterOption = selection.find(value => value.startsWith('--regional-shelters='));
-const shelterReport = shelterOption && JSON.parse(await readFile(shelterOption.slice('--regional-shelters='.length)));
+const shelterOption = selection.find(value => /^--(?:regional|town)-shelters=/.test(value));
+const shelterReport = shelterOption && JSON.parse(await readFile(shelterOption.slice(shelterOption.indexOf('=') + 1)));
+const townShelterProbe = shelterOption?.startsWith('--town-shelters=') === true;
 const retainedOption = selection.find(value => /^--retained-(?:shelter|workplace)-placement=/.test(value));
 const retainedWorkplace = retainedOption?.startsWith('--retained-workplace-placement=');
 const retainedReport = retainedOption && JSON.parse(await readFile(retainedOption.slice(retainedOption.indexOf('=') + 1)));
@@ -89,7 +90,8 @@ const serviceBiome = forestReport ? 'enchanted-forest' :
   cityHearth || hearthOption?.startsWith('--desert-services=') ? 'desert' : null;
 const townTradeProbe = selection.includes('--town-trade-probe');
 const townModuleProbe = selection.includes('--town-module-probe');
-const classification = townTradeProbe || townModuleProbe ? 'town' : !cityHearth && (serviceReport || villageHomeOption) ? 'village' : 'city';
+const classification = townTradeProbe || townModuleProbe || townShelterProbe ? 'town' :
+  !cityHearth && (serviceReport || villageHomeOption) ? 'village' : 'city';
 const siteOption = selection.find(value => value.startsWith(forestReport ? '--forest-clearing=' :
   '--' + classification + '-site='));
 const alternateSite = siteOption === undefined ? 0 : Number(siteOption.match(/=(\d+)$/)?.[1]);
@@ -135,6 +137,8 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
   (!townTradeProbe || !townModuleProbe && !serviceReport && !villageHomeOption &&
     ids.length === 1 && ids[0].startsWith('r2:') && terrainReachFlag) &&
   (!townModuleProbe || !serviceReport && !homeReport && ids.every(id => /^r3[ab]?:/.test(id))) &&
+  (!townShelterProbe || shelterReport && sourceStageFlag && reservedLotsOption && terrainReachFlag && !townTradeProbe && !townModuleProbe) &&
+  (!reservedLotsOption || villageHomeOption || townShelterProbe) &&
   (!terrainCenterFlag || terrainReachFlag && terrainCenter?.every(Number.isSafeInteger) && settlementRegionContains(...region, ...terrainCenter)) &&
   (!terrainReachFlag || (ids.length === 1 || townModuleProbe && ids.length <= 4) && !wideSurvey && !retainedOption &&
     Number.isSafeInteger(terrainReach) && terrainReach >= 32 && terrainReach <= 192) &&
@@ -147,7 +151,7 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
   (!retainedOption || !priorOption && (retainedWorkplace ? hearthReport : shelterReport)) &&
   (!retryModuleBatch || classification === 'city' && ids.length === 1 && !wideSurvey && !terrainReachFlag) &&
   (!(homeOption || villageHomeOption) || homeReport),
-'Pass BUILDER OUTPUT SEED GENERATOR REGION and up to eight original designs with the matching Village scope when applicable.');
+'Pass BUILDER OUTPUT SEED GENERATOR REGION and up to eight originals. Town shelter scope requires signed stages, held lots and a bounded terrain window.');
 const began = performance.now();
 const load = file => import(pathToFileURL(resolve(builder, file)));
 const [{ builderHead, builderTree, git, inherited, sources }, { createPlacementContract, planBuildingPlacement },
@@ -236,6 +240,8 @@ if (sourceStageFlag) {
   assert.deepEqual([scope?.seed, scope?.generator], [seed, generator], 'The source stage must use this exact stock generation');
   const { stage } = openVillagePlacementStage(record, scope);
   assert.ok(stage && !stage.road && !stage.service && !stage.extension, 'The source stage must be an original cohort placement');
+  if (townShelterProbe) assert.ok(scope.site === 'civ:surface-v1:' + [seed, ...region].join(':') &&
+    consecutiveVillageRoadStages(record, raw.paving ?? raw.paved, scope), 'Town shelter scope requires signed placement and paving at the same site');
   storageForVillageImage(seed, stage.before, storage);
   const opened = openM2World(storage, planM2WorldChoice(seedText));
   assert.equal(opened.source, 'primary');
@@ -722,7 +728,7 @@ await writeFile(output, JSON.stringify({ builderHead, builderTree, seed, generat
   ...(commonTurn !== undefined && { requestedTurn: commonTurn }), ...(wideSurvey && { wideSurvey: true }),
   ...(terrainReachFlag && { terrainReach }), ...(terrainCenter && { terrainCenter }),
   ...(maxBaseYFlag && { maxBaseY }), ...(minBaseYFlag && { minBaseY }), ...(townTradeProbe && { townTradeProbe }),
-  ...(townModuleProbe && { townModuleProbe }),
+  ...(townModuleProbe && { townModuleProbe }), ...(townShelterProbe && { townShelterProbe }),
   archiveReads, transferReads, rejectedBeforeRead, results,
   ...(turnBytes && { requestedTurns: Object.fromEntries(turns), requestedTurnsEvidenceSha256: createHash('sha256').update(turnBytes).digest('hex') }),
   ...(hearthBytes && { hearthEvidenceSha256: createHash('sha256').update(hearthBytes).digest('hex') }),
