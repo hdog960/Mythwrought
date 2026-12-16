@@ -54,8 +54,8 @@ function encodeRoofFace(source, offset, at, instances, dest) {
 export function planPack3RoofInstances(tiles, limits, {allowIndexedSelectors = false} = {}) {
   const originalInputs = tiles.reduce((count, { packed }) => count + packed.indices.length, 0);
   const quads = Math.ceil((originalInputs - limits.inputs) / (faceInputs - stripInputs));
-  const minimumSelectorVertices = allowIndexedSelectors ? PACK3_ROOF_INDEXED_SELECTORS.length : stripInputs;
-  if (quads <= 0 || quads * minimumSelectorVertices > limits.vertices) return null;
+  // The upload still caps the total roof-strip references independently of the unique vertices.
+  if (quads <= 0 || quads * stripInputs > limits.vertices) return null;
   const prefixInputs = originalInputs - quads * faceInputs;
   if (prefixInputs <= 0) return null;
 

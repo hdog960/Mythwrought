@@ -21,6 +21,12 @@ The real WebGL 2 runner compared the legacy and indexed draws using the same aut
 
 The 32 focused construction, persistence, GPU and protected-owner regressions passed in 130.497 seconds. Both current manifest tests passed in 1.214 seconds. The eight changed runtime modules were covered by the candidate's exact offline manifest. [Focused output](business-v1317-indexed-roof-regression.log) · [Reproduction scripts](business-v1317-desert-008-reproduction.tar.gz)
 
+## Guarded v1318 successor
+
+`catalog_qualification` traced the composed flag, both upload owners, nearby retention and cold reconstitution. The review found that the initial planner could propose a long indexed strip before the separate existing upload reference cap refused it. v1318 enforces the same independent 12,000 roof-strip reference cap during planning. This leaves the 24,000 whole-Pack-3 input count, the 12,000 vertex cap and all byte caps intact. A focused oversized-strip negative now refuses before reading faces. All eight guard, renderer and manifest tests passed in 1.093 seconds. [Guard regression output](business-v1318-indexed-roof-guard.log)
+
+The exact Desert 008 mount and native roof reopen matched every v1317 report field except elapsed time, completing in 2.030 seconds. The installed renderer input, instance buffers and GPU drawing code remained identical to the detached real-WebGL evidence. The original Forest Small 006 and Snow Small 006 controls matched their archived native save hashes, complete composed buffer digests and original access checks. The successor `20261216-indexed-original-roof-rc2` has manifest `b06a65d957e6643a46e72cb4c04a98bd5e3e2d55889ede971c9139f5e439e21c`; 1,509 immutable assets were reused and five copied. [Exact Desert rerun](business-v1318-desert-008-detached-mount.json) · [Forest and Snow controls](business-v1318-legacy-forest-snow.json) · [v1318 seal](business-v1318-indexed-roof-seal.json)
+
 ## Ordinary-site scope and next executable action
 
 One existing native survey authenticated pristine seed `1467945716` v120 region `[4,-2]` as a Desert Village with center `[3428,9,-1248]`. The exact proposed lot anchor has natural sand bearing at Y8, and Dot's proposal places its origin at Y13. The read took 6.215 seconds, left the source bytes untouched and verified just this anchor. The prepared placement, role opening, road and 43-paver successor are still required for stock receiving. [Pristine region and anchor](business-v1317-desert-008-pristine-site.json)

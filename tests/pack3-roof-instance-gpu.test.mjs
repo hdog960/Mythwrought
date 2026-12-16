@@ -200,3 +200,13 @@ test('the Pack 3 planner chooses exact indexed selectors only where the legacy v
   damaged[raw.length - 3] = .5;
   assert.equal(planPack3RoofInstances([{ ...tiles[0], readSource: () => damaged }], bounds, allow), null);
 });
+
+
+test('the indexed roof planner preserves the independent renderer cap on strip references', () => {
+  // This input would require 2,406 strips to fit the 24,000-input section.
+  // Reusing the selector would fit the vertex count only by ignoring the upload guard.
+  const tiles = [{ at: [0, 10, 0], packed: { vertices: new Float32Array(36), indices: new Uint16Array(26406) },
+    readSource: () => assert.fail('The upload guard must refuse before reading roof faces') }];
+  assert.equal(planPack3RoofInstances(tiles, { inputs: 24000, vertices: 12000, bytes: 432000 },
+    { allowIndexedSelectors: true }), null);
+});
