@@ -6820,6 +6820,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         else rendererFlightCapture.pause();
       }
       photoMode?.confirm();
+      gameplayRecorder?.captureRenderedFrame(now);
     }
   }
   const frameDriver=new ForegroundFrameDriver(
@@ -9326,7 +9327,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     info:document.getElementById('captureInfo'),
     saveLink:document.getElementById('captureSave'),
     shareButton:document.getElementById('captureShare'),
-    closeButton:document.getElementById('captureClose'),
+    closeButton:document.getElementById('captureClose'),frameSynchronized:true,
     canRecord:()=>help.hidden&&!exploration.isOpen()&&!graphicsLost&&!photoMode?.active()
   });
   const audioContext=globalThis.AudioContext??globalThis.webkitAudioContext;

@@ -23,7 +23,7 @@ export function recordingFilename(date=new Date(),mime='video/mp4'){
 }
 export function installGameplayRecorder({
   canvas,button,panel,video,info,saveLink,shareButton,closeButton,
-  canRecord=()=>true
+  canRecord=()=>true,frameSynchronized=false
 }){
   if(!canvas||!button||!panel||!video||!info||!saveLink||!shareButton||!closeButton)
     throw Error('Gameplay recorder controls missing');
@@ -32,6 +32,8 @@ export function installGameplayRecorder({
   let tickTimer=null,finishTimer=null,watchdog=null,objectUrl=null,output=null;
   let outputName='',recordedMime='',initialWidth=0,initialHeight=0,generation=0;
   let shareReady=false,sharing=false;
+  let captureTrack=null,initialFrameRequested=false,nextFrameAt=0;
+  const frameInterval=1000/CAPTURE_FPS;
 
   function timers(){
     if(tickTimer!==null)clearInterval(tickTimer);
@@ -42,6 +44,7 @@ export function installGameplayRecorder({
   function releaseTracks(){
     try{stream?.getTracks().forEach(track=>track.stop());}catch(_){}
     stream=null;
+    captureTrack=null;initialFrameRequested=false;nextFrameAt=0;
   }
   function clearPreview(){
     video.onloadedmetadata=video.onerror=null;
@@ -167,7 +170,13 @@ export function installGameplayRecorder({
     }
     try{
       initialWidth=canvas.width;initialHeight=canvas.height;
-      stream=canvas.captureStream(CAPTURE_FPS);
+      const paced=frameSynchronized&&typeof globalThis.CanvasCaptureMediaStreamTrack?.prototype?.requestFrame==='function';
+      stream=canvas.captureStream(paced?0:CAPTURE_FPS);
+      if(paced){
+        const track=stream?.getVideoTracks()?.[0];
+        if(typeof track?.requestFrame==='function')captureTrack=track;
+        else{releaseTracks();stream=canvas.captureStream(CAPTURE_FPS);}
+      }
       if(!stream?.getVideoTracks()?.length)throw Error('No canvas video track available');
       recorder=new MediaRecorderType(stream,type?{mimeType:type}:undefined);
       recordedMime=recorder.mimeType||type||'video/mp4';
@@ -210,6 +219,15 @@ export function installGameplayRecorder({
       reportError('Recording could not start: '+String(error?.message||error));
     }
   }
+  function captureRenderedFrame(at){
+    if(!captureTrack||state!=='starting'&&state!=='recording'||at<nextFrameAt) return;
+    if(state==='starting'&&initialFrameRequested)return;
+    // Keep one initial readback pending, then pace real presented frames at the original target.
+    nextFrameAt=at-nextFrameAt>=frameInterval?at+frameInterval:nextFrameAt+frameInterval;
+    initialFrameRequested=true;
+    try{captureTrack.requestFrame();}
+    catch(error){interrupt('Could not capture the rendered frame: '+String(error?.message||error));}
+  }
   function dismiss(){
     if(state==='starting'||state==='recording'||state==='finalizing')interrupt('Recording canceled');
     panel.hidden=true;clearPreview();state='idle';buttonState();
@@ -250,5 +268,5 @@ export function installGameplayRecorder({
   window.addEventListener('pagehide',()=>interrupt('Recording stopped when the page closed'));
   canvas.addEventListener('webglcontextlost',()=>interrupt('Graphics context was lost'));
   buttonState();
-  return Object.freeze({interrupt,state:()=>state});
+  return Object.freeze({interrupt,captureRenderedFrame,state:()=>state});
 }

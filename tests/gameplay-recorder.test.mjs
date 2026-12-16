@@ -44,7 +44,7 @@ test('video filename is timestamped and extension matches encoding',()=>{
 });
 
 
-function recorderFixture(t){
+function recorderFixture(t,{frameSynchronized=false,manualFrameSupport=false}={}){
   class Control extends EventTarget {
     attributes=new Map();
     classList={toggle(){}};
@@ -53,12 +53,14 @@ function recorderFixture(t){
     pause(){}
     load(){}
   }
-  let encoder,tracksStopped=0;
+  let encoder,tracksStopped=0,requestedFrames=0;
   const track={stop(){tracksStopped++;}};
+  class FrameTrack { requestFrame(){requestedFrames++;} }
+  if(manualFrameSupport)track.requestFrame=FrameTrack.prototype.requestFrame;
   const stream={getVideoTracks:()=>[track],getTracks:()=>[track]};
   const canvas=new Control();
   Object.assign(canvas,{width:800,height:370,captureStream(fps){
-    assert.equal(fps,24);
+    assert.equal(fps,frameSynchronized&&manualFrameSupport?0:24);
     assert.deepEqual([this.width,this.height],[800,370]);
     return stream;
   }});
@@ -75,7 +77,8 @@ function recorderFixture(t){
     }
     stop(){this.state='inactive';}
   }
-  const globals={MediaRecorder:Encoder,document:new EventTarget(),window:new EventTarget()};
+  const globals={MediaRecorder:Encoder,document:new EventTarget(),window:new EventTarget(),
+    CanvasCaptureMediaStreamTrack:manualFrameSupport?FrameTrack:undefined};
   for(const [key,value] of Object.entries(globals)){
     const old=Object.getOwnPropertyDescriptor(globalThis,key);
     Object.defineProperty(globalThis,key,{configurable:true,value});
@@ -83,9 +86,9 @@ function recorderFixture(t){
   }
   const controls=Object.fromEntries(['button','panel','video','info','saveLink','shareButton','closeButton']
     .map(key=>[key,new Control()]));
-  const recorder=installGameplayRecorder({canvas,...controls});
+  const recorder=installGameplayRecorder({canvas,frameSynchronized,...controls});
   t.after(()=>recorder.interrupt());
-  return {controls,recorder,encoder:()=>encoder,tracksStopped:()=>tracksStopped};
+  return {controls,recorder,encoder:()=>encoder,tracksStopped:()=>tracksStopped,requestedFrames:()=>requestedFrames};
 }
 
 test('overflow discards the clip and releases tracks at the original capture settings',t=>{
@@ -292,4 +295,44 @@ test('Recorder trace pairs native canvas readbacks by flow and renderer, leaving
     openFlows:[{id:1,submittedMs:130}],
   });
   assert.equal(summarizeCanvasReadback(trace,undefined),null);
+});
+
+
+test('render-paced capture limits the pending first frame and retains the original recording cadence',t=>{
+  const advance=recorderClock(t);
+  const {controls,recorder,encoder,tracksStopped,requestedFrames}=recorderFixture(t,{
+    frameSynchronized:true,manualFrameSupport:true
+  });
+  const click=()=>controls.button.dispatchEvent(new Event('click'));
+  recorder.captureRenderedFrame(900);
+  assert.equal(requestedFrames(),0);
+  click();
+  assert.equal(requestedFrames(),0);
+  recorder.captureRenderedFrame(1000);
+  assert.equal(requestedFrames(),1);
+  recorder.captureRenderedFrame(1025);
+  recorder.captureRenderedFrame(1100);
+  assert.equal(requestedFrames(),1);
+  advance(101);
+  encoder().onstart();
+  recorder.captureRenderedFrame(1101);
+  recorder.captureRenderedFrame(1110);
+  assert.equal(requestedFrames(),2);
+  recorder.captureRenderedFrame(1150);
+  assert.equal(requestedFrames(),3);
+  click();
+  recorder.captureRenderedFrame(1200);
+  assert.equal(requestedFrames(),3);
+  assert.equal(recorder.state(),'finalizing');
+  recorder.interrupt();
+  assert.equal(tracksStopped(),1);
+});
+
+test('a browser without manual canvas frame support keeps automatic 24 FPS capture',t=>{
+  const {controls,recorder,encoder,requestedFrames}=recorderFixture(t,{frameSynchronized:true});
+  controls.button.dispatchEvent(new Event('click'));
+  recorder.captureRenderedFrame(1000);
+  assert.equal(requestedFrames(),0);
+  encoder().onstart();
+  assert.equal(recorder.state(),'recording');
 });
