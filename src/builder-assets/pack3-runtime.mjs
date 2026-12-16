@@ -224,7 +224,7 @@ function compactSection(entries,raw,allowRoofInstancing=false){
     }};
   });
   const instances=planPack3RoofInstances(tiles,{inputs:PACK3_RUNTIME_INDEX_INPUT_LIMIT,
-    vertices:PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,bytes:chunkByteLimit});
+    vertices:PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,bytes:chunkByteLimit},{allowIndexedSelectors:true});
   return instances?{instances}:null;
 }
 

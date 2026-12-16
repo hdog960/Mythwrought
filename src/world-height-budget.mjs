@@ -18,7 +18,7 @@ export function upperGpuStats(chunks){
  }
  return {bytes,owners};
 }
-export function validateUpperSectionGeometry(vertices,water,indices,packedOpaque,roofInstances){
+export function validateUpperSectionGeometry(vertices,water,indices,packedOpaque,roofInstances,indexedRoofSelectors=false){
  if(!(vertices instanceof Float32Array)||!(water instanceof Float32Array)||vertices.length%9||water.length%9)throw Error('Invalid upper packed vertices');
  if(indices&&(!(indices instanceof Uint16Array)||indices.length%3))throw Error('Invalid upper terrain indices');
  let packedBytes=0;
@@ -36,7 +36,7 @@ export function validateUpperSectionGeometry(vertices,water,indices,packedOpaque
   if(!(roofInstances instanceof Float32Array)||!roofInstances.length||roofInstances.length%PACK3_ROOF_INSTANCE_FIELDS||
     roofInstances.length/PACK3_ROOF_INSTANCE_FIELDS*PACK3_ROOF_STRIP_SELECTORS.length>12000||!indices?.length)
    throw Error('Invalid instanced Pack 3 roof section');
-  instancedBytes=pack3RoofInstanceBytes(roofInstances)+indices.byteLength;
+  instancedBytes=pack3RoofInstanceBytes(roofInstances,indexedRoofSelectors)+indices.byteLength;
  }
  const n=vertices.byteLength+water.byteLength+(indices?.byteLength??0)+packedBytes+instancedBytes;
  if(n>UPPER_SECTION_BYTES)throw new UpperTerrainBudgetExceeded('Upper section exceeds inherited 864 KiB budget');
@@ -51,7 +51,7 @@ export function admitUpperGpuBatch(chunks,batch){
   if(item.section<=0)continue;
   if(seen.has(item.key))throw Error('Duplicate upper GPU owner');
   seen.add(item.key);
-  const n=validateUpperSectionGeometry(item.vertices,item.water,item.indices,item.packedOpaque,item.roofInstances);
+  const n=validateUpperSectionGeometry(item.vertices,item.water,item.indices,item.packedOpaque,item.roofInstances,item.indexedRoofSelectors);
   const old=chunks.get(item.key),prior=old?terrainGpuChunkBytes(old):0;
   staged+=n;bytes+=n-prior;owners+=Number(n>0)-Number(prior>0);
  }
@@ -66,7 +66,7 @@ export function createUpperBatchBuilder(isResident){
  const batch=[];let staged=0;
  return Object.freeze({add(item){
   if(item.section>0){
-   const n=validateUpperSectionGeometry(item.vertices,item.water,item.indices,item.packedOpaque,item.roofInstances);
+   const n=validateUpperSectionGeometry(item.vertices,item.water,item.indices,item.packedOpaque,item.roofInstances,item.indexedRoofSelectors);
    if(!isResident(item.key))return;
    if(staged+n>UPPER_STAGE_BYTES)throw Error('Upper staging budget exceeded before retaining batch');
    staged+=n;

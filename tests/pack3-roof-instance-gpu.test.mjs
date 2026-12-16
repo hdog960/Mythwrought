@@ -3,6 +3,8 @@ import test from 'node:test';
 import { deletePack3RoofInstances, drawPack3RoofInstances, pack3RoofInstanceShaders,
   uploadPack3RoofInstances } from '../src/builder-assets/pack3-roof-instance-gpu.mjs';
 import { STORYBOOK_MATERIAL_FRAGMENT_SHADER } from '../src/storybook-materials.mjs';
+import { compactPack3LiteralSurface } from '../src/builder-assets/pack3-roof-compaction.mjs';
+import { buildPack3RoofInstances, pack3RoofInstanceBytes, planPack3RoofInstances } from '../src/builder-assets/pack3-roof-instancing.mjs';
 
 test('opaque roof instance shader preserves stock material sampling without a flat vertex output', () => {
   const material = STORYBOOK_MATERIAL_FRAGMENT_SHADER.replace('uniform vec3 uFog;',
@@ -42,3 +44,159 @@ test('stock roof instance port stages an independent VAO, charges every submitte
     ['deleteVertexArray', 'deleteBuffer', 'bindVertexArray', 'bindBuffer']);
 });
 
+
+function indexedGlFixture() {
+  const sharedCorner = { name: 'shared legacy selector' };
+  const originalIndex = { name: 'existing default VAO indices' };
+  const defaultVao = { index: originalIndex };
+  const deleted = [];
+  const uploads = new Map();
+  const draws = [];
+  let vao = null;
+  let arrayBuffer = null;
+  let program = 'terrain';
+  const gl = {
+    NO_ERROR: 0, FLOAT: 1, ARRAY_BUFFER: 2, STATIC_DRAW: 3, TRIANGLE_STRIP: 4,
+    ELEMENT_ARRAY_BUFFER: 5, UNSIGNED_SHORT: 6,
+    createBuffer: () => ({}),
+    createVertexArray: () => ({ attributes: new Map(), divisors: new Map() }),
+    getError: () => gl.NO_ERROR,
+    isContextLost: () => false,
+    bindVertexArray: value => { vao = value; },
+    bindBuffer(target, value) {
+      if (target === gl.ARRAY_BUFFER) arrayBuffer = value;
+      else (vao ?? defaultVao).index = value;
+    },
+    bufferData(target, data) {
+      const handle = target === gl.ARRAY_BUFFER ? arrayBuffer : vao?.index;
+      assert.ok(handle);
+      uploads.set(handle, data.slice());
+    },
+    enableVertexAttribArray() {},
+    vertexAttribPointer(location, ...layout) { vao.attributes.set(location, [arrayBuffer, ...layout]); },
+    vertexAttribDivisor(location, divisor) { vao.divisors.set(location, divisor); },
+    useProgram: value => { program = value; },
+    drawArraysInstanced(...args) { draws.push({ args, vao, program }); },
+    drawElementsInstanced(...args) { draws.push({ args, vao, program }); },
+    deleteBuffer: value => { deleted.push(value); },
+    deleteVertexArray: value => { deleted.push(value); },
+  };
+  const gpu = { program: 'roof', selector: sharedCorner, uniforms: {}, atCorner: 0, instanced: [1, 2, 3, 4] };
+  const state = () => ({ vao, arrayBuffer, program, defaultIndex: defaultVao.index });
+  const assertTerrainState = () => {
+    assert.deepEqual(state(), { vao: null, arrayBuffer: null, program: 'terrain', defaultIndex: originalIndex });
+  };
+  return { gl, gpu, deleted, uploads, draws, assertTerrainState };
+}
+
+const roofRows = new Float32Array([
+  41, 114, 24, 43, 22, .5, .5, .5, 15,
+  16, 35, 8, 37, 7, .25, .5, .75, 10,
+]);
+
+test('indexed roof parts submit the same five corners with four attributes and keep a private EBO', () => {
+  const { gl, gpu, deleted, uploads, draws, assertTerrainState } = indexedGlFixture();
+  const legacy = uploadPack3RoofInstances(gl, gpu, roofRows, 500);
+  const part = uploadPack3RoofInstances(gl, gpu, roofRows, 500, undefined, true);
+  assert.deepEqual(part.bounds, legacy.bounds);
+  assert.equal(legacy.vertexCount, 10);
+  assert.equal(legacy.bytes, roofRows.byteLength + 20 + 500);
+  assert.equal(part.vertexCount, 8);
+  assert.equal(part.inputCount, 10);
+  assert.equal(part.bytes, roofRows.byteLength + 16 + 10 + 500);
+  assert.deepEqual(uploads.get(part.buffer), roofRows);
+  const corners = uploads.get(part.cornerBuffer);
+  const references = uploads.get(part.stripIndex);
+  assert.deepEqual(corners, new Float32Array([0, 1, 2, 3]));
+  assert.deepEqual(references, new Uint16Array([0, 1, 0, 2, 3]));
+  const stream = Array.from(references, index => corners[index]);
+  const primitives = [[stream[0], stream[1], stream[2]], [stream[2], stream[1], stream[3]],
+    [stream[2], stream[3], stream[4]]];
+  assert.deepEqual(primitives, [[0, 1, 0], [0, 1, 2], [0, 2, 3]]);
+  assert.deepEqual(primitives.map(triangle => triangle[2]), [0, 2, 3]);
+  assert.equal(part.vao.index, part.stripIndex);
+  assert.equal(legacy.vao.index, undefined);
+  assert.equal(part.vao.attributes.get(gpu.atCorner)[0], part.cornerBuffer);
+  assert.equal(legacy.vao.attributes.get(gpu.atCorner)[0], gpu.selector);
+  assert.deepEqual(part.vao.divisors, legacy.vao.divisors);
+  assertTerrainState();
+
+  drawPack3RoofInstances(gl, gpu, legacy, 'terrain');
+  drawPack3RoofInstances(gl, gpu, part, 'terrain', uniforms => assert.equal(uniforms, gpu.uniforms));
+  assert.deepEqual(draws, [
+    { args: [gl.TRIANGLE_STRIP, 0, 5, 2], vao: legacy.vao, program: gpu.program },
+    { args: [gl.TRIANGLE_STRIP, 5, gl.UNSIGNED_SHORT, 0, 2], vao: part.vao, program: gpu.program },
+  ]);
+  assertTerrainState();
+  assert.throws(() => drawPack3RoofInstances(gl, gpu, part, 'terrain', () => {
+    throw Error('failed uniforms');
+  }), /failed uniforms/);
+  assertTerrainState();
+
+  deletePack3RoofInstances(gl, part);
+  assert.deepEqual(deleted, [part.vao, part.stripIndex, part.cornerBuffer, part.buffer]);
+  drawPack3RoofInstances(gl, gpu, legacy, 'terrain');
+  assert.equal(draws.at(-1).vao, legacy.vao);
+  assertTerrainState();
+});
+
+test('indexed EBO allocation refusal and context loss retire only staged resources', () => {
+  const { gl, gpu, deleted, uploads, draws, assertTerrainState } = indexedGlFixture();
+  const legacy = uploadPack3RoofInstances(gl, gpu, roofRows, 0);
+  const originalCreateBuffer = gl.createBuffer;
+  const originalCreateVertexArray = gl.createVertexArray;
+  let candidateVao;
+  gl.createVertexArray = () => (candidateVao = originalCreateVertexArray());
+  const allocated = [];
+  const trackAllocation = () => {
+    const buffer = originalCreateBuffer();
+    allocated.push(buffer);
+    return buffer;
+  };
+  gl.createBuffer = () => allocated.length === 2 ? null : trackAllocation();
+  assert.throws(() => uploadPack3RoofInstances(gl, gpu, roofRows, 0, undefined, true),
+    /Indexed roof strip allocation failed/);
+  assert.deepEqual(deleted, [candidateVao, allocated[1], allocated[0]]);
+  assertTerrainState();
+
+  allocated.length = 0;
+  deleted.length = 0;
+  gl.createBuffer = trackAllocation;
+  gl.isContextLost = () => Array.from(uploads.values()).some(data => data instanceof Uint16Array);
+  assert.throws(() => uploadPack3RoofInstances(gl, gpu, roofRows, 0, undefined, true), /VAO setup failed/);
+  assert.deepEqual(deleted, [candidateVao, allocated[2], allocated[1], allocated[0]]);
+  assertTerrainState();
+
+  gl.isContextLost = () => false;
+  drawPack3RoofInstances(gl, gpu, legacy, 'terrain');
+  assert.equal(draws.at(-1).vao, legacy.vao);
+  assertTerrainState();
+});
+
+
+test('the Pack 3 planner chooses exact indexed selectors only where the legacy vertex count refuses', () => {
+  const corners = [[0, 0], [0, 1], [1, 1], [1, 0]];
+  const raw = Float32Array.from([0, 2].flatMap(x => [0, 1, 2, 0, 2, 3].flatMap(corner => {
+    const [u, v] = corners[corner];
+    return [x + u, 0, v, .25, .5, .75, u, v, 3];
+  })));
+  const tiles = [{ at: [3383, 13, -1271], packed: compactPack3LiteralSurface(raw), readSource: () => raw }];
+  const allow = { allowIndexedSelectors: true };
+  const legacyBounds = { inputs: 11, vertices: 9, bytes: 1000 };
+  const legacy = planPack3RoofInstances(tiles, legacyBounds);
+  assert.deepEqual(planPack3RoofInstances(tiles, legacyBounds, allow), legacy);
+  const bounds = { ...legacyBounds, vertices: 8 };
+  assert.equal(planPack3RoofInstances(tiles, bounds), null);
+  const indexed = planPack3RoofInstances(tiles, bounds, allow);
+  assert.deepEqual([indexed.inputs, indexed.vertices, indexed.bytes, indexed.metalPrefixBytes],
+    [legacy.inputs, legacy.vertices - 1, legacy.bytes + 6, legacy.metalPrefixBytes]);
+  const { indexedRoofSelectors, ...packet } = buildPack3RoofInstances(indexed);
+  assert.equal(indexedRoofSelectors, true);
+  assert.deepEqual(packet, buildPack3RoofInstances(legacy));
+  assert.equal(pack3RoofInstanceBytes(packet.roofInstances, true), indexed.instanceBytes);
+  assert.equal(planPack3RoofInstances(tiles, { ...bounds, vertices: 7 }, allow), null);
+  assert.equal(planPack3RoofInstances(tiles, { ...bounds, bytes: indexed.bytes + indexed.metalPrefixBytes - 1 }, allow), null);
+  const damaged = raw.slice();
+  damaged[raw.length - 3] = .5;
+  assert.equal(planPack3RoofInstances([{ ...tiles[0], readSource: () => damaged }], bounds, allow), null);
+});

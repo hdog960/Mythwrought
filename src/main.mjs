@@ -5203,10 +5203,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(chunk.instancedRoof)deletePack3RoofInstances(gl,chunk.instancedRoof);
   }
   // Both buffers stage before publishing; on failure neither can leak.
-  function uploadPack2Chunk({vertices,indices,packedOpaque:packed,roofInstances,manualVertices=0,manualInstances=0},water,section=0){
+  function uploadPack2Chunk({vertices,indices,packedOpaque:packed,roofInstances,indexedRoofSelectors,manualVertices=0,manualInstances=0},water,section=0){
     let buffer=null,waterBuffer=null,indexBuffer=null,packedOpaque=null,instancedRoof=null;
     try{
-      if(roofInstances)validateUpperSectionGeometry(vertices,water,indices,packed,roofInstances);
+      if(roofInstances)validateUpperSectionGeometry(vertices,water,indices,packed,roofInstances,indexedRoofSelectors);
       if(section<=0||vertices.length)buffer=uploadChunkBuffer(gl,vertices,traceMeasure);
       if(water.length)waterBuffer=uploadChunkBuffer(gl,water,traceMeasure);
       if(indices?.length)indexBuffer=uploadChunkIndexBuffer(gl,indices,traceMeasure);
@@ -5214,7 +5214,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         packedOpaque=uploadPackedOpaqueTerrain(gl,packed,traceMeasure);
         packedOpaque.bounds=veilreachUploadedBounds(packed.vertices,8);
       }
-      if(roofInstances)instancedRoof=uploadPack3RoofInstances(gl,roofInstanceGpu,roofInstances,indices.byteLength,traceMeasure);
+      if(roofInstances)instancedRoof=uploadPack3RoofInstances(gl,roofInstanceGpu,roofInstances,indices.byteLength,traceMeasure,indexedRoofSelectors);
       const result={buffer,count:vertices.length/9,indexBuffer,indexCount:indices?.length??0,waterBuffer,waterCount:water.length/9,
         packedOpaque,instancedRoof,manualVertices,manualInstances,
         visualBounds:section>0||world.base?.upperSourceProfile?veilreachUploadedBounds(vertices):null,waterVisualBounds:world.base?.upperSourceProfile?veilreachUploadedBounds(water):null};
@@ -5355,7 +5355,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(!chunks.has(key)&&section<=0)return;
     const mesh=meshPlayableChunk(cx,cz,section);
     const water=meshPlayableWater(cx,cz,section,mesh);
-    if(section>0||mesh.roofInstances)validateUpperSectionGeometry(mesh.vertices,water,mesh.indices,mesh.packedOpaque,mesh.roofInstances);
+    if(section>0||mesh.roofInstances)validateUpperSectionGeometry(mesh.vertices,water,mesh.indices,mesh.packedOpaque,mesh.roofInstances,mesh.indexedRoofSelectors);
     if(!chunks.has(key)){nearbyIslandTerrain.invalidate([key]);return;}
     publishEditedChunkBatch([{key,cx,cz,section,...mesh,water}]);
     nearbyIslandTerrain.invalidate([key]);
@@ -5956,7 +5956,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let wanted=new Set();
   let islandRangeProbes=[],islandRangeChanged=false;
   const nearbyIslandTerrain=createVeilreachNearbyTerrain(gl,{
-    uploadInstancedRoof:(instances,indexBytes)=>uploadPack3RoofInstances(gl,roofInstanceGpu,instances,indexBytes,traceMeasure)
+    uploadInstancedRoof:(instances,indexBytes,indexedRoofSelectors)=>uploadPack3RoofInstances(gl,roofInstanceGpu,instances,indexBytes,traceMeasure,indexedRoofSelectors)
   });
   let veilreachStreamStats=null;
   function stream(){return traceMeasure?traceMeasure('stream',streamOriginal):streamOriginal();}
@@ -6037,7 +6037,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const water=meshPlayableWater(x,z,section,data);
         // Swap physical owners only after their replacement has uploaded.
         const retiring=bufferedSky?planVeilreachRetirement(chunks,wanted,player,
-          {key:k,section,bytes:section>0?validateUpperSectionGeometry(data.vertices,water,data.indices,data.packedOpaque,data.roofInstances):
+          {key:k,section,bytes:section>0?validateUpperSectionGeometry(data.vertices,water,data.indices,data.packedOpaque,data.roofInstances,data.indexedRoofSelectors):
             data.vertices.byteLength+water.byteLength+(data.indices?.byteLength??0)}):[];
         const finalResidents=retiring.length?new Map(chunks):chunks;
         for(const key of retiring)finalResidents.delete(key);

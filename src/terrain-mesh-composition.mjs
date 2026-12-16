@@ -42,12 +42,12 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
     requireUpperStaging(bytes);
   } }) : null;
   if (compact?.roofInstances) {
-    const { roofInstances, roofInstanceScratchBytes } = compact;
+    const { roofInstances, roofInstanceScratchBytes, indexedRoofSelectors } = compact;
     const parts = [original, fittings, indexedFittings, furniture, compact].filter(Boolean);
     const { vertices, indices } = indexUpperTerrain(parts, packedSources,
-      pack3RoofInstanceBytes(roofInstances) + roofInstanceScratchBytes);
-    validateUpperSectionGeometry(vertices, new Float32Array(), indices, packedOpaque, roofInstances);
-    return { vertices, indices, roofInstances };
+      pack3RoofInstanceBytes(roofInstances, indexedRoofSelectors) + roofInstanceScratchBytes);
+    validateUpperSectionGeometry(vertices, new Float32Array(), indices, packedOpaque, roofInstances, indexedRoofSelectors);
+    return { vertices, indices, roofInstances, ...(indexedRoofSelectors && {indexedRoofSelectors}) };
   }
   if (indexedFittings) {
     const roofVertices = !compact && roof?.chunkMesh(cx, cz, section, {

@@ -58,12 +58,12 @@ function readInstancedHearthComposition(world, layers, sections) {
     const manual = meshManual14Chunk(layers.manual14.layer, x, z, section);
     const original = meshChunk(world, x, z, section);
     const upper = section > 0 ? layers.pack5.layer.upperMesh(key) : null;
-    const { vertices, indices, roofInstances } = composeTerrainMesh(original, layers.pack3.runtime, manual.opaque, upper,
+    const { vertices, indices, roofInstances, indexedRoofSelectors } = composeTerrainMesh(original, layers.pack3.runtime, manual.opaque, upper,
       x, z, section, manual.packedOpaque, manual.indexedOpaque);
     assert.ok(roofInstances?.length, 'Original receiving scope did not produce the expected Pack 3 strip');
     const naturalWater = pack2WaterSectionVertices(world, x, z, section);
     const water = manual.packedOpaque || manual.indexedOpaque ? naturalWater : combineTerrainVertices(naturalWater, manual.transparent);
-    const bytes = validateUpperSectionGeometry(vertices, water, indices, manual.packedOpaque, roofInstances);
+    const bytes = validateUpperSectionGeometry(vertices, water, indices, manual.packedOpaque, roofInstances, indexedRoofSelectors);
     const instances = roofInstances.length / PACK3_ROOF_INSTANCE_FIELDS;
     return { key, bytes, trianglePrefixIndices: indices.length, instances,
       stripInputs: instances * PACK3_ROOF_STRIP_SELECTORS.length, sourceTerrain: digest(original),

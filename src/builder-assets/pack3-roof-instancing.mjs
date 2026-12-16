@@ -8,11 +8,17 @@ const faceUvs = [[0, 0], [0, 1], [1, 1], [1, 0]];
 // Strip parity emits a zero-area triangle, then both original triangles
 // in their exact vertex order. Each instance starts its own strip.
 export const PACK3_ROOF_STRIP_SELECTORS = Object.freeze([0, 1, 0, 2, 3]);
+export const PACK3_ROOF_INDEXED_SELECTORS = Object.freeze([0, 1, 2, 3]);
+export const PACK3_ROOF_SELECTOR_ELEMENTS = PACK3_ROOF_STRIP_SELECTORS;
 export const PACK3_ROOF_INSTANCE_FIELDS = 9;
 const stripInputs = PACK3_ROOF_STRIP_SELECTORS.length;
 const selectorBytes = stripInputs * Float32Array.BYTES_PER_ELEMENT;
 
-export const pack3RoofInstanceBytes = instances => instances ? instances.byteLength + selectorBytes : 0;
+const indexedSelectorBytes = PACK3_ROOF_INDEXED_SELECTORS.length * Float32Array.BYTES_PER_ELEMENT +
+  PACK3_ROOF_SELECTOR_ELEMENTS.length * Uint16Array.BYTES_PER_ELEMENT;
+
+export const pack3RoofInstanceBytes = (instances, indexedSelectors = false) =>
+  instances ? instances.byteLength + (indexedSelectors ? indexedSelectorBytes : selectorBytes) : 0;
 
 function encodeRoofFace(source, offset, at, instances, dest) {
   const point = (vertex, axis) => Math.fround(source[offset + vertex * vertexFields + axis] + at[axis]);
@@ -45,10 +51,11 @@ function encodeRoofFace(source, offset, at, instances, dest) {
 }
 
 /** Check the exact contiguous suffix before allocating the draw buffers. */
-export function planPack3RoofInstances(tiles, limits) {
+export function planPack3RoofInstances(tiles, limits, {allowIndexedSelectors = false} = {}) {
   const originalInputs = tiles.reduce((count, { packed }) => count + packed.indices.length, 0);
   const quads = Math.ceil((originalInputs - limits.inputs) / (faceInputs - stripInputs));
-  if (quads <= 0 || quads * stripInputs > limits.vertices) return null;
+  const minimumSelectorVertices = allowIndexedSelectors ? PACK3_ROOF_INDEXED_SELECTORS.length : stripInputs;
+  if (quads <= 0 || quads * minimumSelectorVertices > limits.vertices) return null;
   const prefixInputs = originalInputs - quads * faceInputs;
   if (prefixInputs <= 0) return null;
 
@@ -74,14 +81,20 @@ export function planPack3RoofInstances(tiles, limits) {
   }
 
   const inputs = prefixInputs + quads * stripInputs;
-  const vertices = prefixVertices + quads * stripInputs;
-  const instanceBytes = quads * PACK3_ROOF_INSTANCE_FIELDS * Float32Array.BYTES_PER_ELEMENT + selectorBytes;
+  // Index the identical selector sequence only if the unindexed strip cannot
+  // fit. The repeated corner still counts as a submitted draw input.
+  const indexedSelectors = allowIndexedSelectors && prefixVertices + quads * stripInputs > limits.vertices;
+  const selectorVertices = indexedSelectors ? PACK3_ROOF_INDEXED_SELECTORS.length : stripInputs;
+  const vertices = prefixVertices + quads * selectorVertices;
+  const instanceBytes = quads * PACK3_ROOF_INSTANCE_FIELDS * Float32Array.BYTES_PER_ELEMENT +
+    (indexedSelectors ? indexedSelectorBytes : selectorBytes);
   const bytes = prefixVertices * vertexBytes + prefixInputs * indexBytes + instanceBytes;
   // Charge the existing Metal rewrite of Uint16 triangle indices as well.
   const metalPrefixBytes = prefixInputs * indexBytes;
   if (inputs > limits.inputs || vertices > limits.vertices || bytes + metalPrefixBytes > limits.bytes) return null;
 
-  const plan = { spans, inputs, vertices, bytes, metalPrefixBytes, scratchBytes, instanceBytes, prefixInputs, prefixVertices, quads, sourceBytes: 0 };
+  const plan = { spans, inputs, vertices, bytes, metalPrefixBytes, scratchBytes, instanceBytes, prefixInputs, prefixVertices, quads, sourceBytes: 0,
+    ...(indexedSelectors && {indexedSelectors}) };
   return writeInstances(plan) ? plan : null;
 }
 
@@ -123,6 +136,6 @@ export function buildPack3RoofInstances(plan) {
     vertexOffset += prefixVertexCount;
   }
   if (!writeInstances(plan, roofInstances)) throw Error('Pack 3 roof instance source changed after validation');
-  return { vertices, indices, roofInstances, roofInstanceScratchBytes: plan.scratchBytes + plan.sourceBytes };
+  return { vertices, indices, roofInstances, roofInstanceScratchBytes: plan.scratchBytes + plan.sourceBytes,
+    ...(plan.indexedSelectors && {indexedRoofSelectors: true}) };
 }
-

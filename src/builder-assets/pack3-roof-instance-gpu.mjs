@@ -1,9 +1,11 @@
 import { linkedProgram } from '../gpu-pipeline.mjs';
 import { uploadChunkBuffer } from '../gpu-recovery.mjs';
-import { PACK3_ROOF_INSTANCE_FIELDS, PACK3_ROOF_STRIP_SELECTORS, pack3RoofInstanceBytes } from './pack3-roof-instancing.mjs';
+import { PACK3_ROOF_INDEXED_SELECTORS, PACK3_ROOF_INSTANCE_FIELDS, PACK3_ROOF_SELECTOR_ELEMENTS, PACK3_ROOF_STRIP_SELECTORS, pack3RoofInstanceBytes } from './pack3-roof-instancing.mjs';
 
 const fields = PACK3_ROOF_INSTANCE_FIELDS;
 const stride = fields * Float32Array.BYTES_PER_ELEMENT;
+const indexedCorners = new Float32Array(PACK3_ROOF_INDEXED_SELECTORS);
+const stripReferences = new Uint16Array(PACK3_ROOF_SELECTOR_ELEMENTS);
 const vertexSource = `#version 300 es
 precision highp float;
 precision highp int;
@@ -80,14 +82,18 @@ export function drawPack3RoofInstances(gl, gpu, part, terrainProgram, setUniform
   gl.bindVertexArray(part.vao);
   try {
     if (setUniforms) setUniforms(gpu.uniforms);
-    gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, PACK3_ROOF_STRIP_SELECTORS.length, part.count);
+    if (part.stripIndex) {
+      gl.drawElementsInstanced(gl.TRIANGLE_STRIP, stripReferences.length, gl.UNSIGNED_SHORT, 0, part.count);
+    } else {
+      gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, PACK3_ROOF_STRIP_SELECTORS.length, part.count);
+    }
   } finally {
     gl.bindVertexArray(null);
     gl.useProgram(terrainProgram);
   }
 }
 
-export function uploadPack3RoofInstances(gl, gpu, instances, indexBytes, measure) {
+export function uploadPack3RoofInstances(gl, gpu, instances, indexBytes, measure, indexedStrip = false) {
   const bounds = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
   for (let offset = 0; offset < instances.length; offset += fields) {
     const mode = instances[offset + 8] % 9;
@@ -100,12 +106,24 @@ export function uploadPack3RoofInstances(gl, gpu, instances, indexBytes, measure
     }
   }
   const buffer = uploadChunkBuffer(gl, instances, measure);
-  let vao;
+  let vao, cornerBuffer, stripIndex;
   try {
     vao = gl.createVertexArray();
     if (!vao) throw Error('Instanced roof VAO allocation failed');
     gl.bindVertexArray(vao);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gpu.selector);
+    if (indexedStrip === true) {
+      cornerBuffer = gl.createBuffer();
+      if (!cornerBuffer) throw Error('Indexed roof corner allocation failed');
+      stripIndex = gl.createBuffer();
+      if (!stripIndex) throw Error('Indexed roof strip allocation failed');
+      gl.bindBuffer(gl.ARRAY_BUFFER, cornerBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, indexedCorners, gl.STATIC_DRAW);
+      // The element binding belongs to this candidate VAO.
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, stripIndex);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, stripReferences, gl.STATIC_DRAW);
+    } else {
+      gl.bindBuffer(gl.ARRAY_BUFFER, gpu.selector);
+    }
     gl.enableVertexAttribArray(gpu.atCorner);
     gl.vertexAttribPointer(gpu.atCorner, 1, gl.FLOAT, false, 0, 0);
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
@@ -117,10 +135,17 @@ export function uploadPack3RoofInstances(gl, gpu, instances, indexBytes, measure
     }
     if (gl.isContextLost() || gl.getError() !== gl.NO_ERROR) throw Error('Instanced roof VAO setup failed');
     const count = instances.length / fields;
+    if (stripIndex) {
+      return { buffer, vao, bounds, count, cornerBuffer, stripIndex,
+        inputCount: count * stripReferences.length, vertexCount: count * indexedCorners.length,
+        bytes: pack3RoofInstanceBytes(instances, true) + indexBytes };
+    }
     return { buffer, vao, bounds, count, vertexCount: count * PACK3_ROOF_STRIP_SELECTORS.length,
       bytes: pack3RoofInstanceBytes(instances) + indexBytes };
   } catch (error) {
     if (vao) gl.deleteVertexArray(vao);
+    if (stripIndex) gl.deleteBuffer(stripIndex);
+    if (cornerBuffer) gl.deleteBuffer(cornerBuffer);
     gl.deleteBuffer(buffer);
     throw error;
   } finally {
@@ -131,6 +156,10 @@ export function uploadPack3RoofInstances(gl, gpu, instances, indexBytes, measure
 
 export function deletePack3RoofInstances(gl, part) {
   gl.deleteVertexArray(part.vao);
+  if (part.stripIndex) {
+    gl.deleteBuffer(part.stripIndex);
+    gl.deleteBuffer(part.cornerBuffer);
+  }
   gl.deleteBuffer(part.buffer);
 }
 
