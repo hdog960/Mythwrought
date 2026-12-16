@@ -734,7 +734,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     recoveryNote='SAVE PROTECTION: '+err.message+' Choose a different seed or import backup.';
   }
   const allowRoofInstancing=developerWorldFixtures&&launchOptions.has('pack3-roof-instancing');
-  const mountPack3=owner=>createPack3LiveBridge(owner,localStorage,{allowRoofInstancing});
+  const mountPack3=owner=>createPack3LiveBridge(owner,localStorage,{allowRoofInstancing:allowRoofInstancing||
+    isWorldAscensionGenerator(owner.base?.generationProfile?.generator)});
   let pack3=mountPack3(world);
   let nonblockWorld,nonblockChunk,nonblockScene,nonblockBuffer,nonblockDrawKey='',nonblockVertexCount=0;
   let nonblockParents=new Set();
@@ -1058,6 +1059,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     ).replaceAll('smoothstep(29.0,68.0,vDistance)','worldFog(vDistance)');
   const FS=withCompactPack3RoofSampling(alphaPreview?withCompactPack1Sampling(terrainFragment):terrainFragment);
   let program,skyProgram,atPos,atColor,atUv,atMat,U,skyU,outlineBuffer,skyVao,roofInstanceGpu;
+  function roofGpuForUpload(){
+    return roofInstanceGpu??=createPack3RoofInstanceGpu(gl,pack3RoofInstanceShaders(terrainFragment));
+  }
   function initializeGpuPipeline(){
     const lunarFragment=refineLunarShader(SKY_FRAGMENT_SHADER,{enabled:true});
     const resources=buildGpuPipeline(gl,{
@@ -5214,7 +5218,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         packedOpaque=uploadPackedOpaqueTerrain(gl,packed,traceMeasure);
         packedOpaque.bounds=veilreachUploadedBounds(packed.vertices,8);
       }
-      if(roofInstances)instancedRoof=uploadPack3RoofInstances(gl,roofInstanceGpu,roofInstances,indices.byteLength,traceMeasure,indexedRoofSelectors);
+      if(roofInstances)instancedRoof=uploadPack3RoofInstances(gl,roofGpuForUpload(),roofInstances,indices.byteLength,traceMeasure,indexedRoofSelectors);
       const result={buffer,count:vertices.length/9,indexBuffer,indexCount:indices?.length??0,waterBuffer,waterCount:water.length/9,
         packedOpaque,instancedRoof,manualVertices,manualInstances,
         visualBounds:section>0||world.base?.upperSourceProfile?veilreachUploadedBounds(vertices):null,waterVisualBounds:world.base?.upperSourceProfile?veilreachUploadedBounds(water):null};
@@ -5956,7 +5960,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let wanted=new Set();
   let islandRangeProbes=[],islandRangeChanged=false;
   const nearbyIslandTerrain=createVeilreachNearbyTerrain(gl,{
-    uploadInstancedRoof:(instances,indexBytes,indexedRoofSelectors)=>uploadPack3RoofInstances(gl,roofInstanceGpu,instances,indexBytes,traceMeasure,indexedRoofSelectors)
+    uploadInstancedRoof:(instances,indexBytes,indexedRoofSelectors)=>uploadPack3RoofInstances(gl,roofGpuForUpload(),instances,indexBytes,traceMeasure,indexedRoofSelectors)
   });
   let veilreachStreamStats=null;
   function stream(){return traceMeasure?traceMeasure('stream',streamOriginal):streamOriginal();}
