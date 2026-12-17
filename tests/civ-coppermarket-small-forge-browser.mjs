@@ -121,6 +121,15 @@ async function boot() {
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
 }
 
+async function visitExactForge() {
+  const [x, feet, z] = workday.publicCell;
+  await page.evaluate(at => window.__mythwroughtTest.teleportCave(...at), [x, Math.ceil(feet), z]);
+  await wait(feet => {
+    const game = window.__mythwroughtTest, pose = game.m5ObservedPose();
+    return pose.onGround && Math.abs(pose.feet - feet) < .045 && game.flightInfo().resident;
+  }, feet);
+}
+
 async function reviewExtension(write) {
   const result = await page.evaluate(async ({ identity, record, receipts, write, legacyKey, legacy }) => {
     const [{ placeCombinedReviewedExtension, readCombinedVillagePlacementReceipt, inspectCombinedVillagePlacement },
@@ -273,12 +282,7 @@ try {
   await boot();
   assert.deepEqual(await reviewExtension(false), report.installation);
   if (priorEvidence) {
-    const [x, feet, z] = workday.publicCell;
-    await page.evaluate(at => window.__mythwroughtTest.teleportCave(...at), [x, Math.ceil(feet), z]);
-    await wait(feet => {
-      const game = window.__mythwroughtTest, pose = game.m5ObservedPose();
-      return pose.onGround && Math.abs(pose.feet - feet) < .045 && game.flightInfo().resident;
-    }, feet);
+    await visitExactForge();
     report.workdayStart = await workerDiagnostics();
     await phase('Resumed at the exact grounded forge visitor stance after authenticating the prior approach');
     assert.equal(report.workdayStart.catalogueSource, plot.canonicalId);
@@ -351,6 +355,10 @@ try {
   report.cold = await readEconomy();
   assert.equal(report.cold.economy, report.saved.economy);
   assert.deepEqual(await reviewExtension(false), report.savedReceipts);
+  // Resume boots at the current world spawn. Enter the already verified service
+  // area to check the restored worker after proving exact persisted bytes.
+  await visitExactForge();
+  await phase('Read identical paid bytes and remounted the forge offline');
   report.coldWorkday = await worker(true);
   assert.equal(report.cold.schedule.placement, native.digest);
   assert.ok(report.cold.schedule.movement.completedCycles >= report.saved.schedule.movement.completedCycles);
