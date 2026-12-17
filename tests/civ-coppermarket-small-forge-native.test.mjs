@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
 import { deliveryStockForPolicy, desertBlacksmithStockPolicy } from '../src/age-of-discovery/commerce-settlement.mjs';
+import { openOrdinarySettlement } from '../src/civilization/ordinary-desert-village.mjs';
 import { openReviewedCoppermarketSmallForge } from '../src/civilization/original-blacksmith-workplace.mjs';
 import { withVillagePlacementOwner } from '../src/civilization/placement-owner.mjs';
 import { readVillagePlacementSave } from '../src/civilization/placement-save-repair.mjs';
@@ -124,6 +125,9 @@ test('Coppermarket registers the Small forge only from the exact signed extensio
   assert.deepEqual([quote.ok, quote.totalUnits], [true, 120]);
   assert.equal((await merchant.submitTrade({ quoteId: quote.quoteId, offerId: 'buy' })).committed, true);
   assert.deepEqual([merchant.readWallet(), merchant.readInventory().stock[stock.itemId]], [880, 1]);
+  const ordinary = await openOrdinarySettlement(ports, scope, { readCatalog: catalog });
+  assert.ok(ordinary?.citizens.some(citizen => citizen.id === cold.citizen.id && citizen.placementRevision === 3));
+  assert.equal(reads, 3);
   const [homeX, homeY, homeZ] = report.workday.route[0];
   pose = { x: homeX, feet: homeY, z: homeZ, onGround: true };
   assert.equal(merchant.isAvailable(), false);

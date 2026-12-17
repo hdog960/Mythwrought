@@ -195,7 +195,7 @@ async function workerDiagnostics() {
     ]);
     const citizenScope = { worldId: villagePlacementSiteWorldId(identity), profileId: identity.generator, generation: 'civ-desert-blacksmith' };
     const owner = await openGameplayTransactions({ indexedDB: mountainV8DatabaseFactory(indexedDB), scope: citizenScope,
-      readContext: () => ({ ...citizenScope, actorId: 'civ-builder', mode: 'survival', active: true, writable: false }),
+      readContext: () => ({ ...citizenScope, actorId: 'civ-builder', mode: 'survival', active: true, writable: true }),
       existingOnly: true, canInitialize: () => false, initialState: '{}', validateState: () => true, plan: () => null });
     const registration = await (async () => {
       if (!owner) return null;
@@ -228,7 +228,7 @@ async function readEconomy() {
     ]);
     const scope = combinedVillagePlacementScope(identity);
     const owner = await openGameplayTransactions({ indexedDB: mountainV8DatabaseFactory(indexedDB), scope,
-      readContext: () => ({ ...scope, actorId: 'civ-builder', mode: 'survival', active: true, writable: false }),
+      readContext: () => ({ ...scope, actorId: 'civ-builder', mode: 'survival', active: true, writable: true }),
       existingOnly: true, canInitialize: () => false, initialState: '{}', validateState: () => true, plan: () => null });
     if (!owner) throw Error('Missing canonical shared economy');
     try {
