@@ -324,6 +324,7 @@ try {
   await page.locator('#save').tap();
   await page.getByText('World edits verified and saved', { exact: true }).waitFor();
   report.saved = await readEconomy();
+  await phase('Normal Settings Save verified paid owner bytes');
   const ledger = JSON.parse(report.saved.economy), before = JSON.parse(JSON.parse(report.beforeTrade.economy).state);
   const after = JSON.parse(ledger.state), { inventory, merchantAccount } = after;
   const restocked = ledger.receipts.filter(row => row.request.source === 'civ:commerce:restock')
@@ -334,7 +335,7 @@ try {
   assert.equal(merchantAccount.wallet, before.merchantAccount.wallet - 120);
   assert.equal(account(after).funds, account(before).funds + 120);
   assert.equal(account(after).stock, account(before).stock - 1);
-  assert.equal(inventory.stock[item], (before.inventory.stock[item] ?? 0) + 1);
+  assert.equal(inventory.stock[item], (before.inventory?.stock?.[item] ?? 0) + 1);
   assert.equal(report.saved.schedule.placement, native.digest);
   report.savedReceipts = await reviewExtension(false);
   await context.close();
@@ -346,6 +347,7 @@ try {
   await boot();
   const coldBeforeFrames = JSON.parse(await page.evaluate(() => window.__forgeSavedSchedule));
   assert.deepEqual(JSON.parse(coldBeforeFrames.payload), report.saved.schedule);
+  report.coldExactSchedule = coldBeforeFrames;
   report.cold = await readEconomy();
   assert.equal(report.cold.economy, report.saved.economy);
   assert.deepEqual(await reviewExtension(false), report.savedReceipts);
