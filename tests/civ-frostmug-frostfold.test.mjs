@@ -62,13 +62,15 @@ test('the general Snow Village catalog cannot propose the reviewed Frostmug exte
   const stock = await openOrdinaryDesertProduction({ assets: new URL('http://catalog.invalid/'), async fetcher(url) {
     return new Response(await readFile(new URL('../assets/civilization' + new URL(url).pathname, import.meta.url)));
   } });
-  assert.equal(stock.qualifiedVersions, 212);
+  const entry = stock.catalog.get(canonicalId);
+  assert.deepEqual(entry?.settlements, []);
+  assert.equal(entry.placement, null);
   assert.ok(!stock.catalog.query({ biome: 'snow', settlement: 'village' }).some(row => row.canonicalId === canonicalId));
   for (const id of [scope.site, 'civ:surface-v1:38612:-4:2']) {
     const offer = openSettlementCatalogOffer({ catalog: stock.catalog, site: { id, classification: 'village', biome: 'snow' },
       isGeographicallyEligible: () => true });
     assert.equal(offer.ok, true);
-    assert.equal(offer.plan(stock.catalog.get(canonicalId), { origin, turns }), null);
+    assert.equal(offer.plan(entry, { origin, turns }), null);
   }
   assert.equal(await stock.catalog.loadBlueprint(canonicalId, { settlement: 'village', version: sourceVersion }), null);
 });
