@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "cb63f19df5866e44d514934543e40bbefd590f26",
+  "head": "0a3e721e0d498d9afd0e00a9b2f5e5243c54d9b9",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Receive ordinary Pearvesper and Saffroncup building qualifications",
+  "phase": "Restore hosted verification with the v1376 test baseline",
   "session": "business-20261215-alpha-88692bd7-1308-01",
   "operator": "business",
-  "done": "Sealed v1376 adds the exact Pearvesper original for Temperate Villages and Saffroncup for Desert Towns above the published 211-row baseline. The guarded writer reopened 213 rows, retained the first 212 byte-for-byte at Saffroncup intake and verified the new source through the ordinary catalog. Saffroncup passed two independent stock placements. Ochrespan's grounded 120-coin trade, Settings Save and independent stopped-origin recovery remain preserved. The second Town used the same placement/paving bytes as its captured refusal and passed all 269 publican route points both ways. Strict settlement count remains 22.",
-  "blocker": "The earlier Whitehook preregistered seed refused a complete Underworld route at stock admission before save creation. The exact Greenhouse cross-chat packet has not been received into this workspace.",
-  "remaining": "Hosted developer-branch verification remains separate from the sealed local proof. Whitehook needs the authenticated Greenhouse 33+1 packet and one verified empty Snow Village baseline. Controlled PRESTIGE integration establishes the native materializer transaction only. Recorder, physical device and creator release authority remain independent.",
-  "next": "Review the authorized Snow preflight against the exact transferred Greenhouse packet, and pass the selected renderer candidate through Runtime Budget acceptance using the existing proofs.",
+  "done": "Updated only the Frostmug catalog exclusion test and the production writer tests with the frozen v1376 fixture. The recovered test fixture matches the production approval bytes and asserts all 213 rows. Gameplay, production catalog, Recorder and deployment inputs were outside this change.",
+  "blocker": "The prior hosted run failed at the fast native gate. This checkpoint replaces the stale test inputs for a new hosted run.",
+  "remaining": "Verify the changed developer-branch SHA in hosted CI. Keep the reviewed Brassscarab site intake private until hosted verification permits it. Whitehook needs its authentic producer packet and independently cleared exact footprint, grounded approach and protection bounds. Recorder, device acceptance and creator release authority are separate.",
+  "next": "Check hosted verification on the new checkpoint SHA before the first eligible exact-site intake.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Guarded qualification applied two independent ordinary sites, exact Builder source evidence and the existing installed Save and stopped-origin recovery. Wrong source, wrong scope, swapped road and one-site controls refused.",
-    "Desert Town stock catalog readback reopened the 213-row production catalog and offered Saffroncup in both witnessed towns with separate lodging. Village, City and Snow housing offers excluded the exact original.",
-    "Saffroncup composition, typed receipt and guarded writer suites passed. The v1376 manifest verified all 1,534 assets. No Ochrespan browser replay or PRESTIGE control replay."
+    "node --test tests/civ-frostmug-frostfold.test.mjs tests/civ-qualified-production-writer.test.mjs",
+    "node --test tests/ci/*.test.mjs",
+    "Compared the frozen v1376 test fixture with the existing production approvals byte for byte and verified 213 rows"
   ],
   "files": [
-    "docs/developer-checkpoints/evidence/2026-12-17/pearvesper-general",
-    "docs/developer-checkpoints/evidence/2026-12-17/saffroncup-general",
-    "docs/developer-checkpoints/evidence/2026-12-17/saffroncup-ordinary-town",
-    "assets/civilization/ordinary-desert-production",
-    "nonblock-stage-assets.json"
+    "tests/civ-frostmug-frostfold.test.mjs",
+    "tests/civ-qualified-production-writer.test.mjs",
+    "tests/fixtures/civilization/production-approvals-v1376.json.gz"
   ],
   "recovery": [
-    "docs/developer-checkpoints/evidence/2026-12-17/saffroncup-general/second-stages.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-17/saffroncup-ordinary-town/disconnected.json.gz"
+    "Recover the test-only delta from this developer-branch checkpoint and repeat the two focused native suites with the frozen fixture."
   ]
 }
