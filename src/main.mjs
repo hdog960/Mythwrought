@@ -110,7 +110,7 @@ import {getSpecies} from './mobs/species.mjs';
 import {ForegroundFrameDriver,MeshFrameCadence} from './foreground.mjs';
 import {GpuUploadRetry,uploadChunkBuffer,uploadChunkIndexBuffer,uploadPackedOpaqueTerrain,drawPackedOpaqueTerrain} from './gpu-recovery.mjs';
 import {combineTerrainVertices,composeTerrainMesh} from './terrain-mesh-composition.mjs';
-import {buildGpuPipeline,linkedProgram} from './gpu-pipeline.mjs';
+import {buildEconomyTerrain,buildGpuPipeline,linkedProgram} from './gpu-pipeline.mjs';
 import {deleteIndexedTerrainStyle,drawIndexedTerrainStyle,indexedTerrainStyleVertex,uploadIndexedTerrainStyle} from './indexed-terrain-style-gpu.mjs';
 import {refineLunarShader} from './polish/sky/lunar-shader.mjs';
 import {composeTwilightStars} from './polish/sky/twilight-stars.mjs';
@@ -1070,6 +1070,19 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     ).replaceAll('smoothstep(29.0,68.0,vDistance)','worldFog(vDistance)');
   const FS=withCompactPack3RoofSampling(alphaPreview?withCompactPack1Sampling(terrainFragment):terrainFragment);
   let program,skyProgram,atPos,atColor,atUv,atMat,U,skyU,outlineBuffer,skyVao,roofInstanceGpu,styledTerrainGpu;
+  let economyTerrain;
+  function economyTerrainForContext(){
+    if(economyTerrain===undefined){
+      try{
+        economyTerrain=buildEconomyTerrain(gl,{vertex:VS,fragment:FS,uniformNames:Object.keys(U),
+          attributeLocations:{aPos:atPos,aColor:atColor,aUv:atUv,aMat:atMat}});
+      }catch(error){
+        economyTerrain=null;
+        console.warn('Economy terrain uses the original shader',error);
+      }
+    }
+    return economyTerrain;
+  }
   function roofGpuForUpload(){
     return roofInstanceGpu??=createPack3RoofInstanceGpu(gl,pack3RoofInstanceShaders(terrainFragment));
   }
@@ -6442,7 +6455,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         finally{gl.bindVertexArray(null);}
       }
       gl.enable(gl.DEPTH_TEST);
-      gl.useProgram(program);
+      const baseColors=renderPreset==='economy'?economyTerrainForContext():null;
+      const terrainPass=baseColors?.program??program;
+      gl.useProgram(terrainPass);
       const setTerrainUniforms=uniforms=>{
         gl.uniform3fv(uniforms.uEye,veilreachCamera.eye);
         gl.uniform3fv(uniforms.uForward,veilreachCamera.forward);
@@ -6465,7 +6480,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           gl.uniform3fv(uniforms.uSkyLight,fadeCave(lunar.moonlight>0?skyLight:atmosphere.light,[.76,.81,.91]));
         gl.uniform1f(uniforms.uArtQuality,renderPreset==='economy'?0:1);
       };
-      setTerrainUniforms(U);
+      setTerrainUniforms(baseColors?.uniforms??U);
       if(frame%12===0){
         canvas.dataset.skySunAltitude=String(atmosphere.elevation.toFixed(4));
         canvas.dataset.skySunScreen=JSON.stringify(sunScreen.map(v=>Number(v.toFixed(4))));
@@ -6603,7 +6618,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         }else gl.drawArrays(gl.TRIANGLES,0,count);
       };
       const drawInstancedRoof=part=>{
-        drawPack3RoofInstances(gl,roofInstanceGpu,part,program,instancedRoofDraws?null:setTerrainUniforms);
+        drawPack3RoofInstances(gl,roofInstanceGpu,part,terrainPass,instancedRoofDraws?null:setTerrainUniforms);
         instancedRoofDraws++;
       };
       let styledUniformsSet=false;
@@ -6625,7 +6640,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         }finally{
           gl.bindTexture(gl.TEXTURE_2D,previousTexture);
           gl.activeTexture(previousUnit);
-          gl.useProgram(program);
+          gl.useProgram(terrainPass);
         }
       };
       for(const [key,c] of chunks){
@@ -6727,7 +6742,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const mobDraw=mobRenderer.render(mobAcceptanceHidden?[]:visibleWorldActors(veilreachCamera.eye),{
           eye:veilreachCamera.eye,forward:veilreachCamera.forward,
           right:veilreachCamera.right,up:veilreachCamera.up,
-          aspect:w/h,light:skyLight,fog:s6Mood.fog,time:now/1000,restoreProgram:program
+          aspect:w/h,light:skyLight,fog:s6Mood.fog,time:now/1000,restoreProgram:terrainPass
         });
         canvas.dataset.mobActors=String(mobDraw.actors);
         canvas.dataset.mobDrawCalls=String(mobDraw.draws);
@@ -8680,6 +8695,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     skyVao=null; // Context owns invalid handles; initializeGpuPipeline rebuilds it.
     roofInstanceGpu=null;
     styledTerrainGpu=null;
+    economyTerrain=undefined;
     mobRenderer=null;
     caveFarGpu?.resetForLostContext();
     pack5Gpu?.invalidate();

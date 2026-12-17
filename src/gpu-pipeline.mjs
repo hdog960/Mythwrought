@@ -12,7 +12,7 @@ function compiledShader(gl,type,source){
   }
   return shader;
 }
-export function linkedProgram(gl,vs,fs){
+export function linkedProgram(gl,vs,fs,{attributeLocations}={}){
   const vertex=compiledShader(gl,gl.VERTEX_SHADER,vs);
   let fragment=null,program=null;
   try{
@@ -21,6 +21,9 @@ export function linkedProgram(gl,vs,fs){
     if(!program)throw Error('WebGL program allocation failed');
     gl.attachShader(program,vertex);
     gl.attachShader(program,fragment);
+    if(attributeLocations){
+      for(const [name,location] of Object.entries(attributeLocations))gl.bindAttribLocation(program,location,name);
+    }
     gl.linkProgram(program);
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))
       throw Error('WebGL program link failed: '+(gl.getProgramInfoLog(program)||'unknown error'));
@@ -33,6 +36,21 @@ export function linkedProgram(gl,vs,fs){
     if(fragment)gl.deleteShader(fragment);
   }
 }
+/** Keep the base-colors fragment path and reuse the existing terrain buffers. */
+export function buildEconomyTerrain(gl,{vertex,fragment,attributeLocations,uniformNames}){
+  const qualityUniform='uniform float uArtQuality;';
+  if(!fragment.includes(qualityUniform))throw Error('Missing terrain quality uniform');
+  const source=fragment.replace(qualityUniform,'const float uArtQuality = 0.0;');
+  const program=linkedProgram(gl,vertex,source,{attributeLocations});
+  try{
+    const uniforms=Object.fromEntries(uniformNames.map(name=>[name,gl.getUniformLocation(program,name)]));
+    return {program,uniforms};
+  }catch(error){
+    gl.deleteProgram(program);
+    throw error;
+  }
+}
+
 export function buildGpuPipeline(gl,{terrainVertex,terrainFragment,skyVertex,skyFragment,skyFragmentOverride,skyFragmentAppearance}){
   if(!gl||[terrainVertex,terrainFragment,skyVertex,skyFragment].some(v=>typeof v!=='string'||!v.length))
     throw Error('Invalid WebGL pipeline sources');

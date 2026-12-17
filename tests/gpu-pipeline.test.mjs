@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildGpuPipeline} from '../src/gpu-pipeline.mjs';
+import {buildEconomyTerrain,buildGpuPipeline} from '../src/gpu-pipeline.mjs';
 function mockGl({brokenShader=false,brokenLink=false,brokenBuffer=false}={}){
  let shaderNum=0,programNum=0,bufferNum=0,deletedShaders=0,deletedPrograms=0;
  const gl={
@@ -51,4 +51,20 @@ test('reinitialization fails closed if shader compile or link fails',()=>{
  assert.throws(()=>buildGpuPipeline(c.gl,shaderSources),/outline buffer allocation failed/);
  assert.equal(c.counts().deletedPrograms,2,'Partial pipelines left allocated');
  assert.throws(()=>buildGpuPipeline(null,shaderSources),/Invalid/);
+});
+
+
+test('Economy terrain links base colors at the existing mesh locations',()=>{
+ const {gl}=mockGl();
+ const events=[],sources=[];
+ gl.shaderSource=(_shader,source)=>sources.push(source);
+ gl.bindAttribLocation=(program,location,name)=>events.push([program,name,location]);
+ gl.linkProgram=program=>events.push([program,'link']);
+ const fragment='uniform float uArtQuality; void main(){ if(uArtQuality>.5){} }';
+ const result=buildEconomyTerrain(gl,{vertex:shaderSources.terrainVertex,fragment,uniformNames:['uFog'],
+   attributeLocations:{aPos:2,aColor:3,aUv:0,aMat:1}});
+ assert.deepEqual(sources,[shaderSources.terrainVertex,'const float uArtQuality = 0.0; void main(){ if(uArtQuality>.5){} }']);
+ assert.deepEqual(events,[[result.program,'aPos',2],[result.program,'aColor',3],[result.program,'aUv',0],
+   [result.program,'aMat',1],[result.program,'link']]);
+ assert.deepEqual(result.uniforms,{uFog:gl.getUniformLocation(result.program,'uFog')});
 });
