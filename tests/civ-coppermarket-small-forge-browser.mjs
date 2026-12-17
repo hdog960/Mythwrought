@@ -212,12 +212,12 @@ async function workerDiagnostics() {
       runtime: game.mobAcceptanceSnapshot(), settlement: game.ordinarySettlementStatus() };
   }, { identity, workerId, plot });
 }
-const worker = cold => wait(({ identity, workerId, cold }) => {
+const worker = (cold, minimumCycles = 1, timeout = 150000) => page.waitForFunction(({ identity, workerId, cold, minimumCycles }) => {
   const row = window.__mythwroughtTest.ordinaryVillageWorkday('blacksmith', identity.site);
   if (row?.id !== workerId || row.registrationRevision !== 1 || row.placementRevision !== 3 ||
-      !row.actor?.grounded || row.completedCycles < 1) return false;
+      !row.actor?.grounded || row.completedCycles < minimumCycles) return false;
   return (cold ? row.restored : row.intent === 'work-at-anvil') && row;
-}, { identity, workerId, cold });
+}, { identity, workerId, cold, minimumCycles }, { timeout }).then(handle => handle.jsonValue());
 
 async function readEconomy() {
   return page.evaluate(async ({ identity, workerId }) => {
@@ -293,7 +293,14 @@ try {
     for (const z of [1189, 1188, 1187, 1186, 1185]) await walkStockStop(page, [4160.5, 15.5, z + .5]);
     for (const x of [4161, 4162, 4163, 4164, 4165]) await walkStockStop(page, [x + .5, 15.5, 1185.5]);
   }
-  report.workAtAnvil = await worker(false).catch(async error => {
+  await aimStockVoxel(page, [workday.publicCell[0], Math.floor(workday.publicCell[1]) - 1, workday.publicCell[2]]);
+  report.firstAnvil = await worker(false, 0);
+  assert.ok(Math.hypot(...report.firstAnvil.actor.position.map((value, axis) => value - workday.route.at(-1)[axis])) < .18);
+  await phase('Verified the real grounded first anvil visit before completed delivery');
+  // Hosted rendering accumulated only 507 frames in 151 seconds during the
+  // prior proof. Observe the remaining physical return, rests and next anvil
+  // visit at the unchanged schedule before requiring delivered stock.
+  report.workAtAnvil = await worker(false, 1, 260000).catch(async error => {
     report.workdayEnd = await workerDiagnostics().catch(failure => ({ error: String(failure) }));
     throw error;
   });
