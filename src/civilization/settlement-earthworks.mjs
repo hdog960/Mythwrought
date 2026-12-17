@@ -33,6 +33,13 @@ export async function settlementEarthworksDigest(raw) {
   return Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, '0')).join('');
 }
 
+export function pinSnowSettlementDecoration(plan,snowS17) {
+  if(!issued.has(plan)||plan.version!==SETTLEMENT_PARCEL_EARTHWORKS_VERSION||plan.biome!=='snow'||
+     plan.classification!=='village'||plan.snowS17!==undefined||snowS17?.version!==1)
+    throw Error('Snow decoration requires an original fresh parcel plan');
+  return issuePlan({...plan,snowS17});
+}
+
 function layout([cx,cz], [width,depth], policy) {
   const {districts,frontage,trunk,branch}=policy;
   const roads=[], lots=[], core=new Map();
@@ -243,7 +250,8 @@ export async function restoreSettlementEarthworksPlan(raw, { seed, generator, si
      plan.generator!==generator||plan.site!==site||plan.biome!=='snow'||plan.classification!=='village'||
      !Array.isArray(plan.roads)||!plan.roads.length||!Array.isArray(plan.lots)||
      plan.lots.length<policy.minimum||plan.lots.length>2*policy.districts*policy.frontage||
-     !Array.isArray(plan.changes)||!plan.changes.length||plan.changes.length>policy.cells||JSON.stringify(plan)!==raw)
+     !Array.isArray(plan.changes)||!(plan.changes.length||plan.snowS17?.candidates?.length)||
+     plan.changes.length>policy.cells||JSON.stringify(plan)!==raw)
     throw Error('Saved settlement earthworks plan has an unsupported layout');
   const validRoad=road=>['trunk','branch'].includes(road?.kind)&&Array.isArray(road.cells)&&road.cells.length&&road.cells.every(pair);
   const validLot=lot=>pair(lot?.min)&&pair(lot.max)&&lotDimensions(lot.max.map((n,i)=>n-lot.min[i]))&&

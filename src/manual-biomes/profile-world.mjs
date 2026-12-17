@@ -345,6 +345,7 @@ export function validateFourRegionProfile(input,seed){
  */
 export class FourRegionWorld extends VoxelWorld{
   #authoredTerrain;
+  #snowGeologyBounds;
   #upperSource;
   #forestHarvests=new Map();
   #forestHarvestWitnesses=new WeakSet();
@@ -765,12 +766,7 @@ export class FourRegionWorld extends VoxelWorld{
     let cells=this._environmentTreeChunks.get(key);
     if(!cells){
       const needles=this._snowSource?new Set():null;
-      cells=environmentalTreesForChunk(cx,cz,this.seed,
-        (a,c)=>this._columnPlan(a,c),
-        (a,b,c)=>this._columnPlan(a,c).get(b)??this._environmentBaseline(a,b,c),
-        {experimentalEnchantedTrees:this.enchantedTreesEnabled,
-          candidateSiteBiomeCache:this._environmentCandidateSiteBiomes??null,
-          ...(this._snowSource?{snowTreeAtSite:this._snowSource.site,snowNeedles:needles}:{})});
+      cells=this.#readEnvironmentTreeChunk(cx,cz,needles,this.#authoredTerrain?.acceptSnowS17Candidate??null);
       this._environmentTreeChunks.set(key,cells);
       if(needles)this._snowNeedleChunks.set(key,needles);
       if(this._environmentTreeChunks.size>64){
@@ -780,6 +776,36 @@ export class FourRegionWorld extends VoxelWorld{
       }
     }
     return cells.get(worldKey(x,y,z))??BLOCK.AIR;
+  }
+  #readEnvironmentTreeChunk(cx,cz,needles,acceptSnowS17Candidate){
+    return environmentalTreesForChunk(cx,cz,this.seed,
+      (a,c)=>this._columnPlan(a,c),
+      (a,b,c)=>this._columnPlan(a,c).get(b)??this._environmentBaseline(a,b,c),
+      {experimentalEnchantedTrees:this.enchantedTreesEnabled,
+        candidateSiteBiomeCache:this._environmentCandidateSiteBiomes??null,
+        ...(this._snowSource?{snowTreeAtSite:this._snowSource.site,snowNeedles:needles,acceptSnowS17Candidate}:{})});
+  }
+  #freshSnowSurvey(){
+    if(this.profile.generator!==WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR||this.profile.version!==1||
+       this.#authoredTerrain||this.#snowGeologyBounds||this.edits.size||this.rotations.size)
+      throw Error('Snow source survey requires untouched native v120 terrain');
+  }
+  withSnowSettlementGeology(bounds,read){
+    this.#freshSnowSurvey();
+    const {minX,maxX,minZ,maxZ}=bounds;
+    if(![minX,maxX,minZ,maxZ].every(Number.isSafeInteger)||maxX<=minX||maxZ<=minZ||
+       maxX-minX>160||maxZ-minZ>160||typeof read!=='function')throw Error('Unbounded Snow geology survey');
+    this.#snowGeologyBounds={minX,maxX,minZ,maxZ};
+    try{
+      const result=read();
+      if(typeof result?.then==='function')throw Error('Snow geology survey must finish synchronously');
+      return result;
+    }finally{this.#snowGeologyBounds=undefined;}
+  }
+  inspectWholeSnowS17Candidates(cx,cz,visit){
+    this.#freshSnowSurvey();
+    if(![cx,cz].every(Number.isSafeInteger)||typeof visit!=='function')throw Error('Invalid Snow source inspection');
+    this.#readEnvironmentTreeChunk(cx,cz,new Set(),candidate=>{visit(candidate);return true;});
   }
   frostboundCanopyNeedles(cx,cz){
     if(!this._environmentTreeChunks)return [];
@@ -928,6 +954,8 @@ export class FourRegionWorld extends VoxelWorld{
        y===legacyHeight&&
        v6BiomeAt(x,z,this.seed)?.name==='desert')return 256;
     if(ground!==BLOCK.AIR||y<=legacyHeight)return ground;
+    const survey=this.#snowGeologyBounds;
+    if(survey&&x>=survey.minX&&x<survey.maxX&&z>=survey.minZ&&z<survey.maxZ)return ground;
     const existing=this._environmentTreeAt(x,y,z);
     if(existing!==BLOCK.AIR)return existing;
     if(usesMountainV8Terrain(this.profile.generator)){

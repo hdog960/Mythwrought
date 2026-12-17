@@ -1,7 +1,8 @@
-import { planSettlementEarthworks, restoreSettlementEarthworksPlan, settlementEarthworksColumn, settlementEarthworksDigest } from './settlement-earthworks.mjs';
+import { pinSnowSettlementDecoration, planSettlementEarthworks, restoreSettlementEarthworksPlan, settlementEarthworksColumn, settlementEarthworksDigest } from './settlement-earthworks.mjs';
 import { inspectTerrainPreparationCell } from './terrain-preparation-protection.mjs';
 import { originalSettlementBuildingCount } from './settlement-catalog-offer.mjs';
 import { assertAuthoredTerrainSlot, settlementEarthworksPlanKey } from '../persistence.mjs';
+import { inspectSnowParcelDecoration, openSnowParcelDecoration } from './settlement-snow-decoration.mjs';
 import { terrainHeight } from '../voxel.mjs';
 import {
   discoverProceduralSettlementSite, readSettlementPlotBearing, settlementBiomeAt, settlementRegionContains,
@@ -39,6 +40,28 @@ export function prepareSettlementEarthworksPreview(world, {
   });
 }
 
+export function prepareSnowEarthworksBeforeDecoration(world, options) {
+  const plan=world.base.withSnowSettlementGeology(options.bounds,()=>prepareSettlementEarthworksPreview(world,options));
+  if(!plan.ok)return plan;
+  try{
+    return pinSnowSettlementDecoration(plan,inspectSnowParcelDecoration(world,plan,options.bounds,options));
+  }catch(error){return {ok:false,reason:error.message};}
+}
+
+/** Recheck the finished native world, including all decoration still in it. */
+export function verifyDecoratedSnowEarthworks(world,plan) {
+  const [, , ,regionX,regionZ]=plan.site.split(':');
+  const site=discoverProceduralSettlementSite(world,Number(regionX),Number(regionZ));
+  if(site?.id!==plan.site||site.biome!==plan.biome||site.classification!==plan.classification)
+    return {ok:false,reason:'ordinary-site-required',at:[Number(regionX),Number(regionZ)]};
+  for(const [z,min,max] of plan.snowS17.rows)for(let x=min;x<max;x++){
+    const bearing=readSettlementPlotBearing(world,x,z,settlementBiomeAt(x,z,world.seed));
+    if(!bearing||bearing.water||bearing.topY!==plan.targetY)
+      return {ok:false,reason:'final-dry-bearing',at:[x,z]};
+  }
+  return {ok:true};
+}
+
 /** Pin the independently rebuilt plan before opening an opted-in disposable save.
  * The descriptor is supplied explicitly to the normal world loader on every reopen.
  */
@@ -62,9 +85,10 @@ function describeEarthworksSource(plan,sha256,column) {
     entry?.canonicalId===lot.source.canonicalId&&entry.sourceVersion===lot.source.sourceVersion&&turns===lot.source.turns&&
       min[0]>=lot.min[0]&&min[2]>=lot.min[1]&&max[0]<=lot.max[0]&&max[2]<=lot.max[1] :
     inParcel(min[0],min[2],lot)&&inParcel(max[0]-1,max[2]-1,lot));
+  const acceptSnowS17Candidate=openSnowParcelDecoration(plan);
   return Object.freeze({version:3,kind:'settlement-earthworks-preview',seed,generator,
     sites:Object.freeze([Object.freeze({site,sha256})]),get:(x,y,z)=>column(x,z)?.get(y),
-    permitsTerrain,permitsLot,permitsRoad});
+    permitsTerrain,permitsLot,permitsRoad,...(acceptSnowS17Candidate&&{acceptSnowS17Candidate})});
 }
 
 export async function readSavedSettlementEarthworks(storage,profile) {

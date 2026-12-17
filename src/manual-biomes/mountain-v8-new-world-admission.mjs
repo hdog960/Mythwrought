@@ -7,7 +7,8 @@ import {DEFAULT_WORLD_SEED,SELECTED_SEED_KEY,worldSeedFromText,worldSlotKey} fro
 import {saveFingerprint,saveWorldSafe,settlementEarthworksPlanKey} from '../persistence.mjs';
 import {VAULT_DB,VAULT_STORE} from '../vault.mjs';
 import {MIRROR_DB,MIRROR_STORE} from '../mirror.mjs';
-import {M8_MOUNTAIN_GENERATOR,openAdmittedFourRegionWorld,validateFourRegionProfile} from './profile-world.mjs';
+import {FourRegionWorld,M8_MOUNTAIN_GENERATOR,openAdmittedFourRegionWorld,validateFourRegionProfile} from './profile-world.mjs';
+import {Pack2LiveWorld} from '../pack2-world.mjs';
 import {BIOME_PROFILE_SUFFIX,bindNewAuthoredTerrainSlot,isUnclaimedWorldSeed,readFourRegionProfile,worldStorageKeySeed} from './profile-storage.mjs';
 import {mountainV8Storage,setMountainV8Active,V8_ACTIVE_KEY,V8_STORAGE_PREFIX} from './mountain-v8-isolated-storage.mjs';
 import {openM2World,planM2WorldChoice,saveM2World,inspectM2WorldExport,exportM2World} from './m2-runtime-bridge.mjs';
@@ -140,16 +141,31 @@ export async function createMountainV8CandidateWorld(seedText,{
       if(plan?.ok!==true)throw Error('Snow earthworks refused ('+(plan?.reason??'plan-unavailable')+
         (plan?.at?' at '+plan.at.join(', '):'')+')');
       if(plan.seed!==seed||plan.generator!==generator||plan.biome!=='snow'||plan.classification!=='village'||
-         plan.version!==2||!plan.changes?.length||JSON.stringify(world.save())!==before)
+         plan.version!==2||!(plan.changes?.length||plan.snowS17?.candidates?.length)||JSON.stringify(world.save())!==before)
         throw Error('Staged Snow earthworks requires a nonempty plan from untouched terrain');
-      const [{settlementEarthworksDigest},{openSettlementEarthworksSource}]=await Promise.all([
+      const [{settlementEarthworksDigest},{openSettlementEarthworksSource,verifyDecoratedSnowEarthworks}]=await Promise.all([
         import('../civilization/settlement-earthworks.mjs'),import('../civilization/settlement-earthworks-preview.mjs')]);
       planBytes=JSON.stringify(plan);
       const sha256=await settlementEarthworksDigest(planBytes);
       source=await openSettlementEarthworksSource(plan,sha256);
-      if(plan.changes.some(([x,z,cells])=>cells.some(([y,,prior])=>world.get(x,y,z)!==prior)))
+      const differences=[];
+      for(const [x,z,cells] of plan.changes)for(const [y,,prior] of cells){
+        const actual=world.get(x,y,z);
+        if(actual!==prior)differences.push([x,y,z,prior,actual]);
+      }
+      const sourceMatches=!differences.length||plan.snowS17&&world.withSnowSettlementGeology(plan.snowS17.bounds,()=>{
+        const discarded=new Map(plan.snowS17.candidates.flatMap(({cells})=>cells.map(([x,y,z,id])=>[[x,y,z].join(','),id])));
+        return differences.every(([x,y,z,prior,actual])=>world.get(x,y,z)===prior&&
+          discarded.get([x,y,z].join(','))===actual);
+      });
+      if(!sourceMatches)
         throw Error('Staged Snow earthworks does not match the untouched terrain');
       profile=validateFourRegionProfile({...profile,version:2,settlementEarthworks:{version:1,site:plan.site,sha256}},seed);
+      if(plan.snowS17){
+        const checked=new Pack2LiveWorld(new FourRegionWorld(seed,profile,{authoredTerrain:Object.freeze({...source,planBytes})}));
+        const result=verifyDecoratedSnowEarthworks(checked,plan);
+        if(!result.ok)throw Error('Decorated Snow earthworks refused ('+result.reason+' at '+result.at.join(', ')+')');
+      }
       if((await inspectMountainV8OptionalSeed(seed,factory)).claimed)
         throw Error('Existing Vault/Mirror snapshot claims the prepared seed');
       assertLocalUnused(storage,seed);

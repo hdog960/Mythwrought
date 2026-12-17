@@ -449,3 +449,82 @@ test('an opted-in terrain pin cannot preview a different ordinary region',async(
   assert.deepEqual(await prepareProceduralSettlementRegion({getWorld:()=>world,regionX:1,regionZ:0,
     verifyWriteAuthority(){throw Error('unexpected owner claims');}}),{ok:false,state:'earthworks-preview-scope'});
 });
+
+test('only whole authenticated S17 trees may be excluded from a bounded Snow footprint',async t=>{
+  const {openAdmittedFourRegionWorld,FourRegionWorld}=await import('../src/manual-biomes/profile-world.mjs');
+  const {inspectSnowParcelDecoration,openSnowParcelDecoration}=await import('../src/civilization/settlement-snow-decoration.mjs');
+  const {readSettlementPlotBearing}=await import('../src/civilization/site-discovery.mjs');
+  const {Pack2LiveWorld}=await import('../src/pack2-world.mjs');
+  const {chunkCoord}=await import('../src/voxel.mjs');
+  const seed=1184566856, generator=input.generator, point=[451,10,-1232];
+  const base=openAdmittedFourRegionWorld(seed,generator,{
+    allowRotatedStairFallback:false,allowSurveyedFrontierFallback:false,
+  });
+  const world=new Pack2LiveWorld(base);
+  const before=JSON.stringify(base.save());
+  const bounds={minX:384,maxX:528,minZ:-1312,maxZ:-1168};
+  const chunkOf=([x,,z])=>[chunkCoord(x),chunkCoord(z)].join(',');
+  const holdout=new Map();
+  for(let cz=chunkCoord(bounds.minZ);cz<=chunkCoord(bounds.maxZ-1);cz++)
+    for(let cx=chunkCoord(bounds.minX);cx<=chunkCoord(bounds.maxX-1);cx++){
+      base.inspectWholeSnowS17Candidates(cx,cz,tree=>{
+        holdout.set([tree.tx,tree.tz].join(','),tree);
+      });
+    }
+  const known=holdout.get('56,-154');
+  assert.deepEqual(known.root,[451,6,-1229]);
+  assert.equal(known.cells.length,78);
+  assert.equal(world.get(...point),407);
+  assert.equal(readSettlementPlotBearing(world,point[0],point[2],'snow'),null);
+  assert.throws(()=>base.withSnowSettlementGeology(bounds,()=>{
+    assert.deepEqual(readSettlementPlotBearing(world,point[0],point[2],'snow'),{topY:6,id:279});
+    throw Error('restore stock reading');
+  }),/restore stock reading/);
+  assert.equal(world.get(...point),407);
+  // This canopy column at the separate ordinary Village is still occupied by
+  // its own source when the S17 planner reads geology.
+  const otherBounds={minX:1897,maxX:2057,minZ:2601,maxZ:2737};
+  assert.equal(world.get(1927,13,2619),406);
+  base.withSnowSettlementGeology(otherBounds,()=>{
+    assert.equal(world.get(1927,13,2619),406);
+    assert.equal(readSettlementPlotBearing(world,1927,2619,'snow'),null);
+  });
+  const inside=([x,,z])=>x>=bounds.minX&&x<bounds.maxX&&z>=bounds.minZ&&z<bounds.maxZ;
+  const seam=[...holdout.values()].find(({cells,root})=>inside(root)&&cells.every(inside)&&
+    new Set(cells.map(chunkOf)).size>1&&cells.every(([x,y,z,id])=>world.get(x,y,z)===id));
+  assert.ok(seam,'pre-cutover terrain must include a genuine native tree spanning two chunks');
+  const [seamX,,seamZ]=seam.cells.find(cell=>chunkOf(cell)!==chunkOf(seam.root));
+  const site='civ:surface-v1:1184566856:0:-2';
+  // Minimal footprint for a source regression. No settlement or lot is granted.
+  const shape={seed,generator,site,biome:'snow',classification:'village',lots:[],
+    roads:[{cells:[[point[0],point[2]],[seamX,seamZ]]}]};
+  const knownEmptyOwners=['manual14','pack3','pack5'];
+  const inspect=reservedAt=>inspectSnowParcelDecoration(world,shape,bounds,{knownEmptyOwners,reservedAt});
+  assert.throws(()=>inspect(()=>undefined),/unknown-reservation/);
+  assert.throws(()=>inspect((x,y,z)=>[x,y,z].join(',')===point.join(',')),/\(reserved\)/);
+  const snowS17=inspect(()=>false);
+  assert.ok(snowS17.candidates.some(tree=>tree.tx===seam.tx&&tree.tz===seam.tz));
+  const plan={...shape,snowS17};
+  const accept=openSnowParcelDecoration(plan);
+  assert.equal(accept(known),false);
+  assert.equal(accept(seam),false);
+  assert.throws(()=>openSnowParcelDecoration({...plan,snowS17:{...snowS17,rows:[]}}),/Invalid saved Snow decoration mask/);
+  assert.throws(()=>accept({...known,cells:[...known.cells].reverse()}),/Unreviewed native Snow candidate/);
+  const kept=[...holdout.values()].find(tree=>!snowS17.candidates.some(c=>c.tx===tree.tx&&c.tz===tree.tz)&&
+    tree.cells.every(([x,y,z,id])=>world.get(x,y,z)===id));
+  assert.ok(kept);
+  assert.equal(accept(kept),true);
+
+  const source=Object.freeze({seed,generator,get:()=>undefined,acceptSnowS17Candidate:accept});
+  const checked=new Pack2LiveWorld(new FourRegionWorld(seed,base.generationProfile,{authoredTerrain:source}));
+  // Query opposite sides of the real chunk seam first, then verify every whole candidate cell.
+  assert.equal(checked.get(...seam.cells.find(cell=>chunkOf(cell)===chunkOf(seam.root)).slice(0,3)),0);
+  assert.equal(checked.get(...seam.cells.find(cell=>chunkOf(cell)!==chunkOf(seam.root)).slice(0,3)),0);
+  for(const tree of [known,seam])for(const [x,y,z] of tree.cells)assert.equal(checked.get(x,y,z),0);
+  for(const [x,y,z,id] of kept.cells)assert.equal(checked.get(x,y,z),id);
+  assert.deepEqual(readSettlementPlotBearing(checked,point[0],point[2],'snow'),{topY:6,id:279});
+  assert.equal(JSON.stringify(base.save()),before);
+  assert.equal(JSON.stringify(checked.save()),before);
+  t.diagnostic(JSON.stringify({knownCells:known.cells.length,seamCells:seam.cells.length,
+    seamChunks:[...new Set(seam.cells.map(chunkOf))],keptCells:kept.cells.length}));
+});

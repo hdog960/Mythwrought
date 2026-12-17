@@ -148,6 +148,14 @@ function inspectNaturalCell(world, at, action, { reservedAt = null, knownEmptyOw
   }
 }
 
+/** Check an exact cell drawn from a whole native Snow candidate. The source
+ * inspector still owns candidate identity, completeness, and the bounded mask.
+ */
+export function inspectSnowS17SourceCell(world, at, id, options) {
+  return inspectNaturalCell(world, at, 'cut', options, material =>
+    id === undefined ? isOrdinarySolid(material) : material === id);
+}
+
 /** Only complete native two-cell meadow plants are removable through this placement path. */
 export function inspectSettlementVegetation(world, stemAt, options) {
   const stem = inspectNaturalCell(world, stemAt, 'cut', options, id => ordinaryVegetation.has(id));
