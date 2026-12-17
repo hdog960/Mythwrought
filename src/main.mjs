@@ -162,6 +162,7 @@ import {readMountedArchipelagoInscription} from './veilreach-expansion/frontier-
 import {worldGeneratorForArchipelagoBotany} from './veilreach-expansion/frontier-botany-catalog.mjs';
 import {worldGeneratorForArchipelagoForest} from './veilreach-expansion/frontier-forest-catalog.mjs';
 import {ROOT_ARCHIVIST_LORE} from './world-ascension/aetherwilds-archivist-lore.mjs';
+import {aetherheartLedger} from './duplicative-rpg/aetherheart-receipt.mjs';
 import {observeAetherwildsPedestal,openPrivateAetherwildsRelic,privateAetherwildsRodStatus} from './world-ascension/aetherwilds-relic-claim.mjs';
 import {isAetherwildsRecipeOre} from './world-ascension/aetherwilds-ore.mjs';
 import {aetherwildsRodFootprint,aetherwildsRodPair,aetherwildsRodVertices,observeAetherwildsRodAnchor} from './world-ascension/aetherwilds-rod.mjs';
@@ -4163,6 +4164,63 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     },
     closeOwner:()=>void templeOwnerPromise?.then(owner=>owner.close(),()=>{}),
   }):null;
+  function mountTemporalPedestal() {
+    const source=world,site=source.base?.aetherwildsGatewaySite;
+    if(!temporalSlot||!site?.artifactEligible)return null;
+    const lifetime=temporalSlot.session.player.id;
+    const current=()=>source===world&&temporalSlot.session.player.id===lifetime&&!storageReadOnly&&!temporalReset;
+    const readRevision=createMobSourceRevision(source);
+    const resident=(x,y,z)=>temporalView.hasColumn(x,z)&&
+      chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y)));
+    const observe=()=>current()&&temporalSlot.health>0&&!nativeDimension?
+      observeAetherwildsPedestal(source,shrinePlayer(),eye(),facing(),resident,readRevision):null;
+    const readPedestal=()=>temporalSlot.inputBlocked?null:observe();
+    let opening=null,closed=false;
+    const openOwner=()=>opening??=openPrivateAetherwildsRelic({indexedDB:databaseFactory,site,
+      seed:source.seed,generation:source.base.generationProfile.generator,readPedestal,
+      readSettlingPedestal:observe,verifyWriter:()=>!closed&&current(),temporalCapture:temporalSlot})
+      .catch(error=>{opening=null;throw error;});
+    const controls=document.createElement('div'),button=document.createElement('button');
+    controls.className='world-context-actions';
+    controls.hidden=true;
+    button.type='button';
+    button.className='action';
+    controls.append(button);
+    canvas.parentElement.append(controls);
+    button.onclick=async event=>{
+      if(!readPedestal())return;
+      button.disabled=true;
+      try{
+        const result=await (await openOwner()).claim();
+        if(!current()||closed)return;
+        message(result.ok?(result.replayed?'Aetherheart already collected':'Collected Aetherheart'):
+          'The pedestal must be reached to claim its relic.');
+      }catch{if(current()&&!closed)message('The Aetherheart could not be recorded. Try again.');}
+      finally{
+        button.disabled=false;
+        if(!closed&&event.detail>0)canvas.focus({preventScroll:true});
+      }
+    };
+    if(temporalSlot.hasOwnerCheckpoint(aetherheartLedger))void openOwner().catch(()=>{
+      if(current()&&!closed)message('The Aetherheart record could not be reopened.');
+    });
+    return {
+      refresh(){
+        controls.hidden=!readPedestal();
+        if(!controls.hidden){
+          const label=temporalSlot.session.canonicalRevision(aetherheartLedger)?'Inspect pedestal':'Claim Aetherheart';
+          if(button.textContent!==label)button.textContent=label;
+        }
+      },
+      close(){
+        closed=true;
+        controls.remove();
+        void opening?.then(owner=>owner.close(),()=>{});
+      },
+    };
+  }
+  const temporalPedestal=mountTemporalPedestal();
+
   let relicRuntime=null,relicRuntimeWorld=null;
   function syncRelicRuntime(){
     if(!loopback||!isolatedMountain||relicRuntimeWorld===world)return;
@@ -5110,6 +5168,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     };
   }
   window.addEventListener('pagehide',()=>{
+    temporalPedestal?.close();
     relicRuntime?.close();
     relicRuntime=null;
     relicRuntimeWorld=null;
@@ -6251,6 +6310,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     redwashCommerceView?.update(help.hidden&&!exploration.isOpen()&&!document.hidden&&!graphicsLost);
     if(!temporalSlot)syncRelicRuntime();
     relicRuntime?.refresh(dt);
+    temporalPedestal?.refresh();
     if(nativeDimension){
       stockTemple?.update();
       if(!document.hidden&&!graphicsLost){

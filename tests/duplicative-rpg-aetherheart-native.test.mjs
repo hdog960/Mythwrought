@@ -72,12 +72,18 @@ test('the original Aetherheart is recovered and replayed independently of the ne
     const capture = slot;
     const { world, session } = capture, { base } = world;
     const lifeDB = duplicativeLifePorts(storage, indexedDB, seed, session.player.id).indexedDB;
+    const observe = () => {
+      const { pose, dimension } = session.player;
+      const resident = session.view('overworld').hasColumn;
+      return dimension === 'overworld' && readGroundedPedestal(world, pose, (x, _y, z) => resident(x, z));
+    };
     return openPrivateAetherwildsRelic({ indexedDB: lifeDB, site: base.aetherwildsGatewaySite, seed, generation,
       temporalCapture: capture, verifyWriter: () => capture === slot,
-      readPedestal() {
-        const { pose, dimension } = session.player;
-        const resident = session.view('overworld').hasColumn;
-        return dimension === 'overworld' && readGroundedPedestal(world, pose, (x, _y, z) => resident(x, z));
+      readPedestal: () => capture.inputBlocked ? null : observe(),
+      readSettlingPedestal(request) {
+        assert.equal(capture.authorizesOwnerRead(aetherheartLedger, request), true);
+        assert.equal(capture.authorizesOwnerRead(aetherheartLedger, { ...request, attemptId: 'different' }), false);
+        return observe();
       } });
   }
   const ownsHeart = id => slot.session.actorState(id)?.inventory.get('aetherheart');

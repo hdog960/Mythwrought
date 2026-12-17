@@ -60,17 +60,19 @@ export function observeAetherwildsPedestal(world, player, eye, facing, resident,
 }
 
 export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readPedestal, verifyWriter,
-  generation = WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, oreHost, rodHost, healthHost, temporalCapture }) {
+  generation = WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, oreHost, rodHost, healthHost, temporalCapture, readSettlingPedestal }) {
   if (!isAetherwildsRelicGenerator(generation)) throw new Error('Unsupported Aetherwilds relic generation');
-  if (temporalCapture && (oreHost || rodHost || healthHost || temporalCapture.session?.original?.seed !== seed ||
+  if (temporalCapture && (typeof readSettlingPedestal !== 'function' || oreHost || rodHost || healthHost ||
+      temporalCapture.session?.original?.seed !== seed ||
       temporalCapture.session.original.generator !== generation ||
       temporalCapture.world.base?.aetherwildsGatewaySite !== site))
     throw new Error('Duplicative RPG requires the current lifetime’s original pedestal owner');
   const scope = { worldId: 'world:' + seed, profileId: 'private-aetherwilds', generation };
   const lifetime = temporalCapture?.session.player.id;
   const current = () => verifyWriter() === true && (lifetime === undefined || temporalCapture.session.player.id === lifetime);
-  const observe = () => {
-    const at = current() ? readPedestal() : null;
+  const observe = request => {
+    const at = !current() ? null : temporalCapture && request && temporalCapture.authorizesOwnerRead(aetherheartLedger, request) ?
+      readSettlingPedestal(request) : readPedestal();
     return at?.site === site ? at : null;
   };
   const evidence = revision => JSON.stringify({ siteId: site.id, pedestal: site.pedestal, revision });
@@ -87,7 +89,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
       request.sourceRevision === 'terrain:' + at.revision && request.evidence === installEvidence(at.revision);
   }
   const matches = (request, expectedSource, attemptId) => {
-    const at = observe();
+    const at = observe(request);
     return at && request.source === expectedSource && request.attemptId === attemptId &&
       request.sourceRevision === 'terrain:' + at.revision && request.evidence === evidence(at.revision) ? at : null;
   };
