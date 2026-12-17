@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "2cfbca07fbd2576390ec08141ea3eecf298ab467",
+  "head": "883538d56128f328a2e7fb8e9f7fc77276a99242",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,35 +48,33 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Qualify five originals at their exact signed v120 sites",
+  "phase": "Qualify Saffroncup at the exact signed v120 Eastern Town",
   "session": "business-20261215-alpha-88692bd7-1308-01",
   "operator": "business",
-  "done": "Approved Mirage (Sunford residence/workday), Garden-Court (Hazelspan treatment), Duneflute (staffed ledger/marker), Willowcue (Brookmere theater marker) and Ochreshade (both authored shelter stalls) in their exact reviewed scopes. The isolated stock proofs retained receipts with origin stopped. v1344 seals 1527 source assets. The existing 210 general rows remain byte-identical, with 1305 pending Alpha and 1515 Beta-deferred. Ten reviewed site qualifications cover nine distinct originals. Strict ordinary count is 22/150 (18 Villages, 3 Towns, 1 City; 7 combinations, 12 independent seeds).",
-  "blocker": "Recorder failed its separate 1358 job. Physical iPhone and creator release authorization are open. Saffroncup has complete private v120 installed purchase, exact Save/cold and visual proof. Its scoped canonical intake still needs the guarded receiving checkpoint.",
-  "remaining": "All wider eligibility gates remain open for these exact-site decisions. Duneflute needs an occupied current Town before-image for wider use. Ochreshade was qualified one animal per separate profile at this exact site. Highfetter still needs a lawful signed Mountain Town lot with installed shelter evidence. Duplicative RPG long-history performance, genuine Recorder and physical iPhone remain separate release gates.",
-  "next": "Review and receive the separate exact v120 Saffroncup candidate after this checkpoint clears required verification. Apply-check the authenticated private patch against the receiving code, verify the legacy v55 control and the exact stock paid journal on the sealed scope, and preserve 16 plots and 1245 pavers. Decide exact-site scope without repeating the unchanged purchase or crediting a general offer.",
+  "done": "Received Saffroncup Shade Tavern at seed -1247 region [2,3] only. The ordinary Town owner verifies the exact source pose [1926,13,2734] turn 0 and the original placement/paving pair before opening its staffed ledger and Trade. The retained v1345 build is byte-identical across all 1527 manifest assets. One 120-coin Dry Twig purchase, Settings Save, and separate stopped-origin Chromium recovered the exact paid journal. Preserved the five 1359 decisions, all 210 general rows, and 22/150 strict settlements. The exact-site ledger now has 11 qualifications across 10 distinct originals.",
+  "blocker": "The separate Recorder workflow 49995856823 for checkpoint 1359 failed. Physical iPhone acceptance and creator release authorization are open.",
+  "remaining": "Saffroncup general production admission, the larger Town qualification, and Residential's separately scoped Mirage work are outside this decision. Preserve the physical iPhone gate and obtain creator release authorization separately.",
+  "next": "Use the exact Saffroncup decision and its committed reports as restricted evidence. Keep the Residential lane isolated while it locates genuine ordinary Mirage lots and bring only independently qualified changes back through the canonical one-writer process.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node --test tests/civ-reviewed-v120-site-intake.test.mjs",
-    "node --test tests/pack5-integration-live.test.mjs tests/pack5-mixed-settlement-stress.test.mjs tests/pack5-mixed-visibility.test.mjs",
-    "node --test tests/civ-alpha-1515-scope.test.mjs tests/ci/nonblock-cache-manifest.test.mjs",
-    "node scripts/ci/build-stage-cache-manifest.mjs --check",
-    "Actual signed scope, stock movement/action, ordinary Settings Save and separate Chromium process with origin ECONNREFUSED by original. See evidence README. Willowcue focused 64.728s; Ochreshade rest-stall 91.021s; quiet-stall resumed cold 29.399s after the initial out-of-residency wait.",
-    "Predecessor 1358 GitHub verification 49990104539 completed success on exact head 62e6742afbe8baf046c42d3c2f1b71eb25562d8d. Recorder run 49990104540 completed failure separately."
+    "node --test tests/civ-saffroncup-reviewed-site.test.mjs",
+    "node scripts/ci/build-stage-cache-manifest.mjs --check; manifest byte compare with retained exact v1345; SHA-256 b1f50a8c6da61575f076b3519b7204e97a94d95d2e0bf16a786039a79f4c02ee",
+    "Authenticated unchanged v1345 evidence: 120-coin Dry Twig action at revision 5, byte-identical paid/Settings Save/independently cold-opened revision 6 journal, ECONNREFUSED at origin, exterior readback preserved exact paid journal; 65.590 s installed. Original native v55 control retained.",
+    "General approval assets and the five published 1359 decisions and Residential-specific files compared byte-identical to checkpoint 1359. No Residential tests repeated.",
+    "Predecessor 1359 required GitHub verification 49995856831 finished successfully on exact head bcf6f1a6c021673b1cd5af67dc59c3d2b36e3bd2. The separate Recorder run 49995856823 completed with failure."
   ],
   "files": [
     "docs/civilization/PRODUCTION_CRITICAL_PATH.md",
-    "docs/developer-checkpoints/evidence/2026-12-16/reviewed-v120-sites/README.md",
-    "docs/developer-checkpoints/evidence/2026-12-16/reviewed-v120-sites/decisions.json.gz",
-    "tests/civ-reviewed-v120-site-intake.test.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-17/saffroncup-eastern-town/decision.json",
+    "docs/developer-checkpoints/evidence/2026-12-17/saffroncup-eastern-town/README.md",
+    "tests/civ-saffroncup-reviewed-site.test.mjs",
     "nonblock-stage-assets.json"
   ],
   "recovery": [
-    "docs/developer-checkpoints/evidence/2026-12-16/reviewed-v120-sites/mirage-partitions.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-16/reviewed-v120-sites/willowcue-stock.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-16/reviewed-v120-sites/ochreshade-quiet-stall.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-16/reviewed-v120-sites/ochreshade-rest-stall.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-12/v570-eastern-town-native-stage.json.gz",
-    "Saffroncup private v1345 receiving packet SHA-256 3601fba5edf5389530ba1435bec4361ae11dfbd27f6f951bcb92bea8cda396ef. Exact stock journal proof SHA-256 34e0df17b41632af86d9423f71e63280370957ad3052d62208f1207fe8372f00. The separate local proof completed in 65.590 seconds. The checked patch SHA-256 is b65e933780d4f885fca366127e0a4297a981c11d4ddebb2be177457a6841020a."
+    "docs/developer-checkpoints/evidence/2026-12-17/saffroncup-eastern-town/stages.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-17/saffroncup-eastern-town/stock-report.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-17/saffroncup-eastern-town/exterior-and-journal.json",
+    "docs/developer-checkpoints/evidence/2026-12-17/saffroncup-eastern-town/native-v55.json",
+    "Private receiving packet SHA-256 3601fba5edf5389530ba1435bec4361ae11dfbd27f6f951bcb92bea8cda396ef. Paid journal SHA-256 bbeac1d5e51b32c76bb13d2b4fb448354cdd81e64e4b98f9907efb9dae9a36fa."
   ]
 }
