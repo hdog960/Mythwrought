@@ -203,8 +203,26 @@ export async function recoverNewReviewedSettlement(host) {
   } });
 }
 
+const reviewedV120SitePairs = new Map([
+  ['civ:surface-v1:180:3:3', [180,
+    '83ee56081db7836378471072ea4a33c3fa3612aa2af452403fefa8d4af561289',
+    '231476c362d96083088afad6bb5622f718ebffa500ae3bee393365c70431545d']],
+  ['civ:surface-v1:27193:-2:-4', [27193,
+    'b6b7c16eefa8971e6a97068a6b06b61865775d0922fae48be470ca2053232946',
+    '83f096a07342b5b7d737628944ea52b43e7f330b74c5f669f7eaa6318043c338']],
+  ['civ:surface-v1:180:4:-2', [180,
+    '6fdd9381d181c61f8596097be85fb3a65c3b670efc47f927728df71b3f2d098f',
+    '9ce7a6c5f66e8eef67a0df594ab0e92e38ca482ef25e6199287be3fd4c96198b']],
+]);
+
 export async function readReviewedSettlementReceipts({ indexedDB, seed, generator, site, verifyCurrent }) {
   if (!verifyCurrent()) return null;
+  const pair = generator === 'mythwrought-world-ascension-v120' && reviewedV120SitePairs.get(site);
+  if (pair && pair[0] === seed) {
+    return readScopedReceipts(indexedDB, {
+      scope: { seed, generator, site }, placementSha256: pair[1], pavedStageSha256: pair[2],
+    }, verifyCurrent);
+  }
   const catalogs = reviewedSettlementsFor(seed, generator) ?? [];
   const alternate = site ? alternateSettlementsFor(seed, generator) : [];
   for (const catalog of site ? [...catalogs, ...alternate] : catalogs.slice(0, 1)) {

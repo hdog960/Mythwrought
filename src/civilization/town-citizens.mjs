@@ -193,7 +193,8 @@ async function openReviewedProceduralSnowResidents(ports, receipts) {
 }
 
 async function openAlternateReviewedTownResidents(ports, seed, generator) {
-  if (seed !== 27193 || generator !== WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR) return null;
+  const currentGardenCourt = generator === 'mythwrought-world-ascension-v120';
+  if (seed !== 27193 || !currentGardenCourt && generator !== WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR) return null;
   const authority = await readReviewedServiceAuthority(ports, { seed, generator, site: 'civ:surface-v1:27193:-2:-4' });
   if (!authority) return null;
   const [{ review }, { temperateTownHomes }, { openReviewedSettlementResidents },
@@ -209,7 +210,9 @@ async function openAlternateReviewedTownResidents(ports, seed, generator) {
   };
   const [residents, library, clinic] = await Promise.all([
     openReviewedSettlementResidents(residentPorts, authority.receipts,
-      { review, homes: temperateTownHomes, displayName: 'Temperate Town Resident', biome: 'plains' }),
+      { review: currentGardenCourt ? { ...review, scope: authority.receipts.scope,
+          placementSha256: authority.receipts.placementSha256, pavedStageSha256: authority.receipts.pavedStageSha256 } : review,
+        homes: temperateTownHomes, displayName: 'Temperate Town Resident', biome: 'plains' }),
     openReviewedTemperateTownLibrary(residentPorts, authority.receipts).catch(() => null),
     openReviewedTemperateClinic(residentPorts, authority.receipts).catch(() => null),
   ]);

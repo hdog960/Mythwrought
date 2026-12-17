@@ -9,7 +9,14 @@ import { openWorkplaceCitizen } from './workplace-citizen.mjs';
 
 const canonicalId = 'r4:healers-house:temperate:medium:01';
 const sourceVersion = '95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e';
+const currentTownReview = {
+  ...townReview,
+  scope: { ...townReview.scope, generator: 'mythwrought-world-ascension-v120' },
+  placementSha256: 'b6b7c16eefa8971e6a97068a6b06b61865775d0922fae48be470ca2053232946',
+  pavedStageSha256: '83f096a07342b5b7d737628944ea52b43e7f330b74c5f669f7eaa6318043c338',
+};
 const reviewedClinics = [
+  { review: currentTownReview, healerId: 'citizen:temperate-town:27193:-2:-4:garden-court-healer' },
   { review: townReview, healerId: 'citizen:temperate-town:27193:-2:-4:garden-court-healer' },
   { review: cityReview, healerId: 'citizen:temperate-city:-88:3:1:garden-court-healer' },
 ];

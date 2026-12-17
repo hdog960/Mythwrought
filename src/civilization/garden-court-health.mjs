@@ -12,12 +12,14 @@ const reviewedWards = new Map([
   [town.scope.site, { scope: temperateHealthScope, namespace: 'temperate-town' }],
   [city.scope.site, { scope: temperateCityHealthScope, namespace: 'temperate-city' }],
 ]);
+const currentTownScope = healthScope({ scope: { ...town.scope, generator: 'mythwrought-world-ascension-v120' } }, 'temperate-town');
 const actorId = 'ordinary-player';
 
-export async function openGardenCourtHealth({ indexedDB, site = town.scope.site, createTreatment, readTreatment,
+export async function openGardenCourtHealth({ indexedDB, site = town.scope.site, generator, createTreatment, readTreatment,
   isCurrent, isPatientPresent, ...ports }) {
-  const ward = reviewedWards.get(site);
-  if (!ward) return null;
+  const ward = site === town.scope.site && generator === currentTownScope.profileId ?
+    { scope: currentTownScope, namespace: 'temperate-town' } : reviewedWards.get(site);
+  if (!ward || generator !== undefined && ward.scope.profileId !== generator) return null;
   const { scope, namespace } = ward;
   const isPresent = state => state.settlement === site && isCurrent() && isPatientPresent();
   const treatment = createTreatment({ scope, actorId, isPresent });

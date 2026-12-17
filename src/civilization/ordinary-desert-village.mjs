@@ -16,6 +16,7 @@ import { originalRegionalInns } from './original-regional-inns.mjs';
 import { originalScreeledgeBath } from './original-screeledge-bath.mjs';
 import { hasOriginalSunbarterMarket, openOriginalSunbarterMarketStaff } from './original-sunbarter-market.mjs';
 import { readVillageCohortPlacements } from './placement-stage.mjs';
+import { openReviewedOchreshadeShelter } from './reviewed-ochreshade-shelter.mjs';
 import { openFrostfoldFrostmug } from './reviewed-frostfold-frostmug.mjs';
 import { frostfoldWhitehookPaversIntact, includesWhitehookProvision,
   matchesFrostfoldWhitehookReceipts } from './reviewed-frostfold-whitehook.mjs';
@@ -115,6 +116,14 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
   const classification = settlementClassForSite(scope.site);
   const receipts = { scope, placement, paving, placementSha256, pavedStageSha256 };
   const activePorts = { ...ports, isCurrent };
+  if (classification === 'village' && biome === 'temperate' && scope.site === 'civ:surface-v1:180:4:-2' &&
+      scope.generator === 'mythwrought-world-ascension-v120' &&
+      placementSha256 === '6fdd9381d181c61f8596097be85fb3a65c3b670efc47f927728df71b3f2d098f' &&
+      pavedStageSha256 === '9ce7a6c5f66e8eef67a0df594ab0e92e38ca482ef25e6199287be3fd4c96198b') {
+    const { openCombinedSeed180VillageVisits } = await import('./seed180-village-visits.mjs');
+    const visits = await openCombinedSeed180VillageVisits(activePorts);
+    return visits && Object.freeze({ ...visits, site: scope.site, citizens: [], isCurrent, isTradeAvailable: () => false });
+  }
   if (classification === 'city' && biome === 'desert') {
     const temple = openOriginalDesertTemple(activePorts, receipts, plots);
     const hasLibrary = plots.some(plot => catalog?.get(plot.canonicalId)?.category === 'library');
@@ -192,6 +201,14 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
     return Object.freeze({ site: scope.site, citizens: [...residents, yard.citizen], isCurrent, isTradeAvailable: () => false });
   }
   const desertTown = classification === 'town' && biome === 'desert';
+  if (desertTown && scope.site === 'civ:surface-v1:180:3:3' &&
+      scope.generator === 'mythwrought-world-ascension-v120' &&
+      placementSha256 === '83ee56081db7836378471072ea4a33c3fa3612aa2af452403fefa8d4af561289' &&
+      pavedStageSha256 === '231476c362d96083088afad6bb5622f718ebffa500ae3bee393365c70431545d') {
+    const { openReviewedDunefluteV120 } = await import('./duneflute-citizen.mjs');
+    const service = await openReviewedDunefluteV120(activePorts);
+    return service && Object.freeze({ ...service, site: scope.site, isCurrent, isTradeAvailable: () => false });
+  }
   if (classification !== 'village' && !desertTown) return null;
   const originalBarns = (biome === 'enchanted-forest' ? originalFiberBarns : originalRegionalGrainBarns)
     .filter(contract => contract.canonicalId.split(':')[2] === biome);
@@ -251,7 +268,7 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
   }
   const hasSmallForge = desertTown && plots.some(({ canonicalId, sourceVersion }) =>
     canonicalId === 'r3:blacksmith:desert:small:1' && hasOriginalBlacksmithHearth(canonicalId, sourceVersion));
-  const [residents, services, auxiliary, produce, yard, forge] = await Promise.all([
+  const [residents, services, auxiliary, produce, yard, forge, mirage] = await Promise.all([
     housing,
     openReviewedTownServices({ ...activePorts, scopeToSite: true }, receipts),
     openDesertSettlementWorkplaces(activePorts, receipts),
@@ -266,6 +283,9 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
       const citizen = await module.openPlacedDesertSmallBlacksmithWorker(activePorts, receipts, plots, source);
       return citizen ? { citizen } : null;
     }) : null,
+    desertTown && scope.site === 'civ:surface-v1:2131249359:6:2' ?
+      import('./sunford-mirage-resident.mjs').then(({ openSunfordMirageResidents }) =>
+        openSunfordMirageResidents(activePorts, receipts)) : [],
   ]);
   if (!isCurrent()) return null;
   const redwash = services?.readStaffedCounter ? await openRedwashStockCommerce({
@@ -280,9 +300,10 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
     return barn?.observe() ?? yard?.observe() ?? forge?.observe?.() ?? services?.observe() ?? null;
   }
   const producers = [produce?.citizen, yard?.citizen, forge?.citizen].filter(Boolean);
-  return Object.freeze({ site: scope.site, citizens: [...residents, ...(services?.citizens ?? []), ...workplaces.map(site => site.citizen), ...producers],
+  return Object.freeze({ site: scope.site, citizens: [...residents, ...mirage, ...(services?.citizens ?? []), ...workplaces.map(site => site.citizen), ...producers],
     get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
     openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable,
     readWarmRoom: auxiliary.readWarmRoom,
+    readAnimalShelter: desertTown ? openReviewedOchreshadeShelter(world, receipts, plots, isCurrent) : null,
     readLodgingOffer: lodging?.readOffer, readGuestRest: lodging?.readRest, observe, isCurrent });
 }

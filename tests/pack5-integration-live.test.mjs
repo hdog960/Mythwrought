@@ -414,6 +414,7 @@ test('the stock Pack 5 mount retires interrupted world requests across a rapid s
     const pack5Family = { replaceChildren(){}, append(){} }, pack5Status = {};
     const alphaPreview = false, storageReadOnly = false, caveSession = null, temporalSlot = null;
     const developmentHost = null, villagePlayLease = null;
+    const constructionLease = () => villagePlayLease;
     const player = { x: 1, feet: 22, z: 3 }, eye = () => [1, 23.55, 3];
     const manual14MeshCache = new Map(), refreshPack5Variants = () => {};
     const rebuildUpperPack5 = () => { throw Error('Unexpected upper geometry'); };

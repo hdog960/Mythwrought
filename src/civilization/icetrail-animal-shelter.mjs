@@ -66,8 +66,8 @@ export function observeIcetrailRoof(world, [originX, floorY, originZ], mob, quer
     ? { id: stableId, label } : null;
 }
 
-function regionalShelters(world, plots) {
-  return originalRegionalStableShelters.flatMap(policy => {
+function regionalShelters(world, plots, policies = originalRegionalStableShelters) {
+  return policies.flatMap(policy => {
     const stable = plots.find(plot => plot.canonicalId === policy.canonicalId && plot.sourceVersion === policy.sourceVersion && plot.turns === policy.turns);
     if (!stable || !policy.columns.length) return [];
     const [originX, floorY, originZ] = stable.origin;
@@ -114,8 +114,8 @@ export function inspectRegionalStableShelter(world, plots) {
 }
 
 /** One signed stable without a settlement owner must retain its entire certified canopy and floor. */
-export function openStandaloneStableShelter(world, plot, isCurrent) {
-  const [shelter] = regionalShelters(world, [plot]);
+export function openStandaloneStableShelter(world, plot, isCurrent, reviewedPolicy) {
+  const [shelter] = regionalShelters(world, [plot], reviewedPolicy ? [reviewedPolicy] : undefined);
   if (!shelter || !isCurrent() || !shelter.intact()) return null;
   const { id, label, floorY, coveredFootprint } = shelter;
   return (mob, query) => isCurrent() && shelteredAt(mob, query, floorY, coveredFootprint) &&

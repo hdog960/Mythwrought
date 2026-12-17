@@ -3,6 +3,7 @@ import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnd
   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
   WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,
+  WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,
   WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_NEEDLEWALK_GENERATOR,WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR,
   WORLD_ASCENSION_NEEDLEWALK_VAULT_GENERATOR,
@@ -491,6 +492,12 @@ async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
         if(await hasReviewedAuthoredReceiptPairs({indexedDB:globalThis.indexedDB,seed,
           generator,isCurrent:()=>lease.isCurrent()&&verifyCurrent()}))
           throw Error('World requires its saved authored terrain reference');
+      }
+      if(seed===2131249359&&generator===WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR){
+        const {readMiragePartitionBinding}=await import('./civilization/sunford-mirage-partitions.mjs');
+        const miragePartitionBinding=await readMiragePartitionBinding({indexedDB:globalThis.indexedDB,seed,generator,
+          isCurrent:()=>lease.isCurrent(),verifySelection:verifyCurrent});
+        if(miragePartitionBinding)return Object.freeze({...active,miragePartitionBinding});
       }
       return active;
     }
@@ -3057,7 +3064,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const {openGardenCourtHealth}=await import('./civilization/garden-court-health.mjs');
       if(!isCurrent())return;
       const owner=await openGardenCourtHealth({
-        indexedDB:databaseFactory,site:settlement.temperateHealthSite,createTreatment:settlement.createTemperateTreatment,
+        indexedDB:databaseFactory,site:settlement.temperateHealthSite,
+        generator:healthWorld.base?.generationProfile?.generator,createTreatment:settlement.createTemperateTreatment,
         readTreatment:()=>readPlayer()?settlement.readTemperateTreatment():null,isPatientPresent:()=>Boolean(readPlayer()),
         isCurrent,legacyHealth:()=>session.status().health,now:()=>Math.floor(session.status().elapsed*1000),
         authorizeDamage(event){
@@ -7379,7 +7387,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         player.x+.28,player.feet+1.78,player.z+.28];
       if(candidate.layer.collidesPack5(box)||candidate.restoredManual14?.collision(box))
         throw Object.assign(Error('Stored furnishing overlaps player. Move clear before loading.'),{pack5PlayerOverlap:true});
-      const renderer=createPack5GpuStream(gl,candidate.layer,{includeRecord:row=>row.anchor[1]<20});
+      const selectPartition=constructionLease()?.miragePartitionBinding?.(requestedWorld,candidate.layer)??null;
+      const renderer=createPack5GpuStream(gl,candidate.layer,{includeRecord:row=>row.anchor[1]<20,selectPartition});
       if(world!==requestedWorld){renderer.dispose();return false;}
       // Stage standalone furniture before publishing or rebuilding any combined terrain.
       try{renderer.refresh(eye());}

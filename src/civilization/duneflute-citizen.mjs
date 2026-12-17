@@ -95,3 +95,65 @@ export async function openCombinedDunefluteCitizens({ indexedDB, storage, getWor
   }
   return { citizens, observe, readCounter: services?.readCounter };
 }
+
+const v120Scope = Object.freeze({
+  site: 'civ:surface-v1:180:3:3', seed: 180, generator: 'mythwrought-world-ascension-v120',
+});
+const v120Placement = '83ee56081db7836378471072ea4a33c3fa3612aa2af452403fefa8d4af561289';
+const v120Paving = '231476c362d96083088afad6bb5622f718ebffa500ae3bee393365c70431545d';
+
+function matchesV120Scope(scope) {
+  return scope?.site === v120Scope.site && scope.seed === v120Scope.seed && scope.generator === v120Scope.generator;
+}
+
+/** Check the contents of a candidate pair. Authority comes from the reviewed reader. */
+export function readDunefluteV120Workday(receipts) {
+  if (!matchesV120Scope(receipts?.scope) || receipts.placementSha256 !== v120Placement ||
+      receipts.pavedStageSha256 !== v120Paving) return null;
+  const reference = villagePlacementReceiptReference(v120Scope, v120Placement);
+  const road = villagePlacementReceiptReference(v120Scope, v120Paving, 'road');
+  const { placement: placed, paving } = receipts;
+  if (!matchesReceipt(placed, reference, 'civ:placement', v120Scope.site, 1) ||
+      !matchesReceipt(paving, road, 'civ:road', v120Scope.site + ':road', 2) ||
+      paving.outcome !== road) return null;
+  const plots = readVillageCohortPlacements(reference, placed.outcome);
+  if (plots?.length !== 1 || !isOriginalTavern(plots[0])) return null;
+  return {
+    authority: { scope: v120Scope, digest: v120Placement }, reference,
+    course: dunefluteWorkdayCourse, landmark: stockLandmark,
+  };
+}
+
+function matchesReceipt(receipt, evidence, source, claim, revision) {
+  const request = receipt?.request;
+  return receipt?.claim === claim && receipt.revision === revision &&
+    request?.actorId === 'civ-builder' && request.source === source &&
+    request.sourceRevision === '0' && request.attemptId === claim &&
+    request.expectedRevision === revision - 1 && request.evidence === evidence;
+}
+
+/** Read the reviewed v120 pair at the isolated site. */
+export async function openReviewedDunefluteV120({ indexedDB, storage, getWorld, readPlayer, isCurrent }) {
+  const world = getWorld();
+  const { seed, generator, site } = v120Scope;
+  if (world?.seed !== seed || world.base?.generationProfile?.generator !== generator || !isCurrent()) return null;
+  const current = () => getWorld() === world && isCurrent() &&
+    [2695, 2696, 2697].every(z => world.get(2542, 10, z) === 71);
+  const receipts = await readReviewedSettlementReceipts({ indexedDB, seed, generator, site, verifyCurrent: current });
+  const workday = readDunefluteV120Workday(receipts);
+  if (!workday || !current()) return null;
+  const ledger = world.pack5Layer?.cell([2541, 13, 2708]);
+  if (ledger?.symbolicId !== 'pack5:086' || ledger.variant !== 'ledger-service' ||
+      ledger.anchor?.join(',') !== '2541,13,2708') return null;
+
+  const innkeeper = await openInnkeeper({
+    indexedDB: mountainV8DatabaseFactory(indexedDB), storage,
+    scope: { worldId: 'world:' + seed, profileId: generator },
+    placementReceipt: receipts.placement, isCurrent: current,
+  }, workday.authority, workday.reference, 'duneflute:3:3:v120', 'civ-duneflute-innkeeper:3:3:v120');
+  if (!innkeeper || !current()) return null;
+  const { point, id, label } = workday.landmark;
+  return { citizens: [innkeeper], observe: () => observeGroundedService({
+    getWorld, readPlayer, isCurrent: current, point, floor: BLOCK.STONE, source: { id, label },
+  })?.read() ?? null };
+}

@@ -18,6 +18,22 @@ export async function openReviewedSettlementResidents({ indexedDB, storage, getW
       paving.request.evidence !== pavingReference || paving.outcome !== pavingReference) return [];
   const plots = readVillageCohortPlacements(placementReference, placement.outcome);
   if (!plots) return [];
+  return registerSettlementResidents({ indexedDB, storage, getWorld, isCurrent }, {
+    scope, placement, placementReference, plots, homes, displayName, biome, workday, scopeToSite,
+  });
+}
+
+export function settlementResidentWorkday(route) {
+  return {
+    shifts: [route.toReversed().slice(1), route.slice(1)],
+    intents: { travel: ['walk-to-home-door', 'return-to-bedside'], rest: ['pause-at-home-door', 'rest-at-bedside'] },
+  };
+}
+
+export async function registerSettlementResidents({ indexedDB, storage, getWorld, isCurrent },
+  { scope, placement, placementReference, plots, homes, displayName, biome, workday, scopeToSite }) {
+  const world = getWorld();
+  const digest = JSON.parse(placementReference).digest;
   const current = () => getWorld() === world && isCurrent();
   const residentScope = { worldId: 'world:' + scope.seed, profileId: scope.generator };
   const residents = await Promise.allSettled(homes.map(({ id, house, sourceVersion, origin, turns, room,
@@ -39,8 +55,7 @@ export async function openReviewedSettlementResidents({ indexedDB, storage, getW
       placementReceipt: placement, reference: placementReference, isCurrent: atOriginalBed,
       scopeToSite,
       registryGeneration: id, workplace: id, displayName, appearance: 'aw:seed-trader', biome,
-      shifts: [route.toReversed().slice(1), route.slice(1)],
-      intents: { travel: ['walk-to-home-door', 'return-to-bedside'], rest: ['pause-at-home-door', 'rest-at-bedside'] },
+      ...settlementResidentWorkday(route),
       ...occupation,
       assignment: { id, occupation: 'resident', home, bed, room, placement: digest, ...occupation?.assignment } });
   }));

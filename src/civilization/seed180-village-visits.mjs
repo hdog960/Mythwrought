@@ -1,4 +1,4 @@
-import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
+import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR } from '../environment-ground.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
@@ -68,9 +68,12 @@ const villages = [
 export async function openCombinedSeed180VillageVisits({ indexedDB, getWorld, readPlayer, isCurrent }) {
   const world = getWorld();
   const generator = world?.base?.generationProfile?.generator;
-  if (world?.seed !== 180 || generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR || !isCurrent()) return null;
+  const currentBrookmere = generator === WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR;
+  if (world?.seed !== 180 || !currentBrookmere && generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR ||
+      !isCurrent()) return null;
   const current = () => getWorld() === world && isCurrent();
-  const available = await Promise.allSettled(villages.map(async ({ site, landmarks }) => {
+  const candidates = currentBrookmere ? villages.filter(({ site }) => site === 'civ:surface-v1:180:4:-2') : villages;
+  const available = await Promise.allSettled(candidates.map(async ({ site, landmarks }) => {
     const receipts = await readReviewedSettlementReceipts({ indexedDB, seed: world.seed, generator, site, verifyCurrent: current });
     if (!receipts) return [];
     const { placement } = receipts;
@@ -78,6 +81,7 @@ export async function openCombinedSeed180VillageVisits({ indexedDB, getWorld, re
     if (!plots) return [];
     const { digest } = JSON.parse(placement.request.evidence);
     return landmarks.flatMap(({ canonicalId, sourceVersion, turns, source, entryOffset, floor }) => {
+      if (currentBrookmere && source.id !== 'brookmere-willowcue-theater') return [];
       const plot = plots.find(plot => plot.canonicalId === canonicalId && plot.sourceVersion === sourceVersion && plot.turns === turns);
       return plot ? [{ source, floor, canonicalId, sourceVersion, digest,
         point: entryOffset.map((value, axis) => value + plot.origin[axis]) }] : [];

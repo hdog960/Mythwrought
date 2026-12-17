@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261217-alpha-1515-frostmug-rc1';
-const ASSET_RELEASE='20261217-alpha-1515-frostmug-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261217-alpha-1515-reviewed-sites-rc1';
+const ASSET_RELEASE='20261217-alpha-1515-reviewed-sites-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -1035,6 +1035,9 @@ const SOURCE_ASSETS=[
   "./src/civilization/seed180-citizens.mjs",
   "./src/civilization/frostmug-citizen.mjs",
   "./src/civilization/reviewed-frostfold-frostmug.mjs",
+  "./src/civilization/reviewed-ochreshade-shelter.mjs",
+  "./src/civilization/sunford-mirage-partitions.mjs",
+  "./src/civilization/sunford-mirage-resident.mjs",
   "./src/civilization/workplace-citizen.mjs",
   "./src/civilization/grounded-service-visit.mjs",
   "./src/civilization/willowchoir-altar.mjs",
