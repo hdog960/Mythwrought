@@ -1,3 +1,4 @@
+import { privateCivilizationActor } from '../age-of-integration/private-inventory-ports.mjs';
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
 import { review as generatedVillage } from '../../assets/civilization/seed27051-desert-village/review.mjs';
 import { review as extendedVillage } from '../../assets/civilization/seed27070-desert-village/review.mjs';
@@ -6,6 +7,8 @@ import { review as rootMazeWorldVillage } from '../../assets/civilization/seed27
 import { review as gleamstepEcologyVillage } from '../../assets/civilization/seed27206-v55-desert-village/review.mjs';
 import { readVillageCohortPlacements, readVillageExtensionPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
 import { tradePlacementTransform } from './trade-materializer.mjs';
+import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
+import { BLOCK, collides } from '../voxel.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
 
 const placement = Object.freeze({
@@ -46,33 +49,79 @@ function readLegacyWorkday(receipt) {
 
 const matchesTemple = plot => plot.canonicalId === temple.canonicalId && plot.sourceVersion === temple.sourceVersion;
 
-export function readSunshaleWorkday(receipt) {
+// Draft review scope. The original course and role continue to come from this reader.
+export const copperfoldSunshaleSite = 'civ:surface-v1:1467945716:-1:-1';
+const copperfold = Object.freeze({
+  site: copperfoldSunshaleSite, seed: 1467945716, generator: 'mythwrought-world-ascension-v120',
+  origin: Object.freeze([-415, 12, -417]),
+  placement: '07d0d36719e0610f1d933e54102c053f84e9628f132466a6daa7e927d88faf4f',
+  paving: '2089feacc4b79445679a1b3022b7ae755c84edcaccd02c7b9957c12eba7d293f',
+});
+
+function exactReceipt(receipt, revision, claim, source, evidence) {
+  const request = receipt?.request;
+  return receipt?.revision === revision && receipt.claim === claim && request?.actorId === privateCivilizationActor &&
+    request.attemptId === claim && request.source === source && request.sourceRevision === '0' &&
+    request.expectedRevision === revision - 1 && request.evidence === evidence;
+}
+
+function permitsCopperfold({ receipts, world, isCurrent } = {}, receipt, plot) {
+  const { site, seed, generator, placement, paving, origin } = copperfold;
+  const scope = receipts?.scope;
+  const placementRef = villagePlacementReceiptReference(copperfold, placement);
+  const roadRef = villagePlacementReceiptReference(copperfold, paving, 'road');
+  const road = receipts?.paving;
+  return isCurrent?.() === true && receipts?.placement === receipt && scope?.site === site &&
+    scope.seed === seed && scope.generator === generator && receipts.placementSha256 === placement &&
+    receipts.pavedStageSha256 === paving && exactReceipt(receipt, 1, site, 'civ:placement', placementRef) &&
+    exactReceipt(road, 2, site + ':road', 'civ:road', roadRef) && road.outcome === roadRef &&
+    plot.turns === temple.turns && plot.origin.every((coordinate, axis) => coordinate === origin[axis]) &&
+    world?.seed === seed && world.base?.generationProfile?.generator === generator &&
+    planWorkday(plot).every(([x, y, z]) => world.get(Math.floor(x), y - 1, Math.floor(z)) === BLOCK.WOOD &&
+      !collides(world, x, y, z) && collides(world, x, y - .002, z));
+}
+
+export function readSunshaleWorkday(receipt, ordinary) {
   const reference = receipt?.request?.evidence;
   if (reference === undefined || reference === sunshaleAttendantReference) return readLegacyWorkday(receipt);
   const plot = readVillageCohortPlacements(reference, receipt.outcome)?.find(matchesTemple);
   if (!plot) return null;
   const { site, seed, generator, digest } = JSON.parse(reference);
-  if (generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR && !generatedVillageReferences.has(reference)) return null;
+  if (generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR && !generatedVillageReferences.has(reference) &&
+      !permitsCopperfold(ordinary, receipt, plot)) return null;
   const location = site.slice('civ:surface-v1:'.length);
   return { placement: { scope: { site, seed, generator }, digest }, reference, course: planWorkday(plot),
     markerId: 'sunshale-court-' + location.replaceAll(':', '-'), citizenId: 'citizen:sunshale:' + location + ':attendant',
     workplace: 'sunshale:' + location };
 }
 
-export function readSunshaleCourt(receipt) {
-  const workday = readSunshaleWorkday(receipt);
+export function readSunshaleCourt(receipt, ordinary) {
+  const workday = readSunshaleWorkday(receipt, ordinary);
   return workday ? Object.freeze({ id: workday.markerId, label,
     point: Object.freeze(workday.course.at(-1).map(Math.floor)) }) : null;
 }
 
 export function openSunshaleAttendant(ports) {
-  const workday = readSunshaleWorkday(ports.placementReceipt);
+  const { ordinarySunshale } = ports;
+  const workday = readSunshaleWorkday(ports.placementReceipt, ordinarySunshale);
   if (!workday) return null;
   const { placement, reference, course, citizenId, workplace } = workday;
+  const readRevision = placement.digest === copperfold.placement ?
+    createMobSourceRevision(ordinarySunshale.world) : null;
+  let revision = readRevision?.(), physical = true;
+  function participates() {
+    const next = readRevision();
+    if (revision !== next) {
+      revision = next;
+      physical = Boolean(readSunshaleWorkday(ports.placementReceipt, ordinarySunshale));
+    }
+    return physical;
+  }
   const shifts = Object.freeze([Object.freeze(course.slice(1)), Object.freeze(course.slice(0, -1).reverse())]);
   return openWorkplaceCitizen({ ...ports, placement, reference, shifts,
     displayName: 'Sunshale Attendant', appearance: 'aw:root-archivist', biome: 'desert', workplace,
     registryGeneration: ports.registryGeneration ?? 'civ-host-fixture-sunshale-attendant',
+    ...(readRevision && { participates }),
     assignment: { id: citizenId, occupation: 'temple-attendant', home: course[0], court: course.at(-1),
       placement: placement.digest },
     intents: { travel: ['walk-to-lamp-court', 'walk-to-attendant-chamber'], rest: ['attend-lamp-court', 'rest-in-chamber'] },

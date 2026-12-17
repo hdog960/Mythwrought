@@ -1,4 +1,5 @@
-import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR, isGeneratedDungeonGenerator } from '../environment-ground.mjs';
+import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,
+  WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR, isGeneratedDungeonGenerator } from '../environment-ground.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { reviewedBrassfanCatalog } from './brassfan-sites.mjs';
@@ -13,7 +14,7 @@ import { reviewedAuthoredReceiptPins } from './reviewed-authored-source.mjs';
 import { readReviewedSettlementReceipts } from './reviewed-settlement-startup.mjs';
 import { readCombinedVillagePlacementReceipt } from './service-placement.mjs';
 import { openPlacedSettlementTemple, saffronvaultTemple } from './settlement-temple.mjs';
-import { openSunshaleAttendant, readSunshaleCourt } from './sunshale-citizen.mjs';
+import { copperfoldSunshaleSite, openSunshaleAttendant, readSunshaleCourt } from './sunshale-citizen.mjs';
 import { routeStockSettlementVenues } from './stock-settlement-commerce.mjs';
 import { openVillageLodging } from './village-lodging.mjs';
 
@@ -303,24 +304,26 @@ export async function openCombinedDuneclaspMarket({ indexedDB, storage, getWorld
   return { citizens: [worker], observe: () => observeTownLandmark(getWorld, readPlayer, current, landmarks) };
 }
 
-export async function openReviewedTownServices({ indexedDB, storage, getWorld, readPlayer, isCurrent, scopeToSite = false }, receipts) {
+export async function openReviewedTownServices({ indexedDB, storage, getWorld, readPlayer, readCitizen, isCurrent, scopeToSite = false }, receipts) {
   const { scope, placement: placementReceipt } = receipts;
   const ports = { indexedDB: mountainV8DatabaseFactory(indexedDB), storage,
     scope: { worldId: 'world:' + scope.seed, profileId: scope.generator }, placementReceipt, isCurrent, scopeToSite };
   const redwash = readRedwashWorkday(placementReceipt, ports.scope);
-  const court = readSunshaleCourt(placementReceipt);
+  const ordinarySunshale = scopeToSite && scope.site === copperfoldSunshaleSite && scope.generator === WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR
+    ? { receipts, world: getWorld(), isCurrent } : undefined;
+  const court = readSunshaleCourt(placementReceipt, ordinarySunshale);
   const cinnabar = readCinnabarWorkday(placementReceipt);
   const market = cinnabar && readCinnabarMarket(cinnabar);
   const [merchant, attendant, worker] = await Promise.all([
     redwash ? openRedwashCitizen({ ...ports, registryGeneration: 'civ-stock-redwash-merchant',
       ...(scopeToSite ? { servesAtStation: () => Boolean(readPublicCounter()) } : {}),
     }).catch(() => null) : null,
-    court ? openSunshaleAttendant({ ...ports, registryGeneration: 'civ-stock-sunshale-attendant' }).catch(() => null) : null,
+    court ? openSunshaleAttendant({ ...ports, ordinarySunshale, registryGeneration: 'civ-stock-sunshale-attendant' }).catch(() => null) : null,
     cinnabar ? openCinnabarWorker(ports, { ...cinnabar, registryGeneration: 'civ-stock-cinnabar-worker' }).catch(() => null) : null,
   ]);
   const citizens = [merchant, attendant, worker].filter(Boolean);
   if (!citizens.length || !isCurrent()) return null;
-  const landmarks = [court, market].filter(Boolean);
+  const landmarks = [ordinarySunshale ? null : court, market].filter(Boolean);
 
   function onTile([x, , z]) {
     const pose = readPlayer();
@@ -331,7 +334,19 @@ export async function openReviewedTownServices({ indexedDB, storage, getWorld, r
     return openPrivateRedwashCounter({ getWorld, readPlayer, verifyLease: isCurrent, placementReceipt })?.read() ?? null;
   }
   const readCounter = () => merchant ? readPublicCounter() : null;
-  const observe = () => observeTownLandmark(getWorld, readPlayer, isCurrent, landmarks);
+  function observe() {
+    if (ordinarySunshale && getWorld() === ordinarySunshale.world && court && attendant?.isCurrent()) {
+      const status = readCitizen?.(attendant.id), actor = status?.actor;
+      if (status?.registrationRevision === attendant.registrationRevision &&
+          status.placementRevision === attendant.placementRevision && status.intent === 'attend-lamp-court' &&
+          actor?.grounded === true && Math.hypot(actor.position[0] - court.point[0] - .5,
+            actor.position[2] - court.point[2] - .5) <= .18 && Math.abs(actor.position[1] - court.point[1]) <= .025) {
+        const staffed = observeTownLandmark(getWorld, readPlayer, isCurrent, [court]);
+        if (staffed) return staffed;
+      }
+    }
+    return observeTownLandmark(getWorld, readPlayer, isCurrent, landmarks);
+  }
   const readStaffedCounter = readCitizen => merchant && isCurrent() ?
     readStaffedRedwashCounter(redwash, placementReceipt.revision, readCounter, readCitizen) : null;
   return { citizens, observe, readCounter, readStaffedCounter, readSupplyCycle: merchant?.readCompletedCycles };
