@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "ff9612051d81112f9def9b7499c3340bf27017a3",
+  "head": "95af339ca6d27d28949ada4cf9e4dfffd37226d6",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,33 +48,36 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Integrate the gated settlement earthworks preview and verify saved terrain identity",
+  "phase": "Wire staged Snow earthworks through native New World, Save, and cold reopen",
   "session": "business-20261215-alpha-88692bd7-1308-01",
   "operator": "business",
-  "done": "Authenticated and applied the private 1367 earthworks handoff. The detached engineering fixtures use stock road and collision across Village, Town, and City. The same Temperate Village's stock offer switched from fixture-1 to fixture-6 while a nonempty recorded terrain plan and nine neighboring chunk reads remained exact on native save and independent reopen. The exact legacy snapshots and seed-19 refusal matched. The production catalog stays at 211 general approvals, 13 scoped site qualifications, and 22 strict settlements.",
-  "blocker": "The archive contains class engineering fixtures. A live fresh site with owned clearance and complete installed construction, access and recovery evidence is still missing. Preview descriptors refuse production placement and road receipts.",
-  "remaining": "Qualify genuinely cleared fresh ordinary sites with real signed original buildings, dry bearing, supported foundations, mounted entrance paths, production services, normal Save and disconnected recovery before wiring the distinct production opt-in. Actual production authorization and Recorder release evidence remain open.",
-  "next": "Observe exact checkpoint hosted checks. Run one pre-registered fresh v120 Snow Village native clearance and source-pool preflight if available. Maintain seed 19 and Briarhall as historical refusal controls. The next held installed building gate is the existing Brassscarab revision-11 stopped-origin cold recovery when browser scratch can support the launch.",
+  "done": "The loopback staged Snow RPG choice prepares the fixed six-parcel plan while holding the unused-seed lease. It writes the native profile with a versioned plan pin, stores the complete plan before the first openM2World/saveM2World save, and resolves the exact stored plan in startup and switching. Missing or mismatched data refuses before changing selection. A native cold process recovered the nonempty engineering plan and later player edit. The matched real Snow timing produced no signed admissions.",
+  "blocker": "The six-parcel engineering footprint meets the unchanged column cap, but native stage seed 1184566856 [0,-2] refuses at snowy needles [451,10,-1232]. Across 81 translations the best still had 919 non-bearing footprint or road columns, and every exact footprint had zero dry parcel positions within the surveyed envelope. The same six-original control found no stock placement centers. The staged New World refusal wrote zero target bytes and retained selection.",
+  "remaining": "The exact Snow region still needs legitimate dry bearing for all original footprints and the road network, followed by real supported original construction, actual service qualification, installed disconnected recovery, and the production receipt review. Recorder, physical device and release authorization are independent.",
+  "next": "Verify hosted v1369 without modifying CI. Continue only when a genuinely cleared connected envelope for the same reviewed original sources is available, then measure the complete actual placement, service and disconnected recovery chain. Keep the v120 seed-19 and Briarhall records as negatives. The held separate building proof is Brassscarab revision-11 stopped-origin recovery when an adequately sized browser scratch profile is available.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Verified the exact 15,754 uploaded bytes, inner patch and all auxiliary member checksums.",
-    "Thirty focused native tests passed, plus two native placement and paving recovery controls.",
-    "The stock Village fixture switched fixture-1 to fixture-6 with the exact 417-column plan digest a3f0dc4108abaa8bfc207040e33465c24d822f4822f2d143386e154e2c96c11f and nine unchanged neighboring chunk reads.",
-    "The isolated class witnesses walked 8, 16 and 30 approaches in both directions with zero off-patch cell changes. Ordinary woodland and Temperate bearing refused Enchanted canopy skipping.",
-    "Pinned Village/Town/City legacy comparison passed for 1,305 samples per saved state and all 2,383 pavers. Seed 19 v120 retained its leaf-bearing refusal and exact save.",
-    "v1368 sealed cache manifest lists 1,529 assets and matched d32cb1e42f32dd893e89c538503e754952971864e656bec82c8defc069e8bf03."
+    "47 focused tests passed for Snow earthworks, foundation and protection, native save, compact New World and sky compatibility. Two focused legacy profile controls passed.",
+    "Verified exact saved original plan and later edit in a separate native process with network transport denied. It read primary state with plan SHA-256 ea56405cf927e7fb33519ee4962456de0981df5ab56ea644b908bdbae93ea8c9 and 2,628 plan bytes in 9.503 seconds.",
+    "Three pinned archived Village/Town/City saves matched 1,305 terrain and collision samples and 2,383 real paving cells. The legacy seed-19 v120 refusal remained exact.",
+    "Matched six-source native timing on seed 1184566856 [0,-2]: stock survey refused in 9.866s, staged bearing refused in 0.118s, and shared admission took 9.346s. Zero placements and manual fixes. Neither reached service or disconnected settlement recovery. No signed catalog delta.",
+    "The live staged entry in a disposable native namespace refused in 10.048s end to end, with zero target storage writes and selected seed 180 intact.",
+    "The v1369 sealed cache manifest lists 1,530 assets and SHA-256 3941e9db398342292c568d9ebfc8a1d8715e94209042e857e71758b9697568f2. The frozen catalog is byte-identical to v1368."
   ],
   "files": [
-    "src/civilization/settlement-earthworks.mjs",
-    "src/civilization/settlement-earthworks-preview.mjs",
-    "src/civilization/combined-settlement-region.mjs",
+    "src/main.mjs",
+    "src/manual-biomes/mountain-v8-new-world-admission.mjs",
     "src/manual-biomes/profile-world.mjs",
+    "src/civilization/fresh-snow-earthworks.mjs",
+    "src/civilization/settlement-earthworks-preview.mjs",
+    "src/persistence.mjs",
     "tests/settlement-earthworks.test.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-17/settlement-earthworks-preview.md",
+    "tests/compact-menu.test.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-17/staged-snow-earthworks-new-world.md",
     "nonblock-stage-assets.json"
   ],
   "recovery": [
-    "https://github.com/hdog960/Mythwrought/actions/runs/50086913956",
-    "docs/developer-checkpoints/evidence/2026-12-17/settlement-earthworks-preview.md"
+    "https://github.com/hdog960/Mythwrought/actions/runs/50095993799",
+    "docs/developer-checkpoints/evidence/2026-12-17/staged-snow-earthworks-new-world.md"
   ]
 }
