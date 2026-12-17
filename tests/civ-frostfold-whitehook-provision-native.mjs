@@ -146,7 +146,7 @@ const stock = await openOrdinaryDesertProduction({ assets: new URL('http://catal
     const bytes = await readFile(new URL('../assets/civilization' + new URL(url).pathname, import.meta.url));
     return new Response(bytes);
   } });
-assert.equal(stock.qualifiedVersions, 211);
+assert.equal(stock.qualifiedVersions, 212);
 assert.equal(stock.catalog.query({}).length, 3030);
 assert.ok(!stock.catalog.query({ biome: 'snow', settlement: 'village' }).some(row => row.canonicalId === canonicalId));
 for (const id of [scope.site, 'civ:surface-v1:38612:-4:2']) {
