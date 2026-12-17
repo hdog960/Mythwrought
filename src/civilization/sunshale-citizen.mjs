@@ -1,5 +1,5 @@
 import { privateCivilizationActor } from '../age-of-integration/private-inventory-ports.mjs';
-import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
+import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR } from '../environment-ground.mjs';
 import { review as generatedVillage } from '../../assets/civilization/seed27051-desert-village/review.mjs';
 import { review as extendedVillage } from '../../assets/civilization/seed27070-desert-village/review.mjs';
 import { review as sporeWorldVillage } from '../../assets/civilization/seed27193-desert-village/review.mjs';
@@ -49,14 +49,29 @@ function readLegacyWorkday(receipt) {
 
 const matchesTemple = plot => plot.canonicalId === temple.canonicalId && plot.sourceVersion === temple.sourceVersion;
 
-// Draft review scope. The original course and role continue to come from this reader.
+// These exact reviewed v120 pairs share the original course, not service authority.
 export const copperfoldSunshaleSite = 'civ:surface-v1:1467945716:-1:-1';
 const copperfold = Object.freeze({
-  site: copperfoldSunshaleSite, seed: 1467945716, generator: 'mythwrought-world-ascension-v120',
+  site: copperfoldSunshaleSite, seed: 1467945716, generator: WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR,
   origin: Object.freeze([-415, 12, -417]),
   placement: '07d0d36719e0610f1d933e54102c053f84e9628f132466a6daa7e927d88faf4f',
   paving: '2089feacc4b79445679a1b3022b7ae755c84edcaccd02c7b9957c12eba7d293f',
 });
+
+const secondVillage = Object.freeze({
+  site: 'civ:surface-v1:1417612859:-3:2', seed: 1417612859, generator: WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR,
+  origin: Object.freeze([-2058, 10, 1853]),
+  placement: '363a1d1c4b21cdc4f341905ee0f804139f05bf4351fdfaa30f21e2965f483b3a',
+  paving: '51dc065e37cdc00ce1d291800b3ede4d63c3b1d7fc87af520e27e351725441d2',
+});
+const ordinaryBindings = new Map([copperfold, secondVillage].map(binding => [binding.site, binding]));
+
+function reviewedOrdinarySunshaleBinding(scope) {
+  const binding = ordinaryBindings.get(scope?.site);
+  return binding && scope.seed === binding.seed && scope.generator === binding.generator ? binding : null;
+}
+
+export const isReviewedOrdinarySunshaleScope = scope => reviewedOrdinarySunshaleBinding(scope) !== null;
 
 function exactReceipt(receipt, revision, claim, source, evidence) {
   const request = receipt?.request;
@@ -65,14 +80,13 @@ function exactReceipt(receipt, revision, claim, source, evidence) {
     request.expectedRevision === revision - 1 && request.evidence === evidence;
 }
 
-function permitsCopperfold({ receipts, world, isCurrent } = {}, receipt, plot) {
-  const { site, seed, generator, placement, paving, origin } = copperfold;
-  const scope = receipts?.scope;
-  const placementRef = villagePlacementReceiptReference(copperfold, placement);
-  const roadRef = villagePlacementReceiptReference(copperfold, paving, 'road');
-  const road = receipts?.paving;
-  return isCurrent?.() === true && receipts?.placement === receipt && scope?.site === site &&
-    scope.seed === seed && scope.generator === generator && receipts.placementSha256 === placement &&
+function permitsOrdinarySunshale(binding, { receipts, world, isCurrent } = {}, receipt, plot) {
+  if (!binding || reviewedOrdinarySunshaleBinding(receipts?.scope) !== binding) return false;
+  const { site, seed, generator, placement, paving, origin } = binding;
+  const placementRef = villagePlacementReceiptReference(binding, placement);
+  const roadRef = villagePlacementReceiptReference(binding, paving, 'road');
+  const road = receipts.paving;
+  return isCurrent?.() === true && receipts.placement === receipt && receipts.placementSha256 === placement &&
     receipts.pavedStageSha256 === paving && exactReceipt(receipt, 1, site, 'civ:placement', placementRef) &&
     exactReceipt(road, 2, site + ':road', 'civ:road', roadRef) && road.outcome === roadRef &&
     plot.turns === temple.turns && plot.origin.every((coordinate, axis) => coordinate === origin[axis]) &&
@@ -88,7 +102,7 @@ export function readSunshaleWorkday(receipt, ordinary) {
   if (!plot) return null;
   const { site, seed, generator, digest } = JSON.parse(reference);
   if (generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR && !generatedVillageReferences.has(reference) &&
-      !permitsCopperfold(ordinary, receipt, plot)) return null;
+      !permitsOrdinarySunshale(reviewedOrdinarySunshaleBinding({ site, seed, generator }), ordinary, receipt, plot)) return null;
   const location = site.slice('civ:surface-v1:'.length);
   return { placement: { scope: { site, seed, generator }, digest }, reference, course: planWorkday(plot),
     markerId: 'sunshale-court-' + location.replaceAll(':', '-'), citizenId: 'citizen:sunshale:' + location + ':attendant',
@@ -106,8 +120,9 @@ export function openSunshaleAttendant(ports) {
   const workday = readSunshaleWorkday(ports.placementReceipt, ordinarySunshale);
   if (!workday) return null;
   const { placement, reference, course, citizenId, workplace } = workday;
-  const readRevision = placement.digest === copperfold.placement ?
-    createMobSourceRevision(ordinarySunshale.world) : null;
+  const strictOrdinary = isReviewedOrdinarySunshaleScope(placement.scope);
+  if (strictOrdinary && ports.scopeToSite !== true) return null;
+  const readRevision = strictOrdinary ? createMobSourceRevision(ordinarySunshale.world) : null;
   let revision = readRevision?.(), physical = true;
   function participates() {
     const next = readRevision();

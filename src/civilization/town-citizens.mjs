@@ -1,5 +1,5 @@
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,
-  WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR, isGeneratedDungeonGenerator } from '../environment-ground.mjs';
+  isGeneratedDungeonGenerator } from '../environment-ground.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { reviewedBrassfanCatalog } from './brassfan-sites.mjs';
@@ -14,7 +14,7 @@ import { reviewedAuthoredReceiptPins } from './reviewed-authored-source.mjs';
 import { readReviewedSettlementReceipts } from './reviewed-settlement-startup.mjs';
 import { readCombinedVillagePlacementReceipt } from './service-placement.mjs';
 import { openPlacedSettlementTemple, saffronvaultTemple } from './settlement-temple.mjs';
-import { copperfoldSunshaleSite, openSunshaleAttendant, readSunshaleCourt } from './sunshale-citizen.mjs';
+import { isReviewedOrdinarySunshaleScope, openSunshaleAttendant, readSunshaleCourt } from './sunshale-citizen.mjs';
 import { routeStockSettlementVenues } from './stock-settlement-commerce.mjs';
 import { openVillageLodging } from './village-lodging.mjs';
 
@@ -309,7 +309,7 @@ export async function openReviewedTownServices({ indexedDB, storage, getWorld, r
   const ports = { indexedDB: mountainV8DatabaseFactory(indexedDB), storage,
     scope: { worldId: 'world:' + scope.seed, profileId: scope.generator }, placementReceipt, isCurrent, scopeToSite };
   const redwash = readRedwashWorkday(placementReceipt, ports.scope);
-  const ordinarySunshale = scopeToSite && scope.site === copperfoldSunshaleSite && scope.generator === WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR
+  const ordinarySunshale = scopeToSite && isReviewedOrdinarySunshaleScope(scope)
     ? { receipts, world: getWorld(), isCurrent } : undefined;
   const court = readSunshaleCourt(placementReceipt, ordinarySunshale);
   const cinnabar = readCinnabarWorkday(placementReceipt);
