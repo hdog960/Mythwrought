@@ -14,7 +14,7 @@ import { reviewedAuthoredReceiptPins } from './reviewed-authored-source.mjs';
 import { readReviewedSettlementReceipts } from './reviewed-settlement-startup.mjs';
 import { readCombinedVillagePlacementReceipt } from './service-placement.mjs';
 import { openPlacedSettlementTemple, saffronvaultTemple } from './settlement-temple.mjs';
-import { isReviewedOrdinarySunshaleScope, openSunshaleAttendant, readSunshaleCourt } from './sunshale-citizen.mjs';
+import { isReviewedOrdinarySunshaleScope, openSunshaleAttendant, readCatalogSunshale, readSunshaleCourt } from './sunshale-citizen.mjs';
 import { routeStockSettlementVenues } from './stock-settlement-commerce.mjs';
 import { openVillageLodging } from './village-lodging.mjs';
 
@@ -307,13 +307,14 @@ export async function openCombinedDuneclaspMarket({ indexedDB, storage, getWorld
   return { citizens: [worker], observe: () => observeTownLandmark(getWorld, readPlayer, current, landmarks) };
 }
 
-export async function openReviewedTownServices({ indexedDB, storage, getWorld, readPlayer, readCitizen, isCurrent, scopeToSite = false }, receipts) {
+export async function openReviewedTownServices({ indexedDB, storage, getWorld, readPlayer, readCitizen, isCurrent, scopeToSite = false }, receipts, sunshaleCatalog) {
   const { scope, placement: placementReceipt } = receipts;
   const ports = { indexedDB: mountainV8DatabaseFactory(indexedDB), storage,
     scope: { worldId: 'world:' + scope.seed, profileId: scope.generator }, placementReceipt, isCurrent, scopeToSite };
   const redwash = readRedwashWorkday(placementReceipt, ports.scope);
-  const ordinarySunshale = scopeToSite && isReviewedOrdinarySunshaleScope(scope)
-    ? { receipts, world: getWorld(), isCurrent } : undefined;
+  const catalogEntry = scopeToSite ? readCatalogSunshale(scope, sunshaleCatalog) : null;
+  const ordinarySunshale = scopeToSite && (catalogEntry || isReviewedOrdinarySunshaleScope(scope))
+    ? { receipts, world: getWorld(), isCurrent, catalogEntry } : undefined;
   const court = readSunshaleCourt(placementReceipt, ordinarySunshale);
   const cinnabar = readCinnabarWorkday(placementReceipt);
   const market = cinnabar && readCinnabarMarket(cinnabar);

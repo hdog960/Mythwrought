@@ -9,7 +9,8 @@ import {
   consecutiveVillageRoadStages, villageCohortPlacementOutcome, villagePlacementReceiptReference,
   villagePlacementReceiptRoute, villagePlacementSiteWorldId, villagePlacementStageScope,
 } from '../src/civilization/placement-stage.mjs';
-import { isReviewedOrdinarySunshaleScope, openSunshaleAttendant, readSunshaleCourt, readSunshaleWorkday }
+import { openOrdinaryDesertProduction } from '../src/civilization/ordinary-desert-production.mjs';
+import { isReviewedOrdinarySunshaleScope, openSunshaleAttendant, readCatalogSunshale, readSunshaleCourt, readSunshaleWorkday }
   from '../src/civilization/sunshale-citizen.mjs';
 import { openReviewedTownServices } from '../src/civilization/town-citizens.mjs';
 import { markMobSourceMutation } from '../src/mobs/source-edit-epoch.mjs';
@@ -175,4 +176,39 @@ test('Sunshale Copperfold and historical v48 retain original service identities 
   assert.deepEqual(workday.placement.scope, historical.scope);
   assert.equal(workday.citizenId, 'citizen:sunshale:' + historical.scope.site.slice('civ:surface-v1:'.length) + ':attendant');
   assert.deepEqual(readSunshaleCourt(historical.placement).point, workday.course.at(-1).map(Math.floor));
+});
+
+
+test('general Sunshale admits only the exact Desert Village version and keeps its signed owner gates', async () => {
+  const { catalog } = await openOrdinaryDesertProduction({
+    assets: new URL('http://catalog.invalid/'),
+    async fetcher(url) {
+      return new Response(await readFile(new URL('../assets/civilization' + new URL(url).pathname, import.meta.url)));
+    },
+  });
+  const entry = readCatalogSunshale(receipts.scope, catalog);
+  assert.equal(entry, catalog.get(id));
+  assert.deepEqual([entry.sourceVersion, entry.settlements, entry.placement.orientations], [version, ['village'], [1]]);
+  assert.deepEqual(['village', 'town', 'city'].filter(settlement =>
+    catalog.query({ biome: 'desert', category: 'temple', settlement }).includes(entry)), ['village']);
+  assert.equal(readCatalogSunshale({ ...receipts.scope, generator: 'mythwrought-world-ascension-v55' }, catalog), null);
+  const source = await catalog.inspectPlacementSource(id, version);
+  assert.ok(source);
+  assert.equal(await catalog.loadBlueprint(id, { settlement: 'town', version }), null);
+
+  await inspectSavedVillageStage(newPair.stages.paving, async world => {
+    const authority = { receipts, world, isCurrent: () => true, catalogEntry: entry };
+    assert.equal(readSunshaleWorkday(receipts.placement, authority)?.citizenId, citizenId);
+    assert.equal(readSunshaleWorkday(receipts.placement, { ...authority, isCurrent: () => false }), null);
+    assert.equal(readSunshaleWorkday(receipts.placement, { ...authority, catalogEntry: { ...entry, sourceVersion: 'f'.repeat(64) } }), null);
+    const wrongPose = structuredClone(receipts);
+    const recorded = JSON.parse(wrongPose.placement.outcome);
+    recorded.placements.find(plot => plot.canonicalId === id).origin[0]++;
+    wrongPose.placement.outcome = JSON.stringify(recorded);
+    assert.equal(readSunshaleWorkday(wrongPose.placement, { ...authority, receipts: wrongPose }), null);
+    const mixedPaving = { ...receipts, paving: copperReceipts.paving };
+    assert.equal(readSunshaleWorkday(receipts.placement, { ...authority, receipts: mixedPaving }), null);
+    const alternate = archivedReceipts((await open('2026-12-13/v939-business-civ-ordinary-desert-population-first-stage.json.gz')).stages);
+    assert.equal(readSunshaleWorkday(alternate.placement, { ...authority, receipts: alternate }), null);
+  }, { allowCompactPack1: true });
 });

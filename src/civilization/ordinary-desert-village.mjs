@@ -30,6 +30,7 @@ import { settlementRegionAt } from './site-discovery.mjs';
 import { VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
 import { openOriginalDesertTemple, openOriginalTemperateVillageTemple } from './settlement-temple.mjs';
 import { openSnowVillageWorkplaces } from './snow-village-workplaces.mjs';
+import { hasOrdinarySunshale } from './sunshale-citizen.mjs';
 import { openPlacedSunspireSchool, sunspireSchoolId } from './sunspire-school.mjs';
 import { routeStockSettlementVenues } from './stock-settlement-commerce.mjs';
 import { openReviewedTownServices } from './town-citizens.mjs';
@@ -275,9 +276,12 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
   }
   const hasSmallForge = desertTown && plots.some(({ canonicalId, sourceVersion }) =>
     canonicalId === 'r3:blacksmith:desert:small:1' && hasOriginalBlacksmithHearth(canonicalId, sourceVersion));
+  const sunshaleCatalog = classification === 'village' && biome === 'desert' &&
+    scope.generator === WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR && hasOrdinarySunshale(plots)
+    ? catalog ?? await Promise.resolve().then(readCatalog).catch(() => null) : null;
   const [residents, services, auxiliary, produce, yard, forge, mirage] = await Promise.all([
     housing,
-    openReviewedTownServices({ ...activePorts, scopeToSite: true }, receipts),
+    openReviewedTownServices({ ...activePorts, scopeToSite: true }, receipts, sunshaleCatalog),
     openDesertSettlementWorkplaces(activePorts, receipts),
     desertTown ? openCinnabarProduceMarket(activePorts, receipts) : null,
     desertTown ? openDesertLumberyard(activePorts, receipts) : null,

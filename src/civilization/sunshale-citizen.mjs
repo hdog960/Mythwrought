@@ -6,6 +6,7 @@ import { review as sporeWorldVillage } from '../../assets/civilization/seed27193
 import { review as rootMazeWorldVillage } from '../../assets/civilization/seed27193-v52-desert-village/review.mjs';
 import { review as gleamstepEcologyVillage } from '../../assets/civilization/seed27206-v55-desert-village/review.mjs';
 import { readVillageCohortPlacements, readVillageExtensionPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
+import { settlementClassForSite } from './settlement-identity.mjs';
 import { tradePlacementTransform } from './trade-materializer.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
@@ -48,6 +49,12 @@ function readLegacyWorkday(receipt) {
 }
 
 const matchesTemple = plot => plot.canonicalId === temple.canonicalId && plot.sourceVersion === temple.sourceVersion;
+export const hasOrdinarySunshale = plots => plots.some(matchesTemple);
+
+export function readCatalogSunshale(scope, catalog) {
+  if (scope.generator !== WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR || settlementClassForSite(scope.site) !== 'village') return null;
+  return catalog?.query({ biome: 'desert', category: 'temple', settlement: 'village' }).find(matchesTemple) ?? null;
+}
 
 // These exact reviewed v120 pairs share the original course, not service authority.
 export const copperfoldSunshaleSite = 'civ:surface-v1:1467945716:-1:-1';
@@ -80,17 +87,24 @@ function exactReceipt(receipt, revision, claim, source, evidence) {
     request.expectedRevision === revision - 1 && request.evidence === evidence;
 }
 
-function permitsOrdinarySunshale(binding, { receipts, world, isCurrent } = {}, receipt, plot) {
-  if (!binding || reviewedOrdinarySunshaleBinding(receipts?.scope) !== binding) return false;
-  const { site, seed, generator, placement, paving, origin } = binding;
-  const placementRef = villagePlacementReceiptReference(binding, placement);
-  const roadRef = villagePlacementReceiptReference(binding, paving, 'road');
-  const road = receipts.paving;
-  return isCurrent?.() === true && receipts.placement === receipt && receipts.placementSha256 === placement &&
-    receipts.pavedStageSha256 === paving && exactReceipt(receipt, 1, site, 'civ:placement', placementRef) &&
-    exactReceipt(road, 2, site + ':road', 'civ:road', roadRef) && road.outcome === roadRef &&
-    plot.turns === temple.turns && plot.origin.every((coordinate, axis) => coordinate === origin[axis]) &&
-    world?.seed === seed && world.base?.generationProfile?.generator === generator &&
+function permitsOrdinarySunshale({ receipts, world, isCurrent, catalogEntry } = {}, receipt, plot) {
+  if (!receipts?.scope || isCurrent?.() !== true || receipts.placement !== receipt) return false;
+  const { scope, placementSha256, pavedStageSha256, paving } = receipts;
+  const { site, seed, generator } = scope;
+  if (world?.seed !== seed || world.base?.generationProfile?.generator !== generator || plot.turns !== temple.turns) return false;
+  const binding = reviewedOrdinarySunshaleBinding(scope);
+  if (binding && (placementSha256 !== binding.placement || pavedStageSha256 !== binding.paving ||
+      !plot.origin.every((coordinate, axis) => coordinate === binding.origin[axis]))) return false;
+  if (catalogEntry) {
+    if (!matchesTemple(catalogEntry) || catalogEntry.biome !== 'desert' || catalogEntry.category !== 'temple' ||
+        settlementClassForSite(site) !== 'village' || generator !== WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR ||
+        !catalogEntry.placement?.orientations?.includes(plot.turns)) return false;
+  } else if (!binding) return false;
+  if (![placementSha256, pavedStageSha256].every(digest => /^[a-f0-9]{64}$/.test(digest))) return false;
+  const placementRef = villagePlacementReceiptReference(scope, placementSha256);
+  const roadRef = villagePlacementReceiptReference(scope, pavedStageSha256, 'road');
+  return exactReceipt(receipt, 1, site, 'civ:placement', placementRef) &&
+    exactReceipt(paving, 2, site + ':road', 'civ:road', roadRef) && paving.outcome === roadRef &&
     planWorkday(plot).every(([x, y, z]) => world.get(Math.floor(x), y - 1, Math.floor(z)) === BLOCK.WOOD &&
       !collides(world, x, y, z) && collides(world, x, y - .002, z));
 }
@@ -102,7 +116,7 @@ export function readSunshaleWorkday(receipt, ordinary) {
   if (!plot) return null;
   const { site, seed, generator, digest } = JSON.parse(reference);
   if (generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR && !generatedVillageReferences.has(reference) &&
-      !permitsOrdinarySunshale(reviewedOrdinarySunshaleBinding({ site, seed, generator }), ordinary, receipt, plot)) return null;
+      !permitsOrdinarySunshale(ordinary, receipt, plot)) return null;
   const location = site.slice('civ:surface-v1:'.length);
   return { placement: { scope: { site, seed, generator }, digest }, reference, course: planWorkday(plot),
     markerId: 'sunshale-court-' + location.replaceAll(':', '-'), citizenId: 'citizen:sunshale:' + location + ':attendant',
@@ -120,7 +134,7 @@ export function openSunshaleAttendant(ports) {
   const workday = readSunshaleWorkday(ports.placementReceipt, ordinarySunshale);
   if (!workday) return null;
   const { placement, reference, course, citizenId, workplace } = workday;
-  const strictOrdinary = isReviewedOrdinarySunshaleScope(placement.scope);
+  const strictOrdinary = Boolean(ordinarySunshale);
   if (strictOrdinary && ports.scopeToSite !== true) return null;
   const readRevision = strictOrdinary ? createMobSourceRevision(ordinarySunshale.world) : null;
   let revision = readRevision?.(), physical = true;
