@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "72a29eeac44ea09aeef75fdf1a5a1500d3a189aa",
+  "head": "2cfbca07fbd2576390ec08141ea3eecf298ab467",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,35 +48,35 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Qualify Frostmug Hearth on the exact signed v120 Frostfold site",
+  "phase": "Qualify five originals at their exact signed v120 sites",
   "session": "business-20261215-alpha-88692bd7-1308-01",
   "operator": "business",
-  "done": "Accepted original r1:tavern:snow:small:001 version b8c5ce3276c99413493356438de6e5253a12f94e4fec4a924802919c099f4224 for staffed counter and map discovery at seed 1518278573 region [-1,3], origin [-440,8,2782], turn 0. The signed extension retained the seven predecessor plots and 404 pavers, with five new pavers. There are five exact reviewed site qualifications across four distinct originals. The general catalog remains 210/1515 with all 210 prior rows preserved, 1305 pending Alpha originals, 1515 deferred originals and 22/150 strict settlements.",
-  "blocker": "Highfetter still needs a lawful signed Mountain Town lot and stock shelter proof. Rimewheel's retained terrain trials found zero bearing centers. Mirage still needs stock residential registration and a lawful eligible scheduling path. Genuine Recorder, physical iPhone and creator release requirements are open.",
-  "remaining": "Only the exact Frostfold supplemental use of Frostmug is qualified. Wider use requires legitimate ordinary eligibility and its own applicable evidence. Preserve Highfetter, the Umberbrook scope, the signed Mirage prototype and all previous site and release gates.",
-  "next": "Receive Civic's exact Highfetter Mountain Town site or a genuinely eligible retained original. For Duneflute, use the standalone v120 private witness only within that scope and obtain the occupied signed Town before-image and roads before any Town-wide approval. Keep its historic v45 receipts independent.",
+  "done": "Approved Mirage (Sunford residence/workday), Garden-Court (Hazelspan treatment), Duneflute (staffed ledger/marker), Willowcue (Brookmere theater marker) and Ochreshade (both authored shelter stalls) in their exact reviewed scopes. The isolated stock proofs retained receipts with origin stopped. v1344 seals 1527 source assets. The existing 210 general rows remain byte-identical, with 1305 pending Alpha and 1515 Beta-deferred. Ten reviewed site qualifications cover nine distinct originals. Strict ordinary count is 22/150 (18 Villages, 3 Towns, 1 City; 7 combinations, 12 independent seeds).",
+  "blocker": "Recorder failed its separate 1358 job. Physical iPhone and creator release authorization are open. Saffroncup has complete private v120 installed purchase, exact Save/cold and visual proof. Its scoped canonical intake still needs the guarded receiving checkpoint.",
+  "remaining": "All wider eligibility gates remain open for these exact-site decisions. Duneflute needs an occupied current Town before-image for wider use. Ochreshade was qualified one animal per separate profile at this exact site. Highfetter still needs a lawful signed Mountain Town lot with installed shelter evidence. Duplicative RPG long-history performance, genuine Recorder and physical iPhone remain separate release gates.",
+  "next": "Review and receive the separate exact v120 Saffroncup candidate after this checkpoint clears required verification. Apply-check the authenticated private patch against the receiving code, verify the legacy v55 control and the exact stock paid journal on the sealed scope, and preserve 16 plots and 1245 pavers. Decide exact-site scope without repeating the unchanged purchase or crediting a general offer.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Commerce portable witness SHA-256 7f55dcaa6a57ddda1f8d5e00486e39127481f9ceb5a45645d5a14bd02da6972d records 1254 grounded stock stops, grounded service, map marker, Settings Save and independent stopped-origin recovery. Both transport payloads matched their declared compressed and decoded hashes.",
-    "Sealed v1343 manifest 87d097e0027f808c13b6192880ca5b8bad41bc30ffc7057e9de9a4bf041ed5ca verifies 1524 assets. Focused stock receiving took 137.444 seconds after the 1.373-second initial install and archive import. The same real stock workday, three exact receipts and 52410 styled indices recovered in separate Chromium after the origin refused connections.",
-    "Node 24.22.3 Frostfold source, stock owner, version and site, blocked paving, general offer and exact ordered renderer controls passed. Literal-roof rendering used 817808 of the existing 884736 resident bytes. Existing upper-roof staging, indexed terrain, Pack 3 roof GPU and Alpha scope tests passed. The separate Whitehook paid archive recovered the established worker and 80-coin native Sell quote with its exact prior bytes.",
-    "The frozen Builder source and blob matched the exact retained Alpha version, and the 210 general rows are byte-identical to checkpoint 1357. No new strict settlement was counted.",
-    "Required Mythwrought verification run 49984941867 completed successfully for published 1357. The separate genuine Recorder job 49984941850 failed and remains a release blocker."
+    "node --test tests/civ-reviewed-v120-site-intake.test.mjs",
+    "node --test tests/pack5-integration-live.test.mjs tests/pack5-mixed-settlement-stress.test.mjs tests/pack5-mixed-visibility.test.mjs",
+    "node --test tests/civ-alpha-1515-scope.test.mjs tests/ci/nonblock-cache-manifest.test.mjs",
+    "node scripts/ci/build-stage-cache-manifest.mjs --check",
+    "Actual signed scope, stock movement/action, ordinary Settings Save and separate Chromium process with origin ECONNREFUSED by original. See evidence README. Willowcue focused 64.728s; Ochreshade rest-stall 91.021s; quiet-stall resumed cold 29.399s after the initial out-of-residency wait.",
+    "Predecessor 1358 GitHub verification 49990104539 completed success on exact head 62e6742afbe8baf046c42d3c2f1b71eb25562d8d. Recorder run 49990104540 completed failure separately."
   ],
   "files": [
     "docs/civilization/PRODUCTION_CRITICAL_PATH.md",
-    "docs/developer-checkpoints/evidence/2026-12-16/frostmug-frostfold/README.md",
-    "docs/developer-checkpoints/evidence/2026-12-16/frostmug-frostfold/decision.json",
-    "src/civilization/reviewed-frostfold-frostmug.mjs",
-    "tests/civ-frostmug-frostfold.test.mjs"
+    "docs/developer-checkpoints/evidence/2026-12-16/reviewed-v120-sites/README.md",
+    "docs/developer-checkpoints/evidence/2026-12-16/reviewed-v120-sites/decisions.json.gz",
+    "tests/civ-reviewed-v120-site-intake.test.mjs",
+    "nonblock-stage-assets.json"
   ],
   "recovery": [
-    "Previous canonical checkout c30aaf9b7c0969e3d8b9a5fe4e70876e39461e86, exact tested code 72a29eeac44ea09aeef75fdf1a5a1500d3a189aa. Chronicle and proof paths are in the committed Frostmug site decision.",
-    "Frostmug signed transport SHA-256 9438a67c539dec7fcec25c2273a02cd28402d79dd5649409b66cbb0a92298650. Keep its existing signed profile, the exact previous pairs and the official 210-row packet. Exact rebased signed state export SHA-256 85b60fe74efd3faec815a5d75c848f684b9ee82245335f1d0141eeaf5d931d74, retained privately.",
-    "Mirage private v134202 and completed disconnected witness remain separate. Save and independent recovery report SHA-256 7c082b4d1b74cb73ce620c9a357ac6f8a89a689b93579bef6177259908c2a79d. Rimewheel refused terrain remains isolated.",
-    "Private Duneflute v120 archive 7c1bdeddecc0e5f48548bf32892f747991bf667b3593c4435a0fbefff0523eee. Exact private receipt pair and grounded service, Settings Save and stopped-origin recovery passed in 103.232 seconds on seed 180 [3,3]. The protected 12-plot v45 archive remained byte-identical. Zero general or strict settlement credit.",
-    "Saffroncup 1357 detached rebuild exactly reproduced the 477490-byte unsigned v120 pair, SHA-256 4e552998cf84dfe217fb914951094c1ba61d270a7381ae73ce0322c8a6dd773e. All 16 historical plot identities and 1245 road rows matched. The v120 owner decision and an installed stock Dry Twig purchase, Save and recovery are still open.",
-    "Garden-Court v120 unsigned rebuild SHA-256 f807d402bf81c626b9a1814c32d80dd0f6d3fe6eb390f53c2b8b51a8c4b8fc84 retains all 14 plot identities and 1485 routing rows. Pending exact v120 owner and stock treatment investigation.",
-    "The private v134204 Sunford residence seal 695a9147cd7bfe8f995c60f9b389e1d66640a5dea1d487bc8719547d908c4f7b registered the exact Mirage revision-3 resident and preserved all 16 earlier homes and all existing citizen journals. Focused workday and offline testing is in flight. No published Mirage change."
+    "docs/developer-checkpoints/evidence/2026-12-16/reviewed-v120-sites/mirage-partitions.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-16/reviewed-v120-sites/willowcue-stock.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-16/reviewed-v120-sites/ochreshade-quiet-stall.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-16/reviewed-v120-sites/ochreshade-rest-stall.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-12/v570-eastern-town-native-stage.json.gz",
+    "Saffroncup private v1345 receiving packet SHA-256 3601fba5edf5389530ba1435bec4361ae11dfbd27f6f951bcb92bea8cda396ef. Exact stock journal proof SHA-256 34e0df17b41632af86d9423f71e63280370957ad3052d62208f1207fe8372f00. The separate local proof completed in 65.590 seconds. The checked patch SHA-256 is b65e933780d4f885fca366127e0a4297a981c11d4ddebb2be177457a6841020a."
   ]
 }
