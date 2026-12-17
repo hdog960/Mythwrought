@@ -1,0 +1,166 @@
+import { createHash } from 'node:crypto';
+
+const digest = /^[0-9a-f]{64}$/;
+const classes = ['village', 'town', 'city'];
+const biomeNames = ['temperate', 'desert', 'snow', 'enchanted-forest', 'mountain'];
+const prefabChecks = ['structure', 'collision', 'entrance', 'foundationContract', 'renderBudget', 'visual', 'authoredRole'];
+const physicalChecks = ['bearing', 'road'];
+const installedChecks = ['gameplay', 'settingsSave', 'offlineRecovery'];
+const settlementChecks = ['composition', 'residents', 'connectedRoads', 'discovery', 'settingsSave', 'offlineRecovery'];
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+const hasDigests = (object, keys) => keys.every(key => digest.test(object?.[key] ?? ''));
+const opened = new WeakSet();
+
+function buildingSubject(subject) {
+  return typeof subject?.canonicalId === 'string' && subject.canonicalId.length > 0 &&
+    typeof subject.role === 'string' && subject.role.length > 0 &&
+    hasDigests(subject, ['sourceVersion', 'placementContractSha256', 'prefabDependenciesSha256']);
+}
+
+function generatedSite(scope) {
+  const match = /^civ:surface-v1:(-?\d+):(-?\d+):(-?\d+)$/.exec(scope?.site ?? '');
+  return match && Number(match[1]) === scope.seed && (scope.seed | 0) === scope.seed &&
+    scope.site === 'civ:surface-v1:' + match.slice(1).map(Number).join(':') &&
+    /^mythwrought-world-ascension-v[1-9]\d*$/.test(scope.generator ?? '') &&
+    classes.includes(scope.classification) && biomeNames.includes(scope.biome) &&
+    hasDigests(scope, ['baselineSha256', 'runtimeDependenciesSha256']);
+}
+
+function sitePlacement(scope) {
+  return ['ordinary', 'reviewed-site'].includes(scope.placementAuthority) &&
+    ['ordinary', 'reviewed-site', 'unverified'].includes(scope.servicePath) &&
+    Array.isArray(scope.origin) && scope.origin.length === 3 && scope.origin.every(Number.isSafeInteger) &&
+    [0, 1, 2, 3].includes(scope.turns) && hasDigests(scope, ['placementSha256', 'pavingSha256']);
+}
+
+function requirements(receipt) {
+  switch (receipt.kind) {
+    case 'prefab':
+      if (!buildingSubject(receipt.subject) || receipt.scope !== undefined) break;
+      return { required: prefabChecks, optional: [] };
+    case 'site':
+      if (!buildingSubject(receipt.subject) || !generatedSite(receipt.scope) || !sitePlacement(receipt.scope)) break;
+      return { required: physicalChecks, optional: installedChecks };
+    case 'settlement':
+      if (!generatedSite(receipt.scope) || receipt.subject !== undefined ||
+          !Array.isArray(receipt.includedSiteReceiptSha256) || receipt.includedSiteReceiptSha256.length === 0 ||
+          !receipt.includedSiteReceiptSha256.every(value => digest.test(value)) ||
+          new Set(receipt.includedSiteReceiptSha256).size !== receipt.includedSiteReceiptSha256.length) break;
+      return { required: settlementChecks, optional: [] };
+  }
+  throw Error('Invalid qualification receipt scope');
+}
+
+function freeze(value) {
+  for (const child of Object.values(value)) if (child && typeof child === 'object') freeze(child);
+  return Object.freeze(value);
+}
+
+/** Open an exact receipt pinned by the reviewing owner, never by the candidate being evaluated. */
+export async function openProductionQualificationReceipt({ bytes, expectedSha256, readArtifact, verifyAssertion }) {
+  if (!digest.test(expectedSha256 ?? '') || sha256(bytes) !== expectedSha256)
+    throw Error('Qualification receipt differs from its owner pin');
+  const receipt = JSON.parse(bytes);
+  if (receipt?.schema !== 'mythwrought.production-qualification-receipt.v1') throw Error('Unknown qualification receipt');
+  const { required, optional } = requirements(receipt);
+  const evidence = receipt.evidence;
+  if (!evidence || required.some(check => !Object.hasOwn(evidence, check)) ||
+      Object.keys(evidence).some(check => !required.includes(check) && !optional.includes(check)))
+    throw Error('Claim evidence is missing or outside its receipt scope');
+  if (receipt.kind === 'site' && installedChecks.some(check => Object.hasOwn(evidence, check)) &&
+      (receipt.scope.servicePath === 'unverified' || !installedChecks.every(check => Object.hasOwn(evidence, check))))
+    throw Error('Installed site evidence requires gameplay, normal Save and independent offline recovery');
+  if (typeof verifyAssertion !== 'function') throw Error('Qualification receipt requires a scoped assertion verifier');
+  const artifacts = new Map();
+  for (const [check, reference] of Object.entries(evidence)) {
+    if (!hasDigests(reference, ['artifactSha256']) || reference.assertion !== check)
+      throw Error('Claim requires its own explicit evidence assertion: ' + check);
+    if (!artifacts.has(reference.artifactSha256)) {
+      const artifact = await readArtifact(reference.artifactSha256);
+      const artifactBytes = artifact == null ? null : Buffer.from(artifact);
+      if (!artifactBytes || sha256(artifactBytes) !== reference.artifactSha256)
+        throw Error('Qualification artifact differs from the reviewed pin');
+      artifacts.set(reference.artifactSha256, artifactBytes);
+    }
+  }
+  const verified = freeze({ ...receipt, sha256: expectedSha256 });
+  for (const [check, reference] of Object.entries(evidence)) {
+    if (await verifyAssertion({ check, reference, receipt: verified,
+      bytes: artifacts.get(reference.artifactSha256) }) !== true)
+      throw Error('Reviewed artifact did not establish the scoped assertion: ' + check);
+  }
+  opened.add(verified);
+  return verified;
+}
+
+function sameSubject(a, b) {
+  return ['canonicalId', 'sourceVersion', 'role', 'placementContractSha256', 'prefabDependenciesSha256']
+    .every(field => a?.[field] === b?.[field]);
+}
+
+function sameSitePlacement(a, b) {
+  return ['site', 'seed', 'generator', 'classification', 'biome', 'turns', 'baselineSha256', 'runtimeDependenciesSha256',
+    'placementSha256', 'pavingSha256', 'placementAuthority', 'servicePath'].every(field => a[field] === b?.[field]) &&
+    a.origin.every((value, axis) => value === b?.origin?.[axis]);
+}
+
+/** A building intake cannot use a settlement receipt or a reviewed-site extension as ordinary proof. */
+export function assessOriginalProductionIntake({ entry, existing, prefab, sites = [], expectedScopes = [] }) {
+  if (!Array.isArray(entry.classes) || entry.classes.length === 0 ||
+      entry.classes.some(classification => !classes.includes(classification)) ||
+      new Set(entry.classes).size !== entry.classes.length || !biomeNames.includes(entry.biome))
+    throw Error('Expected exact reviewed settlement classes and biome');
+  const placementContractSha256 = sha256(JSON.stringify(entry.placement ?? null));
+  const subject = { ...entry, placementContractSha256 };
+  if (existing) {
+    if (existing.canonicalId !== entry.canonicalId || existing.sourceVersion !== entry.sourceVersion)
+      throw Error('An existing admission cannot be replaced');
+    if (!entry.classes.every(classification => existing.settlements.includes(classification)))
+      throw Error('Scope expansion needs a separate owner decision');
+    return { state: 'existing', newlyAdmitted: 0 };
+  }
+  if (!opened.has(prefab) || prefab.kind !== 'prefab' || !sameSubject(prefab.subject, subject))
+    return { state: 'needs-prefab-receipt' };
+  if (sites.some(site => !opened.has(site) || site.kind !== 'site' || !sameSubject(site.subject, subject) ||
+    site.scope.biome !== entry.biome || !entry.classes.includes(site.scope.classification) ||
+    !expectedScopes.some(expected => sameSitePlacement(site.scope, expected))))
+    throw Error('Site evidence differs from the reviewed original or requested class');
+
+  const placement = sites.filter(site => site.scope.placementAuthority === 'ordinary');
+  const installed = placement.filter(site => site.scope.servicePath === 'ordinary' &&
+    installedChecks.every(check => Object.hasOwn(site.evidence, check)));
+  const missing = entry.classes.flatMap(classification => {
+    const count = new Set(placement.filter(site => site.scope.classification === classification)
+      .map(site => site.scope.site)).size;
+    return [
+      ...(count < 2 ? [{ classification, check: 'independent-ordinary-placement', count }] : []),
+      ...(!installed.some(site => site.scope.classification === classification) ?
+        [{ classification, check: 'ordinary-installed-gameplay-save-cold' }] : []),
+    ];
+  });
+  if (missing.length) return { state: 'needs-site-evidence', missing };
+  const reference = (receipt, gate) => 'sha256:' + receipt.evidence[gate].artifactSha256 + '#' + entry.canonicalId;
+  return {
+    state: 'ready-for-owner-write',
+    siteReceiptSha256: placement.map(site => site.sha256),
+    prefabReceiptSha256: prefab.sha256,
+    writerEvidence: {
+      native: reference(prefab, 'structure'),
+      originalVisual: reference(prefab, 'visual'),
+      functional: reference(installed[0], 'gameplay'),
+      placementReceipt: 'sha256:' + placement[0].sha256 + '#' + entry.canonicalId,
+    },
+  };
+}
+
+/** A settlement claim is counted only against the exact site receipts it names. */
+export function verifyCompleteSettlementReceipt(settlement, sites, expectedScope) {
+  if (!opened.has(settlement) || settlement.kind !== 'settlement') return false;
+  const { scope } = settlement;
+  const scopeFields = ['site', 'seed', 'generator', 'classification', 'biome', 'baselineSha256', 'runtimeDependenciesSha256'];
+  const matches = subject => scopeFields.every(field => subject?.[field] === scope[field]);
+  if (!matches(expectedScope)) return false;
+  const exact = sites.filter(site => opened.has(site) && site.kind === 'site' &&
+    matches(site.scope) && site.scope.placementAuthority === 'ordinary');
+  return settlement.includedSiteReceiptSha256.every(sha => exact.some(site => site.sha256 === sha));
+}

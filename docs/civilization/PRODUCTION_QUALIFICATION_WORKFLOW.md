@@ -1,0 +1,23 @@
+# Civilization production qualification workflow
+
+The creator's December 17 process reset starts from published checkpoint 1369 and the preserved Saffroncup and Brookmere receipt checkpoint. The normal v1 production offer is reserved for admitted originals. An owner-reviewed scratch intake may exercise the existing physical planner before final approval. That intake produces no production approval and stays outside New World, the installed catalog, and general save reopening.
+
+## Prepare the original before opening a site
+
+1. Read the frozen Builder original through the pinned bounded source. Establish its exact version and provenance, intended role, native fixtures and local approaches. Prepare the placement contract on the original geometry. Verify structure, collision, entrances, foundation requirements, render and appearance limits, and the relevant role owner. Keep dependency fingerprints and measurements in a prefab receipt. These checks can run before terrain exists.
+2. Use the original coordinates and orientation transform for authored anchors. A portable role contract can establish the counter, fixture, floor, service rules and expected ledger deltas. A world still supplies its own lawful resident, route and stock authority. A workday observation establishes delivery or production only when the stock owner actually commits that outcome. Moonbridge staffing remains supported at its verified site. It cannot stand in for an authored yield and inventory policy.
+3. Authenticate the reviewed scratch input against the receiving head, frozen source, exact original, role, generator, plot, terrain before-image, catalog and reservations. Read the canonical survey before new construction obscures it. Test actual bearing and connected road with the existing planners and protection. Preserve the signed predecessor. A placement plan retains its native scope until there is a lawful ordinary receipt pair.
+
+## Review and write
+
+Record each required site independently. Bearing and connected road are physical checks. A scoped installed receipt captures stock gameplay through the correct owner, normal Settings Save and a separate process with its origin stopped. Historical proof can be reused where the exact scope, source and dependencies still match. For general eligibility retain independently verified ordinary placements and an applicable ordinary installed role witness for the requested class. Review exact-site exceptions under their own decisions.
+
+A settlement receipt cites the exact site evidence and establishes its own composition, population, connected infrastructure, discovery and recovery. Adding a building row earns no settlement credit.
+
+The receiving owner compares the exact catalog baseline and existing approvals before writing. Use the explicit prefab and site references. A historical receipt used under its original policy stays valid in that scope. A scratch placement, a checked artifact digest, and a sampled sibling each have limited authority. Once the reviewed candidate has all applicable evidence, the sole owner uses the existing production writer and reopens its output using the production reader. Existing versions with unchanged requested scope return zero additions.
+
+## Reuse and timings
+
+Keep the sealed package immutable across compatible installed checks. Use a new profile per case and an independent cold browser process for each genuinely new or affected recovery. Record source authentication, prefab qualification, site planning, installed gameplay, Save, cold and owner write separately. Record which authenticated phases were reused. Compare elapsed time on the same eligible work, including setup and recovery, before reporting browser savings or approval throughput.
+
+Keep the original Alpha scope, biome/class weights, protected terrain and construction, gameplay and visual requirements, device budgets and all release gates. Publish only through the existing owner procedure and creator authorization.

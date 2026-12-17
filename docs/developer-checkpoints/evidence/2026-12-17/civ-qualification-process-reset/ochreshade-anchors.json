@@ -1,0 +1,60 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:19:3:4",
+    "seed": 19,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:tavern:desert:medium:001",
+    "sourceVersion": "7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9",
+    "origin": [
+      2744,
+      11,
+      3591
+    ],
+    "turns": 0
+  },
+  "proof": "exact current v120 archive mounted in native memory only; source, turn and both signed stages unchanged",
+  "authoredCounterPresent": true,
+  "result": {
+    "ledger": {
+      "at": [
+        2757,
+        12,
+        3607
+      ],
+      "expected": {
+        "symbolicId": "pack5:086",
+        "variant": "ledger-service",
+        "rotation": 0
+      },
+      "actual": {
+        "symbolicId": "pack5:086",
+        "variant": "ledger-service",
+        "rotation": 0
+      }
+    },
+    "player": {
+      "position": [
+        2757.5,
+        12,
+        3608.5
+      ],
+      "floor": 3,
+      "expectedFloor": 3,
+      "bodyClear": true,
+      "supported": true
+    },
+    "worker": {
+      "position": [
+        2757.5,
+        12,
+        3606.5
+      ],
+      "volume": "clear",
+      "grounded": true
+    }
+  },
+  "elapsedMs": 5584.747,
+  "newGeneral": 0
+}

@@ -8,6 +8,7 @@ import { createBuildingCatalog } from '../../assets/civilization/seed42/catalog-
 import { openProductionBoundedSettlementCatalog } from '../../src/civilization/bounded-building-source.mjs';
 import { requireNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
+import { assessOriginalProductionIntake } from './production-qualification-receipts.mjs';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
@@ -92,4 +93,27 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
   const counts = pending ? { candidateVersions: entries.length } :
     { newlyAdmitted: entries.length, qualifiedVersions: reopened.qualifiedVersions };
   return { ...counts, geometryReads, decisionSha256 };
+}
+
+/** Only the receiving owner calls this after reviewing typed, independently pinned evidence. */
+export async function writeQualifiedOriginalServiceProduction({ expectedApprovalSha256, reviewedEntries, ...ports }) {
+  assert.equal(sha(JSON.stringify(ports.packet)), expectedApprovalSha256, 'Production baseline changed before owner intake');
+  const current = new Map(ports.packet.admissions.map(entry => [entry.canonicalId, entry]));
+  assert.equal(current.size, ports.packet.admissions.length, 'Existing catalog contains duplicate identities');
+  const entries = [];
+  const seen = new Set();
+  for (const { entry, prefab, sites, expectedScopes } of reviewedEntries) {
+    assert.ok(!seen.has(entry.canonicalId), 'Duplicate reviewed original: ' + entry.canonicalId);
+    seen.add(entry.canonicalId);
+    const result = assessOriginalProductionIntake({ entry, prefab, sites, expectedScopes, existing: current.get(entry.canonicalId) });
+    if (result.state === 'existing') continue;
+    assert.equal(result.state, 'ready-for-owner-write', JSON.stringify(result));
+    entries.push({ ...entry, ...result.writerEvidence, prefabQualificationReceiptSha256: result.prefabReceiptSha256,
+      siteQualificationReceiptsSha256: result.siteReceiptSha256 });
+  }
+  if (entries.length === 0) return { newlyAdmitted: 0, qualifiedVersions: current.size, geometryReads: 0 };
+  return writeOriginalServiceProduction({
+    output: ports.output, builderHead: ports.builderHead, builderTree: ports.builderTree,
+    catalog: ports.catalog, packet: structuredClone(ports.packet), geometry: ports.geometry, payloads: ports.payloads, entries,
+  });
 }
