@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "decision": "reviewed-exact-site-staffing-witness",
+  "scope": {
+    "site": "civ:surface-v1:27206:-2:9",
+    "seed": 27206,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "name": "Moonbridge",
+  "biome": "enchanted-forest",
+  "classification": "town",
+  "original": {
+    "canonicalId": "r3:lumberyard:enchanted-forest:small:1",
+    "sourceVersion": "0a329532fb4cb5a6b20934e7b9d390074a5a8cfbd2aa1a0374a7dda6bed95633",
+    "origin": [
+      -1302,
+      10,
+      7320
+    ],
+    "turns": 0
+  },
+  "qualification": {
+    "groundedAuthoredWorkday": true,
+    "normalSettingsSave": true,
+    "independentStoppedOriginRecovery": true,
+    "productiveForestry": false,
+    "trade": false,
+    "generalAdmission": false,
+    "strictSettlementCredit": false
+  },
+  "receiving": {
+    "checkpoint": 1360,
+    "head": "1a0233b13b6107799ffe0a8873482871fc60bc3a",
+    "reconstructionCheckpoint": 1359,
+    "pinnedSource": "bcf6f1a6c021673b1cd5af67dc59c3d2b36e3bd2"
+  },
+  "stage": {
+    "id": "20261217-v1345",
+    "manifestSha256": "b1f50a8c6da61575f076b3519b7204e97a94d95d2e0bf16a786039a79f4c02ee",
+    "assets": 1527,
+    "shellCacheEntries": 1525
+  },
+  "source": {
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+    "producerBlob": "2043f2602298c5c5c88a36fbc7fbe7331457bb49",
+    "inheritedV55PlacementSha256": "cae67995b60b55704f86aa63d12b3e066825ab947405df5b7454177219f34760",
+    "inheritedV55PavingSha256": "1e3bbac68cae0dd753587c999bed9395a0d15570ca85b40e88eb8d52e396642d",
+    "v120BeforeImageSha256": "2b5c783bfd8fd2c58ac2b93d9dc64b1a7d4944bd34b20db749649f4055c40b84",
+    "unsignedPairSha256": "9866178a1fe7bbc1c75e96ce71c1f8f1e040a4e5159dbdcb6dca889c0ee903f1"
+  },
+  "receipts": {
+    "placementRevision": 1,
+    "placementSha256": "3138110baaeb219acf0b2976a66af76ff6e0b3e2f8ee09c1cddef01e0265056c",
+    "pavingRevision": 2,
+    "pavingSha256": "b73aea6c367a371e08d5fe7c0206ed833b0277465226e72205b80aa54a406026",
+    "citizenRegistrationRevision": 1,
+    "workerId": "civ:surface-v1:27206:-2:9:forest-lumberyard:lumber-worker",
+    "signedPlacementJournalSha256": "cecfa8427165870db47705f023002fe9f0f33e0ea5b94785439f89e55bd8fe9e",
+    "signedRegistrationJournalSha256": "13c1ff0f2466105dd5a7aab4c1c9187096918431c01533ba1f4bf9db8d9370e6",
+    "savedWorkdaySha256": "b0ee60c5101c58f00b3489790a8b3191dd98e799d899c95d0c5b44a863f9cc62",
+    "savedWorldImageSha256": "591efeb25afae2347945b60791bb03571ec52258ecc813b9b424bf92acc82986"
+  },
+  "installed": {
+    "rawReportSha256": "0921e3654c25fa625b4755407e34351e28248cd55f7ff3b02a55a35fb7d46726",
+    "phases": [
+      {
+        "label": "Reopened the exact retained v120 location and worker registration",
+        "wallMs": 11367
+      },
+      {
+        "label": "Normal Settings Save recorded the observed sapling-depot workday",
+        "wallMs": 94370
+      },
+      {
+        "label": "Grounded worker reached both authored endpoints through the stock workday",
+        "wallMs": 319476
+      },
+      {
+        "label": "Normal Settings Save persisted the original worker cursor and exact owner receipts",
+        "wallMs": 327939
+      },
+      {
+        "label": "Independent stopped-origin Chromium recovered the signed Town and restored the grounded worker",
+        "wallMs": 344069
+      }
+    ],
+    "coldOrigin": "ECONNREFUSED",
+    "authoredWaypoints": 25,
+    "initialRegistrationMs": 19654,
+    "retainedProfileContinuationMs": 344069,
+    "firstObservation": {
+      "reportSha256": "150e5ae77c1d31f212c26fd05f087a0c000f271fabbe37814174761514f8d5a9",
+      "diagnostic": "page.waitForFunction: Timeout 85000ms exceeded."
+    },
+    "secondObservation": {
+      "reportSha256": "37b51de0253118295b390fae2c440367d6313eb2c781dcf51476ecedb84099b0",
+      "diagnostic": "Error: Stock worker did not make progress toward return-to-livingwood-rack-grove for 42 seconds"
+    },
+    "wrongRegionAndGeneratorRejected": true
+  },
+  "generalApprovalAssetSha256": "d13bbcefd088adcb9027a70474bd23baa8bbb4b36388644d4a8ca7fa36cf6aac",
+  "unchangedGeneralApprovals": 210,
+  "evidenceSha256": {
+    "stock-report.json.gz": "e8828a0dcf5ff0ab5f1c8cb601c7c2a19fc00ae12fb871660225b948da7d276a",
+    "sapling-depot.png": "02cd7d771e0d346f02405b067deb412b8c29856538c85d3788389538d8d0be82",
+    "livingwood-rack.png": "629ac33f07ee6937e06452fc886b8515a6a327d027e7665cdd122077f61fed02",
+    "reconstruct-unsigned.mjs": "5f051aba2c95b5147ff9c9980fa2ea1843515de59857bd2dc1c71bd1643f0964",
+    "initial-stock-observation.json.gz": "adfb6bb311a0cb9417ab507d16b5abecf2aa4ce21dd782443bd583965141debd",
+    "depot-stock-observation.json.gz": "3daec11addb634c710de62c4cfff6b1e1e6dd4eb8deedafc49c64ac48e38ac2f"
+  }
+}
