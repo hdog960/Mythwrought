@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261217-alpha-ordinary-saffroncup-1375';
-const ASSET_RELEASE='20261217-alpha-ordinary-saffroncup-1375';
+const CACHE_NAME=CACHE_PREFIX+'20261217-alpha-saffroncup-general-1376';
+const ASSET_RELEASE='20261217-alpha-saffroncup-general-1376';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",

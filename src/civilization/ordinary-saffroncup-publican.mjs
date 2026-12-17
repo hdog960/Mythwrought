@@ -192,10 +192,15 @@ export function inspectOrdinarySaffroncup(world, scope, plots, catalog, homes, r
   if (!dryGround(center)) return refuse('public-grounding', { center });
 
   const ranked = homes.toSorted((a, b) => distance(a.route[0], room[0]) - distance(b.route[0], room[0]) ||
-    a.id.localeCompare(b.id, 'en')).slice(0, 8);
+    a.id.localeCompare(b.id, 'en'));
+  const accessByEntrance = new Map();
   for (const home of ranked) {
-    const starts = connectors(home.route[0], true);
-    const result = roadCourse(graph, starts, destinations);
+    // Several residents can share a door. Check each mounted entrance once
+    // so a nearer house with many bedrooms cannot hide a connected house.
+    const entrance = home.route[0], key = entrance.join(',');
+    if (!accessByEntrance.has(key))
+      accessByEntrance.set(key, roadCourse(graph, connectors(entrance, true), destinations));
+    const result = accessByEntrance.get(key);
     if (!result) continue;
     const road = result.nodes.map(pose);
     const course = [...home.route.toReversed(), ...result.first, ...road.slice(1), ...result.last, ...room.slice(1)]
