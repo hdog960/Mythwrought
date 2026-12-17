@@ -52,7 +52,7 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
     const parts = [original, fittings, indexedFittings, furniture, compact].filter(Boolean);
     const roofBytes = pack3RoofInstanceBytes(roofInstances, indexedRoofSelectors);
     let vertices, indices, styledOpaque;
-    if (section === 0 && indexedRoofSelectors && reuseSurfaceSource &&
+    if (section === 0 && reuseSurfaceSource &&
         !parts.slice(1).some(part => part instanceof Float32Array ? part.buffer === original.buffer :
           part.vertices.buffer === original.buffer || part.indices.buffer === original.buffer) &&
         !packedSources.includes(original.buffer)) {

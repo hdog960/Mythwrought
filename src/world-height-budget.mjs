@@ -38,7 +38,7 @@ export function validateUpperSectionGeometry(vertices,water,indices,packedOpaque
    throw Error('Invalid instanced Pack 3 roof section');
   instancedBytes=pack3RoofInstanceBytes(roofInstances,indexedRoofSelectors)+indices.byteLength;
  }
- if(styledOpaque&&(vertices.length||!indexedRoofSelectors||!roofInstances||indices!==styledOpaque.indices||
+ if(styledOpaque&&(vertices.length||!roofInstances||indices!==styledOpaque.indices||
    styledOpaque.geometryBytes!==styledOpaque.positions.byteLength+styledOpaque.styleIds.byteLength+styledOpaque.texels.byteLength+indices.byteLength))
   throw Error('Invalid styled opaque terrain section');
  const opaqueBytes=styledOpaque?.geometryBytes??vertices.byteLength+(indices?.byteLength??0);

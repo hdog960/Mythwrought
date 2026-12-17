@@ -16,6 +16,7 @@ import { originalRegionalInns } from './original-regional-inns.mjs';
 import { originalScreeledgeBath } from './original-screeledge-bath.mjs';
 import { hasOriginalSunbarterMarket, openOriginalSunbarterMarketStaff } from './original-sunbarter-market.mjs';
 import { readVillageCohortPlacements } from './placement-stage.mjs';
+import { openFrostfoldFrostmug } from './reviewed-frostfold-frostmug.mjs';
 import { frostfoldWhitehookPaversIntact, includesWhitehookProvision,
   matchesFrostfoldWhitehookReceipts } from './reviewed-frostfold-whitehook.mjs';
 import { openRedwashStockCommerce } from './redwash-stock-commerce.mjs';
@@ -200,7 +201,9 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
   if (!['desert', 'snow'].includes(biome) && !originalBarns.length && !originalInns.length) return null;
   const housing = openOrdinaryVillageResidents(activePorts, receipts, biome);
   if (biome === 'snow') {
-    const [residents, services] = await Promise.all([housing, openSnowVillageWorkplaces(activePorts, receipts)]);
+    const [residents, services, frostmug] = await Promise.all([
+      housing, openSnowVillageWorkplaces(activePorts, receipts), openFrostfoldFrostmug(activePorts, receipts),
+    ]);
     if (!isCurrent()) return null;
     const lodging = services?.reception ? await openVillageLodging(activePorts, receipts, plots, services.reception) : null;
     if (!isCurrent()) return null;
@@ -209,7 +212,8 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
     const regionalShelter = openRegionalAnimalShelter(world, plots, isCurrent);
     const readAnimalShelter = icetrailShelter && regionalShelter ?
       (mob, query) => icetrailShelter(mob, query) ?? regionalShelter(mob, query) : icetrailShelter ?? regionalShelter;
-    return Object.freeze({ site: scope.site, citizens: [...residents, ...(services?.citizens ?? [])], isCurrent,
+    return Object.freeze({ site: scope.site, citizens: [...residents, ...(services?.citizens ?? []), ...frostmug ? [frostmug.citizen] : []], isCurrent,
+      observe: frostmug?.observe,
       get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
       openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable,
       readLodgingOffer: lodging?.readOffer, readGuestRest: lodging?.readRest,
