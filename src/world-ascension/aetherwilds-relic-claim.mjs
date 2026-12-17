@@ -1,5 +1,7 @@
 import { planRelicEligibility, ROD_RECIPE_PROPOSAL } from '../aetherwilds/gateway.mjs';
 import { openGameplayTransactions } from '../age-of-integration/gameplay-transactions.mjs';
+import { aetherheartActor as actorId, aetherheartItem as item, aetherheartLedger,
+  aetherheartSource as source, projectAetherheartClaim } from '../duplicative-rpg/aetherheart-receipt.mjs';
 import { isAetherwildsRelicGenerator, WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR } from '../environment-ground.mjs';
 import { BLOCK, collides, raycast } from '../voxel.mjs';
 import { createPrivateAetherwildsOre } from './aetherwilds-ore.mjs';
@@ -20,11 +22,8 @@ import { createAetherwildsCanopyHealer } from './aetherwilds-canopy-aid.mjs';
 import { createAetherwildsArchivistOwner } from './aetherwilds-archivist-lore.mjs';
 import { createAetherwildsHealthHost, validAetherwildsHealth } from './aetherwilds-health-owner.mjs';
 
-const source = 'aetherwilds:gateway-relic';
 const craftSource = 'aetherwilds:lightning-rod';
 const installSource = 'aetherwilds:rod-installation';
-const actorId = 'ordinary-player';
-const item = 'aetherheart';
 const reach = 4.5;
 const { inputs, output } = ROD_RECIPE_PROPOSAL;
 
@@ -61,10 +60,15 @@ export function observeAetherwildsPedestal(world, player, eye, facing, resident,
 }
 
 export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readPedestal, verifyWriter,
-  generation = WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, oreHost, rodHost, healthHost }) {
+  generation = WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, oreHost, rodHost, healthHost, temporalCapture }) {
   if (!isAetherwildsRelicGenerator(generation)) throw new Error('Unsupported Aetherwilds relic generation');
+  if (temporalCapture && (oreHost || rodHost || healthHost || temporalCapture.session?.original?.seed !== seed ||
+      temporalCapture.session.original.generator !== generation ||
+      temporalCapture.world.base?.aetherwildsGatewaySite !== site))
+    throw new Error('Duplicative RPG requires the current lifetime’s original pedestal owner');
   const scope = { worldId: 'world:' + seed, profileId: 'private-aetherwilds', generation };
-  const current = () => verifyWriter() === true;
+  const lifetime = temporalCapture?.session.player.id;
+  const current = () => verifyWriter() === true && (lifetime === undefined || temporalCapture.session.player.id === lifetime);
   const observe = () => {
     const at = current() ? readPedestal() : null;
     return at?.site === site ? at : null;
@@ -239,6 +243,12 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
   };
   const health = healthHost && createAetherwildsHealthHost(baseHost, { actorId, ...healthHost });
   const owner = await openGameplayTransactions({ indexedDB, ...(health?.host ?? baseHost) });
+  const binding = temporalCapture && { ledger: aetherheartLedger, owner,
+    map: (accepted, row, saved) => projectAetherheartClaim(site, accepted, row, saved) };
+  if (binding) {
+    try { await temporalCapture.recoverOwner(binding); }
+    catch (error) { owner.close(); throw error; }
+  }
   async function prepare(allowInitialization) {
     const snapshot = await owner.snapshot();
     if (snapshot.ok || snapshot.reason !== 'missing-profile') return snapshot;
@@ -247,16 +257,24 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
     return initialized.ok || initialized.reason === 'already-initialized' ? owner.snapshot() : initialized;
   }
   async function settlePedestal(action, claim, initialize) {
+    if (binding && !current()) return { ok: false, reason: 'source-unavailable' };
+    if (binding && action !== source) return { ok: false, reason: 'unqualified-lifetime-source' };
+    const recovered = binding && await temporalCapture.recoverOwner(binding);
+    if (recovered?.ok) return recovered;
     const at = observe();
     if (!at) return { ok: false, reason: 'pedestal-unavailable' };
     const snapshot = await (initialize ? prepare(observe) : owner.snapshot());
     if (!snapshot.ok) return snapshot;
     if (observe()?.revision !== at.revision) return { ok: false, reason: 'pedestal-changed' };
     const prior = JSON.parse(snapshot.raw).receipts.find(receipt => receipt.claim === claim);
-    return prior ? owner.recover(prior.request) : owner.commit({
-      actorId, source: action, attemptId: claim, expectedRevision: snapshot.revision,
-      sourceRevision: 'terrain:' + at.revision, evidence: evidence(at.revision),
-    });
+    if (prior) {
+      if (binding && temporalCapture.session.canonicalRevision(aetherheartLedger) !== prior.revision)
+        throw Error('Original Aetherheart receipt requires lifetime recovery');
+      return owner.recover(prior.request);
+    }
+    const request = { actorId, source: action, attemptId: claim, expectedRevision: snapshot.revision,
+      sourceRevision: 'terrain:' + at.revision, evidence: evidence(at.revision) };
+    return binding ? temporalCapture.commitOwner(binding, request) : owner.commit(request);
   }
   return Object.freeze({
     close: owner.close,

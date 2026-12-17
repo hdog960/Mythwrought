@@ -7,6 +7,7 @@ import { frontierAchievements } from '../veilreach-expansion/frontier-achievemen
 import { gatheringReference, gatheringSourceRevision, weatheredSeams } from '../veilreach-expansion/frontier-gathering-achievement.mjs';
 import { frontierSurveyQuests, needlewatchMysteryQuests } from '../veilreach-expansion/frontier-quests.mjs';
 import { SKY_DAY_TARGET_MS } from '../world-clock.mjs';
+import { acceptsAetherheartReceipt } from './aetherheart-receipt.mjs';
 import { bindCanonicalOwner } from './canonical-receipts.mjs';
 import { openCheckpointStore } from './checkpoint-store.mjs';
 import { createMotionDriver, planCanonicalSpawn } from './driver.mjs';
@@ -135,8 +136,9 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
           equip: ({ receipt }) => receipt.operation === 'frontier-tool-selection',
           quest: acceptsFrontierQuest,
           explore: ({receipt, dimension}) =>
-            acceptsNeedlewalkRegisterReceipt(receipt, world.base?.celestialFrontierNeedlewalkVault) &&
-            (receipt.outcome.kind !== needlewalkRevealKind || projectRegisterPanel(receipt.outcome, dimension)),
+            (dimension === 'overworld' && acceptsAetherheartReceipt(receipt, world.base?.aetherwildsGatewaySite)) ||
+            (acceptsNeedlewalkRegisterReceipt(receipt, world.base?.celestialFrontierNeedlewalkVault) &&
+              (receipt.outcome.kind !== needlewalkRevealKind || projectRegisterPanel(receipt.outcome, dimension))),
           survival: ({ receipt }) => receipt.operation === 'stock-health', ...owners,
           combat: envelope => {
             if (envelope.receipt.operation !== frontierFaunaStrikeOperation)
