@@ -1,0 +1,61 @@
+name: Focused Coppermarket Small Forge workday and stock witness
+on:
+  push:
+    branches:
+      - recovery/mythwrought-alpha/business-20261215-alpha-88692bd7-1308-01/1350-coppermarket-small-forge-focused
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 47
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+          key: mythwrought-ubuntu-node24-playwright1.58.2-pngjs7-v1
+      - name: Verify one browser lane is free
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          timeout 900 bash -c '
+            while true; do
+              read -r known live < <(gh api "repos/$REPO/actions/runs/49945448694/jobs" --jq '"'"'[.jobs[]|select(.name|startswith("browser ("))]|[length,([.[] | select(.status != "completed")]|length)]|@tsv'"'"')
+              [ "${known:-0}" -eq 2 ] && [ "${live:-2}" -le 1 ] && break
+              sleep 20
+            done
+          '
+      - name: Verify the exact private placement and seal without adding an admission
+        run: |
+          base=6c727f54d1f3b1156744a01b0c9ca0e195ff9f9c
+          git diff --exit-code "$base" HEAD -- src assets index.html recover.html sw-m5.js sw-nonblock-stage.js nonblock-stage-assets.json
+          git worktree add --detach "$RUNNER_TEMP/frozen-builder" adcdef7351e4c18a0129c50624cad4f7889e828b
+          node tools/civilization/stage-small-forge-staffing.mjs "$PWD" "$base" a9a2681242ebbee803c61cb6ee06c4831b8008d6185c54cd3f639c62a46c4f25 "$RUNNER_TEMP/frozen-builder" "$RUNNER_TEMP/coppermarket-stage" --coppermarket
+          printf '%s  %s\n' 6d1f0047fc6c55f415623219f673599e77a42533217c6d445025ef28b9ac52fb "$RUNNER_TEMP/coppermarket-stage/nonblock-stage-assets.json" | sha256sum -c
+      - name: Install pinned Chromium and Playwright
+        run: |
+          npm install --prefix "$RUNNER_TEMP/coppermarket-tools" --no-package-lock playwright@1.58.2
+          "$RUNNER_TEMP/coppermarket-tools/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Grounded workday, real paid trade, normal Save and independent offline reopen
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/coppermarket-tools/node_modules"
+          node tests/civ-coppermarket-small-forge-browser.mjs "$RUNNER_TEMP/coppermarket-stage" 6d1f0047fc6c55f415623219f673599e77a42533217c6d445025ef28b9ac52fb "$RUNNER_TEMP/coppermarket-profile" "$PWD/artifacts/coppermarket-small-forge" 4194 "$PWD/docs/developer-checkpoints/evidence/2026-12-16/business-1349-coppermarket-first-installed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coppermarket-small-forge-focused-witness
+          path: |
+            artifacts/coppermarket-small-forge/*.json
+            artifacts/coppermarket-small-forge/*.png
+          if-no-files-found: ignore
