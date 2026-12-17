@@ -7,7 +7,7 @@ import { openCinnabarWorker, readCinnabarMarket, readCinnabarTown, readCinnabarW
 import { openCombinedFrostmugInnkeeper } from './frostmug-citizen.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
 import { openIcetrailAnimalShelter } from './icetrail-animal-shelter.mjs';
-import { villagePlacementReceiptReference } from './placement-stage.mjs';
+import { readVillageCohortPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
 import { openRedwashCitizen, readRedwashWorkday, readStaffedRedwashCounter } from './redwash-citizen.mjs';
 import { openPrivateRedwashCounter } from './redwash-counter.mjs';
 import { reviewedAuthoredReceiptPins } from './reviewed-authored-source.mjs';
@@ -192,6 +192,24 @@ async function openReviewedProceduralSnowResidents(ports, receipts) {
   return { citizens: [...pine, ...brumewick] };
 }
 
+export function openReviewedHazelspanWillowcue({ getWorld, readPlayer, isCurrent }, receipts) {
+  const world = getWorld();
+  const { scope, placement, placementSha256, pavedStageSha256 } = receipts;
+  if (scope.seed !== 27193 || scope.site !== 'civ:surface-v1:27193:-2:-4' ||
+      scope.generator !== 'mythwrought-world-ascension-v120' || world?.seed !== scope.seed ||
+      world.base?.generationProfile?.generator !== scope.generator || !isCurrent() ||
+      placementSha256 !== 'b6b7c16eefa8971e6a97068a6b06b61865775d0922fae48be470ca2053232946' ||
+      pavedStageSha256 !== '83f096a07342b5b7d737628944ea52b43e7f330b74c5f669f7eaa6318043c338') return null;
+  const plots = readVillageCohortPlacements(placement.request.evidence, placement.outcome);
+  const plot = plots?.find(({ canonicalId }) => canonicalId === 'r2:theater:temperate:small:02');
+  if (!plot || plot.sourceVersion !== '201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b' ||
+      plot.turns !== 2 || !plot.origin.every((coordinate, axis) => coordinate === [-1218, 8, -2457][axis])) return null;
+  const landmark = { id: 'hazelspan-willowcue-theater', label: 'Willowcue Lantern Playhouse',
+    point: [27, 2, 32].map((offset, axis) => plot.origin[axis] + offset), floor: BLOCK.WOOD };
+  const current = () => getWorld() === world && isCurrent();
+  return () => observeTownLandmark(getWorld, readPlayer, current, [landmark]);
+}
+
 async function openAlternateReviewedTownResidents(ports, seed, generator) {
   const currentGardenCourt = generator === 'mythwrought-world-ascension-v120';
   if (seed !== 27193 || !currentGardenCourt && generator !== WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR) return null;
@@ -216,6 +234,7 @@ async function openAlternateReviewedTownResidents(ports, seed, generator) {
     openReviewedTemperateTownLibrary(residentPorts, authority.receipts).catch(() => null),
     openReviewedTemperateClinic(residentPorts, authority.receipts).catch(() => null),
   ]);
+  const willowcue = openReviewedHazelspanWillowcue(residentPorts, authority.receipts);
   const staff = [library, clinic].filter(Boolean).map(service => service.citizen);
   const citizens = [...residents, ...staff];
   if (!authority.current() || !citizens.length) return null;
@@ -225,7 +244,7 @@ async function openAlternateReviewedTownResidents(ports, seed, generator) {
       const readingRoom = library?.observe();
       if (readingRoom) return readingRoom;
       const treatment = clinic?.readTreatment();
-      return treatment ? { ...treatment, id: 'temperate-town-garden-court', label: 'Garden-Court Clinic' } : null;
+      return treatment ? { ...treatment, id: 'temperate-town-garden-court', label: 'Garden-Court Clinic' } : willowcue?.() ?? null;
     },
     readTemperateLibrary: library?.observe,
     readTemperateTreatment: clinic?.readTreatment,
