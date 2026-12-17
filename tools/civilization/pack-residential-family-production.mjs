@@ -5,6 +5,7 @@ import { relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { buildHearthsDoorSuccessor, createBuildingCatalog } from '../../assets/civilization/seed42/catalog-runtime.mjs';
+import { requireNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
 import { openProductionBoundedSettlementCatalog } from '../../src/civilization/bounded-building-source.mjs';
 import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hearth-overlay.mjs';
 import { settlementClassForSite } from '../../src/civilization/settlement-identity.mjs';
@@ -294,6 +295,9 @@ for (const filename of reports) {
     }
     let check = 'source-and-native-evidence';
     try {
+      check = 'alpha-source-scope';
+      requireNewAlphaBuilding(result);
+      check = 'source-and-native-evidence';
       const original = sources.get(canonicalId);
       assert.deepEqual([original.version, original.sourcePath, original.sourceBlob],
         [sourceVersion, result.producer.path, result.producer.blob]);

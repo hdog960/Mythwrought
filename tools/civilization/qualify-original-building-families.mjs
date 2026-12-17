@@ -4,6 +4,8 @@ import { link, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { registerHooks } from 'node:module';
 import { basename, resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
+import { alphaBuildingScope } from '../../assets/civilization/alpha-1515-scope.mjs';
+import { allowsNewAlphaBuilding, requireNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { readReusableHearthEvidence } from './hearth-qualification-evidence.mjs';
 import { reuseFrozenBuilderCohorts } from './frozen-builder-cohorts.mjs';
@@ -62,7 +64,9 @@ for (const entry of originals) {
 const report = { builderHead, builderTree, originalFixtureBlob: git('rev-parse', builderHead + ':' + fixturePath),
   originalFixtureSha256: sha(fixtureBytes), originalVersions: members.length,
   originalBuildingTypes: new Set(members.map(row => row.category)).size, producerGroups: producerGroups.size,
-  compatibleMetadataGroups: familyGroups.size, originalPlacementEvidence: fixtures.length, admitted: admitted.size };
+  compatibleMetadataGroups: familyGroups.size, originalPlacementEvidence: fixtures.length, admitted: admitted.size,
+  alphaScope: { versions: alphaBuildingScope.counts.alphaVersions, betaDeferred: alphaBuildingScope.counts.betaDeferredVersions,
+    generalApprovals: packet.admissions.filter(allowsNewAlphaBuilding).length } };
 if (mode === '--reconcile') {
   const candidateOption = options.find(option => option.startsWith('--ready-service-packet='));
   const [architecturePath, ...runtimeReports] = options.filter(option => option !== alternateApprovals && option !== candidateOption);
@@ -103,10 +107,14 @@ if (mode === '--reconcile') {
       const entry = inherited.get(canonicalId);
       return mode === '--hearth-services' ? canonicalId.startsWith('r1:') && entry.category !== 'house' : entry.category === 'house';
     });
-  if (sourceList) assert.equal(candidates.length, selection.size);
+  if (sourceList) {
+    assert.equal(candidates.length, selection.size);
+    candidates.forEach(requireNewAlphaBuilding);
+  }
   const planned = candidates.filter(row => {
     const original = inherited.get(row.canonicalId);
-    return (!pending || !admitted.has(row.canonicalId)) && (!biome || original.biome === biome) && (!category || original.category === category);
+    return allowsNewAlphaBuilding(row) && (!pending || !admitted.has(row.canonicalId)) &&
+      (!biome || original.biome === biome) && (!category || original.category === category);
   }).slice(Number(start), Number(start) + Number(limit));
   assert.ok(planned.length > 0);
   const root = new URL('../../', import.meta.url).href;

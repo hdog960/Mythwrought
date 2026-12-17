@@ -76,12 +76,12 @@ function uniqueBuildingCapacity(entries) {
 }
 
 /** Screen every seeded class size using verified metadata before loading geometry or surveying terrain. */
-export function inspectSettlementCatalogCapacity({ catalog, biome, classification, residentCapacity }) {
+export function inspectSettlementCatalogCapacity({ catalog, biome, classification, residentCapacity, allowsNewAlphaBuilding = () => true }) {
   const policy = Object.hasOwn(policies, classification) ? policies[classification] : null;
   if (!policy || typeof catalog?.query !== 'function' || typeof catalog.get !== 'function' || typeof residentCapacity !== 'function')
     throw new TypeError('Expected a production catalog, biome and settlement class');
   const entries = catalog.query({ biome, settlement: classification }).filter(entry =>
-    isCatalogEntryEligible(entry, catalog, biome, classification));
+    isCatalogEntryEligible(entry, catalog, biome, classification) && allowsNewAlphaBuilding(entry));
   const capacity = uniqueBuildingCapacity(entries);
   const present = new Set(representedSettlementFunctions(classification, entries.map(entry => entry.category)));
   const roles = Object.keys(requiredFunctions[classification]);

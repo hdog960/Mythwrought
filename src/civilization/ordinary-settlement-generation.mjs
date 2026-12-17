@@ -1,3 +1,4 @@
+import { allowsNewAlphaBuilding } from './alpha-building-scope.mjs';
 import { prepareProceduralSettlementRegion } from './combined-settlement-region.mjs';
 import { createHearthRoofScreen } from './hearth-materializer.mjs';
 import { withReviewedSettlementStartup } from './placement-owner.mjs';
@@ -52,7 +53,7 @@ export async function prepareExploredSettlement({
     prepareProceduralSettlementRegion({
       getWorld, regionX, regionZ, siteCandidate, catalog, residentCapacity, buildHearthsDoorSuccessor,
       storage, indexedDB, locks, verifyWriteAuthority, manual14Expansion, resolveManual14Source,
-      isGeographicallyEligible: entry => entry.biome === site.biome,
+      isGeographicallyEligible: entry => entry.biome === site.biome && allowsNewAlphaBuilding(entry),
       rankExactVillageFoundations: screenPoses,
       ...(budget ? { verifyPlot: budget.verifyPlot, screenPlotPose: budget.screenPose ?? budget.verifyPose } : {}), verifyServices,
       ...(openBearing ? { observeBearingColumn: openBearing(), readBearingTerrain } : {}),

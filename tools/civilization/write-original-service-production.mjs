@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { createBuildingCatalog } from '../../assets/civilization/seed42/catalog-runtime.mjs';
 import { openProductionBoundedSettlementCatalog } from '../../src/civilization/bounded-building-source.mjs';
+import { requireNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -39,6 +40,7 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
   const before = packet.admissions.length;
   const pending = candidateOnly || Boolean(candidateReceiving);
   if (pending) assert.ok(entries.every(entry => entry.originalVisual), 'A receiving candidate requires its own visual receipt');
+  else entries.forEach(requireNewAlphaBuilding);
   const decisions = entries.map(({ placement, ...entry }) => ({ ...entry, placementContractSha256: sha(JSON.stringify(placement)) }));
   const decision = JSON.stringify({ schema: 'mythwrought.original-service-production.v1', builderHead, builderTree,
     priorProductionVersions: before, ...(pending ? { status: 'pending-canonical-review', candidateVersions: decisions.length } :

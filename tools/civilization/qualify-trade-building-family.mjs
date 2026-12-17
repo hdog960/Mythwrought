@@ -14,6 +14,7 @@ import { FourRegionWorld, fourRegionProfile, M7_ENVIRONMENT_GENERATOR } from '..
 import { loadPack2LiveWorld, Pack2LiveWorld, savePack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK, collides } from '../../src/voxel.mjs';
 import { runtimeSectionForY } from '../../src/world-height.mjs';
+import { allowsNewAlphaBuilding, requireNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
 import { authoredServiceWorkdayCategories, verifyAuthoredServiceWorkday } from './original-service-workday.mjs';
 import { chooseNorthRoofOrigin } from './north-roof-budget.mjs';
 import { authenticatePinnedBlueprint, openPinnedBuilderSources } from './pinned-builder-sources.mjs';
@@ -87,8 +88,9 @@ let trade = derived ? inherited.query().filter(row => row.canonicalId.startsWith
 if (sourceList) {
   trade = trade.filter(row => selectedSources.has(row.canonicalId));
   assert.equal(trade.length, selectedSources.size, 'Requested sources must match the chosen qualification scope');
+  trade.forEach(requireNewAlphaBuilding);
 }
-const batch = trade.slice(start, start + limit);
+const batch = trade.filter(allowsNewAlphaBuilding).slice(start, start + limit);
 assert.ok(batch.length > 0);
 const producer = reuseFrozenBuilderCohorts({ builder, builderHead, git, inherited, sources, candidates: batch });
 const load = path => import(pathToFileURL(resolve(builder, path)));

@@ -1,6 +1,7 @@
 import { pins } from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
 import { fixtureOverlays as serviceFixtures } from '../../assets/civilization/ordinary-desert-production/service-receiving.mjs';
 import { buildHearthsDoorSuccessor, createBuildingCatalog } from '../../assets/civilization/seed42/catalog-runtime.mjs';
+import { allowsNewAlphaBuilding } from './alpha-building-scope.mjs';
 import { openProductionBoundedSettlementCatalog } from './bounded-building-source.mjs';
 import { inspectSettlementHomes, readProductionResidenceCatalog } from './desert-village-residents.mjs';
 import { inspectDesertVillageWorkplaces, inspectVillageWorkplaces } from './desert-village-workplaces.mjs';
@@ -86,25 +87,26 @@ export async function openOrdinaryDesertProduction({
         : response;
     },
   }), readProductionResidenceCatalog()]);
+  const scheduling = { ...opened, allowsNewAlphaBuilding };
   const regionalBiomes = regionalVillageBiomes.filter(biome => {
-    const capacity = inspectSettlementCatalogCapacity({ ...opened, biome, classification: 'village' });
+    const capacity = inspectSettlementCatalogCapacity({ ...scheduling, biome, classification: 'village' });
     if (!capacity.byCount.some(row => row.state === 'ready-for-terrain-survey')) return false;
-    const entries = opened.catalog.query({ biome, settlement: 'village' });
+    const entries = opened.catalog.query({ biome, settlement: 'village' }).filter(allowsNewAlphaBuilding);
     return [regionalBarns, regionalServices, originalRegionalStableShelters].every(family =>
       entries.some(entry => family.some(policy => policy.canonicalId === entry.canonicalId && policy.sourceVersion === entry.sourceVersion &&
         entry.placement.orientations.includes(policy.turns))));
   });
   const villageBiomes = Object.freeze(['desert', 'snow', ...regionalBiomes]);
-  const desertTown = inspectSettlementCatalogCapacity({ ...opened, biome: 'desert', classification: 'town' });
+  const desertTown = inspectSettlementCatalogCapacity({ ...scheduling, biome: 'desert', classification: 'town' });
   const townReady = desertTown.byCount.some(row => row.state === 'ready-for-terrain-survey');
-  const desertCity = inspectSettlementCatalogCapacity({ ...opened, biome: 'desert', classification: 'city' });
+  const desertCity = inspectSettlementCatalogCapacity({ ...scheduling, biome: 'desert', classification: 'city' });
   const cityReady = desertCity.byCount.some(row => row.state === 'ready-for-terrain-survey');
   const overlays = {
     doorOverlays: residences.doorOverlays,
     fixtureOverlays: { ...residences.fixtureOverlays, ...serviceFixtures },
   };
   return Object.freeze({
-    ...opened,
+    ...scheduling,
     homeTemplates: residences.templates,
     villageBiomes,
     acceptsSite: site => site.classification === 'village' ? villageBiomes.includes(site.biome) :
