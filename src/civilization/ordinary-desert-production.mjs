@@ -5,6 +5,7 @@ import { openProductionBoundedSettlementCatalog } from './bounded-building-sourc
 import { inspectSettlementHomes, readProductionResidenceCatalog } from './desert-village-residents.mjs';
 import { inspectDesertVillageWorkplaces, inspectVillageWorkplaces } from './desert-village-workplaces.mjs';
 import { inspectIcetrailShelter, inspectRegionalStableShelter } from './icetrail-animal-shelter.mjs';
+import { inspectOriginalBlacksmithWorkplace } from './original-blacksmith-workplace.mjs';
 import { cinnabarProduceWorkday } from './original-cinnabar-produce.mjs';
 import { desertLumberyardWorkday } from './original-desert-lumberyard.mjs';
 import { originalFiberBarns } from './original-fiber-barns.mjs';
@@ -44,18 +45,22 @@ function inspectVillageServices(world, site, plots, beds) {
   return { ok: beds >= 8 && missing.length === 0, beds, minimumResidents: 8, missing };
 }
 
-function inspectDesertTownServices(world, plots, beds, minimumResidents, surveyedPlots) {
+async function inspectDesertTownServices(world, plots, beds, minimumResidents, surveyedPlots, catalog) {
   const workplaces = inspectVillageWorkplaces(world, plots, [cinnabarProduceWorkday, desertLumberyardWorkday]);
   const innkeepers = inspectDesertVillageWorkplaces(world, plots).filter(({ contract }) => contract.occupation === 'innkeeper');
   const missing = [];
   if (!workplaces.some(({ contract }) => contract === cinnabarProduceWorkday)) missing.push('market');
-  if (!workplaces.some(({ contract }) => contract === desertLumberyardWorkday)) missing.push('craft');
+  if (!workplaces.some(({ contract }) => contract === desertLumberyardWorkday)) {
+    const forge = plots.find(plot => plot.canonicalId === 'r3:blacksmith:desert:small:1');
+    const source = forge && await catalog.loadBlueprint(forge.canonicalId, { settlement: 'town', version: forge.sourceVersion });
+    if (!source || !inspectOriginalBlacksmithWorkplace(world, source, forge)) missing.push('craft');
+  }
   if (!innkeepers.some(({ contract }) => inspectVillageGuestRooms(world, plots.find(plot => plot.canonicalId === contract.canonicalId))))
     missing.push('lodging');
   if (!inspectRedwashWorkday(world, plots)) missing.push('specialized-trade');
   if (surveyedPlots) {
     for (const { entry, candidate } of surveyedPlots) {
-      if (['market-square', 'lumberyard', 'inn', 'butcher'].includes(entry.category) && !hasWalkableSettlementEntrance(world, candidate))
+      if (['market-square', 'lumberyard', 'blacksmith', 'inn', 'butcher'].includes(entry.category) && !hasWalkableSettlementEntrance(world, candidate))
         missing.push(entry.category + '-entrance');
     }
   }
@@ -114,7 +119,7 @@ export async function openOrdinaryDesertProduction({
         services = await inspectOriginalDesertCityServices(world, site, plots, residences.templates, desertCity.minimumResidents,
           opened.catalog, surveyedPlots, homes.length);
       } else if (site.classification === 'town') {
-        services = inspectDesertTownServices(world, plots, homes.length, desertTown.minimumResidents, surveyedPlots);
+        services = await inspectDesertTownServices(world, plots, homes.length, desertTown.minimumResidents, surveyedPlots, opened.catalog);
       } else {
         services = inspectVillageServices(world, site, plots, homes.length);
       }

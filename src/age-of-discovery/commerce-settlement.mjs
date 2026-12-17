@@ -14,7 +14,7 @@ export const saltwindGrainStockPolicy = 'adventure:ad6:saltwind-grain-v1';
 export const snowrootGrainStockPolicy = 'adventure:ad6:snowroot-grain-v1';
 export const cinnabarProduceStockPolicy = 'adventure:ad6:cinnabar-produce-workday-v1';
 export const desertLumberyardStockPolicy = 'adventure:ad6:desert-lumberyard-workday-v1';
-const blacksmithPolicies = new Map(['medium', 'large'].map(size =>
+const blacksmithPolicies = new Map(['small', 'medium', 'large'].map(size =>
   ['r3:blacksmith:desert:' + size + ':1', 'adventure:ad6:desert-blacksmith-' + size + '-workday-v1']));
 export const desertBlacksmithStockPolicy = canonicalId => blacksmithPolicies.get(canonicalId);
 export const saltwindDeliveryLots = 8;

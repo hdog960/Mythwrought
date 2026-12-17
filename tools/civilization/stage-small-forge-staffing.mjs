@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdir,readFile,writeFile } from 'node:fs/promises';
+import { mkdir,readFile,rename,writeFile } from 'node:fs/promises';
 import { dirname,resolve } from 'node:path';
 import { gunzipSync,gzipSync } from 'node:zlib';
 import { createBuildingCatalog } from '../../assets/civilization/seed42/catalog-runtime.mjs';
@@ -11,9 +11,15 @@ import { consecutiveVillageRoadStages,openVillagePlacementStage } from '../../sr
 import { openPinnedBuilderSources,readPinnedBlueprint } from './pinned-builder-sources.mjs';
 
 // node tools/civilization/stage-small-forge-staffing.mjs BASE_CHECKOUT BASE_COMMIT BASE_MANIFEST_SHA256 PINNED_BUILDER FRESH_STAGE [TRANSFER_CACHE]
-const [checkout,baseHead,baseManifestSha256,builder,stage,transfers,...extra]=process.argv.slice(2);
+const [checkout,baseHead,baseManifestSha256,builder,stage,...options]=process.argv.slice(2);
+const coppermarket=options.includes('--coppermarket');
+const reuse=options.find(option=>option.startsWith('--reuse='))?.slice('--reuse='.length);
+const paths=options.filter(option=>!option.startsWith('--'));
+const [transfers]=paths;
+const expectedCount=coppermarket?208:200;
 const digestPattern=/^[a-f0-9]{64}$/;
-assert.ok(checkout&&/^[a-f0-9]{40}$/.test(baseHead)&&digestPattern.test(baseManifestSha256)&&builder&&stage&&!extra.length);
+assert.ok(checkout&&/^[a-f0-9]{40}$/.test(baseHead)&&digestPattern.test(baseManifestSha256)&&builder&&stage&&
+  paths.length<=1&&options.length===paths.length+Number(coppermarket)+Number(Boolean(reuse)));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const decode=bytes=>gunzipSync(bytes).toString();
 const gitFile=name=>execFileSync('git',['show',baseHead+':'+name],{cwd:checkout,maxBuffer:32*1024*1024});
@@ -30,21 +36,31 @@ const townSource=gitFile('src/civilization/ordinary-desert-village.mjs').toStrin
 assert.match(workerSource,/catalog\?\.inspectBlueprint\?\.\(id, version\)/);
 assert.match(townSource,/openPlacedDesertSmallBlacksmithWorker/);
 
-const evidence=new URL('../../docs/developer-checkpoints/evidence/2026-12-14/',import.meta.url);
-const fixtureBytes=await readFile(new URL('original-desert-small-blacksmith-copperfold-town-stock-fixture.json',evidence));
-const fixture=JSON.parse(fixtureBytes),[native]=fixture.observations;
-const pairArchive=await readFile(new URL('original-desert-small-blacksmith-copperfold-town-stock-pair.json.gz',evidence));
-const {placement,paving}=JSON.parse(decode(pairArchive));
-assert.equal(fixture.settlement,'Coppermarket');
+const evidence=new URL('../../docs/developer-checkpoints/evidence/',import.meta.url);
+const pairArchive=await readFile(new URL(coppermarket?
+  '2026-12-16/business-1349-coppermarket-small-forge-portable.json.gz':
+  '2026-12-14/original-desert-small-blacksmith-copperfold-town-stock-pair.json.gz',evidence));
+const {placement,paving,report,record}=JSON.parse(decode(pairArchive));
+const fixtureBytes=coppermarket?Buffer.from(JSON.stringify(report)):await readFile(new URL(
+  '2026-12-14/original-desert-small-blacksmith-copperfold-town-stock-fixture.json',evidence));
+const fixture=JSON.parse(fixtureBytes);
+const native=coppermarket?report:fixture.observations[0];
 assert.ok(consecutiveVillageRoadStages(placement,paving,fixture.scope));
-assert.deepEqual([sha(placement),sha(paving)],[native.exactStageSha256,native.paving.sha256]);
-assert.ok(native.workday.forward.ok&&native.workday.reverse.ok&&native.workday.registeredStockPolicy===null);
+if(coppermarket){
+  assert.deepEqual([sha(placement),sha(paving),sha(record)],[native.placement,native.paving,native.digest]);
+  assert.deepEqual([native.workForward.ok,native.workReverse.ok,native.addedPavers],[true,true,13]);
+}else{
+  assert.equal(fixture.settlement,'Coppermarket');
+  assert.deepEqual([sha(placement),sha(paving)],[native.exactStageSha256,native.paving.sha256]);
+  assert.ok(native.workday.forward.ok&&native.workday.reverse.ok&&native.workday.registeredStockPolicy===null);
+}
 
 const {builderHead,builderTree,inherited,sources}=await openPinnedBuilderSources(builder);
 const canonicalId='r3:blacksmith:desert:small:1', original=sources.get(canonicalId), sourceVersion=original?.version;
 const {stage:placed}=openVillagePlacementStage(placement,fixture.scope);
-assert.deepEqual([fixture.builderHead,fixture.builderTree,placed.plots],[builderHead,builderTree,
-  [{canonicalId,sourceVersion,origin:native.origin,turns:0}]]);
+if(!coppermarket)assert.deepEqual([fixture.builderHead,fixture.builderTree],[builderHead,builderTree]);
+else assert.equal(native.source.sourceBlob,original.sourceBlob);
+assert.deepEqual(placed.plots,[{canonicalId,sourceVersion,origin:native.origin,turns:0}]);
 const {blueprint}=await readPinnedBlueprint(inherited,original,transfers);
 const payload=Buffer.from(JSON.stringify(blueprint));
 assert.equal(sha(payload),sourceVersion);
@@ -57,7 +73,7 @@ const pins=JSON.parse(/^export const pins = (\{[\s\S]*\});\s*$/.exec(gitFile(pin
 assert.deepEqual([pins.expectedBuilderHead,index.geometry.builderTree,pins.expectedIndexSha256,pins.expectedApprovalSha256,
   pins.expectedIndexBytes,pins.expectedApprovalBytes,approvals.indexSha256],
   [builderHead,builderTree,sha(baseIndex),sha(baseApprovals),Buffer.byteLength(baseIndex),Buffer.byteLength(baseApprovals),sha(baseIndex)]);
-assert.equal(approvals.admissions.length,200);
+assert.equal(approvals.admissions.length,expectedCount);
 assert.ok(!approvals.admissions.some(row=>row.canonicalId===canonicalId)&&!index.sources.some(row=>row.canonicalId===canonicalId));
 assert.ok(!pins.geometry[sourceVersion]);
 const beforeAdmissions=JSON.stringify(approvals.admissions);
@@ -93,7 +109,7 @@ function catalogFrom(index,approvals,pins){
 }
 const originalCatalog=catalogFrom(baseIndex,baseApprovals,pins),privateCatalog=catalogFrom(outputIndex,outputApprovals,outputPins);
 const [a,b]=await Promise.all([originalCatalog.open,privateCatalog.open]);
-assert.deepEqual([a.qualifiedVersions,b.qualifiedVersions,a.catalog.query({}).length,b.catalog.query({}).length],[200,200,3030,3030]);
+assert.deepEqual([a.qualifiedVersions,b.qualifiedVersions,a.catalog.query({}).length,b.catalog.query({}).length],[expectedCount,expectedCount,3030,3030]);
 for(const settlement of ['village','town','city']){
   assert.equal(JSON.stringify(a.catalog.query({settlement})),JSON.stringify(b.catalog.query({settlement})));
   assert.equal(await b.catalog.loadBlueprint(canonicalId,{settlement,version:sourceVersion}),null);
@@ -104,10 +120,20 @@ const readback=await b.catalog.inspectBlueprint(canonicalId,sourceVersion);
 assert.equal(sha(JSON.stringify(readback)),sourceVersion);
 assert.equal(privateCatalog.reads(),1);
 
-await mkdir(stage);
+const replaceStageFile=async(name,bytes)=>{
+  const output=resolve(stage,name),temporary=output+'.private-write';
+  await writeFile(temporary,bytes,{flag:'wx'});
+  await rename(temporary,output);
+};
+if(reuse){
+  const materializer=new URL('../devkit/materialize-stage.mjs',import.meta.url);
+  execFileSync(process.execPath,[materializer.pathname,stage,'--source-ref='+baseHead,'--reuse='+resolve(reuse)],
+    {cwd:checkout,stdio:['ignore','inherit','inherit']});
+  for(const name of ['index.html','recover.html','src/app-update.mjs'])await replaceStageFile(name,gitFile(name));
+}else await mkdir(stage);
 const copies=new Map();
 let gitFallbacks=0;
-for(const [path,digest] of Object.entries(assets)){
+for(const [path,digest] of reuse?[]:Object.entries(assets)){
   const name=path==='./'?'index.html':path.replace(/^\.\//,'');
   if(copies.has(name)){
     assert.equal(copies.get(name),digest,name);
@@ -125,18 +151,18 @@ for(const [path,digest] of Object.entries(assets)){
   await writeFile(output,bytes,{flag:'wx'});
 }
 for(const name of ['recover.html','manifest.webmanifest']){
-  if(!copies.has(name))await writeFile(resolve(stage,name),gitFile(name),{flag:'wx'});
+  if(!reuse&&!copies.has(name))await writeFile(resolve(stage,name),gitFile(name),{flag:'wx'});
 }
 const stageWorker=gitFile('sw-nonblock-stage.js').toString();
 assert.ok(stageWorker.includes("const STAGE_VERSION='"+baseVersion+"'"));
 assert.ok(stageWorker.includes("const SITE_RELEASE='"+baseRelease+"'"));
 await Promise.all([
-  writeFile(resolve(stage,'sw-m5.js'),worker.replaceAll(baseRelease,release)),
-  writeFile(resolve(stage,'sw-nonblock-stage.js'),stageWorker.replaceAll(baseRelease,release)
+  replaceStageFile('sw-m5.js',worker.replaceAll(baseRelease,release)),
+  replaceStageFile('sw-nonblock-stage.js',stageWorker.replaceAll(baseRelease,release)
     .replace("const STAGE_VERSION='"+baseVersion+"'","const STAGE_VERSION='"+version+"'")),
-  writeFile(resolve(stage,indexPath),gzipSync(outputIndex)),
-  writeFile(resolve(stage,approvalsPath),gzipSync(outputApprovals)),
-  writeFile(resolve(stage,pinsPath),'export const pins = '+JSON.stringify(outputPins,null,2)+';\n'),
+  replaceStageFile(indexPath,gzipSync(outputIndex)),
+  replaceStageFile(approvalsPath,gzipSync(outputApprovals)),
+  replaceStageFile(pinsPath,'export const pins = '+JSON.stringify(outputPins,null,2)+';\n'),
 ]);
 const payloadPath=directory+'services/'+sourceVersion+'.json.gz';
 await mkdir(dirname(resolve(stage,payloadPath)),{recursive:true});
@@ -149,9 +175,9 @@ const allowed=new Set(['./','./index.html','./src/app-update.mjs','./recover.htm
 const updated=Object.entries(assets).filter(([path,digest])=>privateManifest.assets[path]!==digest).map(([path])=>path);
 assert.ok(updated.every(path=>allowed.has(path)),JSON.stringify(updated));
 const privateBytes=JSON.stringify(privateManifest,null,2)+'\n';
-await writeFile(resolve(stage,'nonblock-stage-assets.json'),privateBytes,{flag:'wx'});
+await replaceStageFile('nonblock-stage-assets.json',privateBytes);
 console.log(JSON.stringify({baseHead,baseManifestSha256,version,release,manifestSha256:sha(privateBytes),assets:Object.keys(privateManifest.assets).length,
   sourceVersion,sourceFixtureSha256:sha(fixtureBytes),nativeStageSha256:sha(placement),pavingSha256:sha(paving),
-  admissionCount:200,admissionListSha256:sha(beforeAdmissions),additionalOrdinaryOffers:0,verifiedPrivateSourceReads:1,gitFallbacks,updated,
+  admissionCount:expectedCount,admissionListSha256:sha(beforeAdmissions),additionalOrdinaryOffers:0,verifiedPrivateSourceReads:1,gitFallbacks,updated,
   scope:fixture.scope,productionQualified:false,functionalQualified:false},null,2));
 

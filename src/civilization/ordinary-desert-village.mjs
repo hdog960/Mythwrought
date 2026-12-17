@@ -244,14 +244,21 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
   }
   const hasSmallForge = desertTown && plots.some(({ canonicalId, sourceVersion }) =>
     canonicalId === 'r3:blacksmith:desert:small:1' && hasOriginalBlacksmithHearth(canonicalId, sourceVersion));
-  const [residents, services, auxiliary, produce, yard, smallForgeWorker] = await Promise.all([
+  const [residents, services, auxiliary, produce, yard, forge] = await Promise.all([
     housing,
     openReviewedTownServices({ ...activePorts, scopeToSite: true }, receipts),
     openDesertSettlementWorkplaces(activePorts, receipts),
     desertTown ? openCinnabarProduceMarket(activePorts, receipts) : null,
     desertTown ? openDesertLumberyard(activePorts, receipts) : null,
-    hasSmallForge ? import('./original-blacksmith-workplace.mjs').then(async ({ openPlacedDesertSmallBlacksmithWorker }) =>
-      openPlacedDesertSmallBlacksmithWorker(activePorts, receipts, plots, catalog ?? await readCatalog?.())) : null,
+    desertTown ? import('./original-blacksmith-workplace.mjs').then(async module => {
+      const readForgeCatalog = async () => catalog ?? await readCatalog?.();
+      if (!hasSmallForge) return module.openReviewedCoppermarketSmallForge(activePorts, receipts, readForgeCatalog);
+      const source = await readForgeCatalog();
+      const venue = await module.openPlacedDesertBlacksmith(activePorts, receipts, plots, source);
+      if (venue) return venue;
+      const citizen = await module.openPlacedDesertSmallBlacksmithWorker(activePorts, receipts, plots, source);
+      return citizen ? { citizen } : null;
+    }) : null,
   ]);
   if (!isCurrent()) return null;
   const redwash = services?.readStaffedCounter ? await openRedwashStockCommerce({
@@ -261,11 +268,11 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
   const { workplaces, barn, grains, reception } = auxiliary;
   const lodging = reception ? await openVillageLodging(activePorts, receipts, plots, reception) : null;
   if (!isCurrent()) return null;
-  const trade = routeStockSettlementVenues([redwash, ...grains, produce?.commerce, yard?.commerce].filter(Boolean));
+  const trade = routeStockSettlementVenues([redwash, ...grains, produce?.commerce, yard?.commerce, forge?.commerce].filter(Boolean));
   function observe() {
-    return barn?.observe() ?? yard?.observe() ?? services?.observe() ?? null;
+    return barn?.observe() ?? yard?.observe() ?? forge?.observe?.() ?? services?.observe() ?? null;
   }
-  const producers = [produce?.citizen, yard?.citizen, smallForgeWorker].filter(Boolean);
+  const producers = [produce?.citizen, yard?.citizen, forge?.citizen].filter(Boolean);
   return Object.freeze({ site: scope.site, citizens: [...residents, ...(services?.citizens ?? []), ...workplaces.map(site => site.citizen), ...producers],
     get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
     openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable,

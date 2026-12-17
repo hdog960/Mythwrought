@@ -11,9 +11,9 @@ import { collides } from '../voxel.mjs';
 import { ELDERWOOD_WORKERS } from '../world-ascension/aetherwilds-workplace-actors.mjs';
 import { matchesServiceFloor, observeGroundedService } from './grounded-service-visit.mjs';
 import { hasOriginalBlacksmithHearth } from './original-blacksmith-hearth.mjs';
-import { readVillageCohortPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
+import { readVillageCohortPlacements, readVillageExtensionPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
 import { redwashTerms } from './redwash-stock-commerce.mjs';
-import { combinedVillagePlacementScope } from './service-placement.mjs';
+import { combinedVillagePlacementScope, readCombinedVillagePlacementReceipt } from './service-placement.mjs';
 import { settlementClassForSite, settlementLandmarkId } from './settlement-identity.mjs';
 import { openStockSettlementCommerce } from './stock-settlement-commerce.mjs';
 import { tradePlacementTransform } from './trade-materializer.mjs';
@@ -26,6 +26,16 @@ const smith = { ...species, movement: { ...species.movement, stepHeight: 0 } };
 const intents = { travel: ['walk-to-anvil', 'return-to-forge-stock'], rest: ['work-at-anvil', 'sort-forge-stock'] };
 const pointKey = point => point.join(',');
 const smallDesertForge = 'r3:blacksmith:desert:small:1';
+const coppermarketForge = Object.freeze({
+  site: 'civ:surface-v1:1467945716:5:1',
+  predecessor: 'b3a794dfc95b9e3fce9a74136a70622d2e924f0cd569f808705b0245e8bb08a9',
+  road: '5a042771547dc8d65f181f8cd8baeb3c187c2abfef8e5e36242ab7cd7ea03434',
+  extension: 'small-forge',
+  digest: 'b115df126589afb9212175e5cb0828330d55fc8d00dc5abfd4fc78ba220e548b',
+  sourceVersion: '0b2d65cc23c3045dc02b445046d416c82ea754823b2e784d01511c4e4ffa18ea',
+  origin: [4153, 14, 1175],
+});
+
 
 /** Derive the stockroom, smith's anvil stance and visitor's stance from the authored workshop deck. */
 export function inspectOriginalBlacksmithWorkplace(world, blueprint, plot) {
@@ -153,11 +163,36 @@ export async function openPlacedDesertSmallBlacksmithWorker(ports, receipts, plo
 
 /** Register the exact mounted forge's existing stock and anvil workday. */
 export async function openPlacedDesertBlacksmith(ports, receipts, plots, catalog) {
+  const settlement = settlementClassForSite(receipts.scope.site);
+  if (settlement !== 'town' && settlement !== 'city') return null;
+  const plot = plots.find(({ canonicalId, sourceVersion }) =>
+    (settlement === 'town' ? canonicalId === smallDesertForge : canonicalId !== smallDesertForge) &&
+    desertBlacksmithStockPolicy(canonicalId) && hasOriginalBlacksmithHearth(canonicalId, sourceVersion));
+  const mounted = await openOriginalBlacksmithCourse(ports, plot, (id, version) => catalog?.loadBlueprint(id, { settlement, version }));
+  return mounted ? openBlacksmithVenue(ports, receipts, plot, mounted, catalog) : null;
+}
+
+export async function openReviewedCoppermarketSmallForge(ports, baseline, readCatalog) {
+  const { scope, placementSha256, pavedStageSha256 } = baseline;
+  const { site, predecessor, road, extension, digest, sourceVersion, origin } = coppermarketForge;
+  if (scope.site !== site || placementSha256 !== predecessor || pavedStageSha256 !== road || !ports.isCurrent()) return null;
+  const reference = villagePlacementReceiptReference(scope, digest, 'extension', extension);
+  const result = await readCombinedVillagePlacementReceipt({ indexedDB: ports.indexedDB, reference, isCurrent: ports.isCurrent });
+  if (!result?.ok || !result.replayed || result.receipt.revision !== 3 || !ports.isCurrent()) return null;
+  const plots = readVillageExtensionPlacements(reference, result.receipt.outcome);
+  const plot = plots?.find(row => row.canonicalId === smallDesertForge && row.sourceVersion === sourceVersion &&
+    row.turns === 0 && row.origin.every((value, axis) => value === origin[axis]));
+  if (!plot) return null;
+  const catalog = await readCatalog();
+  const mounted = await openOriginalBlacksmithCourse(ports, plot, (id, version) => catalog?.inspectBlueprint?.(id, version));
+  if (!mounted || mounted.world.seed !== scope.seed || mounted.world.base?.generationProfile?.generator !== scope.generator)
+    return null;
+  const receipts = { scope, placement: result.receipt, placementSha256: digest };
+  return openBlacksmithVenue(ports, receipts, plot, mounted, catalog);
+}
+
+async function openBlacksmithVenue(ports, receipts, plot, mounted, catalog) {
   const { scope, placement } = receipts;
-  const plot = plots.find(({ canonicalId, sourceVersion }) => desertBlacksmithStockPolicy(canonicalId) &&
-    hasOriginalBlacksmithHearth(canonicalId, sourceVersion));
-  const mounted = await openOriginalBlacksmithCourse(ports, plot, (id, version) => catalog?.loadBlueprint(id, { settlement: 'city', version }));
-  if (!mounted) return null;
   const { canonicalId, sourceVersion } = plot;
   const { course: { route, publicCell, anvil }, current, participates } = mounted;
   const { getWorld, readPlayer, readCitizen } = ports;

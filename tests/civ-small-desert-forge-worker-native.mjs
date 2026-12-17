@@ -81,7 +81,7 @@ await inspectSavedVillageStage(paving,async world=>{
   assert.equal(reopened.isRegistered(),true);
 },{allowCompactPack1:true});
 assert.equal(loads,2);
-assert.equal(desertBlacksmithStockPolicy(plot.canonicalId),undefined);
+assert.equal(desertBlacksmithStockPolicy(plot.canonicalId),'adventure:ad6:desert-blacksmith-small-workday-v1');
 assert.equal(databases.size,1);
 await writeFile(output,JSON.stringify({scope,plot,placementSha256,pavingSha256:sha(paving),
   worker:assignment.id,registrationRevision:assignment.registrationRevision,placementRevision:assignment.placementRevision,
