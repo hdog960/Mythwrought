@@ -6,6 +6,8 @@ import { openProductionBoundedSettlementCatalog } from './bounded-building-sourc
 import { inspectSettlementHomes, readProductionResidenceCatalog } from './desert-village-residents.mjs';
 import { inspectDesertVillageWorkplaces, inspectVillageWorkplaces } from './desert-village-workplaces.mjs';
 import { inspectIcetrailShelter, inspectRegionalStableShelter } from './icetrail-animal-shelter.mjs';
+import { inspectOrdinarySaffroncup } from './ordinary-saffroncup-publican.mjs';
+import { saffroncupOriginal } from './saffroncup-town-identity.mjs';
 import { inspectOriginalBlacksmithWorkplace } from './original-blacksmith-workplace.mjs';
 import { cinnabarProduceWorkday } from './original-cinnabar-produce.mjs';
 import { desertLumberyardWorkday } from './original-desert-lumberyard.mjs';
@@ -46,7 +48,8 @@ function inspectVillageServices(world, site, plots, beds) {
   return { ok: beds >= 8 && missing.length === 0, beds, minimumResidents: 8, missing };
 }
 
-async function inspectDesertTownServices(world, plots, beds, minimumResidents, surveyedPlots, catalog) {
+async function inspectDesertTownServices(world, site, plots, homes, minimumResidents, surveyedPlots, catalog, road) {
+  const beds = homes.length;
   const workplaces = inspectVillageWorkplaces(world, plots, [cinnabarProduceWorkday, desertLumberyardWorkday]);
   const innkeepers = inspectDesertVillageWorkplaces(world, plots).filter(({ contract }) => contract.occupation === 'innkeeper');
   const missing = [];
@@ -59,6 +62,9 @@ async function inspectDesertTownServices(world, plots, beds, minimumResidents, s
   if (!innkeepers.some(({ contract }) => inspectVillageGuestRooms(world, plots.find(plot => plot.canonicalId === contract.canonicalId))))
     missing.push('lodging');
   if (!inspectRedwashWorkday(world, plots)) missing.push('specialized-trade');
+  if (plots.some(plot => plot.canonicalId === saffroncupOriginal.canonicalId) &&
+      !inspectOrdinarySaffroncup(world, { site: site.id, generator: world.base?.generationProfile?.generator },
+        plots, catalog, homes, road)) missing.push('saffroncup-publican-road');
   if (surveyedPlots) {
     for (const { entry, candidate } of surveyedPlots) {
       if (['market-square', 'lumberyard', 'blacksmith', 'inn', 'butcher'].includes(entry.category) && !hasWalkableSettlementEntrance(world, candidate))
@@ -113,7 +119,7 @@ export async function openOrdinaryDesertProduction({
       site.biome === 'desert' && (site.classification === 'town' && townReady || site.classification === 'city' && cityReady),
     buildHearthsDoorSuccessor: blueprint => buildReviewedHearthOverlay(blueprint,
       opened.catalog.get(blueprint.id).sourceVersion, overlays, buildHearthsDoorSuccessor),
-    async verifyServices(world, site, plots, surveyedPlots, { includeHomes = false } = {}) {
+    async verifyServices(world, site, plots, surveyedPlots, { includeHomes = false, road, catalog = opened.catalog } = {}) {
       const homes = inspectSettlementHomes(world, site.id, plots, residences.templates, site.biome);
       let services;
       if (site.classification === 'city') {
@@ -121,7 +127,7 @@ export async function openOrdinaryDesertProduction({
         services = await inspectOriginalDesertCityServices(world, site, plots, residences.templates, desertCity.minimumResidents,
           opened.catalog, surveyedPlots, homes.length);
       } else if (site.classification === 'town') {
-        services = await inspectDesertTownServices(world, plots, homes.length, desertTown.minimumResidents, surveyedPlots, opened.catalog);
+        services = await inspectDesertTownServices(world, site, plots, homes, desertTown.minimumResidents, surveyedPlots, catalog, road);
       } else {
         services = inspectVillageServices(world, site, plots, homes.length);
       }

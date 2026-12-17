@@ -1392,7 +1392,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
                 wallGates=await openOrdinaryCityWallGates(ports,location,catalog,localStorage);
               }
               const verified=await verifyOrdinarySettlementLocation(rawDatabase,location,current);
-              const owner=verified?await openOrdinarySettlement(ports,location.scope,{catalog,reviewedPopulation:population,
+              const owner=verified?await openOrdinarySettlement(ports,location.scope,{catalog,reviewedPopulation:population,roads:location.roads,
                 readCatalog:async()=>(await readOrdinaryProduction()).catalog}):null;
               const shelter=verified&&!owner?await openUnstaffedTownShelter(ports,location):null;
               return owner||shelter||wallGates?{location,owner,shelter,wallGates}:null;

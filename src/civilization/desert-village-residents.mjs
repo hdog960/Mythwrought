@@ -58,13 +58,13 @@ export function inspectSettlementHomes(world, site, plots, templates, biome) {
 }
 
 export async function openOrdinaryVillageResidents(ports, { scope, placement, paving, placementSha256, pavedStageSha256 },
-  biome, { workday } = {}) {
+  biome, { workday, homes: inspectedHomes } = {}) {
   if (!paving || !ports.isCurrent()) return [];
   const plots = readVillageCohortPlacements(placement.request.evidence, placement.outcome);
   if (!plots) return [];
   const { templates } = await readProductionResidenceCatalog();
   if (!ports.isCurrent()) return [];
-  const homes = inspectSettlementHomes(ports.getWorld(), scope.site, plots, templates, biome);
+  const homes = inspectedHomes ?? inspectSettlementHomes(ports.getWorld(), scope.site, plots, templates, biome);
   const residentPorts = { ...ports, indexedDB: mountainV8DatabaseFactory(ports.indexedDB) };
   return openReviewedSettlementResidents(residentPorts, { placement, paving }, {
     review: { scope, placementSha256, pavedStageSha256 }, homes, scopeToSite: true,

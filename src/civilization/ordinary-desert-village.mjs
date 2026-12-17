@@ -19,6 +19,8 @@ import { originalScreeledgeBath } from './original-screeledge-bath.mjs';
 import { hasOriginalSunbarterMarket, openOriginalSunbarterMarketStaff } from './original-sunbarter-market.mjs';
 import { readVillageCohortPlacements } from './placement-stage.mjs';
 import { ochreshadePublicanSite, openReviewedOchreshadePublican } from './reviewed-ochreshade-publican.mjs';
+import { openOrdinarySaffroncupPublican } from './ordinary-saffroncup-publican.mjs';
+import { saffroncupOriginal } from './saffroncup-town-identity.mjs';
 import { openReviewedOchreshadeShelter } from './reviewed-ochreshade-shelter.mjs';
 import { openFrostfoldFrostmug } from './reviewed-frostfold-frostmug.mjs';
 import { frostfoldWhitehookPaversIntact, includesWhitehookProvision,
@@ -104,7 +106,7 @@ export async function openUnstaffedTownShelter(ports, location) {
 }
 
 /** Attach an actual generated settlement to the existing actor and trade owners. */
-export async function openOrdinarySettlement(ports, scope, { catalog, readCatalog, reviewedPopulation } = {}) {
+export async function openOrdinarySettlement(ports, scope, { catalog, readCatalog, reviewedPopulation, roads } = {}) {
   const world = ports.getWorld();
   const isCurrent = () => ports.isCurrent() && ports.getWorld() === world;
   if (world?.seed !== scope.seed || world.base?.generationProfile?.generator !== scope.generator || !isCurrent()) return null;
@@ -227,7 +229,12 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
       openReviewedEasternTownPublican({ ...activePorts, indexedDB: mountainV8DatabaseFactory(ports.indexedDB) }, receipts)) : null;
   const ochreshadePublican = desertTown && scope.site === ochreshadePublicanSite ?
     await openReviewedOchreshadePublican(activePorts, receipts, plots) : null;
-  const publican = easternPublican ?? ochreshadePublican;
+  const reviewedPublican = easternPublican ?? ochreshadePublican;
+  const hasSaffroncup = desertTown && plots.some(plot => plot.canonicalId === saffroncupOriginal.canonicalId &&
+    plot.sourceVersion === saffroncupOriginal.sourceVersion);
+  const ordinaryPublican = !reviewedPublican && hasSaffroncup ? await openOrdinarySaffroncupPublican(activePorts, receipts,
+    plots, catalog ?? await Promise.resolve().then(readCatalog).catch(() => null), roads) : null;
+  const publican = reviewedPublican ?? ordinaryPublican;
   const housing = publican?.citizens ?? openOrdinaryVillageResidents(activePorts, receipts, biome);
   if (biome === 'snow') {
     const [residents, services, frostmug] = await Promise.all([

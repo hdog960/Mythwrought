@@ -1,5 +1,6 @@
 import { worldSeedFromText } from '../seeds.mjs';
 import { settlementClassAtRegion } from './site-discovery.mjs';
+import { saffroncupOriginal } from './saffroncup-town-identity.mjs';
 
 const sizes = ['small', 'medium', 'large'];
 const policies = {
@@ -70,6 +71,12 @@ function isCatalogEntryEligible(entry, catalog, biome, classification) {
     entry.placement?.canonicalId === entry.canonicalId && entry.placement.sourceVersion === entry.sourceVersion;
 }
 
+function satisfiesRole(classification, role, categories, entry) {
+  // The authored Saffroncup tavern has staffed commerce and no guest rooms.
+  return categories.includes(entry.category) && !(classification === 'town' && role === 'lodging' &&
+    entry.canonicalId === saffroncupOriginal.canonicalId);
+}
+
 function uniqueBuildingCapacity(entries) {
   return entries.filter(entry => entry.category === 'house').length +
     new Set(entries.filter(entry => entry.category !== 'house').map(entry => entry.category)).size;
@@ -83,9 +90,9 @@ export function inspectSettlementCatalogCapacity({ catalog, biome, classificatio
   const entries = catalog.query({ biome, settlement: classification }).filter(entry =>
     isCatalogEntryEligible(entry, catalog, biome, classification) && allowsNewAlphaBuilding(entry));
   const capacity = uniqueBuildingCapacity(entries);
-  const present = new Set(representedSettlementFunctions(classification, entries.map(entry => entry.category)));
-  const roles = Object.keys(requiredFunctions[classification]);
-  const missingRoles = roles.filter(role => !present.has(role));
+  const functions = requiredFunctions[classification];
+  const roles = Object.keys(functions);
+  const missingRoles = roles.filter(role => !entries.some(entry => satisfiesRole(classification, role, functions[role], entry)));
   const workingSlots = roles.filter(role => role !== 'housing').length;
   const beds = entries.filter(entry => entry.category === 'house').map(entry => residentCapacity(entry) ?? 0);
   if (beds.some(count => !Number.isSafeInteger(count) || count < 0 || count > 64))
@@ -129,12 +136,13 @@ export function openSettlementCatalogOffer({ catalog, site, isGeographicallyElig
       ...(preserveBuildingCount ? { selectedCount } : {}) };
 
   const functions = requireFunctionalComposition ? requiredFunctions[classification] : {};
-  function unrepresented(categories) {
-    return Object.keys(functions).filter(role => !functions[role].some(category => categories.has(category)));
+  function unrepresented(availableEntries) {
+    return Object.keys(functions).filter(role =>
+      !availableEntries.some(entry => satisfiesRole(classification, role, functions[role], entry)));
   }
-  const missing = unrepresented(new Set(entries.map(entry => entry.category)));
+  const missing = unrepresented(entries);
   if (missing.length) return { ok: false, state: 'insufficient-settlement-functions', missing };
-  const missingFunctions = selected => unrepresented(new Set(selected.map(key => admitted.get(key)?.category)));
+  const missingFunctions = selected => unrepresented(selected.map(key => admitted.get(key)));
 
   const count = Math.min(capacity, selectedCount);
   const housing = new Map(residentCapacity ? entries.filter(entry => entry.category === 'house').map(entry =>
@@ -168,7 +176,7 @@ export function openSettlementCatalogOffer({ catalog, site, isGeographicallyElig
     const nextRole = missingFunctions(placed)[0];
     const required = functions[nextRole] ?? (populationBeforeInfill && placedHousing(placed) < policy.minimumResidents ? functions.housing : null);
     const available = new Map(sizes.map(size => [size, groups.get(size).filter(entry =>
-      !used.has(entry.canonicalId) && !usedTypes.has(entry.category) && (!required || required.includes(entry.category)) &&
+      !used.has(entry.canonicalId) && !usedTypes.has(entry.category) && (!required || satisfiesRole(classification, nextRole, required, entry)) &&
       (!residentCapacity || possibleHousing([...placed, entry.canonicalId]) >= policy.minimumResidents))]));
     const availableSizes = sizes.filter(size => available.get(size).length);
     if (!availableSizes.length) return [];
