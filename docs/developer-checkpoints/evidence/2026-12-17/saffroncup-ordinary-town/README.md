@@ -15,3 +15,5 @@ node docs/developer-checkpoints/evidence/2026-12-17/saffroncup-ordinary-town/ver
 ```
 
 The composition, qualification writer, qualification receipt and historical Saffroncup site native suites passed after the runtime correction. The production manifest authenticated 1,534 assets. The installed trial manifest authenticated 1,535 assets including its private scope-bound catalog module. Installed runner archive SHA-256 is `607246a1f744f7585a8e6f42c41923ac04b83ed6742fbe35d2b54bbb520ed509`.
+
+The installed witness remains pinned to `c83e8ef468edfbb77725a4c59a32bcdd87c20e9b`. A separate native compatibility check preserves the selector's handling of unknown role-list IDs and makes a missing rotation list refuse. The authenticated trial entry contains a valid rotation list and its full selected role list uses known IDs. The browser witness and all recovered bytes are unchanged.

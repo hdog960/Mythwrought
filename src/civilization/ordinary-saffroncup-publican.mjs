@@ -54,7 +54,8 @@ export function ordinarySaffroncupPlot(plots, catalog) {
   return plot?.sourceVersion === sourceVersion && plot.turns === 0 &&
     entry?.sourceVersion === sourceVersion && entry.biome === 'desert' &&
     entry.settlements?.includes('town') && entry.placement?.canonicalId === canonicalId &&
-    entry.placement.sourceVersion === sourceVersion && entry.placement.orientations.includes(0) ? plot : null;
+    entry.placement.sourceVersion === sourceVersion && Array.isArray(entry.placement.orientations) &&
+    entry.placement.orientations.includes(0) ? plot : null;
 }
 
 function roadGraph(world, roads, scope) {

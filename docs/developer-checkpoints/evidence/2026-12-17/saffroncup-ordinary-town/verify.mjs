@@ -48,6 +48,8 @@ assert.equal(ordinarySaffroncupPlot(stage.plots, getCatalog({ ...entry, sourceVe
 assert.equal(ordinarySaffroncupPlot(stage.plots, getCatalog({ ...entry, settlements: ['village'] })), null);
 assert.equal(ordinarySaffroncupPlot([{ ...plot, turns: 1 }], getCatalog(entry)), null);
 assert.equal(ordinarySaffroncupPlot(stage.plots, getCatalog(null)), null);
+assert.equal(ordinarySaffroncupPlot(stage.plots, getCatalog({ ...entry,
+  placement: { canonicalId, sourceVersion } })), null);
 assert.ok(stage.plots.some(({ canonicalId }) => canonicalId === role.lodging.canonicalId));
 assert.equal(role.course.length, 142);
 assert.equal(sha(JSON.stringify(role.course)), '31486efaac88a802418dbcbe9a2db1360890d511fd40455b364d920ca2f2820a');
@@ -89,5 +91,5 @@ assert.equal(state.merchantOffer.terms.placementVersion, sourceVersion);
 assert.deepEqual([state.merchantAccount.wallet, state.merchantAccount.stock, state.inventory.stock[sale.itemId]], [880, 7, 1]);
 assert.equal(production.admissions.length, 212);
 assert.ok(!production.admissions.some(row => row.canonicalId === canonicalId));
-console.log(JSON.stringify({ site: scope.site, acceptedOrdinarySites: 1, exactSelectorNegatives: 4, waypoints: 142,
+console.log(JSON.stringify({ site: scope.site, acceptedOrdinarySites: 1, exactSelectorNegatives: 5, waypoints: 142,
   installedMs: installed.elapsedMs, purchaseUnits: sale.totalUnits, recoveredCitizens: 21, generalAdmissions: 0 }));

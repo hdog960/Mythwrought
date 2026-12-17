@@ -73,7 +73,7 @@ function isCatalogEntryEligible(entry, catalog, biome, classification) {
 
 function satisfiesRole(classification, role, categories, entry) {
   // The authored Saffroncup tavern has staffed commerce and no guest rooms.
-  return categories.includes(entry.category) && !(classification === 'town' && role === 'lodging' &&
+  return categories.includes(entry?.category) && !(classification === 'town' && role === 'lodging' &&
     entry.canonicalId === saffroncupOriginal.canonicalId);
 }
 

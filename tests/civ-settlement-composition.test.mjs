@@ -307,6 +307,7 @@ test('a bounded procedural offer allocates essential functions before residentia
   assert.deepEqual(categories.slice(0, 4), ['house', 'greenhouse', 'bakery', 'general-store']);
   assert.deepEqual(offer.missingFunctions(selected), []);
   assert.deepEqual(offer.missingFunctions(selected.slice(0, 2)), ['rural-production', 'local-service']);
+  assert.deepEqual(offer.missingFunctions(['unknown-original', ...selected]), []);
 });
 
 test('an ordinary village preserves its seeded count when the current catalog is too small', () => {
