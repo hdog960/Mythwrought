@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261217-copperfold-sunshale-rc1';
-const ASSET_RELEASE='20261217-copperfold-sunshale-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261217-frostfold-whitehook-rc1';
+const ASSET_RELEASE='20261217-frostfold-whitehook-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -753,6 +753,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/settlement-foundation-centers.mjs",
   "./src/civilization/ordinary-settlement-generation.mjs",
   "./src/civilization/ordinary-settlement-index.mjs",
+  "./src/civilization/reviewed-frostfold-whitehook.mjs",
   "./src/civilization/village-connection.mjs",
   "./src/civilization/village-plot.mjs",
   "./src/civilization/willowsetting-citizen.mjs",

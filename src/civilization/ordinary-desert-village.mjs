@@ -16,6 +16,8 @@ import { originalRegionalInns } from './original-regional-inns.mjs';
 import { originalScreeledgeBath } from './original-screeledge-bath.mjs';
 import { hasOriginalSunbarterMarket, openOriginalSunbarterMarketStaff } from './original-sunbarter-market.mjs';
 import { readVillageCohortPlacements } from './placement-stage.mjs';
+import { frostfoldWhitehookPaversIntact, includesWhitehookProvision,
+  matchesFrostfoldWhitehookReceipts } from './reviewed-frostfold-whitehook.mjs';
 import { openRedwashStockCommerce } from './redwash-stock-commerce.mjs';
 import { openMountainTownLodging } from './regional-town-services.mjs';
 import { inspectCombinedVillagePlacement } from './service-placement.mjs';
@@ -105,7 +107,8 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
   });
   if (!paving || !isCurrent()) return null;
   const plots = readVillageCohortPlacements(placement.request.evidence, placement.outcome);
-  if (!plots) return null;
+  if (!plots || includesWhitehookProvision(plots) && (!matchesFrostfoldWhitehookReceipts({ scope, placement, paving }) ||
+      !frostfoldWhitehookPaversIntact(world))) return null;
   const biome = plots[0].canonicalId.split(':')[2];
   if (plots.some(plot => plot.canonicalId.split(':')[2] !== biome)) return null;
   const classification = settlementClassForSite(scope.site);

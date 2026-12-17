@@ -39,12 +39,17 @@ export function readOrdinarySettlementIndex(storage, seed, generator) {
 }
 
 export async function describeOrdinarySettlementLocation(ready, scope) {
-  const [{ openVillagePlacementStage }, { settlementStageDigest }] = await Promise.all([
-    import('./placement-stage.mjs'), import('./combined-settlement-region.mjs'),
+  const [{ openVillagePlacementStage }, { settlementStageDigest },
+    { includesWhitehookProvision, openFrostfoldWhitehookProvision }] = await Promise.all([
+    import('./placement-stage.mjs'), import('./combined-settlement-region.mjs'), import('./reviewed-frostfold-whitehook.mjs'),
   ]);
   const { stage } = openVillagePlacementStage(ready.roadRecord, scope);
   const name = ready.settlementIdentity?.name;
   if (!stage?.road?.length || !name || ready.settlementIdentity.id !== scope.site) return null;
+  if (includesWhitehookProvision(stage.plots)) {
+    const offer = await openFrostfoldWhitehookProvision({ scope, record: ready.record, roadRecord: ready.roadRecord });
+    return offer?.name === name ? { ...offer, scope } : null;
+  }
   const [placementSha256, pavedStageSha256] = await Promise.all([
     settlementStageDigest(ready.record), settlementStageDigest(ready.roadRecord),
   ]);
@@ -66,26 +71,37 @@ export function storeOrdinarySettlementLocation(storage, location) {
 }
 
 export async function verifyOrdinarySettlementLocation(indexedDB, location, isCurrent) {
-  const { inspectCombinedVillagePlacement } = await import('./service-placement.mjs');
+  const [{ inspectCombinedVillagePlacement }, { readVillageCohortPlacements },
+    { includesWhitehookProvision, matchesFrostfoldWhitehookLocation, matchesFrostfoldWhitehookReceipts }] = await Promise.all([
+    import('./service-placement.mjs'), import('./placement-stage.mjs'), import('./reviewed-frostfold-whitehook.mjs'),
+  ]);
   const result = await inspectCombinedVillagePlacement({
     indexedDB, identity: location.scope, isCurrent, includePaving: true,
   });
-  return Boolean(isCurrent(location.scope) && result.paving &&
-    result.placementSha256 === location.placementSha256 && result.pavedStageSha256 === location.pavedStageSha256);
+  if (!isCurrent(location.scope) || !result.paving || result.placementSha256 !== location.placementSha256 ||
+      result.pavedStageSha256 !== location.pavedStageSha256) return false;
+  const plots = readVillageCohortPlacements(result.receipt.request.evidence, result.receipt.outcome);
+  return !includesWhitehookProvision(plots) || matchesFrostfoldWhitehookLocation(location) &&
+    matchesFrostfoldWhitehookReceipts({ scope: location.scope, placement: result.receipt, paving: result.paving });
 }
 
 /** Recover an interrupted original placement only from its exact saved stage pair. */
 export async function recoverOrdinarySettlementPlacement(host, locations, catalog) {
-  const [{ recoverReviewedVillagePlacement }, { matchesReviewedSettlementDraft }, { openVillagePlacementStage }] = await Promise.all([
+  const [{ recoverReviewedVillagePlacement }, { matchesReviewedSettlementDraft }, { openVillagePlacementStage },
+    { includesWhitehookProvision, matchesFrostfoldWhitehookLocation, openFrostfoldWhitehookProvision }] = await Promise.all([
     import('./service-placement.mjs'), import('./combined-settlement-region.mjs'), import('./placement-stage.mjs'),
+    import('./reviewed-frostfold-whitehook.mjs'),
   ]);
   return recoverReviewedVillagePlacement({ ...host, async verifyReview({ scope, record, pavingRecord }) {
     const location = locations.find(row => row.scope.site === scope.site);
-    if (!location || !await matchesReviewedSettlementDraft(location, { scope, record, roadRecord: pavingRecord })) return false;
+    if (!location) return false;
     const classification = settlementClassForSite(scope.site);
     if (!classification) return false;
     const { stage } = openVillagePlacementStage(pavingRecord, scope);
-    return Boolean(stage && stage.plots.every(plot => {
+    if (includesWhitehookProvision(stage?.plots)) return matchesFrostfoldWhitehookLocation(location) &&
+      Boolean(await openFrostfoldWhitehookProvision({ scope, record, roadRecord: pavingRecord }));
+    if (!stage || !await matchesReviewedSettlementDraft(location, { scope, record, roadRecord: pavingRecord })) return false;
+    return Boolean(stage.plots.every(plot => {
       const entry = catalog.get(plot.canonicalId);
       return entry?.sourceVersion === plot.sourceVersion && entry.settlements?.includes(classification) &&
         entry.placement?.orientations.includes(plot.turns);
