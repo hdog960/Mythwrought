@@ -346,6 +346,8 @@ export function validateFourRegionProfile(input,seed){
 export class FourRegionWorld extends VoxelWorld{
   #authoredTerrain;
   #snowGeologyBounds;
+  #frostboundStockRead=false;
+  #stockSnowTreeChunks;
   #upperSource;
   #forestHarvests=new Map();
   #forestHarvestWitnesses=new WeakSet();
@@ -504,7 +506,7 @@ export class FourRegionWorld extends VoxelWorld{
         (x,y,z)=>this.#withoutPeaksDiscoveries(x,y,z),{includeEchoingHall:echoingHall,includeCrownAndSanctuary:peaksSanctuaries,
           includeVaultAndRidge:peaksVaultRidge,includeSleepingColossus:sleepingColossus,includeWorldscar:worldscar,includeFinalPeaks:finalPeaks});
       if(frostboundForest)this.#frostboundForest=createFrostboundForest(this,
-        (x,y,z)=>this.#withoutFrostboundForest(x,y,z),{includeUpper:frostboundTallForest});
+        (x,y,z)=>this.#readFrostboundStockGround(x,y,z),{includeUpper:frostboundTallForest});
       if(canopies)this.#wildsCanopies=createAscensionWildsCanopies(this,(x,y,z)=>this.#withoutWildsCanopies(x,y,z),
         (x,y,z)=>this.naturalUnderworldCutAt(x,y,z)||this.environmentCaves.get(x,y,z)!==undefined||
           this.#wildsLandmarks.reserves(x,y,z));
@@ -802,10 +804,30 @@ export class FourRegionWorld extends VoxelWorld{
       return result;
     }finally{this.#snowGeologyBounds=undefined;}
   }
+  #snowGeologyAt(x,z){
+    const survey=this.#snowGeologyBounds;
+    return !this.#frostboundStockRead&&survey&&x>=survey.minX&&x<survey.maxX&&z>=survey.minZ&&z<survey.maxZ;
+  }
+  #stockSnowTreeAt(x,y,z){
+    const cx=chunkCoord(x),cz=chunkCoord(z),key=cx+','+cz;
+    const chunks=this.#stockSnowTreeChunks??=new Map();
+    let cells=chunks.get(key);
+    if(!cells){
+      cells=this.#readEnvironmentTreeChunk(cx,cz,new Set(),null);
+      if(chunks.size===64)chunks.delete(chunks.keys().next().value);
+      chunks.set(key,cells);
+    }
+    return cells.get(worldKey(x,y,z))??BLOCK.AIR;
+  }
   inspectWholeSnowS17Candidates(cx,cz,visit){
     this.#freshSnowSurvey();
     if(![cx,cz].every(Number.isSafeInteger)||typeof visit!=='function')throw Error('Invalid Snow source inspection');
     this.#readEnvironmentTreeChunk(cx,cz,new Set(),candidate=>{visit(candidate);return true;});
+  }
+  inspectFrostboundSurfaceCandidate(cx,cz){
+    this.#freshSnowSurvey();
+    if(![cx,cz].every(Number.isSafeInteger))throw Error('Invalid Frostbound source inspection');
+    return this.#frostboundForest?.surfaceCandidate(cx,cz);
   }
   frostboundCanopyNeedles(cx,cz){
     if(!this._environmentTreeChunks)return [];
@@ -864,7 +886,25 @@ export class FourRegionWorld extends VoxelWorld{
     return this.#aetherwildsGateway?.name(id);
   }
   #withoutPeaksDiscoveries(x,y,z){
-    return this.#frostboundForest?.get(x,y,z)??this.#withoutFrostboundForest(x,y,z);
+    const id=this.#frostboundForest?.get(x,y,z);
+    if(id!==undefined){
+      const survey=this.#snowGeologyAt(x,z);
+      const accepts=this.#authoredTerrain?.acceptFrostboundSurfaceCandidate;
+      if(!survey&&(!accepts||this.#frostboundStockRead))return id;
+      const candidate=this.#frostboundForest.surfaceCandidate(chunkCoord(x),chunkCoord(z));
+      if(!candidate||!survey&&accepts(candidate))return id;
+    }
+    return this.#withoutFrostboundForest(x,y,z);
+  }
+  #readFrostboundStockGround(x,y,z){
+    // Frostbound roots and crowns are admitted against stock input even when
+    // the caller is surveying geology or has a reviewed surface exclusion.
+    if(!this.#snowGeologyBounds&&!this.#authoredTerrain?.acceptFrostboundSurfaceCandidate)
+      return this.#withoutFrostboundForest(x,y,z);
+    const previous=this.#frostboundStockRead;
+    this.#frostboundStockRead=true;
+    try{return this.#withoutFrostboundForest(x,y,z);}
+    finally{this.#frostboundStockRead=previous;}
   }
   #withoutFrostboundForest(x,y,z){
     return this.#frostboundLandmarks?.getGrove?.(x,y,z)??this.#withoutFrostfatherGrove(x,y,z);
@@ -937,7 +977,7 @@ export class FourRegionWorld extends VoxelWorld{
     const legacyHeight=terrainHeight(x,z,this.seed);
     if(y<legacyHeight-2)return base;
     const authored=this.#authoredTerrain;
-    if(authored?.kind==='settlement-earthworks-preview'){
+    if(!this.#frostboundStockRead&&authored?.kind==='settlement-earthworks-preview'){
       const prepared=authored.get(x,y,z);
       if(prepared!==undefined)return prepared;
     }
@@ -954,9 +994,9 @@ export class FourRegionWorld extends VoxelWorld{
        y===legacyHeight&&
        v6BiomeAt(x,z,this.seed)?.name==='desert')return 256;
     if(ground!==BLOCK.AIR||y<=legacyHeight)return ground;
-    const survey=this.#snowGeologyBounds;
-    if(survey&&x>=survey.minX&&x<survey.maxX&&z>=survey.minZ&&z<survey.maxZ)return ground;
-    const existing=this._environmentTreeAt(x,y,z);
+    if(this.#snowGeologyAt(x,z))return ground;
+    const existing=this.#frostboundStockRead&&authored?.acceptSnowS17Candidate?
+      this.#stockSnowTreeAt(x,y,z):this._environmentTreeAt(x,y,z);
     if(existing!==BLOCK.AIR)return existing;
     if(usesMountainV8Terrain(this.profile.generator)){
       const region=v6BiomeAt(x,z,this.seed);

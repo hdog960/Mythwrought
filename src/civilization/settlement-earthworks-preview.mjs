@@ -86,9 +86,11 @@ function describeEarthworksSource(plan,sha256,column) {
       min[0]>=lot.min[0]&&min[2]>=lot.min[1]&&max[0]<=lot.max[0]&&max[2]<=lot.max[1] :
     inParcel(min[0],min[2],lot)&&inParcel(max[0]-1,max[2]-1,lot));
   const acceptSnowS17Candidate=openSnowParcelDecoration(plan);
+  const acceptFrostboundSurfaceCandidate=openSnowParcelDecoration(plan,'frostbound-surface');
   return Object.freeze({version:3,kind:'settlement-earthworks-preview',seed,generator,
     sites:Object.freeze([Object.freeze({site,sha256})]),get:(x,y,z)=>column(x,z)?.get(y),
-    permitsTerrain,permitsLot,permitsRoad,...(acceptSnowS17Candidate&&{acceptSnowS17Candidate})});
+    permitsTerrain,permitsLot,permitsRoad,...(acceptSnowS17Candidate&&{acceptSnowS17Candidate}),
+    ...(acceptFrostboundSurfaceCandidate&&{acceptFrostboundSurfaceCandidate})});
 }
 
 export async function readSavedSettlementEarthworks(storage,profile) {

@@ -1,10 +1,15 @@
 import { BLOCK, chunkCoord } from '../voxel.mjs';
 import { ENVIRONMENT_GROUND as G } from '../environment-ground.mjs';
-import { inspectSnowS17SourceCell } from './terrain-preparation-protection.mjs';
+import { inspectSnowTreeSourceCell } from './terrain-preparation-protection.mjs';
 
 const columnKey = (x,z) => x+','+z;
-const siteKey = (tx,tz) => columnKey(tx,tz);
-const materials = new Set([BLOCK.WOOD,G.coldNeedles,G.snowyNeedles]);
+const siteKey = (source,tx,tz) => source+':'+columnKey(tx,tz);
+const s17='s17', frostbound='frostbound-surface';
+const s17Materials = new Set([BLOCK.WOOD,G.coldNeedles,G.snowyNeedles]);
+// The original surface emitter also supplies species-specific bark. An
+// emitted cell is accepted only as part of the exact whole source record.
+const frostboundMaterials = new Set([...s17Materials,369,370,371,372,G.aetherBark]);
+const materialsFor = source => source===s17 ? s17Materials : frostboundMaterials;
 const maxColumns = 8192;
 
 export function snowParcelRoadMask(plan) {
@@ -35,7 +40,7 @@ const overlaps = (cells,mask) => cells.some(([x,,z])=>mask(x,z));
 const xyz = point => Array.isArray(point)&&point.length===3&&point.every(Number.isSafeInteger);
 const inBounds = ({minX,maxX,minZ,maxZ},[x,,z]) => x>=minX&&x<maxX&&z>=minZ&&z<maxZ;
 
-/** Propose whole native S17 candidates before any per-chunk clipping. */
+/** Propose whole native Snow candidates before applying any saved exclusion. */
 export function inspectSnowParcelDecoration(world,plan,bounds,{reservedAt,knownEmptyOwners}={}) {
   const base=world.base;
   if(plan.biome!=='snow'||plan.classification!=='village'||world.seed!==plan.seed||
@@ -47,21 +52,27 @@ export function inspectSnowParcelDecoration(world,plan,bounds,{reservedAt,knownE
     const cz=chunkCoord(z);
     chunks.set(columnKey(cx,cz),[cx,cz]);
   }
-  for(const [cx,cz] of chunks.values())base.inspectWholeSnowS17Candidates(cx,cz,({tx,tz,root,cells})=>{
+  function inspect(source,{tx,tz,root,cells}){
     if(!overlaps(cells,mask))return;
-    const id=siteKey(tx,tz);
+    const id=siteKey(source,tx,tz);
     if(candidates.has(id))return;
+    const allowed=materialsFor(source);
     for(const [x,y,z,material] of [root,...cells]){
       if(!inBounds(bounds,[x,y,z]))throw Error('Whole Snow candidate crosses the reviewed terrain boundary');
-      if(material!==undefined&&!materials.has(material))
+      if(material!==undefined&&!allowed.has(material))
         throw Error('Snow candidate has an unknown material at '+[x,y,z].join(','));
-      const result=inspectSnowS17SourceCell(world,[x,y,z],material,{reservedAt,knownEmptyOwners});
+      const result=inspectSnowTreeSourceCell(world,[x,y,z],material,{reservedAt,knownEmptyOwners});
       if(!result.ok)
         throw Error('Snow candidate intersects protected or unreviewed terrain ('+result.reason+') at '+result.at.join(','));
     }
-    candidates.set(id,{tx,tz,root,cells});
-  });
-  const whole=[...candidates.values()].sort((a,b)=>a.tz-b.tz||a.tx-b.tx);
+    candidates.set(id,{source,tx,tz,root,cells});
+  }
+  for(const [cx,cz] of chunks.values()){
+    base.inspectWholeSnowS17Candidates(cx,cz,candidate=>inspect(s17,candidate));
+    const candidate=base.inspectFrostboundSurfaceCandidate(cx,cz);
+    if(candidate)inspect(frostbound,candidate);
+  }
+  const whole=[...candidates.values()].sort((a,b)=>a.tz-b.tz||a.tx-b.tx||Number(a.source===s17)-Number(b.source===s17));
   // An identical block ID from a higher-priority source can cover a native
   // proposal. The same geology reader retains those sources and must see air.
   if(whole.length)base.withSnowSettlementGeology(bounds,()=>{
@@ -69,14 +80,14 @@ export function inspectSnowParcelDecoration(world,plan,bounds,{reservedAt,knownE
       if(world.get(x,y,z)!==BLOCK.AIR)
         throw Error('Snow proposal overlaps another native source at '+[x,y,z].join(','));
   });
-  return {version:1,bounds:{...bounds},rows,candidates:whole};
+  return {version:2,bounds:{...bounds},rows,candidates:whole};
 }
 
-export function openSnowParcelDecoration(plan) {
+export function openSnowParcelDecoration(plan,emitter=s17) {
   const recorded=plan.snowS17;
-  if(recorded===undefined)return;
+  if(recorded===undefined||emitter===frostbound&&recorded?.version===1)return;
   const {minX,maxX,minZ,maxZ}=recorded?.bounds??{};
-  if(recorded?.version!==1||!Array.isArray(recorded.candidates)||recorded.candidates.length>512||
+  if(![1,2].includes(recorded?.version)||!Array.isArray(recorded.candidates)||recorded.candidates.length>512||
      ![minX,maxX,minZ,maxZ].every(Number.isSafeInteger)||maxX<=minX||maxZ<=minZ||maxX-minX>160||maxZ-minZ>160||
      JSON.stringify(recorded.rows)!==JSON.stringify(snowParcelRoadMask(plan)))
     throw Error('Invalid saved Snow decoration mask');
@@ -84,18 +95,26 @@ export function openSnowParcelDecoration(plan) {
   const inside=point=>inBounds(recorded.bounds,point);
   if(recorded.rows.some(([z,min,max])=>!inside([min,0,z])||!inside([max-1,0,z])))
     throw Error('Saved Snow mask crosses its authorized boundary');
-  for(const {tx,tz,root,cells} of recorded.candidates){
-    const id=siteKey(tx,tz);
-    if(!Number.isSafeInteger(tx)||!Number.isSafeInteger(tz)||!xyz(root)||!Array.isArray(cells)||
-       !inside(root)||!cells.length||cells.length>512||candidates.has(id)||!overlaps(cells,mask)||
-       !cells.every(cell=>Array.isArray(cell)&&cell.length===4&&xyz(cell.slice(0,3))&&inside(cell)&&materials.has(cell[3])))
+  for(const entry of recorded.candidates){
+    const {tx,tz,root,cells}=entry;
+    const source=recorded.version===1?s17:entry.source;
+    const id=siteKey(source,tx,tz);
+    const allowed=materialsFor(source);
+    if(![s17,frostbound].includes(source)||!Number.isSafeInteger(tx)||!Number.isSafeInteger(tz)||
+       !xyz(root)||!Array.isArray(cells)||!inside(root)||!cells.length||cells.length>512||
+       candidates.has(id)||!overlaps(cells,mask)||
+       !cells.every(cell=>Array.isArray(cell)&&cell.length===4&&xyz(cell.slice(0,3))&&inside(cell)&&allowed.has(cell[3])))
       throw Error('Invalid saved native Snow candidate');
     candidates.set(id,JSON.stringify([root,cells]));
   }
-  return ({tx,tz,root,cells})=>{
-    if(!overlaps(cells,mask))return true;
-    if(candidates.get(siteKey(tx,tz))!==JSON.stringify([root,cells]))
+  const outcomes=new WeakMap();
+  return candidate=>{
+    if(outcomes.has(candidate))return outcomes.get(candidate);
+    const {tx,tz,root,cells}=candidate;
+    const outside=!overlaps(cells,mask);
+    if(!outside&&candidates.get(siteKey(emitter,tx,tz))!==JSON.stringify([root,cells]))
       throw Error('Unreviewed native Snow candidate intersects the saved footprint');
-    return false;
+    outcomes.set(candidate,outside);
+    return outside;
   };
 }

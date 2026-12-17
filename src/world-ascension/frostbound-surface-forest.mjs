@@ -51,7 +51,7 @@ export function createFrostboundForest(world, read, { includeUpper } = {}) {
     const owners = new Set();
     for (const [x, y, z] of tree) if (y > WORLD_MAX_Y) owners.add(physicalRegionAt(x, y, z).key);
     if (owners.size > 2) return null;
-    return { cells: new Map(tree.map(([a, y, b, id]) => [worldKey(a, y, b), id])), owners };
+    return { cells: new Map(tree.map(([a, y, b, id]) => [worldKey(a, y, b), id])), owners, floor };
   }
 
   function chunk(cx, cz, slot) {
@@ -70,6 +70,16 @@ export function createFrostboundForest(world, read, { includeUpper } = {}) {
       const cx = chunkCoord(x), cz = chunkCoord(z), slot = reservation(cx, cz);
       if (y > WORLD_MAX_Y && slot !== 'upper') return undefined;
       return chunk(cx, cz, slot)?.cells.get(worldKey(x, y, z));
+    },
+    surfaceCandidate(cx, cz) {
+      if (reservation(cx, cz) !== 'surface') return;
+      const tree = chunk(cx, cz, 'surface');
+      if (!tree) return;
+      return tree.surfaceCandidate ??= Object.freeze({
+        tx: cx, tz: cz, root: Object.freeze([cx * 16 + 8, tree.floor, cz * 16 + 8]),
+        cells: Object.freeze([...tree.cells].map(([key, id]) =>
+          Object.freeze([...key.split(',').map(Number), id]))),
+      });
     },
     occupied(key) {
       if (!includeUpper) return false;

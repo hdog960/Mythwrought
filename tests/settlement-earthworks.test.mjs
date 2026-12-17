@@ -481,14 +481,6 @@ test('only whole authenticated S17 trees may be excluded from a bounded Snow foo
     throw Error('restore stock reading');
   }),/restore stock reading/);
   assert.equal(world.get(...point),407);
-  // This canopy column at the separate ordinary Village is still occupied by
-  // its own source when the S17 planner reads geology.
-  const otherBounds={minX:1897,maxX:2057,minZ:2601,maxZ:2737};
-  assert.equal(world.get(1927,13,2619),406);
-  base.withSnowSettlementGeology(otherBounds,()=>{
-    assert.equal(world.get(1927,13,2619),406);
-    assert.equal(readSettlementPlotBearing(world,1927,2619,'snow'),null);
-  });
   const inside=([x,,z])=>x>=bounds.minX&&x<bounds.maxX&&z>=bounds.minZ&&z<bounds.maxZ;
   const seam=[...holdout.values()].find(({cells,root})=>inside(root)&&cells.every(inside)&&
     new Set(cells.map(chunkOf)).size>1&&cells.every(([x,y,z,id])=>world.get(x,y,z)===id));
@@ -527,4 +519,59 @@ test('only whole authenticated S17 trees may be excluded from a bounded Snow foo
   assert.equal(JSON.stringify(checked.save()),before);
   t.diagnostic(JSON.stringify({knownCells:known.cells.length,seamCells:seam.cells.length,
     seamChunks:[...new Set(seam.cells.map(chunkOf))],keptCells:kept.cells.length}));
+});
+
+test('Frostbound surface source exclusions use an exact whole unreserved snowpine',async t=>{
+  const {createHash}=await import('node:crypto');
+  const {openAdmittedFourRegionWorld,FourRegionWorld}=await import('../src/manual-biomes/profile-world.mjs');
+  const {inspectSnowParcelDecoration,openSnowParcelDecoration}=await import('../src/civilization/settlement-snow-decoration.mjs');
+  const {readSettlementPlotBearing}=await import('../src/civilization/site-discovery.mjs');
+  const {Pack2LiveWorld}=await import('../src/pack2-world.mjs');
+  const seed=1184566856,generator=input.generator,point=[1927,13,2619];
+  const base=openAdmittedFourRegionWorld(seed,generator,{
+    allowRotatedStairFallback:false,allowSurveyedFrontierFallback:false,
+  });
+  const world=new Pack2LiveWorld(base),before=JSON.stringify(world.save());
+  const bounds={minX:1897,maxX:2057,minZ:2601,maxZ:2737};
+  // Read geology before the stock canopy cache has been built for this chunk.
+  base.withSnowSettlementGeology(bounds,()=>{
+    assert.equal(world.get(...point),0);
+    assert.deepEqual(readSettlementPlotBearing(world,1927,2619,'snow'),{topY:9,id:272});
+  });
+  assert.equal(world.get(...point),406);
+  const tree=base.inspectFrostboundSurfaceCandidate(120,163);
+  assert.deepEqual(tree.root,[1928,9,2616]);
+  assert.equal(tree.cells.length,81);
+  const digest=createHash('sha256').update(JSON.stringify(tree.cells.map(([x,y,z,id])=>[[x,y,z].join(','),id]))).digest('hex');
+  assert.equal(digest,'ea5489eb22c8f32b266f3741cf36c16dbf5296cd1eff6d65d9f631b88455a2dc');
+  const shape={seed,generator,site:'civ:surface-v1:1184566856:2:3',biome:'snow',classification:'village',lots:[],
+    roads:[{cells:[[1927,2619]]}]};
+  const knownEmptyOwners=['manual14','pack3','pack5'];
+  const inspect=reservedAt=>inspectSnowParcelDecoration(world,shape,bounds,{knownEmptyOwners,reservedAt});
+  assert.throws(()=>inspect(()=>undefined),/unknown-reservation/);
+  assert.throws(()=>inspect((x,y,z)=>x===1928&&y===9&&z===2616),/\(reserved\)/);
+  const snowS17=inspect(()=>false);
+  assert.equal(snowS17.version,2);
+  assert.deepEqual(snowS17.candidates,[{source:'frostbound-surface',...tree}]);
+  const plan={...shape,snowS17};
+  const acceptSnowS17Candidate=openSnowParcelDecoration(plan);
+  const acceptFrostboundSurfaceCandidate=openSnowParcelDecoration(plan,'frostbound-surface');
+  assert.equal(acceptFrostboundSurfaceCandidate(tree),false);
+  assert.throws(()=>acceptSnowS17Candidate(tree),/Unreviewed native Snow candidate/);
+  assert.throws(()=>acceptFrostboundSurfaceCandidate({...tree,cells:tree.cells.slice(1)}),/Unreviewed native Snow candidate/);
+  const legacy={...shape,snowS17:{...snowS17,version:1,candidates:[]}};
+  assert.equal(openSnowParcelDecoration(legacy,'frostbound-surface'),undefined);
+  // The ancient/upper lattice is excluded by the source owner itself.
+  assert.equal(base.inspectFrostboundSurfaceCandidate(116,168),undefined);
+  const control=base.inspectFrostboundSurfaceCandidate(121,163)??base.inspectFrostboundSurfaceCandidate(120,164);
+  assert.ok(control);
+  const authoredTerrain=Object.freeze({seed,generator,get:()=>undefined,
+    acceptSnowS17Candidate,acceptFrostboundSurfaceCandidate});
+  const checked=new Pack2LiveWorld(new FourRegionWorld(seed,base.generationProfile,{authoredTerrain}));
+  for(const [x,y,z,id] of [...control.cells].reverse())assert.equal(checked.get(x,y,z),id);
+  for(const [x,y,z] of [...tree.cells].reverse())assert.equal(checked.get(x,y,z),0);
+  assert.deepEqual(readSettlementPlotBearing(checked,1927,2619,'snow'),{topY:9,id:272});
+  assert.equal(JSON.stringify(world.save()),before);
+  assert.equal(JSON.stringify(checked.save()),before);
+  t.diagnostic(JSON.stringify({root:tree.root,excluded:tree.cells.length,neighborRetained:control.cells.length,digest}));
 });

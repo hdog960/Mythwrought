@@ -151,7 +151,7 @@ function inspectNaturalCell(world, at, action, { reservedAt = null, knownEmptyOw
 /** Check an exact cell drawn from a whole native Snow candidate. The source
  * inspector still owns candidate identity, completeness, and the bounded mask.
  */
-export function inspectSnowS17SourceCell(world, at, id, options) {
+export function inspectSnowTreeSourceCell(world, at, id, options) {
   return inspectNaturalCell(world, at, 'cut', options, material =>
     id === undefined ? isOrdinarySolid(material) : material === id);
 }

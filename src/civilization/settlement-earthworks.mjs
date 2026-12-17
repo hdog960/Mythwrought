@@ -35,7 +35,7 @@ export async function settlementEarthworksDigest(raw) {
 
 export function pinSnowSettlementDecoration(plan,snowS17) {
   if(!issued.has(plan)||plan.version!==SETTLEMENT_PARCEL_EARTHWORKS_VERSION||plan.biome!=='snow'||
-     plan.classification!=='village'||plan.snowS17!==undefined||snowS17?.version!==1)
+     plan.classification!=='village'||plan.snowS17!==undefined||![1,2].includes(snowS17?.version))
     throw Error('Snow decoration requires an original fresh parcel plan');
   return issuePlan({...plan,snowS17});
 }
