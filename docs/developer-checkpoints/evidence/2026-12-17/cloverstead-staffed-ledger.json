@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "receiving": {
+    "checkpoint": 1361,
+    "head": "65a8b0acdc655cc43c7b657ad838871b067d0e15"
+  },
+  "cloverstead": {
+    "decision": "reviewed-exact-site-staffed-ledger",
+    "scope": {
+      "site": "civ:surface-v1:-1828312652:2:0",
+      "seed": -1828312652,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "original": {
+      "canonicalId": "r1:tavern:temperate:small:001",
+      "sourceVersion": "3dede30aa91d99bc3993e422243b5e17102507101a2a8d4dcaa5580e51341bba",
+      "origin": [
+        1990,
+        9,
+        329
+      ],
+      "turns": 0
+    },
+    "placementSha256": "6f1fa3b8a9a87c508892caeb0ba228908391a01364bb09d181bff4f35e2c4f02",
+    "pavingSha256": "8a5c8dcc2815b6f0279da4632846d618b814896332928b191c9b59b8b3c7daa1",
+    "extensionSha256": "186bc80621856d50fc09fa6bd1a1ee3aa19e5417d585aae887a6ceef19b79b9d",
+    "constructionRevisions": [
+      1,
+      2,
+      3
+    ],
+    "registrationRevision": 1,
+    "installedCodeHead": "36cb88fcc2816b52e948f9059de05858693925bd",
+    "installedSeal": "20261216-v1331",
+    "installedManifestSha256": "521a840be894f0fed85f13cac83b61e03fe49c1efb5cd228ce94f8b272598238",
+    "staffedLedger": true,
+    "mapDiscovery": true,
+    "settingsSave": true,
+    "stoppedOriginRecovery": true,
+    "liveMaterialTrade": false,
+    "generalAdmission": false,
+    "strictSettlementCredit": false,
+    "archivedStockThroughColdMs": 140776,
+    "currentNativeOwnerMs": 7284,
+    "currentNativeRendererMs": 8106,
+    "archivedEvidence": {
+      "business-v1331-cloverstead-publican-stock.json": "18b16ebce081d7c9256f4c9ea4bb81be304fef51c98882fdd9258fb4586dc349",
+      "business-v1329-cloverstead-signed-stock.json": "2812053dedfb0ec1d19022d8aa810a5f8fdd0ea8c160b20601be0245c76b7348",
+      "business-v1331-cloverstead-thistle-extension.json.gz": "7051e887d6c240a33c8539d60edc1f712acd2cdbd6750e1b3af0153f8aac380d",
+      "business-v1331-cloverstead-signed-road.json": "c673557e3c4595bebae5fcd2841a606ae302fdcf08c44acb8139ce6a150ddacd",
+      "business-v1331-cloverstead-stock-visual/manifest.json": "ff93a3c198c0fd15467effb0acda1315e5bcab3ce569c701262bca94d054c0aa",
+      "business-v1331-cloverstead-stock-visual/frontage.png": "7da2e9d7f2b3d98efd709d3570581902696f296b3475ab3055b0c57483d503fb",
+      "business-v1331-cloverstead-stock-visual/staffed-taproom.png": "c733c74d487b1da3de1f00fa9e58e9fed293df725b5b48c5c86cdeecca5cc1e4"
+    }
+  },
+  "journalReadback": {
+    "readOnlyLevelDbLogSha256": "087bc4fdd85be4793fd227b93e12e1c0c61accf525bd093c21e69f37d06fb14b",
+    "checksumVerifiedBatches": 100,
+    "aggregateHashes": {
+      "combined-civ-placement-v1": "86fc81aa2c2110cb661e5580b3b4206e4e958e06a96621f2d9767b11c57141d0",
+      "civ-cloverstead-tavern-publican": "99d3967dabafb0281a9b265553902b0131509228137561f7323b77dafe099b8d"
+    }
+  },
+  "receivingControls": {
+    "noTradeAtLedger": true,
+    "unavailableStaffRefused": true,
+    "missingSupportRefusedAndRestored": true,
+    "wrongPavingRefused": true,
+    "wrongSiteRefused": true,
+    "wrongExtensionRefused": true,
+    "closedLeaseRefused": true,
+    "originalAggregatesUnchanged": true,
+    "savedImageExact": true
+  },
+  "requiredVerification": {
+    "run": 50007630744,
+    "attempt": 3,
+    "aggregateJob": 154230082651,
+    "conclusion": "success"
+  },
+  "counts": {
+    "general": 210,
+    "alpha": 1515,
+    "historicalInventory": 3030,
+    "siteQualifications": 12,
+    "distinctSiteOriginals": 11,
+    "strictSettlements": 22
+  },
+  "generalApprovalAssetSha256": "d13bbcefd088adcb9027a70474bd23baa8bbb4b36388644d4a8ca7fa36cf6aac"
+}
