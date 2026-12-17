@@ -17,3 +17,9 @@ AETHERHEART_PORT=4193 node tests/duplicative-rpg-aetherheart-stock-browser.mjs
 ```
 
 Civilization ledger at the receiving checkpoint remains 208/3,030 building versions, 18 Villages, 3 Towns, 1 City, 7/15 combinations and 12 seeds. The signed Cloverstead stage needs its independently authored commerce contract and stock paid proof before admission. Dedicated Recorder and physical iPhone qualification remain open.
+
+## Verified natural approach on the same stage
+
+The original [Verdant route](../2026-12-13/v929-business-primary-verdant-stock-gateway-native.json.gz) for seed 39092, v98, has archive SHA-256 `dbd2ac244154ccf4573b91cfce777cf07bb8f8ea1ac292c3b85d0f4c7872eaf7` and route SHA-256 `cdaf44a26ca310ec0c36cf1d07f8ea05c15689d4e7d092bf976d0226cde70b29`. The current Duplicative RPG native movement driver followed all 227 original stops from the canonical spawn. At that stop the original pedestal column was still outside the reveal. One ordinary grounded step, from the final original stop `[136,-25,123]` to `[136,-25,122]`, admitted the target and passed the actual relic observer. The complete walk took 7,250 fixed motion steps and 248 block-column transitions, with 863 distinct columns admitted from the original stencil and no terrain edits.
+
+Run `node tests/duplicative-rpg-aetherheart-verdant-route-native.mjs` to reproduce. Add `--natural` to the installed runner command to select the matching Verdant qualification seed and move from stock spawn before claim, normal Save and disconnected reopen. The native approach does not attest to browser delivery or performance.

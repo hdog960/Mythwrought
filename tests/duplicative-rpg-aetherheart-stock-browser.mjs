@@ -6,22 +6,29 @@ import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gunzipSync } from 'node:zlib';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
-import { aimStockVoxel } from './helpers/aetherwilds-stock-walk.mjs';
+import { aimStockVoxel, walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 
 const { AETHERHEART_STAGE: root, AETHERHEART_PROFILE: profile, AETHERHEART_REPORT: output,
   AETHERHEART_PORT: port, CHROMIUM_EXECUTABLE_PATH: executablePath } = process.env;
 assert.ok(root && profile && output && Number(port) > 1024);
-const origin = 'http://127.0.0.1:' + port + '/', url = origin + '?alpha-preview';
+const natural = process.argv.includes('--natural');
+const origin = 'http://127.0.0.1:' + port + '/';
+const url = origin + '?alpha-preview' + (natural ? '&aetherwilds-qualification=verdant-gateway' : '');
 const manifestSha256 = '3e21a7420ba6cc254fc310f9ecb55cdc7352c84d6727dbb4414ebf67e8aab218';
 const manifest = await readFile(join(root, 'nonblock-stage-assets.json'));
 assert.equal(createHash('sha256').update(manifest).digest('hex'), manifestSha256);
-const seed = 19, generator = 'mythwrought-world-ascension-v45';
+const seed = natural ? 39092 : 19;
+const generator = natural ? 'mythwrought-world-ascension-v98' : 'mythwrought-world-ascension-v45';
+const site = natural ? 'aw:gateway:v2:39092:136:-26:121' : 'aw:gateway:v2:19:122:-27:146';
+const pedestal = natural ? [136, -23, 121] : [122, -24, 146];
 const historical = JSON.stringify({ schema: 1, seed: 179, edits: [] });
-const exact = JSON.parse(await readFile(new URL(
+const exact = natural ? null : JSON.parse(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-04/v257-seed19-expedition-crossing-browser.json', import.meta.url))).canonical.receipts[0];
-const report = { manifestSha256, seed, generator, stage: 'start the sealed stage', errors: [], confirmations: [],
-  scope: 'Fresh stock New World and stock pedestal use from an exact grounded checkpoint fixture. No natural route or lifetime replay claim.' };
+const report = { manifestSha256, seed, generator, site, stage: 'start the sealed stage', errors: [], confirmations: [],
+  scope: natural ? 'Stock New World, natural grounded Verdant exploration, claim, Save and independent cold.' :
+    'Stock New World and pedestal use from an exact grounded checkpoint fixture.' };
 const { chromium } = createRequire(import.meta.url)('playwright');
 const preview = fileURLToPath(new URL('../tools/devkit/preview.mjs', import.meta.url));
 const host = spawn(process.execPath, [preview, port], { cwd: root, stdio: ['ignore', 'pipe', 'inherit'] });
@@ -63,7 +70,7 @@ try {
     for (const [key, bytes] of occupied) localStorage.setItem(key, bytes);
   }, { selection: SELECTED_SEED_KEY, old: worldSlotKey(179), historical, occupied });
 
-  await phase('install and create a fresh seed 19 through stock Duplicative RPG');
+  await phase('install and create the fresh signed seed through stock Duplicative RPG');
   await page.goto(url, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => Boolean(window.__mythwroughtTest && navigator.serviceWorker.controller));
   await page.locator('#menu').tap();
@@ -77,30 +84,51 @@ try {
   assert.equal(report.confirmations.length, 1);
   await page.getByRole('button', { name: 'Claim Aetherheart', exact: true }).waitFor({ state: 'hidden' });
 
-  await phase('prepare an exact grounded checkpoint before the pedestal use');
-  await page.goto(origin + 'nonblock-stage-assets.json');
-  report.stance = await page.evaluate(async seed => {
-    const { openSelectedDuplicativeSlot } = await import('/src/duplicative-rpg/stock-world-slots.mjs');
-    const { collides } = await import('/src/voxel.mjs');
-    const { slot, release } = await openSelectedDuplicativeSlot({ rawStorage: localStorage, indexedDB });
-    try {
-      const site = slot.world.base.aetherwildsGatewaySite;
-      if (slot.world.seed !== seed || site.id !== 'aw:gateway:v2:19:122:-27:146')
-        throw Error('The stock checkpoint has the wrong original pedestal');
-      const pose = { x: site.origin.x + .5, y: site.origin.y + 1, z: site.origin.z + 1.5, yaw: 0, pitch: 0 };
-      slot.session.arrive(slot.session.clock, 'overworld', pose);
-      if (collides(slot.world, pose.x, pose.y, pose.z) || !collides(slot.world, pose.x, pose.y - .05, pose.z))
-        throw Error('The grounded fixture lost its footing');
-      await slot.save();
-      return { pose, site: site.id, pedestal: Object.values(site.pedestal) };
-    } finally { release(); }
-  }, seed);
-  assert.deepEqual(report.stance.pedestal, [122, -24, 146]);
+  if (natural) {
+    const bytes = await readFile(new URL(
+      '../docs/developer-checkpoints/evidence/2026-12-13/v929-business-primary-verdant-stock-gateway-native.json.gz', import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),
+      'dbd2ac244154ccf4573b91cfce777cf07bb8f8ea1ac292c3b85d0f4c7872eaf7');
+    const original = JSON.parse(gunzipSync(bytes));
+    assert.deepEqual([original.seed, original.generator, original.gateway], [seed, generator, site]);
+    assert.deepEqual(original.route.at(-1), [136, -25, 123]);
+    const targets = [...original.route.slice(1), [136, -25, 122]].map(([x, y, z]) => [x + .5, y, z + .5]);
+    report.groundStops = [];
+    await phase('walk the original Verdant approach through the stock motion driver');
+    for (let start = 0; start < targets.length; start += 16) {
+      const leg = targets.slice(start, start + 16);
+      const reached = await walkStockStopBatch(page, leg, 0, 180000);
+      report.groundStops.push(...reached.completed);
+      await always();
+      assert.equal(reached.completed.length, leg.length, JSON.stringify(reached.blocked));
+    }
+    report.stance = await readState(page);
+  } else {
+    await phase('prepare an exact grounded checkpoint before the pedestal use');
+    await page.goto(origin + 'nonblock-stage-assets.json');
+    report.stance = await page.evaluate(async seed => {
+      const { openSelectedDuplicativeSlot } = await import('/src/duplicative-rpg/stock-world-slots.mjs');
+      const { collides } = await import('/src/voxel.mjs');
+      const { slot, release } = await openSelectedDuplicativeSlot({ rawStorage: localStorage, indexedDB });
+      try {
+        const site = slot.world.base.aetherwildsGatewaySite;
+        if (slot.world.seed !== seed || site.id !== 'aw:gateway:v2:19:122:-27:146')
+          throw Error('The stock checkpoint has the wrong original pedestal');
+        const pose = { x: site.origin.x + .5, y: site.origin.y + 1, z: site.origin.z + 1.5, yaw: 0, pitch: 0 };
+        slot.session.arrive(slot.session.clock, 'overworld', pose);
+        if (collides(slot.world, pose.x, pose.y, pose.z) || !collides(slot.world, pose.x, pose.y - .05, pose.z))
+          throw Error('The grounded fixture lost its footing');
+        await slot.save();
+        return { pose, site: site.id, pedestal: Object.values(site.pedestal) };
+      } finally { release(); }
+    }, seed);
+    assert.deepEqual(report.stance.pedestal, [122, -24, 146]);
 
-  await phase('open the stock game, face the pedestal and claim with the visible button');
-  await page.goto(url, { waitUntil: 'domcontentloaded' });
-  await ready(page);
-  await aimStockVoxel(page, report.stance.pedestal);
+    await phase('open the stock game, face the pedestal and claim with the visible button');
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    await ready(page);
+  }
+  await aimStockVoxel(page, pedestal);
   const claim = page.getByRole('button', { name: 'Claim Aetherheart', exact: true });
   await claim.tap({ timeout: 55000 });
   await page.getByText('Collected Aetherheart', { exact: true }).waitFor();
@@ -129,12 +157,14 @@ try {
   report.receipts = await rows();
   assert.equal(report.receipts.length, 1);
   const [receipt] = report.receipts;
-  assert.deepEqual({ ...receipt.request, sourceRevision: exact.request.sourceRevision, evidence: exact.request.evidence }, exact.request);
+  if (exact) {
+    assert.deepEqual({ ...receipt.request, sourceRevision: exact.request.sourceRevision, evidence: exact.request.evidence }, exact.request);
+  }
   const observed = JSON.parse(receipt.request.evidence);
-  assert.deepEqual({ ...observed, revision: 1 }, JSON.parse(exact.request.evidence));
   assert.equal(receipt.request.sourceRevision, 'terrain:' + observed.revision);
-  assert.equal(receipt.outcome, exact.outcome);
-  assert.equal(receipt.claim, exact.claim);
+  assert.deepEqual([observed.siteId, Object.values(observed.pedestal)], [site, pedestal]);
+  assert.deepEqual(JSON.parse(receipt.outcome), { item: 'aetherheart', quantity: 1 });
+  assert.deepEqual([receipt.revision, receipt.claim, receipt.request.source], [1, site, 'aetherwilds:gateway-relic']);
 
   await phase('save from Settings and close the original Chromium process');
   await openSettings(page);
@@ -162,7 +192,8 @@ try {
     { key: worldSlotKey(179), old: historical }), true);
   assert.deepEqual(report.errors, []);
   report.independentStoppedOrigin = true;
-  await phase('stock claim, normal Save and independent cold verified on a grounded fixture');
+  await phase(natural ? 'natural discovery, stock claim, normal Save and independent cold verified' :
+    'stock claim, normal Save and independent cold verified on a grounded fixture');
 } catch (error) {
   report.failure = error.message;
   throw error;
