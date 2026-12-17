@@ -13,6 +13,7 @@ export const SAVE_BACKUP_SUFFIX='-backup-v009';
 export const SAVE_DAMAGED_SUFFIX='-damaged-v009';
 export const MAX_IMPORT_BYTES=20*1024*1024;
 export const authoredTerrainSlotKey=seed=>worldSlotKey(seed)+'-authored-terrain-v1';
+export const settlementEarthworksPlanKey=seed=>worldSlotKey(seed)+'-settlement-earthworks-plan-v1';
 
 export function isSettlementEarthworksSlot(storage,seed){
   const raw=storage.getItem(authoredTerrainSlotKey(seed));
@@ -43,6 +44,8 @@ export function assertAuthoredTerrainSlot(storage,seed,terrain){
   const expected=terrain===undefined?null:authoredTerrainSlotRecord(terrain);
   if((terrain!==undefined&&terrain.seed!==seed)||storage.getItem(authoredTerrainSlotKey(seed))!==expected)
     throw Error('Authored terrain source does not match the saved world slot');
+  if(storage.getItem(settlementEarthworksPlanKey(seed))!==(terrain?.planBytes??null))
+    throw Error('Settlement earthworks plan does not match the saved world slot');
 }
 
 export function saveFingerprint(raw){
@@ -171,7 +174,8 @@ export function loadWorldSafe(storage,seed){
 // Historical already-running code cannot be retroactively made to honor it.
 // This is not a cross-store lock or a stale edit-generation protocol.
 export function assertMountainV8WriteIdentity(storage,world){
-  assertAuthoredTerrainSlot(storage,world.seed,world.base?.authoredTerrain??world.authoredTerrain);
+  const terrain=world.base?.authoredTerrain??world.authoredTerrain;
+  assertAuthoredTerrainSlot(storage,world.seed,terrain);
   const actual=world?.base?.generationProfile??world?.generationProfile;
   const generator=actual?.generator;
   const scoped=usesMountainV8Terrain(generator);
@@ -192,6 +196,13 @@ export function assertMountainV8WriteIdentity(storage,world){
     if(entry?.version!==1||typeof entry.raw!=='string'||saveFingerprint(entry.raw)!==entry.checksum)
       throw Error('V8 profile write identity damaged');
     const p=JSON.parse(entry.raw);
+    if(actual.version===2){
+      const pin=actual.settlementEarthworks;
+      if(!pin||typeof terrain?.planBytes!=='string'||pin.sha256!==terrain.sites?.[0]?.sha256||
+         pin.site!==terrain.sites[0].site||JSON.stringify(p)!==JSON.stringify(actual))
+        throw Error('V8 settlement earthworks write identity mismatch');
+      continue;
+    }
     if(Object.keys(p).sort().join(',')!=='generator,kind,seed,version'||
        p.kind!=='mythwrought-generation-profile'||p.version!==1||
        p.generator!==generator||p.seed!==world.seed)

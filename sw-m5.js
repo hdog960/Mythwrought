@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261217-alpha-earthworks-preview-1368';
-const ASSET_RELEASE='20261217-alpha-earthworks-preview-1368';
+const CACHE_NAME=CACHE_PREFIX+'20261217-alpha-snow-earthworks-slot-1369';
+const ASSET_RELEASE='20261217-alpha-snow-earthworks-slot-1369';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -734,6 +734,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/settlement-fit.mjs",
   "./src/civilization/settlement-earthworks.mjs",
   "./src/civilization/settlement-earthworks-preview.mjs",
+  "./src/civilization/fresh-snow-earthworks.mjs",
   "./src/civilization/settlement-entrance-cuts.mjs",
   "./src/civilization/settlement-footprint-cuts.mjs",
   "./src/civilization/manual14-construction-world-storage.mjs",

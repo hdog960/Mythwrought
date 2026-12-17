@@ -10,7 +10,7 @@ import { SettlementLayoutRefusal } from './settlement-fit.mjs';
 import { mountSettlementConstruction, prepareSettlementMaterializer } from './settlement-materializer.mjs';
 import { surveySettlementBatched } from './settlement-survey.mjs';
 import { hearthPlotReservation } from './village-plot.mjs';
-import { authoredTerrainSlotKey, authoredTerrainSlotRecord } from '../persistence.mjs';
+import { authoredTerrainSlotKey, authoredTerrainSlotRecord, settlementEarthworksPlanKey } from '../persistence.mjs';
 
 const roadBySettlement = {
   village: prepareVillageRoadPlacement,
@@ -114,12 +114,14 @@ async function prepareSettlementRegion({
   const terrainPin = earthworks ? authoredTerrainSlotRecord(terrain) : null;
   const terrainStorage = earthworks ? mountainV8Storage(storage) : null;
   const isCurrent = () => getWorld() === world && (earthworks ?
-    terrainStorage.getItem(authoredTerrainSlotKey(seed)) === terrainPin : verifyWriteAuthority(identity) === true);
+    terrainStorage.getItem(authoredTerrainSlotKey(seed)) === terrainPin &&
+      terrainStorage.getItem(settlementEarthworksPlanKey(seed)) === (terrain.planBytes ?? null) : verifyWriteAuthority(identity) === true);
   const status = await inspectCombinedVillagePlacement({ indexedDB, identity, isCurrent });
   if (!status.ok || status.state !== 'empty') return status;
 
   async function previewLayout(survey) {
-    if (earthworks && (survey.plots.some(({ candidate }) => !terrain.permitsLot(candidate.plan.bounds)) ||
+    if (earthworks && (survey.plots.some(({ candidate, entry }) =>
+        !terrain.permitsLot(candidate.plan.bounds, entry, candidate.plan.turns)) ||
         survey.links.some(route => route.some(([x, ,z]) => !terrain.permitsRoad(x,z)))))
       return {ok:false,state:'earthworks-layout-outside-envelope'};
     const cohort = survey.preparePlacement();

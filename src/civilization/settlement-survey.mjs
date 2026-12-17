@@ -374,7 +374,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
           includeFineAlignments: options.includeFineAlignments ?? (retryObstructedLayouts && !searchOptions),
           acceptPlacement(candidate) {
             if (skippedForEntry?.has(poseKey(candidate))) return 'already-refused-pose';
-            if (earthworks && !earthworks.permitsLot(candidate.plan.bounds)) return 'outside-earthworks-parcel';
+            if (earthworks && !earthworks.permitsLot(candidate.plan.bounds, entry, candidate.plan.turns)) return 'outside-earthworks-parcel';
             if (!candidate.approaches[0]?.length || !(options.acceptPlacement?.(candidate) ?? true)) return false;
             if (verifyPlot(entry, candidate) !== true) return 'plot-render-budget';
             exit = exactVillage || rankedCity ? roadExit(candidate) : null;

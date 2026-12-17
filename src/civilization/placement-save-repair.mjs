@@ -5,7 +5,7 @@ import { openM2World, planM2WorldChoice } from '../manual-biomes/m2-runtime-brid
 import { BIOME_PROFILE_SUFFIX } from '../manual-biomes/profile-storage.mjs';
 import { pack2StorageKey, savePack2LiveWorld } from '../pack2-world.mjs';
 import { pack5SidecarKey } from '../pack5-integration/sidecar-storage.mjs';
-import { authoredTerrainSlotKey, authoredTerrainSlotRecord, isSettlementEarthworksSlot,
+import { authoredTerrainSlotKey, authoredTerrainSlotRecord, isSettlementEarthworksSlot, settlementEarthworksPlanKey,
   SAVE_BACKUP_SUFFIX, SAVE_JOURNAL_SUFFIX, saveWorldSafe } from '../persistence.mjs';
 import { readManual14ConstructionFence } from '../builder-assets/manual14-expanded-store.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../seeds.mjs';
@@ -62,8 +62,10 @@ export function draftVillagePlacementStorage(seed, snapshot, authoredTerrain) {
       if (value !== null) bytes.set(key, value);
     });
   }
-  if (authoredTerrain?.kind === 'settlement-earthworks-preview')
+  if (authoredTerrain?.kind === 'settlement-earthworks-preview') {
     bytes.set(authoredTerrainSlotKey(seed), authoredTerrainSlotRecord(authoredTerrain));
+    if (authoredTerrain.planBytes !== undefined) bytes.set(settlementEarthworksPlanKey(seed), authoredTerrain.planBytes);
+  }
   return { getItem: key => bytes.get(key) ?? null, setItem: (key, value) => bytes.set(key, value),
     removeItem: key => bytes.delete(key) };
 }

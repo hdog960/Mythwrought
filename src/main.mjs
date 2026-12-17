@@ -81,7 +81,7 @@ import {PACK2_LIVE_IDS,PACK2_LIVE_NAMES,isPack2LiveId,pack2IsHinged,
   pack2BodyIntersects} from './pack2-integration.mjs';
 import {recordWorldEditFeedback,sampleWorldEditFeedback} from './edit-feedback.mjs';
 import {naturalCaveCorridor,updateCaveDiscovery} from './exploration-cues.mjs';
-import {authoredTerrainSlotKey,authoredTerrainSlotRecord,loadWorldSafe,saveWorldSafe,importWorldData,saveFingerprint,MAX_IMPORT_BYTES} from './persistence.mjs';
+import {assertMountainV8WriteIdentity,authoredTerrainSlotKey,authoredTerrainSlotRecord,loadWorldSafe,saveWorldSafe,importWorldData,saveFingerprint,settlementEarthworksPlanKey,MAX_IMPORT_BYTES} from './persistence.mjs';
 import {FourRegionWorld,M2_FOUR_REGION_GENERATOR,M5_EXPERIMENTAL_GENERATOR,M6_BALANCED_GENERATOR,M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR,isEnvironmentGenerator,canAdmitCombinedRandomSeed,surveyCombinedRandomSeed} from './manual-biomes/profile-world.mjs';
 import {ensureM5OfflineCache} from './manual-biomes/m5-offline-registration.mjs';
 import {isUnclaimedWorldSeed,loadFourRegionWorld,readFourRegionProfile} from './manual-biomes/profile-storage.mjs';
@@ -203,6 +203,7 @@ const loopback=['localhost','127.0.0.1'].includes(location.hostname);
 const launchOptions=new URLSearchParams(location.search);
 const civGameFixture=loopback&&launchOptions.has('civ-host-fixture');
 const alphaPreview=loopback&&!civGameFixture&&!launchOptions.has('nonblock-stage')&&launchOptions.has('alpha-preview');
+const stagedSnowEarthworks=alphaPreview&&launchOptions.get('snow-earthworks')==='v1';
 const ordinaryAlphaAdmission={allowRotatedStairFallback:alphaPreview,
   allowSurveyedFrontierFallback:alphaPreview&&launchOptions.size===1};
 const developerWorldFixtures=loopback&&!civGameFixture&&!alphaPreview&&!launchOptions.has('production-ui');
@@ -428,6 +429,23 @@ async function startCivGameFixture(){
   }catch(error){paused(String(error.message||error));}
 }
 
+async function openSavedSnowEarthworks(storage,seed,profile){
+  if(!profile?.settlementEarthworks){
+    if(storage.getItem(settlementEarthworksPlanKey(seed))!==null)
+      throw Error('Saved Snow earthworks has no verified native profile');
+    return;
+  }
+  const {readSavedSettlementEarthworks}=await import('./civilization/settlement-earthworks-preview.mjs');
+  const terrain=await readSavedSettlementEarthworks(storage,profile);
+  if(loadWorldSafe(storage,seed).source==='new')throw Error('Snow earthworks world has no verified initial save');
+  return terrain;
+}
+
+async function verifySnowEarthworksDestination(storage,seed,profile){
+  const authoredTerrain=await openSavedSnowEarthworks(storage,seed,profile);
+  if(authoredTerrain)openM2World(storage,planM2WorldChoice(String(seed)),{authoredTerrain});
+}
+
 async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
   const storage=mountainV8Storage(raw);
   const witness=villagePlacementWitnessKey(seed),reservation=reviewedSettlementReservationKey(seed);
@@ -468,7 +486,8 @@ async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
   }
   if(!verifyCurrent())throw Error('Selected world changed. Reload to reopen it.');
   const descriptorKey=authoredTerrainSlotKey(seed),storedDescriptor=storage.getItem(descriptorKey);
-  const generator=readFourRegionProfile(storage,seed)?.profile.generator;
+  const profile=readFourRegionProfile(storage,seed)?.profile;
+  const generator=profile?.generator;
   const expansion=readManual14ConstructionFence(storedDescriptor,{seed,generator});
   const descriptor=expansion?expansion.legacyAuthoredTerrain:storedDescriptor;
   const groupedGates=descriptor!==null&&seed===-88&&generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR&&
@@ -476,6 +495,12 @@ async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
   const lease=await openCombinedVillagePlayLease({storage:raw,seed,exclusive:groupedGates||Boolean(expansion)});
   try{
     if(storage.getItem(descriptorKey)!==storedDescriptor||!verifyCurrent())throw Error('World changed before the save lock opened.');
+    if(profile?.settlementEarthworks||storage.getItem(settlementEarthworksPlanKey(seed))!==null){
+      const authoredTerrain=await openSavedSnowEarthworks(storage,seed,profile);
+      if(!lease.isCurrent()||!verifyCurrent()||storage.getItem(descriptorKey)!==storedDescriptor)
+        throw Error('Selected Snow earthworks world changed during verification');
+      return Object.freeze({...lease,authoredTerrain});
+    }
     if(!expansion&&hasManual14ExpandedImage(storage,seed))
       throw Error('World requires its verified expanded construction fence');
     let active=lease;
@@ -8404,9 +8429,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     newWorldMode.append(choice);
   }
   newWorldMode.value='rpg';
-  async function createLatestMenuWorld(next,admission,mode='rpg'){
+  async function createLatestMenuWorld(next,admission,mode='rpg',prepareEarthworks){
     requireWorldTransfer();
     const selectedMode=resolveGameMode(mode);
+    if(prepareEarthworks&&selectedMode!=='rpg')throw Error('Staged Snow earthworks requires RPG mode');
     if(selectedMode===DUPLICATIVE_RPG_MODE&&!alphaPreview)throw Error('Duplicative RPG is available in the Alpha preview');
     if(next===world.seed)throw Error('Choose a different unused seed for a new world');
     if(!mountainEnabled)throw Error('Latest world creation not available in staging');
@@ -8414,7 +8440,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(!window.confirm(newWorldLabel+' for unused seed '+next+' in '+gameName+'? Existing worlds stay intact.'))return false;
     if(storageReadOnly||!(temporalSlot?await temporalSlot.save():save()))throw Error('Save current world before creating a new seed');
     const former=world;
-    const generator=newWorldGeneratorFor(next);
+    const generator=prepareEarthworks?WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR:newWorldGeneratorFor(next);
     if(selectedMode===DUPLICATIVE_RPG_MODE){
       await createStockDuplicativeSlot({rawStorage,indexedDB:rawDatabase,seed:next,generator,admission,admissionOptions:ordinaryAlphaAdmission});
       if(world!==former||changed)throw Error('Current world changed; new world retained separately');
@@ -8427,11 +8453,17 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       alphaPreview?import('./civilization/reviewed-settlement-startup.mjs'):null
     ]);
     const loaded=await createMountainV8IsolatedWorld(String(next),{confirmed:true,generator,storage:rawStorage,
-      ...ordinaryAlphaAdmission,admission});
+      ...(prepareEarthworks?{}:ordinaryAlphaAdmission),admission,prepareEarthworks});
     if(world!==former||changed)throw Error('Current world changed; new world retained separately');
     const scoped=mountainV8Storage(rawStorage);
-    const stored=saveM2World(scoped,loaded.world,{select:false});
-    if(!stored.ok)throw Error('New world save not verified: '+stored.reason);
+    if(prepareEarthworks){
+      assertMountainV8WriteIdentity(scoped,loaded.world);
+      if(scoped.getItem(worldSlotKey(next))!==JSON.stringify(loaded.world.save()))
+        throw Error('Staged Snow save changed before selection');
+    }else{
+      const stored=saveM2World(scoped,loaded.world,{select:false});
+      if(!stored.ok)throw Error('New world save not verified: '+stored.reason);
+    }
     persistWorldGameMode(scoped,next,selectedMode);
     enableOrdinarySettlementSlot(scoped,next,loaded.base.generationProfile.generator);
     city?.reserveNewReviewedSettlement(scoped,next,loaded.base.generationProfile.generator,undefined,requestedSettlementReview(next));
@@ -8453,9 +8485,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     try{
       requireWorldTransfer();
       if(alphaPreview)seedMessage.textContent='Checking the new world site…';
-      const choice=await unusedCombinedSeed(rawStorage,world.seed);
+      const trial=stagedSnowEarthworks?await import('./civilization/fresh-snow-earthworks.mjs'):null;
+      const choice=trial?{seed:trial.stagedSnowEarthworksSeed}:await unusedCombinedSeed(rawStorage,world.seed);
       if(!choice)throw Error('Could not find a safe unused seed. Try again.');
-      if(!await createLatestMenuWorld(choice.seed,choice.admission,mode)&&alphaPreview)seedMessage.textContent='';
+      if(!await createLatestMenuWorld(choice.seed,choice.admission,mode,trial?.prepareStagedSnowEarthworks)&&alphaPreview)seedMessage.textContent='';
     }catch(error){seedMessage.textContent='New world refused; original world retained: '+String(error.message||error);}
     finally{button.disabled=false;newWorldMode.disabled=false;}
   };
@@ -8472,7 +8505,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const profile=readFourRegionProfile(scoped,next)?.profile;
         const destination=profile?scoped:rawStorage;
         if(isUnclaimedWorldSeed(destination,next)){await createLatestMenuWorld(next);return;}
+        const former=world;
         await temporalSlot.save();
+        await verifySnowEarthworksDestination(destination,next,profile);
+        if(world!==former)throw Error('Current world changed during destination verification');
         destination.setItem(SELECTED_SEED_KEY,String(next));
         if(destination.getItem(SELECTED_SEED_KEY)!==String(next))throw Error('World selection could not be verified');
         setMountainV8Active(rawStorage,Boolean(profile));
@@ -8504,6 +8540,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           if(isolatedMountain&&usesMountainV8Terrain(profile?.generator))
             throw Error('Unexpected ordinary world profile');
           if(isolatedMountain)rejectLegacyWorldWhereCaveExists(other,next);
+          const former=world;
+          await verifySnowEarthworksDestination(other,next,profile);
+          if(world!==former)throw Error('Current world changed during destination verification');
           if(storageReadOnly||!save())throw Error('Save current world before loading another seed');
           other.setItem(SELECTED_SEED_KEY,String(next));
           if(other.getItem(SELECTED_SEED_KEY)!==String(next))throw Error('Saved world selection not verified');

@@ -41,7 +41,7 @@ test('release ID matches HTML, updater and existing worker cache',()=>{
   assert.ok(worker.includes("ASSET_RELEASE='"+release+"'"));
   assert.ok(worker.includes("CACHE_NAME=CACHE_PREFIX+'"+release+"'"));
 });
-function fixture({candidates=[179,2026,7654321],cancel=false,saveOK=true,writeOK=true,readOnly=false,allClaimed=false,unsafe=[]}={}){
+function fixture({candidates=[179,2026,7654321],cancel=false,saveOK=true,writeOK=true,readOnly=false,allClaimed=false,unsafe=[],stagedSnow=false}={}){
   const begin=src.indexOf("  const newWorldMode=document.getElementById('newWorldMode');");
   const end=src.indexOf("  document.getElementById('switchWorld').onclick=",begin);
   assert.ok(begin>=0&&end>begin);
@@ -71,8 +71,9 @@ function fixture({candidates=[179,2026,7654321],cancel=false,saveOK=true,writeOK
     window:{confirm:text=>{calls.push(['confirm',text]);return !cancel}},
     storageReadOnly:readOnly, mountainEnabled:true, changed:false, requireWorldTransfer:()=>{},
     temporalSlot:null,
-    newWorldGenerator:generator, newWorldLabel:'CREATE NEW WORLD', alphaPreview:false, ordinaryAlphaAdmission,
+    newWorldGenerator:generator, newWorldLabel:'CREATE NEW WORLD', alphaPreview:stagedSnow, stagedSnowEarthworks:stagedSnow, ordinaryAlphaAdmission,
     WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR:'mythwrought-world-ascension-v47',
+    WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR:'mythwrought-world-ascension-v120',
     DEFAULT_WORLD_SEED:179, SELECTED_SEED_KEY, worldSeedFromText:Number,
     save:()=>{calls.push(['save-old']);return saveOK},
     isUnclaimedWorldSeed:(_,n)=>!allClaimed&&(n===7654321||unsafe.includes(n)),
@@ -87,10 +88,21 @@ function fixture({candidates=[179,2026,7654321],cancel=false,saveOK=true,writeOK
     },
     isGeneratedDungeonGenerator,
     async loadModule(path){
+      if(stagedSnow&&path==='./civilization/fresh-snow-earthworks.mjs')
+        return {stagedSnowEarthworksSeed:1184566856,prepareStagedSnowEarthworks:()=>assert.fail('Native admission owns preparation')};
+      if(stagedSnow&&path==='./civilization/reviewed-settlement-startup.mjs')return {};
       assert.equal(path,'./manual-biomes/mountain-v8-new-world-admission.mjs');
       return {async createMountainV8IsolatedWorld(seed,opts){
         calls.push(['admit',seed,opts.confirmed,opts.generator]);
         assert.equal(opts.storage,rawStorage);
+        if(stagedSnow){
+          assert.equal(seed,'1184566856');
+          assert.equal(opts.generator,'mythwrought-world-ascension-v120');
+          assert.equal(typeof opts.prepareEarthworks,'function');
+          assert.equal(opts.allowRotatedStairFallback,undefined);
+          assert.equal(opts.allowSurveyedFrontierFallback,undefined);
+          throw Error('Snow earthworks refused (unverified-bearing at 451, -1232)');
+        }
         assert.equal(opts.allowRotatedStairFallback,false);
         assert.equal(opts.allowSurveyedFrontierFallback,false);
         assert.equal(opts.admission,admissions.get(Number(seed)));
@@ -150,4 +162,12 @@ test('random NEW WORLD skips cave-refused seeds before any confirmation or write
   assert.equal(f.calls.filter(x=>x[0]==='confirm').length,1);
   assert.match(f.calls[0][1],/7654321/);
   assert.deepEqual(f.calls.find(x=>x[0]==='admit'),['admit','7654321',true,generator]);
+});
+
+test('staged Snow New World retains the current selection after the native plan refuses',async()=>{
+  const f=fixture({stagedSnow:true});
+  await f.click();
+  assert.deepEqual(f.calls.map(x=>x[0]),['confirm','save-old','admit']);
+  assert.deepEqual(f.surveyed,[]);
+  assert.match(f.seedMessage.textContent,/unverified-bearing at 451, -1232/);
 });

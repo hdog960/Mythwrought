@@ -321,13 +321,21 @@ export function fourRegionProfile(seed,generator=FOUR_REGION_GENERATOR){
     generator,seed});
 }
 export function validateFourRegionProfile(input,seed){
-  if(!input||typeof input!=='object'||Array.isArray(input)||
-     Object.keys(input).sort().join(',')!=='generator,kind,seed,version'||
-     input.kind!=='mythwrought-generation-profile'||input.version!==1||
+  if(!input||typeof input!=='object'||Array.isArray(input)||input.kind!=='mythwrought-generation-profile'||
      !ACCEPTED_GENERATORS.has(input.generator)||!Number.isInteger(input.seed)||
      input.seed!==(input.seed|0)||(seed!==undefined&&seed!==input.seed))
     throw Error('Unsupported or mismatched biome generation profile');
-  return fourRegionProfile(input.seed,input.generator);
+  const keys=Object.keys(input).sort().join(',');
+  const base=fourRegionProfile(input.seed,input.generator);
+  if(input.version===1&&keys==='generator,kind,seed,version')return base;
+  const pin=input.settlementEarthworks;
+  if(input.version!==2||keys!=='generator,kind,seed,settlementEarthworks,version'||
+     input.generator!==WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR||pin?.version!==1||
+     Object.keys(pin).sort().join(',')!=='sha256,site,version'||
+     typeof pin.site!=='string'||!new RegExp('^civ:surface-v1:'+input.seed+':-?\\d+:-?\\d+$').test(pin.site)||
+     typeof pin.sha256!=='string'||!/^[a-f0-9]{64}$/.test(pin.sha256))
+    throw Error('Unsupported or mismatched biome generation profile');
+  return Object.freeze({...base,version:2,settlementEarthworks:Object.freeze({version:1,site:pin.site,sha256:pin.sha256})});
 }
 
 /** A real VoxelWorld subclass: super.get/set/save use this canonical natural
@@ -370,6 +378,10 @@ export class FourRegionWorld extends VoxelWorld{
     if(authoredTerrain!==undefined&&(!authoredTerrain||!Object.isFrozen(authoredTerrain)||authoredTerrain.seed!==identity.seed||
        authoredTerrain.generator!==identity.generator||typeof authoredTerrain.get!=='function'))
       throw Error('Authored terrain does not match the world profile');
+    const pin=identity.settlementEarthworks;
+    if(pin&&(authoredTerrain?.kind!=='settlement-earthworks-preview'||typeof authoredTerrain.planBytes!=='string'||
+       authoredTerrain.sites?.[0]?.site!==pin.site||authoredTerrain.sites[0].sha256!==pin.sha256))
+      throw Error('World requires its saved settlement earthworks plan');
     this.#authoredTerrain=authoredTerrain;
     Object.defineProperty(this,'profile',{value:identity,enumerable:true});
     const ascension=isWorldAscensionGenerator(identity.generator);
