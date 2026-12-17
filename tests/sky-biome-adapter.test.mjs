@@ -105,7 +105,7 @@ test('main integrates a lazy source module only under verified profile',()=>{
   assert.match(main,/gl\.uniform3fv\(uniforms\.uFog,atmosphere\.fog\)/);
   assert.match(main,/if\(s6Biome\)gl\.uniform3fv\(uniforms\.uFog,s6Mood\.fog\)/);
   assert.match(main,/gl\.uniform3fv\(uniforms\.uSkyLight,atmosphere\.light\)/);
-  assert.match(main,/setTerrainUniforms\(U\)/);
+  assert.match(main,/setTerrainUniforms\(baseColors\?\.uniforms\?\?U\)/);
   assert.match(main,/gl\.uniform1f\(skyU\.starVisibility,\(appearance\?\.starVisibility\?\?nightCanvas\.starVisibility\)\*\(1-caveShade\)\)/);
   assert.match(main,/sampleS5Events\(atmosphere\.phaseMs,lunar,atmosphere\.daylight\)/);
   const lib=readFileSync(new URL('../src/sky-biome-adapter.mjs',import.meta.url),'utf8');

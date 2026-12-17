@@ -108,8 +108,10 @@ test('S2 synchronizes sky pass and all terrain / water / economy fog paths',()=>
   assert.match(main,/const setTerrainUniforms=uniforms=>\{/);
   assert.match(main,/if\(caveShade>0\)gl\.uniform3fv\(uniforms\.uFog,fog\);\s*else\{\s*gl\.uniform3fv\(uniforms\.uFog,atmosphere\.fog\);\s*if\(s6Biome\)gl\.uniform3fv\(uniforms\.uFog,s6Mood\.fog\);\s*\}/);
   assert.match(main,/gl\.uniform3fv\(uniforms\.uSkyLight,atmosphere\.light\)/);
-  assert.match(main,/setTerrainUniforms\(U\)/);
-  assert.match(main,/drawPack3RoofInstances\(gl,roofInstanceGpu,part,program,instancedRoofDraws\?null:setTerrainUniforms\)/);
+  assert.match(main,/const baseColors=renderPreset==='economy'\?economyTerrainForContext\(\):null;/);
+  assert.match(main,/const terrainPass=baseColors\?\.program\?\?program;\s*gl\.useProgram\(terrainPass\);/);
+  assert.match(main,/setTerrainUniforms\(baseColors\?\.uniforms\?\?U\)/);
+  assert.match(main,/drawPack3RoofInstances\(gl,roofInstanceGpu,part,terrainPass,instancedRoofDraws\?null:setTerrainUniforms\)/);
   const roofGpu=readFileSync(new URL('../src/builder-assets/pack3-roof-instance-gpu.mjs',import.meta.url),'utf8');
   assert.match(roofGpu,/gl\.useProgram\(gpu\.program\);\s*gl\.bindVertexArray\(part\.vao\);\s*try\s*\{\s*if \(setUniforms\) setUniforms\(gpu\.uniforms\);/);
   assert.match(main,/mix\(vColor\*uSkyLight,uFog,distant\)/);
