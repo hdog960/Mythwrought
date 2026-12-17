@@ -2,6 +2,7 @@ import { review } from '../../assets/civilization/negative1247-v55-eastern-deser
 import { easternDesertTownHomes as townHomes } from '../../assets/civilization/negative1247-v55-eastern-desert-town/residents.mjs';
 import { guardWorkday as guard } from '../../assets/civilization/negative1247-v55-eastern-desert-town/guard-workday.mjs';
 import { tavernWorkday as tavern } from '../../assets/civilization/negative1247-v55-eastern-desert-town/saffroncup-workday.mjs';
+import { WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR } from '../environment-ground.mjs';
 import { createM7MobCollisionReader } from '../mobs/ecosystem-world-geometry.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { createWorldQuery } from '../mobs/world-query.mjs';
@@ -24,12 +25,22 @@ const { species } = ELDERWOOD_WORKERS.find(worker => worker.id === 'aw:seed-trad
 const guardAppearance = ELDERWOOD_WORKERS.find(worker => worker.id === 'aw:leaf-weaver');
 const guardWorkplace = guard.residentId + ':saffroncup-street-watch';
 const guardShifts = [guard.route.slice(1), guard.route.slice(0, -1).reverse()];
+const reviewedCurrentTown = Object.freeze({
+  scope: Object.freeze({ ...review.scope, generator: WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR }),
+  placementSha256: 'eaebe9fe6667f65e8890ad7d75f12d9be01b9d4c1e5f776575989e821327e39c',
+  pavedStageSha256: 'd4f9d66164ad74ba7b0ca2371b488f583db40794b7159ae7a86d6710dcd280d8',
+});
 
 export async function openReviewedEasternTownPublican({ indexedDB, storage, getWorld, readPlayer, readCitizen, isCurrent,
   canTrade }, receipts) {
   const world = getWorld();
-  const { scope, placementSha256, pavedStageSha256 } = review;
+  const currentTown = world?.base?.generationProfile?.generator === reviewedCurrentTown.scope.generator;
+  const activeReview = currentTown ? reviewedCurrentTown : review;
+  const { scope, placementSha256, pavedStageSha256 } = activeReview;
   if (world?.seed !== scope.seed || world.base?.generationProfile?.generator !== scope.generator || !isCurrent()) return null;
+  if (currentTown && (receipts.scope?.site !== scope.site || receipts.scope?.seed !== scope.seed ||
+      receipts.scope?.generator !== scope.generator || receipts.placementSha256 !== placementSha256 ||
+      receipts.pavedStageSha256 !== pavedStageSha256)) return null;
   const placementReference = villagePlacementReceiptReference(scope, placementSha256);
   const pavingReference = villagePlacementReceiptReference(scope, pavedStageSha256, 'road');
   const { placement, paving } = receipts;
@@ -37,6 +48,7 @@ export async function openReviewedEasternTownPublican({ indexedDB, storage, getW
   const nativeTavern = placement?.revision === 1 && placement.request?.evidence === placementReference &&
     paving?.revision === 2 && paving.request?.evidence === pavingReference && paving.outcome === pavingReference &&
     plot?.sourceVersion === tavern.tavern.sourceVersion && plot.turns === tavern.tavern.turns && samePoint(plot.origin, tavern.tavern.origin);
+  if (currentTown && !nativeTavern) return null;
   const current = () => getWorld() === world && isCurrent();
   const currentLedger = () => {
     if (!current()) return false;
@@ -82,7 +94,7 @@ export async function openReviewedEasternTownPublican({ indexedDB, storage, getW
       routeClear() && Boolean(publicFloor()),
   };
   const citizens = await openReviewedSettlementResidents({ getWorld, indexedDB, storage, isCurrent: current }, receipts,
-    { review, homes: townHomes, displayName: 'Eastern Desert Town Resident',
+    { review: activeReview, homes: townHomes, displayName: 'Eastern Desert Town Resident', scopeToSite: currentTown,
       workday(id) {
         if (id === guard.residentId) return {
           workplace: guardWorkplace, registryGeneration: guardWorkplace,
