@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "883538d56128f328a2e7fb8e9f7fc77276a99242",
+  "head": "25732fdba4c4e95eefb87cf44542dbecf3330e66",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,33 +48,35 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Qualify Saffroncup at the exact signed v120 Eastern Town",
+  "phase": "Verify Forest Lumberyard staffing and cold recovery at signed v120 Moonbridge",
   "session": "business-20261215-alpha-88692bd7-1308-01",
   "operator": "business",
-  "done": "Received Saffroncup Shade Tavern at seed -1247 region [2,3] only. The ordinary Town owner verifies the exact source pose [1926,13,2734] turn 0 and the original placement/paving pair before opening its staffed ledger and Trade. The retained v1345 build is byte-identical across all 1527 manifest assets. One 120-coin Dry Twig purchase, Settings Save, and separate stopped-origin Chromium recovered the exact paid journal. Preserved the five 1359 decisions, all 210 general rows, and 22/150 strict settlements. The exact-site ledger now has 11 qualifications across 10 distinct originals.",
-  "blocker": "The separate Recorder workflow 49995856823 for checkpoint 1359 failed. Physical iPhone acceptance and creator release authorization are open.",
-  "remaining": "Saffroncup general production admission, the larger Town qualification, and Residential's separately scoped Mirage work are outside this decision. Preserve the physical iPhone gate and obtain creator release authorization separately.",
-  "next": "Use the exact Saffroncup decision and its committed reports as restricted evidence. Keep the Residential lane isolated while it locates genuine ordinary Mirage lots and bring only independently qualified changes back through the canonical one-writer process.",
+  "done": "Reconstructed the exact v120 pair on seed 27206 region [-2,9] from the authenticated v55 archives. The unchanged Forest Town owner registered r3:lumberyard:enchanted-forest:small:1 at [-1302,10,7320] turn 0. In the 1527-asset v1345 seal, the grounded worker reached the original depot and returned to the rack through the 25-waypoint route. Settings Save and separate stopped-origin Chromium restored its exact cursor, construction image and both owner journals. The retained-profile continuation took 344.069 seconds. The 210 general approvals, 11 prior exact-site decisions and 22 strict settlements retain their scope. Moonbridge adds one exact-site staffing witness with zero general or settlement credit.",
+  "blocker": "Separate Recorder release-only workflow 50001389172 failed. The Forest owner currently supplies staffing rather than a proven material-output or inventory contract.",
+  "remaining": "Productive forestry, any trade, general catalog eligibility and full Forest Town acceptance remain open. Retain creator and physical iPhone release gates.",
+  "next": "Reuse the signed Moonbridge pair and exact installed staffing receipt. Establish the intended Forest lumber resource and production rule from the frozen source and existing gameplay owners before an affected-scope stock output, Save and independent recovery witness. Keep ready independent building candidates moving, with no generic approval from this staffing record.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node --test tests/civ-saffroncup-reviewed-site.test.mjs",
-    "node scripts/ci/build-stage-cache-manifest.mjs --check; manifest byte compare with retained exact v1345; SHA-256 b1f50a8c6da61575f076b3519b7204e97a94d95d2e0bf16a786039a79f4c02ee",
-    "Authenticated unchanged v1345 evidence: 120-coin Dry Twig action at revision 5, byte-identical paid/Settings Save/independently cold-opened revision 6 journal, ECONNREFUSED at origin, exterior readback preserved exact paid journal; 65.590 s installed. Original native v55 control retained.",
-    "General approval assets and the five published 1359 decisions and Residential-specific files compared byte-identical to checkpoint 1359. No Residential tests repeated.",
-    "Predecessor 1359 required GitHub verification 49995856831 finished successfully on exact head bcf6f1a6c021673b1cd5af67dc59c3d2b36e3bd2. The separate Recorder run 49995856823 completed with failure."
+    "node docs/developer-checkpoints/evidence/2026-12-17/forest-lumberyard-moonbridge/reconstruct-unsigned.mjs . | sha256sum yielded 9866178a1fe7bbc1c75e96ce71c1f8f1e040a4e5159dbdcb6dca889c0ee903f1.",
+    "node scripts/ci/build-stage-cache-manifest.mjs --check: 20261217-v1345, 1527 verified assets and exact manifest SHA-256 b1f50a8c6da61575f076b3519b7204e97a94d95d2e0bf16a786039a79f4c02ee.",
+    "Actual installed registration and stock authored workday, normal Settings Save and fresh stopped-origin Chromium. Both owner journals, complete construction save image and final worker cursor exactly equal after cold open. Raw report SHA-256 0921e3654c25fa625b4755407e34351e28248cd55f7ff3b02a55a35fb7d46726.",
+    "Checked all seven archived evidence digests, confirmed wrong-region and legacy-generator pair rejection with consecutiveVillageRoadStages, verified 210 exact unchanged approval rows and byte-identical runtime/Saffroncup files, and ran git diff --check.",
+    "Cloud Linux with Node v24.22.3, Playwright 1.58.2 and Chromium 156.0.8078.79. One local browser lane with separate online and cold processes.",
+    "Required Mythwrought verification run 50001389163 completed success for exact checkpoint 1360 HEAD 1a0233b13b6107799ffe0a8873482871fc60bc3a (native, landscape, staged, and required aggregate)."
   ],
   "files": [
     "docs/civilization/PRODUCTION_CRITICAL_PATH.md",
-    "docs/developer-checkpoints/evidence/2026-12-17/saffroncup-eastern-town/decision.json",
-    "docs/developer-checkpoints/evidence/2026-12-17/saffroncup-eastern-town/README.md",
-    "tests/civ-saffroncup-reviewed-site.test.mjs",
-    "nonblock-stage-assets.json"
+    "docs/developer-checkpoints/evidence/2026-12-17/forest-lumberyard-moonbridge/README.md",
+    "docs/developer-checkpoints/evidence/2026-12-17/forest-lumberyard-moonbridge/decision.json"
   ],
   "recovery": [
-    "docs/developer-checkpoints/evidence/2026-12-17/saffroncup-eastern-town/stages.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-17/saffroncup-eastern-town/stock-report.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-17/saffroncup-eastern-town/exterior-and-journal.json",
-    "docs/developer-checkpoints/evidence/2026-12-17/saffroncup-eastern-town/native-v55.json",
-    "Private receiving packet SHA-256 3601fba5edf5389530ba1435bec4361ae11dfbd27f6f951bcb92bea8cda396ef. Paid journal SHA-256 bbeac1d5e51b32c76bb13d2b4fb448354cdd81e64e4b98f9907efb9dae9a36fa."
+    "docs/developer-checkpoints/evidence/2026-12-17/forest-lumberyard-moonbridge/reconstruct-unsigned.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-17/forest-lumberyard-moonbridge/stock-report.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-17/forest-lumberyard-moonbridge/initial-stock-observation.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-17/forest-lumberyard-moonbridge/depot-stock-observation.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-17/forest-lumberyard-moonbridge/sapling-depot.png",
+    "docs/developer-checkpoints/evidence/2026-12-17/forest-lumberyard-moonbridge/livingwood-rack.png",
+    "Retained private Chromium profile: /workspace/scratch/forest-lumber-v120-1360.DIbSX3rW/stock/profile.",
+    "Exact local stock runner /workspace/scratch/forest-lumber-v120-1360.DIbSX3rW/verify-stock.mjs, SHA-256 bb891baf0289b925101f4890e53fdb549877224de39568f2fa6ee3d83229f52a."
   ]
 }
