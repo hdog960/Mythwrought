@@ -13,7 +13,7 @@ import { worldSlotKey } from '../src/seeds.mjs';
 import { aimStockVoxel, walkStockStop } from './helpers/aetherwilds-stock-walk.mjs';
 import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
-const [stagePath, manifestHash, profilePath, evidencePath, port] = process.argv.slice(2);
+const [stagePath, manifestHash, profilePath, evidencePath, port, priorEvidence] = process.argv.slice(2);
 assert.ok(stagePath && /^[a-f0-9]{64}$/.test(manifestHash) && profilePath && evidencePath && Number(port) > 1024);
 const origin = 'http://127.0.0.1:' + port + '/', url = origin + '?alpha-preview';
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -40,6 +40,19 @@ assert.deepEqual(await readdir(profilePath).catch(error => {
 }), [], 'Use an independent fresh profile');
 await mkdir(evidencePath, { recursive: true });
 const report = { manifestHash, seal: seal.version, identity, plot, receipts, draw, errors: [], phases: [], visuals: [] };
+if (priorEvidence) {
+  const bytes = await readFile(join(priorEvidence, 'stock-proof.json'));
+  assert.equal(digest(bytes), '479ea6350ac386502549ccbfa22d37f451af4d6c18fb942fa942b524fb301405');
+  const original = JSON.parse(bytes), [view] = original.visuals;
+  assert.deepEqual([original.manifestHash, original.receipts, original.identity, original.draw],
+    [manifestHash, receipts, identity, draw]);
+  assert.ok(original.failure.includes('at worker'));
+  const png = await readFile(join(priorEvidence, view.filename));
+  assert.equal(digest(png), view.sha256);
+  await writeFile(join(evidencePath, view.filename), png, { flag: 'wx' });
+  report.reusedApproach = digest(bytes);
+  report.visuals.push(view);
+}
 const start = performance.now();
 const phase = async label => {
   report.phases.push({ label, elapsedMs: Math.round(performance.now() - start) });
@@ -172,6 +185,33 @@ async function capture(label, aim) {
 }
 
 const workerId = identity.site + ':blacksmith';
+async function workerDiagnostics() {
+  return page.evaluate(async ({ identity, workerId, plot }) => {
+    const game = window.__mythwroughtTest;
+    const [{ openGameplayTransactions }, { mountainV8DatabaseFactory, mountainV8Storage },
+      { villagePlacementSiteWorldId }, { openOrdinaryDesertProduction }] = await Promise.all([
+      import('/src/age-of-integration/gameplay-transactions.mjs'), import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'),
+      import('/src/civilization/placement-stage.mjs'), import('/src/civilization/ordinary-desert-production.mjs'),
+    ]);
+    const citizenScope = { worldId: villagePlacementSiteWorldId(identity), profileId: identity.generator, generation: 'civ-desert-blacksmith' };
+    const owner = await openGameplayTransactions({ indexedDB: mountainV8DatabaseFactory(indexedDB), scope: citizenScope,
+      readContext: () => ({ ...citizenScope, actorId: 'civ-builder', mode: 'survival', active: true, writable: false }),
+      existingOnly: true, canInitialize: () => false, initialState: '{}', validateState: () => true, plan: () => null });
+    const registration = await (async () => {
+      if (!owner) return null;
+      try { return await owner.snapshot(); }
+      finally { owner.close(); }
+    })();
+    const { catalog } = await openOrdinaryDesertProduction();
+    const bp = await catalog.inspectBlueprint(plot.canonicalId, plot.sourceVersion);
+    const storage = mountainV8Storage(localStorage);
+    const savedSchedule = storage.getItem('mythwrought-civ-' + workerId + '-workday-v1:' + identity.seed);
+    const { renderedFrames, pendingChunks, mobWriter } = document.querySelector('#scene').dataset;
+    return { worker: game.ordinaryVillageWorkday('blacksmith', identity.site), pose: game.m5ObservedPose(),
+      catalogueSource: bp?.id ?? null, mobWriter, renderedFrames, pendingChunks, savedSchedule, registration,
+      runtime: game.mobAcceptanceSnapshot(), settlement: game.ordinarySettlementStatus() };
+  }, { identity, workerId, plot });
+}
 const worker = cold => wait(({ identity, workerId, cold }) => {
   const row = window.__mythwroughtTest.ordinaryVillageWorkday('blacksmith', identity.site);
   if (row?.id !== workerId || row.registrationRevision !== 1 || row.placementRevision !== 3 ||
@@ -232,17 +272,34 @@ try {
   await launch(true);
   await boot();
   assert.deepEqual(await reviewExtension(false), report.installation);
-  const roadEnd = native.route.at(-1);
-  await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), roadEnd);
-  await wait(() => window.__mythwroughtTest.m5ObservedPose()?.onGround && window.__mythwroughtTest.flightInfo().resident);
-  await walkStockStop(page, [4160.5, 12, 1194.5]);
-  await capture('grounded-approach-and-original-forge', [4160, 18, 1189]);
-  for (const [x, y, z] of native.approaches[0].toReversed().slice(1)) await walkStockStop(page, [x + .5, y, z + .5]);
-  for (const z of [1189, 1188, 1187, 1186, 1185]) await walkStockStop(page, [4160.5, 15.5, z + .5]);
-  for (const x of [4161, 4162, 4163, 4164, 4165]) await walkStockStop(page, [x + .5, 15.5, 1185.5]);
-  report.workAtAnvil = await worker(false);
+  if (priorEvidence) {
+    const [x, feet, z] = workday.publicCell;
+    await page.evaluate(at => window.__mythwroughtTest.teleportCave(...at), [x, Math.ceil(feet), z]);
+    await wait(feet => {
+      const game = window.__mythwroughtTest, pose = game.m5ObservedPose();
+      return pose.onGround && Math.abs(pose.feet - feet) < .045 && game.flightInfo().resident;
+    }, feet);
+    report.workdayStart = await workerDiagnostics();
+    await phase('Resumed at the exact grounded forge visitor stance after authenticating the prior approach');
+    assert.equal(report.workdayStart.catalogueSource, plot.canonicalId);
+    assert.equal(report.workdayStart.registration?.ok, true);
+  } else {
+    const roadEnd = native.route.at(-1);
+    await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), roadEnd);
+    await wait(() => window.__mythwroughtTest.m5ObservedPose()?.onGround && window.__mythwroughtTest.flightInfo().resident);
+    await walkStockStop(page, [4160.5, 12, 1194.5]);
+    await capture('grounded-approach-and-original-forge', [4160, 18, 1189]);
+    for (const [x, y, z] of native.approaches[0].toReversed().slice(1)) await walkStockStop(page, [x + .5, y, z + .5]);
+    for (const z of [1189, 1188, 1187, 1186, 1185]) await walkStockStop(page, [4160.5, 15.5, z + .5]);
+    for (const x of [4161, 4162, 4163, 4164, 4165]) await walkStockStop(page, [x + .5, 15.5, 1185.5]);
+  }
+  report.workAtAnvil = await worker(false).catch(async error => {
+    report.workdayEnd = await workerDiagnostics().catch(failure => ({ error: String(failure) }));
+    throw error;
+  });
   assert.ok(Math.hypot(...report.workAtAnvil.actor.position.map((value, axis) => value - workday.route.at(-1)[axis])) < .18);
   await capture('anvil-and-staffed-forge-interior', workday.anvil);
+  await capture('original-open-flue', workday.hearth);
   await phase('Verified original work-at-anvil and exact live terrain draw');
 
   await page.getByRole('button', { name: 'Trade', exact: true }).tap();
