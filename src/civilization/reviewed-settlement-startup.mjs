@@ -13,7 +13,7 @@ import { mountSettlementConstruction } from './settlement-materializer.mjs';
 import { settlementClassAtRegion } from './site-discovery.mjs';
 import { buildReviewedHearthOverlay } from './reviewed-hearth-overlay.mjs';
 import { reviewedAuthoredReservationValue } from './reviewed-authored-source.mjs';
-import { inspectCombinedVillagePlacement, readCombinedVillagePlacementReceipt, recoverCombinedVillagePlacement, recoverReviewedVillagePlacement } from './service-placement.mjs';
+import { inspectCombinedVillagePlacement, recoverCombinedVillagePlacement, recoverReviewedVillagePlacement } from './service-placement.mjs';
 
 // The seed-180 archives are the exact reviewed v45 drafts, from the unchanged
 // predecessor save at each site. Requalify these pairs after relevant terrain,
@@ -239,13 +239,12 @@ export async function readReviewedSettlementReceipts({ indexedDB, seed, generato
 async function readScopedReceipts(indexedDB, review, verifyCurrent) {
   if (!verifyCurrent()) return null;
   const { scope, placementSha256, pavedStageSha256 } = review;
-  const placement = villagePlacementReceiptReference(scope, placementSha256);
-  const paving = villagePlacementReceiptReference(scope, pavedStageSha256, 'road');
-  const read = reference => readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent: verifyCurrent });
-  const receipts = await Promise.all([read(placement), read(paving)]);
-  if (!verifyCurrent() || !receipts.every((result, index) => result?.ok && result.replayed === true && result.receipt.revision === index + 1))
-    return null;
-  return { scope, placement: receipts[0].receipt, paving: receipts[1].receipt, placementSha256, pavedStageSha256 };
+  // Compare both reviewed digests against one validated owner snapshot.
+  const pair = await inspectCombinedVillagePlacement({ indexedDB, identity: scope,
+    isCurrent: verifyCurrent, includePaving: true });
+  if (!pair.ok || pair.state !== 'placed' || !pair.paving || !verifyCurrent() ||
+      pair.placementSha256 !== placementSha256 || pair.pavedStageSha256 !== pavedStageSha256) return null;
+  return { scope, placement: pair.receipt, paving: pair.paving, placementSha256, pavedStageSha256 };
 }
 
 /** Finish each reviewed region in order before admitting the first play lease. */

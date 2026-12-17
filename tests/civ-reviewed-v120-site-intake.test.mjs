@@ -29,7 +29,11 @@ function archivedJournal(decision, change) {
   const { key, value } = decision.exactSignedPlacementJournal;
   const rows = new Map([[JSON.stringify(key), change ? JSON.stringify(change(JSON.parse(value))) : value]]);
   databases.set(database, new Map([[GAMEPLAY_STORE, rows]]));
-  return { indexedDB, rows };
+  let opens = 0;
+  return { rows, opens: () => opens, indexedDB: { open(...args) {
+    opens++;
+    return indexedDB.open(...args);
+  } } };
 }
 
 for (const [label, decision] of Object.entries({
@@ -38,11 +42,12 @@ for (const [label, decision] of Object.entries({
   Willowcue: decisions.willowcue,
 })) {
   test(label + ' reads only the signed v120 pair at its specific site', async () => {
-    const { indexedDB, rows } = archivedJournal(decision);
+    const { indexedDB, rows, opens } = archivedJournal(decision);
     const before = [...rows];
     const { site, seed, generator } = decision.scope;
     const scope = { indexedDB, site, seed, generator, verifyCurrent: () => true };
     const actual = await readReviewedSettlementReceipts(scope);
+    assert.equal(opens(), 1);
     assert.deepEqual([actual.placementSha256, actual.pavedStageSha256], decision.stageDigests);
     assert.deepEqual([actual.placement, actual.paving], JSON.parse(decision.exactSignedPlacementJournal.value).receipts);
     assert.equal(reviewedSettlementReservationValue(seed, generator), null);
@@ -59,6 +64,25 @@ for (const [label, decision] of Object.entries({
     assert.deepEqual([...rows], before);
   });
 }
+
+test('a reviewed pair rejects paving from a different draft and receipts without placement state', async () => {
+  const decision = decisions.willowcue;
+  const scope = { ...decision.scope, verifyCurrent: () => true };
+  const differentPaving = archivedJournal(decision, journal => {
+    const paving = journal.receipts[1];
+    const reference = JSON.parse(paving.request.evidence);
+    reference.digest = 'f'.repeat(64);
+    paving.outcome = paving.request.evidence = JSON.stringify(reference);
+    return journal;
+  });
+  const emptyState = archivedJournal(decision, journal => ({ ...journal, state: '{}' }));
+  for (const { indexedDB, rows, opens } of [differentPaving, emptyState]) {
+    const before = [...rows];
+    assert.equal(await readReviewedSettlementReceipts({ ...scope, indexedDB }), null);
+    assert.equal(opens(), 1);
+    assert.deepEqual([...rows], before);
+  }
+});
 
 test('Garden-Court selects a distinct v120 health scope and keeps the archived v55 scope', async () => {
   const { scope } = decisions.gardenCourt;

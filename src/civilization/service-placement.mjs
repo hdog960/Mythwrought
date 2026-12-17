@@ -142,7 +142,7 @@ export async function inspectCombinedVillagePlacement({ indexedDB, identity, isC
       if (isCurrent(identity) !== true) return unavailable;
       if (!snapshot.ok) return snapshot.reason === 'missing-profile' ? empty : unavailable;
       const { receipts, state } = JSON.parse(snapshot.raw);
-      if (receipts.length === 0 && state === '{}') return empty;
+      if (state === '{}') return receipts.length === 0 ? empty : unavailable;
       const receipt = receipts.find(entry => entry.claim === site);
       if (!receipt || receipt.revision !== 1 || !previousPlacement(receipt, site, 'civ:placement')) return unavailable;
       const { evidence, sourceRevision, expectedRevision } = receipt.request;
