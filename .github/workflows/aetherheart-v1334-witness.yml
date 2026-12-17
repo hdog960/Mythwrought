@@ -1,0 +1,56 @@
+name: Exact Verdant Aetherheart stock witness
+on:
+  push:
+    branches:
+      - recovery/mythwrought-alpha/business-20261215-alpha-88692bd7-1308-01/1350-aetherheart-verdant-hosted
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+          key: mythwrought-ubuntu-node24-playwright1.58.2-pngjs7-v1
+      - name: Authenticate the sealed package and preserve existing hosted browser reservations
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          node scripts/ci/build-stage-cache-manifest.mjs --check
+          node tools/devkit/materialize-stage.mjs "$RUNNER_TEMP/aetherheart-stage"
+          git rev-parse HEAD
+          sha256sum "$RUNNER_TEMP/aetherheart-stage/nonblock-stage-assets.json"
+          timeout 2700 bash -c '
+            until [ "$(gh api "repos/$REPO/actions/runs/49945448694" --jq .status)" = completed ]; do sleep 30; done
+          '
+      - name: Install pinned Chromium and Playwright
+        run: |
+          npm install --prefix "$RUNNER_TEMP/aetherheart-tools" --no-package-lock playwright@1.58.2
+          "$RUNNER_TEMP/aetherheart-tools/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Natural stock discovery, Aetherheart, Save and stopped-origin recovery
+        run: |
+          mkdir -p artifacts
+          export NODE_PATH="$RUNNER_TEMP/aetherheart-tools/node_modules"
+          export AETHERHEART_STAGE="$RUNNER_TEMP/aetherheart-stage"
+          export AETHERHEART_PROFILE="$RUNNER_TEMP/aetherheart-profile"
+          export AETHERHEART_REPORT="$PWD/artifacts/aetherheart-stock.json"
+          export AETHERHEART_PORT=4193
+          node tests/duplicative-rpg-aetherheart-stock-browser.mjs --natural
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verdant-aetherheart-stock-witness
+          path: artifacts/
+          if-no-files-found: ignore
