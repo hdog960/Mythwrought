@@ -57,7 +57,8 @@ export function inspectSettlementHomes(world, site, plots, templates, biome) {
   });
 }
 
-export async function openOrdinaryVillageResidents(ports, { scope, placement, paving, placementSha256, pavedStageSha256 }, biome) {
+export async function openOrdinaryVillageResidents(ports, { scope, placement, paving, placementSha256, pavedStageSha256 },
+  biome, { workday } = {}) {
   if (!paving || !ports.isCurrent()) return [];
   const plots = readVillageCohortPlacements(placement.request.evidence, placement.outcome);
   if (!plots) return [];
@@ -67,6 +68,6 @@ export async function openOrdinaryVillageResidents(ports, { scope, placement, pa
   const residentPorts = { ...ports, indexedDB: mountainV8DatabaseFactory(ports.indexedDB) };
   return openReviewedSettlementResidents(residentPorts, { placement, paving }, {
     review: { scope, placementSha256, pavedStageSha256 }, homes, scopeToSite: true,
-    biome, displayName: biome[0].toUpperCase() + biome.slice(1) + ' Village Resident',
+    biome, workday, displayName: biome[0].toUpperCase() + biome.slice(1) + ' Village Resident',
   });
 }

@@ -18,6 +18,7 @@ import { originalRegionalInns } from './original-regional-inns.mjs';
 import { originalScreeledgeBath } from './original-screeledge-bath.mjs';
 import { hasOriginalSunbarterMarket, openOriginalSunbarterMarketStaff } from './original-sunbarter-market.mjs';
 import { readVillageCohortPlacements } from './placement-stage.mjs';
+import { ochreshadePublicanSite, openReviewedOchreshadePublican } from './reviewed-ochreshade-publican.mjs';
 import { openReviewedOchreshadeShelter } from './reviewed-ochreshade-shelter.mjs';
 import { openFrostfoldFrostmug } from './reviewed-frostfold-frostmug.mjs';
 import { frostfoldWhitehookPaversIntact, includesWhitehookProvision,
@@ -224,7 +225,10 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
   const easternPublican = easternTown ?
     await import('./reviewed-eastern-town-publican.mjs').then(({ openReviewedEasternTownPublican }) =>
       openReviewedEasternTownPublican({ ...activePorts, indexedDB: mountainV8DatabaseFactory(ports.indexedDB) }, receipts)) : null;
-  const housing = easternPublican?.citizens ?? openOrdinaryVillageResidents(activePorts, receipts, biome);
+  const ochreshadePublican = desertTown && scope.site === ochreshadePublicanSite ?
+    await openReviewedOchreshadePublican(activePorts, receipts, plots) : null;
+  const publican = easternPublican ?? ochreshadePublican;
+  const housing = publican?.citizens ?? openOrdinaryVillageResidents(activePorts, receipts, biome);
   if (biome === 'snow') {
     const [residents, services, frostmug] = await Promise.all([
       housing, openSnowVillageWorkplaces(activePorts, receipts), openFrostfoldFrostmug(activePorts, receipts),
@@ -306,10 +310,10 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
   const { workplaces, barn, grains, reception } = auxiliary;
   const lodging = reception ? await openVillageLodging(activePorts, receipts, plots, reception) : null;
   if (!isCurrent()) return null;
-  const trade = routeStockSettlementVenues([redwash, easternPublican?.commerce, ...grains,
+  const trade = routeStockSettlementVenues([redwash, publican?.commerce, ...grains,
     produce?.commerce, yard?.commerce, forge?.commerce].filter(Boolean));
   function observe() {
-    return easternPublican?.observe() ?? barn?.observe() ?? yard?.observe() ?? forge?.observe?.() ?? services?.observe() ?? null;
+    return publican?.observe() ?? barn?.observe() ?? yard?.observe() ?? forge?.observe?.() ?? services?.observe() ?? null;
   }
   const producers = [produce?.citizen, yard?.citizen, forge?.citizen].filter(Boolean);
   return Object.freeze({ site: scope.site, citizens: [...residents, ...mirage, ...(services?.citizens ?? []), ...workplaces.map(site => site.citizen), ...producers],

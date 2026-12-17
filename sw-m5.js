@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261217-alpha-pearvesper-1373';
-const ASSET_RELEASE='20261217-alpha-pearvesper-1373';
+const CACHE_NAME=CACHE_PREFIX+'20261217-alpha-ochreshade-saffroncup-1374';
+const ASSET_RELEASE='20261217-alpha-ochreshade-saffroncup-1374';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -626,6 +626,7 @@ const SOURCE_ASSETS=[
   "./assets/civilization/negative1247-v55-eastern-desert-town/saffroncup-workday.mjs",
   "./assets/civilization/negative1247-v55-eastern-desert-town/guard-workday.mjs",
   "./src/civilization/reviewed-eastern-town-publican.mjs",
+  "./src/civilization/reviewed-ochreshade-publican.mjs",
   "./src/civilization/saffroncup-stock-terms.mjs",
   "./src/civilization/stock-settlement-commerce.mjs",
   "./assets/civilization/seed32231-v55-desert-city/saffrongate-school.json.gz",
