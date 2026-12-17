@@ -810,7 +810,9 @@ export class FourRegionWorld extends VoxelWorld{
     return this.#peaksDiscoveries?.reserves(x,y,z)===true;
   }
   naturalAndLandmarkBlock(x,y,z){
-    return this.#authoredTerrain?.get(x,y,z)??this.#aetherwildsGateway?.get(x,y,z)??
+    const authored=this.#authoredTerrain;
+    const legacyAuthored=authored?.kind==='settlement-earthworks-preview'?undefined:authored;
+    return legacyAuthored?.get(x,y,z)??this.#aetherwildsGateway?.get(x,y,z)??
       this.#peaksDiscoveries?.get(x,y,z)??this.#withoutPeaksDiscoveries(x,y,z);
   }
   get authoredTerrain(){return this.#authoredTerrain;}
@@ -896,6 +898,11 @@ export class FourRegionWorld extends VoxelWorld{
     if(![x,y,z].every(Number.isInteger)||y<LEGACY_WORLD_MIN_Y||y>WORLD_MAX_Y)return base;
     const legacyHeight=terrainHeight(x,z,this.seed);
     if(y<legacyHeight-2)return base;
+    const authored=this.#authoredTerrain;
+    if(authored?.kind==='settlement-earthworks-preview'){
+      const prepared=authored.get(x,y,z);
+      if(prepared!==undefined)return prepared;
+    }
     const overlay=this._columnPlan(x,z).get(y);
     if(!environmentalProfile(this.profile.generator))return overlay??base;
     const ground=overlay??this.#environmentTreeBaseline(x,y,z,base);

@@ -1,0 +1,285 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { planSettlementEarthworks, settlementEarthworksColumn } from '../src/civilization/settlement-earthworks.mjs';
+
+const region = { minX: -120, maxX: 120, minZ: -120, maxZ: 120 };
+const readColumn = (x, z) => ({ topY: 11 + (Math.floor(Math.abs(x)/3)%4===0 ? 1 : Math.floor(Math.abs(x)/3)%4===2 ? -1 : 0), cap: 272, subsoil: 278, biome: 'snow' });
+const readCell = (x, y, z) => {
+  const {topY, cap, subsoil} = readColumn(x,z);
+  return y > topY ? 0 : y === topY ? cap : subsoil;
+};
+const input = { seed: 309, generator: 'mythwrought-world-ascension-v120',
+  site: 'civ:surface-v1:309:0:0', biome: 'snow', center: [0,0], region,
+  lotSize: [8,8], readColumn, readCell, permits: () => true };
+
+for (const classification of ['village','town','city']) test(classification + ' real cells support roads and parcels', () => {
+  const plan = planSettlementEarthworks({...input, classification});
+  assert.equal(plan.ok,true,plan.reason);
+  assert.ok(plan.metrics.fillCells && plan.metrics.cutCells);
+  const read = settlementEarthworksColumn(plan, {seed:input.seed,generator:input.generator});
+  const top = ([x,z]) => {
+    const column=read(x,z);
+    const get=y=>column?.get(y) ?? readCell(x,y,z);
+    let y=16;
+    while (get(y)===0) y--;
+    assert.equal(get(y),272);
+    assert.notEqual(get(y-1),0);
+    assert.equal(get(y+1),0);
+    assert.equal(get(y+2),0);
+    return y;
+  };
+  for (const road of plan.roads) for (const point of road.cells) assert.equal(top(point),plan.targetY);
+  for (const lot of plan.lots) {
+    assert.equal(top(lot.door),plan.targetY);
+    const [x,z]=lot.approach[0];
+    assert.ok(plan.roads.some(r=>r.cells.some(p=>Math.abs(p[0]-x)+Math.abs(p[1]-z)===1)));
+    assert.ok(lot.approach.every(p=>top(p)===plan.targetY));
+  }
+});
+
+test('order independence, class scaling, off-patch identity and a fail-closed source mask', () => {
+  const plans = ['village','town','city'].map(classification=>planSettlementEarthworks({...input,classification}));
+  assert.ok(plans.every(p=>p.ok));
+  assert.ok(plans[0].lots.length<plans[1].lots.length && plans[1].lots.length<plans[2].lots.length);
+  assert.ok(plans[0].roads.length<plans[1].roads.length && plans[1].roads.length<plans[2].roads.length);
+  const [plan]=plans;
+  const first=settlementEarthworksColumn(plan,input);
+  const second=settlementEarthworksColumn(planSettlementEarthworks({...input,classification:'village'}),input);
+  assert.equal(first(-100,-100),undefined);
+  const values=(reader,[x,z,writes])=>writes.map(([y])=>reader(x,z).get(y));
+  assert.deepEqual(plan.changes.map(row=>values(first,row)),
+    plan.changes.toReversed().map(row=>values(second,row)).reverse());
+  const [x,z]=plan.changes[0];
+  const blocked=planSettlementEarthworks({...input,classification:'village',permits:(a,_y,b)=>a!==x||b!==z});
+  assert.equal(blocked.ok,false);
+  assert.equal(blocked.reason,'protected-cell');
+  assert.throws(()=>settlementEarthworksColumn(plan,{...input,seed:0}),/identity/);
+});
+
+test('a private profile saves and reopens through the exact source pin', async () => {
+  const {createHash}=await import('node:crypto');
+  const {saveM2World,openM2World,planM2WorldChoice}=await import('../src/manual-biomes/m2-runtime-bridge.mjs');
+  const {fourRegionProfile}=await import('../src/manual-biomes/profile-world.mjs');
+  const {BIOME_PROFILE_SUFFIX,bindNewAuthoredTerrainSlot}=await import('../src/manual-biomes/profile-storage.mjs');
+  const {saveFingerprint}=await import('../src/persistence.mjs');
+  const {worldSlotKey}=await import('../src/seeds.mjs');
+  const {openSettlementEarthworksSource}=await import('../src/civilization/settlement-earthworks-preview.mjs');
+  const seed=179, generator='mythwrought-world-ascension-v1';
+  const geometry={...input,seed,generator,site:'civ:surface-v1:179:0:0',classification:'village'};
+  const plan=planSettlementEarthworks({...geometry,
+    readColumn:()=>({topY:11,cap:272,subsoil:278,biome:'snow'}),
+    readCell:(_x,y)=>y>11?0:y===11?272:278});
+  assert.deepEqual(plan.changes,[]);
+  const sha=createHash('sha256').update(JSON.stringify(plan)).digest('hex');
+  await assert.rejects(openSettlementEarthworksSource(plan,'0'.repeat(64)),/digest/);
+  const terrain=await openSettlementEarthworksSource(plan,sha);
+  const makeStorage=rows=>{
+    const bytes=new Map(rows);
+    return {bytes,get length(){return bytes.size;},key:i=>[...bytes.keys()][i]??null,
+      getItem:key=>bytes.get(key)??null,setItem:(key,value)=>bytes.set(key,value),removeItem:key=>bytes.delete(key)};
+  };
+  const raw=JSON.stringify(fourRegionProfile(seed,generator));
+  const profile=JSON.stringify({version:1,raw,checksum:saveFingerprint(raw)});
+  const key=worldSlotKey(seed)+BIOME_PROFILE_SUFFIX;
+  const unmodified=makeStorage([[key,profile],[key+'-journal',profile]]);
+  const control=openM2World(unmodified,planM2WorldChoice(String(seed)));
+  const trial=makeStorage(unmodified.bytes);
+  bindNewAuthoredTerrainSlot(trial,terrain,()=>true);
+  const selected=planM2WorldChoice(String(seed));
+  assert.throws(()=>openM2World(trial,selected),/source does not match/);
+  const warm=openM2World(trial,selected,{authoredTerrain:terrain});
+  assert.deepEqual(warm.world.save(),control.world.save());
+  assert.equal(saveM2World(trial,warm.world,{select:false}).ok,true);
+  const detached=makeStorage(trial.bytes);
+  assert.throws(()=>openM2World(detached,selected),/source does not match/);
+  const cold=openM2World(detached,selected,{authoredTerrain:terrain});
+  assert.equal(cold.source,'primary');
+  assert.deepEqual(cold.world.save(),warm.world.save());
+  const {withVillagePlacementOwner}=await import('../src/civilization/placement-owner.mjs');
+  assert.deepEqual(await withVillagePlacementOwner({storage:detached,isolated:false,
+    scope:{site:geometry.site,seed,generator},verifyWriteAuthority(){throw Error('unexpected write authority');},
+    locks:{request(){throw Error('unexpected lease');}}},()=>{}),{ok:false,state:'earthworks-preview-only'});
+  assert.deepEqual([...unmodified.bytes],[[key,profile],[key+'-journal',profile]]);
+});
+
+test('a nonempty Village terrain pin survives a changed stock offer and cold chunk reads', async t => {
+  const { createHash } = await import('node:crypto');
+  const { openSettlementCatalogOffer } = await import('../src/civilization/settlement-catalog-offer.mjs');
+  const { openSettlementEarthworksSource } = await import('../src/civilization/settlement-earthworks-preview.mjs');
+  const { openM2World, planM2WorldChoice, saveM2World } = await import('../src/manual-biomes/m2-runtime-bridge.mjs');
+  const { BIOME_PROFILE_SUFFIX, bindNewAuthoredTerrainSlot } = await import('../src/manual-biomes/profile-storage.mjs');
+  const { fourRegionProfile } = await import('../src/manual-biomes/profile-world.mjs');
+  const { authoredTerrainSlotKey, saveFingerprint } = await import('../src/persistence.mjs');
+  const { worldSlotKey } = await import('../src/seeds.mjs');
+  const { BLOCK, CHUNK_SIZE, chunkWindow } = await import('../src/voxel.mjs');
+  const seed = 180, generator = 'mythwrought-world-ascension-v1';
+  const site = { id: 'civ:surface-v1:180:4:-2', biome: 'temperate', classification: 'village' };
+  const sourceVersion = 'a'.repeat(64);
+  const catalogRows = Array.from({ length: 7 }, (_, index) => {
+    const canonicalId = 'fixture-' + index;
+    return { canonicalId, sourceVersion, category: 'house', size: 'small', biome: site.biome,
+      settlements: ['village'], placement: { canonicalId, sourceVersion } };
+  });
+  const liveOffer = count => openSettlementCatalogOffer({
+    catalog: { query: () => catalogRows.slice(0, count), get: id => catalogRows.slice(0, count).find(row => row.canonicalId === id),
+      planPlacement: () => assert.fail('The offer must not prepare terrain') },
+    site, isGeographicallyEligible: () => true,
+  });
+  const chosen = count => liveOffer(count).candidates(0, [], 1)[0].canonicalId;
+  assert.equal(chosen(6), 'fixture-1');
+
+  // Use deterministic engineering terrain at the stock offer's exact site.
+  // This does not approve or modify the already reviewed seed-180 Village.
+  const center = [3216, -1104];
+  const planInput = { seed, generator, site: site.id, classification: site.classification, biome: site.biome,
+    center, region: { minX: 3072, minZ: -1536, maxX: 3840, maxZ: -768 }, lotSize: [8, 8],
+    readColumn: (x, z) => ({ ...readColumn(x - center[0], z - center[1]), cap: BLOCK.GRASS, subsoil: BLOCK.DIRT, biome: site.biome }),
+    readCell: (x, y, z) => {
+      const { topY } = readColumn(x - center[0], z - center[1]);
+      return y > topY ? BLOCK.AIR : y === topY ? BLOCK.GRASS : BLOCK.DIRT;
+    }, permits: () => true,
+  };
+  const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+  const plan = planSettlementEarthworks(planInput);
+  assert.equal(plan.ok, true, plan.reason);
+  assert.ok(plan.metrics.fillCells && plan.metrics.cutCells);
+  const planSha256 = digest(JSON.stringify(plan));
+  const source = await openSettlementEarthworksSource(plan, planSha256);
+  const makeStorage = entries => {
+    const rows = new Map(entries);
+    return { rows, get length() { return rows.size; }, key: index => [...rows.keys()][index] ?? null,
+      getItem: key => rows.get(key) ?? null, setItem: (key, value) => rows.set(key, value), removeItem: key => rows.delete(key) };
+  };
+  const profileRaw = JSON.stringify(fourRegionProfile(seed, generator));
+  const profileRecord = JSON.stringify({ version: 1, raw: profileRaw, checksum: saveFingerprint(profileRaw) });
+  const profileKey = worldSlotKey(seed) + BIOME_PROFILE_SUFFIX;
+  const blank = [[profileKey, profileRecord], [profileKey + '-journal', profileRecord]];
+  const choice = planM2WorldChoice(String(seed));
+  const oldStore = makeStorage(blank);
+  const oldWorld = openM2World(oldStore, choice).world;
+  assert.equal(saveM2World(oldStore, oldWorld, { select: false }).ok, true);
+  const oldBytes = [...oldStore.rows];
+  assert.throws(() => bindNewAuthoredTerrainSlot(oldStore, source, () => true), /Existing world data/);
+  const trial = makeStorage(blank);
+  bindNewAuthoredTerrainSlot(trial, source, () => true);
+  const slotBytes = trial.getItem(authoredTerrainSlotKey(seed));
+  const warm = openM2World(trial, choice, { authoredTerrain: source }).world;
+  assert.equal(saveM2World(trial, warm, { select: false }).ok, true);
+  const sample = (world, { cx, cz }) => {
+    const cells = [];
+    for (let z = cz * CHUNK_SIZE - 1; z <= (cz + 1) * CHUNK_SIZE; z++)
+      for (let x = cx * CHUNK_SIZE - 1; x <= (cx + 1) * CHUNK_SIZE; x++)
+        for (let y = 9; y <= 14; y++) cells.push(world.get(x, y, z));
+    return digest(JSON.stringify(cells));
+  };
+  const chunks = chunkWindow(...center, 1);
+  const before = chunks.map(chunk => sample(warm, chunk));
+  assert.notDeepEqual(before, chunks.map(chunk => sample(oldWorld, chunk)));
+
+  assert.equal(chosen(7), 'fixture-6');
+  const independent = makeStorage(trial.rows);
+  assert.throws(() => openM2World(independent, choice), /source does not match/);
+  const rebuilt = planSettlementEarthworks(planInput);
+  assert.equal(digest(JSON.stringify(rebuilt)), planSha256);
+  const reopenedSource = await openSettlementEarthworksSource(rebuilt, planSha256);
+  const cold = openM2World(independent, choice, { authoredTerrain: reopenedSource });
+  assert.equal(cold.source, 'primary');
+  assert.deepEqual(chunks.toReversed().map(chunk => sample(cold.world, chunk)).reverse(), before);
+  assert.equal(independent.getItem(authoredTerrainSlotKey(seed)), slotBytes);
+  assert.deepEqual([...independent.rows], [...trial.rows]);
+  assert.deepEqual([...oldStore.rows], oldBytes);
+  t.diagnostic(JSON.stringify({ planSha256, changedColumns: plan.changes.length, chunks: chunks.length,
+    chunkSha256: digest(JSON.stringify(before)), firstOffer: 'fixture-1', updatedOffer: 'fixture-6' }));
+});
+
+test('a two-cell shelf feathers through a one-cell transition without touching the outer column', () => {
+  const column=(x,z)=>({...readColumn(x,z),topY:z<=-15?13:z===-14?12:11});
+  const cell=(x,y,z)=>y>column(x,z).topY?0:y===column(x,z).topY?272:278;
+  const plan=planSettlementEarthworks({...input,classification:'village',readColumn:column,readCell:cell});
+  assert.equal(plan.ok,true,plan.reason);
+  assert.ok(plan.metrics.taperColumns>0);
+  const read=settlementEarthworksColumn(plan,input);
+  assert.equal(read(8,-14).get(12),0);
+  assert.equal(read(8,-15).get(13),0);
+  assert.equal(read(8,-16),undefined);
+});
+
+test('all class links pave and walk both ways in the stock voxel engine', async t => {
+  const {VoxelWorld}=await import('../src/voxel.mjs');
+  const {Pack2LiveWorld}=await import('../src/pack2-world.mjs');
+  const {prepareVillageRoad,prepareTownRoad,prepareCityRoad,paveVillageRoad}=await import('../src/civilization/village-road.mjs');
+  const {verifyPavedVillageConnections}=await import('../src/civilization/village-connection.mjs');
+  const source = worldTerrain=>new class extends VoxelWorld {
+    get generationProfile(){return {generator:input.generator};}
+    naturalAndLandmarkBlock(x,y,z){return worldTerrain(x,y,z);}
+    naturalUnderworldCutAt(){return false;}
+    shatteredPeaksTerraceTopY(){return undefined;}
+    shatteredPeaksDiscoveryReserves(){return false;}
+    environmentCaves=new Map();
+  }(179);
+  for(const [classification,pave] of Object.entries({village:prepareVillageRoad,town:prepareTownRoad,city:prepareCityRoad})){
+    const start=performance.now();
+    const plan=planSettlementEarthworks({...input,seed:179,site:'civ:surface-v1:179:0:0',classification});
+    assert.equal(plan.ok,true,plan.reason);
+    const read=settlementEarthworksColumn(plan,{...input,seed:179});
+    const control=new Pack2LiveWorld(source((x,y,z)=>readCell(x,y,z-512)));
+    const prepared=new Pack2LiveWorld(source((x,y,z)=>read(x,z-512)?.get(y)??readCell(x,y,z-512)));
+    const feet=(x,z)=>[x,plan.targetY+1,z+512];
+    const [trunk,...branches]=plan.roads;
+    const links=[
+      ...branches.map(b=>b.cells.filter(([,z])=>z===b.cells[0][1]).map(([x,z])=>feet(x,z))),
+    ];
+    const main=trunk.cells.filter(([x])=>x===branches[0].cells[0][0]).map(([x,z])=>feet(x,z));
+    if(main.length>2) links.push(main);
+    const allowed=new Set(plan.changes.flatMap(([x,z,writes])=>writes.map(([y])=>[x,y,z].join(','))));
+    let offPatchDifferences=0;
+    for(let z=-20;z<=92;z++) for(let x=-6;x<=60;x++) for(let y=7;y<=16;y++)
+      if(control.get(x,y,z+512)!==prepared.get(x,y,z+512)&&!allowed.has([x,y,z].join(',')))offPatchDifferences++;
+    assert.equal(offPatchDifferences,0);
+    const opts={site:{classification,biome:'snow'},routes:links,reserved:()=>false,retainNaturalApproaches:true};
+    assert.equal(pave(control,opts),null);
+    const paving=pave(prepared,opts);
+    assert.ok(paving?.cells.length,classification);
+    assert.ok(paveVillageRoad(prepared,paving.cells));
+    assert.deepEqual(verifyPavedVillageConnections(prepared,links),{ok:true});
+    const approaches=plan.lots.map(lot=>lot.approach.map(([x,z])=>feet(x,z)));
+    assert.deepEqual(verifyPavedVillageConnections(prepared,approaches),{ok:true});
+    assert.equal(prepared.pack2Cells.size,paving.cells.length);
+    assert.equal(control.pack2Cells.size,0);
+    t.diagnostic(JSON.stringify({classification,plannedLots:plan.lots.length,walkedApproaches:approaches.length,
+      pavedLinks:links.length,pavers:paving.cells.length,...plan.metrics,elapsedMs:Math.round(performance.now()-start),
+      offPatchDifferences,planBytes:Buffer.byteLength(JSON.stringify(plan)),workerPeakRssKiB:process.resourceUsage().maxRSS}));
+  }
+});
+
+test('preview intake refuses a missing owner envelope before reading terrain',async()=>{
+  const {prepareSettlementEarthworksPreview}=await import('../src/civilization/settlement-earthworks-preview.mjs');
+  assert.deepEqual(prepareSettlementEarthworksPreview({get(){throw Error('unexpected terrain read');}}),
+    {ok:false,reason:'cleared-untouched-envelope-required'});
+});
+
+test('ordinary woodland does not skip the Enchanted canopy at a dry candidate column', async () => {
+  const { readSettlementPlotBearing } = await import('../src/civilization/site-discovery.mjs');
+  const { ENVIRONMENT_GROUND } = await import('../src/environment-ground.mjs');
+  const { BLOCK, VoxelWorld } = await import('../src/voxel.mjs');
+  const world = new class extends VoxelWorld {
+    naturalAndLandmarkBlock(x, y, z) {
+      if (y === 16) return ENVIRONMENT_GROUND.aetherLeaves;
+      return y <= 11 ? BLOCK.DIRT : BLOCK.AIR;
+    }
+    naturalUnderworldCutAt() { return false; }
+    environmentCaves = new Map();
+  }(180);
+  assert.deepEqual(readSettlementPlotBearing(world, 0, 0, 'enchanted-forest'), { topY: 11, id: BLOCK.DIRT });
+  assert.equal(readSettlementPlotBearing(world, 0, 0, 'forest'), null);
+  assert.equal(readSettlementPlotBearing(world, 0, 0, 'temperate'), null);
+});
+
+test('an opted-in terrain pin cannot preview a different ordinary region',async()=>{
+  const {prepareProceduralSettlementRegion}=await import('../src/civilization/combined-settlement-region.mjs');
+  const world={seed:179,base:{generationProfile:{generator:input.generator},authoredTerrain:{
+    kind:'settlement-earthworks-preview',sites:[{site:'civ:surface-v1:179:0:0'}],
+  }}};
+  assert.deepEqual(await prepareProceduralSettlementRegion({getWorld:()=>world,regionX:1,regionZ:0,
+    verifyWriteAuthority(){throw Error('unexpected owner claims');}}),{ok:false,state:'earthworks-preview-scope'});
+});

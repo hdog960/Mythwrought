@@ -5,7 +5,8 @@ import { openM2World, planM2WorldChoice } from '../manual-biomes/m2-runtime-brid
 import { BIOME_PROFILE_SUFFIX } from '../manual-biomes/profile-storage.mjs';
 import { pack2StorageKey, savePack2LiveWorld } from '../pack2-world.mjs';
 import { pack5SidecarKey } from '../pack5-integration/sidecar-storage.mjs';
-import { authoredTerrainSlotKey, SAVE_BACKUP_SUFFIX, SAVE_JOURNAL_SUFFIX, saveWorldSafe } from '../persistence.mjs';
+import { authoredTerrainSlotKey, authoredTerrainSlotRecord, isSettlementEarthworksSlot,
+  SAVE_BACKUP_SUFFIX, SAVE_JOURNAL_SUFFIX, saveWorldSafe } from '../persistence.mjs';
 import { readManual14ConstructionFence } from '../builder-assets/manual14-expanded-store.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../seeds.mjs';
 import { openManual14ConstructionWorldStorage } from './manual14-construction-world-storage.mjs';
@@ -53,7 +54,7 @@ export function readVillagePlacementSave(storage, seed, options) {
     [owner, keys.map(key => storage.getItem(key))]));
 }
 
-export function draftVillagePlacementStorage(seed, snapshot) {
+export function draftVillagePlacementStorage(seed, snapshot, authoredTerrain) {
   const bytes = new Map([[SELECTED_SEED_KEY, String(seed)]]);
   for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(seed, placementKeyOptions(snapshot)))) {
     keys.forEach((key, index) => {
@@ -61,6 +62,8 @@ export function draftVillagePlacementStorage(seed, snapshot) {
       if (value !== null) bytes.set(key, value);
     });
   }
+  if (authoredTerrain?.kind === 'settlement-earthworks-preview')
+    bytes.set(authoredTerrainSlotKey(seed), authoredTerrainSlotRecord(authoredTerrain));
   return { getItem: key => bytes.get(key) ?? null, setItem: (key, value) => bytes.set(key, value),
     removeItem: key => bytes.delete(key) };
 }
@@ -106,6 +109,7 @@ function writeFencedVillageSave(storage, stage, hasWriteAuthority, paving = isVi
 // reviewed source. Every interrupted key must still match one of its two images.
 export function writeReviewedVillageSave(storage, stage, { hasWriteAuthority } = {}) {
   const { seed, before, staged } = stage;
+  if (isSettlementEarthworksSlot(storage, seed)) return false;
   const options = placementKeyOptions(staged);
   if (options.includeConstructionFence)
     return writeFencedVillageSave(storage, stage, hasWriteAuthority ?? (() => storage.isCurrent?.() === true));
@@ -138,6 +142,7 @@ export function repairVillagePlacementSave(storage, { seed, generator, before, s
   resumePartial = false, paving = false, authoredTerrain } = {}) {
   if (!Number.isInteger(seed) || seed !== (seed | 0) || typeof hasWriteAuthority !== 'function')
     return { ok: false, state: 'invalid-request' };
+  if (isSettlementEarthworksSlot(storage, seed)) return { ok: false, state: 'earthworks-preview-only' };
 
   const keyOptions = placementKeyOptions(staged ?? {});
   const { includePack3, includeConstructionFence } = keyOptions;

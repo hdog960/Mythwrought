@@ -209,14 +209,18 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   const forestDistricts = surveyForestDistricts && rankExactVillageFoundations && site.biome === 'enchanted-forest' && site.classification === 'village';
   const rankedCity = rankCityFoundations && site.classification === 'city' && !plotOptions;
   const preserveRegion = forestDistricts || rankedCity || rankTownFoundations && site.classification === 'town';
+  const authored = world.base?.authoredTerrain;
+  const earthworks = authored?.kind === 'settlement-earthworks-preview' ? authored : null;
   const reservedGround = (x, z) => preserveRegion && !settlementRegionContains(regionX, regionZ, x, z) ||
+    Boolean(earthworks && !earthworks.permitsTerrain(x, z)) ||
     isReserved(x, z) || oasisApproach.has(x + ',' + z);
   const plots = [], selected = [], reservations = [], placementOptions = [], roadExits = [];
   let cityReservations;
   const openCityReservations = () => cityReservations ??= indexSettlementReservations(plots, reservations, roadExits);
-  const reservedRoad = (x, z) => reservedGround(x, z) || (rankedCity ? openCityReservations().road(x, z) :
+  const reservedOwner = (x, z) => reservedGround(x, z) || (rankedCity ? openCityReservations().road(x, z) :
     reservations.some(reserves => reserves(x, z)));
-  const reservedPlot = (x, z) => reservedRoad(x, z) || (rankedCity ? openCityReservations().exit(x, z) :
+  const reservedRoad = (x, z) => reservedOwner(x, z) || Boolean(earthworks && !earthworks.permitsRoad(x, z));
+  const reservedPlot = (x, z) => reservedOwner(x, z) || (rankedCity ? openCityReservations().exit(x, z) :
     roadExits.some(exit => exit?.has(x + ',' + z)));
   const surveyGround = Object.freeze({ isReserved: reservedPlot });
   const rankedVillage = rankVillageFoundations && site.classification === 'village' && !plotOptions;
@@ -370,6 +374,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
           includeFineAlignments: options.includeFineAlignments ?? (retryObstructedLayouts && !searchOptions),
           acceptPlacement(candidate) {
             if (skippedForEntry?.has(poseKey(candidate))) return 'already-refused-pose';
+            if (earthworks && !earthworks.permitsLot(candidate.plan.bounds)) return 'outside-earthworks-parcel';
             if (!candidate.approaches[0]?.length || !(options.acceptPlacement?.(candidate) ?? true)) return false;
             if (verifyPlot(entry, candidate) !== true) return 'plot-render-budget';
             exit = exactVillage || rankedCity ? roadExit(candidate) : null;

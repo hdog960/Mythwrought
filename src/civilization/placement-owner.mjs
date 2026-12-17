@@ -1,6 +1,7 @@
 import { mountainV8Storage, V8_STORAGE_PREFIX } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { isWorldAscensionGenerator } from '../environment-ground.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../seeds.mjs';
+import { isSettlementEarthworksSlot } from '../persistence.mjs';
 import { villagePlacementSaveKeys } from './placement-save-repair.mjs';
 import { fencedVillageWriteOrder } from './placement-recovery.mjs';
 import { consecutiveVillageRoadStages, inspectVillagePlacementStage, isDerivedVillageRoadStage, MAX_VILLAGE_PLACEMENT_STAGE_LENGTH,
@@ -115,6 +116,7 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
       typeof locks?.request !== 'function' || typeof verifyWriteAuthority !== 'function' || typeof run !== 'function')
     throw TypeError('Village placement owner requires a scoped host and exclusive writer');
   const storage = isolated ? mountainV8Storage(raw) : raw;
+  if (isSettlementEarthworksSlot(storage, seed)) return { ok: false, state: 'earthworks-preview-only' };
   const name = placementLockName(seed, isolated);
   const witnessKey = villagePlacementWitnessKey(seed);
   const { base, manual14, pack2, pack3, pack5 } = villagePlacementSaveKeys(seed, { includePack3: true });

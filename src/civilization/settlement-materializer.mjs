@@ -487,7 +487,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     if (before.base[0] !== JSON.stringify(world.save()) ||
         (before.pack2[0] === null ? pack2.cells.length !== 0 : before.pack2[0] !== JSON.stringify(pack2)))
       return { ok: false, state: 'unsaved-source' };
-    const draft = draftVillagePlacementStorage(seed, before);
+    const draft = draftVillagePlacementStorage(seed, before, world.base.authoredTerrain);
     const candidate = openSource(draft);
     const layers = mountSettlementConstruction(candidate, draft, owners);
     const sameLayer = (snapshot, current) => current ? JSON.stringify(snapshot) === JSON.stringify(current.snapshot()) :

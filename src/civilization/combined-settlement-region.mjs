@@ -10,6 +10,7 @@ import { SettlementLayoutRefusal } from './settlement-fit.mjs';
 import { mountSettlementConstruction, prepareSettlementMaterializer } from './settlement-materializer.mjs';
 import { surveySettlementBatched } from './settlement-survey.mjs';
 import { hearthPlotReservation } from './village-plot.mjs';
+import { authoredTerrainSlotKey, authoredTerrainSlotRecord } from '../persistence.mjs';
 
 const roadBySettlement = {
   village: prepareVillageRoadPlacement,
@@ -104,11 +105,23 @@ async function prepareSettlementRegion({
   const { seed, base: { generationProfile } } = world;
   const identity = { seed, generator: generationProfile?.generator,
     site: 'civ:surface-v1:' + [seed, regionX, regionZ].join(':'), isolated: true };
-  const isCurrent = () => getWorld() === world && verifyWriteAuthority(identity) === true;
+  const terrain = world.base.authoredTerrain;
+  const earthworks = terrain?.kind === 'settlement-earthworks-preview';
+  if (earthworks && terrain.sites[0].site !== identity.site)
+    return { ok: false, state: 'earthworks-preview-scope' };
+  if (earthworks && (manual14Expansion || resolveManual14Source))
+    return { ok: false, state: 'earthworks-preview-expanded-owner-unsupported' };
+  const terrainPin = earthworks ? authoredTerrainSlotRecord(terrain) : null;
+  const terrainStorage = earthworks ? mountainV8Storage(storage) : null;
+  const isCurrent = () => getWorld() === world && (earthworks ?
+    terrainStorage.getItem(authoredTerrainSlotKey(seed)) === terrainPin : verifyWriteAuthority(identity) === true);
   const status = await inspectCombinedVillagePlacement({ indexedDB, identity, isCurrent });
   if (!status.ok || status.state !== 'empty') return status;
 
   async function previewLayout(survey) {
+    if (earthworks && (survey.plots.some(({ candidate }) => !terrain.permitsLot(candidate.plan.bounds)) ||
+        survey.links.some(route => route.some(([x, ,z]) => !terrain.permitsRoad(x,z)))))
+      return {ok:false,state:'earthworks-layout-outside-envelope'};
     const cohort = survey.preparePlacement();
     if (!cohort.ok) return cohort;
 
@@ -135,7 +148,7 @@ async function prepareSettlementRegion({
     if (!road.ok) return road;
     if (verifyServices) {
       const { stage } = openVillagePlacementStage(road.record, draft.scope);
-      const snapshot = draftVillagePlacementStorage(draft.scope.seed, stage.staged);
+      const snapshot = draftVillagePlacementStorage(draft.scope.seed, stage.staged, world.base.authoredTerrain);
       const store = readback?.expandedManual14Store;
       const port = store ? openManual14ConstructionWorldStorage(snapshot, { ...draft.scope,
         constructionFence: stage.staged.constructionFence[0], manual14: stage.staged.manual14 }) : snapshot;
@@ -167,6 +180,12 @@ async function prepareSettlementRegion({
   preview ??= await previewLayout(survey);
   if (!preview.ok) return preview;
   const { cohort, materializer, draft, road, expanded } = preview;
+  if (earthworks) {
+    const stage = openVillagePlacementStage(road.record, draft.scope).stage;
+    return Object.freeze({ ok: true, state: 'earthworks-preview-ready', scope: draft.scope,
+      terrainSha256: terrain.sites[0].sha256, staged: stage.staged, survey,
+      placementSha256: await settlementStageDigest(draft.record), pavingSha256: await settlementStageDigest(road.record) });
+  }
   const writeNative = reviewed || expanded ? storage => {
     const { stage } = openVillagePlacementStage(draft.record, draft.scope);
     if (!stage || !writeReviewedVillageSave(storage, stage)) throw Error('Reviewed settlement source changed');

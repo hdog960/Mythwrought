@@ -123,7 +123,7 @@ function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, rou
     return { ok: false, state: 'unsaved-source' };
   if (!roof.matches(storage) || includePack3 && !matchesPack3OverlayGeneration(world.pack3Runtime, roof.bytes[0]))
     return { ok: false, state: 'unsaved-source' };
-  const staging = draftVillagePlacementStorage(seed, before);
+  const staging = draftVillagePlacementStorage(seed, before, saveOwners.authoredTerrain);
   const result = writeRoad(staging, scope, plan.cells, roof, verifyNavigation ? routes ?? [route] : undefined, saveOwners, before);
   if (result.navigation) return { ok: false, state: 'road-navigation', ...result.navigation };
   if (!result.ok) return { ok: false, state: 'road-staging',
@@ -136,6 +136,8 @@ function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, rou
   const isCurrent = () => sameSource() && plan.isCurrent();
 
   async function place({ record: supplied, verifyWriteAuthority, ...options }) {
+    if (saveOwners.authoredTerrain?.kind === 'settlement-earthworks-preview')
+      return { ok: false, state: 'earthworks-preview-only' };
     if (supplied !== record) return { ok: false, state: 'unmatched-stage' };
     if (!isCurrent()) return { ok: false, state: 'stale-road' };
     return withVillagePlacementOwner({ ...options, scope,

@@ -14,10 +14,19 @@ export const SAVE_DAMAGED_SUFFIX='-damaged-v009';
 export const MAX_IMPORT_BYTES=20*1024*1024;
 export const authoredTerrainSlotKey=seed=>worldSlotKey(seed)+'-authored-terrain-v1';
 
+export function isSettlementEarthworksSlot(storage,seed){
+  const raw=storage.getItem(authoredTerrainSlotKey(seed));
+  if(raw===null)return false;
+  try{return JSON.parse(raw)?.kind==='settlement-earthworks-preview';}
+  catch{return false;}
+}
+
 export function authoredTerrainSlotRecord(terrain){
   const {seed,generator,sites,version=1}=terrain;
+  const earthworks=terrain.kind==='settlement-earthworks-preview'&&version===3;
   if(!Object.isFrozen(terrain)||!Number.isInteger(seed)||seed!==(seed|0)||!usesMountainV8Terrain(generator)||
-     ![1,2].includes(version)||!Array.isArray(sites)||!Object.isFrozen(sites)||sites.length!==version+1)
+     (!earthworks&&![1,2].includes(version))||!Array.isArray(sites)||!Object.isFrozen(sites)||
+     sites.length!==(earthworks?1:version+1))
     throw Error('Invalid authored terrain reference');
   const sitePattern=new RegExp('^civ:surface-v1:'+seed+':-?\\d+:-?\\d+$');
   const references=sites.map(({site,sha256})=>{
@@ -26,7 +35,8 @@ export function authoredTerrainSlotRecord(terrain){
     return {site,sha256};
   }).sort((a,b)=>a.site.localeCompare(b.site,'en'));
   if(new Set(references.map(({site})=>site)).size!==references.length)throw Error('Repeated authored terrain source');
-  return JSON.stringify({version,seed,generator,sites:references});
+  return JSON.stringify({version,seed,generator,sites:references,
+    ...(earthworks?{kind:'settlement-earthworks-preview'}:{})});
 }
 
 export function assertAuthoredTerrainSlot(storage,seed,terrain){
