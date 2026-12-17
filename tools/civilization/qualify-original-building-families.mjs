@@ -71,11 +71,13 @@ if (mode === '--reconcile') {
   const candidateOption = options.find(option => option.startsWith('--ready-service-packet='));
   const [architecturePath, ...runtimeReports] = options.filter(option => option !== alternateApprovals && option !== candidateOption);
   assert.ok(architecturePath);
-  const { reconcileBuilderHandoff } = await import('./builder-handoff-reconciliation.mjs');
-  Object.assign(report, await reconcileBuilderHandoff({ builder, builderHead, builderTree, sources, members,
+  const { alphaQualificationQueue, reconcileBuilderHandoff } = await import('./builder-handoff-reconciliation.mjs');
+  const ledger = await reconcileBuilderHandoff({ builder, builderHead, builderTree, sources, members,
     approvals: packet.admissions,
     architecturePath, fixtures, runtimeReports,
-    candidateDirectory: candidateOption?.slice('--ready-service-packet='.length) }), { approvalsSha256: sha(approvalBytes) });
+    candidateDirectory: candidateOption?.slice('--ready-service-packet='.length) });
+  const alphaQueue = alphaQualificationQueue(ledger.reconciliation);
+  Object.assign(report, ledger, { alphaQueue, approvalsSha256: sha(approvalBytes) });
 } else if (mode === '--inventory') {
   assert.equal(options.length, 0);
   Object.assign(report, { geometryReads: 0, milliseconds: Math.round(performance.now() - began),
@@ -171,4 +173,7 @@ report.cpuMilliseconds = Math.round((consumed.user + consumed.system) / 1000);
 await publishReport(output, report);
 console.log(JSON.stringify({ mode, originalVersions: report.originalVersions, originalBuildingTypes: report.originalBuildingTypes,
   geometryReads: report.geometryReads, reusedNative: report.reusedNative, transferReads: report.transferReads, passed: report.passed,
-  inheritedEvidence: report.inheritedEvidence, pendingActions: report.pendingActions, milliseconds: report.milliseconds }));
+  inheritedEvidence: report.inheritedEvidence, pendingActions: report.pendingActions,
+  ...(report.alphaQueue && { alphaPendingActions: Object.fromEntries(Object.entries(report.alphaQueue.pending)
+    .map(([action, rows]) => [action, rows.length])), alphaCurrentServiceRefusals: report.alphaQueue.currentServiceRefusals.length }),
+  milliseconds: report.milliseconds }));

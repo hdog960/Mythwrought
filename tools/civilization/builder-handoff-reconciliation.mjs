@@ -5,6 +5,7 @@ import { basename, resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { MANUAL14_EXPANDED_MAX_ROWS } from '../../src/builder-assets/manual14-expanded-documents.mjs';
 import { MANUAL14_MAX_CELLS } from '../../src/builder-assets/manual14-layer.mjs';
+import { alphaBuildingDisposition } from '../../src/civilization/alpha-building-scope.mjs';
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { classificationContractSha256 } from './original-building-architecture.mjs';
 import { openOriginalServiceProduction, originalServiceReceiptReferences } from './write-original-service-production.mjs';
@@ -20,6 +21,39 @@ const actionOrder = ['ready-for-admission', 'automated-verification', 'shared-co
 const gateProofs = new Set(['placement-binding-verified', 'existing-authored-assembly', 'native-gate-geometry']);
 const settlementClasses = ['village', 'town', 'city'];
 const isDigest = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
+
+export function alphaQualificationQueue(rows) {
+  const pending = Object.fromEntries(actionOrder.map(action => [action, []]));
+  const dependencies = new Map();
+  const currentServiceRefusals = [];
+  let generalApprovals = 0, betaDeferred = 0;
+  const seen = new Set();
+  for (const { canonicalId, sourceVersion, action, dependency, runtimeEvidence } of rows) {
+    const disposition = alphaBuildingDisposition(canonicalId, sourceVersion);
+    assert.ok(disposition && !seen.has(canonicalId), 'Unknown or duplicate original in scope reconciliation: ' + canonicalId);
+    seen.add(canonicalId);
+    if (disposition === 'beta') {
+      assert.notEqual(action, 'production-admitted', 'An existing general approval is missing from Alpha');
+      betaDeferred++;
+    } else if (action === 'production-admitted') {
+      generalApprovals++;
+    } else {
+      assert.ok(Object.hasOwn(pending, action), 'Unknown Alpha qualification action: ' + action);
+      pending[action].push(canonicalId);
+      for (const receipt of runtimeEvidence ?? []) {
+        if (receipt.currentDependencies && receipt.serviceRefusal)
+          currentServiceRefusals.push({ canonicalId, sourceVersion, report: receipt.report, digest: receipt.digest,
+            reason: receipt.serviceRefusal });
+      }
+      if (action === 'shared-correction') {
+        assert.ok(typeof dependency === 'string' && dependency.length, 'Missing shared dependency for ' + canonicalId);
+        dependencies.set(dependency, (dependencies.get(dependency) ?? 0) + 1);
+      }
+    }
+  }
+  return { generalApprovals, betaDeferred, pending, currentServiceRefusals,
+    sharedDependencies: [...dependencies].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'en')) };
+}
 
 function originalModuleOverlayBound(row) {
   // The original module receiver retains every authored Pack 1 and Pack 4
@@ -116,8 +150,10 @@ export async function reconcileBuilderHandoff({ builder, builderHead, builderTre
       const movement = result.workday?.verifiedMovementTicks;
       const workday = verified && Array.isArray(movement) && movement.length === 2 &&
         movement.every(ticks => Number.isSafeInteger(ticks) && ticks > 0);
+      const serviceRefusal = result.shelterRefusal ?? result.workdayRefusal ?? result.receptionRefusal;
       const receipt = { state, report: file, digest, currentDependencies,
         ...(failedCheck && { failedCheck }), ...(reason && { reason }), ...((placement || terrainRefusal) && { terrain }),
+        ...(verified && typeof serviceRefusal === 'string' && serviceRefusal && { serviceRefusal }),
         ...(terrainRefusal && Number.isSafeInteger(result.attempts) && { attempts: result.attempts }),
         ...(verified && isDigest(result.nativeSnapshot) && { nativeSnapshot: result.nativeSnapshot }),
         ...(workday && { workdayMovementTicks: movement }),

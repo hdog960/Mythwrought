@@ -9,6 +9,7 @@ import { alphaBuildingDisposition, allowsNewAlphaBuilding } from '../src/civiliz
 import { inspectSettlementCatalogCapacity, isSettlementSizeEligible, openSettlementCatalogOffer,
   representedSettlementFunctions } from '../src/civilization/settlement-catalog-offer.mjs';
 import { VoxelWorld } from '../src/voxel.mjs';
+import { alphaQualificationQueue } from '../tools/civilization/builder-handoff-reconciliation.mjs';
 
 const sha = input => createHash('sha256').update(input).digest('hex');
 const read = path => readFile(new URL('../' + path, import.meta.url));
@@ -68,6 +69,26 @@ test('Alpha coverage retains each biome, class and original category', () => {
     }
   }
   assert.equal(combinations, 15);
+});
+
+test('the existing reconciliation schedules only retained originals and never counts scope as an admission', () => {
+  const admitted = row => row[3].includes('published-general-approval');
+  const rows = alphaBuildingScope.originals.map(row => ({ ...asEntry(row),
+    action: admitted(row) ? 'production-admitted' : 'shared-correction', dependency: 'unchanged owner' }));
+  const retained = rows.find(row => row.action !== 'production-admitted' && allowsNewAlphaBuilding(row));
+  retained.runtimeEvidence = [{ currentDependencies: true, report: 'recent.json', digest: sha('recent'), serviceRefusal: 'covered pen blocked' },
+    { currentDependencies: false, report: 'stale.json', digest: sha('stale'), serviceRefusal: 'previous scope refused' }];
+  const queue = alphaQualificationQueue(rows);
+  const pending = queue.pending['shared-correction'];
+  const byId = new Map(rows.map(row => [row.canonicalId, row]));
+  assert.deepEqual([rows.length, queue.generalApprovals, pending.length, queue.betaDeferred], [3030, 210, 1305, 1515]);
+  assert.ok(pending.every(id => allowsNewAlphaBuilding(byId.get(id))));
+  assert.deepEqual(queue.sharedDependencies, [['unchanged owner', 1305]]);
+  assert.deepEqual(queue.currentServiceRefusals, [{ canonicalId: retained.canonicalId, sourceVersion: retained.sourceVersion,
+    report: 'recent.json', digest: sha('recent'), reason: 'covered pen blocked' }]);
+  assert.throws(() => alphaQualificationQueue([{ ...rows[0], sourceVersion: '0'.repeat(64) }]), /Unknown or duplicate original/);
+  assert.throws(() => alphaQualificationQueue([{ ...asEntry(alphaBuildingScope.originals.find(row => row[2] === 'beta')),
+    action: 'production-admitted' }]), /existing general approval/);
 });
 
 test('new offers exclude an exact Beta original while its saved catalog identity remains readable', async () => {
