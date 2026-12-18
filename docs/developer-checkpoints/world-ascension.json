@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "0a3e721e0d498d9afd0e00a9b2f5e5243c54d9b9",
+  "head": "5642da87f881675b28fc484203976448c488673f",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Restore hosted verification with the v1376 test baseline",
+  "phase": "Prestige development checkpoint",
   "session": "business-20261215-alpha-88692bd7-1308-01",
   "operator": "business",
-  "done": "Updated only the Frostmug catalog exclusion test and the production writer tests with the frozen v1376 fixture. The recovered test fixture matches the production approval bytes and asserts all 213 rows. Gameplay, production catalog, Recorder and deployment inputs were outside this change.",
-  "blocker": "The prior hosted run failed at the fast native gate. This checkpoint replaces the stale test inputs for a new hosted run.",
-  "remaining": "Verify the changed developer-branch SHA in hosted CI. Keep the reviewed Brassscarab site intake private until hosted verification permits it. Whitehook needs its authentic producer packet and independently cleared exact footprint, grounded approach and protection bounds. Recorder, device acceptance and creator release authority are separate.",
-  "next": "Check hosted verification on the new checkpoint SHA before the first eligible exact-site intake.",
+  "done": "Preserved the verified joint Prestige selector as a developer-only patch. It uses the native retained-road detour, exact owned doorway and approved original walls/rotation contract, with unchanged runtime, saves, production catalog and staged release bytes.",
+  "blocker": "Both Desert 008 candidates are parked. Original footprint protection refused the signed run. The alternate lacks authenticated occupied paving bytes and its mask.",
+  "remaining": "Run the next distinct real receiving case and qualify only an independently proven ordinary placement. Hoarcurve remains the zero-grading control with a standalone shelter witness. Economy, Civilization admissions and release gates remain tracked under the inherited requirements.",
+  "next": "Use a distinct authorized authored candidate with a known protected-safe before-image and exact role/road. Compare the stock and detached selector on matching inputs and preserve the native before-image and any installed receipt scope.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node --test tests/civ-frostmug-frostfold.test.mjs tests/civ-qualified-production-writer.test.mjs",
-    "node --test tests/ci/*.test.mjs",
-    "Compared the frozen v1376 test fixture with the existing production approvals byte for byte and verified 213 rows"
+    "Authenticated the exact 8217b5fa joint bundle, matched all seven decoded module blobs and verified a clean patch apply and Node syntax against parent 1371.",
+    "Reused the exact joint native witness: seven-node five-paver bend, mounted exact door, protected endpoint and stale-image refusals, and four isolated Budget permit controls. The rotation witness used test-only orientation metadata.",
+    "The 1534-asset offline manifest matched with no release asset changes."
   ],
   "files": [
-    "tests/civ-frostmug-frostfold.test.mjs",
-    "tests/civ-qualified-production-writer.test.mjs",
-    "tests/fixtures/civilization/production-approvals-v1376.json.gz"
+    "tools/civilization/prestige-dev/prestige-joint-1371.patch.gz",
+    "tools/civilization/prestige-dev/README.md",
+    "tools/civilization/prestige-dev/SHA256SUMS"
   ],
   "recovery": [
-    "Recover the test-only delta from this developer-branch checkpoint and repeat the two focused native suites with the frozen fixture."
+    "tools/civilization/prestige-dev/prestige-joint-1371.patch.gz",
+    "tools/civilization/prestige-dev/SHA256SUMS"
   ]
 }
