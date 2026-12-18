@@ -27,3 +27,16 @@ gzip -dc "$PRESTIGE_DEV/suppressed-grove-fill.patch.gz" | git -C "$PRESTIGE_SCRA
 The fill guard recognizes an ordinary grove cell that the live Desert profile suppresses. Visible trees, named features, saved edits and protected neighbors still refuse. Use the reviewed production overlay builder with the active production catalog to retain authored material variants.
 
 One detached Desert Village placement preserved six existing lots and all 493 existing pavers. Native material and doorway checks passed. Stock movement through the doorway in both directions, Settings Save and an independent offline reopen also passed. The original already held the same Village catalog eligibility.
+
+## Deferred road Pack 3 owner adapter
+
+The supplemental developer patch applies after the joint layer and the grove fill protection. The joint layer passes `retainPack3Owner` to the stock road stage for a hillside deferred road, but `prepareRoadPlacement` ignored that option. On a world with no Pack 3 content, the road stage then read its `before` without the empty Pack 3 owner that the placement stage had read. The materializer refused every such mount with "Hillside deferred paving differs from the exact plan", even when the paving cells were identical.
+
+```sh
+gzip -dc "$PRESTIGE_DEV/deferred-road-pack3-owner.patch.gz" | git -C "$PRESTIGE_SCRATCH" apply --check
+gzip -dc "$PRESTIGE_DEV/deferred-road-pack3-owner.patch.gz" | git -C "$PRESTIGE_SCRATCH" apply
+```
+
+The option now retains the owner for that caller only. The Pack 3 overlay-generation guard still applies whenever Pack 3 content is mounted. The patch enabled the first pristine-site Prestige plan and native mount: [Screeledge at v120 Craggrove](../../../docs/developer-checkpoints/evidence/2026-12-18/screeledge-craggrove-v120-prestige/README.md).
+
+Decoded patch SHA-256 `d73f09a9b0b331506b89b613b63a30351b72a58ea22cf792c8e25a6ce3766299`.

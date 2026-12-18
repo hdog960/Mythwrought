@@ -131,11 +131,44 @@ test('typed Prestige sites count as independent placements only with their own i
   const { prestigePlanSha256: _, ...untyped } = prestige;
   await assert.rejects(open({ ...site, scope: untyped, evidence: installed }), /Invalid qualification receipt scope/);
   await assert.rejects(open({ ...site, scope: { ...prestige, servicePath: 'unverified' }, evidence: installed }), /Invalid qualification receipt scope/);
-  // Prestige fields cannot be attached to ordinary or reviewed-site claims, and a changed plan is a different site.
+  // Prestige fields cannot be attached to ordinary or reviewed-site claims, and a changed plan is not the reviewed placement.
   await assert.rejects(open({ ...site, scope: { ...scope, prestigePlanSha256: sha('x'), prestigeBeforeSha256: sha('y') } }),
     /Invalid qualification receipt scope/);
   assert.throws(() => assessOriginalProductionIntake({ entry, prefab: prefabReceipt, sites: [eastern, placed],
     expectedScopes: [scope, { ...prestige, prestigePlanSha256: sha('other plan') }] }), /differs/);
   // Reviewed-site evidence still earns nothing, and the prefab receipt is still required first.
   assert.equal(assessOriginalProductionIntake({ entry, prefab: null, sites: [], expectedScopes: [] }).state, 'needs-prefab-receipt');
+});
+
+test('variants within one generated site never count as a second independent site', async () => {
+  const prefabReceipt = await open(prefab);
+  const installed = assertionRefs('bearing', 'road', 'gameplay', 'settingsSave', 'offlineRecovery');
+  const prestige = { ...independent, placementAuthority: 'prestige', servicePath: 'ordinary',
+    prestigePlanSha256: sha('site plan'), prestigeBeforeSha256: sha('site before image') };
+  const placed = await open({ ...site, scope: prestige, evidence: installed });
+  const reordered = Object.fromEntries(Object.entries(installed).reverse());
+  const variants = {
+    'changed plan hash': { ...prestige, prestigePlanSha256: sha('replanned') },
+    'changed before-image': { ...prestige, prestigeBeforeSha256: sha('other before image') },
+    'changed pose': { ...prestige, origin: [2750, 11, 3597], turns: 1 },
+    'changed placement and paving': { ...prestige, placementSha256: sha('moved placement'), pavingSha256: sha('moved paving') },
+    'ordinary claim at the same site': { ...independent, servicePath: 'ordinary' },
+  };
+  const single = { state: 'needs-site-evidence', missing: [{ classification: 'town', check: 'independent-ordinary-placement', count: 1 }] };
+  for (const [label, variant] of Object.entries(variants)) {
+    assert.equal(variant.site, prestige.site, label);
+    const other = await open({ ...site, scope: variant, evidence: installed });
+    assert.notEqual(other.sha256, placed.sha256, label);
+    assert.deepEqual(assessOriginalProductionIntake({ entry, prefab: prefabReceipt, sites: [placed, other],
+      expectedScopes: [prestige, variant] }), single, label);
+  }
+  // A reissued receipt of the same scope, or the same receipt submitted twice, is still one site.
+  const reissued = await open({ ...site, scope: prestige, evidence: reordered });
+  assert.notEqual(reissued.sha256, placed.sha256);
+  assert.deepEqual(assessOriginalProductionIntake({ entry, prefab: prefabReceipt, sites: [placed, reissued, placed],
+    expectedScopes: [prestige] }), single);
+  // A genuinely different generated site is what makes the second placement.
+  const eastern = await open(site);
+  assert.equal(assessOriginalProductionIntake({ entry, prefab: prefabReceipt, sites: [placed, eastern],
+    expectedScopes: [prestige, scope] }).state, 'ready-for-owner-write');
 });
