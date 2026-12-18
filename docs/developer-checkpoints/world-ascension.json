@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "a572e3000d1c348425d47325143700e85177639d",
+  "head": "2e3517410988c4d53804b6f33ea81abb25e87db3",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -51,21 +51,19 @@
   "phase": "Typed Prestige catalog intake (temporary Claude publisher)",
   "session": "claude-20261218-publisher-01",
   "operator": "personal",
-  "done": "Explicit negative: variants within one generated site (plan hash, before-image, pose, placement, reissued receipt, ordinary claim) never count as a second site. Detached Prestige deferred-road Pack 3 owner adapter. First pristine-site Prestige plan for Screeledge at v120 Craggrove: a2982fd7, pose [7361,17,6494], 0 cuts, 103 footing cells, no approach fill, replayed exactly; offline installed walk 25/25 and 24/24, staffed bathing, normal Save and cold reopen passed on the canonical runtime. Catalog 213.",
-  "blocker": "No owner-pinned prefab receipt yet (the first gate); only one generated site qualifies so far.",
-  "remaining": "Owner-pinned Screeledge prefab receipt (six intrinsic gates plus visual); owner-pinned typed Prestige site receipts; a second distinct generated mountain village site with its own Prestige placement and installed evidence; guarded +1 then replay +0.",
-  "next": "Find a second v120 mountain village site, run harness/scan.mjs and harness/place.mjs there, install and qualify it; prepare the prefab review packet when the six intrinsic gates arrive.",
+  "done": "Two distinct generated mountain village sites now carry an exact Prestige plan and a passing installed run for Screeledge: Craggrove 9:8 (plan a2982fd7, 0 cuts, 103 footing) and Slatefield 8:18 (plan 4725fe00, 0 cuts, 313 footing). Both are stock-refused pristine villages, use no approach fill, replay exactly, and pass offline walk 25/25 and 24/24, staffed bathing, normal Save and cold reopen. Same-site variants never count twice. Catalog 213.",
+  "blocker": "No owner-pinned prefab receipt (the first intake gate); site receipts also need the receiving owner's pin.",
+  "remaining": "Owner-pinned Screeledge prefab receipt (six intrinsic gates plus visual); owner-pinned typed Prestige site receipts for Craggrove and Slatefield; guarded +1 then replay +0.",
+  "next": "Prepare the unsigned prefab review packet when the six intrinsic gates arrive; then the owner pins the prefab and two typed Prestige site receipts and the guarded writer runs +1 and replay +0.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node --test tests/civ-prefab-review-packet.test.mjs tests/civ-production-qualification-receipts.test.mjs tests/civ-qualified-production-writer.test.mjs (10/10)",
-    "node --test tests/civ-pack3-placement-owner.test.mjs (19/19); detached scratch with the adapter: civ-pack3-placement-owner and civ-prestige-lane-diagnostic (24/24)",
+    "Installed offline Chromium runs at Craggrove and Slatefield (bootstrap and new-process reopen), every walk stop within 0.3 and grounded",
     "scripts/ci/build-stage-cache-manifest.mjs --check: 1534 assets unchanged"
   ],
   "files": [
-    "tests/civ-production-qualification-receipts.test.mjs",
-    "tools/civilization/prestige-dev/deferred-road-pack3-owner.patch.gz",
-    "tools/civilization/prestige-dev/README.md",
-    "docs/developer-checkpoints/evidence/2026-12-18/screeledge-craggrove-v120-prestige/README.md"
+    "docs/developer-checkpoints/evidence/2026-12-18/screeledge-craggrove-v120-prestige/README.md",
+    "docs/developer-checkpoints/evidence/2026-12-18/screeledge-craggrove-v120-prestige/slatefield-8-18/receiver-report.json",
+    "docs/developer-checkpoints/evidence/2026-12-18/screeledge-craggrove-v120-prestige/harness/find-sites.mjs"
   ],
   "recovery": [
     "docs/developer-checkpoints/evidence/2026-12-18/screeledge-craggrove-v120-prestige/README.md",
