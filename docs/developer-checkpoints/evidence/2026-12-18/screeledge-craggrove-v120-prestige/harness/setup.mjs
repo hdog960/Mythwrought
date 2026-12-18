@@ -13,7 +13,10 @@ const sha = b => createHash('sha256').update(b).digest('hex');
 const digest = v => sha(JSON.stringify(v));
 const report = { receiver: R, canonical: C, label: 'prestige (detached receiver, developer-only)', timings: {} };
 const t = () => performance.now();
-const scope = { site: 'civ:surface-v1:167826651:9:8', seed: 167826651, generator: 'mythwrought-world-ascension-v120' };
+const region = (process.env.REGION ?? '9,8').split(',').map(Number);
+const scope = { site: 'civ:surface-v1:167826651:' + region.join(':'), seed: 167826651, generator: 'mythwrought-world-ascension-v120' };
+// The pristine before-image is the untouched world save; the native pair is read only for that world image.
+const nativeScope = { site: 'civ:surface-v1:167826651:9:8', seed: 167826651, generator: 'mythwrought-world-ascension-v120' };
 const canonicalId = 'r1:bathhouse:mountain:small:001';
 const sourceVersion = '72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954';
 const pose = { origin: [7356, 18, 6474], turns: 0 };
@@ -23,7 +26,7 @@ const archive = await readFile(C + '/docs/developer-checkpoints/evidence/2026-12
 assert.equal(sha(archive), '485cded643a14ce5e4aad96ff00741a314cddc68e87ec7772d0591b1a22f3d00');
 const { placement: nativePlacement } = JSON.parse(gunzipSync(archive));
 const { openVillagePlacementStage, consecutiveVillageRoadStages } = await imp('src/civilization/placement-stage.mjs');
-const before = openVillagePlacementStage(nativePlacement, scope).stage.before;
+const before = openVillagePlacementStage(nativePlacement, nativeScope).stage.before;
 assert.equal(JSON.parse(before.base[0]).edits.length, 0, 'before-image is not pristine');
 assert.equal(before.pack2[0], null);
 // The native stage stored its before without the (empty) pack3 owner; the Prestige receiver reads that owner too.
@@ -79,7 +82,7 @@ function clone() {
   assert.equal(world.base.generationProfile.generator, scope.generator);
   mountSettlementConstruction(world, port, owners);
   assert.equal(digest(readVillagePlacementSave(port, scope.seed, owners)), beforeSha256);
-  const site = discoverSettlementSite(world, 9, 8);
+  const site = discoverSettlementSite(world, ...region);
   assert.deepEqual([site.id, site.classification, site.biome], [scope.site, 'village', 'mountain']);
   return { world, port, site, read: () => readVillagePlacementSave(port, scope.seed, owners) };
 }

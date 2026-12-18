@@ -13,7 +13,7 @@ const archive = await readFile(PAIR);
 const { placement, paving } = JSON.parse(archive);
 const planBytes = await readFile(PLAN);
 const prestigePlan = JSON.parse(planBytes);
-const scope = { site: 'civ:surface-v1:167826651:9:8', seed: 167826651, generator: 'mythwrought-world-ascension-v120' };
+const scope = { site: 'civ:surface-v1:167826651:' + (process.env.REGION ?? '9,8').replace(',', ':'), seed: 167826651, generator: 'mythwrought-world-ascension-v120' };
 const { openVillagePlacementStage, consecutiveVillageRoadStages } = await imp('src/civilization/placement-stage.mjs');
 const placed = openVillagePlacementStage(placement, scope).stage, paved = openVillagePlacementStage(paving, scope).stage;
 assert.ok(consecutiveVillageRoadStages(placement, paving, scope));

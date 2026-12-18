@@ -1,6 +1,6 @@
-# Screeledge Switchback Stone Baths at pristine v120 Craggrove: Prestige plan, native mount and installed run
+# Screeledge Switchback Stone Baths at pristine v120 Craggrove and Slatefield: Prestige plans, native mounts and installed runs
 
-**Scope: one Prestige site, developer-only.** The detached Prestige receiver produced the plan and stage pair. The pair was installed with the existing scoped receiving path under isolated test authority. There is no owner signature, receipt, grant, catalog write or phone test. This evidence alone does not change the production catalog (213).
+**Scope: two distinct Prestige sites, developer-only.** The detached Prestige receiver produced the plan and stage pair. The pair was installed with the existing scoped receiving path under isolated test authority. There is no owner signature, receipt, grant, catalog write or phone test. This evidence alone does not change the production catalog (213).
 
 - Original: `r1:bathhouse:mountain:small:001`, source `72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954`, through the repo's seed180-mountain reviewed packet (Builder `adcdef73`).
 - Site: `civ:surface-v1:167826651:9:8` "Craggrove", `mythwrought-world-ascension-v120`, mountain village.
@@ -41,13 +41,21 @@ No page errors occurred.
 ## Commands
 ```sh
 REPO=<detached receiver + joint + grove + this patch> CANON=<checkout> node harness/scan.mjs SCAN.json
-REPO=… CANON=… node harness/place.mjs SCAN.json 7361,17,6494 OUT_DIR
+REPO=… CANON=… node harness/place.mjs SCAN.json 7361,17,6494 OUT_DIR   # REGION=8,18 for Slatefield
 REPO=<checkout> PAIR=OUT_DIR/stage-pair.json PLAN=OUT_DIR/plan.json node harness/prepare-browser.mjs INPUT.json
 ORIGIN=… PROFILE=<new> REPORT=boot.json REPO=<checkout> node harness/prestige-browser.mjs INPUT.json
 ORIGIN=… PROFILE=<same> REPORT=reopen.json REPO=<checkout> node harness/prestige-browser.mjs INPUT.json --reopen
 ```
 
+## Second distinct site: Slatefield (`civ:surface-v1:167826651:8:18`)
+- Native discovery over regions 0–18 of the same world (`harness/find-sites.mjs`) found three mountain villages: 8:18, 9:8 and 16:0.
+- Stock ordinary generation refuses 8:18 with `incomplete-settlement` (4 of 6 plots), so its pristine world is the stock state. Region 16:0 had no natural-approach pose (`region-16-0-stock-scanner.json.gz`).
+- Ten poses mounted at 8:18 with 0 cuts. The least footing is pose `[6521,18,14069]`, turn 0.
+- Plan `4725fe00759d4361f9da5d604bb82cd800c0a358ec8eca3cae954e0b55130714`: 0 cuts, 313 footing cells, no approach fill, 3 pavers.
+- Placement `f89b053d…`, paving `3aaac44d…`. An independent replay produced identical bytes. The preflight's only conflict is again `missing-reviewed-road-socket`.
+- Installed runs (`slatefield-8-18/`): walk 25/25 in and 24/24 out in both the bootstrap and the new-process offline reopen. The `bath-attendant` attends and is `restored` after reopen. The staffed bathing message appears, normal Save reports "World edits verified and saved", and the live save equals the staged image (`ad7dc739…`). 3/3 pavers, landmark kept, no page errors.
+
 ## Remaining for an admission
 - An owner-pinned prefab receipt, which is the first gate.
-- Owner-pinned typed Prestige site receipts carrying this plan digest and before-image digest.
-- A second, distinct generated mountain village site. Another pose, plan, receipt or before-image at Craggrove does not count as a second site.
+- Owner-pinned typed Prestige site receipts for Craggrove and Slatefield, carrying each plan digest and the shared before-image digest `0eae6fcb…`.
+- The guarded writer for +1, then a replay for +0. Further poses, plans, receipts or before-images at either site never add a site.
