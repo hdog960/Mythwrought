@@ -106,3 +106,36 @@ test('settlement evidence is counted separately and binds exact ordinary site cl
     { ...scope, runtimeDependenciesSha256: sha('changed world') }), false);
   assert.equal(assessOriginalProductionIntake({ entry, prefab: complete }).state, 'needs-prefab-receipt');
 });
+
+test('typed Prestige sites count as independent placements only with their own installed evidence', async () => {
+  const prefabReceipt = await open(prefab);
+  const prestige = { ...independent, placementAuthority: 'prestige', servicePath: 'ordinary',
+    prestigePlanSha256: sha('example prestige plan'), prestigeBeforeSha256: sha('example prestige before image') };
+  const installed = assertionRefs('bearing', 'road', 'gameplay', 'settingsSave', 'offlineRecovery');
+  const placed = await open({ ...site, scope: prestige, evidence: installed });
+  const eastern = await open(site);
+  const result = assessOriginalProductionIntake({ entry, prefab: prefabReceipt, sites: [eastern, placed], expectedScopes: [scope, prestige] });
+  assert.equal(result.state, 'ready-for-owner-write');
+  assert.deepEqual(result.siteReceiptSha256, [eastern.sha256, placed.sha256]);
+  // Two Prestige sites with their own installed play also satisfy the class; one alone does not.
+  const second = { ...prestige, site: 'civ:surface-v1:19:5:4', origin: [2600, 12, 2760], placementSha256: sha('third placement'),
+    pavingSha256: sha('third paving'), baselineSha256: sha('third baseline'), prestigePlanSha256: sha('second prestige plan') };
+  const both = [placed, await open({ ...site, scope: second, evidence: installed })];
+  assert.equal(assessOriginalProductionIntake({ entry, prefab: prefabReceipt, sites: both, expectedScopes: [prestige, second] }).state,
+    'ready-for-owner-write');
+  assert.deepEqual(assessOriginalProductionIntake({ entry, prefab: prefabReceipt, sites: [placed], expectedScopes: [prestige] }), {
+    state: 'needs-site-evidence', missing: [{ classification: 'town', check: 'independent-ordinary-placement', count: 1 }] });
+  // A Prestige receipt cannot omit play, Save or recovery, an untyped plan, or an unverified service path.
+  await assert.rejects(open({ ...site, scope: prestige, evidence: assertionRefs('bearing', 'road') }), /missing/);
+  await assert.rejects(open({ ...site, scope: prestige, evidence: assertionRefs('bearing', 'road', 'gameplay', 'settingsSave') }), /missing/);
+  const { prestigePlanSha256: _, ...untyped } = prestige;
+  await assert.rejects(open({ ...site, scope: untyped, evidence: installed }), /Invalid qualification receipt scope/);
+  await assert.rejects(open({ ...site, scope: { ...prestige, servicePath: 'unverified' }, evidence: installed }), /Invalid qualification receipt scope/);
+  // Prestige fields cannot be attached to ordinary or reviewed-site claims, and a changed plan is a different site.
+  await assert.rejects(open({ ...site, scope: { ...scope, prestigePlanSha256: sha('x'), prestigeBeforeSha256: sha('y') } }),
+    /Invalid qualification receipt scope/);
+  assert.throws(() => assessOriginalProductionIntake({ entry, prefab: prefabReceipt, sites: [eastern, placed],
+    expectedScopes: [scope, { ...prestige, prestigePlanSha256: sha('other plan') }] }), /differs/);
+  // Reviewed-site evidence still earns nothing, and the prefab receipt is still required first.
+  assert.equal(assessOriginalProductionIntake({ entry, prefab: null, sites: [], expectedScopes: [] }).state, 'needs-prefab-receipt');
+});

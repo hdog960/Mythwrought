@@ -1,0 +1,27 @@
+{
+  "schema": "mythwrought.prefab-review-manifest.v1",
+  "candidates": [
+    {
+      "canonicalId": "r1:tavern:desert:medium:001",
+      "sourceVersion": "7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9",
+      "role": "staffed-tavern-ledger",
+      "placement": "tests/fixtures/civilization/control-placements/saffroncup.json",
+      "payload": "assets/civilization/seed19-town/7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9.json.gz",
+      "closure": ["src/civilization/ordinary-saffroncup-publican.mjs", "src/civilization/saffroncup-town-identity.mjs",
+        "src/civilization/saffroncup-stock-terms.mjs", "src/civilization/stock-settlement-commerce.mjs",
+        "src/civilization/settlement-materializer.mjs", "src/civilization/settlement-catalog-offer.mjs"],
+      "artifact": "docs/developer-checkpoints/evidence/2026-12-17/saffroncup-general/prefab-evidence.json",
+      "artifactSha256": "e45701a547fb286831be3ab8fba8778d8e64b903f86f1798fca18d6e78c263ae"
+    },
+    {
+      "canonicalId": "r2:temple:temperate:small:03",
+      "sourceVersion": "8ed1cf1ba89fe17bfbdbb3d881bebc6df0e2b13f78c50b3df3d8504bade3edf1",
+      "role": "verdant-covenant-shrine",
+      "placement": "tests/fixtures/civilization/control-placements/pearvesper.json",
+      "payload": "assets/civilization/seed180-brookmere/8ed1cf1ba89fe17bfbdbb3d881bebc6df0e2b13f78c50b3df3d8504bade3edf1.json.gz",
+      "dependencies": "recorded",
+      "artifact": "docs/developer-checkpoints/evidence/2026-12-17/pearvesper-general/prefab-witness.json",
+      "artifactSha256": "5d2df2335c2ff94489060c3315fde9d763db17ac55584c4346ce519149e845ec"
+    }
+  ]
+}

@@ -26,8 +26,16 @@ function generatedSite(scope) {
     hasDigests(scope, ['baselineSha256', 'runtimeDependenciesSha256']);
 }
 
+// A Prestige site is a direct placement by the detached Prestige receiver of the exact original. It carries the
+// receiver's typed plan and before-image digests and must always include its own installed play, Save and recovery.
+const prestigeSite = scope => scope.placementAuthority === 'prestige' && scope.servicePath === 'ordinary' &&
+  hasDigests(scope, ['prestigePlanSha256', 'prestigeBeforeSha256']);
+
 function sitePlacement(scope) {
-  return ['ordinary', 'reviewed-site'].includes(scope.placementAuthority) &&
+  if (scope.placementAuthority === 'prestige' && !prestigeSite(scope)) return false;
+  if (scope.placementAuthority !== 'prestige' && (scope.prestigePlanSha256 !== undefined || scope.prestigeBeforeSha256 !== undefined))
+    return false;
+  return ['ordinary', 'reviewed-site', 'prestige'].includes(scope.placementAuthority) &&
     ['ordinary', 'reviewed-site', 'unverified'].includes(scope.servicePath) &&
     Array.isArray(scope.origin) && scope.origin.length === 3 && scope.origin.every(Number.isSafeInteger) &&
     [0, 1, 2, 3].includes(scope.turns) && hasDigests(scope, ['placementSha256', 'pavingSha256']);
@@ -40,7 +48,8 @@ function requirements(receipt) {
       return { required: prefabChecks, optional: [] };
     case 'site':
       if (!buildingSubject(receipt.subject) || !generatedSite(receipt.scope) || !sitePlacement(receipt.scope)) break;
-      return { required: physicalChecks, optional: installedChecks };
+      return prestigeSite(receipt.scope) ? { required: [...physicalChecks, ...installedChecks], optional: [] } :
+        { required: physicalChecks, optional: installedChecks };
     case 'settlement':
       if (!generatedSite(receipt.scope) || receipt.subject !== undefined ||
           !Array.isArray(receipt.includedSiteReceiptSha256) || receipt.includedSiteReceiptSha256.length === 0 ||
@@ -100,11 +109,13 @@ function sameSubject(a, b) {
 
 function sameSitePlacement(a, b) {
   return ['site', 'seed', 'generator', 'classification', 'biome', 'turns', 'baselineSha256', 'runtimeDependenciesSha256',
-    'placementSha256', 'pavingSha256', 'placementAuthority', 'servicePath'].every(field => a[field] === b?.[field]) &&
+    'placementSha256', 'pavingSha256', 'placementAuthority', 'servicePath', 'prestigePlanSha256', 'prestigeBeforeSha256']
+    .every(field => a[field] === b?.[field]) &&
     a.origin.every((value, axis) => value === b?.origin?.[axis]);
 }
 
-/** A building intake cannot use a settlement receipt or a reviewed-site extension as ordinary proof. */
+/** A building intake cannot use a settlement receipt or a reviewed-site extension as ordinary proof. Typed Prestige
+ * sites count as independent placements only with their own complete installed evidence. */
 export function assessOriginalProductionIntake({ entry, existing, prefab, sites = [], expectedScopes = [] }) {
   if (!Array.isArray(entry.classes) || entry.classes.length === 0 ||
       entry.classes.some(classification => !classes.includes(classification)) ||
@@ -126,7 +137,7 @@ export function assessOriginalProductionIntake({ entry, existing, prefab, sites 
     !expectedScopes.some(expected => sameSitePlacement(site.scope, expected))))
     throw Error('Site evidence differs from the reviewed original or requested class');
 
-  const placement = sites.filter(site => site.scope.placementAuthority === 'ordinary');
+  const placement = sites.filter(site => site.scope.placementAuthority === 'ordinary' || prestigeSite(site.scope));
   const installed = placement.filter(site => site.scope.servicePath === 'ordinary' &&
     installedChecks.every(check => Object.hasOwn(site.evidence, check)));
   const missing = entry.classes.flatMap(classification => {
