@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "5b86c88bff761b7c1d27dad936aced6919a662a5",
+  "head": "a540599e183782862d67d0ccb3f7823fc042f027",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Prestige developer-only verification",
-  "session": "business-20261215-alpha-88692bd7-1308-01",
-  "operator": "business",
-  "done": "Checked in the detached fill protection code layer and a minimal verification summary. A corrected original Desert Village case passed native placement, walking through the exact doorway in both directions, normal Save and an independent offline reopen. Six prior lots and their 493 pavers were preserved.",
-  "blocker": "The existing general approval for this original already covers its Desert Village placement contract. This verification earns no catalog delta.",
-  "remaining": "Keep use of the developer layer detached while validating a fresh natural hillside parcel with a reviewed road tie.",
-  "next": "Give Residential a bounded v120 natural parcel and grounded road anchor for the real uphill cut and one-block support test.",
+  "phase": "Typed Prestige catalog intake (temporary Claude publisher)",
+  "session": "claude-20261218-publisher-01",
+  "operator": "personal",
+  "done": "Guarded intake now accepts typed Prestige sites: placementAuthority prestige with prestigePlanSha256 and prestigeBeforeSha256, an ordinary service path and required bearing, road, gameplay, normal Save and offline recovery. They count as independent placements beside ordinary sites; reviewed-site still earns nothing; the owner-pinned prefab receipt stays first. Added the unsigned prefab owner-review packet preparer with Pearvesper and Saffroncup controls. Production approvals unchanged at 213.",
+  "blocker": "No subject-bound Screeledge prefab artifact exists in the repository; the frozen Builder adcdef73 is not in this checkout, so the prefab receipt cannot be prepared or pinned.",
+  "remaining": "First genuine Prestige admission: Screeledge Switchback Stone Baths r1:bathhouse:mountain:small:001, source 72b718a2. Needs its subject-bound seven-gate prefab artifact (Duet six intrinsic checks at Builder adcdef73 plus the live visual capture), an owner-pinned prefab receipt, then Prestige placements with installed play, Save and cold reopen, then guarded +1 and replay +0.",
+  "next": "Obtain the Screeledge six-gate artifact from Duet, run tools/civilization/prepare-prefab-review-packet.mjs, have the receiving owner pin the receipt, then place by the detached Prestige receiver and qualify installed sites.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Detached patch apply and syntax checks",
-    "Terrain preparation protection tests",
-    "All 1534 offline assets matched the existing sealed manifest"
+    "node --test tests/civ-prefab-review-packet.test.mjs tests/civ-production-qualification-receipts.test.mjs tests/civ-qualified-production-writer.test.mjs (9/9)",
+    "scripts/ci/build-stage-cache-manifest.mjs --check: 1534 assets unchanged"
   ],
   "files": [
-    "tools/civilization/prestige-dev/README.md",
-    "tools/civilization/prestige-dev/SHA256SUMS",
-    "tools/civilization/prestige-dev/suppressed-grove-fill.patch.gz"
+    "tools/civilization/production-qualification-receipts.mjs",
+    "tests/civ-production-qualification-receipts.test.mjs",
+    "tools/civilization/prepare-prefab-review-packet.mjs",
+    "tests/civ-prefab-review-packet.test.mjs",
+    "tests/fixtures/civilization/prefab-review-controls.json"
   ],
   "recovery": [
-    "tools/civilization/prestige-dev/suppressed-grove-fill.patch.gz"
+    "tools/civilization/production-qualification-receipts.mjs",
+    "tools/civilization/prepare-prefab-review-packet.mjs"
   ]
 }
