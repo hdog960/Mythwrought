@@ -14,3 +14,16 @@ The detached entry point is `preflightPrestigeParcels`. It compares reviewed sit
 The retained native witness covered the stock-approved 011 source in a controlled terrain scenario. The seven-node connection with five ordered pavers verified its exact door after native reopen. The rotation control used test-only orientation metadata. The runtime catalog, save formats and release package retained their previous bytes during this checkpoint.
 
 Decoded patch SHA-256 `a06159763910cbe7ce1859f40c239f906521c2a63a26fe4b7881b49146adf223`.
+
+## Suppressed grove fill protection
+
+The supplemental developer patch applies in the detached checkout after the joint layer at Business checkpoint `fc866827a5bd63e5b5b76d8d80361b9eb727e12f`.
+
+```sh
+gzip -dc "$PRESTIGE_DEV/suppressed-grove-fill.patch.gz" | git -C "$PRESTIGE_SCRATCH" apply --check
+gzip -dc "$PRESTIGE_DEV/suppressed-grove-fill.patch.gz" | git -C "$PRESTIGE_SCRATCH" apply
+```
+
+The fill guard recognizes an ordinary grove cell that the live Desert profile suppresses. Visible trees, named features, saved edits and protected neighbors still refuse. Use the reviewed production overlay builder with the active production catalog to retain authored material variants.
+
+One detached Desert Village placement preserved six existing lots and all 493 existing pavers. Native material and doorway checks passed. Stock movement through the doorway in both directions, Settings Save and an independent offline reopen also passed. The original already held the same Village catalog eligibility.
