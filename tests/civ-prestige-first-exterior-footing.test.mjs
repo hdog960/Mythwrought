@@ -13,9 +13,11 @@ import { mountSettlementConstruction } from '../src/civilization/settlement-mate
 import { preparePrestigeSettlement, prestigeProposalKind } from '../src/civilization/settlement-prestige.mjs';
 import { preflightPrestigeParcels } from '../src/civilization/settlement-prestige-preflight.mjs';
 import { discoverProceduralSettlementSite, settlementCellProtected } from '../src/civilization/site-discovery.mjs';
-import { prepareTownRoad, VILLAGE_ROAD_PAVING_ID } from '../src/civilization/village-road.mjs';
+import { groundCell } from '../src/block-packs/pack-2/ground.mjs';
+import { verifyPavedVillageConnections } from '../src/civilization/village-connection.mjs';
+import { paveVillageRoad, prepareTownRoad, VILLAGE_ROAD_PAVING_ID } from '../src/civilization/village-road.mjs';
 import { createMountainV8CandidateWorld } from '../src/manual-biomes/mountain-v8-new-world-admission.mjs';
-import { openM2World, planM2WorldChoice } from '../src/manual-biomes/m2-runtime-bridge.mjs';
+import { openM2World, planM2WorldChoice, saveM2World } from '../src/manual-biomes/m2-runtime-bridge.mjs';
 import { BLOCK } from '../src/voxel.mjs';
 import { storageForVillageImage } from '../tools/civilization/village-plot-replay.mjs';
 import { at, openPlain, openPreflight, parcel, row, straight } from './helpers/prestige-road-fixture.mjs';
@@ -144,4 +146,57 @@ test('tracked level-road fixture keeps its prior reviewed proposal with no deriv
   assert.deepEqual(result.proposal.road, road);
   assert.equal(result.candidates[0].firstExteriorSupportAdvisory, undefined);
   assert.equal(opened.image(), before);
+});
+
+test('controlled native retained socket stages the one tread, walks both ways after reopen, and refuses reserved support', async () => {
+  const { request, scope, before } = await sharedNativeFixture();
+  const initial = storageForVillageImage(seed, JSON.parse(before));
+  const { world, source } = openM2World(initial, planM2WorldChoice(String(seed)));
+  assert.equal(source, 'primary');
+  mountSettlementConstruction(world, initial, { includePack3: true, allowCompactPack1: true });
+  // Controlled retained paver in a disposable copy of the stock terrain.
+  // It is present before the receiving request, with no deferred/new road.
+  const end = approach.at(-1), floor = [end[0], end[1] - 1, end[2]];
+  const oldBlock = world.get(...floor);
+  assert.notEqual(oldBlock, BLOCK.AIR);
+  const paver = groundCell(VILLAGE_ROAD_PAVING_ID);
+  assert.ok(paveVillageRoad(world, [{ at: floor, prior: oldBlock, state: paver }]));
+  assert.ok(saveM2World(initial, world).ok);
+  const snapshot=()=>JSON.stringify(readVillagePlacementSave(initial,seed,{includePack3:true}));
+  const beforeImage=snapshot(), pack2=JSON.stringify(world.pack2Snapshot());
+  const natural=[[support[0],11,support[2]],...approach.slice(1)];
+  const {road:_noNewRoad,...priorProposal}=request.proposal;
+  const proposal={...priorProposal,beforeSha256:hash(beforeImage),approach:natural};
+  const reservedAt=(...at)=>Boolean(settlementCellProtected(world,...at)||world.getPack2State(...at));
+  const inputs={...request,world,storage:initial,proposal,reservedAt};
+  const staged=await preparePrestigeSettlement(inputs);
+  assert.equal(staged.ok,true,JSON.stringify(staged));
+  assert.equal(staged.paving,undefined);
+  const plan=JSON.parse(staged.planBytes);
+  assert.deepEqual(plan.derivedApproachFill,[exactRow]);
+  assert.deepEqual(plan.approaches[0].slice(-approach.length),approach);
+  assert.deepEqual(proposal.approach,natural);
+  const {stage}=openVillagePlacementStage(staged.placement,scope);
+  const pavers=image=>JSON.parse(image.pack2[0]).cells.filter(row=>row[3]===VILLAGE_ROAD_PAVING_ID);
+  assert.deepEqual(pavers(stage.before),pavers(stage.staged));
+  assert.equal(JSON.stringify(stage.before),beforeImage);
+  const beforeWrites=new Map(JSON.parse(stage.before.base[0]).edits.filter(([x,,z])=>!inFootprint(x,z)).map(row=>[row.slice(0,3).join(','),row]));
+  const afterWrites=new Map(JSON.parse(stage.staged.base[0]).edits.filter(([x,,z])=>!inFootprint(x,z)).map(row=>[row.slice(0,3).join(','),row]));
+  assert.deepEqual([...new Set([...beforeWrites.keys(),...afterWrites.keys()])]
+    .filter(key=>JSON.stringify(beforeWrites.get(key))!==JSON.stringify(afterWrites.get(key)))
+    .map(key=>afterWrites.get(key)),[[...support,BLOCK.STONE]]);
+  const coldStorage=storageForVillageImage(seed,stage.staged);
+  const cold=openM2World(coldStorage,planM2WorldChoice(String(seed)));
+  assert.equal(cold.source,'primary');
+  mountSettlementConstruction(cold.world,coldStorage,{includePack3:true,allowCompactPack1:true});
+  assert.equal(cold.world.get(...support),BLOCK.STONE);
+  assert.deepEqual(cold.world.getPack2State(...floor),paver);
+  assert.equal(verifyPavedVillageConnections(cold.world,[plan.approaches[0].slice(-approach.length)]).ok,true);
+  const refused=await preparePrestigeSettlement({...inputs,reservedAt:(...at)=>reservedAt(...at)||
+    at.every((n,i)=>n===support[i])});
+  assert.equal(refused.state,'blocked-entry');
+  assert.equal(refused.placement,undefined);
+  assert.equal(world.get(...support),BLOCK.AIR);
+  assert.equal(JSON.stringify(world.pack2Snapshot()),pack2);
+  assert.equal(snapshot(),beforeImage);
 });

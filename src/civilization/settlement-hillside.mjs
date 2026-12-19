@@ -1,4 +1,4 @@
-import { derivePrestigeFirstExteriorFooting } from './settlement-first-exterior-footing.mjs';
+import { derivePrestigeFirstExteriorFooting, retainedFirstTreadLane } from './settlement-first-exterior-footing.mjs';
 import { hasExactPrestigeApproachFill, projectPrestigeApproachFill } from './prestige-approach-fill.mjs';
 import { matchesPrestigePavedRoute } from './prestige-paved-route.mjs';
 import { pavingProtection } from './prestige-road-detour.mjs';
@@ -13,7 +13,7 @@ import { maxSettlementFootprintCuts } from './settlement-footprint-cuts.mjs';
 import { readSettlementPlotBearing, settlementBiomeAt, settlementCellProtected } from './site-discovery.mjs';
 import { inspectTerrainPreparationCell } from './terrain-preparation-protection.mjs';
 import { isSharedYardEdge, proveSoftYardBorder, softMarginGeometry } from './prestige-soft-border.mjs';
-import { hasWalkableSettlementEntrance } from './village-connection.mjs';
+import { hasWalkableSettlementEntrance, verifyPavedVillageConnections } from './village-connection.mjs';
 import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
 
 const issued = new WeakMap();
@@ -357,7 +357,25 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
       derivedApproachFill = true;
     }
   }
-  const checkedApproach = recessLanding ? [lip, ...approach] : approach;
+  let visibleApproach = approach;
+  if (prestige && !deferredRoad && pavedRoute === undefined && requestedApproachFill === undefined &&
+      !recessLanding && !groundedLane(view, approach, threshold)) {
+    const adjusted = retainedFirstTreadLane(world, approach, threshold);
+    if (adjusted) {
+      // No pavement proposal or write. This single immutable endpoint is
+      // already authenticated above by the native retained-paver branch.
+      const support = derivePrestigeFirstExteriorFooting({ world, view, site, approach: adjusted,
+        road: { route: [terminal], cells: [] }, inFootprint: local, reservedAt, knownEmptyOwners, cuts });
+      if (support && groundedLane(support.view, adjusted, threshold) &&
+          verifyPavedVillageConnections(support.view, [adjusted]).ok) {
+        visibleApproach = adjusted;
+        approachFill = support.rows;
+        view = support.view;
+        derivedApproachFill = true;
+      }
+    }
+  }
+  const checkedApproach = recessLanding ? [lip, ...visibleApproach] : visibleApproach;
   const ports = exactPorts(view, site, bounds, threshold, checkedApproach, reservedAt, occupied);
   if (deferredRoad === undefined && !prestige) {
     for (const [px, py, pz] of floors.map(toWorld)) {
@@ -371,7 +389,7 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
     canUseEntrance: () => true, canConnectRoad: () => true } : ports);
   const inspected = preflight && { bounds, groundPlanComplete: plan?.ok === true, conflicts,
     terrain: { cuts: [...proposedCuts.values()], foundation: plan?.foundation ?? [] },
-    readOnlyPath: approach, entrance: plan?.entrances?.[0], mountCells: [...authoredCells.values()],
+    readOnlyPath: visibleApproach, entrance: plan?.entrances?.[0], mountCells: [...authoredCells.values()],
     ...(derivedApproachFill && { derivedApproachFill: structuredClone(approachFill) }),
     ...(recessLanding && { recessLanding: structuredClone(recessLanding) }) };
   if (!plan?.ok) {
@@ -427,7 +445,7 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
       record(fail('foundation-budget'), 'placement')) return fail('foundation-budget');
   if (preflight) return conflicts.length ? { ...fail(conflicts[0].reason), inspection: inspected } :
     { ok: true, inspection: inspected };
-  const mountedApproach = recessed ? [lip, ...approach] : approach;
+  const mountedApproach = recessed ? [lip, ...visibleApproach] : visibleApproach;
   const candidate = Object.freeze({ plan, approaches: [structuredClone(mountedApproach)], approachFill: structuredClone(approachFill ?? []), hillside: true });
   issued.set(candidate, { source: JSON.stringify(blueprint), floorFeet: blueprint.walkable.map(toWorld),
     inputs: { site, catalog, blueprint: structuredClone(blueprint),
