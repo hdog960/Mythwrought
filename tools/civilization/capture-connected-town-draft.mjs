@@ -6,7 +6,7 @@ const sha = value => createHash('sha256').update(value).digest('hex');
 
 // NTFS and other hard-link-capable filesystems: close and flush a private
 // same-directory file, then link to the destination, atomically and no-clobber.
-function publishExclusive(path, text) {
+export function publishExclusive(path, text) {
   const temporary = path + '.' + randomUUID() + '.tmp';
   const fd = openSync(temporary, 'wx');
   try {

@@ -29,7 +29,8 @@ import { loadRegionalVillageCandidates } from './regional-village-candidates.mjs
 import { storageForVillageImage } from './village-plot-replay.mjs';
 import { verifyMountedCohortServices } from './mounted-cohort-services.mjs';
 import { bindPendingTownCapture, createTownRoadDiagnosticCapture, openPendingTownCaptureContext } from './capture-town-road-diagnostic.mjs';
-import { createConnectedTownDraftCapture } from './capture-connected-town-draft.mjs';
+import { captureFunctionalApproaches } from './capture-functional-approaches.mjs';
+import { createConnectedTownDraftCapture, publishExclusive } from './capture-connected-town-draft.mjs';
 import { readVillagePlacementSave } from '../../src/civilization/placement-save-repair.mjs';
 
 const [output, biome = 'desert', limitText = '2', cohortStartText = '0', populationFlag, ...flags] = process.argv.slice(2);
@@ -59,6 +60,8 @@ const retryDisconnectedTownPlot = flags.includes('--town-disconnected-plot');
 const populationBeforeInfill = flags.includes('--population-before-infill');
 const retryCityResidentialReservations = flags.includes('--city-residential-reservations');
 const surveyOuterCityHousing = flags.includes('--city-outer-housing');
+const functionalFlag = flags.find(flag => flag.startsWith('--capture-functional-approaches='));
+const functionalPath = functionalFlag?.slice('--capture-functional-approaches='.length);
 const connectedDraftFlag = flags.find(flag => flag.startsWith('--capture-connected-town-draft='));
 const connectedDraftPath = connectedDraftFlag?.slice('--capture-connected-town-draft='.length);
 const pathKey = value => process.platform === 'win32' ? resolve(value).toLowerCase() : resolve(value);
@@ -107,7 +110,11 @@ assert.ok(output && biomes.includes(biome) && Number.isSafeInteger(limit) && lim
     useProduction && classification === 'town' && selectedRegion && generatorFlag && limit === 1 &&
     [output, captureTownRoadPath].filter(Boolean).every(path =>
       ![connectedDraftPath, connectedDraftPath + '.refusal.json'].map(pathKey).includes(pathKey(path)))) &&
-  flags.length === Number(Boolean(connectedDraftFlag)) + Number(Boolean(provenanceFlag)) + Number(Boolean(captureTownRoadFlag)) + Number(Boolean(countFlag)) + Number(Boolean(classFlag)) + Number(Boolean(seedFlag)) + Number(Boolean(regionFlag)) +
+  (!functionalFlag || functionalPath?.endsWith('.functional-approaches.json') && useProduction &&
+    selectedRegion && generatorFlag && limit === 1 &&
+    [output, output + '.1.stages.json', captureTownRoadPath, connectedDraftPath, connectedDraftPath && connectedDraftPath + '.refusal.json']
+      .filter(Boolean).every(path => pathKey(path) !== pathKey(functionalPath))) &&
+  flags.length === Number(Boolean(functionalFlag)) + Number(Boolean(connectedDraftFlag)) + Number(Boolean(provenanceFlag)) + Number(Boolean(captureTownRoadFlag)) + Number(Boolean(countFlag)) + Number(Boolean(classFlag)) + Number(Boolean(seedFlag)) + Number(Boolean(regionFlag)) +
     Number(Boolean(clearingFlag)) + Number(Boolean(townSiteFlag)) + Number(Boolean(citySiteFlag)) + Number(Boolean(builderFlag)) + Number(Boolean(innFlag)) +
     Number(Boolean(stableFlag)) + Number(Boolean(barnFlag)) + Number(Boolean(bathFlag)) +
     Number(Boolean(generatorFlag)) + Number(Boolean(exactLayoutFlag)) + Number(surveyForestDistricts) +
@@ -161,7 +168,7 @@ const production = usesProductionCatalog ? await openOrdinaryDesertProduction({
     const payload = await readFile(new URL(asset, assets));
     if (connectedDraftFlag && asset === 'ordinary-desert-production/production-approvals.json.gz')
       connectedDraftPackedApprovalsSha256 = sha(payload);
-    if (provenanceFlag && asset === 'ordinary-desert-production/production-approvals.json.gz')
+    if ((provenanceFlag || functionalFlag) && asset === 'ordinary-desert-production/production-approvals.json.gz')
       effectiveApprovalBytes = gunzipSync(payload,{maxOutputLength:4_000_000});
     return new Response(payload);
   },
@@ -519,7 +526,19 @@ for (const seed of seeds) {
     rows.push(row);
     console.log(JSON.stringify({ stage: 'finished', seed, site: site.id, state: row.state, milliseconds: row.nativeMilliseconds,
       plots: row.plots?.length ?? row.plotsFound, originalBuildingCount, reason: row.reason }));
-    if (survey.ok) await writeFile(output + '.' + rows.length + '.stages.json', JSON.stringify(draft), { flag: 'wx' });
+    if (survey.ok) {
+      await writeFile(output + '.' + rows.length + '.stages.json', JSON.stringify(draft), { flag: 'wx' });
+      if (functionalPath) {
+        const captured = captureFunctionalApproaches({survey,draft,beforeStorage:storage,scope:{site:site.id,seed,generator},
+          catalog,catalogSha256: effectiveApprovalBytes && sha(effectiveApprovalBytes),allowCompactPack1,
+          mode: exactLayout ? 'exact-approved-input-replay' : 'fresh-stock'});
+        if (captured.ok) {
+          const text=JSON.stringify(captured.evidence) + '\n';
+          assert.ok(Buffer.byteLength(text)<=8_388_608,'Functional approaches diagnostic exceeds 8 MiB');
+          publishExclusive(functionalPath,text);
+        } else console.error('Functional approaches not captured:',JSON.stringify(captured));
+      }
+    }
   }
   assert.equal(JSON.stringify(world.save()), before);
   assert.equal(JSON.stringify(world.pack2Snapshot()), priorPack2);
