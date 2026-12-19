@@ -5,10 +5,10 @@ import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
 import { groundCell } from '../src/block-packs/pack-2/ground.mjs';
 import { openOrdinaryDesertProduction } from '../src/civilization/ordinary-desert-production.mjs';
-import { encodeVillagePlacementStage, openVillagePlacementStage, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
+import { consecutiveVillageRoadStages, encodeVillagePlacementStage, openVillagePlacementStage, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
 import { mountSettlementConstruction } from '../src/civilization/settlement-materializer.mjs';
 import { readVillagePlacementSave } from '../src/civilization/placement-save-repair.mjs';
-import { discoverProceduralSettlementSite, readSettlementPlotBearing, settlementCellProtected } from '../src/civilization/site-discovery.mjs';
+import { discoverProceduralSettlementSite, proceduralSettlementSites, readSettlementPlotBearing, settlementCellProtected } from '../src/civilization/site-discovery.mjs';
 import { paveVillageRoad, VILLAGE_ROAD_PAVING_ID } from '../src/civilization/village-road.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../src/manual-biomes/m2-runtime-bridge.mjs';
 import { rankRoadReadyParcels } from '../tools/civilization/rank-road-ready-parcels.mjs';
@@ -140,4 +140,108 @@ test('stock road ranker: archived ordinary no-fit and labeled synthetic good rem
     }
     assert.deepEqual([terrainOwners(world), sha(JSON.stringify(storageImage()))], before);
   });
+});
+
+test('retained-road ranker: exact archived v120 Desert Town center authenticated from pristine before', async t => {
+  const { catalog, restoreFetch } = await loadCatalog();
+  t.after(restoreFetch);
+  const { placement, paving, scope } = await readArchive(
+    '2026-12-17/saffroncup-ordinary-town/native-stages.json.gz',
+    'df0c9d024ad75852448f30cee8da7f59e45166e8ecbe3b7c63dfab5307982942');
+  assert.deepEqual(scope, { seed: 2131249359, site: 'civ:surface-v1:2131249359:-3:-2',
+    generator: 'mythwrought-world-ascension-v120' });
+  const { stage: original } = openVillagePlacementStage(placement, scope);
+  const { stage: roads } = openVillagePlacementStage(paving, scope);
+  assert.equal(roads.road.length, 874);
+  assert.equal(JSON.parse(original.before.base[0]).edits.length, 0);
+  const originalWorld = openM2World(storageForVillageImage(scope.seed, original.before),
+    planM2WorldChoice(String(scope.seed)));
+  assert.equal(originalWorld.source, 'primary');
+  const site = discoverProceduralSettlementSite(originalWorld.world, -3, -2);
+  assert.deepEqual([site.id, site.classification, site.biome, site.center],
+    [scope.site, 'town', 'desert', [-1957,9,-1172]]);
+
+  await inspectSavedVillageStage(paving, async world => {
+    const before = terrainOwners(world);
+    assert.ok(JSON.parse(roads.staged.base[0]).edits.length > 0);
+    const live = [...proceduralSettlementSites(world, -3, -2)];
+    assert.ok(live.some(candidate => candidate.id === site.id &&
+      candidate.classification === 'town' && candidate.biome === 'desert'));
+    assert.ok(live.every(candidate => JSON.stringify(candidate.center) !== JSON.stringify(site.center)));
+
+    const boxes = roads.plots.map(({ canonicalId, sourceVersion, origin: [x,,z], turns }) => {
+      const entry = catalog.get(canonicalId);
+      assert.equal(entry.sourceVersion, sourceVersion);
+      const { dimensions: [w,,d], setbacks: s } = entry.placement;
+      const [fw,fd] = turns % 2 ? [d,w] : [w,d];
+      return [x-s,x+fw+s,z-s,z+fd+s];
+    });
+    const canonicalId = 'r1:house:desert:small:001';
+    const args = { world, site, catalog, canonicalId, sourceVersion: catalog.get(canonicalId).sourceVersion,
+      placement, paving, expectedPlacementSha256: 'b357ba3391f567679315d865c4d631cca9eed6837845c4d97a8390faa08c0f13',
+      expectedPavingSha256: '14e88e28dc3ffcbf07cf207c978173558e30165827b99ca3d869beabcab29735',
+      near: [-1871,-1070], maxSockets: 1, maxPoses: 3, maxResolved: 1, maxColumns: 256,
+      reservedAt: (x,y,z) => Boolean(settlementCellProtected(world,x,y,z) || world.getPack2State(x,y,z) ||
+        boxes.some(([a,b,c,d]) => x>=a && x<b && z>=c && z<d)) };
+    const run = async (state, changes) => {
+      const result = await rankRoadReadyParcels({ ...args, ...changes });
+      if (state) assert.equal(result.state, state);
+      assert.equal(result.grantsPlacementAuthority, false);
+      assert.equal(result.reviewOnly, true);
+      assert.equal(terrainOwners(world), before);
+      return result;
+    };
+
+    await t.test('authenticated exact before center reaches bounded ranking', async () => {
+      const result = await run();
+      assert.equal(result.nativeSiteBasis, 'trusted-pristine-before');
+      assert.equal(result.counts.sockets, 1);
+      assert.equal(result.counts.projected, 3);
+      assert.ok(result.counts.columnReads > 0 && result.counts.columnReads <= 256);
+    });
+
+    await t.test('unchanged exact live center still takes the original branch', async () => {
+      const current = live.find(candidate => candidate.id === site.id &&
+        candidate.classification === 'town' && candidate.biome === 'desert');
+      const result = await run(undefined, { site: current });
+      assert.equal(result.nativeSiteBasis, 'live-center');
+      assert.equal(result.counts.sockets, 1);
+    });
+
+    await t.test('wrong independent pins or mismatched native site attributes are refused', async () => {
+      for (const key of ['expectedPlacementSha256', 'expectedPavingSha256'])
+        await run('invalid-road-scout-input', { [key]: absentSha });
+      for (const changes of [{ center: [site.center[0]+1,...site.center.slice(1)] },
+        { classification: 'city' }, { biome: 'snow' }])
+        await run('unverified-native-site', { site: { ...site, ...changes } });
+    });
+
+    await t.test('valid consecutive test stages do not make a dirty before pristine', async () => {
+      // Negative-only variants. Re-encode against the same staged image and
+      // verify the chain before testing the fallback; this is no site evidence.
+      const edited = JSON.parse(original.before.base[0]);
+      edited.edits = JSON.parse(original.staged.base[0]).edits.slice(0, 1);
+      assert.equal(edited.edits.length, 1);
+      const dirtyEdit = { ...original.before, base: [JSON.stringify(edited), ...original.before.base.slice(1)] };
+      const dirtyOwner = { ...original.before, pack2: roads.staged.pack2 };
+      assert.ok(dirtyOwner.pack2.some(value => value !== null));
+      for (const image of [dirtyEdit, dirtyOwner]) {
+        const altered = encodeVillagePlacementStage({ ...scope, plans: original.plots,
+          before: image, staged: original.staged });
+        assert.ok(consecutiveVillageRoadStages(altered, paving, scope));
+        await run('unverified-native-site', { placement: altered, expectedPlacementSha256: sha(altered) });
+      }
+    });
+
+    await t.test('trusted before does not bypass live owner or lease checks', async () => {
+      const removed = roads.road[0].at;
+      const ownerless = Object.create(world);
+      ownerless.getPack2State = (...at) => at.every((coord,i) => coord === removed[i])
+        ? null : world.getPack2State(...at);
+      await run('unverified-live-road-owner', { world: ownerless });
+      let checks = 0;
+      await run('stale-world', { isCurrent: () => ++checks === 1 });
+      assert.equal(checks, 2);
+    });
+  }, { allowCompactPack1: true });
 });

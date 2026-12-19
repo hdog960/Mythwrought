@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto';
 import { createMobSourceRevision } from '../../src/mobs/source-edit-epoch.mjs';
+import { draftVillagePlacementStorage } from '../../src/civilization/placement-save-repair.mjs';
+import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { createColumnBearingMemo, screenPrestigeFooting } from '../../src/civilization/prestige-footing-scout.mjs';
 import { MAX_VILLAGE_PLACEMENT_STAGE_LENGTH, openVillagePlacementStage, consecutiveVillageRoadStages } from '../../src/civilization/placement-stage.mjs';
 import { allowsNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
@@ -7,7 +9,7 @@ import { isSettlementSizeEligible } from '../../src/civilization/settlement-cata
 import { inSettlementSiteRegion } from '../../src/civilization/settlement-entrance-cuts.mjs';
 import { prepareHillsideReceiver } from '../../src/civilization/settlement-hillside.mjs';
 import { VILLAGE_ROAD_PAVING_ID } from '../../src/civilization/village-road.mjs';
-import { proceduralSettlementSites, readSettlementPlotBearing as originalBearing } from '../../src/civilization/site-discovery.mjs';
+import { discoverProceduralSettlementSite, proceduralSettlementSites, readSettlementPlotBearing as originalBearing } from '../../src/civilization/site-discovery.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
 
 const dirs = [[0,-1],[1,0],[0,1],[-1,0]];
@@ -41,12 +43,37 @@ export async function rankRoadReadyParcels({world,site,catalog,canonicalId,sourc
   const scope={seed:world.seed,site:site.id,generator:world.base?.generationProfile?.generator};
   if(!consecutiveVillageRoadStages(placement,paving,scope)) return no('unverified-road-stage');
   const [rx,rz]=scope.site.split(':').slice(3).map(Number);
-  let nativeSite;
-  for(const candidate of proceduralSettlementSites(world,rx,rz)){
-    if(candidate.id===site.id&&candidate.classification===site.classification&&candidate.biome===site.biome&&
-      candidate.center.every((n,i)=>n===site.center?.[i])){nativeSite=candidate;break;}
+  const tick=createMobSourceRevision(world), prior=tick();
+  const current=()=>isCurrent()===true&&tick()===prior;
+  if(!current())return no('stale-world');
+  const matchesClass=candidate=>candidate?.id===site.id&&candidate.classification===site.classification&&candidate.biome===site.biome;
+  const matchesCenter=candidate=>matchesClass(candidate)&&candidate.center.every((n,i)=>n===site.center?.[i]);
+  const liveMatches=[...proceduralSettlementSites(world,rx,rz)].filter(matchesClass);
+  let nativeSite=liveMatches.find(matchesCenter), nativeSiteBasis='live-center';
+  // The reviewed roads can obscure a formerly valid discovery center. Permit
+  // a read-only proof from the SAME already digest-pinned pristine placement
+  // before-image only when the live region still recognizes the same type.
+  // The live paver-owner and reservation checks below are never bypassed.
+  if(!nativeSite&&liveMatches.length){
+    try{
+      const {before}=openVillagePlacementStage(placement,scope).stage;
+      const clean=JSON.parse(before.base[0]).edits.length===0&&
+        Object.entries(before).every(([k,v])=>['base','profile'].includes(k)||v.every(value=>value===null));
+      if(clean){
+        const opened=openM2World(draftVillagePlacementStorage(scope.seed,before),planM2WorldChoice(String(scope.seed)));
+        if(opened.source==='primary'&&opened.world.seed===scope.seed&&
+           JSON.stringify(opened.world.base.generationProfile)===JSON.stringify(world.base.generationProfile)){
+          const pristine=discoverProceduralSettlementSite(opened.world,rx,rz);
+          if(matchesCenter(pristine)){
+            nativeSite=pristine;
+            nativeSiteBasis='trusted-pristine-before';
+          }
+        }
+      }
+    }catch{}
   }
   if(!nativeSite)return no('unverified-native-site');
+  if(!current())return no('stale-world');
   site=nativeSite;
   const road=openVillagePlacementStage(paving,scope).stage.road;
   if(!road.every(({at,state})=>{
@@ -59,8 +86,6 @@ export async function rankRoadReadyParcels({world,site,catalog,canonicalId,sourc
     !entry.settlements?.includes(site.classification)||!isSettlementSizeEligible(site.classification,entry.size)||
     !allowsNewAlphaBuilding(entry)||contract.entrances?.length!==1||
     !contract.entrances[0].road||!facings.includes(contract.entrances[0].facing)) return no('exact-catalog-entry-required');
-  const tick=createMobSourceRevision(world), prior=tick();
-  const current=()=>isCurrent()===true&&tick()===prior;
   if(!current())return no('stale-world');
   const blueprint=await catalog.loadBlueprint(canonicalId,{settlement:site.classification,version:sourceVersion});
   if(!blueprint||sha(JSON.stringify(blueprint))!==sourceVersion)return no('unverified-source-payload');
@@ -126,7 +151,7 @@ export async function rankRoadReadyParcels({world,site,catalog,canonicalId,sourc
   }
   if(!current())return no('stale-world');
   return {ok:positive.length>0,state:positive.length?'road-and-footing-review-candidate':'no-road-ready-pose-in-bound',
-    reviewOnly:true,grantsPlacementAuthority:false,canonicalId,sourceVersion,scope,expectedPlacementSha256,expectedPavingSha256,
+    reviewOnly:true,grantsPlacementAuthority:false,canonicalId,sourceVersion,scope,nativeSiteBasis,expectedPlacementSha256,expectedPavingSha256,
     limits:{maxSockets,maxPoses,maxResolved,maxColumns}, counts:{sockets:shortlist.length,projected,screened:results.length,
       nativeResolved:resolved,columnReads,columnBudgetSpent:budgetSpent},refusals,candidates:positive};
 }
