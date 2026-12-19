@@ -28,7 +28,8 @@ import { worldSeedFromText } from '../../src/seeds.mjs';
 import { loadRegionalVillageCandidates } from './regional-village-candidates.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
 import { verifyMountedCohortServices } from './mounted-cohort-services.mjs';
-import { createTownRoadDiagnosticCapture } from './capture-town-road-diagnostic.mjs';
+import { bindPendingTownCapture, createTownRoadDiagnosticCapture, openPendingTownCaptureContext } from './capture-town-road-diagnostic.mjs';
+import { readVillagePlacementSave } from '../../src/civilization/placement-save-repair.mjs';
 
 const [output, biome = 'desert', limitText = '2', cohortStartText = '0', populationFlag, ...flags] = process.argv.slice(2);
 const limit = Number(limitText), cohortStart = Number(cohortStartText);
@@ -59,6 +60,9 @@ const retryCityResidentialReservations = flags.includes('--city-residential-rese
 const surveyOuterCityHousing = flags.includes('--city-outer-housing');
 const captureTownRoadFlag = flags.find(flag => flag.startsWith('--capture-town-road='));
 const captureTownRoadPath = captureTownRoadFlag?.slice('--capture-town-road='.length);
+const provenanceFlag = flags.find(flag => flag.startsWith('--pending-town-provenance='));
+const provenanceInput = provenanceFlag?.match(/^--pending-town-provenance=(.+),([0-9a-f]{64})$/)?.slice(1);
+const freshStockPrimary = useProduction && !regionalCandidate && !exactLayoutFlag && !townSiteFlag && !clearingFlag && !citySiteFlag;
 const selectedSeed = seedFlag ? Number(seedFlag.match(/^--seed=(-?\d+)$/)?.[1]) : undefined;
 const selectedRegion = regionFlag?.match(/^--region=(-?\d+),(-?\d+)$/)?.slice(1).map(Number);
 const alternateFlag = clearingFlag ?? townSiteFlag ?? citySiteFlag;
@@ -94,7 +98,8 @@ assert.ok(output && biomes.includes(biome) && Number.isSafeInteger(limit) && lim
   (!surveyOuterCityHousing || useProduction && classification === 'city') &&
   (!captureTownRoadFlag || captureTownRoadPath && resolve(captureTownRoadPath) !== resolve(output) && useProduction && classification === 'town' &&
     selectedRegion && generatorFlag && limit === 1) &&
-  flags.length === Number(Boolean(captureTownRoadFlag)) + Number(Boolean(countFlag)) + Number(Boolean(classFlag)) + Number(Boolean(seedFlag)) + Number(Boolean(regionFlag)) +
+  (!provenanceFlag || provenanceInput && captureTownRoadFlag && freshStockPrimary && biome === 'desert' && cohortStart === 0 && !countFlag && !retryDisconnectedTownPlot) &&
+  flags.length === Number(Boolean(provenanceFlag)) + Number(Boolean(captureTownRoadFlag)) + Number(Boolean(countFlag)) + Number(Boolean(classFlag)) + Number(Boolean(seedFlag)) + Number(Boolean(regionFlag)) +
     Number(Boolean(clearingFlag)) + Number(Boolean(townSiteFlag)) + Number(Boolean(citySiteFlag)) + Number(Boolean(builderFlag)) + Number(Boolean(innFlag)) +
     Number(Boolean(stableFlag)) + Number(Boolean(barnFlag)) + Number(Boolean(bathFlag)) +
     Number(Boolean(generatorFlag)) + Number(Boolean(exactLayoutFlag)) + Number(surveyForestDistricts) +
@@ -138,15 +143,29 @@ const tiles = biome === 'desert' ? [
   ['seed180-snow'], ['seed30231-v55-icehook', ['house']], ['seed38612-v55-snow', ['house']],
 ];
 const sources = new Map(), admissions = new Map(), overlays = new Map(), witnesses = [];
-let ledger, geometryReads = 0;
+let ledger, geometryReads = 0, effectiveApprovalBytes;
 const production = usesProductionCatalog ? await openOrdinaryDesertProduction({
   assets: new URL('http://localhost/assets/civilization/'),
   async fetcher(url) {
     const asset = new URL(url).pathname.replace('/assets/civilization/', '');
     if (/\/[a-f0-9]{64}\.json\.gz$/.test(asset)) geometryReads++;
-    return new Response(await readFile(new URL(asset, assets)));
+    const payload = await readFile(new URL(asset, assets));
+    if (provenanceFlag && asset === 'ordinary-desert-production/production-approvals.json.gz')
+      effectiveApprovalBytes = gunzipSync(payload,{maxOutputLength:4_000_000});
+    return new Response(payload);
   },
 }) : null;
+const provenance = provenanceInput && await openPendingTownCaptureContext({manifestPath:provenanceInput[0],
+  manifestSha256:provenanceInput[1],effectiveApprovalBytes,expectedBuilderTree:tree,
+  pins:(await import('../../assets/civilization/ordinary-desert-production/catalog-pins.mjs')).pins});
+if (provenance) {
+  const { scope, target } = provenance;
+  assert.deepEqual(scope,{site:'civ:surface-v1:' + [selectedSeed,...selectedRegion].join(':'),seed:selectedSeed,generator:requestedGenerator});
+  const entry=production.catalog.get(target.canonicalId);
+  assert.ok(entry?.sourceVersion===target.sourceVersion && entry.biome==='desert' &&
+    entry.settlements.includes('town') && sha(JSON.stringify(entry.placement))===target.placementContractSha256,
+  'Actual stock loader did not expose the exact pending source');
+}
 const capacity = usesProductionCatalog && inspectSettlementCatalogCapacity({ ...production, biome, classification });
 if (countFlag) assert.ok(capacity.byCount.some(row => row.count === targetCount), 'Building count is outside the original class range');
 if (useProduction && (classification === 'village' ? !production.villageBiomes.includes(biome) :
@@ -433,8 +452,20 @@ for (const seed of seeds) {
           if (homes.length < minimumResidents) return refused({ ok: false, state: 'incomplete-mounted-residence', beds: homes.length, minimumResidents });
           if (mountedServices) {
             verifiedServices = mountedServices;
-            if (captureTownRoad) await captureTownRoad({ scope: placement.scope, placement: placement.record, paving: road.record,
-              reopened, storage: reopenedStorage, services: mountedServices });
+            if (captureTownRoad && (!provenance || mountedServices.ok)) {
+              let evidence;
+              if (provenance) {
+                const native = openVillagePlacementStage(placement.record,placement.scope).stage;
+                assert.deepEqual([...bytes],initial,'Native survey mutated the fresh storage before capture');
+                const pristineBefore = readVillagePlacementSave(storage,seed,{includePack3:Object.hasOwn(native.before,'pack3'),
+                  includeConstructionFence:Object.hasOwn(native.before,'constructionFence')});
+                evidence = bindPendingTownCapture(provenance,{scope:placement.scope, stage:native, surveyed:proposal.plots, pristineBefore,
+                  selection:{production:useProduction,fresh:!sourceImage&&!retainedPoses,primary:siteCandidate===0,regional:regionalCandidate},
+                  placement:placement.record,paving:road.record});
+              }
+              if (!provenance || evidence) await captureTownRoad({ scope: placement.scope, placement: placement.record, paving: road.record,
+                reopened, storage: reopenedStorage, services: mountedServices, provenance:evidence });
+            }
             if (!verifiedServices.ok) return refused({ ...verifiedServices, state: 'incomplete-mounted-services' });
           } else if (snowCandidate && inspectSnowVillageWorkplaces(reopened.world, stage.plots).length !== 2) {
             return refused({ ok: false, state: 'incomplete-mounted-snow-workplaces' });

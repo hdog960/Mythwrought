@@ -16,6 +16,11 @@ A settlement receipt cites the exact site evidence and establishes its own compo
 
 The receiving owner compares the exact catalog baseline and existing approvals before writing. Use the explicit prefab and site references. A historical receipt used under its original policy stays valid in that scope. A scratch placement, a checked artifact digest, and a sampled sibling each have limited authority. Once the reviewed candidate has all applicable evidence, the sole owner uses the existing production writer and reopens its output using the production reader. Existing versions with unchanged requested scope return zero additions.
 
+## Optional fresh native Town witness
+
+An ordinary survey of one pending-only original may add provenance to the existing diagnostic capture. In the exact scratch pack, use `--pending-town-provenance=<manifest-path>,<owner-pinned-sha256>` with `--capture-town-road=<new-file>`, explicit seed, region and generator, and a single primary ordinary Desert Town run. The manifest and companion pending decision and baseline approvals must identify the exact source and prove the effective loader retained the original approvals and added only this test candidate. The stock run must select that candidate itself, preserve the pristine source storage, emit consecutive native stages and pass mounted services. A restored or reviewed roster is not ordinary placement, even if its installed play passes.
+
+The provenance field is a native observation only. It grants no approval and does not substitute for real installed gameplay, normal Save, or independent offline recovery. A properly scoped typed Prestige site can establish independent building placement only when it includes its own required installed evidence. Settlement qualification is evaluated separately.
 ## Reuse and timings
 
 Keep the sealed package immutable across compatible installed checks. Use a new profile per case and an independent cold browser process for each genuinely new or affected recovery. Record source authentication, prefab qualification, site planning, installed gameplay, Save, cold and owner write separately. Record which authenticated phases were reused. Compare elapsed time on the same eligible work, including setup and recovery, before reporting browser savings or approval throughput.
