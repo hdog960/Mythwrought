@@ -47,6 +47,84 @@ function installedProof(w,c,scope,pins,seal,pavers,portal,anchor,inward) {
  checked(nearRoad(inLeg[0])&&inside(inLeg.at(-1))&&inside(outLeg[0])&&nearRoad(outLeg.at(-1)),'walk-does-not-cross-exact-entry');
 }
 
+
+/** Shared physical stage/plan gate only. Never upgrades a retained extension to ordinary installed evidence. */
+function openRetainedStageChain({prior,paving,next,planBytes,scope,pose,pins,contract,source,candidate}) {
+ checked(consecutiveVillageRoadStages(prior,paving,scope),'not-real-predecessor-pair');
+ const road=openVillagePlacementStage(paving,scope).stage, stage=openVillagePlacementStage(next,scope).stage;
+ const plan=JSON.parse(planBytes),plot=stage?.plots[0];
+ checked(keys(stage?.before,bankNames)&&keys(stage.staged,bankNames)&&same(Object.keys(stage.before).toSorted(),sortedBankNames)&&
+  stage.plots.length===1&&!stage.road&&!stage.service&&!stage.extension&&plot.canonicalId===candidate.id&&plot.sourceVersion===candidate.sourceVersion&&
+  same(plot.origin,pose.origin)&&plot.turns===pose.turns&&same(stage.before,road.staged)&&
+  plan.kind==='mythwrought.settlement-prestige.v1'&&tuple(plan.scope,scope)&&same(plan.pose,pose)&&
+  plan.original?.canonicalId===candidate.id&&plan.original.sourceVersion===candidate.sourceVersion&&plan.road===null&&
+  plan.beforeSha256===pins.before&&sha(JSON.stringify(stage.before))===pins.before,'different-stage-plan-original');
+ const rb=mapRows(stage.before.pack2[0],'cells'),ra=mapRows(stage.staged.pack2[0],'cells');
+ const bb=mapRows(stage.before.base[0],'edits'),ba=mapRows(stage.staged.base[0],'edits');
+ const pavingId=VILLAGE_ROAD_PAVING_ID;
+ checked(road.road.length>0&&road.road.every(({at,state})=>{
+  const k=at.join(','),p=rb.get(k);return p?.[3]===pavingId&&same(p[4],state)&&same(p,ra.get(k))&&bb.get(k)?.[3]===0&&ba.get(k)?.[3]===0;
+ })&&![...ra].some(([k,r])=>r[3]===pavingId&&!same(r,rb.get(k))),'changed-retained-road');
+ const n=['north','east','south','west'][pose.turns], doors=contract.entrances?.filter(e=>e.road===true);
+ checked(doors?.length===1&&doors[0].facing==='north'&&pos(doors[0].at),'unsupported-authored-qa-entry');
+ const portal=housePositions({original:source},{...pose,entrances:[{facing:n}]}).at(doors[0].at);
+ const anchor=plan.approaches?.[0]?.at(-1);
+ checked(pos(anchor)&&road.road.some(({at})=>at[0]===anchor[0]&&at[2]===anchor[2]&&[0,1].includes(anchor[1]-at[1])),
+  'approach-not-anchored-to-existing-road');
+
+ return {road,portal,anchor};
+}
+
+const reviewInputs=['prior','paving','next','plan','source','intrinsic'];
+const requiredReviews=Object.freeze(['prefab-owner-review','installed-gameplay-save-cold-evidence','site-policy-review']);
+
+/** Owner-pinned handoff of receiver-emitted native bytes to QA, independently of catalog approval or browser evidence. */
+export async function openRetainedStageForReview({packetBytes,expectedPacketSha256,readArtifact}={}) {
+ const base={...resultBase,verifiedSites:0};
+ try {
+  checked(Buffer.isBuffer(packetBytes)&&packetBytes.length<32768&&digest(expectedPacketSha256)&&
+    sha(packetBytes)===expectedPacketSha256&&typeof readArtifact==='function','wrong-owner-stage-review-pin');
+  const packet=JSON.parse(packetBytes),{candidate,scope,pose,pins}=packet;
+  checked(keys(packet,['schema','candidate','scope','pose','pins'])&&packet.schema==='mythwrought.pending-retained-stage-review.v1'&&
+    keys(candidate,['id','sourceVersion','biome','classification','contractSha256'])&&/^r[1-4]:[a-z0-9:-]{1,100}$/.test(candidate.id??'')&&
+    digest(candidate.sourceVersion)&&digest(candidate.contractSha256)&&['desert','temperate','enchanted-forest','snow','mountain'].includes(candidate.biome)&&
+    keys(scope,['site','seed','generator'])&&Number.isInteger(scope.seed)&&scope.seed===(scope.seed|0)&&
+    typeof scope.site==='string'&&scope.site.split(':')[2]===String(scope.seed)&&
+    ['village','town','city'].includes(candidate.classification)&&settlementClassForSite(scope.site)===candidate.classification&&
+    /^mythwrought-world-ascension-v[1-9]\d*$/.test(scope.generator??'')&&
+    keys(pose,['origin','turns'])&&pos(pose.origin)&&Number.isInteger(pose.turns)&&pose.turns>=0&&pose.turns<=3&&
+    keys(pins,reviewInputs)&&reviewInputs.every(key=>digest(pins[key]))&&new Set(Object.values(pins)).size===reviewInputs.length&&
+    pins.source===candidate.sourceVersion,'invalid-retained-stage-review-layout');
+  const rows=await Promise.all(reviewInputs.map(async key=>{
+   const raw=await readArtifact(pins[key]);
+   if(raw==null)return [key,null];
+   checked(raw instanceof Uint8Array&&raw.byteLength<=8*1024*1024,'invalid-bounded-stage-review-artifact');
+   const bytes=Buffer.from(raw);
+   checked(sha(bytes)===pins[key],'changed-or-foreign-stage-review-artifact');
+   return [key,bytes];
+  }));
+  const missing=rows.filter(([,bytes])=>bytes===null).map(([k])=>k);
+  if(missing.length)return {state:'needs-native-artifact',...base,missing};
+  const a=Object.fromEntries(rows);
+  const native=JSON.parse(a.intrinsic);
+  const matching=(Array.isArray(native.results)?native.results:[native.result]).filter(row=>
+    row?.canonicalId===candidate.id&&row.sourceVersion===candidate.sourceVersion&&row.biome===candidate.biome&&
+    row.state==='native-compatible'&&sha(JSON.stringify(row.placement))===candidate.contractSha256);
+  const source=JSON.parse(a.source),contract=matching[0]?.placement;
+  checked(source.id===candidate.id&&source.biome===candidate.biome&&matching.length===1&&
+    contract?.canonicalId===candidate.id&&contract.sourceVersion===candidate.sourceVersion&&
+    contract.orientations?.includes(pose.turns),'different-exact-source-contract');
+  const planBytes=String(a.plan);
+  const plan=JSON.parse(planBytes);
+  checked(digest(plan.beforeSha256),'invalid-retained-stage-before-pin');
+  const {road,portal,anchor}=openRetainedStageChain({prior:String(a.prior),paving:String(a.paving),next:String(a.next),planBytes,
+    scope,pose,pins:{before:plan.beforeSha256},contract,source,candidate});
+  return {state:'native-stage-ready-for-review',...base,scope,pose,subject:candidate,ownerReviewSha256:expectedPacketSha256,
+    retained:{plots:road.plots.length,pavers:road.road.length,beforeSha256:plan.beforeSha256,prior:pins.prior,paving:pins.paving},
+    proposed:{nativeStageSha256:pins.next,nativePlanSha256:pins.plan,portal,anchor},pending:[...requiredReviews]};
+ }catch(error){return {state:'refused',...base,reason:error.message};}
+}
+
 /** Validate pending-original evidence only. expectedQaSha256 must come from
  * the reviewing owner, not from the candidate packet. This is deliberately
  * incompatible with production/fixture receipt readers; no catalog lookup
@@ -99,27 +177,7 @@ export async function checkPendingRetainedQa({packetBytes,expectedQaSha256,readA
     installedWarm.version===seal.version&&installedCold.version===seal.version,'different-sealed-stock-build');
    const shell=await Promise.all(sealedShellPaths.map(path=>load(seal.assets[path])));
    if(shell.some(x=>x===null))continue;
-   checked(consecutiveVillageRoadStages(prior,paving,scope),'not-real-predecessor-pair');
-   const road=openVillagePlacementStage(paving,scope).stage, stage=openVillagePlacementStage(next,scope).stage;
-   const plan=JSON.parse(planBytes),plot=stage?.plots[0];
-   checked(keys(stage?.before,bankNames)&&keys(stage.staged,bankNames)&&same(Object.keys(stage.before).toSorted(),sortedBankNames)&&
-    stage.plots.length===1&&!stage.road&&!stage.service&&!stage.extension&&plot.canonicalId===candidate.id&&plot.sourceVersion===candidate.sourceVersion&&
-    same(plot.origin,pose.origin)&&plot.turns===pose.turns&&same(stage.before,road.staged)&&
-    plan.kind==='mythwrought.settlement-prestige.v1'&&tuple(plan.scope,scope)&&same(plan.pose,pose)&&
-    plan.original?.canonicalId===candidate.id&&plan.original.sourceVersion===candidate.sourceVersion&&plan.road===null&&
-    plan.beforeSha256===pins.before&&sha(JSON.stringify(stage.before))===pins.before,'different-stage-plan-original');
-   const rb=mapRows(stage.before.pack2[0],'cells'),ra=mapRows(stage.staged.pack2[0],'cells');
-   const bb=mapRows(stage.before.base[0],'edits'),ba=mapRows(stage.staged.base[0],'edits');
-   const pavingId=VILLAGE_ROAD_PAVING_ID;
-   checked(road.road.length>0&&road.road.every(({at,state})=>{
-    const k=at.join(','),p=rb.get(k);return p?.[3]===pavingId&&same(p[4],state)&&same(p,ra.get(k))&&bb.get(k)?.[3]===0&&ba.get(k)?.[3]===0;
-   })&&![...ra].some(([k,r])=>r[3]===pavingId&&!same(r,rb.get(k))),'changed-retained-road');
-   const n=['north','east','south','west'][pose.turns], doors=contract.entrances?.filter(e=>e.road===true);
-   checked(doors?.length===1&&doors[0].facing==='north'&&pos(doors[0].at),'unsupported-authored-qa-entry');
-   const portal=housePositions({original:source},{...pose,entrances:[{facing:n}]}).at(doors[0].at);
-   const anchor=plan.approaches?.[0]?.at(-1);
-   checked(pos(anchor)&&road.road.some(({at})=>at[0]===anchor[0]&&at[2]===anchor[2]&&[0,1].includes(anchor[1]-at[1])),
-    'approach-not-anchored-to-existing-road');
+   const {road,portal,anchor}=openRetainedStageChain({prior,paving,next,planBytes,scope,pose,pins,contract,source,candidate});
    installedProof(installedWarm,installedCold,scope,pins,seal,road.road.length,portal,anchor,
      [[0,1],[-1,0],[0,-1],[1,0]][pose.turns]);
    seen.add(scope.site);stageSeen.add(pins.next);

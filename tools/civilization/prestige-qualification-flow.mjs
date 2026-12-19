@@ -1,4 +1,4 @@
-import {checkPendingRetainedQa} from './pending-retained-road-qa.mjs';
+import {checkPendingRetainedQa,openRetainedStageForReview} from './pending-retained-road-qa.mjs';
 import {summarizePrefabLayerInput} from './inspect-prefab-layers.mjs';
 import { inspectPack5SourceAdmissibility } from './prestige-pack5-source-precheck.mjs';
 import { isOriginalModuleBlueprint } from '../../src/civilization/settlement-materializer.mjs';
@@ -58,7 +58,7 @@ function parseWork(work) {
       Number.isSafeInteger(bounds[k])&&bounds[k]>=1&&bounds[k]<=limit),'Explicit bounded scout limits required');
   check(Array.isArray(candidates)&&candidates.length>=1&&candidates.length<=6,'Expected 1 to 6 candidates');
   for(const c of candidates){
-    check(exactKeys(c,['canonicalId','sourceVersion','contractSha256','priority','control','source','intrinsic','proofRefs','pendingRetainedQa'])&&
+    check(exactKeys(c,['canonicalId','sourceVersion','contractSha256','priority','control','source','intrinsic','proofRefs','pendingRetainedQa','pendingRetainedStage'])&&
       /^r[1-3]:[a-z0-9:-]{1,100}$/.test(c.canonicalId??'')&&digest.test(c.sourceVersion??'')&&digest.test(c.contractSha256??'')&&
       [undefined,true,false].includes(c.control)&&[undefined,'stock','reviewed-eastern-desert-source-only'].includes(c.source),
     'Invalid exact original candidate');
@@ -71,6 +71,12 @@ function parseWork(work) {
       check(exactKeys(q,['packet','artifacts'])&&isPin(q.packet)&&Array.isArray(q.artifacts)&&
         q.artifacts.length<=64&&q.artifacts.every(isPin)&&new Set(q.artifacts.map(pin=>pin.sha256)).size===q.artifacts.length,
         'Invalid owner-pinned QA packet or explicit artifact list');
+    }
+    if(c.pendingRetainedStage!==undefined){
+      const q=c.pendingRetainedStage;
+      check(exactKeys(q,['packet','artifacts'])&&isPin(q.packet)&&Array.isArray(q.artifacts)&&
+        q.artifacts.length===6&&q.artifacts.every(isPin)&&new Set(q.artifacts.map(pin=>pin.sha256)).size===6,
+        'Invalid owner-pinned native stage review packet or artifact list');
     }
     if(c.proofRefs!==undefined)check(Array.isArray(c.proofRefs)&&c.proofRefs.length<=3&&c.proofRefs.every(isPin),'Invalid typed receipt references');
   }
@@ -100,6 +106,31 @@ async function inspectCandidatePendingQa(root,c,site){
   }
 }
 
+
+
+async function inspectCandidateStageReview(root,c,road) {
+  const {packet,artifacts}=c.pendingRetainedStage;
+  const no=(state,reason)=>({state,reason,verifiedSites:0,placementAuthority:false,catalogAuthority:false});
+  try {
+    const bytes=await readLocal(root,packet.file,32768);
+    check(sha(bytes)===packet.sha256,'unmatched-qualification-flow-stage-review-pin');
+    const request=JSON.parse(bytes),p=request.candidate;
+    check(p?.id===c.canonicalId&&p.sourceVersion===c.sourceVersion&&p.contractSha256===c.contractSha256&&
+      p.biome===road.site.biome&&p.classification===road.site.classification&&request.scope?.site===road.site.id&&
+      request.scope.seed===road.site.seed&&request.scope.generator===road.site.generator&&
+      request.pins?.prior===road.expectedPlacementSha256&&request.pins?.paving===road.expectedPavingSha256,
+      'foreign-qualification-flow-stage-review-subject');
+    const paths=new Map(artifacts.map(pin=>[pin.sha256,pin.file]));
+    return await openRetainedStageForReview({packetBytes:bytes,expectedPacketSha256:packet.sha256,
+      async readArtifact(id) {
+        if(!paths.has(id))return null;
+        try{return await readLocal(root,paths.get(id),8*1024*1024);}
+        catch(error){if(error.code==='ENOENT')return null;throw error;}
+      }});
+  }catch(error){
+    return error.code==='ENOENT'?no('needs-native-artifact','no-local-stage-review-packet'):no('refused',error.message);
+  }
+}
 
 export async function runQualificationFlow({root,work,validateOnly=false}) {
   root=await realpath(root);
@@ -155,6 +186,7 @@ export async function runQualificationFlow({root,work,validateOnly=false}) {
     result.records.push(record);
     // Pending QA must not depend on a stock catalog row or change any decision below.
     if(c.pendingRetainedQa!==undefined)record.pendingRetainedQa=await inspectCandidatePendingQa(root,c,road.site);
+    if(c.pendingRetainedStage!==undefined)record.pendingRetainedStage=await inspectCandidateStageReview(root,c,road);
     if(!row||row.sourceVersion!==c.sourceVersion||jsha(row.placement)!==c.contractSha256||
       !row.settlements?.includes(road.site.classification)||row.biome!==road.site.biome||!allowsNewAlphaBuilding(row)){
       record.site={state:'refused',reason:'missing-or-foreign-exact-original-contract'};continue;
@@ -215,6 +247,10 @@ export async function runQualificationFlow({root,work,validateOnly=false}) {
           continue;
         }
       }
+    }
+    if(record.pendingRetainedStage?.state==='native-stage-ready-for-review'){
+      record.screenSkipped='owner-pinned-native-stage-awaits-review';
+      continue;
     }
     eligible.push({...entry,classes:[road.site.classification]});eligibleRecords.push(record);
   }

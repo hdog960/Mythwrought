@@ -55,19 +55,20 @@ export class ActorSpatialIndex {
   insert(actor) {
     let buckets = this.#dimensions.get(actor.dimension);
     if (!buckets) this.#dimensions.set(actor.dimension, buckets = new Map());
-    const k = actor.spatialBucket = key(Math.floor(actor.pose.x / SIDE),Math.floor(actor.pose.z / SIDE));
+    const x = Math.floor(actor.pose.x / SIDE), z = Math.floor(actor.pose.z / SIDE);
+    const k = actor.spatialBucket = key(x,z);
     let bucket = buckets.get(k);
-    if (!bucket) buckets.set(k, bucket = new Map());
-    bucket.set(actor.id, actor);
+    if (!bucket) buckets.set(k, bucket = {x, z, actors: new Map()});
+    bucket.actors.set(actor.id, actor);
     this.#size++;
   }
 
   remove(actor) {
     const buckets = this.#dimensions.get(actor.dimension), k = actor.spatialBucket;
     const bucket = buckets?.get(k);
-    if (!bucket?.delete(actor.id)) return;
+    if (!bucket?.actors.delete(actor.id)) return;
     this.#size--;
-    if (!bucket.size) buckets.delete(k);
+    if (!bucket.actors.size) buckets.delete(k);
     if (!buckets.size) this.#dimensions.delete(actor.dimension);
   }
 
@@ -91,13 +92,16 @@ export class ActorSpatialIndex {
     const left = Math.floor(minX / SIDE), top = Math.floor(minZ / SIDE);
     const right = Math.ceil(maxX / SIDE), bottom = Math.ceil(maxZ / SIDE);
     if ((right - left) * (bottom - top) > buckets.size) {
-      yield* buckets.values();
+      // Preserve historical insertion order, while skipping buckets that cannot
+      // contain any visible actor. Edge buckets still use exact pose clipping.
+      for (const {x, z, actors} of buckets.values())
+        if (x >= left && x < right && z >= top && z < bottom) yield actors;
       return;
     }
     for (let x = left; x < right; x++) {
       for (let z = top; z < bottom; z++) {
         const bucket = buckets.get(key(x, z));
-        if (bucket) yield bucket;
+        if (bucket) yield bucket.actors;
       }
     }
   }
