@@ -28,6 +28,7 @@ import { worldSeedFromText } from '../../src/seeds.mjs';
 import { loadRegionalVillageCandidates } from './regional-village-candidates.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
 import { verifyMountedCohortServices } from './mounted-cohort-services.mjs';
+import { createTownRoadDiagnosticCapture } from './capture-town-road-diagnostic.mjs';
 
 const [output, biome = 'desert', limitText = '2', cohortStartText = '0', populationFlag, ...flags] = process.argv.slice(2);
 const limit = Number(limitText), cohortStart = Number(cohortStartText);
@@ -56,6 +57,8 @@ const retryDisconnectedTownPlot = flags.includes('--town-disconnected-plot');
 const populationBeforeInfill = flags.includes('--population-before-infill');
 const retryCityResidentialReservations = flags.includes('--city-residential-reservations');
 const surveyOuterCityHousing = flags.includes('--city-outer-housing');
+const captureTownRoadFlag = flags.find(flag => flag.startsWith('--capture-town-road='));
+const captureTownRoadPath = captureTownRoadFlag?.slice('--capture-town-road='.length);
 const selectedSeed = seedFlag ? Number(seedFlag.match(/^--seed=(-?\d+)$/)?.[1]) : undefined;
 const selectedRegion = regionFlag?.match(/^--region=(-?\d+),(-?\d+)$/)?.slice(1).map(Number);
 const alternateFlag = clearingFlag ?? townSiteFlag ?? citySiteFlag;
@@ -89,11 +92,14 @@ assert.ok(output && biomes.includes(biome) && Number.isSafeInteger(limit) && lim
   (!populationBeforeInfill || useProduction && (classification === 'city' || surveyForestDistricts)) &&
   (!retryCityResidentialReservations || useProduction && classification === 'city' && !populationBeforeInfill) &&
   (!surveyOuterCityHousing || useProduction && classification === 'city') &&
-  flags.length === Number(Boolean(countFlag)) + Number(Boolean(classFlag)) + Number(Boolean(seedFlag)) + Number(Boolean(regionFlag)) +
+  (!captureTownRoadFlag || captureTownRoadPath && resolve(captureTownRoadPath) !== resolve(output) && useProduction && classification === 'town' &&
+    selectedRegion && generatorFlag && limit === 1) &&
+  flags.length === Number(Boolean(captureTownRoadFlag)) + Number(Boolean(countFlag)) + Number(Boolean(classFlag)) + Number(Boolean(seedFlag)) + Number(Boolean(regionFlag)) +
     Number(Boolean(clearingFlag)) + Number(Boolean(townSiteFlag)) + Number(Boolean(citySiteFlag)) + Number(Boolean(builderFlag)) + Number(Boolean(innFlag)) +
     Number(Boolean(stableFlag)) + Number(Boolean(barnFlag)) + Number(Boolean(bathFlag)) +
     Number(Boolean(generatorFlag)) + Number(Boolean(exactLayoutFlag)) + Number(surveyForestDistricts) +
     Number(retryDisconnectedTownPlot) + Number(populationBeforeInfill) + Number(retryCityResidentialReservations) + Number(surveyOuterCityHousing));
+const captureTownRoad = createTownRoadDiagnosticCapture(captureTownRoadPath);
 const head = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const tree = '37724a4ae58188243c8482dc97f36ba1cdc39b37';
 const assets = new URL('../../assets/civilization/', import.meta.url);
@@ -427,6 +433,8 @@ for (const seed of seeds) {
           if (homes.length < minimumResidents) return refused({ ok: false, state: 'incomplete-mounted-residence', beds: homes.length, minimumResidents });
           if (mountedServices) {
             verifiedServices = mountedServices;
+            if (captureTownRoad) await captureTownRoad({ scope: placement.scope, placement: placement.record, paving: road.record,
+              reopened, storage: reopenedStorage, services: mountedServices });
             if (!verifiedServices.ok) return refused({ ...verifiedServices, state: 'incomplete-mounted-services' });
           } else if (snowCandidate && inspectSnowVillageWorkplaces(reopened.world, stage.plots).length !== 2) {
             return refused({ ok: false, state: 'incomplete-mounted-snow-workplaces' });
