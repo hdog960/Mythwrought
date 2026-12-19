@@ -42,9 +42,9 @@ function parseWork(work) {
   check(exactKeys(work,['schema','road','candidates','reuseArchiveAuthentication','builder','pack5SourcePrecheck'])&&work.schema===schema,'Unknown qualification flow schema');
   const {road,candidates}=work;
   check(work.builder===undefined||typeof work.builder==='string'&&work.builder.length<=512,'Invalid frozen Builder path');
-  check(exactKeys(road,['archive','archiveSha256','expectedPlacementSha256','expectedPavingSha256','site','near','bounds','allowLateralSpurs'])&&
+  check(exactKeys(road,['archive','archiveSha256','expectedPlacementSha256','expectedPavingSha256','site','near','bounds','allowLateralSpurs','includePoseEvidence'])&&
     localPath(road.archive)&&[road.archiveSha256,road.expectedPlacementSha256,road.expectedPavingSha256].every(x=>digest.test(x??''))&&
-    integerTuple(road.near,2)&&[undefined,true,false].includes(road.allowLateralSpurs)&&
+    integerTuple(road.near,2)&&[undefined,true,false].includes(road.allowLateralSpurs)&&[undefined,true,false].includes(road.includePoseEvidence)&&
     [undefined,true,false].includes(work.reuseArchiveAuthentication)&&[undefined,true,false].includes(work.pack5SourcePrecheck),'Invalid pinned road request');
   const {site,bounds}=road;
   check(exactKeys(site,['id','seed','generator','classification','biome','center'])&&

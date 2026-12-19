@@ -1,3 +1,4 @@
+import { describeRoadReceiverPose } from './road-pose-evidence.mjs';
 import { createHash } from 'node:crypto';
 import { createRoadArchiveAuthenticationMemo } from './road-archive-authentication-memo.mjs';
 import { createMobSourceRevision } from '../../src/mobs/source-edit-epoch.mjs';
@@ -78,10 +79,10 @@ export function createScopedRoadArchiveRanker(){
   return input=>rankRoadReady(input,memo);
 }
 async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,placement,paving,
-  expectedPlacementSha256,expectedPavingSha256,near,reservedAt,isCurrent=()=>true,maxSockets=12,maxPoses=36,maxResolved=3,maxColumns=1800,includeApproachStepDiagnostics=false,frontageBank=null,allowLateralSpurs=false},archiveMemo){
+  expectedPlacementSha256,expectedPavingSha256,near,reservedAt,isCurrent=()=>true,maxSockets=12,maxPoses=36,maxResolved=3,maxColumns=1800,includeApproachStepDiagnostics=false,frontageBank=null,allowLateralSpurs=false,includePoseEvidence=false},archiveMemo){
   const no=(state,detail={})=>({ok:false,state,reviewOnly:true,grantsPlacementAuthority:false,...detail});
   if(!world||!site||!near||!Array.isArray(near)||near.length!==2||!near.every(Number.isSafeInteger)||
-      typeof includeApproachStepDiagnostics!=='boolean'||typeof allowLateralSpurs!=='boolean'||typeof reservedAt!=='function'||typeof isCurrent!=='function'||!bounded(maxSockets,1,16)||!bounded(maxPoses,1,64)||
+      typeof includePoseEvidence!=='boolean'||typeof includeApproachStepDiagnostics!=='boolean'||typeof allowLateralSpurs!=='boolean'||typeof reservedAt!=='function'||typeof isCurrent!=='function'||!bounded(maxSockets,1,16)||!bounded(maxPoses,1,64)||
       !bounded(maxResolved,1,4)||!bounded(maxColumns,1,4096)||typeof placement!=='string'||typeof paving!=='string'||
       placement.length>MAX_VILLAGE_PLACEMENT_STAGE_LENGTH||paving.length>MAX_VILLAGE_PLACEMENT_STAGE_LENGTH) return no('invalid-road-scout-input');
   const scope={seed:world.seed,site:site.id,generator:world.base?.generationProfile?.generator};
@@ -143,6 +144,7 @@ async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,place
     return bank ? bank.read(x,z,()=>originalBearing(world,x,z,biome)) : originalBearing(world,x,z,biome);
   });
   const positive=[], approachStepSamples=[];
+  const poseEvidence=includePoseEvidence?[]:null;
   let budgetSpent=false, projected=0, resolved=0;
 
   outer:for(const {feet:socket,distance} of shortlist)for(const turns of contract.orientations)for(const reach of [3,4,5])for(const offset of offsets){
@@ -200,6 +202,7 @@ async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,place
     }
     const result=prepareHillsideReceiver({world,site,catalog,blueprint,canonicalId,pose:trial.pose,approach:trial.approach,
       reservedAt,deferredRoad,prestige:true,preflight:true});
+    if(poseEvidence)poseEvidence.push(describeRoadReceiverPose(trial.pose,result,deferredRoad));
     if(!result.ok){count(result.reason);continue;}
     if(!current())return no('stale-world');
     positive.push({ ...trial, ...(deferredRoad&&{deferredRoad}), entrance:result.inspection.entrance,
@@ -211,7 +214,8 @@ async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,place
     reviewOnly:true,grantsPlacementAuthority:false,canonicalId,sourceVersion,scope,nativeSiteBasis,expectedPlacementSha256,expectedPavingSha256,
     ...(archiveMemo&&{archiveAuthenticationReused:authentication.reused}),
     limits:{maxSockets,maxPoses,maxResolved,maxColumns}, counts:{sockets:shortlist.length,projected,screened:results.length,
-      nativeResolved:resolved,columnReads,columnBudgetSpent:budgetSpent},refusals,candidates:positive,...(bank&&{sharedFrontageFacts:bank.counts}),...(includeApproachStepDiagnostics&&{
+      nativeResolved:resolved,columnReads,columnBudgetSpent:budgetSpent},refusals,candidates:positive,...(poseEvidence&&{poseEvidence:{kind:'existing-receiver-preflight-only',
+      entries:poseEvidence,unknownWithoutReceiver:projected-poseEvidence.length,incompleteCoverage:true}}),...(bank&&{sharedFrontageFacts:bank.counts}),...(includeApproachStepDiagnostics&&{
       approachStepDiagnostics:{kind:'rejected-straight-projection-only',sampleLimit:maxApproachStepSamples,
         unsampled:(refusals['approach-step']??0)-approachStepSamples.length,samples:approachStepSamples}
     })};

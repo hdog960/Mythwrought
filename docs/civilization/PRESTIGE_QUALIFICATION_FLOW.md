@@ -51,3 +51,13 @@ No default is inferred. If actual mounting geometry is not authenticated
 (including source-only reviewed transports), status remains `not-verified`;
 immutable raw omissions are diagnostics only and do not block scouting.
 This check never implies shape fit, placement, or approval.
+
+## Optional per-pose receiver evidence
+
+Set `"includePoseEvidence": true` inside `road` to report the existing
+bounded receiver outcomes per candidate. Complete successful preflights
+report no terrain edits or the exact counts of bounded cuts, foundation,
+approach fill and new paving. Exact receiver refusals report their reason
+and coordinate when available. Unchecked poses are unknown: this is not
+exhaustive, does not reorder sites or add native calls, and can never
+replace mounted play or catalog proof.
