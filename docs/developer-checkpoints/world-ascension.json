@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "02e0c3bf36ef1781ef6718319aae9469cdbde026",
+  "head": "bf97ffc4c3b6d429e263314e2764a2629124a3d8",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Prestige review throughput",
+  "phase": "Prestige road-ready parcel screening",
   "session": "dot-20261218-publisher-01",
   "operator": "personal",
-  "done": "Add a read-only paired Prestige evidence preflight reusing exact already-published Frostmug archives. Checks grounded-worker, normal Save, and separately stopped-origin recovery on two independently identified exact sites. No metadata, typed writer, catalog count or game runtime change.",
-  "blocker": "Preflight does not sign, approve, qualify other roles or establish natural discovery.",
-  "remaining": "Use portable exact evidence for follow-up admissions; continue finding credible road-ready original sites.",
-  "next": "Use the read-only verifier before the unchanged typed receipt intake for eligible paired grounded-worker proofs.",
+  "done": "Add a bounded read-only lot ranker that verifies current pavers and screens dry support and approach before a small number of native preflights. No live game or catalog changes.",
+  "blocker": "A ranked lot is a review candidate, not placement authority. The positive road control uses one synthetic paver.",
+  "remaining": "Use the ranker on genuine independent roads for candidates still blocked by terrain.",
+  "next": "Feed only a verified promising real parcel into native placement and installed qualification.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "12/12 paired evidence checks using both real Frostmug sites and authenticated negative controls",
-    "9/9 existing typed production and Alpha evidence tests unchanged",
-    "1547 existing cache assets verified; no runtime release bump"
+    "9/9 road-ready parcel and existing footing scout tests",
+    "Archived Desert: 44 poses and 343 cheap reads, three native protected-fill refusals",
+    "Synthetic mountain control: 144 dry contacts, zero cuts or fills, unchanged world and ownership",
+    "1547 source-verified cache assets unchanged"
   ],
   "files": [
-    "tools/civilization/verify-paired-prestige.mjs",
-    "tools/civilization/run-paired-prestige.mjs",
-    "tests/civ-verify-paired-prestige.test.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-18/frostmug-hearth-catalog/paired-prestige-manifest.json",
-    "tools/civilization/prestige-dev/PAIRED-EVIDENCE.md"
+    "tools/civilization/rank-road-ready-parcels.mjs",
+    "tests/civ-road-ready-parcels.test.mjs"
   ],
   "recovery": [
-    "tools/civilization/prestige-dev/PAIRED-EVIDENCE.md",
-    "docs/developer-checkpoints/evidence/2026-12-18/frostmug-hearth-catalog/paired-prestige-manifest.json",
-    "docs/developer-checkpoints/evidence/2026-12-18/frostmug-hearth-catalog/owner-review.json"
+    "tools/civilization/rank-road-ready-parcels.mjs",
+    "tests/civ-road-ready-parcels.test.mjs"
   ]
 }
