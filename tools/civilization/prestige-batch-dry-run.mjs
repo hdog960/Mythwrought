@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
-import { isAbsolute, resolve } from 'node:path';
+import { isAbsolute, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { PACK3_RUNTIME_CHUNK_VERTEX_LIMIT, PACK3_RUNTIME_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
@@ -93,7 +93,7 @@ export async function openBatchStages({ root, siteHarness }) {
         detail: { peak, limit: PACK3_RUNTIME_CHUNK_VERTEX_LIMIT, note: 'qualifier north-alignment estimate, not the renderer verdict' } } : { verdict: 'pass' };
     } },
   ];
-  const harness = siteHarness ? await import(pathToFileURL(resolve(siteHarness)).href) : null;
+  const harness = siteHarness ? await import(pathToFileURL(at(siteHarness)).href) : null;
   const site = { name: 'site-preflight', version: harness?.version ?? 'none',
     run: async (c, pose) => harness ? harness.preflight(c, pose) : { verdict: 'refused', reason: 'no-site-harness' } };
   const handoff = { name: 'writer-boundary', version: '1', run: async c => {
@@ -111,15 +111,23 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
   const option = name => rest.find(arg => arg.startsWith('--' + name + '='))?.slice(name.length + 3);
   if (!candidatesPath || !journalPath || !outPath)
     throw Error('Usage: node tools/civilization/prestige-batch-dry-run.mjs CANDIDATES.json JOURNAL.jsonl OUT.json [--site-harness=MODULE] ' +
-      '[--site-input=FILE ...] [--poses=3] [--attempts=3] [--ms=60000] [--no-cheap]');
+      '[--site-input=FILE ...] [--poses=3] [--attempts=3] [--ms=60000] [--screen-only] [--no-cheap]');
   const { candidates } = JSON.parse(await readFile(candidatesPath));
   const root = process.cwd(), siteHarness = option('site-harness');
+  const screenOnly = rest.includes('--screen-only');
+  if (screenOnly && (!siteHarness || rest.includes('--no-cheap')))
+    throw Error('Advisory screening requires a site harness and keeps cheap guards enabled');
+  const relativeHarness = siteHarness && relative(root, resolve(root, siteHarness));
+  if (screenOnly && (isAbsolute(relativeHarness) || relativeHarness.split(/[\\/]/)[0] === '..'))
+    throw Error('Advisory harness must be inside the checkout so its module closure can be fingerprinted');
   const { stages, approvalsSha256 } = await openBatchStages({ root, siteHarness });
   const gitTree = execFileSync('git', ['rev-parse', 'HEAD^{tree}'], { cwd: root, encoding: 'utf8' }).trim();
   const dependencies = await harnessClosure(root, 'tools/civilization/prestige-batch-dry-run.mjs');
+  if (siteHarness) dependencies.push(...await harnessClosure(root, siteHarness));
   const paths = new Set(rest.filter(arg => arg.startsWith('--site-input=')).map(arg => arg.slice('--site-input='.length)));
   if (siteHarness) paths.add(siteHarness);
   for (const c of candidates) {
+    if (screenOnly) for (const pose of (c.poses ?? []).slice(0, 8)) if (typeof pose.archive === 'string') paths.add(pose.archive);
     if (c.intrinsic) paths.add(c.intrinsic.report);
     if (c.stockRoofAdvisory) paths.add(c.stockRoofAdvisory.report);
     for (const gate of c.gates ?? []) {
@@ -139,7 +147,7 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
   const limits = { posesPerCandidate: Number(option('poses') ?? 3), attemptsPerCandidate: Number(option('attempts') ?? 3),
     msPerCandidate: Number(option('ms') ?? 60000) };
   const started = performance.now();
-  const result = await runBatchDryRun({ candidates, stages, limits, priorScope, journal: createFileJournal(journalPath) });
+  const result = await runBatchDryRun({ candidates, stages, limits, priorScope, screenOnly, journal: createFileJournal(journalPath) });
   result.wallMs = Math.round(performance.now() - started);
   await writeFile(outPath, JSON.stringify(result, null, 1) + '\n');
   console.log(JSON.stringify({ state: result.state, counts: result.counts, work: { executed: result.work.executed, reused: result.work.reused },

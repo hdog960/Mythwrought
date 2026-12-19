@@ -68,9 +68,10 @@ export function createFileJournal(path) {
  * stages: { cheap: [{ name, version, run(candidate) -> { verdict: pass|skip|defer|fail|triage, reason, kind, detail } }],
  *           site: { name, version, run(candidate, pose) -> { verdict: pass|refused, reason, evidence } },
  *           handoff: { name, version, run(candidate, claim) -> { state, ... } } }
+ * In screenOnly mode, the same bounded site hook supplies advisory facts only; no writer handoff.
  * Time per building is the sum of its units' measured milliseconds, journaled, so a resumed run makes the same choices.
  */
-export async function runBatchDryRun({ candidates, stages, limits, journal, priorScope = null, clock = () => performance.now(), isCurrent = () => true }) {
+export async function runBatchDryRun({ candidates, stages, limits, journal, priorScope = null, clock = () => performance.now(), isCurrent = () => true, screenOnly = false }) {
   const plan = planBatch(candidates, limits);
   if (!Array.isArray(stages?.cheap) || typeof stages.site?.run !== 'function' || typeof stages.handoff?.run !== 'function')
     throw Error('Expected cheap, site and handoff stages');
@@ -84,7 +85,7 @@ export async function runBatchDryRun({ candidates, stages, limits, journal, prio
   const identity = c => { const { priority: _p, ...inputs } = c; return sha(inputs); };
   async function unit(stage, c, pose, call) {
     if (stale || !isCurrent()) { stale = true; return null; }
-    const key = sha([priorScope, stage.name, String(stage.version ?? ''), c.canonicalId, c.sourceVersion, identity(c), pose ?? null]);
+    const key = sha([screenOnly ? [priorScope, "advisory-screen-only"] : priorScope, stage.name, String(stage.version ?? ''), c.canonicalId, c.sourceVersion, identity(c), pose ?? null]);
     const tally = units.get(c.canonicalId);
     const prior = done.get(key);
     if (prior) {
@@ -137,6 +138,11 @@ export async function runBatchDryRun({ candidates, stages, limits, journal, prio
       const result = await unit(stages.site, c, pose, () => stages.site.run(c, pose));
       if (!result) break;
       attempts.push({ pose, verdict: result.verdict, ...(result.reason && { reason: result.reason }) });
+      if (screenOnly) {
+        if (result.verdict === 'pass') attempts.at(-1).verdict = 'screened';
+        attempts.at(-1).advisory = result.evidence ?? null;
+        continue;
+      }
       if (result.verdict === 'pass') { passed = { pose, evidence: result.evidence ?? null }; break; }
     }
     if (stale) break;
@@ -150,14 +156,14 @@ export async function runBatchDryRun({ candidates, stages, limits, journal, prio
     } else if (!poses.length) finish(id, { state: 'deferred', reason: 'no-reviewed-poses', ...base });
     else if (attempts.length < Math.min(poses.length, limits.attemptsPerCandidate) && tally.ms >= limits.msPerCandidate)
       finish(id, { state: 'deferred', reason: 'building-time-budget', ...base });
-    else finish(id, { state: 'site-refused', ...base });
+    else finish(id, { state: screenOnly ? 'advisory-screened' : 'site-refused', ...base });
   }
   // Records carry only deterministic work facts; how much came from the journal is reported separately.
   const sorted = plan.order.filter(id => records.has(id)).map(id => {
     const { ms, executed, reused } = units.get(id);
     return { ...records.get(id), work: { units: executed + reused, ms: Math.round(ms * 100) / 100 } };
   });
-  return { schema: batchSchema, dryRun: true, state: stale ? 'stale-input' : 'complete', order, records: sorted,
+  return { schema: batchSchema, dryRun: true, ...(screenOnly && { advisoryOnly: true, grantsPlacementAuthority: false }), state: stale ? 'stale-input' : 'complete', order, records: sorted,
     work: { ...work, units: work.executed + work.reused, perCandidate: Object.fromEntries(units) },
     counts: Object.groupBy ? Object.fromEntries(Object.entries(Object.groupBy(sorted, r => r.state)).map(([k, v]) => [k, v.length])) : null };
 }

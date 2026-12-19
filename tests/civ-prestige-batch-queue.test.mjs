@@ -148,3 +148,14 @@ test('changed inputs or stage versions are never served from the journal; a stal
   await assert.rejects(runBatchDryRun({ candidates: fixtures(), stages: stages([]), limits: { ...limits, posesPerCandidate: 99 },
     journal: createMemoryJournal(), clock: clock().now }), /bounded/);
 });
+
+test('advisory pass never becomes a pending claim or reuses a normal site unit', async () => {
+  const log = [], journal = createMemoryJournal();
+  await run(journal, log, { sitePass: { 'r1:ready': 0 } });
+  const screened = await run(journal, [], { sitePass: { 'r1:ready': 0 }, extra: { screenOnly: true } });
+  const ready = screened.records.find(r => r.canonicalId === 'r1:ready');
+  assert.equal(screened.work.reused, 0);
+  assert.equal(ready.state, 'advisory-screened');
+  assert.deepEqual(ready.attempts.map(row => row.verdict), ['screened', 'refused', 'refused']);
+  assert.ok(!ready.claim && !ready.boundary);
+});

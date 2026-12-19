@@ -26,3 +26,14 @@ original in a real world, sign a receipt, or write the production catalog.
 Checked on the Dec 18 receiving base: the stock catalog and seven archived
 originals screened in 12 work units; the unchanged resume ran zero units.
 That smoke test supplied no site harness and made no admissions.
+- **Screen retained roads:** add `--screen-only --site-harness=tools/civilization/prestige-archived-road-screen.mjs`
+  to the batch CLI. Each pose is an envelope with `archive` (gzip JSON),
+  `archiveSha256`, `expectedPlacementSha256`, `expectedPavingSha256`,
+  `site` (id, seed, generator, biome, classification, exact center), `near`
+  (x,z), and optional stock ranker `bounds`. Keep candidate `biome`,
+  `classes`, and pinned intrinsic evidence. The stock harness reads its
+  pinned on-disk catalog; for an unlisted original, use the factory with an
+  owner-pinned scratch catalog and declare all extra assets via `--site-input`.
+  The mode preserves each advisory outcome and never hands off a claim.
+  A Manual1/4 glass screen needs a separately authenticated pose and receiving
+  overlay; a road/footing advisory alone does not supply either.
