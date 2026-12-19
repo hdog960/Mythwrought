@@ -3,12 +3,14 @@ import { createHash } from 'node:crypto';
 import { link, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { registerHooks } from 'node:module';
 import { basename, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { alphaBuildingScope } from '../../assets/civilization/alpha-1515-scope.mjs';
 import { allowsNewAlphaBuilding, requireNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { readReusableHearthEvidence } from './hearth-qualification-evidence.mjs';
 import { reuseFrozenBuilderCohorts } from './frozen-builder-cohorts.mjs';
+import { harnessClosure, qualifierEntry, runtimeIdentity } from './prefab-intrinsic-reuse.mjs';
 
 const [builder, output, mode, ...options] = process.argv.slice(2);
 assert.ok(builder && output && ['--inventory', '--residential', '--derived-residential', '--hearth-services',
@@ -16,6 +18,13 @@ assert.ok(builder && output && ['--inventory', '--residential', '--derived-resid
   'Pass the frozen Builder checkout, a new report path and a supported qualification mode.');
 const began = performance.now();
 const initialCpu = process.cpuUsage();
+// Provenance for prefab-intrinsic-reuse.mjs: the entry and its imports load before the module hook below starts.
+const harnessFiles = mode !== '--inventory' && mode !== '--reconcile'
+  ? await harnessClosure(fileURLToPath(new URL('../../', import.meta.url))) : null;
+const provenance = harnessFiles ? {
+  harness: { entry: qualifierEntry, files: harnessFiles, digest: createHash('sha256').update(JSON.stringify(harnessFiles)).digest('hex') },
+  runtime: runtimeIdentity(),
+} : {};
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 async function publishReport(filename, report) {
   const staged = filename + '.' + process.pid + '.writing';
@@ -61,7 +70,7 @@ for (const entry of originals) {
   family.admitted += Number(admitted.has(canonicalId));
   familyGroups.set(familyKey, family);
 }
-const report = { builderHead, builderTree, originalFixtureBlob: git('rev-parse', builderHead + ':' + fixturePath),
+const report = { ...provenance, builderHead, builderTree, originalFixtureBlob: git('rev-parse', builderHead + ':' + fixturePath),
   originalFixtureSha256: sha(fixtureBytes), originalVersions: members.length,
   originalBuildingTypes: new Set(members.map(row => row.category)).size, producerGroups: producerGroups.size,
   compatibleMetadataGroups: familyGroups.size, originalPlacementEvidence: fixtures.length, admitted: admitted.size,
