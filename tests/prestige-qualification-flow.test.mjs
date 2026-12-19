@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {execFile} from 'node:child_process';
 import {mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
@@ -58,6 +59,30 @@ test('command validates genuine predecessor, refuses pin/scope/duplicate and pre
     const layerResult=JSON.parse(await readFile(resolve(folder,'layer-only-report.json')));
     assert.deepEqual(layerResult.records.map(r=>r.prefabLayerSummary),prechecked.records.map(r=>r.prefabLayerSummary));
     assert.ok(layerResult.records.every(r=>r.site.state==='not-tested'&&!Object.hasOwn(r,'pack5Source')));
+    const qaWork=structuredClone(original), qaCandidate=qaWork.candidates[1];
+    const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+    const packet={schema:'mythwrought.pending-retained-road-qa.v1',
+      candidate:{id:qaCandidate.canonicalId,sourceVersion:qaCandidate.sourceVersion,
+        biome:original.road.site.biome,classification:original.road.site.classification,
+        contractSha256:qaCandidate.contractSha256,contractArtifactSha256:'1'.repeat(64)},sites:[]};
+    const packetBytes=Buffer.from(JSON.stringify(packet));
+    await writeFile(resolve(folder,'pending-qa.json'),packetBytes);
+    qaCandidate.pendingRetainedQa={packet:{file:rel('pending-qa.json'),sha256:sha(packetBytes)},artifacts:[]};
+    await writeFile(resolve(folder,'qa-work.json'),JSON.stringify(qaWork));
+    await invoke(rel('qa-work.json'),rel('qa-report.json'),'--validate-only');
+    const qa=JSON.parse(await readFile(resolve(folder,'qa-report.json')));
+    assert.deepEqual(qa.records[1].pendingRetainedQa,{state:'needs-evidence',verifiedSiteCount:0,placementAuthority:false,catalogAuthority:false,sites:[]});
+    delete qa.records[1].pendingRetainedQa;
+    assert.deepEqual(qa,validated);
+    const foreign=Buffer.from(JSON.stringify({...packet,candidate:{...packet.candidate,contractSha256:'2'.repeat(64)}}));
+    await writeFile(resolve(folder,'pending-qa-foreign.json'),foreign);
+    qaCandidate.pendingRetainedQa.packet={file:rel('pending-qa-foreign.json'),sha256:sha(foreign)};
+    await writeFile(resolve(folder,'qa-work.json'),JSON.stringify(qaWork));
+    await invoke(rel('qa-work.json'),rel('qa-foreign-report.json'),'--validate-only');
+    const foreignOut=JSON.parse(await readFile(resolve(folder,'qa-foreign-report.json')));
+    assert.equal(foreignOut.records[1].pendingRetainedQa.reason,'foreign-qualification-flow-qa-packet');
+    delete foreignOut.records[1].pendingRetainedQa;
+    assert.deepEqual(foreignOut,validated);
     const mismatched=structuredClone(original);
     for(const c of mismatched.candidates)c.contractSha256='0'.repeat(64);
     await writeFile(resolve(folder,'mismatch.json'),JSON.stringify(mismatched));

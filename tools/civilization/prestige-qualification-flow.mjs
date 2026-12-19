@@ -1,3 +1,4 @@
+import {checkPendingRetainedQa} from './pending-retained-road-qa.mjs';
 import {summarizePrefabLayerInput} from './inspect-prefab-layers.mjs';
 import { inspectPack5SourceAdmissibility } from './prestige-pack5-source-precheck.mjs';
 import { isOriginalModuleBlueprint } from '../../src/civilization/settlement-materializer.mjs';
@@ -57,7 +58,7 @@ function parseWork(work) {
       Number.isSafeInteger(bounds[k])&&bounds[k]>=1&&bounds[k]<=limit),'Explicit bounded scout limits required');
   check(Array.isArray(candidates)&&candidates.length>=1&&candidates.length<=6,'Expected 1 to 6 candidates');
   for(const c of candidates){
-    check(exactKeys(c,['canonicalId','sourceVersion','contractSha256','priority','control','source','intrinsic','proofRefs'])&&
+    check(exactKeys(c,['canonicalId','sourceVersion','contractSha256','priority','control','source','intrinsic','proofRefs','pendingRetainedQa'])&&
       /^r[1-3]:[a-z0-9:-]{1,100}$/.test(c.canonicalId??'')&&digest.test(c.sourceVersion??'')&&digest.test(c.contractSha256??'')&&
       [undefined,true,false].includes(c.control)&&[undefined,'stock','reviewed-eastern-desert-source-only'].includes(c.source),
     'Invalid exact original candidate');
@@ -65,10 +66,40 @@ function parseWork(work) {
       isPin({file:c.intrinsic.file,sha256:c.intrinsic.sha256})&&Number.isInteger(c.intrinsic.turns)&&
       c.intrinsic.turns>=0&&c.intrinsic.turns<=3&&typeof c.intrinsic.mode==='string'&&
       [undefined,true,false].includes(c.intrinsic.allowCompactPack1),'Invalid intrinsic reference');
+    if(c.pendingRetainedQa!==undefined){
+      const q=c.pendingRetainedQa;
+      check(exactKeys(q,['packet','artifacts'])&&isPin(q.packet)&&Array.isArray(q.artifacts)&&
+        q.artifacts.length<=64&&q.artifacts.every(isPin)&&new Set(q.artifacts.map(pin=>pin.sha256)).size===q.artifacts.length,
+        'Invalid owner-pinned QA packet or explicit artifact list');
+    }
     if(c.proofRefs!==undefined)check(Array.isArray(c.proofRefs)&&c.proofRefs.length<=3&&c.proofRefs.every(isPin),'Invalid typed receipt references');
   }
   return planBatch(candidates,{posesPerCandidate:1,attemptsPerCandidate:1,msPerCandidate:600000}).order;
 }
+
+async function inspectCandidatePendingQa(root,c,site){
+  const {packet,artifacts}=c.pendingRetainedQa;
+  const paths=new Map(artifacts.map(pin=>[pin.sha256,pin.file]));
+  const no=(state,reason)=>({state,reason,verifiedSiteCount:0,placementAuthority:false,catalogAuthority:false,sites:[]});
+  try{
+    const packetBytes=await readLocal(root,packet.file,256*1024);
+    if(sha(packetBytes)!==packet.sha256)return no('refused','unmatched-qualification-flow-qa-packet-pin');
+    const parsed=JSON.parse(packetBytes), p=parsed?.candidate;
+    if(p?.id!==c.canonicalId||p?.sourceVersion!==c.sourceVersion||p?.contractSha256!==c.contractSha256||
+        p?.classification!==site.classification||p?.biome!==site.biome)
+      return no('refused','foreign-qualification-flow-qa-packet');
+    return await checkPendingRetainedQa({packetBytes,expectedQaSha256:packet.sha256,async readArtifact(id){
+      const path=paths.get(id);
+      if(path===undefined)return null;
+      try{return await readLocal(root,path,8*1024*1024);}
+      catch(error){if(error.code==='ENOENT')return null;throw error;}
+    }});
+  }catch(error){
+    return error.code==='ENOENT'?no('needs-evidence','no-local-qa-packet'):
+      no('refused','invalid-local-qualification-flow-qa-input');
+  }
+}
+
 
 export async function runQualificationFlow({root,work,validateOnly=false}) {
   root=await realpath(root);
@@ -122,6 +153,8 @@ export async function runQualificationFlow({root,work,validateOnly=false}) {
     const record={canonicalId:id,sourceVersion:c.sourceVersion,site:{state:'not-tested'},prefab:{state:'missing',reason:'no-pinned-intrinsic-report'},
       typedHandoff:{state:'not-supplied',provesSite:false},intake:{state:'not-assessed'}};
     result.records.push(record);
+    // Pending QA must not depend on a stock catalog row or change any decision below.
+    if(c.pendingRetainedQa!==undefined)record.pendingRetainedQa=await inspectCandidatePendingQa(root,c,road.site);
     if(!row||row.sourceVersion!==c.sourceVersion||jsha(row.placement)!==c.contractSha256||
       !row.settlements?.includes(road.site.classification)||row.biome!==road.site.biome||!allowsNewAlphaBuilding(row)){
       record.site={state:'refused',reason:'missing-or-foreign-exact-original-contract'};continue;
