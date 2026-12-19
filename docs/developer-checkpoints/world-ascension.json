@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "bf97ffc4c3b6d429e263314e2764a2629124a3d8",
+  "head": "9fa12d8409328d3cc83f931491ec2572c6be790b",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,36 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Prestige road-ready parcel screening",
+  "phase": "Prestige supported first exterior doorstep",
   "session": "dot-20261218-publisher-01",
   "operator": "personal",
-  "done": "Add a bounded read-only lot ranker that verifies current pavers and screens dry support and approach before a small number of native preflights. No live game or catalog changes.",
-  "blocker": "A ranked lot is a review candidate, not placement authority. The positive road control uses one synthetic paver.",
-  "remaining": "Use the ranker on genuine independent roads for candidates still blocked by terrain.",
-  "next": "Feed only a verified promising real parcel into native placement and installed qualification.",
+  "done": "Native receiver can derive one dry supported first tread when the complete authored approach and road ground checks pass. Preflight exposes a pending read-only advisory; it never grants a road socket, accepts caller fill or changes catalog.",
+  "blocker": "Duneflute still needs real installed gameplay, Settings Save and offline recovery, plus an independent second site for admission.",
+  "remaining": "Verify the exact Town lot in the packaged browser and seek a second genuine witness without waiving gates.",
+  "next": "Use native controlled proof to run the installed gameplay test; leave catalog unchanged until full paired evidence.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "9/9 road-ready parcel and existing footing scout tests",
-    "Archived Desert: 44 poses and 343 cheap reads, three native protected-fill refusals",
-    "Synthetic mountain control: 144 dry contacts, zero cuts or fills, unchanged world and ownership",
-    "1547 source-verified cache assets unchanged"
+    "Baseline recorded exactly two expected failures: no first-tread advisory and blocked-entry",
+    "35/35 combined native, road protection, road ranker and footing tests",
+    "Fresh update and atomic offline tests",
+    "1548 source-verified cache assets; 217 admissions untouched"
   ],
   "files": [
-    "tools/civilization/rank-road-ready-parcels.mjs",
-    "tests/civ-road-ready-parcels.test.mjs"
+    "index.html",
+    "nonblock-stage-assets.json",
+    "recover.html",
+    "src/app-update.mjs",
+    "src/civilization/settlement-first-exterior-footing.mjs",
+    "src/civilization/settlement-hillside.mjs",
+    "src/civilization/settlement-prestige-preflight.mjs",
+    "src/civilization/settlement-prestige.mjs",
+    "sw-m5.js",
+    "sw-nonblock-stage.js",
+    "tests/civ-prestige-first-exterior-footing.test.mjs"
   ],
   "recovery": [
-    "tools/civilization/rank-road-ready-parcels.mjs",
-    "tests/civ-road-ready-parcels.test.mjs"
+    "tests/civ-prestige-first-exterior-footing.test.mjs",
+    "src/civilization/settlement-first-exterior-footing.mjs",
+    "src/civilization/settlement-hillside.mjs"
   ]
 }
