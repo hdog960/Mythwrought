@@ -1,0 +1,70 @@
+{
+  "mode": "cold",
+  "scope": {
+    "site": "civ:surface-v1:-1247:2:3",
+    "seed": -1247,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "origin": "http://127.0.0.1:47863/",
+  "sealSha256": "f515662427d52ddfb15e8e109e99a452becfb9399fda188bcf407e6803333a48",
+  "checks": {
+    "originClosed": "ECONNREFUSED",
+    "fromServiceWorker": true,
+    "profile": {
+      "kind": "mythwrought-generation-profile",
+      "version": 1,
+      "generator": "mythwrought-world-ascension-v120",
+      "seed": -1247
+    },
+    "loader": {
+      "id": "r1:greenhouse:desert:medium:001",
+      "version": "c24c7a2ea6acf8a02daf4b4673da7fc83bdfb9654b6847e1e0a4103b118f3ce0",
+      "classes": [
+        "town"
+      ],
+      "indexPin": "9ae346f59cf283ede4abd23563f89fe98795895abd393dffb7b159bacf5db6de",
+      "approvalsPin": "cdbb53a3ae777dd5a47625e7556aecc640bf59b483eec6840857766b6c1816f5",
+      "sourceHash": "c24c7a2ea6acf8a02daf4b4673da7fc83bdfb9654b6847e1e0a4103b118f3ce0",
+      "contractHash": "bb5aeede700835cc6c0a48eb624ebc119410d0f9ee94642a67ac3535c29eaf95"
+    },
+    "before": {
+      "receipts": [
+        "eaebe9fe6667f65e8890ad7d75f12d9be01b9d4c1e5f776575989e821327e39c",
+        "d4f9d66164ad74ba7b0ca2371b488f583db40794b7159ae7a86d6710dcd280d8",
+        1,
+        2
+      ],
+      "roads": 1245,
+      "planters": 4,
+      "entrance": [
+        0,
+        0
+      ],
+      "worldOwners": {
+        "base": "cef48550406699477f7c6d86512eba1f608dbd8d3a0b4415531d657ca02c06d9",
+        "profile": "5e71fd1f92f3a50cdb947d037cbcce4ef6950f58288fb2784d02ad2b08f3675c",
+        "pack2": "dad1000dd10c95c40040dc89fd9b51c20640d2c106c7e8224ab09347ded05484",
+        "manual14": "b5293dd714f651e2ae6f1d8524c322f43a7055e67b71a1476f4dcec7e4aef945",
+        "pack5": "aeb2d604c8d2925e59b93516ce70567b9961f5723c921e467510237338ff94e1"
+      },
+      "exactStageOwnerMatches": {
+        "base": true,
+        "profile": true,
+        "pack2": true,
+        "manual14": true,
+        "pack5": true
+      }
+    },
+    "exactColdComparison": true,
+    "initialPose": {
+      "x": 0.5,
+      "z": 0.5,
+      "feet": 6,
+      "yaw": 3.141592653589793,
+      "seed": -1247,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "errors": []
+}

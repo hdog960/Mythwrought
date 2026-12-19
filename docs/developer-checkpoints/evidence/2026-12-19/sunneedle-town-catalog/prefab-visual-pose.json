@@ -1,0 +1,154 @@
+{
+  "mode": "cold",
+  "scope": {
+    "seed": 2131249359,
+    "site": "civ:surface-v1:2131249359:-3:-2",
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "pose": {
+    "origin": [
+      -1887,
+      13,
+      -1066
+    ],
+    "turns": 0
+  },
+  "origin": "http://127.0.0.1:47874/",
+  "sealSha256": "f515662427d52ddfb15e8e109e99a452becfb9399fda188bcf407e6803333a48",
+  "planSha256": "d9fa9701d688b996ad2d7b5c6d41194aff8110ed1c8d5dc4f28615fd34feb47a",
+  "matchedBeforeSha256": "80e919011e1bf6962787aa9ea47efcefdd55bbd412b682d07799c8f0ce4d02f3",
+  "checks": {
+    "originClosed": "ECONNREFUSED",
+    "fromServiceWorker": true,
+    "profile": {
+      "kind": "mythwrought-generation-profile",
+      "version": 1,
+      "generator": "mythwrought-world-ascension-v120",
+      "seed": 2131249359
+    },
+    "loader": {
+      "id": "r1:greenhouse:desert:medium:001",
+      "version": "c24c7a2ea6acf8a02daf4b4673da7fc83bdfb9654b6847e1e0a4103b118f3ce0",
+      "classes": [
+        "town"
+      ],
+      "indexPin": "9ae346f59cf283ede4abd23563f89fe98795895abd393dffb7b159bacf5db6de",
+      "approvalsPin": "cdbb53a3ae777dd5a47625e7556aecc640bf59b483eec6840857766b6c1816f5",
+      "sourceHash": "c24c7a2ea6acf8a02daf4b4673da7fc83bdfb9654b6847e1e0a4103b118f3ce0",
+      "contractHash": "bb5aeede700835cc6c0a48eb624ebc119410d0f9ee94642a67ac3535c29eaf95"
+    },
+    "before": {
+      "receipts": [
+        "e7e43b58a46c2d51a124e9cdcd0138927ec947cd1d6e7e4915e17ddf1ac5806f",
+        "5441370a33b2e220c19861870152f9e2e6ec1f7c6a7764707e699ced2878909a",
+        1,
+        2
+      ],
+      "retainedPavers": 874,
+      "newPavers": 1,
+      "changedPack2": [
+        "-1872,12,-1070"
+      ],
+      "unchangedLots": 14,
+      "retainedOwnerRows": {
+        "manual14": 1490,
+        "expectedManual14": 1490,
+        "pack3": true,
+        "pack5": true
+      },
+      "originalGlass": 118,
+      "glassOrientations": {
+        "0": 112,
+        "1": 2,
+        "2": 2,
+        "3": 2
+      },
+      "planter": {
+        "at": [
+          -1880,
+          14,
+          -1040
+        ],
+        "block": 4,
+        "workingMechanics": false
+      },
+      "lip": 3,
+      "entrance": [
+        0,
+        0
+      ],
+      "worldOwners": {
+        "base": "4a2c12e93327dbc1b447f709b0e1f93ce7be0c678205926a832518d8a918e827",
+        "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+        "pack2": "28603cd57a36471f9e32a1a55741a69723008bb4b2b4056a739a126babd4cf6b",
+        "manual14": "348bed544bf3a726d911a20f36133fe0e7971257aae64e08ef919dc508e63ce8",
+        "pack5": "7414c187d5832c173fffebe36567b5b85d76ce98945de16c9b999d45bb669409",
+        "pack3": "433b2d5fe0ec04ea71d946a4281f63bc3e39a98613ec0cb05ddcab71fed9f016"
+      },
+      "exactStageOwnerMatches": {
+        "base": true,
+        "profile": true,
+        "pack2": true,
+        "manual14": true,
+        "pack5": true,
+        "pack3": true
+      }
+    },
+    "exactColdComparison": true,
+    "initialPose": {
+      "x": 0.5,
+      "z": 0.5,
+      "feet": 9,
+      "yaw": 3.141592653589793,
+      "seed": 2131249359,
+      "creative": false,
+      "onGround": true
+    },
+    "overhead": {
+      "original": {
+        "spans": [
+          [
+            -1886,
+            -1860
+          ],
+          [
+            15,
+            22
+          ],
+          [
+            -1065,
+            -1035
+          ]
+        ],
+        "top": 27
+      },
+      "from": [
+        -1864,
+        45,
+        -1041
+      ],
+      "aim": [
+        -1873,
+        21,
+        -1050
+      ],
+      "observed": {
+        "x": -1863.5,
+        "z": -1040.5,
+        "feet": 45.01,
+        "yaw": -2.356194490192345,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "file": "scratch/sunneedle-supplementary-overhead.png",
+      "sha256": "7e510da9541bfbb6bac195180f840ba26756c0af714f99f9742f627a5d5bd523"
+    }
+  },
+  "errors": [],
+  "timings": {
+    "stockLoaderAndExactOwnersMs": 23258,
+    "exactClosedOriginRecoveryMs": 23260,
+    "elapsedMs": 32777
+  }
+}
