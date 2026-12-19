@@ -47,10 +47,25 @@ export async function openBatchStages({ root, siteHarness }) {
       if (row.sourceVersion !== c.sourceVersion) return { verdict: 'skip', reason: 'other-version-admitted' };
       return c.control ? { verdict: 'pass', reason: 'control-existing' } : { verdict: 'skip', reason: 'already-admitted' };
     } },
-    { name: 'intrinsic-evidence', version: '1', run: async c => {
+    { name: 'intrinsic-evidence', version: '2', run: async c => {
       const row = await intrinsicRow(c);
       if (!row) return { verdict: 'defer', reason: 'needs-intrinsic-run' };
       if (row.state === 'unpinned') return { verdict: 'defer', reason: 'unpinned-intrinsic-report' };
+      if (row.failedCheck === 'native-roof-alignment' && c.stockRoofAdvisory) {
+        const pin = c.stockRoofAdvisory;
+        const bytes = await pinned(pin.report, pin.sha256);
+        let report;
+        try { if (bytes) report = JSON.parse(bytes); } catch {}
+        if (report?.schema === 'mythwrought.detached-stock-roof-phase-advisory.v1' &&
+            report.state === 'detached-phase-candidate' && report.scope === 'detached-native-receiving-only' &&
+            report.canonicalId === c.canonicalId && report.sourceVersion === c.sourceVersion &&
+            report.generator === pin.generator && report.generator === c.generator &&
+            report.ordinarySiteVerified === false && report.transferableSiteApproval === false &&
+            Array.isArray(report.phase) && report.phase.length === 3 && report.phase.every(Number.isSafeInteger) &&
+            /^[a-f0-9]{64}$/.test(report.nativeSnapshot ?? ''))
+          return { verdict: 'defer', reason: 'detached-stock-roof-phase-needs-exact-site-and-installed-proof',
+            detail: { phase: report.phase, advisory: pin.sha256, legacyFailure: row.reason } };
+      }
       if (row.state !== 'native-compatible') return { verdict: 'fail', kind: 'intrinsic', reason: 'native-qualifier-exception',
         detail: { check: row.failedCheck ?? null, reason: row.reason ?? null } };
       return { verdict: 'pass' };
@@ -106,6 +121,7 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
   if (siteHarness) paths.add(siteHarness);
   for (const c of candidates) {
     if (c.intrinsic) paths.add(c.intrinsic.report);
+    if (c.stockRoofAdvisory) paths.add(c.stockRoofAdvisory.report);
     for (const gate of c.gates ?? []) {
       paths.add(gate.evidence);
       const bytes = await readFile(resolve(root, gate.evidence)).catch(() => null);

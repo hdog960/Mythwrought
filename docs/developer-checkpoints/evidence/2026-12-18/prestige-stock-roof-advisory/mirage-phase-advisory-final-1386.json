@@ -1,0 +1,76 @@
+{
+  "schema": "mythwrought.detached-stock-roof-phase-advisory.v1",
+  "generator": "mythwrought-world-ascension-v120",
+  "canonicalId": "r1:house:desert:small:005",
+  "scope": "detached-native-receiving-only",
+  "ordinarySiteVerified": false,
+  "transferableSiteApproval": false,
+  "maxScreens": 24,
+  "maxReceiving": 4,
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "sourceVersion": "c241a56b13f9a995423d39df3f484fc41c778fd68a9d87aeb46fb43dcd5807cb",
+  "attempts": [
+    {
+      "phase": [
+        7,
+        4,
+        6
+      ],
+      "state": "native-advisory-pass"
+    }
+  ],
+  "receivingAttempts": 1,
+  "state": "detached-phase-candidate",
+  "phase": [
+    7,
+    4,
+    6
+  ],
+  "placementContractSha256": "a7a9eadb80a992027bf3f35ae39f0e5c920e3b877bf624eaa5e32fcd81a93ee9",
+  "rooms": 1,
+  "composedRoof": [
+    {
+      "key": "0,0",
+      "bytes": 668348,
+      "trianglePrefixIndices": 30192,
+      "instances": 528,
+      "stripInputs": 2640,
+      "sourceTerrain": "d41fe5e3eb15613afb4d8986849de9240816e95bbb00930847c29f9f83bed468",
+      "vertices": "d99e1cb7ed723515dee4c16ea411a6a3e7b9a7282d17e98ad006b3048efd42eb",
+      "indices": "dc6ea41cdbb42a904417a0f2b74f4b6ffa89358f2a6373325ce4383fd3ed06dd",
+      "roofInstances": "8696b44dc22b9101259596c29f25af7e331dbbde6196238dd4be4f9185b52a6b",
+      "water": "fc44682a789f5a4fa683976855444571325e6f4403a7481ac0365aa9c71b28b3",
+      "indexedRoofSelectors": false
+    },
+    {
+      "key": "1,0",
+      "bytes": 569804,
+      "trianglePrefixIndices": 26904,
+      "instances": 528,
+      "stripInputs": 2640,
+      "sourceTerrain": "5c51d14527a0088dcbf557e733c03c165ce046cfdc73a68ecfd4b149dd57a8dc",
+      "vertices": "3ecc16d7f3da18539a28005c42d8a91d389d801c39c6af2506e146cf79676560",
+      "indices": "2399375ae811bd78cdca1148b9a6881f3f794749b5a126e0eed5252c20d97188",
+      "roofInstances": "045607a047a957992cea7ebd978822b470723e3ca42edd6807211e5de16a055b",
+      "water": "83d4c5a63807172ece90ec6efe85b16c1e5672c0fd452c39aa2d9fa4079c9cf4",
+      "indexedRoofSelectors": false
+    }
+  ],
+  "ownerBudget": {
+    "owners": [
+      {
+        "key": "0,0",
+        "bytes": 668348
+      },
+      {
+        "key": "1,0",
+        "bytes": 569804
+      }
+    ],
+    "upperOwners": 0,
+    "upperBytes": 0
+  },
+  "nativeSnapshot": "b14eda87f37d417cb72e6372e5a163b8bff8560d587e0281b9f51a2f867a9a96",
+  "nextGate": "exact-ordinary-site-fit-and-installed-service-proof"
+}

@@ -23,9 +23,9 @@ import { createWorldQuery } from '../../src/mobs/world-query.mjs';
 import { loadPack2LiveWorld, Pack2LiveWorld, savePack2LiveWorld } from '../../src/pack2-world.mjs';
 import { worldSlotKey } from '../../src/seeds.mjs';
 import { combineTerrainVertices, composeTerrainMesh } from '../../src/terrain-mesh-composition.mjs';
-import { BLOCK, meshChunk } from '../../src/voxel.mjs';
+import { BLOCK, CHUNK_SIZE, meshChunk } from '../../src/voxel.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
-import { validateUpperSectionGeometry } from '../../src/world-height-budget.mjs';
+import { UPPER_GPU_OWNERS, UPPER_RESIDENT_BYTES, UPPER_STAGE_BYTES, validateUpperSectionGeometry } from '../../src/world-height-budget.mjs';
 import { ELDERWOOD_WORKERS } from '../../src/world-ascension/aetherwilds-workplace-actors.mjs';
 import { nativeHearthOverlay } from './native-hearth-overlay.mjs';
 import { chooseNorthRoofOrigin } from './north-roof-budget.mjs';
@@ -51,23 +51,26 @@ const derivedWorkdayIntents = {
     rest: ['attend-bathing-court', 'attend-changing-room'] },
 };
 
-function readInstancedHearthComposition(world, layers, sections) {
+function readInstancedHearthComposition(world, layers, sections, stockAdvisory = false) {
   const digest = view => sha(Buffer.from(view.buffer, view.byteOffset, view.byteLength));
   return sections.map(owner => {
     const [x, z, section] = owner.split(',').map(Number), key = runtimeMeshKey(x, z, section);
     const manual = meshManual14Chunk(layers.manual14.layer, x, z, section);
     const original = meshChunk(world, x, z, section);
     const upper = section > 0 ? layers.pack5.layer.upperMesh(key) : null;
-    const { vertices, indices, roofInstances, indexedRoofSelectors } = composeTerrainMesh(original, layers.pack3.runtime, manual.opaque, upper,
-      x, z, section, manual.packedOpaque, manual.indexedOpaque);
+    const { vertices, indices, roofInstances, indexedRoofSelectors, styledOpaque } = composeTerrainMesh(original, layers.pack3.runtime, manual.opaque, upper,
+      x, z, section, manual.packedOpaque, manual.indexedOpaque, { reuseSurfaceSource: stockAdvisory });
     assert.ok(roofInstances?.length, 'Original receiving scope did not produce the expected Pack 3 strip');
     const naturalWater = pack2WaterSectionVertices(world, x, z, section);
     const water = manual.packedOpaque || manual.indexedOpaque ? naturalWater : combineTerrainVertices(naturalWater, manual.transparent);
-    const bytes = validateUpperSectionGeometry(vertices, water, indices, manual.packedOpaque, roofInstances, indexedRoofSelectors);
+    const bytes = validateUpperSectionGeometry(vertices, water, indices, manual.packedOpaque, roofInstances, indexedRoofSelectors, styledOpaque);
     const instances = roofInstances.length / PACK3_ROOF_INSTANCE_FIELDS;
     return { key, bytes, trianglePrefixIndices: indices.length, instances,
       stripInputs: instances * PACK3_ROOF_STRIP_SELECTORS.length, sourceTerrain: digest(original),
-      vertices: digest(vertices), indices: digest(indices), roofInstances: digest(roofInstances), water: digest(water) };
+      vertices: digest(vertices), indices: digest(indices), roofInstances: digest(roofInstances), water: digest(water),
+      ...(stockAdvisory && { indexedRoofSelectors: Boolean(indexedRoofSelectors), ...(styledOpaque && { styled: {
+        positions: digest(styledOpaque.positions), styles: digest(styledOpaque.styleIds), texels: digest(styledOpaque.texels),
+      } }) }) };
   });
 }
 
@@ -264,13 +267,30 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
       const layers = mount(world);
       check = 'native-construction-and-render-budget';
       placeHouse(world, layers, overlay, plan, positions.at);
+      let verifiedRoofSections = roofWitness?.sections;
       if (roofWitness) {
         check = 'native-strip-receiving-composition';
+        if (roofWitness.stockAdvisory) {
+          const stockOwners = layers.validateUpperFurnishings();
+          const upper = stockOwners.filter(owner => owner.key.startsWith('sky:'));
+          const total = upper.reduce((sum, owner) => sum + owner.bytes, 0);
+          assert.ok(upper.length <= UPPER_GPU_OWNERS && total <= UPPER_RESIDENT_BYTES && total <= UPPER_STAGE_BYTES,
+            'Detached upper replacement batch exceeds the stock aggregate GPU ceiling');
+          result.detachedStockOwnerBudget = { owners: stockOwners, upperOwners: upper.length, upperBytes: total };
+          const sections = new Set(layers.pack3.runtime.entries().map(({ at: [x, y, z] }) =>
+            [Math.floor(x / CHUNK_SIZE), Math.floor(z / CHUNK_SIZE), runtimeSectionForY(y)].join(',')));
+          verifiedRoofSections = [...sections].filter(owner => {
+            const [x, z, section] = owner.split(',').map(Number);
+            return layers.pack3.runtime.chunkNeedsIndex(x, z, section) &&
+              Boolean(layers.pack3.runtime.compactChunkMesh(x, z, section)?.roofInstances);
+          });
+          assert.ok(verifiedRoofSections.length, 'Stock indexed strip route did not mount');
+        }
         const actualRoofs = layers.pack3.runtime.entries();
         result.roofOwner = { cells: actualRoofs.length,
           authoredCells: actualRoofs.filter(row => row.authoredRoof === true).length,
           orientations: [...new Set(actualRoofs.map(row => row.yaw))].sort((a, b) => a - b) };
-        result.composedRoof = readInstancedHearthComposition(world, layers, roofWitness.sections);
+        result.composedRoof = readInstancedHearthComposition(world, layers, verifiedRoofSections, roofWitness.stockAdvisory);
       }
       check = 'cold-native-save';
       assert.ok(savePack2LiveWorld(storage, world).ok);
@@ -283,7 +303,7 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
       const snapshot = [cold.save(), cold.pack2Snapshot(), state.manual14.snapshot(), state.pack5.snapshot(), state.pack3?.runtime.serialize() ?? null];
       assert.deepEqual(snapshot, [baseImage, world.pack2Snapshot(), layers.manual14.snapshot(), layers.pack5.snapshot(), layers.pack3?.runtime.serialize() ?? null]);
       result.nativeSnapshot = sha(JSON.stringify(snapshot));
-      if (roofWitness) assert.deepEqual(readInstancedHearthComposition(cold, state, roofWitness.sections), result.composedRoof);
+      if (roofWitness) assert.deepEqual(readInstancedHearthComposition(cold, state, verifiedRoofSections, roofWitness.stockAdvisory), result.composedRoof);
       if (allowCompactPack1) {
         const layer = state.manual14.layer;
         const sections = new Set(layer.entries().map(row => manual14ChunkKey(row.at)));
