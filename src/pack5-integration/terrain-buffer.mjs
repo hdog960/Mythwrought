@@ -63,15 +63,16 @@ function rowSize(record,cache){
   return cache.get(key);
 }
 // Material zero and UVs are identical to the original nine-float path.
-export function pack5IndexedPartition(geometry){
+export function pack5IndexedPartition(geometry,{exactWords=false}={}){
   const dense=pack5TerrainVertices(geometry),rows=[],lookup=new Map();
   const indices=new Uint16Array(dense.length/9);
+  const words=exactWords?new Uint32Array(dense.buffer):null;
   for(let i=0;i<indices.length;i++){
-    const vertex=dense.subarray(i*9,i*9+8),key=vertex.join(',');
+    const vertex=dense.subarray(i*9,i*9+8),key=(words?words.subarray(i*9,i*9+8):vertex).join(',');
     let index=lookup.get(key);
     if(index===undefined){
       index=rows.length/8;
-      if(index>=65536)throw Error('Pack 5 partition index overflow');
+      if(index>=(exactWords?0xffff:65536))throw Error('Pack 5 partition index overflow');
       lookup.set(key,index);
       rows.push(...vertex);
     }
@@ -80,11 +81,36 @@ export function pack5IndexedPartition(geometry){
   return {vertices:new Float32Array(rows),indices};
 }
 
+// Called only for a bounded complete stock page, never to change its members.
+function pack5CompleteIndexedPage(page,layer){
+  const meshes=[],references=page.denseBytes/36;
+  let vertices=0,count=0;
+  for(const record of page.items){
+    const mesh=layer.meshAt(record.anchor);
+    if(!mesh||mesh.positions.length%3||mesh.colors.length!==mesh.positions.length/3*4||
+       mesh.indices.length%3)throw Error('Invalid Pack 5 page source');
+    const sourceVertices=mesh.positions.length/3;
+    if(mesh.indices.some(i=>!Number.isSafeInteger(i)||i<0||i>=sourceVertices))throw Error('Invalid Pack 5 page element');
+    vertices+=sourceVertices;count+=mesh.indices.length;
+    if(count>references||vertices>references||vertices>0xffff)throw Error('Pack 5 page source extent exceeds its reservation');
+    meshes.push(mesh);
+  }
+  if(count!==references)throw Error('Pack 5 page source geometry changed');
+  const positions=new Float32Array(vertices*3),colors=new Float32Array(vertices*4),indices=new Uint16Array(count);
+  let v=0,e=0;
+  for(const mesh of meshes){
+    positions.set(mesh.positions,v*3);colors.set(mesh.colors,v*4);
+    for(const index of mesh.indices)indices[e++]=v+index;
+    v+=mesh.positions.length/3;
+  }
+  return pack5IndexedPartition({positions,colors,indices},{exactWords:true});
+}
+
 export function createPack5GpuStream(gl,layer,{
   maxInstances=PACK5_DRAW_INSTANCE_BUDGET,maxDistance=PACK5_DRAW_DISTANCE,
   maxBytes=PACK5_GPU_RESIDENT_BYTES,maxPages=PACK5_GPU_MAX_PAGES,
   pageBytes=PACK5_GPU_PAGE_BYTES,pageInstances=PACK5_GPU_PAGE_INSTANCES,
-  uploadsPerRefresh=1,includeRecord=()=>true,selectPartition=null
+  uploadsPerRefresh=1,includeRecord=()=>true,selectPartition=null,indexNewDensePages=false
 }={}){
   if(!gl||typeof gl.createBuffer!=='function'||typeof gl.deleteBuffer!=='function'||
     !layer||typeof layer.list!=='function'||typeof layer.meshAt!=='function'||
@@ -98,6 +124,8 @@ export function createPack5GpuStream(gl,layer,{
     throw Error('Invalid Pack 5 paged GPU budget');
   const sizes=new Map(),retry=new GpuUploadRetry();
   const partitionMeshes=new Map();
+  // Metadata only. Keep at most one measurement per current stock page key.
+  const densePlans=new Map();
   const discard=entry=>{
     gl.deleteBuffer(entry.buffer);
     if(entry.index)gl.deleteBuffer(entry.index);
@@ -163,8 +191,34 @@ export function createPack5GpuStream(gl,layer,{
     }
     pages.sort((a,b)=>Number(b.partition)-Number(a.partition)||a.near-b.near||a.key.localeCompare(b.key));
     const chosen=[];let used=0;
+    if(indexNewDensePages){
+      const current=new Map(pages.map(page=>[page.key,page.signature]));
+      for(const [key,plan] of densePlans)
+        if(current.get(key)!==plan.signature)densePlans.delete(key);
+    }
     for(const page of pages){
       if(chosen.length===maxPages)break;
+      if(indexNewDensePages&&!page.partition){
+        page.denseBytes=page.bytes;
+        const old=resident.get(page.key);
+        if(old?.signature===page.signature){
+          // Keep the existing buffer, whichever exact representation it uses.
+          page.bytes=old.bytes;
+        }else{
+          let plan=densePlans.get(page.key);
+          if(!plan){
+            let indexedBytes=0;
+            try{
+              const {vertices,indices}=pack5CompleteIndexedPage(page,layer);
+              const measured=vertices.byteLength+indices.byteLength;
+              if(measured<page.denseBytes&&measured<=pageBytes)indexedBytes=measured;
+            }catch{} // The original dense path owns source errors and fallbacks.
+            plan={signature:page.signature,indexedBytes};
+            densePlans.set(page.key,plan);
+          }
+          if(plan.indexedBytes){page.indexedDense=true;page.bytes=plan.indexedBytes;}
+        }
+      }
       if(page.bytes+used>maxBytes)continue;
       chosen.push(page);used+=page.bytes;
     }
@@ -223,6 +277,20 @@ export function createPack5GpuStream(gl,layer,{
             }
             if(vertices.byteLength+indices.byteLength!==page.bytes)throw Error('Pack 5 partition bytes changed');
             uploadedPage=uploadPackedOpaqueTerrain(gl,{vertices,indices});
+          }else if(page.indexedDense){
+            const packed=pack5CompleteIndexedPage(page,layer);
+            if(packed.vertices.byteLength+packed.indices.byteLength!==page.bytes||
+               page.bytes>pageBytes||[...resident.values()].reduce((sum,row)=>sum+row.bytes,0)+page.bytes>maxBytes)
+              throw Error('Pack 5 indexed page exceeds exact reservation');
+            // The generic uploader leaves both bindings on the current VAO.
+            // A new ordinary page must not change the next stock pass's state.
+            const array=gl.getParameter(gl.ARRAY_BUFFER_BINDING);
+            const elements=gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING);
+            try{uploadedPage=uploadPackedOpaqueTerrain(gl,packed);}
+            finally{
+              gl.bindBuffer(gl.ARRAY_BUFFER,array);
+              gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,elements);
+            }
           }else{
             const blocks=page.items.map(row=>pack5TerrainVertices(layer.meshAt(row.anchor)));
             const total=blocks.reduce((sum,b)=>sum+b.length,0);
@@ -232,12 +300,16 @@ export function createPack5GpuStream(gl,layer,{
             let at=0;for(const block of blocks){vertices.set(block,at);at+=block.length;}
             uploadedPage={buffer:uploadChunkBuffer(gl,vertices),count:total/9};
           }
-          resident.set(page.key,{...uploadedPage,bytes:page.bytes,instances:page.items.length,signature:page.signature});
+          resident.set(page.key,{...uploadedPage,bytes:page.bytes,instances:page.items.length,signature:page.signature,
+            ...(page.indexedDense&&{indexedDense:true})});
           uploadCount++;totalUploadedBytes+=page.bytes;
           maxUploadedPageBytes=Math.max(maxUploadedPageBytes,page.bytes);
           retry.success(page.key);lastError='';changed=true;uploaded++;
         }catch(error){
           uploadFailures++;lastError=String(error);
+          // No dual allocation. Next refresh re-reserves this exact signature
+          // at its dense cost before attempting the legacy dense upload.
+          if(page.indexedDense)densePlans.set(page.key,{signature:page.signature,indexedBytes:0});
           retry.fail(page.key,now,error);
           // Never render stale geometry if a placement changed but upload failed.
           break;
@@ -257,7 +329,15 @@ export function createPack5GpuStream(gl,layer,{
         const entry=resident.get(page.key);
         if(!entry||entry.signature!==page.signature)continue;
         if(entry.index){
-          drawPackedOpaqueTerrain(gl,entry,{atPos,atColor,atUv,atMat});
+          if(entry.indexedDense){
+            const array=gl.getParameter(gl.ARRAY_BUFFER_BINDING);
+            const elements=gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING);
+            try{drawPackedOpaqueTerrain(gl,entry,{atPos,atColor,atUv,atMat});}
+            finally{
+              gl.bindBuffer(gl.ARRAY_BUFFER,array);
+              gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,elements);
+            }
+          }else drawPackedOpaqueTerrain(gl,entry,{atPos,atColor,atUv,atMat});
         }else{
           gl.bindBuffer(gl.ARRAY_BUFFER,entry.buffer);
           gl.vertexAttribPointer(atPos,3,gl.FLOAT,false,36,0);
@@ -273,7 +353,7 @@ export function createPack5GpuStream(gl,layer,{
     invalidate(){
       // Lost WebGL contexts invalidate the old buffers; don't deleteBuffer.
       resident=new Map();desired=[];pendingPages=0;lastDrawCalls=0;
-      retry.clear();partitionMeshes.clear();lastError='';
+      retry.clear();partitionMeshes.clear();densePlans.clear();lastError='';
     },
     dispose(){
       for(const entry of resident.values())discard(entry);
