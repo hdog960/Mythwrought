@@ -1,5 +1,5 @@
 import { combinePack3ChunkMesh, PACK3_MAX_ADDED_VERTICES_PER_CHUNK } from './builder-assets/pack3-live.mjs';
-import { PACK3_RUNTIME_INDEX_INPUT_LIMIT } from './builder-assets/pack3-runtime.mjs';
+import { PACK3_RUNTIME_EXPANDED_INPUT_LIMIT } from './builder-assets/pack3-runtime.mjs';
 import { pack3RoofInstanceBytes } from './builder-assets/pack3-roof-instancing.mjs';
 import { indexTerrainTriangles, indexTerrainTrianglesInFinalBuffers, MAX_INDEXED_TERRAIN_VERTICES, planIndexedTerrainFinalBuffers } from './indexed-terrain-geometry.mjs';
 import { encodeIndexedTerrainStyles } from './indexed-terrain-style.mjs';
@@ -76,7 +76,7 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
   }
   if (indexedFittings) {
     const roofVertices = !compact && roof?.chunkMesh(cx, cz, section, {
-      maxVertices: roofNeedsIndex ? PACK3_RUNTIME_INDEX_INPUT_LIMIT : PACK3_MAX_ADDED_VERTICES_PER_CHUNK,
+      maxVertices: roofNeedsIndex ? PACK3_RUNTIME_EXPANDED_INPUT_LIMIT : PACK3_MAX_ADDED_VERTICES_PER_CHUNK,
     });
     // Keep the stock opaque ordering, including the existing packed roof suffix.
     const parts = [original, roofVertices, fittings, indexedFittings, furniture, compact].filter(Boolean);
@@ -84,7 +84,7 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
   }
   if (roofNeedsIndex) {
     const parts = compact ? [original, fittings] :
-      [original, roof.chunkMesh(cx, cz, section, { maxVertices: PACK3_RUNTIME_INDEX_INPUT_LIMIT }), fittings];
+      [original, roof.chunkMesh(cx, cz, section, { maxVertices: PACK3_RUNTIME_EXPANDED_INPUT_LIMIT }), fittings];
     if (furniture) parts.push(furniture);
     if (section > 0) {
       const inputBytes = parts.reduce((total, part) => total + part.byteLength, 0);

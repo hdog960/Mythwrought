@@ -51,7 +51,7 @@ test('the placement roof screen preserves the original institution footprint and
   const entry = { canonicalId: 'r4:civic-hall:desert:medium:01', sourceVersion };
   const roof = { at: [3, 8, 2], facing: 'east', asset: 'pack3:023' };
   const blueprint = { id: entry.canonicalId, schema: 'mythwrought.building-pool.roadmap-4.v1', type: 'civic-hall',
-    biome: 'desert', bounds: [12, 10, 8], openings: [{ at: [3, 1, 0], kind: 'entrance', facing: 'south' }],
+    biome: 'desert', bounds: [16, 10, 16], openings: [{ at: [3, 1, 0], kind: 'entrance', facing: 'south' }],
     dependencies: [], navigation: [], cells: [roof] };
   const { overlay } = originalInstitutionPlacement(blueprint, sourceVersion);
   const catalog = { async loadBlueprint(id, scope) {
@@ -68,8 +68,8 @@ test('the placement roof screen preserves the original institution footprint and
   }
 
   const dense = { ...entry };
-  blueprint.cells = Array.from({ length: 100 }, (_, index) =>
-    ({ ...roof, at: [index % 10, 8, Math.floor(index / 10)] }));
+  blueprint.cells = Array.from({ length: 180 }, (_, index) =>
+    ({ ...roof, at: [index % 15, 8, Math.floor(index / 15)] }));
   await screening.preparePlot(dense, { classification: 'city' });
   const plan = { origin: [0, 9, 16], turns: 0, entrances: [{ facing: 'north' }] };
   assert.throws(() => {
@@ -101,9 +101,9 @@ test('a roof above the seed-wide Pack 3 cap refuses every pose without requiring
 
 test('roof budget reuse keeps distinct native section crossings', async () => {
   const entry = { canonicalId: 'r1:house:temperate:small:001', sourceVersion };
-  const blueprint = { id: entry.canonicalId, footprint: { width: 10, depth: 5 } };
-  const cells = Array.from({ length: 100 }, (_, i) => ({
-    at: [i % 10, Math.floor(i / 50), Math.floor(i % 50 / 10)],
+  const blueprint = { id: entry.canonicalId, footprint: { width: 10, depth: 10 } };
+  const cells = Array.from({ length: 200 }, (_, i) => ({
+    at: [i % 10, Math.floor(i / 100), Math.floor(i % 100 / 10)],
     asset: 'pack3:023', orientation: 0,
   }));
   const screen = createHearthRoofScreen({ async loadBlueprint() { return blueprint; } },

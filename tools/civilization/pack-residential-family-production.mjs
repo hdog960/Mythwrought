@@ -11,7 +11,7 @@ import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hear
 import { settlementClassForSite } from '../../src/civilization/settlement-identity.mjs';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { pack3AssetBudget, pack3CompactAssetBudget, PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,
-  PACK3_RUNTIME_INDEX_INPUT_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
+  PACK3_RUNTIME_EXPANDED_INPUT_LIMIT, PACK3_RUNTIME_INDEX_INPUT_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
 import { resolvePack5BuilderAsset } from '../../src/pack5-integration/catalog.mjs';
 import { PACK5_GPU_PAGE_BYTES, pack5TerrainVertices } from '../../src/pack5-integration/terrain-buffer.mjs';
 import { measureNorthRoofSections } from './north-roof-budget.mjs';
@@ -72,7 +72,7 @@ for (const { indexed, bytes } of indexedReports) {
   const materials = new Map(Object.entries(indexed.materials ?? { [indexed.asset]: indexed.exactOriginalCells }));
   assert.ok([...materials.values()].every(count => Number.isSafeInteger(count) && count > 0));
   if (indexed.contacts) {
-    assert.ok(indexed.compact && indexed.rawVertices > PACK3_RUNTIME_INDEX_INPUT_LIMIT && indexed.visibleVertices <= PACK3_RUNTIME_INDEX_INPUT_LIMIT &&
+    assert.ok(indexed.compact && indexed.rawVertices > PACK3_RUNTIME_EXPANDED_INPUT_LIMIT && indexed.visibleVertices <= PACK3_RUNTIME_INDEX_INPUT_LIMIT &&
       indexed.indexedDraws > 0 && indexed.roofVertices <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT && indexed.roofBytes <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT * 36);
     assert.ok([indexed.layout, indexed.section].every(point => point?.length === 3 && point.every(Number.isSafeInteger)));
     assert.match(indexed.overlaySha256, /^[a-f0-9]{64}$/);
@@ -144,7 +144,7 @@ function indexedRoofReceipts(blueprint, result) {
   const receipts = new Set();
   for (const [key, section] of sections) {
     if (section.raw <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT) continue;
-    if (contacts && section.raw > PACK3_RUNTIME_INDEX_INPUT_LIMIT) {
+    if (contacts && section.raw > PACK3_RUNTIME_EXPANDED_INPUT_LIMIT) {
       const visible = contacts.get(key);
       const witness = coveredContacts.find(row => row.section.join(',') === key &&
         visible.raw <= row.visibleVertices && visible.vertices <= row.roofVertices &&

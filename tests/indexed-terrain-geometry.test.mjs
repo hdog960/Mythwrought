@@ -54,3 +54,14 @@ test('legacy terrain composition refuses a Pack 3 suffix that would emit the res
   assertFullUint16Range(compose(limit));
   assert.throws(() => compose(limit + 1), addressError);
 });
+
+test('a packed terrain suffix can submit more than 65535 references, not values', () => {
+ const count=65538;
+ const packed={vertices:new Float32Array(9*3),indices:Uint16Array.from({length:count},(_,i)=>i%3)};
+ const roof={chunkNeedsIndex:()=>true,compactChunkMesh:()=>packed};
+ const section=composeTerrainMesh(empty,roof,empty,null,0,0,1);
+ assert.equal(section.indices.length,count);
+ assert.equal(section.vertices.length/9,3);
+ assert.deepEqual(section.indices,packed.indices);
+ assert.equal(section.indices.includes(restartIndex),false);
+});

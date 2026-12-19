@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createPack3LiveBridge } from '../../src/builder-assets/pack3-live.mjs';
 import { inspectBlockTarget } from '../../src/blocks.mjs';
-import { PACK3_RUNTIME_INDEX_INPUT_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
+import { PACK3_RUNTIME_EXPANDED_INPUT_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
 import { VEILREACH_GENERATOR } from '../../src/environment-ground.mjs';
 import { indexTerrainTriangles } from '../../src/indexed-terrain-geometry.mjs';
 import { createMountainV8CandidateWorld } from '../../src/manual-biomes/mountain-v8-new-world-admission.mjs';
@@ -147,7 +147,7 @@ async function prepareUpperRoofWitness(expected, seed, fixtureName, requiredAsse
   if (expected.ordinaryInputs) {
     assert.equal(roof.runtime.chunkNeedsIndex(...expected.owner), true);
     assert.equal(roof.runtime.compactChunkMesh(...expected.owner), null);
-    const original = roof.runtime.chunkMesh(...expected.owner, { maxVertices: PACK3_RUNTIME_INDEX_INPUT_LIMIT });
+    const original = roof.runtime.chunkMesh(...expected.owner, { maxVertices: PACK3_RUNTIME_EXPANDED_INPUT_LIMIT });
     assert.equal(original.length / 9, expected.ordinaryInputs);
     const packed = indexTerrainTriangles([original]);
     opticalReference = { sourceSha256: digestView(original), packedSha256: digestView(packed.vertices),

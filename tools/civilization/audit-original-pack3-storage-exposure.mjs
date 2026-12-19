@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
-import { pack3AssetBudget, pack3CompactAssetBudget, PACK3_RUNTIME_INDEX_INPUT_LIMIT, PACK3_RUNTIME_LIMIT }
+import { pack3AssetBudget, pack3CompactAssetBudget, PACK3_RUNTIME_EXPANDED_INPUT_LIMIT, PACK3_RUNTIME_LIMIT }
   from '../../src/builder-assets/pack3-runtime.mjs';
 import { originalInstitutionPlacement } from '../../src/civilization/original-institution.mjs';
 import { tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
@@ -105,7 +105,7 @@ const rotationResults = placement.orientations.map(turns => {
   }
   return { turns, minimumPeakCount, rawLowerBound: minimumPeakCount * lowerPerCell };
 });
-assert.ok(rotationResults.every(row => row.rawLowerBound > PACK3_RUNTIME_INDEX_INPUT_LIMIT));
+assert.ok(rotationResults.every(row => row.rawLowerBound > PACK3_RUNTIME_EXPANDED_INPUT_LIMIT));
 
 const sites = sameSeed.receipts.map(({ site }) => site);
 assert.deepEqual(sites, ['civ:surface-v1:1775983142:13:-2', 'civ:surface-v1:1775983142:-2:-2']);
@@ -123,6 +123,6 @@ const report = { runtime: '33b4f5ae3c1c0c8a3a2cae6e416a48f0cbec8dec', inputSha25
     ({ id, version, roofCells, rawLowerBound: optimisticMinimum.section.raw })),
   additionalStandalonePhysicalRefusal: { id: sourceId, version: source.version, sourceBlob: source.sourceBlob,
     originalRows: rows.length, asset, heights, exhaustiveXzPhasesPerPartition: 256, baseHeightWindow: [4, 22],
-    heightPartitions: partitions.size, optimisticRawPerCell: lowerPerCell, rawLimit: PACK3_RUNTIME_INDEX_INPUT_LIMIT,
+    heightPartitions: partitions.size, optimisticRawPerCell: lowerPerCell, rawLimit: PACK3_RUNTIME_EXPANDED_INPUT_LIMIT,
     rotationResults }, originalGeometryReads: 1, elapsedMs: Math.round(performance.now() - start) };
 await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });

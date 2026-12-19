@@ -3,7 +3,7 @@ import test from 'node:test';
 import { createPack3LiveBridge } from '../src/builder-assets/pack3-live.mjs';
 import { validatePack3ChunkVertexBudget, Pack3ChunkBudgetExceeded } from '../src/builder-assets/pack3-runtime.mjs';
 import { requireFittedConstruction, SettlementLayoutRefusal, describeSettlementLayoutRefusal } from '../src/civilization/settlement-fit.mjs';
-const rows = Array.from({length:140}, (_,i)=>({at:[448+i%14,17,-1136+Math.floor(i/14)],asset:'pack3:024',orientation:0}));
+const rows = Array.from({length:150}, (_,i)=>({at:[448+i%14,17,-1136+Math.floor(i/14)],asset:'pack3:024',orientation:0}));
 test('valid and prior refusals retain behavior; indexed inputs and costs remain immutable',()=>{
   assert.doesNotThrow(()=>validatePack3ChunkVertexBudget(rows.slice(0,40),{allowIndexed:true,allowRoofInstancing:true}));
   for(const allowIndexed of [false,true]) {
@@ -14,14 +14,16 @@ test('valid and prior refusals retain behavior; indexed inputs and costs remain 
       const d=e.pack3Budget;
       assert.ok(Object.isFrozen(d)&&Object.isFrozen(d.measured)&&Object.isFrozen(d.limits));
       assert.equal(d.category,'pack3-section-budget');
-      assert.equal(d.measured.inputVertices,41160);
+      assert.equal(d.measured.inputVertices,44100);
       assert.equal(d.measured.stage,allowIndexed?'base-indexed':'base-expanded');
-      assert.equal(d.measured.vertices,allowIndexed?27440:41160);
-      assert.equal(d.measured.bytes,allowIndexed?1070160:undefined);
+      assert.equal(d.measured.vertices,allowIndexed?29400:44100);
+      assert.equal(d.measured.bytes,allowIndexed?1146600:undefined);
       if(allowIndexed) {
         assert.ok(Object.isFrozen(d.lastCompaction));
         assert.equal(d.lastCompaction.stage,'contact-compact');
-        assert.ok(d.lastCompaction.inputVertices>24000);
+        assert.deepEqual(d.lastCompaction,{stage:'contact-compact',inputVertices:40800,vertices:10500,bytes:459600});
+        assert.equal(d.limits.compactInputVertices,240000);
+        assert.ok(d.lastCompaction.bytes > d.limits.bytes && d.lastCompaction.vertices < d.limits.vertices);
         assert.equal(d.roofInstancePlanRefused,true);
       } else assert.equal(d.lastCompaction,undefined);
       assert.throws(()=> requireFittedConstruction({ok:false,layoutConstraint:true,reason:e.message,
@@ -50,4 +52,14 @@ test('native bridge forwards the exact section refusal and performs no write',()
     return true;
   });
   assert.equal(world.pack3Runtime.serialize(),baseline);
+});
+test('the indexed vertex guard still refuses a section even below the new reference cap',()=>{
+  const tooMany=Array.from({length:180},(_,i)=>({at:[448+i%16,17,-1136+Math.floor(i/16)],asset:'pack3:024',orientation:0}));
+  assert.throws(()=>validatePack3ChunkVertexBudget(tooMany,{allowIndexed:true}),e=>{
+    assert.ok(e instanceof Pack3ChunkBudgetExceeded);
+    assert.equal(e.pack3Budget.limits.vertices,12000);
+    assert.ok(e.pack3Budget.lastCompaction.vertices>12000);
+    assert.ok(e.pack3Budget.lastCompaction.inputVertices<240000);
+    return true;
+  });
 });

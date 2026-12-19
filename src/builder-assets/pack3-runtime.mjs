@@ -20,7 +20,10 @@ export const PACK3_RUNTIME_FORMAT='mythwrought.pack3-construction-overlay.v1';
 export const PACK3_RUNTIME_LIMIT=4096;
 // Equal to the Pack 3 live chunk GPU vertex budget; checked before any write.
 export const PACK3_RUNTIME_CHUNK_VERTEX_LIMIT=12000;
-export const PACK3_RUNTIME_INDEX_INPUT_LIMIT=24000;
+// Only packed triangle references expand. Preserve the former expanded
+// allocation cap and exact previously selected strip/packing path.
+export const PACK3_RUNTIME_EXPANDED_INPUT_LIMIT=24000;
+export const PACK3_RUNTIME_INDEX_INPUT_LIMIT=240000;
 const chunkByteLimit=PACK3_RUNTIME_CHUNK_VERTEX_LIMIT*9*Float32Array.BYTES_PER_ELEMENT;
 export class Pack3ChunkBudgetExceeded extends RangeError {
   constructor(sectionKey,pack3Budget){
@@ -185,42 +188,42 @@ function measureChunk(entries,allowIndexed,{compact=false,contacts,literal=false
 }
 
 const fitsIndexed=(vertices,bytes)=>vertices<=PACK3_RUNTIME_CHUNK_VERTEX_LIMIT&&bytes<=chunkByteLimit;
-const fitsCompact=totals=>totals.raw<=PACK3_RUNTIME_INDEX_INPUT_LIMIT&&fitsIndexed(totals.vertices,totals.bytes);
+const fitsCompact=(totals,inputLimit=PACK3_RUNTIME_INDEX_INPUT_LIMIT)=>totals.raw<=inputLimit&&fitsIndexed(totals.vertices,totals.bytes);
 const fullRoofUnderlay=[0,0,0,1,.125,1];
 export const pack3HasFullRoofUnderlay=({asset,yaw,authoredRoof})=>{
   const shape=resolveAsset(asset,yaw,authoredRoof);
   return shape.kind==='roof-surface'&&shape.parts.some(({box})=>box.every((value,axis)=>value===fullRoofUnderlay[axis]));
 };
 
-function compactSection(entries,raw,allowRoofInstancing=false,onRefusal){
+function compactSectionWithLimit(entries,raw,allowRoofInstancing,inputLimit,onRefusal){
   let last,stage;
-  if(raw<=PACK3_RUNTIME_INDEX_INPUT_LIMIT){
+  if(raw<=inputLimit){
     const totals=measureChunk(entries,true,{compact:true});
-    if(fitsCompact(totals))return {totals};
+    if(fitsCompact(totals,inputLimit))return {totals};
     last=totals;stage='compact';
   }
   const contacts=touchingRoofUnderlays(entries,pack3HasFullRoofUnderlay);
   if(contacts.size){
     const totals=measureChunk(entries,true,{compact:true,contacts});
-    if(fitsCompact(totals))return {totals,contacts};
+    if(fitsCompact(totals,inputLimit))return {totals,contacts};
     last=totals;stage='contact-compact';
   }
   if(entries.some(({asset})=>asset===sunwardBattlement)){
     // The exact original battlement uses the existing literal material ABI.
-    if(raw<=PACK3_RUNTIME_INDEX_INPUT_LIMIT){
+    if(raw<=inputLimit){
       const totals=measureChunk(entries,true,{compact:true,battlements:true});
-      if(fitsCompact(totals))return {totals,battlements:true};
+      if(fitsCompact(totals,inputLimit))return {totals,battlements:true};
       last=totals;stage='battlement-compact';
     }
     if(contacts.size){
       const totals=measureChunk(entries,true,{compact:true,contacts,battlements:true});
-      if(fitsCompact(totals))return {totals,contacts,battlements:true};
+      if(fitsCompact(totals,inputLimit))return {totals,contacts,battlements:true};
       last=totals;stage='battlement-contact-compact';
     }
   }
   // Certification still belongs to the selected resolver. Ordinary certified
   // north roofs and authored roofs can have the same opaque physical surface.
-  if(!allowRoofInstancing||raw<=PACK3_RUNTIME_INDEX_INPUT_LIMIT||
+  if(!allowRoofInstancing||raw<=inputLimit||
       entries.some(({asset,yaw,authoredRoof})=>resolveAsset(asset,yaw,authoredRoof).kind!=='roof-surface')){
     onRefusal?.(last,stage,false);
     return null;
@@ -232,11 +235,26 @@ function compactSection(entries,raw,allowRoofInstancing=false,onRefusal){
       return mask?removeHiddenRoofUnderlayFaces(vertices,mask):vertices;
     }};
   });
-  const instances=planPack3RoofInstances(tiles,{inputs:PACK3_RUNTIME_INDEX_INPUT_LIMIT,
+  const instances=planPack3RoofInstances(tiles,{inputs:inputLimit,
     vertices:PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,bytes:chunkByteLimit},{allowIndexedSelectors:true});
   if(instances)return {instances};
   onRefusal?.(last,stage,true);
   return null;
+}
+
+function compactSection(entries,raw,allowRoofInstancing=false,onRefusal){
+  // Retain the former preferred mesh (especially strips with lower
+  // simultaneous composition/staging cost) wherever it was viable.
+  let oldLast,oldStage,stripRefused;
+  const prior=compactSectionWithLimit(entries,raw,allowRoofInstancing,PACK3_RUNTIME_EXPANDED_INPUT_LIMIT,
+    onRefusal&&((last,stage,tried)=>{oldLast=last;oldStage=stage;stripRefused=tried;}));
+  if(prior)return {...prior,inputLimit:PACK3_RUNTIME_EXPANDED_INPUT_LIMIT};
+  if(raw<=PACK3_RUNTIME_EXPANDED_INPUT_LIMIT){
+    onRefusal?.(oldLast,oldStage,stripRefused);
+    return null;
+  }
+  return compactSectionWithLimit(entries,raw,false,PACK3_RUNTIME_INDEX_INPUT_LIMIT,
+    onRefusal&&((last,stage)=>onRefusal(last??oldLast,stage??oldStage,stripRefused)));
 }
 
 // Preserve only bounded scalar observations of work already done; an
@@ -473,7 +491,7 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     }
     const literalTotals=entries.some(entry=>entry.at[1]>=PACK3_LITERAL_ROOF_MIN_Y)
       ?measureChunk(entries,true,{compact:true,contacts:compact.contacts,literal:true,battlements:compact.battlements}):null;
-    const literal=literalTotals&&fitsCompact(literalTotals);
+    const literal=literalTotals&&fitsCompact(literalTotals,compact.inputLimit);
     const packed=literal?literalTotals:compact.totals;
     const vertices=new Float32Array(packed.vertices*9), indices=new Uint16Array(packed.raw);
     let vertexOffset=0,indexOffset=0;

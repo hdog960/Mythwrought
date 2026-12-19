@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { createPack3RuntimeStage, meshPack3PhysicalAsset, pack3CompactAssetBudget, pack3HasFullRoofUnderlay,
-  PACK3_RUNTIME_CHUNK_VERTEX_LIMIT, PACK3_RUNTIME_INDEX_INPUT_LIMIT } from '../src/builder-assets/pack3-runtime.mjs';
+  PACK3_RUNTIME_CHUNK_VERTEX_LIMIT, PACK3_RUNTIME_EXPANDED_INPUT_LIMIT, PACK3_RUNTIME_INDEX_INPUT_LIMIT } from '../src/builder-assets/pack3-runtime.mjs';
 import { compactPack3LiteralSurface, compactPack3Surface, COMPACT_PACK3_ROOF_MATERIAL, PACK3_LITERAL_ROOF_TAG,
   PACK3_LITERAL_ROOF_CODE_SCALE } from '../src/builder-assets/pack3-roof-compaction.mjs';
 import { removeHiddenRoofUnderlayFaces, touchingRoofUnderlays } from '../src/builder-assets/pack3-roof-contact.mjs';
@@ -79,8 +79,8 @@ test('256 original roof orientations and contact masks keep exact ordered triang
         }
         // Bound any roof-only section by the worst allowed per-input ratios.
         const cost = budget(literal.vertices, literal.indices);
-        assert.ok(cost.vertices * PACK3_RUNTIME_INDEX_INPUT_LIMIT <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT * cost.indices);
-        assert.ok(cost.bytes * PACK3_RUNTIME_INDEX_INPUT_LIMIT <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT * 36 * cost.indices);
+        assert.ok(cost.vertices * PACK3_RUNTIME_EXPANDED_INPUT_LIMIT <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT * cost.indices);
+        assert.ok(cost.bytes * PACK3_RUNTIME_EXPANDED_INPUT_LIMIT <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT * 36 * cost.indices);
       }
     }
   }
@@ -165,7 +165,7 @@ test('exact Sunward battlements use literal packing only when the ordinary secti
   }
   for (const y of [10, 54]) {
     const section = runtimeSectionForY(y);
-    const entries = Array.from({ length: 56 }, (_, i) => ({
+    const entries = Array.from({ length: 64 }, (_, i) => ({
       at: [i % 8, y, Math.floor(i / 8)], asset, orientation: i % 4,
     }));
     const localWorld = { seed: world.seed, edits: new Map(), get: () => 0 };
@@ -180,6 +180,13 @@ test('exact Sunward battlements use literal packing only when the ordinary secti
     const saved = stage.serialize();
     assert.throws(() => stage.placeMany(entries.slice(full.length)), /GPU budget/);
     assert.equal(stage.serialize(), saved);
+    const expanded = createPack3RuntimeStage(localWorld, { allowIndexed: true });
+    assert.equal(expanded.restore(saved), full.length);
+    assert.equal(expanded.placeMany(entries.slice(full.length, 56)), 1);
+    const larger = expanded.compactChunkMesh(0, 0, section);
+    assert.equal(larger.indices.length, 24024);
+    assert.ok(larger.indices.length > PACK3_RUNTIME_EXPANDED_INPUT_LIMIT);
+    verifySourceVertices(expanded.chunkMesh(0, 0, section), larger);
     assert.equal(stage.remove(full[0].at), true);
     const edited = stage.compactChunkMesh(0, 0, section);
     verifySourceVertices(stage.chunkMesh(0, 0, section), edited);

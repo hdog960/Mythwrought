@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { PACK3_RUNTIME_CHUNK_VERTEX_LIMIT, PACK3_RUNTIME_INDEX_INPUT_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
+import { PACK3_RUNTIME_CHUNK_VERTEX_LIMIT, PACK3_RUNTIME_EXPANDED_INPUT_LIMIT, PACK3_RUNTIME_INDEX_INPUT_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
 import { measureNorthRoofSections } from './north-roof-budget.mjs';
 
 const [output, ...args] = process.argv.slice(2);
@@ -31,7 +31,7 @@ for (const reportPath of reports) {
     const ordinary = measureNorthRoofSections(roof, alignment, { compact });
     const touching = roofAlignment.contacts && measureNorthRoofSections(roof, alignment, { compact, contacts: true });
     for (const [key, group] of ordinary) {
-      const contacts = Boolean(touching && group.raw > PACK3_RUNTIME_INDEX_INPUT_LIMIT);
+      const contacts = Boolean(touching && group.raw > PACK3_RUNTIME_EXPANDED_INPUT_LIMIT);
       if (!contacts && (!includeAllIndexed || group.raw <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT)) continue;
       const [chunkX, section, chunkZ] = key.split(',').map(Number);
       if (contacts) assert.ok(touching.get(key).raw <= PACK3_RUNTIME_INDEX_INPUT_LIMIT);

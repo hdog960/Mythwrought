@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 import { pack3OverlayKey } from '../src/builder-assets/pack3-live.mjs';
 import { resolvePack3BuilderAsset } from '../src/builder-assets/pack3.mjs';
 import { pack3AssetBudget, pack3CompactAssetBudget, pack3HasFullRoofUnderlay, PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,
-  PACK3_RUNTIME_INDEX_INPUT_LIMIT } from '../src/builder-assets/pack3-runtime.mjs';
+  PACK3_RUNTIME_EXPANDED_INPUT_LIMIT, PACK3_RUNTIME_INDEX_INPUT_LIMIT } from '../src/builder-assets/pack3-runtime.mjs';
 import { touchingRoofUnderlays } from '../src/builder-assets/pack3-roof-contact.mjs';
 import { indexedRoofFixtures, literalRoofMaterialFixtures, readOriginalRoof } from './helpers/pack3-indexed-roof-fixtures.mjs';
 import { capturePack3TerrainSources, compareCompactPack3Roof } from './helpers/compact-pack3-roof-parity-browser.mjs';
@@ -80,7 +80,7 @@ async function runSelection(selection) {
   }
   assert.ok(rawVertices > PACK3_RUNTIME_CHUNK_VERTEX_LIMIT);
   if (selection.compact) assert.ok(visibleVertices <= PACK3_RUNTIME_INDEX_INPUT_LIMIT);
-  if (selection.contacts) assert.ok(rawVertices > PACK3_RUNTIME_INDEX_INPUT_LIMIT && visibleVertices < rawVertices);
+  if (selection.contacts) assert.ok(rawVertices > PACK3_RUNTIME_EXPANDED_INPUT_LIMIT && visibleVertices < rawVertices);
   assert.ok(roofVertices <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT && roofBytes <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT * 36);
   const page = await context.newPage();
   page.setDefaultNavigationTimeout(180000);

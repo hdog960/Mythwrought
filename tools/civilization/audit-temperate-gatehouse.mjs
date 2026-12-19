@@ -7,7 +7,7 @@ import { validateManual14ChunkBudgets } from '../../src/builder-assets/manual14-
 import { fingerprintManual14Rows, manual14ExpandedKeys, openManual14ExpandedStore, prepareManual14Expansion }
   from '../../src/builder-assets/manual14-expanded-store.mjs';
 import { createPack3LiveBridge } from '../../src/builder-assets/pack3-live.mjs';
-import { createPack3RuntimeStage, PACK3_RUNTIME_CHUNK_VERTEX_LIMIT, PACK3_RUNTIME_INDEX_INPUT_LIMIT, PACK3_RUNTIME_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
+import { createPack3RuntimeStage, PACK3_RUNTIME_CHUNK_VERTEX_LIMIT, PACK3_RUNTIME_EXPANDED_INPUT_LIMIT, PACK3_RUNTIME_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
 import { indexTerrainTrianglesInFinalBuffers } from '../../src/indexed-terrain-geometry.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { Pack2LiveWorld, validatePack2Snapshot } from '../../src/pack2-world.mjs';
@@ -310,7 +310,7 @@ async function measureOriginalRejectedSection(world, mounted) {
   const roofNeedsIndex = roof.chunkNeedsIndex(cx, cz, section);
   const compactRoof = roofNeedsIndex && roof.compactChunkMesh(cx, cz, section);
   const roofVertices = !compactRoof && roof.chunkMesh(cx, cz, section,
-    { maxVertices: roofNeedsIndex ? PACK3_RUNTIME_INDEX_INPUT_LIMIT : PACK3_RUNTIME_CHUNK_VERTEX_LIMIT });
+    { maxVertices: roofNeedsIndex ? PACK3_RUNTIME_EXPANDED_INPUT_LIMIT : PACK3_RUNTIME_CHUNK_VERTEX_LIMIT });
   const packed = item => item ? { vertices: item.vertices.byteLength, indices: item.indices.byteLength, indexCount: item.indices.length } : null;
   const indexCounts = [original.length / 9, fittings.opaque.length / 9, (furniture?.length ?? 0) / 9,
     compactRoof ? compactRoof.indices.length : roofVertices.length / 9, fittings.indexedOpaque?.indices.length ?? 0];
