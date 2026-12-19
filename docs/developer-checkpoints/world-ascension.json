@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "58292f1cb22563db49e0d866900692473edbb080",
+  "head": "d41897dfdbf49df5699daf8914caebe457dbe81e",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,22 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Preserve exact first Town proposal before native validation",
+  "phase": "Separate archived catalog controls from live reuse",
   "session": "dot-20261218-publisher-01",
   "operator": "personal",
-  "done": "Add opt-in developer capture of first connected planned Town layout, including exact source positions, before image pin and road plan. Keep separate exact observed native refusal for that same plan if available.",
-  "blocker": "A planned draft is not evidence of stock placement, authority, or save; no first-plan resume or production approval path.",
-  "remaining": "Use on the next genuine production-matching Town diagnostic so timeouts no longer erase the candidate roster. Do not rerun archived timeout cases solely for old missing data.",
-  "next": "Continue only real candidate qualification; keep stock selection and fallback untouched.",
+  "done": "Replay the exact historical receipts without granting new admissions, and require live verification to reject both stale receipts after the actual runtime changes. Test-only change; no runtime, catalog, pins, or authority changes.",
+  "blocker": "Hosted browser acceptance is not established by local focused tests; current stale evidence still requires fresh qualification.",
+  "remaining": "Confirm the next hosted verification run; the separate Recorder acceptance and incomplete current building qualifications remain open.",
+  "next": "Continue genuine current Prestige building qualification with the unchanged evidence rules.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Five targeted tests passed, one existing opt-in live native provenance test intentionally skipped; unchanged existing authentic Town paved-pair capture passed.",
-    "New diagnostic create-only and atomic behavior covered on local filesystem; missing writes remain warnings and disabled path has no capture I/O.",
-    "Stock runtime package unchanged v1409 with 1551 checked assets, 219 catalog entries unchanged."
+    "19 focused tests pass: archived control replay, live stale refusals, evidence reuse, production catalog and qualification receipts.",
+    "Packaged stage remains v1409 with all 1551 source-verified assets. Development catalog remains 219."
   ],
   "files": [
-    "tools/civilization/audit-ordinary-village-cohort.mjs",
-    "tools/civilization/capture-connected-town-draft.mjs",
-    "tests/connected-town-draft-capture.test.mjs",
-    "tools/civilization/connected-town-draft-diagnostic.md"
+    "tests/civ-prefab-review-packet.test.mjs"
   ],
   "recovery": [
-    "tools/civilization/audit-ordinary-village-cohort.mjs",
-    "tools/civilization/capture-connected-town-draft.mjs",
-    "tests/connected-town-draft-capture.test.mjs",
-    "tools/civilization/connected-town-draft-diagnostic.md"
+    "tests/civ-prefab-review-packet.test.mjs"
   ]
 }
