@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "d41897dfdbf49df5699daf8914caebe457dbe81e",
+  "head": "67b5b155740cf030942b82695ed3e1ab17bad534",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,22 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Separate archived catalog controls from live reuse",
+  "phase": "Separate Recorder test startup from trusted manual stop",
   "session": "dot-20261218-publisher-01",
   "operator": "personal",
-  "done": "Replay the exact historical receipts without granting new admissions, and require live verification to reject both stale receipts after the actual runtime changes. Test-only change; no runtime, catalog, pins, or authority changes.",
-  "blocker": "Hosted browser acceptance is not established by local focused tests; current stale evidence still requires fresh qualification.",
-  "remaining": "Confirm the next hosted verification run; the separate Recorder acceptance and incomplete current building qualifications remain open.",
-  "next": "Continue genuine current Prestige building qualification with the unchanged evidence rules.",
+  "done": "Adjust the browser test schedule to observed activation, within the stock startup watchdog and existing ten-second request cap. Preserve moving frame, trusted Stop, decode, save, and separate automatic-stop requirements.",
+  "blocker": "Local software-rendered browser did not activate within the unchanged startup bound and yielded no clip; the corrected hosted manual and automatic capture still need actual evidence.",
+  "remaining": "Read the next exact hosted browser output, and keep local startup failure distinct from timed manual stop or automatic capture.",
+  "next": "Continue current building qualification and preserve tested Recorder behavior untouched.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "19 focused tests pass: archived control replay, live stale refusals, evidence reuse, production catalog and qualification receipts.",
-    "Packaged stage remains v1409 with all 1551 source-verified assets. Development catalog remains 219."
+    "Root independently ran 19 focused timing/native Recorder tests; all passed. Syntax and git diff checks pass.",
+    "The original hosted source 1412 full Mythwrought verification passed native, landscape and staged browsers; separate Recorder browser still failed the old manual schedule.",
+    "Packaged stage remains v1409 with 1551 verified assets; catalog remains 219."
   ],
   "files": [
-    "tests/civ-prefab-review-packet.test.mjs"
+    "tests/gameplay-recorder-browser.mjs",
+    "tests/gameplay-recorder-manual-timing.test.mjs",
+    "tests/helpers/gameplay-recorder-manual-timing.mjs"
   ],
   "recovery": [
-    "tests/civ-prefab-review-packet.test.mjs"
+    "tests/gameplay-recorder-browser.mjs",
+    "tests/gameplay-recorder-manual-timing.test.mjs",
+    "tests/helpers/gameplay-recorder-manual-timing.mjs"
   ]
 }
