@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "c6bb9e727644a929897848516f1a719401264d6b",
+  "head": "9041c2629affcde90c558ee20da307d7593329d9",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Show bounded lot-fit evidence",
+  "phase": "Dependency-free exact prefab layer inspector",
   "session": "dot-20261218-publisher-01",
   "operator": "personal",
-  "done": "Opt-in per-pose classification for existing capped native receiver preflights: untouched, bounded edits, exact failure, or unknown. No extra receiver calls, sorting changes, site authority, terrain behavior or catalog decisions.",
-  "blocker": "Uninspected poses are deliberately unknown; no user action.",
-  "remaining": "Native preflight is not an imported placement, gameplay or catalog proof; typed retained-road game handoff remains the nearest admission gate.",
-  "next": "Use shared road batch and exact attached result classifications to reduce repeated lot triage.",
+  "done": "Adds developer-only CLI and report/SVG using exact hashed original or separately reviewed mounted input with stock Manual14 fixture backing diagnostics. Mirage authored missing backing and exact corrected reviewed backing both reproduced.",
+  "blocker": "None for inspector. Mirage ordinary and full visual gates remain separate and unresolved.",
+  "remaining": "Standalone assistant to review before scouting; no native or visual-proof inference, runtime/candidate/approval changes, no code installed from external repos.",
+  "next": "Use this pre-scan when exact pending originals have fixture issues; catalog only genuinely qualified buildings.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Fresh 6 focused source/pose/real archive CLI validation tests passed",
-    "v1421 unchanged; 1551 source-verified asset hashes"
+    "4 current portable unit and CLI tests passed including escape/scope/write safety",
+    "Exact held Mirage original/reviewed sample generated in detached tool",
+    "v1421 stage cache unchanged, 1551 source-verified assets"
   ],
   "files": [
-    "tools/civilization/rank-road-ready-parcels.mjs",
-    "tools/civilization/prestige-archived-road-screen.mjs",
-    "tools/civilization/prestige-qualification-flow.mjs",
-    "tools/civilization/road-pose-evidence.mjs",
-    "tests/road-pose-evidence.test.mjs",
-    "docs/civilization/PRESTIGE_QUALIFICATION_FLOW.md"
+    "tools/civilization/inspect-prefab-layers.mjs",
+    "tools/civilization/inspect-prefab-layers.md",
+    "tests/civ-inspect-prefab-layers.test.mjs"
   ],
   "recovery": [
-    "Prior dev checkpoint 1421, native and public runtime unchanged."
+    "Prior 1422 checkpoint unchanged runtime/public files and catalog."
   ]
 }
