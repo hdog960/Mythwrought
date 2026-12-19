@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "9d81e0bdfb6749a7165a17fc1f8cbe96c8c052c7",
+  "head": "744e60f7cf37d074d772d29de4f895b591edfcb3",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha Civilization: exact development source",
+  "phase": "Alpha Civilization: stable shelter lifecycle",
   "session": "dot-20261218-publisher-01",
   "operator": "personal",
-  "done": "Added an opt-in Mirage source replay for the Alpha fireplace omission. Verified exact source replay and all fourteen sibling sources unchanged. Default build, approvals and all 219 catalog entries unchanged.",
-  "blocker": "Source replay does not grant placement, role, review receipt or catalog authority.",
-  "remaining": "Independent placement evidence and guarded catalog intake are still required.",
-  "next": "Qualify eligible buildings using actual in-game evidence and publish only completed catalog entries.",
+  "done": "A scoped shelter reader survives normal streamed scene changes while real voxel, collision owner and lease changes still invalidate it. No role activation, approval, catalog write or live site release.",
+  "blocker": "The isolated warm and offline proof used the existing reviewed testing grant only.",
+  "remaining": "Qualify the exact authored stable, meet independent site requirements and activate its real role before admission.",
+  "next": "Obtain exact prefab review and independent placement, retaining normal gameplay and Save checks.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Seven scoped source and Alpha roster tests passed.",
-    "Alpha roster build check and staged diff check passed."
+    "14 combined stock revision and Alpha scope tests.",
+    "7 independent negative native controls.",
+    "Existing exact isolated warm and stopped-origin cold witness, same cow and 821 pavers.",
+    "Release cache generation/check: v1437, 1554 verified assets."
   ],
   "files": [
-    "tools/civilization/open-frozen-mirage-development-source.mjs",
-    "tools/civilization/effective-mirage-alpha-source.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-19/mirage-alpha-source-revision/"
+    "src/civilization/sealed-mounted-stable-shelter.mjs",
+    "src/civilization/sealed-stable-shelter.mjs",
+    "src/main.mjs",
+    "src/mobs/source-edit-epoch.mjs",
+    "nonblock-stage-assets.json"
   ],
   "recovery": [
-    "Source replay is development-only, explicitly opted in and outside default runtime.",
-    "No public runtime or catalog changes."
+    "Development branch only; runtime grant registry remains empty and stock bootstrap unchanged.",
+    "Offline stage v1437 retains v1434 for prior-stage recovery."
   ]
 }
