@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "37655fe5197f91c5c021c32124844b0cb88d4262",
+  "head": "d45a50d06b46177e2005f063ffa49377cfe85e30",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,35 +48,46 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Switchback market receiving",
+  "phase": "Prestige original building admission",
   "session": "dot-20261218-publisher-01",
   "operator": "personal",
-  "done": "Fixed the upper-section renderer refusal without raising memory limits or changing original geometry. The second site reproduces its native stage, staffs a vendor, saves and reopens offline.",
-  "blocker": "Exact owner review pending; no catalog admission yet.",
-  "remaining": "Review the exact prefab and both independent site receipt scopes before writing the catalog. Earlier site proves a purchase; second site proves a workday, not paid commerce or whole Town qualification.",
-  "next": "Rehearse two-site guarded intake, then publish the single original only with exact owner evidence.",
+  "done": "Switchback Five-Trade Terrace is the 215th Alpha catalog building, scoped to Mountain Towns. Preserved previous 214. Owner accepted the exact Highspan and Slateford sites, with installed evidence, not whole-town qualification.",
+  "blocker": "None for this admission. Two unstocked stalls and a Slateford paid sale remain outside the approved test scope.",
+  "remaining": "Continue exact independent original placements, including Hoarcurve, Elderwillow and Cloverstead.",
+  "next": "Advance remaining catalog candidates with current Prestige tools and preserve evidence and review gates.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "16/16 indexed terrain and inherited-budget checks",
-    "Exact native mount plus installed normal Save and independent offline reopen, zero errors",
-    "1543 verified cache assets; no production catalog asset changes"
+    "Catalog writer admitted exactly one and read only its geometry",
+    "Production catalog reopened exact original and retained all 214 prior admissions",
+    "Replay added zero and read zero geometry",
+    "7/7 receipt and writer tests passed",
+    "1544 source-verified cache assets"
   ],
   "files": [
-    "docs/developer-checkpoints/evidence/2026-12-18/switchback-market-upper-section/README.md",
-    "docs/developer-checkpoints/evidence/2026-12-18/switchback-market-upper-section/switchback-1383-installed.json",
-    "docs/developer-checkpoints/evidence/2026-12-18/switchback-market-upper-section/switchback-owner-evidence-matrix.json",
+    "assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+    "assets/civilization/ordinary-desert-production/catalog.json.gz",
+    "assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+    "assets/civilization/ordinary-desert-production/services/e0cab7bbb2e597132777d6a1ff1d398503c0331f5156247aeab0d6c8a996b8e5.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-18/switchback-market-upper-section/owner-review/approved-receipt-pins.json",
+    "docs/developer-checkpoints/evidence/2026-12-18/switchback-market-upper-section/owner-review/decision.json",
+    "docs/developer-checkpoints/evidence/2026-12-18/switchback-market-upper-section/owner-review/site-1-draft-receipt.json",
+    "docs/developer-checkpoints/evidence/2026-12-18/switchback-market-upper-section/owner-review/site-1-evidence.json",
+    "docs/developer-checkpoints/evidence/2026-12-18/switchback-market-upper-section/owner-review/site-2-draft-receipt.json",
+    "docs/developer-checkpoints/evidence/2026-12-18/switchback-market-upper-section/owner-review/site-2-evidence.json",
+    "docs/developer-checkpoints/evidence/2026-12-18/switchback-market-upper-section/owner-review/switchback-evidence-compilation.json",
+    "docs/developer-checkpoints/evidence/2026-12-18/switchback-market-upper-section/owner-review/unsigned-review-packet.json",
+    "docs/developer-checkpoints/evidence/2026-12-18/switchback-market-upper-section/owner-review/verification-duplicate.json",
+    "docs/developer-checkpoints/evidence/2026-12-18/switchback-market-upper-section/owner-review/verification-reload.json",
     "index.html",
     "nonblock-stage-assets.json",
     "recover.html",
     "src/app-update.mjs",
-    "src/terrain-mesh-composition.mjs",
-    "src/world-height-budget.mjs",
     "sw-m5.js",
-    "sw-nonblock-stage.js",
-    "tests/civ-upper-style-no-roof.test.mjs"
+    "sw-nonblock-stage.js"
   ],
   "recovery": [
-    "docs/developer-checkpoints/evidence/2026-12-18/switchback-market-upper-section/README.md",
-    "docs/developer-checkpoints/evidence/2026-12-18/switchback-market-upper-section/switchback-owner-evidence-matrix.json"
+    "docs/developer-checkpoints/evidence/2026-12-18/switchback-market-upper-section/owner-review/approved-receipt-pins.json",
+    "docs/developer-checkpoints/evidence/2026-12-18/switchback-market-upper-section/owner-review/verification-reload.json",
+    "docs/developer-checkpoints/evidence/2026-12-18/switchback-market-upper-section/owner-review/verification-duplicate.json"
   ]
 }
