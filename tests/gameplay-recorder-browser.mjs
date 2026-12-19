@@ -6,12 +6,11 @@ import {spawnSync,execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {CAPTURE_FPS,MAX_CAPTURE_BYTES,MAX_CAPTURE_MS} from '../src/gameplay-recorder.mjs';
+import {recorderManualLimits,recorderManualWindow} from './helpers/gameplay-recorder-manual-timing.mjs';
 import {summarizeCanvasReadback} from './helpers/gameplay-recorder-canvas-readback.mjs';
 
 const captureSeconds=MAX_CAPTURE_MS/1000;
-const manualCaptureMs=3150;
-const manualCaptureMaxMs=4500;
-const manualMinimumActiveMs=2450;
+const manualCaptureMaxMs=recorderManualLimits.maximumActiveMs;
 const offline=process.argv.includes('--offline');
 const traceGraphicsStartup=process.argv.includes('--trace-graphics-startup')||process.env.RECORDER_TRACE_GRAPHICS_STARTUP==='1';
 const traceStartup=traceGraphicsStartup||process.argv.includes('--trace-startup')||process.env.RECORDER_TRACE_STARTUP==='1';
@@ -61,6 +60,7 @@ const context=await browser.newContext({
   acceptDownloads:true
 });
 const page=await context.newPage();
+await page.addInitScript({content:'globalThis.__recorderManualWindow='+recorderManualWindow.toString()});
 const OUT=process.env.RECORDER_ARTIFACT_DIR||'artifacts/gameplay-recorder';
 const sourceHead=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const report={
@@ -152,71 +152,89 @@ async function settleOriginalGameplay(){
 }
 
 async function runManualCapture(){
-  await page.evaluate(({durationMs,limitMs,minimumActiveMs})=>{
+  await page.evaluate(({limits,requestCapMs})=>{
     const button=document.querySelector('#captureToggle');
     const scene=document.querySelector('#scene');
     const active=()=>button.getAttribute('aria-pressed')==='true';
     const minimumLiveFrames=3;
-    const timing={targetMs:durationMs,limitMs,minimumActiveMs,minimumLiveFrames};
+    const timing={targetMs:limits.targetActiveMs,limitMs:limits.maximumActiveMs,
+      minimumActiveMs:limits.minimumActiveMs,minimumLiveFrames,startupLimitMs:limits.startupMs};
     const listeners=new AbortController();
     const options={capture:true,signal:listeners.signal};
     let allowMovement;
     const movementTarget=new Promise(resolve=>{allowMovement=resolve;});
     const stopTarget=new Promise(resolve=>{
-      let deadlineTimer,watchdog;
+      let deadlineTimer,watchdog,offered=false;
+      function refuse(reason){
+        if(timing.stopClickedAtMs!==undefined||timing.refusal)return;
+        timing.refusal=reason;
+        timing.deadlineExpiredAtMs=performance.now();
+        clearTimeout(deadlineTimer);
+        clearTimeout(watchdog);
+        observer.disconnect();
+        listeners.abort();
+        allowMovement(false);
+        resolve(null);
+      }
       function offerStop(){
         const now=performance.now();
-        if(timing.requestedAtMs===undefined||timing.deadlineReadyAtMs!==undefined||now>timing.latestStopAtMs)return;
-        if(!active()||timing.activatedAtMs===undefined)return;
-        const remaining=Math.max(timing.deadlineAtMs,timing.activatedAtMs+minimumActiveMs)-now;
-        if(remaining>0){
-          clearTimeout(deadlineTimer);
-          deadlineTimer=setTimeout(offerStop,Math.ceil(remaining));
+        if(timing.activatedAtMs===undefined||offered||timing.refusal)return;
+        if(!active())return refuse('Recorder ended before the trusted manual stop');
+        if(now>timing.latestStopAtMs)return refuse('Manual stop window expired before enough live movement frames');
+        if(now<timing.deadlineAtMs){
+          deadlineTimer=setTimeout(offerStop,Math.ceil(timing.deadlineAtMs-now));
           return;
         }
-        // Require both enough active recording time and actual movement frames inside the original manual window.
         if(timing.framesAtMovement===undefined||Number(scene.dataset.renderedFrames)-timing.framesAtMovement<minimumLiveFrames){
           requestAnimationFrame(offerStop);
           return;
         }
-        clearTimeout(watchdog);
-        timing.deadlineReadyAtMs=now;
         const {left,top,width,height}=button.getBoundingClientRect();
         const x=left+width/2,y=top+height/2;
-        resolve(!button.disabled&&document.elementFromPoint(x,y)===button?{x,y}:null);
+        if(button.disabled||document.elementFromPoint(x,y)!==button)
+          return refuse('Active Recorder Stop was not the pointer hit target');
+        offered=true;
+        timing.deadlineReadyAtMs=now;
+        resolve({x,y});
       }
       const observer=new MutationObserver(()=>{
+        if(timing.requestedAtMs===undefined||timing.stopClickedAtMs!==undefined)return;
+        if(timing.activatedAtMs!==undefined){
+          if(!active())refuse('Recorder ended before the trusted manual stop');
+          return;
+        }
         if(!active())return;
-        observer.disconnect();
-        timing.activatedAtMs=performance.now();
+        const window=globalThis.__recorderManualWindow(timing.requestedAtMs,performance.now(),requestCapMs,limits);
+        if(!window.ok)return refuse('Cannot schedule trusted manual stop: '+window.reason);
+        clearTimeout(watchdog);
+        timing.activatedAtMs=window.activatedAtMs;
+        timing.startupMs=window.startupMs;
+        timing.deadlineAtMs=window.targetAtMs;
+        timing.latestStopAtMs=window.latestStopAtMs;
         timing.framesAtActivation=Number(scene.dataset.renderedFrames);
         scene.focus({preventScroll:true});
         allowMovement(document.activeElement===scene);
+        watchdog=setTimeout(()=>refuse('Manual stop window expired before the trusted click'),
+          Math.max(0,Math.ceil(timing.latestStopAtMs-performance.now())));
         offerStop();
       });
       observer.observe(button,{attributes:true,attributeFilter:['aria-pressed']});
       button.addEventListener('click',event=>{
         if(!event.isTrusted)return;
         const now=performance.now();
-        if(!active()){
+        if(timing.requestedAtMs===undefined){
           timing.requestedAtMs=now;
           timing.framesAtRequest=Number(scene.dataset.renderedFrames);
-          timing.deadlineAtMs=now+durationMs;
-          timing.latestStopAtMs=now+limitMs;
-          deadlineTimer=setTimeout(offerStop,durationMs);
-          watchdog=setTimeout(()=>{
-            timing.deadlineExpiredAtMs=performance.now();
-            observer.disconnect();
-            listeners.abort();
-            allowMovement(false);
-            resolve(null);
-          },limitMs);
+          watchdog=setTimeout(()=>refuse('Recorder did not activate within its stock encoder-startup window'),limits.startupMs);
           return;
         }
+        if(!offered||!active())return refuse('Recorder ended before the trusted manual stop');
         timing.stopClickedAtMs=now;
         timing.stopElapsedMs=now-timing.requestedAtMs;
         timing.stopElapsedFromActivationMs=now-timing.activatedAtMs;
         timing.framesAtStop=Number(scene.dataset.renderedFrames);
+        clearTimeout(watchdog);
+        observer.disconnect();
         listeners.abort();
       },options);
     });
@@ -226,22 +244,26 @@ async function runManualCapture(){
       timing.framesAtMovement=Number(scene.dataset.renderedFrames);
     },options);
     window.__recorderManualCaptureTest={timing,stopTarget,movementTarget};
-  },{durationMs:manualCaptureMs,limitMs:manualCaptureMaxMs,minimumActiveMs:manualMinimumActiveMs});
+  },{limits:recorderManualLimits,requestCapMs:MAX_CAPTURE_MS});
   try{
     await Promise.all([
       (async()=>{
         const target=await page.evaluate(()=>window.__recorderManualCaptureTest.stopTarget);
-        assert.ok(target,'Active recorder stop button was unavailable in the manual capture window');
-        // Dispatch a trusted pointer directly after the deadline; a locator click
-        // could wait another rendering cycle for actionability.
+        if(!target)throw Error(await page.evaluate(()=>window.__recorderManualCaptureTest.timing.refusal));
+        const stillActive=await page.evaluate(({x,y})=>{
+          const {timing}=window.__recorderManualCaptureTest;
+          const button=document.querySelector('#captureToggle');
+          return !timing.refusal&&performance.now()<=timing.latestStopAtMs&&
+            button.getAttribute('aria-pressed')==='true'&&!button.disabled&&document.elementFromPoint(x,y)===button;
+        },target);
+        assert.ok(stillActive,'Recorder ended or Stop ceased to be the pointer target before the trusted click');
+        // Dispatch a trusted pointer without another locator actionability cycle.
         await page.mouse.click(target.x,target.y);
       })(),
       (async()=>{
         await page.locator('#captureToggle').click();
-        // Activation focuses the scene in the same callback, before the trusted key is sent.
-        assert.ok(await page.evaluate(()=>window.__recorderManualCaptureTest.movementTarget),
-          'Active recorder could not focus the original gameplay scene');
-        await page.keyboard.down('ArrowRight');
+        if(await page.evaluate(()=>window.__recorderManualCaptureTest.movementTarget))
+          await page.keyboard.down('ArrowRight');
       })()
     ]);
   }finally{
@@ -249,6 +271,7 @@ async function runManualCapture(){
     await page.keyboard.up('ArrowRight');
   }
   const timing=report.manualCaptureTiming;
+  assert.ok(!timing?.refusal,timing?.refusal);
   assert.ok(timing?.activatedAtMs>=timing?.requestedAtMs&&timing?.stopClickedAtMs>=timing?.deadlineAtMs&&
     timing.stopClickedAtMs<=timing.latestStopAtMs&&timing.stopElapsedFromActivationMs>=timing.minimumActiveMs&&
     timing.framesAtStop-timing.framesAtMovement>=timing.minimumLiveFrames,
