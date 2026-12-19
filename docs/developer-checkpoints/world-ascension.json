@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "c3dae6613fd1a270a9e3f9c0b0a9db9861634768",
+  "head": "bfca1f2717359bc272eca1df10eea3d65b5bc20f",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Prestige retained-road entrance footing",
+  "phase": "Prestige Pack3 refusal diagnostics",
   "session": "dot-20261218-publisher-01",
   "operator": "personal",
-  "done": "Allow one supported first exterior tread from an exact two-block drop to an authenticated existing Pack 2 road, with no paving edit. Native receiving and cold two-way route control passed; protection refusal unchanged.",
-  "blocker": "Dunestead exact Mirage approach cleared, but native foundation fill beside protected Twinwood refused with no staging or road mutation.",
-  "remaining": "No catalog change (219 of 1515). Mirage still requires a protected-fill-clear lot, installed behavior and private visual verification.",
-  "next": "Try at most one pre-screened nearby foundation volume, and retain guarded entrance staging and ordinary renderer proof.",
+  "done": "Preserve exact known refused section and measured Pack3 costs through the stock native receiver and developer reports; no caps, eligibility, save changes, or catalog writes.",
+  "blocker": "Two native buckets exceed existing compact geometry input limits despite fitting resident vertex and byte caps.",
+  "remaining": "Mirage is not admitted; do not rerun the known refused pose until a lossless geometry fix or another genuine fitting pose is available.",
+  "next": "Use exact diagnostic data to avoid redundant retries and prioritize genuinely qualified catalog candidates.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node --test tests/civ-prestige-first-exterior-footing.test.mjs tests/civ-prestige-retained-first-tread.test.mjs (6/6)",
-    "node --test tests/app-update.test.mjs (10/10)",
-    "stage manifest check: v1417, 1551 assets"
+    "47 focused and stock regression tests passed: diagnostics, Pack3 live/runtime, Prestige native tread and app update",
+    "v1418 stage manifest check: 1551 source-verified assets"
   ],
   "files": [
-    "src/civilization/settlement-first-exterior-footing.mjs",
-    "src/civilization/settlement-hillside.mjs",
-    "tests/civ-prestige-first-exterior-footing.test.mjs",
-    "tests/civ-prestige-retained-first-tread.test.mjs",
-    "release pins and cache manifest"
+    "src/builder-assets/pack3-live.mjs",
+    "src/builder-assets/pack3-runtime.mjs",
+    "src/civilization/combined-settlement-region.mjs",
+    "src/civilization/settlement-fit.mjs",
+    "src/civilization/settlement-prestige.mjs",
+    "tests/civ-pack3-refusal-diagnostics.test.mjs",
+    "development release pins and cache manifest"
   ],
   "recovery": [
-    "Previous canonical checkpoint 2d6fe1b8c6b838191d14c0208e06ac200649ef9c; no production catalog or saved world migration."
+    "Prior intact canonical checkpoint 1417; registry and world saves unchanged."
   ]
 }
