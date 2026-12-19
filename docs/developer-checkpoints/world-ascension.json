@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "a4f30b6dbd88278759d9064ac30ac8ccc352f6fe",
+  "head": "f4a8549692d351850f2a7e539a9b732c4943c2ad",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,31 +48,32 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Reuse bounded setback trimming in detached Prestige receiving",
+  "phase": "Memoize exact existing Pack 5 fixture backing cells",
   "session": "dot-20261218-publisher-01",
   "operator": "personal",
-  "done": "Prepare an opt-in exact Village retained-road extension using authenticated stock inputs. Derive no more than four local natural outer-setback trims only after stock clearance refusal, keep stock bearing/door/road checks, preserve pavers, and discard failed draft.",
-  "blocker": "No independently new building has completed the retained-road workflow yet; the exact Cloverstead case is already cataloged and demonstrates placement only, not new role/installed evidence or live rollout.",
-  "remaining": "Use the shared tool only on genuine eligible clearance cases with pinned stages and roads, independently verify actual new placement and installed evidence before catalog approval, and keep in-game generator and public build unchanged.",
-  "next": "Continue fast parallel qualification candidates; capture exact compatible blocked clearances rather than retrying whole surveys.",
+  "done": "Preserve exact floor, wall, ceiling, shared backing, immutable source and protection behavior while replacing repeated complete Pack 5 fixture scans with an invalidated integer backing-cell index.",
+  "blocker": "Ochreshade did not reach a viable final pose in two promising Umbercross pockets; true support depth and absent bearing remain. No new registry entries.",
+  "remaining": "Qualify new individual approved originals on independent genuine sites. Shared frontage bank and experimental selection changes remain detached.",
+  "next": "Use the faster stock protection gate on new exact road/footing matches and keep mounted gameplay, normal Save and stopped-origin cold reopen as independent gates.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Local root independently verified the exact held Cloverstead refusal/opt-in pass and byte-identical extension 186bc80621856d50fc09fa6bd1a1ee3aa19e5417d585aae887a6ceef19b79b9d; 544 retained pavers and six prior plots.",
-    "New adjacent owner and stale revision refused; injected write reverted exact draft; unrelated stock foundation-depth not recovered.",
-    "Syntax and diff clean; stage remains 20261219-v1409 with 1551 verified assets and catalog 219."
+    "61 Pack 5 / terrain regressions and 19 update/cache regressions passed locally; staged v1415 validates all 1551 source assets.",
+    "Pinned detached two-building native scout comparison 117980 ms before vs 15958 ms with exact same positive Sunneedle pose and same negative Ochreshade; no world/canonical/catalog writes in comparison.",
+    "Real Saffroncup archive/control and source unchanged. Catalog remains 219; no public deployment or phone claim."
   ],
   "files": [
-    "tools/civilization/authored-setback-trim.mjs",
-    "tools/civilization/prepare-retained-prestige-village-extension.mjs",
-    "tools/civilization/audit-retained-prestige-setback-1413.mjs",
-    "tools/civilization/audit-setback-rollback-control.mjs",
-    "tools/civilization/retained-prestige-setback.md"
+    "src/pack5-integration/construction-layer.mjs",
+    "tests/pack5-backing-cell-index.test.mjs",
+    "index.html",
+    "nonblock-stage-assets.json",
+    "recover.html",
+    "src/app-update.mjs",
+    "sw-m5.js",
+    "sw-nonblock-stage.js"
   ],
   "recovery": [
-    "tools/civilization/authored-setback-trim.mjs",
-    "tools/civilization/prepare-retained-prestige-village-extension.mjs",
-    "tools/civilization/audit-retained-prestige-setback-1413.mjs",
-    "tools/civilization/audit-setback-rollback-control.mjs",
-    "tools/civilization/retained-prestige-setback.md"
+    "src/pack5-integration/construction-layer.mjs",
+    "tests/pack5-backing-cell-index.test.mjs",
+    "scripts/ci/build-stage-cache-manifest.mjs"
   ]
 }
