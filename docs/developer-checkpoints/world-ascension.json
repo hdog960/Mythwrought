@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "53d807350c6947c697cc068fdc0fa6946de40c19",
+  "head": "09b8966701018350b1011397b844d7f51dc1d076",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,18 +48,18 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Authenticated Temperate Small Blacksmith structural intake",
+  "phase": "First-failure diagnostics for stock Village terrain checks",
   "session": "dot-20261218-publisher-01",
   "operator": "personal",
-  "done": "Receive the exact seven original Builder-authored hearth and flue cells through the existing validated physical assembly. The matching fixture walks both ways to the forge and anvil on controlled supported ground.",
-  "blocker": "No real ordinary Town lot, workflows, commercial role or catalog approval. Temperate Town stock gates unchanged.",
-  "remaining": "Qualify a genuine independent settlement placement with verified services and stock installed Save plus disconnected reopen.",
-  "next": "Use unchanged venue and role gates and preserve the exact source binding.",
+  "done": "Report the first unfit biome sample, wet or missing center, insufficient dry bearing count, or excessive relief using already-read evidence. Audit logs at most 32 distinct scoped events and labels them primary, not Forest fallback verdicts.",
+  "blocker": "No terrain suitability rule or catalog count is changed. No newly qualified road yet.",
+  "remaining": "Use one genuine fresh known seed and a suitable stock Village descriptor to obtain a full authenticated road stage.",
+  "next": "Route expensive placement only to suitable sites, using structured refusal evidence instead of repeating a generic rejection.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Independent red/green plus 28 detached targeted passes; canonical fresh regression and versioned manifest",
-    "Exact source, mismatched version and biome exclusion, broken deck refusal and identical Desert result",
-    "Held exact native alignment correctly still refuses unchanged Pack 3 budget, legal controlled pose matches same-image readback"
+    "Seven independent red against unmodified 1399, 38 green with real scope/roster/Forest primary and accepted-control invariance",
+    "Terrain reads identical; observer failures preserve world verdict; no new test world or reuse of seed 38612 for this change",
+    "Stock audit node syntax verified, source-sealed stage 1550 assets"
   ],
   "files": [
     "index.html",
@@ -68,13 +68,13 @@
     "src/app-update.mjs",
     "sw-m5.js",
     "sw-nonblock-stage.js",
-    "src/civilization/original-blacksmith-hearth.mjs",
-    "tests/civ-temperate-blacksmith-authored-hearth.test.mjs",
-    "tests/fixtures/civ/temperate-small-blacksmith-authored.json.gz"
+    "src/civilization/site-discovery.mjs",
+    "tests/civilization-village-terrain-refusal.test.mjs",
+    "tools/civilization/audit-ordinary-village-cohort.mjs"
   ],
   "recovery": [
-    "tests/civ-temperate-blacksmith-authored-hearth.test.mjs",
-    "tests/fixtures/civ/temperate-small-blacksmith-authored.json.gz",
-    "src/civilization/original-blacksmith-hearth.mjs"
+    "src/civilization/site-discovery.mjs",
+    "tools/civilization/audit-ordinary-village-cohort.mjs",
+    "tests/civilization-village-terrain-refusal.test.mjs"
   ]
 }
