@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { createMobSourceRevision } from '../../src/mobs/source-edit-epoch.mjs';
 import { draftVillagePlacementStorage } from '../../src/civilization/placement-save-repair.mjs';
+import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
 import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { createColumnBearingMemo, screenPrestigeFooting } from '../../src/civilization/prestige-footing-scout.mjs';
 import { MAX_VILLAGE_PLACEMENT_STAGE_LENGTH, openVillagePlacementStage, consecutiveVillageRoadStages } from '../../src/civilization/placement-stage.mjs';
@@ -16,6 +17,8 @@ const dirs = [[0,-1],[1,0],[0,1],[-1,0]];
 const facings = ['north','east','south','west'];
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const blocked = Symbol('column budget');
+const ownerImage = world => JSON.stringify([world.base.generationProfile,world.save(),world.pack2Snapshot(),
+  world.manual14Layer.snapshot(),world.pack5Layer.snapshot(),world.pack3Runtime?.serialize()]);
 
 function bounded(n,lo,hi){ return Number.isSafeInteger(n) && n>=lo && n<=hi; }
 function doorFor(entry,turns){
@@ -48,13 +51,16 @@ export async function rankRoadReadyParcels({world,site,catalog,canonicalId,sourc
   if(!current())return no('stale-world');
   const matchesClass=candidate=>candidate?.id===site.id&&candidate.classification===site.classification&&candidate.biome===site.biome;
   const matchesCenter=candidate=>matchesClass(candidate)&&candidate.center.every((n,i)=>n===site.center?.[i]);
-  const liveMatches=[...proceduralSettlementSites(world,rx,rz)].filter(matchesClass);
+  const liveDescriptors=[...proceduralSettlementSites(world,rx,rz)];
+  const liveMatches=liveDescriptors.filter(matchesClass);
+  const noLiveDescriptor=liveDescriptors.length===0;
   let nativeSite=liveMatches.find(matchesCenter), nativeSiteBasis='live-center';
   // The reviewed roads can obscure a formerly valid discovery center. Permit
   // a read-only proof from the SAME already digest-pinned pristine placement
-  // before-image only when the live region still recognizes the same type.
-  // The live paver-owner and reservation checks below are never bypassed.
-  if(!nativeSite&&liveMatches.length){
+  // before-image when the live region still recognizes the same type, or
+  // when no descriptor survives and the full mounted owner image matches.
+  // A contradictory descriptor cannot authorize the new fallback.
+  if(!nativeSite&&(liveMatches.length||noLiveDescriptor)){
     try{
       const {before}=openVillagePlacementStage(placement,scope).stage;
       const clean=JSON.parse(before.base[0]).edits.length===0&&
@@ -75,12 +81,32 @@ export async function rankRoadReadyParcels({world,site,catalog,canonicalId,sourc
   if(!nativeSite)return no('unverified-native-site');
   if(!current())return no('stale-world');
   site=nativeSite;
-  const road=openVillagePlacementStage(paving,scope).stage.road;
+  const roadStage=openVillagePlacementStage(paving,scope).stage;
+  const {road}=roadStage;
   if(!road.every(({at,state})=>{
     const owner=world.getPack2State?.(...at);
     return inSettlementSiteRegion(site,at[0],at[2])&&world.get(...at)===VILLAGE_ROAD_PAVING_ID&&world.base?.get(...at)===BLOCK.AIR&&
       owner?.id===state.id&&owner.rotation===state.rotation;
   }))return no('unverified-live-road-owner');
+  // A fully developed settlement may hide every live discovery descriptor.
+  // With no live descriptor to corroborate identity, authenticate the entire
+  // mounted owner state, not just the paver columns, against the pinned pair.
+  // Never use this branch to override contradictory live descriptors.
+  if(noLiveDescriptor){
+    if(!road.length||!roadStage.plots.length||roadStage.extension||
+        roadStage.staged.constructionFence?.some(raw=>raw!==null))
+      return no('unverified-developed-road-image');
+    try{
+      const storage=draftVillagePlacementStorage(scope.seed,roadStage.staged);
+      const opened=openM2World(storage,planM2WorldChoice(String(scope.seed)));
+      if(opened.source!=='primary'||opened.world.seed!==scope.seed)
+        return no('unverified-developed-road-image');
+      mountSettlementConstruction(opened.world,storage,{allowCompactPack1:true,
+        includePack3:Object.hasOwn(roadStage.staged,'pack3')});
+      if(ownerImage(world)!==ownerImage(opened.world))return no('unverified-developed-road-image');
+    }catch{return no('unverified-developed-road-image');}
+    if(!current())return no('stale-world');
+  }
   const entry=catalog?.get?.(canonicalId), contract=entry?.placement;
   if(!contract||entry.canonicalId!==canonicalId||entry.sourceVersion!==sourceVersion||entry.biome!==site.biome||
     !entry.settlements?.includes(site.classification)||!isSettlementSizeEligible(site.classification,entry.size)||
