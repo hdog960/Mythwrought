@@ -1,3 +1,4 @@
+import { reviewedHillFootingStamp } from './reviewed-hill-footing.mjs';
 import { settlementEarthworksDigest } from './settlement-earthworks.mjs';
 import { consecutiveVillageRoadStages, openVillagePlacementStage } from './placement-stage.mjs';
 import { readVillagePlacementSave } from './placement-save-repair.mjs';
@@ -17,7 +18,7 @@ const sha = text => settlementEarthworksDigest(text);
  * terrain nor road rows from a proposal are ever used directly for writes.
  */
 export async function preparePrestigeSettlement({ world, storage, site, catalog, proposal,
-  reservedAt, buildHearthsDoorSuccessor, expectedPlanBytes, pavedRoutePermit, verifyPavedRoutePermit, sharedYardEdge }) {
+  reservedAt, buildHearthsDoorSuccessor, expectedPlanBytes, pavedRoutePermit, verifyPavedRoutePermit, sharedYardEdge, reviewedHillFooting }) {
   const scope = { site: site?.id, seed: world?.seed, generator: world?.base.generationProfile?.generator };
   if (typeof scope.site !== 'string' || typeof scope.generator !== 'string' || !Number.isSafeInteger(scope.seed) ||
       proposal?.kind !== prestigeProposalKind || !digest.test(proposal.beforeSha256 ?? '') ||
@@ -53,6 +54,7 @@ export async function preparePrestigeSettlement({ world, storage, site, catalog,
 
   const prepared = prepareHillsideReceiver({ world, site, catalog, blueprint, canonicalId, pose: proposal.pose,
     approach: proposal.approach, deferredRoad: proposal.road, reservedAt, prestige: true, pavedRoute, approachFill: proposal.approachFill,
+    ...(reviewedHillFooting !== undefined && { reviewedHillFooting, hillFootingStorage: storage }),
     ...(sharedYardEdge !== undefined && { sharedYardEdge }) });
   if (!prepared.ok) return { ...prepared, state: prepared.reason };
 
@@ -69,6 +71,7 @@ export async function preparePrestigeSettlement({ world, storage, site, catalog,
     approaches: candidate.approaches, volumeSha256: await sha(bytes(terrain.volume)),
     volumeCells: terrain.volume.length, cuts: terrain.cuts, foundation: terrain.foundation,
     road: proposal.road ?? null,
+    ...(reviewedHillFooting !== undefined && { reviewedHillFootingStamp: reviewedHillFootingStamp(reviewedHillFooting) }),
     ...(prepared.sharedYardEdge && { sharedYardEdge: prepared.sharedYardEdge }),
     ...(proposal.approachFill !== undefined && { approachFill: candidate.approachFill }),
     ...(terrain.derivedApproachFill && { derivedApproachFill: terrain.derivedApproachFill }),

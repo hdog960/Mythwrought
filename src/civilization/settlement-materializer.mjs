@@ -455,14 +455,14 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
   const additions = settlementOverlayAdditions(positioned);
   const allowCompactPack1 = world.manual14Layer?.allowCompactPack1 === true;
   const { seed, generationProfile: { generator } } = world.base;
-  function place(candidateWorld, layers) {
+  function place(candidateWorld, layers, storage) {
     requireCurrent();
     if (candidateWorld === world || candidateWorld.seed !== seed || candidateWorld.base.generationProfile?.generator !== generator)
       throw Error('Settlement materializer requires a matching draft world');
     requireOverlayCapacity(layers, additions);
     let preparedFoundationAir;
     if (hillside) {
-      const prepared = applyHillsideReceiver(hillside, candidateWorld);
+      const prepared = applyHillsideReceiver(hillside, candidateWorld, storage);
       if (!prepared.ok) throw new SettlementLayoutRefusal('Hillside terrain preparation refused: ' + prepared.reason);
       preparedFoundationAir = prepared.preparedAir;
     } else preparedFoundationAir = applyPreparedSettlementTerrain(candidateWorld, site, terrainCandidates,
@@ -488,7 +488,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     return candidate;
   }
   function saveNative(storage, candidate, layers, includeReadback = false) {
-    place(candidate, layers);
+    place(candidate, layers, storage);
     const saved = saveM2World(storage, candidate, { includeReadback });
     if (!saved.ok) throw Error('Settlement native save failed: ' + saved.reason);
     return saved.reopened;

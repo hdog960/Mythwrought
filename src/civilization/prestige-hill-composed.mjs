@@ -1,0 +1,139 @@
+import {BLOCK,collides} from '../voxel.mjs';
+import {isCandidateGeologyMaterial} from '../living-underworld/protected-entrance-envelope.mjs';
+import {mountainV8Material} from '../manual-biomes/mountain-v8-materials.mjs';
+import {createMobSourceRevision} from '../mobs/source-edit-epoch.mjs';
+import {readVillagePlacementSave} from './placement-save-repair.mjs';
+import {openVillagePlacementStage} from './placement-stage.mjs';
+import {inspectTerrainPreparationCell} from './terrain-preparation-protection.mjs';
+import {settlementCellProtected} from './site-discovery.mjs';
+import {inspectWalkableSettlementEntrance} from './village-connection.mjs';
+import {planPrestigeHillBrush} from './prestige-hill-brush.mjs';
+import {planPrestigeHillRoute} from './prestige-hill-route.mjs';
+
+const bytes=JSON.stringify, pin=/^[a-f0-9]{64}$/;
+async function sha(text){
+ const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+ return Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('');
+}
+const fail=state=>Object.freeze({ok:false,state});
+const key=at=>at.join(',');
+const same=(a,b)=>bytes(a)===bytes(b);
+const scopeOf=(world,site)=>({site:site.id,seed:world.seed,generator:world.base.generationProfile.generator});
+const constructionReads=['manual14Layer','manual14Collision','pack3Runtime','pack5Layer','pack5Collision','stagedNonblockCollision'];
+
+const protectedReasons=new Set(['reserved','generated-cave','authored-cave','underworld-route','district-feature',
+ 'legacy-landmark','settlement-protection','saved-edit','pack2-cell','pack2-state','authored-terrain','manual14-cell',
+ 'pack3-cell','pack5-cell','manual14-bearing','pack5-bearing','dungeon-construction']);
+const pair=p=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isSafeInteger(n)&&Math.abs(n)<=10_000_000);
+const ordered=(a,b)=>a[0]-b[0]||a[1]-b[1];
+/** The expected pin is from an independent custody/coverage review, not
+ * calculated by the brush caller. A valid digest cannot certify completeness:
+ * reviewers must derive rows from all retained footprints, owners and lanes. */
+async function openReservations(manifestBytes,expectedSha256,scope,beforeSha256){
+ if(typeof manifestBytes!=='string'||manifestBytes.length>2_000_000||!pin.test(expectedSha256??'')||
+    await sha(manifestBytes)!==expectedSha256)return null;
+ const {schema,scope:owner,beforeSha256:image,coverage,reservedColumns,evidence}=JSON.parse(manifestBytes);
+ const {min,max}=coverage??{};
+ if(schema!=='mythwrought.prestige-hill-retained-reservations.v1'||!same(owner,scope)||image!==beforeSha256||
+    !pair(min)||!pair(max)||max[0]<=min[0]||max[1]<=min[1]||max[0]-min[0]>192||max[1]-min[1]>192||
+    !Array.isArray(reservedColumns)||reservedColumns.length>36_864||!Array.isArray(evidence)||
+    !evidence.length||evidence.length>8||!evidence.every(p=>pin.test(p))||new Set(evidence).size!==evidence.length)return null;
+ const inside=(x,z)=>Number.isSafeInteger(x)&&Number.isSafeInteger(z)&&x>=min[0]&&x<max[0]&&z>=min[1]&&z<max[1];
+ if(reservedColumns.some((p,i)=>!pair(p)||!inside(...p)||(i>0&&ordered(reservedColumns[i-1],p)>=0)))return null;
+ const closed=new Set(reservedColumns.map(key));
+ return (x,_y,z)=>!inside(x,z)||closed.has(key([x,z]));
+}
+
+export async function openPrestigeHillComposed({before,storage,site,beforeSha256,specBytes,specSha256,brushPlan,
+ reservationBytes,reservationSha256}={}){
+
+ try{
+  if(!pin.test(beforeSha256??'')||!pin.test(specSha256??'')||typeof specBytes!=='string'||
+    typeof before?.get!=='function'||typeof before.getPack2State!=='function'||typeof storage?.getItem!=='function')
+    return fail('unproved-composed-input');
+  const scope=scopeOf(before,site), revision=createMobSourceRevision(before), epoch=revision();
+  const read=()=>readVillagePlacementSave(storage,scope.seed,{includePack3:true});
+  const banks=read(), image=bytes(banks), pack2=bytes(before.pack2Snapshot());
+  const current=()=>revision()===epoch&&bytes(read())===image&&bytes(before.save())===banks.base[0]&&bytes(before.pack2Snapshot())===pack2;
+  if(await sha(image)!==beforeSha256||await sha(specBytes)!==specSha256||!current()||
+     banks.pack2[0]!==pack2&&!(banks.pack2[0]===null&&JSON.parse(pack2).cells?.length===0))
+    return fail('wrong-or-stale-composed-before');
+  const spec=JSON.parse(specBytes);
+  if(!same(spec.scope,scope)||spec.beforeSha256!==beforeSha256||spec.biome!==site.biome||
+     spec.classification!==site.classification||spec.reservationSha256!==reservationSha256)return fail('wrong-composed-scope');
+  const reservedAt=await openReservations(reservationBytes,reservationSha256,scope,beforeSha256);
+  if(!reservedAt||!current())return fail('unproved-or-stale-reservations');
+  const knownEmptyOwners=['manual14','pack3','pack5'].filter(k=>banks[k].every(value=>value===null));
+  const inspectFill=(x,y,z)=>{
+    const verdict=inspectTerrainPreparationCell(before,[x,y,z],'fill',{reservedAt,knownEmptyOwners});
+    return verdict.ok&&verdict.material===BLOCK.AIR?'clear':protectedReasons.has(verdict.reason)?'protected':'unverified';
+  };
+  const readCell=(x,y,z)=>{
+    const id=before.get(x,y,z);
+    if(id===76||before.getPack2State(x,y,z)?.id===76)return {id:76,kind:'water'};
+    const kind=reservedAt(x,y,z)||settlementCellProtected(before,x,y,z)?'protected':id===BLOCK.AIR?'empty':
+      (isCandidateGeologyMaterial(id)||mountainV8Material(id)?.terrain===true)&&collides(before,x+.5,y+.99,z+.5)?'solid':'protected';
+    return {id,kind};
+  };
+  const plan=planPrestigeHillBrush({scope:{...scope,beforeSha256},biome:spec.biome,footprint:spec.footprint,
+    padY:spec.padY,clearHeight:spec.clearHeight,shoulders:spec.shoulders,maxEdits:spec.maxEdits,readCell,inspectFill,
+    current:()=>revision()===epoch});
+  if(!plan.ok||!same(plan,brushPlan)||!current())return fail('brush-did-not-rederive');
+  const additions=new Map();
+  for(const {at,prior,state} of plan.edits){
+    const k=key(at);
+    if(additions.has(k)||prior!==BLOCK.AIR||before.get(...at)!==BLOCK.AIR||
+      before.getPack2State(...at)||inspectFill(...at)!=='clear')return fail('not-additive');
+    additions.set(k,state.id);
+  }
+  const assertRevision=()=>{if(revision()!==epoch)throw Error('stale-composed-world');};
+  const reads=Object.fromEntries(constructionReads.map(k=>[k,{get:()=>before[k],enumerable:true}]));
+  const world=Object.freeze(Object.defineProperties({
+    base:before.base,seed:before.seed,
+    get:(x,y,z)=>{assertRevision();return additions.get(key([x,y,z]))??before.get(x,y,z);},
+    getPack2State:(...at)=>{assertRevision();return before.getPack2State(...at);},
+  },reads));
+  const top=new Map();
+  for(const {xz:[x,z],topY:y,zone} of plan.columns){
+    if(!['platform','shoulder'].includes(zone))continue;
+    const at=Object.freeze([x,y,z]), id=additions.get(key(at));
+    if(id!==undefined)top.set(key([x,z]),Object.freeze({at,id,ring:zone==='platform'?0:1}));
+  }
+  const readOwnedSupport=(x,z)=>revision()===epoch?top.get(key([x,z]))??null:null;
+  async function planRoad({reserved,retainedPavingBytes,reviewedExteriorDock}={}){
+    if(typeof reserved!=='function'||!current())return fail('stale-or-unproved-road-context');
+    const {door,outlet}=spec;
+    if(!outlet||!door)return fail('unproved-road-endpoints');
+    if(outlet.kind==='retained-road'){
+      if(typeof retainedPavingBytes!=='string'||!pin.test(outlet.stageSha256??'')||
+        await sha(retainedPavingBytes)!==outlet.stageSha256)return fail('wrong-retained-road-stage');
+      const {stage}=openVillagePlacementStage(retainedPavingBytes,scope);
+      const [x,feet,z]=outlet.at;
+      // Earlier native witnesses omit the literal empty Pack3 bank, while the
+      // live six-bank read includes it. Only the exact all-null bank can be
+      // normalized; any populated Pack3 storage must be authenticated.
+      const stageBanks=stage?.staged;
+      const normalized=stageBanks&&!Object.hasOwn(stageBanks,'pack3')&&banks.pack3.every(v=>v===null)?
+        {...stageBanks,pack3:banks.pack3}:stageBanks;
+      if(!stage?.road?.some(r=>same(r.at,[x,feet-1,z]))||!same(normalized,banks)||!current())
+        return fail('outlet-not-in-current-retained-stage');
+    }else if(outlet.kind!=='natural-outlet'||retainedPavingBytes!==undefined)return fail('unproved-road-outlet');
+    // Exact authorized geometry must be staged above this support view by the
+    // caller for final gameplay proof; this only verifies the pinned entrance
+    // track against composed physical support, not that a prefab is mounted.
+        // DEV exterior-only route: the caller has already checked this dock
+    // against the original authored pose; stock mounting later tests the
+    // actual doorway. This branch never paves or attests interior access.
+    if(reviewedExteriorDock!==undefined&&(outlet.kind!=='retained-road'||!same(reviewedExteriorDock,door.dock)))
+      return fail('unproved-exterior-dock');
+    const winner=reviewedExteriorDock===undefined&&inspectWalkableSettlementEntrance(world,door.candidate,door.entry);
+    const start=reviewedExteriorDock??(winner&&door.candidate.approaches[winner.entrance.index].at(-1));
+    if(!start||!same(start,door.dock)||!current())return fail('unwalkable-door-dock');
+    const proof=planPrestigeHillRoute({world,before,site,start,outlet,reuseWalkableApproach:outlet.kind==='retained-road',reserved:(x,z)=>reservedAt(x,0,z)||reserved(x,z)!==false,readOwnedSupport,isCurrent:()=>revision()===epoch,
+      verifyEndpoint:(at,kind)=>kind==='door'?same(at,start):kind===outlet.kind&&same(at,outlet.at)});
+    return current()?proof:fail('stale-composed-road');
+  }
+  if(!current())return fail('stale-composed-before');
+  return Object.freeze({ok:true,world,readOwnedSupport,current,planRoad,grantsAuthority:false});
+ }catch{return fail('unproved-composed-input');}
+}

@@ -1,3 +1,4 @@
+import { bindReviewedHillFooting, isReviewedHillFooting } from './reviewed-hill-footing.mjs';
 import { derivePrestigeFirstExteriorFooting, deriveRetainedTwoTread, retainedFirstTreadLane } from './settlement-first-exterior-footing.mjs';
 import { hasExactPrestigeApproachFill, projectPrestigeApproachFill } from './prestige-approach-fill.mjs';
 import { matchesPrestigePavedRoute } from './prestige-paved-route.mjs';
@@ -41,7 +42,7 @@ function groundedLane(world, lane, threshold) {
   return true;
 }
 
-function exactPorts(world, site, bounds, threshold, lane, reservedAt, occupied) {
+function exactPorts(world, site, bounds, threshold, lane, reservedAt, occupied, hillFooting) {
   return {
     isClear(box) {
       const full = occupied && same(box, bounds);
@@ -54,6 +55,8 @@ function exactPorts(world, site, bounds, threshold, lane, reservedAt, occupied) 
     },
     surfaceAt(x, z) {
       if (settlementBiomeAt(x, z, world.seed) !== site.biome) return null;
+      const raised = hillFooting?.surfaceAt(world, x, z);
+      if (raised) return raised;
       const bearing = readSettlementPlotBearing(world, x, z, site.biome);
       return bearing && !bearing.water ? { ...bearing, bearing: true,
         kind: site.biome === 'enchanted-forest' ? 'enchanted' : site.biome } : null;
@@ -82,7 +85,8 @@ function deferredRoadMatchesInput(road, terminal, local, site) {
  */
 export function prepareHillsideReceiver({ world, site, catalog, blueprint, canonicalId, pose, approach,
   reservedAt, deferredRoad, knownEmptyOwners = [], enabled = true, prestige = false, pavedRoute, approachFill, preflight = false,
-  sharedYardEdge }) {
+  sharedYardEdge, reviewedHillFooting, hillFootingStorage }) {
+  if (reviewedHillFooting !== undefined && (!prestige || deferredRoad || !isReviewedHillFooting(reviewedHillFooting))) return fail('unverified-hill-footing');
   if (sharedYardEdge !== undefined && (!prestige || !isSharedYardEdge(sharedYardEdge))) return fail('hillside-input');
   if (approachFill !== undefined && (!prestige || !pavedRoute || !deferredRoad))
     return fail('unverified-approach-fill');
@@ -106,6 +110,13 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
       !approach.every(at => tuple(at) && (!preflight || physicalCellY(at[1])))) return fail('hillside-input');
   const { origin, turns } = pose;
   const [x, y, z] = origin;
+  const hillFooting = reviewedHillFooting === undefined ? undefined : bindReviewedHillFooting({
+    proof: reviewedHillFooting, world, storage: hillFootingStorage, site, pose, contract, reservedAt,
+    scope: { site: site.id, seed: world.seed, generator: world.base.generationProfile.generator },
+    original: { canonicalId, sourceVersion: entry.sourceVersion },
+  });
+  if (reviewedHillFooting !== undefined && !hillFooting) return fail('unverified-hill-footing');
+
   const [width, height, depth] = contract.dimensions;
   const setback = contract.setbacks;
   const [w, d] = turns % 2 ? [depth, width] : [width, depth];
@@ -168,7 +179,7 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
   const stock = terrain => catalog.planPlacement(canonicalId, options, terrain);
   let baseline = 'prestige';
   if (!prestige) {
-    const base = stock(exactPorts(world, site, bounds, threshold, approach, reservedAt));
+    const base = stock(exactPorts(world, site, bounds, threshold, approach, reservedAt, undefined, hillFooting));
     if (base?.ok && deferredRoad === undefined)
       return { ok: true, mode: 'stock', candidate: { plan: base, approaches: [approach] } };
     baseline = base?.ok ? 'road' : base?.reason ?? 'catalog-refused';
@@ -386,7 +397,7 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
     }
   }
   const checkedApproach = recessLanding ? [lip, ...visibleApproach] : visibleApproach;
-  const ports = exactPorts(view, site, bounds, threshold, checkedApproach, reservedAt, occupied);
+  const ports = exactPorts(view, site, bounds, threshold, checkedApproach, reservedAt, occupied, hillFooting);
   if (deferredRoad === undefined && !prestige) {
     for (const [px, py, pz] of floors.map(toWorld)) {
       if (ports.surfaceAt(px, pz)?.topY !== py - 1) return fail('unsupported-floor', [px, py - 1, pz]);
@@ -459,7 +470,7 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
   const candidate = Object.freeze({ plan, approaches: [structuredClone(mountedApproach)], approachFill: structuredClone(approachFill ?? []), hillside: true });
   issued.set(candidate, { source: JSON.stringify(blueprint), floorFeet: blueprint.walkable.map(toWorld),
     inputs: { site, catalog, blueprint: structuredClone(blueprint),
-    canonicalId, pose:structuredClone(pose), approach:structuredClone(approach), reservedAt, deferredRoad: structuredClone(deferredRoad), knownEmptyOwners:[...knownEmptyOwners], prestige, pavedRoute, approachFill:structuredClone(requestedApproachFill), sharedYardEdge },
+    canonicalId, pose:structuredClone(pose), approach:structuredClone(approach), reservedAt, deferredRoad: structuredClone(deferredRoad), knownEmptyOwners:[...knownEmptyOwners], prestige, pavedRoute, approachFill:structuredClone(requestedApproachFill), sharedYardEdge, reviewedHillFooting },
     derivedApproachFill, recessLanding: JSON.stringify(recessLanding), mountedApproach: JSON.stringify([mountedApproach]), approachFill: JSON.stringify(candidate.approachFill), deferredRoad: structuredClone(deferredRoad),
     plan: JSON.stringify(plan), cuts: JSON.stringify([...cuts.values()]), volume: JSON.stringify(volume),
     sharedYardEdge: JSON.stringify(sharedEdge), setback });
@@ -536,11 +547,11 @@ export function conflictsWithHillside(candidate, other) {
 /** Revalidate all rows on a detached native draft before touching any cell.
  * The caller discards the draft if the owner rejects a write.
  */
-export function applyHillsideReceiver(candidate, world) {
+export function applyHillsideReceiver(candidate, world, hillFootingStorage) {
   const proof = issued.get(candidate);
   if (!proof || proof.approachFill !== JSON.stringify(candidate.approachFill) || proof.plan !== JSON.stringify(candidate.plan) ||
       JSON.stringify(candidate.approaches) !== proof.mountedApproach) return fail('unverified-hillside');
-  const fresh = prepareHillsideReceiver({ ...proof.inputs, world });
+  const fresh = prepareHillsideReceiver({ ...proof.inputs, world, hillFootingStorage });
   if (!fresh.ok || fresh.mode !== 'hillside' ||
       !same(fresh.candidate.plan, candidate.plan) || issued.get(fresh.candidate).cuts !== proof.cuts ||
       issued.get(fresh.candidate).volume !== proof.volume ||
