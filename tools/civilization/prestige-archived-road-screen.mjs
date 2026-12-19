@@ -19,7 +19,9 @@ const ownerImage = world => sha(JSON.stringify([world.save(), world.pack2Snapsho
 export function createArchivedRoadScreen({ root, catalog, isCurrent = () => true }) {
   async function preflight(candidate, pose) {
     const refuse = reason => ({ verdict: 'refused', reason });
-    const { archive, archiveSha256, expectedPlacementSha256, expectedPavingSha256, site, near, bounds = {} } = pose ?? {};
+    const { archive, archiveSha256, expectedPlacementSha256, expectedPavingSha256, site, near, bounds = {},
+      includeApproachStepDiagnostics = false } = pose ?? {};
+    if (typeof includeApproachStepDiagnostics !== 'boolean') return refuse('invalid-approach-step-diagnostics');
     if (!archive || !digest(archiveSha256) || !digest(expectedPlacementSha256) ||
       !digest(expectedPavingSha256) || !site?.id || !Number.isSafeInteger(site.seed) || !site.generator ||
       candidate.biome !== site.biome || !candidate.classes?.includes(site.classification))
@@ -51,7 +53,7 @@ export function createArchivedRoadScreen({ root, catalog, isCurrent = () => true
       const result = await rankRoadReadyParcels({ world, site, catalog,
         canonicalId: candidate.canonicalId, sourceVersion: candidate.sourceVersion,
         placement, paving, expectedPlacementSha256, expectedPavingSha256, near, isCurrent,
-        maxSockets, maxPoses, maxResolved, maxColumns,
+        maxSockets, maxPoses, maxResolved, maxColumns, includeApproachStepDiagnostics,
         reservedAt: (x,y,z) => Boolean(settlementCellProtected(world,x,y,z) || world.getPack2State(x,y,z) ||
           boxes.some(([a,b,c,d]) => x>=a && x<b && z>=c && z<d)) });
       assert.equal(ownerImage(world), before, 'Advisory must not write live owners');

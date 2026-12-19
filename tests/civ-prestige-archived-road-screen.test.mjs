@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import test from 'node:test';
+import { createArchivedRoadScreen } from '../tools/civilization/prestige-archived-road-screen.mjs';
 
 const run = promisify(execFile);
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -49,6 +50,36 @@ test('real pinned ordinary road archives run serially as advisory only, includin
     assert.equal(resumed.work.executed, 0);
     assert.equal(resumed.work.reused, 15);
     assert.deepEqual(resumed.records, result.records);
+    const diagnosticCandidates = join(temp, 'diagnostic-candidates.json');
+    candidates[0].poses[0].includeApproachStepDiagnostics = true; // a diagnostic still owes both pins
+    candidates[0].poses[1].includeApproachStepDiagnostics = true;
+    await writeFile(diagnosticCandidates, JSON.stringify({ candidates }));
+    const diagnosticCommand = [...command];
+    diagnosticCommand[1] = diagnosticCandidates;
+    await run(process.execPath, diagnosticCommand, { cwd: root });
+    const diagnostic = JSON.parse(await readFile(report));
+    const [[badFlag, opted], [unchanged]] = diagnostic.records.map(r => r.attempts);
+    assert.equal(badFlag.reason, 'unpinned-road-stage-pair');
+    assert.equal(badFlag.advisory, null);
+    const { approachStepDiagnostics, ...rest } = opted.advisory;
+    assert.deepEqual(rest, knownNoFit.advisory); // same verdict, counts, owners, pose and authority
+    assert.deepEqual(approachStepDiagnostics, {
+      kind: 'rejected-straight-projection-only', sampleLimit: 3, unsampled: 0, samples: [],
+    });
+    assert.deepEqual(unchanged, held);
+    assert.equal(diagnostic.work.executed, 8); // candidate identity includes its entire poses array
+    await run(process.execPath, diagnosticCommand, { cwd: root });
+    const resumedDiagnostic = JSON.parse(await readFile(report));
+    assert.equal(resumedDiagnostic.work.executed, 0);
+    assert.deepEqual(resumedDiagnostic.records, diagnostic.records);
+    const malformed = createArchivedRoadScreen({ root });
+    assert.deepEqual(await malformed.preflight(candidates[0],
+      { ...candidates[0].poses[1], includeApproachStepDiagnostics: 'true' }),
+      { verdict: 'refused', reason: 'invalid-approach-step-diagnostics' });
+    const stale = createArchivedRoadScreen({ root, isCurrent: () => false });
+    assert.deepEqual(await stale.preflight(candidates[0], candidates[0].poses[1]), {
+      verdict: 'refused', reason: 'stale-world',
+    });
     assert.deepEqual(await snapshot(), before);
   } finally {
     await rm(temp, { recursive: true, force: true });

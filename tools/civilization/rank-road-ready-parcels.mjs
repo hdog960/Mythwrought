@@ -9,13 +9,15 @@ import { allowsNewAlphaBuilding } from '../../src/civilization/alpha-building-sc
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { inSettlementSiteRegion } from '../../src/civilization/settlement-entrance-cuts.mjs';
 import { prepareHillsideReceiver } from '../../src/civilization/settlement-hillside.mjs';
-import { VILLAGE_ROAD_PAVING_ID } from '../../src/civilization/village-road.mjs';
+import { STEP_HEIGHT } from '../../src/physics.mjs';
+import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from '../../src/civilization/village-road.mjs';
 import { discoverProceduralSettlementSite, proceduralSettlementSites, readSettlementPlotBearing as originalBearing } from '../../src/civilization/site-discovery.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
 
 const dirs = [[0,-1],[1,0],[0,1],[-1,0]];
 const facings = ['north','east','south','west'];
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+const maxApproachStepSamples = 3;
 const blocked = Symbol('column budget');
 const ownerImage = world => JSON.stringify([world.base.generationProfile,world.save(),world.pack2Snapshot(),
   world.manual14Layer.snapshot(),world.pack5Layer.snapshot(),world.pack3Runtime?.serialize()]);
@@ -28,6 +30,19 @@ function doorFor(entry,turns){
   return {dx,dy:y,dz,travel};
 }
 
+/** Describe a rejected projection; only the terminal uses observed paver shape. */
+export function describeRejectedRoadApproachStep(world, threshold, approach, edgeIndex) {
+  const from = edgeIndex ? approach[edgeIndex - 1] : threshold;
+  const to = approach[edgeIndex], terminal = edgeIndex === approach.length - 1;
+  const feet = terminal ? pavedRoadPosition(world, ...to).feet : to[1];
+  return {
+    edgeIndex,
+    from: { at: [...from], kind: edgeIndex ? 'natural-projection' : 'authored-threshold', feet: from[1] },
+    to: { at: [...to], kind: terminal ? 'owned-paver' : 'natural-projection', feet },
+    integerDelta: to[1] - from[1], normalizedDelta: feet - from[1], stepHeight: STEP_HEIGHT,
+  };
+}
+
 /** Bound a review-only search of open lots beside actual existing pavers. The original reviewed
  * pavement is an independently pinned stage pair, not caller-supplied road geometry. The caller
  * must supply the live world, trusted expected digests (not computed from untrusted input), and
@@ -36,10 +51,10 @@ function doorFor(entry,turns){
  * charged against that bearing budget.
  * This reports candidates for existing Prestige preflight/review, with no placement authority. */
 export async function rankRoadReadyParcels({world,site,catalog,canonicalId,sourceVersion,placement,paving,
-  expectedPlacementSha256,expectedPavingSha256,near,reservedAt,isCurrent=()=>true,maxSockets=12,maxPoses=36,maxResolved=3,maxColumns=1800}){
+  expectedPlacementSha256,expectedPavingSha256,near,reservedAt,isCurrent=()=>true,maxSockets=12,maxPoses=36,maxResolved=3,maxColumns=1800,includeApproachStepDiagnostics=false}){
   const no=(state,detail={})=>({ok:false,state,reviewOnly:true,grantsPlacementAuthority:false,...detail});
   if(!world||!site||!near||!Array.isArray(near)||near.length!==2||!near.every(Number.isSafeInteger)||
-      typeof reservedAt!=='function'||typeof isCurrent!=='function'||!bounded(maxSockets,1,16)||!bounded(maxPoses,1,64)||
+      typeof includeApproachStepDiagnostics!=='boolean'||typeof reservedAt!=='function'||typeof isCurrent!=='function'||!bounded(maxSockets,1,16)||!bounded(maxPoses,1,64)||
       !bounded(maxResolved,1,4)||!bounded(maxColumns,1,4096)||typeof placement!=='string'||typeof paving!=='string'||
       placement.length>MAX_VILLAGE_PLACEMENT_STAGE_LENGTH||paving.length>MAX_VILLAGE_PLACEMENT_STAGE_LENGTH||
       sha(placement)!==expectedPlacementSha256||sha(paving)!==expectedPavingSha256) return no('invalid-road-scout-input');
@@ -128,7 +143,7 @@ export async function rankRoadReadyParcels({world,site,catalog,canonicalId,sourc
     columnReads++;
     return originalBearing(world,x,z,biome);
   });
-  const positive=[];
+  const positive=[], approachStepSamples=[];
   let budgetSpent=false, projected=0, resolved=0;
 
   outer:for(const {feet:socket,distance} of shortlist)for(const turns of contract.orientations)for(const reach of [3,4,5]){
@@ -156,7 +171,13 @@ export async function rankRoadReadyParcels({world,site,catalog,canonicalId,sourc
       }
       if(approach.length!==reach-1){count('unavailable-approach');continue;}
       approach.push(socket);
-      if(approach.some((p,i)=>Math.abs(p[1]-(i?approach[i-1][1]:footing.baseY+dy))>1)){
+      const failedEdge=approach.findIndex((p,i)=>Math.abs(p[1]-(i?approach[i-1][1]:footing.baseY+dy))>1);
+      if(failedEdge!==-1){
+        if(includeApproachStepDiagnostics&&approachStepSamples.length<maxApproachStepSamples){
+          if(!current())return no('stale-world');
+          approachStepSamples.push({pose,socket,reach,
+            ...describeRejectedRoadApproachStep(world,[px,footing.baseY+dy,pz],approach,failedEdge)});
+        }
         count('approach-step');continue;
       }
       results.push({pose,approach,footing,distance});
@@ -179,5 +200,8 @@ export async function rankRoadReadyParcels({world,site,catalog,canonicalId,sourc
   return {ok:positive.length>0,state:positive.length?'road-and-footing-review-candidate':'no-road-ready-pose-in-bound',
     reviewOnly:true,grantsPlacementAuthority:false,canonicalId,sourceVersion,scope,nativeSiteBasis,expectedPlacementSha256,expectedPavingSha256,
     limits:{maxSockets,maxPoses,maxResolved,maxColumns}, counts:{sockets:shortlist.length,projected,screened:results.length,
-      nativeResolved:resolved,columnReads,columnBudgetSpent:budgetSpent},refusals,candidates:positive};
+      nativeResolved:resolved,columnReads,columnBudgetSpent:budgetSpent},refusals,candidates:positive,...(includeApproachStepDiagnostics&&{
+      approachStepDiagnostics:{kind:'rejected-straight-projection-only',sampleLimit:maxApproachStepSamples,
+        unsampled:(refusals['approach-step']??0)-approachStepSamples.length,samples:approachStepSamples}
+    })};
 }
