@@ -30,3 +30,7 @@ Keep the original Alpha scope, biome/class weights, protected terrain and constr
 ## Alpha theater ticket desks
 
 The creator chose decorative ticket desks for Alpha. Preserve authored desk geometry and labels, and verify actual player access to the authored theater hall and stage. This does not grant a seller, a transaction, a staffed ticket counter, a reward, or a scripted show. Do not extend it to unrelated service props or override a separately approved gameplay role. Keep the normal per-original source, placement, gameplay, save, offline, and owner-review gates.
+
+### Visual input before road placement
+
+Use `node tools/civilization/check-placement-visual-input.mjs --help` to check an exact v120 one-original placement draft before taking developer-only stock-renderer screenshots. Use independently verified raw bytes, digest, scope, source version, and pose. The check does not need a paving record and refuses a paving, service, extension, or fenced stage; do not synthesize a road. Pass means the input is eligible for an isolated visual attempt, not that the building looks complete or has passed placement, gameplay, Save, recovery, or catalog review.
