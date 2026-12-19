@@ -43,3 +43,34 @@ export function retainedFirstTreadLane(world, approach, threshold) {
   const [px,feet,pz]=approach[0];
   return [[px,feet+1,pz],...approach.slice(1)];
 }
+
+// One adjacent two-tread recipe through the SAME existing support projector.
+// The normal native receiver still checks both walks and the foundation budget.
+export function deriveRetainedTwoTread({world,view,site,approach,threshold,inFootprint,
+  reservedAt,knownEmptyOwners,cuts}) {
+  if(!Array.isArray(approach)||approach.length<4||!(cuts instanceof Map)||cuts.size||
+      typeof inFootprint!=='function'||typeof reservedAt!=='function'||
+      ![threshold,...approach].every(at=>Array.isArray(at)&&at.length===3&&at.every(Number.isSafeInteger))||
+      threshold[1]-approach[0][1]!==3||!approach.slice(0,3).every(at=>at[1]===approach[0][1])||
+      approach.slice(1).some((at,i)=>Math.abs(at[0]-approach[i][0])+Math.abs(at[2]-approach[i][2])!==1))return null;
+  const [x,y,z]=approach.at(-1), floor=[x,y-1,z];
+  if(world.get(...floor)!==VILLAGE_ROAD_PAVING_ID||world.base?.get(...floor)!==BLOCK.AIR||
+      world.getPack2State?.(...floor)?.id!==VILLAGE_ROAD_PAVING_ID)return null;
+  const [a,b,c]=approach;
+  if(b[0]-a[0]!==c[0]-b[0]||b[2]-a[2]!==c[2]-b[2])return null;
+  const raised=approach.map(([px,feet,pz],i)=>[px,feet+(i<2?2-i:0),pz]);
+  const rows=[];
+  for(let i=0;i<2;i++){
+    const [px,feet,pz]=approach[i], base=[px,feet-1,pz];
+    if(inFootprint(px,pz)||!inSettlementSiteRegion(site,px,pz)||!physicalCellY(base[1])||
+        !physicalCellY(raised[i][1]-1))return null;
+    const bearing=readSettlementPlotBearing(world,px,pz,site.biome);
+    const support=inspectTerrainPreparationCell(world,base,'cut',{reservedAt,knownEmptyOwners});
+    if(!bearing||bearing.water||bearing.topY!==base[1]||!support.ok||
+        bearing.id!==support.material||view.get(...base)!==support.material||
+        !collides(view,px+.5,feet-.002,pz+.5))return null;
+    rows.push({x:px,z:pz,fromY:feet,toYExclusive:raised[i][1]});
+  }
+  const projected=projectPrestigeApproachFill({world,view,site,approach:raised,rows,reservedAt,knownEmptyOwners,cuts});
+  return projected.ok?{rows,view:projected.view,approach:raised}:null;
+}

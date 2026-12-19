@@ -19,6 +19,8 @@ import { paveVillageRoad, prepareTownRoad, VILLAGE_ROAD_PAVING_ID } from '../src
 import { createMountainV8CandidateWorld } from '../src/manual-biomes/mountain-v8-new-world-admission.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../src/manual-biomes/m2-runtime-bridge.mjs';
 import { BLOCK } from '../src/voxel.mjs';
+import { deriveRetainedTwoTread } from '../src/civilization/settlement-first-exterior-footing.mjs';
+import { previewSettlementEntranceCuts } from '../src/civilization/settlement-entrance-cuts.mjs';
 import { storageForVillageImage } from '../tools/civilization/village-plot-replay.mjs';
 import { at, openPlain, openPreflight, parcel, row, straight } from './helpers/prestige-road-fixture.mjs';
 
@@ -199,4 +201,29 @@ test('controlled native retained socket stages the one tread, walks both ways af
   assert.equal(world.get(...support),BLOCK.AIR);
   assert.equal(JSON.stringify(world.pack2Snapshot()),pack2);
   assert.equal(snapshot(),beforeImage);
+});
+
+test('controlled stock owned support projects two one-step treads only for the three-block drop', async () => {
+  const { request, before } = await sharedNativeFixture();
+  const storage=storageForVillageImage(seed,JSON.parse(before));
+  const {world,source}=openM2World(storage,planM2WorldChoice(String(seed)));
+  assert.equal(source,'primary');
+  mountSettlementConstruction(world,storage,{includePack3:true,allowCompactPack1:true});
+  const [x,feet,z]=approach.at(-1), floor=[x,feet-1,z], paving=groundCell(VILLAGE_ROAD_PAVING_ID);
+  assert.ok(paveVillageRoad(world,[{at:floor,prior:world.get(...floor),state:paving}]));
+  const natural=[[support[0],11,support[2]],...approach.slice(1)], threshold=[support[0],14,support[2]+1];
+  const cut=new Map(), view=previewSettlementEntranceCuts(world,new Set());
+  const owned=()=>JSON.stringify([world.save(),world.pack2Snapshot(),world.manual14Layer.snapshot(),world.pack5Layer.snapshot()]);
+  const unchanged=owned();
+  const reservedAt=(...at)=>Boolean(settlementCellProtected(world,...at)||world.getPack2State(...at));
+  const inputs={world,view,site:request.site,approach:natural,threshold,inFootprint,
+    knownEmptyOwners:[],cuts:cut,reservedAt};
+  const grade=deriveRetainedTwoTread(inputs);
+  assert.ok(grade);
+  assert.deepEqual(grade.rows,[{x:2542,z:2702,fromY:11,toYExclusive:13},{x:2542,z:2701,fromY:11,toYExclusive:12}]);
+  assert.equal(verifyPavedVillageConnections(grade.view,[grade.approach]).ok,true);
+  assert.equal(deriveRetainedTwoTread({...inputs,threshold:[threshold[0],15,threshold[2]]}),null);
+  assert.equal(deriveRetainedTwoTread({...inputs,reservedAt:(...at)=>reservedAt(...at)||(at[0]===2542&&at[1]===10&&at[2]===2701)}),null);
+  assert.deepEqual(world.getPack2State(...floor),paving);
+  assert.equal(owned(),unchanged);
 });

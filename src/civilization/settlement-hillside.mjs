@@ -1,4 +1,4 @@
-import { derivePrestigeFirstExteriorFooting, retainedFirstTreadLane } from './settlement-first-exterior-footing.mjs';
+import { derivePrestigeFirstExteriorFooting, deriveRetainedTwoTread, retainedFirstTreadLane } from './settlement-first-exterior-footing.mjs';
 import { hasExactPrestigeApproachFill, projectPrestigeApproachFill } from './prestige-approach-fill.mjs';
 import { matchesPrestigePavedRoute } from './prestige-paved-route.mjs';
 import { pavingProtection } from './prestige-road-detour.mjs';
@@ -371,6 +371,16 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
         visibleApproach = adjusted;
         approachFill = support.rows;
         view = support.view;
+        derivedApproachFill = true;
+      }
+    } else {
+      const two = deriveRetainedTwoTread({ world, view, site, approach, threshold,
+        inFootprint: local, reservedAt, knownEmptyOwners, cuts });
+      if (two && groundedLane(two.view, two.approach, threshold) &&
+          verifyPavedVillageConnections(two.view, [two.approach]).ok) {
+        visibleApproach = two.approach;
+        approachFill = two.rows;
+        view = two.view;
         derivedApproachFill = true;
       }
     }
