@@ -114,9 +114,75 @@ function sameSitePlacement(a, b) {
     a.origin.every((value, axis) => value === b?.origin?.[axis]);
 }
 
+const singleSitePolicies = new WeakSet();
+const singleSiteSchema = 'mythwrought.alpha-single-site-policy.v1';
+const flags = ['ordinaryTerrain', 'standardFooting', 'standardAccess', 'noSpecialSupport', 'noNovelRole', 'productionFaithful',
+  'singleStandardEntrance', 'groundedRoadDoorInteriorBothWays', 'noNovelOrCustomDoorBehavior'];
+const capabilities = ['work', 'commerce', 'crops', 'tickets', 'verticalAbi'];
+const exactKeys = (obj, keys) => obj && Object.keys(obj).length === keys.length && keys.every(k => Object.hasOwn(obj, k));
+const fullInstalledSite = site => site?.kind === 'site' && site.scope.servicePath === 'ordinary' &&
+  (site.scope.placementAuthority === 'ordinary' || prestigeSite(site.scope)) &&
+  [...physicalChecks, ...installedChecks].every(check => Object.hasOwn(site.evidence, check));
+
+function singleSiteCategory(category, subject) {
+  switch (category) {
+    case 'standard-small-home': return /^r1:house:[a-z-]+:small:\d+$/.test(subject.canonicalId) ? 'house' : null;
+    case 'passive-public-access': {
+      const match = /^(?:r1:(greenhouse)|r2:(theater)):[a-z-]+:(?:small|medium):\d+$/.exec(subject.canonicalId);
+      return match?.[1] ?? match?.[2] ?? null;
+    }
+    default: return null;
+  }
+}
+
+/** An independent owner pin and their scoped source/placement reviewer, not
+ * candidate metadata or a caller's simple-role flag, enable the Alpha opt-in.
+ * No eligibility, runtime placement checks or required proof may be skipped. */
+export async function openAlphaSingleSiteIntakePolicy({ bytes, expectedSha256, prefab, site, readArtifact, verifyCompatibility }) {
+  if (!digest.test(expectedSha256 ?? '') || sha256(bytes) !== expectedSha256)
+    throw Error('Alpha single-site policy differs from its owner pin');
+  const policy = JSON.parse(bytes);
+  if (!exactKeys(policy, ['schema', 'subject', 'category', 'siteScope', 'prefabReceiptSha256',
+    'siteReceiptSha256', 'compatibilitySha256']) || policy.schema !== singleSiteSchema ||
+    !buildingSubject(policy.subject) || !opened.has(prefab) || prefab.kind !== 'prefab' ||
+    !opened.has(site) || !fullInstalledSite(site) || !sameSubject(policy.subject, prefab.subject) ||
+    !sameSubject(policy.subject, site.subject) || !sameSitePlacement(site.scope, policy.siteScope) ||
+    policy.prefabReceiptSha256 !== prefab.sha256 || policy.siteReceiptSha256 !== site.sha256 ||
+    !hasDigests(policy, ['compatibilitySha256']) || typeof readArtifact !== 'function' ||
+    typeof verifyCompatibility !== 'function')
+    throw Error('Invalid exact Alpha single-site policy');
+  const category = singleSiteCategory(policy.category, policy.subject);
+  if (!category) throw Error('Original category is not eligible for an Alpha single-site policy');
+  const load = async pin => {
+    const data = await readArtifact(pin);
+    if (data == null || sha256(data) !== pin) throw Error('Alpha single-site compatibility artifact differs from its pin');
+    return Buffer.from(data);
+  };
+  const [compatibilityBytes, sourceBytes] = await Promise.all([load(policy.compatibilitySha256), load(policy.subject.sourceVersion)]);
+  const source = JSON.parse(sourceBytes), compatibility = JSON.parse(compatibilityBytes);
+  if (source.id !== policy.subject.canonicalId || source.category !== category || source.biome !== site.scope.biome ||
+    !exactKeys(compatibility, ['schema', 'siteReceiptSha256', 'prefabReceiptSha256', 'flags', 'capabilities', 'evidencePins']) ||
+    compatibility.schema !== 'mythwrought.alpha-single-site-compatibility.v1' ||
+    compatibility.prefabReceiptSha256 !== prefab.sha256 || compatibility.siteReceiptSha256 !== site.sha256 ||
+    !exactKeys(compatibility.flags, flags) || !flags.every(flag => compatibility.flags[flag] === true) ||
+    !exactKeys(compatibility.capabilities, capabilities) ||
+    !capabilities.every(name => compatibility.capabilities[name] === 'absent'))
+    throw Error('Unproven Alpha single-site compatibility');
+  const proofChecks = ['authoredRole', ...physicalChecks, ...installedChecks];
+  if (!exactKeys(compatibility.evidencePins, proofChecks) || proofChecks.some(check =>
+    compatibility.evidencePins[check] !== (check === 'authoredRole' ? prefab : site).evidence[check].artifactSha256))
+    throw Error('Alpha single-site compatibility cites different evidence');
+  const scoped = freeze({ ...policy, sha256: expectedSha256 });
+  if (await verifyCompatibility({ policy: scoped, compatibility: freeze(compatibility), compatibilityBytes,
+    source: freeze(source), sourceBytes, prefab, site }) !== true)
+    throw Error('Owner did not verify exact Alpha single-site compatibility');
+  singleSitePolicies.add(scoped);
+  return scoped;
+}
+
 /** A building intake cannot use a settlement receipt or a reviewed-site extension as ordinary proof. Typed Prestige
  * sites count as independent placements only with their own complete installed evidence. */
-export function assessOriginalProductionIntake({ entry, existing, prefab, sites = [], expectedScopes = [] }) {
+export function assessOriginalProductionIntake({ entry, existing, prefab, sites = [], expectedScopes = [], alphaSingleSitePolicy }) {
   if (!Array.isArray(entry.classes) || entry.classes.length === 0 ||
       entry.classes.some(classification => !classes.includes(classification)) ||
       new Set(entry.classes).size !== entry.classes.length || !biomeNames.includes(entry.biome))
@@ -140,11 +206,22 @@ export function assessOriginalProductionIntake({ entry, existing, prefab, sites 
   const placement = sites.filter(site => site.scope.placementAuthority === 'ordinary' || prestigeSite(site.scope));
   const installed = placement.filter(site => site.scope.servicePath === 'ordinary' &&
     installedChecks.every(check => Object.hasOwn(site.evidence, check)));
+  let singleSiteClass, singleSiteWitness;
+  if (alphaSingleSitePolicy !== undefined) {
+    singleSiteWitness = installed.find(site => site.sha256 === alphaSingleSitePolicy?.siteReceiptSha256 &&
+      sameSitePlacement(site.scope, alphaSingleSitePolicy?.siteScope));
+    if (!Array.isArray(entry.placement?.entrances) || entry.placement.entrances.length !== 1 ||
+      entry.placement.entrances[0]?.road !== true || !singleSitePolicies.has(alphaSingleSitePolicy) || !sameSubject(alphaSingleSitePolicy.subject, subject) ||
+      alphaSingleSitePolicy.prefabReceiptSha256 !== prefab.sha256 ||
+      !singleSiteWitness)
+      throw Error('Alpha single-site policy does not match this exact reviewed intake');
+    singleSiteClass = alphaSingleSitePolicy.siteScope.classification;
+  }
   const missing = entry.classes.flatMap(classification => {
     const count = new Set(placement.filter(site => site.scope.classification === classification)
       .map(site => site.scope.site)).size;
     return [
-      ...(count < 2 ? [{ classification, check: 'independent-ordinary-placement', count }] : []),
+      ...(count < (classification === singleSiteClass ? 1 : 2) ? [{ classification, check: 'independent-ordinary-placement', count }] : []),
       ...(!installed.some(site => site.scope.classification === classification) ?
         [{ classification, check: 'ordinary-installed-gameplay-save-cold' }] : []),
     ];
@@ -155,11 +232,12 @@ export function assessOriginalProductionIntake({ entry, existing, prefab, sites 
     state: 'ready-for-owner-write',
     siteReceiptSha256: placement.map(site => site.sha256),
     prefabReceiptSha256: prefab.sha256,
+    ...(singleSiteClass && { alphaSingleSitePolicySha256: alphaSingleSitePolicy.sha256 }),
     writerEvidence: {
       native: reference(prefab, 'structure'),
       originalVisual: reference(prefab, 'visual'),
-      functional: reference(installed[0], 'gameplay'),
-      placementReceipt: 'sha256:' + placement[0].sha256 + '#' + entry.canonicalId,
+      functional: reference(singleSiteWitness ?? installed[0], 'gameplay'),
+      placementReceipt: 'sha256:' + (singleSiteWitness ?? placement[0]).sha256 + '#' + entry.canonicalId,
     },
   };
 }

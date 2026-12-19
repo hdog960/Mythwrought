@@ -10,6 +10,7 @@ import { requireNewAlphaBuilding } from '../../src/civilization/alpha-building-s
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { assessOriginalProductionIntake } from './production-qualification-receipts.mjs';
 
+const approvedAlphaRows = new WeakMap();
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
 export function originalServiceReceiptReferences(entry, decisionSha256) {
@@ -38,6 +39,9 @@ export async function openOriginalServiceProduction(directory, { builderHead, bu
 /** Authenticate the assembled catalog through the live reader and write a reproducible service packet. */
 export async function writeOriginalServiceProduction({ output, builderHead, builderTree, catalog, packet, geometry, entries, payloads,
   candidateReceiving, candidateOnly = false }) {
+  for (const entry of entries) if (Object.hasOwn(entry, 'alphaSingleSitePolicySha256'))
+    assert.ok(approvedAlphaRows.has(entry) && approvedAlphaRows.get(entry) === entry.alphaSingleSitePolicySha256 && !candidateOnly && !candidateReceiving,
+      'Alpha single-site shortcut requires the typed owner writer');
   const before = packet.admissions.length;
   const pending = candidateOnly || Boolean(candidateReceiving);
   if (pending) assert.ok(entries.every(entry => entry.originalVisual), 'A receiving candidate requires its own visual receipt');
@@ -102,14 +106,20 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
   assert.equal(current.size, ports.packet.admissions.length, 'Existing catalog contains duplicate identities');
   const entries = [];
   const seen = new Set();
-  for (const { entry, prefab, sites, expectedScopes } of reviewedEntries) {
+  for (const { entry, prefab, sites, expectedScopes, alphaSingleSitePolicy } of reviewedEntries) {
     assert.ok(!seen.has(entry.canonicalId), 'Duplicate reviewed original: ' + entry.canonicalId);
     seen.add(entry.canonicalId);
-    const result = assessOriginalProductionIntake({ entry, prefab, sites, expectedScopes, existing: current.get(entry.canonicalId) });
+    const result = assessOriginalProductionIntake({ entry, prefab, sites, expectedScopes, alphaSingleSitePolicy, existing: current.get(entry.canonicalId) });
     if (result.state === 'existing') continue;
     assert.equal(result.state, 'ready-for-owner-write', JSON.stringify(result));
-    entries.push({ ...entry, ...result.writerEvidence, prefabQualificationReceiptSha256: result.prefabReceiptSha256,
-      siteQualificationReceiptsSha256: result.siteReceiptSha256 });
+    assert.ok(!Object.hasOwn(entry, 'alphaSingleSitePolicySha256'), 'Candidate entry cannot supply an Alpha policy decision');
+    const row = { ...entry, ...result.writerEvidence, prefabQualificationReceiptSha256: result.prefabReceiptSha256,
+      siteQualificationReceiptsSha256: result.siteReceiptSha256 };
+    if (result.alphaSingleSitePolicySha256) {
+      row.alphaSingleSitePolicySha256 = result.alphaSingleSitePolicySha256;
+      approvedAlphaRows.set(row, result.alphaSingleSitePolicySha256);
+    }
+    entries.push(row);
   }
   if (entries.length === 0) return { newlyAdmitted: 0, qualifiedVersions: current.size, geometryReads: 0 };
   return writeOriginalServiceProduction({
