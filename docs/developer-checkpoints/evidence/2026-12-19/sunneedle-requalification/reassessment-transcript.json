@@ -1,0 +1,62 @@
+{
+  "status": "unsigned-advisory-draft-no-owner-attestation",
+  "reassessmentOnly": true,
+  "heldHistoricalSite1": {
+    "sha256": "fa7fde0ae99d1e4f159d42e7f807675e8573f150231ded29693b80ea8bec752c",
+    "reason": "reviewed-hardcoded-roster-not-independent-ordinary-authority"
+  },
+  "historicalPrefabSha256": "0c077bc2b3a003989fa29fcabce345ab9149602cf6ff763122cbffaae7d70c9e",
+  "historicalValidPrestigeSiteSha256": "0d4b8d6d3f1c76241a5bfeb889a1f1d83289e9c405b606c342b2a535f8c4f6cf",
+  "freshPhysicalOnlyDraftSha256": "ab7e9cf5307ecc3c53470ccc94e0ac48c0edc436e18a9761cdc5cdcb257f7d6c",
+  "dependencies": {
+    "runtimeInputGitArchive": "9f658d021a6e88d586903fc1a4c0971034800bb3d69b63b585f7ed30ea7c3c21",
+    "runtimeCommit": "d71cc8c833d6768296758f64c9b30f717b1470d5",
+    "executedAudit": "ecc34a02c7480125b2da9a8aab66b66be423d8d6e69748961e80fe77d7f132a4",
+    "effectiveCatalogPins": "c2c22f8188f3ccbf00bbabd033bf3d2084f789e8d333d6bc2c4ee594bbd125da",
+    "pendingApprovalPacket": "a1bf05ba074f8e5e114ffc167b17ec41abf9a784ee219ca881ad3a6f536bc5fa"
+  },
+  "from217Test": "ready-for-owner-write",
+  "active218ExistingReplayDelta": 0,
+  "duplicateUniqueScopeCount": 1,
+  "wrongScope": "refused",
+  "receiptDraft": {
+    "schema": "mythwrought.production-qualification-receipt.v1",
+    "kind": "site",
+    "subject": {
+      "canonicalId": "r1:greenhouse:desert:medium:001",
+      "sourceVersion": "c24c7a2ea6acf8a02daf4b4673da7fc83bdfb9654b6847e1e0a4103b118f3ce0",
+      "role": "unmanned-decorative-entry",
+      "placementContractSha256": "bb5aeede700835cc6c0a48eb624ebc119410d0f9ee94642a67ac3535c29eaf95",
+      "prefabDependenciesSha256": "1cb36c3ee36d02c875b503381d5044a6d04b26e2edb002fc171b184586b6e0bc"
+    },
+    "scope": {
+      "site": "civ:surface-v1:2131249359:6:5",
+      "seed": 2131249359,
+      "generator": "mythwrought-world-ascension-v120",
+      "classification": "town",
+      "biome": "desert",
+      "origin": [
+        4920,
+        9,
+        4094
+      ],
+      "turns": 0,
+      "baselineSha256": "9df1828309c40753f95c2af334e9e8c353062d787fb90dd0f01b9352a426a244",
+      "runtimeDependenciesSha256": "4c264bbe809d3d1284d03642f423f9f9f870e840886736a0a52d04d3772de085",
+      "placementAuthority": "ordinary",
+      "servicePath": "ordinary",
+      "placementSha256": "3992920ba3ed65b8cf34c66d4b96fe098e80d41251ce789fe8c3f4076f4ed2a1",
+      "pavingSha256": "6da20fe34445ef0a0db0d15ccb66d7967f6b32b31fae2b644f5a77ff84cf69ba"
+    },
+    "evidence": {
+      "bearing": {
+        "artifactSha256": "109fc7f025ea373f7ada8811bfbc41f15ac7e75465d281b6d0fa89db1d230cb2",
+        "assertion": "bearing"
+      },
+      "road": {
+        "artifactSha256": "815a8ef43c54f37a4375f81e47236c76ef00e17604fef0ae5c40044376ba2572",
+        "assertion": "road"
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "mythwrought.dev.pending-candidate-execution-provenance.v1",
+  "status": "ordinary-native-only-not-catalog-review",
+  "runtimeCommit": "d71cc8c833d6768296758f64c9b30f717b1470d5",
+  "previous217": "114764d48da26decde2323871aa07e69bfe95ff0",
+  "unchangedAdmissionRows": 217,
+  "pendingDecision": "8b29600481c969a11e914ff0f181ca960e9456796b9ccdf0c5ec346920819185",
+  "pendingApprovalBytes": "a1bf05ba074f8e5e114ffc167b17ec41abf9a784ee219ca881ad3a6f536bc5fa",
+  "exactCandidate": "c24c7a2ea6acf8a02daf4b4673da7fc83bdfb9654b6847e1e0a4103b118f3ce0",
+  "heldPristineDigest": "9df1828309c40753f95c2af334e9e8c353062d787fb90dd0f01b9352a426a244",
+  "artifacts": {
+    "prep-pending.mjs": "7a7b67d1d32b48c9df6f7ce714f16a9a9244775d66f9362ba21a7a6e26b85012",
+    "native-capture.json": "815a8ef43c54f37a4375f81e47236c76ef00e17604fef0ae5c40044376ba2572",
+    "summary.json": "109fc7f025ea373f7ada8811bfbc41f15ac7e75465d281b6d0fa89db1d230cb2",
+    "summary.json.1.stages.json": "447278f84108aa226a2d8580d91c0690fbc1a76ab4669201f948a8ce50f2c0ef",
+    "run.stdout": "7550e09f83a4aea431c97d69a9fecd67ba32742a930551e89deb02f3b040ca84",
+    "run.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime/tools/civilization/audit-ordinary-village-cohort.mjs": "ecc34a02c7480125b2da9a8aab66b66be423d8d6e69748961e80fe77d7f132a4",
+    "pending/decision.json": "8b29600481c969a11e914ff0f181ca960e9456796b9ccdf0c5ec346920819185",
+    "pending/catalog-pins.mjs": "c2c22f8188f3ccbf00bbabd033bf3d2084f789e8d333d6bc2c4ee594bbd125da",
+    "pending/catalog.json.gz": "54c784f703b4414b7bbe9d6685259fecdae6ec07ce6f413ef5c0c12c7e1d3877",
+    "pending/production-approvals.json.gz": "5e16e31b456e50be1e4a9fe2d45360f33f13bccf21cefef333e67037ec703055"
+  },
+  "command": "node tools/civilization/audit-ordinary-village-cohort.mjs ../summary.json desert 1 0 --production --class=town --seed=2131249359 --region=6,5 --generator=mythwrought-world-ascension-v120 --capture-town-road=../native-capture.json",
+  "executedWithAbsoluteOutputPaths": true,
+  "elapsedNativeMs": 67305
+}

@@ -1,0 +1,104 @@
+{
+  "mode": "cold",
+  "scope": {
+    "site": "civ:surface-v1:2131249359:6:5",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "pose": {
+    "origin": [
+      4920,
+      9,
+      4094
+    ],
+    "turns": 0
+  },
+  "origin": "http://127.0.0.1:47916/",
+  "sealSha256": "f38596d5a58167d680653a421cc7b6cf1a1ba9e47f41495ef35edd19cbeed505",
+  "stagePair": [
+    "3992920ba3ed65b8cf34c66d4b96fe098e80d41251ce789fe8c3f4076f4ed2a1",
+    "6da20fe34445ef0a0db0d15ccb66d7967f6b32b31fae2b644f5a77ff84cf69ba"
+  ],
+  "siteAuthorityEvidence": "independent fresh pending-only stock native capture; scoped receiver restore in this browser is not discovery",
+  "checks": {
+    "originClosed": "ECONNREFUSED",
+    "fromServiceWorker": true,
+    "profile": {
+      "kind": "mythwrought-generation-profile",
+      "version": 1,
+      "generator": "mythwrought-world-ascension-v120",
+      "seed": 2131249359
+    },
+    "loader": {
+      "id": "r1:greenhouse:desert:medium:001",
+      "version": "c24c7a2ea6acf8a02daf4b4673da7fc83bdfb9654b6847e1e0a4103b118f3ce0",
+      "classes": [
+        "town"
+      ],
+      "indexPin": "9ae346f59cf283ede4abd23563f89fe98795895abd393dffb7b159bacf5db6de",
+      "approvalsPin": "a1bf05ba074f8e5e114ffc167b17ec41abf9a784ee219ca881ad3a6f536bc5fa",
+      "sourceHash": "c24c7a2ea6acf8a02daf4b4673da7fc83bdfb9654b6847e1e0a4103b118f3ce0",
+      "contractHash": "bb5aeede700835cc6c0a48eb624ebc119410d0f9ee94642a67ac3535c29eaf95"
+    },
+    "before": {
+      "receipts": [
+        "3992920ba3ed65b8cf34c66d4b96fe098e80d41251ce789fe8c3f4076f4ed2a1",
+        "6da20fe34445ef0a0db0d15ccb66d7967f6b32b31fae2b644f5a77ff84cf69ba",
+        1,
+        2
+      ],
+      "realPavers": 1052,
+      "paverAtEntry": 71,
+      "plotCount": 13,
+      "panes": {
+        "expected": 118,
+        "matched": 118
+      },
+      "planter": {
+        "at": [
+          4927,
+          10,
+          4120
+        ],
+        "block": 4,
+        "workingMechanics": false
+      },
+      "openLeaf": [
+        0,
+        0
+      ],
+      "worldOwners": {
+        "base": "5251913cf659df346cce3f1a8327b44b24e683f1540bfdd7b82280556365a59c",
+        "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+        "pack2": "8b485bdb4a7aca3cca3408a1debaa140694da583a98cfa6b0f6078ab26f3b6d1",
+        "manual14": "b31b308ef162d24e700a58f1f0a3bf36bcd1d70850c9c004e259e5dd1d08de73",
+        "pack5": "a3edb3c94a9519f54a7f2912e0ffd8c71ab6406bc4856c473b43fd72626e78e3",
+        "pack3": "11944566cceffa8d1e93b9b076277d839afcb04a6d8e511c734503ae1191b448"
+      },
+      "exactStageOwnerMatches": {
+        "base": true,
+        "profile": true,
+        "pack2": true,
+        "manual14": true,
+        "pack5": true,
+        "pack3": true
+      }
+    },
+    "exactColdComparison": true,
+    "initialPose": {
+      "x": 0.5,
+      "z": 0.5,
+      "feet": 9,
+      "yaw": 3.141592653589793,
+      "seed": 2131249359,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "errors": [],
+  "timings": {
+    "stockLoaderAndExactOwnersMs": 51583,
+    "exactClosedOriginRecoveryMs": 51659,
+    "elapsedMs": 54616
+  }
+}
