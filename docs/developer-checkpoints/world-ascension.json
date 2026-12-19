@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "f4a8549692d351850f2a7e539a9b732c4943c2ad",
+  "head": "e3480bb8cfc5a0fa0ea50f8e29b84d05c456482d",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,32 +48,36 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Memoize exact existing Pack 5 fixture backing cells",
+  "phase": "Combine stock Prestige scouting and pinned qualification statuses",
   "session": "dot-20261218-publisher-01",
   "operator": "personal",
-  "done": "Preserve exact floor, wall, ceiling, shared backing, immutable source and protection behavior while replacing repeated complete Pack 5 fixture scans with an invalidated integer backing-cell index.",
-  "blocker": "Ochreshade did not reach a viable final pose in two promising Umbercross pockets; true support depth and absent bearing remain. No new registry entries.",
-  "remaining": "Qualify new individual approved originals on independent genuine sites. Shared frontage bank and experimental selection changes remain detached.",
-  "next": "Use the faster stock protection gate on new exact road/footing matches and keep mounted gameplay, normal Save and stopped-origin cold reopen as independent gates.",
+  "done": "Add a developer-only batch command for exact-source originals and one authenticated road snapshot, with bounded native scouts, optional exact-revision archive reuse, separately reported prefab/site/typed evidence references, and no publishing authority. Existing geometry order and real proof checks remain.",
+  "blocker": "Current native batch preserved the existing Sunneedle control; pending Ochreshade had no valid frontage in this scope and lacks complete exact prefab and independent installed evidence. Mirage stamp separately diagnosed omitted visible wall geometry; renderer proof remains open.",
+  "remaining": "Obtain a quality-passing new original with independent genuine placement and installed gameplay, normal Save, stopped-origin cold reopen and official intake. Keep public game unchanged.",
+  "next": "Use the command for genuinely new compact pending input and saved authentic lots. Prove lossless brick renderer compatibility separately before game changes.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "61 Pack 5 / terrain regressions and 19 update/cache regressions passed locally; staged v1415 validates all 1551 source assets.",
-    "Pinned detached two-building native scout comparison 117980 ms before vs 15958 ms with exact same positive Sunneedle pose and same negative Ochreshade; no world/canonical/catalog writes in comparison.",
-    "Real Saffroncup archive/control and source unchanged. Catalog remains 219; no public deployment or phone claim."
+    "Canonical CLI real native Saffroncup pass with immutable owners, stock exact Sunneedle pose -1887,13,-1068, true pending Ochreshade no-fit with same exact authentication reused and no approval.",
+    "20/20 canonical focused provenance, stale and refusal tests; 31/31 archive and native compatibility in detached integration before removing unused optional ranking methods.",
+    "Private v1415 remains byte-identical with all 1551 cache assets; no registry or game runtime changes, no deployment."
   ],
   "files": [
-    "src/pack5-integration/construction-layer.mjs",
-    "tests/pack5-backing-cell-index.test.mjs",
-    "index.html",
-    "nonblock-stage-assets.json",
-    "recover.html",
-    "src/app-update.mjs",
-    "sw-m5.js",
-    "sw-nonblock-stage.js"
+    "docs/civilization/PRESTIGE_QUALIFICATION_FLOW.md",
+    "tests/fixtures/civ/prestige-qualification-flow-controls.json",
+    "tests/prestige-qualification-flow.test.mjs",
+    "tests/road-archive-authentication-memo.test.mjs",
+    "tests/road-frontage-fact-bank.test.mjs",
+    "tests/road-lateral-spur-preview.test.mjs",
+    "tools/civilization/prefab-intrinsic-reuse.mjs",
+    "tools/civilization/prestige-archived-road-screen.mjs",
+    "tools/civilization/prestige-qualification-flow.mjs",
+    "tools/civilization/rank-road-ready-parcels.mjs",
+    "tools/civilization/road-archive-authentication-memo.mjs",
+    "tools/civilization/road-frontage-fact-bank.mjs"
   ],
   "recovery": [
-    "src/pack5-integration/construction-layer.mjs",
-    "tests/pack5-backing-cell-index.test.mjs",
-    "scripts/ci/build-stage-cache-manifest.mjs"
+    "docs/civilization/PRESTIGE_QUALIFICATION_FLOW.md",
+    "tools/civilization/prestige-qualification-flow.mjs",
+    "tests/fixtures/civ/prestige-qualification-flow-controls.json"
   ]
 }
