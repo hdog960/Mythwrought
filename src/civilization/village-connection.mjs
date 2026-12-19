@@ -66,7 +66,18 @@ export function verifyPavedVillageConnections(world, routes) {
 }
 
 /** Verify the actual open leaf and raised threshold on the mounted draft. */
-export function hasWalkableSettlementEntrance(world, { plan, approaches }, requiredEntrance) {
+export function hasWalkableSettlementEntrance(world, candidate, requiredEntrance) {
+  return walkSettlementEntrance(world, candidate, requiredEntrance);
+}
+
+/** Read only the stock winner; never expose a forward-only or refused course. */
+export function inspectWalkableSettlementEntrance(world, candidate, requiredEntrance) {
+  let inspected = null;
+  walkSettlementEntrance(world, candidate, requiredEntrance, result => { inspected = result; });
+  return inspected;
+}
+
+function walkSettlementEntrance(world, { plan, approaches }, requiredEntrance, inspect) {
   const roadEnd = approaches[0]?.at(-1);
   if (!roadEnd) return false;
   const terrain = walkWorld(world);
@@ -91,7 +102,17 @@ export function hasWalkableSettlementEntrance(world, { plan, approaches }, requi
       }), mountedEntrancePose(terrain, x + (lateral === 0 ? offset : 0), y, z + (lateral === 2 ? offset : 0)),
       mountedEntrancePose(terrain, x + ix, y, z + iz));
       const forward = traverseRetainedDescent(terrain, route);
-      if (forward.ok && traverseRetainedDescent(terrain, route.toReversed()).ok) return true;
+      if (!forward.ok) continue;
+      const reverse = traverseRetainedDescent(terrain, route.toReversed());
+      if (!reverse.ok) continue;
+      if (inspect) {
+        const course = Object.freeze(route.map(point => Object.freeze(point)));
+        inspect(Object.freeze({
+          entrance: Object.freeze({ index, at: Object.freeze([...entry]), facing }),
+          offset, roadStart: course[0], approachRoadEnd: course[index > 0 ? 1 : 0], course, forward, reverse,
+        }));
+      }
+      return true;
     }
     return false;
   });

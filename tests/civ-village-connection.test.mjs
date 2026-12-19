@@ -4,6 +4,7 @@ import { settlementBiomeAt } from '../src/civilization/site-discovery.mjs';
 import { findVillageConnection, hasWalkableSettlementEntrance, scanVillageConnection,
   verifyPavedVillageConnections } from '../src/civilization/village-connection.mjs';
 import { BLOCK } from '../src/voxel.mjs';
+import { traverseRetainedDescent } from '../src/living-underworld/retained-switchback-descent-route.mjs';
 import { createManual14Layer } from '../src/builder-assets/manual14-layer.mjs';
 import { groundCell } from '../src/block-packs/pack-2/ground.mjs';
 import { VILLAGE_ROAD_PAVING_ID } from '../src/civilization/village-road.mjs';
@@ -120,4 +121,69 @@ test('an original half-height entrance deck must provide real clearance and grou
   terrain.stagedNonblockCollision = () => false;
   layer.remove([1, 5, 0]);
   assert.equal(hasWalkableSettlementEntrance(terrain, { plan, approaches }), false);
+});
+
+test('inspection reports only the first stock off-center win and leaves boolean reads identical', async () => {
+  const { inspectWalkableSettlementEntrance } = await import('../src/civilization/village-connection.mjs');
+  const obstacle = ([x,y,z,maxX,maxY,maxZ]) =>
+    x < 1.51 && maxX > 1.49 && y < 7 && maxY > 5 && z < .24 && maxZ > .22;
+  const plan = { entrances: [{ at: [1,5,0], facing: 'west' }] };
+  const candidate = { plan, approaches: [[[0,5,0],[-1,5,0],[-2,5,0]]] };
+  const exact = offset => [{x:-2,feet:5,z:0}, {x:-2,feet:5,z:offset},
+    {x:-1,feet:5,z:offset}, {x:0,feet:5,z:offset}, {x:1,feet:5,z:offset}, {x:2,feet:5,z:0}];
+  assert.equal(traverseRetainedDescent(world(obstacle),exact(0)).ok,false);
+  const counted = () => {
+    const terrain = world(obstacle), get = terrain.get, reads=[];
+    terrain.get = (...at) => { reads.push(at); return get(...at); };
+    return { terrain, reads };
+  };
+  const normal = counted(), audit = counted();
+  assert.equal(hasWalkableSettlementEntrance(normal.terrain,candidate),true);
+  const result = inspectWalkableSettlementEntrance(audit.terrain,candidate);
+  assert.deepEqual(audit.reads,normal.reads);
+  assert.deepEqual(result.course,exact(.1));
+  assert.deepEqual(result.entrance,{index:0,at:[1,5,0],facing:'west'});
+  assert.deepEqual(result.roadStart,{x:-2,feet:5,z:0});
+  assert.deepEqual(result.approachRoadEnd,result.roadStart);
+  assert.equal(result.offset,.1);
+  assert.deepEqual(result.forward,traverseRetainedDescent(world(obstacle),exact(.1)));
+  assert.deepEqual(result.reverse,traverseRetainedDescent(world(obstacle),exact(.1).toReversed()));
+  for (const value of [result,result.course,result.course[0],result.roadStart,result.approachRoadEnd,result.entrance,result.entrance.at,result.forward,result.reverse])
+    assert.ok(Object.isFrozen(value));
+  assert.equal(inspectWalkableSettlementEntrance(audit.terrain,candidate,{at:[5,5,0],facing:'west'}),null);
+});
+
+test('no inspection witness escapes a real stock forward-only drop or absent road', async () => {
+  const { inspectWalkableSettlementEntrance } = await import('../src/civilization/village-connection.mjs');
+  const top=6.035;
+  const terrain = world(([x,y,,,maxY]) => x < 1 && y < top && maxY > 5.99);
+  terrain.get = (x,y) => y <= (x < 1 ? 5 : 4) ? BLOCK.STONE : BLOCK.AIR;
+  const plan = { entrances:[{at:[1,5,0],facing:'west'}] };
+  const approaches = [[[0,top,0],[-1,top,0],[-2,top,0]]];
+  const direction = [...approaches[0].toReversed(),[1,5,0],[2,5,0]].map(([x,feet,z])=>({x,feet,z}));
+  assert.equal(traverseRetainedDescent(terrain,direction).ok,true);
+  assert.equal(traverseRetainedDescent(terrain,direction.toReversed()).ok,false);
+  for (const candidate of [{plan,approaches},{plan,approaches:[]}]) {
+    assert.equal(hasWalkableSettlementEntrance(terrain,candidate),false);
+    assert.equal(inspectWalkableSettlementEntrance(terrain,candidate),null);
+  }
+});
+
+test('inspection retains canonical first road start for a specifically requested second leaf', async () => {
+  const { inspectWalkableSettlementEntrance } = await import('../src/civilization/village-connection.mjs');
+  const leaves = [{ at:[1,5,0],facing:'west' }, { at:[1,5,1],facing:'west' }];
+  const approaches = [0,1].map(z=>[[0,5,z],[-1,5,z],[-2,5,z]]);
+  const terrain=world(()=>false), candidate={plan:{entrances:leaves},approaches};
+  const cobble=groundCell(VILLAGE_ROAD_PAVING_ID,1), get=terrain.get;
+  const paver=(x,y,z)=>x===-2 && y===4 && z===0;
+  terrain.get=(x,y,z)=>paver(x,y,z)?cobble.id:get(x,y,z);
+  terrain.getPack2State=(x,y,z)=>paver(x,y,z)?cobble:null;
+  const first=inspectWalkableSettlementEntrance(terrain,candidate);
+  assert.equal(first.entrance.index,0);
+  assert.ok(first.roadStart.feet<5 && first.roadStart.feet>4);
+  const required=inspectWalkableSettlementEntrance(terrain,candidate,leaves[1]);
+  assert.ok(hasWalkableSettlementEntrance(terrain,candidate,leaves[1]));
+  assert.deepEqual(required.entrance,{index:1,...leaves[1]});
+  assert.deepEqual(required.roadStart,first.roadStart);
+  assert.deepEqual(required.approachRoadEnd,{x:-2,feet:5,z:1});
 });

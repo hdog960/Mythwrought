@@ -46,6 +46,7 @@ import { ELDERWOOD_WORKERS } from '../../src/world-ascension/aetherwilds-workpla
 import { collides } from '../../src/voxel.mjs';
 import { physicalCellY } from '../../src/world-height.mjs';
 import { prepareOriginalInstitution, verifyOriginalInstitution } from './original-institution-placement.mjs';
+import { captureCityAuditEntranceCourse } from './capture-city-audit-entrance-course.mjs';
 import { originalModulePlacement, verifyOriginalModuleNavigation } from './original-module-placement.mjs';
 import { verifyAuthoredInnReception, verifyAuthoredServiceWorkday } from './original-service-workday.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
@@ -103,6 +104,7 @@ const commonTurn = orientationOption === undefined ? undefined : Number(orientat
 const turnReportOption = selection.find(value => value.startsWith('--turns-from='));
 const paveWorkplaces = selection.find(value => value === '--pave-hearth-workplaces');
 const authoredTradeOption = selection.find(value => value === '--authored-trade-fixtures');
+const capturePublicApproach = selection.includes('--capture-public-approach-course');
 const diagnoseApproaches = selection.find(value => value === '--diagnose-public-approaches');
 const wideCityOption = selection.find(value => value === '--wide-city-survey');
 const schoolCourses = selection.includes('--school-courses');
@@ -121,7 +123,7 @@ const wideSurvey = Boolean(homeReport || wideCityOption);
 const ids = selection.filter(value => ![directoryOption, geometryManifestOption, orientationOption, turnReportOption, homeOption, villageHomeOption, forestOption, hearthOption, shelterOption, retainedOption,
   priorOption, siteOption, authoredTradeOption, diagnoseApproaches, wideCityOption, paveWorkplaces, reservedLotsOption,
   terrainReachFlag, terrainCenterFlag, maxBaseYFlag, minBaseYFlag, sourceStageFlag,
-  '--bounded-footing', '--school-courses', '--civic-course', '--town-trade-probe', '--town-module-probe'].includes(value));
+  '--capture-public-approach-course', '--bounded-footing', '--school-courses', '--civic-course', '--town-trade-probe', '--town-module-probe'].includes(value));
 const seed = Number(seedText), region = regionText?.split(',').map(Number);
 assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && seed === (seed | 0) &&
   region?.length === 2 && region.every(Number.isSafeInteger) && ids.length > 0 && ids.length <= 8 && new Set(ids).size === ids.length &&
@@ -133,9 +135,10 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
   Number(Boolean(forestOption)) + Number(Boolean(hearthOption)) + Number(Boolean(shelterOption)) + Number(Boolean(retainedOption)) + Number(Boolean(siteOption)) +
   Number(Boolean(priorOption)) + Number(Boolean(turnReportOption)) + Number(Boolean(authoredTradeOption)) + Number(Boolean(diagnoseApproaches)) +
   Number(Boolean(wideCityOption)) + Number(schoolCourses) + Number(civicCourse) + Number(Boolean(paveWorkplaces)) +
-  Number(Boolean(reservedLotsOption)) + Number(boundedFooting) +
+  Number(Boolean(reservedLotsOption)) + Number(boundedFooting) + Number(capturePublicApproach) +
   Number(Boolean(terrainReachFlag)) + Number(Boolean(maxBaseYFlag)) + Number(Boolean(minBaseYFlag)) + Number(Boolean(terrainCenterFlag)) +
   Number(townTradeProbe) + Number(townModuleProbe) + Number(Boolean(sourceStageFlag)) &&
+  (!capturePublicApproach || ids.length === 1) &&
   (!sourceStageFlag || !priorReport && !retainedReport && sourceStageFlag.length > '--source-stage='.length) &&
   (!(schoolCourses || civicCourse) || classification === 'city' && !(schoolCourses && civicCourse)) &&
   (!townTradeProbe || !townModuleProbe && !serviceReport && !villageHomeOption &&
@@ -604,7 +607,9 @@ for (const canonicalId of ids) {
       const { world: cold } = readback.reopened;
       const { expandedManual14Store } = readback;
       mountSettlementConstruction(cold, readback.storage, { allowCompactPack1: readback.allowCompactPack1, expandedManual14Store });
-      const publicApproach = hasWalkableSettlementEntrance(cold, candidate);
+      const capturedApproach = capturePublicApproach ? captureCityAuditEntranceCourse({ enabled: true,
+        scope: { site: site.id, seed, generator }, classification, placement: stage.record, readback, candidate, contract }) : undefined;
+      const publicApproach = capturePublicApproach ? Boolean(capturedApproach) : hasWalkableSettlementEntrance(cold, candidate);
       if (!publicApproach && diagnoseApproaches && !diagnosedApproach) {
         const inspect = at => {
           const [x, y, z] = at;
@@ -714,7 +719,7 @@ for (const canonicalId of ids) {
       const artifact = output + '.' + canonicalId.replaceAll(':', '-');
       const placementEvidence = { origin: plan.origin, turns: plan.turns, foundations: plan.foundationCells,
         ...(candidate.footingFills?.length && { footingFills: candidate.footingFills, totalFoundationCells: candidate.totalFoundationCells }),
-        stageSha256: createHash('sha256').update(stage.record).digest('hex'), mountedEntrances: plan.entrances, interiors };
+        stageSha256: createHash('sha256').update(stage.record).digest('hex'), mountedEntrances: plan.entrances, interiors, ...capturedApproach };
       if (retained) assert.equal(placementEvidence.stageSha256, retained.stageSha256, 'Retained placement bytes changed before road qualification');
       if (shelterReport || retainedWorkplace || inn || paveWorkplaces || townModuleProbe) {
         const scopedRoad = prepareScopedAccess(cold, readback.storage, survey, candidate, expandedManual14Store);
@@ -722,6 +727,8 @@ for (const canonicalId of ids) {
           await writeFile(artifact + (shelterReport ? '.shelter.json' : inn ? '.inn.json' : townModuleProbe ? '.module.json' : '.workplace.json'),
             JSON.stringify({ placement: stage.record, paving: scopedRoad.record }) + '\n', { flag: 'wx' });
           placementEvidence.pavedStageSha256 = createHash('sha256').update(scopedRoad.record).digest('hex');
+          if (capturedApproach && consecutiveVillageRoadStages(stage.record, scopedRoad.record, stage.scope))
+            capturedApproach.publicApproachCourse.companionPavingSha256 = placementEvidence.pavedStageSha256;
         } else placementEvidence.pavingRefusal = scopedRoad.state;
       }
       await writeFile(artifact + '.stage.json', stage.record, { flag: 'wx' });
