@@ -4,7 +4,7 @@
 
 - Original: `r1:bathhouse:mountain:small:001`, source `72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954`, through the repo's seed180-mountain reviewed packet (Builder `adcdef73`).
 - Site: `civ:surface-v1:167826651:9:8` "Craggrove", `mythwrought-world-ascension-v120`, mountain village.
-- Before-image: the untouched stock world. It has no edits, no Pack 2 and an empty Pack 3 owner. The Prestige before is the `before` of the 2026-12-14 native pair (`485cded6…`) as the receiver reads it, with the empty Pack 3 owner included. Its SHA-256 is `0eae6fcb25518b9d49e6a17e7f64495e1c4462dd5be2704e33de66a906a87059`.
+- Before-image: the untouched stock world. It has no edits, no Pack 2 and an empty Pack 3 owner. Both plans and receiver reports bind `beforeSha256` `2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265`, the semantic before-image as the native stage reader decodes it. (An earlier version of this README gave `0eae6fcb…`; that was a transcription error and matches nothing in the data.)
 
 ## Why pristine, and why no reviewed road socket
 `stock-ordinary-entry-refusal.json`: stock ordinary generation at Craggrove with the 213-row production catalog refuses with `incomplete-settlement` (3 of 8 plots). The stock world therefore has no Craggrove village and no road.
@@ -57,5 +57,13 @@ ORIGIN=… PROFILE=<same> REPORT=reopen.json REPO=<checkout> node harness/presti
 
 ## Remaining for an admission
 - An owner-pinned prefab receipt, which is the first gate.
-- Owner-pinned typed Prestige site receipts for Craggrove and Slatefield, carrying each plan digest and the shared before-image digest `0eae6fcb…`.
+- Owner-pinned typed Prestige site receipts for Craggrove and Slatefield, carrying each plan digest and the shared before-image digest `2ec20ccc…`.
 - The guarded writer for +1, then a replay for +0. Further poses, plans, receipts or before-images at either site never add a site.
+
+## Owner review (unsigned)
+[`owner-review/OWNER_DECISION.md`](owner-review/OWNER_DECISION.md) holds the decision awaiting the receiving owner. It names:
+- the exact prefab receipt to pin (`c7574da4…`, from the unsigned packet `78c223c0…`, which the repo preparer reproduces byte for byte);
+- the two draft typed Prestige site receipts: Craggrove `6db74655…` and Slatefield `a4d0a13f…`, assembled by `assemble-site-drafts.mjs`;
+- the disclosures, choices and exact admission steps.
+
+No pin, signature or catalog write exists, and the count stays 213.

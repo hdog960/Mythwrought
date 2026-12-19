@@ -1,0 +1,342 @@
+{
+  "subject": {
+    "canonicalId": "r1:bathhouse:mountain:small:001",
+    "sourceVersion": "72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954",
+    "role": "bath-attendant",
+    "placementContractSha256": "e6c3f58f321f2102f27fb8f4c5ff36054cea1cbbd2c4077c890a60ec3d2a2788",
+    "prefabDependenciesSha256": "e60c06d8704543b2bb76d14ef51a5af858f03eadd9a6a30a597dd1c8186dede5"
+  },
+  "source": {
+    "commit": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "tree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+    "blob": "d318f16bb801398a0d25a740d154ce243d5bd587",
+    "payloadSha256": "f770659f6ae081fe422e074272d43f3e68c4401fd58a30bd330230def91d3cd0"
+  },
+  "isoClaims": [
+    "structure",
+    "collision",
+    "entrance",
+    "foundationContract",
+    "renderBudget",
+    "visual",
+    "authoredRole"
+  ],
+  "materials": {
+    "native": 1505
+  },
+  "contacts": 437,
+  "doors": 1,
+  "archivedPhysicalSha256": "f17b6e55f552ffcc7bf4f9a5b4755ad0dc758718f0caab73ac08bedf7f906884",
+  "rendererScope": "Native Pack 3 budget; separate installed Chromium WebGL2 visual witness.",
+  "exportedVisuals": {
+    "sha256": "6793fc63480f7a69a72dfe4f9aafc58247ab11e20b4361f5cf1fc042cc2edb0a",
+    "views": 4
+  },
+  "reservedWitness": {
+    "appearance": "aw:seed-trader",
+    "occupation": "bath-attendant",
+    "derivedFromOriginalRooms": true,
+    "visitor": {
+      "room": "east-dry-therapy",
+      "cell": [
+        13,
+        1,
+        14
+      ],
+      "floor": 3
+    },
+    "staff": {
+      "room": "stone-switchback-entry",
+      "cell": [
+        9,
+        1,
+        4
+      ]
+    },
+    "route": [
+      [
+        9.5,
+        1,
+        4.5
+      ],
+      [
+        10.5,
+        1,
+        4.5
+      ],
+      [
+        11.5,
+        1,
+        4.5
+      ],
+      [
+        12.5,
+        1,
+        4.5
+      ],
+      [
+        12.5,
+        1,
+        5.5
+      ],
+      [
+        13.5,
+        1,
+        5.5
+      ],
+      [
+        13.5,
+        1,
+        6.5
+      ],
+      [
+        13.5,
+        1,
+        7.5
+      ],
+      [
+        13.5,
+        1,
+        8.5
+      ],
+      [
+        13.5,
+        1,
+        9.5
+      ],
+      [
+        13.5,
+        1,
+        10.5
+      ],
+      [
+        13.5,
+        1,
+        11.5
+      ],
+      [
+        13.5,
+        1,
+        12.5
+      ],
+      [
+        13.5,
+        1,
+        13.5
+      ],
+      [
+        14.5,
+        1,
+        13.5
+      ],
+      [
+        14.5,
+        1,
+        14.5
+      ]
+    ],
+    "verifiedMovementTicks": [
+      482,
+      482
+    ],
+    "liveCoverage": true,
+    "nativeBinding": {
+      "key": "screeledge-switchback-stone-baths",
+      "canonicalId": "r1:bathhouse:mountain:small:001",
+      "sourceVersion": "72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954",
+      "turns": 0,
+      "extents": {
+        "x": 19,
+        "z": 23
+      },
+      "building": "Screeledge Switchback Stone Baths",
+      "displayName": "Screeledge Bath Attendant",
+      "occupation": "bath-attendant",
+      "appearance": "aw:seed-trader",
+      "publicService": "bathhouse",
+      "publicShift": 0,
+      "publicCell": [
+        13,
+        1,
+        14
+      ],
+      "floor": 3,
+      "fixture": {
+        "at": [
+          5,
+          1,
+          4
+        ],
+        "block": 4
+      },
+      "routeOffset": [
+        [
+          9.5,
+          1,
+          4.5
+        ],
+        [
+          10.5,
+          1,
+          4.5
+        ],
+        [
+          11.5,
+          1,
+          4.5
+        ],
+        [
+          12.5,
+          1,
+          4.5
+        ],
+        [
+          12.5,
+          1,
+          5.5
+        ],
+        [
+          13.5,
+          1,
+          5.5
+        ],
+        [
+          13.5,
+          1,
+          6.5
+        ],
+        [
+          13.5,
+          1,
+          7.5
+        ],
+        [
+          13.5,
+          1,
+          8.5
+        ],
+        [
+          13.5,
+          1,
+          9.5
+        ],
+        [
+          13.5,
+          1,
+          10.5
+        ],
+        [
+          13.5,
+          1,
+          11.5
+        ],
+        [
+          13.5,
+          1,
+          12.5
+        ],
+        [
+          13.5,
+          1,
+          13.5
+        ],
+        [
+          14.5,
+          1,
+          13.5
+        ],
+        [
+          14.5,
+          1,
+          14.5
+        ]
+      ],
+      "intents": {
+        "travel": [
+          "walk-to-bathing-court",
+          "return-to-changing-room"
+        ],
+        "rest": [
+          "attend-bathing-court",
+          "attend-changing-room"
+        ]
+      }
+    }
+  },
+  "evidenceFiles": {
+    "intrinsic.json": "f17b6e55f552ffcc7bf4f9a5b4755ad0dc758718f0caab73ac08bedf7f906884",
+    "builder.json": "8ae1f258fb8fffc5b5fe1c6b7413a79f097e27f3c882dc164cfd68460443eeac",
+    "pane.json": "ddfd2fe37166e2ee083602cdde659ea6c6cc8adc2815e5d47d501743131a22b2",
+    "visual.json": "45c8cc7de19375248172d03d3be48bcb55dfbe75c66ae2196ff878b971b01e93",
+    "raw-intrinsic.zip": "5f0391659b307b3426b6dde1837b45cff7eb01d7e720d827f5fc218279031289",
+    "raw-visual.zip": "6793fc63480f7a69a72dfe4f9aafc58247ab11e20b4361f5cf1fc042cc2edb0a"
+  },
+  "nativeSnapshot": "952ece0780dcbaf727a40055c744d0d0fb44c4d313655ec57f1445a6608d76c4",
+  "structuralBasis": {
+    "sourceVersion": "72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954",
+    "foundationContacts": 437,
+    "exercisedFoundationCells": 110,
+    "outsidePortals": 1
+  },
+  "visualScope": {
+    "site": "civ:surface-v1:180:2:3",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v45"
+  },
+  "disclosures": {
+    "builderStatus": "candidate",
+    "authoredBuilderFlags": {
+      "status": "candidate",
+      "placements": 1505,
+      "walkable": 306,
+      "rooms": [
+        "stone-switchback-entry",
+        "west-lower-bath",
+        "east-dry-therapy"
+      ],
+      "outsidePortals": [
+        {
+          "from": "outside",
+          "to": "stone-switchback-entry",
+          "at": [
+            9,
+            1,
+            1
+          ],
+          "passable": true,
+          "opening": "three-cell-stone-door"
+        }
+      ],
+      "dependencies": [
+        {
+          "asset": "pack4:030",
+          "status": "unresolved",
+          "requires": [
+            "producer exact visible/selection/collider envelopes and yaw",
+            "mounted support, real weather sealing and source shape parity",
+            "runtime placement-safe physical reservation + save schema 1 ABI verification"
+          ]
+        }
+      ],
+      "architecturalIdentity": {
+        "program": "small mountain retaining-slope bath with front stone overhang, split empty pools and two parallel walk-throughs",
+        "designMethod": "fixed coordinate authored floorplan and silhouette",
+        "structuralApproval": false,
+        "weatherproofApproval": false,
+        "creatorApproval": false,
+        "steam": false,
+        "realCliffPath": false,
+        "heating": false
+      },
+      "unresolvedOccupancyCells": 8
+    },
+    "productionReady": false,
+    "pending": [
+      "roof tile seams and structural span/load",
+      "glass/weather seal and hinged-door swept-clearance",
+      "Pack5 actual bed collision and schema-1 orientation/variant restore",
+      "live-game physical WebGL2 candidate render and creator art approval"
+    ],
+    "statement": "Unsigned evidence compilation only; no creator, structural, weatherproof, placement, or catalog approval claimed. Visual witness is scoped to v45, not a Prestige or v120 placement."
+  }
+}
