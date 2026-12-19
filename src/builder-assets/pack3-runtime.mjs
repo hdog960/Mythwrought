@@ -10,7 +10,7 @@ import {veilreachPlant} from '../veilreach/flora.mjs';
 import {mountainV8Material} from '../manual-biomes/mountain-v8-materials.mjs';
 import {biome130Block,isBiome130BlockId} from '../biome130-registry.mjs';
 import {isPack2LiveId,pack2ShapeOf} from '../pack2-integration.mjs';
-import {indexTerrainTriangles} from '../indexed-terrain-geometry.mjs';
+import {indexTerrainTriangles,MAX_INDEXED_TERRAIN_VERTICES} from '../indexed-terrain-geometry.mjs';
 import {compactPack3LiteralSurface,compactPack3Surface,PACK3_LITERAL_ROOF_MIN_Y} from './pack3-roof-compaction.mjs';
 import {buildPack3RoofInstances,planPack3RoofInstances} from './pack3-roof-instancing.mjs';
 import {removeHiddenRoofUnderlayFaces,touchingRoofUnderlays} from './pack3-roof-contact.mjs';
@@ -19,12 +19,18 @@ import {PHYSICAL_MIN_Y as WORLD_MIN_Y,PHYSICAL_MAX_Y as WORLD_MAX_Y,runtimeSecti
 export const PACK3_RUNTIME_FORMAT='mythwrought.pack3-construction-overlay.v1';
 export const PACK3_RUNTIME_LIMIT=4096;
 // Equal to the Pack 3 live chunk GPU vertex budget; checked before any write.
-export const PACK3_RUNTIME_CHUNK_VERTEX_LIMIT=12000;
-// Only packed triangle references expand. Preserve the former expanded
-// allocation cap and exact previously selected strip/packing path.
-export const PACK3_RUNTIME_EXPANDED_INPUT_LIMIT=24000;
-export const PACK3_RUNTIME_INDEX_INPUT_LIMIT=240000;
-const chunkByteLimit=PACK3_RUNTIME_CHUNK_VERTEX_LIMIT*9*Float32Array.BYTES_PER_ELEMENT;
+export const PACK3_RUNTIME_CHUNK_VERTEX_LIMIT=120000;
+// Geometry-only policy: 10x headroom, independent of persistence/owner limits.
+// Former allocation caps still guide preferred mesh selection below.
+export const PACK3_RUNTIME_EXPANDED_INPUT_LIMIT=240000;
+export const PACK3_RUNTIME_INDEX_INPUT_LIMIT=2400000;
+const vertexBytes=9*Float32Array.BYTES_PER_ELEMENT;
+const chunkByteLimit=PACK3_RUNTIME_CHUNK_VERTEX_LIMIT*vertexBytes;
+// Keep the previous buffer representation whenever it was viable. Higher
+// admission caps must not turn a compact/instanced roof into a bigger upload.
+const preferredBudget=Object.freeze({vertices:12000,expanded:24000,indexed:240000});
+const expandedBudget=Object.freeze({vertices:PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,
+  expanded:PACK3_RUNTIME_EXPANDED_INPUT_LIMIT,indexed:PACK3_RUNTIME_INDEX_INPUT_LIMIT});
 export class Pack3ChunkBudgetExceeded extends RangeError {
   constructor(sectionKey,pack3Budget){
     super('Pack 3 physical chunk GPU budget exceeded');
@@ -187,37 +193,39 @@ function measureChunk(entries,allowIndexed,{compact=false,contacts,literal=false
   return totals;
 }
 
-const fitsIndexed=(vertices,bytes)=>vertices<=PACK3_RUNTIME_CHUNK_VERTEX_LIMIT&&bytes<=chunkByteLimit;
-const fitsCompact=(totals,inputLimit=PACK3_RUNTIME_INDEX_INPUT_LIMIT)=>totals.raw<=inputLimit&&fitsIndexed(totals.vertices,totals.bytes);
+const fitsIndexed=(vertices,bytes,limit=PACK3_RUNTIME_CHUNK_VERTEX_LIMIT)=>
+  vertices<=Math.min(limit,MAX_INDEXED_TERRAIN_VERTICES)&&bytes<=limit*vertexBytes;
+const fitsCompact=(totals,inputLimit=PACK3_RUNTIME_INDEX_INPUT_LIMIT,vertexLimit=PACK3_RUNTIME_CHUNK_VERTEX_LIMIT)=>
+  totals.raw<=inputLimit&&fitsIndexed(totals.vertices,totals.bytes,vertexLimit);
 const fullRoofUnderlay=[0,0,0,1,.125,1];
 export const pack3HasFullRoofUnderlay=({asset,yaw,authoredRoof})=>{
   const shape=resolveAsset(asset,yaw,authoredRoof);
   return shape.kind==='roof-surface'&&shape.parts.some(({box})=>box.every((value,axis)=>value===fullRoofUnderlay[axis]));
 };
 
-function compactSectionWithLimit(entries,raw,allowRoofInstancing,inputLimit,onRefusal){
+function compactSectionWithLimit(entries,raw,allowRoofInstancing,inputLimit,vertexLimit,onRefusal){
   let last,stage;
   if(raw<=inputLimit){
     const totals=measureChunk(entries,true,{compact:true});
-    if(fitsCompact(totals,inputLimit))return {totals};
+    if(fitsCompact(totals,inputLimit,vertexLimit))return {totals};
     last=totals;stage='compact';
   }
   const contacts=touchingRoofUnderlays(entries,pack3HasFullRoofUnderlay);
   if(contacts.size){
     const totals=measureChunk(entries,true,{compact:true,contacts});
-    if(fitsCompact(totals,inputLimit))return {totals,contacts};
+    if(fitsCompact(totals,inputLimit,vertexLimit))return {totals,contacts};
     last=totals;stage='contact-compact';
   }
   if(entries.some(({asset})=>asset===sunwardBattlement)){
     // The exact original battlement uses the existing literal material ABI.
     if(raw<=inputLimit){
       const totals=measureChunk(entries,true,{compact:true,battlements:true});
-      if(fitsCompact(totals,inputLimit))return {totals,battlements:true};
+      if(fitsCompact(totals,inputLimit,vertexLimit))return {totals,battlements:true};
       last=totals;stage='battlement-compact';
     }
     if(contacts.size){
       const totals=measureChunk(entries,true,{compact:true,contacts,battlements:true});
-      if(fitsCompact(totals,inputLimit))return {totals,contacts,battlements:true};
+      if(fitsCompact(totals,inputLimit,vertexLimit))return {totals,contacts,battlements:true};
       last=totals;stage='battlement-contact-compact';
     }
   }
@@ -236,25 +244,26 @@ function compactSectionWithLimit(entries,raw,allowRoofInstancing,inputLimit,onRe
     }};
   });
   const instances=planPack3RoofInstances(tiles,{inputs:inputLimit,
-    vertices:PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,bytes:chunkByteLimit},{allowIndexedSelectors:true});
+    vertices:vertexLimit,bytes:vertexLimit*vertexBytes},{allowIndexedSelectors:true});
   if(instances)return {instances};
   onRefusal?.(last,stage,true);
   return null;
 }
 
-function compactSection(entries,raw,allowRoofInstancing=false,onRefusal){
+function compactSection(entries,raw,allowRoofInstancing=false,onRefusal,budget=expandedBudget){
   // Retain the former preferred mesh (especially strips with lower
   // simultaneous composition/staging cost) wherever it was viable.
   let oldLast,oldStage,stripRefused;
-  const prior=compactSectionWithLimit(entries,raw,allowRoofInstancing,PACK3_RUNTIME_EXPANDED_INPUT_LIMIT,
+  const prior=compactSectionWithLimit(entries,raw,allowRoofInstancing,budget.expanded,budget.vertices,
     onRefusal&&((last,stage,tried)=>{oldLast=last;oldStage=stage;stripRefused=tried;}));
-  if(prior)return {...prior,inputLimit:PACK3_RUNTIME_EXPANDED_INPUT_LIMIT};
-  if(raw<=PACK3_RUNTIME_EXPANDED_INPUT_LIMIT){
+  if(prior)return {...prior,inputLimit:budget.expanded,vertexLimit:budget.vertices};
+  if(raw<=budget.expanded){
     onRefusal?.(oldLast,oldStage,stripRefused);
     return null;
   }
-  return compactSectionWithLimit(entries,raw,false,PACK3_RUNTIME_INDEX_INPUT_LIMIT,
+  const fallback=compactSectionWithLimit(entries,raw,false,budget.indexed,budget.vertices,
     onRefusal&&((last,stage)=>onRefusal(last??oldLast,stage??oldStage,stripRefused)));
+  return fallback&&{...fallback,inputLimit:budget.indexed,vertexLimit:budget.vertices};
 }
 
 // Preserve only bounded scalar observations of work already done; an
@@ -271,7 +280,7 @@ function requirePack3ChunkBudget(entries,existingInBucket=()=>undefined,allowInd
   for(const [bucket,group] of groups){
     group.push(...(existingInBucket(bucket)?.values()??[]));
     const totals=measureChunk(group,allowIndexed);
-    if(totals.raw<=PACK3_RUNTIME_CHUNK_VERTEX_LIMIT||allowIndexed&&fitsIndexed(totals.vertices,totals.bytes))continue;
+    if(totals.raw<=PACK3_RUNTIME_CHUNK_VERTEX_LIMIT||allowIndexed&&totals.raw<=PACK3_RUNTIME_EXPANDED_INPUT_LIMIT&&fitsIndexed(totals.vertices,totals.bytes))continue;
     let last,stage,roofInstancePlanRefused;
     if(allowIndexed&&compactSection(group,totals.raw,allowRoofInstancing,(cost,name,roofRefused)=>{
       last=cost;stage=name;roofInstancePlanRefused=roofRefused;
@@ -312,9 +321,10 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
   validWorld(world);worldIdentity(worldId);
   if(!Number.isSafeInteger(maxCells)||maxCells<1||maxCells>PACK3_RUNTIME_LIMIT)
     throw new RangeError('Invalid construction overlay budget');
-  const overlays=new UpperIndexedMap(),byChunk=new Map();
+  const overlays=new UpperIndexedMap(),byChunk=new Map(),meshChoices=new Map();
   function register(entry){
     const k=key(entry.at),bucket=bucketKey(entry.at);
+    meshChoices.delete(bucket);
     let cells=byChunk.get(bucket);
     if(!cells){cells=new Map();byChunk.set(bucket,cells);}
     overlays.set(k,entry);cells.set(k,entry);
@@ -324,6 +334,7 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     if(!entry)return false;
     markMobSourceMutation(world);
     const bucket=bucketKey(entry.at),cells=byChunk.get(bucket);
+    meshChoices.delete(bucket);
     if(!cells||!cells.delete(k))throw new Error('Pack 3 chunk index desynchronized');
     if(!cells.size)byChunk.delete(bucket);
     overlays.delete(k);
@@ -433,7 +444,7 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
   function playerFits(bounds,{overlayOnly=false}={}){
     return inspectBodyFit(bounds,overlayOnly?readOverlayShape:readCollisionShape);
   }
-  function chunkMesh(cx,cz,section=0,{maxVertices=100000}={}){
+  function chunkMesh(cx,cz,section=0,{maxVertices=PACK3_RUNTIME_CHUNK_VERTEX_LIMIT}={}){
     if(![cx,cz,section].every(Number.isInteger)||section>15||
         !Number.isSafeInteger(maxVertices)||maxVertices<1)throw new TypeError('Invalid chunk request');
     const y=sectionBounds(section),selected=[],startX=cx*CHUNK_SIZE,startZ=cz*CHUNK_SIZE;
@@ -468,21 +479,28 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     }
     return out;
   }
-  function chunkNeedsIndex(cx,cz,section=0){
-    if(!allowIndexed)return false;
-    let raw=0;
-    for(const entry of byChunk.get(`${cx},${cz},${section}`)?.values()??[]){
-      raw+=meshPack3PhysicalAsset(entry.asset,entry.yaw,entry.authoredRoof).vertexCount;
-      if(raw>PACK3_RUNTIME_CHUNK_VERTEX_LIMIT)return true;
+  function meshChoice(cx,cz,section){
+    const bucket=cx+','+cz+','+section, existing=byChunk.get(bucket);
+    if(!existing)return {indexed:false,entries:[]};
+    if(meshChoices.has(bucket))return meshChoices.get(bucket);
+    const entries=[...existing.values()].sort(compare),totals=measureChunk(entries,true);
+    let choice;
+    if(totals.raw<=preferredBudget.vertices)choice={indexed:false,entries};
+    else if(fitsIndexed(totals.vertices,totals.bytes,preferredBudget.vertices))choice={indexed:true,entries};
+    else {
+      const compact=compactSection(entries,totals.raw,allowRoofInstancing,undefined,preferredBudget) ??
+        compactSection(entries,totals.raw,allowRoofInstancing);
+      choice={indexed:Boolean(compact)||totals.raw>expandedBudget.vertices,entries,compact};
     }
-    return false;
+    meshChoices.set(bucket,choice);
+    return choice;
+  }
+  function chunkNeedsIndex(cx,cz,section=0){
+    return allowIndexed&&meshChoice(cx,cz,section).indexed;
   }
   function compactChunkMesh(cx,cz,section=0,{requireRoofInstanceStaging}={}){
     if(!allowIndexed)return null;
-    const entries=[...(byChunk.get(`${cx},${cz},${section}`)?.values()??[])].sort(compare);
-    const totals=measureChunk(entries,true);
-    if(fitsIndexed(totals.vertices,totals.bytes))return null;
-    const compact=compactSection(entries,totals.raw,allowRoofInstancing);
+    const {entries,compact}=meshChoice(cx,cz,section);
     if(!compact)return null;
     if(compact.instances){
       const {bytes,scratchBytes,sourceBytes}=compact.instances;
@@ -491,7 +509,7 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     }
     const literalTotals=entries.some(entry=>entry.at[1]>=PACK3_LITERAL_ROOF_MIN_Y)
       ?measureChunk(entries,true,{compact:true,contacts:compact.contacts,literal:true,battlements:compact.battlements}):null;
-    const literal=literalTotals&&fitsCompact(literalTotals,compact.inputLimit);
+    const literal=literalTotals&&fitsCompact(literalTotals,compact.inputLimit,compact.vertexLimit);
     const packed=literal?literalTotals:compact.totals;
     const vertices=new Float32Array(packed.vertices*9), indices=new Uint16Array(packed.raw);
     let vertexOffset=0,indexOffset=0;

@@ -46,7 +46,7 @@ test('physical geometry is appended to one existing chunk mesh without extra chu
  assert.deepEqual([...combined.slice(0,base.length)],[...base]);
  assert.equal(combined.length%9,0);
  assert.strictEqual(combinePack3ChunkMesh(base,live.runtime,3,3),base);
- assert.equal(PACK3_MAX_ADDED_VERTICES_PER_CHUNK,12000);
+ assert.equal(PACK3_MAX_ADDED_VERTICES_PER_CHUNK,120000);
 });
 test('atomic rollback on GPU rebuild failure preserves previous persisted state and schema-1',()=>{
  const w=new VoxelWorld(179),s=storage(),live=createPack3LiveBridge(w,s);

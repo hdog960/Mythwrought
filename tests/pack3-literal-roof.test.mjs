@@ -178,14 +178,15 @@ test('exact Sunward battlements use literal packing only when the ordinary secti
     assert.deepEqual(budget(mesh.vertices, mesh.indices), { vertices: 9043, indices: 23592, bytes: 372732 });
     verifySourceVertices(stage.chunkMesh(0, 0, section), mesh);
     const saved = stage.serialize();
-    assert.throws(() => stage.placeMany(entries.slice(full.length)), /GPU budget/);
-    assert.equal(stage.serialize(), saved);
+    const raised = createPack3RuntimeStage(localWorld, { allowIndexed: true });
+    assert.equal(raised.restore(saved), full.length);
+    assert.equal(raised.placeMany(entries.slice(full.length)),entries.length-full.length);
     const expanded = createPack3RuntimeStage(localWorld, { allowIndexed: true });
     assert.equal(expanded.restore(saved), full.length);
     assert.equal(expanded.placeMany(entries.slice(full.length, 56)), 1);
     const larger = expanded.compactChunkMesh(0, 0, section);
     assert.equal(larger.indices.length, 24024);
-    assert.ok(larger.indices.length > PACK3_RUNTIME_EXPANDED_INPUT_LIMIT);
+    assert.ok(larger.indices.length > 24000);
     verifySourceVertices(expanded.chunkMesh(0, 0, section), larger);
     assert.equal(stage.remove(full[0].at), true);
     const edited = stage.compactChunkMesh(0, 0, section);

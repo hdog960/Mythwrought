@@ -81,10 +81,10 @@ test('physical chunk cap is independently enforced in underground sections',()=>
  assert.equal(rt.chunkMesh(0,0,-2).length,0);
 });
 test('indexed roof placement preserves exact triangles and the original vertex and byte limits',()=>{
- const triangleLimit=Math.floor(PACK3_RUNTIME_EXPANDED_INPUT_LIMIT/meshPack3PhysicalAsset('pack3:025').vertexCount);
+ const triangleLimit=Math.floor(24000/meshPack3PhysicalAsset('pack3:025').vertexCount);
  const rows=Array.from({length:200},(_,i)=>({asset:'pack3:025',orientation:0,at:[i%16,22,Math.floor(i/16)]}));
  const roof=rows.slice(0,56),stage=createPack3RuntimeStage(world(92),{allowIndexed:true});
- assert.throws(()=>validatePack3ChunkVertexBudget(roof),/GPU budget/);
+ assert.doesNotThrow(()=>validatePack3ChunkVertexBudget(roof));
  assert.doesNotThrow(()=>validatePack3ChunkVertexBudget(roof,{allowIndexed:true}));
  assert.equal(stage.placeMany(roof),56);
  assert.equal(stage.chunkNeedsIndex(0,0,1),true);
@@ -99,10 +99,10 @@ test('indexed roof placement preserves exact triangles and the original vertex a
  assert.equal(stage.placeMany(rows.slice(56,triangleLimit)),triangleLimit-56);
  assert.equal(stage.compactChunkMesh(0,0,1).indices.length,triangleLimit*meshPack3PhysicalAsset('pack3:025').vertexCount);
  assert.equal(stage.placeMany(rows.slice(triangleLimit,100)),100-triangleLimit);
- assert.ok(stage.compactChunkMesh(0,0,1).indices.length>PACK3_RUNTIME_EXPANDED_INPUT_LIMIT);
+ assert.ok(stage.compactChunkMesh(0,0,1).indices.length>24000);
  const dense=stage.serialize();
- assert.throws(()=>stage.placeMany(rows.slice(100)),/GPU budget/);
- assert.equal(stage.serialize(),dense);
+ assert.equal(stage.placeMany(rows.slice(100)),100);
+ assert.notEqual(stage.serialize(),dense);
  const reopened=createPack3RuntimeStage(world(92),{allowIndexed:true});
  assert.equal(reopened.restore(saved),56);
  assert.deepEqual(reopened.chunkMesh(0,0,1),original);

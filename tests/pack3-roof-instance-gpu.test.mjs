@@ -235,3 +235,11 @@ test('overfull surface palette keeps one exact index allocation and reuses only 
     assert.equal(packed, reference[index*9+field]);
   }
 });
+
+test('raised roof policy cannot overflow the Uint16 instance-prefix addresses',()=>{
+  const tile=(n,count)=>({at:[0,0,0],packed:{vertices:new Float32Array(n*9),indices:new Uint16Array(count)},
+    readSource:()=>assert.fail('must stop before building the suffix')});
+  const tiles=[tile(32768,32772),tile(32768,32772),tile(4,6)];
+  assert.equal(planPack3RoofInstances(tiles,{inputs:65549,vertices:120000,bytes:4320000}),null);
+  assert.throws(()=>buildPack3RoofInstances({prefixVertices:65536}),/addressable vertices/);
+});

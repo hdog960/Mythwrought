@@ -192,8 +192,7 @@ test('shared authored roof corners retain source winding, color, and interpolate
 test('civic and standard roofs compact within the inherited vertex, triangle and byte budgets',()=>{
   const cells=Array.from({length:80},(_,index)=>({at:[index%16,18,Math.floor(index/16)],asset:'pack3:024',orientation:0}));
   const unindexed=createPack3RuntimeStage(empty());
-  assert.throws(()=>unindexed.placeMany(cells),/Pack 3 physical chunk GPU budget exceeded/);
-  assert.equal(unindexed.size(),0);
+  assert.equal(unindexed.placeMany(cells),80);
   const standard=createPack3RuntimeStage(empty(),{allowIndexed:true});
   assert.equal(standard.placeMany(cells),80);
   assert.ok(JSON.parse(standard.serialize()).entries.every(cell=>cell.authoredRoof===undefined));
@@ -210,8 +209,8 @@ test('civic and standard roofs compact within the inherited vertex, triangle and
   assert.equal(recovered.restore(raw),80);
   assert.deepEqual(recovered.compactChunkMesh(0,0),mesh);
   const over=Array.from({length:16},(_,index)=>({at:[index,18,5],asset:'pack3:024',orientation:0,authoredRoof:true}));
-  assert.throws(()=>recovered.placeMany(over,{allowAuthoredRoofs:true}),/Pack 3 physical chunk GPU budget exceeded/);
-  assert.equal(recovered.serialize(),raw);
+  assert.equal(recovered.placeMany(over,{allowAuthoredRoofs:true}),16);
+  assert.equal(recovered.size(),96);
 });
 
 test('literal roof art and pigment share the original interpolated coordinates',()=>{

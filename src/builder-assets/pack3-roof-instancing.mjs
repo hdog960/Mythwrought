@@ -1,3 +1,5 @@
+import {MAX_INDEXED_TERRAIN_VERTICES} from '../indexed-terrain-geometry.mjs';
+
 const vertexFields = 9;
 const faceInputs = 6;
 const vertexBytes = vertexFields * Float32Array.BYTES_PER_ELEMENT;
@@ -64,6 +66,7 @@ export function planPack3RoofInstances(tiles, limits, {allowIndexedSelectors = f
   for (const { at, packed, readSource } of tiles) {
     const indexCount = Math.min(remaining, packed.indices.length);
     const vertexCount = packed.vertices.length / vertexFields;
+    if (!Number.isSafeInteger(vertexCount) || vertexCount > MAX_INDEXED_TERRAIN_VERTICES) return null;
     let prefixVertexCount = indexCount ? vertexCount : 0;
     let remap;
     if (indexCount && indexCount < packed.indices.length) {
@@ -76,6 +79,7 @@ export function planPack3RoofInstances(tiles, limits, {allowIndexedSelectors = f
       scratchBytes += remap.byteLength;
     }
     prefixVertices += prefixVertexCount;
+    if (prefixVertices > MAX_INDEXED_TERRAIN_VERTICES) return null;
     spans.push({ at, packed, readSource, indexCount, prefixVertexCount, remap });
     remaining -= indexCount;
   }
@@ -116,6 +120,9 @@ function writeInstances(plan, instances) {
 }
 
 export function buildPack3RoofInstances(plan) {
+  if (!Number.isSafeInteger(plan?.prefixVertices) || plan.prefixVertices < 0 ||
+      plan.prefixVertices > MAX_INDEXED_TERRAIN_VERTICES)
+    throw new RangeError('Indexed roof prefix exceeds addressable vertices');
   const vertices = new Float32Array(plan.prefixVertices * vertexFields);
   const indices = new Uint16Array(plan.prefixInputs);
   const roofInstances = new Float32Array(plan.quads * PACK3_ROOF_INSTANCE_FIELDS);
