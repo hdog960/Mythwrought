@@ -8,11 +8,14 @@ import {candidateSurface,candidateFaceTexture} from '../block-packs/pack-1/webgl
 import {COMPACT_PACK1_MATERIAL,PACK1_FACE_LIGHT as FACE_LIGHT,compactPack1FaceRows,
  pack1Texel as texel,samplePack1Triangle} from './manual-pack1-compact.mjs';
 import {pack4BuilderAsset} from '../block-packs/pack-4/builder-handoff.mjs';
-import {indexTerrainTriangles} from '../indexed-terrain-geometry.mjs';
+import {indexTerrainTriangles,MAX_INDEXED_TERRAIN_VERTICES} from '../indexed-terrain-geometry.mjs';
 
-export const MANUAL14_VERTICES_PER_CHUNK=12000;
+const legacySectionVertices=12000,legacyIndexedInputs=24000;
+export const MANUAL14_VERTICES_PER_CHUNK=120000;
+export const MANUAL14_PACKED_INPUTS_PER_CHUNK=240000;
+export const MANUAL14_PACKED_BYTES_PER_CHUNK=MANUAL14_VERTICES_PER_CHUNK*9*Float32Array.BYTES_PER_ELEMENT;
 const packedOpaqueStride=8;
-const packedOpaqueInputs=24000;
+
 const indexedOpaqueCache=new WeakMap();
 export class Manual14ChunkBudgetExceeded extends RangeError {
  constructor(sectionKey){
@@ -126,7 +129,7 @@ function geometry(asset,compact=false){
  }else{
   parts=asset.sourcePack===1?trianglesForPack1(asset,compact):trianglesForPack4(asset);
  }
- if((parts.opaque.length+parts.transparent.length)/9>MANUAL14_VERTICES_PER_CHUNK)
+ if((parts.opaque.length+parts.transparent.length)/9>legacySectionVertices)
   throw RangeError('One authored manual1/4 shape exceeds mobile vertex budget');
  if(geometryCache.size>=CACHE_LIMIT)geometryCache.delete(geometryCache.keys().next().value);
  geometryCache.set(key,parts);
@@ -145,21 +148,21 @@ function indexedManualOpaque({opaque},constantMaterial=false){
  return part;
 }
 
-function indexedPack4Section(entries,parts,inputs,maxVertices,section){
- if(section<=0||inputs>packedOpaqueInputs||
+function indexedPack4Section(entries,parts,inputs,maxVertices,section,maxInputs){
+ if(section<=0||inputs>maxInputs||
     entries.some(entry=>entry.sourcePack!==4)||parts.some(part=>part.transparent.length))return null;
  const indexed=parts.map(part=>indexedManualOpaque(part,true));
  const vertices=indexed.reduce((sum,part)=>sum+part.vertices.length/9,0);
  const bytes=vertices*packedOpaqueStride*Float32Array.BYTES_PER_ELEMENT+inputs*Uint16Array.BYTES_PER_ELEMENT;
- if(vertices>maxVertices||bytes>maxVertices*9*Float32Array.BYTES_PER_ELEMENT)return null;
+ if(vertices>MAX_INDEXED_TERRAIN_VERTICES||vertices>maxVertices||bytes>maxVertices*9*Float32Array.BYTES_PER_ELEMENT)return null;
  return {vertices,inputs,indexed};
 }
 
 const indexedTransparentCache=new WeakMap();
 // Pure transparent Pack 4 sections only (no opaque faces, no Pack 1): lossless shared-vertex elements in the exact
 // authored triangle and corner order, under the inherited stored-vertex, element and byte ceilings.
-function indexedTransparentSection(entries,parts,inputs,maxVertices,section){
- if(section<0||inputs>packedOpaqueInputs||!entries.length||entries.some(entry=>entry.sourcePack!==4)||
+function indexedTransparentSection(entries,parts,inputs,maxVertices,section,maxInputs){
+ if(section<0||inputs>maxInputs||!entries.length||entries.some(entry=>entry.sourcePack!==4)||
     parts.some(part=>part.opaque.length||!part.transparent.length))return null;
  const indexed=parts.map(({transparent})=>{
   let part=indexedTransparentCache.get(transparent);
@@ -168,7 +171,7 @@ function indexedTransparentSection(entries,parts,inputs,maxVertices,section){
  });
  const vertices=indexed.reduce((sum,part)=>sum+part.vertices.length/9,0);
  const bytes=vertices*9*Float32Array.BYTES_PER_ELEMENT+inputs*Uint16Array.BYTES_PER_ELEMENT;
- if(vertices>maxVertices||bytes>maxVertices*9*Float32Array.BYTES_PER_ELEMENT)return null;
+ if(vertices>MAX_INDEXED_TERRAIN_VERTICES||vertices>maxVertices||bytes>maxVertices*9*Float32Array.BYTES_PER_ELEMENT)return null;
  return {vertices,inputs,indexed};
 }
 
@@ -202,12 +205,12 @@ function masonryContacts(entries,parts){
  return {offsets,byCell,vertices:faces*6};
 }
 
-function contactGeometry(entries,parts,vertices,maxVertices,section){
+function contactGeometry(entries,parts,vertices,maxVertices,section,maxInputs){
  if(section<0||parts.some(part=>part.transparent.length))return null;
  const contacts=masonryContacts(entries,parts);
  const ordered=vertices-contacts.vertices;
  if(ordered<=maxVertices)return {vertices:ordered,contacts};
- if(ordered>packedOpaqueInputs)return null;
+ if(ordered>maxInputs)return null;
  const packedRows=entries.filter(entry=>entry.sourcePack===4);
  if(!packedRows.length)return null;
  const packedParts=[];
@@ -218,7 +221,7 @@ function contactGeometry(entries,parts,vertices,maxVertices,section){
   packedParts.push(parts[index]);
  }
  const packedInputs=packedParts.reduce((count,part)=>count+meshVertices(part),0);
- const packed=indexedPack4Section(packedRows,packedParts,packedInputs,maxVertices,section);
+ const packed=indexedPack4Section(packedRows,packedParts,packedInputs,maxVertices,section,maxInputs);
  if(!packed)return null;
  const masonry=ordered-packedInputs;
  const total=masonry+packed.vertices;
@@ -226,24 +229,25 @@ function contactGeometry(entries,parts,vertices,maxVertices,section){
  if(total>maxVertices||bytes>maxVertices*36)return null;
  return {vertices:total,contacts,packed,packedRows};
 }
-function sectionGeometry(entries,maxVertices,allowCompactPack1,section){
+function geometryAtBudget(entries,maxVertices,allowCompactPack1,section,maxInputs,compactThreshold=maxVertices,preferSafePack=false){
  let parts=entries.map(asset=>geometry(asset));
  let vertices=parts.reduce((sum,part)=>sum+meshVertices(part),0);
  let compact=false;
- if(vertices>maxVertices&&allowCompactPack1){
+ if(vertices>compactThreshold&&allowCompactPack1){
   parts=entries.map(asset=>geometry(asset,true));
   vertices=parts.reduce((sum,part)=>sum+meshVertices(part),0);
   compact=true;
  }
- if(vertices<=maxVertices)return {vertices,parts,compact};
- const packed=indexedPack4Section(entries,parts,vertices,maxVertices,section);
+ if(vertices<=maxVertices&&!preferSafePack)return {vertices,parts,compact};
+ const packed=indexedPack4Section(entries,parts,vertices,maxVertices,section,maxInputs);
  if(packed)return {vertices:packed.vertices,parts,compact,packed};
- const transparent=indexedTransparentSection(entries,parts,vertices,maxVertices,section);
+ const transparent=indexedTransparentSection(entries,parts,vertices,maxVertices,section,maxInputs);
  if(transparent)return {vertices:transparent.vertices,parts,compact,indexedTransparent:transparent};
- const mixed=section>=0&&vertices<=packedOpaqueInputs&&entries.some(row=>row.sourcePack===1)&&
+ if(vertices<=maxVertices)return {vertices,parts,compact};
+ const mixed=section>=0&&vertices<=maxInputs&&entries.some(row=>row.sourcePack===1)&&
   entries.some(row=>row.sourcePack===4)&&!parts.some(part=>part.transparent.length);
  const tryContactGeometry=()=>({vertices,parts,compact,
-  ...(compact?contactGeometry(entries,parts,vertices,maxVertices,section):null)});
+  ...(compact?contactGeometry(entries,parts,vertices,maxVertices,section,maxInputs):null)});
  if(!mixed)return tryContactGeometry();
  // Removing every fitting must leave a valid original Pack 1 section.
  const pack1Inputs=parts.reduce((sum,part,i)=>sum+(entries[i].sourcePack===1?part.opaque.length/9:0),0);
@@ -251,8 +255,15 @@ function sectionGeometry(entries,maxVertices,allowCompactPack1,section){
  const indexed=parts.map((part,i)=>indexedManualOpaque(part,entries[i].sourcePack===4));
  const storedVertices=indexed.reduce((sum,part)=>sum+part.vertices.length/9,0);
  const bytes=storedVertices*9*Float32Array.BYTES_PER_ELEMENT+vertices*Uint16Array.BYTES_PER_ELEMENT;
- if(storedVertices>maxVertices||bytes>maxVertices*9*Float32Array.BYTES_PER_ELEMENT)return tryContactGeometry();
+ if(storedVertices>MAX_INDEXED_TERRAIN_VERTICES||storedVertices>maxVertices||bytes>maxVertices*9*Float32Array.BYTES_PER_ELEMENT)return tryContactGeometry();
  return {vertices:storedVertices,parts,compact,indexedOpaque:{vertices:storedVertices,inputs:vertices,indexed}};
+}
+
+function sectionGeometry(entries,maxVertices,allowCompactPack1,section){
+ // Keep previously admitted meshes on their exact representation/triangle path.
+ const legacy=geometryAtBudget(entries,Math.min(maxVertices,legacySectionVertices),allowCompactPack1,section,legacyIndexedInputs);
+ if(legacy.vertices<=Math.min(maxVertices,legacySectionVertices)||maxVertices<=legacySectionVertices)return legacy;
+ return geometryAtBudget(entries,maxVertices,allowCompactPack1,section,MANUAL14_PACKED_INPUTS_PER_CHUNK,legacySectionVertices,true);
 }
 
 export function meshManual14Chunk(layer,cx,cz,section=0,{maxVertices=MANUAL14_VERTICES_PER_CHUNK}={}){
@@ -270,6 +281,7 @@ export function meshManual14Chunk(layer,cx,cz,section=0,{maxVertices=MANUAL14_VE
  if(indexedSection){
   const {indexed,inputs,vertices:count}=indexedSection;
   const stride=compiled.packed?packedOpaqueStride:9;
+  if(count>MAX_INDEXED_TERRAIN_VERTICES)throw new RangeError('Manual 1/4 exceeds addressable Uint16 vertices');
   const vertices=new Float32Array(count*stride),indices=new Uint16Array(inputs);
   let vertexOffset=0,indexOffset=0;
   const indexedRows=compiled.packedRows??entries;

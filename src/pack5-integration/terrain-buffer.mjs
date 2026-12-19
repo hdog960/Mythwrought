@@ -5,8 +5,10 @@
  * special grass/stone/timber procedural shader to furniture.
  */
 import {uploadChunkBuffer,MAX_CHUNK_UPLOAD_BYTES,GpuUploadRetry,uploadPackedOpaqueTerrain,drawPackedOpaqueTerrain} from '../gpu-recovery.mjs';
+import {MAX_INDEXED_TERRAIN_VERTICES} from '../indexed-terrain-geometry.mjs';
 import {resolvePack5BuilderAsset} from './catalog.mjs';
-export const PACK5_DRAW_INSTANCE_BUDGET=256;
+export const PACK5_DRAW_INSTANCE_BUDGET=2560;
+export const PACK5_MESH_REFERENCE_LIMIT=1000000;
 export const PACK5_DRAW_DISTANCE=48;
 const finite=v=>Number.isFinite(v);
 const clamp=n=>Math.max(0,Math.min(1,n));
@@ -14,10 +16,11 @@ const clamp=n=>Math.max(0,Math.min(1,n));
 export function pack5TerrainVertices(mesh){
   if(!mesh||!mesh.positions||!mesh.colors||!mesh.indices||
       mesh.positions.length%3!==0||mesh.colors.length!==mesh.positions.length/3*4||
-      mesh.indices.length%3!==0||mesh.indices.length>100000)
+      mesh.indices.length%3!==0||mesh.indices.length>PACK5_MESH_REFERENCE_LIMIT)
     throw Error('Invalid Pack 5 shaped mesh buffer');
   const vertices=mesh.positions.length/3;
   if(!Number.isInteger(vertices)||vertices<3)throw Error('Empty Pack 5 mesh');
+  if(mesh.indices.length*36>MAX_CHUNK_UPLOAD_BYTES)throw Error('Pack 5 mesh staging budget exceeded');
   const output=new Float32Array(mesh.indices.length*9);
   for(let i=0;i<mesh.indices.length;i++){
     const n=mesh.indices[i];
@@ -32,20 +35,19 @@ export function pack5TerrainVertices(mesh){
     output[o+6]=x-Math.floor(x);output[o+7]=z-Math.floor(z);
     output[o+8]=0;
   }
-  if(output.byteLength>MAX_CHUNK_UPLOAD_BYTES)throw Error('Pack 5 mesh staging budget exceeded');
   return output;
 }
 
 /**
- * Paged Pack 5 renderer: bounded resident GPU bytes, at most eight draws and
+ * Paged Pack 5 renderer: bounded resident GPU bytes, at most 80 draws and
  * one staged page upload per refresh. No fixed 16-object visibility cutoff.
  *
  * Only the nearest pages that fit the byte budget are resident. Full scenes
  * remain in the independent sidecar and retain exact collisions/picking even
  * when a far page is not rendered. No schema-1 changes or new numeric IDs.
  */
-export const PACK5_GPU_RESIDENT_BYTES=2*1024*1024;
-export const PACK5_GPU_MAX_PAGES=8;
+export const PACK5_GPU_RESIDENT_BYTES=20*1024*1024;
+export const PACK5_GPU_MAX_PAGES=80;
 export const PACK5_GPU_PAGE_BYTES=384*1024;
 export const PACK5_GPU_PAGE_INSTANCES=12;
 const byCell=(a,b)=>a.anchor[0]-b.anchor[0]||
@@ -72,7 +74,7 @@ export function pack5IndexedPartition(geometry,{exactWords=false}={}){
     let index=lookup.get(key);
     if(index===undefined){
       index=rows.length/8;
-      if(index>=(exactWords?0xffff:65536))throw Error('Pack 5 partition index overflow');
+      if(index>=MAX_INDEXED_TERRAIN_VERTICES)throw Error('Pack 5 partition index overflow');
       lookup.set(key,index);
       rows.push(...vertex);
     }
@@ -92,7 +94,7 @@ function pack5CompleteIndexedPage(page,layer){
     const sourceVertices=mesh.positions.length/3;
     if(mesh.indices.some(i=>!Number.isSafeInteger(i)||i<0||i>=sourceVertices))throw Error('Invalid Pack 5 page element');
     vertices+=sourceVertices;count+=mesh.indices.length;
-    if(count>references||vertices>references||vertices>0xffff)throw Error('Pack 5 page source extent exceeds its reservation');
+    if(count>references||vertices>references||vertices>MAX_INDEXED_TERRAIN_VERTICES)throw Error('Pack 5 page source extent exceeds its reservation');
     meshes.push(mesh);
   }
   if(count!==references)throw Error('Pack 5 page source geometry changed');
@@ -116,9 +118,9 @@ export function createPack5GpuStream(gl,layer,{
     !layer||typeof layer.list!=='function'||typeof layer.meshAt!=='function'||
     !Number.isSafeInteger(maxInstances)||maxInstances<1||maxInstances>4096||
     !finite(maxDistance)||maxDistance<=0||maxDistance>128||
-    !Number.isSafeInteger(maxBytes)||maxBytes<1024||maxBytes>MAX_CHUNK_UPLOAD_BYTES||
-    !Number.isSafeInteger(maxPages)||maxPages<1||maxPages>16||
-    !Number.isSafeInteger(pageBytes)||pageBytes<1024||pageBytes>maxBytes||
+    !Number.isSafeInteger(maxBytes)||maxBytes<1024||maxBytes>PACK5_GPU_RESIDENT_BYTES||
+    !Number.isSafeInteger(maxPages)||maxPages<1||maxPages>2*PACK5_GPU_MAX_PAGES||
+    !Number.isSafeInteger(pageBytes)||pageBytes<1024||pageBytes>maxBytes||pageBytes>MAX_CHUNK_UPLOAD_BYTES||
     !Number.isSafeInteger(pageInstances)||pageInstances<1||pageInstances>64||
     !Number.isSafeInteger(uploadsPerRefresh)||uploadsPerRefresh<1||uploadsPerRefresh>2)
     throw Error('Invalid Pack 5 paged GPU budget');
@@ -270,7 +272,7 @@ export function createPack5GpuStream(gl,layer,{
             const vertices=new Float32Array(sum('vertices')),indices=new Uint16Array(sum('indices'));
             let v=0,e=0;
             for(const part of parts){
-              if(v/8+part.vertices.length/8>65536)throw Error('Pack 5 partition page index overflow');
+              if(v/8+part.vertices.length/8>MAX_INDEXED_TERRAIN_VERTICES)throw Error('Pack 5 partition page index overflow');
               vertices.set(part.vertices,v);
               for(const index of part.indices)indices[e++]=index+v/8;
               v+=part.vertices.length;

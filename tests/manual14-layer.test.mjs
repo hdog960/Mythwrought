@@ -213,11 +213,12 @@ test('external-tab and damaged manual14 sidecars fail closed without overwriting
  assert.equal(damaged.placeMany([{asset:masonry.symbol,numericId:9,at:[500,19,500]}]).ok,false);
 });
 
-test('unloaded 128-piece dense construction fails before any source overlay or schema-1 save changes',()=>{
+test('unloaded dense construction above the raised section policy fails before any source overlay or schema-1 save changes',()=>{
  const world=new VoxelWorld(179),layer=createManual14Layer(world),asset=selected(1,9);
- const dense=Array.from({length:128},(_,i)=>({
-  asset:asset.symbol,numericId:asset.numericId,at:[512+i%8,19,512+Math.floor(i/8)]
- }));
+ const dense=Array.from({length:256},(_,i)=>({
+  asset:asset.symbol,numericId:asset.numericId,at:[512+i%16,19,512+Math.floor(i/16)]
+ })).filter(({at})=>world.get(...at)===BLOCK.AIR).slice(0,209);
+ assert.equal(dense.length,209);
  assert.ok(dense.every(row=>world.get(...row.at)===BLOCK.AIR));
  const prior=JSON.stringify(world.save());
  assert.throws(()=>layer.placeMany(dense),/pre-save GPU chunk vertex budget exceeded/);
@@ -234,13 +235,14 @@ test('unloaded 128-piece dense construction fails before any source overlay or s
 
 test('incremental mesh preflight counts the existing shapes in a touched offscreen section',()=>{
  const world=new VoxelWorld(179),layer=createManual14Layer(world),asset=selected(1,9);
- const sameSection=Array.from({length:21},(_,i)=>({
-  asset:asset.symbol,numericId:asset.numericId,at:[512+i%8,19,512+Math.floor(i/8)]
- }));
- assert.equal(layer.placeMany(sameSection.slice(0,20)),20);
+ const sameSection=Array.from({length:256},(_,i)=>({
+  asset:asset.symbol,numericId:asset.numericId,at:[512+i%16,19,512+Math.floor(i/16)]
+ })).filter(({at})=>world.get(...at)===BLOCK.AIR).slice(0,209);
+ assert.equal(sameSection.length,209);
+ assert.equal(layer.placeMany(sameSection.slice(0,208)),208);
  const prior=layer.entriesInSection(32,32,0);
- assert.throws(()=>layer.placeMany([sameSection[20]]),/pre-save GPU chunk vertex budget exceeded: 32,32,0/);
- assert.equal(layer.size(),20);
+ assert.throws(()=>layer.placeMany([sameSection[208]]),/pre-save GPU chunk vertex budget exceeded: 32,32,0/);
+ assert.equal(layer.size(),208);
  assert.equal(layer.entriesInSection(32,32,0),prior);
 });
 

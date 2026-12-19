@@ -41,12 +41,12 @@ test('dense upper authored canopies preserve ordered position, color and both UV
  }
  assert.deepEqual(meshManual14Chunk(layer,-2,0,section),mesh);
  const lower=entries.map(entry=>({...entry,at:[entry.at[0],13,entry.at[2]]}));
- assert.throws(()=>validateManual14ChunkBudgets(lower),/pre-save GPU chunk vertex budget/);
+ assert.throws(()=>validateManual14ChunkBudgets(lower,{maxVertices:12000}),/pre-save GPU chunk vertex budget/);
  const oversized=[...entries,...[0,1].map(i=>({...entries[i],at:[-30+i,24,9]}))];
- assert.throws(()=>validateManual14ChunkBudgets(oversized),/pre-save GPU chunk vertex budget/);
+ assert.throws(()=>validateManual14ChunkBudgets(oversized,{maxVertices:12000}),/pre-save GPU chunk vertex budget/);
  const glass=placed(159,[-30,24,9]);
  const mixed=[...entries,{...resolveManualFivePackAsset(glass.asset,{orientation:0}),...glass}];
- assert.throws(()=>validateManual14ChunkBudgets(mixed),/pre-save GPU chunk vertex budget/);
+ assert.throws(()=>validateManual14ChunkBudgets(mixed,{maxVertices:12000}),/pre-save GPU chunk vertex budget/);
 
  const empty=new Float32Array(),key='sky:-2,0,0';
  const ready=admitUpperGpuBatch(new Map(),[{key,section,vertices:empty,water:empty,packedOpaque}]);
@@ -185,9 +185,10 @@ test('dense authored Pack 1 sections retain their shape and use original samples
  assert.ok(contact.opaque.every((value,i)=>i%9!==8||value===COMPACT_PACK1_MATERIAL));
  const over=Array.from({length:768},(_,i)=>placed(9,
   [496+i%16,20+Math.floor(i/256),496+Math.floor(i/16)%16]));
- const beforeRefusal=layer.snapshot();
- assert.throws(()=>layer.placeMany(over),/pre-save GPU chunk vertex budget exceeded/);
- assert.deepEqual(layer.snapshot(),beforeRefusal);
+ const dense=createManual14Layer(world,options);
+ assert.equal(dense.placeMany(over),768);
+ const denseMesh=meshManual14Chunk(dense,31,31,runtimeSectionForY(20));
+ assert.equal(denseMesh.vertices,768*36);
  assert.deepEqual(world.save(),before);
 });
 
@@ -241,4 +242,24 @@ test('all 53 authored manual numeric variants produce source-shaped GPU vertices
  }
  assert.equal(cases,212);
  assert.ok(alphaCases>=4,'Original Pack 4 glass must retain a blended glass pass');
+});
+test('expanded authored canopy can exceed Uint16 vertex addressability without using indices',()=>{
+ const source=placed(175,[0,24,0]);
+ const rows=Array.from({length:145},(_,i)=>({...resolveManualFivePackAsset(source.asset,{orientation:0}),...source,at:[i%16,24,Math.floor(i/16)]}));
+ const section=runtimeSectionForY(24),mesh=meshManual14Chunk({entries:()=>rows},0,0,section);
+ const packed=meshManual14Chunk({entries:()=>rows.slice(0,100)},0,0,section).packedOpaque;
+ assert.ok(packed.indices instanceof Uint16Array);
+ assert.equal(packed.indices.length,68400);
+ assert.ok(packed.indices.every(i=>i<packed.vertices.length/8));
+ const tooLarge=Array.from({length:176},(_,i)=>({...rows[0],at:[i%16,24,Math.floor(i/16)]}));
+ assert.throws(()=>validateManual14ChunkBudgets(tooLarge),/pre-save GPU chunk vertex budget/);
+ assert.equal(MANUAL14_VERTICES_PER_CHUNK,120000);
+ assert.equal(mesh.vertices,99180);
+ assert.equal(mesh.opaque.length,99180*9);
+ assert.equal(mesh.packedOpaque,undefined);
+ assert.equal(mesh.indexedOpaque,undefined);
+ for(const i of [0,95,144]){
+  const expected=meshManual14Chunk({entries:()=>[rows[i]]},0,0,section).opaque;
+  assert.deepEqual(mesh.opaque.subarray(i*684*9,(i+1)*684*9),expected);
+ }
 });

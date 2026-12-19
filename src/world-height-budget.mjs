@@ -4,6 +4,8 @@ import {isIndexedTransparentStream,transparentStreamBytes} from './indexed-trans
 import {SKY_MESH_MAX_VERTICES,SKY_MESH_VERTEX_BYTES,SKY_MESH_MAX_STAGED_BYTES} from './floating-islands/sky-source-mesh.mjs';
 import {PACK3_ROOF_INSTANCE_FIELDS,PACK3_ROOF_STRIP_SELECTORS,pack3RoofInstanceBytes} from './builder-assets/pack3-roof-instancing.mjs';
 import {PACK3_RUNTIME_CHUNK_VERTEX_LIMIT} from './builder-assets/pack3-runtime.mjs';
+import {MANUAL14_VERTICES_PER_CHUNK,MANUAL14_PACKED_INPUTS_PER_CHUNK,MANUAL14_PACKED_BYTES_PER_CHUNK} from './builder-assets/manual14-mesh.mjs';
+import {MAX_INDEXED_TERRAIN_VERTICES} from './indexed-terrain-geometry.mjs';
 export const UPPER_SECTION_BYTES=SKY_MESH_MAX_VERTICES*SKY_MESH_VERTEX_BYTES;
 export const UPPER_STAGE_BYTES=SKY_MESH_MAX_STAGED_BYTES;
 export const UPPER_GPU_OWNERS=8;
@@ -31,8 +33,9 @@ export function validateUpperSectionGeometry(vertices,water,indices,packedOpaque
     !(elements instanceof Uint16Array)||!elements.length||elements.length%3||
     elements.some(index=>index>=packed.length/8))throw Error('Invalid packed opaque upper terrain');
   packedBytes=packed.byteLength+elements.byteLength;
-  if(packed.length/8>12000||elements.length>24000||packedBytes>432000)
-   throw new UpperTerrainBudgetExceeded('Packed opaque terrain exceeds the inherited Manual 1/4 section budget');
+  if(packed.length/8>Math.min(MANUAL14_VERTICES_PER_CHUNK,MAX_INDEXED_TERRAIN_VERTICES)||
+     elements.length>MANUAL14_PACKED_INPUTS_PER_CHUNK||packedBytes>MANUAL14_PACKED_BYTES_PER_CHUNK)
+   throw new UpperTerrainBudgetExceeded('Packed opaque terrain exceeds the Manual 1/4 section budget');
  }
  let instancedBytes=0;
  if(roofInstances){
