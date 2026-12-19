@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
+import {readEntranceKeyTargets} from '../tools/civilization/read-entrance-key-targets.mjs';
 import { BLOCK } from '../src/voxel.mjs';
 import { hasWalkableSettlementEntrance } from '../src/civilization/village-connection.mjs';
 import { encodeVillagePlacementStage } from '../src/civilization/placement-stage.mjs';
@@ -37,6 +38,20 @@ test('optional audit retains only a mounted, two-way stock threshold winner at e
   assert.equal(positive.publicApproachCourse.winner.offset,.1);
   assert.equal(positive.publicApproachCourse.winner.forward.ok,true);
   assert.equal(positive.publicApproachCourse.winner.reverse.ok,true);
+  const bytes=Buffer.from(JSON.stringify(positive));
+  const digest=value=>createHash('sha256').update(value).digest('hex');
+  const pins={sha256:digest(bytes),scope,classification:input.classification,plot:id,
+    contractSha256:digest(JSON.stringify(contract)),placementSha256:digest(placement),
+    mountedImageSha256:digest(JSON.stringify(staged)),
+    entrance:{index:0,at:[1,5,0],facing:'west'}};
+  const targets=readEntranceKeyTargets(bytes,pins);
+  assert.ok(targets);
+  assert.deepEqual(targets.inbound[0],{x:-1.5,feet:5,z:.5});
+  assert.deepEqual(targets.inbound.at(-2),{x:1.5,feet:5,z:.6});
+  assert.deepEqual(targets.inbound.at(-1),{x:2.5,feet:5,z:.5});
+  assert.deepEqual(targets.inbound,positive.publicApproachCourse.winner.course.map(({x,z,feet})=>({x:x+.5,feet,z:z+.5})));
+  assert.deepEqual(targets.outbound,targets.inbound.toReversed());
+  assert.equal(readEntranceKeyTargets(bytes,{...pins,mountedImageSha256:digest(JSON.stringify(image))}),null);
   assert.ok(hasWalkableSettlementEntrance(world,candidate));
   assert.throws(()=>captureCityAuditEntranceCourse({...input,scope:{...scope,site:'civ:surface-v1:19:1:2'}}));
   world.stagedNonblockCollision=([x,y,,maxX,maxY])=>x<1.51&&maxX>1.49&&y<7&&maxY>5;
