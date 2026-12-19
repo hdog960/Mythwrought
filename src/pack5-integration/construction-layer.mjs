@@ -68,6 +68,11 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
     throw Error('Builder layer requires a seeded, readable voxel world');
   const seed=world.seed;
   let fixture=makePack5Fixture(PACK5_BUILDER_FAMILIES),upperIndex=new Pack5UpperIndex(),upperRevision=0;
+  // Lazily project exactly the backing cells of the currently visible fixture.
+  // Invalidate before an upper callback can observe a mutation, and again if
+  // it rolls back. Restore callbacks still see the old fixture until its swap.
+  let backingCells=null;
+  const fixtureChanged=()=>{backingCells=null;markMobSourceMutation(world);};
   const upperEnabled=typeof upperRebuild==='function';
   const withinHost=cell=>validCell(cell)&&cell[1]>=WORLD_MIN_Y&&cell[1]<=(upperEnabled?PHYSICAL_MAX_Y:WORLD_MAX_Y);
   function publishUpper(next,affected=new Set([...upperIndex.keys(),...next.keys()])){
@@ -132,11 +137,17 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
     list(){return readRows();},
     supportsLegacyCell(cell){
       if(!validCell(cell))throw Error('Invalid Pack 5 backing query');
-      return readRows().some(row=>{
-        const {descriptor}=resolvePack5BuilderAsset(row.symbolicId,row.variant);
-        const parts=orientedParts(descriptor,row.rotation).map(part=>({cell:offset(row.anchor,part.cell)}));
-        return attachmentCells(descriptor,row.anchor,row.rotation,parts).some(required=>required.every((n,axis)=>n===cell[axis]));
-      });
+      if(backingCells===null){
+        const cells=new Set();
+        for(const row of readRows()){
+          const {descriptor}=resolvePack5BuilderAsset(row.symbolicId,row.variant);
+          const parts=orientedParts(descriptor,row.rotation).map(part=>({cell:offset(row.anchor,part.cell)}));
+          for(const required of attachmentCells(descriptor,row.anchor,row.rotation,parts))
+            cells.add(cellKey(required));
+        }
+        backingCells=cells;
+      }
+      return backingCells.has(cell[0]+','+cell[1]+','+cell[2]);
     },
     cell(cell){return fixture.cell(cell);},
     firedBrickBackingAt(cell){return firedBrickBackingAt(fixture,cell);},
@@ -144,10 +155,10 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
       if(fixture.count()>=PACK5_BUILDER_MAX_INSTANCES)
         return {ok:false,reason:'Pack 5 builder instance budget reached'};
       const result=attempt(fixture,id,anchor,rotation,variant,playerBox);
-      if(result.ok)markMobSourceMutation(world);
+      if(result.ok)fixtureChanged();
       if(result.ok&&anchor[1]>=UPPER_MIN_Y){
         try{const record=fixture.cell(anchor);const update=upperIndex.withAdded([...record.anchor,record.symbolicId,record.rotation,record.variant]);publishUpper(update.index,update.affected);}
-        catch(error){fixture.remove(anchor);markMobSourceMutation(world);return {ok:false,reason:String(error.message||error)};}
+        catch(error){fixture.remove(anchor);fixtureChanged();return {ok:false,reason:String(error.message||error)};}
       }
       return result;
     },
@@ -156,9 +167,9 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
       if(firedBrickBackingAt(fixture,cell)&&world.manual14Layer?.supportsLegacyCell?.(cell))return false;
       const prior=record.anchor[1]>=UPPER_MIN_Y?record:null;
       const removed=fixture.remove(cell);
-      if(removed)markMobSourceMutation(world);
+      if(removed)fixtureChanged();
       if(removed&&prior){try{const update=upperIndex.withRemoved(prior.anchor);publishUpper(update.index,update.affected);}
-        catch(error){const restored=attempt(fixture,prior.symbolicId,prior.anchor,prior.rotation,prior.variant);if(!restored.ok)throw Error('Pack5 removal rollback failed');markMobSourceMutation(world);return false;}}
+        catch(error){const restored=attempt(fixture,prior.symbolicId,prior.anchor,prior.rotation,prior.variant);if(!restored.ok)throw Error('Pack5 removal rollback failed');fixtureChanged();return false;}}
       return removed;
     },
     upperOccupied:key=>upperIndex.has(key),get upperRevision(){return upperRevision;},
@@ -303,8 +314,8 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
           world.manual14Layer?.supportsLegacyCell?.(row.anchor)&&!firedBrickBackingAt(replacement,row.anchor))
           throw Error('The saved masonry supports a mounted Pack 1/4 object');
         if(upperEnabled)publishUpper(buildPack5UpperSections(replacement.snapshot().entries));
-        markMobSourceMutation(world);
         fixture=replacement;
+        fixtureChanged();
         return restoredManual14??true;
       }finally{
         if(mountManual14)world.manual14Layer=previousManual14;
