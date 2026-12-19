@@ -20,11 +20,12 @@ import { originalRegionalInns } from '../../src/civilization/original-regional-i
 import { originalRegionalStableShelters } from '../../src/civilization/original-stable-shelters.mjs';
 import { redwashCounterAt } from '../../src/civilization/redwash-counter.mjs';
 import { VILLAGE_ROAD_PAVING_ID, pavedRoadPosition } from '../../src/civilization/village-road.mjs';
-import { openVillagePlacementStage, readVillageCohortPlacements, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
+import { consecutiveVillageRoadStages, openVillagePlacementStage, readVillageCohortPlacements, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
 import { inspectVillageGuestRooms } from '../../src/civilization/village-lodging.mjs';
 import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
+import { bindTownJourneyRoster } from './town-journey-roster.mjs';
 
 const [output, stagesPath, nativePath, approachPath, scopeOption, ...extra] = process.argv.slice(2);
 assert.ok(output && stagesPath && nativePath && approachPath && !extra.length,
@@ -79,6 +80,8 @@ if (stockOption) {
   stages = { placement: draft.placementSha256, paving: draft.pavingSha256 };
   assert.deepEqual([digest(placement), digest(paving)], [stages.placement, stages.paving]);
 }
+if (town) assert.ok(consecutiveVillageRoadStages(placement, paving, scope), 'Town stage pair is not consecutive');
+const townRoster = town ? bindTownJourneyRoster(stage.plots, draft.plots, draft.roads) : null;
 const storage = storageForVillageImage(seed, stage.staged);
 const initialStorage = Array.from({length:storage.length}, (_,idx)=>[storage.key(idx),storage.getItem(storage.key(idx))]);
 const { world: live, source } = openM2World(storage, planM2WorldChoice(String(seed)));
@@ -280,18 +283,18 @@ assert.ok(street, 'The generated approach must lead to a physical village road')
 console.log(JSON.stringify({ site: scope.site, leg: 'street', positions: street.route.length }));
 const outward = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
 function publicLane(canonicalId) {
-  const { positions } = draft.travel.approaches.find(row => row.canonicalId === canonicalId);
   const { entrances } = draft.plots.find(row => row.canonicalId === canonicalId);
   if (town) {
-    const placed = draft.roads?.find(attempt => attempt.complete)?.plots.find(row => row.canonicalId === canonicalId);
+    const placed = townRoster.get(canonicalId);
     for (const [index, entrance] of entrances.entries()) {
-      const approach = placed?.approaches[index] ?? (index === 0 ? positions : null);
+      const approach = placed.approaches[index];
       if (!approach?.length) continue;
       const lane = verifiedLane(approach, entrance);
       if (lane.route) return lane;
     }
     throw Error('Original Town entrance is unusable for ' + canonicalId);
   }
+  const { positions } = draft.travel.approaches.find(row => row.canonicalId === canonicalId);
   const entrance = entrances.find(({ at: [x, , z], facing }) => {
     const [dx, dz] = outward[facing];
     return [1, 2].some(distance => positions[0][0] === x + dx * distance && positions[0][2] === z + dz * distance);
