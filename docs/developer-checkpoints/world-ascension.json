@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "ef829c82b09f62797c40df8f8f2b00f3cce5e877",
+  "head": "09291a6166d6fdd84b91f4b958bc18d113c76d29",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Pack 3 geometry policies 10x",
+  "phase": "Expand the per-pack geometry limits by 10x",
   "session": "dot-20261218-publisher-01",
   "operator": "personal",
-  "done": "Raise Pack 3 output vertices, bytes and expanded/index input policy values tenfold. Preserve prior compact representation whenever it fit and guard against Uint16 prefix overflow. Leave world, save, and shared staging totals unchanged.",
-  "blocker": "No catalog admission from the private Mirage engineering test; normal gameplay and full qualification remain separate.",
-  "remaining": "Other pack geometry policies are underway separately. Catalog remains 219. Mirage hill draft is not admitted.",
-  "next": "Apply safe pack-specific geometry policy increases in the other lanes and validate exact stock placement and replay.",
+  "done": "Expanded authored geometry policy across Packs 1/4, 3 (prior checkpoint), and 5. Raised Manual1/4 packed owner check at shared renderer boundary. Audited Pack2: no independent mesh budget to raise; preserve water simulation and placement/persistence.",
+  "blocker": "None for the geometry policy deployment. Finish Prestige hill integration and qualifying the next actual uncataloged building.",
+  "remaining": "Shared world GPU staging and the Uint16 format fence are separate. No catalog count or public release changed.",
+  "next": "Use the raised-cap build for placement, record any real shared staging conflicts, and continue the hill workflow.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "96 focused Pack 3 and shared height tests passed before the final guard; 26 focused tests passed with indexed prefix guard",
-    "Exact Mirage held private stage accepted after the cap increase; no published world or catalog edits",
-    "Source verified cache manifest 1551 entries generated and verified from exact staged blobs"
+    "66 integrated Manual 1/4 Pack 5 and shared height checks passed",
+    "19 render admission smoke checks passed including enlarged packed owner 614000 bytes",
+    "Exact authored Pack5 pager mock draws 289 instances vs prior 35 without exceeding per-page width",
+    "Pack2 focused 14/14, no patch",
+    "1551 source-verified cache manifest assets"
   ],
   "files": [
-    "src/builder-assets/pack3-runtime.mjs",
-    "src/builder-assets/pack3-roof-instancing.mjs",
+    "src/builder-assets/manual14-mesh.mjs",
+    "src/pack5-integration/terrain-buffer.mjs",
     "src/world-height-budget.mjs",
-    "src/app-update.mjs",
-    "tests/civ-pack3-refusal-diagnostics.test.mjs",
-    "tests/pack3-roof-instance-gpu.test.mjs"
+    "tests/manual14-mesh.test.mjs",
+    "tests/pack5-geometry-cap.test.mjs",
+    "tests/shared-world-height-h3-budget.test.mjs"
   ],
   "recovery": [
-    "Use the previous private cache 20261219-v1426 when rolling back. Do not downgrade a live save containing geometry authored beyond the older guard without explicit review."
+    "Prior private cache 20261219-v1430; no schema edits. Any new over-old-limit builds should be kept on the newer reader unless reviewed."
   ]
 }
