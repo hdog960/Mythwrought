@@ -100,8 +100,24 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
       // Appending a packed roof normally retains the indexer's allocation
       // alongside the joined output, which is bounded by its full capacity.
       const allocationUpperBound = compact ? 2 * indexerBytes + suffixBytes : indexerBytes;
-      if (retainedBytes + allocationUpperBound > UPPER_STAGE_BYTES)
+      if (retainedBytes + allocationUpperBound > UPPER_STAGE_BYTES) {
+        const spans = compact ? [...parts, compact] : parts;
+        const exclusive = reuseSurfaceSource && !original.byteOffset && original.byteLength === original.buffer.byteLength &&
+          !spans.slice(1).some(part => part instanceof Float32Array ? part.buffer === original.buffer :
+            part.vertices.buffer === original.buffer || part.indices.buffer === original.buffer) && !packedSources.includes(original.buffer);
+        if (exclusive) {
+          const plan = planIndexedTerrainFinalBuffers(parts,compact,
+            (elements, copied) => requireUpperStaging(retainedBytes + elements + copied));
+          const dense = plan.indices.byteLength + plan.vertexCount * vertexBytes;
+          if (retainedBytes + dense > UPPER_STAGE_BYTES || dense > UPPER_SECTION_BYTES) {
+            const residentCompanions = packedOpaque ? packedOpaque.vertices.byteLength + packedOpaque.indices.byteLength : 0;
+            const styledOpaque = encodeIndexedTerrainStyles(plan, original, { residentCompanions, retainedSourceBytes: retainedBytes });
+            return {vertices:new Float32Array(),indices:plan.indices,styledOpaque,indexedUpperFittings:true};
+          }
+          return {vertices:plan.materializeVertices(),indices:plan.indices};
+        }
         return indexTerrainTrianglesInFinalBuffers(parts, compact, outputBytes => requireUpperStaging(retainedBytes + outputBytes));
+      }
     }
     const indexed = indexTerrainTriangles(parts);
     if (!compact) return indexed;
@@ -130,13 +146,16 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
     }
     return { vertices };
   }
-  if (section > 0 && fittings.length &&
-      original.byteLength + fittings.byteLength + (furniture?.byteLength ?? 0) > UPPER_SECTION_BYTES) {
-    const roofVertices = roof?.chunkMesh(cx, cz, section, { maxVertices: PACK3_MAX_ADDED_VERTICES_PER_CHUNK });
+  if (section > 0 && fittings.length) {
+    const roofVertices = roof?.size() ? roof.chunkMesh(cx, cz, section, { maxVertices: PACK3_MAX_ADDED_VERTICES_PER_CHUNK }) : null;
+    if (roofVertices && (roofVertices.length % 9 || roofVertices.length / 9 > PACK3_MAX_ADDED_VERTICES_PER_CHUNK))
+      throw new RangeError('Pack 3 GPU chunk vertex budget');
     const parts = [original, roofVertices, fittings, furniture].filter(Boolean);
-    // Keep the original draw order and count the live sources while allocating
-    // the final indexed buffers. The upload still checks the section and water.
-    return { ...indexUpperTerrain(parts), indexedUpperFittings: true };
+    const opaqueBytes = parts.reduce((total, part) => total + part.byteLength, 0);
+    if (opaqueBytes > UPPER_SECTION_BYTES)
+      return { ...indexUpperTerrain(parts), indexedUpperFittings: true };
+    const fitted = combineTerrainVertices(roofVertices?.length ? combineTerrainVertices(original, roofVertices) : original, fittings);
+    return { vertices: furniture ? combineTerrainVertices(fitted, furniture) : fitted };
   }
   const roofAndTerrain = roof ? combinePack3ChunkMesh(original, roof, cx, cz, section) : original;
   const combined = combineTerrainVertices(roofAndTerrain, fittings);
