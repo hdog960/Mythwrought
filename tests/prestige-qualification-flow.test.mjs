@@ -36,8 +36,10 @@ test('command validates genuine predecessor, refuses pin/scope/duplicate and pre
       await writeFile(resolve(folder,'bad.json'),JSON.stringify(changed));
       await assert.rejects(invoke(rel('bad.json'),rel('never.json'),'--validate-only'),error);
     }
+    assert.ok(validated.records.every(r=>!Object.hasOwn(r,'prefabLayerSummary')));
     const precheck=structuredClone(original);
     precheck.pack5SourcePrecheck=true;
+    precheck.prefabLayerSummary=true;
     await writeFile(resolve(folder,'precheck.json'),JSON.stringify(precheck));
     await invoke(rel('precheck.json'),rel('precheck-report.json'),'--validate-only');
     const prechecked=JSON.parse(await readFile(resolve(folder,'precheck-report.json')));
@@ -45,6 +47,17 @@ test('command validates genuine predecessor, refuses pin/scope/duplicate and pre
     assert.equal(prechecked.records[1].pack5Source.state,'not-verified'); // reviewed Ochreshade source only
     assert.equal(prechecked.records[1].pack5Source.reason,'no-authenticated-mounted-ready-overlay');
     assert.ok(prechecked.records.every(c=>c.site.state==='not-tested'));
+    assert.equal(prechecked.records[0].prefabLayerSummary.input,'pinned-mount-input');
+    assert.equal(prechecked.records[1].prefabLayerSummary.input,'raw-only');
+    assert.equal(prechecked.records[1].prefabLayerSummary.note,'no-matching-stock-mount-input');
+    assert.ok(prechecked.records.every(c=>c.prefabLayerSummary.advisoryOnly&&!Object.hasOwn(c.prefabLayerSummary,'layers')));
+    const layerOnly=structuredClone(precheck);
+    delete layerOnly.pack5SourcePrecheck;
+    await writeFile(resolve(folder,'layer-only.json'),JSON.stringify(layerOnly));
+    await invoke(rel('layer-only.json'),rel('layer-only-report.json'),'--validate-only');
+    const layerResult=JSON.parse(await readFile(resolve(folder,'layer-only-report.json')));
+    assert.deepEqual(layerResult.records.map(r=>r.prefabLayerSummary),prechecked.records.map(r=>r.prefabLayerSummary));
+    assert.ok(layerResult.records.every(r=>r.site.state==='not-tested'&&!Object.hasOwn(r,'pack5Source')));
     const mismatched=structuredClone(original);
     for(const c of mismatched.candidates)c.contractSha256='0'.repeat(64);
     await writeFile(resolve(folder,'mismatch.json'),JSON.stringify(mismatched));

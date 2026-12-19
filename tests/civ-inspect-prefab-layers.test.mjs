@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
-import {inspectPrefabLayers,renderPrefabLayerSvg} from '../tools/civilization/inspect-prefab-layers.mjs';
+import {inspectPrefabLayers,renderPrefabLayerSvg,summarizePrefabLayerInput} from '../tools/civilization/inspect-prefab-layers.mjs';
 
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const lamp={at:[6,1,4],asset:'pack4:064',role:'furnishing',orientation:'north'};
@@ -58,4 +58,18 @@ test('standalone CLI writes SVG and JSON once and cannot overwrite source or pre
   assert.notEqual(run(out).status,0);assert.deepEqual(readFileSync(out),saved);
   assert.notEqual(run(input).status,0);assert.deepEqual(readFileSync(input),sourceBytes);
  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('batch advisory distinguishes wrong overlay pin/raw input and bounds warnings, never returns layers',()=>{
+ const input={canonicalId:original.id,sourceVersion:sourceSha,blueprint:original,mountedOverlay:overlay};
+ const good=summarizePrefabLayerInput({...input,mountedOverlaySha256:reviewed.overlaySha});
+ assert.equal(good.input,'pinned-mount-input');assert.equal(good.warningCount,0);
+ const wrong=summarizePrefabLayerInput({...input,mountedOverlaySha256:'0'.repeat(64)});
+ assert.equal(wrong.input,'raw-only');assert.equal(wrong.note,'no-matching-stock-mount-input');
+ assert.deepEqual(wrong.warningClasses,{'missing-authored-backing':1});assert.deepEqual(wrong.firstWarnings[0].at,[6,1,4]);
+ assert.ok(wrong.advisoryOnly&&!Object.hasOwn(wrong,'layers'));
+ assert.equal(summarizePrefabLayerInput({...input,sourceVersion:'0'.repeat(64)}).input,'not-verified');
+ const dense={id:'dense',placements:Array.from({length:20},(_,x)=>({...lamp,at:[x,1,4]}))};
+ const many=summarizePrefabLayerInput({canonicalId:dense.id,sourceVersion:sha(JSON.stringify(dense)),blueprint:dense});
+ assert.equal(many.firstWarnings.length,8);assert.equal(many.warningCount,20);
 });

@@ -70,6 +70,33 @@ export function inspectPrefabLayers({sourceBytes,sourceSha,reviewed}={}){
   layers:[...layers.entries()].sort(([a],[b])=>a-b).map(([y,cells])=>({y,count:cells.length,cells})),fixtures};
 }
 
+/** Compact batch advisory; never decides eligibility or site acceptance. */
+export function summarizePrefabLayerInput({canonicalId,sourceVersion,blueprint,mountedOverlay,mountedOverlaySha256}={}){
+ const base={advisoryOnly:true,provesNativePlacement:false};
+ const unknown={...base,input:'not-verified',note:'no-authenticated-authored-source',warningCount:0,warningClasses:{},firstWarnings:[]};
+ let sourceBytes, report, input='raw-only';
+ try{
+  if(blueprint?.id!==canonicalId)return unknown;
+  sourceBytes=Buffer.from(JSON.stringify(blueprint));
+ }catch{return unknown;}
+ if(mountedOverlay&&mountedOverlaySha256)try{
+  report=inspectPrefabLayers({sourceBytes,sourceSha:sourceVersion,
+   reviewed:{overlay:mountedOverlay,overlaySha:mountedOverlaySha256,pinnedSourceSha:sourceVersion}});
+  input='pinned-mount-input';
+ }catch{}
+ if(!report)try{report=inspectPrefabLayers({sourceBytes,sourceSha:sourceVersion});}catch{return unknown;}
+ const warningClasses={},firstWarnings=[];
+ let warningCount=0;
+ for(const f of report.fixtures){
+  if(f.status==='authored-backing-present')continue;
+  warningCount++;warningClasses[f.status]=(warningClasses[f.status]??0)+1;
+  if(firstWarnings.length<8)firstWarnings.push({at:f.at,asset:f.asset,status:f.status,
+   anchors:f.anchors.slice(0,4).map(({at,presence})=>({at,presence}))});
+ }
+ return {...base,input,note:input==='raw-only'?'no-matching-stock-mount-input':'authored-check-only',
+  warningCount,warningClasses,firstWarnings};
+}
+
 export function renderPrefabLayerSvg(report,y){
  const layer=report.layers.find(r=>r.y===y); if(!layer)throw Error('Unknown authored layer');
  const fixtures=report.fixtures.filter(f=>f.at[1]===y);

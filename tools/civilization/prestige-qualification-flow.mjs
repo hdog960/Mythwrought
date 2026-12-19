@@ -1,3 +1,4 @@
+import {summarizePrefabLayerInput} from './inspect-prefab-layers.mjs';
 import { inspectPack5SourceAdmissibility } from './prestige-pack5-source-precheck.mjs';
 import { isOriginalModuleBlueprint } from '../../src/civilization/settlement-materializer.mjs';
 import { isOriginalMountainMarket } from '../../src/civilization/original-mountain-market.mjs';
@@ -39,13 +40,13 @@ async function readLocal(root,file,max=32*1024*1024) {
 }
 
 function parseWork(work) {
-  check(exactKeys(work,['schema','road','candidates','reuseArchiveAuthentication','builder','pack5SourcePrecheck'])&&work.schema===schema,'Unknown qualification flow schema');
+  check(exactKeys(work,['schema','road','candidates','reuseArchiveAuthentication','builder','pack5SourcePrecheck','prefabLayerSummary'])&&work.schema===schema,'Unknown qualification flow schema');
   const {road,candidates}=work;
   check(work.builder===undefined||typeof work.builder==='string'&&work.builder.length<=512,'Invalid frozen Builder path');
   check(exactKeys(road,['archive','archiveSha256','expectedPlacementSha256','expectedPavingSha256','site','near','bounds','allowLateralSpurs','includePoseEvidence'])&&
     localPath(road.archive)&&[road.archiveSha256,road.expectedPlacementSha256,road.expectedPavingSha256].every(x=>digest.test(x??''))&&
     integerTuple(road.near,2)&&[undefined,true,false].includes(road.allowLateralSpurs)&&[undefined,true,false].includes(road.includePoseEvidence)&&
-    [undefined,true,false].includes(work.reuseArchiveAuthentication)&&[undefined,true,false].includes(work.pack5SourcePrecheck),'Invalid pinned road request');
+    [undefined,true,false].includes(work.reuseArchiveAuthentication)&&[undefined,true,false].includes(work.pack5SourcePrecheck)&&[undefined,true,false].includes(work.prefabLayerSummary),'Invalid pinned road request');
   const {site,bounds}=road;
   check(exactKeys(site,['id','seed','generator','classification','biome','center'])&&
     /^civ:surface-v1:-?\d+:-?\d+:-?\d+$/.test(site.id??'')&&Number(site.id.split(':')[2])===site.seed&&
@@ -160,7 +161,7 @@ export async function runQualificationFlow({root,work,validateOnly=false}) {
     }
     // Source-exact lot search is allowed before intrinsic qualification, not
     // installation. Unverified prefab or reference can never cross intake.
-    if(work.pack5SourcePrecheck===true){
+    if(work.pack5SourcePrecheck===true||work.prefabLayerSummary===true){
       const blueprint=await Promise.resolve().then(()=>catalog.loadBlueprint(id,{settlement:road.site.classification,version:c.sourceVersion})).catch(()=>null);
       let mountedOverlay;
       // Source-only transport, institution/module/trade lanes do not use this
@@ -170,11 +171,16 @@ export async function runQualificationFlow({root,work,validateOnly=false}) {
           !isOriginalModuleBlueprint(blueprint)&&blueprint.type!=='city-wall'&&!isOriginalMountainMarket(id)){
         try {mountedOverlay=buildInstalledHearth(blueprint);}catch {}
       }
-      record.pack5Source=inspectPack5SourceAdmissibility({canonicalId:id,sourceVersion:c.sourceVersion,blueprint,
-        mountedOverlay,expectedOverlaySha256:mountedOverlay&&jsha(mountedOverlay)});
-      if(record.pack5Source.state==='refused'){
-        record.site={state:'refused',reason:'pack5-mounted-source-admissibility-refused'};
-        continue;
+      const mountedOverlaySha256=mountedOverlay&&jsha(mountedOverlay);
+      if(work.prefabLayerSummary===true)record.prefabLayerSummary=summarizePrefabLayerInput({
+        canonicalId:id,sourceVersion:c.sourceVersion,blueprint,mountedOverlay,mountedOverlaySha256});
+      if(work.pack5SourcePrecheck===true){
+        record.pack5Source=inspectPack5SourceAdmissibility({canonicalId:id,sourceVersion:c.sourceVersion,blueprint,
+          mountedOverlay,expectedOverlaySha256:mountedOverlaySha256});
+        if(record.pack5Source.state==='refused'){
+          record.site={state:'refused',reason:'pack5-mounted-source-admissibility-refused'};
+          continue;
+        }
       }
     }
     eligible.push({...entry,classes:[road.site.classification]});eligibleRecords.push(record);

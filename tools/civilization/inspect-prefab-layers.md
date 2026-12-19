@@ -26,3 +26,14 @@ A missing authored anchor is only a prompt for a native check (site terrain or
 another owned construction layer may supply one). A backing shown in the authored
 cells is not certified solid. This is not a render, placement, or catalog test.
 Use it before terrain work only when exact authorized source material is in hand.
+
+## Prestige batch advisory
+
+Set `"prefabLayerSummary": true` in the batch JSON used by
+`prestige-qualification-flow.mjs`. When this and `pack5SourcePrecheck` are
+both enabled, they share the same exact source load and stock mounting adapter.
+The report emits warning class totals and at most eight initial coordinates
+(with at most four support anchors each). `raw-only` means there is no matching
+stock mounting input; `not-verified` means the authored source was not verified.
+No layer bodies or SVG are emitted automatically. This advisory does not refuse
+or skip lots, authorize placement, or alter site or catalog decisions.
