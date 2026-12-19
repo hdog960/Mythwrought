@@ -256,6 +256,8 @@ if (!selectedRegion) {
 offsets.sort(([x, z], [a, b]) => Math.hypot(x, z) - Math.hypot(a, b) || z - b || x - a);
 const rows = [], refusedSeeds = [];
 const siteSurvey = { classAndBiome: 0, terrainRefusals: 0, suitable: 0 };
+const villagePrimaryRefusals = [];
+let omittedVillagePrimaryRefusals = 0;
 const started = performance.now();
 const seeds = selectedSeed === undefined ? Array.from({ length: 6 }, (_, offset) =>
   worldSeedFromText('civilization-production-village-cohort:' + (cohortStart + offset))) : [selectedSeed];
@@ -302,7 +304,13 @@ for (const seed of seeds) {
     siteSurvey.classAndBiome++;
     const originalBuildingCount = originalSettlementBuildingCount({ id: `civ:surface-v1:${seed}:${regionX}:${regionZ}`, classification });
     if (targetCount && originalBuildingCount !== targetCount) continue;
-    const site = discoverProceduralSettlementSite(world, regionX, regionZ, siteCandidate);
+    // A Forest primary can refuse while a stock alternate still succeeds.
+    const site = discoverProceduralSettlementSite(world, regionX, regionZ, siteCandidate, classification === 'village'
+      ? refusal => {
+        if (villagePrimaryRefusals.length < 32) villagePrimaryRefusals.push(refusal);
+        else omittedVillagePrimaryRefusals++;
+      }
+      : undefined);
     if (!site || site.biome !== biome) {
       siteSurvey.terrainRefusals++;
       continue;
@@ -473,4 +481,6 @@ await writeFile(output, JSON.stringify({
   biome, ...(classFlag ? { classification } : {}), builderHead: head, builderTree: tree, preservedIdentities: catalog.query({}).length,
   ...(regional ? { diagnosticServiceCandidates: [...regional.versions] } : {}),
   qualifiedVersions: production?.qualifiedVersions ?? 0,
-  offered: witnesses, geometryReads, milliseconds: Math.round(performance.now() - started), siteSurvey, rows, refusedSeeds }, null, 2) + '\n', { flag: 'wx' });
+  offered: witnesses, geometryReads, milliseconds: Math.round(performance.now() - started), siteSurvey,
+  ...(classification === 'village' && { villagePrimaryRefusals, omittedVillagePrimaryRefusals }),
+  rows, refusedSeeds }, null, 2) + '\n', { flag: 'wx' });

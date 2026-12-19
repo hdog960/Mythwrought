@@ -156,7 +156,7 @@ export function createRegionalBearingReader(world, regionX, regionZ, biome, read
 }
 
 /** Read-only surface shortlist. Exact plot, road and ownership admission follow this survey. */
-export function discoverSettlementSite(world, regionX, regionZ) {
+export function discoverSettlementSite(world, regionX, regionZ, onVillagePrimaryRefusal) {
   const base = world.base ?? world, { seed } = base;
   if (!isWorldAscensionGenerator(base.generationProfile?.generator) ||
       !Number.isSafeInteger(regionX) || !Number.isSafeInteger(regionZ) ||
@@ -164,20 +164,21 @@ export function discoverSettlementSite(world, regionX, regionZ) {
 
   const classification = settlementClassAtRegion(seed, regionX, regionZ);
   const [x, z] = primarySettlementCenter(seed, regionX, regionZ);
-  return readSettlementSite(world, seed, regionX, regionZ, classification, x, z);
+  return readSettlementSite(world, seed, regionX, regionZ, classification, x, z,
+    classification === 'village' ? onVillagePrimaryRefusal : undefined);
 }
 
 /** Keep the primary center when it meets the terrain contract. */
-export function discoverProceduralSettlementSite(world, regionX, regionZ, candidate = 0) {
+export function discoverProceduralSettlementSite(world, regionX, regionZ, candidate = 0, onVillagePrimaryRefusal) {
   if (!Number.isSafeInteger(candidate) || candidate < 0) return null;
-  for (const site of proceduralSettlementSites(world, regionX, regionZ)) {
+  for (const site of proceduralSettlementSites(world, regionX, regionZ, onVillagePrimaryRefusal)) {
     if (candidate-- === 0) return site;
   }
   return null;
 }
 
-export function* proceduralSettlementSites(world, regionX, regionZ) {
-  const primary = discoverSettlementSite(world, regionX, regionZ);
+export function* proceduralSettlementSites(world, regionX, regionZ, onVillagePrimaryRefusal) {
+  const primary = discoverSettlementSite(world, regionX, regionZ, onVillagePrimaryRefusal);
   if (primary) yield primary;
   yield* forestVillageAlternates(world, regionX, regionZ, !primary);
   if (!primary) {
@@ -253,29 +254,57 @@ function readMountainAlternate(world, regionX, regionZ) {
   return null;
 }
 
-function readSettlementSite(world, seed, regionX, regionZ, classification, x, z) {
+function notifyVillagePrimaryRefusal(observe, seed, regionX, regionZ, biome, reason, evidence) {
+  try {
+    observe(Object.freeze({ site: 'civ:surface-v1:' + [seed, regionX, regionZ].join(':'),
+      biome, reason, ...evidence }));
+  } catch {
+    // Diagnostics must not block normal return or alternate selection.
+  }
+}
+
+function readSettlementSite(world, seed, regionX, regionZ, classification, x, z, observe) {
   const { radius, relief } = siteLimits[classification];
   const biome = settlementBiomeAt(x, z, seed);
   const offsets = [-radius, -radius / 2, 0, radius / 2, radius];
   const positions = [];
   for (const dz of offsets) for (const dx of offsets) {
     const sx = x + dx, sz = z + dz;
-    if (settlementBiomeAt(sx, sz, seed) !== biome) return null;
+    const sampledBiome = settlementBiomeAt(sx, sz, seed);
+    if (sampledBiome !== biome) {
+      if (observe) notifyVillagePrimaryRefusal(observe, seed, regionX, regionZ, biome, 'biome-mismatch',
+        { x: sx, z: sz, expectedBiome: biome, actualBiome: sampledBiome });
+      return null;
+    }
     positions.push([sx, sz]);
   }
 
   const center = readSettlementBearingColumn(world, x, z);
-  if (!center || center.water) return null;
+  if (!center || center.water) {
+    if (observe) notifyVillagePrimaryRefusal(observe, seed, regionX, regionZ, biome,
+      center ? 'center-water' : 'center-bearing-missing', { x, z });
+    return null;
+  }
   const samples = [];
   for (const [sx, sz] of positions) {
     const column = sx === x && sz === z ? center : readSettlementBearingColumn(world, sx, sz);
     if (column) samples.push(column);
   }
   const bearing = samples.filter(column => !column.water);
-  if (bearing.length < 19) return null;
+  const minimumBearingSamples = 19;
+  if (bearing.length < minimumBearingSamples) {
+    if (observe) notifyVillagePrimaryRefusal(observe, seed, regionX, regionZ, biome, 'insufficient-dry-bearing',
+      { bearingSamples: bearing.length, minimumBearingSamples });
+    return null;
+  }
   const top = bearing.map(column => column.topY);
   const minY = Math.min(...top), maxY = Math.max(...top);
-  if (maxY - minY > relief + (biome === 'mountain' ? 2 : 0)) return null;
+  const maximumRelief = relief + (biome === 'mountain' ? 2 : 0);
+  if (maxY - minY > maximumRelief) {
+    if (observe) notifyVillagePrimaryRefusal(observe, seed, regionX, regionZ, biome, 'excess-relief',
+      { minY, maxY, maximumRelief });
+    return null;
+  }
 
   return Object.freeze({
     id: 'civ:surface-v1:' + [seed, regionX, regionZ].join(':'),
