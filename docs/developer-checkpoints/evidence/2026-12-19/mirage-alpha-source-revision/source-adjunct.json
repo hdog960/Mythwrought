@@ -1,0 +1,80 @@
+{
+  "schema": "mythwrought.pending-mirage-alpha-adjunct.v1",
+  "status": "pending-no-admission",
+  "decisionRef": "alpha-mirage-omit-fireplace",
+  "base": {
+    "scopeSha256": "ff853ff96e3eae37975ca63785f20cfe7b054d313e56d0263cc08bfa27db9563",
+    "censusSha256": "465195d7e941df2568b04f7abc9cec391cdfc3ce2a31ca68eb1e383971da909d",
+    "inventoryDigest": "c1d37934d3cd7e75fc0dd3c0537488daff514c3aaa99c6c0c4e52356b1e7fbd7",
+    "productionApprovalsSha256": "590f8d64cfa6e27c4cf291505420bf676496dfcf963221bb285990b134e05848",
+    "productionIndexSha256": "0baaf6288f776d61913dee400adb672a3dbda4f34519eda199d790f162166da4"
+  },
+  "producer": {
+    "baseHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "baseTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+    "commit": "ba93eae1ceaf75af1015d5413be95eb9414cb392",
+    "tree": "7b95845c5297a679997d66f8cb928f99318ce299",
+    "path": "src/building-pool/roadmap-1a/m2-housing-wave3.mjs",
+    "oldBlob": "3dd1c207f1c543e7f5139df0e99424a1a03687b3",
+    "blob": "126631950c4cfcb704377faeb62fbcd6859d3321"
+  },
+  "dependencies": [
+    [
+      "assets/civilization/seed42/catalog-runtime.mjs",
+      "4561af69b0bf4db2d5e6378e13210b7135b3e75380f627875b695d6d61dffa40"
+    ],
+    [
+      "src/builder-assets/manual14-layer.mjs",
+      "a1919615f9e2e523f80c1e8d3c8a8f4541df0c656062355c5b5f4120ca5fb97f"
+    ],
+    [
+      "src/builder-assets/pack3-runtime.mjs",
+      "0c3fb61e39952ab89215b01121df59eacd4cf7661e59a29c73743528586db620"
+    ],
+    [
+      "src/civilization/bounded-building-source.mjs",
+      "e308c190768372e3b6443378beae455891df321e68a78cd5bf495614c958515f"
+    ],
+    [
+      "src/civilization/settlement-materializer.mjs",
+      "d4c04e589817c0c309f6a0e5c93f41b5ed510f1d89cc724fcaa010f1646ccb63"
+    ],
+    [
+      "src/civilization/village-connection.mjs",
+      "4e2c9a38fa0c401703668ea0a40d8ef2d07d37dff1fb25509ee8d640540c4942"
+    ],
+    [
+      "src/terrain-mesh-composition.mjs",
+      "1aed8d5180f7a35f2ddd4fed9b4e815c08de7a6026e85c6f0de9078884464f3a"
+    ],
+    [
+      "src/world-height-budget.mjs",
+      "fb38ffa279442fe03c8ebc5f656be9c475b3d02bef1ba60d50996952c91d9b51"
+    ],
+    [
+      "tools/civilization/qualify-residential-building-family.mjs",
+      "6c6c10ac66edf4fac4b8a7c7aa530aa7b8fa8d5f590e15353f2951b06a3a3fca"
+    ]
+  ],
+  "rows": [
+    {
+      "previous": [
+        "r1:house:desert:small:005",
+        "c241a56b13f9a995423d39df3f484fc41c778fd68a9d87aeb46fb43dcd5807cb",
+        "alpha",
+        [
+          "active-mirage-qualification"
+        ]
+      ],
+      "next": [
+        "r1:house:desert:small:005",
+        "ae301f9a2fc7dbcf4aa3f299bb7533e9b22696be7064292c44da28569c94c784",
+        "alpha",
+        [
+          "active-mirage-qualification"
+        ]
+      ],
+      "placementContractSha256": "d3db02e180f2709d75763177db5b24aff0b6a80044d052353dffab2291681c1f"
+    }
+  ]
+}
