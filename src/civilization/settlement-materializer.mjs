@@ -21,13 +21,15 @@ import { isOriginalInstitutionBlueprint, originalInstitutionPlacement } from './
 import { isOriginalMountainMarket, prepareOriginalMountainMarket } from './original-mountain-market.mjs';
 import { readOriginalWallDoors } from './original-wall-gate-assemblies.mjs';
 import { draftVillagePlacementStorage, readVillagePlacementSave } from './placement-save-repair.mjs';
-import { encodeVillagePlacementStage } from './placement-stage.mjs';
+import { encodeVillagePlacementStage, openVillagePlacementStage } from './placement-stage.mjs';
 import { SettlementLayoutRefusal } from './settlement-fit.mjs';
 import { entranceCutWithinPlan, inSettlementSiteRegion, maxSettlementEntranceCuts } from './settlement-entrance-cuts.mjs';
 import { maxSettlementFootingFills } from './settlement-footing-fills.mjs';
 import { footprintCutsWithinPlan, maxSettlementFootprintCuts } from './settlement-footprint-cuts.mjs';
+import { applyHillsideReceiver, conflictsWithHillside, hillsideDeferredRoad, matchesHillsideSource, verifyMountedHillsideReceiver } from './settlement-hillside.mjs';
 import { inspectSettlementVegetation, inspectTerrainPreparationCell } from './terrain-preparation-protection.mjs';
 import { placeVillageTrade, tradeNativeMaterialOverrides, tradePlacementTransform } from './trade-materializer.mjs';
+import { prepareCityRoadPlacement, prepareTownRoadPlacement, prepareVillageRoadPlacement } from './road-placement.mjs';
 
 export const hearthUsesPack3 = ({ overlay }) => overlay.staticPlacements.some(cell => cell.asset.startsWith('pack3:'));
 
@@ -399,12 +401,19 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
   requireCurrent();
   const positioned = [];
   const terrainCandidates = [];
+  let hillside, hillsideHearth;
   for (const { candidate } of survey.plots) {
     const planned = structuredClone(candidate);
     const { plan, approaches, approachFill } = planned;
     const blueprint = await catalog.loadBlueprint(plan.canonicalId, { settlement: site.classification, version: plan.sourceVersion });
     requireCurrent();
     if (!blueprint) throw Error('The original catalog did not admit ' + plan.canonicalId);
+    if (planned.hillside) {
+      if (hillside || !matchesHillsideSource(candidate, blueprint) ||
+          survey.plots.some(row => row.candidate !== candidate && conflictsWithHillside(candidate, row.candidate)))
+        throw new SettlementLayoutRefusal('Hillside receiver requires one exact unreserved original');
+      hillside = candidate;
+    }
     if (planned.footprintCuts?.length) {
       const entry = catalog.get?.(plan.canonicalId), contract = entry?.placement;
       if (entry?.sourceVersion !== plan.sourceVersion || !contract?.orientations.includes(plan.turns))
@@ -427,14 +436,19 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     } else if (institution || Array.isArray(blueprint.placements) && Array.isArray(blueprint.walkable)) {
       const overlay = institution ? originalInstitutionPlacement(blueprint, plan.sourceVersion).overlay :
         buildHearthsDoorSuccessor(blueprint);
-      positioned.push({ plan, overlay, approach: approaches[0], approachFill, ...housePositions(overlay, plan) });
+      const house = { plan, overlay, approach: approaches[0], approachFill, ...housePositions(overlay, plan) };
+      if (planned.hillside) hillsideHearth = house;
+      positioned.push(house);
     } else {
       const orient = tradePlacementTransform(blueprint, plan);
       positioned.push({ blueprint, plan, approaches, orient, candidate: planned });
     }
   }
+  const deferredRoad = hillside && hillsideDeferredRoad(hillside);
   const mixedOwners = positioned.some(place => place.overlay && hearthUsesPack3(place));
-  const includePack3 = mixedOwners || positioned.some(place => place.blueprint?.voxels.some(cell => cell.material.startsWith('pack3:'))) ||
+  if (hillside && terrainCandidates.length)
+    throw new SettlementLayoutRefusal('Hillside receiver needs its own terrain-preparation draft');
+  const includePack3 = mixedOwners || Boolean(hillside && world.pack3Runtime) || positioned.some(place => place.blueprint?.voxels.some(cell => cell.material.startsWith('pack3:'))) ||
     Boolean(priorSave && Object.hasOwn(priorSave, 'pack3'));
   const additions = settlementOverlayAdditions(positioned);
   const allowCompactPack1 = world.manual14Layer?.allowCompactPack1 === true;
@@ -444,7 +458,12 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     if (candidateWorld === world || candidateWorld.seed !== seed || candidateWorld.base.generationProfile?.generator !== generator)
       throw Error('Settlement materializer requires a matching draft world');
     requireOverlayCapacity(layers, additions);
-    const preparedFoundationAir = applyPreparedSettlementTerrain(candidateWorld, site, terrainCandidates,
+    let preparedFoundationAir;
+    if (hillside) {
+      const prepared = applyHillsideReceiver(hillside, candidateWorld);
+      if (!prepared.ok) throw new SettlementLayoutRefusal('Hillside terrain preparation refused: ' + prepared.reason);
+      preparedFoundationAir = prepared.preparedAir;
+    } else preparedFoundationAir = applyPreparedSettlementTerrain(candidateWorld, site, terrainCandidates,
       layers.pack3 === null ? { knownEmptyOwners: ['pack3'] } : undefined);
     if (mixedOwners) placeHouses(candidateWorld, layers, positioned.filter(plot => plot.overlay), preparedFoundationAir);
     const mounted = positioned.map(plot => {
@@ -454,6 +473,8 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
       return plot;
     });
     layers.validateUpperFurnishings();
+    if (hillside && !verifyMountedHillsideReceiver(hillside, candidateWorld, hillsideHearth))
+      throw new SettlementLayoutRefusal('Mounted hillside floor or approach is not walkable');
     return mounted;
   }
 
@@ -474,6 +495,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
   // The cohort owner supplies a storage port for the already-verified slot.
   function writeNative(storage) {
     requireCurrent();
+    if (hillside) throw new SettlementLayoutRefusal('Hillside receiver is detached-preview only');
     const candidate = openSource(storage);
     saveNative(storage, candidate, mountSettlementConstruction(candidate, storage, { includePack3, allowCompactPack1 }));
   }
@@ -502,14 +524,40 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     const scope = Object.freeze({ seed, generator, site: site.id });
     const staged = readVillagePlacementSave(draft, seed, owners);
     const record = encodeVillagePlacementStage({ ...scope, plans: positioned.map(plot => plot.plan), before, staged });
+    let paving;
+    if (deferredRoad) {
+      const { route, cells, reservedAt } = deferredRoad;
+      const prepare = { village: prepareVillageRoadPlacement, town: prepareTownRoadPlacement,
+        city: prepareCityRoadPlacement }[site.classification];
+      const bounds = hillside.plan.bounds;
+      const rebuilt = prepare({ getWorld: () => candidate, storage: draft, site, plots: positioned.map(plot => plot.plan),
+        routes: [route], retainNaturalApproaches: true, verifyNavigation: true, retainPack3Owner: owners.includePack3,
+        reserved(x, z) {
+          const [, feet] = route.find(([px, , pz]) => px === x && pz === z);
+          return reservedAt(x, feet - 1, z) !== false ||
+            x >= bounds.min[0] && x < bounds.max[0] && z >= bounds.min[2] && z < bounds.max[2];
+        } });
+      if (!rebuilt.ok) throw new SettlementLayoutRefusal('Hillside deferred road refused: ' + rebuilt.state);
+      const { stage: roadStage } = openVillagePlacementStage(rebuilt.record, scope);
+      if (!roadStage || JSON.stringify(roadStage.road) !== JSON.stringify(cells) ||
+          JSON.stringify(roadStage.before) !== JSON.stringify(staged))
+        throw new SettlementLayoutRefusal('Hillside deferred paving differs from the exact plan');
+      const pavedDraft = draftVillagePlacementStorage(seed, roadStage.staged, world.base.authoredTerrain);
+      const paved = openSource(pavedDraft);
+      mountSettlementConstruction(paved, pavedDraft, owners);
+      if (!verifyMountedHillsideReceiver(hillside, paved, hillsideHearth))
+        throw new SettlementLayoutRefusal('Paved hillside floor or approach is not walkable');
+      paving = rebuilt.record;
+    }
     takeReadback?.({ storage: draft, reopened, allowCompactPack1 });
-    return Object.freeze({ ok: true, record, scope });
+    return Object.freeze({ ok: true, record, scope, ...(paving && { paving }) });
   }
 
   // This draft owns only memory. The existing placement witness is the sole
   // live publisher of both the compatibility fence and all paired save owners.
   async function stageExpanded(storage, { resolveSource }, takeReadback) {
     requireCurrent();
+    if (deferredRoad) throw new SettlementLayoutRefusal('Hillside deferred paving requires the ordinary construction owner');
     const owners = { allowCompactPack1, includeConstructionFence: true, includePack3:
       includePack3 || Boolean(world.pack3Runtime?.size()) || storage.getItem(pack3OverlayKey(seed)) !== null };
     const before = readVillagePlacementSave(storage, seed, owners), pack2 = world.pack2Snapshot();

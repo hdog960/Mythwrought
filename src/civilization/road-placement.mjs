@@ -106,14 +106,16 @@ export function prepareVillageBridgePlacement({ getWorld, storage, site, start, 
 }
 
 function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, routes, reserved, plots,
-  retainNaturalApproaches, verifyNavigation = false, expandedManual14Store },
+  retainNaturalApproaches, verifyNavigation = false, expandedManual14Store, retainPack3Owner = false },
   extendExistingStreet = false) {
   const world = getWorld(), { seed } = world;
   const scope = Object.freeze({ site: site.id, seed, generator: world.base.generationProfile?.generator });
   const plan = prepareRoad(world, { site, route, routes, reserved, retainNaturalApproaches });
   if (!plan) return { ok: false, state: 'road-preflight' };
   const roof = bindVillagePack3Save(storage, seed);
-  const includePack3 = Boolean(world.pack3Runtime?.size()) || roof.bytes.some(bytes => bytes !== null);
+  const mountedPack3 = Boolean(world.pack3Runtime?.size()) || roof.bytes.some(bytes => bytes !== null);
+  // A hillside deferred road continues the placement stage that already read the (possibly empty) Pack 3 owner.
+  const includePack3 = mountedPack3 || retainPack3Owner === true;
   const saveOwners = { includePack3, includeConstructionFence: Boolean(expandedManual14Store), expandedManual14Store,
     authoredTerrain: world.base.authoredTerrain, allowCompactPack1: world.manual14Layer?.allowCompactPack1 === true };
   const before = readVillagePlacementSave(storage, seed, saveOwners);
@@ -121,7 +123,7 @@ function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, rou
   if (before.base[0] !== JSON.stringify(world.save()) ||
       (before.pack2[0] === null ? pack2.cells.length !== 0 : before.pack2[0] !== JSON.stringify(pack2)))
     return { ok: false, state: 'unsaved-source' };
-  if (!roof.matches(storage) || includePack3 && !matchesPack3OverlayGeneration(world.pack3Runtime, roof.bytes[0]))
+  if (!roof.matches(storage) || mountedPack3 && !matchesPack3OverlayGeneration(world.pack3Runtime, roof.bytes[0]))
     return { ok: false, state: 'unsaved-source' };
   const staging = draftVillagePlacementStorage(seed, before, saveOwners.authoredTerrain);
   const result = writeRoad(staging, scope, plan.cells, roof, verifyNavigation ? routes ?? [route] : undefined, saveOwners, before);

@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261217-alpha-saffroncup-general-1376';
-const ASSET_RELEASE='20261217-alpha-saffroncup-general-1376';
+const CACHE_NAME=CACHE_PREFIX+'20261218-alpha-prestige-placement-1383';
+const ASSET_RELEASE='20261218-alpha-prestige-placement-1383';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -747,6 +747,14 @@ const SOURCE_ASSETS=[
   "./src/civilization/terrain-preparation-protection.mjs",
   "./src/age-of-integration/frontier-ashlar-observation.mjs",
   "./src/civilization/settlement-materializer.mjs",
+  "./src/civilization/prestige-approach-fill.mjs",
+  "./src/civilization/prestige-footing-scout.mjs",
+  "./src/civilization/prestige-paved-route.mjs",
+  "./src/civilization/prestige-road-detour.mjs",
+  "./src/civilization/prestige-soft-border.mjs",
+  "./src/civilization/settlement-hillside.mjs",
+  "./src/civilization/settlement-prestige-preflight.mjs",
+  "./src/civilization/settlement-prestige.mjs",
   "./src/civilization/original-blacksmith-hearth.mjs",
   "./src/civilization/original-blacksmith-workplace.mjs",
   "./src/civilization/original-library-course.mjs",

@@ -66,14 +66,16 @@ export function verifyPavedVillageConnections(world, routes) {
 }
 
 /** Verify the actual open leaf and raised threshold on the mounted draft. */
-export function hasWalkableSettlementEntrance(world, { plan, approaches }) {
+export function hasWalkableSettlementEntrance(world, { plan, approaches }, requiredEntrance) {
   const roadEnd = approaches[0]?.at(-1);
   if (!roadEnd) return false;
   const terrain = walkWorld(world);
   const directions = { north: [0, 1], east: [-1, 0], south: [0, -1], west: [1, 0] };
   return plan.entrances.some(({ at: entry, facing }, index) => {
     const approach = approaches[index];
-    if (!approach?.length) return false;
+    if (!approach?.length || requiredEntrance !== undefined && (requiredEntrance?.facing !== facing ||
+        !Array.isArray(requiredEntrance.at) || requiredEntrance.at.length !== 3 ||
+        entry.some((value, axis) => value !== requiredEntrance.at[axis]))) return false;
     const [ix, iz] = directions[facing], lateral = ix ? 2 : 0;
     const [x, y, z] = entry;
     for (const offset of [.1, -.1, 0, .25, -.25, .375, -.375]) {

@@ -25,7 +25,7 @@ const ordinaryVegetation = new Map([
 
 export const settlementVegetationPair = (stem, bloom) => ordinaryVegetation.get(stem) === bloom && ordinaryVegetation.has(stem);
 
-function legacySourceAt(base, [x, y, z]) {
+function legacySourceAt(base, [x, y, z], action) {
   const raw = baseBlock(x, y, z, base.seed);
   if (y >= LEGACY_WORLD_MIN_Y + 2 && raw === BLOCK.AIR && y < terrainHeight(x, z, base.seed) - 2)
     return 'generated-cave';
@@ -37,7 +37,10 @@ function legacySourceAt(base, [x, y, z]) {
   if (!district || typeof district.get !== 'function') return 'unknown-district-source';
   const generated = district.get(x, y, z, legacy);
   if (!knownMaterial(generated)) return 'unknown-district-source';
-  if (generated !== legacy) return 'district-feature';
+  if (generated !== legacy) {
+    if (action === 'fill' && base.suppressesOrdinaryGroveCell?.(x, y, z, district, generated) === true) return null;
+    return 'district-feature';
+  }
   // Named source geometry can use the same numeric stone as the natural
   // baseline; a material equality check alone does not prove ownership.
   if (!districtSourceCells.has(district)) {
@@ -87,7 +90,7 @@ function placedSourceAt(world, base, readers, at, reservedAt) {
   return null;
 }
 
-function protectedTerrainAt(world, base, at) {
+function protectedTerrainAt(world, base, at, action) {
   const [x, y, z] = at;
   if (base.authoredTerrain) {
     if (typeof base.authoredTerrain.get !== 'function') return 'unknown-authored-source';
@@ -103,7 +106,7 @@ function protectedTerrainAt(world, base, at) {
   if (underworld) return 'underworld-route';
   if (base.environmentCaves.get(x, y, z) !== undefined) return 'authored-cave';
   if (settlementCellProtected(world, x, y, z)) return 'settlement-protection';
-  return legacySourceAt(base, at);
+  return legacySourceAt(base, at, action);
 }
 
 /** Read one proposed natural edit and its face-adjacent protected sources.
@@ -131,7 +134,7 @@ function inspectNaturalCell(world, at, action, { reservedAt = null, knownEmptyOw
     for (const [dx, dy, dz] of neighbors) {
       const cell = [at[0] + dx, at[1] + dy, at[2] + dz];
       if (!validCell(cell)) return blocked('unknown-neighbor', cell, material);
-      const reason = placedSourceAt(world, base, readers, cell, reservedAt) ?? protectedTerrainAt(world, base, cell);
+      const reason = placedSourceAt(world, base, readers, cell, reservedAt) ?? protectedTerrainAt(world, base, cell, action);
       if (reason) return blocked(reason, cell, material);
       const current = world.get(...cell), natural = base.naturalAndLandmarkBlock(...cell);
       if (!knownMaterial(current) || !knownMaterial(natural) || current !== natural)

@@ -348,6 +348,7 @@ export class FourRegionWorld extends VoxelWorld{
   #snowGeologyBounds;
   #frostboundStockRead=false;
   #stockSnowTreeChunks;
+  #groveSourceProbe;
   #upperSource;
   #forestHarvests=new Map();
   #forestHarvestWitnesses=new WeakSet();
@@ -869,7 +870,45 @@ export class FourRegionWorld extends VoxelWorld{
   shatteredPeaksDiscoveryReserves(x,y,z){
     return this.#peaksDiscoveries?.reserves(x,y,z)===true;
   }
+  /** Positive provenance for a legacy grove voxel filtered out by the live
+   * Desert profile. A missing block or a matching material is not evidence. */
+  suppressesOrdinaryGroveCell(x,y,z,district,generated){
+    if(this.#groveSourceProbe||this.#authoredTerrain||this.edits.has(worldKey(x,y,z))||
+       !environmentalProfile(this.profile.generator)||v6BiomeAt(x,z,this.seed)?.name!=='desert'||
+       (generated!==BLOCK.WOOD&&generated!==BLOCK.LEAVES)||!Array.isArray(district?.trees)||
+       this.liveDistrictAt(x,z)!==district)return false;
+    const claimsAt=plan=>plan?.cells?.filter(([px,py,pz])=>px===x&&py===y&&pz===z)??[];
+    const trees=district.trees.filter(tree=>claimsAt(tree).length);
+    if(trees.length!==1||claimsAt(trees[0]).length!==1||claimsAt(trees[0])[0][3]!==generated||
+       !naturalTreeTouchesDesert(this.seed,trees[0].cells,trees[0].origin))return false;
+    for(const named of ['court','rotunda','rotundaApproach','twinwood','canopyGate','archwood','fallenGiant']){
+      const plan=district[named];
+      if(plan&&(!Array.isArray(plan.cells)||claimsAt(plan).length))return false;
+    }
+    if(this._oasisNear(x,z)||this.environmentCaves.get(x,y,z)!==undefined||this.naturalUnderworldCutAt(x,y,z)||
+       y<terrainHeight(x,z,this.seed)-2||this._environmentTreeAt(x,y,z)!==BLOCK.AIR)return false;
+    const probe={x,y,z,entered:false,ordinary:false};
+    this.#groveSourceProbe=probe;
+    try{
+      this.naturalAndLandmarkBlock(x,y,z);
+      return probe.ordinary;
+    }finally{
+      this.#groveSourceProbe=undefined;
+    }
+  }
   naturalAndLandmarkBlock(x,y,z){
+    const probe=this.#groveSourceProbe;
+    if(!probe)return this.#resolvedNaturalBlock(x,y,z);
+    // A nested lookup cannot attest the outer coordinate's resolved source.
+    if(probe.entered){
+      this.#groveSourceProbe=undefined;
+      try{return this.#resolvedNaturalBlock(x,y,z);}
+      finally{this.#groveSourceProbe=probe;}
+    }
+    probe.entered=true;
+    return this.#resolvedNaturalBlock(x,y,z);
+  }
+  #resolvedNaturalBlock(x,y,z){
     const authored=this.#authoredTerrain;
     const legacyAuthored=authored?.kind==='settlement-earthworks-preview'?undefined:authored;
     return legacyAuthored?.get(x,y,z)??this.#aetherwildsGateway?.get(x,y,z)??
@@ -964,7 +1003,11 @@ export class FourRegionWorld extends VoxelWorld{
     const pond=this.#mirrorfrostPond?.get(x,y,z);
     if(pond!==undefined)return pond;
     const peak=this.#ascensionPeaks?.get(x,y,z)??BLOCK.AIR;
-    return peak!==BLOCK.AIR?peak:this.#originalTerrain(x,y,z);
+    if(peak!==BLOCK.AIR)return peak;
+    const block=this.#originalTerrain(x,y,z);
+    const probe=this.#groveSourceProbe;
+    if(probe&&probe.x===x&&probe.y===y&&probe.z===z)probe.ordinary=true;
+    return block;
   }
   #originalTerrain(x,y,z){
     if(this.naturalUnderworldCutAt(x,y,z))return BLOCK.AIR;

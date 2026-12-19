@@ -1,5 +1,26 @@
-# Prestige detached development receiver
+# Prestige development receiver
 
+The current Alpha development checkout includes the Prestige planner directly.
+Use `preflightPrestigeParcels` on an isolated, authenticated before-image.
+Do not apply the historical detached layers below to this checkout again.
+
+- **Roads:** straight reviewed roads keep their existing behavior. The bounded
+  planner can detour around standing protected features, then uses the stock
+  paving owner and walkability checks. The Pinewick witness uses test-only
+  endpoints on the actual court-floor and canopy-gate terrain.
+- **Footing:** mark a reviewed parcel `scoutFooting: true` to try a bounded,
+  read-only relocation after all reviewed options fail. The tool returns a
+  separate suggestion, never a placement plan or a carried-over road approval.
+  Review the new lot, then run the regular preflight and actual qualification.
+- **Grass edges:** opt in with `sharedYardEdge` for same-session plain cosmetic
+  grass only. Hard footprint, access, paths, fences, saved edits, protected
+  features and unverifiable claims still refuse. The positive overlap witness
+  is controlled; the native Craggrove scan found no real pair that benefited.
+
+Batch screening and exact intrinsic reuse are documented in
+[Prestige throughput tools](THROUGHPUT.md). These checks never admit a building.
+
+## Archived detached layers
 This developer patch preserves the verified joint hillside, paved-route, landing and reviewed-parcel selector from checkpoint `8217b5fa969e16f561e5002718cdbd12a47de8c3`. Its exact receiving base is `0f494415fa9bf10ad2dda2117a7941a98bd1c369`. The checked-in game and offline assets stay byte-identical to that base.
 
 Create a disposable checkout of the receiving base and run:
