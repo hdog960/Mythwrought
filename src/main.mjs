@@ -30,7 +30,7 @@ import {veilreachProductionVP} from './veilreach/native-volume-appearance.mjs';
 import {extendedIslandView,planVeilreachFlightStream,planVeilreachRetirement,veilreachFlightLookahead} from './veilreach/flight-stream.mjs';
 import {createVeilreachNearbyTerrain} from './veilreach/nearby-terrain.mjs';
 import {createMiningTrace} from './mining-trace.mjs';
-import {createMobSourceRevision,markMobSourceMutation} from './mobs/source-edit-epoch.mjs';
+import {createMobSourceRevision,markMobSourceMutation,publishMobSceneryCollision,retireMobSceneryCollision} from './mobs/source-edit-epoch.mjs';
 import {buttonMushroomInstancePrefix,buttonMushroomScene,hasButtonMushroomForaging} from './age-of-harvest/button-mushroom-sites.mjs';
 import {buildCreativeCatalog} from './creative-integration/creative-catalog.mjs';
 import {installCreativeInventory} from './creative-integration/creative-inventory.mjs';
@@ -779,6 +779,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let effectBuffer,effectBytes=0,effectVertexCount=0,lastEffectUpload=-Infinity,worldEffects=null;
   let frostfireAnchor=null,frostfireEffects=null;
   function retireLiveScenery(){
+    retireMobSceneryCollision(nonblockWorld);
     if(nonblockBuffer)gl.deleteBuffer(nonblockBuffer);
     nonblockWorld=null;nonblockScene=null;nonblockBuffer=null;nonblockVertexCount=0;nonblockDrawKey='';
     nonblockParents.clear();effectVertexCount=0;lastEffectUpload=-Infinity;worldEffects=null;
@@ -827,11 +828,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           }
         });
         const scene=nonblockScene, loadedWorld=world;
-        world.stagedNonblockCollision=body=>!storageReadOnly&&world===loadedWorld&&
-          Boolean(nonblockBuffer)&&scene.bodyIntersects(body);
+        publishMobSceneryCollision(world,body=>!storageReadOnly&&world===loadedWorld&&
+          Boolean(nonblockBuffer)&&scene.bodyIntersects(body),{streamed});
         world.stagedNonblockClimb=current=>!storageReadOnly&&world===loadedWorld&&
           Boolean(nonblockBuffer)&&scene.climbableAt(current);
       }catch(error){
+        retireMobSceneryCollision(world);
         console.warn('Nonblock staging scene disabled',error);
       }
     }
