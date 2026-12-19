@@ -156,5 +156,22 @@ export const fixtureOverlays = {
         }
       ]
     ]
+  },
+  "r1:tavern:snow:small:001": {
+    "sourceVersion": "b8c5ce3276c99413493356438de6e5253a12f94e4fec4a924802919c099f4224",
+    "overrides": [
+      [
+        613,
+        {
+          "variant": "ledger-service"
+        }
+      ],
+      [
+        616,
+        {
+          "variant": "ashstone-bake-oven"
+        }
+      ]
+    ]
   }
 };

@@ -57,22 +57,24 @@ test('portable Frostmug evidence authenticates the exact extension of the signed
   assert.deepEqual([report.retainedPlots, report.retainedPavers, report.newPavers.length], [7, 404, 5]);
 });
 
-test('the general Snow Village catalog cannot propose the reviewed Frostmug extension', async () => {
-  const { canonicalId, sourceVersion, origin, turns } = witness.binding.plot;
+test('the original Frostmug is offered only to Snow Villages without opening the reviewed-site scope', async () => {
+  const { canonicalId, sourceVersion } = witness.binding.plot;
   const stock = await openOrdinaryDesertProduction({ assets: new URL('http://catalog.invalid/'), async fetcher(url) {
     return new Response(await readFile(new URL('../assets/civilization' + new URL(url).pathname, import.meta.url)));
   } });
   const entry = stock.catalog.get(canonicalId);
-  assert.deepEqual(entry?.settlements, []);
-  assert.equal(entry.placement, null);
-  assert.ok(!stock.catalog.query({ biome: 'snow', settlement: 'village' }).some(row => row.canonicalId === canonicalId));
-  for (const id of [scope.site, 'civ:surface-v1:38612:-4:2']) {
-    const offer = openSettlementCatalogOffer({ catalog: stock.catalog, site: { id, classification: 'village', biome: 'snow' },
-      isGeographicallyEligible: () => true });
-    assert.equal(offer.ok, true);
-    assert.equal(offer.plan(entry, { origin, turns }), null);
-  }
-  assert.equal(await stock.catalog.loadBlueprint(canonicalId, { settlement: 'village', version: sourceVersion }), null);
+  assert.equal(entry?.sourceVersion, sourceVersion);
+  assert.equal(entry.biome, 'snow');
+  assert.deepEqual(entry.settlements, ['village']);
+  assert.deepEqual(entry.placement.orientations, [0]);
+  assert.ok(stock.catalog.query({ biome: 'snow', settlement: 'village' }).some(row => row.canonicalId === canonicalId));
+  assert.ok(!stock.catalog.query({ biome: 'snow', settlement: 'town' }).some(row => row.canonicalId === canonicalId));
+  assert.ok(!stock.catalog.query({ biome: 'temperate', settlement: 'village' }).some(row => row.canonicalId === canonicalId));
+  const offer = openSettlementCatalogOffer({ catalog: stock.catalog,
+    site: { id: 'civ:surface-v1:38612:-4:2', classification: 'village', biome: 'snow' }, isGeographicallyEligible: () => true });
+  assert.equal(offer.ok, true);
+  assert.ok(await stock.catalog.loadBlueprint(canonicalId, { settlement: 'village', version: sourceVersion }));
+  assert.equal(await stock.catalog.loadBlueprint(canonicalId, { settlement: 'town', version: sourceVersion }), null);
 });
 
 function journal(override) {

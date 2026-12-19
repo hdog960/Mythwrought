@@ -1,0 +1,132 @@
+{
+  "mode": "reopen-live",
+  "origin": "http://127.0.0.1:48203/",
+  "scope": {
+    "seed": 27193,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:27193:-8:-5"
+  },
+  "stageSha256": "daf6ecb18e8327c7acd4162349e17d2f525e9f544d822a795426ac364b437184",
+  "checks": {
+    "originClosed": "ECONNREFUSED",
+    "fromServiceWorker": true,
+    "profile": {
+      "kind": "mythwrought-generation-profile",
+      "version": 1,
+      "generator": "mythwrought-world-ascension-v120",
+      "seed": 27193
+    },
+    "stockLoader": {
+      "id": "r1:tavern:snow:small:001",
+      "sourceVersion": "b8c5ce3276c99413493356438de6e5253a12f94e4fec4a924802919c099f4224",
+      "biome": "snow",
+      "classes": [
+        "village"
+      ],
+      "normalizedContractSha256": "7558a933130c88a6097a7576cdd57e162e691bf18ce1a8b3194cc3bad25c4939",
+      "normalization": {
+        "indexSha256": "39252fcbc1f8fbc600db523466781df2194fd107f5ef8bb81e9481aa57bb203f",
+        "approvalSha256": "fac0cdc72d2da4e107c6070ba6ca6a91f595ed549f615809ff19fc05b73900a6",
+        "sourceSha256": "b8c5ce3276c99413493356438de6e5253a12f94e4fec4a924802919c099f4224",
+        "sourceAsset": "/assets/civilization/ordinary-desert-production/services/b8c5ce3276c99413493356438de6e5253a12f94e4fec4a924802919c099f4224.json.gz"
+      },
+      "population": 149,
+      "fixtureOverlayEntries": 10,
+      "fixtures": [
+        {
+          "index": 613,
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "local": [
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "index": 616,
+          "asset": "pack5:090",
+          "variant": "ashstone-bake-oven",
+          "local": [
+            2,
+            1,
+            8
+          ]
+        }
+      ]
+    },
+    "initialPose": {
+      "x": 0.5,
+      "z": 0.5,
+      "feet": 7,
+      "yaw": 3.141592653589793,
+      "seed": 27193,
+      "creative": false,
+      "onGround": true
+    },
+    "settlement": {
+      "site": {
+        "seed": 27193,
+        "generator": "mythwrought-world-ascension-v120",
+        "site": "civ:surface-v1:27193:-8:-5",
+        "isolated": true
+      },
+      "name": "Iceacre",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:27193:-8:-5:frostmug-hearth:innkeeper"
+      ],
+      "tradeAvailable": false
+    },
+    "receipts": [
+      "400b9cc12de70436cafe49e585891048839f1339ea98304798281e5235b54f91",
+      "3852569535dcbb6c70a9d17bffbf408a489a0c02bf0018272fd3a7de63c5e7ea",
+      1,
+      2
+    ],
+    "landmarkBeforeApproach": {
+      "id": "civ_-8_-5_frostmug-hearth",
+      "kind": "institution",
+      "x": -5859.5,
+      "y": 8,
+      "z": -3425.5,
+      "label": "Frostmug Hearth"
+    },
+    "live": {
+      "id": "civ:surface-v1:27193:-8:-5:frostmug-hearth:innkeeper",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "serve-at-counter",
+      "restored": true
+    },
+    "grounded": {
+      "x": -5859.5,
+      "z": -3425.5,
+      "feet": 8.01,
+      "yaw": 3.141592653589793,
+      "seed": 27193,
+      "creative": false,
+      "onGround": true
+    },
+    "staffed": {
+      "id": "civ:surface-v1:27193:-8:-5:frostmug-hearth:innkeeper",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "serve-at-counter",
+      "restored": true,
+      "actor": {
+        "id": "mob-kzd-4",
+        "position": [
+          -5861.499342794711,
+          8,
+          -3424.413433171872
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    }
+  },
+  "errors": [],
+  "sealSha256": "1101b8fdad379e6c05fa9c95d0455d31a8d2ce090415aab6cc794e2e267f3a7e",
+  "shellSha256": "9c9146d2810b7e8e0f5da8f2e985d82222c5df6d2e56b78db9abe2adcea53605"
+}

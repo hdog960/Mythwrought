@@ -238,7 +238,15 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
   const housing = publican?.citizens ?? openOrdinaryVillageResidents(activePorts, receipts, biome);
   if (biome === 'snow') {
     const [residents, services, frostmug] = await Promise.all([
-      housing, openSnowVillageWorkplaces(activePorts, receipts), openFrostfoldFrostmug(activePorts, receipts),
+      housing, openSnowVillageWorkplaces(activePorts, receipts), (async () => {
+        const reviewed = await openFrostfoldFrostmug(activePorts, receipts);
+        if (reviewed || !plots.some(plot => plot.canonicalId === 'r1:tavern:snow:small:001')) return reviewed;
+        const { openOrdinaryFrostmug } = await import('./ordinary-frostmug.mjs');
+        const ownerCatalog = catalog ?? await Promise.resolve().then(readCatalog).catch(() => null);
+        return openOrdinaryFrostmug(activePorts, receipts, ownerCatalog, {
+          scope, placementSha256, pavedStageSha256, roads,
+        });
+      })(),
     ]);
     if (!isCurrent()) return null;
     const lodging = services?.reception ? await openVillageLodging(activePorts, receipts, plots, services.reception) : null;

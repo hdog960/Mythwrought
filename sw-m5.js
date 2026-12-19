@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261218-alpha-thistle-catalog-1386';
-const ASSET_RELEASE='20261218-alpha-thistle-catalog-1386';
+const CACHE_NAME=CACHE_PREFIX+'20261218-alpha-frostmug-catalog-1387';
+const ASSET_RELEASE='20261218-alpha-frostmug-catalog-1387';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -810,6 +810,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/temperate-town-library.mjs",
   "./src/civilization/desert-village-residents.mjs",
   "./src/civilization/ordinary-desert-village.mjs",
+  "./src/civilization/ordinary-frostmug.mjs",
   "./src/civilization/original-grain-barns.mjs",
   "./src/civilization/original-fiber-barns.mjs",
   "./src/civilization/original-stable-shelters.mjs",
@@ -825,6 +826,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/alpha-building-scope.mjs",
   "./assets/civilization/alpha-1515-scope.mjs",
   "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+  "./assets/civilization/ordinary-desert-production/services/b8c5ce3276c99413493356438de6e5253a12f94e4fec4a924802919c099f4224.json.gz",
   "./assets/civilization/ordinary-desert-production/services/3dede30aa91d99bc3993e422243b5e17102507101a2a8d4dcaa5580e51341bba.json.gz",
   "./assets/civilization/ordinary-desert-production/services/e0cab7bbb2e597132777d6a1ff1d398503c0331f5156247aeab0d6c8a996b8e5.json.gz",
   "./assets/civilization/ordinary-desert-production/services/72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954.json.gz",
