@@ -29,6 +29,7 @@ import { loadRegionalVillageCandidates } from './regional-village-candidates.mjs
 import { storageForVillageImage } from './village-plot-replay.mjs';
 import { verifyMountedCohortServices } from './mounted-cohort-services.mjs';
 import { bindPendingTownCapture, createTownRoadDiagnosticCapture, openPendingTownCaptureContext } from './capture-town-road-diagnostic.mjs';
+import { createConnectedTownDraftCapture } from './capture-connected-town-draft.mjs';
 import { readVillagePlacementSave } from '../../src/civilization/placement-save-repair.mjs';
 
 const [output, biome = 'desert', limitText = '2', cohortStartText = '0', populationFlag, ...flags] = process.argv.slice(2);
@@ -58,6 +59,9 @@ const retryDisconnectedTownPlot = flags.includes('--town-disconnected-plot');
 const populationBeforeInfill = flags.includes('--population-before-infill');
 const retryCityResidentialReservations = flags.includes('--city-residential-reservations');
 const surveyOuterCityHousing = flags.includes('--city-outer-housing');
+const connectedDraftFlag = flags.find(flag => flag.startsWith('--capture-connected-town-draft='));
+const connectedDraftPath = connectedDraftFlag?.slice('--capture-connected-town-draft='.length);
+const pathKey = value => process.platform === 'win32' ? resolve(value).toLowerCase() : resolve(value);
 const captureTownRoadFlag = flags.find(flag => flag.startsWith('--capture-town-road='));
 const captureTownRoadPath = captureTownRoadFlag?.slice('--capture-town-road='.length);
 const provenanceFlag = flags.find(flag => flag.startsWith('--pending-town-provenance='));
@@ -99,12 +103,17 @@ assert.ok(output && biomes.includes(biome) && Number.isSafeInteger(limit) && lim
   (!captureTownRoadFlag || captureTownRoadPath && resolve(captureTownRoadPath) !== resolve(output) && useProduction && classification === 'town' &&
     selectedRegion && generatorFlag && limit === 1) &&
   (!provenanceFlag || provenanceInput && captureTownRoadFlag && freshStockPrimary && biome === 'desert' && cohortStart === 0 && !countFlag && !retryDisconnectedTownPlot) &&
-  flags.length === Number(Boolean(provenanceFlag)) + Number(Boolean(captureTownRoadFlag)) + Number(Boolean(countFlag)) + Number(Boolean(classFlag)) + Number(Boolean(seedFlag)) + Number(Boolean(regionFlag)) +
+  (!connectedDraftFlag || connectedDraftPath?.endsWith('.connected-draft.json') &&
+    useProduction && classification === 'town' && selectedRegion && generatorFlag && limit === 1 &&
+    [output, captureTownRoadPath].filter(Boolean).every(path =>
+      ![connectedDraftPath, connectedDraftPath + '.refusal.json'].map(pathKey).includes(pathKey(path)))) &&
+  flags.length === Number(Boolean(connectedDraftFlag)) + Number(Boolean(provenanceFlag)) + Number(Boolean(captureTownRoadFlag)) + Number(Boolean(countFlag)) + Number(Boolean(classFlag)) + Number(Boolean(seedFlag)) + Number(Boolean(regionFlag)) +
     Number(Boolean(clearingFlag)) + Number(Boolean(townSiteFlag)) + Number(Boolean(citySiteFlag)) + Number(Boolean(builderFlag)) + Number(Boolean(innFlag)) +
     Number(Boolean(stableFlag)) + Number(Boolean(barnFlag)) + Number(Boolean(bathFlag)) +
     Number(Boolean(generatorFlag)) + Number(Boolean(exactLayoutFlag)) + Number(surveyForestDistricts) +
     Number(retryDisconnectedTownPlot) + Number(populationBeforeInfill) + Number(retryCityResidentialReservations) + Number(surveyOuterCityHousing));
 const captureTownRoad = createTownRoadDiagnosticCapture(captureTownRoadPath);
+const captureConnectedDraft = createConnectedTownDraftCapture(connectedDraftPath);
 const head = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const tree = '37724a4ae58188243c8482dc97f36ba1cdc39b37';
 const assets = new URL('../../assets/civilization/', import.meta.url);
@@ -143,13 +152,15 @@ const tiles = biome === 'desert' ? [
   ['seed180-snow'], ['seed30231-v55-icehook', ['house']], ['seed38612-v55-snow', ['house']],
 ];
 const sources = new Map(), admissions = new Map(), overlays = new Map(), witnesses = [];
-let ledger, geometryReads = 0, effectiveApprovalBytes;
+let ledger, geometryReads = 0, effectiveApprovalBytes, connectedDraftPackedApprovalsSha256;
 const production = usesProductionCatalog ? await openOrdinaryDesertProduction({
   assets: new URL('http://localhost/assets/civilization/'),
   async fetcher(url) {
     const asset = new URL(url).pathname.replace('/assets/civilization/', '');
     if (/\/[a-f0-9]{64}\.json\.gz$/.test(asset)) geometryReads++;
     const payload = await readFile(new URL(asset, assets));
+    if (connectedDraftFlag && asset === 'ordinary-desert-production/production-approvals.json.gz')
+      connectedDraftPackedApprovalsSha256 = sha(payload);
     if (provenanceFlag && asset === 'ordinary-desert-production/production-approvals.json.gz')
       effectiveApprovalBytes = gunzipSync(payload,{maxOutputLength:4_000_000});
     return new Response(payload);
@@ -406,7 +417,16 @@ for (const seed of seeds) {
       },
     }, { ...(classification === 'town' ? { posesPerBatch: 32 } : {}),
       ...(plotBudget ? { preparePlot: plotBudget.preparePlot } : {}), async verifyLayout(proposal) {
+      const connectedDraft = captureConnectedDraft?.begin(() => ({
+        scope: { site: site.id, seed, generator },
+        beforeSha256: sha(JSON.stringify(readVillagePlacementSave(storage, seed,
+          { includePack3: true, includeConstructionFence: true }))),
+        catalog: { packedApprovalsSha256: connectedDraftPackedApprovalsSha256, effectiveApprovalsSha256: effectiveApprovalBytes && sha(effectiveApprovalBytes),
+          pendingContextManifestSha256: provenance ? provenanceInput[1] : undefined },
+        proposal,
+      }));
       function refused(result) {
+        captureConnectedDraft?.refuse(connectedDraft, result);
         refusedLayouts[result.state] = (refusedLayouts[result.state] ?? 0) + 1;
         if (selectedRegion && classification !== 'village') console.log(JSON.stringify({ stage: 'native draft refused', site: site.id,
           state: result.state, reason: result.reason, sectionKey: result.sectionKey, missing: result.missing, beds: result.beds }));
