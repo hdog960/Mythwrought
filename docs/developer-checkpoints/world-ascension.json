@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "6e5965e0e8147be9110cbac9fbef2297618199b6",
+  "head": "b8b60d8b03b6f91dbc6cca3f732c0bcdbe64dd49",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Civilization: first genuine Prestige catalog admission",
+  "phase": "Prestige catalog throughput",
   "session": "dot-20261218-publisher-01",
   "operator": "personal",
-  "done": "Screeledge Switchback Stone Baths admitted with independently rederived prefab and two installed Prestige site receipts approved by the creator. The packaged catalog grows from 213 to 214; preceding rows remain unchanged and repeat intake adds zero.",
-  "blocker": "",
-  "remaining": "Verify the same shared path on the next eligible original; reusable footing, roads, cosmetic yard edges, bounded batch and intrinsic proof reuse remain separate.",
-  "next": "Qualify the nearest ready independent building and integrate separate improvements without waiving evidence.",
+  "done": "Bounded candidate screening queue and exact intrinsic proof reuse. Smoke-tested seven archived originals in 12 screening units; unchanged resume executed zero. No catalog or runtime asset change.",
+  "blocker": "Old reports without complete provenance remain advisory only.",
+  "remaining": "Finish roads, footing and cosmetic grass-edge receiving checks separately. Use exact scoped native and installed proofs on new candidates.",
+  "next": "Screen the next prepared cohort and receive site planner patches. Never reuse site receipts across sites.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Typed receipt suite 6/6",
-    "Exact native evidence for Craggrove and Slatefield re-derived byte-for-byte",
-    "Normal packaged loader 214, Screeledge geometry resolved; duplicate +0",
-    "Offline shell: 1535 source-verified assets"
+    "19/19 focused queue, intrinsic reuse, catalog writer, receipt and continuity tests",
+    "Seven real historical originals; unchanged replay reran zero of 12 work units",
+    "No runtime or catalog asset changed"
   ],
   "files": [
-    "assets/civilization/ordinary-desert-production/production-approvals.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-18/screeledge-craggrove-v120-prestige/owner-review/approved-receipt-pins.json",
-    "docs/developer-checkpoints/evidence/2026-12-18/screeledge-craggrove-v120-prestige/owner-review/verification-reload.json",
-    "docs/developer-checkpoints/evidence/2026-12-18/screeledge-craggrove-v120-prestige/owner-review/verification-duplicate.json"
+    "tests/civ-prefab-intrinsic-reuse.test.mjs",
+    "tests/civ-prestige-batch-queue.test.mjs",
+    "tools/civilization/prefab-intrinsic-reuse.mjs",
+    "tools/civilization/prestige-batch-dry-run.mjs",
+    "tools/civilization/prestige-batch-queue.mjs",
+    "tools/civilization/prestige-dev/THROUGHPUT.md",
+    "tools/civilization/qualify-original-building-families.mjs"
   ],
   "recovery": [
-    "52775fd8106c15b31ebdf1e6d2b8850abd3c8155"
+    "tools/civilization/prestige-dev/THROUGHPUT.md"
   ]
 }
