@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "bfca1f2717359bc272eca1df10eea3d65b5bc20f",
+  "head": "c5151f6446fb04508924f8ba676dd224e903ca6f",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Prestige Pack3 refusal diagnostics",
+  "phase": "Prestige source input precheck",
   "session": "dot-20261218-publisher-01",
   "operator": "personal",
-  "done": "Preserve exact known refused section and measured Pack3 costs through the stock native receiver and developer reports; no caps, eligibility, save changes, or catalog writes.",
-  "blocker": "Two native buckets exceed existing compact geometry input limits despite fitting resident vertex and byte caps.",
-  "remaining": "Mirage is not admitted; do not rerun the known refused pose until a lossless geometry fix or another genuine fitting pose is available.",
-  "next": "Use exact diagnostic data to avoid redundant retries and prioritize genuinely qualified catalog candidates.",
+  "done": "Opt-in developer intake distinguishes missing/invalid authored Pack5 variants before native terrain work; only exact receiver-owned reviewed outputs may refuse, source-only inputs remain not verified and keep scouting.",
+  "blocker": "Exact original missing variant evidence or shared Pack3 cap may still block individual buildings.",
+  "remaining": "No catalog changes or gate relaxation. Pending original site and gameplay qualification remain unchanged.",
+  "next": "Apply exact source check before expensive scouting when mounted geometry available; verify real lot and keep catalog first.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "47 focused and stock regression tests passed: diagnostics, Pack3 live/runtime, Prestige native tread and app update",
-    "v1418 stage manifest check: 1551 source-verified assets"
+    "4 focused unit and CLI tests passed on the canonical working copy",
+    "v1418 stage manifest unchanged and 1551 assets verified"
   ],
   "files": [
-    "src/builder-assets/pack3-live.mjs",
-    "src/builder-assets/pack3-runtime.mjs",
-    "src/civilization/combined-settlement-region.mjs",
-    "src/civilization/settlement-fit.mjs",
-    "src/civilization/settlement-prestige.mjs",
-    "tests/civ-pack3-refusal-diagnostics.test.mjs",
-    "development release pins and cache manifest"
+    "tools/civilization/prestige-qualification-flow.mjs",
+    "tools/civilization/prestige-pack5-source-precheck.mjs",
+    "tests/prestige-pack5-source-precheck.test.mjs",
+    "tests/prestige-qualification-flow.test.mjs",
+    "docs/civilization/PRESTIGE_QUALIFICATION_FLOW.md"
   ],
   "recovery": [
-    "Prior intact canonical checkpoint 1417; registry and world saves unchanged."
+    "Prior checkpoint 1418, changes are developer-only and optional; no runtime or public deployment changes."
   ]
 }
