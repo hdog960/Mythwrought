@@ -255,9 +255,17 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
       readLodgingOffer: lodging?.readOffer, readGuestRest: lodging?.readRest,
       readWarmRoom: services?.readWarmRoom, readAnimalShelter });
   }
-  if (originalBarns.length || originalInns.length) {
-    const cloverstead = biome === 'temperate' && scope.site === 'civ:surface-v1:-1828312652:2:0' ?
-      import('./cloverstead-publican.mjs').then(({ openCloversteadPublican }) => openCloversteadPublican(activePorts, receipts)) : null;
+  const thistle = classification === 'village' && biome === 'temperate' &&
+    plots.some(plot => plot.canonicalId === 'r1:tavern:temperate:small:001');
+  if (originalBarns.length || originalInns.length || thistle) {
+    const cloverstead = biome === 'temperate' && (thistle || scope.site === 'civ:surface-v1:-1828312652:2:0') ?
+      import('./cloverstead-publican.mjs').then(async ({
+        reviewedCloversteadPublicanSite, openCloversteadPublican, openOrdinaryThistleAndTankard,
+      }) => {
+        if (scope.site === reviewedCloversteadPublicanSite) return openCloversteadPublican(activePorts, receipts);
+        return openOrdinaryThistleAndTankard(activePorts, receipts,
+          catalog ?? await Promise.resolve().then(readCatalog).catch(() => null));
+      }) : null;
     const [residents, workplaces, publican] = await Promise.all([housing,
       openVillageWorkplaces(activePorts, receipts, { biome, contracts: [...originalBarns, ...originalInns, ...originalBaths] }),
       cloverstead]);
