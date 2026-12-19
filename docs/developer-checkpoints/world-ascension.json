@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "786d0bafe0c430c4579ce66905f4cd46f62404df",
+  "head": "4e8a4e4ad4b0419b47786f54f31c244b89574de1",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,42 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Town journey audit uses exact saved roster",
+  "phase": "Opt-in mounted entrance course evidence",
   "session": "dot-20261218-publisher-01",
   "operator": "personal",
-  "done": "Authenticate the complete Town layout against saved plot identity, poses and native bounds instead of assuming the first complete attempt.",
-  "blocker": "Fresh browser discovery, live commerce and stopped-origin ledger still unverified for the new Town.",
-  "remaining": "Prove normal stock discovery and gameplay without changing placement or travel rules.",
-  "next": "Use existing verified native approach and service legs as comparator for one fresh stock run.",
+  "done": "Record the first winning stock two-way entrance course in an optional one-building City audit, preserving fractional approaches and exact placement authority without changing default entrance rules.",
+  "blocker": "An entrance-course record is placement-stage evidence only, not actual installed browser movement, interior/role, or catalog admission.",
+  "remaining": "Use recorded exact feet to drive real rendered movement when the browser qualification is otherwise appropriate.",
+  "next": "Keep admission rules, original geometry and stale or refused controls unchanged; evaluate exact candidate and independently cold Save before counting.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Root three regression groups passed including old exact archived Town and conflicting layouts; syntax and staged diff checked.",
-    "Independent real Town native service legs passed both ways with unchanged staged evidence; no browser or catalog change."
+    "Root focused 15 tests pass; detached immutable Sandhem stock route confirms exact .1 winning offset/feet and both ways without index or owner change.",
+    "Root app/cache regression suites 26 pass and release manifest seals 1550 exact assets; this is a development checkpoint, not public deployment."
   ],
   "files": [
-    "tests/civ-town-journey-roster.test.mjs",
-    "tools/civilization/audit-ordinary-desert-village-journey.mjs",
-    "tools/civilization/town-journey-roster.mjs"
+    "index.html",
+    "nonblock-stage-assets.json",
+    "recover.html",
+    "src/app-update.mjs",
+    "src/civilization/village-connection.mjs",
+    "sw-m5.js",
+    "sw-nonblock-stage.js",
+    "tests/civ-city-audit-public-entrance-capture.test.mjs",
+    "tests/civ-village-connection.test.mjs",
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "tools/civilization/capture-city-audit-entrance-course.mjs"
   ],
   "recovery": [
-    "tests/civ-town-journey-roster.test.mjs",
-    "tools/civilization/audit-ordinary-desert-village-journey.mjs",
-    "tools/civilization/town-journey-roster.mjs"
+    "index.html",
+    "nonblock-stage-assets.json",
+    "recover.html",
+    "src/app-update.mjs",
+    "src/civilization/village-connection.mjs",
+    "sw-m5.js",
+    "sw-nonblock-stage.js",
+    "tests/civ-city-audit-public-entrance-capture.test.mjs",
+    "tests/civ-village-connection.test.mjs",
+    "tools/civilization/audit-original-city-service-terrain.mjs",
+    "tools/civilization/capture-city-audit-entrance-course.mjs"
   ]
 }
