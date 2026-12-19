@@ -1,7 +1,7 @@
 import { settlementEarthworksDigest } from './settlement-earthworks.mjs';
 import { consecutiveVillageRoadStages, openVillagePlacementStage } from './placement-stage.mjs';
 import { readVillagePlacementSave } from './placement-save-repair.mjs';
-import { SettlementLayoutRefusal } from './settlement-fit.mjs';
+import { SettlementLayoutRefusal, describeSettlementLayoutRefusal } from './settlement-fit.mjs';
 import { prepareHillsideReceiver, readHillsideTerrainPlan } from './settlement-hillside.mjs';
 import { openPrestigePavedRoute } from './prestige-paved-route.mjs';
 import { prepareSettlementMaterializer } from './settlement-materializer.mjs';
@@ -91,6 +91,6 @@ export async function preparePrestigeSettlement({ world, storage, site, catalog,
       ...(result.paving && { paving: result.paving }) });
   } catch (error) {
     if (!(error instanceof SettlementLayoutRefusal)) throw error;
-    return { ...refused('prestige-stock-refusal'), reason: error.message };
+    return { ...refused('prestige-stock-refusal'), ...describeSettlementLayoutRefusal(error) };
   }
 }

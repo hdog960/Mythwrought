@@ -23,9 +23,10 @@ export const PACK3_RUNTIME_CHUNK_VERTEX_LIMIT=12000;
 export const PACK3_RUNTIME_INDEX_INPUT_LIMIT=24000;
 const chunkByteLimit=PACK3_RUNTIME_CHUNK_VERTEX_LIMIT*9*Float32Array.BYTES_PER_ELEMENT;
 export class Pack3ChunkBudgetExceeded extends RangeError {
-  constructor(sectionKey){
+  constructor(sectionKey,pack3Budget){
     super('Pack 3 physical chunk GPU budget exceeded');
     this.sectionKey=sectionKey;
+    if(pack3Budget)this.pack3Budget=pack3Budget;
   }
 }
 export const PACK3_RUNTIME_LIVE=false; // Explicitly NOT wired into production world/renderer.
@@ -191,31 +192,39 @@ export const pack3HasFullRoofUnderlay=({asset,yaw,authoredRoof})=>{
   return shape.kind==='roof-surface'&&shape.parts.some(({box})=>box.every((value,axis)=>value===fullRoofUnderlay[axis]));
 };
 
-function compactSection(entries,raw,allowRoofInstancing=false){
+function compactSection(entries,raw,allowRoofInstancing=false,onRefusal){
+  let last,stage;
   if(raw<=PACK3_RUNTIME_INDEX_INPUT_LIMIT){
     const totals=measureChunk(entries,true,{compact:true});
     if(fitsCompact(totals))return {totals};
+    last=totals;stage='compact';
   }
   const contacts=touchingRoofUnderlays(entries,pack3HasFullRoofUnderlay);
   if(contacts.size){
     const totals=measureChunk(entries,true,{compact:true,contacts});
     if(fitsCompact(totals))return {totals,contacts};
+    last=totals;stage='contact-compact';
   }
   if(entries.some(({asset})=>asset===sunwardBattlement)){
     // The exact original battlement uses the existing literal material ABI.
     if(raw<=PACK3_RUNTIME_INDEX_INPUT_LIMIT){
       const totals=measureChunk(entries,true,{compact:true,battlements:true});
       if(fitsCompact(totals))return {totals,battlements:true};
+      last=totals;stage='battlement-compact';
     }
     if(contacts.size){
       const totals=measureChunk(entries,true,{compact:true,contacts,battlements:true});
       if(fitsCompact(totals))return {totals,contacts,battlements:true};
+      last=totals;stage='battlement-contact-compact';
     }
   }
   // Certification still belongs to the selected resolver. Ordinary certified
   // north roofs and authored roofs can have the same opaque physical surface.
   if(!allowRoofInstancing||raw<=PACK3_RUNTIME_INDEX_INPUT_LIMIT||
-      entries.some(({asset,yaw,authoredRoof})=>resolveAsset(asset,yaw,authoredRoof).kind!=='roof-surface'))return null;
+      entries.some(({asset,yaw,authoredRoof})=>resolveAsset(asset,yaw,authoredRoof).kind!=='roof-surface')){
+    onRefusal?.(last,stage,false);
+    return null;
+  }
   const tiles=[...entries].sort(compare).map(entry=>{
     const {at,asset,yaw,authoredRoof}=entry,mask=contacts.get(entry)??0;
     return {at,packed:compactRoofMesh(asset,yaw,authoredRoof,mask,true),readSource(){
@@ -225,9 +234,15 @@ function compactSection(entries,raw,allowRoofInstancing=false){
   });
   const instances=planPack3RoofInstances(tiles,{inputs:PACK3_RUNTIME_INDEX_INPUT_LIMIT,
     vertices:PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,bytes:chunkByteLimit},{allowIndexedSelectors:true});
-  return instances?{instances}:null;
+  if(instances)return {instances};
+  onRefusal?.(last,stage,true);
+  return null;
 }
 
+// Preserve only bounded scalar observations of work already done; an
+// unmeasured expanded byte count or planner-internal cost is not zero.
+const measuredBudget=(stage,totals,indexed)=>Object.freeze({stage,inputVertices:totals.raw,
+  vertices:indexed?totals.vertices:totals.raw,...(indexed&&{bytes:totals.bytes})});
 function requirePack3ChunkBudget(entries,existingInBucket=()=>undefined,allowIndexed=false,allowRoofInstancing=false){
   const groups=new Map();
   for(const entry of entries){
@@ -239,8 +254,18 @@ function requirePack3ChunkBudget(entries,existingInBucket=()=>undefined,allowInd
     group.push(...(existingInBucket(bucket)?.values()??[]));
     const totals=measureChunk(group,allowIndexed);
     if(totals.raw<=PACK3_RUNTIME_CHUNK_VERTEX_LIMIT||allowIndexed&&fitsIndexed(totals.vertices,totals.bytes))continue;
-    if(allowIndexed&&compactSection(group,totals.raw,allowRoofInstancing))continue;
-    throw new Pack3ChunkBudgetExceeded(bucket);
+    let last,stage,roofInstancePlanRefused;
+    if(allowIndexed&&compactSection(group,totals.raw,allowRoofInstancing,(cost,name,roofRefused)=>{
+      last=cost;stage=name;roofInstancePlanRefused=roofRefused;
+    }))continue;
+    throw new Pack3ChunkBudgetExceeded(bucket,Object.freeze({
+      category:'pack3-section-budget',rowCount:group.length,
+      measured:measuredBudget(allowIndexed?'base-indexed':'base-expanded',totals,allowIndexed),
+      limits:Object.freeze({vertices:PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,...(allowIndexed&&{
+        compactInputVertices:PACK3_RUNTIME_INDEX_INPUT_LIMIT,bytes:chunkByteLimit})}),
+      ...(last&&{lastCompaction:measuredBudget(stage,last,true)}),
+      ...(roofInstancePlanRefused&&{roofInstancePlanRefused:true}),
+    }));
   }
 }
 

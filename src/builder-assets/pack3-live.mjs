@@ -127,6 +127,7 @@ export function createPack3LiveBridge(world,storage,{worldId='seed-'+world?.seed
       if(layoutConstraint){
         refusal.layoutConstraint=true;
         if(error.sectionKey)refusal.sectionKey=error.sectionKey;
+        if(error instanceof Pack3ChunkBudgetExceeded&&error.pack3Budget)refusal.pack3Budget=error.pack3Budget;
       }
       return refusal;
     }

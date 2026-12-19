@@ -6,7 +6,7 @@ import { openManual14ConstructionWorldStorage } from './manual14-construction-wo
 import { prepareCityRoadPlacement, prepareTownRoadPlacement, prepareVillageRoadPlacement } from './road-placement.mjs';
 import { inspectCombinedVillagePlacement, placeCombinedVillageCohort, placeCombinedVillagePaving } from './service-placement.mjs';
 import { describeProceduralSettlement } from './settlement-identity.mjs';
-import { SettlementLayoutRefusal } from './settlement-fit.mjs';
+import { SettlementLayoutRefusal, describeSettlementLayoutRefusal } from './settlement-fit.mjs';
 import { mountSettlementConstruction, prepareSettlementMaterializer } from './settlement-materializer.mjs';
 import { surveySettlementBatched } from './settlement-survey.mjs';
 import { hearthPlotReservation } from './village-plot.mjs';
@@ -141,8 +141,7 @@ async function prepareSettlementRegion({
       }, capture);
     } catch (error) {
       if (!surveyOptions.retryObstructedLayouts || !(error instanceof SettlementLayoutRefusal)) throw error;
-      return { ok: false, state: 'construction-layout-refused', reason: error.message,
-        ...(error.sectionKey ? { sectionKey: error.sectionKey } : {}) };
+      return { ok: false, state: 'construction-layout-refused', ...describeSettlementLayoutRefusal(error) };
     }
     if (!draft.ok) return draft;
     const road = prepareSettlementRoad({ ...draft, survey, isReserved: surveyOptions.isReserved,
