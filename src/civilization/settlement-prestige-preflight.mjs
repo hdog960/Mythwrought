@@ -155,7 +155,9 @@ export async function preflightPrestigeParcels({ world, storage, site, catalog, 
       .map(conflict => [JSON.stringify(conflict), conflict])).values());
     const writes = { cuts: data.terrain.cuts, foundation: data.terrain.foundation, pavers: Array.isArray(road?.cells) ? road.cells : [],
       mountCells: data.mountCells };
-    const foundationRanges = new Map(writes.foundation.map(row => [column([row.x, 0, row.z]), row]));
+    const derivedApproachFill = data.derivedApproachFill;
+    const supportRows = writes.foundation.concat(derivedApproachFill ?? []);
+    const foundationRanges = new Map(supportRows.map(row => [column([row.x, 0, row.z]), row]));
     const writeKeys = new Set([...writes.mountCells, ...writes.cuts.map(row => row.at),
       ...writes.pavers.flatMap(row => point(row?.at) ? [row.at] : [])].map(at => worldKey(...at)));
     const neighbors = new Map();
@@ -167,7 +169,7 @@ export async function preflightPrestigeParcels({ world, storage, site, catalog, 
         neighbors.set(key, observedAt);
     }
     const readOnly = { approach: data.readOnlyPath, road: road?.route ?? [], protectionNeighbors: [...neighbors.values()] };
-    const earthworkCells = writes.cuts.length + writes.foundation
+    const earthworkCells = writes.cuts.length + supportRows
       .reduce((count, row) => count + row.toYExclusive - row.fromY, 0);
     const editCount = earthworkCells + writes.pavers.length;
     const proposal = { kind: prestigeProposalKind, scope, beforeSha256, original: { canonicalId, sourceVersion },
@@ -186,6 +188,10 @@ export async function preflightPrestigeParcels({ world, storage, site, catalog, 
     const row = { id, step, state: conflicts.length ? 'refused' : 'preflight-pass',
       ...(step === 'detour' && { roadAnchor }),
       bounds: data.bounds, fullGroundPlan: data.groundPlanComplete, conflicts, writes, readOnly, earthworkCells, editCount,
+      // Read-only projection; never place these rows in a proposal or grant a road permit.
+      ...(derivedApproachFill && { firstExteriorSupportAdvisory: {
+        state: 'pending-native-receiver', rows: derivedApproachFill,
+      } }),
       ...(!conflicts.length && { proposal }) };
     candidates.push(row);
     if (data.sharedYardEdge) row.sharedYardEdge = data.sharedYardEdge;

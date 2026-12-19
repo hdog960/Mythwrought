@@ -70,7 +70,8 @@ export async function preparePrestigeSettlement({ world, storage, site, catalog,
     volumeCells: terrain.volume.length, cuts: terrain.cuts, foundation: terrain.foundation,
     road: proposal.road ?? null,
     ...(prepared.sharedYardEdge && { sharedYardEdge: prepared.sharedYardEdge }),
-    ...(proposal.approachFill !== undefined && { approachFill: candidate.approachFill }) });
+    ...(proposal.approachFill !== undefined && { approachFill: candidate.approachFill }),
+    ...(terrain.derivedApproachFill && { derivedApproachFill: terrain.derivedApproachFill }) });
   if (expectedPlanBytes !== undefined && expectedPlanBytes !== planBytes)
     return refused('different-prestige-replay');
   const planSha256 = await sha(planBytes);

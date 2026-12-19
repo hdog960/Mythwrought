@@ -1,3 +1,4 @@
+import { derivePrestigeFirstExteriorFooting } from './settlement-first-exterior-footing.mjs';
 import { hasExactPrestigeApproachFill, projectPrestigeApproachFill } from './prestige-approach-fill.mjs';
 import { matchesPrestigePavedRoute } from './prestige-paved-route.mjs';
 import { pavingProtection } from './prestige-road-detour.mjs';
@@ -86,6 +87,8 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
   if (approachFill !== undefined && (!prestige || !pavedRoute || !deferredRoad))
     return fail('unverified-approach-fill');
   if (preflight && !prestige) return fail('invalid-hillside-preflight');
+  const requestedApproachFill = approachFill;
+  let derivedApproachFill = false;
   const conflicts = preflight ? [] : null;
   function record(refusal, kind, writeAt) {
     if (!conflicts) return refusal;
@@ -284,6 +287,16 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
       reservedAt, knownEmptyOwners, cuts });
     if (!projection.ok) return projection;
     view = projection.view;
+  } else if (prestige && (!preflight || conflicts.length === 0) && pavedRoute === undefined && deferredRoad &&
+      !groundedLane(view, approach, threshold)) {
+    const support = derivePrestigeFirstExteriorFooting({ world, view, site, approach, road: deferredRoad,
+      inFootprint: local, reservedAt, knownEmptyOwners, cuts });
+    if (support && groundedLane(support.view, approach, threshold) &&
+        groundedLane(support.view, deferredRoad.route, terminal)) {
+      approachFill = support.rows;
+      view = support.view;
+      derivedApproachFill = true;
+    }
   }
   const ports = exactPorts(view, site, bounds, threshold, approach, reservedAt, occupied);
   if (deferredRoad === undefined && !prestige) {
@@ -298,7 +311,8 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
     canUseEntrance: () => true, canConnectRoad: () => true } : ports);
   const inspected = preflight && { bounds, groundPlanComplete: plan?.ok === true, conflicts,
     terrain: { cuts: [...proposedCuts.values()], foundation: plan?.foundation ?? [] },
-    readOnlyPath: approach, entrance: plan?.entrances?.[0], mountCells: [...authoredCells.values()] };
+    readOnlyPath: approach, entrance: plan?.entrances?.[0], mountCells: [...authoredCells.values()],
+    ...(derivedApproachFill && { derivedApproachFill: structuredClone(approachFill) }) };
   if (!plan?.ok) {
     const failure = fail(plan?.reason ?? 'catalog-refused');
     if (!preflight) return failure;
@@ -356,8 +370,8 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
   const candidate = Object.freeze({ plan, approaches: [structuredClone(mountedApproach)], approachFill: structuredClone(approachFill ?? []), hillside: true });
   issued.set(candidate, { source: JSON.stringify(blueprint), floorFeet: blueprint.walkable.map(toWorld),
     inputs: { site, catalog, blueprint: structuredClone(blueprint),
-    canonicalId, pose:structuredClone(pose), approach:structuredClone(approach), reservedAt, deferredRoad: structuredClone(deferredRoad), knownEmptyOwners:[...knownEmptyOwners], prestige, pavedRoute, approachFill:structuredClone(approachFill), sharedYardEdge },
-    mountedApproach: JSON.stringify([mountedApproach]), approachFill: JSON.stringify(candidate.approachFill), deferredRoad: structuredClone(deferredRoad),
+    canonicalId, pose:structuredClone(pose), approach:structuredClone(approach), reservedAt, deferredRoad: structuredClone(deferredRoad), knownEmptyOwners:[...knownEmptyOwners], prestige, pavedRoute, approachFill:structuredClone(requestedApproachFill), sharedYardEdge },
+    derivedApproachFill, mountedApproach: JSON.stringify([mountedApproach]), approachFill: JSON.stringify(candidate.approachFill), deferredRoad: structuredClone(deferredRoad),
     plan: JSON.stringify(plan), cuts: JSON.stringify([...cuts.values()]), volume: JSON.stringify(volume),
     sharedYardEdge: JSON.stringify(sharedEdge), setback });
   return {ok:true,mode:'hillside',baseline,candidate,cutCells:cuts.size,cutColumns:depthByColumn.size,
@@ -387,6 +401,7 @@ export function readHillsideTerrainPlan(candidate) {
     volume: proof.volume && JSON.parse(proof.volume),
     cuts: JSON.parse(proof.cuts),
     foundation: JSON.parse(proof.plan).foundation,
+    ...(proof.derivedApproachFill && { derivedApproachFill: JSON.parse(proof.approachFill) }),
   };
 }
 
@@ -439,7 +454,8 @@ export function applyHillsideReceiver(candidate, world) {
   if (!fresh.ok || fresh.mode !== 'hillside' ||
       !same(fresh.candidate.plan, candidate.plan) || issued.get(fresh.candidate).cuts !== proof.cuts ||
       issued.get(fresh.candidate).volume !== proof.volume ||
-      issued.get(fresh.candidate).approachFill !== proof.approachFill)
+      issued.get(fresh.candidate).approachFill !== proof.approachFill ||
+      issued.get(fresh.candidate).derivedApproachFill !== proof.derivedApproachFill)
     return fail('stale-hillside');
   const cuts = JSON.parse(proof.cuts);
   for (const {at} of cuts) if (!world.set(...at, BLOCK.AIR)) return fail('hillside-write-refused',at);
