@@ -1,9 +1,9 @@
 export const pins = {
   "expectedBuilderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
-  "expectedIndexBytes": 1131031,
-  "expectedIndexSha256": "da22edc0a8649d957296b5f2e8097bd2669a8345abc88756518e51b5f7306abb",
-  "expectedApprovalBytes": 1535943,
-  "expectedApprovalSha256": "91538ba7b51be6ebdff77bb8524707cc3ce41ca63f621054e2e55e980663d1cd",
+  "expectedIndexBytes": 1132055,
+  "expectedIndexSha256": "f462d41f9ef457c0d28a694b02c93987e35ec4210fb8db08e39e11b7e966b5d9",
+  "expectedApprovalBytes": 1540150,
+  "expectedApprovalSha256": "6dca34177ea01edbff7b0c6bc29974009dd556ac7e88b40e4f25b49a55458e5d",
   "geometry": {
     "691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78": "seed27051-desert-village",
     "215f985769bf82253eee01497b30eaf9b7128a139a78c52af6d0be8adfbd0e33": "seed27051-desert-village",
@@ -217,6 +217,7 @@ export const pins = {
     "f234f2b3d6b06c9d6493288428f74f1e5dad77503b066d4e176af5aca3b7c012": "seed28473-v55-stonebridle",
     "d5e3680e2e4f388ac9e639deddfb076de5eea070258547847331330bea515ff0": "seed27051-desert-village",
     "8ed1cf1ba89fe17bfbdbb3d881bebc6df0e2b13f78c50b3df3d8504bade3edf1": "seed180-brookmere",
-    "7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9": "seed19-town"
+    "7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9": "seed19-town",
+    "72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954": "ordinary-desert-production/services"
   }
 };
