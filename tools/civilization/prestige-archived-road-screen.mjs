@@ -6,7 +6,8 @@ import { gunzipSync } from 'node:zlib';
 import { openOrdinaryDesertProduction } from '../../src/civilization/ordinary-desert-production.mjs';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { settlementCellProtected } from '../../src/civilization/site-discovery.mjs';
-import { rankRoadReadyParcels } from './rank-road-ready-parcels.mjs';
+import { createRoadFrontageFactBank } from './road-frontage-fact-bank.mjs';
+import { createScopedRoadArchiveRanker, rankRoadReadyParcels } from './rank-road-ready-parcels.mjs';
 import { inspectSavedVillageStage } from './village-plot-replay.mjs';
 
 const sha = data => createHash('sha256').update(data).digest('hex');
@@ -16,15 +17,16 @@ const ownerImage = world => sha(JSON.stringify([world.save(), world.pack2Snapsho
 
 // For a trusted runner with a stock exact catalog, or owner-supplied scratch candidate catalog.
 // Scope, center, archive bytes and both stage hashes must be independently pinned by the caller.
-export function createArchivedRoadScreen({ root, catalog, isCurrent = () => true }) {
-  async function preflight(candidate, pose) {
-    const refuse = reason => ({ verdict: 'refused', reason });
+export function createArchivedRoadScreen({ root, catalog, isCurrent = () => true, reuseArchiveAuthentication = false }) {
+  async function runOnArchive(candidates, pose, shared) {
+    const refuse = reason => candidates.map(()=>({ verdict: 'refused', reason }));
     const { archive, archiveSha256, expectedPlacementSha256, expectedPavingSha256, site, near, bounds = {},
-      includeApproachStepDiagnostics = false } = pose ?? {};
+      includeApproachStepDiagnostics = false, allowLateralSpurs = false } = pose ?? {};
+    if (typeof allowLateralSpurs !== 'boolean') return refuse('invalid-lateral-spur-option');
     if (typeof includeApproachStepDiagnostics !== 'boolean') return refuse('invalid-approach-step-diagnostics');
     if (!archive || !digest(archiveSha256) || !digest(expectedPlacementSha256) ||
       !digest(expectedPavingSha256) || !site?.id || !Number.isSafeInteger(site.seed) || !site.generator ||
-      candidate.biome !== site.biome || !candidate.classes?.includes(site.classification))
+      candidates.some(candidate => candidate?.biome !== site.biome || !candidate?.classes?.includes(site.classification)))
       return refuse('missing-exact-archive-scope-or-pins');
     if (!isCurrent()) return refuse('stale-world');
     const bytes = await readFile(resolve(root, archive)).catch(() => null);
@@ -50,19 +52,30 @@ export function createArchivedRoadScreen({ root, catalog, isCurrent = () => true
     return inspectSavedVillageStage(paving, async world => {
       const before = ownerImage(world);
       const { maxSockets, maxPoses, maxResolved, maxColumns } = bounds;
-      const result = await rankRoadReadyParcels({ world, site, catalog,
+      const frontageBank=shared ? createRoadFrontageFactBank() : null, results=[];
+      const rank=shared && reuseArchiveAuthentication===true ? createScopedRoadArchiveRanker() : rankRoadReadyParcels;
+      for(const candidate of candidates){
+      const result = await rank({ world, site, catalog, frontageBank,
         canonicalId: candidate.canonicalId, sourceVersion: candidate.sourceVersion,
         placement, paving, expectedPlacementSha256, expectedPavingSha256, near, isCurrent,
-        maxSockets, maxPoses, maxResolved, maxColumns, includeApproachStepDiagnostics,
+        maxSockets, maxPoses, maxResolved, maxColumns, includeApproachStepDiagnostics, allowLateralSpurs,
         reservedAt: (x,y,z) => Boolean(settlementCellProtected(world,x,y,z) || world.getPack2State(x,y,z) ||
           boxes.some(([a,b,c,d]) => x>=a && x<b && z>=c && z<d)) });
       assert.equal(ownerImage(world), before, 'Advisory must not write live owners');
       const reason = !result.ok && result.counts?.columnBudgetSpent ? 'road-column-budget-exhausted' : result.state;
-      return { verdict: result.ok ? 'screened' : 'refused', reason,
-        evidence: { ...result, archiveSha256, ownerImageSha256: before } };
+      results.push({ verdict: result.ok ? 'screened' : 'refused', reason,
+        evidence: { ...result, archiveSha256, ownerImageSha256: before } });
+      }
+      return results;
     }, { allowCompactPack1: true });
   }
-  return { version: '1', preflight };
+  const preflight = async (candidate,pose) => (await runOnArchive([candidate],pose,false))[0];
+  function preflightBatch(candidates,pose){
+    if(!Array.isArray(candidates)||candidates.length<1||candidates.length>6)
+      throw TypeError('frontage preflight batch must contain 1 to 6 candidates');
+    return runOnArchive(candidates,pose,true);
+  }
+  return { version: '1', preflight, preflightBatch };
 }
 
 // CLI adapter: same pinned stock decoder and assets, no network or global fetch changes.

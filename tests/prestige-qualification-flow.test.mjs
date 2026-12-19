@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+import {execFile} from 'node:child_process';
+import {mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
+import {relative,resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {promisify} from 'node:util';
+import test from 'node:test';
+const run=promisify(execFile),root=fileURLToPath(new URL('../',import.meta.url));
+const entry='tools/civilization/prestige-qualification-flow.mjs';
+const fixture='tests/fixtures/civ/prestige-qualification-flow-controls.json';
+test('command validates genuine predecessor, refuses pin/scope/duplicate and preserves reports',async()=>{
+  const folder=await mkdtemp(resolve(root,'tests/.prestige-flow-test-'));
+  try{
+    const rel=file=>relative(root,resolve(folder,file)).replaceAll('\\','/');
+    const invoke=(...args)=>run(process.execPath,[entry,...args],{cwd:root});
+    const report=rel('ready.json');
+    await invoke(fixture,report,'--validate-only');
+    const raw=await readFile(resolve(root,report)), validated=JSON.parse(raw);
+    assert.equal(validated.state,'inputs-validated-no-site-run');
+    assert.equal(validated.signedRoad.pavers,874);
+    assert.equal(validated.signedRoad.plots,14);
+    assert.equal(validated.grantsPlacementAuthority,false);
+    assert.equal(validated.records.length,2);
+    assert.ok(validated.records.every(row=>row.site.state==='not-tested'&&row.prefab.state==='missing'));
+    assert.equal(validated.records[0].intake.state,'existing');
+    assert.equal(validated.records[1].intake.state,'needs-prefab-receipt');
+    await assert.rejects(invoke(fixture,report,'--validate-only'),/EEXIST/);
+    assert.deepEqual(await readFile(resolve(root,report)),raw);
+    const original=JSON.parse(await readFile(resolve(root,fixture)));
+    for(const [change,error] of [
+      [x=>x.road.expectedPavingSha256='0'.repeat(64),/Unpinned or foreign/],
+      [x=>{x.road.site.id='civ:surface-v1:2131249359:-3:-1';},/Unpinned or foreign/],
+      [x=>x.candidates.push(x.candidates[0]),/duplicate candidate/],
+    ]){
+      const changed=structuredClone(original); change(changed);
+      await writeFile(resolve(folder,'bad.json'),JSON.stringify(changed));
+      await assert.rejects(invoke(rel('bad.json'),rel('never.json'),'--validate-only'),error);
+    }
+    const mismatched=structuredClone(original);
+    for(const c of mismatched.candidates)c.contractSha256='0'.repeat(64);
+    await writeFile(resolve(folder,'mismatch.json'),JSON.stringify(mismatched));
+    await invoke(rel('mismatch.json'),rel('refusal.json')); // loads authentic graded sources; no native rerun
+    const refused=JSON.parse(await readFile(resolve(folder,'refusal.json')));
+    assert.ok(refused.records.every(r=>r.site.reason==='missing-or-foreign-exact-original-contract'));
+    assert.equal(refused.newlyAdmitted,0);
+  }finally{await rm(folder,{force:true,recursive:true});}
+});

@@ -154,7 +154,7 @@ export function assessSiteEvidenceReuse({ prior, requested }) {
     note: 'Identical site scope: the existing site receipt is the proof; it is never counted as another independent site.' };
 }
 
-async function builderIdentity(builderPath) {
+export async function builderIdentity(builderPath) {
   const git = (...args) => execFileSync('git', ['-C', builderPath, ...args], { encoding: 'utf8' }).trim();
   const fixture = await readFile(resolve(builderPath, 'docs/building-pool/unified/qualification/fixture-placement-candidates.json'));
   return { head: git('rev-parse', 'HEAD'), tree: git('rev-parse', 'HEAD^{tree}'), fixtureSha256: sha(fixture),
