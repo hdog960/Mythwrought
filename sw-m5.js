@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261219-alpha-sunneedle-town-1396';
-const ASSET_RELEASE='20261219-alpha-sunneedle-town-1396';
+const CACHE_NAME=CACHE_PREFIX+'20261219-alpha-indexed-clear-glass-1398';
+const ASSET_RELEASE='20261219-alpha-indexed-clear-glass-1398';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -1402,6 +1402,7 @@ const SOURCE_ASSETS=[
   "./src/gpu-pipeline.mjs",
   "./src/gpu-recovery.mjs",
   "./src/indexed-terrain-geometry.mjs",
+  "./src/indexed-transparent-stream.mjs",
   "./src/indexed-terrain-style.mjs",
   "./src/indexed-terrain-style-gpu.mjs",
   "./src/terrain-mesh-composition.mjs",

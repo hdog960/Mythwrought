@@ -5,6 +5,7 @@ import {stageEditedChunkBuffers,MAX_EDIT_UPLOAD_BUFFERS,uploadChunkBuffer,upload
 import {veilreachUploadedBounds} from '../src/veilreach/native-volume-frustum.mjs';
 import {createVeilreachNearbyTerrain} from '../src/veilreach/nearby-terrain.mjs';
 import {admitUpperGpuBatch,terrainGpuChunkBytes} from '../src/world-height-budget.mjs';
+import {composeIndexedTransparentStream,isIndexedTransparentStream,transparentStreamVertices} from '../src/indexed-transparent-stream.mjs';
 const v=()=>new Float32Array(9),empty=()=>new Float32Array();
 const batch=()=>[{key:'a',cx:0,cz:0,section:-1,vertices:v(),water:v()},
  {key:'b',cx:1,cz:0,section:1,vertices:v(),water:empty()}];
@@ -76,6 +77,7 @@ const uploadEnd=source.indexOf('  let editMeshBatches=',uploadStart);
 assert.ok(uploadStart>=0&&uploadEnd>uploadStart);
 const publisher=Function('gl','chunks','world','admitUpperGpuBatch','uploadChunkBuffer','uploadChunkIndexBuffer','deleteChunkBuffers',
  'traceMeasure','veilreachUploadedBounds','nearbyIslandTerrain','rendererFlightCapture','uploadPackedOpaqueTerrain','terrainGpuChunkBytes',
+ 'transparentStreamVertices','isIndexedTransparentStream',
  source.slice(uploadStart,uploadEnd)+source.slice(start,end)+'\nreturn publishEditedChunkBatch;');
 const ids=items=>items.map(b=>b.id).sort((a,b)=>a-b);
 function ownerFixture(m,{beforeRetire=()=>{},measure=null}={}){
@@ -87,7 +89,8 @@ function ownerFixture(m,{beforeRetire=()=>{},measure=null}={}){
   beforeRetire(item,chunks,old);
   retired.push(item);if(item.buffer)m.gl.deleteBuffer(item.buffer);
   if(item.waterBuffer)m.gl.deleteBuffer(item.waterBuffer);
- },measure,veilreachUploadedBounds,createVeilreachNearbyTerrain(m.gl),null,uploadPackedOpaqueTerrain,terrainGpuChunkBytes);
+ },measure,veilreachUploadedBounds,createVeilreachNearbyTerrain(m.gl),null,uploadPackedOpaqueTerrain,terrainGpuChunkBytes,
+  transparentStreamVertices,isIndexedTransparentStream);
  return {old,chunks,retired,publish};
 }
 test('actual publisher retains both old owners on silent second upload fault',()=>{
@@ -145,3 +148,30 @@ test('enabled trace observes actual publisher and upload without replacing handl
  assert.equal(labels.filter(n=>n==='glBufferData').length,3);
  assert.deepEqual(f.retired,f.old);
 });
+
+// Indexed Manual 1/4 transparency: one extra element buffer, staged and retired with its owner.
+function quad(x){const out=new Float32Array(54);const c=[[0,0],[1,0],[1,1],[0,0],[1,1],[0,1]];
+ c.forEach(([a,b],i)=>out.set([x+a,b,0,.5,.6,.7,0,0,20.5],i*9));return out;}
+function indexedWaterBatch(){
+ const replacement=batch(),manual=quad(4);
+ replacement[0].water=composeIndexedTransparentStream(quad(0),{vertices:manual.slice(0,36),indices:new Uint16Array([0,1,2,0,2,3])});
+ return replacement;
+}
+test('indexed transparent stream publishes its element buffer with the owner and counts its bytes',()=>{
+ const m=mock(),f=ownerFixture(m),replacement=indexedWaterBatch();
+ f.publish(replacement);
+ const published=f.chunks.get('a');
+ assert.equal(published.waterCount,8);
+ assert.equal(published.waterIndexCount,12);
+ assert.ok(published.waterIndexBuffer&&m.created.includes(published.waterIndexBuffer));
+ assert.equal(terrainGpuChunkBytes(published),(published.count+8)*36+12*2);
+ assert.deepEqual(f.retired,f.old);
+});
+for(const [label,options] of [['element upload fault',{failUpload:3}],['context loss at the element upload',{lostAt:3}]])
+ test('indexed transparent '+label+' retires every staged handle and keeps both owners',()=>{
+  const m=mock(options),f=ownerFixture(m);
+  assert.throws(()=>f.publish(indexedWaterBatch()),/upload error 1285|context lost/);
+  assert.equal(f.chunks.get('a'),f.old[0]);assert.equal(f.chunks.get('b'),f.old[1]);
+  assert.equal(f.retired.length,0);
+  if(!m.gl.isContextLost())assert.deepEqual(ids(m.deleted),ids(m.created));
+ });

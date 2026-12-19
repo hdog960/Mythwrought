@@ -4,6 +4,7 @@ import { createManual14ExpandedBridge, createManual14SavedBridge, MANUAL14_MAX_C
 import { manual14ExpandedKeys, openManual14ExpandedStore, prepareManual14Expansion,
   readManual14ConstructionFence } from '../builder-assets/manual14-expanded-store.mjs';
 import { Manual14ChunkBudgetExceeded, meshManual14Chunk } from '../builder-assets/manual14-mesh.mjs';
+import { composeIndexedTransparentStream } from '../indexed-transparent-stream.mjs';
 import { createPack3LiveBridge, pack3OverlayKey } from '../builder-assets/pack3-live.mjs';
 import { PACK3_RUNTIME_LIMIT } from '../builder-assets/pack3-runtime.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../manual-biomes/m2-runtime-bridge.mjs';
@@ -276,7 +277,7 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
         }
         const fittings = meshManual14Chunk(manual14.layer, cx, cz, section);
         if (!upper && !indexedRoofCandidate && !fittings.indexedOpaque) continue;
-        if (upper && !indexedRoofCandidate && !expandedManual14Store && !fittings.packedOpaque && !fittings.indexedOpaque &&
+        if (upper && !indexedRoofCandidate && !expandedManual14Store && !fittings.packedOpaque && !fittings.indexedOpaque && !fittings.indexedTransparent &&
             !upperFurnitureOwners.has(key) && !upperTradeOwners.has(key)) continue;
         const original = meshChunk(world, cx, cz, section);
         const { vertices, indices, roofInstances, indexedRoofSelectors, styledOpaque } = composeTerrainMesh(original, pack3?.runtime, fittings.opaque,
@@ -285,7 +286,8 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
         if (!upper && !roofInstances) continue;
         const naturalWater = pack2WaterSectionVertices(world, cx, cz, section);
         const stockRoofUsesNaturalWater = indexedRoofCandidate && roofInstances && (fittings.packedOpaque || fittings.indexedOpaque);
-        const water = stockRoofUsesNaturalWater ? naturalWater : combineTerrainVertices(naturalWater, fittings.transparent);
+        const water = stockRoofUsesNaturalWater ? naturalWater : fittings.indexedTransparent ?
+          composeIndexedTransparentStream(naturalWater, fittings.indexedTransparent) : combineTerrainVertices(naturalWater, fittings.transparent);
         measured.push({ key, bytes: validateUpperSectionGeometry(vertices, water, indices, fittings.packedOpaque, roofInstances, indexedRoofSelectors, styledOpaque) });
       } catch (error) {
         if (!(error instanceof UpperTerrainBudgetExceeded || error instanceof RangeError &&

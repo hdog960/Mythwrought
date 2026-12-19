@@ -155,6 +155,23 @@ function indexedPack4Section(entries,parts,inputs,maxVertices,section){
  return {vertices,inputs,indexed};
 }
 
+const indexedTransparentCache=new WeakMap();
+// Pure transparent Pack 4 sections only (no opaque faces, no Pack 1): lossless shared-vertex elements in the exact
+// authored triangle and corner order, under the inherited stored-vertex, element and byte ceilings.
+function indexedTransparentSection(entries,parts,inputs,maxVertices,section){
+ if(section<0||inputs>packedOpaqueInputs||!entries.length||entries.some(entry=>entry.sourcePack!==4)||
+    parts.some(part=>part.opaque.length||!part.transparent.length))return null;
+ const indexed=parts.map(({transparent})=>{
+  let part=indexedTransparentCache.get(transparent);
+  if(!part)indexedTransparentCache.set(transparent,part=indexTerrainTriangles([transparent]));
+  return part;
+ });
+ const vertices=indexed.reduce((sum,part)=>sum+part.vertices.length/9,0);
+ const bytes=vertices*9*Float32Array.BYTES_PER_ELEMENT+inputs*Uint16Array.BYTES_PER_ELEMENT;
+ if(vertices>maxVertices||bytes>maxVertices*9*Float32Array.BYTES_PER_ELEMENT)return null;
+ return {vertices,inputs,indexed};
+}
+
 /** Only pair whole congruent opaque faces within a fixed two-cell cube. */
 function masonryContacts(entries,parts){
  const offsets=new Map(),byCell=new Map();
@@ -221,6 +238,8 @@ function sectionGeometry(entries,maxVertices,allowCompactPack1,section){
  if(vertices<=maxVertices)return {vertices,parts,compact};
  const packed=indexedPack4Section(entries,parts,vertices,maxVertices,section);
  if(packed)return {vertices:packed.vertices,parts,compact,packed};
+ const transparent=indexedTransparentSection(entries,parts,vertices,maxVertices,section);
+ if(transparent)return {vertices:transparent.vertices,parts,compact,indexedTransparent:transparent};
  const mixed=section>=0&&vertices<=packedOpaqueInputs&&entries.some(row=>row.sourcePack===1)&&
   entries.some(row=>row.sourcePack===4)&&!parts.some(part=>part.transparent.length);
  const tryContactGeometry=()=>({vertices,parts,compact,
@@ -246,7 +265,7 @@ export function meshManual14Chunk(layer,cx,cz,section=0,{maxVertices=MANUAL14_VE
   x>=worldX&&x<worldX+CHUNK_SIZE&&z>=worldZ&&z<worldZ+CHUNK_SIZE&&y>=minY&&y<=maxY);
  const compiled=sectionGeometry(entries,maxVertices,layer.allowCompactPack1===true,section);
  if(compiled.vertices>maxVertices)throw RangeError('Manual 1/4 chunk exceeds bounded iPhone triangle budget');
- const indexedSection=compiled.packed??compiled.indexedOpaque;
+ const indexedSection=compiled.packed??compiled.indexedOpaque??compiled.indexedTransparent;
  let draw;
  if(indexedSection){
   const {indexed,inputs,vertices:count}=indexedSection;
@@ -266,7 +285,8 @@ export function meshManual14Chunk(layer,cx,cz,section=0,{maxVertices=MANUAL14_VE
    for(const value of part.indices)indices[indexOffset++]=vertexOffset+value;
    vertexOffset+=part.vertices.length/9;
   }
-  draw=compiled.packed?{packedOpaque:{vertices,indices}}:{indexedOpaque:{vertices,indices}};
+  draw=compiled.packed?{packedOpaque:{vertices,indices}}:compiled.indexedTransparent?
+   {indexedTransparent:{vertices,indices}}:{indexedOpaque:{vertices,indices}};
  }
  for(const [index,asset] of (draw&&!compiled.packedRows?[]:entries).entries()){
   if(compiled.packedRows&&asset.sourcePack===4)continue;

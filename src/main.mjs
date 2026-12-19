@@ -110,6 +110,7 @@ import {getSpecies} from './mobs/species.mjs';
 import {ForegroundFrameDriver,MeshFrameCadence} from './foreground.mjs';
 import {GpuUploadRetry,uploadChunkBuffer,uploadChunkIndexBuffer,uploadPackedOpaqueTerrain,drawPackedOpaqueTerrain} from './gpu-recovery.mjs';
 import {combineTerrainVertices,composeTerrainMesh} from './terrain-mesh-composition.mjs';
+import {composeIndexedTransparentStream,isIndexedTransparentStream,transparentStreamBytes,transparentStreamVertices} from './indexed-transparent-stream.mjs';
 import {buildEconomyTerrain,buildGpuPipeline,linkedProgram} from './gpu-pipeline.mjs';
 import {deleteIndexedTerrainStyle,drawIndexedTerrainStyle,indexedTerrainStyleVertex,uploadIndexedTerrainStyle} from './indexed-terrain-style-gpu.mjs';
 import {refineLunarShader} from './polish/sky/lunar-shader.mjs';
@@ -5274,6 +5275,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(chunk.buffer){if(traceMeasure)traceMeasure('glDeleteRetiredBuffer',()=>gl.deleteBuffer(chunk.buffer));else gl.deleteBuffer(chunk.buffer);}
     if(chunk.waterBuffer){if(traceMeasure)traceMeasure('glDeleteRetiredBuffer',()=>gl.deleteBuffer(chunk.waterBuffer));else gl.deleteBuffer(chunk.waterBuffer);}
     if(chunk.indexBuffer){if(traceMeasure)traceMeasure('glDeleteRetiredBuffer',()=>gl.deleteBuffer(chunk.indexBuffer));else gl.deleteBuffer(chunk.indexBuffer);}
+    if(chunk.waterIndexBuffer){if(traceMeasure)traceMeasure('glDeleteRetiredBuffer',()=>gl.deleteBuffer(chunk.waterIndexBuffer));else gl.deleteBuffer(chunk.waterIndexBuffer);}
     if(chunk.packedOpaque){
       gl.deleteBuffer(chunk.packedOpaque.buffer);
       gl.deleteBuffer(chunk.packedOpaque.index);
@@ -5283,27 +5285,31 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   // Both buffers stage before publishing; on failure neither can leak.
   function uploadPack2Chunk({vertices,indices,packedOpaque:packed,roofInstances,indexedRoofSelectors,styledOpaque:styled,manualVertices=0,manualInstances=0},water,section=0){
-    let buffer=null,waterBuffer=null,indexBuffer=null,packedOpaque=null,instancedRoof=null,styledOpaque=null;
+    let buffer=null,waterBuffer=null,waterIndexBuffer=null,indexBuffer=null,packedOpaque=null,instancedRoof=null,styledOpaque=null;
+    // The indexed transparent stream keeps water first and every authored transparent triangle in order.
+    const waterVertices=transparentStreamVertices(water),waterIndices=isIndexedTransparentStream(water)?water.indices:null;
     try{
       if(roofInstances)validateUpperSectionGeometry(vertices,water,indices,packed,roofInstances,indexedRoofSelectors,styled);
       if(styled)styledOpaque=uploadIndexedTerrainStyle(gl,styled,styledTerrainForUpload().attributes,traceMeasure);
       else if(section<=0||vertices.length)buffer=uploadChunkBuffer(gl,vertices,traceMeasure);
-      if(water.length)waterBuffer=uploadChunkBuffer(gl,water,traceMeasure);
+      if(waterVertices.length)waterBuffer=uploadChunkBuffer(gl,waterVertices,traceMeasure);
+      if(waterIndices?.length)waterIndexBuffer=uploadChunkIndexBuffer(gl,waterIndices,traceMeasure);
       if(!styled&&indices?.length)indexBuffer=uploadChunkIndexBuffer(gl,indices,traceMeasure);
       if(packed){
         packedOpaque=uploadPackedOpaqueTerrain(gl,packed,traceMeasure);
         packedOpaque.bounds=veilreachUploadedBounds(packed.vertices,8);
       }
       if(roofInstances)instancedRoof=uploadPack3RoofInstances(gl,roofGpuForUpload(),roofInstances,indices.byteLength,traceMeasure,indexedRoofSelectors);
-      const result={buffer,count:vertices.length/9,indexBuffer,indexCount:indexBuffer?indices.length:0,waterBuffer,waterCount:water.length/9,
-        packedOpaque,instancedRoof,styledOpaque,manualVertices,manualInstances,
+      const result={buffer,count:vertices.length/9,indexBuffer,indexCount:indexBuffer?indices.length:0,waterBuffer,waterCount:waterVertices.length/9,
+        waterIndexBuffer,waterIndexCount:waterIndices?.length??0,packedOpaque,instancedRoof,styledOpaque,manualVertices,manualInstances,
         visualBounds:section>0||world.base?.upperSourceProfile?veilreachUploadedBounds(styled?.positions??vertices,styled?3:9):null,
-        waterVisualBounds:world.base?.upperSourceProfile?veilreachUploadedBounds(water):null};
+        waterVisualBounds:world.base?.upperSourceProfile?veilreachUploadedBounds(waterVertices):null};
       if(section>0)rendererFlightCapture?.uploadUpper(terrainGpuChunkBytes(result));
       return result;
     }catch(error){
       if(buffer)gl.deleteBuffer(buffer);
       if(waterBuffer)gl.deleteBuffer(waterBuffer);
+      if(waterIndexBuffer)gl.deleteBuffer(waterIndexBuffer);
       if(indexBuffer)gl.deleteBuffer(indexBuffer);
       if(packedOpaque){
         gl.deleteBuffer(packedOpaque.buffer);
@@ -5349,7 +5355,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   function meshPlayableWater(cx,cz,section,mesh){
     const natural=pack2WaterSectionVertices(world,cx,cz,section);
-    return mesh?.packedOpaque||mesh?.indexedManual14?natural:combineTerrainVertices(natural,manual14AtChunk(cx,cz,section).transparent);
+    if(mesh?.packedOpaque||mesh?.indexedManual14)return natural;
+    const fittings=manual14AtChunk(cx,cz,section);
+    return fittings.indexedTransparent?composeIndexedTransparentStream(natural,fittings.indexedTransparent):
+      combineTerrainVertices(natural,fittings.transparent);
   }
   // Synchronous real renderer owner: retain all old loaded entries until
   // the complete upload batch is ready. No awaits, save writes or callbacks
@@ -5379,7 +5388,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     for(const item of ready)chunks.set(item.key,{x:item.cx,z:item.cz,section:item.section,
       buffer:item.buffer,count:item.count,indexBuffer:item.indexBuffer,indexCount:item.indexCount,
       packedOpaque:item.packedOpaque,instancedRoof:item.instancedRoof,styledOpaque:item.styledOpaque,manualVertices:item.manualVertices,manualInstances:item.manualInstances,
-      waterBuffer:item.waterBuffer,waterCount:item.waterCount,visualBounds:item.visualBounds,waterVisualBounds:item.waterVisualBounds});
+      waterBuffer:item.waterBuffer,waterCount:item.waterCount,waterIndexBuffer:item.waterIndexBuffer,waterIndexCount:item.waterIndexCount,
+      visualBounds:item.visualBounds,waterVisualBounds:item.waterVisualBounds});
     // All replacements are visible before any old handle is retired.
     if(!gl.isContextLost())for(const old of originals)deleteChunkBuffers(old);
     return ready;
@@ -6120,7 +6130,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         // Swap physical owners only after their replacement has uploaded.
         const retiring=bufferedSky?planVeilreachRetirement(chunks,wanted,player,
           {key:k,section,bytes:section>0?validateUpperSectionGeometry(data.vertices,water,data.indices,data.packedOpaque,data.roofInstances,data.indexedRoofSelectors,data.styledOpaque):
-            data.vertices.byteLength+water.byteLength+(data.indices?.byteLength??0)}):[];
+            data.vertices.byteLength+transparentStreamBytes(water)+(data.indices?.byteLength??0)}):[];
         const finalResidents=retiring.length?new Map(chunks):chunks;
         for(const key of retiring)finalResidents.delete(key);
         const admission=admitUpperGpuBatch(finalResidents,[{key:k,section,...data,water}]);
@@ -6801,7 +6811,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         for(const chunk of waterChunks){
           if(upperPlanes&&veilreachOutsideSideFrustum(upperPlanes,chunk.waterVisualBounds)){waterCulled++;waterCulledVertices+=chunk.waterCount;continue;}
           if(chunk.indexedWater&&nearbyIslandTerrain.draw(chunk.indexedWater,terrainAttributes))continue;
-          drawTerrainBuffer(chunk.waterBuffer,chunk.waterCount);
+          drawTerrainBuffer(chunk.waterBuffer,chunk.waterCount,chunk.waterIndexBuffer,chunk.waterIndexCount);
         }
         if(visibleIslandExtras.length)gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);
         gl.depthMask(true);gl.disable(gl.BLEND);

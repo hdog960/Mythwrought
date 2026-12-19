@@ -66,9 +66,11 @@ test('resident-aware glass phases are geometry-only and protect real archive row
     assert.deepEqual([failed.authoredCells, failed.retainedCells, failed.rawOrderedOpaque, failed.rawOrderedAlpha, failed.rawOrderedBytes],
       [88, 0, 0, 15840, 570240]);
     assert.equal(failed.dominantFixture.asset, 'pack4:030');
-    assert.equal(original.budgetFits, false);
-    assert.ok(original.sections.some(row => row.nativeRefusal?.endsWith('-117,-66,1')));
-    assert.deepEqual(result.phases.filter(row => row.budgetFits).map(row => row.delta), [[-3,0],[-2,0],[0,-3]]);
+    // Base 7c187b75 refused this pure clear-glass section (budgetFits false; fitting phases [-3,0],[-2,0],[0,-3]).
+    // The lossless indexed transparent stream fits it at 10,560 stored vertices; raw accounting above is unchanged.
+    assert.equal(original.budgetFits, true);
+    assert.deepEqual([failed.stockVertices, failed.nativeRefusal], [10560, null]);
+    assert.deepEqual(result.phases.filter(row => row.budgetFits).map(row => row.delta), [[0,0],[-3,0],[-2,0],[-1,0],[0,-3],[0,3]]);
     const authenticRows = blueprint.placements.filter(({ asset }) => asset === 'pack4:030')
       .map(cell => ({ ...cell, at: cell.at.map((value, axis) => value + args.exactPose.origin[axis]) }))
       .filter(row => manual14ChunkKey(row.at) === failed.section)
@@ -77,8 +79,8 @@ test('resident-aware glass phases are geometry-only and protect real archive row
     const stockSlice = count => measureManual14Section({ section: failed.section,
       authored: authenticRows.slice(0,count), retained: owner.entriesInSection(-117,-66,1), allowCompactPack1: owner.allowCompactPack1 });
     assert.equal(stockSlice(66).stockVertices, 11880);
-    assert.match(stockSlice(67).nativeRefusal, /-117,-66,1$/);
-    assert.match(stockSlice(88).nativeRefusal, /-117,-66,1$/);
+    assert.deepEqual([stockSlice(67).stockVertices, stockSlice(67).nativeRefusal], [8040, null]);
+    assert.deepEqual([stockSlice(88).stockVertices, stockSlice(88).nativeRefusal], [10560, null]);
     assert.ok(result.phases.slice(1).every(row => row.basis === 'virtual-phase-not-relocation' && row.fixedY === 13));
     t.diagnostic(JSON.stringify(result.phases.map(({ delta, budgetFits, ownershipClear, sections }) =>
       ({ delta, budgetFits, ownershipClear, peakRaw: Math.max(...sections.map(s => s.rawOrderedAlpha+s.rawOrderedOpaque)) }))));

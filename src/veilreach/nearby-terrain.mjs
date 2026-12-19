@@ -163,6 +163,8 @@ export function createVeilreachNearbyTerrain(gl,{uploadInstancedRoof}={}){
   function prepare(item,mesh){
     return (function*(){
       const {vertices,indices,water,packedOpaque,roofInstances,indexedRoofSelectors}=yield*mesh(item.x,item.z,item.section);
+      // Island repacking stores colours as bytes; exact indexed Manual 1/4 transparency stays on the stock owner.
+      if(!(water instanceof Float32Array))throw Error('Nearby terrain cannot carry an indexed transparent stream');
       const packedBytes=packedOpaque?packedOpaque.vertices.byteLength+packedOpaque.indices.byteLength:0;
       const instanceBytes=roofInstances?pack3RoofInstanceBytes(roofInstances,indexedRoofSelectors)+indices.byteLength:0;
       const originalBytes=roofInstances?validateUpperSectionGeometry(vertices,water,indices,packedOpaque,roofInstances,indexedRoofSelectors):
@@ -336,11 +338,12 @@ export function createVeilreachNearbyTerrain(gl,{uploadInstancedRoof}={}){
     const retired=retirement(key,size);
     if(!retired)return false;
     for(const id of retired)remove(id);
-    const {x,z,section,buffer,count,indexBuffer,indexCount,packedOpaque,instancedRoof,waterBuffer,waterCount,visualBounds,waterVisualBounds}=chunk;
+    const {x,z,section,buffer,count,indexBuffer,indexCount,packedOpaque,instancedRoof,waterBuffer,waterCount,waterIndexBuffer,waterIndexCount,visualBounds,waterVisualBounds}=chunk;
     register(key,{x,z,section,bytes:size,
       opaque:buffer?{buffer,count:indexBuffer?indexCount:count,index:indexBuffer,exact:Boolean(indexBuffer),bounds:visualBounds}:null,
       packedOpaque,instancedRoof,
-      water:waterBuffer?{buffer:waterBuffer,count:waterCount,bounds:waterVisualBounds}:null});
+      water:waterBuffer?{buffer:waterBuffer,count:waterIndexBuffer?waterIndexCount:waterCount,
+        index:waterIndexBuffer,exact:Boolean(waterIndexBuffer),bounds:waterVisualBounds}:null});
     return true;
   }
   function fit(physicalBytes){
