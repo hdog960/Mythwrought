@@ -1,16 +1,14 @@
 {
   "schema": 1,
-  "sequence": 1380,
+  "sequence": 1381,
   "active": {
     "operator": "personal",
     "session": "dot-20261218-publisher-01"
   },
   "nextOperator": null,
   "lastAction": {
-    "type": "recover",
-    "authorization": "Creator confirmed Dot as sole publisher on 2026-12-18 at 19:16 Central for checkpoint 1379.",
-    "reason": "Creator redirected the unclaimed Business release to Dot after Claude confirmed it stopped publishing and preserved the completed checkpoint. The personal field is the legacy lease slot; Dot is not a Codex session.",
-    "releasedTo": "business",
-    "previousHead": "2c38ad134cbd246ecc8d9d39fe9ce686e5dd056b"
+    "type": "checkpoint",
+    "codeHead": "6e5965e0e8147be9110cbac9fbef2297618199b6",
+    "previousHead": "52775fd8106c15b31ebdf1e6d2b8850abd3c8155"
   }
 }

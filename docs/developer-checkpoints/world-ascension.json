@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "21c8ac49860e7560dfcdfd9fd329cf3d22010cda",
+  "head": "6e5965e0e8147be9110cbac9fbef2297618199b6",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Typed Prestige catalog intake (temporary Claude publisher) - slice boundary",
-  "session": "claude-20261218-publisher-01",
+  "phase": "Civilization: first genuine Prestige catalog admission",
+  "session": "dot-20261218-publisher-01",
   "operator": "personal",
-  "done": "Verified the unsigned Screeledge prefab archive 36dec9d1 and packet 78c223c0 (reproduced byte for byte by the repo preparer; Builder digests reverified). Assembled deterministic draft typed Prestige site receipts for Craggrove 6db74655 and Slatefield a4d0a13f binding the receiver's before-image 2ec20ccc (README transcription error corrected). Owner decision record prepared. No pin, signature or catalog write; count 213.",
-  "blocker": "Owner decision required: Builder status candidate with structural/weatherproof/creator flags false and pack4:030 unresolved; no confirmed review authority for the unsigned packet.",
-  "remaining": "The receiving owner pins prefab c7574da4 and site receipts 6db74655 and a4d0a13f (or declines/requests changes); then guarded +1 routed via ordinary-desert-production/services, fresh-process 214 reload through the normal production loader, fresh duplicate +0, dev-only publish.",
-  "next": "Dot/Business claims ownership, presents docs/developer-checkpoints/evidence/2026-12-18/screeledge-craggrove-v120-prestige/owner-review/OWNER_DECISION.md to the receiving owner, and runs the admission steps only after real pins.",
+  "done": "Screeledge Switchback Stone Baths admitted with independently rederived prefab and two installed Prestige site receipts approved by the creator. The packaged catalog grows from 213 to 214; preceding rows remain unchanged and repeat intake adds zero.",
+  "blocker": "",
+  "remaining": "Verify the same shared path on the next eligible original; reusable footing, roads, cosmetic yard edges, bounded batch and intrinsic proof reuse remain separate.",
+  "next": "Qualify the nearest ready independent building and integrate separate improvements without waiving evidence.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node --test tests/civ-production-qualification-receipts.test.mjs tests/civ-qualified-production-writer.test.mjs tests/cross-codex-continuity.test.mjs (8/8)",
-    "assemble-site-drafts.mjs reproduces the committed drafts from the committed packet",
-    "scripts/ci/build-stage-cache-manifest.mjs --check: 1534 assets unchanged"
+    "Typed receipt suite 6/6",
+    "Exact native evidence for Craggrove and Slatefield re-derived byte-for-byte",
+    "Normal packaged loader 214, Screeledge geometry resolved; duplicate +0",
+    "Offline shell: 1535 source-verified assets"
   ],
   "files": [
-    "docs/developer-checkpoints/evidence/2026-12-18/screeledge-craggrove-v120-prestige/owner-review/OWNER_DECISION.md",
-    "docs/developer-checkpoints/evidence/2026-12-18/screeledge-craggrove-v120-prestige/assemble-site-drafts.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-18/screeledge-craggrove-v120-prestige/owner-review/draft-summary.json",
-    "docs/developer-checkpoints/evidence/2026-12-18/screeledge-craggrove-v120-prestige/README.md"
+    "assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-18/screeledge-craggrove-v120-prestige/owner-review/approved-receipt-pins.json",
+    "docs/developer-checkpoints/evidence/2026-12-18/screeledge-craggrove-v120-prestige/owner-review/verification-reload.json",
+    "docs/developer-checkpoints/evidence/2026-12-18/screeledge-craggrove-v120-prestige/owner-review/verification-duplicate.json"
   ],
   "recovery": [
-    "docs/developer-checkpoints/evidence/2026-12-18/screeledge-craggrove-v120-prestige/owner-review/OWNER_DECISION.md",
-    "docs/developer-checkpoints/evidence/2026-12-18/screeledge-craggrove-v120-prestige/README.md"
+    "52775fd8106c15b31ebdf1e6d2b8850abd3c8155"
   ]
 }
