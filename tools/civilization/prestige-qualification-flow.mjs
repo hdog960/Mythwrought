@@ -1,3 +1,7 @@
+import { inspectPack5SourceAdmissibility } from './prestige-pack5-source-precheck.mjs';
+import { isOriginalModuleBlueprint } from '../../src/civilization/settlement-materializer.mjs';
+import { isOriginalMountainMarket } from '../../src/civilization/original-mountain-market.mjs';
+import { isOriginalInstitutionBlueprint } from '../../src/civilization/original-institution.mjs';
 import {createHash} from 'node:crypto';
 import {readFile, realpath, stat, writeFile} from 'node:fs/promises';
 import {isAbsolute, relative, resolve} from 'node:path';
@@ -35,13 +39,13 @@ async function readLocal(root,file,max=32*1024*1024) {
 }
 
 function parseWork(work) {
-  check(exactKeys(work,['schema','road','candidates','reuseArchiveAuthentication','builder'])&&work.schema===schema,'Unknown qualification flow schema');
+  check(exactKeys(work,['schema','road','candidates','reuseArchiveAuthentication','builder','pack5SourcePrecheck'])&&work.schema===schema,'Unknown qualification flow schema');
   const {road,candidates}=work;
   check(work.builder===undefined||typeof work.builder==='string'&&work.builder.length<=512,'Invalid frozen Builder path');
   check(exactKeys(road,['archive','archiveSha256','expectedPlacementSha256','expectedPavingSha256','site','near','bounds','allowLateralSpurs'])&&
     localPath(road.archive)&&[road.archiveSha256,road.expectedPlacementSha256,road.expectedPavingSha256].every(x=>digest.test(x??''))&&
     integerTuple(road.near,2)&&[undefined,true,false].includes(road.allowLateralSpurs)&&
-    [undefined,true,false].includes(work.reuseArchiveAuthentication),'Invalid pinned road request');
+    [undefined,true,false].includes(work.reuseArchiveAuthentication)&&[undefined,true,false].includes(work.pack5SourcePrecheck),'Invalid pinned road request');
   const {site,bounds}=road;
   check(exactKeys(site,['id','seed','generator','classification','biome','center'])&&
     /^civ:surface-v1:-?\d+:-?\d+:-?\d+$/.test(site.id??'')&&Number(site.id.split(':')[2])===site.seed&&
@@ -86,7 +90,7 @@ export async function runQualificationFlow({root,work,validateOnly=false}) {
     const raw=await readLocal(root,address.pathname.slice(1)).catch(()=>null);
     return new Response(raw,{status:raw?200:404});
   };
-  const {catalog:stock}=await openOrdinaryDesertProduction({assets,fetcher});
+  const {catalog:stock,buildHearthsDoorSuccessor:buildInstalledHearth}=await openOrdinaryDesertProduction({assets,fetcher});
   const approvals=JSON.parse(gunzipSync(await readLocal(root,'assets/civilization/ordinary-desert-production/production-approvals.json.gz')));
   const admitted=new Map(approvals.admissions.map(r=>[r.canonicalId,r]));
   const candidates=new Map(work.candidates.map(c=>[c.canonicalId,c]));
@@ -156,6 +160,23 @@ export async function runQualificationFlow({root,work,validateOnly=false}) {
     }
     // Source-exact lot search is allowed before intrinsic qualification, not
     // installation. Unverified prefab or reference can never cross intake.
+    if(work.pack5SourcePrecheck===true){
+      const blueprint=await Promise.resolve().then(()=>catalog.loadBlueprint(id,{settlement:road.site.classification,version:c.sourceVersion})).catch(()=>null);
+      let mountedOverlay;
+      // Source-only transport, institution/module/trade lanes do not use this
+      // stock Hearth receiving closure. Never claim their geometry is final.
+      if(existing&&ownerFor(id)===stock&&blueprint?.id===id&&jsha(blueprint)===c.sourceVersion&&
+          Array.isArray(blueprint.placements)&&Array.isArray(blueprint.walkable)&&!isOriginalInstitutionBlueprint(blueprint)&&
+          !isOriginalModuleBlueprint(blueprint)&&blueprint.type!=='city-wall'&&!isOriginalMountainMarket(id)){
+        try {mountedOverlay=buildInstalledHearth(blueprint);}catch {}
+      }
+      record.pack5Source=inspectPack5SourceAdmissibility({canonicalId:id,sourceVersion:c.sourceVersion,blueprint,
+        mountedOverlay,expectedOverlaySha256:mountedOverlay&&jsha(mountedOverlay)});
+      if(record.pack5Source.state==='refused'){
+        record.site={state:'refused',reason:'pack5-mounted-source-admissibility-refused'};
+        continue;
+      }
+    }
     eligible.push({...entry,classes:[road.site.classification]});eligibleRecords.push(record);
   }
   if(eligible.length&&!validateOnly){

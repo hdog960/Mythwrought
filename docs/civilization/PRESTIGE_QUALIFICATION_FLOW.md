@@ -42,3 +42,12 @@ assessor/writer handles real receipts. This command issues no receipt,
 requires no per-candidate human click, makes no production writes, and
 always reports zero admissions. Site bearing, walking, protection, Save and
 cold recovery remain specific to each exact installed site.
+
+Set `"pack5SourcePrecheck": true` to inspect authored Pack 5 variants before
+opening terrain. For ordinary Hearth originals with the exact stock reviewed
+receiving overlay, the same resolver used by the native materializer reports
+missing variants and invalid descriptors by original, asset, role, and cell.
+No default is inferred. If actual mounting geometry is not authenticated
+(including source-only reviewed transports), status remains `not-verified`;
+immutable raw omissions are diagnostics only and do not block scouting.
+This check never implies shape fit, placement, or approval.

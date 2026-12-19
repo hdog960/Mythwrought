@@ -36,6 +36,15 @@ test('command validates genuine predecessor, refuses pin/scope/duplicate and pre
       await writeFile(resolve(folder,'bad.json'),JSON.stringify(changed));
       await assert.rejects(invoke(rel('bad.json'),rel('never.json'),'--validate-only'),error);
     }
+    const precheck=structuredClone(original);
+    precheck.pack5SourcePrecheck=true;
+    await writeFile(resolve(folder,'precheck.json'),JSON.stringify(precheck));
+    await invoke(rel('precheck.json'),rel('precheck-report.json'),'--validate-only');
+    const prechecked=JSON.parse(await readFile(resolve(folder,'precheck-report.json')));
+    assert.equal(prechecked.records[0].pack5Source.state,'verified'); // exact stock Sunneedle
+    assert.equal(prechecked.records[1].pack5Source.state,'not-verified'); // reviewed Ochreshade source only
+    assert.equal(prechecked.records[1].pack5Source.reason,'no-authenticated-mounted-ready-overlay');
+    assert.ok(prechecked.records.every(c=>c.site.state==='not-tested'));
     const mismatched=structuredClone(original);
     for(const c of mismatched.candidates)c.contractSha256='0'.repeat(64);
     await writeFile(resolve(folder,'mismatch.json'),JSON.stringify(mismatched));
