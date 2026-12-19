@@ -1,9 +1,9 @@
 export const pins = {
   "expectedBuilderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
-  "expectedIndexBytes": 1132055,
-  "expectedIndexSha256": "f462d41f9ef457c0d28a694b02c93987e35ec4210fb8db08e39e11b7e966b5d9",
-  "expectedApprovalBytes": 1540150,
-  "expectedApprovalSha256": "6dca34177ea01edbff7b0c6bc29974009dd556ac7e88b40e4f25b49a55458e5d",
+  "expectedIndexBytes": 1132955,
+  "expectedIndexSha256": "b67800c0d875b344843cdada311e8ed8f836605afdb4ff7b4246a1f8059569d2",
+  "expectedApprovalBytes": 1550407,
+  "expectedApprovalSha256": "397862fa402f30251c2ef2b24b29b2093b4ee6ee5bbb97eb779bede136f671c5",
   "geometry": {
     "691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78": "seed27051-desert-village",
     "215f985769bf82253eee01497b30eaf9b7128a139a78c52af6d0be8adfbd0e33": "seed27051-desert-village",
@@ -218,6 +218,7 @@ export const pins = {
     "d5e3680e2e4f388ac9e639deddfb076de5eea070258547847331330bea515ff0": "seed27051-desert-village",
     "8ed1cf1ba89fe17bfbdbb3d881bebc6df0e2b13f78c50b3df3d8504bade3edf1": "seed180-brookmere",
     "7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9": "seed19-town",
-    "72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954": "ordinary-desert-production/services"
+    "72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954": "ordinary-desert-production/services",
+    "e0cab7bbb2e597132777d6a1ff1d398503c0331f5156247aeab0d6c8a996b8e5": "ordinary-desert-production/services"
   }
 };
