@@ -71,7 +71,8 @@ export async function preparePrestigeSettlement({ world, storage, site, catalog,
     road: proposal.road ?? null,
     ...(prepared.sharedYardEdge && { sharedYardEdge: prepared.sharedYardEdge }),
     ...(proposal.approachFill !== undefined && { approachFill: candidate.approachFill }),
-    ...(terrain.derivedApproachFill && { derivedApproachFill: terrain.derivedApproachFill }) });
+    ...(terrain.derivedApproachFill && { derivedApproachFill: terrain.derivedApproachFill }),
+    ...(terrain.recessLanding && { recessLanding: terrain.recessLanding }) });
   if (expectedPlanBytes !== undefined && expectedPlanBytes !== planBytes)
     return refused('different-prestige-replay');
   const planSha256 = await sha(planBytes);

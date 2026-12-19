@@ -156,7 +156,8 @@ export async function preflightPrestigeParcels({ world, storage, site, catalog, 
     const writes = { cuts: data.terrain.cuts, foundation: data.terrain.foundation, pavers: Array.isArray(road?.cells) ? road.cells : [],
       mountCells: data.mountCells };
     const derivedApproachFill = data.derivedApproachFill;
-    const supportRows = writes.foundation.concat(derivedApproachFill ?? []);
+    const recessLanding = data.recessLanding;
+    const supportRows = writes.foundation.concat(derivedApproachFill ?? [], recessLanding?.rows ?? []);
     const foundationRanges = new Map(supportRows.map(row => [column([row.x, 0, row.z]), row]));
     const writeKeys = new Set([...writes.mountCells, ...writes.cuts.map(row => row.at),
       ...writes.pavers.flatMap(row => point(row?.at) ? [row.at] : [])].map(at => worldKey(...at)));
@@ -191,6 +192,9 @@ export async function preflightPrestigeParcels({ world, storage, site, catalog, 
       // Read-only projection; never place these rows in a proposal or grant a road permit.
       ...(derivedApproachFill && { firstExteriorSupportAdvisory: {
         state: 'pending-native-receiver', rows: derivedApproachFill,
+      } }),
+      ...(recessLanding && { recessLandingAdvisory: {
+        state: 'pending-native-receiver', ...recessLanding,
       } }),
       ...(!conflicts.length && { proposal }) };
     candidates.push(row);

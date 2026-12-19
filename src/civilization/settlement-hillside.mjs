@@ -88,7 +88,7 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
     return fail('unverified-approach-fill');
   if (preflight && !prestige) return fail('invalid-hillside-preflight');
   const requestedApproachFill = approachFill;
-  let derivedApproachFill = false;
+  let derivedApproachFill = false, recessLanding;
   const conflicts = preflight ? [] : null;
   function record(refusal, kind, writeAt) {
     if (!conflicts) return refusal;
@@ -120,6 +120,7 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
   const [dx, dz] = vector[facing];
   const lip = [threshold[0] + dx, threshold[1], threshold[2] + dz];
   const recessed = local(lip[0], lip[2]);
+  let recessProof;
   if (recessed) {
     const porchFloor = [lip[0], lip[1] - 1, lip[2]];
     const hasPorch = blueprint.portals?.some(portal => portal.from === 'outside' &&
@@ -127,7 +128,27 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
       blueprint.walkable?.some(at => same(toWorld(at), lip)) &&
       blueprint.placements?.some(cell => ['floor', 'foundation'].includes(cell.role) &&
         cell.occupancy?.kind === 'full-cell' && same(toWorld(cell.at), porchFloor));
-    if (!hasPorch || reservedAt(...lip) !== false) return fail('unverified-porch', lip);
+    if (reservedAt(...lip) !== false) return fail('unverified-porch', lip);
+    if (!hasPorch) {
+      const outside = [lip[0] + dx, lip[1], lip[2] + dz];
+      const inside = [threshold[0] - dx, threshold[1], threshold[2] - dz];
+      const floorAt = at => [at[0], at[1] - 1, at[2]];
+      const headAt = at => [at[0], at[1] + 1, at[2]];
+      const fullAuthored = at => blueprint.placements?.some(cell =>
+        ['floor', 'foundation'].includes(cell.role) && cell.occupancy?.kind === 'full-cell' &&
+        same(toWorld(cell.at), at));
+      const shaft = [porchFloor, lip, headAt(lip), threshold, headAt(threshold), inside, headAt(inside)];
+      const claimed = (blueprint.placements ?? []).map(cell => cell.at)
+        .concat((blueprint.footprintReservations ?? []).flatMap(item => item.extraCells));
+      if (!prestige || requestedApproachFill !== undefined || pavedRoute !== undefined ||
+          local(outside[0], outside[2]) || !local(inside[0], inside[2]) ||
+          !blueprint.portals?.some(portal => portal.from === 'outside' && portal.passable === true &&
+            same(toWorld(portal.at), threshold)) ||
+          !blueprint.walkable?.some(at => same(toWorld(at), inside)) ||
+          !fullAuthored(floorAt(threshold)) || !fullAuthored(floorAt(inside)) ||
+          claimed.some(at => !tuple(at) || shaft.some(cell => same(toWorld(at), cell)))) return fail('unverified-porch', lip);
+      recessProof = { porchFloor, shaft, authoredFloors: [floorAt(threshold), floorAt(inside)] };
+    }
   }
   let previous = recessed ? lip : threshold;
   const laneColumns = new Set();
@@ -282,7 +303,45 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
     const failure = record(fail('protected-parcel', at), isWrite ? 'mount' : 'clearance', isWrite ? at : undefined);
     if (failure) return failure;
   }
-  if (approachFill !== undefined) {
+  if (recessProof) {
+    const { porchFloor: put, shaft, authoredFloors } = recessProof;
+    const [px, py, pz] = put, support = [px, py - 1, pz];
+    const options = { reservedAt, knownEmptyOwners };
+    const originalLane = [lip, ...approach];
+    // Existing natural ground wins. Otherwise exactly one block may close the
+    // recess, with the same protected terrain rules as a first exterior tread.
+    const natural = inspectTerrainPreparationCell(world, put, 'cut', options);
+    const source = readSettlementPlotBearing(world, px, pz, site.biome);
+    const validSupport = at => {
+      const proof = inspectTerrainPreparationCell(world, at, 'cut', options);
+      return proof.ok && !cuts.has(worldKey(...at)) && view.get(...at) === proof.material &&
+        collides(view, px + .5, at[1] + 1 - .002, pz + .5);
+    };
+    if (!inSettlementSiteRegion(site, px, pz) || settlementBiomeAt(px, pz, world.seed) !== site.biome ||
+        !source || source.water || shaft.slice(0, 3).some(at =>
+          !physicalCellY(at[1]) || reservedAt(...at) !== false || cuts.has(worldKey(...at))) ||
+        !shaft.slice(1, 3).every(at => inspectTerrainPreparationCell(world, at, 'fill', options).ok))
+      return fail('unverified-porch', lip);
+    if (natural.ok && source.topY === py && validSupport(put)) {
+      recessLanding = { at: put, kind: 'natural' };
+    } else {
+      if (source.topY !== py - 1 || !validSupport(support) || world.get(...put) !== BLOCK.AIR ||
+          !inspectTerrainPreparationCell(world, put, 'fill', options).ok) return fail('unverified-porch', lip);
+      const rows = [{ x: px, z: pz, fromY: py, toYExclusive: py + 1 }];
+      const projection = projectPrestigeApproachFill({ world, view, site, approach: originalLane, rows,
+        reservedAt, knownEmptyOwners, cuts });
+      if (!projection.ok) return fail('unverified-porch', lip);
+      view = projection.view;
+      approachFill = rows;
+      recessLanding = { at: put, kind: 'one-block', rows };
+    }
+    // Only exact full authored threshold/next tile are previewed here. Stock
+    // player traversal re-checks both ways again on the actual mounted asset.
+    const preview = { ...view, get: (x,y,z) => authoredFloors.some(at => same(at,[x,y,z])) ? BLOCK.STONE : view.get(x,y,z) };
+    const anchor = { at: threshold, facing: directions[facing] };
+    if (!hasWalkableSettlementEntrance(preview, { plan: { entrances: [anchor] }, approaches: [originalLane] }, anchor))
+      return fail('blocked-entry', lip);
+  } else if (approachFill !== undefined) {
     const projection = projectPrestigeApproachFill({ world, view, site, approach, rows: approachFill,
       reservedAt, knownEmptyOwners, cuts });
     if (!projection.ok) return projection;
@@ -298,13 +357,14 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
       derivedApproachFill = true;
     }
   }
-  const ports = exactPorts(view, site, bounds, threshold, approach, reservedAt, occupied);
+  const checkedApproach = recessLanding ? [lip, ...approach] : approach;
+  const ports = exactPorts(view, site, bounds, threshold, checkedApproach, reservedAt, occupied);
   if (deferredRoad === undefined && !prestige) {
     for (const [px, py, pz] of floors.map(toWorld)) {
       if (ports.surfaceAt(px, pz)?.topY !== py - 1) return fail('unsupported-floor', [px, py - 1, pz]);
     }
   }
-  const grounded = groundedLane(view, approach, threshold);
+  const grounded = groundedLane(view, checkedApproach, threshold);
   if (!grounded && record(fail('blocked-entry'), 'approach')) return fail('blocked-entry');
   // On a refused path, still ask the stock planner for its foundation diagnostics.
   const plan = stock(preflight && !grounded ? { ...ports,
@@ -312,7 +372,8 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
   const inspected = preflight && { bounds, groundPlanComplete: plan?.ok === true, conflicts,
     terrain: { cuts: [...proposedCuts.values()], foundation: plan?.foundation ?? [] },
     readOnlyPath: approach, entrance: plan?.entrances?.[0], mountCells: [...authoredCells.values()],
-    ...(derivedApproachFill && { derivedApproachFill: structuredClone(approachFill) }) };
+    ...(derivedApproachFill && { derivedApproachFill: structuredClone(approachFill) }),
+    ...(recessLanding && { recessLanding: structuredClone(recessLanding) }) };
   if (!plan?.ok) {
     const failure = fail(plan?.reason ?? 'catalog-refused');
     if (!preflight) return failure;
@@ -371,7 +432,7 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
   issued.set(candidate, { source: JSON.stringify(blueprint), floorFeet: blueprint.walkable.map(toWorld),
     inputs: { site, catalog, blueprint: structuredClone(blueprint),
     canonicalId, pose:structuredClone(pose), approach:structuredClone(approach), reservedAt, deferredRoad: structuredClone(deferredRoad), knownEmptyOwners:[...knownEmptyOwners], prestige, pavedRoute, approachFill:structuredClone(requestedApproachFill), sharedYardEdge },
-    derivedApproachFill, mountedApproach: JSON.stringify([mountedApproach]), approachFill: JSON.stringify(candidate.approachFill), deferredRoad: structuredClone(deferredRoad),
+    derivedApproachFill, recessLanding: JSON.stringify(recessLanding), mountedApproach: JSON.stringify([mountedApproach]), approachFill: JSON.stringify(candidate.approachFill), deferredRoad: structuredClone(deferredRoad),
     plan: JSON.stringify(plan), cuts: JSON.stringify([...cuts.values()]), volume: JSON.stringify(volume),
     sharedYardEdge: JSON.stringify(sharedEdge), setback });
   return {ok:true,mode:'hillside',baseline,candidate,cutCells:cuts.size,cutColumns:depthByColumn.size,
@@ -402,6 +463,7 @@ export function readHillsideTerrainPlan(candidate) {
     cuts: JSON.parse(proof.cuts),
     foundation: JSON.parse(proof.plan).foundation,
     ...(proof.derivedApproachFill && { derivedApproachFill: JSON.parse(proof.approachFill) }),
+    ...(proof.recessLanding && { recessLanding: JSON.parse(proof.recessLanding) }),
   };
 }
 
@@ -455,7 +517,8 @@ export function applyHillsideReceiver(candidate, world) {
       !same(fresh.candidate.plan, candidate.plan) || issued.get(fresh.candidate).cuts !== proof.cuts ||
       issued.get(fresh.candidate).volume !== proof.volume ||
       issued.get(fresh.candidate).approachFill !== proof.approachFill ||
-      issued.get(fresh.candidate).derivedApproachFill !== proof.derivedApproachFill)
+      issued.get(fresh.candidate).derivedApproachFill !== proof.derivedApproachFill ||
+      issued.get(fresh.candidate).recessLanding !== proof.recessLanding)
     return fail('stale-hillside');
   const cuts = JSON.parse(proof.cuts);
   for (const {at} of cuts) if (!world.set(...at, BLOCK.AIR)) return fail('hillside-write-refused',at);
