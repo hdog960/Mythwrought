@@ -27,6 +27,7 @@ import { isCombinedSeedAdmissionRefusal } from '../../src/manual-biomes/profile-
 import { worldSeedFromText } from '../../src/seeds.mjs';
 import { loadRegionalVillageCandidates } from './regional-village-candidates.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
+import { verifyMountedCohortServices } from './mounted-cohort-services.mjs';
 
 const [output, biome = 'desert', limitText = '2', cohortStartText = '0', populationFlag, ...flags] = process.argv.slice(2);
 const limit = Number(limitText), cohortStart = Number(cohortStartText);
@@ -414,8 +415,8 @@ for (const seed of seeds) {
           const useProductionServices = (useProduction && production.acceptsSite(site)) || (classification === 'village' && regionalCandidate);
           let mountedServices;
           if (useProductionServices) {
-            const { homes: verifiedHomes, ...services } = await production.verifyServices(reopened.world, site, stage.plots,
-              proposal.plots, { includeHomes: true });
+            const { homes: verifiedHomes, ...services } = await verifyMountedCohortServices(production,
+              reopened.world, site, stage, proposal.plots);
             homes = verifiedHomes;
             mountedServices = services;
           } else {
