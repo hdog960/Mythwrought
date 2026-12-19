@@ -1,0 +1,418 @@
+{
+  "scope": "Exact original Village plot and physical section diagnosis. Independent early-screen native layout probe. No installed, ordinary approach, generated settlement acceptance or catalog admission.",
+  "checkpoint": "782cf32b",
+  "seed": -1763390187,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:-1763390187:0:-2",
+    "classification": "village",
+    "biome": "desert",
+    "center": [
+      439,
+      11,
+      -1158
+    ],
+    "radius": 16,
+    "minY": 7,
+    "maxY": 13,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      258,
+      260,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "priorReport": {
+    "path": "ordinary-desert-neg1763390187-v1241-nearby-village-layout-refusal.json.gz",
+    "blob": "07e80e743b029f86b72c3e0f3c303e4f201740ec",
+    "wallMilliseconds": 61269,
+    "geometryReads": 63,
+    "failedMaterializations": 9
+  },
+  "frozenSources": {
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+    "sourceReads": {
+      "d25447b32e16a831becee57eca5aa771af06ea8a60ade5dd6deb7613389c7cb3": "assets/civilization/ordinary-desert-production/housing/d25447b32e16a831becee57eca5aa771af06ea8a60ade5dd6deb7613389c7cb3.json.gz",
+      "62f4d20c7d167e1000331b68c227dca707a8a03af9fc05af2cdc9cca864298be": "assets/civilization/negative1247-v55-western-desert-town/62f4d20c7d167e1000331b68c227dca707a8a03af9fc05af2cdc9cca864298be.json.gz",
+      "dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b": "assets/civilization/seed27051-desert-village/dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b.json.gz",
+      "11266ba0d7921545e0c7caf0a5ed0b17307784a3ae0ad364fb604d0ef85a8152": "assets/civilization/negative1247-v55-eastern-desert-town/11266ba0d7921545e0c7caf0a5ed0b17307784a3ae0ad364fb604d0ef85a8152.json.gz",
+      "22bdbfbc2fda1ab3dfe0ed42b2fc4235bf905f229c3569d2b577dcfabf5d48dd": "assets/civilization/ordinary-desert-production/housing/22bdbfbc2fda1ab3dfe0ed42b2fc4235bf905f229c3569d2b577dcfabf5d48dd.json.gz",
+      "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd": "assets/civilization/negative1247-v55-western-desert-town/f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd.json.gz",
+      "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4": "assets/civilization/negative1247-v55-western-desert-town/912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4.json.gz",
+      "72bdc34f6beb7c4d0818273fb75b20e395ab24ae247c2a84eb2308bf5ab60b40": "assets/civilization/ordinary-desert-production/housing/72bdc34f6beb7c4d0818273fb75b20e395ab24ae247c2a84eb2308bf5ab60b40.json.gz",
+      "97bafe3d3fdb742940e197039d82b7cbf6887a6731cbc84fd02ef7b06ec4b8b3": "assets/civilization/ordinary-desert-production/housing/97bafe3d3fdb742940e197039d82b7cbf6887a6731cbc84fd02ef7b06ec4b8b3.json.gz"
+    }
+  },
+  "finding": "All failed sections are ordinary section 0. Four original roof poses fail independently and do not share a physical section with another building's roof. Each strict interior stream alone exceeds the 24,000 input budget. Translating the exact approved poses to other native candidate alignments can clear that budget by sharing the original geometry among existing physical owners.",
+  "caps": {
+    "roofInputs": 24000,
+    "roofVertices": 12000,
+    "roofBytes": 432000,
+    "seedRoofCells": 4096
+  },
+  "refusedPoses": [
+    {
+      "id": "r1:house:desert:small:001",
+      "sourceVersion": "d25447b32e16a831becee57eca5aa771af06ea8a60ade5dd6deb7613389c7cb3",
+      "origin": [
+        417,
+        8,
+        -1163
+      ],
+      "turns": 0,
+      "cells": 174,
+      "totalSections": 1,
+      "level": [
+        13,
+        14
+      ],
+      "failures": [
+        {
+          "section": "26,-73,0",
+          "outcome": "section-budget-refused",
+          "cells": 174,
+          "sourceRows": {
+            "pack3:024": 132,
+            "pack3:070": 42
+          },
+          "owners": {
+            "r1:house:desert:small:001": 174
+          },
+          "plain": {
+            "raw": 56700,
+            "vertices": 37800,
+            "bytes": 1474200
+          },
+          "compact": {
+            "raw": 53808,
+            "vertices": 21168,
+            "bytes": 869664
+          },
+          "strictInteriorRaw": 38124
+        }
+      ]
+    },
+    {
+      "id": "r1:house:desert:small:003",
+      "sourceVersion": "22bdbfbc2fda1ab3dfe0ed42b2fc4235bf905f229c3569d2b577dcfabf5d48dd",
+      "origin": [
+        367,
+        10,
+        -1055
+      ],
+      "turns": 0,
+      "cells": 306,
+      "totalSections": 4,
+      "level": [
+        15,
+        15
+      ],
+      "failures": [
+        {
+          "section": "23,-66,0",
+          "outcome": "section-budget-refused",
+          "cells": 240,
+          "sourceRows": {
+            "pack3:024": 240
+          },
+          "owners": {
+            "r1:house:desert:small:003": 240
+          },
+          "plain": {
+            "raw": 70560,
+            "vertices": 47040,
+            "bytes": 1834560
+          },
+          "compact": {
+            "raw": 65172,
+            "vertices": 16800,
+            "bytes": 735144
+          },
+          "strictInteriorRaw": 43200
+        }
+      ]
+    },
+    {
+      "id": "r1:house:desert:small:002",
+      "sourceVersion": "72bdc34f6beb7c4d0818273fb75b20e395ab24ae247c2a84eb2308bf5ab60b40",
+      "origin": [
+        415,
+        9,
+        -1165
+      ],
+      "turns": 0,
+      "cells": 240,
+      "totalSections": 4,
+      "level": [
+        14,
+        14
+      ],
+      "failures": [
+        {
+          "section": "26,-73,0",
+          "outcome": "section-budget-refused",
+          "cells": 195,
+          "sourceRows": {
+            "pack3:024": 195
+          },
+          "owners": {
+            "r1:house:desert:small:002": 195
+          },
+          "plain": {
+            "raw": 57330,
+            "vertices": 38220,
+            "bytes": 1490580
+          },
+          "compact": {
+            "raw": 52986,
+            "vertices": 13650,
+            "bytes": 597372
+          },
+          "strictInteriorRaw": 35100
+        }
+      ]
+    },
+    {
+      "id": "r1:house:desert:small:006",
+      "sourceVersion": "97bafe3d3fdb742940e197039d82b7cbf6887a6731cbc84fd02ef7b06ec4b8b3",
+      "origin": [
+        381,
+        11,
+        -1167
+      ],
+      "turns": 0,
+      "cells": 399,
+      "totalSections": 6,
+      "level": [
+        16,
+        18
+      ],
+      "failures": [
+        {
+          "section": "24,-73,0",
+          "outcome": "section-budget-refused",
+          "cells": 240,
+          "sourceRows": {
+            "pack3:024": 240
+          },
+          "owners": {
+            "r1:house:desert:small:006": 240
+          },
+          "plain": {
+            "raw": 70560,
+            "vertices": 47040,
+            "bytes": 1834560
+          },
+          "compact": {
+            "raw": 65820,
+            "vertices": 16800,
+            "bytes": 736440
+          },
+          "strictInteriorRaw": 43200
+        }
+      ]
+    }
+  ],
+  "perArchivedRoadLayout": [
+    {
+      "layoutIndex": 0,
+      "roofCells": 480,
+      "sections": 5,
+      "failedSections": [
+        "26,-73,0",
+        "23,-66,0"
+      ]
+    },
+    {
+      "layoutIndex": 1,
+      "roofCells": 480,
+      "sections": 5,
+      "failedSections": [
+        "26,-73,0",
+        "23,-66,0"
+      ]
+    },
+    {
+      "layoutIndex": 2,
+      "roofCells": 546,
+      "sections": 8,
+      "failedSections": [
+        "26,-73,0",
+        "23,-66,0"
+      ]
+    },
+    {
+      "layoutIndex": 3,
+      "roofCells": 546,
+      "sections": 8,
+      "failedSections": [
+        "26,-73,0",
+        "23,-66,0"
+      ]
+    },
+    {
+      "layoutIndex": 4,
+      "roofCells": 546,
+      "sections": 8,
+      "failedSections": [
+        "26,-73,0",
+        "23,-66,0"
+      ]
+    },
+    {
+      "layoutIndex": 5,
+      "roofCells": 546,
+      "sections": 8,
+      "failedSections": [
+        "26,-73,0",
+        "23,-66,0"
+      ]
+    },
+    {
+      "layoutIndex": 6,
+      "roofCells": 546,
+      "sections": 8,
+      "failedSections": [
+        "26,-73,0",
+        "23,-66,0"
+      ]
+    },
+    {
+      "layoutIndex": 7,
+      "roofCells": 546,
+      "sections": 8,
+      "failedSections": [
+        "26,-73,0",
+        "23,-66,0"
+      ]
+    },
+    {
+      "layoutIndex": 8,
+      "roofCells": 639,
+      "sections": 8,
+      "failedSections": [
+        "26,-73,0",
+        "24,-73,0"
+      ]
+    },
+    {
+      "layoutIndex": 9,
+      "roofCells": 639,
+      "sections": 8,
+      "failedSections": [
+        "26,-73,0",
+        "24,-73,0"
+      ]
+    }
+  ],
+  "initialNativeScreen": {
+    "basis": "One isolated early-screen probe using the existing shared roof pose screen while preserving the original foundation ranking. Independent repeated startup and shared-host conditions limit wall-time comparison.",
+    "command": "node tools/civilization/audit-ordinary-village-cohort.mjs <OUTPUT> desert 1 0 --production --class=village --count=7 --seed=-1763390187 --region=0,-2",
+    "experiment": "In the tool only, use createHearthRoofScreen when the existing screenPoses condition or useProduction holds. The temporary tool change was removed.",
+    "report": "docs/developer-checkpoints/evidence/2026-12-14/ordinary-desert-neg1763390187-roof-screen-native.json.gz",
+    "screenedPoseRefusals": 85,
+    "sha256": "819dad75c773393a6b622e0f884ddc1e3b594365db13c19ca84a78bae511a478",
+    "byteLength": 658690,
+    "state": "native-draft",
+    "layout": [
+      {
+        "canonicalId": "r1:house:desert:small:001",
+        "sourceVersion": "d25447b32e16a831becee57eca5aa771af06ea8a60ade5dd6deb7613389c7cb3",
+        "origin": [
+          413,
+          8,
+          -1159
+        ],
+        "turns": 0,
+        "foundationCells": 38
+      },
+      {
+        "canonicalId": "r1:farm-barn:desert:medium:001",
+        "sourceVersion": "62f4d20c7d167e1000331b68c227dca707a8a03af9fc05af2cdc9cca864298be",
+        "origin": [
+          445,
+          14,
+          -1196
+        ],
+        "turns": 0,
+        "foundationCells": 844
+      },
+      {
+        "canonicalId": "r2:butcher:desert:small:01",
+        "sourceVersion": "dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b",
+        "origin": [
+          369,
+          8,
+          -1137
+        ],
+        "turns": 1,
+        "foundationCells": 1069
+      },
+      {
+        "canonicalId": "r1:inn:desert:small:003",
+        "sourceVersion": "11266ba0d7921545e0c7caf0a5ed0b17307784a3ae0ad364fb604d0ef85a8152",
+        "origin": [
+          390,
+          11,
+          -1084
+        ],
+        "turns": 0,
+        "foundationCells": 2509
+      },
+      {
+        "canonicalId": "r1:house:desert:small:003",
+        "sourceVersion": "22bdbfbc2fda1ab3dfe0ed42b2fc4235bf905f229c3569d2b577dcfabf5d48dd",
+        "origin": [
+          359,
+          11,
+          -1049
+        ],
+        "turns": 0,
+        "foundationCells": 477
+      },
+      {
+        "canonicalId": "r1:house:desert:medium:018",
+        "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+        "origin": [
+          570,
+          9,
+          -1225
+        ],
+        "turns": 3,
+        "foundationCells": 1458
+      },
+      {
+        "canonicalId": "r1:house:desert:medium:011",
+        "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+        "origin": [
+          498,
+          12,
+          -1177
+        ],
+        "turns": 2,
+        "foundationCells": 2138
+      }
+    ],
+    "services": {
+      "ok": true,
+      "beds": 8,
+      "minimumResidents": 8,
+      "missing": []
+    },
+    "homes": 8,
+    "roadLengths": [
+      55,
+      43,
+      76,
+      78,
+      149,
+      114
+    ],
+    "placementSha256": "01a08bf39a933fff01097bdf98e9535b5f48eec2e381b8b2508cd3a3db752dbd",
+    "pavingSha256": "d501f871cf97ba867fe6daf1ae17db17d8c9b80a7c4c7db83bbf2cb8a8c1a1a2",
+    "milliseconds": 43964,
+    "geometryReads": 13
+  }
+}

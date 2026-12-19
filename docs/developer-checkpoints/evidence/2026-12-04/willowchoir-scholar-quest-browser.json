@@ -1,0 +1,170 @@
+{
+  "release": "20261204-willowchoir-scholar-quest-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 2026,
+  "generator": "mythwrought-world-ascension-v41",
+  "site": "civ:surface-v1:2026:-3:-2",
+  "classification": "city",
+  "placementSha256": "d45e384446b3b684e17f381d09e64f7e15b63df8e8e35a3db0802fe43988c232",
+  "receipt": 1,
+  "door": [
+    -1937,
+    12,
+    -1088
+  ],
+  "residence": {
+    "digest": "deccda23af1dcfb31c87411885cfec3fa8099122d45ec54337a82229c324a9e6",
+    "door": [
+      -1976,
+      9,
+      -1083
+    ],
+    "receipts": [
+      1,
+      2
+    ],
+    "predecessorReceiptExact": true
+  },
+  "street": {
+    "digest": "ca7e6a5c88255bd8e8983738e0dc07c87fcbf3b36984dbb13eaf889e30b38700",
+    "cell": [
+      -1938,
+      9,
+      -1094
+    ],
+    "count": 43,
+    "receipt": 3
+  },
+  "coldCobbleWalk": true,
+  "earlierReceiptsExact": true,
+  "temple": {
+    "id": "r2:temple:temperate:medium:03",
+    "digest": "ff6dcc3d32005e47905e3dee38d4e4f3957b4e98ab1a810994c97caa29e0096d",
+    "doors": [
+      [
+        -1986,
+        10,
+        -1169
+      ],
+      [
+        -1986,
+        10,
+        -1170
+      ]
+    ],
+    "receipts": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "exactEarlierReceipts": true
+  },
+  "coldTempleEntranceWalks": true,
+  "civicQuest": {
+    "offer": {
+      "id": "citizen:hillwood:2026:scholar",
+      "registrationRevision": 1,
+      "placementRevision": 2,
+      "intent": "study",
+      "restored": false,
+      "actor": {
+        "id": "mob-1ka-2",
+        "position": [
+          -1974.5735192249617,
+          9,
+          -1070.5923582328378
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "visit": {
+      "canonicalId": "r2:temple:temperate:medium:03",
+      "sourceVersion": "16259cb8eaec4bde7cd79514cdc84834598558cb212c953bc23463051d9aad72",
+      "placementDigest": "ff6dcc3d32005e47905e3dee38d4e4f3957b4e98ab1a810994c97caa29e0096d",
+      "sourceRevision": 0,
+      "point": [
+        -1957,
+        10,
+        -1162
+      ]
+    },
+    "reported": {
+      "id": "citizen:hillwood:2026:scholar",
+      "registrationRevision": 1,
+      "placementRevision": 2,
+      "intent": "study",
+      "restored": false,
+      "actor": {
+        "id": "mob-1ka-2",
+        "position": [
+          -1974.5735192249617,
+          9,
+          -1070.5923582328378
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "shrineReceipt": {
+      "revision": 1,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "divinity-discovery",
+        "sourceRevision": "terrain:0",
+        "attemptId": "civ:willowchoir-altar-visit",
+        "expectedRevision": 0,
+        "evidence": "{\"canonicalId\":\"r2:temple:temperate:medium:03\",\"sourceVersion\":\"16259cb8eaec4bde7cd79514cdc84834598558cb212c953bc23463051d9aad72\",\"placementDigest\":\"ff6dcc3d32005e47905e3dee38d4e4f3957b4e98ab1a810994c97caa29e0096d\",\"sourceRevision\":0,\"point\":[-1957,10,-1162]}"
+      },
+      "claim": "civ:willowchoir-altar-visit",
+      "outcome": "{\"locationId\":\"r2:temple:temperate:medium:03\",\"covenant\":\"divinity:covenant:wandering-light\",\"reason\":\"discovered\"}"
+    },
+    "receipts": [
+      {
+        "revision": 1,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "adventure:quest:accept",
+          "attemptId": "discovery:quest:willowchoir-visit",
+          "sourceRevision": "6",
+          "evidence": "{\"providerId\":\"citizen:hillwood:2026:scholar\",\"registrationRevision\":1,\"placementRevision\":2,\"questId\":\"discovery:quest:willowchoir-visit\"}",
+          "expectedRevision": 0
+        },
+        "claim": "discovery:quest:willowchoir-visit",
+        "outcome": "{\"kind\":\"adventure-quest-accept\",\"questId\":\"discovery:quest:willowchoir-visit\",\"providerId\":\"citizen:hillwood:2026:scholar\"}"
+      },
+      {
+        "revision": 2,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "adventure:willowchoir:inscription",
+          "attemptId": "civ:willowchoir-altar-visit",
+          "sourceRevision": "0",
+          "evidence": "{\"templeReceipt\":{\"revision\":1,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"divinity-discovery\",\"sourceRevision\":\"terrain:0\",\"attemptId\":\"civ:willowchoir-altar-visit\",\"expectedRevision\":0,\"evidence\":\"{\\\"canonicalId\\\":\\\"r2:temple:temperate:medium:03\\\",\\\"sourceVersion\\\":\\\"16259cb8eaec4bde7cd79514cdc84834598558cb212c953bc23463051d9aad72\\\",\\\"placementDigest\\\":\\\"ff6dcc3d32005e47905e3dee38d4e4f3957b4e98ab1a810994c97caa29e0096d\\\",\\\"sourceRevision\\\":0,\\\"point\\\":[-1957,10,-1162]}\"},\"claim\":\"civ:willowchoir-altar-visit\",\"outcome\":\"{\\\"locationId\\\":\\\"r2:temple:temperate:medium:03\\\",\\\"covenant\\\":\\\"divinity:covenant:wandering-light\\\",\\\"reason\\\":\\\"discovered\\\"}\"},\"visit\":{\"canonicalId\":\"r2:temple:temperate:medium:03\",\"sourceVersion\":\"16259cb8eaec4bde7cd79514cdc84834598558cb212c953bc23463051d9aad72\",\"placementDigest\":\"ff6dcc3d32005e47905e3dee38d4e4f3957b4e98ab1a810994c97caa29e0096d\",\"sourceRevision\":0,\"point\":[-1957,10,-1162]}}",
+          "expectedRevision": 1
+        },
+        "claim": "civ:willowchoir-altar-visit",
+        "outcome": "{\"id\":\"civ:willowchoir-altar-visit\",\"revision\":2,\"scope\":{\"worldId\":\"world:2026\",\"profileId\":\"mythwrought-world-ascension-v41\",\"generation\":\"civ-host-fixture-willowchoir-quest\",\"actorId\":\"civ-builder\"},\"kind\":\"shrine-inscription-recorded\",\"sourceRef\":\"r2:temple:temperate:medium:03\",\"quantity\":1}"
+      },
+      {
+        "revision": 3,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "adventure:quest:complete",
+          "attemptId": "discovery:quest:willowchoir-visit:complete",
+          "sourceRevision": "8",
+          "evidence": "{\"providerId\":\"citizen:hillwood:2026:scholar\",\"registrationRevision\":1,\"placementRevision\":2,\"questId\":\"discovery:quest:willowchoir-visit\"}",
+          "expectedRevision": 2
+        },
+        "claim": "discovery:quest:willowchoir-visit:complete",
+        "outcome": "{\"kind\":\"adventure-quest-complete\",\"questId\":\"discovery:quest:willowchoir-visit\",\"providerId\":\"citizen:hillwood:2026:scholar\"}"
+      }
+    ],
+    "awayRefused": true,
+    "exactColdQuest": true,
+    "originalPlacementReceipts": true
+  },
+  "coldNativeAccess": true,
+  "exactWorldAndOrdinarySlotPreserved": true
+}

@@ -1,0 +1,66 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v97-windfold-renewal",
+  "site": [
+    272,
+    144,
+    272
+  ],
+  "browser": "159.0.8154.58",
+  "errors": [],
+  "build": "20261212-green-return-rc3",
+  "stage": "observe original native renewal for veilreach:tree:needlewalk-fork-cedar",
+  "greenReturn": {
+    "receipt": {
+      "revision": 1,
+      "request": {
+        "actorId": "player:veilreach",
+        "source": "adventure:achievement:claim",
+        "attemptId": "veilreach:achievement:green-return",
+        "expectedRevision": 0,
+        "sourceRevision": "frontier-tree-renewal:1797097293905.1797098733905.1797100173905",
+        "evidence": "{\"sourceGeneration\":\"frontier-tree-renewal\",\"sourceVersion\":\"celestial-frontier-forest-windfold-chain-v1\",\"trees\":[{\"id\":\"veilreach:tree:windcut-shelf-juniper\",\"root\":[261,167,263],\"sourceVersion\":\"celestial-frontier-forest-windfold-chain-v1\",\"harvestedAt\":1797092973905,\"renewedAt\":1797097293905},{\"id\":\"veilreach:tree:gleamstep-fan-pine\",\"root\":[297,176,504],\"sourceVersion\":\"celestial-frontier-forest-windfold-chain-v1\",\"harvestedAt\":1797092973905,\"renewedAt\":1797098733905},{\"id\":\"veilreach:tree:needlewalk-fork-cedar\",\"root\":[213,153,285],\"sourceVersion\":\"celestial-frontier-forest-windfold-chain-v1\",\"harvestedAt\":1797092973905,\"renewedAt\":1797100173905}],\"requirements\":[\"frontier-tree-renewal:veilreach:tree:windcut-shelf-juniper\",\"frontier-tree-renewal:veilreach:tree:gleamstep-fan-pine\",\"frontier-tree-renewal:veilreach:tree:needlewalk-fork-cedar\"]}"
+      },
+      "claim": "veilreach:achievement:green-return",
+      "outcome": "{\"sourceGeneration\":\"frontier-tree-renewal\",\"sourceVersion\":\"celestial-frontier-forest-windfold-chain-v1\",\"trees\":[{\"id\":\"veilreach:tree:windcut-shelf-juniper\",\"root\":[261,167,263],\"sourceVersion\":\"celestial-frontier-forest-windfold-chain-v1\",\"harvestedAt\":1797092973905,\"renewedAt\":1797097293905},{\"id\":\"veilreach:tree:gleamstep-fan-pine\",\"root\":[297,176,504],\"sourceVersion\":\"celestial-frontier-forest-windfold-chain-v1\",\"harvestedAt\":1797092973905,\"renewedAt\":1797098733905},{\"id\":\"veilreach:tree:needlewalk-fork-cedar\",\"root\":[213,153,285],\"sourceVersion\":\"celestial-frontier-forest-windfold-chain-v1\",\"harvestedAt\":1797092973905,\"renewedAt\":1797100173905}],\"requirements\":[\"frontier-tree-renewal:veilreach:tree:windcut-shelf-juniper\",\"frontier-tree-renewal:veilreach:tree:gleamstep-fan-pine\",\"frontier-tree-renewal:veilreach:tree:needlewalk-fork-cedar\"]}"
+    },
+    "renewals": [
+      {
+        "id": "veilreach:tree:windcut-shelf-juniper",
+        "root": [
+          261,
+          167,
+          263
+        ],
+        "sourceVersion": "celestial-frontier-forest-windfold-chain-v1",
+        "harvestedAt": 1797092973905,
+        "renewedAt": 1797097293905
+      },
+      {
+        "id": "veilreach:tree:gleamstep-fan-pine",
+        "root": [
+          297,
+          176,
+          504
+        ],
+        "sourceVersion": "celestial-frontier-forest-windfold-chain-v1",
+        "harvestedAt": 1797092973905,
+        "renewedAt": 1797098733905
+      },
+      {
+        "id": "veilreach:tree:needlewalk-fork-cedar",
+        "root": [
+          213,
+          153,
+          285
+        ],
+        "sourceVersion": "celestial-frontier-forest-windfold-chain-v1",
+        "harvestedAt": 1797092973905,
+        "renewedAt": 1797100173905
+      }
+    ],
+    "exactCold": true
+  },
+  "offline": true,
+  "pass": true
+}

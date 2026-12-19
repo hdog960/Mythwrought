@@ -1,0 +1,71 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:167826651:9:8",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "sourceFixture": "/home/claude/screeledge-prestige/pristine-source-stage.json",
+  "sourceSha256": "126c26356ca6e732def0d2ea722dfa4d94f3bccae68ab233c286e0756b5985a1",
+  "catalog": {
+    "index": "da22edc0a8649d957296b5f2e8097bd2669a8345abc88756518e51b5f7306abb",
+    "approvals": "91538ba7b51be6ebdff77bb8524707cc3ce41ca63f621054e2e55e980663d1cd",
+    "qualified": 213
+  },
+  "elapsedMs": 73414,
+  "unchangedSource": true,
+  "databaseReads": [
+    {
+      "name": "mythwrought-mountain-v8-isolated-v1:mythwrought-gameplay-transactions-v1",
+      "version": 1
+    }
+  ],
+  "geometryReads": 17,
+  "phases": {
+    "village-bearing-row": 385,
+    "plot-source": 97,
+    "plot": 6327,
+    "fallback-district": 8,
+    "alternate-layout": 8
+  },
+  "attemptedSites": [
+    {
+      "center": [
+        7372,
+        12,
+        6527
+      ],
+      "biome": "mountain",
+      "class": "village",
+      "accepted": true
+    }
+  ],
+  "preflightServices": [],
+  "state": "incomplete-settlement",
+  "refusal": {
+    "ok": false,
+    "state": "incomplete-settlement",
+    "plotsFound": 3,
+    "minimum": 8,
+    "site": {
+      "id": "civ:surface-v1:167826651:9:8",
+      "classification": "village",
+      "biome": "mountain",
+      "center": [
+        7372,
+        12,
+        6527
+      ],
+      "radius": 16,
+      "minY": 10,
+      "maxY": 16,
+      "bearingSamples": 23,
+      "surfaceMaterials": [
+        502,
+        503,
+        504,
+        505
+      ],
+      "waterSamples": 0
+    }
+  }
+}

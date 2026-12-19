@@ -1,0 +1,47 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v87-gantry-yard",
+  "ancientCell": [
+    553,
+    144,
+    625
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-ancient-materials-rc1",
+  "pass": true,
+  "bareHandRefused": true,
+  "cutstonePreserved": true,
+  "liveInventory": true,
+  "wedge": {
+    "revision": 7,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "artifice:recipe:bound-wedge",
+      "attemptId": "a75a3b90-9141-4ad9-bd9e-ac6259cabd2d",
+      "expectedRevision": 6,
+      "sourceRevision": "6",
+      "evidence": "{\"elapsedTicks\":16,\"worldRevision\":7,\"pose\":[278.5,164.99999004424134,529.5]}"
+    },
+    "claim": "craft:a75a3b90-9141-4ad9-bd9e-ac6259cabd2d",
+    "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:bound-wedge\",\"ingredients\":[{\"itemId\":\"artifice:material:flint-shard\",\"quantity\":3},{\"itemId\":\"artifice:material:dry-twig\",\"quantity\":1},{\"itemId\":\"artifice:material:plant-fiber\",\"quantity\":2}],\"outputs\":[{\"itemId\":\"artifice:tool:bound-wedge\",\"quantity\":1}],\"inventoryRevision\":7}"
+  },
+  "sample": {
+    "revision": 8,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "harvest:mining:cradle-gantry-pin",
+      "attemptId": "cradle-gantry-pin:553:144:625:1",
+      "sourceRevision": "8",
+      "expectedRevision": 7,
+      "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v87-gantry-yard\",\"actor\":\"civ-builder\",\"attempt\":\"cradle-gantry-pin:553:144:625:1\",\"source\":\"harvest:mining:cradle-gantry-pin\",\"kind\":\"mining\",\"cell\":[553,144,625],\"expectedRevision\":8,\"outcome\":\"mining-request\"},\"time\":1797099876066}"
+    },
+    "claim": "cradle-gantry-pin:553:144:625:1",
+    "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[553,144,625],\"itemId\":\"artifice:material:frontier-cradle-gantry-pin\",\"quantity\":1}"
+  },
+  "awarded": null,
+  "digest": [
+    "9d89760c5704ae7f9686a511a098ad2846cbad3250a962788bdcccf7866dba66"
+  ],
+  "exactOfflineRecovery": true
+}

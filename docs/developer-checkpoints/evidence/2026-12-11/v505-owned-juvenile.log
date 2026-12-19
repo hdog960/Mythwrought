@@ -1,0 +1,27 @@
+✔ live breeding authorizes both parents and verifies the offspring and cooldown together (307.926004ms)
+✔ live integrated catalog has exactly 20 passive and 20 hostile authored 3D meshes (5.592452ms)
+✔ an aimed tamed animal receives an order without changing a nearby bonded companion (205.870315ms)
+✔ all 40 authored creatures have at least one actually reachable V6/cave habitat (0.34709ms)
+✔ live session uses independent checksummed sidecar without modifying schema-1 world (0.723183ms)
+✔ damaged companion or mob sidecar fails closed without rewriting existing data (4.838606ms)
+✔ unified V6/Cave biome adapter preserves five source biome identities (0.67658ms)
+✔ creature occupancy uses original surface section 0 and exact offset deep sections (0.67054ms)
+✔ ranged hostile attack visuals use original GPU mesh, never invisible damage (0.303229ms)
+✔ live creature sightline respects real Pack 5 authoritative shape raycast (22.526888ms)
+✔ actual-game creature commands are safe without eligible tame, mount, breed or pet (0.635711ms)
+✔ cave-specific creature roster cannot overwrite ordinary world of same seed (0.63665ms)
+✔ original voxel gameplay tames, mounts, steers and safely reloads a real horse (108.029403ms)
+✔ tamed horse survives unloaded chunks beyond six-second ecology GC and restores exact ownership (91.459516ms)
+✔ a versioned mob snapshot restores identities, companions and tames without writing world saves (387.079471ms)
+✔ bad version, damaged bytes and duplicate identities are rejected atomically (195.481642ms)
+✔ restored bodies stay dormant when their chunk is not currently resident (396.073352ms)
+✔ a breeding cooldown survives the original roster save and keeps its remaining time (119.546246ms)
+✔ future host view requires ready biome, sky and depth data and filters objects (156.939205ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3324.588312

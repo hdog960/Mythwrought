@@ -1,0 +1,98 @@
+{
+  "scope": {
+    "seed": 17666723,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:17666723:-1:-1",
+    "clearing": 2,
+    "center": [
+      -292,
+      7,
+      -267
+    ]
+  },
+  "productionCatalog": "6999b124",
+  "prior": {
+    "file": "ordinary-enchanted-forest-v1166-east-eight-plot-native.json",
+    "sha256": "b49aff3f51ec05a9bfaf8d492618374cb03b62146af331c4341af07b69745bac",
+    "actualPlots": 6,
+    "catalogVersions": 142
+  },
+  "terrain": {
+    "file": "ordinary-eastern-forest-v1235-eight-production-native.json.gz",
+    "sha256": "d51ce093447601d748f9941c57f734e2afac622779a9fd0ddae84299111e81cc",
+    "command": "node tools/civilization/audit-ordinary-village-cohort.mjs <NEW_JSON> enchanted-forest 1 0 --production --count=8 --seed=17666723 --region=-1,-1 --forest-clearing=2 --forest-district-search",
+    "plots": 7,
+    "requiredPlots": 8,
+    "plannedBeds": 6,
+    "requiredBeds": 8,
+    "requiredRolesPresent": true,
+    "nativeMilliseconds": 59124,
+    "geometryReads": 22,
+    "nativeDraftPassed": false
+  },
+  "affordableHousing": {
+    "file": "ordinary-eastern-forest-v1235-two-bed-housing-native.json.gz",
+    "sha256": "5f1a56631e4a7ed0d446a1b856bae5ae924a2f80ea8fc51b87f38488f1463eda",
+    "held": {
+      "file": "ordinary-eastern-forest-v1235-held-lot-bounds.json",
+      "sha256": "9c73abd5388dd217a75786cd7c63ee4e4f0345570b9d489c81a1a392d307071c"
+    },
+    "preload": {
+      "file": "ordinary-eastern-forest-v1235-held-lot-preload.mjs",
+      "sha256": "656caf3bad6479d76e1174d4a84ef514918f900425a87411213d7a2177654278"
+    },
+    "authenticatedTransfers": 3,
+    "archiveReads": 0,
+    "candidates": [
+      {
+        "canonicalId": "r1:house:enchanted-forest:small:009",
+        "sourceVersion": "032d3f429501d2ba8df280fb709875d8fc61698d85f6c9d4a109bb9359914084",
+        "centers": 0,
+        "attempts": 0,
+        "refusals": {}
+      },
+      {
+        "canonicalId": "r1:house:enchanted-forest:small:017",
+        "sourceVersion": "4a78f3e28936382355f265443aeaad393f6fdf2393e5acbef282432383de43b5",
+        "centers": 1,
+        "attempts": 1089,
+        "refusals": {
+          "surface-rise": 4,
+          "plot-surface": 1085
+        }
+      },
+      {
+        "canonicalId": "r1:house:enchanted-forest:small:018",
+        "sourceVersion": "5410736db91b850ae0039d2188af1dcaa6d402a0f969739868eb0d7f4ee118ab",
+        "centers": 0,
+        "attempts": 0,
+        "refusals": {}
+      }
+    ],
+    "exactRoomProof": "docs/developer-checkpoints/evidence/2026-12-13/ordinary-residential-family-native-01.json.gz",
+    "setup": "Decode the exact room proof, copy all three exact approved housing versions to the transfer directory and set MYTHWROUGHT_FOREST_HELD_BOUNDS to the held-lot bounds JSON.",
+    "command": "node --import <PRELOAD_FILE_URI> tools/civilization/audit-original-city-service-terrain.mjs <PINNED_BUILDER> <NEW_JSON> 17666723 mythwrought-world-ascension-v120 -1,-1 --village-site=2 --village-homes=<DECODED_ROOM_PROOF> --geometry-directory=<APPROVED_HOUSING_PAYLOADS> r1:house:enchanted-forest:small:009 r1:house:enchanted-forest:small:017 r1:house:enchanted-forest:small:018"
+  },
+  "approach": {
+    "file": "ordinary-eastern-forest-v1235-approach-native.json.gz",
+    "sha256": "7842300f9e08d2c0593719445fe010039301270e021f03b7291368aec5135d34",
+    "positions": 191,
+    "routeSha256": "b5ccfa561ea9657d6def00c91c9f7ad6f636a21b12a2e951d80cf4d5a90087c9",
+    "forward": {
+      "ok": true,
+      "frames": 4071,
+      "reached": 191,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 4166,
+      "reached": 191,
+      "reason": null
+    },
+    "exactUntouchedTerrainAndPack2": true,
+    "command": "node tools/civilization/audit-ordinary-surface-route.mjs <NEW_JSON> --generator=mythwrought-world-ascension-v120 civ:surface-v1:17666723:-1:-1 2",
+    "next": "Pass the exact route as PRIOR_ROUTE to audit-ordinary-surface-route.mjs only after the full native Village draft qualifies. Use the native draft and exact paved stage with audit-ordinary-desert-village-journey.mjs for all service legs."
+  },
+  "noInstalledAcceptance": true
+}

@@ -1,0 +1,626 @@
+import { MANUAL14_EXPANDED_MAX_ROWS } from '../builder-assets/manual14-expanded-documents.mjs';
+import { createManual14ExpandedBridge, createManual14SavedBridge, MANUAL14_MAX_CELLS,
+  prepareManual14MasonryRecovery } from '../builder-assets/manual14-layer.mjs';
+import { manual14ExpandedKeys, openManual14ExpandedStore, prepareManual14Expansion,
+  readManual14ConstructionFence } from '../builder-assets/manual14-expanded-store.mjs';
+import { Manual14ChunkBudgetExceeded, meshManual14Chunk } from '../builder-assets/manual14-mesh.mjs';
+import { composeIndexedTransparentStream } from '../indexed-transparent-stream.mjs';
+import { createPack3LiveBridge, pack3OverlayKey } from '../builder-assets/pack3-live.mjs';
+import { PACK3_RUNTIME_LIMIT } from '../builder-assets/pack3-runtime.mjs';
+import { openM2World, planM2WorldChoice, saveM2World } from '../manual-biomes/m2-runtime-bridge.mjs';
+import { pack2WaterSectionVertices } from '../pack2-integration.mjs';
+import { createPack5LiveAdapter } from '../pack5-integration/live-adapter.mjs';
+import { PACK5_BUILDER_MAX_INSTANCES, PACK5_FIRED_BRICK } from '../pack5-integration/construction-layer.mjs';
+import { combineTerrainVertices, composeTerrainMesh } from '../terrain-mesh-composition.mjs';
+import { BLOCK, CHUNK_SIZE, chunkCoord, meshChunk, worldKey } from '../voxel.mjs';
+import { physicalCellY, runtimeMeshKey, runtimeSectionForY } from '../world-height.mjs';
+import { UpperTerrainBudgetExceeded, validateUpperSectionGeometry } from '../world-height-budget.mjs';
+import { createHearthRoofScreen, housePositions, placeHouse, placeHouses, validateHearthManual14Budget } from './hearth-materializer.mjs';
+import { originalBlacksmithHearthPlacements } from './original-blacksmith-hearth.mjs';
+import { openManual14ConstructionWorldStorage } from './manual14-construction-world-storage.mjs';
+import { isOriginalInstitutionBlueprint, originalInstitutionPlacement } from './original-institution.mjs';
+import { isOriginalMountainMarket, prepareOriginalMountainMarket } from './original-mountain-market.mjs';
+import { readOriginalWallDoors } from './original-wall-gate-assemblies.mjs';
+import { draftVillagePlacementStorage, readVillagePlacementSave } from './placement-save-repair.mjs';
+import { encodeVillagePlacementStage, openVillagePlacementStage } from './placement-stage.mjs';
+import { SettlementLayoutRefusal } from './settlement-fit.mjs';
+import { entranceCutWithinPlan, inSettlementSiteRegion, maxSettlementEntranceCuts } from './settlement-entrance-cuts.mjs';
+import { maxSettlementFootingFills } from './settlement-footing-fills.mjs';
+import { footprintCutsWithinPlan, maxSettlementFootprintCuts } from './settlement-footprint-cuts.mjs';
+import { applyHillsideReceiver, conflictsWithHillside, hillsideDeferredRoad, matchesHillsideSource, verifyMountedHillsideReceiver } from './settlement-hillside.mjs';
+import { inspectSettlementVegetation, inspectTerrainPreparationCell } from './terrain-preparation-protection.mjs';
+import { placeVillageTrade, tradeNativeMaterialOverrides, tradePlacementTransform } from './trade-materializer.mjs';
+import { prepareCityRoadPlacement, prepareTownRoadPlacement, prepareVillageRoadPlacement } from './road-placement.mjs';
+
+export const hearthUsesPack3 = ({ overlay }) => overlay.staticPlacements.some(cell => cell.asset.startsWith('pack3:'));
+
+const bearings = ['north', 'east', 'south', 'west'];
+const wallMaterials = new Set(['builtin:stone', 'builtin:wood', 'pack2:017', 'pack4:035']);
+export const isOriginalModuleBlueprint = blueprint => /^r3[ab]?:/.test(blueprint.id) &&
+  blueprint.envelope && Array.isArray(blueprint.modules);
+
+function originalWallAcceptsMaterial(blueprint, asset) {
+  return blueprint.gateAssemblies ? wallMaterials.has(asset) :
+    /^(?:builtin:(?:stone|wood)|biome130:\d{3}|pack[1-4]:\d{3})$/.test(asset);
+}
+
+function originalWallPlot(blueprint, plan) {
+  const { x, y, z, width, height, depth } = blueprint.envelope;
+  const dimensions = [width, height, depth];
+  if (blueprint.id !== plan.canonicalId || !plan.ok || x !== 0 || y !== 0 || z !== 0 ||
+      ![0, 1, 2, 3].includes(plan.turns) || !dimensions.every(value => Number.isSafeInteger(value) && value > 0))
+    throw Error('Original wall requires its verified placement plan');
+  const at = tradePlacementTransform({ extents: { x: width, z: depth } }, plan);
+  const inEnvelope = cell => cell.length === 3 && cell.every((value, axis) =>
+    Number.isSafeInteger(value) && value >= 0 && value < dimensions[axis]);
+  const anchors = blueprint.openings.flatMap(opening => {
+    const bearing = bearings.indexOf(opening.facing);
+    if (bearing < 0 || !Number.isSafeInteger(opening.width) || opening.width <= 0)
+      throw Error('Original wall opening has invalid geometry');
+    const acrossX = bearing % 2 === 0;
+    return Array.from({ length: opening.width }, (_, lane) => ({
+      openingId: opening.id,
+      at: at([opening.x + (acrossX ? lane : 0), opening.y, opening.z + (acrossX ? 0 : lane)]),
+      facing: bearings[(bearing + plan.turns) % bearings.length],
+    }));
+  });
+  if (plan.entrances.length !== anchors.length || anchors.some((anchor, index) => {
+    const entrance = plan.entrances[index];
+    return entrance.openingId !== anchor.openingId || entrance.facing !== anchor.facing ||
+      entrance.road !== true || !anchor.at.every((value, axis) => value === entrance.at[axis]);
+  })) throw Error('Original wall entrances differ from the plan');
+
+  const doors = readOriginalWallDoors(blueprint);
+  const staticPlacements = blueprint.modules.flatMap(({ cells }) => cells.map(([x, y, z, asset, ...extra]) => {
+    const cell = [x, y, z];
+    if (extra.length || !inEnvelope(cell) || !originalWallAcceptsMaterial(blueprint, asset))
+      throw Error('Original wall cell needs a verified material and orientation: ' + asset);
+    return { at: cell, asset };
+  }));
+  return { overlay: { staticPlacements, doors }, at, writePack5: false };
+}
+
+// R3 module cells use the Builder's default orientation and the existing material owners.
+// The receiving catalog controls the source version and settlement admission.
+function originalModulePlot(blueprint, plan) {
+  const { x, y, z, width, height, depth } = blueprint.envelope;
+  if (blueprint.id !== plan.canonicalId || x !== 0 || y !== 0 || z !== 0 || plan.turns !== 0 ||
+      ![width, height, depth].every(value => Number.isSafeInteger(value) && value > 0))
+    throw Error('Original module placement requires the source pose');
+  const at = tradePlacementTransform({ extents: { x: width, z: depth } }, plan);
+  for (const entrance of plan.entrances) {
+    if (!blueprint.openings.some(({ x, y, z, facing }) =>
+      facing === entrance.facing && at([x, y, z]).every((value, axis) => value === entrance.at[axis])))
+      throw Error('Original module entrance differs from its plan');
+  }
+  return { overlay: { staticPlacements: originalModuleStaticPlacements(blueprint, plan.sourceVersion), doors: [] }, at };
+}
+
+// The original industry source leaves the Fired Brick course and yaw open.
+// Bind the existing Pack 5 construction default only for these original versions.
+const desertLumberyardBrickVersions = new Map([
+  ['r3:lumberyard:desert:small:4', '759d0d1f8b98a1e8ab17923785accdafffd4971d2aad53e8b78850ca28a9be38'],
+  ['r3:lumberyard:desert:medium:4', '5dc35cbe81887462046d770f04bb05e517427a40a3c7dc1a2a3dab662b38d24e'],
+]);
+
+export function originalModuleStaticPlacements(blueprint, sourceVersion) {
+  const { width, height, depth } = blueprint.envelope;
+  const brickVersion = desertLumberyardBrickVersions.get(blueprint.id);
+  const receivesBrick = brickVersion !== undefined && brickVersion === sourceVersion;
+  const staticPlacements = blueprint.modules.flatMap(({ role, cells }) => cells.map(([x, y, z, asset, authored, ...extra]) => {
+    const cell = [x, y, z];
+    const brick = receivesBrick && asset === PACK5_FIRED_BRICK && authored === undefined &&
+      (role === 'wall' || role === 'source finished stock reserve');
+    const anvil = blueprint.type === 'blacksmith' && asset === 'pack5:088' && blueprint.features?.some(feature =>
+      feature.name === 'anvil' && feature.assetRef === asset && feature.position.every((value, axis) => value === cell[axis]));
+    const registeredMaterial = /^(?:builtin:(?:stone|wood)|biome130:\d{3}|pack[1-4]:\d{3})$/.test(asset);
+    const declaredAnvil = asset === 'pack5:088' && blueprint.type === 'armorer' && authored?.variant === 'blackiron-horn' &&
+      blueprint.features?.some(feature => feature.assetRef === asset && feature.position.every((value, axis) => value === cell[axis]));
+    if (authored && (!bearings.includes(authored.orientation) || Object.keys(authored.state ?? {}).length ||
+        Object.keys(authored).some(key => !['orientation', 'state', 'variant'].includes(key))))
+      throw Error('Original module contains a physical state that requires a receiving contract: ' + asset);
+    if (extra.length || ![x, y, z].every(Number.isSafeInteger) ||
+        x < 0 || x >= width || y < 0 || y >= height || z < 0 || z >= depth || !(registeredMaterial || anvil || declaredAnvil || brick))
+      throw Error('Original module cell needs a verified material and orientation: ' + asset);
+    if (brick) return { at: cell, asset, orientation: 'north', variant: 'hearth-running-bond', role };
+    const orientation = authored?.orientation, variant = authored?.variant ?? (anvil ? 'blackiron-horn' : undefined);
+    return { at: cell, asset, orientation, variant };
+  }));
+  return originalBlacksmithHearthPlacements(blueprint, sourceVersion, staticPlacements);
+}
+
+/** Screen exact craft-module geometry with its existing per-section mesh limits. */
+function createOriginalModuleBudgetScreen(catalog, { allowCompactPack1 = false,
+  manual14Capacity = MANUAL14_MAX_CELLS } = {}) {
+  const profiles = new Map();
+  return Object.freeze({
+    async preparePlot(entry, site) {
+      if (!/^r3[ab]?:/.test(entry.canonicalId)) return;
+      if (profiles.has(entry)) return profiles.get(entry)?.sourceRefusal;
+      const blueprint = await catalog.loadBlueprint(entry.canonicalId, { settlement: site.classification, version: entry.sourceVersion });
+      if (!blueprint) throw Error('Original module source is unavailable: ' + entry.canonicalId);
+      if (!isOriginalModuleBlueprint(blueprint)) {
+        profiles.set(entry, null);
+        return;
+      }
+      if (blueprint.type === 'city-wall') {
+        let pack3Cells = 0, unsupported = false;
+        for (const { cells } of blueprint.modules) for (const [, , , asset, ...extra] of cells) {
+          if (extra.length || !originalWallAcceptsMaterial(blueprint, asset)) unsupported = true;
+          if (asset.startsWith('pack3:')) pack3Cells++;
+        }
+        const sourceRefusal = unsupported ? 'original-wall-material' :
+          pack3Cells > PACK3_RUNTIME_LIMIT ? 'original-wall-pack3-capacity' : undefined;
+        if (sourceRefusal) {
+          profiles.set(entry, { sourceRefusal });
+          return sourceRefusal;
+        }
+      }
+      const cells = originalModuleStaticPlacements(blueprint, entry.sourceVersion).filter(({ asset }) => /^pack[14]:/.test(asset));
+      if (cells.length > manual14Capacity) {
+        profiles.set(entry, { overCapacity: true });
+        return;
+      }
+      const { width, depth } = blueprint.envelope;
+      const heights = [...new Set(cells.map(({ at }) => at[1]))];
+      profiles.set(entry, { cells, heights, extents: { x: width, z: depth }, decisions: new Map() });
+    },
+    verifyPose(entry, plan) {
+      const profile = profiles.get(entry);
+      if (profile?.overCapacity || profile?.sourceRefusal) return false;
+      if (!profile?.cells.length) return true;
+      const [x, y, z] = plan.origin;
+      if (profile.heights.some(height => !physicalCellY(y + height))) return false;
+      const alignment = [x - CHUNK_SIZE * chunkCoord(x), y, z - CHUNK_SIZE * chunkCoord(z), plan.turns].join(',');
+      if (profile.decisions.has(alignment)) return profile.decisions.get(alignment);
+      let fits = true;
+      try {
+        const at = tradePlacementTransform(profile, plan);
+        validateHearthManual14Budget(profile.cells, plan, at, allowCompactPack1);
+      } catch (error) {
+        if (!(error instanceof Manual14ChunkBudgetExceeded)) throw error;
+        fits = false;
+      }
+      if (profile.decisions.size < 1024) profile.decisions.set(alignment, fits);
+      return fits;
+    },
+  });
+}
+
+export function createCityPlotBudgetScreen(catalog, buildHearthsDoorSuccessor, options) {
+  const roof = createHearthRoofScreen(catalog, buildHearthsDoorSuccessor, options);
+  const modules = createOriginalModuleBudgetScreen(catalog, options);
+  const verifyPose = (entry, pose) => roof.verifyPose(entry, pose) && modules.verifyPose(entry, pose);
+  return Object.freeze({
+    async preparePlot(entry, site) {
+      const [, sourceRefusal] = await Promise.all([roof.preparePlot(entry, site), modules.preparePlot(entry, site)]);
+      return sourceRefusal && { sourceRefusal };
+    },
+    verifyPose,
+    verifyPlot: (entry, { plan }) => verifyPose(entry, plan),
+  });
+}
+
+export function mountSettlementConstruction(world, storage, { includePack3 = false, allowCompactPack1 = false,
+  expandedManual14Store, pack3Bridge, rebuildManual14 } = {}) {
+  if (pack3Bridge && pack3Bridge.runtime !== world.pack3Runtime) throw Error('Stored Pack 3 world authority differs');
+  const pack3 = pack3Bridge ?? (includePack3 || storage.getItem(pack3OverlayKey(world.seed)) !== null ?
+    createPack3LiveBridge(world, storage) : null);
+  if (pack3?.blocked) throw Error('Stored Pack 3 construction is damaged');
+  // Trade voxels can affect an upper section without packed fittings or furniture.
+  const upperFittingOwners = new Set(), upperTradeOwners = new Set(), surfaceOwners = new Set();
+  const roofOwners = new Set();
+  function registerRoofPlacements(rows) {
+    for (const { at: [x, y, z] } of rows) {
+      const section = runtimeSectionForY(y);
+      if (section !== null && section >= 0) roofOwners.add(runtimeMeshKey(chunkCoord(x), chunkCoord(z), section));
+    }
+  }
+  function registerCompositionCell(owners, x, y, z) {
+    const section = runtimeSectionForY(y);
+    if (section > 0) owners.add(runtimeMeshKey(chunkCoord(x), chunkCoord(z), section));
+    else if (section === 0) surfaceOwners.add(runtimeMeshKey(chunkCoord(x), chunkCoord(z), section));
+  }
+  const registerUpperTradeCell = (x, y, z) => registerCompositionCell(upperTradeOwners, x, y, z);
+  const manualOptions = { allowCompactPack1, rebuild(cells) {
+    for (const [x, y, z] of cells) registerCompositionCell(upperFittingOwners, x, y, z);
+    rebuildManual14?.(cells);
+  } };
+  let initialManual14, mountManual14;
+  if (expandedManual14Store) {
+    try {
+      initialManual14 = createManual14ExpandedBridge(world, expandedManual14Store, manualOptions);
+    } catch (error) {
+      if (!error.message.startsWith('Missing certified structural mount at ')) throw error;
+      mountManual14 = projection => {
+        let staged = projection;
+        try {
+          return createManual14ExpandedBridge(world, expandedManual14Store, { ...manualOptions,
+            externalCell: at => staged?.occupied(at) === true, externalBacking: at => staged?.backing(at) === true });
+        } finally { staged = null; }
+      };
+    }
+    for (const name of expandedManual14Store.view.directory.keys()) {
+      const [cx, cz, section] = name.split(',').map(Number);
+      if (section > 0) upperFittingOwners.add(runtimeMeshKey(cx, cz, section));
+      else if (section === 0) surfaceOwners.add(runtimeMeshKey(cx, cz, section));
+    }
+  } else {
+    initialManual14 = createManual14SavedBridge(world, storage, manualOptions);
+    mountManual14 = prepareManual14MasonryRecovery(world, storage, initialManual14, manualOptions);
+    if (initialManual14.blocked && !mountManual14) throw Error('Stored Manual 1–4 construction is damaged');
+  }
+  world.manual14Layer = initialManual14?.layer ?? null;
+  const upperFurnitureOwners = new Set();
+  const pack5 = createPack5LiveAdapter(world, { storage, mountManual14, upperRebuild: (_next, affected) => {
+    for (const key of affected) upperFurnitureOwners.add(key);
+  } });
+  const manual14 = pack5.restoredManual14 ?? initialManual14;
+  world.manual14Layer = manual14.layer;
+  world.manual14Collision = manual14.collision;
+  world.pack5Layer = pack5.layer;
+  world.pack5Collision = pack5.collision;
+  if (!expandedManual14Store) for (const name of manual14.layer.sectionKeys()) {
+    const [cx, cz, section] = name.split(',').map(Number);
+    if (section === 0) surfaceOwners.add(runtimeMeshKey(cx, cz, section));
+  }
+  function validateUpperFurnishings() {
+    const measured = [];
+    for (const key of new Set([...upperFurnitureOwners, ...upperFittingOwners, ...upperTradeOwners, ...surfaceOwners, ...roofOwners])) {
+      const upper = key.startsWith('sky:');
+      const [cx, cz, index] = (upper ? key.slice(4) : key).split(',').map(Number), section = upper ? index + 1 : 0;
+      const indexedRoofCandidate = roofOwners.has(key) && pack3?.runtime.chunkNeedsIndex(cx, cz, section);
+      try {
+        if (!upper && !indexedRoofCandidate) {
+          const rows = manual14.layer.entriesInSection(cx, cz, section);
+          if (!rows.some(row => row.sourcePack === 1) || !rows.some(row => row.sourcePack === 4)) continue;
+        }
+        const fittings = meshManual14Chunk(manual14.layer, cx, cz, section);
+        if (!upper && !indexedRoofCandidate && !fittings.indexedOpaque) continue;
+        if (upper && !indexedRoofCandidate && !expandedManual14Store && !fittings.packedOpaque && !fittings.indexedOpaque && !fittings.indexedTransparent &&
+            !upperFurnitureOwners.has(key) && !upperTradeOwners.has(key)) continue;
+        const original = meshChunk(world, cx, cz, section);
+        const { vertices, indices, roofInstances, indexedRoofSelectors, styledOpaque } = composeTerrainMesh(original, pack3?.runtime, fittings.opaque,
+          upper ? pack5.layer.upperMesh(key) : null, cx, cz, section, fittings.packedOpaque, fittings.indexedOpaque, { reuseSurfaceSource: true });
+        // The stock uploader also validates surface sections with a roof strip.
+        if (!upper && !roofInstances) continue;
+        const naturalWater = pack2WaterSectionVertices(world, cx, cz, section);
+        const stockRoofUsesNaturalWater = indexedRoofCandidate && roofInstances && (fittings.packedOpaque || fittings.indexedOpaque);
+        const water = stockRoofUsesNaturalWater ? naturalWater : fittings.indexedTransparent ?
+          composeIndexedTransparentStream(naturalWater, fittings.indexedTransparent) : combineTerrainVertices(naturalWater, fittings.transparent);
+        measured.push({ key, bytes: validateUpperSectionGeometry(vertices, water, indices, fittings.packedOpaque, roofInstances, indexedRoofSelectors, styledOpaque) });
+      } catch (error) {
+        if (!(error instanceof UpperTerrainBudgetExceeded || error instanceof RangeError &&
+            (error.message.includes('budget') || error.message === 'Indexed terrain section exceeds addressable vertices')))
+          throw error;
+        throw new SettlementLayoutRefusal(error.message, key);
+      }
+    }
+    upperFurnitureOwners.clear();
+    upperFittingOwners.clear();
+    upperTradeOwners.clear();
+    surfaceOwners.clear();
+    roofOwners.clear();
+    return measured;
+  }
+  const manual14Capacity = expandedManual14Store ? MANUAL14_EXPANDED_MAX_ROWS : MANUAL14_MAX_CELLS;
+  return { manual14, manual14Capacity, pack5, pack3, registerUpperTradeCell, registerRoofPlacements, validateUpperFurnishings };
+}
+
+// Rotation and terrain elevation cannot change how many exact instances a seed owns.
+function settlementOverlayAdditions(positioned) {
+  const added = { manual14: 0, pack3: 0, pack5: 0 };
+  function count(asset) {
+    if (asset.startsWith('pack1:') || asset.startsWith('pack4:')) added.manual14++;
+    else if (asset.startsWith('pack3:')) added.pack3++;
+    else if (asset.startsWith('pack5:')) added.pack5++;
+  }
+  for (const { overlay, blueprint } of positioned) {
+    if (overlay) {
+      for (const { asset } of overlay.staticPlacements) count(asset);
+    } else {
+      const overrides = tradeNativeMaterialOverrides(blueprint);
+      for (const { x, y, z, material } of blueprint.voxels) {
+        if (!overrides.size || !overrides.get([x, y, z].join(','))) count(material);
+      }
+    }
+  }
+  return added;
+}
+
+export function requireSettlementOverlayCapacity(layers, positioned) {
+  requireOverlayCapacity(layers, settlementOverlayAdditions(positioned));
+}
+
+function requireOverlayCapacity(layers, added) {
+  const limits = [
+    ['Manual 1/4', layers.manual14.layer.size() + added.manual14, layers.manual14Capacity ?? MANUAL14_MAX_CELLS, 'cells'],
+    ['Pack 3', (layers.pack3?.runtime.size() ?? 0) + added.pack3, PACK3_RUNTIME_LIMIT, 'cells'],
+    ['Pack 5', layers.pack5.layer.count() + added.pack5, PACK5_BUILDER_MAX_INSTANCES, 'instances'],
+  ];
+  for (const [owner, used, limit, unit] of limits)
+    if (used > limit) throw new SettlementLayoutRefusal(owner + ' seed overlay capacity: ' + used + ' ' + unit + ' exceed ' + limit);
+}
+
+/** Check all source cells before writing the existing detached placement draft. */
+export function applyPreparedSettlementTerrain(world, site, candidates, protection) {
+  const pending = new Map();
+  let fillCount = 0, footprintCutCount = 0, preparedFoundationAir;
+  function stage({ at, material }, action, permitted, checked) {
+    const [x, , z] = at, key = worldKey(...at);
+    if (!permitted || !inSettlementSiteRegion(site, x, z) || pending.has(key))
+      throw new SettlementLayoutRefusal('Settlement terrain preparation extent changed');
+    const observed = checked ?? inspectTerrainPreparationCell(world, at, action, protection);
+    if (!observed.ok || observed.material !== material)
+      throw new SettlementLayoutRefusal('Settlement terrain preparation source changed: ' + (observed.reason ?? 'material'));
+    pending.set(key, { at, value: action === 'cut' ? BLOCK.AIR : BLOCK.STONE });
+  }
+  for (const { plan, approaches, entranceCuts = [], footingFills = [], footprintCuts = [],
+    footprintBounds, footprintSource, footprintVegetation = false, totalFoundationCells, footingBudget } of candidates) {
+    fillCount += footingFills.length;
+    footprintCutCount += footprintCuts.length;
+    const preparationCells = footingFills.length + footprintCuts.length;
+    if (entranceCuts.length > maxSettlementEntranceCuts || fillCount > maxSettlementFootingFills ||
+        footprintCutCount > maxSettlementFootprintCuts ||
+        preparationCells && (!Number.isSafeInteger(footingBudget) || totalFoundationCells > footingBudget ||
+          totalFoundationCells !== plan.foundationCells + preparationCells))
+      throw new SettlementLayoutRefusal('Settlement terrain preparation budget changed');
+    if (footprintCuts.length && (!footprintSource || footprintSource.maxFoundationCells !== footingBudget ||
+        !footprintCutsWithinPlan(plan, footprintSource, footprintBounds, footprintCuts, { vegetation: footprintVegetation })))
+      throw new SettlementLayoutRefusal('Settlement footprint preparation extent or source changed');
+    for (const cut of entranceCuts) stage(cut, 'cut', entranceCutWithinPlan(plan, approaches, cut.at));
+    if (footprintVegetation) {
+      if (site.biome !== 'mountain') throw new SettlementLayoutRefusal('Settlement vegetation source biome changed');
+      for (let index = 0; index < footprintCuts.length; index += 2) {
+        const expected = footprintCuts.slice(index, index + 2);
+        const observed = inspectSettlementVegetation(world, expected[0].at, protection);
+        if (!observed.ok)
+          throw new SettlementLayoutRefusal('Settlement vegetation source changed: ' + observed.reason);
+        for (const [member, cut] of expected.entries()) {
+          stage(cut, 'cut', true, { ok: true, material: observed.cuts[member].material });
+          (preparedFoundationAir ??= new Set()).add(worldKey(...cut.at));
+        }
+      }
+    } else {
+      for (const cut of footprintCuts) stage(cut, 'cut', true);
+    }
+    for (const fill of footingFills) {
+      const [x, y, z] = fill.at;
+      stage(fill, 'fill', plan.foundation.some(row => row.x === x && row.z === z && row.fromY - 1 === y));
+    }
+  }
+  for (const { at, value } of pending.values()) {
+    if (!world.set(...at, value)) throw new SettlementLayoutRefusal('Settlement terrain preparation write was refused');
+  }
+  return preparedFoundationAir;
+}
+
+export async function prepareSettlementMaterializer({ world, survey, catalog, buildHearthsDoorSuccessor, priorSave }) {
+  const { site } = survey;
+  const requireCurrent = () => {
+    if (!survey.isCurrent()) throw Error('Source changed during settlement materialization');
+  };
+  requireCurrent();
+  const positioned = [];
+  const terrainCandidates = [];
+  let hillside, hillsideHearth;
+  for (const { candidate } of survey.plots) {
+    const planned = structuredClone(candidate);
+    const { plan, approaches, approachFill } = planned;
+    const blueprint = await catalog.loadBlueprint(plan.canonicalId, { settlement: site.classification, version: plan.sourceVersion });
+    requireCurrent();
+    if (!blueprint) throw Error('The original catalog did not admit ' + plan.canonicalId);
+    if (planned.hillside) {
+      if (hillside || !matchesHillsideSource(candidate, blueprint) ||
+          survey.plots.some(row => row.candidate !== candidate && conflictsWithHillside(candidate, row.candidate)))
+        throw new SettlementLayoutRefusal('Hillside receiver requires one exact unreserved original');
+      hillside = candidate;
+    }
+    if (planned.footprintCuts?.length) {
+      const entry = catalog.get?.(plan.canonicalId), contract = entry?.placement;
+      if (entry?.sourceVersion !== plan.sourceVersion || !contract?.orientations.includes(plan.turns))
+        throw new SettlementLayoutRefusal('Settlement footprint preparation requires the exact original placement contract');
+      const [width, , depth] = contract.dimensions;
+      planned.footprintSource = { width, depth, maxFoundationCells: contract.maxFoundationCells };
+    }
+    if (planned.entranceCuts?.length || planned.footingFills?.length || planned.footprintCuts?.length)
+      terrainCandidates.push(planned);
+    const institution = isOriginalInstitutionBlueprint(blueprint);
+    if (blueprint.type === 'city-wall') {
+      const plot = originalWallPlot(blueprint, plan);
+      positioned.push({ plan, approach: approaches[0], approachFill, ...plot });
+    } else if (isOriginalMountainMarket(plan.canonicalId)) {
+      const plot = prepareOriginalMountainMarket(blueprint, plan);
+      positioned.push({ plan, approach: approaches[0], approachFill, ...plot });
+    } else if (isOriginalModuleBlueprint(blueprint)) {
+      const plot = originalModulePlot(blueprint, plan);
+      positioned.push({ plan, approach: approaches[0], approachFill, ...plot });
+    } else if (institution || Array.isArray(blueprint.placements) && Array.isArray(blueprint.walkable)) {
+      const overlay = institution ? originalInstitutionPlacement(blueprint, plan.sourceVersion).overlay :
+        buildHearthsDoorSuccessor(blueprint);
+      const house = { plan, overlay, approach: approaches[0], approachFill, ...housePositions(overlay, plan) };
+      if (planned.hillside) hillsideHearth = house;
+      positioned.push(house);
+    } else {
+      const orient = tradePlacementTransform(blueprint, plan);
+      positioned.push({ blueprint, plan, approaches, orient, candidate: planned });
+    }
+  }
+  const deferredRoad = hillside && hillsideDeferredRoad(hillside);
+  const mixedOwners = positioned.some(place => place.overlay && hearthUsesPack3(place));
+  if (hillside && terrainCandidates.length)
+    throw new SettlementLayoutRefusal('Hillside receiver needs its own terrain-preparation draft');
+  const includePack3 = mixedOwners || Boolean(hillside && world.pack3Runtime) || positioned.some(place => place.blueprint?.voxels.some(cell => cell.material.startsWith('pack3:'))) ||
+    Boolean(priorSave && Object.hasOwn(priorSave, 'pack3'));
+  const additions = settlementOverlayAdditions(positioned);
+  const allowCompactPack1 = world.manual14Layer?.allowCompactPack1 === true;
+  const { seed, generationProfile: { generator } } = world.base;
+  function place(candidateWorld, layers) {
+    requireCurrent();
+    if (candidateWorld === world || candidateWorld.seed !== seed || candidateWorld.base.generationProfile?.generator !== generator)
+      throw Error('Settlement materializer requires a matching draft world');
+    requireOverlayCapacity(layers, additions);
+    let preparedFoundationAir;
+    if (hillside) {
+      const prepared = applyHillsideReceiver(hillside, candidateWorld);
+      if (!prepared.ok) throw new SettlementLayoutRefusal('Hillside terrain preparation refused: ' + prepared.reason);
+      preparedFoundationAir = prepared.preparedAir;
+    } else preparedFoundationAir = applyPreparedSettlementTerrain(candidateWorld, site, terrainCandidates,
+      layers.pack3 === null ? { knownEmptyOwners: ['pack3'] } : undefined);
+    if (mixedOwners) placeHouses(candidateWorld, layers, positioned.filter(plot => plot.overlay), preparedFoundationAir);
+    const mounted = positioned.map(plot => {
+      if (!plot.overlay) return { ...plot, ...placeVillageTrade(candidateWorld, layers, plot.blueprint, plot.candidate, plot.orient) };
+      if (!mixedOwners) placeHouse(candidateWorld, layers, plot.overlay, plot.plan, plot.at, plot.approachFill,
+        { writePack5: plot.writePack5, preparedFoundationAir });
+      return plot;
+    });
+    layers.validateUpperFurnishings();
+    if (hillside && !verifyMountedHillsideReceiver(hillside, candidateWorld, hillsideHearth))
+      throw new SettlementLayoutRefusal('Mounted hillside floor or approach is not walkable');
+    return mounted;
+  }
+
+  function openSource(storage) {
+    const { world: candidate, source } = openM2World(storage, planM2WorldChoice(String(seed)),
+      { authoredTerrain: world.base.authoredTerrain });
+    if (source !== 'primary' || candidate.base.generationProfile?.generator !== generator)
+      throw Error('Settlement materializer could not reopen the source primary');
+    return candidate;
+  }
+  function saveNative(storage, candidate, layers, includeReadback = false) {
+    place(candidate, layers);
+    const saved = saveM2World(storage, candidate, { includeReadback });
+    if (!saved.ok) throw Error('Settlement native save failed: ' + saved.reason);
+    return saved.reopened;
+  }
+
+  // The cohort owner supplies a storage port for the already-verified slot.
+  function writeNative(storage) {
+    requireCurrent();
+    if (hillside) throw new SettlementLayoutRefusal('Hillside receiver is detached-preview only');
+    const candidate = openSource(storage);
+    saveNative(storage, candidate, mountSettlementConstruction(candidate, storage, { includePack3, allowCompactPack1 }));
+  }
+
+  function stage(storage, takeReadback) {
+    requireCurrent();
+    const owners = { allowCompactPack1, includePack3: includePack3 || Boolean(world.pack3Runtime?.size()) ||
+      storage.getItem(pack3OverlayKey(seed)) !== null };
+    const before = readVillagePlacementSave(storage, seed, owners);
+    const pack2 = world.pack2Snapshot();
+    if (before.base[0] !== JSON.stringify(world.save()) ||
+        (before.pack2[0] === null ? pack2.cells.length !== 0 : before.pack2[0] !== JSON.stringify(pack2)))
+      return { ok: false, state: 'unsaved-source' };
+    const draft = draftVillagePlacementStorage(seed, before, world.base.authoredTerrain);
+    const candidate = openSource(draft);
+    const layers = mountSettlementConstruction(candidate, draft, owners);
+    const sameLayer = (snapshot, current) => current ? JSON.stringify(snapshot) === JSON.stringify(current.snapshot()) :
+      snapshot.entries.length === 0;
+    if (!sameLayer(layers.manual14.snapshot(), world.manual14Layer) ||
+        !sameLayer(layers.pack5.snapshot(), world.pack5Layer) ||
+        (layers.pack3 && (world.pack3Runtime ? layers.pack3.runtime.serialize() !== world.pack3Runtime.serialize() :
+          layers.pack3.runtime.size() !== 0)))
+      return { ok: false, state: 'unsaved-source' };
+    const reopened = saveNative(draft, candidate, layers, Boolean(takeReadback));
+    requireCurrent();
+    const scope = Object.freeze({ seed, generator, site: site.id });
+    const staged = readVillagePlacementSave(draft, seed, owners);
+    const record = encodeVillagePlacementStage({ ...scope, plans: positioned.map(plot => plot.plan), before, staged });
+    let paving;
+    if (deferredRoad) {
+      const { route, cells, reservedAt } = deferredRoad;
+      const prepare = { village: prepareVillageRoadPlacement, town: prepareTownRoadPlacement,
+        city: prepareCityRoadPlacement }[site.classification];
+      const bounds = hillside.plan.bounds;
+      const rebuilt = prepare({ getWorld: () => candidate, storage: draft, site, plots: positioned.map(plot => plot.plan),
+        routes: [route], retainNaturalApproaches: true, verifyNavigation: true, retainPack3Owner: owners.includePack3,
+        reserved(x, z) {
+          const [, feet] = route.find(([px, , pz]) => px === x && pz === z);
+          return reservedAt(x, feet - 1, z) !== false ||
+            x >= bounds.min[0] && x < bounds.max[0] && z >= bounds.min[2] && z < bounds.max[2];
+        } });
+      if (!rebuilt.ok) throw new SettlementLayoutRefusal('Hillside deferred road refused: ' + rebuilt.state);
+      const { stage: roadStage } = openVillagePlacementStage(rebuilt.record, scope);
+      if (!roadStage || JSON.stringify(roadStage.road) !== JSON.stringify(cells) ||
+          JSON.stringify(roadStage.before) !== JSON.stringify(staged))
+        throw new SettlementLayoutRefusal('Hillside deferred paving differs from the exact plan');
+      const pavedDraft = draftVillagePlacementStorage(seed, roadStage.staged, world.base.authoredTerrain);
+      const paved = openSource(pavedDraft);
+      mountSettlementConstruction(paved, pavedDraft, owners);
+      if (!verifyMountedHillsideReceiver(hillside, paved, hillsideHearth))
+        throw new SettlementLayoutRefusal('Paved hillside floor or approach is not walkable');
+      paving = rebuilt.record;
+    }
+    takeReadback?.({ storage: draft, reopened, allowCompactPack1 });
+    return Object.freeze({ ok: true, record, scope, ...(paving && { paving }) });
+  }
+
+  // This draft owns only memory. The existing placement witness is the sole
+  // live publisher of both the compatibility fence and all paired save owners.
+  async function stageExpanded(storage, { resolveSource }, takeReadback) {
+    requireCurrent();
+    if (deferredRoad) throw new SettlementLayoutRefusal('Hillside deferred paving requires the ordinary construction owner');
+    const owners = { allowCompactPack1, includeConstructionFence: true, includePack3:
+      includePack3 || Boolean(world.pack3Runtime?.size()) || storage.getItem(pack3OverlayKey(seed)) !== null };
+    const before = readVillagePlacementSave(storage, seed, owners), pack2 = world.pack2Snapshot();
+    if (before.base[0] !== JSON.stringify(world.save()) ||
+        (before.pack2[0] === null ? pack2.cells.length !== 0 : before.pack2[0] !== JSON.stringify(pack2)))
+      return { ok: false, state: 'unsaved-source' };
+    const draft = draftVillagePlacementStorage(seed, before), keys = manual14ExpandedKeys(seed);
+    const durableScope = { seed, generator };
+    const priorFence = before.constructionFence[0], expanding = !readManual14ConstructionFence(priorFence, durableScope);
+    const storeHost = { ...durableScope, resolveSource, hasWriteAuthority: () => survey.isCurrent() };
+    if (expanding) {
+      const live = world.manual14Layer?.snapshot();
+      if (before.manual14[0] !== (live?.entries?.length ? JSON.stringify(live) : null) &&
+          before.manual14[0] !== JSON.stringify(live)) return { ok: false, state: 'unsaved-source' };
+      const conversion = await prepareManual14Expansion(draft, { ...durableScope, legacyAuthoredTerrain: priorFence });
+      for (const key of ['fence', 'previousGood', 'primary']) draft.setItem(keys[key], conversion.staged[key]);
+    }
+    let store = await openManual14ExpandedStore(draft, storeHost);
+    if (store.state !== 'current') return { ok: false, state: 'unsaved-source' };
+    if (!expanding && world.manual14Layer?.snapshot()?.raw !== store.view.raw)
+      return { ok: false, state: 'unsaved-source' };
+    const baseline = store.view, constructionFence = draft.getItem(keys.fence);
+    const worldPort = () => openManual14ConstructionWorldStorage(draft, { ...durableScope, constructionFence,
+      hasWriteAuthority: storeHost.hasWriteAuthority, manual14() {
+        const { primary, previousGood } = store.currentImages();
+        return [primary, previousGood];
+      } });
+    const port = worldPort(), candidate = openSource(port);
+    const layers = mountSettlementConstruction(candidate, port, { ...owners, expandedManual14Store: store });
+    const pack5Snapshot = layers.pack5.snapshot();
+    const pack5Exact = world.pack5Layer ? JSON.stringify(pack5Snapshot) === JSON.stringify(world.pack5Layer.snapshot()) :
+      pack5Snapshot.entries.length === 0;
+    if (!pack5Exact ||
+        (layers.pack3 && (world.pack3Runtime ? layers.pack3.runtime.serialize() !== world.pack3Runtime.serialize() :
+          layers.pack3.runtime.size() !== 0))) return { ok: false, state: 'unsaved-source' };
+    saveNative(port, candidate, layers);
+    const finalPages = store.view.pages;
+    if (store.view.revision !== baseline.revision) {
+      // Several plots may use the owner in one detached draft. Publish one
+      // exact revision and previous-good for the entire placement receipt.
+      draft.setItem(keys.previousGood, baseline.raw);
+      draft.setItem(keys.primary, baseline.prepareEdits(finalPages).raw);
+      store = await openManual14ExpandedStore(draft, storeHost);
+      if (store.state !== 'current') throw Error('Expanded settlement draft could not reopen its final save');
+    }
+    requireCurrent();
+    const scope = Object.freeze({ ...durableScope, site: site.id });
+    const staged = readVillagePlacementSave(draft, seed, owners), scopedStorage = worldPort();
+    const reopened = openM2World(scopedStorage, planM2WorldChoice(String(seed)), { authoredTerrain: world.base.authoredTerrain });
+    const record = encodeVillagePlacementStage({ ...scope, plans: positioned.map(plot => plot.plan), before, staged });
+    takeReadback?.({ storage: draft, reopened, allowCompactPack1, expandedManual14Store: store });
+    return Object.freeze({ ok: true, record, scope });
+  }
+
+  function stageForWorld(storage, { manual14Expansion, resolveManual14Source }, takeReadback) {
+    if (manual14Expansion) return stageExpanded(storage, manual14Expansion, takeReadback);
+    const manual14Cells = (world.manual14Layer?.size() ?? 0) + additions.manual14;
+    if (manual14Cells > MANUAL14_MAX_CELLS && typeof resolveManual14Source === 'function')
+      return stageExpanded(storage, { resolveSource: resolveManual14Source }, takeReadback);
+    return stage(storage, takeReadback);
+  }
+
+  return Object.freeze({ includePack3, place, stage, stageExpanded, stageForWorld, writeNative });
+}

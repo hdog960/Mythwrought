@@ -1,0 +1,215 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 17666723,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:17666723:-1:-1",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      -292,
+      7,
+      -267
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 8,
+    "bearingSamples": 22,
+    "surfaceMaterials": [
+      1,
+      403,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 2,
+  "archiveReads": 0,
+  "transferReads": 2,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r1:bathhouse:enchanted-forest:small:001",
+      "sourceVersion": "4f7609a69f4f9f20519b03345c9430c5b286373c6e96b71e63c67fd49405ff2f",
+      "role": "auxiliary",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 4,
+      "indexedRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          -276,
+          9,
+          -356
+        ],
+        "turns": 0,
+        "foundations": 291,
+        "stageSha256": "de47ba0730447513d09e5b3243b904a32a2ac3fd969e8f966a2f3684f0d30454",
+        "mountedEntrances": [
+          {
+            "at": [
+              -268,
+              10,
+              -355
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "occupation": "bath-attendant",
+          "route": [
+            [
+              -267.5,
+              10,
+              -338.5
+            ],
+            [
+              -267.5,
+              10,
+              -339.5
+            ],
+            [
+              -267.5,
+              10,
+              -340.5
+            ],
+            [
+              -267.5,
+              10,
+              -341.5
+            ],
+            [
+              -266.5,
+              10,
+              -341.5
+            ],
+            [
+              -266.5,
+              10,
+              -342.5
+            ],
+            [
+              -266.5,
+              10,
+              -343.5
+            ],
+            [
+              -266.5,
+              10,
+              -344.5
+            ],
+            [
+              -266.5,
+              10,
+              -345.5
+            ]
+          ],
+          "publicCell": [
+            -268,
+            10,
+            -346
+          ]
+        }
+      }
+    },
+    {
+      "canonicalId": "r1:bathhouse:enchanted-forest:medium:001",
+      "sourceVersion": "3db690a28990c3504e35be788cdb4decf688c8a3cf72c899eb2a5654e8aed54b",
+      "role": "auxiliary",
+      "state": "native-placement",
+      "centers": 11,
+      "attempts": 11,
+      "indexedRefusals": 3,
+      "refusals": {
+        "clearance": 4,
+        "unconnected-plot": 3,
+        "plot-surface": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          -315,
+          9,
+          -275
+        ],
+        "turns": 0,
+        "foundations": 1426,
+        "stageSha256": "312f1e3714748d86e0bdee8c0ce7a30280eabe7509384396e7be304949c5a45d",
+        "mountedEntrances": [
+          {
+            "at": [
+              -303,
+              10,
+              -274
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "occupation": "bath-attendant",
+          "route": [
+            [
+              -302.5,
+              10,
+              -254.5
+            ],
+            [
+              -302.5,
+              10,
+              -255.5
+            ],
+            [
+              -302.5,
+              10,
+              -256.5
+            ],
+            [
+              -302.5,
+              10,
+              -257.5
+            ],
+            [
+              -301.5,
+              10,
+              -257.5
+            ],
+            [
+              -301.5,
+              10,
+              -258.5
+            ],
+            [
+              -301.5,
+              10,
+              -259.5
+            ],
+            [
+              -301.5,
+              10,
+              -260.5
+            ],
+            [
+              -301.5,
+              10,
+              -261.5
+            ]
+          ],
+          "publicCell": [
+            -303,
+            10,
+            -262
+          ]
+        }
+      }
+    }
+  ],
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 81900
+}

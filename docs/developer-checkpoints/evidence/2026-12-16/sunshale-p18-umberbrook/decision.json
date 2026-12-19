@@ -1,0 +1,62 @@
+{
+  "schema": "mythwrought.civilization.reviewed-site-decision.v1",
+  "decision": "approved-for-reviewed-site",
+  "generalCatalogAdmission": false,
+  "sourceCheckpoint": "dcc49110ccd56e16b7df5cd5f11660251e66e988",
+  "installedScope": {
+    "site": "civ:surface-v1:1417612859:-3:2",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "original": {
+    "canonicalId": "r2:temple:desert:small:03",
+    "sourceVersion": "d5e3680e2e4f388ac9e639deddfb076de5eea070258547847331330bea515ff0",
+    "origin": [
+      -2058,
+      10,
+      1853
+    ],
+    "turns": 1
+  },
+  "approvedUses": [
+    "staffed court",
+    "map discovery"
+  ],
+  "approvedOnlyWithExactPlacementAndPaving": [
+    "363a1d1c4b21cdc4f341905ee0f804139f05bf4351fdfaa30f21e2965f483b3a",
+    "51dc065e37cdc00ce1d291800b3ede4d63c3b1d7fc87af520e27e351725441d2"
+  ],
+  "pavedPrimarySha256": "2cd73390bc3e28b67ef9cd8a08236a99b6f672741adc6bd13039edfad3fa115c",
+  "warmSaveAndIndependentCold": {
+    "sealedManifest": "1813f29b4fecdbee4b286b4438b40648006145d452d79742afe7854702ca5da8",
+    "stockReportSha256": "e30e5cae98d6c2959e78d5fa67669254086f07b7888c094d010d2b8b013efb8d",
+    "stockArchiveSha256": "0e0214349eda2e3391ac1f3ee6765e15f74f8d4607a3e3d270631a1285e3e0d0",
+    "elapsedMs": 106967
+  },
+  "visual": {
+    "frozenBuilderManifestSha256": "ce178f87020e4c035b71773bfd8a3edc79c7ad27ac55580116c36b38f71b505a",
+    "installedExteriorSha256": "30cc720ba5b18f5590aaf576d1c4a846f7c2f51aa28a98c29fbad34315055c16",
+    "installedReadbackSha256": "aa8632d4f385f4cae64ff6fd3d71a229c47338257deac48d4bd05dde70229554",
+    "diagnosticElapsedMs": 19077
+  },
+  "draftReceiver": {
+    "version": "20261217-v1342",
+    "manifestSha256": "f8c4388269174e09dd657d39015997409868c517ce22c465bc9cc41a9c8fea33",
+    "buildDifferenceFromInstalled": [
+      "./",
+      "./index.html",
+      "./src/app-update.mjs",
+      "./sw-m5.js",
+      "./sw-nonblock-stage.js"
+    ]
+  },
+  "catalog": {
+    "generalApproved": 210,
+    "alphaTarget": 1515,
+    "historicalInventory": 3030,
+    "reviewedSitePairs": 4,
+    "distinctSiteOnlyOriginals": 3,
+    "addedGeneralOrStrictSettlement": 0
+  },
+  "ordinaryOfferEvidence": "The exact version is retained in Alpha. The general Desert Village query does not offer it. The service binding relies on the reviewed world, original pose, and exact signed records."
+}

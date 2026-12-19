@@ -1,0 +1,69 @@
+{
+  "release": "20261214-compact-desert-home-and-shops-rc1",
+  "errors": [],
+  "catalog": {
+    "checked": [
+      {
+        "canonicalId": "r1:house:desert:medium:002",
+        "sourceVersion": "44cf4e2008c32dc16da4366ed5814ca6d09be7d002f424c83ec20b0349a6cc95",
+        "classes": [
+          "city",
+          "town",
+          "village"
+        ],
+        "turns": [
+          0
+        ],
+        "rooms": 1
+      }
+    ],
+    "offline": true,
+    "qualifiedVersions": 130,
+    "originalVersions": 3030,
+    "town": {
+      "biome": "desert",
+      "classification": "town",
+      "originalSizes": [
+        12,
+        16
+      ],
+      "minimumResidents": 16,
+      "qualifiedVersions": 22,
+      "uniqueBuildingCapacity": 22,
+      "missingRoles": [],
+      "byCount": [
+        {
+          "count": 12,
+          "possibleBeds": 24,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 13,
+          "possibleBeds": 26,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 14,
+          "possibleBeds": 28,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 15,
+          "possibleBeds": 30,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 16,
+          "possibleBeds": 32,
+          "state": "ready-for-terrain-survey"
+        }
+      ]
+    },
+    "fetched": [
+      "/assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+      "/assets/civilization/ordinary-desert-production/catalog.json.gz",
+      "/assets/civilization/ordinary-desert-production/housing/44cf4e2008c32dc16da4366ed5814ca6d09be7d002f424c83ec20b0349a6cc95.json.gz"
+    ]
+  },
+  "stage": "exact original Town catalog and building payloads verified offline"
+}

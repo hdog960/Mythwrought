@@ -1,0 +1,267 @@
+{
+  "build": "v901",
+  "release": "20261212-original-aetherwilds-cave-mining-rc1",
+  "runtimeCommit": "514c5f92b629252505dc93de231eee0a38440b26",
+  "scope": "New ordinary v48 seed 30248, staged once at the authentic original surface entrance, then continuous stock Survival through the lowest landing to the mounted hub. Mobile viewport Chromium. The main-world spawn to the surface entrance and later dungeon puzzles or combat remain separate.",
+  "source": {
+    "purePositions": 721,
+    "sceneryPositions": 726,
+    "originalRouteSha256": "218d6615a962c3249cf26c9a9c19d4e5d914a7bf8e01ccb3ec1871fafbfdb1d1",
+    "mountedRouteSha256": "5b66d67c59c5926f7ee7bf1455683d0446edde0125351818b8ad6f5c4a2747f1",
+    "native": {
+      "positions": 726,
+      "forward": {
+        "ok": true,
+        "frames": 14066,
+        "reached": 726,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 11223,
+        "reached": 726,
+        "reason": null
+      },
+      "blockedCourse": {
+        "ok": false,
+        "frames": 2521,
+        "reached": 106,
+        "reason": "TARGET_NOT_REACHED",
+        "blockedAt": {
+          "x": 645,
+          "feet": -39,
+          "z": 116
+        }
+      },
+      "scenes": 49
+    }
+  },
+  "stock": {
+    "surface": {
+      "begin": [
+        579,
+        8,
+        114
+      ],
+      "detour": {
+        "limestoneWest": [
+          [
+            645.5,
+            -39,
+            115.5
+          ],
+          [
+            644.5,
+            -39,
+            115.5
+          ],
+          [
+            644.5,
+            -39,
+            116.5
+          ],
+          [
+            644.5,
+            -39,
+            116.875
+          ],
+          [
+            644.5,
+            -40,
+            117.5
+          ],
+          [
+            644.5,
+            -40,
+            118.5
+          ],
+          [
+            645.5,
+            -40,
+            118.5
+          ]
+        ],
+        "furtherMountedScenery": [
+          {
+            "index": 150,
+            "method": "original-voxel-supported-side",
+            "points": [
+              [
+                647.5,
+                -52,
+                123.5
+              ]
+            ]
+          },
+          {
+            "index": 190,
+            "method": "original-voxel-supported-side",
+            "points": [
+              [
+                646.5,
+                -63,
+                122.5
+              ]
+            ]
+          },
+          {
+            "index": 242,
+            "method": "original-voxel-supported-side",
+            "points": [
+              [
+                646.5,
+                -85,
+                123
+              ]
+            ]
+          },
+          {
+            "index": 298,
+            "method": "original-voxel-supported-side",
+            "points": [
+              [
+                647.207,
+                -105,
+                124.207
+              ]
+            ]
+          },
+          {
+            "index": 376,
+            "method": "original-voxel-supported-side",
+            "points": [
+              [
+                647,
+                -136,
+                123.5
+              ]
+            ]
+          },
+          {
+            "index": 400,
+            "method": "original-voxel-supported-side-north",
+            "points": [
+              [
+                645.25,
+                -143,
+                122.875
+              ],
+              [
+                645.125,
+                -143,
+                122.375
+              ]
+            ]
+          }
+        ],
+        "entireOriginalSceneryPreserved": true,
+        "y85Wide": {
+          "cells": [
+            [
+              648,
+              -84,
+              123
+            ],
+            [
+              647,
+              -84,
+              122
+            ],
+            [
+              646,
+              -85,
+              122
+            ],
+            [
+              645,
+              -86,
+              122
+            ],
+            [
+              645,
+              -86,
+              123
+            ]
+          ],
+          "nativeTrials": 120,
+          "nativePasses": 120,
+          "lateralClearance": 0.4156
+        }
+      },
+      "firstDescentObservation": [
+        648,
+        -34,
+        114
+      ],
+      "nativePositions": 726,
+      "stagedSurfaceStartOnly": true,
+      "fullRouteContinuous": true,
+      "exactOfflineRecovery": true
+    },
+    "firstDescent": [
+      {
+        "revision": 1,
+        "claim": "discovery:quest:first-descent"
+      },
+      {
+        "revision": 2,
+        "claim": "cave:underworld:v48:30248:descent"
+      },
+      {
+        "revision": 3,
+        "claim": "discovery:quest:first-descent:complete"
+      }
+    ],
+    "checkedPositions": 464,
+    "hub": {
+      "id": "fd:v1:30248:0:0",
+      "graph": "fd1:3108ee8d7a856891",
+      "entrance": [
+        783,
+        -146,
+        129
+      ],
+      "hub": [
+        813,
+        -146,
+        129
+      ],
+      "socket": [
+        772,
+        -146,
+        129
+      ],
+      "theme": "forbidden-archives",
+      "architecture": 6,
+      "closedGates": 19
+    },
+    "roomReceipts": [
+      "r0.0",
+      "r0.1"
+    ],
+    "originDisconnected": true,
+    "historicalPreserved": true,
+    "errors": []
+  },
+  "fullInstalledReport": {
+    "file": "v903-underworld-full-stock.json.gz",
+    "uncompressedBytes": 166929,
+    "uncompressedSha256": "23fcdd29a267fb53a3b38be7fc92ea7f26813583379fa881b18b15245576f87a"
+  },
+  "capture": {
+    "file": "v903-underworld-hub-stock.png",
+    "bytes": 515323,
+    "sha256": "17f874cf89c97629b4a883b39666accfa31ce129f7b1c110996dc2a4fe4453ab"
+  },
+  "variability": {
+    "source": "v903-underworld-stalagmite-timing.json",
+    "priorNativePasses": 65,
+    "widerNativePasses": 120,
+    "trialsPerRoute": 120,
+    "minimumMeasuredClearance": 0.4156,
+    "unchangedArrivalCriteria": true
+  },
+  "precedingInstalledAttempts": "v902-original-underworld-mounted-route.json",
+  "verifiedPhysicalIPhone": false,
+  "businessAccountAccessVerified": false
+}

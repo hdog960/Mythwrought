@@ -1,0 +1,118 @@
+{
+  "publicSource": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
+  "publicRelease": "20261129-veilreach-corrective-v2",
+  "candidate": "26725e940bc325119d4cb6d98481ba87cf04bc80",
+  "webkit": "26.0, Playwright 1.58.2 build 2248, Debian 13 WPE",
+  "firstAttempt": {
+    "command": "node tests/veilreach-home-screen-browser.mjs --webkit --upgrade-only --complete-only",
+    "stage": "wait for the original service worker controller",
+    "timeoutMs": 120000,
+    "originalSeed": 2026,
+    "originalGenerator": "mythwrought-upper-veilreach-v2",
+    "browserWarning": "WebGL: INVALID_OPERATION: drawArrays: no buffer is bound to enabled attribute",
+    "candidateServed": false
+  },
+  "existingInstallationRetry": {
+    "command": "node tests/veilreach-home-screen-browser.mjs --webkit --upgrade-only --complete-only --preinstall-predecessor",
+    "stage": "wait for the explicitly installed predecessor worker controller",
+    "timeoutMs": 120000,
+    "candidateServed": false,
+    "log": "Home Screen failure state {\n  profile: undefined,\n  release: undefined,\n  distanceVertices: undefined,\n  nativeRenderer: undefined,\n  pendingChunks: undefined,\n  notice: undefined,\n  saveKeys: []\n} {\n  errors: [],\n  failedRequests: [],\n  offlineRequests: [],\n  browserErrors: []\n}\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\npage.waitForFunction: Timeout 120000ms exceeded.\n    at /workspace/scratch/mythwrought-clinic-trap/tests/veilreach-home-screen-browser.mjs:137:16 {\n  name: 'TimeoutError'\n}\n\nNode.js v24.22.3\n"
+  },
+  "temporaryProfileExactWorker": {
+    "registration": {
+      "scope": "http://127.0.0.1:33505/Mythwrought/",
+      "installing": "installing",
+      "secure": true
+    },
+    "result": {
+      "ready": true,
+      "control": true,
+      "states": [
+        "installed",
+        "activating",
+        "activated"
+      ],
+      "sizes": [
+        [
+          "mythwrought-m5-shell-20261129-veilreach-corrective-v2",
+          371
+        ]
+      ],
+      "registrations": [
+        {
+          "scope": "http://127.0.0.1:33505/Mythwrought/",
+          "active": "activated"
+        }
+      ]
+    },
+    "requests": 372,
+    "missing": []
+  },
+  "persistentProfileExactWorker": {
+    "persistent": true,
+    "registration": {
+      "scope": "http://127.0.0.1:46793/Mythwrought/",
+      "installing": "installing",
+      "secure": true
+    },
+    "result": {
+      "ready": false,
+      "control": false,
+      "states": [
+        "redundant"
+      ],
+      "sizes": [],
+      "registrations": []
+    },
+    "requests": 372,
+    "missing": []
+  },
+  "persistentDiagnosticWorker": {
+    "persistent": true,
+    "diagnose": true,
+    "registration": {
+      "scope": "http://127.0.0.1:40937/Mythwrought/",
+      "installing": "installing",
+      "secure": true
+    },
+    "result": {
+      "ready": false,
+      "control": false,
+      "states": [
+        "redundant"
+      ],
+      "sizes": [],
+      "registrations": []
+    },
+    "requests": 372,
+    "missing": [],
+    "diagnostics": [
+      "Error: Incomplete/mismatched PWA shell: cached=0 expected=371 index=false; complete=false"
+    ]
+  },
+  "workspaceProfileDiagnosticWorker": {
+    "persistent": true,
+    "diagnose": true,
+    "registration": {
+      "scope": "http://127.0.0.1:43959/Mythwrought/",
+      "installing": "installing",
+      "secure": true
+    },
+    "result": {
+      "ready": false,
+      "control": false,
+      "states": [
+        "redundant"
+      ],
+      "sizes": [],
+      "registrations": []
+    },
+    "requests": 372,
+    "missing": [],
+    "diagnostics": [
+      "Error: Incomplete/mismatched PWA shell: cached=0 expected=371 index=false; complete=false"
+    ]
+  },
+  "scope": "The diagnostic worker added a localhost POST to report the original catch. The exact-worker probes used committed bytes. The tested persistent WebKit port discarded the predecessor shell after zero cached entries despite receiving all 371 asset requests. The separate v921-to-v922 local worker recovery completed."
+}

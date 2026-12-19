@@ -1,0 +1,23 @@
+✔ original upper world sweep across a chunk seam includes both real region owners (4.443818ms)
+✔ actual Pack2 slab support and solid head obstruction use authored boxes (2.622471ms)
+✔ actual world union dispatch fails closed for overlay ambiguity and unsupported terrain (0.760436ms)
+✔ Pack 3 physical IDs 109–125 resolve uniquely without changing legacy IDs (2.392347ms)
+✔ lived construction persists rotated physical boxes independently from schema 1 (327.558078ms)
+✔ physical geometry is appended to one existing chunk mesh without extra chunks (188.830869ms)
+✔ atomic rollback on GPU rebuild failure preserves previous persisted state and schema-1 (97.974663ms)
+✔ rollback on storage write/readback failure and protected corrupt overlays (102.393587ms)
+✔ removal and rollback of rotated block leave old legacy saves intact (215.382508ms)
+✔ a failed roof batch restores the previous primary, backup and runtime cells (120.74858ms)
+✔ source-authentic Pack 2 river-shingle gravel climbs without JUMP at its actual uneven top (189.206705ms)
+✔ real Pack 1 two-riser stair climbs both half heights in sequence without jumping (186.102471ms)
+✔ full-height plank retains its existing walk-up behavior and jump remains optional (96.649841ms)
+✔ two-block wall and low headroom still reject auto-step; no clipping or free climbing (289.92924ms)
+✔ Gleamstep rush grows on native terraces and can be mined from the original fault (22417.397747ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26400.786283

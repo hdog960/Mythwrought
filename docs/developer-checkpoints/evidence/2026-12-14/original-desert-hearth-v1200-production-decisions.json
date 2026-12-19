@@ -1,0 +1,69 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 175,
+  "newlyAdmitted": 2,
+  "entries": [
+    {
+      "canonicalId": "r1:bathhouse:desert:small:001",
+      "sourceVersion": "15ecf43369f0180222786b52b35b5e0bfbfc7981975f0c5f56c541ebe340fc31",
+      "turns": 0,
+      "classes": [
+        "village"
+      ],
+      "role": "bath-attendant",
+      "nativeSnapshot": "e69a764709ec4676b73e6a608ddf78647fd5cf60ce8bdf509c728dd76d0a1da8",
+      "source": {
+        "path": "src/building-pool/roadmap-1b/m2-community-expansion.mjs",
+        "blob": "1f18ecec08d88ce76080f0d70ad113a17044f31d"
+      },
+      "terrainEvidence": [
+        {
+          "seed": 1467945716,
+          "report": "f805d75b3eab3d6e4ef5e4232856f661db8ce1cf70e27f12c519d351823f86d0",
+          "stage": "2e1aef022ab6378be1b3f5c3fae343895d0aea2584c169b901b3385bc7db386f"
+        },
+        {
+          "seed": 1417612859,
+          "report": "e39c827aac59593343d76bd2e5d4ae1dbf1ec1311e0611805a732c43d379178e",
+          "stage": "4eed59ae41666ff2506c3436d32e86742d4563522044ae2baf41360befff73fb"
+        }
+      ],
+      "intrinsic": "sha256:1b3e09e6c716477b1fe3e9479f1cce0f6711ab5633a75bfb67ce092b0db4108a#r1:bathhouse:desert:small:001",
+      "native": "sha256:f805d75b3eab3d6e4ef5e4232856f661db8ce1cf70e27f12c519d351823f86d0#r1:bathhouse:desert:small:001",
+      "functional": "sha256:4aa7ee07e4b7b17a322091d4f0b7199c7fb55a015e2b8ab789b3a2b521607660#r1:bathhouse:desert:medium:001",
+      "placementContractSha256": "77e29fe756227cb4c50b7b2b6f88d98991da4adb4caa25892ede00caa02cb4bc"
+    },
+    {
+      "canonicalId": "r1:farm-barn:desert:small:001",
+      "sourceVersion": "d307d756c5cded505303775e899dd4816cf05a40d9b9a02cf1ab53b1104a949d",
+      "turns": 0,
+      "classes": [
+        "village"
+      ],
+      "role": "barn-worker",
+      "nativeSnapshot": "92573bb932434b649bc2b539d0fb9f15368092ee09854a981cfc90a0d8874b2f",
+      "source": {
+        "path": "src/building-pool/roadmap-1b/m2-next-regions.mjs",
+        "blob": "d318f16bb801398a0d25a740d154ce243d5bd587"
+      },
+      "terrainEvidence": [
+        {
+          "seed": 1467945716,
+          "report": "f805d75b3eab3d6e4ef5e4232856f661db8ce1cf70e27f12c519d351823f86d0",
+          "stage": "34d795f43e10e59c2f6517a50d11ccedfdd6ad84e1c8dcf5079b53cd4809cf51"
+        },
+        {
+          "seed": 1417612859,
+          "report": "e39c827aac59593343d76bd2e5d4ae1dbf1ec1311e0611805a732c43d379178e",
+          "stage": "4f0df517434d968161342c4109b7afb41eca31f7f74c319cca174c9a70b84198"
+        }
+      ],
+      "intrinsic": "sha256:1b3e09e6c716477b1fe3e9479f1cce0f6711ab5633a75bfb67ce092b0db4108a#r1:farm-barn:desert:small:001",
+      "native": "sha256:f805d75b3eab3d6e4ef5e4232856f661db8ce1cf70e27f12c519d351823f86d0#r1:farm-barn:desert:small:001",
+      "functional": "sha256:4aa7ee07e4b7b17a322091d4f0b7199c7fb55a015e2b8ab789b3a2b521607660#r1:farm-barn:desert:medium:001",
+      "placementContractSha256": "7a9191e83e53623610e3743c02b07bc63bb756fb62b11bc6f7b61ac0b508f1b6"
+    }
+  ]
+}

@@ -22,6 +22,7 @@ function roll(seed,x,z,salt=0){
   hash=Math.imul(hash^(hash>>>15),0x735a2d97);
   return ((hash^(hash>>>15))>>>0)/2**32;
 }
+export {roll as veilreachSeedRoll};
 
 function noise(seed,x,z,scale,salt){
   const gx=Math.floor(x/scale),gz=Math.floor(z/scale);
@@ -349,8 +350,10 @@ export function createSkylands(seed,version=VEILREACH_SOURCE_V1){
     return [...cells.values()];
   }
 
-  function sectionMask(cx,cz){
-    return remember(occupancy,`${cx},${cz}`,128,()=>{
+  function sectionMask(cx,cz,cachedOnly=false){
+    const key=`${cx},${cz}`;
+    if(cachedOnly)return occupancy.get(key);
+    return remember(occupancy,key,128,()=>{
       let mask=0;
       const candidates=nearby(cx*16+8,cz*16+8,localReach+16);
       if(!candidates.some(island=>{

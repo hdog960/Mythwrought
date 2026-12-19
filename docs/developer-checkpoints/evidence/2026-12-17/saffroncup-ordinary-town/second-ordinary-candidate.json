@@ -1,0 +1,38 @@
+{
+  "scope": {
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:1775983142:-2:-3"
+  },
+  "candidate": "r1:tavern:desert:medium:001",
+  "sourceVersion": "7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9",
+  "qualifiedVersions": 212,
+  "browserLaunches": 0,
+  "admissions": 0,
+  "beforeImage": "769e557ebeb81cc5e8a4be4a9241be2d69459a1da4d7e8b9a1596bcd82fb61dd",
+  "failure": "Error: Bounded unforced Town survey reached 145 seconds\n    at yieldToHost (file:///dev/shm/mythwrought-saffroncup.tvMMn2NH/saffroncup-stock-survey.mjs:146:70)\n    at surveySettlementBatched (file:///dev/shm/mythwrought-saffroncup.tvMMn2NH/intake-seat/src/civilization/settlement-survey.mjs:145:15)\n    at async prepareSettlementRegion (file:///dev/shm/mythwrought-saffroncup.tvMMn2NH/intake-seat/src/civilization/combined-settlement-region.mjs:170:18)\n    at async prepareExploredSettlement (file:///dev/shm/mythwrought-saffroncup.tvMMn2NH/intake-seat/src/civilization/ordinary-settlement-generation.mjs:72:16)\n    at async file:///dev/shm/mythwrought-saffroncup.tvMMn2NH/saffroncup-stock-survey.mjs:133:17",
+  "elapsedMs": 150552,
+  "serviceRefusals": [
+    {
+      "missing": [
+        "saffroncup-publican-road"
+      ],
+      "beds": 16,
+      "plots": [
+        "r1:house:desert:medium:011",
+        "r2:market-square:desert:medium:04",
+        "r1:inn:desert:small:003",
+        "r3:blacksmith:desert:small:1",
+        "r2:butcher:desert:small:01",
+        "r1:house:desert:medium:014",
+        "r1:tavern:desert:medium:001",
+        "r1:house:desert:medium:010",
+        "r1:house:desert:small:016",
+        "r1:house:desert:medium:002",
+        "r1:house:desert:medium:018",
+        "r1:house:desert:large:017"
+      ]
+    }
+  ],
+  "observations": []
+}

@@ -1,0 +1,116 @@
+{
+  "seed": 27193,
+  "revision": 7,
+  "trial": {
+    "site": "aw:underground25:entry-trial:3456462574:227:-41:-247:3",
+    "gate": "entry-verified",
+    "bells": {
+      "kind": "wind-bells",
+      "room": "aw:dungeon-room:0:trial",
+      "revision": 3,
+      "expectedRevision": 2,
+      "values": [
+        0,
+        0,
+        0
+      ],
+      "progress": 3,
+      "lastTick": null,
+      "complete": true,
+      "result": "request-owner-puzzle-verification"
+    },
+    "sanctum": "gallery-verified",
+    "bridge": "crossing-admission",
+    "archive": "archive-admission"
+  },
+  "bridgeCorners": [
+    {
+      "x": 308,
+      "y": -41,
+      "z": -247
+    },
+    {
+      "x": 309,
+      "y": -41,
+      "z": -247
+    },
+    {
+      "x": 309,
+      "y": -41,
+      "z": -238
+    },
+    {
+      "x": 308,
+      "y": -41,
+      "z": -238
+    },
+    {
+      "x": 308,
+      "y": -41,
+      "z": -237
+    }
+  ],
+  "bridgeGate": {
+    "x": 308,
+    "y": -40,
+    "z": -236
+  },
+  "bridge": {
+    "x": 308,
+    "y": -41,
+    "z": -205
+  },
+  "archiveMark": {
+    "x": 308,
+    "y": -41,
+    "z": -193
+  },
+  "archiveGate": {
+    "x": 308,
+    "y": -40,
+    "z": -192
+  },
+  "archive": {
+    "x": 308,
+    "y": -41,
+    "z": -183
+  },
+  "galleryWalk": {
+    "positions": 13,
+    "forward": {
+      "ok": true,
+      "frames": 177,
+      "reached": 13,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 177,
+      "reached": 13,
+      "reason": null
+    }
+  },
+  "originalBranchWalk": {
+    "positions": 67,
+    "forward": {
+      "ok": true,
+      "frames": 940,
+      "reached": 67,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 939,
+      "reached": 67,
+      "reason": null
+    }
+  },
+  "restoredExactCells": 20415,
+  "routeMeshBytes": {
+    "19,-16,-3": 75168,
+    "19,-15,-3": 139968,
+    "19,-14,-3": 157248,
+    "19,-13,-3": 109080,
+    "19,-12,-3": 98928
+  }
+}

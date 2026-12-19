@@ -1,0 +1,599 @@
+{
+  "node": "24.22.3",
+  "scope": "Native existing 10000-life benchmark and isolated eight-actor stock selection",
+  "hotFrames": [
+    {
+      "name": "visit",
+      "file": "replay.mjs",
+      "line": 114,
+      "sampleMs": 638.132
+    },
+    {
+      "name": "read",
+      "file": "recording.mjs",
+      "line": 191,
+      "sampleMs": 305.463
+    },
+    {
+      "name": "#drain",
+      "file": "session.mjs",
+      "line": 210,
+      "sampleMs": 217.597
+    },
+    {
+      "name": "#readPose",
+      "file": "recording.mjs",
+      "line": 162,
+      "sampleMs": 164.366
+    },
+    {
+      "name": "#apply",
+      "file": "session.mjs",
+      "line": 134,
+      "sampleMs": 76.562
+    },
+    {
+      "name": "post",
+      "file": "node:inspector",
+      "line": 115,
+      "sampleMs": 53.157
+    },
+    {
+      "name": "step",
+      "file": "replay.mjs",
+      "line": 24,
+      "sampleMs": 33.519
+    },
+    {
+      "name": "applySlots",
+      "file": "session.mjs",
+      "line": 24,
+      "sampleMs": 32.463
+    },
+    {
+      "name": "move",
+      "file": "replay.mjs",
+      "line": 74,
+      "sampleMs": 30.622
+    },
+    {
+      "name": "decodeUTF8",
+      "file": "",
+      "line": 0,
+      "sampleMs": 29.851
+    },
+    {
+      "name": "#text",
+      "file": "recording.mjs",
+      "line": 154,
+      "sampleMs": 29.415
+    },
+    {
+      "name": "decodeReceipt",
+      "file": "recording.mjs",
+      "line": 10,
+      "sampleMs": 26.402
+    }
+  ],
+  "originalRenderCollect": {
+    "visit-canonical-candidate": {
+      "scenario": "canonical",
+      "n": 10000,
+      "events": 670000,
+      "actions": 60000,
+      "encodedBytes": 22722500,
+      "hydrateMs": 1485.54,
+      "hydrateCpuMs": 1972.821,
+      "heapAfterHydrateMiB": 42.7,
+      "peakRssMiB": 292.21,
+      "activeAtStart": 10000,
+      "slices": 700,
+      "replayWallMs": 1827.83,
+      "replayCpuMs": 1819.184,
+      "totalDrawBatches": 13790,
+      "replayMs": {
+        "p50": 1.457,
+        "p95": 3.281,
+        "max": 37.278
+      },
+      "collectMs": {
+        "p50": 0.667,
+        "p95": 1.143,
+        "max": 12.304
+      },
+      "combinedSliceMs": {
+        "p50": 2.175,
+        "p95": 4.382,
+        "max": 39.69
+      },
+      "incrementalSnapshotMs": 0.34,
+      "terrainCacheBytes": 99004,
+      "materializedColumns": 106,
+      "result": "PASS"
+    },
+    "visit-canonical-control": {
+      "scenario": "canonical",
+      "n": 10000,
+      "events": 670000,
+      "actions": 60000,
+      "encodedBytes": 22722500,
+      "hydrateMs": 1983.16,
+      "hydrateCpuMs": 2097.524,
+      "heapAfterHydrateMiB": 42.65,
+      "peakRssMiB": 296.55,
+      "activeAtStart": 10000,
+      "slices": 700,
+      "replayWallMs": 1694.34,
+      "replayCpuMs": 1578.837,
+      "totalDrawBatches": 13790,
+      "replayMs": {
+        "p50": 1.076,
+        "p95": 3.698,
+        "max": 28.763
+      },
+      "collectMs": {
+        "p50": 0.308,
+        "p95": 1.921,
+        "max": 34.413
+      },
+      "combinedSliceMs": {
+        "p50": 1.415,
+        "p95": 5.133,
+        "max": 35.449
+      },
+      "incrementalSnapshotMs": 0.24,
+      "terrainCacheBytes": 99004,
+      "materializedColumns": 106,
+      "result": "PASS"
+    },
+    "visit-dispersed-candidate": {
+      "scenario": "dispersed",
+      "n": 10000,
+      "events": 670000,
+      "actions": 60000,
+      "encodedBytes": 22994994,
+      "hydrateMs": 620.26,
+      "hydrateCpuMs": 405.87,
+      "heapAfterHydrateMiB": 23.97,
+      "peakRssMiB": 181.41,
+      "activeAtStart": 10000,
+      "slices": 700,
+      "replayWallMs": 2929.26,
+      "replayCpuMs": 2149.212,
+      "totalDrawBatches": 14111,
+      "replayMs": {
+        "p50": 1.659,
+        "p95": 6.678,
+        "max": 48.188
+      },
+      "collectMs": {
+        "p50": 0.909,
+        "p95": 5.482,
+        "max": 25.452
+      },
+      "combinedSliceMs": {
+        "p50": 2.631,
+        "p95": 10.995,
+        "max": 58.837
+      },
+      "incrementalSnapshotMs": 0.41,
+      "terrainCacheBytes": 478208,
+      "materializedColumns": 1188,
+      "result": "PASS"
+    },
+    "visit-dispersed-control": {
+      "scenario": "dispersed",
+      "n": 10000,
+      "events": 670000,
+      "actions": 60000,
+      "encodedBytes": 22994994,
+      "hydrateMs": 452.92,
+      "hydrateCpuMs": 389.823,
+      "heapAfterHydrateMiB": 23.98,
+      "peakRssMiB": 181.49,
+      "activeAtStart": 10000,
+      "slices": 700,
+      "replayWallMs": 2970.32,
+      "replayCpuMs": 2448.25,
+      "totalDrawBatches": 14111,
+      "replayMs": {
+        "p50": 1.574,
+        "p95": 7.604,
+        "max": 63.032
+      },
+      "collectMs": {
+        "p50": 0.962,
+        "p95": 5.089,
+        "max": 42.928
+      },
+      "combinedSliceMs": {
+        "p50": 2.594,
+        "p95": 14.489,
+        "max": 75.477
+      },
+      "incrementalSnapshotMs": 0.28,
+      "terrainCacheBytes": 478208,
+      "materializedColumns": 1188,
+      "result": "PASS"
+    }
+  },
+  "stockSelectionPairs": {
+    "stock-canonical-candidate-1": {
+      "scenario": "canonical",
+      "n": 10000,
+      "events": 670000,
+      "actions": 60000,
+      "encodedBytes": 22722500,
+      "hydrateMs": 1964.8,
+      "hydrateCpuMs": 1702.236,
+      "heapAfterHydrateMiB": 44.22,
+      "peakRssMiB": 283.51,
+      "activeAtStart": 10000,
+      "slices": 700,
+      "replayWallMs": 1566.87,
+      "replayCpuMs": 1330.038,
+      "totalDrawBatches": 694,
+      "replayMs": {
+        "p50": 1.077,
+        "p95": 5.531,
+        "max": 21.079
+      },
+      "collectMs": {
+        "p50": 0.345,
+        "p95": 1.171,
+        "max": 10.903
+      },
+      "combinedSliceMs": {
+        "p50": 1.476,
+        "p95": 6.454,
+        "max": 22.256
+      },
+      "incrementalSnapshotMs": 0.24,
+      "terrainCacheBytes": 99004,
+      "materializedColumns": 106,
+      "maxDrawn": 8,
+      "stockDrawSha256": "8f52a891da68f42a892461e4e02efa2ecdcee314ee2467f34f7e131f73820214",
+      "result": "PASS"
+    },
+    "stock-canonical-candidate-2": {
+      "scenario": "canonical",
+      "n": 10000,
+      "events": 670000,
+      "actions": 60000,
+      "encodedBytes": 22722500,
+      "hydrateMs": 1610.76,
+      "hydrateCpuMs": 1815.307,
+      "heapAfterHydrateMiB": 44.42,
+      "peakRssMiB": 294.75,
+      "activeAtStart": 10000,
+      "slices": 700,
+      "replayWallMs": 1367.99,
+      "replayCpuMs": 1406.839,
+      "totalDrawBatches": 694,
+      "replayMs": {
+        "p50": 1.1,
+        "p95": 2.658,
+        "max": 22.073
+      },
+      "collectMs": {
+        "p50": 0.344,
+        "p95": 0.888,
+        "max": 20.79
+      },
+      "combinedSliceMs": {
+        "p50": 1.447,
+        "p95": 3.733,
+        "max": 23.492
+      },
+      "incrementalSnapshotMs": 0.29,
+      "terrainCacheBytes": 99004,
+      "materializedColumns": 106,
+      "maxDrawn": 8,
+      "stockDrawSha256": "8f52a891da68f42a892461e4e02efa2ecdcee314ee2467f34f7e131f73820214",
+      "result": "PASS"
+    },
+    "stock-canonical-control-1": {
+      "scenario": "canonical",
+      "n": 10000,
+      "events": 670000,
+      "actions": 60000,
+      "encodedBytes": 22722500,
+      "hydrateMs": 1768.97,
+      "hydrateCpuMs": 2046.956,
+      "heapAfterHydrateMiB": 44.43,
+      "peakRssMiB": 294.36,
+      "activeAtStart": 10000,
+      "slices": 700,
+      "replayWallMs": 1840.71,
+      "replayCpuMs": 1666.079,
+      "totalDrawBatches": 694,
+      "replayMs": {
+        "p50": 1.3,
+        "p95": 3.888,
+        "max": 26.608
+      },
+      "collectMs": {
+        "p50": 0.57,
+        "p95": 1.127,
+        "max": 22.03
+      },
+      "combinedSliceMs": {
+        "p50": 1.882,
+        "p95": 4.849,
+        "max": 28.149
+      },
+      "incrementalSnapshotMs": 0.25,
+      "terrainCacheBytes": 99004,
+      "materializedColumns": 106,
+      "maxDrawn": 8,
+      "stockDrawSha256": "8f52a891da68f42a892461e4e02efa2ecdcee314ee2467f34f7e131f73820214",
+      "result": "PASS"
+    },
+    "stock-canonical-control-2": {
+      "scenario": "canonical",
+      "n": 10000,
+      "events": 670000,
+      "actions": 60000,
+      "encodedBytes": 22722500,
+      "hydrateMs": 2139.78,
+      "hydrateCpuMs": 1674.502,
+      "heapAfterHydrateMiB": 44.36,
+      "peakRssMiB": 283.71,
+      "activeAtStart": 10000,
+      "slices": 700,
+      "replayWallMs": 2410.76,
+      "replayCpuMs": 1631.946,
+      "totalDrawBatches": 694,
+      "replayMs": {
+        "p50": 1.274,
+        "p95": 7.028,
+        "max": 64.898
+      },
+      "collectMs": {
+        "p50": 0.483,
+        "p95": 4.337,
+        "max": 18.24
+      },
+      "combinedSliceMs": {
+        "p50": 1.862,
+        "p95": 9.886,
+        "max": 78.27
+      },
+      "incrementalSnapshotMs": 0.32,
+      "terrainCacheBytes": 99004,
+      "materializedColumns": 106,
+      "maxDrawn": 8,
+      "stockDrawSha256": "8f52a891da68f42a892461e4e02efa2ecdcee314ee2467f34f7e131f73820214",
+      "result": "PASS"
+    },
+    "stock-dispersed-candidate-1": {
+      "scenario": "dispersed",
+      "n": 10000,
+      "events": 670000,
+      "actions": 60000,
+      "encodedBytes": 22994994,
+      "hydrateMs": 442.35,
+      "hydrateCpuMs": 458.264,
+      "heapAfterHydrateMiB": 25.48,
+      "peakRssMiB": 250.47,
+      "activeAtStart": 10000,
+      "slices": 700,
+      "replayWallMs": 2165.09,
+      "replayCpuMs": 2082.817,
+      "totalDrawBatches": 694,
+      "replayMs": {
+        "p50": 1.762,
+        "p95": 4.365,
+        "max": 24.526
+      },
+      "collectMs": {
+        "p50": 0.548,
+        "p95": 1.834,
+        "max": 48.241
+      },
+      "combinedSliceMs": {
+        "p50": 2.315,
+        "p95": 6.828,
+        "max": 72.767
+      },
+      "incrementalSnapshotMs": 0.32,
+      "terrainCacheBytes": 478208,
+      "materializedColumns": 1188,
+      "maxDrawn": 8,
+      "stockDrawSha256": "6b18e8adfbdf902b0c93f2cf3b1bb1dcd98dc2bd5596b885981d27eb70c72276",
+      "result": "PASS"
+    },
+    "stock-dispersed-control-1": {
+      "scenario": "dispersed",
+      "n": 10000,
+      "events": 670000,
+      "actions": 60000,
+      "encodedBytes": 22994994,
+      "hydrateMs": 350,
+      "hydrateCpuMs": 291.8,
+      "heapAfterHydrateMiB": 25.47,
+      "peakRssMiB": 184.29,
+      "activeAtStart": 10000,
+      "slices": 700,
+      "replayWallMs": 2353.35,
+      "replayCpuMs": 1683.904,
+      "totalDrawBatches": 694,
+      "replayMs": {
+        "p50": 1.232,
+        "p95": 6.479,
+        "max": 26.289
+      },
+      "collectMs": {
+        "p50": 0.489,
+        "p95": 4.73,
+        "max": 18.804
+      },
+      "combinedSliceMs": {
+        "p50": 1.905,
+        "p95": 9.095,
+        "max": 30.034
+      },
+      "incrementalSnapshotMs": 0.32,
+      "terrainCacheBytes": 478208,
+      "materializedColumns": 1188,
+      "maxDrawn": 8,
+      "stockDrawSha256": "6b18e8adfbdf902b0c93f2cf3b1bb1dcd98dc2bd5596b885981d27eb70c72276",
+      "result": "PASS"
+    }
+  },
+  "stockSelectionThreadPairs": {
+    "thread-canonical-candidate": {
+      "scenario": "canonical",
+      "n": 10000,
+      "events": 670000,
+      "actions": 60000,
+      "encodedBytes": 22722500,
+      "hydrateMs": 2007.5,
+      "hydrateCpuMs": 2120.374,
+      "heapAfterHydrateMiB": 44.43,
+      "peakRssMiB": 296.39,
+      "activeAtStart": 10000,
+      "slices": 700,
+      "replayWallMs": 2468.84,
+      "replayCpuMs": 2205.099,
+      "totalDrawBatches": 694,
+      "replayMs": {
+        "p50": 1.616,
+        "p95": 4.6,
+        "max": 24.524
+      },
+      "collectMs": {
+        "p50": 0.787,
+        "p95": 2.691,
+        "max": 23.052
+      },
+      "combinedSliceMs": {
+        "p50": 2.52,
+        "p95": 8.19,
+        "max": 29.215
+      },
+      "incrementalSnapshotMs": 0.38,
+      "terrainCacheBytes": 99004,
+      "materializedColumns": 106,
+      "maxDrawn": 8,
+      "selectorThreadMs": 641.711,
+      "stockDrawSha256": "8f52a891da68f42a892461e4e02efa2ecdcee314ee2467f34f7e131f73820214",
+      "result": "PASS"
+    },
+    "thread-canonical-control": {
+      "scenario": "canonical",
+      "n": 10000,
+      "events": 670000,
+      "actions": 60000,
+      "encodedBytes": 22722500,
+      "hydrateMs": 1328.42,
+      "hydrateCpuMs": 1662.314,
+      "heapAfterHydrateMiB": 44.42,
+      "peakRssMiB": 292.91,
+      "activeAtStart": 10000,
+      "slices": 700,
+      "replayWallMs": 2505.44,
+      "replayCpuMs": 1535.476,
+      "totalDrawBatches": 694,
+      "replayMs": {
+        "p50": 1.172,
+        "p95": 6.083,
+        "max": 26.367
+      },
+      "collectMs": {
+        "p50": 0.596,
+        "p95": 5.107,
+        "max": 25.142
+      },
+      "combinedSliceMs": {
+        "p50": 1.884,
+        "p95": 9.257,
+        "max": 33.196
+      },
+      "incrementalSnapshotMs": 0.26,
+      "terrainCacheBytes": 99004,
+      "materializedColumns": 106,
+      "maxDrawn": 8,
+      "selectorThreadMs": 457.526,
+      "stockDrawSha256": "8f52a891da68f42a892461e4e02efa2ecdcee314ee2467f34f7e131f73820214",
+      "result": "PASS"
+    },
+    "thread-dispersed-candidate": {
+      "scenario": "dispersed",
+      "n": 10000,
+      "events": 670000,
+      "actions": 60000,
+      "encodedBytes": 22994994,
+      "hydrateMs": 288.59,
+      "hydrateCpuMs": 353.2,
+      "heapAfterHydrateMiB": 25.48,
+      "peakRssMiB": 185.09,
+      "activeAtStart": 10000,
+      "slices": 700,
+      "replayWallMs": 1706.46,
+      "replayCpuMs": 1615.868,
+      "totalDrawBatches": 694,
+      "replayMs": {
+        "p50": 1.242,
+        "p95": 3.209,
+        "max": 23.341
+      },
+      "collectMs": {
+        "p50": 0.587,
+        "p95": 1.238,
+        "max": 21.041
+      },
+      "combinedSliceMs": {
+        "p50": 1.826,
+        "p95": 4.908,
+        "max": 24.37
+      },
+      "incrementalSnapshotMs": 0.34,
+      "terrainCacheBytes": 478208,
+      "materializedColumns": 1188,
+      "maxDrawn": 8,
+      "selectorThreadMs": 411.076,
+      "stockDrawSha256": "6b18e8adfbdf902b0c93f2cf3b1bb1dcd98dc2bd5596b885981d27eb70c72276",
+      "result": "PASS"
+    },
+    "thread-dispersed-control": {
+      "scenario": "dispersed",
+      "n": 10000,
+      "events": 670000,
+      "actions": 60000,
+      "encodedBytes": 22994994,
+      "hydrateMs": 446.27,
+      "hydrateCpuMs": 488.692,
+      "heapAfterHydrateMiB": 25.48,
+      "peakRssMiB": 184.46,
+      "activeAtStart": 10000,
+      "slices": 700,
+      "replayWallMs": 1653.71,
+      "replayCpuMs": 1577.798,
+      "totalDrawBatches": 694,
+      "replayMs": {
+        "p50": 1.201,
+        "p95": 3.429,
+        "max": 22.629
+      },
+      "collectMs": {
+        "p50": 0.445,
+        "p95": 1.304,
+        "max": 18.499
+      },
+      "combinedSliceMs": {
+        "p50": 1.658,
+        "p95": 4.856,
+        "max": 24.505
+      },
+      "incrementalSnapshotMs": 0.41,
+      "terrainCacheBytes": 478208,
+      "materializedColumns": 1188,
+      "maxDrawn": 8,
+      "selectorThreadMs": 346.255,
+      "stockDrawSha256": "6b18e8adfbdf902b0c93f2cf3b1bb1dcd98dc2bd5596b885981d27eb70c72276",
+      "result": "PASS"
+    }
+  },
+  "decision": "Park both variants. Exact control selection and limits preserved during trial. No gameplay source changed."
+}

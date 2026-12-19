@@ -1,0 +1,126 @@
+{
+  "status": "pending-canonical-review",
+  "productionQualified": false,
+  "oldApprovals": 198,
+  "privateCatalogVersions": 199,
+  "originalVersions": 3030,
+  "original": {
+    "canonicalId": "r1:bathhouse:desert:large:002",
+    "sourceVersion": "603cce996b46dd0a7726872d5c9140f0d9c625e87fe61c29a573e3e0e0088fce",
+    "classes": [
+      "city"
+    ],
+    "turns": [
+      0
+    ]
+  },
+  "visualApproval": {
+    "path": "original-sirocco-v125912-canonical-visual-review.json",
+    "sha256": "270d696b4ab744ef509873dd788352d999df98bd52c4b6a600bf87c182f5581e",
+    "approvedViews": 13
+  },
+  "base": {
+    "git": "0ba300f4ca7d558eb5356af1bec2fdf3da97d377",
+    "version": "20261214-v1263",
+    "manifestSha256": "81636582705b351d65f955f3885ea5e2b7d6fc71a3b1b9fd0d098e60255406ca"
+  },
+  "candidate": {
+    "version": "20261214-v126301",
+    "release": "20261214-sirocco-production-candidate-rc1",
+    "manifestSha256": "c8cd46a93b3a193928844b9596073eb50e4597995bf09845e85b2286fdb5ccce",
+    "assets": 1496,
+    "retainedAdmissions": 198,
+    "sourceAndGeometryRowsUnchanged": true,
+    "oldGeometryPinsUnchanged": true,
+    "receivingSha256": "90fa5e86d13e58b93913accfeda1876fa088b25eb3f8d9d332cf6dd1d19871bf",
+    "decision": {
+      "path": "original-sirocco-v126301-private-decision.json",
+      "sha256": "5ae5f473fd1057236232fe43b8a48470443783bf98a7e283636cbcb2abcbced1",
+      "rawSha256": "5ae5f473fd1057236232fe43b8a48470443783bf98a7e283636cbcb2abcbced1"
+    },
+    "packetHashes": {
+      "catalog-pins.mjs": "f266136c18651b0ed75351d361468126829eaee96a0909b3cf3b51015778908d",
+      "catalog.json.gz": "de1d37ed8985efb5bf7c0b7dc695074ad16319cb51c18c40adcee13f8c8fca7a",
+      "production-approvals.json.gz": "313c583795bda587bb6818e73c732992f2369df87e107919af2265618d609628",
+      "services/603cce996b46dd0a7726872d5c9140f0d9c625e87fe61c29a573e3e0e0088fce.json.gz": "984d34c902c061cd9c353e446ded2b61a098749935b7c03b5ab52c25c71e747f"
+    },
+    "originalPayloadSha256": "603cce996b46dd0a7726872d5c9140f0d9c625e87fe61c29a573e3e0e0088fce"
+  },
+  "history": [
+    {
+      "phase": "native preflight",
+      "outcome": "The first verifier rejected its own provisionally inferred fixture shape. The corrected check authenticates the existing Pack 5 receiving entry and workplace variant without changing the runtime."
+    },
+    {
+      "phase": "private capacity metadata preflight",
+      "outcome": "The first diagnostic combined the committed 198 pins with the private 199 index and reported Bounded building source size mismatch. The rebuilt diagnostic imports the exact staged catalog owner. Candidate assets stayed unchanged."
+    },
+    {
+      "phase": "negative unapproved-review control",
+      "outcome": "Exit 1. The packer refused before writing a candidate directory."
+    }
+  ],
+  "catalogProof": {
+    "stock": {
+      "path": "original-sirocco-v126301-private-stock.json.gz",
+      "sha256": "e640b0e2e41cea89055592a684bc5c64807bf5dc42d98bc8ad958440ab83e858",
+      "rawSha256": "6de172e786074f1c70aa3678edda3586c5a3b27d90e3650d916699a4279f8659"
+    },
+    "cold": {
+      "path": "original-sirocco-v126301-private-cold.json.gz",
+      "sha256": "9a8ea8cfb3ad4245d90f76f25a0cc7ca1392d367549aee9109fc3cdc53ca28c0",
+      "rawSha256": "94b0e4bac5fb964bc71ccaf0581a7a1fdd0dbdb4fde453ea022ca28a3705219d"
+    },
+    "capacity": {
+      "path": "original-sirocco-v126301-private-capacity.json",
+      "sha256": "1a84d6f698d80ee81eb43aec4c2c771c4baafc90abf265a107044ddcec4f2f31",
+      "rawSha256": "1a84d6f698d80ee81eb43aec4c2c771c4baafc90abf265a107044ddcec4f2f31"
+    },
+    "world": {
+      "seed": 1775983142,
+      "generator": "mythwrought-world-ascension-v56",
+      "status": {
+        "enabled": true,
+        "pack5Ready": false,
+        "saveLease": true,
+        "surveying": false,
+        "deferred": null,
+        "surveyStarts": 0
+      },
+      "spawn": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 9,
+        "yaw": 3.141592653589793,
+        "seed": 1775983142,
+        "creative": false,
+        "onGround": true
+      },
+      "village": {
+        "site": null,
+        "citizens": [],
+        "tradeAvailable": false
+      },
+      "offline": true
+    },
+    "sourceReads": [
+      "/assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+      "/assets/civilization/ordinary-desert-production/catalog.json.gz",
+      "/assets/civilization/ordinary-desert-production/services/603cce996b46dd0a7726872d5c9140f0d9c625e87fe61c29a573e3e0e0088fce.json.gz"
+    ],
+    "stockMilliseconds": 24021,
+    "coldMilliseconds": 7796,
+    "historicalSource": "Exact v125912 scoped bath service and separately recovered existing landmark in generator v120."
+  },
+  "launchTimings": [
+    "START stock 2026-12-14T20:05:47.3091039-06:00",
+    "END stock exit=0 ms=24021 2026-12-14T20:06:11.3303607-06:00",
+    "START cold 2026-12-14T20:06:11.3363609-06:00",
+    "END cold exit=0 ms=7796 2026-12-14T20:06:19.1330027-06:00"
+  ],
+  "environment": {
+    "node": "v26.15.0",
+    "playwright": "1.58.2",
+    "chrome": "159.0.8154.58"
+  }
+}

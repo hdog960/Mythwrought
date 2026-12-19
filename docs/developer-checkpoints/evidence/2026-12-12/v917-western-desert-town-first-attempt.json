@@ -1,0 +1,79 @@
+{
+  "release": "20261212-west-cinnabar-residents-rc1",
+  "sha256": "42a7dbd8076d8962694be4214070cd4169c0c8db8e9e325901f4cef9d2a16b74",
+  "stage": "observe an original Western Desert resident leaving the authenticated bedside",
+  "worker": {
+    "staffed": {
+      "id": "citizen:cinnabar:-1247:-4:4:market-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-market-court",
+      "restored": false,
+      "actor": {
+        "id": "mob-1z1410h-1",
+        "position": [
+          -2694.5961200137904,
+          15,
+          3495.500000000043
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "moving": {
+      "id": "citizen:cinnabar:-1247:-4:4:market-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "return-to-arrival-arcade",
+      "restored": false,
+      "actor": {
+        "id": "mob-1z1410h-1",
+        "position": [
+          -2695.5062698762304,
+          15,
+          3495.5000000000045
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "workday": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"citizen:cinnabar:-1247:-4:4:market-worker\\\",\\\"placement\\\":\\\"6028695287a03fa8918a83cfce8a9becd3bb22754f3774567aa8a7f11376e344\\\",\\\"movement\\\":{\\\"shift\\\":1,\\\"waypoint\\\":1,\\\"wait\\\":0,\\\"position\\\":[-2695.7516032095646,15,3495.5000000000027]}}\",\"checksum\":\"7dcfdc34\"}",
+    "savedPosition": [
+      -2695.7516032095646,
+      15,
+      3495.5000000000027
+    ]
+  },
+  "observed": {
+    "status": "World edits verified and saved",
+    "notice": "",
+    "pose": {
+      "x": -2698.5,
+      "z": 3495.5,
+      "feet": 15.000996249999998,
+      "yaw": 1.5707963267948966,
+      "seed": -1247,
+      "creative": false,
+      "onGround": true
+    },
+    "worker": {
+      "id": "citizen:cinnabar:-1247:-4:4:market-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "return-to-arrival-arcade",
+      "restored": false,
+      "actor": {
+        "id": "mob-1z1410h-1",
+        "position": [
+          -2695.7516032095646,
+          15,
+          3495.5000000000027
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    }
+  },
+  "errors": [],
+  "failure": "The test attempted to open Settings while its full-screen overlay was still open after the worker save. The Playwright tap on #menu timed out as the existing overlay intercepted pointer events. The runner reopened only when Settings was closed, and r2 passed."
+}

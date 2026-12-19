@@ -1,0 +1,89 @@
+{
+  "schema": "mythwrought.switchback-quarry-visual-candidate.v1",
+  "attempt": {
+    "number": 4,
+    "exitCode": 0,
+    "copiedPaidProfile": true,
+    "rawReportSpanSeconds": 67,
+    "runner": "tests/civ-original-brookrail-grain-browser.mjs",
+    "modes": [
+      "CIV_SWITCHBACK_DRYING_ONLY=1",
+      "CIV_SWITCHBACK_RECOVERY=1"
+    ]
+  },
+  "runtime": {
+    "build": "20261214-v1237",
+    "release": "20261214-native-ground-granary-rc1",
+    "manifestSha256": "6a1638b40497f2a29f28c6947f1a1b4add73656653404c9b84a9e902d49d1378",
+    "networkRecoveryModuleSha256": "c0b96849cb236f01f3a6ae5ecee7ec30373b67f949be6d48502f8caa5441c63d"
+  },
+  "report": {
+    "path": "attempt-04-recovery-copy.json.gz",
+    "sha256": "4f2eef43b41944b20d93ad5d6d058cd06e20d1e1724e1cc3b7396a43fc33e110",
+    "uncompressedSha256": "39ad7f817ceafa86372bc02e96c1f7fe5d30831fec3f6f4cf11b5130700c81c1"
+  },
+  "priorOfflineRefusal": "attempt-03-scope.json",
+  "previousScopedVisuals": "../switchback-quarry-v1237-visual-supplement/scope.json",
+  "subject": {
+    "site": "civ:surface-v1:1518278573:-1:0",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120",
+    "canonicalId": "r1:farm-barn:mountain:medium:001",
+    "sourceVersion": "2a828ac5b52347cdf357328fe1a2d8103c051ce570066199a4aae4445e4dae1f",
+    "turns": 0
+  },
+  "recovery": {
+    "url": "http://127.0.0.1:49202/recover.html",
+    "status": "The game is repaired. Open Mythwrought to return to your saves.",
+    "release": "20261214-native-ground-granary-rc1",
+    "openGame": true,
+    "retry": false
+  },
+  "cold": {
+    "url": "http://127.0.0.1:49202/?alpha-preview",
+    "status": 200,
+    "fromServiceWorker": true,
+    "release": "20261214-native-ground-granary-rc1",
+    "recoveryRelease": null,
+    "title": "MYTHWROUGHT — v0.09 Foundation",
+    "online": false,
+    "worker": "http://127.0.0.1:49202/sw-m5.js",
+    "banks": [
+      {
+        "name": "mythwrought-m5-shell-20261214-native-ground-granary-rc1",
+        "rootStatus": 200,
+        "indexStatus": 200
+      }
+    ]
+  },
+  "receipts": {
+    "placementSha256": "1464e6df92e878443d3fe543c7897ce79ddb64810b2f2875a14ae9d01975b900",
+    "pavedStageSha256": "fdccc0773b94155736098c1cd76199038c677ca24e3107a4aa9cbae9cc6071f5"
+  },
+  "exactPaidLedgerSha256": "016669d78d58af8f00f6c36aac0053bbcd8a4b62a251d1c4f930fd075a0e5b43",
+  "capture": {
+    "filename": "drying-corner-attempt-04.png",
+    "sha256": "b07d30e3386e61e95b8b0339d80aa0baf7c762df3d2972407c7e321669393426",
+    "bytes": 511984,
+    "sourceRays": [
+      [
+        -295,
+        18,
+        396
+      ],
+      [
+        -294,
+        18,
+        396
+      ]
+    ],
+    "consecutiveClear": 3,
+    "furnishingOverlapObserved": false,
+    "backgroundSheepVisible": true
+  },
+  "observation": "Both original drying furnishings are visible with clear separation from the naturally moving foreground population. A sheep remains visible behind the furnishings in the image.",
+  "pendingCanonicalReview": true,
+  "productionQualified": false,
+  "wholeSettlementQualified": false,
+  "physicalIPhoneVerified": false
+}

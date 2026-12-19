@@ -1,0 +1,165 @@
+{
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v41",
+  "browser": "156.0.8078.79",
+  "saveOnly": false,
+  "errors": [],
+  "ground": {
+    "upperDrawnVertices": 0,
+    "upperOwners": 0,
+    "upperBytes": 0,
+    "chunks": 18,
+    "farRendererPresent": false,
+    "graphicsError": 0,
+    "pose": {
+      "x": 0.5,
+      "z": 0.5,
+      "feet": 3,
+      "yaw": 0.9707461133931431,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "underside": {
+    "upperDrawnVertices": 1278,
+    "upperOwners": 3,
+    "upperBytes": 46008,
+    "chunks": 12,
+    "farRendererPresent": false,
+    "graphicsError": 0,
+    "pose": {
+      "x": 42.5,
+      "z": 28.5,
+      "feet": 44.57410502899998,
+      "yaw": 0.9380474917927135,
+      "seed": 180,
+      "creative": false,
+      "onGround": false
+    }
+  },
+  "extendedRange": {
+    "upperDrawnVertices": 390,
+    "upperOwners": 1,
+    "upperBytes": 14040,
+    "chunks": 24,
+    "farRendererPresent": false,
+    "graphicsError": 0,
+    "pose": {
+      "x": -79.5,
+      "z": 39.5,
+      "feet": 109.01,
+      "yaw": 1.5707963267948966,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    "owner": "sky:-1,2,4",
+    "minimumHorizontalBlocks": 63.5
+  },
+  "downwardCoverage": {
+    "upperDrawnVertices": 32622,
+    "upperOwners": 8,
+    "upperBytes": 1584360,
+    "chunks": 25,
+    "farRendererPresent": false,
+    "graphicsError": 0,
+    "pose": {
+      "x": 57.5,
+      "z": 39.5,
+      "feet": 126.01,
+      "yaw": -1.5707963267948966,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    "owner": "sky:2,2,5",
+    "naturalHit": [
+      36,
+      105,
+      39
+    ]
+  },
+  "crownApproach": {
+    "upperDrawnVertices": 23916,
+    "upperOwners": 8,
+    "upperBytes": 1033344,
+    "chunks": 25,
+    "farRendererPresent": false,
+    "graphicsError": 0,
+    "pose": {
+      "x": 56.646478290087536,
+      "z": 38.91601146163873,
+      "feet": 126.46268765300003,
+      "yaw": 0.9347408997307581,
+      "seed": 180,
+      "creative": true,
+      "onGround": false
+    }
+  },
+  "landing": {
+    "x": 57.646478290087536,
+    "z": 38.91601146163873,
+    "feet": 117,
+    "yaw": 0.9347408997307581,
+    "seed": 180,
+    "creative": false,
+    "onGround": true
+  },
+  "build": "20261211-veilreach-downward-rec20-rc1",
+  "flightCapture": {
+    "renderer": "resident-chunks",
+    "foregroundFrameIntervals": {
+      "frames": 242,
+      "durationMs": 23682,
+      "p50Ms": 83.3,
+      "p95Ms": 300,
+      "p99Ms": 483.3,
+      "worstMs": 566.6,
+      "approxFps": 10,
+      "slowFrames": 166
+    },
+    "framesWithVisibleUpper": 216,
+    "peaks": {
+      "physicalOwners": 8,
+      "physicalGpuBytes": 1641384,
+      "visibleUpperVertices": 42756,
+      "maxUpperUploadBytes": 507816
+    },
+    "uploadedUpperBytes": 8517744,
+    "contextLosses": 0,
+    "stream": {
+      "predicted": 2,
+      "served": 7,
+      "swapped": 45,
+      "bodyWaiting": 4,
+      "flightWaits": 0,
+      "rangeProbes": 52,
+      "slowestRangeProbeMs": 6.7,
+      "downwardMaxOwners": 3,
+      "downwardPendingFrames": 5,
+      "slowestDownwardProbeMs": 14.9
+    },
+    "position": {
+      "x": 57.646478290087536,
+      "feet": 117,
+      "z": 38.91601146163873,
+      "yaw": -3.0810386315552236,
+      "pitch": -0.7027211443044252
+    },
+    "graphicsLossCount": 0
+  },
+  "offline": {
+    "edit": {
+      "cell": [
+        57,
+        116,
+        37
+      ],
+      "block": 1
+    },
+    "exactPrimaryAndJournal": true,
+    "historicalSlotExact": true
+  },
+  "pass": true
+}

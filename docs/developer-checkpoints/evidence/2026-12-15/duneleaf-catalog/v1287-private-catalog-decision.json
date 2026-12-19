@@ -1,0 +1,73 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 204,
+  "status": "pending-canonical-review",
+  "candidateVersions": 1,
+  "entries": [
+    {
+      "canonicalId": "r2:bookshop:desert:large:03",
+      "sourceVersion": "40b64ff1de62f7367694ce1d67c8e882ae63141bdcbe6beae4ab7de9b799df2c",
+      "turns": 2,
+      "classes": [
+        "city"
+      ],
+      "item": "artifice:material:desert-travel-volume",
+      "role": "bookseller",
+      "source": {
+        "path": "src/building-pool/unified/bookshops-and-butchers.mjs",
+        "blob": "d9c2822788cbbf5d257e7ef9d3f4530d6cb58797"
+      },
+      "terrainEvidence": [
+        {
+          "scope": {
+            "seed": 1467945716,
+            "site": "civ:surface-v1:1467945716:3:-1",
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "plot": {
+            "canonicalId": "r2:bookshop:desert:large:03",
+            "sourceVersion": "40b64ff1de62f7367694ce1d67c8e882ae63141bdcbe6beae4ab7de9b799df2c",
+            "turns": 2,
+            "origin": [
+              2714,
+              10,
+              -339
+            ]
+          },
+          "report": "c75b9aa450bbe79a944b04713851114f196bffc921ec80c0cc40ac424f1d2041",
+          "placement": "c4ed79250ada5c28f70f037b378f02360ef70cd87e167a865a60670feb5af479",
+          "paving": "ced7ce22c2db40db4159bd331b9a13001eaee6cc5687252e738f6e6489236394",
+          "entrances": 2
+        },
+        {
+          "scope": {
+            "seed": 1417612859,
+            "site": "civ:surface-v1:1417612859:0:-4",
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "plot": {
+            "canonicalId": "r2:bookshop:desert:large:03",
+            "sourceVersion": "40b64ff1de62f7367694ce1d67c8e882ae63141bdcbe6beae4ab7de9b799df2c",
+            "turns": 2,
+            "origin": [
+              392,
+              11,
+              -2766
+            ]
+          },
+          "report": "bb093377d4b9d2a075bf2c6f4fc7b489787f92c35957895d0e93e041013bd1ee",
+          "placement": "428fbe4ac297fd7820f9ada17b2f6d2452f4905fed8676db62f9309902523f4d",
+          "paving": "3ac22ebfb441ec0b2ea99cf6f951065a2456878c7b6759f9c2581168aba189b1",
+          "entrances": 2
+        }
+      ],
+      "native": "sha256:c75b9aa450bbe79a944b04713851114f196bffc921ec80c0cc40ac424f1d2041#r2:bookshop:desert:large:03",
+      "placementReceipt": "sha256:ced7ce22c2db40db4159bd331b9a13001eaee6cc5687252e738f6e6489236394#r2:bookshop:desert:large:03",
+      "functional": "sha256:37928c5690a9e3bb94026d1ecfdfe4b7015534c29f3a261721a944ffd8277823#r2:bookshop:desert:large:03",
+      "originalVisual": "sha256:949b4bc5a49d655cef41a3cbeba92b99ed40bd8fec9baf341e4ad1cac98c7671#r2:bookshop:desert:large:03",
+      "placementContractSha256": "10ee87b66dbcdf9162574e88a68071f18f95d0c71657bd1ad659968219a1093d"
+    }
+  ]
+}

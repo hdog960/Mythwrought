@@ -1,0 +1,1137 @@
+{
+  "scope": "Signed metadata and coordinate reservation geometry only. No terrain scan, terrain support proof, road construction, or world loaded.",
+  "strictIndexSha256": "77db9c048fd64e2edf7724c582364432c9df6804bfdbd6a865be6d6277230df1",
+  "strictCases": [
+    {
+      "site": {
+        "id": "civ:surface-v1:1467945716:5:1",
+        "classification": "town",
+        "biome": "desert",
+        "center": [
+          4269,
+          7,
+          1141
+        ],
+        "radius": 30,
+        "minY": 5,
+        "maxY": 11,
+        "bearingSamples": 25,
+        "surfaceMaterials": [
+          257,
+          258,
+          260,
+          261
+        ],
+        "waterSamples": 0
+      },
+      "highestY": 13,
+      "highest": [
+        {
+          "canonicalId": "r1:house:desert:medium:018",
+          "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+          "origin": [
+            4192,
+            13,
+            1043
+          ],
+          "turns": 3
+        }
+      ],
+      "nativeFile": "2026-12-14/ordinary-coppermarket-v1078-native.json.gz",
+      "nativeSha": "998baba209038c01abf0120703d915f254a9c7dd0d48e06c14fc7dfc6932d638",
+      "digests": [
+        "b3a794dfc95b9e3fce9a74136a70622d2e924f0cd569f808705b0245e8bb08a9",
+        "5a042771547dc8d65f181f8cd8baeb3c187c2abfef8e5e36242ab7cd7ea03434"
+      ],
+      "heldLots": 12,
+      "foundLumberyards": [
+        {
+          "canonicalId": "r3:lumberyard:desert:small:1",
+          "sourceVersion": "51ea72d02a87ddbd20e283b8602f95780c22e606c22c2249f1e211e0c24877c6",
+          "origin": [
+            4282,
+            11,
+            1028
+          ],
+          "turns": 0
+        }
+      ],
+      "archive": {
+        "archive": "2026-12-14/ordinary-desert-town-v1080-native-stages.json.gz",
+        "archiveSha": "7912aba8044b526e5ba86ecc575b1197f0893c3c130f6b65485f7588712f72ef",
+        "scope": {
+          "seed": 1467945716,
+          "site": "civ:surface-v1:1467945716:5:1",
+          "generator": "mythwrought-world-ascension-v120"
+        },
+        "strictClass": true,
+        "digests": [
+          "b3a794dfc95b9e3fce9a74136a70622d2e924f0cd569f808705b0245e8bb08a9",
+          "5a042771547dc8d65f181f8cd8baeb3c187c2abfef8e5e36242ab7cd7ea03434"
+        ],
+        "heldLots": 12,
+        "signedPavers": 803,
+        "foundLumberyards": [
+          {
+            "canonicalId": "r3:lumberyard:desert:small:1",
+            "sourceVersion": "51ea72d02a87ddbd20e283b8602f95780c22e606c22c2249f1e211e0c24877c6",
+            "origin": [
+              4282,
+              11,
+              1028
+            ],
+            "turns": 0
+          }
+        ],
+        "highestExistingBases": [
+          {
+            "canonicalId": "r1:house:desert:medium:018",
+            "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+            "origin": [
+              4192,
+              13,
+              1043
+            ],
+            "turns": 3,
+            "bbox": [
+              4191,
+              1042,
+              4220,
+              1090
+            ]
+          }
+        ],
+        "mappedClearReservations": [
+          {
+            "x": 4170,
+            "z": 1011,
+            "exactRendererOrigins": [
+              [
+                4170,
+                16,
+                1011
+              ],
+              [
+                4170,
+                17,
+                1011
+              ]
+            ],
+            "lotAndSetback": [
+              4169,
+              1010,
+              4198,
+              1038
+            ],
+            "southStrip": [
+              4182,
+              1037,
+              4184,
+              1049
+            ],
+            "distanceFromWitness": 6,
+            "nearestSignedPaver": {
+              "at": [
+                4190,
+                10,
+                1048
+              ],
+              "fromStrip": 7
+            },
+            "knownHighestBase": 13
+          },
+          {
+            "x": 4154,
+            "z": 1027,
+            "exactRendererOrigins": [
+              [
+                4154,
+                16,
+                1027
+              ],
+              [
+                4154,
+                17,
+                1027
+              ]
+            ],
+            "lotAndSetback": [
+              4153,
+              1026,
+              4182,
+              1054
+            ],
+            "southStrip": [
+              4166,
+              1053,
+              4168,
+              1065
+            ],
+            "distanceFromWitness": 11,
+            "nearestSignedPaver": {
+              "at": [
+                4175,
+                7,
+                1067
+              ],
+              "fromStrip": 11
+            },
+            "knownHighestBase": 13
+          },
+          {
+            "x": 4234,
+            "z": 1043,
+            "exactRendererOrigins": [
+              [
+                4234,
+                16,
+                1043
+              ],
+              [
+                4234,
+                17,
+                1043
+              ]
+            ],
+            "lotAndSetback": [
+              4233,
+              1042,
+              4262,
+              1070
+            ],
+            "southStrip": [
+              4246,
+              1069,
+              4248,
+              1081
+            ],
+            "distanceFromWitness": 15,
+            "nearestSignedPaver": {
+              "at": [
+                4241,
+                9,
+                1041
+              ],
+              "fromStrip": 33
+            },
+            "knownHighestBase": 13
+          },
+          {
+            "x": 4154,
+            "z": 1011,
+            "exactRendererOrigins": [
+              [
+                4154,
+                16,
+                1011
+              ],
+              [
+                4154,
+                17,
+                1011
+              ]
+            ],
+            "lotAndSetback": [
+              4153,
+              1010,
+              4182,
+              1038
+            ],
+            "southStrip": [
+              4166,
+              1037,
+              4168,
+              1049
+            ],
+            "distanceFromWitness": 17,
+            "nearestSignedPaver": {
+              "at": [
+                4190,
+                10,
+                1048
+              ],
+              "fromStrip": 23
+            },
+            "knownHighestBase": 13
+          },
+          {
+            "x": 4186,
+            "z": 995,
+            "exactRendererOrigins": [
+              [
+                4186,
+                16,
+                995
+              ],
+              [
+                4186,
+                17,
+                995
+              ]
+            ],
+            "lotAndSetback": [
+              4185,
+              994,
+              4214,
+              1022
+            ],
+            "southStrip": [
+              4198,
+              1021,
+              4200,
+              1033
+            ],
+            "distanceFromWitness": 22,
+            "nearestSignedPaver": {
+              "at": [
+                4198,
+                11,
+                1041
+              ],
+              "fromStrip": 9
+            },
+            "knownHighestBase": 13
+          }
+        ]
+      }
+    },
+    {
+      "site": {
+        "id": "civ:surface-v1:1775983142:-2:-2",
+        "classification": "town",
+        "biome": "desert",
+        "center": [
+          -1133,
+          12,
+          -1201
+        ],
+        "radius": 30,
+        "minY": 5,
+        "maxY": 12,
+        "bearingSamples": 25,
+        "surfaceMaterials": [
+          3,
+          257,
+          258,
+          260,
+          261
+        ],
+        "waterSamples": 0
+      },
+      "highestY": 15,
+      "highest": [
+        {
+          "canonicalId": "r1:inn:desert:small:003",
+          "sourceVersion": "11266ba0d7921545e0c7caf0a5ed0b17307784a3ae0ad364fb604d0ef85a8152",
+          "origin": [
+            -988,
+            15,
+            -1203
+          ],
+          "turns": 0
+        }
+      ],
+      "nativeFile": "2026-12-14/ordinary-second-desert-town-v1108-native.json.gz",
+      "nativeSha": "5dab6c3bca266aca1a566d02d7ea1483133d9c5a0cdce01ef589284ce00eb8d0",
+      "digests": [
+        "b21789b0c0973018a714a52422e0fdc59632643be8c18b18726a33626d8e7110",
+        "6dd11b16235c4e902f6bf45274f871afb1081cfce2f9ab077a2d469c6bcd5f9e"
+      ],
+      "heldLots": 14,
+      "foundLumberyards": [
+        {
+          "canonicalId": "r3:lumberyard:desert:small:1",
+          "sourceVersion": "51ea72d02a87ddbd20e283b8602f95780c22e606c22c2249f1e211e0c24877c6",
+          "origin": [
+            -1216,
+            12,
+            -1202
+          ],
+          "turns": 0
+        }
+      ],
+      "archive": {
+        "archive": "2026-12-14/ordinary-second-desert-town-v1108-native-stages.json.gz",
+        "archiveSha": "4292f395a9b5dba602671a2b883eb5eadb33c5c991031c93eac2e83b1fac4c75",
+        "scope": {
+          "seed": 1775983142,
+          "site": "civ:surface-v1:1775983142:-2:-2",
+          "generator": "mythwrought-world-ascension-v56"
+        },
+        "strictClass": true,
+        "digests": [
+          "b21789b0c0973018a714a52422e0fdc59632643be8c18b18726a33626d8e7110",
+          "6dd11b16235c4e902f6bf45274f871afb1081cfce2f9ab077a2d469c6bcd5f9e"
+        ],
+        "heldLots": 14,
+        "signedPavers": 1052,
+        "foundLumberyards": [
+          {
+            "canonicalId": "r3:lumberyard:desert:small:1",
+            "sourceVersion": "51ea72d02a87ddbd20e283b8602f95780c22e606c22c2249f1e211e0c24877c6",
+            "origin": [
+              -1216,
+              12,
+              -1202
+            ],
+            "turns": 0
+          }
+        ],
+        "highestExistingBases": [
+          {
+            "canonicalId": "r1:inn:desert:small:003",
+            "sourceVersion": "11266ba0d7921545e0c7caf0a5ed0b17307784a3ae0ad364fb604d0ef85a8152",
+            "origin": [
+              -988,
+              15,
+              -1203
+            ],
+            "turns": 0,
+            "bbox": [
+              -989,
+              -1204,
+              -948,
+              -1169
+            ]
+          }
+        ],
+        "mappedClearReservations": [
+          {
+            "x": -998,
+            "z": -1165,
+            "exactRendererOrigins": [
+              [
+                -998,
+                16,
+                -1165
+              ],
+              [
+                -998,
+                17,
+                -1165
+              ]
+            ],
+            "lotAndSetback": [
+              -999,
+              -1166,
+              -970,
+              -1138
+            ],
+            "southStrip": [
+              -986,
+              -1139,
+              -984,
+              -1127
+            ],
+            "distanceFromWitness": 5,
+            "nearestSignedPaver": {
+              "at": [
+                -1004,
+                8,
+                -1139
+              ],
+              "fromStrip": 18
+            },
+            "knownHighestBase": 15
+          },
+          {
+            "x": -982,
+            "z": -1165,
+            "exactRendererOrigins": [
+              [
+                -982,
+                16,
+                -1165
+              ],
+              [
+                -982,
+                17,
+                -1165
+              ]
+            ],
+            "lotAndSetback": [
+              -983,
+              -1166,
+              -954,
+              -1138
+            ],
+            "southStrip": [
+              -970,
+              -1139,
+              -968,
+              -1127
+            ],
+            "distanceFromWitness": 5,
+            "nearestSignedPaver": {
+              "at": [
+                -1004,
+                8,
+                -1139
+              ],
+              "fromStrip": 34
+            },
+            "knownHighestBase": 15
+          },
+          {
+            "x": -966,
+            "z": -1165,
+            "exactRendererOrigins": [
+              [
+                -966,
+                16,
+                -1165
+              ],
+              [
+                -966,
+                17,
+                -1165
+              ]
+            ],
+            "lotAndSetback": [
+              -967,
+              -1166,
+              -938,
+              -1138
+            ],
+            "southStrip": [
+              -954,
+              -1139,
+              -952,
+              -1127
+            ],
+            "distanceFromWitness": 5,
+            "nearestSignedPaver": {
+              "at": [
+                -1004,
+                8,
+                -1139
+              ],
+              "fromStrip": 50
+            },
+            "knownHighestBase": 15
+          },
+          {
+            "x": -950,
+            "z": -1165,
+            "exactRendererOrigins": [
+              [
+                -950,
+                16,
+                -1165
+              ],
+              [
+                -950,
+                17,
+                -1165
+              ]
+            ],
+            "lotAndSetback": [
+              -951,
+              -1166,
+              -922,
+              -1138
+            ],
+            "southStrip": [
+              -938,
+              -1139,
+              -936,
+              -1127
+            ],
+            "distanceFromWitness": 5,
+            "nearestSignedPaver": {
+              "at": [
+                -1004,
+                8,
+                -1139
+              ],
+              "fromStrip": 66
+            },
+            "knownHighestBase": 15
+          },
+          {
+            "x": -982,
+            "z": -1245,
+            "exactRendererOrigins": [
+              [
+                -982,
+                16,
+                -1245
+              ],
+              [
+                -982,
+                17,
+                -1245
+              ]
+            ],
+            "lotAndSetback": [
+              -983,
+              -1246,
+              -954,
+              -1218
+            ],
+            "southStrip": [
+              -970,
+              -1219,
+              -968,
+              -1207
+            ],
+            "distanceFromWitness": 16,
+            "nearestSignedPaver": {
+              "at": [
+                -977,
+                11,
+                -1208
+              ],
+              "fromStrip": 7
+            },
+            "knownHighestBase": 15
+          }
+        ]
+      }
+    },
+    {
+      "site": {
+        "id": "civ:surface-v1:2131249359:6:2",
+        "classification": "town",
+        "biome": "desert",
+        "center": [
+          5148,
+          6,
+          1898
+        ],
+        "radius": 30,
+        "minY": 4,
+        "maxY": 11,
+        "bearingSamples": 25,
+        "surfaceMaterials": [
+          257,
+          258,
+          261
+        ],
+        "waterSamples": 0
+      },
+      "highestY": 14,
+      "highest": [
+        {
+          "canonicalId": "r1:house:desert:small:015",
+          "sourceVersion": "691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78",
+          "origin": [
+            5085,
+            14,
+            1877
+          ],
+          "turns": 3
+        }
+      ],
+      "nativeFile": "2026-12-14/ordinary-independent-desert-town-v1178-native.json.gz",
+      "nativeSha": "3cc506986a7a14ddbbf6954de5b26eb4cb7475883637dbbea0ad8e26168860fd",
+      "digests": [
+        "b71b0202e38d5a20ccab5edc02d4e8bc71f23d9997e71336843d3b0587d76df8",
+        "159b95e0e867bb0eb9bb56f2574983466b46cb758c1fc82f0c3b856a5cc257e7"
+      ],
+      "heldLots": 12,
+      "foundLumberyards": [
+        {
+          "canonicalId": "r3:lumberyard:desert:small:1",
+          "sourceVersion": "51ea72d02a87ddbd20e283b8602f95780c22e606c22c2249f1e211e0c24877c6",
+          "origin": [
+            5129,
+            7,
+            1901
+          ],
+          "turns": 0
+        }
+      ]
+    }
+  ],
+  "older": [
+    {
+      "archive": "2026-12-12/v560-western-town-native-stage.json.gz",
+      "archiveSha": "8c4c18db600554c5c3b8b6d932b3ea82ac89133322a5ab0cacd743390dbeb848",
+      "scope": {
+        "seed": -1247,
+        "site": "civ:surface-v1:-1247:-4:4",
+        "generator": "mythwrought-world-ascension-v55"
+      },
+      "strictClass": false,
+      "digests": [
+        "6028695287a03fa8918a83cfce8a9becd3bb22754f3774567aa8a7f11376e344",
+        "2b9ce8b339ba2f7ad84fec415d38af56cacab7f9ec2072f14e3efbf5faf3897d"
+      ],
+      "heldLots": 13,
+      "signedPavers": 1122,
+      "foundLumberyards": [],
+      "highestExistingBases": [
+        {
+          "canonicalId": "r2:jeweler:desert:medium:04",
+          "sourceVersion": "06f39e12bcbcbdfbc50613758d4cf6001bdbec6f12ec7354ae4d7cd1454d3463",
+          "origin": [
+            -2660,
+            14,
+            3526
+          ],
+          "turns": 2,
+          "bbox": [
+            -2661,
+            3525,
+            -2624,
+            3561
+          ]
+        },
+        {
+          "canonicalId": "r1:house:desert:medium:011",
+          "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+          "origin": [
+            -2484,
+            14,
+            3556
+          ],
+          "turns": 2,
+          "bbox": [
+            -2485,
+            3555,
+            -2453,
+            3596
+          ]
+        }
+      ],
+      "mappedClearReservations": [
+        {
+          "x": -2518,
+          "z": 3555,
+          "exactRendererOrigins": [
+            [
+              -2518,
+              16,
+              3555
+            ],
+            [
+              -2518,
+              17,
+              3555
+            ]
+          ],
+          "lotAndSetback": [
+            -2519,
+            3554,
+            -2490,
+            3582
+          ],
+          "southStrip": [
+            -2506,
+            3581,
+            -2504,
+            3593
+          ],
+          "distanceFromWitness": 7,
+          "nearestSignedPaver": {
+            "at": [
+              -2486,
+              9,
+              3581
+            ],
+            "fromStrip": 19
+          },
+          "knownHighestBase": 14
+        },
+        {
+          "x": -2518,
+          "z": 3571,
+          "exactRendererOrigins": [
+            [
+              -2518,
+              16,
+              3571
+            ],
+            [
+              -2518,
+              17,
+              3571
+            ]
+          ],
+          "lotAndSetback": [
+            -2519,
+            3570,
+            -2490,
+            3598
+          ],
+          "southStrip": [
+            -2506,
+            3597,
+            -2504,
+            3609
+          ],
+          "distanceFromWitness": 7,
+          "nearestSignedPaver": {
+            "at": [
+              -2486,
+              7,
+              3596
+            ],
+            "fromStrip": 20
+          },
+          "knownHighestBase": 14
+        },
+        {
+          "x": -2518,
+          "z": 3587,
+          "exactRendererOrigins": [
+            [
+              -2518,
+              16,
+              3587
+            ],
+            [
+              -2518,
+              17,
+              3587
+            ]
+          ],
+          "lotAndSetback": [
+            -2519,
+            3586,
+            -2490,
+            3614
+          ],
+          "southStrip": [
+            -2506,
+            3613,
+            -2504,
+            3625
+          ],
+          "distanceFromWitness": 7,
+          "nearestSignedPaver": {
+            "at": [
+              -2486,
+              7,
+              3596
+            ],
+            "fromStrip": 36
+          },
+          "knownHighestBase": 14
+        },
+        {
+          "x": -2454,
+          "z": 3523,
+          "exactRendererOrigins": [
+            [
+              -2454,
+              16,
+              3523
+            ],
+            [
+              -2454,
+              17,
+              3523
+            ]
+          ],
+          "lotAndSetback": [
+            -2455,
+            3522,
+            -2426,
+            3550
+          ],
+          "southStrip": [
+            -2442,
+            3549,
+            -2440,
+            3561
+          ],
+          "distanceFromWitness": 7,
+          "nearestSignedPaver": {
+            "at": [
+              -2486,
+              10,
+              3558
+            ],
+            "fromStrip": 44
+          },
+          "knownHighestBase": 14
+        },
+        {
+          "x": -2486,
+          "z": 3603,
+          "exactRendererOrigins": [
+            [
+              -2486,
+              16,
+              3603
+            ],
+            [
+              -2486,
+              17,
+              3603
+            ]
+          ],
+          "lotAndSetback": [
+            -2487,
+            3602,
+            -2458,
+            3630
+          ],
+          "southStrip": [
+            -2474,
+            3629,
+            -2472,
+            3641
+          ],
+          "distanceFromWitness": 8,
+          "nearestSignedPaver": {
+            "at": [
+              -2474,
+              10,
+              3596
+            ],
+            "fromStrip": 33
+          },
+          "knownHighestBase": 14
+        }
+      ]
+    },
+    {
+      "archive": "2026-12-12/v570-eastern-town-native-stage.json.gz",
+      "archiveSha": "c7bda44b179a9071d97826abc320fff81ccf5d5f5c1a97bbcc59d6b6091edda0",
+      "scope": {
+        "seed": -1247,
+        "site": "civ:surface-v1:-1247:2:3",
+        "generator": "mythwrought-world-ascension-v55"
+      },
+      "strictClass": false,
+      "digests": [
+        "3c136612818c487b186820cbbbd9e047898b5838c4d7a487a4ad10894fb55025",
+        "3a3cc79085507b435a3a5ef313f357b7546452703a9fc1144eed7f9190b41bf4"
+      ],
+      "heldLots": 16,
+      "signedPavers": 1245,
+      "foundLumberyards": [],
+      "highestExistingBases": [
+        {
+          "canonicalId": "r1:house:desert:medium:011",
+          "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+          "origin": [
+            1813,
+            13,
+            2753
+          ],
+          "turns": 2,
+          "bbox": [
+            1812,
+            2752,
+            1844,
+            2793
+          ]
+        },
+        {
+          "canonicalId": "r1:tavern:desert:medium:001",
+          "sourceVersion": "7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9",
+          "origin": [
+            1926,
+            13,
+            2734
+          ],
+          "turns": 0,
+          "bbox": [
+            1925,
+            2733,
+            1963,
+            2767
+          ]
+        }
+      ],
+      "mappedClearReservations": [
+        {
+          "x": 1914,
+          "z": 2771,
+          "exactRendererOrigins": [
+            [
+              1914,
+              16,
+              2771
+            ],
+            [
+              1914,
+              17,
+              2771
+            ]
+          ],
+          "lotAndSetback": [
+            1913,
+            2770,
+            1942,
+            2798
+          ],
+          "southStrip": [
+            1926,
+            2797,
+            1928,
+            2809
+          ],
+          "distanceFromWitness": 5,
+          "nearestSignedPaver": {
+            "at": [
+              1924,
+              9,
+              2751
+            ],
+            "fromStrip": 48
+          },
+          "knownHighestBase": 13
+        },
+        {
+          "x": 1930,
+          "z": 2771,
+          "exactRendererOrigins": [
+            [
+              1930,
+              16,
+              2771
+            ],
+            [
+              1930,
+              17,
+              2771
+            ]
+          ],
+          "lotAndSetback": [
+            1929,
+            2770,
+            1958,
+            2798
+          ],
+          "southStrip": [
+            1942,
+            2797,
+            1944,
+            2809
+          ],
+          "distanceFromWitness": 5,
+          "nearestSignedPaver": {
+            "at": [
+              1924,
+              9,
+              2751
+            ],
+            "fromStrip": 64
+          },
+          "knownHighestBase": 13
+        },
+        {
+          "x": 1898,
+          "z": 2771,
+          "exactRendererOrigins": [
+            [
+              1898,
+              16,
+              2771
+            ],
+            [
+              1898,
+              17,
+              2771
+            ]
+          ],
+          "lotAndSetback": [
+            1897,
+            2770,
+            1926,
+            2798
+          ],
+          "southStrip": [
+            1910,
+            2797,
+            1912,
+            2809
+          ],
+          "distanceFromWitness": 6,
+          "nearestSignedPaver": {
+            "at": [
+              1871,
+              6,
+              2796
+            ],
+            "fromStrip": 40
+          },
+          "knownHighestBase": 13
+        },
+        {
+          "x": 1770,
+          "z": 2771,
+          "exactRendererOrigins": [
+            [
+              1770,
+              16,
+              2771
+            ],
+            [
+              1770,
+              17,
+              2771
+            ]
+          ],
+          "lotAndSetback": [
+            1769,
+            2770,
+            1798,
+            2798
+          ],
+          "southStrip": [
+            1782,
+            2797,
+            1784,
+            2809
+          ],
+          "distanceFromWitness": 16,
+          "nearestSignedPaver": {
+            "at": [
+              1835,
+              10,
+              2796
+            ],
+            "fromStrip": 53
+          },
+          "knownHighestBase": 13
+        },
+        {
+          "x": 1770,
+          "z": 2787,
+          "exactRendererOrigins": [
+            [
+              1770,
+              16,
+              2787
+            ],
+            [
+              1770,
+              17,
+              2787
+            ]
+          ],
+          "lotAndSetback": [
+            1769,
+            2786,
+            1798,
+            2814
+          ],
+          "southStrip": [
+            1782,
+            2813,
+            1784,
+            2825
+          ],
+          "distanceFromWitness": 16,
+          "nearestSignedPaver": {
+            "at": [
+              1835,
+              10,
+              2796
+            ],
+            "fromStrip": 69
+          },
+          "knownHighestBase": 13
+        }
+      ]
+    }
+  ],
+  "missingPrerequisite": "No existing evidence in these five exact town scopes shows the required fully bearing 27×26 footprint with unmodified natural top + 1 equal to Y16 or Y17, plus both grounded south joins at this exact renderer phase.",
+  "elapsedMs": 1406.745852
+}

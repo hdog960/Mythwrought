@@ -4,7 +4,7 @@
 import {PACK4_WINDOW_ASSETS,windowPreviewMesh} from './windows.mjs';
 import {PACK4_LIGHT_ASSETS,lightingPreviewMesh} from './lighting.mjs';
 import {PACK4_FURNISHING_ASSETS,furnishingPreviewMesh} from './furnishings.mjs';
-import {PACK4_CIVIC_ASSETS,civicPreviewMesh} from './hearth-civic.mjs';
+import {PACK4_CIVIC_ASSETS,civicPreviewMesh,civicShape} from './hearth-civic.mjs';
 import {pack4Shape,pack4MountOffset} from './fixture.mjs';
 
 const assets=Object.freeze([
@@ -51,7 +51,7 @@ export function pack4BuildingVariants(ref){
  if(!variants)throw RangeError('Unrecognized Pack4 building family '+String(ref));
  return Object.freeze(variants.map(a=>PACK4_BUILDER_CATALOG[a.id-159]));
 }
-export function pack4BuilderAsset(ref,{candidateId=null,rotation=0}={}){
+export function pack4BuilderAsset(ref,{candidateId=null,rotation=0,assembly=null}={}){
  const variants=byFamily.get(ref);
  if(!variants)throw RangeError('Unrecognized Pack4 building family '+String(ref));
  // One canonical default per symbolic family; stained glass supports explicit
@@ -60,11 +60,11 @@ export function pack4BuilderAsset(ref,{candidateId=null,rotation=0}={}){
  if(!variants.some(x=>x.id===id))throw RangeError('Candidate ID does not belong to '+ref);
  const turn=rotationFor(rotation);
  const source=byId.get(id);
- const shape=pack4Shape(id,turn);
+ const shape=assembly===null?pack4Shape(id,turn):civicShape(id,turn,assembly);
  const mountOffset=pack4MountOffset(id,turn);
  const previewMesh=id<=164?windowPreviewMesh(id,turn):
    id<=168?lightingPreviewMesh(id,turn):
-   id<=175?furnishingPreviewMesh(id,turn):civicPreviewMesh(id,turn);
+   id<=175?furnishingPreviewMesh(id,turn):civicPreviewMesh(id,turn,assembly);
  return Object.freeze({
   ref,id,roster:source.roster,key:source.key,name:source.name,
   rotation:turn,mount:source.mount,

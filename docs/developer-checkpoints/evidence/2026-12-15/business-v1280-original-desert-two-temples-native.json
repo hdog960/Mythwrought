@@ -1,0 +1,66 @@
+{
+  "scope": "Source-derived intrinsic R2 contracts on bounded footing fixtures",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "originalIndexSha256": "d5d44171a3edef432b8e5251467eaa7170f20edadde04fc189f3d63e9176fd86",
+  "available": 2,
+  "checked": 2,
+  "geometryReads": 2,
+  "producerReuse": {
+    "producerCalls": 0,
+    "reusedPayloads": 0,
+    "peakRetainedCells": 0
+  },
+  "workdayRole": "temple",
+  "workdays": 0,
+  "nativeCompatible": 0,
+  "exceptions": {
+    "native-roof-alignment": [
+      "r2:temple:desert:large:05",
+      "r2:temple:desert:medium:02"
+    ]
+  },
+  "milliseconds": 322,
+  "results": [
+    {
+      "canonicalId": "r2:temple:desert:large:05",
+      "sourceVersion": "0342e01ea2466fedd9254b2b4eaf85edf8f3636e66b3ec10a5d825a90a65a494",
+      "biome": "desert",
+      "category": "temple",
+      "size": "large",
+      "producer": {
+        "path": "src/building-pool/roadmap-b/wave9-trades-b2.mjs",
+        "blob": "067fdd68b2e9bba6c60176352b1dbfba1ba45c60"
+      },
+      "payloadSha256": "0342e01ea2466fedd9254b2b4eaf85edf8f3636e66b3ec10a5d825a90a65a494",
+      "roofAlignment": {
+        "roofCells": 2657,
+        "count": 4864,
+        "failure": "Pack 3 section limit across bounded roof alignments"
+      },
+      "state": "exception",
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r2:temple:desert:medium:02",
+      "sourceVersion": "350ea907c5ed8b8e60abae43b6dd9b18dc012f84f37faaeec31232e1d89306db",
+      "biome": "desert",
+      "category": "temple",
+      "size": "medium",
+      "producer": {
+        "path": "src/building-pool/roadmap-2b/m1-public-monuments.mjs",
+        "blob": "e5f75fd786be8ee386c6e17b473a5cdf52575af4"
+      },
+      "payloadSha256": "350ea907c5ed8b8e60abae43b6dd9b18dc012f84f37faaeec31232e1d89306db",
+      "roofAlignment": {
+        "roofCells": 711,
+        "count": 4864,
+        "failure": "Pack 3 section limit across bounded roof alignments"
+      },
+      "state": "exception",
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "identity": {
+    "seed": -1777979795,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:-1777979795:-4:-2"
+  },
+  "name": "Meadowbridge",
+  "tower": {
+    "canonicalId": "r3:watchtower:temperate:large:1",
+    "sourceVersion": "4eacfe7051512366eb44bd8cb1b0ded4b6c3b8337cfd89a66e3000a1fb26a17b",
+    "origin": [
+      -2707,
+      10,
+      -1098
+    ],
+    "turns": 0
+  },
+  "fixtureSha256": "36920441f16aca3c26637ba9dfb14505c1e34a0941cd4490ec8c5ce19ed94f4e",
+  "receipts": [
+    "66fcc3ffe34c2232b7a849fcae6f5eb1ee1b267d9cab09cda1c4dc52be79640c",
+    "53d249a91a2b7a1923f20c44a73d8a828abf4242bf79f8f82ae6e960c5dd7eb9"
+  ],
+  "stage": "walk the stock paved approach, original stair and observation route",
+  "native": {
+    "forward": {
+      "ok": true,
+      "frames": 1092,
+      "reached": 76,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 1308,
+      "reached": 76,
+      "reason": null
+    },
+    "roadStops": 7,
+    "originalObservationStops": 65,
+    "pavingCells": 4,
+    "failedRoadCandidates": []
+  },
+  "originalRows": 2628,
+  "edit": {
+    "stance": [
+      -2696.5,
+      8,
+      -1059.5
+    ],
+    "support": [
+      -2697,
+      8,
+      -1062
+    ],
+    "cell": [
+      -2697,
+      9,
+      -1062
+    ],
+    "aim": [
+      -2696.5,
+      8.99,
+      -1061.5
+    ],
+    "removeAim": [
+      -2696.5,
+      9.55,
+      -1061.5
+    ],
+    "row": {
+      "asset": "pack1:002",
+      "numericId": 10,
+      "orientation": 0,
+      "variant": "lower",
+      "at": [
+        -2697,
+        9,
+        -1062
+      ]
+    },
+    "hashes": [
+      "940ee2586a2aef4a9f9d9a0f1837a796ac5706a3f3494fc669bbeab37ef1af00",
+      "5e8c20b40be333bd8f45a3f00e930cc0c667d9c26e8d5000890848aa27108d9a"
+    ]
+  },
+  "errors": [],
+  "originalSignal": "static original mount",
+  "ordinaryTownQualified": false,
+  "runtime": {
+    "origin": "http://127.0.0.1:49254/",
+    "release": "20261214-brassfan-and-surface-forge-rc1",
+    "manifest": "425aba44cb1177ebbd8239948b25bcf9adceb817f46623fddf199520e9f31e0d"
+  },
+  "failure": "page.waitForFunction: Timeout 150000ms exceeded."
+}

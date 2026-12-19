@@ -1,0 +1,43 @@
+Home Screen failure state {
+  profile: {
+    kind: 'mythwrought-generation-profile',
+    version: 1,
+    generator: 'mythwrought-upper-veilreach-v2',
+    seed: 2026
+  },
+  release: '20261129-veilreach-corrective-v2',
+  distanceVertices: '18140',
+  nativeRenderer: undefined,
+  pendingChunks: '0',
+  notice: undefined,
+  saveKeys: [
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-exploration-v1-2026',
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-mobs-v1-seed-2026',
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-mobs-v1-seed-2026.backup',
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-navigation00-observations-v1-2026',
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-sky-s1-clock-2026',
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-sky-s3-lunar-2026',
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-v002-world-2026',
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-v002-world-2026-backup-v009',
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-v002-world-2026-four-biomes-profile-v1',
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-v002-world-2026-four-biomes-profile-v1-journal',
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-v002-world-2026-integrity-v009'
+  ]
+} {
+  errors: [],
+  failedRequests: [],
+  offlineRequests: [],
+  browserErrors: [
+    'WebGL: INVALID_OPERATION: drawArrays: no buffer is bound to enabled attribute'
+  ]
+}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 120000ms exceeded.
+    at /workspace/scratch/mythwrought-v922-integration/tests/veilreach-home-screen-gtk-rehearsal.mjs:144:14 {
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.3

@@ -1,0 +1,54 @@
+{
+  "originalLocations": [
+    {
+      "id": "civ:surface-v1:17666723:-1:-1",
+      "center": [
+        -292,
+        4,
+        -315
+      ]
+    },
+    {
+      "id": "civ:surface-v1:17666723:-1:-1",
+      "center": [
+        -340,
+        12,
+        -267
+      ]
+    },
+    {
+      "id": "civ:surface-v1:17666723:-1:-1",
+      "center": [
+        -292,
+        7,
+        -267
+      ]
+    }
+  ],
+  "results": [
+    {
+      "mode": "direct",
+      "reads": 307076,
+      "requests": 307076,
+      "hashes": [
+        "24e478775b1333b481f2421d93841498a3b59513313d3351e6f96da44ed11f34",
+        "eb909f85d0fe27206c9c520efc59ab88720cb952108cf247ea7a0dfbba97f052",
+        "d460680cc5b7f87a36e0c6dd41d04f302501cd72df3645ce07de98dbe811fb29"
+      ],
+      "elapsed": 108463.18017200001,
+      "cpu": 46992.449
+    },
+    {
+      "mode": "reuse",
+      "reads": 126494,
+      "requests": 307076,
+      "hashes": [
+        "24e478775b1333b481f2421d93841498a3b59513313d3351e6f96da44ed11f34",
+        "eb909f85d0fe27206c9c520efc59ab88720cb952108cf247ea7a0dfbba97f052",
+        "d460680cc5b7f87a36e0c6dd41d04f302501cd72df3645ce07de98dbe811fb29"
+      ],
+      "elapsed": 67435.296603,
+      "cpu": 20002.131
+    }
+  ]
+}

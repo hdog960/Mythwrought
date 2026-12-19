@@ -1,0 +1,18 @@
+{
+  "schema": "mythwrought.prestige-qualification-flow.v1",
+  "reuseArchiveAuthentication": true,
+  "road": {
+    "archive": "docs/developer-checkpoints/evidence/2026-12-17/saffroncup-ordinary-town/native-stages.json.gz",
+    "archiveSha256": "df0c9d024ad75852448f30cee8da7f59e45166e8ecbe3b7c63dfab5307982942",
+    "expectedPlacementSha256": "b357ba3391f567679315d865c4d631cca9eed6837845c4d97a8390faa08c0f13",
+    "expectedPavingSha256": "14e88e28dc3ffcbf07cf207c978173558e30165827b99ca3d869beabcab29735",
+    "site": {"id":"civ:surface-v1:2131249359:-3:-2","seed":2131249359,"center":[-1957,9,-1172],"classification":"town","biome":"desert","generator":"mythwrought-world-ascension-v120"},
+    "near": [-1871,-1070],
+    "bounds": {"maxSockets":12,"maxPoses":64,"maxResolved":3,"maxColumns":4096},
+    "allowLateralSpurs": true
+  },
+  "candidates": [
+    {"canonicalId":"r1:greenhouse:desert:medium:001","sourceVersion":"c24c7a2ea6acf8a02daf4b4673da7fc83bdfb9654b6847e1e0a4103b118f3ce0","contractSha256":"bb5aeede700835cc6c0a48eb624ebc119410d0f9ee94642a67ac3535c29eaf95","control":true},
+    {"canonicalId":"r1:stable:desert:medium:001","sourceVersion":"586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d","contractSha256":"efe223fab96000faa1338516134e6c76413477625db5bd5987746a7f9b4ba16e","source":"reviewed-eastern-desert-source-only"}
+  ]
+}

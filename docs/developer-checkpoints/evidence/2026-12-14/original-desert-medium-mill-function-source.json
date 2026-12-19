@@ -1,0 +1,103 @@
+{
+  "scope": "Exact authenticated source roles with inherited scoped native construction evidence",
+  "original": "r3:mill:desert:medium:1",
+  "sourceVersion": "c877c428155e0878f4d8e88c0e8d60a89a349012ea01735225197ba7b0464cd5",
+  "producer": {
+    "path": "src/building-pool/roadmap-3b/m2-frontier.mjs",
+    "blob": "efca249e458ec7cfb672dd3a63a5b3cdc4a32743"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "composedSha256": "3ede883b889744c7d6a262aa4c715999a27f6a00433758d2ffc403644d5fb7db",
+  "composedScope": "Prepared native source, real in-memory expanded store, composition and cold rebuild for every touched section",
+  "manualRows": 2267,
+  "touchedSections": 18,
+  "authoredMaterials": [
+    "biome130:006",
+    "pack1:002",
+    "pack1:007",
+    "pack1:010",
+    "pack2:013",
+    "pack4:057",
+    "wind energy and shaft rotations symbolic"
+  ],
+  "features": [
+    {
+      "name": "dried-grain-crates",
+      "position": [
+        6,
+        2,
+        5
+      ],
+      "assetRef": "pack4:057",
+      "unresolvedDependency": null,
+      "physicalCell": [
+        6,
+        2,
+        5,
+        "pack4:057"
+      ]
+    },
+    {
+      "name": "wind-shaft-casing",
+      "position": [
+        30,
+        3,
+        16
+      ],
+      "assetRef": "pack1:010",
+      "unresolvedDependency": null,
+      "physicalCell": [
+        30,
+        3,
+        16,
+        "pack1:010"
+      ]
+    },
+    {
+      "name": "sunshade-colonnade",
+      "position": [
+        3,
+        6,
+        3
+      ],
+      "assetRef": "pack1:010",
+      "unresolvedDependency": null,
+      "physicalCell": [
+        3,
+        6,
+        3,
+        "pack1:010"
+      ]
+    },
+    {
+      "name": "grind-pier",
+      "position": [
+        8,
+        2,
+        17
+      ],
+      "assetRef": "pack1:007",
+      "unresolvedDependency": null,
+      "physicalCell": [
+        8,
+        2,
+        17,
+        "pack1:007"
+      ]
+    },
+    {
+      "name": "wind-rotor",
+      "position": [
+        33,
+        10,
+        17
+      ],
+      "assetRef": null,
+      "unresolvedDependency": "Wind vane, powered rotor and grain processing are not implemented",
+      "physicalCell": null
+    }
+  ],
+  "gameplayDependency": "Wind vane, powered rotor and grain processing are not implemented",
+  "elapsedMs": 214
+}

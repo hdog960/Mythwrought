@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createObservationCatalog,sampleNearbyObservations,SAMPLE_LIMIT} from '../src/navigation00/navigation-observation-catalog.mjs';
+import {worldStorageKeySeed} from '../src/manual-biomes/profile-storage.mjs';
+import {settlementLandmarkId} from '../src/civilization/settlement-identity.mjs';
 import {classifyHeightObservation,inspectUpperCover,createPhysicalNavigationReader,observePhysicalNavigationSurface,flightDiscoveryRadius} from '../src/navigation00/navigation-height-observation.mjs';
 const discovery=()=>({seen:new Set(Array.from({length:49},(_,i)=>(i%7-3)+','+(Math.floor(i/7)-3))),has(x,z){return this.seen.has(Math.floor(x/4)+','+Math.floor(z/4));}});
 const store=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)};};
@@ -12,6 +14,42 @@ test('witnessed terrain and landmarks persist per seed without changing fog',()=
  assert.ok(c.observeLandmark({id:'cave-0-0',kind:'cave',x:1,y:-4,z:1},{witnessed:true}));
  assert.ok(c.flush());const reopened=open(4);assert.equal(reopened.ink(0,0),'#abcdef');assert.equal(reopened.height(0,0),5);assert.equal(reopened.visible()[0].y,-4);assert.equal(open(5).visible().length,0);
  assert.deepEqual([...d.seen],before);
+});
+test('ordinary sites and their services reopen as distinct stock map landmarks',()=>{
+ const seed=1467945716,storage=store(),d=discovery(),site='civ:surface-v1:1467945716:-1:-1';
+ const open=()=>createObservationCatalog({seed,storage,discovery:d}),catalog=open();
+ const village={id:settlementLandmarkId(site),kind:'institution',label:'Copperfold',x:1,y:10,z:1};
+ const baths={...village,id:settlementLandmarkId(site,'saffron-court-bathhouse'),label:'Saffron Court Bathhouse'};
+ assert.notEqual(village.id,settlementLandmarkId('civ:surface-v1:1467945716:-1:1'));
+ assert.equal(settlementLandmarkId('civ:surface-v1:1467945716:-01:-1'),null);
+ assert.ok(catalog.observeLandmark(village,{witnessed:true}));
+ assert.ok(catalog.observeLandmark(baths,{witnessed:true}));
+ assert.ok(catalog.flush());
+ assert.deepEqual(open().visible(),[village,baths]);
+});
+test('original Desert bath landmarks preserve the complete source key within the stock map limit',()=>{
+ const seed=1417612859,site='civ:surface-v1:1417612859:1:5',storage=store(),d=discovery();
+ const open=()=>createObservationCatalog({seed,storage,discovery:d}),catalog=open();
+ const legacy=settlementLandmarkId(site,'saffron-court-bathhouse');
+ const sunharp=settlementLandmarkId(site,'r1-bathhouse-desert-small-002');
+ const legacyMarker={id:legacy,kind:'institution',label:'Saffron Court Bathhouse',x:1,y:10,z:1};
+ const sunharpMarker={...legacyMarker,id:sunharp,label:'Sunharp Fan-Court Baths'};
+ assert.equal(legacy,'civ_1_5_saffron-court-bathhouse');
+ assert.equal(sunharp,'civ_1_5_r1-bathhouse-desert-small-002');
+ assert.ok(catalog.observeLandmark(legacyMarker,{witnessed:true}));
+ assert.ok(catalog.observeLandmark(sunharpMarker,{witnessed:true}));
+ const outer='civ:surface-v1:1417612859:-1000000:1000000',outerMarker=settlementLandmarkId(outer);
+ const stem='a'.repeat(46-outerMarker.length);
+ const exact=settlementLandmarkId(outer,stem+'b');
+ assert.equal(exact.length,48);
+ assert.equal(exact,outerMarker+'_'+stem+'b');
+ assert.notEqual(exact,settlementLandmarkId(outer,stem+'c'));
+ assert.equal(settlementLandmarkId(outer,stem+'bc'),null);
+ assert.equal(settlementLandmarkId(site,'r1:bathhouse:desert:small:002'),null);
+ assert.ok(catalog.observeLandmark({...sunharpMarker,id:exact},{witnessed:true}));
+ assert.equal(catalog.observeLandmark({...sunharpMarker,id:exact+'c'},{witnessed:true}),false);
+ assert.ok(catalog.flush());
+ assert.deepEqual(open().visible(),[legacyMarker,sunharpMarker,{...sunharpMarker,id:exact}]);
 });
 test('sampling is resident-only and bounded; paint is source free',()=>{
  const d=discovery(),c=createObservationCatalog({seed:4,discovery:d});let reads=0;
@@ -25,6 +63,46 @@ test('corrupt and stale observations never overwrite storage',()=>{
  a.observeTile(0,0,'#abcdef',4,{witnessed:true});assert.ok(a.flush());const raw=s.getItem(a.key);
  b.observeTile(1,0,'#123456',5,{witnessed:true});assert.equal(b.flush(),false);assert.equal(s.getItem(a.key),raw);
  s.setItem(a.key,'{bad');const c=open();assert.ok(c.readOnly);assert.equal(c.flush(),false);assert.equal(s.getItem(a.key),'{bad');
+});
+test('migration preserves the old map record when cleanup is interrupted and merges rollback observations',()=>{
+ const d=discovery(),bytes=new Map();
+ let rejectKey;
+ const storage={getItem:key=>bytes.get(key)??null,setItem(key,value){
+  if(key===rejectKey)throw Error('Interrupted map cleanup');
+  bytes.set(key,value);
+ }};
+ const seed=-4,open=()=>createObservationCatalog({seed,discovery:d,storage}),{key,landmarkKey}=open();
+ assert.equal(worldStorageKeySeed(landmarkKey),seed);
+ const cave={id:'cave',kind:'cave',x:1,y:-4,z:1};
+ const town={id:'settlement',kind:'institution',label:'Cinnabar Town',x:2,y:4,z:2};
+ const shared={version:1,seed,tiles:[[0,0,'#abcdef',7]],marks:[cave,town]};
+ storage.setItem(key,JSON.stringify(shared));
+
+ const migrating=open();
+ rejectKey=key;
+ assert.equal(migrating.flush(),false);
+ assert.deepEqual(JSON.parse(storage.getItem(key)),shared);
+ assert.deepEqual(JSON.parse(storage.getItem(landmarkKey)),{version:1,seed,marks:[town]});
+ const resumed=open();
+ assert.equal(resumed.readOnly,false);
+ assert.equal(resumed.visible().length,2);
+ rejectKey=undefined;
+ assert.ok(resumed.flush());
+ assert.deepEqual(JSON.parse(storage.getItem(key)),{...shared,marks:[cave]});
+
+ const alpine={id:'alpine',kind:'alpine',x:3,y:5,z:3};
+ storage.setItem(key,JSON.stringify({...shared,marks:[cave,alpine]}));
+ const restored=open();
+ assert.deepEqual(restored.visible().map(({id})=>id),[cave.id,alpine.id,town.id]);
+ assert.equal(restored.height(0,0),7);
+
+ const stale=open(),legacyAfterRollback=storage.getItem(key);
+ assert.ok(restored.observeLandmark({...town,id:'market',label:'Cinnabar Market'},{witnessed:true}));
+ assert.ok(restored.flush());
+ assert.equal(storage.getItem(key),legacyAfterRollback);
+ assert.ok(stale.observeLandmark({...town,id:'another-market'},{witnessed:true}));
+ assert.equal(stale.flush(),false);
+ assert.deepEqual(open().visible().map(({id})=>id),[cave.id,alpine.id,town.id,'market']);
 });
 test('legacy-only classification fails closed at Y255 without physical evidence',()=>{
  const base={legacyMax:19,physicalMax:256,legacyObservation:{kind:'surface',surfaceY:7},upperCover:false};
@@ -138,4 +216,19 @@ test('quota refusal preserves the previous verified observation record and retri
  assert.ok(c.observeTile(1,0,'#123456',8,{witnessed:true}));reject=true;
  assert.equal(c.flush(),false);assert.equal(storage.getItem(c.key),prior);assert.equal(c.ink(1,0),'#123456');assert.ok(c.warning.includes('QuotaExceededError'));
  reject=false;assert.ok(c.flush());const next=createObservationCatalog({seed:1,discovery:d,storage});assert.equal(next.tileCount,2);
+});
+
+test('a witnessed Windcut Hollow observation reopens with its cave label',()=>{
+ const seen=discovery(),storage=store(),open=()=>createObservationCatalog({seed:27070,discovery:seen,storage});
+ const catalog=open();
+ const hollow={id:'windcut-hollow',kind:'cave',x:1,y:145,z:1};
+ const older={id:'cave-0-0',kind:'cave',x:1,y:-4,z:1};
+ assert.equal(catalog.observeLandmark(hollow),false);
+ assert.ok(catalog.observeLandmark(older,{witnessed:true}));
+ assert.ok(catalog.observeLandmark(hollow,{witnessed:true}));
+ assert.ok(catalog.flush());
+ assert.deepEqual(open().visible(),[
+  {...older,label:'Observed natural cave passage'},
+  {...hollow,label:'Windcut Hollow'}
+ ]);
 });

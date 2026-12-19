@@ -1,0 +1,1562 @@
+{
+  "scope": "Installed Chromium from the qualified original Halflight observation stance through the Basin inscription and back. Defensive flight and damage are observed. No commission or shed receipt is claimed.",
+  "source": "Original Halflight v87 seed 27206, initial native route and diagnostic in v904-halflight-slat-and-defense-diagnosis.json.",
+  "initialCandidates": [
+    {
+      "build": "20261212-halflight-territorial-flight-rc1",
+      "stage": "enter and leave the original Lantern Basin territory",
+      "failure": "page.waitForFunction: Timeout 45000ms exceeded.",
+      "returned": {
+        "pose": {
+          "x": 624.577919473334,
+          "z": 600.4999999998487,
+          "feet": 142.001800487,
+          "yaw": -1.5707963248522514,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "actor": {
+          "id": "mob-kzq-3",
+          "mode": "fly",
+          "position": [
+            634.5,
+            144.00915724549503,
+            594.5
+          ],
+          "visual": "detect"
+        },
+        "status": "Creatures paused safely · terrain and saved world remain active"
+      },
+      "cause": "The initial local build read capabilities from the wrong field and the creature writer paused safely."
+    },
+    {
+      "build": "20261212-halflight-territorial-flight-rc1",
+      "stage": "enter and leave the original Lantern Basin territory",
+      "failure": "page.waitForFunction: Timeout 45000ms exceeded.",
+      "returned": {
+        "pose": {
+          "x": 624.5774515460234,
+          "z": 600.4999999997069,
+          "feet": 142.001833317,
+          "yaw": -1.5707963230095876,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "actor": {
+          "id": "mob-kzq-3",
+          "mode": "fly",
+          "position": [
+            634.5,
+            143.99552562017325,
+            594.5
+          ],
+          "visual": "detect"
+        },
+        "status": "Creatures paused safely · terrain and saved world remain active"
+      },
+      "cause": "The initial local build read capabilities from the wrong field and the creature writer paused safely."
+    }
+  ],
+  "native": {
+    "seed": 27206,
+    "generator": "mythwrought-world-ascension-v87-halflight-cairns",
+    "perch": [
+      634.5,
+      142,
+      594.5
+    ],
+    "territory": 12,
+    "guardSight": 9,
+    "observation": [
+      624,
+      142,
+      600
+    ],
+    "originalInscription": [
+      631,
+      142,
+      589
+    ],
+    "track": [
+      [
+        624,
+        142,
+        600
+      ],
+      [
+        625,
+        142,
+        600
+      ],
+      [
+        626,
+        142,
+        600
+      ],
+      [
+        627,
+        142,
+        600
+      ],
+      [
+        628,
+        142,
+        600
+      ],
+      [
+        629,
+        142,
+        600
+      ],
+      [
+        630,
+        142,
+        600
+      ],
+      [
+        631,
+        142,
+        600
+      ],
+      [
+        631,
+        142,
+        599
+      ],
+      [
+        631,
+        142,
+        598
+      ],
+      [
+        631,
+        142,
+        597
+      ],
+      [
+        631,
+        142,
+        596
+      ],
+      [
+        631,
+        142,
+        595
+      ],
+      [
+        631,
+        142,
+        594
+      ],
+      [
+        631,
+        142,
+        593
+      ],
+      [
+        631,
+        142,
+        592
+      ],
+      [
+        631,
+        142,
+        591
+      ],
+      [
+        631,
+        142,
+        590
+      ],
+      [
+        631,
+        142,
+        589
+      ]
+    ],
+    "forward": {
+      "ok": true,
+      "frames": 258,
+      "reached": 19,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 258,
+      "reached": 19,
+      "reason": null
+    },
+    "examined": 221,
+    "scope": "all-resident unedited original grounded path before any active territorial encounter"
+  },
+  "stock": {
+    "seed": 27206,
+    "layout": "lantern-confluence",
+    "generator": "mythwrought-world-ascension-v87-halflight-cairns",
+    "errors": [],
+    "groundedTestStaging": true,
+    "sightings": [
+      {
+        "id": "frontier-astral-bellfloat",
+        "revision": 1,
+        "proof": {
+          "source": "frontier-astral-bellfloat",
+          "actorId": "mob-kzq-3",
+          "perch": [
+            634.5,
+            142,
+            594.5
+          ],
+          "airborne": true
+        },
+        "stance": [
+          624.5,
+          142,
+          600.5
+        ],
+        "resident": {
+          "origin": [
+            634.5,
+            142,
+            594.5
+          ],
+          "health": 12,
+          "damage": 2,
+          "defensive": true,
+          "originalGroundedApproach": true
+        }
+      }
+    ],
+    "build": "20261212-halflight-territorial-flight-rc1",
+    "stage": "complete",
+    "territorial": {
+      "before": {
+        "pose": {
+          "x": 624.6209978109524,
+          "z": 600.5,
+          "feet": 141.99999005413528,
+          "yaw": 2.1166018329096343,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "actor": {
+          "id": "mob-kzq-3",
+          "mode": "fly",
+          "position": [
+            634.5,
+            143.3749999999997,
+            594.5
+          ],
+          "visual": "circle-updraft"
+        },
+        "status": "Wildlife recorded · Astral Bellfloat"
+      },
+      "inner": {
+        "pose": {
+          "x": 631.5000000000002,
+          "z": 589.6020252099933,
+          "feet": 141.99999005413528,
+          "yaw": -3.1415926535884853,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 100,
+        "actor": {
+          "id": "mob-kzq-3",
+          "mode": "fly",
+          "position": [
+            632.4368512057283,
+            142.66257584768235,
+            594.3973994897165
+          ],
+          "visual": "pursue"
+        },
+        "status": "Wildlife recorded · Astral Bellfloat"
+      },
+      "lastInner": {
+        "pose": {
+          "x": 631.5000000000002,
+          "z": 589.5966196043581,
+          "feet": 141.99999005413528,
+          "yaw": -3.1415926535884853,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 98,
+        "actor": {
+          "id": "mob-kzq-3",
+          "mode": "fly",
+          "position": [
+            631.6064793502984,
+            142.0752973221225,
+            590.1422600660179
+          ],
+          "visual": "recover"
+        },
+        "status": "Wildlife recorded · Astral Bellfloat"
+      },
+      "returned": {
+        "pose": {
+          "x": 624.5715201088993,
+          "z": 600.5000000008254,
+          "feet": 141.99999005413528,
+          "yaw": -1.5707963383337995,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        },
+        "health": 98,
+        "actor": {
+          "id": "mob-kzq-3",
+          "mode": "fly",
+          "position": [
+            631.1995865123032,
+            142.04379603800024,
+            593.5634136590684
+          ],
+          "visual": "return-to-perch"
+        },
+        "status": "Wildlife recorded · Astral Bellfloat"
+      },
+      "walked": [
+        {
+          "pose": {
+            "x": 625.4004427471262,
+            "z": 600.5,
+            "feet": 141.99999005413528,
+            "yaw": 1.5707963267948966,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              634.5,
+              143.66281481481448,
+              594.5
+            ],
+            "visual": "circle-updraft"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 626.3885983853756,
+            "z": 600.5,
+            "feet": 141.99999005413528,
+            "yaw": 1.5707963267948966,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              634.5,
+              143.86857790116994,
+              594.5
+            ],
+            "visual": "circle-updraft"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 627.3805074223142,
+            "z": 600.5,
+            "feet": 141.99999005413528,
+            "yaw": 1.5707963267948966,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              634.5,
+              143.99552562017325,
+              594.5
+            ],
+            "visual": "circle-updraft"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 628.3720318543204,
+            "z": 600.5,
+            "feet": 141.99999005413528,
+            "yaw": 1.5707963267948966,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              634.5,
+              144.05518192084813,
+              594.5
+            ],
+            "visual": "detect"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 629.4349568464041,
+            "z": 600.5,
+            "feet": 141.99999005413528,
+            "yaw": 1.5707963267948966,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              634.4737777438431,
+              144.0446890125349,
+              594.5306333685429
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 630.4269068463236,
+            "z": 600.5,
+            "feet": 141.99999005413528,
+            "yaw": 1.5707963267948966,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              634.3037423047563,
+              143.96795028728448,
+              594.7546671237166
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.4184318463226,
+            "z": 600.5,
+            "feet": 141.99999005413528,
+            "yaw": 1.5707963267948966,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              634.1623592285226,
+              143.8853542533308,
+              594.9958009135825
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.529002938059,
+            "z": 599.5896809211074,
+            "feet": 141.99999005413528,
+            "yaw": -2.8726358682231217,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              634.0185814121694,
+              143.78096012154944,
+              595.2777060480189
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.4930659175221,
+            "z": 598.6049601079976,
+            "feet": 141.99999005413528,
+            "yaw": 3.088927390178097,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              633.8682971142873,
+              143.67496004666344,
+              595.5038092456881
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5008302014567,
+            "z": 597.6132836885895,
+            "feet": 141.99999005413528,
+            "yaw": -3.1360873377538603,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              633.6905940186332,
+              143.54929726285718,
+              595.6972785448147
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5000020808552,
+            "z": 596.6221891620037,
+            "feet": 141.99999005413528,
+            "yaw": -3.141575609210572,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              633.4800288734311,
+              143.40036089709707,
+              595.8310909583765
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5000002316692,
+            "z": 595.6298142396714,
+            "feet": 141.99999005413528,
+            "yaw": -3.1415908689694825,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              633.2451213473423,
+              143.23422300220653,
+              595.8632331505743
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5000000133401,
+            "z": 594.5677392407508,
+            "feet": 141.99999005413528,
+            "yaw": -3.1415924566547386,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              632.9932187230656,
+              143.05606545548815,
+              595.7461725700394
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5000000008835,
+            "z": 593.5766392407619,
+            "feet": 141.99999005413528,
+            "yaw": -3.1415926420634843,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              632.821397975219,
+              142.93454563850023,
+              595.5457906777715
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.500000000065,
+            "z": 592.5846892407623,
+            "feet": 141.99999005413528,
+            "yaw": -3.1415926528214824,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              632.693223310468,
+              142.84389441078565,
+              595.300474348259
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5000000000013,
+            "z": 591.5226142407619,
+            "feet": 141.99999005413528,
+            "yaw": -3.141592653534383,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              632.5966860802607,
+              142.77561868365376,
+              595.034052244734
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5000000000002,
+            "z": 590.5920338654429,
+            "feet": 141.99999005413528,
+            "yaw": -3.141592653588394,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              632.4974047432079,
+              142.70540219346455,
+              594.6794425130064
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5000000000002,
+            "z": 589.6020252099933,
+            "feet": 141.99999005413528,
+            "yaw": -3.1415926535884853,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              632.4368512057283,
+              142.66257584768235,
+              594.3973994897165
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5000000000002,
+            "z": 590.3769525748381,
+            "feet": 141.99999005413528,
+            "yaw": -1.1783627835456451e-12,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 98,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              631.6064793502984,
+              142.0752973221225,
+              590.1422600660179
+            ],
+            "visual": "recover"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5,
+            "z": 591.4360834430314,
+            "feet": 141.99999005413528,
+            "yaw": -1.6910673918310875e-12,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 98,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              631.6064793502984,
+              142.0752973221225,
+              590.1422600660179
+            ],
+            "visual": "recover"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5,
+            "z": 592.4407686873285,
+            "feet": 141.99999005413528,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 98,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              631.6064793502984,
+              142.0752973221225,
+              590.1422600660179
+            ],
+            "visual": "recover"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5,
+            "z": 593.440459770297,
+            "feet": 141.99999005413528,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 98,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              631.6064793502984,
+              142.0752973221225,
+              590.1422600660179
+            ],
+            "visual": "recover"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5,
+            "z": 594.4304445486193,
+            "feet": 141.99999005413528,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 98,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              631.6064793502984,
+              142.0752973221225,
+              590.1422600660179
+            ],
+            "visual": "recover"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5,
+            "z": 595.4228040321251,
+            "feet": 141.99999005413528,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 98,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              631.6029273754853,
+              142.0727851963593,
+              590.3088698821008
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5,
+            "z": 596.4143288174105,
+            "feet": 141.99999005413528,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 98,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              631.5975712174799,
+              142.06899706631188,
+              590.6004625603496
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5,
+            "z": 597.405853814429,
+            "feet": 141.99999005413528,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 98,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              631.5930578730911,
+              142.06580501419597,
+              590.8920767235754
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5,
+            "z": 598.3978038143874,
+            "feet": 141.99999005413528,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 98,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              631.5891836819658,
+              142.06306500171013,
+              591.1837047212866
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5,
+            "z": 599.3893288143871,
+            "feet": 141.99999005413528,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 98,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              631.5858081347967,
+              142.0606776539799,
+              591.4753420416718
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5,
+            "z": 600.3812788143872,
+            "feet": 141.99999005413528,
+            "yaw": 0,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 98,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              631.5828308833429,
+              142.05857199994958,
+              591.7669858844013
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 630.586618372789,
+            "z": 600.525123930096,
+            "feet": 141.99999005413528,
+            "yaw": -1.806072988129537,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 98,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              631.5646110972915,
+              142.05635129553258,
+              592.0996389081605
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 629.6007686947614,
+            "z": 600.49437915722,
+            "feet": 141.99999005413528,
+            "yaw": -1.526919542468628,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 98,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              631.5142191170048,
+              142.05442393666527,
+              592.3867493018396
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 628.6098660762336,
+            "z": 600.5006910711228,
+            "feet": 141.99999005413528,
+            "yaw": -1.5755253655056043,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 98,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              631.4311461712972,
+              142.05254917156327,
+              592.6661673650021
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 627.6179200521525,
+            "z": 600.5000022588033,
+            "feet": 141.99999005413528,
+            "yaw": -1.5708154826716174,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 98,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              631.317407759417,
+              142.0507483447593,
+              592.9345828065216
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 626.6259701081127,
+            "z": 600.5000002441684,
+            "feet": 141.99999005413528,
+            "yaw": -1.5707982651000372,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 98,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              631.1759874683179,
+              142.04903788453703,
+              593.1895233703983
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 625.5638951088915,
+            "z": 600.500000013332,
+            "feet": 141.99999005413528,
+            "yaw": -1.5707965354484863,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 98,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              630.9849420986203,
+              142.04720652690546,
+              593.4624834028866
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 624.5715201088993,
+            "z": 600.5000000008254,
+            "feet": 141.99999005413528,
+            "yaw": -1.5707963383337995,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 98,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              631.1995865123032,
+              142.04379603800024,
+              593.5634136590684
+            ],
+            "visual": "return-to-perch"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        }
+      ],
+      "hold": [
+        {
+          "pose": {
+            "x": 631.5000000000002,
+            "z": 589.6020252099933,
+            "feet": 141.99999005413528,
+            "yaw": -3.1415926535884853,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              632.4368512057283,
+              142.66257584768235,
+              594.3973994897165
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5000000000002,
+            "z": 589.5966196043581,
+            "feet": 141.99999005413528,
+            "yaw": -3.1415926535884853,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              632.3735847765984,
+              142.617830815714,
+              594.073198391368
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5000000000002,
+            "z": 589.5966196043581,
+            "feet": 141.99999005413528,
+            "yaw": -3.1415926535884853,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              632.3103183496869,
+              142.57308578531467,
+              593.7489972923701
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5000000000002,
+            "z": 589.5966196043581,
+            "feet": 141.99999005413528,
+            "yaw": -3.1415926535884853,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              632.2470519227754,
+              142.52834075491535,
+              593.4247961933721
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5000000000002,
+            "z": 589.5966196043581,
+            "feet": 141.99999005413528,
+            "yaw": -3.1415926535884853,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              632.183785495864,
+              142.48359572451602,
+              593.1005950943742
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5000000000002,
+            "z": 589.5966196043581,
+            "feet": 141.99999005413528,
+            "yaw": -3.1415926535884853,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              632.1205190689525,
+              142.4388506941167,
+              592.7763939953762
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5000000000002,
+            "z": 589.5966196043581,
+            "feet": 141.99999005413528,
+            "yaw": -3.1415926535884853,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              632.057252642041,
+              142.39410566371737,
+              592.4521928963783
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5000000000002,
+            "z": 589.5966196043581,
+            "feet": 141.99999005413528,
+            "yaw": -3.1415926535884853,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              632.0018945184935,
+              142.35495376211796,
+              592.1685169347551
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5000000000002,
+            "z": 589.5966196043581,
+            "feet": 141.99999005413528,
+            "yaw": -3.1415926535884853,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              631.938628091582,
+              142.31020873171863,
+              591.8443158357571
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5000000000002,
+            "z": 589.5966196043581,
+            "feet": 141.99999005413528,
+            "yaw": -3.1415926535884853,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              631.8753616646705,
+              142.2654637013193,
+              591.5201147367592
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5000000000002,
+            "z": 589.5966196043581,
+            "feet": 141.99999005413528,
+            "yaw": -3.1415926535884853,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              631.8120952377591,
+              142.22071867091998,
+              591.1959136377612
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5000000000002,
+            "z": 589.5966196043581,
+            "feet": 141.99999005413528,
+            "yaw": -3.1415926535884853,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              631.7488288108482,
+              142.17597364052068,
+              590.8717125387633
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5000000000002,
+            "z": 589.5966196043581,
+            "feet": 141.99999005413528,
+            "yaw": -3.1415926535884853,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              631.6855623839372,
+              142.1312286101215,
+              590.5475114397653
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5000000000002,
+            "z": 589.5966196043581,
+            "feet": 141.99999005413528,
+            "yaw": -3.1415926535884853,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              631.6222959570262,
+              142.0864835797223,
+              590.2233103407674
+            ],
+            "visual": "pursue"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5000000000002,
+            "z": 589.5966196043581,
+            "feet": 141.99999005413528,
+            "yaw": -3.1415926535884853,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              631.6064793502984,
+              142.0752973221225,
+              590.1422600660179
+            ],
+            "visual": "prepare-attack"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5000000000002,
+            "z": 589.5966196043581,
+            "feet": 141.99999005413528,
+            "yaw": -3.1415926535884853,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 100,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              631.6064793502984,
+              142.0752973221225,
+              590.1422600660179
+            ],
+            "visual": "prepare-attack"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        },
+        {
+          "pose": {
+            "x": 631.5000000000002,
+            "z": 589.5966196043581,
+            "feet": 141.99999005413528,
+            "yaw": -3.1415926535884853,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "health": 98,
+          "actor": {
+            "id": "mob-kzq-3",
+            "mode": "fly",
+            "position": [
+              631.6064793502984,
+              142.0752973221225,
+              590.1422600660179
+            ],
+            "visual": "recover"
+          },
+          "status": "Wildlife recorded · Astral Bellfloat"
+        }
+      ],
+      "approachedDefensively": true,
+      "playerHit": true,
+      "closestActor": 0.26849508440183545
+    },
+    "departedInDaylight": true,
+    "pass": true,
+    "badge": null,
+    "exactOfflineRecovery": true,
+    "priorSavePreserved": true
+  }
+}

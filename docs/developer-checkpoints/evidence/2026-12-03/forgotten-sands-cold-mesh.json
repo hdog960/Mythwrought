@@ -1,0 +1,176 @@
+{
+  "node": "v24.22.3",
+  "platform": "linux",
+  "cases": [
+    {
+      "seed": -743,
+      "points": {
+        "basin": [
+          619,
+          -108
+        ],
+        "adjacent": [
+          619,
+          -92
+        ],
+        "outside": [
+          650,
+          -108
+        ]
+      },
+      "results": [
+        {
+          "generator": "mythwrought-world-ascension-v2",
+          "basin": {
+            "timingsMs": [
+              69,
+              31,
+              36
+            ],
+            "medianMs": 36,
+            "bytes": 65448,
+            "sha256": "e73283cf5eee484b1b5d5597f774965022787ea10e43044ffa2eb5960468fd5c"
+          },
+          "adjacent": {
+            "timingsMs": [
+              42,
+              18,
+              19
+            ],
+            "medianMs": 19,
+            "bytes": 95040,
+            "sha256": "e586783e0e904a8fe7aa5b443386fc8259123c52af1ea4c3ffba255174dc92e2"
+          },
+          "outside": {
+            "timingsMs": [
+              68,
+              53,
+              40
+            ],
+            "medianMs": 53,
+            "bytes": 86400,
+            "sha256": "18e1e449ae203376dd0579338382316902597d32cffba94c6b760f0b703ea2cb"
+          }
+        },
+        {
+          "generator": "mythwrought-world-ascension-v3",
+          "basin": {
+            "timingsMs": [
+              131,
+              91,
+              75
+            ],
+            "medianMs": 91,
+            "bytes": 85536,
+            "sha256": "86222bcd760cfe331d200143a8f76244a16099167accf970f9c3680b005506a3"
+          },
+          "adjacent": {
+            "timingsMs": [
+              27,
+              58,
+              17
+            ],
+            "medianMs": 27,
+            "bytes": 97200,
+            "sha256": "22f0c17d412c6bade5fd9f050df653914924a71d7b75f1b80d37814c981f3462"
+          },
+          "outside": {
+            "timingsMs": [
+              53,
+              54,
+              53
+            ],
+            "medianMs": 53,
+            "bytes": 86400,
+            "sha256": "18e1e449ae203376dd0579338382316902597d32cffba94c6b760f0b703ea2cb"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 10301,
+      "points": {
+        "basin": [
+          454,
+          -149
+        ],
+        "adjacent": [
+          454,
+          -133
+        ],
+        "outside": [
+          490,
+          -149
+        ]
+      },
+      "results": [
+        {
+          "generator": "mythwrought-world-ascension-v2",
+          "basin": {
+            "timingsMs": [
+              28,
+              28,
+              30
+            ],
+            "medianMs": 28,
+            "bytes": 138240,
+            "sha256": "9c23dd2a731c9bc94c1cfadca3072b7e890c797e1644f7e7cf10f85fc9acb6fd"
+          },
+          "adjacent": {
+            "timingsMs": [
+              36,
+              32,
+              37
+            ],
+            "medianMs": 36,
+            "bytes": 66960,
+            "sha256": "c6fa821aead07cc86681f6e4b41239f3f2460e04ef4d51e832ff25ed621f1313"
+          },
+          "outside": {
+            "timingsMs": [
+              30,
+              30,
+              26
+            ],
+            "medianMs": 30,
+            "bytes": 68256,
+            "sha256": "740ee9d0658740a6465e4756d3c5956cbf356f63b298dbed81368d7f79802a09"
+          }
+        },
+        {
+          "generator": "mythwrought-world-ascension-v3",
+          "basin": {
+            "timingsMs": [
+              126,
+              126,
+              115
+            ],
+            "medianMs": 126,
+            "bytes": 155952,
+            "sha256": "19160f463b337e2edcf532edaa8d3807f5e8db1aef1c51f185d73597b818e8de"
+          },
+          "adjacent": {
+            "timingsMs": [
+              31,
+              33,
+              30
+            ],
+            "medianMs": 31,
+            "bytes": 77760,
+            "sha256": "fded22f15b10c2597ac6c40ba32dc5fb7f3cc78c3dd2c2f4532aa5853b58d881"
+          },
+          "outside": {
+            "timingsMs": [
+              147,
+              114,
+              116
+            ],
+            "medianMs": 116,
+            "bytes": 68256,
+            "sha256": "740ee9d0658740a6465e4756d3c5956cbf356f63b298dbed81368d7f79802a09"
+          }
+        }
+      ]
+    }
+  ]
+}

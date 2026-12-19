@@ -1,0 +1,81 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v117-highwater-clover",
+  "scenario": "veilreach:event:highwater-clover",
+  "errors": [],
+  "groundedStartStaging": true,
+  "waypoints": [],
+  "build": "20261212-frontier-gather-watches-rc1",
+  "stage": "complete",
+  "beforeWatch": {
+    "revision": 1,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "harvest:foraging:milkcup-clover",
+      "attemptId": "milkcup-clover:549:146:525:1",
+      "sourceRevision": "1",
+      "expectedRevision": 0,
+      "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v117-highwater-clover\",\"actor\":\"civ-builder\",\"attempt\":\"milkcup-clover:549:146:525:1\",\"source\":\"harvest:foraging:milkcup-clover\",\"kind\":\"foraging\",\"cell\":[549,146,525],\"expectedRevision\":1,\"outcome\":\"harvest-request\"},\"time\":1797105602612}"
+    },
+    "claim": "milkcup-clover:549:146:525:1",
+    "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[549,146,525],\"itemId\":\"artifice:material:frontier-milkcup-clover\",\"quantity\":1,\"readyAt\":1797111362612}"
+  },
+  "outsideIntervalRefused": true,
+  "previousGatheringRefused": true,
+  "newGathering": {
+    "revision": 2,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "harvest:foraging:milkcup-clover",
+      "attemptId": "milkcup-clover:529:147:513:1",
+      "sourceRevision": "1",
+      "expectedRevision": 1,
+      "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v117-highwater-clover\",\"actor\":\"civ-builder\",\"attempt\":\"milkcup-clover:529:147:513:1\",\"source\":\"harvest:foraging:milkcup-clover\",\"kind\":\"foraging\",\"cell\":[529,147,513],\"expectedRevision\":1,\"outcome\":\"harvest-request\"},\"time\":1797106647225}"
+    },
+    "claim": "milkcup-clover:529:147:513:1",
+    "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[529,147,513],\"itemId\":\"artifice:material:frontier-milkcup-clover\",\"quantity\":1,\"readyAt\":1797112407225}"
+  },
+  "pass": true,
+  "completion": {
+    "open": {
+      "mode": "survival",
+      "id": "veilreach:event:highwater-clover:1",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v117-highwater-clover",
+        "generation": "celestial-frontier-botany-highwater-bend-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 1,
+      "kind": "frontier-site-visited",
+      "sourceRef": "veilreach:island:highwater-shelf",
+      "committedMs": 1797106638692,
+      "phaseMs": 315263
+    },
+    "finish": {
+      "mode": "survival",
+      "id": "veilreach:event:highwater-clover:2",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v117-highwater-clover",
+        "generation": "celestial-frontier-botany-highwater-bend-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 2,
+      "kind": "frontier-plant-harvest-verified",
+      "sourceRef": "veilreach:flora:milkcup-clover",
+      "committedMs": 1797106647543,
+      "phaseMs": 324114
+    },
+    "recognition": "Collected rare Milkcup Clover from the shelf band."
+  },
+  "proof": {
+    "resourceId": "veilreach:flora:milkcup-clover",
+    "revision": 2,
+    "claim": "milkcup-clover:529:147:513:1",
+    "takenAt": 1797106647225
+  },
+  "badge": null,
+  "exactOfflineRecovery": true,
+  "priorSavePreserved": true
+}

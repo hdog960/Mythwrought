@@ -1,0 +1,149 @@
+{
+  "schema": "mythwrought.residential-family-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 129,
+  "newlyAdmitted": 1,
+  "entries": [
+    {
+      "canonicalId": "r1:house:desert:medium:002",
+      "sourceVersion": "44cf4e2008c32dc16da4366ed5814ca6d09be7d002f424c83ec20b0349a6cc95",
+      "roles": [
+        "residence"
+      ],
+      "classes": [
+        "village",
+        "town",
+        "city"
+      ],
+      "orientation": 0,
+      "rooms": 1,
+      "native": "sha256:6e5ddb84679e5b45eab83c8912a0234493cd26d0da187de1b5577b375abee1f4#r1:house:desert:medium:002",
+      "nativeSnapshot": "b00efeffd0df05aefdbc1877c0200284bfa5935d416c3fe55c552c052a369eb1",
+      "structuralBasis": {
+        "sourceVersion": "44cf4e2008c32dc16da4366ed5814ca6d09be7d002f424c83ec20b0349a6cc95",
+        "foundationContacts": 255,
+        "exercisedFoundationCells": 64,
+        "outsidePortals": 1
+      },
+      "familyInstalledEvidence": "sha256:0342fa0b974a28220f5d204763d7dab17fb4ee4dd111309e9d1b745fd67b3231",
+      "indexedRoof": {
+        "roofCells": 246,
+        "count": 4864,
+        "origin": [
+          6,
+          4,
+          7
+        ],
+        "peak": 6156,
+        "indexedBytes": 269244,
+        "raw": 23814,
+        "compact": true,
+        "installed": [
+          "sha256:926851451cc5f3fe26180ecb5ab9134108f14253993c6f5f5553681810b4bfd5#r1:house:desert:medium:002"
+        ]
+      },
+      "visual": {
+        "receipt": "sha256:0342fa0b974a28220f5d204763d7dab17fb4ee4dd111309e9d1b745fd67b3231",
+        "scope": "shared installed rendering"
+      },
+      "pack5Bytes": 15417216,
+      "originalSource": {
+        "path": "src/building-pool/roadmap-1a/legacy-buildings.mjs",
+        "blob": "b0c07602dd5625aed10d42f566bb60e18fa661dc"
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "canonicalId": "r1:house:desert:medium:012",
+      "sourceVersion": "cade4b992ed862920d38ac6414a57f84cd93470f702b4c918f18f95bd626388a",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:003",
+      "sourceVersion": "97cb15f6c6689bb2677a1756cf707cae1dc9eb9657f52e0801e6c55d578824b8",
+      "check": "native-construction-and-render-budget",
+      "reason": "Missing certified structural mount at 9,14,11"
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:004",
+      "sourceVersion": "bac3ac9de46a59fdae2689d728020b0b55f4c304b1856d9e57397eac063d5e69",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:005",
+      "sourceVersion": "14a3ebea74e6b547f83734000a1bc113b29dcd366aaedf658bc020f4c9ea555f",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:007",
+      "sourceVersion": "839b698c053527a2905710a9c8539a45513bb1d39aae5038e558acb91d6f8fc4",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:008",
+      "sourceVersion": "0db8ab703bab213813441b9af5fa8938473231bc7c27815fa72fa2d4c7da5e9f",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:009",
+      "sourceVersion": "d459aeba1d182df8e9a3e97f0bc3d8df0e356b214bc701d8c63f068187bb78dd",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:desert:large:011",
+      "sourceVersion": "05689461e8a5dd2a5c6f36f2616ff005ca05e0cae092aa42aafb6384ed6c2249",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:desert:large:002",
+      "sourceVersion": "2bcb988cac2f047596fa4015ffef5616987bbfd460604772b24679eb0f665966",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:desert:large:003",
+      "sourceVersion": "accd515033b7df220222392ae74ba76337ee507f920a03bdc7dc33d27a83c5dd",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:desert:large:004",
+      "sourceVersion": "875188b2a906e4d3450a65ddd72e554e0f7914d79fbbccee5a1cbe36722b0524",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:desert:large:005",
+      "sourceVersion": "0f26df4d4c801e112755f40df224270fa2ca5d32e26955fdd81aea9ace54e149",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:desert:large:006",
+      "sourceVersion": "6ecb4302cbca11b2f684b466d2e70e49043a8f85b86d6695bfe00092651433a2",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:desert:large:007",
+      "sourceVersion": "6ead053de07be232c20d0239dbb95c4e719357c5dba9199e7f8dd321304dc02a",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:desert:large:008",
+      "sourceVersion": "b7a9dd95d5a059d21da52cfda76a1d7421faf08b3b26f786288dd9dce6b90876",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    }
+  ]
+}

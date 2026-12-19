@@ -1,0 +1,187 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:-1247:2:3",
+    "seed": -1247,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "chromium": "156.0.8078.79",
+  "errors": [],
+  "stage": "recover the original Saffronvault covenant and discovery offline",
+  "build": "20261214-original-service-offline-rc1",
+  "temple": {
+    "plot": {
+      "canonicalId": "r2:temple:desert:medium:04",
+      "sourceVersion": "ffd45cc0a978f879c9009ff5a78a1ccf072fe60b7b1f2e101142c9b5fe62a637",
+      "origin": [
+        1971,
+        11,
+        2794
+      ],
+      "turns": 1
+    },
+    "landmark": "saffronvault-hall-of-quiet",
+    "footsteps": [
+      {
+        "point": [
+          1993.5,
+          13,
+          2817.5
+        ],
+        "reached": {
+          "x": 1993.6289773654698,
+          "z": 2817.5,
+          "feet": 13.001535642000002,
+          "yaw": -1.5707963267948966,
+          "seed": -1247,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1989.5,
+          13,
+          2817.5
+        ],
+        "reached": {
+          "x": 1989.5557773654625,
+          "z": 2817.5,
+          "feet": 13.001535642000002,
+          "yaw": -1.5707963267948966,
+          "seed": -1247,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1989.5,
+          13,
+          2818.5
+        ],
+        "reached": {
+          "x": 1989.4781487599203,
+          "z": 2818.4634054289386,
+          "feet": 13.001535642000002,
+          "yaw": 0.3139821941425299,
+          "seed": -1247,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1982.5,
+          13,
+          2818.5
+        ],
+        "reached": {
+          "x": 1982.5859589986699,
+          "z": 2818.5021561960666,
+          "feet": 13.001535642000002,
+          "yaw": -1.59587507409125,
+          "seed": -1247,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1982.5,
+          13,
+          2819.5
+        ],
+        "reached": {
+          "x": 1982.4621475874333,
+          "z": 2819.3887423975625,
+          "feet": 13.001535642000002,
+          "yaw": 0.2537170098932789,
+          "seed": -1247,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1977.5,
+          13,
+          2819.5
+        ],
+        "reached": {
+          "x": 1977.5204367057543,
+          "z": 2819.5004469251617,
+          "feet": 13.001535642000002,
+          "yaw": -1.5926614831499464,
+          "seed": -1247,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1977.5,
+          13,
+          2818.5
+        ],
+        "reached": {
+          "x": 1977.4763998879487,
+          "z": 2818.537636482878,
+          "feet": 13.001535642000002,
+          "yaw": 2.794111495864821,
+          "seed": -1247,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1976.5,
+          13,
+          2818.5
+        ],
+        "reached": {
+          "x": 1976.5840370245533,
+          "z": 2818.469440559646,
+          "feet": 13.001535642000002,
+          "yaw": -1.299322791877203,
+          "seed": -1247,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ],
+    "witness": {
+      "id": "saffronvault-hall-of-quiet",
+      "label": "Saffronvault Hall of Quiet",
+      "sourceRevision": 0,
+      "point": [
+        1976,
+        13,
+        2818
+      ],
+      "canonicalId": "r2:temple:desert:medium:04",
+      "sourceVersion": "ffd45cc0a978f879c9009ff5a78a1ccf072fe60b7b1f2e101142c9b5fe62a637",
+      "placementDigest": "3c136612818c487b186820cbbbd9e047898b5838c4d7a487a4ad10894fb55025"
+    },
+    "discovery": {
+      "revision": 1,
+      "request": {
+        "actorId": "player:divinity",
+        "source": "divinity-discovery",
+        "sourceRevision": "terrain:0",
+        "attemptId": "civ:saffronvault-inscription",
+        "expectedRevision": 0,
+        "evidence": "{\"id\":\"saffronvault-hall-of-quiet\",\"label\":\"Saffronvault Hall of Quiet\",\"sourceRevision\":0,\"point\":[1976,13,2818],\"canonicalId\":\"r2:temple:desert:medium:04\",\"sourceVersion\":\"ffd45cc0a978f879c9009ff5a78a1ccf072fe60b7b1f2e101142c9b5fe62a637\",\"placementDigest\":\"3c136612818c487b186820cbbbd9e047898b5838c4d7a487a4ad10894fb55025\"}"
+      },
+      "claim": "civ:saffronvault-inscription",
+      "outcome": "{\"locationId\":\"r2:temple:desert:medium:04\",\"covenant\":\"divinity:covenant:veiled-order\",\"reason\":\"discovered\"}"
+    },
+    "revision": 4,
+    "covenant": "divinity:covenant:veiled-order",
+    "exactColdRecovery": true,
+    "duplicateDiscoveryRetainsExactBytes": true
+  },
+  "placementSha256": "3c136612818c487b186820cbbbd9e047898b5838c4d7a487a4ad10894fb55025",
+  "pavedStageSha256": "3a3cc79085507b435a3a5ef313f357b7546452703a9fc1144eed7f9190b41bf4",
+  "pass": true
+}

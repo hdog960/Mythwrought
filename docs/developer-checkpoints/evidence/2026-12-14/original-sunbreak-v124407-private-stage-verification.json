@@ -1,0 +1,76 @@
+{
+  "status": "pending-canonical-review",
+  "productionQualified": false,
+  "base": {
+    "commit": "d919fd0f134018180f8dcdb1a4fafe61bc3a93cb",
+    "version": "20261214-v1244",
+    "manifestSha256": "22f2e1cb44e2307fe966ca9662394c8b670f7f076209463d68bc2144fdc93766"
+  },
+  "stage": {
+    "version": "20261214-v124407",
+    "release": "20261214-sunbreak-private-catalog-rc1",
+    "manifestSha256": "69a73b6ea924f2199ebf4869469f4dea0bbad044e61f98a9e106bdb31815329c",
+    "assets": 1482,
+    "recoverySha256": "e4dd5e566bdd6f588e3de9249e79edbe00094f4e9db0e94695393c0922ce1170",
+    "recoveryModuleSha256": "c0b96849cb236f01f3a6ae5ecee7ec30373b67f949be6d48502f8caa5441c63d",
+    "added": [
+      "./assets/civilization/ordinary-desert-production/services/e044287890473f66c6ff745a61108b8da08580d52c7a42ec5708087341f7d9e6.json.gz"
+    ],
+    "changed": [
+      "./",
+      "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+      "./assets/civilization/ordinary-desert-production/catalog.json.gz",
+      "./assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+      "./assets/civilization/ordinary-desert-production/service-receiving.mjs",
+      "./index.html",
+      "./src/app-update.mjs",
+      "./sw-m5.js",
+      "./sw-nonblock-stage.js"
+    ],
+    "removed": []
+  },
+  "preservation": {
+    "status": "pending-canonical-review",
+    "productionQualified": false,
+    "originalVersions": 3030,
+    "priorProductionVersions": 191,
+    "unchangedPriorApprovalRowsSha256": "462d3b7d6ec353aea53dffa3d35232cc194a3eeddf85c5c4de67f46cdf79ac8a",
+    "unchangedOriginalSourceRowsSha256": "cb8437dcd719f962d5c97cbf4f51fc1d511118c34ca9ae9e609fecfea572e0cc",
+    "unchangedPriorGeometryRowsSha256": "b194b7588d8a397876fa092623c9a8968e7548865de08add8a0d1d369ba373e3",
+    "unchangedPriorReceivingRowsSha256": "6978d482988a8802b10cfef17c12b0bb998ff41b949698afa91bc1644fe6df0f",
+    "candidateVersions": 1,
+    "qualifiedVersionsInsidePrivatePacket": 192,
+    "candidate": {
+      "canonicalId": "r1:farm-barn:desert:medium:002",
+      "sourceVersion": "e044287890473f66c6ff745a61108b8da08580d52c7a42ec5708087341f7d9e6",
+      "turns": 0,
+      "classes": [
+        "village"
+      ],
+      "fixtureOverrides": [
+        [
+          3131,
+          {
+            "variant": "hearth-running-bond"
+          }
+        ]
+      ]
+    },
+    "decisionSha256": "4ed6fe22737467c7711dd6d837782f2fdbefde6ff0eb91705b29a91b1bf9989d",
+    "indexSha256": "1e5d543b8a2c92a1f53cd4869e96d3b82ddb7ef7917cb6d04402c93f5f9fc6b8",
+    "approvalSha256": "a5b2f878995fdd3f9dcbfc44cb9c6d59dff0bf9a4ffbcb767551d6c3a4e9a060"
+  },
+  "decision": {
+    "filename": "original-sunbreak-v124407-private-candidate-decision.json",
+    "sha256": "4ed6fe22737467c7711dd6d837782f2fdbefde6ff0eb91705b29a91b1bf9989d"
+  },
+  "capacity": {
+    "filename": "original-sunbreak-v124407-private-catalog-capacity.json",
+    "sha256": "107bf337170ef4b128754b2f2e1c4d87dee773950345152e1fb760b685cff7fe"
+  },
+  "omittedRecoveryModuleCaughtAtPreparation": true,
+  "versionSpecificRuntimeQualification": {
+    "stock": false,
+    "separateColdCatalog": false
+  }
+}

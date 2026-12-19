@@ -1,0 +1,46 @@
+{
+  "status": "joint-native-workdays-verified",
+  "scope": {
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:1467945716:3:-1"
+  },
+  "classification": "city",
+  "sourceTransferReuse": {
+    "nativeVersions": 2,
+    "archiveReads": 0,
+    "initialTransferSource": "Frozen Builder pin from the independent native City terrain batch",
+    "optionalCommandFlag": "--geometry-directory=TRANSFER_DIRECTORY"
+  },
+  "command": "node tools/civilization/audit-desert-workplace-pair.mjs BUILDER INTRINSIC_REPORT TERRAIN_REPORT BARN_STAGE_PAIR BATH_STAGE_PAIR OUTPUT --city TRANSFER_DIRECTORY",
+  "inputMaterialization": "For the exact existing receipt references, decompress the three listed gzip inputs to separate byte-identical JSON files. Passing gzip inputs directly retains their stored digests in a new proof instead.",
+  "inputs": [
+    {
+      "name": "original-large-desert-hearth-1467945716-city-native.json.gz",
+      "storedSha256": "61a16574a3315f10e6be3ffe906bfe9b462f691d17a3cc814ac3a2f1844aa0ce",
+      "decompressedSha256": "f66e2e4568669127b8342ddece6ab028e5f6bb9bc40958c91ed217a3b988f588"
+    },
+    {
+      "name": "original-large-desert-hearth-1467945716-city.r1-farm-barn-desert-large-001.stage-pair.json.gz",
+      "storedSha256": "d15c16fc7850793cd50d2bd28be495cb26e619f651369f06a0a93f53f7ce2fae",
+      "decompressedSha256": "269f02e89eba1b2e35d42b883a963990e8f3d34425d6731731e49447ee0203c1"
+    },
+    {
+      "name": "original-large-desert-hearth-1467945716-city.r1-bathhouse-desert-large-001.stage-pair.json.gz",
+      "storedSha256": "90dae2fbd896068e16601060bbc3921bce837110f54481a3f859440c58fc8558",
+      "decompressedSha256": "28b8bb9ea3b05974b59b1848c72f2770e271e70faeb5818bf03db54b9646340b"
+    }
+  ],
+  "intrinsicPath": "mythwrought-v1198-original-hearth-runtime-binding-final-native.json.gz",
+  "intrinsicSha256": "107bee8ad28fea8533bccb572f80808d6ec21840004f72130b776dfbcfdf597d",
+  "measuredMilliseconds": 17744,
+  "placementSha256": "35d464921e684a20c0bdd5e8e253a8486fcaee7aef3866a589c568caa8c82f84",
+  "pavingSha256": "e51c43c8cff8264b95feb478e912f07c5e1dc75097f78e30ac2cbc9a9f760cfe",
+  "receipt": {
+    "filename": "original-large-desert-hearth-1467945716-joint-city-native-stage.json.gz",
+    "sha256": "9959b831689085eeba6901d4a1c50812d7ed2b38cbbeb5a3bce104edd0a975a2"
+  },
+  "installedQualified": false,
+  "productionQualified": false,
+  "wholeSettlementQualified": false
+}

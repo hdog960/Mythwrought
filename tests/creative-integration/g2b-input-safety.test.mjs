@@ -73,7 +73,10 @@ test('G2B pure two-thumb dispatch is released separately and does not steal',()=
 test('G2B source clears flight input on blur, visibility, map, context loss',()=>{
  assert.ok(src.includes('g2Pause(\'Touch interrupted; hover safely\')'));
  assert.ok(src.includes("window.addEventListener('blur',cancelAllPointers)"));
- assert.ok(src.includes("onOpen:()=>cancelAllPointers()"));
+ const mapStart=src.indexOf('const exploration=installExplorationMap(');
+ const mapEnd=src.indexOf('let jumpQueued=',mapStart);
+ assert.ok(mapStart>=0&&mapEnd>mapStart);
+ assert.match(src.slice(mapStart,mapEnd),/onOpen:\(\)=>\{[^}]*cancelAllPointers\(\);/);
  assert.ok(src.includes("canvas.addEventListener('webglcontextlost'"));
  assert.ok(src.includes('frameDriver.pause();cancelAllPointers()'));
 });
@@ -97,14 +100,14 @@ test('G2B no unsafe change to walking ownership during failed landing',()=>{
  s=clearG2Controls(s);
  assert.equal(readG2ControlIntent(s).vertical,0);
 });
-test('G2B mode UI is optional, accessible, not persisted, and labels dynamically change',()=>{
+test('Freeplay flight controls remain optional, accessible, and scoped to the live session',()=>{
  assert.ok(html.includes('id="g2bFlightEnable"'));
  assert.ok(!html.includes('id="g2bFlightProfile"'),'Flight speed picker removed by creator');
  assert.ok(html.includes('id="g2bFlightStatus"'));
- assert.ok(src.includes('g2Toggle.checked=false'));
+ assert.ok(src.includes('g2Toggle.checked=g2CreativeEnabled'));
  assert.ok(src.includes('g2Toggle.checked=g2CreativeEnabled'));
  assert.ok(src.includes('g2CreativeEnabled=false;g2Flight=null'));
- assert.ok(html.includes('aria-label="Enable Creative Mode flight controls for this session"'));
+ assert.ok(html.includes('aria-label="Enable Freeplay controls for this session"'));
  assert.ok(src.includes('else if(g2Active()&&!g2Land())'));
  assert.ok(src.includes('lastG2JumpReleaseAt=-Infinity;'));
  assert.ok(src.includes("g2Flight=selectG2FlightProfile(active,'travel')"));

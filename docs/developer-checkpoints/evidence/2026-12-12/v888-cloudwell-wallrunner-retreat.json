@@ -1,0 +1,229 @@
+{
+  "release": "20261212-cloudwell-wallrunner-retreat-rc1",
+  "native": {
+    "seed": 27206,
+    "generator": "mythwrought-world-ascension-v92-cloudwell-ring",
+    "sourceVersion": "celestial-frontier-botany-cloudwell-ring-v1",
+    "species": "frontier-frostcrown-wallrunner",
+    "perch": [
+      577.5,
+      152,
+      521.5
+    ],
+    "stance": [
+      579.5,
+      152,
+      523.5
+    ],
+    "support": [
+      577,
+      151,
+      521,
+      401
+    ],
+    "nightAdmitted": false,
+    "unloadedAdmitted": false,
+    "editedSupportAdmitted": false,
+    "retreat": {
+      "face": [
+        [
+          576,
+          152,
+          522,
+          402
+        ],
+        [
+          576,
+          153,
+          522,
+          402
+        ],
+        [
+          576,
+          154,
+          522,
+          401
+        ]
+      ],
+      "climbTicks": 45,
+      "landing": [
+        576.5100000000009,
+        155.00003124999984,
+        522.4719999999995
+      ],
+      "grounded": true,
+      "health": 20,
+      "windup": true,
+      "playerHealth": 96
+    }
+  },
+  "installed": {
+    "seed": 27206,
+    "layout": "cloudwell-ring",
+    "generator": "mythwrought-world-ascension-v92-cloudwell-ring",
+    "errors": [],
+    "groundedTestStaging": true,
+    "sightings": [
+      {
+        "id": "frontier-frostcrown-wallrunner",
+        "revision": 1,
+        "proof": {
+          "source": "frontier-frostcrown-wallrunner",
+          "actorId": "mob-kzq-3",
+          "perch": [
+            577.5,
+            152,
+            521.5
+          ],
+          "airborne": false
+        },
+        "stance": [
+          575.5,
+          152,
+          521.5
+        ],
+        "resident": {
+          "origin": [
+            577.5,
+            152,
+            521.5
+          ],
+          "position": [
+            577.5,
+            152,
+            521.5
+          ],
+          "grounded": true,
+          "health": 24,
+          "damage": 4
+        }
+      }
+    ],
+    "build": "20261212-cloudwell-wallrunner-retreat-rc1",
+    "stage": "complete",
+    "retreat": {
+      "actorId": "mob-kzq-3",
+      "playerHealthBefore": 100,
+      "playerHealthAfter": 96,
+      "health": 20,
+      "feet": [
+        576.4649999999989,
+        155.00003124999984,
+        522.4179999999996
+      ],
+      "grounded": true,
+      "climbFrames": 90,
+      "firstClimb": [
+        576.4649999999989,
+        152.06666666666666,
+        521.554
+      ],
+      "lastClimb": [
+        576.4649999999989,
+        154.99999999999983,
+        521.554
+      ]
+    },
+    "departedAtNight": true,
+    "pass": true,
+    "badge": null,
+    "exactOfflineRecovery": true,
+    "priorSavePreserved": true
+  },
+  "regressions": {
+    "count": 29,
+    "passed": 29,
+    "suites": [
+      "tests/mobs/combat.test.mjs",
+      "tests/mobs/spatial-movement.test.mjs",
+      "tests/mobs/hostile-wave.test.mjs",
+      "tests/live-five-system-mobs.test.mjs"
+    ]
+  },
+  "attempts": [
+    {
+      "scope": "native",
+      "failure": "The harness expected climbable false for an unloaded environment; the existing query represents it with an absent field. Unloaded authorization still refused."
+    },
+    {
+      "scope": "installed first pass before the settled-lip revalidation",
+      "report": {
+        "seed": 27206,
+        "layout": "cloudwell-ring",
+        "generator": "mythwrought-world-ascension-v92-cloudwell-ring",
+        "errors": [],
+        "groundedTestStaging": true,
+        "sightings": [
+          {
+            "id": "frontier-frostcrown-wallrunner",
+            "revision": 1,
+            "proof": {
+              "source": "frontier-frostcrown-wallrunner",
+              "actorId": "mob-kzq-3",
+              "perch": [
+                577.5,
+                152,
+                521.5
+              ],
+              "airborne": false
+            },
+            "stance": [
+              575.5,
+              152,
+              521.5
+            ],
+            "resident": {
+              "origin": [
+                577.5,
+                152,
+                521.5
+              ],
+              "position": [
+                577.5,
+                152,
+                521.5
+              ],
+              "grounded": true,
+              "health": 24,
+              "damage": 4
+            }
+          }
+        ],
+        "build": "20261212-cloudwell-wallrunner-retreat-rc1",
+        "stage": "complete",
+        "retreat": {
+          "actorId": "mob-kzq-3",
+          "playerHealthBefore": 100,
+          "playerHealthAfter": 96,
+          "health": 20,
+          "feet": [
+            576.4649999999989,
+            155.00003124999984,
+            522.4719999999995
+          ],
+          "grounded": true,
+          "climbFrames": 90,
+          "firstClimb": [
+            576.4649999999989,
+            152.06666666666666,
+            521.554
+          ],
+          "lastClimb": [
+            576.4649999999989,
+            154.99999999999983,
+            521.554
+          ]
+        },
+        "departedAtNight": true,
+        "pass": true,
+        "badge": null,
+        "exactOfflineRecovery": true,
+        "priorSavePreserved": true
+      }
+    }
+  ],
+  "limitations": [
+    "The installed player used the prepared west stance and loopback clock control.",
+    "Only combat, native retreat and sighting were exercised. The authored encounter yield remains to be settled through Gathering; the original Cold Sampler effect has no identified output or site."
+  ]
+}

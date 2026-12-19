@@ -1,0 +1,120 @@
+{
+  "candidates": [
+    {
+      "canonicalId": "r1:house:desert:medium:011",
+      "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+      "control": true,
+      "priority": 0,
+      "biome": "desert",
+      "classes": [
+        "village"
+      ],
+      "intrinsic": {
+        "report": "docs/developer-checkpoints/evidence/2026-12-14/original-medium-desert-houses-v1108-intrinsic-baseline.json.gz",
+        "sha256": "cd73846086d4e18dab3d4338a02a86db6500f760e64fe35d519ecb97a9bd1e9c"
+      },
+      "poses": [
+        {
+          "archive": "docs/developer-checkpoints/evidence/2026-12-16/business-v1311-desert-village-1417612859-4-minus1-stage-pair.json.gz",
+          "archiveSha256": "6b2592eb0e1ff0a7c7e6f5fb0ff7518fbdba4c427ab1fd23b75b7f508f7eb69a",
+          "expectedPlacementSha256": "04f9d8127e379480011307ac511c18622de4a83b0e850ba60f4d37828cacd6c6",
+          "expectedPavingSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "site": {
+            "id": "civ:surface-v1:1417612859:4:-1",
+            "center": [
+              3513,
+              5,
+              -318
+            ],
+            "classification": "village",
+            "biome": "desert",
+            "seed": 1417612859,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "near": [
+            3598,
+            -333
+          ],
+          "bounds": {
+            "maxSockets": 16,
+            "maxPoses": 48,
+            "maxResolved": 3,
+            "maxColumns": 4096
+          }
+        },
+        {
+          "archive": "docs/developer-checkpoints/evidence/2026-12-16/business-v1311-desert-village-1417612859-4-minus1-stage-pair.json.gz",
+          "archiveSha256": "6b2592eb0e1ff0a7c7e6f5fb0ff7518fbdba4c427ab1fd23b75b7f508f7eb69a",
+          "expectedPlacementSha256": "04f9d8127e379480011307ac511c18622de4a83b0e850ba60f4d37828cacd6c6",
+          "expectedPavingSha256": "e0847f24c5c8279755de39ddb30a7c968d60092ccc76eb6a54236a67bb458e47",
+          "site": {
+            "id": "civ:surface-v1:1417612859:4:-1",
+            "center": [
+              3513,
+              5,
+              -318
+            ],
+            "classification": "village",
+            "biome": "desert",
+            "seed": 1417612859,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "near": [
+            3598,
+            -333
+          ],
+          "bounds": {
+            "maxSockets": 16,
+            "maxPoses": 48,
+            "maxResolved": 3,
+            "maxColumns": 4096
+          }
+        }
+      ]
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:014",
+      "sourceVersion": "30803a4ee222d920a6478970ff142489fc2ad710215da89616ba6ce1b6aed978",
+      "control": true,
+      "priority": 1,
+      "biome": "desert",
+      "classes": [
+        "town"
+      ],
+      "intrinsic": {
+        "report": "docs/developer-checkpoints/evidence/2026-12-14/original-medium-desert-houses-v1108-intrinsic-baseline.json.gz",
+        "sha256": "cd73846086d4e18dab3d4338a02a86db6500f760e64fe35d519ecb97a9bd1e9c"
+      },
+      "poses": [
+        {
+          "archive": "docs/developer-checkpoints/evidence/2026-12-17/saffroncup-ordinary-town/native-stages.json.gz",
+          "archiveSha256": "df0c9d024ad75852448f30cee8da7f59e45166e8ecbe3b7c63dfab5307982942",
+          "expectedPlacementSha256": "b357ba3391f567679315d865c4d631cca9eed6837845c4d97a8390faa08c0f13",
+          "expectedPavingSha256": "14e88e28dc3ffcbf07cf207c978173558e30165827b99ca3d869beabcab29735",
+          "site": {
+            "id": "civ:surface-v1:2131249359:-3:-2",
+            "center": [
+              -1957,
+              9,
+              -1172
+            ],
+            "classification": "town",
+            "biome": "desert",
+            "seed": 2131249359,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "near": [
+            -1871,
+            -1070
+          ],
+          "bounds": {
+            "maxSockets": 1,
+            "maxPoses": 3,
+            "maxResolved": 1,
+            "maxColumns": 256
+          }
+        }
+      ]
+    }
+  ]
+}

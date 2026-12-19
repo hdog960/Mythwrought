@@ -1,0 +1,7 @@
+# Brassfan original reception through the ordinary workplace owner
+
+The reviewed and ordinary workers use the same original Brassfan course, desk, public stance and intent names. The ordinary workplace additionally checks the original orientation, desk material and both halves of each original paired door. Closed or replaced leaves veto observation through the existing live workplace reader. Reviewed receipt checks and identities remain intact.
+
+Exact v55 paved witnesses on seeds 28473, 29705 and 30231 retained their original route coordinates and public stance through the ordinary workplace reader. The original worker reached reception at tick 282, then returned at tick 710 on each. All three exact witnesses refused the wrong turn and the closed-leaf control. The runner verified the one frozen original `862051aa1c7d94e58916dc48caedacea4254907f02fcb3da9010d9e6c13d162d` before opening the three existing stage pairs. Ordinary production terrain, original installation and catalog release remain separate.
+
+Run `node tools/civilization/audit-brassfan-reception.mjs PINNED_BUILDER NEW_REPORT` from the exact receiving checkout. The raw result SHA-256 is `eb8e4abcc2ddeaa734045bfde73909f1db1db890abe5bce5d7e04b1510684bf2`. [Exact archived native comparison](original-brassfan-shared-reception-native.json) · [Previous paid reviewed scope](original-brassfan-v1222-paid-lodging-installed.json.gz)

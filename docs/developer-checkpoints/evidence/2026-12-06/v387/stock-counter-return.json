@@ -1,0 +1,117 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:-88:-3:-1",
+    "seed": -88,
+    "generator": "mythwrought-world-ascension-v45"
+  },
+  "namespace": "combined",
+  "chromium": "158.0.8127.88",
+  "placementSha256": "753e01aa7b8224faa2cb142a6dae2b122af291f6489f9c929875a3bbd6af83a3",
+  "pavedStageSha256": "c5e1c787d53737fa3b6ae98b3269c8d97c28921306bdc3dab40e9a6099807d18",
+  "authoredBuildings": 23,
+  "receiptRevisions": [
+    1,
+    2
+  ],
+  "revokedAuthorityRefused": true,
+  "exactColdOrdinarySave": true,
+  "roadRetryReplayed": true,
+  "unrelatedOrdinarySavePreserved": true,
+  "stockStartupRecoveredCommittedJournal": true,
+  "nativeBaseCharacters": 10528282,
+  "storedBaseCharacters": 1331742,
+  "workday": {
+    "citizen": {
+      "id": "citizen:desert-city:-88:-3:-1:large-014-west-bedroom",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "serve-in-taproom",
+      "restored": false,
+      "completedCycles": 0,
+      "actor": {
+        "id": "mob-1z141wo-1",
+        "position": [
+          -2017.5,
+          11,
+          -263.5
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "access": {
+      "canonicalId": "r1:tavern:desert:medium:001",
+      "sourceVersion": "7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9",
+      "citizenId": "citizen:desert-city:-88:-3:-1:large-014-west-bedroom",
+      "sourceRevision": 0,
+      "point": [
+        -2018,
+        11,
+        -262
+      ]
+    },
+    "secondWriterRefused": true,
+    "fixtureTerms": true,
+    "firstVisitBought": true,
+    "leftAfterSeconds": 46,
+    "leftLoadedTerrain": {
+      "intent": "return-to-bedside",
+      "position": [
+        -2018.4999999999998,
+        7.930132373069664,
+        -304.02487550611073
+      ]
+    },
+    "savedDistantPosition": [
+      -2018.4999999999998,
+      7.930144140456315,
+      -304.1536755061107
+    ],
+    "savedShift": 1,
+    "reopenedOffWorld": true,
+    "approachedOffWorld": [
+      -2018.5000000000002,
+      8.93017580059478,
+      -335.9387765838585
+    ],
+    "returnSeconds": 200,
+    "returnedToCounter": [
+      -2018,
+      11,
+      -262
+    ],
+    "reopenedCounterBought": true,
+    "transitions": [
+      {
+        "kind": "route-edge",
+        "point": [
+          -2018.4999999999998,
+          7.93007407407408,
+          -303.386763506111
+        ],
+        "horizontal": 41.89869875087853,
+        "distance": 42.0110880605045
+      },
+      {
+        "kind": "restored-far",
+        "point": [
+          -2018.4999999999998,
+          7.930144140456315,
+          -304.1536755061107
+        ],
+        "horizontal": 2041.8557397620875,
+        "distance": 2041.8559516203643
+      },
+      {
+        "kind": "return",
+        "point": [
+          -2018.5,
+          7.936092358801137,
+          -303.7074965838678
+        ],
+        "horizontal": 42.21934115872975,
+        "distance": 42.33048683468952
+      }
+    ]
+  }
+}

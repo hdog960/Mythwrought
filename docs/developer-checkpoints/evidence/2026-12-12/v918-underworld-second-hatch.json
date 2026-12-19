@@ -1,0 +1,355 @@
+{
+  "schema": 1,
+  "checkpoint": "v918",
+  "installedRuntime": "v917",
+  "release": "20261212-west-cinnabar-residents-rc1",
+  "seed": 30248,
+  "generator": "mythwrought-world-ascension-v48",
+  "scope": "Original lowest landing through e54 and e80 to r2.0 with stock Survival, both exact key receipts and original historical save. The installed run begins with one grounded stage at the original lowest landing.",
+  "native": {
+    "firstHatchAloneRefused": true,
+    "key": {
+      "keyId": "k1",
+      "roomId": "r1.2",
+      "upperRoom": "r1.10",
+      "gateId": "e80",
+      "keyCell": [
+        873,
+        -158,
+        189
+      ],
+      "hatchCell": [
+        939,
+        -158,
+        164
+      ],
+      "gateCells": [
+        [
+          935,
+          -159,
+          163
+        ],
+        [
+          935,
+          -159,
+          164
+        ],
+        [
+          935,
+          -159,
+          165
+        ],
+        [
+          936,
+          -159,
+          163
+        ],
+        [
+          936,
+          -159,
+          164
+        ],
+        [
+          936,
+          -159,
+          165
+        ],
+        [
+          937,
+          -159,
+          163
+        ],
+        [
+          937,
+          -159,
+          164
+        ],
+        [
+          937,
+          -159,
+          165
+        ]
+      ],
+      "prior": [
+        "e54"
+      ]
+    },
+    "lower": "r2.0",
+    "course": [
+      {
+        "from": "r1.0",
+        "to": "r1.1",
+        "edge": "e28",
+        "positions": 31,
+        "forward": {
+          "ok": true,
+          "frames": 425,
+          "reached": 31,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 425,
+          "reached": 31,
+          "reason": null
+        }
+      },
+      {
+        "from": "r1.1",
+        "to": "r1.2",
+        "edge": "e29",
+        "positions": 31,
+        "forward": {
+          "ok": true,
+          "frames": 425,
+          "reached": 31,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 425,
+          "reached": 31,
+          "reason": null
+        }
+      },
+      {
+        "from": "r1.2",
+        "to": "r1.1",
+        "edge": "e29",
+        "positions": 31,
+        "forward": {
+          "ok": true,
+          "frames": 425,
+          "reached": 31,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 425,
+          "reached": 31,
+          "reason": null
+        }
+      },
+      {
+        "from": "r1.1",
+        "to": "r1.0",
+        "edge": "e28",
+        "positions": 31,
+        "forward": {
+          "ok": true,
+          "frames": 425,
+          "reached": 31,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 425,
+          "reached": 31,
+          "reason": null
+        }
+      },
+      {
+        "from": "r1.0",
+        "to": "r1.10",
+        "edge": "e48",
+        "positions": 31,
+        "forward": {
+          "ok": true,
+          "frames": 425,
+          "reached": 31,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 425,
+          "reached": 31,
+          "reason": null
+        }
+      }
+    ],
+    "approach": {
+      "positions": 12,
+      "forward": {
+        "ok": true,
+        "frames": 160,
+        "reached": 12,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 159,
+        "reached": 12,
+        "reason": null
+      }
+    },
+    "stair": {
+      "positions": 28,
+      "forward": {
+        "ok": true,
+        "frames": 615,
+        "reached": 28,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 388,
+        "reached": 28,
+        "reason": null
+      }
+    },
+    "unmodifiedTerrain": true,
+    "report": {
+      "path": "v918-underworld-second-hatch-native.json.gz",
+      "sha256": "73522b86b29895c8037e78b21384d5787e262225bc99e821ccb536a5b86e0b46",
+      "rawSha256": "cf2560cd4021faf60703b1e0207eb1ec00b81c7b8e351ddc32169e89a481dc03"
+    }
+  },
+  "installed": {
+    "revision": 18,
+    "pickup": {
+      "kind": "dungeon-key-claimed",
+      "receipt": {
+        "kind": "key",
+        "operationId": "[30248,\"mythwrought-world-ascension-v48\",\"fd-v48-generated-site-r1\",\"fd:v1:30248:0:0\",1,\"fd1:3108ee8d7a856891\",\"key\",\"k1\",\"e80\"]",
+        "scope": [
+          30248,
+          "mythwrought-world-ascension-v48",
+          "fd-v48-generated-site-r1",
+          "fd:v1:30248:0:0",
+          1,
+          "fd1:3108ee8d7a856891"
+        ],
+        "keyId": "k1",
+        "gateId": "e80",
+        "sourceRevision": "fd1:3108ee8d7a856891",
+        "keyReceiptId": null,
+        "receiptId": "gi2:15",
+        "status": "committed"
+      }
+    },
+    "hatch": {
+      "kind": "dungeon-stair-hatch-opened",
+      "receipt": {
+        "kind": "hatch",
+        "operationId": "[30248,\"mythwrought-world-ascension-v48\",\"fd-v48-generated-site-r1\",\"fd:v1:30248:0:0\",1,\"fd1:3108ee8d7a856891\",\"hatch\",\"k1\",\"e80\"]",
+        "scope": [
+          30248,
+          "mythwrought-world-ascension-v48",
+          "fd-v48-generated-site-r1",
+          "fd:v1:30248:0:0",
+          1,
+          "fd1:3108ee8d7a856891"
+        ],
+        "keyId": "k1",
+        "gateId": "e80",
+        "sourceRevision": "fd1:3108ee8d7a856891",
+        "keyReceiptId": "gi2:15",
+        "receiptId": "gi2:17",
+        "status": "committed",
+        "settledRevision": "fd1:3108ee8d7a856891"
+      }
+    },
+    "landing": {
+      "scope": {
+        "worldId": "world:30248",
+        "profileId": "mythwrought-world-ascension-v48",
+        "generation": "fd-v48-generated-site-r1",
+        "actorId": "player:forgotten-depths"
+      },
+      "sourceRevision": "fd1:3108ee8d7a856891",
+      "semanticId": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/r2.0",
+      "kind": "dungeon-room-observed",
+      "sourceType": "dungeon-room",
+      "fromRoom": "r1.10",
+      "edgeId": "e80"
+    },
+    "receipts": [
+      {
+        "revision": 13,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "adventure:dungeon-room:observe",
+          "sourceRevision": "fd1:3108ee8d7a856891",
+          "attemptId": "r1.1",
+          "evidence": "r1.1",
+          "expectedRevision": 12
+        },
+        "claim": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/r1.1",
+        "outcome": "{\"scope\":{\"worldId\":\"world:30248\",\"profileId\":\"mythwrought-world-ascension-v48\",\"generation\":\"fd-v48-generated-site-r1\",\"actorId\":\"player:forgotten-depths\"},\"sourceRevision\":\"fd1:3108ee8d7a856891\",\"semanticId\":\"fd:v1:30248:0:0/fd1:3108ee8d7a856891/r1.1\",\"kind\":\"dungeon-room-observed\",\"sourceType\":\"dungeon-room\",\"fromRoom\":\"r1.0\",\"edgeId\":\"e28\"}"
+      },
+      {
+        "revision": 14,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "adventure:dungeon-room:observe",
+          "sourceRevision": "fd1:3108ee8d7a856891",
+          "attemptId": "r1.2",
+          "evidence": "r1.2",
+          "expectedRevision": 13
+        },
+        "claim": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/r1.2",
+        "outcome": "{\"scope\":{\"worldId\":\"world:30248\",\"profileId\":\"mythwrought-world-ascension-v48\",\"generation\":\"fd-v48-generated-site-r1\",\"actorId\":\"player:forgotten-depths\"},\"sourceRevision\":\"fd1:3108ee8d7a856891\",\"semanticId\":\"fd:v1:30248:0:0/fd1:3108ee8d7a856891/r1.2\",\"kind\":\"dungeon-room-observed\",\"sourceType\":\"dungeon-room\",\"fromRoom\":\"r1.1\",\"edgeId\":\"e29\"}"
+      },
+      {
+        "revision": 15,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "dungeon:key:claim",
+          "sourceRevision": "fd1:3108ee8d7a856891",
+          "attemptId": "k1",
+          "evidence": "k1",
+          "expectedRevision": 14
+        },
+        "claim": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/key/k1",
+        "outcome": "{\"kind\":\"dungeon-key-claimed\",\"receipt\":{\"kind\":\"key\",\"operationId\":\"[30248,\\\"mythwrought-world-ascension-v48\\\",\\\"fd-v48-generated-site-r1\\\",\\\"fd:v1:30248:0:0\\\",1,\\\"fd1:3108ee8d7a856891\\\",\\\"key\\\",\\\"k1\\\",\\\"e80\\\"]\",\"scope\":[30248,\"mythwrought-world-ascension-v48\",\"fd-v48-generated-site-r1\",\"fd:v1:30248:0:0\",1,\"fd1:3108ee8d7a856891\"],\"keyId\":\"k1\",\"gateId\":\"e80\",\"sourceRevision\":\"fd1:3108ee8d7a856891\",\"keyReceiptId\":null,\"receiptId\":\"gi2:15\",\"status\":\"committed\"}}"
+      },
+      {
+        "revision": 16,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "adventure:dungeon-room:observe",
+          "sourceRevision": "fd1:3108ee8d7a856891",
+          "attemptId": "r1.10",
+          "evidence": "r1.10",
+          "expectedRevision": 15
+        },
+        "claim": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/r1.10",
+        "outcome": "{\"scope\":{\"worldId\":\"world:30248\",\"profileId\":\"mythwrought-world-ascension-v48\",\"generation\":\"fd-v48-generated-site-r1\",\"actorId\":\"player:forgotten-depths\"},\"sourceRevision\":\"fd1:3108ee8d7a856891\",\"semanticId\":\"fd:v1:30248:0:0/fd1:3108ee8d7a856891/r1.10\",\"kind\":\"dungeon-room-observed\",\"sourceType\":\"dungeon-room\",\"fromRoom\":\"r1.0\",\"edgeId\":\"e48\"}"
+      },
+      {
+        "revision": 17,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "dungeon:stair-hatch:open",
+          "sourceRevision": "fd1:3108ee8d7a856891",
+          "attemptId": "e80",
+          "evidence": "e80",
+          "expectedRevision": 16
+        },
+        "claim": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/gate/e80",
+        "outcome": "{\"kind\":\"dungeon-stair-hatch-opened\",\"receipt\":{\"kind\":\"hatch\",\"operationId\":\"[30248,\\\"mythwrought-world-ascension-v48\\\",\\\"fd-v48-generated-site-r1\\\",\\\"fd:v1:30248:0:0\\\",1,\\\"fd1:3108ee8d7a856891\\\",\\\"hatch\\\",\\\"k1\\\",\\\"e80\\\"]\",\"scope\":[30248,\"mythwrought-world-ascension-v48\",\"fd-v48-generated-site-r1\",\"fd:v1:30248:0:0\",1,\"fd1:3108ee8d7a856891\"],\"keyId\":\"k1\",\"gateId\":\"e80\",\"sourceRevision\":\"fd1:3108ee8d7a856891\",\"keyReceiptId\":\"gi2:15\",\"receiptId\":\"gi2:17\",\"status\":\"committed\",\"settledRevision\":\"fd1:3108ee8d7a856891\"}}"
+      },
+      {
+        "revision": 18,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "adventure:dungeon-room:observe",
+          "sourceRevision": "fd1:3108ee8d7a856891",
+          "attemptId": "r2.0",
+          "evidence": "r2.0",
+          "expectedRevision": 17
+        },
+        "claim": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/r2.0",
+        "outcome": "{\"scope\":{\"worldId\":\"world:30248\",\"profileId\":\"mythwrought-world-ascension-v48\",\"generation\":\"fd-v48-generated-site-r1\",\"actorId\":\"player:forgotten-depths\"},\"sourceRevision\":\"fd1:3108ee8d7a856891\",\"semanticId\":\"fd:v1:30248:0:0/fd1:3108ee8d7a856891/r2.0\",\"kind\":\"dungeon-room-observed\",\"sourceType\":\"dungeon-room\",\"fromRoom\":\"r1.10\",\"edgeId\":\"e80\"}"
+      }
+    ],
+    "exactOfflineReceiptsAndGates": true,
+    "earlierReceiptsByteIdenticalToV912": true,
+    "exactHistoricalSave": true,
+    "report": {
+      "path": "v918-underworld-second-hatch-installed.json.gz",
+      "sha256": "ea076dbeced97b4920cb138a239bbd158c0054f74831311471ba69e0a47430e5",
+      "rawSha256": "719d23f72838e739a524642fc37952492b4c3cc6e4dbce349afef9e2eafba8e1"
+    }
+  }
+}

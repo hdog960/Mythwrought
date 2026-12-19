@@ -1,0 +1,2213 @@
+{
+  "scope": "Native city residential reservations layout diagnostic",
+  "requirePopulation": true,
+  "biome": "desert",
+  "classification": "city",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "preservedIdentities": 3030,
+  "qualifiedVersions": 164,
+  "offered": [],
+  "geometryReads": 40,
+  "milliseconds": 335522,
+  "siteSurvey": {
+    "classAndBiome": 1,
+    "terrainRefusals": 0,
+    "suitable": 1
+  },
+  "rows": [
+    {
+      "seed": 1775983142,
+      "generator": "mythwrought-world-ascension-v56",
+      "site": {
+        "id": "civ:surface-v1:1775983142:13:-2",
+        "classification": "city",
+        "biome": "desert",
+        "center": [
+          10350,
+          8,
+          -1002
+        ],
+        "radius": 48,
+        "minY": 5,
+        "maxY": 13,
+        "bearingSamples": 25,
+        "surfaceMaterials": [
+          257,
+          258,
+          260,
+          261
+        ],
+        "waterSamples": 0
+      },
+      "state": "construction-layout-refused",
+      "originalBuildingCount": 20,
+      "nativeMilliseconds": 319468,
+      "checkedPlacements": {
+        "r1:house:desert:medium:002": {
+          "searches": 1,
+          "centers": 8,
+          "attempts": 18,
+          "refusals": {
+            "plot-render-budget": 17
+          },
+          "fits": 1,
+          "screenedPoseRefusals": 17
+        },
+        "r2:market-square:desert:medium:04": {
+          "searches": 1,
+          "centers": 8,
+          "attempts": 163,
+          "refusals": {
+            "plot-reserved": 63,
+            "plot-surface": 36,
+            "foundation-depth": 24,
+            "surface-rise": 39
+          },
+          "fits": 1,
+          "indexedRefusals": 75
+        },
+        "r3:blacksmith:desert:medium:1": {
+          "searches": 1,
+          "centers": 8,
+          "attempts": 1,
+          "refusals": {},
+          "fits": 1
+        },
+        "r4:civic-hall:desert:medium:01": {
+          "searches": 1,
+          "centers": 8,
+          "attempts": 5,
+          "refusals": {
+            "plot-render-budget": 4
+          },
+          "fits": 1,
+          "screenedPoseRefusals": 4
+        },
+        "r4:library:desert:medium:01": {
+          "searches": 1,
+          "centers": 8,
+          "attempts": 1,
+          "refusals": {},
+          "fits": 1
+        },
+        "r2:temple:desert:medium:04": {
+          "searches": 2,
+          "centers": 16,
+          "attempts": 85,
+          "refusals": {
+            "plot-reserved": 47,
+            "surface-rise": 36
+          },
+          "fits": 2,
+          "indexedRefusals": 36
+        },
+        "r1:bathhouse:desert:medium:001": {
+          "searches": 1,
+          "centers": 8,
+          "attempts": 1,
+          "refusals": {},
+          "fits": 1
+        },
+        "r1:house:desert:large:013": {
+          "searches": 1,
+          "centers": 8,
+          "attempts": 84,
+          "refusals": {
+            "plot-reserved": 44,
+            "plot-surface": 37,
+            "foundation-budget": 1,
+            "foundation-depth": 1
+          },
+          "fits": 1,
+          "indexedRefusals": 38
+        },
+        "r1:house:desert:large:001": {
+          "searches": 1,
+          "centers": 8,
+          "attempts": 83,
+          "refusals": {
+            "foundation-depth": 26,
+            "surface-rise": 17,
+            "foundation-budget": 6,
+            "plot-surface": 33
+          },
+          "fits": 1,
+          "indexedRefusals": 56
+        },
+        "r1:house:desert:medium:005": {
+          "searches": 9,
+          "centers": 72,
+          "attempts": 5747,
+          "refusals": {
+            "plot-render-budget": 3627,
+            "plot-surface": 180,
+            "surface-rise": 269,
+            "foundation-depth": 12,
+            "plot-reserved": 1658
+          },
+          "indexedRefusals": 461,
+          "screenedPoseRefusals": 3627,
+          "fits": 1
+        },
+        "r1:house:desert:medium:010": {
+          "searches": 1,
+          "centers": 8,
+          "attempts": 159,
+          "refusals": {
+            "foundation-depth": 19,
+            "surface-rise": 51,
+            "plot-surface": 25,
+            "road": 63
+          },
+          "fits": 1,
+          "indexedRefusals": 76
+        },
+        "r1:house:desert:large:017": {
+          "searches": 12,
+          "centers": 96,
+          "attempts": 31822,
+          "refusals": {
+            "surface-rise": 8800,
+            "foundation-depth": 10099,
+            "plot-surface": 12546,
+            "plot-reserved": 296,
+            "foundation-budget": 78,
+            "road": 1
+          },
+          "fits": 2,
+          "indexedRefusals": 31222
+        },
+        "r1:house:desert:medium:014": {
+          "searches": 2,
+          "centers": 16,
+          "attempts": 11,
+          "refusals": {
+            "road": 9
+          },
+          "fits": 2
+        },
+        "r1:house:desert:large:014": {
+          "searches": 26,
+          "centers": 208,
+          "attempts": 16229,
+          "refusals": {
+            "surface-rise": 6657,
+            "plot-surface": 4039,
+            "foundation-depth": 5259,
+            "plot-reserved": 99,
+            "foundation-budget": 174
+          },
+          "indexedRefusals": 16107,
+          "fits": 1
+        },
+        "r1:house:desert:large:018": {
+          "searches": 27,
+          "centers": 216,
+          "attempts": 19621,
+          "refusals": {
+            "plot-reserved": 731,
+            "plot-surface": 6747,
+            "surface-rise": 9254,
+            "foundation-depth": 2609,
+            "foundation-budget": 279
+          },
+          "indexedRefusals": 18670,
+          "fits": 1
+        },
+        "r1:house:desert:large:012": {
+          "searches": 2,
+          "centers": 16,
+          "attempts": 85,
+          "refusals": {
+            "foundation-depth": 2,
+            "foundation-budget": 30,
+            "surface-rise": 43,
+            "plot-surface": 8
+          },
+          "fits": 2,
+          "indexedRefusals": 51
+        },
+        "r2:bookshop:desert:medium:04": {
+          "searches": 1,
+          "centers": 8,
+          "attempts": 82,
+          "refusals": {
+            "road": 14,
+            "plot-surface": 56,
+            "surface-rise": 11
+          },
+          "fits": 1,
+          "indexedRefusals": 67
+        },
+        "r1:house:desert:medium:003": {
+          "searches": 5,
+          "centers": 40,
+          "attempts": 3224,
+          "refusals": {
+            "plot-render-budget": 2683,
+            "plot-surface": 133,
+            "surface-rise": 80,
+            "foundation-depth": 30,
+            "plot-reserved": 298
+          },
+          "indexedRefusals": 243,
+          "screenedPoseRefusals": 2683
+        },
+        "r1:house:desert:medium:011": {
+          "searches": 5,
+          "centers": 40,
+          "attempts": 422,
+          "refusals": {
+            "foundation-depth": 32,
+            "surface-rise": 272,
+            "plot-surface": 18,
+            "road": 95
+          },
+          "fits": 5,
+          "indexedRefusals": 294
+        },
+        "r1:house:desert:medium:019": {
+          "searches": 5,
+          "centers": 40,
+          "attempts": 235,
+          "refusals": {
+            "road": 115,
+            "plot-surface": 100,
+            "plot-reserved": 15
+          },
+          "fits": 5,
+          "indexedRefusals": 100
+        },
+        "r1:house:desert:medium:015": {
+          "searches": 8,
+          "centers": 64,
+          "attempts": 1802,
+          "refusals": {
+            "plot-reserved": 946,
+            "foundation-depth": 95,
+            "plot-surface": 357,
+            "surface-rise": 189,
+            "road": 207
+          },
+          "fits": 8,
+          "indexedRefusals": 626
+        },
+        "r1:house:desert:medium:018": {
+          "searches": 9,
+          "centers": 72,
+          "attempts": 16,
+          "refusals": {
+            "already-refused-pose": 1,
+            "plot-reserved": 6
+          },
+          "fits": 9
+        },
+        "r2:jeweler:desert:medium:04": {
+          "searches": 1,
+          "centers": 8,
+          "attempts": 82,
+          "refusals": {
+            "foundation-depth": 32,
+            "surface-rise": 40,
+            "plot-surface": 9
+          },
+          "fits": 1,
+          "indexedRefusals": 49
+        },
+        "r4:schoolhouse:desert:medium:01": {
+          "searches": 2,
+          "centers": 16,
+          "attempts": 1291,
+          "refusals": {
+            "surface-rise": 784,
+            "foundation-depth": 239,
+            "plot-surface": 268
+          },
+          "indexedRefusals": 1291
+        },
+        "r1:farm-barn:desert:medium:001": {
+          "searches": 2,
+          "centers": 16,
+          "attempts": 30,
+          "refusals": {
+            "road": 28
+          },
+          "fits": 2
+        }
+      },
+      "refusedLayouts": {
+        "construction-layout-refused": 1
+      },
+      "roads": [
+        {
+          "complete": true,
+          "endpoints": [
+            [
+              10354,
+              9,
+              -1006
+            ],
+            [
+              10267,
+              8,
+              -1050
+            ],
+            [
+              10378,
+              10,
+              -949
+            ],
+            [
+              10322,
+              7,
+              -962
+            ],
+            [
+              10407,
+              10,
+              -979
+            ],
+            [
+              10381,
+              10,
+              -1035
+            ],
+            [
+              10254,
+              12,
+              -920
+            ],
+            [
+              10195,
+              6,
+              -1097
+            ],
+            [
+              10398,
+              10,
+              -1222
+            ],
+            [
+              10243,
+              10,
+              -1220
+            ],
+            [
+              10368,
+              10,
+              -1142
+            ],
+            [
+              10492,
+              9,
+              -1034
+            ],
+            [
+              10418,
+              11,
+              -775
+            ],
+            [
+              10182,
+              9,
+              -906
+            ],
+            [
+              10459,
+              9,
+              -1043
+            ],
+            [
+              10094,
+              9,
+              -1000
+            ],
+            [
+              10520,
+              9,
+              -918
+            ],
+            [
+              10254,
+              8,
+              -1034
+            ],
+            [
+              10192,
+              12,
+              -1035
+            ],
+            [
+              10688,
+              9,
+              -918
+            ]
+          ],
+          "connected": [
+            0,
+            5,
+            3,
+            2,
+            4,
+            14,
+            11,
+            6,
+            17,
+            1,
+            7,
+            18,
+            10,
+            8,
+            15,
+            16,
+            9,
+            13,
+            12,
+            19
+          ],
+          "checks": [
+            {
+              "pair": [
+                0,
+                5
+              ],
+              "detourMargin": 12,
+              "length": 57,
+              "forward": {
+                "ok": true,
+                "frames": 914,
+                "reached": 57,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 932,
+                "reached": 57,
+                "reason": null
+              }
+            },
+            {
+              "pair": [
+                0,
+                3
+              ],
+              "detourMargin": 12,
+              "length": 77,
+              "forward": {
+                "ok": true,
+                "frames": 1170,
+                "reached": 77,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 1133,
+                "reached": 77,
+                "reason": null
+              }
+            },
+            {
+              "pair": [
+                2,
+                3
+              ],
+              "detourMargin": 12,
+              "length": 70,
+              "forward": {
+                "ok": true,
+                "frames": 1096,
+                "reached": 70,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 1038,
+                "reached": 70,
+                "reason": null
+              }
+            },
+            {
+              "pair": [
+                2,
+                4
+              ],
+              "detourMargin": 12,
+              "length": 60,
+              "forward": {
+                "ok": true,
+                "frames": 992,
+                "reached": 60,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 992,
+                "reached": 60,
+                "reason": null
+              }
+            },
+            {
+              "pair": [
+                5,
+                14
+              ],
+              "detourMargin": 12,
+              "length": 97,
+              "forward": {
+                "ok": true,
+                "frames": 1477,
+                "reached": 97,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 1459,
+                "reached": 97,
+                "reason": null
+              }
+            },
+            {
+              "pair": [
+                11,
+                14
+              ],
+              "detourMargin": 12,
+              "length": 43,
+              "forward": {
+                "ok": true,
+                "frames": 635,
+                "reached": 43,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 635,
+                "reached": 43,
+                "reason": null
+              }
+            },
+            {
+              "pair": [
+                3,
+                6
+              ],
+              "detourMargin": 12,
+              "length": 111,
+              "forward": {
+                "ok": true,
+                "frames": 1661,
+                "reached": 111,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 1752,
+                "reached": 111,
+                "reason": null
+              }
+            },
+            {
+              "pair": [
+                6,
+                13
+              ],
+              "detourMargin": 12,
+              "length": 0
+            },
+            {
+              "pair": [
+                6,
+                17
+              ],
+              "detourMargin": 12,
+              "length": 115,
+              "forward": {
+                "ok": true,
+                "frames": 1916,
+                "reached": 115,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 1837,
+                "reached": 115,
+                "reason": null
+              }
+            },
+            {
+              "pair": [
+                1,
+                17
+              ],
+              "detourMargin": 12,
+              "length": 30,
+              "forward": {
+                "ok": true,
+                "frames": 435,
+                "reached": 30,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 435,
+                "reached": 30,
+                "reason": null
+              }
+            },
+            {
+              "pair": [
+                17,
+                18
+              ],
+              "detourMargin": 12,
+              "length": 0
+            },
+            {
+              "pair": [
+                1,
+                18
+              ],
+              "detourMargin": 12,
+              "length": 0
+            },
+            {
+              "pair": [
+                1,
+                7
+              ],
+              "detourMargin": 12,
+              "length": 122,
+              "forward": {
+                "ok": true,
+                "frames": 1915,
+                "reached": 122,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 1871,
+                "reached": 122,
+                "reason": null
+              }
+            },
+            {
+              "pair": [
+                7,
+                18
+              ],
+              "detourMargin": 12,
+              "length": 66,
+              "forward": {
+                "ok": true,
+                "frames": 942,
+                "reached": 66,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 1054,
+                "reached": 66,
+                "reason": null
+              }
+            },
+            {
+              "pair": [
+                5,
+                10
+              ],
+              "detourMargin": 12,
+              "length": 121,
+              "forward": {
+                "ok": true,
+                "frames": 1925,
+                "reached": 121,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 1928,
+                "reached": 121,
+                "reason": null
+              }
+            },
+            {
+              "pair": [
+                8,
+                10
+              ],
+              "detourMargin": 12,
+              "length": 111,
+              "forward": {
+                "ok": true,
+                "frames": 1745,
+                "reached": 111,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 1747,
+                "reached": 111,
+                "reason": null
+              }
+            },
+            {
+              "pair": [
+                15,
+                18
+              ],
+              "detourMargin": 12,
+              "length": 134,
+              "forward": {
+                "ok": true,
+                "frames": 2006,
+                "reached": 134,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 2060,
+                "reached": 134,
+                "reason": null
+              }
+            },
+            {
+              "pair": [
+                13,
+                18
+              ],
+              "detourMargin": 12,
+              "length": 0
+            },
+            {
+              "pair": [
+                11,
+                16
+              ],
+              "detourMargin": 12,
+              "length": 147,
+              "forward": {
+                "ok": true,
+                "frames": 2262,
+                "reached": 147,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 2261,
+                "reached": 147,
+                "reason": null
+              }
+            },
+            {
+              "pair": [
+                8,
+                9
+              ],
+              "detourMargin": 12,
+              "length": 158,
+              "forward": {
+                "ok": true,
+                "frames": 2509,
+                "reached": 158,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 2509,
+                "reached": 158,
+                "reason": null
+              }
+            },
+            {
+              "pair": [
+                16,
+                19
+              ],
+              "detourMargin": 12,
+              "length": 0
+            },
+            {
+              "pair": [
+                13,
+                15
+              ],
+              "detourMargin": 12,
+              "length": 183,
+              "forward": {
+                "ok": true,
+                "frames": 2877,
+                "reached": 183,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 2881,
+                "reached": 183,
+                "reason": null
+              }
+            },
+            {
+              "pair": [
+                2,
+                12
+              ],
+              "detourMargin": 12,
+              "length": 217,
+              "forward": {
+                "ok": true,
+                "frames": 3379,
+                "reached": 217,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 3403,
+                "reached": 217,
+                "reason": null
+              }
+            },
+            {
+              "pair": [
+                11,
+                19
+              ],
+              "detourMargin": 12,
+              "length": 315,
+              "forward": {
+                "ok": true,
+                "frames": 4933,
+                "reached": 315,
+                "reason": null
+              },
+              "reverse": {
+                "ok": true,
+                "frames": 4933,
+                "reached": 315,
+                "reason": null
+              }
+            }
+          ],
+          "plots": [
+            {
+              "canonicalId": "r1:house:desert:medium:002",
+              "origin": [
+                10345,
+                11,
+                -1001
+              ],
+              "turns": 0,
+              "bounds": {
+                "min": [
+                  10344,
+                  11,
+                  -1002
+                ],
+                "max": [
+                  10363,
+                  23,
+                  -985
+                ]
+              },
+              "approaches": [
+                [
+                  [
+                    10354,
+                    11,
+                    -1002
+                  ],
+                  [
+                    10354,
+                    10,
+                    -1003
+                  ],
+                  [
+                    10354,
+                    9,
+                    -1004
+                  ],
+                  [
+                    10354,
+                    9,
+                    -1005
+                  ],
+                  [
+                    10354,
+                    9,
+                    -1006
+                  ]
+                ]
+              ]
+            },
+            {
+              "canonicalId": "r2:market-square:desert:medium:04",
+              "origin": [
+                10257,
+                10,
+                -1087
+              ],
+              "turns": 2,
+              "bounds": {
+                "min": [
+                  10256,
+                  10,
+                  -1088
+                ],
+                "max": [
+                  10296,
+                  23,
+                  -1052
+                ]
+              },
+              "approaches": [
+                [
+                  [
+                    10267,
+                    11,
+                    -1054
+                  ],
+                  [
+                    10267,
+                    10,
+                    -1053
+                  ],
+                  [
+                    10267,
+                    9,
+                    -1052
+                  ],
+                  [
+                    10267,
+                    8,
+                    -1051
+                  ],
+                  [
+                    10267,
+                    8,
+                    -1050
+                  ]
+                ],
+                [
+                  [
+                    10266,
+                    11,
+                    -1054
+                  ],
+                  [
+                    10266,
+                    10,
+                    -1053
+                  ],
+                  [
+                    10266,
+                    9,
+                    -1052
+                  ],
+                  [
+                    10266,
+                    8,
+                    -1051
+                  ],
+                  [
+                    10266,
+                    8,
+                    -1050
+                  ]
+                ]
+              ]
+            },
+            {
+              "canonicalId": "r3:blacksmith:desert:medium:1",
+              "origin": [
+                10369,
+                10,
+                -972
+              ],
+              "turns": 0,
+              "bounds": {
+                "min": [
+                  10368,
+                  10,
+                  -973
+                ],
+                "max": [
+                  10390,
+                  29,
+                  -952
+                ]
+              },
+              "approaches": [
+                [
+                  [
+                    10378,
+                    11,
+                    -953
+                  ],
+                  [
+                    10378,
+                    10,
+                    -952
+                  ],
+                  [
+                    10378,
+                    9,
+                    -951
+                  ],
+                  [
+                    10378,
+                    10,
+                    -950
+                  ],
+                  [
+                    10378,
+                    10,
+                    -949
+                  ]
+                ]
+              ]
+            },
+            {
+              "canonicalId": "r4:civic-hall:desert:medium:01",
+              "origin": [
+                10293,
+                8,
+                -974
+              ],
+              "turns": 1,
+              "bounds": {
+                "min": [
+                  10292,
+                  8,
+                  -975
+                ],
+                "max": [
+                  10319,
+                  25,
+                  -948
+                ]
+              },
+              "approaches": [
+                [
+                  [
+                    10318,
+                    8,
+                    -962
+                  ],
+                  [
+                    10319,
+                    8,
+                    -962
+                  ],
+                  [
+                    10320,
+                    8,
+                    -962
+                  ],
+                  [
+                    10321,
+                    8,
+                    -962
+                  ],
+                  [
+                    10322,
+                    7,
+                    -962
+                  ]
+                ]
+              ]
+            },
+            {
+              "canonicalId": "r4:library:desert:medium:01",
+              "origin": [
+                10395,
+                11,
+                -975
+              ],
+              "turns": 0,
+              "bounds": {
+                "min": [
+                  10394,
+                  11,
+                  -976
+                ],
+                "max": [
+                  10421,
+                  21,
+                  -945
+                ]
+              },
+              "approaches": [
+                [
+                  [
+                    10407,
+                    12,
+                    -975
+                  ],
+                  [
+                    10407,
+                    11,
+                    -976
+                  ],
+                  [
+                    10407,
+                    10,
+                    -977
+                  ],
+                  [
+                    10407,
+                    10,
+                    -978
+                  ],
+                  [
+                    10407,
+                    10,
+                    -979
+                  ]
+                ]
+              ]
+            },
+            {
+              "canonicalId": "r1:bathhouse:desert:medium:001",
+              "origin": [
+                10371,
+                12,
+                -1030
+              ],
+              "turns": 0,
+              "bounds": {
+                "min": [
+                  10370,
+                  12,
+                  -1031
+                ],
+                "max": [
+                  10393,
+                  24,
+                  -1006
+                ]
+              },
+              "approaches": [
+                [
+                  [
+                    10381,
+                    12,
+                    -1031
+                  ],
+                  [
+                    10381,
+                    11,
+                    -1032
+                  ],
+                  [
+                    10381,
+                    10,
+                    -1033
+                  ],
+                  [
+                    10381,
+                    10,
+                    -1034
+                  ],
+                  [
+                    10381,
+                    10,
+                    -1035
+                  ]
+                ]
+              ]
+            },
+            {
+              "canonicalId": "r1:house:desert:large:013",
+              "origin": [
+                10213,
+                11,
+                -939
+              ],
+              "turns": 1,
+              "bounds": {
+                "min": [
+                  10212,
+                  11,
+                  -940
+                ],
+                "max": [
+                  10251,
+                  23,
+                  -882
+                ]
+              },
+              "approaches": [
+                [
+                  [
+                    10250,
+                    11,
+                    -920
+                  ],
+                  [
+                    10251,
+                    11,
+                    -920
+                  ],
+                  [
+                    10252,
+                    12,
+                    -920
+                  ],
+                  [
+                    10253,
+                    12,
+                    -920
+                  ],
+                  [
+                    10254,
+                    12,
+                    -920
+                  ]
+                ]
+              ]
+            },
+            {
+              "canonicalId": "r1:house:desert:large:001",
+              "origin": [
+                10147,
+                9,
+                -1119
+              ],
+              "turns": 1,
+              "bounds": {
+                "min": [
+                  10146,
+                  9,
+                  -1120
+                ],
+                "max": [
+                  10192,
+                  21,
+                  -1065
+                ]
+              },
+              "approaches": [
+                [
+                  [
+                    10191,
+                    9,
+                    -1097
+                  ],
+                  [
+                    10192,
+                    8,
+                    -1097
+                  ],
+                  [
+                    10193,
+                    7,
+                    -1097
+                  ],
+                  [
+                    10194,
+                    7,
+                    -1097
+                  ],
+                  [
+                    10195,
+                    6,
+                    -1097
+                  ]
+                ]
+              ]
+            },
+            {
+              "canonicalId": "r1:house:desert:medium:010",
+              "origin": [
+                10384,
+                12,
+                -1217
+              ],
+              "turns": 0,
+              "bounds": {
+                "min": [
+                  10383,
+                  12,
+                  -1218
+                ],
+                "max": [
+                  10424,
+                  24,
+                  -1183
+                ]
+              },
+              "approaches": [
+                [
+                  [
+                    10398,
+                    12,
+                    -1218
+                  ],
+                  [
+                    10398,
+                    11,
+                    -1219
+                  ],
+                  [
+                    10398,
+                    10,
+                    -1220
+                  ],
+                  [
+                    10398,
+                    10,
+                    -1221
+                  ],
+                  [
+                    10398,
+                    10,
+                    -1222
+                  ]
+                ]
+              ]
+            },
+            {
+              "canonicalId": "r1:house:desert:medium:014",
+              "origin": [
+                10224,
+                13,
+                -1215
+              ],
+              "turns": 0,
+              "bounds": {
+                "min": [
+                  10223,
+                  13,
+                  -1216
+                ],
+                "max": [
+                  10266,
+                  25,
+                  -1178
+                ]
+              },
+              "approaches": [
+                [
+                  [
+                    10243,
+                    13,
+                    -1216
+                  ],
+                  [
+                    10243,
+                    12,
+                    -1217
+                  ],
+                  [
+                    10243,
+                    11,
+                    -1218
+                  ],
+                  [
+                    10243,
+                    11,
+                    -1219
+                  ],
+                  [
+                    10243,
+                    10,
+                    -1220
+                  ]
+                ]
+              ]
+            },
+            {
+              "canonicalId": "r1:house:desert:large:012",
+              "origin": [
+                10313,
+                12,
+                -1160
+              ],
+              "turns": 1,
+              "bounds": {
+                "min": [
+                  10312,
+                  12,
+                  -1161
+                ],
+                "max": [
+                  10365,
+                  24,
+                  -1121
+                ]
+              },
+              "approaches": [
+                [
+                  [
+                    10364,
+                    12,
+                    -1142
+                  ],
+                  [
+                    10365,
+                    11,
+                    -1142
+                  ],
+                  [
+                    10366,
+                    10,
+                    -1142
+                  ],
+                  [
+                    10367,
+                    10,
+                    -1142
+                  ],
+                  [
+                    10368,
+                    10,
+                    -1142
+                  ]
+                ]
+              ]
+            },
+            {
+              "canonicalId": "r2:bookshop:desert:medium:04",
+              "origin": [
+                10481,
+                11,
+                -1030
+              ],
+              "turns": 0,
+              "bounds": {
+                "min": [
+                  10480,
+                  11,
+                  -1031
+                ],
+                "max": [
+                  10516,
+                  24,
+                  -990
+                ]
+              },
+              "approaches": [
+                [
+                  [
+                    10492,
+                    12,
+                    -1030
+                  ],
+                  [
+                    10492,
+                    11,
+                    -1031
+                  ],
+                  [
+                    10492,
+                    10,
+                    -1032
+                  ],
+                  [
+                    10492,
+                    9,
+                    -1033
+                  ],
+                  [
+                    10492,
+                    9,
+                    -1034
+                  ]
+                ],
+                [
+                  [
+                    10493,
+                    12,
+                    -1030
+                  ],
+                  [
+                    10493,
+                    11,
+                    -1031
+                  ],
+                  [
+                    10493,
+                    10,
+                    -1032
+                  ],
+                  [
+                    10493,
+                    9,
+                    -1033
+                  ],
+                  [
+                    10493,
+                    9,
+                    -1034
+                  ]
+                ]
+              ]
+            },
+            {
+              "canonicalId": "r1:house:desert:medium:011",
+              "origin": [
+                10394,
+                13,
+                -815
+              ],
+              "turns": 2,
+              "bounds": {
+                "min": [
+                  10393,
+                  13,
+                  -816
+                ],
+                "max": [
+                  10425,
+                  25,
+                  -775
+                ]
+              },
+              "approaches": [
+                [
+                  [
+                    10415,
+                    13,
+                    -776
+                  ],
+                  [
+                    10415,
+                    12,
+                    -775
+                  ],
+                  [
+                    10416,
+                    11,
+                    -775
+                  ],
+                  [
+                    10417,
+                    11,
+                    -775
+                  ],
+                  [
+                    10418,
+                    11,
+                    -775
+                  ]
+                ]
+              ]
+            },
+            {
+              "canonicalId": "r1:house:desert:medium:019",
+              "origin": [
+                10168,
+                11,
+                -901
+              ],
+              "turns": 0,
+              "bounds": {
+                "min": [
+                  10167,
+                  11,
+                  -902
+                ],
+                "max": [
+                  10206,
+                  23,
+                  -860
+                ]
+              },
+              "approaches": [
+                [
+                  [
+                    10182,
+                    11,
+                    -902
+                  ],
+                  [
+                    10182,
+                    10,
+                    -903
+                  ],
+                  [
+                    10182,
+                    9,
+                    -904
+                  ],
+                  [
+                    10182,
+                    9,
+                    -905
+                  ],
+                  [
+                    10182,
+                    9,
+                    -906
+                  ]
+                ]
+              ]
+            },
+            {
+              "canonicalId": "r1:house:desert:medium:015",
+              "origin": [
+                10412,
+                10,
+                -1061
+              ],
+              "turns": 1,
+              "bounds": {
+                "min": [
+                  10411,
+                  10,
+                  -1062
+                ],
+                "max": [
+                  10456,
+                  22,
+                  -1030
+                ]
+              },
+              "approaches": [
+                [
+                  [
+                    10455,
+                    10,
+                    -1043
+                  ],
+                  [
+                    10456,
+                    9,
+                    -1043
+                  ],
+                  [
+                    10457,
+                    9,
+                    -1043
+                  ],
+                  [
+                    10458,
+                    10,
+                    -1043
+                  ],
+                  [
+                    10459,
+                    9,
+                    -1043
+                  ]
+                ]
+              ]
+            },
+            {
+              "canonicalId": "r1:house:desert:medium:018",
+              "origin": [
+                10099,
+                10,
+                -1024
+              ],
+              "turns": 3,
+              "bounds": {
+                "min": [
+                  10098,
+                  10,
+                  -1025
+                ],
+                "max": [
+                  10127,
+                  22,
+                  -977
+                ]
+              },
+              "approaches": [
+                [
+                  [
+                    10098,
+                    10,
+                    -1000
+                  ],
+                  [
+                    10097,
+                    9,
+                    -1000
+                  ],
+                  [
+                    10096,
+                    9,
+                    -1000
+                  ],
+                  [
+                    10095,
+                    9,
+                    -1000
+                  ],
+                  [
+                    10094,
+                    9,
+                    -1000
+                  ]
+                ]
+              ]
+            },
+            {
+              "canonicalId": "r1:house:desert:large:014",
+              "origin": [
+                10472,
+                11,
+                -940
+              ],
+              "turns": 1,
+              "bounds": {
+                "min": [
+                  10471,
+                  11,
+                  -941
+                ],
+                "max": [
+                  10520,
+                  23,
+                  -890
+                ]
+              },
+              "approaches": [
+                [
+                  [
+                    10519,
+                    11,
+                    -915
+                  ],
+                  [
+                    10520,
+                    10,
+                    -915
+                  ],
+                  [
+                    10520,
+                    9,
+                    -916
+                  ],
+                  [
+                    10520,
+                    9,
+                    -917
+                  ],
+                  [
+                    10520,
+                    9,
+                    -918
+                  ]
+                ]
+              ]
+            },
+            {
+              "canonicalId": "r1:house:desert:large:018",
+              "origin": [
+                10209,
+                11,
+                -1059
+              ],
+              "turns": 1,
+              "bounds": {
+                "min": [
+                  10208,
+                  11,
+                  -1060
+                ],
+                "max": [
+                  10251,
+                  23,
+                  -1003
+                ]
+              },
+              "approaches": [
+                [
+                  [
+                    10250,
+                    11,
+                    -1034
+                  ],
+                  [
+                    10251,
+                    10,
+                    -1034
+                  ],
+                  [
+                    10252,
+                    9,
+                    -1034
+                  ],
+                  [
+                    10253,
+                    9,
+                    -1034
+                  ],
+                  [
+                    10254,
+                    8,
+                    -1034
+                  ]
+                ]
+              ]
+            },
+            {
+              "canonicalId": "r2:temple:desert:medium:04",
+              "origin": [
+                10170,
+                11,
+                -1031
+              ],
+              "turns": 0,
+              "bounds": {
+                "min": [
+                  10169,
+                  11,
+                  -1032
+                ],
+                "max": [
+                  10208,
+                  24,
+                  -987
+                ]
+              },
+              "approaches": [
+                [
+                  [
+                    10192,
+                    12,
+                    -1031
+                  ],
+                  [
+                    10192,
+                    11,
+                    -1032
+                  ],
+                  [
+                    10192,
+                    11,
+                    -1033
+                  ],
+                  [
+                    10192,
+                    12,
+                    -1034
+                  ],
+                  [
+                    10192,
+                    12,
+                    -1035
+                  ]
+                ],
+                [
+                  [
+                    10193,
+                    12,
+                    -1031
+                  ],
+                  [
+                    10193,
+                    11,
+                    -1032
+                  ],
+                  [
+                    10193,
+                    12,
+                    -1033
+                  ],
+                  [
+                    10193,
+                    12,
+                    -1034
+                  ],
+                  [
+                    10193,
+                    12,
+                    -1035
+                  ]
+                ]
+              ]
+            },
+            {
+              "canonicalId": "r1:house:desert:large:017",
+              "origin": [
+                10637,
+                12,
+                -931
+              ],
+              "turns": 1,
+              "bounds": {
+                "min": [
+                  10636,
+                  12,
+                  -932
+                ],
+                "max": [
+                  10685,
+                  24,
+                  -887
+                ]
+              },
+              "approaches": [
+                [
+                  [
+                    10684,
+                    12,
+                    -918
+                  ],
+                  [
+                    10685,
+                    11,
+                    -918
+                  ],
+                  [
+                    10686,
+                    10,
+                    -918
+                  ],
+                  [
+                    10687,
+                    9,
+                    -918
+                  ],
+                  [
+                    10688,
+                    9,
+                    -918
+                  ]
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "strongestRefusedLayout": {
+        "attempt": 9,
+        "state": "construction-layout-refused",
+        "selectedCount": 20,
+        "missingFunctions": [],
+        "residents": 33,
+        "minimumResidents": 32,
+        "disconnected": [],
+        "plots": [
+          {
+            "canonicalId": "r1:house:desert:medium:002",
+            "sourceVersion": "44cf4e2008c32dc16da4366ed5814ca6d09be7d002f424c83ec20b0349a6cc95",
+            "origin": [
+              10345,
+              11,
+              -1001
+            ],
+            "turns": 0,
+            "foundations": 545
+          },
+          {
+            "canonicalId": "r2:market-square:desert:medium:04",
+            "sourceVersion": "24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38",
+            "origin": [
+              10257,
+              10,
+              -1087
+            ],
+            "turns": 2,
+            "foundations": 1736
+          },
+          {
+            "canonicalId": "r3:blacksmith:desert:medium:1",
+            "sourceVersion": "b613ecfcafdd6a8a65f4843c416fd7d3b5d63e782ae767ef66c89e02aef7ef2d",
+            "origin": [
+              10369,
+              10,
+              -972
+            ],
+            "turns": 0,
+            "foundations": 324
+          },
+          {
+            "canonicalId": "r4:civic-hall:desert:medium:01",
+            "sourceVersion": "0e9a93e319aebf03966844b0af09c992d42d7ef8154a3dafe04ec7559c375818",
+            "origin": [
+              10293,
+              8,
+              -974
+            ],
+            "turns": 1,
+            "foundations": 549
+          },
+          {
+            "canonicalId": "r4:library:desert:medium:01",
+            "sourceVersion": "04680505ce95a8994cfb14d5a3e01895e27cb6a309dd891f584aef797cc92cfc",
+            "origin": [
+              10395,
+              11,
+              -975
+            ],
+            "turns": 0,
+            "foundations": 1009
+          },
+          {
+            "canonicalId": "r1:bathhouse:desert:medium:001",
+            "sourceVersion": "819f017cbe1057b9b16bc9d2eabd2072f72cdbd9a126a8294f90ef02550319f0",
+            "origin": [
+              10371,
+              12,
+              -1030
+            ],
+            "turns": 0,
+            "foundations": 738
+          },
+          {
+            "canonicalId": "r1:house:desert:large:013",
+            "sourceVersion": "84804de0a1a0978e241d8e4c8db3a0899211882ad4944092f63e09f3c2b5870d",
+            "origin": [
+              10213,
+              11,
+              -939
+            ],
+            "turns": 1,
+            "foundations": 2922
+          },
+          {
+            "canonicalId": "r1:house:desert:large:001",
+            "sourceVersion": "035a6ef0229702bde554376cb05ff06402f1fc2efcfaf94068c3fac5e41f6014",
+            "origin": [
+              10147,
+              9,
+              -1119
+            ],
+            "turns": 1,
+            "foundations": 2490
+          },
+          {
+            "canonicalId": "r1:house:desert:medium:010",
+            "sourceVersion": "36770197b6debcb95140b6f3c8c6b39d0031c56874f15b0a5435be211e6ce2fc",
+            "origin": [
+              10384,
+              12,
+              -1217
+            ],
+            "turns": 0,
+            "foundations": 2758
+          },
+          {
+            "canonicalId": "r1:house:desert:medium:014",
+            "sourceVersion": "30803a4ee222d920a6478970ff142489fc2ad710215da89616ba6ce1b6aed978",
+            "origin": [
+              10224,
+              13,
+              -1215
+            ],
+            "turns": 0,
+            "foundations": 2509
+          },
+          {
+            "canonicalId": "r1:house:desert:large:012",
+            "sourceVersion": "68e2e9f4a419a93f9984f5469b1872deac1732d3e188a0668919ade3e9502c89",
+            "origin": [
+              10313,
+              12,
+              -1160
+            ],
+            "turns": 1,
+            "foundations": 2221
+          },
+          {
+            "canonicalId": "r2:bookshop:desert:medium:04",
+            "sourceVersion": "dbe37159a5fe73dd0833c60b169f5e7d680533f0f1a63fb29b6f3ad411f7be27",
+            "origin": [
+              10481,
+              11,
+              -1030
+            ],
+            "turns": 0,
+            "foundations": 1134
+          },
+          {
+            "canonicalId": "r1:house:desert:medium:011",
+            "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+            "origin": [
+              10394,
+              13,
+              -815
+            ],
+            "turns": 2,
+            "foundations": 2194
+          },
+          {
+            "canonicalId": "r1:house:desert:medium:019",
+            "sourceVersion": "d2d49f26517d9c94aa7b74225de49e63c9963f437924bbd2514b3a997904ee0b",
+            "origin": [
+              10168,
+              11,
+              -901
+            ],
+            "turns": 0,
+            "foundations": 1526
+          },
+          {
+            "canonicalId": "r1:house:desert:medium:015",
+            "sourceVersion": "b256f2e8b47e266823c8c33e2ceec5c7d4c23a42524473cb0745fb31105744e2",
+            "origin": [
+              10412,
+              10,
+              -1061
+            ],
+            "turns": 1,
+            "foundations": 1291
+          },
+          {
+            "canonicalId": "r1:house:desert:medium:018",
+            "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+            "origin": [
+              10099,
+              10,
+              -1024
+            ],
+            "turns": 3,
+            "foundations": 1272
+          },
+          {
+            "canonicalId": "r1:house:desert:large:014",
+            "sourceVersion": "ccf35219cc0a4e18aee71b75cb6ae6b35118b59244d4839581da7ee7869c1756",
+            "origin": [
+              10472,
+              11,
+              -940
+            ],
+            "turns": 1,
+            "foundations": 2981
+          },
+          {
+            "canonicalId": "r1:house:desert:large:018",
+            "sourceVersion": "cb08671cb1d2b7a4a6254c19eb2da2b080e64bf9c94d5f1eee1586ca2fc76b8e",
+            "origin": [
+              10209,
+              11,
+              -1059
+            ],
+            "turns": 1,
+            "foundations": 2992
+          },
+          {
+            "canonicalId": "r2:temple:desert:medium:04",
+            "sourceVersion": "ffd45cc0a978f879c9009ff5a78a1ccf072fe60b7b1f2e101142c9b5fe62a637",
+            "origin": [
+              10170,
+              11,
+              -1031
+            ],
+            "turns": 0,
+            "foundations": 1572
+          },
+          {
+            "canonicalId": "r1:house:desert:large:017",
+            "sourceVersion": "e3477dacadd0066d64e8d6c7dc6b87ea7fa4b8ea48f96f0e77abd4823e360029",
+            "origin": [
+              10637,
+              12,
+              -931
+            ],
+            "turns": 1,
+            "foundations": 2751
+          }
+        ]
+      },
+      "reason": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 648,-61,0",
+      "plotsFound": null,
+      "beds": null
+    }
+  ],
+  "refusedSeeds": []
+}

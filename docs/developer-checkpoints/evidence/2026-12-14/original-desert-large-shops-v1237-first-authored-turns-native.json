@@ -1,0 +1,888 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1467945716,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1467945716:3:-1",
+    "classification": "city",
+    "biome": "desert",
+    "center": [
+      2719,
+      8,
+      -333
+    ],
+    "radius": 48,
+    "minY": 5,
+    "maxY": 10,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      260,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 2,
+  "archiveReads": 1,
+  "transferReads": 1,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r2:bookshop:desert:large:03",
+      "sourceVersion": "40b64ff1de62f7367694ce1d67c8e882ae63141bdcbe6beae4ab7de9b799df2c",
+      "role": "commerce",
+      "authoredTrade": {
+        "indexSha256": "d5d44171a3edef432b8e5251467eaa7170f20edadde04fc189f3d63e9176fd86",
+        "witness": "qualification/bookshops-and-butchers-native.json",
+        "witnessSha256": "3961d65bb47d0bd669a9fe71ceaed93aee1ed52b22e5beb3b967afcb502051e1",
+        "snapshotSha256": "460c259407f0e3cb4277a909d0477e27c496d3297184f8f2dfaf0829852fadaf",
+        "turns": [
+          2
+        ]
+      },
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 783,
+      "indexedRefusals": 741,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "surface-rise": 376,
+        "plot-surface": 308,
+        "foundation-depth": 87,
+        "foundation-budget": 8,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          2714,
+          10,
+          -339
+        ],
+        "turns": 2,
+        "foundations": 2126,
+        "stageSha256": "c4ed79250ada5c28f70f037b378f02360ef70cd87e167a865a60670feb5af479",
+        "mountedEntrances": [
+          {
+            "at": [
+              2738,
+              12,
+              -304
+            ],
+            "facing": "south",
+            "road": true
+          },
+          {
+            "at": [
+              2737,
+              12,
+              -304
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "verifiedStairs": 0,
+          "reachedPositions": 882,
+          "routeEdgesTested": 882,
+          "clearRouteEdges": 881,
+          "workday": {
+            "appearance": "aw:root-archivist",
+            "visitor": {
+              "name": "Front catalog gallery",
+              "cell": [
+                17,
+                2,
+                7
+              ],
+              "floor": 4
+            },
+            "staff": {
+              "name": "South paper and binding shop",
+              "cell": [
+                20,
+                2,
+                31
+              ]
+            },
+            "station": [
+              17,
+              2,
+              5
+            ],
+            "route": [
+              [
+                24.5,
+                2,
+                5.5
+              ],
+              [
+                25.5,
+                2,
+                5.5
+              ],
+              [
+                25.5,
+                2,
+                6.5
+              ],
+              [
+                25.5,
+                2,
+                7.5
+              ],
+              [
+                25.5,
+                2,
+                8.5
+              ],
+              [
+                25.5,
+                2,
+                9.5
+              ],
+              [
+                25.5,
+                2,
+                10.5
+              ],
+              [
+                25.5,
+                2,
+                11.5
+              ],
+              [
+                24.5,
+                2,
+                11.5
+              ],
+              [
+                24.5,
+                2,
+                12.5
+              ],
+              [
+                24.5,
+                2,
+                13.5
+              ],
+              [
+                24.5,
+                2,
+                14.5
+              ],
+              [
+                24.5,
+                2,
+                15.5
+              ],
+              [
+                24.5,
+                2,
+                16.5
+              ],
+              [
+                24.5,
+                2,
+                17.5
+              ],
+              [
+                24.5,
+                2,
+                18.5
+              ],
+              [
+                24.5,
+                2,
+                19.5
+              ],
+              [
+                24.5,
+                2,
+                20.5
+              ],
+              [
+                24.5,
+                2,
+                21.5
+              ],
+              [
+                24.5,
+                2,
+                22.5
+              ],
+              [
+                24.5,
+                2,
+                23.5
+              ],
+              [
+                24.5,
+                2,
+                24.5
+              ],
+              [
+                25.5,
+                2,
+                24.5
+              ],
+              [
+                26.5,
+                2,
+                24.5
+              ],
+              [
+                26.5,
+                2,
+                25.5
+              ],
+              [
+                26.5,
+                2,
+                26.5
+              ],
+              [
+                26.5,
+                2,
+                27.5
+              ],
+              [
+                26.5,
+                2,
+                28.5
+              ],
+              [
+                26.5,
+                2,
+                29.5
+              ],
+              [
+                26.5,
+                2,
+                30.5
+              ],
+              [
+                26.5,
+                2,
+                31.5
+              ],
+              [
+                27.5,
+                2,
+                31.5
+              ]
+            ],
+            "verifiedMovementTicks": [
+              1012,
+              1012
+            ],
+            "sourceAnchors": {
+              "counter": [
+                17,
+                2,
+                6
+              ]
+            },
+            "localRoute": [
+              [
+                20,
+                2,
+                31
+              ],
+              [
+                19,
+                2,
+                31
+              ],
+              [
+                19,
+                2,
+                30
+              ],
+              [
+                19,
+                2,
+                29
+              ],
+              [
+                19,
+                2,
+                28
+              ],
+              [
+                19,
+                2,
+                27
+              ],
+              [
+                19,
+                2,
+                26
+              ],
+              [
+                19,
+                2,
+                25
+              ],
+              [
+                20,
+                2,
+                25
+              ],
+              [
+                20,
+                2,
+                24
+              ],
+              [
+                20,
+                2,
+                23
+              ],
+              [
+                20,
+                2,
+                22
+              ],
+              [
+                20,
+                2,
+                21
+              ],
+              [
+                20,
+                2,
+                20
+              ],
+              [
+                20,
+                2,
+                19
+              ],
+              [
+                20,
+                2,
+                18
+              ],
+              [
+                20,
+                2,
+                17
+              ],
+              [
+                20,
+                2,
+                16
+              ],
+              [
+                20,
+                2,
+                15
+              ],
+              [
+                20,
+                2,
+                14
+              ],
+              [
+                20,
+                2,
+                13
+              ],
+              [
+                20,
+                2,
+                12
+              ],
+              [
+                19,
+                2,
+                12
+              ],
+              [
+                18,
+                2,
+                12
+              ],
+              [
+                18,
+                2,
+                11
+              ],
+              [
+                18,
+                2,
+                10
+              ],
+              [
+                18,
+                2,
+                9
+              ],
+              [
+                18,
+                2,
+                8
+              ],
+              [
+                18,
+                2,
+                7
+              ],
+              [
+                18,
+                2,
+                6
+              ],
+              [
+                18,
+                2,
+                5
+              ],
+              [
+                17,
+                2,
+                5
+              ]
+            ],
+            "fixtures": [
+              {
+                "asset": "pack5:086",
+                "at": [
+                  17,
+                  2,
+                  6
+                ],
+                "orientation": 0,
+                "variant": "ledger-service"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "canonicalId": "r2:jeweler:desert:large:03",
+      "sourceVersion": "938d47d21100f8ba1a9ae14271ba0524a11e4680e241ec2cd29cb812cb64f8e4",
+      "role": "commerce",
+      "authoredTrade": {
+        "indexSha256": "d5d44171a3edef432b8e5251467eaa7170f20edadde04fc189f3d63e9176fd86",
+        "witness": "qualification/regional-jewelers-native.json",
+        "witnessSha256": "2f47151c84633de4b7e06f3b6c571682d8dc25a92a45b7a2eb67b67a8d2d31c1",
+        "snapshotSha256": "af568d38101c58b260734e73592c8dba270cbeb59e2f87bdb1acee04c9010aba",
+        "turns": [
+          1
+        ]
+      },
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 2205,
+      "indexedRefusals": 1950,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "surface-rise": 594,
+        "plot-surface": 947,
+        "foundation-depth": 519,
+        "road": 38,
+        "entrance": 103,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          2664,
+          12,
+          -273
+        ],
+        "turns": 1,
+        "foundations": 1836,
+        "stageSha256": "bfc8eb4e016b1e2146a4607a5eae0ea7ea4d9019845330058678223d1073339c",
+        "mountedEntrances": [
+          {
+            "at": [
+              2699,
+              14,
+              -254
+            ],
+            "facing": "east",
+            "road": true
+          },
+          {
+            "at": [
+              2699,
+              14,
+              -253
+            ],
+            "facing": "east",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "verifiedStairs": 0,
+          "reachedPositions": 728,
+          "routeEdgesTested": 728,
+          "clearRouteEdges": 727,
+          "workday": {
+            "appearance": "aw:seed-trader",
+            "visitor": {
+              "name": "Wide public jewel gallery",
+              "cell": [
+                14,
+                2,
+                7
+              ],
+              "floor": 4
+            },
+            "staff": {
+              "name": "West polishing room",
+              "cell": [
+                9,
+                2,
+                21
+              ]
+            },
+            "station": [
+              14,
+              2,
+              5
+            ],
+            "route": [
+              [
+                15.5,
+                2,
+                9.5
+              ],
+              [
+                15.5,
+                2,
+                10.5
+              ],
+              [
+                15.5,
+                2,
+                11.5
+              ],
+              [
+                15.5,
+                2,
+                12.5
+              ],
+              [
+                15.5,
+                2,
+                13.5
+              ],
+              [
+                15.5,
+                2,
+                14.5
+              ],
+              [
+                15.5,
+                2,
+                15.5
+              ],
+              [
+                15.5,
+                2,
+                16.5
+              ],
+              [
+                15.5,
+                2,
+                17.5
+              ],
+              [
+                16.5,
+                2,
+                17.5
+              ],
+              [
+                17.5,
+                2,
+                17.5
+              ],
+              [
+                18.5,
+                2,
+                17.5
+              ],
+              [
+                19.5,
+                2,
+                17.5
+              ],
+              [
+                19.5,
+                2,
+                18.5
+              ],
+              [
+                20.5,
+                2,
+                18.5
+              ],
+              [
+                21.5,
+                2,
+                18.5
+              ],
+              [
+                22.5,
+                2,
+                18.5
+              ],
+              [
+                23.5,
+                2,
+                18.5
+              ],
+              [
+                24.5,
+                2,
+                18.5
+              ],
+              [
+                24.5,
+                2,
+                17.5
+              ],
+              [
+                24.5,
+                2,
+                16.5
+              ],
+              [
+                24.5,
+                2,
+                15.5
+              ],
+              [
+                25.5,
+                2,
+                15.5
+              ],
+              [
+                26.5,
+                2,
+                15.5
+              ],
+              [
+                27.5,
+                2,
+                15.5
+              ],
+              [
+                28.5,
+                2,
+                15.5
+              ],
+              [
+                29.5,
+                2,
+                15.5
+              ],
+              [
+                30.5,
+                2,
+                15.5
+              ],
+              [
+                31.5,
+                2,
+                15.5
+              ],
+              [
+                31.5,
+                2,
+                14.5
+              ]
+            ],
+            "verifiedMovementTicks": [
+              944,
+              944
+            ],
+            "sourceAnchors": {
+              "counter": [
+                14,
+                2,
+                6
+              ]
+            },
+            "localRoute": [
+              [
+                9,
+                2,
+                21
+              ],
+              [
+                10,
+                2,
+                21
+              ],
+              [
+                11,
+                2,
+                21
+              ],
+              [
+                12,
+                2,
+                21
+              ],
+              [
+                13,
+                2,
+                21
+              ],
+              [
+                14,
+                2,
+                21
+              ],
+              [
+                15,
+                2,
+                21
+              ],
+              [
+                16,
+                2,
+                21
+              ],
+              [
+                17,
+                2,
+                21
+              ],
+              [
+                17,
+                2,
+                20
+              ],
+              [
+                17,
+                2,
+                19
+              ],
+              [
+                17,
+                2,
+                18
+              ],
+              [
+                17,
+                2,
+                17
+              ],
+              [
+                18,
+                2,
+                17
+              ],
+              [
+                18,
+                2,
+                16
+              ],
+              [
+                18,
+                2,
+                15
+              ],
+              [
+                18,
+                2,
+                14
+              ],
+              [
+                18,
+                2,
+                13
+              ],
+              [
+                18,
+                2,
+                12
+              ],
+              [
+                17,
+                2,
+                12
+              ],
+              [
+                16,
+                2,
+                12
+              ],
+              [
+                15,
+                2,
+                12
+              ],
+              [
+                15,
+                2,
+                11
+              ],
+              [
+                15,
+                2,
+                10
+              ],
+              [
+                15,
+                2,
+                9
+              ],
+              [
+                15,
+                2,
+                8
+              ],
+              [
+                15,
+                2,
+                7
+              ],
+              [
+                15,
+                2,
+                6
+              ],
+              [
+                15,
+                2,
+                5
+              ],
+              [
+                14,
+                2,
+                5
+              ]
+            ],
+            "fixtures": [
+              {
+                "asset": "pack5:086",
+                "at": [
+                  14,
+                  2,
+                  6
+                ],
+                "orientation": 0,
+                "variant": "ledger-service"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "worldMilliseconds": 7279,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 50624
+}

@@ -1,0 +1,502 @@
+{
+  "schema": "mythwrought.residential-family-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 95,
+  "newlyAdmitted": 5,
+  "entries": [
+    {
+      "canonicalId": "r1:house:mountain:medium:002",
+      "sourceVersion": "12d11ffcc89f645eff366a31dda4ef1d0ebf0c35a965445cc7dc0863128ecfdf",
+      "roles": [
+        "residence"
+      ],
+      "classes": [
+        "village",
+        "town",
+        "city"
+      ],
+      "orientation": 0,
+      "rooms": 1,
+      "native": "sha256:18daa625a344bc74910e8d9e0ba221ac42cdc1b934592be16025f721e04bbf18#r1:house:mountain:medium:002",
+      "nativeSnapshot": "66347b422e415d31671477ebda45ea55b5e13f0a413331abe28810603f2b84fa",
+      "structuralBasis": {
+        "sourceVersion": "12d11ffcc89f645eff366a31dda4ef1d0ebf0c35a965445cc7dc0863128ecfdf",
+        "foundationContacts": 255,
+        "exercisedFoundationCells": 64,
+        "outsidePortals": 1
+      },
+      "familyInstalledEvidence": "sha256:0342fa0b974a28220f5d204763d7dab17fb4ee4dd111309e9d1b745fd67b3231",
+      "compactPack1": {
+        "sections": [
+          {
+            "key": "0,0,0",
+            "compactInstances": 67,
+            "materialIds": [
+              14,
+              18
+            ],
+            "instances": 71,
+            "vertices": 5076,
+            "opaqueBytes": 169776
+          },
+          {
+            "key": "1,0,0",
+            "compactInstances": 89,
+            "materialIds": [
+              14,
+              18
+            ],
+            "instances": 90,
+            "vertices": 5016,
+            "opaqueBytes": 174096
+          },
+          {
+            "key": "0,1,0",
+            "compactInstances": 60,
+            "materialIds": [
+              14,
+              18
+            ],
+            "instances": 60,
+            "vertices": 2640,
+            "opaqueBytes": 95040
+          },
+          {
+            "key": "1,1,0",
+            "compactInstances": 74,
+            "materialIds": [
+              14,
+              18
+            ],
+            "instances": 75,
+            "vertices": 3324,
+            "opaqueBytes": 113184
+          }
+        ],
+        "installed": "sha256:fdb9c72e67d76f823e265a67a876c4d13bf97aa2728cee3f257a957375bccd55"
+      },
+      "indexedRoof": {
+        "roofCells": 255,
+        "count": 4864,
+        "origin": [
+          9,
+          12,
+          8
+        ],
+        "peak": 10304,
+        "indexedBytes": 401856,
+        "installed": "sha256:51df17c6a8b8f0c107310182f1d2548f561f02ebab27af825b5d974e60149c59#r1:house:snow:medium:004"
+      },
+      "visual": {
+        "receipt": "sha256:0342fa0b974a28220f5d204763d7dab17fb4ee4dd111309e9d1b745fd67b3231",
+        "scope": "shared installed rendering"
+      },
+      "pack5Bytes": 82944,
+      "originalSource": {
+        "path": "src/building-pool/roadmap-1a/legacy-buildings.mjs",
+        "blob": "b0c07602dd5625aed10d42f566bb60e18fa661dc"
+      }
+    },
+    {
+      "canonicalId": "r1:house:mountain:small:002",
+      "sourceVersion": "920fe4a424b964debcacc6a4ba3a1aa818f9cd303d82f0f189ede40bf5b470c1",
+      "roles": [
+        "residence"
+      ],
+      "classes": [
+        "village",
+        "town"
+      ],
+      "orientation": 0,
+      "rooms": 1,
+      "native": "sha256:18daa625a344bc74910e8d9e0ba221ac42cdc1b934592be16025f721e04bbf18#r1:house:mountain:small:002",
+      "nativeSnapshot": "cb893bcf5a9a0c4b8e7826499751b9699fea914a61d038efd325453825f13961",
+      "structuralBasis": {
+        "sourceVersion": "920fe4a424b964debcacc6a4ba3a1aa818f9cd303d82f0f189ede40bf5b470c1",
+        "foundationContacts": 342,
+        "exercisedFoundationCells": 86,
+        "outsidePortals": 1
+      },
+      "familyInstalledEvidence": "sha256:3d95bf4b3c058038e3f06c0dfd537aa7c676c37f16d57fa2ada755dbea9b550a",
+      "compactPack1": {
+        "sections": [
+          {
+            "key": "0,0,0",
+            "compactInstances": 94,
+            "materialIds": [
+              14
+            ],
+            "instances": 97,
+            "vertices": 4500,
+            "opaqueBytes": 149040
+          },
+          {
+            "key": "1,0,0",
+            "compactInstances": 50,
+            "materialIds": [
+              14
+            ],
+            "instances": 53,
+            "vertices": 3384,
+            "opaqueBytes": 108864
+          },
+          {
+            "key": "0,1,0",
+            "compactInstances": 105,
+            "materialIds": [
+              14
+            ],
+            "instances": 106,
+            "vertices": 4464,
+            "opaqueBytes": 160704
+          },
+          {
+            "key": "1,1,0",
+            "compactInstances": 57,
+            "materialIds": [
+              14
+            ],
+            "instances": 58,
+            "vertices": 2232,
+            "opaqueBytes": 73872
+          }
+        ],
+        "installed": "sha256:fdb9c72e67d76f823e265a67a876c4d13bf97aa2728cee3f257a957375bccd55"
+      },
+      "indexedRoof": {
+        "roofCells": 342,
+        "count": 4864,
+        "origin": [
+          4,
+          13,
+          6
+        ],
+        "peak": 11040,
+        "indexedBytes": 430560,
+        "installed": "sha256:51df17c6a8b8f0c107310182f1d2548f561f02ebab27af825b5d974e60149c59#r1:house:snow:medium:004"
+      },
+      "visual": {
+        "receipt": "sha256:3d95bf4b3c058038e3f06c0dfd537aa7c676c37f16d57fa2ada755dbea9b550a",
+        "scope": "shared installed rendering"
+      },
+      "pack5Bytes": 44064,
+      "originalSource": {
+        "path": "src/building-pool/roadmap-1a/m2-housing-tranche.mjs",
+        "blob": "5a7fe70a17850af9ea61dba58a399c57c2b4c386"
+      }
+    },
+    {
+      "canonicalId": "r1:house:mountain:small:003",
+      "sourceVersion": "734cecbb2a84afe7279ddfb1b08f316990a53b6e06b0183694107745191850c9",
+      "roles": [
+        "residence"
+      ],
+      "classes": [
+        "village",
+        "town"
+      ],
+      "orientation": 0,
+      "rooms": 1,
+      "native": "sha256:18daa625a344bc74910e8d9e0ba221ac42cdc1b934592be16025f721e04bbf18#r1:house:mountain:small:003",
+      "nativeSnapshot": "62233b93a97df5e1c4aa5c4deb3d570f1adc2d47c7347e675e76025e9b388fa0",
+      "structuralBasis": {
+        "sourceVersion": "734cecbb2a84afe7279ddfb1b08f316990a53b6e06b0183694107745191850c9",
+        "foundationContacts": 342,
+        "exercisedFoundationCells": 86,
+        "outsidePortals": 1
+      },
+      "familyInstalledEvidence": "sha256:3d95bf4b3c058038e3f06c0dfd537aa7c676c37f16d57fa2ada755dbea9b550a",
+      "compactPack1": {
+        "sections": [
+          {
+            "key": "0,0,0",
+            "compactInstances": 104,
+            "materialIds": [
+              14
+            ],
+            "instances": 106,
+            "vertices": 4680,
+            "opaqueBytes": 162000
+          },
+          {
+            "key": "1,0,0",
+            "compactInstances": 69,
+            "materialIds": [
+              14
+            ],
+            "instances": 72,
+            "vertices": 3528,
+            "opaqueBytes": 114048
+          },
+          {
+            "key": "0,1,0",
+            "compactInstances": 83,
+            "materialIds": [
+              14
+            ],
+            "instances": 84,
+            "vertices": 3168,
+            "opaqueBytes": 107568
+          },
+          {
+            "key": "1,1,0",
+            "compactInstances": 47,
+            "materialIds": [
+              14
+            ],
+            "instances": 49,
+            "vertices": 3096,
+            "opaqueBytes": 104976
+          }
+        ],
+        "installed": "sha256:fdb9c72e67d76f823e265a67a876c4d13bf97aa2728cee3f257a957375bccd55"
+      },
+      "indexedRoof": {
+        "roofCells": 342,
+        "count": 4864,
+        "origin": [
+          4,
+          13,
+          6
+        ],
+        "peak": 11040,
+        "indexedBytes": 430560,
+        "installed": "sha256:51df17c6a8b8f0c107310182f1d2548f561f02ebab27af825b5d974e60149c59#r1:house:snow:medium:004"
+      },
+      "visual": {
+        "receipt": "sha256:3d95bf4b3c058038e3f06c0dfd537aa7c676c37f16d57fa2ada755dbea9b550a",
+        "scope": "shared installed rendering"
+      },
+      "pack5Bytes": 44064,
+      "originalSource": {
+        "path": "src/building-pool/roadmap-1a/m2-housing-wave2.mjs",
+        "blob": "30a965695a9749bbe822bd52830fc51dd85bd6ec"
+      }
+    },
+    {
+      "canonicalId": "r1:house:mountain:small:004",
+      "sourceVersion": "aed4fe7cd504d5fc0616a6825bd2a1cd571b63beb8630965c3cb338224007059",
+      "roles": [
+        "residence"
+      ],
+      "classes": [
+        "village",
+        "town"
+      ],
+      "orientation": 0,
+      "rooms": 1,
+      "native": "sha256:18daa625a344bc74910e8d9e0ba221ac42cdc1b934592be16025f721e04bbf18#r1:house:mountain:small:004",
+      "nativeSnapshot": "450af4c89531863dff5aab0bbf0fdb1805733fa83c8c4700ba3e5d96e44da566",
+      "structuralBasis": {
+        "sourceVersion": "aed4fe7cd504d5fc0616a6825bd2a1cd571b63beb8630965c3cb338224007059",
+        "foundationContacts": 357,
+        "exercisedFoundationCells": 90,
+        "outsidePortals": 1
+      },
+      "familyInstalledEvidence": "sha256:3d95bf4b3c058038e3f06c0dfd537aa7c676c37f16d57fa2ada755dbea9b550a",
+      "compactPack1": {
+        "sections": [
+          {
+            "key": "0,0,0",
+            "compactInstances": 87,
+            "materialIds": [
+              14
+            ],
+            "instances": 90,
+            "vertices": 4248,
+            "opaqueBytes": 139968
+          },
+          {
+            "key": "1,0,0",
+            "compactInstances": 84,
+            "materialIds": [
+              14
+            ],
+            "instances": 87,
+            "vertices": 4068,
+            "opaqueBytes": 133488
+          },
+          {
+            "key": "0,1,0",
+            "compactInstances": 81,
+            "materialIds": [
+              14
+            ],
+            "instances": 81,
+            "vertices": 2916,
+            "opaqueBytes": 104976
+          },
+          {
+            "key": "1,1,0",
+            "compactInstances": 71,
+            "materialIds": [
+              14
+            ],
+            "instances": 73,
+            "vertices": 3960,
+            "opaqueBytes": 136080
+          }
+        ],
+        "installed": "sha256:fdb9c72e67d76f823e265a67a876c4d13bf97aa2728cee3f257a957375bccd55"
+      },
+      "indexedRoof": {
+        "roofCells": 357,
+        "count": 4864,
+        "origin": [
+          7,
+          13,
+          4
+        ],
+        "peak": 11040,
+        "indexedBytes": 430560,
+        "installed": "sha256:51df17c6a8b8f0c107310182f1d2548f561f02ebab27af825b5d974e60149c59#r1:house:snow:medium:004"
+      },
+      "visual": {
+        "receipt": "sha256:3d95bf4b3c058038e3f06c0dfd537aa7c676c37f16d57fa2ada755dbea9b550a",
+        "scope": "shared installed rendering"
+      },
+      "pack5Bytes": 44064,
+      "originalSource": {
+        "path": "src/building-pool/roadmap-1a/m2-housing-wave3.mjs",
+        "blob": "3dd1c207f1c543e7f5139df0e99424a1a03687b3"
+      }
+    },
+    {
+      "canonicalId": "r1:house:temperate:medium:003",
+      "sourceVersion": "673cfa8c6b5e2a4e7d89e6c65911fd31d48fc0a550504bdf4d82453637666df7",
+      "roles": [
+        "residence"
+      ],
+      "classes": [
+        "village",
+        "town",
+        "city"
+      ],
+      "orientation": 0,
+      "rooms": 1,
+      "native": "sha256:22d3115393a612c507afdb3ad6941ef3b9cf5f8ce0701b51718843c58ce5234d#r1:house:temperate:medium:003",
+      "nativeSnapshot": "fdcbd3f4e5b0edd1f47f7d20d43c2f7e26941d36b0cea90ef3c3cb99bf5ca076",
+      "structuralBasis": {
+        "sourceVersion": "673cfa8c6b5e2a4e7d89e6c65911fd31d48fc0a550504bdf4d82453637666df7",
+        "foundationContacts": 399,
+        "exercisedFoundationCells": 100,
+        "outsidePortals": 1
+      },
+      "familyInstalledEvidence": "sha256:0342fa0b974a28220f5d204763d7dab17fb4ee4dd111309e9d1b745fd67b3231",
+      "indexedRoof": {
+        "roofCells": 399,
+        "count": 4864,
+        "origin": [
+          4,
+          13,
+          6
+        ],
+        "peak": 11040,
+        "indexedBytes": 430560,
+        "installed": "sha256:51df17c6a8b8f0c107310182f1d2548f561f02ebab27af825b5d974e60149c59#r1:house:snow:medium:004"
+      },
+      "visual": {
+        "receipt": "sha256:0342fa0b974a28220f5d204763d7dab17fb4ee4dd111309e9d1b745fd67b3231",
+        "scope": "shared installed rendering"
+      },
+      "pack5Bytes": 110160,
+      "originalSource": {
+        "path": "src/building-pool/roadmap-1a/m2-housing-tranche.mjs",
+        "blob": "5a7fe70a17850af9ea61dba58a399c57c2b4c386"
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "canonicalId": "r1:house:desert:medium:003",
+      "sourceVersion": "97cb15f6c6689bb2677a1756cf707cae1dc9eb9657f52e0801e6c55d578824b8",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:desert:small:006",
+      "sourceVersion": "97bafe3d3fdb742940e197039d82b7cbf6887a6731cbc84fd02ef7b06ec4b8b3",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:desert:small:008",
+      "sourceVersion": "e6c6f5c640f2f4eb67059e1789498802b332dfeb0e519ded696458cb456bf49b",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:enchanted-forest:medium:003",
+      "sourceVersion": "3e9ddfdb3c11d7524ed1f73508acaeff66a77270911ad0ee8f860ea9f7c98993",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:enchanted-forest:small:002",
+      "sourceVersion": "cc6667ba5280b4e2dffa446aaa90cfb62998b2491902c6da73c065237e5ca844",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:enchanted-forest:small:004",
+      "sourceVersion": "92762ef3efba20ccd5e3431818c03901fe7e425eb375cd8a717e281c71c7d755",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:enchanted-forest:small:006",
+      "sourceVersion": "7113541838cf29af3fd09c56788f973f518ee37d8aceded1a44ff503b279bab5",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:enchanted-forest:small:007",
+      "sourceVersion": "10f81c52596f6e5afceebbaeae5b897f045d95edd114c60256cb550c0f419c91",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:mountain:small:006",
+      "sourceVersion": "1cdc244ace1ebbafabca0bf0b2ca02a45c7378c8c6b1903f9e7aef267b6238c4",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:mountain:small:008",
+      "sourceVersion": "81f5a13f371f16f7c0dd668cd320f924c0bfe0e23882849672b7a1060d9d3fa2",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:snow:large:003",
+      "sourceVersion": "17c62a4b1076ad7c1a17993913935e5e6a348779da4c0ab2c91a76fbe4411161",
+      "check": "indexed-roof-runtime-evidence",
+      "reason": "The expression evaluated to a falsy value:"
+    },
+    {
+      "canonicalId": "r1:house:temperate:large:003",
+      "sourceVersion": "3934f2005f35c6c29bf2ee28218bd5f0c2340895619136284ce88298ebac851f",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:temperate:small:004",
+      "sourceVersion": "c3d673d5885a2baccd0c722ac652bf307a22dacab31a321e1adf0fe1b3a3ea6e",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:temperate:small:005",
+      "sourceVersion": "04be9e4f292fab09ec1fedb79daa203f920583c62a84f24f273d4e0d8d6003c3",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:temperate:small:006",
+      "sourceVersion": "ffef1a39471ba22c524c7bea893414b759c4634673f202b1d5abd661a972be27",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    }
+  ]
+}

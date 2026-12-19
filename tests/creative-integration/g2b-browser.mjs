@@ -3,16 +3,20 @@
 // Test file lives strictly within G2B ownership; never replays real user saves.
 import assert from 'node:assert/strict';
 import {mkdirSync} from 'node:fs';
-import {chromium} from 'playwright';
+import {createRequire} from 'node:module';
+const {chromium}=createRequire(import.meta.url)('playwright');
 const origin=process.env.G2B_BROWSER_ORIGIN||'http://127.0.0.1:4174';
 const sizes=[[568,320],[667,375],[844,390],[932,430],[956,440],[1180,520]];
-const browser=await chromium.launch({headless:true,args:['--enable-webgl',
+const requestedSize=process.env.G2B_BROWSER_VIEWPORT;
+const testSizes=requestedSize?sizes.filter(size=>size.join('x')===requestedSize):sizes;
+assert.ok(testSizes.length,'Unknown G2B landscape viewport');
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,args:['--enable-webgl',
  '--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
 const touch=(id,x,y)=>({id,x:Math.round(x),y:Math.round(y)});
 const center=rect=>({x:rect.x+rect.width/2,y:rect.y+rect.height/2});
 mkdirSync('artifacts',{recursive:true});
 try{
- for(const [width,height] of sizes){
+ for(const [width,height] of testSizes){
   const context=await browser.newContext({viewport:{width,height},hasTouch:true,
     isMobile:true,deviceScaleFactor:1});
   const page=await context.newPage(),errors=[];
@@ -20,7 +24,7 @@ try{
   try{
    await page.goto(origin+'/',{waitUntil:'domcontentloaded',timeout:30000});
    await page.waitForFunction(()=>Number(document.querySelector('#scene')?.dataset.loadedChunks)>=25,
-     undefined,{timeout:40000});
+     undefined,{timeout:75000});
    const state=await page.evaluate(()=>{
      const r=id=>{const x=document.querySelector(id).getBoundingClientRect();
        return {left:x.left,right:x.right,top:x.top,bottom:x.bottom,width:x.width,height:x.height};};

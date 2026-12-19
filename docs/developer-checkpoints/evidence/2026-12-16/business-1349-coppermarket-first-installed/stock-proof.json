@@ -1,0 +1,347 @@
+{
+  "manifestHash": "6d1f0047fc6c55f415623219f673599e77a42533217c6d445025ef28b9ac52fb",
+  "seal": "20261217-v133501",
+  "identity": {
+    "site": "civ:surface-v1:1467945716:5:1",
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:blacksmith:desert:small:1",
+    "sourceVersion": "0b2d65cc23c3045dc02b445046d416c82ea754823b2e784d01511c4e4ffa18ea",
+    "origin": [
+      4153,
+      14,
+      1175
+    ],
+    "turns": 0
+  },
+  "receipts": [
+    "b3a794dfc95b9e3fce9a74136a70622d2e924f0cd569f808705b0245e8bb08a9",
+    "5a042771547dc8d65f181f8cd8baeb3c187c2abfef8e5e36242ab7cd7ea03434",
+    "b115df126589afb9212175e5cb0828330d55fc8d00dc5abfd4fc78ba220e548b"
+  ],
+  "draw": {
+    "section": [
+      259,
+      74,
+      0
+    ],
+    "vertexBytes": 355104,
+    "count": 9864,
+    "indexCount": 0,
+    "vertexSha256": "a0da236b4c966086f18b663d21a8ddf1aac4058ffe5dd7885bee19f14c99dc95"
+  },
+  "errors": [],
+  "phases": [
+    {
+      "label": "Install exact receiver worker and commit the signed Town extension",
+      "elapsedMs": 678
+    },
+    {
+      "label": "Stopped at the first unmet gate",
+      "elapsedMs": 265208
+    }
+  ],
+  "visuals": [
+    {
+      "filename": "grounded-approach-and-original-forge.png",
+      "sha256": "94ba08f9fbc142bb5686c288a336dc2a6157c87838a782dab383c460135bb2fd",
+      "metrics": {
+        "glError": 0,
+        "contextLost": false,
+        "faults": [],
+        "pose": {
+          "x": 4160.5,
+          "z": 1194.5917976763792,
+          "feet": 12.000996249999998,
+          "yaw": 3.141592653589793,
+          "seed": 1467945716,
+          "creative": false,
+          "onGround": true
+        },
+        "draws": [
+          {
+            "hash": "a0da236b4c966086f18b663d21a8ddf1aac4058ffe5dd7885bee19f14c99dc95",
+            "count": 9864,
+            "first": 0
+          }
+        ]
+      }
+    }
+  ],
+  "installation": {
+    "reference": "{\"site\":\"civ:surface-v1:1467945716:5:1\",\"seed\":1467945716,\"generator\":\"mythwrought-world-ascension-v120\",\"digest\":\"b115df126589afb9212175e5cb0828330d55fc8d00dc5abfd4fc78ba220e548b\",\"kind\":\"extension\",\"extension\":\"small-forge\"}",
+    "old": [
+      "b3a794dfc95b9e3fce9a74136a70622d2e924f0cd569f808705b0245e8bb08a9",
+      "5a042771547dc8d65f181f8cd8baeb3c187c2abfef8e5e36242ab7cd7ea03434"
+    ],
+    "revisions": [
+      1,
+      2,
+      3
+    ],
+    "before": [
+      {
+        "canonicalId": "r1:house:desert:medium:015",
+        "sourceVersion": "b256f2e8b47e266823c8c33e2ceec5c7d4c23a42524473cb0745fb31105744e2",
+        "origin": [
+          4113,
+          12,
+          1209
+        ],
+        "turns": 1
+      },
+      {
+        "canonicalId": "r2:market-square:desert:medium:04",
+        "sourceVersion": "24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38",
+        "origin": [
+          4233,
+          10,
+          1088
+        ],
+        "turns": 2
+      },
+      {
+        "canonicalId": "r1:inn:desert:small:003",
+        "sourceVersion": "11266ba0d7921545e0c7caf0a5ed0b17307784a3ae0ad364fb604d0ef85a8152",
+        "origin": [
+          4202,
+          8,
+          1149
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r3:lumberyard:desert:small:1",
+        "sourceVersion": "51ea72d02a87ddbd20e283b8602f95780c22e606c22c2249f1e211e0c24877c6",
+        "origin": [
+          4282,
+          11,
+          1028
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r2:butcher:desert:small:01",
+        "sourceVersion": "dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b",
+        "origin": [
+          4121,
+          9,
+          1114
+        ],
+        "turns": 1
+      },
+      {
+        "canonicalId": "r1:house:desert:medium:011",
+        "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+        "origin": [
+          4153,
+          11,
+          1112
+        ],
+        "turns": 2
+      },
+      {
+        "canonicalId": "r1:house:desert:small:012",
+        "sourceVersion": "215f985769bf82253eee01497b30eaf9b7128a139a78c52af6d0be8adfbd0e33",
+        "origin": [
+          4262,
+          11,
+          1125
+        ],
+        "turns": 3
+      },
+      {
+        "canonicalId": "r1:house:desert:small:016",
+        "sourceVersion": "79e083fd2342bf54a9c97452cbe8b031ac0e837e9d75b2662b1ddae211e7aef9",
+        "origin": [
+          4314,
+          10,
+          1052
+        ],
+        "turns": 1
+      },
+      {
+        "canonicalId": "r1:house:desert:medium:018",
+        "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+        "origin": [
+          4192,
+          13,
+          1043
+        ],
+        "turns": 3
+      },
+      {
+        "canonicalId": "r1:house:desert:small:015",
+        "sourceVersion": "691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78",
+        "origin": [
+          4198,
+          12,
+          1109
+        ],
+        "turns": 3
+      },
+      {
+        "canonicalId": "r1:house:desert:small:011",
+        "sourceVersion": "b5e99f21e34862c4285010c1b2c853158833096b994dc92cfbb2af3973858c84",
+        "origin": [
+          4246,
+          8,
+          986
+        ],
+        "turns": 3
+      },
+      {
+        "canonicalId": "r1:house:desert:small:020",
+        "sourceVersion": "4b784c3528db519bccafcdea5e6b3e2317c723fb1cd8f8c3fbda56fbac76f751",
+        "origin": [
+          4266,
+          7,
+          955
+        ],
+        "turns": 0
+      }
+    ],
+    "after": [
+      {
+        "canonicalId": "r1:house:desert:medium:015",
+        "sourceVersion": "b256f2e8b47e266823c8c33e2ceec5c7d4c23a42524473cb0745fb31105744e2",
+        "origin": [
+          4113,
+          12,
+          1209
+        ],
+        "turns": 1
+      },
+      {
+        "canonicalId": "r2:market-square:desert:medium:04",
+        "sourceVersion": "24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38",
+        "origin": [
+          4233,
+          10,
+          1088
+        ],
+        "turns": 2
+      },
+      {
+        "canonicalId": "r1:inn:desert:small:003",
+        "sourceVersion": "11266ba0d7921545e0c7caf0a5ed0b17307784a3ae0ad364fb604d0ef85a8152",
+        "origin": [
+          4202,
+          8,
+          1149
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r3:lumberyard:desert:small:1",
+        "sourceVersion": "51ea72d02a87ddbd20e283b8602f95780c22e606c22c2249f1e211e0c24877c6",
+        "origin": [
+          4282,
+          11,
+          1028
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r2:butcher:desert:small:01",
+        "sourceVersion": "dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b",
+        "origin": [
+          4121,
+          9,
+          1114
+        ],
+        "turns": 1
+      },
+      {
+        "canonicalId": "r1:house:desert:medium:011",
+        "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+        "origin": [
+          4153,
+          11,
+          1112
+        ],
+        "turns": 2
+      },
+      {
+        "canonicalId": "r1:house:desert:small:012",
+        "sourceVersion": "215f985769bf82253eee01497b30eaf9b7128a139a78c52af6d0be8adfbd0e33",
+        "origin": [
+          4262,
+          11,
+          1125
+        ],
+        "turns": 3
+      },
+      {
+        "canonicalId": "r1:house:desert:small:016",
+        "sourceVersion": "79e083fd2342bf54a9c97452cbe8b031ac0e837e9d75b2662b1ddae211e7aef9",
+        "origin": [
+          4314,
+          10,
+          1052
+        ],
+        "turns": 1
+      },
+      {
+        "canonicalId": "r1:house:desert:medium:018",
+        "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+        "origin": [
+          4192,
+          13,
+          1043
+        ],
+        "turns": 3
+      },
+      {
+        "canonicalId": "r1:house:desert:small:015",
+        "sourceVersion": "691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78",
+        "origin": [
+          4198,
+          12,
+          1109
+        ],
+        "turns": 3
+      },
+      {
+        "canonicalId": "r1:house:desert:small:011",
+        "sourceVersion": "b5e99f21e34862c4285010c1b2c853158833096b994dc92cfbb2af3973858c84",
+        "origin": [
+          4246,
+          8,
+          986
+        ],
+        "turns": 3
+      },
+      {
+        "canonicalId": "r1:house:desert:small:020",
+        "sourceVersion": "4b784c3528db519bccafcdea5e6b3e2317c723fb1cd8f8c3fbda56fbac76f751",
+        "origin": [
+          4266,
+          7,
+          955
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r3:blacksmith:desert:small:1",
+        "sourceVersion": "0b2d65cc23c3045dc02b445046d416c82ea754823b2e784d01511c4e4ffa18ea",
+        "origin": [
+          4153,
+          14,
+          1175
+        ],
+        "turns": 0
+      }
+    ],
+    "primary": {
+      "base": "ac4441ee53e0b1292911b34087a88425e6efc26486691c27ab724cff64ecc642",
+      "profile": "1879180ca1ef49ed4d3a6aa79b936b693898fd625285142d18d66dec53117e73",
+      "pack2": "fbca03c920b6617d1ad5daed46cdf52cba6ef2846a228c6bb51b6c7abc8e1d08",
+      "manual14": "07d136802dd91c63c805af5921ae4742f35cea1f65ce058a8673338ff953a1ec",
+      "pack5": "c9fe6a588328796ec596c34f9e3e76377114155c5a1ebe5faae21e1ac27abf66"
+    }
+  },
+  "failure": "page.waitForFunction: Timeout 150000ms exceeded.\n    at wait (/home/runner/work/Mythwrought/Mythwrought/tests/civ-coppermarket-small-forge-browser.mjs:95:41)\n    at worker (/home/runner/work/Mythwrought/Mythwrought/tests/civ-coppermarket-small-forge-browser.mjs:175:24)\n    at /home/runner/work/Mythwrought/Mythwrought/tests/civ-coppermarket-small-forge-browser.mjs:243:30"
+}

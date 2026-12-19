@@ -1,0 +1,45 @@
+{
+  "scope": "Installed stock Alpha with generated historical workloads on Linux Chromium",
+  "release": "20261214-duplicative-rpg-paced-replay-rc1",
+  "seed": 1775983142,
+  "cases": [
+    {
+      "count": 5000,
+      "stage": "all historical lives completed playback in the stock installation",
+      "errors": [],
+      "archive": {
+        "revision": 3,
+        "bytes": 10966250,
+        "events": 335000
+      },
+      "offlineBootMilliseconds": 30216.945287000002,
+      "replay": {
+        "frames": 171,
+        "wallMilliseconds": 50348,
+        "canonicalMilliseconds": 1420,
+        "p95FrameMilliseconds": 333.2999999999993,
+        "maxFrameMilliseconds": 24799,
+        "playingMilliseconds": 25549,
+        "playingP95FrameMilliseconds": 316.70000000000437,
+        "backlogFrames": 130,
+        "peakVisibleActors": 8,
+        "peakSampledJsHeap": 161055545,
+        "materializedColumns": 106
+      }
+    },
+    {
+      "count": 10000,
+      "stage": "run the installed replay offline",
+      "errors": [],
+      "archive": {
+        "revision": 3,
+        "bytes": 21932500,
+        "events": 670000
+      },
+      "failure": "page.waitForFunction: Timeout 240000ms exceeded.",
+      "diagnostic": {
+        "status": "World not created"
+      }
+    }
+  ]
+}

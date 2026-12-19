@@ -1,0 +1,963 @@
+{
+  "scope": "Read-only comparison of both exact placement and road chains on their untouched shared seed",
+  "seed": 1775983142,
+  "generator": "mythwrought-world-ascension-v56",
+  "projectionFile": "manual14-city-town-storage-control.json.gz",
+  "projectionSha256": "aaca350c72ebc3b5c6ebb35809424b55e890905c6280f74af72925f404d53dd8",
+  "profileSha256": "e46ab94698e1b60152269d414ecebba15242265085aae38cb6e2288659ff5bb8",
+  "sharedObservedBeforeOwners": [
+    "base",
+    "profile",
+    "pack2",
+    "manual14",
+    "pack5"
+  ],
+  "pack3Before": {
+    "city": "explicit empty",
+    "town": "unobserved in the signed receipt"
+  },
+  "physicalXGapColumns": 11043,
+  "sharedPhysicalColumns": 0,
+  "totalFinalOwnerRows": {
+    "base": 236850,
+    "pack2": 3881,
+    "manual14": 2135,
+    "pack3": 583,
+    "pack5": 1048
+  },
+  "terrainSlotProjection": {
+    "schema1Rows": 236850,
+    "schema1RowCap": 300000,
+    "logicalPrimaryCodeUnits": 4396395,
+    "importCodeUnitCap": 20971520,
+    "logicalPrimarySha256": "f8a4f9ec61cee2023541b626e5c751ccf364d6f968edf129fb4979e466bbdb53",
+    "logicalSlotCodeUnits": [
+      4396395,
+      4396463,
+      4340384
+    ],
+    "compactSlotCodeUnits": [
+      569822,
+      569871,
+      536587
+    ],
+    "uncompressedChromiumChargeBytes": 26266736,
+    "compactChromiumChargeBytes": 3352812,
+    "chromiumPerStorageAreaLimitBytes": 10485760,
+    "compactTerrainOnlyHeadroomBytes": 7132948,
+    "source": "https://chromium.googlesource.com/chromium/src/+/HEAD/third_party/blink/public/mojom/dom_storage/storage_area.mojom",
+    "stringAccounting": "https://chromium.googlesource.com/chromium/src/+/refs/heads/main/third_party/blink/renderer/modules/storage/storage_area_map.cc",
+    "scope": "Analytical estimate for base primary, journal and previous-good only, including these keys and excluding all other origin storage",
+    "stagedOrSaved": false,
+    "browserQuotaMeasured": false
+  },
+  "originalReceiptsFlattened": false,
+  "combinedWorldMounted": false,
+  "productionQualified": false,
+  "cases": [
+    {
+      "name": "Sunford City",
+      "scope": {
+        "site": "civ:surface-v1:1775983142:13:-2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v56"
+      },
+      "archive": "ordinary-sunford-city-v1188-native-construction-and-paving.json.gz",
+      "archiveSha256": "46a4d424df0c32f22f5f613945004b0981df2489eaf7a20befbe07a14688e605",
+      "placementSha256": "0357563acb7682f34bbb655a93e8a709fc7c0885238c1d55fd525674598293b6",
+      "pavedSha256": "1c863e7252a15a6b12a6fbf79d53e5ac6b8936642387b0d4a0c2bd05c5519350",
+      "plots": [
+        {
+          "canonicalId": "r1:house:desert:medium:002",
+          "sourceVersion": "44cf4e2008c32dc16da4366ed5814ca6d09be7d002f424c83ec20b0349a6cc95",
+          "origin": [
+            10345,
+            11,
+            -1001
+          ],
+          "turns": 0
+        },
+        {
+          "canonicalId": "r2:market-square:desert:medium:04",
+          "sourceVersion": "24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38",
+          "origin": [
+            10257,
+            10,
+            -1087
+          ],
+          "turns": 2
+        },
+        {
+          "canonicalId": "r3:blacksmith:desert:medium:1",
+          "sourceVersion": "b613ecfcafdd6a8a65f4843c416fd7d3b5d63e782ae767ef66c89e02aef7ef2d",
+          "origin": [
+            10380,
+            12,
+            -1040
+          ],
+          "turns": 0
+        },
+        {
+          "canonicalId": "r4:civic-hall:desert:medium:01",
+          "sourceVersion": "0e9a93e319aebf03966844b0af09c992d42d7ef8154a3dafe04ec7559c375818",
+          "origin": [
+            10293,
+            8,
+            -974
+          ],
+          "turns": 1
+        },
+        {
+          "canonicalId": "r4:library:desert:medium:01",
+          "sourceVersion": "04680505ce95a8994cfb14d5a3e01895e27cb6a309dd891f584aef797cc92cfc",
+          "origin": [
+            10395,
+            11,
+            -975
+          ],
+          "turns": 0
+        },
+        {
+          "canonicalId": "r1:bathhouse:desert:medium:001",
+          "sourceVersion": "819f017cbe1057b9b16bc9d2eabd2072f72cdbd9a126a8294f90ef02550319f0",
+          "origin": [
+            10371,
+            10,
+            -972
+          ],
+          "turns": 0
+        },
+        {
+          "canonicalId": "r1:house:desert:large:013",
+          "sourceVersion": "84804de0a1a0978e241d8e4c8db3a0899211882ad4944092f63e09f3c2b5870d",
+          "origin": [
+            10213,
+            11,
+            -939
+          ],
+          "turns": 1
+        },
+        {
+          "canonicalId": "r1:house:desert:large:001",
+          "sourceVersion": "035a6ef0229702bde554376cb05ff06402f1fc2efcfaf94068c3fac5e41f6014",
+          "origin": [
+            10147,
+            9,
+            -1119
+          ],
+          "turns": 1
+        },
+        {
+          "canonicalId": "r1:house:desert:medium:010",
+          "sourceVersion": "36770197b6debcb95140b6f3c8c6b39d0031c56874f15b0a5435be211e6ce2fc",
+          "origin": [
+            10384,
+            12,
+            -1217
+          ],
+          "turns": 0
+        },
+        {
+          "canonicalId": "r1:house:desert:medium:014",
+          "sourceVersion": "30803a4ee222d920a6478970ff142489fc2ad710215da89616ba6ce1b6aed978",
+          "origin": [
+            10224,
+            13,
+            -1215
+          ],
+          "turns": 0
+        },
+        {
+          "canonicalId": "r1:house:desert:large:012",
+          "sourceVersion": "68e2e9f4a419a93f9984f5469b1872deac1732d3e188a0668919ade3e9502c89",
+          "origin": [
+            10313,
+            12,
+            -1160
+          ],
+          "turns": 1
+        },
+        {
+          "canonicalId": "r2:bookshop:desert:medium:04",
+          "sourceVersion": "dbe37159a5fe73dd0833c60b169f5e7d680533f0f1a63fb29b6f3ad411f7be27",
+          "origin": [
+            10481,
+            11,
+            -1030
+          ],
+          "turns": 0
+        },
+        {
+          "canonicalId": "r1:house:desert:medium:011",
+          "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+          "origin": [
+            10394,
+            13,
+            -815
+          ],
+          "turns": 2
+        },
+        {
+          "canonicalId": "r1:house:desert:medium:019",
+          "sourceVersion": "d2d49f26517d9c94aa7b74225de49e63c9963f437924bbd2514b3a997904ee0b",
+          "origin": [
+            10168,
+            11,
+            -901
+          ],
+          "turns": 0
+        },
+        {
+          "canonicalId": "r1:house:desert:medium:015",
+          "sourceVersion": "b256f2e8b47e266823c8c33e2ceec5c7d4c23a42524473cb0745fb31105744e2",
+          "origin": [
+            10412,
+            10,
+            -1061
+          ],
+          "turns": 1
+        },
+        {
+          "canonicalId": "r1:house:desert:medium:018",
+          "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+          "origin": [
+            10099,
+            10,
+            -1024
+          ],
+          "turns": 3
+        },
+        {
+          "canonicalId": "r1:house:desert:large:014",
+          "sourceVersion": "ccf35219cc0a4e18aee71b75cb6ae6b35118b59244d4839581da7ee7869c1756",
+          "origin": [
+            10472,
+            11,
+            -940
+          ],
+          "turns": 1
+        },
+        {
+          "canonicalId": "r1:house:desert:large:018",
+          "sourceVersion": "cb08671cb1d2b7a4a6254c19eb2da2b080e64bf9c94d5f1eee1586ca2fc76b8e",
+          "origin": [
+            10209,
+            11,
+            -1059
+          ],
+          "turns": 1
+        },
+        {
+          "canonicalId": "r2:temple:desert:medium:04",
+          "sourceVersion": "ffd45cc0a978f879c9009ff5a78a1ccf072fe60b7b1f2e101142c9b5fe62a637",
+          "origin": [
+            10170,
+            11,
+            -1031
+          ],
+          "turns": 0
+        },
+        {
+          "canonicalId": "r1:house:desert:large:017",
+          "sourceVersion": "e3477dacadd0066d64e8d6c7dc6b87ea7fa4b8ea48f96f0e77abd4823e360029",
+          "origin": [
+            10637,
+            12,
+            -931
+          ],
+          "turns": 1
+        }
+      ],
+      "roadCells": 2081,
+      "exactBeforeImageSha256": "0bfc7d1510eaebb464b31e7391009deadff5890dc8db1d23bbb0a621fb1f0966",
+      "exactPlacementAfterImageSha256": "fd5ef3e5d6de595681ee037a943dc3780927b647b92f4d9e3ffac1015a1651b6",
+      "exactRoadAfterImageSha256": "70839167f1beafdcc1f2727968cbd6fa9c8fc6066144450546b812d51ddfbb5f",
+      "owners": {
+        "base": {
+          "placement": {
+            "observed": true,
+            "before": 0,
+            "after": 147787,
+            "added": 147787,
+            "changed": 0,
+            "removed": 0,
+            "deltaSha256": "eaafd0ca61456349eed722955e77ad7a5e0daad68beb88294e6ca8e3d3312e63"
+          },
+          "paving": {
+            "observed": true,
+            "before": 147787,
+            "after": 149868,
+            "added": 2081,
+            "changed": 0,
+            "removed": 0,
+            "deltaSha256": "6c48ef98789f1d2970230388450b059817d27e8f3414d870b78bfe751dd7bc96"
+          },
+          "full": {
+            "observed": true,
+            "before": 0,
+            "after": 149868,
+            "added": 149868,
+            "changed": 0,
+            "removed": 0,
+            "deltaSha256": "f8681fa195bc956d792e5f42e98e1f1be6048e3830f22aa8fa4180da6058edb5"
+          },
+          "primaryHashes": [
+            "9e72811eee14798f153a398e15b08f89d8a2c6a2d18228f6949e9c112a44cc18",
+            "2b309a43a1dc650785b08a3442eba625b56e7d8914e5da903d00984c2b6dcd5b",
+            "b61984d394e61c50176d145d314e472a1280ce2888251cdf82338e76d94d5148"
+          ],
+          "historyHashes": [
+            "9511ab3a9c8a9d1b47298cedaee4cbea59b33ddc1897d07c196c37c776063234",
+            "e451914a8475821b0d1c316ce6d3e4a6f413ad606812ba4ca16e15888965e32c",
+            "6b3c3c9f8fe1032f151f6e04d6292fa22093556efa3a0d34a6a4bf7b136d458b"
+          ]
+        },
+        "pack2": {
+          "placement": {
+            "observed": true,
+            "before": 0,
+            "after": 432,
+            "added": 432,
+            "changed": 0,
+            "removed": 0,
+            "deltaSha256": "0b0fc0b73b64759c8ce1b103d68323425fec72b3008f972c0787ea707419a493"
+          },
+          "paving": {
+            "observed": true,
+            "before": 432,
+            "after": 2513,
+            "added": 2081,
+            "changed": 0,
+            "removed": 0,
+            "deltaSha256": "a1ff9d49a7a02cbdaaee8fabbe793b91ea851ecaf625c878cd5af0b3ffab7c33"
+          },
+          "full": {
+            "observed": true,
+            "before": 0,
+            "after": 2513,
+            "added": 2513,
+            "changed": 0,
+            "removed": 0,
+            "deltaSha256": "20d31e33fd9eefd6643b0acfa54f7f4afcde52327945e6f98a65747e96ffa81b"
+          },
+          "primaryHashes": [
+            null,
+            "d4a9cd1bcbe25f42d030b6cbdb5ed65138ae0830a462c24416745038826e03e1",
+            "ec7b6df9eb6bfe1c9f4e7eb9fbe487659817d4528d1deafdb4b548a5b5964c92"
+          ],
+          "historyHashes": [
+            "fe44a8cccd89edae70b54c5e58399979bd7d8b12643a8396ad62d089a781b692",
+            "5fe188066099f20ef68735d670ffab1c50189ffc8b81dea57af9ba276b738c28",
+            "289cd792531324dc45bcddf2f821105f617c5876dc06aafb74fb77c553df9a2e"
+          ]
+        },
+        "manual14": {
+          "placement": {
+            "observed": true,
+            "before": 0,
+            "after": 1148,
+            "added": 1148,
+            "changed": 0,
+            "removed": 0,
+            "deltaSha256": "9ca0ffea592a2e65488baa354adc212b5a1180053d6765c01d7f938674cc5df2"
+          },
+          "paving": {
+            "observed": true,
+            "before": 1148,
+            "after": 1148,
+            "added": 0,
+            "changed": 0,
+            "removed": 0,
+            "deltaSha256": "0abd1b6882f105b36a8589d4a6932d93a6488d708e6a7627861bce7db7978aca"
+          },
+          "full": {
+            "observed": true,
+            "before": 0,
+            "after": 1148,
+            "added": 1148,
+            "changed": 0,
+            "removed": 0,
+            "deltaSha256": "9ca0ffea592a2e65488baa354adc212b5a1180053d6765c01d7f938674cc5df2"
+          },
+          "primaryHashes": [
+            null,
+            "70aacab15a09811e4bad964a2ee482c93ddbcd35b2536e91fc6c4ba95cd3ffa8",
+            "70aacab15a09811e4bad964a2ee482c93ddbcd35b2536e91fc6c4ba95cd3ffa8"
+          ],
+          "historyHashes": [
+            "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738",
+            "31a37daef29671e9fd79e1aaf9661a21ef443d5877ca03b2d254830e935542f7",
+            "31a37daef29671e9fd79e1aaf9661a21ef443d5877ca03b2d254830e935542f7"
+          ]
+        },
+        "pack3": {
+          "placement": {
+            "observed": true,
+            "before": 0,
+            "after": 583,
+            "added": 583,
+            "changed": 0,
+            "removed": 0,
+            "deltaSha256": "236b1b8c949da5878212bff22d8c41a3d4dbca51947a328008517992f58a6d2d"
+          },
+          "paving": {
+            "observed": true,
+            "before": 583,
+            "after": 583,
+            "added": 0,
+            "changed": 0,
+            "removed": 0,
+            "deltaSha256": "0abd1b6882f105b36a8589d4a6932d93a6488d708e6a7627861bce7db7978aca"
+          },
+          "full": {
+            "observed": true,
+            "before": 0,
+            "after": 583,
+            "added": 583,
+            "changed": 0,
+            "removed": 0,
+            "deltaSha256": "236b1b8c949da5878212bff22d8c41a3d4dbca51947a328008517992f58a6d2d"
+          },
+          "primaryHashes": [
+            null,
+            "0cd6eefa5ddab316cd71fa6f327202c6b6bcdf4a409319a9b0895a01b424cf02",
+            "0cd6eefa5ddab316cd71fa6f327202c6b6bcdf4a409319a9b0895a01b424cf02"
+          ],
+          "historyHashes": [
+            "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738",
+            "64509579c34b3e0ba24569013d3201820e2f4f1f0afe33ea9d129902303992ce",
+            "64509579c34b3e0ba24569013d3201820e2f4f1f0afe33ea9d129902303992ce"
+          ]
+        },
+        "pack5": {
+          "placement": {
+            "observed": true,
+            "before": 0,
+            "after": 329,
+            "added": 329,
+            "changed": 0,
+            "removed": 0,
+            "deltaSha256": "95b7bb615422ce7412c32b987d8c19862f5d00dd201368cae2d110da5506bd07"
+          },
+          "paving": {
+            "observed": true,
+            "before": 329,
+            "after": 329,
+            "added": 0,
+            "changed": 0,
+            "removed": 0,
+            "deltaSha256": "0abd1b6882f105b36a8589d4a6932d93a6488d708e6a7627861bce7db7978aca"
+          },
+          "full": {
+            "observed": true,
+            "before": 0,
+            "after": 329,
+            "added": 329,
+            "changed": 0,
+            "removed": 0,
+            "deltaSha256": "95b7bb615422ce7412c32b987d8c19862f5d00dd201368cae2d110da5506bd07"
+          },
+          "primaryHashes": [
+            null,
+            "0f6c54eacea3f5214bda0c0059aac8688389611c2182907554f4dbf4b5818a2b",
+            "0f6c54eacea3f5214bda0c0059aac8688389611c2182907554f4dbf4b5818a2b"
+          ],
+          "historyHashes": [
+            "fe44a8cccd89edae70b54c5e58399979bd7d8b12643a8396ad62d089a781b692",
+            "6ff272f33a01dcfdc6bdfffa8fc8bdd3cce481318ba66c74cf8d4b27786f922d",
+            "6ff272f33a01dcfdc6bdfffa8fc8bdd3cce481318ba66c74cf8d4b27786f922d"
+          ]
+        }
+      },
+      "terrain": {
+        "placement": {
+          "rows": 147787,
+          "deltaSha256": "3656514671fb995b46b6503c7587948b12f4fc49cfb0d67a31b484a25e248fd4",
+          "runs": 16946,
+          "packedRunsSha256": "db2009887f218ebf6c74b60df1fc4b90a4cfe0bd3236e47c1e2f8d048c5576b4",
+          "rawBytes": 2724450
+        },
+        "paving": {
+          "rows": 2081,
+          "deltaSha256": "c81aca6eb90fee29401827d1803fc9e71d7e8cb4c56b98e362e73a1070c8f0b5",
+          "runs": 18082,
+          "packedRunsSha256": "5a7663fdf1cfd95300af57811531a3e430eb2c40e7b4a2fd9d6894c6f740723b",
+          "rawBytes": 2761381
+        },
+        "full": {
+          "rows": 149868,
+          "deltaSha256": "5229429503793d05439d94e930644eb15c4166ce3c4e8f0f03c3ed5bc78a331a",
+          "runs": 18082,
+          "packedRunsSha256": "5a7663fdf1cfd95300af57811531a3e430eb2c40e7b4a2fd9d6894c6f740723b",
+          "rawBytes": 2761381
+        }
+      },
+      "exactRoadPack2StatesAndBaseAir": true,
+      "footprint": {
+        "bounds": [
+          10094,
+          -1222,
+          10688,
+          -775
+        ],
+        "columns": 22664,
+        "byOwner": {
+          "base": {
+            "columns": 22664,
+            "bounds": [
+              10094,
+              -1222,
+              10688,
+              -775
+            ]
+          },
+          "pack2": {
+            "columns": 2295,
+            "bounds": [
+              10094,
+              -1222,
+              10688,
+              -775
+            ]
+          },
+          "manual14": {
+            "columns": 719,
+            "bounds": [
+              10100,
+              -1216,
+              10682,
+              -778
+            ]
+          },
+          "pack3": {
+            "columns": 561,
+            "bounds": [
+              10295,
+              -1001,
+              10361,
+              -952
+            ]
+          },
+          "pack5": {
+            "columns": 140,
+            "bounds": [
+              10120,
+              -1200,
+              10647,
+              -803
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "Second Desert Town",
+      "scope": {
+        "site": "civ:surface-v1:1775983142:-2:-2",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v56"
+      },
+      "archive": "ordinary-second-desert-town-v1108-native-stages.json.gz",
+      "archiveSha256": "4292f395a9b5dba602671a2b883eb5eadb33c5c991031c93eac2e83b1fac4c75",
+      "placementSha256": "b21789b0c0973018a714a52422e0fdc59632643be8c18b18726a33626d8e7110",
+      "pavedSha256": "6dd11b16235c4e902f6bf45274f871afb1081cfce2f9ab077a2d469c6bcd5f9e",
+      "plots": [
+        {
+          "canonicalId": "r1:house:desert:medium:010",
+          "sourceVersion": "36770197b6debcb95140b6f3c8c6b39d0031c56874f15b0a5435be211e6ce2fc",
+          "origin": [
+            -1127,
+            13,
+            -1183
+          ],
+          "turns": 0
+        },
+        {
+          "canonicalId": "r2:market-square:desert:medium:04",
+          "sourceVersion": "24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38",
+          "origin": [
+            -1075,
+            11,
+            -1151
+          ],
+          "turns": 2
+        },
+        {
+          "canonicalId": "r1:inn:desert:small:003",
+          "sourceVersion": "11266ba0d7921545e0c7caf0a5ed0b17307784a3ae0ad364fb604d0ef85a8152",
+          "origin": [
+            -988,
+            15,
+            -1203
+          ],
+          "turns": 0
+        },
+        {
+          "canonicalId": "r3:lumberyard:desert:small:1",
+          "sourceVersion": "51ea72d02a87ddbd20e283b8602f95780c22e606c22c2249f1e211e0c24877c6",
+          "origin": [
+            -1216,
+            12,
+            -1202
+          ],
+          "turns": 0
+        },
+        {
+          "canonicalId": "r2:butcher:desert:small:01",
+          "sourceVersion": "dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b",
+          "origin": [
+            -1254,
+            11,
+            -1184
+          ],
+          "turns": 1
+        },
+        {
+          "canonicalId": "r1:house:desert:medium:015",
+          "sourceVersion": "b256f2e8b47e266823c8c33e2ceec5c7d4c23a42524473cb0745fb31105744e2",
+          "origin": [
+            -1169,
+            13,
+            -1229
+          ],
+          "turns": 1
+        },
+        {
+          "canonicalId": "r1:house:desert:large:013",
+          "sourceVersion": "84804de0a1a0978e241d8e4c8db3a0899211882ad4944092f63e09f3c2b5870d",
+          "origin": [
+            -1230,
+            11,
+            -1287
+          ],
+          "turns": 1
+        },
+        {
+          "canonicalId": "r1:house:desert:medium:011",
+          "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+          "origin": [
+            -1035,
+            10,
+            -1174
+          ],
+          "turns": 2
+        },
+        {
+          "canonicalId": "r1:house:desert:medium:018",
+          "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+          "origin": [
+            -1268,
+            11,
+            -1322
+          ],
+          "turns": 3
+        },
+        {
+          "canonicalId": "r1:house:desert:small:015",
+          "sourceVersion": "691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78",
+          "origin": [
+            -1288,
+            8,
+            -1214
+          ],
+          "turns": 3
+        },
+        {
+          "canonicalId": "r1:house:desert:small:012",
+          "sourceVersion": "215f985769bf82253eee01497b30eaf9b7128a139a78c52af6d0be8adfbd0e33",
+          "origin": [
+            -1097,
+            12,
+            -1102
+          ],
+          "turns": 3
+        },
+        {
+          "canonicalId": "r1:house:desert:small:020",
+          "sourceVersion": "4b784c3528db519bccafcdea5e6b3e2317c723fb1cd8f8c3fbda56fbac76f751",
+          "origin": [
+            -1196,
+            10,
+            -1048
+          ],
+          "turns": 0
+        },
+        {
+          "canonicalId": "r1:house:desert:small:016",
+          "sourceVersion": "79e083fd2342bf54a9c97452cbe8b031ac0e837e9d75b2662b1ddae211e7aef9",
+          "origin": [
+            -1112,
+            10,
+            -1239
+          ],
+          "turns": 1
+        },
+        {
+          "canonicalId": "r1:house:desert:medium:014",
+          "sourceVersion": "30803a4ee222d920a6478970ff142489fc2ad710215da89616ba6ce1b6aed978",
+          "origin": [
+            -1119,
+            14,
+            -1057
+          ],
+          "turns": 0
+        }
+      ],
+      "roadCells": 1052,
+      "exactBeforeImageSha256": "58b16f8c71ec2cda92b41efeabc2eab418886315df66d2829d5e02b67e8f4106",
+      "exactPlacementAfterImageSha256": "47156ae7a61d516fb3dd24dbcec11f75b9ab835aa46a72d0b405d086eb7fd50e",
+      "exactRoadAfterImageSha256": "f4338c69298e2e486b6d7544fc13e103d600e5e8f0450959a136aa34545c488b",
+      "owners": {
+        "base": {
+          "placement": {
+            "observed": true,
+            "before": 0,
+            "after": 85930,
+            "added": 85930,
+            "changed": 0,
+            "removed": 0,
+            "deltaSha256": "212af0f04403e0fb3848fbbe6d9a2ee36df5ebcfe3c57b70d79b441dea3803da"
+          },
+          "paving": {
+            "observed": true,
+            "before": 85930,
+            "after": 86982,
+            "added": 1052,
+            "changed": 0,
+            "removed": 0,
+            "deltaSha256": "09faad0012643e3b8857c5a227691e1230e541686c525e119b6ec8d83cba814c"
+          },
+          "full": {
+            "observed": true,
+            "before": 0,
+            "after": 86982,
+            "added": 86982,
+            "changed": 0,
+            "removed": 0,
+            "deltaSha256": "55b1d4b170f7a3435d5fec904ac31d1a30854d76591a1119020b3fae5b6185ab"
+          },
+          "primaryHashes": [
+            "9e72811eee14798f153a398e15b08f89d8a2c6a2d18228f6949e9c112a44cc18",
+            "5eb6d2783a0cbc849bbc226537c1e0af1fae13aca97ea09d33478edd5197d685",
+            "d3623981619754752a83271062b0a9f8657a7372f10998e8f07f1949bd6efe01"
+          ],
+          "historyHashes": [
+            "9511ab3a9c8a9d1b47298cedaee4cbea59b33ddc1897d07c196c37c776063234",
+            "ef8100719c30b85bab7fd747f31fbd3834a2d5253e6be6555bc3fbc5e938c1eb",
+            "8469c3c7fa767795530468cc5aa66ad47a9fa38c005c717b42ab9874a6602117"
+          ]
+        },
+        "pack2": {
+          "placement": {
+            "observed": true,
+            "before": 0,
+            "after": 316,
+            "added": 316,
+            "changed": 0,
+            "removed": 0,
+            "deltaSha256": "1efae4d1bd16694157f17e84e0dbf1a6255d4998bcc23bd3c9e7abf0975ac3f4"
+          },
+          "paving": {
+            "observed": true,
+            "before": 316,
+            "after": 1368,
+            "added": 1052,
+            "changed": 0,
+            "removed": 0,
+            "deltaSha256": "7c26aa569cf778a7ea3a41457312f8ca3fb01bf53eba28584512e5469968e53c"
+          },
+          "full": {
+            "observed": true,
+            "before": 0,
+            "after": 1368,
+            "added": 1368,
+            "changed": 0,
+            "removed": 0,
+            "deltaSha256": "dfd44bdc035f5679aa4f37b82236b8deb4aedf0b6f8ad3ea9014a30e1515a9d3"
+          },
+          "primaryHashes": [
+            null,
+            "e7b36183c8780ec2912e6902fbd4c0729caaf4fe690fa991144e2e2c7109fc7c",
+            "71969d7d5f3ec9fe467f79476b8abbed80143fae004d1229835241ac41735f4c"
+          ],
+          "historyHashes": [
+            "fe44a8cccd89edae70b54c5e58399979bd7d8b12643a8396ad62d089a781b692",
+            "4b9c434c84ff1e75e947141d4bf8946079ce11b531a04fbeabee935dedf299a4",
+            "dbfaf18cc6d03486ae3879058396dda49bdd660cea5bdffb6cf80d6e08d5af1d"
+          ]
+        },
+        "manual14": {
+          "placement": {
+            "observed": true,
+            "before": 0,
+            "after": 987,
+            "added": 987,
+            "changed": 0,
+            "removed": 0,
+            "deltaSha256": "7b41e9168471b022d48b856b7d4e359aec821b646f495ebe27f111a378c5133e"
+          },
+          "paving": {
+            "observed": true,
+            "before": 987,
+            "after": 987,
+            "added": 0,
+            "changed": 0,
+            "removed": 0,
+            "deltaSha256": "0abd1b6882f105b36a8589d4a6932d93a6488d708e6a7627861bce7db7978aca"
+          },
+          "full": {
+            "observed": true,
+            "before": 0,
+            "after": 987,
+            "added": 987,
+            "changed": 0,
+            "removed": 0,
+            "deltaSha256": "7b41e9168471b022d48b856b7d4e359aec821b646f495ebe27f111a378c5133e"
+          },
+          "primaryHashes": [
+            null,
+            "78347154f3d2d6cf4061c55f43058b2cec6d5139d06fc4074827ce4b7d78931a",
+            "78347154f3d2d6cf4061c55f43058b2cec6d5139d06fc4074827ce4b7d78931a"
+          ],
+          "historyHashes": [
+            "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738",
+            "1494a6a2747659d9ff504ff170adb76111fff046f3524d188e6d5f640b8a9707",
+            "1494a6a2747659d9ff504ff170adb76111fff046f3524d188e6d5f640b8a9707"
+          ]
+        },
+        "pack3": {
+          "placement": {
+            "observed": false
+          },
+          "paving": {
+            "observed": false
+          },
+          "full": {
+            "observed": false
+          },
+          "primaryHashes": [
+            null,
+            null,
+            null
+          ],
+          "historyHashes": [
+            null,
+            null,
+            null
+          ]
+        },
+        "pack5": {
+          "placement": {
+            "observed": true,
+            "before": 0,
+            "after": 719,
+            "added": 719,
+            "changed": 0,
+            "removed": 0,
+            "deltaSha256": "2a055c3b81f67c0db79641a6a95b8e2270600cd530cf2c95ea36a24f561c857d"
+          },
+          "paving": {
+            "observed": true,
+            "before": 719,
+            "after": 719,
+            "added": 0,
+            "changed": 0,
+            "removed": 0,
+            "deltaSha256": "0abd1b6882f105b36a8589d4a6932d93a6488d708e6a7627861bce7db7978aca"
+          },
+          "full": {
+            "observed": true,
+            "before": 0,
+            "after": 719,
+            "added": 719,
+            "changed": 0,
+            "removed": 0,
+            "deltaSha256": "2a055c3b81f67c0db79641a6a95b8e2270600cd530cf2c95ea36a24f561c857d"
+          },
+          "primaryHashes": [
+            null,
+            "20cc021a0fa732d44ac9c11e734d34cb7f41fa1ab9b56ec6065e42094bd46db1",
+            "20cc021a0fa732d44ac9c11e734d34cb7f41fa1ab9b56ec6065e42094bd46db1"
+          ],
+          "historyHashes": [
+            "fe44a8cccd89edae70b54c5e58399979bd7d8b12643a8396ad62d089a781b692",
+            "63bdb1c8bb3e47f1c6f9013cecce64b1112360a28bc32c3577b36e00d8971866",
+            "63bdb1c8bb3e47f1c6f9013cecce64b1112360a28bc32c3577b36e00d8971866"
+          ]
+        }
+      },
+      "terrain": {
+        "placement": {
+          "rows": 85930,
+          "deltaSha256": "54104b9ee45f027c92d3ef9ee31a2ed0a8041cc7d7419324599d3119d125005c",
+          "runs": 10024,
+          "packedRunsSha256": "fbe776298dcd713e5da91cda954343a12ea82e631f34043ac1b5f5ff8d16031e",
+          "rawBytes": 1615974
+        },
+        "paving": {
+          "rows": 1052,
+          "deltaSha256": "c9285031f4bb02aea15a912c3bbc6cfc35f65c980b8ae5717a99da82e12c924a",
+          "runs": 10709,
+          "packedRunsSha256": "684e678d764f7ed2bf7b314c84d1a7e403e0460967f649c66f8cd137d6e62141",
+          "rawBytes": 1635054
+        },
+        "full": {
+          "rows": 86982,
+          "deltaSha256": "bc3506ae939d908dede61b95e3cbb65a5bfd9a89fb9aaaec6b3a29779cf61c7f",
+          "runs": 10709,
+          "packedRunsSha256": "684e678d764f7ed2bf7b314c84d1a7e403e0460967f649c66f8cd137d6e62141",
+          "rawBytes": 1635054
+        }
+      },
+      "exactRoadPack2StatesAndBaseAir": true,
+      "footprint": {
+        "bounds": [
+          -1293,
+          -1322,
+          -950,
+          -1021
+        ],
+        "columns": 13279,
+        "byOwner": {
+          "base": {
+            "columns": 13279,
+            "bounds": [
+              -1293,
+              -1322,
+              -950,
+              -1021
+            ]
+          },
+          "pack2": {
+            "columns": 1203,
+            "bounds": [
+              -1293,
+              -1315,
+              -954,
+              -1026
+            ]
+          },
+          "manual14": {
+            "columns": 486,
+            "bounds": [
+              -1287,
+              -1321,
+              -951,
+              -1022
+            ]
+          },
+          "pack5": {
+            "columns": 256,
+            "bounds": [
+              -1268,
+              -1315,
+              -967,
+              -1022
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "elapsedMilliseconds": 2793
+}

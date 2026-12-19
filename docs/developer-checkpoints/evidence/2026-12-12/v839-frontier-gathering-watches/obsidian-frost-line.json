@@ -1,0 +1,81 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v117-obsidian-frost-line",
+  "scenario": "veilreach:event:obsidian-frost-line",
+  "errors": [],
+  "groundedStartStaging": true,
+  "waypoints": [],
+  "build": "20261212-frontier-gather-watches-rc1",
+  "stage": "complete",
+  "beforeWatch": {
+    "revision": 8,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "harvest:mining:frost-line-tin",
+      "attemptId": "frost-line-tin:544:147:513:1",
+      "sourceRevision": "8",
+      "expectedRevision": 7,
+      "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v117-obsidian-frost-line\",\"actor\":\"civ-builder\",\"attempt\":\"frost-line-tin:544:147:513:1\",\"source\":\"harvest:mining:frost-line-tin\",\"kind\":\"mining\",\"cell\":[544,147,513],\"expectedRevision\":8,\"outcome\":\"mining-request\"},\"time\":1797107006485}"
+    },
+    "claim": "frost-line-tin:544:147:513:1",
+    "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[544,147,513],\"itemId\":\"artifice:material:frontier-frost-line-tin\",\"quantity\":1}"
+  },
+  "outsideIntervalRefused": true,
+  "previousGatheringRefused": true,
+  "newGathering": {
+    "revision": 9,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "harvest:mining:frost-line-tin",
+      "attemptId": "frost-line-tin:544:147:519:1",
+      "sourceRevision": "1",
+      "expectedRevision": 8,
+      "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v117-obsidian-frost-line\",\"actor\":\"civ-builder\",\"attempt\":\"frost-line-tin:544:147:519:1\",\"source\":\"harvest:mining:frost-line-tin\",\"kind\":\"mining\",\"cell\":[544,147,519],\"expectedRevision\":1,\"outcome\":\"mining-request\"},\"time\":1797108050637}"
+    },
+    "claim": "frost-line-tin:544:147:519:1",
+    "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[544,147,519],\"itemId\":\"artifice:material:frontier-frost-line-tin\",\"quantity\":1}"
+  },
+  "pass": true,
+  "completion": {
+    "open": {
+      "mode": "survival",
+      "id": "veilreach:event:obsidian-frost-line:1",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v117-obsidian-frost-line",
+        "generation": "celestial-frontier-botany-obsidian-steps-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 1,
+      "kind": "frontier-site-visited",
+      "sourceRef": "veilreach:island:steps-first-riser",
+      "committedMs": 1797108042353,
+      "phaseMs": 315107
+    },
+    "finish": {
+      "mode": "survival",
+      "id": "veilreach:event:obsidian-frost-line:2",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v117-obsidian-frost-line",
+        "generation": "celestial-frontier-botany-obsidian-steps-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 2,
+      "kind": "frontier-mineral-acquired",
+      "sourceRef": "veilreach:resource:frost-line-tin",
+      "committedMs": 1797108051164,
+      "phaseMs": 323918
+    },
+    "recognition": "Verified an unedited tin exposure on the first Obsidian riser."
+  },
+  "proof": {
+    "resourceId": "veilreach:resource:frost-line-tin",
+    "revision": 9,
+    "claim": "frost-line-tin:544:147:519:1",
+    "takenAt": 1797108050637
+  },
+  "badge": null,
+  "exactOfflineRecovery": true,
+  "priorSavePreserved": true
+}

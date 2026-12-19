@@ -1,0 +1,93 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 130,
+  "newlyAdmitted": 2,
+  "entries": [
+    {
+      "canonicalId": "r2:bookshop:desert:medium:04",
+      "sourceVersion": "dbe37159a5fe73dd0833c60b169f5e7d680533f0f1a63fb29b6f3ad411f7be27",
+      "classes": [
+        "city"
+      ],
+      "turns": 0,
+      "item": "artifice:material:desert-travel-volume",
+      "role": "bookseller",
+      "native": "sha256:c90f35c5d4137299338e09b2c0a9a8f7616e8a3aae98870370149e3793f9ae22#r2:bookshop:desert:medium:04",
+      "originalPlacement": {
+        "site": "civ:surface-v1:1467945716:3:-1",
+        "origin": [
+          2674,
+          11,
+          -300
+        ],
+        "turns": 0,
+        "stage": "195c0e9bf1fdaebac4b604e09d048f522c497d85d010296d29d2003703661714",
+        "native": "sha256:c90f35c5d4137299338e09b2c0a9a8f7616e8a3aae98870370149e3793f9ae22#r2:bookshop:desert:medium:04"
+      },
+      "additionalPlacements": [
+        {
+          "site": "civ:surface-v1:1417612859:0:-4",
+          "origin": [
+            368,
+            11,
+            -2756
+          ],
+          "turns": 0,
+          "stage": "70e3634cded6160b219df0cf6faaf73d7e22466e746a0c24651c2f92cbdb3f48",
+          "native": "sha256:927546c1424284972e1e33ffa979b374a106992af052104a187c54843d989390#r2:bookshop:desert:medium:04"
+        }
+      ],
+      "functional": "sha256:0eb8250316d055aa2d578b0f785cf5ce975f5ee19681b9cbe3d46a767934678d#r2:bookshop:desert:medium:04",
+      "originalVisual": "sha256:68713f5080c1c696ddb0666a560b20ebda32ee41acb461fc375762cc799cefae#r2:bookshop:desert:medium:04",
+      "source": {
+        "path": "src/building-pool/unified/bookshops-and-butchers.mjs",
+        "blob": "d9c2822788cbbf5d257e7ef9d3f4530d6cb58797"
+      },
+      "placementContractSha256": "6aa4097e0745f733788681fc420101b0bfdf36bd2bbd42793b97d28b55667c67"
+    },
+    {
+      "canonicalId": "r2:jeweler:desert:medium:04",
+      "sourceVersion": "06f39e12bcbcbdfbc50613758d4cf6001bdbec6f12ec7354ae4d7cd1454d3463",
+      "classes": [
+        "city"
+      ],
+      "turns": 0,
+      "item": "artifice:material:desert-bead-strand",
+      "role": "jeweler",
+      "native": "sha256:927546c1424284972e1e33ffa979b374a106992af052104a187c54843d989390#r2:jeweler:desert:medium:04",
+      "originalPlacement": {
+        "site": "civ:surface-v1:1417612859:0:-4",
+        "origin": [
+          384,
+          10,
+          -2685
+        ],
+        "turns": 0,
+        "stage": "aeaf45406491725d15fe78f7e38631948f45976eafb619b4c73b79e9265aa24d",
+        "native": "sha256:927546c1424284972e1e33ffa979b374a106992af052104a187c54843d989390#r2:jeweler:desert:medium:04"
+      },
+      "additionalPlacements": [
+        {
+          "site": "civ:surface-v1:1467945716:3:-1",
+          "origin": [
+            2718,
+            10,
+            -333
+          ],
+          "turns": 0,
+          "stage": "4bcd2aeb373ba5cae937b8605b6f121fee405127f4a669251b24d7f7e2510e97",
+          "native": "sha256:c90f35c5d4137299338e09b2c0a9a8f7616e8a3aae98870370149e3793f9ae22#r2:jeweler:desert:medium:04"
+        }
+      ],
+      "functional": "sha256:4deef45d332b56c282b9d0d1a7ccc5b08e782110d495b8a918112f4eecc1d7f4#r2:jeweler:desert:medium:04",
+      "originalVisual": "sha256:68713f5080c1c696ddb0666a560b20ebda32ee41acb461fc375762cc799cefae#r2:bookshop:desert:medium:04",
+      "source": {
+        "path": "src/building-pool/unified/regional-jewelers.mjs",
+        "blob": "2885b5cdc8a744b58a5d7da7b533dd4dccbe8fb5"
+      },
+      "placementContractSha256": "471057274cfcd71e09f9206435cdc95efaa311e86711223e9700957a96632a11"
+    }
+  ]
+}

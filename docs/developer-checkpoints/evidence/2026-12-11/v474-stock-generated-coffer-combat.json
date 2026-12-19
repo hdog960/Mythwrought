@@ -1,0 +1,143 @@
+{
+  "release": "20261211-generated-mimic-coffer-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 27070,
+  "generator": "mythwrought-world-ascension-v48",
+  "dungeon": {
+    "id": "fd:v1:27070:0:0",
+    "graph": "fd1:0701de8335bcb132",
+    "entrance": [
+      782,
+      -149,
+      124
+    ],
+    "hub": [
+      812,
+      -149,
+      124
+    ],
+    "socket": [
+      771,
+      -149,
+      124
+    ],
+    "theme": "eternal-catacombs",
+    "architecture": 6,
+    "closedGates": 20
+  },
+  "prepared": {
+    "frames": 2774,
+    "revision": 3,
+    "rooms": [
+      "r0.0",
+      "r0.1",
+      "r0.6"
+    ],
+    "openDoors": [],
+    "coffer": {
+      "id": "mimic-chest:r0.6",
+      "roomId": "r0.6",
+      "approach": [
+        839,
+        -149,
+        126
+      ],
+      "socket": [
+        839.5,
+        -149,
+        124.5
+      ]
+    }
+  },
+  "disguise": {
+    "id": "mimic-chest:r0.6",
+    "species": {
+      "id": "fd-deception:closed-coffer",
+      "body": {
+        "height": 0.7474999999999999
+      }
+    },
+    "position": [
+      839.5,
+      -149,
+      124.5
+    ],
+    "yaw": 0,
+    "velocity": [
+      0,
+      0,
+      0
+    ],
+    "state": "idle",
+    "visual": ""
+  },
+  "actor": {
+    "id": "fd:v1:27070:0:0/fd1:0701de8335bcb132/encounter:mimic-chest:r0.6:member:0",
+    "encounterId": "encounter:mimic-chest:r0.6",
+    "actor": {
+      "position": [
+        839.5,
+        -149,
+        124.5
+      ],
+      "health": 42,
+      "state": "idle",
+      "height": 1.15,
+      "grounded": true,
+      "motionMode": "walk"
+    },
+    "visible": true
+  },
+  "admission": {
+    "kind": "dungeon-mimic-chest-admitted",
+    "record": {
+      "id": "mimic-chest:r0.6",
+      "checkpoint": "{\"binding\":\"[{\\\"seed\\\":27070,\\\"profile\\\":\\\"mythwrought-world-ascension-v48\\\",\\\"sourceVersion\\\":\\\"fd-v48-generated-site-r1\\\",\\\"dungeonId\\\":\\\"fd:v1:27070:0:0\\\",\\\"layoutVersion\\\":1,\\\"layoutDigest\\\":\\\"fd1:0701de8335bcb132\\\"},\\\"mimic-chest:r0.6\\\",\\\"mimic-chest\\\",\\\"fd-species:dungeon-mimic\\\",{\\\"center\\\":[839.5,-149,124.5],\\\"air\\\":[[838,-149,123],[838,-148,123],[838,-149,124],[838,-148,124],[838,-149,125],[838,-148,125],[839,-149,123],[839,-148,123],[839,-149,124],[839,-148,124],[839,-149,125],[839,-148,125],[840,-149,123],[840,-148,123],[840,-149,124],[840,-148,124],[840,-149,125],[840,-148,125]],\\\"support\\\":[[838,-150,123],[838,-150,124],[838,-150,125],[839,-150,123],[839,-150,124],[839,-150,125],[840,-150,123],[840,-150,124],[840,-150,125]],\\\"body\\\":[838.98,-149,123.98,840.02,-147.85,125.02]},null,[839,-149,126]]\",\"state\":{\"id\":\"mimic-chest:r0.6\",\"phase\":\"spent\",\"until\":0,\"serial\":1,\"proposal\":null,\"tick\":43}}",
+      "receipt": {
+        "id": "[{\"seed\":27070,\"profile\":\"mythwrought-world-ascension-v48\",\"sourceVersion\":\"fd-v48-generated-site-r1\",\"dungeonId\":\"fd:v1:27070:0:0\",\"layoutVersion\":1,\"layoutDigest\":\"fd1:0701de8335bcb132\"},\"mimic-chest:r0.6\",1,\"admit\"]",
+        "actorId": "[{\"seed\":27070,\"profile\":\"mythwrought-world-ascension-v48\",\"sourceVersion\":\"fd-v48-generated-site-r1\",\"dungeonId\":\"fd:v1:27070:0:0\",\"layoutVersion\":1,\"layoutDigest\":\"fd1:0701de8335bcb132\"},\"mimic-chest:r0.6\",\"actor\"]",
+        "speciesId": "fd-species:dungeon-mimic",
+        "status": "committed",
+        "receiptId": "gi2:4"
+      }
+    }
+  },
+  "combat": {
+    "hits": [
+      34,
+      26,
+      18,
+      10,
+      2,
+      0
+    ],
+    "defeat": {
+      "kind": "dungeon-defeat",
+      "receipt": {
+        "operationId": "[27070,\"mythwrought-world-ascension-v48\",\"fd-v48-generated-site-r1\",\"fd:v1:27070:0:0\",1,\"fd1:0701de8335bcb132\",\"member-defeat\",\"fd:v1:27070:0:0/fd1:0701de8335bcb132/encounter:mimic-chest:r0.6:member:0\"]",
+        "encounterId": "encounter:mimic-chest:r0.6",
+        "status": "committed",
+        "outcome": "defeated",
+        "actorIds": [
+          "fd:v1:27070:0:0/fd1:0701de8335bcb132/encounter:mimic-chest:r0.6:member:0"
+        ],
+        "tick": 1,
+        "receiptId": "gi2:5"
+      }
+    }
+  },
+  "exactOfflineMimicCoffer": true,
+  "unchangedTerrain": true,
+  "startupTimings": [
+    {
+      "phase": "walk the native route to the original coffer",
+      "seed": 27070,
+      "elapsedMs": 26909
+    },
+    {
+      "phase": "reopen the exact terminal Dungeon Mimic receipt offline",
+      "seed": 27070,
+      "elapsedMs": 22166
+    }
+  ]
+}

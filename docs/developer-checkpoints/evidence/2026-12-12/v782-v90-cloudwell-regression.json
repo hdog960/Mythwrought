@@ -1,0 +1,29 @@
+[
+  {
+    "seed": 27206,
+    "generator": "mythwrought-world-ascension-v90-cloudwell-sounding-vault",
+    "source": "celestial-frontier-dungeon-cloudwell-sounding-vault-v1",
+    "slug": "cloudwell-sounding-vault",
+    "groundedTestStaging": true,
+    "errors": [],
+    "build": "20261212-cloudwell-expedition-rc1",
+    "stage": "complete",
+    "award": {
+      "revision": 1,
+      "request": {
+        "actorId": "player:veilreach",
+        "source": "adventure:achievement:claim",
+        "attemptId": "veilreach:achievement:sounding-recovered",
+        "expectedRevision": 0,
+        "sourceRevision": "celestial-frontier-dungeon-cloudwell-sounding-vault-v1:4.6",
+        "evidence": "{\"sourceGeneration\":\"celestial-frontier-dungeon-cloudwell-sounding-vault-v1\",\"dungeonId\":\"veilreach:cloudwell-sounding-vault\",\"puzzle\":{\"revision\":4,\"claim\":\"puzzle:resonance-table/4\"},\"reward\":{\"revision\":6,\"claim\":\"veilreach:cloudwell-sounding-vault:fifth-sounding\"},\"requirements\":[\"celestial-frontier-dungeon-cloudwell-sounding-vault-v1:4\",\"celestial-frontier-dungeon-cloudwell-sounding-vault-v1:6\"]}"
+      },
+      "claim": "veilreach:achievement:sounding-recovered",
+      "outcome": "{\"sourceGeneration\":\"celestial-frontier-dungeon-cloudwell-sounding-vault-v1\",\"dungeonId\":\"veilreach:cloudwell-sounding-vault\",\"puzzle\":{\"revision\":4,\"claim\":\"puzzle:resonance-table/4\"},\"reward\":{\"revision\":6,\"claim\":\"veilreach:cloudwell-sounding-vault:fifth-sounding\"},\"requirements\":[\"celestial-frontier-dungeon-cloudwell-sounding-vault-v1:4\",\"celestial-frontier-dungeon-cloudwell-sounding-vault-v1:6\"]}"
+    },
+    "puzzleRevision": 4,
+    "rewardRevision": 6,
+    "exactOfflineRecovery": true,
+    "priorSavePreserved": true
+  }
+]

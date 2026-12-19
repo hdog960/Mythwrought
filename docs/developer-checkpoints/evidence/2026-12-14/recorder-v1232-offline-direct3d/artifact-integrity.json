@@ -1,0 +1,33 @@
+{
+  "sourceHead": "7416bcf3f20ddc9445894be0ada0406011f085d9",
+  "runnerHead": "ebd06f31bf9c7d2204da892c0f9cc5b95173ee4d",
+  "command": "node tests/gameplay-recorder-browser.mjs --offline --default-gpu",
+  "release": "20261214-library-dungeon-rc1",
+  "manifestSha256": "b3413f97a9ad0a70248864b8b9e25270078502e764f93337161e24e10d392dab",
+  "origin": "http://127.0.0.1:49195/",
+  "runnerSha256": "8510c0c75c633889ed74eb81bc160f46d81ef5c2bd5cdaa3dccec3128446fe06",
+  "recorderSha256": "385200f526c2754ac0e947030f37cc2479bd8c62176225d18a637d8808462931",
+  "reportSha256": "9a8292184ffe1f86d72bfae7819d9d1c04a919c3efbd1cf160867edaedab24b0",
+  "screenshotSha256": "6c119aaf07116669e5190a63907c41676e148909bb4eafc88eea108474ac8013",
+  "browser": "159.0.8154.58",
+  "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "caveat": "The raw runner records its own Git checkout. Served runtime bytes were independently verified against the v1232 implementation.",
+  "shareInvoked": false,
+  "physicalIphone": false,
+  "installedOffline": true,
+  "historicalSavePreserved": true,
+  "files": [
+    {
+      "filename": "real-original-game-three-second.mp4",
+      "sha256": "a96f311df2d38c30c0d78374af85d9b8e63f8fbc3eac5a8934b5977e97df055b",
+      "bytes": 241673,
+      "independentlyDecodedFrameCount": 46
+    },
+    {
+      "filename": "real-original-game-20-second.mp4",
+      "sha256": "e45576a6170f8e1ffa3325fb9e02e5504cac12048ba9a892fd9815cf1bc9d240",
+      "bytes": 2505764,
+      "independentlyDecodedFrameCount": 480
+    }
+  ]
+}

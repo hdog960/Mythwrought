@@ -1,0 +1,15 @@
+# Exact reviewed placement and paving readback
+
+Private stage `20261217-v1372` advances the sealed v1371 commit `0d405f9b5479f68a6c1d0dfd78fd7e26122bbb24`. The Snow y9 bearing proof and the prior Frostmug and Screeledge dispositions remain attached to v1371. Checkpoint 1369's required native, staged browser, landscape browser and aggregate jobs passed on run `50105806519`. The new private seal verifies 1,531 assets with manifest SHA-256 `f410ed054aa866a4ecc0b7c04031a8d549d3eff90b9448fe846232ca2426e842`.
+
+The requested Commerce Saffroncup journal SHA-256 `22c8e1707fd26517e6eb24e10d432a4e11b2f0be938a78ad02600b2574a81be7` was unavailable in the designated handoff. The available archived Eastern Town cold journal is the distinct `bbeac1d5e51b32c76bb13d2b4fb448354cdd81e64e4b98f9907efb9dae9a36fa`. Its qualified site-only scope retains the original proof.
+
+The authenticated compiler reused the exact Brookmere Willowcue v120 witness at seed 180, region `[4,-2]`, origin `[3378,11,-1154]`, turn 2. The admission request remains blocked on ordinary class and placement authority, authored service, Settings Save and disconnected recovery under that ordinary authority. A changed turn required fresh evidence. The compiler spent 433 ms on this three-request comparison and retained six of nine planned role checks. Report SHA-256 `fd4ac12d087ee48a13db3621f6b8bd31a18df26b461cf122a3753f70cdbe43f7`. Existing site-only play and recovery evidence keeps its exact scope.
+
+## Shared receipt read
+
+Reviewed services now read the placement and paving from one validated owner snapshot, then compare the two exact reviewed digests. This reuses the ordinary placement reader's actor, lease, outcome and revision checks. A journal with receipt rows and an empty placement state refuses. The expected placement and paving remain revisions 1 and 2.
+
+The archived Brookmere journal SHA-256 `c35ef356cb27e3b8825321adc0bab8f7129edfc0dfaa76841079ba5b319dce33` returned the same exact pair in 20 comparisons per version through the native IndexedDB adapter. One readback went from two database opens, four read-only transactions and eight store reads to one open, one transaction and two store reads. Before and after reports are `6fb03f2a9c603cee71f7ea70f9074f837e46f28dbbe9a2730e9e5d4b08ee96d2` and `4422611540c559d237fb26f1eba608efbe03f69151dc72cd2fd09be495097788`. Four targeted tests passed using the Duneflute, Garden-Court and Brookmere archived inputs and changed-paving and empty-state controls. The expired lease refused and the input bytes stayed exact. These counts measure receipt I/O.
+
+The separate disposable Chromium comparison reached the IndexedDB open and returned `UnknownError: Internal error` before the archived input was written. This stage has no new installed gameplay, save or cold qualification. No terrain or catalog files changed. General approvals remain 211/1,515 and strict settlements remain 22/150. The next Saffroncup intake depends on the requested exact journal transfer. Brookmere general intake still depends on ordinary placement and service authority.

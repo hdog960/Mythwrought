@@ -1,0 +1,134 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v116-lockwater-closed-loop",
+  "scenario": "veilreach:event:lockwater-closed-loop",
+  "errors": [],
+  "groundedStartStaging": true,
+  "waypoints": [
+    [
+      665,
+      148,
+      633
+    ],
+    [
+      545,
+      151,
+      569
+    ],
+    [
+      605,
+      149,
+      569
+    ],
+    [
+      665,
+      154,
+      569
+    ],
+    [
+      665,
+      148,
+      633
+    ]
+  ],
+  "build": "20261212-frontier-trails-watch-rc1",
+  "stage": "complete",
+  "outsideIntervalRefused": true,
+  "shortcutRefused": true,
+  "lastSpanAloneRefused": true,
+  "originalSpans": 4,
+  "pass": true,
+  "completion": {
+    "open": {
+      "mode": "survival",
+      "id": "veilreach:event:lockwater-closed-loop:1",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v116-lockwater-closed-loop",
+        "generation": "celestial-frontier-lockwater-courts-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 1,
+      "kind": "frontier-site-visited",
+      "sourceRef": "veilreach:island:locks-first-court",
+      "committedMs": 1797106299056,
+      "phaseMs": 675211
+    },
+    "finish": {
+      "mode": "survival",
+      "id": "veilreach:event:lockwater-closed-loop:2",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v116-lockwater-closed-loop",
+        "generation": "celestial-frontier-lockwater-courts-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 2,
+      "kind": "frontier-site-visited",
+      "sourceRef": "veilreach:island:locks-second-court",
+      "committedMs": 1797106377518,
+      "phaseMs": 753673
+    },
+    "recognition": "Reported the far court from the shared sill route."
+  },
+  "proof": {
+    "point": [
+      665,
+      148,
+      633
+    ],
+    "spans": [
+      {
+        "source": "locks-first-court:locks-upper-divider",
+        "kind": "frontier-route-segment-completed",
+        "from": [
+          545,
+          529
+        ],
+        "to": [
+          545,
+          555
+        ]
+      },
+      {
+        "source": "locks-upper-divider:locks-lower-divider",
+        "kind": "frontier-route-segment-completed",
+        "from": [
+          562,
+          569
+        ],
+        "to": [
+          590,
+          569
+        ]
+      },
+      {
+        "source": "locks-lower-divider:locks-buttress",
+        "kind": "frontier-route-segment-completed",
+        "from": [
+          620,
+          569
+        ],
+        "to": [
+          646,
+          569
+        ]
+      },
+      {
+        "source": "locks-buttress:locks-second-court",
+        "kind": "frontier-route-segment-completed",
+        "from": [
+          665,
+          584
+        ],
+        "to": [
+          665,
+          614
+        ]
+      }
+    ]
+  },
+  "badge": null,
+  "exactOfflineRecovery": true,
+  "priorSavePreserved": true
+}

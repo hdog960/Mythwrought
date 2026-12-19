@@ -1,0 +1,68 @@
+{
+  "scope": "One installed original roof offline recovery and controlled raised upper shader replay. Native bounds cover 256 variants and nine indicated sections.",
+  "baselineHead": "eadd1fe232ad87c06dacd63776cc1da8dcd5d9be",
+  "baselineVersion": "20261214-v1234",
+  "baselineManifestSHA256": "ae5f1e7da2ea86ba042d02144facf42c60dedc2401da4c4fb06cc33f488cfdc3",
+  "baselineRelease": "20261214-durable-recovery-rc1",
+  "candidateHead": "653f5ce58ec76527446392e7e0a4cf8014d983d9",
+  "rendererDiffBase": "e6562ce3a2048a52b425ccf2d939a81eb2fd0af7",
+  "manifest": "20261214-v1234929",
+  "manifestSha256": "de25284415e55029a03a62a7652c2ace2603971f708ef64842982457119f2614",
+  "release": "20261214-roofliteral-unverified-rc1",
+  "products": {
+    "src/builder-assets/pack3-runtime.mjs": "3a1c061b9789c05ba95434bf96b65f1f202c5823bd7c7b4337d76176159ebeb3",
+    "src/builder-assets/pack3-roof-compaction.mjs": "2f5de93956a4416b8f97768a6e91b2e1f0e2a3ce0c15ca81824c91d18f58ea79",
+    "src/main.mjs": "84698a73c565e71e1cfd7e0a3b15555fa633b876fa026db55bfcc19113704241"
+  },
+  "shellAssetCount": 1479,
+  "independentNative": {
+    "command": "node --test tests/pack3-literal-roof.test.mjs tests/pack3-runtime-stage.test.mjs tests/pack3-dense-builder-budget.test.mjs tests/pack3-live.test.mjs tests/civ-pack3-placement-owner.test.mjs",
+    "testsPassed": 38,
+    "authoredRoofOrientations": 16,
+    "contactMasks": 16,
+    "roofVariants": 256,
+    "pinnedSectionFixtures": 9,
+    "lowerPackedVertexAndIndexSha256": "f91c8fe4dd97e4d924dc629fa7c8af01084df76de213ddb8adacf9e248d7737a",
+    "mixedFallback": {
+      "vertices": 10650,
+      "indices": 22590,
+      "bytes": 428580,
+      "comparison": "High fallback equals the existing lower layout except elevation"
+    },
+    "noncompactControl": "One original upper tile preserves its exact material and ordered geometry."
+  },
+  "installed": {
+    "browser": "Chrome 159.0.8154.58 with Playwright 1.58.2",
+    "firstReportSha256": "e72adc1e1bcb374f7039c2809672d8ff159ca736df507ba3a57023d86ca1a9f0",
+    "unchangedBounds": {
+      "vertices": 12000,
+      "bytes": 432000,
+      "inputs": 24000
+    },
+    "raisedMeasured": {
+      "vertices": 9054,
+      "bytes": 372048,
+      "inputs": 23052,
+      "priorCompactBytes": 257784,
+      "additionalBytes": 114264,
+      "availableVaryingVectors": 31,
+      "uvError": 0
+    },
+    "views": [
+      {
+        "title": "above-detail",
+        "artPixels": 190337,
+        "silhouette": 0,
+        "aboveTolerance": 0,
+        "maxRgbDelta": 1
+      },
+      {
+        "title": "beneath",
+        "artPixels": 23065,
+        "silhouette": 0,
+        "aboveTolerance": 0,
+        "maxRgbDelta": 0
+      }
+    ]
+  }
+}

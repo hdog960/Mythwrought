@@ -1,0 +1,152 @@
+{
+  "generator": "mythwrought-world-ascension-v72",
+  "seed": 27206,
+  "source": {
+    "kind": "mythwrought-upper-source-profile",
+    "version": 1,
+    "generator": "mythwrought-upper-veilreach-frontier-cloudwell-ring-v1",
+    "sourceVersion": "celestial-frontier-cloudwell-ring-v1",
+    "seed": 27206
+  },
+  "approach": {
+    "x": 480.7,
+    "z": 516.5,
+    "upper": 147.12,
+    "name": "Archipelago Updraft",
+    "lower": 7
+  },
+  "spans": [
+    {
+      "from": "cloudwell-shelf",
+      "to": "cloudwell-terraces",
+      "axis": "x",
+      "across": "z",
+      "start": 509,
+      "stop": 554,
+      "constant": 516,
+      "floor": 146,
+      "endFloor": 146,
+      "gradeStart": 509,
+      "gradeStop": 554,
+      "x": 531,
+      "z": 516,
+      "radius": 24
+    },
+    {
+      "from": "cloudwell-terraces",
+      "to": "cloudwell-crown",
+      "axis": "z",
+      "across": "x",
+      "start": 529,
+      "stop": 563,
+      "constant": 568,
+      "floor": 146,
+      "endFloor": 151,
+      "gradeStart": 529,
+      "gradeStop": 563,
+      "x": 568,
+      "z": 546,
+      "radius": 18
+    },
+    {
+      "from": "cloudwell-crown",
+      "to": "cloudwell-hook",
+      "axis": "x",
+      "across": "z",
+      "start": 505,
+      "stop": 524,
+      "constant": 596,
+      "floor": 143,
+      "endFloor": 151,
+      "gradeStart": 505,
+      "gradeStop": 524,
+      "x": 514,
+      "z": 596,
+      "radius": 11
+    },
+    {
+      "from": "cloudwell-hook",
+      "to": "cloudwell-shelf",
+      "axis": "z",
+      "across": "x",
+      "start": 525,
+      "stop": 586,
+      "constant": 496,
+      "floor": 146,
+      "endFloor": 143,
+      "gradeStart": 525,
+      "gradeStop": 586,
+      "x": 496,
+      "z": 555,
+      "radius": 32
+    }
+  ],
+  "passed": [
+    {
+      "id": "cloudwell-shelf",
+      "x": 496.5182568962039,
+      "z": 516.5,
+      "feet": 146.99999010891386
+    },
+    {
+      "id": "cloudwell-terraces",
+      "x": 568.4878997534312,
+      "z": 516.5,
+      "feet": 146.99999010891386
+    },
+    {
+      "id": "cloudwell-crown",
+      "x": 568.4999972496144,
+      "z": 596.4687496902861,
+      "feet": 152.00070788235135
+    },
+    {
+      "id": "cloudwell-hook",
+      "x": 496.4645857940903,
+      "z": 596.5000128823501,
+      "feet": 143.99999035135914
+    },
+    {
+      "id": "cloudwell-shelf",
+      "x": 496.49998417734236,
+      "z": 516.5312749569941,
+      "feet": 147.00091417948414
+    },
+    {
+      "id": "cloudwell-hook",
+      "x": 496.500000033867,
+      "z": 596.494965433941,
+      "feet": 143.9999906251697
+    },
+    {
+      "id": "cloudwell-crown",
+      "x": 568.5354167014567,
+      "z": 596.4999999150357,
+      "feet": 152.00064589860716
+    },
+    {
+      "id": "cloudwell-terraces",
+      "x": 568.5000158161189,
+      "z": 516.5312601487506,
+      "feet": 146.99999030303974
+    },
+    {
+      "id": "cloudwell-shelf",
+      "x": 496.4646013590931,
+      "z": 516.4999871186017,
+      "feet": 146.99999030303974
+    }
+  ],
+  "returned": {
+    "x": 480.54537516895596,
+    "z": 516.5000002357742,
+    "feet": 7,
+    "yaw": -1.5707953990714325,
+    "onGround": true,
+    "vX": -5e-324,
+    "vY": -6.36550303181977,
+    "vZ": 5e-324,
+    "coyote": 0,
+    "jumpBuffer": 0
+  }
+}

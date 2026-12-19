@@ -1,0 +1,109 @@
+{
+  "release": "20261214-original-desert-shop-catalog-rc1",
+  "errors": [],
+  "catalog": {
+    "checked": [
+      {
+        "canonicalId": "r2:bookshop:desert:medium:04",
+        "sourceVersion": "dbe37159a5fe73dd0833c60b169f5e7d680533f0f1a63fb29b6f3ad411f7be27",
+        "classes": [
+          "city"
+        ],
+        "turns": [
+          0
+        ],
+        "rooms": 0
+      },
+      {
+        "canonicalId": "r2:jeweler:desert:medium:04",
+        "sourceVersion": "06f39e12bcbcbdfbc50613758d4cf6001bdbec6f12ec7354ae4d7cd1454d3463",
+        "classes": [
+          "city"
+        ],
+        "turns": [
+          0
+        ],
+        "rooms": 0
+      }
+    ],
+    "offline": true,
+    "qualifiedVersions": 132,
+    "originalVersions": 3030,
+    "city": {
+      "biome": "desert",
+      "classification": "city",
+      "originalSizes": [
+        20,
+        30
+      ],
+      "minimumResidents": 32,
+      "qualifiedVersions": 27,
+      "uniqueBuildingCapacity": 23,
+      "missingRoles": [],
+      "byCount": [
+        {
+          "count": 20,
+          "possibleBeds": 33,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 21,
+          "possibleBeds": 33,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 22,
+          "possibleBeds": 33,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 23,
+          "possibleBeds": 33,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 24,
+          "possibleBeds": 33,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 25,
+          "possibleBeds": 33,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 26,
+          "possibleBeds": 33,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 27,
+          "possibleBeds": 33,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 28,
+          "possibleBeds": 33,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 29,
+          "possibleBeds": 33,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 30,
+          "possibleBeds": 33,
+          "state": "insufficient-eligible-buildings"
+        }
+      ]
+    },
+    "fetched": [
+      "/assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+      "/assets/civilization/ordinary-desert-production/catalog.json.gz",
+      "/assets/civilization/ordinary-desert-production/services/dbe37159a5fe73dd0833c60b169f5e7d680533f0f1a63fb29b6f3ad411f7be27.json.gz",
+      "/assets/civilization/ordinary-desert-production/services/06f39e12bcbcbdfbc50613758d4cf6001bdbec6f12ec7354ae4d7cd1454d3463.json.gz"
+    ]
+  },
+  "stage": "exact original City catalog and building payloads verified offline"
+}

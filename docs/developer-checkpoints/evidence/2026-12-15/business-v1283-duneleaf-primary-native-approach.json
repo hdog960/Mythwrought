@@ -1,0 +1,428 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1467945716:3:-1",
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:bookshop:desert:large:03",
+    "sourceVersion": "40b64ff1de62f7367694ce1d67c8e882ae63141bdcbe6beae4ab7de9b799df2c",
+    "origin": [
+      2714,
+      10,
+      -339
+    ],
+    "turns": 2
+  },
+  "sourceVersion": "40b64ff1de62f7367694ce1d67c8e882ae63141bdcbe6beae4ab7de9b799df2c",
+  "originalReportSha256": "c75b9aa450bbe79a944b04713851114f196bffc921ec80c0cc40ac424f1d2041",
+  "placementSha256": "c4ed79250ada5c28f70f037b378f02360ef70cd87e167a865a60670feb5af479",
+  "exactSourceUnchanged": true,
+  "branches": [
+    {
+      "door": [
+        2738,
+        12,
+        -304
+      ],
+      "facing": "south",
+      "lane": [
+        [
+          2738,
+          11,
+          -303
+        ],
+        [
+          2738,
+          10,
+          -302
+        ],
+        [
+          2738,
+          9,
+          -301
+        ],
+        [
+          2738,
+          8,
+          -300
+        ],
+        [
+          2738,
+          8,
+          -299
+        ]
+      ],
+      "roads": [
+        {
+          "target": [
+            2738,
+            7,
+            -293
+          ],
+          "state": "paired native paving"
+        }
+      ],
+      "offsets": [
+        {
+          "target": [
+            2738,
+            7,
+            -293
+          ],
+          "offset": 0.1,
+          "forward": {
+            "ok": false,
+            "frames": 308,
+            "reached": 13,
+            "reason": "TARGET_NOT_REACHED",
+            "blockedAt": {
+              "x": 2738.1,
+              "feet": 12,
+              "z": -304
+            }
+          },
+          "reverse": {
+            "ok": false,
+            "frames": 246,
+            "reached": 10,
+            "reason": "TARGET_NOT_REACHED",
+            "blockedAt": {
+              "x": 2738.1,
+              "feet": 12,
+              "z": -304
+            }
+          }
+        },
+        {
+          "target": [
+            2738,
+            7,
+            -293
+          ],
+          "offset": -0.1,
+          "forward": {
+            "ok": true,
+            "frames": 339,
+            "reached": 24,
+            "reason": null
+          },
+          "reverse": {
+            "ok": true,
+            "frames": 435,
+            "reached": 24,
+            "reason": null
+          }
+        }
+      ],
+      "thresholdRefusal": "Native approach blocked at {\"x\":2738.6,\"feet\":12.000574218750002,\"z\":-302.790008545706,\"yaw\":3.141592653589793,\"vX\":5.204748896376251e-16,\"vY\":0,\"vZ\":0,\"onGround\":true,\"coyote\":0.09,\"jumpBuffer\":0}\n\ntrue !== false\n",
+      "interior": {
+        "status": "complete",
+        "nodes": [
+          [
+            2738,
+            12,
+            -305
+          ],
+          [
+            2738,
+            12,
+            -306
+          ],
+          [
+            2738,
+            12,
+            -307
+          ],
+          [
+            2738,
+            12,
+            -308
+          ],
+          [
+            2739,
+            12,
+            -308
+          ],
+          [
+            2739,
+            12,
+            -309
+          ],
+          [
+            2740,
+            12,
+            -309
+          ],
+          [
+            2740,
+            12,
+            -310
+          ],
+          [
+            2741,
+            12,
+            -310
+          ],
+          [
+            2741,
+            12,
+            -310
+          ]
+        ]
+      }
+    }
+  ],
+  "result": {
+    "street": {
+      "route": [
+        [
+          2738,
+          8,
+          -299
+        ],
+        [
+          2738,
+          8,
+          -298
+        ],
+        [
+          2737,
+          8,
+          -298
+        ],
+        [
+          2737,
+          7,
+          -297
+        ],
+        [
+          2737,
+          7,
+          -296
+        ],
+        [
+          2738,
+          7,
+          -296
+        ],
+        [
+          2738,
+          7,
+          -295
+        ],
+        [
+          2738,
+          7,
+          -294
+        ],
+        [
+          2738,
+          7,
+          -293
+        ]
+      ],
+      "forward": {
+        "ok": true,
+        "frames": 142,
+        "reached": 9,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 122,
+        "reached": 9,
+        "reason": null
+      }
+    },
+    "door": [
+      2738,
+      12,
+      -304
+    ],
+    "lane": [
+      [
+        2738,
+        11,
+        -303
+      ],
+      [
+        2738,
+        10,
+        -302
+      ],
+      [
+        2738,
+        9,
+        -301
+      ],
+      [
+        2738,
+        8,
+        -300
+      ],
+      [
+        2738,
+        8,
+        -299
+      ]
+    ],
+    "offset": -0.1,
+    "positions": [
+      {
+        "x": 2738,
+        "feet": 7,
+        "z": -293
+      },
+      {
+        "x": 2738,
+        "feet": 6.93017578125,
+        "z": -294
+      },
+      {
+        "x": 2738,
+        "feet": 6.93017578125,
+        "z": -295
+      },
+      {
+        "x": 2738,
+        "feet": 6.93017578125,
+        "z": -296
+      },
+      {
+        "x": 2737,
+        "feet": 6.93017578125,
+        "z": -296
+      },
+      {
+        "x": 2737,
+        "feet": 6.93017578125,
+        "z": -297
+      },
+      {
+        "x": 2737,
+        "feet": 7.93017578125,
+        "z": -298
+      },
+      {
+        "x": 2738,
+        "feet": 7.93017578125,
+        "z": -298
+      },
+      {
+        "x": 2738,
+        "feet": 8,
+        "z": -299
+      },
+      {
+        "x": 2737.9,
+        "feet": 8,
+        "z": -300
+      },
+      {
+        "x": 2737.9,
+        "feet": 9,
+        "z": -301
+      },
+      {
+        "x": 2737.9,
+        "feet": 10,
+        "z": -302
+      },
+      {
+        "x": 2737.9,
+        "feet": 11,
+        "z": -303
+      },
+      {
+        "x": 2737.9,
+        "feet": 12,
+        "z": -304
+      },
+      {
+        "x": 2738,
+        "feet": 12,
+        "z": -305
+      },
+      {
+        "x": 2738,
+        "feet": 12,
+        "z": -306
+      },
+      {
+        "x": 2738,
+        "feet": 12,
+        "z": -307
+      },
+      {
+        "x": 2738,
+        "feet": 12,
+        "z": -308
+      },
+      {
+        "x": 2739,
+        "feet": 12,
+        "z": -308
+      },
+      {
+        "x": 2739,
+        "feet": 12,
+        "z": -309
+      },
+      {
+        "x": 2740,
+        "feet": 12,
+        "z": -309
+      },
+      {
+        "x": 2740,
+        "feet": 12,
+        "z": -310
+      },
+      {
+        "x": 2741,
+        "feet": 12,
+        "z": -310
+      },
+      {
+        "x": 2741,
+        "feet": 12,
+        "z": -310
+      }
+    ],
+    "forward": {
+      "ok": true,
+      "frames": 339,
+      "reached": 24,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 435,
+      "reached": 24,
+      "reason": null
+    },
+    "roadCells": 7,
+    "pavingPath": "/dev/shm/mythwrought-duneleaf-native-approach.mxtmC3Ck/duneleaf-primary-paving.stage.json.gz",
+    "pavingSha256": "ced7ce22c2db40db4159bd331b9a13001eaee6cc5687252e738f6e6489236394"
+  },
+  "publicCell": [
+    2741,
+    12,
+    -310
+  ],
+  "ware": {
+    "canonicalId": "r2:bookshop:desert:large:03",
+    "itemId": "artifice:material:desert-travel-volume",
+    "capacity": 8,
+    "policy": "adventure:ad6:duneleaf-workday-v1",
+    "staffedIntent": "staff-bookshop-counter",
+    "historicalTicks": [
+      1012,
+      1012
+    ]
+  },
+  "installedReadyStock": false,
+  "geometryArchiveReads": 0,
+  "elapsedMs": 14056
+}

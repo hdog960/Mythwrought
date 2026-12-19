@@ -1,0 +1,2297 @@
+{
+  "seed": 27206,
+  "evidenceOwner": "Exact original Frontier cavern profiles",
+  "nativeReport": "v874-frontier-native-cavern-cohort.json.gz",
+  "nativeReportSha256": "28df70181ba41195f5fc75fa17ebf0534f1ee21711e524ec0b5a2729f13b543a",
+  "total": 46,
+  "nativeBidirectionalCaverns": 46,
+  "fullNativePositions": 2432,
+  "tookOrdinaryStockApproach": 43,
+  "earlierInstalledReplays": 3,
+  "retainedRefusals": [
+    {
+      "id": "headland-twin-ledge",
+      "stage": "grounded cavern approach",
+      "error": "TimeoutError: page.waitForFunction: Timeout 13000ms exceeded.",
+      "adaptiveRetryPassed": true
+    },
+    {
+      "id": "open-road-rising-siphon",
+      "stage": "grounded cavern approach",
+      "error": "TimeoutError: page.waitForFunction: Timeout 13000ms exceeded.",
+      "adaptiveRetryPassed": true
+    },
+    {
+      "id": "stern-tide-crease",
+      "stage": "grounded cavern approach",
+      "error": "TimeoutError: page.waitForFunction: Timeout 13000ms exceeded.",
+      "adaptiveRetryPassed": true
+    }
+  ],
+  "rows": [
+    {
+      "id": "cloudwell-tube",
+      "nativeSource": "celestial-frontier-cavern-cloudwell-tube-v1",
+      "cutSha256": "50334e9afd32448cbbd29d66cfb16e9933dbbe941749d6848168c2409996e74e",
+      "cutCount": 453,
+      "routeLengths": [
+        19,
+        20
+      ],
+      "stock": {
+        "id": "cloudwell-tube",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-cloudwell-tube",
+        "sourceVersion": "celestial-frontier-cavern-cloudwell-tube-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "cloudwell-tube",
+          "kind": "cave",
+          "x": 578.5,
+          "y": 144,
+          "z": 605.5
+        },
+        "groundedApproach": [
+          [
+            578,
+            144,
+            602
+          ],
+          [
+            578,
+            144,
+            603
+          ],
+          [
+            578,
+            144,
+            604
+          ],
+          [
+            578,
+            144,
+            605
+          ]
+        ],
+        "fullNativeRoute": 19,
+        "nativeCutSha256": "50334e9afd32448cbbd29d66cfb16e9933dbbe941749d6848168c2409996e74e",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "steps-fault",
+      "nativeSource": "celestial-frontier-cavern-steps-fault-v1",
+      "cutSha256": "dbed7eb98ab2672dc75ec96dcfea178b884ea712b75b99455be7a50f39095f3b",
+      "cutCount": 256,
+      "routeLengths": [
+        16
+      ],
+      "stock": {
+        "id": "steps-fault",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-steps-fault",
+        "sourceVersion": "celestial-frontier-cavern-steps-fault-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "steps-fault",
+          "kind": "cave",
+          "x": 546.5,
+          "y": 139,
+          "z": 522.5
+        },
+        "groundedApproach": [
+          [
+            546,
+            139,
+            519
+          ],
+          [
+            546,
+            139,
+            520
+          ],
+          [
+            546,
+            139,
+            521
+          ],
+          [
+            546,
+            139,
+            522
+          ]
+        ],
+        "fullNativeRoute": 16,
+        "nativeCutSha256": "dbed7eb98ab2672dc75ec96dcfea178b884ea712b75b99455be7a50f39095f3b",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "harbors-underquay",
+      "nativeSource": "celestial-frontier-cavern-harbors-underquay-v1",
+      "cutSha256": "94bc1fab032479206d523a184c92d5153ed4beb6ee74a68d04b487dc6186e7da",
+      "cutCount": 386,
+      "routeLengths": [
+        33,
+        27
+      ],
+      "stock": {
+        "source": "v800-harbors-underquay-landmark-stock.json",
+        "generator": "mythwrought-world-ascension-v91-harbors-underquay",
+        "exactOfflineRecovery": true,
+        "preservedPriorSave": true
+      }
+    },
+    {
+      "id": "lee-root-gallery",
+      "nativeSource": "celestial-frontier-cavern-lee-root-gallery-v1",
+      "cutSha256": "0e10b9f1d42f8133f6a53c9fd7532c54951ff7489cf0470c26ca5eb7311e954a",
+      "cutCount": 353,
+      "routeLengths": [
+        30
+      ],
+      "stock": {
+        "id": "lee-root-gallery",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-lee-root-gallery",
+        "sourceVersion": "celestial-frontier-cavern-lee-root-gallery-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "lee-root-gallery",
+          "kind": "cave",
+          "x": 601.5,
+          "y": 134,
+          "z": 509.5
+        },
+        "groundedApproach": [
+          [
+            604,
+            134,
+            509
+          ],
+          [
+            603,
+            134,
+            509
+          ],
+          [
+            602,
+            134,
+            509
+          ],
+          [
+            601,
+            134,
+            509
+          ]
+        ],
+        "fullNativeRoute": 30,
+        "nativeCutSha256": "0e10b9f1d42f8133f6a53c9fd7532c54951ff7489cf0470c26ca5eb7311e954a",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "skyroot-throat",
+      "nativeSource": "celestial-frontier-cavern-skyroot-throat-v1",
+      "cutSha256": "1d1a208d5045a06859d478eb9fca9728519168ec9d60414302e02cb8257e7e61",
+      "cutCount": 378,
+      "routeLengths": [
+        24,
+        42
+      ],
+      "stock": {
+        "id": "skyroot-throat",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-skyroot-throat",
+        "sourceVersion": "celestial-frontier-cavern-skyroot-throat-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-manual-construction-streaming-rc1",
+        "marker": {
+          "id": "skyroot-throat",
+          "kind": "cave",
+          "x": 539.5,
+          "y": 150,
+          "z": 454.5
+        },
+        "groundedApproach": [
+          [
+            542,
+            150,
+            454
+          ],
+          [
+            541,
+            150,
+            454
+          ],
+          [
+            540,
+            150,
+            454
+          ],
+          [
+            539,
+            150,
+            454
+          ]
+        ],
+        "fullNativeRoute": 24,
+        "nativeCutSha256": "1d1a208d5045a06859d478eb9fca9728519168ec9d60414302e02cb8257e7e61",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "breakwater-pyrite-niche",
+      "nativeSource": "celestial-frontier-cavern-breakwater-pyrite-niche-v1",
+      "cutSha256": "77004b54e4ea9bba41fa2044eaa1563687930a298d4a29941112d668f50c2a72",
+      "cutCount": 243,
+      "routeLengths": [
+        26
+      ],
+      "stock": {
+        "id": "breakwater-pyrite-niche",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-breakwater-pyrite-niche",
+        "sourceVersion": "celestial-frontier-cavern-breakwater-pyrite-niche-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-manual-construction-streaming-rc1",
+        "marker": {
+          "id": "breakwater-pyrite-niche",
+          "kind": "cave",
+          "x": 600.5,
+          "y": 140,
+          "z": 508.5
+        },
+        "groundedApproach": [
+          [
+            603,
+            140,
+            508
+          ],
+          [
+            602,
+            140,
+            508
+          ],
+          [
+            601,
+            140,
+            508
+          ],
+          [
+            600,
+            140,
+            508
+          ]
+        ],
+        "fullNativeRoute": 26,
+        "nativeCutSha256": "77004b54e4ea9bba41fa2044eaa1563687930a298d4a29941112d668f50c2a72",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "outwash-fork",
+      "nativeSource": "celestial-frontier-cavern-outwash-fork-v1",
+      "cutSha256": "7889ed294af11d378ec9a8cbdef8b64f79666bbc37c4e761f376e3152f40ef0b",
+      "cutCount": 624,
+      "routeLengths": [
+        51
+      ],
+      "stock": {
+        "id": "outwash-fork",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-outwash-fork",
+        "sourceVersion": "celestial-frontier-cavern-outwash-fork-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-manual-construction-streaming-rc1",
+        "marker": {
+          "id": "outwash-fork",
+          "kind": "cave",
+          "x": 548.5,
+          "y": 132,
+          "z": 633.5
+        },
+        "groundedApproach": [
+          [
+            546,
+            132,
+            634
+          ],
+          [
+            547,
+            132,
+            634
+          ],
+          [
+            548,
+            132,
+            634
+          ],
+          [
+            548,
+            132,
+            633
+          ]
+        ],
+        "fullNativeRoute": 51,
+        "nativeCutSha256": "7889ed294af11d378ec9a8cbdef8b64f79666bbc37c4e761f376e3152f40ef0b",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "lantern-three-piers",
+      "nativeSource": "celestial-frontier-cavern-lantern-three-piers-v1",
+      "cutSha256": "612af1b62f1b38a02d7268148d93f2220abae713ff23fe1d049fbe1eb7c1a742",
+      "cutCount": 642,
+      "routeLengths": [
+        23,
+        23
+      ],
+      "stock": {
+        "id": "lantern-three-piers",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-lantern-three-piers",
+        "sourceVersion": "celestial-frontier-cavern-lantern-three-piers-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-manual-construction-streaming-rc1",
+        "marker": {
+          "id": "lantern-three-piers",
+          "kind": "cave",
+          "x": 635.5,
+          "y": 134,
+          "z": 600.5
+        },
+        "groundedApproach": [
+          [
+            635,
+            134,
+            597
+          ],
+          [
+            635,
+            134,
+            598
+          ],
+          [
+            635,
+            134,
+            599
+          ],
+          [
+            635,
+            134,
+            600
+          ]
+        ],
+        "fullNativeRoute": 23,
+        "nativeCutSha256": "612af1b62f1b38a02d7268148d93f2220abae713ff23fe1d049fbe1eb7c1a742",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "compass-east-cellars",
+      "nativeSource": "celestial-frontier-cavern-compass-east-cellars-v1",
+      "cutSha256": "79e84b9a99991badaede4eab01e6fb1eb5503b5c40681b65de1beeda68e8f543",
+      "cutCount": 468,
+      "routeLengths": [
+        24,
+        58
+      ],
+      "stock": {
+        "id": "compass-east-cellars",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-compass-east-cellars",
+        "sourceVersion": "celestial-frontier-cavern-compass-east-cellars-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "compass-east-cellars",
+          "kind": "cave",
+          "x": 646.5,
+          "y": 145,
+          "z": 509.5
+        },
+        "groundedApproach": [
+          [
+            646,
+            145,
+            512
+          ],
+          [
+            646,
+            145,
+            511
+          ],
+          [
+            646,
+            145,
+            510
+          ],
+          [
+            646,
+            145,
+            509
+          ]
+        ],
+        "fullNativeRoute": 24,
+        "nativeCutSha256": "79e84b9a99991badaede4eab01e6fb1eb5503b5c40681b65de1beeda68e8f543",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "pilgrim-shade-vent",
+      "nativeSource": "celestial-frontier-cavern-pilgrim-shade-vent-v1",
+      "cutSha256": "f6e661e9cdbf3bdfff136f94bb68a4de6cd5527f75038f4f460af4017d7a5750",
+      "cutCount": 477,
+      "routeLengths": [
+        24,
+        36
+      ],
+      "stock": {
+        "id": "pilgrim-shade-vent",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-pilgrim-shade-vent",
+        "sourceVersion": "celestial-frontier-cavern-pilgrim-shade-vent-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "pilgrim-shade-vent",
+          "kind": "cave",
+          "x": 608.5,
+          "y": 165,
+          "z": 673.5
+        },
+        "groundedApproach": [
+          [
+            611,
+            165,
+            673
+          ],
+          [
+            610,
+            165,
+            673
+          ],
+          [
+            609,
+            165,
+            673
+          ],
+          [
+            608,
+            165,
+            673
+          ]
+        ],
+        "fullNativeRoute": 24,
+        "nativeCutSha256": "f6e661e9cdbf3bdfff136f94bb68a4de6cd5527f75038f4f460af4017d7a5750",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "four-gates-cloister",
+      "nativeSource": "celestial-frontier-cavern-four-gates-cloister-v1",
+      "cutSha256": "2f633460d290dad5e76a3bc2340ee2b004b575e89afc66ad7364bdbcbda4161b",
+      "cutCount": 459,
+      "routeLengths": [
+        42,
+        22
+      ],
+      "stock": {
+        "id": "four-gates-cloister",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-four-gates-cloister",
+        "sourceVersion": "celestial-frontier-cavern-four-gates-cloister-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "four-gates-cloister",
+          "kind": "cave",
+          "x": 608.5,
+          "y": 148,
+          "z": 647.5
+        },
+        "groundedApproach": [
+          [
+            605,
+            148,
+            647
+          ],
+          [
+            606,
+            148,
+            647
+          ],
+          [
+            607,
+            148,
+            647
+          ],
+          [
+            608,
+            148,
+            647
+          ]
+        ],
+        "fullNativeRoute": 42,
+        "nativeCutSha256": "2f633460d290dad5e76a3bc2340ee2b004b575e89afc66ad7364bdbcbda4161b",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "keel-bowl-tube",
+      "nativeSource": "celestial-frontier-cavern-keel-bowl-tube-v1",
+      "cutSha256": "908c489282685c404016de7209ef51ce65c0082c61ff5ae40f6e30556cadc504",
+      "cutCount": 356,
+      "routeLengths": [
+        39
+      ],
+      "stock": {
+        "id": "keel-bowl-tube",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-keel-bowl-tube",
+        "sourceVersion": "celestial-frontier-cavern-keel-bowl-tube-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "keel-bowl-tube",
+          "kind": "cave",
+          "x": 663.5,
+          "y": 139,
+          "z": 583.5
+        },
+        "groundedApproach": [
+          [
+            663,
+            139,
+            586
+          ],
+          [
+            663,
+            139,
+            585
+          ],
+          [
+            663,
+            139,
+            584
+          ],
+          [
+            663,
+            139,
+            583
+          ]
+        ],
+        "fullNativeRoute": 39,
+        "nativeCutSha256": "908c489282685c404016de7209ef51ce65c0082c61ff5ae40f6e30556cadc504",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "sundial-morning-cleft",
+      "nativeSource": "celestial-frontier-cavern-sundial-morning-cleft-v1",
+      "cutSha256": "5329149a8fed45b7751d665e7b6d370b8f4dbfc3579233a33cf99036eafea49a",
+      "cutCount": 698,
+      "routeLengths": [
+        32,
+        80
+      ],
+      "stock": {
+        "id": "sundial-morning-cleft",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-sundial-morning-cleft",
+        "sourceVersion": "celestial-frontier-cavern-sundial-morning-cleft-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "sundial-morning-cleft",
+          "kind": "cave",
+          "x": 595.5,
+          "y": 143,
+          "z": 631.5
+        },
+        "groundedApproach": [
+          [
+            596,
+            143,
+            629
+          ],
+          [
+            595,
+            143,
+            629
+          ],
+          [
+            595,
+            143,
+            630
+          ],
+          [
+            595,
+            143,
+            631
+          ]
+        ],
+        "fullNativeRoute": 32,
+        "nativeCutSha256": "5329149a8fed45b7751d665e7b6d370b8f4dbfc3579233a33cf99036eafea49a",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "lockwater-interchange",
+      "nativeSource": "celestial-frontier-cavern-lockwater-interchange-v1",
+      "cutSha256": "1f7318700b7b0d3b443d43d2cd8ffc281426bceb082d1a85485b9b129efecd22",
+      "cutCount": 467,
+      "routeLengths": [
+        36,
+        24
+      ],
+      "stock": {
+        "source": "v800-lockwater-interchange-landmark-stock.json",
+        "generator": "mythwrought-world-ascension-v91-lockwater-interchange",
+        "exactOfflineRecovery": true,
+        "preservedPriorSave": true
+      }
+    },
+    {
+      "id": "whiteglass-needle",
+      "nativeSource": "celestial-frontier-cavern-whiteglass-needle-v1",
+      "cutSha256": "bbfe4aafdd37eea7b3a8c9b1a5ab89f6417e2ca42115153597ba313327bfe816",
+      "cutCount": 254,
+      "routeLengths": [
+        29
+      ],
+      "stock": {
+        "source": "v800-whiteglass-needle-landmark-stock.json",
+        "generator": "mythwrought-world-ascension-v91-whiteglass-needle",
+        "exactOfflineRecovery": true,
+        "preservedPriorSave": true
+      }
+    },
+    {
+      "id": "highwater-fold",
+      "nativeSource": "celestial-frontier-cavern-highwater-fold-v1",
+      "cutSha256": "4470fb0c67b2f10e29dda675107c34115f3fcd9240244d9d21427546610fc026",
+      "cutCount": 434,
+      "routeLengths": [
+        27,
+        20
+      ],
+      "stock": {
+        "id": "highwater-fold",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-highwater-fold",
+        "sourceVersion": "celestial-frontier-cavern-highwater-fold-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "highwater-fold",
+          "kind": "cave",
+          "x": 601.5,
+          "y": 156,
+          "z": 402.5
+        },
+        "groundedApproach": [
+          [
+            601,
+            156,
+            399
+          ],
+          [
+            601,
+            156,
+            400
+          ],
+          [
+            601,
+            156,
+            401
+          ],
+          [
+            601,
+            156,
+            402
+          ]
+        ],
+        "fullNativeRoute": 27,
+        "nativeCutSha256": "4470fb0c67b2f10e29dda675107c34115f3fcd9240244d9d21427546610fc026",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "soundbox-echo-vault",
+      "nativeSource": "celestial-frontier-cavern-soundbox-echo-vault-v1",
+      "cutSha256": "1c28c5cbcff8341e0b930411e75f2208dc82c21cc6ae7fa074fd1f4016aa31e8",
+      "cutCount": 436,
+      "routeLengths": [
+        41
+      ],
+      "stock": {
+        "id": "soundbox-echo-vault",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-soundbox-echo-vault",
+        "sourceVersion": "celestial-frontier-cavern-soundbox-echo-vault-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "soundbox-echo-vault",
+          "kind": "cave",
+          "x": 603.5,
+          "y": 140,
+          "z": 576.5
+        },
+        "groundedApproach": [
+          [
+            600,
+            140,
+            576
+          ],
+          [
+            601,
+            140,
+            576
+          ],
+          [
+            602,
+            140,
+            576
+          ],
+          [
+            603,
+            140,
+            576
+          ]
+        ],
+        "fullNativeRoute": 41,
+        "nativeCutSha256": "1c28c5cbcff8341e0b930411e75f2208dc82c21cc6ae7fa074fd1f4016aa31e8",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "eyewall-split-drain",
+      "nativeSource": "celestial-frontier-cavern-eyewall-split-drain-v1",
+      "cutSha256": "6616868b0ef02badcd68cb07d3a5b9358b07a33e75d2b8897bd718f8eb4bbd18",
+      "cutCount": 442,
+      "routeLengths": [
+        31,
+        14
+      ],
+      "stock": {
+        "id": "eyewall-split-drain",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-eyewall-split-drain",
+        "sourceVersion": "celestial-frontier-cavern-eyewall-split-drain-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "eyewall-split-drain",
+          "kind": "cave",
+          "x": 603.5,
+          "y": 146,
+          "z": 524.5
+        },
+        "groundedApproach": [
+          [
+            606,
+            146,
+            524
+          ],
+          [
+            605,
+            146,
+            524
+          ],
+          [
+            604,
+            146,
+            524
+          ],
+          [
+            603,
+            146,
+            524
+          ]
+        ],
+        "fullNativeRoute": 31,
+        "nativeCutSha256": "6616868b0ef02badcd68cb07d3a5b9358b07a33e75d2b8897bd718f8eb4bbd18",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "vanes-wind-shadow",
+      "nativeSource": "celestial-frontier-cavern-vanes-wind-shadow-v1",
+      "cutSha256": "f3b748f8986929446e872ca1aa7cb9dc53ba771cf74edda61d4e395ab90f955e",
+      "cutCount": 401,
+      "routeLengths": [
+        30,
+        48
+      ],
+      "stock": {
+        "id": "vanes-wind-shadow",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-vanes-wind-shadow",
+        "sourceVersion": "celestial-frontier-cavern-vanes-wind-shadow-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "vanes-wind-shadow",
+          "kind": "cave",
+          "x": 615.5,
+          "y": 138,
+          "z": 510.5
+        },
+        "groundedApproach": [
+          [
+            612,
+            138,
+            510
+          ],
+          [
+            613,
+            138,
+            510
+          ],
+          [
+            614,
+            138,
+            510
+          ],
+          [
+            615,
+            138,
+            510
+          ]
+        ],
+        "fullNativeRoute": 30,
+        "nativeCutSha256": "f3b748f8986929446e872ca1aa7cb9dc53ba771cf74edda61d4e395ab90f955e",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "tailstone-bell-chamber",
+      "nativeSource": "celestial-frontier-cavern-tailstone-bell-chamber-v1",
+      "cutSha256": "b5d0f11c8d2b2b86bb806115d4fb25b3a6509f2a517a05c5cd81e183f5f70478",
+      "cutCount": 422,
+      "routeLengths": [
+        32,
+        14
+      ],
+      "stock": {
+        "id": "tailstone-bell-chamber",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-tailstone-bell-chamber",
+        "sourceVersion": "celestial-frontier-cavern-tailstone-bell-chamber-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "tailstone-bell-chamber",
+          "kind": "cave",
+          "x": 593.5,
+          "y": 137,
+          "z": 645.5
+        },
+        "groundedApproach": [
+          [
+            596,
+            137,
+            645
+          ],
+          [
+            595,
+            137,
+            645
+          ],
+          [
+            594,
+            137,
+            645
+          ],
+          [
+            593,
+            137,
+            645
+          ]
+        ],
+        "fullNativeRoute": 32,
+        "nativeCutSha256": "b5d0f11c8d2b2b86bb806115d4fb25b3a6509f2a517a05c5cd81e183f5f70478",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "three-sills-cold-tube",
+      "nativeSource": "celestial-frontier-cavern-three-sills-cold-tube-v1",
+      "cutSha256": "d7e25fa511a27a5f4fc4dab0d2e1aa0ba96ad327c385dc7bb7f15cd21e2d204b",
+      "cutCount": 611,
+      "routeLengths": [
+        61
+      ],
+      "stock": {
+        "id": "three-sills-cold-tube",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-three-sills-cold-tube",
+        "sourceVersion": "celestial-frontier-cavern-three-sills-cold-tube-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "three-sills-cold-tube",
+          "kind": "cave",
+          "x": 617.5,
+          "y": 144,
+          "z": 585.5
+        },
+        "groundedApproach": [
+          [
+            614,
+            144,
+            585
+          ],
+          [
+            615,
+            144,
+            585
+          ],
+          [
+            616,
+            144,
+            585
+          ],
+          [
+            617,
+            144,
+            585
+          ]
+        ],
+        "fullNativeRoute": 61,
+        "nativeCutSha256": "d7e25fa511a27a5f4fc4dab0d2e1aa0ba96ad327c385dc7bb7f15cd21e2d204b",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "tidebreak-high-drain",
+      "nativeSource": "celestial-frontier-cavern-tidebreak-high-drain-v1",
+      "cutSha256": "4421eb57ed45575821ef2bf00d42049e9380e7bf4fe6ea613eb2f9c8d818e4da",
+      "cutCount": 458,
+      "routeLengths": [
+        24,
+        39
+      ],
+      "stock": {
+        "id": "tidebreak-high-drain",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-tidebreak-high-drain",
+        "sourceVersion": "celestial-frontier-cavern-tidebreak-high-drain-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "tidebreak-high-drain",
+          "kind": "cave",
+          "x": 664.5,
+          "y": 139,
+          "z": 573.5
+        },
+        "groundedApproach": [
+          [
+            661,
+            139,
+            573
+          ],
+          [
+            662,
+            139,
+            573
+          ],
+          [
+            663,
+            139,
+            573
+          ],
+          [
+            664,
+            139,
+            573
+          ]
+        ],
+        "fullNativeRoute": 24,
+        "nativeCutSha256": "4421eb57ed45575821ef2bf00d42049e9380e7bf4fe6ea613eb2f9c8d818e4da",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "haregate-buried-switchback",
+      "nativeSource": "celestial-frontier-cavern-haregate-buried-switchback-v1",
+      "cutSha256": "1a63500455500d8951881fd5f2d2d23570e9d9637e4f18b20fea655f27f02840",
+      "cutCount": 512,
+      "routeLengths": [
+        57
+      ],
+      "stock": {
+        "id": "haregate-buried-switchback",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-haregate-buried-switchback",
+        "sourceVersion": "celestial-frontier-cavern-haregate-buried-switchback-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "haregate-buried-switchback",
+          "kind": "cave",
+          "x": 544.5,
+          "y": 139,
+          "z": 587.5
+        },
+        "groundedApproach": [
+          [
+            544,
+            139,
+            584
+          ],
+          [
+            544,
+            139,
+            585
+          ],
+          [
+            544,
+            139,
+            586
+          ],
+          [
+            544,
+            139,
+            587
+          ]
+        ],
+        "fullNativeRoute": 57,
+        "nativeCutSha256": "1a63500455500d8951881fd5f2d2d23570e9d9637e4f18b20fea655f27f02840",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "wind-tail-cathedral",
+      "nativeSource": "celestial-frontier-cavern-wind-tail-cathedral-v1",
+      "cutSha256": "36fe23e7e70f20491a500897fded2bafec33ac123d8ebb22864122ae713bb9ef",
+      "cutCount": 489,
+      "routeLengths": [
+        22,
+        27
+      ],
+      "stock": {
+        "id": "wind-tail-cathedral",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-wind-tail-cathedral",
+        "sourceVersion": "celestial-frontier-cavern-wind-tail-cathedral-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "wind-tail-cathedral",
+          "kind": "cave",
+          "x": 671.5,
+          "y": 136,
+          "z": 629.5
+        },
+        "groundedApproach": [
+          [
+            671,
+            136,
+            632
+          ],
+          [
+            671,
+            136,
+            631
+          ],
+          [
+            671,
+            136,
+            630
+          ],
+          [
+            671,
+            136,
+            629
+          ]
+        ],
+        "fullNativeRoute": 22,
+        "nativeCutSha256": "36fe23e7e70f20491a500897fded2bafec33ac123d8ebb22864122ae713bb9ef",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "cloudwell-subrim-crescent",
+      "nativeSource": "celestial-frontier-cavern-cloudwell-subrim-crescent-v1",
+      "cutSha256": "410bab57d4f7287c679da0cd666c4ca5379d6a9709cad2d4a17d90083acbb0ce",
+      "cutCount": 521,
+      "routeLengths": [
+        42,
+        15
+      ],
+      "stock": {
+        "id": "cloudwell-subrim-crescent",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-cloudwell-subrim-crescent",
+        "sourceVersion": "celestial-frontier-cavern-cloudwell-subrim-crescent-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "cloudwell-subrim-crescent",
+          "kind": "cave",
+          "x": 565.5,
+          "y": 142,
+          "z": 611.5
+        },
+        "groundedApproach": [
+          [
+            568,
+            142,
+            611
+          ],
+          [
+            567,
+            142,
+            611
+          ],
+          [
+            566,
+            142,
+            611
+          ],
+          [
+            565,
+            142,
+            611
+          ]
+        ],
+        "fullNativeRoute": 42,
+        "nativeCutSha256": "410bab57d4f7287c679da0cd666c4ca5379d6a9709cad2d4a17d90083acbb0ce",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "headland-lichen-apse",
+      "nativeSource": "celestial-frontier-cavern-headland-lichen-apse-v1",
+      "cutSha256": "3040654a9d28e67dfd8a7c0448e7f95b4bba7b0aac159aa7d319d2dda350d5ba",
+      "cutCount": 374,
+      "routeLengths": [
+        37
+      ],
+      "stock": {
+        "id": "headland-lichen-apse",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-headland-lichen-apse",
+        "sourceVersion": "celestial-frontier-cavern-headland-lichen-apse-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "headland-lichen-apse",
+          "kind": "cave",
+          "x": 602.5,
+          "y": 133,
+          "z": 513.5
+        },
+        "groundedApproach": [
+          [
+            602,
+            133,
+            510
+          ],
+          [
+            602,
+            133,
+            511
+          ],
+          [
+            602,
+            133,
+            512
+          ],
+          [
+            602,
+            133,
+            513
+          ]
+        ],
+        "fullNativeRoute": 37,
+        "nativeCutSha256": "3040654a9d28e67dfd8a7c0448e7f95b4bba7b0aac159aa7d319d2dda350d5ba",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "harbors-trim-pier-grotto",
+      "nativeSource": "celestial-frontier-cavern-harbors-trim-pier-grotto-v1",
+      "cutSha256": "2614253782ddc3beb72de2daf2ce4af5645cb8325004abadcf6c3005bcf81b6e",
+      "cutCount": 418,
+      "routeLengths": [
+        37,
+        19
+      ],
+      "stock": {
+        "id": "harbors-trim-pier-grotto",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-harbors-trim-pier-grotto",
+        "sourceVersion": "celestial-frontier-cavern-harbors-trim-pier-grotto-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "harbors-trim-pier-grotto",
+          "kind": "cave",
+          "x": 661.5,
+          "y": 135,
+          "z": 577.5
+        },
+        "groundedApproach": [
+          [
+            661,
+            135,
+            580
+          ],
+          [
+            661,
+            135,
+            579
+          ],
+          [
+            661,
+            135,
+            578
+          ],
+          [
+            661,
+            135,
+            577
+          ]
+        ],
+        "fullNativeRoute": 37,
+        "nativeCutSha256": "2614253782ddc3beb72de2daf2ce4af5645cb8325004abadcf6c3005bcf81b6e",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "lantern-west-catchment",
+      "nativeSource": "celestial-frontier-cavern-lantern-west-catchment-v1",
+      "cutSha256": "e15649499671973ee62096f30c34b89eb914db9b7ad4506326962bf453587bf5",
+      "cutCount": 712,
+      "routeLengths": [
+        66
+      ],
+      "stock": {
+        "id": "lantern-west-catchment",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-lantern-west-catchment",
+        "sourceVersion": "celestial-frontier-cavern-lantern-west-catchment-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "lantern-west-catchment",
+          "kind": "cave",
+          "x": 615.5,
+          "y": 133,
+          "z": 591.5
+        },
+        "groundedApproach": [
+          [
+            615,
+            133,
+            594
+          ],
+          [
+            615,
+            133,
+            593
+          ],
+          [
+            615,
+            133,
+            592
+          ],
+          [
+            615,
+            133,
+            591
+          ]
+        ],
+        "fullNativeRoute": 66,
+        "nativeCutSha256": "e15649499671973ee62096f30c34b89eb914db9b7ad4506326962bf453587bf5",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "compass-broken-north-vault",
+      "nativeSource": "celestial-frontier-cavern-compass-broken-north-vault-v1",
+      "cutSha256": "b2bf6e3d0d54c08992d5eed86f80c6e54d67fdf12076e830b0e225f6c0323d40",
+      "cutCount": 541,
+      "routeLengths": [
+        38,
+        34
+      ],
+      "stock": {
+        "id": "compass-broken-north-vault",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-compass-broken-north-vault",
+        "sourceVersion": "celestial-frontier-cavern-compass-broken-north-vault-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "compass-broken-north-vault",
+          "kind": "cave",
+          "x": 581.5,
+          "y": 135,
+          "z": 521.5
+        },
+        "groundedApproach": [
+          [
+            581,
+            135,
+            524
+          ],
+          [
+            581,
+            135,
+            523
+          ],
+          [
+            581,
+            135,
+            522
+          ],
+          [
+            581,
+            135,
+            521
+          ]
+        ],
+        "fullNativeRoute": 38,
+        "nativeCutSha256": "b2bf6e3d0d54c08992d5eed86f80c6e54d67fdf12076e830b0e225f6c0323d40",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "pilgrim-seven-bends",
+      "nativeSource": "celestial-frontier-cavern-pilgrim-seven-bends-v1",
+      "cutSha256": "a809138f1741ee14bc3f4b64b18ba21d3e7ee6be5f0918a7447806d067a75191",
+      "cutCount": 577,
+      "routeLengths": [
+        62
+      ],
+      "stock": {
+        "id": "pilgrim-seven-bends",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-pilgrim-seven-bends",
+        "sourceVersion": "celestial-frontier-cavern-pilgrim-seven-bends-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "pilgrim-seven-bends",
+          "kind": "cave",
+          "x": 612.5,
+          "y": 164,
+          "z": 672.5
+        },
+        "groundedApproach": [
+          [
+            609,
+            164,
+            672
+          ],
+          [
+            610,
+            164,
+            672
+          ],
+          [
+            611,
+            164,
+            672
+          ],
+          [
+            612,
+            164,
+            672
+          ]
+        ],
+        "fullNativeRoute": 62,
+        "nativeCutSha256": "a809138f1741ee14bc3f4b64b18ba21d3e7ee6be5f0918a7447806d067a75191",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "cloudwell-rim-sink",
+      "nativeSource": "celestial-frontier-cavern-cloudwell-rim-sink-v1",
+      "cutSha256": "ae69ba7daf53e924d3be7f8eaaf48d5d4515d49992136062579f1b6e7a448792",
+      "cutCount": 383,
+      "routeLengths": [
+        23,
+        19
+      ],
+      "stock": {
+        "id": "cloudwell-rim-sink",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-cloudwell-rim-sink",
+        "sourceVersion": "celestial-frontier-cavern-cloudwell-rim-sink-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "cloudwell-rim-sink",
+          "kind": "cave",
+          "x": 562.5,
+          "y": 144,
+          "z": 604.5
+        },
+        "groundedApproach": [
+          [
+            562,
+            142,
+            601
+          ],
+          [
+            562,
+            143,
+            602
+          ],
+          [
+            562,
+            144,
+            603
+          ],
+          [
+            562,
+            144,
+            604
+          ]
+        ],
+        "fullNativeRoute": 23,
+        "nativeCutSha256": "ae69ba7daf53e924d3be7f8eaaf48d5d4515d49992136062579f1b6e7a448792",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "headland-twin-ledge",
+      "nativeSource": "celestial-frontier-cavern-headland-twin-ledge-v1",
+      "cutSha256": "bf2ecd008cf40d30bfc924ba2386fff93550819c79d02dd912ed7da9264762d2",
+      "cutCount": 334,
+      "routeLengths": [
+        35
+      ],
+      "stock": {
+        "id": "headland-twin-ledge",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-headland-twin-ledge",
+        "sourceVersion": "celestial-frontier-cavern-headland-twin-ledge-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "headland-twin-ledge",
+          "kind": "cave",
+          "x": 598.5,
+          "y": 132,
+          "z": 524.5
+        },
+        "groundedApproach": [
+          [
+            601,
+            134,
+            524
+          ],
+          [
+            600,
+            133,
+            524
+          ],
+          [
+            599,
+            132,
+            524
+          ],
+          [
+            598,
+            132,
+            524
+          ]
+        ],
+        "fullNativeRoute": 35,
+        "nativeCutSha256": "bf2ecd008cf40d30bfc924ba2386fff93550819c79d02dd912ed7da9264762d2",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "crescent-moon-fall",
+      "nativeSource": "celestial-frontier-cavern-crescent-moon-fall-v1",
+      "cutSha256": "cc3a7cdcb2b047974507e44d7375ccda7d4a1fc2985752996fb4750dfa327017",
+      "cutCount": 264,
+      "routeLengths": [
+        24
+      ],
+      "stock": {
+        "id": "crescent-moon-fall",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-crescent-moon-fall",
+        "sourceVersion": "celestial-frontier-cavern-crescent-moon-fall-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "crescent-moon-fall",
+          "kind": "cave",
+          "x": 539.5,
+          "y": 134,
+          "z": 570.5
+        },
+        "groundedApproach": [
+          [
+            542,
+            134,
+            570
+          ],
+          [
+            541,
+            134,
+            570
+          ],
+          [
+            540,
+            134,
+            570
+          ],
+          [
+            539,
+            134,
+            570
+          ]
+        ],
+        "fullNativeRoute": 24,
+        "nativeCutSha256": "cc3a7cdcb2b047974507e44d7375ccda7d4a1fc2985752996fb4750dfa327017",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "mesa-inverted-switch",
+      "nativeSource": "celestial-frontier-cavern-mesa-inverted-switch-v1",
+      "cutSha256": "6ed0b5173c751e9239c9e10aab957b419ba5a650f91ca7305c1b535948ef69af",
+      "cutCount": 330,
+      "routeLengths": [
+        25
+      ],
+      "stock": {
+        "id": "mesa-inverted-switch",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-mesa-inverted-switch",
+        "sourceVersion": "celestial-frontier-cavern-mesa-inverted-switch-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "mesa-inverted-switch",
+          "kind": "cave",
+          "x": 554.5,
+          "y": 147,
+          "z": 573.5
+        },
+        "groundedApproach": [
+          [
+            551,
+            145,
+            573
+          ],
+          [
+            552,
+            146,
+            573
+          ],
+          [
+            553,
+            147,
+            573
+          ],
+          [
+            554,
+            147,
+            573
+          ]
+        ],
+        "fullNativeRoute": 25,
+        "nativeCutSha256": "6ed0b5173c751e9239c9e10aab957b419ba5a650f91ca7305c1b535948ef69af",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "apex-lee-shoulder",
+      "nativeSource": "celestial-frontier-cavern-apex-lee-shoulder-v1",
+      "cutSha256": "ea14f3c4720702389ee2cb6bf0820fe85134cb152a4e89dafc2f2545687e8b2d",
+      "cutCount": 245,
+      "routeLengths": [
+        21
+      ],
+      "stock": {
+        "id": "apex-lee-shoulder",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-apex-lee-shoulder",
+        "sourceVersion": "celestial-frontier-cavern-apex-lee-shoulder-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "apex-lee-shoulder",
+          "kind": "cave",
+          "x": 593.5,
+          "y": 164,
+          "z": 403.5
+        },
+        "groundedApproach": [
+          [
+            593,
+            163,
+            406
+          ],
+          [
+            593,
+            164,
+            405
+          ],
+          [
+            593,
+            164,
+            404
+          ],
+          [
+            593,
+            164,
+            403
+          ]
+        ],
+        "fullNativeRoute": 21,
+        "nativeCutSha256": "ea14f3c4720702389ee2cb6bf0820fe85134cb152a4e89dafc2f2545687e8b2d",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "open-road-rising-siphon",
+      "nativeSource": "celestial-frontier-cavern-open-road-rising-siphon-v1",
+      "cutSha256": "e01fe30be319117f5159b51b412f8d342dbba79f92433770335b891a3e08d8e8",
+      "cutCount": 373,
+      "routeLengths": [
+        31
+      ],
+      "stock": {
+        "id": "open-road-rising-siphon",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-open-road-rising-siphon",
+        "sourceVersion": "celestial-frontier-cavern-open-road-rising-siphon-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "open-road-rising-siphon",
+          "kind": "cave",
+          "x": 658.5,
+          "y": 134,
+          "z": 577.5
+        },
+        "groundedApproach": [
+          [
+            658,
+            135,
+            574
+          ],
+          [
+            658,
+            134,
+            575
+          ],
+          [
+            658,
+            134,
+            576
+          ],
+          [
+            658,
+            134,
+            577
+          ]
+        ],
+        "fullNativeRoute": 31,
+        "nativeCutSha256": "e01fe30be319117f5159b51b412f8d342dbba79f92433770335b891a3e08d8e8",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "outwash-low-head",
+      "nativeSource": "celestial-frontier-cavern-outwash-low-head-v1",
+      "cutSha256": "215b966276be872308f8a2afa0e9f055f8ac6c1bd5e10b635426ab81154f734f",
+      "cutCount": 309,
+      "routeLengths": [
+        28,
+        28
+      ],
+      "stock": {
+        "id": "outwash-low-head",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-outwash-low-head",
+        "sourceVersion": "celestial-frontier-cavern-outwash-low-head-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "outwash-low-head",
+          "kind": "cave",
+          "x": 539.5,
+          "y": 129,
+          "z": 635.5
+        },
+        "groundedApproach": [
+          [
+            538,
+            129,
+            633
+          ],
+          [
+            538,
+            129,
+            634
+          ],
+          [
+            538,
+            129,
+            635
+          ],
+          [
+            539,
+            129,
+            635
+          ]
+        ],
+        "fullNativeRoute": 28,
+        "nativeCutSha256": "215b966276be872308f8a2afa0e9f055f8ac6c1bd5e10b635426ab81154f734f",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "basin-blackwater-split",
+      "nativeSource": "celestial-frontier-cavern-basin-blackwater-split-v1",
+      "cutSha256": "490ee8d8dba5f27f878c6b068da5fbe38a92aeaaaba6548f5a2f45c7af7258f0",
+      "cutCount": 675,
+      "routeLengths": [
+        33,
+        52
+      ],
+      "stock": {
+        "id": "basin-blackwater-split",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-basin-blackwater-split",
+        "sourceVersion": "celestial-frontier-cavern-basin-blackwater-split-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "basin-blackwater-split",
+          "kind": "cave",
+          "x": 614.5,
+          "y": 131,
+          "z": 589.5
+        },
+        "groundedApproach": [
+          [
+            614,
+            131,
+            586
+          ],
+          [
+            614,
+            131,
+            587
+          ],
+          [
+            614,
+            131,
+            588
+          ],
+          [
+            614,
+            131,
+            589
+          ]
+        ],
+        "fullNativeRoute": 33,
+        "nativeCutSha256": "490ee8d8dba5f27f878c6b068da5fbe38a92aeaaaba6548f5a2f45c7af7258f0",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "table-buried-transept",
+      "nativeSource": "celestial-frontier-cavern-table-buried-transept-v1",
+      "cutSha256": "519ec693e34476f013eefef96b2607d2e273043fbaeab3d4edc96a28eab3b880",
+      "cutCount": 406,
+      "routeLengths": [
+        31,
+        45
+      ],
+      "stock": {
+        "id": "table-buried-transept",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-table-buried-transept",
+        "sourceVersion": "celestial-frontier-cavern-table-buried-transept-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "table-buried-transept",
+          "kind": "cave",
+          "x": 562.5,
+          "y": 134,
+          "z": 524.5
+        },
+        "groundedApproach": [
+          [
+            565,
+            134,
+            524
+          ],
+          [
+            564,
+            134,
+            524
+          ],
+          [
+            563,
+            134,
+            524
+          ],
+          [
+            562,
+            134,
+            524
+          ]
+        ],
+        "fullNativeRoute": 31,
+        "nativeCutSha256": "519ec693e34476f013eefef96b2607d2e273043fbaeab3d4edc96a28eab3b880",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "pilgrim-forked-descent",
+      "nativeSource": "celestial-frontier-cavern-pilgrim-forked-descent-v1",
+      "cutSha256": "031afb0864d59286736eecf7290cf6c78f9e43e89f94300a34fd79a27087fb55",
+      "cutCount": 469,
+      "routeLengths": [
+        54,
+        24
+      ],
+      "stock": {
+        "id": "pilgrim-forked-descent",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-pilgrim-forked-descent",
+        "sourceVersion": "celestial-frontier-cavern-pilgrim-forked-descent-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "pilgrim-forked-descent",
+          "kind": "cave",
+          "x": 599.5,
+          "y": 164,
+          "z": 679.5
+        },
+        "groundedApproach": [
+          [
+            602,
+            164,
+            679
+          ],
+          [
+            601,
+            164,
+            679
+          ],
+          [
+            600,
+            164,
+            679
+          ],
+          [
+            599,
+            164,
+            679
+          ]
+        ],
+        "fullNativeRoute": 54,
+        "nativeCutSha256": "031afb0864d59286736eecf7290cf6c78f9e43e89f94300a34fd79a27087fb55",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "gates-south-pier-loop",
+      "nativeSource": "celestial-frontier-cavern-gates-south-pier-loop-v1",
+      "cutSha256": "a792e4985d2b427504e6ca098f3c827dd97ec034cd6b21f8fdcace28f5293e9c",
+      "cutCount": 611,
+      "routeLengths": [
+        35,
+        29
+      ],
+      "stock": {
+        "id": "gates-south-pier-loop",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-gates-south-pier-loop",
+        "sourceVersion": "celestial-frontier-cavern-gates-south-pier-loop-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "gates-south-pier-loop",
+          "kind": "cave",
+          "x": 594.5,
+          "y": 147,
+          "z": 642.5
+        },
+        "groundedApproach": [
+          [
+            591,
+            147,
+            642
+          ],
+          [
+            592,
+            147,
+            642
+          ],
+          [
+            593,
+            147,
+            642
+          ],
+          [
+            594,
+            147,
+            642
+          ]
+        ],
+        "fullNativeRoute": 35,
+        "nativeCutSha256": "a792e4985d2b427504e6ca098f3c827dd97ec034cd6b21f8fdcace28f5293e9c",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "stern-tide-crease",
+      "nativeSource": "celestial-frontier-cavern-stern-tide-crease-v1",
+      "cutSha256": "d32402d0e8725b475ea08a495652e28716b7773dfa7e9e9c3e1f125d2f377bd9",
+      "cutCount": 404,
+      "routeLengths": [
+        40
+      ],
+      "stock": {
+        "id": "stern-tide-crease",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-stern-tide-crease",
+        "sourceVersion": "celestial-frontier-cavern-stern-tide-crease-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "stern-tide-crease",
+          "kind": "cave",
+          "x": 641.5,
+          "y": 138,
+          "z": 582.5
+        },
+        "groundedApproach": [
+          [
+            641,
+            139,
+            579
+          ],
+          [
+            641,
+            138,
+            580
+          ],
+          [
+            641,
+            138,
+            581
+          ],
+          [
+            641,
+            138,
+            582
+          ]
+        ],
+        "fullNativeRoute": 40,
+        "nativeCutSha256": "d32402d0e8725b475ea08a495652e28716b7773dfa7e9e9c3e1f125d2f377bd9",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "morning-wall-shadow-cell",
+      "nativeSource": "celestial-frontier-cavern-morning-wall-shadow-cell-v1",
+      "cutSha256": "ba2a02e521aca13b92654be81064c1c6b2c8ba5635d642cc6820f951261fe2c0",
+      "cutCount": 468,
+      "routeLengths": [
+        50
+      ],
+      "stock": {
+        "id": "morning-wall-shadow-cell",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-morning-wall-shadow-cell",
+        "sourceVersion": "celestial-frontier-cavern-morning-wall-shadow-cell-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "morning-wall-shadow-cell",
+          "kind": "cave",
+          "x": 602.5,
+          "y": 143,
+          "z": 639.5
+        },
+        "groundedApproach": [
+          [
+            599,
+            143,
+            639
+          ],
+          [
+            600,
+            143,
+            639
+          ],
+          [
+            601,
+            143,
+            639
+          ],
+          [
+            602,
+            143,
+            639
+          ]
+        ],
+        "fullNativeRoute": 50,
+        "nativeCutSha256": "ba2a02e521aca13b92654be81064c1c6b2c8ba5635d642cc6820f951261fe2c0",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "second-court-stone-sluice",
+      "nativeSource": "celestial-frontier-cavern-second-court-stone-sluice-v1",
+      "cutSha256": "0bd6cac4e69117efd3cd225f5b11d9737c699cf3365b3cb98a361954b0c10e24",
+      "cutCount": 507,
+      "routeLengths": [
+        44,
+        20
+      ],
+      "stock": {
+        "id": "second-court-stone-sluice",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-second-court-stone-sluice",
+        "sourceVersion": "celestial-frontier-cavern-second-court-stone-sluice-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "second-court-stone-sluice",
+          "kind": "cave",
+          "x": 670.5,
+          "y": 139,
+          "z": 638.5
+        },
+        "groundedApproach": [
+          [
+            670,
+            139,
+            641
+          ],
+          [
+            670,
+            139,
+            640
+          ],
+          [
+            670,
+            139,
+            639
+          ],
+          [
+            670,
+            139,
+            638
+          ]
+        ],
+        "fullNativeRoute": 44,
+        "nativeCutSha256": "0bd6cac4e69117efd3cd225f5b11d9737c699cf3365b3cb98a361954b0c10e24",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "lower-pin-trapeze",
+      "nativeSource": "celestial-frontier-cavern-lower-pin-trapeze-v1",
+      "cutSha256": "a5f8d334b8a53ea0b73769cb116fa832c2f716b8234016486f1f64294c8488db",
+      "cutCount": 425,
+      "routeLengths": [
+        46
+      ],
+      "stock": {
+        "id": "lower-pin-trapeze",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-lower-pin-trapeze",
+        "sourceVersion": "celestial-frontier-cavern-lower-pin-trapeze-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "lower-pin-trapeze",
+          "kind": "cave",
+          "x": 616.5,
+          "y": 145,
+          "z": 584.5
+        },
+        "groundedApproach": [
+          [
+            616,
+            145,
+            581
+          ],
+          [
+            616,
+            145,
+            582
+          ],
+          [
+            616,
+            145,
+            583
+          ],
+          [
+            616,
+            145,
+            584
+          ]
+        ],
+        "fullNativeRoute": 46,
+        "nativeCutSha256": "a5f8d334b8a53ea0b73769cb116fa832c2f716b8234016486f1f64294c8488db",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    },
+    {
+      "id": "tidebreak-crown-partition",
+      "nativeSource": "celestial-frontier-cavern-tidebreak-crown-partition-v1",
+      "cutSha256": "2ae204d63e8a70c04b3bf20295aa4482abc662710fc2f944a1b2a9428eb32aa7",
+      "cutCount": 646,
+      "routeLengths": [
+        51,
+        27
+      ],
+      "stock": {
+        "id": "tidebreak-crown-partition",
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v91-tidebreak-crown-partition",
+        "sourceVersion": "celestial-frontier-cavern-tidebreak-crown-partition-v1",
+        "stage": "complete",
+        "errors": [],
+        "release": "20261212-civilization-foundation-alignment-rc1",
+        "marker": {
+          "id": "tidebreak-crown-partition",
+          "kind": "cave",
+          "x": 588.5,
+          "y": 144,
+          "z": 573.5
+        },
+        "groundedApproach": [
+          [
+            588,
+            144,
+            576
+          ],
+          [
+            588,
+            144,
+            575
+          ],
+          [
+            588,
+            144,
+            574
+          ],
+          [
+            588,
+            144,
+            573
+          ]
+        ],
+        "fullNativeRoute": 51,
+        "nativeCutSha256": "2ae204d63e8a70c04b3bf20295aa4482abc662710fc2f944a1b2a9428eb32aa7",
+        "coldExact": true,
+        "historicalPreserved": true
+      }
+    }
+  ]
+}

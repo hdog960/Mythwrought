@@ -1,0 +1,96 @@
+import { settlementEarthworksDigest } from './settlement-earthworks.mjs';
+import { consecutiveVillageRoadStages, openVillagePlacementStage } from './placement-stage.mjs';
+import { readVillagePlacementSave } from './placement-save-repair.mjs';
+import { SettlementLayoutRefusal, describeSettlementLayoutRefusal } from './settlement-fit.mjs';
+import { prepareHillsideReceiver, readHillsideTerrainPlan } from './settlement-hillside.mjs';
+import { openPrestigePavedRoute } from './prestige-paved-route.mjs';
+import { prepareSettlementMaterializer } from './settlement-materializer.mjs';
+
+export const prestigeProposalKind = 'mythwrought.settlement-prestige.v1';
+const digest = /^[a-f0-9]{64}$/;
+const bytes = data => JSON.stringify(data);
+const refused = state => ({ ok: false, state });
+const sha = text => settlementEarthworksDigest(text);
+
+/** The caller supplies the authenticated, detached before-image and its complete
+ * owner reservation reader. Model output carries proposals only. Neither
+ * terrain nor road rows from a proposal are ever used directly for writes.
+ */
+export async function preparePrestigeSettlement({ world, storage, site, catalog, proposal,
+  reservedAt, buildHearthsDoorSuccessor, expectedPlanBytes, pavedRoutePermit, verifyPavedRoutePermit, sharedYardEdge }) {
+  const scope = { site: site?.id, seed: world?.seed, generator: world?.base.generationProfile?.generator };
+  if (typeof scope.site !== 'string' || typeof scope.generator !== 'string' || !Number.isSafeInteger(scope.seed) ||
+      proposal?.kind !== prestigeProposalKind || !digest.test(proposal.beforeSha256 ?? '') ||
+      !digest.test(proposal.original?.sourceVersion ?? '') || typeof reservedAt !== 'function' ||
+      typeof buildHearthsDoorSuccessor !== 'function' || !storage || !catalog ||
+      proposal.scope?.site !== scope.site || proposal.scope.seed !== scope.seed ||
+      proposal.scope.generator !== scope.generator ||
+      (proposal.earthworks !== undefined && (!Array.isArray(proposal.earthworks?.cuts) ||
+        !Array.isArray(proposal.earthworks?.foundation)))) return refused('invalid-prestige-proposal');
+  proposal = structuredClone(proposal);
+
+  const readBefore = () => readVillagePlacementSave(storage, scope.seed, { includePack3: true });
+  const before = bytes(readBefore());
+  if (await sha(before) !== proposal.beforeSha256) return refused('wrong-prestige-before-image');
+
+  const { canonicalId, sourceVersion } = proposal.original;
+  const entry = catalog.get(canonicalId);
+  if (entry?.sourceVersion !== sourceVersion || !entry.placement ||
+      !entry.settlements.includes(site.classification)) return refused('exact-placement-contract-required');
+  const blueprint = await catalog.loadBlueprint(canonicalId, { settlement: site.classification, version: sourceVersion });
+  if (!blueprint || await sha(bytes(blueprint)) !== sourceVersion) return refused('wrong-prestige-source');
+
+  if (proposal.approachFill !== undefined && pavedRoutePermit === undefined)
+    return refused('unverified-paved-route-permit');
+  let pavedRoute;
+  if (pavedRoutePermit !== undefined) {
+    pavedRoute = await openPrestigePavedRoute({ permit: pavedRoutePermit, verifyPermit: verifyPavedRoutePermit,
+      scope, beforeSha256: proposal.beforeSha256, original: proposal.original, pose: proposal.pose,
+      approach: proposal.approach, road: proposal.road, approachFill: proposal.approachFill });
+    if (!pavedRoute) return refused('unverified-paved-route-permit');
+    if (bytes(readBefore()) !== before) return refused('stale-prestige-before-image');
+  }
+
+  const prepared = prepareHillsideReceiver({ world, site, catalog, blueprint, canonicalId, pose: proposal.pose,
+    approach: proposal.approach, deferredRoad: proposal.road, reservedAt, prestige: true, pavedRoute, approachFill: proposal.approachFill,
+    ...(sharedYardEdge !== undefined && { sharedYardEdge }) });
+  if (!prepared.ok) return { ...prepared, state: prepared.reason };
+
+  const { candidate } = prepared;
+  if (proposal.entrance !== undefined && bytes(proposal.entrance) !== bytes(candidate.plan.entrances[0]))
+    return refused('different-prestige-entrance');
+  const terrain = readHillsideTerrainPlan(candidate);
+  const proposed = proposal.earthworks;
+  if (proposed !== undefined && (bytes(proposed.cuts) !== bytes(terrain.cuts) ||
+      bytes(proposed.foundation) !== bytes(terrain.foundation))) return refused('different-prestige-earthworks');
+
+  const planBytes = bytes({ kind: prestigeProposalKind, scope, beforeSha256: proposal.beforeSha256,
+    original: { canonicalId, sourceVersion }, pose: { origin: candidate.plan.origin, turns: candidate.plan.turns },
+    approaches: candidate.approaches, volumeSha256: await sha(bytes(terrain.volume)),
+    volumeCells: terrain.volume.length, cuts: terrain.cuts, foundation: terrain.foundation,
+    road: proposal.road ?? null,
+    ...(prepared.sharedYardEdge && { sharedYardEdge: prepared.sharedYardEdge }),
+    ...(proposal.approachFill !== undefined && { approachFill: candidate.approachFill }),
+    ...(terrain.derivedApproachFill && { derivedApproachFill: terrain.derivedApproachFill }),
+    ...(terrain.recessLanding && { recessLanding: terrain.recessLanding }) });
+  if (expectedPlanBytes !== undefined && expectedPlanBytes !== planBytes)
+    return refused('different-prestige-replay');
+  const planSha256 = await sha(planBytes);
+  const isCurrent = () => bytes(readBefore()) === before;
+  if (!isCurrent()) return refused('stale-prestige-before-image');
+  try {
+    const materializer = await prepareSettlementMaterializer({ world, catalog, buildHearthsDoorSuccessor,
+      survey: { site, plots: [{ candidate }], isCurrent } });
+    const result = materializer.stage(storage);
+    if (!result.ok) return result;
+    const placement = openVillagePlacementStage(result.record, scope).stage;
+    if (!placement || bytes(placement.before) !== before || !isCurrent() ||
+        result.paving && !consecutiveVillageRoadStages(result.record, result.paving, scope))
+      return refused('different-prestige-stage-chain');
+    return Object.freeze({ ok: true, planBytes, planSha256, placement: result.record,
+      ...(result.paving && { paving: result.paving }) });
+  } catch (error) {
+    if (!(error instanceof SettlementLayoutRefusal)) throw error;
+    return { ...refused('prestige-stock-refusal'), ...describeSettlementLayoutRefusal(error) };
+  }
+}

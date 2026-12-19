@@ -1,0 +1,108 @@
+{
+  "release": "20261211-v48-reviewed-snow-village-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 27070,
+  "generator": "mythwrought-world-ascension-v48",
+  "occupied": [
+    180,
+    -743,
+    19,
+    -88,
+    27051
+  ],
+  "dungeon": {
+    "id": "fd:v1:27070:0:0",
+    "graph": "fd1:0701de8335bcb132",
+    "entrance": [
+      782,
+      -149,
+      124
+    ],
+    "hub": [
+      812,
+      -149,
+      124
+    ],
+    "socket": [
+      771,
+      -149,
+      124
+    ],
+    "theme": "eternal-catacombs",
+    "architecture": 6,
+    "closedGates": 20
+  },
+  "village": {
+    "scope": {
+      "site": "civ:surface-v1:27070:-2:-3",
+      "seed": 27070,
+      "generator": "mythwrought-world-ascension-v48"
+    },
+    "buildings": 6,
+    "pavingCells": 221,
+    "receiptRevisions": [
+      1,
+      2
+    ],
+    "exactOfflineColdReopen": true
+  },
+  "snow": {
+    "scope": {
+      "site": "civ:surface-v1:27070:1:-2",
+      "seed": 27070,
+      "generator": "mythwrought-world-ascension-v48"
+    },
+    "buildings": 6,
+    "pavingCells": 251,
+    "receiptRevisions": [
+      1,
+      2
+    ],
+    "exactOfflineColdReopen": true
+  },
+  "snowServices": {
+    "landmark": {
+      "id": "frostmug-hearth-27070-1--2",
+      "label": "Frostmug Hearth",
+      "point": [
+        1247,
+        11,
+        -981
+      ],
+      "floor": 4
+    },
+    "innkeeper": {
+      "id": "citizen:frostmug:27070:1:-2:innkeeper",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "serve-at-counter",
+      "restored": true,
+      "actor": {
+        "id": "mob-kvy-5",
+        "position": [
+          1245.500657205289,
+          11,
+          -979.4134331718712
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "exactOfflineWorkday": true
+  },
+  "exactOfflineColdReopen": true,
+  "fiveHistoricalSavesExact": true,
+  "nativeConnectorWalk": true,
+  "startupTimings": [
+    {
+      "phase": "create the extended reviewed world with the origin disconnected",
+      "seed": 27070,
+      "elapsedMs": 69850
+    },
+    {
+      "phase": "restore the original Frostmug workday offline",
+      "seed": 27070,
+      "elapsedMs": 24977
+    }
+  ]
+}

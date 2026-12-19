@@ -6,8 +6,9 @@ import assert from 'node:assert/strict';
 import {BLOCK} from '../src/voxel.mjs';
 import {PACK3_BUILDER_SYMBOLS,PACK3_BUILDER_IDS} from '../src/builder-assets/pack3.mjs';
 import {createPack3RuntimeStage,meshPack3PhysicalAsset,PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,
- PACK3_RUNTIME_LIMIT} from '../src/builder-assets/pack3-runtime.mjs';
+ PACK3_RUNTIME_EXPANDED_INPUT_LIMIT,PACK3_RUNTIME_LIMIT,validatePack3ChunkVertexBudget} from '../src/builder-assets/pack3-runtime.mjs';
 import {PACK3_MAX_ADDED_VERTICES_PER_CHUNK} from '../src/builder-assets/pack3-live.mjs';
+import {indexTerrainTriangles} from '../src/indexed-terrain-geometry.mjs';
 const world=seed=>({seed,edits:new Map(),get:()=>BLOCK.AIR});
 const yawFor=(id,i)=>id<=112?0:i%4;
 test('256 real shaped blueprint voxels compile across 64 separate chunks with bounded GPU uploads and exact restore',()=>{
@@ -49,11 +50,15 @@ test('over-budget offscreen structure cannot be accepted or serialized, even wit
   asset:symbol,orientation:yaw,at:[i%16,10,Math.floor(i/16)]
  }));
  const empty=rt.serialize();
+ assert.throws(()=>validatePack3ChunkVertexBudget(cells),
+  error=>error.sectionKey==='0,0,0'&&/GPU budget/.test(error.message));
+ assert.doesNotThrow(()=>validatePack3ChunkVertexBudget(cells.slice(0,count-1)));
  assert.throws(()=>rt.placeMany(cells),/GPU budget/);
  assert.equal(rt.size(),0,'Rejected placement must be atomic');
  assert.equal(rt.serialize(),empty,'A rejected structure cannot become saved state');
  assert.equal(rt.placeMany(cells.slice(0,count-1)),count-1);
  const existing=rt.serialize();
+ assert.doesNotThrow(()=>validatePack3ChunkVertexBudget(cells.slice(count-1)));
  assert.throws(()=>rt.placeMany(cells.slice(count-1)),/GPU budget/);
  assert.equal(rt.size(),count-1);
  assert.equal(rt.serialize(),existing);
@@ -74,6 +79,35 @@ test('physical chunk cap is independently enforced in underground sections',()=>
  assert.ok(top.length/9<=PACK3_RUNTIME_CHUNK_VERTEX_LIMIT);
  assert.ok(below.length/9<=PACK3_RUNTIME_CHUNK_VERTEX_LIMIT);
  assert.equal(rt.chunkMesh(0,0,-2).length,0);
+});
+test('indexed roof placement preserves exact triangles and the original vertex and byte limits',()=>{
+ const triangleLimit=Math.floor(24000/meshPack3PhysicalAsset('pack3:025').vertexCount);
+ const rows=Array.from({length:200},(_,i)=>({asset:'pack3:025',orientation:0,at:[i%16,22,Math.floor(i/16)]}));
+ const roof=rows.slice(0,56),stage=createPack3RuntimeStage(world(92),{allowIndexed:true});
+ assert.doesNotThrow(()=>validatePack3ChunkVertexBudget(roof));
+ assert.doesNotThrow(()=>validatePack3ChunkVertexBudget(roof,{allowIndexed:true}));
+ assert.equal(stage.placeMany(roof),56);
+ assert.equal(stage.chunkNeedsIndex(0,0,1),true);
+ const original=stage.chunkMesh(0,0,1);
+ const {vertices,indices}=indexTerrainTriangles([original]);
+ assert.equal(vertices.length/9,10304);
+ assert.ok(vertices.byteLength+indices.byteLength<=PACK3_RUNTIME_CHUNK_VERTEX_LIMIT*36);
+ const reconstructed=new Float32Array(original.length);
+ for(const [position,index] of indices.entries())reconstructed.set(vertices.subarray(index*9,index*9+9),position*9);
+ assert.deepEqual(reconstructed,original);
+ const saved=stage.serialize();
+ assert.equal(stage.placeMany(rows.slice(56,triangleLimit)),triangleLimit-56);
+ assert.equal(stage.compactChunkMesh(0,0,1).indices.length,triangleLimit*meshPack3PhysicalAsset('pack3:025').vertexCount);
+ assert.equal(stage.placeMany(rows.slice(triangleLimit,100)),100-triangleLimit);
+ assert.ok(stage.compactChunkMesh(0,0,1).indices.length>24000);
+ const dense=stage.serialize();
+ assert.equal(stage.placeMany(rows.slice(100)),100);
+ assert.notEqual(stage.serialize(),dense);
+ const reopened=createPack3RuntimeStage(world(92),{allowIndexed:true});
+ assert.equal(reopened.restore(saved),56);
+ assert.deepEqual(reopened.chunkMesh(0,0,1),original);
+ assert.equal(reopened.remove(roof[0].at),true);
+ assert.ok(reopened.chunkMesh(0,0,1).length<original.length);
 });
 test('bulk plan rejects any edited legacy or biome world cell without partly registering its other shapes',()=>{
  const w=world(147),rt=createPack3RuntimeStage(w,{worldId:'seed-147'});

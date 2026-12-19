@@ -1,0 +1,489 @@
+{
+  "release": "20261211-generated-heartwood-sanctum-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 27193,
+  "generator": "mythwrought-world-ascension-v52",
+  "site": "aw:gateway:v2:27193:139:-31:123",
+  "dungeon": {
+    "id": "fd:v1:27193:0:0",
+    "graph": "fd1:f264a80017c0f541",
+    "entrance": [
+      507,
+      -158,
+      127
+    ],
+    "hub": [
+      537,
+      -158,
+      127
+    ],
+    "socket": [
+      496,
+      -158,
+      127
+    ],
+    "theme": "drowned-kingdom",
+    "architecture": 6,
+    "closedGates": 16
+  },
+  "pose": {
+    "x": 139.5,
+    "z": 119.47819155802478,
+    "feet": -29.999003749999996,
+    "yaw": 0,
+    "seed": 27193,
+    "creative": false,
+    "onGround": true
+  },
+  "isolatedV52Fixture": true,
+  "originalRelicReceipt": {
+    "revision": 1,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:gateway-relic",
+      "attemptId": "aw:gateway:v2:27193:139:-31:123",
+      "expectedRevision": 0,
+      "sourceRevision": "terrain:1",
+      "evidence": "{\"siteId\":\"aw:gateway:v2:27193:139:-31:123\",\"pedestal\":{\"x\":139,\"y\":-28,\"z\":123},\"revision\":1}"
+    },
+    "claim": "aw:gateway:v2:27193:139:-31:123",
+    "outcome": "{\"item\":\"aetherheart\",\"quantity\":1}"
+  },
+  "exactOfflineRelicReplay": false,
+  "historicalWorldsPreserved": [
+    180,
+    -743,
+    19,
+    -88,
+    27051
+  ],
+  "expedition": {
+    "edits": [
+      [
+        135,
+        -30,
+        122,
+        0
+      ],
+      [
+        135,
+        -30,
+        123,
+        0
+      ],
+      [
+        136,
+        -24,
+        126,
+        0
+      ],
+      [
+        137,
+        -24,
+        120,
+        0
+      ],
+      [
+        137,
+        -24,
+        126,
+        0
+      ]
+    ],
+    "arrival": {
+      "pose": {
+        "x": 225.5,
+        "z": -556.5,
+        "feet": 25.001,
+        "yaw": -2.356194490192345,
+        "seed": 27193,
+        "creative": false,
+        "onGround": true
+      },
+      "owners": {
+        "owners": 4,
+        "nonempty": 4,
+        "bytes": 1866240,
+        "peakStagedBytes": 1866240,
+        "loaded": 0,
+        "retired": 0,
+        "refreshed": 0,
+        "keys": [
+          "sky:14,-35,0",
+          "sky:13,-35,0",
+          "sky:14,-36,0",
+          "sky:13,-36,0"
+        ]
+      },
+      "error": 0
+    },
+    "rootMaze": {
+      "site": "aw:underground25:entry-trial:3456462574:-1538:-45:-739:0",
+      "rootMaze": {
+        "site": "aw:underground25:entry-trial:3456462574:-1538:-45:-739:0",
+        "gate": "entry-verified",
+        "memory": {
+          "kind": "root-memory",
+          "room": "aw:dungeon-room:1:trial",
+          "revision": 3,
+          "expectedRevision": 2,
+          "values": [
+            0,
+            0,
+            0
+          ],
+          "progress": 3,
+          "lastTick": null,
+          "complete": true,
+          "result": "request-owner-puzzle-verification"
+        },
+        "cueObserved": true,
+        "gallery": "trial-verified",
+        "sanctum": "gallery-verified"
+      },
+      "pose": {
+        "x": -1412.5054588178612,
+        "feet": -51.00000982190715,
+        "z": -708.6993271750075,
+        "yaw": 0.027379376452125626,
+        "pitch": 0.00001963632894006682
+      },
+      "restored": {
+        "x": -1412.5054588178612,
+        "z": -708.6993271750075,
+        "feet": -51.00000982190715,
+        "yaw": 0.027379376452125626,
+        "seed": 27193,
+        "creative": false,
+        "onGround": true
+      },
+      "receipts": [
+        {
+          "revision": 1,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:gateway-relic",
+            "attemptId": "aw:gateway:v2:27193:139:-31:123",
+            "expectedRevision": 0,
+            "sourceRevision": "terrain:1",
+            "evidence": "{\"siteId\":\"aw:gateway:v2:27193:139:-31:123\",\"pedestal\":{\"x\":139,\"y\":-28,\"z\":123},\"revision\":1}"
+          },
+          "claim": "aw:gateway:v2:27193:139:-31:123",
+          "outcome": "{\"item\":\"aetherheart\",\"quantity\":1}"
+        },
+        {
+          "revision": 2,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-reservation",
+            "expectedRevision": 1,
+            "attemptId": "2",
+            "sourceRevision": "terrain:1",
+            "evidence": "{\"cell\":[137,-24,120],\"item\":\"veil-metal\",\"terrain\":1,\"before\":\"a073ddc7\",\"after\":\"fbbeaf60\"}"
+          },
+          "claim": "aw:gateway:v2:27193:139:-31:123:reserve:2",
+          "outcome": "{\"pending\":true,\"cell\":[137,-24,120]}"
+        },
+        {
+          "revision": 3,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-settlement",
+            "expectedRevision": 2,
+            "attemptId": "3",
+            "sourceRevision": "world:fbbeaf60",
+            "evidence": "{\"cell\":[137,-24,120],\"item\":\"veil-metal\",\"terrain\":1,\"before\":\"a073ddc7\",\"after\":\"fbbeaf60\"}"
+          },
+          "claim": "aw:gateway:v2:27193:139:-31:123:ore:137:-24:120",
+          "outcome": "{\"item\":\"veil-metal\",\"cell\":[137,-24,120],\"quantity\":1}"
+        },
+        {
+          "revision": 4,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-reservation",
+            "expectedRevision": 3,
+            "attemptId": "4",
+            "sourceRevision": "terrain:2",
+            "evidence": "{\"cell\":[137,-24,126],\"item\":\"veil-metal\",\"terrain\":2,\"before\":\"fbbeaf60\",\"after\":\"91b1fd5f\"}"
+          },
+          "claim": "aw:gateway:v2:27193:139:-31:123:reserve:4",
+          "outcome": "{\"pending\":true,\"cell\":[137,-24,126]}"
+        },
+        {
+          "revision": 5,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-settlement",
+            "expectedRevision": 4,
+            "attemptId": "5",
+            "sourceRevision": "world:91b1fd5f",
+            "evidence": "{\"cell\":[137,-24,126],\"item\":\"veil-metal\",\"terrain\":2,\"before\":\"fbbeaf60\",\"after\":\"91b1fd5f\"}"
+          },
+          "claim": "aw:gateway:v2:27193:139:-31:123:ore:137:-24:126",
+          "outcome": "{\"item\":\"veil-metal\",\"cell\":[137,-24,126],\"quantity\":1}"
+        },
+        {
+          "revision": 6,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-reservation",
+            "expectedRevision": 5,
+            "attemptId": "6",
+            "sourceRevision": "terrain:3",
+            "evidence": "{\"cell\":[136,-24,126],\"item\":\"veil-metal\",\"terrain\":3,\"before\":\"91b1fd5f\",\"after\":\"761b5f8d\"}"
+          },
+          "claim": "aw:gateway:v2:27193:139:-31:123:reserve:6",
+          "outcome": "{\"pending\":true,\"cell\":[136,-24,126]}"
+        },
+        {
+          "revision": 7,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-settlement",
+            "expectedRevision": 6,
+            "attemptId": "7",
+            "sourceRevision": "world:761b5f8d",
+            "evidence": "{\"cell\":[136,-24,126],\"item\":\"veil-metal\",\"terrain\":3,\"before\":\"91b1fd5f\",\"after\":\"761b5f8d\"}"
+          },
+          "claim": "aw:gateway:v2:27193:139:-31:123:ore:136:-24:126",
+          "outcome": "{\"item\":\"veil-metal\",\"cell\":[136,-24,126],\"quantity\":1}"
+        },
+        {
+          "revision": 8,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-reservation",
+            "expectedRevision": 7,
+            "attemptId": "8",
+            "sourceRevision": "terrain:4",
+            "evidence": "{\"cell\":[135,-30,122],\"item\":\"luminal-stone\",\"terrain\":4,\"before\":\"761b5f8d\",\"after\":\"4b03f9ff\"}"
+          },
+          "claim": "aw:gateway:v2:27193:139:-31:123:reserve:8",
+          "outcome": "{\"pending\":true,\"cell\":[135,-30,122]}"
+        },
+        {
+          "revision": 9,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-settlement",
+            "expectedRevision": 8,
+            "attemptId": "9",
+            "sourceRevision": "world:4b03f9ff",
+            "evidence": "{\"cell\":[135,-30,122],\"item\":\"luminal-stone\",\"terrain\":4,\"before\":\"761b5f8d\",\"after\":\"4b03f9ff\"}"
+          },
+          "claim": "aw:gateway:v2:27193:139:-31:123:ore:135:-30:122",
+          "outcome": "{\"item\":\"luminal-stone\",\"cell\":[135,-30,122],\"quantity\":1}"
+        },
+        {
+          "revision": 10,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-reservation",
+            "expectedRevision": 9,
+            "attemptId": "10",
+            "sourceRevision": "terrain:5",
+            "evidence": "{\"cell\":[135,-30,123],\"item\":\"luminal-stone\",\"terrain\":5,\"before\":\"4b03f9ff\",\"after\":\"48c91a40\"}"
+          },
+          "claim": "aw:gateway:v2:27193:139:-31:123:reserve:10",
+          "outcome": "{\"pending\":true,\"cell\":[135,-30,123]}"
+        },
+        {
+          "revision": 11,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-settlement",
+            "expectedRevision": 10,
+            "attemptId": "11",
+            "sourceRevision": "world:48c91a40",
+            "evidence": "{\"cell\":[135,-30,123],\"item\":\"luminal-stone\",\"terrain\":5,\"before\":\"4b03f9ff\",\"after\":\"48c91a40\"}"
+          },
+          "claim": "aw:gateway:v2:27193:139:-31:123:ore:135:-30:123",
+          "outcome": "{\"item\":\"luminal-stone\",\"cell\":[135,-30,123],\"quantity\":1}"
+        },
+        {
+          "revision": 12,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:lightning-rod",
+            "attemptId": "aw:gateway:v2:27193:139:-31:123:rod",
+            "expectedRevision": 11,
+            "sourceRevision": "terrain:6",
+            "evidence": "{\"siteId\":\"aw:gateway:v2:27193:139:-31:123\",\"pedestal\":{\"x\":139,\"y\":-28,\"z\":123},\"revision\":6}"
+          },
+          "claim": "aw:gateway:v2:27193:139:-31:123:rod",
+          "outcome": "{\"inputs\":[{\"item\":\"aetherheart\",\"quantity\":1},{\"item\":\"veil-metal\",\"quantity\":3},{\"item\":\"luminal-stone\",\"quantity\":2}],\"output\":{\"item\":\"aetherwilds-lightning-rod\",\"quantity\":1}}"
+        },
+        {
+          "revision": 13,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:rod-installation",
+            "attemptId": "aw:gateway:v2:27193:139:-31:123:rod-installed",
+            "expectedRevision": 12,
+            "sourceRevision": "terrain:6",
+            "evidence": "{\"pair\":{\"id\":\"aw:pair:27193:139:-31:123\",\"a\":{\"dimension\":\"main\",\"x\":140,\"y\":-30,\"z\":122},\"b\":{\"dimension\":\"aetherwilds_v1\",\"x\":226,\"y\":25,\"z\":-557}},\"revision\":6}"
+          },
+          "claim": "aw:gateway:v2:27193:139:-31:123:rod-installed",
+          "outcome": "{\"installed\":{\"id\":\"aw:pair:27193:139:-31:123\",\"a\":{\"dimension\":\"main\",\"x\":140,\"y\":-30,\"z\":122},\"b\":{\"dimension\":\"aetherwilds_v1\",\"x\":226,\"y\":25,\"z\":-557}}}"
+        },
+        {
+          "revision": 14,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:first-pair",
+            "sourceRevision": "aw:pair:27193:139:-31:123",
+            "attemptId": "aw:pair:27193:139:-31:123:first-pair",
+            "expectedRevision": 13,
+            "evidence": "{\"dimension\":\"main\",\"x\":141,\"y\":-30,\"z\":124}"
+          },
+          "claim": "aw:pair:27193:139:-31:123:first-pair",
+          "outcome": "{\"type\":\"reserve-first-dimensional-pair\",\"expectedRevision\":13,\"id\":\"aw:pair:27193:139:-31:123:first-pair\",\"source\":{\"dimension\":\"main\",\"x\":140,\"y\":-30,\"z\":122},\"counterpart\":{\"dimension\":\"aetherwilds_v1\",\"x\":226,\"y\":25,\"z\":-557},\"arrival\":{\"dimension\":\"aetherwilds_v1\",\"x\":225,\"y\":25,\"z\":-557}}"
+        },
+        {
+          "revision": 15,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:crossing-reserved",
+            "attemptId": "crossing:14",
+            "expectedRevision": 14,
+            "sourceRevision": "pair:aw:pair:27193:139:-31:123",
+            "evidence": "{\"dimension\":\"main\",\"x\":141,\"y\":-30,\"z\":124}"
+          },
+          "claim": "aw:reserve:crossing:14",
+          "outcome": "{\"id\":\"crossing:14\",\"revision\":14,\"pairId\":\"aw:pair:27193:139:-31:123\",\"source\":{\"dimension\":\"main\",\"x\":141,\"y\":-30,\"z\":124},\"sourceRod\":{\"dimension\":\"main\",\"x\":140,\"y\":-30,\"z\":122},\"targetRod\":{\"dimension\":\"aetherwilds_v1\",\"x\":226,\"y\":25,\"z\":-557},\"destination\":{\"dimension\":\"aetherwilds_v1\",\"x\":225,\"y\":25,\"z\":-557}}"
+        },
+        {
+          "revision": 16,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:crossing-settled",
+            "attemptId": "crossing:14",
+            "expectedRevision": 15,
+            "sourceRevision": "pair:aw:pair:27193:139:-31:123",
+            "evidence": "{\"id\":\"crossing:14\",\"revision\":14,\"pairId\":\"aw:pair:27193:139:-31:123\",\"source\":{\"dimension\":\"main\",\"x\":141,\"y\":-30,\"z\":124},\"sourceRod\":{\"dimension\":\"main\",\"x\":140,\"y\":-30,\"z\":122},\"targetRod\":{\"dimension\":\"aetherwilds_v1\",\"x\":226,\"y\":25,\"z\":-557},\"destination\":{\"dimension\":\"aetherwilds_v1\",\"x\":225,\"y\":25,\"z\":-557}}"
+          },
+          "claim": "aw:crossed:crossing:14",
+          "outcome": "{\"type\":\"commit-dimensional-location\",\"id\":\"crossing:14\",\"expectedRevision\":15,\"destination\":{\"dimension\":\"aetherwilds_v1\",\"x\":225,\"y\":25,\"z\":-557},\"pairId\":\"aw:pair:27193:139:-31:123\"}"
+        },
+        {
+          "revision": 17,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:root-maze",
+            "sourceRevision": "crossing:14",
+            "expectedRevision": 16,
+            "attemptId": "17",
+            "evidence": "{\"kind\":\"root-entry\",\"position\":{\"x\":-1538,\"y\":-45,\"z\":-717},\"cell\":[-1538,-44,-716]}"
+          },
+          "claim": "aw:underground25:entry-trial:3456462574:-1538:-45:-739:0:17",
+          "outcome": "{\"action\":\"root-entry\",\"site\":\"aw:underground25:entry-trial:3456462574:-1538:-45:-739:0\",\"gate\":\"entry-verified\",\"memory\":{\"room\":\"aw:dungeon-room:1:trial\",\"kind\":\"root-memory\",\"revision\":0,\"values\":[0,0,0],\"progress\":0,\"lastTick\":null,\"complete\":false},\"cueObserved\":false}"
+        },
+        {
+          "revision": 18,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:root-maze",
+            "sourceRevision": "crossing:14",
+            "expectedRevision": 17,
+            "attemptId": "18",
+            "evidence": "{\"kind\":\"root-cue\",\"position\":{\"x\":-1538,\"y\":-45,\"z\":-728}}"
+          },
+          "claim": "aw:underground25:entry-trial:3456462574:-1538:-45:-739:0:18",
+          "outcome": "{\"action\":\"root-cue\",\"site\":\"aw:underground25:entry-trial:3456462574:-1538:-45:-739:0\",\"gate\":\"entry-verified\",\"memory\":{\"room\":\"aw:dungeon-room:1:trial\",\"kind\":\"root-memory\",\"revision\":0,\"values\":[0,0,0],\"progress\":0,\"lastTick\":null,\"complete\":false},\"cueObserved\":true}"
+        },
+        {
+          "revision": 19,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:root-maze",
+            "sourceRevision": "crossing:14",
+            "expectedRevision": 18,
+            "attemptId": "19",
+            "evidence": "{\"kind\":\"root-recall\",\"ordinal\":1,\"position\":{\"x\":-1538,\"y\":-45,\"z\":-702},\"cell\":[-1537,-44,-702]}"
+          },
+          "claim": "aw:underground25:entry-trial:3456462574:-1538:-45:-739:0:19",
+          "outcome": "{\"action\":\"root-recall\",\"site\":\"aw:underground25:entry-trial:3456462574:-1538:-45:-739:0\",\"gate\":\"entry-verified\",\"memory\":{\"kind\":\"root-memory\",\"room\":\"aw:dungeon-room:1:trial\",\"revision\":1,\"expectedRevision\":0,\"values\":[0,0,0],\"progress\":1,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"},\"cueObserved\":true}"
+        },
+        {
+          "revision": 20,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:root-maze",
+            "sourceRevision": "crossing:14",
+            "expectedRevision": 19,
+            "attemptId": "20",
+            "evidence": "{\"kind\":\"root-recall\",\"ordinal\":2,\"position\":{\"x\":-1538,\"y\":-45,\"z\":-697},\"cell\":[-1537,-44,-697]}"
+          },
+          "claim": "aw:underground25:entry-trial:3456462574:-1538:-45:-739:0:20",
+          "outcome": "{\"action\":\"root-recall\",\"site\":\"aw:underground25:entry-trial:3456462574:-1538:-45:-739:0\",\"gate\":\"entry-verified\",\"memory\":{\"kind\":\"root-memory\",\"room\":\"aw:dungeon-room:1:trial\",\"revision\":2,\"expectedRevision\":1,\"values\":[0,0,0],\"progress\":2,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"},\"cueObserved\":true}"
+        },
+        {
+          "revision": 21,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:root-maze",
+            "sourceRevision": "crossing:14",
+            "expectedRevision": 20,
+            "attemptId": "21",
+            "evidence": "{\"kind\":\"root-recall\",\"ordinal\":0,\"position\":{\"x\":-1538,\"y\":-45,\"z\":-707},\"cell\":[-1537,-44,-707]}"
+          },
+          "claim": "aw:underground25:entry-trial:3456462574:-1538:-45:-739:0:21",
+          "outcome": "{\"action\":\"root-recall\",\"site\":\"aw:underground25:entry-trial:3456462574:-1538:-45:-739:0\",\"gate\":\"entry-verified\",\"memory\":{\"kind\":\"root-memory\",\"room\":\"aw:dungeon-room:1:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"cueObserved\":true}"
+        },
+        {
+          "revision": 22,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:root-maze",
+            "sourceRevision": "crossing:14",
+            "expectedRevision": 21,
+            "attemptId": "22",
+            "evidence": "{\"kind\":\"root-gallery\",\"position\":{\"x\":-1526,\"y\":-45,\"z\":-709},\"cell\":[-1525,-44,-709]}"
+          },
+          "claim": "aw:underground25:entry-trial:3456462574:-1538:-45:-739:0:22",
+          "outcome": "{\"action\":\"root-gallery\",\"site\":\"aw:underground25:entry-trial:3456462574:-1538:-45:-739:0\",\"gate\":\"entry-verified\",\"memory\":{\"kind\":\"root-memory\",\"room\":\"aw:dungeon-room:1:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"cueObserved\":true,\"gallery\":\"trial-verified\"}"
+        },
+        {
+          "revision": 23,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:root-maze",
+            "sourceRevision": "crossing:14",
+            "expectedRevision": 22,
+            "attemptId": "23",
+            "evidence": "{\"kind\":\"root-sanctum\",\"position\":{\"x\":-1472,\"y\":-51,\"z\":-709}}"
+          },
+          "claim": "aw:underground25:entry-trial:3456462574:-1538:-45:-739:0:23",
+          "outcome": "{\"action\":\"root-sanctum\",\"site\":\"aw:underground25:entry-trial:3456462574:-1538:-45:-739:0\",\"gate\":\"entry-verified\",\"memory\":{\"kind\":\"root-memory\",\"room\":\"aw:dungeon-room:1:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"cueObserved\":true,\"gallery\":\"trial-verified\",\"sanctum\":\"gallery-verified\"}"
+        },
+        {
+          "revision": 24,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:save-position",
+            "sourceRevision": "crossing:14",
+            "expectedRevision": 23,
+            "attemptId": "24",
+            "evidence": "sha256:3e9217bee116710bce4691dae310124176f46563018c842a7221746f8f0719dc"
+          },
+          "claim": "aw:save-position:24",
+          "outcome": "{\"crossingId\":\"crossing:14\",\"pose\":{\"x\":-1412.5054588178612,\"feet\":-51.00000982190715,\"z\":-708.6993271750075,\"yaw\":0.027379376452125626,\"pitch\":0.00001963632894006682}}"
+        }
+      ]
+    },
+    "mainSaveExact": true
+  },
+  "startupTimings": [
+    {
+      "phase": "prepare an isolated v52 slot alongside the five archived worlds",
+      "seed": 27193,
+      "elapsedMs": 29496
+    },
+    {
+      "phase": "cold-start the isolated v52 profile from its installed cache",
+      "seed": 27193,
+      "elapsedMs": 18289
+    }
+  ]
+}

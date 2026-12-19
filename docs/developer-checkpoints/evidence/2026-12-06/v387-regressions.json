@@ -1,0 +1,145 @@
+{
+ "candidate": "20261206-audit-followup-rc1",
+ "node": "24.22.3",
+ "browser": "Playwright Chromium 158.0.8127.88 (SwiftShader)",
+ "scenarios": {
+  "economy-scale": {
+   "passed": true,
+   "sha256": "10f7ec31c48c071b8e10003677ce45ac83ea5f336a76039ec6fb850e21c2c051"
+  },
+  "patrol-edit": {
+   "passed": true,
+   "sha256": "ebd40ac0fd459f1cddfea07a3ac79d5dad8403a3a38230cb99337aa96f9c7832"
+  },
+  "population": {
+   "passed": true,
+   "sha256": "147081f38a0d17da78d23b8e3beb492819ad6c953d4de356655cdb94463f561b"
+  },
+  "publican-retirement": {
+   "passed": true,
+   "sha256": "8467c4f19f7d9f34b2f5f83fb631893466c0428556c176fff2df910a630ab5f2"
+  },
+  "publican-route-block": {
+   "passed": true,
+   "sha256": "8a63d5965676d9e0f557d5d19cdac77e24505db358c8836bd148d76c3d3fa7c1",
+   "transitions": [
+    [
+     "stood-down",
+     4.5
+    ],
+    [
+     "return",
+     4.5
+    ],
+    [
+     "left-behind",
+     428.0
+    ],
+    [
+     "return",
+     42.2
+    ]
+   ],
+   "routeCheckCost": {
+    "live": {
+     "runs": 6,
+     "totalMs": 100.60000000009313,
+     "maxMs": 26.100000000093132
+    },
+    "measured": {
+     "points": 196,
+     "blocked": [],
+     "firstMs": 14,
+     "repeats": 20,
+     "medianMs": 7.2999999998137355,
+     "maxMs": 9.099999999627471
+    }
+   }
+  },
+  "publican-route-edit": {
+   "passed": true,
+   "sha256": "4531c14d9676a2450dafcc4c77922dc781cb9187e6d5e86c47fe01b4e9b363ed"
+  },
+  "publican-route-save-blocked": {
+   "passed": true,
+   "sha256": "523ca82791eca7eeaffd751d64b68ffa081ccc340821021c28e989001894004f",
+   "transitions": [
+    [
+     "left-behind",
+     428.0
+    ],
+    [
+     "return",
+     42.2
+    ]
+   ],
+   "routeCheckCost": {
+    "live": {
+     "runs": 5,
+     "totalMs": 86.10000000009313,
+     "maxMs": 29.5
+    },
+    "measured": {
+     "points": 196,
+     "blocked": [],
+     "firstMs": 13.700000000186265,
+     "repeats": 20,
+     "medianMs": 6.899999999906868,
+     "maxMs": 8.600000000093132
+    }
+   }
+  },
+  "shared-funding": {
+   "passed": true,
+   "sha256": "7b47d7f763dcbc2a02f9c8a5499240bfdcf5a625d6b9bec93170925c90cecbf8"
+  },
+  "stock-commerce": {
+   "passed": true,
+   "sha256": "9fc495d943712047c039465d39bb939b0d8605f3a6af4387928b34a13ca892ed"
+  },
+  "stock-counter-leave": {
+   "passed": true,
+   "sha256": "2fa5ad4a3eca5da0ffe7340d90a270fbf43baa5fff44b3bd92e52164d17b93c9",
+   "transitions": [
+    [
+     "left-behind",
+     427.9
+    ],
+    [
+     "return",
+     42.2
+    ]
+   ]
+  },
+  "stock-counter-return": {
+   "passed": true,
+   "sha256": "b4dc549df2bc61eaba2cd38119fb6bd68f9597f26801c5da3daf7e52658d58ec",
+   "transitions": [
+    [
+     "route-edge",
+     41.9
+    ],
+    [
+     "restored-far",
+     2041.9
+    ],
+    [
+     "return",
+     42.2
+    ]
+   ]
+  },
+  "stock-handcraft": {
+   "passed": true,
+   "sha256": "e9999774e9303c7efdc5f8c9cf58eb5bea624906257a306a541ec43b41db2b50"
+  },
+  "stock-production-payout": {
+   "passed": true,
+   "sha256": "eb876dae9e63ad76bafeaa92ec32b8f5ed6b0e3caddcfd40688273997638b446"
+  }
+ },
+ "identicalToArchive": {
+  "stock-commerce": "v378 apart from browser version",
+  "patrol-edit": "v362 apart from browser version and authoredBuildings"
+ }
+}

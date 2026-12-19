@@ -1,0 +1,73 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 205,
+  "status": "pending-canonical-review",
+  "candidateVersions": 1,
+  "entries": [
+    {
+      "canonicalId": "r2:jeweler:desert:large:03",
+      "sourceVersion": "938d47d21100f8ba1a9ae14271ba0524a11e4680e241ec2cd29cb812cb64f8e4",
+      "turns": 1,
+      "classes": [
+        "city"
+      ],
+      "item": "artifice:material:desert-scarab-ornament",
+      "role": "jeweler",
+      "source": {
+        "path": "src/building-pool/unified/regional-jewelers.mjs",
+        "blob": "2885b5cdc8a744b58a5d7da7b533dd4dccbe8fb5"
+      },
+      "terrainEvidence": [
+        {
+          "scope": {
+            "seed": 1467945716,
+            "site": "civ:surface-v1:1467945716:3:-1",
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "plot": {
+            "canonicalId": "r2:jeweler:desert:large:03",
+            "sourceVersion": "938d47d21100f8ba1a9ae14271ba0524a11e4680e241ec2cd29cb812cb64f8e4",
+            "turns": 1,
+            "origin": [
+              2664,
+              12,
+              -273
+            ]
+          },
+          "report": "c75b9aa450bbe79a944b04713851114f196bffc921ec80c0cc40ac424f1d2041",
+          "placement": "bfc8eb4e016b1e2146a4607a5eae0ea7ea4d9019845330058678223d1073339c",
+          "paving": "266d9c1c602beb4d88d13d78de3ea5cdb9d4cca4edf1772cc82665cbacda71ee",
+          "entrances": 2
+        },
+        {
+          "scope": {
+            "seed": 1417612859,
+            "site": "civ:surface-v1:1417612859:0:-4",
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "plot": {
+            "canonicalId": "r2:jeweler:desert:large:03",
+            "sourceVersion": "938d47d21100f8ba1a9ae14271ba0524a11e4680e241ec2cd29cb812cb64f8e4",
+            "turns": 1,
+            "origin": [
+              400,
+              11,
+              -2768
+            ]
+          },
+          "report": "bb093377d4b9d2a075bf2c6f4fc7b489787f92c35957895d0e93e041013bd1ee",
+          "placement": "062d043c2a58e881a0412b21c8a7a762cb52d4ca133541f9185c6d130e989531",
+          "paving": "51644b4f2102d3c2c5a6d321cb15babbac0b5869dcdef3ea65062a00a134fdb4",
+          "entrances": 2
+        }
+      ],
+      "native": "sha256:c75b9aa450bbe79a944b04713851114f196bffc921ec80c0cc40ac424f1d2041#r2:jeweler:desert:large:03",
+      "placementReceipt": "sha256:266d9c1c602beb4d88d13d78de3ea5cdb9d4cca4edf1772cc82665cbacda71ee#r2:jeweler:desert:large:03",
+      "functional": "sha256:4b2c8660cbe86e4e81c46ee6629c9f807ea185a52abcdca439fcafb9025721c9#r2:jeweler:desert:large:03",
+      "originalVisual": "sha256:77ef88896af2ecadb972dd2c7d143f70c5a0e69491bf09ddf11d4e0e30ed5a5e#r2:jeweler:desert:large:03",
+      "placementContractSha256": "1781e0ebdff284fb019c7d41068350951ee30c049a2003a28b22d39d167b313b"
+    }
+  ]
+}

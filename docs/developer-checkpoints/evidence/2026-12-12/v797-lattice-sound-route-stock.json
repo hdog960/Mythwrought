@@ -1,0 +1,61 @@
+{
+  "seed": 27206,
+  "layout": "lattice-sound",
+  "generator": "mythwrought-world-ascension-v85-lattice-sound",
+  "errors": [],
+  "groundedEndpointStaging": true,
+  "witnesses": [
+    {
+      "source": "sound-sill:sound-mesa",
+      "kind": "frontier-route-segment-completed",
+      "revision": 1,
+      "start": {
+        "x": 512,
+        "z": 573,
+        "feet": 149
+      },
+      "end": {
+        "x": 526,
+        "z": 573,
+        "feet": 154
+      }
+    },
+    {
+      "source": "sound-mesa:sound-bastion",
+      "kind": "frontier-route-segment-completed",
+      "revision": 2,
+      "start": {
+        "x": 568,
+        "z": 573,
+        "feet": 154
+      },
+      "end": {
+        "x": 583,
+        "z": 573,
+        "feet": 159
+      }
+    },
+    {
+      "source": "sound-bastion:lattice-breakwater",
+      "kind": "frontier-route-segment-completed",
+      "revision": 3,
+      "start": {
+        "x": 600,
+        "z": 558,
+        "feet": 159
+      },
+      "end": {
+        "x": 600,
+        "z": 529,
+        "feet": 147
+      }
+    }
+  ],
+  "build": "20261212-frontier-routes-rc3",
+  "shortcutRejected": true,
+  "stage": "complete",
+  "pass": true,
+  "badge": "veilreach:achievement:sound-end-rung",
+  "exactOfflineRecovery": true,
+  "priorSavePreserved": true
+}

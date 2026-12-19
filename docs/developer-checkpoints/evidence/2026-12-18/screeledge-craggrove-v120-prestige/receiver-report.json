@@ -1,0 +1,271 @@
+{
+  "label": "prestige (detached receiver + scoped Pack 3 owner adapter), developer-only",
+  "scope": {
+    "site": "civ:surface-v1:167826651:9:8",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "beforeSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+  "original": {
+    "canonicalId": "r1:bathhouse:mountain:small:001",
+    "sourceVersion": "72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b"
+  },
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:167826651:9:8",
+      "seed": 167826651,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+    "original": {
+      "canonicalId": "r1:bathhouse:mountain:small:001",
+      "sourceVersion": "72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954"
+    },
+    "pose": {
+      "origin": [
+        7361,
+        17,
+        6494
+      ],
+      "turns": 0
+    },
+    "approach": [
+      [
+        7370,
+        17,
+        6493
+      ],
+      [
+        7370,
+        16,
+        6492
+      ],
+      [
+        7370,
+        16,
+        6491
+      ],
+      [
+        7370,
+        16,
+        6490
+      ],
+      [
+        7370,
+        16,
+        6489
+      ]
+    ],
+    "road": {
+      "route": [
+        [
+          7370,
+          16,
+          6489
+        ],
+        [
+          7370,
+          16,
+          6488
+        ],
+        [
+          7370,
+          16,
+          6487
+        ],
+        [
+          7370,
+          17,
+          6486
+        ],
+        [
+          7370,
+          17,
+          6485
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            7370,
+            15,
+            6488
+          ],
+          "prior": 502,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            7370,
+            15,
+            6487
+          ],
+          "prior": 502,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            7370,
+            16,
+            6486
+          ],
+          "prior": 502,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    }
+  },
+  "preflight": {
+    "state": "no-reviewed-parcel",
+    "rows": [
+      {
+        "step": "reviewed",
+        "state": "refused",
+        "earthworkCells": 103,
+        "conflicts": [
+          {
+            "kind": "road-endpoint",
+            "reason": "missing-reviewed-road-socket",
+            "at": [
+              7370,
+              17,
+              6485
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "placement": {
+    "planSha256": "a2982fd70f1e6a6796fbb60882040f25d2d95da171948b8940f7c40793e8bc09",
+    "placementSha256": "e328031d057b852995822baeeffd8493a8d7c0532cf84ad9df917ea18587afd2",
+    "pavingSha256": "9556b5c3efa7e6cca932ccf4a04b1a0ec471b85b4f9ec5f07cebf826bd4d3a3d",
+    "pose": {
+      "origin": [
+        7361,
+        17,
+        6494
+      ],
+      "turns": 0
+    },
+    "cuts": 0,
+    "foundationColumns": 101,
+    "foundationCells": 103,
+    "volumeCells": 2117,
+    "approach": [
+      [
+        7370,
+        18,
+        6494
+      ],
+      [
+        7370,
+        17,
+        6493
+      ],
+      [
+        7370,
+        16,
+        6492
+      ],
+      [
+        7370,
+        16,
+        6491
+      ],
+      [
+        7370,
+        16,
+        6490
+      ],
+      [
+        7370,
+        16,
+        6489
+      ]
+    ],
+    "road": {
+      "route": [
+        [
+          7370,
+          16,
+          6489
+        ],
+        [
+          7370,
+          16,
+          6488
+        ],
+        [
+          7370,
+          16,
+          6487
+        ],
+        [
+          7370,
+          17,
+          6486
+        ],
+        [
+          7370,
+          17,
+          6485
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            7370,
+            15,
+            6488
+          ],
+          "prior": 502,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            7370,
+            15,
+            6487
+          ],
+          "prior": 502,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            7370,
+            16,
+            6486
+          ],
+          "prior": 502,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approachFill": null,
+    "beforeEdits": 0,
+    "stagedEdits": 1603,
+    "pavers": 3,
+    "replay": "identical plan, placement and paving bytes from an independent clone"
+  }
+}

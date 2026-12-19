@@ -1,0 +1,81 @@
+{
+  "seed": -757,
+  "generator": "mythwrought-world-ascension-v67",
+  "browser": "159.0.8154.58",
+  "errors": [],
+  "build": "20261212-surveyed-verdant-stone-rc1",
+  "stage": "mine and recover the surveyed Verdant Stone",
+  "ore": [
+    [
+      94,
+      -21,
+      152
+    ],
+    [
+      98,
+      -21,
+      158
+    ],
+    [
+      99,
+      -21,
+      152
+    ],
+    [
+      92,
+      -27,
+      154
+    ],
+    [
+      92,
+      -27,
+      155
+    ]
+  ],
+  "verdantStone": {
+    "deposit": {
+      "cell": [
+        24,
+        41,
+        1058
+      ],
+      "material": "aw:verdant-stone",
+      "resource": "verdant-stone",
+      "item": "verdant-stone"
+    },
+    "stagedCaveStance": [
+      24,
+      40,
+      1056
+    ],
+    "receipt": {
+      "revision": 17,
+      "request": {
+        "actorId": "ordinary-player",
+        "source": "aetherwilds:natural-mining",
+        "sourceRevision": "mining:0",
+        "expectedRevision": 16,
+        "attemptId": "aw:gateway:v2:-757:96:-28:155:resource:24:41:1058",
+        "evidence": "{\"cell\":[24,41,1058],\"material\":\"aw:verdant-stone\",\"resource\":\"verdant-stone\",\"item\":\"verdant-stone\",\"revision\":0}"
+      },
+      "claim": "aw:gateway:v2:-757:96:-28:155:resource:24:41:1058",
+      "outcome": "{\"cell\":[24,41,1058],\"material\":\"aw:verdant-stone\",\"resource\":\"verdant-stone\",\"item\":\"verdant-stone\",\"quantity\":1}"
+    },
+    "exactOfflineDepletion": true
+  },
+  "receipt": {
+    "revision": 1,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:gateway-relic",
+      "attemptId": "aw:gateway:v2:-757:96:-28:155",
+      "expectedRevision": 0,
+      "sourceRevision": "terrain:1",
+      "evidence": "{\"siteId\":\"aw:gateway:v2:-757:96:-28:155\",\"pedestal\":{\"x\":96,\"y\":-25,\"z\":155},\"revision\":1}"
+    },
+    "claim": "aw:gateway:v2:-757:96:-28:155",
+    "outcome": "{\"item\":\"aetherheart\",\"quantity\":1}"
+  },
+  "offline": true,
+  "pass": true
+}

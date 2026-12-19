@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "decision": "reviewed-exact-site",
+  "id": "r1:tavern:desert:medium:001@civ:surface-v1:19:3:4",
+  "original": {
+    "canonicalId": "r1:tavern:desert:medium:001",
+    "sourceVersion": "7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9",
+    "origin": [
+      2744,
+      11,
+      3591
+    ],
+    "turns": 0
+  },
+  "scope": {
+    "site": "civ:surface-v1:19:3:4",
+    "seed": 19,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "classification": "town",
+  "biome": "desert",
+  "qualification": {
+    "staffedGroundedLedger": true,
+    "dryTwigPurchase": true,
+    "settingsSave": true,
+    "separateStoppedOriginRecovery": true,
+    "generalAdmission": false,
+    "strictSettlementCredit": false
+  },
+  "receiving": {
+    "base": "469932eadbf010377dddf759d515d5cbd0567082",
+    "builder": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "source": "assets/civilization/seed19-town/7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9.json.gz"
+  },
+  "stage": {
+    "id": "20261217-v1373",
+    "manifestSha256": "189a71af83f3cd9448f124f9f6a7d79f5c3672f3f7bda2d39d0a6e1d5683fe19",
+    "assets": 1532,
+    "privateCheckpointManifestSha256": "63adef88e29b246e4605b81fe7a2b5888e006153bfa7ac8d27e297569203416c",
+    "packagingOnlyDifferences": [
+      "./",
+      "./index.html",
+      "./src/app-update.mjs",
+      "./sw-m5.js",
+      "./sw-nonblock-stage.js"
+    ]
+  },
+  "binding": {
+    "placementAuthority": "reviewed-site",
+    "servicePath": "reviewed-site",
+    "ownerScope": [
+      "world:19:civ:surface-v1:19:3:4",
+      "mythwrought-world-ascension-v120",
+      "combined-civ-placement-v1"
+    ],
+    "plots": 12,
+    "pavers": 1006,
+    "routeStops": 79,
+    "workdayWaypoints": 160,
+    "routeSha256": "141935e4a43c4a7eb5e87d17ea5cd6c077f979acae2c12f9b6842b4ff362f0ae",
+    "courseSha256": "32c7f47c729c8a282d58107316307ef38a5d039f892b38f148e991a3430e86ff",
+    "publicanId": "civ:surface-v1:19:3:4:r1:house:desert:medium:019:east-bedroom",
+    "placementSha256": "6f534cacecd2f1d21715beaed5e114b326db60304c064892adaaf485a8d50634",
+    "pavingSha256": "929d7a1550643474133a60a8ccb382081e1e873e87535571ddc16c5603e32caf",
+    "paidJournalRevision": 6,
+    "paidJournalSha256": "3ea948ec33d374bf24448c3bc03401c1dcbf030f82c0fbf573cdcab22b1d196b",
+    "workerSaveSha256": "10c65ed0b5a8d29b4a495694fc1892860422a1991a640bdaed952e487edac135",
+    "tradeReceiptRevision": 5
+  },
+  "purchase": {
+    "item": "artifice:material:dry-twig",
+    "quantity": 1,
+    "currency": "adventure:coin",
+    "totalUnits": 120,
+    "wallet": 880,
+    "funds": 1120,
+    "stock": 7,
+    "revision": 1
+  },
+  "installed": {
+    "elapsedMs": 508813,
+    "separateProcess": true,
+    "coldOrigin": "ECONNREFUSED"
+  },
+  "reuse": {
+    "easternDecision": "../saffroncup-eastern-town/decision.json",
+    "easternDecisionSha256": "ba8c9a23a38421d73f117a2d56289cdbc9a16949ad479f957f62c5f705e81349",
+    "easternOrdinaryWitness": "../saffroncup-ordinary-installed.json",
+    "easternOrdinaryWitnessSha256": "115c959cee2cdbb5ac3bedbd87d5d7654812fc2120145a2e46f76310e6504b2b",
+    "sharedScope": "exact frozen original, turn, source-local ledger and stock terms",
+    "excludedFromOchreshade": "Eastern placement, paving, citizen, paid journal, visual pose and recovery"
+  },
+  "generalGate": {
+    "proof": "ordinary Desert Town selector and catalog-backed staffed role",
+    "verifiedOrdinaryPlacementSites": 0,
+    "requiredOrdinaryPlacementSites": 2,
+    "verifiedOrdinaryInstalledRoleSites": 0,
+    "requiredOrdinaryInstalledRoleSites": 1
+  },
+  "counts": {
+    "siteDecisionsBefore": 13,
+    "siteDecisions": 14,
+    "distinctSiteOriginals": 11,
+    "siteOnlyOriginals": 10,
+    "stagedGeneral": 212,
+    "publishedGeneral": 211,
+    "newGeneral": 0,
+    "strictSettlements": 22,
+    "newStrictSettlements": 0
+  },
+  "evidenceSha256": {
+    "disconnected.json.gz": "45c5978e8db7ca882cdc996b710c3945b111694f5e2a01a1ede918ba11dd9bd8",
+    "installed-assets.json.gz": "0746747d20b012f9b33f01c4789d916fd890f881290af54b2b87a88de289a0a2",
+    "installed-report.json.gz": "570e587a72fece353fe61da46f2af67fe54d80fdf49b061095f1b16721fcff91",
+    "native-dispatch.json": "f0ca430efd8b072a9192ddfd758aa5921618f34294461edb1376d483e7b651f1",
+    "native-route.json": "26783d0e6f3f612df88f8bc6103b74541962ec4d0e380a4cfefd982461752c72",
+    "paid-before-settings.json.gz": "1955fa8b2832755c8437607072e618fca8970071f003076558415265671cae49",
+    "route.json.gz": "4a090beadef4842814cb79806ce1f59cca5ab177bdeea861a4df36a157889710",
+    "settings-saved.json.gz": "97c0c3e23da7b56adce7d001ba1d04755ad4e6f17ada5b7fde13d570a3253618"
+  }
+}

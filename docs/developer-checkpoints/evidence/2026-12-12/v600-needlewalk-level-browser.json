@@ -1,0 +1,153 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v84",
+  "site": [
+    272,
+    144,
+    272
+  ],
+  "browser": "159.0.8154.58",
+  "errors": [],
+  "build": "20261212-needlewalk-surveyors-level-combined-rc1",
+  "ascended": {
+    "x": 272.5,
+    "z": 251.3,
+    "feet": 145.12,
+    "yaw": 3.141592653589793,
+    "seed": 27206,
+    "creative": false,
+    "onGround": false
+  },
+  "aerie": {
+    "x": 219.57644880953757,
+    "z": 272.4565502003686,
+    "feet": 144.99999002521514,
+    "yaw": -1.5707963267948966,
+    "seed": 27206,
+    "creative": false,
+    "onGround": true
+  },
+  "relay": {
+    "x": 214.67940779249915,
+    "z": 264.5947877011527,
+    "feet": 147.00077029865264,
+    "yaw": 3.141592653589793,
+    "seed": 27206,
+    "creative": false,
+    "onGround": true
+  },
+  "relayStream": {
+    "loadedChunks": 25,
+    "upperGpuOwners": 8,
+    "upperGpuBytes": 547992
+  },
+  "stage": "take the original Surveyor’s Spirit Level and read a real placement",
+  "vault": {
+    "id": "veilreach:needlewalk-survey-vault",
+    "rooms": [
+      "survey-vestibule",
+      "counterweight-crossing",
+      "lamp-workshop",
+      "draft-instruments",
+      "false-sounding",
+      "wind-refuge"
+    ],
+    "vestibule": {
+      "x": 219.44174434292998,
+      "z": 279.57690887538865,
+      "feet": 140.00057480246812,
+      "yaw": 0,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "protectedCells": 9,
+    "returned": {
+      "x": 219.4396639508159,
+      "z": 272.44873505280253,
+      "feet": 145.0007994118431,
+      "yaw": 3.141592653589793,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "register": {
+    "dials": [
+      {
+        "id": "lower",
+        "adjustments": 1
+      },
+      {
+        "id": "sill",
+        "adjustments": 2
+      },
+      {
+        "id": "ridge",
+        "adjustments": 3
+      },
+      {
+        "id": "shelter",
+        "adjustments": 0
+      }
+    ],
+    "solution": {
+      "id": "puzzle:wind-register",
+      "step": 0,
+      "dials": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "solved": true,
+      "revision": 6
+    },
+    "secret": {
+      "x": 211.54870862429442,
+      "z": 284.42913799604463,
+      "feet": 140.00057480246812,
+      "yaw": 0,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "record": "{\"version\":1,\"scope\":\"[\\\"world:27206\\\",\\\"mythwrought-world-ascension-v84\\\",\\\"needlewalk-survey-vault-v1\\\"]\",\"revision\":8,\"state\":\"{\\\"progress\\\":{\\\"id\\\":\\\"puzzle:wind-register\\\",\\\"step\\\":0,\\\"dials\\\":[1,2,3,0],\\\"solved\\\":true,\\\"revision\\\":6},\\\"openDoors\\\":[\\\"concealed-stone\\\"],\\\"inventory\\\":{\\\"revision\\\":1,\\\"stock\\\":{\\\"veilreach:artifact:surveyors-spirit-level\\\":1},\\\"capacity\\\":{\\\"veilreach:artifact:surveyors-spirit-level\\\":1},\\\"claimed\\\":[\\\"veilreach:needlewalk-survey-vault:false-sounding\\\"]}}\",\"receipts\":[{\"revision\":1,\"request\":{\"actorId\":\"player:forgotten-depths\",\"source\":\"dungeon:puzzle:interact\",\"sourceRevision\":\"needlewalk-survey-vault-v1\",\"attemptId\":\"puzzle:wind-register/1\",\"expectedRevision\":0,\"evidence\":\"{\\\"station\\\":\\\"lower\\\",\\\"body\\\":[218.53778712141488,140.00057480246812,285.4450954103098]}\"},\"claim\":\"puzzle:wind-register/1\",\"outcome\":\"{\\\"kind\\\":\\\"dungeon-puzzle-progress\\\",\\\"station\\\":\\\"lower\\\",\\\"progress\\\":{\\\"id\\\":\\\"puzzle:wind-register\\\",\\\"step\\\":0,\\\"dials\\\":[1,0,0,0],\\\"solved\\\":false,\\\"revision\\\":1}}\"},{\"revision\":2,\"request\":{\"actorId\":\"player:forgotten-depths\",\"source\":\"dungeon:puzzle:interact\",\"sourceRevision\":\"needlewalk-survey-vault-v1\",\"attemptId\":\"puzzle:wind-register/2\",\"expectedRevision\":1,\"evidence\":\"{\\\"station\\\":\\\"sill\\\",\\\"body\\\":[220.481747597854,140.00057480246812,285.4450954103098]}\"},\"claim\":\"puzzle:wind-register/2\",\"outcome\":\"{\\\"kind\\\":\\\"dungeon-puzzle-progress\\\",\\\"station\\\":\\\"sill\\\",\\\"progress\\\":{\\\"id\\\":\\\"puzzle:wind-register\\\",\\\"step\\\":0,\\\"dials\\\":[1,1,0,0],\\\"solved\\\":false,\\\"revision\\\":2}}\"},{\"revision\":3,\"request\":{\"actorId\":\"player:forgotten-depths\",\"source\":\"dungeon:puzzle:interact\",\"sourceRevision\":\"needlewalk-survey-vault-v1\",\"attemptId\":\"puzzle:wind-register/3\",\"expectedRevision\":2,\"evidence\":\"{\\\"station\\\":\\\"sill\\\",\\\"body\\\":[220.481747597854,140.00057480246812,285.4450954103098]}\"},\"claim\":\"puzzle:wind-register/3\",\"outcome\":\"{\\\"kind\\\":\\\"dungeon-puzzle-progress\\\",\\\"station\\\":\\\"sill\\\",\\\"progress\\\":{\\\"id\\\":\\\"puzzle:wind-register\\\",\\\"step\\\":0,\\\"dials\\\":[1,2,0,0],\\\"solved\\\":false,\\\"revision\\\":3}}\"},{\"revision\":4,\"request\":{\"actorId\":\"player:forgotten-depths\",\"source\":\"dungeon:puzzle:interact\",\"sourceRevision\":\"needlewalk-survey-vault-v1\",\"attemptId\":\"puzzle:wind-register/4\",\"expectedRevision\":3,\"evidence\":\"{\\\"station\\\":\\\"ridge\\\",\\\"body\\\":[218.6087460308396,140.00057480246812,286.4267823700266]}\"},\"claim\":\"puzzle:wind-register/4\",\"outcome\":\"{\\\"kind\\\":\\\"dungeon-puzzle-progress\\\",\\\"station\\\":\\\"ridge\\\",\\\"progress\\\":{\\\"id\\\":\\\"puzzle:wind-register\\\",\\\"step\\\":0,\\\"dials\\\":[1,2,1,0],\\\"solved\\\":false,\\\"revision\\\":4}}\"},{\"revision\":5,\"request\":{\"actorId\":\"player:forgotten-depths\",\"source\":\"dungeon:puzzle:interact\",\"sourceRevision\":\"needlewalk-survey-vault-v1\",\"attemptId\":\"puzzle:wind-register/5\",\"expectedRevision\":4,\"evidence\":\"{\\\"station\\\":\\\"ridge\\\",\\\"body\\\":[218.6087460308396,140.00057480246812,286.4267823700266]}\"},\"claim\":\"puzzle:wind-register/5\",\"outcome\":\"{\\\"kind\\\":\\\"dungeon-puzzle-progress\\\",\\\"station\\\":\\\"ridge\\\",\\\"progress\\\":{\\\"id\\\":\\\"puzzle:wind-register\\\",\\\"step\\\":0,\\\"dials\\\":[1,2,2,0],\\\"solved\\\":false,\\\"revision\\\":5}}\"},{\"revision\":6,\"request\":{\"actorId\":\"player:forgotten-depths\",\"source\":\"dungeon:puzzle:interact\",\"sourceRevision\":\"needlewalk-survey-vault-v1\",\"attemptId\":\"puzzle:wind-register/6\",\"expectedRevision\":5,\"evidence\":\"{\\\"station\\\":\\\"ridge\\\",\\\"body\\\":[218.6087460308396,140.00057480246812,286.4267823700266]}\"},\"claim\":\"puzzle:wind-register/6\",\"outcome\":\"{\\\"kind\\\":\\\"dungeon-puzzle-solved\\\",\\\"station\\\":\\\"ridge\\\",\\\"progress\\\":{\\\"id\\\":\\\"puzzle:wind-register\\\",\\\"step\\\":0,\\\"dials\\\":[1,2,3,0],\\\"solved\\\":true,\\\"revision\\\":6}}\"},{\"revision\":7,\"request\":{\"actorId\":\"player:forgotten-depths\",\"source\":\"dungeon:concealed-door:reveal\",\"sourceRevision\":\"needlewalk-survey-vault-v1\",\"attemptId\":\"concealed-stone\",\"expectedRevision\":6,\"evidence\":\"{\\\"station\\\":\\\"concealed-stone\\\",\\\"body\\\":[211.54870862429442,140.00057480246812,281.3979199477416]}\"},\"claim\":\"concealed-stone\",\"outcome\":\"{\\\"kind\\\":\\\"dungeon-concealed-door-revealed\\\",\\\"edgeId\\\":\\\"concealed-stone\\\",\\\"remove\\\":[[210,140,282],[210,141,282],[210,142,282],[211,140,282],[211,141,282],[211,142,282],[212,140,282],[212,141,282],[212,142,282]],\\\"layoutDigest\\\":\\\"needlewalk-survey-vault-v1\\\"}\"},{\"revision\":8,\"request\":{\"actorId\":\"player:forgotten-depths\",\"source\":\"artifice:loot:dungeon-site\",\"sourceRevision\":\"needlewalk-survey-vault-v1\",\"attemptId\":\"veilreach:needlewalk-survey-vault:false-sounding\",\"expectedRevision\":7,\"evidence\":\"{\\\"station\\\":\\\"false-sounding\\\",\\\"body\\\":[211.54870862429442,140.00057480246812,284.4324266839015]}\"},\"claim\":\"veilreach:needlewalk-survey-vault:false-sounding\",\"outcome\":\"{\\\"kind\\\":\\\"dungeon-reward-taken\\\",\\\"room\\\":\\\"false-sounding\\\",\\\"awards\\\":[{\\\"itemId\\\":\\\"veilreach:artifact:surveyors-spirit-level\\\",\\\"quantity\\\":1}]}\"}]}",
+    "exactColdReceipts": true
+  },
+  "relic": {
+    "itemId": "veilreach:artifact:surveyors-spirit-level",
+    "receipt": {
+      "revision": 8,
+      "request": {
+        "actorId": "player:forgotten-depths",
+        "source": "artifice:loot:dungeon-site",
+        "sourceRevision": "needlewalk-survey-vault-v1",
+        "attemptId": "veilreach:needlewalk-survey-vault:false-sounding",
+        "expectedRevision": 7,
+        "evidence": "{\"station\":\"false-sounding\",\"body\":[211.54870862429442,140.00057480246812,284.4324266839015]}"
+      },
+      "claim": "veilreach:needlewalk-survey-vault:false-sounding",
+      "outcome": "{\"kind\":\"dungeon-reward-taken\",\"room\":\"false-sounding\",\"awards\":[{\"itemId\":\"veilreach:artifact:surveyors-spirit-level\",\"quantity\":1}]}"
+    },
+    "measurement": "Placement level 140 · 1 block above your footing",
+    "exactColdInventory": true
+  },
+  "crossedBothWays": true,
+  "returned": {
+    "x": 272.4880415150495,
+    "z": 251.48553134250227,
+    "feet": 8,
+    "yaw": 3.141592653589793,
+    "seed": 27206,
+    "creative": false,
+    "onGround": true
+  },
+  "stream": {
+    "loadedChunks": 25,
+    "upperGpuOwners": 0,
+    "upperGpuBytes": 0
+  },
+  "offline": true,
+  "pass": true
+}

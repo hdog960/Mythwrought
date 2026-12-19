@@ -4,7 +4,7 @@ import {BLOCK} from '../src/voxel.mjs';
 import {orientedParts,rotateCellOffset} from '../src/block-packs/pack-5/fixture.mjs';
 import {PACK5_BUILDER_CATALOG,resolvePack5BuilderAsset} from '../src/pack5-integration/catalog.mjs';
 import {createPack5ConstructionLayer} from '../src/pack5-integration/construction-layer.mjs';
-import {createPack5GpuStream,PACK5_GPU_RESIDENT_BYTES,PACK5_GPU_PAGE_BYTES} from '../src/pack5-integration/terrain-buffer.mjs';
+import {createPack5GpuStream,PACK5_GPU_RESIDENT_BYTES,PACK5_GPU_PAGE_BYTES,PACK5_GPU_MAX_PAGES,PACK5_DRAW_INSTANCE_BUDGET} from '../src/pack5-integration/terrain-buffer.mjs';
 import {savePack5SidecarSafe,loadPack5SidecarSafe} from '../src/pack5-integration/sidecar-storage.mjs';
 const key=v=>v.join(',');
 function mixedSettlement(count=512){
@@ -62,18 +62,18 @@ test('moving camera through 512 mixed furnishings keeps page uploads, residency,
   const eyes=[[12,5,12],[45,5,22],[77,5,56],[110,5,90],[15,5,90]];
   let now=1000,seen=0,max=0;
   for(const eye of eyes){
-    for(let i=0;i<25;i++)stream.refresh(eye,now+=1000);
+    for(let i=0;i<PACK5_GPU_MAX_PAGES;i++)stream.refresh(eye,now+=1000);
     const s=stream.stats();seen+=s.instances;max=Math.max(max,s.instances);
     assert.ok(s.bytes<=PACK5_GPU_RESIDENT_BYTES);
-    assert.ok(s.pages<=8&&s.pendingPages===0,'Mixed-family streaming did not settle');
-    assert.ok(s.instances<=256);
+    assert.ok(s.pages<=PACK5_GPU_MAX_PAGES&&s.pendingPages===0,'Mixed-family streaming did not settle');
+    assert.ok(s.instances<=PACK5_DRAW_INSTANCE_BUDGET);
     assert.ok(s.maxUploadedPageBytes<=PACK5_GPU_PAGE_BYTES);
     assert.equal(s.instances+s.budgetExcluded,s.visibleCandidates,
       'No mixed-family furnishing vanishes from GPU budget accounting');
     const vertices=stream.draw({atPos:0,atColor:1,atUv:2,atMat:3});
     assert.ok(vertices>0);
-    assert.ok(stream.stats().drawCalls<=8);
-    assert.ok(gl.live.size<=8,'GPU buffer count exceeded page ceiling');
+    assert.ok(stream.stats().drawCalls<=PACK5_GPU_MAX_PAGES);
+    assert.ok(gl.live.size<=PACK5_GPU_MAX_PAGES,'GPU buffer count exceeded page ceiling');
   }
   assert.ok(seen>30&&max>0);
   assert.ok(gl.uploads.every(bytes=>bytes<=PACK5_GPU_PAGE_BYTES));

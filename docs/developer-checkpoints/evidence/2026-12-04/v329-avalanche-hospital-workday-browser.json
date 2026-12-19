@@ -1,0 +1,82 @@
+{
+  "release": "20261204-avalanche-field-hospital-rc1",
+  "chromium": "156.0.8078.79",
+  "site": "civ:surface-v1:-743:3:4",
+  "seed": -743,
+  "generator": "mythwrought-world-ascension-v45",
+  "placement": {
+    "canonicalId": "r4:healers-house:snow:medium:01",
+    "sourceVersion": "f5654e160395cad937d5ff7e5d638368097dbe771819088442c9ad5a8ec43495",
+    "origin": [
+      2794,
+      11,
+      3425
+    ],
+    "turns": 2
+  },
+  "marker": {
+    "id": "avalanche-field-hospital",
+    "label": "Avalanche Field Hospital",
+    "kind": "institution",
+    "x": 2805.5,
+    "y": 13,
+    "z": 3449.5
+  },
+  "stockEntrance": true,
+  "serving": {
+    "healer": {
+      "id": "citizen:avalanche-field-hospital:-743:healer",
+      "registrationRevision": 1,
+      "placementRevision": 5,
+      "intent": "staff-treatment",
+      "restored": false,
+      "actor": {
+        "id": "mob-1z141eh-1",
+        "position": [
+          2812.3868402229923,
+          13,
+          3445.499999158716
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "glError": 0,
+    "contextLost": false
+  },
+  "saved": {
+    "id": "citizen:avalanche-field-hospital:-743:healer",
+    "registrationRevision": 1,
+    "placementRevision": 5,
+    "intent": "staff-treatment",
+    "restored": false,
+    "actor": {
+      "id": "mob-1z141eh-1",
+      "position": [
+        2812.3868402229923,
+        13,
+        3445.499999158716
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "restored": {
+    "id": "citizen:avalanche-field-hospital:-743:healer",
+    "registrationRevision": 1,
+    "placementRevision": 5,
+    "intent": "staff-treatment",
+    "restored": true,
+    "actor": {
+      "id": "mob-1z141eh-3",
+      "position": [
+        2812.3868402229923,
+        13,
+        3445.499999158716
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "exactCitySaveAndReceipts": true
+}

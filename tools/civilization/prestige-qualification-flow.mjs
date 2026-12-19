@@ -1,0 +1,238 @@
+import {checkPendingRetainedQa} from './pending-retained-road-qa.mjs';
+import {summarizePrefabLayerInput} from './inspect-prefab-layers.mjs';
+import { inspectPack5SourceAdmissibility } from './prestige-pack5-source-precheck.mjs';
+import { isOriginalModuleBlueprint } from '../../src/civilization/settlement-materializer.mjs';
+import { isOriginalMountainMarket } from '../../src/civilization/original-mountain-market.mjs';
+import { isOriginalInstitutionBlueprint } from '../../src/civilization/original-institution.mjs';
+import {createHash} from 'node:crypto';
+import {readFile, realpath, stat, writeFile} from 'node:fs/promises';
+import {isAbsolute, relative, resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {gunzipSync} from 'node:zlib';
+import {createBuildingCatalog} from '../../assets/civilization/seed42/catalog-runtime.mjs';
+import {review} from '../../assets/civilization/negative1247-v55-eastern-desert-town/review.mjs';
+import {openReviewedBoundedSettlementCatalog} from '../../src/civilization/bounded-building-source.mjs';
+import {openOrdinaryDesertProduction} from '../../src/civilization/ordinary-desert-production.mjs';
+import {allowsNewAlphaBuilding} from '../../src/civilization/alpha-building-scope.mjs';
+import {openVillagePlacementStage, consecutiveVillageRoadStages} from '../../src/civilization/placement-stage.mjs';
+import {createArchivedRoadScreen} from './prestige-archived-road-screen.mjs';
+import {planBatch} from './prestige-batch-queue.mjs';
+import {assessIntrinsicReuse, builderIdentity} from './prefab-intrinsic-reuse.mjs';
+import {assessOriginalProductionIntake} from './production-qualification-receipts.mjs';
+
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const jsha=x=>sha(JSON.stringify(x));
+const digest=/^[a-f0-9]{64}$/;
+const schema='mythwrought.prestige-qualification-flow.v1';
+const classes=['village','town','city'];
+const localPath=p=>typeof p==='string' && p.length<=512 && p.split('/').every(part=>/^[A-Za-z0-9._-]+$/.test(part)&&part!=='.'&&part!=='..');
+const integerTuple=(v,n)=>Array.isArray(v)&&v.length===n&&v.every(Number.isSafeInteger);
+const exactKeys=(obj,keys)=>obj && typeof obj==='object'&&!Array.isArray(obj)&&Object.keys(obj).every(k=>keys.includes(k));
+const isPin=v=>exactKeys(v,['file','sha256'])&&localPath(v.file)&&digest.test(v.sha256??'');
+const check=(ok,why)=>{if(!ok)throw Error(why);};
+
+async function readLocal(root,file,max=32*1024*1024) {
+  check(localPath(file),'Expected a checkout-relative local path');
+  const path=await realpath(resolve(root,file)), suffix=relative(root,path);
+  check(suffix && !isAbsolute(suffix)&&suffix.split(/[\\/]/)[0]!=='..','Input escapes checkout');
+  const info=await stat(path);
+  check(info.isFile()&&info.size<=max,'Input is not a bounded local file');
+  return readFile(path);
+}
+
+function parseWork(work) {
+  check(exactKeys(work,['schema','road','candidates','reuseArchiveAuthentication','builder','pack5SourcePrecheck','prefabLayerSummary'])&&work.schema===schema,'Unknown qualification flow schema');
+  const {road,candidates}=work;
+  check(work.builder===undefined||typeof work.builder==='string'&&work.builder.length<=512,'Invalid frozen Builder path');
+  check(exactKeys(road,['archive','archiveSha256','expectedPlacementSha256','expectedPavingSha256','site','near','bounds','allowLateralSpurs','includePoseEvidence'])&&
+    localPath(road.archive)&&[road.archiveSha256,road.expectedPlacementSha256,road.expectedPavingSha256].every(x=>digest.test(x??''))&&
+    integerTuple(road.near,2)&&[undefined,true,false].includes(road.allowLateralSpurs)&&[undefined,true,false].includes(road.includePoseEvidence)&&
+    [undefined,true,false].includes(work.reuseArchiveAuthentication)&&[undefined,true,false].includes(work.pack5SourcePrecheck)&&[undefined,true,false].includes(work.prefabLayerSummary),'Invalid pinned road request');
+  const {site,bounds}=road;
+  check(exactKeys(site,['id','seed','generator','classification','biome','center'])&&
+    /^civ:surface-v1:-?\d+:-?\d+:-?\d+$/.test(site.id??'')&&Number(site.id.split(':')[2])===site.seed&&
+    Number.isSafeInteger(site.seed)&&/^mythwrought-[a-z0-9-]+$/.test(site.generator??'')&&classes.includes(site.classification)&&
+    ['desert','enchanted-forest','temperate','snow','mountain'].includes(site.biome)&&integerTuple(site.center,3),'Invalid exact site');
+  check(exactKeys(bounds,['maxSockets','maxPoses','maxResolved','maxColumns'])&&
+    Object.entries({maxSockets:16,maxPoses:64,maxResolved:4,maxColumns:4096}).every(([k,limit])=>
+      Number.isSafeInteger(bounds[k])&&bounds[k]>=1&&bounds[k]<=limit),'Explicit bounded scout limits required');
+  check(Array.isArray(candidates)&&candidates.length>=1&&candidates.length<=6,'Expected 1 to 6 candidates');
+  for(const c of candidates){
+    check(exactKeys(c,['canonicalId','sourceVersion','contractSha256','priority','control','source','intrinsic','proofRefs','pendingRetainedQa'])&&
+      /^r[1-3]:[a-z0-9:-]{1,100}$/.test(c.canonicalId??'')&&digest.test(c.sourceVersion??'')&&digest.test(c.contractSha256??'')&&
+      [undefined,true,false].includes(c.control)&&[undefined,'stock','reviewed-eastern-desert-source-only'].includes(c.source),
+    'Invalid exact original candidate');
+    if(c.intrinsic)check(exactKeys(c.intrinsic,['file','sha256','mode','turns','allowCompactPack1'])&&
+      isPin({file:c.intrinsic.file,sha256:c.intrinsic.sha256})&&Number.isInteger(c.intrinsic.turns)&&
+      c.intrinsic.turns>=0&&c.intrinsic.turns<=3&&typeof c.intrinsic.mode==='string'&&
+      [undefined,true,false].includes(c.intrinsic.allowCompactPack1),'Invalid intrinsic reference');
+    if(c.pendingRetainedQa!==undefined){
+      const q=c.pendingRetainedQa;
+      check(exactKeys(q,['packet','artifacts'])&&isPin(q.packet)&&Array.isArray(q.artifacts)&&
+        q.artifacts.length<=64&&q.artifacts.every(isPin)&&new Set(q.artifacts.map(pin=>pin.sha256)).size===q.artifacts.length,
+        'Invalid owner-pinned QA packet or explicit artifact list');
+    }
+    if(c.proofRefs!==undefined)check(Array.isArray(c.proofRefs)&&c.proofRefs.length<=3&&c.proofRefs.every(isPin),'Invalid typed receipt references');
+  }
+  return planBatch(candidates,{posesPerCandidate:1,attemptsPerCandidate:1,msPerCandidate:600000}).order;
+}
+
+async function inspectCandidatePendingQa(root,c,site){
+  const {packet,artifacts}=c.pendingRetainedQa;
+  const paths=new Map(artifacts.map(pin=>[pin.sha256,pin.file]));
+  const no=(state,reason)=>({state,reason,verifiedSiteCount:0,placementAuthority:false,catalogAuthority:false,sites:[]});
+  try{
+    const packetBytes=await readLocal(root,packet.file,256*1024);
+    if(sha(packetBytes)!==packet.sha256)return no('refused','unmatched-qualification-flow-qa-packet-pin');
+    const parsed=JSON.parse(packetBytes), p=parsed?.candidate;
+    if(p?.id!==c.canonicalId||p?.sourceVersion!==c.sourceVersion||p?.contractSha256!==c.contractSha256||
+        p?.classification!==site.classification||p?.biome!==site.biome)
+      return no('refused','foreign-qualification-flow-qa-packet');
+    return await checkPendingRetainedQa({packetBytes,expectedQaSha256:packet.sha256,async readArtifact(id){
+      const path=paths.get(id);
+      if(path===undefined)return null;
+      try{return await readLocal(root,path,8*1024*1024);}
+      catch(error){if(error.code==='ENOENT')return null;throw error;}
+    }});
+  }catch(error){
+    return error.code==='ENOENT'?no('needs-evidence','no-local-qa-packet'):
+      no('refused','invalid-local-qualification-flow-qa-input');
+  }
+}
+
+
+export async function runQualificationFlow({root,work,validateOnly=false}) {
+  root=await realpath(root);
+  const order=parseWork(work), {road}=work;
+  const bytes=await readLocal(root,road.archive);
+  check(sha(bytes)===road.archiveSha256,'Unpinned road archive');
+  const {placement,paving}=JSON.parse(gunzipSync(bytes,{maxOutputLength:32*1024*1024}));
+  const scope={site:road.site.id,seed:road.site.seed,generator:road.site.generator};
+  check(typeof placement==='string'&&typeof paving==='string'&&sha(placement)===road.expectedPlacementSha256&&
+    sha(paving)===road.expectedPavingSha256&&consecutiveVillageRoadStages(placement,paving,scope),'Unpinned or foreign road stage pair');
+  const stage=openVillagePlacementStage(paving,scope).stage;
+  check(stage.road?.length&&stage.plots?.length&&!stage.extension,'Expected full ordinary predecessor');
+  const result={schema:schema+'.result',scope,reuseArchiveAuthentication:work.reuseArchiveAuthentication===true,
+    advisoryOnly:true,grantsPlacementAuthority:false,newlyAdmitted:0,archiveSha256:road.archiveSha256,
+    signedRoad:{pavers:stage.road.length,plots:stage.plots.length,placementSha256:road.expectedPlacementSha256,pavingSha256:road.expectedPavingSha256},records:[]};
+  const assets=new URL('http://127.0.0.1/assets/civilization/');
+  const fetcher=async url=>{
+    const address=new URL(url);
+    if(address.origin!==assets.origin||!address.pathname.startsWith(assets.pathname))return new Response(null,{status:404});
+    const raw=await readLocal(root,address.pathname.slice(1)).catch(()=>null);
+    return new Response(raw,{status:raw?200:404});
+  };
+  const {catalog:stock,buildHearthsDoorSuccessor:buildInstalledHearth}=await openOrdinaryDesertProduction({assets,fetcher});
+  const approvals=JSON.parse(gunzipSync(await readLocal(root,'assets/civilization/ordinary-desert-production/production-approvals.json.gz')));
+  const admitted=new Map(approvals.admissions.map(r=>[r.canonicalId,r]));
+  const candidates=new Map(work.candidates.map(c=>[c.canonicalId,c]));
+  const reviewedPath='negative1247-v55-eastern-desert-town';
+  const needsReviewed=work.candidates.some(c=>c.source==='reviewed-eastern-desert-source-only');
+  const fallback=needsReviewed ? (await openReviewedBoundedSettlementCatalog(new URL(reviewedPath+'/',assets),{
+    createBuildingCatalog,expectedScope:review.scope,expectedBuilderHead:review.builderHead,
+    expectedIndexBytes:review.indexBytes,expectedIndexSha256:review.indexSha256,
+    expectedApprovalBytes:review.approvalBytes,expectedApprovalSha256:review.approvalSha256,
+    async fetchGeometry(url){const raw=await fetcher(url.href+'.gz');return raw.ok?new Response(gunzipSync(Buffer.from(await raw.arrayBuffer()),{maxOutputLength:32*1024*1024})):raw;}
+  })).catalog : null;
+  const retainedIds=new Set(stage.plots.map(plot=>plot.canonicalId));
+  // The registry may contain metadata-only placeholders for pending originals.
+  // An actual admission or retained plot always resolves through stock; only an
+  // explicitly selected, non-admitted and non-retained candidate can use review geometry.
+  const ownerFor=id=>admitted.has(id)||retainedIds.has(id)?stock:
+    candidates.get(id)?.source==='reviewed-eastern-desert-source-only'?fallback:stock;
+  const catalog={get:id=>ownerFor(id)?.get(id),loadBlueprint:(id,opts)=>ownerFor(id)?.loadBlueprint(id,opts),
+    planPlacement:(id,opts,terrain)=>ownerFor(id)?.planPlacement(id,opts,terrain)};
+  let builder=null;
+  if(work.builder!==undefined){
+    check(typeof work.builder==='string'&&work.builder.length<=512,'Invalid frozen Builder path');
+    builder=await builderIdentity(resolve(root,work.builder));
+  }
+  const eligible=[], eligibleRecords=[];
+  for(const id of order){
+    const c=candidates.get(id), row=catalog.get(id), existing=admitted.get(id);
+    const record={canonicalId:id,sourceVersion:c.sourceVersion,site:{state:'not-tested'},prefab:{state:'missing',reason:'no-pinned-intrinsic-report'},
+      typedHandoff:{state:'not-supplied',provesSite:false},intake:{state:'not-assessed'}};
+    result.records.push(record);
+    // Pending QA must not depend on a stock catalog row or change any decision below.
+    if(c.pendingRetainedQa!==undefined)record.pendingRetainedQa=await inspectCandidatePendingQa(root,c,road.site);
+    if(!row||row.sourceVersion!==c.sourceVersion||jsha(row.placement)!==c.contractSha256||
+      !row.settlements?.includes(road.site.classification)||row.biome!==road.site.biome||!allowsNewAlphaBuilding(row)){
+      record.site={state:'refused',reason:'missing-or-foreign-exact-original-contract'};continue;
+    }
+    if(c.intrinsic){
+      if(!builder)record.prefab={state:'not-tested',reason:'frozen-builder-not-supplied'};
+      else {
+        const {row:_unused,...check}=await assessIntrinsicReuse({root,builder,approvedBuilderHead:approvals.builderHead,
+          reportBytes:await readLocal(root,c.intrinsic.file).catch(()=>null),reportSha256:c.intrinsic.sha256, request:{
+            canonicalId:id,sourceVersion:c.sourceVersion,placementContractSha256:c.contractSha256,
+            mode:c.intrinsic.mode,turns:c.intrinsic.turns,allowCompactPack1:c.intrinsic.allowCompactPack1}});
+        record.prefab={state:check.decision==='reuse'?'reused':'not-tested',assessment:check};
+      }
+    }
+    if(c.proofRefs?.length){
+      const references=[];
+      for(const pin of c.proofRefs){
+        try {
+          const raw=await readLocal(root,pin.file,1024*1024), receipt=JSON.parse(raw);
+          check(sha(raw)===pin.sha256&&receipt.schema==='mythwrought.production-qualification-receipt.v1'&&
+            ['prefab','site'].includes(receipt.kind)&&receipt.subject?.canonicalId===id&&receipt.subject.sourceVersion===c.sourceVersion&&
+            receipt.subject.placementContractSha256===c.contractSha256&&
+            (receipt.kind==='prefab'||receipt.scope?.biome===row.biome&&row.settlements.includes(receipt.scope.classification)&&
+              /^civ:surface-v1:-?\d+:-?\d+:-?\d+$/.test(receipt.scope.site??'')&&integerTuple(receipt.scope.origin,3)),
+            'Foreign reference');
+          references.push({...pin,kind:receipt.kind,...(receipt.kind==='site'&&{scope:receipt.scope?.site})});
+        } catch {record.typedHandoff={state:'refused',reason:'unpinned-or-foreign-typed-reference',provesSite:false};break;}
+      }
+      if(record.typedHandoff.state!=='refused')
+        record.typedHandoff={state:'owner-review-reference-only',references,provesSite:false};
+    }
+    const entry={canonicalId:id,sourceVersion:c.sourceVersion,classes:[road.site.classification],biome:row.biome,placement:row.placement};
+    if(existing&&existing.sourceVersion!==c.sourceVersion){record.site={state:'refused',reason:'another-version-already-admitted'};continue;}
+    record.intake=assessOriginalProductionIntake({entry,existing,prefab:null,sites:[]});
+    if((existing&&!c.control)||(!existing&&c.control)){
+      record.site={state:'refused',reason:existing?'already-admitted':'control-must-be-existing'};continue;
+    }
+    // Source-exact lot search is allowed before intrinsic qualification, not
+    // installation. Unverified prefab or reference can never cross intake.
+    if(work.pack5SourcePrecheck===true||work.prefabLayerSummary===true){
+      const blueprint=await Promise.resolve().then(()=>catalog.loadBlueprint(id,{settlement:road.site.classification,version:c.sourceVersion})).catch(()=>null);
+      let mountedOverlay;
+      // Source-only transport, institution/module/trade lanes do not use this
+      // stock Hearth receiving closure. Never claim their geometry is final.
+      if(existing&&ownerFor(id)===stock&&blueprint?.id===id&&jsha(blueprint)===c.sourceVersion&&
+          Array.isArray(blueprint.placements)&&Array.isArray(blueprint.walkable)&&!isOriginalInstitutionBlueprint(blueprint)&&
+          !isOriginalModuleBlueprint(blueprint)&&blueprint.type!=='city-wall'&&!isOriginalMountainMarket(id)){
+        try {mountedOverlay=buildInstalledHearth(blueprint);}catch {}
+      }
+      const mountedOverlaySha256=mountedOverlay&&jsha(mountedOverlay);
+      if(work.prefabLayerSummary===true)record.prefabLayerSummary=summarizePrefabLayerInput({
+        canonicalId:id,sourceVersion:c.sourceVersion,blueprint,mountedOverlay,mountedOverlaySha256});
+      if(work.pack5SourcePrecheck===true){
+        record.pack5Source=inspectPack5SourceAdmissibility({canonicalId:id,sourceVersion:c.sourceVersion,blueprint,
+          mountedOverlay,expectedOverlaySha256:mountedOverlaySha256});
+        if(record.pack5Source.state==='refused'){
+          record.site={state:'refused',reason:'pack5-mounted-source-admissibility-refused'};
+          continue;
+        }
+      }
+    }
+    eligible.push({...entry,classes:[road.site.classification]});eligibleRecords.push(record);
+  }
+  if(eligible.length&&!validateOnly){
+    const screen=createArchivedRoadScreen({root,catalog,reuseArchiveAuthentication:work.reuseArchiveAuthentication===true});
+    const rows=await screen.preflightBatch(eligible,road);
+    for(const [i,r] of rows.entries())eligibleRecords[i].site={
+      state:r.verdict==='screened'?'advisory':'refused',reason:r.reason,...(r.evidence&&{evidence:r.evidence})};
+  }
+  return {...result,state:validateOnly?'inputs-validated-no-site-run':'complete'};
+}
+
+if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
+  const [input,out,...flags]=process.argv.slice(2);
+  check(input&&out&&(flags.length===0||flags.length===1&&flags[0]==='--validate-only'),
+    'Usage: node tools/civilization/prestige-qualification-flow.mjs INPUT.json OUT.json [--validate-only]');
+  const work=JSON.parse(await readLocal(process.cwd(),input,65536));
+  const result=await runQualificationFlow({root:process.cwd(),work,validateOnly:flags.length===1});
+  await writeFile(out,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
+  console.log(JSON.stringify({state:result.state,site:result.scope.site,candidates:result.records.length,newlyAdmitted:0}));
+}

@@ -1,0 +1,175 @@
+{
+  "scope": "Bounded native natural footprint for Desert small wall :1 on the original v120 Desert City district",
+  "productionQualified": false,
+  "testBase": "d49fa1bda4421a74bce473f6d6df0d1bb988c4b8",
+  "runCommand": "node tools/civilization/audit-wall-perimeter.mjs PINNED_BUILDER --ordinary-site=civ:surface-v1:1467945716:3:-1 --generator=mythwrought-world-ascension-v120 --ordinary-district=0 --wall=r3:city-wall:desert:small:1 --grouped-wall-evidence=docs/developer-checkpoints/evidence/2026-12-14/all-original-wall-grouped-operations-native.json.gz",
+  "originalCity": {
+    "stagePair": "original-large-desert-hearth-1467945716-joint-city-native-stage.json.gz",
+    "stagePairSha256": "9959b831689085eeba6901d4a1c50812d7ed2b38cbbeb5a3bce104edd0a975a2",
+    "archivedSiteReport": "original-large-desert-hearth-1467945716-city-native.json.gz",
+    "preservedPlotCount": 2,
+    "pavedCells": 91,
+    "roadEndpoints": [
+      [
+        2691,
+        10,
+        -304
+      ],
+      [
+        2749,
+        10,
+        -338
+      ]
+    ],
+    "trueNativeDistrictCenter": [
+      2719,
+      8,
+      -333
+    ],
+    "beforeImage": {
+      "editedSchema1Cells": 0,
+      "existingPack2Cells": 0
+    },
+    "accessSurveyRequiresAnEligibleFootprint": true
+  },
+  "originalGateSource": {
+    "orientationChecksPerGroup": 4,
+    "groups": [
+      {
+        "id": "outer-gate",
+        "facing": "north",
+        "localOrigin": [
+          30,
+          2,
+          0
+        ],
+        "panels": 9
+      },
+      {
+        "id": "inner-gate",
+        "facing": "south",
+        "localOrigin": [
+          30,
+          2,
+          5
+        ],
+        "panels": 9
+      }
+    ],
+    "localAuthoredGroundedFeet": 1.5
+  },
+  "hostWallMilliseconds": 8777,
+  "nativeSurveyMilliseconds": 1939,
+  "hostRawSha256": "3b2bd414c5d4e27b10adb4ba61d7ff59b11c704e9b68e59e869cf279e5471da4",
+  "result": "No pose passed the original flat-bearing screen. No wall was materialized, so gate access, rendering and persistence were not exercised on this site.",
+  "survey": {
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+    "generator": "mythwrought-world-ascension-v120",
+    "ordinaryDistrict": 0,
+    "groupedEvidenceSha256": "844cb37312c0b45d466dce2ca0686a6419fdc7379599eacab31a472fa270d6d9",
+    "geometryReads": 1,
+    "milliseconds": 1939,
+    "productionQualified": false,
+    "offsets": [
+      -48,
+      -40,
+      -32,
+      -24,
+      -16,
+      -8,
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48
+    ],
+    "coreOffsets": [
+      -16,
+      -15,
+      -14,
+      -13,
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "centersPerOrientation": 1233,
+    "results": [
+      {
+        "canonicalId": "r3:city-wall:desert:small:1",
+        "sourceVersion": "5930b81dcf743585745aa9bbea2287bf6dd46bc21b43109570580efa5ced96a5",
+        "dimensions": [
+          113,
+          17,
+          57
+        ],
+        "contacts": 1976,
+        "criteria": {
+          "sourceVersion": "5930b81dcf743585745aa9bbea2287bf6dd46bc21b43109570580efa5ced96a5",
+          "orientations": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "surfaceKinds": [
+            "desert"
+          ],
+          "maxFoundationDepth": 1,
+          "maxSurfaceRise": 0,
+          "maxFoundationCells": 1976
+        },
+        "criteriaBasis": "bounded flat bearing comparison",
+        "cases": [
+          {
+            "id": "civ:surface-v1:1467945716:3:-1",
+            "seed": 1467945716,
+            "center": [
+              2719,
+              8,
+              -333
+            ],
+            "attempted": 4932,
+            "flat": 0,
+            "distinctColumnReads": 9948,
+            "nativeColumnReads": 9870,
+            "reusedBearingReads": 0,
+            "refusals": {
+              "surface-rise": 4502,
+              "surface": 430
+            },
+            "candidate": null
+          }
+        ]
+      }
+    ]
+  }
+}

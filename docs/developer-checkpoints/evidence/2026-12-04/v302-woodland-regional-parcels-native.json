@@ -1,0 +1,238 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "site": {
+    "id": "civ:surface-v1:-743:3:-1",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      2752,
+      5,
+      -379
+    ],
+    "radius": 16,
+    "minY": 3,
+    "maxY": 7,
+    "bearingSamples": 19,
+    "surfaceMaterials": [
+      403,
+      404,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "house": {
+    "schema": 1,
+    "baseEdits": 5498,
+    "pack2Cells": 22,
+    "manual14Cells": 17,
+    "pack5Instances": 1,
+    "pack5ReplaySource": "journal",
+    "walkableCellsChecked": 436,
+    "doorPairsChecked": 8,
+    "exteriorWalk": {
+      "frames": 95,
+      "stepUps": 3,
+      "from": [
+        2742.5,
+        7,
+        -260.6
+      ],
+      "to": [
+        2749.0145833333345,
+        10.000923828125002,
+        -260.6
+      ]
+    },
+    "upperSections": 0,
+    "maximumUpperBytes": 0,
+    "snapshotSha256": "47d106870e8fa69c940438c3f68e9eaff4c00928a90eed26e874cfaab9d39a7c"
+  },
+  "civic": {
+    "schema": 1,
+    "baseEdits": 16061,
+    "pack2Cells": 33,
+    "manual14Cells": 83,
+    "pack5Instances": 5,
+    "pack5ReplaySource": "journal",
+    "snapshotSha256": "6399b9584e6eaf61d10c052b15a71bba1919e2a793bb3a97202062fd48f20223",
+    "buildings": [
+      {
+        "id": "r2:butcher:enchanted-forest:small:03",
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 525,
+          "routeEdgesTested": 525,
+          "clearRouteEdges": 524
+        },
+        "exterior": [
+          {
+            "frames": 81,
+            "stepUps": 3,
+            "from": [
+              2519.5,
+              9,
+              -245.4
+            ],
+            "to": [
+              2513.977083333328,
+              12.000923828125002,
+              -245.4
+            ]
+          },
+          {
+            "frames": 81,
+            "stepUps": 3,
+            "from": [
+              2519.5,
+              9,
+              -244.4
+            ],
+            "to": [
+              2513.977083333328,
+              12.000923828125002,
+              -244.4
+            ]
+          }
+        ],
+        "verifiedDoorPairs": 2,
+        "links": [
+          {
+            "forward": {
+              "ok": true,
+              "frames": 3640,
+              "reached": 239,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 3677,
+              "reached": 239,
+              "reason": null
+            }
+          }
+        ]
+      },
+      {
+        "id": "r2:theater:enchanted-forest:small:03",
+        "navigation": {
+          "verifiedStairs": 3,
+          "reachedPositions": 500,
+          "routeEdgesTested": 500,
+          "clearRouteEdges": 499
+        },
+        "exterior": [
+          {
+            "frames": 81,
+            "stepUps": 2,
+            "from": [
+              2783.5,
+              12,
+              -288.6
+            ],
+            "to": [
+              2789.019317078035,
+              13.00077100965712,
+              -288.6
+            ]
+          },
+          {
+            "frames": 81,
+            "stepUps": 3,
+            "from": [
+              2783.5,
+              11,
+              -289.6
+            ],
+            "to": [
+              2789.019317078035,
+              13.00091456434462,
+              -289.6
+            ]
+          }
+        ],
+        "verifiedDoorPairs": 2,
+        "links": [
+          {
+            "forward": {
+              "ok": true,
+              "frames": 1033,
+              "reached": 70,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 1122,
+              "reached": 70,
+              "reason": null
+            }
+          }
+        ]
+      }
+    ],
+    "predecessor": {
+      "walkableCellsChecked": 436,
+      "doorPairsChecked": 8,
+      "exteriorWalk": {
+        "frames": 95,
+        "stepUps": 3,
+        "from": [
+          2742.5,
+          7,
+          -260.6
+        ],
+        "to": [
+          2749.0145833333345,
+          10.000923828125002,
+          -260.6
+        ]
+      }
+    },
+    "upperSections": 9,
+    "maximumUpperBytes": 34128,
+    "priorConstructionRetained": true,
+    "stage": {
+      "bytes": 847243,
+      "sha256": "5da498678daa5f407040c08792ad78d25a788fe86bdf268a5c897923d8aea811",
+      "format": 4,
+      "exactJournalRepair": true
+    }
+  },
+  "supportedStep": {
+    "x": 2785,
+    "z": -289,
+    "fromY": 10,
+    "toYExclusive": 11
+  },
+  "routes": [
+    {
+      "id": "r2:butcher:enchanted-forest:small:03",
+      "from": [
+        2742,
+        7,
+        -261
+      ],
+      "to": [
+        2519,
+        9,
+        -246
+      ],
+      "positions": 239
+    },
+    {
+      "id": "r2:theater:enchanted-forest:small:03",
+      "from": [
+        2742,
+        7,
+        -261
+      ],
+      "to": [
+        2783,
+        12,
+        -289
+      ],
+      "positions": 70
+    }
+  ],
+  "placementSha256": "17f91221c0aab395ce3018c691d64ebcfd018340c7b3fb6cc27073796ad5c193",
+  "sourceSavePreserved": true
+}

@@ -1,0 +1,312 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v102-keel-expedition",
+  "previous": "mythwrought-world-ascension-v90-keel-ballast-vault",
+  "slug": "keel",
+  "sourceVersion": "celestial-frontier-dungeon-keel-ballast-vault-v1",
+  "starter": [
+    {
+      "cell": [
+        38,
+        9,
+        94
+      ],
+      "aim": [
+        38.5,
+        9.5,
+        94.5
+      ],
+      "stance": [
+        37.5,
+        8,
+        93.5
+      ]
+    },
+    {
+      "cell": [
+        292,
+        166,
+        493
+      ],
+      "aim": [
+        292.5,
+        166.5,
+        493.5
+      ],
+      "stance": [
+        291.5,
+        167,
+        492.5
+      ]
+    },
+    {
+      "cell": [
+        292,
+        168,
+        495
+      ],
+      "aim": [
+        292.5,
+        168.5,
+        495.5
+      ],
+      "stance": [
+        291.5,
+        168,
+        494.5
+      ]
+    },
+    {
+      "cell": [
+        292,
+        170,
+        498
+      ],
+      "aim": [
+        292.5,
+        170.5,
+        498.5
+      ],
+      "stance": [
+        291.5,
+        169,
+        497.5
+      ]
+    },
+    {
+      "cell": [
+        275,
+        166,
+        524
+      ],
+      "aim": [
+        275.42,
+        166.28,
+        524.47
+      ],
+      "stance": [
+        278.5,
+        165,
+        529.5
+      ]
+    },
+    {
+      "cell": [
+        288,
+        167,
+        495
+      ],
+      "aim": [
+        288.42,
+        167.28,
+        495.47
+      ],
+      "stance": [
+        283.5,
+        165,
+        492.5
+      ]
+    }
+  ],
+  "ore": {
+    "cell": [
+      633,
+      146,
+      575
+    ],
+    "aim": [
+      633.5,
+      146.5,
+      575.5
+    ],
+    "stance": [
+      634.5,
+      147,
+      575.5
+    ]
+  },
+  "bloom": {
+    "cell": [
+      654,
+      149,
+      568
+    ],
+    "aim": [
+      654.5,
+      149.5,
+      568.5
+    ],
+    "stance": [
+      655.5,
+      150,
+      568.5
+    ]
+  },
+  "islands": {
+    "veilreach:island:keel-entry": [
+      496.5,
+      148,
+      516.5
+    ],
+    "veilreach:island:keel-west-bow": [
+      540.5,
+      144,
+      516.5
+    ],
+    "veilreach:island:keel-lower-bow": [
+      496.5,
+      149,
+      578.5
+    ],
+    "veilreach:island:keel-channel-bank": [
+      593.5,
+      152,
+      578.5
+    ],
+    "veilreach:island:keel-sheltered-stern": [
+      651.5,
+      147,
+      578.5
+    ]
+  },
+  "rooms": {
+    "veilreach:keel-ballast-vault:shipping-table": [
+      663.5,
+      139,
+      570.5
+    ],
+    "veilreach:keel-ballast-vault:trim-turn": [
+      655.5,
+      139,
+      570.5
+    ],
+    "veilreach:keel-ballast-vault:ballast-passage": [
+      655.5,
+      139,
+      578.5
+    ],
+    "veilreach:keel-ballast-vault:balance-room": [
+      647.5,
+      139,
+      578.5
+    ],
+    "veilreach:keel-ballast-vault:sunken-measure": [
+      647.5,
+      139,
+      586.5
+    ]
+  },
+  "dungeon": {
+    "id": "veilreach:keel-ballast-vault",
+    "puzzle": {
+      "id": "puzzle:balance-room",
+      "roomId": "balance-room",
+      "kind": "weighted-pedestals",
+      "target": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "stations": [
+        {
+          "id": "station-0",
+          "cell": [
+            644,
+            139,
+            578
+          ]
+        },
+        {
+          "id": "station-1",
+          "cell": [
+            647,
+            139,
+            575
+          ]
+        },
+        {
+          "id": "station-2",
+          "cell": [
+            650,
+            139,
+            578
+          ]
+        },
+        {
+          "id": "station-3",
+          "cell": [
+            647,
+            139,
+            581
+          ]
+        }
+      ],
+      "clue": "Set weights on the two long-axis seals. The crosswise marks indicate empty pans."
+    },
+    "solution": [],
+    "reward": {
+      "room": "sunken-measure",
+      "item": "veilreach:artifact:keel-ballast-measure"
+    },
+    "door": [
+      [
+        646,
+        139,
+        582
+      ],
+      [
+        646,
+        140,
+        582
+      ],
+      [
+        646,
+        141,
+        582
+      ],
+      [
+        647,
+        139,
+        582
+      ],
+      [
+        647,
+        140,
+        582
+      ],
+      [
+        647,
+        141,
+        582
+      ],
+      [
+        648,
+        139,
+        582
+      ],
+      [
+        648,
+        140,
+        582
+      ],
+      [
+        648,
+        141,
+        582
+      ]
+    ],
+    "doorStand": [
+      647.5,
+      139,
+      580.5
+    ],
+    "rewardStand": [
+      647.5,
+      139,
+      586.5
+    ]
+  },
+  "preservedOriginalDungeon": true,
+  "sourceSavePreserved": true
+}

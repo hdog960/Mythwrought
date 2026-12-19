@@ -1,0 +1,72 @@
+{
+  "implementation": "d413625accc616b2036875206643e2998cb3b5e5",
+  "harness": "d413625accc616b2036875206643e2998cb3b5e5",
+  "build": "v1243",
+  "manifestVersion": "20261214-v1243",
+  "releaseExpected": "20261214-switchback-breakwater-rc1",
+  "releaseObserved": "20261214-switchback-breakwater-rc1",
+  "manifestSha256": "2571c2d09b7b51456498d0cf1cf2b9b17baef4783c7457b0cf8507673449a3a0",
+  "command": "node tests/world-ascension-peaks-offline-browser.mjs --alpha-surveyed-original-bridge",
+  "origin": "runner-owned ephemeral 127.0.0.1 port rooted in the exact detached implementation checkout",
+  "chromium": "159.0.8154.58",
+  "playwright": "1.58.2",
+  "node": "v26.15.0",
+  "viewport": [
+    720,
+    360
+  ],
+  "mobileTouch": true,
+  "renderer": "Chromium WebGL with runner-default ANGLE SwiftShader",
+  "otherWorkload": "Independent v1243 Breakwater Chromium replay in the other browser lane",
+  "profile": "New disposable Playwright browser context",
+  "attempt": 1,
+  "wallSeconds": 117.59227659999999,
+  "wrapperExitCode": 0,
+  "nodeExitCode": null,
+  "processEvidence": "PowerShell WaitForExit returned, but Start-Process did not expose the child exit code. The complete successful report, all runner assertion outcomes and absence of a terminal runner error establish the observed pass.",
+  "stages": [
+    "prepare the exact native generated save",
+    "walk the native route to the original mimic bridge",
+    "step onto the original mimic deck and land beneath it",
+    "step clear and observe the original Dungeon Mimic",
+    "recover the exact collapsed deck and bridge mimic offline"
+  ],
+  "reportSha256": "7a966c75a9ecd0b2ae11cda8d2745cc2cab3c24f070fe8b838339ce6572ed6d8",
+  "compressedReportSha256": "6078e0be7e499ae9a6cbffa9d0247be430922cfe074de380ddba3753f7c1cc01",
+  "passed": true,
+  "scope": "Original v56 dungeon with a fresh staged expedition, stock movement through the exact original bridge, original scoped receipts, and service-worker cold offline recovery",
+  "preparedNativeMovementFrames": 7439,
+  "preparedRevision": 15,
+  "groundedLanding": {
+    "x": 818.3080196180216,
+    "z": 123.5,
+    "feet": -158.0000088998082,
+    "yaw": 1.5707963267948966,
+    "seed": 30248,
+    "creative": false,
+    "onGround": true
+  },
+  "groundedActor": {
+    "id": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:mimic-bridge:r1.15:member:0",
+    "encounterId": "encounter:mimic-bridge:r1.15",
+    "actor": {
+      "position": [
+        818.5,
+        -158,
+        123.5
+      ],
+      "health": 42,
+      "state": "idle",
+      "height": 1.15,
+      "grounded": true,
+      "motionMode": "walk"
+    },
+    "visible": true
+  },
+  "bridgeReceipt": "gi2:17",
+  "unchangedSchemaOneSave": true,
+  "serviceWorkerColdReopen": true,
+  "continuousInstalledSurfaceToBridge": false,
+  "combatAndLethalOutcome": false,
+  "physicalIPhone": false
+}

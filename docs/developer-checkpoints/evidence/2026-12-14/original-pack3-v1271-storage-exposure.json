@@ -1,0 +1,180 @@
+{
+  "runtime": "33b4f5ae3c1c0c8a3a2cae6e416a48f0cbec8dec",
+  "inputSha256": {
+    "original-building-architecture-3030-v1200-native.json.gz": "465195d7e941df2568b04f7abc9cec391cdfc3ce2a31ca68eb1e383971da909d",
+    "original-builder-handoff-v1270-201-qualified-reconciliation.json.gz": "445f530415d79ea1ee0978b517e9cb8f6d44ff12f0fe59da6957eb0d08883bcf",
+    "manual14-city-town-v2-post-terrain-fix-native.json": "7441fa2c146c2cba1b1b2c35c5bf2ffcabdb33bf1ce0d6a9611793dc1786aa27",
+    "original-oversized-pack3-section-and-residency-refusals.json": "d98620cf1701eb23c7f55121b61c58f9931590f5f11a00dfab065d58025be528"
+  },
+  "approvalSha256": "19deb556253a236fc443bb2bb28cdd1b06980cc9904e16c691c5d30c3094c3c2",
+  "builder": [
+    "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "37724a4ae58188243c8482dc97f36ba1cdc39b37"
+  ],
+  "productionAdmitted": 201,
+  "wholeSeedLimit": 4096,
+  "originalVersions": 3030,
+  "originalsWithPack3": 2394,
+  "standalone": {
+    "versions": 384,
+    "families": 129,
+    "byType": {
+      "house": 2,
+      "inn": 5,
+      "tavern": 2,
+      "bathhouse": 3,
+      "farm-barn": 3,
+      "fishing-lodge": 1,
+      "greenhouse": 3,
+      "harbor-office": 2,
+      "lighthouse": 3,
+      "stable": 2,
+      "bakery": 26,
+      "bank": 17,
+      "general-store": 14,
+      "magic-shop": 27,
+      "pet-shop": 19,
+      "potion-shop": 26,
+      "bookshop": 3,
+      "butcher": 2,
+      "jeweler": 2,
+      "market-square": 1,
+      "tailor": 2,
+      "temple": 3,
+      "theater": 2,
+      "barracks": 44,
+      "city-wall": 26,
+      "gatehouse": 12,
+      "watchtower": 5,
+      "castle-palace": 20,
+      "embassy": 35,
+      "grand-archive": 34,
+      "guildhall": 1,
+      "observatory": 37
+    },
+    "bySize": {
+      "large": 176,
+      "medium": 130,
+      "small": 78
+    }
+  },
+  "pairExposure": {
+    "scope": "Separate distinct original versions by authored counts only. Same-seed terrain, receiving and renderer fit are untested.",
+    "all": {
+      "versions": 2010,
+      "pairs": 278891,
+      "affectedVersions": 2009,
+      "affectedFamilies": 778
+    },
+    "sameBiome": {
+      "desert": {
+        "versions": 371,
+        "pairs": 6097,
+        "affectedVersions": 342,
+        "affectedFamilies": 186
+      },
+      "enchanted-forest": {
+        "versions": 403,
+        "pairs": 12418,
+        "affectedVersions": 403,
+        "affectedFamilies": 212
+      },
+      "mountain": {
+        "versions": 411,
+        "pairs": 13720,
+        "affectedVersions": 408,
+        "affectedFamilies": 198
+      },
+      "snow": {
+        "versions": 409,
+        "pairs": 11825,
+        "affectedVersions": 409,
+        "affectedFamilies": 216
+      },
+      "temperate": {
+        "versions": 416,
+        "pairs": 12056,
+        "affectedVersions": 411,
+        "affectedFamilies": 220
+      }
+    },
+    "admittedPairs": {
+      "versions": 63,
+      "pairs": 0,
+      "affectedVersions": 0,
+      "affectedFamilies": 0
+    },
+    "largestAdmittedSingle": 633
+  },
+  "exactRegionalProof": {
+    "scope": "Prior exact shared-seed Sunford and Desert Town warm/cold. The Town receipt does not own Pack 3.",
+    "seed": 1775983142,
+    "sites": [
+      "civ:surface-v1:1775983142:13:-2",
+      "civ:surface-v1:1775983142:-2:-2"
+    ],
+    "pack3Rows": 583,
+    "remainingLegacyRows": 3513
+  },
+  "existingStandalonePhysicalRefusals": [
+    {
+      "id": "r1:stable:enchanted-forest:medium:003",
+      "version": "672126186742869b8879c98499e125450f88be97581d3c7d824ad7308617ff55",
+      "roofCells": 4648,
+      "rawLowerBound": 73776
+    },
+    {
+      "id": "r1:house:temperate:large:020",
+      "version": "4d175c13123f3abb88568597e4ff4130033123cb2b43d0bfa44211cda7385dd8",
+      "roofCells": 5080,
+      "rawLowerBound": 43788
+    }
+  ],
+  "additionalStandalonePhysicalRefusal": {
+    "id": "r4:castle-palace:desert:medium:03",
+    "version": "8496747535b43c90a19a1303ee24ea47ea365eb50352cdd7c8228a1f6684c72a",
+    "sourceBlob": "b2b3c508b75177d4bf56e10129fa197084799bb2",
+    "originalRows": 4160,
+    "asset": "pack3:024",
+    "heights": [
+      5,
+      6,
+      7,
+      8,
+      12,
+      13
+    ],
+    "exhaustiveXzPhasesPerPartition": 256,
+    "baseHeightWindow": [
+      4,
+      22
+    ],
+    "heightPartitions": 7,
+    "optimisticRawPerCell": 240,
+    "rawLimit": 24000,
+    "rotationResults": [
+      {
+        "turns": 0,
+        "minimumPeakCount": 256,
+        "rawLowerBound": 61440
+      },
+      {
+        "turns": 1,
+        "minimumPeakCount": 256,
+        "rawLowerBound": 61440
+      },
+      {
+        "turns": 2,
+        "minimumPeakCount": 256,
+        "rawLowerBound": 61440
+      },
+      {
+        "turns": 3,
+        "minimumPeakCount": 256,
+        "rawLowerBound": 61440
+      }
+    ]
+  },
+  "originalGeometryReads": 1,
+  "elapsedMs": 1331
+}

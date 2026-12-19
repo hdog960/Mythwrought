@@ -9,6 +9,7 @@ import {markMobSourceMutation} from '../mobs/source-edit-epoch.mjs';
 import {BLOCK,raycast as raycastLegacy} from '../voxel.mjs';
 import {WORLD_MIN_Y,WORLD_MAX_Y} from '../depth.mjs';
 import {PHYSICAL_MAX_Y,UPPER_MIN_Y} from '../world-height.mjs';
+import {pack2ShapeOf} from '../pack2-integration.mjs';
 import {buildPack5UpperSections,pack5UpperMesh,Pack5UpperIndex} from './upper-sections.mjs';
 import {makePack5Fixture,orientedParts,rotateCellOffset} from '../block-packs/pack-5/fixture.mjs';
 import {PACK5_BUILDER_FAMILIES,PACK5_BUILDER_CATALOG,resolvePack5BuilderAsset} from './catalog.mjs';
@@ -21,6 +22,24 @@ const offset=(a,b)=>a.map((n,i)=>n+b[i]);
 const within=(cell)=>validCell(cell)&&cell[1]>=WORLD_MIN_Y&&cell[1]<=WORLD_MAX_Y;
 const overlap=(a,b)=>a[0]<b[3]&&a[3]>b[0]&&a[1]<b[4]&&a[4]>b[1]&&a[2]<b[5]&&a[5]>b[2];
 const worldBox=(box,cell)=>box.map((v,i)=>v+cell[i%3]);
+const pack2PlankId=59;
+const fullCell=[0,0,0,1,1,1];
+const fullCollision=boxes=>boxes.some(box=>box.length===fullCell.length&&box.every((value,index)=>value===fullCell[index]));
+export const PACK5_FIRED_BRICK='pack5:080';
+function firedBrickBackingAt(fixture,cell){
+  const record=fixture.cell(cell);
+  if(record?.symbolicId!==PACK5_FIRED_BRICK)return false;
+  const {descriptor}=resolvePack5BuilderAsset(record.symbolicId,record.variant);
+  return descriptor.attachment==='none'&&orientedParts(descriptor,record.rotation).some(part=>
+    offset(record.anchor,part.cell).every((coordinate,axis)=>coordinate===cell[axis])&&fullCollision(part.collisionBoxes));
+}
+
+function attachmentCells(descriptor,anchor,rotation,parts){
+  if(descriptor.attachment==='floor')return parts.map(part=>[part.cell[0],part.cell[1]-1,part.cell[2]]);
+  if(descriptor.attachment==='ceiling')return [offset(anchor,[0,1,0])];
+  if(descriptor.attachment==='wall')return [offset(anchor,rotateCellOffset([0,0,-1],rotation))];
+  return [];
+}
 // Exact ray/AABB math matches the canonical Pack 5 fixture; only discovery
 // changes, from scanning ALL furnishings to probing nearby occupied cells.
 function hitBox(origin,unit,box){
@@ -49,20 +68,29 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
     throw Error('Builder layer requires a seeded, readable voxel world');
   const seed=world.seed;
   let fixture=makePack5Fixture(PACK5_BUILDER_FAMILIES),upperIndex=new Pack5UpperIndex(),upperRevision=0;
+  // Lazily project exactly the backing cells of the currently visible fixture.
+  // Invalidate before an upper callback can observe a mutation, and again if
+  // it rolls back. Restore callbacks still see the old fixture until its swap.
+  let backingCells=null;
+  const fixtureChanged=()=>{backingCells=null;markMobSourceMutation(world);};
   const upperEnabled=typeof upperRebuild==='function';
   const withinHost=cell=>validCell(cell)&&cell[1]>=WORLD_MIN_Y&&cell[1]<=(upperEnabled?PHYSICAL_MAX_Y:WORLD_MAX_Y);
   function publishUpper(next,affected=new Set([...upperIndex.keys(),...next.keys()])){
     if(affected.size)upperRebuild(next,affected);
     upperIndex=next;if(affected.size)upperRevision++;
   }
-  // Newer main hosts registered biome or physical asset IDs beyond legacy
-  // 0–8, some of them non-solid. Do not treat *every* nonzero ID as support.
-  // Only a future cross-pack registry can certify non-legacy supports.
+  // Both registered structural materials must fill the actual support cell.
   const supportSolid=cell=>{
     if(!withinHost(cell))return false;
+    const masonry=world.manual14Layer?.get?.(cell);
+    if(masonry?.sourcePack===1&&fullCollision(masonry.shape.collisionBoxes))return true;
     const id=world.get(...cell);
     if(!Number.isSafeInteger(id)||id<=BLOCK.AIR)return false;
     if(id<=BLOCK.DEEPSTONE)return true;
+    if(id===pack2PlankId){
+      const state=world.getPack2State?.(...cell);
+      if(state?.id===id&&fullCollision(pack2ShapeOf(id,state).boxes))return true;
+    }
     return typeof world.pack5StructuralSupport==='function'&&
       world.pack5StructuralSupport([...cell],id)===true;
   };
@@ -72,12 +100,8 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
     Number.isSafeInteger(world.get(...cell))&&
     world.get(...cell)>BLOCK.AIR&&world.get(...cell)<=BLOCK.DEEPSTONE;
   const supportsFor=(into,descriptor,anchor,rotation,parts)=>{
-    const need=[];
-    if(descriptor.attachment==='floor')
-      for(const p of parts)need.push([p.cell[0],p.cell[1]-1,p.cell[2]]);
-    if(descriptor.attachment==='ceiling')need.push(offset(anchor,[0,1,0]));
-    if(descriptor.attachment==='wall')
-      need.push(offset(anchor,rotateCellOffset([0,0,-1],rotation)));
+    const need=attachmentCells(descriptor,anchor,rotation,parts);
+    if(need.some(cell=>world.ownsForgottenDepthsConstructionCell?.(...cell)))return false;
     for(const cell of need)into.setSupport(cell,supportSolid(cell));
     return need.every(supportSolid);
   };
@@ -92,7 +116,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
     // Cross the new upper-section seams, but retain the separate historical
     // surface renderer: no mixed legacy/upper instance is admitted yet.
     if(parts.some(p=>(p.cell[1]>=UPPER_MIN_Y)!==(anchor[1]>=UPPER_MIN_Y)))return {ok:false,reason:'Pack5 instance crosses legacy renderer boundary'};
-    if(parts.some(p=>!withinHost(p.cell)||world.get(...p.cell)!==BLOCK.AIR||
+    if(parts.some(p=>!withinHost(p.cell)||world.ownsForgottenDepthsConstructionCell?.(...p.cell)||world.get(...p.cell)!==BLOCK.AIR||
       world.manual14Layer?.get?.(p.cell)||world.pack3Runtime?.get?.(p.cell)))
       return {ok:false,reason:'Legacy or cross-pack physical cell occupied or outside editable bounds'};
     if(playerBox&&parts.some(p=>p.collisionBoxes.some(b=>overlap(worldBox(b,p.cell),playerBox))))
@@ -111,25 +135,41 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
     get seed(){return seed;},
     count(){return fixture.count();},
     list(){return readRows();},
+    supportsLegacyCell(cell){
+      if(!validCell(cell))throw Error('Invalid Pack 5 backing query');
+      if(backingCells===null){
+        const cells=new Set();
+        for(const row of readRows()){
+          const {descriptor}=resolvePack5BuilderAsset(row.symbolicId,row.variant);
+          const parts=orientedParts(descriptor,row.rotation).map(part=>({cell:offset(row.anchor,part.cell)}));
+          for(const required of attachmentCells(descriptor,row.anchor,row.rotation,parts))
+            cells.add(cellKey(required));
+        }
+        backingCells=cells;
+      }
+      return backingCells.has(cell[0]+','+cell[1]+','+cell[2]);
+    },
     cell(cell){return fixture.cell(cell);},
+    firedBrickBackingAt(cell){return firedBrickBackingAt(fixture,cell);},
     place(id,anchor,rotation=0,variant=null,{playerBox=null}={}){
       if(fixture.count()>=PACK5_BUILDER_MAX_INSTANCES)
         return {ok:false,reason:'Pack 5 builder instance budget reached'};
       const result=attempt(fixture,id,anchor,rotation,variant,playerBox);
-      if(result.ok)markMobSourceMutation(world);
+      if(result.ok)fixtureChanged();
       if(result.ok&&anchor[1]>=UPPER_MIN_Y){
         try{const record=fixture.cell(anchor);const update=upperIndex.withAdded([...record.anchor,record.symbolicId,record.rotation,record.variant]);publishUpper(update.index,update.affected);}
-        catch(error){fixture.remove(anchor);markMobSourceMutation(world);return {ok:false,reason:String(error.message||error)};}
+        catch(error){fixture.remove(anchor);fixtureChanged();return {ok:false,reason:String(error.message||error)};}
       }
       return result;
     },
     remove(cell){
       const record=fixture.cell(cell);if(!record)return false;
+      if(firedBrickBackingAt(fixture,cell)&&world.manual14Layer?.supportsLegacyCell?.(cell))return false;
       const prior=record.anchor[1]>=UPPER_MIN_Y?record:null;
       const removed=fixture.remove(cell);
-      if(removed)markMobSourceMutation(world);
+      if(removed)fixtureChanged();
       if(removed&&prior){try{const update=upperIndex.withRemoved(prior.anchor);publishUpper(update.index,update.affected);}
-        catch(error){const restored=attempt(fixture,prior.symbolicId,prior.anchor,prior.rotation,prior.variant);if(!restored.ok)throw Error('Pack5 removal rollback failed');markMobSourceMutation(world);return false;}}
+        catch(error){const restored=attempt(fixture,prior.symbolicId,prior.anchor,prior.rotation,prior.variant);if(!restored.ok)throw Error('Pack5 removal rollback failed');fixtureChanged();return false;}}
       return removed;
     },
     upperOccupied:key=>upperIndex.has(key),get upperRevision(){return upperRevision;},
@@ -247,22 +287,39 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
         entries:fixture.snapshot().entries.map(row=>[...row])};
     },
     /** Atomic: on rejected incoming state, the old layer remains intact. */
-    restore(snapshot){
+    restore(snapshot,{mountManual14=null}={}){
       if(!snapshot||typeof snapshot!=='object'||snapshot.schema!==undefined||
          snapshot.format!==PACK5_BUILDER_SIDECAR||snapshot.seed!==seed||
          !Array.isArray(snapshot.entries)||snapshot.entries.length>PACK5_BUILDER_MAX_INSTANCES)
         throw Error('Invalid or cross-seed Pack 5 builder sidecar');
       const replacement=makePack5Fixture(PACK5_BUILDER_FAMILIES);
-      for(const row of snapshot.entries){
+      function placeRow(row){
         if(!Array.isArray(row)||(row.length!==5&&row.length!==6))
           throw Error('Invalid Pack 5 builder sidecar row');
         const placed=attempt(replacement,row[3],row.slice(0,3),row[4],row[5]??null);
         if(!placed.ok)throw Error('Invalid Pack 5 builder sidecar placement: '+placed.reason);
       }
-      if(upperEnabled)publishUpper(buildPack5UpperSections(replacement.snapshot().entries));
-      markMobSourceMutation(world);
-      fixture=replacement;
-      return true;
+      const previousManual14=world.manual14Layer;
+      let restoredManual14;
+      try{
+        if(mountManual14){
+          for(const row of snapshot.entries)if(row?.[3]===PACK5_FIRED_BRICK)placeRow(row);
+          // This projection only exposes the validated independent masonry while the coupled save is prepared.
+          restoredManual14=mountManual14({occupied:cell=>Boolean(replacement.cell(cell)),
+            backing:cell=>firedBrickBackingAt(replacement,cell)});
+          world.manual14Layer=restoredManual14.layer;
+        }
+        for(const row of snapshot.entries)if(!mountManual14||row?.[3]!==PACK5_FIRED_BRICK)placeRow(row);
+        for(const row of readRows())if(row.symbolicId===PACK5_FIRED_BRICK&&
+          world.manual14Layer?.supportsLegacyCell?.(row.anchor)&&!firedBrickBackingAt(replacement,row.anchor))
+          throw Error('The saved masonry supports a mounted Pack 1/4 object');
+        if(upperEnabled)publishUpper(buildPack5UpperSections(replacement.snapshot().entries));
+        fixture=replacement;
+        fixtureChanged();
+        return restoredManual14??true;
+      }finally{
+        if(mountManual14)world.manual14Layer=previousManual14;
+      }
     }
   };
   return Object.freeze(api);

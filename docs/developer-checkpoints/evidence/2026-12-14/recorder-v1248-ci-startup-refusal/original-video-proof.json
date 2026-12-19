@@ -1,0 +1,85 @@
+{
+  "kind": "MYTHWROUGHT_ACTUAL_ORIGINAL_GAME_REC",
+  "sourceHead": "72c142de59cd9b0668592f327a07c4ddacb5faaa",
+  "browser": "145.0.7632.6",
+  "graphicsMode": "forced-swiftshader",
+  "manualSetup": "REC during admitted gameplay",
+  "captureSeconds": 20,
+  "requestedFramesPerSecond": 24,
+  "byteLimit": 25165824,
+  "recorderSha256": "dfca4dd953382bdf4fcbf99e338837e65c0191d1f0d08afd630a570032895bb6",
+  "physicalIphone": false,
+  "productionDeployed": false,
+  "canonicalSchema1SavePreserved": false,
+  "clips": [],
+  "errors": [
+    "AssertionError [ERR_ASSERTION]: Active recorder stop button was unavailable in the manual capture window\n    at file:///home/runner/work/Mythwrought/Mythwrought/tests/gameplay-recorder-browser.mjs:197:16\n    at async Promise.all (index 0)\n    at async runManualCapture (file:///home/runner/work/Mythwrought/Mythwrought/tests/gameplay-recorder-browser.mjs:194:5)\n    at async file:///home/runner/work/Mythwrought/Mythwrought/tests/gameplay-recorder-browser.mjs:335:3"
+  ],
+  "status": "INCOMPLETE",
+  "graphicsRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "manualGameplayPreflight": {
+    "audioEvents": [
+      {
+        "event": "created",
+        "state": "suspended",
+        "kind": "realtime"
+      },
+      {
+        "event": "changed",
+        "state": "running",
+        "kind": "realtime"
+      }
+    ],
+    "before": {
+      "atMs": 8058.600000000093,
+      "player": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 12,
+        "yaw": 3.141592653589793,
+        "seed": 179,
+        "creative": false,
+        "onGround": true
+      },
+      "frames": 73,
+      "pending": 0,
+      "loaded": 25,
+      "recorderPressed": "false"
+    },
+    "audioBefore": [],
+    "after": {
+      "atMs": 8648.699999999953,
+      "player": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 12,
+        "yaw": 3.0750926535897936,
+        "seed": 179,
+        "creative": false,
+        "onGround": true
+      },
+      "frames": 77,
+      "pending": 0,
+      "loaded": 25,
+      "recorderPressed": "false"
+    },
+    "audioAfter": [
+      "running"
+    ]
+  },
+  "manualCaptureTiming": {
+    "targetMs": 3150,
+    "limitMs": 4500,
+    "minimumActiveMs": 2450,
+    "minimumLiveFrames": 3,
+    "requestedAtMs": 8799.800000000047,
+    "framesAtRequest": 79,
+    "deadlineAtMs": 11949.800000000047,
+    "latestStopAtMs": 13299.800000000047,
+    "activatedAtMs": 11431,
+    "framesAtActivation": 83,
+    "movementStartedAtMs": 11435.199999999953,
+    "framesAtMovement": 83,
+    "deadlineExpiredAtMs": 13300.300000000047
+  }
+}

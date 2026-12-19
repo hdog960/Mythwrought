@@ -1,0 +1,99 @@
+{
+  "reviewed": true,
+  "reviewAuthority": "Canonical Alpha lead independently inspected all eight original installed views and accepted their combined exact structural and visual scope.",
+  "scope": {
+    "seed": -1777979795,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:-1777979795:-4:-2"
+  },
+  "tower": {
+    "canonicalId": "r3:watchtower:temperate:small:1",
+    "sourceVersion": "5130693fa9a4cea4a61056aaaf17b9b6e4dcb34e87a7191641de91ce5bc04a10",
+    "origin": [
+      -2702,
+      10,
+      -1090
+    ],
+    "turns": 0
+  },
+  "receipts": [
+    "eecaaac9e743a372c53892b49f5ddf89a2ff78d8e78d448e6b7cbdcb39dce0e5",
+    "96870dfb5f7465bfb11f57a81bbf93e39d6e425b3cb070b89b0a31fbcb5df5a4"
+  ],
+  "classification": "town",
+  "orientation": "north",
+  "turns": 0,
+  "runtimeManifest": "dd076254f08ebdd54fce9b890c594f8c4374343f804a7260fb4f6e7be2f51669",
+  "installedProofSha256": "f6c42e343324c35b92428616b5f63a6def3bcc599fec9e664c85ce27a34b38d9",
+  "opticalPlanSha256": "b26f0022a7db33779b03dd69008d0e6d09cc2e097758f0d72d2fcdf7039b5379",
+  "supplementalInstalledProofSha256": "a1d5c2671f66ef2a65e5cb4579ba35010edc05490f56cfed4702d94cd4df214d",
+  "supplementalOpticalPlanSha256": "867f2553328406b40431551b88a3ae6c564475436633952e84fc9e0cc19e84dc",
+  "structuralProofSha256": "b2a944301531126588f6fc2f4581624bf3651e410905a3b33c57e8c5911f3387",
+  "structural": {
+    "sourceFoundationContacts": 300,
+    "contactPlanes": [
+      {
+        "localY": 1.5,
+        "blocksSquared": 19
+      },
+      {
+        "localY": 2,
+        "blocksSquared": 18
+      }
+    ],
+    "clearApertureSamples": 16,
+    "stockSillTopY": 11.5,
+    "finding": "The visible original half-height inset remains intact. All original exterior masonry and both jambs connect through the original landing and the full-height stair-support masonry to the authored Stone foundation. The lower slab band and intended sill are preserved."
+  },
+  "views": [
+    {
+      "id": "front-south",
+      "file": "temperate-small1-watchtower-v1272-stock-optics/front-south.png",
+      "sha256": "976e06e0b605b89fb3a241dbe066b5399cc042f0fbb075d5e21f9683ca154de1",
+      "observation": "The full south shell, original slate roof and crown read together at the correct north turn. Natural terrain masks part of the lowest center course."
+    },
+    {
+      "id": "rear-north",
+      "file": "temperate-small1-watchtower-v1272-stock-optics/rear-north.png",
+      "sha256": "ab54c1e42947ae59b3d7ab7652af590824cba074ae25ab6ce409b51348da075a",
+      "observation": "The north rear shell, roof and original crown read in the stock frame. Nearby grass and foliage mask short parts of the lowest course."
+    },
+    {
+      "id": "paved-open-entrance",
+      "file": "temperate-small1-watchtower-v1272-stock-optics/paved-open-entrance.png",
+      "sha256": "30d5f8af822305d82721d3e1f20de132fc0a6c4e6a6024eb91fdc4ffd7f22ebf",
+      "observation": "The paved stock approach reaches the intended south doorway. The supplemental close frame establishes both original sill slabs and the separate aperture."
+    },
+    {
+      "id": "original-tread-relief",
+      "file": "temperate-small1-watchtower-v1272-stock-optics/original-tread-relief.png",
+      "sha256": "0e4da0993df8e4e1032e0fa76d2503cebe9e7d31488ebe9d06f6993a96a35c22",
+      "observation": "Both original tread risers and the relief of the stock stair structure read from the grounded interior."
+    },
+    {
+      "id": "static-original-signal-and-lookout",
+      "file": "temperate-small1-watchtower-v1272-stock-optics/static-original-signal-and-lookout.png",
+      "sha256": "796b3262b7419b0920f6f66e99a499c36dcbadc9e67e9c7d1933c0845bcfc527",
+      "observation": "The original lookout and its static signal mount are distinguishable from the crown and parapet."
+    },
+    {
+      "id": "threshold-sill",
+      "file": "temperate-small1-watchtower-v1272-footing-optics/threshold-sill.png",
+      "sha256": "4a60f6d87d086c524ad707f46713874cf9bd506867a5b2cd104e6f6ba4402fed",
+      "observation": "Both original stone sill slabs, paired timber frame and open passage read clearly. The native detail plan resolves sixteen aperture samples and the exact stock walk crossed the original y11.5 sill in both directions."
+    },
+    {
+      "id": "south-lowest-footing",
+      "file": "temperate-small1-watchtower-v1272-footing-optics/south-lowest-footing.png",
+      "sha256": "d52ca630348af8af98d9fe201472fb284473e228305e00b942442420475e5780",
+      "observation": "The original exposed south slab and Stone footing bands read above the retained grass shelf. The source half-height inset is visible. The lowest center course is partly terrain-occluded."
+    },
+    {
+      "id": "north-lowest-footing",
+      "file": "temperate-small1-watchtower-v1272-footing-optics/north-lowest-footing.png",
+      "sha256": "36a3c5e5d1e79a07212a4c7dd6711353aae48b80fe5298a5c3b6c01920e7c5ad",
+      "observation": "The exposed north stone band and corner read beside natural ground. The authored inset is visible, and the nearby terrain partially occludes the lowest left course."
+    }
+  ],
+  "productionQualified": false
+}

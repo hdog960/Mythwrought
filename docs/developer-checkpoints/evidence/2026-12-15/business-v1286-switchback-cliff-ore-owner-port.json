@@ -1,0 +1,85 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1518278573:0:-4",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "inputs": [
+    [
+      "original-switchback-market-v120-cliff-ore-stage-pair.json.gz",
+      "9b73b4bebe53671be47a05c22b48e6b9f37a75e068dc34f09ae8d9d5102aeb43"
+    ],
+    [
+      "original-switchback-market-v1269-cliff-ore-installed.json",
+      "3ada22236d07655c735fdbaf8d7b4ae2f2443ba2b0a2dbb90eae98c9a7f67fb9"
+    ],
+    [
+      "original-switchback-market-v120-cliff-ore-workday-native.json",
+      "efa979f94cf7b85cb9b6f81189796b6a8857d13f71419af92cf4db77766d0270"
+    ]
+  ],
+  "terms": {
+    "itemId": "artifice:material:cliff-ore",
+    "currencyRef": "adventure:coin",
+    "currencyLabel": "coins",
+    "catalogRevision": "civ:switchback-cliff-ore:wares-v1",
+    "valuationRevision": "adventure:ad5:switchback-cliff-ore-v1",
+    "stockPolicyRevision": "adventure:ad6:switchback-cliff-ore-workday-v1",
+    "stockCapacity": 8,
+    "stock": 0,
+    "items": 0,
+    "playerFunds": 1000,
+    "merchantFunds": 1000,
+    "baseUnits": 100,
+    "regionBps": 10000,
+    "rarityBps": 10000,
+    "conditionBps": 10000,
+    "merchantId": "r2:market-square:mountain:medium:01/stall/cliff-ore",
+    "placementVersion": "e0cab7bbb2e597132777d6a1ff1d398503c0331f5156247aeab0d6c8a996b8e5",
+    "originalStall": {
+      "buildingId": "r2:market-square:mountain:medium:01",
+      "name": "cliff-ore"
+    }
+  },
+  "signedStageReceipts": [
+    "2bddfaf1eeeb7d66a4b9e1fe47b3252f3b0b61491172c54e182a1dea440c3430",
+    "39a0d464b53c2a46f730ed7f9aded49d0373756baba2dbed43121cee7d4dd33f"
+  ],
+  "nativeOwnerPortReplay": true,
+  "reusedInstalledWorkday": "20261214-ordinary-expanded-placement-and-windcut-clock-rc1",
+  "runtimeTerrainBoots": 0,
+  "geometryPayloadReads": 0,
+  "restockReceipt": {
+    "revision": 4,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "civ:commerce:restock",
+      "attemptId": "supply:1:restock",
+      "expectedRevision": 3,
+      "sourceRevision": "0",
+      "evidence": "1"
+    },
+    "claim": "supply:1:restock",
+    "outcome": "{\"kind\":\"adventure-merchant-restock\",\"merchantId\":\"r2:market-square:mountain:medium:01/stall/cliff-ore\",\"itemId\":\"artifice:material:cliff-ore\",\"cycle\":1,\"quantity\":1}"
+  },
+  "purchaseReceipt": {
+    "revision": 6,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "civ:commerce:action",
+      "sourceRevision": "0",
+      "attemptId": "b4f2b5d0-f69b-4080-82af-1e0e116fc979:action",
+      "expectedRevision": 5,
+      "evidence": "{\"scope\":{\"worldId\":\"world:1518278573:civ:surface-v1:1518278573:0:-4\",\"profileId\":\"mythwrought-world-ascension-v120\",\"generation\":\"combined-civ-placement-v1\",\"actorId\":\"civ-builder\"},\"attemptId\":\"b4f2b5d0-f69b-4080-82af-1e0e116fc979:action\",\"itemId\":\"artifice:material:cliff-ore\",\"merchantId\":\"r2:market-square:mountain:medium:01/stall/cliff-ore\",\"side\":\"buy\",\"quantity\":1,\"expectedAggregateRevision\":5,\"expectedStockRevision\":1,\"expectedCatalogRevision\":\"civ:switchback-cliff-ore:wares-v1\",\"expectedValuationRevision\":\"adventure:ad5:switchback-cliff-ore-v1\",\"expectedStockPolicyRevision\":\"adventure:ad6:switchback-cliff-ore-workday-v1\",\"expectedCurrencyRef\":\"adventure:coin\",\"expectedTotalUnits\":120}"
+    },
+    "claim": "b4f2b5d0-f69b-4080-82af-1e0e116fc979:action",
+    "outcome": "{\"kind\":\"adventure-trade\",\"pendingRevision\":\"b4f2b5d0-f69b-4080-82af-1e0e116fc979\",\"quoteId\":\"b4f2b5d0-f69b-4080-82af-1e0e116fc979\",\"merchantId\":\"r2:market-square:mountain:medium:01/stall/cliff-ore\",\"itemId\":\"artifice:material:cliff-ore\",\"side\":\"buy\",\"quantity\":1,\"currencyRef\":\"adventure:coin\",\"totalUnits\":120}"
+  },
+  "paidAggregateSha256": "f6c0c76b754ea69f1306cf426663eb83381b9812913c33f42b069b46d93aca0d",
+  "walletAfterBuy": 880,
+  "sellQuote": 80,
+  "siblingRefusals": 4,
+  "installedCommerceQualified": false,
+  "productionAdmitted": false,
+  "elapsedMilliseconds": 679
+}

@@ -1,0 +1,9 @@
+# Instrumented v1255 staged reconnect
+
+The instrumented repetition passed on exact v1255 implementation `566e712df00e521aabd8217fc4bd58469c463b22` plus the browser-only harness and transport instrumentation `e452751645b0aa3974a28c1e440ed66d3ca298a7`. Chromium 159.0.8154.58 with Playwright 1.58.2 ran from a new context and temp profile in 55.169 seconds. [First independent installed refusal](../nonblock-v1255-installed-reconnect-first/README.md)
+
+CDP recorded the actual same-version reinstall refusal and original staged effects hash rejection. During the previous-good offline load, Chromium separately fetched the published broken worker and started candidate 3. The candidate became redundant on a real manifest fetch failure at `01:03:01.096Z`. The repaired network probe began 15 ms later. This identifies competing stale update activity. The first uninstrumented refusal does not identify its candidate's bytes, so this observed race is a supported explanation for that result.
+
+The exact repaired bytes reached both the page probe and the browser's worker script request with status 200 and `Cache-Control: no-store`. Repaired candidate 4 loaded all 1,490 staged assets plus its manifest, reached activated and answered the retained tab. The runner verified the previous and repaired cache inventories and worker digests, the future-bank sentinel, the cold repaired controller and unchanged save and tombstone bytes. The previous-good screenshot is byte-identical to the archived first capture. The raw evidence manifest retains the original runner output name and checksum. [Previous-good screenshot](../nonblock-v1255-installed-reconnect-first/previous-good-offline-932x430.png)
+
+The diagnosis is scoped to this test browser and exact staged fixture. The instrumented success does not erase the first failure or qualify the overall release.

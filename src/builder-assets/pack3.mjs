@@ -3,11 +3,12 @@
 // This is NOT a live voxel registry, save codec or world placement path.
 import {PACK3_ROSTER,validatePack3Manifest} from '../block-packs/pack-3/manifest.mjs';
 import {pack3CandidateById} from '../block-packs/pack-3/catalog.mjs';
-import {validateShape} from '../voxel-shape-interactions.mjs';
+import {rotateShape,validateShape} from '../voxel-shape-interactions.mjs';
 
 const TURNS=Object.freeze({north:0,east:1,south:2,west:3,none:0});
 const symbolFor=roster=>'pack3:'+String(roster).padStart(3,'0');
 const lookup=new Map(PACK3_ROSTER.map(row=>[symbolFor(row.roster),row.id]));
+const resolvedAssets=new Map();
 export const PACK3_BUILDER_SYMBOLS=Object.freeze(PACK3_ROSTER.map(row=>symbolFor(row.roster)));
 export const PACK3_BUILDER_IDS=Object.freeze(PACK3_ROSTER.map(row=>row.id));
 export const PACK3_BUILDER_AVAILABILITY=Object.freeze({
@@ -19,6 +20,8 @@ export const PACK3_BUILDER_AVAILABILITY=Object.freeze({
 });
 if(!validatePack3Manifest() || lookup.size!==17 || new Set(PACK3_BUILDER_IDS).size!==17)
   throw Error('Pack 3 builder registry is incomplete or duplicates an approved ID');
+
+export class Pack3UncertifiedRotation extends RangeError {}
 
 function yawOf(orientation){
   if(Number.isInteger(orientation)&&orientation>=0&&orientation<=3)return orientation;
@@ -33,28 +36,44 @@ function coordinates(at){
 }
 // The roster symbol, not provisional numeric block ID, is the dependency ABI
 // used by Building Roadmap 1–4 and future village/town/city assembly.
-export function resolvePack3BuilderAsset(symbol,orientation='north'){
+function resolveAsset(symbol,orientation,authoredRoof){
   if(typeof symbol!=='string'||!/^pack3:\d{3}$/.test(symbol)||!lookup.has(symbol))
     throw new RangeError('Unknown Pack 3 construction symbol');
   const yaw=yawOf(orientation),id=lookup.get(symbol);
-  if(id<=112 && yaw!==0)throw new RangeError('Roof-surface rotations 109–112 are not certified');
-  const source=pack3CandidateById(id,yaw);
+  const rotateRoof=id<=112&&yaw!==0;
+  if(rotateRoof&&!authoredRoof)throw new Pack3UncertifiedRotation('Roof-surface rotations 109–112 are not certified');
+  const key=id+':'+yaw;
+  const cached=resolvedAssets.get(key);
+  if(cached)return cached;
+  const source=pack3CandidateById(id,rotateRoof?0:yaw);
   if(!source||source.id!==id||!validateShape({boxes:source.boxes}) ||
      source.parts?.length!==source.boxes.length)
     throw new Error('Missing or invalid Pack 3 physical asset');
-  const parts=Object.freeze(source.parts.map(part=>{
+  const boxes=rotateRoof?Object.freeze(rotateShape(source,yaw).boxes.map(box=>Object.freeze(box))):source.boxes;
+  const parts=Object.freeze(source.parts.map((part,index)=>{
     if(typeof source.colors?.[part.tone]!=='string')throw Error('Missing physical part material');
-    return Object.freeze({tone:part.tone,color:source.colors[part.tone],box:part.box});
+    return Object.freeze({tone:part.tone,color:source.colors[part.tone],box:boxes[index]});
   }));
-  return Object.freeze({
+  const asset=Object.freeze({
     symbol,blockId:id,roster:source.roster,name:source.name,
     yaw,kind:source.kind,sourcePack:3,parts,
-    shape:Object.freeze({boxes:source.boxes}),
+    shape:Object.freeze({boxes}),
     physical:true,worldRegistered:false,
     // A physical resolver is usable by offline blueprint designers now.
     // A later audited engine bridge must handle saves/turns/rendering.
     builderUsable:true,livePlaceable:false
   });
+  resolvedAssets.set(key,asset);
+  return asset;
+}
+
+export function resolvePack3BuilderAsset(symbol,orientation='north'){
+  return resolveAsset(symbol,orientation,false);
+}
+
+// Original structures retain their authored material orientation in the separate construction sidecar.
+export function resolveAuthoredPack3Asset(symbol,orientation='north'){
+  return resolveAsset(symbol,orientation,true);
 }
 // Read-only construction compiler. Returns the exact authored physical boxes
 // translated to world coordinates, plus cells for later protected placement.

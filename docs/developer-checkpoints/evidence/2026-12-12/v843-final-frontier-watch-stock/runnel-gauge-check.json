@@ -1,0 +1,60 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v118-runnel-gauge-check",
+  "scenario": "veilreach:event:runnel-gauge-check",
+  "errors": [],
+  "groundedStartStaging": true,
+  "waypoints": [
+    [
+      560,
+      133,
+      627
+    ]
+  ],
+  "build": "20261212-frontier-final-watches-rc2",
+  "stage": "complete",
+  "outsideIntervalRefused": true,
+  "pass": true,
+  "completion": {
+    "open": {
+      "mode": "survival",
+      "id": "veilreach:event:runnel-gauge-check:1",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v118-runnel-gauge-check",
+        "generation": "celestial-frontier-dungeon-cradle-refuge-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 1,
+      "kind": "frontier-site-visited",
+      "sourceRef": "veilreach:island:cradle-outwash",
+      "committedMs": 1797107709915,
+      "phaseMs": 495153,
+      "dungeonRevision": 0
+    },
+    "finish": {
+      "mode": "survival",
+      "id": "veilreach:event:runnel-gauge-check:2",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v118-runnel-gauge-check",
+        "generation": "celestial-frontier-dungeon-cradle-refuge-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 2,
+      "kind": "dungeon-puzzle-inspected-verified",
+      "sourceRef": "puzzle:runnel-register",
+      "committedMs": 1797107720371,
+      "phaseMs": 505609
+    },
+    "recognition": "Recorded all four runnel dials with the quiet reference intact."
+  },
+  "proof": {
+    "id": "puzzle:runnel-register",
+    "revision": 6,
+    "claim": "puzzle:runnel-register/6"
+  },
+  "badge": null,
+  "exactOfflineRecovery": true,
+  "priorSavePreserved": true
+}

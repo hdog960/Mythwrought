@@ -1,0 +1,203 @@
+{
+  "scopedOriginal": {
+    "canonicalId": "r1:bathhouse:desert:large:001",
+    "sourceVersion": "07cf6befd8e57c83d4e0562e0e89e02e0dd474918c6fd4a7f7f1aa0e5e742e1e",
+    "turns": 0
+  },
+  "scope": {
+    "site": "civ:surface-v1:1467945716:3:-1",
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "stage": "original Qasr staffed bathing court and prior grain trade recovered offline in scoped Sungate City fixture",
+  "build": "20261214-v125612",
+  "release": "20261214-qasr-sungate-private-rc1",
+  "productBasis": "3e327015be08f34667c54d6f7bd3f36ec4cd4e6e",
+  "manifestSha256": "8965cc392c609853787c3ad0fc8457254784a96b52ebcc2f4500d1e109947474",
+  "environment": {
+    "node": "v26.15.0",
+    "chrome": "159.0.8154.58",
+    "playwright": "1.58.2"
+  },
+  "servedRecoveryHtmlSha256": "7f2849b1897be61ed3d9a0366794c6b7bcd1f1cb0e8172660b7b128ab7b5e397",
+  "servedRecoveryModuleSha256": "c0b96849cb236f01f3a6ae5ecee7ec30373b67f949be6d48502f8caa5441c63d",
+  "receipts": {
+    "placementSha256": "35d464921e684a20c0bdd5e8e253a8486fcaee7aef3866a589c568caa8c82f84",
+    "pavedStageSha256": "e51c43c8cff8264b95feb478e912f07c5e1dc75097f78e30ac2cbc9a9f760cfe"
+  },
+  "inheritedPaidControl": {
+    "release": "20261214-oasiscourt-sungate-private-rc1",
+    "sha256": "a7efb484fa51d5a2f840d4a34b895143e29fb4de868e6062a1b2f8279bb43837",
+    "rawSha256": "da1ef7cd9a976bb4aead241aeb3686bda440c7483a9b869e066f22c49b825494",
+    "exactPurchasedLedgerSha256": "8dac779cd9a4a47a0efe8afafba701f87b8db086d2cd07d6e1de63caf7ff8302",
+    "purchaseReplayed": false
+  },
+  "workerUpgrade": {
+    "previous": "20261214-oasiscourt-sungate-private-rc1",
+    "active": "20261214-qasr-sungate-private-rc1",
+    "offline": true
+  },
+  "productionCatalog": {
+    "originalVersions": 3030,
+    "qualifiedVersions": 196,
+    "barnVersion": "49a7f293703bb405fd9d4b423ee415f90b0d9f146c26831516b67edc46531344",
+    "barnTurns": [
+      0
+    ],
+    "barnEligible": true,
+    "offline": true,
+    "bathEligible": false,
+    "bathCatalogVersion": null,
+    "bathBinding": {
+      "sourceVersion": "07cf6befd8e57c83d4e0562e0e89e02e0dd474918c6fd4a7f7f1aa0e5e742e1e",
+      "turns": 0,
+      "publicService": "bathhouse"
+    }
+  },
+  "action": {
+    "label": "Use the bathing court",
+    "stockStatus": "You use the staffed bathing court at Qasr Sun-Arcade Baths.",
+    "bathActions": 1,
+    "newTradeActions": 0,
+    "stoneSupportedStance": {
+      "x": 2741.5,
+      "z": -316.5,
+      "feet": 11.01,
+      "yaw": 0,
+      "seed": 1467945716,
+      "creative": false,
+      "onGround": true
+    },
+    "workday": {
+      "id": "civ:surface-v1:1467945716:3:-1:r1-bathhouse-desert-large-001:bath-attendant",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-bathing-court",
+      "restored": false,
+      "actor": {
+        "id": "mob-o9z65w-a",
+        "position": [
+          2742.499142752404,
+          11,
+          -316.589873917482
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "service": {
+      "canonicalId": "r1:bathhouse:desert:large:001",
+      "sourceVersion": "07cf6befd8e57c83d4e0562e0e89e02e0dd474918c6fd4a7f7f1aa0e5e742e1e",
+      "label": "Qasr Sun-Arcade Baths",
+      "landmark": {
+        "id": "civ_3_-1_r1-bathhouse-desert-large-001",
+        "kind": "institution",
+        "x": 2741.5,
+        "y": 11,
+        "z": -316.5,
+        "label": "Qasr Sun-Arcade Baths"
+      },
+      "exactColdLandmark": true
+    }
+  },
+  "stockCold": {
+    "exactLedger": true,
+    "exactReceipts": true,
+    "ledgerSha256": "8dac779cd9a4a47a0efe8afafba701f87b8db086d2cd07d6e1de63caf7ff8302",
+    "offline": true,
+    "glError": 0,
+    "contextLost": false,
+    "stockTransactions": 1
+  },
+  "independentCold": {
+    "installedBathProofSha256": "ff9ce905c4e7650c1704705b84d71e3afa2192cf30acc98ec93af8c4f3d9cd07",
+    "ledgerSha256": "8dac779cd9a4a47a0efe8afafba701f87b8db086d2cd07d6e1de63caf7ff8302",
+    "receiptSetUnchanged": true,
+    "purchaseReplayed": false,
+    "bathReplayed": false,
+    "offline": true,
+    "glError": 0,
+    "contextLost": false,
+    "workers": [
+      {
+        "occupation": "barn-worker",
+        "id": "civ:surface-v1:1467945716:3:-1:r1-farm-barn-desert-large-001:barn-worker",
+        "registrationRevision": 1,
+        "placementRevision": 1
+      },
+      {
+        "occupation": "bath-attendant",
+        "id": "civ:surface-v1:1467945716:3:-1:r1-bathhouse-desert-large-001:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1
+      }
+    ],
+    "bathService": {
+      "canonicalId": "r1:bathhouse:desert:large:001",
+      "sourceVersion": "07cf6befd8e57c83d4e0562e0e89e02e0dd474918c6fd4a7f7f1aa0e5e742e1e",
+      "label": "Qasr Sun-Arcade Baths",
+      "landmark": {
+        "id": "civ_3_-1_r1-bathhouse-desert-large-001",
+        "kind": "institution",
+        "x": 2741.5,
+        "y": 11,
+        "z": -316.5,
+        "label": "Qasr Sun-Arcade Baths"
+      }
+    }
+  },
+  "attempts": [
+    {
+      "first": true,
+      "phase": "worker upgrade and pre-action original catalog assertion",
+      "exit": 1,
+      "seconds": 25.5492625,
+      "report": {
+        "name": "original-qasr-v125612-catalog-metadata-first-refusal.json.gz",
+        "jsonSha256": "13c1190767989142602247ec31b2183b10a0c69fa9a3e97171727a875d6a38a5",
+        "gzipSha256": "41c6b247dc7ad8d78fb193d8932e4aeba2173508652e6ceb84f2e609cdb6104e",
+        "rawBytes": 5992,
+        "gzipBytes": 1798
+      },
+      "reason": "The test expected a production source version on the withheld Qasr row. Withheld metadata correctly has a null source."
+    },
+    {
+      "first": true,
+      "phase": "first genuine stock Qasr action and app cold reload",
+      "exit": 0,
+      "seconds": 45.0246804,
+      "report": {
+        "name": "original-qasr-v125612-stock-bath-first-action.json.gz",
+        "jsonSha256": "ff9ce905c4e7650c1704705b84d71e3afa2192cf30acc98ec93af8c4f3d9cd07",
+        "gzipSha256": "7baf63f0f7552a75943fb7f05b98e6cfb3c988951b8e8567aa10dbc6fdd8c3c6",
+        "rawBytes": 6937,
+        "gzipBytes": 2194
+      }
+    },
+    {
+      "first": true,
+      "phase": "separately launched offline service readback",
+      "exit": 0,
+      "seconds": 9.1532567,
+      "report": {
+        "name": "original-qasr-v125612-independent-cold.json.gz",
+        "jsonSha256": "0e07f33c856fe1b64996824ee9ce1f5820cd306371fdd91bfc19f6368dffbbd3",
+        "gzipSha256": "37248c861fc67d9123434f66d310120a52d1b2255ad5f90745981063dd884f30",
+        "rawBytes": 2142,
+        "gzipBytes": 925
+      }
+    }
+  ],
+  "timings": [
+    "START first Qasr stock bath with same-origin worker upgrade 2026-12-14T19:09:55.4730410-06:00",
+    "END first scope exit=1 elapsedSeconds=25.5492625 2026-12-14T19:10:21.0437438-06:00",
+    "START Qasr first stock action with pending catalog asserted 2026-12-14T19:11:06.6754385-06:00",
+    "END Qasr corrected scope exit=0 elapsedSeconds=45.0246804 2026-12-14T19:11:51.7121858-06:00",
+    "START independent Qasr cold with no bath or trade 2026-12-14T19:12:08.9562737-06:00",
+    "END Qasr independent cold exit=0 elapsedSeconds=9.1532567 2026-12-14T19:12:18.1210558-06:00"
+  ],
+  "visualsApproved": false,
+  "wholeSettlementQualified": false,
+  "productionQualified": false,
+  "physicalDeviceQualified": false
+}

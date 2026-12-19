@@ -23,23 +23,33 @@ jobs:
       - name: Verify syntax and voxel logic before publishing
         run: |
           node --check src/main.mjs
-          npm test
+          node scripts/ci/build-stage-cache-manifest.mjs --check
+          bash scripts/ci/run-root-regression.sh
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
       - uses: actions/deploy-pages@v4
-      - name: Verify public HTML and JavaScript after deployment
+      - name: Verify the exact public release after deployment
         run: |
-          ok=0
+          site=https://hdog960.github.io/Mythwrought/
+          downloaded=$(mktemp)
+          trap 'rm -f "$downloaded"' EXIT
+          verify() {
+            curl -fsSL --max-time 15 "${site}$1?mw-verify=$GITHUB_SHA-$i" -o "$downloaded" &&
+              cmp --silent "$2" "$downloaded"
+          }
           for i in $(seq 1 12); do
-            if curl -fsSL --max-time 15 https://hdog960.github.io/Mythwrought/ -o /tmp/mythwrought-live.html && grep -q 'MYTHWROUGHT' /tmp/mythwrought-live.html; then
-              ok=1
-              break
+            if verify '' index.html &&
+               verify nonblock-stage-assets.json nonblock-stage-assets.json &&
+               verify sw-m5.js sw-m5.js &&
+               verify sw-nonblock-stage.js sw-nonblock-stage.js &&
+               verify manifest.webmanifest manifest.webmanifest &&
+               verify src/main.mjs src/main.mjs; then
+              printf 'Verified public launch and cache entry points for %s\n' "$GITHUB_SHA"
+              exit 0
             fi
-            sleep 5
+            sleep 10
           done
-          test "$ok" = "1"
-          grep -q 'src/main.mjs' /tmp/mythwrought-live.html
-          curl -fsSL --max-time 20 https://hdog960.github.io/Mythwrought/src/main.mjs -o /tmp/mythwrought-main.mjs
-          grep -q 'VoxelWorld' /tmp/mythwrought-main.mjs
+          printf 'Public launch and cache entry points did not match %s\n' "$GITHUB_SHA" >&2
+          exit 1

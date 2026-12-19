@@ -1,0 +1,36 @@
+{
+  "kind": "MYTHWROUGHT_ACTUAL_ORIGINAL_GAME_REC",
+  "sourceHead": "29401194c5c74d72fa62d83afd629b0c2ad5f7e7",
+  "browser": "145.0.7632.6",
+  "graphicsMode": "forced-swiftshader",
+  "captureSeconds": 20,
+  "requestedFramesPerSecond": 24,
+  "byteLimit": 25165824,
+  "recorderSha256": "dfca4dd953382bdf4fcbf99e338837e65c0191d1f0d08afd630a570032895bb6",
+  "physicalIphone": false,
+  "productionDeployed": false,
+  "canonicalSchema1SavePreserved": false,
+  "clips": [],
+  "errors": [
+    "AssertionError [ERR_ASSERTION]: No usable recorder output: Video encoder returned an incomplete clip Use iPhone Control Center Screen Recording if this browser cannot capture the game canvas.\n    at getClip (file:///home/runner/work/Mythwrought/Mythwrought/tests/gameplay-recorder-browser.mjs:162:10)\n    at async file:///home/runner/work/Mythwrought/Mythwrought/tests/gameplay-recorder-browser.mjs:270:15"
+  ],
+  "status": "INCOMPLETE",
+  "graphicsRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "manualCaptureTiming": {
+    "targetMs": 3150,
+    "limitMs": 4500,
+    "minimumLiveFrames": 3,
+    "requestedAtMs": 9950.199999999997,
+    "framesAtRequest": 74,
+    "deadlineAtMs": 13100.199999999997,
+    "latestStopAtMs": 14450.199999999997,
+    "movementStartedAtMs": 10001.5,
+    "activatedAtMs": 13593.100000000006,
+    "framesAtActivation": 78,
+    "deadlineReadyAtMs": 14226.5,
+    "stopClickedAtMs": 14232.900000000009,
+    "stopElapsedMs": 4282.700000000012,
+    "stopElapsedFromActivationMs": 639.8000000000029,
+    "framesAtStop": 81
+  }
+}

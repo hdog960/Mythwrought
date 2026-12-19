@@ -1,0 +1,177 @@
+export const fixtureOverlays = {
+  "r1:stable:mountain:small:001": {
+    "sourceVersion": "272fc95799e32bb80e52741b2b13808da72b4c0946e95d7fa1e9f1ee271ad53b",
+    "overrides": [
+      [
+        723,
+        {
+          "variant": "stone-feed-trough"
+        }
+      ],
+      [
+        724,
+        {
+          "variant": "stone-feed-trough"
+        }
+      ],
+      [
+        725,
+        {
+          "variant": "stone-feed-trough"
+        }
+      ],
+      [
+        726,
+        {
+          "variant": "stone-feed-trough"
+        }
+      ],
+      [
+        727,
+        {
+          "variant": "pantry-cupboard"
+        }
+      ]
+    ]
+  },
+  "r1:stable:temperate:small:001": {
+    "sourceVersion": "e3b748631d3833a0399ad1b100eee3ed28ed0d2a18378917a8ef5fc51c2948c8",
+    "overrides": [
+      [
+        654,
+        {
+          "variant": "stone-feed-trough"
+        }
+      ],
+      [
+        655,
+        {
+          "variant": "stone-feed-trough"
+        }
+      ],
+      [
+        656,
+        {
+          "variant": "stone-feed-trough"
+        }
+      ],
+      [
+        657,
+        {
+          "variant": "stone-feed-trough"
+        }
+      ],
+      [
+        658,
+        {
+          "variant": "pantry-cupboard"
+        }
+      ]
+    ]
+  },
+  "r1:inn:snow:small:001": {
+    "sourceVersion": "82040edbe2215a4823e4628de8fd5a055ffb41f6f2f5d0b32826aac53d722e27",
+    "overrides": [
+      [
+        630,
+        {
+          "at": [
+            7,
+            3,
+            2
+          ],
+          "orientation": "south"
+        }
+      ]
+    ]
+  },
+  "r1:farm-barn:desert:medium:002": {
+    "sourceVersion": "e044287890473f66c6ff745a61108b8da08580d52c7a42ec5708087341f7d9e6",
+    "overrides": [
+      [
+        3131,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ]
+    ]
+  },
+  "r1:bathhouse:desert:small:002": {
+    "sourceVersion": "501559c83313776b1ab4a4bbac5b2468ba0e5a3a25b4869e56f8ae8e996141b4",
+    "overrides": [
+      [
+        2365,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ]
+    ]
+  },
+  "r1:bathhouse:desert:small:003": {
+    "sourceVersion": "4b5e60dd820ad182612937b8845f9a926b1d9e6c0335ff8bbf7bd2edffdbe473",
+    "overrides": [
+      [
+        3383,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ]
+    ]
+  },
+  "r1:farm-barn:desert:small:002": {
+    "sourceVersion": "5a8602154700065a62671a1cf15d1b0734fabb0020cca7dc78c59e1ab0461bdd",
+    "overrides": [
+      [
+        2446,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ]
+    ]
+  },
+  "r1:bathhouse:desert:large:002": {
+    "sourceVersion": "603cce996b46dd0a7726872d5c9140f0d9c625e87fe61c29a573e3e0e0088fce",
+    "overrides": [
+      [
+        4045,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ]
+    ]
+  },
+  "r1:tavern:temperate:small:001": {
+    "sourceVersion": "3dede30aa91d99bc3993e422243b5e17102507101a2a8d4dcaa5580e51341bba",
+    "overrides": [
+      [
+        558,
+        {
+          "variant": "ledger-service"
+        }
+      ],
+      [
+        561,
+        {
+          "variant": "ashstone-bake-oven"
+        }
+      ]
+    ]
+  },
+  "r1:tavern:snow:small:001": {
+    "sourceVersion": "b8c5ce3276c99413493356438de6e5253a12f94e4fec4a924802919c099f4224",
+    "overrides": [
+      [
+        613,
+        {
+          "variant": "ledger-service"
+        }
+      ],
+      [
+        616,
+        {
+          "variant": "ashstone-bake-oven"
+        }
+      ]
+    ]
+  }
+};

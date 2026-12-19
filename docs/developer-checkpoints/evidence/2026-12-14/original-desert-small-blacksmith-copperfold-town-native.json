@@ -1,0 +1,102 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1467945716:5:1",
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "site": {
+    "id": "civ:surface-v1:1467945716:5:1",
+    "classification": "town",
+    "biome": "desert",
+    "center": [
+      4269,
+      7,
+      1141
+    ],
+    "radius": 30,
+    "minY": 5,
+    "maxY": 11,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      260,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "original": "r3:blacksmith:desert:small:1",
+  "sourceVersion": "0b2d65cc23c3045dc02b445046d416c82ea754823b2e784d01511c4e4ffa18ea",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "archiveRead": true,
+  "previous": {
+    "path": "docs/developer-checkpoints/evidence/2026-12-14/ordinary-desert-town-v1076-native-stages.json.gz",
+    "sha256": "f37f968f149db7fb590369ce065a4da4d76bf082c7a14d01191f1bfd85e68f1a",
+    "beforeSha256": "2340f30f08472644d96e1b99a19887c081bd973c79be492c329e843edb0664dc"
+  },
+  "selectedRadius": 12,
+  "attempts": 48,
+  "refusals": {
+    "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 266,71,0": 43,
+    "unconnected-plot": 3,
+    "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 266,70,0": 1
+  },
+  "observations": [
+    {
+      "origin": [
+        4267,
+        10,
+        1132
+      ],
+      "turns": 0,
+      "foundationCells": 253,
+      "state": "private-native-original-mounted",
+      "exactStageSha256": "93088b3ebbf18f824a2bf956452c72f18e927134b4071e0741050e1656925188",
+      "indexed": [
+        {
+          "key": "266,71,0",
+          "section": 0,
+          "bytes": 511668,
+          "manualInputs": 13524
+        }
+      ],
+      "publicEntrance": true,
+      "navigation": {
+        "rooms": [
+          {
+            "id": "forge-bay",
+            "accessNode": "work"
+          },
+          {
+            "id": "stock-bay",
+            "accessNode": "stock"
+          }
+        ],
+        "courses": [
+          {
+            "from": "entry",
+            "to": "work",
+            "positions": 5,
+            "movementTicks": [
+              58,
+              58
+            ]
+          },
+          {
+            "from": "work",
+            "to": "stock",
+            "positions": 8,
+            "movementTicks": [
+              101,
+              101
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "productionQualified": false,
+  "functionalQualified": false,
+  "elapsedMs": 8901
+}

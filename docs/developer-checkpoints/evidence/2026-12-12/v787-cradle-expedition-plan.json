@@ -1,0 +1,314 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v101-cradle-expedition",
+  "previous": "mythwrought-world-ascension-v90-cradle-refuge",
+  "slug": "cradle",
+  "sourceVersion": "celestial-frontier-dungeon-cradle-refuge-v1",
+  "starter": [
+    {
+      "cell": [
+        38,
+        9,
+        94
+      ],
+      "aim": [
+        38.5,
+        9.5,
+        94.5
+      ],
+      "stance": [
+        37.5,
+        8,
+        93.5
+      ]
+    },
+    {
+      "cell": [
+        292,
+        166,
+        493
+      ],
+      "aim": [
+        292.5,
+        166.5,
+        493.5
+      ],
+      "stance": [
+        291.5,
+        167,
+        492.5
+      ]
+    },
+    {
+      "cell": [
+        292,
+        168,
+        495
+      ],
+      "aim": [
+        292.5,
+        168.5,
+        495.5
+      ],
+      "stance": [
+        291.5,
+        168,
+        494.5
+      ]
+    },
+    {
+      "cell": [
+        292,
+        170,
+        498
+      ],
+      "aim": [
+        292.5,
+        170.5,
+        498.5
+      ],
+      "stance": [
+        291.5,
+        169,
+        497.5
+      ]
+    },
+    {
+      "cell": [
+        275,
+        166,
+        524
+      ],
+      "aim": [
+        275.42,
+        166.28,
+        524.47
+      ],
+      "stance": [
+        278.5,
+        165,
+        529.5
+      ]
+    },
+    {
+      "cell": [
+        288,
+        167,
+        495
+      ],
+      "aim": [
+        288.42,
+        167.28,
+        495.47
+      ],
+      "stance": [
+        283.5,
+        165,
+        492.5
+      ]
+    }
+  ],
+  "ore": {
+    "cell": [
+      536,
+      146,
+      612
+    ],
+    "aim": [
+      536.5,
+      146.5,
+      612.5
+    ],
+    "stance": [
+      537.5,
+      147,
+      612.5
+    ]
+  },
+  "bloom": {
+    "cell": [
+      566,
+      145,
+      622
+    ],
+    "aim": [
+      566.5,
+      145.5,
+      622.5
+    ],
+    "stance": [
+      567.5,
+      145,
+      622.5
+    ]
+  },
+  "islands": {
+    "veilreach:island:cradle-bank": [
+      496.5,
+      146,
+      516.5
+    ],
+    "veilreach:island:cradle-basin": [
+      548.5,
+      152,
+      516.5
+    ],
+    "veilreach:island:cradle-south-draw": [
+      548.5,
+      145,
+      571.5
+    ],
+    "veilreach:island:cradle-outwash": [
+      548.5,
+      140,
+      627.5
+    ]
+  },
+  "rooms": {
+    "veilreach:cradle-refuge:outwash-entry": [
+      560.5,
+      133,
+      627.5
+    ],
+    "veilreach:cradle-refuge:outwash-bridge": [
+      552.5,
+      133,
+      627.5
+    ],
+    "veilreach:cradle-refuge:refuge-bench": [
+      552.5,
+      133,
+      619.5
+    ],
+    "veilreach:cradle-refuge:safe-line-storage": [
+      544.5,
+      133,
+      635.5
+    ],
+    "veilreach:cradle-refuge:spare-rung-cell": [
+      544.5,
+      133,
+      627.5
+    ]
+  },
+  "dungeon": {
+    "id": "veilreach:cradle-refuge",
+    "puzzle": {
+      "id": "puzzle:runnel-register",
+      "roomId": "runnel-register",
+      "kind": "dial-alignment",
+      "target": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "stations": [
+        {
+          "id": "station-0",
+          "cell": [
+            549,
+            133,
+            635
+          ]
+        },
+        {
+          "id": "station-1",
+          "cell": [
+            552,
+            133,
+            632
+          ]
+        },
+        {
+          "id": "station-2",
+          "cell": [
+            555,
+            133,
+            635
+          ]
+        },
+        {
+          "id": "station-3",
+          "cell": [
+            552,
+            133,
+            638
+          ]
+        }
+      ],
+      "clue": "The chalk marks keep the high end at three, the inlet at one, the quiet sill at zero, and the outlet at two."
+    },
+    "solution": [
+      0,
+      0,
+      0,
+      1,
+      3,
+      3
+    ],
+    "reward": {
+      "room": "spare-rung-cell",
+      "item": "veilreach:artifact:cradle-runnel-plummet"
+    },
+    "door": [
+      [
+        543,
+        133,
+        631
+      ],
+      [
+        543,
+        134,
+        631
+      ],
+      [
+        543,
+        135,
+        631
+      ],
+      [
+        544,
+        133,
+        631
+      ],
+      [
+        544,
+        134,
+        631
+      ],
+      [
+        544,
+        135,
+        631
+      ],
+      [
+        545,
+        133,
+        631
+      ],
+      [
+        545,
+        134,
+        631
+      ],
+      [
+        545,
+        135,
+        631
+      ]
+    ],
+    "doorStand": [
+      544.5,
+      133,
+      632.5
+    ],
+    "rewardStand": [
+      544.5,
+      133,
+      627.5
+    ]
+  },
+  "preservedOriginalDungeon": true,
+  "sourceSavePreserved": true
+}

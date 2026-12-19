@@ -1,0 +1,89 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "roofGeometryReads": 2,
+  "scope": "Exact original cell cardinality and optimistic lower bound for the existing per-cell Pack 3 renderer",
+  "budgets": {
+    "persistedWholeSeedCells": 4096,
+    "rawPerSection": 24000,
+    "verticesPerSection": 12000,
+    "bytesPerSection": 432000
+  },
+  "sourceAndRuntime": {
+    "terrainOwner": "Reviewed authored terrain indexes native scalar block runs. Its construction proof refuses Pack 3 shaped archives.",
+    "pack3Owner": "The section indexes reference entries from one bounded, persisted shape overlay. The runtime owns exact collision, aiming and mesh.",
+    "conclusion": "A storage-only change cannot qualify a source that also exceeds the inherited section limits."
+  },
+  "results": [
+    {
+      "id": "r1:stable:enchanted-forest:medium:003",
+      "title": "Mistglade Root-Switch Caravan Mews",
+      "version": "672126186742869b8879c98499e125450f88be97581d3c7d824ad7308617ff55",
+      "sourceBlob": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5",
+      "asset": "pack3:026",
+      "roofCells": 4648,
+      "densestSection": {
+        "cells": 212,
+        "alignment": [
+          4,
+          -214,
+          8
+        ],
+        "originY": [
+          -221,
+          228
+        ],
+        "verticalPartitions": 18,
+        "horizontalAlignmentsPerPartition": 256
+      },
+      "optimisticMinimum": {
+        "perCell": {
+          "raw": 348,
+          "vertices": 84,
+          "bytes": 3720
+        },
+        "section": {
+          "raw": 73776,
+          "vertices": 17808,
+          "bytes": 788640
+        }
+      },
+      "refusesCurrentSectionBudgets": true
+    },
+    {
+      "id": "r1:house:temperate:large:020",
+      "title": "Riverglass Three-Reach Willowhaven",
+      "version": "4d175c13123f3abb88568597e4ff4130033123cb2b43d0bfa44211cda7385dd8",
+      "sourceBlob": "dbb0e433035b92950dd5b440e70a485293a0d283",
+      "asset": "pack3:025",
+      "roofCells": 5080,
+      "densestSection": {
+        "cells": 178,
+        "alignment": [
+          3,
+          -203,
+          6
+        ],
+        "originY": [
+          -215,
+          247
+        ],
+        "verticalPartitions": 5,
+        "horizontalAlignmentsPerPartition": 256
+      },
+      "optimisticMinimum": {
+        "perCell": {
+          "raw": 246,
+          "vertices": 62,
+          "bytes": 2724
+        },
+        "section": {
+          "raw": 43788,
+          "vertices": 11036,
+          "bytes": 484872
+        }
+      },
+      "refusesCurrentSectionBudgets": true
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "release": "20261214-civilization-original-housing-cohorts-rc1",
+  "errors": [],
+  "catalog": {
+    "checked": [
+      {
+        "canonicalId": "r1:house:enchanted-forest:large:003",
+        "sourceVersion": "618ee549ac8452b09c496f9fb94d21b4f4791947be2045a367c57913175d7873",
+        "classes": [
+          "city",
+          "town"
+        ],
+        "turns": [
+          0
+        ],
+        "rooms": 1
+      },
+      {
+        "canonicalId": "r1:house:mountain:small:001",
+        "sourceVersion": "29b522fed7503c16f9c05ee64a3aec13c7372cdfaee849d475f8353965583542",
+        "classes": [
+          "town",
+          "village"
+        ],
+        "turns": [
+          0
+        ],
+        "rooms": 1
+      }
+    ],
+    "offline": true,
+    "qualifiedVersions": 148,
+    "originalVersions": 3030,
+    "capacities": [
+      {
+        "biome": "enchanted-forest",
+        "classification": "town",
+        "originalSizes": [
+          12,
+          16
+        ],
+        "minimumResidents": 16,
+        "qualifiedVersions": 26,
+        "uniqueBuildingCapacity": 25,
+        "missingRoles": [
+          "market",
+          "craft",
+          "specialized-trade"
+        ],
+        "byCount": [
+          {
+            "count": 12,
+            "possibleBeds": 23,
+            "state": "insufficient-settlement-functions"
+          },
+          {
+            "count": 13,
+            "possibleBeds": 25,
+            "state": "insufficient-settlement-functions"
+          },
+          {
+            "count": 14,
+            "possibleBeds": 27,
+            "state": "insufficient-settlement-functions"
+          },
+          {
+            "count": 15,
+            "possibleBeds": 29,
+            "state": "insufficient-settlement-functions"
+          },
+          {
+            "count": 16,
+            "possibleBeds": 31,
+            "state": "insufficient-settlement-functions"
+          }
+        ]
+      },
+      {
+        "biome": "mountain",
+        "classification": "town",
+        "originalSizes": [
+          12,
+          16
+        ],
+        "minimumResidents": 16,
+        "qualifiedVersions": 22,
+        "uniqueBuildingCapacity": 21,
+        "missingRoles": [
+          "market",
+          "craft",
+          "specialized-trade"
+        ],
+        "byCount": [
+          {
+            "count": 12,
+            "possibleBeds": 23,
+            "state": "insufficient-settlement-functions"
+          },
+          {
+            "count": 13,
+            "possibleBeds": 25,
+            "state": "insufficient-settlement-functions"
+          },
+          {
+            "count": 14,
+            "possibleBeds": 27,
+            "state": "insufficient-settlement-functions"
+          },
+          {
+            "count": 15,
+            "possibleBeds": 29,
+            "state": "insufficient-settlement-functions"
+          },
+          {
+            "count": 16,
+            "possibleBeds": 31,
+            "state": "insufficient-settlement-functions"
+          }
+        ]
+      }
+    ],
+    "fetched": [
+      "/assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+      "/assets/civilization/ordinary-desert-production/catalog.json.gz",
+      "/assets/civilization/ordinary-desert-production/housing/618ee549ac8452b09c496f9fb94d21b4f4791947be2045a367c57913175d7873.json.gz",
+      "/assets/civilization/ordinary-desert-production/housing/29b522fed7503c16f9c05ee64a3aec13c7372cdfaee849d475f8353965583542.json.gz"
+    ]
+  },
+  "stage": "exact original regional catalog and building payloads verified offline"
+}

@@ -1,0 +1,34 @@
+{
+  "scope": "Detached candidate mounting of two unchanged native receipt chains",
+  "nativeOnly": true,
+  "productionQualified": false,
+  "historicalReceiptsMutated": false,
+  "initialRss": 79917056,
+  "receipts": [
+    {
+      "site": "civ:surface-v1:1775983142:13:-2",
+      "placementSha256": "0357563acb7682f34bbb655a93e8a709fc7c0885238c1d55fd525674598293b6",
+      "roadSha256": "1c863e7252a15a6b12a6fbf79d53e5ac6b8936642387b0d4a0c2bd05c5519350"
+    },
+    {
+      "site": "civ:surface-v1:1775983142:-2:-2",
+      "placementSha256": "b21789b0c0973018a714a52422e0fdc59632643be8c18b18726a33626d8e7110",
+      "roadSha256": "6dd11b16235c4e902f6bf45274f871afb1081cfce2f9ab077a2d469c6bcd5f9e"
+    }
+  ],
+  "ownerRows": {
+    "base": 236850,
+    "pack2": 3881,
+    "manual14": 2135,
+    "pack3": 583,
+    "pack5": 1048
+  },
+  "refusal": {
+    "phase": "verify original reviewed terrain authority without changing the legacy publishing refusal",
+    "name": "AssertionError",
+    "message": "The expression evaluated to a falsy value:\n\n  assert.ok(terrain)\n",
+    "section": null
+  },
+  "maxRssKiB": 548372,
+  "elapsedMilliseconds": 2872
+}

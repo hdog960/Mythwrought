@@ -1,0 +1,853 @@
+{
+ "subject": {
+  "canonicalId": "r2:market-square:mountain:medium:01",
+  "sourceVersion": "e0cab7bbb2e597132777d6a1ff1d398503c0331f5156247aeab0d6c8a996b8e5",
+  "role": "market-vendor",
+  "placementContractSha256": "d84a0bc30300944a94754e6b587f327d23429c9250166fa0c3e42508f34c6605",
+  "prefabDependenciesSha256": "b9b9e93be714cc0f5456de237d63687f5662c411178ed450f5aaf541f32dad5f"
+ },
+ "source": {
+  "commit": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "tree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "blob": "1c6c44ae340dd57d04ffd27df6ab71aac1a0eec2",
+  "payloadSha256": "7ce8c3381d3eaeeba7187df243d74e3e30e02014e9a151fbdc3ca2d6c70a8624"
+ },
+ "isoClaims": [
+  "structure",
+  "collision",
+  "entrance",
+  "foundationContract",
+  "renderBudget",
+  "authoredRole",
+  "visual"
+ ],
+ "materials": {
+  "native": 2854
+ },
+ "contacts": 1225,
+ "doors": 1,
+ "archivedPhysicalSha256": "79ca85f21c28e108b327e79a2dd3b0c5dd91e50741c0f7c749e078fe77b93a94",
+ "rendererScope": "Native Pack 3 budget (roofCells 149, peak 11682); separate installed Chromium WebGL2 visual witness.",
+ "exportedVisuals": {
+  "sha256": "a123b8cbe2593ef8610bfe109f4b74500a16ae0f7e160f411372d93ddf1b7d00",
+  "views": 2
+ },
+ "visualFrames": [
+  [
+   "/home/claude/stage/switchback-frames/provisions-stock-and-cold-resumed-frontage.jpg",
+   "06d7a5499415590aa698de4faaaac87200e65e050d10795f4c56f106a2d24376"
+  ],
+  [
+   "/home/claude/stage/switchback-frames/provisions-stock-and-cold-resumed-trade.jpg",
+   "2c2acabf052c85f875128255575e2eb8862aa7ef03373fe267885009d421c2f7"
+  ]
+ ],
+ "visualScope": {
+  "site": "civ:surface-v1:1518278573:0:-4",
+  "seed": 1518278573,
+  "generator": "mythwrought-world-ascension-v120"
+ },
+ "reservedWitness": {
+  "derivedFromOriginalRooms": {
+   "appearance": "aw:seed-trader",
+   "visitor": {
+    "name": "cliff-ore",
+    "cell": [
+     4,
+     2,
+     7
+    ],
+    "floor": 59
+   },
+   "staff": {
+    "name": "cliff-ore-supply",
+    "cell": [
+     6,
+     2,
+     8
+    ]
+   },
+   "station": [
+    4,
+    2,
+    8
+   ],
+   "route": [
+    [
+     6.5,
+     2,
+     8.5
+    ],
+    [
+     5.5,
+     2,
+     7.5
+    ],
+    [
+     4.5,
+     2,
+     8.5
+    ]
+   ],
+   "verifiedMovementTicks": [
+    118,
+    118
+   ],
+   "sourceAnchors": {
+    "counter": [
+     4,
+     2,
+     9
+    ],
+    "stock": [
+     5,
+     2,
+     8
+    ]
+   }
+  },
+  "marketStalls": [
+   {
+    "appearance": "aw:seed-trader",
+    "visitor": {
+     "name": "cliff-ore",
+     "cell": [
+      4,
+      2,
+      7
+     ],
+     "floor": 59
+    },
+    "staff": {
+     "name": "cliff-ore-supply",
+     "cell": [
+      6,
+      2,
+      8
+     ]
+    },
+    "station": [
+     4,
+     2,
+     8
+    ],
+    "route": [
+     [
+      6.5,
+      2,
+      8.5
+     ],
+     [
+      5.5,
+      2,
+      7.5
+     ],
+     [
+      4.5,
+      2,
+      8.5
+     ]
+    ],
+    "verifiedMovementTicks": [
+     118,
+     118
+    ],
+    "sourceAnchors": {
+     "counter": [
+      4,
+      2,
+      9
+     ],
+     "stock": [
+      5,
+      2,
+      8
+     ]
+    }
+   },
+   {
+    "appearance": "aw:seed-trader",
+    "visitor": {
+     "name": "cliff-wool",
+     "cell": [
+      30,
+      2,
+      7
+     ],
+     "floor": 59
+    },
+    "staff": {
+     "name": "cliff-wool-supply",
+     "cell": [
+      32,
+      2,
+      8
+     ]
+    },
+    "station": [
+     30,
+     2,
+     8
+    ],
+    "route": [
+     [
+      32.5,
+      2,
+      8.5
+     ],
+     [
+      31.5,
+      2,
+      7.5
+     ],
+     [
+      30.5,
+      2,
+      8.5
+     ]
+    ],
+    "verifiedMovementTicks": [
+     118,
+     118
+    ],
+    "sourceAnchors": {
+     "counter": [
+      30,
+      2,
+      9
+     ],
+     "stock": [
+      31,
+      2,
+      8
+     ]
+    }
+   },
+   {
+    "appearance": "aw:seed-trader",
+    "visitor": {
+     "name": "mountain-provisions",
+     "cell": [
+      4,
+      2,
+      25
+     ],
+     "floor": 59
+    },
+    "staff": {
+     "name": "mountain-provisions-supply",
+     "cell": [
+      6,
+      2,
+      26
+     ]
+    },
+    "station": [
+     4,
+     2,
+     26
+    ],
+    "route": [
+     [
+      6.5,
+      2,
+      26.5
+     ],
+     [
+      5.5,
+      2,
+      25.5
+     ],
+     [
+      4.5,
+      2,
+      26.5
+     ]
+    ],
+    "verifiedMovementTicks": [
+     118,
+     118
+    ],
+    "sourceAnchors": {
+     "counter": [
+      4,
+      2,
+      27
+     ],
+     "stock": [
+      5,
+      2,
+      26
+     ]
+    }
+   },
+   {
+    "appearance": "aw:seed-trader",
+    "visitor": {
+     "name": "mineral-trader",
+     "cell": [
+      30,
+      2,
+      25
+     ],
+     "floor": 59
+    },
+    "staff": {
+     "name": "mineral-trader-supply",
+     "cell": [
+      32,
+      2,
+      26
+     ]
+    },
+    "station": [
+     30,
+     2,
+     26
+    ],
+    "route": [
+     [
+      32.5,
+      2,
+      26.5
+     ],
+     [
+      31.5,
+      2,
+      25.5
+     ],
+     [
+      30.5,
+      2,
+      26.5
+     ]
+    ],
+    "verifiedMovementTicks": [
+     118,
+     118
+    ],
+    "sourceAnchors": {
+     "counter": [
+      30,
+      2,
+      27
+     ],
+     "stock": [
+      31,
+      2,
+      26
+     ]
+    }
+   },
+   {
+    "appearance": "aw:seed-trader",
+    "visitor": {
+     "name": "ridge-scribe",
+     "cell": [
+      15,
+      2,
+      28
+     ],
+     "floor": 59
+    },
+    "staff": {
+     "name": "ridge-scribe-supply",
+     "cell": [
+      17,
+      2,
+      29
+     ]
+    },
+    "station": [
+     15,
+     2,
+     29
+    ],
+    "route": [
+     [
+      17.5,
+      2,
+      29.5
+     ],
+     [
+      16.5,
+      2,
+      28.5
+     ],
+     [
+      15.5,
+      2,
+      29.5
+     ]
+    ],
+    "verifiedMovementTicks": [
+     118,
+     118
+    ],
+    "sourceAnchors": {
+     "counter": [
+      15,
+      2,
+      30
+     ],
+     "stock": [
+      16,
+      2,
+      29
+     ]
+    }
+   }
+  ],
+  "runtime": {
+   "module": "src/civilization/original-mountain-market-workday.mjs",
+   "occupation": "market-vendor",
+   "counters": [
+    "Cliff Ore Counter",
+    "Cliff Wool Counter",
+    "Mountain Provisions Counter"
+   ],
+   "wiredFor": "every Mountain Town through openOriginalMountainMarketStaff (ordinary-desert-village.mjs town/mountain branch)"
+  },
+  "fixtureOverrides": [
+   {
+    "at": [
+     3,
+     2,
+     8
+    ],
+    "asset": "pack5:087",
+    "variant": "curio-arcade",
+    "orientation": 2,
+    "aisle": [
+     3,
+     2,
+     7
+    ],
+    "target": {
+     "name": "cliff-ore",
+     "x": 4,
+     "z": 7
+    },
+    "authoredUse": "cliff-ore-display"
+   },
+   {
+    "at": [
+     29,
+     2,
+     8
+    ],
+    "asset": "pack5:087",
+    "variant": "stepped-market-tray",
+    "orientation": 2,
+    "aisle": [
+     29,
+     2,
+     7
+    ],
+    "target": {
+     "name": "cliff-wool",
+     "x": 30,
+     "z": 7
+    },
+    "authoredUse": "cliff-wool-display"
+   },
+   {
+    "at": [
+     3,
+     2,
+     9
+    ],
+    "asset": "pack5:086",
+    "variant": "ledger-service",
+    "orientation": 1,
+    "aisle": [
+     2,
+     2,
+     9
+    ],
+    "target": {
+     "name": "cliff-ore",
+     "x": 4,
+     "z": 7
+    },
+    "authoredUse": "cliff-ore-trade-counter"
+   },
+   {
+    "at": [
+     4,
+     2,
+     9
+    ],
+    "asset": "pack5:086",
+    "variant": "ledger-service",
+    "orientation": 2,
+    "aisle": [
+     4,
+     2,
+     8
+    ],
+    "target": {
+     "name": "cliff-ore",
+     "x": 4,
+     "z": 7
+    },
+    "authoredUse": "cliff-ore-trade-counter"
+   },
+   {
+    "at": [
+     5,
+     2,
+     9
+    ],
+    "asset": "pack5:086",
+    "variant": "ledger-service",
+    "orientation": 3,
+    "aisle": [
+     6,
+     2,
+     9
+    ],
+    "target": {
+     "name": "cliff-ore",
+     "x": 4,
+     "z": 7
+    },
+    "authoredUse": "cliff-ore-trade-counter"
+   },
+   {
+    "at": [
+     29,
+     2,
+     9
+    ],
+    "asset": "pack5:086",
+    "variant": "ledger-service",
+    "orientation": 1,
+    "aisle": [
+     28,
+     2,
+     9
+    ],
+    "target": {
+     "name": "cliff-wool",
+     "x": 30,
+     "z": 7
+    },
+    "authoredUse": "cliff-wool-trade-counter"
+   },
+   {
+    "at": [
+     30,
+     2,
+     9
+    ],
+    "asset": "pack5:086",
+    "variant": "ledger-service",
+    "orientation": 2,
+    "aisle": [
+     30,
+     2,
+     8
+    ],
+    "target": {
+     "name": "cliff-wool",
+     "x": 30,
+     "z": 7
+    },
+    "authoredUse": "cliff-wool-trade-counter"
+   },
+   {
+    "at": [
+     31,
+     2,
+     9
+    ],
+    "asset": "pack5:086",
+    "variant": "ledger-service",
+    "orientation": 3,
+    "aisle": [
+     32,
+     2,
+     9
+    ],
+    "target": {
+     "name": "cliff-wool",
+     "x": 30,
+     "z": 7
+    },
+    "authoredUse": "cliff-wool-trade-counter"
+   },
+   {
+    "at": [
+     3,
+     2,
+     26
+    ],
+    "asset": "pack5:087",
+    "variant": "stepped-market-tray",
+    "orientation": 2,
+    "aisle": [
+     3,
+     2,
+     25
+    ],
+    "target": {
+     "name": "mountain-provisions",
+     "x": 4,
+     "z": 25
+    },
+    "authoredUse": "mountain-provisions-display"
+   },
+   {
+    "at": [
+     29,
+     2,
+     26
+    ],
+    "asset": "pack5:087",
+    "variant": "stepped-market-tray",
+    "orientation": 2,
+    "aisle": [
+     29,
+     2,
+     25
+    ],
+    "target": {
+     "name": "mineral-trader",
+     "x": 30,
+     "z": 25
+    },
+    "authoredUse": "mineral-trader-display"
+   },
+   {
+    "at": [
+     3,
+     2,
+     27
+    ],
+    "asset": "pack5:086",
+    "variant": "ledger-service",
+    "orientation": 1,
+    "aisle": [
+     2,
+     2,
+     27
+    ],
+    "target": {
+     "name": "mountain-provisions",
+     "x": 4,
+     "z": 25
+    },
+    "authoredUse": "mountain-provisions-trade-counter"
+   },
+   {
+    "at": [
+     4,
+     2,
+     27
+    ],
+    "asset": "pack5:086",
+    "variant": "ledger-service",
+    "orientation": 2,
+    "aisle": [
+     4,
+     2,
+     26
+    ],
+    "target": {
+     "name": "mountain-provisions",
+     "x": 4,
+     "z": 25
+    },
+    "authoredUse": "mountain-provisions-trade-counter"
+   },
+   {
+    "at": [
+     5,
+     2,
+     27
+    ],
+    "asset": "pack5:086",
+    "variant": "ledger-service",
+    "orientation": 3,
+    "aisle": [
+     6,
+     2,
+     27
+    ],
+    "target": {
+     "name": "mountain-provisions",
+     "x": 4,
+     "z": 25
+    },
+    "authoredUse": "mountain-provisions-trade-counter"
+   },
+   {
+    "at": [
+     29,
+     2,
+     27
+    ],
+    "asset": "pack5:086",
+    "variant": "ledger-service",
+    "orientation": 1,
+    "aisle": [
+     28,
+     2,
+     27
+    ],
+    "target": {
+     "name": "mineral-trader",
+     "x": 30,
+     "z": 25
+    },
+    "authoredUse": "mineral-trader-trade-counter"
+   },
+   {
+    "at": [
+     30,
+     2,
+     27
+    ],
+    "asset": "pack5:086",
+    "variant": "ledger-service",
+    "orientation": 2,
+    "aisle": [
+     30,
+     2,
+     26
+    ],
+    "target": {
+     "name": "mineral-trader",
+     "x": 30,
+     "z": 25
+    },
+    "authoredUse": "mineral-trader-trade-counter"
+   },
+   {
+    "at": [
+     31,
+     2,
+     27
+    ],
+    "asset": "pack5:086",
+    "variant": "ledger-service",
+    "orientation": 3,
+    "aisle": [
+     32,
+     2,
+     27
+    ],
+    "target": {
+     "name": "mineral-trader",
+     "x": 30,
+     "z": 25
+    },
+    "authoredUse": "mineral-trader-trade-counter"
+   },
+   {
+    "at": [
+     14,
+     2,
+     29
+    ],
+    "asset": "pack5:087",
+    "variant": "stepped-market-tray",
+    "orientation": 2,
+    "aisle": [
+     14,
+     2,
+     28
+    ],
+    "target": {
+     "name": "ridge-scribe",
+     "x": 15,
+     "z": 28
+    },
+    "authoredUse": "ridge-scribe-display"
+   },
+   {
+    "at": [
+     14,
+     2,
+     30
+    ],
+    "asset": "pack5:086",
+    "variant": "ledger-service",
+    "orientation": 1,
+    "aisle": [
+     13,
+     2,
+     30
+    ],
+    "target": {
+     "name": "ridge-scribe",
+     "x": 15,
+     "z": 28
+    },
+    "authoredUse": "ridge-scribe-trade-counter"
+   },
+   {
+    "at": [
+     15,
+     2,
+     30
+    ],
+    "asset": "pack5:086",
+    "variant": "ledger-service",
+    "orientation": 2,
+    "aisle": [
+     15,
+     2,
+     29
+    ],
+    "target": {
+     "name": "ridge-scribe",
+     "x": 15,
+     "z": 28
+    },
+    "authoredUse": "ridge-scribe-trade-counter"
+   },
+   {
+    "at": [
+     16,
+     2,
+     30
+    ],
+    "asset": "pack5:086",
+    "variant": "ledger-service",
+    "orientation": 3,
+    "aisle": [
+     17,
+     2,
+     30
+    ],
+    "target": {
+     "name": "ridge-scribe",
+     "x": 15,
+     "z": 28
+    },
+    "authoredUse": "ridge-scribe-trade-counter"
+   }
+  ]
+ },
+ "evidenceFiles": {
+  "intrinsic.json": "79ca85f21c28e108b327e79a2dd3b0c5dd91e50741c0f7c749e078fe77b93a94"
+ },
+ "nativeSnapshot": "d20c4e8ce8251dfd43476a49296a5b32c99cb2f18992b382d81cb543880d198d",
+ "structuralBasis": {
+  "foundationContacts": 1225,
+  "outsidePortals": 1
+ },
+ "disclosures": {
+  "builderStatus": "authored-candidate",
+  "payloadFlags": {},
+  "unresolvedDependencies": 0,
+  "unresolvedOccupancyPlacements": 0,
+  "visualScope": "Installed Chromium frames at the signed Mountain Town civ:surface-v1:1518278573:0:-4 (v1314), frontage and trade only; not creator art approval.",
+  "stalls": "3 of 5 authored stalls have commodity contracts; Mineral Trader and Ridge Scribe have physical anchors only.",
+  "closure": "Explicit direct runtime closure chosen here (trade qualifier records none); owner picks the rule.",
+  "payloadOrigin": "Exported from frozen Builder adcdef73, authenticated sha256(JSON) = sourceVersion.",
+  "visualFrames": "Frames from committed business-v1314-switchback-stock-visuals.tar.gz (9ca3242b), both bound by sha inside the stock-and-cold report."
+ }
+}

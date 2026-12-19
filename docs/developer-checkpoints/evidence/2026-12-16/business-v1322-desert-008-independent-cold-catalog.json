@@ -1,0 +1,61 @@
+{
+  "release": "20261216-desert008-gallery-catalog-rc1",
+  "errors": [],
+  "stockWorld": {
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "catalog": {
+    "checked": [
+      {
+        "canonicalId": "r1:house:desert:small:008",
+        "sourceVersion": "e6c6f5c640f2f4eb67059e1789498802b332dfeb0e519ded696458cb456bf49b",
+        "classes": [
+          "village"
+        ],
+        "turns": [
+          0
+        ],
+        "rooms": 1
+      }
+    ],
+    "offline": true,
+    "qualifiedVersions": 208,
+    "originalVersions": 3030,
+    "village": {
+      "biome": "desert",
+      "classification": "village",
+      "originalSizes": [
+        6,
+        8
+      ],
+      "minimumResidents": 8,
+      "qualifiedVersions": 29,
+      "uniqueBuildingCapacity": 22,
+      "missingRoles": [],
+      "byCount": [
+        {
+          "count": 6,
+          "possibleBeds": 8,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 7,
+          "possibleBeds": 10,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 8,
+          "possibleBeds": 12,
+          "state": "ready-for-terrain-survey"
+        }
+      ]
+    },
+    "fetched": [
+      "/assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+      "/assets/civilization/ordinary-desert-production/catalog.json.gz",
+      "/assets/civilization/ordinary-desert-production/housing/e6c6f5c640f2f4eb67059e1789498802b332dfeb0e519ded696458cb456bf49b.json.gz"
+    ]
+  },
+  "stage": "exact original Village catalog and building payloads verified offline"
+}

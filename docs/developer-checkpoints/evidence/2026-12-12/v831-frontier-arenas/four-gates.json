@@ -1,0 +1,69 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v114-four-gates-encounters",
+  "layout": "four-gates",
+  "fought": [
+    {
+      "id": "frontier-four-gates-shelf-rake",
+      "warning": {
+        "id": "veilreach:celestial-frontier-four-gates-v1:27206/encounter:frontier-four-gates-shelf-rake:boss",
+        "encounter": "frontier-four-gates-shelf-rake",
+        "health": 38,
+        "state": "idle",
+        "ability": "chain-sweep",
+        "mode": "warning",
+        "cells": 18,
+        "lastStrike": null
+      },
+      "walk": {
+        "x": 595.5,
+        "z": 638.4179020187648,
+        "feet": 156.00166754999998,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "strike": {
+        "ability": "chain-sweep",
+        "hit": false,
+        "cells": 18,
+        "body": [
+          595.5,
+          156.00166754999998,
+          638.4230957806432
+        ]
+      },
+      "attacks": [
+        30,
+        22,
+        14,
+        6,
+        0
+      ],
+      "receipt": {
+        "revision": 1,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "frontier-encounter-defeated",
+          "sourceRevision": "celestial-frontier-four-gates-v1",
+          "attemptId": "frontier-four-gates-shelf-rake",
+          "expectedRevision": 0,
+          "evidence": "{\"encounter\":\"frontier-four-gates-shelf-rake\",\"actorId\":\"veilreach:celestial-frontier-four-gates-v1:27206/encounter:frontier-four-gates-shelf-rake:boss\",\"point\":[597,156,636],\"artifact\":\"veilreach:artifact:shelf-rake-knuckle\",\"sourceVersion\":\"celestial-frontier-four-gates-v1\"}"
+        },
+        "claim": "frontier-four-gates-shelf-rake",
+        "outcome": "{\"encounter\":\"frontier-four-gates-shelf-rake\",\"actorId\":\"veilreach:celestial-frontier-four-gates-v1:27206/encounter:frontier-four-gates-shelf-rake:boss\",\"point\":[597,156,636],\"artifact\":\"veilreach:artifact:shelf-rake-knuckle\",\"sourceVersion\":\"celestial-frontier-four-gates-v1\"}"
+      }
+    }
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-arenas-rc3",
+  "pass": true,
+  "noRespawn": true,
+  "award": null,
+  "exactOfflineRecovery": true,
+  "digest": [
+    "79a7994230b727c35aab38eeb1697f4ff60d024da77b98b04bd19605e77adf0b"
+  ]
+}

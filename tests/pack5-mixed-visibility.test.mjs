@@ -4,7 +4,7 @@ import {BLOCK} from '../src/voxel.mjs';
 import {orientedParts,rotateCellOffset} from '../src/block-packs/pack-5/fixture.mjs';
 import {PACK5_BUILDER_CATALOG,resolvePack5BuilderAsset} from '../src/pack5-integration/catalog.mjs';
 import {createPack5ConstructionLayer} from '../src/pack5-integration/construction-layer.mjs';
-import {createPack5GpuStream,PACK5_GPU_RESIDENT_BYTES,PACK5_GPU_PAGE_BYTES} from '../src/pack5-integration/terrain-buffer.mjs';
+import {createPack5GpuStream,PACK5_GPU_RESIDENT_BYTES,PACK5_GPU_PAGE_BYTES,PACK5_GPU_MAX_PAGES} from '../src/pack5-integration/terrain-buffer.mjs';
 const key=c=>c.join(',');
 function mixedRoom(){
   const blocks=new Set(),world={seed:853,get(...p){return blocks.has(key(p))?BLOCK.STONE:BLOCK.AIR;}};
@@ -44,13 +44,13 @@ test('all 36 real variants fit a dense mixed room and keep GPU residency/page up
   assert.equal(s.pendingPages,0,'Selected pages must finish streaming');
   assert.equal(s.uploadFailures,0);
   assert.ok(s.bytes<=PACK5_GPU_RESIDENT_BYTES);
-  assert.ok(s.pages<=8);
+  assert.ok(s.pages<=PACK5_GPU_MAX_PAGES);
   assert.ok(s.maxUploadedPageBytes<=PACK5_GPU_PAGE_BYTES,
     'An oversized individual source model must not bypass the per-page budget');
   assert.ok(gl.uploads.every(b=>b<=PACK5_GPU_PAGE_BYTES));
   assert.equal(s.instances+s.budgetExcluded,36);
   const n=stream.draw({atPos:0,atColor:1,atUv:2,atMat:3});
-  assert.ok(n>0&&stream.stats().drawCalls<=8);
+  assert.ok(n>0&&stream.stats().drawCalls<=PACK5_GPU_MAX_PAGES);
   const uploads=gl.uploads.length;
   stream.refresh([11.1,5,11.1],45000);
   assert.equal(gl.uploads.length,uploads,'Same mixed room must keep cached buffers');

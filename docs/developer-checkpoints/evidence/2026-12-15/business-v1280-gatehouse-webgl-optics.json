@@ -1,0 +1,89 @@
+{
+  "release": "20261214-veilreach-resident-remesh-rc1",
+  "manifestSha256": "077789184ebea5ae16b31885ec5d5939793dec9090811fc687a45836bbe2532f",
+  "recovery": "cc549d316a2b6be0672bc09ee8a73001a1931b52",
+  "stockAssets": {
+    "./src/main.mjs": "a1b57c628e51b6db7233fb2abee137f2389b08a77b8b520e840889af23729884",
+    "./src/gpu-pipeline.mjs": "361ba95d620dafb328009330881de831cf5b526929b9058cb6cd1bc153d3381c",
+    "./src/builder-assets/manual-pack1-compact.mjs": "b033fa084fcf70cfc2ba8f0d93cc06daddf0ae10bd25bdacd9276b3f67494845",
+    "./src/world-height-budget.mjs": "1a3a604b02c72a0cb76550b2d0a518df688ec8b1652dbc8cc83d3c9587ab488d",
+    "./src/indexed-terrain-geometry.mjs": "0a2ab1edecbc9b6bf418713eea920d70aba887e36ba1c63030c168460f42d001"
+  },
+  "fixtureSha256": "96f1688deece01914a7f3a8b1656920540b3682277898d1084cf1d1d4faa2a9a",
+  "original": {
+    "canonicalId": "r3:gatehouse:temperate:small:1",
+    "sourceVersion": "012edd5fbbda042dd59aa2451dccf2f231c4b4327cdebbc3b0880caaace6b4f1",
+    "origin": [
+      12,
+      17,
+      12
+    ],
+    "key": "sky:2,1,0"
+  },
+  "scope": "Separate WebGL2 context compares the unchanged installed stock shader with the recovered palette shader and texture adapter. Both draw the same exact original Gatehouse section.",
+  "stage": "exact-original-gatehouse-palette-webgl-optics",
+  "errors": [],
+  "recoveredModuleHashes": {
+    "terrain-section-palette.mjs": "5d6e5c571de01f7e65cf2b620a2d37718c2ed2e3521a7a5fefe18539d7ffd12b",
+    "terrain-section-palette-gpu.mjs": "6d80a763aa9d8a932df0131cc3b5cac99262990ef14b2f6a71cd4783e0c5cca1",
+    "terrain-section-palette-shader.mjs": "37d1327bc07d2d9b2b6f2f14d48691502f92df27b80f11b2ee280976ae5c4c4b"
+  },
+  "optics": {
+    "sourceVertexShaderSha256": "346ddd68198e5dc9e75833baeaa95ca33987d9a3956822486f53a94b4f12c715",
+    "sourceFragmentShaderSha256": "bba24fe04e81d8506fcdfab698771aaf12bc71b142d346ca4487fd561e3b237a",
+    "paletteVertexShaderSha256": "cb05e292d394878ea7c3d5bd4168fce5e3a0f73f8aae120295b55c37d76cf841",
+    "uploaded": {
+      "vertexCount": 27492,
+      "elementCount": 35298,
+      "rgbEntries": 49,
+      "materialEntries": 3,
+      "retainedInputBytes": 1270728,
+      "paletteBackingBytes": 5120,
+      "uploadBytes": 731200,
+      "stagingBytes": 2006252
+    },
+    "originalAttributesExact": true,
+    "views": [
+      {
+        "name": "roof-near",
+        "visible": 29458,
+        "silhouette": 0,
+        "maxRgbDelta": 0,
+        "baselineSha256": "3f2c9a6d561d8fc5dea7aaf7b3d0bc142362fa7a03f562f03c94f2b4fdca36d5",
+        "observedSha256": "3f2c9a6d561d8fc5dea7aaf7b3d0bc142362fa7a03f562f03c94f2b4fdca36d5"
+      },
+      {
+        "name": "facade",
+        "visible": 20535,
+        "silhouette": 0,
+        "maxRgbDelta": 0,
+        "baselineSha256": "feb9f88ea1596bdc602e41510111f4baeb3d61d57c5ac2ffe845b2a8dcab1618",
+        "observedSha256": "feb9f88ea1596bdc602e41510111f4baeb3d61d57c5ac2ffe845b2a8dcab1618"
+      },
+      {
+        "name": "distance-fog",
+        "visible": 2088,
+        "silhouette": 0,
+        "maxRgbDelta": 0,
+        "baselineSha256": "b45f87daed1c4f91c4b8b1bfaebebff5f700b4df9c31f5a23ad2bb9f07ff4559",
+        "observedSha256": "b45f87daed1c4f91c4b8b1bfaebebff5f700b4df9c31f5a23ad2bb9f07ff4559"
+      },
+      {
+        "name": "alternate-ambient",
+        "visible": 52232,
+        "silhouette": 0,
+        "maxRgbDelta": 0,
+        "baselineSha256": "a14f9e3a096bcaac4b898c22e78e2e188900ea590eb30c1520fb3c14d93103cc",
+        "observedSha256": "a14f9e3a096bcaac4b898c22e78e2e188900ea590eb30c1520fb3c14d93103cc"
+      },
+      {
+        "name": "economy",
+        "visible": 28484,
+        "silhouette": 0,
+        "maxRgbDelta": 0,
+        "baselineSha256": "f5db87b2b6ff3fd10b6b19faf121c161ec09b0edd10da8f5ecbe40ffe9ba267f",
+        "observedSha256": "f5db87b2b6ff3fd10b6b19faf121c161ec09b0edd10da8f5ecbe40ffe9ba267f"
+      }
+    ]
+  }
+}

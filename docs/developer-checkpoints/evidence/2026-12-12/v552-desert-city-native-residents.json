@@ -1,0 +1,329 @@
+{
+  "branch": "94a43ed9f5bea972c2572d666707d52695445e65",
+  "sources": {
+    "housing": {
+      "path": "docs/developer-checkpoints/parallel/civilization/v55-desert-city-32231-housing-native.json",
+      "sha256": "c887745bfb2622104160d36ccf1ac6b9a4cc3f0a74b8b76e8b4339add56c62e2"
+    },
+    "actor": {
+      "path": "docs/developer-checkpoints/parallel/civilization/v55-desert-city-32231-resident-routes.json",
+      "sha256": "89d89703494184b735f5d74476fef518e6a81880748af45ed86210e17c278e29"
+    },
+    "plan": {
+      "path": "docs/developer-checkpoints/parallel/civilization/v55-desert-city-32231-resident-plan.json",
+      "sha256": "becd86ed5a703999cc6296c624b5ad3b723e5346e892a952bac56aef718badc4"
+    }
+  },
+  "scope": {
+    "site": "civ:surface-v1:32231:3:4",
+    "seed": 32231,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "placementSha256": "f6c723403fbee69ca8b334f7cd75aaf26742994da1b0a7f48f98c56b8d9ccb41",
+  "pavedStageSha256": "a019af298e60f858f1866f49454806ec9ff8774f05c1a2ec068bc86364d91e8c",
+  "logicalPopulation": 20,
+  "maxActiveMobs": 8,
+  "positions": 986,
+  "homes": [
+    {
+      "id": "citizen:desert-city:32231:3:4:large-012-east-bedroom",
+      "house": "r1:house:desert:large:012",
+      "sourceVersion": "68e2e9f4a419a93f9984f5469b1872deac1732d3e188a0668919ade3e9502c89",
+      "room": "east-bedroom",
+      "bed": [
+        2561,
+        13,
+        3442
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 1,
+      "positions": 59,
+      "homeRouteSha256": "4746f0d8ec5903ba8f90e7a5d99618f171f17d040e99f18408202e5d3a1d2556"
+    },
+    {
+      "id": "citizen:desert-city:32231:3:4:large-012-south-bedroom",
+      "house": "r1:house:desert:large:012",
+      "sourceVersion": "68e2e9f4a419a93f9984f5469b1872deac1732d3e188a0668919ade3e9502c89",
+      "room": "south-bedroom",
+      "bed": [
+        2555,
+        13,
+        3440
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 1,
+      "positions": 69,
+      "homeRouteSha256": "794b7f052ffcdc79161bcd48fc8703f370ad7dd869aa9fe5dae2ffda2e0eba47"
+    },
+    {
+      "id": "citizen:desert-city:32231:3:4:large-012-west-bedroom",
+      "house": "r1:house:desert:large:012",
+      "sourceVersion": "68e2e9f4a419a93f9984f5469b1872deac1732d3e188a0668919ade3e9502c89",
+      "room": "west-bedroom",
+      "bed": [
+        2559,
+        13,
+        3429
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 1,
+      "positions": 60,
+      "homeRouteSha256": "1883201f0496472bf1cd43e528c91c864641700f6146246e74bfbbb058e3de2b"
+    },
+    {
+      "id": "citizen:desert-city:32231:3:4:large-013-east-bedroom",
+      "house": "r1:house:desert:large:013",
+      "sourceVersion": "84804de0a1a0978e241d8e4c8db3a0899211882ad4944092f63e09f3c2b5870d",
+      "room": "east-bedroom",
+      "bed": [
+        2662,
+        12,
+        3625
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 1,
+      "positions": 62,
+      "homeRouteSha256": "cdf9a639a5f088215f8e66a05d70590f6ff8afbdc206e049753b1866cadc622d"
+    },
+    {
+      "id": "citizen:desert-city:32231:3:4:large-013-south-bedroom",
+      "house": "r1:house:desert:large:013",
+      "sourceVersion": "84804de0a1a0978e241d8e4c8db3a0899211882ad4944092f63e09f3c2b5870d",
+      "room": "south-bedroom",
+      "bed": [
+        2659,
+        12,
+        3608
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 1,
+      "positions": 52,
+      "homeRouteSha256": "f38c5410fb44e00b675567398dbab4f18b87e837cc090da28fe38f9a40b72a56"
+    },
+    {
+      "id": "citizen:desert-city:32231:3:4:large-013-west-bedroom",
+      "house": "r1:house:desert:large:013",
+      "sourceVersion": "84804de0a1a0978e241d8e4c8db3a0899211882ad4944092f63e09f3c2b5870d",
+      "room": "west-bedroom",
+      "bed": [
+        2661,
+        12,
+        3597
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 1,
+      "positions": 45,
+      "homeRouteSha256": "22b0487e912f2de2f60b07837dd8f6d2948594ef85f3eec6bc411134dd02c136"
+    },
+    {
+      "id": "citizen:desert-city:32231:3:4:medium-010-bedroom-east",
+      "house": "r1:house:desert:medium:010",
+      "sourceVersion": "36770197b6debcb95140b6f3c8c6b39d0031c56874f15b0a5435be211e6ce2fc",
+      "room": "bedroom-east",
+      "bed": [
+        2726,
+        11,
+        3312
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0,
+      "positions": 40,
+      "homeRouteSha256": "a5f5af15bf124f8b4de58dd2948a4ae7aa1282fe30d4f939af00c3c58669d3d3"
+    },
+    {
+      "id": "citizen:desert-city:32231:3:4:medium-010-bedroom-west",
+      "house": "r1:house:desert:medium:010",
+      "sourceVersion": "36770197b6debcb95140b6f3c8c6b39d0031c56874f15b0a5435be211e6ce2fc",
+      "room": "bedroom-west",
+      "bed": [
+        2706,
+        11,
+        3322
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0,
+      "positions": 44,
+      "homeRouteSha256": "36b971cc1d737c0d2effa1f33c70ffbc53a994802a81dac9da155952f605ca1d"
+    },
+    {
+      "id": "citizen:desert-city:32231:3:4:medium-011-bedroom-east",
+      "house": "r1:house:desert:medium:011",
+      "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+      "room": "bedroom-east",
+      "bed": [
+        2664,
+        9,
+        3299
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 2,
+      "positions": 48,
+      "homeRouteSha256": "c03a3bf083779487b66c8d9630b10b2e94f88574508f60aa91cb9c78083d38d3"
+    },
+    {
+      "id": "citizen:desert-city:32231:3:4:medium-011-bedroom-south",
+      "house": "r1:house:desert:medium:011",
+      "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+      "room": "bedroom-south",
+      "bed": [
+        2673,
+        9,
+        3292
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 2,
+      "positions": 46,
+      "homeRouteSha256": "723ad73dd55949e155f1e21d7ecd78f61d1786c41fa01c597455684363b6e6a9"
+    },
+    {
+      "id": "citizen:desert-city:32231:3:4:medium-011-bedroom-west",
+      "house": "r1:house:desert:medium:011",
+      "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+      "room": "bedroom-west",
+      "bed": [
+        2681,
+        9,
+        3297
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 2,
+      "positions": 35,
+      "homeRouteSha256": "e9e671cc3f0c9b5d5349b7c47326a998cf313a21f1793401a6c1bc4eeb2ce5e8"
+    },
+    {
+      "id": "citizen:desert-city:32231:3:4:medium-014-east-bedroom",
+      "house": "r1:house:desert:medium:014",
+      "sourceVersion": "30803a4ee222d920a6478970ff142489fc2ad710215da89616ba6ce1b6aed978",
+      "room": "east-bedroom",
+      "bed": [
+        2788,
+        13,
+        3211
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0,
+      "positions": 40,
+      "homeRouteSha256": "75cf08c2fd8e0f4ba6e866aaf762ad29b3020ef6bfb16945fbfd8bc1a82b0583"
+    },
+    {
+      "id": "citizen:desert-city:32231:3:4:medium-014-west-bedroom",
+      "house": "r1:house:desert:medium:014",
+      "sourceVersion": "30803a4ee222d920a6478970ff142489fc2ad710215da89616ba6ce1b6aed978",
+      "room": "west-bedroom",
+      "bed": [
+        2768,
+        13,
+        3223
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0,
+      "positions": 44,
+      "homeRouteSha256": "7036e6a96672c710ba740e40c83c92f0fb743465a53413221e7e18f2d5475696"
+    },
+    {
+      "id": "citizen:desert-city:32231:3:4:medium-015-east-bedroom",
+      "house": "r1:house:desert:medium:015",
+      "sourceVersion": "b256f2e8b47e266823c8c33e2ceec5c7d4c23a42524473cb0745fb31105744e2",
+      "room": "east-bedroom",
+      "bed": [
+        2635,
+        10,
+        3447
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 1,
+      "positions": 58,
+      "homeRouteSha256": "28d6ff03f6d442f8177333137607b006f0301f07f2a7b60c694e6fc98b862880"
+    },
+    {
+      "id": "citizen:desert-city:32231:3:4:medium-015-west-bedroom",
+      "house": "r1:house:desert:medium:015",
+      "sourceVersion": "b256f2e8b47e266823c8c33e2ceec5c7d4c23a42524473cb0745fb31105744e2",
+      "room": "west-bedroom",
+      "bed": [
+        2637,
+        10,
+        3437
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 1,
+      "positions": 50,
+      "homeRouteSha256": "686b752514f7d2b6032483db0ab734f155d7912fe8b7251b88bcc745ed0a9098"
+    },
+    {
+      "id": "citizen:desert-city:32231:3:4:medium-018-east-bedroom",
+      "house": "r1:house:desert:medium:018",
+      "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+      "room": "east-bedroom",
+      "bed": [
+        2764,
+        11,
+        3334
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 3,
+      "positions": 46,
+      "homeRouteSha256": "f978fad2dfa04c56271ff10a352859c92cf34b6ac755e65538802210740f8056"
+    },
+    {
+      "id": "citizen:desert-city:32231:3:4:medium-018-small-bedroom",
+      "house": "r1:house:desert:medium:018",
+      "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+      "room": "small-bedroom",
+      "bed": [
+        2764,
+        11,
+        3359
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 3,
+      "positions": 39,
+      "homeRouteSha256": "9a2636bb5227a912a260a292191fe1e70c8605e50e4aad3baa03ca704eb0a370"
+    },
+    {
+      "id": "citizen:desert-city:32231:3:4:medium-018-west-bedroom",
+      "house": "r1:house:desert:medium:018",
+      "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+      "room": "west-bedroom",
+      "bed": [
+        2764,
+        11,
+        3367
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 3,
+      "positions": 49,
+      "homeRouteSha256": "19d14b0552849c35a18f66475895c57098992d12316bb712ca77408c76e9cb9c"
+    },
+    {
+      "id": "citizen:desert-city:32231:3:4:medium-019-east-bedroom",
+      "house": "r1:house:desert:medium:019",
+      "sourceVersion": "d2d49f26517d9c94aa7b74225de49e63c9963f437924bbd2514b3a997904ee0b",
+      "room": "east-bedroom",
+      "bed": [
+        2572,
+        14,
+        3236
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0,
+      "positions": 58,
+      "homeRouteSha256": "3cdc0660d022e7eb19cd12567a080c47c43c092f020b31054408b0d5b89c1819"
+    },
+    {
+      "id": "citizen:desert-city:32231:3:4:medium-019-west-bedroom",
+      "house": "r1:house:desert:medium:019",
+      "sourceVersion": "d2d49f26517d9c94aa7b74225de49e63c9963f437924bbd2514b3a997904ee0b",
+      "room": "west-bedroom",
+      "bed": [
+        2560,
+        14,
+        3236
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 0,
+      "positions": 42,
+      "homeRouteSha256": "1c12d38e4571aaa84a6ed6483fd95b3ea31e2c1c5702caada828fa0241ac4c8d"
+    }
+  ]
+}

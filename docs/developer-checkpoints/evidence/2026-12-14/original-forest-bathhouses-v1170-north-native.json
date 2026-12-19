@@ -1,0 +1,140 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 17666723,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:17666723:0:-3",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      396,
+      10,
+      -1977
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 10,
+    "bearingSamples": 21,
+    "surfaceMaterials": [
+      404,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 2,
+  "archiveReads": 0,
+  "transferReads": 2,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r1:bathhouse:enchanted-forest:small:001",
+      "sourceVersion": "4f7609a69f4f9f20519b03345c9430c5b286373c6e96b71e63c67fd49405ff2f",
+      "role": "auxiliary",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 294,
+      "indexedRefusals": 280,
+      "refusals": {
+        "clearance": 10,
+        "surface-rise": 5,
+        "plot-surface": 275,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          409,
+          10,
+          -1837
+        ],
+        "turns": 0,
+        "foundations": 261,
+        "stageSha256": "ac8772d6db67bf99ebc35e3df64d7fa99d213725ff160a62183d27a9e88a0117",
+        "mountedEntrances": [
+          {
+            "at": [
+              417,
+              11,
+              -1836
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "occupation": "bath-attendant",
+          "route": [
+            [
+              417.5,
+              11,
+              -1819.5
+            ],
+            [
+              417.5,
+              11,
+              -1820.5
+            ],
+            [
+              417.5,
+              11,
+              -1821.5
+            ],
+            [
+              417.5,
+              11,
+              -1822.5
+            ],
+            [
+              418.5,
+              11,
+              -1822.5
+            ],
+            [
+              418.5,
+              11,
+              -1823.5
+            ],
+            [
+              418.5,
+              11,
+              -1824.5
+            ],
+            [
+              418.5,
+              11,
+              -1825.5
+            ],
+            [
+              418.5,
+              11,
+              -1826.5
+            ]
+          ],
+          "publicCell": [
+            417,
+            11,
+            -1827
+          ]
+        }
+      }
+    },
+    {
+      "canonicalId": "r1:bathhouse:enchanted-forest:medium:001",
+      "sourceVersion": "3db690a28990c3504e35be788cdb4decf688c8a3cf72c899eb2a5654e8aed54b",
+      "role": "auxiliary",
+      "state": "exception",
+      "centers": 1,
+      "attempts": 289,
+      "indexedRefusals": 268,
+      "refusals": {
+        "clearance": 21,
+        "plot-surface": 268
+      },
+      "mountedRefusals": []
+    }
+  ],
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 63887
+}

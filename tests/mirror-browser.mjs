@@ -95,6 +95,13 @@ try{
  assert.equal(await block(15,18,-1),4,'Approved restore failed in world');
  assert.equal(await saved(backup),crystal,'Prior valid live save not preserved');
  assert.equal(JSON.parse(await saved(primary)).schema,1);
+ await page.waitForFunction(async ({wood,crystal})=>{
+  const {inspectMirror}=await import('./src/mirror.mjs'), mirror=await inspectMirror(179);
+  return mirror.current?.raw===wood&&mirror.previous?.raw===crystal;
+ },{wood,crystal});
+ // The mirror's separate read-back may still be publishing when IndexedDB first exposes the new row.
+ await page.waitForTimeout(1000);
+ assert.match(await page.locator('#mirrorStatus').textContent(),/Restore verified for seed 179/);
  await page.reload({waitUntil:'networkidle'});
  await scene();
  assert.equal(await block(15,18,-1),4,'Restored canonical save did not survive reload');

@@ -1,0 +1,60 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v110-windfold-frame",
+  "ancientCell": [
+    612,
+    144,
+    514
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-ancient-materials-rc1",
+  "pass": true,
+  "bareHandRefused": true,
+  "cutstonePreserved": true,
+  "liveInventory": true,
+  "wedge": {
+    "revision": 7,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "artifice:recipe:bound-wedge",
+      "attemptId": "1abc0429-6223-4fb9-9922-cb3b5ae96712",
+      "expectedRevision": 6,
+      "sourceRevision": "6",
+      "evidence": "{\"elapsedTicks\":16,\"worldRevision\":7,\"pose\":[278.5,164.99999004424134,529.5]}"
+    },
+    "claim": "craft:1abc0429-6223-4fb9-9922-cb3b5ae96712",
+    "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:bound-wedge\",\"ingredients\":[{\"itemId\":\"artifice:material:flint-shard\",\"quantity\":3},{\"itemId\":\"artifice:material:dry-twig\",\"quantity\":1},{\"itemId\":\"artifice:material:plant-fiber\",\"quantity\":2}],\"outputs\":[{\"itemId\":\"artifice:tool:bound-wedge\",\"quantity\":1}],\"inventoryRevision\":7}"
+  },
+  "sample": {
+    "revision": 8,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "harvest:mining:windfold-beam-tenon",
+      "attemptId": "windfold-beam-tenon:612:144:514:1",
+      "sourceRevision": "8",
+      "expectedRevision": 7,
+      "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v110-windfold-frame\",\"actor\":\"civ-builder\",\"attempt\":\"windfold-beam-tenon:612:144:514:1\",\"source\":\"harvest:mining:windfold-beam-tenon\",\"kind\":\"mining\",\"cell\":[612,144,514],\"expectedRevision\":8,\"outcome\":\"mining-request\"},\"time\":1797099876126}"
+    },
+    "claim": "windfold-beam-tenon:612:144:514:1",
+    "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[612,144,514],\"itemId\":\"artifice:material:frontier-windfold-beam-tenon\",\"quantity\":1}"
+  },
+  "awarded": {
+    "revision": 1,
+    "request": {
+      "actorId": "player:veilreach",
+      "source": "adventure:achievement:claim",
+      "attemptId": "veilreach:achievement:from-the-original-frame",
+      "expectedRevision": 0,
+      "sourceRevision": "frontier-survival-v1:8",
+      "evidence": "{\"sourceGeneration\":\"frontier-survival-v1\",\"resources\":[{\"resourceId\":\"veilreach:resource:windfold-beam-tenon\",\"revision\":8,\"claim\":\"windfold-beam-tenon:612:144:514:1\"}],\"requirements\":[\"frontier-survival-v1:8\"]}"
+    },
+    "claim": "veilreach:achievement:from-the-original-frame",
+    "outcome": "{\"sourceGeneration\":\"frontier-survival-v1\",\"resources\":[{\"resourceId\":\"veilreach:resource:windfold-beam-tenon\",\"revision\":8,\"claim\":\"windfold-beam-tenon:612:144:514:1\"}],\"requirements\":[\"frontier-survival-v1:8\"]}"
+  },
+  "digest": [
+    "7d53db09be7f3d03f7e9fb090ff44324ea26a5f9d8736173440b2af767e97cf6",
+    "33c35d7e5dc8d4951961d1f832b246c713c5a115445d9a922199583d75e86a6f"
+  ],
+  "exactOfflineRecovery": true
+}

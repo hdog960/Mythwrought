@@ -1,0 +1,194 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:-1247:-4:4",
+    "seed": -1247,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "chromium": "159.0.8154.58",
+  "errors": [],
+  "stage": "recover the original Western Cinnabar worker offline",
+  "build": "20261212-west-cinnabar-residents-rc1",
+  "worker": {
+    "staffed": {
+      "id": "citizen:cinnabar:-1247:-4:4:market-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-market-court",
+      "restored": false,
+      "actor": {
+        "id": "mob-1z1410h-1",
+        "position": [
+          -2694.5961200137904,
+          15,
+          3495.500000000043
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "moving": {
+      "id": "citizen:cinnabar:-1247:-4:4:market-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "return-to-arrival-arcade",
+      "restored": false,
+      "actor": {
+        "id": "mob-1z1410h-1",
+        "position": [
+          -2695.5062698762304,
+          15,
+          3495.5000000000045
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "workday": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"citizen:cinnabar:-1247:-4:4:market-worker\\\",\\\"placement\\\":\\\"6028695287a03fa8918a83cfce8a9becd3bb22754f3774567aa8a7f11376e344\\\",\\\"movement\\\":{\\\"shift\\\":1,\\\"waypoint\\\":1,\\\"wait\\\":0,\\\"position\\\":[-2695.812936542898,15,3495.5000000000027]}}\",\"checksum\":\"417fadc9\"}",
+    "savedPosition": [
+      -2695.812936542898,
+      15,
+      3495.5000000000027
+    ],
+    "restored": {
+      "id": "citizen:cinnabar:-1247:-4:4:market-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "return-to-arrival-arcade",
+      "restored": true,
+      "actor": {
+        "id": "mob-1z1410h-9",
+        "position": [
+          -2695.935603209565,
+          15,
+          3495.5000000000023
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "exactColdWorkday": true
+  },
+  "residents": {
+    "registered": 10,
+    "ids": [
+      "citizen:desert-town:-1247:-4:4:medium-011-bedroom-east",
+      "citizen:desert-town:-1247:-4:4:medium-011-bedroom-south",
+      "citizen:desert-town:-1247:-4:4:medium-011-bedroom-west",
+      "citizen:desert-town:-1247:-4:4:medium-014-east-bedroom",
+      "citizen:desert-town:-1247:-4:4:medium-014-west-bedroom",
+      "citizen:desert-town:-1247:-4:4:medium-018-east-bedroom",
+      "citizen:desert-town:-1247:-4:4:medium-018-small-bedroom",
+      "citizen:desert-town:-1247:-4:4:medium-018-west-bedroom",
+      "citizen:desert-town:-1247:-4:4:small-016-east-bedroom",
+      "citizen:desert-town:-1247:-4:4:small-016-west-bedroom"
+    ],
+    "moving": {
+      "id": "citizen:desert-town:-1247:-4:4:medium-011-bedroom-east",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-home-door",
+      "restored": false,
+      "actor": {
+        "id": "mob-1z1410h-3",
+        "position": [
+          -2476.597991111109,
+          15,
+          3568.5
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "workday": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"citizen:desert-town:-1247:-4:4:medium-011-bedroom-east\\\",\\\"placement\\\":\\\"6028695287a03fa8918a83cfce8a9becd3bb22754f3774567aa8a7f11376e344\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":1,\\\"wait\\\":0,\\\"position\\\":[-2476.2299911111077,15,3568.5]}}\",\"checksum\":\"f527c5ba\"}",
+    "savedPosition": [
+      -2476.2299911111077,
+      15,
+      3568.5
+    ],
+    "restored": {
+      "id": "citizen:desert-town:-1247:-4:4:medium-011-bedroom-east",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-home-door",
+      "restored": true,
+      "actor": {
+        "id": "mob-1z1410h-6",
+        "position": [
+          -2476.1073244444406,
+          15,
+          3568.5
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "exactColdWorkday": true
+  },
+  "placementSha256": "6028695287a03fa8918a83cfce8a9becd3bb22754f3774567aa8a7f11376e344",
+  "pavedStageSha256": "2b9ce8b339ba2f7ad84fec415d38af56cacab7f9ec2072f14e3efbf5faf3897d",
+  "placements": 13,
+  "questReceipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:quest:accept",
+        "attemptId": "discovery:quest:cinnabar-town",
+        "sourceRevision": "1",
+        "evidence": "{\"id\":\"settlement--1247--4-4\",\"label\":\"Cinnabar Town\",\"sourceRevision\":1,\"point\":[-2705,15,3505],\"digest\":\"6028695287a03fa8918a83cfce8a9becd3bb22754f3774567aa8a7f11376e344\"}",
+        "expectedRevision": 0
+      },
+      "claim": "discovery:quest:cinnabar-town",
+      "outcome": "{\"kind\":\"adventure:quest:accept\",\"questId\":\"discovery:quest:cinnabar-town\",\"townId\":\"settlement--1247--4-4\"}"
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:cinnabar:market",
+        "attemptId": "cinnabar-market--1247--4-4",
+        "sourceRevision": "2",
+        "evidence": "{\"id\":\"cinnabar-market--1247--4-4\",\"label\":\"Cinnabar Split Yard Exchange\",\"sourceRevision\":2,\"point\":[-2695,15,3495],\"digest\":\"6028695287a03fa8918a83cfce8a9becd3bb22754f3774567aa8a7f11376e344\"}",
+        "expectedRevision": 1
+      },
+      "claim": "cinnabar-market--1247--4-4",
+      "outcome": "{\"id\":\"cinnabar-market--1247--4-4\",\"label\":\"Cinnabar Split Yard Exchange\",\"sourceRevision\":2,\"point\":[-2695,15,3495],\"digest\":\"6028695287a03fa8918a83cfce8a9becd3bb22754f3774567aa8a7f11376e344\"}"
+    },
+    {
+      "revision": 3,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:quest:complete",
+        "attemptId": "discovery:quest:cinnabar-town:complete",
+        "sourceRevision": "2",
+        "evidence": "{\"questId\":\"discovery:quest:cinnabar-town\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:-1247\",\"profileId\":\"mythwrought-world-ascension-v55\",\"generation\":\"civ-adventure:settlement--1247--4-4\",\"actorId\":\"civ-builder\"},\"objectiveCounts\":{\"discovery:objective:find-cinnabar-market\":1}}",
+        "expectedRevision": 2
+      },
+      "claim": "discovery:quest:cinnabar-town:complete",
+      "outcome": "{\"kind\":\"adventure:quest:complete\",\"questId\":\"discovery:quest:cinnabar-town\",\"marketId\":\"cinnabar-market--1247--4-4\"}"
+    }
+  ],
+  "marketPose": {
+    "x": -2694.65296738855,
+    "z": 3495.2912932772083,
+    "feet": 15.001469246999998,
+    "yaw": 1.5972841295763887,
+    "seed": -1247,
+    "creative": false,
+    "onGround": true
+  },
+  "groundedMarketWitness": {
+    "id": "cinnabar-market--1247--4-4",
+    "label": "Cinnabar Split Yard Exchange",
+    "sourceRevision": 2,
+    "point": [
+      -2695,
+      15,
+      3495
+    ],
+    "digest": "6028695287a03fa8918a83cfce8a9becd3bb22754f3774567aa8a7f11376e344"
+  },
+  "browserAppliedNativeCohort": true,
+  "exactColdOrdinarySave": true,
+  "pass": true
+}

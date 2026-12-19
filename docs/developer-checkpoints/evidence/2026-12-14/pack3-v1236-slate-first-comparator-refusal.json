@@ -1,0 +1,35 @@
+{
+  "source": "r1:house:snow:large:002",
+  "sourceVersion": "0dfd04ab52434257ce104837c349692102b4d2070eee646ea3c71f8a23b236a0",
+  "asset": "pack3:025",
+  "yaw": 0,
+  "roofVertices": 4608,
+  "roofBytes": 205632,
+  "compact": true,
+  "rawVertices": 19872,
+  "layout": [
+    7,
+    14,
+    4
+  ],
+  "section": [
+    0,
+    1,
+    0
+  ],
+  "stage": "compare exact installed upper roof shader with original attributes",
+  "errors": [],
+  "release": "20261214-literal-roof-recovery-rc1",
+  "manifest": {
+    "version": "20261214-v1236",
+    "sha256": "2e707570f2a384c056b552dc6afdeda4b9ecba733f4b6e0f8d01c2a874a3e4e5",
+    "assets": {
+      "./src/main.mjs": "84698a73c565e71e1cfd7e0a3b15555fa633b876fa026db55bfcc19113704241",
+      "./src/builder-assets/pack3-runtime.mjs": "3a1c061b9789c05ba95434bf96b65f1f202c5823bd7c7b4337d76176159ebeb3",
+      "./src/builder-assets/pack3-roof-compaction.mjs": "2f5de93956a4416b8f97768a6e91b2e1f0e2a3ce0c15ca81824c91d18f58ea79",
+      "./src/builder-assets/pack3-roof-contact.mjs": "679a4f3f3732cea19f72e547dac18e27f1198083258d8248ce72b935e694add8",
+      "./src/storybook-materials.mjs": "81c2e5ffa9941fb43821e47891b097bb9995d1467c7026c32b36c28bfec4d18c"
+    }
+  },
+  "failure": "page.evaluate: Error: The original visible triangle stream differs\n    at compareCompactPack3Roof (eval at evaluate (:290:30), <anonymous>:54:57)\n    at async <anonymous>:316:30"
+}

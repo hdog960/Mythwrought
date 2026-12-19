@@ -1,0 +1,225 @@
+{
+  "scope": "Exploratory native same-timestamp grouping trial on the shared Linux development host",
+  "result": "Withdrawn. Dispersed histories ran slower and allocated more memory during playback.",
+  "targetDeviceQualified": false,
+  "patterns": {
+    "grouped": {
+      "control": {
+        "medianReplayMilliseconds": 2779.2978089999997,
+        "medianUncollectedHeapBytes": 58604136,
+        "trials": [
+          {
+            "restoreMs": 915.8592119999998,
+            "replayMs": 2903.8344200000006,
+            "processed": 670000,
+            "slices": 655,
+            "cacheBytes": 99004,
+            "discovered": 106,
+            "heapBytes": 49999376
+          },
+          {
+            "restoreMs": 948.6174510000001,
+            "replayMs": 2638.693655000001,
+            "processed": 670000,
+            "slices": 655,
+            "cacheBytes": 99004,
+            "discovered": 106,
+            "heapBytes": 63743792
+          },
+          {
+            "restoreMs": 1137.379117999999,
+            "replayMs": 2296.860955,
+            "processed": 670000,
+            "slices": 655,
+            "cacheBytes": 99004,
+            "discovered": 106,
+            "heapBytes": 58604136
+          },
+          {
+            "restoreMs": 619.1822710000015,
+            "replayMs": 2779.2978089999997,
+            "processed": 670000,
+            "slices": 655,
+            "cacheBytes": 99004,
+            "discovered": 106,
+            "heapBytes": 61016872
+          },
+          {
+            "restoreMs": 1008.6226380000007,
+            "replayMs": 3306.1923150000002,
+            "processed": 670000,
+            "slices": 655,
+            "cacheBytes": 99004,
+            "discovered": 106,
+            "heapBytes": 58288680
+          }
+        ]
+      },
+      "prototype": {
+        "medianReplayMilliseconds": 2061.2264730000006,
+        "medianUncollectedHeapBytes": 76967208,
+        "trials": [
+          {
+            "restoreMs": 549.6348,
+            "replayMs": 1128.743513,
+            "processed": 670000,
+            "slices": 655,
+            "cacheBytes": 99004,
+            "discovered": 106,
+            "heapBytes": 36660504
+          },
+          {
+            "restoreMs": 449.23404200000004,
+            "replayMs": 1993.542293,
+            "processed": 670000,
+            "slices": 655,
+            "cacheBytes": 99004,
+            "discovered": 106,
+            "heapBytes": 48172248
+          },
+          {
+            "restoreMs": 614.5912829999997,
+            "replayMs": 3227.2701719999995,
+            "processed": 670000,
+            "slices": 655,
+            "cacheBytes": 99004,
+            "discovered": 106,
+            "heapBytes": 78188344
+          },
+          {
+            "restoreMs": 451.30868100000043,
+            "replayMs": 2061.2264730000006,
+            "processed": 670000,
+            "slices": 655,
+            "cacheBytes": 99004,
+            "discovered": 106,
+            "heapBytes": 79967016
+          },
+          {
+            "restoreMs": 616.9181929999995,
+            "replayMs": 2768.6239970000006,
+            "processed": 670000,
+            "slices": 655,
+            "cacheBytes": 99004,
+            "discovered": 106,
+            "heapBytes": 76967208
+          }
+        ]
+      }
+    },
+    "dispersed": {
+      "control": {
+        "medianReplayMilliseconds": 904.4313919999986,
+        "medianUncollectedHeapBytes": 57533512,
+        "trials": [
+          {
+            "restoreMs": 380.5708709999999,
+            "replayMs": 965.5942210000003,
+            "processed": 670000,
+            "slices": 655,
+            "cacheBytes": 99004,
+            "discovered": 106,
+            "heapBeforeCollection": 50001896,
+            "heapAfterCollection": 11439048
+          },
+          {
+            "restoreMs": 327.8499929999998,
+            "replayMs": 870.7090800000005,
+            "processed": 670000,
+            "slices": 655,
+            "cacheBytes": 99004,
+            "discovered": 106,
+            "heapBeforeCollection": 61697168,
+            "heapAfterCollection": 11434376
+          },
+          {
+            "restoreMs": 378.9717920000003,
+            "replayMs": 932.77189,
+            "processed": 670000,
+            "slices": 655,
+            "cacheBytes": 99004,
+            "discovered": 106,
+            "heapBeforeCollection": 31434728,
+            "heapAfterCollection": 11453384
+          },
+          {
+            "restoreMs": 337.0151569999998,
+            "replayMs": 755.0499630000004,
+            "processed": 670000,
+            "slices": 655,
+            "cacheBytes": 99004,
+            "discovered": 106,
+            "heapBeforeCollection": 57533512,
+            "heapAfterCollection": 11458752
+          },
+          {
+            "restoreMs": 438.89339500000096,
+            "replayMs": 904.4313919999986,
+            "processed": 670000,
+            "slices": 655,
+            "cacheBytes": 99004,
+            "discovered": 106,
+            "heapBeforeCollection": 60368552,
+            "heapAfterCollection": 11459336
+          }
+        ]
+      },
+      "prototype": {
+        "medianReplayMilliseconds": 1463.1056989999997,
+        "medianUncollectedHeapBytes": 114040832,
+        "trials": [
+          {
+            "restoreMs": 567.6417630000001,
+            "replayMs": 1714.4330799999998,
+            "processed": 670000,
+            "slices": 655,
+            "cacheBytes": 99004,
+            "discovered": 106,
+            "heapBeforeCollection": 105962864,
+            "heapAfterCollection": 11457440
+          },
+          {
+            "restoreMs": 279.16941099999985,
+            "replayMs": 1463.1056989999997,
+            "processed": 670000,
+            "slices": 655,
+            "cacheBytes": 99004,
+            "discovered": 106,
+            "heapBeforeCollection": 113658032,
+            "heapAfterCollection": 11461800
+          },
+          {
+            "restoreMs": 371.9409340000002,
+            "replayMs": 1792.246505,
+            "processed": 670000,
+            "slices": 655,
+            "cacheBytes": 99004,
+            "discovered": 106,
+            "heapBeforeCollection": 115722800,
+            "heapAfterCollection": 11482216
+          },
+          {
+            "restoreMs": 383.41578200000004,
+            "replayMs": 1294.4262129999997,
+            "processed": 670000,
+            "slices": 655,
+            "cacheBytes": 99004,
+            "discovered": 106,
+            "heapBeforeCollection": 114040832,
+            "heapAfterCollection": 11481080
+          },
+          {
+            "restoreMs": 295.5408950000001,
+            "replayMs": 1074.1419150000002,
+            "processed": 670000,
+            "slices": 655,
+            "cacheBytes": 99004,
+            "discovered": 106,
+            "heapBeforeCollection": 115398560,
+            "heapAfterCollection": 11521664
+          }
+        ]
+      }
+    }
+  }
+}

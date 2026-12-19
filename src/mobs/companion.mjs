@@ -86,23 +86,28 @@ export class CompanionManager {
     return this.#world.lineOfSight(a, b);
   }
 
-  befriend(id, owner) {
+  befriend(id, owner, persist) {
     const mob = this.#engine.get(id);
     if (this.#slots.has(id) || this.#slots.size >= this.#capacity || !awake(mob) ||
         !mob.species.bonding.eligible || !this.#near(mob, owner) ||
-        this.#world.environment(mob.position).hazard || !this.#engine.protectIdentity(id))
+        this.#world.environment(mob.position).hazard)
       return false;
     this.#slots.set(id, { id, owner: owner.id, mode: 'follow', anchor: [...mob.position],
       rescueAt: 0, immuneUntil: 0, defendAt: 0 });
-    return true;
+    if (this.#engine.protectIdentity(id, persist)) return true;
+    this.#slots.delete(id);
+    return false;
   }
 
-  command(id, owner, command) {
+  command(id, owner, command, persist = () => true) {
     const slot = this.#slots.get(id);
     const mob = this.#engine.get(id);
     if (!slot || slot.owner !== owner?.id || !awake(mob) || !commands.includes(command)) return false;
+    const previous = slot.mode;
     slot.mode = command;
-    return true;
+    try { if (persist() === true) return true; } catch {}
+    slot.mode = previous;
+    return false;
   }
 
   hurt(id, amount) {
@@ -112,18 +117,18 @@ export class CompanionManager {
     return true;
   }
 
-  rescue(id, owner) {
+  rescue(id, owner, persist) {
     const slot = this.#slots.get(id);
     const mob = this.#engine.get(id);
     if (slot) this.#noteDowned(slot);
     if (!slot || slot.owner !== owner?.id || mob?.state !== 'downed' ||
         this.#time < slot.rescueAt || !this.#near(mob, owner) ||
-        this.#world.environment(mob.position).hazard || !this.#engine.recover(id))
+        this.#world.environment(mob.position).hazard)
       return false;
-    slot.immuneUntil = this.#time + 3;
-    slot.rescueAt = 0;
-    slot.mode = 'follow';
-    return true;
+    this.#slots.set(id, { ...slot, immuneUntil: this.#time + 3, rescueAt: 0, mode: 'follow' });
+    if (this.#engine.recover(id, .5, persist)) return true;
+    this.#slots.set(id, slot);
+    return false;
   }
 
   directive(mob, owner, threatId) {

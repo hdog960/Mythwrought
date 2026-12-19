@@ -1,0 +1,44 @@
+✔ current release is explicit and update navigation stays on same app URL (4.616191ms)
+✔ rejects old or unexpected online shell; accepts exact current recorder shell (0.184374ms)
+✔ no existing worker means absolutely no registration or cache mutation (0.458369ms)
+✔ only updates previously registered worker when online (0.213985ms)
+✔ missing Service Worker is safely unsupported (0.141523ms)
+✔ same-app update verifies live shell before navigating and leaves saves unmodified (17.301115ms)
+✔ dirty world prevents reload and browser storage never changes (1.149822ms)
+✔ offline app never navigates or destroys its cached shell (0.389839ms)
+✔ invalid online response fails closed, no forced navigation (0.805034ms)
+✔ an expired sign-in opens the recovery page as a browser navigation (0.742551ms)
+✔ checked-in staged asset manifest matches every source shell byte (243.535702ms)
+✔ complete unified original Home Screen shell installs source-exact and leaves prior cache (437.443923ms)
+✔ authentication navigations bypass the worker and offline returns a clean document (260.07321ms)
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/ in batch 115: Error: Non-direct source response (HTTP 302) complete-verified-cache-preserved=false
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/main.mjs in batch 140: Error: Unexpected HTML for a game asset complete-verified-cache-preserved=false
+✔ a sign-in redirect or HTML sign-in page cannot replace an installed cache (407.785526ms)
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/mobs/live-game.mjs in batch 107: Error: Non-direct source response (HTTP 404) complete-verified-cache-preserved=false
+✔ missing source aborts atomic install without replacing previous-good app (179.488908ms)
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/manual-biomes/enchanted-tree-site-biome-cache.mjs in batch 99: Error: Non-direct source response (HTTP 404) complete-verified-cache-preserved=false
+✔ missing new Enchanted tree dependency cannot activate or replace prior shell (160.786705ms)
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/manual-biomes/snowy-s17-fresh-source.mjs in batch 142: Error: Non-direct source response (HTTP 404) complete-verified-cache-preserved=false
+✔ missing Snow planner dependency fails closed and retains previous-good shell (262.796327ms)
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/world-height-mesh-pages.mjs in batch 157: Error: Non-direct source response (HTTP 404) complete-verified-cache-preserved=false
+✔ missing shared height runtime dependency refuses installation and preserves prior production (272.36533ms)
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/mobs/cave-spawn-column.mjs in batch 107: Error: Non-direct source response (HTTP 404) complete-verified-cache-preserved=false
+✔ missing new Mob dependency fails atomically and retains prior shell (162.22684ms)
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/mining-trace.mjs in batch 3: Error: Non-direct source response (HTTP 404) complete-verified-cache-preserved=false
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/creative-integration/creative-voxel-batch.mjs in batch 158: Error: Non-direct source response (HTTP 404) complete-verified-cache-preserved=false
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/polish/sky/lunar-shader.mjs in batch 151: Error: Non-direct source response (HTTP 404) complete-verified-cache-preserved=false
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/polish/sound/live-edits.mjs in batch 152: Error: Non-direct source response (HTTP 404) complete-verified-cache-preserved=false
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/polish/ambience/loops.mjs in batch 149: Error: Non-direct source response (HTTP 404) complete-verified-cache-preserved=false
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/polish/particle/live-edits.mjs in batch 149: Error: Non-direct source response (HTTP 404) complete-verified-cache-preserved=false
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/polish/particle/nonblock-canopy.mjs in batch 150: Error: Non-direct source response (HTTP 404) complete-verified-cache-preserved=false
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/polish/camera/effects.mjs in batch 149: Error: Non-direct source response (HTTP 404) complete-verified-cache-preserved=false
+MYTHWROUGHT PWA ATOMIC INSTALL FAILED Error: Cannot verify/cache original source https://example.test/Mythwrought/src/polish/photo/live.mjs in batch 151: Error: Non-direct source response (HTTP 404) complete-verified-cache-preserved=false
+✔ missing a mining, Creative history, lunar, sound, ambience, particle, camera or Photo dependency preserves the previous offline app (1999.396221ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4713.687501

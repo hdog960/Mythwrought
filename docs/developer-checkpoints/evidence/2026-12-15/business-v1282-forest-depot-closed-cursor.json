@@ -1,0 +1,54 @@
+{
+  "profile": "/dev/shm/mythwrought-forest-v1282-business-station-followup-1314",
+  "origin": "http://127.0.0.1:4524",
+  "storeFiles": {
+    "CURRENT": {
+      "bytes": 16,
+      "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443"
+    },
+    "MANIFEST-000001": {
+      "bytes": 156,
+      "sha256": "246af91dd7bdf3aa43060c23c4975958d01821d6493e482e2a31e5ae03606b42"
+    },
+    "000005.ldb": {
+      "bytes": 45667,
+      "sha256": "5fc67e7e0c3af018c8d661391a404887871957641ade3d7d9eb459c5050eff93"
+    },
+    "000004.log": {
+      "bytes": 51291,
+      "sha256": "059ba7467709252c62aa8c8a6dc7590d8a091e8329339331f3dcdac36208ae69"
+    }
+  },
+  "controls": {
+    "isolatedSelected": 27206,
+    "historical179Exact": true
+  },
+  "scheduleHistory": [
+    [
+      68,
+      1,
+      "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:27206:-2:9:forest-lumberyard:lumber-worker\\\",\\\"placement\\\":\\\"cae67995b60b55704f86aa63d12b3e066825ab947405df5b7454177219f34760\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":23,\\\"wait\\\":0.6,\\\"position\\\":[-1282.613567887802,12,7338.499999929427]}}\",\"checksum\":\"15b5bc24\"}"
+    ]
+  ],
+  "schedule": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:27206:-2:9:forest-lumberyard:lumber-worker\\\",\\\"placement\\\":\\\"cae67995b60b55704f86aa63d12b3e066825ab947405df5b7454177219f34760\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":23,\\\"wait\\\":0.6,\\\"position\\\":[-1282.613567887802,12,7338.499999929427]}}\",\"checksum\":\"15b5bc24\"}",
+  "terminalActor": {
+    "id": "civ:surface-v1:27206:-2:9:forest-lumberyard:lumber-worker",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "return-to-livingwood-rack-grove",
+    "restored": false,
+    "actor": {
+      "id": "mob-kzq-e",
+      "position": [
+        -1289.4924885263827,
+        12,
+        7331.651758922438
+      ],
+      "state": "active",
+      "grounded": true
+    }
+  },
+  "priorStationRefusals": [
+    "attend-livingwood-rack-grove"
+  ]
+}

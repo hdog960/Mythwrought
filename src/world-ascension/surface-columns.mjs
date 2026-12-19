@@ -4,15 +4,19 @@ import { v6BiomeAt } from '../manual-biomes/v6-balanced-biomes.mjs';
 import { restoreDesertGround } from './desert-ground.mjs';
 import { featherSnowShelf, planFrostboundColumn } from './frostbound-ground.mjs';
 
+export function wildsRegionIndex(x, z, seed) {
+  const field = Math.sin(x / 86 + seed * .013) + Math.sin(z / 97 - seed * .009);
+  const ridge = Math.cos(x / 113 + z / 83 + seed * .007);
+  return field > 1.05 ? 0 : field < -.95 ? 2 : ridge > .52 ? 1 : ridge < -.52 ? 4 : 3;
+}
+
 // The inherited Wilds E6 patches replace only an admitted loam or peat cap.
 function restoreWildsGround(original, x, z, seed) {
   if (!original.size) return original;
   const top = Math.max(...original.keys()), cap = original.get(top);
   const { woodlandLoam, woodlandPeat, woodlandMoss } = ENVIRONMENT_GROUND;
   if (cap !== woodlandLoam && cap !== woodlandPeat) return original;
-  const field = Math.sin(x / 86 + seed * .013) + Math.sin(z / 97 - seed * .009);
-  const ridge = Math.cos(x / 113 + z / 83 + seed * .007);
-  const region = field > 1.05 ? 0 : field < -.95 ? 2 : ridge > .52 ? 1 : ridge < -.52 ? 4 : 3;
+  const region = wildsRegionIndex(x, z, seed);
   const patch = Math.sin(x / 13 + seed * .01) + Math.cos(z / 17 - seed * .015);
   return patch > [.05, -.35, .45, -.65, .1][region] ? new Map(original).set(top, woodlandMoss) : original;
 }

@@ -1,0 +1,174 @@
+{
+  "release": "20261204-mythwrought-shared-adventure-journal-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v41",
+  "offlineAssets": 740,
+  "source": {
+    "id": "fd:v1:180:-1:0",
+    "graph": "fd1:ea34827bc9b99ae0",
+    "entrance": [
+      445,
+      -121,
+      124
+    ],
+    "hub": [
+      475,
+      -121,
+      124
+    ],
+    "socket": [
+      434,
+      -121,
+      124
+    ],
+    "theme": "sunken-treasury",
+    "architecture": 6,
+    "closedGates": 18
+  },
+  "poses": [
+    {
+      "x": -105.6808665432433,
+      "z": 154.5,
+      "feet": -30.000009883364413,
+      "yaw": -1.5707963267948966,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 445.28778248171596,
+      "z": 124.5,
+      "feet": -120.99813404899999,
+      "yaw": 1.5707963267948966,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 475.37948248172285,
+      "z": 124.5,
+      "feet": -120.99813404899999,
+      "yaw": 1.5707963267948966,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    }
+  ],
+  "firstRun": {
+    "version": 1,
+    "questId": "discovery:quest:first-descent",
+    "definitionVersion": 1,
+    "scope": {
+      "worldId": "world:180",
+      "profileId": "mythwrought-world-ascension-v41",
+      "generation": "alpha-first-descent",
+      "actorId": "player:first-descent"
+    },
+    "attempt": 1,
+    "status": "ready",
+    "stage": 0,
+    "counts": {
+      "discovery:objective:first-descent-caves": 1
+    },
+    "lastRevision": 2,
+    "seen": [
+      "cave:underworld:v41:180:nearby"
+    ]
+  },
+  "passageRun": {
+    "version": 1,
+    "questId": "discovery:quest:forgotten-passages",
+    "definitionVersion": 1,
+    "scope": {
+      "worldId": "world:180",
+      "profileId": "mythwrought-world-ascension-v41",
+      "generation": "fd-v41-relocated-candidate-r2",
+      "actorId": "player:forgotten-depths"
+    },
+    "attempt": 1,
+    "status": "active",
+    "stage": 0,
+    "counts": {
+      "discovery:objective:forgotten-passages": 2
+    },
+    "lastRevision": 3,
+    "seen": [
+      "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.0",
+      "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.1"
+    ]
+  },
+  "firstReceipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "player:first-descent",
+        "source": "adventure:quest:accept",
+        "sourceRevision": "1",
+        "evidence": "discovery:quest:first-descent",
+        "expectedRevision": 0,
+        "attemptId": "discovery:quest:first-descent"
+      },
+      "claim": "discovery:quest:first-descent",
+      "outcome": "{\"kind\":\"adventure-quest-accept\",\"questId\":\"discovery:quest:first-descent\",\"attempt\":1}"
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "player:first-descent",
+        "source": "adventure:cave:observe",
+        "sourceRevision": "1",
+        "evidence": "{\"kind\":\"natural-cave-observed\",\"sourceRef\":\"cave:underworld:v41:180:nearby\",\"sourceRevision\":\"1\",\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v41\",\"generation\":\"alpha-first-descent\",\"actorId\":\"player:first-descent\"},\"cell\":[-106,-30,154]}",
+        "expectedRevision": 1,
+        "attemptId": "cave:underworld:v41:180:nearby"
+      },
+      "claim": "cave:underworld:v41:180:nearby",
+      "outcome": "{\"kind\":\"natural-cave-observed\",\"sourceRef\":\"cave:underworld:v41:180:nearby\",\"sourceRevision\":\"1\",\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v41\",\"generation\":\"alpha-first-descent\",\"actorId\":\"player:first-descent\"},\"cell\":[-106,-30,154],\"id\":\"cave:underworld:v41:180:nearby\",\"locationId\":\"cave:underworld:v41:180:nearby\",\"sourceType\":\"legacy-natural-cave\",\"revision\":2}"
+    }
+  ],
+  "passageReceipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "player:forgotten-depths",
+        "source": "adventure:quest:accept",
+        "sourceRevision": "fd1:ea34827bc9b99ae0",
+        "attemptId": "discovery:quest:forgotten-passages",
+        "evidence": "discovery:quest:forgotten-passages",
+        "expectedRevision": 0
+      },
+      "claim": "discovery:quest:forgotten-passages",
+      "outcome": "{\"kind\":\"adventure-quest-accept\",\"questId\":\"discovery:quest:forgotten-passages\",\"attempt\":1}"
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "player:forgotten-depths",
+        "source": "adventure:dungeon-room:observe",
+        "sourceRevision": "fd1:ea34827bc9b99ae0",
+        "attemptId": "r0.0",
+        "evidence": "r0.0",
+        "expectedRevision": 1
+      },
+      "claim": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.0",
+      "outcome": "{\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v41\",\"generation\":\"fd-v41-relocated-candidate-r2\",\"actorId\":\"player:forgotten-depths\"},\"sourceRevision\":\"fd1:ea34827bc9b99ae0\",\"semanticId\":\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.0\",\"kind\":\"dungeon-room-observed\",\"sourceType\":\"dungeon-room\",\"fromRoom\":null,\"edgeId\":null}"
+    },
+    {
+      "revision": 3,
+      "request": {
+        "actorId": "player:forgotten-depths",
+        "source": "adventure:dungeon-room:observe",
+        "sourceRevision": "fd1:ea34827bc9b99ae0",
+        "attemptId": "r0.1",
+        "evidence": "r0.1",
+        "expectedRevision": 2
+      },
+      "claim": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.1",
+      "outcome": "{\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v41\",\"generation\":\"fd-v41-relocated-candidate-r2\",\"actorId\":\"player:forgotten-depths\"},\"sourceRevision\":\"fd1:ea34827bc9b99ae0\",\"semanticId\":\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.1\",\"kind\":\"dungeon-room-observed\",\"sourceType\":\"dungeon-room\",\"fromRoom\":\"r0.0\",\"edgeId\":\"e0\"}"
+    }
+  ],
+  "oneJournal": true,
+  "exactColdRecovery": true,
+  "unchangedWorld": true,
+  "glError": 0
+}

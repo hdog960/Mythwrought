@@ -1,0 +1,199 @@
+{
+  "release": "20261211-generated-crypt-stalker-alcove-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 27070,
+  "generator": "mythwrought-world-ascension-v48",
+  "dungeon": {
+    "id": "fd:v1:27070:0:0",
+    "graph": "fd1:0701de8335bcb132",
+    "entrance": [
+      782,
+      -149,
+      124
+    ],
+    "hub": [
+      812,
+      -149,
+      124
+    ],
+    "socket": [
+      771,
+      -149,
+      124
+    ],
+    "theme": "eternal-catacombs",
+    "architecture": 6,
+    "closedGates": 20
+  },
+  "prepared": {
+    "frames": 5741,
+    "revision": 10,
+    "rooms": [
+      "r0.0",
+      "r0.1",
+      "r0.18",
+      "r0.4",
+      "r0.6",
+      "r0.9",
+      "r1.0",
+      "r1.13"
+    ],
+    "openDoors": [
+      "e61"
+    ],
+    "ambush": {
+      "id": "ambush:r1.13",
+      "roomId": "r1.13",
+      "approach": [
+        838,
+        -161,
+        157
+      ],
+      "door": [
+        [
+          837,
+          -161,
+          156
+        ],
+        [
+          837,
+          -160,
+          156
+        ],
+        [
+          837,
+          -159,
+          156
+        ],
+        [
+          837,
+          -161,
+          157
+        ],
+        [
+          837,
+          -160,
+          157
+        ],
+        [
+          837,
+          -159,
+          157
+        ]
+      ],
+      "socket": [
+        835.5,
+        -161,
+        156.5
+      ]
+    }
+  },
+  "actor": {
+    "id": "fd:v1:27070:0:0/fd1:0701de8335bcb132/encounter:ambush:r1.13:member:0",
+    "encounterId": "encounter:ambush:r1.13",
+    "actor": {
+      "position": [
+        835.5,
+        -161,
+        156.5
+      ],
+      "health": 46,
+      "state": "idle",
+      "height": 1.25,
+      "grounded": true,
+      "motionMode": "walk"
+    },
+    "visible": true
+  },
+  "restored": {
+    "id": "fd:v1:27070:0:0/fd1:0701de8335bcb132/encounter:ambush:r1.13:member:0",
+    "encounterId": "encounter:ambush:r1.13",
+    "actor": {
+      "position": [
+        835.5,
+        -161,
+        156.5
+      ],
+      "health": 46,
+      "state": "idle",
+      "height": 1.25,
+      "grounded": true,
+      "motionMode": "walk"
+    },
+    "visible": true
+  },
+  "door": {
+    "kind": "dungeon-ambush-alcove-opened",
+    "record": {
+      "id": "ambush:r1.13",
+      "checkpoint": "{\"binding\":\"[{\\\"seed\\\":27070,\\\"profile\\\":\\\"mythwrought-world-ascension-v48\\\",\\\"sourceVersion\\\":\\\"fd-v48-generated-site-r1\\\",\\\"dungeonId\\\":\\\"fd:v1:27070:0:0\\\",\\\"layoutVersion\\\":1,\\\"layoutDigest\\\":\\\"fd1:0701de8335bcb132\\\"},\\\"ambush:r1.13\\\",\\\"ambush-door\\\",\\\"fd-species:crypt-stalker\\\",{\\\"center\\\":[835.5,-161,156.5],\\\"air\\\":[[835,-161,156],[835,-160,156]],\\\"support\\\":[[835,-162,156]],\\\"body\\\":[835.14,-161,156.14,835.86,-159.75,156.86]},[[837,-161,156],[837,-160,156],[837,-159,156],[837,-161,157],[837,-160,157],[837,-159,157]],[838,-161,157]]\",\"state\":{\"id\":\"ambush:r1.13\",\"phase\":\"ready-actor\",\"until\":0,\"serial\":1,\"proposal\":null,\"tick\":41}}",
+      "receipt": {
+        "id": "[{\"seed\":27070,\"profile\":\"mythwrought-world-ascension-v48\",\"sourceVersion\":\"fd-v48-generated-site-r1\",\"dungeonId\":\"fd:v1:27070:0:0\",\"layoutVersion\":1,\"layoutDigest\":\"fd1:0701de8335bcb132\"},\"ambush:r1.13\",1,\"door\"]",
+        "status": "committed",
+        "receiptId": "gi2:11",
+        "sourceRevision": "fd1:0701de8335bcb132",
+        "tick": 40,
+        "remove": [
+          [
+            837,
+            -161,
+            156
+          ],
+          [
+            837,
+            -160,
+            156
+          ],
+          [
+            837,
+            -159,
+            156
+          ],
+          [
+            837,
+            -161,
+            157
+          ],
+          [
+            837,
+            -160,
+            157
+          ],
+          [
+            837,
+            -159,
+            157
+          ]
+        ]
+      }
+    }
+  },
+  "admission": {
+    "kind": "dungeon-ambush-actor-admitted",
+    "record": {
+      "id": "ambush:r1.13",
+      "checkpoint": "{\"binding\":\"[{\\\"seed\\\":27070,\\\"profile\\\":\\\"mythwrought-world-ascension-v48\\\",\\\"sourceVersion\\\":\\\"fd-v48-generated-site-r1\\\",\\\"dungeonId\\\":\\\"fd:v1:27070:0:0\\\",\\\"layoutVersion\\\":1,\\\"layoutDigest\\\":\\\"fd1:0701de8335bcb132\\\"},\\\"ambush:r1.13\\\",\\\"ambush-door\\\",\\\"fd-species:crypt-stalker\\\",{\\\"center\\\":[835.5,-161,156.5],\\\"air\\\":[[835,-161,156],[835,-160,156]],\\\"support\\\":[[835,-162,156]],\\\"body\\\":[835.14,-161,156.14,835.86,-159.75,156.86]},[[837,-161,156],[837,-160,156],[837,-159,156],[837,-161,157],[837,-160,157],[837,-159,157]],[838,-161,157]]\",\"state\":{\"id\":\"ambush:r1.13\",\"phase\":\"spent\",\"until\":0,\"serial\":1,\"proposal\":null,\"tick\":43}}",
+      "receipt": {
+        "id": "[{\"seed\":27070,\"profile\":\"mythwrought-world-ascension-v48\",\"sourceVersion\":\"fd-v48-generated-site-r1\",\"dungeonId\":\"fd:v1:27070:0:0\",\"layoutVersion\":1,\"layoutDigest\":\"fd1:0701de8335bcb132\"},\"ambush:r1.13\",1,\"admit\"]",
+        "actorId": "[{\"seed\":27070,\"profile\":\"mythwrought-world-ascension-v48\",\"sourceVersion\":\"fd-v48-generated-site-r1\",\"dungeonId\":\"fd:v1:27070:0:0\",\"layoutVersion\":1,\"layoutDigest\":\"fd1:0701de8335bcb132\"},\"ambush:r1.13\",\"actor\"]",
+        "speciesId": "fd-species:crypt-stalker",
+        "status": "committed",
+        "receiptId": "gi2:12"
+      }
+    }
+  },
+  "exactOfflineAdmission": true,
+  "unchangedTerrain": true,
+  "startupTimings": [
+    {
+      "phase": "walk the native route to the original alcove",
+      "seed": 27070,
+      "elapsedMs": 26368
+    },
+    {
+      "phase": "reopen the admitted Crypt Stalker from the exact offline receipt",
+      "seed": 27070,
+      "elapsedMs": 24338
+    }
+  ]
+}

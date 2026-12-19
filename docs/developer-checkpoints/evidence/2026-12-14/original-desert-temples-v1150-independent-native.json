@@ -1,0 +1,301 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:0:-4",
+    "classification": "city",
+    "biome": "desert",
+    "center": [
+      455,
+      9,
+      -2762
+    ],
+    "radius": 48,
+    "minY": 5,
+    "maxY": 11,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      257,
+      258,
+      260,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 5,
+  "archiveReads": 2,
+  "transferReads": 3,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r2:temple:desert:medium:01",
+      "sourceVersion": "2eb5ebc274583ba8df18d15d2ff333e44173602091788650a4b1ffda50bf06b8",
+      "role": "religion",
+      "state": "exception",
+      "centers": 16,
+      "attempts": 30,
+      "indexedRefusals": 0,
+      "refusals": {
+        "road": 26,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [
+        {
+          "origin": [
+            411,
+            10,
+            -2774
+          ],
+          "type": "Error",
+          "reason": "Missing original pack5:081 variant and clear approach at 1,1,0 for floor"
+        },
+        {
+          "origin": [
+            410,
+            10,
+            -2774
+          ],
+          "type": "Error",
+          "reason": "Missing original pack5:081 variant and clear approach at 1,1,0 for floor"
+        },
+        {
+          "origin": [
+            412,
+            10,
+            -2775
+          ],
+          "type": "Error",
+          "reason": "Missing original pack5:081 variant and clear approach at 1,1,0 for floor"
+        },
+        {
+          "origin": [
+            411,
+            10,
+            -2775
+          ],
+          "type": "Error",
+          "reason": "Missing original pack5:081 variant and clear approach at 1,1,0 for floor"
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:temple:desert:medium:02",
+      "sourceVersion": "350ea907c5ed8b8e60abae43b6dd9b18dc012f84f37faaeec31232e1d89306db",
+      "role": "religion",
+      "state": "exception",
+      "centers": 16,
+      "attempts": 14,
+      "indexedRefusals": 4,
+      "refusals": {
+        "road": 5,
+        "plot-surface": 3,
+        "unconnected-plot": 3,
+        "surface-rise": 1,
+        "foundation-depth": 1
+      },
+      "mountedRefusals": [
+        {
+          "origin": [
+            570,
+            13,
+            -2776
+          ],
+          "type": "Error",
+          "reason": "Missing original pack5:093 variant and clear approach at 13,3,25 for sunwell-altar"
+        },
+        {
+          "origin": [
+            572,
+            13,
+            -2774
+          ],
+          "type": "Error",
+          "reason": "Missing original pack5:093 variant and clear approach at 13,3,25 for sunwell-altar"
+        },
+        {
+          "origin": [
+            571,
+            12,
+            -2777
+          ],
+          "type": "Error",
+          "reason": "Missing original pack5:093 variant and clear approach at 13,3,25 for sunwell-altar"
+        },
+        {
+          "origin": [
+            570,
+            12,
+            -2777
+          ],
+          "type": "Error",
+          "reason": "Missing original pack5:093 variant and clear approach at 13,3,25 for sunwell-altar"
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:temple:desert:large:01",
+      "sourceVersion": "048ce1b7fb223e84c28cdabf60daf2961353dc9364733a2dec1eacd08942ddec",
+      "role": "religion",
+      "state": "exception",
+      "centers": 16,
+      "attempts": 40,
+      "indexedRefusals": 36,
+      "refusals": {
+        "surface-rise": 16,
+        "foundation-depth": 11,
+        "plot-surface": 9,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [
+        {
+          "origin": [
+            441,
+            12,
+            -2740
+          ],
+          "type": "Error",
+          "reason": "Missing original pack5:081 variant and clear approach at 1,1,0 for floor"
+        },
+        {
+          "origin": [
+            441,
+            12,
+            -2741
+          ],
+          "type": "Error",
+          "reason": "Missing original pack5:081 variant and clear approach at 1,1,0 for floor"
+        },
+        {
+          "origin": [
+            441,
+            12,
+            -2739
+          ],
+          "type": "Error",
+          "reason": "Missing original pack5:081 variant and clear approach at 1,1,0 for floor"
+        },
+        {
+          "origin": [
+            441,
+            12,
+            -2742
+          ],
+          "type": "Error",
+          "reason": "Missing original pack5:081 variant and clear approach at 1,1,0 for floor"
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:temple:desert:medium:03",
+      "sourceVersion": "02915ecd13b4a53e0048f1f0b67128841a5c19e243cd0107adc0c42abece9f98",
+      "role": "religion",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 188,
+      "indexedRefusals": 182,
+      "refusals": {
+        "surface-rise": 120,
+        "plot-surface": 62,
+        "foundation-depth": 1,
+        "unconnected-plot": 3,
+        "road": 1
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          393,
+          11,
+          -2767
+        ],
+        "turns": 0,
+        "foundations": 2433,
+        "stageSha256": "44c9adb2584a470722ed1b6fb9742d1da10e9b793a124ef4f0b0eea5492557b0",
+        "mountedEntrances": [
+          {
+            "at": [
+              408,
+              13,
+              -2766
+            ],
+            "facing": "north",
+            "road": true
+          },
+          {
+            "at": [
+              409,
+              13,
+              -2766
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "verifiedStairs": 0,
+          "reachedPositions": 836,
+          "routeEdgesTested": 836,
+          "clearRouteEdges": 835
+        }
+      }
+    },
+    {
+      "canonicalId": "r2:temple:desert:medium:05",
+      "sourceVersion": "3dc5c88696c9a730225ab9363068de75a5e4f8dd500741b9db9677a214f6b513",
+      "role": "religion",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 299,
+      "indexedRefusals": 246,
+      "refusals": {
+        "road": 23,
+        "surface-rise": 73,
+        "entrance": 23,
+        "plot-surface": 173,
+        "foundation-depth": 3,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          370,
+          11,
+          -2754
+        ],
+        "turns": 0,
+        "foundations": 1833,
+        "stageSha256": "dd484bad53aa08210a3e761615341b5c618584ccfe352c823edd0ba2d96f8bd9",
+        "mountedEntrances": [
+          {
+            "at": [
+              398,
+              13,
+              -2753
+            ],
+            "facing": "north",
+            "road": true
+          },
+          {
+            "at": [
+              399,
+              13,
+              -2753
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "verifiedStairs": 0,
+          "reachedPositions": 774,
+          "routeEdgesTested": 774,
+          "clearRouteEdges": 773
+        }
+      }
+    }
+  ],
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 40639
+}

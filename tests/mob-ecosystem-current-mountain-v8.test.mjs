@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {BLOCK} from '../src/voxel.mjs';
-import {ENVIRONMENT_GROUND} from '../src/environment-ground.mjs';
+import {ENVIRONMENT_GROUND,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR} from '../src/environment-ground.mjs';
 import {FourRegionWorld,fourRegionProfile,M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,
   SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR} from '../src/manual-biomes/profile-world.mjs';
 import {MOUNTAIN_V8_MATERIAL_IDS,MOUNTAIN_V8_MATERIAL as M,mountainV8Material}
@@ -11,6 +11,7 @@ import {MOUNTAIN_V8_MATERIAL_IDS,MOUNTAIN_V8_MATERIAL as M,mountainV8Material}
 import {Pack2LiveWorld} from '../src/pack2-world.mjs';
 import {createM7MobCollisionReader} from '../src/mobs/ecosystem-world-geometry.mjs';
 import {createLiveMobSession} from '../src/mobs/live-game.mjs';
+import {createWorldQuery} from '../src/mobs/world-query.mjs';
 const body=Object.freeze({radius:.08,height:.12});
 const profiles=[M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR];
 const session=world=>createLiveMobSession({world,seed:179,
@@ -62,4 +63,19 @@ test('actual owner seed179 natural V8 pine retains partial trunk, registered gro
     assert.equal(live.query.environment([x+.1,y,z+.1]).biome,'alpine');
   }finally{live.dispose();}
   assert.equal(JSON.stringify(base.save()),before);assert.equal(JSON.stringify(world.pack2Snapshot()),beforePack);
+});
+test('native v55 Mountain street endpoints share the original Mountain ground descriptors',()=>{
+  const seed=28473;
+  const world=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR)));
+  const originalSave=world.save();
+  const reader=createM7MobCollisionReader(world);
+  const query=createWorldQuery(reader,{resident:()=>true});
+  for(const [x,y,z] of [[-294,17,289],[-295,17,375]]){
+    const id=world.get(x,y-1,z);
+    const expected=mountainV8Material(id);
+    assert.ok(expected?.terrain);
+    assert.equal(reader.mobMountainShape?.(id),expected);
+    assert.equal(query.grounded([x+.5,y,z+.5],{radius:.29,height:1.68}),true);
+  }
+  assert.deepEqual(world.save(),originalSave);
 });

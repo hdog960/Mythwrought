@@ -1,0 +1,78 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 102,
+  "newlyAdmitted": 3,
+  "entries": [
+    {
+      "canonicalId": "r1:farm-barn:mountain:small:001",
+      "sourceVersion": "e4d7aab2923569f90578af8d22525f094daba364e3f8ce0d54da85c0452b494f",
+      "turns": 0,
+      "classes": [
+        "village"
+      ],
+      "role": "grain production and staffed commerce",
+      "structuralBasis": {
+        "sourceVersion": "e4d7aab2923569f90578af8d22525f094daba364e3f8ce0d54da85c0452b494f",
+        "foundationContacts": 437,
+        "exercisedFoundationCells": 110,
+        "outsidePortals": 1
+      },
+      "nativeSnapshot": "fbc7ecc19bf3f6a45642a7dc52bc097e69062b4b720e9743a7f90402bedf73c7",
+      "native": "sha256:81d05f289e1744651d15004742f80751d9294f82abe5c074c0f56def5a276e4b#r1:farm-barn:mountain:small:001",
+      "functional": "sha256:d1c8d7ac72bcb90af802066020082c37883e076aa5026c4360d1c54bfc1c99cb#r1:farm-barn:temperate:medium:001",
+      "source": {
+        "path": "src/building-pool/roadmap-1b/m2-community-expansion.mjs",
+        "blob": "1f18ecec08d88ce76080f0d70ad113a17044f31d"
+      },
+      "placementContractSha256": "2c16aceb917bc4ecf1ab89dd60bd38f1342d13141d0e2630aadd1ca2d94cd441"
+    },
+    {
+      "canonicalId": "r1:farm-barn:temperate:medium:001",
+      "sourceVersion": "b43037dae2763b40c5931f073777d7a09085e14020e2a96474a9f1c7359ced0e",
+      "turns": 0,
+      "classes": [
+        "village"
+      ],
+      "role": "grain production and staffed commerce",
+      "structuralBasis": {
+        "sourceVersion": "b43037dae2763b40c5931f073777d7a09085e14020e2a96474a9f1c7359ced0e",
+        "foundationContacts": 621,
+        "exercisedFoundationCells": 156,
+        "outsidePortals": 1
+      },
+      "nativeSnapshot": "931962cee20d33363141a618630d0b9289f6de35592c0d4279b4b99a4ce2c162",
+      "native": "sha256:81d05f289e1744651d15004742f80751d9294f82abe5c074c0f56def5a276e4b#r1:farm-barn:temperate:medium:001",
+      "functional": "sha256:d1c8d7ac72bcb90af802066020082c37883e076aa5026c4360d1c54bfc1c99cb#r1:farm-barn:temperate:medium:001",
+      "source": {
+        "path": "src/building-pool/roadmap-1b/m2-community-expansion.mjs",
+        "blob": "1f18ecec08d88ce76080f0d70ad113a17044f31d"
+      },
+      "placementContractSha256": "78a94f6c79328063fca86074a5a0947d08ada7f0db69ba62d1b3fb86f538fab9"
+    },
+    {
+      "canonicalId": "r1:farm-barn:temperate:small:001",
+      "sourceVersion": "8a506310b2d64f465bd86b073a7407adf235659617c30cd949b49fca36e1eafe",
+      "turns": 0,
+      "classes": [
+        "village"
+      ],
+      "role": "grain production and staffed commerce",
+      "structuralBasis": {
+        "sourceVersion": "8a506310b2d64f465bd86b073a7407adf235659617c30cd949b49fca36e1eafe",
+        "foundationContacts": 323,
+        "exercisedFoundationCells": 81,
+        "outsidePortals": 1
+      },
+      "nativeSnapshot": "6be1f62658a23e92f0708a50c7b042ccb02832d57523c80887e9addc17685974",
+      "native": "sha256:81d05f289e1744651d15004742f80751d9294f82abe5c074c0f56def5a276e4b#r1:farm-barn:temperate:small:001",
+      "functional": "sha256:d1c8d7ac72bcb90af802066020082c37883e076aa5026c4360d1c54bfc1c99cb#r1:farm-barn:temperate:medium:001",
+      "source": {
+        "path": "src/building-pool/roadmap-1b/m1-regional-services.mjs",
+        "blob": "d3b2609caf83522b4bcdda39e2785b7e427320ae"
+      },
+      "placementContractSha256": "9e0c52310896eb3d523655c1240105e8538e3d2a5e76a90011f25d6b37b80681"
+    }
+  ]
+}

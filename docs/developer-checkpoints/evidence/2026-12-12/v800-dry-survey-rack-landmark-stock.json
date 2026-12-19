@@ -1,0 +1,49 @@
+{
+  "seed": 27206,
+  "layout": "lattice-sound",
+  "generator": "mythwrought-world-ascension-v87-dry-survey-rack",
+  "landmark": "dry-survey-rack",
+  "errors": [],
+  "groundedEndpointStaging": true,
+  "witnesses": [
+    {
+      "source": "sound-mesa:sound-bastion",
+      "kind": "frontier-route-segment-completed",
+      "revision": 1,
+      "start": {
+        "x": 568,
+        "feet": 154,
+        "z": 573
+      },
+      "end": {
+        "x": 583,
+        "feet": 159,
+        "z": 573
+      }
+    },
+    {
+      "source": "dry-survey-rack",
+      "kind": "frontier-structure-observed",
+      "revision": 1,
+      "approach": [
+        604,
+        159,
+        573
+      ],
+      "walked": [
+        [
+          608,
+          159,
+          573
+        ]
+      ]
+    }
+  ],
+  "build": "20261212-frontier-landmarks-rc1",
+  "shortcutRejected": true,
+  "stage": "complete",
+  "pass": true,
+  "badge": "veilreach:achievement:rack-and-sill",
+  "exactOfflineRecovery": true,
+  "priorSavePreserved": true
+}

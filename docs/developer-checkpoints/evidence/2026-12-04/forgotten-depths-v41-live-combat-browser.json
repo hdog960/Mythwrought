@@ -1,0 +1,89 @@
+{
+  "release": "20261204-fd-v41-live-spectral-archer-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v41",
+  "offlineAssets": 723,
+  "source": {
+    "id": "fd:v1:180:-1:0",
+    "graph": "fd1:ea34827bc9b99ae0",
+    "entrance": [
+      445,
+      -121,
+      124
+    ],
+    "hub": [
+      475,
+      -121,
+      124
+    ],
+    "socket": [
+      434,
+      -121,
+      124
+    ],
+    "theme": "sunken-treasury",
+    "architecture": 6,
+    "closedGates": 18
+  },
+  "preparedExpedition": {
+    "frames": 1663,
+    "revision": 3,
+    "rooms": [
+      "r0.0",
+      "r0.1",
+      "r0.2"
+    ],
+    "openDoors": []
+  },
+  "admission": {
+    "id": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.2:member:0",
+    "encounterId": "encounter:r0.2",
+    "actor": {
+      "position": [
+        472.5,
+        -121,
+        91.5
+      ],
+      "health": 24,
+      "state": "idle",
+      "height": 1.8
+    },
+    "visible": true
+  },
+  "poses": [
+    {
+      "x": 472.5,
+      "z": 93.59811573279728,
+      "feet": -120.99900375,
+      "yaw": 3.141592653589793,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    }
+  ],
+  "healthAfterVolley": 95,
+  "hits": [
+    16,
+    8,
+    0
+  ],
+  "defeat": {
+    "kind": "dungeon-defeat",
+    "receipt": {
+      "operationId": "[180,\"mythwrought-world-ascension-v41\",\"fd-v41-relocated-candidate-r2\",\"fd:v1:180:-1:0\",1,\"fd1:ea34827bc9b99ae0\",\"member-defeat\",\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.2:member:0\"]",
+      "encounterId": "encounter:r0.2",
+      "status": "committed",
+      "outcome": "defeated",
+      "actorIds": [
+        "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.2:member:0"
+      ],
+      "tick": 1,
+      "receiptId": "gi2:4"
+    }
+  },
+  "ordinaryRosterPreserved": true,
+  "glError": 0,
+  "terminalColdNoRespawn": true,
+  "unchangedWorld": true
+}

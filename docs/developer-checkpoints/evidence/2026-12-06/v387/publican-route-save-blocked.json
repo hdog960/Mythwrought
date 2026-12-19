@@ -1,0 +1,168 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:-88:-3:-1",
+    "seed": -88,
+    "generator": "mythwrought-world-ascension-v45"
+  },
+  "namespace": "combined",
+  "chromium": "158.0.8127.88",
+  "placementSha256": "753e01aa7b8224faa2cb142a6dae2b122af291f6489f9c929875a3bbd6af83a3",
+  "pavedStageSha256": "c5e1c787d53737fa3b6ae98b3269c8d97c28921306bdc3dab40e9a6099807d18",
+  "authoredBuildings": 23,
+  "receiptRevisions": [
+    1,
+    2
+  ],
+  "revokedAuthorityRefused": true,
+  "roadRetryReplayed": true,
+  "unrelatedOrdinarySavePreserved": true,
+  "stockStartupRecoveredCommittedJournal": true,
+  "coldVoxels": {
+    "changedSaveOwners": [
+      "base"
+    ],
+    "differingRecordedCells": [],
+    "sameBlocksAtEveryRecordedCell": true,
+    "sameBlocksAroundEditedCell": 125
+  },
+  "nativeBaseCharacters": 10528282,
+  "storedBaseCharacters": 1351496,
+  "workday": {
+    "citizen": {
+      "id": "citizen:desert-city:-88:-3:-1:large-014-west-bedroom",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "serve-in-taproom",
+      "restored": false,
+      "completedCycles": 0,
+      "actor": {
+        "id": "mob-1z141wo-1",
+        "position": [
+          -2017.5,
+          11,
+          -263.5
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "access": {
+      "canonicalId": "r1:tavern:desert:medium:001",
+      "sourceVersion": "7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9",
+      "citizenId": "citizen:desert-city:-88:-3:-1:large-014-west-bedroom",
+      "sourceRevision": 0,
+      "point": [
+        -2018,
+        11,
+        -262
+      ]
+    },
+    "secondWriterRefused": true,
+    "pristineRoute": {
+      "blocked": [],
+      "publicanCurrent": true
+    },
+    "placedStone": [
+      -2017,
+      11,
+      -268
+    ],
+    "stockPlace": true,
+    "stoodDown": [
+      190
+    ],
+    "blockedStatus": "Placed stone · saved",
+    "stockMine": true,
+    "readmittedRoute": {
+      "blocked": [],
+      "publicanCurrent": true
+    },
+    "readmittedAt": [
+      -2017.5,
+      11,
+      -263.5
+    ],
+    "stoodDownAt": [
+      -2017.5,
+      11,
+      -263.5
+    ],
+    "resumedIntent": "serve-in-taproom",
+    "approachedOffWorld": [
+      -2018.5,
+      8.930175785174029,
+      -335.972193345606
+    ],
+    "staffedSeconds": 235,
+    "staffedCounter": [
+      -2018,
+      11,
+      -262
+    ],
+    "stockSave": true,
+    "coldResidents": 32,
+    "coldRoute": {
+      "blocked": [],
+      "publicanCurrent": true
+    },
+    "savedWhileBlocked": {
+      "movement": {
+        "shift": 0,
+        "waypoint": 194,
+        "wait": 0.701,
+        "position": [
+          -2017.5,
+          11,
+          -263.5
+        ],
+        "completedCycles": 0
+      },
+      "coldRoute": {
+        "blocked": [
+          190
+        ],
+        "publicanCurrent": false
+      },
+      "coldPublicanStoodDown": true,
+      "coldSavedScheduleUnchanged": true
+    },
+    "restoredSavedSchedule": true,
+    "transitions": [
+      {
+        "kind": "left-behind",
+        "point": [
+          -2017.5,
+          11,
+          -263.5
+        ],
+        "horizontal": 427.96845678157166,
+        "distance": 427.9731299511797
+      },
+      {
+        "kind": "return",
+        "point": [
+          -2018.5,
+          7.935811774978648,
+          -303.6557213456144
+        ],
+        "horizontal": 42.167580463776765,
+        "distance": 42.27887776417335
+      }
+    ],
+    "routeCheckCost": {
+      "live": {
+        "runs": 5,
+        "totalMs": 86.10000000009313,
+        "maxMs": 29.5
+      },
+      "measured": {
+        "points": 196,
+        "blocked": [],
+        "firstMs": 13.700000000186265,
+        "repeats": 20,
+        "medianMs": 6.899999999906868,
+        "maxMs": 8.600000000093132
+      }
+    }
+  }
+}

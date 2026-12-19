@@ -1,0 +1,179 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "scope": {
+    "site": "civ:surface-v1:27206:-2:9",
+    "seed": 27206,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "id": "r3:lumberyard:enchanted-forest:small:1",
+  "sourceVersion": "0a329532fb4cb5a6b20934e7b9d390074a5a8cfbd2aa1a0374a7dda6bed95633",
+  "attempts": 13,
+  "refusals": {
+    "foundation-depth": 12
+  },
+  "nativeRefusals": {},
+  "originalContactColumns": 650,
+  "originalMaterials": [
+    {
+      "asset": "pack2:013",
+      "numericId": 59,
+      "sourcePack": 2
+    },
+    {
+      "asset": "pack2:015",
+      "numericId": 61,
+      "sourcePack": 2
+    },
+    {
+      "asset": "pack3:023",
+      "numericId": 109,
+      "sourcePack": 3
+    },
+    {
+      "asset": "pack2:022",
+      "numericId": 62,
+      "sourcePack": 2
+    },
+    {
+      "asset": "pack4:057",
+      "numericId": 170,
+      "sourcePack": 4
+    }
+  ],
+  "budgetBaseY": 10,
+  "budgetPhaseSamples": [
+    {
+      "phase": [
+        10,
+        8
+      ],
+      "pack3Peak": 9912,
+      "manual14Peak": 9792
+    },
+    {
+      "phase": [
+        10,
+        9
+      ],
+      "pack3Peak": 11328,
+      "manual14Peak": 9792
+    }
+  ],
+  "screenedOrigins": 1568,
+  "bearingFootprints": 18,
+  "phaseAlignedFootprints": 6,
+  "outsideScreenedPhases": 0,
+  "productionAdmitted": false,
+  "origin": [
+    -1302,
+    10,
+    7320
+  ],
+  "turns": 0,
+  "stockEntrance": {
+    "anchor": {
+      "at": [
+        -1290,
+        12,
+        7344
+      ],
+      "facing": "south",
+      "road": true
+    },
+    "from": [
+      -1289.5,
+      8,
+      7349.5
+    ]
+  },
+  "replay": {
+    "schema": 1,
+    "baseEdits": 2036,
+    "pack2Cells": 970,
+    "manual14Cells": 18,
+    "pack5Instances": 0,
+    "pack5ReplaySource": "journal",
+    "pack3Cells": 156,
+    "walkableCellsChecked": 41,
+    "doorPairsChecked": 0,
+    "exteriorWalk": {
+      "frames": 81,
+      "stepUps": 4,
+      "from": [
+        -1289.5,
+        8,
+        7349.5
+      ],
+      "to": [
+        -1289.5,
+        12.000574218750002,
+        7343.977083333335
+      ]
+    },
+    "snapshotSha256": "e20c7bcb0195520ff78d3e9ae5ffb0a88cfad066bc60a154fcf3373163df9097",
+    "exactLeasedWrite": true
+  },
+  "rooms": [
+    {
+      "id": "western-worksite",
+      "kind": "livingwood-rack-grove",
+      "accessNode": "west"
+    },
+    {
+      "id": "covered-and-open-main-court",
+      "kind": "forest-cart-ring",
+      "accessNode": "spine"
+    },
+    {
+      "id": "eastern-freight-worksite",
+      "kind": "sporewood-sapling-depot",
+      "accessNode": "east"
+    }
+  ],
+  "fixtures": [],
+  "walked": [
+    {
+      "from": "entry",
+      "to": "spine",
+      "lanes": [
+        {
+          "forward": 15,
+          "reverse": 15
+        },
+        {
+          "forward": 15,
+          "reverse": 15
+        }
+      ]
+    },
+    {
+      "from": "spine",
+      "to": "west",
+      "lanes": [
+        {
+          "forward": 10,
+          "reverse": 10
+        },
+        {
+          "forward": 10,
+          "reverse": 10
+        }
+      ]
+    },
+    {
+      "from": "spine",
+      "to": "east",
+      "lanes": [
+        {
+          "forward": 16,
+          "reverse": 16
+        },
+        {
+          "forward": 16,
+          "reverse": 16
+        }
+      ]
+    }
+  ],
+  "stageSha256": "cae67995b60b55704f86aa63d12b3e066825ab947405df5b7454177219f34760"
+}

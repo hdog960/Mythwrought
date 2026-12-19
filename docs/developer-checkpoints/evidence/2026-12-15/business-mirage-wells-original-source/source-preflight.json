@@ -1,0 +1,266 @@
+{
+  "canonicalId": "r4:schoolhouse:desert:large:02",
+  "sourceVersion": "750b4d920e67353dde6dc6812eeffa8d753b4ae15ba629fac63fdc8995520313",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "producer": {
+    "path": "src/building-pool/roadmap-d/d1-original-institutions-wave3.mjs",
+    "blob": "bd91da50bdf3cd0a41b826ba259a5d4579191ced",
+    "ref": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+    "export": "ROADMAP_D_WAVE3_BUILDINGS",
+    "versionBasis": "compiled-cells-and-source",
+    "signature": "68945b90e318e4f559971976920e495f71217cf569506fb9c0c6ade67a4dcdcd"
+  },
+  "dependencies": [
+    {
+      "path": "src/building-pool/roadmap-4b/m2-distinctive.mjs",
+      "blob": "4a3bddd06d4d8d91f65279649c7545661c81729d"
+    },
+    {
+      "path": "src/building-pool/roadmap-4b/schema.mjs",
+      "blob": "458c4f4bd580311fd844c6f5aeeccb7212db863a"
+    },
+    {
+      "path": "src/building-pool/unified/placement.mjs",
+      "blob": "c75a7eb796fd4615856fc9bb8e5f3d37f6c38740"
+    }
+  ],
+  "title": "Mirage Wells Great Learning Hall",
+  "authenticated": true,
+  "sourcePayloadSha256": "e819ee7ae3db6435e909f210619eb5a4cf02d543815a0464a48f091dd0b6de58",
+  "compiledOriginals": 1,
+  "archivedGeometryPayloadsRead": 0,
+  "boundedReads": 1,
+  "bytes": 1793579,
+  "canonicalInstitutionPreflight": true,
+  "worldsGenerated": 0,
+  "productionQualified": false,
+  "physicalContract": {
+    "schema": "mythwrought.building-pool.roadmap-4b.v1",
+    "dimensions": [
+      89,
+      20,
+      85
+    ],
+    "foundations": 5713,
+    "orientations": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "surfaceKinds": [
+      "desert"
+    ],
+    "maxFoundationDepth": 4,
+    "maxFoundationCells": 22852,
+    "maxSurfaceRise": 4,
+    "materialsByCell": {
+      "live:stone": 8043,
+      "live:wood": 11942,
+      "pack4:030": 70,
+      "pack4:058": 1,
+      "pack4:059": 1
+    },
+    "materials": [
+      {
+        "ref": "pack4:030",
+        "numericId": 159,
+        "support": "none"
+      },
+      {
+        "ref": "pack4:058",
+        "numericId": 171,
+        "support": "floor"
+      },
+      {
+        "ref": "pack4:059",
+        "numericId": 172,
+        "support": "floor"
+      }
+    ],
+    "entries": [
+      {
+        "kind": "entrance",
+        "at": [
+          39,
+          2,
+          1
+        ],
+        "facing": "north",
+        "plannedClosure": "pack2:020"
+      }
+    ],
+    "publicApproach": [
+      [
+        39,
+        2,
+        1
+      ]
+    ],
+    "roadEntrances": [
+      {
+        "at": [
+          39,
+          2,
+          1
+        ],
+        "facing": "north",
+        "road": true
+      }
+    ],
+    "doors": [
+      {
+        "portalAt": [
+          39,
+          2,
+          1
+        ],
+        "from": "outside",
+        "cells": [
+          [
+            39,
+            2,
+            1
+          ],
+          [
+            39,
+            3,
+            1
+          ]
+        ],
+        "axis": [
+          0,
+          -1
+        ],
+        "yaw": 0,
+        "openOffset": 0.1,
+        "asset": "pack2:020"
+      },
+      {
+        "portalAt": [
+          34,
+          2,
+          18
+        ],
+        "from": "inside",
+        "cells": [
+          [
+            34,
+            2,
+            18
+          ],
+          [
+            34,
+            3,
+            18
+          ]
+        ],
+        "axis": [
+          1,
+          0
+        ],
+        "yaw": 1,
+        "openOffset": 0.1,
+        "asset": "pack2:020"
+      },
+      {
+        "portalAt": [
+          44,
+          2,
+          64
+        ],
+        "from": "inside",
+        "cells": [
+          [
+            44,
+            2,
+            64
+          ],
+          [
+            44,
+            3,
+            64
+          ]
+        ],
+        "axis": [
+          1,
+          0
+        ],
+        "yaw": 1,
+        "openOffset": 0.1,
+        "asset": "pack2:020"
+      }
+    ],
+    "authoredRoofOrientations": false,
+    "authoredSpaces": [
+      {
+        "kind": "classroom",
+        "access": [
+          18,
+          2,
+          18
+        ]
+      },
+      {
+        "kind": "shared-study",
+        "access": [
+          70,
+          2,
+          18
+        ]
+      },
+      {
+        "kind": "teacher-area",
+        "access": [
+          39,
+          2,
+          8
+        ]
+      },
+      {
+        "kind": "stone-geodesy-room",
+        "access": [
+          19,
+          2,
+          68
+        ]
+      },
+      {
+        "kind": "sand-glass-making",
+        "access": [
+          67,
+          2,
+          60
+        ]
+      },
+      {
+        "kind": "star-map-examination",
+        "access": [
+          41,
+          2,
+          41
+        ]
+      },
+      {
+        "kind": "caravan-language-school",
+        "access": [
+          45,
+          2,
+          75
+        ]
+      },
+      {
+        "kind": "oasis-garden-composition",
+        "access": [
+          13,
+          2,
+          44
+        ]
+      }
+    ],
+    "walkable": 5245
+  },
+  "earliestUnprovedGate": "Exact natural Desert Town or City survey with a bearing footprint and connected road",
+  "milliseconds": 502
+}

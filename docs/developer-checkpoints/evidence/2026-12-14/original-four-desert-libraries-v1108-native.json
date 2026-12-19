@@ -1,0 +1,1014 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1775983142,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1775983142:1:2",
+    "classification": "city",
+    "biome": "desert",
+    "center": [
+      1179,
+      11,
+      1925
+    ],
+    "radius": 48,
+    "minY": 4,
+    "maxY": 12,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      259,
+      260,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 4,
+  "results": [
+    {
+      "canonicalId": "r4:library:desert:medium:01",
+      "sourceVersion": "04680505ce95a8994cfb14d5a3e01895e27cb6a309dd891f584aef797cc92cfc",
+      "role": "education",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 21,
+      "indexedRefusals": 12,
+      "refusals": {
+        "unconnected-plot": 3,
+        "plot-surface": 12,
+        "road": 5
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          1148,
+          12,
+          1890
+        ],
+        "turns": 0,
+        "foundations": 922,
+        "stageSha256": "80e666dfa93a8992f3819bc6409b64ea12418478d9e56530e7974587618fb5c1",
+        "mountedEntrances": [
+          {
+            "at": [
+              1160,
+              14,
+              1891
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "collections",
+              "entranceToRoom": 13,
+              "forward": 13,
+              "reverse": 13
+            },
+            {
+              "kind": "reading-room",
+              "entranceToRoom": 13,
+              "forward": 13,
+              "reverse": 13
+            },
+            {
+              "kind": "catalogue",
+              "entranceToRoom": 5,
+              "forward": 5,
+              "reverse": 5
+            },
+            {
+              "kind": "scriptorium",
+              "entranceToRoom": 30,
+              "forward": 30,
+              "reverse": 30
+            },
+            {
+              "kind": "sandstone-indexing",
+              "entranceToRoom": 26,
+              "forward": 26,
+              "reverse": 26
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                1151,
+                15,
+                1891
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1153,
+                15,
+                1891
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1167,
+                15,
+                1891
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1169,
+                15,
+                1891
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1149,
+                15,
+                1896
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1171,
+                15,
+                1896
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1159,
+                14,
+                1892
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                1161,
+                14,
+                1892
+              ],
+              "id": 172
+            }
+          ]
+        }
+      }
+    },
+    {
+      "canonicalId": "r4:library:desert:medium:02",
+      "sourceVersion": "afe2c52baffdc985c685280966eca7dd1ba95edadc5d1c4146440f96408d0d7a",
+      "role": "education",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 4,
+      "indexedRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          1138,
+          12,
+          1898
+        ],
+        "turns": 0,
+        "foundations": 688,
+        "stageSha256": "17e9fb3be8cf7616c9300901d8944a3b1457fd1314f589598066e4a4fdf15ee3",
+        "mountedEntrances": [
+          {
+            "at": [
+              1150,
+              14,
+              1899
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "catalogue",
+              "entranceToRoom": 5,
+              "forward": 5,
+              "reverse": 5
+            },
+            {
+              "kind": "collections",
+              "entranceToRoom": 14,
+              "forward": 14,
+              "reverse": 14
+            },
+            {
+              "kind": "reading-room",
+              "entranceToRoom": 16,
+              "forward": 16,
+              "reverse": 16
+            },
+            {
+              "kind": "copy-room",
+              "entranceToRoom": 23,
+              "forward": 23,
+              "reverse": 23
+            },
+            {
+              "kind": "archive",
+              "entranceToRoom": 30,
+              "forward": 30,
+              "reverse": 30
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                1144,
+                15,
+                1899
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1157,
+                15,
+                1899
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1141,
+                15,
+                1900
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1141,
+                15,
+                1903
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1141,
+                15,
+                1906
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1141,
+                15,
+                1909
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1145,
+                15,
+                1910
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1155,
+                15,
+                1911
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1146,
+                15,
+                1913
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1155,
+                15,
+                1914
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1146,
+                15,
+                1916
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1155,
+                15,
+                1917
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1146,
+                15,
+                1919
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1155,
+                15,
+                1920
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1146,
+                15,
+                1922
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1159,
+                15,
+                1922
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1152,
+                15,
+                1923
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1151,
+                15,
+                1924
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1149,
+                14,
+                1906
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                1159,
+                14,
+                1912
+              ],
+              "id": 172
+            }
+          ]
+        }
+      }
+    },
+    {
+      "canonicalId": "r4:library:desert:medium:03",
+      "sourceVersion": "32b9044999cd082132dcfb29a1b27774094ac70f5b9fa69595dd4cbb5eee0365",
+      "role": "education",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 1010,
+      "indexedRefusals": 955,
+      "refusals": {
+        "surface-rise": 555,
+        "foundation-depth": 274,
+        "plot-surface": 154,
+        "road": 22,
+        "entrance": 1,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          1181,
+          11,
+          1957
+        ],
+        "turns": 1,
+        "foundations": 1011,
+        "stageSha256": "b80a422d484e0cb9554c5913813be75ab21f1a6c80280411a51ddbe0c9cf880c",
+        "mountedEntrances": [
+          {
+            "at": [
+              1214,
+              13,
+              1974
+            ],
+            "facing": "east",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "catalogue",
+              "entranceToRoom": 5,
+              "forward": 5,
+              "reverse": 5
+            },
+            {
+              "kind": "collections",
+              "entranceToRoom": 22,
+              "forward": 22,
+              "reverse": 22
+            },
+            {
+              "kind": "reading-room",
+              "entranceToRoom": 33,
+              "forward": 33,
+              "reverse": 33
+            },
+            {
+              "kind": "archive",
+              "entranceToRoom": 33,
+              "forward": 33,
+              "reverse": 33
+            },
+            {
+              "kind": "manuscript-terrace",
+              "entranceToRoom": 35,
+              "forward": 35,
+              "reverse": 35
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                1213,
+                14,
+                1970
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1210,
+                14,
+                1970
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1208,
+                14,
+                1961
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1208,
+                14,
+                1967
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1206,
+                14,
+                1959
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1203,
+                14,
+                1959
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1201,
+                14,
+                1980
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1201,
+                14,
+                1987
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1201,
+                14,
+                1993
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1199,
+                14,
+                1962
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1199,
+                14,
+                1968
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1197,
+                14,
+                1985
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1195,
+                14,
+                1970
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1194,
+                14,
+                1986
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1192,
+                14,
+                1993
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1191,
+                14,
+                1984
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1191,
+                14,
+                1991
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1189,
+                14,
+                1970
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1186,
+                14,
+                1964
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1186,
+                14,
+                1980
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1186,
+                14,
+                1986
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1183,
+                14,
+                1964
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1182,
+                14,
+                1968
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1182,
+                14,
+                1974
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1182,
+                14,
+                1980
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1182,
+                14,
+                1986
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1201,
+                13,
+                1971
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                1194,
+                13,
+                1992
+              ],
+              "id": 172
+            }
+          ]
+        }
+      }
+    },
+    {
+      "canonicalId": "r4:library:desert:medium:04",
+      "sourceVersion": "b9335b98608840b38ba8324ca7152bca5aba92c59fc8e769e200c9742b3df520",
+      "role": "education",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 3472,
+      "indexedRefusals": 3341,
+      "refusals": {
+        "surface-rise": 1086,
+        "foundation-depth": 1502,
+        "plot-surface": 868,
+        "entrance": 6,
+        "road": 6,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          1130,
+          12,
+          1879
+        ],
+        "turns": 0,
+        "foundations": 1437,
+        "stageSha256": "9d74fe9b6149624b0d25ffcba809630ce36294123134a593b1593c85b30f2669",
+        "mountedEntrances": [
+          {
+            "at": [
+              1150,
+              14,
+              1880
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "catalogue",
+              "entranceToRoom": 5,
+              "forward": 5,
+              "reverse": 5
+            },
+            {
+              "kind": "collections",
+              "entranceToRoom": 24,
+              "forward": 24,
+              "reverse": 24
+            },
+            {
+              "kind": "reading-room",
+              "entranceToRoom": 28,
+              "forward": 28,
+              "reverse": 28
+            },
+            {
+              "kind": "archive",
+              "entranceToRoom": 40,
+              "forward": 40,
+              "reverse": 40
+            },
+            {
+              "kind": "scribe-gallery",
+              "entranceToRoom": 42,
+              "forward": 42,
+              "reverse": 42
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                1147,
+                15,
+                1882
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1147,
+                15,
+                1885
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1136,
+                15,
+                1887
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1142,
+                15,
+                1887
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1156,
+                15,
+                1887
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1162,
+                15,
+                1887
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1168,
+                15,
+                1887
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1168,
+                15,
+                1890
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1134,
+                15,
+                1893
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1154,
+                15,
+                1893
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1134,
+                15,
+                1895
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1156,
+                15,
+                1896
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1134,
+                15,
+                1898
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1157,
+                15,
+                1899
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1134,
+                15,
+                1901
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1157,
+                15,
+                1902
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1134,
+                15,
+                1904
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1156,
+                15,
+                1905
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1134,
+                15,
+                1907
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1154,
+                15,
+                1907
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1168,
+                15,
+                1909
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1168,
+                15,
+                1912
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1137,
+                15,
+                1914
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1143,
+                15,
+                1914
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1149,
+                15,
+                1914
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1155,
+                15,
+                1914
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1161,
+                15,
+                1914
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1167,
+                15,
+                1914
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1144,
+                14,
+                1895
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                1142,
+                14,
+                1906
+              ],
+              "id": 172
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 412106
+}

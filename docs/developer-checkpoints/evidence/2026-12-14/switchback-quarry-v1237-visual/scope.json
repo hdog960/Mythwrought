@@ -1,0 +1,84 @@
+{
+  "schema": "mythwrought.switchback-quarry-visual-candidate.v1",
+  "pendingCanonicalReview": true,
+  "productionQualified": false,
+  "wholeSettlementQualified": false,
+  "physicalIPhoneVerified": false,
+  "visualReviewVerified": false,
+  "runtime": {
+    "build": "20261214-v1237",
+    "release": "20261214-native-ground-granary-rc1",
+    "manifestSha256": "6a1638b40497f2a29f28c6947f1a1b4add73656653404c9b84a9e902d49d1378"
+  },
+  "attempt": {
+    "number": 1,
+    "exitCode": 0,
+    "elapsedMilliseconds": 154680,
+    "runner": "964670ce",
+    "stdoutBytes": 0,
+    "stderrBytes": 0
+  },
+  "nativePlanSha256": "a889f00a0731b61029d883a28444babc635bf89f76481134bdb13d5e49298065",
+  "firstPaidRecordSha256": "5474973548f0143aee06f95123ff4b547c77501a9b474b7fb51c61a45c12e3b7",
+  "exactCaptureLedgerSha256": "016669d78d58af8f00f6c36aac0053bbcd8a4b62a251d1c4f930fd075a0e5b43",
+  "subject": {
+    "site": "civ:surface-v1:1518278573:-1:0",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120",
+    "canonicalId": "r1:farm-barn:mountain:medium:001",
+    "sourceVersion": "2a828ac5b52347cdf357328fe1a2d8103c051ce570066199a4aae4445e4dae1f",
+    "turns": 0
+  },
+  "report": {
+    "path": "original-switchback-quarry-v1237-visual-attempt-01.json.gz",
+    "sha256": "c82040e7fd927c02be2c088b9866bf3184aec93761f6152193345e379eb6e8e1",
+    "uncompressedSha256": "6018ad04d12145e181285cdc2b8d26f26affc6c89ee666e2d3f681ad1534a151"
+  },
+  "viewport": {
+    "width": 932,
+    "height": 430
+  },
+  "captures": [
+    {
+      "id": "exterior-road",
+      "filename": "exterior-road.png",
+      "sha256": "acca066500b38572055eee226c0f095c1746cecdc4d9cdf23d40262fa3700478",
+      "bytes": 376402
+    },
+    {
+      "id": "exterior-front",
+      "filename": "exterior-front.png",
+      "sha256": "a1c2ab876594bc1f5f078f06cf60c6b563f4ac00a7edd0e457b9d67fc3c911b3",
+      "bytes": 287467
+    },
+    {
+      "id": "west-cart-depot",
+      "filename": "west-cart-depot.png",
+      "sha256": "03e9d3cee992be458c0bdb49ad63b773582149dbf2ed8e3415fe03ebe1eb76c1",
+      "bytes": 496167
+    },
+    {
+      "id": "east-cart-depot",
+      "filename": "east-cart-depot.png",
+      "sha256": "6e7d723f4e705305dbbedb89fc56709b6f4d4c7752e8c0129b4da7d8e9b2b089",
+      "bytes": 534757
+    },
+    {
+      "id": "grain-drying",
+      "filename": "grain-drying.png",
+      "sha256": "58412869a93056589bcf3c847767a6b49aa20e113d8b978ff467a25764cf325d",
+      "bytes": 483035
+    },
+    {
+      "id": "repair-and-packing",
+      "filename": "repair-and-packing.png",
+      "sha256": "991f1483bdb9fbf11420bcabcd94694fcf8c24d3ec02af9e7a2a8b1eb247041f",
+      "bytes": 544169
+    }
+  ],
+  "observations": [
+    "The paved camera frames the roof and upper facade.",
+    "The wider exterior appears to lose part of the lower-right facade at its current view distance.",
+    "An original roaming sheep crosses the foreground of the grain-drying view. Both bundles remain partly visible."
+  ]
+}

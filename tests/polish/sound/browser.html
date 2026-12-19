@@ -1,0 +1,95 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Isolated SOUND DEV Web Audio qualification</title>
+<button id="gesture">Run trusted gesture scenario</button>
+<pre id="result">Starting offline checks</pre>
+<script type="module">
+import {createSoundBus} from '../../../src/polish/sound/bus.mjs';
+import {createSoundBank} from '../../../src/polish/sound/bank.mjs';
+import {createSoundEvent,soundFromEdit} from '../../../src/polish/sound/events.mjs';
+import {createOneShotMixer,MAX_VOICES} from '../../../src/polish/sound/mixer.mjs';
+const output=document.querySelector('#result'), button=document.querySelector('#gesture');
+const result={offline:[],gesture:null};
+const show=()=>{output.textContent=JSON.stringify(result,null,2);};
+const check=(condition,message)=>{if(!condition)throw new Error(message);};
+const at=[0,0,0];
+const event=(id,kind='break')=>createSoundEvent({id,kind,at,material:'stone',confirmed:true});
+// The offline renderer has no gesture/resume lifecycle. This fixture-only facade
+// supplies that boundary while every buffer, source, gain and sample is real Web Audio.
+async function offline(rate,muted){
+  const renderer=new OfflineAudioContext(1,rate,rate);
+  const context={state:'running',currentTime:0,destination:renderer.destination,
+    createGain:()=>renderer.createGain(),createBuffer:(...a)=>renderer.createBuffer(...a),
+    createBufferSource:()=>renderer.createBufferSource(),resume:async()=>{},suspend:async()=>{},
+    addEventListener(){},removeEventListener(){}};
+  const bus=createSoundBus({context}),mixer=createOneShotMixer({context,bus});
+  check(mixer.play(event('pre'),at)==='inactive','pre-unlock cue');
+  check(await bus.unlockFromGesture(true),'fixture unlock');
+  bus.setRoute('sfx',{gain:1,muted});
+  for(let i=0;i<MAX_VOICES;i++)check(mixer.play(event('mix'+i),at)==='played','voice start');
+  check(mixer.play(event('overflow'),at)==='capacity','voice cap');
+  check(mixer.play(event('mix0'),at)==='duplicate','dedupe');
+  const buffer=await renderer.startRendering(),pcm=buffer.getChannelData(0);
+  let peak=0,tail=0;
+  for(let i=0;i<pcm.length;i++){
+    check(Number.isFinite(pcm[i]),'nonfinite mixed sample');
+    peak=Math.max(peak,Math.abs(pcm[i]));
+    if(i>=rate/2)tail=Math.max(tail,Math.abs(pcm[i]));
+  }
+  check(muted?peak===0:peak>0&&peak<.5,'mix peak/mute');
+  check(tail===0,'nonzero tail');
+  mixer.dispose();bus.dispose();
+  result.offline.push({rate,muted,peak,tail,samples:pcm.length});show();
+}
+async function allCues(){
+  const rate=48000,bank=createSoundBank(),stride=rate/3;
+  const renderer=new OfflineAudioContext(1,stride*bank.size,rate);
+  let i=0;
+  for(const cue of bank.entries()){
+    const buffer=renderer.createBuffer(1,cue.pcm.length,cue.sampleRate);
+    buffer.copyToChannel(cue.pcm,0);
+    const source=renderer.createBufferSource();source.buffer=buffer;
+    source.connect(renderer.destination);source.start(i++/3);
+  }
+  const pcm=(await renderer.startRendering()).getChannelData(0);
+  let peak=0;
+  for(let j=0;j<i;j++){
+    let cuePeak=0;
+    for(let k=j*stride;k<(j+1)*stride;k++){
+      check(Number.isFinite(pcm[k]),'nonfinite bank sample');cuePeak=Math.max(cuePeak,Math.abs(pcm[k]));
+    }
+    check(cuePeak>0&&cuePeak<1,'silent or clipped cue');peak=Math.max(peak,cuePeak);
+  }
+  result.bank={rate,cues:i,peak,samples:pcm.length};show();
+}
+try{
+  await offline(44100,false);await offline(48000,false);await offline(48000,true);await allCues();
+  result.offlinePassed=true;show();
+}catch(e){result.error=String(e);show();}
+// Create the real context outside the trusted handler. Only the handler unlocks it.
+let context,bus,mixer;
+try{
+  context=new AudioContext();bus=createSoundBus({context});mixer=createOneShotMixer({context,bus});
+  check(!bus.active(),'initial bus activity');
+  check(mixer.play(event('before'),at)==='inactive','initial playback');
+  button.onclick=async e=>{
+    if(!e.isTrusted)return;
+    button.disabled=true;
+    try{
+      check(await bus.unlockFromGesture(e.isTrusted),'real gesture unlock');
+      check(context.state==='running','context running');
+      check(mixer.play(soundFromEdit({id:'rejected',result:{ok:false}}),at)==='invalid','rejected edit');
+      check(mixer.play(event('real'),at)==='played','real source start');
+      check(await bus.suspend(),'host suspend');
+      check(!bus.active()&&mixer.stats().voices===0,'suspend clears voices');
+      check(mixer.play(event('paused'),at)==='inactive','paused playback');
+      check(await bus.unlockFromGesture(false)===false,'untrusted unlock');
+      mixer.dispose();bus.dispose();
+      check(context.state!=='closed','host context ownership');
+      await context.close();result.gesture='PASS';
+    }catch(error){result.gesture=String(error);}
+    finally{mixer?.dispose();bus?.dispose();if(context?.state!=='closed')await context?.close();show();}
+  };
+  result.ready=true;show();
+}catch(e){result.gesture=String(e);show();}
+</script>

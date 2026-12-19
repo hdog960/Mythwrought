@@ -1,0 +1,656 @@
+{
+  "scope": "Native building evidence from authenticated batches",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "originalIndexSha256": "d5d44171a3edef432b8e5251467eaa7170f20edadde04fc189f3d63e9176fd86",
+  "category": "market-square",
+  "originals": 60,
+  "checked": 60,
+  "geometryReads": 0,
+  "nativeCompatible": 14,
+  "workdays": 12,
+  "namedStalls": 25,
+  "unchecked": [],
+  "failures": {
+    "native-roof-alignment": 45,
+    "native-bearing-and-materials": 1
+  },
+  "batches": [
+    {
+      "file": "original-regional-market-vendors-v1038-native.json",
+      "sha256": "f719446a34e2a2dcc20d7f3dcd333ebfad928530957ee664eb7a6ad78a849084",
+      "geometryReads": 7,
+      "milliseconds": 10664
+    },
+    {
+      "file": "original-six-regional-market-stalls-v1046-native.json.gz",
+      "sha256": "e170bb4e4919639144845d0def76a040f26424912d25f195e888a986ccc91ce9",
+      "geometryReads": 6,
+      "milliseconds": 35094
+    },
+    {
+      "file": "original-twenty-northern-markets-v1046-native.json.gz",
+      "sha256": "cdb352c4593c39045379b90c2f3cbc822cb78c9ad1297407bb78acc120a1a482",
+      "geometryReads": 20,
+      "milliseconds": 36102
+    },
+    {
+      "file": "original-twenty-two-regional-markets-v1048-native.json.gz",
+      "sha256": "e06a160fb6342b04401d9b858c86e7732152ac59263ccea0e5c7d3df148cd470",
+      "geometryReads": 22,
+      "milliseconds": 35473
+    },
+    {
+      "file": "original-five-temperate-markets-v1048-native.json.gz",
+      "sha256": "d97e8e3179992a88d678d699b24485bbbb1e0b1333ca24e304e11b74f996d0e4",
+      "geometryReads": 5,
+      "milliseconds": 11188
+    }
+  ],
+  "results": [
+    {
+      "canonicalId": "r2:market-square:enchanted-forest:small:03",
+      "sourceVersion": "541ed1eab60457798e67aaf09781937bd0f6f2787623cc12618181cbe992a077",
+      "state": "native-compatible",
+      "hasWorkday": true,
+      "stalls": [],
+      "evidence": "original-regional-market-vendors-v1038-native.json"
+    },
+    {
+      "canonicalId": "r2:market-square:snow:small:04",
+      "sourceVersion": "97246ac95611986b24c16f94ead61bf35d985f673b13522befd4eea1478c7b44",
+      "state": "native-compatible",
+      "hasWorkday": true,
+      "stalls": [],
+      "evidence": "original-regional-market-vendors-v1038-native.json"
+    },
+    {
+      "canonicalId": "r2:market-square:desert:large:03",
+      "sourceVersion": "13aaea4fa2acf070720c84cdbad9f95ea3ecc95bbdf93cfc126329a8179875e2",
+      "state": "native-compatible",
+      "hasWorkday": true,
+      "stalls": [],
+      "evidence": "original-regional-market-vendors-v1038-native.json"
+    },
+    {
+      "canonicalId": "r2:market-square:desert:medium:04",
+      "sourceVersion": "24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38",
+      "state": "native-compatible",
+      "hasWorkday": true,
+      "stalls": [],
+      "evidence": "original-regional-market-vendors-v1038-native.json"
+    },
+    {
+      "canonicalId": "r2:market-square:snow:large:02",
+      "sourceVersion": "a145dd61d3e10a478f535be6d22df6f7cb598bfd2cfcbdab1a629b8d75235abf",
+      "state": "native-compatible",
+      "hasWorkday": true,
+      "stalls": [],
+      "evidence": "original-regional-market-vendors-v1038-native.json"
+    },
+    {
+      "canonicalId": "r2:market-square:snow:medium:03",
+      "sourceVersion": "acef2bdb3b446549fa3998011189e14d7066c43c59b81e81fedb62169f8d572e",
+      "state": "native-compatible",
+      "hasWorkday": true,
+      "stalls": [],
+      "evidence": "original-regional-market-vendors-v1038-native.json"
+    },
+    {
+      "canonicalId": "r2:market-square:temperate:large:04",
+      "sourceVersion": "069eccd89af991455fe0f6c986ef65eefa413645f45b0be46ab32a9138cfe915",
+      "state": "native-compatible",
+      "hasWorkday": true,
+      "stalls": [],
+      "evidence": "original-regional-market-vendors-v1038-native.json"
+    },
+    {
+      "canonicalId": "r2:market-square:desert:medium:01",
+      "sourceVersion": "77b3b2fb87beb4cbf1cf526305cc6935bee0d371e452eb78e9a63346840229ef",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "No joint Pack 3 and receiving section alignment",
+      "evidence": "original-six-regional-market-stalls-v1046-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:enchanted-forest:medium:01",
+      "sourceVersion": "4c1b6ca2c53eab11df91c23953c38342ab3d503193277f5dfd65a08aa11212e9",
+      "state": "native-compatible",
+      "hasWorkday": true,
+      "stalls": [
+        "mushrooms",
+        "berries",
+        "fae-inks",
+        "living-fiber",
+        "root-dyes",
+        "forest-craft"
+      ],
+      "evidence": "original-six-regional-market-stalls-v1046-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:mountain:medium:01",
+      "sourceVersion": "e0cab7bbb2e597132777d6a1ff1d398503c0331f5156247aeab0d6c8a996b8e5",
+      "state": "native-compatible",
+      "hasWorkday": true,
+      "stalls": [
+        "cliff-ore",
+        "cliff-wool",
+        "mountain-provisions",
+        "mineral-trader",
+        "ridge-scribe"
+      ],
+      "evidence": "original-six-regional-market-stalls-v1046-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:mountain:small:02",
+      "sourceVersion": "3fb5657f941f4237728f96d316316fcecd8dbc6b7e4e58d43c114cc2cbbed0b9",
+      "state": "native-compatible",
+      "hasWorkday": true,
+      "stalls": [
+        "ore",
+        "wool",
+        "herbs",
+        "traveler"
+      ],
+      "evidence": "original-six-regional-market-stalls-v1046-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:snow:medium:01",
+      "sourceVersion": "25d9fea5d2a6aebfe58ed136b7aa324b28fcb8df4d55bc05d6dafdc137be5aaa",
+      "state": "native-compatible",
+      "hasWorkday": true,
+      "stalls": [
+        "west-fish",
+        "east-wool",
+        "west-coal",
+        "east-winterwear"
+      ],
+      "evidence": "original-six-regional-market-stalls-v1046-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:snow:small:01",
+      "sourceVersion": "262f2800253f977890e0d7b2f4480852ccc99bd5ebf2dbdd7585b438746d4bce",
+      "state": "native-compatible",
+      "hasWorkday": false,
+      "stalls": [],
+      "workdayRefusal": "Original rooms and fixtures do not identify both public and staff areas",
+      "evidence": "original-six-regional-market-stalls-v1046-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:mountain:large:04",
+      "sourceVersion": "b1aa6543d2de6a6cc77f97f51fb41e2f70a99e245031bd02772a9591ed8c602f",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-northern-markets-v1046-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:mountain:medium:02",
+      "sourceVersion": "23d7546c5fd6ca891dcd9e74dcb60d97742098b8ba0924feac20839ebfb3f023",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-northern-markets-v1046-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:mountain:medium:03",
+      "sourceVersion": "cf2a8ab046b91b5bec96ab4e79cd0ce70c5fa868c5b5c9ac54e1998bcdc32984",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-northern-markets-v1046-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:mountain:medium:04",
+      "sourceVersion": "febcb197a27e9a54c8496b447e51bd09ae9d1cf631e0b16cec7b184f6e54c2e0",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-northern-markets-v1046-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:mountain:small:01",
+      "sourceVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "No joint Pack 3 and receiving section alignment",
+      "evidence": "original-twenty-northern-markets-v1046-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:mountain:small:03",
+      "sourceVersion": "8c8b325d66cc8b02089b3fbcd4b0b6120b86c7d7b7bbc50d6cda5914c1b676cb",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-northern-markets-v1046-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:mountain:small:04",
+      "sourceVersion": "8c6dbfe4dfccb79c5905f8ca4203aa7c69ce92dd3ce039458764e20e6a1e548a",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-northern-markets-v1046-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:snow:large:01",
+      "sourceVersion": "3120f2e9b960dd21ee5c6edae1bb3921c39532f65cf8c7c6ead8977e06918a5d",
+      "state": "native-compatible",
+      "hasWorkday": false,
+      "stalls": [],
+      "workdayRefusal": "Original rooms and fixtures do not identify both public and staff areas",
+      "evidence": "original-twenty-northern-markets-v1046-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:snow:large:03",
+      "sourceVersion": "4a210d9b1c07803a78cd8aeeea296949edb6f8b2f340114bca1068d291fe96f2",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-northern-markets-v1046-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:snow:large:04",
+      "sourceVersion": "56736dbad4343d3a7181c7c5ac2e3daf879deb20e3aaffa757bd308e622c0db2",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 overlay placement limit",
+      "evidence": "original-twenty-northern-markets-v1046-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:snow:medium:02",
+      "sourceVersion": "ac10b8463e8ab62d719f7618ad8f82e497306c3c9132b4b0b0ca3749896565ed",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-northern-markets-v1046-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:snow:medium:04",
+      "sourceVersion": "20fad9f6301a717cebfa29b46dff2130f410667d138806cab52d2a9e1f9bc717",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-northern-markets-v1046-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:snow:small:02",
+      "sourceVersion": "54ddba54a7704af16dd4ed9e4b444c0decbeeb545adcfe9f13947e1d5686a642",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-northern-markets-v1046-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:snow:small:03",
+      "sourceVersion": "5893657c6d1ce98e76ead66bca6d9e1ded9c512209e8226cc2f1d14a0d0cca93",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-northern-markets-v1046-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:temperate:large:01",
+      "sourceVersion": "2d7b4585afa01aab721069d9016f8049e575db54033c0e22e6e1ca9ebccf72e4",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "No joint Pack 3 and receiving section alignment",
+      "evidence": "original-twenty-northern-markets-v1046-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:temperate:large:02",
+      "sourceVersion": "6da2d9ce51f32719aa3a43b712a7dc5b1298fba0b6101a814904056f35a85b73",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-northern-markets-v1046-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:temperate:large:03",
+      "sourceVersion": "0d687e96286571376dae457cd9b6c1ffa4e3d2873d285509e30faef0e3642520",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-northern-markets-v1046-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:temperate:medium:01",
+      "sourceVersion": "5f891474ed192c25902658d6bccde1d42ec59ab5a049a79e0f640834140e4008",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "No joint Pack 3 and receiving section alignment",
+      "evidence": "original-twenty-northern-markets-v1046-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:temperate:medium:02",
+      "sourceVersion": "bda7ef98166a8f864ac210c57cb4196048a799c6d2c10e5c727eb1ca96d80cb6",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-northern-markets-v1046-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:temperate:medium:03",
+      "sourceVersion": "b5468e2b6fa418203fcc23421d35997fd2525fa14195462f9bf0ef3aa3ca5b67",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-northern-markets-v1046-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:desert:large:01",
+      "sourceVersion": "079aae7a3b3154a090e411e8a2a84f9796178375a5a632de79fa90b41fa91fa5",
+      "state": "native-compatible",
+      "hasWorkday": true,
+      "stalls": [
+        "west-salt",
+        "east-textiles",
+        "west-grain",
+        "east-pottery",
+        "north-scrolls",
+        "north-metals"
+      ],
+      "evidence": "original-twenty-two-regional-markets-v1048-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:desert:large:02",
+      "sourceVersion": "7186dea54c5559e5668018e668852a165d5d4b7045ded596e0ee69cceef53a41",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-two-regional-markets-v1048-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:desert:large:04",
+      "sourceVersion": "54dc83c04b65a14bc2cb102ff8d75ca6547a1052ecfcdc8f704585d4b19a715c",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-two-regional-markets-v1048-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:desert:medium:02",
+      "sourceVersion": "57f7164a514baa9e1b4914d4fbfcf5a126527d19c66d97b32429084b2d7de514",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-two-regional-markets-v1048-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:desert:medium:03",
+      "sourceVersion": "16f2d89d85aa48f41d4f233c306717e4a3102e1a0e49243151221f23f7a3bb03",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-two-regional-markets-v1048-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:desert:small:01",
+      "sourceVersion": "f05b428e725a3108f12e516a96ef7928638958fea007325636516edc0a6ee45e",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-two-regional-markets-v1048-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:desert:small:02",
+      "sourceVersion": "45bf8c749746a66a0b6916565b07e1605deade7e208611eade6627c330ce431c",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-two-regional-markets-v1048-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:desert:small:03",
+      "sourceVersion": "cdfb3cff082e4d3dfeb42d9772abf226bdfb97c311b930dd16849cd1e7406cb8",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-two-regional-markets-v1048-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:desert:small:04",
+      "sourceVersion": "981a41dd26d073a5f2c413e736e57cda7956f24751fb3fada8f5fcf95cab4fc8",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-two-regional-markets-v1048-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:enchanted-forest:large:01",
+      "sourceVersion": "773ea5a02a824d3b40d54767d4c30efdd859be8318b16368edda03c5a8edb620",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-two-regional-markets-v1048-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:enchanted-forest:large:02",
+      "sourceVersion": "0abfc04a3969549850d40bd3f6f2d77ba68cef27c002a07b37225abddd9356cf",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-two-regional-markets-v1048-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:enchanted-forest:large:03",
+      "sourceVersion": "1774617b10becdfb84ca732d826bdf1910db1d44d279bec17fd9b626c6cf61a1",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-two-regional-markets-v1048-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:enchanted-forest:large:04",
+      "sourceVersion": "19b28078d9b66ee1fc69e3a6d924033d10c71366ef4daf7502b36bdad2592a1c",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-two-regional-markets-v1048-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:enchanted-forest:medium:02",
+      "sourceVersion": "4f91e00d215315b991b99cfea0bade7aa614536e4a4d40c5a17faedc5d55ffa1",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-two-regional-markets-v1048-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:enchanted-forest:medium:03",
+      "sourceVersion": "b493eded6467dde0e2c429f2c8416fda854452742d0465a6924a4ecc592ee868",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-two-regional-markets-v1048-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:enchanted-forest:medium:04",
+      "sourceVersion": "4d0a769e1b4c63388f581168368fc5262c411df965ad07f5db3d8cb16e698a1e",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-two-regional-markets-v1048-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:enchanted-forest:small:01",
+      "sourceVersion": "0eb30bc3c3bbd77111b16f6399c657c7db7e12111925e0bd596f7c593efd26ec",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-two-regional-markets-v1048-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:enchanted-forest:small:02",
+      "sourceVersion": "fe6b14c1f9b874b701e6127049346b7ff4b9f31c621a2b4dc226535449f306ab",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-two-regional-markets-v1048-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:enchanted-forest:small:04",
+      "sourceVersion": "e5a41d2434997cee8a6d53e050867d8543ddec7e971c5fc2bf6d1f3fb16b0a9d",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-two-regional-markets-v1048-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:mountain:large:01",
+      "sourceVersion": "fd4513bfbce80d2d160febc1b0c7296d7cb28ec2bb308a77f6aa829e9be6753c",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-two-regional-markets-v1048-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:mountain:large:02",
+      "sourceVersion": "f2f0ed821d77cca7493c87dda9cd898fc6fa4287072f8007e2a4b4380c7bb6c4",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-two-regional-markets-v1048-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:mountain:large:03",
+      "sourceVersion": "357e2a661550d8bd6013fc6daaaee376756fca0f97cb3ea1443fd1af6d0ebbf9",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-twenty-two-regional-markets-v1048-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:temperate:medium:04",
+      "sourceVersion": "ce80570dc7b5fbd226e14c5dc5af4ce4cf7d5ac0a61cb0d11c401563df307599",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-five-temperate-markets-v1048-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:temperate:small:01",
+      "sourceVersion": "377843299ad02ae139313859981f6cb1220cc374cbbdb6e815e8d6881a760475",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-bearing-and-materials",
+      "reason": "Missing certified structural mount at 14,25,25",
+      "evidence": "original-five-temperate-markets-v1048-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:temperate:small:02",
+      "sourceVersion": "0dadbdf98cd1b5ab04881ea8b25b3570d4a2cbda0541b19074d7d295c090d708",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-five-temperate-markets-v1048-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:temperate:small:03",
+      "sourceVersion": "9d9cf67dfc56608b30ab9966a7a728aa93565c4cae14411e85237a4a8430cdfa",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-five-temperate-markets-v1048-native.json.gz"
+    },
+    {
+      "canonicalId": "r2:market-square:temperate:small:04",
+      "sourceVersion": "482096448fef8fffccb2d8fbb9cd8f88166ca5a5182b4687569c15f49f3d177c",
+      "state": "exception",
+      "hasWorkday": false,
+      "stalls": [],
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments",
+      "evidence": "original-five-temperate-markets-v1048-native.json.gz"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+--- a/tests/duplicative-rpg-v93-reading-stock-browser.mjs
++++ b/tests/duplicative-rpg-v93-reading-stock-browser.mjs
+@@ -142,8 +142,9 @@
+   context = await chromium.launchPersistentContext(targetPath, {executablePath, offline: true,
+     viewport: {width: 844, height: 390}, isMobile: true, hasTouch: true});
+   assert.ok(!report.failure, report.failure);
+-  page = context.pages()[0] ?? await context.newPage();
++  page = await context.newPage();
+   await Promise.all(context.pages().filter(tab => tab !== page).map(tab => tab.close()));
++  await context.setOffline(true);
+   page.setDefaultTimeout(120000);
+   page.on('pageerror', error => report.errors.push(error.message));
+   page.on('crash', () => report.errors.push('Browser renderer crashed'));
+@@ -156,7 +157,17 @@
+   });
+   const cdp = await context.newCDPSession(page);
+   const version = await cdp.send('Browser.getVersion');
+-  await cdp.detach();
++  await cdp.send('Network.enable');
++  assert.equal(await page.evaluate(() => navigator.onLine), false, 'New stock tab must report disconnected before boot');
++  await cdp.send('Network.setBypassServiceWorker', {bypass: true});
++  const probe = new URL('nonblock-stage-assets.json?cold-network-probe=1', origin).href;
++  const transportError = await page.goto(probe, {timeout: 10000, waitUntil: 'domcontentloaded'})
++    .then(() => null, error => error.message.split('\n')[0]);
++  await cdp.send('Network.setBypassServiceWorker', {bypass: false});
++  report.coldTransport ??= [];
++  report.coldTransport.push({stage: report.stage, networkError: transportError, initiallyOnline: false});
++  await save();
++  assert.match(transportError ?? '', /net::ERR_INTERNET_DISCONNECTED/);
+   const response = await page.goto(url, {waitUntil: 'domcontentloaded'});
+   assert.ok(response?.fromServiceWorker());
+   assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), release);

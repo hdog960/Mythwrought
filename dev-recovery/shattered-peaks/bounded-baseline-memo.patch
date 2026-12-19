@@ -1,0 +1,144 @@
+diff --git a/src/manual-biomes/profile-world.mjs b/src/manual-biomes/profile-world.mjs
+index f6995114cf4ea2cbca46ed3e9adae7a4139aa4bd..74a74e0dd627bf0f13e46f9c73ff2a78dccaefbb 100644
+--- a/src/manual-biomes/profile-world.mjs
++++ b/src/manual-biomes/profile-world.mjs
+@@ -18,7 +18,7 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
+   VEILREACH_V1_GENERATOR,WORLD_ASCENSION_GENERATOR,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
+ import {createAscensionColumnReader} from '../world-ascension/surface-columns.mjs';
+ import {initialAscensionEntrance} from '../world-ascension/underworld-entrance.mjs';
+-import {createAscensionPeaks} from '../world-ascension/shattered-peaks-source.mjs';
++import {createAscensionPeaks,createPeaksBaselineReader} from '../world-ascension/shattered-peaks-source.mjs';
+ import {M8_MOUNTAIN_GENERATOR,planMountainV8RegisteredTerrain} from './mountain-v8-runtime-terrain.mjs';
+ import {mountainV8ConifersForChunk,MOUNTAIN_V8_PINE} from './mountain-v8-runtime-conifers.mjs';
+ import {MOUNTAIN_V8_MATERIAL as M,isMountainV8Material} from './mountain-v8-materials.mjs';
+@@ -121,6 +121,7 @@ export class FourRegionWorld extends VoxelWorld{
+   #upperSource;
+   #ascensionEntrance;
+   #ascensionPeaks;
++  #peaksRaw;
+   constructor(seed,profile=fourRegionProfile(seed),{maxCachedColumns=MAX_COLUMNS,experimentalEnchantedTrees=false}={}){
+     super(seed);
+     const identity=validateFourRegionProfile(profile,seed);
+@@ -156,7 +157,8 @@ export class FourRegionWorld extends VoxelWorld{
+     if(ascension){
+       this._columnPlan=createAscensionColumnReader(this,terrainHeight);
+       this.#ascensionEntrance=initialAscensionEntrance(this,this._snowSource.raw);
+-      this.#ascensionPeaks=createAscensionPeaks(this,(x,y,z)=>this.#groundNatural(x,y,z),this.#upperSource,this.#ascensionEntrance);
++      this.#peaksRaw=createPeaksBaselineReader((x,y,z)=>super.naturalAndLandmarkBlock(x,y,z));
++      this.#ascensionPeaks=createAscensionPeaks(this,(x,y,z)=>this.#groundNatural(x,y,z),this.#upperSource,this.#ascensionEntrance,this.#peaksRaw);
+       this.naturalDepthOpening=(x,z)=>this.#ascensionEntrance?.opensAt(x,z)||
+         this.environmentCaves.get(x,LEGACY_WORLD_MIN_Y,z)===BLOCK.AIR&&
+         this.environmentCaves.get(x,LEGACY_WORLD_MIN_Y-1,z)===BLOCK.AIR;
+@@ -169,7 +171,7 @@ export class FourRegionWorld extends VoxelWorld{
+     if(environmentalProfile(this.profile.generator)){
+       const region=v6BiomeAt(x,z,this.seed);
+       if(usesMountainV8Terrain(this.profile.generator)&&region?.name==='mountain'&&region.weight>=.82){
+-        const raw=(a,b,c)=>super.naturalAndLandmarkBlock(a,b,c);
++        const raw=this.#peaksRaw??((a,b,c)=>super.naturalAndLandmarkBlock(a,b,c));
+         lookup=planMountainV8RegisteredTerrain(x,z,this.seed,raw,(a,b,c)=>
+           this.environmentCaves.get(a,b,c)!==undefined||raw(a,b,c)!==baseBlock(a,b,c,this.seed),
+           ()=>planEnvironmentalColumn(x,z,this.seed,(a,b,c)=>this._environmentBaseline(a,b,c),region,{experimentalEnchantedTrees:this.enchantedTreesEnabled}));
+@@ -309,7 +311,7 @@ export class FourRegionWorld extends VoxelWorld{
+     const cx=chunkCoord(x),cz=chunkCoord(z),key=cx+','+cz;
+     let cells=this._mountainV8ConiferChunks.get(key);
+     if(!cells){
+-      const raw=(a,b,c)=>super.naturalAndLandmarkBlock(a,b,c);
++      const raw=this.#peaksRaw??((a,b,c)=>super.naturalAndLandmarkBlock(a,b,c));
+       cells=mountainV8ConifersForChunk(cx,cz,this.seed,{
+         readOriginal:raw,
+         protectedAt:(a,b,c)=>this.environmentCaves.get(a,b,c)!==undefined||raw(a,b,c)!==baseBlock(a,b,c,this.seed),
+@@ -336,7 +338,7 @@ export class FourRegionWorld extends VoxelWorld{
+     if(this.#ascensionEntrance?.cutsAt(x,y,z))return BLOCK.AIR;
+     const cave=this.environmentCaves?.get(x,y,z);
+     if(cave!==undefined)return cave;
+-    const base=super.naturalAndLandmarkBlock(x,y,z);
++    const base=this.#peaksRaw?.(x,y,z)??super.naturalAndLandmarkBlock(x,y,z);
+     // Critical collision/mesh fast path: deep sections never scan a surface
+     // column. Only natural topsoil and potentially raised shelves are sampled.
+     if(![x,y,z].every(Number.isInteger)||y<LEGACY_WORLD_MIN_Y||
+diff --git a/src/manual-biomes/shattered-peaks-basal.mjs b/src/manual-biomes/shattered-peaks-basal.mjs
+index 916c1e06e1d41e7b117d6f8b01fd208b6b80ea27..01877d60ab2a4bd74c754671ea0246b83bbd6f72 100644
+--- a/src/manual-biomes/shattered-peaks-basal.mjs
++++ b/src/manual-biomes/shattered-peaks-basal.mjs
+@@ -11,13 +11,14 @@ const isTerrain=id=>mountainV8Material(id)?.terrain===true;
+ const support=id=>isTerrain(id)||[BLOCK.STONE,BLOCK.DIRT,BLOCK.GRASS].includes(id);
+ const coord=(x,z)=>Number.isSafeInteger(x)&&Number.isSafeInteger(z)&&Math.abs(x)<=2147483000&&Math.abs(z)<=2147483000;
+ export class ShatteredPeaksResearchWorld extends VoxelWorld{
+- #original;#upper;#basalTiles=new Map();#profile;#readOriginal;#columnVeto;
+- constructor(seed,{baseline,readOriginal,columnVeto}={}){
++ #original;#upper;#basalTiles=new Map();#profile;#readOriginal;#readRaw;#columnVeto;
++ constructor(seed,{baseline,readOriginal,readRaw,columnVeto}={}){
+   if(!Number.isInteger(seed)||seed!==(seed|0))throw TypeError('Invalid signed seed');
+   super(seed);
+   this.#profile=shatteredPeakResearchProfile(seed);
+   this.#original=baseline??new FourRegionWorld(seed,fourRegionProfile(seed,M8_MOUNTAIN_GENERATOR));
+   this.#readOriginal=readOriginal??this.#original.naturalAndLandmarkBlock.bind(this.#original);
++  this.#readRaw=readRaw??VoxelWorld.prototype.naturalAndLandmarkBlock.bind(this.#original);
+   this.#columnVeto=columnVeto;
+   const registry=createShatteredPeakRegistry(p=>this.basalColumn(p.x,p.z)!==null);
+   this.#upper=registry.open(this.#profile);
+@@ -41,7 +42,7 @@ export class ShatteredPeaksResearchWorld extends VoxelWorld{
+   // envelope, including three supporting layers. Never consult mutable edits.
+   for(let y=legacyTop-3;y<=19;y++){
+    if(old.environmentCaves.get(x,y,z)!==undefined)return null;
+-   const raw=VoxelWorld.prototype.naturalAndLandmarkBlock.call(old,x,y,z);
++   const raw=this.#readRaw(x,y,z);
+    if(raw!==baseBlock(x,y,z,this.seed))return null;
+    const id=this.#readOriginal(x,y,z);
+    if(y<=cap?!support(id):id!==BLOCK.AIR)return null;
+diff --git a/src/world-ascension/shattered-peaks-source.mjs b/src/world-ascension/shattered-peaks-source.mjs
+index 7252502b67299082ed538751193ffa79b04fc501..124bca19f3ee987761b1ddc1a9097697ae3e49c3 100644
+--- a/src/world-ascension/shattered-peaks-source.mjs
++++ b/src/world-ascension/shattered-peaks-source.mjs
+@@ -1,9 +1,41 @@
++import { LEGACY_WORLD_MIN_Y, WORLD_MAX_Y } from '../depth.mjs';
+ import { BLOCK } from '../voxel.mjs';
+ import { UPPER_SECTION_COUNT, runtimeMeshKey } from '../world-height.mjs';
+ import { planShatteredPeakColumn } from '../manual-biomes/shattered-peaks-sp1.mjs';
+ import { ShatteredPeaksStrataWorld } from '../manual-biomes/shattered-peaks-strata.mjs';
+ 
+-export function createAscensionPeaks(baseline, readOriginal, sky, entrance) {
++const baselineTileLimit = 24;
++const baselineLayers = WORLD_MAX_Y - LEGACY_WORLD_MIN_Y + 1;
++
++/** Memoize only the immutable source below the upper terrain envelope. */
++export function createPeaksBaselineReader(read) {
++  const tiles = new Map();
++  let previousX, previousZ, cells;
++  return (x, y, z) => {
++    if (!Number.isSafeInteger(x) || !Number.isSafeInteger(y) || !Number.isSafeInteger(z) ||
++        y < LEGACY_WORLD_MIN_Y || y > WORLD_MAX_Y) return read(x, y, z);
++    const cx = Math.floor(x / 16), cz = Math.floor(z / 16);
++    if (cx !== previousX || cz !== previousZ) {
++      const key = cx + ',' + cz;
++      cells = tiles.get(key);
++      if (!cells) {
++        if (tiles.size === baselineTileLimit) tiles.delete(tiles.keys().next().value);
++        cells = new Uint16Array(256 * baselineLayers);
++        tiles.set(key, cells);
++      }
++      previousX = cx;
++      previousZ = cz;
++    }
++    const index = ((z - cz * 16) * 16 + x - cx * 16) * baselineLayers + y - LEGACY_WORLD_MIN_Y;
++    const cached = cells[index];
++    if (cached) return cached - 1;
++    const value = read(x, y, z);
++    if (Number.isSafeInteger(value) && value >= 0 && value < 65535) cells[index] = value + 1;
++    return value;
++  };
++}
++
++export function createAscensionPeaks(baseline, readOriginal, sky, entrance, readRaw) {
+   const { seed } = baseline;
+   const candidates = new Map(), skyTiles = new Map();
+   let source;
+@@ -37,7 +69,7 @@ export function createAscensionPeaks(baseline, readOriginal, sky, entrance) {
+ 
+   function peaks() {
+     source ??= new ShatteredPeaksStrataWorld(seed, {
+-      baseline, readOriginal,
++      baseline, readOriginal, readRaw,
+       columnVeto: (x, z) => entrance?.surfaceCutsAt(x, z) === true ||
+         protectedTile(Math.floor(x / 16), Math.floor(z / 16))
+     });

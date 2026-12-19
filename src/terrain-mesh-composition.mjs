@@ -1,0 +1,163 @@
+import { combinePack3ChunkMesh, PACK3_MAX_ADDED_VERTICES_PER_CHUNK } from './builder-assets/pack3-live.mjs';
+import { PACK3_RUNTIME_EXPANDED_INPUT_LIMIT } from './builder-assets/pack3-runtime.mjs';
+import { pack3RoofInstanceBytes } from './builder-assets/pack3-roof-instancing.mjs';
+import { indexTerrainTriangles, indexTerrainTrianglesInFinalBuffers, MAX_INDEXED_TERRAIN_VERTICES, planIndexedTerrainFinalBuffers } from './indexed-terrain-geometry.mjs';
+import { encodeIndexedTerrainStyles } from './indexed-terrain-style.mjs';
+import { UPPER_SECTION_BYTES, UPPER_STAGE_BYTES, UpperTerrainBudgetExceeded, validateUpperSectionGeometry } from './world-height-budget.mjs';
+
+const vertexBytes = 9 * Float32Array.BYTES_PER_ELEMENT;
+const indexBytes = Uint16Array.BYTES_PER_ELEMENT;
+
+function requireUpperStaging(bytes) {
+  if (bytes > UPPER_STAGE_BYTES)
+    throw new UpperTerrainBudgetExceeded('Indexed upper terrain exceeds the staging budget');
+}
+
+function countTerrainSources(parts, existingBuffers = []) {
+  const sources = new Set(existingBuffers);
+  for (const part of parts) {
+    if (part instanceof Float32Array) sources.add(part.buffer);
+    else sources.add(part.vertices.buffer).add(part.indices.buffer);
+  }
+  let retainedBytes = 0;
+  for (const source of sources) retainedBytes += source.byteLength;
+  return retainedBytes;
+}
+
+function indexUpperTerrain(parts, existingBuffers = [], extraBytes = 0) {
+  const retainedBytes = countTerrainSources(parts, existingBuffers);
+  return indexTerrainTrianglesInFinalBuffers(parts, null, outputBytes => requireUpperStaging(retainedBytes + outputBytes + extraBytes));
+}
+
+export function combineTerrainVertices(base, extra) {
+  if (!extra.length) return base;
+  const combined = new Float32Array(base.length + extra.length);
+  combined.set(base);
+  combined.set(extra, base.length);
+  return combined;
+}
+
+/** Assemble the same physical mesh for a proposed settlement and the stock renderer. */
+export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, section, packedOpaque, indexedFittings, { reuseSurfaceSource = false } = {}) {
+  const packedSources = packedOpaque ? [packedOpaque.vertices.buffer, packedOpaque.indices.buffer] : [];
+  const roofNeedsIndex = roof?.chunkNeedsIndex(cx, cz, section);
+  const compact = roofNeedsIndex ? roof.compactChunkMesh?.(cx, cz, section, { requireRoofInstanceStaging(bytes) {
+    const sourceSpans = [original.buffer, fittings.buffer, furniture?.buffer, indexedFittings?.vertices.buffer,
+      indexedFittings?.indices.buffer, ...packedSources].filter(Boolean);
+    for (const source of new Set(sourceSpans)) bytes += source.byteLength;
+    requireUpperStaging(bytes);
+  } }) : null;
+  if (compact?.roofInstances) {
+    const { roofInstances, roofInstanceScratchBytes, indexedRoofSelectors } = compact;
+    const parts = [original, fittings, indexedFittings, furniture, compact].filter(Boolean);
+    const roofBytes = pack3RoofInstanceBytes(roofInstances, indexedRoofSelectors);
+    let vertices, indices, styledOpaque;
+    if (section === 0 && reuseSurfaceSource &&
+        !parts.slice(1).some(part => part instanceof Float32Array ? part.buffer === original.buffer :
+          part.vertices.buffer === original.buffer || part.indices.buffer === original.buffer) &&
+        !packedSources.includes(original.buffer)) {
+      const retainedSourceBytes = countTerrainSources(parts, packedSources) + roofBytes + roofInstanceScratchBytes;
+      const plan = planIndexedTerrainFinalBuffers(parts, null, elementBytes => requireUpperStaging(retainedSourceBytes + elementBytes));
+      indices = plan.indices;
+      const bakedBytes = packedOpaque ? packedOpaque.vertices.byteLength + packedOpaque.indices.byteLength : 0;
+      const residentCompanions = bakedBytes + roofBytes + indices.byteLength;
+      const denseBytes = plan.vertexCount * vertexBytes + indices.byteLength;
+      if (retainedSourceBytes + denseBytes > UPPER_STAGE_BYTES || residentCompanions + denseBytes > UPPER_SECTION_BYTES) {
+        styledOpaque = encodeIndexedTerrainStyles(plan, original, { residentCompanions, retainedSourceBytes });
+        vertices = new Float32Array();
+      } else {
+        vertices = plan.materializeVertices();
+      }
+    } else {
+      ({ vertices, indices } = indexUpperTerrain(parts, packedSources, roofBytes + roofInstanceScratchBytes));
+    }
+    validateUpperSectionGeometry(vertices, new Float32Array(), indices, packedOpaque, roofInstances, indexedRoofSelectors, styledOpaque);
+    return { vertices, indices, roofInstances, ...(indexedRoofSelectors && {indexedRoofSelectors}), ...(styledOpaque && {styledOpaque}) };
+  }
+  if (indexedFittings) {
+    const roofVertices = !compact && roof?.chunkMesh(cx, cz, section, {
+      maxVertices: roofNeedsIndex ? PACK3_RUNTIME_EXPANDED_INPUT_LIMIT : PACK3_MAX_ADDED_VERTICES_PER_CHUNK,
+    });
+    // Keep the stock opaque ordering, including the existing packed roof suffix.
+    const parts = [original, roofVertices, fittings, indexedFittings, furniture, compact].filter(Boolean);
+    return indexUpperTerrain(parts, packedSources);
+  }
+  if (roofNeedsIndex) {
+    const parts = compact ? [original, fittings] :
+      [original, roof.chunkMesh(cx, cz, section, { maxVertices: PACK3_RUNTIME_EXPANDED_INPUT_LIMIT }), fittings];
+    if (furniture) parts.push(furniture);
+    if (section > 0) {
+      const inputBytes = parts.reduce((total, part) => total + part.byteLength, 0);
+      const sources = new Set([...parts.map(part => part.buffer), ...packedSources]);
+      let suffixBytes = 0;
+      if (compact) {
+        sources.add(compact.vertices.buffer).add(compact.indices.buffer);
+        suffixBytes = compact.vertices.byteLength + compact.indices.byteLength;
+      }
+      let retainedBytes = 0;
+      for (const source of sources) retainedBytes += source.byteLength;
+      const indexerBytes = inputBytes + inputBytes / vertexBytes * indexBytes;
+      // Appending a packed roof normally retains the indexer's allocation
+      // alongside the joined output, which is bounded by its full capacity.
+      const allocationUpperBound = compact ? 2 * indexerBytes + suffixBytes : indexerBytes;
+      if (retainedBytes + allocationUpperBound > UPPER_STAGE_BYTES) {
+        const spans = compact ? [...parts, compact] : parts;
+        const exclusive = reuseSurfaceSource && !original.byteOffset && original.byteLength === original.buffer.byteLength &&
+          !spans.slice(1).some(part => part instanceof Float32Array ? part.buffer === original.buffer :
+            part.vertices.buffer === original.buffer || part.indices.buffer === original.buffer) && !packedSources.includes(original.buffer);
+        if (exclusive) {
+          const plan = planIndexedTerrainFinalBuffers(parts,compact,
+            (elements, copied) => requireUpperStaging(retainedBytes + elements + copied));
+          const dense = plan.indices.byteLength + plan.vertexCount * vertexBytes;
+          if (retainedBytes + dense > UPPER_STAGE_BYTES || dense > UPPER_SECTION_BYTES) {
+            const residentCompanions = packedOpaque ? packedOpaque.vertices.byteLength + packedOpaque.indices.byteLength : 0;
+            const styledOpaque = encodeIndexedTerrainStyles(plan, original, { residentCompanions, retainedSourceBytes: retainedBytes });
+            return {vertices:new Float32Array(),indices:plan.indices,styledOpaque,indexedUpperFittings:true};
+          }
+          return {vertices:plan.materializeVertices(),indices:plan.indices};
+        }
+        return indexTerrainTrianglesInFinalBuffers(parts, compact, outputBytes => requireUpperStaging(retainedBytes + outputBytes));
+      }
+    }
+    const indexed = indexTerrainTriangles(parts);
+    if (!compact) return indexed;
+    const vertexOffset = indexed.vertices.length / 9;
+    if (vertexOffset + compact.vertices.length / 9 > MAX_INDEXED_TERRAIN_VERTICES) throw new RangeError('Indexed terrain section exceeds addressable vertices');
+    const indexCount = indexed.indices.length + compact.indices.length;
+    const vertices = combineTerrainVertices(indexed.vertices, compact.vertices);
+    const indices = new Uint16Array(indexCount);
+    indices.set(indexed.indices);
+    for (const [index, value] of compact.indices.entries()) indices[indexed.indices.length + index] = vertexOffset + value;
+    return { vertices, indices };
+  }
+  if (packedOpaque) {
+    const roofVertices = roof?.chunkMesh(cx, cz, section, { maxVertices: PACK3_MAX_ADDED_VERTICES_PER_CHUNK });
+    const parts = [original, roofVertices, fittings, furniture].filter(part => part?.length);
+    const retained = new Set([original.buffer, ...parts.map(part => part.buffer), ...packedSources]);
+    const retainedBytes = [...retained].reduce((total, part) => total + part.byteLength, 0);
+    const outputBytes = parts.length > 1 ? parts.reduce((total, part) => total + part.byteLength, 0) : 0;
+    requireUpperStaging(retainedBytes + outputBytes);
+    if (!outputBytes) return { vertices: parts[0] ?? original };
+    const vertices = new Float32Array(outputBytes / Float32Array.BYTES_PER_ELEMENT);
+    let offset = 0;
+    for (const part of parts) {
+      vertices.set(part, offset);
+      offset += part.length;
+    }
+    return { vertices };
+  }
+  if (section > 0 && fittings.length) {
+    const roofVertices = roof?.size() ? roof.chunkMesh(cx, cz, section, { maxVertices: PACK3_MAX_ADDED_VERTICES_PER_CHUNK }) : null;
+    if (roofVertices && (roofVertices.length % 9 || roofVertices.length / 9 > PACK3_MAX_ADDED_VERTICES_PER_CHUNK))
+      throw new RangeError('Pack 3 GPU chunk vertex budget');
+    const parts = [original, roofVertices, fittings, furniture].filter(Boolean);
+    const opaqueBytes = parts.reduce((total, part) => total + part.byteLength, 0);
+    if (opaqueBytes > UPPER_SECTION_BYTES)
+      return { ...indexUpperTerrain(parts), indexedUpperFittings: true };
+    const fitted = combineTerrainVertices(roofVertices?.length ? combineTerrainVertices(original, roofVertices) : original, fittings);
+    return { vertices: furniture ? combineTerrainVertices(fitted, furniture) : fitted };
+  }
+  const roofAndTerrain = roof ? combinePack3ChunkMesh(original, roof, cx, cz, section) : original;
+  const combined = combineTerrainVertices(roofAndTerrain, fittings);
+  return { vertices: furniture ? combineTerrainVertices(combined, furniture) : combined };
+}

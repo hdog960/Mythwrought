@@ -19,9 +19,8 @@ test('G2B six-size genuine WebGL2 and live-flight browser acceptance',{timeout:1
  // a 240-second Pack 2 timeout despite G2B itself passing all six viewports.
  // Pack 2 writes this exact head-specific manifest ONLY after its real
  // physical GPU and save-parity tests complete. No shared CI changes.
- // The existing Pack 2 test has a 240-second *per-test* browser timeout;
- // in concurrent Node workers it can START after this test begins.
- // Allow a bounded 450-second arrival window for its head-pinned manifest.
+ // The isolated root partition starts Pack 2 alongside this test. Give its
+ // complete gallery and construction run a bounded window to finish.
  // Never treat elapsed time, a stale artifact, or a console log as PASS.
  const pack2WaitMs=450000,pollMs=500;
  const startedAt=Date.now(),pack2Dir='artifacts/pack2-live-webgl';
@@ -61,9 +60,10 @@ test('G2B six-size genuine WebGL2 and live-flight browser acceptance',{timeout:1
  // Root npm test runs before shared CI installs browser tools. This *test-owned*
  // bootstrap uses the same pinned free Playwright dependency as existing CI;
  // it changes no tracked package/CI file and is never a production import.
- if(spawnSync(process.execPath,['-e',"import('playwright')"],{cwd:process.cwd()}).status!==0)
+ if(spawnSync(process.execPath,['-e',"require('playwright')"],{cwd:process.cwd()}).status!==0)
    exec('npm',['install','--no-save','--no-audit','--no-fund','playwright@1.58.2','pngjs@7.0.0'],{timeout:240000});
- exec('npx',['playwright','install','chromium'],{timeout:240000});
+ if(!process.env.CHROMIUM_EXECUTABLE_PATH)
+   exec('npx',['playwright','install','chromium'],{timeout:240000});
  const port=4174;
  const web=spawn('python3',['-m','http.server',String(port)],{cwd:process.cwd(),
   stdio:'ignore'});

@@ -1,0 +1,82 @@
+{
+  "seed": 167826651,
+  "generator": "mythwrought-world-ascension-v120",
+  "scope": "Only exact original Village site discovery in the bounded regions was exercised. No further settlement layout ran.",
+  "historical": {
+    "regionCount": 34,
+    "onlyAdmitted": "civ:surface-v1:167826651:9:8",
+    "previouslyLocalOnly": true,
+    "freshExecution": false
+  },
+  "nearest": {
+    "regions": [
+      [
+        9,
+        6
+      ],
+      [
+        11,
+        6
+      ]
+    ],
+    "milliseconds": 34984,
+    "repeatedHistoricalRegion": [
+      9,
+      6
+    ],
+    "newRefusals": 1
+  },
+  "extended": {
+    "regions": [
+      [
+        9,
+        13
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        12,
+        10
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        12,
+        9
+      ]
+    ],
+    "newRefusals": 6,
+    "milliseconds": 18591,
+    "untouchedSourceImage": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-14/screeledge-craggrove-v120-native/native-stage-pair.json.gz",
+      "sha256": "485cded643a14ce5e4aad96ff00741a314cddc68e87ec7772d0591b1a22f3d00"
+    }
+  },
+  "productionQualified": false,
+  "newStrictSettlements": 0,
+  "evidence": [
+    {
+      "path": "historical-original-mountain-prefilter.json.gz",
+      "sha256": "85a085b2ce7c0eccc79259d420c464aac1112061e8084ae52acfa3063a1098ad",
+      "uncompressedSha256": "6e2469f53d1f213aac573a9430eb0b683e6246108c71edcfef979751ffaa2d05"
+    },
+    {
+      "path": "nearby-exact-v120-site-screen.json.gz",
+      "sha256": "80ca24e310fd6e0086c2c404ac633c4194e096f932078949c49ea83270cc5c09",
+      "uncompressedSha256": "22659a259d37b534565db597917c71364769a2c972d69564592bad5b99914a94"
+    },
+    {
+      "path": "nearby-exact-v120-stage-reuse-screen.json.gz",
+      "sha256": "e3a7df368ea8eb10c8aeccb5667cbbc244c6607d010e44573e79d855ca4bd1bd",
+      "uncompressedSha256": "e4a7d7994b21d310609cc50dad97150b8defd37e8823def60a829a22abd9fa10"
+    }
+  ]
+}

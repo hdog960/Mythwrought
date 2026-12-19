@@ -1,7 +1,7 @@
 // Pack 1-only, read-only construction handoff. No production registration or saves.
 // The final integrator decides when these candidate IDs become live block types.
 import {CORE_MASONRY} from './core-masonry.mjs';
-import {STONE_SHAPES,stoneShapeDescriptor} from './stone-shapes.mjs';
+import {PAIRED_STONE_SLAB,STONE_SHAPE_IDS,STONE_SHAPES,stoneShapeDescriptor} from './stone-shapes.mjs';
 import {GARDEN_COMPONENTS,gardenDescriptor} from './garden-components.mjs';
 import {FOLIAGE_ASSETS,foliageDescriptor} from './physical-foliage.mjs';
 import {FLORAL_CANDIDATES,floralDescriptor} from './floral-forms.mjs';
@@ -60,8 +60,10 @@ const cloneBoxes=(boxes,{empty=false}={})=>{
 function validateOptions(id,rotation,variant){
   if(!Number.isInteger(rotation)||rotation<0||rotation>3)
     throw new RangeError('Pack 1 rotation must be a quarter turn 0..3');
-  if(variant!=='lower'&&variant!=='upper')
-    throw new RangeError('Pack 1 shape variant must be lower or upper');
+  if(variant===PAIRED_STONE_SLAB){
+    if(id!==STONE_SHAPE_IDS.SLAB)throw new RangeError('A paired stone slab requires the original slab family');
+  }else if(variant!=='lower'&&variant!=='upper')
+    throw new RangeError('Unknown Pack 1 shape variant');
   if(variant==='upper'&&id!==15&&id!==16)
     throw new RangeError('Upper variant only exists for slabs and stairs');
 }
@@ -85,7 +87,7 @@ export function pack1BuilderShape(id,{rotation=0,variant='lower'}={}){
     shape:Object.freeze({boxes}), selection:Object.freeze({boxes:selection}),
     collision:Object.freeze({boxes:collision}), parts,
     requiresOrientationSidecar:id>14&&rotation!==0,
-    requiresVariantPersistence:variant==='upper',
+    requiresVariantPersistence:variant!=='lower',
     // Every entry is a single placement cell; shared voxel ID registration is deferred.
     cellSpan:Object.freeze([1,1,1]), schema:1,
     legacyEditFormat:'[x,y,z,id]'

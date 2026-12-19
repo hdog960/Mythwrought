@@ -1,0 +1,11 @@
+{"setupMs":5527,"baseSha":"629f157d72258cb1dc9e1d93a4689d8ed923ab24","canonicalId":"r1:house:desert:small:008","version":"e6c6f5c640f2f4eb67059e1789498802b332dfeb0e519ded696458cb456bf49b"}
+{"label":"exact existing signed Desert 008 terrain control","ms":1972,"state":"scratch-placement-candidate","origin":[3383,13,-1271],"foundationCells":768,"approachCells":[5],"road":{"state":"native-paved-draft","stageSha256":"753601f27bfa6f30638cc6fa065733e9dd353f71eb60fe2ff2f630371ae3e29c","routeLength":45,"junction":[3406,11,-1245]}}
+{"label":"real solver reserved ground negative","ms":57,"state":"placement-refused","refusals":{"plot-reserved":1}}
+{"label":"real solver wrong vertical phase negative","ms":178,"state":"placement-refused","refusals":{"pose-changed":1}}
+{"label":"absent independent road junction","ms":161,"state":"road-unavailable"}
+{"label":"reviewer pin mismatch","ms":21,"state":"receipt-digest-mismatch"}
+{"label":"role refusal","ms":56,"state":"role-ineligible"}
+{"label":"source mismatch","ms":27,"state":"original-source-mismatch"}
+{"label":"payload tamper","ms":43,"state":"blueprint-refused","reason":"Bounded building source content mismatch"}
+{"label":"stale owner edit during screen","ms":138,"state":"stale-input"}
+{"label":"independent signed protected terrain refusal","ms":134,"state":"placement-refused","refusals":{"plot-surface":1}}

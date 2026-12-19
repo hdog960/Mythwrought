@@ -1,0 +1,80 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:-88:-3:-1",
+    "seed": -88,
+    "generator": "mythwrought-world-ascension-v45"
+  },
+  "placementSha256": "753e01aa7b8224faa2cb142a6dae2b122af291f6489f9c929875a3bbd6af83a3",
+  "pavedStageSha256": "c5e1c787d53737fa3b6ae98b3269c8d97c28921306bdc3dab40e9a6099807d18",
+  "body": {
+    "radius": 0.29,
+    "height": 1.68,
+    "collision": "aabb"
+  },
+  "routes": 2,
+  "passedBothWays": 1,
+  "streetStepHeight": 1.01,
+  "results": [
+    {
+      "from": "r1:house:desert:large:014",
+      "to": "r1:tavern:desert:medium:001",
+      "waypoints": 93,
+      "pathSha256": "0a6fa0a85ab292a4f58081e58c7f850eeb1de657da5cd947529f608dc8d3101f",
+      "homeToDoor": {
+        "ok": true,
+        "reached": 93,
+        "ticks": 3100,
+        "position": [
+          -2017.5000945291242,
+          7.0000104166666475,
+          -283.61799623818956
+        ],
+        "grounded": true
+      },
+      "doorToHome": {
+        "ok": true,
+        "reached": 93,
+        "ticks": 3090,
+        "position": [
+          -2029.3865479537951,
+          9.000058159722204,
+          -363.4999999525476
+        ],
+        "grounded": true
+      }
+    },
+    {
+      "from": "r1:house:desert:large:017",
+      "to": "r1:tavern:desert:medium:001",
+      "waypoints": 87,
+      "pathSha256": "cab6d309bd7ebcc5effeb501a349420ecddabf33852810531b769ee9383071b5",
+      "homeToDoor": {
+        "ok": true,
+        "reached": 87,
+        "ticks": 2902,
+        "position": [
+          -2017.4988899205728,
+          7.00002951388887,
+          -283.5987195440596
+        ],
+        "grounded": true
+      },
+      "doorToHome": {
+        "ok": false,
+        "reached": 5,
+        "ticks": 616,
+        "position": [
+          -2015.9500359611277,
+          7.919993055555556,
+          -286.49999999999983
+        ],
+        "grounded": true,
+        "next": [
+          -2015.5,
+          7.93017578125,
+          -286.5
+        ]
+      }
+    }
+  ]
+}

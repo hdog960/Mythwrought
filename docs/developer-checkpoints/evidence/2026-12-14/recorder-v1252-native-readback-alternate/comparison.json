@@ -1,0 +1,108 @@
+{
+  "baseline": {
+    "run": 49430336622,
+    "head": "660abb1b986ff1f0b7b09d62158bbc5b097a1ce9",
+    "proofSha256": "1094bbc186b91ecf27c15e66549432464d6d9fef95594e06982a497320ebe803",
+    "traceSha256": "ecdbbce1ef6e2795de5d88b3c57ac514da2a931638ab79af59ac300a085c7156",
+    "browser": "145.0.7632.6",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "canvas": [
+      596,
+      369
+    ],
+    "featureSwitches": null,
+    "canvasTransferPath": {
+      "directCanvas": 0,
+      "acceleratedBitmap": 24,
+      "fallbackBitmap": 0,
+      "yuvReadback": 0,
+      "argbReadback": 0
+    },
+    "rendererFramePoolCalls": 24,
+    "rendererCompletedFramePoolFlows": 21,
+    "firstCanvasNotificationMs": 85.914,
+    "firstGpuTransfer": {
+      "operation": "SharedImageStub::OnCopyToGpuMemoryBuffer",
+      "startMs": 434.161,
+      "completedMs": 2349.501,
+      "elapsedMs": 1915.34,
+      "threadCpuMs": 1.354
+    },
+    "firstDeliveryMs": 2350.597,
+    "firstEncodeMs": 2350.843,
+    "nativeStartMs": 2379.1,
+    "remainingGpuTransfers": {
+      "count": 20,
+      "minMs": 92.93,
+      "medianMs": 97.335,
+      "maxMs": 122.049
+    },
+    "deliveredFrames": 21,
+    "deliveryIntervals": {
+      "count": 20,
+      "minMs": 95.823,
+      "medianMs": 99.613,
+      "maxMs": 128.311
+    },
+    "maximumAvailableActiveMs": 2122.1,
+    "minimumActiveMs": 2450,
+    "activeShortfallMs": 327.9,
+    "clips": 0,
+    "outcome": "INCOMPLETE",
+    "canonicalSaveChecked": false
+  },
+  "alternate": {
+    "run": 49431852278,
+    "head": "3fd63f2ed998f5cfbe6fcba3a5867a592b6be506",
+    "proofSha256": "0d928144eb0d8cffe2e4902aa456add09ab86f2d44c5a99dce8ece3f8ddd8ae0",
+    "traceSha256": "80dc14779cfc80a2e0e689a7b1e96bfda5ffb3175cdaf8d0eb497ce095aa7f79",
+    "browser": "145.0.7632.6",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "canvas": [
+      596,
+      369
+    ],
+    "featureSwitches": [
+      "--disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints,GpuMemoryBufferReadbackFromTexture"
+    ],
+    "canvasTransferPath": {
+      "directCanvas": 0,
+      "acceleratedBitmap": 0,
+      "fallbackBitmap": 12,
+      "yuvReadback": 15,
+      "argbReadback": 0
+    },
+    "rendererFramePoolCalls": 0,
+    "rendererCompletedFramePoolFlows": 0,
+    "firstCanvasNotificationMs": 121.773,
+    "firstGpuTransfer": {
+      "operation": "RasterDecoderImpl::DoReadbackYUVImagePixelsINTERNAL",
+      "startMs": 497.98,
+      "completedMs": 3153.44,
+      "elapsedMs": 2655.46,
+      "threadCpuMs": 2.378
+    },
+    "firstDeliveryMs": 3153.891,
+    "firstEncodeMs": 3154.134,
+    "nativeStartMs": 3164.6,
+    "remainingGpuTransfers": {
+      "count": 11,
+      "minMs": 94.641,
+      "medianMs": 103.838,
+      "maxMs": 183.308
+    },
+    "deliveredFrames": 12,
+    "deliveryIntervals": {
+      "count": 11,
+      "minMs": 95.702,
+      "medianMs": 105.31,
+      "maxMs": 188.69
+    },
+    "maximumAvailableActiveMs": 1336,
+    "minimumActiveMs": 2450,
+    "activeShortfallMs": 1114,
+    "clips": 0,
+    "outcome": "INCOMPLETE",
+    "canonicalSaveChecked": false
+  }
+}

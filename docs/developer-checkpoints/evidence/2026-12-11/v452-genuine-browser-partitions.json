@@ -1,0 +1,98 @@
+{
+  "release": "20261211-livestock-save-rc1",
+  "runtimeCommit": "30c991f1e4252b7432020fda01768a1e380b2d69",
+  "frozenCheckpoint": "9b12ecded3d400e5169d683b1b008451bf00c681",
+  "releaseManifestSha256": "45d4a6bf8525f94ffb9beeac8ca6569646a1babef29a85fa2aa4d22912e6cc11",
+  "pack2": {
+    "viewports": [
+      {
+        "width": 667,
+        "height": 375,
+        "bytes": 209709,
+        "vertices": 79518
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "bytes": 277401,
+        "vertices": 79518
+      },
+      {
+        "width": 932,
+        "height": 430,
+        "bytes": 325541,
+        "vertices": 79518
+      }
+    ],
+    "authoredIds": [
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76
+    ],
+    "originalSaveSchema": 1,
+    "restoredDenseCells": 64,
+    "legacySaveExact": true,
+    "measuredPairs": 18,
+    "originalManifestSha256": "38b083f1711f4fe723cd9a2e64771c254f8c656252c55453c230a43a65cb6297"
+  },
+  "creativeFlight": {
+    "firstRunSizes": [
+      "568x320",
+      "667x375",
+      "844x390",
+      "932x430",
+      "956x440"
+    ],
+    "timeoutAt": "1180x520 during exact boot with a 40-second wait",
+    "isolatedSize": "1180x520",
+    "recheckBootTimeoutMs": 75000,
+    "exactVerifiedSizes": [
+      {
+        "size": "568x320",
+        "sha256": "5ca42286b9d48ab6bba33f728bc673dac93f506c05e40103f731a2c2e2505273"
+      },
+      {
+        "size": "667x375",
+        "sha256": "abd35e490edf578f99d9ef5a743d0ea021a4cf7ff695d295272e2aaeef565f8c"
+      },
+      {
+        "size": "844x390",
+        "sha256": "1e7d19ab3f9b6e70b69a698b74b4d09841860fa05275e42614baff340098414c"
+      },
+      {
+        "size": "932x430",
+        "sha256": "93f059de9a4fb1887f254c8eeedc7d4f8242275ab206aa4c319a242d14295a02"
+      },
+      {
+        "size": "956x440",
+        "sha256": "4d7434a27231c4aa461a52bbc24f27bd78de3112bd6f4d0c17e8ecb91a154367"
+      },
+      {
+        "size": "1180x520",
+        "sha256": "1043ddd6e194b79cc49107ddf0d4b345493e8a4cdc58b7a48b7e88e9894bc1ad"
+      }
+    ]
+  },
+  "rootBrowserPartition": {
+    "passed": 27,
+    "failed": 1,
+    "skipped": 0,
+    "followup": "Only the missing Creative viewport was rerun and passed."
+  },
+  "physicalIphoneQualified": false
+}

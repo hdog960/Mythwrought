@@ -271,10 +271,12 @@ function experimentalTreesForChunk(cx,cz,seed,readColumn,readCell,
     onCandidateSiteSummary=null,disableCandidateSiteCulling=false,
     disableCandidateDensityCulling=false,
     candidateSiteBiomeCache=null,
-    snowTreeAtSite=null,snowNeedles=null,
+    snowTreeAtSite=null,snowNeedles=null,acceptSnowS17Candidate=null,
     candidateSourceCacheCapacity=DEFAULT_SOURCE_CACHE}={}){
   if(snowTreeAtSite!==null&&(typeof snowTreeAtSite!=='function'||!(snowNeedles instanceof Set)||!experimentalEnchantedTrees))
     throw Error('Snow experimental source requires explicit Enchanted-P2 successor context');
+  if(acceptSnowS17Candidate!==null&&(snowTreeAtSite===null||typeof acceptSnowS17Candidate!=='function'))
+    throw Error('Snow candidate selection requires its native source');
   // This capacity parameter is for isolated source-memory experiments;
   // ordinary candidate runtime always uses its fixed reviewed default.
   if(!Number.isInteger(candidateSourceCacheCapacity)||
@@ -404,6 +406,8 @@ function experimentalTreesForChunk(cx,cz,seed,readColumn,readCell,
       }
       if(naturalTreeTouchesDesert(seed,tree,[x,floor,z]))continue;
       if(tree.some(([a,b,c])=>b>WORLD_MAX_Y||readNatural(a,b,c)!==BLOCK.AIR))continue;
+      if(snowCandidate&&acceptSnowS17Candidate&&
+         acceptSnowS17Candidate({tx,tz,root:[x,floor,z],cells:tree})!==true)continue;
       // The game treats moonleaf/aetherleaf as true solid cubes. Real
       // player height is 1.78: leave both voxels immediately above nearby
       // M7 ground unobstructed, without changing mineable bark or terrain.

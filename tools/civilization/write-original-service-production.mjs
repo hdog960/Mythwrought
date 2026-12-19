@@ -1,0 +1,129 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { gunzipSync, gzipSync } from 'node:zlib';
+import { createBuildingCatalog } from '../../assets/civilization/seed42/catalog-runtime.mjs';
+import { openProductionBoundedSettlementCatalog } from '../../src/civilization/bounded-building-source.mjs';
+import { requireNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
+import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
+import { assessOriginalProductionIntake } from './production-qualification-receipts.mjs';
+
+const approvedAlphaRows = new WeakMap();
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+
+export function originalServiceReceiptReferences(entry, decisionSha256) {
+  return {
+    structural: entry.native,
+    functional: entry.functional,
+    visual: entry.originalVisual ?? entry.functional,
+    placement: entry.placementReceipt ?? entry.native,
+    approval: 'sha256:' + decisionSha256 + '#' + entry.canonicalId,
+  };
+}
+
+export async function openOriginalServiceProduction(directory, { builderHead, builderTree }) {
+  const [{ pins }, catalogBytes, approvalBytes] = await Promise.all([
+    import(pathToFileURL(resolve(directory, 'catalog-pins.mjs'))),
+    readFile(resolve(directory, 'catalog.json.gz')).then(gunzipSync),
+    readFile(resolve(directory, 'production-approvals.json.gz')).then(gunzipSync),
+  ]);
+  assert.deepEqual([builderHead, catalogBytes.length, sha(catalogBytes), approvalBytes.length, sha(approvalBytes)],
+    [pins.expectedBuilderHead, pins.expectedIndexBytes, pins.expectedIndexSha256, pins.expectedApprovalBytes, pins.expectedApprovalSha256]);
+  const catalog = JSON.parse(catalogBytes), packet = JSON.parse(approvalBytes);
+  assert.deepEqual([catalog.geometry.builderTree, packet.indexSha256], [builderTree, pins.expectedIndexSha256]);
+  return { catalog, packet, geometry: { ...pins.geometry } };
+}
+
+/** Authenticate the assembled catalog through the live reader and write a reproducible service packet. */
+export async function writeOriginalServiceProduction({ output, builderHead, builderTree, catalog, packet, geometry, entries, payloads,
+  candidateReceiving, candidateOnly = false }) {
+  for (const entry of entries) if (Object.hasOwn(entry, 'alphaSingleSitePolicySha256'))
+    assert.ok(approvedAlphaRows.has(entry) && approvedAlphaRows.get(entry) === entry.alphaSingleSitePolicySha256 && !candidateOnly && !candidateReceiving,
+      'Alpha single-site shortcut requires the typed owner writer');
+  const before = packet.admissions.length;
+  const pending = candidateOnly || Boolean(candidateReceiving);
+  if (pending) assert.ok(entries.every(entry => entry.originalVisual), 'A receiving candidate requires its own visual receipt');
+  else entries.forEach(requireNewAlphaBuilding);
+  const decisions = entries.map(({ placement, ...entry }) => ({ ...entry, placementContractSha256: sha(JSON.stringify(placement)) }));
+  const decision = JSON.stringify({ schema: 'mythwrought.original-service-production.v1', builderHead, builderTree,
+    priorProductionVersions: before, ...(pending ? { status: 'pending-canonical-review', candidateVersions: decisions.length } :
+      { newlyAdmitted: decisions.length }), entries: decisions }, null, 2) + '\n';
+  const decisionSha256 = sha(decision);
+  const index = JSON.stringify(catalog);
+  packet.indexSha256 = sha(index);
+  for (const entry of entries) {
+    packet.admissions.push({ canonicalId: entry.canonicalId, sourceVersion: entry.sourceVersion,
+      settlements: entry.classes, placement: entry.placement, receipts: originalServiceReceiptReferences(entry, decisionSha256) });
+  }
+  const approvals = JSON.stringify(packet);
+  const pins = { expectedBuilderHead: builderHead, expectedIndexBytes: Buffer.byteLength(index), expectedIndexSha256: sha(index),
+    expectedApprovalBytes: Buffer.byteLength(approvals), expectedApprovalSha256: sha(approvals), geometry };
+  let geometryReads = 0;
+  const reopened = await openProductionBoundedSettlementCatalog('http://localhost/original-services/', { ...pins, createBuildingCatalog,
+    fetchGeometry(url) {
+      const name = url.pathname.split('/').at(-1);
+      if (name === 'catalog.json') return new Response(index);
+      if (name === 'production-approvals.json') return new Response(approvals);
+      geometryReads++;
+      return new Response(payloads.get(name.slice(0, -5)));
+    },
+  });
+  assert.equal(reopened.qualifiedVersions, before + entries.length);
+  assert.equal(reopened.catalog.query({}).length, 3030);
+  assert.equal(geometryReads, 0);
+  for (const { canonicalId, classes } of entries) {
+    const { size } = reopened.catalog.get(canonicalId);
+    assert.ok(classes.length && classes.every(classification => isSettlementSizeEligible(classification, size)),
+      'Original building size has no selection weight for a requested production class: ' + canonicalId);
+  }
+  for (const entry of entries) assert.ok(await reopened.catalog.inspectPlacementSource(entry.canonicalId, entry.sourceVersion));
+  assert.equal(geometryReads, entries.length);
+  await mkdir(output);
+  const transferred = [...payloads].filter(([version]) => geometry[version] === 'ordinary-desert-production/services');
+  if (transferred.length) {
+    const target = resolve(output, 'services');
+    await mkdir(target);
+    await Promise.all(transferred.map(([version, payload]) =>
+      writeFile(resolve(target, version + '.json.gz'), gzipSync(payload), { flag: 'wx' })));
+  }
+  await Promise.all([writeFile(resolve(output, 'catalog.json.gz'), gzipSync(index)),
+    writeFile(resolve(output, 'production-approvals.json.gz'), gzipSync(approvals)),
+    writeFile(resolve(output, 'catalog-pins.mjs'), 'export const pins = ' + JSON.stringify(pins, null, 2) + ';\n'),
+    writeFile(resolve(output, 'decision.json'), decision),
+    ...(candidateReceiving ? [writeFile(resolve(output, 'service-receiving.mjs'),
+      'export const fixtureOverlays = ' + JSON.stringify(candidateReceiving, null, 2) + ';\n')] : [])]);
+  const counts = pending ? { candidateVersions: entries.length } :
+    { newlyAdmitted: entries.length, qualifiedVersions: reopened.qualifiedVersions };
+  return { ...counts, geometryReads, decisionSha256 };
+}
+
+/** Only the receiving owner calls this after reviewing typed, independently pinned evidence. */
+export async function writeQualifiedOriginalServiceProduction({ expectedApprovalSha256, reviewedEntries, ...ports }) {
+  assert.equal(sha(JSON.stringify(ports.packet)), expectedApprovalSha256, 'Production baseline changed before owner intake');
+  const current = new Map(ports.packet.admissions.map(entry => [entry.canonicalId, entry]));
+  assert.equal(current.size, ports.packet.admissions.length, 'Existing catalog contains duplicate identities');
+  const entries = [];
+  const seen = new Set();
+  for (const { entry, prefab, sites, expectedScopes, alphaSingleSitePolicy } of reviewedEntries) {
+    assert.ok(!seen.has(entry.canonicalId), 'Duplicate reviewed original: ' + entry.canonicalId);
+    seen.add(entry.canonicalId);
+    const result = assessOriginalProductionIntake({ entry, prefab, sites, expectedScopes, alphaSingleSitePolicy, existing: current.get(entry.canonicalId) });
+    if (result.state === 'existing') continue;
+    assert.equal(result.state, 'ready-for-owner-write', JSON.stringify(result));
+    assert.ok(!Object.hasOwn(entry, 'alphaSingleSitePolicySha256'), 'Candidate entry cannot supply an Alpha policy decision');
+    const row = { ...entry, ...result.writerEvidence, prefabQualificationReceiptSha256: result.prefabReceiptSha256,
+      siteQualificationReceiptsSha256: result.siteReceiptSha256 };
+    if (result.alphaSingleSitePolicySha256) {
+      row.alphaSingleSitePolicySha256 = result.alphaSingleSitePolicySha256;
+      approvedAlphaRows.set(row, result.alphaSingleSitePolicySha256);
+    }
+    entries.push(row);
+  }
+  if (entries.length === 0) return { newlyAdmitted: 0, qualifiedVersions: current.size, geometryReads: 0 };
+  return writeOriginalServiceProduction({
+    output: ports.output, builderHead: ports.builderHead, builderTree: ports.builderTree,
+    catalog: ports.catalog, packet: structuredClone(ports.packet), geometry: ports.geometry, payloads: ports.payloads, entries,
+  });
+}

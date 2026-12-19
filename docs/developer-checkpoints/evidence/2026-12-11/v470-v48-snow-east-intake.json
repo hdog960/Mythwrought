@@ -1,0 +1,211 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "scope": {
+    "seed": 27070,
+    "generator": "mythwrought-world-ascension-v48",
+    "site": "civ:surface-v1:27070:1:-2"
+  },
+  "placementSha256": "368a230088e5a104f3ad1bceab7158198c7424ce66825da42841f0ebc4ed90c5",
+  "pavedStageSha256": "137e571dcd760d85fa6f72321bf00325786518acd9c979638482875badb79476",
+  "evidence": {
+    "native": {
+      "file": "v470-v48-snow-east-native.json",
+      "sha256": "61fde98657384b47e0912f975082bad483390c0e02948fe738dd731e95cf30e1"
+    },
+    "browser": {
+      "file": "mythwrought-v470-v48-snow-east-browser.json",
+      "sha256": "04b4811b6979a558711a2ea148afe9f299c87bed6eb0267aef5405941bf4e90d"
+    }
+  },
+  "buildings": [
+    {
+      "canonicalId": "r1:house:snow:small:001",
+      "sourceVersion": "fe4f348ad2062c1e35a174e86d3b3c6ea52c99c30a84d855bae6620936bc39da",
+      "title": "Rimepine Shelter",
+      "origin": [
+        1258,
+        6,
+        -1031
+      ],
+      "turns": 0,
+      "structural": {
+        "sourceCells": 579,
+        "nativeStandingCells": 62
+      },
+      "functional": {
+        "nativeDoorPairs": 2,
+        "stockEntryVerified": true
+      },
+      "visual": {
+        "file": "house-snow-small-001.png",
+        "sha256": "86a4be8588dc91ef8b1419e4e8547939fd48de386104f04beffe597f7afadccc",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "inheritedPlacementFixture": null,
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:tavern:snow:small:001",
+      "sourceVersion": "b8c5ce3276c99413493356438de6e5253a12f94e4fec4a924802919c099f4224",
+      "title": "Frostmug Hearth",
+      "origin": [
+        1242,
+        10,
+        -983
+      ],
+      "turns": 0,
+      "structural": {
+        "sourceCells": 618,
+        "nativeStandingCells": 70
+      },
+      "functional": {
+        "nativeDoorPairs": 2,
+        "stockEntryVerified": true
+      },
+      "visual": {
+        "file": "tavern-snow-small-001.png",
+        "sha256": "80864537ce17f4611dfb70685462993c81c4c26073f32fda6f9e49977b3aa2ec",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "inheritedPlacementFixture": null,
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:farm-barn:snow:small:001",
+      "sourceVersion": "7b0cfe0ae6db3f2bdfe717ee2d57bc232e2f056636d3f4aa757815425c362703",
+      "title": "Snowroot Frostproof Provision Barn",
+      "origin": [
+        1267,
+        7,
+        -1054
+      ],
+      "turns": 0,
+      "structural": {
+        "sourceCells": 1161,
+        "nativeStandingCells": 263
+      },
+      "functional": {
+        "nativeDoorPairs": 0,
+        "stockEntryVerified": true
+      },
+      "visual": {
+        "file": "farm-barn-snow-small-001.png",
+        "sha256": "9610cb55b174ddf260a78b6260b28ebc85cf403ad789a4eb0d5c24c720aa39c8",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "inheritedPlacementFixture": null,
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:greenhouse:snow:small:001",
+      "sourceVersion": "8d236275eadd1806e2bf26b5ec3f353c0e900ebde3e54871329a5e0f2155c1cd",
+      "title": "Snowbud T-Glass Winterhouse",
+      "origin": [
+        1222,
+        7,
+        -915
+      ],
+      "turns": 0,
+      "structural": {
+        "sourceCells": 1148,
+        "nativeStandingCells": 210
+      },
+      "functional": {
+        "nativeDoorPairs": 0,
+        "stockEntryVerified": true
+      },
+      "visual": {
+        "file": "greenhouse-snow-small-001.png",
+        "sha256": "61c6f243dbc2d3e3845b81a1310f6f9abb61e80d9182917f485bb9c6d830180e",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "inheritedPlacementFixture": null,
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:stable:snow:small:004",
+      "sourceVersion": "6911280dc0fbba4aa2e007b9cf1412467b99196a457899ef1ab1192a46c5fdec",
+      "title": "Icetrail Hollow Windbreak Stable",
+      "origin": [
+        1272,
+        8,
+        -1027
+      ],
+      "turns": 0,
+      "structural": {
+        "sourceCells": 1470,
+        "nativeStandingCells": 308
+      },
+      "functional": {
+        "nativeDoorPairs": 0,
+        "stockEntryVerified": true
+      },
+      "visual": {
+        "file": "stable-snow-small-004.png",
+        "sha256": "65b99afd64d607aa05cdca3ad84dfb08c31fc74a53f6a7f4b3b9d8d92ac33ac4",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "inheritedPlacementFixture": null,
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:bathhouse:snow:small:001",
+      "sourceVersion": "928dba3be2ebfef2b745b37d1b9118fbbf5c647567c8d0425d5ba7f110ab21aa",
+      "title": "Hearthfrost Winter Baths",
+      "origin": [
+        1225,
+        7,
+        -967
+      ],
+      "turns": 0,
+      "structural": {
+        "sourceCells": 1113,
+        "nativeStandingCells": 241
+      },
+      "functional": {
+        "nativeDoorPairs": 0,
+        "stockEntryVerified": true
+      },
+      "visual": {
+        "file": "bathhouse-snow-small-001.png",
+        "sha256": "62bd863b0bfdc766f95afe0d93c450f605b071607ec279d9174aa581d9a20b97",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "inheritedPlacementFixture": null,
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    }
+  ],
+  "exactTerrainPlacementEvidence": 6,
+  "exactLiveVisualEvidence": 6,
+  "existingVillageAdmissions": 0
+}

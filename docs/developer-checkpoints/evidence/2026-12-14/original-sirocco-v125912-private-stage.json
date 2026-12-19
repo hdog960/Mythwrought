@@ -1,0 +1,73 @@
+{
+  "basis": "2577336c61676d2fdbbb148887c7ee6e5548d1f6",
+  "baseBuild": "20261214-v1259",
+  "baseManifestSha256": "39ac08d4c6dd8f05c929d732181e39300f169f9e1fe2c5d1811df2e5e3253f6f",
+  "release": "20261214-sirocco-ochrekeep-private-rc1",
+  "version": "20261214-v125912",
+  "assets": 1493,
+  "files": 1492,
+  "assetBytes": 21736505,
+  "linked": 1484,
+  "copied": 8,
+  "manifestSha256": "9f0883e8824052b15e3004c86b50da24b1876c49293122fd04c6dac834f983de",
+  "recoverySha256": "67c2133abb658cc36eba8f1b7b2fc794cc27ae4d9b869ccaa2fa81565339397d",
+  "recoveryModuleSha256": "c0b96849cb236f01f3a6ae5ecee7ec30373b67f949be6d48502f8caa5441c63d",
+  "priorReceivingRows": 7,
+  "privateReceivingRows": 8,
+  "priorReceivingRowsPreserved": true,
+  "changes": [
+    {
+      "path": "./assets/civilization/ordinary-desert-production/service-receiving.mjs",
+      "sha256": "90fa5e86d13e58b93913accfeda1876fa088b25eb3f8d9d332cf6dd1d19871bf"
+    },
+    {
+      "path": "./assets/civilization/ordinary-desert-production/hearth-workplaces.mjs",
+      "sha256": "7053aeccd50e370c9f3c78bbdf8ceef48e35b171b1e827d3066bea060069ba09"
+    },
+    {
+      "path": "./",
+      "sha256": "7e97b7fedf2a896897fd1c4d5baab4b55068acd9442e00a4e791496c9de2f664"
+    },
+    {
+      "path": "./index.html",
+      "sha256": "7e97b7fedf2a896897fd1c4d5baab4b55068acd9442e00a4e791496c9de2f664"
+    },
+    {
+      "path": "./src/app-update.mjs",
+      "sha256": "5fc4523c3dd7d3638aa9df8eb46e1a00ecfa835b884216a81165afb818204a29"
+    },
+    {
+      "path": "./sw-m5.js",
+      "sha256": "4ed7335f0ab5d59e3f8f03f9648a14ab82f07c24f7798cf2f139363c670e72c3"
+    },
+    {
+      "path": "./sw-nonblock-stage.js",
+      "sha256": "7b29bb0be98672b82141894f730afa2d43b80c4a82426e603c4375d4aa3ae01f"
+    }
+  ],
+  "liveCatalogUnchanged": true,
+  "liveCatalogApprovedOriginals": 197,
+  "totalOriginalVersions": 3030,
+  "privateChangedSource": {
+    "canonicalId": "r1:bathhouse:desert:large:002",
+    "sourceVersion": "603cce996b46dd0a7726872d5c9140f0d9c625e87fe61c29a573e3e0e0088fce",
+    "turns": [
+      0
+    ],
+    "classes": [
+      "city"
+    ]
+  },
+  "stockScope": {
+    "site": "civ:surface-v1:1775983142:1:2",
+    "seed": 1775983142,
+    "name": "Ochrekeep",
+    "freshProfile": true
+  },
+  "earlierPreflightRefusal": "A full helper fixture copy was refused because its older baseline lacked the canonical Duneshift receiving row. The approved additive row route was used instead.",
+  "originalNativeWitness": "original-sirocco-city-native-workplace-binding.json",
+  "stockRunner": "tests/civ-original-desert-city-bath-browser.mjs",
+  "stockNativePreflightPassed": true,
+  "stockBrowserRunPending": true,
+  "productionQualified": false
+}

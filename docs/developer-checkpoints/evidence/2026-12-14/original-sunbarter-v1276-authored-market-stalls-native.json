@@ -1,0 +1,604 @@
+{
+  "scope": "Native source and original circulation of R2 service buildings",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "originalIndexSha256": "d5d44171a3edef432b8e5251467eaa7170f20edadde04fc189f3d63e9176fd86",
+  "available": 1,
+  "checked": 1,
+  "geometryReads": 1,
+  "producerReuse": {
+    "producerCalls": 0,
+    "reusedPayloads": 0,
+    "peakRetainedCells": 0
+  },
+  "workdayRole": "market-square",
+  "workdays": 1,
+  "nativeCompatible": 1,
+  "exceptions": {},
+  "milliseconds": 2907,
+  "results": [
+    {
+      "canonicalId": "r2:market-square:desert:large:03",
+      "sourceVersion": "13aaea4fa2acf070720c84cdbad9f95ea3ecc95bbdf93cfc126329a8179875e2",
+      "biome": "desert",
+      "category": "market-square",
+      "size": "large",
+      "producer": {
+        "path": "src/building-pool/unified/regional-markets.mjs",
+        "blob": "7723a32fe612f834554381792f486389b751cc14"
+      },
+      "originalWitness": {
+        "file": "qualification/regional-markets-native.json",
+        "digest": "596374a83be926a859063a210f39d37f477f0d6bff87f56b606985f5b75ce783",
+        "snapshot": "e7d4f68d2423594dab4b4c929de8b9cf8ab3691a7faffd95e4a12d70db037bef"
+      },
+      "payloadSha256": "13aaea4fa2acf070720c84cdbad9f95ea3ecc95bbdf93cfc126329a8179875e2",
+      "manual14Cells": 32,
+      "upperSections": [
+        {
+          "key": "sky:0,0,0",
+          "bytes": 4104
+        },
+        {
+          "key": "sky:0,1,0",
+          "bytes": 30672
+        },
+        {
+          "key": "sky:0,2,0",
+          "bytes": 16416
+        },
+        {
+          "key": "sky:1,0,0",
+          "bytes": 41256
+        },
+        {
+          "key": "sky:1,1,0",
+          "bytes": 37800
+        },
+        {
+          "key": "sky:1,2,0",
+          "bytes": 59616
+        },
+        {
+          "key": "sky:2,0,0",
+          "bytes": 15552
+        },
+        {
+          "key": "sky:2,1,0",
+          "bytes": 41472
+        }
+      ],
+      "nativeSnapshot": "e44da3b09aaafa5fb3752571fd0e525f7687abf8b2b9c81d1f17c26dbd085482",
+      "intrinsic": {
+        "turns": 1,
+        "dimensions": [
+          45,
+          13,
+          39
+        ],
+        "entrances": 2,
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 840,
+          "routeEdgesTested": 840,
+          "clearRouteEdges": 839
+        },
+        "targets": [
+          {
+            "name": "North caravan gates",
+            "local": [
+              14,
+              2,
+              9
+            ]
+          },
+          {
+            "name": "Open caravan square",
+            "local": [
+              20,
+              2,
+              21
+            ]
+          },
+          {
+            "name": "Western shaded stalls",
+            "local": [
+              8,
+              2,
+              24
+            ]
+          },
+          {
+            "name": "Eastern shaded stalls",
+            "local": [
+              37,
+              2,
+              22
+            ]
+          },
+          {
+            "name": "Southern loading pavilion",
+            "local": [
+              26,
+              2,
+              32
+            ]
+          }
+        ]
+      },
+      "workday": {
+        "appearance": "aw:seed-trader",
+        "visitor": {
+          "name": "Eastern shaded stalls",
+          "cell": [
+            37,
+            2,
+            22
+          ],
+          "floor": 4
+        },
+        "staff": {
+          "name": "Southern loading pavilion",
+          "cell": [
+            26,
+            2,
+            32
+          ]
+        },
+        "station": [
+          37,
+          2,
+          21
+        ],
+        "route": [
+          [
+            6.5,
+            2,
+            26.5
+          ],
+          [
+            6.5,
+            2,
+            27.5
+          ],
+          [
+            6.5,
+            2,
+            28.5
+          ],
+          [
+            7.5,
+            2,
+            28.5
+          ],
+          [
+            8.5,
+            2,
+            28.5
+          ],
+          [
+            9.5,
+            2,
+            28.5
+          ],
+          [
+            10.5,
+            2,
+            28.5
+          ],
+          [
+            11.5,
+            2,
+            28.5
+          ],
+          [
+            12.5,
+            2,
+            28.5
+          ],
+          [
+            12.5,
+            2,
+            29.5
+          ],
+          [
+            13.5,
+            2,
+            29.5
+          ],
+          [
+            14.5,
+            2,
+            29.5
+          ],
+          [
+            15.5,
+            2,
+            29.5
+          ],
+          [
+            16.5,
+            2,
+            29.5
+          ],
+          [
+            17.5,
+            2,
+            29.5
+          ],
+          [
+            18.5,
+            2,
+            29.5
+          ],
+          [
+            19.5,
+            2,
+            29.5
+          ],
+          [
+            20.5,
+            2,
+            29.5
+          ],
+          [
+            20.5,
+            2,
+            30.5
+          ],
+          [
+            20.5,
+            2,
+            31.5
+          ],
+          [
+            20.5,
+            2,
+            32.5
+          ],
+          [
+            20.5,
+            2,
+            33.5
+          ],
+          [
+            20.5,
+            2,
+            34.5
+          ],
+          [
+            20.5,
+            2,
+            35.5
+          ],
+          [
+            20.5,
+            2,
+            36.5
+          ],
+          [
+            19.5,
+            2,
+            36.5
+          ],
+          [
+            18.5,
+            2,
+            36.5
+          ],
+          [
+            18.5,
+            2,
+            37.5
+          ],
+          [
+            17.5,
+            2,
+            37.5
+          ]
+        ],
+        "verifiedMovementTicks": [
+          910,
+          908
+        ]
+      },
+      "marketStalls": [
+        {
+          "appearance": "aw:seed-trader",
+          "visitor": {
+            "name": "Western shaded stalls",
+            "cell": [
+              12,
+              2,
+              19
+            ],
+            "floor": 4
+          },
+          "staff": {
+            "name": "dried produce display",
+            "cell": [
+              6,
+              2,
+              23
+            ]
+          },
+          "station": [
+            12,
+            2,
+            17
+          ],
+          "route": [
+            [
+              15.5,
+              2,
+              6.5
+            ],
+            [
+              15.5,
+              2,
+              7.5
+            ],
+            [
+              16.5,
+              2,
+              8.5
+            ],
+            [
+              17.5,
+              2,
+              9.5
+            ],
+            [
+              18.5,
+              2,
+              9.5
+            ],
+            [
+              19.5,
+              2,
+              10.5
+            ],
+            [
+              20.5,
+              2,
+              11.5
+            ],
+            [
+              21.5,
+              2,
+              12.5
+            ]
+          ],
+          "verifiedMovementTicks": [
+            348,
+            346
+          ],
+          "sourceAnchors": {
+            "counter": [
+              12,
+              2,
+              18
+            ],
+            "stock": [
+              6,
+              2,
+              22
+            ]
+          },
+          "localRoute": [
+            [
+              6,
+              2,
+              23
+            ],
+            [
+              7,
+              2,
+              23
+            ],
+            [
+              8,
+              2,
+              22
+            ],
+            [
+              9,
+              2,
+              21
+            ],
+            [
+              9,
+              2,
+              20
+            ],
+            [
+              10,
+              2,
+              19
+            ],
+            [
+              11,
+              2,
+              18
+            ],
+            [
+              12,
+              2,
+              17
+            ]
+          ],
+          "fixtures": [
+            {
+              "at": [
+                12,
+                2,
+                18
+              ],
+              "asset": "pack5:086",
+              "orientation": 0,
+              "variant": "ledger-service"
+            },
+            {
+              "at": [
+                6,
+                2,
+                22
+              ],
+              "asset": "pack5:087",
+              "orientation": 0,
+              "variant": "stepped-market-tray"
+            }
+          ]
+        },
+        {
+          "appearance": "aw:seed-trader",
+          "visitor": {
+            "name": "Eastern shaded stalls",
+            "cell": [
+              32,
+              2,
+              17
+            ],
+            "floor": 4
+          },
+          "staff": {
+            "name": "eastern vendor display",
+            "cell": [
+              37,
+              2,
+              20
+            ]
+          },
+          "station": [
+            32,
+            2,
+            15
+          ],
+          "route": [
+            [
+              18.5,
+              2,
+              37.5
+            ],
+            [
+              19.5,
+              2,
+              38.5
+            ],
+            [
+              20.5,
+              2,
+              37.5
+            ],
+            [
+              21.5,
+              2,
+              36.5
+            ],
+            [
+              22.5,
+              2,
+              35.5
+            ],
+            [
+              23.5,
+              2,
+              34.5
+            ],
+            [
+              24.5,
+              2,
+              33.5
+            ],
+            [
+              23.5,
+              2,
+              32.5
+            ]
+          ],
+          "verifiedMovementTicks": [
+            412,
+            412
+          ],
+          "sourceAnchors": {
+            "counter": [
+              32,
+              2,
+              16
+            ],
+            "stock": [
+              37,
+              2,
+              19
+            ]
+          },
+          "localRoute": [
+            [
+              37,
+              2,
+              20
+            ],
+            [
+              38,
+              2,
+              19
+            ],
+            [
+              37,
+              2,
+              18
+            ],
+            [
+              36,
+              2,
+              17
+            ],
+            [
+              35,
+              2,
+              16
+            ],
+            [
+              34,
+              2,
+              15
+            ],
+            [
+              33,
+              2,
+              14
+            ],
+            [
+              32,
+              2,
+              15
+            ]
+          ],
+          "fixtures": [
+            {
+              "at": [
+                32,
+                2,
+                16
+              ],
+              "asset": "pack5:086",
+              "orientation": 0,
+              "variant": "ledger-service"
+            },
+            {
+              "at": [
+                37,
+                2,
+                19
+              ],
+              "asset": "pack5:087",
+              "orientation": 0,
+              "variant": "stepped-market-tray"
+            }
+          ]
+        }
+      ],
+      "state": "native-compatible"
+    }
+  ]
+}

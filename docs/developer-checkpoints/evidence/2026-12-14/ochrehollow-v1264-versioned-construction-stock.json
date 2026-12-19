@@ -1,0 +1,131 @@
+{
+  "identity": {
+    "site": "civ:surface-v1:1467945716:-2:3",
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "expected": [
+    "3412b2954bb3c6edefda5f442d4f923742518af8d62cab109b62d7a586296ea2",
+    "0e5c2033036d714ec9f68150ed0a4165c66d08959b179f896fbe696b12160d10"
+  ],
+  "target": {
+    "from": [
+      -1166,
+      9,
+      2573
+    ],
+    "support": [
+      -1168,
+      8,
+      2574
+    ],
+    "cell": [
+      -1168,
+      9,
+      2574
+    ],
+    "aim": [
+      -1167.5,
+      8.99,
+      2574.5
+    ],
+    "removeAim": [
+      -1167.5,
+      9.55,
+      2574.5
+    ]
+  },
+  "exactOriginalManual14Rows": 116,
+  "current": {
+    "origin": "http://127.0.0.1:49249/",
+    "release": "20261214-sirocco-and-versioned-construction-rc1",
+    "manifest": "82f19c6cf2148b74a084fa137db0ebfeea333e60844b663b699f021ac9eba5a4",
+    "assets": 1501
+  },
+  "older": {
+    "origin": "http://127.0.0.1:49246/",
+    "release": "20261214-original-gateway-and-rotated-shops-rc1",
+    "manifest": "1174b285f3c743ef8a31f0e07c027cc6bfa7306cade910bc00dd55796905771a",
+    "assets": 1493
+  },
+  "stage": "complete",
+  "errors": [],
+  "migration": {
+    "recordVersion": 12,
+    "reference": "{\"site\":\"civ:surface-v1:1467945716:-2:3\",\"seed\":1467945716,\"generator\":\"mythwrought-world-ascension-v120\",\"digest\":\"bc026713ebd0da6db4d05c6699e0f12e684459bdb899e3daf8891e209fdeb590\",\"kind\":\"extension\",\"extension\":\"manual14-v2\"}",
+    "receipt": {
+      "revision": 3,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "civ:extension",
+        "sourceRevision": "0",
+        "attemptId": "civ:surface-v1:1467945716:-2:3:extension:manual14-v2",
+        "expectedRevision": 2,
+        "evidence": "{\"site\":\"civ:surface-v1:1467945716:-2:3\",\"seed\":1467945716,\"generator\":\"mythwrought-world-ascension-v120\",\"digest\":\"bc026713ebd0da6db4d05c6699e0f12e684459bdb899e3daf8891e209fdeb590\",\"kind\":\"extension\",\"extension\":\"manual14-v2\"}"
+      },
+      "claim": "civ:surface-v1:1467945716:-2:3:extension:manual14-v2",
+      "outcome": "{\"reference\":\"{\\\"site\\\":\\\"civ:surface-v1:1467945716:-2:3\\\",\\\"seed\\\":1467945716,\\\"generator\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"digest\\\":\\\"bc026713ebd0da6db4d05c6699e0f12e684459bdb899e3daf8891e209fdeb590\\\",\\\"kind\\\":\\\"extension\\\",\\\"extension\\\":\\\"manual14-v2\\\"}\",\"placements\":[{\"canonicalId\":\"r1:house:desert:small:015\",\"sourceVersion\":\"691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78\",\"origin\":[-1226,14,2684],\"turns\":3},{\"canonicalId\":\"r1:farm-barn:desert:small:001\",\"sourceVersion\":\"d307d756c5cded505303775e899dd4816cf05a40d9b9a02cf1ab53b1104a949d\",\"origin\":[-1209,12,2655],\"turns\":0},{\"canonicalId\":\"r2:butcher:desert:small:01\",\"sourceVersion\":\"dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b\",\"origin\":[-1038,13,2703],\"turns\":1},{\"canonicalId\":\"r1:bathhouse:desert:medium:001\",\"sourceVersion\":\"819f017cbe1057b9b16bc9d2eabd2072f72cdbd9a126a8294f90ef02550319f0\",\"origin\":[-1146,9,2687],\"turns\":0},{\"canonicalId\":\"r1:house:desert:small:016\",\"sourceVersion\":\"79e083fd2342bf54a9c97452cbe8b031ac0e837e9d75b2662b1ddae211e7aef9\",\"origin\":[-1179,12,2792],\"turns\":1},{\"canonicalId\":\"r1:house:desert:small:011\",\"sourceVersion\":\"b5e99f21e34862c4285010c1b2c853158833096b994dc92cfbb2af3973858c84\",\"origin\":[-1163,9,2545],\"turns\":3},{\"canonicalId\":\"r1:house:desert:small:012\",\"sourceVersion\":\"215f985769bf82253eee01497b30eaf9b7128a139a78c52af6d0be8adfbd0e33\",\"origin\":[-1157,11,2846],\"turns\":3},{\"canonicalId\":\"r1:house:desert:small:020\",\"sourceVersion\":\"4b784c3528db519bccafcdea5e6b3e2317c723fb1cd8f8c3fbda56fbac76f751\",\"origin\":[-1249,12,2748],\"turns\":0}]}"
+    },
+    "fence": "mythwrought.manual14.construction-fence.v2:{\"body\":\"{\\\"seed\\\":1467945716,\\\"generator\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"legacyAuthoredTerrain\\\":null}\",\"checksum\":\"76ac04f3\"}",
+    "primary": "{\"state\":{\"format\":\"mythwrought.manual-block-packs-1-and-4.v2\",\"seed\":1467945716,\"generator\":\"mythwrought-world-ascension-v120\",\"revision\":0,\"sources\":[],\"pages\":[{\"key\":\"-64,169,0\",\"changes\":[{\"at\":[-1019,15,2708],\"row\":{\"asset\":\"pack4:035\",\"numericId\":165,\"at\":[-1019,15,2708],\"orientation\":1}},{\"at\":[-1016,15,2719],\"row\":{\"asset\":\"pack4:058\",\"numericId\":171,\"at\":[-1016,15,2719],\"orientation\":1}},{\"at\":[-1015,16,2706],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1015,16,2706],\"orientation\":0}},{\"at\":[-1013,16,2708],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1013,16,2708],\"orientation\":1}},{\"at\":[-1024,16,2711],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1024,16,2711],\"orientation\":1}},{\"at\":[-1022,16,2713],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1022,16,2713],\"orientation\":3}},{\"at\":[-1013,16,2715],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1013,16,2715],\"orientation\":1}}]},{\"key\":\"-64,170,0\",\"changes\":[{\"at\":[-1022,15,2724],\"row\":{\"asset\":\"pack4:059\",\"numericId\":172,\"at\":[-1022,15,2724],\"orientation\":1}},{\"at\":[-1014,16,2721],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1014,16,2721],\"orientation\":2}},{\"at\":[-1020,16,2722],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1020,16,2722],\"orientation\":1}},{\"at\":[-1022,16,2727],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1022,16,2727],\"orientation\":2}}]},{\"key\":\"-65,169,0\",\"changes\":[{\"at\":[-1032,15,2708],\"row\":{\"asset\":\"pack4:057\",\"numericId\":170,\"at\":[-1032,15,2708],\"orientation\":1}},{\"at\":[-1027,15,2708],\"row\":{\"asset\":\"pack4:057\",\"numericId\":170,\"at\":[-1027,15,2708],\"orientation\":1}},{\"at\":[-1035,15,2709],\"row\":{\"asset\":\"pack4:035\",\"numericId\":165,\"at\":[-1035,15,2709],\"orientation\":1}},{\"at\":[-1034,15,2715],\"row\":{\"asset\":\"pack4:057\",\"numericId\":170,\"at\":[-1034,15,2715],\"orientation\":1}},{\"at\":[-1029,16,2706],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1029,16,2706],\"orientation\":0}},{\"at\":[-1036,16,2713],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1036,16,2713],\"orientation\":3}},{\"at\":[-1032,16,2717],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1032,16,2717],\"orientation\":2}},{\"at\":[-1030,16,2719],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1030,16,2719],\"orientation\":3}}]},{\"key\":\"-65,170,0\",\"changes\":[{\"at\":[-1025,15,2720],\"row\":{\"asset\":\"pack4:035\",\"numericId\":165,\"at\":[-1025,15,2720],\"orientation\":1}},{\"at\":[-1027,15,2725],\"row\":{\"asset\":\"pack4:059\",\"numericId\":172,\"at\":[-1027,15,2725],\"orientation\":1}},{\"at\":[-1036,15,2728],\"row\":{\"asset\":\"pack4:035\",\"numericId\":165,\"at\":[-1036,15,2728],\"orientation\":1}},{\"at\":[-1035,15,2730],\"row\":{\"asset\":\"pack4:057\",\"numericId\":170,\"at\":[-1035,15,2730],\"orientation\":1}},{\"at\":[-1032,15,2730],\"row\":{\"asset\":\"pack4:058\",\"numericId\":171,\"at\":[-1032,15,2730],\"orientation\":1}},{\"at\":[-1036,16,2720],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1036,16,2720],\"orientation\":0}},{\"at\":[-1037,16,2726],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1037,16,2726],\"orientation\":3}},{\"at\":[-1031,16,2732],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1031,16,2732],\"orientation\":2}}]},{\"key\":\"-71,159,0\",\"changes\":[{\"at\":[-1135,11,2553],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1135,11,2553],\"orientation\":1}}]},{\"key\":\"-71,160,0\",\"changes\":[{\"at\":[-1135,11,2568],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1135,11,2568],\"orientation\":1}}]},{\"key\":\"-71,168,0\",\"changes\":[{\"at\":[-1129,11,2688],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1129,11,2688],\"orientation\":0}},{\"at\":[-1127,11,2692],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1127,11,2692],\"orientation\":1}},{\"at\":[-1127,11,2699],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1127,11,2699],\"orientation\":1}}]},{\"key\":\"-71,169,0\",\"changes\":[{\"at\":[-1131,11,2708],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1131,11,2708],\"orientation\":2}}]},{\"key\":\"-71,178,0\",\"changes\":[{\"at\":[-1132,13,2852],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1132,13,2852],\"orientation\":1}}]},{\"key\":\"-71,179,0\",\"changes\":[{\"at\":[-1132,13,2864],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1132,13,2864],\"orientation\":1}}]},{\"key\":\"-72,159,0\",\"changes\":[{\"at\":[-1148,10,2550],\"row\":{\"asset\":\"pack4:059\",\"numericId\":172,\"at\":[-1148,10,2550],\"orientation\":3}},{\"at\":[-1149,11,2546],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1149,11,2546],\"orientation\":0}},{\"at\":[-1143,11,2546],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1143,11,2546],\"orientation\":0}}]},{\"key\":\"-72,160,0\",\"changes\":[{\"at\":[-1146,10,2565],\"row\":{\"asset\":\"pack4:035\",\"numericId\":165,\"at\":[-1146,10,2565],\"orientation\":3}},{\"at\":[-1149,10,2572],\"row\":{\"asset\":\"pack4:057\",\"numericId\":170,\"at\":[-1149,10,2572],\"orientation\":3}}]},{\"key\":\"-72,161,0\",\"changes\":[{\"at\":[-1150,11,2577],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1150,11,2577],\"orientation\":2}}]},{\"key\":\"-72,168,0\",\"changes\":[{\"at\":[-1143,11,2688],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1143,11,2688],\"orientation\":0}},{\"at\":[-1145,11,2692],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1145,11,2692],\"orientation\":3}},{\"at\":[-1145,11,2699],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1145,11,2699],\"orientation\":3}}]},{\"key\":\"-72,169,0\",\"changes\":[{\"at\":[-1141,11,2708],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1141,11,2708],\"orientation\":2}}]},{\"key\":\"-72,177,0\",\"changes\":[{\"at\":[-1144,13,2847],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1144,13,2847],\"orientation\":0}},{\"at\":[-1139,13,2847],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1139,13,2847],\"orientation\":0}}]},{\"key\":\"-72,178,0\",\"changes\":[{\"at\":[-1145,12,2850],\"row\":{\"asset\":\"pack4:059\",\"numericId\":172,\"at\":[-1145,12,2850],\"orientation\":3}},{\"at\":[-1141,12,2863],\"row\":{\"asset\":\"pack4:035\",\"numericId\":165,\"at\":[-1141,12,2863],\"orientation\":3}}]},{\"key\":\"-72,179,0\",\"changes\":[{\"at\":[-1152,12,2869],\"row\":{\"asset\":\"pack4:058\",\"numericId\":171,\"at\":[-1152,12,2869],\"orientation\":3}},{\"at\":[-1145,12,2871],\"row\":{\"asset\":\"pack4:057\",\"numericId\":170,\"at\":[-1145,12,2871],\"orientation\":3}},{\"at\":[-1139,13,2868],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1139,13,2868],\"orientation\":2}},{\"at\":[-1146,13,2876],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1146,13,2876],\"orientation\":2}}]},{\"key\":\"-73,159,0\",\"changes\":[{\"at\":[-1156,10,2556],\"row\":{\"asset\":\"pack4:059\",\"numericId\":172,\"at\":[-1156,10,2556],\"orientation\":3}},{\"at\":[-1162,11,2555],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1162,11,2555],\"orientation\":3}}]},{\"key\":\"-73,160,0\",\"changes\":[{\"at\":[-1158,10,2566],\"row\":{\"asset\":\"pack4:058\",\"numericId\":171,\"at\":[-1158,10,2566],\"orientation\":3}},{\"at\":[-1162,11,2561],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1162,11,2561],\"orientation\":3}},{\"at\":[-1162,11,2567],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1162,11,2567],\"orientation\":3}}]},{\"key\":\"-73,174,0\",\"changes\":[{\"at\":[-1162,14,2793],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1162,14,2793],\"orientation\":0}},{\"at\":[-1168,14,2797],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1168,14,2797],\"orientation\":0}},{\"at\":[-1158,14,2797],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1158,14,2797],\"orientation\":1}}]},{\"key\":\"-73,175,0\",\"changes\":[{\"at\":[-1161,13,2800],\"row\":{\"asset\":\"pack4:058\",\"numericId\":171,\"at\":[-1161,13,2800],\"orientation\":1}},{\"at\":[-1168,13,2805],\"row\":{\"asset\":\"pack4:059\",\"numericId\":172,\"at\":[-1168,13,2805],\"orientation\":1}},{\"at\":[-1161,13,2812],\"row\":{\"asset\":\"pack4:059\",\"numericId\":172,\"at\":[-1161,13,2812],\"orientation\":1}},{\"at\":[-1158,14,2806],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1158,14,2806],\"orientation\":1}},{\"at\":[-1158,14,2814],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1158,14,2814],\"orientation\":1}}]},{\"key\":\"-73,176,0\",\"changes\":[{\"at\":[-1167,13,2818],\"row\":{\"asset\":\"pack4:059\",\"numericId\":172,\"at\":[-1167,13,2818],\"orientation\":1}},{\"at\":[-1168,14,2826],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1168,14,2826],\"orientation\":2}}]},{\"key\":\"-73,178,0\",\"changes\":[{\"at\":[-1153,12,2859],\"row\":{\"asset\":\"pack4:059\",\"numericId\":172,\"at\":[-1153,12,2859],\"orientation\":3}},{\"at\":[-1153,13,2854],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1153,13,2854],\"orientation\":0}},{\"at\":[-1156,13,2856],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1156,13,2856],\"orientation\":3}}]},{\"key\":\"-73,179,0\",\"changes\":[{\"at\":[-1156,13,2865],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1156,13,2865],\"orientation\":3}},{\"at\":[-1156,13,2871],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1156,13,2871],\"orientation\":3}}]},{\"key\":\"-74,174,0\",\"changes\":[{\"at\":[-1178,14,2798],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1178,14,2798],\"orientation\":3}}]},{\"key\":\"-74,175,0\",\"changes\":[{\"at\":[-1176,14,2805],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1176,14,2805],\"orientation\":2}},{\"at\":[-1176,14,2815],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1176,14,2815],\"orientation\":0}}]},{\"key\":\"-74,176,0\",\"changes\":[{\"at\":[-1178,14,2820],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1178,14,2820],\"orientation\":3}}]},{\"key\":\"-75,166,0\",\"changes\":[{\"at\":[-1194,14,2656],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1194,14,2656],\"orientation\":0}},{\"at\":[-1192,14,2660],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1192,14,2660],\"orientation\":1}},{\"at\":[-1192,14,2668],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1192,14,2668],\"orientation\":1}}]},{\"key\":\"-75,167,0\",\"changes\":[{\"at\":[-1195,14,2676],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1195,14,2676],\"orientation\":2}}]},{\"key\":\"-76,166,0\",\"changes\":[{\"at\":[-1206,14,2656],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1206,14,2656],\"orientation\":0}},{\"at\":[-1208,14,2660],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1208,14,2660],\"orientation\":3}},{\"at\":[-1208,14,2668],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1208,14,2668],\"orientation\":3}}]},{\"key\":\"-76,167,0\",\"changes\":[{\"at\":[-1205,14,2676],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1205,14,2676],\"orientation\":2}},{\"at\":[-1214,16,2685],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1214,16,2685],\"orientation\":0}}]},{\"key\":\"-76,168,0\",\"changes\":[{\"at\":[-1214,15,2690],\"row\":{\"asset\":\"pack4:059\",\"numericId\":172,\"at\":[-1214,15,2690],\"orientation\":3}},{\"at\":[-1214,15,2703],\"row\":{\"asset\":\"pack4:059\",\"numericId\":172,\"at\":[-1214,15,2703],\"orientation\":3}},{\"at\":[-1203,16,2689],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1203,16,2689],\"orientation\":1}},{\"at\":[-1203,16,2697],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1203,16,2697],\"orientation\":1}},{\"at\":[-1205,16,2701],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1205,16,2701],\"orientation\":2}}]},{\"key\":\"-76,169,0\",\"changes\":[{\"at\":[-1215,16,2710],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1215,16,2710],\"orientation\":2}},{\"at\":[-1212,16,2710],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1212,16,2710],\"orientation\":2}}]},{\"key\":\"-77,168,0\",\"changes\":[{\"at\":[-1222,15,2693],\"row\":{\"asset\":\"pack4:059\",\"numericId\":172,\"at\":[-1222,15,2693],\"orientation\":3}},{\"at\":[-1221,15,2701],\"row\":{\"asset\":\"pack4:058\",\"numericId\":171,\"at\":[-1221,15,2701],\"orientation\":3}},{\"at\":[-1225,16,2693],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1225,16,2693],\"orientation\":3}},{\"at\":[-1225,16,2697],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1225,16,2697],\"orientation\":3}}]},{\"key\":\"-77,169,0\",\"changes\":[{\"at\":[-1225,16,2704],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1225,16,2704],\"orientation\":3}}]},{\"key\":\"-77,171,0\",\"changes\":[{\"at\":[-1232,14,2749],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1232,14,2749],\"orientation\":0}},{\"at\":[-1224,14,2749],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1224,14,2749],\"orientation\":0}}]},{\"key\":\"-77,172,0\",\"changes\":[{\"at\":[-1224,13,2756],\"row\":{\"asset\":\"pack4:064\",\"numericId\":177,\"at\":[-1224,13,2756],\"orientation\":0}},{\"at\":[-1226,13,2764],\"row\":{\"asset\":\"pack4:059\",\"numericId\":172,\"at\":[-1226,13,2764],\"orientation\":0}},{\"at\":[-1217,14,2754],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1217,14,2754],\"orientation\":1}},{\"at\":[-1223,14,2760],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1223,14,2760],\"orientation\":1}},{\"at\":[-1223,14,2764],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1223,14,2764],\"orientation\":1}}]},{\"key\":\"-77,173,0\",\"changes\":[{\"at\":[-1223,13,2772],\"row\":{\"asset\":\"pack4:057\",\"numericId\":170,\"at\":[-1223,13,2772],\"orientation\":0}},{\"at\":[-1217,14,2771],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1217,14,2771],\"orientation\":1}},{\"at\":[-1222,14,2774],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1222,14,2774],\"orientation\":2}}]},{\"key\":\"-78,171,0\",\"changes\":[{\"at\":[-1238,14,2749],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1238,14,2749],\"orientation\":0}}]},{\"key\":\"-78,172,0\",\"changes\":[{\"at\":[-1233,13,2752],\"row\":{\"asset\":\"pack4:059\",\"numericId\":172,\"at\":[-1233,13,2752],\"orientation\":0}},{\"at\":[-1244,13,2763],\"row\":{\"asset\":\"pack4:057\",\"numericId\":170,\"at\":[-1244,13,2763],\"orientation\":0}},{\"at\":[-1240,14,2752],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1240,14,2752],\"orientation\":3}},{\"at\":[-1245,14,2756],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1245,14,2756],\"orientation\":0}},{\"at\":[-1248,14,2762],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1248,14,2762],\"orientation\":3}}]},{\"key\":\"-78,173,0\",\"changes\":[{\"at\":[-1240,14,2771],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1240,14,2771],\"orientation\":3}},{\"at\":[-1235,14,2774],\"row\":{\"asset\":\"pack4:030\",\"numericId\":159,\"at\":[-1235,14,2774],\"orientation\":2}}]}]},\"checksum\":\"eda7e134\"}"
+  },
+  "placed": {
+    "revision": 1,
+    "cell": [
+      -1168,
+      9,
+      2574
+    ],
+    "primarySha256": "0cae0495c9e50f9c6dac78564e23eb1e66e7cd14d8c3a2580238f64e3e45b011"
+  },
+  "olderRefusal": "World creation refused: World requires its verified settlement source and receipts. Existing saves were not replaced.",
+  "coldStock": {
+    "offline": true,
+    "exactReceipts": [
+      {
+        "revision": 1,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "civ:placement",
+          "sourceRevision": "0",
+          "attemptId": "civ:surface-v1:1467945716:-2:3",
+          "expectedRevision": 0,
+          "evidence": "{\"site\":\"civ:surface-v1:1467945716:-2:3\",\"seed\":1467945716,\"generator\":\"mythwrought-world-ascension-v120\",\"digest\":\"3412b2954bb3c6edefda5f442d4f923742518af8d62cab109b62d7a586296ea2\"}"
+        },
+        "claim": "civ:surface-v1:1467945716:-2:3",
+        "outcome": "{\"reference\":\"{\\\"site\\\":\\\"civ:surface-v1:1467945716:-2:3\\\",\\\"seed\\\":1467945716,\\\"generator\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"digest\\\":\\\"3412b2954bb3c6edefda5f442d4f923742518af8d62cab109b62d7a586296ea2\\\"}\",\"placements\":[{\"canonicalId\":\"r1:house:desert:small:015\",\"sourceVersion\":\"691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78\",\"origin\":[-1226,14,2684],\"turns\":3},{\"canonicalId\":\"r1:farm-barn:desert:small:001\",\"sourceVersion\":\"d307d756c5cded505303775e899dd4816cf05a40d9b9a02cf1ab53b1104a949d\",\"origin\":[-1209,12,2655],\"turns\":0},{\"canonicalId\":\"r2:butcher:desert:small:01\",\"sourceVersion\":\"dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b\",\"origin\":[-1038,13,2703],\"turns\":1},{\"canonicalId\":\"r1:bathhouse:desert:medium:001\",\"sourceVersion\":\"819f017cbe1057b9b16bc9d2eabd2072f72cdbd9a126a8294f90ef02550319f0\",\"origin\":[-1146,9,2687],\"turns\":0},{\"canonicalId\":\"r1:house:desert:small:016\",\"sourceVersion\":\"79e083fd2342bf54a9c97452cbe8b031ac0e837e9d75b2662b1ddae211e7aef9\",\"origin\":[-1179,12,2792],\"turns\":1},{\"canonicalId\":\"r1:house:desert:small:011\",\"sourceVersion\":\"b5e99f21e34862c4285010c1b2c853158833096b994dc92cfbb2af3973858c84\",\"origin\":[-1163,9,2545],\"turns\":3},{\"canonicalId\":\"r1:house:desert:small:012\",\"sourceVersion\":\"215f985769bf82253eee01497b30eaf9b7128a139a78c52af6d0be8adfbd0e33\",\"origin\":[-1157,11,2846],\"turns\":3},{\"canonicalId\":\"r1:house:desert:small:020\",\"sourceVersion\":\"4b784c3528db519bccafcdea5e6b3e2317c723fb1cd8f8c3fbda56fbac76f751\",\"origin\":[-1249,12,2748],\"turns\":0}]}"
+      },
+      {
+        "revision": 2,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "civ:road",
+          "sourceRevision": "0",
+          "attemptId": "civ:surface-v1:1467945716:-2:3:road",
+          "expectedRevision": 1,
+          "evidence": "{\"site\":\"civ:surface-v1:1467945716:-2:3\",\"seed\":1467945716,\"generator\":\"mythwrought-world-ascension-v120\",\"digest\":\"0e5c2033036d714ec9f68150ed0a4165c66d08959b179f896fbe696b12160d10\",\"kind\":\"road\"}"
+        },
+        "claim": "civ:surface-v1:1467945716:-2:3:road",
+        "outcome": "{\"site\":\"civ:surface-v1:1467945716:-2:3\",\"seed\":1467945716,\"generator\":\"mythwrought-world-ascension-v120\",\"digest\":\"0e5c2033036d714ec9f68150ed0a4165c66d08959b179f896fbe696b12160d10\",\"kind\":\"road\"}"
+      },
+      {
+        "revision": 3,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "civ:extension",
+          "sourceRevision": "0",
+          "attemptId": "civ:surface-v1:1467945716:-2:3:extension:manual14-v2",
+          "expectedRevision": 2,
+          "evidence": "{\"site\":\"civ:surface-v1:1467945716:-2:3\",\"seed\":1467945716,\"generator\":\"mythwrought-world-ascension-v120\",\"digest\":\"bc026713ebd0da6db4d05c6699e0f12e684459bdb899e3daf8891e209fdeb590\",\"kind\":\"extension\",\"extension\":\"manual14-v2\"}"
+        },
+        "claim": "civ:surface-v1:1467945716:-2:3:extension:manual14-v2",
+        "outcome": "{\"reference\":\"{\\\"site\\\":\\\"civ:surface-v1:1467945716:-2:3\\\",\\\"seed\\\":1467945716,\\\"generator\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"digest\\\":\\\"bc026713ebd0da6db4d05c6699e0f12e684459bdb899e3daf8891e209fdeb590\\\",\\\"kind\\\":\\\"extension\\\",\\\"extension\\\":\\\"manual14-v2\\\"}\",\"placements\":[{\"canonicalId\":\"r1:house:desert:small:015\",\"sourceVersion\":\"691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78\",\"origin\":[-1226,14,2684],\"turns\":3},{\"canonicalId\":\"r1:farm-barn:desert:small:001\",\"sourceVersion\":\"d307d756c5cded505303775e899dd4816cf05a40d9b9a02cf1ab53b1104a949d\",\"origin\":[-1209,12,2655],\"turns\":0},{\"canonicalId\":\"r2:butcher:desert:small:01\",\"sourceVersion\":\"dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b\",\"origin\":[-1038,13,2703],\"turns\":1},{\"canonicalId\":\"r1:bathhouse:desert:medium:001\",\"sourceVersion\":\"819f017cbe1057b9b16bc9d2eabd2072f72cdbd9a126a8294f90ef02550319f0\",\"origin\":[-1146,9,2687],\"turns\":0},{\"canonicalId\":\"r1:house:desert:small:016\",\"sourceVersion\":\"79e083fd2342bf54a9c97452cbe8b031ac0e837e9d75b2662b1ddae211e7aef9\",\"origin\":[-1179,12,2792],\"turns\":1},{\"canonicalId\":\"r1:house:desert:small:011\",\"sourceVersion\":\"b5e99f21e34862c4285010c1b2c853158833096b994dc92cfbb2af3973858c84\",\"origin\":[-1163,9,2545],\"turns\":3},{\"canonicalId\":\"r1:house:desert:small:012\",\"sourceVersion\":\"215f985769bf82253eee01497b30eaf9b7128a139a78c52af6d0be8adfbd0e33\",\"origin\":[-1157,11,2846],\"turns\":3},{\"canonicalId\":\"r1:house:desert:small:020\",\"sourceVersion\":\"4b784c3528db519bccafcdea5e6b3e2317c723fb1cd8f8c3fbda56fbac76f751\",\"origin\":[-1249,12,2748],\"turns\":0}]}"
+      }
+    ],
+    "beforeRows": 116,
+    "removedRevision": 2,
+    "exactOtherOwners": true,
+    "exactPriorSave": true
+  },
+  "pass": true
+}

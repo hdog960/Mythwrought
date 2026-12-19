@@ -12,7 +12,7 @@ function compiledShader(gl,type,source){
   }
   return shader;
 }
-function linkedProgram(gl,vs,fs){
+export function linkedProgram(gl,vs,fs,{attributeLocations}={}){
   const vertex=compiledShader(gl,gl.VERTEX_SHADER,vs);
   let fragment=null,program=null;
   try{
@@ -21,6 +21,9 @@ function linkedProgram(gl,vs,fs){
     if(!program)throw Error('WebGL program allocation failed');
     gl.attachShader(program,vertex);
     gl.attachShader(program,fragment);
+    if(attributeLocations){
+      for(const [name,location] of Object.entries(attributeLocations))gl.bindAttribLocation(program,location,name);
+    }
     gl.linkProgram(program);
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))
       throw Error('WebGL program link failed: '+(gl.getProgramInfoLog(program)||'unknown error'));
@@ -33,13 +36,41 @@ function linkedProgram(gl,vs,fs){
     if(fragment)gl.deleteShader(fragment);
   }
 }
-export function buildGpuPipeline(gl,{terrainVertex,terrainFragment,skyVertex,skyFragment}){
+/** Keep the base-colors fragment path and reuse the existing terrain buffers. */
+export function buildEconomyTerrain(gl,{vertex,fragment,attributeLocations,uniformNames}){
+  const qualityUniform='uniform float uArtQuality;';
+  if(!fragment.includes(qualityUniform))throw Error('Missing terrain quality uniform');
+  const source=fragment.replace(qualityUniform,'const float uArtQuality = 0.0;');
+  const program=linkedProgram(gl,vertex,source,{attributeLocations});
+  try{
+    const uniforms=Object.fromEntries(uniformNames.map(name=>[name,gl.getUniformLocation(program,name)]));
+    return {program,uniforms};
+  }catch(error){
+    gl.deleteProgram(program);
+    throw error;
+  }
+}
+
+export function buildGpuPipeline(gl,{terrainVertex,terrainFragment,skyVertex,skyFragment,skyFragmentOverride,skyFragmentAppearance}){
   if(!gl||[terrainVertex,terrainFragment,skyVertex,skyFragment].some(v=>typeof v!=='string'||!v.length))
     throw Error('Invalid WebGL pipeline sources');
-  const resources={terrainProgram:null,skyProgram:null,outlineBuffer:null};
+  const resources={terrainProgram:null,skyProgram:null,outlineBuffer:null,skyRefined:false};
   try{
     resources.terrainProgram=linkedProgram(gl,terrainVertex,terrainFragment);
-    resources.skyProgram=linkedProgram(gl,skyVertex,skyFragment);
+    if(typeof skyFragmentAppearance==='string'&&skyFragmentAppearance&&
+       skyFragmentAppearance!==skyFragmentOverride&&skyFragmentAppearance!==skyFragment){
+      try{
+        resources.skyProgram=linkedProgram(gl,skyVertex,skyFragmentAppearance);
+        resources.skyRefined=true;
+      }catch{/* Keep the lunar-only shader available. */}
+    }
+    if(!resources.skyProgram&&typeof skyFragmentOverride==='string'&&skyFragmentOverride&&skyFragmentOverride!==skyFragment){
+      try{
+        resources.skyProgram=linkedProgram(gl,skyVertex,skyFragmentOverride);
+        resources.skyRefined=true;
+      }catch{/* Retry the same sky pass with its original shader. */}
+    }
+    if(!resources.skyProgram)resources.skyProgram=linkedProgram(gl,skyVertex,skyFragment);
     gl.useProgram(resources.terrainProgram);
     resources.atPos=gl.getAttribLocation(resources.terrainProgram,'aPos');
     resources.atColor=gl.getAttribLocation(resources.terrainProgram,'aColor');
@@ -71,6 +102,7 @@ export function buildGpuPipeline(gl,{terrainVertex,terrainFragment,skyVertex,sky
       lunarVisibility:gl.getUniformLocation(resources.skyProgram,'uLunarVisibility[0]'),
       starVisibility:gl.getUniformLocation(resources.skyProgram,'uStarVisibility'),
       twinkleAngle:gl.getUniformLocation(resources.skyProgram,'uTwinkleAngle'),
+      twinkleAmplitude:gl.getUniformLocation(resources.skyProgram,'uTwinkleAmplitude'),
       cloudShiftA:gl.getUniformLocation(resources.skyProgram,'uCloudShiftA'),
       cloudShiftB:gl.getUniformLocation(resources.skyProgram,'uCloudShiftB'),
       s5Type:gl.getUniformLocation(resources.skyProgram,'uS5EventType'),

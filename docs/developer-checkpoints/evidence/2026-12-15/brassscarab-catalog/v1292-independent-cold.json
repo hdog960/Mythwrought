@@ -1,0 +1,105 @@
+{
+  "release": "20261215-brassscarab-city-and-pearvesper-rc1",
+  "errors": [],
+  "coldTransport": {
+    "path": "/nonblock-stage-assets.json",
+    "error": "net::ERR_INTERNET_DISCONNECTED"
+  },
+  "stockWorld": {
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "catalog": {
+    "checked": [
+      {
+        "canonicalId": "r2:jeweler:desert:large:03",
+        "sourceVersion": "938d47d21100f8ba1a9ae14271ba0524a11e4680e241ec2cd29cb812cb64f8e4",
+        "classes": [
+          "city"
+        ],
+        "turns": [
+          1
+        ],
+        "rooms": 0
+      }
+    ],
+    "offline": true,
+    "qualifiedVersions": 206,
+    "originalVersions": 3030,
+    "city": {
+      "biome": "desert",
+      "classification": "city",
+      "originalSizes": [
+        20,
+        30
+      ],
+      "minimumResidents": 32,
+      "qualifiedVersions": 44,
+      "uniqueBuildingCapacity": 26,
+      "missingRoles": [],
+      "byCount": [
+        {
+          "count": 20,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 21,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 22,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 23,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 24,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 25,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 26,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 27,
+          "possibleBeds": 35,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 28,
+          "possibleBeds": 35,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 29,
+          "possibleBeds": 35,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 30,
+          "possibleBeds": 35,
+          "state": "insufficient-eligible-buildings"
+        }
+      ]
+    },
+    "fetched": [
+      "/assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+      "/assets/civilization/ordinary-desert-production/catalog.json.gz",
+      "/assets/civilization/ordinary-desert-production/services/938d47d21100f8ba1a9ae14271ba0524a11e4680e241ec2cd29cb812cb64f8e4.json.gz"
+    ]
+  },
+  "stage": "exact original City catalog and building payloads verified offline"
+}

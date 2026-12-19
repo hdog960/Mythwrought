@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict';
+import {writeFile} from 'node:fs/promises';
+import {FourRegionWorld,fourRegionProfile} from './src/manual-biomes/profile-world.mjs';
+import {Pack2LiveWorld} from './src/pack2-world.mjs';
+import {createM7MobCollisionReader} from './src/mobs/ecosystem-world-geometry.mjs';
+import {createMobHostView} from './src/mobs/host-view.mjs';
+import {MobEngine} from './src/mobs/engine.mjs';
+import {worldGeneratorForArchipelagoBotany} from './src/veilreach-expansion/frontier-botany-catalog.mjs';
+import {archipelagoWildlife} from './src/veilreach-expansion/frontier-archipelago-wildlife.mjs';
+import {archipelagoSiteDistance} from './src/veilreach-expansion/frontier-ecosystems.mjs';
+import {veilreachPlant} from './src/veilreach/flora.mjs';
+import {BLOCK,collides} from './src/voxel.mjs';
+import {runtimeSectionForY} from './src/world-height.mjs';
+const started=performance.now(), [output] = process.argv.slice(2);
+const seed=27206, generator=worldGeneratorForArchipelagoBotany('lattice-sound');
+const base=new FourRegionWorld(seed,fourRegionProfile(seed,generator)),world=new Pack2LiveWorld(base);
+const originalSave=world.save(), originalPack2=world.pack2Snapshot();
+const site=base.celestialFrontierArchipelago.islands.find(site=>site.id==='lattice-entrance');
+const { species }=archipelagoWildlife.find(({species})=>species.id==='frontier-verdant-driftstilt');
+const reader=createM7MobCollisionReader(world);
+const known=(x,z,s)=>Boolean(base.skyIslandSectionMask(x,z)&(1<<(s-1)));
+function queryFor(world, resident=known){
+  return createMobHostView(world,{resident,revision:()=>0,sectionAt:runtimeSectionForY,
+    biomeAt:()=>({id:'forest',hazard:false}),skyAt:()=>({light:.65,dayPhase:'day'}),caveAt:()=>({ready:true})});
+}
+const baseline=queryFor(reader);
+const candidate=queryFor({...reader,mobMountainShape:id=>reader.mobMountainShape?.(id)??veilreachPlant(id)});
+const unloaded=queryFor({...reader,mobMountainShape:id=>reader.mobMountainShape?.(id)??veilreachPlant(id)},()=>false);
+const rows=[...base.celestialFrontierBotany,...base.celestialFrontierGroundcover].filter(({cell:[x,,z]})=>archipelagoSiteDistance(site,x,z)<=1);
+const observed=[];
+for(const {plant,cell} of rows){
+  const [x,feet,z]=cell, point=[x+.5,feet,z+.5], id=world.get(...cell), native=veilreachPlant(id);
+  assert.equal(native,plant);
+  if(native.solid||collides(world,...point)||!collides(world,point[0],feet-.002,point[2]))continue;
+  const before=baseline.volume(point,species.body),after=candidate.volume(point,species.body);
+  observed.push({plant:plant.id,cell,id,body:species.body,before,after,originalSupport:world.get(x,feet-1,z),
+    groundedBefore:baseline.grounded(point,species.body),groundedAfter:candidate.grounded(point,species.body),
+    unloaded:unloaded.volume(point,species.body)});
+}
+const restored=observed.filter(result=>result.before==='unknown'&&result.after==='clear'&&result.groundedAfter);
+const selected=restored.find(({plant})=>plant==='veilreach:flora:seep-ladder-moss')??restored[0];
+assert.ok(selected,JSON.stringify(observed));
+const [cx,cy,cz]=selected.cell, point=[cx+.5,cy,cz+.5];
+const spawn=(query)=>{
+  const engine=new MobEngine(query,seed,{resolveSpecies:id=>id===species.id?species:undefined});
+  const actor=engine.spawn(species.id,point);
+  if(actor)engine.advance(1/30,()=>[0,0]);
+  const status=actor&&engine.get(actor);
+  engine.dispose();
+  return {actor,grounded:status?.grounded??false};
+};
+const beforeActor=spawn(baseline), afterActor=spawn(candidate), unloadedActor=spawn(unloaded);
+assert.equal(beforeActor.actor,null);
+assert.equal(unloadedActor.actor,null);
+assert.ok(afterActor.actor&&afterActor.grounded);
+assert.deepEqual(world.save(),originalSave);assert.deepEqual(world.pack2Snapshot(),originalPack2);
+const result={seed,generator,sourceVersion:base.upperSourceProfile.sourceVersion,site:site.id,species:species.id,
+  rootedRows:rows.length,observed,restored:restored.length,selected,beforeActor,afterActor,unloadedActor,
+  savedTerrainExact:true,elapsedMs:Math.round(performance.now()-started)};
+await writeFile(output,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({...result,observed:observed.length}));

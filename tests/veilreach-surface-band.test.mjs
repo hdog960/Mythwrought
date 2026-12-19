@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {isDeepStrictEqual} from 'node:util';
 import {createSkylands,VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mjs';
-import {chunkMesh,veilreachSurfaceBandColumn,veilreachTileTopFidelity,veilreachEdgeFaces,veilreachRootContacts,prepareAtlas,veilreachAtlasStorageBytes,veilreachTileBottomFidelity} from '../src/veilreach/distance.mjs';
+import {chunkMesh,veilreachSurfaceBandColumn,veilreachTileTopFidelity,veilreachEdgeFaces,veilreachRootContacts,prepareAtlas,prepareAtlasContour,veilreachAtlasStorageBytes,veilreachTileBottomFidelity} from '../src/veilreach/distance.mjs';
 const finish=g=>{let r;do{r=g.next();}while(!r.done);return r.value;};
 const vertices=rows=>rows.reduce((n,r)=>n+r.values.length/9,0);
 function column(lo,hi,id,holes=[]){
@@ -88,7 +89,7 @@ function groups(rows){
   for(const r of rows){const k=r.cx+','+r.cz;if(!m.has(k))m.set(k,[]);m.get(k).push(r);}
   return m;
 }
-test('optimized S26 preserves exact geometry and complete V4 allocation',async()=>{
+test('optimized S26 preserves its exact contour and complete V4 allocation',async()=>{
   const fixtures=[
     {anchor:[104,184,56],camera:[106.68356,180.69947,64.31545],floor:189,keys:['sky:1,2,2']},
     {anchor:[88,184,88],camera:[55.24455,180.69947,94.82866],floor:184,keys:['sky:3,2,2','sky:3,2,3','sky:2,2,1','sky:1,0,4']},
@@ -139,8 +140,14 @@ test('optimized S26 preserves exact geometry and complete V4 allocation',async()
     if(parity){
       const t=parity.gen.createSkylands(180,parity.gen.VEILREACH_SOURCE_V2),ps={};
       const start=performance.now(),old=finish(parity.dist.prepareAtlas(t,x,z,undefined,feet,ps));parityMs=performance.now()-start;
-      assert.deepEqual(rows,old,label+' exact S26 atlas rows');
-      assert.deepEqual(stats,ps,label+' exact S26 allocation diagnostics');
+      // S26 finishes at the contour. The signed shell checks cover the later detail pass.
+      const contourStats={}, contourSource=createSkylands(180,VEILREACH_SOURCE_V2);
+      const contour=finish(prepareAtlasContour(contourSource,x,z,undefined,feet,contourStats)).rows;
+      if(!isDeepStrictEqual(contour,old)){
+        const mismatch=contour.find((row,index)=>!isDeepStrictEqual(row,old[index]));
+        assert.fail(label+' exact S26 contour at '+(mismatch?.key??'owner count'));
+      }
+      assert.deepEqual(contourStats,ps,label+' exact S26 allocation diagnostics');
     }
     check(vertices(rows)<=36864&&veilreachAtlasStorageBytes(vertices(rows))<=884736,label+' cap');
     accepted+=stats.surfaceBandAccepted??0;

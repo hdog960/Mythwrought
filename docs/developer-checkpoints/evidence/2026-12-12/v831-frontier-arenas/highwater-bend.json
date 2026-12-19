@@ -1,0 +1,69 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v114-highwater-bend-encounters",
+  "layout": "highwater-bend",
+  "fought": [
+    {
+      "id": "frontier-highwater-heel-hook",
+      "warning": {
+        "id": "veilreach:celestial-frontier-highwater-bend-v1:27206/encounter:frontier-highwater-heel-hook:boss",
+        "encounter": "frontier-highwater-heel-hook",
+        "health": 38,
+        "state": "idle",
+        "ability": "guarded-lunge",
+        "mode": "warning",
+        "cells": 6,
+        "lastStrike": null
+      },
+      "walk": {
+        "x": 596.5,
+        "z": 395.4188068905408,
+        "feet": 165.00160174299998,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "strike": {
+        "ability": "guarded-lunge",
+        "hit": false,
+        "cells": 6,
+        "body": [
+          596.5,
+          165.00160174299998,
+          395.4943428042916
+        ]
+      },
+      "attacks": [
+        30,
+        22,
+        14,
+        6,
+        0
+      ],
+      "receipt": {
+        "revision": 1,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "frontier-encounter-defeated",
+          "sourceRevision": "celestial-frontier-highwater-bend-v1",
+          "attemptId": "frontier-highwater-heel-hook",
+          "expectedRevision": 0,
+          "evidence": "{\"encounter\":\"frontier-highwater-heel-hook\",\"actorId\":\"veilreach:celestial-frontier-highwater-bend-v1:27206/encounter:frontier-highwater-heel-hook:boss\",\"point\":[598,165,393],\"artifact\":\"veilreach:artifact:heel-hook-outwash-peg\",\"sourceVersion\":\"celestial-frontier-highwater-bend-v1\"}"
+        },
+        "claim": "frontier-highwater-heel-hook",
+        "outcome": "{\"encounter\":\"frontier-highwater-heel-hook\",\"actorId\":\"veilreach:celestial-frontier-highwater-bend-v1:27206/encounter:frontier-highwater-heel-hook:boss\",\"point\":[598,165,393],\"artifact\":\"veilreach:artifact:heel-hook-outwash-peg\",\"sourceVersion\":\"celestial-frontier-highwater-bend-v1\"}"
+      }
+    }
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-arenas-rc3",
+  "pass": true,
+  "noRespawn": true,
+  "award": null,
+  "exactOfflineRecovery": true,
+  "digest": [
+    "d8b0a7e4825fd46114627b035c472e83ae9aca9bc17822a0318e0de364153f62"
+  ]
+}

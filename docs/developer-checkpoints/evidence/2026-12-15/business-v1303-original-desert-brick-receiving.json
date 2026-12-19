@@ -1,0 +1,113 @@
+{
+  "baseHead": "5bcb1e169f86d42da2acc8b1a8a6ad5a5e9253c4",
+  "priorEvidenceHead": "9c4c24bd0c7fe0a295a060722d0487bff10f9ec5",
+  "unchangedReceiverBlob": "24a5cc62a0f45067ab28de5c118887ee0e55c817",
+  "priorProofSha256": "854abab1d9b88412b3e798b46fa9b433cbb5647f8e56a5537fbb4e853029ff9f",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "patchSha256": "b20ebae67674a14b6010e8a4fde5ab2b17b01a6040afba7542185c1ca02a81dc",
+  "approvedControl": {
+    "id": "r3:lumberyard:desert:small:1",
+    "sourceVersion": "51ea72d02a87ddbd20e283b8602f95780c22e606c22c2249f1e211e0c24877c6",
+    "rows": 1806,
+    "receivingDigest": "5a6369d5ce283fb5f9cc79b02cd1a03b13af1d3ab317c9b27a087193f4e21995",
+    "exactBaselineMatch": true,
+    "approvalsSha256": "5ddb38b2df9589378c115b3723617ec72a77c350dd027fd71b14dfbcbed83fd2"
+  },
+  "physicalOwnerScope": "Shared-height Pack 5 live adapter with empty read-only voxel port and private in-memory sidecar. Genuine upper section budget. No terrain, coupled owner mount or GPU composition.",
+  "localPhaseScope": "One detached material section phase per original using existing Manual 1/4 and Pack 3 budgets. No terrain or whole construction mount.",
+  "originalArchiveReads": 0,
+  "authenticatedTargetCacheReads": 2,
+  "nativeTerrainOpens": 0,
+  "browserStarts": 0,
+  "newAdmissions": 0,
+  "results": [
+    {
+      "id": "r3:lumberyard:desert:small:4",
+      "sourceVersion": "759d0d1f8b98a1e8ab17923785accdafffd4971d2aad53e8b78850ca28a9be38",
+      "sourceBlob": "77159e45fdcaab84cb40f5e7ffb63395b800be7d",
+      "previousRefusal": "Original module cell needs a verified material and orientation: pack5:080",
+      "wrongExistingSourceVersion": "5dc35cbe81887462046d770f04bb05e517427a40a3c7dc1a2a3dab662b38d24e",
+      "wrongVersionRefused": true,
+      "sourceRows": 3806,
+      "brickRows": 1567,
+      "wallRows": 1540,
+      "reserveRows": 27,
+      "reserveCoordinatesSha256": "7a10f156e1d842bd58a1f47c3afb37f2d4c6d30e47e3254911caa461bf092953",
+      "exactSourceCells": true,
+      "receivingSha256": "f07d2b8dd141fd53d4b6417bd7f79064e5bca9a77d1e9a3783859e15c27fb5ad",
+      "pack5Owner": {
+        "checkedUntilRefusal": 19,
+        "firstOwnerRefusal": {
+          "at": [
+            13,
+            24,
+            2
+          ],
+          "role": "wall",
+          "section": "sky:0,0,0",
+          "reason": "Pack5 upper section geometry budget exceeded",
+          "priorRows": 19
+        },
+        "distinctUpperOwners": 1,
+        "independentCold": false,
+        "elapsedMilliseconds": 65.23728300000005
+      },
+      "materialSectionPhase": {
+        "pose": [
+          0,
+          17,
+          0
+        ],
+        "manualRows": 1099,
+        "packedRoofRows": 288,
+        "manual14Refusal": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 0,0,0",
+        "pack3Refusal": "Pack 3 physical chunk GPU budget exceeded"
+      }
+    },
+    {
+      "id": "r3:lumberyard:desert:medium:4",
+      "sourceVersion": "5dc35cbe81887462046d770f04bb05e517427a40a3c7dc1a2a3dab662b38d24e",
+      "sourceBlob": "77159e45fdcaab84cb40f5e7ffb63395b800be7d",
+      "previousRefusal": "Original module cell needs a verified material and orientation: pack5:080",
+      "wrongExistingSourceVersion": "759d0d1f8b98a1e8ab17923785accdafffd4971d2aad53e8b78850ca28a9be38",
+      "wrongVersionRefused": true,
+      "sourceRows": 6347,
+      "brickRows": 2340,
+      "wallRows": 2313,
+      "reserveRows": 27,
+      "reserveCoordinatesSha256": "bdccf8bb0e10c621838d99aabe9911d4816c6be9af1f8a2e4cb1262bd44fe057",
+      "exactSourceCells": true,
+      "receivingSha256": "f598fc9ea36c9b5aea862dcb65fbcb08995ae668399793f8c7a5567a4832a731",
+      "pack5Owner": {
+        "checkedUntilRefusal": 19,
+        "firstOwnerRefusal": {
+          "at": [
+            24,
+            20,
+            2
+          ],
+          "role": "wall",
+          "section": "sky:1,0,0",
+          "reason": "Pack5 upper section geometry budget exceeded",
+          "priorRows": 19
+        },
+        "distinctUpperOwners": 1,
+        "independentCold": false,
+        "elapsedMilliseconds": 12.877150000000029
+      },
+      "materialSectionPhase": {
+        "pose": [
+          0,
+          17,
+          0
+        ],
+        "manualRows": 1781,
+        "packedRoofRows": 722,
+        "manual14Refusal": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 0,1,0",
+        "pack3Refusal": "Pack 3 physical chunk GPU budget exceeded"
+      }
+    }
+  ],
+  "elapsedMilliseconds": 402.195996
+}

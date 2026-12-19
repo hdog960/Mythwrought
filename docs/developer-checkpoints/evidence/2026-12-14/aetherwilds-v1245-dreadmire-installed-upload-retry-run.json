@@ -1,0 +1,63 @@
+{
+  "command": "node tests/aetherwilds-surveyed-gateway-browser.mjs --ordinary-shadow --shadow-upload-fault",
+  "implementation": "d200d510db47266857801ce58db8f7fccfbb39c3",
+  "runner": "e47aa382872ed5a24b76a4781c3bb9fa5580b963",
+  "origin": "http://127.0.0.1:49213/",
+  "release": "20261214-exact-opaque-and-residency-rc1",
+  "expectedManifest": "ed2e10a28097d79f7496e78cc19ec4f9ea872093646145fec305e3f1a8b3041a",
+  "beginUtc": "2026-12-14T23:43:45.153Z",
+  "endUtc": "2026-12-14T23:49:30.124Z",
+  "wallSeconds": 344.9711958,
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "seed": -757,
+  "generator": "mythwrought-world-ascension-v121",
+  "stage": "reopen existing v48 on the same seed",
+  "attempt": 1,
+  "environment": {
+    "origin": "http://127.0.0.1:49213/",
+    "node": "v26.15.0",
+    "manifestVersion": "20261214-v1245",
+    "manifestSha256": "ed2e10a28097d79f7496e78cc19ec4f9ea872093646145fec305e3f1a8b3041a",
+    "viewport": {
+      "width": 720,
+      "height": 360
+    },
+    "browserArgs": [
+      "--enable-webgl",
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader"
+    ],
+    "chromium": "159.0.8154.58",
+    "playwright": "1.58.2",
+    "newMobileTouchContext": true,
+    "overlap": "Pack 5 qualification independently occupied the other renderer lane"
+  },
+  "rawReportSha256": "0d5c13e0b690dcbb5b3ac4169685cdcd9167747000ef6bb823b84d0ff4425a28",
+  "compressedReportSha256": "a3fa07a143c32dff9c7a50059a0672b0b494d625c3dd71c6cc0badc92cc1bcde",
+  "stdout": [
+    "Created the surveyed Aetherwilds gateway world through the ordinary seed control",
+    "Collected Veil Metal from 94,-21,152",
+    "Collected Veil Metal from 98,-21,158",
+    "Collected Veil Metal from 99,-21,152",
+    "Collected Luminal Stone from 92,-27,154",
+    "Collected Luminal Stone from 92,-27,155",
+    "Mined the five recipe cells, crafted, installed and paired the Lightning Rod",
+    "Claimed the native Aetherheart and recovered the exact receipt offline without a duplicate award"
+  ],
+  "stderrBytes": 0,
+  "passed": true,
+  "scope": "Exact v1245 staged original Dreadmire Shadow trial, stock gallery trigger and passage, controlled numeric WebGL2 upload fault, stock sanctum and disconnected recovery, paired return",
+  "nativeStatusAtInjection": 0,
+  "injectedStatus": 1285,
+  "injectedCount": 3,
+  "numericInjectionScope": "Exact bytes forwarded through real Chromium WebGL2 before the targeted error result, without real driver allocation failure",
+  "triggerReceiptRevision": 21,
+  "returnReceiptRevision": 25,
+  "coldJournalAndPoseExact": true,
+  "mainTerrainExact": true,
+  "arrivalToTrialStaged": true,
+  "physicalIPhone": false
+}

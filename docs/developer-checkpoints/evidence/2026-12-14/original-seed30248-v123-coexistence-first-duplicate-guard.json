@@ -1,0 +1,72 @@
+{
+  "seed": 30248,
+  "generator": "mythwrought-world-ascension-v123",
+  "scope": "Native world coexistence, occupied-slot refusal and original Aetherwilds arrival",
+  "historical": [],
+  "stage": "occupied mythwrought-world-ascension-v48 slot",
+  "fresh": {
+    "dungeonSha256": "ae050247aec2a50e4af216d021cf2116e4638487eaca01f5f9d5169de0bf80c4",
+    "descentSha256": "28fbbf6ea7d705028af3ded8923d157c790e626a6c0ae8e396479d6dcc918fbc",
+    "cutKeysSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "frontier": {
+      "id": "veilreach:windcut-gate",
+      "x": 480,
+      "z": 496,
+      "floor": 144,
+      "radius": 32,
+      "launch": 2
+    },
+    "gateway": "aw:gateway:v2:30248:143:-28:114",
+    "exactGatewayCells": 353,
+    "arrival": {
+      "dimension": "aetherwilds_v1",
+      "x": 961.5,
+      "feet": 24,
+      "z": 261.5,
+      "rod": {
+        "dimension": "aetherwilds_v1",
+        "x": 962,
+        "y": 24,
+        "z": 261
+      }
+    },
+    "pair": {
+      "id": "aw:pair:30248:143:-28:114",
+      "a": {
+        "dimension": "main",
+        "x": 144,
+        "y": -27,
+        "z": 113
+      },
+      "b": {
+        "dimension": "aetherwilds_v1",
+        "x": 962,
+        "y": 24,
+        "z": 261
+      }
+    },
+    "renderedOwners": [
+      "sky:60,16,0",
+      "sky:59,16,0",
+      "sky:60,15,0",
+      "sky:59,15,0"
+    ],
+    "budget": {
+      "bytes": 1936224,
+      "owners": 4,
+      "staged": 1936224,
+      "peak": 1936224
+    },
+    "originalActor": "mob-nc8-1",
+    "originalActorRecordValidated": true,
+    "unchangedSchema1": true,
+    "unchangedPack2": true
+  },
+  "state": "failed",
+  "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Existing local world or sidecar claims this seed/. Input:\n\n'Error: Additional local seed ownership: mythwrought-mountain-v8-isolated-v1:mythwrought-v002-world-30248-four-biomes-profile-v1-journal'\n\n    at async file:///C:/Users/Hunter/.codex/worktrees/alpha1263-overlay/Mythwrought/tests/aetherwilds-seed30248-coexistence-native.mjs:96:5",
+  "elapsedMs": 18499,
+  "cpu": {
+    "user": 21406000,
+    "system": 437000
+  }
+}

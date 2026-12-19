@@ -3,7 +3,7 @@ const AIR=0,GRASS=1,SNOW=272,PERMAFROST=278,RIME=279;
 const WINTER=new Set([272,276,279]);
 const unit=v=>Math.max(0,Math.min(1,v));
 const ease=v=>{const t=unit(v);return t*t*(3-2*t);};
-function frostboundWindField(x,z,seed){
+export function frostboundWindField(x,z,seed){
  const p=(seed%223)*.19;
  const broad=.5+.5*Math.sin(x*.071+z*.037+p+1.2*Math.sin(z*.039));
  const lee=.5+.5*Math.sin(x*.043-z*.092-p+.8*Math.sin(x*.031));

@@ -1,0 +1,75 @@
+{
+  "status": "Original Duneshift Saffronacre scoped installed paid and cold service passed on its first attempt.",
+  "build": "20261214-v1251",
+  "release": "20261214-dunewave-forest-clearing-rc1",
+  "manifestSha256": "eee4dbdeadbcee46cb4500cba61c8a9e2e766dc6e9ed736a7f1d69a77136c535",
+  "implementation": "c48d704e",
+  "scope": {
+    "site": "civ:surface-v1:1518278573:-2:1",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "source": {
+    "canonicalId": "r1:farm-barn:desert:small:002",
+    "sourceVersion": "5a8602154700065a62671a1cf15d1b0734fabb0020cca7dc78c59e1ab0461bdd",
+    "turns": 0
+  },
+  "elapsedSeconds": 164.1706987,
+  "exactReceiptHashes": {
+    "placementSha256": "debaf74e239cce685ad5baf80320a7090472f0d08089dd4d9a76feddedac4644",
+    "pavedStageSha256": "baba9923264dd4d6113e5c7644df4ec73600d0835f815e1c033b4bffec90dd63"
+  },
+  "cold": {
+    "exactLedger": true,
+    "exactReceipts": true,
+    "ledgerSha256": "c4485a827741a92bfebaf4acabfb2efb53891364f3cb1153b96e7e621d37a7b1",
+    "offline": true,
+    "glError": 0,
+    "contextLost": false,
+    "stockTransactions": 1
+  },
+  "stock": {
+    "originalVersions": 3030,
+    "qualifiedVersions": 194,
+    "barnVersion": null,
+    "barnTurns": null,
+    "barnEligible": false,
+    "offline": true,
+    "bathEligible": true
+  },
+  "sourceEconomy": {
+    "restock": {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r1:farm-barn:desert:small:002",
+      "itemId": "artifice:material:threshed-grain",
+      "cycle": 1,
+      "quantity": 1
+    },
+    "outcome": {
+      "kind": "adventure-trade",
+      "pendingRevision": "88cd597d-4256-4aa3-bbd7-9fb277766e81",
+      "quoteId": "88cd597d-4256-4aa3-bbd7-9fb277766e81",
+      "merchantId": "r1:farm-barn:desert:small:002",
+      "itemId": "artifice:material:threshed-grain",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    },
+    "wallet": 880,
+    "oneVisit": true
+  },
+  "selectedNativeSite": {
+    "site": "civ:surface-v1:1518278573:-2:1",
+    "fixtureSha256": "7845f5aeaa5526fed3c493561859616f0ea5d609c3c58da048e599af0e94c00d",
+    "nativePlanSha256": "c0ed68815090148acc37b5e5aa0cbe80f3ee8d81b8020aa9d750db37bb33f7c4"
+  },
+  "raw": {
+    "path": "original-duneshift-v1251-saffronacre-grain-cold-installed.json.gz",
+    "jsonSha256": "5ba82c1d61c2129e339949d7d037917916fae58b6f74583ff5ef02a5028fdb7c",
+    "gzipSha256": "1e127113f3e29e5ecbc255f57caea6d16564df3c6fb2646311b9d182a6659f98"
+  },
+  "productionQualified": false,
+  "wholeSettlementQualified": false,
+  "previousScopeIndependence": "The same original at Copperfold retains its distinct paid and cold history. Dunewave remains independently approved and serves only as unchanged original road infrastructure in this new fixture."
+}

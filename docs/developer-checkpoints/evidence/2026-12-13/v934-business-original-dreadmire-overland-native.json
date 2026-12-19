@@ -1,0 +1,65 @@
+{
+  "seed": -757,
+  "generator": "mythwrought-world-ascension-v121",
+  "arrival": {
+    "dimension": "aetherwilds_v1",
+    "x": 296.5,
+    "feet": 23,
+    "z": 1225.5,
+    "rod": {
+      "dimension": "aetherwilds_v1",
+      "x": 297,
+      "y": 23,
+      "z": 1225
+    }
+  },
+  "results": [
+    {
+      "id": "dreadmire-night-pod",
+      "digest": "979b5e8353fc343fc6822978b9749e68a8ea49a201f32d0aa717ac9d8b65af70",
+      "positions": 1173,
+      "sections": 85,
+      "forward": {
+        "ok": true,
+        "frames": 19335,
+        "reached": 1173,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 19094,
+        "reached": 1173,
+        "reason": null
+      },
+      "transitions": [
+        {
+          "p": [
+            110,
+            36,
+            804
+          ],
+          "biome": "prismatic-valley"
+        },
+        {
+          "p": [
+            -105,
+            20,
+            696
+          ],
+          "biome": "dreadmire"
+        }
+      ],
+      "unchangedOriginalObservation": {
+        "cell": [
+          -280,
+          11,
+          651
+        ],
+        "plant": "aw:night-pod",
+        "item": "night-pod-seed",
+        "revision": 0
+      },
+      "unharvested": true
+    }
+  ]
+}

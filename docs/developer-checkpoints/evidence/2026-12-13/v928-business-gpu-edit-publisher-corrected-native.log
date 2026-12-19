@@ -1,0 +1,34 @@
+✔ solid/water seam stages three buffers with exactly two checks (7.420222ms)
+✔ bounded stale errors drain before the first allocation (0.29103ms)
+✔ ninth stale error cannot permit any allocation (0.715963ms)
+✔ null second allocation retires all and only newly allocated buffers (0.354957ms)
+✔ silent allocation error retires all and only newly allocated buffers (4.381067ms)
+✔ first upload error retires all and only newly allocated buffers (0.346844ms)
+✔ last upload error retires all and only newly allocated buffers (0.147774ms)
+✔ second upload exception retires all and only newly allocated buffers (0.131128ms)
+✔ context loss refuses publication (0.336369ms)
+✔ all geometry is validated before any GL allocation (0.40996ms)
+✔ empty upper owner has no allocation, legacy empty owner still has one (0.269948ms)
+✔ actual publisher retains both old owners on silent second upload fault (1.181697ms)
+✔ actual publisher retains old handles on context loss (0.282097ms)
+✔ actual publisher retires old handles only after both replacements are visible (0.541359ms)
+✔ actual publisher refuses owner identity change and retires staged buffers (0.374477ms)
+✔ enabled trace observes actual publisher and upload without replacing handles (0.375928ms)
+✔ graphics pipeline can be reconstructed after context restore with entirely new handles (0.91878ms)
+✔ reinitialization fails closed if shader compile or link fails (0.404742ms)
+✔ only packed finite-sized mesh buffers are uploaded to WebGL (0.215426ms)
+✔ exponential bounded GPU retry avoids every-frame infinite OOM reupload (0.381998ms)
+✔ world seed/chunk changes remove stale GPU error states safely (0.276889ms)
+✔ invalid retry budgets and timestamps hard fail (4.420555ms)
+✔ the exact production upload rejects silent OUT_OF_MEMORY and frees staged buffer (0.338532ms)
+✔ the same production upload returns validated buffer on success and cleans thrown errors (0.333134ms)
+✔ uncleared pre-existing GPU errors fail closed without submitting a chunk (0.237189ms)
+✔ bounded stale GPU errors drain before a healthy upload (0.203858ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 327.991654

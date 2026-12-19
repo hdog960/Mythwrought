@@ -1,0 +1,127 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "seed": -743,
+  "site": {
+    "id": "civ:surface-v1:-743:3:4",
+    "classification": "city",
+    "biome": "snow",
+    "center": [
+      2632,
+      9,
+      3537
+    ],
+    "radius": 48,
+    "minY": 4,
+    "maxY": 12,
+    "bearingSamples": 21,
+    "surfaceMaterials": [
+      272,
+      279
+    ],
+    "waterSamples": 0
+  },
+  "id": "r1:house:snow:medium:004",
+  "sourceVersion": "3e4cefa2b7c4e6ca8ad8ac84892a145d94a1efe933ed3de0ba9a1629d5c46270",
+  "proposedVersion": "5b0ee441b94c8e31ab5efddca11e89a433343ef168cb1b2d15ebd8e0456d9a34",
+  "origin": [
+    2811,
+    8,
+    3713
+  ],
+  "originalRoof": {
+    "roofCells": 360,
+    "vertexLimit": 12000,
+    "smallestPeak": 14904,
+    "minFoundationY": 4,
+    "maxFoundationY": 22,
+    "poseCount": 4864,
+    "viable": []
+  },
+  "timberRoofCells": 360,
+  "roofWitness": [
+    2811,
+    13,
+    3713
+  ],
+  "shelfPlacement": {
+    "at": [
+      2820,
+      9,
+      3726
+    ],
+    "asset": "pack5:084",
+    "variant": "scholar-oak-stack"
+  },
+  "mount": {
+    "at": [
+      2822,
+      9,
+      3717
+    ],
+    "backing": [
+      2823,
+      9,
+      3717
+    ],
+    "orientation": 3,
+    "numericId": 177
+  },
+  "accepted": {
+    "entrances": [
+      {
+        "at": [
+          2820,
+          9,
+          3714
+        ],
+        "facing": "north",
+        "road": true
+      }
+    ]
+  },
+  "approachFill": [
+    {
+      "x": 2820,
+      "z": 3712,
+      "fromY": 6,
+      "toYExclusive": 8
+    },
+    {
+      "x": 2820,
+      "z": 3711,
+      "fromY": 6,
+      "toYExclusive": 7
+    }
+  ],
+  "placementSha256": "a24cf860aa98f94dd152460281601ad857fa509eafbf446bb144f40b026988be",
+  "untouchedSourceWorld": true,
+  "productionAdmitted": false,
+  "replay": {
+    "schema": 1,
+    "baseEdits": 2150,
+    "pack2Cells": 14,
+    "manual14Cells": 7,
+    "pack5Instances": 2,
+    "pack5ReplaySource": "journal",
+    "walkableCellsChecked": 192,
+    "doorPairsChecked": 4,
+    "exteriorWalk": {
+      "frames": 95,
+      "stepUps": 4,
+      "from": [
+        2820.6,
+        5,
+        3708.5
+      ],
+      "to": [
+        2820.6,
+        9.00057421875,
+        3715.0145833333345
+      ]
+    },
+    "upperSections": 0,
+    "maximumUpperBytes": 0,
+    "snapshotSha256": "1aedeea99f18aa8f9f0028dafe570833d90a4eaab40cc280883f217511dd5fb3",
+    "exactLeasedWrite": true
+  }
+}

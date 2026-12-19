@@ -1,0 +1,39 @@
+[
+  {
+    "seed": 27206,
+    "generator": "mythwrought-world-ascension-v90-cradle-refuge",
+    "source": "celestial-frontier-dungeon-cradle-refuge-v1",
+    "slug": "cradle-refuge",
+    "groundedTestStaging": true,
+    "errors": [],
+    "build": "20261212-cradle-warning-rc1",
+    "stage": "complete",
+    "warning": {
+      "id": "trap:outwash-bridge",
+      "family": "spike-floor",
+      "position": [
+        551.5,
+        133.001535642,
+        625.5
+      ],
+      "cycle": 1
+    },
+    "award": {
+      "revision": 1,
+      "request": {
+        "actorId": "player:veilreach",
+        "source": "adventure:achievement:claim",
+        "attemptId": "veilreach:achievement:quiet-sill-and-warning",
+        "expectedRevision": 0,
+        "sourceRevision": "celestial-frontier-dungeon-cradle-refuge-v1:1.7",
+        "evidence": "{\"sourceGeneration\":\"celestial-frontier-dungeon-cradle-refuge-v1\",\"dungeonId\":\"veilreach:cradle-refuge\",\"warning\":{\"revision\":1,\"claim\":\"trap:outwash-bridge\"},\"puzzle\":{\"revision\":7,\"claim\":\"puzzle:runnel-register/6\"},\"requirements\":[\"celestial-frontier-dungeon-cradle-refuge-v1:1\",\"celestial-frontier-dungeon-cradle-refuge-v1:7\"]}"
+      },
+      "claim": "veilreach:achievement:quiet-sill-and-warning",
+      "outcome": "{\"sourceGeneration\":\"celestial-frontier-dungeon-cradle-refuge-v1\",\"dungeonId\":\"veilreach:cradle-refuge\",\"warning\":{\"revision\":1,\"claim\":\"trap:outwash-bridge\"},\"puzzle\":{\"revision\":7,\"claim\":\"puzzle:runnel-register/6\"},\"requirements\":[\"celestial-frontier-dungeon-cradle-refuge-v1:1\",\"celestial-frontier-dungeon-cradle-refuge-v1:7\"]}"
+    },
+    "puzzleRevision": 7,
+    "warningRevision": 1,
+    "exactOfflineRecovery": true,
+    "priorSavePreserved": true
+  }
+]

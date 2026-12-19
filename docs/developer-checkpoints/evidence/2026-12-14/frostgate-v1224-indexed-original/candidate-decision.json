@@ -1,0 +1,97 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 184,
+  "status": "pending-canonical-review",
+  "candidateVersions": 1,
+  "entries": [
+    {
+      "canonicalId": "r1:inn:snow:small:001",
+      "sourceVersion": "82040edbe2215a4823e4628de8fd5a055ffb41f6f2f5d0b32826aac53d722e27",
+      "turns": 0,
+      "status": "pending-canonical-review",
+      "producerPublication": {
+        "path": "tests/building-pool/roadmap-1a/m3-hospitality-baseline260.json",
+        "blob": "2ae422a082c1d2f6560c46372f25270d36724bc0"
+      },
+      "native": "sha256:167314ddf793845ce36d4b754a5fc76624ab1e45a059a2afed09371f0a13c278#r1:inn:snow:small:001",
+      "functional": "sha256:760badfaa8aa29757dae1491bd1eddd387df8fd975a707190f6f6f1878b1a4ac#r1:inn:snow:small:001",
+      "placementReceipt": "sha256:369607229eb20a24577b98ebf7d3bea857706f51f12fa35906c7fcaeb4ed1c59#r1:inn:snow:small:001",
+      "roof": {
+        "cells": 306,
+        "peak": 11040,
+        "indexedBytes": 430560,
+        "overlaySha256": "9475209bcba60684eaade557801b1c7bcddae79747ac0caa3f186241c30999ec"
+      },
+      "fixtureOverrides": [
+        [
+          630,
+          {
+            "at": [
+              7,
+              3,
+              2
+            ],
+            "orientation": "south"
+          }
+        ]
+      ],
+      "natural": [
+        {
+          "scope": {
+            "seed": 1518278573,
+            "generator": "mythwrought-world-ascension-v120",
+            "site": "civ:surface-v1:1518278573:-1:3"
+          },
+          "origin": [
+            -442,
+            10,
+            2823
+          ],
+          "foundations": 355,
+          "stageSha256": "54a05dfd1880b9a9c447407be7458b2e6911491e194e527ffd2091422f0d4201",
+          "pavedStageSha256": "9a97932a1da65380c9259b5426faa4855170d5d35e896614758bc9fecdb2e273"
+        },
+        {
+          "scope": {
+            "seed": 1775983142,
+            "generator": "mythwrought-world-ascension-v120",
+            "site": "civ:surface-v1:1775983142:-3:3"
+          },
+          "origin": [
+            -1914,
+            9,
+            2823
+          ],
+          "foundations": 444,
+          "stageSha256": "d4ed97d3592579ba746c5dab4f334b94490b4e6e74b9b7fe1d00824d116b2deb",
+          "pavedStageSha256": "0e14ffc1bef89b1403ab6f0bdf93e91c987075d4b1cf926d2184a69e689ee4c5"
+        }
+      ],
+      "classes": [
+        "village"
+      ],
+      "role": "staffed paid lodging",
+      "source": {
+        "path": "src/building-pool/roadmap-1a/m2-originals.mjs",
+        "blob": "d54ac32eed40971bf7b18e7c4433c2207fb397be"
+      },
+      "nativeSnapshot": "e72bab4e99c79eeffcc4fbd122a9577d9c0fd6e2f0bc2d81d404aa68e25f986f",
+      "guestRooms": 2,
+      "materials": [
+        "live:wood/",
+        "pack2:020/",
+        "pack2:022/",
+        "pack3:025/",
+        "pack4:030/",
+        "pack4:057/",
+        "pack4:059/",
+        "pack4:064/",
+        "pack5:082/wanderer-quilt"
+      ],
+      "originalVisual": "sha256:9c15efa6438d997bec61bf6d5fb4fdf7d8d010cd0cd244f3dbbcc64044660e4b#r1:inn:snow:small:001",
+      "placementContractSha256": "94280286879b938f1c4137dd9911cb0561230f7c5a1f9aebf308aac019892875"
+    }
+  ]
+}

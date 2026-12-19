@@ -1,0 +1,325 @@
+{
+  "seed": -757,
+  "generator": "mythwrought-world-ascension-v80",
+  "browser": "159.0.8154.58",
+  "errors": [],
+  "build": "20261212-fungal-wildlife-combined-rc1",
+  "stage": "return through the paired rod",
+  "ore": [
+    [
+      94,
+      -21,
+      152
+    ],
+    [
+      98,
+      -21,
+      158
+    ],
+    [
+      99,
+      -21,
+      152
+    ],
+    [
+      92,
+      -27,
+      154
+    ],
+    [
+      92,
+      -27,
+      155
+    ]
+  ],
+  "glider": {
+    "id": "mob-1z141e3-1",
+    "species": "aw:meadow-glider",
+    "originalHome": [
+      315.5,
+      31,
+      1224.5
+    ],
+    "position": [
+      315.66799705098634,
+      31.02850633874695,
+      1224.5249772832003
+    ],
+    "motion": "fly",
+    "intent": "forage",
+    "state": "active",
+    "health": 7,
+    "grounded": true,
+    "clearance": "clear",
+    "modelVertices": 144
+  },
+  "verdantWildlife": {
+    "aw:clover-doe": {
+      "id": "mob-1z141e3-2",
+      "species": "aw:clover-doe",
+      "originalHome": [
+        293.5,
+        18,
+        1198.5
+      ],
+      "position": [
+        293.80103615565923,
+        18,
+        1197.463160650841
+      ],
+      "motion": "walk",
+      "intent": "forage",
+      "state": "active",
+      "health": 26,
+      "grounded": true,
+      "clearance": "clear",
+      "modelVertices": 180
+    },
+    "aw:thorn-maw": {
+      "id": "mob-1z141e3-3",
+      "species": "aw:thorn-maw",
+      "originalHome": [
+        298.5,
+        16,
+        1185.5
+      ],
+      "position": [
+        298.593180945984,
+        16,
+        1186.9969511709662
+      ],
+      "motion": "walk",
+      "intent": "patrol",
+      "state": "active",
+      "health": 37,
+      "grounded": true,
+      "attack": null,
+      "clearance": "clear",
+      "modelVertices": 180
+    },
+    "exactOfflineRecovery": true
+  },
+  "fungalWildlife": {
+    "aw:cap-waddler": {
+      "id": "mob-1z141e3-4",
+      "species": "aw:cap-waddler",
+      "originalHome": [
+        674.5,
+        31,
+        1110.5
+      ],
+      "position": [
+        674.3044452338586,
+        31,
+        1110.3214730545653
+      ],
+      "motion": "walk",
+      "intent": "release-decoy",
+      "state": "active",
+      "health": 8,
+      "grounded": true,
+      "clearance": "clear",
+      "modelVertices": 144
+    },
+    "aw:mycelial-lurker": {
+      "id": "mob-1z141e3-5",
+      "species": "aw:mycelial-lurker",
+      "originalHome": [
+        701.5,
+        38,
+        1110.5
+      ],
+      "position": [
+        701.0189513113547,
+        38,
+        1111.8008360144524
+      ],
+      "motion": "walk",
+      "intent": "spore-burst",
+      "state": "idle",
+      "health": 24,
+      "grounded": true,
+      "attack": null,
+      "clearance": "clear",
+      "modelVertices": 180
+    },
+    "exactOfflineRecovery": true
+  },
+  "savedWildlife": {
+    "seed": -757,
+    "next": 5,
+    "maxEntities": 5,
+    "maxActive": 5,
+    "entities": [
+      {
+        "id": "mob-1z141e3-1",
+        "species": "aw:meadow-glider",
+        "origin": [
+          315.5,
+          31,
+          1224.5
+        ],
+        "position": [
+          314.68750404121363,
+          31.17999999999989,
+          1225.2545704466816
+        ],
+        "velocity": [
+          -0.21408284002276337,
+          5.209344067225174e-14,
+          -0.42177901513445154
+        ],
+        "yaw": -2.6719065229479995,
+        "state": "active",
+        "health": 7,
+        "homeChunk": null,
+        "important": false,
+        "juvenile": false,
+        "randomState": 1640531122
+      },
+      {
+        "id": "mob-1z141e3-2",
+        "species": "aw:clover-doe",
+        "origin": [
+          293.5,
+          18,
+          1198.5
+        ],
+        "position": [
+          293.59270651218526,
+          18,
+          1198.1526297882015
+        ],
+        "velocity": [
+          -0.013931434259862976,
+          0,
+          0.635847399255091
+        ],
+        "yaw": -0.021906522948000884,
+        "state": "active",
+        "health": 26,
+        "homeChunk": null,
+        "important": false,
+        "juvenile": false,
+        "randomState": 3281063545
+      },
+      {
+        "id": "mob-1z141e3-3",
+        "species": "aw:thorn-maw",
+        "origin": [
+          298.5,
+          16,
+          1185.5
+        ],
+        "position": [
+          298.95130472389013,
+          16,
+          1186.8590116679156
+        ],
+        "velocity": [
+          -0.4521446078844914,
+          0,
+          0.3371368469345637
+        ],
+        "yaw": -0.9300918301275873,
+        "state": "active",
+        "health": 37,
+        "homeChunk": null,
+        "important": false,
+        "juvenile": false,
+        "randomState": 626626592
+      },
+      {
+        "id": "mob-1z141e3-4",
+        "species": "aw:cap-waddler",
+        "origin": [
+          674.5,
+          31,
+          1110.5
+        ],
+        "position": [
+          674.3093497614631,
+          31,
+          1110.312846228367
+        ],
+        "velocity": [
+          0.32692080387733524,
+          0,
+          -0.24410405156858192
+        ],
+        "yaw": 2.2121669411540688,
+        "state": "active",
+        "health": 8,
+        "homeChunk": null,
+        "important": false,
+        "juvenile": false,
+        "randomState": 2267159535
+      },
+      {
+        "id": "mob-1z141e3-5",
+        "species": "aw:mycelial-lurker",
+        "origin": [
+          701.5,
+          38,
+          1110.5
+        ],
+        "position": [
+          701.0189513113547,
+          38,
+          1111.8008360144524
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "yaw": -2.2542036732051036,
+        "state": "idle",
+        "health": 24,
+        "homeChunk": null,
+        "important": false,
+        "juvenile": false,
+        "randomState": 3907689878
+      }
+    ]
+  },
+  "gliderRecoveredOffline": true,
+  "arrival": {
+    "x": 296.5,
+    "z": 1225.5,
+    "feet": 23.001,
+    "yaw": -2.356194490192345,
+    "seed": -757,
+    "creative": false,
+    "onGround": true
+  },
+  "returnReceipt": {
+    "revision": 19,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:crossing-settled",
+      "attemptId": "crossing:17",
+      "expectedRevision": 18,
+      "sourceRevision": "pair:aw:pair:-757:96:-28:155",
+      "evidence": "{\"id\":\"crossing:17\",\"revision\":17,\"pairId\":\"aw:pair:-757:96:-28:155\",\"source\":{\"dimension\":\"aetherwilds_v1\",\"x\":296,\"y\":23,\"z\":1225},\"sourceRod\":{\"dimension\":\"aetherwilds_v1\",\"x\":297,\"y\":23,\"z\":1225},\"targetRod\":{\"dimension\":\"main\",\"x\":97,\"y\":-27,\"z\":154},\"destination\":{\"dimension\":\"main\",\"x\":96,\"y\":-27,\"z\":153}}"
+    },
+    "claim": "aw:crossed:crossing:17",
+    "outcome": "{\"type\":\"commit-dimensional-location\",\"id\":\"crossing:17\",\"expectedRevision\":18,\"destination\":{\"dimension\":\"main\",\"x\":96,\"y\":-27,\"z\":153},\"pairId\":\"aw:pair:-757:96:-28:155\"}"
+  },
+  "offlineDestination": true,
+  "receipt": {
+    "revision": 1,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:gateway-relic",
+      "attemptId": "aw:gateway:v2:-757:96:-28:155",
+      "expectedRevision": 0,
+      "sourceRevision": "terrain:1",
+      "evidence": "{\"siteId\":\"aw:gateway:v2:-757:96:-28:155\",\"pedestal\":{\"x\":96,\"y\":-25,\"z\":155},\"revision\":1}"
+    },
+    "claim": "aw:gateway:v2:-757:96:-28:155",
+    "outcome": "{\"item\":\"aetherheart\",\"quantity\":1}"
+  },
+  "offline": true,
+  "pass": true
+}

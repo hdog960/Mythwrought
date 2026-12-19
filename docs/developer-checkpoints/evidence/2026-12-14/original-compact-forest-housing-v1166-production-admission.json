@@ -1,0 +1,362 @@
+{
+  "schema": "mythwrought.residential-family-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 136,
+  "newlyAdmitted": 6,
+  "entries": [
+    {
+      "canonicalId": "r1:house:enchanted-forest:medium:002",
+      "sourceVersion": "1c575dbba7cdeb2b28677d75ff7afbe9e3fc7b0381d0b6c27612fc94f29e1e08",
+      "roles": [
+        "residence"
+      ],
+      "classes": [
+        "village",
+        "town",
+        "city"
+      ],
+      "orientation": 0,
+      "rooms": 1,
+      "native": "sha256:b9b1efa91901b3de3a8cd8e3fd6ce70defc6eb7b7bb886d84c36908d854e69fc#r1:house:enchanted-forest:medium:002",
+      "nativeSnapshot": "9f0103817ee75934b93344ee165d1b794e6840c2eea29e42508b259b8917e279",
+      "structuralBasis": {
+        "sourceVersion": "1c575dbba7cdeb2b28677d75ff7afbe9e3fc7b0381d0b6c27612fc94f29e1e08",
+        "foundationContacts": 272,
+        "exercisedFoundationCells": 68,
+        "outsidePortals": 1
+      },
+      "familyInstalledEvidence": "sha256:0342fa0b974a28220f5d204763d7dab17fb4ee4dd111309e9d1b745fd67b3231",
+      "compactPack1": {
+        "sections": [
+          {
+            "key": "0,0,0",
+            "compactInstances": 6,
+            "materialIds": [
+              18
+            ],
+            "instances": 11,
+            "vertices": 3276,
+            "opaqueBytes": 95904
+          },
+          {
+            "key": "1,0,0",
+            "compactInstances": 6,
+            "materialIds": [
+              18
+            ],
+            "instances": 7,
+            "vertices": 1224,
+            "opaqueBytes": 36288
+          }
+        ],
+        "installed": "sha256:fdb9c72e67d76f823e265a67a876c4d13bf97aa2728cee3f257a957375bccd55"
+      },
+      "indexedRoof": {
+        "roofCells": 272,
+        "count": 4864,
+        "origin": [
+          5,
+          12,
+          8
+        ],
+        "peak": 5504,
+        "indexedBytes": 243456,
+        "raw": 22656,
+        "compact": true,
+        "installed": [
+          "sha256:5dbd273d21c4f52bc60caaf316fa670cbda448b637c9ff2a67c52253887bbe7e#r1:house:enchanted-forest:small:002"
+        ]
+      },
+      "visual": {
+        "receipt": "sha256:0342fa0b974a28220f5d204763d7dab17fb4ee4dd111309e9d1b745fd67b3231",
+        "scope": "shared installed rendering"
+      },
+      "pack5Bytes": 121824,
+      "originalSource": {
+        "path": "src/building-pool/roadmap-1a/legacy-buildings.mjs",
+        "blob": "b0c07602dd5625aed10d42f566bb60e18fa661dc"
+      }
+    },
+    {
+      "canonicalId": "r1:house:enchanted-forest:small:002",
+      "sourceVersion": "cc6667ba5280b4e2dffa446aaa90cfb62998b2491902c6da73c065237e5ca844",
+      "roles": [
+        "residence"
+      ],
+      "classes": [
+        "village",
+        "town"
+      ],
+      "orientation": 0,
+      "rooms": 1,
+      "native": "sha256:b9b1efa91901b3de3a8cd8e3fd6ce70defc6eb7b7bb886d84c36908d854e69fc#r1:house:enchanted-forest:small:002",
+      "nativeSnapshot": "884392b39e6effb27bff604ea9893d0a98b338c57c073fbaf78164b16fba0103",
+      "structuralBasis": {
+        "sourceVersion": "cc6667ba5280b4e2dffa446aaa90cfb62998b2491902c6da73c065237e5ca844",
+        "foundationContacts": 361,
+        "exercisedFoundationCells": 91,
+        "outsidePortals": 1
+      },
+      "familyInstalledEvidence": "sha256:3d95bf4b3c058038e3f06c0dfd537aa7c676c37f16d57fa2ada755dbea9b550a",
+      "indexedRoof": {
+        "roofCells": 361,
+        "count": 4864,
+        "origin": [
+          4,
+          14,
+          5
+        ],
+        "peak": 5676,
+        "indexedBytes": 251064,
+        "raw": 23364,
+        "compact": true,
+        "installed": [
+          "sha256:5dbd273d21c4f52bc60caaf316fa670cbda448b637c9ff2a67c52253887bbe7e#r1:house:enchanted-forest:small:002"
+        ]
+      },
+      "visual": {
+        "receipt": "sha256:3d95bf4b3c058038e3f06c0dfd537aa7c676c37f16d57fa2ada755dbea9b550a",
+        "scope": "shared installed rendering"
+      },
+      "pack5Bytes": 44064,
+      "originalSource": {
+        "path": "src/building-pool/roadmap-1a/m2-housing-tranche.mjs",
+        "blob": "5a7fe70a17850af9ea61dba58a399c57c2b4c386"
+      }
+    },
+    {
+      "canonicalId": "r1:house:enchanted-forest:small:003",
+      "sourceVersion": "1475d21cc2e43ef1c169991b07e88efe11c76b28382629aac46174ac88aa92da",
+      "roles": [
+        "residence"
+      ],
+      "classes": [
+        "village",
+        "town"
+      ],
+      "orientation": 0,
+      "rooms": 1,
+      "native": "sha256:b9b1efa91901b3de3a8cd8e3fd6ce70defc6eb7b7bb886d84c36908d854e69fc#r1:house:enchanted-forest:small:003",
+      "nativeSnapshot": "04c7f666748e1e69e44776f019098f5abf8c46593feca22e387bdce86cac20e7",
+      "structuralBasis": {
+        "sourceVersion": "1475d21cc2e43ef1c169991b07e88efe11c76b28382629aac46174ac88aa92da",
+        "foundationContacts": 340,
+        "exercisedFoundationCells": 85,
+        "outsidePortals": 1
+      },
+      "familyInstalledEvidence": "sha256:3d95bf4b3c058038e3f06c0dfd537aa7c676c37f16d57fa2ada755dbea9b550a",
+      "indexedRoof": {
+        "roofCells": 340,
+        "count": 4864,
+        "origin": [
+          4,
+          14,
+          6
+        ],
+        "peak": 5418,
+        "indexedBytes": 239652,
+        "raw": 22302,
+        "compact": true,
+        "installed": [
+          "sha256:5dbd273d21c4f52bc60caaf316fa670cbda448b637c9ff2a67c52253887bbe7e#r1:house:enchanted-forest:small:002"
+        ]
+      },
+      "visual": {
+        "receipt": "sha256:3d95bf4b3c058038e3f06c0dfd537aa7c676c37f16d57fa2ada755dbea9b550a",
+        "scope": "shared installed rendering"
+      },
+      "pack5Bytes": 44064,
+      "originalSource": {
+        "path": "src/building-pool/roadmap-1a/m2-housing-wave2.mjs",
+        "blob": "30a965695a9749bbe822bd52830fc51dd85bd6ec"
+      }
+    },
+    {
+      "canonicalId": "r1:house:enchanted-forest:small:004",
+      "sourceVersion": "92762ef3efba20ccd5e3431818c03901fe7e425eb375cd8a717e281c71c7d755",
+      "roles": [
+        "residence"
+      ],
+      "classes": [
+        "village",
+        "town"
+      ],
+      "orientation": 0,
+      "rooms": 1,
+      "native": "sha256:b9b1efa91901b3de3a8cd8e3fd6ce70defc6eb7b7bb886d84c36908d854e69fc#r1:house:enchanted-forest:small:004",
+      "nativeSnapshot": "66ab2d701178ccefa8e977b43acf79d84a9b91ae6c95b514cea0c57af04206ee",
+      "structuralBasis": {
+        "sourceVersion": "92762ef3efba20ccd5e3431818c03901fe7e425eb375cd8a717e281c71c7d755",
+        "foundationContacts": 380,
+        "exercisedFoundationCells": 95,
+        "outsidePortals": 1
+      },
+      "familyInstalledEvidence": "sha256:3d95bf4b3c058038e3f06c0dfd537aa7c676c37f16d57fa2ada755dbea9b550a",
+      "indexedRoof": {
+        "roofCells": 380,
+        "count": 4864,
+        "origin": [
+          4,
+          14,
+          5
+        ],
+        "peak": 5676,
+        "indexedBytes": 251064,
+        "raw": 23364,
+        "compact": true,
+        "installed": [
+          "sha256:5dbd273d21c4f52bc60caaf316fa670cbda448b637c9ff2a67c52253887bbe7e#r1:house:enchanted-forest:small:002"
+        ]
+      },
+      "visual": {
+        "receipt": "sha256:3d95bf4b3c058038e3f06c0dfd537aa7c676c37f16d57fa2ada755dbea9b550a",
+        "scope": "shared installed rendering"
+      },
+      "pack5Bytes": 110160,
+      "originalSource": {
+        "path": "src/building-pool/roadmap-1a/m2-housing-wave3.mjs",
+        "blob": "3dd1c207f1c543e7f5139df0e99424a1a03687b3"
+      }
+    },
+    {
+      "canonicalId": "r1:house:enchanted-forest:medium:003",
+      "sourceVersion": "3e9ddfdb3c11d7524ed1f73508acaeff66a77270911ad0ee8f860ea9f7c98993",
+      "roles": [
+        "residence"
+      ],
+      "classes": [
+        "village",
+        "town",
+        "city"
+      ],
+      "orientation": 0,
+      "rooms": 1,
+      "native": "sha256:de8a8f1d82734555d3b0d9a372f9d276c2e080eba1d1d700107344dea8cb50e7#r1:house:enchanted-forest:medium:003",
+      "nativeSnapshot": "b596627041c00843c48949fe3d519bb1e98b58e0fe36ca53c3ce6f57239b861b",
+      "structuralBasis": {
+        "sourceVersion": "3e9ddfdb3c11d7524ed1f73508acaeff66a77270911ad0ee8f860ea9f7c98993",
+        "foundationContacts": 441,
+        "exercisedFoundationCells": 111,
+        "outsidePortals": 1
+      },
+      "familyInstalledEvidence": "sha256:0342fa0b974a28220f5d204763d7dab17fb4ee4dd111309e9d1b745fd67b3231",
+      "indexedRoof": {
+        "roofCells": 432,
+        "count": 4864,
+        "origin": [
+          5,
+          14,
+          5
+        ],
+        "peak": 5504,
+        "indexedBytes": 243456,
+        "raw": 22656,
+        "compact": true,
+        "installed": [
+          "sha256:5dbd273d21c4f52bc60caaf316fa670cbda448b637c9ff2a67c52253887bbe7e#r1:house:enchanted-forest:small:002"
+        ]
+      },
+      "visual": {
+        "receipt": "sha256:0342fa0b974a28220f5d204763d7dab17fb4ee4dd111309e9d1b745fd67b3231",
+        "scope": "shared installed rendering"
+      },
+      "pack5Bytes": 110160,
+      "originalSource": {
+        "path": "src/building-pool/roadmap-1a/m2-housing-tranche.mjs",
+        "blob": "5a7fe70a17850af9ea61dba58a399c57c2b4c386"
+      }
+    },
+    {
+      "canonicalId": "r1:house:enchanted-forest:small:007",
+      "sourceVersion": "10f81c52596f6e5afceebbaeae5b897f045d95edd114c60256cb550c0f419c91",
+      "roles": [
+        "residence"
+      ],
+      "classes": [
+        "village",
+        "town"
+      ],
+      "orientation": 0,
+      "rooms": 1,
+      "native": "sha256:de8a8f1d82734555d3b0d9a372f9d276c2e080eba1d1d700107344dea8cb50e7#r1:house:enchanted-forest:small:007",
+      "nativeSnapshot": "fb9c76a1b6a3fd91189a7304254d53743668ed16fb9bbe7328c8adda606e50fc",
+      "structuralBasis": {
+        "sourceVersion": "10f81c52596f6e5afceebbaeae5b897f045d95edd114c60256cb550c0f419c91",
+        "foundationContacts": 401,
+        "exercisedFoundationCells": 101,
+        "outsidePortals": 1
+      },
+      "familyInstalledEvidence": "sha256:3d95bf4b3c058038e3f06c0dfd537aa7c676c37f16d57fa2ada755dbea9b550a",
+      "indexedRoof": {
+        "roofCells": 401,
+        "count": 4864,
+        "origin": [
+          4,
+          13,
+          5
+        ],
+        "peak": 5676,
+        "indexedBytes": 251064,
+        "raw": 23364,
+        "compact": true,
+        "installed": [
+          "sha256:5dbd273d21c4f52bc60caaf316fa670cbda448b637c9ff2a67c52253887bbe7e#r1:house:enchanted-forest:small:002"
+        ]
+      },
+      "visual": {
+        "receipt": "sha256:3d95bf4b3c058038e3f06c0dfd537aa7c676c37f16d57fa2ada755dbea9b550a",
+        "scope": "shared installed rendering"
+      },
+      "pack5Bytes": 110160,
+      "originalSource": {
+        "path": "src/building-pool/roadmap-1a/m2-housing-wave6.mjs",
+        "blob": "765c901609dfc8a834ec8ac3b9c61ca698d7e6d1"
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "canonicalId": "r1:house:enchanted-forest:medium:004",
+      "sourceVersion": "49960734f71af8a1eafc62879444fee430b75b766a74d90e558c9b569e0c6b69",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:enchanted-forest:medium:005",
+      "sourceVersion": "dc3f897373e1d96c138572bfdeadfd050257c857626643eb37963375c351db27",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:enchanted-forest:small:012",
+      "sourceVersion": "2592a7e14bd02fdc2b71388cd153cff10836bed3b365c77ad4ed52095d425cea",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:enchanted-forest:small:013",
+      "sourceVersion": "44a06f057212258107040302f7478f36ad1f4fb1408dcb0bb9288c3ac874b6e5",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:enchanted-forest:small:005",
+      "sourceVersion": "cd1e1a190c6ea11c68b8c50e75cfbf9904d1dd00237ca8d56378ce9e38a143c4",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:enchanted-forest:small:006",
+      "sourceVersion": "7113541838cf29af3fd09c56788f973f518ee37d8aceded1a44ff503b279bab5",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    },
+    {
+      "canonicalId": "r1:house:enchanted-forest:small:008",
+      "sourceVersion": "41bb29e7f73c53e7c3b260dcdcfd57d481072945f5b3039c6a7890f864c1667c",
+      "check": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    }
+  ]
+}

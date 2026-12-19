@@ -1,9 +1,56 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {BLOCK} from '../src/voxel.mjs';
+import {BLOCK,collides,raycast} from '../src/voxel.mjs';
 import {FourRegionWorld,fourRegionProfile,M6_BALANCED_GENERATOR,M7_ENVIRONMENT_GENERATOR} from '../src/manual-biomes/profile-world.mjs';
+import {WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR,WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR} from '../src/environment-ground.mjs';
+import {readOriginalButtonMushroom} from '../src/age-of-harvest/button-mushroom-sites.mjs';
 import {planEnvironmentalScenery} from '../src/nonblock/staged-habitats.mjs';
 import {createCandidateScene,describeCandidateObject} from '../src/nonblock/candidate-scene.mjs';
+
+test('the signed v43 mushroom sources stream naturally and meet the original scenery ray',()=>{
+  const generator=WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR;
+  const archivedCells=new Map([
+    [180,[[[-10,8,-21],3],[[29,7,-27],3],[[38,8,5],1],[[19,7,-38],1]]],
+    [-743,[[[21,9,3],0],[[-37,6,-14],1],[[-42,6,3],0],[[-42,8,59],3]]],
+  ]);
+  const stances=new Map([
+    ['-10,8,-21',[-11.5,8,-20.5]], ['29,7,-27',[31.5,7,-26.5]],
+    ['38,8,5',[40.5,8,5.5]], ['19,7,-38',[21.5,7,-37.5]],
+    ['21,9,3',[23.5,10,3.5]], ['-37,6,-14',[-34.5,6,-13.5]],
+    ['-42,6,3',[-39.5,6,3.5]], ['-42,8,59',[-39.5,8,59.5]],
+  ]);
+  for(const seed of [180,-743]){
+    const world=new FourRegionWorld(seed,fourRegionProfile(seed,generator));
+    const sites=archivedCells.get(seed).map(([cell,variant])=>{
+      const id=`harvest:button-mushroom:${seed}:${cell.join(':')}:${variant}`;
+      const site=readOriginalButtonMushroom({seed,base:world},id);
+      assert.deepEqual(site,{cell,id,instanceKey:`nb1:scene48%3Abutton-mushroom:${seed}:${cell.join(',')}:${variant}`});
+      return site;
+    });
+    assert.equal(sites.length,4);
+    for(const site of sites){
+      const [x,,z]=site.cell, layout=planEnvironmentalScenery(world,Math.floor(x/16),Math.floor(z/16));
+      const plan=layout.find(candidate=>describeCandidateObject(seed,candidate).instanceKey===site.instanceKey);
+      assert.ok(plan);
+      const object=describeCandidateObject(seed,plan);
+      const stance=stances.get(site.cell.join(','));
+      assert.equal(collides(world,...stance),false);
+      assert.equal(collides(world,stance[0],stance[1]-.03,stance[2]),true);
+      let claimed=false;
+      const scene=createCandidateScene(seed,generator,layout,{
+        storage:{getItem:()=>null},blockAt:(...point)=>world.get(...point)!==BLOCK.AIR,
+        voxelPick:(origin,direction,limit)=>raycast(world,origin,direction,limit),
+        ownedRemoval:key=>claimed&&key===site.instanceKey,
+      });
+      const eye=[stance[0],stance[1]+1.55,stance[2]];
+      const direction=object.min.map((min,axis)=>(min+object.max[axis])/2-eye[axis]);
+      assert.equal(scene.pick(eye,direction)?.instanceKey,site.instanceKey);
+      claimed=true;
+      assert.notEqual(scene.pick(eye,direction)?.instanceKey,site.instanceKey);
+    }
+    assert.deepEqual(world.save(),{schema:1,seed,edits:[]});
+  }
+});
 
 test('environment scenery is deterministic, bounded, and agrees across overlapping chunks',()=>{
   const seed=179,profile=fourRegionProfile(seed,M7_ENVIRONMENT_GENERATOR);
@@ -22,6 +69,19 @@ test('environment scenery is deterministic, bounded, and agrees across overlappi
   }
   assert.deepEqual(world.save(),{schema:1,seed,edits:[]});
   assert.deepEqual(planEnvironmentalScenery(new FourRegionWorld(seed,fourRegionProfile(seed,M6_BALANCED_GENERATOR)),0,0),[]);
+});
+
+test('foraging history authenticates an ordinary source after a later terrain edit',()=>{
+  const seed=30248,base=new FourRegionWorld(seed,fourRegionProfile(seed,WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR));
+  const world={seed,base};
+  const claim='harvest:button-mushroom:30248:-44:7:-54:3';
+  const site=readOriginalButtonMushroom(world,claim);
+  assert.equal(site?.instanceKey,'nb1:scene48%3Abutton-mushroom:30248:-44,7,-54:3');
+  assert.equal(readOriginalButtonMushroom(world,claim.replace(/:3$/,':1')),null);
+  assert.equal(readOriginalButtonMushroom(world,claim.replace(':30248:',':30249:')),null);
+  assert.ok(base.set(-44,6,-54,BLOCK.AIR));
+  assert.ok(!planEnvironmentalScenery(base,-3,-4).some(row=>row.anchor.join(',')===site.cell.join(',')));
+  assert.deepEqual(readOriginalButtonMushroom(world,claim),site);
 });
 
 test('live physical occupants and excavated supports exclude streamed placement',()=>{

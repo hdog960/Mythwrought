@@ -1,0 +1,554 @@
+import { derivePrestigeFirstExteriorFooting, deriveRetainedTwoTread, retainedFirstTreadLane } from './settlement-first-exterior-footing.mjs';
+import { hasExactPrestigeApproachFill, projectPrestigeApproachFill } from './prestige-approach-fill.mjs';
+import { matchesPrestigePavedRoute } from './prestige-paved-route.mjs';
+import { pavingProtection } from './prestige-road-detour.mjs';
+import { STEP_HEIGHT } from '../physics.mjs';
+import { BLOCK, collides, worldKey } from '../voxel.mjs';
+import { physicalCellY } from '../world-height.mjs';
+import { orientFoundationContact } from './settlement-foundation-centers.mjs';
+import { inSettlementSiteRegion, maxSettlementEntranceCuts, maxSettlementTerrainCutDepth,
+  previewSettlementEntranceCuts } from './settlement-entrance-cuts.mjs';
+import { settlementFootingContacts } from './settlement-footing-fills.mjs';
+import { maxSettlementFootprintCuts } from './settlement-footprint-cuts.mjs';
+import { readSettlementPlotBearing, settlementBiomeAt, settlementCellProtected } from './site-discovery.mjs';
+import { inspectTerrainPreparationCell } from './terrain-preparation-protection.mjs';
+import { isSharedYardEdge, proveSoftYardBorder, softMarginGeometry } from './prestige-soft-border.mjs';
+import { hasWalkableSettlementEntrance, verifyPavedVillageConnections } from './village-connection.mjs';
+import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
+
+const issued = new WeakMap();
+const directions = ['north', 'east', 'south', 'west'];
+const vector = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const fail = (reason, at) => ({ ok: false, reason, ...(at && { at }) });
+const tuple = at => Array.isArray(at) && at.length === 3 && at.every(Number.isSafeInteger);
+
+function roadFeet(world, at) {
+  const [x, feet, z] = at;
+  return world.get(x, feet - 1, z) === VILLAGE_ROAD_PAVING_ID
+    ? pavedRoadPosition(world, x, feet, z).feet : feet;
+}
+
+function groundedLane(world, lane, threshold) {
+  let last = threshold[1];
+  for (const [x, y, z] of lane) {
+    const feet = roadFeet(world, [x, y, z]);
+    if (Math.abs(feet - last) > STEP_HEIGHT ||
+        collides(world, x + .5, feet, z + .5) ||
+        !collides(world, x + .5, feet - .002, z + .5)) return false;
+    last = feet;
+  }
+  return true;
+}
+
+function exactPorts(world, site, bounds, threshold, lane, reservedAt, occupied) {
+  return {
+    isClear(box) {
+      const full = occupied && same(box, bounds);
+      if (full) return occupied.every(at => world.get(...at) === BLOCK.AIR);
+      for (let z = box.min[2]; z < box.max[2]; z++) for (let x = box.min[0]; x < box.max[0]; x++) {
+        for (let y = box.min[1]; y < box.max[1]; y++)
+          if (reservedAt(x, y, z) !== false || world.get(x, y, z) !== BLOCK.AIR) return false;
+      }
+      return true;
+    },
+    surfaceAt(x, z) {
+      if (settlementBiomeAt(x, z, world.seed) !== site.biome) return null;
+      const bearing = readSettlementPlotBearing(world, x, z, site.biome);
+      return bearing && !bearing.water ? { ...bearing, bearing: true,
+        kind: site.biome === 'enchanted-forest' ? 'enchanted' : site.biome } : null;
+    },
+    canUseEntrance(anchor) {
+      return same(anchor.at, threshold) && groundedLane(world, lane.slice(0, 1), threshold);
+    },
+    canConnectRoad(anchor) {
+      return same(anchor.at, threshold) && groundedLane(world, lane, threshold);
+    },
+  };
+}
+
+function deferredRoadMatchesInput(road, terminal, local, site) {
+  return Array.isArray(road?.route) && road.route.length >= 3 && road.route.length <= 9 &&
+    road.route.every(at => tuple(at) && !local(at[0], at[2]) && inSettlementSiteRegion(site, at[0], at[2])) &&
+    same(road.route[0], terminal) && Array.isArray(road.cells) && road.cells.length > 0 &&
+    road.cells.length < road.route.length - 1 && road.cells.every(cell =>
+      tuple(cell?.at) && Number.isSafeInteger(cell.prior) &&
+      cell.state?.id === VILLAGE_ROAD_PAVING_ID && [0, 1].includes(cell.state.rotation));
+}
+
+/** Explicit, fixed-pose receiver for one admitted Hearth layout. The caller
+ * supplies the exact catalog blueprint and an owner-reviewed road-facing lane.
+ * Only the existing Builder planner can validate the resulting placement.
+ */
+export function prepareHillsideReceiver({ world, site, catalog, blueprint, canonicalId, pose, approach,
+  reservedAt, deferredRoad, knownEmptyOwners = [], enabled = true, prestige = false, pavedRoute, approachFill, preflight = false,
+  sharedYardEdge }) {
+  if (sharedYardEdge !== undefined && (!prestige || !isSharedYardEdge(sharedYardEdge))) return fail('hillside-input');
+  if (approachFill !== undefined && (!prestige || !pavedRoute || !deferredRoad))
+    return fail('unverified-approach-fill');
+  if (preflight && !prestige) return fail('invalid-hillside-preflight');
+  const requestedApproachFill = approachFill;
+  let derivedApproachFill = false, recessLanding;
+  const conflicts = preflight ? [] : null;
+  function record(refusal, kind, writeAt) {
+    if (!conflicts) return refusal;
+    conflicts.push({ kind, reason: refusal.reason, ...(refusal.at && { at: refusal.at }),
+      ...(writeAt && { writeAt }), ...(refusal.protection && { protection: refusal.protection, observedAt: refusal.observedAt }) });
+    return null;
+  }
+  const entry = catalog?.get(canonicalId);
+  const contract = entry?.placement;
+  if (!contract || blueprint?.id !== canonicalId || !tuple(pose?.origin) ||
+      !contract.orientations.includes(pose.turns) || !entry.settlements.includes(site?.classification) ||
+      !['village', 'town', 'city'].includes(site.classification) || typeof reservedAt !== 'function' ||
+      contract.entrances.length !== 1 || !contract.entrances[0].road ||
+      !Array.isArray(approach) || approach.length < 3 || approach.length > 5 ||
+      !approach.every(at => tuple(at) && (!preflight || physicalCellY(at[1])))) return fail('hillside-input');
+  const { origin, turns } = pose;
+  const [x, y, z] = origin;
+  const [width, height, depth] = contract.dimensions;
+  const setback = contract.setbacks;
+  const [w, d] = turns % 2 ? [depth, width] : [width, depth];
+  const bounds = { min: [x - setback, y, z - setback], max: [x + w + setback, y + height, z + d + setback] };
+  const toWorld = ([lx, ly, lz]) => {
+    const [dx, dz] = orientFoundationContact(lx, lz, width, depth, turns);
+    return [x + dx, y + ly, z + dz];
+  };
+  const threshold = toWorld(contract.entrances[0].at);
+  const facing = (directions.indexOf(contract.entrances[0].facing) + turns) % 4;
+  const local = (a, b) => a >= x && a < x + w && b >= z && b < z + d;
+  const [dx, dz] = vector[facing];
+  const lip = [threshold[0] + dx, threshold[1], threshold[2] + dz];
+  const recessed = local(lip[0], lip[2]);
+  let recessProof;
+  if (recessed) {
+    const porchFloor = [lip[0], lip[1] - 1, lip[2]];
+    const hasPorch = blueprint.portals?.some(portal => portal.from === 'outside' &&
+      portal.passable === true && same(toWorld(portal.at), threshold)) &&
+      blueprint.walkable?.some(at => same(toWorld(at), lip)) &&
+      blueprint.placements?.some(cell => ['floor', 'foundation'].includes(cell.role) &&
+        cell.occupancy?.kind === 'full-cell' && same(toWorld(cell.at), porchFloor));
+    if (reservedAt(...lip) !== false) return fail('unverified-porch', lip);
+    if (!hasPorch) {
+      const outside = [lip[0] + dx, lip[1], lip[2] + dz];
+      const inside = [threshold[0] - dx, threshold[1], threshold[2] - dz];
+      const floorAt = at => [at[0], at[1] - 1, at[2]];
+      const headAt = at => [at[0], at[1] + 1, at[2]];
+      const fullAuthored = at => blueprint.placements?.some(cell =>
+        ['floor', 'foundation'].includes(cell.role) && cell.occupancy?.kind === 'full-cell' &&
+        same(toWorld(cell.at), at));
+      const shaft = [porchFloor, lip, headAt(lip), threshold, headAt(threshold), inside, headAt(inside)];
+      const claimed = (blueprint.placements ?? []).map(cell => cell.at)
+        .concat((blueprint.footprintReservations ?? []).flatMap(item => item.extraCells));
+      if (!prestige || requestedApproachFill !== undefined || pavedRoute !== undefined ||
+          local(outside[0], outside[2]) || !local(inside[0], inside[2]) ||
+          !blueprint.portals?.some(portal => portal.from === 'outside' && portal.passable === true &&
+            same(toWorld(portal.at), threshold)) ||
+          !blueprint.walkable?.some(at => same(toWorld(at), inside)) ||
+          !fullAuthored(floorAt(threshold)) || !fullAuthored(floorAt(inside)) ||
+          claimed.some(at => !tuple(at) || shaft.some(cell => same(toWorld(at), cell)))) return fail('unverified-porch', lip);
+      recessProof = { porchFloor, shaft, authoredFloors: [floorAt(threshold), floorAt(inside)] };
+    }
+  }
+  let previous = recessed ? lip : threshold;
+  const laneColumns = new Set();
+  for (const [i, at] of approach.entries()) {
+    const column = `${at[0]},${at[2]}`;
+    if (!inSettlementSiteRegion(site, at[0], at[2]) || local(at[0], at[2]) || laneColumns.has(column) ||
+        i < approach.length - 1 && reservedAt(...at) !== false ||
+        (i === 0 ? at[0] !== previous[0] + dx || at[2] !== previous[2] + dz :
+          Math.abs(at[0] - previous[0]) + Math.abs(at[2] - previous[2]) !== 1)) {
+      const failure = record(fail('blocked-entry', at), 'approach');
+      if (failure) return failure;
+    }
+    laneColumns.add(column);
+    previous = at;
+  }
+  const options = { settlement: site.classification, version: entry.sourceVersion, origin, turns };
+  const stock = terrain => catalog.planPlacement(canonicalId, options, terrain);
+  let baseline = 'prestige';
+  if (!prestige) {
+    const base = stock(exactPorts(world, site, bounds, threshold, approach, reservedAt));
+    if (base?.ok && deferredRoad === undefined)
+      return { ok: true, mode: 'stock', candidate: { plan: base, approaches: [approach] } };
+    baseline = base?.ok ? 'road' : base?.reason ?? 'catalog-refused';
+  }
+  if (!enabled || !prestige && !['clearance', 'entrance', 'road'].includes(baseline)) return fail(baseline);
+  const terminal = approach.at(-1);
+  if (deferredRoad !== undefined) {
+    const verifiedRoad = pavedRoute === undefined
+      ? deferredRoadMatchesInput(deferredRoad, terminal, local, site)
+      : matchesPrestigePavedRoute(pavedRoute, { world, site, canonicalId, sourceVersion: entry.sourceVersion,
+        pose, approach, terminal, road: deferredRoad, approachFill }) &&
+        deferredRoad.route.every(at => !local(at[0], at[2]) && inSettlementSiteRegion(site, at[0], at[2]));
+    if (!verifiedRoad) {
+      const failure = record(fail('unverified-paving', terminal), 'road');
+      if (failure) return failure;
+    }
+    // Review and permits never authorize a paver on a standing protected
+    // source. Only planned writes are tested; an unpaved crossing is read-only.
+    for (const { at } of Array.isArray(deferredRoad?.cells) ? deferredRoad.cells.filter(cell => tuple(cell?.at)) : []) {
+      if (reservedAt(...at) !== false || settlementCellProtected(world, ...at)) continue; // stock road refusal
+      const protection = pavingProtection(world, at);
+      if (!protection) continue;
+      const failure = record({ ...fail('protected-paving', at), protection, observedAt: at }, 'paving', at);
+      if (failure) return failure;
+    }
+  }
+  const [roadX, roadY, roadZ] = terminal;
+  if (deferredRoad === undefined && (world.get(roadX, roadY - 1, roadZ) !== VILLAGE_ROAD_PAVING_ID ||
+      world.getPack2State?.(roadX, roadY - 1, roadZ)?.id !== VILLAGE_ROAD_PAVING_ID)) {
+    const failure = record(fail('missing-paved-socket', terminal), 'approach');
+    if (failure) return failure;
+  }
+
+  if (!Array.isArray(blueprint.placements) || !Array.isArray(blueprint.walkable) ||
+      !blueprint.walkable.length || !blueprint.walkable.every(at=>tuple(at)&&at[1]===1) ||
+      !blueprint.placements.every(p=>tuple(p.at))) return fail('hillside-layout-unsupported');
+  const slots = new Set(blueprint.placements.filter(p=>['floor','foundation'].includes(p.role))
+    .map(({ at })=>worldKey(...at)));
+  const interior = [];
+  const contacts = new Set(contract.foundations.map(([lx, lz]) => worldKey(lx, 0, lz)));
+  // The original foundation also occupies authored cells outside the walk grid.
+  if (recessed || prestige) {
+    for (const cell of blueprint.placements) {
+      const key = worldKey(...cell.at);
+      if (slots.has(key) && contacts.has(key)) interior.push(toWorld(cell.at));
+    }
+  }
+  const floors = blueprint.walkable.map(([a, b, c])=>[a, b-1, c]);
+  if (floors.some(at=>!slots.has(worldKey(...at)))) return fail('unsupported-authored-floor');
+  for (const at of floors) interior.push(toWorld(at), toWorld([at[0], at[1]+1, at[2]]),
+    toWorld([at[0], at[1]+2, at[2]]));
+  interior.push(threshold, [threshold[0], threshold[1]+1, threshold[2]]);
+  let volume;
+  if (prestige) {
+    const authored = blueprint.placements.map(({ at }) => at)
+      .concat((blueprint.footprintReservations ?? []).flatMap(({ extraCells }) => extraCells));
+    for (const at of authored) {
+      if (!tuple(at) || at[0] < 0 || at[0] >= width || at[1] < 0 || at[1] >= height || at[2] < 0 || at[2] >= depth)
+        return fail('unsupported-occupied-volume', at);
+      interior.push(toWorld(at));
+    }
+    for (const at of interior) {
+      if (!local(at[0], at[2]) || at[1] < y || at[1] >= y + height || !physicalCellY(at[1]))
+        return fail('unsupported-walk-volume', at);
+    }
+    volume = [...new Map(interior.map(at => [worldKey(...at), at])).values()];
+  }
+  // A neighbor's reserved yard edge may be shared only where both parcels prove plain, unused grass (prestige-soft-border).
+  const shared = new Map();
+  const ownMargin = { bounds, footprint: { min: [x, z], max: [x + w, z + d] }, facing: directions[facing], threshold, lip,
+    lanes: approach.concat(Array.isArray(deferredRoad?.route) ? deferredRoad.route : []) };
+  for (let pz = bounds.min[2]; pz < bounds.max[2]; pz++) for (let px = bounds.min[0]; px < bounds.max[0]; px++) {
+    if (!inSettlementSiteRegion(site, px, pz) || settlementBiomeAt(px, pz, world.seed) !== site.biome ||
+        reservedAt(px, y, pz) !== false) {
+      if (sharedYardEdge && inSettlementSiteRegion(site, px, pz) && settlementBiomeAt(px, pz, world.seed) === site.biome &&
+          softMarginGeometry(ownMargin, px, pz) && sharedYardEdge.allows(px, pz)) {
+        shared.set(px + ',' + pz, [px, pz]);
+        continue;
+      }
+      const failure = record(fail('protected-parcel', [px, y, pz]), 'setback');
+      if (failure) return failure;
+    }
+  }
+  const cuts = new Map(), depthByColumn = new Map();
+  // Diagnostic projections can expose later independent failures. Only the
+  // accepted cuts can ever enter the materializer's issued candidate.
+  const proposedCuts = preflight ? new Map() : null;
+  let interiorCount = 0, laneCount = 0;
+  function authorize(at, kind) {
+    const key = worldKey(...at);
+    const material = world.get(...at);
+    if (material === BLOCK.AIR || cuts.has(key) || proposedCuts?.has(key)) return null;
+    proposedCuts?.set(key, { at, material });
+    const [px, py, pz] = at;
+    if (!inSettlementSiteRegion(site, px, pz) ||
+        settlementBiomeAt(px, pz, world.seed) !== site.biome ||
+        kind === 'interior' && !local(px,pz)) return fail('cut-outside-mask',at);
+    const col = px + ',' + pz;
+    const count = (depthByColumn.get(col) ?? 0) + 1;
+    if (count > maxSettlementTerrainCutDepth ||
+        (kind === 'interior' ? ++interiorCount > maxSettlementFootprintCuts : ++laneCount > maxSettlementEntranceCuts))
+      return fail('hillside-cut-budget', at);
+    const check = inspectTerrainPreparationCell(world, [px, py, pz], 'cut', { reservedAt, knownEmptyOwners });
+    if (!check.ok) return { ...fail('protected-cut', at), protection: check.reason,
+      ...(preflight && { observedAt: check.at }) };
+    cuts.set(key, { at, material: check.material });
+    depthByColumn.set(col, count);
+    return null;
+  }
+  for (const at of volume ?? interior) {
+    const refusal = authorize(at,'interior');
+    if (refusal && record(refusal, 'cut', at)) return refusal;
+  }
+  for (const [px,py,pz] of approach.slice(0,-1)) for (const level of [py,py+1]) {
+    const at = [px, level, pz];
+    const refusal = authorize(at,'lane');
+    if (refusal && record(refusal, 'cut', at)) return refusal;
+  }
+  let view = { ...previewSettlementEntranceCuts(world, new Set((proposedCuts ?? cuts).keys())), seed: world.seed,
+    base: world.base ?? world, manual14Layer: world.manual14Layer, pack5Layer: world.pack5Layer };
+  const occupied = volume ?? blueprint.placements.map(p=>toWorld(p.at)).concat(interior);
+  const authoredCells = preflight ? new Map(blueprint.placements.map(({ at }) => {
+    const location = toWorld(at);
+    return [worldKey(...location), location];
+  })) : null;
+  for (const at of occupied) {
+    if (reservedAt(...at) === false && !settlementCellProtected(world,...at)) continue;
+    const key = worldKey(...at);
+    // A protected cut already reports this exact write and its protecting cell.
+    if (proposedCuts?.has(key) && !cuts.has(key)) continue;
+    const isWrite = authoredCells?.has(key);
+    const failure = record(fail('protected-parcel', at), isWrite ? 'mount' : 'clearance', isWrite ? at : undefined);
+    if (failure) return failure;
+  }
+  if (recessProof) {
+    const { porchFloor: put, shaft, authoredFloors } = recessProof;
+    const [px, py, pz] = put, support = [px, py - 1, pz];
+    const options = { reservedAt, knownEmptyOwners };
+    const originalLane = [lip, ...approach];
+    // Existing natural ground wins. Otherwise exactly one block may close the
+    // recess, with the same protected terrain rules as a first exterior tread.
+    const natural = inspectTerrainPreparationCell(world, put, 'cut', options);
+    const source = readSettlementPlotBearing(world, px, pz, site.biome);
+    const validSupport = at => {
+      const proof = inspectTerrainPreparationCell(world, at, 'cut', options);
+      return proof.ok && !cuts.has(worldKey(...at)) && view.get(...at) === proof.material &&
+        collides(view, px + .5, at[1] + 1 - .002, pz + .5);
+    };
+    if (!inSettlementSiteRegion(site, px, pz) || settlementBiomeAt(px, pz, world.seed) !== site.biome ||
+        !source || source.water || shaft.slice(0, 3).some(at =>
+          !physicalCellY(at[1]) || reservedAt(...at) !== false || cuts.has(worldKey(...at))) ||
+        !shaft.slice(1, 3).every(at => inspectTerrainPreparationCell(world, at, 'fill', options).ok))
+      return fail('unverified-porch', lip);
+    if (natural.ok && source.topY === py && validSupport(put)) {
+      recessLanding = { at: put, kind: 'natural' };
+    } else {
+      if (source.topY !== py - 1 || !validSupport(support) || world.get(...put) !== BLOCK.AIR ||
+          !inspectTerrainPreparationCell(world, put, 'fill', options).ok) return fail('unverified-porch', lip);
+      const rows = [{ x: px, z: pz, fromY: py, toYExclusive: py + 1 }];
+      const projection = projectPrestigeApproachFill({ world, view, site, approach: originalLane, rows,
+        reservedAt, knownEmptyOwners, cuts });
+      if (!projection.ok) return fail('unverified-porch', lip);
+      view = projection.view;
+      approachFill = rows;
+      recessLanding = { at: put, kind: 'one-block', rows };
+    }
+    // Only exact full authored threshold/next tile are previewed here. Stock
+    // player traversal re-checks both ways again on the actual mounted asset.
+    const preview = { ...view, get: (x,y,z) => authoredFloors.some(at => same(at,[x,y,z])) ? BLOCK.STONE : view.get(x,y,z) };
+    const anchor = { at: threshold, facing: directions[facing] };
+    if (!hasWalkableSettlementEntrance(preview, { plan: { entrances: [anchor] }, approaches: [originalLane] }, anchor))
+      return fail('blocked-entry', lip);
+  } else if (approachFill !== undefined) {
+    const projection = projectPrestigeApproachFill({ world, view, site, approach, rows: approachFill,
+      reservedAt, knownEmptyOwners, cuts });
+    if (!projection.ok) return projection;
+    view = projection.view;
+  } else if (prestige && (!preflight || conflicts.length === 0) && pavedRoute === undefined && deferredRoad &&
+      !groundedLane(view, approach, threshold)) {
+    const support = derivePrestigeFirstExteriorFooting({ world, view, site, approach, road: deferredRoad,
+      inFootprint: local, reservedAt, knownEmptyOwners, cuts });
+    if (support && groundedLane(support.view, approach, threshold) &&
+        groundedLane(support.view, deferredRoad.route, terminal)) {
+      approachFill = support.rows;
+      view = support.view;
+      derivedApproachFill = true;
+    }
+  }
+  let visibleApproach = approach;
+  if (prestige && !deferredRoad && pavedRoute === undefined && requestedApproachFill === undefined &&
+      !recessLanding && !groundedLane(view, approach, threshold)) {
+    const adjusted = retainedFirstTreadLane(world, approach, threshold);
+    if (adjusted) {
+      // No pavement proposal or write. This single immutable endpoint is
+      // already authenticated above by the native retained-paver branch.
+      const support = derivePrestigeFirstExteriorFooting({ world, view, site, approach: adjusted,
+        road: { route: [terminal], cells: [] }, inFootprint: local, reservedAt, knownEmptyOwners, cuts });
+      if (support && groundedLane(support.view, adjusted, threshold) &&
+          verifyPavedVillageConnections(support.view, [adjusted]).ok) {
+        visibleApproach = adjusted;
+        approachFill = support.rows;
+        view = support.view;
+        derivedApproachFill = true;
+      }
+    } else {
+      const two = deriveRetainedTwoTread({ world, view, site, approach, threshold,
+        inFootprint: local, reservedAt, knownEmptyOwners, cuts });
+      if (two && groundedLane(two.view, two.approach, threshold) &&
+          verifyPavedVillageConnections(two.view, [two.approach]).ok) {
+        visibleApproach = two.approach;
+        approachFill = two.rows;
+        view = two.view;
+        derivedApproachFill = true;
+      }
+    }
+  }
+  const checkedApproach = recessLanding ? [lip, ...visibleApproach] : visibleApproach;
+  const ports = exactPorts(view, site, bounds, threshold, checkedApproach, reservedAt, occupied);
+  if (deferredRoad === undefined && !prestige) {
+    for (const [px, py, pz] of floors.map(toWorld)) {
+      if (ports.surfaceAt(px, pz)?.topY !== py - 1) return fail('unsupported-floor', [px, py - 1, pz]);
+    }
+  }
+  const grounded = groundedLane(view, checkedApproach, threshold);
+  if (!grounded && record(fail('blocked-entry'), 'approach')) return fail('blocked-entry');
+  // On a refused path, still ask the stock planner for its foundation diagnostics.
+  const plan = stock(preflight && !grounded ? { ...ports,
+    canUseEntrance: () => true, canConnectRoad: () => true } : ports);
+  const inspected = preflight && { bounds, groundPlanComplete: plan?.ok === true, conflicts,
+    terrain: { cuts: [...proposedCuts.values()], foundation: plan?.foundation ?? [] },
+    readOnlyPath: visibleApproach, entrance: plan?.entrances?.[0], mountCells: [...authoredCells.values()],
+    ...(derivedApproachFill && { derivedApproachFill: structuredClone(approachFill) }),
+    ...(recessLanding && { recessLanding: structuredClone(recessLanding) }) };
+  if (!plan?.ok) {
+    const failure = fail(plan?.reason ?? 'catalog-refused');
+    if (!preflight) return failure;
+    record(failure, 'placement');
+    if (['surface', 'foundation-depth', 'foundation-clearance'].includes(failure.reason)) {
+      for (const [px, pz] of settlementFootingContacts(contract, pose)) {
+        const bearing = ports.surfaceAt(px, pz);
+        const gap = y - (bearing?.topY ?? y) - 1;
+        if (!bearing || !contract.surfaceKinds.includes(bearing.kind))
+          record(fail('unverified-bearing-column', [px, y - 1, pz]), 'bearing');
+        else if (gap < 0 || gap > contract.maxFoundationDepth)
+          record(fail('foundation-depth', [px, bearing.topY, pz]), 'bearing');
+        else if (gap && !ports.isClear({ min: [px, bearing.topY + 1, pz], max: [px + 1, y, pz + 1] }))
+          record(fail('foundation-clearance', [px, bearing.topY + 1, pz]), 'bearing');
+      }
+    }
+    return { ...failure, inspection: inspected };
+  }
+  if (approachFill?.some(fill => plan.foundation.some(footing => fill.x === footing.x && fill.z === footing.z &&
+      fill.fromY < footing.toYExclusive && footing.fromY < fill.toYExclusive))) return fail('overlapping-approach-fill');
+  if (prestige) {
+    for (const { x: px, z: pz, fromY, toYExclusive } of plan.foundation) {
+      for (let py = fromY; py < toYExclusive; py++) {
+        const at = [px, py, pz];
+        const check = inspectTerrainPreparationCell(world, at, 'fill', { reservedAt, knownEmptyOwners });
+        if (!check.ok) {
+          const failure = record({ ...fail('protected-fill', at), protection: check.reason, observedAt: check.at }, 'fill', at);
+          if (failure) return { ...fail('protected-fill', at), protection: check.reason };
+        }
+      }
+    }
+  }
+  for (const [px, py, pz] of floors.map(toWorld)) {
+    const bearing = ports.surfaceAt(px, pz);
+    if (bearing?.topY !== py - 1 && !plan.foundation.some(fill => fill.x === px && fill.z === pz &&
+        fill.fromY === bearing?.topY + 1 && fill.toYExclusive === py))
+      if (record(fail('unsupported-floor', [px, py - 1, pz]), 'bearing')) return fail('unsupported-floor', [px, py - 1, pz]);
+  }
+  if (shared.size) {
+    const writes = [...cuts.values(), ...(proposedCuts?.values() ?? [])].map(({ at }) => at)
+      .concat(plan.foundation.map(({ x: fx, z: fz }) => [fx, 0, fz]), (approachFill ?? []).map(({ x: fx, z: fz }) => [fx, 0, fz]),
+        Array.isArray(deferredRoad?.cells) ? deferredRoad.cells.map(({ at }) => at) : []);
+    for (const at of writes) if (shared.has(at[0] + ',' + at[2])) {
+      if (record(fail('soft-border-write', at), 'setback')) return fail('soft-border-write', at);
+    }
+  }
+  const sharedEdge = [...shared.values()];
+  if (inspected && shared.size) inspected.sharedYardEdge = sharedEdge;
+  const landingCells = (approachFill ?? []).reduce((n, row) => n + row.toYExclusive - row.fromY, 0);
+  if (plan.foundationCells + (proposedCuts ?? cuts).size + landingCells > contract.maxFoundationCells &&
+      record(fail('foundation-budget'), 'placement')) return fail('foundation-budget');
+  if (preflight) return conflicts.length ? { ...fail(conflicts[0].reason), inspection: inspected } :
+    { ok: true, inspection: inspected };
+  const mountedApproach = recessed ? [lip, ...visibleApproach] : visibleApproach;
+  const candidate = Object.freeze({ plan, approaches: [structuredClone(mountedApproach)], approachFill: structuredClone(approachFill ?? []), hillside: true });
+  issued.set(candidate, { source: JSON.stringify(blueprint), floorFeet: blueprint.walkable.map(toWorld),
+    inputs: { site, catalog, blueprint: structuredClone(blueprint),
+    canonicalId, pose:structuredClone(pose), approach:structuredClone(approach), reservedAt, deferredRoad: structuredClone(deferredRoad), knownEmptyOwners:[...knownEmptyOwners], prestige, pavedRoute, approachFill:structuredClone(requestedApproachFill), sharedYardEdge },
+    derivedApproachFill, recessLanding: JSON.stringify(recessLanding), mountedApproach: JSON.stringify([mountedApproach]), approachFill: JSON.stringify(candidate.approachFill), deferredRoad: structuredClone(deferredRoad),
+    plan: JSON.stringify(plan), cuts: JSON.stringify([...cuts.values()]), volume: JSON.stringify(volume),
+    sharedYardEdge: JSON.stringify(sharedEdge), setback });
+  return {ok:true,mode:'hillside',baseline,candidate,cutCells:cuts.size,cutColumns:depthByColumn.size,
+    ...(sharedEdge.length && { sharedYardEdge: sharedEdge })};
+}
+
+/** Soft yard border of an issued Prestige candidate, from its own typed plan only (prestige-soft-border.mjs). */
+export function proveHillsideSoftBorder(candidate, world) {
+  const proof = issued.get(candidate);
+  if (!proof?.inputs.prestige) return null;
+  const { plan, approaches, approachFill } = candidate;
+  const { min, max } = plan.bounds, s = proof.setback, entrance = plan.entrances[0];
+  const [vx, vz] = vector[directions.indexOf(entrance.facing)];
+  const writes = JSON.parse(proof.cuts).map(({ at }) => at)
+    .concat(plan.foundation.map(({ x, z }) => [x, 0, z]), approachFill.map(({ x, z }) => [x, 0, z]),
+      Array.isArray(proof.deferredRoad?.cells) ? proof.deferredRoad.cells.map(({ at }) => at) : []);
+  return proveSoftYardBorder(world, proof.inputs.site, { bounds: plan.bounds, setback: s,
+    footprint: { min: [min[0] + s, min[2] + s], max: [max[0] - s, max[2] - s] }, facing: entrance.facing,
+    threshold: entrance.at, lip: [entrance.at[0] + vx, entrance.at[1], entrance.at[2] + vz],
+    lanes: approaches.flat().concat(proof.deferredRoad?.route ?? []), writes });
+}
+
+export function readHillsideTerrainPlan(candidate) {
+  const proof = issued.get(candidate);
+  if (!proof) return;
+  return {
+    volume: proof.volume && JSON.parse(proof.volume),
+    cuts: JSON.parse(proof.cuts),
+    foundation: JSON.parse(proof.plan).foundation,
+    ...(proof.derivedApproachFill && { derivedApproachFill: JSON.parse(proof.approachFill) }),
+    ...(proof.recessLanding && { recessLanding: JSON.parse(proof.recessLanding) }),
+  };
+}
+
+export function matchesHillsideSource(candidate, blueprint) {
+  return issued.get(candidate)?.source === JSON.stringify(blueprint);
+}
+
+export function hillsideDeferredRoad(candidate) {
+  const proof = issued.get(candidate);
+  if (!proof?.deferredRoad) return;
+  return { ...structuredClone(proof.deferredRoad), reservedAt: proof.inputs.reservedAt };
+}
+
+export function verifyMountedHillsideReceiver(candidate, world, hearth) {
+  const proof = issued.get(candidate);
+  if (!proof) return false;
+  const crossings = new Map();
+  for (const door of hearth?.overlay.doors ?? []) {
+    const [x, y, z] = door.portalAt, [dx, dz] = door.axis;
+    // Use the mounted original paired leaf's authored crossing.
+    crossings.set(worldKey(...hearth.at(door.portalAt)), hearth.playerAt([
+      x + .5 + Math.abs(dz) * door.openOffset, y, z + .5 + Math.abs(dx) * door.openOffset,
+    ]));
+  }
+  return hasExactPrestigeApproachFill(world, JSON.parse(proof.approachFill)) && proof.floorFeet.every(([x, y, z]) => {
+    const [px, py, pz] = crossings.get(worldKey(x, y, z)) ?? [x + .5, y, z + .5];
+    return !collides(world, px, py, pz) && collides(world, px, py - .002, pz);
+  }) && hasWalkableSettlementEntrance(world, candidate, candidate.plan.entrances[0]);
+}
+
+export function conflictsWithHillside(candidate, other) {
+  const proof = issued.get(candidate);
+  if (!proof) return true;
+  const { min, max } = other.plan.bounds, bounds = candidate.plan.bounds;
+  if (bounds.min[0] < max[0] && min[0] < bounds.max[0] &&
+      bounds.min[2] < max[2] && min[2] < bounds.max[2]) return true;
+  const columns = new Set(other.approaches.flat().map(([x,,z])=>x+','+z));
+  return candidate.approaches[0].slice(0, -1).concat(proof.deferredRoad?.route ?? []).some(([x,,z]) =>
+    x>=min[0]&&x<max[0]&&z>=min[2]&&z<max[2] || columns.has(x+','+z));
+}
+
+/** Revalidate all rows on a detached native draft before touching any cell.
+ * The caller discards the draft if the owner rejects a write.
+ */
+export function applyHillsideReceiver(candidate, world) {
+  const proof = issued.get(candidate);
+  if (!proof || proof.approachFill !== JSON.stringify(candidate.approachFill) || proof.plan !== JSON.stringify(candidate.plan) ||
+      JSON.stringify(candidate.approaches) !== proof.mountedApproach) return fail('unverified-hillside');
+  const fresh = prepareHillsideReceiver({ ...proof.inputs, world });
+  if (!fresh.ok || fresh.mode !== 'hillside' ||
+      !same(fresh.candidate.plan, candidate.plan) || issued.get(fresh.candidate).cuts !== proof.cuts ||
+      issued.get(fresh.candidate).volume !== proof.volume ||
+      issued.get(fresh.candidate).approachFill !== proof.approachFill ||
+      issued.get(fresh.candidate).derivedApproachFill !== proof.derivedApproachFill ||
+      issued.get(fresh.candidate).recessLanding !== proof.recessLanding)
+    return fail('stale-hillside');
+  const cuts = JSON.parse(proof.cuts);
+  for (const {at} of cuts) if (!world.set(...at, BLOCK.AIR)) return fail('hillside-write-refused',at);
+  return {ok:true,preparedAir:new Set(cuts.map(({at}) => worldKey(...at)))};
+}

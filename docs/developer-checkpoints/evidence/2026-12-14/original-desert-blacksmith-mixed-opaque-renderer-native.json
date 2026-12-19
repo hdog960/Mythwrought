@@ -1,0 +1,127 @@
+{
+  "exactBase": "471ae2ddfec552f473947de73330b7a8d945b9a9",
+  "historicalMeshSha256": "285ffc002cb8ec9fe0873e3f1546fa279e1b76b2448886935bfaa2b2fab08806",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "scope": "Prepared native original mounts, cold sidecars, ordered float bytes, one bounded resident GPU upload model per pose",
+  "results": [
+    {
+      "id": "r3:blacksmith:desert:medium:1",
+      "origin": [
+        4,
+        16,
+        4
+      ],
+      "section": [
+        0,
+        1,
+        1
+      ],
+      "version": "b613ecfcafdd6a8a65f4843c416fd7d3b5d63e782ae767ef66c89e02aef7ef2d",
+      "payload": "b613ecfcafdd6a8a65f4843c416fd7d3b5d63e782ae767ef66c89e02aef7ef2d",
+      "archiveRead": true,
+      "counts": {
+        "legacy": 846,
+        "pack2": 1,
+        "manual": 810,
+        "furniture": 1
+      },
+      "historicalRefusal": {
+        "section": "0,1,1",
+        "reason": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 0,1,1"
+      },
+      "touchedSections": 8,
+      "upperSections": 4,
+      "furnishingSections": 0,
+      "maxSectionBytes": 459552,
+      "measured": {
+        "section": [
+          0,
+          1,
+          1
+        ],
+        "sourcePacks": [
+          4,
+          1
+        ],
+        "manualOrderedInputs": 13200,
+        "manualStoredVertices": 10368,
+        "manualBytes": 399648,
+        "gpuBytes": 459552,
+        "composeStagingBytes": 942144,
+        "manualExpandedSha256": "49109fc3bdc09968fa2522ab8d4c4721e2b65b759a370b1140f02dc000947f86",
+        "composedExpandedSha256": "e88ea6c191588488ac56b592803f5566b774cb060ff85a88d2c2044c9f3362b8",
+        "materialCodes": [
+          0,
+          31
+        ]
+      },
+      "upload": {
+        "bytes": 459552,
+        "owners": 1,
+        "staged": 459552,
+        "peak": 459552
+      },
+      "elapsedMs": 567
+    },
+    {
+      "id": "r3:blacksmith:desert:large:1",
+      "origin": [
+        4,
+        16,
+        0
+      ],
+      "section": [
+        0,
+        1,
+        1
+      ],
+      "version": "8ed5be2c79cc6979830ac7bc2791a8a536d6eb2c032fbe91394895e154e8715c",
+      "payload": "8ed5be2c79cc6979830ac7bc2791a8a536d6eb2c032fbe91394895e154e8715c",
+      "archiveRead": true,
+      "counts": {
+        "legacy": 1124,
+        "pack2": 1,
+        "manual": 1157,
+        "furniture": 1
+      },
+      "historicalRefusal": {
+        "section": "0,1,1",
+        "reason": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 0,1,1"
+      },
+      "touchedSections": 8,
+      "upperSections": 4,
+      "furnishingSections": 0,
+      "maxSectionBytes": 462672,
+      "measured": {
+        "section": [
+          0,
+          1,
+          1
+        ],
+        "sourcePacks": [
+          4,
+          1
+        ],
+        "manualOrderedInputs": 12408,
+        "manualStoredVertices": 9576,
+        "manualBytes": 369552,
+        "gpuBytes": 436008,
+        "composeStagingBytes": 897576,
+        "manualExpandedSha256": "a00511cee0eadfb00536bc0a4ef3d13f59aabc935d3e5bcd3f9adf8103670231",
+        "composedExpandedSha256": "5a00027e67a6d8a0a116921fc9a8ee123b613d3ff9dd277a11b9aa58a94454a8",
+        "materialCodes": [
+          0,
+          31
+        ]
+      },
+      "upload": {
+        "bytes": 436008,
+        "owners": 1,
+        "staged": 436008,
+        "peak": 436008
+      },
+      "elapsedMs": 316
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "release": "20261211-civ-cinnabar-quest-rc1",
+  "canonicalRuntimeHead": "98975a7ceb6a203fc9136a7edd75ed63eb40533a",
+  "testedRuntimeHead": "48fd6095f5e57700a834bd1c4d7dcf1b8b55b3eb",
+  "cacheManifestSha256": "9415e8a7ccbf16eb516c068c84f24bbb9c8d81ad8d3ed3ec397e628ded8af879",
+  "recorderSha256": "43236373ec509133238c0f36a417f8cf018da77de5ee26a30030aaf9a3a7e891",
+  "verifiedManifestEntries": 918,
+  "focusedTestsPassed": 54,
+  "chromium": {
+    "browser": "156.0.8078.79",
+    "scope": {
+      "site": "civ:surface-v1:19:3:4",
+      "seed": 19,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "placementSha256": "3d1f4147614c69367ef32e1475802a52f5c443a0d618098cf15b4d4f9383bf5e",
+    "pavedStageSha256": "11a2db8665a0ead09c36ee925ddcc04bc3ce321e5a0217364152ffb8ba5647eb",
+    "startupProbe": {
+      "deadlineMs": 480000,
+      "timings": [
+        {
+          "seed": 19,
+          "elapsedMs": 4845
+        },
+        {
+          "seed": 19,
+          "elapsedMs": 4873
+        }
+      ]
+    },
+    "runs": {
+      "recoveredExactArchive": {
+        "seed": 19,
+        "generator": "mythwrought-world-ascension-v45",
+        "digest": "04eca6d56ee7d8c7bfd645927c994566a18370824b0c28ae3a5a9b97535d81c6",
+        "receipts": [
+          1,
+          2
+        ],
+        "buildings": 12,
+        "witnessRetired": true,
+        "reviewedPairsReplayed": 1,
+        "freshGeneration": false,
+        "coldReopenExact": true
+      }
+    },
+    "cinnabarQuest": {
+      "receipts": [
+        {
+          "revision": 1,
+          "request": {
+            "actorId": "civ-builder",
+            "source": "adventure:quest:accept",
+            "attemptId": "discovery:quest:cinnabar-town",
+            "sourceRevision": "1",
+            "evidence": "{\"id\":\"settlement-19-3-4\",\"label\":\"Cinnabar Town\",\"sourceRevision\":1,\"point\":[2742,14,3575],\"digest\":\"3d1f4147614c69367ef32e1475802a52f5c443a0d618098cf15b4d4f9383bf5e\"}",
+            "expectedRevision": 0
+          },
+          "claim": "discovery:quest:cinnabar-town",
+          "outcome": "{\"kind\":\"adventure:quest:accept\",\"questId\":\"discovery:quest:cinnabar-town\",\"townId\":\"settlement-19-3-4\"}"
+        },
+        {
+          "revision": 2,
+          "request": {
+            "actorId": "civ-builder",
+            "source": "adventure:cinnabar:market",
+            "attemptId": "cinnabar-market-19-3-4",
+            "sourceRevision": "2",
+            "evidence": "{\"id\":\"cinnabar-market-19-3-4\",\"label\":\"Cinnabar Split Yard Exchange\",\"sourceRevision\":2,\"point\":[2752,14,3565],\"digest\":\"3d1f4147614c69367ef32e1475802a52f5c443a0d618098cf15b4d4f9383bf5e\"}",
+            "expectedRevision": 1
+          },
+          "claim": "cinnabar-market-19-3-4",
+          "outcome": "{\"id\":\"cinnabar-market-19-3-4\",\"label\":\"Cinnabar Split Yard Exchange\",\"sourceRevision\":2,\"point\":[2752,14,3565],\"digest\":\"3d1f4147614c69367ef32e1475802a52f5c443a0d618098cf15b4d4f9383bf5e\"}"
+        },
+        {
+          "revision": 3,
+          "request": {
+            "actorId": "civ-builder",
+            "source": "adventure:quest:complete",
+            "attemptId": "discovery:quest:cinnabar-town:complete",
+            "sourceRevision": "2",
+            "evidence": "{\"questId\":\"discovery:quest:cinnabar-town\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:19\",\"profileId\":\"mythwrought-world-ascension-v45\",\"generation\":\"civ-adventure:settlement-19-3-4\",\"actorId\":\"civ-builder\"},\"objectiveCounts\":{\"discovery:objective:find-cinnabar-market\":1}}",
+            "expectedRevision": 2
+          },
+          "claim": "discovery:quest:cinnabar-town:complete",
+          "outcome": "{\"kind\":\"adventure:quest:complete\",\"questId\":\"discovery:quest:cinnabar-town\",\"marketId\":\"cinnabar-market-19-3-4\"}"
+        }
+      ],
+      "markers": [
+        {
+          "id": "settlement-19-3-4",
+          "kind": "institution",
+          "x": 2742.5,
+          "y": 14,
+          "z": 3575.5,
+          "label": "Cinnabar Town"
+        },
+        {
+          "id": "cinnabar-market-19-3-4",
+          "kind": "institution",
+          "x": 2752.5,
+          "y": 14,
+          "z": 3565.5,
+          "label": "Cinnabar Split Yard Exchange"
+        }
+      ],
+      "trackedArrival": "settlement-19-3-4",
+      "trackedMarket": "cinnabar-market-19-3-4",
+      "exactColdJournal": true,
+      "exactColdMap": true
+    }
+  },
+  "webkit": {
+    "browser": "26.5",
+    "scope": {
+      "site": "civ:surface-v1:19:3:4",
+      "seed": 19,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "placementSha256": "3d1f4147614c69367ef32e1475802a52f5c443a0d618098cf15b4d4f9383bf5e",
+    "pavedStageSha256": "11a2db8665a0ead09c36ee925ddcc04bc3ce321e5a0217364152ffb8ba5647eb",
+    "startupProbe": {
+      "deadlineMs": 480000,
+      "timings": [
+        {
+          "seed": 19,
+          "elapsedMs": 6053
+        },
+        {
+          "seed": 19,
+          "elapsedMs": 6215
+        },
+        {
+          "seed": 19,
+          "elapsedMs": 5880
+        }
+      ]
+    },
+    "runs": {
+      "recoveredInstalledArchive": {
+        "seed": 19,
+        "generator": "mythwrought-world-ascension-v45",
+        "digest": "04eca6d56ee7d8c7bfd645927c994566a18370824b0c28ae3a5a9b97535d81c6",
+        "receipts": [
+          1,
+          2
+        ],
+        "buildings": 12,
+        "witnessRetired": true,
+        "reviewedPairsReplayed": 1,
+        "freshGeneration": false,
+        "coldReopenExact": true
+      }
+    },
+    "cinnabarQuest": {
+      "receipts": [
+        {
+          "revision": 1,
+          "request": {
+            "actorId": "civ-builder",
+            "source": "adventure:quest:accept",
+            "attemptId": "discovery:quest:cinnabar-town",
+            "sourceRevision": "1",
+            "evidence": "{\"id\":\"settlement-19-3-4\",\"label\":\"Cinnabar Town\",\"sourceRevision\":1,\"point\":[2742,14,3575],\"digest\":\"3d1f4147614c69367ef32e1475802a52f5c443a0d618098cf15b4d4f9383bf5e\"}",
+            "expectedRevision": 0
+          },
+          "claim": "discovery:quest:cinnabar-town",
+          "outcome": "{\"kind\":\"adventure:quest:accept\",\"questId\":\"discovery:quest:cinnabar-town\",\"townId\":\"settlement-19-3-4\"}"
+        },
+        {
+          "revision": 2,
+          "request": {
+            "actorId": "civ-builder",
+            "source": "adventure:cinnabar:market",
+            "attemptId": "cinnabar-market-19-3-4",
+            "sourceRevision": "2",
+            "evidence": "{\"id\":\"cinnabar-market-19-3-4\",\"label\":\"Cinnabar Split Yard Exchange\",\"sourceRevision\":2,\"point\":[2752,14,3565],\"digest\":\"3d1f4147614c69367ef32e1475802a52f5c443a0d618098cf15b4d4f9383bf5e\"}",
+            "expectedRevision": 1
+          },
+          "claim": "cinnabar-market-19-3-4",
+          "outcome": "{\"id\":\"cinnabar-market-19-3-4\",\"label\":\"Cinnabar Split Yard Exchange\",\"sourceRevision\":2,\"point\":[2752,14,3565],\"digest\":\"3d1f4147614c69367ef32e1475802a52f5c443a0d618098cf15b4d4f9383bf5e\"}"
+        },
+        {
+          "revision": 3,
+          "request": {
+            "actorId": "civ-builder",
+            "source": "adventure:quest:complete",
+            "attemptId": "discovery:quest:cinnabar-town:complete",
+            "sourceRevision": "2",
+            "evidence": "{\"questId\":\"discovery:quest:cinnabar-town\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:19\",\"profileId\":\"mythwrought-world-ascension-v45\",\"generation\":\"civ-adventure:settlement-19-3-4\",\"actorId\":\"civ-builder\"},\"objectiveCounts\":{\"discovery:objective:find-cinnabar-market\":1}}",
+            "expectedRevision": 2
+          },
+          "claim": "discovery:quest:cinnabar-town:complete",
+          "outcome": "{\"kind\":\"adventure:quest:complete\",\"questId\":\"discovery:quest:cinnabar-town\",\"marketId\":\"cinnabar-market-19-3-4\"}"
+        }
+      ],
+      "markers": [
+        {
+          "id": "settlement-19-3-4",
+          "kind": "institution",
+          "x": 2742.5,
+          "y": 14,
+          "z": 3575.5,
+          "label": "Cinnabar Town"
+        },
+        {
+          "id": "cinnabar-market-19-3-4",
+          "kind": "institution",
+          "x": 2752.5,
+          "y": 14,
+          "z": 3565.5,
+          "label": "Cinnabar Split Yard Exchange"
+        }
+      ],
+      "trackedArrival": "settlement-19-3-4",
+      "trackedMarket": "cinnabar-market-19-3-4",
+      "exactColdJournal": true,
+      "exactColdMap": true
+    }
+  },
+  "historical": {
+    "browser": "156.0.8078.79",
+    "scope": {
+      "site": "civ:surface-v1:19:3:4",
+      "seed": 19,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "placementSha256": "3d1f4147614c69367ef32e1475802a52f5c443a0d618098cf15b4d4f9383bf5e",
+    "pavedStageSha256": "11a2db8665a0ead09c36ee925ddcc04bc3ce321e5a0217364152ffb8ba5647eb",
+    "runs": {
+      "historical": {
+        "seed": 19,
+        "generator": "mythwrought-world-ascension-v45",
+        "existingSaveExact": true,
+        "playerEditPreserved": true,
+        "cityReceiptsCreated": 0,
+        "marketWorkerAbsent": true
+      }
+    }
+  },
+  "installedShell": "mythwrought-m5-shell-20261211-civ-cinnabar-quest-rc1",
+  "originDisconnectedDuringQuest": true,
+  "initialOfflineBrowserReadFailed": "Importing a module script failed in the fixture read. The repeat on a fresh installed WebKit profile passed."
+}

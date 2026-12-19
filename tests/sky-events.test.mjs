@@ -102,10 +102,11 @@ test('S0-S4 remain intact; S5 adds no new storage, gameplay, or weather hooks',(
   const events=readFileSync(new URL('../src/sky-events.mjs',import.meta.url),'utf8');
   assert.match(src,/sampleS5Events\(atmosphere\.phaseMs,lunar,atmosphere\.daylight\)/);
   assert.match(src,/gl\.uniform1i\(skyU\.s5Type,skyEvent\.kind\)/);
-  assert.match(src,/gl\.uniform3fv\(U\.uFog,atmosphere\.fog\)/);
-  assert.match(src,/gl\.uniform3fv\(U\.uSkyLight,atmosphere\.light\)/);
-  assert.match(src,/gl\.uniform1fv\(skyU\.lunarVisibility,lunar\.moons\.map\(m=>m\.visibility\)\)/);
-  assert.match(src,/gl\.uniform1f\(skyU\.starVisibility,nightCanvas\.starVisibility\)/);
+  assert.match(src,/gl\.uniform3fv\(uniforms\.uFog,atmosphere\.fog\)/);
+  assert.match(src,/gl\.uniform3fv\(uniforms\.uSkyLight,atmosphere\.light\)/);
+  assert.match(src,/setTerrainUniforms\(baseColors\?\.uniforms\?\?U\)/);
+  assert.match(src,/gl\.uniform1fv\(skyU\.lunarVisibility,lunar\.moons\.map\(m=>m\.visibility\*\(1-caveShade\)\)\)/);
+  assert.match(src,/gl\.uniform1f\(skyU\.starVisibility,\(appearance\?\.starVisibility\?\?nightCanvas\.starVisibility\)\*\(1-caveShade\)\)/);
   for(const v of ['s5Type','s5Strength','s5Center','s5Vector','s5Color'])
     assert.ok(gpu.includes(v+':gl.getUniformLocation'),v);
   assert.doesNotMatch(events,/localStorage|sessionStorage|Math\.random|Date\.now|fetch\(|setTimeout|setInterval/);

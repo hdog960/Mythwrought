@@ -1,0 +1,180 @@
+{
+  "release": "20261214-large-library-private-rc1",
+  "errors": [],
+  "stockWorld": {
+    "seed": -1777979795,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "catalog": {
+    "checked": [
+      {
+        "canonicalId": "r4:library:desert:large:01",
+        "sourceVersion": "b8cb7bd727902c0eb9d0c9a87e3f6ba27ea01ef16ba45b43123e991727931f79",
+        "classes": [
+          "city"
+        ],
+        "turns": [
+          0
+        ],
+        "rooms": 0
+      },
+      {
+        "canonicalId": "r4:library:desert:large:02",
+        "sourceVersion": "46024b484da28d1506bf8d2669780e7136f5f5bc41c37f8b5f361bcb06e2e44f",
+        "classes": [
+          "city"
+        ],
+        "turns": [
+          1
+        ],
+        "rooms": 0
+      },
+      {
+        "canonicalId": "r4:library:desert:large:03",
+        "sourceVersion": "998e6e7519cf1d6e6e3457ee1c44935330fdbcc502dc3fa4fc605f01851186fa",
+        "classes": [
+          "city"
+        ],
+        "turns": [
+          1
+        ],
+        "rooms": 0
+      },
+      {
+        "canonicalId": "r4:library:desert:large:04",
+        "sourceVersion": "50975f9e094bf9ae5c6618b5186b5e83d1217648ba6c8f291a473f94207b8f92",
+        "classes": [
+          "city"
+        ],
+        "turns": [
+          3
+        ],
+        "rooms": 0
+      },
+      {
+        "canonicalId": "r1:inn:snow:small:001",
+        "sourceVersion": "82040edbe2215a4823e4628de8fd5a055ffb41f6f2f5d0b32826aac53d722e27",
+        "classes": [
+          "village"
+        ],
+        "turns": [
+          0
+        ],
+        "rooms": 0
+      }
+    ],
+    "offline": true,
+    "qualifiedVersions": 189,
+    "originalVersions": 3030,
+    "capacities": [
+      {
+        "biome": "desert",
+        "classification": "city",
+        "originalSizes": [
+          20,
+          30
+        ],
+        "minimumResidents": 32,
+        "qualifiedVersions": 37,
+        "uniqueBuildingCapacity": 25,
+        "missingRoles": [],
+        "byCount": [
+          {
+            "count": 20,
+            "possibleBeds": 35,
+            "state": "ready-for-terrain-survey"
+          },
+          {
+            "count": 21,
+            "possibleBeds": 35,
+            "state": "ready-for-terrain-survey"
+          },
+          {
+            "count": 22,
+            "possibleBeds": 35,
+            "state": "ready-for-terrain-survey"
+          },
+          {
+            "count": 23,
+            "possibleBeds": 35,
+            "state": "ready-for-terrain-survey"
+          },
+          {
+            "count": 24,
+            "possibleBeds": 35,
+            "state": "ready-for-terrain-survey"
+          },
+          {
+            "count": 25,
+            "possibleBeds": 35,
+            "state": "ready-for-terrain-survey"
+          },
+          {
+            "count": 26,
+            "possibleBeds": 35,
+            "state": "insufficient-eligible-buildings"
+          },
+          {
+            "count": 27,
+            "possibleBeds": 35,
+            "state": "insufficient-eligible-buildings"
+          },
+          {
+            "count": 28,
+            "possibleBeds": 35,
+            "state": "insufficient-eligible-buildings"
+          },
+          {
+            "count": 29,
+            "possibleBeds": 35,
+            "state": "insufficient-eligible-buildings"
+          },
+          {
+            "count": 30,
+            "possibleBeds": 35,
+            "state": "insufficient-eligible-buildings"
+          }
+        ]
+      },
+      {
+        "biome": "snow",
+        "classification": "village",
+        "originalSizes": [
+          6,
+          8
+        ],
+        "minimumResidents": 8,
+        "qualifiedVersions": 33,
+        "uniqueBuildingCapacity": 29,
+        "missingRoles": [],
+        "byCount": [
+          {
+            "count": 6,
+            "possibleBeds": 9,
+            "state": "ready-for-terrain-survey"
+          },
+          {
+            "count": 7,
+            "possibleBeds": 12,
+            "state": "ready-for-terrain-survey"
+          },
+          {
+            "count": 8,
+            "possibleBeds": 14,
+            "state": "ready-for-terrain-survey"
+          }
+        ]
+      }
+    ],
+    "fetched": [
+      "/assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+      "/assets/civilization/ordinary-desert-production/catalog.json.gz",
+      "/assets/civilization/ordinary-desert-production/services/b8cb7bd727902c0eb9d0c9a87e3f6ba27ea01ef16ba45b43123e991727931f79.json.gz",
+      "/assets/civilization/ordinary-desert-production/services/46024b484da28d1506bf8d2669780e7136f5f5bc41c37f8b5f361bcb06e2e44f.json.gz",
+      "/assets/civilization/ordinary-desert-production/services/998e6e7519cf1d6e6e3457ee1c44935330fdbcc502dc3fa4fc605f01851186fa.json.gz",
+      "/assets/civilization/ordinary-desert-production/services/50975f9e094bf9ae5c6618b5186b5e83d1217648ba6c8f291a473f94207b8f92.json.gz",
+      "/assets/civilization/ordinary-desert-production/services/82040edbe2215a4823e4628de8fd5a055ffb41f6f2f5d0b32826aac53d722e27.json.gz"
+    ]
+  },
+  "stage": "exact original regional catalog and building payloads verified offline"
+}

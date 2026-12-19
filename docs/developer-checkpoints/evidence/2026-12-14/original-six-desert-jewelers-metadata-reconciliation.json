@@ -1,0 +1,134 @@
+{
+  "scope": "A published historical reconciliation re-run with one omitted native report. No geometry was reopened and no new placement result was recorded.",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "baseline": "eadd1fe232ad87c06dacd63776cc1da8dcd5d9be",
+  "baselineReconciliationSha256": "840c45f4248d640512731a6f6813f5755096ba5854e1963ee6b9f35b334732f9",
+  "architecturePath": "docs/developer-checkpoints/evidence/2026-12-14/original-building-architecture-3030-v1200-native.json.gz",
+  "architectureSha256": "465195d7e941df2568b04f7abc9cec391cdfc3ce2a31ca68eb1e383971da909d",
+  "approvalsSha256": "c296f3224c260418d6981170d10ce8df0bc785197e6486c5df2c580e2f393067",
+  "originals": 3030,
+  "admitted": 189,
+  "includedNativeReport": {
+    "path": "docs/developer-checkpoints/evidence/2026-12-14/original-six-desert-jewelers-1263-section-native.json.gz",
+    "knownAt": "2e566b7f8548e9a6b48d344314b4fdab8a48306b",
+    "sha256": "16bda70f70863c4a48c21e5ac39057f2801e64afa8616e79f1d12a92460ebddd"
+  },
+  "comparison": {
+    "priorInputCount": 71,
+    "correctedInputCount": 72,
+    "geometryReads": [
+      0,
+      0
+    ],
+    "priorPending": {
+      "ready-for-admission": 0,
+      "automated-verification": 54,
+      "shared-correction": 2787,
+      "individual-remediation": 0
+    },
+    "correctedPending": {
+      "ready-for-admission": 0,
+      "automated-verification": 48,
+      "shared-correction": 2793,
+      "individual-remediation": 0
+    },
+    "pairedReportSha256": [
+      "d6e454541a70a74ff2d531ac4bf9db7811a2c0fdc21ee23295d2c086189a0ed3",
+      "f4e3ab64aff0613c127b29bce25bf3e85c5f7736f06d719c9c7a2e2ce304a4f6"
+    ]
+  },
+  "reproductionCommand": "node tools/civilization/qualify-original-building-families.mjs BUILDER OUTPUT --reconcile ARCHITECTURE --approvals=APPROVALS V1234_RECONCILIATION_RUNTIME_INPUTS OMITTED_NATIVE_REPORT",
+  "changed": [
+    {
+      "canonicalId": "r2:jeweler:desert:large:01",
+      "sourceVersion": "319dea48e0dd22f4ba81a960d03b7a668ea47f2f42f8c475a918881cab54f058",
+      "oldAction": "automated-verification",
+      "action": "shared-correction",
+      "dependency": "renderer and construction section compatibility",
+      "evidence": {
+        "state": "exception",
+        "report": "original-six-desert-jewelers-1263-section-native.json.gz",
+        "digest": "16bda70f70863c4a48c21e5ac39057f2801e64afa8616e79f1d12a92460ebddd",
+        "currentDependencies": false,
+        "failedCheck": "native-roof-alignment",
+        "reason": "Pack 3 section limit across bounded roof alignments"
+      }
+    },
+    {
+      "canonicalId": "r2:jeweler:desert:large:02",
+      "sourceVersion": "cf28ba22bcf7a75cf640ae28e29321094b73d223c1e9ffd431706043b7fc164b",
+      "oldAction": "automated-verification",
+      "action": "shared-correction",
+      "dependency": "renderer and construction section compatibility",
+      "evidence": {
+        "state": "exception",
+        "report": "original-six-desert-jewelers-1263-section-native.json.gz",
+        "digest": "16bda70f70863c4a48c21e5ac39057f2801e64afa8616e79f1d12a92460ebddd",
+        "currentDependencies": false,
+        "failedCheck": "native-roof-alignment",
+        "reason": "Pack 3 section limit across bounded roof alignments"
+      }
+    },
+    {
+      "canonicalId": "r2:jeweler:desert:large:04",
+      "sourceVersion": "0d753e7d00e6186c43d26fa26e12f6e3c0c0c76528aadd4b78fd5afdb58b6823",
+      "oldAction": "automated-verification",
+      "action": "shared-correction",
+      "dependency": "renderer and construction section compatibility",
+      "evidence": {
+        "state": "exception",
+        "report": "original-six-desert-jewelers-1263-section-native.json.gz",
+        "digest": "16bda70f70863c4a48c21e5ac39057f2801e64afa8616e79f1d12a92460ebddd",
+        "currentDependencies": false,
+        "failedCheck": "native-roof-alignment",
+        "reason": "Pack 3 section limit across bounded roof alignments"
+      }
+    },
+    {
+      "canonicalId": "r2:jeweler:desert:medium:01",
+      "sourceVersion": "0fb0a569ae425dda938dc53ea528a87169e251fd83ea5d442b5831c548d84d96",
+      "oldAction": "automated-verification",
+      "action": "shared-correction",
+      "dependency": "renderer and construction section compatibility",
+      "evidence": {
+        "state": "exception",
+        "report": "original-six-desert-jewelers-1263-section-native.json.gz",
+        "digest": "16bda70f70863c4a48c21e5ac39057f2801e64afa8616e79f1d12a92460ebddd",
+        "currentDependencies": false,
+        "failedCheck": "native-roof-alignment",
+        "reason": "Pack 3 section limit across bounded roof alignments"
+      }
+    },
+    {
+      "canonicalId": "r2:jeweler:desert:medium:02",
+      "sourceVersion": "8eab60d30d4912ad3a7beed69cffa21d609a44dcfcbd304f235b060ad7a9cfd1",
+      "oldAction": "automated-verification",
+      "action": "shared-correction",
+      "dependency": "renderer and construction section compatibility",
+      "evidence": {
+        "state": "exception",
+        "report": "original-six-desert-jewelers-1263-section-native.json.gz",
+        "digest": "16bda70f70863c4a48c21e5ac39057f2801e64afa8616e79f1d12a92460ebddd",
+        "currentDependencies": false,
+        "failedCheck": "native-roof-alignment",
+        "reason": "Pack 3 section limit across bounded roof alignments"
+      }
+    },
+    {
+      "canonicalId": "r2:jeweler:desert:medium:03",
+      "sourceVersion": "38b3aa0a2bb44288fa9efde9575975038d8513fe90fa49211481a3cc47e062e1",
+      "oldAction": "automated-verification",
+      "action": "shared-correction",
+      "dependency": "renderer and construction section compatibility",
+      "evidence": {
+        "state": "exception",
+        "report": "original-six-desert-jewelers-1263-section-native.json.gz",
+        "digest": "16bda70f70863c4a48c21e5ac39057f2801e64afa8616e79f1d12a92460ebddd",
+        "currentDependencies": false,
+        "failedCheck": "native-roof-alignment",
+        "reason": "Pack 3 section limit across bounded roof alignments"
+      }
+    }
+  ]
+}

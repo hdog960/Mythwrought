@@ -1,0 +1,125 @@
+{
+  "scope": "Six independent translated sections of exact original authenticated roofs over one untouched dense natural owner. Mounted geometry and native composition only.",
+  "publishedBase": "625a81422d585c970bed9a85673cd724f42693be",
+  "candidate": "7488c7c834ec42e84ae14153e879d229c6e8ea83",
+  "generator": "mythwrought-upper-veilreach-v2",
+  "method": "Frozen source payload digests and canonical IDs were checked individually. Each fixture kept orientation and relative geometry. A shared natural terrain and water mesh were used with separate native construction sidecars. The published base and direct-suffix candidate were executed independently. The two new passes retain the ordered original prefix and suffix arrays. Four ordinary-indexed cases still refuse current production composition. Their smaller exact figures are independently calculated feasibility witnesses.",
+  "seed": 180,
+  "owner": [
+    5,
+    4,
+    8
+  ],
+  "terrainBytes": 549720,
+  "terrainSha256": "2bd96585ff7839c3eff8dca55940b4c21d663ad642a570356898976357d40008",
+  "waterBytes": 0,
+  "stageLimit": 2097152,
+  "physicalOwnerBytes": 884736,
+  "rows": [
+    {
+      "fixture": "snow-small",
+      "canonicalId": "r1:house:snow:small:003",
+      "sourceVersion": "36de683cb4b88c7fed96e38ac076088bed54a76eb69e2da0035304b86fee7d8d",
+      "cells": 56,
+      "top": 147,
+      "path": "ordinary-indexed",
+      "originalRoofInputs": 15456,
+      "gpuBytesIfExact": 798876,
+      "exactDirectBacking": 1905012,
+      "indexerBacking": 1167588,
+      "previous": "Indexed upper terrain exceeds the staging budget",
+      "status": "retained-composition-refusal",
+      "reason": "Indexed upper terrain exceeds the staging budget"
+    },
+    {
+      "fixture": "snow-medium",
+      "canonicalId": "r1:house:snow:medium:004",
+      "sourceVersion": "3e4cefa2b7c4e6ca8ad8ac84892a145d94a1efe933ed3de0ba9a1629d5c46270",
+      "cells": 60,
+      "top": 147,
+      "path": "ordinary-indexed",
+      "originalRoofInputs": 16560,
+      "gpuBytesIfExact": 827580,
+      "exactDirectBacking": 1973460,
+      "indexerBacking": 1209540,
+      "previous": "Indexed upper terrain exceeds the staging budget",
+      "status": "retained-composition-refusal",
+      "reason": "Indexed upper terrain exceeds the staging budget"
+    },
+    {
+      "fixture": "snow-large-mixed",
+      "canonicalId": "r1:house:snow:large:003",
+      "sourceVersion": "17c62a4b1076ad7c1a17993913935e5e6a348779da4c0ab2c91a76fbe4411161",
+      "cells": 54,
+      "top": 147,
+      "path": "ordinary-indexed",
+      "originalRoofInputs": 16200,
+      "gpuBytesIfExact": 818220,
+      "exactDirectBacking": 1951140,
+      "indexerBacking": 1195860,
+      "previous": "Indexed upper terrain exceeds the staging budget",
+      "status": "retained-composition-refusal",
+      "reason": "Indexed upper terrain exceeds the staging budget"
+    },
+    {
+      "fixture": "temperate-small",
+      "canonicalId": "r1:house:temperate:small:002",
+      "sourceVersion": "ed2c0a885d59b0f09f5a716746527357833fca385b840d7d0c6054c073a10593",
+      "cells": 45,
+      "top": 147,
+      "path": "ordinary-indexed",
+      "originalRoofInputs": 15930,
+      "gpuBytesIfExact": 811200,
+      "exactDirectBacking": 1934400,
+      "indexerBacking": 1185600,
+      "previous": "Indexed upper terrain exceeds the staging budget",
+      "status": "retained-composition-refusal",
+      "reason": "Indexed upper terrain exceeds the staging budget"
+    },
+    {
+      "fixture": "desert-compact-medium",
+      "canonicalId": "r1:house:desert:medium:002",
+      "sourceVersion": "44cf4e2008c32dc16da4366ed5814ca6d09be7d002f424c83ec20b0349a6cc95",
+      "cells": 81,
+      "top": 147,
+      "path": "compact-suffix",
+      "roof": {
+        "vertices": 9153,
+        "indices": 23814,
+        "bytes": 377136
+      },
+      "stockPeak": 2281272,
+      "directPeak": 1701012,
+      "previous": "Indexed upper terrain exceeds the staging budget",
+      "gpuBytes": 774156,
+      "vertexSha256": "a3d3d44c53b4ba83c69c12f98538b36bc5d3350d9e69903053df4c375c6caef6",
+      "indexSha256": "678937d1d817d35e72d99c04f987d5bf284c28a6acae95bd41571003899f5261",
+      "status": "new-composition-compatible"
+    },
+    {
+      "fixture": "desert-windcatcher",
+      "canonicalId": "r1:house:desert:medium:003",
+      "sourceVersion": "97cb15f6c6689bb2677a1756cf707cae1dc9eb9657f52e0801e6c55d578824b8",
+      "cells": 80,
+      "top": 147,
+      "path": "compact-suffix",
+      "roof": {
+        "vertices": 9040,
+        "indices": 23520,
+        "bytes": 372480
+      },
+      "stockPeak": 2271960,
+      "directPeak": 1691700,
+      "previous": "Indexed upper terrain exceeds the staging budget",
+      "gpuBytes": 769500,
+      "vertexSha256": "9c3cfd3d1eb1af6c24bcf28215674daceba045d5031723a7e68105d94acfb451",
+      "indexSha256": "4ab1b92bd67fdc78f9be4953969094afb8b7bc8f042e62e36dde826b74846eaf",
+      "status": "new-composition-compatible"
+    }
+  ],
+  "checks": {
+    "command": "node --test tests/upper-compact-roof-staging.test.mjs",
+    "passed": 16,
+    "failed": 0
+  }
+}

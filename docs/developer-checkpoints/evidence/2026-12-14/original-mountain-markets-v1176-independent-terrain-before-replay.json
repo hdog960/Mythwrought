@@ -1,0 +1,146 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "ledgerSha256": "b2d93639dfee944c8f61a26ca39cc883c43b5e0935a7a9bd78a01c62e6f8618e",
+  "seed": 1518278573,
+  "biome": "mountain",
+  "classification": "town",
+  "generator": "mythwrought-world-ascension-v120",
+  "geometryReads": 2,
+  "milliseconds": 1603479,
+  "ordinarySettlementQualified": false,
+  "rows": [
+    {
+      "site": {
+        "id": "civ:surface-v1:1518278573:0:-4",
+        "classification": "town",
+        "biome": "mountain",
+        "center": [
+          264,
+          9,
+          -2808
+        ],
+        "radius": 30,
+        "minY": 4,
+        "maxY": 9,
+        "bearingSamples": 24,
+        "surfaceMaterials": [
+          1,
+          3,
+          400,
+          401,
+          402
+        ],
+        "waterSamples": 0
+      },
+      "bearingMilliseconds": 160461,
+      "results": [
+        {
+          "canonicalId": "r2:market-square:mountain:medium:01",
+          "sourceVersion": "e0cab7bbb2e597132777d6a1ff1d398503c0331f5156247aeab0d6c8a996b8e5",
+          "payload": "e0cab7bbb2e597132777d6a1ff1d398503c0331f5156247aeab0d6c8a996b8e5",
+          "centers": 16,
+          "checked": 2130,
+          "refused": {
+            "foundation-depth": 768,
+            "plot-surface": 1308,
+            "RangeError": 31,
+            "road": 19,
+            "unconnected-plot": 3
+          },
+          "tested": [
+            {
+              "origin": [
+                178,
+                11,
+                -2853
+              ],
+              "turns": 0,
+              "failure": "Stored Manual 1–4 construction is damaged"
+            },
+            {
+              "origin": [
+                179,
+                11,
+                -2852
+              ],
+              "turns": 0,
+              "failure": "Stored Manual 1–4 construction is damaged"
+            },
+            {
+              "origin": [
+                179,
+                11,
+                -2853
+              ],
+              "turns": 0,
+              "failure": "Stored Manual 1–4 construction is damaged"
+            },
+            {
+              "origin": [
+                217,
+                11,
+                -2724
+              ],
+              "turns": 0,
+              "failure": "Stored Manual 1–4 construction is damaged"
+            }
+          ]
+        },
+        {
+          "canonicalId": "r2:market-square:mountain:small:02",
+          "sourceVersion": "3fb5657f941f4237728f96d316316fcecd8dbc6b7e4e58d43c114cc2cbbed0b9",
+          "payload": "3fb5657f941f4237728f96d316316fcecd8dbc6b7e4e58d43c114cc2cbbed0b9",
+          "centers": 16,
+          "checked": 1315,
+          "refused": {
+            "foundation-depth": 665,
+            "plot-surface": 538,
+            "road": 84,
+            "RangeError": 9,
+            "entrance": 15,
+            "unconnected-plot": 3
+          },
+          "tested": [
+            {
+              "origin": [
+                179,
+                11,
+                -2852
+              ],
+              "turns": 0,
+              "failure": "Stored Manual 1–4 construction is damaged"
+            },
+            {
+              "origin": [
+                178,
+                11,
+                -2851
+              ],
+              "turns": 0,
+              "failure": "Stored Manual 1–4 construction is damaged"
+            },
+            {
+              "origin": [
+                179,
+                11,
+                -2851
+              ],
+              "turns": 0,
+              "failure": "Stored Manual 1–4 construction is damaged"
+            },
+            {
+              "origin": [
+                178,
+                11,
+                -2850
+              ],
+              "turns": 0,
+              "failure": "Stored Manual 1–4 construction is damaged"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

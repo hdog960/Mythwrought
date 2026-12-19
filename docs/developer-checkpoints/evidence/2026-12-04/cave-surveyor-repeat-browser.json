@@ -1,0 +1,381 @@
+{
+  "release": "20261204-cave-surveyor-repeat-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v41",
+  "offlineAssets": 754,
+  "sites": [
+    {
+      "cell": [
+        -226,
+        0,
+        -158
+      ],
+      "route": [
+        {
+          "x": -226,
+          "z": -156,
+          "feet": 0
+        },
+        {
+          "x": -226,
+          "z": -157,
+          "feet": 0
+        },
+        {
+          "x": -226,
+          "z": -158,
+          "feet": 0
+        }
+      ],
+      "nativeFrames": 30,
+      "componentSize": 355,
+      "bounds": [
+        -228,
+        -214,
+        -168,
+        -152
+      ],
+      "closed": true
+    },
+    {
+      "cell": [
+        -300,
+        4,
+        483
+      ],
+      "route": [
+        {
+          "x": -302,
+          "z": 483,
+          "feet": 4
+        },
+        {
+          "x": -301,
+          "z": 483,
+          "feet": 4
+        },
+        {
+          "x": -300,
+          "z": 483,
+          "feet": 4
+        }
+      ],
+      "nativeFrames": 30,
+      "componentSize": 1071,
+      "bounds": [
+        -305,
+        -280,
+        463,
+        492
+      ],
+      "closed": true
+    },
+    {
+      "cell": [
+        504,
+        2,
+        -37
+      ],
+      "route": [
+        {
+          "x": 504,
+          "z": -35,
+          "feet": 2
+        },
+        {
+          "x": 504,
+          "z": -36,
+          "feet": 2
+        },
+        {
+          "x": 504,
+          "z": -37,
+          "feet": 2
+        }
+      ],
+      "nativeFrames": 30,
+      "componentSize": 770,
+      "bounds": [
+        502,
+        522,
+        -50,
+        -27
+      ],
+      "closed": true
+    }
+  ],
+  "arrivals": [
+    {
+      "x": -225.5,
+      "z": -157.2209865871287,
+      "feet": 0.0009962499999999971,
+      "yaw": 3.141592653589793,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": -299.78581247677465,
+      "z": 483.5,
+      "feet": 4.00099625,
+      "yaw": 1.5707963267948966,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 504.5,
+      "z": -36.213859967168965,
+      "feet": 2.00099625,
+      "yaw": 3.141592653589793,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    }
+  ],
+  "firstRun": {
+    "version": 1,
+    "questId": "discovery:quest:first-descent",
+    "definitionVersion": 1,
+    "scope": {
+      "worldId": "world:180",
+      "profileId": "mythwrought-world-ascension-v41",
+      "generation": "alpha-first-descent",
+      "actorId": "player:first-descent"
+    },
+    "attempt": 1,
+    "status": "completed",
+    "stage": 0,
+    "counts": {
+      "discovery:objective:first-descent-caves": 1
+    },
+    "lastRevision": 2,
+    "seen": [
+      "cave:underworld:v41:180:nearby"
+    ],
+    "completionClaim": "discovery:quest:first-descent:complete"
+  },
+  "surveyRun": {
+    "version": 1,
+    "questId": "discovery:quest:cave-surveyor",
+    "definitionVersion": 1,
+    "scope": {
+      "worldId": "world:180",
+      "profileId": "mythwrought-world-ascension-v41",
+      "generation": "alpha-first-descent",
+      "actorId": "player:first-descent"
+    },
+    "attempt": 2,
+    "status": "completed",
+    "stage": 0,
+    "counts": {
+      "discovery:objective:cave-surveyor-caves": 3
+    },
+    "lastRevision": 12,
+    "seen": [
+      "cave:legacy:v41:180:-226:0:-158",
+      "cave:legacy:v41:180:-300:4:483",
+      "cave:legacy:v41:180:504:2:-37"
+    ],
+    "completionClaim": "discovery:quest:cave-surveyor:2:complete"
+  },
+  "receipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "player:first-descent",
+        "source": "adventure:quest:accept",
+        "sourceRevision": "1",
+        "evidence": "discovery:quest:first-descent",
+        "expectedRevision": 0,
+        "attemptId": "discovery:quest:first-descent"
+      },
+      "claim": "discovery:quest:first-descent",
+      "outcome": "{\"kind\":\"adventure-quest-accept\",\"questId\":\"discovery:quest:first-descent\",\"attempt\":1}"
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "player:first-descent",
+        "source": "adventure:cave:observe",
+        "sourceRevision": "1",
+        "evidence": "{\"kind\":\"natural-cave-observed\",\"sourceRef\":\"cave:underworld:v41:180:nearby\",\"sourceRevision\":\"1\",\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v41\",\"generation\":\"alpha-first-descent\",\"actorId\":\"player:first-descent\"},\"cell\":[-106,-30,154]}",
+        "expectedRevision": 1,
+        "attemptId": "cave:underworld:v41:180:nearby"
+      },
+      "claim": "cave:underworld:v41:180:nearby",
+      "outcome": "{\"kind\":\"natural-cave-observed\",\"sourceRef\":\"cave:underworld:v41:180:nearby\",\"sourceRevision\":\"1\",\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v41\",\"generation\":\"alpha-first-descent\",\"actorId\":\"player:first-descent\"},\"cell\":[-106,-30,154],\"id\":\"cave:underworld:v41:180:nearby\",\"locationId\":\"cave:underworld:v41:180:nearby\",\"sourceType\":\"legacy-natural-cave\",\"revision\":2}"
+    },
+    {
+      "revision": 3,
+      "request": {
+        "actorId": "player:first-descent",
+        "source": "adventure:quest:complete",
+        "attemptId": "discovery:quest:first-descent:complete",
+        "sourceRevision": "2",
+        "evidence": "{\"questId\":\"discovery:quest:first-descent\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v41\",\"generation\":\"alpha-first-descent\",\"actorId\":\"player:first-descent\"},\"objectiveCounts\":{\"discovery:objective:first-descent-caves\":1}}",
+        "expectedRevision": 2
+      },
+      "claim": "discovery:quest:first-descent:complete",
+      "outcome": "{\"kind\":\"adventure-quest-complete\",\"questId\":\"discovery:quest:first-descent\",\"attempt\":1,\"observationRevision\":2,\"unlocks\":\"discovery:quest:cave-surveyor\"}"
+    },
+    {
+      "revision": 4,
+      "request": {
+        "actorId": "player:first-descent",
+        "source": "adventure:quest:accept",
+        "attemptId": "discovery:quest:cave-surveyor",
+        "sourceRevision": "3",
+        "evidence": "discovery:quest:cave-surveyor",
+        "expectedRevision": 3
+      },
+      "claim": "discovery:quest:cave-surveyor",
+      "outcome": "{\"kind\":\"adventure-quest-accept\",\"questId\":\"discovery:quest:cave-surveyor\",\"attempt\":1}"
+    },
+    {
+      "revision": 5,
+      "request": {
+        "actorId": "player:first-descent",
+        "source": "adventure:cave:observe",
+        "attemptId": "cave:legacy:v41:180:64:-1:-165",
+        "sourceRevision": "2",
+        "evidence": "{\"kind\":\"natural-cave-observed\",\"sourceRef\":\"cave:legacy:v41:180:64:-1:-165\",\"sourceRevision\":\"2\",\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v41\",\"generation\":\"alpha-first-descent\",\"actorId\":\"player:first-descent\"},\"cell\":[64,-1,-165]}",
+        "expectedRevision": 4
+      },
+      "claim": "cave:legacy:v41:180:64:-1:-165",
+      "outcome": "{\"kind\":\"natural-cave-observed\",\"sourceRef\":\"cave:legacy:v41:180:64:-1:-165\",\"sourceRevision\":\"2\",\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v41\",\"generation\":\"alpha-first-descent\",\"actorId\":\"player:first-descent\"},\"cell\":[64,-1,-165],\"id\":\"cave:legacy:v41:180:64:-1:-165\",\"locationId\":\"cave:legacy:v41:180:64:-1:-165\",\"sourceType\":\"legacy-natural-cave\",\"revision\":5}"
+    },
+    {
+      "revision": 6,
+      "request": {
+        "actorId": "player:first-descent",
+        "source": "adventure:cave:observe",
+        "attemptId": "cave:legacy:v41:180:64:-1:114",
+        "sourceRevision": "3",
+        "evidence": "{\"kind\":\"natural-cave-observed\",\"sourceRef\":\"cave:legacy:v41:180:64:-1:114\",\"sourceRevision\":\"3\",\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v41\",\"generation\":\"alpha-first-descent\",\"actorId\":\"player:first-descent\"},\"cell\":[64,-1,114]}",
+        "expectedRevision": 5
+      },
+      "claim": "cave:legacy:v41:180:64:-1:114",
+      "outcome": "{\"kind\":\"natural-cave-observed\",\"sourceRef\":\"cave:legacy:v41:180:64:-1:114\",\"sourceRevision\":\"3\",\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v41\",\"generation\":\"alpha-first-descent\",\"actorId\":\"player:first-descent\"},\"cell\":[64,-1,114],\"id\":\"cave:legacy:v41:180:64:-1:114\",\"locationId\":\"cave:legacy:v41:180:64:-1:114\",\"sourceType\":\"legacy-natural-cave\",\"revision\":6}"
+    },
+    {
+      "revision": 7,
+      "request": {
+        "actorId": "player:first-descent",
+        "source": "adventure:cave:observe",
+        "attemptId": "cave:legacy:v41:180:-230:3:130",
+        "sourceRevision": "4",
+        "evidence": "{\"kind\":\"natural-cave-observed\",\"sourceRef\":\"cave:legacy:v41:180:-230:3:130\",\"sourceRevision\":\"4\",\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v41\",\"generation\":\"alpha-first-descent\",\"actorId\":\"player:first-descent\"},\"cell\":[-230,3,130]}",
+        "expectedRevision": 6
+      },
+      "claim": "cave:legacy:v41:180:-230:3:130",
+      "outcome": "{\"kind\":\"natural-cave-observed\",\"sourceRef\":\"cave:legacy:v41:180:-230:3:130\",\"sourceRevision\":\"4\",\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v41\",\"generation\":\"alpha-first-descent\",\"actorId\":\"player:first-descent\"},\"cell\":[-230,3,130],\"id\":\"cave:legacy:v41:180:-230:3:130\",\"locationId\":\"cave:legacy:v41:180:-230:3:130\",\"sourceType\":\"legacy-natural-cave\",\"revision\":7}"
+    },
+    {
+      "revision": 8,
+      "request": {
+        "actorId": "player:first-descent",
+        "source": "adventure:quest:complete",
+        "attemptId": "discovery:quest:cave-surveyor:complete",
+        "sourceRevision": "7",
+        "evidence": "{\"questId\":\"discovery:quest:cave-surveyor\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v41\",\"generation\":\"alpha-first-descent\",\"actorId\":\"player:first-descent\"},\"objectiveCounts\":{\"discovery:objective:cave-surveyor-caves\":3}}",
+        "expectedRevision": 7
+      },
+      "claim": "discovery:quest:cave-surveyor:complete",
+      "outcome": "{\"kind\":\"adventure-quest-complete\",\"questId\":\"discovery:quest:cave-surveyor\",\"attempt\":1,\"verifiedCaves\":[\"cave:legacy:v41:180:64:-1:-165\",\"cave:legacy:v41:180:64:-1:114\",\"cave:legacy:v41:180:-230:3:130\"]}"
+    },
+    {
+      "revision": 9,
+      "request": {
+        "actorId": "player:first-descent",
+        "source": "adventure:quest:accept",
+        "attemptId": "discovery:quest:cave-surveyor:2",
+        "sourceRevision": "8",
+        "evidence": "discovery:quest:cave-surveyor",
+        "expectedRevision": 8
+      },
+      "claim": "discovery:quest:cave-surveyor:2",
+      "outcome": "{\"kind\":\"adventure-quest-accept\",\"questId\":\"discovery:quest:cave-surveyor\",\"attempt\":2}"
+    },
+    {
+      "revision": 10,
+      "request": {
+        "actorId": "player:first-descent",
+        "source": "adventure:cave:observe",
+        "attemptId": "cave:legacy:v41:180:-226:0:-158",
+        "sourceRevision": "1",
+        "evidence": "{\"kind\":\"natural-cave-observed\",\"sourceRef\":\"cave:legacy:v41:180:-226:0:-158\",\"sourceRevision\":\"1\",\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v41\",\"generation\":\"alpha-first-descent\",\"actorId\":\"player:first-descent\"},\"cell\":[-226,0,-158]}",
+        "expectedRevision": 9
+      },
+      "claim": "cave:legacy:v41:180:-226:0:-158",
+      "outcome": "{\"kind\":\"natural-cave-observed\",\"sourceRef\":\"cave:legacy:v41:180:-226:0:-158\",\"sourceRevision\":\"1\",\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v41\",\"generation\":\"alpha-first-descent\",\"actorId\":\"player:first-descent\"},\"cell\":[-226,0,-158],\"id\":\"cave:legacy:v41:180:-226:0:-158\",\"locationId\":\"cave:legacy:v41:180:-226:0:-158\",\"sourceType\":\"legacy-natural-cave\",\"revision\":10}"
+    },
+    {
+      "revision": 11,
+      "request": {
+        "actorId": "player:first-descent",
+        "source": "adventure:cave:observe",
+        "attemptId": "cave:legacy:v41:180:-300:4:483",
+        "sourceRevision": "2",
+        "evidence": "{\"kind\":\"natural-cave-observed\",\"sourceRef\":\"cave:legacy:v41:180:-300:4:483\",\"sourceRevision\":\"2\",\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v41\",\"generation\":\"alpha-first-descent\",\"actorId\":\"player:first-descent\"},\"cell\":[-300,4,483]}",
+        "expectedRevision": 10
+      },
+      "claim": "cave:legacy:v41:180:-300:4:483",
+      "outcome": "{\"kind\":\"natural-cave-observed\",\"sourceRef\":\"cave:legacy:v41:180:-300:4:483\",\"sourceRevision\":\"2\",\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v41\",\"generation\":\"alpha-first-descent\",\"actorId\":\"player:first-descent\"},\"cell\":[-300,4,483],\"id\":\"cave:legacy:v41:180:-300:4:483\",\"locationId\":\"cave:legacy:v41:180:-300:4:483\",\"sourceType\":\"legacy-natural-cave\",\"revision\":11}"
+    },
+    {
+      "revision": 12,
+      "request": {
+        "actorId": "player:first-descent",
+        "source": "adventure:cave:observe",
+        "attemptId": "cave:legacy:v41:180:504:2:-37",
+        "sourceRevision": "3",
+        "evidence": "{\"kind\":\"natural-cave-observed\",\"sourceRef\":\"cave:legacy:v41:180:504:2:-37\",\"sourceRevision\":\"3\",\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v41\",\"generation\":\"alpha-first-descent\",\"actorId\":\"player:first-descent\"},\"cell\":[504,2,-37]}",
+        "expectedRevision": 11
+      },
+      "claim": "cave:legacy:v41:180:504:2:-37",
+      "outcome": "{\"kind\":\"natural-cave-observed\",\"sourceRef\":\"cave:legacy:v41:180:504:2:-37\",\"sourceRevision\":\"3\",\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v41\",\"generation\":\"alpha-first-descent\",\"actorId\":\"player:first-descent\"},\"cell\":[504,2,-37],\"id\":\"cave:legacy:v41:180:504:2:-37\",\"locationId\":\"cave:legacy:v41:180:504:2:-37\",\"sourceType\":\"legacy-natural-cave\",\"revision\":12}"
+    },
+    {
+      "revision": 13,
+      "request": {
+        "actorId": "player:first-descent",
+        "source": "adventure:quest:complete",
+        "attemptId": "discovery:quest:cave-surveyor:2:complete",
+        "sourceRevision": "12",
+        "evidence": "{\"questId\":\"discovery:quest:cave-surveyor\",\"definitionVersion\":1,\"attempt\":2,\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v41\",\"generation\":\"alpha-first-descent\",\"actorId\":\"player:first-descent\"},\"objectiveCounts\":{\"discovery:objective:cave-surveyor-caves\":3}}",
+        "expectedRevision": 12
+      },
+      "claim": "discovery:quest:cave-surveyor:2:complete",
+      "outcome": "{\"kind\":\"adventure-quest-complete\",\"questId\":\"discovery:quest:cave-surveyor\",\"attempt\":2,\"verifiedCaves\":[\"cave:legacy:v41:180:-226:0:-158\",\"cave:legacy:v41:180:-300:4:483\",\"cave:legacy:v41:180:504:2:-37\"]}"
+    }
+  ],
+  "originalSurveyRun": {
+    "version": 1,
+    "questId": "discovery:quest:cave-surveyor",
+    "definitionVersion": 1,
+    "scope": {
+      "worldId": "world:180",
+      "profileId": "mythwrought-world-ascension-v41",
+      "generation": "alpha-first-descent",
+      "actorId": "player:first-descent"
+    },
+    "attempt": 1,
+    "status": "completed",
+    "stage": 0,
+    "counts": {
+      "discovery:objective:cave-surveyor-caves": 3
+    },
+    "lastRevision": 7,
+    "seen": [
+      "cave:legacy:v41:180:64:-1:-165",
+      "cave:legacy:v41:180:64:-1:114",
+      "cave:legacy:v41:180:-230:3:130"
+    ],
+    "completionClaim": "discovery:quest:cave-surveyor:complete"
+  },
+  "repeatVisitUnchanged": true,
+  "exactColdRecovery": true,
+  "unchangedWorld": true
+}

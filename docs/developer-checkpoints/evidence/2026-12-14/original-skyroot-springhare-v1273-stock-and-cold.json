@@ -1,0 +1,225 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v118-springhare-dusk",
+  "scope": "stock RPG New World on the archived v118 qualification profile, staged watch and observation stances, local grounded collection and cold recovery",
+  "source": "harvest:foraging:springhare-fleece",
+  "item": "artifice:material:frontier-springhare-fleece",
+  "expectedSpawn": [
+    0.5,
+    6,
+    0.5
+  ],
+  "watchStart": [
+    542.5,
+    150,
+    516.5
+  ],
+  "observer": [
+    546.5,
+    156,
+    523.5
+  ],
+  "perch": [
+    546.5,
+    156,
+    527.5
+  ],
+  "target": [
+    546.5,
+    156,
+    526.5
+  ],
+  "provenance": {
+    "2026-12-12/v843-native-final-frontier-watch-sites.json": "dc9749d4f55bb4933e0dc8d3620ec0d4f7e744b351897f3cefeea8e5f4cfc4a1",
+    "2026-12-12/v843-final-frontier-watch-stock/springhare-dusk.json": "5533beabd4d90eb4250c954e927cdb0c4a471f9eedcf7fba5793b13b5b1e1279"
+  },
+  "stage": "complete",
+  "errors": [],
+  "confirmations": [
+    "CREATE NEW ALPHA PREVIEW WORLD for unused seed 27206 in RPG? Existing worlds stay intact."
+  ],
+  "pass": true,
+  "origin": "http://127.0.0.1:49260/",
+  "build": "20261214-v1273",
+  "release": "20261214-original-skyroot-fleece-rc1",
+  "manifestSha256": "83a2fe3d65f1fe9101743fd3904f4b6889437a0a34a38d3f4ce2466e152fa930",
+  "checkedAssets": [
+    "./src/main.mjs",
+    "./src/veilreach-expansion/mounted-surveyed-frontier-fauna.mjs",
+    "./src/veilreach-expansion/gleamstep-harvest.mjs",
+    "./src/age-of-integration/private-inventory-ports.mjs"
+  ],
+  "created": {
+    "pose": {
+      "x": 0.5,
+      "z": 0.5,
+      "feet": 6,
+      "yaw": 3.141592653589793,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "profile": {
+      "kind": "mythwrought-generation-profile",
+      "version": 1,
+      "generator": "mythwrought-world-ascension-v118-springhare-dusk",
+      "seed": 27206
+    },
+    "wildlife": [],
+    "sky": "12:00",
+    "faults": [],
+    "gameMode": "rpg"
+  },
+  "dayRefused": true,
+  "witness": {
+    "opening": {
+      "revision": 1,
+      "request": {
+        "actorId": "player:veilreach",
+        "source": "frontier-scenario-opened",
+        "sourceRevision": "celestial-frontier-skyroot-fork-v1",
+        "attemptId": "veilreach:event:springhare-dusk:1",
+        "expectedRevision": 0,
+        "evidence": "{\"action\":\"frontier-scenario-opened\",\"committedMs\":1797307412276,\"phaseMs\":1047198,\"proof\":[542,150,516]}"
+      },
+      "claim": "veilreach:event:springhare-dusk:1",
+      "outcome": "{\"opening\":{\"mode\":\"survival\",\"id\":\"veilreach:event:springhare-dusk:1\",\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v118-springhare-dusk\",\"generation\":\"celestial-frontier-skyroot-fork-v1\",\"actorId\":\"player:veilreach\"},\"revision\":1,\"kind\":\"frontier-site-visited\",\"sourceRef\":\"veilreach:island:skyroot-saddle\",\"committedMs\":1797307412276,\"phaseMs\":1047198},\"completed\":null}"
+    },
+    "finished": {
+      "revision": 2,
+      "request": {
+        "actorId": "player:veilreach",
+        "source": "frontier-scenario-completed",
+        "sourceRevision": "celestial-frontier-skyroot-fork-v1",
+        "attemptId": "veilreach:event:springhare-dusk:2",
+        "expectedRevision": 1,
+        "evidence": "{\"action\":\"frontier-scenario-completed\",\"committedMs\":1797307412885,\"phaseMs\":1047807,\"proof\":{\"actorId\":\"mob-kzq-1\",\"perch\":[546.5,156,527.5],\"airborne\":false,\"grounded\":true,\"position\":[546.5332593206247,156,527.8693040272162]}}"
+      },
+      "claim": "veilreach:event:springhare-dusk:2",
+      "outcome": "{\"opening\":null,\"completed\":{\"open\":{\"mode\":\"survival\",\"id\":\"veilreach:event:springhare-dusk:1\",\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v118-springhare-dusk\",\"generation\":\"celestial-frontier-skyroot-fork-v1\",\"actorId\":\"player:veilreach\"},\"revision\":1,\"kind\":\"frontier-site-visited\",\"sourceRef\":\"veilreach:island:skyroot-saddle\",\"committedMs\":1797307412276,\"phaseMs\":1047198},\"finish\":{\"mode\":\"survival\",\"id\":\"veilreach:event:springhare-dusk:2\",\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v118-springhare-dusk\",\"generation\":\"celestial-frontier-skyroot-fork-v1\",\"actorId\":\"player:veilreach\"},\"revision\":2,\"kind\":\"frontier-wildlife-observed\",\"sourceRef\":\"frontier-skyroot-springhare\",\"committedMs\":1797307412885,\"phaseMs\":1047807},\"recognition\":\"Observed an original Springhare on its evening route.\"}}"
+    },
+    "owner": {
+      "actorId": "mob-kzq-1",
+      "perch": [
+        546.5,
+        156,
+        527.5
+      ],
+      "airborne": false,
+      "grounded": true,
+      "position": [
+        546.5332593206247,
+        156,
+        527.8693040272162
+      ]
+    }
+  },
+  "approach": {
+    "completed": [
+      {
+        "point": [
+          546.5,
+          156,
+          526.5
+        ],
+        "reached": {
+          "x": 546.5,
+          "z": 526.4199614388698,
+          "feet": 155.99999001026342,
+          "yaw": 0,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "completed": {
+    "fleece": {
+      "revision": 1,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "harvest:foraging:springhare-fleece",
+        "attemptId": "springhare-fleece:546:156:527:1",
+        "sourceRevision": "1",
+        "expectedRevision": 0,
+        "evidence": "{\"origin\":[546.5,156,527.5],\"creature\":\"mob-kzq-1\",\"walkedAt\":1797307413083,\"shedAt\":1797307413118,\"takenAt\":1797307413713}"
+      },
+      "claim": "springhare-fleece:546:156:527:1",
+      "outcome": "{\"kind\":\"harvest-collected\",\"origin\":[546.5,156,527.5],\"itemId\":\"artifice:material:frontier-springhare-fleece\",\"quantity\":1,\"readyAt\":1797308853713}"
+    },
+    "proof": {
+      "origin": [
+        546.5,
+        156,
+        527.5
+      ],
+      "creature": "mob-kzq-1",
+      "walkedAt": 1797307413083,
+      "shedAt": 1797307413118,
+      "takenAt": 1797307413713
+    },
+    "outcome": {
+      "kind": "harvest-collected",
+      "origin": [
+        546.5,
+        156,
+        527.5
+      ],
+      "itemId": "artifice:material:frontier-springhare-fleece",
+      "quantity": 1,
+      "readyAt": 1797308853713
+    },
+    "bytes": {
+      "watch": "{\"version\":1,\"scope\":\"[\\\"world:27206\\\",\\\"mythwrought-world-ascension-v118-springhare-dusk\\\",\\\"adventure:frontier-scenarios\\\"]\",\"revision\":2,\"state\":\"{\\\"opening\\\":null,\\\"completed\\\":{\\\"open\\\":{\\\"mode\\\":\\\"survival\\\",\\\"id\\\":\\\"veilreach:event:springhare-dusk:1\\\",\\\"scope\\\":{\\\"worldId\\\":\\\"world:27206\\\",\\\"profileId\\\":\\\"mythwrought-world-ascension-v118-springhare-dusk\\\",\\\"generation\\\":\\\"celestial-frontier-skyroot-fork-v1\\\",\\\"actorId\\\":\\\"player:veilreach\\\"},\\\"revision\\\":1,\\\"kind\\\":\\\"frontier-site-visited\\\",\\\"sourceRef\\\":\\\"veilreach:island:skyroot-saddle\\\",\\\"committedMs\\\":1797307412276,\\\"phaseMs\\\":1047198},\\\"finish\\\":{\\\"mode\\\":\\\"survival\\\",\\\"id\\\":\\\"veilreach:event:springhare-dusk:2\\\",\\\"scope\\\":{\\\"worldId\\\":\\\"world:27206\\\",\\\"profileId\\\":\\\"mythwrought-world-ascension-v118-springhare-dusk\\\",\\\"generation\\\":\\\"celestial-frontier-skyroot-fork-v1\\\",\\\"actorId\\\":\\\"player:veilreach\\\"},\\\"revision\\\":2,\\\"kind\\\":\\\"frontier-wildlife-observed\\\",\\\"sourceRef\\\":\\\"frontier-skyroot-springhare\\\",\\\"committedMs\\\":1797307412885,\\\"phaseMs\\\":1047807},\\\"recognition\\\":\\\"Observed an original Springhare on its evening route.\\\"}}\",\"receipts\":[{\"revision\":1,\"request\":{\"actorId\":\"player:veilreach\",\"source\":\"frontier-scenario-opened\",\"sourceRevision\":\"celestial-frontier-skyroot-fork-v1\",\"attemptId\":\"veilreach:event:springhare-dusk:1\",\"expectedRevision\":0,\"evidence\":\"{\\\"action\\\":\\\"frontier-scenario-opened\\\",\\\"committedMs\\\":1797307412276,\\\"phaseMs\\\":1047198,\\\"proof\\\":[542,150,516]}\"},\"claim\":\"veilreach:event:springhare-dusk:1\",\"outcome\":\"{\\\"opening\\\":{\\\"mode\\\":\\\"survival\\\",\\\"id\\\":\\\"veilreach:event:springhare-dusk:1\\\",\\\"scope\\\":{\\\"worldId\\\":\\\"world:27206\\\",\\\"profileId\\\":\\\"mythwrought-world-ascension-v118-springhare-dusk\\\",\\\"generation\\\":\\\"celestial-frontier-skyroot-fork-v1\\\",\\\"actorId\\\":\\\"player:veilreach\\\"},\\\"revision\\\":1,\\\"kind\\\":\\\"frontier-site-visited\\\",\\\"sourceRef\\\":\\\"veilreach:island:skyroot-saddle\\\",\\\"committedMs\\\":1797307412276,\\\"phaseMs\\\":1047198},\\\"completed\\\":null}\"},{\"revision\":2,\"request\":{\"actorId\":\"player:veilreach\",\"source\":\"frontier-scenario-completed\",\"sourceRevision\":\"celestial-frontier-skyroot-fork-v1\",\"attemptId\":\"veilreach:event:springhare-dusk:2\",\"expectedRevision\":1,\"evidence\":\"{\\\"action\\\":\\\"frontier-scenario-completed\\\",\\\"committedMs\\\":1797307412885,\\\"phaseMs\\\":1047807,\\\"proof\\\":{\\\"actorId\\\":\\\"mob-kzq-1\\\",\\\"perch\\\":[546.5,156,527.5],\\\"airborne\\\":false,\\\"grounded\\\":true,\\\"position\\\":[546.5332593206247,156,527.8693040272162]}}\"},\"claim\":\"veilreach:event:springhare-dusk:2\",\"outcome\":\"{\\\"opening\\\":null,\\\"completed\\\":{\\\"open\\\":{\\\"mode\\\":\\\"survival\\\",\\\"id\\\":\\\"veilreach:event:springhare-dusk:1\\\",\\\"scope\\\":{\\\"worldId\\\":\\\"world:27206\\\",\\\"profileId\\\":\\\"mythwrought-world-ascension-v118-springhare-dusk\\\",\\\"generation\\\":\\\"celestial-frontier-skyroot-fork-v1\\\",\\\"actorId\\\":\\\"player:veilreach\\\"},\\\"revision\\\":1,\\\"kind\\\":\\\"frontier-site-visited\\\",\\\"sourceRef\\\":\\\"veilreach:island:skyroot-saddle\\\",\\\"committedMs\\\":1797307412276,\\\"phaseMs\\\":1047198},\\\"finish\\\":{\\\"mode\\\":\\\"survival\\\",\\\"id\\\":\\\"veilreach:event:springhare-dusk:2\\\",\\\"scope\\\":{\\\"worldId\\\":\\\"world:27206\\\",\\\"profileId\\\":\\\"mythwrought-world-ascension-v118-springhare-dusk\\\",\\\"generation\\\":\\\"celestial-frontier-skyroot-fork-v1\\\",\\\"actorId\\\":\\\"player:veilreach\\\"},\\\"revision\\\":2,\\\"kind\\\":\\\"frontier-wildlife-observed\\\",\\\"sourceRef\\\":\\\"frontier-skyroot-springhare\\\",\\\"committedMs\\\":1797307412885,\\\"phaseMs\\\":1047807},\\\"recognition\\\":\\\"Observed an original Springhare on its evening route.\\\"}}\"}]}",
+      "ledger": "{\"version\":1,\"scope\":\"[\\\"world:27206\\\",\\\"mythwrought-world-ascension-v118-springhare-dusk\\\",\\\"frontier-survival-v1\\\"]\",\"revision\":1,\"state\":\"{\\\"inventory\\\":{\\\"revision\\\":1,\\\"stock\\\":{\\\"artifice:material:frontier-springhare-fleece\\\":1},\\\"capacity\\\":{\\\"artifice:equipment:flint-dirk\\\":100,\\\"artifice:equipment:flint-knife\\\":100,\\\"artifice:equipment:splitwood-sword\\\":100,\\\"artifice:equipment:stoneback-seax\\\":100,\\\"artifice:material:clay-lump\\\":100,\\\"artifice:material:dry-twig\\\":100,\\\"artifice:material:flint-shard\\\":100,\\\"artifice:material:plant-fiber\\\":100,\\\"artifice:tool:bound-wedge\\\":100,\\\"artifice:tool:clay-faced-mallet\\\":100,\\\"artifice:tool:flint-edge-chisel\\\":100,\\\"artifice:tool:flint-point-pick\\\":100,\\\"artifice:material:frontier-springhare-fleece\\\":32}}}\",\"receipts\":[{\"revision\":1,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:foraging:springhare-fleece\",\"attemptId\":\"springhare-fleece:546:156:527:1\",\"sourceRevision\":\"1\",\"expectedRevision\":0,\"evidence\":\"{\\\"origin\\\":[546.5,156,527.5],\\\"creature\\\":\\\"mob-kzq-1\\\",\\\"walkedAt\\\":1797307413083,\\\"shedAt\\\":1797307413118,\\\"takenAt\\\":1797307413713}\"},\"claim\":\"springhare-fleece:546:156:527:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"origin\\\":[546.5,156,527.5],\\\"itemId\\\":\\\"artifice:material:frontier-springhare-fleece\\\",\\\"quantity\\\":1,\\\"readyAt\\\":1797308853713}\"}]}",
+      "banks": {
+        "mythwrought-v002-world-27206": "{\"schema\":1,\"seed\":27206,\"edits\":[]}",
+        "mythwrought-v002-world-27206-four-biomes-profile-v1": "{\"version\":1,\"checksum\":\"1aeced4c\",\"raw\":\"{\\\"kind\\\":\\\"mythwrought-generation-profile\\\",\\\"version\\\":1,\\\"generator\\\":\\\"mythwrought-world-ascension-v118-springhare-dusk\\\",\\\"seed\\\":27206}\"}",
+        "mythwrought-v002-world-27206-pack2-live-v1": null
+      },
+      "historical": "{\"schema\":1,\"seed\":179,\"edits\":[[42,64,-42,3]]}",
+      "worker": true,
+      "cached": true,
+      "offline": false
+    },
+    "daylightRefused": true,
+    "immediateRepeatRefused": true
+  },
+  "coldAnimal": {
+    "id": "mob-kzq-2",
+    "position": [
+      546.5285081544507,
+      156,
+      527.8284147175101
+    ],
+    "origin": [
+      546.5,
+      156,
+      527.5
+    ]
+  },
+  "coldApproach": {
+    "completed": [
+      {
+        "point": [
+          546.5,
+          156,
+          526.5
+        ],
+        "reached": {
+          "x": 546.5,
+          "z": 526.4187802564317,
+          "feet": 155.99999001732482,
+          "yaw": 0,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "coldTime": 1797307752119,
+  "exactOfflineRecovery": true,
+  "coldRepeatRefused": true
+}

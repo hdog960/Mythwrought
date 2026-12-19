@@ -1,0 +1,496 @@
+{
+  "scope": "Read-only bounded native survey of the nine original Desert walls on the exact Copperhall City terrain",
+  "implementation": "7416bcf3f20ddc9445894be0ada0406011f085d9",
+  "command": "node tools/civilization/audit-wall-perimeter.mjs BUILDER --ordinary-site=civ:surface-v1:1775983142:13:-2 --generator=mythwrought-world-ascension-v56 --grouped-wall-evidence=docs/developer-checkpoints/evidence/2026-12-14/all-original-wall-grouped-operations-native.json.gz",
+  "originalHostOutputSha256": "dbff70cd793ab1aa16a58c1e9cb90d85e7efbbf2aa30ee8e32681c25b383350e",
+  "counts": {
+    "attempted": 44388,
+    "flat": 0,
+    "nativeColumnReads": 43043,
+    "reusedBearingReads": 8581
+  },
+  "screen": {
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+    "generator": "mythwrought-world-ascension-v56",
+    "groupedEvidenceSha256": "844cb37312c0b45d466dce2ca0686a6419fdc7379599eacab31a472fa270d6d9",
+    "geometryReads": 9,
+    "milliseconds": 143922,
+    "productionQualified": false,
+    "offsets": [
+      -48,
+      -40,
+      -32,
+      -24,
+      -16,
+      -8,
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48
+    ],
+    "coreOffsets": [
+      -16,
+      -15,
+      -14,
+      -13,
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "centersPerOrientation": 1233,
+    "results": [
+      {
+        "canonicalId": "r3:city-wall:desert:large:1",
+        "sourceVersion": "d391f702e3b7df5cc98d298348ea6ff6d6ea594316c855cf01a2bef50e208b84",
+        "dimensions": [
+          469,
+          22,
+          381
+        ],
+        "contacts": 11334,
+        "criteria": {
+          "sourceVersion": "d391f702e3b7df5cc98d298348ea6ff6d6ea594316c855cf01a2bef50e208b84",
+          "orientations": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "surfaceKinds": [
+            "desert"
+          ],
+          "maxFoundationDepth": 1,
+          "maxSurfaceRise": 0,
+          "maxFoundationCells": 11334
+        },
+        "criteriaBasis": "bounded flat bearing comparison",
+        "cases": [
+          {
+            "id": "civ:surface-v1:1775983142:13:-2",
+            "seed": 1775983142,
+            "center": [
+              10350,
+              10,
+              -1122
+            ],
+            "attempted": 4932,
+            "flat": 0,
+            "distinctColumnReads": 6277,
+            "nativeColumnReads": 2555,
+            "reusedBearingReads": 0,
+            "refusals": {
+              "surface": 4871,
+              "surface-rise": 61
+            },
+            "candidate": null
+          }
+        ]
+      },
+      {
+        "canonicalId": "r3:city-wall:desert:large:2",
+        "sourceVersion": "02d99e70917d85832d03b4823b736283e0b6aa8f721f1145a240ecf106244b21",
+        "dimensions": [
+          557,
+          35,
+          341
+        ],
+        "contacts": 19082,
+        "criteria": {
+          "sourceVersion": "02d99e70917d85832d03b4823b736283e0b6aa8f721f1145a240ecf106244b21",
+          "orientations": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "surfaceKinds": [
+            "desert"
+          ],
+          "maxFoundationDepth": 1,
+          "maxSurfaceRise": 0,
+          "maxFoundationCells": 19082
+        },
+        "criteriaBasis": "bounded flat bearing comparison",
+        "cases": [
+          {
+            "id": "civ:surface-v1:1775983142:13:-2",
+            "seed": 1775983142,
+            "center": [
+              10350,
+              10,
+              -1122
+            ],
+            "attempted": 4932,
+            "flat": 0,
+            "distinctColumnReads": 4932,
+            "nativeColumnReads": 2308,
+            "reusedBearingReads": 158,
+            "refusals": {
+              "surface": 4932
+            },
+            "candidate": null
+          }
+        ]
+      },
+      {
+        "canonicalId": "r3:city-wall:desert:large:3",
+        "sourceVersion": "cb76b4513b65b1d904a60a95832f5a56720c5ac987a703ab4a2e18bebc4b4619",
+        "dimensions": [
+          433,
+          35,
+          349
+        ],
+        "contacts": 16658,
+        "criteria": {
+          "sourceVersion": "cb76b4513b65b1d904a60a95832f5a56720c5ac987a703ab4a2e18bebc4b4619",
+          "orientations": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "surfaceKinds": [
+            "desert"
+          ],
+          "maxFoundationDepth": 1,
+          "maxSurfaceRise": 0,
+          "maxFoundationCells": 16658
+        },
+        "criteriaBasis": "bounded flat bearing comparison",
+        "cases": [
+          {
+            "id": "civ:surface-v1:1775983142:13:-2",
+            "seed": 1775983142,
+            "center": [
+              10350,
+              10,
+              -1122
+            ],
+            "attempted": 4932,
+            "flat": 0,
+            "distinctColumnReads": 7483,
+            "nativeColumnReads": 2015,
+            "reusedBearingReads": 835,
+            "refusals": {
+              "surface": 4648,
+              "surface-rise": 284
+            },
+            "candidate": null
+          }
+        ]
+      },
+      {
+        "canonicalId": "r3:city-wall:desert:medium:1",
+        "sourceVersion": "2c9852d51662e85bf3d9b61388f8229ff5440f28596eee7d206710031c4c4daa",
+        "dimensions": [
+          181,
+          27,
+          277
+        ],
+        "contacts": 7874,
+        "criteria": {
+          "sourceVersion": "2c9852d51662e85bf3d9b61388f8229ff5440f28596eee7d206710031c4c4daa",
+          "orientations": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "surfaceKinds": [
+            "desert"
+          ],
+          "maxFoundationDepth": 1,
+          "maxSurfaceRise": 0,
+          "maxFoundationCells": 7874
+        },
+        "criteriaBasis": "bounded flat bearing comparison",
+        "cases": [
+          {
+            "id": "civ:surface-v1:1775983142:13:-2",
+            "seed": 1775983142,
+            "center": [
+              10350,
+              10,
+              -1122
+            ],
+            "attempted": 4932,
+            "flat": 0,
+            "distinctColumnReads": 8211,
+            "nativeColumnReads": 6570,
+            "reusedBearingReads": 0,
+            "refusals": {
+              "surface": 1984,
+              "surface-rise": 2948
+            },
+            "candidate": null
+          }
+        ]
+      },
+      {
+        "canonicalId": "r3:city-wall:desert:medium:2",
+        "sourceVersion": "b11c3f2c21af7d9bb224cc93c14657e812a1d32da39eb61445333d64a6b3b40e",
+        "dimensions": [
+          247,
+          30,
+          359
+        ],
+        "contacts": 11099,
+        "criteria": {
+          "sourceVersion": "b11c3f2c21af7d9bb224cc93c14657e812a1d32da39eb61445333d64a6b3b40e",
+          "orientations": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "surfaceKinds": [
+            "desert"
+          ],
+          "maxFoundationDepth": 1,
+          "maxSurfaceRise": 0,
+          "maxFoundationCells": 11099
+        },
+        "criteriaBasis": "bounded flat bearing comparison",
+        "cases": [
+          {
+            "id": "civ:surface-v1:1775983142:13:-2",
+            "seed": 1775983142,
+            "center": [
+              10350,
+              10,
+              -1122
+            ],
+            "attempted": 4932,
+            "flat": 0,
+            "distinctColumnReads": 5233,
+            "nativeColumnReads": 3798,
+            "reusedBearingReads": 155,
+            "refusals": {
+              "surface": 2969,
+              "surface-rise": 1963
+            },
+            "candidate": null
+          }
+        ]
+      },
+      {
+        "canonicalId": "r3:city-wall:desert:medium:3",
+        "sourceVersion": "9bdb3d2f356901fae94fec14fcd397f083c74eb06d1b477c08a185950f7cc55c",
+        "dimensions": [
+          257,
+          18,
+          282
+        ],
+        "contacts": 8467,
+        "criteria": {
+          "sourceVersion": "9bdb3d2f356901fae94fec14fcd397f083c74eb06d1b477c08a185950f7cc55c",
+          "orientations": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "surfaceKinds": [
+            "desert"
+          ],
+          "maxFoundationDepth": 1,
+          "maxFoundationCells": 8467,
+          "maxSurfaceRise": 0
+        },
+        "criteriaBasis": "frozen original",
+        "cases": [
+          {
+            "id": "civ:surface-v1:1775983142:13:-2",
+            "seed": 1775983142,
+            "center": [
+              10350,
+              10,
+              -1122
+            ],
+            "attempted": 4932,
+            "flat": 0,
+            "distinctColumnReads": 8854,
+            "nativeColumnReads": 4386,
+            "reusedBearingReads": 2473,
+            "refusals": {
+              "surface": 2075,
+              "surface-rise": 2857
+            },
+            "candidate": null
+          }
+        ]
+      },
+      {
+        "canonicalId": "r3:city-wall:desert:small:1",
+        "sourceVersion": "5930b81dcf743585745aa9bbea2287bf6dd46bc21b43109570580efa5ced96a5",
+        "dimensions": [
+          113,
+          17,
+          57
+        ],
+        "contacts": 1976,
+        "criteria": {
+          "sourceVersion": "5930b81dcf743585745aa9bbea2287bf6dd46bc21b43109570580efa5ced96a5",
+          "orientations": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "surfaceKinds": [
+            "desert"
+          ],
+          "maxFoundationDepth": 1,
+          "maxSurfaceRise": 0,
+          "maxFoundationCells": 1976
+        },
+        "criteriaBasis": "bounded flat bearing comparison",
+        "cases": [
+          {
+            "id": "civ:surface-v1:1775983142:13:-2",
+            "seed": 1775983142,
+            "center": [
+              10350,
+              10,
+              -1122
+            ],
+            "attempted": 4932,
+            "flat": 0,
+            "distinctColumnReads": 10431,
+            "nativeColumnReads": 10426,
+            "reusedBearingReads": 5,
+            "refusals": {
+              "surface-rise": 4652,
+              "surface": 280
+            },
+            "candidate": null
+          }
+        ]
+      },
+      {
+        "canonicalId": "r3:city-wall:desert:small:2",
+        "sourceVersion": "09d4cf80785d818eb5f441cc2dec21abc2c78261271c39f268c69b3cdc0abab8",
+        "dimensions": [
+          151,
+          19,
+          85
+        ],
+        "contacts": 3148,
+        "criteria": {
+          "sourceVersion": "09d4cf80785d818eb5f441cc2dec21abc2c78261271c39f268c69b3cdc0abab8",
+          "orientations": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "surfaceKinds": [
+            "desert"
+          ],
+          "maxFoundationDepth": 1,
+          "maxSurfaceRise": 0,
+          "maxFoundationCells": 3148
+        },
+        "criteriaBasis": "bounded flat bearing comparison",
+        "cases": [
+          {
+            "id": "civ:surface-v1:1775983142:13:-2",
+            "seed": 1775983142,
+            "center": [
+              10350,
+              10,
+              -1122
+            ],
+            "attempted": 4932,
+            "flat": 0,
+            "distinctColumnReads": 5360,
+            "nativeColumnReads": 3883,
+            "reusedBearingReads": 1477,
+            "refusals": {
+              "surface-rise": 4922,
+              "surface": 10
+            },
+            "candidate": null
+          }
+        ]
+      },
+      {
+        "canonicalId": "r3:city-wall:desert:small:3",
+        "sourceVersion": "2cb0462b06df040cd61c67c8f3567f71a21ba306d1f1133ea37afe323a82797a",
+        "dimensions": [
+          183,
+          21,
+          113
+        ],
+        "contacts": 4625,
+        "criteria": {
+          "sourceVersion": "2cb0462b06df040cd61c67c8f3567f71a21ba306d1f1133ea37afe323a82797a",
+          "orientations": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "surfaceKinds": [
+            "desert"
+          ],
+          "maxFoundationDepth": 1,
+          "maxSurfaceRise": 0,
+          "maxFoundationCells": 4625
+        },
+        "criteriaBasis": "bounded flat bearing comparison",
+        "cases": [
+          {
+            "id": "civ:surface-v1:1775983142:13:-2",
+            "seed": 1775983142,
+            "center": [
+              10350,
+              10,
+              -1122
+            ],
+            "attempted": 4932,
+            "flat": 0,
+            "distinctColumnReads": 10583,
+            "nativeColumnReads": 7102,
+            "reusedBearingReads": 3478,
+            "refusals": {
+              "surface-rise": 4906,
+              "surface": 26
+            },
+            "candidate": null
+          }
+        ]
+      }
+    ]
+  }
+}

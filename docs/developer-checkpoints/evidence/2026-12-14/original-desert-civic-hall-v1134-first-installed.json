@@ -1,0 +1,118 @@
+{
+  "scope": "Representative installed original Civic Hall geometry, grounded clerk and Adventure Journal",
+  "identity": {
+    "site": "civ:surface-v1:1467945716:3:-1",
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "canonicalId": "r4:civic-hall:desert:medium:01",
+  "sourceVersion": "0e9a93e319aebf03966844b0af09c992d42d7ef8154a3dafe04ec7559c375818",
+  "stageSha256": "60e2d27877d6fdc0a7c53fbc210cd77168ad8f8846ed92c090b8650940388229",
+  "state": "original municipal records and council hall passed the shared municipal clerk and three Journal receipts offline",
+  "errors": [],
+  "release": "20261214-original-desert-civic-forecourt-rc1",
+  "study": {
+    "arrival": {
+      "visit": {
+        "id": "civ_3_-1_municipal-records",
+        "label": "Municipal Records",
+        "sourceRevision": 0,
+        "point": [
+          2747,
+          11,
+          -323
+        ]
+      },
+      "actor": {
+        "id": "mob-o9z65w-1",
+        "position": [
+          2747.6156544560813,
+          11,
+          -322.49992146871574
+        ],
+        "state": "idle",
+        "grounded": true
+      },
+      "step": 529
+    },
+    "reading": {
+      "visit": {
+        "id": "civ_3_-1_council-hall",
+        "label": "Council Hall",
+        "sourceRevision": 0,
+        "point": [
+          2754,
+          11,
+          -310
+        ]
+      },
+      "actor": {
+        "id": "mob-o9z65w-1",
+        "position": [
+          2754.4999919985194,
+          11,
+          -309.5950981524834
+        ],
+        "state": "idle",
+        "grounded": true
+      },
+      "step": 313
+    },
+    "returned": {
+      "visit": {
+        "id": "civ_3_-1_municipal-records",
+        "label": "Municipal Records",
+        "sourceRevision": 0,
+        "point": [
+          2747,
+          11,
+          -323
+        ]
+      },
+      "actor": {
+        "id": "mob-o9z65w-1",
+        "position": [
+          2747.6156544560813,
+          11,
+          -322.49992146871574
+        ],
+        "state": "idle",
+        "grounded": true
+      },
+      "step": 313
+    },
+    "journal": {
+      "ok": true,
+      "rows": [
+        {
+          "questId": "discovery:quest:council-record-1467945716-3--1",
+          "attempt": 1,
+          "title": "File the council record",
+          "description": "Visit the council hall, then return to the municipal clerk to file the record.",
+          "status": "completed",
+          "stage": 0,
+          "objectives": [
+            {
+              "id": "discovery:objective:council-record-1467945716-3--1",
+              "description": "Visit the council hall, then return to the municipal clerk to file the record.",
+              "optional": false,
+              "stage": 0,
+              "target": 1,
+              "progress": 1
+            }
+          ],
+          "rewardPreview": "Unverified rewards unavailable",
+          "mapGuidance": null
+        }
+      ]
+    },
+    "journalKey": "[\"world:1467945716\",\"mythwrought-world-ascension-v120\",\"civ-study:civ_3_-1_municipal-records\"]",
+    "raw": "{\"version\":1,\"scope\":\"[\\\"world:1467945716\\\",\\\"mythwrought-world-ascension-v120\\\",\\\"civ-study:civ_3_-1_municipal-records\\\"]\",\"revision\":3,\"state\":\"{\\\"run\\\":{\\\"version\\\":1,\\\"questId\\\":\\\"discovery:quest:council-record-1467945716-3--1\\\",\\\"definitionVersion\\\":1,\\\"scope\\\":{\\\"worldId\\\":\\\"world:1467945716\\\",\\\"profileId\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"generation\\\":\\\"civ-study:civ_3_-1_municipal-records\\\",\\\"actorId\\\":\\\"civ-builder\\\"},\\\"attempt\\\":1,\\\"status\\\":\\\"completed\\\",\\\"stage\\\":0,\\\"counts\\\":{\\\"discovery:objective:council-record-1467945716-3--1\\\":1},\\\"lastRevision\\\":2,\\\"seen\\\":[\\\"civ_3_-1_council-hall\\\"],\\\"completionClaim\\\":\\\"discovery:quest:council-record-1467945716-3--1:complete\\\"},\\\"placement\\\":\\\"60e2d27877d6fdc0a7c53fbc210cd77168ad8f8846ed92c090b8650940388229\\\",\\\"classroom\\\":{\\\"id\\\":\\\"civ_3_-1_municipal-records\\\",\\\"label\\\":\\\"Municipal Records\\\",\\\"sourceRevision\\\":0,\\\"point\\\":[2747,11,-323]},\\\"observation\\\":{\\\"id\\\":\\\"civ_3_-1_council-hall\\\",\\\"label\\\":\\\"Council Hall\\\",\\\"sourceRevision\\\":0,\\\"point\\\":[2754,11,-310]},\\\"review\\\":{\\\"id\\\":\\\"civ_3_-1_municipal-records\\\",\\\"label\\\":\\\"Municipal Records\\\",\\\"sourceRevision\\\":0,\\\"point\\\":[2747,11,-323]}}\",\"receipts\":[{\"revision\":1,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"adventure:quest:accept\",\"attemptId\":\"discovery:quest:council-record-1467945716-3--1\",\"expectedRevision\":0,\"sourceRevision\":\"0\",\"evidence\":\"{\\\"id\\\":\\\"civ_3_-1_municipal-records\\\",\\\"label\\\":\\\"Municipal Records\\\",\\\"sourceRevision\\\":0,\\\"point\\\":[2747,11,-323]}\"},\"claim\":\"discovery:quest:council-record-1467945716-3--1\",\"outcome\":\"{\\\"lesson\\\":\\\"discovery:quest:council-record-1467945716-3--1\\\",\\\"visit\\\":{\\\"id\\\":\\\"civ_3_-1_municipal-records\\\",\\\"label\\\":\\\"Municipal Records\\\",\\\"sourceRevision\\\":0,\\\"point\\\":[2747,11,-323]},\\\"source\\\":\\\"adventure:quest:accept\\\"}\"},{\"revision\":2,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"adventure:civic:register\",\"attemptId\":\"civ_3_-1_council-hall\",\"expectedRevision\":1,\"sourceRevision\":\"0\",\"evidence\":\"{\\\"id\\\":\\\"civ_3_-1_council-hall\\\",\\\"label\\\":\\\"Council Hall\\\",\\\"sourceRevision\\\":0,\\\"point\\\":[2754,11,-310]}\"},\"claim\":\"civ_3_-1_council-hall\",\"outcome\":\"{\\\"lesson\\\":\\\"discovery:quest:council-record-1467945716-3--1\\\",\\\"visit\\\":{\\\"id\\\":\\\"civ_3_-1_council-hall\\\",\\\"label\\\":\\\"Council Hall\\\",\\\"sourceRevision\\\":0,\\\"point\\\":[2754,11,-310]},\\\"source\\\":\\\"adventure:civic:register\\\"}\"},{\"revision\":3,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"adventure:quest:complete\",\"attemptId\":\"discovery:quest:council-record-1467945716-3--1:complete\",\"expectedRevision\":2,\"sourceRevision\":\"0\",\"evidence\":\"{\\\"id\\\":\\\"civ_3_-1_municipal-records\\\",\\\"label\\\":\\\"Municipal Records\\\",\\\"sourceRevision\\\":0,\\\"point\\\":[2747,11,-323]}\"},\"claim\":\"discovery:quest:council-record-1467945716-3--1:complete\",\"outcome\":\"{\\\"lesson\\\":\\\"discovery:quest:council-record-1467945716-3--1\\\",\\\"visit\\\":{\\\"id\\\":\\\"civ_3_-1_municipal-records\\\",\\\"label\\\":\\\"Municipal Records\\\",\\\"sourceRevision\\\":0,\\\"point\\\":[2747,11,-323]},\\\"source\\\":\\\"adventure:quest:complete\\\"}\"}]}",
+    "completion": "completed",
+    "worldExact": true,
+    "offline": true,
+    "actor": "civ:surface-v1:1467945716:3:-1:civic-hall:clerk",
+    "placementRevision": 1,
+    "coldReceiptBytesExact": true
+  }
+}

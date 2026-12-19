@@ -1,0 +1,88 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1467945716,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1467945716:3:-1",
+    "classification": "city",
+    "biome": "desert",
+    "center": [
+      2719,
+      8,
+      -333
+    ],
+    "radius": 48,
+    "minY": 5,
+    "maxY": 10,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      260,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "archiveReads": 0,
+  "transferReads": 1,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r2:temple:desert:medium:02",
+      "sourceVersion": "350ea907c5ed8b8e60abae43b6dd9b18dc012f84f37faaeec31232e1d89306db",
+      "role": "religion",
+      "state": "exception",
+      "centers": 16,
+      "attempts": 7,
+      "indexedRefusals": 1,
+      "refusals": {
+        "road": 2,
+        "unconnected-plot": 3,
+        "plot-surface": 1
+      },
+      "mountedRefusals": [
+        {
+          "origin": [
+            2736,
+            10,
+            -328
+          ],
+          "type": "Error",
+          "reason": "Pack 3 physical chunk GPU budget exceeded"
+        },
+        {
+          "origin": [
+            2735,
+            10,
+            -327
+          ],
+          "type": "Error",
+          "reason": "Pack 3 physical chunk GPU budget exceeded"
+        },
+        {
+          "origin": [
+            2735,
+            10,
+            -328
+          ],
+          "type": "Error",
+          "reason": "Pack 3 physical chunk GPU budget exceeded"
+        },
+        {
+          "origin": [
+            2737,
+            10,
+            -328
+          ],
+          "type": "Error",
+          "reason": "Pack 3 physical chunk GPU budget exceeded"
+        }
+      ]
+    }
+  ],
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 15078
+}

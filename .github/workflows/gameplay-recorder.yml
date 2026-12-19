@@ -1,4 +1,4 @@
-name: Gameplay Recorder 10-second genuine WebGL2 acceptance
+name: Gameplay Recorder genuine WebGL2 acceptance
 on:
   pull_request:
     paths:
@@ -9,8 +9,18 @@ on:
       - 'sw-m5.js'
       - 'tests/gameplay-recorder.test.mjs'
       - 'tests/gameplay-recorder-browser.mjs'
+      - 'tests/helpers/gameplay-recorder-canvas-readback.mjs'
       - '.github/workflows/gameplay-recorder.yml'
   workflow_dispatch:
+    inputs:
+      trace_startup:
+        description: 'Capture Chromium frame delivery and encoder startup diagnostics'
+        type: boolean
+        default: false
+      trace_graphics_startup:
+        description: 'Include GPU and graphics timeline events in the Recorder startup trace'
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -39,7 +49,10 @@ jobs:
           sudo apt-get install -y --no-install-recommends ffmpeg
           ffprobe -version
           ffmpeg -version
-      - name: Real WebGL2 three and ten-second video capture
+      - name: Real WebGL2 manual-stop and automatic-stop video capture
+        env:
+          RECORDER_TRACE_STARTUP: ${{ inputs.trace_startup && '1' || '0' }}
+          RECORDER_TRACE_GRAPHICS_STARTUP: ${{ inputs.trace_graphics_startup && '1' || '0' }}
         run: |
           python3 -m http.server 4173 >/tmp/mythwrought-recorder.log 2>&1 &
           node tests/gameplay-recorder-browser.mjs

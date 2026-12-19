@@ -1,0 +1,107 @@
+{
+  "visualApproval": true,
+  "scope": {
+    "seed": 1467945716,
+    "site": "civ:surface-v1:1467945716:3:-1",
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "paidReportSha256": "37928c5690a9e3bb94026d1ecfdfe4b7015534c29f3a261721a944ffd8277823",
+  "terrain": [
+    {
+      "reportPath": "../../verified-canonical/docs/developer-checkpoints/evidence/2026-12-14/original-desert-large-shops-v1237-first-authored-turns-native.json",
+      "placementPath": "../../verified-canonical/docs/developer-checkpoints/evidence/2026-12-14/original-desert-large-shops-v1237-first-authored-turns-native.json.r2-bookshop-desert-large-03.stage.json.gz",
+      "pavingPath": "../../verified-canonical/docs/developer-checkpoints/evidence/2026-12-15/business-v1283-duneleaf-primary-paving.stage.json.gz"
+    },
+    {
+      "reportPath": "../../verified-canonical/docs/developer-checkpoints/evidence/2026-12-14/original-desert-large-shops-v1237-independent-authored-turns-native.json",
+      "placementPath": "../../verified-canonical/docs/developer-checkpoints/evidence/2026-12-14/original-desert-large-shops-v1237-independent-authored-turns-native.json.r2-bookshop-desert-large-03.stage.json.gz",
+      "pavingPath": "duneleaf-independent-paving.stage.json.gz"
+    }
+  ],
+  "reviewerDecision": "The two grounded south images together show the frontage, original door openings and stone-supported return. The north pair shows the stepped rear and recessed return. The lower front plinth is partly hidden by natural terrain. The earlier authenticated sill view and stock traversal verify the actual doorway opening, and both native sites preserve the exact authored structure and support. The exact counter is visible in the earlier geometry capture. The three new original Pack 5 fixtures are visible in separate grounded views. The two authored matching shelf meshes are distinguished by their verified cells and identities. This decision applies to the exact Desert City source at its authored turn 2.",
+  "visual": {
+    "required": [
+      "frontage",
+      "rear",
+      "entrance",
+      "original-fittings"
+    ],
+    "views": [
+      {
+        "id": "south-complement-1",
+        "coverage": [
+          "frontage",
+          "entrance"
+        ],
+        "reportPath": "duneleaf-paid-optics.json",
+        "reportSha256": "e8e8c08e846044386e3ec1112c1002bd2f0217777d179d34147d4fae9390dc5e",
+        "screenshotFile": "duneleaf-paid-optics.json.south-complement-1.png",
+        "screenshotSha256": "06e5ed0b023adf9781f0aa5a8bfbdb5d2e17fc488c8c619397e3f2460fbe3e93"
+      },
+      {
+        "id": "south-complement-2",
+        "coverage": [
+          "frontage",
+          "entrance"
+        ],
+        "reportPath": "duneleaf-paid-optics.json",
+        "reportSha256": "e8e8c08e846044386e3ec1112c1002bd2f0217777d179d34147d4fae9390dc5e",
+        "screenshotFile": "duneleaf-paid-optics.json.south-complement-2.png",
+        "screenshotSha256": "c047af854cd9ddfea2a6eee5a3cc89808489d8ea39c8164c2d6ed61e843502a8"
+      },
+      {
+        "id": "north-complement-1",
+        "coverage": [
+          "rear"
+        ],
+        "reportPath": "duneleaf-paid-optics.json",
+        "reportSha256": "e8e8c08e846044386e3ec1112c1002bd2f0217777d179d34147d4fae9390dc5e",
+        "screenshotFile": "duneleaf-paid-optics.json.north-complement-1.png",
+        "screenshotSha256": "6948eebb9480619638b046b6bf4f1649d8863e3ca9f932c106ce67ac7fcdf43f"
+      },
+      {
+        "id": "north-complement-2",
+        "coverage": [
+          "rear"
+        ],
+        "reportPath": "duneleaf-paid-optics.json",
+        "reportSha256": "e8e8c08e846044386e3ec1112c1002bd2f0217777d179d34147d4fae9390dc5e",
+        "screenshotFile": "duneleaf-paid-optics.json.north-complement-2.png",
+        "screenshotSha256": "350ef76e8142f9653af2a706b8384b3332b23d28c07def74cfdb223662a8f4be"
+      },
+      {
+        "id": "desert-maps-display",
+        "coverage": [
+          "original-fittings"
+        ],
+        "reportPath": "duneleaf-paid-optics.json",
+        "reportSha256": "e8e8c08e846044386e3ec1112c1002bd2f0217777d179d34147d4fae9390dc5e",
+        "screenshotFile": "duneleaf-paid-optics.json.desert-maps-display.png",
+        "screenshotSha256": "3766c74d44edd90cca16ff5e2069a52678d67bc07e4ff3226f531a8a4eb74baf"
+      },
+      {
+        "id": "travel-shelf",
+        "coverage": [
+          "original-fittings"
+        ],
+        "reportPath": "duneleaf-paid-optics.json",
+        "reportSha256": "e8e8c08e846044386e3ec1112c1002bd2f0217777d179d34147d4fae9390dc5e",
+        "screenshotFile": "duneleaf-paid-optics.json.travel-shelf.png",
+        "screenshotSha256": "e085d8dac0bbf7f00cf779564a3e900da1aa51599029fc2ce5ba360b275b056e"
+      },
+      {
+        "id": "completed-binding-shelf",
+        "coverage": [
+          "original-fittings"
+        ],
+        "reportPath": "duneleaf-paid-optics.json",
+        "reportSha256": "e8e8c08e846044386e3ec1112c1002bd2f0217777d179d34147d4fae9390dc5e",
+        "screenshotFile": "duneleaf-paid-optics.json.completed-binding-shelf.png",
+        "screenshotSha256": "522723c8718151c6704e47b89ff41a11cf2ed96c1f12043402d41ed06fe337b4"
+      }
+    ],
+    "complementaryEarlierEvidence": "business-v1283-duneleaf-installed-geometry.tar.gz",
+    "originalCounterSha256": "80734690ee6c7f68d490398fb09d88dcbc4e6c0b9ed27018e1f5ce0402e3d8b6",
+    "originalSillSha256": "bd2f8ee07ca5276687f4de24b391a4aeb9520bc87810ba314149a51b7f9c5918"
+  }
+}

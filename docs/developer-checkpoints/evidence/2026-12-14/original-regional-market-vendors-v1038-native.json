@@ -1,0 +1,1649 @@
+{
+  "scope": "Native source and original circulation of R2 service buildings",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "originalIndexSha256": "d5d44171a3edef432b8e5251467eaa7170f20edadde04fc189f3d63e9176fd86",
+  "available": 7,
+  "checked": 7,
+  "geometryReads": 7,
+  "workdayRole": "market-square",
+  "workdays": 7,
+  "nativeCompatible": 7,
+  "exceptions": {},
+  "milliseconds": 10664,
+  "results": [
+    {
+      "canonicalId": "r2:market-square:enchanted-forest:small:03",
+      "sourceVersion": "541ed1eab60457798e67aaf09781937bd0f6f2787623cc12618181cbe992a077",
+      "biome": "enchanted-forest",
+      "category": "market-square",
+      "size": "small",
+      "producer": {
+        "path": "src/building-pool/unified/workshops-and-markets.mjs",
+        "blob": "6a74e050370d1668c1e8ababf06d510811702369"
+      },
+      "originalWitness": {
+        "file": "qualification/workshops-and-markets-native.json",
+        "digest": "46c48106fd362085dc9a5c187c3a2349e4a81563061909b6f7588ee4e98a9f55",
+        "snapshot": "ab6ecf0453203f333e422855178bf3d3994241ae268b9f5fa53d1377b5381516"
+      },
+      "payloadSha256": "541ed1eab60457798e67aaf09781937bd0f6f2787623cc12618181cbe992a077",
+      "nativeSnapshot": "f47e4544d7e92bcf00fba6481c118a57dd584720287e9ad9af5e424894240ee9",
+      "intrinsic": {
+        "turns": 1,
+        "dimensions": [
+          38,
+          13,
+          35
+        ],
+        "entrances": 2,
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 644,
+          "routeEdgesTested": 644,
+          "clearRouteEdges": 643
+        },
+        "targets": [
+          {
+            "name": "North arrival arcade",
+            "local": [
+              12,
+              2,
+              8
+            ]
+          },
+          {
+            "name": "Open moss court",
+            "local": [
+              18,
+              2,
+              18
+            ]
+          },
+          {
+            "name": "West covered stands",
+            "local": [
+              6,
+              2,
+              22
+            ]
+          },
+          {
+            "name": "East covered stands",
+            "local": [
+              31,
+              2,
+              20
+            ]
+          },
+          {
+            "name": "South stocking shed",
+            "local": [
+              19,
+              2,
+              28
+            ]
+          }
+        ]
+      },
+      "workday": {
+        "appearance": "aw:seed-trader",
+        "visitor": {
+          "name": "East covered stands",
+          "cell": [
+            31,
+            2,
+            20
+          ],
+          "floor": 4
+        },
+        "staff": {
+          "name": "South stocking shed",
+          "cell": [
+            19,
+            2,
+            28
+          ]
+        },
+        "station": [
+          31,
+          2,
+          21
+        ],
+        "route": [
+          [
+            6.5,
+            2,
+            19.5
+          ],
+          [
+            6.5,
+            2,
+            20.5
+          ],
+          [
+            6.5,
+            2,
+            21.5
+          ],
+          [
+            6.5,
+            2,
+            22.5
+          ],
+          [
+            6.5,
+            2,
+            23.5
+          ],
+          [
+            6.5,
+            2,
+            24.5
+          ],
+          [
+            6.5,
+            2,
+            25.5
+          ],
+          [
+            6.5,
+            2,
+            26.5
+          ],
+          [
+            7.5,
+            2,
+            26.5
+          ],
+          [
+            7.5,
+            2,
+            27.5
+          ],
+          [
+            7.5,
+            2,
+            28.5
+          ],
+          [
+            7.5,
+            2,
+            29.5
+          ],
+          [
+            7.5,
+            2,
+            30.5
+          ],
+          [
+            7.5,
+            2,
+            31.5
+          ],
+          [
+            8.5,
+            2,
+            31.5
+          ],
+          [
+            9.5,
+            2,
+            31.5
+          ],
+          [
+            10.5,
+            2,
+            31.5
+          ],
+          [
+            11.5,
+            2,
+            31.5
+          ],
+          [
+            12.5,
+            2,
+            31.5
+          ],
+          [
+            13.5,
+            2,
+            31.5
+          ]
+        ],
+        "verifiedMovementTicks": [
+          622,
+          622
+        ]
+      },
+      "marketStalls": [],
+      "state": "native-compatible"
+    },
+    {
+      "canonicalId": "r2:market-square:snow:small:04",
+      "sourceVersion": "97246ac95611986b24c16f94ead61bf35d985f673b13522befd4eea1478c7b44",
+      "biome": "snow",
+      "category": "market-square",
+      "size": "small",
+      "producer": {
+        "path": "src/building-pool/unified/workshops-and-markets.mjs",
+        "blob": "6a74e050370d1668c1e8ababf06d510811702369"
+      },
+      "originalWitness": {
+        "file": "qualification/workshops-and-markets-native.json",
+        "digest": "46c48106fd362085dc9a5c187c3a2349e4a81563061909b6f7588ee4e98a9f55",
+        "snapshot": "24205ccb1e2262b88e933ad14b871a1ae6eea72325cd14ff5ec05dcdc5561759"
+      },
+      "payloadSha256": "97246ac95611986b24c16f94ead61bf35d985f673b13522befd4eea1478c7b44",
+      "nativeSnapshot": "145ab0a81d57e86c3d43ad742ca2352eb8f9572aa95dd02c26a952d0db864481",
+      "intrinsic": {
+        "turns": 3,
+        "dimensions": [
+          36,
+          13,
+          35
+        ],
+        "entrances": 2,
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 571,
+          "routeEdgesTested": 571,
+          "clearRouteEdges": 570
+        },
+        "targets": [
+          {
+            "name": "Winter entrance gallery",
+            "local": [
+              26,
+              2,
+              9
+            ]
+          },
+          {
+            "name": "Central snow court",
+            "local": [
+              19,
+              2,
+              19
+            ]
+          },
+          {
+            "name": "West sheltered stalls",
+            "local": [
+              8,
+              2,
+              22
+            ]
+          },
+          {
+            "name": "Southeast sheltered stalls",
+            "local": [
+              27,
+              2,
+              29
+            ]
+          },
+          {
+            "name": "Southwest reserve store",
+            "local": [
+              8,
+              2,
+              28
+            ]
+          }
+        ]
+      },
+      "workday": {
+        "appearance": "aw:seed-trader",
+        "visitor": {
+          "name": "Southeast sheltered stalls",
+          "cell": [
+            27,
+            2,
+            29
+          ],
+          "floor": 4
+        },
+        "staff": {
+          "name": "Southwest reserve store",
+          "cell": [
+            8,
+            2,
+            28
+          ]
+        },
+        "station": [
+          27,
+          2,
+          28
+        ],
+        "route": [
+          [
+            28.5,
+            2,
+            27.5
+          ],
+          [
+            28.5,
+            2,
+            28.5
+          ],
+          [
+            27.5,
+            2,
+            28.5
+          ],
+          [
+            26.5,
+            2,
+            28.5
+          ],
+          [
+            25.5,
+            2,
+            28.5
+          ],
+          [
+            25.5,
+            2,
+            27.5
+          ],
+          [
+            25.5,
+            2,
+            26.5
+          ],
+          [
+            25.5,
+            2,
+            25.5
+          ],
+          [
+            25.5,
+            2,
+            24.5
+          ],
+          [
+            24.5,
+            2,
+            24.5
+          ],
+          [
+            23.5,
+            2,
+            24.5
+          ],
+          [
+            22.5,
+            2,
+            24.5
+          ],
+          [
+            21.5,
+            2,
+            24.5
+          ],
+          [
+            20.5,
+            2,
+            24.5
+          ],
+          [
+            20.5,
+            2,
+            23.5
+          ],
+          [
+            20.5,
+            2,
+            22.5
+          ],
+          [
+            20.5,
+            2,
+            21.5
+          ],
+          [
+            20.5,
+            2,
+            20.5
+          ],
+          [
+            20.5,
+            2,
+            19.5
+          ],
+          [
+            20.5,
+            2,
+            18.5
+          ],
+          [
+            20.5,
+            2,
+            17.5
+          ],
+          [
+            20.5,
+            2,
+            16.5
+          ],
+          [
+            20.5,
+            2,
+            15.5
+          ],
+          [
+            20.5,
+            2,
+            14.5
+          ],
+          [
+            20.5,
+            2,
+            13.5
+          ],
+          [
+            20.5,
+            2,
+            12.5
+          ],
+          [
+            21.5,
+            2,
+            12.5
+          ],
+          [
+            22.5,
+            2,
+            12.5
+          ],
+          [
+            22.5,
+            2,
+            11.5
+          ],
+          [
+            23.5,
+            2,
+            11.5
+          ],
+          [
+            24.5,
+            2,
+            11.5
+          ],
+          [
+            25.5,
+            2,
+            11.5
+          ],
+          [
+            25.5,
+            2,
+            10.5
+          ],
+          [
+            25.5,
+            2,
+            9.5
+          ],
+          [
+            26.5,
+            2,
+            9.5
+          ],
+          [
+            27.5,
+            2,
+            9.5
+          ],
+          [
+            28.5,
+            2,
+            9.5
+          ],
+          [
+            28.5,
+            2,
+            8.5
+          ]
+        ],
+        "verifiedMovementTicks": [
+          1198,
+          1198
+        ]
+      },
+      "marketStalls": [],
+      "state": "native-compatible"
+    },
+    {
+      "canonicalId": "r2:market-square:desert:large:03",
+      "sourceVersion": "13aaea4fa2acf070720c84cdbad9f95ea3ecc95bbdf93cfc126329a8179875e2",
+      "biome": "desert",
+      "category": "market-square",
+      "size": "large",
+      "producer": {
+        "path": "src/building-pool/unified/regional-markets.mjs",
+        "blob": "7723a32fe612f834554381792f486389b751cc14"
+      },
+      "originalWitness": {
+        "file": "qualification/regional-markets-native.json",
+        "digest": "596374a83be926a859063a210f39d37f477f0d6bff87f56b606985f5b75ce783",
+        "snapshot": "e7d4f68d2423594dab4b4c929de8b9cf8ab3691a7faffd95e4a12d70db037bef"
+      },
+      "payloadSha256": "13aaea4fa2acf070720c84cdbad9f95ea3ecc95bbdf93cfc126329a8179875e2",
+      "nativeSnapshot": "e44da3b09aaafa5fb3752571fd0e525f7687abf8b2b9c81d1f17c26dbd085482",
+      "intrinsic": {
+        "turns": 1,
+        "dimensions": [
+          45,
+          13,
+          39
+        ],
+        "entrances": 2,
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 840,
+          "routeEdgesTested": 840,
+          "clearRouteEdges": 839
+        },
+        "targets": [
+          {
+            "name": "North caravan gates",
+            "local": [
+              14,
+              2,
+              9
+            ]
+          },
+          {
+            "name": "Open caravan square",
+            "local": [
+              20,
+              2,
+              21
+            ]
+          },
+          {
+            "name": "Western shaded stalls",
+            "local": [
+              8,
+              2,
+              24
+            ]
+          },
+          {
+            "name": "Eastern shaded stalls",
+            "local": [
+              37,
+              2,
+              22
+            ]
+          },
+          {
+            "name": "Southern loading pavilion",
+            "local": [
+              26,
+              2,
+              32
+            ]
+          }
+        ]
+      },
+      "workday": {
+        "appearance": "aw:seed-trader",
+        "visitor": {
+          "name": "Eastern shaded stalls",
+          "cell": [
+            37,
+            2,
+            22
+          ],
+          "floor": 4
+        },
+        "staff": {
+          "name": "Southern loading pavilion",
+          "cell": [
+            26,
+            2,
+            32
+          ]
+        },
+        "station": [
+          37,
+          2,
+          21
+        ],
+        "route": [
+          [
+            6.5,
+            2,
+            26.5
+          ],
+          [
+            6.5,
+            2,
+            27.5
+          ],
+          [
+            6.5,
+            2,
+            28.5
+          ],
+          [
+            7.5,
+            2,
+            28.5
+          ],
+          [
+            8.5,
+            2,
+            28.5
+          ],
+          [
+            9.5,
+            2,
+            28.5
+          ],
+          [
+            10.5,
+            2,
+            28.5
+          ],
+          [
+            11.5,
+            2,
+            28.5
+          ],
+          [
+            12.5,
+            2,
+            28.5
+          ],
+          [
+            12.5,
+            2,
+            29.5
+          ],
+          [
+            13.5,
+            2,
+            29.5
+          ],
+          [
+            14.5,
+            2,
+            29.5
+          ],
+          [
+            15.5,
+            2,
+            29.5
+          ],
+          [
+            16.5,
+            2,
+            29.5
+          ],
+          [
+            17.5,
+            2,
+            29.5
+          ],
+          [
+            18.5,
+            2,
+            29.5
+          ],
+          [
+            19.5,
+            2,
+            29.5
+          ],
+          [
+            20.5,
+            2,
+            29.5
+          ],
+          [
+            20.5,
+            2,
+            30.5
+          ],
+          [
+            20.5,
+            2,
+            31.5
+          ],
+          [
+            20.5,
+            2,
+            32.5
+          ],
+          [
+            20.5,
+            2,
+            33.5
+          ],
+          [
+            20.5,
+            2,
+            34.5
+          ],
+          [
+            20.5,
+            2,
+            35.5
+          ],
+          [
+            20.5,
+            2,
+            36.5
+          ],
+          [
+            19.5,
+            2,
+            36.5
+          ],
+          [
+            18.5,
+            2,
+            36.5
+          ],
+          [
+            18.5,
+            2,
+            37.5
+          ],
+          [
+            17.5,
+            2,
+            37.5
+          ]
+        ],
+        "verifiedMovementTicks": [
+          910,
+          908
+        ]
+      },
+      "marketStalls": [],
+      "state": "native-compatible"
+    },
+    {
+      "canonicalId": "r2:market-square:desert:medium:04",
+      "sourceVersion": "24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38",
+      "biome": "desert",
+      "category": "market-square",
+      "size": "medium",
+      "producer": {
+        "path": "src/building-pool/unified/regional-markets.mjs",
+        "blob": "7723a32fe612f834554381792f486389b751cc14"
+      },
+      "originalWitness": {
+        "file": "qualification/regional-markets-native.json",
+        "digest": "596374a83be926a859063a210f39d37f477f0d6bff87f56b606985f5b75ce783",
+        "snapshot": "09bd36a55e07eb2288b3fa37d5822ce13f725023b8e17f35a012462f7622ed5c"
+      },
+      "payloadSha256": "24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38",
+      "nativeSnapshot": "05311fda8a559e155f12a591ff34e60fee41820d9b050cc00e57131581ad9f5d",
+      "intrinsic": {
+        "turns": 2,
+        "dimensions": [
+          38,
+          13,
+          34
+        ],
+        "entrances": 2,
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 593,
+          "routeEdgesTested": 593,
+          "clearRouteEdges": 592
+        },
+        "targets": [
+          {
+            "name": "Off-center arrival arcade",
+            "local": [
+              28,
+              2,
+              8
+            ]
+          },
+          {
+            "name": "Low red court",
+            "local": [
+              18,
+              2,
+              18
+            ]
+          },
+          {
+            "name": "West spice stalls",
+            "local": [
+              7,
+              2,
+              23
+            ]
+          },
+          {
+            "name": "Rear produce hall",
+            "local": [
+              27,
+              2,
+              28
+            ]
+          }
+        ]
+      },
+      "workday": {
+        "appearance": "aw:seed-trader",
+        "visitor": {
+          "name": "West spice stalls",
+          "cell": [
+            7,
+            2,
+            23
+          ],
+          "floor": 4
+        },
+        "staff": {
+          "name": "Rear produce hall",
+          "cell": [
+            27,
+            2,
+            28
+          ]
+        },
+        "station": [
+          7,
+          2,
+          22
+        ],
+        "route": [
+          [
+            10.5,
+            2,
+            5.5
+          ],
+          [
+            11.5,
+            2,
+            5.5
+          ],
+          [
+            12.5,
+            2,
+            5.5
+          ],
+          [
+            12.5,
+            2,
+            6.5
+          ],
+          [
+            12.5,
+            2,
+            7.5
+          ],
+          [
+            13.5,
+            2,
+            7.5
+          ],
+          [
+            14.5,
+            2,
+            7.5
+          ],
+          [
+            15.5,
+            2,
+            7.5
+          ],
+          [
+            16.5,
+            2,
+            7.5
+          ],
+          [
+            17.5,
+            2,
+            7.5
+          ],
+          [
+            17.5,
+            2,
+            8.5
+          ],
+          [
+            17.5,
+            2,
+            9.5
+          ],
+          [
+            17.5,
+            2,
+            10.5
+          ],
+          [
+            18.5,
+            2,
+            10.5
+          ],
+          [
+            19.5,
+            2,
+            10.5
+          ],
+          [
+            20.5,
+            2,
+            10.5
+          ],
+          [
+            21.5,
+            2,
+            10.5
+          ],
+          [
+            22.5,
+            2,
+            10.5
+          ],
+          [
+            23.5,
+            2,
+            10.5
+          ],
+          [
+            24.5,
+            2,
+            10.5
+          ],
+          [
+            25.5,
+            2,
+            10.5
+          ],
+          [
+            25.5,
+            2,
+            11.5
+          ],
+          [
+            25.5,
+            2,
+            12.5
+          ],
+          [
+            25.5,
+            2,
+            13.5
+          ],
+          [
+            25.5,
+            2,
+            14.5
+          ],
+          [
+            26.5,
+            2,
+            14.5
+          ],
+          [
+            27.5,
+            2,
+            14.5
+          ],
+          [
+            28.5,
+            2,
+            14.5
+          ],
+          [
+            29.5,
+            2,
+            14.5
+          ],
+          [
+            30.5,
+            2,
+            14.5
+          ],
+          [
+            30.5,
+            2,
+            13.5
+          ],
+          [
+            30.5,
+            2,
+            12.5
+          ],
+          [
+            30.5,
+            2,
+            11.5
+          ]
+        ],
+        "verifiedMovementTicks": [
+          1042,
+          1042
+        ]
+      },
+      "marketStalls": [],
+      "state": "native-compatible"
+    },
+    {
+      "canonicalId": "r2:market-square:snow:large:02",
+      "sourceVersion": "a145dd61d3e10a478f535be6d22df6f7cb598bfd2cfcbdab1a629b8d75235abf",
+      "biome": "snow",
+      "category": "market-square",
+      "size": "large",
+      "producer": {
+        "path": "src/building-pool/unified/regional-markets.mjs",
+        "blob": "7723a32fe612f834554381792f486389b751cc14"
+      },
+      "originalWitness": {
+        "file": "qualification/regional-markets-native.json",
+        "digest": "596374a83be926a859063a210f39d37f477f0d6bff87f56b606985f5b75ce783",
+        "snapshot": "6ae66e8cf6b453b2e44139c69736313ce408298f184aebfe15299c83058b495b"
+      },
+      "payloadSha256": "a145dd61d3e10a478f535be6d22df6f7cb598bfd2cfcbdab1a629b8d75235abf",
+      "nativeSnapshot": "3cc2e973a414b4c92faa2c0204d5eeea4d0b40dd41dca3a21ffe35c3fe75160d",
+      "intrinsic": {
+        "turns": 3,
+        "dimensions": [
+          45,
+          13,
+          38
+        ],
+        "entrances": 2,
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 855,
+          "routeEdgesTested": 855,
+          "clearRouteEdges": 854
+        },
+        "targets": [
+          {
+            "name": "North warming arcade",
+            "local": [
+              17,
+              2,
+              9
+            ]
+          },
+          {
+            "name": "Central winter square",
+            "local": [
+              23,
+              2,
+              20
+            ]
+          },
+          {
+            "name": "West winter stalls",
+            "local": [
+              7,
+              2,
+              23
+            ]
+          },
+          {
+            "name": "East winter stalls",
+            "local": [
+              37,
+              2,
+              23
+            ]
+          },
+          {
+            "name": "South covered stock room",
+            "local": [
+              25,
+              2,
+              31
+            ]
+          }
+        ]
+      },
+      "workday": {
+        "appearance": "aw:seed-trader",
+        "visitor": {
+          "name": "East winter stalls",
+          "cell": [
+            37,
+            2,
+            23
+          ],
+          "floor": 4
+        },
+        "staff": {
+          "name": "South covered stock room",
+          "cell": [
+            25,
+            2,
+            31
+          ]
+        },
+        "station": [
+          37,
+          2,
+          24
+        ],
+        "route": [
+          [
+            31.5,
+            2,
+            19.5
+          ],
+          [
+            31.5,
+            2,
+            18.5
+          ],
+          [
+            30.5,
+            2,
+            18.5
+          ],
+          [
+            30.5,
+            2,
+            17.5
+          ],
+          [
+            30.5,
+            2,
+            16.5
+          ],
+          [
+            30.5,
+            2,
+            15.5
+          ],
+          [
+            30.5,
+            2,
+            14.5
+          ],
+          [
+            30.5,
+            2,
+            13.5
+          ],
+          [
+            30.5,
+            2,
+            12.5
+          ],
+          [
+            30.5,
+            2,
+            11.5
+          ],
+          [
+            30.5,
+            2,
+            10.5
+          ],
+          [
+            30.5,
+            2,
+            9.5
+          ],
+          [
+            29.5,
+            2,
+            9.5
+          ],
+          [
+            28.5,
+            2,
+            9.5
+          ],
+          [
+            27.5,
+            2,
+            9.5
+          ],
+          [
+            27.5,
+            2,
+            8.5
+          ],
+          [
+            27.5,
+            2,
+            7.5
+          ],
+          [
+            26.5,
+            2,
+            7.5
+          ],
+          [
+            25.5,
+            2,
+            7.5
+          ],
+          [
+            24.5,
+            2,
+            7.5
+          ]
+        ],
+        "verifiedMovementTicks": [
+          614,
+          614
+        ]
+      },
+      "marketStalls": [],
+      "state": "native-compatible"
+    },
+    {
+      "canonicalId": "r2:market-square:snow:medium:03",
+      "sourceVersion": "acef2bdb3b446549fa3998011189e14d7066c43c59b81e81fedb62169f8d572e",
+      "biome": "snow",
+      "category": "market-square",
+      "size": "medium",
+      "producer": {
+        "path": "src/building-pool/unified/regional-markets.mjs",
+        "blob": "7723a32fe612f834554381792f486389b751cc14"
+      },
+      "originalWitness": {
+        "file": "qualification/regional-markets-native.json",
+        "digest": "596374a83be926a859063a210f39d37f477f0d6bff87f56b606985f5b75ce783",
+        "snapshot": "9825dab397c601835de0f129b1c1db7316e677399fd8ae8b4796728ad5d4f727"
+      },
+      "payloadSha256": "acef2bdb3b446549fa3998011189e14d7066c43c59b81e81fedb62169f8d572e",
+      "nativeSnapshot": "7efd565e214141685b4b32d6bc0b118513bf7307cf0afc950af3c4e22b5a413b",
+      "intrinsic": {
+        "turns": 3,
+        "dimensions": [
+          37,
+          13,
+          35
+        ],
+        "entrances": 2,
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 568,
+          "routeEdgesTested": 568,
+          "clearRouteEdges": 567
+        },
+        "targets": [
+          {
+            "name": "North snow gallery",
+            "local": [
+              13,
+              2,
+              8
+            ]
+          },
+          {
+            "name": "Fully roofed market square",
+            "local": [
+              18,
+              2,
+              20
+            ]
+          },
+          {
+            "name": "West cloth stalls",
+            "local": [
+              8,
+              2,
+              23
+            ]
+          },
+          {
+            "name": "East produce stalls",
+            "local": [
+              30,
+              2,
+              22
+            ]
+          },
+          {
+            "name": "South reserve shed",
+            "local": [
+              21,
+              2,
+              29
+            ]
+          }
+        ]
+      },
+      "workday": {
+        "appearance": "aw:seed-trader",
+        "visitor": {
+          "name": "East produce stalls",
+          "cell": [
+            30,
+            2,
+            22
+          ],
+          "floor": 4
+        },
+        "staff": {
+          "name": "South reserve shed",
+          "cell": [
+            21,
+            2,
+            29
+          ]
+        },
+        "station": [
+          30,
+          2,
+          23
+        ],
+        "route": [
+          [
+            29.5,
+            2,
+            15.5
+          ],
+          [
+            29.5,
+            2,
+            14.5
+          ],
+          [
+            29.5,
+            2,
+            13.5
+          ],
+          [
+            29.5,
+            2,
+            12.5
+          ],
+          [
+            29.5,
+            2,
+            11.5
+          ],
+          [
+            28.5,
+            2,
+            11.5
+          ],
+          [
+            27.5,
+            2,
+            11.5
+          ],
+          [
+            27.5,
+            2,
+            10.5
+          ],
+          [
+            26.5,
+            2,
+            10.5
+          ],
+          [
+            26.5,
+            2,
+            9.5
+          ],
+          [
+            26.5,
+            2,
+            8.5
+          ],
+          [
+            26.5,
+            2,
+            7.5
+          ],
+          [
+            26.5,
+            2,
+            6.5
+          ],
+          [
+            25.5,
+            2,
+            6.5
+          ],
+          [
+            24.5,
+            2,
+            6.5
+          ],
+          [
+            23.5,
+            2,
+            6.5
+          ]
+        ],
+        "verifiedMovementTicks": [
+          482,
+          482
+        ]
+      },
+      "marketStalls": [],
+      "state": "native-compatible"
+    },
+    {
+      "canonicalId": "r2:market-square:temperate:large:04",
+      "sourceVersion": "069eccd89af991455fe0f6c986ef65eefa413645f45b0be46ab32a9138cfe915",
+      "biome": "temperate",
+      "category": "market-square",
+      "size": "large",
+      "producer": {
+        "path": "src/building-pool/unified/regional-markets.mjs",
+        "blob": "7723a32fe612f834554381792f486389b751cc14"
+      },
+      "originalWitness": {
+        "file": "qualification/regional-markets-native.json",
+        "digest": "596374a83be926a859063a210f39d37f477f0d6bff87f56b606985f5b75ce783",
+        "snapshot": "c681e7c48b9e852fb7ad4a6db7d6db23792050f468d0a3ea8222fa90880b6a6f"
+      },
+      "payloadSha256": "069eccd89af991455fe0f6c986ef65eefa413645f45b0be46ab32a9138cfe915",
+      "nativeSnapshot": "d368333280c85ab946d85761c55d97574cd2b7843b32b71a827c50f65ae36a1c",
+      "intrinsic": {
+        "turns": 0,
+        "dimensions": [
+          44,
+          13,
+          36
+        ],
+        "entrances": 2,
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 805,
+          "routeEdgesTested": 805,
+          "clearRouteEdges": 804
+        },
+        "targets": [
+          {
+            "name": "North public arcade",
+            "local": [
+              25,
+              2,
+              9
+            ]
+          },
+          {
+            "name": "Central open market court",
+            "local": [
+              22,
+              2,
+              20
+            ]
+          },
+          {
+            "name": "West millers wing",
+            "local": [
+              8,
+              2,
+              24
+            ]
+          },
+          {
+            "name": "East merchant arcade",
+            "local": [
+              36,
+              2,
+              25
+            ]
+          },
+          {
+            "name": "South covered stock arcade",
+            "local": [
+              20,
+              2,
+              30
+            ]
+          }
+        ]
+      },
+      "workday": {
+        "appearance": "aw:seed-trader",
+        "visitor": {
+          "name": "East merchant arcade",
+          "cell": [
+            36,
+            2,
+            25
+          ],
+          "floor": 4
+        },
+        "staff": {
+          "name": "South covered stock arcade",
+          "cell": [
+            20,
+            2,
+            30
+          ]
+        },
+        "station": [
+          36,
+          2,
+          26
+        ],
+        "route": [
+          [
+            20.5,
+            2,
+            30.5
+          ],
+          [
+            21.5,
+            2,
+            30.5
+          ],
+          [
+            22.5,
+            2,
+            30.5
+          ],
+          [
+            23.5,
+            2,
+            30.5
+          ],
+          [
+            24.5,
+            2,
+            30.5
+          ],
+          [
+            25.5,
+            2,
+            30.5
+          ],
+          [
+            25.5,
+            2,
+            29.5
+          ],
+          [
+            26.5,
+            2,
+            29.5
+          ],
+          [
+            27.5,
+            2,
+            29.5
+          ],
+          [
+            28.5,
+            2,
+            29.5
+          ],
+          [
+            29.5,
+            2,
+            29.5
+          ],
+          [
+            30.5,
+            2,
+            29.5
+          ],
+          [
+            31.5,
+            2,
+            29.5
+          ],
+          [
+            32.5,
+            2,
+            29.5
+          ],
+          [
+            33.5,
+            2,
+            29.5
+          ],
+          [
+            34.5,
+            2,
+            29.5
+          ],
+          [
+            35.5,
+            2,
+            29.5
+          ],
+          [
+            36.5,
+            2,
+            29.5
+          ],
+          [
+            36.5,
+            2,
+            28.5
+          ],
+          [
+            36.5,
+            2,
+            27.5
+          ],
+          [
+            36.5,
+            2,
+            26.5
+          ]
+        ],
+        "verifiedMovementTicks": [
+          654,
+          654
+        ]
+      },
+      "marketStalls": [],
+      "state": "native-compatible"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+✔ original seed179 M7 oasis drives real movement, and removal clears immersion (2001.766119ms)
+✔ actual upper placed water and sidecar replay use original world-height ownership (1.501107ms)
+✔ actual original staged ladder attachment, movement, then support removal (5.761788ms)
+✔ actual ladder top disengages without carrying ascent momentum (6.514467ms)
+✔ actual staged ladder all four rotations and resident-owner unload (39.265933ms)
+✔ actual scene residency removes ladder when its separate support owner unloads (8.302883ms)
+✔ a bounded player displacement cannot cross a wall between clear endpoints (8.674638ms)
+✔ full-body AABB rejects corners, head contact and foot contact (0.36263ms)
+✔ safe spawn finds a solid surface without embedding in edited terrain (98.725779ms)
+✔ standing ground remains stable for 300 frames (14.420116ms)
+✔ a falling hero never hovers above ground while within support probe distance (5.866668ms)
+✔ jump leaves ground, peaks and lands without tunneling (36.344175ms)
+✔ horizontal traversal stops at tall wall and slides along it (16.336242ms)
+✔ one-block step climbs with clear head and actual support (3.014292ms)
+✔ two-block wall and low ceiling cannot be climbed (15.486243ms)
+✔ walking off ledge falls; removing support block also falls (2.140703ms)
+✔ jump under low ceiling stops without penetrating (1.714923ms)
+✔ large frame is clamped; invalid time rejected (1.761155ms)
+✔ releasing movement input brings the hero to an immediate comfortable stop (1.29789ms)
+✔ frame rate maintains similar travel within tolerance (1.419554ms)
+✔ seeded terrain movement remains outside solids across chunk boundaries (158.394129ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3339.227649

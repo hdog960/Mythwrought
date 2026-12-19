@@ -1,0 +1,316 @@
+{
+  "scope": "Native controlled camera analysis and candidate for the exact original Sunharp entrance on the already used v1242 paid world. Installed optics and catalog decisions remain pending.",
+  "release": "20261214-consolidated-source-compatibility-rc1",
+  "manifestSha256": "84522b3ec9abecde4060ff74611f077f0f91789f5832ffa15b4d81ab74d9ffe7",
+  "fixture": "original-sunbreak-sunharp-copperfold-joint-native-stage.json.gz",
+  "pavedStageSha256": "38494c0a590a6b6b5aff8f46b77b933f17658d882866c73bbbebd98076bee39f",
+  "source": {
+    "canonicalId": "r1:bathhouse:desert:small:002",
+    "sourceVersion": "501559c83313776b1ab4a4bbac5b2468ba0e5a3a25b4869e56f8ae8e996141b4",
+    "origin": [
+      1198,
+      10,
+      4258
+    ],
+    "turns": 0
+  },
+  "threshold": {
+    "opening": [
+      1213,
+      11,
+      4259
+    ],
+    "solidSourceSupport": [
+      1213,
+      10,
+      4259
+    ],
+    "edgeTarget": [
+      1213.5,
+      10.99,
+      4258.99
+    ],
+    "lowestSampleHeights": [
+      11.015,
+      11.08
+    ],
+    "sampleX": [
+      1213.27,
+      1213.5,
+      1213.73
+    ]
+  },
+  "originalSourceRows": [
+    {
+      "y": 9,
+      "z": 4258,
+      "blocks": [
+        0,
+        3,
+        0
+      ],
+      "physical": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "y": 10,
+      "z": 4258,
+      "blocks": [
+        0,
+        0,
+        0
+      ],
+      "physical": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "y": 11,
+      "z": 4258,
+      "blocks": [
+        0,
+        0,
+        0
+      ],
+      "physical": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "y": 9,
+      "z": 4259,
+      "blocks": [
+        3,
+        3,
+        3
+      ],
+      "physical": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "y": 10,
+      "z": 4259,
+      "blocks": [
+        3,
+        3,
+        3
+      ],
+      "physical": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "y": 11,
+      "z": 4259,
+      "blocks": [
+        3,
+        0,
+        3
+      ],
+      "physical": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "y": 9,
+      "z": 4260,
+      "blocks": [
+        3,
+        3,
+        3
+      ],
+      "physical": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "y": 10,
+      "z": 4260,
+      "blocks": [
+        3,
+        3,
+        3
+      ],
+      "physical": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "y": 11,
+      "z": 4260,
+      "blocks": [
+        0,
+        0,
+        0
+      ],
+      "physical": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "prior": {
+    "stance": [
+      1217.5,
+      7.93017578125,
+      4252.5
+    ],
+    "source": "previous",
+    "aim": [
+      1213.5,
+      11.5,
+      4259.5
+    ],
+    "lower": 0,
+    "readablePaving": 0,
+    "road": [],
+    "clear": 12,
+    "obstructions": [
+      [
+        1213,
+        10,
+        4259
+      ],
+      [
+        1213,
+        10,
+        4259
+      ],
+      [
+        1213,
+        10,
+        4259
+      ],
+      [
+        1213,
+        10,
+        4259
+      ],
+      [
+        1213,
+        10,
+        4259
+      ],
+      [
+        1213,
+        10,
+        4259
+      ]
+    ],
+    "thresholdEdge": true,
+    "actualElevation": 7.93017578125,
+    "distance": 8.06225774829855,
+    "cameraAimFromInstalledPlan": [
+      1213.5,
+      11.8,
+      4259.5
+    ],
+    "imageSha256": "f7f9ef3f703a636b00440a35e694dc3ad09effa861da366c5859e2319d994190"
+  },
+  "candidate": {
+    "stance": [
+      1218.5,
+      8,
+      4246.5
+    ],
+    "source": "original-solid",
+    "aim": [
+      1213.5,
+      11.5,
+      4259.5
+    ],
+    "lower": 3,
+    "readablePaving": 8,
+    "road": [
+      [
+        1220,
+        8,
+        4252
+      ],
+      [
+        1219,
+        7,
+        4252
+      ],
+      [
+        1218,
+        7,
+        4252
+      ],
+      [
+        1217,
+        7,
+        4252
+      ],
+      [
+        1216,
+        7,
+        4252
+      ],
+      [
+        1216,
+        7,
+        4253
+      ],
+      [
+        1216,
+        7,
+        4254
+      ],
+      [
+        1216,
+        7,
+        4255
+      ]
+    ],
+    "clear": 15,
+    "obstructions": [
+      [
+        1213,
+        10,
+        4259
+      ],
+      null,
+      [
+        1213,
+        10,
+        4259
+      ],
+      null,
+      [
+        1213,
+        10,
+        4259
+      ],
+      null
+    ],
+    "thresholdEdge": true,
+    "actualElevation": 8,
+    "distance": 13.92838827718412
+  },
+  "capPreservingSelection": "The same 72-degree vertical camera and 594-by-370 game viewport are used with an inward projection margin. Compute exact original cobble surface height through pavedRoadPosition and require a clear ray to each counted tile center and its normal physical owner. Count low targets only within the true entrance aperture and check the support edge separately. Center threshold rays alone cannot establish readable paving.",
+  "counts": {
+    "authoredPavedCellsChecked": 14,
+    "nativeCameraChoicesPassingCompoundCriteria": 12
+  },
+  "nextGate": "Reassess the actual installed entrance view from the documented candidate. Check true threshold and visible original paved entrance while retaining existing service and interior proof."
+}

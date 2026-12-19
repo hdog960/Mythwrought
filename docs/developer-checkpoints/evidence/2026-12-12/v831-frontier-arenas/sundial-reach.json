@@ -1,0 +1,69 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v114-sundial-reach-encounters",
+  "layout": "sundial-reach",
+  "fought": [
+    {
+      "id": "frontier-sundial-needle-eye",
+      "warning": {
+        "id": "veilreach:celestial-frontier-sundial-reach-v1:27206/encounter:frontier-sundial-needle-eye:boss",
+        "encounter": "frontier-sundial-needle-eye",
+        "health": 38,
+        "state": "idle",
+        "ability": "rune-bolt",
+        "mode": "warning",
+        "cells": 5,
+        "lastStrike": null
+      },
+      "walk": {
+        "x": 657.5,
+        "z": 578.425085705528,
+        "feet": 148.001601743,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "strike": {
+        "ability": "rune-bolt",
+        "hit": false,
+        "cells": 5,
+        "body": [
+          657.5,
+          148.001601743,
+          578.4299981339436
+        ]
+      },
+      "attacks": [
+        30,
+        22,
+        14,
+        6,
+        0
+      ],
+      "receipt": {
+        "revision": 1,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "frontier-encounter-defeated",
+          "sourceRevision": "celestial-frontier-sundial-reach-v1",
+          "attemptId": "frontier-sundial-needle-eye",
+          "expectedRevision": 0,
+          "evidence": "{\"encounter\":\"frontier-sundial-needle-eye\",\"actorId\":\"veilreach:celestial-frontier-sundial-reach-v1:27206/encounter:frontier-sundial-needle-eye:boss\",\"point\":[659,148,576],\"artifact\":\"veilreach:artifact:needle-eye-lens\",\"sourceVersion\":\"celestial-frontier-sundial-reach-v1\"}"
+        },
+        "claim": "frontier-sundial-needle-eye",
+        "outcome": "{\"encounter\":\"frontier-sundial-needle-eye\",\"actorId\":\"veilreach:celestial-frontier-sundial-reach-v1:27206/encounter:frontier-sundial-needle-eye:boss\",\"point\":[659,148,576],\"artifact\":\"veilreach:artifact:needle-eye-lens\",\"sourceVersion\":\"celestial-frontier-sundial-reach-v1\"}"
+      }
+    }
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-arenas-rc3",
+  "pass": true,
+  "noRespawn": true,
+  "award": null,
+  "exactOfflineRecovery": true,
+  "digest": [
+    "fcd4f53338c7e9d820c43699a501af2cd4bff200c4a5857af36ca3fc57830288"
+  ]
+}

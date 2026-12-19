@@ -1,0 +1,43 @@
+✔ checked-in staged asset manifest matches every source shell byte (306.139551ms)
+✔ offline Civilization modules include their runtime dependencies (46.678332ms)
+✔ solid/water seam stages three buffers with exactly two checks (1.647322ms)
+✔ bounded stale errors drain before the first allocation (0.144488ms)
+✔ ninth stale error cannot permit any allocation (0.421936ms)
+✔ null second allocation retires all and only newly allocated buffers (0.168383ms)
+✔ silent allocation error retires all and only newly allocated buffers (0.157017ms)
+✔ first upload error retires all and only newly allocated buffers (0.107732ms)
+✔ last upload error retires all and only newly allocated buffers (0.203186ms)
+✔ second upload exception retires all and only newly allocated buffers (0.169326ms)
+✔ context loss refuses publication (0.201163ms)
+✔ all geometry is validated before any GL allocation (0.266691ms)
+✔ empty upper owner has no allocation, legacy empty owner still has one (0.184288ms)
+✔ actual publisher retains both old owners on silent second upload fault (0.900126ms)
+✔ actual publisher retains old handles on context loss (0.255105ms)
+✔ indexed upload failure retires each staged handle and keeps both original owners (0.296557ms)
+✔ packed opaque edit publication retains its old owners until both auxiliary buffers succeed (0.546103ms)
+✔ actual publisher retires old handles only after both replacements are visible (0.251349ms)
+✔ actual publisher refuses owner identity change and retires staged buffers (0.224228ms)
+✔ enabled trace observes actual publisher and upload without replacing handles (0.287132ms)
+✔ only packed finite-sized mesh buffers are uploaded to WebGL (1.109963ms)
+✔ exponential bounded GPU retry avoids every-frame infinite OOM reupload (3.908568ms)
+✔ world seed/chunk changes remove stale GPU error states safely (0.24589ms)
+✔ invalid retry budgets and timestamps hard fail (0.167753ms)
+✔ the exact production upload rejects silent OUT_OF_MEMORY and frees staged buffer (0.312771ms)
+✔ the same production upload returns validated buffer on success and cleans thrown errors (0.722568ms)
+✔ uncleared pre-existing GPU errors fail closed without submitting a chunk (0.170948ms)
+✔ bounded stale GPU errors drain before a healthy upload (0.20535ms)
+✔ opaque roof instance shader preserves stock material sampling without a flat vertex output (1.072626ms)
+✔ stock roof instance port stages an independent VAO, charges every submitted corner and retires both handles (1.524675ms)
+✔ indexed roof parts submit the same five corners with four attributes and keep a private EBO (0.830528ms)
+✔ indexed EBO allocation refusal and context loss retire only staged resources (0.454106ms)
+✔ the Pack 3 planner chooses exact indexed selectors only where the legacy vertex count refuses (1.499639ms)
+✔ the indexed roof planner preserves the independent renderer cap on strip references (0.128889ms)
+✔ overfull surface palette keeps one exact index allocation and reuses only its original terrain backing (0.876716ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 692.656971

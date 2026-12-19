@@ -1,0 +1,1494 @@
+{
+  "checkpoint": "v900 qualification",
+  "runtime": {
+    "build": "v898",
+    "release": "20261212-original-frontier-watercourses-rc1",
+    "commit": "26b6e00e21d3652e8fd3ebdeb4a54cb148027817",
+    "chromium": "159.0.8154.58",
+    "playwright": "1.58.2"
+  },
+  "scope": "Prepared historical Brassfan-only prefix on an isolated original seed 30231 v55. Applied the native compound with the existing extension owner. Installed Chromium at a mobile viewport while disconnected.",
+  "source": {
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+    "id": "r3:lumberyard:desert:small:1",
+    "version": "51ea72d02a87ddbd20e283b8602f95780c22e606c22c2249f1e211e0c24877c6",
+    "producer": "src/building-pool/roadmap-3b/m2-regional.mjs",
+    "catalog": "docs/building-pool/unified/bound-roadmap-3b.json",
+    "authorized": "Original source geometry and the south-gate, courtyard, shade and freight circulation graph.",
+    "pending": [
+      "Per-cell support orientation and original placement approval",
+      "Worker assignment, working interaction or production contract",
+      "Ordinary production admission"
+    ]
+  },
+  "counts": {
+    "baseEditsRetained": 6741,
+    "pack2CellsRetained": 71,
+    "furnitureRetained": 20,
+    "existingCobbles": 44,
+    "newCobbles": 28,
+    "sourceGeometry": 1806,
+    "manualRows": 760,
+    "groundedStockStances": 25
+  },
+  "archive": {
+    "priorPavingSha256": "6b3c31ed9a3cb9095e11a67544a0e7c8ffbc13998bca0472981e6dcc2543778c",
+    "extensionSha256": "748bc8f8b7ba6e1be5ca3e5a9f4a2bdda88d0c59959b7245b8dc54499b00e441",
+    "originalGeometryUnchanged": true,
+    "nativeFixture": "v900-brassfan-lumberyard-native.json.gz"
+  },
+  "installed": {
+    "scope": {
+      "site": "civ:surface-v1:30231:-4:1",
+      "seed": 30231,
+      "generator": "mythwrought-world-ascension-v55"
+    },
+    "stage": "complete",
+    "errors": [],
+    "rooms": [
+      {
+        "id": "west-guest",
+        "pose": {
+          "x": -2624.5,
+          "z": 1218.5,
+          "feet": 10.000996249999998,
+          "yaw": 3.141592653589793,
+          "seed": 30231,
+          "creative": false,
+          "onGround": true
+        },
+        "anchor": [
+          -2625,
+          10,
+          1217
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 3
+      },
+      {
+        "id": "middle-guest",
+        "pose": {
+          "x": -2624.5,
+          "z": 1209.5,
+          "feet": 10.01,
+          "yaw": 3.141592653589793,
+          "seed": 30231,
+          "creative": false,
+          "onGround": true
+        },
+        "anchor": [
+          -2625,
+          10,
+          1208
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 3
+      },
+      {
+        "id": "east-guest",
+        "pose": {
+          "x": -2624.5,
+          "z": 1201.5,
+          "feet": 10.01,
+          "yaw": 3.141592653589793,
+          "seed": 30231,
+          "creative": false,
+          "onGround": true
+        },
+        "anchor": [
+          -2625,
+          10,
+          1200
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 3
+      }
+    ],
+    "build": "20261212-original-frontier-watercourses-rc1",
+    "paved": 44,
+    "compound": {
+      "originalCells": 1806,
+      "priorCobbles": 44,
+      "newCobbles": 28,
+      "glError": 0,
+      "contextLost": false,
+      "walkedNativePositions": 46,
+      "visited": [
+        {
+          "point": [
+            -2638.5,
+            6.93017578125,
+            1184.5
+          ],
+          "pose": {
+            "x": -2638.4911455727265,
+            "z": 1184.5,
+            "feet": 6.930960059500002,
+            "yaw": 1.5707963267948966,
+            "seed": 30231,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -2638.5,
+            7.93017578125,
+            1183.5
+          ],
+          "pose": {
+            "x": -2638.49872798938,
+            "z": 1183.557630177998,
+            "feet": 7.930624122000003,
+            "yaw": -3.1211508131059524,
+            "seed": 30231,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -2638.5,
+            7.93017578125,
+            1181.5
+          ],
+          "pose": {
+            "x": -2638.4999259415868,
+            "z": 1181.5209611756159,
+            "feet": 7.930709821615297,
+            "yaw": 3.1413259716157835,
+            "seed": 30231,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -2638.5,
+            8.93017578125,
+            1180.5
+          ],
+          "pose": {
+            "x": -2638.4999449508964,
+            "z": 1180.6083620960078,
+            "feet": 8.930860212240297,
+            "yaw": -3.141155024244054,
+            "seed": 30231,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -2638.5,
+            9.93017578125,
+            1179.5
+          ],
+          "pose": {
+            "x": -2638.499994902891,
+            "z": 1179.609066710007,
+            "feet": 9.930524274740298,
+            "yaw": -3.141545786941451,
+            "seed": 30231,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -2638.5,
+            9.93017578125,
+            1178.5
+          ],
+          "pose": {
+            "x": -2638.499999775433,
+            "z": 1178.6014099618264,
+            "feet": 9.9309414883028,
+            "yaw": -3.141590247402348,
+            "seed": 30231,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -2638.5,
+            10.93017578125,
+            1177.5
+          ],
+          "pose": {
+            "x": -2638.4999999886236,
+            "z": 1177.5607915794017,
+            "feet": 10.9306055508028,
+            "yaw": -3.141592466196384,
+            "seed": 30231,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -2637.5,
+            9.93017578125,
+            1177.5
+          ],
+          "pose": {
+            "x": -2637.5616792800847,
+            "z": 1177.4866585670661,
+            "feet": 9.929990462321197,
+            "yaw": -1.8993812394178746,
+            "seed": 30231,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -2636.5,
+            8.93017578125,
+            1177.5
+          ],
+          "pose": {
+            "x": -2636.521633873246,
+            "z": 1177.499061261524,
+            "feet": 8.929990077812292,
+            "yaw": -1.6392372691709205,
+            "seed": 30231,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -2634.5,
+            8.93017578125,
+            1177.5
+          ],
+          "pose": {
+            "x": -2634.5608236179733,
+            "z": 1177.4997094067292,
+            "feet": 8.930979911212685,
+            "yaw": 1.5659240265370424,
+            "seed": 30231,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -2633.5,
+            7.93017578125,
+            1177.5
+          ],
+          "pose": {
+            "x": -2633.451019155619,
+            "z": 1177.500000002372,
+            "feet": 7.929990415518044,
+            "yaw": -1.5707963433749104,
+            "seed": 30231,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -2631.5,
+            7.93017578125,
+            1177.5
+          ],
+          "pose": {
+            "x": -2631.602066935069,
+            "z": 1177.500000000052,
+            "feet": 7.930979671429329,
+            "yaw": 1.5707963273480037,
+            "seed": 30231,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -2630.5,
+            6.93017578125,
+            1177.5
+          ],
+          "pose": {
+            "x": -2630.4440212040813,
+            "z": 1177.4999999999998,
+            "feet": 6.929990337009402,
+            "yaw": -1.5707963267926788,
+            "seed": 30231,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -2625.5,
+            6.93017578125,
+            1177.5
+          ],
+          "pose": {
+            "x": -2625.5959346464297,
+            "z": 1177.4999999999998,
+            "feet": 6.9308535974937895,
+            "yaw": 1.5707963267935332,
+            "seed": 30231,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -2624.5,
+            7.93017578125,
+            1177.5
+          ],
+          "pose": {
+            "x": -2624.6047653777837,
+            "z": 1177.4999999999998,
+            "feet": 7.93051765999379,
+            "yaw": 1.5707963267935996,
+            "seed": 30231,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -2618.5,
+            7.93017578125,
+            1177.5
+          ],
+          "pose": {
+            "x": -2618.6012008266325,
+            "z": 1177.4999999999998,
+            "feet": 7.9308530663071135,
+            "yaw": 1.5707963267935106,
+            "seed": 30231,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -2617.5,
+            8,
+            1177.5
+          ],
+          "pose": {
+            "x": -2617.559710301107,
+            "z": 1177.4999999999998,
+            "feet": 8.000889199119614,
+            "yaw": 1.5707963267931613,
+            "seed": 30231,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -2617.5,
+            9,
+            1176.5
+          ],
+          "pose": {
+            "x": -2617.504429791307,
+            "z": 1176.5812640406996,
+            "feet": 9.000539589744614,
+            "yaw": 3.0871354616102455,
+            "seed": 30231,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -2617.5,
+            10,
+            1175.5
+          ],
+          "pose": {
+            "x": -2617.497928935242,
+            "z": 1175.5908252167274,
+            "feet": 10.000683144432115,
+            "yaw": -3.1232800248886816,
+            "seed": 30231,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -2617.5,
+            11,
+            1174.5
+          ],
+          "pose": {
+            "x": -2617.500379118128,
+            "z": 1174.5993493892267,
+            "feet": 11.000826699119616,
+            "yaw": 3.1386553513555846,
+            "seed": 30231,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -2617.5,
+            12,
+            1173.5
+          ],
+          "pose": {
+            "x": -2617.4999997333566,
+            "z": 1173.607825582137,
+            "feet": 12.000970253807116,
+            "yaw": -3.141590180672126,
+            "seed": 30231,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -2617.5,
+            13,
+            1172.5
+          ],
+          "pose": {
+            "x": -2617.4999999732654,
+            "z": 1172.6163005987703,
+            "feet": 13.000620644432116,
+            "yaw": -3.1415924237145583,
+            "seed": 30231,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -2617.5,
+            13,
+            1165.5
+          ],
+          "pose": {
+            "x": -2617.4999999996767,
+            "z": 1165.5893505990043,
+            "feet": 13.000620644432116,
+            "yaw": -3.1415926499733846,
+            "seed": 30231,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -2617.5,
+            12.5,
+            1164.5
+          ],
+          "pose": {
+            "x": -2617.5,
+            "z": 1164.4086380263334,
+            "feet": 12.50000042193578,
+            "yaw": 0,
+            "seed": 30231,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -2617.5,
+            12.5,
+            1161.5
+          ],
+          "pose": {
+            "x": -2617.5,
+            "z": 1161.5883229663884,
+            "feet": 12.50000042193578,
+            "yaw": 3.141592653589793,
+            "seed": 30231,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ],
+      "captures": [
+        {
+          "suffix": "approach",
+          "sha256": "906121e7a93a2b62a6628586925b04f041b7313502433301b097f57b3852b4c6",
+          "bytes": 276009
+        },
+        {
+          "suffix": "courtyard",
+          "sha256": "a34e4bcbc7c8c9deea665d6a9b497a4625214f217a6b3213bbebb76182f625bc",
+          "bytes": 217688
+        }
+      ],
+      "placementAndPavingExact": true,
+      "extensionReceipt": {
+        "revision": 3,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "civ:extension",
+          "sourceRevision": "0",
+          "attemptId": "civ:surface-v1:30231:-4:1:extension:lumberyard-01",
+          "expectedRevision": 2,
+          "evidence": "{\"site\":\"civ:surface-v1:30231:-4:1\",\"seed\":30231,\"generator\":\"mythwrought-world-ascension-v55\",\"digest\":\"748bc8f8b7ba6e1be5ca3e5a9f4a2bdda88d0c59959b7245b8dc54499b00e441\",\"kind\":\"extension\",\"extension\":\"lumberyard-01\"}"
+        },
+        "claim": "civ:surface-v1:30231:-4:1:extension:lumberyard-01",
+        "outcome": "{\"reference\":\"{\\\"site\\\":\\\"civ:surface-v1:30231:-4:1\\\",\\\"seed\\\":30231,\\\"generator\\\":\\\"mythwrought-world-ascension-v55\\\",\\\"digest\\\":\\\"748bc8f8b7ba6e1be5ca3e5a9f4a2bdda88d0c59959b7245b8dc54499b00e441\\\",\\\"kind\\\":\\\"extension\\\",\\\"extension\\\":\\\"lumberyard-01\\\"}\",\"placements\":[{\"canonicalId\":\"r1:inn:desert:small:004\",\"sourceVersion\":\"862051aa1c7d94e58916dc48caedacea4254907f02fcb3da9010d9e6c13d162d\",\"origin\":[-2651,9,1192],\"turns\":3},{\"canonicalId\":\"r3:lumberyard:desert:small:1\",\"sourceVersion\":\"51ea72d02a87ddbd20e283b8602f95780c22e606c22c2249f1e211e0c24877c6\",\"origin\":[-2630,11,1151],\"turns\":0}]}"
+      },
+      "coldSaveExact": true,
+      "productionAdmitted": false
+    },
+    "pass": true,
+    "exactOfflineRecovery": true,
+    "placementSha256": "a43895e606814e297466d5507c87a5ef7476ad798f5998ffe879527d2161af1a",
+    "pavedStageSha256": "6b3c31ed9a3cb9095e11a67544a0e7c8ffbc13998bca0472981e6dcc2543778c",
+    "nativeApproachPositions": 46,
+    "oldSavePreserved": true
+  },
+  "regression": {
+    "scope": {
+      "site": "civ:surface-v1:30231:-4:1",
+      "seed": 30231,
+      "generator": "mythwrought-world-ascension-v55"
+    },
+    "stage": "complete",
+    "errors": [],
+    "rooms": [
+      {
+        "id": "west-guest",
+        "pose": {
+          "x": -2624.5,
+          "z": 1218.5,
+          "feet": 10.001535642000002,
+          "yaw": 3.141592653589793,
+          "seed": 30231,
+          "creative": false,
+          "onGround": true
+        },
+        "anchor": [
+          -2625,
+          10,
+          1217
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 3
+      },
+      {
+        "id": "middle-guest",
+        "pose": {
+          "x": -2624.5,
+          "z": 1209.5,
+          "feet": 10.01,
+          "yaw": 3.141592653589793,
+          "seed": 30231,
+          "creative": false,
+          "onGround": true
+        },
+        "anchor": [
+          -2625,
+          10,
+          1208
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 3
+      },
+      {
+        "id": "east-guest",
+        "pose": {
+          "x": -2624.5,
+          "z": 1201.5,
+          "feet": 10.000996249999998,
+          "yaw": 3.141592653589793,
+          "seed": 30231,
+          "creative": false,
+          "onGround": true
+        },
+        "anchor": [
+          -2625,
+          10,
+          1200
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 3
+      }
+    ],
+    "build": "20261212-original-frontier-watercourses-rc1",
+    "paved": 44,
+    "snow": {
+      "scope": {
+        "seed": 30231,
+        "site": "civ:surface-v1:30231:-3:1",
+        "generator": "mythwrought-world-ascension-v55"
+      },
+      "cobbles": 297,
+      "buildings": [
+        {
+          "canonicalId": "r1:house:snow:small:014",
+          "title": "Ivorybirch Snowbreak House",
+          "stance": [
+            -2048.5,
+            11,
+            1285.5
+          ],
+          "sight": [
+            -2054,
+            14,
+            1311
+          ]
+        },
+        {
+          "canonicalId": "r1:farm-barn:snow:small:001",
+          "title": "Snowroot Frostproof Provision Barn",
+          "stance": [
+            -1910.5,
+            12,
+            1294.5
+          ],
+          "sight": [
+            -1916,
+            16,
+            1313
+          ]
+        },
+        {
+          "canonicalId": "r1:fishing-lodge:snow:small:001",
+          "title": "Icehook Snow-Net Return Lodge",
+          "stance": [
+            -1942.5,
+            12,
+            1289.5
+          ],
+          "sight": [
+            -1947,
+            15,
+            1308
+          ]
+        },
+        {
+          "canonicalId": "r1:bathhouse:snow:small:001",
+          "title": "Hearthfrost Winter Baths",
+          "stance": [
+            -1982.5,
+            10,
+            1306.5
+          ],
+          "sight": [
+            -1988,
+            14,
+            1325
+          ]
+        },
+        {
+          "canonicalId": "r1:tavern:snow:small:001",
+          "title": "Frostmug Hearth",
+          "stance": [
+            -1832.5,
+            11,
+            1303.5
+          ],
+          "sight": [
+            -1839,
+            15,
+            1322
+          ]
+        },
+        {
+          "canonicalId": "r1:house:snow:small:001",
+          "title": "Rimepine Shelter",
+          "stance": [
+            -2038.5,
+            12,
+            1274.5
+          ],
+          "sight": [
+            -2034,
+            17,
+            1293
+          ]
+        }
+      ]
+    },
+    "pass": true,
+    "exactOfflineRecovery": true,
+    "placementSha256": "a43895e606814e297466d5507c87a5ef7476ad798f5998ffe879527d2161af1a",
+    "pavedStageSha256": "6b3c31ed9a3cb9095e11a67544a0e7c8ffbc13998bca0472981e6dcc2543778c",
+    "nativeApproachPositions": 46,
+    "oldSavePreserved": true
+  },
+  "attempts": [
+    {
+      "stage": "native source rows",
+      "result": "One attempt read the inn origin shadowed inside the compound diagnostic. The corrected runner resolves all 1,806 source rows from the exact lumberyard plan origin. No game change was needed."
+    },
+    {
+      "stage": "installed staged compound and original reviewed Brassfan and Icehook regressions",
+      "result": "Both passed first installed execution with zero page errors."
+    }
+  ],
+  "allViewsInspected": true,
+  "productionAdmitted": false,
+  "businessAccountAccessVerified": false,
+  "nativeCirculation": {
+    "scope": {
+      "seed": 30231,
+      "generator": "mythwrought-world-ascension-v55",
+      "site": "civ:surface-v1:30231:-4:1"
+    },
+    "source": "primary",
+    "origin": [
+      -2630,
+      11,
+      1151
+    ],
+    "extensionSha256": "748bc8f8b7ba6e1be5ca3e5a9f4a2bdda88d0c59959b7245b8dc54499b00e441",
+    "actorProfile": {
+      "id": "aw:seed-trader",
+      "body": {
+        "radius": 0.29,
+        "height": 1.68,
+        "collision": "aabb"
+      },
+      "stepHeight": 0,
+      "streetCheckStepHeight": 1.01
+    },
+    "runs": [
+      {
+        "name": "shade",
+        "source": [
+          -2617.5,
+          12.5,
+          1161.5
+        ],
+        "target": [
+          -2621.5,
+          12.5,
+          1162.5
+        ],
+        "segment": [
+          [
+            -2617.5,
+            12.5,
+            1161.5
+          ],
+          [
+            -2618.5,
+            12.5,
+            1161.5
+          ],
+          [
+            -2619.5,
+            12.5,
+            1161.5
+          ],
+          [
+            -2620.5,
+            12.5,
+            1161.5
+          ],
+          [
+            -2621.5,
+            12.5,
+            1161.5
+          ],
+          [
+            -2621.5,
+            12.5,
+            1162.5
+          ]
+        ],
+        "pavedStart": [
+          -2639.5,
+          6.93017578125,
+          1184.5
+        ],
+        "waypoints": 51,
+        "visited": 74,
+        "refused": {
+          "stance": 2
+        },
+        "segmentPlayer": [
+          {
+            "ok": true,
+            "frames": 74,
+            "reached": 6,
+            "reason": null
+          },
+          {
+            "ok": true,
+            "frames": 75,
+            "reached": 6,
+            "reason": null
+          }
+        ],
+        "segmentCitizen": [
+          {
+            "ok": true,
+            "reached": 6,
+            "ticks": 162,
+            "position": [
+              -2621.490581545183,
+              12.5,
+              1162.3994159444499
+            ],
+            "grounded": true
+          },
+          {
+            "ok": true,
+            "reached": 6,
+            "ticks": 162,
+            "position": [
+              -2617.5940983499017,
+              12.5,
+              1161.50000700836
+            ],
+            "grounded": true
+          }
+        ],
+        "fullPlayer": [
+          {
+            "ok": true,
+            "frames": 841,
+            "reached": 51,
+            "reason": null
+          },
+          {
+            "ok": true,
+            "frames": 938,
+            "reached": 51,
+            "reason": null
+          }
+        ],
+        "fullCitizen": [
+          {
+            "ok": false,
+            "reached": 1,
+            "ticks": 138,
+            "position": [
+              -2638.9500364583314,
+              6.910014322916667,
+              1184.5
+            ],
+            "grounded": true,
+            "next": [
+              -2638.5,
+              6.93017578125,
+              1184.5
+            ]
+          },
+          {
+            "ok": false,
+            "reached": 9,
+            "ticks": 800,
+            "position": [
+              -2617.5000000000027,
+              12.5,
+              1164.7099812157992
+            ],
+            "grounded": true,
+            "next": [
+              -2617.5,
+              13,
+              1165.5
+            ]
+          }
+        ],
+        "fullRoadCitizen": [
+          {
+            "ok": true,
+            "reached": 51,
+            "ticks": 1688,
+            "position": [
+              -2621.490545975606,
+              12.500053964120378,
+              1162.3994013160452
+            ],
+            "grounded": true
+          },
+          {
+            "ok": true,
+            "reached": 51,
+            "ticks": 1748,
+            "position": [
+              -2639.4019581983353,
+              6.930031250000003,
+              1184.4987205179664
+            ],
+            "grounded": true
+          }
+        ]
+      },
+      {
+        "name": "freight",
+        "source": [
+          -2617.5,
+          13,
+          1172.5
+        ],
+        "target": [
+          -2611.5,
+          13,
+          1169.5
+        ],
+        "segment": [
+          [
+            -2617.5,
+            13,
+            1172.5
+          ],
+          [
+            -2616.5,
+            13,
+            1172.5
+          ],
+          [
+            -2616.5,
+            13,
+            1171.5
+          ],
+          [
+            -2615.5,
+            13,
+            1171.5
+          ],
+          [
+            -2614.5,
+            13,
+            1171.5
+          ],
+          [
+            -2613.5,
+            13,
+            1171.5
+          ],
+          [
+            -2612.5,
+            13,
+            1171.5
+          ],
+          [
+            -2611.5,
+            13,
+            1171.5
+          ],
+          [
+            -2611.5,
+            13,
+            1170.5
+          ],
+          [
+            -2611.5,
+            13,
+            1169.5
+          ]
+        ],
+        "pavedStart": [
+          -2639.5,
+          6.93017578125,
+          1184.5
+        ],
+        "waypoints": 44,
+        "visited": 86,
+        "refused": {
+          "stance": 16
+        },
+        "segmentPlayer": [
+          {
+            "ok": true,
+            "frames": 135,
+            "reached": 10,
+            "reason": null
+          },
+          {
+            "ok": true,
+            "frames": 135,
+            "reached": 10,
+            "reason": null
+          }
+        ],
+        "segmentCitizen": [
+          {
+            "ok": true,
+            "reached": 10,
+            "ticks": 290,
+            "position": [
+              -2611.5006635412838,
+              13,
+              1169.5865852709585
+            ],
+            "grounded": true
+          },
+          {
+            "ok": true,
+            "reached": 10,
+            "ticks": 290,
+            "position": [
+              -2617.3932965800004,
+              13,
+              1172.4894115619268
+            ],
+            "grounded": true
+          }
+        ],
+        "fullPlayer": [
+          {
+            "ok": true,
+            "frames": 734,
+            "reached": 44,
+            "reason": null
+          },
+          {
+            "ok": true,
+            "frames": 842,
+            "reached": 44,
+            "reason": null
+          }
+        ],
+        "fullCitizen": [
+          {
+            "ok": false,
+            "reached": 1,
+            "ticks": 138,
+            "position": [
+              -2638.9500364583314,
+              6.910014322916667,
+              1184.5
+            ],
+            "grounded": true,
+            "next": [
+              -2638.5,
+              6.93017578125,
+              1184.5
+            ]
+          },
+          {
+            "ok": false,
+            "reached": 16,
+            "ticks": 930,
+            "position": [
+              -2619.0799507336515,
+              7.910039930555559,
+              1177.4999999999993
+            ],
+            "grounded": true,
+            "next": [
+              -2619.5,
+              7.93017578125,
+              1177.5
+            ]
+          }
+        ],
+        "fullRoadCitizen": [
+          {
+            "ok": true,
+            "reached": 44,
+            "ticks": 1446,
+            "position": [
+              -2611.5006640842007,
+              13.000063802083337,
+              1169.5865868551407
+            ],
+            "grounded": true
+          },
+          {
+            "ok": true,
+            "reached": 44,
+            "ticks": 1512,
+            "position": [
+              -2639.4019581983353,
+              6.930031250000003,
+              1184.4987205179664
+            ],
+            "grounded": true
+          }
+        ]
+      }
+    ],
+    "originalProbe": {
+      "source": "primary",
+      "scope": {
+        "seed": 30231,
+        "generator": "mythwrought-world-ascension-v55",
+        "site": "civ:surface-v1:30231:-4:1"
+      },
+      "origin": [
+        -2630,
+        11,
+        1151
+      ],
+      "extensionSha256": "748bc8f8b7ba6e1be5ca3e5a9f4a2bdda88d0c59959b7245b8dc54499b00e441",
+      "actorProfile": {
+        "id": "aw:seed-trader",
+        "body": {
+          "radius": 0.29,
+          "height": 1.68,
+          "collision": "aabb"
+        },
+        "stepHeight": 0,
+        "streetCheckStepHeight": 1.01
+      },
+      "runs": [
+        {
+          "name": "shade",
+          "source": [
+            -2617.5,
+            12.5,
+            1161.5
+          ],
+          "target": [
+            -2621.5,
+            12.5,
+            1162.5
+          ],
+          "segment": [
+            [
+              -2617.5,
+              12.5,
+              1161.5
+            ],
+            [
+              -2618.5,
+              12.5,
+              1161.5
+            ],
+            [
+              -2619.5,
+              12.5,
+              1161.5
+            ],
+            [
+              -2620.5,
+              12.5,
+              1161.5
+            ],
+            [
+              -2621.5,
+              12.5,
+              1161.5
+            ],
+            [
+              -2621.5,
+              12.5,
+              1162.5
+            ]
+          ],
+          "pavedStart": [
+            -2639.5,
+            6.93017578125,
+            1184.5
+          ],
+          "waypoints": 51,
+          "visited": 74,
+          "refused": {
+            "stance": 2
+          },
+          "segmentPlayer": [
+            {
+              "ok": true,
+              "frames": 74,
+              "reached": 6,
+              "reason": null
+            },
+            {
+              "ok": true,
+              "frames": 75,
+              "reached": 6,
+              "reason": null
+            }
+          ],
+          "segmentCitizen": [
+            {
+              "ok": true,
+              "reached": 6,
+              "ticks": 162,
+              "position": [
+                -2621.490581545183,
+                12.5,
+                1162.3994159444499
+              ],
+              "grounded": true
+            },
+            {
+              "ok": true,
+              "reached": 6,
+              "ticks": 162,
+              "position": [
+                -2617.5940983499017,
+                12.5,
+                1161.50000700836
+              ],
+              "grounded": true
+            }
+          ],
+          "fullPlayer": [
+            {
+              "ok": true,
+              "frames": 841,
+              "reached": 51,
+              "reason": null
+            },
+            {
+              "ok": true,
+              "frames": 938,
+              "reached": 51,
+              "reason": null
+            }
+          ],
+          "fullCitizen": [
+            {
+              "ok": false,
+              "reached": 1,
+              "ticks": 138,
+              "position": [
+                -2638.9500364583314,
+                6.910014322916667,
+                1184.5
+              ],
+              "grounded": true,
+              "next": [
+                -2638.5,
+                6.93017578125,
+                1184.5
+              ]
+            },
+            {
+              "ok": false,
+              "reached": 9,
+              "ticks": 800,
+              "position": [
+                -2617.5000000000027,
+                12.5,
+                1164.7099812157992
+              ],
+              "grounded": true,
+              "next": [
+                -2617.5,
+                13,
+                1165.5
+              ]
+            }
+          ],
+          "fullRoadCitizen": [
+            {
+              "ok": true,
+              "reached": 51,
+              "ticks": 1688,
+              "position": [
+                -2621.490545975606,
+                12.500053964120378,
+                1162.3994013160452
+              ],
+              "grounded": true
+            },
+            {
+              "ok": true,
+              "reached": 51,
+              "ticks": 1748,
+              "position": [
+                -2639.4019581983353,
+                6.930031250000003,
+                1184.4987205179664
+              ],
+              "grounded": true
+            }
+          ]
+        },
+        {
+          "name": "freight",
+          "source": [
+            -2617.5,
+            13,
+            1172.5
+          ],
+          "target": [
+            -2611.5,
+            13,
+            1169.5
+          ],
+          "segment": [
+            [
+              -2617.5,
+              13,
+              1172.5
+            ],
+            [
+              -2616.5,
+              13,
+              1172.5
+            ],
+            [
+              -2616.5,
+              13,
+              1171.5
+            ],
+            [
+              -2615.5,
+              13,
+              1171.5
+            ],
+            [
+              -2614.5,
+              13,
+              1171.5
+            ],
+            [
+              -2613.5,
+              13,
+              1171.5
+            ],
+            [
+              -2612.5,
+              13,
+              1171.5
+            ],
+            [
+              -2611.5,
+              13,
+              1171.5
+            ],
+            [
+              -2611.5,
+              13,
+              1170.5
+            ],
+            [
+              -2611.5,
+              13,
+              1169.5
+            ]
+          ],
+          "pavedStart": [
+            -2639.5,
+            6.93017578125,
+            1184.5
+          ],
+          "waypoints": 44,
+          "visited": 86,
+          "refused": {
+            "stance": 16
+          },
+          "segmentPlayer": [
+            {
+              "ok": true,
+              "frames": 135,
+              "reached": 10,
+              "reason": null
+            },
+            {
+              "ok": true,
+              "frames": 135,
+              "reached": 10,
+              "reason": null
+            }
+          ],
+          "segmentCitizen": [
+            {
+              "ok": true,
+              "reached": 10,
+              "ticks": 290,
+              "position": [
+                -2611.5006635412838,
+                13,
+                1169.5865852709585
+              ],
+              "grounded": true
+            },
+            {
+              "ok": true,
+              "reached": 10,
+              "ticks": 290,
+              "position": [
+                -2617.3932965800004,
+                13,
+                1172.4894115619265
+              ],
+              "grounded": true
+            }
+          ],
+          "fullPlayer": [
+            {
+              "ok": true,
+              "frames": 734,
+              "reached": 44,
+              "reason": null
+            },
+            {
+              "ok": true,
+              "frames": 842,
+              "reached": 44,
+              "reason": null
+            }
+          ],
+          "fullCitizen": [
+            {
+              "ok": false,
+              "reached": 1,
+              "ticks": 138,
+              "position": [
+                -2638.9500364583314,
+                6.910014322916667,
+                1184.5
+              ],
+              "grounded": true,
+              "next": [
+                -2638.5,
+                6.93017578125,
+                1184.5
+              ]
+            },
+            {
+              "ok": false,
+              "reached": 16,
+              "ticks": 930,
+              "position": [
+                -2619.0799507336515,
+                7.910039930555559,
+                1177.4999999999993
+              ],
+              "grounded": true,
+              "next": [
+                -2619.5,
+                7.93017578125,
+                1177.5
+              ]
+            }
+          ],
+          "fullRoadCitizen": [
+            {
+              "ok": true,
+              "reached": 44,
+              "ticks": 1446,
+              "position": [
+                -2611.5006640842007,
+                13.000063802083337,
+                1169.5865868551407
+              ],
+              "grounded": true
+            },
+            {
+              "ok": true,
+              "reached": 44,
+              "ticks": 1512,
+              "position": [
+                -2639.4019581983353,
+                6.930031250000003,
+                1184.4987205179664
+              ],
+              "grounded": true
+            }
+          ]
+        }
+      ]
+    },
+    "verifiedOriginalRunMs": 12686,
+    "portableRunMs": 12119,
+    "outcomesExact": true,
+    "maxFloatPositionDifference": 2.2737367544323206e-13
+  }
+}

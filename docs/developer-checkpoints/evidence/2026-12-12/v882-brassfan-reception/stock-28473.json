@@ -1,0 +1,158 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:28473:0:-3",
+    "seed": 28473,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "stage": "complete",
+  "errors": [],
+  "rooms": [
+    {
+      "id": "west-guest",
+      "pose": {
+        "x": 266.5,
+        "z": -1873.5,
+        "feet": 11.001535642,
+        "yaw": 3.141592653589793,
+        "seed": 28473,
+        "creative": false,
+        "onGround": true
+      },
+      "anchor": [
+        266,
+        11,
+        -1875
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 3
+    },
+    {
+      "id": "middle-guest",
+      "pose": {
+        "x": 266.5,
+        "z": -1882.5,
+        "feet": 11.01,
+        "yaw": 3.141592653589793,
+        "seed": 28473,
+        "creative": false,
+        "onGround": true
+      },
+      "anchor": [
+        266,
+        11,
+        -1884
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 3
+    },
+    {
+      "id": "east-guest",
+      "pose": {
+        "x": 266.5,
+        "z": -1890.5,
+        "feet": 11.01,
+        "yaw": 3.141592653589793,
+        "seed": 28473,
+        "creative": false,
+        "onGround": true
+      },
+      "anchor": [
+        266,
+        11,
+        -1892
+      ],
+      "variant": "wanderer-quilt",
+      "rotation": 3
+    }
+  ],
+  "build": "20261212-brassfan-reception-rc1",
+  "paved": 84,
+  "reception": {
+    "moving": {
+      "id": "citizen:brassfan:28473:innkeeper",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-brassfan-reception",
+      "restored": false,
+      "actor": {
+        "id": "mob-lyx-2",
+        "position": [
+          255.5626559021783,
+          11,
+          -1873.9212148299177
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "serving": {
+      "workday": {
+        "id": "citizen:brassfan:28473:innkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-brassfan-reception",
+        "restored": false,
+        "actor": {
+          "id": "mob-lyx-2",
+          "position": [
+            246.61525504805041,
+            11,
+            -1879.5000537574902
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "access": {
+        "id": "brassfan-reception-28473",
+        "label": "Brassfan Caravan Court Reception",
+        "sourceRevision": 0,
+        "point": [
+          246,
+          11,
+          -1881
+        ]
+      }
+    },
+    "saved": {
+      "version": 1,
+      "id": "citizen:brassfan:28473:innkeeper",
+      "placement": "7cc44c419c555b191213b0695579997cb19b2e64c5c9fae5063a383d0d43cfc4",
+      "movement": {
+        "shift": 0,
+        "waypoint": 20,
+        "wait": 0.3,
+        "position": [
+          246.61525504805041,
+          11,
+          -1879.5000537574902
+        ]
+      }
+    },
+    "samePlacementAndPaving": true,
+    "restored": {
+      "id": "citizen:brassfan:28473:innkeeper",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-brassfan-reception",
+      "restored": true,
+      "actor": {
+        "id": "mob-lyx-3",
+        "position": [
+          246.61525504805041,
+          11,
+          -1879.5000537574902
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "exactColdWorkday": true
+  },
+  "pass": true,
+  "exactOfflineRecovery": true,
+  "placementSha256": "7cc44c419c555b191213b0695579997cb19b2e64c5c9fae5063a383d0d43cfc4",
+  "pavedStageSha256": "9baef5357a57487b2e30a559e11fdceb9d08479d076e3de7b381c57a4570cc2e",
+  "nativeApproachPositions": 86,
+  "oldSavePreserved": true
+}

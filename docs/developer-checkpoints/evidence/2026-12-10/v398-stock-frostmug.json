@@ -1,0 +1,183 @@
+{
+  "release": "20261210-civ-frostmug-rc1",
+  "chromium": {
+    "browser": "156.0.8078.79",
+    "scope": {
+      "site": "civ:surface-v1:180:-3:0",
+      "seed": 180,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "placementSha256": "eee6700e1cebaf98f06851a43b55f16efcd34450c42b70478d8cfa81b4c1209f",
+    "pavedStageSha256": "a999303d7f11c18c79afac7dec12e69168dd25b37899874e8ffb0cb959a123ac",
+    "runs": {
+      "firstLaunch": {
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45",
+        "digest": "4efd3fb80a781d36a6a2e5cabafe544e0fd136a89222cc0e6410303db6547766",
+        "receipts": [
+          1,
+          2
+        ],
+        "buildings": 6,
+        "witnessRetired": true,
+        "reservedBeforeSelection": true,
+        "coldReopenExact": true
+      }
+    },
+    "innkeeper": {
+      "marker": {
+        "id": "frostmug-hearth-180--3-0",
+        "kind": "institution",
+        "x": -1824.5,
+        "y": 8,
+        "z": 395.5,
+        "label": "Frostmug Hearth"
+      },
+      "activeStaff": {
+        "staff": {
+          "id": "citizen:frostmug:180:-3:0:innkeeper",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "serve-at-counter",
+          "restored": false,
+          "actor": {
+            "id": "mob-50-1",
+            "position": [
+              -1826.499342794711,
+              8,
+              396.5865668281286
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "glError": 0,
+        "contextLost": false
+      },
+      "restored": {
+        "staff": {
+          "id": "citizen:frostmug:180:-3:0:innkeeper",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "serve-at-counter",
+          "restored": true,
+          "actor": {
+            "id": "mob-50-4",
+            "position": [
+              -1826.499342794711,
+              8,
+              396.5865668281286
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "glError": 0,
+        "contextLost": false
+      },
+      "sameColdRegistration": true,
+      "exactColdServingPosition": true
+    }
+  },
+  "webkit": {
+    "browser": "26.5",
+    "scope": {
+      "site": "civ:surface-v1:180:-3:0",
+      "seed": 180,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "placementSha256": "eee6700e1cebaf98f06851a43b55f16efcd34450c42b70478d8cfa81b4c1209f",
+    "pavedStageSha256": "a999303d7f11c18c79afac7dec12e69168dd25b37899874e8ffb0cb959a123ac",
+    "runs": {
+      "installedOffline": {
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45",
+        "digest": "4efd3fb80a781d36a6a2e5cabafe544e0fd136a89222cc0e6410303db6547766",
+        "receipts": [
+          1,
+          2
+        ],
+        "buildings": 6,
+        "witnessRetired": true,
+        "coldReopenExact": true,
+        "priorSeedPreserved": true
+      }
+    },
+    "innkeeper": {
+      "marker": {
+        "id": "frostmug-hearth-180--3-0",
+        "kind": "institution",
+        "x": -1824.5,
+        "y": 8,
+        "z": 395.5,
+        "label": "Frostmug Hearth"
+      },
+      "activeStaff": {
+        "staff": {
+          "id": "citizen:frostmug:180:-3:0:innkeeper",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "serve-at-counter",
+          "restored": false,
+          "actor": {
+            "id": "mob-50-1",
+            "position": [
+              -1826.499342794711,
+              8,
+              396.5865668281286
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "glError": 0,
+        "contextLost": false
+      },
+      "restored": {
+        "staff": {
+          "id": "citizen:frostmug:180:-3:0:innkeeper",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "serve-at-counter",
+          "restored": true,
+          "actor": {
+            "id": "mob-50-4",
+            "position": [
+              -1826.499342794711,
+              8,
+              396.5865668281286
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "glError": 0,
+        "contextLost": false
+      },
+      "sameColdRegistration": true,
+      "exactColdServingPosition": true
+    }
+  },
+  "historical": {
+    "browser": "156.0.8078.79",
+    "scope": {
+      "site": "civ:surface-v1:180:-3:0",
+      "seed": 180,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "placementSha256": "eee6700e1cebaf98f06851a43b55f16efcd34450c42b70478d8cfa81b4c1209f",
+    "pavedStageSha256": "a999303d7f11c18c79afac7dec12e69168dd25b37899874e8ffb0cb959a123ac",
+    "runs": {
+      "historical": {
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45",
+        "existingSaveExact": true,
+        "playerEditPreserved": true,
+        "cityReceiptsCreated": 0,
+        "innkeeperAbsent": true
+      }
+    }
+  },
+  "webkitBuild": 2336,
+  "webkitPlaywright": "1.62.0"
+}

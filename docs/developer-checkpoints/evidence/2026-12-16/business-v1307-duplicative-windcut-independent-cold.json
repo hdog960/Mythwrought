@@ -1,0 +1,72 @@
+{
+  "stage": "exact original mid-descent checkpoint independently recovered offline without a jump",
+  "release": "20261216-aldergrove-west-receiving-rc1",
+  "transport": "ECONNREFUSED",
+  "errors": [],
+  "checkpoint": {
+    "revision": 3,
+    "clock": 110090000,
+    "lives": 0,
+    "identity": {
+      "seed": 1775983142,
+      "generator": "mythwrought-world-ascension-v56",
+      "dimension": "overworld",
+      "startTime": 720000000,
+      "spawn": {
+        "x": 0.5,
+        "y": 9,
+        "z": 0.5,
+        "yaw": 3.141592653589793,
+        "pitch": -0.12
+      },
+      "profile": {
+        "generator": "mythwrought-world-ascension-v56",
+        "kind": "mythwrought-generation-profile",
+        "seed": 1775983142,
+        "version": 1
+      }
+    },
+    "runtime": {
+      "health": 100,
+      "movement": {
+        "coyote": 0,
+        "jumpBuffer": 0,
+        "onGround": false,
+        "vX": 0,
+        "vY": -8,
+        "vZ": 0
+      },
+      "pending": null,
+      "stepTarget": null,
+      "windRide": {
+        "direction": -1,
+        "lower": 6,
+        "upper": 145.12,
+        "x": 272.5,
+        "z": 251.3
+      }
+    },
+    "activeRecordingSha256": "7075260226289bd88ec2388e916daf3fd794e12dfbf7dac0decbd27764306c78"
+  },
+  "motion": {
+    "clock": 110220000,
+    "pose": {
+      "x": 272.47450811036384,
+      "y": 37.43999074218704,
+      "z": 251.34357703762518,
+      "yaw": 0,
+      "pitch": -0.22
+    },
+    "observed": {
+      "x": 272.47450811036384,
+      "z": 251.34357703762518,
+      "feet": 37.43999074218704,
+      "yaw": 0,
+      "seed": 1775983142,
+      "creative": false,
+      "onGround": false
+    }
+  },
+  "activeSeconds": 0.13,
+  "fromWorker": true
+}

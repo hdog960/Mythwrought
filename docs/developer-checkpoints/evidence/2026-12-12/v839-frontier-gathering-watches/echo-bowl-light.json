@@ -1,0 +1,81 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v117-echo-bowl-light",
+  "scenario": "veilreach:event:echo-bowl-light",
+  "errors": [],
+  "groundedStartStaging": true,
+  "waypoints": [],
+  "build": "20261212-frontier-gather-watches-rc1",
+  "stage": "complete",
+  "beforeWatch": {
+    "revision": 8,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "harvest:mining:honey-opal",
+      "attemptId": "honey-opal:590:147:571:1",
+      "sourceRevision": "8",
+      "expectedRevision": 7,
+      "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v117-echo-bowl-light\",\"actor\":\"civ-builder\",\"attempt\":\"honey-opal:590:147:571:1\",\"source\":\"harvest:mining:honey-opal\",\"kind\":\"mining\",\"cell\":[590,147,571],\"expectedRevision\":8,\"outcome\":\"mining-request\"},\"time\":1797107088859}"
+    },
+    "claim": "honey-opal:590:147:571:1",
+    "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[590,147,571],\"itemId\":\"artifice:material:frontier-honey-opal\",\"quantity\":1}"
+  },
+  "outsideIntervalRefused": true,
+  "previousGatheringRefused": true,
+  "newGathering": {
+    "revision": 9,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "harvest:mining:honey-opal",
+      "attemptId": "honey-opal:590:147:573:1",
+      "sourceRevision": "1",
+      "expectedRevision": 8,
+      "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v117-echo-bowl-light\",\"actor\":\"civ-builder\",\"attempt\":\"honey-opal:590:147:573:1\",\"source\":\"harvest:mining:honey-opal\",\"kind\":\"mining\",\"cell\":[590,147,573],\"expectedRevision\":1,\"outcome\":\"mining-request\"},\"time\":1797107113233}"
+    },
+    "claim": "honey-opal:590:147:573:1",
+    "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[590,147,573],\"itemId\":\"artifice:material:frontier-honey-opal\",\"quantity\":1}"
+  },
+  "pass": true,
+  "completion": {
+    "open": {
+      "mode": "survival",
+      "id": "veilreach:event:echo-bowl-light:1",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v117-echo-bowl-light",
+        "generation": "celestial-frontier-botany-blackecho-passage-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 1,
+      "kind": "frontier-site-visited",
+      "sourceRef": "veilreach:island:echo-soundbox",
+      "committedMs": 1797107104892,
+      "phaseMs": 735142
+    },
+    "finish": {
+      "mode": "survival",
+      "id": "veilreach:event:echo-bowl-light:2",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v117-echo-bowl-light",
+        "generation": "celestial-frontier-botany-blackecho-passage-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 2,
+      "kind": "frontier-mineral-acquired",
+      "sourceRef": "veilreach:resource:honey-opal",
+      "committedMs": 1797107113631,
+      "phaseMs": 743881
+    },
+    "recognition": "Verified a honey opal exposure in the Soundbox."
+  },
+  "proof": {
+    "resourceId": "veilreach:resource:honey-opal",
+    "revision": 9,
+    "claim": "honey-opal:590:147:573:1",
+    "takenAt": 1797107113233
+  },
+  "badge": null,
+  "exactOfflineRecovery": true,
+  "priorSavePreserved": true
+}

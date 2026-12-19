@@ -1,0 +1,96 @@
+{
+  "schema": "mythwrought.residential-family-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 89,
+  "newlyAdmitted": 2,
+  "entries": [
+    {
+      "canonicalId": "r1:house:snow:small:003",
+      "sourceVersion": "36de683cb4b88c7fed96e38ac076088bed54a76eb69e2da0035304b86fee7d8d",
+      "roles": [
+        "residence"
+      ],
+      "classes": [
+        "village",
+        "town"
+      ],
+      "orientation": 0,
+      "rooms": 1,
+      "native": "sha256:17440cf8853e3a7027015d4ac1c68877b491ef1d47f7a4f38f61638eb60dec12#r1:house:snow:small:003",
+      "nativeSnapshot": "6791d25f32d14f04265fb6137db78ba8dc007cc6636869f9c0ac6723e71c4d4f",
+      "structuralBasis": {
+        "sourceVersion": "36de683cb4b88c7fed96e38ac076088bed54a76eb69e2da0035304b86fee7d8d",
+        "foundationContacts": 380,
+        "exercisedFoundationCells": 95,
+        "outsidePortals": 1
+      },
+      "familyInstalledEvidence": "sha256:3d95bf4b3c058038e3f06c0dfd537aa7c676c37f16d57fa2ada755dbea9b550a",
+      "indexedRoof": {
+        "roofCells": 380,
+        "count": 4864,
+        "origin": [
+          5,
+          14,
+          6
+        ],
+        "peak": 10304,
+        "indexedBytes": 401856,
+        "installed": "sha256:fb70184927b348dc2b89788523fd88e104515162bf40e732bf0e11bfde106315#r1:house:snow:small:003"
+      },
+      "visual": {
+        "receipt": "sha256:3d95bf4b3c058038e3f06c0dfd537aa7c676c37f16d57fa2ada755dbea9b550a",
+        "scope": "shared installed rendering"
+      },
+      "pack5Bytes": 44064,
+      "originalSource": {
+        "path": "src/building-pool/roadmap-1a/m2-housing-wave2.mjs",
+        "blob": "30a965695a9749bbe822bd52830fc51dd85bd6ec"
+      }
+    },
+    {
+      "canonicalId": "r1:house:snow:small:004",
+      "sourceVersion": "7e01556afdb6daedea1372e397d0e58278b9b6982487926e8270ceeaa848dca6",
+      "roles": [
+        "residence"
+      ],
+      "classes": [
+        "village",
+        "town"
+      ],
+      "orientation": 0,
+      "rooms": 1,
+      "native": "sha256:17440cf8853e3a7027015d4ac1c68877b491ef1d47f7a4f38f61638eb60dec12#r1:house:snow:small:004",
+      "nativeSnapshot": "5ce2660083fd3c05f83ab5dbe45384edd41d03ddc17e3aa5f5c9d669f4d84d76",
+      "structuralBasis": {
+        "sourceVersion": "7e01556afdb6daedea1372e397d0e58278b9b6982487926e8270ceeaa848dca6",
+        "foundationContacts": 418,
+        "exercisedFoundationCells": 105,
+        "outsidePortals": 1
+      },
+      "familyInstalledEvidence": "sha256:3d95bf4b3c058038e3f06c0dfd537aa7c676c37f16d57fa2ada755dbea9b550a",
+      "indexedRoof": {
+        "roofCells": 418,
+        "count": 4864,
+        "origin": [
+          6,
+          14,
+          5
+        ],
+        "peak": 10304,
+        "indexedBytes": 401856,
+        "installed": "sha256:fb70184927b348dc2b89788523fd88e104515162bf40e732bf0e11bfde106315#r1:house:snow:small:003"
+      },
+      "visual": {
+        "receipt": "sha256:3d95bf4b3c058038e3f06c0dfd537aa7c676c37f16d57fa2ada755dbea9b550a",
+        "scope": "shared installed rendering"
+      },
+      "pack5Bytes": 44064,
+      "originalSource": {
+        "path": "src/building-pool/roadmap-1a/m2-housing-wave3.mjs",
+        "blob": "3dd1c207f1c543e7f5139df0e99424a1a03687b3"
+      }
+    }
+  ],
+  "exceptions": []
+}

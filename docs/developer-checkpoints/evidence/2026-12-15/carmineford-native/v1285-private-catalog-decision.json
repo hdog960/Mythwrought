@@ -1,0 +1,73 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 203,
+  "status": "pending-canonical-review",
+  "candidateVersions": 1,
+  "entries": [
+    {
+      "canonicalId": "r2:butcher:desert:large:03",
+      "sourceVersion": "730ac0b052b4630f7c01a33c1f29d7a7fbaf5505c29399a89a89ce7e1dbad8aa",
+      "turns": 1,
+      "classes": [
+        "city"
+      ],
+      "item": "artifice:material:salted-provisions",
+      "role": "butcher",
+      "source": {
+        "path": "src/building-pool/unified/bookshops-and-butchers.mjs",
+        "blob": "d9c2822788cbbf5d257e7ef9d3f4530d6cb58797"
+      },
+      "terrainEvidence": [
+        {
+          "scope": {
+            "seed": 1467945716,
+            "site": "civ:surface-v1:1467945716:3:-1",
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "plot": {
+            "canonicalId": "r2:butcher:desert:large:03",
+            "sourceVersion": "730ac0b052b4630f7c01a33c1f29d7a7fbaf5505c29399a89a89ce7e1dbad8aa",
+            "turns": 1,
+            "origin": [
+              2718,
+              10,
+              -345
+            ]
+          },
+          "report": "559e51c4c2cf720b4f0dc3999011a65b834eae0c4410c5b15a7422b5d67b927d",
+          "placement": "35977373668ae47b7d45cbb6f2d42104e3f9da8184d1582faf5da69fea898c82",
+          "paving": "ad09c8ca430534c0084c5f9baf36bf49dab6097578750385d883e00995300026",
+          "entrances": 2
+        },
+        {
+          "scope": {
+            "seed": 1417612859,
+            "site": "civ:surface-v1:1417612859:0:-4",
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "plot": {
+            "canonicalId": "r2:butcher:desert:large:03",
+            "sourceVersion": "730ac0b052b4630f7c01a33c1f29d7a7fbaf5505c29399a89a89ce7e1dbad8aa",
+            "turns": 1,
+            "origin": [
+              397,
+              11,
+              -2769
+            ]
+          },
+          "report": "f87350f4cf5b0238f378eed3da3e93d72f49078fd05fe90c7a3dea0789f133ab",
+          "placement": "ef861b00841d7d9246c0b6e9a5989a9947444c3a9dafe9e446440cae50cf9a84",
+          "paving": "711c492427d454b7ed787437b482e475ec495aa32077f29bb84b21c7d61801e3",
+          "entrances": 2
+        }
+      ],
+      "native": "sha256:559e51c4c2cf720b4f0dc3999011a65b834eae0c4410c5b15a7422b5d67b927d#r2:butcher:desert:large:03",
+      "placementReceipt": "sha256:ad09c8ca430534c0084c5f9baf36bf49dab6097578750385d883e00995300026#r2:butcher:desert:large:03",
+      "functional": "sha256:91529108c3f9a2f0fa623d99a390c00b77d9afe20f3acda3478814368c67f854#r2:butcher:desert:large:03",
+      "originalVisual": "sha256:16e54bf4ea0bd58bc5d1a21dd30509d882c7d9e8e7a777f8ebc818e557dde02a#r2:butcher:desert:large:03",
+      "placementContractSha256": "87128c43c6d69eb07743ae0b2a387278d0909f87e0b773060f3a1a990a855dfe"
+    }
+  ]
+}

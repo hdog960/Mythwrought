@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import {writeFile} from 'node:fs/promises';
+import {WORLD_ASCENSION_BREAKWATER_WASH_GENERATOR as generator} from './src/environment-ground.mjs';
+import {FourRegionWorld,fourRegionProfile} from './src/manual-biomes/profile-world.mjs';
+import {Pack2LiveWorld} from './src/pack2-world.mjs';
+import {waterImmersion} from './src/physics.mjs';
+import {BLOCK,collides,raycast} from './src/voxel.mjs';
+const [output]=process.argv.slice(2), started=performance.now(), seed=27206;
+const world=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,generator)));
+const source=world.base.celestialFrontierSpillway, bottom=source.drop.at(-1), terrain=world.save(), pack2=world.pack2Snapshot();
+assert.deepEqual(bottom,[615,155,505]);
+const eyes=[], witnesses=[], blockers=new Map();
+let columns=0, checked=0, supported=0, rays=0, minHeight=null,maxHeight=null;
+const reach=63.97, solid=id=>id!==BLOCK.AIR&&id!==76;
+for(let x=576;x<=679;x++)for(let z=441;z<=545;z++){
+  if(x>=575&&x<=640&&z>=487&&z<=544 || x<615&&z>505 || Math.hypot(x-615,z-505)>reach)continue;
+  const px=x+.5,pz=z+.5;
+  columns++;
+  for(let feet=92;feet<=177;feet++){
+    if(Math.hypot(px-615.5,feet+1.55-155.5,pz-505.5)>reach)continue;
+    checked++;
+    if(!solid(world.get(x,feet-1,z))||solid(world.get(x,feet,z))||collides(world,px,feet,pz)||
+       !collides(world,px,feet-.002,pz)||waterImmersion(world,{x:px,feet,z:pz})!==0)continue;
+    supported++;
+    minHeight=minHeight===null?feet:Math.min(minHeight,feet);
+    maxHeight=maxHeight===null?feet:Math.max(maxHeight,feet);
+    if(eyes.length<12)eyes.push([px,feet,pz]);
+    for(const aim of [[615.5,155.5,505.5],[615.77,155.30,505.24],[615.28,155.73,505.31]]) {
+      const eye=[px,feet+1.55,pz], dir=aim.map((val,i)=>val-eye[i]), distance=Math.hypot(...dir);
+      if(distance>reach)continue;
+      rays++;
+      const hit=raycast(world,eye,dir,distance+.025,{includeNaturalPack2Water:true});
+      if(hit?.hit.every((val,i)=>val===bottom[i])) {
+        witnesses.push({stance:[px,feet,pz],aim,hit});
+        break;
+      }
+      if(hit?.hit){
+        const id=world.get(...hit.hit), count=blockers.get(id)??0;
+        blockers.set(id,count+1);
+      }
+    }
+  }
+}
+assert.deepEqual(world.save(),terrain);assert.deepEqual(world.pack2Snapshot(),pack2);
+const result={seed,generator,sourceVersion:world.base.upperSourceProfile.sourceVersion,bottom,reach,
+  bounds:{x:[576,679],feet:[92,177],z:[441,545]},localBreakwaterBoundsExcluded:{x:[575,640],z:[487,544]},
+  columns,checked,supported,rays,minHeight,maxHeight,eyes,witnesses,blockers:Object.fromEntries(blockers),
+  terrainAndPack2Exact:true,milliseconds:Math.round(performance.now()-started)};
+await writeFile(output,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify(result));

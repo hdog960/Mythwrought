@@ -1,0 +1,152 @@
+{
+  "base": "3aef31f6a0c2ebad11f0d928b3a46d8ea6d97734",
+  "version": "20261214-v1258",
+  "archiveAssets": 1492,
+  "baseManifestSha256": "480d4b1da919bc12e4567736a414e14435ddc45e2b75b3568117be1fbbe6e6b7",
+  "priorProductionCount": 196,
+  "candidateCount": 197,
+  "soleCandidate": {
+    "canonicalId": "r1:bathhouse:desert:large:001",
+    "sourceVersion": "07cf6befd8e57c83d4e0562e0e89e02e0dd474918c6fd4a7f7f1aa0e5e742e1e",
+    "classes": [
+      "city"
+    ],
+    "turns": [
+      0
+    ]
+  },
+  "oldApprovalRowsExact": true,
+  "priorSourceRowsExact": true,
+  "priorGeometryRowsExact": true,
+  "priorGeometryPinsExact": true,
+  "priorMetadataAndRuntimeRulesExact": true,
+  "unchangedBindingsSha256": "2012eabdc2359f8237aa90f80bda20957ad94c7197a389ed00e23a3f91cf40c7",
+  "unchangedFixtureReceivingSha256": "340aca2df6aa844efbecacdb0e9dae09bd47ec021eb884cc925f7f35a7efe1c5",
+  "decisionSha256": "cb381fb6bd77b45dda95465d7eaf4336611ea07e339c27a70526f353af563521",
+  "candidateFiles": {
+    "catalog-pins.mjs": "38267f2cacda8dbd82a0c0fc5eb7b0508efe07094ccad2f78478da694cad7d82",
+    "catalog.json.gz": "9eca66dd9231c469c8d2cb44373f5ca496bfb5d763c304fbd2554e35bf3ade35",
+    "production-approvals.json.gz": "b1a8dcdb4c06283340d3688b88f3f87c6e263a0094bf625004debff17b2107ea",
+    "decision.json": "cb381fb6bd77b45dda95465d7eaf4336611ea07e339c27a70526f353af563521",
+    "services/07cf6befd8e57c83d4e0562e0e89e02e0dd474918c6fd4a7f7f1aa0e5e742e1e.json.gz": "fcf7622ceaf97562bf062a620a423701944cce3b6cec03ecca4542faf5a5e72c"
+  },
+  "packerReproducible": true,
+  "pendingCanonicalReview": true,
+  "productionQualified": false,
+  "release": "20261214-qasr-city-private-catalog-rc1",
+  "stage": {
+    "version": "20261214-v125813",
+    "assets": 1493,
+    "files": 1492,
+    "assetBytes": 21734109,
+    "linked": 1477,
+    "copied": 15,
+    "manifestSha256": "4551e8482fbf7c990495145d38ff1cabc3ba41a91a6600953f9993bc028b9de8",
+    "recoverySha256": "c8d8c9d7a5d843e7f687a96951311202dc8a856381a81d23e65d759e0a4b6da6",
+    "recoveryModuleSha256": "c0b96849cb236f01f3a6ae5ecee7ec30373b67f949be6d48502f8caa5441c63d"
+  },
+  "manifestChanges": {
+    "added": [
+      "./assets/civilization/ordinary-desert-production/services/07cf6befd8e57c83d4e0562e0e89e02e0dd474918c6fd4a7f7f1aa0e5e742e1e.json.gz"
+    ],
+    "changed": [
+      "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+      "./assets/civilization/ordinary-desert-production/catalog.json.gz",
+      "./assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+      "./",
+      "./index.html",
+      "./src/app-update.mjs",
+      "./sw-m5.js",
+      "./sw-nonblock-stage.js"
+    ],
+    "removed": []
+  },
+  "approvalSha256": "f912b92b0be7071e92ca0f2b2e7903c3498af7bf7850883a86286b040a9a5f13",
+  "capacitySha256": "dba52013ff191ea5fb3373acbac449744c965bc037a79eb21b302c0bc87eef15",
+  "privateCityCapacity": {
+    "biome": "desert",
+    "classification": "city",
+    "originalSizes": [
+      20,
+      30
+    ],
+    "minimumResidents": 32,
+    "qualifiedVersions": 39,
+    "uniqueBuildingCapacity": 25,
+    "missingRoles": [],
+    "byCount": [
+      {
+        "count": 20,
+        "possibleBeds": 35,
+        "state": "ready-for-terrain-survey"
+      },
+      {
+        "count": 21,
+        "possibleBeds": 35,
+        "state": "ready-for-terrain-survey"
+      },
+      {
+        "count": 22,
+        "possibleBeds": 35,
+        "state": "ready-for-terrain-survey"
+      },
+      {
+        "count": 23,
+        "possibleBeds": 35,
+        "state": "ready-for-terrain-survey"
+      },
+      {
+        "count": 24,
+        "possibleBeds": 35,
+        "state": "ready-for-terrain-survey"
+      },
+      {
+        "count": 25,
+        "possibleBeds": 35,
+        "state": "ready-for-terrain-survey"
+      },
+      {
+        "count": 26,
+        "possibleBeds": 35,
+        "state": "insufficient-eligible-buildings"
+      },
+      {
+        "count": 27,
+        "possibleBeds": 35,
+        "state": "insufficient-eligible-buildings"
+      },
+      {
+        "count": 28,
+        "possibleBeds": 35,
+        "state": "insufficient-eligible-buildings"
+      },
+      {
+        "count": 29,
+        "possibleBeds": 35,
+        "state": "insufficient-eligible-buildings"
+      },
+      {
+        "count": 30,
+        "possibleBeds": 35,
+        "state": "insufficient-eligible-buildings"
+      }
+    ]
+  },
+  "packerTests": [
+    {
+      "result": "verified pending packet using a verified original transfer",
+      "geometryReads": 1,
+      "originalArchiveReads": 0
+    },
+    {
+      "result": "same five bytes and decisions rebuilt from the pinned archive without a transfer",
+      "geometryReads": 1,
+      "originalArchiveReads": 1,
+      "elapsedSeconds": 0.8207866
+    },
+    {
+      "result": "unsigned review refused before writing",
+      "reason": "missing scoped canonical visual approval"
+    }
+  ]
+}

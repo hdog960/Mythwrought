@@ -1,0 +1,41 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 193,
+  "status": "pending-canonical-review",
+  "candidateVersions": 1,
+  "entries": [
+    {
+      "canonicalId": "r1:bathhouse:desert:small:003",
+      "sourceVersion": "4b5e60dd820ad182612937b8845f9a926b1d9e6c0335ff8bbf7bd2edffdbe473",
+      "turns": 0,
+      "classes": [
+        "village"
+      ],
+      "role": "bath-attendant",
+      "source": {
+        "path": "src/building-pool/roadmap-1b/m2r-regional-source.mjs",
+        "blob": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3"
+      },
+      "terrainEvidence": [
+        {
+          "seed": 1417612859,
+          "report": "4c8c538a0675e27da814458dc2caf8a7d7cc0dff501c18b55457143c9d89367f",
+          "stage": "26ddde7b0e4685d2b2bdd93bc2a7e2c2b6dd729381d494601fe1442389c06b91"
+        },
+        {
+          "seed": 1518278573,
+          "report": "9d48b600c2f3458e22244dbb679c3d25dbe72e9016a8f3a73095f8e0b23c6022",
+          "stage": "e84b81ed3dea0b9316b884cb65b53cd2864ea9a19a7431ffc3e1d1604de1e4fc"
+        }
+      ],
+      "intrinsic": "sha256:107bee8ad28fea8533bccb572f80808d6ec21840004f72130b776dfbcfdf597d#r1:bathhouse:desert:small:003",
+      "native": "sha256:38740a382cfe4d5ac08b14592696bf0692f0bfe42092190c40d9bff661d33e5e#r1:bathhouse:desert:small:003",
+      "placementReceipt": "sha256:26ddde7b0e4685d2b2bdd93bc2a7e2c2b6dd729381d494601fe1442389c06b91#r1:bathhouse:desert:small:003",
+      "functional": "sha256:40c16973052b1c878485d5c0a3eb7cdd6954719958135f891fe79e6506251743#r1:bathhouse:desert:small:003",
+      "originalVisual": "sha256:186ad4d17c3a2f8db5696e17eb31f9a2c6f56b7ce3409227c18ebcb8ac6debf8#r1:bathhouse:desert:small:003",
+      "placementContractSha256": "ef12feb21db6dedf440c642af4918a36a0b0ce8274b48525c2d8b113623d0ec8"
+    }
+  ]
+}

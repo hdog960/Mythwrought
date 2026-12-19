@@ -1,0 +1,457 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "scope": {
+    "site": "civ:surface-v1:180:3:3",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v45"
+  },
+  "placementSha256": "6910f145d82ba4f15375a3e80c2bc950bad9cd16af2e64b1927a72eaa97fb668",
+  "pavedStageSha256": "39ee541b382e9d8b3b9b2ee8fd940d9d2fce4a7cd1d043c2d5f18d6da27fbae7",
+  "exactTerrainPlacementEvidence": 12,
+  "exactLiveVisualEvidence": 12,
+  "townAdmissions": 0,
+  "evidence": {
+    "native": {
+      "file": "native.json",
+      "sha256": "bce6ffb9c4d7500d18e44834fbd448052ed57b7cb4feb974e3e77a5542a97ac0"
+    },
+    "browser": {
+      "file": "chromium.json",
+      "sha256": "2115f59d292ffbcfe634402744528626d7d7ba543c94c8f1eafb546765dfc036"
+    }
+  },
+  "buildings": [
+    {
+      "canonicalId": "r1:tavern:desert:large:002",
+      "sourceVersion": "bc09cf4463eb94efe17346a5394f074f1a596462af9dcf7a8cdbe5944ca40b04",
+      "title": "Duneflute Caravan Tavern",
+      "origin": [
+        2532,
+        12,
+        2703
+      ],
+      "turns": 0,
+      "structural": {
+        "sourceCells": 6002,
+        "nativeStandingCells": 754
+      },
+      "functional": {
+        "nativeDoorPairs": 10,
+        "stockEntryVerified": true
+      },
+      "stockVisual": {
+        "origin": [
+          2532,
+          12,
+          2703
+        ],
+        "turns": 0,
+        "file": "tavern-desert-large-002.png",
+        "sha256": "4b5adab58767df48c8f2f469a361736e8cca7342d6e6102522e75d5b0c5a3db7",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:011",
+      "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+      "title": "Clayarch Dogleg Terrace House",
+      "origin": [
+        2479,
+        8,
+        2717
+      ],
+      "turns": 2,
+      "structural": {
+        "sourceCells": 4987,
+        "nativeStandingCells": 602
+      },
+      "functional": {
+        "nativeDoorPairs": 10,
+        "stockEntryVerified": true
+      },
+      "stockVisual": {
+        "origin": [
+          2479,
+          8,
+          2717
+        ],
+        "turns": 2,
+        "file": "house-desert-medium-011.png",
+        "sha256": "fc674f0605fa4c59849f30355c569b732469309b3330dc924dd4fe1a3910b70d",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:010",
+      "sourceVersion": "36770197b6debcb95140b6f3c8c6b39d0031c56874f15b0a5435be211e6ce2fc",
+      "title": "Sundrift Offset Court House",
+      "origin": [
+        2581,
+        12,
+        2620
+      ],
+      "turns": 0,
+      "structural": {
+        "sourceCells": 4849,
+        "nativeStandingCells": 684
+      },
+      "functional": {
+        "nativeDoorPairs": 8,
+        "stockEntryVerified": true
+      },
+      "stockVisual": {
+        "origin": [
+          2581,
+          12,
+          2620
+        ],
+        "turns": 0,
+        "file": "house-desert-medium-010.png",
+        "sha256": "6e494fba1cf6b31894c1b6bfae273e48920ebfd3c8690f82fd99081accd010f3",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r2:butcher:desert:small:01",
+      "sourceVersion": "dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b",
+      "title": "Redwash Offset Provision House",
+      "origin": [
+        2618,
+        13,
+        2713
+      ],
+      "turns": 1,
+      "structural": {
+        "sourceCells": 2849,
+        "nativeStandingCells": 355
+      },
+      "functional": {
+        "nativeDoorPairs": 2,
+        "stockEntryVerified": true
+      },
+      "stockVisual": {
+        "origin": [
+          2618,
+          13,
+          2713
+        ],
+        "turns": 1,
+        "file": "butcher-desert-small-01.png",
+        "sha256": "d94d6bd26feba560c6b225019c3b3559c5e674dd5dc0667fd56bd0672fe682f9",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:019",
+      "sourceVersion": "d2d49f26517d9c94aa7b74225de49e63c9963f437924bbd2514b3a997904ee0b",
+      "title": "Coppershade Side Court House",
+      "origin": [
+        2542,
+        11,
+        2600
+      ],
+      "turns": 0,
+      "structural": {
+        "sourceCells": 6334,
+        "nativeStandingCells": 818
+      },
+      "functional": {
+        "nativeDoorPairs": 9,
+        "stockEntryVerified": true
+      },
+      "stockVisual": {
+        "origin": [
+          2542,
+          11,
+          2600
+        ],
+        "turns": 0,
+        "file": "house-desert-medium-019.png",
+        "sha256": "e43a3b9f31b716a5325bb21390144fcde9d65717a947b39d1a9f91e4c0af65f8",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r2:market-square:desert:medium:04",
+      "sourceVersion": "24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38",
+      "title": "Cinnabar Split Yard Exchange",
+      "origin": [
+        2541,
+        13,
+        2645
+      ],
+      "turns": 2,
+      "structural": {
+        "sourceCells": 4742,
+        "nativeStandingCells": 593
+      },
+      "functional": {
+        "nativeDoorPairs": 2,
+        "stockEntryVerified": true
+      },
+      "stockVisual": {
+        "origin": [
+          2541,
+          13,
+          2645
+        ],
+        "turns": 2,
+        "file": "market-square-desert-medium-04.png",
+        "sha256": "a3d079fa7f5fb51648866319ef738292beea5a1e8e9a246a57fc9fa8dc0d1a9f",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:015",
+      "sourceVersion": "b256f2e8b47e266823c8c33e2ceec5c7d4c23a42524473cb0745fb31105744e2",
+      "title": "Clayrill Stepped Hall House",
+      "origin": [
+        2545,
+        13,
+        2553
+      ],
+      "turns": 1,
+      "structural": {
+        "sourceCells": 5503,
+        "nativeStandingCells": 624
+      },
+      "functional": {
+        "nativeDoorPairs": 9,
+        "stockEntryVerified": true
+      },
+      "stockVisual": {
+        "origin": [
+          2545,
+          13,
+          2553
+        ],
+        "turns": 1,
+        "file": "house-desert-medium-015.png",
+        "sha256": "353635e0911508a7ae9b306c9ea34533246e3a6989408ff738e7bc5273b0911e",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:stable:desert:medium:001",
+      "sourceVersion": "586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d",
+      "title": "Ochreshade Split-Yard Stable",
+      "origin": [
+        2675,
+        10,
+        2728
+      ],
+      "turns": 1,
+      "structural": {
+        "sourceCells": 3320,
+        "nativeStandingCells": 615
+      },
+      "functional": {
+        "nativeDoorPairs": 8,
+        "stockEntryVerified": true
+      },
+      "stockVisual": {
+        "origin": [
+          2675,
+          10,
+          2728
+        ],
+        "turns": 1,
+        "file": "stable-desert-medium-001.png",
+        "sha256": "845b7b9ba743beea534c88971e92b0dd409f2cbf258cc533932e03ddb92626d1",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:018",
+      "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+      "title": "Sandglass Three Wing House",
+      "origin": [
+        2731,
+        11,
+        2725
+      ],
+      "turns": 3,
+      "structural": {
+        "sourceCells": 5672,
+        "nativeStandingCells": 576
+      },
+      "functional": {
+        "nativeDoorPairs": 9,
+        "stockEntryVerified": true
+      },
+      "stockVisual": {
+        "origin": [
+          2731,
+          11,
+          2725
+        ],
+        "turns": 3,
+        "file": "house-desert-medium-018.png",
+        "sha256": "f543fad9508fdda1b28f71da1e0fd947ce7ef422e2a4ef8466e2220607106c0a",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r2:theater:desert:small:01",
+      "sourceVersion": "d7bb48c36fb0d6ddcd626468380217b9741044378cda9f87a2831b3257ba1cc4",
+      "title": "Ochrelamp Stepside Theater",
+      "origin": [
+        2610,
+        9,
+        2676
+      ],
+      "turns": 2,
+      "structural": {
+        "sourceCells": 3829,
+        "nativeStandingCells": 473
+      },
+      "functional": {
+        "nativeDoorPairs": 2,
+        "stockEntryVerified": true
+      },
+      "stockVisual": {
+        "origin": [
+          2610,
+          9,
+          2676
+        ],
+        "turns": 2,
+        "file": "theater-desert-small-01.png",
+        "sha256": "44a8ce7fa985c32b6cb94ce22bbeba08a4519d35a8f96304a3f60905e638397f",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r2:temple:desert:small:03",
+      "sourceVersion": "d5e3680e2e4f388ac9e639deddfb076de5eea070258547847331330bea515ff0",
+      "title": "Sunshale Court of the Five Lamps",
+      "origin": [
+        2654,
+        14,
+        2678
+      ],
+      "turns": 1,
+      "structural": {
+        "sourceCells": 3634,
+        "nativeStandingCells": 542
+      },
+      "functional": {
+        "nativeDoorPairs": 2,
+        "stockEntryVerified": true
+      },
+      "stockVisual": {
+        "origin": [
+          2654,
+          14,
+          2678
+        ],
+        "turns": 1,
+        "file": "temple-desert-small-03.png",
+        "sha256": "59c1069e725b91caa3c234b102945906619d8d58d289803ff6976afa49888703",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:house:desert:small:011",
+      "sourceVersion": "b5e99f21e34862c4285010c1b2c853158833096b994dc92cfbb2af3973858c84",
+      "title": "Marrowdune Split-Court House",
+      "origin": [
+        2573,
+        10,
+        2731
+      ],
+      "turns": 3,
+      "structural": {
+        "sourceCells": 3886,
+        "nativeStandingCells": 526
+      },
+      "functional": {
+        "nativeDoorPairs": 8,
+        "stockEntryVerified": true
+      },
+      "stockVisual": {
+        "origin": [
+          2573,
+          10,
+          2731
+        ],
+        "turns": 3,
+        "file": "house-desert-small-011.png",
+        "sha256": "bd3cb9a69796361b19d7d1b79dd4554bb8430064986acfaed17b0b75186a4fa8",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "release": "20261214-civilization-cohort-qualification-rc1",
+  "errors": [],
+  "catalog": {
+    "checked": [
+      {
+        "canonicalId": "r1:house:desert:small:001",
+        "sourceVersion": "d25447b32e16a831becee57eca5aa771af06ea8a60ade5dd6deb7613389c7cb3",
+        "classes": [
+          "town",
+          "village"
+        ],
+        "turns": [
+          0
+        ],
+        "rooms": 1
+      },
+      {
+        "canonicalId": "r1:house:desert:small:002",
+        "sourceVersion": "72bdc34f6beb7c4d0818273fb75b20e395ab24ae247c2a84eb2308bf5ab60b40",
+        "classes": [
+          "town",
+          "village"
+        ],
+        "turns": [
+          0
+        ],
+        "rooms": 1
+      }
+    ],
+    "offline": true,
+    "qualifiedVersions": 146,
+    "originalVersions": 3030,
+    "town": {
+      "biome": "desert",
+      "classification": "town",
+      "originalSizes": [
+        12,
+        16
+      ],
+      "minimumResidents": 16,
+      "qualifiedVersions": 24,
+      "uniqueBuildingCapacity": 24,
+      "missingRoles": [],
+      "byCount": [
+        {
+          "count": 12,
+          "possibleBeds": 24,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 13,
+          "possibleBeds": 26,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 14,
+          "possibleBeds": 28,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 15,
+          "possibleBeds": 30,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 16,
+          "possibleBeds": 32,
+          "state": "ready-for-terrain-survey"
+        }
+      ]
+    },
+    "fetched": [
+      "/assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+      "/assets/civilization/ordinary-desert-production/catalog.json.gz",
+      "/assets/civilization/ordinary-desert-production/housing/d25447b32e16a831becee57eca5aa771af06ea8a60ade5dd6deb7613389c7cb3.json.gz",
+      "/assets/civilization/ordinary-desert-production/housing/72bdc34f6beb7c4d0818273fb75b20e395ab24ae247c2a84eb2308bf5ab60b40.json.gz"
+    ]
+  },
+  "stage": "exact original Town catalog and building payloads verified offline"
+}

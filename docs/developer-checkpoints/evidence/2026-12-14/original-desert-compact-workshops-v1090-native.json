@@ -1,0 +1,100 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1467945716,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1467945716:3:-1",
+    "classification": "city",
+    "biome": "desert",
+    "center": [
+      2719,
+      8,
+      -333
+    ],
+    "radius": 48,
+    "minY": 5,
+    "maxY": 10,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      260,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 4,
+  "results": [
+    {
+      "canonicalId": "r3a:carpenter:desert:medium:1",
+      "sourceVersion": "bba7078aca3f279a36dd4c10c56f3ee2ecdf8b66d18e57ed8addac60f75fe1d1",
+      "role": "industry",
+      "state": "exception",
+      "centers": 16,
+      "attempts": 4303,
+      "indexedRefusals": 3508,
+      "refusals": {
+        "surface-rise": 1722,
+        "foundation-depth": 599,
+        "pack3-section-budget": 324,
+        "plot-surface": 1263,
+        "entrance": 104,
+        "road": 289,
+        "already-tested-pose": 2
+      },
+      "mountedRefusals": []
+    },
+    {
+      "canonicalId": "r3a:stonemason:desert:medium:1",
+      "sourceVersion": "cefb2edecd0e277a0600878092add0a6249bbf19555e54deb96856302d47d098",
+      "role": "industry",
+      "state": "exception",
+      "centers": 16,
+      "attempts": 4269,
+      "indexedRefusals": 2873,
+      "refusals": {
+        "surface-rise": 1167,
+        "foundation-depth": 608,
+        "pack3-section-budget": 671,
+        "plot-surface": 1214,
+        "entrance": 104,
+        "road": 492,
+        "already-tested-pose": 13
+      },
+      "mountedRefusals": []
+    },
+    {
+      "canonicalId": "r3a:mining-workshop:desert:medium:1",
+      "sourceVersion": "355e158b945d7bec2d89d213999f3ad3f98d0b8726d123525fb352f7cf30de98",
+      "role": "industry",
+      "state": "intrinsic-construction-limit",
+      "owner": "manual14",
+      "cells": 2702,
+      "limit": 2048,
+      "attempts": 0
+    },
+    {
+      "canonicalId": "r3a:armorer:desert:medium:1",
+      "sourceVersion": "a01ba7dd9d3e5ff4fc375125cfb34edc7c9d78c322b650903b4d543b50cd0460",
+      "role": "industry",
+      "state": "exception",
+      "centers": 16,
+      "attempts": 4334,
+      "indexedRefusals": 1872,
+      "refusals": {
+        "road": 693,
+        "entrance": 97,
+        "pack3-section-budget": 1576,
+        "plot-surface": 615,
+        "foundation-depth": 484,
+        "surface-rise": 865,
+        "already-tested-pose": 4
+      },
+      "mountedRefusals": []
+    }
+  ],
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 97383
+}

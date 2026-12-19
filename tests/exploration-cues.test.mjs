@@ -23,6 +23,18 @@ test('cave cue requires genuine seeded air, solid floor and roof and a continuou
   assert.equal(naturalCaveCorridor(world,{x:NaN,feet:0,z:0}),false);
 });
 
+test('a solid player replacement cannot supply the natural cave witness',()=>{
+  const world=new VoxelWorld(27051);
+  const pose={x:-28.5,feet:-1,z:-5.5};
+  assert.equal(naturalCaveCorridor(world,pose),true);
+  assert.equal(world.get(-29,-2,-6),BLOCK.STONE);
+  assert.ok(world.set(-29,-2,-6,BLOCK.WOOD));
+  assert.equal(world.get(-29,-2,-6),BLOCK.WOOD);
+  assert.equal(naturalCaveCorridor(world,pose),false);
+  assert.ok(world.set(-29,-2,-6,BLOCK.STONE));
+  assert.equal(naturalCaveCorridor(world,pose),true);
+});
+
 test('discovery announces entry once, resets on exit and respects cooldown',()=>{
   let s=updateCaveDiscovery(null,false,0);
   s=updateCaveDiscovery(s,true,100);assert.equal(s.entered,true);

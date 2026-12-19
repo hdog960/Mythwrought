@@ -1,0 +1,33 @@
+{
+  "scope": "Installed exact private Recorder candidate, activation-timed manual attempt. Automatic capture pending.",
+  "sourceHead": "a2745ac4271be91e644c2d8be28bea66ff4da9be",
+  "implementation": "79fa9cb28a99df2ddefeb46fc2a9cdd8663bf1d4",
+  "recorderSha256": "12d96d3479bdfb1855fd0409ee4341f3882ea7f882d59cdf258c8e57cb7b0701",
+  "manifestSha256": "8e2fae3e4644ee4fb75c47c1e3cfc7d60979f76eb7882a24a4a142dea5864390",
+  "browser": "159.0.8154.58",
+  "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "offline": true,
+  "expectedSeconds": [
+    2.3,
+    4.5
+  ],
+  "observedSeconds": 5.8328,
+  "result": "failed existing manual clip duration check",
+  "manualCaptureTiming": {
+    "targetMs": 3150,
+    "requestedAtMs": 3744.5999999940395,
+    "activatedAtMs": 6436.5,
+    "framesAtActivation": 228,
+    "deadlineAtMs": 9586.5,
+    "movementStartedAtMs": 6468.0999999940395,
+    "deadlineReadyAtMs": 9592,
+    "stopClickedAtMs": 9596.299999982119,
+    "stopElapsedMs": 3159.7999999821186,
+    "framesAtStop": 417
+  },
+  "requestToStopMs": 5851.699999988079,
+  "firstFrameAfterGapSeconds": 2.6827,
+  "video": "recorder-a2745ac4-offline-direct3d-activation-duration.mp4",
+  "videoBytes": 425299,
+  "videoSha256": "cf3016f2c64621cb432f2a61aec3ea12a404a8dcfc5d172d0abe7e3bbe7a55d5"
+}

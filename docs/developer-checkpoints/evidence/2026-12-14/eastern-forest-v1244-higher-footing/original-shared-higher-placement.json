@@ -1,0 +1,97 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 17666723,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:17666723:-1:-1",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      -292,
+      7,
+      -267
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 8,
+    "bearingSamples": 22,
+    "surfaceMaterials": [
+      1,
+      403,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "wideSurvey": true,
+  "archiveReads": 0,
+  "transferReads": 1,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r1:house:enchanted-forest:medium:002",
+      "sourceVersion": "1c575dbba7cdeb2b28677d75ff7afbe9e3fc7b0381d0b6c27612fc94f29e1e08",
+      "role": "housing",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 13337,
+      "indexedRefusals": 11937,
+      "screenedPoseRefusals": 457,
+      "refusals": {
+        "pack3-section-budget": 454,
+        "plot-surface": 11904,
+        "plot-reserved": 934,
+        "surface-rise": 14,
+        "unconnected-plot": 3,
+        "clearance": 9,
+        "foundation-depth": 19
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          -441,
+          12,
+          -325
+        ],
+        "turns": 0,
+        "foundations": 878,
+        "stageSha256": "931071e869b15d023c27108250a09b6e8c05dc8781360029527771d92f46afe9",
+        "mountedEntrances": [
+          {
+            "at": [
+              -431,
+              13,
+              -324
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "civ:surface-v1:17666723:-1:-1:r1:house:enchanted-forest:medium:002:sleeping",
+              "room": "sleeping",
+              "bed": [
+                -439,
+                13,
+                -316
+              ],
+              "bedVariant": "wanderer-quilt",
+              "bedRotation": 0,
+              "routePositions": 22
+            }
+          ],
+          "exactColdHousing": true
+        }
+      }
+    }
+  ],
+  "reservedLotsEvidenceSha256": "074556b8f745bd770d868dc8f66fb2d63f964c568331d728353a92053288ee04",
+  "worldMilliseconds": 19672,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 141847
+}

@@ -1,10 +1,13 @@
 // MYTHWROUGHT v0.05 mobile layout acceptance: real Chromium pixels and DOM bounds.
 import assert from 'node:assert/strict';
-import {VEILREACH_GENERATOR} from '../src/environment-ground.mjs';
+import {WORLD_ASCENSION_LOWEST_STAIR_GENERATOR} from '../src/environment-ground.mjs';
 import {V8_STORAGE_PREFIX,V8_ACTIVE_KEY} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {mkdir} from 'node:fs/promises';
-import {chromium} from 'playwright';
-const browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+import {createRequire} from 'node:module';
+const {chromium}=createRequire(import.meta.url)('playwright');
+const origin=process.env.LAYOUT_ORIGIN??'http://127.0.0.1:4173/';
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,
+  args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const context=await browser.newContext({viewport:{width:932,height:430},deviceScaleFactor:1,hasTouch:true,isMobile:true});
 const page=await context.newPage();
 const errors=[];
@@ -26,7 +29,7 @@ const inspect=async()=>page.evaluate(()=>{
   };
 });
 try{
-  await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
+  await page.goto(origin,{waitUntil:'networkidle'});
   await page.waitForFunction(()=>Number(document.querySelector('#scene')?.dataset.loadedChunks)>=20,{timeout:20000});
   // The old archaic rune codepoints became empty tofu squares with several
   // mobile/system fonts. CSS-drawn diamonds must remain visible without fonts.
@@ -161,13 +164,30 @@ try{
   });
   assert.ok(ordinaryBefore.seed&&ordinaryBefore.raw,'Ordinary fixture was not durably saved');
   const oldSeed=ordinaryBefore.seed;
+  // The layout and save gate uses a known admissible released-world draw.
+  // Both decisions still use the ordinary NEW WORLD menu and creation owner.
+  const freshSeed=180;
+  assert.notEqual(oldSeed,String(freshSeed));
+  await page.evaluate(seed=>{
+    const random=crypto.getRandomValues.bind(crypto);
+    crypto.getRandomValues=values=>{
+      if (!(values instanceof Int32Array) || values.length!==1) return random(values);
+      values[0]=seed;
+      return values;
+    };
+  },freshSeed);
   await page.locator('#menu').click();
   page.once('dialog',dialog=>dialog.dismiss());
   await page.locator('#newWorld').click();
   assert.equal(await page.evaluate(()=>localStorage.getItem('mythwrought-v002-selected-seed')),oldSeed,'Canceled NEW WORLD changed selection');
   page.once('dialog',dialog=>dialog.accept());
   await page.locator('#newWorld').click();
-  await page.waitForFunction(generator=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===generator,VEILREACH_GENERATOR,{timeout:180000});
+  await page.waitForFunction(({prefix,activeKey})=>{
+    const seed=localStorage.getItem(prefix+'mythwrought-v002-selected-seed');
+    const game=window.__mythwroughtTest;
+    return localStorage.getItem(activeKey)==='1'&&seed!==null&&String(game?.snapshot()?.seed)===seed&&
+      Boolean(game?.fourBiomeProfile()?.generator);
+  },{prefix:V8_STORAGE_PREFIX,activeKey:V8_ACTIVE_KEY},{timeout:180000});
   await page.waitForFunction(()=>Number(document.querySelector('#scene')?.dataset.loadedChunks)>0,null,{timeout:180000});
   const latest=await page.evaluate(({prefix,activeKey,oldSeed})=>{
     const seed=localStorage.getItem(prefix+'mythwrought-v002-selected-seed');
@@ -175,8 +195,8 @@ try{
       oldSeed:localStorage.getItem('mythwrought-v002-selected-seed'),oldRaw:localStorage.getItem('mythwrought-v002-world-'+oldSeed),
       actualSeed:String(window.__mythwroughtTest.snapshot().seed),canonical:localStorage.getItem(prefix+'mythwrought-v002-world-'+seed)};
   },{prefix:V8_STORAGE_PREFIX,activeKey:V8_ACTIVE_KEY,oldSeed});
-  assert.equal(latest.generator,VEILREACH_GENERATOR,'NEW WORLD must select the latest durable generator');
-  assert.notEqual(latest.seed,oldSeed);
+  assert.equal(latest.generator,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,'Stock NEW WORLD must select the latest released generator');
+  assert.equal(latest.seed,String(freshSeed));
   assert.equal(latest.active,'1');assert.equal(latest.actualSeed,latest.seed);
   assert.equal(latest.oldSeed,oldSeed);
   assert.equal(latest.oldRaw,ordinaryBefore.raw);

@@ -1,0 +1,95 @@
+{
+  "scope": "Two exact additional source materials in two separately evaluated genuine historical Veilreach physical owners. Controlled native composition only.",
+  "seed": 180,
+  "generator": "mythwrought-upper-veilreach-v2",
+  "reports": [
+    {
+      "owner": [
+        2,
+        2,
+        6
+      ],
+      "canonicalId": "r1:house:enchanted-forest:small:002",
+      "sourceVersion": "cc6667ba5280b4e2dffa446aaa90cfb62998b2491902c6da73c065237e5ca844",
+      "asset": "pack3:023",
+      "originalCells": 66,
+      "terrainBytes": 451656,
+      "status": "terrain-overlap",
+      "reason": "Exact source overlaps natural terrain at all controlled lifts"
+    },
+    {
+      "owner": [
+        2,
+        2,
+        6
+      ],
+      "canonicalId": "r1:house:snow:large:002",
+      "sourceVersion": "0dfd04ab52434257ce104837c349692102b4d2070eee646ea3c71f8a23b236a0",
+      "asset": "pack3:025",
+      "originalCells": 72,
+      "terrainBytes": 451656,
+      "status": "terrain-overlap",
+      "reason": "Exact source overlaps natural terrain at all controlled lifts"
+    },
+    {
+      "owner": [
+        2,
+        1,
+        6
+      ],
+      "canonicalId": "r1:house:enchanted-forest:small:002",
+      "sourceVersion": "cc6667ba5280b4e2dffa446aaa90cfb62998b2491902c6da73c065237e5ca844",
+      "asset": "pack3:023",
+      "originalCells": 66,
+      "terrainBytes": 368280,
+      "top": 114,
+      "status": "native-composed",
+      "roofIndices": 23364,
+      "roofVertices": 9042,
+      "roofBytes": 372240,
+      "uploadBytes": 638220,
+      "waterBytes": 0,
+      "backingPeak": 1767480,
+      "oldEstimate": 2485956,
+      "previouslyFalseRefused": true,
+      "vertexSha256": "ca9885701b84d14896f80a419b491989550f2d8de5289eb936430a3567e36e78",
+      "indexSha256": "fc4b55a1b2bca0a7f2c3b7d78910937b0418da750e0106ba381d7f937daf2d9c"
+    },
+    {
+      "owner": [
+        2,
+        1,
+        6
+      ],
+      "canonicalId": "r1:house:snow:large:002",
+      "sourceVersion": "0dfd04ab52434257ce104837c349692102b4d2070eee646ea3c71f8a23b236a0",
+      "asset": "pack3:025",
+      "originalCells": 72,
+      "terrainBytes": 368280,
+      "top": 115,
+      "status": "native-composed",
+      "roofIndices": 19872,
+      "roofVertices": 7704,
+      "roofBytes": 317088,
+      "uploadBytes": 583068,
+      "waterBytes": 0,
+      "backingPeak": 1657176,
+      "oldEstimate": 2227548,
+      "previouslyFalseRefused": true,
+      "vertexSha256": "307f229c70206b2640b552ab980d3ba8e91b80b24d952cbea29e1a5c46fd4250",
+      "indexSha256": "a59c5cae6f4a47326e5575d431df1f3f5d33cc1fbdf7298c22d8f228f7d9c112"
+    }
+  ],
+  "product": "Shared terrain composer with exact backing-memory accounting, source SHA-256 3615b4e8aa1bf209aa4919d219c1e430bf09b986a35c7e22396f5301ea534b4b",
+  "implementation": "6b144e4e8d3328ac0469f2fb74dcaef43711efa2",
+  "previousEstimate": "Calculated from the previous exact staging formula on each successfully mounted input. The old executable stage was not re-run for these two cases.",
+  "reproduction": "node --test tests/upper-compact-roof-staging.test.mjs",
+  "commandChecksPassed": 10,
+  "preservedLimits": {
+    "roofVertices": 12000,
+    "roofBytes": 432000,
+    "roofIndices": 24000,
+    "physicalOwnerBytes": 884736,
+    "stagingBytes": 2097152
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "release": "20261204-connected-town-roads-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 42,
+  "digest": "0eacbeecef237aeee15acb47611ba4c1efdeb42b7577c3ae5d6d684d22c7f91d",
+  "service": "r2:butcher:desert:small:01",
+  "door": [
+    3474,
+    14,
+    3474
+  ],
+  "approach": [
+    3479,
+    10,
+    3474
+  ],
+  "entrances": [
+    {
+      "at": [
+        3474,
+        14,
+        3474
+      ],
+      "facing": "east",
+      "cross": 2,
+      "lane": 3474.6,
+      "approach": [
+        3479,
+        10,
+        3474
+      ]
+    },
+    {
+      "at": [
+        3474,
+        14,
+        3475
+      ],
+      "facing": "east",
+      "cross": 2,
+      "lane": 3475.6,
+      "approach": [
+        3479,
+        10,
+        3475
+      ]
+    }
+  ],
+  "counterApproach": [
+    3479,
+    10,
+    3475
+  ],
+  "counterLane": 3475.6,
+  "receipts": [
+    1,
+    2,
+    3
+  ],
+  "mountHeldForServiceReceipt": true,
+  "nativeApproachReopened": true,
+  "earlierReceiptsPreserved": true,
+  "redwash": {
+    "canonicalId": "r2:butcher:desert:small:01",
+    "sourceVersion": "dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b",
+    "sourceRevision": 0,
+    "point": [
+      3469,
+      14,
+      3475
+    ]
+  },
+  "commerce": {
+    "touchUi": true,
+    "itemId": "artifice:material:dry-twig",
+    "actionReceipts": [
+      2
+    ],
+    "finalRevision": 3,
+    "marker": {
+      "id": "redwash",
+      "kind": "institution",
+      "x": 3469.5,
+      "y": 14,
+      "z": 3475.5,
+      "label": "Redwash Provision House"
+    },
+    "quoteDidNotReveal": true,
+    "exactColdLandmarkAndTrade": true
+  },
+  "citizen": {
+    "counter": {
+      "id": "citizen:redwash:42:merchant",
+      "registrationRevision": 1,
+      "placementRevision": 3,
+      "intent": "staff-counter",
+      "restored": false,
+      "completedCycles": 0,
+      "actor": {
+        "id": "mob-16-1",
+        "position": [
+          3467.399937465291,
+          14,
+          3475.5083683584153
+        ],
+        "state": "idle",
+        "grounded": true
+      },
+      "awake": 1,
+      "actors": 1,
+      "glError": 0,
+      "contextLost": false
+    }
+  },
+  "placementOutcome": {
+    "reference": "{\"site\":\"civ:surface-v1:42:4:4\",\"seed\":42,\"generator\":\"mythwrought-world-ascension-v45\",\"digest\":\"0eacbeecef237aeee15acb47611ba4c1efdeb42b7577c3ae5d6d684d22c7f91d\",\"kind\":\"service\",\"service\":\"r2:butcher:desert:small:01\"}",
+    "placement": {
+      "canonicalId": "r2:butcher:desert:small:01",
+      "sourceVersion": "dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b",
+      "origin": [
+        3449,
+        12,
+        3465
+      ],
+      "turns": 1
+    }
+  },
+  "changedPoseRefused": true,
+  "unmatchedStageRefused": true,
+  "missingPredecessorRefused": true,
+  "exactServiceRetry": true,
+  "exactColdPlacementOutcome": true,
+  "generator": "mythwrought-world-ascension-v45",
+  "classification": "town",
+  "desertEntrances": [
+    {
+      "canonicalId": "r1:house:desert:medium:011",
+      "at": [
+        3460,
+        11,
+        3536
+      ],
+      "facing": "south"
+    },
+    {
+      "canonicalId": "r1:house:desert:small:015",
+      "at": [
+        3479,
+        11,
+        3537
+      ],
+      "facing": "west"
+    }
+  ],
+  "supports": [
+    [
+      3460,
+      8,
+      3538
+    ],
+    [
+      3460,
+      9,
+      3538
+    ],
+    [
+      3460,
+      8,
+      3539
+    ],
+    [
+      3477,
+      9,
+      3537
+    ]
+  ],
+  "provisionEntrances": [
+    {
+      "at": [
+        3474,
+        14,
+        3474
+      ],
+      "facing": "east",
+      "cross": 2,
+      "lane": 3474.6,
+      "approach": [
+        3479,
+        10,
+        3474
+      ]
+    },
+    {
+      "at": [
+        3474,
+        14,
+        3475
+      ],
+      "facing": "east",
+      "cross": 2,
+      "lane": 3475.6,
+      "approach": [
+        3479,
+        10,
+        3475
+      ]
+    }
+  ],
+  "roadCount": 89,
+  "exactColdRoadNetwork": true,
+  "roadSha256": "3d12a9d658471c211a16006591bcabf1a4af365df0bd99802aed2cf4fe188a85"
+}

@@ -1,0 +1,47 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v87-return-signal-crossover",
+  "ancientCell": [
+    651,
+    154,
+    514
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-ancient-materials-rc1",
+  "pass": true,
+  "bareHandRefused": true,
+  "cutstonePreserved": true,
+  "liveInventory": true,
+  "wedge": {
+    "revision": 7,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "artifice:recipe:bound-wedge",
+      "attemptId": "5455da4e-f5f7-4807-bc9f-fca1b5ef77e7",
+      "expectedRevision": 6,
+      "sourceRevision": "6",
+      "evidence": "{\"elapsedTicks\":16,\"worldRevision\":7,\"pose\":[278.5,164.99999004984892,529.5]}"
+    },
+    "claim": "craft:5455da4e-f5f7-4807-bc9f-fca1b5ef77e7",
+    "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:bound-wedge\",\"ingredients\":[{\"itemId\":\"artifice:material:flint-shard\",\"quantity\":3},{\"itemId\":\"artifice:material:dry-twig\",\"quantity\":1},{\"itemId\":\"artifice:material:plant-fiber\",\"quantity\":2}],\"outputs\":[{\"itemId\":\"artifice:tool:bound-wedge\",\"quantity\":1}],\"inventoryRevision\":7}"
+  },
+  "sample": {
+    "revision": 8,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "harvest:mining:compass-signal-datum",
+      "attemptId": "compass-signal-datum:651:154:514:1",
+      "sourceRevision": "8",
+      "expectedRevision": 7,
+      "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v87-return-signal-crossover\",\"actor\":\"civ-builder\",\"attempt\":\"compass-signal-datum:651:154:514:1\",\"source\":\"harvest:mining:compass-signal-datum\",\"kind\":\"mining\",\"cell\":[651,154,514],\"expectedRevision\":8,\"outcome\":\"mining-request\"},\"time\":1797099874995}"
+    },
+    "claim": "compass-signal-datum:651:154:514:1",
+    "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[651,154,514],\"itemId\":\"artifice:material:frontier-compass-signal-datum\",\"quantity\":1}"
+  },
+  "awarded": null,
+  "digest": [
+    "c3207f18eb5a4387e71665313840720e8f8207533baf6d2058888d6ddf6d6b24"
+  ],
+  "exactOfflineRecovery": true
+}

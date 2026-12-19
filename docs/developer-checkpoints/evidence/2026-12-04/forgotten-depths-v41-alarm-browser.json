@@ -1,0 +1,91 @@
+{
+  "release": "20261204-fd-v41-dungeon-alarm-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v41",
+  "offlineAssets": 710,
+  "source": {
+    "id": "fd:v1:180:-1:0",
+    "graph": "fd1:ea34827bc9b99ae0",
+    "entrance": [
+      445,
+      -121,
+      124
+    ],
+    "hub": [
+      475,
+      -121,
+      124
+    ],
+    "socket": [
+      434,
+      -121,
+      124
+    ],
+    "theme": "sunken-treasury",
+    "architecture": 6,
+    "closedGates": 18
+  },
+  "preparedExpedition": {
+    "frames": 9470,
+    "revision": 21,
+    "rooms": [
+      "r0.0",
+      "r0.1",
+      "r0.12",
+      "r0.7",
+      "r0.8",
+      "r0.9",
+      "r1.0",
+      "r1.14",
+      "r1.3",
+      "r1.4",
+      "r1.6",
+      "r1.7",
+      "r2.0",
+      "r2.1",
+      "r2.12",
+      "r2.15",
+      "r2.8"
+    ],
+    "openDoors": [
+      "e55",
+      "e84"
+    ]
+  },
+  "approach": [
+    505,
+    -145,
+    185
+  ],
+  "plate": [
+    505,
+    -145,
+    187
+  ],
+  "standing": {
+    "x": 505.5,
+    "z": 187.3147728121,
+    "feet": -144.998464358,
+    "yaw": 0,
+    "seed": 180,
+    "creative": false,
+    "onGround": true
+  },
+  "warning": {
+    "id": "alarm:r2.15",
+    "phase": "warning",
+    "requests": 0,
+    "accepted": 0,
+    "vertices": 72
+  },
+  "settled": {
+    "id": "alarm:r2.15",
+    "phase": "cooldown",
+    "requests": 1,
+    "accepted": 1
+  },
+  "glError": 0,
+  "noColdReplay": true,
+  "unchangedWorld": true
+}

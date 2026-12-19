@@ -1,0 +1,45 @@
+{
+  "site": "civ:surface-v1:180:-4:-3",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v2",
+  "canonicalId": "r2:butcher:desert:small:01",
+  "sourceVersion": "dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b",
+  "uniHead": "57a119b6dd37ebb531ec53d6c6faa1bfce64d11d",
+  "redwashReceiptRevision": 3,
+  "villageExtensionReceiptRevision": 4,
+  "access": {
+    "point": [
+      -2613,
+      13,
+      -1901
+    ],
+    "arrival": [
+      -2612.0573270864397,
+      13.0007802734375,
+      -1900.4901124709857
+    ],
+    "nativeWalked": true,
+    "outsideRefused": true,
+    "airborneRefused": true,
+    "revokedPlacementRefused": true,
+    "foreignWorldRefused": true,
+    "revertedEditRefused": true,
+    "saveBytesPreserved": true
+  },
+  "provision": {
+    "id": "artifice:consumable:trail-ration",
+    "acquisition": "pending-owner-mapping",
+    "authority": "candidate-only"
+  },
+  "commerceWithoutAuthorityRefused": true,
+  "purchaseCommitted": false,
+  "qualification": {
+    "receivingHead": "2368b392046fd543bf2a5e89c1ba2b492db7c660",
+    "node": "v24.22.3",
+    "sourceDigests": {
+      "src/civilization/redwash-counter.mjs": "349f7781d79c35f34a643894748b1802de383a2a3564691f57dc5bbd77c57ef8",
+      "tools/civilization/audit-redwash-counter.mjs": "9092ad1f09ccc51eb4efc8d95e06ee1d51e4d5a4ff9f1a74d06e6e6513b915ad",
+      "tools/civilization/village-plot-replay.mjs": "e121e383e03cb9403b0f428b3c3c3f60ec84dd4a3b0b1bc4f03e5d492ee8aea8"
+    }
+  }
+}

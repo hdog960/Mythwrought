@@ -1,0 +1,308 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "limits": {
+    "rawLimit": 24000,
+    "vertices": 12000,
+    "bytes": 432000
+  },
+  "results": [
+    {
+      "id": "r1:house:desert:large:003",
+      "version": "accd515033b7df220222392ae74ba76337ee507f920a03bdc7dc33d27a83c5dd",
+      "payload": "accd515033b7df220222392ae74ba76337ee507f920a03bdc7dc33d27a83c5dd",
+      "roofCells": 553,
+      "nextFits": 0,
+      "existing": 0,
+      "minimumRaw": 32934,
+      "minimumRawPackable": null,
+      "minimumStockBytesAtValidRaw": null,
+      "poses": 1280
+    },
+    {
+      "id": "r2:market-square:desert:small:04",
+      "version": "981a41dd26d073a5f2c413e736e57cda7956f24751fb3fada8f5fcf95cab4fc8",
+      "payload": "981a41dd26d073a5f2c413e736e57cda7956f24751fb3fada8f5fcf95cab4fc8",
+      "roofCells": 393,
+      "nextFits": 0,
+      "existing": 0,
+      "minimumRaw": 31266,
+      "minimumRawPackable": null,
+      "minimumStockBytesAtValidRaw": null,
+      "poses": 512
+    },
+    {
+      "id": "r2:bookshop:desert:small:04",
+      "version": "5bb2d22f7f044a92fb0ef4408aa6e846487def8c25aa7d41962c413929b5d4ce",
+      "payload": "5bb2d22f7f044a92fb0ef4408aa6e846487def8c25aa7d41962c413929b5d4ce",
+      "roofCells": 409,
+      "nextFits": 0,
+      "existing": 0,
+      "minimumRaw": 36750,
+      "minimumRawPackable": null,
+      "minimumStockBytesAtValidRaw": null,
+      "poses": 512
+    },
+    {
+      "id": "r2:bookshop:desert:medium:03",
+      "version": "13b37a46952fa15646743f8ac874e6c48af107bfa97bb65cbcac18b570e2fc93",
+      "payload": "13b37a46952fa15646743f8ac874e6c48af107bfa97bb65cbcac18b570e2fc93",
+      "roofCells": 1342,
+      "nextFits": 0,
+      "existing": 0,
+      "minimumRaw": 54720,
+      "minimumRawPackable": null,
+      "minimumStockBytesAtValidRaw": null,
+      "poses": 512
+    },
+    {
+      "id": "r3:watchtower:temperate:small:1",
+      "version": "5130693fa9a4cea4a61056aaaf17b9b6e4dcb34e87a7191641de91ce5bc04a10",
+      "payload": "5130693fa9a4cea4a61056aaaf17b9b6e4dcb34e87a7191641de91ce5bc04a10",
+      "roofCells": 44,
+      "nextFits": 0,
+      "existing": 512,
+      "minimumRaw": 4686,
+      "minimumRawPackable": 4686,
+      "minimumStockBytesAtValidRaw": 121836,
+      "poses": 512
+    },
+    {
+      "id": "r3:watchtower:temperate:large:1",
+      "version": "4eacfe7051512366eb44bd8cb1b0ded4b6c3b8337cfd89a66e3000a1fb26a17b",
+      "payload": "4eacfe7051512366eb44bd8cb1b0ded4b6c3b8337cfd89a66e3000a1fb26a17b",
+      "roofCells": 65,
+      "nextFits": 0,
+      "existing": 768,
+      "minimumRaw": 4686,
+      "minimumRawPackable": 4686,
+      "minimumStockBytesAtValidRaw": 121836,
+      "poses": 768
+    },
+    {
+      "id": "r3:gatehouse:temperate:small:1",
+      "version": "012edd5fbbda042dd59aa2451dccf2f231c4b4327cdebbc3b0880caaace6b4f1",
+      "payload": "012edd5fbbda042dd59aa2451dccf2f231c4b4327cdebbc3b0880caaace6b4f1",
+      "roofCells": 330,
+      "nextFits": 638,
+      "existing": 576,
+      "minimumRaw": 12084,
+      "minimumRawPackable": 12084,
+      "minimumStockBytesAtValidRaw": 213192,
+      "example": {
+        "phase": [
+          0,
+          4,
+          7
+        ],
+        "affected": [
+          [
+            "0,0,0",
+            {
+              "ordinary": [
+                22560,
+                15040,
+                586560
+              ],
+              "existing": [
+                22308,
+                12268,
+                486264
+              ],
+              "literal": [
+                22308,
+                7670,
+                320736
+              ],
+              "geometries": {
+                "pack3:070": 38
+              }
+            }
+          ],
+          [
+            "0,1,0",
+            {
+              "ordinary": [
+                23190,
+                15460,
+                602940
+              ],
+              "existing": [
+                22758,
+                11302,
+                452388
+              ],
+              "literal": [
+                22758,
+                7430,
+                312996
+              ],
+              "geometries": {
+                "pack3:070": 32
+              }
+            }
+          ],
+          [
+            "2,1,0",
+            {
+              "ordinary": [
+                23826,
+                15884,
+                619476
+              ],
+              "existing": [
+                23358,
+                11264,
+                452220
+              ],
+              "literal": [
+                23358,
+                7513,
+                317184
+              ],
+              "geometries": {
+                "pack3:070": 31
+              }
+            }
+          ]
+        ]
+      },
+      "poses": 2048
+    },
+    {
+      "id": "r3:gatehouse:desert:small:1",
+      "version": "05196ccf9f51d9a9d5e72946a432c482c92e05e81dd0cd2c604809b452fe8c65",
+      "payload": "05196ccf9f51d9a9d5e72946a432c482c92e05e81dd0cd2c604809b452fe8c65",
+      "roofCells": 348,
+      "nextFits": 619,
+      "existing": 901,
+      "minimumRaw": 10254,
+      "minimumRawPackable": 10254,
+      "minimumStockBytesAtValidRaw": 210444,
+      "example": {
+        "phase": [
+          0,
+          4,
+          5
+        ],
+        "affected": [
+          [
+            "0,0,0",
+            {
+              "ordinary": [
+                23940,
+                15960,
+                622440
+              ],
+              "existing": [
+                23460,
+                12960,
+                513480
+              ],
+              "literal": [
+                23460,
+                8120,
+                339240
+              ],
+              "geometries": {
+                "pack3:070": 40
+              }
+            }
+          ],
+          [
+            "0,1,0",
+            {
+              "ordinary": [
+                21300,
+                14200,
+                553800
+              ],
+              "existing": [
+                21300,
+                14200,
+                553800
+              ],
+              "literal": [
+                21300,
+                8150,
+                336000
+              ],
+              "geometries": {
+                "pack3:070": 50
+              }
+            }
+          ],
+          [
+            "3,1,0",
+            {
+              "ordinary": [
+                17466,
+                11644,
+                454116
+              ],
+              "existing": [
+                17466,
+                11644,
+                454116
+              ],
+              "literal": [
+                17466,
+                6683,
+                275520
+              ],
+              "geometries": {
+                "pack3:070": 41
+              }
+            }
+          ]
+        ]
+      },
+      "poses": 1792
+    },
+    {
+      "id": "r3:watchtower:snow:small:2",
+      "version": "ac42186fb42798999500f02de09dc04f570316abdbdd8161a4a37c56f55beffa",
+      "payload": "ac42186fb42798999500f02de09dc04f570316abdbdd8161a4a37c56f55beffa",
+      "roofCells": 400,
+      "nextFits": 4,
+      "existing": 159,
+      "minimumRaw": 17472,
+      "minimumRawPackable": 17472,
+      "minimumStockBytesAtValidRaw": 245736,
+      "example": {
+        "phase": [
+          13,
+          4,
+          1
+        ],
+        "affected": [
+          [
+            "1,1,0",
+            {
+              "ordinary": [
+                24096,
+                16064,
+                626496
+              ],
+              "existing": [
+                23316,
+                11144,
+                447816
+              ],
+              "literal": [
+                23316,
+                7514,
+                317136
+              ],
+              "geometries": {
+                "pack3:070": 30
+              }
+            }
+          ]
+        ]
+      },
+      "poses": 1280
+    }
+  ],
+  "elapsedMs": 2467
+}

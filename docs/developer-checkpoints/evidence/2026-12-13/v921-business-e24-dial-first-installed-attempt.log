@@ -1,0 +1,10 @@
+file:///workspace/scratch/mythwrought-dungeon-stations/tests/world-ascension-ordinary-adventure-browser.mjs:149
+        throw Error('Original Survival route did not reach '+JSON.stringify({point,actual}));
+              ^
+
+Error: Original Survival route did not reach {"point":[813,-146,189],"actual":{"x":26.25799793136808,"z":6.6819291813219035,"feet":11.000951914062501,"yaw":1.3426147969568984,"seed":30248,"creative":false,"onGround":true}}
+    at walkGroundedCourse (file:///workspace/scratch/mythwrought-dungeon-stations/tests/world-ascension-ordinary-adventure-browser.mjs:149:15)
+    at async solveOriginalStations (file:///workspace/scratch/mythwrought-dungeon-stations/tests/world-ascension-ordinary-adventure-browser.mjs:583:34)
+    at async file:///workspace/scratch/mythwrought-dungeon-stations/tests/world-ascension-ordinary-adventure-browser.mjs:847:22
+
+Node.js v24.22.3

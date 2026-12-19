@@ -1,0 +1,122 @@
+{
+  "source": "r1:house:desert:medium:005",
+  "sourceVersion": "14a3ebea74e6b547f83734000a1bc113b29dcd366aaedf658bc020f4c9ea555f",
+  "asset": "pack3:024",
+  "yaw": 0,
+  "roofVertices": 5880,
+  "roofBytes": 257784,
+  "compact": true,
+  "rawVertices": 24696,
+  "contacts": true,
+  "visibleVertices": 23052,
+  "layout": [
+    2,
+    14,
+    4
+  ],
+  "section": [
+    0,
+    1,
+    0
+  ],
+  "stage": "indexed original roof rendered and recovered exactly offline",
+  "graphicsMode": "browser-default",
+  "errors": [],
+  "release": "20261214-literal-roof-recovery-rc1",
+  "manifest": {
+    "version": "20261214-v1236",
+    "sha256": "2e707570f2a384c056b552dc6afdeda4b9ecba733f4b6e0f8d01c2a874a3e4e5",
+    "assets": {
+      "./src/main.mjs": "84698a73c565e71e1cfd7e0a3b15555fa633b876fa026db55bfcc19113704241",
+      "./src/builder-assets/pack3-runtime.mjs": "3a1c061b9789c05ba95434bf96b65f1f202c5823bd7c7b4337d76176159ebeb3",
+      "./src/builder-assets/pack3-roof-compaction.mjs": "2f5de93956a4416b8f97768a6e91b2e1f0e2a3ce0c15ca81824c91d18f58ea79",
+      "./src/builder-assets/pack3-roof-contact.mjs": "679a4f3f3732cea19f72e547dac18e27f1198083258d8248ce72b935e694add8",
+      "./src/storybook-materials.mjs": "81c2e5ffa9941fb43821e47891b097bb9995d1467c7026c32b36c28bfec4d18c"
+    }
+  },
+  "artParity": {
+    "scope": "installed upper roof shader replay",
+    "rise": 32,
+    "owner": [
+      0,
+      0,
+      3
+    ],
+    "observedCells": 84,
+    "overlaySha256": "ecc111dc97ab16ead4a3871397194607f595d3620de15f799107fa80b695f79c",
+    "installedAssets": {
+      "./src/main.mjs": "84698a73c565e71e1cfd7e0a3b15555fa633b876fa026db55bfcc19113704241",
+      "./src/builder-assets/pack3-runtime.mjs": "3a1c061b9789c05ba95434bf96b65f1f202c5823bd7c7b4337d76176159ebeb3",
+      "./src/builder-assets/pack3-roof-compaction.mjs": "2f5de93956a4416b8f97768a6e91b2e1f0e2a3ce0c15ca81824c91d18f58ea79",
+      "./src/builder-assets/pack3-roof-contact.mjs": "679a4f3f3732cea19f72e547dac18e27f1198083258d8248ce72b935e694add8",
+      "./src/storybook-materials.mjs": "81c2e5ffa9941fb43821e47891b097bb9995d1467c7026c32b36c28bfec4d18c"
+    },
+    "shaders": {
+      "vertex": "346ddd68198e5dc9e75833baeaa95ca33987d9a3956822486f53a94b4f12c715",
+      "fragment": "a4025e1b1cfb17ddb1c4c01c1e109158e53cd3c4dbf94274110aaeb38487dacf"
+    },
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "varyingVectors": 30,
+    "glError": 0,
+    "attributes": {
+      "triangles": 7684,
+      "packedVertices": 9054,
+      "literalTriangles": 7684,
+      "packedBytes": 372048,
+      "uvTolerance": 0.000030517578125,
+      "maxUvError": 0,
+      "sourceSha256": "cc7993847b30b168ff5da59768dc57d0af19ffcbbbc867c67dc4715fad8d9943",
+      "packedSha256": "b42041f35f55d50a07cb1b08216a03ff51e92dfc7a28e1e6726d5872b34aaae5",
+      "indicesSha256": "ad1e59599495dfbe121e49faaa4bebc7e744d30a278ecc22b704b05b6c437a4a"
+    },
+    "framebuffer": [
+      620,
+      460
+    ],
+    "rgbTolerance": 1,
+    "silhouetteTolerance": 0,
+    "views": [
+      {
+        "title": "above-detail",
+        "offset": [
+          0.75,
+          2,
+          -1.1
+        ],
+        "tanHalfFov": 0.3,
+        "visible": 225058,
+        "artPixels": 190447,
+        "silhouette": 0,
+        "changed": 0,
+        "aboveTolerance": 0,
+        "maxRgbDelta": 0,
+        "firstFailures": [],
+        "referenceSha256": "e28f58e85892f1dab093b46139ea33c059d92cb5613c5b7f661afe1a3fce615c",
+        "indexedSha256": "e28f58e85892f1dab093b46139ea33c059d92cb5613c5b7f661afe1a3fce615c"
+      },
+      {
+        "title": "beneath",
+        "offset": [
+          -7,
+          -10,
+          12
+        ],
+        "tanHalfFov": 0.58,
+        "visible": 32104,
+        "artPixels": 23025,
+        "silhouette": 0,
+        "changed": 0,
+        "aboveTolerance": 0,
+        "maxRgbDelta": 0,
+        "firstFailures": [],
+        "referenceSha256": "68465d3dd5f6f487067bcad2718a129cc89099823b3f75efe6a4f0a5d991faa8",
+        "indexedSha256": "68465d3dd5f6f487067bcad2718a129cc89099823b3f75efe6a4f0a5d991faa8"
+      }
+    ]
+  },
+  "seed": 179,
+  "exactOriginalCells": 84,
+  "indexedSections": 1,
+  "indexedDraws": 1,
+  "overlaySha256": "ecc111dc97ab16ead4a3871397194607f595d3620de15f799107fa80b695f79c"
+}

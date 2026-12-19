@@ -1,0 +1,157 @@
+{
+  "scope": "Installed exact original Forest roof with native strip instances and natural upper terrain composition",
+  "source": "r1:house:enchanted-forest:small:006",
+  "sourceVersion": "7113541838cf29af3fd09c56788f973f518ee37d8aceded1a44ff503b279bab5",
+  "seed": 180,
+  "generator": "mythwrought-upper-veilreach-v2",
+  "owner": [
+    2,
+    1,
+    6
+  ],
+  "key": "sky:2,1,5",
+  "stance": [
+    40,
+    112,
+    17
+  ],
+  "aim": [
+    47,
+    115,
+    26
+  ],
+  "stage": "stock mine updated the signed roof sidecar and rebuilt the same owner after offline reload",
+  "expectedUpload": {
+    "vertices": "086758593a6d4e4aa57d49077f4ddef0544a49e02b638f2e06828ec014623b2f",
+    "indices": "009101fff1fe407bcb4d894a3ab9da19cd3c03f893198ef62b19fade3e8c786f",
+    "vertexBytes": 575244,
+    "indexBytes": 66900,
+    "indexCount": 33450,
+    "roofInstances": "7b4a7c2a9b76549f5ad21aa9b6ed6ad0603ac3254038489a32e3378a7f623d5c",
+    "instanceBytes": 5616,
+    "instanceCount": 156,
+    "selector": "eb516c1dca75500c2bcbd682ca1244dd452f587644640eabba48c7157855b4e7"
+  },
+  "drawBounds": [
+    [
+      32,
+      100,
+      16,
+      48,
+      116,
+      32
+    ],
+    [
+      47,
+      115,
+      26,
+      48,
+      115.25,
+      29
+    ]
+  ],
+  "certified": true,
+  "edit": {
+    "stance": [
+      45,
+      113,
+      26
+    ],
+    "cell": [
+      42,
+      114,
+      24
+    ],
+    "distance": 3.4531608023124205,
+    "yaw": -2.0344439357957027,
+    "pitch": -0.08698658555171414,
+    "previous": 109,
+    "upload": {
+      "vertices": "a047755c89a4f8ac087e8df0db39afdb7eeaa1db644f3c2326d21d6df52b848a",
+      "indices": "2be0ae7da1ce50db94a91bb8c5e30c85b93831018a33a11d82ec171669e507e0",
+      "vertexBytes": 583092,
+      "indexBytes": 68160,
+      "indexCount": 34080,
+      "receiptKey": "__pack3RoofEditedDraw"
+    },
+    "overlaySha256": "f09bbfb410ffcd8c8e209e897a3764fa0e7af5f3e075524483d8cc79e01385ae",
+    "backupKey": "mythwrought-pack3-construction-v1:180:previous-good",
+    "backup": "e8b3100ab747a5821692232d5114ad6e110aeebd2fa3b7af5837a8429ae7f9e2"
+  },
+  "manifest": {
+    "version": "20261214-v1278",
+    "sha256": "806871691858f1ae923b3bb8362988dabbdc615a305c05ea99e2060f9d79ae73",
+    "assets": {
+      "./src/main.mjs": "f870230ad005592a319d3319387522597f639572765381a0cfde48901e43d7a0",
+      "./src/terrain-mesh-composition.mjs": "e5a64a911910a74ccf3104374539d3d8abc6b05ee34b2e9c75d87463bec23ee9",
+      "./src/indexed-terrain-geometry.mjs": "0a2ab1edecbc9b6bf418713eea920d70aba887e36ba1c63030c168460f42d001",
+      "./src/builder-assets/pack3-runtime.mjs": "ee5b617e4b508ba9f4a53479adb60085e020ca288e9e2fa3cd5195003a0e39e8",
+      "./src/builder-assets/pack3-roof-compaction.mjs": "2f5de93956a4416b8f97768a6e91b2e1f0e2a3ce0c15ca81824c91d18f58ea79",
+      "./src/builder-assets/pack3-roof-contact.mjs": "679a4f3f3732cea19f72e547dac18e27f1198083258d8248ce72b935e694add8",
+      "./src/storybook-materials.mjs": "81c2e5ffa9941fb43821e47891b097bb9995d1467c7026c32b36c28bfec4d18c",
+      "./src/builder-assets/pack3-roof-instancing.mjs": "8553724e16101493cef31eca66738ed9df69193eed5d62c750b6698943e77560",
+      "./src/builder-assets/pack3-roof-instance-gpu.mjs": "3cd38a735224f6f6936629c7c31e7ceaa2b7a6e9dd4ab4545bc28f69a9a6d6fb",
+      "./src/veilreach/nearby-terrain.mjs": "8c86e140a79526679140c80f300c3a2e2e2ab403ba1ea8fb46eae9931b61070b",
+      "./src/world-height-budget.mjs": "1a3a604b02c72a0cb76550b2d0a518df688ec8b1652dbc8cc83d3c9587ab488d",
+      "./src/gpu-pipeline.mjs": "361ba95d620dafb328009330881de831cf5b526929b9058cb6cd1bc153d3381c",
+      "./src/builder-assets/pack3-live.mjs": "2934466125148fc7ba513f0caf9e65794033734cbc8bfb1d6cfc9c950f6de23a"
+    }
+  },
+  "errors": [],
+  "release": "20261214-original-small-lookout-and-certified-roof-rc1",
+  "onlineWorker": {
+    "release": "20261214-original-small-lookout-and-certified-roof-rc1",
+    "script": "http://127.0.0.1:49270/sw-m5.js"
+  },
+  "beforeResidency": {
+    "upperBytes": 1001744,
+    "upperOwners": 2
+  },
+  "beforeDraw": {
+    "vertexSha256": "086758593a6d4e4aa57d49077f4ddef0544a49e02b638f2e06828ec014623b2f",
+    "indexSha256": "009101fff1fe407bcb4d894a3ab9da19cd3c03f893198ef62b19fade3e8c786f",
+    "indexCount": 33450,
+    "roofSha256": "7b4a7c2a9b76549f5ad21aa9b6ed6ad0603ac3254038489a32e3378a7f623d5c",
+    "selectorSha256": "eb516c1dca75500c2bcbd682ca1244dd452f587644640eabba48c7157855b4e7",
+    "instanceCount": 156,
+    "inputsPerInstance": 5
+  },
+  "beforeGroundedView": {
+    "file": "mythwrought-v1278-certified-forest-mine-d48fac4117cb40e78cc5908dbfe5313f.json.grounded.png",
+    "sha256": "eef14f4b3d2ab4debb75e07e9c5672d7dba20d08a805cd0570d275da66cce804"
+  },
+  "editedWarm": {
+    "upperBytes": 2488116,
+    "upperOwners": 8,
+    "draw": {
+      "vertexSha256": "a047755c89a4f8ac087e8df0db39afdb7eeaa1db644f3c2326d21d6df52b848a",
+      "indexSha256": "2be0ae7da1ce50db94a91bb8c5e30c85b93831018a33a11d82ec171669e507e0",
+      "indexCount": 34080
+    },
+    "retired": {
+      "buffer": true,
+      "vao": true
+    }
+  },
+  "editedWarmView": {
+    "file": "mythwrought-v1278-certified-forest-mine-d48fac4117cb40e78cc5908dbfe5313f.json.mine.png",
+    "sha256": "ac0d5f81fb6b5a68e2c59f59ec79eb1aaa1b0048699a96efd4ca6a747d894d27"
+  },
+  "coldWorker": {
+    "release": "20261214-original-small-lookout-and-certified-roof-rc1",
+    "script": "http://127.0.0.1:49270/sw-m5.js"
+  },
+  "editedCold": {
+    "upperBytes": 651252,
+    "upperOwners": 1,
+    "draw": {
+      "vertexSha256": "a047755c89a4f8ac087e8df0db39afdb7eeaa1db644f3c2326d21d6df52b848a",
+      "indexSha256": "2be0ae7da1ce50db94a91bb8c5e30c85b93831018a33a11d82ec171669e507e0",
+      "indexCount": 34080
+    }
+  },
+  "editedColdView": {
+    "file": "mythwrought-v1278-certified-forest-mine-d48fac4117cb40e78cc5908dbfe5313f.json.mine-cold.png",
+    "sha256": "be9e45418f0120e103c68e46e4f3c7ac9b8034f85a26e9364436abe3e8af8697"
+  }
+}

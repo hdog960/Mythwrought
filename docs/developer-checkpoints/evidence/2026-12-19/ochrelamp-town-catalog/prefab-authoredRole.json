@@ -1,0 +1,33 @@
+{
+  "check": "authoredRole",
+  "subject": {
+    "canonicalId": "r2:theater:desert:small:01",
+    "sourceVersion": "d7bb48c36fb0d6ddcd626468380217b9741044378cda9f87a2831b3257ba1cc4",
+    "role": "authored-public-theater-access-alpha-decorative-ticket-desk",
+    "placementContractSha256": "b127dbc989e11fafbb6f02ce5d34a3edc244634889ba7402031cd3f222a6cd12",
+    "prefabDependenciesSha256": "ea76491a5942898cccf68ccc9fccd247d2854863c09c419f81eac16f046d830c"
+  },
+  "references": [
+    {
+      "key": "originalBytes",
+      "sha256": "d07d884f979b242204f19ca6396f412ec5ac54bd934de7292941f28b81f9faeb"
+    },
+    {
+      "key": "ownerSourceMetadata",
+      "sha256": "090d04b5e32d13188b2d0df6120ba3eaf2c2bb680deea976b858de3c7010427e"
+    },
+    {
+      "key": "scopePolicy",
+      "sha256": "dbd16e38705186ac3f4fab8b220cafc49adb6a970578b19a43b4a01e169fa442"
+    },
+    {
+      "key": "firstInstalledWarm",
+      "sha256": "dc0d7a83e036e6b17e005195636dc7fb2c8ffe2099d3a8aed2d36296cd8fd264"
+    }
+  ],
+  "creator": {
+    "messageId": "Sentinel_75c9c3c0fa808191ac1212b2dedb79d3",
+    "choice": "ticket-desks-decorative",
+    "scope": "Alpha theater ticket desks; preserve the original desk visual, no ticket or NPC service claim"
+  }
+}

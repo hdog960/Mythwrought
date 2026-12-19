@@ -1,0 +1,81 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+import {WORLD_ASCENSION_BREAKWATER_WASH_GENERATOR as generator} from './src/environment-ground.mjs';
+import {FourRegionWorld,fourRegionProfile} from './src/manual-biomes/profile-world.mjs';
+import {Pack2LiveWorld} from './src/pack2-world.mjs';
+import {traverseRetainedDescent} from './src/living-underworld/retained-switchback-descent-route.mjs';
+import {waterImmersion} from './src/physics.mjs';
+import {BLOCK,collides,raycast} from './src/voxel.mjs';
+const [output]=process.argv.slice(2),start=performance.now();
+const original=JSON.parse(await readFile('docs/developer-checkpoints/evidence/2026-12-12/v896-breakwater-wash.json','utf8')).groundedUpperFall.native;
+const {seed,course,route}=original, world=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,generator)));
+const terrain=world.save(),pack2=world.pack2Snapshot();
+assert.deepEqual(world.base.celestialFrontierSpillway,course);
+const startPoint=route.at(-1), lower=course.drop.slice(8);
+const walk=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+const qp=point=>point.join(',');
+const seen=new Map(), stance=new Map(), starts={point:startPoint,parent:null,steps:0};
+const pending=[starts], candidates=[], nearMisses=[];
+seen.set(qp(startPoint),starts);
+function grounded([cx,feet,cz]){
+  const id=qp([cx,feet,cz]);
+  if(!stance.has(id)){
+    const x=cx+.5,z=cz+.5;
+    stance.set(id,world.get(cx,feet-1,cz)!==BLOCK.AIR && !collides(world,x,feet,z) &&
+      collides(world,x,feet-.002,z) && waterImmersion(world,{x,feet,z})===0);
+  }
+  return stance.get(id);
+}
+let rays=0;
+function see(point,hit){
+  const eye=[point[0]+.5,point[1]+1.55,point[2]+.5];
+  for(const [ox,oy,oz] of [[.5,.5,.5],[.72,.62,.77],[.28,.62,.23],[.72,.62,.23],[.28,.62,.77]]){
+    const view=[hit[0]+ox,hit[1]+oy,hit[2]+oz];
+    const aim=view.map((value,index)=>value-eye[index]),maxDistance=Math.hypot(...aim);
+    if(maxDistance>31)continue;
+    rays++;
+    const result=raycast(world,eye,aim,maxDistance+.03,{includeNaturalPack2Water:true});
+    if(result?.hit.every((value,index)=>value===hit[index]))
+      return {hit,point:view,distance:result.distance};
+  }
+  return null;
+}
+assert.ok(grounded(startPoint));
+for(let head=0;head<pending.length&&head<2900;head++){
+  const current=pending[head], [cx,feet,cz]=current.point;
+  const bottom=see(current.point,lower.at(-1));
+  if(bottom){
+    const witnesses=lower.slice(0,-1).map(hit=>see(current.point,hit)).filter(Boolean);
+    candidates.push({...current,witnesses:[...witnesses,bottom]});
+  }else if(nearMisses.length<9){
+    const top=see(current.point,lower[0]);
+    if(top)nearMisses.push({point:current.point,observed:top.hit});
+  }
+  for(const [dx,dz] of walk)for(const dy of [0,1,-1]){
+    const point=[cx+dx,feet+dy,cz+dz];
+    if(point[0]<598||point[0]>640||point[1]<139||point[1]>177||point[2]<489||point[2]>532||
+      seen.has(qp(point))||!grounded(point))continue;
+    const found={point,parent:current,steps:current.steps+1};
+    pending.push(found);seen.set(qp(point),found);
+  }
+}
+candidates.sort((a,b)=>b.witnesses.length-a.witnesses.length||a.steps-b.steps||
+  a.witnesses.at(-1).distance-b.witnesses.at(-1).distance);
+const refused=[];
+let selected;
+for(const candidate of candidates.slice(0,20)){
+  const route=[];
+  for(let node=candidate;node;node=node.parent) route.push(node.point);
+  route.reverse();
+  const poses=route.map(([x,feet,z])=>({x,feet,z}));
+  const forward=traverseRetainedDescent(world,poses),reverse=forward.ok?traverseRetainedDescent(world,poses.toReversed()):null;
+  if(forward.ok&&reverse.ok){selected={anchor:candidate.point,route,forward,reverse,visibleFall:candidate.witnesses};break;}
+  refused.push({point:candidate.point,forward,reverse});
+}
+assert.deepEqual(world.save(),terrain);assert.deepEqual(world.pack2Snapshot(),pack2);
+const result={seed,generator,sourceVersion:world.base.upperSourceProfile.sourceVersion,course,startPoint,
+  sampledStances:stance.size,reachableStances:seen.size,rays,inspectCount:candidates.length,nearMisses,
+  bestView:candidates[0]&&{point:candidates[0].point,witnesses:candidates[0].witnesses},
+  selected,refused,terrainAndPack2Exact:true,milliseconds:Math.round(performance.now()-start)};
+await writeFile(output,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({...result,selected:selected&&{...selected,route:selected.route.length}}));

@@ -1,0 +1,50 @@
+{
+  "release": "20261211-generated-dungeon-mimic-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 27070,
+  "generator": "mythwrought-world-ascension-v48",
+  "occupied": [
+    180,
+    -743,
+    19,
+    -88,
+    27051
+  ],
+  "dungeon": {
+    "id": "fd:v1:27070:0:0",
+    "graph": "fd1:0701de8335bcb132",
+    "entrance": [
+      782,
+      -149,
+      124
+    ],
+    "hub": [
+      812,
+      -149,
+      124
+    ],
+    "socket": [
+      771,
+      -149,
+      124
+    ],
+    "theme": "eternal-catacombs",
+    "architecture": 6,
+    "closedGates": 20
+  },
+  "exactOfflineColdReopen": true,
+  "fiveHistoricalSavesExact": true,
+  "nativeConnectorWalk": true,
+  "startupTimings": [
+    {
+      "phase": "create a fresh extended world after all five reviewed seeds are occupied",
+      "seed": 27070,
+      "elapsedMs": 44956
+    },
+    {
+      "phase": "cold-open the extended world offline and walk its original geology connector",
+      "seed": 27070,
+      "elapsedMs": 24835
+    }
+  ]
+}

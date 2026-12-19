@@ -1,0 +1,455 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v92-windfold-chain",
+  "site": [
+    282,
+    164,
+    509
+  ],
+  "browser": "159.0.8154.58",
+  "errors": [],
+  "build": "20261212-needlewatch-return-mark-rc1",
+  "firstAscent": {
+    "launch": {
+      "x": 272.5,
+      "z": 251.3,
+      "feet": 8.001800634,
+      "yaw": 0,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "sill": {
+      "x": 272.5,
+      "z": 272.361022432292,
+      "feet": 144.99999002521514,
+      "yaw": 0,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "receipts": [
+      [
+        "discovery:quest:frontier-survey-first-ascent",
+        {
+          "quest": "discovery:quest:frontier-survey-first-ascent"
+        }
+      ],
+      [
+        "windcut-updraft",
+        {
+          "id": "windcut-updraft",
+          "point": [
+            272,
+            8,
+            251
+          ]
+        }
+      ],
+      [
+        "windcut-gate",
+        {
+          "id": "windcut-gate",
+          "point": [
+            272,
+            145,
+            272
+          ]
+        }
+      ],
+      [
+        "discovery:quest:frontier-survey-first-ascent:complete",
+        {
+          "questId": "discovery:quest:frontier-survey-first-ascent",
+          "definitionVersion": 1,
+          "attempt": 1,
+          "scope": {
+            "worldId": "world:27206",
+            "profileId": "mythwrought-world-ascension-v92-windfold-chain",
+            "generation": "adventure:windcut-first-ascent",
+            "actorId": "player:veilreach"
+          },
+          "objectiveCounts": {
+            "discovery:objective:frontier-survey-windcut-launch": 1,
+            "discovery:objective:frontier-survey-windcut-sill": 1
+          }
+        }
+      ]
+    ]
+  },
+  "stage": "reopen the same Adventure receipts offline",
+  "underCrown": {
+    "chamber": {
+      "x": 287.3346696551354,
+      "z": 272.282496835544,
+      "feet": 144.99999002521514,
+      "yaw": 0,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "stance": {
+      "x": 289.364322426458,
+      "z": 275.41728053416176,
+      "feet": 144.99999002521514,
+      "yaw": 0,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "cell": [
+      290,
+      145,
+      275
+    ],
+    "receipts": [
+      [
+        "discovery:quest:frontier-survey-hollow-record",
+        {
+          "quest": "discovery:quest:frontier-survey-hollow-record"
+        }
+      ],
+      [
+        "windcut-hollow",
+        {
+          "id": "windcut-hollow",
+          "point": [
+            287,
+            145,
+            272
+          ]
+        }
+      ],
+      [
+        "veilreach:flora:hollow-lanterncap",
+        {
+          "id": "veilreach:flora:hollow-lanterncap",
+          "point": [
+            290,
+            145,
+            275
+          ]
+        }
+      ],
+      [
+        "discovery:quest:frontier-survey-hollow-record:complete",
+        {
+          "questId": "discovery:quest:frontier-survey-hollow-record",
+          "definitionVersion": 1,
+          "attempt": 1,
+          "scope": {
+            "worldId": "world:27206",
+            "profileId": "mythwrought-world-ascension-v92-windfold-chain",
+            "generation": "adventure:windcut-under-crown",
+            "actorId": "player:veilreach"
+          },
+          "objectiveCounts": {
+            "discovery:objective:frontier-survey-hollow-chamber": 1,
+            "discovery:objective:frontier-survey-hollow-cap": 1
+          }
+        }
+      ]
+    ]
+  },
+  "surveyorLore": {
+    "entries": [
+      {
+        "name": "The First Mark",
+        "text": "We cut the first mark at the foot of the wind. A mark at the top is of no use to the crew still on the ground."
+      },
+      {
+        "name": "A Steady Light",
+        "text": "Oil splashes when the sill shakes. Keep the amber caps in the dry half of the chamber. Even a weak light is enough to see the north passage."
+      },
+      {
+        "name": "Two Lines Across",
+        "text": "Draw the south route and then walk it backward. A safe crossing has two landings. Write down the one you cannot see from the shelter."
+      }
+    ],
+    "exactOffline": true
+  },
+  "returnRoute": {
+    "landings": [
+      {
+        "x": 282.5,
+        "z": 531.5288708077702,
+        "feet": 9,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      {
+        "x": 282.5,
+        "z": 486.47207511652726,
+        "feet": 9.001006659214056,
+        "yaw": 3.141592653589793,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    ],
+    "receipts": [
+      [
+        "discovery:quest:frontier-survey-return-route",
+        {
+          "quest": "discovery:quest:frontier-survey-return-route"
+        }
+      ],
+      [
+        "gleamstep-north-to-south",
+        {
+          "id": "gleamstep-north-to-south",
+          "from": [
+            282,
+            9,
+            486
+          ],
+          "to": [
+            282,
+            9,
+            531
+          ]
+        }
+      ],
+      [
+        "gleamstep-south-to-north",
+        {
+          "id": "gleamstep-south-to-north",
+          "from": [
+            282,
+            9,
+            531
+          ],
+          "to": [
+            282,
+            9,
+            486
+          ]
+        }
+      ],
+      [
+        "discovery:quest:frontier-survey-return-route:complete",
+        {
+          "questId": "discovery:quest:frontier-survey-return-route",
+          "definitionVersion": 1,
+          "attempt": 1,
+          "scope": {
+            "worldId": "world:27206",
+            "profileId": "mythwrought-world-ascension-v92-windfold-chain",
+            "generation": "adventure:gleamstep-return-route",
+            "actorId": "player:veilreach"
+          },
+          "objectiveCounts": {
+            "discovery:objective:frontier-survey-north-to-south": 1,
+            "discovery:objective:frontier-survey-south-to-north": 1
+          }
+        }
+      ]
+    ]
+  },
+  "crewCordage": {
+    "harvest": [
+      {
+        "cell": [
+          277,
+          166,
+          522
+        ],
+        "stance": {
+          "x": 280.5,
+          "z": 527.5,
+          "feet": 165.00099625,
+          "yaw": -2.5921591491352465,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "cell": [
+          274,
+          166,
+          493
+        ],
+        "stance": {
+          "x": 277.5,
+          "z": 488.5,
+          "feet": 165.00099625,
+          "yaw": -0.5547922271378909,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "cell": [
+          275,
+          167,
+          523
+        ],
+        "stance": {
+          "x": 278.5,
+          "z": 528.5,
+          "feet": 165.00099625,
+          "yaw": -2.5921591491352465,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ],
+    "stagedGroundedHarvest": true,
+    "receipts": [
+      {
+        "source": "adventure:quest:accept",
+        "claim": "discovery:quest:frontier-survey-crew-cordage",
+        "outcome": {
+          "quest": "discovery:quest:frontier-survey-crew-cordage",
+          "before": 0
+        }
+      },
+      {
+        "source": "gathering-harvested",
+        "claim": "gleamstep-rush:277:166:522:1",
+        "outcome": {
+          "revision": 1,
+          "claim": "gleamstep-rush:277:166:522:1",
+          "kind": "gathering-harvested",
+          "sourceRef": "harvest:foraging:gleamstep-rush"
+        }
+      },
+      {
+        "source": "gathering-harvested",
+        "claim": "gleamstep-rush:274:166:493:1",
+        "outcome": {
+          "revision": 2,
+          "claim": "gleamstep-rush:274:166:493:1",
+          "kind": "gathering-harvested",
+          "sourceRef": "harvest:foraging:gleamstep-rush"
+        }
+      },
+      {
+        "source": "gathering-harvested",
+        "claim": "gleamstep-rush:275:167:523:1",
+        "outcome": {
+          "revision": 3,
+          "claim": "gleamstep-rush:275:167:523:1",
+          "kind": "gathering-harvested",
+          "sourceRef": "harvest:foraging:gleamstep-rush"
+        }
+      },
+      {
+        "source": "artifice-crafted",
+        "claim": "craft:88f6f219-9356-4966-be78-47f54ef0a25d",
+        "outcome": {
+          "revision": 4,
+          "claim": "craft:88f6f219-9356-4966-be78-47f54ef0a25d",
+          "kind": "artifice-crafted",
+          "sourceRef": "artifice:recipe:cordage"
+        }
+      },
+      {
+        "source": "adventure:quest:complete",
+        "claim": "discovery:quest:frontier-survey-crew-cordage:complete",
+        "outcome": {
+          "questId": "discovery:quest:frontier-survey-crew-cordage",
+          "definitionVersion": 1,
+          "attempt": 1,
+          "scope": {
+            "worldId": "world:27206",
+            "profileId": "mythwrought-world-ascension-v92-windfold-chain",
+            "generation": "adventure:gleamstep-crew-cordage",
+            "actorId": "player:veilreach"
+          },
+          "objectiveCounts": {
+            "discovery:objective:frontier-survey-cut-rush": 3,
+            "discovery:objective:frontier-survey-craft-line": 1
+          }
+        }
+      }
+    ]
+  },
+  "returnMark": {
+    "sighting": {
+      "x": 214.78745519091592,
+      "z": 264.5763194371671,
+      "feet": 147.00077029865264,
+      "yaw": 3.141592653589793,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "sourceReceipt": {
+      "revision": 16,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "artifice:recipe:frontier-split-slate-marks",
+        "attemptId": "8c044624-9b19-41f5-9437-d9c48575436c",
+        "expectedRevision": 15,
+        "sourceRevision": "15",
+        "evidence": "{\"elapsedTicks\":20,\"worldRevision\":15,\"pose\":[266.5,145.001800634,277.5]}"
+      },
+      "claim": "craft:8c044624-9b19-41f5-9437-d9c48575436c",
+      "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:frontier-split-slate-marks\",\"ingredients\":[{\"itemId\":\"artifice:material:frontier-windcut-banded-slate\",\"quantity\":2},{\"itemId\":\"artifice:material:flint-flake\",\"quantity\":1}],\"outputs\":[{\"itemId\":\"artifice:material:frontier-survey-marker-plates\",\"quantity\":1}],\"inventoryRevision\":16}"
+    },
+    "stagedGroundedMaterialVisits": true,
+    "receipts": [
+      {
+        "revision": 1,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "adventure:quest:accept",
+          "sourceRevision": "1",
+          "attemptId": "discovery:quest:frontier-survey-needlewatch-mark",
+          "expectedRevision": 0,
+          "evidence": "{\"quest\":\"discovery:quest:frontier-survey-needlewatch-mark\"}"
+        },
+        "claim": "discovery:quest:frontier-survey-needlewatch-mark",
+        "outcome": "{\"quest\":\"discovery:quest:frontier-survey-needlewatch-mark\"}"
+      },
+      {
+        "revision": 2,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "frontier-site-visited",
+          "sourceRevision": "celestial-frontier-botany-windfold-chain-v1:veilreach:needlewatch-relay",
+          "attemptId": "veilreach:needlewatch-relay",
+          "expectedRevision": 1,
+          "evidence": "{\"id\":\"veilreach:needlewatch-relay\",\"point\":[214,147,264],\"before\":4}"
+        },
+        "claim": "veilreach:needlewatch-relay",
+        "outcome": "{\"id\":\"veilreach:needlewatch-relay\",\"point\":[214,147,264],\"before\":4}"
+      },
+      {
+        "revision": 3,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "artifice-crafted",
+          "sourceRevision": "celestial-frontier-botany-windfold-chain-v1:artifice:recipe:frontier-split-slate-marks",
+          "attemptId": "artifice:recipe:frontier-split-slate-marks",
+          "expectedRevision": 2,
+          "evidence": "{\"id\":\"artifice:recipe:frontier-split-slate-marks\",\"claim\":\"craft:8c044624-9b19-41f5-9437-d9c48575436c\",\"revision\":16}"
+        },
+        "claim": "artifice:recipe:frontier-split-slate-marks",
+        "outcome": "{\"id\":\"artifice:recipe:frontier-split-slate-marks\",\"claim\":\"craft:8c044624-9b19-41f5-9437-d9c48575436c\",\"revision\":16}"
+      },
+      {
+        "revision": 4,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "adventure:quest:complete",
+          "sourceRevision": "1",
+          "attemptId": "discovery:quest:frontier-survey-needlewatch-mark:complete",
+          "expectedRevision": 3,
+          "evidence": "{\"questId\":\"discovery:quest:frontier-survey-needlewatch-mark\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v92-windfold-chain\",\"generation\":\"adventure:needlewatch-return-mark\",\"actorId\":\"player:veilreach\"},\"objectiveCounts\":{\"discovery:objective:frontier-survey-needlewatch-relay\":1,\"discovery:objective:frontier-survey-needlewatch-plates\":1}}"
+        },
+        "claim": "discovery:quest:frontier-survey-needlewatch-mark:complete",
+        "outcome": "{\"questId\":\"discovery:quest:frontier-survey-needlewatch-mark\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v92-windfold-chain\",\"generation\":\"adventure:needlewatch-return-mark\",\"actorId\":\"player:veilreach\"},\"objectiveCounts\":{\"discovery:objective:frontier-survey-needlewatch-relay\":1,\"discovery:objective:frontier-survey-needlewatch-plates\":1}}"
+      }
+    ],
+    "exactCold": true
+  },
+  "offline": true,
+  "pass": true
+}

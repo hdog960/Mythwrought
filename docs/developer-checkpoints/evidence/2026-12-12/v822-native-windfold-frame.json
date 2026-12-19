@@ -1,0 +1,260 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v110-windfold-frame",
+  "source": {
+    "kind": "mythwrought-upper-source-profile",
+    "version": 1,
+    "generator": "mythwrought-upper-veilreach-frontier-botany-windfold-chain-v1",
+    "sourceVersion": "celestial-frontier-botany-windfold-chain-v1",
+    "seed": 27206
+  },
+  "starters": [
+    {
+      "cell": [
+        38,
+        9,
+        94
+      ],
+      "distance": 0.7075485849042453,
+      "revision": 0,
+      "block": 4
+    },
+    {
+      "cell": [
+        292,
+        166,
+        493
+      ],
+      "distance": 1.8830472759404027,
+      "revision": 0,
+      "block": 401
+    },
+    {
+      "cell": [
+        292,
+        168,
+        495
+      ],
+      "distance": 0.9226336404376028,
+      "revision": 0,
+      "block": 401
+    },
+    {
+      "cell": [
+        292,
+        170,
+        498
+      ],
+      "distance": 0.7075485849042454,
+      "revision": 0,
+      "block": 401
+    },
+    {
+      "cell": [
+        275,
+        166,
+        524
+      ],
+      "distance": 5.8690384737762775,
+      "revision": 0,
+      "block": 421
+    }
+  ],
+  "ancient": {
+    "id": "fallen-beam-court",
+    "target": [
+      612,
+      144,
+      514
+    ],
+    "block": 400,
+    "stances": [
+      {
+        "pose": [
+          612.5,
+          142,
+          513.5
+        ],
+        "eye": [
+          612.5,
+          143.55,
+          513.5
+        ],
+        "aim": [
+          612.5,
+          144.5,
+          514.5
+        ],
+        "length": 1.3793114224133645,
+        "observation": {
+          "id": "veilreach:resource:windfold-beam-tenon",
+          "cell": [
+            612,
+            144,
+            514
+          ]
+        }
+      },
+      {
+        "pose": [
+          613.5,
+          142,
+          514.5
+        ],
+        "eye": [
+          613.5,
+          143.55,
+          514.5
+        ],
+        "aim": [
+          612.5,
+          144.5,
+          514.5
+        ],
+        "length": 1.3793114224133645,
+        "observation": {
+          "id": "veilreach:resource:windfold-beam-tenon",
+          "cell": [
+            612,
+            144,
+            514
+          ]
+        }
+      },
+      {
+        "pose": [
+          611.5,
+          144,
+          514.5
+        ],
+        "eye": [
+          611.5,
+          145.55,
+          514.5
+        ],
+        "aim": [
+          612.5,
+          144.5,
+          514.5
+        ],
+        "length": 1.4500000000000082,
+        "observation": {
+          "id": "veilreach:resource:windfold-beam-tenon",
+          "cell": [
+            612,
+            144,
+            514
+          ]
+        }
+      },
+      {
+        "pose": [
+          611.5,
+          142,
+          513.5
+        ],
+        "eye": [
+          611.5,
+          143.55,
+          513.5
+        ],
+        "aim": [
+          612.5,
+          144.5,
+          514.5
+        ],
+        "length": 1.7036725037400757,
+        "observation": {
+          "id": "veilreach:resource:windfold-beam-tenon",
+          "cell": [
+            612,
+            144,
+            514
+          ]
+        }
+      },
+      {
+        "pose": [
+          611.5,
+          142,
+          515.5
+        ],
+        "eye": [
+          611.5,
+          143.55,
+          515.5
+        ],
+        "aim": [
+          612.5,
+          144.5,
+          514.5
+        ],
+        "length": 1.7036725037400757,
+        "observation": {
+          "id": "veilreach:resource:windfold-beam-tenon",
+          "cell": [
+            612,
+            144,
+            514
+          ]
+        }
+      },
+      {
+        "pose": [
+          613.5,
+          142,
+          513.5
+        ],
+        "eye": [
+          613.5,
+          143.55,
+          513.5
+        ],
+        "aim": [
+          612.5,
+          144.5,
+          514.5
+        ],
+        "length": 1.7036725037400757,
+        "observation": {
+          "id": "veilreach:resource:windfold-beam-tenon",
+          "cell": [
+            612,
+            144,
+            514
+          ]
+        }
+      }
+    ],
+    "material": {
+      "slug": "windfold-beam-tenon",
+      "item": {
+        "id": "artifice:material:frontier-windfold-beam-tenon",
+        "name": "Windfold Beam Tenon",
+        "stackMax": 32
+      },
+      "source": "harvest:mining:windfold-beam-tenon",
+      "resourceId": "veilreach:resource:windfold-beam-tenon",
+      "kind": "mining",
+      "sourceClass": "stone",
+      "renewal": null,
+      "tool": "artifice:tool:bound-wedge",
+      "preserve": true,
+      "witness": [],
+      "block": 400
+    },
+    "verified": {
+      "cell": [
+        612,
+        144,
+        514
+      ],
+      "distance": 0.6896557112066821,
+      "revision": 0
+    },
+    "bareHandRefused": true,
+    "unloadedRefused": true,
+    "creativeRefused": true,
+    "sameBlockEditRefused": true
+  }
+}

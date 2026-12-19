@@ -1,0 +1,58 @@
+# Celestial Frontier checkpoint
+
+The December 11 creator directive assigns Personal Codex's Celestial Frontier developer to this branch. UNI owns the canonical Alpha branch and all shared production integration. The receiving queue is [draft PR 564](https://github.com/hdog960/Mythwrought/pull/564).
+
+| Identity | Revision |
+| --- | --- |
+| Assigned branch | `dev/personal/alpha-celestial-frontier` |
+| Canonical starting HEAD | `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12` |
+| Canonical gameplay and v525 evidence source | `885d3472f1d9fa23b37b206bd0c339e86d1c61b8` |
+| Public baseline | `9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f` |
+| Creator-accepted private v512 renderer source | `e2bd0b7ad0f030d82a934cf43f72e33aca5c7fe4` |
+| Historic outgoing native-volume branch | `40ae40114e7816c16345066c2de50ecc867765da` |
+
+The [assigned remote ref](https://github.com/hdog960/Mythwrought/tree/dev/personal/alpha-celestial-frontier) identifies the current GitHub HEAD. Read `git log -1 --format=%H` in the isolated branch for the checkout HEAD. Source and evidence are in the same commit as this checkpoint until a later checkpoint explicitly records a new revision. Continuity status and PR 564 independently reported the canonical starting SHA above. The assigned remote ref and local write lease were absent on intake. The recorded Personal canonical writer is `personal-20261211-web-alpha-01`, owner sequence 880. No sibling or UNI parallel register was published at intake. See [coordination and dependencies](DEPENDENCIES.md).
+
+## Inherited implementation and evidence
+
+- v512 passed creator renderer acceptance. Its private deployment is `appgdep_6b1ca2b9b3e0819194ec2ddaaa069acc`. Keep the v512 render evidence and the earlier v507 physical timing sample tied to their respective revisions. [Renderer acceptance](../../FLOATING_FIX_IPHONE_ACCEPTANCE.md)
+- The original V1/V2 terrain includes Verdant Crowns, Shatterpeaks and Moonveil Gardens. Windcut Gate and Gleamstep Ravine supply two evidenced natural formations and two discoverable landmarks. Gleamstep rush is one evidenced rooted and harvestable species. Its Plant Fiber and Cordage use existing Artifice identities. v524 renewed the original plant on native support. v525 added the three existing updraft markers to the ordinary map. The evidence is scoped to the listed revisions and fixtures. [Frontier history](../../../veilreach-expansion/README.md)
+- The v525 screen found no dry native launch at the original fixed coordinates on seed 27070 and only Windcut on 27193. Its dungeon connections and sockets remain the known cohort witnesses. [v525 screen](../../evidence/2026-12-11/v525-frontier-approach-screen.jsonl)
+
+## Current progress
+
+The surveyed upper provider fits Windcut and Gleamstep against the inherited island envelope and the original lower world. It tries the historical sites first, then a bounded central-region grid. A column needs clear vertical body space, dry native support and a level walk-off to a neighboring cell. Gleamstep admits the ravine only when both ends qualify. The separate upper source identity is `mythwrought-upper-veilreach-frontier-v4` / `celestial-frontier-surveyed-approaches-v1`.
+
+| Seed | Windcut site and landing Y | Gleamstep site and north/south landings | Original dungeon connection → socket |
+| --- | --- | --- | --- |
+| 27070 | (256, 288), 7 | (261, 372), 6 / 7 | (647, -149, 124) → (771, -149, 124) |
+| 27193 | (272, 272), 8 | (224, 368), 4 / 6 | (372, -158, 127) → (496, -158, 127) |
+
+Native verification used the actual v48 underlying world and Pack 2 composition, the candidate upper provider, and the stock Survival physics. Each seed completed the Windcut round trip and both Gleamstep crossing directions. It retained the original dungeon witnesses, used dry landings, and wrote no edits. The test composes the upper provider directly with the native world. Fresh-profile registration, live map residency, Chromium Home Screen save recovery and phone results for the surveyed profile remain open.
+
+## Roadmap status
+
+| Phase | Progress and remaining work |
+| --- | --- |
+| VR00 | Exact canonical and renderer baseline authenticated. Detailed inherited catalog and runtime evidence mapping remain open. |
+| VR01 | Two new physical formations inherited. Twelve ecosystems, 120 island forms, 24 archipelago arrangements, 60 geological formations and four size classes need catalog and qualification. |
+| VR02 | Gleamstep rush is an inherited harvest-and-renewal witness. Finish 60 non-tree species, 24 trees, 12 ecosystem distributions, at least 24 harvestable species and 12 rare botanical discoveries. |
+| VR03 | Finish 48 non-boss species with flying, passive, hostile and territorial behavior, natural spawning and canonical rewards. |
+| VR04 | Existing Plant Fiber → Cordage validated in the inherited build. Finish 48 qualifying resource identities across the five classes and 60 resource uses. |
+| VR05 | Finish 120 physically usable blueprints across 12 families and the 36-landmark total. |
+| VR06 | Finish 48 caves, 24 dungeons, 144 rooms, 24 traps, 24 puzzles, 36 secret chambers and 24 dungeon reward profiles. |
+| VR07 | Existing three updrafts and two landmark discoveries carry forward. Surveyed access is native-qualified on two more seeds. Finish live admission plus 12 traversal challenges, 24 routes, 12 hazards and 24 hidden discoveries. |
+| VR08 | Finish 80 quests, 24 events, 12 lore collections and six connected mystery chains. |
+| VR09 | Finish 12 bosses and 18 minibosses with canonical encounter settlement. |
+| VR10 | Finish 60 artifacts, 48 equipment identities and 40 achievements. |
+| VR11 | UNI mounts and qualifies every system through one normal world creation flow. |
+| VR12 | Preserve v512 budgets. Representative full-scope performance and target-device evidence remain open. |
+| VR13 | Final Alpha qualification and creator acceptance remain open. |
+
+G01 has the v512 acceptance and a creator-assigned Frontier branch. G02–G16 remain open for final closure. Existing native, browser, offline and scope-limited performance receipts are linked through the earlier Frontier history and the canonical evidence register. No weighted Alpha or Frontier completion figure is asserted.
+
+Standing creator rules [#492](https://github.com/hdog960/Mythwrought/issues/492), [#498](https://github.com/hdog960/Mythwrought/issues/498), [#501](https://github.com/hdog960/Mythwrought/issues/501) and [#509](https://github.com/hdog960/Mythwrought/issues/509) govern integration. Private branch publication alone does not select a new release generator or trigger main-only jobs.
+
+## Verification and next work
+
+Run `node --test tests/veilreach-expansion-*.test.mjs`. Continue with a natural cave directly reachable from the existing Windcut sill, then resume physical geography and botanical content while UNI evaluates the surveyed provider admission.

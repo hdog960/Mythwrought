@@ -1,0 +1,22 @@
+{
+  "seal": "609dbb47b802cb0d8e012c7a1aca2ec97bdf4049fce919a10b962fc39480ff69",
+  "installedStaticCacheEntries": 1529,
+  "freshInstallVerified": true,
+  "coldCatalogReadbackVerified": false,
+  "stage": "pre-game browser initialization",
+  "ordinaryGameplayAndRecoveryWitnessUnaffected": true,
+  "requestToStoppedOriginRefusedBeforeRetry": true,
+  "initialCold": {
+    "elapsedMs": 183907,
+    "failure": "browserType.launchPersistentContext: Timeout 180000ms exceeded.",
+    "reportSha256": "65543da1fe66ece644bbd2959f84907e08265f8eb3cde9b7e5789af119ab5f22"
+  },
+  "isolatedColdDiagnostic": {
+    "elapsedMs": 12270,
+    "failure": "browserType.connectOverCDP: Timeout 12000ms exceeded.",
+    "transport": "standalone Chromium, ephemeral loopback, CDP WebSocket connected and initialization timed out",
+    "reportSha256": "149f5c745923dc5a12fb823a9ff3fefea1a6a7854563f938f5db14590cf6da26"
+  },
+  "installedProfileRetained": true,
+  "additionalGameplayReplays": 0
+}

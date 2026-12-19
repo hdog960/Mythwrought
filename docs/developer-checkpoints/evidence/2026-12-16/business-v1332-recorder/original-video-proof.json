@@ -1,0 +1,133 @@
+{
+  "kind": "MYTHWROUGHT_ACTUAL_ORIGINAL_GAME_REC",
+  "sourceHead": "f8eac4b862eb8ecf3061367045de996a05636080",
+  "browser": "156.0.8078.79",
+  "graphicsMode": "forced-swiftshader",
+  "manualSetup": "REC during admitted gameplay",
+  "captureSeconds": 10,
+  "requestedFramesPerSecond": 24,
+  "byteLimit": 25165824,
+  "recorderSha256": "e2a66333441dec46291ba16e2298d6959db5438602aae63e9f2bf7ef8bbfe211",
+  "stageProof": {
+    "origin": "http://127.0.0.1:32785/",
+    "release": "20261216-mirror-restore-ack-rc1",
+    "manifestVersion": "20261216-v1332",
+    "manifestSha256": "760cebf5989d8b805a29adb4942bb20f2a1048ae607e8fd02db078ee63fa4695",
+    "mainSha256": "a80005926fd4ac40e3d2c54f7ae1a9ec73fa1b9913fa89d752e03a55a4d5b784",
+    "recorderSha256": "e2a66333441dec46291ba16e2298d6959db5438602aae63e9f2bf7ef8bbfe211"
+  },
+  "physicalIphone": false,
+  "productionDeployed": false,
+  "canonicalSchema1SavePreserved": true,
+  "clips": [
+    {
+      "label": "three",
+      "filename": "real-original-game-three-second.mp4",
+      "mime": "video/mp4",
+      "sha256": "1ba7487b9efab5272cb0466fc8f9cbfd9e6a174d517e4e193098194d935fa43f",
+      "bytes": 154927,
+      "duration": 2.8095,
+      "codec": "h264",
+      "dimensions": [
+        596,
+        368
+      ],
+      "frames": 29,
+      "averageFramesPerSecond": 10.32212137390995,
+      "encodedRate": "58000/5619",
+      "distinctFrameSamples": 29,
+      "ffmpegDecoded": true
+    },
+    {
+      "label": "10",
+      "filename": "real-original-game-10-second.mp4",
+      "mime": "video/mp4",
+      "sha256": "816a2ad0f95d8034662f8bbdef432e32f620a17a3e2fa50ec0eef9b45bb7a6b3",
+      "bytes": 456322,
+      "duration": 9.6642,
+      "codec": "h264",
+      "dimensions": [
+        596,
+        368
+      ],
+      "frames": 82,
+      "averageFramesPerSecond": 8.484923739161028,
+      "encodedRate": "145000/16107",
+      "distinctFrameSamples": 81,
+      "ffmpegDecoded": true
+    }
+  ],
+  "errors": [],
+  "status": "ORIGINAL_GAME_MANUAL_AND_AUTOMATIC_VIDEOS_DECODED_AND_AUTHENTIC",
+  "loadedRelease": "20261216-mirror-restore-ack-rc1",
+  "graphicsRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "manualGameplayPreflight": {
+    "audioEvents": [
+      {
+        "event": "created",
+        "state": "suspended",
+        "kind": "realtime"
+      },
+      {
+        "event": "changed",
+        "state": "running",
+        "kind": "realtime"
+      }
+    ],
+    "before": {
+      "atMs": 10739.29999999702,
+      "player": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 12,
+        "yaw": 3.141592653589793,
+        "seed": 179,
+        "creative": false,
+        "onGround": true
+      },
+      "frames": 74,
+      "pending": 0,
+      "loaded": 25,
+      "recorderPressed": "false"
+    },
+    "audioBefore": [],
+    "after": {
+      "atMs": 11337.89999999106,
+      "player": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 12,
+        "yaw": 2.9770526535897943,
+        "seed": 179,
+        "creative": false,
+        "onGround": true
+      },
+      "frames": 80,
+      "pending": 0,
+      "loaded": 25,
+      "recorderPressed": "false"
+    },
+    "audioAfter": [
+      "running"
+    ]
+  },
+  "manualCaptureTiming": {
+    "targetMs": 3150,
+    "limitMs": 4500,
+    "minimumActiveMs": 2450,
+    "minimumLiveFrames": 3,
+    "requestedAtMs": 11546.79999999702,
+    "framesAtRequest": 82,
+    "deadlineAtMs": 14696.79999999702,
+    "latestStopAtMs": 16046.79999999702,
+    "activatedAtMs": 11929.79999999702,
+    "framesAtActivation": 86,
+    "movementStartedAtMs": 11932.09999999404,
+    "framesAtMovement": 86,
+    "deadlineReadyAtMs": 14704.5,
+    "stopClickedAtMs": 14712.20000000298,
+    "stopElapsedMs": 3165.4000000059605,
+    "stopElapsedFromActivationMs": 2782.4000000059605,
+    "framesAtStop": 113
+  }
+}

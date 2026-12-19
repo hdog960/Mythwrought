@@ -1,0 +1,825 @@
+{
+  "asset": "festival-canopy",
+  "parts": 19,
+  "samplePrecision": "Source coordinates are exact at 0.001 in the authored canopy",
+  "exactFaceCoverage": {
+    "whole": 9,
+    "partial": 83,
+    "untouched": 22
+  },
+  "pureDeletionBound": {
+    "fullyHiddenOnly": 15750,
+    "hypotheticallyDeleteEveryPartlyCoveredFace": 3300,
+    "sectionLimit": 12000
+  },
+  "exactClippedOpaqueSurface": {
+    "distinctMaterialPlanes": 69,
+    "componentCount": 114,
+    "geometricTriangleFloor": 344,
+    "submittedVertexFloorFor25": 25800,
+    "assumption": "Use triangles contained in the exact exposed union, merge coplanar parts by source material, and omit the extra triangles needed for holes. This bound is for clipping geometry, not for GPU occlusion or analytic masks."
+  },
+  "planes": [
+    {
+      "key": "0/-1/60/walnut",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/1/140/walnut",
+      "components": [
+        {
+          "vertices": 12,
+          "trianglesWithoutAnyHoleCost": 10
+        }
+      ]
+    },
+    {
+      "key": "1/-1/685/walnut",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "1/1/770/walnut",
+      "components": [
+        {
+          "vertices": 10,
+          "trianglesWithoutAnyHoleCost": 8
+        },
+        {
+          "vertices": 10,
+          "trianglesWithoutAnyHoleCost": 8
+        }
+      ]
+    },
+    {
+      "key": "2/-1/140/walnut",
+      "components": [
+        {
+          "vertices": 6,
+          "trianglesWithoutAnyHoleCost": 4
+        },
+        {
+          "vertices": 6,
+          "trianglesWithoutAnyHoleCost": 4
+        }
+      ]
+    },
+    {
+      "key": "2/1/940/walnut",
+      "components": [
+        {
+          "vertices": 6,
+          "trianglesWithoutAnyHoleCost": 4
+        },
+        {
+          "vertices": 6,
+          "trianglesWithoutAnyHoleCost": 4
+        }
+      ]
+    },
+    {
+      "key": "0/-1/860/walnut",
+      "components": [
+        {
+          "vertices": 12,
+          "trianglesWithoutAnyHoleCost": 10
+        }
+      ]
+    },
+    {
+      "key": "0/1/940/walnut",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/-1/70/oakShadow",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 6,
+          "trianglesWithoutAnyHoleCost": 4
+        }
+      ]
+    },
+    {
+      "key": "0/1/930/oakShadow",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 6,
+          "trianglesWithoutAnyHoleCost": 4
+        }
+      ]
+    },
+    {
+      "key": "1/-1/690/oakShadow",
+      "components": [
+        {
+          "vertices": 8,
+          "trianglesWithoutAnyHoleCost": 6
+        }
+      ]
+    },
+    {
+      "key": "1/1/790/oakShadow",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "2/-1/880/oakShadow",
+      "components": [
+        {
+          "vertices": 8,
+          "trianglesWithoutAnyHoleCost": 6
+        }
+      ]
+    },
+    {
+      "key": "2/1/1000/oakShadow",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "1/-1/710/oakShadow",
+      "components": [
+        {
+          "vertices": 8,
+          "trianglesWithoutAnyHoleCost": 6
+        }
+      ]
+    },
+    {
+      "key": "1/1/770/oakShadow",
+      "components": [
+        {
+          "vertices": 16,
+          "trianglesWithoutAnyHoleCost": 14
+        }
+      ]
+    },
+    {
+      "key": "2/-1/80/oakShadow",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "2/1/160/oakShadow",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/-1/110/rope",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/1/890/rope",
+      "components": [
+        {
+          "vertices": 6,
+          "trianglesWithoutAnyHoleCost": 4
+        }
+      ]
+    },
+    {
+      "key": "1/-1/750/rope",
+      "components": [
+        {
+          "vertices": 8,
+          "trianglesWithoutAnyHoleCost": 6
+        }
+      ]
+    },
+    {
+      "key": "1/1/800/rope",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 14,
+          "trianglesWithoutAnyHoleCost": 12
+        }
+      ]
+    },
+    {
+      "key": "2/-1/160/rope",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "2/1/860/rope",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/-1/120/seaTeal",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/1/250/seaTeal",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "1/1/865/seaTeal",
+      "components": [
+        {
+          "vertices": 6,
+          "trianglesWithoutAnyHoleCost": 4
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "2/-1/160/seaTeal",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "2/1/850/seaTeal",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/-1/120/deepTeal",
+      "components": [
+        {
+          "vertices": 6,
+          "trianglesWithoutAnyHoleCost": 4
+        }
+      ]
+    },
+    {
+      "key": "0/1/250/deepTeal",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "1/1/810/deepTeal",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "2/-1/110/deepTeal",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/-1/250/cream",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/1/380/cream",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "1/-1/822/cream",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "1/1/887/cream",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 8,
+          "trianglesWithoutAnyHoleCost": 6
+        }
+      ]
+    },
+    {
+      "key": "2/-1/160/cream",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "2/1/850/cream",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/-1/250/saffron",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/1/380/saffron",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "1/-1/774/saffron",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 6,
+          "trianglesWithoutAnyHoleCost": 4
+        }
+      ]
+    },
+    {
+      "key": "1/1/832/saffron",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "2/-1/110/saffron",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "2/1/180/saffron",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/-1/380/seaTeal",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/1/510/seaTeal",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/-1/380/deepTeal",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/1/510/deepTeal",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/-1/510/cream",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/1/640/cream",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/-1/510/saffron",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/1/640/saffron",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/-1/640/seaTeal",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/1/770/seaTeal",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/-1/640/deepTeal",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/1/770/deepTeal",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/-1/770/cream",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/1/900/cream",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/-1/770/saffron",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/1/900/saffron",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/-1/110/brass",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "0/1/150/brass",
+      "components": [
+        {
+          "vertices": 10,
+          "trianglesWithoutAnyHoleCost": 8
+        }
+      ]
+    },
+    {
+      "key": "1/-1/725/brass",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "1/1/900/brass",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "2/-1/170/brass",
+      "components": [
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        },
+        {
+          "vertices": 6,
+          "trianglesWithoutAnyHoleCost": 4
+        },
+        {
+          "vertices": 4,
+          "trianglesWithoutAnyHoleCost": 2
+        }
+      ]
+    },
+    {
+      "key": "2/1/870/brass",
+      "components": [
+        {
+          "vertices": 6,
+          "trianglesWithoutAnyHoleCost": 4
+        },
+        {
+          "vertices": 6,
+          "trianglesWithoutAnyHoleCost": 4
+        }
+      ]
+    },
+    {
+      "key": "0/-1/850/brass",
+      "components": [
+        {
+          "vertices": 12,
+          "trianglesWithoutAnyHoleCost": 10
+        }
+      ]
+    },
+    {
+      "key": "0/1/890/brass",
+      "components": [
+        {
+          "vertices": 10,
+          "trianglesWithoutAnyHoleCost": 8
+        }
+      ]
+    }
+  ]
+}

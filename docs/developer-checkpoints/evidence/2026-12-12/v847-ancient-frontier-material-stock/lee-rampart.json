@@ -1,0 +1,47 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v87-lee-rampart",
+  "ancientCell": [
+    600,
+    172,
+    408
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-ancient-materials-rc1",
+  "pass": true,
+  "bareHandRefused": true,
+  "cutstonePreserved": true,
+  "liveInventory": true,
+  "wedge": {
+    "revision": 7,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "artifice:recipe:bound-wedge",
+      "attemptId": "415fcb85-b815-4e36-9c3c-26abe43933a7",
+      "expectedRevision": 6,
+      "sourceRevision": "6",
+      "evidence": "{\"elapsedTicks\":16,\"worldRevision\":7,\"pose\":[278.5,164.99999002614743,529.5]}"
+    },
+    "claim": "craft:415fcb85-b815-4e36-9c3c-26abe43933a7",
+    "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:bound-wedge\",\"ingredients\":[{\"itemId\":\"artifice:material:flint-shard\",\"quantity\":3},{\"itemId\":\"artifice:material:dry-twig\",\"quantity\":1},{\"itemId\":\"artifice:material:plant-fiber\",\"quantity\":2}],\"outputs\":[{\"itemId\":\"artifice:tool:bound-wedge\",\"quantity\":1}],\"inventoryRevision\":7}"
+  },
+  "sample": {
+    "revision": 8,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "harvest:mining:obsidian-watch-cleat",
+      "attemptId": "obsidian-watch-cleat:600:172:408:1",
+      "sourceRevision": "8",
+      "expectedRevision": 7,
+      "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v87-lee-rampart\",\"actor\":\"civ-builder\",\"attempt\":\"obsidian-watch-cleat:600:172:408:1\",\"source\":\"harvest:mining:obsidian-watch-cleat\",\"kind\":\"mining\",\"cell\":[600,172,408],\"expectedRevision\":8,\"outcome\":\"mining-request\"},\"time\":1797099877836}"
+    },
+    "claim": "obsidian-watch-cleat:600:172:408:1",
+    "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[600,172,408],\"itemId\":\"artifice:material:frontier-obsidian-watch-cleat\",\"quantity\":1}"
+  },
+  "awarded": null,
+  "digest": [
+    "a45f2fdbd5c3a07bdd2333aba236c0e709baac5f5348b4fc0fe1f5580db23a71"
+  ],
+  "exactOfflineRecovery": true
+}

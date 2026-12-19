@@ -1,0 +1,145 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v90-keel-ballast-vault",
+  "kind": "weighted-pedestals",
+  "item": "veilreach:artifact:keel-ballast-measure",
+  "doorStand": [
+    647,
+    139,
+    581
+  ],
+  "locked": true,
+  "unloaded": true,
+  "physicallyOpen": true,
+  "duplicate": true,
+  "restored": true,
+  "withdrawn": true,
+  "projected": 18,
+  "rune": [
+    {
+      "kind": "dungeon-puzzle-solved",
+      "station": null,
+      "progress": {
+        "id": "puzzle:balance-room",
+        "step": 0,
+        "dials": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "solved": true,
+        "revision": 1
+      }
+    }
+  ],
+  "opened": {
+    "kind": "dungeon-concealed-door-revealed",
+    "edgeId": "sunken-measure",
+    "remove": [
+      [
+        646,
+        139,
+        582
+      ],
+      [
+        646,
+        140,
+        582
+      ],
+      [
+        646,
+        141,
+        582
+      ],
+      [
+        647,
+        139,
+        582
+      ],
+      [
+        647,
+        140,
+        582
+      ],
+      [
+        647,
+        141,
+        582
+      ],
+      [
+        648,
+        139,
+        582
+      ],
+      [
+        648,
+        140,
+        582
+      ],
+      [
+        648,
+        141,
+        582
+      ]
+    ],
+    "layoutDigest": "celestial-frontier-dungeon-keel-ballast-vault-v1"
+  },
+  "reward": {
+    "kind": "dungeon-reward-taken",
+    "room": "sunken-measure",
+    "awards": [
+      {
+        "itemId": "veilreach:artifact:keel-ballast-measure",
+        "quantity": 1
+      }
+    ]
+  },
+  "aggregate": {
+    "version": 1,
+    "scope": "[\"world:27206\",\"mythwrought-world-ascension-v90-keel-ballast-vault\",\"celestial-frontier-dungeon-keel-ballast-vault-v1\"]",
+    "revision": 3,
+    "state": "{\"progress\":{\"id\":\"puzzle:balance-room\",\"step\":0,\"dials\":[0,0,0,0],\"solved\":true,\"revision\":1},\"openDoors\":[\"sunken-measure\"],\"inventory\":{\"revision\":1,\"stock\":{\"veilreach:artifact:keel-ballast-measure\":1},\"capacity\":{\"veilreach:artifact:keel-ballast-measure\":1},\"claimed\":[\"veilreach:keel-ballast-vault:sunken-measure\"]}}",
+    "receipts": [
+      {
+        "revision": 1,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "dungeon:puzzle:interact",
+          "sourceRevision": "celestial-frontier-dungeon-keel-ballast-vault-v1",
+          "attemptId": "puzzle:balance-room/1",
+          "expectedRevision": 0,
+          "evidence": "{\"station\":null,\"body\":[647.5,139,578.5],\"weights\":[0,3,0,3]}"
+        },
+        "claim": "puzzle:balance-room/1",
+        "outcome": "{\"kind\":\"dungeon-puzzle-solved\",\"station\":null,\"progress\":{\"id\":\"puzzle:balance-room\",\"step\":0,\"dials\":[0,0,0,0],\"solved\":true,\"revision\":1}}"
+      },
+      {
+        "revision": 2,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "dungeon:concealed-door:reveal",
+          "sourceRevision": "celestial-frontier-dungeon-keel-ballast-vault-v1",
+          "attemptId": "concealed:sunken-measure",
+          "expectedRevision": 1,
+          "evidence": "{\"station\":\"sunken-measure\",\"body\":[647.5,139,580.5]}"
+        },
+        "claim": "concealed:sunken-measure",
+        "outcome": "{\"kind\":\"dungeon-concealed-door-revealed\",\"edgeId\":\"sunken-measure\",\"remove\":[[646,139,582],[646,140,582],[646,141,582],[647,139,582],[647,140,582],[647,141,582],[648,139,582],[648,140,582],[648,141,582]],\"layoutDigest\":\"celestial-frontier-dungeon-keel-ballast-vault-v1\"}"
+      },
+      {
+        "revision": 3,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "artifice:loot:dungeon-site",
+          "sourceRevision": "celestial-frontier-dungeon-keel-ballast-vault-v1",
+          "attemptId": "veilreach:keel-ballast-vault:sunken-measure",
+          "expectedRevision": 2,
+          "evidence": "{\"station\":\"sunken-measure\",\"body\":[647.5,139,586.5]}"
+        },
+        "claim": "veilreach:keel-ballast-vault:sunken-measure",
+        "outcome": "{\"kind\":\"dungeon-reward-taken\",\"room\":\"sunken-measure\",\"awards\":[{\"itemId\":\"veilreach:artifact:keel-ballast-measure\",\"quantity\":1}]}"
+      }
+    ]
+  }
+}

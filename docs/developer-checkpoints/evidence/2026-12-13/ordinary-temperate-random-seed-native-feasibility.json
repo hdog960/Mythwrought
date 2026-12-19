@@ -1,0 +1,143 @@
+{
+  "scope": "Source-bound native feasibility diagnostic without production admissions",
+  "requirePopulation": true,
+  "biome": "temperate",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "preservedIdentities": 3030,
+  "diagnosticServiceCandidates": [
+    "r1:inn:temperate:medium:004",
+    "r1:stable:temperate:small:001"
+  ],
+  "qualifiedVersions": 109,
+  "offered": [],
+  "geometryReads": 12,
+  "milliseconds": 106463,
+  "rows": [
+    {
+      "seed": 1775983142,
+      "generator": "mythwrought-world-ascension-v56",
+      "site": {
+        "id": "civ:surface-v1:1775983142:0:0",
+        "classification": "village",
+        "biome": "temperate",
+        "center": [
+          455,
+          8,
+          309
+        ],
+        "radius": 16,
+        "minY": 5,
+        "maxY": 9,
+        "bearingSamples": 25,
+        "surfaceMaterials": [
+          1
+        ],
+        "waterSamples": 0
+      },
+      "state": "incomplete-settlement",
+      "nativeMilliseconds": 96524,
+      "checkedPlacements": {
+        "r1:house:temperate:small:017": {
+          "searches": 1,
+          "centers": 8,
+          "attempts": 1,
+          "refusals": {}
+        },
+        "r1:farm-barn:temperate:medium:001": {
+          "searches": 8,
+          "centers": 64,
+          "attempts": 8,
+          "refusals": {}
+        },
+        "r1:stable:temperate:small:001": {
+          "searches": 18,
+          "centers": 144,
+          "attempts": 11623,
+          "refusals": {
+            "unconnected-plot": 9307,
+            "road": 72,
+            "plot-surface": 1597,
+            "plot-reserved": 647
+          }
+        },
+        "r1:farm-barn:temperate:small:001": {
+          "searches": 1,
+          "centers": 8,
+          "attempts": 1,
+          "refusals": {}
+        },
+        "r1:house:temperate:small:001": {
+          "searches": 1,
+          "centers": 8,
+          "attempts": 163,
+          "refusals": {
+            "unconnected-plot": 154,
+            "road": 8
+          }
+        },
+        "r1:house:temperate:small:002": {
+          "searches": 6,
+          "centers": 48,
+          "attempts": 3888,
+          "refusals": {
+            "unconnected-plot": 3648,
+            "plot-surface": 120,
+            "road": 114,
+            "foundation-depth": 6
+          }
+        },
+        "r1:house:temperate:small:009": {
+          "searches": 1,
+          "centers": 8,
+          "attempts": 2,
+          "refusals": {
+            "road": 1
+          }
+        },
+        "r1:house:temperate:small:016": {
+          "searches": 1,
+          "centers": 8,
+          "attempts": 1,
+          "refusals": {}
+        },
+        "r1:house:temperate:medium:012": {
+          "searches": 1,
+          "centers": 8,
+          "attempts": 1,
+          "refusals": {}
+        },
+        "r1:house:temperate:medium:015": {
+          "searches": 1,
+          "centers": 8,
+          "attempts": 84,
+          "refusals": {
+            "foundation-depth": 27,
+            "plot-surface": 56
+          }
+        },
+        "r1:house:temperate:medium:016": {
+          "searches": 1,
+          "centers": 8,
+          "attempts": 1,
+          "refusals": {}
+        },
+        "r1:house:temperate:medium:018": {
+          "searches": 1,
+          "centers": 8,
+          "attempts": 156,
+          "refusals": {
+            "foundation-depth": 45,
+            "plot-surface": 39,
+            "road": 71
+          }
+        }
+      },
+      "refusedLayouts": {},
+      "reason": null,
+      "plotsFound": 2,
+      "beds": null
+    }
+  ],
+  "refusedSeeds": []
+}

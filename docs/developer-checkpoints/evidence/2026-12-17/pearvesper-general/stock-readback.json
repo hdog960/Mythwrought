@@ -1,0 +1,66 @@
+{
+  "stockCatalogCount": 212,
+  "allOriginalIdentities": 3030,
+  "priorRowsMatched": 211,
+  "offers": [
+    {
+      "site": "civ:surface-v1:1467945716:1:1",
+      "biome": "temperate",
+      "classification": "village",
+      "eligible": true,
+      "slot4Rank": 0,
+      "state": "ok"
+    },
+    {
+      "site": "civ:surface-v1:1417612859:-1:-3",
+      "biome": "temperate",
+      "classification": "village",
+      "eligible": true,
+      "slot4Rank": 0,
+      "state": "ok"
+    },
+    {
+      "site": "civ:surface-v1:1467945716:1:1",
+      "biome": "temperate",
+      "classification": "town",
+      "eligible": false,
+      "slot4Rank": -1,
+      "state": "invalid-settlement-offer"
+    },
+    {
+      "site": "civ:surface-v1:1467945716:1:1",
+      "biome": "snow",
+      "classification": "village",
+      "eligible": false,
+      "slot4Rank": -1,
+      "state": "ok"
+    }
+  ],
+  "afterApprovalSha256": "50635137195a112cdc49d1d7c3d0c85dd4d5b05fcd0554c1627258285413c7d7",
+  "added": [
+    "r2:temple:temperate:small:03"
+  ],
+  "removed": [],
+  "geometryTransfers": [
+    "assets/civilization/seed180-brookmere/8ed1cf1ba89fe17bfbdbb3d881bebc6df0e2b13f78c50b3df3d8504bade3edf1.json.gz"
+  ],
+  "controls": {
+    "alreadyApprovedSunshaleDelta": 0,
+    "townAndSnowRefused": true,
+    "wrongVersionRefused": true,
+    "siteOnlySaffroncupStillExcluded": true
+  },
+  "seal": "609dbb47b802cb0d8e012c7a1aca2ec97bdf4049fce919a10b962fc39480ff69",
+  "manifestAssets": 1531,
+  "affectedPaths": [
+    "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+    "./assets/civilization/ordinary-desert-production/catalog.json.gz",
+    "./assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+    "./",
+    "./index.html",
+    "./src/app-update.mjs",
+    "./sw-m5.js",
+    "./sw-nonblock-stage.js"
+  ],
+  "elapsedMs": 624
+}

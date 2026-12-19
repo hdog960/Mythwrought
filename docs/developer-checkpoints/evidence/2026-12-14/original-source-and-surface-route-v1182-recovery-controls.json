@@ -1,0 +1,63 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "classificationContractSha256": "d2b1f742806c2c1a162128657906c9cc79d2c6444aa7c18e27477bd44c1076ce",
+  "archive": {
+    "byteEquivalentRows": 40,
+    "authoredCellRecords": 269000,
+    "rowsSha256": "6b60e968f350d3ea47939e0a8e91b6fe0200e41940c7dc415184d313c26abc57",
+    "recoveryShards": [
+      32,
+      8
+    ],
+    "runs": [
+      {
+        "producerReuse": {
+          "producerCalls": 9,
+          "reusedPayloads": 10,
+          "peakRetainedCells": 0
+        },
+        "geometryReads": 40,
+        "reused": 0,
+        "milliseconds": 15258,
+        "cpuMilliseconds": 5395
+      },
+      {
+        "producerReuse": {
+          "producerCalls": 0,
+          "reusedPayloads": 0,
+          "peakRetainedCells": 0
+        },
+        "geometryReads": 0,
+        "reused": 40,
+        "milliseconds": 5,
+        "cpuMilliseconds": 1
+      }
+    ]
+  },
+  "ordinaryTownApproach": {
+    "identity": "civ:surface-v1:2131249359:6:2",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120",
+    "routeSha256": "e504f80adadba504650df567ab991c6c7e81eb127ee5ec4be2ee86087a175795",
+    "positions": 5130,
+    "forward": {
+      "ok": true,
+      "frames": 96251,
+      "reached": 5130,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 96134,
+      "reached": 5130,
+      "reason": null
+    },
+    "sameGroundedRouteAndNativePhysicsEvidence": true,
+    "searchPositionsBefore": 93590,
+    "searchPositionsAfter": 2,
+    "replayMilliseconds": 106943,
+    "replayCpuMilliseconds": 55634,
+    "terrainAndPack2Exact": true
+  }
+}

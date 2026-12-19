@@ -1,0 +1,538 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "pin": {
+    "slot": "roadmap-3b/lumberyard/enchanted-forest/small/1",
+    "canonicalId": "r3:lumberyard:enchanted-forest:small:1",
+    "sourcePath": "src/building-pool/roadmap-3b/m2-hinterland.mjs",
+    "sourceBlob": "2043f2602298c5c5c88a36fbc7fbe7331457bb49",
+    "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+    "sourceExport": "createHinterlandBlueprint",
+    "sourceSelection": "args",
+    "sourceArguments": [
+      "lumberyard",
+      "enchanted-forest",
+      "small",
+      1
+    ],
+    "title": "small-separate-trellis-and-grove-drying-arbor",
+    "dimensions": [
+      26,
+      21,
+      25
+    ],
+    "placements": 1818,
+    "rooms": 3,
+    "navigation": 4,
+    "version": "0a329532fb4cb5a6b20934e7b9d390074a5a8cfbd2aa1a0374a7dda6bed95633"
+  },
+  "payload": "0a329532fb4cb5a6b20934e7b9d390074a5a8cfbd2aa1a0374a7dda6bed95633",
+  "plot": {
+    "canonicalId": "r3:lumberyard:enchanted-forest:small:1",
+    "sourceVersion": "0a329532fb4cb5a6b20934e7b9d390074a5a8cfbd2aa1a0374a7dda6bed95633",
+    "origin": [
+      -1302,
+      10,
+      7320
+    ],
+    "turns": 0
+  },
+  "source": "primary",
+  "meta": {
+    "id": "r3:lumberyard:enchanted-forest:small:1",
+    "type": "lumberyard",
+    "biome": "enchanted-forest",
+    "size": "small",
+    "variant": 1,
+    "status": "theoretical",
+    "activated": false,
+    "envelope": {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "width": 26,
+      "height": 21,
+      "depth": 25
+    },
+    "clearances": [
+      {
+        "x": 12,
+        "y": 2,
+        "z": 0,
+        "width": 2,
+        "height": 3,
+        "depth": 25
+      },
+      {
+        "x": 8,
+        "y": 2,
+        "z": 15,
+        "width": 6,
+        "height": 3,
+        "depth": 2
+      },
+      {
+        "x": 12,
+        "y": 2,
+        "z": 18,
+        "width": 9,
+        "height": 3,
+        "depth": 2
+      }
+    ],
+    "openings": [
+      {
+        "id": "south-two-wide-material-gate",
+        "facing": "south",
+        "x": 12,
+        "y": 2,
+        "z": 24,
+        "width": 2,
+        "height": 3
+      }
+    ],
+    "spaces": [
+      {
+        "id": "western-worksite",
+        "kind": "livingwood-rack-grove",
+        "bounds": {
+          "x": 1,
+          "y": 2,
+          "z": 1,
+          "width": 12,
+          "height": 6,
+          "depth": 22
+        },
+        "accessNode": "west"
+      },
+      {
+        "id": "covered-and-open-main-court",
+        "kind": "forest-cart-ring",
+        "bounds": {
+          "x": 12,
+          "y": 2,
+          "z": 2,
+          "width": 2,
+          "height": 6,
+          "depth": 23
+        },
+        "accessNode": "spine"
+      },
+      {
+        "id": "eastern-freight-worksite",
+        "kind": "sporewood-sapling-depot",
+        "bounds": {
+          "x": 14,
+          "y": 2,
+          "z": 1,
+          "width": 11,
+          "height": 6,
+          "depth": 22
+        },
+        "accessNode": "east"
+      }
+    ],
+    "navigation": {
+      "entry": "entry",
+      "nodes": [
+        {
+          "id": "entry",
+          "x": 12,
+          "y": 2,
+          "z": 24,
+          "width": 2,
+          "headroom": 3
+        },
+        {
+          "id": "spine",
+          "x": 12,
+          "y": 2,
+          "z": 10,
+          "width": 2,
+          "headroom": 3
+        },
+        {
+          "id": "west",
+          "x": 8,
+          "y": 2,
+          "z": 15,
+          "width": 2,
+          "headroom": 3
+        },
+        {
+          "id": "east",
+          "x": 19,
+          "y": 2,
+          "z": 18,
+          "width": 2,
+          "headroom": 3
+        }
+      ],
+      "edges": [
+        {
+          "from": "entry",
+          "to": "spine",
+          "kind": "level"
+        },
+        {
+          "from": "spine",
+          "to": "west",
+          "kind": "level"
+        },
+        {
+          "from": "spine",
+          "to": "east",
+          "kind": "level"
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "west-material-warehouse",
+        "position": [
+          8,
+          2,
+          12
+        ],
+        "assetRef": "pack2:013",
+        "unresolvedDependency": null
+      },
+      {
+        "name": "central-cart-transit",
+        "position": [
+          12,
+          2,
+          10
+        ],
+        "assetRef": "pack1:007",
+        "unresolvedDependency": null
+      },
+      {
+        "name": "east-loading-station",
+        "position": [
+          19,
+          2,
+          15
+        ],
+        "assetRef": "pack4:057",
+        "unresolvedDependency": null
+      },
+      {
+        "name": "structural-support-station",
+        "position": [
+          2,
+          3,
+          3
+        ],
+        "assetRef": "pack1:010",
+        "unresolvedDependency": null
+      },
+      {
+        "name": "unimplemented-processing-mechanism",
+        "position": [
+          24,
+          3,
+          22
+        ],
+        "assetRef": null,
+        "unresolvedDependency": "Saws, mills, pulleys, NPCs and processing logic do not exist"
+      }
+    ],
+    "architecture": {
+      "kind": "small-separate-trellis-and-grove-drying-arbor",
+      "roofStyles": [
+        "cross",
+        "shed"
+      ],
+      "occupiedCoordinates": 1818,
+      "distinctSourceCoordinates": true,
+      "perCellPhysicalVariantsSelected": false,
+      "worldPlaced": false
+    },
+    "dependencies": [
+      "biome130:096 unregistered livingwood ribs symbolic only",
+      "Growing foliage is nonfunctional",
+      "Physical shape fit, yaw, per-cell support and occupied multi-cell AABBs remain unverified"
+    ],
+    "implementation": "THEORETICAL_3B_ONLY; no actual world placement, crafting, rotor, engine or save modifications"
+  },
+  "roles": [
+    [
+      "foundation",
+      650,
+      {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "material": "builtin:stone",
+        "role": "foundation"
+      }
+    ],
+    [
+      "floor",
+      650,
+      {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "material": "pack2:013",
+        "role": "floor"
+      }
+    ],
+    [
+      "wall",
+      188,
+      {
+        "x": 0,
+        "y": 2,
+        "z": 0,
+        "material": "pack2:015",
+        "role": "wall"
+      }
+    ],
+    [
+      "inner-partition",
+      36,
+      {
+        "x": 3,
+        "y": 2,
+        "z": 2,
+        "material": "pack2:015",
+        "role": "inner-partition"
+      }
+    ],
+    [
+      "roof",
+      156,
+      {
+        "x": 2,
+        "y": 10,
+        "z": 3,
+        "material": "pack3:023",
+        "role": "roof"
+      }
+    ],
+    [
+      "roof-z-joint",
+      16,
+      {
+        "x": 2,
+        "y": 10,
+        "z": 8,
+        "material": "pack2:015",
+        "role": "roof-z-joint"
+      }
+    ],
+    [
+      "roof-pier-0",
+      32,
+      {
+        "x": 2,
+        "y": 2,
+        "z": 3,
+        "material": "pack2:022",
+        "role": "roof-pier-0"
+      }
+    ],
+    [
+      "roof-x-joint",
+      10,
+      {
+        "x": 22,
+        "y": 9,
+        "z": 4,
+        "material": "pack2:015",
+        "role": "roof-x-joint"
+      }
+    ],
+    [
+      "roof-pier-1",
+      30,
+      {
+        "x": 18,
+        "y": 2,
+        "z": 4,
+        "material": "pack2:022",
+        "role": "roof-pier-1"
+      }
+    ],
+    [
+      "fae-grain-crates",
+      18,
+      {
+        "x": 4,
+        "y": 2,
+        "z": 6,
+        "material": "pack4:057",
+        "role": "fae-grain-crates"
+      }
+    ],
+    [
+      "micro-lumber-pile",
+      24,
+      {
+        "x": 19,
+        "y": 2,
+        "z": 5,
+        "material": "builtin:wood",
+        "role": "micro-lumber-pile"
+      }
+    ],
+    [
+      "sapling-export-pad",
+      8,
+      {
+        "x": 20,
+        "y": 2,
+        "z": 20,
+        "material": "pack2:013",
+        "role": "sapling-export-pad"
+      }
+    ]
+  ],
+  "floor": [
+    {
+      "[59,59,\"pack2:013\"]": 25
+    },
+    {
+      "[59,59,\"pack2:013\"]": 25
+    }
+  ],
+  "candidates": [
+    {
+      "peg": [
+        8,
+        2,
+        15
+      ],
+      "near": [
+        {
+          "x": 9,
+          "y": 2,
+          "z": 14,
+          "material": "pack2:022",
+          "role": "roof-pier-0",
+          "state": {
+            "id": 62,
+            "rotation": 0
+          }
+        },
+        {
+          "x": 9,
+          "y": 3,
+          "z": 14,
+          "material": "pack2:022",
+          "role": "roof-pier-0",
+          "state": {
+            "id": 62,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    {
+      "peg": [
+        19,
+        2,
+        18
+      ],
+      "near": [
+        {
+          "x": 20,
+          "y": 2,
+          "z": 20,
+          "material": "pack2:013",
+          "role": "sapling-export-pad",
+          "state": {
+            "id": 59,
+            "rotation": 0
+          }
+        },
+        {
+          "x": 21,
+          "y": 2,
+          "z": 20,
+          "material": "pack2:013",
+          "role": "sapling-export-pad",
+          "state": {
+            "id": 59,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    {
+      "peg": [
+        9,
+        2,
+        15
+      ],
+      "near": [
+        {
+          "x": 9,
+          "y": 2,
+          "z": 14,
+          "material": "pack2:022",
+          "role": "roof-pier-0",
+          "state": {
+            "id": 62,
+            "rotation": 0
+          }
+        },
+        {
+          "x": 9,
+          "y": 3,
+          "z": 14,
+          "material": "pack2:022",
+          "role": "roof-pier-0",
+          "state": {
+            "id": 62,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    {
+      "peg": [
+        20,
+        2,
+        18
+      ],
+      "near": [
+        {
+          "x": 20,
+          "y": 2,
+          "z": 20,
+          "material": "pack2:013",
+          "role": "sapling-export-pad",
+          "state": {
+            "id": 59,
+            "rotation": 0
+          }
+        },
+        {
+          "x": 21,
+          "y": 2,
+          "z": 20,
+          "material": "pack2:013",
+          "role": "sapling-export-pad",
+          "state": {
+            "id": 59,
+            "rotation": 0
+          }
+        },
+        {
+          "x": 22,
+          "y": 2,
+          "z": 20,
+          "material": "pack2:013",
+          "role": "sapling-export-pad",
+          "state": {
+            "id": 59,
+            "rotation": 0
+          }
+        }
+      ]
+    }
+  ]
+}

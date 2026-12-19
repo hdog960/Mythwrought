@@ -1,0 +1,94 @@
+{
+  "subject": {
+    "canonicalId": "r1:stable:snow:small:002",
+    "sourceVersion": "6e3ad71bfdbce5e24871a64866328bdfac0b7deb1f734e1a6b3d14e2baed645f",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+    "dimensions": [
+      40,
+      29,
+      46
+    ],
+    "orientations": [
+      0
+    ]
+  },
+  "testedHead": "f4ca5d412e2e8e3e8f5b48f2c25827fcb7c40331",
+  "generator": "mythwrought-world-ascension-v120",
+  "fresh": [
+    {
+      "site": "civ:surface-v1:38612:-4:2",
+      "exactRegion": [
+        -4,
+        2
+      ],
+      "bearingCenters": 0,
+      "placementAttempts": 0,
+      "milliseconds": 51611
+    },
+    {
+      "site": "civ:surface-v1:38612:-2:3",
+      "exactRegion": [
+        -2,
+        3
+      ],
+      "bearingCenters": 0,
+      "placementAttempts": 0,
+      "milliseconds": 65938
+    },
+    {
+      "site": "civ:surface-v1:38612:-3:0",
+      "exactRegion": [
+        -3,
+        0
+      ],
+      "bearingCenters": 0,
+      "placementAttempts": 0,
+      "milliseconds": 42666
+    }
+  ],
+  "historicalRestored": {
+    "site": "civ:surface-v1:1775983142:-3:3",
+    "priorResult": "no-bearing-centers",
+    "freshExecution": false
+  },
+  "originalFoundationContract": {
+    "requiredColumns": 1060,
+    "maximumDepth": 4,
+    "maximumSurfaceRise": 4,
+    "maximumFoundationCells": 4240,
+    "surfaceKinds": [
+      "snow"
+    ]
+  },
+  "scope": "Standard native bearing screen at three different original v120 Snow villages on one independent seed. Mounted geometry, road and shelter phases were not reached.",
+  "methods": {
+    "ranking": "scanVillageBearingTerrain radius 192, rankExactVillageFoundationCenters maximum distance 240, preferVerifiedContacts true",
+    "existingReproduction": "node tools/civilization/audit-original-city-service-terrain.mjs BUILDER OUTPUT 38612 mythwrought-world-ascension-v120 REGION --geometry-directory=TRANSFER --regional-shelters=AUTHENTICATED_SHELTER_JSON --turn=0 r1:stable:snow:small:002",
+    "shelterProof": "../original-hoarcurve-v1234-pen-shelter-native.json.gz",
+    "note": "Use each exactRegion with the decoded shelter proof. The v56 shortlist only selected regions for exact v120 checks."
+  },
+  "unaffectedPriorInstalledScope": "../original-hoarcurve-v1238-owned-animal-scope.json",
+  "evidence": [
+    {
+      "file": "seed38612-region-minus4-2-native.json",
+      "sha256": "beb54e71c181ca5a59e1c9b1d997c71470a8c0839817e8cbe6869937760ea038"
+    },
+    {
+      "file": "seed38612-regions-minus2-3-minus3-0-bearing.json",
+      "sha256": "12af6cb8a89403a44135951625a671f4fdd2b9cb3f37c60ace55484d3f93a7e2"
+    },
+    {
+      "file": "seed38612-v56-shortlist.json",
+      "sha256": "cfa0f7f2b3fbe316fe2de0cd25f7ed48302c303eee50a1aa7d41bcf60a58a7d4",
+      "rawShellOutputSha256": "b75fdb8cf62cdb89c335b709800d112bd2dec23e92fe2bd75abca6feb3af8287",
+      "normalization": "Removed PowerShell BOM and carriage returns"
+    },
+    {
+      "file": "historical-pinewick-seed1775983142-native.json",
+      "sha256": "c19d501c3a920434a974315fc1a90bd8ea229b25bb7add30b1305b105ecf0ec0"
+    }
+  ],
+  "independentTerrainQualified": false,
+  "productionQualified": false
+}

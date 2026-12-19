@@ -1,0 +1,286 @@
+{
+  "release": "20261215-forest-lumberyard-staff-rc1",
+  "scope": {
+    "site": "civ:surface-v1:27206:-2:9",
+    "seed": 27206,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "inputs": [
+    [
+      "/workspace/Mythwrought-business-1307/docs/developer-checkpoints/evidence/2026-12-15/business-forest-lumberyard-paving.stage.json.gz",
+      "7f82c257a8bef8c7a3136fecfc890ea741d8730886048fb60f33dc9b6c8fe740"
+    ],
+    [
+      "/workspace/scratch/mythwrought-business-1308/forest-lumberyard/forest-v1282-business-stock.json",
+      "4261d82bed3232f86f6875809178f02558adcf22e8e0b75d50b3dbf85f19257d"
+    ],
+    [
+      "/workspace/scratch/mythwrought-business-1308/forest-v1282-sealed/nonblock-stage-assets.json",
+      "0266c9e50e0aa479037226a10aa66083428e9b9418de73eefe4acd309d8bdf20"
+    ]
+  ],
+  "pavingSha256": "1e3bbac68cae0dd753587c999bed9395a0d15570ca85b40e88eb8d52e396642d",
+  "assets": [
+    {
+      "path": "src/civilization/placement-stage.mjs",
+      "digest": "0b48eb01fa021ebe022ed2f01261e3eb0fd74f3669a56a3cc7a9bf5811091a28"
+    },
+    {
+      "path": "src/civilization/settlement-materializer.mjs",
+      "digest": "de2f7ddde3bf58f7b6337f2eea102a1c353694005b052c944b0dc8dca2e4db5c"
+    },
+    {
+      "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+      "digest": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+    },
+    {
+      "path": "src/voxel.mjs",
+      "digest": "d99658d0146fb781adb4ab9d1d7f583a8d742f2aec53d568f2b0b7c3f5be97e2"
+    },
+    {
+      "path": "src/physics.mjs",
+      "digest": "bdfd703f1aadf19fba9d55c8d5d1082d8d453d09c0f5d8d7dc0f06bf2d1c27e0"
+    },
+    {
+      "path": "src/civilization/placement-save-repair.mjs",
+      "digest": "341eff7b6d148cdd808457254bc67301df72274248dbb012a2e296a8490e3d9b"
+    }
+  ],
+  "stops": [
+    {
+      "nominal": [
+        -1289.5,
+        7,
+        7355.5
+      ],
+      "target": [
+        -1289.5,
+        6.999990028381348,
+        7355.5
+      ],
+      "sampledFeet": [
+        6.999990028381348,
+        6.999990028381348
+      ]
+    },
+    {
+      "nominal": [
+        -1289.5,
+        7,
+        7354.5
+      ],
+      "target": [
+        -1289.5,
+        6.929990087721083,
+        7354.5
+      ],
+      "sampledFeet": [
+        6.929990087721083,
+        6.929990087721083
+      ]
+    },
+    {
+      "nominal": [
+        -1289.5,
+        7,
+        7353.5
+      ],
+      "target": [
+        -1289.5,
+        6.929990087721083,
+        7353.5
+      ],
+      "sampledFeet": [
+        6.929990087721083,
+        6.929990087721083
+      ]
+    },
+    {
+      "nominal": [
+        -1289.5,
+        7,
+        7352.5
+      ],
+      "target": [
+        -1289.5,
+        6.929990087721083,
+        7352.5
+      ],
+      "sampledFeet": [
+        6.929990087721083,
+        6.929990087721083
+      ]
+    },
+    {
+      "nominal": [
+        -1289.5,
+        7,
+        7351.5
+      ],
+      "target": [
+        -1289.5,
+        6.929990087721083,
+        7351.5
+      ],
+      "sampledFeet": [
+        6.929990087721083,
+        6.929990087721083
+      ]
+    },
+    {
+      "nominal": [
+        -1289.5,
+        8,
+        7350.5
+      ],
+      "target": [
+        -1289.5,
+        7.929990087721084,
+        7350.5
+      ],
+      "sampledFeet": [
+        7.929990087721084,
+        7.929990087721084
+      ]
+    },
+    {
+      "nominal": [
+        -1289.5,
+        8,
+        7349.5
+      ],
+      "target": [
+        -1289.5,
+        7.999990028381349,
+        7349.5
+      ],
+      "sampledFeet": [
+        7.999990028381349,
+        7.999990028381349
+      ]
+    }
+  ],
+  "reached": [
+    {
+      "target": [
+        -1289.5,
+        6.929990087721083,
+        7354.5
+      ],
+      "actual": [
+        -1289.5,
+        6.929990055779352,
+        7354.533888164779
+      ],
+      "frames": 19
+    },
+    {
+      "target": [
+        -1289.5,
+        6.929990087721083,
+        7353.5
+      ],
+      "actual": [
+        -1289.5,
+        6.9307097399563276,
+        7353.601625499759
+      ],
+      "frames": 38
+    },
+    {
+      "target": [
+        -1289.5,
+        6.929990087721083,
+        7352.5
+      ],
+      "actual": [
+        -1289.5,
+        6.930519635789662,
+        7352.631930152441
+      ],
+      "frames": 52
+    },
+    {
+      "target": [
+        -1289.5,
+        6.929990087721083,
+        7351.5
+      ],
+      "actual": [
+        -1289.5,
+        6.930822695685496,
+        7351.633461436816
+      ],
+      "frames": 69
+    },
+    {
+      "target": [
+        -1289.5,
+        7.929990087721084,
+        7350.5
+      ],
+      "actual": [
+        -1289.5,
+        7.930979922247997,
+        7350.595983090156
+      ],
+      "frames": 84
+    },
+    {
+      "target": [
+        -1289.5,
+        7.999990028381349,
+        7349.5
+      ],
+      "actual": [
+        -1289.5,
+        8.000522890997997,
+        7349.604571334812
+      ],
+      "frames": 98
+    }
+  ],
+  "collisionContacts": [
+    {
+      "frame": 31,
+      "target": [
+        -1289.5,
+        6.929990087721083,
+        7353.5
+      ],
+      "actual": [
+        -1289.5,
+        6.9307097399563276,
+        7353.93497360283
+      ]
+    },
+    {
+      "frame": 62,
+      "target": [
+        -1289.5,
+        6.929990087721083,
+        7351.5
+      ],
+      "actual": [
+        -1289.5,
+        6.910102969122996,
+        7351.939991589261
+      ]
+    }
+  ],
+  "finalPose": {
+    "x": -1289.5,
+    "feet": 8.000522890997997,
+    "z": 7349.604571334812,
+    "yaw": 3.141592653589793,
+    "pitch": 0,
+    "onGround": true,
+    "vX": 5.204748896376251e-16,
+    "vY": 0,
+    "vZ": -4.249928940950596,
+    "coyote": 0.09,
+    "jumpBuffer": 0
+  },
+  "ownerBytesPreserved": true,
+  "elapsedMilliseconds": 9390
+}

@@ -1,0 +1,372 @@
+{
+  "build": "20261212-reviewed-settlement-startup-rc1",
+  "runtimeHead": "c20ca20562099abfd65ba60df025413802b4e2a5",
+  "setup": "Existing browser preview, current frozen shell, pinned Playwright 1.58.2, separate Chromium processes and blank browser storage per species. Both runs used prepared saved parents and actual active Survival time.",
+  "installed": [
+    {
+      "scope": "Legacy terrain with prepared owned and previously cared-for parents in installed Alpha Preview",
+      "seed": 179,
+      "species": "cow",
+      "parents": [
+        "mob-4z-1",
+        "mob-4z-2"
+      ],
+      "browser": "159.0.8154.58",
+      "errors": [],
+      "stage": "complete",
+      "build": "20261212-reviewed-settlement-startup-rc1",
+      "partiallyElapsed": [
+        [
+          "mob-4z-1",
+          "mob-4z-2",
+          84252
+        ]
+      ],
+      "beforeOffline": [
+        [
+          "mob-4z-1",
+          "mob-4z-2",
+          84184
+        ]
+      ],
+      "offspringBody": {
+        "id": "mob-4z-d",
+        "body": {
+          "radius": 0.3055,
+          "height": 0.9425,
+          "collision": "aabb"
+        },
+        "juvenile": true,
+        "origin": [
+          -12.5,
+          7,
+          -9.1
+        ]
+      },
+      "pass": true,
+      "reserved": [
+        [
+          "mob-4z-1",
+          "mob-4z-2",
+          90000
+        ]
+      ],
+      "offspring": {
+        "id": "mob-4z-d",
+        "species": "cow",
+        "origin": [
+          -12.5,
+          7,
+          -9.1
+        ],
+        "position": [
+          -12.5,
+          7,
+          -9.1
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "yaw": 0,
+        "state": "idle",
+        "health": 31,
+        "homeChunk": null,
+        "important": false,
+        "juvenile": true,
+        "randomState": 147926742,
+        "scaledJuvenile": true
+      },
+      "offlineReopens": 2
+    },
+    {
+      "scope": "Legacy terrain with prepared owned and previously cared-for parents in installed Alpha Preview",
+      "seed": 179,
+      "species": "horse",
+      "parents": [
+        "mob-4z-1",
+        "mob-4z-2"
+      ],
+      "browser": "159.0.8154.58",
+      "errors": [],
+      "stage": "complete",
+      "build": "20261212-reviewed-settlement-startup-rc1",
+      "partiallyElapsed": [
+        [
+          "mob-4z-1",
+          "mob-4z-2",
+          84547
+        ]
+      ],
+      "beforeOffline": [
+        [
+          "mob-4z-1",
+          "mob-4z-2",
+          84512
+        ]
+      ],
+      "offspringBody": {
+        "id": "mob-4z-d",
+        "body": {
+          "radius": 0.312,
+          "height": 1.118,
+          "collision": "aabb"
+        },
+        "juvenile": true,
+        "origin": [
+          -12.5,
+          7,
+          -9.1
+        ]
+      },
+      "pass": true,
+      "reserved": [
+        [
+          "mob-4z-1",
+          "mob-4z-2",
+          90000
+        ]
+      ],
+      "offspring": {
+        "id": "mob-4z-d",
+        "species": "horse",
+        "origin": [
+          -12.5,
+          7,
+          -9.1
+        ],
+        "position": [
+          -12.5,
+          7,
+          -9.1
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "yaw": 0,
+        "state": "idle",
+        "health": 42,
+        "homeChunk": null,
+        "important": false,
+        "juvenile": true,
+        "randomState": 147926742,
+        "scaledJuvenile": true
+      },
+      "offlineReopens": 2
+    }
+  ],
+  "native": {
+    "passed": 25,
+    "failed": 0,
+    "command": "node --test tests/mobs/roster-persistence.test.mjs tests/live-five-system-mobs.test.mjs"
+  },
+  "retainedEarlierAttempts": [
+    {
+      "case": "Initial prepared cow fixture",
+      "result": "One owned calf survived normal offline gestation and two reopens. This preceded the stronger exact page-entry snapshot check."
+    },
+    {
+      "case": "First dual-species capture",
+      "result": "The saved timer differed by 16 ms on the cow and 33 ms on the horse. Pagehide correctly saved additional attended ticks after the provisional test read."
+    },
+    {
+      "case": "Second dual-species capture",
+      "result": "Both animals were born from the offline timer. A check after rendering saw dormant actor state instead of the previous idle state, as intended when the owner spawns out of view."
+    },
+    {
+      "case": "Third dual-species capture",
+      "result": "The browser storage snapshot helper loaded the installed game shell when no game page was running. That extra simulation advanced care time and suspended the parents before the actual cold reopen. An inert same-origin SVG tab isolates the final read."
+    }
+  ],
+  "naturalSourceInvestigation": {
+    "scope": "Read-only original v45 and v48 candidate terrain with no edits. Native physical drinking and pasture query. This is a bounded source survey, without an end-to-end naturally admitted adult pair.",
+    "source": "src/civilization/livestock-care-source.mjs",
+    "mirrorfrostChunkRange": {
+      "x": [
+        5,
+        11
+      ],
+      "z": [
+        18,
+        27
+      ]
+    },
+    "boundedPastureRadius": 8,
+    "boundedVerticalBlocks": 2,
+    "observedStartingCow": {
+      "seed": 30248,
+      "generator": "mythwrought-world-ascension-v48",
+      "id": "mob-nc8-1",
+      "origin": [
+        8.5,
+        7,
+        -6.5
+      ],
+      "homeChunk": "0,-1,0",
+      "evidence": "v880-ordinary-creature-ownership-stock.json"
+    },
+    "results": [
+      {
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45",
+        "family": "Mirrorfrost candidates",
+        "sourceCells": 86,
+        "cowDrinkingStances": [],
+        "verifiedPastureWithin8CellsAndTwoVerticalBlocks": []
+      },
+      {
+        "seed": 19,
+        "generator": "mythwrought-world-ascension-v45",
+        "family": "Mirrorfrost candidates",
+        "sourceCells": 0,
+        "cowDrinkingStances": [],
+        "verifiedPastureWithin8CellsAndTwoVerticalBlocks": []
+      },
+      {
+        "seed": 27070,
+        "generator": "mythwrought-world-ascension-v48",
+        "family": "Mirrorfrost candidates",
+        "sourceCells": 0,
+        "cowDrinkingStances": [],
+        "verifiedPastureWithin8CellsAndTwoVerticalBlocks": []
+      },
+      {
+        "seed": 30248,
+        "generator": "mythwrought-world-ascension-v48",
+        "family": "Mirrorfrost candidates",
+        "sourceCells": 0,
+        "cowDrinkingStances": [],
+        "verifiedPastureWithin8CellsAndTwoVerticalBlocks": []
+      },
+      {
+        "seed": 30248,
+        "generator": "mythwrought-world-ascension-v48",
+        "family": "original oasis -528/6/1056",
+        "sourceCells": 49,
+        "cowDrinkingStances": [
+          {
+            "point": [
+              -530.5,
+              7,
+              1053.5
+            ],
+            "waterId": "water:-531/6/1054",
+            "surface": "desert"
+          },
+          {
+            "point": [
+              -529.5,
+              7,
+              1052.5
+            ],
+            "waterId": "water:-530/6/1053",
+            "surface": "desert"
+          },
+          {
+            "point": [
+              -528.5,
+              7,
+              1052.5
+            ],
+            "waterId": "water:-529/6/1053",
+            "surface": "desert"
+          },
+          {
+            "point": [
+              -527.5,
+              7,
+              1051.5
+            ],
+            "waterId": "water:-528/6/1052",
+            "surface": "desert"
+          },
+          {
+            "point": [
+              -526.5,
+              7,
+              1052.5
+            ],
+            "waterId": "water:-528/6/1052",
+            "surface": "desert"
+          },
+          {
+            "point": [
+              -525.5,
+              7,
+              1052.5
+            ],
+            "waterId": "water:-526/6/1053",
+            "surface": "desert"
+          },
+          {
+            "point": [
+              -524.5,
+              7,
+              1053.5
+            ],
+            "waterId": "water:-526/6/1053",
+            "surface": "desert"
+          },
+          {
+            "point": [
+              -523.5,
+              7,
+              1054.5
+            ],
+            "waterId": "water:-525/6/1054",
+            "surface": "desert"
+          },
+          {
+            "point": [
+              -523.5,
+              7,
+              1055.5
+            ],
+            "waterId": "water:-525/6/1055",
+            "surface": "desert"
+          },
+          {
+            "point": [
+              -524.5,
+              7,
+              1059.5
+            ],
+            "waterId": "water:-526/6/1059",
+            "surface": "desert"
+          },
+          {
+            "point": [
+              -523.5,
+              7,
+              1057.5
+            ],
+            "waterId": "water:-525/6/1057",
+            "surface": "desert"
+          },
+          {
+            "point": [
+              -523.5,
+              7,
+              1058.5
+            ],
+            "waterId": "water:-525/6/1058",
+            "surface": "desert"
+          },
+          {
+            "point": [
+              -522.5,
+              7,
+              1056.5
+            ],
+            "waterId": "water:-524/6/1056",
+            "surface": "desert"
+          }
+        ],
+        "verifiedPastureWithin8CellsAndTwoVerticalBlocks": []
+      }
+    ]
+  }
+}

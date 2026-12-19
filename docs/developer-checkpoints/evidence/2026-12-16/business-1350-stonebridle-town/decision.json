@@ -1,0 +1,49 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 209,
+  "newlyAdmitted": 1,
+  "entries": [
+    {
+      "canonicalId": "r1:stable:mountain:small:003",
+      "sourceVersion": "f234f2b3d6b06c9d6493288428f74f1e5dad77503b066d4e176af5aca3b7c012",
+      "turns": 0,
+      "classes": [
+        "town"
+      ],
+      "role": "supplemental owned-animal shelter",
+      "native": "sha256:3594b2b81da6b0e47878b3ab51f073056005e355ceb2d9a8f6bd65066713ceab#r1:stable:mountain:small:003",
+      "placementReceipt": "sha256:7d4cd56edba257783bc1b1067559d53cb15883f56da8e09c8790386f389a368e#r1:stable:mountain:small:003",
+      "originalVisual": "sha256:d107ac0fcd25bfcfb4e7c2b450e0d4d067fbb78dd769dfbc04682d59088e5263#r1:stable:mountain:small:003",
+      "functional": "sha256:2e19989abb18a894a2c97b5e7b059115213e1997d7cdcd10bdab8a6936461805#r1:stable:mountain:small:003",
+      "nativeRenderer": "sha256:bbd30976b61b436c2f1331ac0be4a48618fb92b8f1b27e03121edb7f8436174f#r1:stable:mountain:small:003",
+      "groundedRoad": "sha256:6d277562df3a62216506c2879e69748176c17e7f01c42882db48ba7ecb06cc20#r1:stable:mountain:small:003",
+      "mountedCanopy": "sha256:4dba4d5ab7815147aabd0b2cdd954a232cc5015d313f4f1e3c0345f9a7052db2#r1:stable:mountain:small:003",
+      "source": {
+        "path": "src/building-pool/unified/ridge-and-water-services.mjs",
+        "blob": "ac5aaadbdd70ed481ccb76a072bb398485178aba"
+      },
+      "placements": [
+        {
+          "identity": {
+            "site": "civ:surface-v1:1518278573:-11:-2",
+            "seed": 1518278573,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "origin": [
+            -7993,
+            18,
+            -1160
+          ],
+          "turns": 0,
+          "stage": "4d5ff5df5e0c345ff87974776a9d1d346693008787ba00b3516e37aa3d77963e",
+          "paving": "90eb4aa0860acc73de1561845f45e1d9dcb9c752a6544788329f36c53c8fade3",
+          "receipt": "sha256:7d4cd56edba257783bc1b1067559d53cb15883f56da8e09c8790386f389a368e#r1:stable:mountain:small:003"
+        }
+      ],
+      "limits": "Mountain Town supplemental shelter. The qualified browser scope covers both penned owned cows. Whole-Town acceptance is separate.",
+      "placementContractSha256": "53de0c4e9efaae2b312e2bbef007251746b373b422943a4ff9bcc5fa8d0f0fad"
+    }
+  ]
+}

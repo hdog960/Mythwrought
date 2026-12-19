@@ -1,0 +1,45 @@
+{
+  "site": "civ:surface-v1:-2130162699:-1:-1",
+  "name": "Brookfold",
+  "runtime": {
+    "commit": "b52e32feff0685e4194f67e945a90c560039c0cb",
+    "release": "20261214-alderlamps-catalog-rc1",
+    "manifestEntries": 1480,
+    "manifestSha256": "3c518f65aa9eadb2f40a8f605b4b446ddfa55a4b45688be9adcaa14829f9e788"
+  },
+  "previousRuntime": "288f9b284ce2078051a2db4aa13c95fe9bcc4cdc",
+  "reasonForReplay": "Pack 3 placement, mesh and save recovery owners changed after the first verified native draft and journey.",
+  "report": {
+    "file": "ordinary-brookfold-v1235-exact-mounted-native.json.gz",
+    "sha256": "6bcc6bd6541e41c75bf49c00eb7d5ac63c12ee3ebbbdf6feba9fe8c19eb84e97",
+    "elapsedMilliseconds": 44807
+  },
+  "exactSameStagePair": {
+    "sha256": "11f9cbe73ffe7785dbc741355db5af0fd7b55857d994df5be300d1526b029ddb",
+    "placementSha256": "05eaf3fe19ea32bd517657b2418dde52b680b735fad420bc58cfac43f76e7d13",
+    "pavingSha256": "9231377d0f4ecb15e4335c76bec969bbfa08af4177fcace0dd61a7c9abb168ce"
+  },
+  "exactSameServiceJourney": {
+    "sha256": "73fc8c09ab6bf706f585fe1996cd0520f1837efad438ba8290c40fcb008084e4",
+    "positions": [
+      420,
+      44,
+      140,
+      16,
+      271
+    ],
+    "everyLegReplayedBothDirections": true
+  },
+  "compatibleApproach": {
+    "priorFile": "ordinary-brookfold-v1235-approach-native.json.gz",
+    "usedAsNativeJourneyInput": true
+  },
+  "placement": {
+    "plots": 8,
+    "roads": 7,
+    "bedrooms": 9,
+    "allMountedServices": true
+  },
+  "installedProofRequired": true,
+  "portableReplay": "ordinary-brookfold-v1235-native-replay-handoff.json"
+}

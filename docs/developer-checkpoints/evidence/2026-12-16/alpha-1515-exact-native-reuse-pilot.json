@@ -1,0 +1,86 @@
+{
+  "schema": "mythwrought.alpha-1515.exact-native-reuse-pilot.v1",
+  "auditedRuntimeCommit": "5c18aba89172606a3d62d1087f4bfe3aa92bfc2b",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "originalPlacementFixtureSha256": "d5d44171a3edef432b8e5251467eaa7170f20edadde04fc189f3d63e9176fd86",
+  "qualificationOwnerDependenciesSha256": "3f58cda0567d165b1735dd524ed62ecea6c8e651c660af4a004215c31213be03",
+  "mode": [
+    "--selected-houses",
+    "0",
+    "3",
+    "--sources=r1:house:temperate:small:016,r1:house:temperate:small:017,r1:house:temperate:small:009",
+    "--compact-pack1"
+  ],
+  "cases": [
+    {
+      "canonicalId": "r1:house:temperate:small:016",
+      "sourceVersion": "f92764ab8b901e96edb7f0f5835e2566e8fa87118edab4213685e8762e982ac7",
+      "state": "native-compatible",
+      "mixedEvidence": "exact-native-receipt"
+    },
+    {
+      "canonicalId": "r1:house:temperate:small:017",
+      "sourceVersion": "924e2f3cf5c0bd59a772473b5cce5fc01d80980e809eb2dd9bd1b47f46fe3708",
+      "state": "native-compatible",
+      "mixedEvidence": "fresh-held-out"
+    },
+    {
+      "canonicalId": "r1:house:temperate:small:009",
+      "sourceVersion": "e4f0fa10104fe8f78bef2f4c31d0ddd94c8b8b95b4a3187f497e2ccbd201075d",
+      "state": "native-compatible",
+      "mixedEvidence": "exact-native-receipt"
+    }
+  ],
+  "execution": {
+    "method": "Local monotonic wall time includes launching the existing runner, source pin validation, payload reads, writing results and receipt assembly for the mixed run. CPU milliseconds are self-reported by the runner.",
+    "baseline": {
+      "wallMs": 4094,
+      "cpuMs": 5288,
+      "geometryReads": 3,
+      "transferReads": 0
+    },
+    "mixed": {
+      "wallMs": 2669,
+      "prepMs": 4,
+      "cpuMs": 3560,
+      "geometryReads": 1,
+      "transferReads": 2,
+      "exactReuses": 2
+    },
+    "perCaseNativeResultsDeepEqual": true,
+    "negatives": {
+      "classifiedRejections": [
+        "wrong-builder-head",
+        "wrong-builder-tree",
+        "wrong-placement-fixture",
+        "wrong-imported-owner-digest",
+        "wrong-render-path",
+        "foreign-evidence-kind",
+        "non-native-admission"
+      ],
+      "conflict": [
+        "r1:house:temperate:small:016"
+      ],
+      "matchedAfterConflict": [
+        "r1:house:temperate:small:009"
+      ],
+      "falseAccepts": 0,
+      "committedStateChanged": false
+    }
+  },
+  "effects": {
+    "priorEligibleRowsChanged": 0,
+    "newAdmissions": 0,
+    "stockInstalledRuns": 0,
+    "newQualificationCredit": 0,
+    "permitsCrossVersionReuse": false
+  },
+  "scratchResultSha256": {
+    "baseline.json": "431eb5f44d5de28b56c817d9b571608aa199ac42f3a07a76f1b311dc22c4a105",
+    "reuse-input-held-out.json": "82267dc76df2634b63dceb6b0417704ff2d356321f22072e10577b3834b902e3",
+    "mixed.json": "315181ddc9a965d2332f0333d5796b1fcaaff3b58440c09b893d4ba775e9b4bc",
+    "comparison.json": "92f55cec5b24a366d842fed2b0deb0a7a22c735d12b48db3cb86175b987f5806",
+    "negative-controls.json": "cf7d46cee952429c53c2892306bfe21ef9fb964882b2733140ddb70cdd598ebe"
+  }
+}

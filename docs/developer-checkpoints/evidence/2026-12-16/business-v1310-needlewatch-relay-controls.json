@@ -1,0 +1,35 @@
+{
+  "v1308": {
+    "release": "20261216-needlewatch-boss-receiving-rc1",
+    "stage": "read the original Needlewatch inscription",
+    "failure": "locator.tap: Timeout 40000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Read Needlewatch inscription', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" class=\"action\">Read Needlewatch inscription</button>\u001b[22m\n\u001b[2m  - attempting tap action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <button type=\"button\" class=\"action\">Read wind</button> from <div class=\"world-context-actions\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <button type=\"button\" class=\"action\">Read wind</button> from <div class=\"world-context-actions\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <button type=\"button\" class=\"action\">Read wind</button> from <div class=\"world-context-actions\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying tap action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  42 × retrying tap action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <button type=\"button\" class=\"action\">Read wind</button> from <div class=\"world-context-actions\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying tap action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\n    at /dev/shm/mws.vmvXYL/warden-v1308-stock/stock.mjs:146:85",
+    "verifiedInput": "0ed387d6f97746e5fa119ae53758707235c30c946ee3f818d7cda2ac849ae69a"
+  },
+  "v1310": {
+    "release": "20261216-needlewatch-relay-controls-rc2",
+    "seal": "2678e554cab6110492d54675710f481daf1f5180b834edca76949bedbb96f8c7",
+    "worker": "3089d607d4d53af861fac0a2886da846e0f503a39c787037c46ea60d64bd5fca",
+    "relayControls": [
+      {
+        "name": "Read Needlewatch inscription",
+        "hit": true,
+        "x": 293.609375,
+        "y": 312,
+        "width": 170.59375,
+        "height": 44
+      },
+      {
+        "name": "Read wind",
+        "hit": true,
+        "x": 470.203125,
+        "y": 312,
+        "width": 80.1875,
+        "height": 44
+      }
+    ],
+    "stage": "read the original Needlewatch inscription",
+    "verifiedInput": "0ed387d6f97746e5fa119ae53758707235c30c946ee3f818d7cda2ac849ae69a",
+    "walkCount": 0,
+    "failure": "page.waitForFunction: Timeout 90000ms exceeded.\n    at wait (/dev/shm/mws.vmvXYL/warden-v1310-stock/stock.mjs:85:54)\n    at /dev/shm/mws.vmvXYL/warden-v1310-stock/stock.mjs:162:11"
+  }
+}

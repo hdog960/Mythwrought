@@ -12,32 +12,32 @@ function detail(error){return error instanceof Error?error.message:String(error|
 function checkSeed(seed){
   if(!Number.isInteger(seed)||seed<-2147483648||seed>2147483647)throw Error('Invalid mirror world seed');
 }
-export function mirrorSnapshot(raw,seed,createdAt=new Date().toISOString()){
+export function mirrorSnapshot(raw,seed,createdAt=new Date().toISOString(),options){
   checkSeed(seed);
   if(typeof raw!=='string'||raw.length>MAX_IMPORT_BYTES)throw Error('Mirror save is oversized or invalid');
-  const world=inspectSnapshotWorld(raw,seed);
+  const world=inspectSnapshotWorld(raw,seed,options);
   if(!Number.isFinite(Date.parse(createdAt)))throw Error('Invalid mirror snapshot timestamp');
   return {raw,checksum:saveFingerprint(raw),seed,edits:world.edits.size,createdAt};
 }
-export function validateMirrorSnapshot(snapshot,seed){
+export function validateMirrorSnapshot(snapshot,seed,options){
   checkSeed(seed);
   if(!snapshot||snapshot.seed!==seed||typeof snapshot.raw!=='string'||
     snapshot.raw.length>MAX_IMPORT_BYTES||snapshot.checksum!==saveFingerprint(snapshot.raw))
     throw Error('Mirror checksum, size or seed mismatch');
-  const world=inspectSnapshotWorld(snapshot.raw,seed);
+  const world=inspectSnapshotWorld(snapshot.raw,seed,options);
   if(snapshot.edits!==world.edits.size)throw Error('Mirror edit count mismatch');
   if(typeof snapshot.createdAt!=='string'||!Number.isFinite(Date.parse(snapshot.createdAt)))
     throw Error('Mirror timestamp invalid');
   return {raw:snapshot.raw,seed,checksum:snapshot.checksum,edits:world.edits.size,
     createdAt:snapshot.createdAt};
 }
-export function inspectMirrorRecord(record,seed){
+export function inspectMirrorRecord(record,seed,options){
   checkSeed(seed);
   if(record===undefined)return {seed,current:null,previous:null,exists:false};
   if(!record||record.version!==1||record.seed!==seed)throw Error('Mirror record metadata damaged; no writes allowed');
   const inspect=slot=>{
     if(slot===null)return null;
-    try{return {valid:true,...validateMirrorSnapshot(slot,seed)};}
+    try{return {valid:true,...validateMirrorSnapshot(slot,seed,options)};}
     catch(error){return {valid:false,error:detail(error)};}
   };
   return {seed,current:inspect(record.current),previous:inspect(record.previous),exists:true};
@@ -80,13 +80,13 @@ function readRecord(db,seed){
     tx.onerror=()=>reject(Error('Mirror read failed: '+detail(tx.error)));
   });
 }
-export async function inspectMirror(seed,factory=globalThis.indexedDB){
+export async function inspectMirror(seed,factory=globalThis.indexedDB,options){
   checkSeed(seed);
-  return useDB(factory,async db=>inspectMirrorRecord(await readRecord(db,seed),seed));
+  return useDB(factory,async db=>inspectMirrorRecord(await readRecord(db,seed),seed,options));
 }
-export async function getMirrorCopy(seed,which='current',factory=globalThis.indexedDB){
+export async function getMirrorCopy(seed,which='current',factory=globalThis.indexedDB,options){
   if(which!=='current'&&which!=='previous')throw Error('Choose a current or previous mirror');
-  const state=await inspectMirror(seed,factory);
+  const state=await inspectMirror(seed,factory,options);
   const slot=state[which];
   if(!slot)throw Error('No '+which+' mirror exists for this world');
   if(!slot.valid)throw Error('Mirror copy rejected: '+slot.error);
@@ -94,8 +94,8 @@ export async function getMirrorCopy(seed,which='current',factory=globalThis.inde
 }
 // Read-modify-write runs within ONE native IndexedDB readwrite transaction;
 // both the latest and previous-good copies commit or abort together.
-export async function writeMirror(raw,factory=globalThis.indexedDB){
-  const next=mirrorSnapshot(raw,inspectSnapshotWorld(raw).seed);
+export async function writeMirror(raw,factory=globalThis.indexedDB,options){
+  const next=mirrorSnapshot(raw,inspectSnapshotWorld(raw,undefined,options).seed,undefined,options);
   await useDB(factory,db=>new Promise((resolve,reject)=>{
     let tx,request,lastError=null,changed=false;
     try{
@@ -105,7 +105,7 @@ export async function writeMirror(raw,factory=globalThis.indexedDB){
       request.onsuccess=()=>{
         try{
           const previous=request.result;
-          const health=inspectMirrorRecord(previous,next.seed);
+          const health=inspectMirrorRecord(previous,next.seed,options);
           if(health.current&&!health.current.valid)throw Error('Current mirror damaged; preserve bytes and export backups');
           if(health.previous&&!health.previous.valid)throw Error('Previous mirror damaged; preserve bytes and export backups');
           if(health.current?.raw===next.raw)return; // no new version or rotation
@@ -119,7 +119,7 @@ export async function writeMirror(raw,factory=globalThis.indexedDB){
     tx.onabort=()=>reject(Error('Mirror transaction aborted: '+detail(lastError||tx.error)));
     tx.onerror=()=>{if(!lastError)lastError=tx.error;};
   }));
-  const actual=await getMirrorCopy(next.seed,'current',factory);
+  const actual=await getMirrorCopy(next.seed,'current',factory,options);
   if(actual.raw!==raw||actual.checksum!==next.checksum)
     throw Error('Mirror read-back mismatch; do not consider it verified');
   return {seed:next.seed,checksum:next.checksum,edits:next.edits,createdAt:actual.createdAt};
@@ -128,10 +128,10 @@ export async function writeMirror(raw,factory=globalThis.indexedDB){
 // older async transaction to overwrite a newer verified checkpoint.
 export class MirrorWriteQueue {
   constructor(writer=writeMirror){this.writer=writer;this.tails=new Map();}
-  enqueue(raw){
-    const seed=inspectSnapshotWorld(raw).seed;
+  enqueue(raw,options){
+    const seed=inspectSnapshotWorld(raw,undefined,options).seed;
     const former=this.tails.get(seed)||Promise.resolve();
-    const next=former.catch(()=>{}).then(()=>this.writer(raw));
+    const next=former.catch(()=>{}).then(()=>this.writer(raw,options));
     this.tails.set(seed,next);
     next.finally(()=>{if(this.tails.get(seed)===next)this.tails.delete(seed);}).catch(()=>{});
     return next;

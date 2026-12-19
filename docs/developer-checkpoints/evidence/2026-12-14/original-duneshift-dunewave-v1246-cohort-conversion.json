@@ -1,0 +1,145 @@
+{
+  "status": "ready for next authorized installed lane",
+  "implementation": "d120572d77f5ecf19036afb315e8857a7e3ddf05",
+  "sourceBaseline": {
+    "file": "original-builder-handoff-v1246-193-qualified-reconciliation.json.gz",
+    "sha256": "095bf594f285e0a623aa92d39be635b21b621aebfb0256407eb7ab672102196e",
+    "originalVersions": 3030,
+    "productionAdmitted": 193,
+    "automatedVerification": 45
+  },
+  "selection": "Exact Desert original Duneshift grain and Dunewave bath. Both fit two independent ordinary Desert Village terrain witnesses and can share one original working site, physical paving, worker setup and installed journey. Separate per-version identities and behavior still apply.",
+  "counts": {
+    "priorDesignEligible": 2,
+    "newDesignOrProductionEligibilityChanges": 0,
+    "newTechnicalReadinessForInstalledVerification": 2,
+    "newV1246NativeMounts": 2,
+    "newInstalledVerified": 0,
+    "newProductionAdmitted": 0
+  },
+  "scope": {
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:1417612859:1:5"
+  },
+  "evidence": {
+    "native": {
+      "path": "original-duneshift-dunewave-v1246-native-mounted-receiving.json",
+      "sha256": "4b867bd2842bc158a493a92fe0d4ce0b254c06eb8423a8b0db1c8d0879556ad4"
+    },
+    "fixture": {
+      "path": "original-duneshift-dunewave-copperfold-joint-native-stage.json.gz",
+      "sha256": "38740a382cfe4d5ac08b14592696bf0692f0bfe42092190c40d9bff661d33e5e"
+    },
+    "visual": {
+      "path": "original-duneshift-dunewave-copperfold-native-visual-plan.json.gz",
+      "sha256": "24fc30eea8cb55dfc6a5aac5a66bc19d842020463d8d929025dfabf1194e4193"
+    },
+    "terrain": {
+      "path": "original-desert-hearth-copperfold-straight-aprons-native.json.gz",
+      "sha256": "4c8c538a0675e27da814458dc2caf8a7d7cc0dff501c18b55457143c9d89367f"
+    },
+    "independentTerrain": {
+      "path": "original-desert-hearth-saffronacre-straight-aprons-native.json.gz",
+      "sha256": "9d48b600c2f3458e22244dbb679c3d25dbe72e9016a8f3a73095f8e0b23c6022"
+    }
+  },
+  "next": {
+    "fixtureEnvironment": "CIV_DESERT_HEARTH_SCOPED_STAGES=original-duneshift-dunewave-copperfold-joint-native-stage.json.gz",
+    "launch": "node tests/civ-original-snow-workplaces-browser.mjs",
+    "profile": "Fresh unique short Chromium profile and report on the assigned exact v1246 or newer stage.",
+    "gates": "One original finite Duneshift purchase, actual Dunewave staffed bathing court and map receipt, exact separate worker revisions and cold current scope. Individual visual review and candidate readback follow."
+  },
+  "resourceNotes": {
+    "v1246NativeMountMs": 24813,
+    "priorPositiveNativeRoutesReused": true,
+    "portableVisualPlanTransferReads": 2,
+    "portableVisualPlanArchiveReads": 0,
+    "installedRuntimeTimeMeasured": false,
+    "noPriorApprovalCreditedAgain": true
+  },
+  "entries": [
+    {
+      "canonicalId": "r1:farm-barn:desert:small:002",
+      "sourceVersion": "5a8602154700065a62671a1cf15d1b0734fabb0020cca7dc78c59e1ab0461bdd",
+      "turns": 0,
+      "rank": 1,
+      "currentStatus": "ready for scoped installed verification",
+      "designEligibleClasses": [
+        "village",
+        "town"
+      ],
+      "scopedInstalledClass": "village",
+      "successfulNativeTerrain": [
+        {
+          "seed": 1417612859,
+          "site": "civ:surface-v1:1417612859:1:5",
+          "placementSha256": "8744203ccaef9459455c170642f3953308dd5982b3415558dd15a06f0b6adab7",
+          "pavingSha256": "9de77e23fbe208c60a723b4302a2aa2d224e6bd3ee003e3b9727df409b938fb9"
+        },
+        {
+          "seed": 1518278573,
+          "site": "civ:surface-v1:1518278573:-2:1",
+          "placementSha256": "70b0d1e8983b47917abfe5bd36a301c4ac4854e3e67607ef9f594fa57d23c89a",
+          "pavingSha256": "0e177d65a52e98993e5eec6c64695d17e7eb4b88fba222078d0099917a94af58"
+        }
+      ],
+      "v1246MountedPublicCell": [
+        1345,
+        13,
+        4240
+      ],
+      "coldNativeRoutePositions": 22,
+      "jointNativeMovementTicks": [
+        680,
+        680
+      ],
+      "plannedVisualViews": 9,
+      "wrongSourceRefused": true,
+      "wrongTurnRefused": true,
+      "installedQualified": false,
+      "productionAdmitted": false
+    },
+    {
+      "canonicalId": "r1:bathhouse:desert:small:003",
+      "sourceVersion": "4b5e60dd820ad182612937b8845f9a926b1d9e6c0335ff8bbf7bd2edffdbe473",
+      "turns": 0,
+      "rank": 1,
+      "currentStatus": "ready for scoped installed verification",
+      "designEligibleClasses": [
+        "village",
+        "town"
+      ],
+      "scopedInstalledClass": "village",
+      "successfulNativeTerrain": [
+        {
+          "seed": 1417612859,
+          "site": "civ:surface-v1:1417612859:1:5",
+          "placementSha256": "8699dfe954c0b47d960db3db77a72a86ad6a5023a3936e4aaec81e2def944d02",
+          "pavingSha256": "2aefaed773f6fcb060696190808161f19f0dc45a9f84914ceee1b42f2e2bc7d3"
+        },
+        {
+          "seed": 1518278573,
+          "site": "civ:surface-v1:1518278573:-2:1",
+          "placementSha256": "ee4af7d325063c75abfc23f994b624fe23ab1940a02cc48ad8cef4833733a31a",
+          "pavingSha256": "b0400aa56434623d3e01bdd33cb8916da5fdd8cf0682f8cf716a550f3cd0ff06"
+        }
+      ],
+      "v1246MountedPublicCell": [
+        1225,
+        11,
+        4271
+      ],
+      "coldNativeRoutePositions": 34,
+      "jointNativeMovementTicks": [
+        1076,
+        1076
+      ],
+      "plannedVisualViews": 8,
+      "wrongSourceRefused": true,
+      "wrongTurnRefused": true,
+      "installedQualified": false,
+      "productionAdmitted": false
+    }
+  ]
+}

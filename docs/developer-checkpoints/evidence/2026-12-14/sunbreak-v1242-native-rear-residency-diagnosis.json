@@ -1,0 +1,419 @@
+{
+  "scope": "Native projection and stock physical stream reconstruction for the exact Sunbreak v1242 capture cases. The first rear view was incomplete and the supplemental rear image showed terrain alone. No installed replay, source geometry changes, catalog approval or device acceptance.",
+  "release": "20261214-consolidated-source-compatibility-rc1",
+  "manifestSha256": "84522b3ec9abecde4060ff74611f077f0f91789f5832ffa15b4d81ab74d9ffe7",
+  "runtimeCheckpoint": "782cf32b",
+  "world": {
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:1417612859:1:5"
+  },
+  "source": {
+    "canonicalId": "r1:farm-barn:desert:medium:002",
+    "sourceVersion": "e044287890473f66c6ff745a61108b8da08580d52c7a42ec5708087341f7d9e6",
+    "origin": [
+      1331,
+      12,
+      4234
+    ],
+    "turns": 0
+  },
+  "placement": "cfb7016fc4fd4ddcba1406545b28506b7a183eb2723c96735fe9be211be5f39d",
+  "paving": "38494c0a590a6b6b5aff8f46b77b933f17658d882866c73bbbebd98076bee39f",
+  "evidence": {
+    "groundedPreviewNative": "original-sunbreak-sunharp-copperfold-native-visual-plan.json.gz",
+    "supplementNative": "original-sunbreak-sunharp-copperfold-native-visual-supplement.json.gz",
+    "firstReview": "sunbreak-sunharp-v1242-visual/initial-review.json",
+    "supplementReadback": "sunbreak-sunharp-v1242-visual-supplement/capture-report.json.gz"
+  },
+  "method": "Open the exact paved stage through inspectSavedVillageStage and use the observed actual installed poses and the two frozen visual plans. Reconstruct the renderer projection with the 594 by 370 view, 72 degree vertical field and original camera basis. Reconstruct owned terrain keys through sectionWindow, chunkWindow, planHeightStream, and the shared physical keys, and check each reported original hit and each of the 913 mounted recorded source cells against the projected view and desired owners.",
+  "result": "The supplemental rear is a residency refusal. Its original cells all project in-frame, but none belong to any scheduled terrain owner. First rear is partial residency. Its four relevant scheduled source owners do not use Pack 3 indexing, so the drawElements counter alone cannot distinguish a valid mounted section from absence. No renderer, camera projection or capacity change is needed.",
+  "views": [
+    {
+      "name": "first-rear",
+      "pose": {
+        "x": 1321.5,
+        "feet": 11.001469247000001,
+        "z": 4303.5
+      },
+      "yaw": 2.4723361170723352,
+      "pitch": 0.1383736747914709,
+      "aim": [
+        1348,
+        18.5,
+        4270
+      ],
+      "horizontalChunk": [
+        82,
+        268
+      ],
+      "visible": [
+        0
+      ],
+      "originalSources": {
+        "total": 913,
+        "inside": 913,
+        "plannedInside": 301,
+        "roof": 900,
+        "plannedRoofInside": 298
+      },
+      "sourceOwners": [
+        {
+          "key": "sky:83,266,0",
+          "section": 1,
+          "original": {
+            "sourceCells": 149,
+            "roof": 149
+          },
+          "occupied": true,
+          "roofIndexed": false
+        },
+        {
+          "key": "sky:84,266,0",
+          "section": 1,
+          "original": {
+            "sourceCells": 149,
+            "roof": 149
+          },
+          "occupied": true,
+          "roofIndexed": false
+        },
+        {
+          "key": "83,266",
+          "section": 0,
+          "original": {
+            "sourceCells": 2,
+            "roof": 0
+          },
+          "occupied": false,
+          "roofIndexed": false
+        },
+        {
+          "key": "84,266",
+          "section": 0,
+          "original": {
+            "sourceCells": 1,
+            "roof": 0
+          },
+          "occupied": false,
+          "roofIndexed": false
+        }
+      ],
+      "scheduledKeys": [
+        "82,268",
+        "82,267",
+        "81,268",
+        "83,268",
+        "82,269",
+        "81,267",
+        "83,267",
+        "81,269",
+        "83,269",
+        "sky:83,266,0",
+        "sky:84,266,0",
+        "82,266",
+        "80,268",
+        "84,268",
+        "82,270",
+        "81,266",
+        "83,266",
+        "80,267",
+        "84,267",
+        "80,269",
+        "84,269",
+        "81,270",
+        "83,270",
+        "80,266",
+        "84,266"
+      ],
+      "firstHits": 32,
+      "inFrustum": 32,
+      "residentHits": 31,
+      "firstHitOwners": {
+        "83,266": 9,
+        "sky:83,266,0": 3,
+        "84,266": 15,
+        "sky:84,266,0": 4,
+        "sky:85,266,0": 1
+      },
+      "ndcMargin": {
+        "x": 0.71499809932009,
+        "y": 0.8285153124923754
+      }
+    },
+    {
+      "name": "second-rear",
+      "pose": {
+        "x": 1368.5,
+        "feet": 9.001535642,
+        "z": 4308.5
+      },
+      "yaw": -2.775671951947706,
+      "pitch": 0.14127668467318708,
+      "aim": [
+        1348,
+        18.7,
+        4255
+      ],
+      "horizontalChunk": [
+        85,
+        269
+      ],
+      "visible": [
+        0
+      ],
+      "originalSources": {
+        "total": 913,
+        "inside": 913,
+        "plannedInside": 0,
+        "roof": 900,
+        "plannedRoofInside": 0
+      },
+      "sourceOwners": [],
+      "scheduledKeys": [
+        "85,269",
+        "85,268",
+        "84,269",
+        "86,269",
+        "85,270",
+        "84,268",
+        "86,268",
+        "84,270",
+        "86,270",
+        "85,267",
+        "83,269",
+        "87,269",
+        "85,271",
+        "84,267",
+        "86,267",
+        "83,268",
+        "87,268",
+        "83,270",
+        "87,270",
+        "84,271",
+        "86,271",
+        "83,267",
+        "87,267",
+        "83,271",
+        "87,271"
+      ],
+      "firstHits": 12,
+      "inFrustum": 12,
+      "residentHits": 0,
+      "firstHitOwners": {
+        "sky:83,266,0": 3,
+        "83,266": 1,
+        "84,266": 3,
+        "sky:84,266,0": 4,
+        "sky:85,266,0": 1
+      },
+      "ndcMargin": {
+        "x": 0.6665374182382762,
+        "y": 0.8214357268272663
+      }
+    },
+    {
+      "name": "second-front",
+      "pose": {
+        "x": 1347.5,
+        "feet": 9.001335574999999,
+        "z": 4208.5
+      },
+      "yaw": 0,
+      "pitch": 0.2467331123133517,
+      "aim": [
+        1347.5,
+        20.5,
+        4248
+      ],
+      "horizontalChunk": [
+        84,
+        263
+      ],
+      "visible": [
+        0
+      ],
+      "originalSources": {
+        "total": 913,
+        "inside": 913,
+        "plannedInside": 600,
+        "roof": 900,
+        "plannedRoofInside": 594
+      },
+      "sourceOwners": [
+        {
+          "key": "84,264",
+          "section": 0,
+          "original": {
+            "sourceCells": 1,
+            "roof": 0
+          },
+          "occupied": false,
+          "roofIndexed": false
+        },
+        {
+          "key": "83,264",
+          "section": 0,
+          "original": {
+            "sourceCells": 2,
+            "roof": 0
+          },
+          "occupied": false,
+          "roofIndexed": false
+        },
+        {
+          "key": "85,264",
+          "section": 0,
+          "original": {
+            "sourceCells": 1,
+            "roof": 0
+          },
+          "occupied": false,
+          "roofIndexed": false
+        },
+        {
+          "key": "sky:84,264,0",
+          "section": 1,
+          "original": {
+            "sourceCells": 80,
+            "roof": 80
+          },
+          "occupied": true,
+          "roofIndexed": true
+        },
+        {
+          "key": "sky:83,264,0",
+          "section": 1,
+          "original": {
+            "sourceCells": 60,
+            "roof": 60
+          },
+          "occupied": true,
+          "roofIndexed": true
+        },
+        {
+          "key": "sky:85,264,0",
+          "section": 1,
+          "original": {
+            "sourceCells": 20,
+            "roof": 20
+          },
+          "occupied": true,
+          "roofIndexed": false
+        },
+        {
+          "key": "sky:84,265,0",
+          "section": 1,
+          "original": {
+            "sourceCells": 208,
+            "roof": 208
+          },
+          "occupied": true,
+          "roofIndexed": true
+        },
+        {
+          "key": "sky:83,265,0",
+          "section": 1,
+          "original": {
+            "sourceCells": 162,
+            "roof": 162
+          },
+          "occupied": true,
+          "roofIndexed": true
+        },
+        {
+          "key": "sky:85,265,0",
+          "section": 1,
+          "original": {
+            "sourceCells": 64,
+            "roof": 64
+          },
+          "occupied": true,
+          "roofIndexed": false
+        },
+        {
+          "key": "84,265",
+          "section": 0,
+          "original": {
+            "sourceCells": 2,
+            "roof": 0
+          },
+          "occupied": false,
+          "roofIndexed": false
+        }
+      ],
+      "scheduledKeys": [
+        "84,263",
+        "84,262",
+        "83,263",
+        "85,263",
+        "84,264",
+        "83,262",
+        "85,262",
+        "83,264",
+        "85,264",
+        "sky:84,264,0",
+        "sky:83,264,0",
+        "sky:85,264,0",
+        "sky:84,265,0",
+        "sky:83,265,0",
+        "sky:85,265,0",
+        "84,261",
+        "82,263",
+        "86,263",
+        "84,265",
+        "83,261",
+        "85,261",
+        "82,262",
+        "86,262",
+        "82,264",
+        "86,264"
+      ],
+      "firstHits": 32,
+      "inFrustum": 32,
+      "residentHits": 32,
+      "firstHitOwners": {
+        "83,264": 9,
+        "sky:83,264,0": 3,
+        "84,264": 12,
+        "sky:84,264,0": 4,
+        "85,264": 3,
+        "sky:85,264,0": 1
+      },
+      "ndcMargin": {
+        "x": 0.5262731694350493,
+        "y": 0.5940417358095904
+      }
+    }
+  ],
+  "nextCandidate": {
+    "stance": [
+      1341.5,
+      11,
+      4287.5
+    ],
+    "aim": [
+      1348,
+      18.7,
+      4267
+    ],
+    "plannedHits": 27,
+    "span": 30,
+    "originalSources": {
+      "total": 913,
+      "inside": 913,
+      "plannedInside": 748,
+      "roof": 900,
+      "plannedRoofInside": 740
+    },
+    "hitOwners": [
+      "83,266",
+      "sky:83,266,0",
+      "84,266",
+      "sky:84,266,0",
+      "sky:85,266,0"
+    ]
+  },
+  "candidateMethod": "Bounded native grounded rear survey in the same original dry world. Keep original north orientation, reinspect source triangle/voxel first hits, require their exact physical owners, and select a centered candidate with broad facade coverage.",
+  "nextGate": "Repeat only the rear optical capture with the exact next candidate and a fresh complete stock frame. Inspect the actual mounted source facade and renderer faults; retain the existing reviewed front and interior evidence."
+}

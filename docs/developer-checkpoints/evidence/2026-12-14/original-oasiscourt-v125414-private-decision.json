@@ -1,0 +1,40 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 195,
+  "status": "pending-canonical-review",
+  "candidateVersions": 1,
+  "entries": [
+    {
+      "canonicalId": "r1:farm-barn:desert:large:001",
+      "sourceVersion": "49a7f293703bb405fd9d4b423ee415f90b0d9f146c26831516b67edc46531344",
+      "turns": 0,
+      "classes": [
+        "city"
+      ],
+      "role": "grain production and staffed commerce",
+      "source": {
+        "path": "src/building-pool/roadmap-1b/m2-community-structures.mjs",
+        "blob": "64b93c02e262b7fe4049408c2458faa985a710a3"
+      },
+      "terrainEvidence": [
+        {
+          "seed": 1467945716,
+          "report": "61a16574a3315f10e6be3ffe906bfe9b462f691d17a3cc814ac3a2f1844aa0ce",
+          "stage": "d15c16fc7850793cd50d2bd28be495cb26e619f651369f06a0a93f53f7ce2fae"
+        },
+        {
+          "seed": 1775983142,
+          "report": "8364d531844740f29a2439083724029aab50bdec756e2c969ea02dd28f3ce7d9",
+          "stage": "0390f8d7bcb9cdace15371fa87c19c3d42907d86f63c4f33c5c9345634cbcc29"
+        }
+      ],
+      "native": "sha256:9959b831689085eeba6901d4a1c50812d7ed2b38cbbeb5a3bce104edd0a975a2#r1:farm-barn:desert:large:001",
+      "placementReceipt": "sha256:d15c16fc7850793cd50d2bd28be495cb26e619f651369f06a0a93f53f7ce2fae#r1:farm-barn:desert:large:001",
+      "functional": "sha256:a7efb484fa51d5a2f840d4a34b895143e29fb4de868e6062a1b2f8279bb43837#r1:farm-barn:desert:large:001",
+      "originalVisual": "sha256:bee0958e7debfb6a4229907823574be52673c1c8da7109da73c148ad15e99262#r1:farm-barn:desert:large:001",
+      "placementContractSha256": "cd87515fa878f93ed287f4a963c6d0a1b373eec1c8cd389780ae558d81551851"
+    }
+  ]
+}

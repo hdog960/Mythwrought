@@ -1,0 +1,263 @@
+{
+  "build": "20261212-frontier-arenas-rc3",
+  "seed": 27206,
+  "layouts": 21,
+  "originalEncounters": 29,
+  "pass": true,
+  "all": [
+    {
+      "layout": "blackecho-passage",
+      "generator": "mythwrought-world-ascension-v114-blackecho-passage-encounters",
+      "encounters": [
+        "frontier-blackecho-mineral-moth"
+      ],
+      "award": null,
+      "exactOfflineRecovery": true,
+      "report": "v831-frontier-arenas/blackecho-passage.json"
+    },
+    {
+      "layout": "broken-compass",
+      "generator": "mythwrought-world-ascension-v114-broken-compass-encounters",
+      "encounters": [
+        "frontier-compass-pivot-sentinel"
+      ],
+      "award": null,
+      "exactOfflineRecovery": true,
+      "report": "v831-frontier-arenas/broken-compass.json"
+    },
+    {
+      "layout": "cloudwell-ring",
+      "generator": "mythwrought-world-ascension-v114-cloudwell-ring-encounters",
+      "encounters": [
+        "frontier-cloudwell-rim-resonator"
+      ],
+      "award": null,
+      "exactOfflineRecovery": true,
+      "report": "v831-frontier-arenas/cloudwell-ring.json"
+    },
+    {
+      "layout": "cradle-run",
+      "generator": "mythwrought-world-ascension-v113-cradle-encounters",
+      "encounters": [
+        "frontier-highridge-loom-heart",
+        "frontier-runnel-stoneback"
+      ],
+      "award": {
+        "revision": 1,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "adventure:achievement:claim",
+          "attemptId": "veilreach:achievement:cradle-held-ends",
+          "expectedRevision": 0,
+          "sourceRevision": "adventure:frontier-encounter-settlement:1.2",
+          "evidence": "{\"sourceGeneration\":\"adventure:frontier-encounter-settlement\",\"sourceVersion\":\"celestial-frontier-cradle-run-v1\",\"encounters\":[{\"source\":\"frontier-runnel-stoneback\",\"kind\":\"frontier-encounter-defeated\",\"revision\":1},{\"source\":\"frontier-highridge-loom-heart\",\"kind\":\"frontier-encounter-defeated\",\"revision\":2}],\"requirements\":[\"adventure:frontier-encounter-settlement:1\",\"adventure:frontier-encounter-settlement:2\"]}"
+        },
+        "claim": "veilreach:achievement:cradle-held-ends",
+        "outcome": "{\"sourceGeneration\":\"adventure:frontier-encounter-settlement\",\"sourceVersion\":\"celestial-frontier-cradle-run-v1\",\"encounters\":[{\"source\":\"frontier-runnel-stoneback\",\"kind\":\"frontier-encounter-defeated\",\"revision\":1},{\"source\":\"frontier-highridge-loom-heart\",\"kind\":\"frontier-encounter-defeated\",\"revision\":2}],\"requirements\":[\"adventure:frontier-encounter-settlement:1\",\"adventure:frontier-encounter-settlement:2\"]}"
+      },
+      "exactOfflineRecovery": true,
+      "report": "v831-frontier-arenas/cradle-run.json"
+    },
+    {
+      "layout": "four-gates",
+      "generator": "mythwrought-world-ascension-v114-four-gates-encounters",
+      "encounters": [
+        "frontier-four-gates-shelf-rake"
+      ],
+      "award": null,
+      "exactOfflineRecovery": true,
+      "report": "v831-frontier-arenas/four-gates.json"
+    },
+    {
+      "layout": "highwater-bend",
+      "generator": "mythwrought-world-ascension-v114-highwater-bend-encounters",
+      "encounters": [
+        "frontier-highwater-heel-hook"
+      ],
+      "award": null,
+      "exactOfflineRecovery": true,
+      "report": "v831-frontier-arenas/highwater-bend.json"
+    },
+    {
+      "layout": "keel-channel",
+      "generator": "mythwrought-world-ascension-v114-keel-channel-encounters",
+      "encounters": [
+        "frontier-keel-balance-colossus"
+      ],
+      "award": null,
+      "exactOfflineRecovery": true,
+      "report": "v831-frontier-arenas/keel-channel.json"
+    },
+    {
+      "layout": "lantern-confluence",
+      "generator": "mythwrought-world-ascension-v114-lantern-confluence-encounters",
+      "encounters": [
+        "frontier-keeper-of-lost-lamps"
+      ],
+      "award": null,
+      "exactOfflineRecovery": true,
+      "report": "v831-frontier-arenas/lantern-confluence.json"
+    },
+    {
+      "layout": "lattice-sound",
+      "generator": "mythwrought-world-ascension-v111-lattice-encounters",
+      "encounters": [
+        "frontier-lattice-gate-whelp",
+        "frontier-sunspire-dune-furnace"
+      ],
+      "award": {
+        "revision": 1,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "adventure:achievement:claim",
+          "attemptId": "veilreach:achievement:floor-of-two-watches",
+          "expectedRevision": 0,
+          "sourceRevision": "adventure:frontier-encounter-settlement:1.2",
+          "evidence": "{\"sourceGeneration\":\"adventure:frontier-encounter-settlement\",\"sourceVersion\":\"celestial-frontier-lattice-sound-v1\",\"encounters\":[{\"source\":\"frontier-sunspire-dune-furnace\",\"kind\":\"frontier-encounter-defeated\",\"revision\":1},{\"source\":\"frontier-lattice-gate-whelp\",\"kind\":\"frontier-encounter-defeated\",\"revision\":2}],\"requirements\":[\"adventure:frontier-encounter-settlement:1\",\"adventure:frontier-encounter-settlement:2\"]}"
+        },
+        "claim": "veilreach:achievement:floor-of-two-watches",
+        "outcome": "{\"sourceGeneration\":\"adventure:frontier-encounter-settlement\",\"sourceVersion\":\"celestial-frontier-lattice-sound-v1\",\"encounters\":[{\"source\":\"frontier-sunspire-dune-furnace\",\"kind\":\"frontier-encounter-defeated\",\"revision\":1},{\"source\":\"frontier-lattice-gate-whelp\",\"kind\":\"frontier-encounter-defeated\",\"revision\":2}],\"requirements\":[\"adventure:frontier-encounter-settlement:1\",\"adventure:frontier-encounter-settlement:2\"]}"
+      },
+      "exactOfflineRecovery": true,
+      "report": "v831-frontier-arenas/lattice-sound.json"
+    },
+    {
+      "layout": "lockwater-courts",
+      "generator": "mythwrought-world-ascension-v114-lockwater-courts-encounters",
+      "encounters": [
+        "frontier-astral-orbit-bell",
+        "frontier-lockwater-sill-slipper"
+      ],
+      "award": null,
+      "exactOfflineRecovery": true,
+      "report": "v831-frontier-arenas/lockwater-courts.json"
+    },
+    {
+      "layout": "obsidian-steps",
+      "generator": "mythwrought-world-ascension-v114-obsidian-steps-encounters",
+      "encounters": [
+        "frontier-obsidian-stepway-gutter",
+        "frontier-rimeglass-hound"
+      ],
+      "award": null,
+      "exactOfflineRecovery": true,
+      "report": "v831-frontier-arenas/obsidian-steps.json"
+    },
+    {
+      "layout": "oldstone-signal",
+      "generator": "mythwrought-world-ascension-v114-oldstone-signal-encounters",
+      "encounters": [
+        "frontier-oldstone-split-alarm"
+      ],
+      "award": null,
+      "exactOfflineRecovery": true,
+      "report": "v831-frontier-arenas/oldstone-signal.json"
+    },
+    {
+      "layout": "skyroot-fork",
+      "generator": "mythwrought-world-ascension-v114-skyroot-fork-encounters",
+      "encounters": [
+        "frontier-moonmist-lanternstag",
+        "frontier-skyroot-saddle-strider"
+      ],
+      "award": null,
+      "exactOfflineRecovery": true,
+      "report": "v831-frontier-arenas/skyroot-fork.json"
+    },
+    {
+      "layout": "storm-outworks",
+      "generator": "mythwrought-world-ascension-v112-outworks-encounters",
+      "encounters": [
+        "frontier-outworks-stormhorn",
+        "frontier-storm-east-clamp"
+      ],
+      "award": {
+        "revision": 1,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "adventure:achievement:claim",
+          "attemptId": "veilreach:achievement:storm-retreat",
+          "expectedRevision": 0,
+          "sourceRevision": "adventure:frontier-encounter-settlement:1.2",
+          "evidence": "{\"sourceGeneration\":\"adventure:frontier-encounter-settlement\",\"sourceVersion\":\"celestial-frontier-storm-outworks-v1\",\"encounters\":[{\"source\":\"frontier-outworks-stormhorn\",\"kind\":\"frontier-encounter-defeated\",\"revision\":1},{\"source\":\"frontier-storm-east-clamp\",\"kind\":\"frontier-encounter-defeated\",\"revision\":2}],\"requirements\":[\"adventure:frontier-encounter-settlement:1\",\"adventure:frontier-encounter-settlement:2\"]}"
+        },
+        "claim": "veilreach:achievement:storm-retreat",
+        "outcome": "{\"sourceGeneration\":\"adventure:frontier-encounter-settlement\",\"sourceVersion\":\"celestial-frontier-storm-outworks-v1\",\"encounters\":[{\"source\":\"frontier-outworks-stormhorn\",\"kind\":\"frontier-encounter-defeated\",\"revision\":1},{\"source\":\"frontier-storm-east-clamp\",\"kind\":\"frontier-encounter-defeated\",\"revision\":2}],\"requirements\":[\"adventure:frontier-encounter-settlement:1\",\"adventure:frontier-encounter-settlement:2\"]}"
+      },
+      "exactOfflineRecovery": true,
+      "report": "v831-frontier-arenas/storm-outworks.json"
+    },
+    {
+      "layout": "sundial-reach",
+      "generator": "mythwrought-world-ascension-v114-sundial-reach-encounters",
+      "encounters": [
+        "frontier-sundial-needle-eye"
+      ],
+      "award": null,
+      "exactOfflineRecovery": true,
+      "report": "v831-frontier-arenas/sundial-reach.json"
+    },
+    {
+      "layout": "terrace-pilgrimage",
+      "generator": "mythwrought-world-ascension-v114-terrace-pilgrimage-encounters",
+      "encounters": [
+        "frontier-terrace-stone-homing"
+      ],
+      "award": null,
+      "exactOfflineRecovery": true,
+      "report": "v831-frontier-arenas/terrace-pilgrimage.json"
+    },
+    {
+      "layout": "three-sills",
+      "generator": "mythwrought-world-ascension-v114-three-sills-encounters",
+      "encounters": [
+        "frontier-three-sills-signal-guard"
+      ],
+      "award": null,
+      "exactOfflineRecovery": true,
+      "report": "v831-frontier-arenas/three-sills.json"
+    },
+    {
+      "layout": "tidebreak",
+      "generator": "mythwrought-world-ascension-v114-tidebreak-encounters",
+      "encounters": [
+        "frontier-tidebreak-iron-scree"
+      ],
+      "award": null,
+      "exactOfflineRecovery": true,
+      "report": "v831-frontier-arenas/tidebreak.json"
+    },
+    {
+      "layout": "twin-harbors",
+      "generator": "mythwrought-world-ascension-v114-twin-harbors-encounters",
+      "encounters": [
+        "frontier-harbor-quay-brassback",
+        "frontier-verdant-spillway-shepherd"
+      ],
+      "award": null,
+      "exactOfflineRecovery": true,
+      "report": "v831-frontier-arenas/twin-harbors.json"
+    },
+    {
+      "layout": "whiteglass-loom",
+      "generator": "mythwrought-world-ascension-v114-whiteglass-loom-encounters",
+      "encounters": [
+        "frontier-hollowstone-cracked-gate",
+        "frontier-whiteglass-loom-shuttle"
+      ],
+      "award": null,
+      "exactOfflineRecovery": true,
+      "report": "v831-frontier-arenas/whiteglass-loom.json"
+    },
+    {
+      "layout": "windfold-chain",
+      "generator": "mythwrought-world-ascension-v114-windfold-chain-encounters",
+      "encounters": [
+        "frontier-headland-spurkeeper"
+      ],
+      "award": null,
+      "exactOfflineRecovery": true,
+      "report": "v831-frontier-arenas/windfold-chain.json"
+    }
+  ]
+}

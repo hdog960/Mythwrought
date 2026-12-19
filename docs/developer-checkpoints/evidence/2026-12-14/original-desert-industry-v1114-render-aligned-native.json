@@ -1,0 +1,171 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1467945716,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1467945716:3:-1",
+    "classification": "city",
+    "biome": "desert",
+    "center": [
+      2719,
+      8,
+      -333
+    ],
+    "radius": 48,
+    "minY": 5,
+    "maxY": 10,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      260,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 3,
+  "archiveReads": 0,
+  "transferReads": 3,
+  "rejectedBeforeRead": 1,
+  "results": [
+    {
+      "canonicalId": "r3:blacksmith:desert:medium:1",
+      "sourceVersion": "b613ecfcafdd6a8a65f4843c416fd7d3b5d63e782ae767ef66c89e02aef7ef2d",
+      "role": "industry",
+      "state": "exception",
+      "centers": 16,
+      "attempts": 1766,
+      "indexedRefusals": 483,
+      "refusals": {
+        "manual14-section-budget": 964,
+        "road": 273,
+        "plot-surface": 169,
+        "surface-rise": 194,
+        "foundation-depth": 132,
+        "entrance": 30,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [
+        {
+          "origin": [
+            2573,
+            12,
+            -397
+          ],
+          "type": "Error",
+          "reason": "Missing world attachment"
+        },
+        {
+          "origin": [
+            2572,
+            12,
+            -397
+          ],
+          "type": "Error",
+          "reason": "Missing world attachment"
+        },
+        {
+          "origin": [
+            2571,
+            12,
+            -397
+          ],
+          "type": "Error",
+          "reason": "Missing world attachment"
+        },
+        {
+          "origin": [
+            2573,
+            12,
+            -396
+          ],
+          "type": "Error",
+          "reason": "Missing world attachment"
+        }
+      ]
+    },
+    {
+      "canonicalId": "r3:blacksmith:desert:large:1",
+      "sourceVersion": "8ed5be2c79cc6979830ac7bc2791a8a536d6eb2c032fbe91394895e154e8715c",
+      "role": "industry",
+      "state": "exception",
+      "centers": 16,
+      "attempts": 1007,
+      "indexedRefusals": 328,
+      "refusals": {
+        "road": 252,
+        "entrance": 66,
+        "manual14-section-budget": 343,
+        "plot-surface": 208,
+        "foundation-depth": 48,
+        "surface-rise": 86,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [
+        {
+          "origin": [
+            2684,
+            12,
+            -256
+          ],
+          "type": "Error",
+          "reason": "Missing world attachment"
+        },
+        {
+          "origin": [
+            2683,
+            12,
+            -255
+          ],
+          "type": "Error",
+          "reason": "Missing world attachment"
+        },
+        {
+          "origin": [
+            2684,
+            12,
+            -257
+          ],
+          "type": "Error",
+          "reason": "Missing world attachment"
+        },
+        {
+          "origin": [
+            2683,
+            12,
+            -256
+          ],
+          "type": "Error",
+          "reason": "Missing world attachment"
+        }
+      ]
+    },
+    {
+      "canonicalId": "r3:armorer:desert:medium:4",
+      "sourceVersion": "1f65a98b273a124c365b4cc554eefa02c0642dcd67463107531f355269ec0c3d",
+      "producerId": "r3a:armorer:desert:medium:4",
+      "role": "industry",
+      "state": "exception",
+      "centers": 16,
+      "attempts": 4301,
+      "indexedRefusals": 3583,
+      "refusals": {
+        "surface-rise": 1714,
+        "foundation-depth": 643,
+        "plot-surface": 1342,
+        "road": 144,
+        "pack3-section-budget": 381,
+        "entrance": 77
+      },
+      "mountedRefusals": []
+    },
+    {
+      "canonicalId": "r3:armorer:desert:medium:5",
+      "state": "catalog-scope-refusal"
+    }
+  ],
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 125786
+}

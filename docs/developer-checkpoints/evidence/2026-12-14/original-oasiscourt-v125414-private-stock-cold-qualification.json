@@ -1,0 +1,161 @@
+{
+  "scope": "Private stock Survival and subsequent separate Chromium cold verification of one exact Oasiscourt City production candidate. The ordinary stock seed is independent of the two prior native placement sites.",
+  "release": "20261214-oasiscourt-private-catalog-rc1",
+  "origin": "http://127.0.0.1:49237/",
+  "runtime": {
+    "build": "20261214-v125414",
+    "assets": 1491,
+    "manifestSha256": "79eb59499a722106d4d76f79fd6df8c2825b5f0b0d90b7858ed78916b150796c"
+  },
+  "environment": {
+    "node": "v26.15.0",
+    "chrome": "159.0.8154.58",
+    "playwright": "1.58.2"
+  },
+  "related": {
+    "privateStage": "original-oasiscourt-v125414-private-stage.json",
+    "privateDecision": "original-oasiscourt-v125414-private-decision.json",
+    "privateDecisionSha256": "0ecb80009128a77937ec77acddce9ac42a17fb62711c7bf84ccf2e0f1d62a371",
+    "nativeCapacity": "original-oasiscourt-v125414-private-capacity.json",
+    "candidateQualifyingPaidScope": "original-oasiscourt-v125212-sungate-paid-qualification.json",
+    "approvedOriginalVisual": "original-oasiscourt-v125212-sungate-canonical-visual-review.json"
+  },
+  "candidate": {
+    "canonicalId": "r1:farm-barn:desert:large:001",
+    "sourceVersion": "49a7f293703bb405fd9d4b423ee415f90b0d9f146c26831516b67edc46531344",
+    "classes": [
+      "city"
+    ],
+    "turns": [
+      0
+    ]
+  },
+  "pendingCanonicalReview": true,
+  "catalog": {
+    "previouslyQualified": 195,
+    "candidate": 196,
+    "originals": 3030,
+    "unchangedPriorContracts": true,
+    "soleGeometryFetch": "/assets/civilization/ordinary-desert-production/services/49a7f293703bb405fd9d4b423ee415f90b0d9f146c26831516b67edc46531344.json.gz",
+    "scopedDesertCityCapacity": {
+      "biome": "desert",
+      "classification": "city",
+      "originalSizes": [
+        20,
+        30
+      ],
+      "minimumResidents": 32,
+      "qualifiedVersions": 38,
+      "uniqueBuildingCapacity": 25,
+      "missingRoles": [],
+      "byCount": [
+        {
+          "count": 20,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 21,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 22,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 23,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 24,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 25,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 26,
+          "possibleBeds": 35,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 27,
+          "possibleBeds": 35,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 28,
+          "possibleBeds": 35,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 29,
+          "possibleBeds": 35,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 30,
+          "possibleBeds": 35,
+          "state": "insufficient-eligible-buildings"
+        }
+      ]
+    }
+  },
+  "attempts": [
+    {
+      "phase": "immutable served-byte preflight",
+      "outcome": "local diagnostic refusal before Chromium",
+      "reason": "The files hash-checked, but the initial PowerShell check tried to read Count directly from the JSON asset map. Its property names must be counted. The corrected check verified all three same served SHA-256 values and 1,491 named assets before Chromium."
+    },
+    {
+      "phase": "first actual stock boot",
+      "runner": "node tests/civ-ordinary-random-world-browser.mjs",
+      "exit": 0,
+      "elapsedSeconds": 60.8165983,
+      "creationMilliseconds": 49652,
+      "report": {
+        "name": "original-oasiscourt-v125414-private-stock.json.gz",
+        "rawSha256": "1d5663a921339a3c1b107f8e3cebd238430ed57b1155945878feb8908eaf6342",
+        "gzipSha256": "674237dbea0638682b5d6ae5e4dee2d3cfaa701588438d3da8f353034f5f7e49",
+        "rawBytes": 3163,
+        "gzipBytes": 875
+      }
+    },
+    {
+      "phase": "first actual separate cold context on unchanged stock profile",
+      "runner": "node tests/civ-offline-town-catalog-browser.mjs",
+      "exit": 0,
+      "elapsedSeconds": 26.4504581,
+      "report": {
+        "name": "original-oasiscourt-v125414-private-cold.json.gz",
+        "rawSha256": "48f30f5608f3c303087beee02c6e64c5eba2f751d22b7021784e267fb85311b6",
+        "gzipSha256": "14faec20bf7d14c221030b5d40d681260b4adf02d60cf7bbe489dcd300f844db",
+        "rawBytes": 2615,
+        "gzipBytes": 673
+      }
+    }
+  ],
+  "stockWorld": {
+    "seed": -1763390187,
+    "generator": "mythwrought-world-ascension-v120",
+    "replayedDraws": 1,
+    "offline": true,
+    "saveLease": true
+  },
+  "timings": [
+    "START stock 2026-12-14T18:58:33.1375601-06:00 graph=20261214-v125414 files=1491",
+    "END stock exit=0 elapsedSeconds=60.8165983 2026-12-14T18:59:33.9679143-06:00",
+    "START separate cold 2026-12-14T18:59:33.9709156-06:00",
+    "END separate cold exit=0 elapsedSeconds=26.4504581 2026-12-14T19:00:00.4224064-06:00"
+  ],
+  "errors": [],
+  "productionQualifiedInPrivateStage": false,
+  "fullSettlementQualificationClaimed": false,
+  "physicalDeviceOrDeploymentQualified": false
+}

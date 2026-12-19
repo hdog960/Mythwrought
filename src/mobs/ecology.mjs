@@ -1,6 +1,6 @@
 import { CHUNK_SIZE } from '../voxel.mjs';
 import { sectionForY } from '../depth.mjs';
-import { getSpecies, speciesRegistry } from './species.mjs';
+import { getSpecies, sameSpeciesProfile, speciesRegistry } from './species.mjs';
 import { validPoint } from './world-query.mjs';
 import { supportedPosition } from './movement.mjs';
 import { distanceTo } from './behavior.mjs';
@@ -147,7 +147,7 @@ export class PopulationManager {
     }
     const local = entities.filter(mob => mob.homeChunk === name);
     for (const entry of this.#species) {
-      const count = local.filter(mob => mob.species === entry &&
+      const count = local.filter(mob => sameSpeciesProfile(mob.species, entry) &&
         !mob.important && !this.#isProtected(mob)).length;
       if (count < (record.high.get(entry.id) ?? 0))
         record.next = Math.max(record.next, this.#time + REPLENISH);

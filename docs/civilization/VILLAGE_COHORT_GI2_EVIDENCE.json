@@ -1,0 +1,40 @@
+{
+  "sourceHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v2",
+  "contracts": [
+    [
+      "r1:house:desert:small:015",
+      "691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78"
+    ],
+    [
+      "r1:house:desert:small:016",
+      "79e083fd2342bf54a9c97452cbe8b031ac0e837e9d75b2662b1ddae211e7aef9"
+    ]
+  ],
+  "site": "civ:surface-v1:180:-4:-3",
+  "gi2": {
+    "uniHead": "57a119b6dd37ebb531ec53d6c6faa1bfce64d11d",
+    "recordBytes": 343305,
+    "recordSha256": "908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1",
+    "referenceBytes": 167,
+    "oversizedRecordRefused": true,
+    "changedStageRefused": true,
+    "writeAuthorityRefused": true,
+    "receiptRevision": 1,
+    "exactReceiptReplay": true,
+    "physicalBytesPreserved": true
+  },
+  "productionAdmitted": false,
+  "worldSaveChanged": false,
+  "qualification": {
+    "receivingHead": "b0ec07f7fe3fdc2a680863f96e4fe9ea98ccec38",
+    "node": "v24.22.3",
+    "sourceDigests": {
+      "tools/civilization/village-gi2-receipt.mjs": "97bfb0c7ab1c4f394eeb74f0fe925b3b42e9fd8bd27141b3306725c2a3b57789",
+      "tools/civilization/village-plot-replay.mjs": "3a0642831ef81c1d8f76c8668f2091c8c0b0e1cb7bd1475b227e520b086d81ae",
+      "tools/civilization/audit-village-cohort.mjs": "3f40da7b9359d802cf78b20fbeab59f66909f9e81637aa28b80ff1a0b071d511"
+    },
+    "mode": "Disposable native staged world and original pure GI2 transition."
+  }
+}

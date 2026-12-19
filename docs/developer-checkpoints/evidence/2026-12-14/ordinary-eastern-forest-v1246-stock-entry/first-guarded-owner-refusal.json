@@ -1,0 +1,104 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:17666723:-1:-1",
+    "seed": 17666723,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "sourceFixture": "docs/developer-checkpoints/evidence/2026-12-14/ordinary-eastern-forest-v1244-medium-012-supported-stage.json.gz",
+  "sourceSha256": "102802699a2ffcb5d8f1b334b10a45bc009dcb597b81ac3604ba2bce64dc3f46",
+  "catalog": {
+    "index": "8c4bc1ad05c22d63aec9da07a558cfaf95600f5458155436cdbb46c0406f3dbc",
+    "approvals": "e61264469ccbaadc6776644a7f43b4b0adf4a9962b88cad972cdb9f6b7fe5bde",
+    "qualified": 193
+  },
+  "elapsedMs": 216107,
+  "unchangedSource": true,
+  "databaseReads": [
+    {
+      "name": "mythwrought-mountain-v8-isolated-v1:mythwrought-gameplay-transactions-v1",
+      "version": 1
+    },
+    {
+      "name": "mythwrought-mountain-v8-isolated-v1:mythwrought-gameplay-transactions-v1",
+      "version": 1
+    },
+    {
+      "name": "mythwrought-mountain-v8-isolated-v1:mythwrought-gameplay-transactions-v1",
+      "version": 1
+    },
+    {
+      "name": "mythwrought-mountain-v8-isolated-v1:mythwrought-gameplay-transactions-v1",
+      "version": 1
+    }
+  ],
+  "geometryReads": 22,
+  "phases": {
+    "village-bearing-row": 1668,
+    "plot-source": 507,
+    "plot": 21775,
+    "fallback-district": 34,
+    "alternate-layout": 32,
+    "route": 13,
+    "route-search": 261,
+    "route-walk": 10,
+    "layout-preflight": 1
+  },
+  "attemptedSites": [
+    {
+      "center": [
+        -292,
+        4,
+        -315
+      ],
+      "biome": "enchanted-forest",
+      "class": "village",
+      "accepted": true
+    },
+    {
+      "center": [
+        -340,
+        12,
+        -267
+      ],
+      "biome": "enchanted-forest",
+      "class": "village",
+      "accepted": true
+    },
+    {
+      "center": [
+        -292,
+        7,
+        -267
+      ],
+      "biome": "enchanted-forest",
+      "class": "village",
+      "accepted": true
+    }
+  ],
+  "preflightServices": [],
+  "state": "plot-changed",
+  "refusal": {
+    "ok": false,
+    "state": "plot-changed",
+    "site": {
+      "id": "civ:surface-v1:17666723:-1:-1",
+      "classification": "village",
+      "biome": "enchanted-forest",
+      "center": [
+        -292,
+        7,
+        -267
+      ],
+      "radius": 16,
+      "minY": 5,
+      "maxY": 8,
+      "bearingSamples": 22,
+      "surfaceMaterials": [
+        1,
+        403,
+        405
+      ],
+      "waterSamples": 0
+    }
+  }
+}

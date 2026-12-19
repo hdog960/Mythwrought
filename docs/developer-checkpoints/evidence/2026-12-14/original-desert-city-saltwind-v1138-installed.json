@@ -1,0 +1,87 @@
+{
+  "identity": {
+    "site": "civ:surface-v1:1417612859:0:-4",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "canonicalId": "r1:farm-barn:desert:medium:001",
+  "sourceVersion": "62f4d20c7d167e1000331b68c227dca707a8a03af9fc05af2cdc9cca864298be",
+  "stageSha256": "66930884129441397bae10084c98beffdd37b53423de25aeec2ec91584896f1c",
+  "scope": "Representative installed City workplace on original generated terrain",
+  "stage": "original City workplace staffed, served its visitor and recovered offline",
+  "errors": [],
+  "release": "20261214-ordinary-desert-city-receiving-rc1",
+  "workday": {
+    "citizen": {
+      "id": "civ:surface-v1:1417612859:0:-4:saltwind-threshing-store:barn-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-cart-receiving",
+      "restored": false,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-ng0d2z-1",
+        "position": [
+          451.5,
+          13,
+          -2741.3955214565553
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "ticks": 905,
+    "visit": {
+      "id": "civ_0_-4_saltwind-threshing-store",
+      "label": "Saltwind Courtyard Threshing Store",
+      "canonicalId": "r1:farm-barn:desert:medium:001",
+      "sourceVersion": "62f4d20c7d167e1000331b68c227dca707a8a03af9fc05af2cdc9cca864298be",
+      "sourceRevision": 0,
+      "point": [
+        453,
+        13,
+        -2741
+      ]
+    },
+    "worldExact": true,
+    "trade": {
+      "wallet": 880,
+      "stock": {
+        "artifice:material:threshed-grain": 1
+      }
+    },
+    "ledgerKey": "[\"world:1417612859:civ:surface-v1:1417612859:0:-4\",\"mythwrought-world-ascension-v120\",\"combined-civ-placement-v1\"]",
+    "scheduleKey": "mythwrought-civ-civ:surface-v1:1417612859:0:-4:saltwind-threshing-store-workday-v1:1417612859"
+  },
+  "output": {
+    "revision": 3,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "civ:commerce:restock",
+      "attemptId": "supply:1:restock",
+      "expectedRevision": 2,
+      "sourceRevision": "0",
+      "evidence": "1"
+    },
+    "claim": "supply:1:restock",
+    "outcome": "{\"kind\":\"adventure-merchant-restock\",\"merchantId\":\"r1:farm-barn:desert:medium:001\",\"itemId\":\"artifice:material:threshed-grain\",\"cycle\":1,\"quantity\":1}"
+  },
+  "purchase": {
+    "revision": 5,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "civ:commerce:action",
+      "sourceRevision": "0",
+      "attemptId": "61c87bb4-4a4f-4345-8183-c7086aa8cf76:action",
+      "expectedRevision": 4,
+      "evidence": "{\"scope\":{\"worldId\":\"world:1417612859:civ:surface-v1:1417612859:0:-4\",\"profileId\":\"mythwrought-world-ascension-v120\",\"generation\":\"combined-civ-placement-v1\",\"actorId\":\"civ-builder\"},\"attemptId\":\"61c87bb4-4a4f-4345-8183-c7086aa8cf76:action\",\"itemId\":\"artifice:material:threshed-grain\",\"merchantId\":\"r1:farm-barn:desert:medium:001\",\"side\":\"buy\",\"quantity\":1,\"expectedAggregateRevision\":4,\"expectedStockRevision\":1,\"expectedCatalogRevision\":\"civ:saltwind:wares-v1\",\"expectedValuationRevision\":\"adventure:ad5:saltwind-v1\",\"expectedStockPolicyRevision\":\"adventure:ad6:saltwind-grain-v1\",\"expectedCurrencyRef\":\"adventure:coin\",\"expectedTotalUnits\":120}"
+    },
+    "claim": "61c87bb4-4a4f-4345-8183-c7086aa8cf76:action",
+    "outcome": "{\"kind\":\"adventure-trade\",\"pendingRevision\":\"61c87bb4-4a4f-4345-8183-c7086aa8cf76\",\"quoteId\":\"61c87bb4-4a4f-4345-8183-c7086aa8cf76\",\"merchantId\":\"r1:farm-barn:desert:medium:001\",\"itemId\":\"artifice:material:threshed-grain\",\"side\":\"buy\",\"quantity\":1,\"currencyRef\":\"adventure:coin\",\"totalUnits\":120}"
+  },
+  "cold": {
+    "exactLedger": true,
+    "exactWorkday": true,
+    "offline": true
+  }
+}

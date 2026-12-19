@@ -1,0 +1,537 @@
+{
+  "release": "20261212-cloudwell-wallrunner-pad-scale-rc1",
+  "native": {
+    "seed": 27206,
+    "generator": "mythwrought-world-ascension-v92-cloudwell-ring",
+    "sourceVersion": "celestial-frontier-botany-cloudwell-ring-v1",
+    "species": "frontier-frostcrown-wallrunner",
+    "perch": [
+      577.5,
+      152,
+      521.5
+    ],
+    "stance": [
+      579.5,
+      152,
+      523.5
+    ],
+    "support": [
+      577,
+      151,
+      521,
+      401
+    ],
+    "nightAdmitted": false,
+    "unloadedAdmitted": false,
+    "editedSupportAdmitted": false,
+    "retreat": {
+      "face": [
+        [
+          576,
+          152,
+          522,
+          402
+        ],
+        [
+          576,
+          153,
+          522,
+          402
+        ],
+        [
+          576,
+          154,
+          522,
+          401
+        ]
+      ],
+      "climbTicks": 45,
+      "landing": [
+        576.5100000000009,
+        155.00003124999984,
+        522.4719999999995
+      ],
+      "grounded": true,
+      "health": 20,
+      "windup": true,
+      "playerHealth": 96
+    },
+    "stockMeleeRoute": {
+      "course": [
+        [
+          577.5,
+          152,
+          521.5
+        ],
+        [
+          577.5,
+          151,
+          522.5
+        ],
+        [
+          577.5,
+          153,
+          524.5
+        ]
+      ],
+      "frames": 105,
+      "contacts": 0,
+      "reach": 2.3370934449134846,
+      "final": [
+        577.5000750646207,
+        153.00077100965714,
+        524.4513852672349
+      ]
+    }
+  },
+  "installed": {
+    "seed": 27206,
+    "layout": "cloudwell-ring",
+    "generator": "mythwrought-world-ascension-v92-cloudwell-ring",
+    "errors": [],
+    "groundedTestStaging": true,
+    "sightings": [
+      {
+        "id": "frontier-frostcrown-wallrunner",
+        "revision": 1,
+        "proof": {
+          "source": "frontier-frostcrown-wallrunner",
+          "actorId": "mob-kzq-3",
+          "perch": [
+            577.5,
+            152,
+            521.5
+          ],
+          "airborne": false
+        },
+        "stance": [
+          575.5,
+          152,
+          521.5
+        ],
+        "resident": {
+          "origin": [
+            577.5,
+            152,
+            521.5
+          ],
+          "position": [
+            577.425,
+            152,
+            521.5
+          ],
+          "grounded": true,
+          "health": 24,
+          "damage": 4
+        }
+      }
+    ],
+    "build": "20261212-cloudwell-wallrunner-pad-scale-rc1",
+    "stage": "complete",
+    "retreat": {
+      "actorId": "mob-kzq-3",
+      "playerHealthBefore": 100,
+      "playerHealthAfter": 96,
+      "health": 20,
+      "feet": [
+        576.4649999999989,
+        155.00003124999984,
+        522.4179999999996
+      ],
+      "grounded": true,
+      "climbFrames": 90,
+      "firstClimb": [
+        576.4649999999989,
+        152.06666666666666,
+        521.554
+      ],
+      "lastClimb": [
+        576.4649999999989,
+        154.99999999999983,
+        521.554
+      ]
+    },
+    "padScaleApproach": {
+      "course": [
+        [
+          577.5,
+          152,
+          521.5
+        ],
+        [
+          577.5,
+          151,
+          522.5
+        ],
+        [
+          577.5,
+          153,
+          524.5
+        ]
+      ],
+      "landings": [
+        {
+          "x": 577.4099621657442,
+          "z": 521.5,
+          "feet": 152.001601743,
+          "yaw": 1.5707963267948966,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        },
+        {
+          "x": 577.7104256327444,
+          "z": 522.4649361139802,
+          "feet": 150.99999071692304,
+          "yaw": 0.08979570432383654,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        },
+        {
+          "x": 577.5067259395904,
+          "z": 524.4349522366579,
+          "feet": 153.00077099036054,
+          "yaw": -0.10303385667384818,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        }
+      ]
+    },
+    "downed": {
+      "id": "mob-kzq-3",
+      "origin": [
+        577.5,
+        152,
+        521.5
+      ],
+      "position": [
+        576.4649999999989,
+        155.00003124999984,
+        522.4719999999995
+      ]
+    },
+    "padScale": {
+      "receipt": {
+        "revision": 1,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "harvest:encounter:wallrunner-pad-scale",
+          "attemptId": "mob-kzq-3",
+          "sourceRevision": "1",
+          "expectedRevision": 0,
+          "evidence": "{\"species\":\"frontier-frostcrown-wallrunner\",\"actorId\":\"mob-kzq-3\",\"origin\":[577.5,152,521.5],\"point\":[576.4649999999989,155.00003124999984,522.4719999999995],\"healthBefore\":4,\"revision\":\"fd1:0f5adc125e04e293/2\",\"sourceVersion\":\"celestial-frontier-botany-cloudwell-ring-v1\"}"
+        },
+        "claim": "wallrunner-pad-scale:mob-kzq-3",
+        "outcome": "{\"kind\":\"harvest-collected\",\"creature\":\"mob-kzq-3\",\"itemId\":\"artifice:material:frontier-wallrunner-pad-scale\",\"quantity\":1}"
+      },
+      "landings": [
+        {
+          "x": 577.4099621657442,
+          "z": 521.5,
+          "feet": 152.001601743,
+          "yaw": 1.5707963267948966,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        },
+        {
+          "x": 577.7104256327444,
+          "z": 522.4649361139802,
+          "feet": 150.99999071692304,
+          "yaw": 0.08979570432383654,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        },
+        {
+          "x": 577.5067259395904,
+          "z": 524.4349522366579,
+          "feet": 153.00077099036054,
+          "yaw": -0.10303385667384818,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        }
+      ],
+      "quantity": 1,
+      "duplicateRefused": true,
+      "exactOfflineRecovery": true
+    },
+    "departedAtNight": true,
+    "pass": true,
+    "badge": null,
+    "exactOfflineRecovery": true,
+    "priorSavePreserved": true
+  },
+  "needlebeakRegression": {
+    "seed": 27206,
+    "generator": "mythwrought-world-ascension-v105-cloudveil-fauna",
+    "species": "frontier-cloudveil-needlebeak",
+    "perch": [
+      499.5,
+      142,
+      521.5
+    ],
+    "collection": [
+      498.5,
+      142,
+      521.5
+    ],
+    "errors": [],
+    "stage": "complete",
+    "build": "20261212-cloudwell-wallrunner-pad-scale-rc1",
+    "first": {
+      "id": "mob-kzq-3",
+      "position": [
+        499.5,
+        143.46999999999986,
+        521.5
+      ],
+      "origin": [
+        499.5,
+        142,
+        521.5
+      ]
+    },
+    "landing": {
+      "id": "mob-kzq-3",
+      "position": [
+        499.4873594095991,
+        142.02696578371294,
+        521.4730449551454
+      ]
+    },
+    "pass": true,
+    "proof": {
+      "origin": [
+        499.5,
+        142,
+        521.5
+      ],
+      "bird": "mob-kzq-3",
+      "landedAt": 1797119630808,
+      "takenAt": 1797119631085,
+      "airborneAt": 1797119619508
+    },
+    "molt": {
+      "revision": 1,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "harvest:foraging:needlebeak-flight-feather",
+        "attemptId": "needlebeak-flight-feather:499:142:521:1",
+        "sourceRevision": "1",
+        "expectedRevision": 0,
+        "evidence": "{\"origin\":[499.5,142,521.5],\"bird\":\"mob-kzq-3\",\"landedAt\":1797119630808,\"takenAt\":1797119631085,\"airborneAt\":1797119619508}"
+      },
+      "claim": "needlebeak-flight-feather:499:142:521:1",
+      "outcome": "{\"kind\":\"harvest-collected\",\"origin\":[499.5,142,521.5],\"itemId\":\"artifice:material:frontier-needlebeak-flight-feather\",\"quantity\":1,\"readyAt\":1797121071085}"
+    },
+    "won": {
+      "revision": 1,
+      "request": {
+        "actorId": "player:veilreach",
+        "source": "adventure:achievement:claim",
+        "attemptId": "veilreach:achievement:a-natural-feather",
+        "expectedRevision": 0,
+        "sourceRevision": "frontier-survival-v1:1",
+        "evidence": "{\"sourceGeneration\":\"frontier-survival-v1\",\"resources\":[{\"resourceId\":\"veilreach:resource:needlebeak-flight-feather\",\"revision\":1,\"claim\":\"needlebeak-flight-feather:499:142:521:1\"}],\"requirements\":[\"frontier-survival-v1:1\"]}"
+      },
+      "claim": "veilreach:achievement:a-natural-feather",
+      "outcome": "{\"sourceGeneration\":\"frontier-survival-v1\",\"resources\":[{\"resourceId\":\"veilreach:resource:needlebeak-flight-feather\",\"revision\":1,\"claim\":\"needlebeak-flight-feather:499:142:521:1\"}],\"requirements\":[\"frontier-survival-v1:1\"]}"
+    },
+    "preflightRefused": true,
+    "distantRefused": true,
+    "duplicateRefused": true,
+    "digest": [
+      "dd461da4959debbe5cad558a71ef68aa933eaea50f9f39c038ef892f7a0c9506",
+      "01a086c56af2372cb3bbd9264bf517a20751fe35f4d6a244abc08efe0b3d41f6"
+    ],
+    "exactOfflineRecovery": true
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "scope": "walk to the retreated creature and collect within stock reach",
+      "failure": "page.waitForFunction: Timeout 10000ms exceeded.",
+      "pose": {
+        "x": 581.3668508043692,
+        "z": 562.1267135006452,
+        "feet": 11.000628463966038,
+        "yaw": 0.08935075961974928,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "status": "Hit Frostcrown Wallrunner · 20 health",
+      "diagnosis": "Harness kept forward held while waiting for the landing. Fixed by releasing on horizontal arrival and then waiting for grounded support."
+    },
+    {
+      "attempt": 2,
+      "scope": "walk to the retreated creature and collect within stock reach",
+      "failure": "locator.tap: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Collect Wallrunner Pad Scale', exact: true })\u001b[22m\n",
+      "pose": {
+        "x": 577.5001329051609,
+        "z": 524.4514836296888,
+        "feet": 153.00077084828922,
+        "yaw": -2.65976916096492,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "status": "Hit Frostcrown Wallrunner · downed",
+      "landings": [
+        {
+          "x": 577.4108626759036,
+          "z": 521.5,
+          "feet": 152.001469247,
+          "yaw": 1.5707963267948966,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        },
+        {
+          "x": 577.505573087698,
+          "z": 522.4655719599482,
+          "feet": 150.99999057485172,
+          "yaw": 0.08890236411282178,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        },
+        {
+          "x": 577.5001465873795,
+          "z": 524.4464890035928,
+          "feet": 153.00077084828922,
+          "yaw": -0.0027393811173416125,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        }
+      ],
+      "diagnosis": "The grounded combat reached the correct downed actor. The context action did not open."
+    },
+    {
+      "attempt": 3,
+      "scope": "walk to the retreated creature and collect within stock reach",
+      "failure": "locator.tap: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Collect Wallrunner Pad Scale', exact: true })\u001b[22m\n",
+      "pose": {
+        "x": 577.5060393082109,
+        "z": 524.4416435099524,
+        "feet": 153.00077069566814,
+        "yaw": -2.6553730275485394,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "status": "Hit Frostcrown Wallrunner · downed",
+      "landings": [
+        {
+          "x": 577.4104390290196,
+          "z": 521.5,
+          "feet": 152.00160174299998,
+          "yaw": 1.5707963267948966,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        },
+        {
+          "x": 577.710537150557,
+          "z": 522.4656264091975,
+          "feet": 150.99999042223064,
+          "yaw": 0.08932265568950336,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        },
+        {
+          "x": 577.5065739659294,
+          "z": 524.4364772315074,
+          "feet": 153.00077069566814,
+          "yaw": -0.10312280687560216,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        }
+      ],
+      "diagnosis": "Separating Gathering and producer clocks alone retained a numeric-only producer validation."
+    },
+    {
+      "attempt": 4,
+      "scope": "walk to the retreated creature and collect within stock reach",
+      "failure": "locator.tap: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Collect Wallrunner Pad Scale', exact: true })\u001b[22m\n",
+      "pose": {
+        "x": 577.5060000518693,
+        "z": 524.442052879522,
+        "feet": 153.00077089166808,
+        "yaw": -2.655474455508259,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "status": "Hit Frostcrown Wallrunner · downed",
+      "landings": [
+        {
+          "x": 577.4104300382253,
+          "z": 521.5,
+          "feet": 152.001601743,
+          "yaw": 1.5707963267948966,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        },
+        {
+          "x": 577.7105883715556,
+          "z": 522.4661859590578,
+          "feet": 150.99999061823058,
+          "yaw": 0.08933157493386719,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        },
+        {
+          "x": 577.5065141391458,
+          "z": 524.4370879428851,
+          "feet": 153.00077089166808,
+          "yaw": -0.10317589519593652,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        }
+      ],
+      "diagnosis": "Read-only game diagnostics confirmed the genuine terminal hit, live grounded body and line of sight. The producer revision is opaque on the mounted Forgotten Depths host. Accepted this existing producer revision and retained separate Gathering authorization.",
+      "actualProducer": {
+        "species": "frontier-frostcrown-wallrunner",
+        "actorId": "mob-kzq-3",
+        "origin": [
+          577.5,
+          152,
+          521.5
+        ],
+        "point": [
+          576.4649999999989,
+          155.00003124999984,
+          522.4719999999995
+        ],
+        "healthBefore": 4,
+        "revision": "fd1:0f5adc125e04e293/2"
+      }
+    }
+  ],
+  "nativeOwnerRegressions": {
+    "passed": 20,
+    "suites": [
+      "tests/veilreach-expansion-frontier-rare-materials.test.mjs",
+      "tests/veilreach-expansion-gleamstep-rush.test.mjs",
+      "tests/live-five-system-mobs.test.mjs"
+    ]
+  },
+  "decisions": [
+    "Scoped terminal eligibility is a player-issued hit downing the exact admitted grounded actor on original support, followed by an aimed Gathering action. The original source names a verified encounter yield and does not provide the specific terminal rule."
+  ],
+  "limitations": [
+    "The initial west stance and sky clock were staged, then player controls walked the entire terrace approach.",
+    "The receipt proves a single original Pad Scale in this profile. Cold Sampler crafting, its intended output effect and physical release remain open."
+  ]
+}

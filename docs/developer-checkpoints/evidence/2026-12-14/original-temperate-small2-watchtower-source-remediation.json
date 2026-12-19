@@ -1,0 +1,65 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "dependencies": {
+    "files": [
+      [
+        "src/civilization/settlement-materializer.mjs",
+        "97445af44816d4a9120443e0539c1566bca37e0ba752cc4c0773216e3f868528"
+      ],
+      [
+        "src/pack5-integration/blueprint-handoff.mjs",
+        "a6e7625c970f57a46d3d028943d04021e051d7715fb1b94f7633b87c2a38a000"
+      ],
+      [
+        "src/pack5-integration/catalog.mjs",
+        "bf7c1a00d6aca6a404acff254f7f3a6fd3bc74b9759ca61832a90d5e20df304c"
+      ],
+      [
+        "src/block-packs/pack-5/architectural-surfaces.mjs",
+        "036dbd1f2fd0634a2df88a73148743655c1a9a8661c29c10c0283c8f61f1f19e"
+      ],
+      [
+        "src/block-packs/pack-5/fixture.mjs",
+        "03c154d69e8a7288d6f320fb4fa9cee56bbec4c6af65c789033f1334c23bcdef"
+      ]
+    ],
+    "digest": "4ed9eac353b2731244c68fea9e3dca18e18a5b13db99038f4f5de716205b9737"
+  },
+  "scope": "One exact original structure with unresolved authored physical fixture state",
+  "sourceWitness": {
+    "file": "original-temperate-small2-watchtower-receiver-readiness.json",
+    "sha256": "e4c3438519a666bcfbf841926062b5e2ff13a8de13938e39af7751ca734965a9"
+  },
+  "results": [
+    {
+      "canonicalId": "r3:watchtower:temperate:small:2",
+      "sourceVersion": "8532e25c3bddfde459f6daf934a8ffc4f96c54c6eb925f6bcc188292ef365786",
+      "state": "exception",
+      "failedCheck": "authored-fixture-source",
+      "reason": "Three original Pack 5 :079 cells omit explicit orientation and authored material variant. Their original adjoining cells do not provide an authored north backing. The two registered variants have different original shapes and collision depths.",
+      "affectedCells": [
+        [
+          3,
+          2,
+          10
+        ],
+        [
+          3,
+          3,
+          10
+        ],
+        [
+          3,
+          4,
+          10
+        ]
+      ],
+      "expectedEvidence": [
+        "Exact original orientation and allowed original variant for each cell",
+        "Original solid backing and contact through the stock fixture owner",
+        "Lossless exact native and applicable installed checks after original source resolution"
+      ]
+    }
+  ]
+}
