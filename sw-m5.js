@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261219-alpha-entrance-course-evidence-1406';
-const ASSET_RELEASE='20261219-alpha-entrance-course-evidence-1406';
+const CACHE_NAME=CACHE_PREFIX+'20261219-alpha-ochrelamp-town-1409';
+const ASSET_RELEASE='20261219-alpha-ochrelamp-town-1409';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -827,6 +827,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/alpha-building-scope.mjs",
   "./assets/civilization/alpha-1515-scope.mjs",
   "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+  "./assets/civilization/ordinary-desert-production/services/d7bb48c36fb0d6ddcd626468380217b9741044378cda9f87a2831b3257ba1cc4.json.gz",
   "./assets/civilization/ordinary-desert-production/services/c24c7a2ea6acf8a02daf4b4673da7fc83bdfb9654b6847e1e0a4103b118f3ce0.json.gz",
   "./assets/civilization/ordinary-desert-production/services/b8c5ce3276c99413493356438de6e5253a12f94e4fec4a924802919c099f4224.json.gz",
   "./assets/civilization/ordinary-desert-production/services/3dede30aa91d99bc3993e422243b5e17102507101a2a8d4dcaa5580e51341bba.json.gz",

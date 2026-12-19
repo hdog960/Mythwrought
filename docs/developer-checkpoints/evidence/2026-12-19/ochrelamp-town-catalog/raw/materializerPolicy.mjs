@@ -1,0 +1,121 @@
+import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
+import { biome130Block } from '../biome130-registry.mjs';
+import { BLOCK } from '../voxel.mjs';
+import { readOriginalButcherFixtures, readOriginalMarketFixtures } from './original-trade-shop-fixtures.mjs';
+import { requireFittedConstruction } from './settlement-fit.mjs';
+
+const liveIds = { 'live:stone': BLOCK.STONE, 'live:wood': BLOCK.WOOD };
+const templeAltarVariants = Object.freeze({ 'ceremonial-stone-altar': 'runesworn-stone-altar',
+  'sunwell-altar': 'sunspire-reliquary-plinth' });
+
+function requirePlacement(ok, reason) {
+  if (!ok) throw Error(reason);
+}
+
+export function tradePlacementTransform(blueprint, { origin: [ox, oy, oz], turns }) {
+  const { x: width, z: depth } = blueprint.extents;
+  return ([x, y, z], cell = 1) => {
+    switch (turns) {
+      case 1: return [ox + depth - cell - z, oy + y, oz + x];
+      case 2: return [ox + width - cell - x, oy + y, oz + depth - cell - z];
+      case 3: return [ox + z, oy + y, oz + width - cell - x];
+      default: return [ox + x, oy + y, oz + z];
+    }
+  };
+}
+
+export function readOriginalTradeRouteTargets(blueprint) {
+  const targets = blueprint.routeTargets;
+  if (targets.every(target => Number.isSafeInteger(target.y))) return targets;
+  const occupied = new Set(), floors = new Map();
+  for (const { x, y, z, kind } of blueprint.voxels) {
+    occupied.add([x, y, z].join(','));
+    if (kind !== 'floor') continue;
+    const column = [x, z].join(',');
+    if (!floors.has(column)) floors.set(column, []);
+    floors.get(column).push(y);
+  }
+  return targets.map(target => {
+    if (target.y !== undefined) {
+      requirePlacement(Number.isSafeInteger(target.y), `Invalid authored trade route height for ${target.name}`);
+      return target;
+    }
+    const { x, z, name } = target;
+    const options = (floors.get([x, z].join(',')) ?? []).filter(y =>
+      !occupied.has([x, y + 1, z].join(',')) && !occupied.has([x, y + 2, z].join(',')));
+    requirePlacement(options.length === 1, `Original trade route target ${name} lacks a unique clear authored floor`);
+    return { ...target, y: options[0] + 1 };
+  });
+}
+
+export function tradeNativeMaterialOverrides(blueprint) {
+  return new Map((blueprint.nativeMaterialOverrides ?? []).map(({ at, asset }) => [at.join(','), liveIds[asset]]));
+}
+
+// Adapt the pinned Builder trade fixture to the receiving native save owners.
+export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpperTradeCell }, blueprint, candidate, orient) {
+  const { plan, approachFill } = candidate;
+  for (const { x, z, fromY, toYExclusive } of [...plan.foundation, ...approachFill]) for (let y = fromY; y < toYExclusive; y++) {
+    requirePlacement(world.get(x, y, z) === BLOCK.AIR, 'Service foundation is occupied');
+    requirePlacement(world.set(x, y, z, BLOCK.STONE), 'Service foundation was refused');
+    registerUpperTradeCell?.(x, y, z);
+  }
+  const overrides = tradeNativeMaterialOverrides(blueprint);
+  const artisans = [], roofs = [], furnishings = [];
+  const choices = blueprint.category === 'butcher' ? readOriginalButcherFixtures(blueprint) :
+    blueprint.category === 'market-square' ? readOriginalMarketFixtures(blueprint, cell => cell.physicalVariant === undefined) : null;
+  const fixtures = new Map(choices?.map(choice => [choice.at.join(','), choice]));
+  const fixtureChoices = [...(choices ?? [])];
+  for (const voxel of blueprint.voxels) {
+    const { x, y, z, material, orientation = 0, physicalVariant } = voxel;
+    const local = [x, y, z], key = local.join(','), at = orient(local), native = overrides.get(key);
+    requirePlacement(world.get(...at) === BLOCK.AIR, 'Service voxel is occupied');
+    registerUpperTradeCell?.(...at);
+    if (native) {
+      requirePlacement(world.set(...at, native), 'Native service voxel was refused');
+      continue;
+    }
+    const fixture = fixtures.get(key);
+    const yaw = material === 'pack2:013' ? 0 : (plan.turns + (fixture?.orientation ?? orientation)) % 4;
+    if (material.startsWith('biome130:')) {
+      const block = biome130Block(material);
+      requirePlacement(world.set(...at, block.blockId, yaw), 'Original regional voxel was refused');
+      continue;
+    }
+    const altarVariant = blueprint.category === 'temple' && material === 'pack5:093' && voxel.kind === 'fixture' &&
+      Object.hasOwn(templeAltarVariants, voxel.role) ? templeAltarVariants[voxel.role] : undefined;
+    const variant = fixture?.variant ?? physicalVariant ?? altarVariant;
+    if (!variant && material.startsWith('pack5:'))
+      requirePlacement(false, 'Missing original ' + material + ' variant and clear approach at ' + key + ' for ' + (voxel.role ?? voxel.kind));
+    const shape = resolveManualFivePackAsset(material, { orientation: yaw, variant });
+    if (altarVariant && physicalVariant === undefined)
+      fixtureChoices.push({ at: local, asset: material, variant, orientation, authoredUse: voxel.role });
+    if (shape.sourcePack === 2) requirePlacement(world.placePack2(...at, shape.numericId, { rotation: shape.orientation }), 'Service Pack 2 placement was refused');
+    else if (shape.sourcePack === 3) roofs.push({ at, asset: material, orientation: shape.orientation });
+    else if (shape.sourcePack === 1 || shape.sourcePack === 4) artisans.push({ at, asset: material, numericId: shape.numericId,
+      orientation: shape.orientation, ...(shape.sourcePack === 1 && { variant: shape.variant }) });
+    else {
+      requirePlacement(shape.sourcePack === 5, 'Unknown service material owner for ' + material);
+      furnishings.push({ at, material, orientation: shape.orientation, variant: shape.variant });
+    }
+  }
+  if (roofs.length) {
+    requirePlacement(pack3, 'Trade roof requires its Pack 3 construction owner');
+    requireFittedConstruction(pack3.placeMany(roofs));
+  }
+  requireFittedConstruction(manual14.placeMany(artisans));
+  for (const { at, material, orientation, variant } of furnishings) {
+    const placed = pack5.layer.place(material, at, orientation, variant);
+    requirePlacement(placed.ok, placed.reason);
+  }
+  const state = { rotation: plan.turns, open: true };
+  const panel = resolveManualFivePackAsset('pack2:020', { orientation: plan.turns, state });
+  const doors = blueprint.openings.filter(opening => opening.type === 'entrance');
+  const doorCells = doors.flatMap(({ x, y, z }) => [[x, y, z], [x, y + 1, z]].map(at => orient(at)));
+  for (const at of doorCells) {
+    requirePlacement(world.placePack2(...at, panel.numericId, state), 'Service door placement was refused');
+    registerUpperTradeCell?.(...at);
+  }
+  pack5.save();
+  return { doors, doorCells, fixtureChoices };
+}

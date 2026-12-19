@@ -26,3 +26,7 @@ The provenance field is a native observation only. It grants no approval and doe
 Keep the sealed package immutable across compatible installed checks. Use a new profile per case and an independent cold browser process for each genuinely new or affected recovery. Record source authentication, prefab qualification, site planning, installed gameplay, Save, cold and owner write separately. Record which authenticated phases were reused. Compare elapsed time on the same eligible work, including setup and recovery, before reporting browser savings or approval throughput.
 
 Keep the original Alpha scope, biome/class weights, protected terrain and construction, gameplay and visual requirements, device budgets and all release gates. Publish only through the existing owner procedure and creator authorization.
+
+## Alpha theater ticket desks
+
+The creator chose decorative ticket desks for Alpha. Preserve authored desk geometry and labels, and verify actual player access to the authored theater hall and stage. This does not grant a seller, a transaction, a staffed ticket counter, a reward, or a scripted show. Do not extend it to unrelated service props or override a separately approved gameplay role. Keep the normal per-original source, placement, gameplay, save, offline, and owner-review gates.
