@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "67b5b155740cf030942b82695ed3e1ab17bad534",
+  "head": "a4f30b6dbd88278759d9064ac30ac8ccc352f6fe",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Separate Recorder test startup from trusted manual stop",
+  "phase": "Reuse bounded setback trimming in detached Prestige receiving",
   "session": "dot-20261218-publisher-01",
   "operator": "personal",
-  "done": "Adjust the browser test schedule to observed activation, within the stock startup watchdog and existing ten-second request cap. Preserve moving frame, trusted Stop, decode, save, and separate automatic-stop requirements.",
-  "blocker": "Local software-rendered browser did not activate within the unchanged startup bound and yielded no clip; the corrected hosted manual and automatic capture still need actual evidence.",
-  "remaining": "Read the next exact hosted browser output, and keep local startup failure distinct from timed manual stop or automatic capture.",
-  "next": "Continue current building qualification and preserve tested Recorder behavior untouched.",
+  "done": "Prepare an opt-in exact Village retained-road extension using authenticated stock inputs. Derive no more than four local natural outer-setback trims only after stock clearance refusal, keep stock bearing/door/road checks, preserve pavers, and discard failed draft.",
+  "blocker": "No independently new building has completed the retained-road workflow yet; the exact Cloverstead case is already cataloged and demonstrates placement only, not new role/installed evidence or live rollout.",
+  "remaining": "Use the shared tool only on genuine eligible clearance cases with pinned stages and roads, independently verify actual new placement and installed evidence before catalog approval, and keep in-game generator and public build unchanged.",
+  "next": "Continue fast parallel qualification candidates; capture exact compatible blocked clearances rather than retrying whole surveys.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Root independently ran 19 focused timing/native Recorder tests; all passed. Syntax and git diff checks pass.",
-    "The original hosted source 1412 full Mythwrought verification passed native, landscape and staged browsers; separate Recorder browser still failed the old manual schedule.",
-    "Packaged stage remains v1409 with 1551 verified assets; catalog remains 219."
+    "Local root independently verified the exact held Cloverstead refusal/opt-in pass and byte-identical extension 186bc80621856d50fc09fa6bd1a1ee3aa19e5417d585aae887a6ceef19b79b9d; 544 retained pavers and six prior plots.",
+    "New adjacent owner and stale revision refused; injected write reverted exact draft; unrelated stock foundation-depth not recovered.",
+    "Syntax and diff clean; stage remains 20261219-v1409 with 1551 verified assets and catalog 219."
   ],
   "files": [
-    "tests/gameplay-recorder-browser.mjs",
-    "tests/gameplay-recorder-manual-timing.test.mjs",
-    "tests/helpers/gameplay-recorder-manual-timing.mjs"
+    "tools/civilization/authored-setback-trim.mjs",
+    "tools/civilization/prepare-retained-prestige-village-extension.mjs",
+    "tools/civilization/audit-retained-prestige-setback-1413.mjs",
+    "tools/civilization/audit-setback-rollback-control.mjs",
+    "tools/civilization/retained-prestige-setback.md"
   ],
   "recovery": [
-    "tests/gameplay-recorder-browser.mjs",
-    "tests/gameplay-recorder-manual-timing.test.mjs",
-    "tests/helpers/gameplay-recorder-manual-timing.mjs"
+    "tools/civilization/authored-setback-trim.mjs",
+    "tools/civilization/prepare-retained-prestige-village-extension.mjs",
+    "tools/civilization/audit-retained-prestige-setback-1413.mjs",
+    "tools/civilization/audit-setback-rollback-control.mjs",
+    "tools/civilization/retained-prestige-setback.md"
   ]
 }
