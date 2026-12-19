@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "cf02626fe01af87d59fe137d2f5d488cdc28d7e4",
+  "head": "58292f1cb22563db49e0d866900692473edbb080",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Reusable developer-only placement visual preflight",
+  "phase": "Preserve exact first Town proposal before native validation",
   "session": "dot-20261218-publisher-01",
   "operator": "personal",
-  "done": "Make the read-only visual input preflight reusable before a road exists. Verify exact independently checked v120 placement bytes, scope, one original/pose and six serialized owners. The CLI cannot mount, write or grant anything.",
-  "blocker": "This removes a test-input dependency, not the forge appearance, road, gameplay, role or admission gates.",
-  "remaining": "Use the check on future authentic single-placement visual attempts; require independent evaluation of complete actual views.",
-  "next": "Continue native and installed evidence under unchanged settlement and catalog requirements.",
+  "done": "Add opt-in developer capture of first connected planned Town layout, including exact source positions, before image pin and road plan. Keep separate exact observed native refusal for that same plan if available.",
+  "blocker": "A planned draft is not evidence of stock placement, authority, or save; no first-plan resume or production approval path.",
+  "remaining": "Use on the next genuine production-matching Town diagnostic so timeouts no longer erase the candidate roster. Do not rerun archived timeout cases solely for old missing data.",
+  "next": "Continue only real candidate qualification; keep stock selection and fallback untouched.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "7/7 focused visual and City entrance audit tests.",
-    "Real independently pinned Temperate forge and Snow Frostmug placement records returned ready visual input; real Frostmug paving refused with exit 1 and no stdout.",
-    "v1409 package unchanged: 1551 source-verified assets; 219 catalog rows unchanged."
+    "Five targeted tests passed, one existing opt-in live native provenance test intentionally skipped; unchanged existing authentic Town paved-pair capture passed.",
+    "New diagnostic create-only and atomic behavior covered on local filesystem; missing writes remain warnings and disabled path has no capture I/O.",
+    "Stock runtime package unchanged v1409 with 1551 checked assets, 219 catalog entries unchanged."
   ],
   "files": [
-    "tools/civilization/check-placement-visual-input.mjs",
-    "tools/civilization/inspect-placement-visual-preflight.mjs",
-    "tests/civ-placement-visual-preflight.test.mjs",
-    "docs/civilization/PRODUCTION_QUALIFICATION_WORKFLOW.md"
+    "tools/civilization/audit-ordinary-village-cohort.mjs",
+    "tools/civilization/capture-connected-town-draft.mjs",
+    "tests/connected-town-draft-capture.test.mjs",
+    "tools/civilization/connected-town-draft-diagnostic.md"
   ],
   "recovery": [
-    "tools/civilization/check-placement-visual-input.mjs",
-    "tools/civilization/inspect-placement-visual-preflight.mjs",
-    "tests/civ-placement-visual-preflight.test.mjs",
-    "docs/civilization/PRODUCTION_QUALIFICATION_WORKFLOW.md"
+    "tools/civilization/audit-ordinary-village-cohort.mjs",
+    "tools/civilization/capture-connected-town-draft.mjs",
+    "tests/connected-town-draft-capture.test.mjs",
+    "tools/civilization/connected-town-draft-diagnostic.md"
   ]
 }
