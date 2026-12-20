@@ -31,6 +31,7 @@ import {extendedIslandView,planVeilreachFlightStream,planVeilreachRetirement,vei
 import {createVeilreachNearbyTerrain} from './veilreach/nearby-terrain.mjs';
 import {createMiningTrace} from './mining-trace.mjs';
 import {createMobSourceRevision,markMobSourceMutation,publishMobSceneryCollision,retireMobSceneryCollision} from './mobs/source-edit-epoch.mjs';
+import {openStockCoppermarketShelter} from './civilization/ordinary-coppermarket-shelter.mjs';
 import {buttonMushroomInstancePrefix,buttonMushroomScene,hasButtonMushroomForaging} from './age-of-harvest/button-mushroom-sites.mjs';
 import {buildCreativeCatalog} from './creative-integration/creative-catalog.mjs';
 import {installCreativeInventory} from './creative-integration/creative-inventory.mjs';
@@ -895,6 +896,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     canvas.dataset.nonblockFarInstances=String(objects.filter(o=>o.detail==='far').length);
     canvas.dataset.nonblockGpuBytes=String(nonblockVertexCount*36);
     canvas.dataset.nonblockDrawCalls=String(Number(Boolean(nonblockBuffer)));
+    if(scene)stockCoppermarketShelter?.start();
     canvas.dataset.nonblockTarget=hit?.instanceKey??'';
     return hit;
   }
@@ -1207,6 +1209,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let committedMobRoster=developmentHost?.canonicalRoster;
   const civCitizens=[...(developmentHost?.citizens??[])];
   let desertCityResidents=[],stockDesertCity=null,stockSettlement=null,nativeFauna=[];
+  let stockCoppermarketShelter=null;
   let ordinaryStock=[],ordinaryShelters=[],ordinaryWallGates=[],ordinarySurvey=null,ordinaryDeferred=null,ordinaryCatalog=null,ordinaryProbe=0,ordinarySurveyStarts=0;
   let ordinaryWorld=null,ordinaryEnabled=false,ordinaryLocations=new Map(),ordinaryRefusals=new Set(),ordinaryLastPlacement=null;
   function readOrdinaryProduction() {
@@ -1355,7 +1358,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     canvas.dataset.mobWriter='pending';
     mobWriterPending=Promise.resolve(mobWriterPending).then(async()=>{
       if(epoch!==mobWriterEpoch)return;
-      let population=null,settlement=null,ordinary=[],shelters=[],walls=[],enabled=false;
+      let population=null,settlement=null,ordinary=[],shelters=[],walls=[],coppermarket=null,enabled=false;
       const writer=await openLeasedLiveMobSession({...options,locks:navigator.locks,storage:rawStorage,isolated:true,
         async loadCanonicalRoster(storage,isHeld){
           const result=await readOrdinaryCreatureRoster({indexedDB:databaseFactory,world:ownerWorld,storage,
@@ -1398,11 +1401,18 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
               const owner=verified?await openOrdinarySettlement(ports,location.scope,{catalog,reviewedPopulation:population,roads:location.roads,
                 readCatalog:async()=>(await readOrdinaryProduction()).catalog}):null;
               const shelter=verified&&!owner?await openUnstaffedTownShelter(ports,location):null;
-              return owner||shelter||wallGates?{location,owner,shelter,wallGates}:null;
+              const coppermarketShelter=verified?await openStockCoppermarketShelter({
+                world:ownerWorld,location,indexedDB:rawDatabase,storage,isCurrent:current,
+                isReady:()=>nonblockWorld===ownerWorld&&Boolean(nonblockScene)&&
+                  typeof ownerWorld.stagedNonblockCollision==='function',
+              }):null;
+              return owner||shelter||wallGates||coppermarketShelter?{location,owner,shelter,wallGates,coppermarketShelter}:null;
             }))).filter(Boolean);
             ordinary=opened.filter(site=>site.owner);
             shelters=opened.flatMap(site=>site.shelter?[site.shelter]:[]);
             walls=opened.flatMap(site=>site.wallGates?[site.wallGates]:[]);
+            coppermarket=opened.find(site=>site.coppermarketShelter)?.coppermarketShelter??null;
+            if(coppermarket)shelters.push(coppermarket.read);
           }
           const citizens=[...civCitizens,...ordinary.flatMap(({owner})=>owner.citizens)];
           if(!ownerWorld.pack5Layer)return citizens;
@@ -1458,6 +1468,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       stockSettlement=settlement;
       ordinaryStock=ordinary.map(row=>row.owner);
       ordinaryShelters=shelters;
+      stockCoppermarketShelter=coppermarket;
       ordinaryWallGates=walls;
       ordinaryWorld=ownerWorld;
       ordinaryDeferred=null;
@@ -1482,6 +1493,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     stockSettlement=null;
     ordinaryStock=[];
     ordinaryShelters=[];
+    stockCoppermarketShelter=null;
     ordinaryWallGates=[];
     ordinaryEnabled=false;
     if(mobWriter){

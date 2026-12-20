@@ -3,9 +3,10 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261219-alpha-prestige-offline-closure-1439';
-const ASSET_RELEASE='20261219-alpha-prestige-offline-closure-1439';
+const CACHE_NAME=CACHE_PREFIX+'20261219-alpha-coppermarket-stock-dev-1442-a';
+const ASSET_RELEASE='20261219-alpha-coppermarket-stock-dev-1442-a';
 const SOURCE_ASSETS=[
+  "./assets/civilization/ordinary-desert-production/coppermarket-shelter.json",
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
   "./src/veilreach-expansion/source.mjs",
@@ -1043,6 +1044,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/icetrail-animal-shelter.mjs",
   "./src/civilization/sealed-stable-shelter.mjs",
   "./src/civilization/sealed-mounted-stable-shelter.mjs",
+  "./src/civilization/ordinary-coppermarket-shelter.mjs",
   "./src/civilization/seed180-village-visits.mjs",
   "./src/civilization/temperate-city-institutions.mjs",
   "./src/civilization/private-redwash-commerce-view.mjs",
