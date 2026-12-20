@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "a81e563e7f32846888c2ddbd9d80d3aa4a19c811",
+  "head": "3700768b119e98fcc8e1347bef318c77b6323c8b",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -51,20 +51,19 @@
   "phase": "Prestige qualification and catalog throughput",
   "session": "dot-20261218-publisher-01",
   "operator": "personal",
-  "done": "Celandine River Beacon admitted for Temperate Village at two independently verified sites. Development catalog 227/1515; prior 226 rows unchanged. Production loader preserves the authored door pair.",
-  "blocker": "Slatefern has no lawful spare slot on its checked lots. Copperdate's native fixture mapping passed isolated review, but an ordinary site remains unverified.",
-  "remaining": "Qualify Ferncircle at its exact existing site and continue the worker-ready queue. Verify the non-Civilization integration separately.",
-  "next": "Take the next genuine placement receipt and finish the isolated Copperdate source intake review.",
+  "done": "Copperdate pending-source intake now replays 835 exact archived fixtures and verifies all 837 Pack 5 cells, without granting placement or admission. Celandine's post-admission regression verifies Village-only loading with the authored paired door. Catalog remains 227/1515.",
+  "blocker": "Copperdate still lacks an ordinary site. The earlier Sunfield attempt remains parked for actual grade and tree conflicts.",
+  "remaining": "Finish a credible ordinary Copperdate placement or move to the next clear site. Check supported passive candidates and verified worker additions.",
+  "next": "Open the next exact valid stock frontage without blind surveys.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Two distinct live normal Save and independent offline recoveries with 32 stops both ways.",
-    "Seven owner intake and receipt tests; six negative controls. Runtime catalog reload confirms the exact 227th row and authored door pair, with Village scope only.",
-    "Stage cache rebuilt and verified."
+    "Six focused pending-source/Pack 5 regression tests.",
+    "Independent exact source replay verified 5549 placements and four stale-input refusals.",
+    "Stage cache manifest unchanged."
   ],
   "files": [
-    "tools/civilization/prepare-passive-prestige-review.mjs",
-    "src/civilization/ordinary-desert-production.mjs",
-    "assets/civilization/ordinary-desert-production/decision.json"
+    "tools/civilization/pending-prestige-source.mjs",
+    "tests/prestige-pending-source.test.mjs"
   ],
   "recovery": [
     "docs/developer-checkpoints/evidence/2026-12-20/celandine-catalog/decision.md"
