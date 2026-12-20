@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "438774d4688cf696ed6a1ab5e2e0f0030d3cc844",
+  "head": "970d0dd2b28dfa77849e98e65fb7da4c19cb7f92",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -51,21 +51,25 @@
   "phase": "Prestige qualification and catalog throughput",
   "session": "dot-20261218-publisher-01",
   "operator": "personal",
-  "done": "Prestige theater frontage reports static room separately from live bearing, water and protected ownership. It skips an exhausted static mask without terrain reads while keeping every possible route on the ordinary path. Catalog remains 227/1515.",
-  "blocker": "Pearfield has static openings but no verified live lot. Old aggregate cannot identify the live cause; this diagnostic does not grant a lot.",
-  "remaining": "Verify bounded automatic brush use on a real otherwise-promising lot and automate publisher evidence assembly and final consistency checks.",
-  "next": "Use the updated evidence on the next existing exact frontage without wide sweeps.",
+  "done": "Prestige now authenticates the three-cell open greenhouse recess and offers the existing protected cut/fill and road fallback. A separate pre-publication evidence command reopens exact receipts and prepares normal reader checks for a sole owner. Catalog unchanged 227/1515.",
+  "blocker": "Controlled Starpetal passed only on synthetic terrain. Copperdate has a verified stale tree reservation, and Summerfold is in real gameplay verification. No new admission claimed.",
+  "remaining": "Verify a real Starpetal ordinary parcel, installed path, Setup Save and independent offline reopen. Measure real end-to-end time on a new qualifying build.",
+  "next": "Use exact protected ordinary lots and faster pre-publication evidence; retain sole writer and site/role gates.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Five independent theater frontage tests passed including full-mask and real rotated route controls.",
-    "Independent static reconstruction separates 19076 exclusions from 18560 poses still needing live checks.",
-    "Stage cache checked; developer tool only."
+    "Exact frozen Starpetal 3134 contacts, 392 bounded edits and three road cells, both directions; protected tread and water refused.",
+    "Three focused new tests passed. Two exact historical controls replayed, twelve shared rejection tests each, with unchanged owner approval behavior.",
+    "Stage cache rebuilt and verified."
   ],
   "files": [
-    "tools/civilization/paired-theater-frontage.mjs",
-    "tests/civ-paired-theater-frontage.test.mjs"
+    "tools/civilization/open-hearth-recess.mjs",
+    "tools/civilization/plan-initial-prestige-frontage.mjs",
+    "tools/civilization/prepublish-prestige.mjs",
+    "tests/prestige-open-recess.dev.test.mjs",
+    "tests/prepublish-prestige.dev.test.mjs"
   ],
   "recovery": [
+    "tools/civilization/prepublish-prestige.md",
     "docs/developer-checkpoints/evidence/2026-12-20/celandine-catalog/decision.md"
   ]
 }
