@@ -9,6 +9,7 @@ import { pins } from '../../assets/civilization/ordinary-desert-production/catal
 import { resolveHearthCell } from '../../src/civilization/hearth-materializer.mjs';
 import { openPinnedBuilderSources, readPinnedBlueprint } from './pinned-builder-sources.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
+import {physicalRegionAt} from '../../src/world-height.mjs';
 import { consecutiveVillageRoadStages, openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { settlementClassForSite } from '../../src/civilization/settlement-identity.mjs';
 import { preparePrefabReviewPacket } from './prepare-prefab-review-packet.mjs';
@@ -80,19 +81,32 @@ const winter = canonicalId==='r1:greenhouse:snow:small:001' &&
   sourceVersion==='8d236275eadd1806e2bf26b5ec3f353c0e900ebde3e54871329a5e0f2155c1cd';
 const gallery = canonicalId==='r1:greenhouse:temperate:medium:001' &&
   sourceVersion==='e7b8a749e04d4b8344d59722b3dd0a03d3fc40ba5a746dcc585f4df7270251b8';
-// Direct intake supplies bytes, never a passive role. Limit the new role proof to
-// the exhibition nursery and check the physical trim separately from live wood.
+// Direct intake supplies bytes, never a passive role. The two-cell recess
+// and original display fixtures require the same checks at both sites.
 const nursery = canonicalId==='r1:greenhouse:temperate:small:001' &&
   sourceVersion==='eb32ec0b9551af608e0382010c1f87068ecdf63938fbce1c0965aa0f3dd9875d';
-assert.equal(direct,nursery);
-const recessed = winter || gallery || nursery;
+const alder = canonicalId==='r1:greenhouse:temperate:small:002' &&
+  sourceVersion==='823b136d364c2e70677e727262ab9feeca70e4e43971ba9e07a0ee253a3bf756';
+// A single Alderglass witness is archival only. A pair must go through both
+// complete site checks, including their own session and photograph digests.
+if (alder) assert.equal(Object.keys(references).some(k=>k.startsWith('site-2/')),!witnessOnly);
+assert.equal(direct,nursery || alder);
+const recessed = winter || gallery || nursery || alder;
 const identity = source.architecturalIdentity;
 const exhibits = nursery ? ['unplanted-seed-bench','label-slate','dry-fern-stand','glaze-batten-sample','dry-root-ledger']
   : gallery ? ['permanent-potting-counter','dry-botany-ledger','empty-soil-tray','nonharvestable-floral-stand']
   : ['cold-storage-bench','dry-tools-bin','empty-frost-tray','winter-root-display-no-harvest'];
 const post = gallery ? 'glass-gallery-bearing-post' : 'snowbud-winter-rib';
 const trim = nursery && source.placements.find(p=>p.purpose==='timber-trim-source-candidate');
-if (nursery) {
+const displays = alder && source.placements.filter(p=>p.asset==='pack4:059');
+if (alder) {
+  assert.equal(identity.plantGrowthEnabled,false);
+  assert(source.placements.every(p=>!p.workingMechanics && !p.operational &&
+    ['live:stone','live:wood','pack4:030','pack4:059','pack3:026'].includes(p.asset)));
+  assert(displays.every(p=>p.role==='furnishing' && p.workingMechanics===false && p.orientation==='north'));
+  assert.deepEqual(displays.map(p=>p.purpose),['unplanted-glass-bed-reference','winter-seed-labels',
+    'inert-orchid-display','botany-study-ledger','empty-tray-storage']);
+} else if (nursery) {
   assert.deepEqual([identity.worldInteractionsEnabled,identity.actualPlantGrowth],[false,false]);
   assert.deepEqual([trim.asset,trim.role,trim.orientation,trim.at],['pack1:002','furnishing','north',[8,1,5]]);
   assert(source.placements.every(p=>!p.operational && !p.workingMechanics && (p===trim ||
@@ -116,7 +130,8 @@ assert(source.walkable.length && source.walkable.every(at=>at[1]===1));
 const doors = source.portals.filter(p => p.from === 'outside');
 assert.equal(doors.length, 1);
 assert(source.portals.every(p => p.passable === true && p.at[1] === 1));
-if (nursery) assert.deepEqual(source.portals.map(p=>p.opening),Array(6).fill('two-high-authored-opening'));
+if (alder) assert.deepEqual(source.portals.map(p=>p.opening),Array(8).fill('two-high-physical-opening'));
+else if (nursery) assert.deepEqual(source.portals.map(p=>p.opening),Array(6).fill('two-high-authored-opening'));
 else if (recessed) assert.deepEqual(source.portals.map(p=>p.opening),
   [gallery?'three-cell-glass-entry':'wide-storm-vestibule','two-high-authored-opening']);
 else assert(source.portals.every(p=>p.opening==='passage'));
@@ -172,7 +187,7 @@ async function verifySite(prefix) {
   assert.equal(scope.generator,'mythwrought-world-ascension-v120');
   assert.deepEqual(plan.scope, scope);
   const [dx,dy,dz] = doors[0].at;
-  assert([0,1].includes(dz));
+  assert(alder ? dz===2 : [0,1].includes(dz));
   const [ox,oy,oz] = plan.pose.origin;
   // A recessed entrance prepends the original authored porch to the exterior proposal.
   if (dz===1) assert.deepEqual(plan.approaches[0][0],[ox+dx,oy+dy,oz]);
@@ -204,10 +219,15 @@ async function verifySite(prefix) {
     // Exact unoccupied recess only. Support must be in the normal placement edits, still present
     // after paving, and walked at its finished level. No caller-proposed support is admissible.
     const [lip,tread] = plan.approaches[0];
-    assert.deepEqual(lip,[ox+dx,oy+1,oz]);
+    if (alder) {
+      assert.equal(plan.recessLanding?.kind,'one-block');
+      assert.equal(plan.derivedApproachFill,undefined);
+      assert.deepEqual(plan.approaches[0].slice(1,3),[[ox+dx,oy,oz],[ox+dx,oy,oz-1]]);
+    }
+    assert.deepEqual(lip,[ox+dx,oy+1,alder ? oz+1 : oz]);
     assert.equal(tread[0],lip[0]);
-    assert.equal(tread[2],oz-1);
-    const at = [lip[0],oy,oz];
+    assert.equal(tread[2],lip[2]-1);
+    const at = [lip[0],oy,lip[2]];
     const row = ([x,y,z])=>({x,z,fromY:y-1,toYExclusive:y});
     const natural = plan.recessLanding?.kind==='natural';
     assert.deepEqual(plan.recessLanding,natural ? {at,kind:'natural'} : {at,kind:'one-block',rows:[row(lip)]});
@@ -221,7 +241,7 @@ async function verifySite(prefix) {
     // support declaration must not turn a real staged edit into a natural landing.
     for (const stage of [placed,paved]) {
       const edits = JSON.parse(stage.staged.base[0]).edits;
-      for (const [x,feet,z] of [lip,tread]) {
+      for (const [x,feet,z] of plan.approaches[0].slice(0,alder?3:2)) {
         const expected = support.some(f=>f.x===x && f.z===z) ? [[x,feet-1,z,BLOCK.STONE]] : [];
         assert.deepEqual(edits.filter(e=>e[0]===x && e[2]===z),expected);
       }
@@ -270,10 +290,10 @@ async function verifySite(prefix) {
   }
   const banks = Object.fromEntries(Object.entries(paved.staged).map(([k,v])=>[k,hash(v)]));
   assert.equal(Object.keys(banks).length,6);
-  const features = source.placements.filter(p=>p!==trim && p.purpose && (!recessed || p.role==='furnishing')).map(p=>({at:worldAt(p.at),purpose:p.purpose,
+  const features = alder ? [] : source.placements.filter(p=>p!==trim && p.purpose && (!recessed || p.role==='furnishing')).map(p=>({at:worldAt(p.at),purpose:p.purpose,
     id:p.asset==='live:dirt'?BLOCK.DIRT:BLOCK.WOOD}));
-  if (recessed) assert.deepEqual(features.map(f=>f.purpose),exhibits);
-  else assert(features.some(f=>f.purpose==='potting-table') && features.some(f=>f.purpose==='decorative-potting-soil'));
+  if (recessed && !alder) assert.deepEqual(features.map(f=>f.purpose),exhibits);
+  else if (!alder) assert(features.some(f=>f.purpose==='potting-table') && features.some(f=>f.purpose==='decorative-potting-soil'));
   for (const readback of [report.before,report.saved,report.cold]) {
     assert.deepEqual(readback,{revisions:[1,2,2],expected:stages,name:report.identity.name,
       roads:paved.road.map(c=>c.at.join(',')),blocks:paved.road.map(()=>71),features,faults:[],banks});
@@ -284,6 +304,48 @@ async function verifySite(prefix) {
   assert(plan.road.route.every(covers) && plan.approaches[0].every(covers));
   assert(source.portals.every(p=>covers(worldAt(p.at))));
   const stops = [...features];
+  if (alder) {
+    // Current-seal direct evidence must show the road aperture before both
+    // captures and every authored owner somewhere on the actual walk. Never
+    // mistake a complete-looking screenshot for a full residency record.
+    const [rx,,rz]=report.route[0], sections=new Map();
+    for(const item of source.placements){
+      const r=physicalRegionAt(...worldAt(item.at));
+      assert(r);
+      sections.set(r.key,r);
+    }
+    const inView=[...sections.values()].filter(r=>Math.abs(r.cx-Math.floor(rx/16))<=2&&
+      Math.abs(r.cz-Math.floor(rz/16))<=2).map(r=>r.key).sort();
+    assert(inView.length);
+    for(const view of [report.frontResidency,report.returnResidency]){
+      assert.deepEqual(view.keys,inView);
+      for(const [sample,n] of [[view.before,4],[view.after,1]]){
+        assert(sample.ok&&sample.last.ready&&Number.isSafeInteger(sample.consecutive)&&sample.consecutive>=n);
+        assert(Number.isSafeInteger(sample.last.frame)&&sample.last.frame>=sample.first.frame+n-1);
+        for(const field of ['missing','pending','faults'])assert.deepEqual(sample.last[field],[]);
+      }
+      assert(view.after.last.frame>=view.before.last.frame);
+    }
+    const {keys,hits}=report.ownerCoverage;
+    assert.deepEqual(keys,[...sections.keys()].sort());
+    assert.deepEqual(hits.map(h=>h.key).sort(),keys);
+    for(const h of hits){
+      assert([h.x,h.feet,h.z].every(Number.isFinite)&&Number.isSafeInteger(h.count)&&h.count>=4);
+      assert(Number.isSafeInteger(h.frame)&&h.frame>=report.frontResidency.after.last.frame&&
+        h.frame<=report.returnResidency.after.last.frame);
+    }
+    for (const stage of [placed,paved]) {
+      const entries = JSON.parse(stage.staged.manual14[0]).entries.filter(e=>e.asset==='pack4:059');
+      assert.equal(entries.length,displays.length);
+      for (const cell of displays) {
+        const {numericId,orientation,variant} = resolveHearthCell(cell);
+        assert.deepEqual([numericId,orientation,variant],[172,0,null]);
+        const at = worldAt(cell.at);
+        assert.deepEqual(entries.filter(e=>e.at.every((v,i)=>v===at[i])),[{asset:cell.asset,numericId,at,orientation}]);
+      }
+    }
+    stops.push(...displays.map(p=>({at:worldAt(p.at)})));
+  }
   if (nursery) {
     // The browser re-reads the complete Manual 1/4 bank at boot, Save and cold.
     // Verify the exact native entry in both stages. Never assign a trim variant.
@@ -298,7 +360,7 @@ async function verifySite(prefix) {
   if (recessed) for (const {at:[x,y,z]} of stops)
     assert(route.some(([a,b,c])=>Math.abs(Math.floor(a)-x)+Math.abs(Math.floor(c)-z)===1 &&
       b===y && source.walkable.some(([i,j,k])=>i+ox===Math.floor(a) && j+oy===b && k+oz===Math.floor(c))));
-  const roomId = nursery ? 'front-moss-glass-gallery' : gallery ? 'west-shaded-plant-wing' : winter ? 'rear-stem-winter-growing-nave' : 'potting-workroom';
+  const roomId = alder ? 'low-west-shade-appendix' : nursery ? 'front-moss-glass-gallery' : gallery ? 'west-shaded-plant-wing' : winter ? 'rear-stem-winter-growing-nave' : 'potting-workroom';
   const room = source.rooms.find(r=>r.id===roomId);
   assert(room && route.at(-1).every((v,i)=>v>=room.min[i]+origin[i] && v<room.max[i]+origin[i]));
   for (const [trip,points] of [[report.inward,route],[report.outward,route.toReversed()]]) {
@@ -315,6 +377,11 @@ async function verifySite(prefix) {
       [references[prefix+'report.json'],report.pairPin,references[prefix+'native.json'],report.planSha256,scope,plan.pose]);
     assert.deepEqual([visual.front,visual.inside,authored.exportedVisuals.sha256,authored.exportedVisuals.insideSha256],
       [report.front,report.inside,report.front,report.inside]);
+    if (alder) {
+      assert.equal(visual.returned,report.returnView);
+      assert.equal(authored.exportedVisuals.returnedSha256,report.returnView);
+      assert.equal(references['artifacts/'+report.returnView],report.returnView);
+    }
     for (const digest of [visual.report,visual.pair,visual.nativeSite,visual.front,visual.inside])
       assert.equal(references['artifacts/'+digest],digest);
   }

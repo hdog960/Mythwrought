@@ -1,7 +1,8 @@
+import { previewInitialHill } from './preview-initial-prestige-grade.mjs';
 import { createHash } from 'node:crypto';
 import { createMobSourceRevision } from '../../src/mobs/source-edit-epoch.mjs';
 import { PHYSICAL_MAX_Y } from '../../src/world-height.mjs';
-import { worldKey } from '../../src/voxel.mjs';
+import { BLOCK, baseBlock, worldKey } from '../../src/voxel.mjs';
 import { readVillagePlacementSave } from '../../src/civilization/placement-save-repair.mjs';
 import { allowsNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
@@ -71,7 +72,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       !current() || hash(site) !== siteSha256 || hash(contract) !== placementContractSha256) return refuse('changed-source-or-before');
   const [w,h,d] = contract.dimensions, s = contract.setbacks, [door] = contract.entrances;
   if (contract.entrances.length !== 1 || !door.road || door.facing !== 'north' || door.at[1] !== 1 ||
-      ![0,1].includes(door.at[2]) || !Array.isArray(blueprint.placements) || ![w,h,d].every(v=>inRange(v,128)) ||
+      ![0,1,2].includes(door.at[2]) || !Array.isArray(blueprint.placements) || ![w,h,d].every(v=>inRange(v,128)) ||
       !Number.isSafeInteger(s) || s < 0 || s > 8 || !inRange(contract.foundations.length,maxColumns-7))
     return refuse('unsupported-frontage');
   // A recessed opening may have no authored porch. Only the stock natural landing or
@@ -80,12 +81,16 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   const porch = door.at[2] === 1 && blueprint.walkable.some(([x,y,z])=>x===door.at[0] && y===1 && z===0) &&
     blueprint.placements.some(p=>['floor','foundation'].includes(p.role) && p.occupancy?.kind==='full-cell' &&
       p.at[0]===door.at[0] && p.at[1]===0 && p.at[2]===0);
-  const needsLanding = door.at[2] === 1 && !porch;
+  const deepEntry = door.at[2] === 2;
+  const needsLanding = door.at[2] > 0 && !porch;
+  // A second recess can use only an existing natural, unoccupied outer tread.
+  if (deepEntry && blueprint.placements.some(({at})=>at[0]===door.at[0] && at[2]<2))
+    return refuse('occupied-recess');
   const x0 = cx-Math.floor(w/2), z0 = cz-Math.floor(d/2), pad = radius+s;
   const claimed = claimedColumns(world.base,x0-pad,z0-pad-7,x0+w+pad,z0+d+pad);
   if (!claimed) return refuse('unknown-district');
   const startRanking = performance.now();
-  const columns = new Map(), wet = new Map(), scores = [];
+  const columns = new Map(), wet = new Map(), scores = [], deferred = [];
   const inside = (x,z) => settlementRegionContains(regionX,regionZ,x,z) && settlementBiomeAt(x,z,seed) === site.biome;
   function bearing(x,z) {
     metrics.bearingRequests++;
@@ -121,9 +126,21 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     for(let j=z-s;j<z+d+s;j++) for(let i=x-s;i<x+w+s;i++) if(blocked(i,j)) return false;
     return true;
   }
-  const offsets = [];
+  function outlet(x,z) {
+    const lane = [], u = x+door.at[0];
+    for(let v=z-1;v>=z-7;v--) {
+      const feet = bearing(u,v);
+      if (feet===null || claimed.has(key(u,v)) || lane.length && Math.abs(feet-lane.at(-1)[1])>1) break;
+      lane.push([u,feet,v]);
+    }
+    return lane;
+  }
+  const focus=bounds.exactOrigin;
+  if(focus!==undefined&&(!Array.isArray(focus)||focus.length!==3||!focus.every(Number.isSafeInteger)))
+    return refuse('invalid-exact-origin');
+  const offsets = [], deep = [];
   for(let dz=-radius;dz<=radius;dz++) for(let dx=-radius;dx<=radius;dx++)
-    offsets.push({x:x0+dx,z:z0+dz,dist:dx*dx+dz*dz});
+    if(!focus||focus[0]===x0+dx&&focus[2]===z0+dz)offsets.push({x:x0+dx,z:z0+dz,dist:dx*dx+dz*dz});
   // Rank the existing bounded window by shared, sparse reads of real contacts. A sample can
   // rule a pose out but can never accept one. Leave room for a complete exact placement.
   let order = offsets.sort((a,b)=>a.dist-b.dist);
@@ -134,37 +151,64 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     for (const option of order) {
       const {x,z,dist} = option;
       const samples = [];
+      let edgeDistance = Infinity, edgeFeet;
       for (const [a,b] of contract.foundations) {
         if ((x+a)%pitch || (z+b)%pitch) continue;
         if (columns.size>=limit && !columns.has(key(x+a,z+b))) break;
         const feet = bearing(x+a,z+b);
         if (feet===null) { samples.push(null); break; }
         samples.push(feet);
+        if (deepEntry) {
+          const distance=(a-door.at[0])**2 + b*b;
+          if(distance<edgeDistance){edgeDistance=distance;edgeFeet=feet;}
+        }
       }
       if (samples.includes(null)) continue;
       const min = Math.min(...samples), max = Math.max(...samples);
-      if (max-min > contract.maxFoundationDepth+maxSettlementTerrainCutDepth) continue;
+      if (max-min > contract.maxFoundationDepth+maxSettlementTerrainCutDepth) {
+        // Outside the shallow range, but still within the stock brush depth.
+        if(max-min<=10 && deep.length<12)deep.push(option);
+        continue;
+      }
       const nearest = samples.length ? max-min : 0;
-      ranked.push({...option,priority:Math.sqrt(dist)+12*nearest});
+      // Reuse actual samples, with no new terrain reads. A low entrance on a
+      // large parcel can require far more cuts than a slightly steeper site.
+      // This only orders the queue. Score every contact again on the real lane.
+      let priority=Math.sqrt(dist)+12*nearest;
+      if (deepEntry && samples.length) {
+        const earth=samples.reduce((sum,v)=>sum+(v>edgeFeet?6*(v-edgeFeet):edgeFeet-v),0);
+        priority=Math.sqrt(dist)/4 + nearest*3 + earth*20/samples.length;
+      }
+      ranked.push({...option,priority});
     }
     metrics.sampledColumns = columns.size;
     metrics.sampleSurvivors = ranked.length;
     order = ranked.sort((a,b)=>a.priority-b.priority);
   }
   for(const {x,z,dist} of order) {
-    if (columns.size + contract.foundations.length + 7 + Number(needsLanding) > maxColumns) break;
+    // Adjacent placements share most of their real samples. Charge only new
+    // columns, reserving every possible lane and recess read before probing.
+    const room=maxColumns-columns.size;
+    const laneBudget=7+Number(needsLanding)+Number(deepEntry);
+    if (room<contract.foundations.length+laneBudget) {
+      let needed=0;
+      for(let b=-7;b<laneBudget-7;b++)
+        if (!columns.has(key(x+door.at[0],z+b))) needed++;
+      if (needed>room || contract.foundations.some(([a,b])=>
+        !columns.has(key(x+a,z+b)) && ++needed>room)) continue;
+    }
     if (!clear(x,z,(i,j)=>claimed.has(key(i,j))) ||
         [2,3,4,5].some(offset=>claimed.has(key(x+door.at[0],z-offset)))) continue;
     metrics.poses++;
-    const lane = [], u = x+door.at[0];
-    for(let v=z-1;v>=z-7;v--) {
-      const feet = bearing(u,v);
-      if (feet===null || claimed.has(key(u,v)) || lane.length && Math.abs(feet-lane.at(-1)[1])>1) break;
-      lane.push([u,feet,v]);
-    }
+    const lane = outlet(x,z), u=x+door.at[0];
     if (lane.length<5) { reject('no-straight-outlet'); continue; }
-    const landing = needsLanding ? bearing(u,z) : null;
+    const landing = needsLanding ? bearing(u,z+Number(deepEntry)) : null;
+    const outer = deepEntry ? bearing(u,z) : null;
+    if (deepEntry && (outer===null || Math.abs(outer-lane[0][1])>1)) {
+      reject('no-dry-outer-tread'); continue;
+    }
     if (needsLanding && (landing === null || landing-1>lane[0][1]+1 || landing+2<lane[0][1])) {
+      if (landing!==null) deferred.push({x,z,lane,landing,dist});
       reject('no-dry-door-landing'); continue;
     }
     if (needsLanding && contract.foundations.some(([dx,dz])=>{
@@ -173,7 +217,12 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       const b = columns.get(k);
       return !b || b.water || b.topY+1>Math.min(landing,lane[0][1]+1)+maxSettlementTerrainCutDepth ||
         b.topY+1<Math.max(2,lane[0][1]-2,landing-1)-contract.maxFoundationDepth;
-    })) { reject('known-contact-conflict'); continue; }
+    })) {
+      // Do not spend another column read on the direct path. Later distinguish
+      // shallow height conflicts from a real missing or wet bearing.
+      deferred.push({x,z,lane,landing,dist});
+      reject('known-contact-conflict'); continue;
+    }
     const heights = [];
     for (const [dx,dz] of contract.foundations) {
       const feet = bearing(x+dx,z+dz);
@@ -187,26 +236,55 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     const lowest = Math.max(2,front-2,needsLanding ? landing-1 : 0);
     if (needsLanding && metrics.supported<=3)
       (metrics.supportSamples ??= []).push({x,z,min,max,front,landing,lowest,highest});
+    const priorScores=scores.length;
     for(let y=highest;y>=lowest;y--) {
       if (y-min>contract.maxFoundationDepth || max-y>maxSettlementTerrainCutDepth) continue;
       let cuts=0, fill=0;
       for(const feet of heights) { cuts+=Math.max(0,feet-y); fill+=Math.max(0,y-feet); }
-      if(cuts>maxSettlementFootprintCuts || fill+cuts>contract.maxFoundationCells) continue;
+      if(cuts>maxSettlementFootprintCuts || fill+cuts>contract.maxFoundationCells) {
+        if (deepEntry && (!metrics.leastExcess || cuts<metrics.leastExcess.cuts))
+          metrics.leastExcess={x,y,z,cuts,fill,cutLimit:maxSettlementFootprintCuts};
+        continue;
+      }
       const approach = lane.slice(0,3).map(at=>[...at]), rise=y-front;
+      if(deepEntry && (rise>0 || Math.abs(y+1-outer)>1)) continue;
       if(rise===2 && (cuts || lane[1][1]!==front || lane[2][1]!==front) || rise===1 && lane[1][1]<front) continue;
       if(rise>0) approach[0][1]+=rise;
       if(rise===2) approach[1][1]++;
       const addedLanding = needsLanding && y===landing;
       const cost=cuts*6+fill+(rise>0?150:0)+(addedLanding?12:0)+Math.sqrt(dist);
-      scores.push({x,y,z,cost,lane,approach});
+      scores.push({x,y,z,cost,lane,approach,landing,dist});
       metrics.scored++;
       if(!cuts && rise<=0 && !addedLanding) metrics.naturalEntry=true;
     }
+    if (scores.length===priorScores) deferred.push({x,z,lane,landing,dist});
     if (scores.length>=targetScores && metrics.naturalEntry) break;
   }
   metrics.rankMs = Math.round(performance.now()-startRanking);
   // Scores are hints. Only stock road, walk, support and protection readers can return a proposal.
-  for (const {x,y,z,lane,approach} of scores.sort((a,b)=>a.cost-b.cost).slice(0,Math.min(maxChecks,targetScores))) {
+  const held=new Set(), protectedFills=[];
+  const footing=deepEntry && new Set(contract.foundations.map(([a,b])=>key(a,b)));
+  // A developer can discard previously refused origins in a pinned request.
+  // This can only exclude work. All remaining proposals start from scratch.
+  const avoid=bounds.avoidOrigins??[];
+  if(!Array.isArray(avoid)||avoid.length>maxChecks||
+      !avoid.every(at=>Array.isArray(at)&&at.length===3&&at.every(Number.isSafeInteger)))
+    return refuse('invalid-exclusions');
+  const excluded=new Set(avoid.map(at=>at.join(',')));
+  const skip=(x,y,z)=>Boolean(focus&&focus[1]!==y)||excluded.has([x,y,z].join(','));
+  const queue=scores.filter(row=>!skip(row.x,row.y,row.z)).sort((a,b)=>a.cost-b.cost);
+  if (avoid.length) metrics.excluded=scores.length-queue.length;
+  // After a composed-section failure, take the next cheapest *different*
+  // roof alignment in Z before spending another native stage in that band.
+  const phases=new Set(), phase=({y,z})=>y+','+((z%16+16)%16);
+  for(let n=0;queue.length && n<Math.min(maxChecks,targetScores);n++){
+    const idx=phases.size ? queue.findIndex(row=>!phases.has(phase(row))) : 0;
+    const [option]=queue.splice(Math.max(0,idx),1);
+    const {x,y,z,lane,approach,landing,dist}=option;
+    if (deepEntry && protectedFills.some(([a,b,c])=>b<y && footing.has(key(a-x,c-z)) &&
+        columns.get(key(a,c))?.topY<b)) {
+      reject('same-protected-fill'); continue;
+    }
     metrics.checks++;
     if (!clear(x,z,(i,j)=>reservedAt(i,y,j)) || lane.some(at=>endpointConflict(world,site,at,false,reservedAt))) {
       reject('protected-parcel-or-approach'); continue;
@@ -226,6 +304,12 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     const fit=prepareHillsideReceiver({world,site,catalog,blueprint,canonicalId,pose,approach,reservedAt,deferredRoad:road,prestige:true});
     if(!fit.ok) {
       reject(fit.reason);
+      if (deepEntry && fit.reason==='protected-fill' && fit.at) protectedFills.push(fit.at);
+      if (['foundation-depth','foundation-budget','surface-rise','hillside-cut-budget','unsupported-floor'].includes(fit.reason) &&
+          !held.has(key(x,z))) {
+        held.add(key(x,z));
+        deferred.push({x,z,lane,landing,dist});
+      }
       metrics.firstRefusal ??= {pose,approach,at:fit.at,reason:fit.reason,protection:fit.protection};
       continue;
     }
@@ -235,13 +319,126 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       original:{canonicalId,sourceVersion}, pose, road, approach };
     const started = performance.now();
     const result = await preparePrestigeSettlement({world, storage, site, catalog, proposal, reservedAt, buildHearthsDoorSuccessor});
-    metrics.receiverMs = Math.round(performance.now()-started);
+    metrics.receiverMs = (metrics.receiverMs??0) + Math.round(performance.now()-started);
     if (!current() || hash(site)!==siteSha256 || hash(contract)!==placementContractSha256)
       return refuse('stale-frontage');
-    if (!result.ok || !result.placement || !result.paving)
-      return { ...refuse(result.state ?? 'missing-initial-pair'), proposal, at:result.at, protection:result.protection };
+    if (!result.ok || !result.placement || !result.paving) {
+      const failure={...refuse(result.state ?? 'missing-initial-pair'),proposal,at:result.at,
+        protection:result.protection,reason:result.reason,sectionKey:result.sectionKey,pack3Budget:result.pack3Budget};
+      if(result.state!=='prestige-stock-refusal') return failure;
+      // Only a layout refusal on the unchanged primary may advance to the next
+      // independent fit. Never retry a stale input, owner error or failed journal.
+      if (deepEntry && result.sectionKey) phases.add(phase(option));
+      (metrics.stockRefusals??=[]).push({pose,reason:result.reason,sectionKey:result.sectionKey,pack3Budget:result.pack3Budget});
+      if(metrics.stockRefusals.length>=3 || metrics.checks>=Math.min(scores.length,maxChecks,targetScores)) return failure;
+      continue;
+    }
     const {planBytes, planSha256, placement, paving} = result;
     return {ok:true, metrics, planSha256, pair:{scope:proposal.scope, proposal, planBytes, placement, paving}};
+  }
+  // A hill preview is unsigned and never an accepted stage pair. Do not
+  // increase the receiver check budget or disturb successful shallow plans.
+  const limit=Math.min(3,maxChecks-metrics.checks);
+  if (limit>0 && (deferred.length||deep.length) && s===1 && w<=96 && d<=96 && h<=64) {
+    const started=performance.now(), attempts=[], blocked=[], shortlist=[];
+    for(const {x,z,dist} of deep) {
+      if(columns.size+8>maxColumns)break;
+      if(!clear(x,z,(a,b)=>claimed.has(key(a,b))))continue;
+      const lane=outlet(x,z);
+      if(lane.length<5)continue;
+      const landing=bearing(x+door.at[0],z+Number(deepEntry));
+      if(landing!==null)deferred.push({x,z,lane,landing,dist});
+    }
+    const brush=metrics.brush={attempts,blocked,deepSamples:deep.length,deferred:deferred.length,missing:0,tooSteep:0,partialChecks:0,inspected:0};
+    // Work only in the already visited window. Rank by the actual cached
+    // contacts, then try at most twelve incomplete masks within the same read cap.
+    // Non-contact cells still face full platform protection and clearance in
+    // the brush. They are not structural contacts for sampling or ranking.
+    for (const option of deferred) {
+      const {x,z,lane,dist}=option, front=lane[0][1];
+      let low=front, high=front, samples=0, total=0;
+      if(contract.foundations.some(([i,j])=>{
+        const b=columns.get(key(x+i,z+j));
+        if(b===undefined)return false;
+        if(!b||b.water)return true;
+        const feet=b.topY+1;
+        low=Math.min(low,feet);high=Math.max(high,feet);
+        total+=feet;samples++;return false;
+      })){brush.missing++;continue;}
+      if(!samples||high-low>10||high-front>3){brush.tooSteep++;continue;}
+      // At a boundary, the protected face next to a necessary fill is often
+      // outside the biome. Prefer room on all sides, but let stock decide.
+      const edge=Number(![x-2,x+w+1].every(i=>[z-2,z+d+1].every(j=>inside(i,j))));
+      shortlist.push({...option,samples,edge,cost:(high-total/samples)*100+Math.sqrt(dist)});
+    }
+    brush.shortlist=shortlist.length;
+    if(revision()!==epoch)return refuse('stale-frontage');
+    const stable=()=>current() && hash(site)===siteSha256 && hash(blueprint)===sourceVersion &&
+      hash(catalog.get(canonicalId)?.placement)===placementContractSha256;
+    const byPriority=(a,b)=>a.edge-b.edge||b.samples-a.samples||a.cost-b.cost;
+    for(const option of shortlist.sort(byPriority)) {
+      if (brush.inspected>=maxChecks||attempts.length>=limit) break;
+      if(option.samples<contract.foundations.length) {
+        if(brush.partialChecks>=12)continue;
+        brush.partialChecks++;
+      }
+      brush.inspected++;
+      const {x,z,lane}=option;
+      let y=Math.max(lane[0][1],option.landing??0),low=y;
+      if(contract.foundations.some(([dx,dz])=>{
+        const a=x+dx,c=z+dz;
+        if(columns.size>=maxColumns&&!columns.has(key(a,c)))return true;
+        const feet=bearing(a,c);
+        if(feet===null)return true;
+        y=Math.max(y,feet);low=Math.min(low,feet);return false;
+      })){brush.missing++;continue;}
+      if(skip(x,y,z))continue;
+      if(y<3||y-low>10||y-lane[0][1]>3){brush.tooSteep++;continue;}
+      const pose={origin:[x,y,z],turns:0}, row={pose,anchor:lane.at(-1)};
+      if (revision()!==epoch) return refuse('stale-frontage');
+      let conflict;
+      clear(x,z,(i,j)=>{
+        if (!reservedAt(i,y,j)) {
+          // An immovable legacy feature on the face the stock brush must
+          // clear cannot be repaired by trying a neighboring overlapping pad.
+          if (world.get(i,y,j)!==BLOCK.AIR && world.base.legacyBlockAt(i,y,j)!==baseBlock(i,y,j,seed)) {
+            conflict={reason:'legacy-landmark',at:[i,y,j]};return true;
+          }
+          // Every raised platform column needs a clear original face halo.
+          if(world.get(i,y-1,j)===BLOCK.AIR)for(const [u,v] of [[i-1,j],[i+1,j],[i,j-1],[i,j+1]]) {
+            if(!inside(u,v)){conflict={reason:'outside-biome-fill-neighbor',at:[u,y-1,v]};return true;}
+            if(reservedAt(u,y-1,v)){conflict={reason:'reserved-fill-neighbor',at:[u,y-1,v]};return true;}
+          }
+          return false;
+        }
+        conflict={at:[i,y,j],reason:!inside(i,j)?'outside-region-or-biome':'reserved-parcel'};
+        for (let a=i-1;a<=i+1;a++) for(let c=j-1;c<=j+1;c++) if(water(a,c)) {
+          conflict={at:[i,y,j],reason:'water-or-unknown-halo',column:[a,c]};
+          return true;
+        }
+        return true;
+      });
+      for(const point of lane) conflict??=endpointConflict(world,site,point,false,reservedAt);
+      if (conflict) { blocked.push({...row,conflict}); continue; }
+      if(!stable())return refuse('stale-frontage');
+      attempts.push(row);
+      // Include the whole Snow emitter envelope and each cell's face neighbors.
+      const r=site.biome==='snow'?17:7;
+      const district=claimedColumns(world.base,x-r,z-r-1,x+w+r,z+d+r);
+      if (!district) return refuse('unknown-district');
+      const outcome=previewInitialHill({world,site,source,contract,catalog,blueprint,before,beforeSha256,pose,lane,
+        reservedAt:(a,b,c)=>district.has(key(a,c)) || reservedAt(a,b,c),current:()=>revision()===epoch});
+      metrics.brush.ms=Math.round(performance.now()-started);
+      if (!stable()) return refuse('stale-frontage');
+      if (outcome.ok) {
+        const hillPreview=outcome.proposal;
+        row.proposalSha256=hash(hillPreview);
+        return {...refuse('hill-proposal-needs-independent-review'),hillPreview};
+      }
+      Object.assign(row,outcome);
+    }
+    metrics.brush.ms=Math.round(performance.now()-started);
+    if(!stable())return refuse('stale-frontage');
   }
   return refuse('no-verified-frontage-within-bounds');
 }

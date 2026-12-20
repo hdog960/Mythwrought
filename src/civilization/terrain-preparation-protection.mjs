@@ -159,6 +159,23 @@ export function inspectSnowTreeSourceCell(world, at, id, options) {
     id === undefined ? isOrdinarySolid(material) : material === id);
 }
 
+/** One loose Frostbound surface detail. Never extend the ordinary rock predicate. */
+export function inspectSettlementSnowPowder(world,at,options) {
+  const result=inspectNaturalCell(world,at,'cut',options,id=>id===271);
+  if(!result.ok)return result;
+  const [x,y,z]=at, ground=[x,y-1,z], head=[x,y+1,z];
+  const floor=inspectTerrainPreparationCell(world,ground,'cut',options);
+  if(!floor.ok)return floor;
+  if(![272,276,279].includes(floor.material))return blocked('unverified-powder-floor',ground,floor.material);
+  const clear=inspectTerrainPreparationCell(world,head,'fill',options);
+  if(!clear.ok)return clear;
+  try{
+    if(world.base?.isNaturalSnowPowderAt(x,y,z)===true)
+      return {ok:true,at,material:result.material,ground,cap:floor.material};
+  }catch{/* A stale or authored generation profile is ineligible. */}
+  return blocked('unverified-powder-source',at,result.material);
+}
+
 /** Only complete native two-cell meadow plants are removable through this placement path. */
 export function inspectSettlementVegetation(world, stemAt, options) {
   const stem = inspectNaturalCell(world, stemAt, 'cut', options, id => ordinaryVegetation.has(id));

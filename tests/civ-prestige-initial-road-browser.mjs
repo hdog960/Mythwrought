@@ -12,6 +12,7 @@ import {describeProceduralSettlement} from '../src/civilization/settlement-ident
 import {inspectWalkableSettlementEntrance,verifyPavedVillageConnections} from '../src/civilization/village-connection.mjs';
 import {pavedRoadPosition} from '../src/civilization/village-road.mjs';
 import {BLOCK} from '../src/voxel.mjs';
+import {physicalRegionAt} from '../src/world-height.mjs';
 import {inspectSavedVillageStage} from '../tools/civilization/village-plot-replay.mjs';
 import {recoverScopedSettlementFixture} from './helpers/civ-reviewed-offline-stage.mjs';
 import {walkStockStopBatch,aimStockVoxel} from './helpers/aetherwilds-stock-walk.mjs';
@@ -113,10 +114,13 @@ await new Promise((ok,no)=>server.once('error',no).listen(0,'127.0.0.1',ok));
 const origin='http://127.0.0.1:'+server.address().port;
 const stop=()=>new Promise(ok=>{server.close(ok);server.closeAllConnections();});
 let context,page;
+// Opt-in for local machines with a real GPU. The same sealed application,
+// viewport, inputs and movement deadlines run in both independent launches.
+const nativeGpu = process.env.PRESTIGE_NATIVE_GPU==='1';
 async function launch(){
   context=await chromium.launchPersistentContext(profile,{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,
     headless:true,viewport:{width:932,height:430},isMobile:true,hasTouch:true,
-    args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-crash-reporter']});
+    args:nativeGpu ? ['--enable-gpu','--disable-crash-reporter'] : ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-crash-reporter']});
   page=context.pages()[0]??await context.newPage();
   page.on('pageerror',e=>report.errors.push(e.message));
   page.on('crash',()=>report.errors.push('renderer crashed'));
@@ -132,6 +136,14 @@ async function boot(){
     const t=window.__mythwroughtTest,p=t?.fourBiomeProfile();
     return p?.seed===s.seed&&p.generator===s.generator&&t.ordinarySettlementStatus().saveLease;
   },scope);
+  if(nativeGpu) {
+    const gpu=await page.evaluate(()=>{
+      const gl=document.querySelector('#scene').getContext('webgl2');
+      const info=gl?.getExtension('WEBGL_debug_renderer_info');
+      return info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : 'unknown';
+    });
+    (report.renderers??=[]).push(gpu);
+  }
   if(await page.locator('#closeHelp').isVisible())await page.locator('#closeHelp').tap();
 }
 async function inspect(){
@@ -186,12 +198,73 @@ try{
     return t.flightInfo().resident&&p.onGround&&!p.creative&&Math.hypot(p.x-x,p.z-z)<.06&&Math.abs(p.feet-y)<.025;
   },[x,y,z]);
   await aimStockVoxel(page,threshold.at,1.8);
-  await page.evaluate(()=>new Promise(done=>{
-    let frames=0;
-    const ready=()=>++frames>=12?done():requestAnimationFrame(ready);
-    requestAnimationFrame(ready);
-  }));
-  report.front=sha(await page.screenshot({path:resolve(out,'front.png')}));
+  // Flight readiness covers the player, not every authored section in the
+  // road view. Wait for the actual in-window owners, including the lower
+  // walls beneath the roof. An incomplete exterior must fail with evidence.
+  const owners=new Set();
+  for(const row of original.placements){
+    const cell=physicalRegionAt(...globalAt(row.at));
+    assert(cell);
+    if(Math.abs(cell.cx-Math.floor(x/16))<=2&&Math.abs(cell.cz-Math.floor(z/16))<=2)owners.add(cell.key);
+  }
+  assert(owners.size>0);
+  const exterior=async({keys,road,frames})=>{
+    const t=window.__mythwroughtTest, d=document.querySelector('#scene').dataset;
+    const start=performance.now();
+    let consecutive=0,previous=-1,last,first;
+    for(let i=0;i<480;i++){
+      await new Promise(requestAnimationFrame);
+      const s=t.snapshot(), pose=t.m5ObservedPose(), frame=Number(d.renderedFrames);
+      const missing=keys.filter(k=>!s.chunks.includes(k)), pending=keys.filter(k=>s.pending.includes(k));
+      const faults=t.gpuUploadFaults();
+      const ready=!missing.length&&!pending.length&&!faults.length&&!s.graphics.lost&&s.graphics.shaderReady&&
+        pose.onGround&&!pose.creative&&Math.hypot(pose.x-road[0],pose.z-road[2])<=.18&&Math.abs(pose.feet-road[1])<=.025;
+      last={frame,missing,pending,faults,ready,ms:performance.now()-start};
+      first??=last;
+      if(!ready)consecutive=0;
+      else if(frame>previous)consecutive++;
+      previous=frame;
+      if(consecutive>=frames||last.ms>=16000||faults.length||s.graphics.lost||frames===1)break;
+    }
+    return {first,last,consecutive,ok:consecutive>=frames};
+  };
+  async function takeExterior(name,file){
+    const input={keys:[...owners].sort(),road:route[0]};
+    const capture=report[name+'Residency']={keys:input.keys};
+    capture.before=await page.evaluate(exterior,{...input,frames:4});
+    assert(capture.before.ok,JSON.stringify(capture.before.last));
+    const bytes=await page.screenshot({path:resolve(out,file)});
+    capture.after=await page.evaluate(exterior,{...input,frames:1});
+    assert(capture.after.ok,JSON.stringify(capture.after.last));
+    return sha(bytes);
+  }
+  report.front=await takeExterior('front','front.png');
+  // A large original can span more owners than the renderer keeps at once.
+  // Observe only the existing grounded walk. Never move the player for this.
+  const allKeys=[...new Set(original.placements.map(row=>physicalRegionAt(...globalAt(row.at)).key))].sort();
+  const coverage=page.evaluate(async keys=>{
+    const t=window.__mythwroughtTest, canvas=document.querySelector('#scene');
+    const streak=new Map(), hits=new Map();
+    const start=performance.now();
+    let previous=-1;
+    while(performance.now()-start<205000 && hits.size<keys.length){
+      await new Promise(requestAnimationFrame);
+      const frame=Number(canvas.dataset.renderedFrames);
+      if(frame===previous)continue;
+      previous=frame;
+      const s=t.snapshot(), pose=t.m5ObservedPose();
+      if(s.graphics.lost||t.gpuUploadFaults().length)throw Error('Invalid rendering during approach');
+      for(const k of keys){
+        if(hits.has(k))continue;
+        const ready=s.graphics.shaderReady&&s.chunks.includes(k)&&!s.pending.includes(k);
+        const count=ready?(streak.get(k)??0)+1:0;
+        streak.set(k,count);
+        if(count>=4&&pose.onGround&&!pose.creative)hits.set(k,{key:k,frame,count,x:pose.x,feet:pose.feet,z:pose.z});
+      }
+    }
+    return {keys,hits:[...hits.values()],elapsedMs:performance.now()-start};
+  },allKeys).catch(e=>({error:String(e)}));
+
   for(const [key,points] of [['inward',route],['outward',route.toReversed()]]){
     report[key]=await walkStockStopBatch(page,points,0,210000);
     await progress(key);
@@ -210,8 +283,10 @@ try{
     }
   }
   await aimStockVoxel(page,threshold.at,2);
-  await page.waitForTimeout(800);
-  report.returnView=sha(await page.screenshot({path:resolve(out,'returned.png')}));
+  report.returnView=await takeExterior('return','returned.png');
+  report.ownerCoverage=await coverage;
+  assert(!report.ownerCoverage.error,report.ownerCoverage.error);
+  assert.deepEqual(report.ownerCoverage.hits.map(r=>r.key).sort(),allKeys);
   await page.locator('#menu').tap();
   if(await page.locator('#advancedMenu').getAttribute('open')===null)await page.locator('#advancedMenu summary').first().tap();
   await page.locator('#save').tap();

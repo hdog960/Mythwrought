@@ -106,12 +106,14 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
           !spans.slice(1).some(part => part instanceof Float32Array ? part.buffer === original.buffer :
             part.vertices.buffer === original.buffer || part.indices.buffer === original.buffer) && !packedSources.includes(original.buffer);
         if (exclusive) {
+          // The plan allocates just the index stream and visits the original
+          // packed words in place. A dense copy is charged below only if built.
           const plan = planIndexedTerrainFinalBuffers(parts,compact,
-            (elements, copied) => requireUpperStaging(retainedBytes + elements + copied));
+            elements => requireUpperStaging(retainedBytes + elements));
           const dense = plan.indices.byteLength + plan.vertexCount * vertexBytes;
           if (retainedBytes + dense > UPPER_STAGE_BYTES || dense > UPPER_SECTION_BYTES) {
             const residentCompanions = packedOpaque ? packedOpaque.vertices.byteLength + packedOpaque.indices.byteLength : 0;
-            const styledOpaque = encodeIndexedTerrainStyles(plan, original, { residentCompanions, retainedSourceBytes: retainedBytes });
+            const styledOpaque = encodeIndexedTerrainStyles(plan, original, { residentCompanions, retainedSourceBytes: retainedBytes, allowSeparatePositions: true });
             return {vertices:new Float32Array(),indices:plan.indices,styledOpaque,indexedUpperFittings:true};
           }
           return {vertices:plan.materializeVertices(),indices:plan.indices};

@@ -18,6 +18,26 @@ The ranking cache is local to one unchanged world and source epoch. It retains o
 
 For an empty recess one tile behind the north edge, the selector samples real foundation contacts within the same search budget. It checks the landing separately from the first exterior step. A verified existing porch stays on the original path. A missing porch may use a natural landing or one protected support cell. An adjoining one-block tread still needs independent natural bearing, water clearance and successful stock traversal. The landing and tread share the existing earthwork budget.
 
+### Discover and plan in one process
+
+For an already authenticated, pristine primary, replace the site's two fields `site` and `siteSha256` in the input with `region` (two integers) and `biome`. Retain the original seed, exact six banks and digest, original source, producer and bounds. Pin the resulting file and run the following command. The same pending-intrinsic arguments are supported.
+
+```powershell
+node tools/civilization/prepare-initial-prestige.mjs --discover $regionRequest $requestSha $newTrialDirectory
+```
+
+The tool opens one primary, discovers one ordinary Village, records the bound request and acquisition, and runs the existing native selector in `plan/`. It revalidates discovery after mounting the owners. The summary's time includes acquisition. Every other site and browser profile remains independent.
+
+### Automatic hill preview
+
+The same command keeps shallow placement first. On a height or support refusal it can use the remaining check budget for up to three full stock biome brush plans. This covers turn-zero originals with a one-cell setback, a footprint up to 96 by 96 and a height up to 64. It stays within the input radius and bearing cache budget. It checks up to twelve extra incomplete masks, allows at most three blocks of lift over the front approach and retains the brush limits of ten blocks of support and 4,096 edits.
+
+A Snow obstruction can trigger a read-only cover proposal. Loose powder needs exact emitter provenance, air behind it and an intact winter floor. An overhanging crown needs a verified whole native Snow tree. A protected branch disqualifies the entire tree. Any proposed removals are recorded separately from the additive brush, even on a later terrain refusal. The maximum combined edit count remains 4,096.
+
+Inspect `metrics.brush` in `summary.json` for protected parcels, attempts and elapsed milliseconds. An unsigned `hillPreview` requires dry contacts, additive terrain, clearance, a stock preflight on the projected grade, new paving on original ground, and two-way travel along the projected doorway and road. The original construction image and the natural outlet stay intact. The planner preserves water and its one-block buffer. It refuses secondary cuts and extra treads. The physical check projects the entry floors only. A mounted doorway and installed gameplay still require a separate proof.
+
+`hill-proposal-needs-independent-review` keeps `ok: false`, exits with code 1 and emits no `pair.json`. The hash in the successful brush attempt binds the compact JSON serialization of `hillPreview`. Keep the request and summary together for independent review. A proposal carries no installation rights.
+
 ## Derive a pending Village contract from the frozen original
 
 A reviewed City archive can supply exact source bytes while carrying no Village grant. For a pending turn-zero R1 greenhouse whose frozen source, unmodified placement contract and current selected-service intrinsic report all agree, use the opt-in path below. The ordinary production reader must support the biome and class, the size must have positive Village weight and the exact Alpha source must still be pending.

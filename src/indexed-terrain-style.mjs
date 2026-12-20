@@ -17,15 +17,18 @@ function checkBytes(residentBytes, stagedBytes) {
 
 // Only the first (terrain) span owns this buffer. Copy its style words before
 // packing positions leftward into space whose vertices have already been read.
-export function encodeIndexedTerrainStyles(plan, original, { residentCompanions, retainedSourceBytes }) {
+export function encodeIndexedTerrainStyles(plan, original, { residentCompanions, retainedSourceBytes, allowSeparatePositions = false }) {
   const { indices, vertexCount, visitVertexWords } = plan;
+  const separate = vertexCount * positionFields > original.length;
   if (!vertexCount || !indices.length || original.byteOffset || original.byteLength !== original.buffer.byteLength ||
-      vertexCount * positionFields > original.length) throw new UpperTerrainBudgetExceeded('No exclusive storage for exact indexed terrain styles');
+      (separate && !allowSeparatePositions)) throw new UpperTerrainBudgetExceeded('No exclusive storage for exact indexed terrain styles');
   const positionBytes = vertexCount * positionFields * floatBytes;
   const styleIdBytes = vertexCount * Uint16Array.BYTES_PER_ELEMENT;
   const minimumResident = residentCompanions + positionBytes + styleIdBytes + indices.byteLength;
-  // The retained source already owns the positions, including all its slack.
-  const minimumStaged = retainedSourceBytes + styleIdBytes + indices.byteLength;
+  // An upper section can consist mostly of authored geometry. If its terrain
+  // span is too short, charge a separate exact position buffer before allocating
+  // it. Retain every original source byte in the staging calculation.
+  const minimumStaged = retainedSourceBytes + styleIdBytes + indices.byteLength + (separate ? positionBytes : 0);
   const rowBytes = textureWidth * componentsPerTexel * floatBytes;
   checkBytes(minimumResident + rowBytes, minimumStaged + rowBytes);
   const styleIds = new Uint16Array(vertexCount);
@@ -54,7 +57,7 @@ export function encodeIndexedTerrainStyles(plan, original, { residentCompanions,
   for (const [style, { words, start }] of sources.entries())
     textureWords.set(words.subarray(start, start + styleFields), style * styleWords);
 
-  const positions = original.subarray(0, vertexCount * positionFields);
+  const positions = separate ? new Float32Array(vertexCount * positionFields) : original.subarray(0, vertexCount * positionFields);
   const output = new Uint32Array(positions.buffer, positions.byteOffset, positions.length);
   visitVertexWords((source, offset, vertex) => {
     const target = vertex * positionFields;

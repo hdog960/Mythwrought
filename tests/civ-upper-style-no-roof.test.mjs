@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateUpperSectionGeometry,UPPER_SECTION_BYTES} from '../src/world-height-budget.mjs';
+import {validateUpperSectionGeometry,UPPER_SECTION_BYTES,UPPER_STAGE_BYTES} from '../src/world-height-budget.mjs';
 import {planIndexedTerrainFinalBuffers} from '../src/indexed-terrain-geometry.mjs';
 import {encodeIndexedTerrainStyles} from '../src/indexed-terrain-style.mjs';
 
@@ -38,4 +38,46 @@ test('ordinary Pack 3 triangles count toward the full upper draw and are assembl
  const small=composeTerrainMesh(triangle,roof,fittings,null,0,0,1);
  assert.equal(small.vertices.length,2*triangle.length+roofVertices.length);
  assert.equal(calls,2);
+});
+
+test('an upper roof can own exact positions when the terrain span is empty, within both byte limits',()=>{
+ const empty=new Float32Array(), source=triangles(10000);
+ for(let i=0;i<source.length;i+=9){source[i]=i/9;source[i+1]=-0;}
+ const saved=new Uint32Array(source.slice().buffer);
+ const roof={size:()=>1,chunkNeedsIndex:()=>true,chunkMesh:()=>source};
+ const mesh=composeTerrainMesh(empty,roof,new Float32Array(),null,0,0,1,null,null,{reuseSurfaceSource:true});
+ const style=mesh.styledOpaque;
+ assert.equal(style.indices,mesh.indices);
+ assert.equal(style.indices.length,source.length/9);
+ assert.notEqual(style.positions.buffer,source.buffer);
+ const pos=new Uint32Array(style.positions.buffer),tex=new Uint32Array(style.texels.buffer);
+ for(const [i,j] of style.indices.entries())for(let k=0;k<9;k++)
+   assert.equal(k<3?pos[3*j+k]:tex[8*style.styleIds[j]+k-3],saved[i*9+k]);
+ assert.deepEqual(new Uint32Array(source.buffer),saved);
+ assert.equal(validateUpperSectionGeometry(mesh.vertices,empty,mesh.indices,null,null,false,style),style.geometryBytes);
+ const plan=planIndexedTerrainFinalBuffers([empty,source],null,()=>{});
+ const limits={residentCompanions:0,retainedSourceBytes:UPPER_STAGE_BYTES-style.geometryBytes};
+ assert.throws(()=>encodeIndexedTerrainStyles(plan,empty,limits),/exclusive storage/);
+ limits.allowSeparatePositions=true;
+ assert.equal(encodeIndexedTerrainStyles(plan,empty,limits).geometryBytes,style.geometryBytes);
+ assert.throws(()=>encodeIndexedTerrainStyles(plan,empty,{...limits,retainedSourceBytes:limits.retainedSourceBytes+1}),/staging budget/);
+ assert.throws(()=>encodeIndexedTerrainStyles(plan,empty,{...limits,residentCompanions:UPPER_SECTION_BYTES-style.geometryBytes+1}),/864 KiB/);
+});
+
+test('packed upper suffix is charged once when the encoder reads it by reference',()=>{
+ // Synthetic attributes, byte lengths from Alderglass sky:-121,217,0.
+ const original=triangles(1172), packed={vertices:new Float32Array(828000/4),indices:new Uint16Array(193200/2)};
+ for(let i=0;i<packed.vertices.length;i+=9)packed.vertices[i]=i/9+.125;
+ for(let i=0;i<packed.indices.length;i++)packed.indices[i]=i%(packed.vertices.length/9);
+ const saved=packed.vertices.slice(), empty=new Float32Array();
+ const roof={chunkNeedsIndex:()=>true,compactChunkMesh:()=>packed};
+ const retained=original.byteLength+packed.vertices.byteLength+packed.indices.byteLength;
+ const mesh=composeTerrainMesh(original,roof,empty,null,-121,217,1,null,null,{reuseSurfaceSource:true});
+ const style=mesh.styledOpaque;
+ assert.equal(retained+mesh.indices.byteLength+packed.vertices.byteLength,2176008);
+ assert.ok(retained+style.geometryBytes<=UPPER_STAGE_BYTES);
+ assert.ok(style.geometryBytes<=UPPER_SECTION_BYTES);
+ assert.deepEqual(packed.vertices,saved);
+ for(const [i,j] of packed.indices.entries())
+   assert.equal(style.positions[3*mesh.indices[original.length/9+i]],saved[9*j]);
 });

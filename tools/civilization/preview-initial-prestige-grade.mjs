@@ -1,0 +1,184 @@
+// Initial empty Village fallback. Only read the verified construction image.
+// No storage writes, approval, materialized building or stage.
+import { inspectInitialSnowCover, snowCoverMaterial } from './initial-prestige-snow-cover.mjs';
+import { BLOCK, collides } from '../../src/voxel.mjs';
+import { isCandidateGeologyMaterial } from '../../src/living-underworld/protected-entrance-envelope.mjs';
+import { mountainV8Material } from '../../src/manual-biomes/mountain-v8-materials.mjs';
+import { planPrestigeHillBrush } from '../../src/civilization/prestige-hill-brush.mjs';
+import { inspectTerrainPreparationCell } from '../../src/civilization/terrain-preparation-protection.mjs';
+import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
+import { draftVillagePlacementStorage } from '../../src/civilization/placement-save-repair.mjs';
+import { prepareHillsideReceiver } from '../../src/civilization/settlement-hillside.mjs';
+import { readSettlementPlotBearing } from '../../src/civilization/site-discovery.mjs';
+import { prepareVillageRoad } from '../../src/civilization/village-road.mjs';
+import { inspectWalkableSettlementEntrance, verifyPavedVillageConnections } from '../../src/civilization/village-connection.mjs';
+import { endpointConflict, pavingProtection } from '../../src/civilization/prestige-road-detour.mjs';
+
+// Same distinction as openPrestigeHillComposed. The stock brush clips a
+// positively protected fringe column, never a platform or an unknown read.
+const protectedReasons=new Set(['reserved','generated-cave','authored-cave','underworld-route','district-feature',
+  'legacy-landmark','settlement-protection','saved-edit','pack2-cell','pack2-state','authored-terrain','manual14-cell',
+  'pack3-cell','pack5-cell','manual14-bearing','pack5-bearing','dungeon-construction']);
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const fail=(reason,at,detail)=>({ok:false,reason,at,detail});
+const key=at=>at.join(',');
+function overlay(world, additions, paving=new Map(), before) {
+  // Expose only stock read ports to the physical and placement checks.
+  const view={base:world.base,seed:world.seed,edits:world.edits,pack2Cells:world.pack2Cells,
+    get:(...at)=>paving.get(key(at))?.id??additions.get(key(at))??world.get(...at),
+    getPack2State:(...at)=>paving.get(key(at))??world.getPack2State(...at)};
+  for(const k of ['rotationAt','ownsForgottenDepthsConstructionCell','stagedNonblockCollision'])
+    if(typeof world[k]==='function')view[k]=world[k].bind(world);
+  view.forgottenDepthsSource=world.forgottenDepthsSource;
+  if(before) {
+    // The protected-cell inspector binds Manual 1–4 to its exact world.
+    // Open the verified empty banks on this view. No borrowed owner or writer.
+    const {getItem}=draftVillagePlacementStorage(world.seed,before);
+    const deny=()=>{throw Error('read-only hill projection');};
+    mountSettlementConstruction(view,{getItem,setItem:deny,removeItem:deny},{includePack3:true,allowCompactPack1:true});
+  } else {
+    for(const k of ['manual14Layer','manual14Collision','pack3Runtime','pack5Layer','pack5Collision'])
+      Object.defineProperty(view,k,{get:()=>world[k]});
+  }
+  return Object.freeze(view);
+}
+
+export function previewInitialHill({world,site,source,contract,catalog,blueprint,before,beforeSha256,pose,lane,reservedAt,current}) {
+  const [x,y,z]=pose.origin,[w,h,d]=contract.dimensions, door=contract.entrances[0];
+  const scope={site:site.id,seed:world.seed,generator:world.base.generationProfile.generator,beforeSha256};
+  const footprint={min:[x,z],max:[x+w,z+d]}, padY=y-1;
+  if (!current() || !verifyPavedVillageConnections(world,[lane]).ok) return fail('blocked-natural-lane');
+  // The caller protects the surface to physical ceiling. Include the entire
+  // ten-cell support range and the neighboring cells below Y0 as well.
+  const wet=new Map();
+  const blocked=(a,b,c)=>{
+    if(reservedAt(a,b,c)!==false)return true;
+    for(let i=a-1;i<=a+1;i++)for(let j=c-1;j<=c+1;j++) {
+      const k=i+','+j;
+      if(!wet.has(k)) {
+        let water=false;
+        for(let v=padY-11;v<0;v++){
+          const id=world.get(i,v,j);
+          if(!Number.isSafeInteger(id)||id===76||world.getPack2State(i,v,j)?.id===76){water=true;break;}
+        }
+        wet.set(k,water);
+      }
+      if(wet.get(k))return true;
+    }
+    return false;
+  };
+  const inspect=(at,action)=>inspectTerrainPreparationCell(world,at,action,{reservedAt:blocked});
+  let cover;
+  const readCell=(a,b,c)=>{
+    const id=world.get(a,b,c);
+    if(id===76 || world.getPack2State(a,b,c)?.id===76)return {id:76,kind:'water'};
+    if(blocked(a,b,c))return {id,kind:'protected'};
+    if(cover?.removed.has(key([a,b,c])))return {id:BLOCK.AIR,kind:'empty'};
+    if(id===BLOCK.AIR)return {id,kind:'empty'};
+    const rock=isCandidateGeologyMaterial(id)||mountainV8Material(id)?.terrain===true;
+    return {id,kind:rock&&collides(world,a+.5,b+.99,c+.5)?'solid':'protected'};
+  };
+  const plan=()=>planPrestigeHillBrush({scope,biome:site.biome,footprint,padY,clearHeight:h,
+    readCell,current,inspectFill(a,b,c) {
+      const v=inspect([a,b,c],'fill');
+      if(v.ok && v.material===BLOCK.AIR)return 'clear';
+      return protectedReasons.has(v.reason)?'protected':'unverified';
+    }});
+  let brush=plan();
+  if(site.biome==='snow' && brush.reason==='protrusion' && brush.at &&
+     snowCoverMaterial(world.get(...brush.at)) && !blocked(...brush.at)){
+    cover=inspectInitialSnowCover({world,site,before,footprint,padY,clearHeight:h,reservedAt:blocked,current});
+    if(!cover.ok)return fail('snow-cover-refused',brush.at,cover);
+    brush=plan();
+  }
+  if(!brush.ok){
+    let detail;
+    if (brush.at) {
+      const id=world.get(...brush.at);
+      detail={id,blocked:blocked(...brush.at)};
+      if(['unverified-fill','protected-fill'].includes(brush.reason))detail.obstruction=inspect(brush.at,'fill');
+      if(brush.reason==='protrusion')detail.inspection=inspect(brush.at,id===BLOCK.AIR?'fill':'cut');
+    }
+    return {...fail(brush.reason,brush.at,detail),snowCover:cover?.record};
+  }
+  if(!brush.edits.length)return fail('empty-hill');
+  const additions=new Map(cover?.removed);
+  if(additions.size+brush.edits.length>brush.work.maxEdits)return fail('local-edit-budget');
+  for(const e of brush.edits){
+    if(additions.has(key(e.at))||world.get(...e.at)!==BLOCK.AIR)return fail('not-original-air',e.at);
+    additions.set(key(e.at),e.state.id);
+  }
+  if(!before||world.manual14Layer?.world!==world||world.manual14Layer.size()!==0||
+     world.pack3Runtime.size()!==0||world.pack5Layer.snapshot().entries.length!==0)
+    return fail('nonempty-or-unverified-owners');
+  const grade=overlay(world,additions,undefined,before);
+  const bearing=(a,c)=>readSettlementPlotBearing(grade,a,c,site.biome);
+  // Only the original natural socket may terminate the new road. Derive the
+  // whole graded course from collision, with no reserved or inferred points.
+  const path=[];
+  for (const [a,,c] of lane) {
+    const b=bearing(a,c);
+    if(!b||b.water)return fail('missing-graded-bearing',[a,c]);
+    const point=[a,b.topY+1,c];
+    const conflict=endpointConflict(world,site,point,false,blocked);
+    if(conflict)return fail(conflict.reason,conflict.at);
+    path.push(point);
+  }
+  if(!same(path.at(-1),lane.at(-1))||additions.has(key([path.at(-1)[0],path.at(-1)[1]-1,path.at(-1)[2]])))
+    return fail('hill-covers-outlet',lane.at(-1));
+  if(!verifyPavedVillageConnections(grade,[path]).ok)return fail('blocked-graded-lane',path);
+  const route=path.slice(2);
+  const road=prepareVillageRoad(grade,{site,routes:[route],retainNaturalApproaches:true,
+    reserved:(a,c)=>{const b=bearing(a,c);return !b||b.water||blocked(a,b.topY,c);}});
+  if(!road?.cells.length||!road.isCurrent())return fail('hill-paving-refused',route);
+  for(const cell of road.cells){
+    if(world.get(...cell.at)!==cell.prior||blocked(...cell.at)||pavingProtection(world,cell.at))
+      return fail('not-original-paving-ground',cell.at);
+  }
+  const paving=new Map(road.cells.map(e=>[key(e.at),e.state]));
+  const paved=overlay(world,additions,paving);
+  if(!verifyPavedVillageConnections(paved,[path]).ok)return fail('blocked-paved-grade',path);
+  const inputApproach=path.slice(0,3);
+  const fit=prepareHillsideReceiver({world:grade,site,catalog,blueprint,canonicalId:source.canonicalId,
+    pose,approach:inputApproach,reservedAt:blocked,deferredRoad:{route,cells:road.cells},prestige:true,preflight:true});
+  if(!fit.ok)return fail(fit.reason,fit.at,fit.protection);
+  const {entrance,terrain,readOnlyPath,recessLanding,derivedApproachFill,groundPlanComplete}=fit.inspection;
+  if(!groundPlanComplete||terrain.cuts.length||terrain.foundation.length||derivedApproachFill?.length||
+    !same(readOnlyPath,inputApproach))return fail('additional-terrain-required',pose.origin);
+  const approach=[...inputApproach],preview=new Map(additions);
+  const u=entrance.at[0];
+  // Project only exact full authored floor cells for the doorway walk. A
+  // vacant recessed lip can use one protected stone above verified grade.
+  if (door.at[2]===2) {
+    const outer=bearing(u,z);
+    if(!outer||outer.water || additions.has(key([u,outer.topY,z])) ||
+       !same(readSettlementPlotBearing(world,u,z,site.biome),outer)) return fail('changed-outer-tread',[u,z]);
+    approach.unshift([u,outer.topY+1,z]);
+  }
+  const lipZ=z+Number(door.at[2]===2);
+  for(let v=lipZ;v<=entrance.at[2]+1;v++) {
+    const at=[u,y,v],local=[u-x,0,v-z],feet=[local[0],1,local[2]];
+    const floor=blueprint.placements.find(c=>same(c.at,local));
+    if (floor) {
+      if(!['foundation','floor'].includes(floor.role)||floor.occupancy?.kind!=='full-cell'||
+        !['live:stone','live:wood'].includes(floor.asset)||!blueprint.walkable.some(q=>same(q,feet)))
+        return fail('unsupported-authored-entry',at);
+      preview.set(key(at),floor.asset==='live:stone'?BLOCK.STONE:BLOCK.WOOD);
+    } else {
+      if(v!==lipZ||![1,2].includes(door.at[2])||recessLanding?.kind!=='one-block'||
+         !same(recessLanding.rows,[{x:u,z:v,fromY:y,toYExclusive:y+1}])||!inspect(at,'fill').ok)
+        return fail('unverified-recess',at);
+      preview.set(key(at),BLOCK.STONE);
+    }
+    if(blueprint.placements.some(c=>c.at[0]===local[0]&&c.at[2]===local[2]&&[1,2].includes(c.at[1])))
+      return fail('occupied-authored-entry',at);
+  }
+  if(door.at[2]>0)approach.unshift([u,y+1,lipZ]);
+  const walk=inspectWalkableSettlementEntrance(overlay(world,preview,paving),
+    {plan:{entrances:[entrance]},approaches:[approach]},entrance);
+  if(!walk?.forward.ok||!walk.reverse.ok)return fail('hill-entrance-refused',approach);
+  if(!current())return fail('stale-hill');
+  return {ok:true,proposal:{kind:'initial-prestige-hill-preview-v1',scope,source,pose,brush,snowCover:cover?.record,recessLanding,
+    approach,road:{route,cells:road.cells},walk,checkedContacts:contract.foundations.length,
+    grantsAuthority:false,mounted:false}};
+}

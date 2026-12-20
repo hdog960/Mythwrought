@@ -156,7 +156,7 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
   const [dx, dz] = vector[facing];
   const lip = [threshold[0] + dx, threshold[1], threshold[2] + dz];
   const recessed = local(lip[0], lip[2]);
-  let recessProof;
+  let recessProof, outerTread;
   if (recessed) {
     const porchFloor = [lip[0], lip[1] - 1, lip[2]];
     const hasPorch = blueprint.portals?.some(portal => portal.from === 'outside' &&
@@ -176,8 +176,30 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
       const shaft = [porchFloor, lip, headAt(lip), threshold, headAt(threshold), inside, headAt(inside)];
       const claimed = (blueprint.placements ?? []).map(cell => cell.at)
         .concat((blueprint.footprintReservations ?? []).flatMap(item => item.extraCells));
+      // A second vacant recess column may use only verified existing ground.
+      // The stock approach still starts outside and never supplies this height.
+      if (local(outside[0], outside[2])) {
+        const [a,,b] = outside;
+        if (!prestige || !deferredRoad || reviewedHillFooting || sharedYardEdge ||
+            site.classification !== 'village' || local(a+dx,b+dz) ||
+            !inSettlementSiteRegion(site,a,b) || settlementBiomeAt(a,b,world.seed)!==site.biome ||
+            !blueprint.portals?.some(p=>p.from==='outside' && p.passable===true &&
+              p.opening==='two-high-physical-opening' && same(toWorld(p.at),threshold)) ||
+            claimed.some(at=>!tuple(at) || (toWorld(at)[0]===a && toWorld(at)[2]===b)) ||
+            contract.foundations.some(([i,j])=>{const [u,,v]=toWorld([i,0,j]);return u===a && v===b;}))
+          return fail('unverified-porch',outside);
+        const surface = readSettlementPlotBearing(world,a,b,site.biome);
+        if (!surface || surface.water || Math.abs(surface.topY+1-lip[1])>1)
+          return fail('unverified-outer-tread',outside);
+        outerTread = [a,surface.topY+1,b];
+        const cells = [floorAt(outerTread),outerTread,headAt(outerTread)];
+        if (cells.some((at,i)=>!physicalCellY(at[1]) || reservedAt(...at)!==false ||
+            (i>0 && world.get(...at)!==BLOCK.AIR) ||
+            !inspectTerrainPreparationCell(world,at,i===0?'cut':'fill',{reservedAt,knownEmptyOwners}).ok))
+          return fail('unverified-outer-tread',outerTread);
+      }
       if (!prestige || requestedApproachFill !== undefined || pavedRoute !== undefined ||
-          local(outside[0], outside[2]) || !local(inside[0], inside[2]) ||
+          !local(inside[0], inside[2]) ||
           !blueprint.portals?.some(portal => portal.from === 'outside' && portal.passable === true &&
             same(toWorld(portal.at), threshold)) ||
           !blueprint.walkable?.some(at => same(toWorld(at), inside)) ||
@@ -186,7 +208,8 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
       recessProof = { porchFloor, shaft, authoredFloors: [floorAt(threshold), floorAt(inside)] };
     }
   }
-  let previous = recessed ? lip : threshold;
+  const prefix = outerTread ? [lip,outerTread] : [lip];
+  let previous = recessed ? prefix.at(-1) : threshold;
   const laneColumns = new Set();
   for (const [i, at] of approach.entries()) {
     const column = `${at[0]},${at[2]}`;
@@ -344,7 +367,7 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
     const { porchFloor: put, shaft, authoredFloors } = recessProof;
     const [px, py, pz] = put, support = [px, py - 1, pz];
     const options = { reservedAt, knownEmptyOwners };
-    const originalLane = [lip, ...approach];
+    const originalLane = [...prefix, ...approach];
     // Existing natural ground wins. Otherwise exactly one block may close the
     // recess, with the same protected terrain rules as a first exterior tread.
     const natural = inspectTerrainPreparationCell(world, put, 'cut', options);
@@ -374,7 +397,7 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
     }
     // A recessed opening still has a first exterior step. If the two columns descend
     // by one, compose the existing projections and keep both independently checked rows.
-    if (deferredRoad && composedHillJointRoad === undefined && (!preflight || !conflicts.length) &&
+    if (!outerTread && deferredRoad && composedHillJointRoad === undefined && (!preflight || !conflicts.length) &&
         approach[0][1] === lip[1]-1 && !groundedLane(view,originalLane,threshold)) {
       const tread = derivePrestigeFirstExteriorFooting({ world, view, site, approach, road:deferredRoad,
         inFootprint:local, reservedAt, knownEmptyOwners, cuts });
@@ -458,7 +481,7 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
       }
     }
   }
-  const checkedApproach = recessLanding ? [lip, ...visibleApproach] : visibleApproach;
+  const checkedApproach = recessLanding ? [...prefix, ...visibleApproach] : visibleApproach;
   const ports = exactPorts(view, site, bounds, threshold, checkedApproach, reservedAt, occupied, hillFooting);
   if (deferredRoad === undefined && !prestige) {
     for (const [px, py, pz] of floors.map(toWorld)) {
@@ -529,7 +552,7 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
       record(fail('foundation-budget'), 'placement')) return fail('foundation-budget');
   if (preflight) return conflicts.length ? { ...fail(conflicts[0].reason), inspection: inspected } :
     { ok: true, inspection: inspected };
-  const mountedApproach = recessed ? [lip, ...visibleApproach] : visibleApproach;
+  const mountedApproach = recessed ? [...prefix, ...visibleApproach] : visibleApproach;
   const candidate = Object.freeze({ plan, approaches: [structuredClone(mountedApproach)], approachFill: structuredClone(approachFill ?? []), hillside: true });
   issued.set(candidate, { source: JSON.stringify(blueprint), floorFeet: blueprint.walkable.map(toWorld),
     inputs: { site, catalog, blueprint: structuredClone(blueprint),
@@ -618,6 +641,7 @@ export function applyHillsideReceiver(candidate, world, hillFootingStorage) {
   const fresh = prepareHillsideReceiver({ ...proof.inputs, world, hillFootingStorage });
   if (!fresh.ok || fresh.mode !== 'hillside' ||
       !same(fresh.candidate.plan, candidate.plan) || issued.get(fresh.candidate).cuts !== proof.cuts ||
+      issued.get(fresh.candidate).mountedApproach !== proof.mountedApproach ||
       issued.get(fresh.candidate).volume !== proof.volume ||
       issued.get(fresh.candidate).approachFill !== proof.approachFill ||
       issued.get(fresh.candidate).derivedApproachFill !== proof.derivedApproachFill ||

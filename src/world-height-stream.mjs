@@ -3,6 +3,35 @@ import {runtimeSectionForY,runtimeMeshKey,runtimeSectionBounds,upperOccupancy,UP
 import {UPPER_GPU_OWNERS} from './world-height-budget.mjs';
 import {isWorldAscensionGenerator} from './environment-ground.mjs';
 import {limitCompositionDepthWindow} from './world-ascension/depth-residency.mjs';
+import {createMobSourceRevision} from './mobs/source-edit-epoch.mjs';
+
+// This is a sparse owner index, never a voxel scan. A Pack 5 anchor alone
+// cannot prove its footprint, so preserve the legacy window in those worlds.
+const surfaceByWorld=new WeakMap();
+function constructionAtSurface(world){
+ if(typeof world.get!=='function'||!world.edits?.keys||!world.pack2Cells?.keys||
+    !world.pack3Runtime?.entries||!world.manual14Layer?.entriesInSection||
+    world.pack5Layer&&world.pack5Layer.count?.()!==0)return null;
+ let cache=surfaceByWorld.get(world);
+ if(!cache){
+  cache={read:createMobSourceRevision(world)};
+  surfaceByWorld.set(world,cache);
+ }
+ const revision=cache.read();
+ if(cache.revision!==revision){
+  const occupied=new Set();
+  const mark=([x,y,z])=>{
+   if(runtimeSectionForY(y)===0)occupied.add(runtimeMeshKey(Math.floor(x/16),Math.floor(z/16),0));
+  };
+  for(const cells of [world.edits,world.pack2Cells])
+   for(const id of cells.keys())mark(id.split(',').map(Number));
+  for(const row of world.pack3Runtime.entries())mark(row.at);
+  cache.occupied=occupied;
+  cache.revision=revision;
+ }
+ return c=>cache.occupied.has(runtimeMeshKey(c.cx,c.cz,0))||
+   world.manual14Layer.entriesInSection(c.cx,c.cz,0).length>0;
+}
 export function planHeightStream(world,player,legacy){
  const {x,feet,z}=player;
  const base=world.base??world;
@@ -43,6 +72,26 @@ export function planHeightStream(world,player,legacy){
  for(const c of ground.filter(c=>body.has(runtimeMeshKey(c.cx,c.cz,c.section))))insert(c);
  if(feet<=52)for(const c of ground.filter(c=>Math.max(Math.abs(c.cx-cx),Math.abs(c.cz-cz))<=1))insert(c);
  for(const c of upper)insert(c);
+ // When a mounted roof competes with distant terrain, keep its matching
+ // ground if a free outer slot exists. Preserve all previously selected
+ // construction, the inner 3x3, the body and the upper-owner limits.
+ if(!near&&world.pack3Runtime?.upperOccupied){
+  const tail=ground.filter(c=>!keys.has(runtimeMeshKey(c.cx,c.cz,0)));
+  const slots=25-chosen.length;
+  const underRoof=c=>keys.has(runtimeMeshKey(c.cx,c.cz,1))&&
+    world.pack3Runtime.upperOccupied(runtimeMeshKey(c.cx,c.cz,1));
+  if(tail.length>slots&&ground.some(underRoof)){
+   const occupied=constructionAtSurface(world);
+   if(occupied){
+    const keep=new Set(tail.slice(0,slots).filter(c=>underRoof(c)||occupied(c)));
+    for(const c of tail.slice(slots))if(keep.size<slots&&underRoof(c)&&occupied(c))keep.add(c);
+    // Adjacent ground-only wings need no corresponding upper roof cell.
+    for(const c of tail.slice(slots))if(keep.size<slots&&occupied(c))keep.add(c);
+    for(const c of tail)if(keep.size<slots)keep.add(c);
+    for(const c of tail)if(keep.has(c))insert(c);
+   }
+  }
+ }
  for(const c of ground)insert(c);
  return chosen;
 }

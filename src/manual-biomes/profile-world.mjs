@@ -830,6 +830,18 @@ export class FourRegionWorld extends VoxelWorld{
     if(![cx,cz].every(Number.isSafeInteger))throw Error('Invalid Frostbound source inspection');
     return this.#frostboundForest?.surfaceCandidate(cx,cz);
   }
+  // Confirm the winning source, including any higher priority landmark with
+  // the same material. Only the synchronous outer read omits the detail.
+  isNaturalSnowPowderAt(x,y,z){
+    this.#freshSnowSurvey();
+    if(this.#groveSourceProbe||![x,y,z].every(Number.isSafeInteger)||
+       this.surfaceLandmarkReserved(x,y,z)||this.#frostboundDetails?.(x,y,z)!==271||
+       this.naturalAndLandmarkBlock(x,y,z)!==271)return false;
+    const probe={x,y,z,entered:false,ordinary:false,omitPowder:true};
+    this.#groveSourceProbe=probe;
+    try{return this.naturalAndLandmarkBlock(x,y,z)===BLOCK.AIR&&probe.ordinary;}
+    finally{this.#groveSourceProbe=undefined;}
+  }
   frostboundCanopyNeedles(cx,cz){
     if(!this._environmentTreeChunks)return [];
     const key=cx+','+cz;
@@ -982,7 +994,8 @@ export class FourRegionWorld extends VoxelWorld{
     return this.#wildsCanopies?.get(x,y,z)??this.#withoutWildsCanopies(x,y,z);
   }
   #withoutWildsCanopies(x,y,z){
-    return this.#frostboundLandmarks?.get(x,y,z)??this.#frostboundDetails?.(x,y,z)??
+    return this.#frostboundLandmarks?.get(x,y,z)??
+      (this.#groveSourceProbe?.omitPowder?undefined:this.#frostboundDetails?.(x,y,z))??
       this.#frostboundLandmarks?.getExpansion?.(x,y,z)??
       this.#wildsLandmarks?.get(x,y,z)??this.#withoutWildsLandmarks(x,y,z);
   }
