@@ -44,3 +44,26 @@ test('outer roof bases use spare ground slots without displacing selected constr
  for(const feet of [2,16,32])assert.deepEqual(planHeightStream(world,{...player,feet},legacy),
   planHeightStream({...world,manual14Layer:null},{...player,feet},legacy));
 });
+
+test('a high road keeps a masonry base under authored upper timber without a roof bridge',()=>{
+ // Sparse owner control at the Slatefield road. No natural voxel query or extra slot.
+ const player={x:6530.5,feet:17,z:14059.5};
+ const legacy=chunkWindow(player.x,player.z).map(c=>({...c,section:0}));
+ const edits=new UpperIndexedMap();
+ for(const x of [407,408])for(const z of [879,880])for(const y of [18,21])
+  edits.set([x*16,y,z*16].join(','),3);
+ const world={get(){throw Error('no voxel reads');},edits,pack2Cells:new UpperIndexedMap(),
+  manual14Layer:{entriesInSection:()=>[],upperOccupied:()=>false},pack5Layer:{count:()=>0}};
+ const read=w=>planHeightStream(w,player,legacy).map(c=>runtimeMeshKey(c.cx,c.cz,c.section));
+ const before=read({...world,manual14Layer:null}),after=read(world);
+ assert.equal(new Set(after).size,25);
+ assert.deepEqual(after.filter(k=>!before.includes(k)),['407,880']);
+ assert.deepEqual(before.filter(k=>!after.includes(k)),['407,876']);
+ assert.deepEqual(after.filter(k=>k.startsWith('sky:')),before.filter(k=>k.startsWith('sky:')));
+ assert.deepEqual(read({...world,pack5Layer:{count:()=>1}}),before);
+ assert.deepEqual(read({...world,pack3Runtime:{}}),before);
+ edits.set('6512,17,14016',3);
+ markMobSourceMutation(world);
+ // A newly built cell in the competing outer slot must survive the next plan.
+ assert(read(world).includes('407,876'));
+});

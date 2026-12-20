@@ -10,7 +10,7 @@ import {createMobSourceRevision} from './mobs/source-edit-epoch.mjs';
 const surfaceByWorld=new WeakMap();
 function constructionAtSurface(world){
  if(typeof world.get!=='function'||!world.edits?.keys||!world.pack2Cells?.keys||
-    !world.pack3Runtime?.entries||!world.manual14Layer?.entriesInSection||
+    (world.pack3Runtime!=null&&typeof world.pack3Runtime.entries!=='function')||!world.manual14Layer?.entriesInSection||
     world.pack5Layer&&world.pack5Layer.count?.()!==0)return null;
  let cache=surfaceByWorld.get(world);
  if(!cache){
@@ -25,7 +25,7 @@ function constructionAtSurface(world){
   };
   for(const cells of [world.edits,world.pack2Cells])
    for(const id of cells.keys())mark(id.split(',').map(Number));
-  for(const row of world.pack3Runtime.entries())mark(row.at);
+  for(const row of world.pack3Runtime?.entries()??[])mark(row.at);
   cache.occupied=occupied;
   cache.revision=revision;
  }
@@ -75,11 +75,17 @@ export function planHeightStream(world,player,legacy){
  // When a mounted roof competes with distant terrain, keep its matching
  // ground if a free outer slot exists. Preserve all previously selected
  // construction, the inner 3x3, the body and the upper-owner limits.
- if(!near&&world.pack3Runtime?.upperOccupied){
+ if(!natural){
   const tail=ground.filter(c=>!keys.has(runtimeMeshKey(c.cx,c.cz,0)));
   const slots=25-chosen.length;
-  const underRoof=c=>keys.has(runtimeMeshKey(c.cx,c.cz,1))&&
-    world.pack3Runtime.upperOccupied(runtimeMeshKey(c.cx,c.cz,1));
+  // Near a high landing the first upper section can contain ordinary
+  // stone, timber or glazing, even in worlds with no Pack 3 roof. Only
+  // authored owners already selected above can reprioritize the ground.
+  const underRoof=c=>{
+   const k=runtimeMeshKey(c.cx,c.cz,1);
+   return keys.has(k)&&((!near&&world.pack3Runtime?.upperOccupied?.(k))||
+     world.edits?.upperOccupied?.(k)||world.manual14Layer?.upperOccupied?.(k));
+  };
   if(tail.length>slots&&ground.some(underRoof)){
    const occupied=constructionAtSurface(world);
    if(occupied){

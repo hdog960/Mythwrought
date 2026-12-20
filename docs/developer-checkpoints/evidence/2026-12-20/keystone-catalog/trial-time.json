@@ -1,0 +1,289 @@
+{
+  "firstObservedPrompt": "2026-12-20T15:30:51.247Z",
+  "canonical": "f2a133f6c6282a2e43e53b4287384f479dd3d646",
+  "candidate": "76e20e79dfa48d71bc9ff9bcbd7859549a117cda",
+  "discovery": [
+    {
+      "started": "2026-12-20T15:32:51.732Z",
+      "seed": 1417612859,
+      "ms": 9851,
+      "refusals": [
+        {
+          "at": [
+            2,
+            1
+          ],
+          "refusal": {
+            "site": "civ:surface-v1:1417612859:2:1",
+            "biome": "mountain",
+            "reason": "excess-relief",
+            "minY": 6,
+            "maxY": 22,
+            "maximumRelief": 8
+          },
+          "observed": null
+        },
+        {
+          "at": [
+            -2,
+            -2
+          ],
+          "refusal": {
+            "site": "civ:surface-v1:1417612859:-2:-2",
+            "biome": "mountain",
+            "reason": "excess-relief",
+            "minY": 5,
+            "maxY": 17,
+            "maximumRelief": 8
+          },
+          "observed": null
+        },
+        {
+          "at": [
+            -1,
+            -2
+          ],
+          "refusal": {
+            "site": "civ:surface-v1:1417612859:-1:-2",
+            "biome": "mountain",
+            "reason": "excess-relief",
+            "minY": 6,
+            "maxY": 77,
+            "maximumRelief": 8
+          },
+          "observed": null
+        }
+      ]
+    },
+    {
+      "started": "2026-12-20T15:32:51.732Z",
+      "seed": 2131249359,
+      "ms": 20811,
+      "refusals": [
+        {
+          "at": [
+            1,
+            -1
+          ],
+          "refusal": {
+            "site": "civ:surface-v1:2131249359:1:-1",
+            "biome": "mountain",
+            "reason": "excess-relief",
+            "minY": 2,
+            "maxY": 17,
+            "maximumRelief": 8
+          },
+          "observed": null
+        },
+        {
+          "at": [
+            1,
+            0
+          ],
+          "refusal": {
+            "site": "civ:surface-v1:2131249359:1:0",
+            "biome": "mountain",
+            "reason": "excess-relief",
+            "minY": 6,
+            "maxY": 16,
+            "maximumRelief": 8
+          },
+          "observed": null
+        },
+        {
+          "at": [
+            -1,
+            0
+          ],
+          "refusal": {
+            "site": "civ:surface-v1:2131249359:-1:0",
+            "biome": "mountain",
+            "reason": "excess-relief",
+            "minY": 5,
+            "maxY": 100,
+            "maximumRelief": 8
+          },
+          "observed": null
+        }
+      ]
+    },
+    {
+      "started": "2026-12-20T15:34:23.253Z",
+      "seed": 1518278573,
+      "ms": 33237,
+      "refusals": [
+        {
+          "at": [
+            -1,
+            1
+          ],
+          "refusal": {
+            "site": "civ:surface-v1:1518278573:-1:1",
+            "biome": "mountain",
+            "reason": "biome-mismatch",
+            "x": -280,
+            "z": 1136,
+            "expectedBiome": "mountain",
+            "actualBiome": "desert"
+          },
+          "observed": null
+        },
+        {
+          "at": [
+            -1,
+            -1
+          ],
+          "refusal": {
+            "site": "civ:surface-v1:1518278573:-1:-1",
+            "biome": "mountain",
+            "reason": "excess-relief",
+            "minY": 3,
+            "maxY": 17,
+            "maximumRelief": 8
+          },
+          "observed": null
+        },
+        {
+          "at": [
+            0,
+            -1
+          ],
+          "refusal": {
+            "site": "civ:surface-v1:1518278573:0:-1",
+            "biome": "mountain",
+            "reason": "excess-relief",
+            "minY": 2,
+            "maxY": 35,
+            "maximumRelief": 8
+          },
+          "observed": null
+        }
+      ]
+    },
+    {
+      "started": "2026-12-20T15:34:23.280Z",
+      "seed": -1828312652,
+      "ms": 13268,
+      "refusals": [
+        {
+          "at": [
+            -1,
+            -1
+          ],
+          "refusal": {
+            "site": "civ:surface-v1:-1828312652:-1:-1",
+            "biome": "mountain",
+            "reason": "excess-relief",
+            "minY": 8,
+            "maxY": 17,
+            "maximumRelief": 8
+          },
+          "observed": null
+        },
+        {
+          "at": [
+            1,
+            0
+          ],
+          "refusal": {
+            "site": "civ:surface-v1:-1828312652:1:0",
+            "biome": "mountain",
+            "reason": "excess-relief",
+            "minY": 2,
+            "maxY": 17,
+            "maximumRelief": 8
+          },
+          "observed": null
+        }
+      ]
+    }
+  ],
+  "trials": [
+    {
+      "name": "Slatefield",
+      "scope": {
+        "site": "civ:surface-v1:167826651:8:18",
+        "seed": 167826651,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        6521,
+        18,
+        14066
+      ],
+      "pair": "021a24c4ae48d5a71f686e7a63cf63a9f5a5a1d0006dd1189c23aaeac732834a",
+      "before": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+      "nativeOriginalMs": 16931,
+      "discoveryIncludedMs": 11134,
+      "previousBrowserMs": 52271,
+      "originalFirstRefusal": "{\"frame\":499,\"missing\":[\"407,880\"],\"pending\":[],\"faults\":[],\"ready\":false,\"ms\":8564.899999976158}",
+      "browser": {
+        "started": "2026-12-20T15:40:45.4964434Z",
+        "ended": "2026-12-20T15:42:10.7545579Z",
+        "elapsedMs": 85258,
+        "exit": 0,
+        "seal": "3808a599428fd7e0757d1b1ef1b974b2880a11cc10941b9cb76a892127b05bae",
+        "pair": "021a24c4ae48d5a71f686e7a63cf63a9f5a5a1d0006dd1189c23aaeac732834a"
+      },
+      "cumulativeMs": {
+        "mounted": 27004.440300000002,
+        "warm": 41378.3868,
+        "inward": 56441.911199999995,
+        "outward": 71285.58870000001,
+        "saved": 72805.744,
+        "cold": 84498.4467
+      },
+      "stepsEachWay": 24,
+      "resident": 8,
+      "settingsSave": "World edits verified and saved",
+      "independentOffline": "ECONNREFUSED"
+    },
+    {
+      "name": "Granitestead",
+      "scope": {
+        "site": "civ:surface-v1:1518278573:-1:0",
+        "seed": 1518278573,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        -295,
+        17,
+        378
+      ],
+      "pair": "02dc41b8429bee5acb730321cb00c9a04866178c53175da971b326f8c972f235",
+      "before": "110bf8cdac4b118a2a842aef81f8f6bda10c10522e098721763b9d8097754c09",
+      "nativeOriginalMs": 48211,
+      "discoveryIncludedMs": 34926,
+      "previousBrowserMs": 128448,
+      "originalFirstRefusal": "{\"frame\":499,\"missing\":[\"-19,25\"],\"pending\":[],\"faults\":[],\"ready\":false,\"ms\":8651.100000023842}",
+      "browser": {
+        "started": "2026-12-20T15:40:56.6962987Z",
+        "ended": "2026-12-20T15:43:48.2930758Z",
+        "elapsedMs": 171597,
+        "exit": 0,
+        "seal": "3808a599428fd7e0757d1b1ef1b974b2880a11cc10941b9cb76a892127b05bae",
+        "pair": "02dc41b8429bee5acb730321cb00c9a04866178c53175da971b326f8c972f235"
+      },
+      "cumulativeMs": {
+        "mounted": 76320.7981,
+        "warm": 108906.40759999999,
+        "inward": 124140.2517,
+        "outward": 138150.3183,
+        "saved": 140706.5502,
+        "cold": 170903.945
+      },
+      "stepsEachWay": 24,
+      "resident": 12,
+      "settingsSave": "World edits verified and saved",
+      "independentOffline": "ECONNREFUSED"
+    }
+  ],
+  "parallelBrowserWallMs": 182797,
+  "browserCommandSumMs": 256855,
+  "ready": "2026-12-20T15:43:53.054Z",
+  "elapsedThroughUnsignedReviewMs": 781807,
+  "collectionMs": 527,
+  "unsignedReviewMs": 1335,
+  "verifiedPublication": null,
+  "underFiveMinutes": false
+}
