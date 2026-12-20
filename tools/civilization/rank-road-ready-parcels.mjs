@@ -22,6 +22,8 @@ const dirs = [[0,-1],[1,0],[0,1],[-1,0]];
 const facings = ['north','east','south','west'];
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const maxApproachStepSamples = 3;
+const maxFoundationRefusalSamples = 3;
+const maxSetbackRefusalSamples = 3;
 const blocked = Symbol('column budget');
 const ownerImage = world => JSON.stringify([world.base.generationProfile,world.save(),world.pack2Snapshot(),
   world.manual14Layer.snapshot(),world.pack5Layer.snapshot(),world.pack3Runtime?.serialize()]);
@@ -69,6 +71,68 @@ export function describeRoadGradeOwnerFact(world, contract, projection, refusal,
 }
 const overlapsRetainedBox=([l,r,t,b], boxes)=>boxes.some(([a,c,d,e])=>l<c&&r>a&&t<e&&b>d);
 
+/** Observe one existing stock footing call. The memo and reservation ports
+ * are invoked in their original order, with no diagnostic terrain lookups. */
+export function screenRoadFooting({ site, contract, projection, turns, socket, reach, offset, memo, pavers, retainedBoxes }, samples) {
+  const { x, z, dx, dy, dz, tx, tz, box } = projection;
+  const origin = [x, 0, z];
+  const isPaved = (px, pz) => pavers.has(px + ',' + pz);
+  if (!samples || (samples.foundation.length >= maxFoundationRefusalSamples &&
+      samples.setback.length >= maxSetbackRefusalSamples))
+    return screenPrestigeFooting(site, contract, origin, turns, memo, isPaved);
+
+  const setbackColumns = (box[1] - box[0]) * (box[3] - box[2]);
+  let column, reads = 0, paverChecks = 0, highest = -Infinity;
+  let contactTopY, lowestContact = Infinity, highestContact = -Infinity;
+  const observedMemo = {
+    column(px, pz) {
+      column = memo.column(px, pz);
+      return column;
+    },
+    read(px, pz) {
+      const bearing = memo.read(px, pz);
+      if (++reads <= setbackColumns) highest = Math.max(highest, bearing.topY);
+      else {
+        contactTopY = bearing.topY;
+        lowestContact = Math.min(lowestContact, contactTopY);
+        highestContact = Math.max(highestContact, contactTopY);
+      }
+      return bearing;
+    },
+  };
+  const result = screenPrestigeFooting(site, contract, origin, turns, observedMemo, (px, pz) => {
+    paverChecks++;
+    return isPaved(px, pz);
+  });
+  const foundation = result.reason === 'foundation-depth' || result.reason === 'surface-rise';
+  if (!foundation && result.reason !== 'no-bearing' && result.reason !== 'plot-surface') return result;
+  const collection = foundation ? samples.foundation : samples.setback;
+  const limit = foundation ? maxFoundationRefusalSamples : maxSetbackRefusalSamples;
+  if (collection.length >= limit) return result;
+
+  const baseY = foundation ? highest + 1 : null;
+  const facing = facings[dirs.findIndex(([ax, az]) => ax === tx && az === tz)];
+  collection.push({
+    origin: [x, baseY, z], turns, reason: result.reason, phase: foundation ? 'foundation' : 'setback',
+    firstRefusedColumn: result.at,
+    ...(foundation ? {
+      contact: { topY: contactTopY, gap: highest - contactTopY,
+        minObservedContactY: lowestContact, maxObservedContactY: highestContact },
+    } : {
+      setbackBearing: column.bearing ? { topY: column.bearing.topY, id: column.bearing.id } : null,
+      compatibleSurface: column.kind,
+    }),
+    setbackBox: box, observedSetbackColumns: Math.min(reads, setbackColumns),
+    authoredRoadEntrance: { at: [x + dx, baseY === null ? null : baseY + dy, z + dz], facing },
+    retainedRoadFeet: socket, reach, lateralOffset: offset,
+    reservations: {
+      paverColumnsChecked: paverChecks, retainedPaverConflict: false,
+      retainedLotOverlap: retainedBoxes?.length ? overlapsRetainedBox(box, retainedBoxes) : null,
+    },
+    routeVerified: false, grantsPlacementAuthority: false,
+  });
+  return result;
+}
 /** Diagnostic only: a verified road socket is a height reference, not a grade or a walk. */
 export function describeFirstRoadFootingRefusal(refusal, {x,z,dx,dy,dz,box}, turns, roadFeet, column) {
   return { reason:refusal.reason, originXZ:[x,z], turns, doorXZ:[x+dx,z+dz], doorOffsetY:dy,
@@ -114,10 +178,10 @@ export function createScopedRoadArchiveRanker(){
   return input=>rankRoadReady(input,memo);
 }
 async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,placement,paving,
-  expectedPlacementSha256,expectedPavingSha256,near,reservedAt,isCurrent=()=>true,maxSockets=12,maxPoses=36,maxResolved=3,maxColumns=1800,includeApproachStepDiagnostics=false,frontageBank=null,allowLateralSpurs=false,includePoseEvidence=false,retainedBoxes=[]},archiveMemo,effectiveSource){
+  expectedPlacementSha256,expectedPavingSha256,near,reservedAt,isCurrent=()=>true,maxSockets=12,maxPoses=36,maxResolved=3,maxColumns=1800,includeApproachStepDiagnostics=false,frontageBank=null,allowLateralSpurs=false,includePoseEvidence=false,captureBearingRefusals=false,retainedBoxes=[]},archiveMemo,effectiveSource){
   const no=(state,detail={})=>({ok:false,state,reviewOnly:true,grantsPlacementAuthority:false,...detail});
   if(!world||!site||!near||!Array.isArray(near)||near.length!==2||!near.every(Number.isSafeInteger)||
-      typeof includePoseEvidence!=='boolean'||typeof includeApproachStepDiagnostics!=='boolean'||typeof allowLateralSpurs!=='boolean'||typeof reservedAt!=='function'||typeof isCurrent!=='function'||!bounded(maxSockets,1,16)||!bounded(maxPoses,1,64)||
+      typeof captureBearingRefusals!=='boolean'||typeof includePoseEvidence!=='boolean'||typeof includeApproachStepDiagnostics!=='boolean'||typeof allowLateralSpurs!=='boolean'||typeof reservedAt!=='function'||typeof isCurrent!=='function'||!bounded(maxSockets,1,16)||!bounded(maxPoses,1,64)||
       !bounded(maxResolved,1,4)||!bounded(maxColumns,1,4096)||typeof placement!=='string'||typeof paving!=='string'||
       placement.length>MAX_VILLAGE_PLACEMENT_STAGE_LENGTH||paving.length>MAX_VILLAGE_PLACEMENT_STAGE_LENGTH) return no('invalid-road-scout-input');
   const scope={seed:world.seed,site:site.id,generator:world.base?.generationProfile?.generator};
@@ -184,6 +248,7 @@ async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,place
   });
   const positive=[], approachStepSamples=[];
   const poseEvidence=includePoseEvidence?[]:null;
+  const bearingRefusals=captureBearingRefusals?{foundation:[],setback:[]}:null;
   let firstFootingRefusal=null, firstUnclassifiedGradeProspect=null;
   const gradeOwnerFacts={overlappingRetainedLots:0,savedEditAtNominalGrade:0,unclassifiedBearing:0};
   let budgetSpent=false, projected=0, resolved=0;
@@ -200,7 +265,8 @@ async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,place
         count('retained-lot-overlap');gradeOwnerFacts.overlappingRetainedLots++;
         continue;
       }
-      const footing=screenPrestigeFooting(site,contract,[x,0,z],turns,memo,(a,b)=>pavers.has(a+','+b));
+      const footing=screenRoadFooting({site,contract,projection:projectedPose,turns,socket,reach,offset,
+        memo,pavers,retainedBoxes},bearingRefusals);
       if(!footing.ok){
         count(footing.reason);
         // screenPrestigeFooting has already memoized this column, including null.
@@ -275,6 +341,7 @@ async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,place
   return {ok:positive.length>0,state:positive.length?'road-and-footing-review-candidate':'no-road-ready-pose-in-bound',
     reviewOnly:true,grantsPlacementAuthority:false,canonicalId,sourceVersion,scope,nativeSiteBasis,expectedPlacementSha256,expectedPavingSha256,
     ...(archiveMemo&&{archiveAuthenticationReused:authentication.reused}),
+    ...(bearingRefusals&&{bearingRefusals}),
     limits:{maxSockets,maxPoses,maxResolved,maxColumns}, counts:{sockets:shortlist.length,projected,screened:results.length,
       nativeResolved:resolved,columnReads,columnBudgetSpent:budgetSpent},refusals,candidates:positive,...(poseEvidence&&{poseEvidence:{kind:'existing-receiver-preflight-only',
       entries:poseEvidence,firstFootingRefusal,firstUnclassifiedGradeProspect,gradeOwnerFacts,unknownWithoutReceiver:projected-poseEvidence.length,incompleteCoverage:true}}),...(bank&&{sharedFrontageFacts:bank.counts}),...(includeApproachStepDiagnostics&&{

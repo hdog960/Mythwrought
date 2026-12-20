@@ -18,6 +18,7 @@ import { createIndexedFoundationScreen, createSettlementBearingTerrainReader, sc
 import { markMobSourceMutation } from '../src/mobs/source-edit-epoch.mjs';
 import { createPlotClearanceCache } from '../src/civilization/village-plot.mjs';
 import { BLOCK } from '../src/voxel.mjs';
+import { screenRoadFooting } from '../tools/civilization/rank-road-ready-parcels.mjs';
 
 const site = { id: 'civ:surface-v1:180:4:-2', biome: 'temperate', classification: 'village' };
 const sourceVersion = 'd'.repeat(64);
@@ -196,6 +197,53 @@ test('indexed bearing refuses impossible rotated Town plots and leaves exact own
   assert.equal(screenIndexedFoundation(relief, contract, x, z, 1), 'foundation-depth');
   assert.equal(screenIndexedFoundation(relief, contract, x, z, 0), undefined);
   assert.equal(screenIndexedFoundation(relief, { ...contract, maxFoundationDepth: 4 }, x, z, 1), 'surface-rise');
+
+  // Feed the existing small bearing index through the exact stock footing
+  // probe. These are synthetic contact and paver observations, not site proof.
+  const projection = { x, z, dx: 1, dy: 1, dz: 1, tx: 1, tz: 0, box: [x-1,x+3,z-1,z+4] };
+  const socket = [x+4,11,z+1];
+  const capture = (terrain, chosen, samples, shiftX = 0) => {
+    const calls = [];
+    const [left, right, front, back] = projection.box;
+    const pose = { ...projection, x: x + shiftX, box: [left + shiftX, right + shiftX, front, back] };
+    const bearing = (px, pz) => {
+      if (terrain === lostBearing && px === x - 1 && pz === z + 3) return null;
+      return { topY: terrain.top[(pz-terrain.startZ)*terrain.size+px-terrain.startX], id: 3 };
+    };
+    const memo = {
+      column(px, pz) { calls.push(['column',px,pz]); return { inRegion: true, kind: true, bearing: bearing(px,pz) }; },
+      read(px, pz) { calls.push(['read',px,pz]); return bearing(px,pz); },
+    };
+    const output = screenRoadFooting({ site: town, contract: chosen, projection: pose, turns: 1, socket, reach: 3, offset: 0,
+      memo, pavers: new Set([socket[0]+','+socket[2]]), retainedBoxes: [[x+4,x+5,z,z+1]] }, samples);
+    return { output, calls };
+  };
+  const disabled = capture(relief, contract);
+  const samples = { foundation: [], setback: [] };
+  for (const shift of [-2, -1, 0]) capture(lostBearing, contract, samples, shift);
+  assert.deepEqual(samples.setback.map(sample => sample.origin), [[x-2,null,z],[x-1,null,z],[x,null,z]]);
+  assert.ok(samples.setback.every(sample => sample.reason === 'no-bearing' &&
+    sample.authoredRoadEntrance.at[1] === null && !Object.hasOwn(sample, 'contact')));
+  assert.deepEqual(samples.foundation, []);
+
+  const enabled = capture(relief, contract, samples);
+  assert.deepEqual(enabled.calls, disabled.calls);
+  assert.equal(JSON.stringify(enabled.output), JSON.stringify(disabled.output));
+  assert.deepEqual(disabled.output, { reason: 'foundation-depth', at: [x+1,z], gap: 4 });
+  assert.deepEqual(samples.foundation[0], {
+    origin: [x,11,z], turns: 1, reason: 'foundation-depth', phase: 'foundation',
+    firstRefusedColumn: [x+1,z], contact: { topY: 6, gap: 4, minObservedContactY: 6, maxObservedContactY: 6 },
+    setbackBox: projection.box, observedSetbackColumns: 20,
+    authoredRoadEntrance: { at: [x+1,12,z+1], facing: 'east' }, retainedRoadFeet: socket, reach: 3, lateralOffset: 0,
+    reservations: { paverColumnsChecked: 20, retainedPaverConflict: false, retainedLotOverlap: false },
+    routeVerified: false, grantsPlacementAuthority: false,
+  });
+  capture(relief, { ...contract, maxFoundationDepth: 4 }, samples);
+  assert.equal(samples.foundation[1].reason, 'surface-rise');
+  assert.deepEqual(samples.foundation[1].contact, { topY: 10, gap: 0, minObservedContactY: 6, maxObservedContactY: 10 });
+  capture(relief, contract, samples);
+  assert.deepEqual(capture(relief, contract, samples), disabled);
+  assert.deepEqual([samples.foundation.length, samples.setback.length], [3, 3]);
   const screen = createIndexedFoundationScreen(relief);
   const deeper = { ...contract, maxFoundationDepth: 4 };
   for (let attempt = 0; attempt < 2; attempt++) {

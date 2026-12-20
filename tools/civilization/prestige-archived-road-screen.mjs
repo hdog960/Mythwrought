@@ -21,8 +21,9 @@ export function createArchivedRoadScreen({ root, catalog, isCurrent = () => true
   async function runOnArchive(candidates, pose, shared) {
     const refuse = reason => candidates.map(()=>({ verdict: 'refused', reason }));
     const { archive, archiveSha256, expectedPlacementSha256, expectedPavingSha256, site, near, bounds = {},
-      includeApproachStepDiagnostics = false, allowLateralSpurs = false, includePoseEvidence = false } = pose ?? {};
+      includeApproachStepDiagnostics = false, allowLateralSpurs = false, includePoseEvidence = false, captureBearingRefusals = false } = pose ?? {};
     if (typeof allowLateralSpurs !== 'boolean') return refuse('invalid-lateral-spur-option');
+    if (typeof captureBearingRefusals !== 'boolean') return refuse('invalid-bearing-refusal-option');
     if (typeof includeApproachStepDiagnostics !== 'boolean') return refuse('invalid-approach-step-diagnostics');
     if (!archive || !digest(archiveSha256) || !digest(expectedPlacementSha256) ||
       !digest(expectedPavingSha256) || !site?.id || !Number.isSafeInteger(site.seed) || !site.generator ||
@@ -58,8 +59,8 @@ export function createArchivedRoadScreen({ root, catalog, isCurrent = () => true
       const result = await rank({ world, site, catalog, frontageBank,
         canonicalId: candidate.canonicalId, sourceVersion: candidate.sourceVersion,
         placement, paving, expectedPlacementSha256, expectedPavingSha256, near, isCurrent,
-        ...(includePoseEvidence && { retainedBoxes: boxes }),
-        maxSockets, maxPoses, maxResolved, maxColumns, includeApproachStepDiagnostics, allowLateralSpurs, includePoseEvidence,
+        ...((includePoseEvidence || captureBearingRefusals) && { retainedBoxes: boxes }),
+        maxSockets, maxPoses, maxResolved, maxColumns, includeApproachStepDiagnostics, allowLateralSpurs, includePoseEvidence, captureBearingRefusals,
         reservedAt: (x,y,z) => Boolean(settlementCellProtected(world,x,y,z) || world.getPack2State(x,y,z) ||
           boxes.some(([a,b,c,d]) => x>=a && x<b && z>=c && z<d)) });
       assert.equal(ownerImage(world), before, 'Advisory must not write live owners');
