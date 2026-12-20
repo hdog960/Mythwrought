@@ -14,7 +14,7 @@ import { createPrestigeRoadPlanner } from '../../src/civilization/prestige-road-
 import { prepareHillsideReceiver } from '../../src/civilization/settlement-hillside.mjs';
 import { STEP_HEIGHT } from '../../src/physics.mjs';
 import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from '../../src/civilization/village-road.mjs';
-import { discoverProceduralSettlementSite, proceduralSettlementSites, readSettlementPlotBearing as originalBearing } from '../../src/civilization/site-discovery.mjs';
+import { proceduralSettlementSites, readSettlementPlotBearing as originalBearing } from '../../src/civilization/site-discovery.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
 
 const dirs = [[0,-1],[1,0],[0,1],[-1,0]];
@@ -49,6 +49,18 @@ function doorFor(entry,turns){
   const floors=[[x,z],[d-1-z,x],[w-1-x,d-1-z],[z,w-1-x]];
   const [dx,dz]=floors[turns], travel=dirs[(facings.indexOf(facing)+turns)%4];
   return {dx,dy:y,dz,travel};
+}
+
+/** Diagnostic only: a verified road socket is a height reference, not a grade or a walk. */
+export function describeFirstRoadFootingRefusal(refusal, {x,z,dx,dy,dz,box}, turns, roadFeet, column) {
+  return { reason:refusal.reason, originXZ:[x,z], turns, doorXZ:[x+dx,z+dz], doorOffsetY:dy,
+    setbackBox:[...box], firstRefusedColumn:[...refusal.at], retainedRoadFeet:[...roadFeet],
+    observed:{ inRegion:column.inRegion, compatibleSurfaceClass:column.kind,
+      bearing:column.bearing ? { at:[...refusal.at], topY:column.bearing.topY, id:column.bearing.id,
+        water:column.bearing.water===true } : null,
+      protection:refusal.reason==='plot-reserved'?'retained-paver':
+        refusal.reason==='outside-site-region'?'not-tested':'retained-paver-not-hit; other-protection-untested' },
+    nominalRoadAlignedOriginY:roadFeet[1]-dy, gradeProposal:null, grantsPlacementAuthority:false };
 }
 
 /** Describe a rejected projection; only the terminal uses observed paver shape. */
@@ -145,17 +157,26 @@ async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,place
   });
   const positive=[], approachStepSamples=[];
   const poseEvidence=includePoseEvidence?[]:null;
+  let firstFootingRefusal=null;
   let budgetSpent=false, projected=0, resolved=0;
 
   outer:for(const {feet:socket,distance} of shortlist)for(const turns of contract.orientations)for(const reach of [3,4,5])for(const offset of offsets){
     if(projected>=maxPoses)break outer;
-    const {dx,dy,dz,tx,tz,x,z,outerStep,box}=projection(socket,turns,reach,offset);
+    const projectedPose=projection(socket,turns,reach,offset);
+    const {dx,dy,dz,tx,tz,x,z,outerStep,box}=projectedPose;
     const key=(offset?[x,z,turns,...socket]:[x,z,turns]).join(',');
     if(seen.has(key))continue;
     seen.add(key);projected++;
     try{
       const footing=screenPrestigeFooting(site,contract,[x,0,z],turns,memo,(a,b)=>pavers.has(a+','+b));
-      if(!footing.ok){count(footing.reason);continue;}
+      if(!footing.ok){
+        count(footing.reason);
+        // screenPrestigeFooting has already memoized this column, including null.
+        if(poseEvidence && footing.at && ['outside-site-region','plot-reserved','water','no-bearing','plot-surface'].includes(footing.reason) &&
+           (!firstFootingRefusal || (footing.reason==='no-bearing' && firstFootingRefusal.reason!=='no-bearing')))
+          firstFootingRefusal=describeFirstRoadFootingRefusal(footing,projectedPose,turns,socket,memo.column(...footing.at));
+        continue;
+      }
       const pose={origin:[x,footing.baseY,z],turns},approach=[];
       const [px,pz]=[x+dx,z+dz];
       const steps=offset?reach:reach-1;
@@ -215,7 +236,7 @@ async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,place
     ...(archiveMemo&&{archiveAuthenticationReused:authentication.reused}),
     limits:{maxSockets,maxPoses,maxResolved,maxColumns}, counts:{sockets:shortlist.length,projected,screened:results.length,
       nativeResolved:resolved,columnReads,columnBudgetSpent:budgetSpent},refusals,candidates:positive,...(poseEvidence&&{poseEvidence:{kind:'existing-receiver-preflight-only',
-      entries:poseEvidence,unknownWithoutReceiver:projected-poseEvidence.length,incompleteCoverage:true}}),...(bank&&{sharedFrontageFacts:bank.counts}),...(includeApproachStepDiagnostics&&{
+      entries:poseEvidence,firstFootingRefusal,unknownWithoutReceiver:projected-poseEvidence.length,incompleteCoverage:true}}),...(bank&&{sharedFrontageFacts:bank.counts}),...(includeApproachStepDiagnostics&&{
       approachStepDiagnostics:{kind:'rejected-straight-projection-only',sampleLimit:maxApproachStepSamples,
         unsampled:(refusals['approach-step']??0)-approachStepSamples.length,samples:approachStepSamples}
     })};
@@ -231,6 +252,7 @@ function authenticateRoadArchive({world,site,scope,placement,paving,expectedPlac
   const liveMatches=liveDescriptors.filter(matchesClass);
   const noLiveDescriptor=liveDescriptors.length===0;
   let nativeSite=liveMatches.find(matchesCenter), nativeSiteBasis='live-center';
+  let pristineAlternate=false;
   // The reviewed roads can obscure a formerly valid discovery center. Permit
   // a read-only proof from the SAME already digest-pinned pristine placement
   // before-image when the live region still recognizes the same type, or
@@ -245,9 +267,11 @@ function authenticateRoadArchive({world,site,scope,placement,paving,expectedPlac
         const opened=openM2World(draftVillagePlacementStorage(scope.seed,before),planM2WorldChoice(String(scope.seed)));
         if(opened.source==='primary'&&opened.world.seed===scope.seed&&
            JSON.stringify(opened.world.base.generationProfile)===JSON.stringify(world.base.generationProfile)){
-          const pristine=discoverProceduralSettlementSite(opened.world,rx,rz);
-          if(matchesCenter(pristine)){
-            nativeSite=pristine;
+          const descriptors=[...proceduralSettlementSites(opened.world,rx,rz)];
+          const exact=descriptors.filter(matchesCenter);
+          if(exact.length===1){
+            nativeSite=exact[0];
+            pristineAlternate=nativeSite!==descriptors[0];
             nativeSiteBasis='trusted-pristine-before';
           }
         }
@@ -268,7 +292,8 @@ function authenticateRoadArchive({world,site,scope,placement,paving,expectedPlac
   // With no live descriptor to corroborate identity, authenticate the entire
   // mounted owner state, not just the paver columns, against the pinned pair.
   // Never use this branch to override contradictory live descriptors.
-  if(noLiveDescriptor){
+  // A pristine alternate also requires the entire digest-pinned mounted image.
+  if(noLiveDescriptor||pristineAlternate){
     if(!road.length||!roadStage.plots.length||roadStage.extension||
         roadStage.staged.constructionFence?.some(raw=>raw!==null))
       return no('unverified-developed-road-image');

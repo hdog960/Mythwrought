@@ -32,6 +32,22 @@ node tools/devkit/continuity.mjs checkpoint --session SESSION_ID --expected LAST
 
 The command validates the recorded owner, checks that local history advances the known remote commit, writes the checkpoint, and publishes it with an exact Git lease. The next remote writer sees both the implementation and checkpoint in one branch update. A competing or stale update is refused. Check the returned published HEAD with `node tools/devkit/continuity.mjs status`. Use the GitHub checkpoint for routine Business takeover. When an offline archive is needed, run `node tools/devkit/continuity.mjs handoff --handoff-zip PATH` or add `--handoff-zip PATH` to the milestone command. The ZIP verifies the exact published revision and can be rebuilt from GitHub. GitHub write privileges and the shared procedure govern participants who can invoke Git outside the command.
 
+When the authorized publishing environment prohibits a force-style Git option,
+use the explicit normal fast-forward checkpoint mode:
+
+```sh
+node tools/devkit/continuity.mjs checkpoint --fast-forward-only --session SESSION_ID --expected LAST_REMOTE_HEAD --record milestone.json
+```
+
+This preserves the same owner/checkpoint records, optional ZIP semantics and
+append-only history. It requires Git's `hook run --to-stdin` support and one
+identical fetch/push endpoint for origin. One temporary pre-push guard checks
+the exact old advertised HEAD and the proposed OID used by the same ordinary
+push; the remote then checks that old OID when it updates the ref. An existing
+pre-push hook or a configured `core.hooksPath` is refused before the checkpoint
+commit, not bypassed. If the remote moves or the guard refuses, retain any local
+checkpoint commit and use the existing interrupted-session procedure. This flag
+is for checkpoints only and does not change ownership.
 ## Transfer ownership
 
 1. The outgoing operator publishes its checkpoint and completes or explicitly records in-flight checks and any remaining local changes. It ceases implementation writes and releases to the incoming operator.

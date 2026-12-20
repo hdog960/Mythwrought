@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { closeSync, existsSync, fstatSync, mkdtempSync, openSync, readFileSync, readSync, renameSync, rmdirSync,
+import { closeSync, existsSync, fstatSync, lstatSync, mkdtempSync, openSync, readFileSync, readSync, renameSync, rmdirSync,
   rmSync, writeFileSync, writeSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
@@ -170,7 +171,49 @@ function publishHandoff(revision, destination, record, publish) {
   }
 }
 
-function append(expected, state, action, active, nextOperator, checkpoint = null, handoff = null) {
+function requireUnshadowedPushHook() {
+  // Do not override or skip any site-mandated hook. Unknown custom locations
+  // fail before the continuity commit; use the separately supported policy.
+  const config = spawnSync('git', ['config', '--get-all', 'core.hooksPath'], { encoding: 'utf8' });
+  assert.ok(!config.error && config.status === 1, 'Guarded push refuses configured hook paths');
+  const hook = git('rev-parse', '--git-path', 'hooks/pre-push');
+  try { lstatSync(hook); } catch (error) { if (error.code === 'ENOENT') return; throw error; }
+  throw Error('Guarded push refuses to shadow an existing pre-push hook');
+}
+
+function guardedFastForward(expected, publishedHead) {
+  requireUnshadowedPushHook();
+  assert.ok(sha(expected) && sha(publishedHead));
+  const directory = mkdtempSync(join(tmpdir(), 'mythwrought-continuity-push-'));
+  const hook = join(directory, 'pre-push'), probe = join(directory, 'probe');
+  const path = process.platform === 'win32' ? directory.replaceAll('\\', '/') : directory;
+  const config = ['-c', 'core.hooksPath=' + path];
+  try {
+    // Git's advertised old OID is the same one the receive transaction will
+    // compare under its ref lock. Protect even stale ancestor advertisements.
+    writeFileSync(hook, [
+      '#!/bin/sh',
+      'reject() { echo "Guarded checkpoint rejected unexpected advertised ref or OID" >&2; exit 1; }',
+      '[ "$1" = origin ] || reject',
+      'IFS=" " read -r local_ref local_oid remote_ref remote_oid || reject',
+      '[ "$local_oid" = "' + publishedHead + '" ] && [ "$remote_ref" = "' + ref + '" ] && [ "$remote_oid" = "' + expected + '" ] || reject',
+      'if IFS= read -r another || [ -n "$another" ]; then reject; fi',
+      'exit 0',
+      ''
+    ].join('\n'), { mode: 0o700 });
+    // Validate dispatchability before any actual push (including Windows).
+    writeFileSync(probe, publishedHead + ' ' + publishedHead + ' ' + ref + ' ' + expected + '\n');
+    git(...config, 'hook', 'run', '--to-stdin=' + probe, 'pre-push', '--', 'origin');
+    git(...config, 'push', '--verify', '--no-mirror', '--no-follow-tags', 'origin', publishedHead + ':' + ref);
+    const [head, name] = git('ls-remote', '--exit-code', 'origin', ref).split(/\s+/);
+    assert.ok(head === publishedHead && name === ref, 'Unexpected remote HEAD after guarded checkpoint');
+  } finally {
+    for (const file of [hook, probe]) rmSync(file, { force: true });
+    rmdirSync(directory);
+  }
+}
+
+function append(expected, state, action, active, nextOperator, checkpoint = null, handoff = null, fastForwardOnly = false) {
   const next = validateOwner({ schema: 1, sequence: state.sequence + 1, active, nextOperator,
     lastAction: { ...action, previousHead: expected } });
   write(ownerPath, next);
@@ -185,7 +228,8 @@ function append(expected, state, action, active, nextOperator, checkpoint = null
   git('merge-base', '--is-ancestor', expected, publishedHead);
   // Check the known remote head atomically. The ancestry guard above keeps
   // this append-only even though Git uses a lease to enforce the exact head.
-  const push = () => git('push', '--force-with-lease=' + ref + ':' + expected, 'origin', 'HEAD:' + ref);
+  const push = fastForwardOnly ? () => guardedFastForward(expected, publishedHead) :
+    () => git('push', '--force-with-lease=' + ref + ':' + expected, 'origin', 'HEAD:' + ref);
   if (!handoff) {
     push();
     return { branch, publishedHead, ...next };
@@ -213,12 +257,14 @@ function run() {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: {
     operator: { type: 'string' }, session: { type: 'string' }, to: { type: 'string' },
     expected: { type: 'string' }, reason: { type: 'string' }, authorization: { type: 'string' },
-    record: { type: 'string' }, 'handoff-zip': { type: 'string' }
+    record: { type: 'string' }, 'handoff-zip': { type: 'string' }, 'fast-forward-only': { type: 'boolean' }
   } });
   const [action] = positionals;
   if (positionals.length !== 1 || !['status', 'handoff', 'claim', 'checkpoint', 'release', 'recover'].includes(action))
     throw Error('Usage: node tools/devkit/continuity.mjs status|handoff|claim|checkpoint|release|recover');
 
+  const fastForwardOnly = values['fast-forward-only'] === true;
+  if (fastForwardOnly) assert.equal(action, 'checkpoint', 'Use --fast-forward-only with checkpoint');
   const handoff = values['handoff-zip'];
   if (handoff !== undefined) assert.ok(handoff.trim() && ['checkpoint', 'handoff'].includes(action),
     'Use --handoff-zip with checkpoint or handoff');
@@ -267,7 +313,14 @@ function run() {
   // Legacy portable checkpoints can contain an offline shell without the staged package.
   if (existsSync('sw-nonblock-stage.js'))
     execFileSync(process.execPath, ['scripts/ci/build-stage-cache-manifest.mjs', '--check']);
-  return append(head, state, { type: action, codeHead }, state.active, null, record, handoff);
+  if (fastForwardOnly) {
+    requireUnshadowedPushHook();
+    const urls = mode => git('remote', 'get-url', '--all', ...(mode ? ['--push'] : []), 'origin').split(/\r?\n/);
+    const fetch = urls(false), push = urls(true);
+    assert.ok(fetch.length === 1 && push.length === 1 && push[0] === fetch[0],
+      'Guarded checkpoint needs one identical origin fetch/push endpoint');
+  }
+  return append(head, state, { type: action, codeHead }, state.active, null, record, handoff, fastForwardOnly);
 }
 
 try {

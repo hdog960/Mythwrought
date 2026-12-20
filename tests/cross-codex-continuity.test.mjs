@@ -144,3 +144,69 @@ test('independent repositories transfer both ways and recover interrupted owners
     error => error.stderr.includes('Offline shell digest mismatch'));
   assert.deepEqual(readFileSync(bundle), archive);
 });
+
+test('checkpoint guarded non-force fast-forward checks the actual advertised ancestor', t => {
+  const root = mkdtempSync(join(tmpdir(), 'mythwrought-continuity-ff-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const remote = join(root, 'origin.git'), repo = join(root, 'publisher');
+  const ref = 'refs/heads/' + branch, getHead = () => git(remote, 'rev-parse', ref);
+  git(root, 'init', '--bare', '--initial-branch=' + branch, remote);
+  // All pushes in this test target this newly created local bare repository.
+  git(root, 'clone', '--quiet', remote, repo);
+  git(repo, 'config', 'user.name', 'Continuity Test');
+  git(repo, 'config', 'user.email', 'continuity@example.invalid');
+  assert.equal(git(repo, 'remote', 'get-url', '--push', 'origin'), remote);
+  mkdirSync(join(repo, 'tools/devkit'), { recursive: true });
+  mkdirSync(join(repo, 'docs/developer-checkpoints'), { recursive: true });
+  writeFileSync(join(repo, tool), readFileSync(new URL('../' + tool, import.meta.url)));
+  const actor = { operator: 'personal', session: 'test-ff-01' };
+  json(join(repo, owner), { schema: 1, sequence: 1, active: actor, nextOperator: null,
+    lastAction: { type: 'initialize' } });
+  json(join(repo, checkpoint), { schema: 1, branch, done: 'Initial fixture', fixturePreserved: true });
+  writeFileSync(join(repo, 'docs/developer-checkpoints/alpha-handoff-files.txt'), [owner, checkpoint, tool, ''].join('\n'));
+  git(repo, 'add', '.');
+  git(repo, 'commit', '-m', 'Initial continuity fixture');
+  git(repo, 'push', 'origin', 'HEAD:' + ref);
+  const first = getHead(), record = join(root, 'record.json');
+  json(record, { phase: 'Fixture', done: 'Verified', remaining: 'None', blocker: '', next: 'Read',
+    tests: ['Verified'], files: [tool], recovery: ['Read checkpoint'] });
+  const checkpointArgs = old => ['checkpoint', '--fast-forward-only', ...session(actor.session), ...expect(old), '--record', record];
+  writeFileSync(join(repo, 'implementation.txt'), 'append-only\n');
+  git(repo, 'add', 'implementation.txt');
+  git(repo, 'commit', '-m', 'Fixture implementation');
+  const implementation = git(repo, 'rev-parse', 'HEAD'), zip = join(root, 'fast-forward.zip');
+  const published = run(repo, ...checkpointArgs(first), '--handoff-zip', zip);
+  assert.equal(getHead(), published.publishedHead);
+  assert.deepEqual(published.active, actor);
+  assert.equal(published.sequence, 2);
+  assert.equal(published.lastAction.previousHead, first);
+  assert.equal(readFileSync(zip).subarray(-40).toString(), published.publishedHead);
+  assert.equal(run(repo, 'status').checkpoint.head, implementation);
+  assert.equal(run(repo, 'status').checkpoint.fixturePreserved, true);
+
+  const hook = git(repo, 'rev-parse', '--git-path', 'hooks/pre-push');
+  writeFileSync(join(repo, hook), '#!/bin/sh\nexit 1\n', { mode: 0o700 });
+  assert.throws(() => run(repo, ...checkpointArgs(published.publishedHead)), e => e.stderr.includes('existing pre-push hook'));
+  assert.equal(git(repo, 'rev-parse', 'HEAD'), published.publishedHead);
+  unlinkSync(join(repo, hook));
+
+  writeFileSync(join(repo, 'shared-race-ancestor.txt'), 'An independently advanced ancestor\n');
+  git(repo, 'add', 'shared-race-ancestor.txt');
+  git(repo, 'commit', '-m', 'Implementation known to both fixture writers');
+  const ancestor = git(repo, 'rev-parse', 'HEAD');
+  git(repo, 'push', 'origin', ancestor + ':refs/heads/fixture-ancestor');
+  const quote = s => "'" + s.replaceAll("'", "'\\''") + "'";
+  const postCommit = join(repo, git(repo, 'rev-parse', '--git-path', 'hooks/post-commit'));
+  // Race after the original ls-remote/owner check but before the actual
+  // push. This remote head is already an ancestor of the proposed commit,
+  // so an ordinary unguarded FF push would incorrectly succeed.
+  writeFileSync(postCommit, '#!/bin/sh\nexec git --git-dir=' + quote(remote.replaceAll('\\', '/')) +
+    ' update-ref ' + ref + ' ' + ancestor + ' ' + published.publishedHead + '\n', { mode: 0o700 });
+  assert.throws(() => run(repo, ...checkpointArgs(published.publishedHead)),
+    e => e.stderr.includes('unexpected advertised ref or OID'));
+  assert.equal(getHead(), ancestor);
+  assert.equal(git(repo, 'rev-parse', 'HEAD^'), ancestor);
+  assert.equal(run(repo, 'status').state.sequence, 2);
+  assert.throws(() => run(repo, ...checkpointArgs(published.publishedHead)), e => e.stderr.includes('Remote HEAD changed'));
+  assert.ok(!git(repo, 'config', '--get-regexp', '^core\.').includes('hooksPath'));
+});
