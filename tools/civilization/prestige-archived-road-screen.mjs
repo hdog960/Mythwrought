@@ -1,3 +1,5 @@
+import {performance} from 'node:perf_hooks';
+import {createPrestigeLotBudget,PRESTIGE_SEARCH_MS} from './prestige-lot-budget.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
@@ -17,8 +19,9 @@ const ownerImage = world => sha(JSON.stringify([world.save(), world.pack2Snapsho
 
 // For a trusted runner with a stock exact catalog, or owner-supplied scratch candidate catalog.
 // Scope, center, archive bytes and both stage hashes must be independently pinned by the caller.
-export function createArchivedRoadScreen({ root, catalog, isCurrent = () => true, reuseArchiveAuthentication = false }) {
+export function createArchivedRoadScreen({ root, catalog, isCurrent = () => true, reuseArchiveAuthentication = false, now = () => performance.now(), searchEnd }) {
   async function runOnArchive(candidates, pose, shared) {
+    const end=searchEnd??now()+PRESTIGE_SEARCH_MS;
     const refuse = reason => candidates.map(()=>({ verdict: 'refused', reason }));
     const { archive, archiveSha256, expectedPlacementSha256, expectedPavingSha256, site, near, bounds = {},
       includeApproachStepDiagnostics = false, allowLateralSpurs = false, includePoseEvidence = false, captureBearingRefusals = false } = pose ?? {};
@@ -56,7 +59,9 @@ export function createArchivedRoadScreen({ root, catalog, isCurrent = () => true
       const frontageBank=shared ? createRoadFrontageFactBank() : null, results=[];
       const rank=shared && reuseArchiveAuthentication===true ? createScopedRoadArchiveRanker() : rankRoadReadyParcels;
       for(const candidate of candidates){
-      const result = await rank({ world, site, catalog, frontageBank,
+      const lotBudget=createPrestigeLotBudget(now,end);
+      if(lotBudget.overallExpired()){results.push({verdict:'refused',reason:'search-timed-out'});continue;}
+      const result = await rank({ world, site, catalog, frontageBank,lotBudget,
         canonicalId: candidate.canonicalId, sourceVersion: candidate.sourceVersion,
         placement, paving, expectedPlacementSha256, expectedPavingSha256, near, isCurrent,
         ...((includePoseEvidence || captureBearingRefusals) && { retainedBoxes: boxes }),
@@ -64,7 +69,7 @@ export function createArchivedRoadScreen({ root, catalog, isCurrent = () => true
         reservedAt: (x,y,z) => Boolean(settlementCellProtected(world,x,y,z) || world.getPack2State(x,y,z) ||
           boxes.some(([a,b,c,d]) => x>=a && x<b && z>=c && z<d)) });
       assert.equal(ownerImage(world), before, 'Advisory must not write live owners');
-      const reason = !result.ok && result.counts?.columnBudgetSpent ? 'road-column-budget-exhausted' : result.state;
+      const reason = !result.ok && result.state==='no-road-ready-pose-in-bound' && result.counts?.columnBudgetSpent ? 'road-column-budget-exhausted' : result.state;
       results.push({ verdict: result.ok ? 'screened' : 'refused', reason,
         evidence: { ...result, archiveSha256, ownerImageSha256: before } });
       }

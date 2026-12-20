@@ -1,3 +1,4 @@
+import {createPrestigeLotBudget} from './prestige-lot-budget.mjs';
 import {FourRegionWorld} from '../../src/manual-biomes/profile-world.mjs';
 import {Pack2LiveWorld} from '../../src/pack2-world.mjs';
 import {planVoxelTree,TREE_VARIANTS} from '../../src/voxel-trees.mjs';
@@ -100,7 +101,7 @@ export function theaterReservationIndex(base,site,placement,radius) {
  * mounted, empty construction owners. Reservations are read from that pristine world. Detached stages only.
  * Default path supports turn-zero Hearths. Frozen paired trade fixtures use the ordinary plot owner. */
 export async function planInitialPrestigeFrontage({ world, storage, site, catalog, source, beforeSha256,
-  siteSha256, buildHearthsDoorSuccessor, bounds, pendingTheater } = {}) {
+  siteSha256, buildHearthsDoorSuccessor, bounds, pendingTheater, lotBudget=createPrestigeLotBudget() } = {}) {
   const { radius, maxColumns, targetScores, maxChecks } = bounds ?? {};
   const metrics = { poses:0, columns:0, bearingRequests:0, supported:0, scored:0, checks:0, waterColumns:0, refusals:{} };
   const refuse = state => ({ ok:false, state, metrics });
@@ -146,7 +147,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     if (!index) return refuse('unknown-district');
     claimed=index.claimed;
     return planInitialTheater({handle:pendingTheater,source,site,world,storage,before,
-      current:()=>current() && hash(site)===siteSha256,reservedAt,blockedXZ:index.blockedXZ,bounds,metrics});
+      lotBudget,current:()=>current() && hash(site)===siteSha256,reservedAt,blockedXZ:index.blockedXZ,bounds,metrics});
   }
   if (contract.entrances.length !== 1 || !door.road || door.facing !== 'north' || door.at[1] !== 1 ||
       ![0,1,2,3].includes(door.at[2]) || !Array.isArray(blueprint.placements) || ![w,h,d].every(v=>inRange(v,128)) ||
@@ -266,6 +267,9 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     order = ranked.sort((a,b)=>a.priority-b.priority);
   }
   for(const {x,z,dist} of order) {
+    if(lotBudget.overallExpired())return refuse('search-timed-out');
+    const lot=key(x,z);
+    if(lotBudget.expired(lot))continue;
     // Adjacent placements share most of their real samples. Charge only new
     // columns, reserving every possible lane and recess read before probing.
     const room=maxColumns-columns.size;
@@ -317,6 +321,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       if(feet===null) break;
       heights.push(feet);
     }
+    if(lotBudget.expired(lot))continue;
     if (heights.length !== contract.foundations.length) { reject('missing-dry-bearing'); continue; }
     metrics.supported++;
     const min = Math.min(...heights), max = Math.max(...heights), front = lane[0][1];
@@ -371,10 +376,14 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   // After a composed-section failure, take the next cheapest *different*
   // roof alignment in Z before spending another native stage in that band.
   const phases=new Set(), phase=({y,z})=>y+','+((z%16+16)%16);
-  for(let n=0;queue.length && n<Math.min(maxChecks,targetScores);n++){
+  for(let n=0;queue.length && n<Math.min(maxChecks,targetScores);){
+    if(lotBudget.overallExpired())return refuse('search-timed-out');
     const idx=phases.size ? queue.findIndex(row=>!phases.has(phase(row))) : 0;
     const [option]=queue.splice(Math.max(0,idx),1);
     const {x,y,z,lane,approach,landing,dist}=option;
+    const lot=key(x,z);
+    if(lotBudget.expired(lot))continue;
+    n++;
     if (deepEntry && protectedFills.some(([a,b,c])=>b<y && footing.has(key(a-x,c-z)) &&
         columns.get(key(a,c))?.topY<b)) {
       reject('same-protected-fill'); continue;
@@ -396,6 +405,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     if(!road) { reject('paving-refused'); continue; }
     const pose={origin:[x,y,z],turns:0};
     const fit=prepareHillsideReceiver({world,site,catalog,blueprint,canonicalId,pose,approach,reservedAt,deferredRoad:road,prestige:true});
+    if(lotBudget.expired(lot)||lotBudget.overallExpired())continue;
     if(!fit.ok) {
       reject(fit.reason);
       // Shift to a different ranked parcel. Never keep trying grades or the
@@ -423,6 +433,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     metrics.receiverMs = (metrics.receiverMs??0) + Math.round(performance.now()-started);
     if (!current() || hash(site)!==siteSha256 || hash(contract)!==placementContractSha256)
       return refuse('stale-frontage');
+    if(lotBudget.expired(lot)||lotBudget.overallExpired())continue;
     if (!result.ok || !result.placement || !result.paving) {
       const failure={...refuse(result.state ?? 'missing-initial-pair'),proposal,at:result.at,
         protection:result.protection,reason:result.reason,sectionKey:result.sectionKey,pack3Budget:result.pack3Budget};
@@ -484,8 +495,10 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
         if(brush.partialChecks>=12)continue;
         brush.partialChecks++;
       }
+      const {x,z,lane}=option, lot=key(x,z);
+      if(lotBudget.overallExpired())return refuse('search-timed-out');
+      if(lotBudget.expired(lot))continue;
       brush.inspected++;
-      const {x,z,lane}=option;
       let y=Math.max(lane[0][1],option.landing??0),low=y;
       if(contract.foundations.some(([dx,dz])=>{
         const a=x+dx,c=z+dz;
@@ -532,6 +545,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
         reservedAt:(a,b,c)=>district.has(key(a,c)) || reservedAt(a,b,c),current:()=>revision()===epoch});
       metrics.brush.ms=Math.round(performance.now()-started);
       if (!stable()) return refuse('stale-frontage');
+      if(lotBudget.expired(lot)||lotBudget.overallExpired())continue;
       if (outcome.ok) {
         const hillPreview=outcome.proposal;
         row.proposalSha256=hash(hillPreview);
@@ -542,21 +556,29 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     metrics.brush.ms=Math.round(performance.now()-started);
     if(!stable())return refuse('stale-frontage');
   }
-  return refuse('no-verified-frontage-within-bounds');
+  if(lotBudget.timedOut.size)metrics.timedOutLots=[...lotBudget.timedOut];
+  return refuse(lotBudget.overallExpired()?'search-timed-out':lotBudget.timedOut.size?'lot-timed-out':'no-verified-frontage-within-bounds');
 }
 
 // Private, after the same original six banks, v120 descriptor and reservation checks as the Hearth path.
 // The ordinary records are never returned as a Prestige proposal or an install token.
-async function planInitialTheater({handle,source,site,world,storage,before,current,reservedAt,blockedXZ,bounds,metrics}) {
+async function planInitialTheater({handle,source,site,world,storage,before,current,reservedAt,blockedXZ,bounds,metrics,lotBudget}) {
   const {theaterInputs,surveyPairedTheater,checkTheaterSupport,verifyMountedTheater}=await import('./paired-theater-frontage.mjs');
   const original=theaterInputs(handle,source,site);
   const {planBuildingPlacement,blueprint}=original;
-  let result=surveyPairedTheater({input:original,site,world,reservedAt,blockedXZ,bounds,metrics});
+  let result=surveyPairedTheater({input:original,site,world,reservedAt,blockedXZ,bounds,metrics,lotBudget});
   let firstFailure;
   while(result.candidate){
     const {candidate,road,options,placement}=result;
     const input={...original,placement};
     const {plan,approaches}=candidate;
+    if(lotBudget.overallExpired())return {ok:false,state:'search-timed-out',metrics};
+    const lot=key(plan.origin[0],plan.origin[2]);
+    function advanceTimedOut(){
+      metrics.timedOutLots=[...lotBudget.timedOut];
+      return result.next?.()??{};
+    }
+    if(lotBudget.expired(lot)){result=advanceTimedOut();continue;}
     const contractPin=original.placements ? source.turnContracts.find(p=>p.turns===plan.turns)?.placementContractSha256 :
       source.placementContractSha256;
     const basis=original.placements ? {basis:'single-trade-constructor',turnBasisSha256:handle.turnBasisSha256,
@@ -573,6 +595,7 @@ async function planInitialTheater({handle,source,site,world,storage,before,curre
         survey:{site,plots:[{candidate}],isCurrent:stable},
         catalog:{loadBlueprint:async(id,o)=>id===source.canonicalId && o.version===source.sourceVersion &&
           o.settlement==='village'?blueprint:null}});
+      if(lotBudget.expired(lot)||lotBudget.overallExpired()){result=advanceTimedOut();continue;}
       const placed=materializer.stage(storage);
       assert(placed.ok,placed.state);
       const {scope,record}=placed;
@@ -596,6 +619,7 @@ async function planInitialTheater({handle,source,site,world,storage,before,curre
       assert.deepEqual(final.stage.road,road.cells);
       const walks=verifyMountedTheater(final.loaded,input,candidate,road.route);
       assert(stable() && fresh.recheck().ok,'stale theater draft');
+      if(lotBudget.expired(lot)||lotBudget.overallExpired()){result=advanceTimedOut();continue;}
       return {ok:true,state:'detached-ordinary-theater',metrics,...(basis && {selectedContract:basis}),pose:{origin:plan.origin,turns:plan.turns},
         foundationCells:plan.foundationCells,contacts:placement.foundations.length,approaches,route:road.route,
         entrances:walks.map(w=>({door:w.entrance,forward:w.forward.ok,reverse:w.reverse.ok})),
@@ -609,5 +633,6 @@ async function planInitialTheater({handle,source,site,world,storage,before,curre
       result=result.next();
     }
   }
-  return firstFailure??{ok:false,state:'no-paired-theater-frontage',metrics};
+  return lotBudget.overallExpired()?{ok:false,state:'search-timed-out',metrics}:lotBudget.timedOut.size?{ok:false,state:'lot-timed-out',metrics}:
+    firstFailure??{ok:false,state:'no-paired-theater-frontage',metrics};
 }

@@ -1,3 +1,4 @@
+import {PRESTIGE_SEARCH_MS} from './prestige-lot-budget.mjs';
 import {originalSettlementBuildingCount} from '../../src/civilization/settlement-catalog-offer.mjs';
 import {checkPendingRetainedQa,openRetainedStageForReview} from './pending-retained-road-qa.mjs';
 import {summarizePrefabLayerInput} from './inspect-prefab-layers.mjs';
@@ -161,7 +162,8 @@ export async function preparePendingSources({root,builder,ids}) {
     builderHead:opened.builderHead,builderTree:opened.builderTree,records,setupMs,milliseconds:Math.round(performance.now()-started)};
 }
 
-export async function runQualificationFlow({root,work,validateOnly=false}) {
+export async function runQualificationFlow({root,work,validateOnly=false,now=()=>performance.now()}) {
+  const searchEnd=now()+PRESTIGE_SEARCH_MS;
   root=await realpath(root);
   const order=parseWork(work), {road}=work;
   const bytes=await readLocal(root,road.archive);
@@ -312,10 +314,10 @@ export async function runQualificationFlow({root,work,validateOnly=false}) {
     eligible.push({...entry,classes:[road.site.classification]});eligibleRecords.push(record);
   }
   if(eligible.length&&!validateOnly){
-    const screen=createArchivedRoadScreen({root,catalog,reuseArchiveAuthentication:work.reuseArchiveAuthentication===true});
+    const screen=createArchivedRoadScreen({root,catalog,now,searchEnd,reuseArchiveAuthentication:work.reuseArchiveAuthentication===true});
     const rows=await screen.preflightBatch(eligible,road);
     for(const [i,r] of rows.entries())eligibleRecords[i].site={
-      state:r.verdict==='screened'?'advisory':'refused',reason:r.reason,...(r.evidence&&{evidence:r.evidence})};
+      state:r.verdict==='screened'?'advisory':r.reason.endsWith('-timed-out')?'timed-out':'refused',reason:r.reason,...(r.evidence&&{evidence:r.evidence})};
   }
   return {...result,state:validateOnly?'inputs-validated-no-site-run':'complete'};
 }

@@ -223,7 +223,7 @@ export function theaterFootprintMask(placement,center,radius,blockedXZ) {
     mask[(z-z0)*size+x-x0]===1};
 }
 
-export function surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bounds,metrics}) {
+export function surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bounds,metrics,lotBudget}) {
   const {placement,planBuildingPlacement,tradeApproach,supportApproach}=input;
   const {radius,maxColumns,maxChecks,targetScores}=bounds;
   const seen=new Map(), key=(x,z)=>x+','+z;
@@ -306,6 +306,8 @@ export function surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bound
         // A rejected draft can resume on the same immutable revision and budget.
         // Skip its completed prefix before consulting any world owner.
         if(skip>0){skip--;return 'prior-probe';}
+        if(lotBudget?.overallExpired())return 'search-timed-out';
+        if(lotBudget?.expired(key(x,z)))return 'lot-timed-out';
         if(seen.size>=maxColumns || metrics.checks>=Math.min(maxChecks,targetScores))return 'bounded-out';
         if(masks.get(turns).refuses(x,z,turns)){metrics.maskRefusals++;return 'plot-reserved';}
         if(outlets.get(turns)?.some(([a,b])=>blocked(x+a,z+b)))return 'protected-outlet';
@@ -314,6 +316,9 @@ export function surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bound
       acceptPlacement(candidate) {
         metrics.checks++;
         const {approaches,plan}=candidate;
+        const lot=key(plan.origin[0],plan.origin[2]);
+        if(lotBudget?.overallExpired())return 'search-timed-out';
+        if(lotBudget?.expired(lot))return 'lot-timed-out';
         if(approaches.some(l=>l.length!==5))return 'incomplete-door-pair';
         const [dx,dz]=directions[plan.turns], [x,,z]=approaches[0].at(-1);
         const occupied=hearthPlotReservation(candidate),route=[];
@@ -330,6 +335,8 @@ export function surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bound
         if(!stock?.cells.length || !stock.isCurrent() || stock.cells.some(c=>pavingProtection(world,c.at)) ||
           !verifyPavedVillageConnections(world,[route]).ok)return 'unverified-stock-road';
         try { pairedTheaterLinks({...input,placement:choices.get(plan.turns)},candidate,route); }catch(e){return e.message;}
+        if(lotBudget?.overallExpired())return 'search-timed-out';
+        if(lotBudget?.expired(lot))return 'lot-timed-out';
         road={route,reserved,cells:stock.cells};
         return true;
       },
@@ -344,7 +351,7 @@ export function surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bound
       metrics.refusals[reason]=(metrics.refusals[reason]??0)+n;
     const selected=candidate && choices.get(candidate.plan.turns);
     return {candidate,road,options,placement:selected,
-      ...(candidate && input.placements && metrics.checks<Math.min(maxChecks,targetScores) && seen.size<maxColumns && {next})};
+      ...(candidate && (input.placements||lotBudget) && metrics.checks<Math.min(maxChecks,targetScores) && seen.size<maxColumns && {next})};
   }
 }
 

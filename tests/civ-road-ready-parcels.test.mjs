@@ -11,6 +11,7 @@ import { readVillagePlacementSave } from '../src/civilization/placement-save-rep
 import { discoverProceduralSettlementSite, proceduralSettlementSites, readSettlementPlotBearing, settlementCellProtected } from '../src/civilization/site-discovery.mjs';
 import { paveVillageRoad, VILLAGE_ROAD_PAVING_ID } from '../src/civilization/village-road.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../src/manual-biomes/m2-runtime-bridge.mjs';
+import {createPrestigeLotBudget} from '../tools/civilization/prestige-lot-budget.mjs';
 import { rankRoadReadyParcels } from '../tools/civilization/rank-road-ready-parcels.mjs';
 import { inspectSavedVillageStage, storageForVillageImage } from '../tools/civilization/village-plot-replay.mjs';
 
@@ -79,6 +80,21 @@ test('stock road ranker: archived ordinary no-fit and labeled synthetic good rem
       assert.equal(result.grantsPlacementAuthority, false);
       assert.equal(result.counts.nativeResolved, 3);
       assert.equal(result.refusals['protected-fill'], 3);
+      let clock=0, firstLot, firstVisits=0;
+      const subsequentLots=new Set();
+      const budget=createPrestigeLotBudget(()=>clock);
+      const checked=await rankRoadReadyParcels({...args,lotBudget:{...budget,expired(lot){
+        firstLot??=lot;
+        if(lot===firstLot && ++firstVisits===2) clock=90_000;
+        else if(lot!==firstLot) subsequentLots.add(lot);
+        return budget.expired(lot);
+      }}});
+      assert.deepEqual(checked.timedOutLots,[firstLot]);
+      assert.equal(checked.state,'lot-timed-out');
+      assert.ok(subsequentLots.size>0,'advanced to distinct retained frontage');
+      assert.ok(checked.counts.nativeResolved>0,'native preflight still ran for another lot');
+      assert.equal(terrainOwners(world),before);
+
       for (const key of ['expectedPlacementSha256', 'expectedPavingSha256'])
         assert.equal((await rankRoadReadyParcels({ ...args, [key]: absentSha })).state, 'invalid-road-scout-input');
       assert.equal((await rankRoadReadyParcels({ ...args, site: { ...site, id: site.id+'0' } })).state, 'unverified-road-stage');

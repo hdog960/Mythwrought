@@ -132,3 +132,18 @@ the same limits while the before-image remains unchanged. Use the resulting
 `selectedContract` and pose with `ordinarySha256` in summary.json for review.
 Legacy requests retain their fixed turn. Archived fixtures retain their reviewed
 orientation. This path issues no install or site rights.
+
+### Lot-search deadlines
+
+The archived qualification screen and initial frontage planner use a cooperative
+90-second monotonic deadline per lot. A retained lot attempt keeps its clock
+across one street socket's projection variants and native preflight; an initial
+lot keeps its clock across one horizontal origin's grades, legal turns and brush
+fallback. Expired options are not accepted, and search advances within the
+already bounded shortlist. Search reports distinguish lot timeout, overall
+search timeout (five minutes), and no fit. A synchronous native operation is not
+preempted; its result is discarded when control returns after the deadline.
+Detached drafts do not change the predecessor. No timer is applied to install,
+normal gameplay, Save, offline recovery, or publication. A required independent
+site still needs its own authenticated input; timing out does not authorize
+another site or count as an independent placement.

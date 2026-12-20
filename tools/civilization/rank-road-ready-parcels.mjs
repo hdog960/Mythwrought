@@ -1,3 +1,4 @@
+import {createPrestigeLotBudget} from './prestige-lot-budget.mjs';
 import { isOpenedMirageDevelopmentSource } from './open-frozen-mirage-development-source.mjs';
 import { describeRoadReceiverPose } from './road-pose-evidence.mjs';
 import { createHash } from 'node:crypto';
@@ -178,7 +179,7 @@ export function createScopedRoadArchiveRanker(){
   return input=>rankRoadReady(input,memo);
 }
 async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,placement,paving,
-  expectedPlacementSha256,expectedPavingSha256,near,reservedAt,isCurrent=()=>true,maxSockets=12,maxPoses=36,maxResolved=3,maxColumns=1800,includeApproachStepDiagnostics=false,frontageBank=null,allowLateralSpurs=false,includePoseEvidence=false,captureBearingRefusals=false,retainedBoxes=[]},archiveMemo,effectiveSource){
+  expectedPlacementSha256,expectedPavingSha256,near,reservedAt,isCurrent=()=>true,maxSockets=12,maxPoses=36,maxResolved=3,maxColumns=1800,includeApproachStepDiagnostics=false,frontageBank=null,allowLateralSpurs=false,includePoseEvidence=false,captureBearingRefusals=false,retainedBoxes=[],lotBudget=createPrestigeLotBudget()},archiveMemo,effectiveSource){
   const no=(state,detail={})=>({ok:false,state,reviewOnly:true,grantsPlacementAuthority:false,...detail});
   if(!world||!site||!near||!Array.isArray(near)||near.length!==2||!near.every(Number.isSafeInteger)||
       typeof captureBearingRefusals!=='boolean'||typeof includePoseEvidence!=='boolean'||typeof includeApproachStepDiagnostics!=='boolean'||typeof allowLateralSpurs!=='boolean'||typeof reservedAt!=='function'||typeof isCurrent!=='function'||!bounded(maxSockets,1,16)||!bounded(maxPoses,1,64)||
@@ -238,10 +239,14 @@ async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,place
   }
   // The primary arm changes only physical reads, never projections, shortlist or order.
   const shortlist=sockets.slice(0,maxSockets);
+  const lotKey=socket=>socket.join(',');
+  const expired=key=>lotBudget.timedOut.has(key)||lotBudget.expired(key);
   const seen=new Set(), results=[], refusals={};
   const count=reason=>{refusals[reason]=(refusals[reason]??0)+1;};
-  let columnReads=0;
+  let columnReads=0, activeLot;
+  const lotExpired=Symbol('lot deadline');
   const memo=createColumnBearingMemo(world,site,contract,(world,x,z,biome)=>{
+    if(lotBudget.overallExpired()||expired(activeLot))throw lotExpired;
     if(columnReads===maxColumns)throw blocked;
     columnReads++;
     return bank ? bank.read(x,z,()=>originalBearing(world,x,z,biome)) : originalBearing(world,x,z,biome);
@@ -254,7 +259,10 @@ async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,place
   let budgetSpent=false, projected=0, resolved=0;
 
   outer:for(const {feet:socket,distance} of shortlist)for(const turns of contract.orientations)for(const reach of [3,4,5])for(const offset of offsets){
-    if(projected>=maxPoses)break outer;
+    if(lotBudget.overallExpired()||projected>=maxPoses)break outer;
+    if(!current())return no('stale-world');
+    const lot=activeLot=lotKey(socket);
+    if(expired(lot))continue;
     const projectedPose=projection(socket,turns,reach,offset);
     const {dx,dy,dz,tx,tz,x,z,outerStep,box}=projectedPose;
     const key=(offset?[x,z,turns,...socket]:[x,z,turns]).join(',');
@@ -304,13 +312,15 @@ async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,place
         }
         count('approach-step');continue;
       }
-      results.push({pose,approach,footing,distance,...(offset&&{spurAnchor:socket})});
-    }catch(error){if(error!==blocked)throw error;budgetSpent=true;break outer;}
+      if(expired(lot))continue;
+      results.push({lot,pose,approach,footing,distance,...(offset&&{spurAnchor:socket})});
+    }catch(error){if(error===lotExpired)continue;if(error!==blocked)throw error;budgetSpent=true;break outer;}
   }
   for(const trial of results.sort((a,b)=>a.footing.fills-b.footing.fills||a.approach.length-b.approach.length||
       a.distance-b.distance||a.pose.origin[0]-b.pose.origin[0]||a.pose.origin[2]-b.pose.origin[2])){
     if(!current())return no('stale-world');
-    if(resolved===maxResolved)break;
+    if(lotBudget.overallExpired()||resolved===maxResolved)break;
+    if(expired(trial.lot))continue;
     resolved++;
     let deferredRoad;
     if(trial.spurAnchor){
@@ -321,6 +331,7 @@ async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,place
       const planner=createPrestigeRoadPlanner({world,site,isCurrent:current,
         reservedAt:(px,py,pz)=>px===ax&&py===ay-1&&pz===az?false:reservedAt(px,py,pz)});
       const road=planner.connect(terminal,trial.spurAnchor,bounds,trial.approach.slice(0,-1));
+      if(expired(trial.lot)||lotBudget.overallExpired())continue;
       if(!road.ok){count(road.reason);continue;}
       if(!exactOneCellLateralSpur(road,terminal,trial.spurAnchor,
         (px,py,pz)=>pavers.has(px+','+pz)||reservedAt(px,py,pz)!==false)){
@@ -330,15 +341,19 @@ async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,place
     }
     const result=prepareHillsideReceiver({world,site,catalog,blueprint,canonicalId,pose:trial.pose,approach:trial.approach,
       reservedAt,deferredRoad,prestige:true,preflight:true});
+    if(!current())return no('stale-world');
+    if(expired(trial.lot)||lotBudget.overallExpired())continue;
     if(poseEvidence)poseEvidence.push(describeRoadReceiverPose(trial.pose,result,deferredRoad));
     if(!result.ok){count(result.reason);continue;}
     if(!current())return no('stale-world');
-    positive.push({ ...trial, ...(deferredRoad&&{deferredRoad}), entrance:result.inspection.entrance,
+    const {lot:_lot,...accepted}=trial;
+    positive.push({ ...accepted, ...(deferredRoad&&{deferredRoad}), entrance:result.inspection.entrance,
       cutCells:result.inspection.terrain.cuts.length, foundationRuns:result.inspection.terrain.foundation.length });
     break;
   }
   if(!current())return no('stale-world');
-  return {ok:positive.length>0,state:positive.length?'road-and-footing-review-candidate':'no-road-ready-pose-in-bound',
+  return {ok:positive.length>0,state:positive.length?'road-and-footing-review-candidate':(lotBudget.overallExpired()?'search-timed-out':lotBudget.timedOut.size?'lot-timed-out':'no-road-ready-pose-in-bound'),
+    ...(lotBudget.timedOut.size&&{timedOutLots:[...lotBudget.timedOut]}),
     reviewOnly:true,grantsPlacementAuthority:false,canonicalId,sourceVersion,scope,nativeSiteBasis,expectedPlacementSha256,expectedPavingSha256,
     ...(archiveMemo&&{archiveAuthenticationReused:authentication.reused}),
     ...(bearingRefusals&&{bearingRefusals}),
