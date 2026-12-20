@@ -17,3 +17,10 @@ test('unopened opt-in is also refused for ordinary, unscoped and proposed new ro
 test('an arbitrary object cannot be confirmed as a raised six-bank proof',async()=>{
  assert.equal(await confirmReviewedHillFootingRaised({proof:{},expectedRaisedSha256:'1'.repeat(64)}),false);
 });
+
+test('plain packets cannot open joint mode, independently of a supplied road or footing',()=>{
+ const forged={ok:true,scope:{},road:{}};
+ for(const opts of [{prestige:false},{prestige:true,deferredRoad:{}},{prestige:true,deferredRoad:{},approachFill:[]}])
+  assert.deepEqual(prepareHillsideReceiver({...opts,composedHillJointRoad:forged,reviewedHillFooting:{}}),
+   {ok:false,reason:'unverified-composed-hill-joint-road'});
+});

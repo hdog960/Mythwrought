@@ -60,3 +60,26 @@ test('an actual retained street can use an already walkable hill approach withou
  const wet=example({rise:0,network:true,old:true,water:true});
  assert.equal(planPrestigeHillRoute({...wet,reuseWalkableApproach:true}).ok,false);
 });
+
+test('read-only native landing joins protected old street to newly paved hill; synthetic terrain control',()=>{
+ const x=-1148,z=-339, i=example({network:true});
+ const land=[x+3,8,z], original=i.before.get, raised=i.world.get;
+ i.readOwnedSupport=(a,c)=>a===x+3?null:c===z&&[x+1,x+2].includes(a)?{at:[a,7,z],id:BLOCK.STONE,ring:1}:null;
+ i.reserved=(a,c)=>a===x+4||a<x||c!==z;
+ i.before.get=(a,y,c)=>a===x+3&&c===z?(y<=7?BLOCK.STONE:BLOCK.AIR):original(a,y,c);
+ i.world.get=(a,y,c)=>a===x+3&&c===z?i.before.get(a,y,c):raised(a,y,c);
+ const p=planPrestigeHillRoute({...i,retainedLanding:land});
+ assert.equal(p.ok,true,JSON.stringify(p));
+ assert.ok(p.paving.length>0&&p.paving.every(r=>i.before.get(...r.at)===BLOCK.AIR));
+ assert.deepEqual(p.route.slice(-2),[land,i.outlet.at]);
+ assert.ok(p.paving.every(({at})=>at[0]<land[0]));
+ assert.equal(i.before.get(...i.outlet.at.map((v,k)=>k===1?v-1:v)),71);
+ assert.equal(planPrestigeHillRoute({...i,retainedLanding:[x+3,7,z]}).reason,'unverified-natural-landing');
+ const probe=i.world.get;
+ i.world.get=(a,y,c)=>a===x+3&&c===z&&y===7?BLOCK.AIR:probe(a,y,c);
+ assert.equal(planPrestigeHillRoute({...i,retainedLanding:land}).reason,'unverified-natural-landing');
+ i.world.get=probe;
+ const initial=i.before.get;
+ i.before.get=(a,y,c)=>a===x+3&&c===z&&y===8?BLOCK.STONE:initial(a,y,c);
+ assert.equal(planPrestigeHillRoute({...i,retainedLanding:land}).reason,'unverified-natural-landing');
+});

@@ -1,3 +1,4 @@
+import {matchesComposedHillJointRoad} from './prestige-hill-composed.mjs';
 import { bindReviewedHillFooting, isReviewedHillFooting } from './reviewed-hill-footing.mjs';
 import { derivePrestigeFirstExteriorFooting, deriveRetainedTwoTread, retainedFirstTreadLane } from './settlement-first-exterior-footing.mjs';
 import { hasExactPrestigeApproachFill, projectPrestigeApproachFill } from './prestige-approach-fill.mjs';
@@ -85,8 +86,12 @@ function deferredRoadMatchesInput(road, terminal, local, site) {
  */
 export function prepareHillsideReceiver({ world, site, catalog, blueprint, canonicalId, pose, approach,
   reservedAt, deferredRoad, knownEmptyOwners = [], enabled = true, prestige = false, pavedRoute, approachFill, preflight = false,
-  sharedYardEdge, reviewedHillFooting, hillFootingStorage }) {
-  if (reviewedHillFooting !== undefined && (!prestige || deferredRoad || !isReviewedHillFooting(reviewedHillFooting))) return fail('unverified-hill-footing');
+  sharedYardEdge, reviewedHillFooting, hillFootingStorage, composedHillJointRoad, raisedBeforeSha256 }) {
+  if(composedHillJointRoad!==undefined&&(!prestige||!deferredRoad||pavedRoute!==undefined||approachFill!==undefined||
+    !matchesComposedHillJointRoad(composedHillJointRoad,{scope:{site:site?.id,seed:world?.seed,generator:world?.base?.generationProfile?.generator},
+      original:{canonicalId,sourceVersion:catalog?.get(canonicalId)?.sourceVersion},pose,footing:reviewedHillFooting,
+      road:deferredRoad,approach,raisedBeforeSha256})))return fail('unverified-composed-hill-joint-road');
+  if (reviewedHillFooting !== undefined && (!prestige || deferredRoad && composedHillJointRoad===undefined || !isReviewedHillFooting(reviewedHillFooting))) return fail('unverified-hill-footing');
   if (sharedYardEdge !== undefined && (!prestige || !isSharedYardEdge(sharedYardEdge))) return fail('hillside-input');
   if (approachFill !== undefined && (!prestige || !pavedRoute || !deferredRoad))
     return fail('unverified-approach-fill');
@@ -186,6 +191,7 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
   }
   if (!enabled || !prestige && !['clearance', 'entrance', 'road'].includes(baseline)) return fail(baseline);
   const terminal = approach.at(-1);
+  if (deferredRoad?.retainedLanding!==undefined&&composedHillJointRoad===undefined) return fail('unverified-composed-hill-joint-road');
   if (deferredRoad !== undefined) {
     const verifiedRoad = pavedRoute === undefined
       ? deferredRoadMatchesInput(deferredRoad, terminal, local, site)
@@ -470,7 +476,7 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
   const candidate = Object.freeze({ plan, approaches: [structuredClone(mountedApproach)], approachFill: structuredClone(approachFill ?? []), hillside: true });
   issued.set(candidate, { source: JSON.stringify(blueprint), floorFeet: blueprint.walkable.map(toWorld),
     inputs: { site, catalog, blueprint: structuredClone(blueprint),
-    canonicalId, pose:structuredClone(pose), approach:structuredClone(approach), reservedAt, deferredRoad: structuredClone(deferredRoad), knownEmptyOwners:[...knownEmptyOwners], prestige, pavedRoute, approachFill:structuredClone(requestedApproachFill), sharedYardEdge, reviewedHillFooting },
+    canonicalId, pose:structuredClone(pose), approach:structuredClone(approach), reservedAt, deferredRoad: structuredClone(deferredRoad), knownEmptyOwners:[...knownEmptyOwners], prestige, pavedRoute, approachFill:structuredClone(requestedApproachFill), sharedYardEdge, reviewedHillFooting, composedHillJointRoad, raisedBeforeSha256 },
     derivedApproachFill, recessLanding: JSON.stringify(recessLanding), mountedApproach: JSON.stringify([mountedApproach]), approachFill: JSON.stringify(candidate.approachFill), deferredRoad: structuredClone(deferredRoad),
     plan: JSON.stringify(plan), cuts: JSON.stringify([...cuts.values()]), volume: JSON.stringify(volume),
     sharedYardEdge: JSON.stringify(sharedEdge), setback });
@@ -513,7 +519,8 @@ export function matchesHillsideSource(candidate, blueprint) {
 export function hillsideDeferredRoad(candidate) {
   const proof = issued.get(candidate);
   if (!proof?.deferredRoad) return;
-  return { ...structuredClone(proof.deferredRoad), reservedAt: proof.inputs.reservedAt };
+  return { ...structuredClone(proof.deferredRoad), reservedAt: proof.inputs.reservedAt,
+    composedHillJointRoad:proof.inputs.composedHillJointRoad };
 }
 
 export function verifyMountedHillsideReceiver(candidate, world, hearth) {

@@ -18,7 +18,7 @@ const sha = text => settlementEarthworksDigest(text);
  * terrain nor road rows from a proposal are ever used directly for writes.
  */
 export async function preparePrestigeSettlement({ world, storage, site, catalog, proposal,
-  reservedAt, buildHearthsDoorSuccessor, expectedPlanBytes, pavedRoutePermit, verifyPavedRoutePermit, sharedYardEdge, reviewedHillFooting }) {
+  reservedAt, buildHearthsDoorSuccessor, expectedPlanBytes, pavedRoutePermit, verifyPavedRoutePermit, sharedYardEdge, reviewedHillFooting, composedHillJointRoad }) {
   const scope = { site: site?.id, seed: world?.seed, generator: world?.base.generationProfile?.generator };
   if (typeof scope.site !== 'string' || typeof scope.generator !== 'string' || !Number.isSafeInteger(scope.seed) ||
       proposal?.kind !== prestigeProposalKind || !digest.test(proposal.beforeSha256 ?? '') ||
@@ -55,6 +55,7 @@ export async function preparePrestigeSettlement({ world, storage, site, catalog,
   const prepared = prepareHillsideReceiver({ world, site, catalog, blueprint, canonicalId, pose: proposal.pose,
     approach: proposal.approach, deferredRoad: proposal.road, reservedAt, prestige: true, pavedRoute, approachFill: proposal.approachFill,
     ...(reviewedHillFooting !== undefined && { reviewedHillFooting, hillFootingStorage: storage }),
+    ...(composedHillJointRoad!==undefined&&{composedHillJointRoad,raisedBeforeSha256:proposal.beforeSha256}),
     ...(sharedYardEdge !== undefined && { sharedYardEdge }) });
   if (!prepared.ok) return { ...prepared, state: prepared.reason };
 

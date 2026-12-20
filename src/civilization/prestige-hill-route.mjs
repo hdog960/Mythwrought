@@ -8,6 +8,7 @@ const prepare={village:prepareVillageRoad,town:prepareTownRoad,city:prepareCityR
 const span=24;
 const grid=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isSafeInteger)&&physicalCellY(p[1]-3)&&physicalCellY(p[1]+2);
 const xz=(x,z)=>x+','+z;
+const samePoint=(a,b)=>a.every((n,i)=>n===b[i]);
 const frozen=p=>Object.freeze([...p]);
 const refuse=reason=>Object.freeze({ok:false,reason});
 
@@ -15,7 +16,7 @@ const refuse=reason=>Object.freeze({ok:false,reason});
  * the endpoint proofs and reservation mask (including all functional areas).
  * Only original AIR occupied by this pad's inner support may receive new paving.
  * No exposed setter, installation, automatic support, or authority transfer. */
-export function planPrestigeHillRoute({before,world,site,start,outlet,isCurrent,reserved,readOwnedSupport,verifyEndpoint,reuseWalkableApproach=false}={}){
+export function planPrestigeHillRoute({before,world,site,start,outlet,isCurrent,reserved,readOwnedSupport,verifyEndpoint,reuseWalkableApproach=false,retainedLanding}={}){
  try{
   if(!before||!world||before===world||!['get','getPack2State'].every(k=>typeof before[k]==='function'&&typeof world[k]==='function')||
     ![isCurrent,reserved,readOwnedSupport,verifyEndpoint].every(f=>typeof f==='function')||
@@ -47,6 +48,26 @@ export function planPrestigeHillRoute({before,world,site,start,outlet,isCurrent,
     }
     wet.set(key,blocked);return blocked;
   };
+  // Optional one-cell natural landing is never an edit or permission. The
+  // stock paver planner ends on it; the final readback includes the old road.
+  let goal=end, landingBearing;
+  if(retainedLanding!==undefined){
+    if(outlet.kind!=='retained-road'||reuseWalkableApproach||!grid(retainedLanding))return refuse('unverified-natural-landing');
+    const [x,y,z]=retainedLanding;
+    if(Math.abs(x-bx)+Math.abs(z-bz)!==1||Math.abs(y-by)>1||samePoint(retainedLanding,start)||
+       reserved(x,z)!==false||readOwnedSupport(x,z))return refuse('unverified-natural-landing');
+    const check=()=>{
+      const b=readSettlementPlotBearing(before,x,z,site.biome);
+      if(!b||b.water||b.topY!==y-1||settlementCellProtected(before,x,y-1,z)||
+         before.getPack2State(x,y-1,z)!==null||world.getPack2State(x,y-1,z)!==null||
+         world.get(x,y-1,z)!==b.id||[y,y+1].some(j=>before.get(x,j,z)!==BLOCK.AIR||world.get(x,j,z)!==BLOCK.AIR||settlementCellProtected(before,x,j,z)))return null;
+      for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++)if(water(x+dx,z+dz,y-3))return null;
+      return b;
+    };
+    landingBearing=check();
+    if(!landingBearing)return refuse('unverified-natural-landing');
+    goal=retainedLanding;
+  }
   const pad=new Map();
   const addAt=(x,z)=>{
     const key=xz(x,z);
@@ -86,13 +107,14 @@ export function planPrestigeHillRoute({before,world,site,start,outlet,isCurrent,
         paving:Object.freeze([]),supports:Object.freeze([])});
   }
 
-  const search=findVillageConnection(world,site,start,end,(x,z)=>!addAt(x,z),{
-    isCurrent,bearingColumnAt:(x,z)=>x===bx&&z===bz?{topY:by-1,id:endId}:
+  const [gx,gy,gz]=goal, atGoal=(x,z)=>x===gx&&z===gz;
+  const search=findVillageConnection(world,site,start,goal,(x,z)=>!atGoal(x,z)&&!addAt(x,z),{
+    isCurrent,bearingColumnAt:(x,z)=>atGoal(x,z)?landingBearing??{topY:by-1,id:endId}:
       addAt(x,z)&&readSettlementPlotBearing(world,x,z,site.biome)
   });
   if(!isCurrent())return refuse('stale-hill-route');
   if(!search?.forward.ok||!search?.reverse.ok||search.route.length>2*span||
-    search.route.at(-1)?.some((v,i)=>v!==end[i]))return refuse('no-stock-hill-connection');
+    search.route.at(-1)?.some((v,i)=>v!==goal[i]))return refuse('no-stock-hill-connection');
   const road=prepare[site.classification](world,{site,routes:[search.route],reserved:(x,z)=>!addAt(x,z),
     retainNaturalApproaches:true});
   if(!road?.cells.length||!road.isCurrent()||!isCurrent())return refuse('no-additive-paving');
@@ -106,10 +128,11 @@ export function planPrestigeHillRoute({before,world,site,start,outlet,isCurrent,
     const value=Reflect.get(world,k,world);
     return typeof value==='function'?value.bind(world):value;
   }});
-  if(!verifyPavedVillageConnections(paved,[search.route]).ok)return refuse('paved-hill-navigation');
+  const complete=retainedLanding?[...search.route,end]:search.route;
+  if(!verifyPavedVillageConnections(paved,[complete]).ok)return refuse('paved-hill-navigation');
   if(!isCurrent())return refuse('stale-hill-route');
   const supports=search.route.slice(1,-1).map(([x,,z])=>Object.freeze(addAt(x,z)));
-  return Object.freeze({ok:true,route:Object.freeze(search.route.map(frozen)),
-    paving:road.cells,supports:Object.freeze(supports)});
+  return Object.freeze({ok:true,route:Object.freeze(complete.map(frozen)),
+    paving:road.cells,supports:Object.freeze(supports),...(retainedLanding&&{retainedLanding:frozen(retainedLanding)})});
  }catch{return refuse('unproved-hill-input');}
 }

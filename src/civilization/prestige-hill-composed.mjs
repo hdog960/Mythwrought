@@ -1,15 +1,17 @@
-import {BLOCK,collides} from '../voxel.mjs';
+import {BLOCK,collides,worldKey} from '../voxel.mjs';
 import {isCandidateGeologyMaterial} from '../living-underworld/protected-entrance-envelope.mjs';
 import {mountainV8Material} from '../manual-biomes/mountain-v8-materials.mjs';
 import {createMobSourceRevision} from '../mobs/source-edit-epoch.mjs';
 import {readVillagePlacementSave} from './placement-save-repair.mjs';
 import {openVillagePlacementStage} from './placement-stage.mjs';
 import {inspectTerrainPreparationCell} from './terrain-preparation-protection.mjs';
-import {settlementCellProtected} from './site-discovery.mjs';
+import {settlementCellProtected,readSettlementPlotBearing} from './site-discovery.mjs';
 import {inspectWalkableSettlementEntrance} from './village-connection.mjs';
 import {planPrestigeHillBrush} from './prestige-hill-brush.mjs';
+import {reviewedHillFootingStamp,isReviewedHillFooting} from './reviewed-hill-footing.mjs';
 import {planPrestigeHillRoute} from './prestige-hill-route.mjs';
 
+const jointRoads=new WeakMap();
 const bytes=JSON.stringify, pin=/^[a-f0-9]{64}$/;
 async function sha(text){
  const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
@@ -19,6 +21,38 @@ const fail=state=>Object.freeze({ok:false,state});
 const key=at=>at.join(',');
 const same=(a,b)=>bytes(a)===bytes(b);
 const scopeOf=(world,site)=>({site:site.id,seed:world.seed,generator:world.base.generationProfile.generator});
+/** Only an already rederived, current branded route can join reviewed footing.
+ * A serialized road or forged object cannot opt in. */
+export function matchesComposedHillJointRoad(token,{scope,original,pose,footing,road,approach,raisedBeforeSha256}={}){
+ const p=jointRoads.get(token);
+ return Boolean(p&&p.current()&&isReviewedHillFooting(footing)&&
+   p.stamp===reviewedHillFootingStamp(footing)&&same(p.scope,scope)&&same(p.original,original)&&same(p.pose,pose)&&
+   p.raisedBeforeSha256===raisedBeforeSha256&&same(p.approach,approach)&&same(p.road,road));
+}
+/** Read only the exact new shoulder column in the current native draft.
+ * Stock bearing checks retain every other source and protection predicate. */
+export function readComposedHillJointRoadBearing(token,world,x,z,biome){
+ try{
+  const p=jointRoads.get(token), top=p?.pavers.get(key([x,z]));
+  if(!top||!p.current()||world?.seed!==p.scope.seed||biome!==p.biome||
+    world.base?.generationProfile?.generator!==p.scope.generator||!(world.base.edits instanceof Map))return null;
+  const base=world.base, allowed=new Set();
+  for(let y=top-2;y<=top+2;y++){
+    const at=[x,y,z], k=worldKey(...at), placed=p.additions.get(key(at));
+    if(world.get(...at)!==p.composed.get(...at)||!same(world.getPack2State(...at),p.composed.getPack2State(...at)))return null;
+    if(placed!==undefined){
+      if(p.originalWorld.get(...at)!==BLOCK.AIR||base.edits.get(k)!==placed||world.get(...at)!==placed)return null;
+      allowed.add(k);
+    }else if(base.edits.has(k)!==p.originalWorld.base.edits.has(k)||base.edits.get(k)!==p.originalWorld.base.edits.get(k))return null;
+  }
+  if(!allowed.has(worldKey(x,top,z)))return null;
+  const edits=Object.freeze({has:k=>base.edits.has(k)&&!allowed.has(k)});
+  const baseView=new Proxy({}, {get(_,k){const v=k==='edits'?edits:Reflect.get(base,k,base);return typeof v==='function'?v.bind(base):v;}});
+  const view=new Proxy({}, {get(_,k){const v=k==='base'?baseView:Reflect.get(world,k,world);return typeof v==='function'?v.bind(world):v;}});
+  const b=readSettlementPlotBearing(view,x,z,biome);
+  return b?.topY===top&&b.id===p.additions.get(key([x,top,z]))&&p.current()?b:null;
+ }catch{return null;}
+}
 const constructionReads=['manual14Layer','manual14Collision','pack3Runtime','pack5Layer','pack5Collision','stagedNonblockCollision'];
 
 const protectedReasons=new Set(['reserved','generated-cave','authored-cave','underworld-route','district-feature',
@@ -100,7 +134,7 @@ export async function openPrestigeHillComposed({before,storage,site,beforeSha256
     if(id!==undefined)top.set(key([x,z]),Object.freeze({at,id,ring:zone==='platform'?0:1}));
   }
   const readOwnedSupport=(x,z)=>revision()===epoch?top.get(key([x,z]))??null:null;
-  async function planRoad({reserved,retainedPavingBytes,reviewedExteriorDock}={}){
+  async function checkRoad({reserved,retainedPavingBytes,reviewedExteriorDock}={},joint=false){
     if(typeof reserved!=='function'||!current())return fail('stale-or-unproved-road-context');
     const {door,outlet}=spec;
     if(!outlet||!door)return fail('unproved-road-endpoints');
@@ -129,11 +163,35 @@ export async function openPrestigeHillComposed({before,storage,site,beforeSha256
     const winner=reviewedExteriorDock===undefined&&inspectWalkableSettlementEntrance(world,door.candidate,door.entry);
     const start=reviewedExteriorDock??(winner&&door.candidate.approaches[winner.entrance.index].at(-1));
     if(!start||!same(start,door.dock)||!current())return fail('unwalkable-door-dock');
-    const proof=planPrestigeHillRoute({world,before,site,start,outlet,reuseWalkableApproach:outlet.kind==='retained-road',reserved:(x,z)=>reservedAt(x,0,z)||reserved(x,z)!==false,readOwnedSupport,isCurrent:()=>revision()===epoch,
-      verifyEndpoint:(at,kind)=>kind==='door'?same(at,start):kind===outlet.kind&&same(at,outlet.at)});
+    const proof=planPrestigeHillRoute({world,before,site,start,outlet,reuseWalkableApproach:!joint&&outlet.kind==='retained-road',reserved:(x,z)=>reservedAt(x,0,z)||reserved(x,z)!==false,readOwnedSupport,isCurrent:()=>revision()===epoch,
+      verifyEndpoint:(at,kind)=>kind==='door'?same(at,start):kind===outlet.kind&&same(at,outlet.at),...(joint&&spec.retainedLanding!==undefined&&{retainedLanding:spec.retainedLanding})});
     return current()?proof:fail('stale-composed-road');
   }
   if(!current())return fail('stale-composed-before');
-  return Object.freeze({ok:true,world,readOwnedSupport,current,planRoad,grantsAuthority:false});
+  const planRoad=args=>checkRoad(args);
+  // Local developer host opens its independently pinned spec and review. The
+  // token is bound to that raw scope and is not a placement/owner lease.
+  async function planJointRoad({reviewBytes,reviewSha256,retainedPavingBytes}={}){
+    try{
+      if(typeof reviewBytes!=='string'||!pin.test(reviewSha256??'')||await sha(reviewBytes)!==reviewSha256||
+         !current()||spec.outlet?.kind!=='retained-road')return fail('unreviewed-joint-hill-road');
+      const r=JSON.parse(reviewBytes);
+      if(r.schema!=='mythwrought.dev-composed-hill-joint-road.v1'||r.specSha256!==specSha256||
+         !pin.test(r.stamp??'')||!pin.test(r.raisedBeforeSha256??'')||!same(r.scope,scope)||
+         !pin.test(r.original?.sourceVersion??'')||typeof r.original?.canonicalId!=='string'||
+         !Array.isArray(r.approach)||r.approach.length<3||r.approach.length>5||
+         !same(r.approach.at(-1),spec.door?.dock))return fail('unverified-joint-hill-road-scope');
+      const p=await checkRoad({reserved:()=>false,retainedPavingBytes,reviewedExteriorDock:spec.door.dock},true);
+      if(!p.ok||!p.paving?.length||p.route.length>9||p.route[0][1]===p.route.at(-1)[1]||!current())
+        return fail('no-short-nonzero-uphill-joint-road');
+      const road={route:p.route,cells:p.paving,...(p.retainedLanding&&{retainedLanding:p.retainedLanding})};
+      if(await sha(bytes(road))!==r.roadSha256||!current())return fail('wrong-joint-hill-road-bytes');
+      const token=Object.freeze({});
+      jointRoads.set(token,{...r,road,current,originalWorld:before,composed:world,additions,biome:spec.biome,
+        pavers:new Map(p.paving.map(({at:[x,y,z]})=>[key([x,z]),y]))});
+      return Object.freeze({ok:true,token,road,grantsAuthority:false});
+    }catch{return fail('unverified-joint-hill-road-scope');}
+  }
+  return Object.freeze({ok:true,world,readOwnedSupport,current,planRoad,planJointRoad,grantsAuthority:false});
  }catch{return fail('unproved-composed-input');}
 }

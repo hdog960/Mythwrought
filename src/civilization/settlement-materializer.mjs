@@ -30,6 +30,7 @@ import { footprintCutsWithinPlan, maxSettlementFootprintCuts } from './settlemen
 import { applyHillsideReceiver, conflictsWithHillside, hillsideDeferredRoad, matchesHillsideSource, verifyMountedHillsideReceiver } from './settlement-hillside.mjs';
 import { inspectSettlementVegetation, inspectTerrainPreparationCell } from './terrain-preparation-protection.mjs';
 import { placeVillageTrade, tradeNativeMaterialOverrides, tradePlacementTransform } from './trade-materializer.mjs';
+import { verifyPavedVillageConnections } from './village-connection.mjs';
 import { prepareCityRoadPlacement, prepareTownRoadPlacement, prepareVillageRoadPlacement } from './road-placement.mjs';
 
 export const hearthUsesPack3 = ({ overlay }) => overlay.staticPlacements.some(cell => cell.asset.startsWith('pack3:'));
@@ -528,12 +529,13 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     const record = encodeVillagePlacementStage({ ...scope, plans: positioned.map(plot => plot.plan), before, staged });
     let paving;
     if (deferredRoad) {
-      const { route, cells, reservedAt } = deferredRoad;
+      const { route, cells, reservedAt, retainedLanding, composedHillJointRoad } = deferredRoad;
+      const laying=retainedLanding?route.slice(0,-1):route;
       const prepare = { village: prepareVillageRoadPlacement, town: prepareTownRoadPlacement,
         city: prepareCityRoadPlacement }[site.classification];
       const bounds = hillside.plan.bounds;
       const rebuilt = prepare({ getWorld: () => candidate, storage: draft, site, plots: positioned.map(plot => plot.plan),
-        routes: [route], retainNaturalApproaches: true, verifyNavigation: true, retainPack3Owner: owners.includePack3,
+        routes: [laying], retainNaturalApproaches: true, verifyNavigation: true, retainPack3Owner: owners.includePack3, composedHillJointRoad,
         reserved(x, z) {
           const [, feet] = route.find(([px, , pz]) => px === x && pz === z);
           return reservedAt(x, feet - 1, z) !== false ||
@@ -547,6 +549,15 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
       const pavedDraft = draftVillagePlacementStorage(seed, roadStage.staged, world.base.authoredTerrain);
       const paved = openSource(pavedDraft);
       mountSettlementConstruction(paved, pavedDraft, owners);
+      if(retainedLanding){
+        const [x,feet,z]=retainedLanding, [rx,rf,rz]=route.at(-1);
+        const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+        if(![feet-2,feet-1,feet,feet+1].every(y=>world.get(x,y,z)===paved.get(x,y,z)&&
+          same(world.getPack2State(x,y,z),paved.getPack2State(x,y,z)))||
+          !same(world.getPack2State(rx,rf-1,rz),paved.getPack2State(rx,rf-1,rz))||
+          !verifyPavedVillageConnections(paved,[route]).ok)
+          throw new SettlementLayoutRefusal('Natural hill landing or retained road changed');
+      }
       if (!verifyMountedHillsideReceiver(hillside, paved, hillsideHearth))
         throw new SettlementLayoutRefusal('Paved hillside floor or approach is not walkable');
       paving = rebuilt.record;

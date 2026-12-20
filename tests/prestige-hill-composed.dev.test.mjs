@@ -76,3 +76,15 @@ test('independent reservation raw pin, closed coverage, protected face and unkno
  for(const f of [fixture({tight:true}),fixture({reservedColumns:[[x+2,z]]}),fixture({unmountedOwner:true})])
   assert.equal((await openPrestigeHillComposed(f)).ok,false);
 });
+
+test('a true computed but unreviewed natural outlet cannot enter the joint retained-road lane',async()=>{
+ const input=fixture(),o=await openPrestigeHillComposed(input);
+ assert.equal((await o.planRoad({reserved})).ok,true);
+ const reviewBytes=JSON.stringify({schema:'mythwrought.dev-composed-hill-joint-road.v1',specSha256:input.specSha256});
+ assert.equal((await o.planJointRoad({reviewBytes,reviewSha256:hash(reviewBytes)})).state,'unreviewed-joint-hill-road');
+ const spec=JSON.parse(input.specBytes);
+ spec.outlet={kind:'retained-road',at:spec.outlet.at,stageSha256:'f'.repeat(64)};
+ const specBytes=JSON.stringify(spec);
+ const retained=await openPrestigeHillComposed({...input,specBytes,specSha256:hash(specBytes)});
+ assert.equal((await retained.planJointRoad({reviewBytes,reviewSha256:hash(reviewBytes)})).state,'unverified-joint-hill-road-scope');
+});

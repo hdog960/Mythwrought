@@ -106,11 +106,11 @@ export function prepareVillageBridgePlacement({ getWorld, storage, site, start, 
 }
 
 function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, routes, reserved, plots,
-  retainNaturalApproaches, verifyNavigation = false, expandedManual14Store, retainPack3Owner = false },
+  retainNaturalApproaches, verifyNavigation = false, expandedManual14Store, retainPack3Owner = false, composedHillJointRoad },
   extendExistingStreet = false) {
   const world = getWorld(), { seed } = world;
   const scope = Object.freeze({ site: site.id, seed, generator: world.base.generationProfile?.generator });
-  const plan = prepareRoad(world, { site, route, routes, reserved, retainNaturalApproaches });
+  const plan = prepareRoad(world, { site, route, routes, reserved, retainNaturalApproaches, composedHillJointRoad });
   if (!plan) return { ok: false, state: 'road-preflight' };
   const roof = bindVillagePack3Save(storage, seed);
   const mountedPack3 = Boolean(world.pack3Runtime?.size()) || roof.bytes.some(bytes => bytes !== null);
