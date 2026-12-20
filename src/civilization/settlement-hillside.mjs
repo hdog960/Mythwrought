@@ -6,7 +6,7 @@ import { matchesPrestigePavedRoute } from './prestige-paved-route.mjs';
 import { pavingProtection } from './prestige-road-detour.mjs';
 import { STEP_HEIGHT } from '../physics.mjs';
 import { BLOCK, collides, worldKey } from '../voxel.mjs';
-import { physicalCellY } from '../world-height.mjs';
+import { physicalCellY, PHYSICAL_MAX_Y } from '../world-height.mjs';
 import { orientFoundationContact } from './settlement-foundation-centers.mjs';
 import { inSettlementSiteRegion, maxSettlementEntranceCuts, maxSettlementTerrainCutDepth,
   previewSettlementEntranceCuts } from './settlement-entrance-cuts.mjs';
@@ -372,6 +372,25 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
       approachFill = rows;
       recessLanding = { at: put, kind: 'one-block', rows };
     }
+    // A recessed opening still has a first exterior step. If the two columns descend
+    // by one, compose the existing projections and keep both independently checked rows.
+    if (deferredRoad && composedHillJointRoad === undefined && (!preflight || !conflicts.length) &&
+        approach[0][1] === lip[1]-1 && !groundedLane(view,originalLane,threshold)) {
+      const tread = derivePrestigeFirstExteriorFooting({ world, view, site, approach, road:deferredRoad,
+        inFootprint:local, reservedAt, knownEmptyOwners, cuts });
+      if (tread && groundedLane(tread.view,originalLane,threshold) && groundedLane(tread.view,deferredRoad.route,terminal)) {
+        const rows = [...(approachFill ?? []), ...tread.rows];
+        for (const {x,z} of rows) for (let a=x-1;a<=x+1;a++) for (let b=z-1;b<=z+1;b++)
+          for (let level=0;level<=PHYSICAL_MAX_Y;level++) {
+            const id = world.get(a,level,b);
+            if (!Number.isSafeInteger(id) || id===76 || world.getPack2State(a,level,b)?.id===76)
+              return fail('protected-approach-fill',[a,level,b]);
+          }
+        approachFill = rows;
+        view = tread.view;
+        derivedApproachFill = true;
+      }
+    }
     // Only exact full authored threshold/next tile are previewed here. Stock
     // player traversal re-checks both ways again on the actual mounted asset.
     const preview = { ...view, get: (x,y,z) => authoredFloors.some(at => same(at,[x,y,z])) ? BLOCK.STONE : view.get(x,y,z) };
@@ -454,7 +473,8 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
   const inspected = preflight && { bounds, groundPlanComplete: plan?.ok === true, conflicts,
     terrain: { cuts: [...proposedCuts.values()], foundation: plan?.foundation ?? [] },
     readOnlyPath: visibleApproach, entrance: plan?.entrances?.[0], mountCells: [...authoredCells.values()],
-    ...(derivedApproachFill && { derivedApproachFill: structuredClone(approachFill) }),
+    // The separate landing advisory already accounts for the prefix of this projection.
+    ...(derivedApproachFill && { derivedApproachFill: structuredClone(approachFill.slice(recessLanding?.rows?.length ?? 0)) }),
     ...(recessLanding && { recessLanding: structuredClone(recessLanding) }) };
   if (!plan?.ok) {
     const failure = fail(plan?.reason ?? 'catalog-refused');

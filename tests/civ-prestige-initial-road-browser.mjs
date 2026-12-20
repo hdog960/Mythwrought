@@ -51,9 +51,13 @@ assert.ok(identity);
 const portals=original.portals.filter(p=>p.from==='outside'&&p.passable===true);
 assert.equal(portals.length,1);
 const globalAt=local=>local.map((n,i)=>n+plan.pose.origin[i]);
-const features=original.placements.filter(p=>p.purpose && p.operational===false &&
+const features=original.placements.filter(p=>p.purpose && (p.operational===false ||
+  (p.role==='furnishing' && p.workingMechanics===false && p.operational===undefined)) &&
   ['live:dirt','live:wood'].includes(p.asset)).map(p=>({at:globalAt(p.at),purpose:p.purpose,
     id:p.asset==='live:dirt'?BLOCK.DIRT:BLOCK.WOOD}));
+const display=features.find(f=>f.purpose==='winter-root-display-no-harvest');
+if(original.id==='r1:greenhouse:snow:small:001')
+  assert.deepEqual(features.map(f=>f.purpose),['cold-storage-bench','dry-tools-bin','empty-frost-tray','winter-root-display-no-harvest']);
 const threshold={at:globalAt(portals[0].at),facing:'north'};
 assert.equal(plan.approaches.length,1);
 const lane=plan.approaches[0];
@@ -199,7 +203,8 @@ try{
         report.bed=await page.evaluate(at=>window.__mythwroughtTest.pack5Block(...at),at);
         assert.equal(report.bed?.symbolicId,bed.asset);
         await aimStockVoxel(page,at);
-      }else await aimStockVoxel(page,globalAt([Math.floor(original.footprint.width/2),1,Math.floor(original.footprint.depth/2)]));
+      }else if(display) await aimStockVoxel(page,display.at);
+      else await aimStockVoxel(page,globalAt([Math.floor(original.footprint.width/2),1,Math.floor(original.footprint.depth/2)]));
       await page.waitForTimeout(500);
       report.inside=sha(await page.screenshot({path:resolve(out,'inside.png')}));
     }

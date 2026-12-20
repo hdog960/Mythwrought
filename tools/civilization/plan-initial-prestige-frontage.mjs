@@ -74,6 +74,13 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       ![0,1].includes(door.at[2]) || !Array.isArray(blueprint.placements) || ![w,h,d].every(v=>inRange(v,128)) ||
       !Number.isSafeInteger(s) || s < 0 || s > 8 || !inRange(contract.foundations.length,maxColumns-7))
     return refuse('unsupported-frontage');
+  // A recessed opening may have no authored porch. Only the stock natural landing or
+  // a single stock-supported infill can connect it. Allow at most one additional
+  // stock-supported exterior step and rank against both surfaces.
+  const porch = door.at[2] === 1 && blueprint.walkable.some(([x,y,z])=>x===door.at[0] && y===1 && z===0) &&
+    blueprint.placements.some(p=>['floor','foundation'].includes(p.role) && p.occupancy?.kind==='full-cell' &&
+      p.at[0]===door.at[0] && p.at[1]===0 && p.at[2]===0);
+  const needsLanding = door.at[2] === 1 && !porch;
   const x0 = cx-Math.floor(w/2), z0 = cz-Math.floor(d/2), pad = radius+s;
   const claimed = claimedColumns(world.base,x0-pad,z0-pad-7,x0+w+pad,z0+d+pad);
   if (!claimed) return refuse('unknown-district');
@@ -117,8 +124,35 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   const offsets = [];
   for(let dz=-radius;dz<=radius;dz++) for(let dx=-radius;dx<=radius;dx++)
     offsets.push({x:x0+dx,z:z0+dz,dist:dx*dx+dz*dz});
-  for(const {x,z,dist} of offsets.sort((a,b)=>a.dist-b.dist)) {
-    if (columns.size + contract.foundations.length + 7 > maxColumns) break;
+  // Rank the existing bounded window by shared, sparse reads of real contacts. A sample can
+  // rule a pose out but can never accept one. Leave room for a complete exact placement.
+  let order = offsets.sort((a,b)=>a.dist-b.dist);
+  if (needsLanding && contract.foundations.length >= 64) {
+    const ranked = [];
+    const limit = Math.min(Math.floor(maxColumns/3),maxColumns-contract.foundations.length-8);
+    const pitch = Math.max(3,Math.ceil(Math.sqrt((2*radius+w)*(2*radius+d)/Math.max(1,limit))));
+    for (const option of order) {
+      const {x,z,dist} = option;
+      const samples = [];
+      for (const [a,b] of contract.foundations) {
+        if ((x+a)%pitch || (z+b)%pitch) continue;
+        if (columns.size>=limit && !columns.has(key(x+a,z+b))) break;
+        const feet = bearing(x+a,z+b);
+        if (feet===null) { samples.push(null); break; }
+        samples.push(feet);
+      }
+      if (samples.includes(null)) continue;
+      const min = Math.min(...samples), max = Math.max(...samples);
+      if (max-min > contract.maxFoundationDepth+maxSettlementTerrainCutDepth) continue;
+      const nearest = samples.length ? max-min : 0;
+      ranked.push({...option,priority:Math.sqrt(dist)+12*nearest});
+    }
+    metrics.sampledColumns = columns.size;
+    metrics.sampleSurvivors = ranked.length;
+    order = ranked.sort((a,b)=>a.priority-b.priority);
+  }
+  for(const {x,z,dist} of order) {
+    if (columns.size + contract.foundations.length + 7 + Number(needsLanding) > maxColumns) break;
     if (!clear(x,z,(i,j)=>claimed.has(key(i,j))) ||
         [2,3,4,5].some(offset=>claimed.has(key(x+door.at[0],z-offset)))) continue;
     metrics.poses++;
@@ -129,6 +163,17 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       lane.push([u,feet,v]);
     }
     if (lane.length<5) { reject('no-straight-outlet'); continue; }
+    const landing = needsLanding ? bearing(u,z) : null;
+    if (needsLanding && (landing === null || landing-1>lane[0][1]+1 || landing+2<lane[0][1])) {
+      reject('no-dry-door-landing'); continue;
+    }
+    if (needsLanding && contract.foundations.some(([dx,dz])=>{
+      const k = key(x+dx,z+dz);
+      if (!columns.has(k)) return false;
+      const b = columns.get(k);
+      return !b || b.water || b.topY+1>Math.min(landing,lane[0][1]+1)+maxSettlementTerrainCutDepth ||
+        b.topY+1<Math.max(2,lane[0][1]-2,landing-1)-contract.maxFoundationDepth;
+    })) { reject('known-contact-conflict'); continue; }
     const heights = [];
     for (const [dx,dz] of contract.foundations) {
       const feet = bearing(x+dx,z+dz);
@@ -138,7 +183,11 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     if (heights.length !== contract.foundations.length) { reject('missing-dry-bearing'); continue; }
     metrics.supported++;
     const min = Math.min(...heights), max = Math.max(...heights), front = lane[0][1];
-    for(let y=Math.min(max+1,front+2);y>=Math.max(front-2,2);y--) {
+    const highest = needsLanding ? Math.min(landing,front+1) : Math.min(max+1,front+2);
+    const lowest = Math.max(2,front-2,needsLanding ? landing-1 : 0);
+    if (needsLanding && metrics.supported<=3)
+      (metrics.supportSamples ??= []).push({x,z,min,max,front,landing,lowest,highest});
+    for(let y=highest;y>=lowest;y--) {
       if (y-min>contract.maxFoundationDepth || max-y>maxSettlementTerrainCutDepth) continue;
       let cuts=0, fill=0;
       for(const feet of heights) { cuts+=Math.max(0,feet-y); fill+=Math.max(0,y-feet); }
@@ -147,10 +196,11 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       if(rise===2 && (cuts || lane[1][1]!==front || lane[2][1]!==front) || rise===1 && lane[1][1]<front) continue;
       if(rise>0) approach[0][1]+=rise;
       if(rise===2) approach[1][1]++;
-      const cost=cuts*6+fill+(rise>0?150:0)+Math.sqrt(dist);
+      const addedLanding = needsLanding && y===landing;
+      const cost=cuts*6+fill+(rise>0?150:0)+(addedLanding?12:0)+Math.sqrt(dist);
       scores.push({x,y,z,cost,lane,approach});
       metrics.scored++;
-      if(!cuts && rise<=0) metrics.naturalEntry=true;
+      if(!cuts && rise<=0 && !addedLanding) metrics.naturalEntry=true;
     }
     if (scores.length>=targetScores && metrics.naturalEntry) break;
   }
@@ -174,7 +224,11 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     if(!road) { reject('paving-refused'); continue; }
     const pose={origin:[x,y,z],turns:0};
     const fit=prepareHillsideReceiver({world,site,catalog,blueprint,canonicalId,pose,approach,reservedAt,deferredRoad:road,prestige:true});
-    if(!fit.ok) { reject(fit.reason); continue; }
+    if(!fit.ok) {
+      reject(fit.reason);
+      metrics.firstRefusal ??= {pose,approach,at:fit.at,reason:fit.reason,protection:fit.protection};
+      continue;
+    }
     if (!current() || hash(site)!==siteSha256 || hash(catalog.get(canonicalId).placement)!==placementContractSha256)
       return refuse('stale-frontage');
     const proposal = { kind:prestigeProposalKind, scope:{site:site.id,seed,generator}, beforeSha256,

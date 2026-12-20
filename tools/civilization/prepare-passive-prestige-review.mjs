@@ -12,8 +12,9 @@ import { settlementClassForSite } from '../../src/civilization/settlement-identi
 import { preparePrefabReviewPacket } from './prepare-prefab-review-packet.mjs';
 import { openOriginalServiceProduction, writeOriginalServiceProduction } from './write-original-service-production.mjs';
 
-const [directory, indexSha, out] = process.argv.slice(2);
-assert(out, 'EVIDENCE_DIRECTORY INPUTS_SHA256 NEW_DRAFT_DIRECTORY');
+const [directory, indexSha, out, mode, ...rest] = process.argv.slice(2);
+assert(out && !rest.length && (mode===undefined || mode==='--witness-only'),
+  'EVIDENCE_DIRECTORY INPUTS_SHA256 NEW_DRAFT_DIRECTORY [--witness-only]');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const hash = obj => sha(JSON.stringify(obj));
 const input = name => readFile(join(directory, name));
@@ -45,14 +46,29 @@ assert.equal(sha(raw), sourceVersion);
 assert.deepEqual(JSON.parse(gunzipSync(await readFile(candidate.payload))),source);
 assert.equal(subject.role, 'passive-public-access');
 assert.match(canonicalId, /^r1:greenhouse:[a-z-]+:(small|medium):\d+$/);
-assert.deepEqual([source.id,source.category,source.architecturalIdentity.actualGrowing],[canonicalId,'greenhouse',false]);
-assert(source.placements.every(p => ['live:stone','live:wood','live:dirt','pack4:030'].includes(p.asset) &&
-  !p.operational && (!p.purpose || (p.operational === false &&
-    ['raised-growing-tray','decorative-potting-soil','potting-table'].includes(p.purpose)))));
+assert.deepEqual([source.id,source.category],[canonicalId,'greenhouse']);
+const winter = canonicalId==='r1:greenhouse:snow:small:001' &&
+  sourceVersion==='8d236275eadd1806e2bf26b5ec3f353c0e900ebde3e54871329a5e0f2155c1cd';
+const identity = source.architecturalIdentity;
+const exhibits = ['cold-storage-bench','dry-tools-bin','empty-frost-tray','winter-root-display-no-harvest'];
+if (winter) {
+  assert.deepEqual([identity.heating,identity.greenhouseGrowth],[false,false]);
+  assert(source.placements.every(p => ['live:stone','live:wood','pack4:030'].includes(p.asset) &&
+    !p.operational && !p.workingMechanics && (!p.purpose || (p.asset==='live:wood' &&
+      ((p.role==='support' && p.purpose==='snowbud-winter-rib' && p.loadApproved===false) ||
+       (p.role==='furnishing' && p.workingMechanics===false && exhibits.includes(p.purpose)))))));
+} else {
+  assert.equal(identity.actualGrowing,false);
+  assert(source.placements.every(p => ['live:stone','live:wood','live:dirt','pack4:030'].includes(p.asset) &&
+    !p.operational && (!p.purpose || (p.operational === false &&
+      ['raised-growing-tray','decorative-potting-soil','potting-table'].includes(p.purpose)))));
+}
 assert(source.walkable.length && source.walkable.every(at=>at[1]===1));
 const doors = source.portals.filter(p => p.from === 'outside');
 assert.equal(doors.length, 1);
-assert(source.portals.every(p => p.opening === 'passage' && p.passable === true && p.at[1] === 1));
+assert(source.portals.every(p => p.passable === true && p.at[1] === 1));
+if (winter) assert.deepEqual(source.portals.map(p=>p.opening),['wide-storm-vestibule','two-high-authored-opening']);
+else assert(source.portals.every(p=>p.opening==='passage'));
 assert.deepEqual(contract.entrances,[{at:doors[0].at,facing:'north',road:true}]);
 
 const sessionHashes = new Set();
@@ -90,8 +106,9 @@ async function verifySite(prefix) {
   assert.equal(plan.pose.turns, 0);
   assert.equal(plan.approaches.length, 1);
   assert.deepEqual(plan.approaches[0].at(-1),plan.road.route[0]);
+  const supportKeys = winter ? ['recessLanding','derivedApproachFill'] : [];
   assert(!Object.keys(plan).some(k => !['kind','scope','beforeSha256','original','pose','approaches','volumeSha256',
-    'volumeCells','cuts','foundation','road'].includes(k)), 'Special support or access needs separate review');
+    'volumeCells','cuts','foundation','road',...supportKeys].includes(k)), 'Special support or access needs separate review');
   assert(plan.volumeCells > 0 && plan.road.cells.length && consecutiveVillageRoadStages(placement,paving,scope));
   const placed = openVillagePlacementStage(placement,scope).stage, paved = openVillagePlacementStage(paving,scope).stage;
   assert.equal(hash(placed.before),plan.beforeSha256);
@@ -105,6 +122,38 @@ async function verifySite(prefix) {
   assert.deepEqual(placed.staged,paved.before);
   assert.deepEqual(placed.plots,[{...plan.original,...plan.pose}]);
   assert.deepEqual(placed.plots,paved.plots);
+  if (winter) {
+    // Exact unoccupied recess only. Support must be in the normal placement edits, still present
+    // after paving, and walked at its finished level. No caller-proposed support is admissible.
+    const [lip,tread] = plan.approaches[0];
+    assert.deepEqual(lip,[ox+dx,oy+1,oz]);
+    assert.equal(tread[0],lip[0]);
+    assert.equal(tread[2],oz-1);
+    const at = [lip[0],oy,oz];
+    const row = ([x,y,z])=>({x,z,fromY:y-1,toYExclusive:y});
+    const natural = plan.recessLanding?.kind==='natural';
+    assert.deepEqual(plan.recessLanding,natural ? {at,kind:'natural'} : {at,kind:'one-block',rows:[row(lip)]});
+    const support = natural ? [] : [row(lip)];
+    if (plan.derivedApproachFill !== undefined) {
+      assert.equal(tread[1],oy);
+      support.push(row(tread));
+      assert.deepEqual(plan.derivedApproachFill,support);
+    }
+    // Check both columns even when the supplied plan claims a natural step. A missing
+    // support declaration must not turn a real staged edit into a natural landing.
+    for (const stage of [placed,paved]) {
+      const edits = JSON.parse(stage.staged.base[0]).edits;
+      for (const [x,feet,z] of [lip,tread]) {
+        const expected = support.some(f=>f.x===x && f.z===z) ? [[x,feet-1,z,BLOCK.STONE]] : [];
+        assert.deepEqual(edits.filter(e=>e[0]===x && e[2]===z),expected);
+      }
+    }
+    for (const {x,z,fromY:y} of support) {
+      assert(!plan.foundation.some(f=>f.x===x && f.z===z && f.fromY<=y && f.toYExclusive>y));
+      assert(!plan.cuts.some(c=>c.at[0]===x && c.at[1]===y && c.at[2]===z));
+    }
+    assert(plan.foundation.reduce((n,r)=>n+r.toYExclusive-r.fromY,0)+plan.cuts.length+support.length<=contract.maxFoundationCells);
+  }
   assert.deepEqual(paved.road,plan.road.cells);
   assert.deepEqual(report.plot,placed.plots[0]);
   assert(!report.settlementApproval && !report.catalogApproval);
@@ -143,9 +192,10 @@ async function verifySite(prefix) {
   }
   const banks = Object.fromEntries(Object.entries(paved.staged).map(([k,v])=>[k,hash(v)]));
   assert.equal(Object.keys(banks).length,6);
-  const features = source.placements.filter(p=>p.purpose).map(p=>({at:worldAt(p.at),purpose:p.purpose,
+  const features = source.placements.filter(p=>p.purpose && (!winter || p.role==='furnishing')).map(p=>({at:worldAt(p.at),purpose:p.purpose,
     id:p.asset==='live:dirt'?BLOCK.DIRT:BLOCK.WOOD}));
-  assert(features.some(f=>f.purpose==='potting-table') && features.some(f=>f.purpose==='decorative-potting-soil'));
+  if (winter) assert.deepEqual(features.map(f=>f.purpose),exhibits);
+  else assert(features.some(f=>f.purpose==='potting-table') && features.some(f=>f.purpose==='decorative-potting-soil'));
   for (const readback of [report.before,report.saved,report.cold]) {
     assert.deepEqual(readback,{revisions:[1,2,2],expected:stages,name:report.identity.name,
       roads:paved.road.map(c=>c.at.join(',')),blocks:paved.road.map(()=>71),features,faults:[],banks});
@@ -155,7 +205,10 @@ async function verifySite(prefix) {
   assert(paved.road.every(({at:[x,y,z]})=>covers([x,y+1,z])));
   assert(plan.road.route.every(covers) && plan.approaches[0].every(covers));
   assert(source.portals.every(p=>covers(worldAt(p.at))));
-  const room = source.rooms.find(r=>r.id==='potting-workroom');
+  if (winter) for (const {at:[x,y,z]} of features)
+    assert(route.some(([a,b,c])=>Math.abs(Math.floor(a)-x)+Math.abs(Math.floor(c)-z)===1 &&
+      b===y && source.walkable.some(([i,j,k])=>i+ox===Math.floor(a) && j+oy===b && k+oz===Math.floor(c))));
+  const room = source.rooms.find(r=>r.id===(winter?'rear-stem-winter-growing-nave':'potting-workroom'));
   assert(room && route.at(-1).every((v,i)=>v>=room.min[i]+origin[i] && v<room.max[i]+origin[i]));
   for (const [trip,points] of [[report.inward,route],[report.outward,route.toReversed()]]) {
     assert.deepEqual(trip.completed.map(c=>c.point),points);
@@ -177,35 +230,49 @@ async function verifySite(prefix) {
   return {schema:'mythwrought.production-qualification-receipt.v1',kind:'site',subject,scope:siteScope,evidence};
 }
 
-const first = await verifySite('site-1/'), second = await verifySite('site-2/');
-for (const field of ['site','seed','placementSha256','pavingSha256','prestigePlanSha256','prestigeBeforeSha256'])
-  assert.notEqual(first.scope[field],second.scope[field], 'Two independent Prestige sites required: '+field);
-assert.notEqual(first.evidence.gameplay.artifactSha256,second.evidence.gameplay.artifactSha256);
-const sites = [first,second], sitePins = sites.map(hash);
-const entry = {...subject,biome:source.biome,classes:['village'],placement:contract};
-const builderHead = pins.expectedBuilderHead;
-const ports = await openOriginalServiceProduction('assets/civilization/ordinary-desert-production',{builderHead,builderTree});
-assert(!ports.packet.admissions.some(r=>r.canonicalId===canonicalId));
-const producerCatalog = JSON.parse(gunzipSync(await readFile('assets/civilization/'+producer+'/catalog.json.gz')));
-assert.equal(producerCatalog.geometry.builderTree,builderTree);
-for (const [from,to] of [[producerCatalog.sources,ports.catalog.sources],
-    [producerCatalog.geometry.records,ports.catalog.geometry.records]]) {
-  const matches = from.filter(r=>r.canonicalId===canonicalId && r.version===sourceVersion);
-  assert.equal(matches.length,1);
-  assert(!to.some(r=>r.canonicalId===canonicalId));
-  to.push(matches[0]);
+const first = await verifySite('site-1/');
+if (mode==='--witness-only') {
+  // Preserve one complete witness for a later pair without entering either production writer.
+  await mkdir(out);
+  await writeFile(join(out,'site1.unsigned.json'),JSON.stringify(first),{flag:'wx'});
+  await writeFile(join(out,'prefab.unsigned.json'),unsignedReceipt,{flag:'wx'});
+  const status={status:'needs-independent-site',sitePins:[hash(first)],prefabReceiptSha256,
+    approvalGranted:false,newlyAdmitted:0};
+  await writeFile(join(out,'review.json'),JSON.stringify(status,null,2)+'\n',{flag:'wx'});
+  console.log(status);
+} else await preparePair();
+
+async function preparePair() {
+  const second = await verifySite('site-2/');
+  for (const field of ['site','seed','placementSha256','pavingSha256','prestigePlanSha256','prestigeBeforeSha256'])
+    assert.notEqual(first.scope[field],second.scope[field], 'Two independent Prestige sites required: '+field);
+  assert.notEqual(first.evidence.gameplay.artifactSha256,second.evidence.gameplay.artifactSha256);
+  const sites = [first,second], sitePins = sites.map(hash);
+  const entry = {...subject,biome:source.biome,classes:['village'],placement:contract};
+  const builderHead = pins.expectedBuilderHead;
+  const ports = await openOriginalServiceProduction('assets/civilization/ordinary-desert-production',{builderHead,builderTree});
+  assert(!ports.packet.admissions.some(r=>r.canonicalId===canonicalId));
+  const producerCatalog = JSON.parse(gunzipSync(await readFile('assets/civilization/'+producer+'/catalog.json.gz')));
+  assert.equal(producerCatalog.geometry.builderTree,builderTree);
+  for (const [from,to] of [[producerCatalog.sources,ports.catalog.sources],
+      [producerCatalog.geometry.records,ports.catalog.geometry.records]]) {
+    const matches = from.filter(r=>r.canonicalId===canonicalId && r.version===sourceVersion);
+    assert.equal(matches.length,1);
+    assert(!to.some(r=>r.canonicalId===canonicalId));
+    to.push(matches[0]);
+  }
+  ports.geometry[sourceVersion] = producer;
+  const ref = pin => 'sha256:'+pin+'#'+canonicalId;
+  await mkdir(out);
+  const status = await writeOriginalServiceProduction({...ports,output:join(out,'pending-only'),builderHead,builderTree,
+    payloads:new Map([[sourceVersion,raw]]), candidateOnly:true, entries:[{...entry, native:ref(candidate.artifactSha256),
+      originalVisual:ref(candidate.artifactSha256), functional:ref(first.evidence.gameplay.artifactSha256), placementReceipt:ref(sitePins[0]),
+      prefabQualificationReceiptSha256:prefabReceiptSha256, siteQualificationReceiptsSha256:sitePins}]});
+  for (const [name,value] of Object.entries({prefab:JSON.parse(unsignedReceipt),site1:first,site2:second,entry}))
+    await writeFile(join(out,name+'.unsigned.json'),JSON.stringify(value),{flag:'wx'});
+  const summary = {status:'pending-independent-review', ...status, prefabReceiptSha256,sitePins,
+    baselineApprovalsSha256:approvalsSha256,
+    approvalGranted:false, newlyAdmitted:0};
+  await writeFile(join(out,'review.json'),JSON.stringify(summary,null,2)+'\n',{flag:'wx'});
+  console.log(summary);
 }
-ports.geometry[sourceVersion] = producer;
-const ref = pin => 'sha256:'+pin+'#'+canonicalId;
-await mkdir(out);
-const status = await writeOriginalServiceProduction({...ports,output:join(out,'pending-only'),builderHead,builderTree,
-  payloads:new Map([[sourceVersion,raw]]), candidateOnly:true, entries:[{...entry, native:ref(candidate.artifactSha256),
-    originalVisual:ref(candidate.artifactSha256), functional:ref(first.evidence.gameplay.artifactSha256), placementReceipt:ref(sitePins[0]),
-    prefabQualificationReceiptSha256:prefabReceiptSha256, siteQualificationReceiptsSha256:sitePins}]});
-for (const [name,value] of Object.entries({prefab:JSON.parse(unsignedReceipt),site1:first,site2:second,entry}))
-  await writeFile(join(out,name+'.unsigned.json'),JSON.stringify(value),{flag:'wx'});
-const summary = {status:'pending-independent-review', ...status, prefabReceiptSha256,sitePins,
-  baselineApprovalsSha256:approvalsSha256,
-  approvalGranted:false, newlyAdmitted:0};
-await writeFile(join(out,'review.json'),JSON.stringify(summary,null,2)+'\n',{flag:'wx'});
-console.log(summary);
