@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "2f6d1f5980f84bee30d258d8fc1b3aa7a79b949a",
+  "head": "fd7ceb8f15b043212dd1f8617bf074d5c9ec3045",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Repair disappearing upper walls in development",
+  "phase": "Move Prestige on after 90 seconds per lot",
   "session": "dot-20261218-publisher-01",
   "operator": "personal",
-  "done": "Lossless upper mesh staging reuses storage and a grounded stationary turn can exchange a fully hidden upper mesh for a visible missing one. Preserved authored geometry, normal travel, collision and all existing memory and owner caps. No catalog or public changes.",
-  "blocker": "The fixed turn passed in an isolated exact desktop observation only. More than eight simultaneously visible sections cannot be made resident by this exchange. Transfer feature availability matters; prior refusal remains on unsupported browsers.",
-  "remaining": "Full Boulderfall ordinary player exit, normal Settings Save, independent stopped-origin reopen and any additional site required by policy. Older evidence remains pinned to its original shell.",
-  "next": "Review the corrected Boulderfall installed witness when complete; keep unrelated worker-free buildings moving. No additional FPS run or mobile claim.",
+  "done": "Added one 90-second monotonic search deadline for each distinct lot across shifts, legal rotations, grades and detached placement checks. Expired lots skip to the next distinct option in the existing bounded shortlist. No changes to runtime, installs, Save, cold reopening or writer policy.",
+  "blocker": "Synchronous detached native work cannot be interrupted mid-function; late results are discarded at the next safe boundary. No forced cancellation of writes.",
+  "remaining": "First and required second sites still need independent trusted site inputs. No spontaneous ground discovery on an unprovided site. Verify impact on actual admissions, not just planner timing.",
+  "next": "Use the limit in the next real qualification run and prefer previously authenticated sites. Keep total prompt-to-catalog measurement separate from this per-lot cutoff.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "17 owner tests passed against exact 1472 plus the two patches, 1,566 staged assets verified. Independently reconciled ordered attributes of 119,732 triangles and 12 settled desktop frames with one exchange at eight owners."
+    "19 focused owner tests passed with frozen Builder and exact tracked archives, including 90-second cutoff, automatic advance and unchanged owner data.",
+    "Agent normal CLI archived control preserved the ordinary no-fit verdict. Owner manifest verification passed for all 1,566 unchanged runtime assets."
   ],
   "files": [
-    "nonblock-stage-assets.json",
-    "src/builder-assets/manual14-mesh.mjs",
-    "src/civilization/settlement-materializer.mjs",
-    "src/main.mjs",
-    "src/terrain-mesh-composition.mjs",
-    "src/world-height-stream.mjs",
-    "tests/civ-upper-style-no-roof.test.mjs",
-    "tests/prestige-surface-turn.test.mjs"
+    "tests/civ-road-ready-parcels.test.mjs",
+    "tools/civilization/initial-prestige.md",
+    "tools/civilization/paired-theater-frontage.mjs",
+    "tools/civilization/plan-initial-prestige-frontage.mjs",
+    "tools/civilization/prestige-archived-road-screen.mjs",
+    "tools/civilization/prestige-lot-budget.mjs",
+    "tools/civilization/prestige-qualification-flow.mjs",
+    "tools/civilization/rank-road-ready-parcels.mjs"
   ],
   "recovery": [
-    "Parent 1472 ac58d1e938f5c6b4e67158f2f02ffb4da9451f13; exact private development stage manifest SHA-256 13cf787ae2f2900f3c0f6dbf4071999b7e7f52f88024a75332aa19b21701a321.",
-    "No prior witness or generic capability is promoted to a catalog receipt. Main remains unchanged."
+    "Parent 1473 01fc247949a42cbb510fb4cd35661f675598ab78. Runtime manifest and production catalog unchanged.",
+    "Keep verified prior lot and gameplay evidence unchanged. Dot remains sole publisher."
   ]
 }
