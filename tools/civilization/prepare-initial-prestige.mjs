@@ -26,10 +26,11 @@ const args=process.argv.slice(2);
 const discover=args[0]==='--discover';
 if(discover)args.shift();
 const [input, inputPin, destination, mode, builder, intrinsic, intrinsicPin, ...extra] = args;
+const theaterMode=mode==='--pending-theater' && builder && !intrinsic && !intrinsicPin;
 const output=discover?join(destination,'plan'):destination;
-assert(output && !extra.length && (mode===undefined || (mode==='--pending-intrinsic' &&
+assert(output && !extra.length && (mode===undefined || theaterMode || (mode==='--pending-intrinsic' &&
   builder && intrinsic && /^[0-9a-f]{64}$/.test(intrinsicPin))),
-  'REQUEST.json REQUEST_SHA256 FRESH_OUTPUT_DIR [--pending-intrinsic BUILDER REPORT REPORT_SHA256]');
+  'REQUEST.json REQUEST_SHA256 FRESH_OUTPUT_DIR [--pending-theater BUILDER | --pending-intrinsic BUILDER REPORT REPORT_SHA256]');
 const bytes = await readFile(input);
 assert.equal(sha(bytes), inputPin);
 const request=JSON.parse(bytes);
@@ -49,6 +50,17 @@ function reopen(){
   assert.equal(bank,'primary');
   assert.equal(world.seed,seed);
   return world;
+}
+// Reject a changed source before paying for primary-world startup or discovery.
+let pendingTheater, theaterSetupMs;
+if(theaterMode){
+  assert.equal(producer,'frozen-builder');
+  const {openPendingTheater}=await import('./paired-theater-frontage.mjs');
+  pendingTheater=await openPendingTheater(builder,source);
+  const base=stock.catalog.get(source.canonicalId);
+  assert(base && base.category==='theater' && base.size===pendingTheater.size && base.biome===pendingTheater.biome &&
+    !base.sourceVersion && !base.placement && !base.settlements.length,'requires the original pending roster row');
+  theaterSetupMs=Math.round(performance.now()-start);
 }
 let world;
 if(discover){
@@ -83,7 +95,7 @@ const directory = new URL(producer + '/', assets);
 // with production-pinned Builder and a current --selected-hearth-services report.
 // Set request.producer to frozen-builder and keep REPORT.geometry/ from that run.
 const direct = producer === 'frozen-builder';
-if (direct) assert.equal(mode,'--pending-intrinsic');
+if (direct && !pendingTheater) assert.equal(mode,'--pending-intrinsic');
 const review = direct ? null : (await import(new URL('review.mjs', directory))).review;
 const builderHead = direct ? pins.expectedBuilderHead : review.builderHead;
 const { catalog: archive } = direct ? {catalog:null} : await openReviewedBoundedSettlementCatalog('http://localhost/source/', {
@@ -150,18 +162,25 @@ async function pendingSource() {
     planPlacement:(key,o,ground)=>exact(key,o)&&o.turns===0 ?
       planBuildingPlacement(placement,{origin:o.origin,turns:0},ground):null});
 }
-const catalog = mode ? await pendingSource() : archive;
+const catalog = pendingTheater ? null : mode ? await pendingSource() : archive;
 world??=reopen();
 mountSettlementConstruction(world, storage, { includePack3: true, allowCompactPack1: true });
-const result = await planInitialPrestigeFrontage({world, storage, site, siteSha256, source, catalog, beforeSha256, bounds,
+const result = await planInitialPrestigeFrontage({world, storage, site, siteSha256, source, catalog, beforeSha256, bounds, pendingTheater,
   buildHearthsDoorSuccessor(blueprint) {
     assert.equal(sha(JSON.stringify(blueprint)), source.sourceVersion);
     return buildReviewedHearthOverlay(blueprint, source.sourceVersion, {}, buildHearthsDoorSuccessor);
   }});
 assert.deepEqual(readVillagePlacementSave(storage,seed,{includePack3:true}), before);
-const { pair, ...summary } = result;
-if (mode) summary.pendingIntrinsic = {sha256:intrinsicPin,builderHead,settlement:site.classification};
+const { pair, ordinary, ...summary } = result;
+if (pendingTheater) Object.assign(summary,{pendingTheater,theaterSetupMs});
+else if (mode) summary.pendingIntrinsic = {sha256:intrinsicPin,builderHead,settlement:site.classification};
 await mkdir(output);
+if (ordinary) {
+  assert(pendingTheater && consecutiveVillageRoadStages(ordinary.placement,ordinary.paving,ordinary.scope));
+  const bytes=JSON.stringify(ordinary)+'\n';
+  await writeFile(join(output,'ordinary-theater.json'),bytes,{flag:'wx'});
+  summary.ordinarySha256=sha(bytes);
+}
 if (pair) {
   assert(consecutiveVillageRoadStages(pair.placement, pair.paving, pair.scope));
   assert.equal(sha(pair.planBytes), summary.planSha256);

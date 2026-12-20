@@ -74,3 +74,28 @@ The reviewer handles the decorative potting greenhouse, Snowbud and Thimbleglass
 To preserve work after a first successful site, include the same manifest and just `site-1` in the index. Pass `--witness-only` as the final argument. The output contains unsigned receipts and `needs-independent-site`. This path never calls a catalog writer. Keep the original launcher, shell and input evidence pinned. Recheck all dependencies when pairing a second site. A changed launcher or cache requires separate review of earlier evidence.
 
 For owner intake, resolve each artifact digest to the matching bytes in the package. Open the prefab and both sites independently with `openProductionQualificationReceipt`, the owner's exact pins and scoped assertion checks. Use the unmodified `entry.unsigned.json`, independently verified expected scopes and the opened receipts with `writeQualifiedOriginalServiceProduction`. Start from the unchanged production packet. Append only the matching producer source and geometry record as shown in the draft assembler. No one-site exception is needed. Recheck dependencies and the staged cache before any publisher decision.
+
+## Paired original theater, detached ordinary Village draft
+
+For a fresh v120 request with the original six banks, use `producer: "frozen-builder"` and the exact original's
+`source.canonicalId`, `source.sourceVersion` and `source.placementContractSha256`. Preserve the site, seed, owner
+and search bounds. Pin the exact resulting request bytes independently. The source must already be in the
+Alpha roster with no production offer. This command checks the frozen trade fixture before world setup.
+
+```powershell
+node tools/civilization/prepare-initial-prestige.mjs $request $requestSha $freshDirectory --pending-theater $env:BUILDER
+node --test tests/civ-paired-theater-frontage.test.mjs
+```
+
+Use the clean pinned Builder checkout. The test uses a controlled stone bench and skips without BUILDER.
+The ordinary stock plot planner rotates the entire footprint and both height-two trade openings. It keeps
+both five-cell approaches separate, validates their adjacent tips, and joins the first to one short road.
+A successful detached run records `ordinary-theater.json` and the matching digest in `summary.json` after
+paired stage readback, full footing, door, navigation and two-way walks. There is no hill or terrain-cut
+fallback, Prestige installation proposal, grant, NPC, ticket sale or catalog credit.
+
+For an independently authenticated retained predecessor, only the trade fixture and lane checks are shared.
+Use `pairedTheaterLinks(input,candidate,road)` with a verified feet-level course from the retained cobble
+through the first lane tip, inclusive. Verify both on the reopened draft with `verifyMountedTheater`.
+Do not feed an occupied save to the fresh command. Retained plot ownership, old approaches, paving and
+reviewed-extension eligibility remain the retained receiver's responsibility.

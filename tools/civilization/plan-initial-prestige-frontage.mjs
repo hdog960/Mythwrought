@@ -1,9 +1,15 @@
+import assert from 'node:assert/strict';
+import { prepareHearthVillagePlacement } from '../../src/civilization/village-plot.mjs';
+import { prepareSettlementMaterializer, mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
+import { prepareVillageRoadPlacement } from '../../src/civilization/road-placement.mjs';
+import { consecutiveVillageRoadStages, openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
+import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { previewInitialHill } from './preview-initial-prestige-grade.mjs';
 import { createHash } from 'node:crypto';
 import { createMobSourceRevision } from '../../src/mobs/source-edit-epoch.mjs';
 import { PHYSICAL_MAX_Y } from '../../src/world-height.mjs';
 import { BLOCK, baseBlock, worldKey } from '../../src/voxel.mjs';
-import { readVillagePlacementSave } from '../../src/civilization/placement-save-repair.mjs';
+import { draftVillagePlacementStorage, readVillagePlacementSave } from '../../src/civilization/placement-save-repair.mjs';
 import { allowsNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { preparePrestigeSettlement, prestigeProposalKind } from '../../src/civilization/settlement-prestige.mjs';
@@ -35,11 +41,23 @@ function claimedColumns(base, x0, z0, x1, z1) {
   return blocked;
 }
 
+// Same district owners as reservedAt. This index can only exclude columns.
+// Neither bearing, water nor height-dependent owner state is inferred here.
+export function theaterReservationIndex(base,site,placement,radius) {
+  const [x,,z]=site.center, [w,,d]=placement.dimensions;
+  const extent=Math.ceil(Math.max(w,d)/2)+radius+placement.setbacks+8;
+  const claimed=claimedColumns(base,x-extent,z-extent,x+extent,z+extent);
+  if(!claimed)return null;
+  const {regionX,regionZ}=settlementRegionAt(x,z);
+  return {claimed,blockedXZ:(a,b)=>claimed.has(key(a,b)) ||
+    !settlementRegionContains(regionX,regionZ,a,b) || settlementBiomeAt(a,b,base.seed)!==site.biome};
+}
+
 /** Developer proposals only. Caller supplies an authenticated source catalog, site, primary world with
  * mounted, empty construction owners. Reservations are read from that pristine world. Detached stages only.
- * Deliberately supports only turn-zero Hearths with one north entrance and a straight natural outlet. */
+ * Default path supports turn-zero Hearths. Frozen paired trade fixtures use the ordinary plot owner. */
 export async function planInitialPrestigeFrontage({ world, storage, site, catalog, source, beforeSha256,
-  siteSha256, buildHearthsDoorSuccessor, bounds } = {}) {
+  siteSha256, buildHearthsDoorSuccessor, bounds, pendingTheater } = {}) {
   const { radius, maxColumns, targetScores, maxChecks } = bounds ?? {};
   const metrics = { poses:0, columns:0, bearingRequests:0, supported:0, scored:0, checks:0, waterColumns:0, refusals:{} };
   const refuse = state => ({ ok:false, state, metrics });
@@ -61,16 +79,32 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     return refuse('changed-or-occupied-before-image');
   const [cx,,cz] = site.center, {regionX,regionZ} = settlementRegionAt(cx,cz) ?? {};
   if (hash(discoverProceduralSettlementSite(world,regionX,regionZ)) !== siteSha256) return refuse('different-stock-site');
-  const entry = catalog?.get(canonicalId), contract = entry?.placement;
+  let theater, entry = catalog?.get(canonicalId);
+  if (pendingTheater) {
+    const {theaterInputs} = await import('./paired-theater-frontage.mjs');
+    theater = theaterInputs(pendingTheater,source,site);
+    entry = theater.entry;
+  }
+  const contract = theater?.placement ?? entry?.placement;
   if (!contract || !allowsNewAlphaBuilding(entry) || !isSettlementSizeEligible(site.classification,entry.size) ||
       entry.biome !== site.biome || entry.canonicalId !== canonicalId || entry.sourceVersion !== sourceVersion || contract.canonicalId !== canonicalId ||
       contract.sourceVersion !== sourceVersion || hash(contract) !== placementContractSha256 ||
-      !entry.settlements.includes(site.classification) || !contract.orientations.includes(0) ||
-      typeof catalog.planPlacement !== 'function') return refuse('different-contract');
-  const blueprint = await catalog.loadBlueprint(canonicalId,{version:sourceVersion, settlement:site.classification});
+      (!theater && (!entry.settlements.includes(site.classification) || !contract.orientations.includes(0) ||
+      typeof catalog.planPlacement !== 'function'))) return refuse('different-contract');
+  const blueprint = theater?.blueprint ?? await catalog.loadBlueprint(canonicalId,{version:sourceVersion, settlement:site.classification});
   if (blueprint?.id !== canonicalId || blueprint.biome !== site.biome || hash(blueprint) !== sourceVersion ||
       !current() || hash(site) !== siteSha256 || hash(contract) !== placementContractSha256) return refuse('changed-source-or-before');
   const [w,h,d] = contract.dimensions, s = contract.setbacks, [door] = contract.entrances;
+  const wet = new Map();
+  let claimed;
+  function inside(x,z) { return settlementRegionContains(regionX,regionZ,x,z) && settlementBiomeAt(x,z,seed) === site.biome; }
+  if (theater) {
+    const index=theaterReservationIndex(world.base,site,contract,radius);
+    if (!index) return refuse('unknown-district');
+    claimed=index.claimed;
+    return planInitialTheater({handle:pendingTheater,source,site,world,storage,before,
+      current:()=>current() && hash(site)===siteSha256,reservedAt,blockedXZ:index.blockedXZ,bounds,metrics});
+  }
   if (contract.entrances.length !== 1 || !door.road || door.facing !== 'north' || door.at[1] !== 1 ||
       ![0,1,2].includes(door.at[2]) || !Array.isArray(blueprint.placements) || ![w,h,d].every(v=>inRange(v,128)) ||
       !Number.isSafeInteger(s) || s < 0 || s > 8 || !inRange(contract.foundations.length,maxColumns-7))
@@ -87,11 +121,10 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   if (deepEntry && blueprint.placements.some(({at})=>at[0]===door.at[0] && at[2]<2))
     return refuse('occupied-recess');
   const x0 = cx-Math.floor(w/2), z0 = cz-Math.floor(d/2), pad = radius+s;
-  const claimed = claimedColumns(world.base,x0-pad,z0-pad-7,x0+w+pad,z0+d+pad);
+  claimed = claimedColumns(world.base,x0-pad,z0-pad-7,x0+w+pad,z0+d+pad);
   if (!claimed) return refuse('unknown-district');
   const startRanking = performance.now();
-  const columns = new Map(), wet = new Map(), scores = [], deferred = [];
-  const inside = (x,z) => settlementRegionContains(regionX,regionZ,x,z) && settlementBiomeAt(x,z,seed) === site.biome;
+  const columns = new Map(), scores = [], deferred = [];
   function bearing(x,z) {
     metrics.bearingRequests++;
     const k = key(x,z);
@@ -441,4 +474,55 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     if(!stable())return refuse('stale-frontage');
   }
   return refuse('no-verified-frontage-within-bounds');
+}
+
+// Private, after the same original six banks, v120 descriptor and reservation checks as the Hearth path.
+// The ordinary records are never returned as a Prestige proposal or an install token.
+async function planInitialTheater({handle,source,site,world,storage,before,current,reservedAt,blockedXZ,bounds,metrics}) {
+  const {theaterInputs,surveyPairedTheater,checkTheaterSupport,verifyMountedTheater}=await import('./paired-theater-frontage.mjs');
+  const input=theaterInputs(handle,source,site);
+  const {placement,planBuildingPlacement,blueprint}=input;
+  const {candidate,road,options}=surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bounds,metrics});
+  if(!candidate)return {ok:false,state:'no-paired-theater-frontage',metrics};
+  const {plan,approaches}=candidate;
+  try {
+    checkTheaterSupport(world,candidate,reservedAt);
+    const fresh=prepareHearthVillagePlacement(()=>world,site,placement,planBuildingPlacement,candidate,options);
+    assert(fresh.ok,fresh.reason);
+    const stable=()=>current() && !fresh.checkRevision() && hash(blueprint)===source.sourceVersion &&
+      hash(placement)===source.placementContractSha256;
+    const materializer=await prepareSettlementMaterializer({world,priorSave:before,
+      survey:{site,plots:[{candidate}],isCurrent:stable},
+      catalog:{loadBlueprint:async(id,o)=>id===source.canonicalId && o.version===source.sourceVersion &&
+        o.settlement==='village'?blueprint:null}});
+    const placed=materializer.stage(storage);
+    assert(placed.ok,placed.state);
+    const {scope,record}=placed;
+    function reopen(bytes) {
+      const {stage}=openVillagePlacementStage(bytes,scope);
+      const bank=draftVillagePlacementStorage(world.seed,stage.staged);
+      const opened=openM2World(bank,planM2WorldChoice(String(world.seed)));
+      assert.equal(opened.source,'primary');
+      mountSettlementConstruction(opened.world,bank,{includePack3:true,allowCompactPack1:true});
+      assert.deepEqual(readVillagePlacementSave(bank,world.seed,{includePack3:true}),stage.staged);
+      return {bank,loaded:opened.world,stage};
+    }
+    const {bank,loaded,stage}=reopen(record);
+    assert.deepEqual(stage.before,before);
+    assert.deepEqual(stage.plots,[{canonicalId:source.canonicalId,sourceVersion:source.sourceVersion,origin:plan.origin,turns:plan.turns}]);
+    const paved=prepareVillageRoadPlacement({getWorld:()=>loaded,storage:bank,site,plots:[plan],
+      routes:[road.route],retainNaturalApproaches:true,verifyNavigation:true,retainPack3Owner:true,reserved:road.reserved});
+    assert(paved.ok,paved.state);
+    assert(consecutiveVillageRoadStages(record,paved.record,scope));
+    const final=reopen(paved.record);
+    assert.deepEqual(final.stage.road,road.cells);
+    const walks=verifyMountedTheater(final.loaded,input,candidate,road.route);
+    assert(stable() && fresh.recheck().ok,'stale theater draft');
+    return {ok:true,state:'detached-ordinary-theater',metrics,pose:{origin:plan.origin,turns:plan.turns},
+      foundationCells:plan.foundationCells,contacts:placement.foundations.length,approaches,route:road.route,
+      entrances:walks.map(w=>({door:w.entrance,forward:w.forward.ok,reverse:w.reverse.ok})),
+      ordinary:{placement:record,paving:paved.record,scope}};
+  } catch(e) {
+    return {ok:false,state:'paired-theater-stage-refused',reason:e.message,pose:{origin:plan.origin,turns:plan.turns},metrics};
+  }
 }
