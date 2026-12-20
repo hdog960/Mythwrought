@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "b6ed5e2d9a215e3ca4138d7059921bbeffee99a4",
+  "head": "cf63c78f7c4164d35288e1e5c76045df50cd4f70",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -51,24 +51,21 @@
   "phase": "Prestige qualification and catalog throughput",
   "session": "dot-20261218-publisher-01",
   "operator": "personal",
-  "done": "Added an opt-in developer-only paired theater frontage path and reservation prefilter. Both entrances receive independent footing, road and movement checks. No catalog entries or runtime assets changed.",
-  "blocker": "Authentic Larkhollow refused all available frontage; alternate Forest Village still needs paired grading and protected tree clearance.",
-  "remaining": "Verify one genuinely eligible theater site with stock installed gameplay, Save and cold reopen before admission.",
-  "next": "Keep complete end-to-end timing and preserve both authored entrances.",
+  "done": "Admitted the exact no-fireplace Mirage Saltcourt Adobe Home at Sunfield Desert Village, 226 of 1515 in development.",
+  "blocker": "Full turnaround still exceeds five minutes; exact browser witness alone took 67.8 seconds.",
+  "remaining": "Continue eligible originals and reduce full prompt-to-catalog latency.",
+  "next": "Receive Celandine and generalize authored door and elevated entrance intake.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Independent 3/3 control suite: Gladecue 915 contacts, Willowcue 763, both roads and pairs of approaches.",
-    "Controlled Gladecue returned the identical placement and reduced bearing requests from 972537 to 3140. No full field speed or admission claimed.",
-    "Stage cache manifest unchanged and verified."
+    "Independent exact typed single-site write and one new source read; each of the prior 225 preserved.",
+    "Both grounded walks, normal Settings Save, independent six-bank offline reopen, 14 focused tests and stage cache."
   ],
   "files": [
-    "tests/civ-paired-theater-frontage.test.mjs",
-    "tools/civilization/initial-prestige.md",
-    "tools/civilization/paired-theater-frontage.mjs",
-    "tools/civilization/plan-initial-prestige-frontage.mjs",
-    "tools/civilization/prepare-initial-prestige.mjs"
+    "assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-20/mirage-sunfield-catalog",
+    "src/civilization/alpha-building-scope.mjs"
   ],
   "recovery": [
-    "Dot sole publisher and development fast-forward only; public main and catalog unchanged."
+    "Dot publisher lease only, fast-forward development, public main unchanged."
   ]
 }
