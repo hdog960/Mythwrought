@@ -18,9 +18,8 @@ import { draftVillagePlacementStorage, readVillagePlacementSave } from '../../sr
 import { allowsNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { preparePrestigeSettlement, prestigeProposalKind } from '../../src/civilization/settlement-prestige.mjs';
-import { prepareHillsideReceiver } from '../../src/civilization/settlement-hillside.mjs';
+import { maxPrestigeTerrainCutDepth, prepareHillsideReceiver } from '../../src/civilization/settlement-hillside.mjs';
 import { maxSettlementFootprintCuts } from '../../src/civilization/settlement-footprint-cuts.mjs';
-import { maxSettlementTerrainCutDepth } from '../../src/civilization/settlement-entrance-cuts.mjs';
 import { discoverProceduralSettlementSite, settlementBiomeAt, settlementCellProtected, settlementRegionAt,
   settlementRegionContains, readSettlementPlotBearing } from '../../src/civilization/site-discovery.mjs';
 import { endpointConflict, pavingProtection } from '../../src/civilization/prestige-road-detour.mjs';
@@ -246,7 +245,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       }
       if (samples.includes(null)) continue;
       const min = Math.min(...samples), max = Math.max(...samples);
-      if (max-min > contract.maxFoundationDepth+maxSettlementTerrainCutDepth) {
+      if (max-min > contract.maxFoundationDepth+maxPrestigeTerrainCutDepth) {
         // Outside the shallow range, but still within the stock brush depth.
         if(max-min<=10 && deep.length<12)deep.push(option);
         continue;
@@ -297,13 +296,16 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       if (landing!==null) deferred.push({x,z,lane,landing,dist});
       reject('no-dry-door-landing'); continue;
     }
+    let tooDeep=false;
     if (needsLanding && contract.foundations.some(([dx,dz])=>{
       const k = key(x+dx,z+dz);
       if (!columns.has(k)) return false;
       const b = columns.get(k);
-      return !b || b.water || b.topY+1>Math.min(landing,lane[0][1]+1)+maxSettlementTerrainCutDepth ||
+      tooDeep=Boolean(b && !b.water && b.topY+1>Math.min(landing,lane[0][1]+1)+maxPrestigeTerrainCutDepth);
+      return !b || b.water || tooDeep ||
         b.topY+1<Math.max(2,lane[0][1]-2,landing-1)-contract.maxFoundationDepth;
     })) {
+      if (tooDeep) { reject('prestige-cut-depth'); continue; }
       // Do not spend another column read on the direct path. Later distinguish
       // shallow height conflicts from a real missing or wet bearing.
       deferred.push({x,z,lane,landing,dist});
@@ -322,12 +324,18 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     const lowest = Math.max(2,front-2,needsLanding ? landing-1 : 0);
     if (needsLanding && metrics.supported<=3)
       (metrics.supportSamples ??= []).push({x,z,min,max,front,landing,lowest,highest});
+    if (max-(focus?.[1]??highest) > maxPrestigeTerrainCutDepth) { reject('prestige-cut-depth'); continue; }
     const priorScores=scores.length;
     for(let y=highest;y>=lowest;y--) {
-      if (y-min>contract.maxFoundationDepth || max-y>maxSettlementTerrainCutDepth) continue;
+      if (y-min>contract.maxFoundationDepth || max-y>maxPrestigeTerrainCutDepth) continue;
       let cuts=0, fill=0;
       for(const feet of heights) { cuts+=Math.max(0,feet-y); fill+=Math.max(0,y-feet); }
       if(cuts>maxSettlementFootprintCuts || fill+cuts>contract.maxFoundationCells) {
+        if (focus && y===focus[1]) {
+          metrics.exactEarthworks={x,y,z,depth:max-y,cuts,fill,
+            cutLimit:maxSettlementFootprintCuts,combinedLimit:contract.maxFoundationCells};
+          reject(cuts>maxSettlementFootprintCuts?'footprint-cut-budget':'foundation-budget');
+        }
         if (deepEntry && (!metrics.leastExcess || cuts<metrics.leastExcess.cuts))
           metrics.leastExcess={x,y,z,cuts,fill,cutLimit:maxSettlementFootprintCuts};
         continue;
@@ -348,7 +356,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   }
   metrics.rankMs = Math.round(performance.now()-startRanking);
   // Scores are hints. Only stock road, walk, support and protection readers can return a proposal.
-  const held=new Set(), protectedFills=[];
+  const held=new Set(), protectedFills=[], rejectedCuts=new Set();
   const footing=deepEntry && new Set(contract.foundations.map(([a,b])=>key(a,b)));
   // A developer can discard previously refused origins in a pinned request.
   // This can only exclude work. All remaining proposals start from scratch.
@@ -390,8 +398,15 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     const fit=prepareHillsideReceiver({world,site,catalog,blueprint,canonicalId,pose,approach,reservedAt,deferredRoad:road,prestige:true});
     if(!fit.ok) {
       reject(fit.reason);
+      // Shift to a different ranked parcel. Never keep trying grades or the
+      // separate hill preview at a refused cut, even for a pinned request.
+      if (['protected-cut','prestige-cut-depth','unsupported-cut-column','incomplete-cut-column',
+          'hillside-cut-budget','cut-outside-mask'].includes(fit.reason)) {
+        rejectedCuts.add(key(x,z));
+        for(let i=queue.length-1;i>=0;i--) if(queue[i].x===x && queue[i].z===z) queue.splice(i,1);
+      }
       if (deepEntry && fit.reason==='protected-fill' && fit.at) protectedFills.push(fit.at);
-      if (['foundation-depth','foundation-budget','surface-rise','hillside-cut-budget','unsupported-floor'].includes(fit.reason) &&
+      if (['foundation-depth','foundation-budget','surface-rise','unsupported-floor'].includes(fit.reason) &&
           !held.has(key(x,z))) {
         held.add(key(x,z));
         deferred.push({x,z,lane,landing,dist});
@@ -442,6 +457,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     // the brush. They are not structural contacts for sampling or ranking.
     for (const option of deferred) {
       const {x,z,lane,dist}=option, front=lane[0][1];
+      if(rejectedCuts.has(key(x,z))) continue;
       let low=front, high=front, samples=0, total=0;
       if(contract.foundations.some(([i,j])=>{
         const b=columns.get(key(x+i,z+j));

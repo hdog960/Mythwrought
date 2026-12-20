@@ -20,6 +20,10 @@ import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
 
 const issued = new WeakMap();
 
+// Prestige only. This limits the depth of actual authorized intersections,
+// never the size of the excavation or the amount of foundation fill.
+export const maxPrestigeTerrainCutDepth = 5;
+
 // This is the existing direct short-road shape, not a reviewed long-route permit.
 // Preserve the submitted town geometry. The returned lane is a support probe only.
 export function shortConnectorTreadLane({world,site,approach,road,local,reservedAt}) {
@@ -335,7 +339,9 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
         kind === 'interior' && !local(px,pz)) return fail('cut-outside-mask',at);
     const col = px + ',' + pz;
     const count = (depthByColumn.get(col) ?? 0) + 1;
-    if (count > maxSettlementTerrainCutDepth ||
+    const footprint = prestige && kind === 'interior';
+    if (footprint && py - y >= maxPrestigeTerrainCutDepth) return fail('prestige-cut-depth', at);
+    if (count > (footprint ? maxPrestigeTerrainCutDepth : maxSettlementTerrainCutDepth) ||
         (kind === 'interior' ? ++interiorCount > maxSettlementFootprintCuts : ++laneCount > maxSettlementEntranceCuts))
       return fail('hillside-cut-budget', at);
     const check = inspectTerrainPreparationCell(world, [px, py, pz], 'cut', { reservedAt, knownEmptyOwners });
@@ -356,6 +362,28 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
   }
   let view = { ...previewSettlementEntranceCuts(world, new Set((proposedCuts ?? cuts).keys())), seed: world.seed,
     base: world.base ?? world, manual14Layer: world.manual14Layer, pack5Layer: world.pack5Layer };
+  // The source mask, never a rectangle or a desired depth, selects the cells.
+  // A deeper column must already be complete from the base through natural top.
+  // A floating remainder or hole is a refusal, never permission to add a cut.
+  if (prestige) for (const [column, count] of depthByColumn) {
+    const [px, pz] = column.split(',').map(Number);
+    if (!local(px, pz)) continue;
+    const at = [px, y, pz];
+    for (let level = y; level < y + count; level++)
+      if (!cuts.has(worldKey(px, level, pz))) return fail('incomplete-cut-column', at);
+    if (count <= maxSettlementTerrainCutDepth && world.get(px, y + count, pz) === BLOCK.AIR) continue;
+    const before = readSettlementPlotBearing(world, px, pz, site.biome);
+    if (before?.topY !== y + count - 1 || readSettlementPlotBearing(view, px, pz, site.biome)?.topY !== y - 1 ||
+        !inspectTerrainPreparationCell(world, [px, y - 1, pz], 'cut', { reservedAt, knownEmptyOwners }).ok)
+      return fail('unsupported-cut-column', at);
+    for (let a = px - 1; a <= px + 1; a++) for (let b = pz - 1; b <= pz + 1; b++) {
+      for (let level = y - 1; level <= y + count; level++) {
+        const material = world.get(a, level, b);
+        if (!Number.isSafeInteger(material) || material === 76 || world.getPack2State(a, level, b)?.id === 76)
+          return fail('protected-cut', [a, level, b]);
+      }
+    }
+  }
   const occupied = volume ?? blueprint.placements.map(p=>toWorld(p.at)).concat(interior);
   const authoredCells = preflight ? new Map(blueprint.placements.map(({ at }) => {
     const location = toWorld(at);
