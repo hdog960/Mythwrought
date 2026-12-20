@@ -1,0 +1,142 @@
+// Developer input for the existing read-only frontage screen. No catalog admission or site authority.
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { pins } from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
+import { buildHearthsDoorSuccessor } from '../../assets/civilization/seed42/catalog-runtime.mjs';
+import { requireNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
+import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
+import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hearth-overlay.mjs';
+import { isHearthLiveMaterial, resolveHearthCell } from '../../src/civilization/hearth-materializer.mjs';
+import { authenticatePinnedBlueprint, openPinnedBuilderSources } from './pinned-builder-sources.mjs';
+import { inspectPack5SourceAdmissibility } from './prestige-pack5-source-precheck.mjs';
+
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+const hash=value=>sha(JSON.stringify(value));
+const check=(ok,message)=>{if(!ok)throw Error(message);};
+const classes=['village','town','city'];
+// The stage codec rejects a repeated original type except for houses (placement-stage.mjs).
+// Reject an already occupied type before opening terrain. No match here is never a site grant.
+export function occupiedOriginalType(plots,id) {
+  const type=key=>/^r[1-4][ab]?:([a-z0-9-]+):[a-z-]+:(small|medium|large):\d+$/.exec(key)?.[1];
+  const wanted=type(id);
+  return wanted && wanted!=='house' ? plots.find(plot=>type(plot.canonicalId)===wanted)?.canonicalId : undefined;
+}
+
+const families=new Map([
+  ['src/building-pool/unified/woodland-and-highland-services.mjs','buildWoodlandAndHighlandOverlays'],
+  ['src/building-pool/unified/regional-lighthouses.mjs','buildRegionalLighthouseOverlays'],
+]);
+
+// Run once per batch. All code loaded below comes from the pinned checkout, never an input export name.
+export async function openPendingPrestigeSources(builder,production) {
+  const frozen=await openPinnedBuilderSources(builder);
+  check(frozen.builderHead===pins.expectedBuilderHead,'foreign-builder');
+  const load=name=>import(pathToFileURL(resolve(builder,name)));
+  const {createHearthFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');
+  const {planBuildingPlacement}=await load('src/building-pool/unified/placement.mjs');
+  const overlays=new Map();
+  async function inspect(canonicalId) {
+    const original=frozen.sources.get(canonicalId), registered=production.catalog.get(canonicalId);
+    check(original && registered,'unknown-original');
+    const sourceVersion=original.version, subject={canonicalId,sourceVersion};
+    requireNewAlphaBuilding(subject);
+    check(!registered.sourceVersion && !registered.placement && registered.settlements.length===0,'occupied-production-row');
+    check(frozen.git('rev-parse',frozen.builderHead+':'+original.sourcePath)===original.sourceBlob,'changed-producer');
+    const {entry,fixture,blueprint}=await frozen.inherited.inspectPlacementSource(canonicalId,sourceVersion);
+    check(authenticatePinnedBlueprint(blueprint,original)===sourceVersion,'requires-separate-payload-version');
+    const {category,biome,size}=entry;
+    assert.deepEqual([registered.category,registered.biome,registered.size,entry.sourceVersion],[category,biome,size,sourceVersion]);
+    const eligibleClasses=classes.filter(c=>isSettlementSizeEligible(c,size));
+    const ordinaryClasses=eligibleClasses.filter(classification=>production.acceptsSite({biome,classification}));
+    const portals=blueprint.portals?.filter(p=>p.from==='outside');
+    if(!Array.isArray(blueprint.placements) || !Array.isArray(blueprint.walkable) || portals?.length!==1 ||
+      portals[0].passable!==true || portals[0].at[2]!==1)
+      return {report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,state:'refused',
+        reason:'requires-different-entrance-receiver',outside:portals?.map(p=>p.at)??[]}};
+    const contacts=blueprint.placements.filter(p=>p.role==='foundation').length;
+    check(contacts>0,'no-authored-footing');
+    // Same non-fixture standard entrance constructor and limits as qualify-residential-building-family.
+    // This derivation is only a geometry candidate. It never substitutes for an intrinsic receipt.
+    const turns=fixture ? fixture.testedSite.turns : 0;
+    const placement=createHearthFixtureContract(blueprint,{sourceVersion,turns,
+      maxFoundationCells:fixture ? fixture.placement.maxFoundationCells : contacts*4});
+    assert.deepEqual(placement.dimensions,original.dimensions);
+    let witness=null;
+    if(fixture){
+      const prior=fixture.testedSite;
+      assert.deepEqual(placement,fixture.placement);
+      const raw=await readFile(resolve(builder,'docs/building-pool/unified',prior.evidence));
+      check(sha(raw)===prior.evidenceSha256,'stale-native-evidence');
+      const matches=JSON.parse(raw).rows.filter(row=>row.canonicalId===canonicalId && row.version===sourceVersion);
+      check(matches.length===1,'missing-unique-native-source');
+      const [r]=matches;
+      assert.deepEqual([r.origin,r.turns,r.contactColumns,r.entrances??[r.entrance],r.replay.snapshotSha256??r.replay.snapshotDigest],
+        [prior.origin,turns,contacts,prior.entrances,prior.snapshotSha256]);
+      witness={file:prior.evidence,sha256:prior.evidenceSha256,snapshot:prior.snapshotSha256};
+    }
+    const contractSha256=hash(placement);
+    const report={...subject,sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,category,biome,size,
+      eligibleClasses,ordinaryClasses,contractSha256,turns,contacts,dimensions:placement.dimensions,
+      entrance:placement.entrances[0],basis:fixture?'frozen-fixture':'standard-intrinsic-constructor',witness};
+    let mounted;
+    try {
+      const paired=original.pairedDoorOverlay;
+      let review={};
+      if(paired){
+        const exporter=families.get(original.sourcePath);
+        check(exporter,'missing-pinned-door-producer');
+        if(!overlays.has(exporter))overlays.set(exporter,(await load(original.sourcePath))[exporter]());
+        const matching=overlays.get(exporter).filter(o=>o.original.id===canonicalId);
+        check(matching.length===1,'ambiguous-door-source');
+        const [{doors,original:base,staticPlacements}]=matching;
+        check(hash(base)===sourceVersion && hash(doors)===paired.version && doors.length===paired.doorCount &&
+          hash(staticPlacements)===hash(blueprint.placements),'foreign-paired-doors');
+        review={doorOverlays:{[canonicalId]:doors}};
+      }
+      mounted=buildReviewedHearthOverlay(blueprint,sourceVersion,review,buildHearthsDoorSuccessor);
+      report.doorCount=mounted.doors.length;
+      report.doorSha256=hash(mounted.doors);
+      report.overlaySha256=hash(mounted);
+      report.pack5=inspectPack5SourceAdmissibility({...subject,blueprint,mountedOverlay:mounted,expectedOverlaySha256:report.overlaySha256});
+      check(report.pack5.state==='verified','unresolved-pack5-source');
+      for(const cell of mounted.staticPlacements) {
+        if(isHearthLiveMaterial(cell.asset))continue;
+        const shape=resolveHearthCell(cell);
+        if(turns && (shape.sourcePack===1 || shape.sourcePack===4))
+          resolveHearthCell({...cell,orientation:(shape.orientation+turns)%4});
+      }
+    } catch(error) {
+      return {report:{...report,state:'refused',reason:error.message.slice(0,200)}};
+    }
+    report.state='pending-source-derived';
+    report.freshOrdinary=ordinaryClasses.length?'requires-exact-site':'unsupported-ordinary-biome-and-size';
+    report.requires=['prefab-receipt','site-evidence','owner-review'];
+    report.candidate={...subject,contractSha256,source:'frozen-builder-pending'};
+    // No production classes are assigned. The scoped view is local to a read-only road job.
+    function forScreen(candidate,site){
+      check(candidate.source==='frozen-builder-pending' && candidate.canonicalId===canonicalId && candidate.sourceVersion===sourceVersion &&
+        candidate.contractSha256===contractSha256 && hash(placement)===contractSha256 &&
+        hash(blueprint)===sourceVersion,'stale-pending-source');
+      const {classification}=site;
+      check(eligibleClasses.includes(classification) && site.biome===biome,'incompatible-pending-class-or-biome');
+      const row=Object.freeze({...subject,category,biome,size,settlements:Object.freeze([classification]),placement});
+      const matches=(id,o)=>id===canonicalId && o?.version===sourceVersion && o.settlement===classification;
+      return Object.freeze({get:id=>id===canonicalId?row:null,
+        loadBlueprint:async(id,o)=>matches(id,o)?structuredClone(blueprint):null,
+        planPlacement:(id,o,terrain)=>matches(id,o)&&o.turns===turns?
+          planBuildingPlacement(placement,{origin:o.origin,turns},terrain):null});
+    }
+    return {report,forScreen,mounted};
+  }
+  return {builderHead:frozen.builderHead,builderTree:frozen.builderTree,async inspect(id){
+    const start=performance.now();
+    let item;
+    try { item=await inspect(id); }
+    catch(e){ item={report:{canonicalId:id,state:'refused',reason:e.message.slice(0,200)}}; }
+    Object.assign(item.report,{milliseconds:Math.round(performance.now()-start),grantsPlacementAuthority:false,admitted:false});
+    return item;
+  }};
+}

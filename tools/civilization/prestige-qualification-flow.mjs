@@ -1,3 +1,4 @@
+import {originalSettlementBuildingCount} from '../../src/civilization/settlement-catalog-offer.mjs';
 import {checkPendingRetainedQa,openRetainedStageForReview} from './pending-retained-road-qa.mjs';
 import {summarizePrefabLayerInput} from './inspect-prefab-layers.mjs';
 import { inspectPack5SourceAdmissibility } from './prestige-pack5-source-precheck.mjs';
@@ -60,8 +61,9 @@ function parseWork(work) {
   for(const c of candidates){
     check(exactKeys(c,['canonicalId','sourceVersion','contractSha256','priority','control','source','intrinsic','proofRefs','pendingRetainedQa','pendingRetainedStage'])&&
       /^r[1-3]:[a-z0-9:-]{1,100}$/.test(c.canonicalId??'')&&digest.test(c.sourceVersion??'')&&digest.test(c.contractSha256??'')&&
-      [undefined,true,false].includes(c.control)&&[undefined,'stock','reviewed-eastern-desert-source-only'].includes(c.source),
+      [undefined,true,false].includes(c.control)&&[undefined,'stock','reviewed-eastern-desert-source-only','frozen-builder-pending'].includes(c.source),
     'Invalid exact original candidate');
+    if(c.source==='frozen-builder-pending')check(work.builder && !c.control,'Expected pinned Builder and a pending original');
     if(c.intrinsic)check(exactKeys(c.intrinsic,['file','sha256','mode','turns','allowCompactPack1'])&&
       isPin({file:c.intrinsic.file,sha256:c.intrinsic.sha256})&&Number.isInteger(c.intrinsic.turns)&&
       c.intrinsic.turns>=0&&c.intrinsic.turns<=3&&typeof c.intrinsic.mode==='string'&&
@@ -132,6 +134,33 @@ async function inspectCandidateStageReview(root,c,road) {
   }
 }
 
+async function readProduction(root) {
+  const assets=new URL('http://127.0.0.1/assets/civilization/');
+  const fetcher=async url=>{
+    const address=new URL(url);
+    if(address.origin!==assets.origin||!address.pathname.startsWith(assets.pathname))return new Response(null,{status:404});
+    const raw=await readLocal(root,address.pathname.slice(1)).catch(()=>null);
+    return new Response(raw,{status:raw?200:404});
+  };
+  return {production:await openOrdinaryDesertProduction({assets,fetcher}),assets,fetcher};
+}
+
+// Precursor needs no road, save, pose or installed site. Reports are never read back as authority.
+export async function preparePendingSources({root,builder,ids}) {
+  const started=performance.now();
+  check(ids.length>0 && ids.length<=6 && ids.length===new Set(ids).size && ids.every(id=>/^r[1-3]:[a-z0-9:-]{1,100}$/.test(id)),
+    'Expected 1 to 6 distinct original IDs');
+  const {openPendingPrestigeSources}=await import('./pending-prestige-source.mjs');
+  root=await realpath(root);
+  const {production}=await readProduction(root);
+  const opened=await openPendingPrestigeSources(resolve(root,builder),production);
+  const setupMs=Math.round(performance.now()-started);
+  const records=[];
+  for(const id of ids)records.push((await opened.inspect(id)).report);
+  return {schema:schema+'.pending-sources',advisoryOnly:true,grantsPlacementAuthority:false,newlyAdmitted:0,
+    builderHead:opened.builderHead,builderTree:opened.builderTree,records,setupMs,milliseconds:Math.round(performance.now()-started)};
+}
+
 export async function runQualificationFlow({root,work,validateOnly=false}) {
   root=await realpath(root);
   const order=parseWork(work), {road}=work;
@@ -146,14 +175,8 @@ export async function runQualificationFlow({root,work,validateOnly=false}) {
   const result={schema:schema+'.result',scope,reuseArchiveAuthentication:work.reuseArchiveAuthentication===true,
     advisoryOnly:true,grantsPlacementAuthority:false,newlyAdmitted:0,archiveSha256:road.archiveSha256,
     signedRoad:{pavers:stage.road.length,plots:stage.plots.length,placementSha256:road.expectedPlacementSha256,pavingSha256:road.expectedPavingSha256},records:[]};
-  const assets=new URL('http://127.0.0.1/assets/civilization/');
-  const fetcher=async url=>{
-    const address=new URL(url);
-    if(address.origin!==assets.origin||!address.pathname.startsWith(assets.pathname))return new Response(null,{status:404});
-    const raw=await readLocal(root,address.pathname.slice(1)).catch(()=>null);
-    return new Response(raw,{status:raw?200:404});
-  };
-  const {catalog:stock,buildHearthsDoorSuccessor:buildInstalledHearth}=await openOrdinaryDesertProduction({assets,fetcher});
+  const {production,assets,fetcher}=await readProduction(root);
+  const {catalog:stock,buildHearthsDoorSuccessor:buildInstalledHearth}=production;
   const approvals=JSON.parse(gunzipSync(await readLocal(root,'assets/civilization/ordinary-desert-production/production-approvals.json.gz')));
   const admitted=new Map(approvals.admissions.map(r=>[r.canonicalId,r]));
   const candidates=new Map(work.candidates.map(c=>[c.canonicalId,c]));
@@ -169,24 +192,53 @@ export async function runQualificationFlow({root,work,validateOnly=false}) {
   // The registry may contain metadata-only placeholders for pending originals.
   // An actual admission or retained plot always resolves through stock; only an
   // explicitly selected, non-admitted and non-retained candidate can use review geometry.
+  const pendingViews=new Map();
   const ownerFor=id=>admitted.has(id)||retainedIds.has(id)?stock:
-    candidates.get(id)?.source==='reviewed-eastern-desert-source-only'?fallback:stock;
+    candidates.get(id)?.source==='reviewed-eastern-desert-source-only'?fallback:pendingViews.get(id)??stock;
   const catalog={get:id=>ownerFor(id)?.get(id),loadBlueprint:(id,opts)=>ownerFor(id)?.loadBlueprint(id,opts),
     planPlacement:(id,opts,terrain)=>ownerFor(id)?.planPlacement(id,opts,terrain)};
   let builder=null;
-  if(work.builder!==undefined){
+  if(work.builder!==undefined && !work.candidates.every(c=>c.source==='frozen-builder-pending' && !c.intrinsic)){
     check(typeof work.builder==='string'&&work.builder.length<=512,'Invalid frozen Builder path');
     builder=await builderIdentity(resolve(root,work.builder));
   }
+  let pending,occupiedOriginalType;
+  if(work.candidates.some(c=>c.source==='frozen-builder-pending')){
+    const loader=await import('./pending-prestige-source.mjs');
+    pending=await loader.openPendingPrestigeSources(resolve(root,work.builder),production);
+    occupiedOriginalType=loader.occupiedOriginalType;
+  }
   const eligible=[], eligibleRecords=[];
   for(const id of order){
-    const c=candidates.get(id), row=catalog.get(id), existing=admitted.get(id);
+    const c=candidates.get(id), existing=admitted.get(id);
+    let row=catalog.get(id), derived;
     const record={canonicalId:id,sourceVersion:c.sourceVersion,site:{state:'not-tested'},prefab:{state:'missing',reason:'no-pinned-intrinsic-report'},
       typedHandoff:{state:'not-supplied',provesSite:false},intake:{state:'not-assessed'}};
     result.records.push(record);
     // Pending QA must not depend on a stock catalog row or change any decision below.
     if(c.pendingRetainedQa!==undefined)record.pendingRetainedQa=await inspectCandidatePendingQa(root,c,road.site);
     if(c.pendingRetainedStage!==undefined)record.pendingRetainedStage=await inspectCandidateStageReview(root,c,road);
+    if(c.source==='frozen-builder-pending'){
+      if(existing||retainedIds.has(id)){
+        record.site={state:'refused',reason:'retained-or-admitted-source-must-use-stock'};continue;
+      }
+      derived=await pending.inspect(id);
+      record.pendingSource=derived.report;
+      if(!derived.forScreen){record.site={state:'refused',reason:derived.report.reason};continue;}
+      const target=originalSettlementBuildingCount(road.site);
+      record.pendingSource.retained={plots:stage.plots.length,target:target??null,
+        ordinaryRosterFull:target===undefined?null:stage.plots.length>=target};
+      try {
+        const view=derived.forScreen(c,road.site);
+        const retained=occupiedOriginalType(stage.plots,id);
+        if(retained){
+          record.site={state:'refused',reason:'duplicate-building-type',retained};continue;
+        }
+        pendingViews.set(id,view);
+        row=view.get(id);
+      }catch(error){record.site={state:'refused',reason:error.message};continue;}
+      record.pendingSource.freshOrdinarySiteSupported=derived.report.ordinaryClasses.includes(road.site.classification);
+    }
     if(!row||row.sourceVersion!==c.sourceVersion||jsha(row.placement)!==c.contractSha256||
       !row.settlements?.includes(road.site.classification)||row.biome!==road.site.biome||!allowsNewAlphaBuilding(row)){
       record.site={state:'refused',reason:'missing-or-foreign-exact-original-contract'};continue;
@@ -228,8 +280,8 @@ export async function runQualificationFlow({root,work,validateOnly=false}) {
     // installation. Unverified prefab or reference can never cross intake.
     if(work.pack5SourcePrecheck===true||work.prefabLayerSummary===true){
       const blueprint=await Promise.resolve().then(()=>catalog.loadBlueprint(id,{settlement:road.site.classification,version:c.sourceVersion})).catch(()=>null);
-      let mountedOverlay;
-      // Source-only transport, institution/module/trade lanes do not use this
+      let mountedOverlay=derived?.mounted;
+      // Pending overlays above were independently derived from Builder. Other source-only lanes do not use this
       // stock Hearth receiving closure. Never claim their geometry is final.
       if(existing&&ownerFor(id)===stock&&blueprint?.id===id&&jsha(blueprint)===c.sourceVersion&&
           Array.isArray(blueprint.placements)&&Array.isArray(blueprint.walkable)&&!isOriginalInstitutionBlueprint(blueprint)&&
@@ -252,6 +304,11 @@ export async function runQualificationFlow({root,work,validateOnly=false}) {
       record.screenSkipped='owner-pinned-native-stage-awaits-review';
       continue;
     }
+    if(derived && record.pendingSource.retained.ordinaryRosterFull!==false){
+      record.site={state:'refused',reason:record.pendingSource.retained.target===null?
+        'unknown-ordinary-plot-count':'ordinary-plot-count-exhausted'};
+      continue;
+    }
     eligible.push({...entry,classes:[road.site.classification]});eligibleRecords.push(record);
   }
   if(eligible.length&&!validateOnly){
@@ -265,10 +322,19 @@ export async function runQualificationFlow({root,work,validateOnly=false}) {
 
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
   const [input,out,...flags]=process.argv.slice(2);
-  check(input&&out&&(flags.length===0||flags.length===1&&flags[0]==='--validate-only'),
+  if(input==='--prepare-pending'){
+    const [destination,...ids]=flags;
+    check(out && destination,'--prepare-pending BUILDER OUTPUT.json ID [ID ...]');
+    const result=await preparePendingSources({root:process.cwd(),builder:out,ids});
+    await writeFile(destination,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
+    console.log(JSON.stringify(result));
+    if(result.records.some(r=>r.state==='refused'))process.exitCode=1;
+  } else {
+    check(input&&out&&(flags.length===0||flags.length===1&&flags[0]==='--validate-only'),
     'Usage: node tools/civilization/prestige-qualification-flow.mjs INPUT.json OUT.json [--validate-only]');
-  const work=JSON.parse(await readLocal(process.cwd(),input,65536));
-  const result=await runQualificationFlow({root:process.cwd(),work,validateOnly:flags.length===1});
-  await writeFile(out,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
-  console.log(JSON.stringify({state:result.state,site:result.scope.site,candidates:result.records.length,newlyAdmitted:0}));
+    const work=JSON.parse(await readLocal(process.cwd(),input,65536));
+    const result=await runQualificationFlow({root:process.cwd(),work,validateOnly:flags.length===1});
+    await writeFile(out,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
+    console.log(JSON.stringify({state:result.state,site:result.scope.site,candidates:result.records.length,newlyAdmitted:0}));
+  }
 }
