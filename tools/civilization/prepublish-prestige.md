@@ -1,0 +1,30 @@
+# Prestige pre-publication review
+
+Run from the exact LF development checkout. Set BUILDER to the matching clean frozen Builder checkout.
+Use a separately communicated SHA-256 for the index. Use a new output directory outside the checkout.
+
+```
+node tools/civilization/prepublish-prestige.mjs INDEX.json INDEX_SHA256 NEW_DIRECTORY
+```
+
+This command reopens existing sealed evidence. It does not create gameplay evidence, grant a policy, run a writer, or change the live deployment. It compares prior admission bytes and source, reruns the prefab preflight for pending inputs, recomputes the stock asset manifest, compares both placement and paving against the mounted panels and fixtures, and checks grounded travel, screenshots, Settings Save, the launcher timeline, and offline readback of all six banks. Three existing receipt, single-site and writer test files run concurrently. A failed check blocks the review summary.
+
+## Input
+
+Use a UTF-8 JSON object with schema `prestige-sealed-review-v1`. Set `directory` relative to the index and `approvals` to the prior production-approvals.json.gz SHA-256 **after decompression**. Both `entry` and `prefab` use `{"file":"…","sha256":"…"}` relative to that directory. Each of the one or two `sites` uses the same fields plus `seal` (tested nonblock-stage-assets.json digest) and `launch` (launcher audit artifact digest). Supply `artifacts/<sha256>` beneath that directory for the original, evidence, native report, launch records, pair, browser reports, photos, and all cited Builder digests. Use the exact unsigned receipt bytes. Do not select filenames as trust roots.
+
+* A single site requires an independent Alpha policy. Optional `policy` is its artifact digest for cross-checking only. If absent, obtain owner review and reassemble with the reviewed reference before readback. The normal owner must still call openAlphaSingleSiteIntakePolicy and use the guarded writer.
+* With two sites the scopes, plans, placement/paving stages and browser sessions must be distinct. A changed launcher or seal on a new candidate requires its own compatibility review outside this command.
+* This first path handles turn-zero Village first-road residences and passive public buildings. Keep jobs, rotated or retained-road proofs, and house template/bed registration on their own paths. A residential fixture proposal never creates a housing role.
+* Append `--existing` only to audit an already published row. Drift is reported, never reused as a fresh seal. This mode outputs no receiving or readback proposal. It cannot add an admission.
+
+## Owner review
+
+Review `review.json`, the bound originals, views and actions. For passive services the draft `service-receiving.mjs` carries exact independently recovered panels and variant assignments for the reader. The separate housing path uses `fixture.json` where required. Keep the prior-row digest in `readback.json` and its SHA-256 from the independently reproduced review. Only the publisher may stage the normal guarded decision and any reviewed receiving data. Run in that staged tree before publishing.
+
+```
+node tools/civilization/prepublish-prestige.mjs --readback ABSOLUTE_READBACK_JSON INDEPENDENT_SHA256
+node --test tests/prepublish-prestige.dev.test.mjs
+```
+
+Readback requires one new decision, an unchanged prefix of the previous admissions, unchanged other fixture maps, the expected source and receipt references, matching class restrictions, and the stock reader's exact door and static-placement digests. Keep the existing owner gates and final remote readback. A review packet has zero catalog credit.

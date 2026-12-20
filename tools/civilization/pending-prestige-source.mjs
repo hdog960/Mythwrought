@@ -1,3 +1,4 @@
+import {isOpenRecess,openRecessPlacement} from './open-hearth-recess.mjs';
 // Developer input for the existing read-only frontage screen. No catalog admission or site authority.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -40,7 +41,7 @@ export async function openPendingPrestigeSources(builder,production) {
   check(frozen.builderHead===pins.expectedBuilderHead,'foreign-builder');
   const load=name=>import(pathToFileURL(resolve(builder,name)));
   const {createHearthFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');
-  const {planBuildingPlacement}=await load('src/building-pool/unified/placement.mjs');
+  const {planBuildingPlacement,createPlacementContract}=await load('src/building-pool/unified/placement.mjs');
   const overlays=new Map();
   async function inspect(canonicalId) {
     const original=frozen.sources.get(canonicalId), registered=production.catalog.get(canonicalId);
@@ -69,8 +70,9 @@ export async function openPendingPrestigeSources(builder,production) {
         retainedRefusal:'requires-initial-theater-receiver'};
     }
     const portals=blueprint.portals?.filter(p=>p.from==='outside');
+    const deep=!fixture && category==='greenhouse' && isOpenRecess(blueprint);
     if(!Array.isArray(blueprint.placements) || !Array.isArray(blueprint.walkable) || portals?.length!==1 ||
-      portals[0].passable!==true || portals[0].at[2]!==1)
+      portals[0].passable!==true || (portals[0].at[2]!==1&&!deep))
       return {report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,state:'refused',
         reason:'requires-different-entrance-receiver',outside:portals?.map(p=>p.at)??[]}};
     const contacts=blueprint.placements.filter(p=>p.role==='foundation').length;
@@ -78,7 +80,8 @@ export async function openPendingPrestigeSources(builder,production) {
     // Same non-fixture standard entrance constructor and limits as qualify-residential-building-family.
     // This derivation is only a geometry candidate. It never substitutes for an intrinsic receipt.
     const turns=fixture ? fixture.testedSite.turns : 0;
-    const placement=createHearthFixtureContract(blueprint,{sourceVersion,turns,
+    const placement=deep ? openRecessPlacement(blueprint,sourceVersion,createPlacementContract) :
+      createHearthFixtureContract(blueprint,{sourceVersion,turns,
       maxFoundationCells:fixture ? fixture.placement.maxFoundationCells : contacts*4});
     assert.deepEqual(placement.dimensions,original.dimensions);
     let witness=null;
@@ -97,7 +100,7 @@ export async function openPendingPrestigeSources(builder,production) {
     const contractSha256=hash(placement);
     const report={...subject,sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,category,biome,size,
       eligibleClasses,ordinaryClasses,contractSha256,turns,contacts,dimensions:placement.dimensions,
-      entrance:placement.entrances[0],basis:fixture?'frozen-fixture':'standard-intrinsic-constructor',witness};
+      entrance:placement.entrances[0],basis:fixture?'frozen-fixture':deep?'open-recess-intrinsic':'standard-intrinsic-constructor',witness};
     let mounted;
     try {
       const paired=original.pairedDoorOverlay;

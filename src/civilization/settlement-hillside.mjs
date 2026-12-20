@@ -156,7 +156,8 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
   const [dx, dz] = vector[facing];
   const lip = [threshold[0] + dx, threshold[1], threshold[2] + dz];
   const recessed = local(lip[0], lip[2]);
-  let recessProof, outerTread;
+  let recessProof;
+  const outerTreads = [];
   if (recessed) {
     const porchFloor = [lip[0], lip[1] - 1, lip[2]];
     const hasPorch = blueprint.portals?.some(portal => portal.from === 'outside' &&
@@ -166,7 +167,7 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
         cell.occupancy?.kind === 'full-cell' && same(toWorld(cell.at), porchFloor));
     if (reservedAt(...lip) !== false) return fail('unverified-porch', lip);
     if (!hasPorch) {
-      const outside = [lip[0] + dx, lip[1], lip[2] + dz];
+      let outside = [lip[0] + dx, lip[1], lip[2] + dz];
       const inside = [threshold[0] - dx, threshold[1], threshold[2] - dz];
       const floorAt = at => [at[0], at[1] - 1, at[2]];
       const headAt = at => [at[0], at[1] + 1, at[2]];
@@ -176,12 +177,16 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
       const shaft = [porchFloor, lip, headAt(lip), threshold, headAt(threshold), inside, headAt(inside)];
       const claimed = (blueprint.placements ?? []).map(cell => cell.at)
         .concat((blueprint.footprintReservations ?? []).flatMap(item => item.extraCells));
-      // A second vacant recess column may use only verified existing ground.
+      // Beyond the lip every vacant tread must use untouched, independently verified ground.
       // The stock approach still starts outside and never supplies this height.
-      if (local(outside[0], outside[2])) {
+      while (local(outside[0], outside[2])) {
         const [a,,b] = outside;
         if (!prestige || !deferredRoad || reviewedHillFooting || sharedYardEdge ||
-            site.classification !== 'village' || local(a+dx,b+dz) ||
+            site.classification !== 'village' || outerTreads.length>=2 ||
+            (outerTreads.length===1 && (entry.category!=='greenhouse' || turns!==0 || dx!==0 || dz!==-1 ||
+              threshold[1]!==y+1 || threshold[2]!==z+3 || blueprint.walkable.some(at=>{
+                const [px,,pz]=toWorld(at);return px===a&&pz>=z&&pz<threshold[2];
+              }))) ||
             !inSettlementSiteRegion(site,a,b) || settlementBiomeAt(a,b,world.seed)!==site.biome ||
             !blueprint.portals?.some(p=>p.from==='outside' && p.passable===true &&
               p.opening==='two-high-physical-opening' && same(toWorld(p.at),threshold)) ||
@@ -189,14 +194,16 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
             contract.foundations.some(([i,j])=>{const [u,,v]=toWorld([i,0,j]);return u===a && v===b;}))
           return fail('unverified-porch',outside);
         const surface = readSettlementPlotBearing(world,a,b,site.biome);
-        if (!surface || surface.water || Math.abs(surface.topY+1-lip[1])>1)
+        if (!surface || surface.water || Math.abs(surface.topY+1-(outerTreads.at(-1)??lip)[1])>1)
           return fail('unverified-outer-tread',outside);
-        outerTread = [a,surface.topY+1,b];
+        const outerTread = [a,surface.topY+1,b];
         const cells = [floorAt(outerTread),outerTread,headAt(outerTread)];
         if (cells.some((at,i)=>!physicalCellY(at[1]) || reservedAt(...at)!==false ||
             (i>0 && world.get(...at)!==BLOCK.AIR) ||
             !inspectTerrainPreparationCell(world,at,i===0?'cut':'fill',{reservedAt,knownEmptyOwners}).ok))
           return fail('unverified-outer-tread',outerTread);
+        outerTreads.push(outerTread);
+        outside=[a+dx,lip[1],b+dz];
       }
       if (!prestige || requestedApproachFill !== undefined || pavedRoute !== undefined ||
           !local(inside[0], inside[2]) ||
@@ -208,7 +215,7 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
       recessProof = { porchFloor, shaft, authoredFloors: [floorAt(threshold), floorAt(inside)] };
     }
   }
-  const prefix = outerTread ? [lip,outerTread] : [lip];
+  const prefix = [lip,...outerTreads];
   let previous = recessed ? prefix.at(-1) : threshold;
   const laneColumns = new Set();
   for (const [i, at] of approach.entries()) {
@@ -368,6 +375,8 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
     const [px, py, pz] = put, support = [px, py - 1, pz];
     const options = { reservedAt, knownEmptyOwners };
     const originalLane = [...prefix, ...approach];
+    if (outerTreads.length===2) for (const [a,,b] of outerTreads)
+      if (depthByColumn.has(a+','+b)) return fail('changed-outer-tread',[a,b]);
     // Existing natural ground wins. Otherwise exactly one block may close the
     // recess, with the same protected terrain rules as a first exterior tread.
     const natural = inspectTerrainPreparationCell(world, put, 'cut', options);
@@ -397,7 +406,7 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
     }
     // A recessed opening still has a first exterior step. If the two columns descend
     // by one, compose the existing projections and keep both independently checked rows.
-    if (!outerTread && deferredRoad && composedHillJointRoad === undefined && (!preflight || !conflicts.length) &&
+    if (!outerTreads.length && deferredRoad && composedHillJointRoad === undefined && (!preflight || !conflicts.length) &&
         approach[0][1] === lip[1]-1 && !groundedLane(view,originalLane,threshold)) {
       const tread = derivePrestigeFirstExteriorFooting({ world, view, site, approach, road:deferredRoad,
         inFootprint:local, reservedAt, knownEmptyOwners, cuts });

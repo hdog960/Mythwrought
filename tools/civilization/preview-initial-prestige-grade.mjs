@@ -149,13 +149,15 @@ export function previewInitialHill({world,site,source,contract,catalog,blueprint
   const u=entrance.at[0];
   // Project only exact full authored floor cells for the doorway walk. A
   // vacant recessed lip can use one protected stone above verified grade.
-  if (door.at[2]===2) {
-    const outer=bearing(u,z);
-    if(!outer||outer.water || additions.has(key([u,outer.topY,z])) ||
-       !same(readSettlementPlotBearing(world,u,z,site.biome),outer)) return fail('changed-outer-tread',[u,z]);
-    approach.unshift([u,outer.topY+1,z]);
+  const lipZ=z+Math.max(0,door.at[2]-1);
+  for(let v=z;v<lipZ;v++) {
+    const outer=bearing(u,v);
+    if(!outer||outer.water || additions.has(key([u,outer.topY,v])) ||
+       !same(readSettlementPlotBearing(world,u,v,site.biome),outer) ||
+       (door.at[2]===3 && [...additions.keys()].some(k=>k.startsWith(u+',')&&k.endsWith(','+v))))
+      return fail('changed-outer-tread',[u,v]);
+    approach.unshift([u,outer.topY+1,v]);
   }
-  const lipZ=z+Number(door.at[2]===2);
   for(let v=lipZ;v<=entrance.at[2]+1;v++) {
     const at=[u,y,v],local=[u-x,0,v-z],feet=[local[0],1,local[2]];
     const floor=blueprint.placements.find(c=>same(c.at,local));
@@ -165,7 +167,7 @@ export function previewInitialHill({world,site,source,contract,catalog,blueprint
         return fail('unsupported-authored-entry',at);
       preview.set(key(at),floor.asset==='live:stone'?BLOCK.STONE:BLOCK.WOOD);
     } else {
-      if(v!==lipZ||![1,2].includes(door.at[2])||recessLanding?.kind!=='one-block'||
+      if(v!==lipZ||![1,2,3].includes(door.at[2])||recessLanding?.kind!=='one-block'||
          !same(recessLanding.rows,[{x:u,z:v,fromY:y,toYExclusive:y+1}])||!inspect(at,'fill').ok)
         return fail('unverified-recess',at);
       preview.set(key(at),BLOCK.STONE);

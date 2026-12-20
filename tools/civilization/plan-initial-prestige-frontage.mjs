@@ -1,3 +1,4 @@
+import {isOpenRecess} from './open-hearth-recess.mjs';
 import assert from 'node:assert/strict';
 import { prepareHearthVillagePlacement } from '../../src/civilization/village-plot.mjs';
 import { prepareSettlementMaterializer, mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
@@ -106,7 +107,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       current:()=>current() && hash(site)===siteSha256,reservedAt,blockedXZ:index.blockedXZ,bounds,metrics});
   }
   if (contract.entrances.length !== 1 || !door.road || door.facing !== 'north' || door.at[1] !== 1 ||
-      ![0,1,2].includes(door.at[2]) || !Array.isArray(blueprint.placements) || ![w,h,d].every(v=>inRange(v,128)) ||
+      ![0,1,2,3].includes(door.at[2]) || !Array.isArray(blueprint.placements) || ![w,h,d].every(v=>inRange(v,128)) ||
       !Number.isSafeInteger(s) || s < 0 || s > 8 || !inRange(contract.foundations.length,maxColumns-7))
     return refuse('unsupported-frontage');
   // A recessed opening may have no authored porch. Only the stock natural landing or
@@ -115,10 +116,13 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   const porch = door.at[2] === 1 && blueprint.walkable.some(([x,y,z])=>x===door.at[0] && y===1 && z===0) &&
     blueprint.placements.some(p=>['floor','foundation'].includes(p.role) && p.occupancy?.kind==='full-cell' &&
       p.at[0]===door.at[0] && p.at[1]===0 && p.at[2]===0);
-  const deepEntry = door.at[2] === 2;
+  if (door.at[2]===3 && (entry.category!=='greenhouse' || !isOpenRecess(blueprint) ||
+      !blueprint.portals.some(p=>p.from==='outside'&&p.at.join()===door.at.join())))return refuse('unverified-open-recess');
+  const outerCount = Math.max(0,door.at[2]-1), deepEntry = outerCount>0;
   const needsLanding = door.at[2] > 0 && !porch;
-  // A second recess can use only an existing natural, unoccupied outer tread.
-  if (deepEntry && blueprint.placements.some(({at})=>at[0]===door.at[0] && at[2]<2))
+  if (outerCount===2 && maxColumns<contract.foundations.length+10) return refuse('insufficient-contact-and-lane-budget');
+  // Beyond the lip only consecutive, unoccupied natural treads are eligible.
+  if (deepEntry && blueprint.placements.some(({at})=>at[0]===door.at[0] && at[2]<door.at[2]))
     return refuse('occupied-recess');
   const x0 = cx-Math.floor(w/2), z0 = cz-Math.floor(d/2), pad = radius+s;
   claimed = claimedColumns(world.base,x0-pad,z0-pad-7,x0+w+pad,z0+d+pad);
@@ -179,7 +183,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   let order = offsets.sort((a,b)=>a.dist-b.dist);
   if (needsLanding && contract.foundations.length >= 64) {
     const ranked = [];
-    const limit = Math.min(Math.floor(maxColumns/3),maxColumns-contract.foundations.length-8);
+    const limit = Math.min(Math.floor(maxColumns/3),maxColumns-contract.foundations.length-(outerCount===2?10:8));
     const pitch = Math.max(3,Math.ceil(Math.sqrt((2*radius+w)*(2*radius+d)/Math.max(1,limit))));
     for (const option of order) {
       const {x,z,dist} = option;
@@ -222,7 +226,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     // Adjacent placements share most of their real samples. Charge only new
     // columns, reserving every possible lane and recess read before probing.
     const room=maxColumns-columns.size;
-    const laneBudget=7+Number(needsLanding)+Number(deepEntry);
+    const laneBudget=7+Number(needsLanding)+outerCount;
     if (room<contract.foundations.length+laneBudget) {
       let needed=0;
       for(let b=-7;b<laneBudget-7;b++)
@@ -235,9 +239,14 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     metrics.poses++;
     const lane = outlet(x,z), u=x+door.at[0];
     if (lane.length<5) { reject('no-straight-outlet'); continue; }
-    const landing = needsLanding ? bearing(u,z+Number(deepEntry)) : null;
-    const outer = deepEntry ? bearing(u,z) : null;
-    if (deepEntry && (outer===null || Math.abs(outer-lane[0][1])>1)) {
+    const landing = needsLanding ? bearing(u,z+outerCount) : null;
+    let outer=lane[0][1];
+    for(let j=0;j<outerCount;j++) {
+      const next=bearing(u,z+j);
+      if(next===null||Math.abs(next-outer)>1){outer=null;break}
+      outer=next;
+    }
+    if (outer===null) {
       reject('no-dry-outer-tread'); continue;
     }
     if (needsLanding && (landing === null || landing-1>lane[0][1]+1 || landing+2<lane[0][1])) {
@@ -375,11 +384,11 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   if (limit>0 && (deferred.length||deep.length) && s===1 && w<=96 && d<=96 && h<=64) {
     const started=performance.now(), attempts=[], blocked=[], shortlist=[];
     for(const {x,z,dist} of deep) {
-      if(columns.size+8>maxColumns)break;
+      if(columns.size+(outerCount===2?10:8)>maxColumns)break;
       if(!clear(x,z,(a,b)=>claimed.has(key(a,b))))continue;
       const lane=outlet(x,z);
       if(lane.length<5)continue;
-      const landing=bearing(x+door.at[0],z+Number(deepEntry));
+      const landing=bearing(x+door.at[0],z+outerCount);
       if(landing!==null)deferred.push({x,z,lane,landing,dist});
     }
     const brush=metrics.brush={attempts,blocked,deepSamples:deep.length,deferred:deferred.length,missing:0,tooSteep:0,partialChecks:0,inspected:0};
