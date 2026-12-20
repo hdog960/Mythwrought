@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "0fb7bb4beb81f2d0c11c1f892d6d0f17da655883",
+  "head": "190b5fe99e1b9f16f243d1c3d3c5105ad162cc2f",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,24 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha Civilization: check revised Mirage lots without a production grant",
+  "phase": "Alpha Civilization: screen candidate settlement composition before terrain",
   "session": "dot-20261218-publisher-01",
   "operator": "personal",
-  "done": "Development-only road rank can use the exact reviewed no-fireplace Mirage source without a catalog row. It keeps ordinary frozen membership unchanged and reports only advisory results.",
-  "blocker": "No second eligible typed site or admission for Mirage. Catalog remains 219 unchanged.",
-  "remaining": "Find and qualify a second real independent Mirage site. Siltarch now reached native footing but could not be graded safely from the held ownership evidence.",
-  "next": "Keep actual placement gates; use precise layout and owner pins, and do not repeat failed scopes.",
+  "done": "Adds a developer-only read-only candidate/site eligibility advisor. It reuses stock catalog order and housing and prevents running native work for unsuitable role combinations. Advisory misses are not placement refusals.",
+  "blocker": "No verified new catalog admission. Willowcue lacks an ordinary dual-entrance hall/stage placement. Catalog remains 219.",
+  "remaining": "Run actual ordinary site qualification and publish only when evidence meets all production gates.",
+  "next": "Use advisory screen to rank proposed genuine sites, then verify exact authentic placement, access, gameplay, Save and cold reopen.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Five focused tests on exact raw 1446 checkout pass, including rejection of forged and cloned source receipts.",
-    "Siltarch positive source authentication ran under actual stock rank and kept unchanged 321 pavers and seven reserved pathways."
+    "Root independently verified self-contained focused test 1/1 on checkpoint 1447; stale and mismatched inputs, missing roles/housing/entrance and greedy miss controls.",
+    "Git staged whitespace check passed; only three developer tool/test/docs files."
   ],
   "files": [
-    "tests/civ-frozen-mirage-development-source.test.mjs",
-    "tools/civilization/open-frozen-mirage-development-source.mjs",
-    "tools/civilization/rank-road-ready-parcels.mjs"
+    "tests/civ-pending-original-site.test.mjs",
+    "tools/civilization/inspect-pending-original-site.mjs",
+    "tools/civilization/pending-original-site-eligibility.md"
   ],
   "recovery": [
-    "Developer tools and test only; no runtime, cache, public or admission changes."
+    "No shipped runtime, public cache, catalog artifact, rights, or save format changes. Advisory only."
   ]
 }
