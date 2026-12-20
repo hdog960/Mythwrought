@@ -1,0 +1,102 @@
+{
+  "firstLocal": "2026-12-20T15:46:01.379Z",
+  "clock": "First recorded local timestamp only. Dot must measure from original prompt to verified publication.",
+  "trials": [
+    {
+      "i": 4,
+      "site": "Slatefield",
+      "scope": {
+        "site": "civ:surface-v1:167826651:8:18",
+        "seed": 167826651,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        6493,
+        9,
+        14120
+      ],
+      "acquisitionMs": 10821,
+      "nativeIncludingAcquisitionMs": 16557,
+      "firstChecks": 2,
+      "refusals": {
+        "missing-dry-bearing": 4,
+        "known-contact-conflict": 267,
+        "paving-refused": 1
+      },
+      "started": "2026-12-20T15:46:59.3081801Z",
+      "browserStart": "2026-12-20T15:47:16.4634326Z",
+      "ended": "2026-12-20T15:48:44.1622226Z",
+      "wallMs": 104854,
+      "browserMs": 87699,
+      "cumulativeBrowserMs": {
+        "mounted": 25282.6739,
+        "warm": 41130.6907,
+        "inward": 58557.380300000004,
+        "outward": 74475.2501,
+        "saved": 75773.474,
+        "cold": 86982.221
+      },
+      "totalRequiredStops": 19,
+      "eachWay": [
+        19,
+        19
+      ],
+      "resident": 13,
+      "expected": 13,
+      "settingsSave": "World edits verified and saved",
+      "offline": "ECONNREFUSED"
+    },
+    {
+      "i": 5,
+      "site": "Granitestead",
+      "scope": {
+        "site": "civ:surface-v1:1518278573:-1:0",
+        "seed": 1518278573,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "origin": [
+        -299,
+        17,
+        378
+      ],
+      "acquisitionMs": 32385,
+      "nativeIncludingAcquisitionMs": 45228,
+      "firstChecks": 1,
+      "refusals": {
+        "no-straight-outlet": 71,
+        "known-contact-conflict": 132,
+        "no-dry-door-landing": 13
+      },
+      "started": "2026-12-20T15:46:59.3078365Z",
+      "browserStart": "2026-12-20T15:47:45.1269342Z",
+      "ended": "2026-12-20T15:50:32.7871063Z",
+      "wallMs": 213479,
+      "browserMs": 167661,
+      "cumulativeBrowserMs": {
+        "mounted": 71596.21759999999,
+        "warm": 103122.9515,
+        "inward": 119947.3712,
+        "outward": 135005.55479999998,
+        "saved": 137850.4534,
+        "cold": 166808.4704
+      },
+      "totalRequiredStops": 20,
+      "eachWay": [
+        20,
+        20
+      ],
+      "resident": 10,
+      "expected": 10,
+      "settingsSave": "World edits verified and saved",
+      "offline": "ECONNREFUSED"
+    }
+  ],
+  "browserSpanMs": 196324,
+  "browserSumMs": 255360,
+  "collectionMs": 617,
+  "reviewMs": 1278,
+  "unsignedReady": "2026-12-20T15:50:34.805Z",
+  "firstLocalToUnsignedMs": 273426,
+  "published": null,
+  "underFiveMinutes": null
+}

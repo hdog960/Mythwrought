@@ -1,0 +1,137 @@
+{
+  "operator": "Dot",
+  "sourceVersion": "0d065a4743ce0f9759fba298ddc35bbeea9b75fde6f438b46d86ca48c7ae969f",
+  "candidateCommit": "1d8b276f982da2921f1e194614f52136903e8100",
+  "expectedReceipts": [
+    "a571a87a91e1350add07c47797e33e3d48dffe415ee7434121daec01a60d71a1",
+    "a4f1532d1fe34c28774d701d667255b4c1a028b7bb74b8127c96404965af8c4c",
+    "b1d5ad87e6270686fed1ed6736571278bbc9cf97059e6c1c21b07a821b58c082"
+  ],
+  "assertions": [
+    {
+      "kind": "prefab",
+      "site": null,
+      "check": "structure",
+      "artifact": "1225071c183d0ea55c767ede9fe5d768a9fe45f9f8460c7d1bebffa5d1663bb4"
+    },
+    {
+      "kind": "prefab",
+      "site": null,
+      "check": "collision",
+      "artifact": "1225071c183d0ea55c767ede9fe5d768a9fe45f9f8460c7d1bebffa5d1663bb4"
+    },
+    {
+      "kind": "prefab",
+      "site": null,
+      "check": "entrance",
+      "artifact": "1225071c183d0ea55c767ede9fe5d768a9fe45f9f8460c7d1bebffa5d1663bb4"
+    },
+    {
+      "kind": "prefab",
+      "site": null,
+      "check": "foundationContract",
+      "artifact": "1225071c183d0ea55c767ede9fe5d768a9fe45f9f8460c7d1bebffa5d1663bb4"
+    },
+    {
+      "kind": "prefab",
+      "site": null,
+      "check": "renderBudget",
+      "artifact": "1225071c183d0ea55c767ede9fe5d768a9fe45f9f8460c7d1bebffa5d1663bb4"
+    },
+    {
+      "kind": "prefab",
+      "site": null,
+      "check": "visual",
+      "artifact": "1225071c183d0ea55c767ede9fe5d768a9fe45f9f8460c7d1bebffa5d1663bb4"
+    },
+    {
+      "kind": "prefab",
+      "site": null,
+      "check": "authoredRole",
+      "artifact": "1225071c183d0ea55c767ede9fe5d768a9fe45f9f8460c7d1bebffa5d1663bb4"
+    },
+    {
+      "kind": "site",
+      "site": "civ:surface-v1:167826651:8:18",
+      "check": "bearing",
+      "artifact": "30c9aa1e9036865995d1d5c60e3d3e29926852694e866fc911f787c53a7d0bb0"
+    },
+    {
+      "kind": "site",
+      "site": "civ:surface-v1:167826651:8:18",
+      "check": "road",
+      "artifact": "30c9aa1e9036865995d1d5c60e3d3e29926852694e866fc911f787c53a7d0bb0"
+    },
+    {
+      "kind": "site",
+      "site": "civ:surface-v1:167826651:8:18",
+      "check": "gameplay",
+      "artifact": "5df77015d1b89923a1422682b633a65881e6c5af75b39fe42be6e37a64c8e242"
+    },
+    {
+      "kind": "site",
+      "site": "civ:surface-v1:167826651:8:18",
+      "check": "settingsSave",
+      "artifact": "5df77015d1b89923a1422682b633a65881e6c5af75b39fe42be6e37a64c8e242"
+    },
+    {
+      "kind": "site",
+      "site": "civ:surface-v1:167826651:8:18",
+      "check": "offlineRecovery",
+      "artifact": "5df77015d1b89923a1422682b633a65881e6c5af75b39fe42be6e37a64c8e242"
+    },
+    {
+      "kind": "site",
+      "site": "civ:surface-v1:1518278573:-1:0",
+      "check": "bearing",
+      "artifact": "6e1dfd016f142c607b5bd0f4150708a02dc212375d62e5183f98e9eb07150e97"
+    },
+    {
+      "kind": "site",
+      "site": "civ:surface-v1:1518278573:-1:0",
+      "check": "road",
+      "artifact": "6e1dfd016f142c607b5bd0f4150708a02dc212375d62e5183f98e9eb07150e97"
+    },
+    {
+      "kind": "site",
+      "site": "civ:surface-v1:1518278573:-1:0",
+      "check": "gameplay",
+      "artifact": "13e642b2068cbbe27c704dc6e060275844bb90a49c41d42730e8301a0de310f7"
+    },
+    {
+      "kind": "site",
+      "site": "civ:surface-v1:1518278573:-1:0",
+      "check": "settingsSave",
+      "artifact": "13e642b2068cbbe27c704dc6e060275844bb90a49c41d42730e8301a0de310f7"
+    },
+    {
+      "kind": "site",
+      "site": "civ:surface-v1:1518278573:-1:0",
+      "check": "offlineRecovery",
+      "artifact": "13e642b2068cbbe27c704dc6e060275844bb90a49c41d42730e8301a0de310f7"
+    },
+    {
+      "kind": "supplemental-visual",
+      "site": "civ:surface-v1:167826651:8:18",
+      "check": "settled-authored-section-coverage",
+      "artifact": "5df77015d1b89923a1422682b633a65881e6c5af75b39fe42be6e37a64c8e242"
+    },
+    {
+      "kind": "supplemental-visual",
+      "site": "civ:surface-v1:1518278573:-1:0",
+      "check": "settled-authored-section-coverage",
+      "artifact": "13e642b2068cbbe27c704dc6e060275844bb90a49c41d42730e8301a0de310f7"
+    }
+  ],
+  "result": {
+    "newlyAdmitted": 1,
+    "qualifiedVersions": 225,
+    "geometryReads": 1,
+    "decisionSha256": "af1f106b7f3a24221aacf00edb52c7db87209ef94badeb55888cdab87961cef7"
+  },
+  "repeat": {
+    "newlyAdmitted": 0,
+    "qualifiedVersions": 225,
+    "geometryReads": 0
+  }
+}

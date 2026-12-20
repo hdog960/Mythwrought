@@ -1,0 +1,160 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 367,
+    "columns": 4096,
+    "bearingRequests": 226623,
+    "supported": 96,
+    "scored": 14,
+    "checks": 2,
+    "waterColumns": 1209,
+    "refusals": {
+      "missing-dry-bearing": 4,
+      "known-contact-conflict": 267,
+      "paving-refused": 1
+    },
+    "sampledColumns": 894,
+    "sampleSurvivors": 860,
+    "supportSamples": [
+      {
+        "x": 6493,
+        "z": 14120,
+        "min": 5,
+        "max": 10,
+        "front": 9,
+        "landing": 9,
+        "lowest": 8,
+        "highest": 9
+      },
+      {
+        "x": 6493,
+        "z": 14121,
+        "min": 5,
+        "max": 10,
+        "front": 9,
+        "landing": 8,
+        "lowest": 7,
+        "highest": 8
+      },
+      {
+        "x": 6493,
+        "z": 14122,
+        "min": 5,
+        "max": 10,
+        "front": 8,
+        "landing": 8,
+        "lowest": 7,
+        "highest": 8
+      }
+    ],
+    "rankMs": 2024,
+    "receiverMs": 1528
+  },
+  "planSha256": "22e1dd8bcfa00d6ccdc7774026bab983fcf2a88a409a18f2cbb6e657f3eab866",
+  "pendingIntrinsic": {
+    "sha256": "6a5b869d973677380804d2fe1dc1d60ec772c075aada5b5b08df6568335eff6b",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "settlement": "village"
+  },
+  "pairSha256": "30c9aa1e9036865995d1d5c60e3d3e29926852694e866fc911f787c53a7d0bb0",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:167826651:8:18",
+      "seed": 167826651,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+    "original": {
+      "canonicalId": "r1:greenhouse:mountain:medium:001",
+      "sourceVersion": "0d065a4743ce0f9759fba298ddc35bbeea9b75fde6f438b46d86ca48c7ae969f"
+    },
+    "pose": {
+      "origin": [
+        6493,
+        9,
+        14120
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          6505,
+          10,
+          14117
+        ],
+        [
+          6505,
+          10,
+          14116
+        ],
+        [
+          6505,
+          11,
+          14115
+        ],
+        [
+          6505,
+          11,
+          14114
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            6505,
+            9,
+            14116
+          ],
+          "prior": 402,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            6505,
+            10,
+            14115
+          ],
+          "prior": 402,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        6505,
+        9,
+        14119
+      ],
+      [
+        6505,
+        9,
+        14118
+      ],
+      [
+        6505,
+        10,
+        14117
+      ]
+    ]
+  },
+  "inputSha256": "6989649ac9136dfa668423b40ed8f9ed30514f12691f06fed8a549e832723091",
+  "beforeSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+  "source": {
+    "canonicalId": "r1:greenhouse:mountain:medium:001",
+    "sourceVersion": "0d065a4743ce0f9759fba298ddc35bbeea9b75fde6f438b46d86ca48c7ae969f",
+    "placementContractSha256": "a103bca09a44654a5c941ea437e58fdcc5f091972ad0c94e498caadf6b4f6735"
+  },
+  "siteSha256": "59c6ba8d2603d19ab77c9b29d7ded4033399bdf069b62495e7ed62cd7217bec1",
+  "sourceUnchanged": true,
+  "milliseconds": 16557,
+  "authority": "detached-only",
+  "admitted": false
+}

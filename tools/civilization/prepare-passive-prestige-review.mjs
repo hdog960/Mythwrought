@@ -89,26 +89,32 @@ const alder = canonicalId==='r1:greenhouse:temperate:small:002' &&
   sourceVersion==='823b136d364c2e70677e727262ab9feeca70e4e43971ba9e07a0ee253a3bf756';
 const keystone = canonicalId==='r1:greenhouse:mountain:small:001' &&
   sourceVersion==='1cc1a21af2b9ac7fef28f5cda5c8cc0027a92b284bb567b05204744989dade8b';
+const talus = canonicalId==='r1:greenhouse:mountain:medium:001' &&
+  sourceVersion==='0d065a4743ce0f9759fba298ddc35bbeea9b75fde6f438b46d86ca48c7ae969f';
+const mountainDisplay = keystone || talus;
 // A single witness is archival only. A pair must go through both
 // complete site checks, including their own session and photograph digests.
-if (alder || keystone) assert.equal(Object.keys(references).some(k=>k.startsWith('site-2/')),!witnessOnly);
-assert.equal(direct,nursery || alder || keystone);
-const recessed = winter || gallery || nursery || alder || keystone;
+if (alder || mountainDisplay) assert.equal(Object.keys(references).some(k=>k.startsWith('site-2/')),!witnessOnly);
+assert.equal(direct,nursery || alder || mountainDisplay);
+const recessed = winter || gallery || nursery || alder || mountainDisplay;
 const identity = source.architecturalIdentity;
-const exhibits = keystone ? ['retaining-wall-seed-collection','wool-seal-box','stone-slope-fern-tray','mountain-rock-collection']
+const exhibits = talus ? ['unpowered-mountain-thermometer','dry-soil-inventory','cold-fern-trellis-no-growing','unwatered-rock-garden']
+  : keystone ? ['retaining-wall-seed-collection','wool-seal-box','stone-slope-fern-tray','mountain-rock-collection']
   : nursery ? ['unplanted-seed-bench','label-slate','dry-fern-stand','glaze-batten-sample','dry-root-ledger']
   : gallery ? ['permanent-potting-counter','dry-botany-ledger','empty-soil-tray','nonharvestable-floral-stand']
   : ['cold-storage-bench','dry-tools-bin','empty-frost-tray','winter-root-display-no-harvest'];
 const post = gallery ? 'glass-gallery-bearing-post' : 'snowbud-winter-rib';
 const trim = nursery && source.placements.find(p=>p.purpose==='timber-trim-source-candidate');
 const displays = alder && source.placements.filter(p=>p.asset==='pack4:059');
-if (keystone) {
-  assert.equal(identity.growing,false);
+if (mountainDisplay) {
+  if (talus) assert.deepEqual([identity.plantsGrowing,identity.irrigation],[false,false]);
+  else assert.equal(identity.growing,false);
+  const pier = talus ? 'talusglass-anchored-ridge-pier' : 'keystone-grounded-rock-frame';
   assert.deepEqual(source.placements.filter(p=>p.role==='furnishing').map(p=>p.purpose),exhibits);
   assert(source.placements.every(p=>!p.operational && !p.workingMechanics &&
     ['live:stone','live:wood','pack4:030'].includes(p.asset) && (!p.purpose ||
       (p.role==='support' && p.asset==='live:stone' && p.loadApproved===false &&
-        p.purpose==='keystone-grounded-rock-frame') ||
+        p.purpose===pier) ||
       (p.role==='furnishing' && p.asset==='live:wood' && p.workingMechanics===false && exhibits.includes(p.purpose)))));
 } else if (alder) {
   assert.equal(identity.plantGrowthEnabled,false);
@@ -142,6 +148,7 @@ const doors = source.portals.filter(p => p.from === 'outside');
 assert.equal(doors.length, 1);
 assert(source.portals.every(p => p.passable === true && p.at[1] === 1));
 if (alder) assert.deepEqual(source.portals.map(p=>p.opening),Array(8).fill('two-high-physical-opening'));
+else if (talus) assert.deepEqual(source.portals.map(p=>p.opening),['three-wide-front-entry','two-high-authored-opening']);
 else if (keystone) assert.deepEqual(source.portals.map(p=>p.opening),Array(3).fill('two-high-authored-opening'));
 else if (nursery) assert.deepEqual(source.portals.map(p=>p.opening),Array(6).fill('two-high-authored-opening'));
 else if (recessed) assert.deepEqual(source.portals.map(p=>p.opening),
@@ -316,7 +323,7 @@ async function verifySite(prefix) {
   assert(plan.road.route.every(covers) && plan.approaches[0].every(covers));
   assert(source.portals.every(p=>covers(worldAt(p.at))));
   const stops = [...features];
-  if (alder || keystone) {
+  if (alder || mountainDisplay) {
     // Current-seal direct evidence must show the road aperture before both
     // captures and every authored owner somewhere on the actual walk. Never
     // mistake a complete-looking screenshot for a full residency record.
@@ -374,7 +381,7 @@ async function verifySite(prefix) {
   if (recessed) for (const {at:[x,y,z]} of stops)
     assert(route.some(([a,b,c])=>Math.abs(Math.floor(a)-x)+Math.abs(Math.floor(c)-z)===1 &&
       b===y && source.walkable.some(([i,j,k])=>i+ox===Math.floor(a) && j+oy===b && k+oz===Math.floor(c))));
-  const roomId = keystone ? 'rear-left-coldframe-drying-turn' : alder ? 'low-west-shade-appendix' : nursery ? 'front-moss-glass-gallery' : gallery ? 'west-shaded-plant-wing' : winter ? 'rear-stem-winter-growing-nave' : 'potting-workroom';
+  const roomId = talus ? 'descending-glazed-plant-wing' : keystone ? 'rear-left-coldframe-drying-turn' : alder ? 'low-west-shade-appendix' : nursery ? 'front-moss-glass-gallery' : gallery ? 'west-shaded-plant-wing' : winter ? 'rear-stem-winter-growing-nave' : 'potting-workroom';
   const room = source.rooms.find(r=>r.id===roomId);
   assert(room && route.at(-1).every((v,i)=>v>=room.min[i]+origin[i] && v<room.max[i]+origin[i]));
   for (const [trip,points] of [[report.inward,route],[report.outward,route.toReversed()]]) {
@@ -391,7 +398,7 @@ async function verifySite(prefix) {
       [references[prefix+'report.json'],report.pairPin,references[prefix+'native.json'],report.planSha256,scope,plan.pose]);
     assert.deepEqual([visual.front,visual.inside,authored.exportedVisuals.sha256,authored.exportedVisuals.insideSha256],
       [report.front,report.inside,report.front,report.inside]);
-    if (alder || keystone) {
+    if (alder || mountainDisplay) {
       assert.equal(visual.returned,report.returnView);
       assert.equal(authored.exportedVisuals.returnedSha256,report.returnView);
       assert.equal(references['artifacts/'+report.returnView],report.returnView);
