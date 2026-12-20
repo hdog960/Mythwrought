@@ -18,6 +18,8 @@ import { originalScreeledgeBath } from '../../src/civilization/original-screeled
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
 import { inspectVillageGuestRooms } from '../../src/civilization/village-lodging.mjs';
 import { FourRegionWorld, fourRegionProfile, M7_ENVIRONMENT_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
+import { activateFourRegionProfile } from '../../src/manual-biomes/profile-storage.mjs';
+import { readVillagePlacementSave } from '../../src/civilization/placement-save-repair.mjs';
 import { createM7MobCollisionReader } from '../../src/mobs/ecosystem-world-geometry.mjs';
 import { createWorldQuery } from '../../src/mobs/world-query.mjs';
 import { loadPack2LiveWorld, Pack2LiveWorld, savePack2LiveWorld } from '../../src/pack2-world.mjs';
@@ -109,7 +111,12 @@ function openPortalPlacement(blueprint, sourceVersion, turns, createPlacementCon
 }
 
 export async function qualifyHearthBatch({ builder, builderHead, inherited, sources, git, batch, geometryDirectory,
-  transfers, previous, allowCompactPack1 = false, roofInstanceWitnesses }) {
+  transfers, previous, allowCompactPack1 = false, roofInstanceWitnesses, probeQuarterTurn = false, prefabVisualCapture }) {
+  assert.ok(!probeQuarterTurn || prefabVisualCapture === undefined,
+    'Quarter-turn advisory cannot issue a prefab visual fixture');
+  if (prefabVisualCapture !== undefined) assert.ok(typeof prefabVisualCapture === 'function' &&
+    batch.length === 1 && !batch[0].testedSite && !previous && !roofInstanceWitnesses,
+    'Prefab visual capture requires one fresh exact controlled original');
   const load = path => import(pathToFileURL(resolve(builder, path)));
   const [doorSource, { auditM1PhysicalSources }, { createPlacementContract, planBuildingPlacement },
     { createHearthFixtureContract }, hearthSchema, communitySchema] = await Promise.all([
@@ -191,7 +198,10 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
       if (floorPortals.length) result.portalApproaches = floorPortals.map(({ portalAt, axis, sourceStowedAt, from, to }) =>
         ({ portalAt, axis, sourceStowedAt, from, to }));
       let origin;
-      if (testedSite) {
+      if (probeQuarterTurn) {
+        assert.ok(!testedSite && !placement && !roofWitness);
+        origin = [8, 8, 8]; // One fixed advisory alignment; no alignment hunt.
+      } else if (testedSite) {
         origin = [sectionCoordinate(testedSite.origin[0]), testedSite.origin[1], sectionCoordinate(testedSite.origin[2])];
       } else if (roofWitness) {
         assert.equal(roofWitness.version, sourceVersion);
@@ -221,7 +231,7 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
         origin = result.roofAlignment.origin;
       }
       check = 'authored-structural-contract';
-      const turns = testedSite?.turns ?? 0;
+      const turns = probeQuarterTurn ? 1 : testedSite?.turns ?? 0;
       if (!testedSite) {
         const schema = Object.hasOwn(hearthSchema.QUOTAS, category) ? hearthSchema : communitySchema;
         schema.validateBlueprint(blueprint);
@@ -233,8 +243,13 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
         createHearthFixtureContract(blueprint, {
           sourceVersion, turns, maxFoundationCells: blueprint.placements.filter(cell => cell.role === 'foundation').length * 4,
         }) : openPortalPlacement(blueprint, sourceVersion, turns, createPlacementContract);
+      const recessAt = probeQuarterTurn
+        ? housePositions(overlay, { origin, turns, entrances: [{ facing:'east' }] }).at : null;
       const recessed = !testedSite ? new Set(contract.foundations.filter((_, index) => index % 4 === 0)
-        .map(([x, z]) => `${origin[0] + x},${origin[2] + z}`)) : new Set();
+        .map(([x,z]) => {
+          const [wx,,wz] = recessAt ? recessAt([x,0,z]) : [origin[0]+x,0,origin[2]+z];
+          return `${wx},${wz}`;
+        })) : new Set();
       const groundY = (x, z) => origin[1] - 1 - Number(recessed.has(`${x},${z}`));
       const fresh = () => {
         const world = new FourRegionWorld(179, fourRegionProfile(179, M7_ENVIRONMENT_GENERATOR));
@@ -260,7 +275,14 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
       const includePack3 = overlay.staticPlacements.some(cell => cell.asset.startsWith('pack3:'));
       const memory = new Map();
       const storage = { getItem: key => memory.get(key) ?? null, setItem: (key, value) => memory.set(key, String(value)),
-        removeItem: key => memory.delete(key) };
+        removeItem: key => memory.delete(key), ...(prefabVisualCapture && {
+          get length() { return memory.size; }, key: i => [...memory.keys()][i] ?? null,
+        }) };
+      const captureBanks = () => readVillagePlacementSave(storage, 179, { includePack3: true });
+      if (prefabVisualCapture) activateFourRegionProfile(storage, 179, {
+        explicitNewWorld: true, generator: M7_ENVIRONMENT_GENERATOR,
+      });
+      const visualBefore = prefabVisualCapture && captureBanks();
       const mount = owner => mountSettlementConstruction(owner, storage, { includePack3, allowCompactPack1,
         ...(roofWitness && { pack3Bridge: createPack3LiveBridge(owner, storage, { allowRoofInstancing: true }) }) });
       const world = new Pack2LiveWorld(fresh());
@@ -375,12 +397,31 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
         }
         catch (error) { result.workdayRefusal = String(error.message).split('\n')[0]; }
       }
+      if (probeQuarterTurn) {
+        result.orientationAdvisory = { kind:'detached-stock-native-quarter-turn-v1', grantsPlacementAuthority:false,
+          sourceVersion, orientation:turns, contractSha256:sha(JSON.stringify(contract)),
+          worldDoor:plan.entrances[0], exteriorWalk:verifiedEntrances[0].exteriorWalk };
+        result.nativeOrigin = origin;
+        result.turns = turns;
+        result.state = 'orientation-advisory';
+        results.push(result);
+        continue;
+      }
       result.placement = placement ?? contract;
       result.fixtureOverrides = overrides;
       result.nativeOrigin = origin;
       result.turns = turns;
       if (geometryDirectory) await writeFile(resolve(geometryDirectory, sourceVersion + '.json.gz'), gzipSync(geometry), { flag: 'wx' });
       result.state = 'native-compatible';
+      if (prefabVisualCapture) {
+        check = 'visual-only-controlled-owner-capture';
+        assert.equal(overrides.length, 0, 'Exact visual fixture refuses geometry overrides');
+        prefabVisualCapture({ seed: 179, generator: M7_ENVIRONMENT_GENERATOR,
+          plot: {canonicalId, sourceVersion, origin, turns}, contract: result.placement,
+          support: {topY: origin[1] - 1, recessed: [...recessed]},
+          producer: result.producer, nativeSnapshot: result.nativeSnapshot,
+          before: visualBefore, mounted: captureBanks() });
+      }
     } catch (error) {
       result.state = 'exception';
       result.failedCheck = check;

@@ -100,13 +100,14 @@ if (mode === '--reconcile') {
   const category = options.find(option => option.startsWith('--category='))?.slice('--category='.length);
   const cohort = options.includes('--cohort'), pending = options.includes('--pending');
   const allowCompactPack1 = options.includes('--compact-pack1');
+  const probeQuarterTurn = options.includes('--probe-quarter-turn');
   const selection = new Set(sourceList?.split(','));
   const ranges = options.filter(option => !['--reuse=', '--reuse-dir=', '--transfers=', '--sources=', '--biome=', '--category=']
-    .some(prefix => option.startsWith(prefix)) && !['--compact-pack1', '--cohort', '--pending'].includes(option));
+    .some(prefix => option.startsWith(prefix)) && !['--compact-pack1', '--cohort', '--pending', '--probe-quarter-turn'].includes(option));
   const [start = '0', limit = cohort ? '120' : '24'] = ranges;
   const selected = mode === '--selected-hearth-services' || mode === '--selected-houses';
   assert.ok(options.length === ranges.length + reuse.length + reuseDirectories.length + Number(Boolean(transfers)) +
-    Number(Boolean(sourceList)) + Number(allowCompactPack1) + Number(cohort) + Number(pending) + Number(Boolean(biome)) +
+    Number(Boolean(sourceList)) + Number(probeQuarterTurn) + Number(allowCompactPack1) + Number(cohort) + Number(pending) + Number(Boolean(biome)) +
     Number(Boolean(category)) && ranges.length <= 2 && [...reuse, ...reuseDirectories].every(Boolean) &&
     (!biome || members.some(row => row.biome === biome)) && (!category || members.some(row => row.category === category)) &&
     Boolean(sourceList) === selected &&
@@ -128,6 +129,11 @@ if (mode === '--reconcile') {
       (!biome || original.biome === biome) && (!category || original.category === category);
   }).slice(Number(start), Number(start) + Number(limit));
   assert.ok(planned.length > 0);
+  if (probeQuarterTurn) assert.ok(mode === '--selected-hearth-services' && pending && planned.length === 1 &&
+    selection.size === 1 && inherited.get(planned[0].canonicalId).category === 'greenhouse' &&
+    !planned[0].testedSite && !planned[0].placement && !cohort && !allowCompactPack1 &&
+    !transfers && !reuse.length && !reuseDirectories.length,
+    'Quarter-turn advisory needs one pending greenhouse without retained placement or reuse.');
   const root = new URL('../../', import.meta.url).href;
   const modules = new Set();
   const hook = registerHooks({ load(url, context, next) {
@@ -152,7 +158,7 @@ if (mode === '--reconcile') {
     const parts = [], batchSize = cohort ? 24 : planned.length;
     for (let start = 0; start < planned.length; start += batchSize) {
       const part = await qualifyHearthBatch({ builder, builderHead, inherited: producer.catalog, sources, git, batch: planned.slice(start, start + batchSize),
-        geometryDirectory, transfers, previous: reusable.previous, allowCompactPack1 });
+        geometryDirectory, transfers, previous: reusable.previous, allowCompactPack1, probeQuarterTurn });
       dependencies = modules.size === dependencies.files.length ? dependencies : await capture();
       parts.push(part);
       if (cohort) {
