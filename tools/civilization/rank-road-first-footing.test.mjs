@@ -21,3 +21,14 @@ test('a synthetic first refusal keeps the exact pose envelope, without treating 
   assert.equal(reserved.observed.protection,'retained-paver');
   assert.equal(reserved.gradeProposal,null);
 });
+test('saved edit at the Rainwold nominal clearance stays distinct from unclassified no-bearing', () => {
+  // Archived owner observation at the rejected column, not a regenerated world.
+  const world={base:{edits:new Map([['1865,8,236',3]])}};
+  const row={reason:'no-bearing',at:[1865,236]}, contract={dimensions:[26,19,28]};
+  const pose={dy:1}, dock=[1866,9,233];
+  assert.deepEqual(ranker.describeRoadGradeOwnerFact(world,contract,pose,row,dock),
+    {state:'protected-saved-edit-at-nominal-grade',at:[1865,8,236],material:3,originY:8,grantsAuthority:false});
+  assert.deepEqual(ranker.describeRoadGradeOwnerFact(world,contract,pose,row,[1866,10,233]),
+    {state:'unclassified-bearing-refusal',originY:9,grantsAuthority:false});
+  assert.equal(ranker.describeRoadGradeOwnerFact(world,contract,pose,{...row,reason:'water'},dock),null);
+});

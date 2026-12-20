@@ -58,6 +58,7 @@ export function createArchivedRoadScreen({ root, catalog, isCurrent = () => true
       const result = await rank({ world, site, catalog, frontageBank,
         canonicalId: candidate.canonicalId, sourceVersion: candidate.sourceVersion,
         placement, paving, expectedPlacementSha256, expectedPavingSha256, near, isCurrent,
+        ...(includePoseEvidence && { retainedBoxes: boxes }),
         maxSockets, maxPoses, maxResolved, maxColumns, includeApproachStepDiagnostics, allowLateralSpurs, includePoseEvidence,
         reservedAt: (x,y,z) => Boolean(settlementCellProtected(world,x,y,z) || world.getPack2State(x,y,z) ||
           boxes.some(([a,b,c,d]) => x>=a && x<b && z>=c && z<d)) });

@@ -15,7 +15,7 @@ import { prepareHillsideReceiver } from '../../src/civilization/settlement-hills
 import { STEP_HEIGHT } from '../../src/physics.mjs';
 import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from '../../src/civilization/village-road.mjs';
 import { proceduralSettlementSites, readSettlementPlotBearing as originalBearing } from '../../src/civilization/site-discovery.mjs';
-import { BLOCK } from '../../src/voxel.mjs';
+import { BLOCK, worldKey } from '../../src/voxel.mjs';
 
 const dirs = [[0,-1],[1,0],[0,1],[-1,0]];
 const facings = ['north','east','south','west'];
@@ -50,6 +50,23 @@ function doorFor(entry,turns){
   const [dx,dz]=floors[turns], travel=dirs[(facings.indexOf(facing)+turns)%4];
   return {dx,dy:y,dz,travel};
 }
+
+/** DEV-only exact owner observations; absence is not permission to grade. */
+export function describeRoadGradeOwnerFact(world, contract, projection, refusal, roadFeet) {
+  const originY=roadFeet[1]-projection.dy;
+  if(refusal.reason!=='no-bearing'||!(world?.base?.edits instanceof Map)||
+     !Number.isSafeInteger(originY)||!Number.isSafeInteger(contract?.dimensions?.[1]))return null;
+  const [x,z]=refusal.at;
+  // Only non-air saved cells in the intended floor/clearance slice. Do not
+  // reject a different height or infer that a missing edit means natural air.
+  for(let y=originY;y<originY+contract.dimensions[1];y++){
+    const material=world.base.edits.get(worldKey(x,y,z));
+    if(Number.isSafeInteger(material)&&material>BLOCK.AIR)
+      return {state:'protected-saved-edit-at-nominal-grade',at:[x,y,z],material,originY,grantsAuthority:false};
+  }
+  return {state:'unclassified-bearing-refusal',originY,grantsAuthority:false};
+}
+const overlapsRetainedBox=([l,r,t,b], boxes)=>boxes.some(([a,c,d,e])=>l<c&&r>a&&t<e&&b>d);
 
 /** Diagnostic only: a verified road socket is a height reference, not a grade or a walk. */
 export function describeFirstRoadFootingRefusal(refusal, {x,z,dx,dy,dz,box}, turns, roadFeet, column) {
@@ -91,7 +108,7 @@ export function createScopedRoadArchiveRanker(){
   return input=>rankRoadReady(input,memo);
 }
 async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,placement,paving,
-  expectedPlacementSha256,expectedPavingSha256,near,reservedAt,isCurrent=()=>true,maxSockets=12,maxPoses=36,maxResolved=3,maxColumns=1800,includeApproachStepDiagnostics=false,frontageBank=null,allowLateralSpurs=false,includePoseEvidence=false},archiveMemo){
+  expectedPlacementSha256,expectedPavingSha256,near,reservedAt,isCurrent=()=>true,maxSockets=12,maxPoses=36,maxResolved=3,maxColumns=1800,includeApproachStepDiagnostics=false,frontageBank=null,allowLateralSpurs=false,includePoseEvidence=false,retainedBoxes=[]},archiveMemo){
   const no=(state,detail={})=>({ok:false,state,reviewOnly:true,grantsPlacementAuthority:false,...detail});
   if(!world||!site||!near||!Array.isArray(near)||near.length!==2||!near.every(Number.isSafeInteger)||
       typeof includePoseEvidence!=='boolean'||typeof includeApproachStepDiagnostics!=='boolean'||typeof allowLateralSpurs!=='boolean'||typeof reservedAt!=='function'||typeof isCurrent!=='function'||!bounded(maxSockets,1,16)||!bounded(maxPoses,1,64)||
@@ -157,7 +174,8 @@ async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,place
   });
   const positive=[], approachStepSamples=[];
   const poseEvidence=includePoseEvidence?[]:null;
-  let firstFootingRefusal=null;
+  let firstFootingRefusal=null, firstUnclassifiedGradeProspect=null;
+  const gradeOwnerFacts={overlappingRetainedLots:0,savedEditAtNominalGrade:0,unclassifiedBearing:0};
   let budgetSpent=false, projected=0, resolved=0;
 
   outer:for(const {feet:socket,distance} of shortlist)for(const turns of contract.orientations)for(const reach of [3,4,5])for(const offset of offsets){
@@ -168,13 +186,26 @@ async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,place
     if(seen.has(key))continue;
     seen.add(key);projected++;
     try{
+      if(poseEvidence&&overlapsRetainedBox(box,retainedBoxes)){
+        count('retained-lot-overlap');gradeOwnerFacts.overlappingRetainedLots++;
+        continue;
+      }
       const footing=screenPrestigeFooting(site,contract,[x,0,z],turns,memo,(a,b)=>pavers.has(a+','+b));
       if(!footing.ok){
         count(footing.reason);
         // screenPrestigeFooting has already memoized this column, including null.
-        if(poseEvidence && footing.at && ['outside-site-region','plot-reserved','water','no-bearing','plot-surface'].includes(footing.reason) &&
-           (!firstFootingRefusal || (footing.reason==='no-bearing' && firstFootingRefusal.reason!=='no-bearing')))
-          firstFootingRefusal=describeFirstRoadFootingRefusal(footing,projectedPose,turns,socket,memo.column(...footing.at));
+        if(poseEvidence && footing.at && ['outside-site-region','plot-reserved','water','no-bearing','plot-surface'].includes(footing.reason)){
+          const fact=describeFirstRoadFootingRefusal(footing,projectedPose,turns,socket,memo.column(...footing.at));
+          const owner=describeRoadGradeOwnerFact(world,contract,projectedPose,footing,socket);
+          if(owner)fact.ownerAtNominalGrade=owner;
+          if(owner?.state==='protected-saved-edit-at-nominal-grade')gradeOwnerFacts.savedEditAtNominalGrade++;
+          if(owner?.state==='unclassified-bearing-refusal'){
+            gradeOwnerFacts.unclassifiedBearing++;
+            firstUnclassifiedGradeProspect??=fact;
+          }
+          if(!firstFootingRefusal || (footing.reason==='no-bearing' && firstFootingRefusal.reason!=='no-bearing'))
+            firstFootingRefusal=fact;
+        }
         continue;
       }
       const pose={origin:[x,footing.baseY,z],turns},approach=[];
@@ -236,7 +267,7 @@ async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,place
     ...(archiveMemo&&{archiveAuthenticationReused:authentication.reused}),
     limits:{maxSockets,maxPoses,maxResolved,maxColumns}, counts:{sockets:shortlist.length,projected,screened:results.length,
       nativeResolved:resolved,columnReads,columnBudgetSpent:budgetSpent},refusals,candidates:positive,...(poseEvidence&&{poseEvidence:{kind:'existing-receiver-preflight-only',
-      entries:poseEvidence,firstFootingRefusal,unknownWithoutReceiver:projected-poseEvidence.length,incompleteCoverage:true}}),...(bank&&{sharedFrontageFacts:bank.counts}),...(includeApproachStepDiagnostics&&{
+      entries:poseEvidence,firstFootingRefusal,firstUnclassifiedGradeProspect,gradeOwnerFacts,unknownWithoutReceiver:projected-poseEvidence.length,incompleteCoverage:true}}),...(bank&&{sharedFrontageFacts:bank.counts}),...(includeApproachStepDiagnostics&&{
       approachStepDiagnostics:{kind:'rejected-straight-projection-only',sampleLimit:maxApproachStepSamples,
         unsampled:(refusals['approach-step']??0)-approachStepSamples.length,samples:approachStepSamples}
     })};
