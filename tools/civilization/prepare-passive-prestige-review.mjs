@@ -6,6 +6,8 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { pins } from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
+import { resolveHearthCell } from '../../src/civilization/hearth-materializer.mjs';
+import { openPinnedBuilderSources, readPinnedBlueprint } from './pinned-builder-sources.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
 import { consecutiveVillageRoadStages, openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { settlementClassForSite } from '../../src/civilization/settlement-identity.mjs';
@@ -38,15 +40,39 @@ const { placement:contract, canonicalId, sourceVersion } = candidate;
 const artifacts = resolve(directory,'artifacts');
 assert.match(candidate.artifactSha256, /^[0-9a-f]{64}$/);
 candidate.artifact = join(artifacts,candidate.artifactSha256);
-assert.equal(candidate.payload, 'assets/civilization/'+producer+'/'+sourceVersion+'.json.gz');
+const direct = producer==='frozen-builder';
+assert.match(sourceVersion,/^[0-9a-f]{64}$/);
+if (direct) {
+  assert.equal(candidate.payload,'artifacts/'+sourceVersion);
+  candidate.payload=join(artifacts,sourceVersion);
+  for (const [name,digest] of Object.entries(references)) {
+    if (!name.startsWith('artifacts/')) continue;
+    assert.match(digest,/^[0-9a-f]{64}$/);
+    assert.equal(name,'artifacts/'+digest);
+    assert.equal(sha(await input(name)),digest);
+  }
+  for (const pin of [sourceVersion,candidate.artifactSha256]) assert.equal(references['artifacts/'+pin],pin);
+} else assert.equal(candidate.payload, 'assets/civilization/'+producer+'/'+sourceVersion+'.json.gz');
 const packet = await preparePrefabReviewPacket({root:process.cwd(),manifest,builderEvidence:artifacts});
 const [review] = packet.results;
 assert.deepEqual([review.status,review.builder,packet.approvalsSha256],
   ['ready-for-owner-review','reverified',approvalsSha256], JSON.stringify(review.missing));
+const authored = JSON.parse(await readFile(candidate.artifact));
 const { subject, unsignedReceipt, unsignedReceiptSha256:prefabReceiptSha256 } = review;
 const raw = await readFile(join(artifacts,sourceVersion)), source = JSON.parse(raw);
 assert.equal(sha(raw), sourceVersion);
-assert.deepEqual(JSON.parse(gunzipSync(await readFile(candidate.payload))),source);
+let original;
+if (direct) {
+  assert(builder,'A new original requires the pinned Builder checkout');
+  const frozen = await openPinnedBuilderSources(builder);
+  assert.deepEqual([frozen.builderHead,frozen.builderTree],[pins.expectedBuilderHead,builderTree]);
+  original = frozen.sources.get(canonicalId);
+  assert.equal(original?.version,sourceVersion);
+  assert.deepEqual(authored.source.record,original);
+  assert.deepEqual([authored.source.commit,authored.source.tree,authored.source.blob,authored.source.path],
+    [frozen.builderHead,frozen.builderTree,original.sourceBlob,original.sourcePath]);
+  assert.deepEqual((await readPinnedBlueprint(frozen.inherited,original)).blueprint,source);
+} else assert.deepEqual(JSON.parse(gunzipSync(await readFile(candidate.payload))),source);
 assert.equal(subject.role, 'passive-public-access');
 assert.match(canonicalId, /^r1:greenhouse:[a-z-]+:(small|medium):\d+$/);
 assert.deepEqual([source.id,source.category],[canonicalId,'greenhouse']);
@@ -54,12 +80,27 @@ const winter = canonicalId==='r1:greenhouse:snow:small:001' &&
   sourceVersion==='8d236275eadd1806e2bf26b5ec3f353c0e900ebde3e54871329a5e0f2155c1cd';
 const gallery = canonicalId==='r1:greenhouse:temperate:medium:001' &&
   sourceVersion==='e7b8a749e04d4b8344d59722b3dd0a03d3fc40ba5a746dcc585f4df7270251b8';
-const recessed = winter || gallery;
+// Direct intake supplies bytes, never a passive role. Limit the new role proof to
+// the exhibition nursery and check the physical trim separately from live wood.
+const nursery = canonicalId==='r1:greenhouse:temperate:small:001' &&
+  sourceVersion==='eb32ec0b9551af608e0382010c1f87068ecdf63938fbce1c0965aa0f3dd9875d';
+assert.equal(direct,nursery);
+const recessed = winter || gallery || nursery;
 const identity = source.architecturalIdentity;
-const exhibits = gallery ? ['permanent-potting-counter','dry-botany-ledger','empty-soil-tray','nonharvestable-floral-stand']
+const exhibits = nursery ? ['unplanted-seed-bench','label-slate','dry-fern-stand','glaze-batten-sample','dry-root-ledger']
+  : gallery ? ['permanent-potting-counter','dry-botany-ledger','empty-soil-tray','nonharvestable-floral-stand']
   : ['cold-storage-bench','dry-tools-bin','empty-frost-tray','winter-root-display-no-harvest'];
 const post = gallery ? 'glass-gallery-bearing-post' : 'snowbud-winter-rib';
-if (recessed) {
+const trim = nursery && source.placements.find(p=>p.purpose==='timber-trim-source-candidate');
+if (nursery) {
+  assert.deepEqual([identity.worldInteractionsEnabled,identity.actualPlantGrowth],[false,false]);
+  assert.deepEqual([trim.asset,trim.role,trim.orientation,trim.at],['pack1:002','furnishing','north',[8,1,5]]);
+  assert(source.placements.every(p=>!p.operational && !p.workingMechanics && (p===trim ||
+    (['live:stone','live:wood','pack4:030','pack3:023'].includes(p.asset) &&
+      (!p.purpose || (p.asset==='live:wood' && ((p.role==='support' &&
+        p.purpose==='rainwold-roof-structural-column' && p.loadApproved===false) ||
+        (p.role==='furnishing' && p.workingMechanics===false && exhibits.includes(p.purpose)))))))));
+} else if (recessed) {
   assert.deepEqual(gallery ? [identity.harvesting,identity.plantGrowth] : [identity.heating,identity.greenhouseGrowth],[false,false]);
   assert(source.placements.every(p => ['live:stone','live:wood','pack4:030'].includes(p.asset) &&
     !p.operational && !p.workingMechanics && (!p.purpose || (p.asset==='live:wood' &&
@@ -75,7 +116,8 @@ assert(source.walkable.length && source.walkable.every(at=>at[1]===1));
 const doors = source.portals.filter(p => p.from === 'outside');
 assert.equal(doors.length, 1);
 assert(source.portals.every(p => p.passable === true && p.at[1] === 1));
-if (recessed) assert.deepEqual(source.portals.map(p=>p.opening),
+if (nursery) assert.deepEqual(source.portals.map(p=>p.opening),Array(6).fill('two-high-authored-opening'));
+else if (recessed) assert.deepEqual(source.portals.map(p=>p.opening),
   [gallery?'three-cell-glass-entry':'wide-storm-vestibule','two-high-authored-opening']);
 else assert(source.portals.every(p=>p.opening==='passage'));
 assert.deepEqual(contract.entrances,[{at:doors[0].at,facing:'north',road:true}]);
@@ -83,10 +125,11 @@ assert.deepEqual(contract.entrances,[{at:doors[0].at,facing:'north',road:true}])
 const sessionHashes = new Set();
 // Both detached sites must cite the same pinned intrinsic report in the
 // seven-check packet when the archive has no Village placement membership.
-const physical = gallery ? JSON.parse(await readFile(candidate.artifact)).archivedPhysicalSha256 : null;
-if (gallery) {
+const physical = gallery || direct ? authored.archivedPhysicalSha256 : null;
+if (gallery || direct) {
   assert(builder,'Cross-class original requires the pinned, clean Builder checkout');
   assert.match(physical,/^[0-9a-f]{64}$/);
+  if (direct) assert.equal(references['artifacts/'+physical],physical);
   const bytes = await readFile(join(artifacts,physical));
   const frozen = await builderIdentity(builder);
   assert.equal(frozen.tree,builderTree);
@@ -110,9 +153,14 @@ async function verifySite(prefix) {
   assert.equal(request.seed,scope.seed);
   assert.equal(request.site.biome,source.biome);
   assert.equal(request.producer,producer);
+  if (direct) {
+    const acquired = await checked(prefix+'acquisition.json');
+    assert.deepEqual([acquired.seed,acquired.generator,acquired.site,acquired.siteSha256,acquired.beforeSha256],
+      [scope.seed,scope.generator,request.site,request.siteSha256,request.beforeSha256]);
+  }
   assert.deepEqual(request.source,native.source);
   assert(native.ok && native.sourceUnchanged && !native.admitted && native.authority==='detached-only');
-  if (gallery) assert.deepEqual(native.pendingIntrinsic,{sha256:physical,builderHead:pins.expectedBuilderHead,settlement:'village'});
+  if (gallery || direct) assert.deepEqual(native.pendingIntrinsic,{sha256:physical,builderHead:pins.expectedBuilderHead,settlement:'village'});
   else assert.equal(native.pendingIntrinsic,undefined);
   assert.deepEqual(native.proposal, proposal);
   assert.equal(native.pairSha256, references[prefix+'pair.json']);
@@ -222,7 +270,7 @@ async function verifySite(prefix) {
   }
   const banks = Object.fromEntries(Object.entries(paved.staged).map(([k,v])=>[k,hash(v)]));
   assert.equal(Object.keys(banks).length,6);
-  const features = source.placements.filter(p=>p.purpose && (!recessed || p.role==='furnishing')).map(p=>({at:worldAt(p.at),purpose:p.purpose,
+  const features = source.placements.filter(p=>p!==trim && p.purpose && (!recessed || p.role==='furnishing')).map(p=>({at:worldAt(p.at),purpose:p.purpose,
     id:p.asset==='live:dirt'?BLOCK.DIRT:BLOCK.WOOD}));
   if (recessed) assert.deepEqual(features.map(f=>f.purpose),exhibits);
   else assert(features.some(f=>f.purpose==='potting-table') && features.some(f=>f.purpose==='decorative-potting-soil'));
@@ -235,10 +283,22 @@ async function verifySite(prefix) {
   assert(paved.road.every(({at:[x,y,z]})=>covers([x,y+1,z])));
   assert(plan.road.route.every(covers) && plan.approaches[0].every(covers));
   assert(source.portals.every(p=>covers(worldAt(p.at))));
-  if (recessed) for (const {at:[x,y,z]} of features)
+  const stops = [...features];
+  if (nursery) {
+    // The browser re-reads the complete Manual 1/4 bank at boot, Save and cold.
+    // Verify the exact native entry in both stages. Never assign a trim variant.
+    const {numericId,orientation,variant} = resolveHearthCell(trim);
+    const at = worldAt(trim.at);
+    for (const stage of [placed,paved]) {
+      const entries = JSON.parse(stage.staged.manual14[0]).entries;
+      assert.deepEqual(entries.filter(e=>e.asset===trim.asset),[{asset:trim.asset,numericId,at,orientation,variant}]);
+    }
+    stops.push({at});
+  }
+  if (recessed) for (const {at:[x,y,z]} of stops)
     assert(route.some(([a,b,c])=>Math.abs(Math.floor(a)-x)+Math.abs(Math.floor(c)-z)===1 &&
       b===y && source.walkable.some(([i,j,k])=>i+ox===Math.floor(a) && j+oy===b && k+oz===Math.floor(c))));
-  const roomId = gallery ? 'west-shaded-plant-wing' : winter ? 'rear-stem-winter-growing-nave' : 'potting-workroom';
+  const roomId = nursery ? 'front-moss-glass-gallery' : gallery ? 'west-shaded-plant-wing' : winter ? 'rear-stem-winter-growing-nave' : 'potting-workroom';
   const room = source.rooms.find(r=>r.id===roomId);
   assert(room && route.at(-1).every((v,i)=>v>=room.min[i]+origin[i] && v<room.max[i]+origin[i]));
   for (const [trip,points] of [[report.inward,route],[report.outward,route.toReversed()]]) {
@@ -249,6 +309,15 @@ async function verifySite(prefix) {
   for (const [file,key] of [['front','front'],['inside','inside'],['returned','returnView']])
     assert.equal(sha(await input(prefix+file+'.png')),report[key]);
 
+  if (direct && prefix==='site-1/') {
+    const visual = authored.evidence.visual;
+    assert.deepEqual([visual.report,visual.pair,visual.nativeSite,visual.plan,visual.scope,visual.pose],
+      [references[prefix+'report.json'],report.pairPin,references[prefix+'native.json'],report.planSha256,scope,plan.pose]);
+    assert.deepEqual([visual.front,visual.inside,authored.exportedVisuals.sha256,authored.exportedVisuals.insideSha256],
+      [report.front,report.inside,report.front,report.inside]);
+    for (const digest of [visual.report,visual.pair,visual.nativeSite,visual.front,visual.inside])
+      assert.equal(references['artifacts/'+digest],digest);
+  }
   const siteScope = { ...scope, biome:source.biome, classification:'village', origin, turns,
     placementAuthority:'prestige', servicePath:'ordinary', placementSha256:stages[0], pavingSha256:stages[1],
     baselineSha256:plan.beforeSha256, runtimeDependenciesSha256:report.manifestPin,
@@ -283,16 +352,28 @@ async function preparePair() {
   const builderHead = pins.expectedBuilderHead;
   const ports = await openOriginalServiceProduction('assets/civilization/ordinary-desert-production',{builderHead,builderTree});
   assert(!ports.packet.admissions.some(r=>r.canonicalId===canonicalId));
-  const producerCatalog = JSON.parse(gunzipSync(await readFile('assets/civilization/'+producer+'/catalog.json.gz')));
-  assert.equal(producerCatalog.geometry.builderTree,builderTree);
-  for (const [from,to] of [[producerCatalog.sources,ports.catalog.sources],
-      [producerCatalog.geometry.records,ports.catalog.geometry.records]]) {
-    const matches = from.filter(r=>r.canonicalId===canonicalId && r.version===sourceVersion);
-    assert.equal(matches.length,1);
-    assert(!to.some(r=>r.canonicalId===canonicalId));
-    to.push(matches[0]);
+  if (direct) {
+    const {catalog,geometry} = ports;
+    for (const rows of [catalog.sources,catalog.geometry.records])
+      assert(!rows.some(r=>r.canonicalId===canonicalId || r.version===sourceVersion));
+    assert(!Object.hasOwn(geometry,sourceVersion));
+    catalog.sources.push({...original,sourceSelection:'bounded'});
+    const {sourcePath,sourceExport,sourceBlob} = original;
+    catalog.geometry.records.push({canonicalId,version:sourceVersion,sourcePath,sourceExport,sourceBlob,
+      producerId:source.id,bytes:raw.length});
+    geometry[sourceVersion]='ordinary-desert-production/services';
+  } else {
+    const producerCatalog = JSON.parse(gunzipSync(await readFile('assets/civilization/'+producer+'/catalog.json.gz')));
+    assert.equal(producerCatalog.geometry.builderTree,builderTree);
+    for (const [from,to] of [[producerCatalog.sources,ports.catalog.sources],
+        [producerCatalog.geometry.records,ports.catalog.geometry.records]]) {
+      const matches = from.filter(r=>r.canonicalId===canonicalId && r.version===sourceVersion);
+      assert.equal(matches.length,1);
+      assert(!to.some(r=>r.canonicalId===canonicalId));
+      to.push(matches[0]);
+    }
+    ports.geometry[sourceVersion] = producer;
   }
-  ports.geometry[sourceVersion] = producer;
   const ref = pin => 'sha256:'+pin+'#'+canonicalId;
   await mkdir(out);
   const status = await writeOriginalServiceProduction({...ports,output:join(out,'pending-only'),builderHead,builderTree,
