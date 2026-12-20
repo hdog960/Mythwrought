@@ -107,8 +107,16 @@ export async function openOrdinaryDesertProduction({
   const townReady = desertTown.byCount.some(row => row.state === 'ready-for-terrain-survey');
   const desertCity = inspectSettlementCatalogCapacity({ ...scheduling, biome: 'desert', classification: 'city' });
   const cityReady = desertCity.byCount.some(row => row.state === 'ready-for-terrain-survey');
+  // External paired panels are separate from the immutable static placements.
+  // The fixture source guard also runs when the original is materialized.
+  const doorOverlays = { ...residences.doorOverlays };
+  for (const [id, fixture] of Object.entries(serviceFixtures)) if (fixture.pairedDoors !== undefined) {
+    if (Object.hasOwn(doorOverlays, id) || opened.catalog.get(id)?.sourceVersion !== fixture.sourceVersion ||
+        !Array.isArray(fixture.pairedDoors) || !fixture.pairedDoors.length) throw Error('Conflicting paired service doors');
+    doorOverlays[id] = fixture.pairedDoors;
+  }
   const overlays = {
-    doorOverlays: residences.doorOverlays,
+    doorOverlays,
     fixtureOverlays: { ...residences.fixtureOverlays, ...serviceFixtures },
   };
   return Object.freeze({

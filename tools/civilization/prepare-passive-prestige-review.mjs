@@ -7,7 +7,10 @@ import { join, resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { pins } from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
 import { resolveHearthCell } from '../../src/civilization/hearth-materializer.mjs';
-import { openPinnedBuilderSources, readPinnedBlueprint } from './pinned-builder-sources.mjs';
+import { openPinnedBuilderSources, readPinnedBlueprint, readPinnedHearthDoors } from './pinned-builder-sources.mjs';
+import { pathToFileURL } from 'node:url';
+import { resolvePack2BuilderAsset } from '../../src/builder-assets/pack2.mjs';
+import { validPrestigeApproachFill } from '../../src/civilization/prestige-approach-fill.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
 import {physicalRegionAt} from '../../src/world-height.mjs';
 import { consecutiveVillageRoadStages, openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
@@ -75,8 +78,23 @@ if (direct) {
   assert.deepEqual((await readPinnedBlueprint(frozen.inherited,original)).blueprint,source);
 } else assert.deepEqual(JSON.parse(gunzipSync(await readFile(candidate.payload))),source);
 assert.equal(subject.role, 'passive-public-access');
-assert.match(canonicalId, /^r1:greenhouse:[a-z-]+:(small|medium):\d+$/);
-assert.deepEqual([source.id,source.category],[canonicalId,'greenhouse']);
+const lighthouse = canonicalId==='r1:lighthouse:temperate:small:003' &&
+  sourceVersion==='6214b023dae640b7d180c1300e66307cad8ff65eb4db0c380792745d60938d99';
+let panel, access;
+if (lighthouse) {
+  assert(direct && !witnessOnly);
+  assert.deepEqual([source.id,source.category],[canonicalId,'lighthouse']);
+  const overlay = await readPinnedHearthDoors(original,source,name=>import(pathToFileURL(resolve(builder,name))));
+  assert.equal(overlay.length,1);
+  [panel]=overlay;
+  assert(panel.from==='outside' && panel.asset==='pack2:020' && panel.initialOpen);
+  assert.deepEqual(panel.portalAt,source.portals[0].at);
+  const [x,y,z]=panel.portalAt;
+  assert.deepEqual(panel.cells,[[x,y,z],[x,y+1,z]]);
+} else {
+  assert.match(canonicalId, /^r1:greenhouse:[a-z-]+:(small|medium):\d+$/);
+  assert.deepEqual([source.id,source.category],[canonicalId,'greenhouse']);
+}
 const winter = canonicalId==='r1:greenhouse:snow:small:001' &&
   sourceVersion==='8d236275eadd1806e2bf26b5ec3f353c0e900ebde3e54871329a5e0f2155c1cd';
 const gallery = canonicalId==='r1:greenhouse:temperate:medium:001' &&
@@ -95,7 +113,7 @@ const mountainDisplay = keystone || talus;
 // A single witness is archival only. A pair must go through both
 // complete site checks, including their own session and photograph digests.
 if (alder || mountainDisplay) assert.equal(Object.keys(references).some(k=>k.startsWith('site-2/')),!witnessOnly);
-assert.equal(direct,nursery || alder || mountainDisplay);
+assert.equal(direct,lighthouse || nursery || alder || mountainDisplay);
 const recessed = winter || gallery || nursery || alder || mountainDisplay;
 const identity = source.architecturalIdentity;
 const exhibits = talus ? ['unpowered-mountain-thermometer','dry-soil-inventory','cold-fern-trellis-no-growing','unwatered-rock-garden']
@@ -106,7 +124,10 @@ const exhibits = talus ? ['unpowered-mountain-thermometer','dry-soil-inventory',
 const post = gallery ? 'glass-gallery-bearing-post' : 'snowbud-winter-rib';
 const trim = nursery && source.placements.find(p=>p.purpose==='timber-trim-source-candidate');
 const displays = alder && source.placements.filter(p=>p.asset==='pack4:059');
-if (mountainDisplay) {
+if (lighthouse) {
+  assert(source.placements.every(p=>!p.operational && !p.workingMechanics));
+  assert.equal(identity.upperRoute.stairs.length,10);
+} else if (mountainDisplay) {
   if (talus) assert.deepEqual([identity.plantsGrowing,identity.irrigation],[false,false]);
   else assert.equal(identity.growing,false);
   const pier = talus ? 'talusglass-anchored-ridge-pier' : 'keystone-grounded-rock-frame';
@@ -147,7 +168,8 @@ assert(source.walkable.length && source.walkable.every(at=>at[1]===1));
 const doors = source.portals.filter(p => p.from === 'outside');
 assert.equal(doors.length, 1);
 assert(source.portals.every(p => p.passable === true && p.at[1] === 1));
-if (alder) assert.deepEqual(source.portals.map(p=>p.opening),Array(8).fill('two-high-physical-opening'));
+if (lighthouse) assert.deepEqual(source.portals.map(p=>p.opening),['two-high-physical-opening']);
+else if (alder) assert.deepEqual(source.portals.map(p=>p.opening),Array(8).fill('two-high-physical-opening'));
 else if (talus) assert.deepEqual(source.portals.map(p=>p.opening),['three-wide-front-entry','two-high-authored-opening']);
 else if (keystone) assert.deepEqual(source.portals.map(p=>p.opening),Array(3).fill('two-high-authored-opening'));
 else if (nursery) assert.deepEqual(source.portals.map(p=>p.opening),Array(6).fill('two-high-authored-opening'));
@@ -173,32 +195,88 @@ if (gallery || direct) {
   assert.equal(evidence.decision,'reuse',JSON.stringify(evidence.reasons));
   assert.deepEqual(evidence.row.placement,contract);
   assert.deepEqual(evidence.row.fixtureOverrides,[]);
+  if (lighthouse) {
+    assert.equal(evidence.row.pairedDoorSha256,hash([panel]));
+    access=evidence.row.nativeAccess;
+    assert(access.doorPairsChecked===1 && access.beacon.beaconReached);
+    assert.deepEqual(authored.reservedWitness.beacon,access.beacon);
+    assert.deepEqual(authored.reservedWitness.upperRoute,identity.upperRoute);
+    assert.deepEqual([authored.contacts,authored.materials.native,authored.doors],[contract.foundations.length,source.placements.length,1]);
+    assert.deepEqual(candidate.closure,[...new Set(['dependencies','harness'].flatMap(key=>
+      JSON.parse(bytes)[key].files.map(([path])=>path)))].sort());
+  }
+}
+// Preserve the earlier installed seal. Re-evaluate the archived intrinsic with
+// its own module, and require the complete native result to match today's.
+async function earlierLighthouse(prefix,report) {
+  const seal=await checked(prefix+'seal.json'), current=JSON.parse(await readFile('nonblock-stage-assets.json'));
+  assert.equal(references[prefix+'seal.json'],'d4b3bba44e3539b3a2c63a6bfd43b7f0aebf32720d22cbfdf9b77d815b37dd37');
+  assert.equal(sha(await readFile('nonblock-stage-assets.json')),'a6f0c8e97707022b45a78a1c46f8a1bc256750d17b2930d099f313679b46ac1f');
+  const path='src/civilization/trade-materializer.mjs',old=await input(prefix+'trade-materializer.mjs');
+  assert.equal(sha(old),seal.assets['./'+path]);
+  assert.equal(sha(await readFile(path)),current.assets['./'+path]);
+  assert.deepEqual({...seal.assets,['./'+path]:current.assets['./'+path]},current.assets);
+  const historical=await checked(prefix+'intrinsic.json');
+  assert.deepEqual(historical.results,JSON.parse(await input('artifacts/'+physical)).results);
+  const reuse=await assessIntrinsicReuse({root:process.cwd(),builder:await builderIdentity(builder),
+    approvedBuilderHead:pins.expectedBuilderHead,reportBytes:await input(prefix+'intrinsic.json'),
+    reportSha256:report.beacon.intrinsicPin,read:p=>p===resolve(path)?old:readFile(p),
+    request:{canonicalId,sourceVersion,placementContractSha256:hash(contract),turns:0,mode:'--selected-hearth-services'}});
+  assert.equal(reuse.decision,'reuse',JSON.stringify(reuse.reasons));
 }
 async function verifySite(prefix) {
   const native = await checked(prefix+'native.json'), pair = await checked(prefix+'pair.json'), report = await checked(prefix+'report.json');
   const { scope, placement, paving, planBytes, proposal } = pair, plan = JSON.parse(planBytes);
-  const request = await checked(prefix+'request.json');
-  assert.equal(references[prefix+'request.json'],native.inputSha256);
-  assert.equal(hash(request.site),native.siteSha256);
-  assert.equal(request.siteSha256,native.siteSha256);
-  assert.equal(request.beforeSha256,plan.beforeSha256);
-  assert.equal(request.site.classification,'village');
-  assert.equal(request.site.id,scope.site);
-  assert.equal(request.seed,scope.seed);
-  assert.equal(request.site.biome,source.biome);
-  assert.equal(request.producer,producer);
-  if (direct) {
-    const acquired = await checked(prefix+'acquisition.json');
-    assert.deepEqual([acquired.seed,acquired.generator,acquired.site,acquired.siteSha256,acquired.beforeSha256],
-      [scope.seed,scope.generator,request.site,request.siteSha256,request.beforeSha256]);
+  const earlier=lighthouse && prefix==='site-2/';
+  let request;
+  if (earlier) {
+    // The transferred original pair predates the CLI summary. Verify the raw
+    // descriptor, before banks and actual consecutive stages at their own pins.
+    await earlierLighthouse(prefix,report);
+    const site=await checked(prefix+'site.json'), before=await checked(prefix+'before.json');
+    const pending=await checked(prefix+'pending-source.json');
+    for (const f of ['site.json','before.json','pair.json','placement-contract.json','authored-doors.json'])
+      assert.equal(native.files[f],references[prefix+f]);
+    assert.deepEqual(await checked(prefix+'placement-contract.json'),contract);
+    assert.deepEqual(await checked(prefix+'authored-doors.json'),[panel]);
+    assert.equal(native.files['original.json'],sourceVersion);
+    assert.equal(native.planning,'d53c152c2d69032c9c816c2ac4a84895aea33603');
+    assert.deepEqual([pending.canonicalId,pending.sourceVersion,pending.contractSha256,pending.turns],
+      [canonicalId,sourceVersion,hash(contract),0]);
+    assert.deepEqual([site.id,site.biome,site.classification],[scope.site,source.biome,'village']);
+    assert.deepEqual(native.scope,scope);
+    assert.deepEqual(native.plot,report.plot);
+    assert.deepEqual([sha(placement),sha(paving)],[native.placementSha256,native.pavingSha256]);
+    assert.equal(report.pairPin,references[prefix+'pair.json']);
+    request={before};
+  } else {
+    request = await checked(prefix+'request.json');
+    assert.equal(references[prefix+'request.json'],native.inputSha256);
+    assert.equal(hash(request.site),native.siteSha256);
+    assert.equal(request.siteSha256,native.siteSha256);
+    assert.equal(request.beforeSha256,plan.beforeSha256);
+    assert.equal(request.site.classification,'village');
+    assert.equal(request.site.id,scope.site);
+    assert.equal(request.seed,scope.seed);
+    assert.equal(request.site.biome,source.biome);
+    assert.equal(request.producer,producer);
+    if (direct) {
+      const acquired = await checked(prefix+'acquisition.json');
+      if (lighthouse) {
+        const [match]=acquired.regions.filter(r=>r.descriptor?.id===scope.site);
+        assert.deepEqual([acquired.seed,acquired.generator,match.descriptor,acquired.beforeSha256],
+          [scope.seed,scope.generator,request.site,request.beforeSha256]);
+      } else assert.deepEqual([acquired.seed,acquired.generator,acquired.site,acquired.siteSha256,acquired.beforeSha256],
+        [scope.seed,scope.generator,request.site,request.siteSha256,request.beforeSha256]);
+    }
+    assert.deepEqual(request.source,native.source);
+    assert(native.ok && native.sourceUnchanged && !native.admitted && native.authority==='detached-only');
+    if (gallery || direct) assert.deepEqual(native.pendingIntrinsic,{sha256:physical,builderHead:pins.expectedBuilderHead,settlement:'village'});
+    else assert.equal(native.pendingIntrinsic,undefined);
+    assert.deepEqual(native.proposal, proposal);
+    assert.equal(native.pairSha256, references[prefix+'pair.json']);
+    assert.equal(report.pairPin, native.pairSha256);
   }
-  assert.deepEqual(request.source,native.source);
-  assert(native.ok && native.sourceUnchanged && !native.admitted && native.authority==='detached-only');
-  if (gallery || direct) assert.deepEqual(native.pendingIntrinsic,{sha256:physical,builderHead:pins.expectedBuilderHead,settlement:'village'});
-  else assert.equal(native.pendingIntrinsic,undefined);
-  assert.deepEqual(native.proposal, proposal);
-  assert.equal(native.pairSha256, references[prefix+'pair.json']);
-  assert.equal(report.pairPin, native.pairSha256);
   assert.equal(sha(planBytes), native.planSha256);
   assert.equal(report.planSha256, native.planSha256);
   assert.equal(plan.kind, 'mythwrought.settlement-prestige.v1');
@@ -214,18 +292,18 @@ async function verifySite(prefix) {
     pose:plan.pose, road:plan.road, approach:plan.approaches[0].slice(dz) });
   assert.deepEqual(report.scope, scope);
   assert.deepEqual(plan.original, { canonicalId, sourceVersion });
-  assert.deepEqual(native.source, { ...plan.original, placementContractSha256:hash(contract) });
+  if (!earlier) assert.deepEqual(native.source, { ...plan.original, placementContractSha256:hash(contract) });
   assert.equal(plan.pose.turns, 0);
   assert.equal(plan.approaches.length, 1);
   assert.deepEqual(plan.approaches[0].at(-1),plan.road.route[0]);
-  const supportKeys = recessed ? ['recessLanding','derivedApproachFill'] : [];
+  const supportKeys = lighthouse ? ['derivedApproachFill'] : recessed ? ['recessLanding','derivedApproachFill'] : [];
   assert(!Object.keys(plan).some(k => !['kind','scope','beforeSha256','original','pose','approaches','volumeSha256',
     'volumeCells','cuts','foundation','road',...supportKeys].includes(k)), 'Special support or access needs separate review');
   assert(plan.volumeCells > 0 && plan.road.cells.length && consecutiveVillageRoadStages(placement,paving,scope));
   const placed = openVillagePlacementStage(placement,scope).stage, paved = openVillagePlacementStage(paving,scope).stage;
   assert.equal(hash(placed.before),plan.beforeSha256);
   assert.equal(report.beforeSha256,plan.beforeSha256);
-  assert.equal(native.beforeSha256,plan.beforeSha256);
+  if (!earlier) assert.equal(native.beforeSha256,plan.beforeSha256);
   assert.deepEqual(Object.keys(placed.before).sort(), ['base','manual14','pack2','pack3','pack5','profile']);
   assert.deepEqual(JSON.parse(placed.before.base[0]).edits,[]);
   assert(['pack2','manual14','pack5','pack3'].every(k=>placed.before[k].every(v=>v===null)));
@@ -234,6 +312,24 @@ async function verifySite(prefix) {
   assert.deepEqual(placed.staged,paved.before);
   assert.deepEqual(placed.plots,[{...plan.original,...plan.pose}]);
   assert.deepEqual(placed.plots,paved.plots);
+  if (lighthouse) {
+    if (earlier) assert.deepEqual([hash(placed.staged),hash(paved.before),hash(paved.staged)],
+      [native.placedSha256,native.pavingBeforeSha256,native.pavedSha256]);
+    const [x,feet,z]=proposal.approach[0];
+    const support=plan.derivedApproachFill;
+    if (support!==undefined) {
+      assert(validPrestigeApproachFill(support,proposal.approach));
+      assert.deepEqual(support,[{x,z,fromY:feet-1,toYExclusive:feet}]);
+      assert.deepEqual([x,feet,z],[ox+dx,oy,oz-1]);
+      assert(!plan.foundation.some(f=>f.x===x && f.z===z));
+      assert(!plan.cuts.some(c=>c.at[0]===x && c.at[2]===z));
+    }
+    for (const stage of [placed,paved]) {
+      const edits=JSON.parse(stage.staged.base[0]).edits;
+      assert.deepEqual(edits.filter(e=>e[0]===x && e[2]===z),support ? [[x,feet-1,z,BLOCK.STONE]] : []);
+    }
+    assert(plan.foundation.reduce((n,r)=>n+r.toYExclusive-r.fromY,0)+plan.cuts.length+(support?.length??0)<=contract.maxFoundationCells);
+  }
   if (recessed) {
     // Exact unoccupied recess only. Support must be in the normal placement edits, still present
     // after paving, and walked at its finished level. No caller-proposed support is admissible.
@@ -279,7 +375,7 @@ async function verifySite(prefix) {
   assert.deepEqual(report.mounted.walk.entrance.at,worldAt(doors[0].at));
   assert(report.mounted.walk.forward.ok && report.mounted.walk.reverse.ok);
   assert.deepEqual([report.identity.biome,report.identity.classification,report.identity.id],[source.biome,'village',scope.site]);
-  const seal = await readFile('nonblock-stage-assets.json');
+  const seal = earlier ? await input(prefix+'seal.json') : await readFile('nonblock-stage-assets.json');
   assert.equal(sha(seal),report.manifestPin);
   const shell = await readFile('sw-m5.js','utf8');
   assert.equal(report.release,shell.match(/const ASSET_RELEASE='([^']+)'/)[1]);
@@ -309,10 +405,32 @@ async function verifySite(prefix) {
   }
   const banks = Object.fromEntries(Object.entries(paved.staged).map(([k,v])=>[k,hash(v)]));
   assert.equal(Object.keys(banks).length,6);
-  const features = alder ? [] : source.placements.filter(p=>p!==trim && p.purpose && (!recessed || p.role==='furnishing')).map(p=>({at:worldAt(p.at),purpose:p.purpose,
+  let panels;
+  if (lighthouse) {
+    const {state,blockId}=resolvePack2BuilderAsset(panel.asset,panel.yaw,{open:panel.initialOpen});
+    const cells=panel.cells.map(worldAt);
+    for (const stage of [placed,paved]) {
+      const bank=JSON.parse(stage.staged.pack2[0]);
+      assert.equal(bank.seed,scope.seed);
+      for (const at of cells) assert.deepEqual(bank.cells.filter(c=>c.slice(0,3).join()===at.join()),[[...at,blockId,state]]);
+    }
+    const lights=source.placements.filter(p=>p.role==='lighting');
+    assert(lights.length===1 && lights[0].asset==='live:crystal');
+    const crystal=worldAt(lights[0].at), {approach,stairs,upperWalk}=identity.upperRoute;
+    assert.deepEqual(stairs.at(-1).landing,upperWalk[0]);
+    const upper=[approach,...stairs.map(s=>s.landing),...upperWalk.slice(1)].map(p=>{
+      const [x,y,z]=worldAt(p);return [x+.5,y,z+.5];
+    });
+    assert.deepEqual(report.route.slice(-upper.length),upper);
+    assert.deepEqual(report.mounted.beacon,access.beacon);
+    assert.deepEqual(report.beacon,{intrinsicPin:earlier?references[prefix+'intrinsic.json']:physical,
+      contractPin:hash(contract),doorPin:hash([panel]),cells,state,crystal,deck:upper.at(-1)});
+    panels=[...cells.map(at=>({at,purpose:'authored-entrance',id:blockId})),{at:crystal,purpose:'beacon',id:BLOCK.CRYSTAL}];
+  }
+  const features = lighthouse ? panels : alder ? [] : source.placements.filter(p=>p!==trim && p.purpose && (!recessed || p.role==='furnishing')).map(p=>({at:worldAt(p.at),purpose:p.purpose,
     id:p.asset==='live:dirt'?BLOCK.DIRT:BLOCK.WOOD}));
   if (recessed && !alder) assert.deepEqual(features.map(f=>f.purpose),exhibits);
-  else if (!alder) assert(features.some(f=>f.purpose==='potting-table') && features.some(f=>f.purpose==='decorative-potting-soil'));
+  else if (!lighthouse && !alder) assert(features.some(f=>f.purpose==='potting-table') && features.some(f=>f.purpose==='decorative-potting-soil'));
   for (const readback of [report.before,report.saved,report.cold]) {
     assert.deepEqual(readback,{revisions:[1,2,2],expected:stages,name:report.identity.name,
       roads:paved.road.map(c=>c.at.join(',')),blocks:paved.road.map(()=>71),features,faults:[],banks});
@@ -323,7 +441,7 @@ async function verifySite(prefix) {
   assert(plan.road.route.every(covers) && plan.approaches[0].every(covers));
   assert(source.portals.every(p=>covers(worldAt(p.at))));
   const stops = [...features];
-  if (alder || mountainDisplay) {
+  if (lighthouse || alder || mountainDisplay) {
     // Current-seal direct evidence must show the road aperture before both
     // captures and every authored owner somewhere on the actual walk. Never
     // mistake a complete-looking screenshot for a full residency record.
@@ -382,7 +500,7 @@ async function verifySite(prefix) {
     assert(route.some(([a,b,c])=>Math.abs(Math.floor(a)-x)+Math.abs(Math.floor(c)-z)===1 &&
       b===y && source.walkable.some(([i,j,k])=>i+ox===Math.floor(a) && j+oy===b && k+oz===Math.floor(c))));
   const roomId = talus ? 'descending-glazed-plant-wing' : keystone ? 'rear-left-coldframe-drying-turn' : alder ? 'low-west-shade-appendix' : nursery ? 'front-moss-glass-gallery' : gallery ? 'west-shaded-plant-wing' : winter ? 'rear-stem-winter-growing-nave' : 'potting-workroom';
-  const room = source.rooms.find(r=>r.id===roomId);
+  const room = lighthouse ? identity.beaconRoom : source.rooms.find(r=>r.id===roomId);
   assert(room && route.at(-1).every((v,i)=>v>=room.min[i]+origin[i] && v<room.max[i]+origin[i]));
   for (const [trip,points] of [[report.inward,route],[report.outward,route.toReversed()]]) {
     assert.deepEqual(trip.completed.map(c=>c.point),points);
@@ -398,7 +516,7 @@ async function verifySite(prefix) {
       [references[prefix+'report.json'],report.pairPin,references[prefix+'native.json'],report.planSha256,scope,plan.pose]);
     assert.deepEqual([visual.front,visual.inside,authored.exportedVisuals.sha256,authored.exportedVisuals.insideSha256],
       [report.front,report.inside,report.front,report.inside]);
-    if (alder || mountainDisplay) {
+    if (lighthouse || alder || mountainDisplay) {
       assert.equal(visual.returned,report.returnView);
       assert.equal(authored.exportedVisuals.returnedSha256,report.returnView);
       assert.equal(references['artifacts/'+report.returnView],report.returnView);

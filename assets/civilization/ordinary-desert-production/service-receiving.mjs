@@ -1,4 +1,40 @@
 export const fixtureOverlays = {
+  "r1:lighthouse:temperate:small:003": {
+    "sourceVersion": "6214b023dae640b7d180c1300e66307cad8ff65eb4db0c380792745d60938d99",
+    "overrides": [],
+    "pairedDoors": [
+      {
+        "id": "r1:lighthouse:temperate:small:003#portal:11,1,1",
+        "portalAt": [
+          11,
+          1,
+          1
+        ],
+        "cells": [
+          [
+            11,
+            1,
+            1
+          ],
+          [
+            11,
+            2,
+            1
+          ]
+        ],
+        "axis": [
+          0,
+          1
+        ],
+        "yaw": 0,
+        "openOffset": 0.1,
+        "asset": "pack2:020",
+        "initialOpen": true,
+        "from": "outside",
+        "to": "keeper-hall"
+      }
+    ]
+  },
   "r1:stable:mountain:small:001": {
     "sourceVersion": "272fc95799e32bb80e52741b2b13808da72b4c0946e95d7fa1e9f1ee271ad53b",
     "overrides": [

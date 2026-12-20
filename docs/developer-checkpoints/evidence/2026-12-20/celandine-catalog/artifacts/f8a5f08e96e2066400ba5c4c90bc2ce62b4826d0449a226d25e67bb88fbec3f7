@@ -1,0 +1,140 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 40,
+    "columns": 1196,
+    "bearingRequests": 16486,
+    "supported": 40,
+    "scored": 44,
+    "checks": 1,
+    "waterColumns": 1272,
+    "refusals": {},
+    "naturalEntry": true,
+    "rankMs": 238,
+    "receiverMs": 1202
+  },
+  "planSha256": "f764467e3bae18cfe4a7f331fd8a27b66e60d1e1aced44ade5fd83860e60ad1c",
+  "pendingIntrinsic": {
+    "sha256": "037b3f6dddb8ae3349fb51ab249876fbde911d92cd1db7603630bf5c8ea1082a",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "settlement": "village"
+  },
+  "pairSha256": "58eb28500c5bc7c2dac533b97d7841cd8263a69c08f28d9eb6b55eddaa4a67e6",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:2131249359:-6:1",
+      "seed": 2131249359,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "9df1828309c40753f95c2af334e9e8c353062d787fb90dd0f01b9352a426a244",
+    "original": {
+      "canonicalId": "r1:lighthouse:temperate:small:003",
+      "sourceVersion": "6214b023dae640b7d180c1300e66307cad8ff65eb4db0c380792745d60938d99"
+    },
+    "pose": {
+      "origin": [
+        -4250,
+        8,
+        1110
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          -4239,
+          8,
+          1107
+        ],
+        [
+          -4239,
+          8,
+          1106
+        ],
+        [
+          -4239,
+          7,
+          1105
+        ],
+        [
+          -4239,
+          7,
+          1104
+        ],
+        [
+          -4239,
+          7,
+          1103
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            -4239,
+            7,
+            1106
+          ],
+          "prior": 1,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -4239,
+            6,
+            1105
+          ],
+          "prior": 1,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -4239,
+            6,
+            1104
+          ],
+          "prior": 1,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        -4239,
+        8,
+        1109
+      ],
+      [
+        -4239,
+        8,
+        1108
+      ],
+      [
+        -4239,
+        8,
+        1107
+      ]
+    ]
+  },
+  "inputSha256": "b77c66c75bdd288be47775b656956e291c95f16187ec2fe25328286bd15b61ce",
+  "beforeSha256": "9df1828309c40753f95c2af334e9e8c353062d787fb90dd0f01b9352a426a244",
+  "source": {
+    "canonicalId": "r1:lighthouse:temperate:small:003",
+    "sourceVersion": "6214b023dae640b7d180c1300e66307cad8ff65eb4db0c380792745d60938d99",
+    "placementContractSha256": "020f2b1a1a19b259eab7301b6368f1f04781f50a6d320ea6c941cec41066564c"
+  },
+  "siteSha256": "207eda32084cb13a1d0dd7de335a39fa41dbc5bd420719c9509902f80ece8bdd",
+  "sourceUnchanged": true,
+  "milliseconds": 16961,
+  "authority": "detached-only",
+  "admitted": false
+}

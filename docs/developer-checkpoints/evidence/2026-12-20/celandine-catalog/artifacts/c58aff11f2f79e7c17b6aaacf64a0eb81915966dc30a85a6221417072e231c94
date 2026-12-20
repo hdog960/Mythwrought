@@ -1,0 +1,129 @@
+{
+  "purpose": "Static installation inputs and expected values only. No action, owner receipt or live evidence.",
+  "current": "320ba10c4e37fed59d59c2dfc6db66a4119f9bee",
+  "planning": "d53c152c2d69032c9c816c2ac4a84895aea33603",
+  "scope": {
+    "site": "civ:surface-v1:-1828312652:3:-2",
+    "seed": -1828312652,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "identity": {
+    "id": "civ:surface-v1:-1828312652:3:-2",
+    "biome": "temperate",
+    "classification": "village",
+    "name": "Cloverstead"
+  },
+  "plot": {
+    "canonicalId": "r1:lighthouse:temperate:small:003",
+    "sourceVersion": "6214b023dae640b7d180c1300e66307cad8ff65eb4db0c380792745d60938d99",
+    "origin": [
+      2736,
+      8,
+      -1125
+    ],
+    "turns": 0
+  },
+  "launcher": {
+    "path": "tests/civ-prestige-initial-road-browser.mjs",
+    "sha256": "0cd9113a3326b174c88b641f1979090019cd53d1ad9b30828227a747257ca720",
+    "firstUnsupportedLine": 49,
+    "assertion": "assert.ok(['house','greenhouse','theater'].includes(original.category));",
+    "actual": "lighthouse",
+    "argumentsInOrder": [
+      "pair.json",
+      "108627ece5ade04257d2790954a8881324176bad76607f9de68c6265d5180a3f",
+      "original.json",
+      "3a5f4b158e998512bb0c8e26952afb651ca0a1cd9fabe5a59c037a90e654d72f",
+      "<new output directory>",
+      "<optional local stops limited to original.walkable>"
+    ]
+  },
+  "cache": {
+    "version": "20261220-v1453001",
+    "release": "20261220-alpha-prestige-terrace-stream-dev-a",
+    "verifiedAssets": 1563,
+    "workerSha256": "bff7c8b71bb457b55be989d717b301a03fcd435c5a510d28b8d7e6a5df0670e6"
+  },
+  "files": {
+    "pair.json": "108627ece5ade04257d2790954a8881324176bad76607f9de68c6265d5180a3f",
+    "original.json": "6214b023dae640b7d180c1300e66307cad8ff65eb4db0c380792745d60938d99",
+    "before.json": "2ffe16bbbaa631a8e8868574de360b195a6b01206465b7428fee293571b0fe0d",
+    "authored-doors.json": "3de8dd3f1f099e971732103c4322aa4f158cb687b4086cefb39ab3bc0305376d",
+    "placement-contract.json": "020f2b1a1a19b259eab7301b6368f1f04781f50a6d320ea6c941cec41066564c",
+    "site.json": "f807cc703ce28b9046fd98f691905c4ba2d6d751a2a75971c20661b729ff24f3",
+    "nonblock-stage-assets.json": "3a5f4b158e998512bb0c8e26952afb651ca0a1cd9fabe5a59c037a90e654d72f"
+  },
+  "planSha256": "0ab54ecb6b8dcff3a6e000e52bc8c373efece30c7d58932e32a01af77527148b",
+  "placementSha256": "d9fcfbf24e2cee8da7823fd04035051caf75b4dcd048d5901b25a8862487b841",
+  "pavingSha256": "52ad0bc38144b7e054b096739cc96694f9114228bf89b6180d9b015e3e1eda78",
+  "placedSha256": "1b3b9f89a3d27436b1a7ac13e3b13661d249a9ac14e9eed71bfa7d3e18d1f9ca",
+  "pavingBeforeSha256": "1b3b9f89a3d27436b1a7ac13e3b13661d249a9ac14e9eed71bfa7d3e18d1f9ca",
+  "pavedSha256": "77b891cd07889471c2f568526ca59e63d12e24ae8cdab332175812ea456e50c4",
+  "expectedPavedBankDigests": {
+    "base": "2f25aa37e4992087debfe9c09dd71234d3142454557f966efbfb5e7293ec44e1",
+    "profile": "9c6dbf64e3331252212c96fe8fd717e842f95a15dfb6d80fc0df580e87b62eb2",
+    "pack2": "90c0b9740a4a1681a4366e68af5eefab9eae0200cb57ea79ad1269e779d76eed",
+    "manual14": "daf50e31dbcf42ed6c90cb525cd239f5bf9671b58d60e664889548cc3b7234eb",
+    "pack5": "4a6f34b871cf852dfcc1423087a3f5100d0448f333023773e291c0244eeeb2a1",
+    "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+  },
+  "expectedRoadKeys": [
+    "2747,6,-1129",
+    "2747,6,-1130",
+    "2747,6,-1131"
+  ],
+  "expectedJournalRevisions": [
+    1,
+    2,
+    2
+  ],
+  "doorRecords": [
+    [
+      2747,
+      9,
+      -1124,
+      67,
+      {
+        "id": 67,
+        "rotation": 0,
+        "variant": "standard",
+        "open": true
+      }
+    ],
+    [
+      2747,
+      10,
+      -1124,
+      67,
+      {
+        "id": 67,
+        "rotation": 0,
+        "variant": "standard",
+        "open": true
+      }
+    ]
+  ],
+  "authoredUpperAccess": {
+    "source": "original.json /architecturalIdentity/upperRoute",
+    "walkableY": [
+      1
+    ],
+    "stairs": 10,
+    "deckPositions": 8,
+    "localTarget": [
+      18,
+      11,
+      15
+    ],
+    "worldTarget": [
+      2754,
+      19,
+      -1110
+    ],
+    "crystal": [
+      2755,
+      20,
+      -1110
+    ]
+  }
+}
