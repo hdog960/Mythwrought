@@ -14,6 +14,7 @@ import { pack3AssetBudget, pack3CompactAssetBudget, PACK3_RUNTIME_CHUNK_VERTEX_L
   PACK3_RUNTIME_EXPANDED_INPUT_LIMIT, PACK3_RUNTIME_INDEX_INPUT_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
 import { resolvePack5BuilderAsset } from '../../src/pack5-integration/catalog.mjs';
 import { PACK5_GPU_PAGE_BYTES, pack5TerrainVertices } from '../../src/pack5-integration/terrain-buffer.mjs';
+import { localResidentialRooms, residentialModule } from './residential-receiving-input.mjs';
 import { measureNorthRoofSections } from './north-roof-budget.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { stockGalleryRoofSchema, verifyStockGalleryRoof } from './verify-stock-gallery-roof.mjs';
@@ -375,10 +376,7 @@ for (const filename of reports) {
         ...(galleryMount && { galleryMount }),
         visual: visual ? { receipt: ref(visual), path: visualPath } : { receipt: representation, scope: 'shared installed rendering' },
         pack5Bytes, originalSource: result.producer };
-      const toLocal = point => point.map((coordinate, axis) => coordinate - result.nativeOrigin[axis]);
-      const localRooms = result.rooms.map(home => ({ house: canonicalId, sourceVersion, origin: [0, 0, 0], turns: orientation,
-        room: home.room, bed: toLocal(home.bed), bedVariant: home.bedVariant, bedRotation: home.bedRotation,
-        route: home.route.map(toLocal) }));
+      const localRooms = localResidentialRooms(result);
       assert.ok(!newFiles.has(sourceVersion));
       entries.push(entry);
       rooms.push(...localRooms);
@@ -435,8 +433,7 @@ await Promise.all([...newFiles].map(([version, { packed }]) =>
 await Promise.all([writeFile(resolve(output, 'catalog.json.gz'), gzipSync(packedIndex)),
   writeFile(resolve(output, 'production-approvals.json.gz'), gzipSync(packedApprovals)),
   writeFile(resolve(output, 'catalog-pins.mjs'), 'export const pins = ' + JSON.stringify(pins, null, 2) + ';\n'),
-  writeFile(resolve(output, 'residential-receiving.mjs'), 'export const templates = ' + JSON.stringify(rooms) + ';\n' +
-    'export const fixtureOverlays = ' + JSON.stringify(overrides) + ';\n'),
+  writeFile(resolve(output, 'residential-receiving.mjs'), residentialModule(rooms, overrides)),
   writeFile(resolve(output, 'decision.json'), decision)]);
 console.log(JSON.stringify({ directory: relative(root, output), qualifiedVersions: reopened.qualifiedVersions, newlyAdmitted: entries.length,
   totalExamined: seen.size, transferGeometryReads, geometryReads: testedReads, meshFamilies: meshSizes.size, exceptions: exceptions.length,

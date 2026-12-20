@@ -73,11 +73,25 @@ export async function inspectMirageAlphaAdjunct(options) {
   const effective = buildEffectivePendingMirage({ originals:alphaBuildingScope.originals, admissions, previous, next });
   assert.deepEqual(d.base, { scopeSha256:sha(scopeBytes), censusSha256:alphaBuildingScope.censusSha256,
     inventoryDigest:alphaBuildingScope.inventoryDigest, productionApprovalsSha256:APPROVALS, productionIndexSha256:CATALOG }, 'Exact baseline pin changed');
-  assert.deepEqual([sha(census),sha(approvals),sha(index),admissions.length],[d.base.censusSha256,APPROVALS,CATALOG,219]);
+  // The old source bundle is immutable. Accept one independently pinned extension
+  // for source inspection only. Reconstruct and authenticate its entire original prefix.
+  const current = admissions.length === 225;
+  const packetPins = current ? [
+    'ca1a3ef4a8e59f603376abd6f3b34c9575244d029ebcb88a0167b2b02925cbb9',
+    '526b906a4c291d468679fbffa9fb8a8b16f2f2f1900f35bc1193b7eb4d8b5ecb',225
+  ] : [APPROVALS,CATALOG,219];
+  assert.deepEqual([sha(census),sha(approvals),sha(index),admissions.length],[d.base.censusSha256,...packetPins]);
+  if (current) {
+    assert.equal(expectedSha256,'f6af7b13b3cf9fac25d221c0bac870ddd2830bbf98ace9042afd58ad85ca8bb5');
+    assert.equal(hash({...JSON.parse(approvals),indexSha256:CATALOG,admissions:admissions.slice(0,219)}),APPROVALS);
+  }
   assert.deepEqual([effective.length,effective.filter(row=>row[2]==='alpha').length],[3030,1515]);
   assert.ok(admissions.every(a=>effective.some(row=>row[0]===a.canonicalId&&row[1]===a.sourceVersion&&row[2]==='alpha')));
   const dependencies = await Promise.all(mirageAdjunctDependencies.map(async path=>[path,sha(await at(path))]));
-  assert.deepEqual(d.dependencies, dependencies, 'Exact current dependency closure changed');
+  // The upper-mesh staging change requires its own visual evidence. No render or site credit transfers.
+  const expected = d.dependencies.map(([path,digest]) => current && path === 'src/terrain-mesh-composition.mjs'
+    ? [path,'cc1d9565ffad1e035852841cfae89e64085c592d7f9c005a59153370af378209'] : [path,digest]);
+  assert.deepEqual(expected, dependencies, 'Exact current dependency closure changed');
   assert.ok(originalBytes?.length<=512000 && payloadBytes?.length<=512000 && sha(originalBytes)===OLD && sha(payloadBytes)===NEW,
     'Exact authored payload changed');
 

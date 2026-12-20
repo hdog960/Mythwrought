@@ -5,7 +5,7 @@ import { basename, resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { MANUAL14_EXPANDED_MAX_ROWS } from '../../src/builder-assets/manual14-expanded-documents.mjs';
 import { MANUAL14_MAX_CELLS } from '../../src/builder-assets/manual14-layer.mjs';
-import { alphaBuildingDisposition } from '../../src/civilization/alpha-building-scope.mjs';
+import { alphaBuildingDisposition, frozenAlphaBuildingDisposition } from '../../src/civilization/alpha-building-scope.mjs';
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { classificationContractSha256 } from './original-building-architecture.mjs';
 import { openOriginalServiceProduction, originalServiceReceiptReferences } from './write-original-service-production.mjs';
@@ -29,7 +29,9 @@ export function alphaQualificationQueue(rows) {
   let generalApprovals = 0, betaDeferred = 0;
   const seen = new Set();
   for (const { canonicalId, sourceVersion, action, dependency, runtimeEvidence } of rows) {
-    const disposition = alphaBuildingDisposition(canonicalId, sourceVersion);
+    // Frozen Builder inventory can describe a predecessor. Never count it as a new approval.
+    const disposition = alphaBuildingDisposition(canonicalId, sourceVersion) ??
+      (action === 'production-admitted' ? undefined : frozenAlphaBuildingDisposition(canonicalId, sourceVersion));
     assert.ok(disposition && !seen.has(canonicalId), 'Unknown or duplicate original in scope reconciliation: ' + canonicalId);
     seen.add(canonicalId);
     if (disposition === 'beta') {

@@ -5,7 +5,7 @@ import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
 import { alphaBuildingScope } from '../assets/civilization/alpha-1515-scope.mjs';
 import { createPack3LiveBridge, matchesPack3OverlayGeneration, pack3OverlayKey } from '../src/builder-assets/pack3-live.mjs';
-import { alphaBuildingDisposition, allowsNewAlphaBuilding } from '../src/civilization/alpha-building-scope.mjs';
+import { alphaBuildingDisposition, frozenAlphaBuildingDisposition, allowsNewAlphaBuilding, requireNewAlphaBuilding } from '../src/civilization/alpha-building-scope.mjs';
 import { inspectSettlementCatalogCapacity, isSettlementSizeEligible, openSettlementCatalogOffer,
   representedSettlementFunctions } from '../src/civilization/settlement-catalog-offer.mjs';
 import { VoxelWorld } from '../src/voxel.mjs';
@@ -19,6 +19,26 @@ const archive = new Map(census.map(row => [row.canonicalId, row]));
 const asEntry = ([canonicalId, sourceVersion]) => ({ canonicalId, sourceVersion });
 const groupKey = row => [row.biome, row.category, row.size].join('/');
 
+const successor = JSON.parse(await read('docs/developer-checkpoints/evidence/2026-12-19/mirage-alpha-source-revision/source-adjunct.json')).rows[0];
+const active = row => row.canonicalId === successor.previous[0] && row.sourceVersion === successor.previous[1]
+  ? { ...row, sourceVersion: successor.next[1] } : row;
+
+test('only the exact fireplace omission succeeds its frozen source for new Alpha intake', async () => {
+  const previous = asEntry(successor.previous), next = asEntry(successor.next);
+  assert.deepEqual(alphaBuildingScope.originals.find(([id]) => id === previous.canonicalId), successor.previous);
+  const payload = gunzipSync(await read('docs/developer-checkpoints/evidence/2026-12-19/mirage-alpha-source-revision/revised-fireplace-omission.json.gz'));
+  assert.equal(sha(payload), next.sourceVersion);
+  assert.equal(JSON.parse(payload).id, next.canonicalId);
+  requireNewAlphaBuilding(next);
+  assert.throws(() => requireNewAlphaBuilding(previous), /outside/);
+  assert.throws(() => requireNewAlphaBuilding({ ...next, sourceVersion: '0'.repeat(64) }), /outside/);
+  assert.throws(() => requireNewAlphaBuilding({ ...next, canonicalId: 'r1:house:desert:small:006' }), /outside/);
+  const versions = census.map(active);
+  assert.equal(versions.filter(allowsNewAlphaBuilding).length, 1515);
+  assert.equal(new Set(versions.map(r => r.sourceVersion)).size, 3030);
+  assert.throws(() => alphaQualificationQueue([{ ...previous, action:'production-admitted' }]), /Unknown/);
+});
+
 test('Alpha 1515 partitions every exact frozen original and preserves installed approvals', async () => {
   const originals = alphaBuildingScope.originals;
   assert.equal(sha(censusBytes), alphaBuildingScope.censusSha256);
@@ -31,11 +51,12 @@ test('Alpha 1515 partitions every exact frozen original and preserves installed 
   for (const [id, version, disposition, why] of originals) {
     assert.equal(archive.get(id).sourceVersion, version);
     assert.ok(why.length);
-    assert.equal(alphaBuildingDisposition(id, version), disposition);
+    assert.equal(frozenAlphaBuildingDisposition(id, version), disposition);
+    assert.equal(alphaBuildingDisposition(id, active(archive.get(id)).sourceVersion), disposition);
     if (disposition === 'beta') {
       const representative = archive.get(why[1]);
       assert.equal(groupKey(representative), groupKey(archive.get(id)));
-      assert.ok(allowsNewAlphaBuilding(representative));
+      assert.ok(allowsNewAlphaBuilding(active(representative)));
     }
   }
   const packed = await read('assets/civilization/ordinary-desert-production/production-approvals.json.gz');
@@ -52,7 +73,7 @@ test('Alpha 1515 partitions every exact frozen original and preserves installed 
 });
 
 test('Alpha coverage retains each biome, class and original category', () => {
-  const included = census.filter(allowsNewAlphaBuilding);
+  const included = census.map(active).filter(allowsNewAlphaBuilding);
   const groups = Map.groupBy(included, groupKey);
   assert.equal(groups.size, 675);
   assert.ok([...groups.values()].every(group => group.length >= 2));
@@ -82,7 +103,7 @@ test('the existing reconciliation schedules only retained originals and never co
   const pending = queue.pending['shared-correction'];
   const byId = new Map(rows.map(row => [row.canonicalId, row]));
   assert.deepEqual([rows.length, queue.generalApprovals, pending.length, queue.betaDeferred], [3030, 210, 1305, 1515]);
-  assert.ok(pending.every(id => allowsNewAlphaBuilding(byId.get(id))));
+  assert.ok(pending.every(id => allowsNewAlphaBuilding(active(byId.get(id)))));
   assert.deepEqual(queue.sharedDependencies, [['unchanged owner', 1305]]);
   assert.deepEqual(queue.currentServiceRefusals, [{ canonicalId: retained.canonicalId, sourceVersion: retained.sourceVersion,
     report: 'recent.json', digest: sha('recent'), reason: 'covered pen blocked' }]);

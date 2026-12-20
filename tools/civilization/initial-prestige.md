@@ -75,27 +75,39 @@ To preserve work after a first successful site, include the same manifest and ju
 
 For owner intake, resolve each artifact digest to the matching bytes in the package. Open the prefab and both sites independently with `openProductionQualificationReceipt`, the owner's exact pins and scoped assertion checks. Use the unmodified `entry.unsigned.json`, independently verified expected scopes and the opened receipts with `writeQualifiedOriginalServiceProduction`. Start from the unchanged production packet. Append only the matching producer source and geometry record as shown in the draft assembler. No one-site exception is needed. Recheck dependencies and the staged cache before any publisher decision.
 
-## Paired original theater, detached ordinary Village draft
 
-For a fresh v120 request with the original six banks, use `producer: "frozen-builder"` and the exact original's
-`source.canonicalId`, `source.sourceVersion` and `source.placementContractSha256`. Preserve the site, seed, owner
-and search bounds. Pin the exact resulting request bytes independently. The source must already be in the
-Alpha roster with no production offer. This command checks the frozen trade fixture before world setup.
+## Before spending a browser pass on a residence
 
-```powershell
-node tools/civilization/prepare-initial-prestige.mjs $request $requestSha $freshDirectory --pending-theater $env:BUILDER
-node --test tests/civ-paired-theater-frontage.test.mjs
+Use the same verified native house result and raw blueprint as the residential packer.
+Pin the placement and reviewed overrides separately. The following functions are developer
+checks. They never open an approval, write to player storage or grant access.
+
+```js
+import { prepareResidentialReceiving, compareResidentialPair }
+  from './tools/civilization/residential-receiving-input.mjs';
+
+const draft = await prepareResidentialReceiving({ blueprint, result, fixtureSha256, contractSha256 });
+const comparison = compareResidentialPair(draft, pair, { scope, plot, beforeSha256 });
 ```
 
-Use the clean pinned Builder checkout. The test uses a controlled stone bench and skips without BUILDER.
-The ordinary stock plot planner rotates the entire footprint and both height-two trade openings. It keeps
-both five-cell approaches separate, validates their adjacent tips, and joins the first to one short road.
-A successful detached run records `ordinary-theater.json` and the matching digest in `summary.json` after
-paired stage readback, full footing, door, navigation and two-way walks. There is no hill or terrain-cut
-fallback, Prestige installation proposal, grant, NPC, ticket sale or catalog credit.
+Require an independently opened exact original, a current native result, and SHA-256
+of the compact JSON of each reviewed input. Get scope, plot and before-image from the
+independent native request and plan review. Keep the raw stage pair unchanged. This
+check handles one turn-zero house with a fresh Pack 5 bank and variant-only assignments.
+The producer indexes the static placements after the door transformation. Never choose
+a missing material or reuse a different source's room. A conflict requires review.
 
-For an independently authenticated retained predecessor, only the trade fixture and lane checks are shared.
-Use `pairedTheaterLinks(input,candidate,road)` with a verified feet-level course from the retained cobble
-through the first lane tip, inclusive. Verify both on the reopened draft with `verifyMountedTheater`.
-Do not feed an occupied save to the fresh command. Retained plot ownership, old approaches, paving and
-reviewed-extension eligibility remain the retained receiver's responsibility.
+If the returned state is `needs-owner-review`, include the proposed module bytes, current
+and proposed module digests, assignments, room route and stage comparison before sealing.
+The existing receiver stays unchanged. An unchanged exact binding returns `already-bound`.
+Compare all source and receiver dependencies against the intended browser seal and the
+owner's approval baseline. Missing assignments, a different activation table or a changed
+runtime require a decision before testing.
+
+For every family hand off the pinned source, its selection and producer, current native
+measurements and dependency list, the relevant receiving delta (or proof none is needed),
+the resolved function and its existing worker contract if applicable, and the real site's
+before-image, plan, approaches and stage pins. Include the launcher hash and expected
+asset manifest before play. Add the original session, report and raw photos after play.
+A second site needs its own evidence. A dual-entry building requires both approaches,
+and a job requires its own actual stock action. Use the appropriate family verifier.
