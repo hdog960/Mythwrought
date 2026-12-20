@@ -29,6 +29,7 @@ import { BLOCK, CHUNK_SIZE, meshChunk } from '../../src/voxel.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
 import { UPPER_GPU_OWNERS, UPPER_RESIDENT_BYTES, UPPER_STAGE_BYTES, validateUpperSectionGeometry } from '../../src/world-height-budget.mjs';
 import { ELDERWOOD_WORKERS } from '../../src/world-ascension/aetherwilds-workplace-actors.mjs';
+import { readPinnedHearthDoors } from './pinned-builder-sources.mjs';
 import { nativeHearthOverlay } from './native-hearth-overlay.mjs';
 import { chooseNorthRoofOrigin } from './north-roof-budget.mjs';
 import { readOriginalGeometryTransfer } from './original-geometry-transfer.mjs';
@@ -193,7 +194,13 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
       assert.equal(blueprint.id, canonicalId);
 
       check = 'materials-and-entrance';
-      const { overlay, overrides } = nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, auditM1PhysicalSources });
+      const pairedDoors=category==='lighthouse' ? await readPinnedHearthDoors(original,blueprint,load) : undefined;
+      const { overlay, overrides } = nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, auditM1PhysicalSources, pairedDoors });
+      if(pairedDoors) {
+        assert.deepEqual(overlay.staticPlacements,blueprint.placements);
+        result.pairedDoorSha256=sha(JSON.stringify(overlay.doors));
+        assert.equal(result.pairedDoorSha256,original.pairedDoorOverlay.version);
+      }
       const floorPortals = overlay.doors.filter(door => door.axisFromAuthoredFloor);
       if (floorPortals.length) result.portalApproaches = floorPortals.map(({ portalAt, axis, sourceStowedAt, from, to }) =>
         ({ portalAt, axis, sourceStowedAt, from, to }));
@@ -349,6 +356,13 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
       result.nativeAccess = { walkableCellsChecked, doorPairsChecked,
         ...(verifiedEntrances.length > 1 && { exteriorWalks: verifiedEntrances.map(({ exteriorWalk }) => exteriorWalk) }) };
 
+      if(pairedDoors) {
+        assert.equal(doorPairsChecked,pairedDoors.length);
+        check='authored-lighthouse-route';
+        const {auditLighthouseNavigation}=await load('tools/building-pool/audit-lighthouse-navigation.mjs');
+        result.nativeAccess.beacon=auditLighthouseNavigation(blueprint,
+          {world:cold,playerAt:positions.playerAt,placeAt:positions.at},turns);
+      }
       if (category === 'house' || category === 'inn') {
         check = category === 'house' ? 'resident-rooms-and-routes' : 'guest-rooms-and-routes';
         result.rooms = deriveNativeRooms(cold, blueprint, overlay, plan, doorSource);

@@ -20,6 +20,26 @@ export function authenticatePinnedBlueprint(blueprint, { canonicalId, producerId
   return payloadSha256;
 }
 
+// A paired overlay belongs to its frozen producer, not to the generic open-portal path.
+const doorFamilies=new Map([
+  ['src/building-pool/unified/woodland-and-highland-services.mjs','buildWoodlandAndHighlandOverlays'],
+  ['src/building-pool/unified/regional-lighthouses.mjs','buildRegionalLighthouseOverlays'],
+]);
+export async function readPinnedHearthDoors(original,blueprint,load,cache=new Map()) {
+  const {canonicalId:id,sourcePath,pairedDoorOverlay:paired}=original;
+  const exporter=doorFamilies.get(sourcePath);
+  assert(exporter && paired,'missing-pinned-door-producer');
+  assert.equal(authenticatePinnedBlueprint(blueprint,original),original.version);
+  if(!cache.has(exporter))cache.set(exporter,(await load(sourcePath))[exporter]());
+  const matching=cache.get(exporter).filter(o=>o.original.id===id);
+  assert.equal(matching.length,1,'ambiguous-door-source');
+  const [{doors,original:base,staticPlacements}]=matching;
+  const hash=o=>createHash('sha256').update(JSON.stringify(o)).digest('hex');
+  assert(hash(base)===original.version && hash(doors)===paired.version && doors.length===paired.doorCount &&
+    hash(staticPlacements)===hash(blueprint.placements),'foreign-paired-doors');
+  return structuredClone(doors);
+}
+
 /** Reuse an exact full-blueprint payload across independent qualification stages. */
 export async function readPinnedBlueprint(inherited, original, geometryDirectory) {
   const { canonicalId, version, versionBasis } = original;

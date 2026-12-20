@@ -1,0 +1,1 @@
+First ordinary Cloverstead Village witness only. The original pair installs both authored door cells and crystal. Stock route traversed 32 ground, stair, and deck stops in each direction, followed by normal Save and independent offline capture. Not a catalog entry. Proof applies to the pinned tested runtime before any later materializer change.

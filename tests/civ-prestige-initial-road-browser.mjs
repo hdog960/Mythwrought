@@ -17,7 +17,10 @@ import {inspectSavedVillageStage} from '../tools/civilization/village-plot-repla
 import {recoverScopedSettlementFixture} from './helpers/civ-reviewed-offline-stage.mjs';
 import {walkStockStopBatch,aimStockVoxel} from './helpers/aetherwilds-stock-walk.mjs';
 
-const [file,pairPin,sourceFile,manifestPin,out,extraStops='[]',...unknown]=process.argv.slice(2);
+const [file,pairPin,sourceFile,manifestPin,out,extraStops='[]',mode,builder,intrinsic,intrinsicPin,...unknown]=process.argv.slice(2);
+const beaconMode=mode==='--lighthouse';
+assert(mode===undefined || (beaconMode && builder && intrinsic && /^[a-f0-9]{64}$/.test(intrinsicPin)),
+  'Lighthouse requires --lighthouse BUILDER REPORT REPORT_SHA256 after ground stops. Use output - for read-only preflight.');
 assert.ok(out && !unknown.length,'PAIR PAIR_SHA256 ORIGINAL_JSON_OR_GZ MANIFEST_SHA256 FRESH_OUTPUT [INTERIOR_STOPS]');
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const hash=x=>sha(JSON.stringify(x));
@@ -46,7 +49,7 @@ const original=JSON.parse(sourceFile.endsWith('.gz')?gunzipSync(raw):raw);
 assert.equal(hash(original),plan.original.sourceVersion);
 assert.equal(original.id,plan.original.canonicalId);
 assert.equal(plan.pose.turns,0);
-assert.ok(['house','greenhouse','theater'].includes(original.category));
+assert.ok(beaconMode ? original.category==='lighthouse' : ['house','greenhouse','theater'].includes(original.category));
 const identity=describeProceduralSettlement({id:scope.site,biome:original.biome,classification:'village'});
 assert.ok(identity);
 const portals=original.portals.filter(p=>p.from==='outside'&&p.passable===true);
@@ -56,6 +59,34 @@ const features=original.placements.filter(p=>p.purpose && (p.operational===false
   (p.role==='furnishing' && p.workingMechanics===false && p.operational===undefined)) &&
   ['live:dirt','live:wood'].includes(p.asset)).map(p=>({at:globalAt(p.at),purpose:p.purpose,
     id:p.asset==='live:dirt'?BLOCK.DIRT:BLOCK.WOOD}));
+let beacon;
+if(beaconMode){
+  const {openPendingLighthouse}=await import('../tools/civilization/pending-lighthouse.mjs');
+  const {openOrdinaryDesertProduction}=await import('../src/civilization/ordinary-desert-production.mjs');
+  const {resolvePack2BuilderAsset}=await import('../src/builder-assets/pack2.mjs');
+  const stock=await openOrdinaryDesertProduction({assets:new URL('http://localhost/'),
+    fetcher:async path=>new Response(await readFile(new URL('../assets/civilization/'+new URL(path).pathname.slice(1),import.meta.url)))});
+  const site={biome:identity.biome,classification:identity.classification};
+  const pending=await openPendingLighthouse({stock,builder,site,source:plan.original,intrinsic,intrinsicPin});
+  assert.deepEqual(original,pending.mounted.original);
+  const [door]=pending.mounted.doors;
+  const {state,blockId}=resolvePack2BuilderAsset(door.asset,door.yaw,{open:door.initialOpen});
+  const cells=door.cells.map(globalAt);
+  for(const image of [P.staged,R.staged]){
+    const bank=JSON.parse(image.pack2[0]);
+    assert.equal(bank.seed,scope.seed);
+    for(const at of cells)assert.deepEqual(bank.cells.filter(c=>c.slice(0,3).join()===at.join()),[[...at,blockId,state]]);
+  }
+  const lights=original.placements.filter(p=>p.role==='lighting');
+  assert(lights.length===1 && lights[0].asset==='live:crystal');
+  const crystal=globalAt(lights[0].at);
+  features.push(...cells.map(at=>({at,purpose:'authored-entrance',id:blockId})),{at:crystal,purpose:'beacon',id:BLOCK.CRYSTAL});
+  beacon={intrinsicPin,contractPin:pending.contractPin,doorPin:pending.doorPin,cells,state,crystal,
+    check(world){
+      for(const at of cells)assert.deepEqual(world.getPack2State(...at),state);
+      return pending.checkBeacon(world,globalAt);
+    }};
+}
 const display=features.find(f=>f.purpose==='winter-root-display-no-harvest');
 if(original.id==='r1:greenhouse:snow:small:001')
   assert.deepEqual(features.map(f=>f.purpose),['cold-storage-bench','dry-tools-bin','empty-frost-tray','winter-root-display-no-harvest']);
@@ -72,7 +103,7 @@ const mounted=await inspectSavedVillageStage(paving,world=>{
     const feet=world.get(x,y-1,z)===71?pavedRoadPosition(world,x,y,z).feet:y;
     return [x+.5,feet,z+.5];
   });
-  return {walk,road};
+  return {walk,road,...(beacon && {beacon:beacon.check(world)})};
 },{allowCompactPack1:true});
 const entrance=mounted.walk.course.map(({x,feet,z})=>[x+.5,feet,z+.5]);
 const route=mounted.road.concat(entrance);
@@ -83,11 +114,32 @@ for(const point of interior){
   assert.ok(original.walkable.some(at=>at.every((n,i)=>n===Math.floor(point[i]))));
   route.push(globalAt(point));
 }
+if(beacon){
+  // Ground stops remain on the declared walkable floor. Only the authenticated
+  // stair landings and deck may depart from it. The reverse walk uses every stop.
+  const {approach,stairs,upperWalk}=original.architecturalIdentity.upperRoute;
+  const center=([x,y,z])=>[x+.5,y,z+.5];
+  assert.deepEqual(interior.at(-1),center(approach));
+  assert.deepEqual(stairs.at(-1).landing,upperWalk[0]);
+  const upper=stairs.map(step=>step.landing).concat(upperWalk.slice(1));
+  assert(interior.length+upper.length<=32 && route.length+upper.length<=64);
+  route.push(...upper.map(at=>globalAt(center(at))));
+  const {check,...facts}=beacon;
+  beacon={...facts,deck:route.at(-1)};
+}
 const expected=[sha(placement),sha(paving)];
 const banks=image=>Object.fromEntries(Object.entries(image).map(([k,v])=>[k,hash(v)]));
 const report={scope,identity,plot:P.plots[0],expected,pairPin,manifestPin,release,planSha256:sha(planBytes),
   beforeSha256:plan.beforeSha256,expectedBanks:banks(R.staged),mounted,route,errors:[],elapsed:{},
   settlementApproval:false,catalogApproval:false};
+if(beacon)report.beacon=beacon;
+if(out==='-'){
+  assert(beaconMode);
+  // Flush preflight evidence before exiting, ahead of profile or journal creation.
+  const data=JSON.stringify({...report,readOnly:true,installed:false,setupMs:performance.now()-started},null,2);
+  await new Promise((ok,no)=>process.stdout.write(data+'\n',err=>err?no(err):ok()));
+  process.exit(0);
+}
 await mkdir(out);
 const profile=resolve(out,'profile');
 const progress=async phase=>{
@@ -276,7 +328,8 @@ try{
         report.bed=await page.evaluate(at=>window.__mythwroughtTest.pack5Block(...at),at);
         assert.equal(report.bed?.symbolicId,bed.asset);
         await aimStockVoxel(page,at);
-      }else if(display) await aimStockVoxel(page,display.at);
+      }else if(beacon) await aimStockVoxel(page,beacon.crystal);
+      else if(display) await aimStockVoxel(page,display.at);
       else await aimStockVoxel(page,globalAt([Math.floor(original.footprint.width/2),1,Math.floor(original.footprint.depth/2)]));
       await page.waitForTimeout(500);
       report.inside=sha(await page.screenshot({path:resolve(out,'inside.png')}));

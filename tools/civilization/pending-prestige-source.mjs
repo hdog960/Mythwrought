@@ -10,7 +10,7 @@ import { requireNewAlphaBuilding } from '../../src/civilization/alpha-building-s
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hearth-overlay.mjs';
 import { isHearthLiveMaterial, resolveHearthCell } from '../../src/civilization/hearth-materializer.mjs';
-import { authenticatePinnedBlueprint, openPinnedBuilderSources } from './pinned-builder-sources.mjs';
+import { authenticatePinnedBlueprint, openPinnedBuilderSources, readPinnedHearthDoors } from './pinned-builder-sources.mjs';
 import { inspectPack5SourceAdmissibility } from './prestige-pack5-source-precheck.mjs';
 
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -24,11 +24,6 @@ export function occupiedOriginalType(plots,id) {
   const wanted=type(id);
   return wanted && wanted!=='house' ? plots.find(plot=>type(plot.canonicalId)===wanted)?.canonicalId : undefined;
 }
-
-const families=new Map([
-  ['src/building-pool/unified/woodland-and-highland-services.mjs','buildWoodlandAndHighlandOverlays'],
-  ['src/building-pool/unified/regional-lighthouses.mjs','buildRegionalLighthouseOverlays'],
-]);
 
 // Run once per batch. All code loaded below comes from the pinned checkout, never an input export name.
 export async function openPendingPrestigeSources(builder,production) {
@@ -98,14 +93,7 @@ export async function openPendingPrestigeSources(builder,production) {
       const paired=original.pairedDoorOverlay;
       let review={};
       if(paired){
-        const exporter=families.get(original.sourcePath);
-        check(exporter,'missing-pinned-door-producer');
-        if(!overlays.has(exporter))overlays.set(exporter,(await load(original.sourcePath))[exporter]());
-        const matching=overlays.get(exporter).filter(o=>o.original.id===canonicalId);
-        check(matching.length===1,'ambiguous-door-source');
-        const [{doors,original:base,staticPlacements}]=matching;
-        check(hash(base)===sourceVersion && hash(doors)===paired.version && doors.length===paired.doorCount &&
-          hash(staticPlacements)===hash(blueprint.placements),'foreign-paired-doors');
+        const doors=await readPinnedHearthDoors(original,blueprint,load,overlays);
         review={doorOverlays:{[canonicalId]:doors}};
       }
       mounted=buildReviewedHearthOverlay(blueprint,sourceVersion,review,buildHearthsDoorSuccessor);

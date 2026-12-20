@@ -110,11 +110,18 @@ const { catalog: archive } = direct ? {catalog:null} : await openReviewedBounded
 // A bounded pack for another class authenticates geometry only. Independently derive
 // the candidate contract from frozen Builder input, as in audit-hearth-clearing-village.
 // The single-row planner is local to this detached run and can never schedule a plot.
+let lighthouse;
 async function pendingSource() {
   const {canonicalId:id,sourceVersion:version,placementContractSha256:contractPin} = source;
   const base = stock.catalog.get(id), prior = archive?.get(id);
   assert(base && !base.sourceVersion && !base.placement && base.settlements.length===0);
   assert(site.classification==='village' && base.biome===site.biome && isSettlementSizeEligible('village',base.size));
+  if (direct && base.category==='lighthouse') {
+    const {openPendingLighthouse}=await import('./pending-lighthouse.mjs');
+    lighthouse=await openPendingLighthouse({stock,builder,site,source,intrinsic,intrinsicPin});
+    assert.equal(lighthouse.contractPin,contractPin);
+    return lighthouse.catalog;
+  }
   if (!direct) assert(prior?.sourceVersion===version && sha(JSON.stringify(prior.placement))===contractPin);
   const frozen = await openPinnedBuilderSources(builder);
   const entry = frozen.inherited.get(id), original = frozen.sources.get(id);
@@ -168,6 +175,10 @@ mountSettlementConstruction(world, storage, { includePack3: true, allowCompactPa
 const result = await planInitialPrestigeFrontage({world, storage, site, siteSha256, source, catalog, beforeSha256, bounds, pendingTheater,
   buildHearthsDoorSuccessor(blueprint) {
     assert.equal(sha(JSON.stringify(blueprint)), source.sourceVersion);
+    if (lighthouse) {
+      assert.deepEqual(blueprint,lighthouse.mounted.original);
+      return structuredClone(lighthouse.mounted);
+    }
     return buildReviewedHearthOverlay(blueprint, source.sourceVersion, {}, buildHearthsDoorSuccessor);
   }});
 assert.deepEqual(readVillagePlacementSave(storage,seed,{includePack3:true}), before);

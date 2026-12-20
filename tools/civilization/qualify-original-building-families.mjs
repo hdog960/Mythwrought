@@ -6,7 +6,7 @@ import { basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { alphaBuildingScope } from '../../assets/civilization/alpha-1515-scope.mjs';
-import { allowsNewAlphaBuilding, requireNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
+import { allowsNewAlphaBuilding, frozenAlphaBuildingDisposition, requireNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { readReusableHearthEvidence } from './hearth-qualification-evidence.mjs';
 import { reuseFrozenBuilderCohorts } from './frozen-builder-cohorts.mjs';
@@ -55,12 +55,20 @@ for (const entry of originals) {
   const source = sources.get(canonicalId), fixture = originalFixtures.get(canonicalId);
   assert.deepEqual([source.version, source.dimensions], [sourceVersion, dimensions]);
   if (fixture) assert.deepEqual([fixture.sourceVersion, fixture.placement.dimensions], [sourceVersion, dimensions]);
-  if (admitted.has(canonicalId)) assert.equal(admitted.get(canonicalId), sourceVersion);
+  // Census bytes stay frozen. A different admitted revision is valid only for a
+  // retired Alpha source and its exact current replacement in the stock scope.
+  const superseded = admitted.has(canonicalId) && admitted.get(canonicalId) !== sourceVersion;
+  if (superseded) {
+    assert.equal(frozenAlphaBuildingDisposition(canonicalId, sourceVersion), 'alpha');
+    assert.equal(allowsNewAlphaBuilding(entry), false);
+    requireNewAlphaBuilding({ canonicalId, sourceVersion: admitted.get(canonicalId) });
+  }
   const producer = [source.sourcePath, source.sourceBlob, source.sourceExport ?? null];
   const producerKey = JSON.stringify(producer);
   const familyKey = JSON.stringify([category, biome, size]);
-  const state = admitted.has(canonicalId) ? 'already-admitted' : fixture ? 'original-placement-evidence' : 'needs-intrinsic-contract';
+  const state = superseded ? 'superseded' : admitted.has(canonicalId) ? 'already-admitted' : fixture ? 'original-placement-evidence' : 'needs-intrinsic-contract';
   const item = { canonicalId, sourceVersion, category, biome, size, dimensions, predecessorBuilder, producer,
+    ...(superseded && { admittedSourceVersion: admitted.get(canonicalId) }),
     sourceSelection: source.sourceSelection, state, ...(fixture ? { originalFixture: fixture.testedSite.evidence } : {}) };
   members.push(item);
   producerGroups.set(producerKey, (producerGroups.get(producerKey) ?? 0) + 1);

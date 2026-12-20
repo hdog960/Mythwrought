@@ -65,12 +65,15 @@ function authoredLampMount(cell, occupied, blueprint, entrance, allowOriginalPla
   return candidates[0] ?? null;
 }
 
-export function nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, auditM1PhysicalSources, mount }) {
+export function nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, auditM1PhysicalSources, mount, pairedDoors }) {
   const entrance = blueprint.portals.find(portal => portal.from === 'outside');
   let authored = { original: blueprint, staticPlacements: blueprint.placements, doors: [] };
   const overrides = [];
   const mountedForPortal = new Set();
-  if (blueprint.placements.some(cell => cell.role === 'door')) {
+  if (pairedDoors) {
+    assert(!blueprint.placements.some(cell=>cell.role==='door'),'conflicting inline and paired doors');
+    authored.doors=pairedDoors;
+  } else if (blueprint.placements.some(cell => cell.role === 'door')) {
     try {
       authored = buildHearthsDoorSuccessor(blueprint);
     } catch (error) {
