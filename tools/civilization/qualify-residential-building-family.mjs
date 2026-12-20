@@ -419,7 +419,7 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
         prefabVisualCapture({ seed: 179, generator: M7_ENVIRONMENT_GENERATOR,
           plot: {canonicalId, sourceVersion, origin, turns}, contract: result.placement,
           support: {topY: origin[1] - 1, recessed: [...recessed]},
-          producer: result.producer, nativeSnapshot: result.nativeSnapshot,
+          producer: result.producer, nativeSnapshot: result.nativeSnapshot, includePack3,
           before: visualBefore, mounted: captureBanks() });
       }
     } catch (error) {

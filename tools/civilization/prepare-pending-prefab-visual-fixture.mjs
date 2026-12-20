@@ -46,6 +46,12 @@ export function openPendingPrefabVisualFixture(bytes,{expectedSha256,intrinsic}=
   }
   for(const [k,v] of Object.entries(f.before))if(k!=='profile')assert.ok(v.every(x=>x===null));
   same(f.before.profile,f.mounted.profile);
+  // Six raw banks stay pinned even when the original never mounted Pack 3.
+  // A legacy fixture did not declare this bit and used the Pack 3 mount.
+  const includePack3=Object.hasOwn(f,'includePack3') ? f.includePack3 : true;
+  assert.equal(typeof includePack3,'boolean','Invalid prefab Pack 3 mount declaration');
+  if(!includePack3) for(const phase of ['before','mounted'])
+    assert.ok(f[phase].pack3.every(slot=>slot===null),'Absent prefab Pack 3 must have empty owner slots');
   const memory=draftVillagePlacementStorage(seed,f.mounted);
   const profile=readFourRegionProfile(memory,seed);
   assert.ok(profile?.source==='primary'&&profile.profile.generator===M7_ENVIRONMENT_GENERATOR);
@@ -56,7 +62,7 @@ export function openPendingPrefabVisualFixture(bytes,{expectedSha256,intrinsic}=
   const baseImage=JSON.parse(f.mounted.base[0]);same(baseImage.seed,seed);
   for(const [x,y,z,id,rotation] of baseImage.edits)assert.ok(base.set(x,y,z,id,rotation??0));
   const {world}=loadPack2LiveWorld(memory,base);
-  const owners=mountSettlementConstruction(world,memory,{...opts,allowCompactPack1:true});
+  const owners=mountSettlementConstruction(world,memory,{includePack3,allowCompactPack1:true});
   same(readVillagePlacementSave(memory,seed,opts),f.mounted);
   const native=[world.save(),world.pack2Snapshot(),owners.manual14.snapshot(),owners.pack5.snapshot(),
     owners.pack3?.runtime.serialize()??null];
