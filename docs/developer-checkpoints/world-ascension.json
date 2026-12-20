@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "970d0dd2b28dfa77849e98e65fb7da4c19cb7f92",
+  "head": "596b75d31e378825382d0cac14007ec51578656a",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -51,25 +51,20 @@
   "phase": "Prestige qualification and catalog throughput",
   "session": "dot-20261218-publisher-01",
   "operator": "personal",
-  "done": "Prestige now authenticates the three-cell open greenhouse recess and offers the existing protected cut/fill and road fallback. A separate pre-publication evidence command reopens exact receipts and prepares normal reader checks for a sole owner. Catalog unchanged 227/1515.",
-  "blocker": "Controlled Starpetal passed only on synthetic terrain. Copperdate has a verified stale tree reservation, and Summerfold is in real gameplay verification. No new admission claimed.",
-  "remaining": "Verify a real Starpetal ordinary parcel, installed path, Setup Save and independent offline reopen. Measure real end-to-end time on a new qualifying build.",
-  "next": "Use exact protected ordinary lots and faster pre-publication evidence; retain sole writer and site/role gates.",
+  "done": "Prestige can distinguish a fully suppressed, authenticated ordinary Desert grove from an actual tree in the initial frontage and brush indexes on the proven stock profile. No edit to live terrain, owner storage, catalog or runtime.",
+  "blocker": "Exact Copperdate Ambergrove lot now reaches a genuine protected Archwood conflict with the foundation. Park that site. Summerfold and Alderwisp still have distinct renderer and entrance blockers.",
+  "remaining": "Qualify actual passive ordinary plots end to end, measure prompt to published development admission, and keep adult ownership and landmark protections.",
+  "next": "Retain the normal tree and landmark protections; use distinct frontage, verify live Summerfold on exact evidence, then proceed through normal Save/reopen and sole owner.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Exact frozen Starpetal 3134 contacts, 392 bounded edits and three road cells, both directions; protected tread and water refused.",
-    "Three focused new tests passed. Two exact historical controls replayed, twelve shared rejection tests each, with unchanged owner approval behavior.",
-    "Stage cache rebuilt and verified."
+    "Independently ran one exact Desert grove regression with 65 matched original cells, 62 air and three unchanged natural blocks; one visible tree cell retained the reservation.",
+    "Original six-bank Copperdate replay released the absent tree mask and correctly refused protected Archwood; planner did not write anything."
   ],
   "files": [
-    "tools/civilization/open-hearth-recess.mjs",
     "tools/civilization/plan-initial-prestige-frontage.mjs",
-    "tools/civilization/prepublish-prestige.mjs",
-    "tests/prestige-open-recess.dev.test.mjs",
-    "tests/prepublish-prestige.dev.test.mjs"
+    "tests/prestige-suppressed-grove.dev.test.mjs"
   ],
   "recovery": [
-    "tools/civilization/prepublish-prestige.md",
-    "docs/developer-checkpoints/evidence/2026-12-20/celandine-catalog/decision.md"
+    "Run node --test tests/prestige-suppressed-grove.dev.test.mjs; exact seed 1467945716 [4,-2], spire column [3387,-1267], real next landmark cell [3424,13,-1262]."
   ]
 }
