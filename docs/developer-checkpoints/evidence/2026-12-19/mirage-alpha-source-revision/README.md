@@ -10,7 +10,7 @@ Run the explicit reader with the immutable official Builder checkout
 parent, and the independently reviewed manifest SHA-256:
 
 ```sh
-node tools/civilization/open-frozen-mirage-development-source.mjs development-source-only <absolute-frozen-builder> <absolute-scratch-parent> 4bb9ab35f4138d4c7277af47eb2894d6a2e3344b5c433e18eea71ce79a213520
+node tools/civilization/open-frozen-mirage-development-source.mjs development-source-only <absolute-frozen-builder> <absolute-scratch-parent> 9b8d1be4c47916707a62979a6456f0dce03b53ef05ea8fde3c14fa19efa6ec11
 ```
 
 The successor commit uses only a deterministic project identity and a reserved .invalid mailbox.
