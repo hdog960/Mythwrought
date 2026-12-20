@@ -829,6 +829,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/alpha-building-scope.mjs",
   "./assets/civilization/alpha-1515-scope.mjs",
   "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+  "./assets/civilization/ordinary-desert-production/services/a9aaa621be325eae9cd166768fe2dee84c9bde1b71fe8be90a359ce45094900d.json.gz",
   "./assets/civilization/ordinary-desert-production/services/6214b023dae640b7d180c1300e66307cad8ff65eb4db0c380792745d60938d99.json.gz",
   "./assets/civilization/ordinary-desert-production/services/ae301f9a2fc7dbcf4aa3f299bb7533e9b22696be7064292c44da28569c94c784.json.gz",
   "./assets/civilization/ordinary-desert-production/services/0d065a4743ce0f9759fba298ddc35bbeea9b75fde6f438b46d86ca48c7ae969f.json.gz",
