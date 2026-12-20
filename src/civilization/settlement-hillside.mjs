@@ -19,6 +19,26 @@ import { hasWalkableSettlementEntrance, verifyPavedVillageConnections } from './
 import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
 
 const issued = new WeakMap();
+
+// This is the existing direct short-road shape, not a reviewed long-route permit.
+// Preserve the submitted town geometry. The returned lane is a support probe only.
+export function shortConnectorTreadLane({world,site,approach,road,local,reservedAt}) {
+  if(!Array.isArray(approach)||approach.length<3||
+     !deferredRoadMatchesInput(road,approach.at(-1),local,site)||
+     road.route.length!==3||road.cells.length!==1) return null;
+  const [start,middle,anchor]=road.route,{at,prior}=road.cells[0];
+  const steps=(a,b)=>Math.abs(a[0]-b[0])+Math.abs(a[2]-b[2])===1;
+  if(!steps(start,middle)||!steps(middle,anchor)||
+     same([start[0],start[2]],[anchor[0],anchor[2]])||
+     !same(at,[middle[0],middle[1]-1,middle[2]])||
+     world.get(...at)!==prior||world.getPack2State?.(...at)!==null||
+     reservedAt(...at)!==false||pavingProtection(world,at)||
+     approach.some(a=>[middle,anchor].some(b=>a[0]===b[0]&&a[2]===b[2]))) return null;
+  const floor=[anchor[0],anchor[1]-1,anchor[2]];
+  if(world.get(...floor)!==VILLAGE_ROAD_PAVING_ID||world.base?.get(...floor)!==BLOCK.AIR||
+     world.getPack2State?.(...floor)?.id!==VILLAGE_ROAD_PAVING_ID)return null;
+  return [...approach,middle,anchor];
+}
 const directions = ['north', 'east', 'south', 'west'];
 const vector = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -375,6 +395,22 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
     }
   }
   let visibleApproach = approach;
+  if (prestige && deferredRoad && pavedRoute === undefined && requestedApproachFill === undefined &&
+      composedHillJointRoad === undefined && (!preflight || conflicts.length === 0) &&
+      !recessLanding && !groundedLane(view, approach, threshold)) {
+    const lane=shortConnectorTreadLane({world,site,approach,road:deferredRoad,local,reservedAt});
+    const two=lane&&deriveRetainedTwoTread({world,view,site,approach:lane,threshold,
+      inFootprint:local,reservedAt,knownEmptyOwners,cuts});
+    const mounted=two?.approach.slice(0,approach.length);
+    // Same detour, same socket, same old endpoint; only raise exact authored treads.
+    // Stock deferred paving is rederived/verified later on the staged ground.
+    if (two && groundedLane(two.view,mounted,threshold) && groundedLane(two.view,deferredRoad.route,terminal)) {
+      visibleApproach=mounted;
+      approachFill=two.rows;
+      view=two.view;
+      derivedApproachFill=true;
+    }
+  }
   if (prestige && !deferredRoad && pavedRoute === undefined && requestedApproachFill === undefined &&
       !recessLanding && !groundedLane(view, approach, threshold)) {
     const adjusted = retainedFirstTreadLane(world, approach, threshold);

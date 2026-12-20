@@ -19,6 +19,7 @@ import { paveVillageRoad, prepareTownRoad, VILLAGE_ROAD_PAVING_ID } from '../src
 import { createMountainV8CandidateWorld } from '../src/manual-biomes/mountain-v8-new-world-admission.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../src/manual-biomes/m2-runtime-bridge.mjs';
 import { BLOCK } from '../src/voxel.mjs';
+import { shortConnectorTreadLane } from '../src/civilization/settlement-hillside.mjs';
 import { deriveRetainedTwoTread } from '../src/civilization/settlement-first-exterior-footing.mjs';
 import { previewSettlementEntranceCuts } from '../src/civilization/settlement-entrance-cuts.mjs';
 import { storageForVillageImage } from '../tools/civilization/village-plot-replay.mjs';
@@ -226,4 +227,20 @@ test('controlled stock owned support projects two one-step treads only for the t
   assert.equal(deriveRetainedTwoTread({...inputs,reservedAt:(...at)=>reservedAt(...at)||(at[0]===2542&&at[1]===10&&at[2]===2701)}),null);
   assert.deepEqual(world.getPack2State(...floor),paving);
   assert.equal(owned(),unchanged);
+});
+
+test('short deferred connector rejects forged paver position and reserved candidate write', () => {
+  const approach=[[447,9,-1142],[447,9,-1143],[447,9,-1144]];
+  const at=[448,8,-1144], route=[approach.at(-1),[448,9,-1144],[448,10,-1145]];
+  const world={get:()=>258,getPack2State:()=>null};
+  const site={id:'civ:surface-v1:0:0:-2',center:[432,10,-1113],boundaryMode:'region'};
+  const base={world,site,approach,local:()=>false};
+  const road={route,cells:[{at,prior:258,state:{id:71,rotation:0}}]};
+  let checked=0;
+  assert.equal(shortConnectorTreadLane({...base,road:{...road,cells:[{...road.cells[0],at:[447,8,-1144]}]},
+    reservedAt:()=>{throw Error('misbound write got to reservation');}}),null);
+  assert.equal(shortConnectorTreadLane({...base,road,reservedAt:(...cell)=>{
+    assert.deepEqual(cell,at); checked++; return true;
+  }}),null);
+  assert.equal(checked,1);
 });
