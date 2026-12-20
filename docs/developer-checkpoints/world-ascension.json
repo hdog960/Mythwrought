@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "190b5fe99e1b9f16f243d1c3d3c5105ad162cc2f",
+  "head": "4c36eec64a937febc70230a3288ae6fff4b9faf8",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha Civilization: screen candidate settlement composition before terrain",
+  "phase": "Alpha Civilization: retain useful footing evidence without rescans",
   "session": "dot-20261218-publisher-01",
   "operator": "personal",
-  "done": "Adds a developer-only read-only candidate/site eligibility advisor. It reuses stock catalog order and housing and prevents running native work for unsuitable role combinations. Advisory misses are not placement refusals.",
-  "blocker": "No verified new catalog admission. Willowcue lacks an ordinary dual-entrance hall/stage placement. Catalog remains 219.",
-  "remaining": "Run actual ordinary site qualification and publish only when evidence meets all production gates.",
-  "next": "Use advisory screen to rank proposed genuine sites, then verify exact authentic placement, access, gameplay, Save and cold reopen.",
+  "done": "The optional developer road advisory retains bounded foundation and setback evidence separately from the same stock footing call and preserves unknown route evidence.",
+  "blocker": "Willowcue remains without an eligible fresh ordinary Town. Actual catalog remains 219.",
+  "remaining": "Use an exact evidenced footing prospect to prepare a protected brush plus connected native road, or preserve the actual refusal without a second scan.",
+  "next": "Use one exact current foundation sample only with authenticated owner and road banks. Continue evidence-first catalog intake.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Root independently verified self-contained focused test 1/1 on checkpoint 1447; stale and mismatched inputs, missing roles/housing/entrance and greedy miss controls.",
-    "Git staged whitespace check passed; only three developer tool/test/docs files."
+    "Root focused rotated Town foothold regression passed 1/1: surface saturation does not hide foundation observations; stock default output and reads unchanged.",
+    "Staged whitespace check passed; only the four development tool/test/doc paths."
   ],
   "files": [
-    "tests/civ-pending-original-site.test.mjs",
-    "tools/civilization/inspect-pending-original-site.mjs",
-    "tools/civilization/pending-original-site-eligibility.md"
+    "tests/civ-settlement-composition.test.mjs",
+    "tools/civilization/prestige-archived-road-screen.mjs",
+    "tools/civilization/rank-road-ready-parcels.mjs",
+    "tools/civilization/road-bearing-refusals.md"
   ],
   "recovery": [
-    "No shipped runtime, public cache, catalog artifact, rights, or save format changes. Advisory only."
+    "Development-only default-off capture; no runtime, save, catalog, permissions or public cache modifications."
   ]
 }
