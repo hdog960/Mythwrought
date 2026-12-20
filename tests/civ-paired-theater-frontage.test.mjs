@@ -114,3 +114,109 @@ test('static and learned exclusions match the full rotated setback at each edge'
     }
   }
 });
+
+// Controlled protection geometry, authentic source and stock construction. No world or site grant.
+test('automatic turn and shift retain original roof, posts and east route',{skip:!process.env.BUILDER},async t=>{
+  const start=performance.now();
+  const {openOrdinaryDesertProduction}=await import('../src/civilization/ordinary-desert-production.mjs');
+  const {readFile}=await import('node:fs/promises');
+  const {openPendingPrestigeSources}=await import('../tools/civilization/pending-prestige-source.mjs');
+  const {resolvePack3BuilderAsset,resolveAuthoredPack3Asset}=await import('../src/builder-assets/pack3.mjs');
+  const {rotateShape}=await import('../src/voxel-shape-interactions.mjs');
+  const {resolveManualFivePackAsset}=await import('../src/builder-assets/manual-five-pack.mjs');
+  const production=await openOrdinaryDesertProduction({assets:new URL('http://localhost/'),
+    fetcher:async path=>new Response(await readFile(new URL('../assets/civilization/'+new URL(path).pathname.slice(1),import.meta.url)))});
+  const {report}=await (await openPendingPrestigeSources(process.env.BUILDER,production)).inspect('r2:theater:enchanted-forest:medium:01');
+  assert.equal(report.state,'pending-source-derived',report.reason);
+  const {source}=report.initialRequest;
+  assert.equal(source.sourceVersion,'4dcfbda9320fd0748b1cbb1c9b23fa728d40bc828a661b8e48d6b356cfdb0a13');
+  assert.deepEqual(source.turnContracts.map(p=>p.turns),[0,1,2,3]);
+  assert.equal(source.turnContracts[1].placementContractSha256,'918704bc15ad73ed749a7e6dc369816909487f03c00da0645b2d1115b5296864');
+  const handle=await openPendingTheater(process.env.BUILDER,source);
+  const site={classification:'village',biome:handle.biome,center:[82,10,-381]};
+  assert.throws(()=>theaterInputs(handle,{...source,turnContracts:source.turnContracts.slice(1)},site),/foreign/);
+  const input=theaterInputs(handle,source,site), {blueprint}=input;
+  const base=new FourRegionWorld(179,fourRegionProfile(179,'mythwrought-world-ascension-v1'));
+  base.naturalAndLandmarkBlock=(_x,h,_z)=>h<10?BLOCK.STONE:BLOCK.AIR;
+  base.environmentWaterState=()=>null;
+  const world=new Pack2LiveWorld(base),bank=new Map();
+  const layers=mountSettlementConstruction(world,{getItem:k=>bank.get(k)??null,setItem:(k,v)=>bank.set(k,v),
+    removeItem:k=>bank.delete(k)},{includePack3:true,allowCompactPack1:true});
+  // Width 29, depth 25. A protected strip bars the starting center at every
+  // turn. The next dry pocket is one column east and has a single outlet.
+  function scout(sealed){
+    const blockedXZ=(x,z)=>x<=69 || (sealed && x===103 && Math.abs(z+381)<=1);
+    const metrics={checks:0,columns:0,bearingRequests:0};
+    const args={input,site,world,metrics,blockedXZ,reservedAt:(x,_y,z)=>blockedXZ(x,z),
+      bounds:{radius:1,maxChecks:2,targetScores:2,maxColumns:1200}};
+    return {...surveyPairedTheater(args),metrics};
+  }
+  const setupMs=performance.now()-start;
+  const {candidate,placement,road,options,metrics,next}=scout(false);
+  assert(candidate,JSON.stringify(metrics));
+  const {plan}=candidate;
+  assert.deepEqual([plan.origin,plan.turns],[[71,10,-395],1]);
+  assert.deepEqual(placement.orientations,[1]);
+  assert.equal(createHash('sha256').update(JSON.stringify(placement)).digest('hex'),source.turnContracts[1].placementContractSha256);
+  assert.deepEqual(plan.entrances,[{at:[95,12,-381],facing:'east',road:true}]);
+  assert.deepEqual([metrics.poses,metrics.maskRefusals],[14,13]);
+  assert.deepEqual(road.route.map(([x,,z])=>[x,z]),[[103,-381],[102,-381],[101,-381],[100,-381]]);
+  assert(prepareHearthVillagePlacement(()=>world,site,placement,input.planBuildingPlacement,candidate,options).ok);
+  const orient=tradePlacementTransform(blueprint,plan);
+  const siteMs=performance.now()-start-setupMs;
+  const first=structuredClone(metrics);
+  const continued=next();
+  assert.deepEqual(continued.candidate.plan.origin,[71,10,-396]);
+  assert.equal(continued.candidate.plan.turns,1);
+  assert.equal(continued.next,undefined);
+  const closed=scout(true);
+  assert.equal(closed.candidate,null,JSON.stringify(closed.metrics));
+  assert(closed.metrics.refusals['protected-outlet']>0);
+  placeVillageTrade(world,layers,blueprint,candidate,orient);
+  const paving=prepareVillageRoad(world,{site,routes:[road.route],retainNaturalApproaches:true,reserved:road.reserved});
+  assert(paving?.isCurrent() && paveVillageRoad(world,paving.cells));
+  const walks=verifyMountedTheater(world,{...input,placement},candidate,road.route);
+  assert(walks[0].forward.ok && walks[0].reverse.ok);
+  const roof=resolveAuthoredPack3Asset('pack3:026',1),north=resolvePack3BuilderAsset('pack3:026',0);
+  assert.deepEqual(roof.shape.boxes,rotateShape(north.shape,1).boxes);
+  assert.deepEqual(roof.parts.map(p=>[p.tone,p.color]),north.parts.map(p=>[p.tone,p.color]));
+  assert.throws(()=>resolvePack3BuilderAsset('pack3:026',1),/not certified/);
+  const post=resolveManualFivePackAsset('pack2:022');
+  assert.throws(()=>resolveManualFivePackAsset('pack2:022',{orientation:1}),/nonrotatable/);
+  const raw=layers.pack3.runtime.serialize(),saved=JSON.parse(raw);
+  const {createPack3RuntimeStage}=await import('../src/builder-assets/pack3-runtime.mjs');
+  const fresh=new FourRegionWorld(179,fourRegionProfile(179,'mythwrought-world-ascension-v1'));
+  fresh.naturalAndLandmarkBlock=base.naturalAndLandmarkBlock;
+  fresh.environmentWaterState=base.environmentWaterState;
+  const restored=createPack3RuntimeStage(new Pack2LiveWorld(fresh),{worldId:saved.worldId,allowIndexed:true});
+  assert.equal(restored.restore(raw),722);
+  assert.equal(restored.serialize(),raw);
+  // A real occupied voxel under just one rotated roof cell rejects the whole batch.
+  const occupied=new FourRegionWorld(179,fourRegionProfile(179,'mythwrought-world-ascension-v1'));
+  occupied.naturalAndLandmarkBlock=base.naturalAndLandmarkBlock;
+  occupied.environmentWaterState=base.environmentWaterState;
+  const protectedWorld=new Pack2LiveWorld(occupied), cell=saved.entries.at(-1).at;
+  assert(protectedWorld.set(...cell,BLOCK.STONE));
+  const denied=createPack3RuntimeStage(protectedWorld,{worldId:saved.worldId,allowIndexed:true});
+  assert.throws(()=>denied.restore(raw),/Occupied or player-edited/);
+  assert.equal(denied.size(),0);
+  assert.equal(protectedWorld.get(...cell),BLOCK.STONE);
+  let roofs=0,posts=0;
+  for(const v of blueprint.voxels){
+    const at=orient([v.x,v.y,v.z]);
+    if(v.material==='pack3:026'){
+      const cell=layers.pack3.runtime.get(at);
+      assert.deepEqual([cell.asset,cell.yaw,cell.authoredRoof],['pack3:026',1,true]);
+      assert.deepEqual(restored.readShape(...at).boxes,roof.shape.boxes);
+      roofs++;
+    }else if(v.material==='pack2:022'){
+      const cell=world.getPack2State(...at);
+      assert.deepEqual([cell.id,cell.rotation],[post.numericId,0]);
+      posts++;
+    }
+  }
+  assert.deepEqual([roofs,posts],[722,14]);
+  assert.equal(saved.entries.filter(v=>v.authoredRoof && v.orientation===1).length,roofs);
+  t.diagnostic(JSON.stringify({setupMs,siteMs,pose:[plan.origin,plan.turns],source,first,metrics,closed:closed.metrics,
+    roofs,posts,contacts:placement.foundations.length,targets:input.targets.length,road:road.route,elapsedMs:performance.now()-start}));
+});

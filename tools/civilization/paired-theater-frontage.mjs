@@ -16,7 +16,7 @@ import { readSettlementPlotBearing } from '../../src/civilization/site-discovery
 import { pins } from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
 import { requireNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
-import { readOriginalTradeRouteTargets, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
+import { orientedTradeShape, readOriginalTradeRouteTargets, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { inspectWalkableSettlementEntrance, verifyPavedVillageConnections } from '../../src/civilization/village-connection.mjs';
 import { openPinnedBuilderSources, authenticatePinnedBlueprint } from './pinned-builder-sources.mjs';
 
@@ -26,7 +26,7 @@ const facing = ['north','east','south','west'];
 const directions = [[0,-1],[1,0],[0,1],[-1,0]];
 const sources = new WeakMap();
 
-// No archived fixture: derive only the original north edge at turn zero. Like
+// No archived fixture: derive each turn from the same original north edge. Like
 // the standard pending constructor, budget at most the stock four cells/contact.
 // Returns geometry, never a fixture, recovered site, or placement authority.
 export function singleTheaterContract(blueprint,original,createTradeFixtureContract) {
@@ -36,16 +36,32 @@ export function singleTheaterContract(blueprint,original,createTradeFixtureContr
     doors[0].z===0 && doors[0].clearHeightCells>=2,'expected a single authored Y2 north edge door');
   assert(!blueprint.nativeMaterialOverrides?.length && blueprint.voxels.length===original.placements);
   const contacts=blueprint.voxels.filter(v=>v.kind==='foundation').length;
-  const placement=createTradeFixtureContract(blueprint,{sourceVersion:original.version,turns:0,
-    maxFoundationCells:contacts*4});
-  assert.deepEqual(placement.dimensions,original.dimensions);
+  const placements=[],turnContracts=[],refusedTurns=[];
   assert(blueprint.routeTargets?.length,'missing original route targets');
   const targets=readOriginalTradeRouteTargets(blueprint);
-  for(const v of blueprint.voxels) {
-    if(v.material.startsWith('pack5:'))assert(v.physicalVariant,'missing physical variant');
-    resolveManualFivePackAsset(v.material,{orientation:v.material==='pack2:013'?0:v.orientation??0,variant:v.physicalVariant});
+  const assets=new Map();
+  for(const {material,orientation=0,physicalVariant} of blueprint.voxels) {
+    if(material.startsWith('pack5:'))assert(physicalVariant,'missing physical variant');
+    const k=JSON.stringify([material,orientation,physicalVariant]);
+    const row=assets.get(k)??{material,orientation,physicalVariant,count:0};
+    row.count++;
+    assets.set(k,row);
   }
-  return {placement,targets};
+  for(const turns of [0,1,2,3]){
+    const placement=createTradeFixtureContract(blueprint,{sourceVersion:original.version,turns,maxFoundationCells:contacts*4});
+    assert.deepEqual(placement.dimensions,original.dimensions);
+    assert.deepEqual(placement.orientations,[turns]);
+    const failures=[];
+    for(const cell of assets.values()){
+      try { orientedTradeShape(cell.material,cell.orientation,turns,cell.physicalVariant); }
+      catch(e){ failures.push({...cell,reason:e.message}); }
+    }
+    if(failures.length){ refusedTurns.push({turns,failures}); continue; }
+    placements.push(placement);
+    turnContracts.push({turns,placementContractSha256:digest(placement)});
+  }
+  assert(placements.length,JSON.stringify(refusedTurns));
+  return {placement:placements[0],placements,targets,turnContracts,refusedTurns};
 }
 
 // Read the fixture separately. A provisional original's production placement is deliberately null.
@@ -69,14 +85,22 @@ export async function openPendingTheater(builder, source) {
   const {traceTradeNavigation} = await load('tools/building-pool/trace-trade-navigation.mjs');
   if(!fixture) {
     assert.equal(frozen.git('rev-parse',frozen.builderHead+':'+original.sourcePath),original.sourceBlob);
-    const {placement,targets}=singleTheaterContract(blueprint,original,createTradeFixtureContract);
+    const {placement,placements,targets,turnContracts}=singleTheaterContract(blueprint,original,createTradeFixtureContract);
     assert.equal(digest(placement),placementContractSha256);
-    const handle=Object.freeze({canonicalId:id,sourceVersion:version,placementContractSha256,turns:0,
+    // No widening of a prior fixed request. The precursor supplies the exact
+    // ordered set for a new search. Re-derive it before opening any world.
+    const rotating=source.turnContracts!==undefined;
+    if(rotating)assert.deepEqual(source.turnContracts,turnContracts,'changed theater orientation basis');
+    else assert.deepEqual(placement.orientations,[0]);
+    const handle=Object.freeze({canonicalId:id,sourceVersion:version,placementContractSha256,
+      ...(rotating?{turnBasisSha256:digest(turnContracts)}:{turns:0}),
       biome:entry.biome,size:entry.size,sourceBlob:original.sourceBlob,targets:targets.length});
-    sources.set(handle,{entry,placement,blueprint,planBuildingPlacement,traceTradeNavigation,targets});
+    sources.set(handle,{entry,placement,blueprint,planBuildingPlacement,traceTradeNavigation,targets,
+      ...(rotating && {placements})});
     return handle;
   }
   assert.equal(fixture.sourceVersion,version);
+  assert.equal(source.turnContracts,undefined,'archived theater fixture has one tested orientation');
   assert.equal(fixture.canonicalId,id);
   const {testedSite:prior,placement} = fixture;
   assert.equal(digest(placement),placementContractSha256);
@@ -109,6 +133,8 @@ export function theaterInputs(handle, source, site) {
   const data = sources.get(handle);
   assert(data && site.classification==='village' && site.biome===handle.biome &&
     handle.canonicalId===source.canonicalId && handle.sourceVersion===source.sourceVersion &&
+    (data.placements ? Array.isArray(source.turnContracts) && digest(source.turnContracts)===handle.turnBasisSha256 :
+      source.turnContracts===undefined) &&
     digest(data.placement)===source.placementContractSha256 && digest(data.blueprint)===source.sourceVersion,
     'foreign or changed theater source');
   return {...data,tradeApproach:true,supportApproach:site.biome==='enchanted-forest'};
@@ -202,7 +228,27 @@ export function surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bound
   const {radius,maxColumns,maxChecks,targetScores}=bounds;
   const seen=new Map(), key=(x,z)=>x+','+z;
   const revision=createMobSourceRevision(world), epoch=revision();
-  const mask=theaterFootprintMask(placement,site.center,radius,blockedXZ);
+  // Only enumerate the ordered turns derived by the pinned Builder. The stock
+  // survey sorts nearest translations first. Each actual terrain call still
+  // receives a single-turn contract, never the enumeration view.
+  const choices=new Map((input.placements??[placement]).map(p=>[p.orientations[0],p]));
+  const surveyContract=input.placements?{...placement,orientations:[...choices.keys()]}:placement;
+  const masks=new Map(), outlets=new Map();
+  const staticColumns=new Map();
+  function blocked(x,z) {
+    const k=key(x,z);
+    if(!staticColumns.has(k))staticColumns.set(k,blockedXZ?.(x,z)===true);
+    return staticColumns.get(k);
+  }
+  for(const [turns,p] of choices) {
+    masks.set(turns,theaterFootprintMask(p,site.center,radius,blockedXZ && blocked));
+    if(input.placements){
+      const at=tradePlacementTransform(input.blueprint,{origin:[0,0,0],turns});
+      const [a,,b]=at(p.entrances[0].at), [dx,dz]=directions[turns];
+      // Same five lane cells and three exterior road cells used below.
+      outlets.set(turns,Array.from({length:8},(_,i)=>[a+(i+1)*dx,b+(i+1)*dz]));
+    }
+  }
   const decisions=new Map();
   metrics.maskRefusals=0;
   metrics.reservationReads=0;
@@ -229,46 +275,61 @@ export function surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bound
     if(seen.has(k)){
       metrics.reservationReads++;
       decisions.set(k,denied);
-      if(denied)mask.exclude(x,z);
+      if(denied)for(const mask of masks.values())mask.exclude(x,z);
     }
     return denied;
   }
   const options={tradeApproach,supportApproach,isReserved};
-  let road;
-  const result=surveyHearthVillagePlot(world,site,placement,planBuildingPlacement,{
-    ...options,isReserved:surveyReserved,bearingColumnAt,radius,stride:1,
-    screenFoundation(x,z,turns){
-      if(seen.size>=maxColumns || metrics.checks>=Math.min(maxChecks,targetScores))return 'bounded-out';
-      if(mask.refuses(x,z,turns)){metrics.maskRefusals++;return 'plot-reserved';}
-      if(revision()!==epoch)return 'stale-frontage';
-    },
-    acceptPlacement(candidate) {
-      metrics.checks++;
-      const {approaches,plan}=candidate;
-      if(approaches.some(l=>l.length!==5))return 'incomplete-door-pair';
-      const [dx,dz]=directions[plan.turns], [x,,z]=approaches[0].at(-1);
-      const occupied=hearthPlotReservation(candidate),route=[];
-      for(let n=3;n>=0;n--){
-        const a=x+n*dx,b=z+n*dz;
-        if((n && occupied(a,b)) || isReserved(a,b))return 'protected-outlet';
-        const p=[a,bearingColumnAt(a,b).topY+1,b];
-        if(endpointConflict(world,site,p,false,reservedAt))return 'protected-endpoint';
-        route.push(p);
-      }
-      if(approaches.flat().some(p=>endpointConflict(world,site,p,false,reservedAt)))return 'protected-approach';
-      const reserved=(a,b)=>occupied(a,b)||isReserved(a,b);
-      const stock=prepareVillageRoad(world,{site,routes:[route],retainNaturalApproaches:true,reserved});
-      if(!stock?.cells.length || !stock.isCurrent() || stock.cells.some(c=>pavingProtection(world,c.at)) ||
-        !verifyPavedVillageConnections(world,[route]).ok)return 'unverified-stock-road';
-      try { pairedTheaterLinks(input,candidate,route); }catch(e){return e.message;}
-      road={route,reserved,cells:stock.cells};
-      return true;
-    },
-  });
-  const {candidate}=result;
-  if(revision()!==epoch)return {candidate:null,road:null,options};
-  Object.assign(metrics,{poses:result.attempts,refusals:result.refusals});
-  return {candidate,road,options};
+  const place=(_,pose,terrain)=>planBuildingPlacement(choices.get(pose.turns),pose,terrain);
+  let tried=0;
+  return next();
+  function next() {
+    let road, skip=tried;
+    const result=surveyHearthVillagePlot(world,site,surveyContract,place,{
+      ...options,isReserved:surveyReserved,bearingColumnAt,radius,stride:1,
+      screenFoundation(x,z,turns){
+        // A rejected draft can resume on the same immutable revision and budget.
+        // Skip its completed prefix before consulting any world owner.
+        if(skip>0){skip--;return 'prior-probe';}
+        if(seen.size>=maxColumns || metrics.checks>=Math.min(maxChecks,targetScores))return 'bounded-out';
+        if(masks.get(turns).refuses(x,z,turns)){metrics.maskRefusals++;return 'plot-reserved';}
+        if(outlets.get(turns)?.some(([a,b])=>blocked(x+a,z+b)))return 'protected-outlet';
+        if(revision()!==epoch)return 'stale-frontage';
+      },
+      acceptPlacement(candidate) {
+        metrics.checks++;
+        const {approaches,plan}=candidate;
+        if(approaches.some(l=>l.length!==5))return 'incomplete-door-pair';
+        const [dx,dz]=directions[plan.turns], [x,,z]=approaches[0].at(-1);
+        const occupied=hearthPlotReservation(candidate),route=[];
+        for(let n=3;n>=0;n--){
+          const a=x+n*dx,b=z+n*dz;
+          if((n && occupied(a,b)) || isReserved(a,b))return 'protected-outlet';
+          const p=[a,bearingColumnAt(a,b).topY+1,b];
+          if(endpointConflict(world,site,p,false,reservedAt))return 'protected-endpoint';
+          route.push(p);
+        }
+        if(approaches.flat().some(p=>endpointConflict(world,site,p,false,reservedAt)))return 'protected-approach';
+        const reserved=(a,b)=>occupied(a,b)||isReserved(a,b);
+        const stock=prepareVillageRoad(world,{site,routes:[route],retainNaturalApproaches:true,reserved});
+        if(!stock?.cells.length || !stock.isCurrent() || stock.cells.some(c=>pavingProtection(world,c.at)) ||
+          !verifyPavedVillageConnections(world,[route]).ok)return 'unverified-stock-road';
+        try { pairedTheaterLinks({...input,placement:choices.get(plan.turns)},candidate,route); }catch(e){return e.message;}
+        road={route,reserved,cells:stock.cells};
+        return true;
+      },
+    });
+    const {candidate}=result;
+    if(revision()!==epoch)return {candidate:null,road:null,options};
+    tried=result.attempts;
+    metrics.poses=tried;
+    metrics.refusals??={};
+    for(const [reason,n] of Object.entries(result.refusals))if(reason!=='prior-probe')
+      metrics.refusals[reason]=(metrics.refusals[reason]??0)+n;
+    const selected=candidate && choices.get(candidate.plan.turns);
+    return {candidate,road,options,placement:selected,
+      ...(candidate && input.placements && metrics.checks<Math.min(maxChecks,targetScores) && seen.size<maxColumns && {next})};
+  }
 }
 
 export function checkTheaterSupport(world,candidate,reservedAt) {

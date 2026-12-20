@@ -121,3 +121,14 @@ contract and mounted navigation check the original entrance, foundations,
 both walking directions, and each route target; an omitted target height
 requires a unique authored floor. The retained Hearth route still refuses.
 This derives a detached candidate, not install authority or catalog credit.
+
+For a fresh single-door theater, pass the complete generated `initialRequest.source`,
+including its ordered `turnContracts`. The planner rederives each contract from the
+same frozen source. It excludes unresolved materials in `refusedTurns`. The stock
+plot survey ranks by center displacement, then Z, X and turn. It rechecks the
+rotated entrance, five-step approach and road, then stages the exact contract
+with its original support and mesh budgets. A failed draft can advance within
+the same limits while the before-image remains unchanged. Use the resulting
+`selectedContract` and pose with `ordinarySha256` in summary.json for review.
+Legacy requests retain their fixed turn. Archived fixtures retain their reviewed
+orientation. This path issues no install or site rights.

@@ -1,4 +1,5 @@
 import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
+import { resolveAuthoredPack3Asset } from '../builder-assets/pack3.mjs';
 import { biome130Block } from '../biome130-registry.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { readOriginalButcherFixtures, readOriginalMarketFixtures } from './original-trade-shop-fixtures.mjs';
@@ -52,6 +53,23 @@ export function tradeNativeMaterialOverrides(blueprint) {
   return new Map((blueprint.nativeMaterialOverrides ?? []).map(({ at, asset }) => [at.join(','), liveIds[asset]]));
 }
 
+// Rotate the assembly, never the local shape of a fixed square post. For an
+// original north-facing roof the existing authored sidecar rotates every part,
+// including collision. The free-building Pack 3 resolver stays north-only.
+export function orientedTradeShape(material, orientation, turns, variant) {
+  const yaw = (turns + orientation) % 4;
+  if (material === 'pack2:013' || (material === 'pack2:022' && orientation === 0))
+    return resolveManualFivePackAsset(material, { orientation: 0, variant });
+  if (turns && orientation === 0 && material.startsWith('pack3:')) {
+    const source = resolveManualFivePackAsset(material, { orientation, variant });
+    const rotated = resolveAuthoredPack3Asset(material, yaw);
+    requirePlacement(source.numericId === rotated.blockId, 'Trade roof identity changed');
+    if (rotated.kind === 'roof-surface')
+      return { sourcePack: 3, numericId: rotated.blockId, orientation: rotated.yaw, authoredRoof: true };
+  }
+  return resolveManualFivePackAsset(material, { orientation: yaw, variant });
+}
+
 // Adapt the pinned Builder trade fixture to the receiving native save owners.
 export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpperTradeCell }, blueprint, candidate, orient) {
   const { plan, approachFill } = candidate;
@@ -76,8 +94,8 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
       continue;
     }
     const fixture = fixtures.get(key);
-    const yaw = material === 'pack2:013' ? 0 : (plan.turns + (fixture?.orientation ?? orientation)) % 4;
     if (material.startsWith('biome130:')) {
+      const yaw = (plan.turns + (fixture?.orientation ?? orientation)) % 4;
       const block = biome130Block(material);
       requirePlacement(world.set(...at, block.blockId, yaw), 'Original regional voxel was refused');
       continue;
@@ -87,11 +105,12 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
     const variant = fixture?.variant ?? physicalVariant ?? altarVariant;
     if (!variant && material.startsWith('pack5:'))
       requirePlacement(false, 'Missing original ' + material + ' variant and clear approach at ' + key + ' for ' + (voxel.role ?? voxel.kind));
-    const shape = resolveManualFivePackAsset(material, { orientation: yaw, variant });
+    const shape = orientedTradeShape(material, fixture?.orientation ?? orientation, plan.turns, variant);
     if (altarVariant && physicalVariant === undefined)
       fixtureChoices.push({ at: local, asset: material, variant, orientation, authoredUse: voxel.role });
     if (shape.sourcePack === 2) requirePlacement(world.placePack2(...at, shape.numericId, { rotation: shape.orientation }), 'Service Pack 2 placement was refused');
-    else if (shape.sourcePack === 3) roofs.push({ at, asset: material, orientation: shape.orientation });
+    else if (shape.sourcePack === 3) roofs.push({ at, asset: material, orientation: shape.orientation,
+      ...(shape.authoredRoof && { authoredRoof: true }) });
     else if (shape.sourcePack === 1 || shape.sourcePack === 4) artisans.push({ at, asset: material, numericId: shape.numericId,
       orientation: shape.orientation, ...(shape.sourcePack === 1 && { variant: shape.variant }) });
     else {
@@ -101,7 +120,7 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
   }
   if (roofs.length) {
     requirePlacement(pack3, 'Trade roof requires its Pack 3 construction owner');
-    requireFittedConstruction(pack3.placeMany(roofs));
+    requireFittedConstruction(pack3.placeMany(roofs, { allowAuthoredRoofs: roofs.some(row => row.authoredRoof) }));
   }
   requireFittedConstruction(manual14.placeMany(artisans));
   for (const { at, material, orientation, variant } of furnishings) {

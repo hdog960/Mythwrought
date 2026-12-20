@@ -480,49 +480,65 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
 // The ordinary records are never returned as a Prestige proposal or an install token.
 async function planInitialTheater({handle,source,site,world,storage,before,current,reservedAt,blockedXZ,bounds,metrics}) {
   const {theaterInputs,surveyPairedTheater,checkTheaterSupport,verifyMountedTheater}=await import('./paired-theater-frontage.mjs');
-  const input=theaterInputs(handle,source,site);
-  const {placement,planBuildingPlacement,blueprint}=input;
-  const {candidate,road,options}=surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bounds,metrics});
-  if(!candidate)return {ok:false,state:'no-paired-theater-frontage',metrics};
-  const {plan,approaches}=candidate;
-  try {
-    checkTheaterSupport(world,candidate,reservedAt);
-    const fresh=prepareHearthVillagePlacement(()=>world,site,placement,planBuildingPlacement,candidate,options);
-    assert(fresh.ok,fresh.reason);
-    const stable=()=>current() && !fresh.checkRevision() && hash(blueprint)===source.sourceVersion &&
-      hash(placement)===source.placementContractSha256;
-    const materializer=await prepareSettlementMaterializer({world,priorSave:before,
-      survey:{site,plots:[{candidate}],isCurrent:stable},
-      catalog:{loadBlueprint:async(id,o)=>id===source.canonicalId && o.version===source.sourceVersion &&
-        o.settlement==='village'?blueprint:null}});
-    const placed=materializer.stage(storage);
-    assert(placed.ok,placed.state);
-    const {scope,record}=placed;
-    function reopen(bytes) {
-      const {stage}=openVillagePlacementStage(bytes,scope);
-      const bank=draftVillagePlacementStorage(world.seed,stage.staged);
-      const opened=openM2World(bank,planM2WorldChoice(String(world.seed)));
-      assert.equal(opened.source,'primary');
-      mountSettlementConstruction(opened.world,bank,{includePack3:true,allowCompactPack1:true});
-      assert.deepEqual(readVillagePlacementSave(bank,world.seed,{includePack3:true}),stage.staged);
-      return {bank,loaded:opened.world,stage};
+  const original=theaterInputs(handle,source,site);
+  const {planBuildingPlacement,blueprint}=original;
+  let result=surveyPairedTheater({input:original,site,world,reservedAt,blockedXZ,bounds,metrics});
+  let firstFailure;
+  while(result.candidate){
+    const {candidate,road,options,placement}=result;
+    const input={...original,placement};
+    const {plan,approaches}=candidate;
+    const contractPin=original.placements ? source.turnContracts.find(p=>p.turns===plan.turns)?.placementContractSha256 :
+      source.placementContractSha256;
+    const basis=original.placements ? {basis:'single-trade-constructor',turnBasisSha256:handle.turnBasisSha256,
+      placementContractSha256:contractPin,turns:plan.turns} : undefined;
+    const currentSource=()=>current() && hash(blueprint)===source.sourceVersion && hash(placement)===contractPin &&
+      (!basis || hash(source.turnContracts)===handle.turnBasisSha256);
+    if(!currentSource())return {ok:false,state:'changed-source-or-before',metrics};
+    try {
+      checkTheaterSupport(world,candidate,reservedAt);
+      const fresh=prepareHearthVillagePlacement(()=>world,site,placement,planBuildingPlacement,candidate,options);
+      assert(fresh.ok,fresh.reason);
+      const stable=()=>currentSource() && !fresh.checkRevision();
+      const materializer=await prepareSettlementMaterializer({world,priorSave:before,
+        survey:{site,plots:[{candidate}],isCurrent:stable},
+        catalog:{loadBlueprint:async(id,o)=>id===source.canonicalId && o.version===source.sourceVersion &&
+          o.settlement==='village'?blueprint:null}});
+      const placed=materializer.stage(storage);
+      assert(placed.ok,placed.state);
+      const {scope,record}=placed;
+      function reopen(bytes) {
+        const {stage}=openVillagePlacementStage(bytes,scope);
+        const bank=draftVillagePlacementStorage(world.seed,stage.staged);
+        const opened=openM2World(bank,planM2WorldChoice(String(world.seed)));
+        assert.equal(opened.source,'primary');
+        mountSettlementConstruction(opened.world,bank,{includePack3:true,allowCompactPack1:true});
+        assert.deepEqual(readVillagePlacementSave(bank,world.seed,{includePack3:true}),stage.staged);
+        return {bank,loaded:opened.world,stage};
+      }
+      const {bank,loaded,stage}=reopen(record);
+      assert.deepEqual(stage.before,before);
+      assert.deepEqual(stage.plots,[{canonicalId:source.canonicalId,sourceVersion:source.sourceVersion,origin:plan.origin,turns:plan.turns}]);
+      const paved=prepareVillageRoadPlacement({getWorld:()=>loaded,storage:bank,site,plots:[plan],
+        routes:[road.route],retainNaturalApproaches:true,verifyNavigation:true,retainPack3Owner:true,reserved:road.reserved});
+      assert(paved.ok,paved.state);
+      assert(consecutiveVillageRoadStages(record,paved.record,scope));
+      const final=reopen(paved.record);
+      assert.deepEqual(final.stage.road,road.cells);
+      const walks=verifyMountedTheater(final.loaded,input,candidate,road.route);
+      assert(stable() && fresh.recheck().ok,'stale theater draft');
+      return {ok:true,state:'detached-ordinary-theater',metrics,...(basis && {selectedContract:basis}),pose:{origin:plan.origin,turns:plan.turns},
+        foundationCells:plan.foundationCells,contacts:placement.foundations.length,approaches,route:road.route,
+        entrances:walks.map(w=>({door:w.entrance,forward:w.forward.ok,reverse:w.reverse.ok})),
+        ordinary:{placement:record,paving:paved.record,scope}};
+    } catch(e) {
+      const refusal={reason:e.message,pose:{origin:plan.origin,turns:plan.turns}};
+      if(!currentSource())return {ok:false,state:'changed-source-or-before',metrics};
+      firstFailure??={ok:false,state:'paired-theater-stage-refused',...refusal,metrics};
+      if(basis)(metrics.stageRefusals??=[]).push(refusal);
+      if(!basis || !result.next)break;
+      result=result.next();
     }
-    const {bank,loaded,stage}=reopen(record);
-    assert.deepEqual(stage.before,before);
-    assert.deepEqual(stage.plots,[{canonicalId:source.canonicalId,sourceVersion:source.sourceVersion,origin:plan.origin,turns:plan.turns}]);
-    const paved=prepareVillageRoadPlacement({getWorld:()=>loaded,storage:bank,site,plots:[plan],
-      routes:[road.route],retainNaturalApproaches:true,verifyNavigation:true,retainPack3Owner:true,reserved:road.reserved});
-    assert(paved.ok,paved.state);
-    assert(consecutiveVillageRoadStages(record,paved.record,scope));
-    const final=reopen(paved.record);
-    assert.deepEqual(final.stage.road,road.cells);
-    const walks=verifyMountedTheater(final.loaded,input,candidate,road.route);
-    assert(stable() && fresh.recheck().ok,'stale theater draft');
-    return {ok:true,state:'detached-ordinary-theater',metrics,pose:{origin:plan.origin,turns:plan.turns},
-      foundationCells:plan.foundationCells,contacts:placement.foundations.length,approaches,route:road.route,
-      entrances:walks.map(w=>({door:w.entrance,forward:w.forward.ok,reverse:w.reverse.ok})),
-      ordinary:{placement:record,paving:paved.record,scope}};
-  } catch(e) {
-    return {ok:false,state:'paired-theater-stage-refused',reason:e.message,pose:{origin:plan.origin,turns:plan.turns},metrics};
   }
+  return firstFailure??{ok:false,state:'no-paired-theater-frontage',metrics};
 }

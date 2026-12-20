@@ -49,12 +49,13 @@ export async function openPendingPrestigeSources(builder,production) {
     if(category==='theater' && !fixture && ordinaryClasses.includes('village')) {
       const {singleTheaterContract}=await import('./paired-theater-frontage.mjs');
       const {createTradeFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');
-      const {placement,targets}=singleTheaterContract(blueprint,original,createTradeFixtureContract);
+      const {placement,targets,turnContracts,refusedTurns}=singleTheaterContract(blueprint,original,createTradeFixtureContract);
       const contractSha256=hash(placement);
       return {report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,sourcePath:original.sourcePath,
-        sourceBlob:original.sourceBlob,contractSha256,turns:0,dimensions:placement.dimensions,contacts:placement.foundations.length,
+        sourceBlob:original.sourceBlob,contractSha256,turns:placement.orientations[0],turnContracts,refusedTurns,
+        dimensions:placement.dimensions,contacts:placement.foundations.length,
         entrance:placement.entrances[0],targets,voxels:blueprint.voxels.length,state:'pending-source-derived',
-        basis:'single-trade-constructor',initialRequest:{producer:'frozen-builder',source:{...subject,placementContractSha256:contractSha256}},
+        basis:'single-trade-constructor',initialRequest:{producer:'frozen-builder',source:{...subject,placementContractSha256:contractSha256,turnContracts}},
         receiver:'--pending-theater',requires:['prefab-receipt','site-evidence','owner-review']},
         retainedRefusal:'requires-initial-theater-receiver'};
     }
