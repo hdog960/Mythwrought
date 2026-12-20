@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { buildHearthsDoorSuccessor, createBuildingCatalog } from '../../assets/civilization/seed42/catalog-runtime.mjs';
 import { openReviewedBoundedSettlementCatalog } from '../../src/civilization/bounded-building-source.mjs';
@@ -13,11 +14,16 @@ import { mountSettlementConstruction } from '../../src/civilization/settlement-m
 import { consecutiveVillageRoadStages } from '../../src/civilization/placement-stage.mjs';
 import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { planInitialPrestigeFrontage } from './plan-initial-prestige-frontage.mjs';
+import { openPinnedBuilderSources, readPinnedBlueprint } from './pinned-builder-sources.mjs';
+import { assessIntrinsicReuse, builderIdentity } from './prefab-intrinsic-reuse.mjs';
+import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
 
 const start = performance.now();
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
-const [input, pin, output] = process.argv.slice(2);
-assert(output, 'Usage: node tools/civilization/prepare-initial-prestige.mjs REQUEST.json REQUEST_SHA256 FRESH_OUTPUT_DIR');
+const [input, pin, output, mode, builder, intrinsic, intrinsicPin, ...extra] = process.argv.slice(2);
+assert(output && !extra.length && (mode===undefined || (mode==='--pending-intrinsic' &&
+  builder && intrinsic && /^[0-9a-f]{64}$/.test(intrinsicPin))),
+  'REQUEST.json REQUEST_SHA256 FRESH_OUTPUT_DIR [--pending-intrinsic BUILDER REPORT REPORT_SHA256]');
 const bytes = await readFile(input);
 assert.equal(sha(bytes), pin);
 const { seed, before, beforeSha256, site, siteSha256, source, producer, bounds } = JSON.parse(bytes);
@@ -35,7 +41,7 @@ assert(!stock.catalog.get(source.canonicalId)?.settlements.includes(site.classif
 // The historical pack provides exact Builder source and contract only. Never inherit its site, staging or workers.
 const directory = new URL(producer + '/', assets);
 const { review } = await import(new URL('review.mjs', directory));
-const { catalog } = await openReviewedBoundedSettlementCatalog('http://localhost/source/', {
+const { catalog: archive } = await openReviewedBoundedSettlementCatalog('http://localhost/source/', {
   createBuildingCatalog, expectedScope: review.scope, expectedBuilderHead: review.builderHead,
   expectedIndexBytes: review.indexBytes, expectedIndexSha256: review.indexSha256,
   expectedApprovalBytes: review.approvalBytes, expectedApprovalSha256: review.approvalSha256,
@@ -44,6 +50,46 @@ const { catalog } = await openReviewedBoundedSettlementCatalog('http://localhost
     return new Response(gunzipSync(await readFile(new URL(name+'.gz', directory))));
   },
 });
+// A bounded pack for another class authenticates geometry only. Independently derive
+// the candidate contract from frozen Builder input, as in audit-hearth-clearing-village.
+// The single-row planner is local to this detached run and can never schedule a plot.
+async function pendingSource() {
+  const {canonicalId:id,sourceVersion:version,placementContractSha256:contractPin} = source;
+  const base = stock.catalog.get(id), prior = archive.get(id);
+  assert(base && !base.sourceVersion && !base.placement && base.settlements.length===0);
+  assert(site.classification==='village' && base.biome===site.biome && isSettlementSizeEligible('village',base.size));
+  assert(prior?.sourceVersion===version && sha(JSON.stringify(prior.placement))===contractPin);
+  const frozen = await openPinnedBuilderSources(builder);
+  const entry = frozen.inherited.get(id), original = frozen.sources.get(id);
+  assert.equal(frozen.builderHead,review.builderHead);
+  assert.equal(original?.version,version);
+  assert.deepEqual([entry.sourceVersion,entry.category,entry.biome,entry.size],[version,base.category,base.biome,base.size]);
+  assert(entry.category==='greenhouse' && id.startsWith('r1:greenhouse:'));
+  const evidence = await assessIntrinsicReuse({root:fileURLToPath(new URL('../../',import.meta.url)),
+    builder:await builderIdentity(builder),approvedBuilderHead:frozen.builderHead,
+    reportBytes:await readFile(intrinsic),reportSha256:intrinsicPin,
+    request:{canonicalId:id,sourceVersion:version,placementContractSha256:contractPin,turns:0,mode:'--selected-hearth-services'}});
+  assert.equal(evidence.decision,'reuse',JSON.stringify(evidence.reasons));
+  assert.deepEqual(evidence.row.fixtureOverrides,[]);
+  const {blueprint} = await readPinnedBlueprint(frozen.inherited,original);
+  assert.equal(sha(JSON.stringify(blueprint)),version);
+  assert.deepEqual(await archive.inspectBlueprint(id,version),blueprint);
+  const load = name=>import(pathToFileURL(resolve(builder,name)));
+  const {createHearthFixtureContract} = await load('tools/building-pool/fixture-placement-contracts.mjs');
+  const {planBuildingPlacement} = await load('src/building-pool/unified/placement.mjs');
+  const placement = createHearthFixtureContract(blueprint,{sourceVersion:version,turns:0,
+    maxFoundationCells:blueprint.placements.filter(c=>c.role==='foundation').length*4});
+  assert.deepEqual(placement,evidence.row.placement);
+  assert.equal(sha(JSON.stringify(placement)),contractPin);
+  const candidate = Object.freeze({canonicalId:id,sourceVersion:version,biome:entry.biome,size:entry.size,
+    category:entry.category,placement,settlements:Object.freeze(['village'])});
+  const exact = (key,o)=>key===id && o?.version===version && o.settlement==='village';
+  return Object.freeze({get:key=>key===id?candidate:null,
+    loadBlueprint:async(key,o)=>exact(key,o)?blueprint:null,
+    planPlacement:(key,o,ground)=>exact(key,o)&&o.turns===0 ?
+      planBuildingPlacement(placement,{origin:o.origin,turns:0},ground):null});
+}
+const catalog = mode ? await pendingSource() : archive;
 const storage = draftVillagePlacementStorage(seed, before);
 const { world, source: bank } = openM2World(storage, planM2WorldChoice(String(seed)));
 assert.equal(bank, 'primary');
@@ -56,6 +102,7 @@ const result = await planInitialPrestigeFrontage({world, storage, site, siteSha2
   }});
 assert.deepEqual(readVillagePlacementSave(storage,seed,{includePack3:true}), before);
 const { pair, ...summary } = result;
+if (mode) summary.pendingIntrinsic = {sha256:intrinsicPin,builderHead:review.builderHead,settlement:site.classification};
 await mkdir(output);
 if (pair) {
   assert(consecutiveVillageRoadStages(pair.placement, pair.paving, pair.scope));

@@ -18,6 +18,16 @@ The ranking cache is local to one unchanged world and source epoch. It retains o
 
 For an empty recess one tile behind the north edge, the selector samples real foundation contacts within the same search budget. It checks the landing separately from the first exterior step. A verified existing porch stays on the original path. A missing porch may use a natural landing or one protected support cell. An adjoining one-block tread still needs independent natural bearing, water clearance and successful stock traversal. The landing and tread share the existing earthwork budget.
 
+## Derive a pending Village contract from the frozen original
+
+A reviewed City archive can supply exact source bytes while carrying no Village grant. For a pending turn-zero R1 greenhouse whose frozen source, unmodified placement contract and current selected-service intrinsic report all agree, use the opt-in path below. The ordinary production reader must support the biome and class, the size must have positive Village weight and the exact Alpha source must still be pending.
+
+```powershell
+node tools/civilization/prepare-initial-prestige.mjs $request $requestSha $newDirectory --pending-intrinsic $builder $report $reportSha
+```
+
+Use a clean pinned Builder checkout and a current report from `qualify-original-building-families.mjs` with `--selected-hearth-services --pending`. The tool rederives the placement from the original foundations and validates the intrinsic dependency closure. It gives only the detached planner a single candidate. The historical settlement, stage, staff, and permissions are excluded. Omitting this option leaves the existing bounded-catalog path in place.
+
 ## Verify installed access
 
 Use Playwright and Chromium in a disposable local environment. Supply the current generated cache manifest SHA-256. The UI test serves only verified assets on ephemeral loopback, opens the exact pair via the isolated placement journal, and uses an initial test camera at the road. All measured travel uses stock player input. A worker or sale needs its own corresponding gameplay proof. This passive test cannot establish those functions.
@@ -37,9 +47,9 @@ Use a new output and profile per site. The same site's fresh Chromium process re
 node tools/civilization/prepare-passive-prestige-review.mjs D:/scratch/paired $independentlyCheckedIndexSha D:/scratch/review-new
 ```
 
-The supplied digest applies to the accompanying Glowglass evidence. The directory contains the current seven-check prefab manifest, its content-addressed Builder evidence under `artifacts`, and two folders `site-1` and `site-2`. Each folder includes `request.json`, the native summary as `native.json`, `pair.json`, `report.json`, `launch.json`, and the front, inside and returned PNGs. The index `inputs.json` binds the producer, Builder tree, current approval baseline, manifest hash and both sets of JSON file hashes. The screenshots are pinned by each report.
+Use the independently checked digest of `inputs.json`. The directory contains the current seven-check prefab manifest, its content-addressed Builder evidence under `artifacts`, and two folders `site-1` and `site-2`. Each folder includes `request.json`, the native summary as `native.json`, `pair.json`, `report.json`, `launch.json`, and the front, inside and returned PNGs. The index binds the producer, Builder tree, current approval baseline, manifest hash and both sets of JSON file hashes. The screenshots are pinned by each report.
 
-The reviewer checks the decorative potting greenhouse or the exact frozen Snowbud winter display. It checks every recorded approach and road point, original features, actual grounded travel through each passage, normal Save, disconnected readback, distinct seeds and fresh sessions. For Snowbud the walk must reach the rear nave and pass beside all four inactive furnishings. Each derived support cell must match the walked level and survive both placement and paving. The owner must review the role and images independently. A staged output under `pending-only` exists solely for stock catalog readback. **Never copy it to production.**
+The reviewer handles the decorative potting greenhouse, Snowbud and Thimbleglass. For Thimbleglass add `"--builder=$builder"` to recheck the shared intrinsic report against the current frozen checkout, runtime and test dependencies. Both sites must cite that exact report. The reviewer checks every recorded approach and road point, original features, actual grounded travel through each passage, normal Save, disconnected readback, distinct seeds and fresh sessions. For the two recessed displays, the walk must pass beside all four inactive furnishings and reach the rear nave or west wing. Each derived support cell must match the walked level and survive placement and paving. The owner must review the role and images independently. A staged output under `pending-only` exists solely for stock catalog readback. **Never copy it to production.**
 
 To preserve work after a first successful site, include the same manifest and just `site-1` in the index. Pass `--witness-only` as the final argument. The output contains unsigned receipts and `needs-independent-site`. This path never calls a catalog writer. Keep the original launcher, shell and input evidence pinned. Recheck all dependencies when pairing a second site. A changed launcher or cache requires separate review of earlier evidence.
 
