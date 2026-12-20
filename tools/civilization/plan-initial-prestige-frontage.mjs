@@ -1,3 +1,7 @@
+import {FourRegionWorld} from '../../src/manual-biomes/profile-world.mjs';
+import {Pack2LiveWorld} from '../../src/pack2-world.mjs';
+import {planVoxelTree,TREE_VARIANTS} from '../../src/voxel-trees.mjs';
+import {isCandidateGeologyMaterial} from '../../src/living-underworld/protected-entrance-envelope.mjs';
 import {isOpenRecess} from './open-hearth-recess.mjs';
 import assert from 'node:assert/strict';
 import { prepareHearthVillagePlacement } from '../../src/civilization/village-plot.mjs';
@@ -28,13 +32,52 @@ const inRange = (n, max) => Number.isSafeInteger(n) && n > 0 && n <= max;
 const key = (x,z) => x + ',' + z;
 const landmarks = ['court','rotunda','rotundaApproach','twinwood','canopyGate','archwood','fallenGiant'];
 
+// A legacy Desert grove can be absent in the live v120 profile. Remove only
+// its coarse XZ mask, never a voxel. Require the entire original seeded tree
+// and a positive live provenance decision for every cell, including its roots.
+function suppressedGrove(world, district, tree) {
+  try {
+    const base=world.base;
+    if (!(world instanceof Pack2LiveWorld) || !(base instanceof FourRegionWorld) ||
+        base.generationProfile?.generator!=='mythwrought-world-ascension-v120' ||
+        base.authoredTerrain || base.seed!==world.seed || district.seed!==world.seed ||
+        base.edits.size || world.edits.size || world.pack2Cells.size ||
+        world.manual14Layer.world!==world || world.manual14Layer.size() ||
+        world.pack3Runtime.size() || world.pack5Layer.snapshot().entries.length ||
+        !TREE_VARIANTS.includes(tree.variant) || !district.trees.includes(tree) ||
+        tree.blockCount!==tree.cells.length || tree.seed!==base.seed) return false;
+    const fresh=planVoxelTree({seed:base.seed,get:(...at)=>base.legacyBlockAt(...at)},
+      tree.origin[0],tree.origin[2],{variant:tree.variant,leafId:tree.leafId});
+    if (!fresh || JSON.stringify(fresh.origin)!==JSON.stringify(tree.origin) ||
+        JSON.stringify(fresh.cells)!==JSON.stringify(tree.cells)) return false;
+    for (const [x,y,z,id] of fresh.cells) {
+      const at=[x,y,z], legacy=base.legacyBlockAt(...at);
+      const dungeon=world.ownsForgottenDepthsConstructionCell?.(...at);
+      if (legacy!==BLOCK.AIR || baseBlock(x,y,z,base.seed)!==legacy || district.get(x,y,z,legacy)!==id ||
+          FourRegionWorld.prototype.suppressesOrdinaryGroveCell.call(base,x,y,z,district,id)!==true ||
+          settlementCellProtected(world,x,y,z) || world.getPack2State(x,y,z)!==null ||
+          world.manual14Layer.supportsLegacyCell(at)!==false || world.pack5Layer.supportsLegacyCell(at)!==false ||
+          (dungeon!==false && (dungeon!==undefined || world.forgottenDepthsSource))) return false;
+      const live=world.get(...at);
+      if (live!==base.naturalAndLandmarkBlock(...at) || !isCandidateGeologyMaterial(live)) return false;
+    }
+    return true;
+  } catch { return false; }
+}
+
 // Cheap conservative rejection only. A claimed district column cannot be a shortcut through an unseen crown.
-function claimedColumns(base, x0, z0, x1, z1) {
+export function claimedColumns(base, x0, z0, x1, z1, world) {
   const districts = new Set(), blocked = new Set();
   for (let z = z0; z <= z1; z++) for (let x = x0; x <= x1; x++) districts.add(base.liveDistrictAt(x,z));
   for (const district of districts) {
     if (!Array.isArray(district?.trees)) return null;
-    for (const plan of [...district.trees, ...landmarks.map(k => district[k]).filter(Boolean)]) {
+    for (const tree of district.trees) {
+      if (!Array.isArray(tree?.cells)) return null;
+      if (world && world.base===base && tree.cells.some(([a,,b])=>a>=x0&&a<=x1&&b>=z0&&b<=z1) &&
+          suppressedGrove(world,district,tree)) continue;
+      for (const [x,,z] of tree.cells) blocked.add(key(x,z));
+    }
+    for (const plan of landmarks.map(k => district[k]).filter(Boolean)) {
       if (!Array.isArray(plan.cells)) return null;
       for (const [x,,z] of plan.cells) blocked.add(key(x,z));
     }
@@ -125,7 +168,8 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   if (deepEntry && blueprint.placements.some(({at})=>at[0]===door.at[0] && at[2]<door.at[2]))
     return refuse('occupied-recess');
   const x0 = cx-Math.floor(w/2), z0 = cz-Math.floor(d/2), pad = radius+s;
-  claimed = claimedColumns(world.base,x0-pad,z0-pad-7,x0+w+pad,z0+d+pad);
+  const desertWorld=site.biome==='desert'?world:undefined;
+  claimed = claimedColumns(world.base,x0-pad,z0-pad-7,x0+w+pad,z0+d+pad,desertWorld);
   if (!claimed) return refuse('unknown-district');
   const startRanking = performance.now();
   const columns = new Map(), scores = [], deferred = [];
@@ -466,7 +510,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       attempts.push(row);
       // Include the whole Snow emitter envelope and each cell's face neighbors.
       const r=site.biome==='snow'?17:7;
-      const district=claimedColumns(world.base,x-r,z-r-1,x+w+r,z+d+r);
+      const district=claimedColumns(world.base,x-r,z-r-1,x+w+r,z+d+r,desertWorld);
       if (!district) return refuse('unknown-district');
       const outcome=previewInitialHill({world,site,source,contract,catalog,blueprint,before,beforeSha256,pose,lane,
         reservedAt:(a,b,c)=>district.has(key(a,c)) || reservedAt(a,b,c),current:()=>revision()===epoch});
