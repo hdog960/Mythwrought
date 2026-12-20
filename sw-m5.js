@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261219-alpha-prestige-hill-road-1438';
-const ASSET_RELEASE='20261219-alpha-prestige-hill-road-1438';
+const CACHE_NAME=CACHE_PREFIX+'20261219-alpha-prestige-offline-closure-1439';
+const ASSET_RELEASE='20261219-alpha-prestige-offline-closure-1439';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -1073,6 +1073,9 @@ const SOURCE_ASSETS=[
   "./src/civilization/placement-save-repair.mjs",
   "./src/civilization/placement-stage.mjs",
   "./src/civilization/village-road.mjs",
+  "./src/civilization/prestige-hill-composed.mjs",
+  "./src/civilization/prestige-hill-brush.mjs",
+  "./src/civilization/prestige-hill-route.mjs",
   "./src/civilization/village-bridge.mjs",
   "./src/civilization/site-discovery.mjs",
   "./src/civilization/road-placement.mjs",

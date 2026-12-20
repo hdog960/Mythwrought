@@ -3,9 +3,9 @@ const workerUrl=new URL(self.location.href);
 const staging=['localhost','127.0.0.1'].includes(workerUrl.hostname)&&
   workerUrl.searchParams.get('nonblock-staging')==='1';
 const CACHE_PREFIX='mythwrought-nonblock-stage-shell-';
-const STAGE_VERSION='20261219-v1438';
+const STAGE_VERSION='20261219-v1439';
 const STAGE_PREVIOUS_VERSION='20261219-v1437';
-const SITE_RELEASE='20261219-alpha-prestige-hill-road-1438';
+const SITE_RELEASE='20261219-alpha-prestige-offline-closure-1439';
 const CACHE_NAME=CACHE_PREFIX+STAGE_VERSION;
 const scopeUrl=new URL(self.registration.scope);
 const manifestUrl=new URL('./nonblock-stage-assets.json',scopeUrl).href;
