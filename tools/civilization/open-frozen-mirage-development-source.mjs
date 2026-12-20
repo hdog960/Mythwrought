@@ -13,6 +13,8 @@ const sha=x=>createHash('sha256').update(x).digest('hex');
 const base='adcdef7351e4c18a0129c50624cad4f7889e828b';
 const revision='ba93eae1ceaf75af1015d5413be95eb9414cb392';
 const id='r1:house:desert:small:005';
+const openedDevelopmentSources = new WeakSet();
+export const isOpenedMirageDevelopmentSource = source => openedDevelopmentSources.has(source);
 const files={prior:'prior-frozen-source.json.gz',revised:'revised-fireplace-omission.json.gz',
   sourceAdjunct:'source-adjunct.json',producerObjects:'builder-successor.pack'};
 const exact=(o,keys)=>o&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k));
@@ -99,10 +101,12 @@ export async function openFrozenMirageDevelopmentSource(options={}) {
     const read=createBoundedBuildingSource({schema:'mythwrought.bounded-builder-source.v1',builderHead:revision,builderTree:producer.tree,
       records:[{...source,bytes:payloadBytes.length}]},{expectedBuilderHead:revision,readBytes:async()=>payloadBytes});
     const blueprint=await read({...source,sourceSelection:'bounded'});
-    return {schema:'mythwrought.development-mirage-source-resolution.v1',grantsAuthority:false,
+    const opened=Object.freeze({schema:'mythwrought.development-mirage-source-resolution.v1',grantsAuthority:false,
       canonicalId:id,sourceVersion:source.version,previousVersion:source.previousVersion,placementContractSha256:source.placementContractSha256,
       producer,productionSelections:verified.productionSelections,counts:verified.counts,receiptReviewScope:slot,
-      authoredSiblingsUnchanged:14,adjunctSha256:verified.adjunctSha256,bundleSha256:expectedBundleSha256,blueprint};
+      authoredSiblingsUnchanged:14,adjunctSha256:verified.adjunctSha256,bundleSha256:expectedBundleSha256,blueprint});
+    openedDevelopmentSources.add(opened);
+    return opened;
   } finally {
     const target=await realpath(scratch), path=relative(parent,target);
     // Remove only this reader's freshly created immediate scratch directory.

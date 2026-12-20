@@ -1,3 +1,4 @@
+import { isOpenedMirageDevelopmentSource } from './open-frozen-mirage-development-source.mjs';
 import { describeRoadReceiverPose } from './road-pose-evidence.mjs';
 import { createHash } from 'node:crypto';
 import { createRoadArchiveAuthenticationMemo } from './road-archive-authentication-memo.mjs';
@@ -101,6 +102,11 @@ export function describeRejectedRoadApproachStep(world, threshold, approach, edg
  * charged against that bearing budget.
  * This reports candidates for existing Prestige preflight/review, with no placement authority. */
 export function rankRoadReadyParcels(input){return rankRoadReady(input,null);}
+// Explicit DEV source-only rank, not catalog membership or a runtime writer.
+export function rankPendingMirageRoadReadyParcels(input, source){
+  if(!isOpenedMirageDevelopmentSource(source))throw new TypeError('Independent opened Mirage source required');
+  return rankRoadReady(input,null,source);
+}
 // This closure shares one authenticated road archive, not a placement permit.
 // The ordinary public entry above never retains a verified archive.
 export function createScopedRoadArchiveRanker(){
@@ -108,7 +114,7 @@ export function createScopedRoadArchiveRanker(){
   return input=>rankRoadReady(input,memo);
 }
 async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,placement,paving,
-  expectedPlacementSha256,expectedPavingSha256,near,reservedAt,isCurrent=()=>true,maxSockets=12,maxPoses=36,maxResolved=3,maxColumns=1800,includeApproachStepDiagnostics=false,frontageBank=null,allowLateralSpurs=false,includePoseEvidence=false,retainedBoxes=[]},archiveMemo){
+  expectedPlacementSha256,expectedPavingSha256,near,reservedAt,isCurrent=()=>true,maxSockets=12,maxPoses=36,maxResolved=3,maxColumns=1800,includeApproachStepDiagnostics=false,frontageBank=null,allowLateralSpurs=false,includePoseEvidence=false,retainedBoxes=[]},archiveMemo,effectiveSource){
   const no=(state,detail={})=>({ok:false,state,reviewOnly:true,grantsPlacementAuthority:false,...detail});
   if(!world||!site||!near||!Array.isArray(near)||near.length!==2||!near.every(Number.isSafeInteger)||
       typeof includePoseEvidence!=='boolean'||typeof includeApproachStepDiagnostics!=='boolean'||typeof allowLateralSpurs!=='boolean'||typeof reservedAt!=='function'||typeof isCurrent!=='function'||!bounded(maxSockets,1,16)||!bounded(maxPoses,1,64)||
@@ -129,11 +135,15 @@ async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,place
   const entry=catalog?.get?.(canonicalId), contract=entry?.placement;
   if(!contract||entry.canonicalId!==canonicalId||entry.sourceVersion!==sourceVersion||entry.biome!==site.biome||
     !entry.settlements?.includes(site.classification)||!isSettlementSizeEligible(site.classification,entry.size)||
-    !allowsNewAlphaBuilding(entry)||contract.entrances?.length!==1||
+    !(effectiveSource === undefined ? allowsNewAlphaBuilding(entry) :
+      effectiveSource.canonicalId===canonicalId && effectiveSource.sourceVersion===sourceVersion &&
+      effectiveSource.grantsAuthority===false && site.biome==='desert' && site.classification==='village' &&
+      sha(JSON.stringify(contract))===effectiveSource.placementContractSha256)||contract.entrances?.length!==1||
     !contract.entrances[0].road||!facings.includes(contract.entrances[0].facing)) return no('exact-catalog-entry-required');
   if(!current())return no('stale-world');
   const blueprint=await catalog.loadBlueprint(canonicalId,{settlement:site.classification,version:sourceVersion});
-  if(!blueprint||sha(JSON.stringify(blueprint))!==sourceVersion)return no('unverified-source-payload');
+  if(!blueprint||sha(JSON.stringify(blueprint))!==sourceVersion||
+     (effectiveSource!==undefined&&sha(JSON.stringify(effectiveSource.blueprint))!==sourceVersion))return no('unverified-source-payload');
   if(!current())return no('stale-world');
   const pavers=new Set(road.map(({at:[x,,z]})=>x+','+z));
   const sockets=road.map(({at:[x,y,z]})=>({feet:[x,y+1,z],distance:Math.abs(x-near[0])+Math.abs(z-near[1])}))
