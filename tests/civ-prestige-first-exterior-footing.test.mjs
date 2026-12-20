@@ -20,7 +20,7 @@ import { createMountainV8CandidateWorld } from '../src/manual-biomes/mountain-v8
 import { openM2World, planM2WorldChoice, saveM2World } from '../src/manual-biomes/m2-runtime-bridge.mjs';
 import { BLOCK } from '../src/voxel.mjs';
 import { shortConnectorTreadLane } from '../src/civilization/settlement-hillside.mjs';
-import { deriveRetainedTwoTread } from '../src/civilization/settlement-first-exterior-footing.mjs';
+import { deriveInitialTwoTread, deriveRetainedTwoTread } from '../src/civilization/settlement-first-exterior-footing.mjs';
 import { previewSettlementEntranceCuts } from '../src/civilization/settlement-entrance-cuts.mjs';
 import { storageForVillageImage } from '../tools/civilization/village-plot-replay.mjs';
 import { at, openPlain, openPreflight, parcel, row, straight } from './helpers/prestige-road-fixture.mjs';
@@ -243,4 +243,23 @@ test('short deferred connector rejects forged paver position and reserved candid
     assert.deepEqual(cell,at); checked++; return true;
   }}),null);
   assert.equal(checked,1);
+});
+
+test('natural first road supports exactly two straight treads and preserves reservations and water', async () => {
+  const { world, request, before, snapshot } = await sharedNativeFixture();
+  const inputs = { world, view: previewSettlementEntranceCuts(world, new Set()), site: request.site,
+    approach: [[2542,13,2702], [2542,12,2701], ...approach.slice(2)], threshold: [2542,14,2703],
+    road: request.proposal.road, heading: [0,-1], cuts: new Map(), inFootprint,
+    reservedAt: request.reservedAt, knownEmptyOwners: [] };
+  const plan = patch => deriveInitialTwoTread({ ...inputs, ...patch });
+  const result = plan({});
+  assert.deepEqual(result?.rows, [{ ...exactRow, toYExclusive: 13 }, { ...exactRow, z: 2701 }]);
+  assert.deepEqual(result.approach, inputs.approach);
+  assert.equal(plan({ reservedAt: (x,y,z) => x === 2542 && y === 11 && z === 2701 || request.reservedAt(x,y,z) }), null);
+  assert.equal(plan({ road: { ...inputs.road, route: [...route.slice(0,-1), [2542,15,2695]] } }), null);
+  assert.equal(plan({ heading: [1,0] }), null);
+  const flooded = Object.create(world);
+  flooded.get = (x,y,z) => x === 2541 && y === 12 && z === 2703 ? 76 : world.get(x,y,z);
+  assert.equal(plan({ world: flooded }), null);
+  assert.equal(snapshot(), before);
 });

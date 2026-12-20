@@ -1,6 +1,6 @@
 import {matchesComposedHillJointRoad} from './prestige-hill-composed.mjs';
 import { bindReviewedHillFooting, isReviewedHillFooting } from './reviewed-hill-footing.mjs';
-import { derivePrestigeFirstExteriorFooting, deriveRetainedTwoTread, retainedFirstTreadLane } from './settlement-first-exterior-footing.mjs';
+import { derivePrestigeFirstExteriorFooting, deriveRetainedTwoTread, deriveInitialTwoTread, retainedFirstTreadLane } from './settlement-first-exterior-footing.mjs';
 import { hasExactPrestigeApproachFill, projectPrestigeApproachFill } from './prestige-approach-fill.mjs';
 import { matchesPrestigePavedRoute } from './prestige-paved-route.mjs';
 import { pavingProtection } from './prestige-road-detour.mjs';
@@ -399,10 +399,11 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
       composedHillJointRoad === undefined && (!preflight || conflicts.length === 0) &&
       !recessLanding && !groundedLane(view, approach, threshold)) {
     const lane=shortConnectorTreadLane({world,site,approach,road:deferredRoad,local,reservedAt});
-    const two=lane&&deriveRetainedTwoTread({world,view,site,approach:lane,threshold,
-      inFootprint:local,reservedAt,knownEmptyOwners,cuts});
+    const inputs={world,view,site,threshold,inFootprint:local,reservedAt,knownEmptyOwners,cuts};
+    const two=lane ? deriveRetainedTwoTread({...inputs,approach:lane}) :
+      deriveInitialTwoTread({...inputs,approach,road:deferredRoad,heading:[dx,dz]});
     const mounted=two?.approach.slice(0,approach.length);
-    // Same detour, same socket, same old endpoint; only raise exact authored treads.
+    // Preserve the exact connector and endpoint. Only the exterior treads change.
     // Stock deferred paving is rederived/verified later on the staged ground.
     if (two && groundedLane(two.view,mounted,threshold) && groundedLane(two.view,deferredRoad.route,terminal)) {
       visibleApproach=mounted;

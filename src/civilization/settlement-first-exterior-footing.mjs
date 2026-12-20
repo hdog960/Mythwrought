@@ -1,5 +1,5 @@
 import { BLOCK, collides, worldKey } from '../voxel.mjs';
-import { physicalCellY } from '../world-height.mjs';
+import { physicalCellY, PHYSICAL_MAX_Y } from '../world-height.mjs';
 import { inSettlementSiteRegion } from './settlement-entrance-cuts.mjs';
 import { readSettlementPlotBearing } from './site-discovery.mjs';
 import { inspectTerrainPreparationCell } from './terrain-preparation-protection.mjs';
@@ -56,6 +56,39 @@ export function deriveRetainedTwoTread({world,view,site,approach,threshold,inFoo
   const [x,y,z]=approach.at(-1), floor=[x,y-1,z];
   if(world.get(...floor)!==VILLAGE_ROAD_PAVING_ID||world.base?.get(...floor)!==BLOCK.AIR||
       world.getPack2State?.(...floor)?.id!==VILLAGE_ROAD_PAVING_ID)return null;
+  return projectTwoTreads({world,view,site,approach,inFootprint,reservedAt,knownEmptyOwners,cuts});
+}
+
+// A first road can end on untouched natural ground. Its approach already
+// describes the two finished steps. Derive their support from the original
+// flat grade, without granting a retained socket or accepting caller fill.
+export function deriveInitialTwoTread({world,view,site,approach,threshold,road,heading,
+  inFootprint,reservedAt,knownEmptyOwners,cuts}) {
+  if (cuts.size || approach.length < 3) return null;
+  const [first,second,third] = approach, grade = threshold[1] - 3;
+  if (first[1] !== grade + 2 || second[1] !== grade + 1 || third[1] !== grade ||
+      second[0]-first[0] !== heading[0] || second[2]-first[2] !== heading[1]) return null;
+  const [x,y,z] = road.route.at(-1);
+  const base = readSettlementPlotBearing(world,x,z,site.biome);
+  if (!base || base.water || base.topY !== y-1 ||
+      !inspectTerrainPreparationCell(world,[x,y-1,z],'cut',{reservedAt,knownEmptyOwners}).ok ||
+      [y,y+1].some(level => reservedAt(x,level,z) !== false || world.get(x,level,z) !== BLOCK.AIR)) return null;
+  for (const [a,,b] of [first,second]) {
+    if (road.route.some(([u,,v]) => u === a && v === b) ||
+        road.cells.some(({at:[u,,v]}) => u === a && v === b)) return null;
+    // Preserve the full one-column horizontal water halo, including diagonals.
+    if (!physicalCellY(grade-3)) return null;
+    for (let dx=-1; dx<=1; dx++) for (let dz=-1; dz<=1; dz++)
+      for (let level=grade-3; level<=PHYSICAL_MAX_Y; level++) {
+        const id=world.get(a+dx,level,b+dz);
+        if (!Number.isSafeInteger(id) || id === 76) return null;
+      }
+  }
+  const natural = approach.map(([a,h,b],i) => [a,i < 2 ? grade : h,b]);
+  return projectTwoTreads({world,view,site,approach:natural,inFootprint,reservedAt,knownEmptyOwners,cuts});
+}
+
+function projectTwoTreads({world,view,site,approach,inFootprint,reservedAt,knownEmptyOwners,cuts}) {
   const [a,b,c]=approach;
   if(b[0]-a[0]!==c[0]-b[0]||b[2]-a[2]!==c[2]-b[2])return null;
   const raised=approach.map(([px,feet,pz],i)=>[px,feet+(i<2?2-i:0),pz]);
