@@ -1,3 +1,4 @@
+import { MAX_CHUNK_UPLOAD_BYTES } from './gpu-recovery.mjs';
 import { combinePack3ChunkMesh, PACK3_MAX_ADDED_VERTICES_PER_CHUNK } from './builder-assets/pack3-live.mjs';
 import { PACK3_RUNTIME_EXPANDED_INPUT_LIMIT } from './builder-assets/pack3-runtime.mjs';
 import { pack3RoofInstanceBytes } from './builder-assets/pack3-roof-instancing.mjs';
@@ -35,6 +36,46 @@ export function combineTerrainVertices(base, extra) {
   combined.set(base);
   combined.set(extra, base.length);
   return combined;
+}
+
+// The surface uploader owns one VBO and one Uint16 EBO. Rebase only the
+// attributes for each draw. Cut raw input between triangle pairs so the
+// existing bitwise deduplication and primitive order remain unchanged.
+function indexSurfaceRanges(parts, suffix) {
+  const step = (MAX_INDEXED_TERRAIN_VERTICES - MAX_INDEXED_TERRAIN_VERTICES % 6) * 9;
+  let vertexCount = 0, indexCount = 0;
+  const spans = [];
+  function append(part) {
+    const plan = planIndexedTerrainFinalBuffers([part], null, bytes => {
+      if (indexCount * indexBytes + bytes > MAX_CHUNK_UPLOAD_BYTES)
+        throw new RangeError('Chunk indices exceed the safe staging budget');
+    });
+    vertexCount += plan.vertexCount;
+    indexCount += plan.indices.length;
+    if (vertexCount * vertexBytes > MAX_CHUNK_UPLOAD_BYTES)
+      throw new RangeError('Chunk geometry exceeds the safe staging budget');
+    spans.push(plan);
+  }
+  for (const part of parts)
+    for (let start = 0; start < part.length; start += step) append(part.subarray(start, start + step));
+  if (suffix) append(suffix);
+  const vertices = new Float32Array(vertexCount * 9), indices = new Uint16Array(indexCount);
+  const words = new Uint32Array(vertices.buffer);
+  const ranges = [];
+  let vertexOffset = 0, indexOffset = 0;
+  for (const span of spans) {
+    let range = ranges.at(-1);
+    if (!range || vertexOffset - range.vertexOffset + span.vertexCount > MAX_INDEXED_TERRAIN_VERTICES) {
+      range = { vertexOffset, indexOffset, count: 0 };
+      ranges.push(range);
+    }
+    span.visitVertexWords((src, start, i) => words.set(src.subarray(start, start + 9), (vertexOffset + i) * 9));
+    const base = vertexOffset - range.vertexOffset;
+    for (const value of span.indices) indices[indexOffset++] = base + value;
+    range.count += span.indices.length;
+    vertexOffset += span.vertexCount;
+  }
+  return ranges.length > 1 ? {vertices,indices,indexRanges:ranges} : {vertices,indices};
 }
 
 /** Assemble the same physical mesh for a proposed settlement and the stock renderer. */
@@ -121,6 +162,11 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
         return indexTerrainTrianglesInFinalBuffers(parts, compact, outputBytes => requireUpperStaging(retainedBytes + outputBytes));
       }
     }
+    // Only normal surface composition can submit rebased ranges. Upper, styled,
+    // instanced and indexed-fitting paths retain their stricter stage budgets.
+    if (section === 0 && reuseSurfaceSource &&
+        parts.reduce((n, part) => n + part.length, compact?.vertices.length ?? 0) > MAX_INDEXED_TERRAIN_VERTICES * 9)
+      return indexSurfaceRanges(parts, compact);
     const indexed = indexTerrainTriangles(parts);
     if (!compact) return indexed;
     const vertexOffset = indexed.vertices.length / 9;

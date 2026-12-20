@@ -1,3 +1,5 @@
+import {composeTerrainMesh} from '../src/terrain-mesh-composition.mjs';
+import {createPack3RuntimeStage} from '../src/builder-assets/pack3-runtime.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -175,3 +177,61 @@ for(const [label,options] of [['element upload fault',{failUpload:3}],['context 
   assert.equal(f.retired.length,0);
   if(!m.gl.isContextLost())assert.deepEqual(ids(m.deleted),ids(m.created));
  });
+
+test('oversized ground keeps the exact packed roof suffix and rebases all attributes through upload and draw',t=>{
+ const roof=createPack3RuntimeStage({seed:180,edits:new Map(),get:()=>0},{allowIndexed:true});
+ roof.placeMany(Array.from({length:53},(_,i)=>({at:[i%16,8,Math.floor(i/16)],asset:'pack3:026',orientation:0})));
+ const packed=roof.compactChunkMesh(0,0,0);
+ const plain=new Float32Array(65538*9);
+ const bits=new Uint32Array(plain.buffer);
+ for(let i=0;i<bits.length;i++)bits[i]=0x3f000000+i;
+ bits[1]=0x80000000;
+ const compose=(v,section=0)=>composeTerrainMesh(v,roof,empty(),null,0,0,section,null,null,{reuseSurfaceSource:true});
+ const m=mock(),f=ownerFixture(m);
+ const mesh=compose(plain);
+ assert.equal(mesh.indexRanges.length,2);
+ assert(!mesh.indices.includes(65535));
+ const uploaded=[];
+ m.gl.bufferData=(target,data)=>uploaded.push(data);
+ f.publish([{...mesh,key:'a',cx:0,cz:0,section:0,water:empty()}]);
+ const c=f.chunks.get('a');
+ assert.deepEqual(c.indexRanges,mesh.indexRanges);
+ assert.equal(terrainGpuChunkBytes(c),mesh.vertices.byteLength+mesh.indices.byteLength);
+ assert.equal(uploaded.length,2);
+ const [vertices,indices]=uploaded,words=new Uint32Array(vertices.buffer,vertices.byteOffset,vertices.length);
+ const offsets=[],draws=[];
+ let read=0;
+ const suffix=new Uint32Array(packed.vertices.buffer,packed.vertices.byteOffset,packed.vertices.length);
+ Object.assign(m.gl,{TRIANGLES:4,UNSIGNED_SHORT:5123,FLOAT:5126,
+  vertexAttribPointer(i,size,type,norm,stride,offset){
+   assert.deepEqual([size,type,norm,stride],[[3,3,2,1][i],5126,false,36]); offsets[i]=offset;
+  },
+  drawElements(mode,count,type,start){
+   assert.deepEqual([mode,count%3,type,start],[4,0,5123,read*2]);
+   const base=offsets[0];
+   assert.deepEqual(offsets,[base,base+12,base+24,base+32]);
+   draws.push([base,count,start]);
+   for(let i=0;i<count;i++,read++){
+    const stored=base/4+indices[read]*9;
+    const raw=read<plain.length/9;
+    const input=raw?bits:suffix,at=raw?read*9:packed.indices[read-plain.length/9]*9;
+    for(let j=0;j<9;j++)assert.equal(words[stored+j],input[at+j]);
+   }
+  }});
+ const drawStart=source.indexOf('      const terrainPointers='),drawEnd=source.indexOf('      const drawInstancedRoof=',drawStart);
+ assert.ok(drawStart>=0&&drawEnd>drawStart);
+ const draw=Function('gl','atPos','atColor','atUv','atMat',source.slice(drawStart,drawEnd)+'\nreturn drawTerrainBuffer;')(m.gl,0,1,2,3);
+ draw(c.buffer,c.count,c.indexBuffer,c.indexCount,c.indexRanges);
+ assert.equal(read,plain.length/9+packed.indices.length);
+ assert.equal(draws.length,2);
+ assert.equal(compose(plain.subarray(0,9*6)).indexRanges,undefined);
+ const upper=compose(plain,1);
+ assert.equal(upper.indexRanges,undefined);
+ assert.throws(()=>admitUpperGpuBatch(new Map(),[{...upper,key:'sky:0,0,0',section:1,water:empty()}]),/budget/);
+ const suffixOnly=compose(plain.subarray(0,65535*9));
+ assert.equal(suffixOnly.indexRanges.length,2);
+ assert.equal(suffixOnly.indexRanges[1].vertexOffset,65535);
+ assert.deepEqual(suffixOnly.indices.subarray(65535),packed.indices);
+ assert.throws(()=>compose(new Float32Array(240000*9).map((_,i)=>i)),/staging budget/);
+ t.diagnostic(JSON.stringify({stored:vertices.length/9,submitted:read,bytes:terrainGpuChunkBytes(c),draws}));
+});

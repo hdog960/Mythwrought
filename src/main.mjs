@@ -5298,7 +5298,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(chunk.styledOpaque)deleteIndexedTerrainStyle(gl,chunk.styledOpaque);
   }
   // Both buffers stage before publishing; on failure neither can leak.
-  function uploadPack2Chunk({vertices,indices,packedOpaque:packed,roofInstances,indexedRoofSelectors,styledOpaque:styled,manualVertices=0,manualInstances=0},water,section=0){
+  function uploadPack2Chunk({vertices,indices,indexRanges,packedOpaque:packed,roofInstances,indexedRoofSelectors,styledOpaque:styled,manualVertices=0,manualInstances=0},water,section=0){
     let buffer=null,waterBuffer=null,waterIndexBuffer=null,indexBuffer=null,packedOpaque=null,instancedRoof=null,styledOpaque=null;
     // The indexed transparent stream keeps water first and every authored transparent triangle in order.
     const waterVertices=transparentStreamVertices(water),waterIndices=isIndexedTransparentStream(water)?water.indices:null;
@@ -5314,7 +5314,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         packedOpaque.bounds=veilreachUploadedBounds(packed.vertices,8);
       }
       if(roofInstances)instancedRoof=uploadPack3RoofInstances(gl,roofGpuForUpload(),roofInstances,indices.byteLength,traceMeasure,indexedRoofSelectors);
-      const result={buffer,count:vertices.length/9,indexBuffer,indexCount:indexBuffer?indices.length:0,waterBuffer,waterCount:waterVertices.length/9,
+      const result={buffer,count:vertices.length/9,indexBuffer,indexCount:indexBuffer?indices.length:0,indexRanges,waterBuffer,waterCount:waterVertices.length/9,
         waterIndexBuffer,waterIndexCount:waterIndices?.length??0,packedOpaque,instancedRoof,styledOpaque,manualVertices,manualInstances,
         visualBounds:section>0||world.base?.upperSourceProfile?veilreachUploadedBounds(styled?.positions??vertices,styled?3:9):null,
         waterVisualBounds:world.base?.upperSourceProfile?veilreachUploadedBounds(waterVertices):null};
@@ -5400,7 +5400,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       throw error;
     }
     for(const item of ready)chunks.set(item.key,{x:item.cx,z:item.cz,section:item.section,
-      buffer:item.buffer,count:item.count,indexBuffer:item.indexBuffer,indexCount:item.indexCount,
+      buffer:item.buffer,count:item.count,indexBuffer:item.indexBuffer,indexCount:item.indexCount,indexRanges:item.indexRanges,
       packedOpaque:item.packedOpaque,instancedRoof:item.instancedRoof,styledOpaque:item.styledOpaque,manualVertices:item.manualVertices,manualInstances:item.manualInstances,
       waterBuffer:item.waterBuffer,waterCount:item.waterCount,waterIndexBuffer:item.waterIndexBuffer,waterIndexCount:item.waterIndexCount,
       visualBounds:item.visualBounds,waterVisualBounds:item.waterVisualBounds});
@@ -6654,12 +6654,24 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const terrainAttributes={atPos,atColor,atUv,atMat};
       const nearbyIslandStats=nearbyIslandTerrain.stats();
       const visibleIslandExtras=[];
-      const drawTerrainBuffer=(buffer,count,indexBuffer,indexCount)=>{
+      const terrainPointers=offset=>{
+        gl.vertexAttribPointer(atPos,3,gl.FLOAT,false,36,offset);
+        gl.vertexAttribPointer(atColor,3,gl.FLOAT,false,36,offset+12);
+        gl.vertexAttribPointer(atUv,2,gl.FLOAT,false,36,offset+24);
+        gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,36,offset+32);
+      };
+      const drawTerrainBuffer=(buffer,count,indexBuffer,indexCount,indexRanges)=>{
         gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
-        gl.vertexAttribPointer(atPos,3,gl.FLOAT,false,36,0);
-        gl.vertexAttribPointer(atColor,3,gl.FLOAT,false,36,12);
-        gl.vertexAttribPointer(atUv,2,gl.FLOAT,false,36,24);
-        gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,36,32);
+        if(indexRanges){
+          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indexBuffer);
+          for(const range of indexRanges){
+            terrainPointers(range.vertexOffset*36);
+            gl.drawElements(gl.TRIANGLES,range.count,gl.UNSIGNED_SHORT,range.indexOffset*2);
+          }
+          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);
+          return;
+        }
+        terrainPointers(0);
         if(indexBuffer){
           gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indexBuffer);
           gl.drawElements(gl.TRIANGLES,indexCount,gl.UNSIGNED_SHORT,0);
@@ -6700,7 +6712,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const instancedVisible=instanced&&(!upperPlanes||!veilreachOutsideSideFrustum(upperPlanes,instanced.bounds));
         if(primaryVisible){
           if(styled)drawStyledTerrain(styled);
-          else drawTerrainBuffer(c.buffer,c.count,c.indexBuffer,c.indexCount);
+          else drawTerrainBuffer(c.buffer,c.count,c.indexBuffer,c.indexCount,c.indexRanges);
           if(loopback&&(c.indexBuffer||styled))pack3IndexedDraws++;
         }
         if(instancedVisible)drawInstancedRoof(instanced);
