@@ -144,15 +144,23 @@ test('automatic turn and shift retain original roof, posts and east route',{skip
     removeItem:k=>bank.delete(k)},{includePack3:true,allowCompactPack1:true});
   // Width 29, depth 25. A protected strip bars the starting center at every
   // turn. The next dry pocket is one column east and has a single outlet.
-  function scout(sealed){
-    const blockedXZ=(x,z)=>x<=69 || (sealed && x===103 && Math.abs(z+381)<=1);
+  function scout(sealed,full=false){
+    const blockedXZ=(x,z)=>(full && x===82 && z===-381) || x<=69 || (sealed && x===103 && Math.abs(z+381)<=1);
     const metrics={checks:0,columns:0,bearingRequests:0};
     const args={input,site,world,metrics,blockedXZ,reservedAt:(x,_y,z)=>blockedXZ(x,z),
       bounds:{radius:1,maxChecks:2,targetScores:2,maxColumns:1200}};
     return {...surveyPairedTheater(args),metrics};
   }
   const setupMs=performance.now()-start;
+  // Same roster and footprint. One central reservation overlaps all 36
+  // possible rotated rectangles. Removing it still leaves a narrow east exit.
+  const full=scout(false,true);
+  assert.equal(full.candidate,null);
+  assert.equal(full.metrics.footprintSpace.excludedBeforeSurvey,36);
+  assert.deepEqual([full.metrics.poses,full.metrics.columns,full.metrics.bearingRequests],[0,0,0]);
   const {candidate,placement,road,options,metrics,next}=scout(false);
+  assert.deepEqual(metrics.footprintSpace.afterStatic,{0:0,1:3,2:0,3:3});
+  assert.equal(metrics.footprintSpace.excludedBeforeSurvey,undefined);
   assert(candidate,JSON.stringify(metrics));
   const {plan}=candidate;
   assert.deepEqual([plan.origin,plan.turns],[[71,10,-395],1]);

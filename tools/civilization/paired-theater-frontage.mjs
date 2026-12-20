@@ -219,7 +219,7 @@ export function theaterFootprintMask(placement,center,radius,blockedXZ) {
   }
   if(blockedXZ)for(let z=z0-s;z<z0+size-1+d+s;z++)
     for(let x=x0-s;x<x0+size-1+w+s;x++)if(blockedXZ(x,z)===true)exclude(x,z);
-  return {exclude,refuses:(x,z,t)=>t===turns && x>=x0 && x<x0+size && z>=z0 && z<z0+size &&
+  return {exclude,remaining:()=>mask.length-mask.reduce((n,v)=>n+v,0),refuses:(x,z,t)=>t===turns && x>=x0 && x<x0+size && z>=z0 && z<z0+size &&
     mask[(z-z0)*size+x-x0]===1};
 }
 
@@ -249,6 +249,10 @@ export function surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bound
       outlets.set(turns,Array.from({length:8},(_,i)=>[a+(i+1)*dx,b+(i+1)*dz]));
     }
   }
+  // One exact mask per allowed turn, before bearing reads and before stock
+  // sorts translations. A clear bit is only an upper bound on available space.
+  const room=()=>Object.fromEntries([...masks].map(([turn,mask])=>[turn,mask.remaining()]));
+  const space=metrics.footprintSpace={afterStatic:room(),deniedColumns:{noBearing:0,water:0,ownerOrBuffer:0}};
   const decisions=new Map();
   metrics.maskRefusals=0;
   metrics.reservationReads=0;
@@ -275,11 +279,22 @@ export function surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bound
     if(seen.has(k)){
       metrics.reservationReads++;
       decisions.set(k,denied);
-      if(denied)for(const mask of masks.values())mask.exclude(x,z);
+      if(denied){
+        const column=seen.get(k);
+        // A null stock bearing can also mean protected terrain or a collision.
+        // Never describe it as an occupied building or cache an exhausted budget.
+        space.deniedColumns[!column?'noBearing':column.water?'water':'ownerOrBuffer']++;
+        for(const mask of masks.values())mask.exclude(x,z);
+      }
     }
     return denied;
   }
   const options={tradeApproach,supportApproach,isReserved};
+  if(revision()===epoch && Object.values(space.afterStatic).every(n=>n===0)){
+    space.excludedBeforeSurvey=(2*radius+1)**2*masks.size;
+    metrics.poses=0;
+    return {candidate:null,road:null,options};
+  }
   const place=(_,pose,terrain)=>planBuildingPlacement(choices.get(pose.turns),pose,terrain);
   let tried=0;
   return next();
@@ -321,6 +336,7 @@ export function surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bound
     });
     const {candidate}=result;
     if(revision()!==epoch)return {candidate:null,road:null,options};
+    space.afterObservedColumns=room();
     tried=result.attempts;
     metrics.poses=tried;
     metrics.refusals??={};
