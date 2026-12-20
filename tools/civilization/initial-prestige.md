@@ -111,3 +111,13 @@ before-image, plan, approaches and stage pins. Include the launcher hash and exp
 asset manifest before play. Add the original session, report and raw photos after play.
 A second site needs its own evidence. A dual-entry building requires both approaches,
 and a job requires its own actual stock action. Use the appropriate family verifier.
+
+### One authored elevated theater entrance
+
+Use `--prepare-pending` for an exact frozen R2 theater with a single north-edge
+Y2 door and no archived fixture. Use its `initialRequest` source fields with an
+independently pinned ordinary Village request and `--pending-theater`. The stock
+contract and mounted navigation check the original entrance, foundations,
+both walking directions, and each route target; an omitted target height
+requires a unique authored floor. The retained Hearth route still refuses.
+This derives a detached candidate, not install authority or catalog credit.

@@ -51,6 +51,18 @@ export async function openPendingPrestigeSources(builder,production) {
     assert.deepEqual([registered.category,registered.biome,registered.size,entry.sourceVersion],[category,biome,size,sourceVersion]);
     const eligibleClasses=classes.filter(c=>isSettlementSizeEligible(c,size));
     const ordinaryClasses=eligibleClasses.filter(classification=>production.acceptsSite({biome,classification}));
+    if(category==='theater' && !fixture && ordinaryClasses.includes('village')) {
+      const {singleTheaterContract}=await import('./paired-theater-frontage.mjs');
+      const {createTradeFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');
+      const {placement,targets}=singleTheaterContract(blueprint,original,createTradeFixtureContract);
+      const contractSha256=hash(placement);
+      return {report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,sourcePath:original.sourcePath,
+        sourceBlob:original.sourceBlob,contractSha256,turns:0,dimensions:placement.dimensions,contacts:placement.foundations.length,
+        entrance:placement.entrances[0],targets,voxels:blueprint.voxels.length,state:'pending-source-derived',
+        basis:'single-trade-constructor',initialRequest:{producer:'frozen-builder',source:{...subject,placementContractSha256:contractSha256}},
+        receiver:'--pending-theater',requires:['prefab-receipt','site-evidence','owner-review']},
+        retainedRefusal:'requires-initial-theater-receiver'};
+    }
     const portals=blueprint.portals?.filter(p=>p.from==='outside');
     if(!Array.isArray(blueprint.placements) || !Array.isArray(blueprint.walkable) || portals?.length!==1 ||
       portals[0].passable!==true || portals[0].at[2]!==1)

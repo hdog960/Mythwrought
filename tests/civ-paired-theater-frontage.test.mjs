@@ -12,6 +12,8 @@ import { prepareVillageRoad, paveVillageRoad } from '../src/civilization/village
 import { openPendingTheater, theaterInputs, surveyPairedTheater, pairedTheaterLinks, verifyMountedTheater } from '../tools/civilization/paired-theater-frontage.mjs';
 
 for (const [canonicalId,sourceVersion,placementContractSha256,turns,origin,contacts,doors] of [
+  ['r2:theater:enchanted-forest:medium:01','4dcfbda9320fd0748b1cbb1c9b23fa728d40bc828a661b8e48d6b356cfdb0a13',
+    'dffc30800730e6aa7634c58391b9bc299ad2fa51ce98f1a6bbee5a2478772fe1',0,[70,10,-395],725,[[84,12,-395]]],
   ['r2:theater:enchanted-forest:medium:02','f16ad70dcd049ba5d861dc7690da544ab7fb965c6abab60d07926bbf45544772',
     '5242a31f28a86994f723f8729c7f876f20f567222948afe531bbdb6e1fa91461',1,[70,10,-395],915,[[104,12,-376],[104,12,-375]]],
   ['r2:theater:temperate:small:02','201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b',
@@ -65,19 +67,25 @@ for (const [canonicalId,sourceVersion,placementContractSha256,turns,origin,conta
   const projectionSha256=createHash('sha256').update(JSON.stringify([candidate,outlet])).digest('hex');
   assert.deepEqual(candidate.plan.entrances.map(e=>e.at),doors);
   assert.equal(candidate.plan.foundationCells,contacts);
-  const [a,h,b]=candidate.approaches[0].at(-1),[cx,,cz]=candidate.approaches[1].at(-1);
+  const [a,h,b]=candidate.approaches[0].at(-1),[cx,,cz]=candidate.approaches.at(-1).at(-1);
   assert.equal(survey({...options,isReserved:(u,v)=>u===cx&&v===cz}).candidate,null);
   assert(prepareHearthVillagePlacement(()=>world,site,placement,planBuildingPlacement,candidate,options).ok);
-  const road=[3,2,1,0].map(n=>[a+(turns===1?n:0),h,b+(turns===2?n:0)]);
+  const road=[3,2,1,0].map(n=>[a+(turns===1?n:0),h,b+(turns===2?n:turns===0?-n:0)]);
   assert.deepEqual(outlet.route,road);
-  assert.throws(()=>pairedTheaterLinks(input,{...candidate,approaches:[candidate.approaches[0]]},road));
-  assert.throws(()=>pairedTheaterLinks(input,{...candidate,plan:{...candidate.plan,turns:0}},road));
-  assert.equal(pairedTheaterLinks(input,candidate,road).length,2);
+  assert.throws(()=>pairedTheaterLinks(input,{...candidate,approaches:candidate.approaches.slice(0,-1)},road));
+  assert.throws(()=>pairedTheaterLinks(input,{...candidate,plan:{...candidate.plan,turns:(turns+1)%4}},road));
+  assert.equal(pairedTheaterLinks(input,candidate,road).length,doors.length);
   placeVillageTrade(world,layers,blueprint,candidate,orient);
   const paving=prepareVillageRoad(world,{site,routes:[road],retainNaturalApproaches:true,reserved:()=>false});
   assert(paving?.isCurrent() && paveVillageRoad(world,paving.cells));
   const result=verifyMountedTheater(world,input,candidate,road);
-  const [px,py,pz]=doors[1];
+  if(turns===0){
+    assert.equal(blueprint.voxels.length,2988);
+    assert.equal(input.targets.length,7);
+    assert(input.targets.every(t=>t.y===2));
+    assert.throws(()=>pairedTheaterLinks(input,{...candidate,approaches:[...candidate.approaches,...candidate.approaches]},road));
+  }
+  const [px,py,pz]=doors.at(-1);
   const foot=candidate.plan.foundation[0];
   assert(world.set(foot.x,foot.fromY,foot.z,BLOCK.AIR));
   assert.throws(()=>verifyMountedTheater(world,input,candidate,road),/support/);
@@ -85,7 +93,7 @@ for (const [canonicalId,sourceVersion,placementContractSha256,turns,origin,conta
   assert(world.updatePack2State(px,py,pz,{...world.getPack2State(px,py,pz),open:false}));
   assert.throws(()=>verifyMountedTheater(world,input,candidate,road),/door/);
   t.diagnostic(JSON.stringify({turns,contacts,doors,projectionSha256,surveyMs,surveyOwnerCalls,counters,pavers:paving.cells.length,readMs:Math.round(ready-start),
-    outlet:road,world:base.generationProfile.generator,navigation:input.expectedNavigation,totalMs:Math.round(performance.now()-start),walks:result.map(r=>[r.forward.ok,r.reverse.ok])}));
+    outlet:road,world:base.generationProfile.generator,targets:input.targets?.length,navigation:input.expectedNavigation,totalMs:Math.round(performance.now()-start),walks:result.map(r=>[r.forward.ok,r.reverse.ok])}));
 });
 
 test('static and learned exclusions match the full rotated setback at each edge', async () => {

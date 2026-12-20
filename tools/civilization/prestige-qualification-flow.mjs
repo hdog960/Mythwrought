@@ -224,7 +224,7 @@ export async function runQualificationFlow({root,work,validateOnly=false}) {
       }
       derived=await pending.inspect(id);
       record.pendingSource=derived.report;
-      if(!derived.forScreen){record.site={state:'refused',reason:derived.report.reason};continue;}
+      if(!derived.forScreen){record.site={state:'refused',reason:derived.retainedRefusal??derived.report.reason};continue;}
       const target=originalSettlementBuildingCount(road.site);
       record.pendingSource.retained={plots:stage.plots.length,target:target??null,
         ordinaryRosterFull:target===undefined?null:stage.plots.length>=target};

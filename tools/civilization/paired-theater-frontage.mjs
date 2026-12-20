@@ -16,7 +16,7 @@ import { readSettlementPlotBearing } from '../../src/civilization/site-discovery
 import { pins } from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
 import { requireNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
-import { tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
+import { readOriginalTradeRouteTargets, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { inspectWalkableSettlementEntrance, verifyPavedVillageConnections } from '../../src/civilization/village-connection.mjs';
 import { openPinnedBuilderSources, authenticatePinnedBlueprint } from './pinned-builder-sources.mjs';
 
@@ -25,6 +25,28 @@ const digest = obj => hash(JSON.stringify(obj));
 const facing = ['north','east','south','west'];
 const directions = [[0,-1],[1,0],[0,1],[-1,0]];
 const sources = new WeakMap();
+
+// No archived fixture: derive only the original north edge at turn zero. Like
+// the standard pending constructor, budget at most the stock four cells/contact.
+// Returns geometry, never a fixture, recovered site, or placement authority.
+export function singleTheaterContract(blueprint,original,createTradeFixtureContract) {
+  assert.equal(blueprint.category,'theater');
+  const doors=blueprint.openings.filter(o=>o.type==='entrance');
+  assert(doors.length===1 && doors[0].doorSymbol==='pack2:020' && doors[0].y===2 &&
+    doors[0].z===0 && doors[0].clearHeightCells>=2,'expected a single authored Y2 north edge door');
+  assert(!blueprint.nativeMaterialOverrides?.length && blueprint.voxels.length===original.placements);
+  const contacts=blueprint.voxels.filter(v=>v.kind==='foundation').length;
+  const placement=createTradeFixtureContract(blueprint,{sourceVersion:original.version,turns:0,
+    maxFoundationCells:contacts*4});
+  assert.deepEqual(placement.dimensions,original.dimensions);
+  assert(blueprint.routeTargets?.length,'missing original route targets');
+  const targets=readOriginalTradeRouteTargets(blueprint);
+  for(const v of blueprint.voxels) {
+    if(v.material.startsWith('pack5:'))assert(v.physicalVariant,'missing physical variant');
+    resolveManualFivePackAsset(v.material,{orientation:v.material==='pack2:013'?0:v.orientation??0,variant:v.physicalVariant});
+  }
+  return {placement,targets};
+}
 
 // Read the fixture separately. A provisional original's production placement is deliberately null.
 export async function openPendingTheater(builder, source) {
@@ -40,15 +62,24 @@ export async function openPendingTheater(builder, source) {
   assert.equal(blueprint.category,entry.category);
   assert.equal(blueprint.biome,entry.biome);
   assert.equal(entry.sourceVersion,version);
-  assert.equal(fixture.sourceVersion,version);
-  assert.equal(fixture.canonicalId,id);
   assert(isSettlementSizeEligible('village',entry.size));
-  const {testedSite:prior,placement} = fixture;
-  assert.equal(digest(placement),placementContractSha256);
   const load = name => import(pathToFileURL(resolve(builder,name)));
   const {createTradeFixtureContract} = await load('tools/building-pool/fixture-placement-contracts.mjs');
   const {planBuildingPlacement} = await load('src/building-pool/unified/placement.mjs');
   const {traceTradeNavigation} = await load('tools/building-pool/trace-trade-navigation.mjs');
+  if(!fixture) {
+    assert.equal(frozen.git('rev-parse',frozen.builderHead+':'+original.sourcePath),original.sourceBlob);
+    const {placement,targets}=singleTheaterContract(blueprint,original,createTradeFixtureContract);
+    assert.equal(digest(placement),placementContractSha256);
+    const handle=Object.freeze({canonicalId:id,sourceVersion:version,placementContractSha256,turns:0,
+      biome:entry.biome,size:entry.size,sourceBlob:original.sourceBlob,targets:targets.length});
+    sources.set(handle,{entry,placement,blueprint,planBuildingPlacement,traceTradeNavigation,targets});
+    return handle;
+  }
+  assert.equal(fixture.sourceVersion,version);
+  assert.equal(fixture.canonicalId,id);
+  const {testedSite:prior,placement} = fixture;
+  assert.equal(digest(placement),placementContractSha256);
   assert.deepEqual(createTradeFixtureContract(blueprint,{sourceVersion:version,turns:prior.turns,
     maxFoundationCells:placement.maxFoundationCells}),placement);
   const raw = await readFile(resolve(builder,'docs/building-pool/unified',prior.evidence));
@@ -83,7 +114,7 @@ export function theaterInputs(handle, source, site) {
   return {...data,tradeApproach:true,supportApproach:site.biome==='enchanted-forest'};
 }
 
-// Both five-step lanes start ONE cell beyond their trade doors. Only the first tip joins the road.
+// All five-step lanes start ONE cell beyond their trade doors. Only the first tip joins the road.
 // The second tip must be reachable across the one shared edge at the same end of that road.
 export function pairedTheaterLinks(input, candidate, road) {
   const {blueprint,placement} = input, {plan,approaches} = candidate;
@@ -92,7 +123,8 @@ export function pairedTheaterLinks(input, candidate, road) {
   assert.equal(plan.sourceVersion,placement.sourceVersion);
   assert.equal(plan.canonicalId,placement.canonicalId);
   assert.deepEqual(plan.entrances,placement.entrances.map(d=>({at:orient(d.at),facing:facing[plan.turns],road:true})));
-  assert.equal(approaches.length,2);
+  assert.equal(approaches.length,placement.entrances.length);
+  assert.equal(approaches.length,blueprint.openings.filter(o=>o.type==='entrance').length);
   assert(road.length>=2);
   assert.deepEqual(road.at(-1),approaches[0].at(-1));
   const [dx,dz] = directions[plan.turns];
@@ -130,9 +162,19 @@ export function verifyMountedTheater(world,input,candidate,road) {
     }
     return check;
   });
-  assert.deepEqual(checks[0].roadStart,checks[1].roadStart);
-  const navigation = input.traceTradeNavigation(input.blueprint,point=>!collides(world,...placedAt(point,0)));
-  assert.equal(navigation.reachedPositions,input.expectedNavigation);
+  for(const check of checks.slice(1))assert.deepEqual(checks[0].roadStart,check.roadStart);
+  // Older trade originals omit target Y. Only a unique clear authored floor can supply it.
+  const targets=readOriginalTradeRouteTargets(input.blueprint);
+  const navigation=input.traceTradeNavigation({...input.blueprint,routeTargets:targets},
+    point=>!collides(world,...placedAt(point,0)));
+  if(input.expectedNavigation!==undefined)assert.equal(navigation.reachedPositions,input.expectedNavigation);
+  else {
+    assert.deepEqual(targets,input.targets);
+    for(const {x,y,z,name} of targets){
+      const [u,h,v]=placedAt([x+.5,y,z+.5],0);
+      assert(collides(world,u,h-.002,v),'unsupported theater target '+name);
+    }
+  }
   return checks;
 }
 
