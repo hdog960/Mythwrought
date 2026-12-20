@@ -70,7 +70,7 @@ export async function openPendingPrestigeSources(builder,production) {
         retainedRefusal:'requires-initial-theater-receiver'};
     }
     const portals=blueprint.portals?.filter(p=>p.from==='outside');
-    const deep=!fixture && category==='greenhouse' && isOpenRecess(blueprint);
+    const deep=!fixture && isOpenRecess(blueprint);
     if(!Array.isArray(blueprint.placements) || !Array.isArray(blueprint.walkable) || portals?.length!==1 ||
       portals[0].passable!==true || (portals[0].at[2]!==1&&!deep))
       return {report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,state:'refused',

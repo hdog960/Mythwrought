@@ -105,3 +105,31 @@ test('Copperdate 013 replays only its 835 native fixture variants without admiss
   assert.throws(()=>forScreen({...report.candidate,sourceVersion:'0'.repeat(64)},request),/stale/);
   assert.throws(()=>forScreen({...report.candidate,contractSha256:'0'.repeat(64)},request),/stale/);
 });
+
+test('Hoarcurve derives only its verified open recess from the frozen source',{skip:!builder},async()=>{
+  const id='r1:stable:snow:small:002';
+  const bytes=await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-14/original-hoarcurve-snow-02-v1234-native-alignment.json.gz',import.meta.url));
+  assert.equal(sha(bytes),'44307c55f92c359b2c1ffbf8295b007e41a4105196404c44b1c0872a5105b9c7');
+  const prior=JSON.parse(gunzipSync(bytes)).results.find(r=>r.canonicalId===id);
+  const production=await openOrdinaryDesertProduction({assets:new URL('http://localhost/'),
+    fetcher:async path=>new Response(await readFile(new URL(new URL(path).pathname.slice(1),assets)))});
+  const {report,forScreen,mounted}=await (await openPendingPrestigeSources(builder,production)).inspect(id);
+  assert.equal(report.state,'pending-source-derived',report.reason);
+  assert.equal(report.basis,'open-recess-intrinsic');
+  assert.equal(report.sourceVersion,prior.sourceVersion);
+  assert.equal(report.contractSha256,sha(JSON.stringify(prior.placement)));
+  const village={classification:'village',biome:'snow'};
+  const view=forScreen(report.candidate,village);
+  assert.deepEqual(view.get(id).placement,prior.placement);
+  assert.throws(()=>forScreen({...report.candidate,sourceVersion:'0'.repeat(64)},village),/stale/);
+  assert.equal(view.planPlacement(id,{version:prior.sourceVersion,settlement:'village',turns:1}),null);
+  assert.throws(()=>forScreen({...report.candidate,contractSha256:'0'.repeat(64)},village),/stale/);
+  assert.deepEqual([report.grantsPlacementAuthority,report.admitted,production.catalog.get(id).placement],[false,false,null]);
+
+  const {isOpenRecess}=await import('../tools/civilization/open-hearth-recess.mjs');
+  const b=mounted.original;
+  assert.equal(isOpenRecess(b),true);
+  assert.equal(isOpenRecess({...b,placements:[...b.placements,{at:[19,2,1]}]}),false);
+  assert.equal(isOpenRecess({...b,placements:b.placements.filter(p=>p.at.join()!=='19,0,2')}),false);
+  assert.equal(isOpenRecess({...b,portals:b.portals.map(p=>({...p,passable:false}))}),false);
+});
