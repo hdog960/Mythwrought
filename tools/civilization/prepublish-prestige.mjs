@@ -15,6 +15,7 @@ import {openVillagePlacementStage,consecutiveVillageRoadStages} from '../../src/
 import {buildReviewedHearthOverlay} from '../../src/civilization/reviewed-hearth-overlay.mjs';
 import {buildHearthsDoorSuccessor} from '../../assets/civilization/seed42/catalog-runtime.mjs';
 import {resolvePack2BuilderAsset} from '../../src/builder-assets/pack2.mjs';
+import {continuationAuditSchema,inspectInstalledContinuation} from './inspect-installed-prestige-continuation.mjs';
 import {requireNewAlphaBuilding} from '../../src/civilization/alpha-building-scope.mjs';
 
 const sha=b=>createHash('sha256').update(b).digest('hex'), hash=o=>sha(JSON.stringify(o));
@@ -89,7 +90,7 @@ function checkStage(image,mounted,origin){
     assert.deepEqual(table.get(a.join()),[...a,c.asset,rotation,c.variant]);
   }
 }
-function installed(receipt,artifact,entry,mounted,launch,seen){
+export function inspectInstalledPrestigeEvidence(receipt,artifact,entry,mounted,launch,seen,stockLauncher){
   const {scope:s,evidence:e}=receipt, pair=JSON.parse(artifact(e.bearing.artifactSha256));
   const {scope,placement,paving,planBytes}=pair,plan=JSON.parse(planBytes);
   const r=JSON.parse(artifact(e.gameplay.artifactSha256)),origin=s.origin;
@@ -121,9 +122,23 @@ function installed(receipt,artifact,entry,mounted,launch,seen){
   assert.deepEqual(r.cold.roads,b.road.map(c=>c.at.join(',')));
   assert.deepEqual(r.cold.blocks,b.road.map(()=>71));
   assert(r.ok&&r.settingsSave==='World edits verified and saved'&&r.originClosed==='ECONNREFUSED');
-  assert.deepEqual(r.errors,[]);assert(r.mounted.walk.forward.ok&&r.mounted.walk.reverse.ok);
+  assert.deepEqual(r.errors,[]);
+  const audit=JSON.parse(artifact(launch));
+  let walk;
+  if(audit.schema===continuationAuditSchema){
+    assert.equal(entry.role,'passive-public-access','continuation does not prove specialized role');
+    assert.deepEqual(mounted.doors,[],'continuation does not prove operable doors');
+    const {walk:priorWalk}=inspectInstalledContinuation(audit,r,artifact,{
+      stockLauncher,reportPin:e.gameplay.artifactSha256,sealPin:s.runtimeDependenciesSha256,overlayPin:hash(mounted),
+    });
+    walk=priorWalk;
+    for(const key of ['originalReport','navigation','custody']){
+      const digest=pin(audit[key]);assert(!seen.has(digest));seen.add(digest);
+    }
+  }else walk=r.mounted.walk;
+  assert(walk.forward.ok&&walk.reverse.ok);
   const covers=([x,y,z])=>r.route.some(([a,h,b])=>Math.floor(a)===x&&Math.floor(b)===z&&Math.abs(h-y)<.18);
-  assert(plan.road.route.every(covers)&&plan.approaches.flat().every(covers)&&covers(r.mounted.walk.entrance.at));
+  assert(plan.road.route.every(covers)&&plan.approaches.flat().every(covers)&&covers(walk.entrance.at));
   for(const [trip,points] of [[r.inward,r.route],[r.outward,r.route.toReversed()]]){
     assert.deepEqual(trip.completed.map(c=>c.point),points);
     for(const {point:[x,y,z],reached:p} of trip.completed)assert(p.onGround&&p.creative===false&&p.seed===s.seed&&
@@ -136,7 +151,7 @@ function installed(receipt,artifact,entry,mounted,launch,seen){
   }
   const {keys,hits}=r.ownerCoverage;
   assert(keys.length&&hits.every(h=>h.count>=4));assert.deepEqual(hits.map(h=>h.key).sort(),keys);
-  const audit=JSON.parse(artifact(launch));
+  if(audit.schema===continuationAuditSchema)return {report:r,launcher:stockLauncher};
   assert.equal(audit.reportSha256,e.gameplay.artifactSha256);
   const [warm,cold]=audit.sessions;
   assert.equal(audit.sessions.length,2);assert.match(warm.visits[0],/^http:\/\/127\.0\.0\.1:\d+\/preboot$/);
@@ -278,7 +293,7 @@ export async function prepare({indexFile,indexPin,control=false}){
   for(const row of spec.sites){
     const bytes=data(row),site=JSON.parse(bytes);
     assert.deepEqual(site.subject,subject);
-    const {report:r,launcher:tested}=installed(site,artifact,entry,mounted,row.launch,seen);
+    const {report:r,launcher:tested}=inspectInstalledPrestigeEvidence(site,artifact,entry,mounted,row.launch,seen,launcher);
     assert.equal(site.scope.runtimeDependenciesSha256,row.seal);
     if(!control){assert.equal(row.seal,seal,'stale installed seal');assert.equal(tested,launcher,'changed launcher')}
     if(native.nativeAccess.beacon){

@@ -28,3 +28,11 @@ node --test tests/prepublish-prestige.dev.test.mjs
 ```
 
 Readback requires one new decision, an unchanged prefix of the previous admissions, unchanged other fixture maps, the expected source and receipt references, matching class restrictions, and the stock reader's exact door and static-placement digests. Keep the existing owner gates and final remote readback. A review packet has zero catalog credit.
+
+## Resumed passive installed evidence
+
+The owner reviewer may pin the explicit `mythwrought.prestige-installed-continuation-evidence.v1` launch reference for one exact passive site with no operable doors. The reference points to the untouched earlier stock report, the later installed report, their exact placement and route, the copied profile custody, and separate offline navigation and cache evidence. A failed earlier visual record remains a failure; it supplies only the exact mounted geometry and route relationship. The later bounded stationary visual, real travel in both directions, ordinary Settings Save, and independent stopped-origin recovery must each pass. Do not merge reports into a synthetic stock report or recycle evidence across sites. The existing single-run path and substantive receipt checks are unchanged.
+
+The reference supplies evidence only. It cannot open a one-site policy, authorize an unusual approach or terrain adjustment, or grant catalog or settlement approval. This release changes only developer-side prepublish tooling, not the browser launcher, runtime, or registry.
+
+Independent frozen-1468 controls: Snowbud source `8d236275eadd1806e2bf26b5ec3f353c0e900ebde3e54871329a5e0f2155c1cd`, Glazestead v120 seed `2131249359[1,-2]`, pair `3825ed1b547abb385c250b4dde49596a27638a1253cfd4afa46e848ebaa4122d`, continuation archive `66883b210312e5a65b98b2e2f1a5a16575ead525a50433d86fdcf99130e72a30`. The unchanged stock boundary accepted both linked artifacts for this site. Rehashed mutations affecting prior refusal, profile independence, refused origin, cache membership, or target order were rejected. Additional boundary controls rejected a different role, raw navigation in place of the explicit reference, and the original failed report presented alone. Snowbud is not admitted by this tooling change.
