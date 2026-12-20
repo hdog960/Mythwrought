@@ -40,7 +40,7 @@ test('an oversized original-material trade section refuses before the detached s
   let published = false;
   assert.throws(() => materializer.stage(storage, () => { published = true; }), error =>
     error instanceof SettlementLayoutRefusal && error.sectionKey === 'sky:0,0,0' &&
-    error.message === 'Upper mesh exceeds original staging budget');
+    error.message === 'Upper mesh exceeds raw staging budget');
   assert.equal(published, false);
   assert.deepEqual(readVillagePlacementSave(storage, seed), before);
 });
