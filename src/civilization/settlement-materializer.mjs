@@ -11,7 +11,7 @@ import { openM2World, planM2WorldChoice, saveM2World } from '../manual-biomes/m2
 import { pack2WaterSectionVertices } from '../pack2-integration.mjs';
 import { createPack5LiveAdapter } from '../pack5-integration/live-adapter.mjs';
 import { PACK5_BUILDER_MAX_INSTANCES, PACK5_FIRED_BRICK } from '../pack5-integration/construction-layer.mjs';
-import { combineTerrainVertices, composeTerrainMesh } from '../terrain-mesh-composition.mjs';
+import { combineTerrainVertices, composeTerrainMesh, prepareOwnedUpperSource } from '../terrain-mesh-composition.mjs';
 import { BLOCK, CHUNK_SIZE, chunkCoord, meshChunk, worldKey } from '../voxel.mjs';
 import { physicalCellY, runtimeMeshKey, runtimeSectionForY } from '../world-height.mjs';
 import { UpperTerrainBudgetExceeded, validateUpperSectionGeometry } from '../world-height-budget.mjs';
@@ -276,11 +276,16 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
           const rows = manual14.layer.entriesInSection(cx, cz, section);
           if (!rows.some(row => row.sourcePack === 1) || !rows.some(row => row.sourcePack === 4)) continue;
         }
-        const fittings = meshManual14Chunk(manual14.layer, cx, cz, section);
+        let original;
+        const fittings = meshManual14Chunk(manual14.layer, cx, cz, section, { beforeUpperOpaque(count) {
+          if ((expandedManual14Store || upperFurnitureOwners.has(key) || upperTradeOwners.has(key)) &&
+              !pack3?.runtime.chunkNeedsIndex(cx, cz, section))
+            original = prepareOwnedUpperSource(meshChunk(world, cx, cz, section), count);
+        } });
         if (!upper && !indexedRoofCandidate && !fittings.indexedOpaque) continue;
         if (upper && !indexedRoofCandidate && !expandedManual14Store && !fittings.packedOpaque && !fittings.indexedOpaque && !fittings.indexedTransparent &&
             !upperFurnitureOwners.has(key) && !upperTradeOwners.has(key)) continue;
-        const original = meshChunk(world, cx, cz, section);
+        original ??= meshChunk(world, cx, cz, section);
         const { vertices, indices, roofInstances, indexedRoofSelectors, styledOpaque } = composeTerrainMesh(original, pack3?.runtime, fittings.opaque,
           upper ? pack5.layer.upperMesh(key) : null, cx, cz, section, fittings.packedOpaque, fittings.indexedOpaque, { reuseSurfaceSource: true });
         // The stock uploader also validates surface sections with a roof strip.

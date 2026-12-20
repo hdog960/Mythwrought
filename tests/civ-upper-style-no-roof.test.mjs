@@ -81,3 +81,37 @@ test('packed upper suffix is charged once when the encoder reads it by reference
  for(const [i,j] of packed.indices.entries())
    assert.equal(style.positions[3*mesh.indices[original.length/9+i]],saved[9*j]);
 });
+
+import { prepareOwnedUpperSource } from '../src/terrain-mesh-composition.mjs';
+
+test('plain upper fittings reuse owned terrain before allocation and preserve every ordered vertex word',()=>{
+ // Two independent sizes observed in the same Mountain section group. Synthetic attributes.
+ for(const [n,m] of [[40716,3744],[52104,10428]]){
+  const raw=triangles(n/3), fittings=triangles(m/3);
+  for(const part of [raw,fittings])for(let i=0;i<part.length;i+=9){
+   part[i]+=Math.floor(i/54)*2;
+   part[i+2]=-0;
+   part[i+8]=part===raw?4:19;
+  }
+  const expected=new Uint32Array((n+m)*9);
+  expected.set(new Uint32Array(raw.buffer));
+  expected.set(new Uint32Array(fittings.buffer),raw.length);
+  const compose=(source,allow=true)=>composeTerrainMesh(source,null,fittings,null,0,0,1,null,null,{reuseSurfaceSource:allow});
+  assert.throws(()=>compose(raw,false),/staging budget/);
+  const prefix=prepareOwnedUpperSource(raw,m);
+  assert.equal(raw.byteLength===0,n===52104);
+  const mesh=compose(prefix), style=mesh.styledOpaque;
+  assert.equal(mesh.indexedUpperFittings,true);
+  assert.equal(style.positions.buffer,(prefix.vertices??prefix).buffer);
+  assert.equal(style.indices.length,n+m);
+  const positions=new Uint32Array(style.positions.buffer), texels=new Uint32Array(style.texels.buffer);
+  for(const [i,j] of style.indices.entries())for(let k=0;k<9;k++)
+   assert.equal(k<3?positions[3*j+k]:texels[style.styleIds[j]*8+k-3],expected[9*i+k]);
+  assert.deepEqual(new Uint32Array(fittings.buffer),expected.subarray(n*9));
+  assert.equal(validateUpperSectionGeometry(mesh.vertices,new Float32Array(),mesh.indices,null,null,false,style),style.geometryBytes);
+  assert.throws(()=>validateUpperSectionGeometry(mesh.vertices,new Float32Array(9*24576),mesh.indices,null,null,false,style),/864 KiB/);
+ }
+ const tooLarge=triangles(20000);
+ assert.throws(()=>prepareOwnedUpperSource(tooLarge,500),/staging budget/);
+ assert.equal(tooLarge.byteLength,2160000);
+});

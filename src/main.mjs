@@ -53,7 +53,7 @@ import {settlementClassForSite,settlementLandmarkId} from './civilization/settle
 import {enableOrdinarySettlementSlot, readOrdinarySettlementIndex, describeOrdinarySettlementLocation,
   storeOrdinarySettlementLocation, verifyOrdinarySettlementLocation, recoverOrdinarySettlementPlacement} from './civilization/ordinary-settlement-index.mjs';
 import {PHYSICAL_MAX_Y,runtimeSectionForY,runtimeSectionBounds,runtimeMeshKey,runtimeEditSections,physicalBodyRegions,upperOccupancyRevision,upperOccupancy} from './world-height.mjs';
-import {planHeightStream} from './world-height-stream.mjs';
+import {planHeightStream,surfaceTurnExchange} from './world-height-stream.mjs';
 import {UPPER_SECTION_BYTES,UPPER_STAGE_BYTES,admitUpperGpuBatch,upperGpuStats,validateUpperSectionGeometry,createUpperBatchBuilder,terrainGpuChunkBytes} from './world-height-budget.mjs';
 import {DEFAULT_WORLD_SEED,SELECTED_SEED_KEY,LEGACY_WORLD_KEY,worldSeedFromText,worldSlotKey} from './seeds.mjs';
 import {SKY_VERTEX_SHADER,SKY_FRAGMENT_SHADER,refineTwilightShader} from './sky.mjs';
@@ -110,7 +110,7 @@ import {createLiveMobRenderer} from './mobs/live-render.mjs';
 import {getSpecies} from './mobs/species.mjs';
 import {ForegroundFrameDriver,MeshFrameCadence} from './foreground.mjs';
 import {GpuUploadRetry,uploadChunkBuffer,uploadChunkIndexBuffer,uploadPackedOpaqueTerrain,drawPackedOpaqueTerrain} from './gpu-recovery.mjs';
-import {combineTerrainVertices,composeTerrainMesh} from './terrain-mesh-composition.mjs';
+import {combineTerrainVertices,composeTerrainMesh,prepareOwnedUpperSource} from './terrain-mesh-composition.mjs';
 import {composeIndexedTransparentStream,isIndexedTransparentStream,transparentStreamBytes,transparentStreamVertices} from './indexed-transparent-stream.mjs';
 import {buildEconomyTerrain,buildGpuPipeline,linkedProgram} from './gpu-pipeline.mjs';
 import {deleteIndexedTerrainStyle,drawIndexedTerrainStyle,indexedTerrainStyleVertex,uploadIndexedTerrainStyle} from './indexed-terrain-style-gpu.mjs';
@@ -5336,11 +5336,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   let editMeshBatches=0;
   let lastEditMeshKeys=[];
-  function manual14AtChunk(cx,cz,section){
+  function manual14AtChunk(cx,cz,section,beforeUpperOpaque){
     const key=runtimeMeshKey(cx,cz,section);
     if(section>0&&!manual14.layer.upperOccupied(key))return {opaque:new Float32Array(),transparent:new Float32Array(),vertices:0,instances:0};
     if(manual14MeshCache.has(key))return manual14MeshCache.get(key);
-    const meshes=meshManual14Chunk(manual14.layer,cx,cz,section);
+    const meshes=meshManual14Chunk(manual14.layer,cx,cz,section,{beforeUpperOpaque});
     if(section<=0){
       if(manual14MeshCache.size>=30)manual14MeshCache.delete(manual14MeshCache.keys().next().value);
       manual14MeshCache.set(key,meshes);
@@ -5349,7 +5349,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   function finishPlayableMesh(original,cx,cz,section,upperPack5Override){
     const key=runtimeMeshKey(cx,cz,section);
-    const fittings=manual14AtChunk(cx,cz,section);
+    const fittings=manual14AtChunk(cx,cz,section,count=>{
+      if(!pack3.runtime.chunkNeedsIndex(cx,cz,section))original=prepareOwnedUpperSource(original,count);
+    });
     const upper=section>0?(upperPack5Override??world.pack5Layer?.upperMesh?.(key)):null;
     return {...composeTerrainMesh(original,pack3.runtime,fittings.opaque,upper,cx,cz,section,fittings.packedOpaque,fittings.indexedOpaque,{reuseSurfaceSource:true}),
       packedOpaque:fittings.packedOpaque,indexedManual14:Boolean(fittings.indexedOpaque),
@@ -5365,6 +5367,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   function* prepareNearbyIslandMesh(cx,cz,section){
     const original=yield*prepareChunkMesh(world,cx,cz,section);
     const mesh=finishPlayableMesh(original,cx,cz,section);
+    if(mesh.styledOpaque)throw Error('Nearby terrain requires an ordinary vertex stream');
     return {...mesh,water:meshPlayableWater(cx,cz,section,mesh)};
   }
   function meshPlayableWater(cx,cz,section,mesh){
@@ -6065,8 +6068,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     uploadInstancedRoof:(instances,indexBytes,indexedRoofSelectors)=>uploadPack3RoofInstances(gl,roofGpuForUpload(),instances,indexBytes,traceMeasure,indexedRoofSelectors)
   });
   let veilreachStreamStats=null;
-  function stream(){return traceMeasure?traceMeasure('stream',streamOriginal):streamOriginal();}
-  function streamOriginal(){
+  const surfaceCandidates=[];
+  function stream(planes){return traceMeasure?traceMeasure('stream',()=>streamOriginal(planes)):streamOriginal(planes);}
+  function streamOriginal(planes){
     if(temporal?.invalidated.size){
       for(const [key,chunk] of chunks){
         if(temporal.invalidated.has(name(chunk.x,chunk.z)))
@@ -6100,7 +6104,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const legacy=visibleSections.flatMap(section=>
         chunkWindow(player.x,player.z,sectionChunkRadius(section,visibleSections[0]))
           .map(c=>({...c,section})));
-      const basePlan=planHeightStream(world,player,legacy);
+      surfaceCandidates.length=0;
+      const basePlan=planHeightStream(world,player,legacy,surfaceCandidates);
       const desired=bufferedSky?planVeilreachFlightStream(world,player,basePlan,bodyKeys,lookahead,chunks,islandRangeProbes):basePlan;
       wanted=new Set(desired.map(c=>runtimeMeshKey(c.cx,c.cz,c.section)));
       gpuRetry.keepOnly(wanted);
@@ -6115,6 +6120,17 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const k=runtimeMeshKey(c.cx,c.cz,c.section);
         if(!chunks.has(k)&&!pending.has(k))
           pending.set(k,[c.cx,c.cz,c.section]);
+      }
+    }else if(surfaceCandidates.length&&!pending.size){
+      const swap=surfaceTurnExchange(surfaceCandidates,planes,player,chunks);
+      if(swap){
+        // Normal surface eviction before allocation. Keep the same mesh cadence,
+        // retry, validation and upload paths; never stage a ninth GPU owner.
+        const {retire,next}=swap;
+        deleteChunkBuffers(chunks.get(retire));chunks.delete(retire);
+        wanted.delete(retire);wanted.add(next.key);
+        gpuRetry.keepOnly(wanted);
+        pending.set(next.key,[next.cx,next.cz,next.section]);
       }
     }
     for(const k of pending.keys())if(!wanted.has(k))pending.delete(k);
@@ -6156,7 +6172,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         }
         for(const key of retiring){
           const old=chunks.get(key);
-          if(!nearbyIslandTerrain.retain(key,old))deleteChunkBuffers(old);
+          if(old.styledOpaque||!nearbyIslandTerrain.retain(key,old))deleteChunkBuffers(old);
           chunks.delete(key);
         }
         if(bufferedSky){
@@ -6185,7 +6201,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
     if(frame%45===0&&(!bufferedSky||!pending.size))for(const [k,c] of chunks){
       if(!wanted.has(k)){
-        if(!nearbyIslandTerrain.retain(k,c))deleteChunkBuffers(c);
+        if(c.styledOpaque||!nearbyIslandTerrain.retain(k,c))deleteChunkBuffers(c);
         chunks.delete(k);
       }
     }
@@ -6567,7 +6583,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         canvas.dataset.skyS5EventTypes=String(S5_EVENT_CONTRACT.kinds);
       }
       const terrainStart=performance.now();
-      stream();
+      const upperPlanes=world.base?.upperSourceProfile?veilreachSideFrustum(veilreachProductionVP(veilreachCamera)):null;
+      stream(upperPlanes);
       nearbyIslandTerrain.step(world,player,veilreachCamera,chunks,prepareNearbyIslandMesh,terrainStart);
       mobEnvironment=atmosphere;
       if(help.hidden&&!exploration.isOpen()&&mobSession&&mobRenderer&&
@@ -6645,9 +6662,6 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }
       canvas.dataset.manual14MeshVertices=String(manual14ResidentVerts);
       canvas.dataset.manual14VisibleInstances=String(manual14ResidentInstances);
-      // Draw-only rejection of actual uploaded upper geometry. Physical
-      // residency, collision, masks, edits and retirement remain untouched.
-      const upperPlanes=world.base?.upperSourceProfile?veilreachSideFrustum(veilreachProductionVP(veilreachCamera)):null;
       let upperCulled=0,upperCulledVertices=0,upperDrawnVertices=0,groundCulled=0,groundCulledVertices=0;
       let pack3IndexedDraws=0,packedOpaqueDraws=0,instancedRoofDraws=0;
       const visibleIslandOwners=loopback?[]:null;
@@ -6721,7 +6735,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           packedOpaqueDraws++;
         }
         if(c.section>0){
-          const drawn=(primaryVisible?c.count:0)+(packedVisible?packed.vertexCount:0)+(instancedVisible?instanced.vertexCount:0);
+          const drawn=(primaryVisible?(styled?.vertexCount??c.count):0)+(packedVisible?packed.vertexCount:0)+(instancedVisible?instanced.vertexCount:0);
           upperDrawnVertices+=drawn;
           upperCulledVertices+=residentVertexCount(c)-drawn;
           if(drawn)visibleIslandOwners?.push(key);

@@ -266,7 +266,7 @@ function sectionGeometry(entries,maxVertices,allowCompactPack1,section){
  return geometryAtBudget(entries,maxVertices,allowCompactPack1,section,MANUAL14_PACKED_INPUTS_PER_CHUNK,legacySectionVertices,true);
 }
 
-export function meshManual14Chunk(layer,cx,cz,section=0,{maxVertices=MANUAL14_VERTICES_PER_CHUNK}={}){
+export function meshManual14Chunk(layer,cx,cz,section=0,{maxVertices=MANUAL14_VERTICES_PER_CHUNK,beforeUpperOpaque}={}){
  if(!layer||typeof layer.entries!=='function'||![cx,cz,section,maxVertices].every(Number.isInteger)||
    maxVertices<0||maxVertices>MANUAL14_VERTICES_PER_CHUNK)
   throw TypeError('Invalid manual1/4 chunk mesh request');
@@ -277,6 +277,10 @@ export function meshManual14Chunk(layer,cx,cz,section=0,{maxVertices=MANUAL14_VE
  const compiled=sectionGeometry(entries,maxVertices,layer.allowCompactPack1===true,section);
  if(compiled.vertices>maxVertices)throw RangeError('Manual 1/4 chunk exceeds bounded iPhone triangle budget');
  const indexedSection=compiled.packed??compiled.indexedOpaque??compiled.indexedTransparent;
+ if(section>0&&!indexedSection&&beforeUpperOpaque){
+  const count=compiled.parts.reduce((n,part)=>n+part.opaque.length/9,0)-(compiled.contacts?.vertices??0);
+  if(count)beforeUpperOpaque(count);
+ }
  let draw;
  if(indexedSection){
   const {indexed,inputs,vertices:count}=indexedSection;

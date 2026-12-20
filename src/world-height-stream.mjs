@@ -1,5 +1,6 @@
 // Renderer-owned bounded selection. No voxel reads or GPU allocation.
 import {runtimeSectionForY,runtimeMeshKey,runtimeSectionBounds,upperOccupancy,UPPER_SECTION_COUNT,physicalBodyRegions} from './world-height.mjs';
+import {veilreachOutsideSideFrustum as outside} from './veilreach/native-volume-frustum.mjs';
 import {UPPER_GPU_OWNERS} from './world-height-budget.mjs';
 import {isWorldAscensionGenerator} from './environment-ground.mjs';
 import {limitCompositionDepthWindow} from './world-ascension/depth-residency.mjs';
@@ -32,7 +33,7 @@ function constructionAtSurface(world){
  return c=>cache.occupied.has(runtimeMeshKey(c.cx,c.cz,0))||
    world.manual14Layer.entriesInSection(c.cx,c.cz,0).length>0;
 }
-export function planHeightStream(world,player,legacy){
+export function planHeightStream(world,player,legacy,surfaceCandidates){
  const {x,feet,z}=player;
  const base=world.base??world;
  const active=runtimeSectionForY(feet)??0,cx=Math.floor(x/16),cz=Math.floor(z/16);
@@ -98,6 +99,38 @@ export function planHeightStream(world,player,legacy){
    }
   }
  }
+ // Retain only the existing near-first shortlist at an overflowing surface.
+ // A camera turn must not rerun terrain discovery or reorder the ground/body window.
+ if(surfaceCandidates&&!natural&&occupiedCount===UPPER_GPU_OWNERS){
+  for(const c of upper){
+   if(c.section!==1||c.required||!c.occupied)continue;
+   const key=runtimeMeshKey(c.cx,c.cz,c.section);
+   if(!upperOccupancy(world,key,{natural:false}))continue;
+   const {minY,maxY}=runtimeSectionBounds(c.section),x=16*c.cx,z=16*c.cz;
+   surfaceCandidates.push({...c,key,bounds:[x,minY,z,x+16,maxY+1,z+16],
+    padded:[x-1,minY-1,z-1,x+17,maxY+2,z+17]});
+  }
+  if(surfaceCandidates.every(c=>keys.has(c.key)))surfaceCandidates.length=0;
+ }
  for(const c of ground)insert(c);
  return chosen;
+}
+
+// Only lend a slot when the entire section (with one cell of hysteresis) AND
+// all uploaded geometry are out of view. An unknown bound protects that owner.
+// A retired candidate cannot request itself back in the same view.
+export function surfaceTurnExchange(candidates,planes,player,chunks){
+ if(!planes||!player.onGround||Math.hypot(player.vX,player.vZ)>.001)return null;
+ const next=candidates.find(c=>!chunks.has(c.key)&&!outside(planes,c.bounds));
+ if(!next)return null;
+ for(let i=candidates.length-1;i>=0;i--){
+  const c=candidates[i],gpu=chunks.get(c.key);
+  if(!gpu||!outside(planes,c.padded))continue;
+  if((gpu.count||gpu.styledOpaque)&&!outside(planes,gpu.visualBounds)||
+     gpu.waterCount&&!outside(planes,gpu.waterVisualBounds)||
+     gpu.packedOpaque&&!outside(planes,gpu.packedOpaque.bounds)||
+     gpu.instancedRoof&&!outside(planes,gpu.instancedRoof.bounds))continue;
+  return {retire:c.key,next};
+ }
+ return null;
 }
