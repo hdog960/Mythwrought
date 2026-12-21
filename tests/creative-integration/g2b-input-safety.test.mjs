@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createG2ControlState,enterG2ControlOwnership,dispatchG2Control,
  readG2ControlIntent,clearG2Controls,releaseG2ControlOwnership}
  from '../../src/creative-integration/g2-control-state.mjs';
-const src=readFileSync(new URL('../../src/main.mjs',import.meta.url),'utf8');
+const src=readFileSync(new URL('../../src/main.mjs',import.meta.url),'utf8').replaceAll('\r\n','\n');
 const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
 const css=readFileSync(new URL('../../styles.css',import.meta.url),'utf8');
 test('G2B preserves original two-thumb MOVE and LOOK pads and world minimap',()=>{
