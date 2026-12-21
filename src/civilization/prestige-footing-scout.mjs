@@ -1,3 +1,4 @@
+import { maxBuildingConnectorSteps } from './prestige-road-detour.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { observeGroveGround } from './terrain-preparation-protection.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
@@ -31,19 +32,39 @@ function orientedDoor(contract, turns) {
   return { dx, dy: ly, dz, facing: facings[(facings.indexOf(facing) + turns) % 4] };
 }
 
-// Only an original's explicit exterior notches can be considered. Removing
-// authored columns from the set also covers upper overhangs and fixture cells.
+// Inside the footprint only explicit exterior notches are eligible. Outside,
+// keep the one-cell setback occupied by leaves only if no legal connector
+// could reach it. Rotation preserves the cardinal distance from the door.
 function exteriorNotches(contract, bp) {
   const [w,h,d] = contract.dimensions;
   const design = bp?.architecturalIdentity;
+  const notches = design?.exteriorNotches === undefined ? [] : design.exteriorNotches;
   if (bp?.schema !== 'mythwrought.building-pool.roadmap-1.v1' || bp.id !== contract.canonicalId ||
       bp.biome !== 'temperate' || bp.footprint?.width !== w || bp.footprint.height !== h || bp.footprint.depth !== d ||
-      !Array.isArray(design?.exteriorNotches) || !design.exteriorNotches.length || design.outdoorCourtyard ||
+      !design || !Array.isArray(notches) || design.outdoorCourtyard ||
       !bp.placements?.length || !bp.walkable?.length || !Array.isArray(bp.footprintReservations) ||
       !Array.isArray(bp.rooms) || !Array.isArray(bp.portals) || contract.entrances.length !== 1) return null;
   const empty = new Set();
   const mark = ([x,,z]) => empty.delete(x + ',' + z);
-  for (const rect of design.exteriorNotches) {
+  const entry = contract.entrances[0];
+  const outside = bp.portals.filter(p => p.from === 'outside');
+  if (contract.setbacks === 1 && entry.road === true && outside.length === 1 &&
+      (design.sourceWings === undefined || Array.isArray(design.sourceWings)) &&
+      outside[0].passable === true && outside[0].at?.join() === entry.at.join()) {
+    const [ex,,ez] = entry.at;
+    const consider = (a,b) => {
+      if (Math.abs(a-ex)+Math.abs(b-ez) > maxBuildingConnectorSteps) empty.add(a+','+b);
+    };
+    for (let a=-1;a<=w;a++) { consider(a,-1); consider(a,d); }
+    for (let b=0;b<d;b++) { consider(-1,b); consider(w,b); }
+    for (const wing of design.sourceWings ?? []) {
+      if (!Array.isArray(wing?.r) || wing.r.length !== 4 || !wing.r.every(Number.isSafeInteger)) return null;
+      const [l,t,r,b] = wing.r;
+      if (l<0 || t<0 || r>=w || b>=d || l>r || t>b) return null;
+    }
+  }
+  if (!notches.length && !empty.size) return null;
+  for (const rect of notches) {
     if (rect.length !== 4 || !rect.every(Number.isSafeInteger)) return null;
     const [l,t,r,b] = rect;
     if (l < 0 || t < 0 || r >= w || b >= d || r < l || b < t) return null;
@@ -82,6 +103,13 @@ function poseColumns(memo, world, contract, empty, options, origin, turns) {
     return rows.get(key);
   }
   return { column, read:(px,pz)=>column(px,pz).bearing,
+    // Only for the generated tree index. Never subtract a reservation
+    // from the real plot, construction, paver or saved-owner readers.
+    preservedSetback(px,pz) {
+      const a=px-x, b=pz-z;
+      return (a<0 || b<0 || a>=(turns%2?d:w) || b>=(turns%2?w:d)) &&
+        memo.current() && !!column(px,pz).bearing?.leaves?.length && rows.has(px+','+pz);
+    },
     clearance(cache) {
       return { clear:()=>cache.clear(), isColumnClear(px,pz,bottom,top) {
         const leaves = rows.get(px+','+pz)?.bearing?.leaves;

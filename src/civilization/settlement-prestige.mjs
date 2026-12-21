@@ -53,6 +53,8 @@ export async function preparePrestigeSettlement({ world, storage, site, catalog,
   }
 
   const prepared = prepareHillsideReceiver({ world, site, catalog, blueprint, canonicalId, pose: proposal.pose,
+    ...((proposal.temperateTreeAt !== undefined || proposal.temperateTreeContacts !== undefined) && {
+      temperateTreeAt: proposal.temperateTreeAt, temperateTreeContacts: proposal.temperateTreeContacts, treeBefore: before }),
     approach: proposal.approach, deferredRoad: proposal.road, reservedAt, prestige: true, pavedRoute, approachFill: proposal.approachFill,
     ...(reviewedHillFooting !== undefined && { reviewedHillFooting, hillFootingStorage: storage }),
     ...(composedHillJointRoad!==undefined&&{composedHillJointRoad,raisedBeforeSha256:proposal.beforeSha256}),
@@ -71,6 +73,7 @@ export async function preparePrestigeSettlement({ world, storage, site, catalog,
     original: { canonicalId, sourceVersion }, pose: { origin: candidate.plan.origin, turns: candidate.plan.turns },
     approaches: candidate.approaches, volumeSha256: await sha(bytes(terrain.volume)),
     volumeCells: terrain.volume.length, cuts: terrain.cuts, foundation: terrain.foundation,
+    ...(terrain.temperateTree && { temperateTree: terrain.temperateTree }),
     road: proposal.road ?? null,
     ...(reviewedHillFooting !== undefined && { reviewedHillFootingStamp: reviewedHillFootingStamp(reviewedHillFooting) }),
     ...(prepared.sharedYardEdge && { sharedYardEdge: prepared.sharedYardEdge }),

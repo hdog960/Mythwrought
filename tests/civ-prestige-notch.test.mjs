@@ -91,3 +91,29 @@ test('the normal road screen keeps the same pose mask with diagnostics on and of
   assert.deepEqual(screenRoadFooting({...request,memo:memo(),pavers:new Set([x+','+z])}),
     {reason:'plot-reserved',at:[x,z]});
 });
+
+test('only untouched setback leaves beyond every legal connector can be observed',()=>{
+  function control(distance,change=()=>{}) {
+    const f=fixture(),{contract:c,blueprint:b}=f;
+    c.dimensions[0]=52; c.setbacks=1;
+    c.entrances[0].at=[distance-1,1,0];
+    b.footprint.width=52;
+    b.portals=[{at:[...c.entrances[0].at],from:'outside',passable:true}];
+    b.architecturalIdentity={};
+    change(f);
+    return f.memo().forPose?.([x+1,8,z],0)?.preservedSetback(x,z)??false;
+  }
+  assert.ok(control(51));
+  assert.equal(control(50),false);
+  for(const change of [
+    ({options:o})=>o.reservedAt=()=>true,
+    ({district:d,tree})=>d.archwood=tree,
+    ({district:d,tree})=>d.trees.push(tree),
+    ({world:w})=>w.edits.set(worldKey(x,12,z),7),
+    ({world:w})=>w.getPack2State=(a,y,b)=>a===x-1&&b===z-1&&y===6?{id:76}:null,
+    ({blueprint:b})=>b.placements.push({at:[-1,4,0]}),
+    ({blueprint:b})=>b.walkable.push([-1,1,0]),
+    ({blueprint:b})=>b.portals.push({...b.portals[0]}),
+    ({contract:c})=>c.foundations.push([-1,0]),
+  ]) assert.equal(control(51,change),false);
+});

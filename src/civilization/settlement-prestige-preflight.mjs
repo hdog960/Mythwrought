@@ -1,5 +1,5 @@
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
-import { worldKey } from '../voxel.mjs';
+import { BLOCK, worldKey } from '../voxel.mjs';
 import { allowsNewAlphaBuilding } from './alpha-building-scope.mjs';
 import { settlementEarthworksDigest } from './settlement-earthworks.mjs';
 import { inSettlementSiteRegion, previewSettlementEntranceCuts } from './settlement-entrance-cuts.mjs';
@@ -73,7 +73,8 @@ function inspectRoad(world, site, parcel, inspection, reservedAt, contract) {
   const routeFloors = new Map(road.route.map(([x, y, z]) => [column([x, y, z]), [x, y - 1, z]]));
   const inLot = at => inside(at, bounds);
   const projected = Object.assign(Object.create(world), previewSettlementEntranceCuts(world,
-    new Set(inspection.terrain.cuts.map(({ at }) => worldKey(...at)))));
+    new Set([...inspection.terrain.cuts.map(({ at }) => at), ...(inspection.temperateTree?.cells ?? [])]
+      .map(at => worldKey(...at)))));
   const writes = new Set(road.cells.map(({ at }) => worldKey(...at)));
   for (const at of road.route) {
     const floor = routeFloors.get(column(at));
@@ -100,6 +101,31 @@ function inspectRoad(world, site, parcel, inspection, reservedAt, contract) {
   if (native ? !same(native.cells, road.cells) : conflicts.length === 0)
     conflicts.push({ kind: 'road', reason: 'stock-road-plan-mismatch' });
   return conflicts;
+}
+
+// Read-only terrain check. Never escalate a neighbor's observedAt to a
+// removal request or retry an explicit hint, accepted plan or other failure.
+// The caller must still validate the actual road, entrance and before-image.
+export function inspectPrestigeParcelTerrain(inputs) {
+  const request = { ...inputs, prestige: true, preflight: true };
+  const projected = prepareHillsideReceiver(request);
+  const { site, world, temperateTreeAt, sharedYardEdge } = request;
+  const first = projected.inspection?.conflicts[0];
+  if (projected.ok || temperateTreeAt !== undefined || request.temperateTreeContacts !== undefined || sharedYardEdge !== undefined ||
+      site?.classification !== 'village' || site.biome !== 'temperate' ||
+      first?.kind !== 'cut' || !point(first.writeAt) || !same(first.at, first.writeAt)) return { projected };
+  // Depth and budget can be charged before the stock source inspection.
+  if (!(first.reason === 'protected-cut' && first.protection === 'district-feature' &&
+      same(first.observedAt, first.writeAt)) &&
+      !['prestige-cut-depth', 'hillside-cut-budget'].includes(first.reason)) return { projected };
+  const material = world.get(...first.writeAt);
+  if (material !== BLOCK.WOOD && material !== BLOCK.LEAVES) return { projected };
+  // Exactly one retry of this pose. The ordinary transaction verifies the
+  // transformed contact, complete seeded owner, water halo and all conflicts.
+  // An additional tree or any other remaining conflict retains the refusal.
+  const retried = prepareHillsideReceiver({ ...request, temperateTreeAt: first.writeAt });
+  return retried.ok && retried.inspection?.temperateTree && retried.inspection.groundPlanComplete &&
+    !retried.inspection.conflicts.length ? { projected, treeProjection: retried.inspection } : { projected };
 }
 
 /** Compare a finite list of owner-reviewed parcel/door/road options against the
@@ -140,27 +166,32 @@ export async function preflightPrestigeParcels({ world, storage, site, catalog, 
   let reviewRequest, requestStep;
   async function inspect(parcel, step) {
     const { id, pose, approach, road, roadAnchor, entrance } = parcel;
-    const projected = prepareHillsideReceiver({ world, site, catalog, blueprint, canonicalId, pose, approach,
-      deferredRoad: road, reservedAt, knownEmptyOwners, prestige: true, preflight: true,
+    const { projected, treeProjection } = inspectPrestigeParcelTerrain({ world, site, catalog, blueprint, canonicalId, pose, approach,
+      deferredRoad: road, reservedAt, knownEmptyOwners,
+      temperateTreeAt: parcel.temperateTreeAt, temperateTreeContacts: parcel.temperateTreeContacts,
       ...(sharedYardEdge !== undefined && { sharedYardEdge }) });
-    const data = projected.inspection;
+    let data = projected.inspection;
     if (!data) {
       const row = { id, step, state: 'refused', conflicts: [{ kind: 'placement', reason: projected.reason, at: projected.at }] };
       candidates.push(row);
       return row;
     }
-    const roadConflicts = inspectRoad(world, site, { road, roadAnchor, approach }, data, reservedAt, entry.placement);
+    const checkRoad = inspection => inspectRoad(world, site, { road, roadAnchor, approach }, inspection, reservedAt, entry.placement);
+    if (treeProjection && (entrance === undefined || same(entrance, treeProjection.entrance)) &&
+        current() && !checkRoad(treeProjection).length) data = treeProjection;
+    const roadConflicts = data === treeProjection ? [] : checkRoad(data);
     if (entrance !== undefined && !same(entrance, data.entrance))
       roadConflicts.push({ kind: 'entrance', reason: 'different-prestige-entrance' });
     const conflicts = Array.from(new Map([...data.conflicts, ...roadConflicts]
       .map(conflict => [JSON.stringify(conflict), conflict])).values());
     const writes = { cuts: data.terrain.cuts, foundation: data.terrain.foundation, pavers: Array.isArray(road?.cells) ? road.cells : [],
-      mountCells: data.mountCells };
+      mountCells: data.mountCells, ...(data.temperateTree && { temperateTree: data.temperateTree }) };
     const derivedApproachFill = data.derivedApproachFill;
     const recessLanding = data.recessLanding;
     const supportRows = writes.foundation.concat(derivedApproachFill ?? [], recessLanding?.rows ?? []);
     const foundationRanges = new Map(supportRows.map(row => [column([row.x, 0, row.z]), row]));
     const writeKeys = new Set([...writes.mountCells, ...writes.cuts.map(row => row.at),
+      ...(data.temperateTree?.cells ?? []),
       ...writes.pavers.flatMap(row => point(row?.at) ? [row.at] : [])].map(at => worldKey(...at)));
     const neighbors = new Map();
     for (const { observedAt } of conflicts) {
@@ -171,10 +202,13 @@ export async function preflightPrestigeParcels({ world, storage, site, catalog, 
         neighbors.set(key, observedAt);
     }
     const readOnly = { approach: data.readOnlyPath, road: road?.route ?? [], protectionNeighbors: [...neighbors.values()] };
-    const earthworkCells = writes.cuts.length + supportRows
+    const earthworkCells = writes.cuts.length + (data.temperateTree?.cells.length ?? 0) + supportRows
       .reduce((count, row) => count + row.toYExclusive - row.fromY, 0);
     const editCount = earthworkCells + writes.pavers.length;
     const proposal = { kind: prestigeProposalKind, scope, beforeSha256, original: { canonicalId, sourceVersion },
+      ...(data.temperateTree && (data.temperateTree.trees
+        ? {temperateTreeContacts:data.temperateTree.trees.map(tree=>tree.at)}
+        : {temperateTreeAt:data.temperateTree.at})),
       pose, approach, ...(data.entrance && { entrance: data.entrance }), ...(road && { road }), earthworks: data.terrain };
     // A reversed reviewed survey still needs the existing signed permit (10+ points).
     // Overlength connectors fail in the receiver before any review request.

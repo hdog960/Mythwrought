@@ -27,7 +27,7 @@ import { SettlementLayoutRefusal } from './settlement-fit.mjs';
 import { entranceCutWithinPlan, inSettlementSiteRegion, maxSettlementEntranceCuts } from './settlement-entrance-cuts.mjs';
 import { maxSettlementFootingFills } from './settlement-footing-fills.mjs';
 import { footprintCutsWithinPlan, maxSettlementFootprintCuts } from './settlement-footprint-cuts.mjs';
-import { applyHillsideReceiver, conflictsWithHillside, hillsideDeferredRoad, matchesHillsideSource, verifyMountedHillsideReceiver } from './settlement-hillside.mjs';
+import { applyHillsideReceiver, conflictsWithHillside, hillsideDeferredRoad, matchesHillsideGroveScope, matchesHillsideSource, verifyMountedHillsideReceiver } from './settlement-hillside.mjs';
 import { inspectSettlementVegetation, inspectTerrainPreparationCell } from './terrain-preparation-protection.mjs';
 import { placeVillageTrade, tradeNativeMaterialOverrides, tradePlacementTransform } from './trade-materializer.mjs';
 import { verifyPavedVillageConnections } from './village-connection.mjs';
@@ -461,6 +461,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
   const additions = settlementOverlayAdditions(positioned);
   const allowCompactPack1 = world.manual14Layer?.allowCompactPack1 === true;
   const { seed, generationProfile: { generator } } = world.base;
+  const detachedDrafts = new WeakMap();
   function place(candidateWorld, layers, storage) {
     requireCurrent();
     if (candidateWorld === world || candidateWorld.seed !== seed || candidateWorld.base.generationProfile?.generator !== generator)
@@ -468,9 +469,31 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     requireOverlayCapacity(layers, additions);
     let preparedFoundationAir;
     if (hillside) {
+      if (!matchesHillsideGroveScope(hillside,site,detachedDrafts.has(candidateWorld) &&
+          positioned.length === 1 && !priorSave))
+        throw new SettlementLayoutRefusal('Grove removal requires its single detached site');
       const prepared = applyHillsideReceiver(hillside, candidateWorld, storage);
       if (!prepared.ok) throw new SettlementLayoutRefusal('Hillside terrain preparation refused: ' + prepared.reason);
       preparedFoundationAir = prepared.preparedAir;
+      if (prepared.grove) {
+        // Only stage() passes its exact original six banks. Throwing here or
+        // anywhere in mounting, saving or paving discards the private draft.
+        const detachedBefore = detachedDrafts.get(candidateWorld);
+        if (!detachedBefore || JSON.stringify(detachedBefore) !== prepared.treeBefore)
+          throw new SettlementLayoutRefusal('Different grove before-image');
+        const size = candidateWorld.edits.size;
+        for (const [x,y,z,id] of prepared.grove.cells) {
+          const key = worldKey(x,y,z);
+          if (candidateWorld.edits.has(key) || candidateWorld.get(x,y,z) !== id ||
+              !candidateWorld.set(x,y,z,BLOCK.AIR) || candidateWorld.edits.get(key) !== BLOCK.AIR ||
+              candidateWorld.get(x,y,z) !== BLOCK.AIR)
+            throw new SettlementLayoutRefusal('Grove removal refused');
+          if (hillside.plan.foundation.some(row => row.x === x && row.z === z && row.fromY <= y && row.toYExclusive > y))
+            preparedFoundationAir.add(key);
+        }
+        if (candidateWorld.edits.size !== size + prepared.grove.cells.length)
+          throw new SettlementLayoutRefusal('Unexpected grove edits');
+      }
     } else preparedFoundationAir = applyPreparedSettlementTerrain(candidateWorld, site, terrainCandidates,
       layers.pack3 === null ? { knownEmptyOwners: ['pack3'] } : undefined);
     if (mixedOwners) placeHouses(candidateWorld, layers, positioned.filter(plot => plot.overlay), preparedFoundationAir);
@@ -527,6 +550,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
         (layers.pack3 && (world.pack3Runtime ? layers.pack3.runtime.serialize() !== world.pack3Runtime.serialize() :
           layers.pack3.runtime.size() !== 0)))
       return { ok: false, state: 'unsaved-source' };
+    if (hillside) detachedDrafts.set(candidate, before);
     const reopened = saveNative(draft, candidate, layers, Boolean(takeReadback));
     requireCurrent();
     const scope = Object.freeze({ seed, generator, site: site.id });

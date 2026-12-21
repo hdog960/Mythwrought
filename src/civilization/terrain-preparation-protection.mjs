@@ -5,9 +5,11 @@ import { environmentGround, WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR } from '../
 import { isCandidateGeologyMaterial } from '../living-underworld/protected-entrance-envelope.mjs';
 import { MOUNTAIN_V8_MATERIAL, mountainV8Material } from '../manual-biomes/mountain-v8-materials.mjs';
 import { veilreachPlant } from '../veilreach/flora.mjs';
-import { BLOCK, baseBlock, collides, terrainHeight, worldKey } from '../voxel.mjs';
+import { TREE_VARIANTS } from '../voxel-trees.mjs';
+import { VoxelWorld, BLOCK, baseBlock, collides, terrainHeight, worldKey } from '../voxel.mjs';
 import { PHYSICAL_MAX_Y, physicalCellY } from '../world-height.mjs';
-import { settlementCellProtected } from './site-discovery.mjs';
+import { settlementCellProtected, settlementRegionAt, settlementRegionContains,
+  settlementClassAtRegion, settlementBiomeAt } from './site-discovery.mjs';
 
 const neighbors = [[0, 0, 0], [0, -1, 0], [0, 1, 0], [-1, 0, 0], [1, 0, 0], [0, 0, -1], [0, 0, 1]];
 const districtLandmarks = ['court', 'rotunda', 'rotundaApproach', 'twinwood', 'canopyGate', 'archwood', 'fallenGiant'];
@@ -173,7 +175,7 @@ export function inspectTerrainPreparationCell(world, at, action, options) {
   return inspectNaturalCell(world, at, action, options, isOrdinarySolid);
 }
 
-function inspectNaturalCell(world, at, action, { reservedAt = null, knownEmptyOwners = [] } = {}, canCut) {
+function inspectNaturalCell(world, at, action, { reservedAt = null, knownEmptyOwners = [] } = {}, canCut, grove) {
   if (!validCell(at) || !['cut', 'fill'].includes(action) || reservedAt !== null && typeof reservedAt !== 'function' ||
       !Array.isArray(knownEmptyOwners)) return blocked('invalid-proposal', at);
   const base = world?.base ?? world;
@@ -191,6 +193,11 @@ function inspectNaturalCell(world, at, action, { reservedAt = null, knownEmptyOw
       const cell = [at[0] + dx, at[1] + dy, at[2] + dz];
       if (!validCell(cell)) return blocked('unknown-neighbor', cell, material);
       const reason = placedSourceAt(world, base, readers, cell, reservedAt) ?? protectedTerrainAt(world, base, cell, action);
+      if (grove?.has(worldKey(...cell)) && action === 'fill' && reason === 'district-feature' &&
+          world.get(...cell) === grove.get(worldKey(...cell))) {
+        if (!dx && !dy && !dz) material = BLOCK.AIR;
+        continue;
+      }
       if (reason) return blocked(reason, cell, material);
       const current = world.get(...cell), natural = base.naturalAndLandmarkBlock(...cell);
       if (!knownMaterial(current) || !knownMaterial(natural) || current !== natural)
@@ -205,6 +212,111 @@ function inspectNaturalCell(world, at, action, { reservedAt = null, knownEmptyOw
   } catch {
     return blocked('unknown-world-source', at, material);
   }
+}
+
+// A separate, opt-in decoration operation. The entire detached request
+// stays bounded by the size of the largest frozen stock shape.
+// This reader never selects the obstruction and never writes or grants a cut.
+const maxGroveCells = 226;
+export function inspectTemperateGrove(world, site, at, reservedAt) {
+  const fail = (reason, cell = at) => ({ ok: false, reason, at: cell });
+  if (!validCell(at) || typeof reservedAt !== 'function' || !Array.isArray(site?.center) ||
+      site.biome !== 'temperate' || site.classification !== 'village' ||
+      world?.base?.generationProfile?.generator !== WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR)
+    return fail('invalid-grove-scope');
+  try {
+    const { base, seed } = world, region = settlementRegionAt(site.center[0], site.center[2]);
+    if (seed !== base.seed || !Number.isInteger(seed) || !region ||
+        site.id !== ['civ:surface-v1',seed,region.regionX,region.regionZ].join(':') ||
+        settlementClassAtRegion(seed,region.regionX,region.regionZ) !== site.classification)
+      return fail('invalid-grove-scope');
+    const readers = readOwners(world, []);
+    if (!readers) return fail('unknown-construction-owners');
+    const [x,,z] = at;
+    const within = (a,b) => settlementRegionContains(region.regionX,region.regionZ,a,b) &&
+      settlementBiomeAt(a,b,seed) === 'temperate';
+    if (!within(x,z)) return fail('invalid-grove-scope');
+    // Independent generation reproduces court, cave and grove precedence.
+    // Replaying just a shape at a supplied root does not prove its presence.
+    const district = base.liveDistrictAt(x,z);
+    const seeded = new VoxelWorld(seed).liveDistrictAt(x,z);
+    const contains = (p,k) => p.cells.some(row => worldKey(...row) === k);
+    const owners = d => d.trees.filter(p => contains(p,worldKey(...at)));
+    const actual = owners(district), original = owners(seeded);
+    if (district.seed !== seed || actual.length !== 1 || original.length !== 1 ||
+        JSON.stringify(actual[0]) !== JSON.stringify(original[0])) return fail('unverified-grove-owner');
+    const tree = original[0], { origin, variant, cells } = tree;
+    if (!TREE_VARIANTS.includes(variant) || !keepLegacyGroveTree(seed,tree) ||
+        cells.length > maxGroveCells || cells.length !== tree.blockCount || tree.leafId !== BLOCK.LEAVES)
+      return fail('unsupported-grove');
+    const ids = new Map(cells.map(row => [worldKey(...row), row[3]]));
+    if (ids.size !== cells.length) return fail('overlapping-grove');
+    const halo = new Map(), checked = new Set();
+    for (const [a,y,b] of cells) {
+      for (const [dx,dy,dz] of neighbors) {
+        const cell = [a+dx,y+dy,b+dz], key = worldKey(...cell);
+        if (checked.has(key)) continue;
+        checked.add(key);
+        const [u,,v] = cell;
+        if (!validCell(cell) || !within(u,v) || base.liveDistrictAt(u,v) !== district)
+          return fail('outside-grove',cell);
+        const owned = placedSourceAt(world,base,readers,cell,reservedAt);
+        if (owned) return fail(owned,cell);
+        const reason = protectedTerrainAt(world,base,cell,'cut');
+        const expected = ids.get(key), id = world.get(...cell), raw = baseBlock(...cell,seed);
+        if (reason !== (expected === undefined ? null : 'district-feature') ||
+            districtLandmarks.some(name => district[name] && contains(district[name],key) ||
+              seeded[name] && contains(seeded[name],key)) ||
+            district.trees.some(t => t !== actual[0] && contains(t,key)) ||
+            seeded.trees.some(t => t !== tree && contains(t,key)) ||
+            base.legacyBlockAt(...cell) !== raw || base.naturalAndLandmarkBlock(...cell) !== id ||
+            district.get(...cell,raw) !== id || seeded.get(...cell,raw) !== id ||
+            (expected === undefined ? id !== raw || id !== BLOCK.AIR && !isOrdinarySolid(id) :
+              raw !== BLOCK.AIR || id !== expected || id !== BLOCK.WOOD && id !== BLOCK.LEAVES))
+          return fail('protected-grove-source',cell);
+      }
+      for (let u=a-1;u<=a+1;u++) for (let v=b-1;v<=b+1;v++) halo.set(u+','+v,[u,v]);
+    }
+    if (world.get(...origin) !== BLOCK.GRASS) return fail('missing-grove-ground',origin);
+    for (const [u,v] of halo.values()) for (let y=0;y<=PHYSICAL_MAX_Y;y++) {
+      const id = world.get(u,y,v), state = world.getPack2State(u,y,v);
+      const key = worldKey(u,y,v);
+      if (!Number.isSafeInteger(id) || state === undefined || id === 76 || state?.id === 76 || state?.source === true ||
+          (base.edits.has(key) || world.pack2Cells.has(key)) && base.naturalAndLandmarkBlock(u,y,v) === 76)
+        return fail('protected-grove-water',[u,y,v]);
+    }
+    return { ok:true, record:{ at:[...at], origin, variant, cells }, has:key=>ids.has(key),
+      // Only the foundation inspector can consume this projection. Other
+      // protected sources and neighbors are checked against the real world.
+      inspectFill:cell=>inspectNaturalCell(world,cell,'fill',{reservedAt},isOrdinarySolid,ids) };
+  } catch { return fail('unknown-grove-source'); }
+}
+
+// One immutable read, no intermediate cleared view. Every selected tree
+// must pass the full source, neighbor and water checks in the original world.
+// The hillside receiver independently proves the transformed contacts.
+export function inspectTemperateGroveBatch(world, site, contacts, reservedAt) {
+  if (!Array.isArray(contacts) || contacts.length < 2 || contacts.length > 3 ||
+      !Array.from(contacts).every(validCell)) return {ok:false,reason:'invalid-grove-contacts'};
+  const trees = [], cells = [], ids = new Map(), roots = new Set();
+  for (const at of contacts) {
+    const proof = inspectTemperateGrove(world,site,at,reservedAt);
+    if (!proof.ok) return proof;
+    const {origin,variant,cells: rows} = proof.record;
+    const key = worldKey(...origin);
+    if (roots.has(key)) return {ok:false,reason:'duplicate-grove',at};
+    roots.add(key);
+    if (cells.length + rows.length > maxGroveCells) return {ok:false,reason:'grove-budget',at};
+    trees.push({at:[...at],origin,variant,count:rows.length});
+    for (const row of rows) {
+      const cell = worldKey(...row);
+      if (ids.has(cell)) return {ok:false,reason:'overlapping-grove',at};
+      ids.set(cell,row[3]);
+      cells.push(row);
+    }
+  }
+  return {ok:true,record:{trees,cells},has:key=>ids.has(key),
+    inspectFill:cell=>inspectNaturalCell(world,cell,'fill',{reservedAt},isOrdinarySolid,ids)};
 }
 
 /** Check an exact cell drawn from a whole native Snow candidate. The source
