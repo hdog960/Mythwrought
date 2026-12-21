@@ -1,0 +1,114 @@
+{
+  "scope": "Native source and original circulation of R2 service buildings",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "originalIndexSha256": "d5d44171a3edef432b8e5251467eaa7170f20edadde04fc189f3d63e9176fd86",
+  "available": 86,
+  "checked": 1,
+  "geometryReads": 1,
+  "producerReuse": {
+    "producerCalls": 0,
+    "reusedPayloads": 0,
+    "peakRetainedCells": 0
+  },
+  "nativeCompatible": 1,
+  "exceptions": {},
+  "milliseconds": 3191,
+  "results": [
+    {
+      "canonicalId": "r2:theater:temperate:small:02",
+      "sourceVersion": "201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b",
+      "biome": "temperate",
+      "category": "theater",
+      "size": "small",
+      "producer": {
+        "path": "src/building-pool/unified/regional-trade-and-culture.mjs",
+        "blob": "9a66e00960e18fd29b97b574e20e31735e53a7e4"
+      },
+      "originalWitness": {
+        "file": "qualification/regional-trade-and-culture-native.json",
+        "digest": "9081d2904c2d6229eecbdbcf6cedb5086e1d73c7e9d40e01034b12228f4e2505",
+        "snapshot": "625653a6b7804d9d5421128a7b105f010044cf076fdd34625cd3e90cde3ca84a"
+      },
+      "payloadSha256": "201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b",
+      "manual14Cells": 45,
+      "upperSections": [
+        {
+          "key": "sky:1,0,0",
+          "bytes": 31320
+        },
+        {
+          "key": "sky:1,1,0",
+          "bytes": 27648
+        },
+        {
+          "key": "sky:2,1,0",
+          "bytes": 45792
+        },
+        {
+          "key": "sky:2,2,0",
+          "bytes": 10152
+        }
+      ],
+      "nativeSnapshot": "2d7c11d07bb1162eccada51f33089fc2e85b837cd717feabaeedf720c42337d8",
+      "intrinsic": {
+        "turns": 2,
+        "dimensions": [
+          37,
+          14,
+          35
+        ],
+        "entrances": 2,
+        "navigation": {
+          "verifiedStairs": 4,
+          "reachedPositions": 558,
+          "routeEdgesTested": 558,
+          "clearRouteEdges": 557
+        },
+        "targets": [
+          {
+            "name": "West ticket foyer",
+            "local": [
+              10,
+              2,
+              8
+            ]
+          },
+          {
+            "name": "Bifurcated audience room",
+            "local": [
+              16,
+              2,
+              19
+            ]
+          },
+          {
+            "name": "Raised lantern stage",
+            "local": [
+              26,
+              3,
+              27
+            ]
+          },
+          {
+            "name": "South costume and set room",
+            "local": [
+              13,
+              2,
+              28
+            ]
+          },
+          {
+            "name": "East performer holding bay",
+            "local": [
+              32,
+              2,
+              28
+            ]
+          }
+        ]
+      },
+      "state": "native-compatible"
+    }
+  ]
+}
