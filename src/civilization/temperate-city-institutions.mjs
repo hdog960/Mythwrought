@@ -1,9 +1,15 @@
+import { openReviewedBoundedSettlementCatalog } from './bounded-building-source.mjs';
+import { createBuildingCatalog } from '../../assets/civilization/seed42/catalog-runtime.mjs';
+import { review as clovercaskReview } from '../../assets/civilization/negative88-temperate/review.mjs';
+import { openReviewedAuthoredSource } from './reviewed-authored-source.mjs';
+import { readReviewedAuthoredStage } from './reviewed-authored-terrain.mjs';
+import { openCityClovercaskPublican } from './clovercask-city-publican.mjs';
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { openAthenaeumLibrarian } from './athenaeum-librarian.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
-import { readVillageCohortPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
+import { readVillageCohortPlacements, villagePlacementReceiptReference, villagePlacementReceiptRoute } from './placement-stage.mjs';
 import { readReviewedSettlementReceipts } from './reviewed-settlement-startup.mjs';
 import { openStaffedSchool } from './staffed-school.mjs';
 import { openReviewedTemperateClinic } from './temperate-town-clinic.mjs';
@@ -57,6 +63,45 @@ export function openPlacedTemperateLibrarian(ports) {
     reference: temperateCityReference });
 }
 
+export function authenticClovercaskCity(receipts) {
+  const { scope, placement, paving, placementSha256, pavedStageSha256 } = receipts ?? {};
+  if (!scope || !['site', 'seed', 'generator'].every(key => scope[key] === clovercaskReview.scope[key]) ||
+      placementSha256 !== clovercaskReview.placementSha256 || pavedStageSha256 !== clovercaskReview.pavedStageSha256 ||
+      placement?.revision !== 1 || paving?.revision !== 2) return false;
+  const placementRef = villagePlacementReceiptReference(scope, placementSha256);
+  const pavingRef = villagePlacementReceiptReference(scope, pavedStageSha256, 'road');
+  const pavingRoute = villagePlacementReceiptRoute(pavingRef);
+  return placement.claim === scope.site && placement.request?.source === 'civ:placement' &&
+    placement.request.evidence === placementRef && paving.claim === pavingRoute.claim &&
+    paving.request?.source === pavingRoute.source && paving.request.evidence === pavingRef &&
+    paving.outcome === pavingRef;
+}
+
+async function openReviewedClovercask(ports, receipts) {
+  if (!authenticClovercaskCity(receipts) || !ports.isCurrent()) return null;
+  const { scope, placement, pavedStageSha256 } = receipts;
+  const plots = readVillageCohortPlacements(placement.request.evidence, placement.outcome);
+  if (plots?.length !== 20) return null;
+  const fetchGeometry = async (url, options) => {
+    const response = await fetch(url.href + '.gz', options);
+    return response.ok && response.body ? new Response(response.body.pipeThrough(new DecompressionStream('gzip'))) : response;
+  };
+  const directory = new URL('../../assets/civilization/negative88-temperate/', import.meta.url);
+  const [{catalog}, archived] = await Promise.all([
+    openReviewedBoundedSettlementCatalog(directory, {
+      expectedBuilderHead: clovercaskReview.builderHead, expectedScope: scope,
+      expectedIndexBytes: clovercaskReview.indexBytes, expectedIndexSha256: clovercaskReview.indexSha256,
+      expectedApprovalBytes: clovercaskReview.approvalBytes, expectedApprovalSha256: clovercaskReview.approvalSha256,
+      createBuildingCatalog, fetchGeometry,
+    }),
+    openReviewedAuthoredSource(scope.seed, scope.generator),
+  ]);
+  const source = archived?.sources.find(row => row.site === scope.site);
+  if (source?.sha256 !== pavedStageSha256 || !ports.isCurrent()) return null;
+  const pavedStage = await readReviewedAuthoredStage({...scope, record: source.record, sha256: pavedStageSha256});
+  return ports.isCurrent() ? openCityClovercaskPublican(ports, receipts, plots, catalog, pavedStage.road) : null;
+}
+
 export async function openCombinedTemperateCityCitizens({ indexedDB, storage, getWorld, readPlayer, readCitizen,
   enableTreatment, enableSchool, isCurrent }) {
   const world = getWorld();
@@ -72,7 +117,7 @@ export async function openCombinedTemperateCityCitizens({ indexedDB, storage, ge
   const port = { indexedDB: mountainV8DatabaseFactory(indexedDB), storage,
     scope: { worldId: 'world:' + world.seed, profileId: generator }, placementReceipt: receipts.placement,
     isCurrent: current, registryGeneration: 'civ-stock-athenaeum-librarian' };
-  const [librarian, clinic, school] = await Promise.all([
+  const [librarian, clinic, school, tavern] = await Promise.all([
     openPlacedTemperateLibrarian(port).catch(() => null),
     enableTreatment ? openReviewedTemperateClinic({ ...port, getWorld, readPlayer, readCitizen }, receipts).catch(() => null) : null,
     enableSchool ? openStaffedSchool({ ...port, getWorld, readPlayer, readCitizen }, {
@@ -83,13 +128,17 @@ export async function openCombinedTemperateCityCitizens({ indexedDB, storage, ge
         world.manual14Layer?.get([x, y, z])?.numericId === id) &&
         world.get(...cloverbridgeVisitorFloor) === BLOCK.WOOD,
     }).catch(() => null) : null,
+    openReviewedClovercask({ indexedDB, storage, getWorld, readPlayer, readCitizen, isCurrent: current }, receipts)
+      .catch(() => null),
   ]);
   if (!current()) return null;
-  return { citizens: [librarian, clinic?.citizen, ...(school?.citizens ?? [])].filter(Boolean),
+  return { citizens: [librarian, clinic?.citizen, ...(school?.citizens ?? []), ...(tavern?.citizens ?? [])].filter(Boolean),
     readTemperateTreatment: clinic?.readTreatment, createTemperateTreatment: clinic?.createTreatment,
     temperateHealthSite: clinic?.healthSite, observe() {
     const classroom = school?.observe();
     if (classroom) return classroom;
+    const taproom = tavern?.observe();
+    if (taproom) return taproom;
     const pose = readPlayer();
     if (pose?.onGround !== true) return null;
     const x = Math.floor(pose.x), z = Math.floor(pose.z);

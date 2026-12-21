@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261220-alpha-prestige-terrace-stream-dev-a';
-const ASSET_RELEASE='20261220-alpha-prestige-terrace-stream-dev-a';
+const CACHE_NAME=CACHE_PREFIX+'20261221-alpha-clovercask-publican-dev-a';
+const ASSET_RELEASE='20261221-alpha-clovercask-publican-dev-a';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/coppermarket-shelter.json",
   "./src/veilreach/generation.mjs",
@@ -1054,6 +1054,8 @@ const SOURCE_ASSETS=[
   "./src/civilization/ordinary-coppermarket-shelter.mjs",
   "./src/civilization/seed180-village-visits.mjs",
   "./src/civilization/temperate-city-institutions.mjs",
+  "./src/civilization/clovercask-city-publican.mjs",
+  "./src/civilization/clovercask-publican-station.mjs",
   "./src/civilization/private-redwash-commerce-view.mjs",
   "./src/civilization/willowchoir-citizen.mjs",
   "./src/civilization/sunshale-citizen.mjs",
