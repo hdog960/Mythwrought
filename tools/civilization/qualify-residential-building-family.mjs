@@ -29,6 +29,7 @@ import { BLOCK, CHUNK_SIZE, meshChunk } from '../../src/voxel.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
 import { UPPER_GPU_OWNERS, UPPER_RESIDENT_BYTES, UPPER_STAGE_BYTES, validateUpperSectionGeometry } from '../../src/world-height-budget.mjs';
 import { ELDERWOOD_WORKERS } from '../../src/world-ascension/aetherwilds-workplace-actors.mjs';
+import { requireNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
 import { readPinnedHearthDoors } from './pinned-builder-sources.mjs';
 import { nativeHearthOverlay } from './native-hearth-overlay.mjs';
 import { chooseNorthRoofOrigin } from './north-roof-budget.mjs';
@@ -111,6 +112,14 @@ function openPortalPlacement(blueprint, sourceVersion, turns, createPlacementCon
     setbacks: 1, maxFoundationDepth: 4, maxFoundationCells: foundations.length * 4, maxSurfaceRise: 4 });
 }
 
+export function intrinsicHearthContract(blueprint,sourceVersion,turns,createHearthFixtureContract,createPlacementContract) {
+  const portals = blueprint.portals.filter(({ from }) => from === 'outside');
+  return portals.length === 1 && portals[0].at[2] === 1 ?
+    createHearthFixtureContract(blueprint, {
+      sourceVersion, turns, maxFoundationCells: blueprint.placements.filter(cell => cell.role === 'foundation').length * 4,
+    }) : openPortalPlacement(blueprint, sourceVersion, turns, createPlacementContract);
+}
+
 export async function qualifyHearthBatch({ builder, builderHead, inherited, sources, git, batch, geometryDirectory,
   transfers, previous, allowCompactPack1 = false, roofInstanceWitnesses, probeQuarterTurn = false, prefabVisualCapture }) {
   assert.ok(!probeQuarterTurn || prefabVisualCapture === undefined,
@@ -118,6 +127,7 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
   if (prefabVisualCapture !== undefined) assert.ok(typeof prefabVisualCapture === 'function' &&
     batch.length === 1 && !batch[0].testedSite && !previous && !roofInstanceWitnesses,
     'Prefab visual capture requires one fresh exact controlled original');
+  if (prefabVisualCapture) requireNewAlphaBuilding(batch[0]);
   const load = path => import(pathToFileURL(resolve(builder, path)));
   const [doorSource, { auditM1PhysicalSources }, { createPlacementContract, planBuildingPlacement },
     { createHearthFixtureContract }, hearthSchema, communitySchema] = await Promise.all([
@@ -244,12 +254,8 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
         schema.validateBlueprint(blueprint);
       }
       check = 'native-placement-contract';
-      const portals = blueprint.portals.filter(({ from }) => from === 'outside');
-      const standardEntrance = portals.length === 1 && portals[0].at[2] === 1;
-      const contract = placement ? createPlacementContract(placement) : standardEntrance ?
-        createHearthFixtureContract(blueprint, {
-          sourceVersion, turns, maxFoundationCells: blueprint.placements.filter(cell => cell.role === 'foundation').length * 4,
-        }) : openPortalPlacement(blueprint, sourceVersion, turns, createPlacementContract);
+      const contract = placement ? createPlacementContract(placement) :
+        intrinsicHearthContract(blueprint,sourceVersion,turns,createHearthFixtureContract,createPlacementContract);
       const recessAt = probeQuarterTurn
         ? housePositions(overlay, { origin, turns, entrances: [{ facing:'east' }] }).at : null;
       const recessed = !testedSite ? new Set(contract.foundations.filter((_, index) => index % 4 === 0)
@@ -429,8 +435,19 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
       result.state = 'native-compatible';
       if (prefabVisualCapture) {
         check = 'visual-only-controlled-owner-capture';
-        assert.equal(overrides.length, 0, 'Exact visual fixture refuses geometry overrides');
+        let overlaySha256;
+        if (overrides.length) {
+          assert.equal(turns,0);
+          assert.deepEqual(result.placement,intrinsicHearthContract(blueprint,sourceVersion,turns,createHearthFixtureContract,createPlacementContract));
+          const {deriveHearthVariants,checkHearthVariantOwners}=await import('./prestige-hearth-variants.mjs');
+          const derived=deriveHearthVariants(blueprint,sourceVersion,auditM1PhysicalSources,pairedDoors);
+          assert.deepEqual(overrides,derived.binding.overrides);
+          assert.equal(sha(JSON.stringify(overlay)),derived.overlaySha256);
+          checkHearthVariantOwners(derived.mounted,plan,snapshot[3],snapshot[1]);
+          overlaySha256=derived.overlaySha256;
+        }
         prefabVisualCapture({ seed: 179, generator: M7_ENVIRONMENT_GENERATOR,
+          ...(overlaySha256 && {overlaySha256}),
           plot: {canonicalId, sourceVersion, origin, turns}, contract: result.placement,
           support: {topY: origin[1] - 1, recessed: [...recessed]},
           producer: result.producer, nativeSnapshot: result.nativeSnapshot, includePack3,

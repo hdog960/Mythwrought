@@ -18,15 +18,6 @@ const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const hash=value=>sha(JSON.stringify(value));
 const check=(ok,message)=>{if(!ok)throw Error(message);};
 const classes=['village','town','city'];
-// Copperdate's frozen residential evidence. Pin the ordered fixture patches and the
-// final door-successor overlay separately. Neither digest is a placement receipt.
-const copperdate={
-  id:'r1:house:desert:small:013',
-  version:'b96cc816b3f8f9d2ebca4ca86c8bdac24373e9a9ff6f463645a56d02dec3e643',
-  contract:'f4ed48c5eeaa6089d7a79c260bc30628bc5e494e4d1ee512992b9976857eb5e2',
-  fixture:'71c1e70e0858c0eaf55c46a174eb5872115b41bb2ed4c455cc12d416fa8fcbc7',
-  overlay:'8830992ea7915dd331b82bec66ca34611067cecacce63fc82583773dfc2add31',
-};
 // The stage codec rejects a repeated original type except for houses (placement-stage.mjs).
 // Reject an already occupied type before opening terrain. No match here is never a site grant.
 export function occupiedOriginalType(plots,id) {
@@ -103,27 +94,21 @@ export async function openPendingPrestigeSources(builder,production) {
       entrance:placement.entrances[0],basis:fixture?'frozen-fixture':deep?'open-recess-intrinsic':'standard-intrinsic-constructor',witness};
     let mounted;
     try {
-      const paired=original.pairedDoorOverlay;
-      let review={};
-      if(canonicalId===copperdate.id){
-        check(!paired && sourceVersion===copperdate.version && contractSha256===copperdate.contract,
-          'stale-copperdate-source');
-        const {nativeHearthOverlay}=await import('./native-hearth-overlay.mjs');
-        const {auditM1PhysicalSources}=await load('src/building-pool/roadmap-1a/m1-physical-sources.mjs');
-        const {overrides}=nativeHearthOverlay(blueprint,{buildHearthsDoorSuccessor,auditM1PhysicalSources});
-        const binding={sourceVersion,overrides};
-        check(overrides.length===835 && hash(binding)===copperdate.fixture,'stale-copperdate-fixtures');
-        review={fixtureOverlays:{[canonicalId]:binding}};
-      } else if(paired){
-        const doors=await readPinnedHearthDoors(original,blueprint,load,overlays);
-        review={doorOverlays:{[canonicalId]:doors}};
-      }
+      const doors=original.pairedDoorOverlay?await readPinnedHearthDoors(original,blueprint,load,overlays):undefined;
+      const review=doors?{doorOverlays:{[canonicalId]:doors}}:{};
       mounted=buildReviewedHearthOverlay(blueprint,sourceVersion,review,buildHearthsDoorSuccessor);
+      report.pack5=inspectPack5SourceAdmissibility({...subject,blueprint,mountedOverlay:mounted,expectedOverlaySha256:hash(mounted)});
+      if(report.pack5.state==='refused' && report.pack5.issues.some(i=>i.kind==='missing-variant')){
+        const {deriveHearthVariants}=await import('./prestige-hearth-variants.mjs');
+        const {auditM1PhysicalSources}=await load('src/building-pool/roadmap-1a/m1-physical-sources.mjs');
+        const derived=deriveHearthVariants(blueprint,sourceVersion,auditM1PhysicalSources,doors);
+        mounted=derived.mounted;
+        report.pack5=derived.pack5;
+        report.fixtureSha256=hash(derived.binding);
+      }
       report.doorCount=mounted.doors.length;
       report.doorSha256=hash(mounted.doors);
       report.overlaySha256=hash(mounted);
-      if(canonicalId===copperdate.id)check(report.overlaySha256===copperdate.overlay,'stale-copperdate-overlay');
-      report.pack5=inspectPack5SourceAdmissibility({...subject,blueprint,mountedOverlay:mounted,expectedOverlaySha256:report.overlaySha256});
       check(report.pack5.state==='verified','unresolved-pack5-source');
       for(const cell of mounted.staticPlacements) {
         if(isHearthLiveMaterial(cell.asset))continue;

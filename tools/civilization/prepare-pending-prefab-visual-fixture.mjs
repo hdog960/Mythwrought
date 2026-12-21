@@ -11,8 +11,9 @@ import {loadPack2LiveWorld} from '../../src/pack2-world.mjs';
 import {draftVillagePlacementStorage,readVillagePlacementSave,villagePlacementSaveKeys} from '../../src/civilization/placement-save-repair.mjs';
 import {mountSettlementConstruction} from '../../src/civilization/settlement-materializer.mjs';
 import {openOriginalServiceProduction} from './write-original-service-production.mjs';
-import {openPinnedBuilderSources} from './pinned-builder-sources.mjs';
-import {qualifyHearthBatch} from './qualify-residential-building-family.mjs';
+import {openPinnedBuilderSources,readPinnedBlueprint,readPinnedHearthDoors} from './pinned-builder-sources.mjs';
+import {deriveHearthVariants,checkHearthVariantOwners} from './prestige-hearth-variants.mjs';
+import {qualifyHearthBatch,intrinsicHearthContract} from './qualify-residential-building-family.mjs';
 
 const json=JSON.stringify, sha=x=>createHash('sha256').update(x).digest('hex');
 const same=(a,b)=>assert.deepEqual(a,b);
@@ -22,16 +23,57 @@ const pin=/^[a-f0-9]{64}$/;
 const seal=banks=>Object.fromEntries(Object.entries(banks).map(([k,v])=>[k,sha(json(v))]));
 const identity=row=>({canonicalId:row.canonicalId,sourceVersion:row.sourceVersion,origin:row.nativeOrigin,turns:row.turns});
 
+// Only an independently opened Builder source can back a nonempty binding.
+// A JSON object copied out of the visual fixture cannot supply that proof.
+const verified=new WeakMap();
+async function bindVisualSource(builder,frozen,intrinsic){
+  const {canonicalId,sourceVersion}=intrinsic;
+  requireNewAlphaBuilding(intrinsic);
+  const original=frozen.sources.get(canonicalId);
+  assert.equal(original?.version,sourceVersion,'Different frozen source');
+  assert.equal(frozen.git('rev-parse',frozen.builderHead+':'+original.sourcePath),original.sourceBlob);
+  const load=name=>import(pathToFileURL(resolve(builder,name)));
+  const {blueprint}=await readPinnedBlueprint(frozen.inherited,original);
+  const {auditM1PhysicalSources}=await load('src/building-pool/roadmap-1a/m1-physical-sources.mjs');
+  const {createHearthFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');
+  const {createPlacementContract}=await load('src/building-pool/unified/placement.mjs');
+  const doors=original.pairedDoorOverlay?await readPinnedHearthDoors(original,blueprint,load):undefined;
+  const derived=deriveHearthVariants(blueprint,sourceVersion,auditM1PhysicalSources,doors);
+  const placement=intrinsicHearthContract(blueprint,sourceVersion,0,createHearthFixtureContract,createPlacementContract);
+  const producer={path:original.sourcePath,blob:original.sourceBlob};
+  const source=Object.freeze({canonicalId,sourceVersion,overlaySha256:derived.overlaySha256});
+  verified.set(source,{...derived,placement,producer});
+  verifyIntrinsic(source,intrinsic);
+  return source;
+}
+function verifyIntrinsic(source,intrinsic){
+  const expected=verified.get(source);
+  assert.ok(expected,'Open the verified prefab visual source first');
+  same([intrinsic.state,intrinsic.canonicalId,intrinsic.sourceVersion,intrinsic.turns],
+    ['native-compatible',source.canonicalId,source.sourceVersion,0]);
+  same(intrinsic.producer,expected.producer);
+  same(intrinsic.placement,expected.placement);
+  same(intrinsic.fixtureOverrides,expected.binding.overrides);
+  assert.equal(intrinsic.nativeAccess.doorPairsChecked,expected.mounted.doors.length);
+  return expected;
+}
+export async function openPrefabVisualSource(builder,intrinsic){
+  return bindVisualSource(builder,await openPinnedBuilderSources(builder),intrinsic);
+}
+
 /** Read and remount exactly one official intrinsic fixture in private memory.
  * This is NOT a normal v120 authoring/placement record or a visual pass. */
-export function openPendingPrefabVisualFixture(bytes,{expectedSha256,intrinsic}={}) {
+export function openPendingPrefabVisualFixture(bytes,{expectedSha256,intrinsic,source}={}) {
   assert.ok(Buffer.isBuffer(bytes)&&bytes.length<=2_000_000&&pin.test(expectedSha256??'')&&sha(bytes)===expectedSha256,
     'Prefab visual fixture pin mismatch');
   const f=JSON.parse(bytes);
   assert.ok(f.kind===scopeKind&&f.grantsPlacementAuthority===false&&f.grantsCatalogAuthority===false&&
     f.syntheticSupport===true&&!['site','plots','road','service','extension'].some(key=>Object.hasOwn(f,key)),
     'Not a controlled prefab visual fixture');
-  assert.ok(intrinsic?.state==='native-compatible'&&intrinsic.fixtureOverrides?.length===0&&pin.test(intrinsic.nativeSnapshot));
+  assert.ok(intrinsic?.state==='native-compatible'&&Array.isArray(intrinsic.fixtureOverrides)&&pin.test(intrinsic.nativeSnapshot));
+  const bound=(source||intrinsic.fixtureOverrides.length)?verifyIntrinsic(source,intrinsic):null;
+  if(intrinsic.fixtureOverrides.length) same(f.overlaySha256,bound.overlaySha256);
+  else assert(!Object.hasOwn(f,'overlaySha256'),'Unexpected fixture override evidence');
   requireNewAlphaBuilding(f.plot);
   same(f.plot,identity(intrinsic));same(f.contract,intrinsic.placement);
   same(f.producer,intrinsic.producer);same(f.nativeSnapshot,intrinsic.nativeSnapshot);
@@ -66,6 +108,9 @@ export function openPendingPrefabVisualFixture(bytes,{expectedSha256,intrinsic}=
   same(readVillagePlacementSave(memory,seed,opts),f.mounted);
   const native=[world.save(),world.pack2Snapshot(),owners.manual14.snapshot(),owners.pack5.snapshot(),
     owners.pack3?.runtime.serialize()??null];
+  // Removing both the marker and assignments must not downgrade real Pack 5 data to a bare legacy fixture.
+  if(native[3].entries.length)assert.ok(bound,'Missing frozen source for mounted Pack 5');
+  if(bound)checkHearthVariantOwners(bound.mounted,{...f.plot,entrances:bound.placement.entrances},native[3],native[1]);
   assert.equal(sha(json(native)),intrinsic.nativeSnapshot,'Prefab visual cold owner digest differs');
   return Object.freeze({kind:scopeKind,exactBytes:expectedSha256,source:f.plot,ownerPins:f.ownerPins,
     syntheticSupport:true,grantsPlacementAuthority:false,grantsCatalogAuthority:false,
@@ -80,15 +125,17 @@ export async function preparePendingPrefabVisualFixture({builder,canonicalId,sou
   const {packet}=await openOriginalServiceProduction(fileURLToPath(new URL(
     '../../assets/civilization/ordinary-desert-production/',import.meta.url)),opened);
   assert.ok(!packet.admissions.some(row=>row.canonicalId===canonicalId),'The source is already cataloged');
+  let source=intrinsic.fixtureOverrides?.length?await bindVisualSource(builder,opened,intrinsic):undefined;
   let capture;
   const run=await qualifyHearthBatch({...opened,builder,allowCompactPack1:true,batch:[{canonicalId,sourceVersion}],
     prefabVisualCapture:value=>{capture=value;}});
   assert.equal(run.passed,1,run.results[0]?.reason);
   const { before,mounted }=capture;
+  if(!source&&JSON.parse(mounted.pack5[0]??'{}').entries?.length)source=await bindVisualSource(builder,opened,intrinsic);
   const bytes=Buffer.from(json({kind:scopeKind,...capture,syntheticSupport:true,
     grantsPlacementAuthority:false,grantsCatalogAuthority:false,ownerPins:{before:seal(before),mounted:seal(mounted)}})+'\n');
   const expectedSha256=sha(bytes);
-  return {bytes,verification:openPendingPrefabVisualFixture(bytes,{expectedSha256,intrinsic})};
+  return {bytes,verification:openPendingPrefabVisualFixture(bytes,{expectedSha256,intrinsic,source})};
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
   const [builder,canonicalId,sourceVersion,intrinsicFile,output]=process.argv.slice(2);
