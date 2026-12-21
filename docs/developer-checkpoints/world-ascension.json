@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "ca2772efa277f88b079dd45f9b4f6b65714ab00c",
+  "head": "ad27f2da5896596ea2aff744340dcb06adfd9b58",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -51,26 +51,21 @@
   "phase": "Alpha development",
   "session": "dot-20261218-publisher-01",
   "operator": "personal",
-  "done": "Prepared temple source reports can reuse independently verified side lanes. This is developer advice only.",
+  "done": "Offline return now preserves the settled landing and rejects inconsistent crossing observations.",
   "blocker": "",
-  "remaining": "Physical placement, footing, Save and offline reopening remain independent requirements.",
-  "next": "Continue ordinary placement and installed evidence on eligible sources.",
+  "remaining": "Installed build and physical iPhone release qualification.",
+  "next": "Continue local independent world recovery qualification.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "6 focused pending-source and entrance controls passed with zero skips on independent clean 1480.",
-    "git diff --check"
+    "Independent exact 1481 regression 7/7 incl archived rev19 and refusal controls.",
+    "Manifest source digest and staged whitespace verified."
   ],
   "files": [
-    "tests/prestige-pending-source.test.mjs",
-    "tools/civilization/door-checker/stock.mjs",
-    "tools/civilization/door-checker/temple-bypass.json",
-    "tools/civilization/door-checker/temple-bypass.mjs",
-    "tools/civilization/door-checker/temple-bypass.test.mjs",
-    "tools/civilization/pending-prestige-source.md",
-    "tools/civilization/pending-prestige-source.mjs",
-    "tools/civilization/prestige-qualification-flow.mjs"
+    "nonblock-stage-assets.json",
+    "src/world-ascension/aetherwilds-crossing-owner.mjs",
+    "tests/aetherwilds-cold-return-receipt.test.mjs"
   ],
   "recovery": [
-    "tools/civilization/pending-prestige-source.md"
+    "tests/aetherwilds-cold-return-receipt.test.mjs"
   ]
 }
