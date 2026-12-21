@@ -1,0 +1,54 @@
+{
+  "scope": "Recorded source checks of the north entrance and ceremonial nave only",
+  "head": "d7f30861218db52edaac8a53732f647627c932fa",
+  "stockTree": "64e8d951da3ffc2bb9748e0491c06706d4d762df",
+  "stockCheckerSha256": "e29702703942455313d64db290995ae13d836d2b31b9a29d0deb523ad8377ab7",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "sourcePath": "src/building-pool/roadmap-2b/legacy-temples.mjs",
+  "sourceBlob": "a041465355bc18ed61856715bba4b2861426aef1",
+  "turns": 0,
+  "site": null,
+  "observations": {
+    "slice": "Authored X minus 3 through X plus 3, Y 0 through 5, Z 0 through 16, on empty terrain",
+    "entrance": "One three-wide, three-high opening with two stacked pack2:020 panels",
+    "walk": "Grounded stock stepPlayer at 60 Hz from sill overlap Z -0.10 through Z 0.50 to nave Z 8.50 and back at feet Y 2",
+    "bothPanelsOpen": "Both side lanes passed in both directions",
+    "bothPanelsClosed": "Both side lanes passed in both directions without interaction",
+    "center": "X + 0.50 blocked even open. X + 0.60 passed open and blocked closed.",
+    "exterior": "Body clearance only at Z -0.50. Placed footing and step unverified."
+  },
+  "cases": [
+    {
+      "title": "Hearth",
+      "id": "r2:temple:temperate:large:01",
+      "version": "c132dfb856d431a6bb33775850944ae1308857b9a8d7c0ff3361ad060175c255",
+      "at": [11, 2, 0], "bypassX": [10.5, 12.5], "result": "pass",
+      "capture": "Hearth isolated stock run, transcribed from the original output"
+    },
+    {
+      "title": "Highcrag",
+      "id": "r2:temple:mountain:large:01",
+      "version": "3a580b2c1552c191c8c109f8e9a0d1c46812b0a2fb45222de99b3c2de64f2f78",
+      "at": [11, 2, 0], "bypassX": [10.5, 12.5], "result": "pass",
+      "capture": "Highcrag-Frostward-R2-entrances.json"
+    },
+    {
+      "title": "Frostward",
+      "id": "r2:temple:snow:large:01",
+      "version": "174181f7d988ff97f83a8a7b60bb25f474b36eaa0a97f72dc59fc1f3b91809e0",
+      "at": [11, 2, 0], "bypassX": [10.5, 12.5], "result": "pass",
+      "capture": "Highcrag-Frostward-R2-entrances.json"
+    },
+    {
+      "title": "Whisperbloom",
+      "id": "r2:temple:enchanted-forest:large:01",
+      "version": "0e23a501de9e9aec5e102c2e420b9be1dc08b49758b121f042c9703d5989bd6e",
+      "versionBasis": "compiled-cells-and-source",
+      "signature": "75f9c32810db4a4c56f030836e539e47b4fdf447bc22bd01ba8de6af42442aaf",
+      "payloadSha256": "80dcf64d64ba91c74a2e444e7dfee46a5b60c6dd3c3204f3beaf2c20cfba9c25",
+      "at": [12, 2, 0], "bypassX": [11.5, 13.5], "result": "pass",
+      "capture": "Whisperbloom isolated stock run, transcribed from the original output"
+    }
+  ],
+  "batchCaptureSha256": "ba871a3e48c5616eefc0a4ceecb1361e9967c44379d34b8295d923f06fb1b184"
+}

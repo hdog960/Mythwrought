@@ -189,7 +189,27 @@ export async function openPendingPrestigeSources(builder,production) {
     }
     return {report,forScreen,mounted};
   }
-  return {builderHead:frozen.builderHead,builderTree:frozen.builderTree,async inspect(id){
+  // Only the source-preparation report may show these local X lanes. No world or site proof.
+  async function entranceClearance({canonicalId:id,sourceVersion,reason,site=null,turns=0}) {
+    if(!id.startsWith('r2:temple:') || site!==null || turns!==0)return;
+    const original=frozen.sources.get(id);
+    if(!original)return;
+    // A compiled original has a catalog version distinct from its JSON payload digest.
+    const compiled=reason==='requires-separate-payload-version' && original.versionBasis==='compiled-cells-and-source';
+    if(sourceVersion!==original.version && !(compiled && sourceVersion===undefined))return;
+    const version=original.version;
+    try {
+      const {templeBypass}=await import('./door-checker/temple-bypass.mjs');
+      const r=await templeBypass(frozen,{id,version});
+      if(r.id!==id || r.version!==version || r.site!==null || r.scope!=='source' ||
+        r.result!=='reuse' || r.recorded!=='pass')return;
+      return {building:id,version,scope:r.scope,site:null,turns,threshold:r.at,lanes:r.bypassX,next:r.next};
+    } catch {
+      // An absent or stale optional receipt must never replace the original verdict.
+      return undefined;
+    }
+  }
+  return {builderHead:frozen.builderHead,builderTree:frozen.builderTree,entranceClearance,async inspect(id){
     const start=performance.now();
     let item;
     try { item=await inspect(id); }

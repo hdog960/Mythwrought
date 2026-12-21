@@ -6,7 +6,7 @@ import {gunzipSync} from 'node:zlib';
 import {buildHearthsDoorSuccessor} from '../assets/civilization/seed42/catalog-runtime.mjs';
 import {openOrdinaryDesertProduction} from '../src/civilization/ordinary-desert-production.mjs';
 import {openPendingPrestigeSources,occupiedOriginalType} from '../tools/civilization/pending-prestige-source.mjs';
-import {runQualificationFlow} from '../tools/civilization/prestige-qualification-flow.mjs';
+import {preparePendingSources,runQualificationFlow} from '../tools/civilization/prestige-qualification-flow.mjs';
 import {fileURLToPath} from 'node:url';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -15,6 +15,33 @@ const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const builder=process.env.BUILDER;
 const highfetter='r1:stable:mountain:large:001', celandine='r1:lighthouse:temperate:small:003';
 const archive='docs/developer-checkpoints/evidence/2026-12-14/ordinary-temperate-neg1777979795-v1226-production-stage.json.gz';
+
+test('pending temple side lanes stay bound to the exact source, never a site or placement',{skip:!builder},async()=>{
+  const id='r2:temple:temperate:large:01', compiled='r2:temple:enchanted-forest:large:01';
+  const batch=await preparePendingSources({root,builder,ids:[id,compiled]});
+  const [hearth,bloom]=batch.records;
+  assert.equal(batch.newlyAdmitted,0);
+  assert.equal(batch.grantsPlacementAuthority,false);
+  for(const [r,building,version,x,reason] of [
+    [hearth,id,'c132dfb856d431a6bb33775850944ae1308857b9a8d7c0ff3361ad060175c255',11,'requires-different-entrance-receiver'],
+    [bloom,compiled,'0e23a501de9e9aec5e102c2e420b9be1dc08b49758b121f042c9703d5989bd6e',12,'requires-separate-payload-version']
+  ]){
+    assert.deepEqual([r.state,r.reason,r.grantsPlacementAuthority,r.admitted],['refused',reason,false,false]);
+    assert(!('candidate' in r || 'proofRefs' in r));
+    const a=r.entranceClearance;
+    assert.ok(a,'Expected exact recorded temple lanes');
+    assert.deepEqual([a.building,a.version,a.scope,a.site,a.turns,a.threshold,a.lanes],
+      [building,version,'source',null,0,[x,2,0],[x-.5,x+1.5]]);
+  }
+  const production=await openOrdinaryDesertProduction({assets:new URL('http://localhost/'),
+    fetcher:async path=>new Response(await readFile(new URL(new URL(path).pathname.slice(1),assets)))});
+  const sources=await openPendingPrestigeSources(builder,production);
+  const {report}=await sources.inspect(id);
+  assert(!('entranceClearance' in report));
+  assert.deepEqual(await sources.entranceClearance(report),hearth.entranceClearance);
+  for(const change of [{sourceVersion:bloom.entranceClearance.version},{site:'other'},{turns:1}])
+    assert.equal(await sources.entranceClearance({...report,...change}),undefined);
+});
 
 test('pending originals come from frozen geometry, never a candidate label or admission',{skip:!builder},async()=>{
   const production=await openOrdinaryDesertProduction({assets:new URL('http://localhost/'),

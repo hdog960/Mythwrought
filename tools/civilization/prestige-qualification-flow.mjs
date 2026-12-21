@@ -157,7 +157,11 @@ export async function preparePendingSources({root,builder,ids}) {
   const opened=await openPendingPrestigeSources(resolve(root,builder),production);
   const setupMs=Math.round(performance.now()-started);
   const records=[];
-  for(const id of ids)records.push((await opened.inspect(id)).report);
+  for(const id of ids){
+    const {report}=await opened.inspect(id);
+    const entranceClearance=await opened.entranceClearance(report);
+    records.push(entranceClearance ? {...report,entranceClearance} : report);
+  }
   return {schema:schema+'.pending-sources',advisoryOnly:true,grantsPlacementAuthority:false,newlyAdmitted:0,
     builderHead:opened.builderHead,builderTree:opened.builderTree,records,setupMs,milliseconds:Math.round(performance.now()-started)};
 }
