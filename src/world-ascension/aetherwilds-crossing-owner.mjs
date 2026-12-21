@@ -1,4 +1,4 @@
-import { planCrossing, planCrossingCommit, recoverCrossing } from '../aetherwilds/crossing.mjs';
+import { planCrossing, planCrossingCommit, recoverCrossing, settledCrossingDestination } from '../aetherwilds/crossing.mjs';
 
 const reserve = 'aetherwilds:crossing-reserved';
 const finish = 'aetherwilds:crossing-settled';
@@ -92,7 +92,7 @@ export function createAetherwildsCrossingOwner({ pair, actorId, readPose, observ
   }
   async function use(owner) {
     const player = readPose();
-    const saved = await recover(owner);
+    const saved = await resolvePending(owner, await owner.read());
     if (!saved.ok || !player) return saved.ok ? { ok: false, reason: 'crossing-not-in-reach' } : saved;
     const reserved = await settle(owner, requestFor(saved.revision, reserve, 'crossing:' + saved.revision, encode(player)));
     if (!reserved.ok) return reserved;
@@ -100,7 +100,22 @@ export function createAetherwildsCrossingOwner({ pair, actorId, readPose, observ
     return settle(owner, requestFor(revision, finish, reserved.receipt.request.attemptId, evidence));
   }
   async function recover(owner) {
-    const saved = await owner.read();
+    // Read the landing and its authority at one revision. Later position and health rows are independent.
+    const snapshot = await owner.snapshot();
+    if (!snapshot.ok) return snapshot;
+    const { revision, state, receipts } = JSON.parse(snapshot.raw);
+    const last = receipts.findLast(row => handles(row.request.source));
+    if (last?.request.source === finish) {
+      const crossing = JSON.parse(state).crossing;
+      const destination = settledCrossingDestination(last, pair);
+      if (!destination || last.request.actorId !== actorId || !verifiesPrior(snapshot.raw, last.request) ||
+          crossing?.lastCrossingId !== last.request.attemptId || crossing.pending ||
+          ['dimension', 'x', 'y', 'z'].some(key => crossing.player[key] !== destination[key]))
+        return { ok: false, reason: 'crossing-receipt-mismatch' };
+    }
+    return resolvePending(owner, { ok: true, revision, state });
+  }
+  async function resolvePending(owner, saved) {
     if (!saved.ok) return saved;
     const crossing = JSON.parse(saved.state).crossing;
     if (!crossing?.pending) return saved;
