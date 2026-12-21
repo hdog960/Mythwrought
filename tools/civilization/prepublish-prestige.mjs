@@ -1,5 +1,7 @@
 // Read already sealed, per-original review handoffs. No grant, policy creation or production writer.
 // See prepublish-prestige.md. A live decision still requires the independent owner's reviewed entries.
+import {requirePrestigeHandback} from './prestige-site-handback.mjs';
+export {assessPrestigeHandback} from './prestige-site-handback.mjs';
 import {checkColdCustody} from '../../tests/helpers/civ-prestige-cold-custody.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -233,7 +235,7 @@ export async function checkReader(plan,control=false){
   assert.equal(hash(otherHomes),plan.otherHomes,'other home fixtures changed');
   return {rows:rows.length,priorRows:prior.count,doors,statics,unchangedPrior:true};
 }
-export async function prepare({indexFile,indexPin,control=false}){
+export async function prepare({indexFile,indexPin,control=false,siteReviews,verifySite}){
   const dir=dirname(resolve(indexFile));
   const spec=JSON.parse(readPinned(indexFile,indexPin));
   assert.equal(spec.schema,'prestige-sealed-review-v1');
@@ -301,7 +303,7 @@ export async function prepare({indexFile,indexPin,control=false}){
     assert.deepEqual(site.subject,subject);
     const {report:r,launcher:tested}=inspectInstalledPrestigeEvidence(site,artifact,entry,mounted,row.launch,seen,launcher,control);
     assert.equal(site.scope.runtimeDependenciesSha256,row.seal);
-    if(!control){assert.equal(row.seal,seal,'stale installed seal');assert.equal(tested,launcher,'changed launcher')}
+    if(!control)assert.equal(tested,launcher,'changed launcher');
     if(native.nativeAccess.beacon){
       assert.deepEqual(r.mounted.beacon,native.nativeAccess.beacon);
       assert.equal(r.beacon.doorPin,hash(mounted.doors));
@@ -319,6 +321,8 @@ export async function prepare({indexFile,indexPin,control=false}){
   if(control&&sites.length===1)assert(single,'one-site historical control requires recorded policy');
   if(sites.length===2)assert.equal(spec.policy,undefined);
   assert.equal(assessment.state,sites.length===1?'needs-site-evidence':'ready-for-owner-write');
+  const handback=control?null:requirePrestigeHandback({sites,prefab,approvals,siteReviews,verifySite});
+  if(handback)assert(handback.decisions.every(d=>d.targetSeal===seal),'different checkout seal');
   const {fixtureOverlays:services}=await load(area+'/service-receiving.mjs');
   const {fixtureOverlays:homes}=await load(area+'/residential-receiving.mjs');
   const {[id]:current,...other}=services,{[id]:existingHome,...otherHomes}=homes;
@@ -336,6 +340,10 @@ export async function prepare({indexFile,indexPin,control=false}){
   if(control)result.readback=await checkReader(plan,true);
   if(!control&&entry.role==='residence'&&(paired||fixture.overrides.length))
     result.residentialReview='Use the separate residential fixture, template and bed review before staging.';
+  handback?.guard();
+  if(handback?.decisions.some(d=>d.state==='verified-unchanged')){
+    result.handback=handback.decisions;
+  }
   return {plan,result,files,fixture,services,entry};
 }
 // Encode data only. No imports from evidence and no changes to other rows.

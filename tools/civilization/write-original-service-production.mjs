@@ -9,7 +9,9 @@ import { openProductionBoundedSettlementCatalog } from '../../src/civilization/b
 import { requireNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { assessOriginalProductionIntake } from './production-qualification-receipts.mjs';
+import { requirePrestigeHandback } from './prestige-site-handback.mjs';
 
+const handbackGuards = new WeakMap();
 const approvedAlphaRows = new WeakMap();
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
@@ -80,6 +82,7 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
   }
   for (const entry of entries) assert.ok(await reopened.catalog.inspectPlacementSource(entry.canonicalId, entry.sourceVersion));
   assert.equal(geometryReads, entries.length);
+  for (const entry of entries) handbackGuards.get(entry)?.();
   await mkdir(output);
   const transferred = [...payloads].filter(([version]) => geometry[version] === 'ordinary-desert-production/services');
   if (transferred.length) {
@@ -129,12 +132,20 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       row.alphaSingleSitePolicySha256 = result.alphaSingleSitePolicySha256;
       approvedAlphaRows.set(row, result.alphaSingleSitePolicySha256);
     }
+    const prestige = sites.filter(site => site.scope.placementAuthority === 'prestige');
+    if (prestige.length) {
+      const { guard } = requirePrestigeHandback({ sites: prestige, prefab, approvals: expectedApprovalSha256,
+        siteReviews: ports.siteReviews, verifySite: ports.verifySite });
+      handbackGuards.set(row, guard);
+    }
     entries.push(row);
   }
   if (entries.length === 0) return { newlyAdmitted: 0, qualifiedVersions: current.size, geometryReads: 0 };
   const { catalog, geometry, payloads } = pending ? pending.prepareTransfer(ports) : ports;
+  const packet = structuredClone(ports.packet);
+  assert.equal(sha(JSON.stringify(packet)), expectedApprovalSha256, 'Production baseline changed during owner intake');
   return writeOriginalServiceProduction({
     output: ports.output, builderHead: ports.builderHead, builderTree: ports.builderTree,
-    catalog, packet: structuredClone(ports.packet), geometry, payloads, entries,
+    catalog, packet, geometry, payloads, entries,
   });
 }

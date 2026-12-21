@@ -14,9 +14,58 @@ This command reopens existing sealed evidence. It does not create gameplay evide
 Use a UTF-8 JSON object with schema `prestige-sealed-review-v1`. Set `directory` relative to the index and `approvals` to the prior production-approvals.json.gz SHA-256 **after decompression**. Both `entry` and `prefab` use `{"file":"…","sha256":"…"}` relative to that directory. Each of the one or two `sites` uses the same fields plus `seal` (tested nonblock-stage-assets.json digest) and `launch` (launcher audit artifact digest). Supply `artifacts/<sha256>` beneath that directory for the original, evidence, native report, launch records, pair, browser reports, photos, and all cited Builder digests. Use the exact unsigned receipt bytes. Do not select filenames as trust roots.
 
 * A single site requires an independent Alpha policy. Optional `policy` is its artifact digest for cross-checking only. If absent, obtain owner review and reassemble with the reviewed reference before readback. The normal owner must still call openAlphaSingleSiteIntakePolicy and use the guarded writer.
-* With two sites the scopes, plans, placement/paving stages and browser sessions must be distinct. A changed launcher or seal on a new candidate requires its own compatibility review outside this command.
+* With two sites the scopes, plans, placement/paving stages and browser sessions must be distinct. A changed launcher still refuses. The CLI accepts only a current installed seal.
 * This first path handles turn-zero Village first-road residences and passive public buildings. Keep jobs, rotated or retained-road proofs, and house template/bed registration on their own paths. A residential fixture proposal never creates a housing role.
 * Append `--existing` only to audit an already published row. Drift is reported, never reused as a fresh seal. This mode outputs no receiving or readback proposal. It cannot add an admission.
+
+## Detached owner handback
+
+Keep each site receipt, report, launcher, pair and manifest on its original digest. The index and
+qualified writer must still name the independently reviewed current approval baseline. An old
+index, changed launcher, stale prefab or invalid original proof still refuses at its stock gate.
+
+For a changed seal the owner passes the same two additional arguments to both stock functions.
+The CLI cannot load them from a candidate.
+
+```js
+const review = await prepare({indexFile, indexPin, siteReviews, verifySite});
+// Inspect review.result.handback. Continue through normal independent owner review.
+// Only the authorized owner supplies siteReviews and verifySite alongside the
+// existing arguments to writeQualifiedOriginalServiceProduction.
+```
+
+Use a Map keyed by the complete original site receipt SHA-256. Each value supplies
+`{bytes, expectedSha256, readArtifact}` with the owner pin from a separate trusted channel.
+The synchronous reader returns raw bytes by digest. The pinned JSON has schema
+`prestige-owner-site-review-v1`, the active `owner` object, receipt digests `site` and `prefab`,
+and `from` and `to`. Each side pins `commit` (full Git ID), `seal` (raw manifest), `approvals`
+(uncompressed), `report` (native generation from the original placement stage), `occupancy`
+(draft capacity), and `observation` (independent readback). Each digest is lowercase SHA-256.
+
+The owner must supply a trusted synchronous `verifySite({build,site,prefab,owner,report,capacity})`.
+Recompute the observation from that exact build and installed source. Return the identities
+`commit, seal, approvals, owner, site, prefab, baseline, report, capacity` and independent
+digests of ordered competing `choices`, `mounted` inputs, `terrain`, predecessor and road
+`ownership`, `swaps`, live `occupancy` and `jobs`. Copying the expected observation or
+using draft capacity as live behavior is invalid. Without this verifier, hold the site.
+
+Only one unrelated append with an intact ordered prefix and checked shell packaging is supported.
+`PRESTIGE_SITE_HOLD` carries per-site `decisions`. Resolve a named missing input on its indicated
+side first. Physical drift ties all five checks together. Isolated live occupancy or job drift
+requires gameplay, normal Save and independent offline recovery. The existing writer still needs
+a complete stock receipt. Never splice evidence. A decision grants no policy or publication rights.
+
+The 1488 → 1490 replay is opt-in and excluded from `npm test`. Use a separate LF checkout
+of the reviewed five-file deployment on `f48195d5` with 1488 history. Keep the original
+unpacked native archive outside the repository. Set `MEADOWACRE` to its root and run
+
+```
+node --test tests/prestige-site-handback-1490.replay.mjs
+```
+
+Both revisions' pinned `report.json` and `occupancy.json` are required. Missing or altered
+files fail the replay. Only the drift regression uses actual generation. Positive readbacks
+are synthetic controls.
 
 ## Owner review
 
