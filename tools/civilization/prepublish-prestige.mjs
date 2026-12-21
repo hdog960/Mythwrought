@@ -1,5 +1,6 @@
 // Read already sealed, per-original review handoffs. No grant, policy creation or production writer.
 // See prepublish-prestige.md. A live decision still requires the independent owner's reviewed entries.
+import {checkColdCustody} from '../../tests/helpers/civ-prestige-cold-custody.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {spawn} from 'node:child_process';
@@ -18,6 +19,8 @@ import {resolvePack2BuilderAsset} from '../../src/builder-assets/pack2.mjs';
 import {continuationAuditSchema,inspectInstalledContinuation} from './inspect-installed-prestige-continuation.mjs';
 import {requireNewAlphaBuilding} from '../../src/civilization/alpha-building-scope.mjs';
 
+// Pinned stock launcher before cold custody. Only historical continuation controls can use it.
+const legacyLauncher='c6840949b73ae86337254abd00759f9e92ebb313b50f8c4fb43471f0e7ec3899';
 const sha=b=>createHash('sha256').update(b).digest('hex'), hash=o=>sha(JSON.stringify(o));
 const pin=s=>{assert.match(s,/^[0-9a-f]{64}$/);return s};
 const area='assets/civilization/ordinary-desert-production';
@@ -90,7 +93,7 @@ function checkStage(image,mounted,origin){
     assert.deepEqual(table.get(a.join()),[...a,c.asset,rotation,c.variant]);
   }
 }
-export function inspectInstalledPrestigeEvidence(receipt,artifact,entry,mounted,launch,seen,stockLauncher){
+export function inspectInstalledPrestigeEvidence(receipt,artifact,entry,mounted,launch,seen,stockLauncher,control=false){
   const {scope:s,evidence:e}=receipt, pair=JSON.parse(artifact(e.bearing.artifactSha256));
   const {scope,placement,paving,planBytes}=pair,plan=JSON.parse(planBytes);
   const r=JSON.parse(artifact(e.gameplay.artifactSha256)),origin=s.origin;
@@ -129,7 +132,8 @@ export function inspectInstalledPrestigeEvidence(receipt,artifact,entry,mounted,
     assert.equal(entry.role,'passive-public-access','continuation does not prove specialized role');
     assert.deepEqual(mounted.doors,[],'continuation does not prove operable doors');
     const {walk:priorWalk}=inspectInstalledContinuation(audit,r,artifact,{
-      stockLauncher,reportPin:e.gameplay.artifactSha256,sealPin:s.runtimeDependenciesSha256,overlayPin:hash(mounted),
+      stockLauncher:control && r.originalLauncherSha256===legacyLauncher ? legacyLauncher : stockLauncher,
+      reportPin:e.gameplay.artifactSha256,sealPin:s.runtimeDependenciesSha256,overlayPin:hash(mounted),
     });
     walk=priorWalk;
     for(const key of ['originalReport','navigation','custody']){
@@ -151,8 +155,10 @@ export function inspectInstalledPrestigeEvidence(receipt,artifact,entry,mounted,
   }
   const {keys,hits}=r.ownerCoverage;
   assert(keys.length&&hits.every(h=>h.count>=4));assert.deepEqual(hits.map(h=>h.key).sort(),keys);
-  if(audit.schema===continuationAuditSchema)return {report:r,launcher:stockLauncher};
+  if(audit.schema===continuationAuditSchema)return {report:r,launcher:r.originalLauncherSha256};
   assert.equal(audit.reportSha256,e.gameplay.artifactSha256);
+  if(!control || audit.launcherSha256===stockLauncher || 'browserCustody' in r || 'documentHistory' in audit)
+    checkColdCustody(r.browserCustody,audit);
   const [warm,cold]=audit.sessions;
   assert.equal(audit.sessions.length,2);assert.match(warm.visits[0],/^http:\/\/127\.0\.0\.1:\d+\/preboot$/);
   const url=new URL('/?alpha-preview',warm.visits[0]).href;
@@ -293,7 +299,7 @@ export async function prepare({indexFile,indexPin,control=false}){
   for(const row of spec.sites){
     const bytes=data(row),site=JSON.parse(bytes);
     assert.deepEqual(site.subject,subject);
-    const {report:r,launcher:tested}=inspectInstalledPrestigeEvidence(site,artifact,entry,mounted,row.launch,seen,launcher);
+    const {report:r,launcher:tested}=inspectInstalledPrestigeEvidence(site,artifact,entry,mounted,row.launch,seen,launcher,control);
     assert.equal(site.scope.runtimeDependenciesSha256,row.seal);
     if(!control){assert.equal(row.seal,seal,'stale installed seal');assert.equal(tested,launcher,'changed launcher')}
     if(native.nativeAccess.beacon){

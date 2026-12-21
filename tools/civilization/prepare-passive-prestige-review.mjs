@@ -1,5 +1,6 @@
 // Completeness check and unsigned review inputs only. The receiving owner must independently
 // authenticate the evidence, two sites and scope before using the qualified writer.
+import {checkColdCustody} from '../../tests/helpers/civ-prestige-cold-custody.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -389,6 +390,7 @@ async function verifySite(prefix) {
   const launch = await checked(prefix+'launch.json');
   assert.equal(launch.reportSha256,references[prefix+'report.json']);
   assert.equal(launch.launcherSha256,sha(await readFile('tests/civ-prestige-initial-road-browser.mjs')));
+  checkColdCustody(report.browserCustody,launch);
   assert.equal(launch.sessions.length,2);
   const [warm,cold] = launch.sessions;
   assert.match(warm.visits[0],/^http:\/\/127\.0\.0\.1:\d+\/preboot$/);

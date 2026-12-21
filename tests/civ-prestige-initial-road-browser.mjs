@@ -15,6 +15,7 @@ import {BLOCK} from '../src/voxel.mjs';
 import {physicalRegionAt} from '../src/world-height.mjs';
 import {inspectSavedVillageStage} from '../tools/civilization/village-plot-replay.mjs';
 import {recoverScopedSettlementFixture} from './helpers/civ-reviewed-offline-stage.mjs';
+import {startColdCustody,retireSavedTab} from './helpers/civ-prestige-cold-custody.mjs';
 import {walkStockStopBatch,aimStockVoxel} from './helpers/aetherwilds-stock-walk.mjs';
 
 const [file,pairPin,sourceFile,manifestPin,out,extraStops='[]',mode,builder,intrinsic,intrinsicPin,...unknown]=process.argv.slice(2);
@@ -165,11 +166,11 @@ const server=createServer(async(req,res)=>{
 await new Promise((ok,no)=>server.once('error',no).listen(0,'127.0.0.1',ok));
 const origin='http://127.0.0.1:'+server.address().port;
 const stop=()=>new Promise(ok=>{server.close(ok);server.closeAllConnections();});
-let context,page;
+let context,page,custody;
 // Opt-in for local machines with a real GPU. The same sealed application,
 // viewport, inputs and movement deadlines run in both independent launches.
 const nativeGpu = process.env.PRESTIGE_NATIVE_GPU==='1';
-async function launch(){
+async function launch(label){
   context=await chromium.launchPersistentContext(profile,{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,
     headless:true,viewport:{width:932,height:430},isMobile:true,hasTouch:true,
     args:nativeGpu ? ['--enable-gpu','--disable-crash-reporter'] : ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-crash-reporter']});
@@ -178,6 +179,7 @@ async function launch(){
   page.on('crash',()=>report.errors.push('renderer crashed'));
   page.on('dialog',d=>d.accept());
   page.setDefaultTimeout(120000);
+  await custody.begin(page,label);
 }
 async function boot(){
   await context.setOffline(true);
@@ -225,7 +227,9 @@ async function inspect(){
   return result;
 }
 try{
-  await launch();
+  custody=await startColdCustody(profile,origin);
+  report.browserCustody=custody.data;
+  await launch('warm');
   await page.goto(origin+'/preboot');
   await page.evaluate(async()=>{await navigator.serviceWorker.register('/sw-m5.js',{scope:'/',updateViaCache:'none'});});
   await page.waitForFunction(()=>navigator.serviceWorker.controller?.state==='activated');
@@ -346,15 +350,19 @@ try{
   await page.getByText('World edits verified and saved',{exact:true}).waitFor();
   report.settingsSave='World edits verified and saved';
   report.saved=await inspect();
+  await retireSavedTab(page,origin);
   await context.close();context=null;
+  await custody.closed('warm');
   await stop();
   await progress('saved');
   await assert.rejects(fetch(origin,{signal:AbortSignal.timeout(4000)}),e=>e.cause?.code==='ECONNREFUSED');
   report.originClosed='ECONNREFUSED';
-  await launch();
+  await launch('cold');
   await boot();
   report.cold=await inspect();
   assert.deepEqual(report.cold,report.saved);
+  await context.close();context=null;
+  await custody.closed('cold');
   assert.deepEqual(report.errors,[]);
   report.ok=true;
   await progress('cold');
