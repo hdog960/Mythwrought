@@ -6,7 +6,8 @@ import { createHash } from 'node:crypto';
 import { lstat, open, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { consecutiveVillageRoadStages, openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
+import { inspectPrestigeCandidatePair } from './prestige-candidate-pair.mjs';
+import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 
 const start=performance.now();
 const [mode,input,inputPin,destination,geometry,version,seal,stops,...extra]=process.argv.slice(2);
@@ -52,13 +53,12 @@ try {
   assert.equal(native.inputSha256,sha(bound));
   assert.deepEqual(native.source,request.source);
   assert(native.ok && native.sourceUnchanged && native.authority==='detached-only' && native.admitted===false);
-  assert.equal(sha(pair),native.pairSha256);
+  const {prestigePlanSha256}=inspectPrestigeCandidatePair(pair,native.pairSha256,request.source);
   const {scope,planBytes,placement,paving}=JSON.parse(pair), plan=JSON.parse(planBytes);
-  assert.equal(sha(planBytes),native.planSha256);
+  assert.equal(prestigePlanSha256,native.planSha256);
   assert.deepEqual(plan.original,{canonicalId:source.id,sourceVersion:version});
   assert.deepEqual(scope,{seed:request.seed,generator:acquisition.generator,site:acquisition.site.id});
   assert.deepEqual(scope,plan.scope);
-  assert(consecutiveVillageRoadStages(placement,paving,scope));
   assert.deepEqual(openVillagePlacementStage(placement,scope).stage.before,request.before);
   assert(plan.road.cells.length && plan.beforeSha256===request.beforeSha256);
   Object.assign(info,{scope,pairPin:native.pairSha256,planSha256:native.planSha256,acquisitionMs:acquisition.milliseconds});

@@ -84,8 +84,10 @@ export async function openPendingPrestigeSources(builder,production) {
     requireNewAlphaBuilding(subject);
     check(!registered.sourceVersion && !registered.placement && registered.settlements.length===0,'occupied-production-row');
     check(frozen.git('rev-parse',frozen.builderHead+':'+original.sourcePath)===original.sourceBlob,'changed-producer');
-    const {entry,fixture,blueprint}=await frozen.inherited.inspectPlacementSource(canonicalId,sourceVersion);
+    const inspected=await frozen.inherited.inspectPlacementSource(canonicalId,sourceVersion);
+    const {entry,fixture,blueprint}=inspected;
     check(authenticatePinnedBlueprint(blueprint,original)===sourceVersion,'requires-separate-payload-version');
+    const readTransfer=()=>({original:structuredClone(original),payload:Buffer.from(JSON.stringify(blueprint))});
     const {category,biome,size}=entry;
     assert.deepEqual([registered.category,registered.biome,registered.size,entry.sourceVersion],[category,biome,size,sourceVersion]);
     const eligibleClasses=classes.filter(c=>isSettlementSizeEligible(c,size));
@@ -107,6 +109,26 @@ export async function openPendingPrestigeSources(builder,production) {
         basis:'single-trade-constructor',initialRequest:{producer:'frozen-builder',source:{...subject,placementContractSha256:contractSha256,turnContracts}},
         receiver:'--pending-theater',requires:['prefab-receipt','site-evidence','owner-review']},
         retainedRefusal:'requires-initial-theater-receiver'};
+    }
+    // Module plans have openings, not Hearth portals. Derive the *same bytes* as native
+    // placement, including Builder's contract ordering. No navigation or site grant here.
+    if(!fixture && /^r3:/.test(canonicalId) && Array.isArray(blueprint.modules)){
+      const {originalModulePlacement}=await import('./original-module-placement.mjs');
+      const {isOriginalModuleBlueprint,originalModuleStaticPlacements}=await import('../../src/civilization/settlement-materializer.mjs');
+      check(isOriginalModuleBlueprint(blueprint) && !original.pairedDoorOverlay,'unsupported-module-source');
+      const {x,y,z}=blueprint.envelope;
+      assert.deepEqual([blueprint.type,blueprint.biome,blueprint.size,x,y,z],[category,biome,size,0,0,0]);
+      const placement=createPlacementContract(originalModulePlacement(blueprint,sourceVersion,biome));
+      assert.deepEqual(placement.dimensions,original.dimensions);
+      assert.deepEqual(placement.foundations,inspected.foundations);
+      assert.deepEqual(placement.entrances,inspected.entrances.map(({at,facing})=>({at,facing,road:true})));
+      const cells=originalModuleStaticPlacements(blueprint,sourceVersion);
+      check(cells.length>0,'missing-module-cells');
+      return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,
+        sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256:hash(placement),
+        dimensions:placement.dimensions,contacts:placement.foundations.length,turns:0,
+        openings:inspected.entrances,cells:cells.length,state:'source-bound-only',basis:'frozen-original-module',
+        requires:['prefab-receipt','site-evidence','owner-review']},retainedRefusal:'requires-module-placement-receiver'};
     }
     const portals=blueprint.portals?.filter(p=>p.from==='outside');
     const deep=!fixture && isOpenRecess(blueprint);
@@ -187,7 +209,7 @@ export async function openPendingPrestigeSources(builder,production) {
         planPlacement:(id,o,terrain)=>matches(id,o)&&o.turns===turns?
           planBuildingPlacement(placement,{origin:o.origin,turns},terrain):null});
     }
-    return {report,forScreen,mounted};
+    return {report,forScreen,mounted,placement:structuredClone(placement),readTransfer};
   }
   // Only the source-preparation report may show these local X lanes. No world or site proof.
   async function entranceClearance({canonicalId:id,sourceVersion,reason,site=null,turns=0}) {

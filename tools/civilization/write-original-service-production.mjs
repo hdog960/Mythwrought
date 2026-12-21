@@ -106,7 +106,17 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
   assert.equal(current.size, ports.packet.admissions.length, 'Existing catalog contains duplicate identities');
   const entries = [];
   const seen = new Set();
-  for (const { entry, prefab, sites, expectedScopes, alphaSingleSitePolicy } of reviewedEntries) {
+  let pending;
+  if (ports.pendingBuilder !== undefined) {
+    const { bindPendingWriterSources } = await import('./prestige-qualification-flow.mjs');
+    pending = await bindPendingWriterSources({ root: ports.root ?? process.cwd(), builder: ports.pendingBuilder,
+      entries: reviewedEntries.map(review => review.entry) });
+    assert.equal(expectedApprovalSha256, pending.approvalsSha256, 'Pending source catalog baseline changed');
+    assert.deepEqual([ports.builderHead, ports.builderTree], [pending.builderHead, pending.builderTree]);
+  }
+  for (const [index, review] of reviewedEntries.entries()) {
+    const { prefab, sites, expectedScopes, alphaSingleSitePolicy } = review;
+    const entry = pending ? { ...review.entry, ...pending.bound[index] } : review.entry;
     assert.ok(!seen.has(entry.canonicalId), 'Duplicate reviewed original: ' + entry.canonicalId);
     seen.add(entry.canonicalId);
     const result = assessOriginalProductionIntake({ entry, prefab, sites, expectedScopes, alphaSingleSitePolicy, existing: current.get(entry.canonicalId) });
@@ -122,8 +132,9 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
     entries.push(row);
   }
   if (entries.length === 0) return { newlyAdmitted: 0, qualifiedVersions: current.size, geometryReads: 0 };
+  const { catalog, geometry, payloads } = pending ? pending.prepareTransfer(ports) : ports;
   return writeOriginalServiceProduction({
     output: ports.output, builderHead: ports.builderHead, builderTree: ports.builderTree,
-    catalog: ports.catalog, packet: structuredClone(ports.packet), geometry: ports.geometry, payloads: ports.payloads, entries,
+    catalog, packet: structuredClone(ports.packet), geometry, payloads, entries,
   });
 }

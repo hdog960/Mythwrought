@@ -1,3 +1,4 @@
+import {pins as productionPins} from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
 import {PRESTIGE_SEARCH_MS} from './prestige-lot-budget.mjs';
 import {originalSettlementBuildingCount} from '../../src/civilization/settlement-catalog-offer.mjs';
 import {checkPendingRetainedQa,openRetainedStageForReview} from './pending-retained-road-qa.mjs';
@@ -147,7 +148,9 @@ async function readProduction(root) {
 }
 
 // Precursor needs no road, save, pose or installed site. Reports are never read back as authority.
-export async function preparePendingSources({root,builder,ids}) {
+export function preparePendingSources(input) { return pendingBatch(input); }
+
+async function pendingBatch({root,builder,ids},transfers) {
   const started=performance.now();
   check(ids.length>0 && ids.length<=6 && ids.length===new Set(ids).size && ids.every(id=>/^r[1-3]:[a-z0-9:-]{1,100}$/.test(id)),
     'Expected 1 to 6 distinct original IDs');
@@ -158,12 +161,63 @@ export async function preparePendingSources({root,builder,ids}) {
   const setupMs=Math.round(performance.now()-started);
   const records=[];
   for(const id of ids){
-    const {report}=await opened.inspect(id);
+    const {report,placement,readTransfer}=await opened.inspect(id);
+    if(placement){
+      const {canonicalId,sourceVersion,biome,sourcePath:path,sourceBlob:blob,contractSha256}=report;
+      check(placement.canonicalId===canonicalId && placement.sourceVersion===sourceVersion &&
+        jsha(placement)===contractSha256,'pending-contract-mismatch');
+      report.writerSource={canonicalId,sourceVersion,biome,source:{path,blob},placement};
+      if(transfers)transfers.push(readTransfer());
+    }
     const entranceClearance=await opened.entranceClearance(report);
     records.push(entranceClearance ? {...report,entranceClearance} : report);
   }
   return {schema:schema+'.pending-sources',advisoryOnly:true,grantsPlacementAuthority:false,newlyAdmitted:0,
     builderHead:opened.builderHead,builderTree:opened.builderTree,records,setupMs,milliseconds:Math.round(performance.now()-started)};
+}
+
+// Both the unsigned packet and the owner's writer re-open the frozen source. A serialized
+// report is never an input. Never infer classes, role, evidence or an approval from a binding.
+export async function bindPendingWriterSources({root,builder,entries}){
+  const transfers=[];
+  const batch=await pendingBatch({root,builder,ids:entries.map(e=>e.canonicalId)},transfers);
+  const bound=entries.map((entry,i)=>{
+    const record=batch.records[i], exact=record.writerSource;
+    check(exact && exact.canonicalId===entry.canonicalId && exact.sourceVersion===entry.sourceVersion &&
+      (entry.biome===undefined || entry.biome===exact.biome) &&
+      (entry.sourcePath===undefined || entry.sourcePath===exact.source.path) &&
+      (entry.sourceBlob===undefined || entry.sourceBlob===exact.source.blob) &&
+      (entry.source===undefined || entry.source==='frozen-builder-pending' ||
+        entry.source?.path===exact.source.path && entry.source?.blob===exact.source.blob),
+    'pending-source-mismatch: '+(record.reason??entry.canonicalId));
+    check((entry.placement===undefined || jsha(entry.placement)===record.contractSha256) &&
+      (entry.contractSha256===undefined || entry.contractSha256===record.contractSha256) &&
+      (entry.placementContractSha256===undefined || entry.placementContractSha256===record.contractSha256),
+    'pending-contract-mismatch');
+    return exact;
+  });
+  // Same bounded geometry transport as prepare-passive-prestige-review, without
+  // modifying the baseline. Only the guarded owner writer may persist a result.
+  function prepareTransfer(ports){
+    check(jsha(ports.catalog)===productionPins.expectedIndexSha256 &&
+      jsha(ports.geometry)===jsha(productionPins.geometry),'pending-catalog-mismatch');
+    const catalog=structuredClone(ports.catalog), geometry={...ports.geometry}, payloads=new Map();
+    for(const {original,payload} of transfers){
+      const {canonicalId,version,sourcePath,sourceExport,sourceBlob}=original;
+      check(sha(payload)===version && JSON.parse(payload).id===canonicalId,'pending-payload-mismatch');
+      for(const rows of [catalog.sources,catalog.geometry.records])
+        check(!rows.some(r=>r.canonicalId===canonicalId || r.version===version),'occupied-pending-geometry');
+      check(!Object.hasOwn(geometry,version),'occupied-pending-geometry');
+      catalog.sources.push({...original,sourceSelection:'bounded'});
+      catalog.geometry.records.push({canonicalId,version,sourcePath,sourceExport,sourceBlob,producerId:canonicalId,bytes:payload.length});
+      geometry[version]='ordinary-desert-production/services';
+      payloads.set(version,Buffer.from(payload));
+    }
+    for(const [version,bytes] of ports.payloads??[])
+      check(payloads.has(version) && sha(bytes)===version,'foreign-pending-payload');
+    return {catalog,geometry,payloads};
+  }
+  return {builderHead:batch.builderHead,builderTree:batch.builderTree,approvalsSha256:productionPins.expectedApprovalSha256,bound,prepareTransfer};
 }
 
 export async function runQualificationFlow({root,work,validateOnly=false,now=()=>performance.now()}) {
@@ -330,8 +384,23 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
   const [input,out,...flags]=process.argv.slice(2);
   if(input==='--prepare-pending'){
     const [destination,...ids]=flags;
-    check(out && destination,'--prepare-pending BUILDER OUTPUT.json ID [ID ...]');
-    const result=await preparePendingSources({root:process.cwd(),builder:out,ids});
+    const withPair=ids[1]==='--pair';
+    check(out && destination && (!withPair || ids.length===4 && digest.test(ids[3])),
+      '--prepare-pending BUILDER OUTPUT.json ID [ID ... | --pair FILE SHA256]');
+    const result=await preparePendingSources({root:process.cwd(),builder:out,ids:withPair?[ids[0]]:ids});
+    if(withPair){
+      const {inspectPrestigeCandidatePair}=await import('./prestige-candidate-pair.mjs');
+      const [record]=result.records;
+      try{
+        check(record.writerSource,'no-unique-writer-source');
+        const info=await stat(ids[2]);
+        check(info.isFile()&&info.size<=32*1024*1024,'unbounded-pair');
+        record.pairCheck=inspectPrestigeCandidatePair(await readFile(ids[2]),ids[3],record.writerSource);
+      }catch(error){
+        record.pairCheck={state:'refused',reason:error.message.slice(0,180),provesSite:false};
+        process.exitCode=1;
+      }
+    }
     await writeFile(destination,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
     console.log(JSON.stringify(result));
     if(result.records.some(r=>r.state==='refused'))process.exitCode=1;

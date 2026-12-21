@@ -45,16 +45,24 @@ const builderDigests = a => [a.native, a.builderVisuals, a.installedPaintAndSilh
   a.archivedPhysicalSha256].filter(value => digest.test(value ?? ''));
 
 /** Deterministic unsigned owner-review packet, or exact per-candidate refusals. No approvals, pins or writes. */
-export async function preparePrefabReviewPacket({ root, manifest, builderEvidence, read = readFile }) {
+export async function preparePrefabReviewPacket({ root, manifest, builderEvidence, pendingBuilder, read = readFile }) {
   if (manifest?.schema !== 'mythwrought.prefab-review-manifest.v1' || !Array.isArray(manifest.candidates))
     throw Error('Expected a mythwrought.prefab-review-manifest.v1 manifest');
   const at = path => isAbsolute(path) ? path : resolve(root, path);
   const tryRead = async path => { try { return await read(at(path)); } catch { return null; } };
   const approvalsBytes = gunzipSync(await read(resolve(root, 'assets/civilization/ordinary-desert-production/production-approvals.json.gz')));
   const admitted = new Set(JSON.parse(approvalsBytes).admissions.map(row => row.canonicalId + '@' + row.sourceVersion));
+  let pending;
+  if (pendingBuilder !== undefined) {
+    const { bindPendingWriterSources } = await import('./prestige-qualification-flow.mjs');
+    const entries = await Promise.all(manifest.candidates.map(async candidate => typeof candidate.placement === 'string' ?
+      { ...candidate, placement: JSON.parse(await tryRead(candidate.placement) ?? 'null') } : candidate));
+    pending = await bindPendingWriterSources({ root, builder: pendingBuilder, entries });
+    if (sha(approvalsBytes) !== pending.approvalsSha256) throw Error('Pending source catalog baseline changed');
+  }
   const seenSubjects = new Map();
   const results = [];
-  for (const candidate of manifest.candidates) {
+  for (const [index, candidate] of manifest.candidates.entries()) {
     const { canonicalId, sourceVersion, role, placement, closure, payload, artifact, artifactSha256, dependencies = 'current' } = candidate;
     const missing = [];
     const refuse = (check, reason, detail) => missing.push({ check, reason, ...(detail !== undefined && { detail }) });
@@ -79,7 +87,13 @@ export async function preparePrefabReviewPacket({ root, manifest, builderEvidenc
     else if (digest.test(artifactSha256 ?? '') && sha(artifactBytes) !== artifactSha256) refuse('artifact', 'stale-artifact', sha(artifactBytes));
     const authored = artifactBytes ? JSON.parse(artifactBytes) : null;
     // Subject: exact contract, and the dependency closure as it stands in this checkout.
-    const contract = typeof placement === 'string' ? JSON.parse(await tryRead(placement) ?? 'null') : placement ?? null;
+    const binding = pending?.bound[index];
+    if (binding && authored) {
+      const producer = sourceIdentity(authored);
+      if (!producer || producer.head !== pending.builderHead || producer.tree !== pending.builderTree || producer.blob !== binding.source.blob)
+        refuse('structure', 'foreign-pending-producer');
+    }
+    const contract = binding ? binding.placement : typeof placement === 'string' ? JSON.parse(await tryRead(placement) ?? 'null') : placement ?? null;
     if (contract?.canonicalId !== canonicalId || contract?.sourceVersion !== sourceVersion) refuse('foundationContract', 'missing-or-foreign-contract');
     let closureRows = null;
     if (dependencies === 'recorded') {
@@ -156,9 +170,11 @@ export async function preparePrefabReviewPacket({ root, manifest, builderEvidenc
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   const [manifestPath, ...rest] = process.argv.slice(2);
   const builderFlag = rest.find(arg => arg.startsWith('--builder-evidence='));
-  if (!manifestPath || rest.some(arg => arg !== builderFlag))
-    throw Error('Usage: node tools/civilization/prepare-prefab-review-packet.mjs MANIFEST.json [--builder-evidence=DIR]');
+  const pendingFlag = rest.find(arg => arg.startsWith('--bind-pending='));
+  if (!manifestPath || rest.some(arg => arg !== builderFlag && arg !== pendingFlag) || new Set(rest).size !== rest.length ||
+    pendingFlag === '--bind-pending=')
+    throw Error('Usage: node tools/civilization/prepare-prefab-review-packet.mjs MANIFEST.json [--builder-evidence=DIR] [--bind-pending=BUILDER]');
   const packet = await preparePrefabReviewPacket({ root: process.cwd(), manifest: JSON.parse(await readFile(manifestPath)),
-    builderEvidence: builderFlag?.slice('--builder-evidence='.length) });
+    pendingBuilder: pendingFlag?.slice('--bind-pending='.length), builderEvidence: builderFlag?.slice('--builder-evidence='.length) });
   process.stdout.write(JSON.stringify(packet, null, 2) + '\n');
 }
