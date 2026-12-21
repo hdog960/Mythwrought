@@ -1,5 +1,6 @@
 import {createHash} from 'node:crypto';
 import {BLOCK} from '../../src/voxel.mjs';
+import {describeOpenedFrontage,rejectFrontage} from './retained-frontage-disposition.mjs';
 import {orientFoundationContact} from '../../src/civilization/settlement-foundation-centers.mjs';
 import {draftVillagePlacementStorage,readVillagePlacementSave} from '../../src/civilization/placement-save-repair.mjs';
 import {openVillagePlacementStage,consecutiveVillageRoadStages,encodeVillagePlacementStage} from '../../src/civilization/placement-stage.mjs';
@@ -21,8 +22,13 @@ const regionOf=id=>id?.split(':').slice(-2).map(Number);
 /** Developer-only receiver. Call with an independently reviewed input pin and
  * the authenticated candidate-only stock catalog/approved mounting adapter.
  * No input is a lease; output bytes may not be installed by this tool. */
-export async function prepareRetainedPrestigeHillDraft({
-  reviewBytes, expectedReviewSha256, placement, paving, brushPlan, specBytes, reservationBytes, catalog, buildHearthsDoorSuccessor,
+export async function prepareRetainedPrestigeHillDraft(input={}){
+  const result=await prepareDraft(input);
+  return input.includeFrontage===true&&!result.ok?{...result,frontage:rejectFrontage(result)}:result;
+}
+
+async function prepareDraft({
+  reviewBytes, expectedReviewSha256, placement, paving, brushPlan, specBytes, reservationBytes, catalog, buildHearthsDoorSuccessor, includeFrontage,
 }={}) {
   try {
     if(typeof reviewBytes!=='string'||!pins.test(expectedReviewSha256??'')||sha(reviewBytes)!==expectedReviewSha256)
@@ -106,6 +112,8 @@ export async function prepareRetainedPrestigeHillDraft({
     const raised=open(draft);
     if(!await confirmReviewedHillFootingRaised({proof,world:raised,storage:draft,expectedRaisedSha256:r.raisedBeforeSha256}))
       return fail('wrong-raised-retained-owner-image');
+    const frontage=result=>({frontage:describeOpenedFrontage(JSON.parse(result.planBytes),old.road,
+      result.planSha256,{proof,brushSha256:r.brushSha256})});
     const retained=w=>old.road.every(({at,state})=>same(w.getPack2State(...at),state));
     if(!retained(raised)||!joint&&!verifyPavedVillageConnections(raised,[course.route]).ok)return fail('wrong-raised-retained-road');
     if(joint){
@@ -136,7 +144,7 @@ export async function prepareRetainedPrestigeHillDraft({
         before:originalBanks,staged:paved.staged,extension:r.extension});
       if(sha(extension)!==r.extensionSha256)return fail('different-stock-joint-extension');
       return {ok:true,state:'detached-unapplied-joint-hill-road-stage',scope,original,pose,reviewSha256:expectedReviewSha256,
-        retainedPavers:old.road.length,newPaving:paved.road.length,road:planned.road,
+        ...(includeFrontage===true&&frontage(got)),retainedPavers:old.road.length,newPaving:paved.road.length,road:planned.road,
         planSha256:got.planSha256,placement:got.placement,paving:got.paving,extension,grantsAuthority:false};
     }
     const prepared=await preparePrestigeSettlement({world:raised,storage:draft,site,catalog,reservedAt,buildHearthsDoorSuccessor,
@@ -148,7 +156,7 @@ export async function prepareRetainedPrestigeHillDraft({
        !rows.every(row=>after.get(...row.at)===row.after)||js(read(storage))!==originalOwnerBytes)
       return fail('wrong-final-retained-hill-image');
     return {ok:true,state:'detached-unapplied-retained-road-stage',scope,original,pose,reviewSha256:expectedReviewSha256,
-      originalOwnerSha256:r.beforeSha256,raisedBeforeSha256:r.raisedBeforeSha256,retainedRoadSha256:r.pavingSha256,
+      ...(includeFrontage===true&&frontage(prepared)),originalOwnerSha256:r.beforeSha256,raisedBeforeSha256:r.raisedBeforeSha256,retainedRoadSha256:r.pavingSha256,
       retainedPavers:old.road.length,hillRows:rows.length,newPaving:0,route:course.route,planSha256:prepared.planSha256,
       placement:prepared.placement,placementSha256:sha(prepared.placement),grantsAuthority:false};
   } catch(error) {return fail('retained-hill-input-refused');}

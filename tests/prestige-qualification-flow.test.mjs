@@ -22,6 +22,9 @@ test('command validates genuine predecessor, refuses pin/scope/duplicate and pre
     assert.equal(validated.signedRoad.plots,14);
     assert.equal(validated.grantsPlacementAuthority,false);
     assert.equal(validated.records.length,2);
+    // These are genuine inherited pavers, but neither candidate has a pinned bearing plan.
+    for(const r of validated.records)assert.deepEqual(r.frontage,
+      {state:'reject',advisoryOnly:true,reason:'missing-owner-pinned-native-stage'});
     assert.ok(validated.records.every(row=>row.site.state==='not-tested'&&row.prefab.state==='missing'));
     assert.equal(validated.records[0].intake.state,'existing');
     assert.equal(validated.records[1].intake.state,'needs-prefab-receipt');

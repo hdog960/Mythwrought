@@ -1,6 +1,7 @@
 import {pins as productionPins} from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
 import {PRESTIGE_SEARCH_MS} from './prestige-lot-budget.mjs';
 import {originalSettlementBuildingCount} from '../../src/civilization/settlement-catalog-offer.mjs';
+import {rejectFrontage} from './retained-frontage-disposition.mjs';
 import {checkPendingRetainedQa,openRetainedStageForReview} from './pending-retained-road-qa.mjs';
 import {summarizePrefabLayerInput} from './inspect-prefab-layers.mjs';
 import { inspectPack5SourceAdmissibility } from './prestige-pack5-source-precheck.mjs';
@@ -370,6 +371,13 @@ export async function runQualificationFlow({root,work,validateOnly=false,now=()=
       continue;
     }
     eligible.push({...entry,classes:[road.site.classification]});eligibleRecords.push(record);
+  }
+  // Input-only triage. A missing verified handoff is not a negative terrain survey.
+  // Do not use this field for screening, skipped work, installation or admission.
+  if(validateOnly)for(const row of result.records){
+    const stage=row.pendingRetainedStage;
+    row.frontage=row.site.state==='refused'?rejectFrontage(row.site):
+      stage?.frontage??rejectFrontage(stage);
   }
   if(eligible.length&&!validateOnly){
     const screen=createArchivedRoadScreen({root,catalog,now,searchEnd,reuseArchiveAuthentication:work.reuseArchiveAuthentication===true});

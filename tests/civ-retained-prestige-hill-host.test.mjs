@@ -7,6 +7,8 @@ test('unreviewed bytes refuse before catalog or world is read',async()=>{
  const catalog={get(){assert.fail('must not call catalog');}};
  assert.deepEqual(await prepareRetainedPrestigeHillDraft({reviewBytes:'{}',expectedReviewSha256:'b'.repeat(64),catalog}),
   {ok:false,state:'unreviewed-hill-input'});
+ const refused=await prepareRetainedPrestigeHillDraft({reviewBytes:'{}',expectedReviewSha256:'b'.repeat(64),catalog,includeFrontage:true});
+ assert.deepEqual(refused.frontage,{state:'reject',advisoryOnly:true,reason:'unreviewed-hill-input'});
  const reviewBytes=JSON.stringify({kind:'mythwrought.dev-retained-hill-input.v1',raisedBeforeSha256:'a'.repeat(64)});
  assert.deepEqual(await prepareRetainedPrestigeHillDraft({reviewBytes,expectedReviewSha256:sha(reviewBytes),catalog,
   placement:'x',paving:'y',brushPlan:{},specBytes:'{}',reservationBytes:'{}'}),{ok:false,state:'wrong-reviewed-hill-artifact'});

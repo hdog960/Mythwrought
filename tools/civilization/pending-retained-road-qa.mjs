@@ -3,6 +3,7 @@ import {consecutiveVillageRoadStages,openVillagePlacementStage} from '../../src/
 import {settlementClassForSite} from '../../src/civilization/settlement-identity.mjs';
 import {housePositions} from '../../src/civilization/hearth-materializer.mjs';
 import {VILLAGE_ROAD_PAVING_ID} from '../../src/civilization/village-road.mjs';
+import {describeOpenedFrontage} from './retained-frontage-disposition.mjs';
 
 const schema='mythwrought.pending-retained-road-qa.v1';
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -120,6 +121,7 @@ export async function openRetainedStageForReview({packetBytes,expectedPacketSha2
   const {road,portal,anchor}=openRetainedStageChain({prior:String(a.prior),paving:String(a.paving),next:String(a.next),planBytes,
     scope,pose,pins:{before:plan.beforeSha256},contract,source,candidate});
   return {state:'native-stage-ready-for-review',...base,scope,pose,subject:candidate,ownerReviewSha256:expectedPacketSha256,
+    frontage:describeOpenedFrontage(plan,road.road,pins.plan),
     retained:{plots:road.plots.length,pavers:road.road.length,beforeSha256:plan.beforeSha256,prior:pins.prior,paving:pins.paving},
     proposed:{nativeStageSha256:pins.next,nativePlanSha256:pins.plan,portal,anchor},pending:[...requiredReviews]};
  }catch(error){return {state:'refused',...base,reason:error.message};}
