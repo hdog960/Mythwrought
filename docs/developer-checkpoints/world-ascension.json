@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "fd7ceb8f15b043212dd1f8617bf074d5c9ec3045",
+  "head": "af0f307fff4609b0417d21d85409b4f4d2927e7c",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Move Prestige on after 90 seconds per lot",
+  "phase": "Prestige developer qualification",
   "session": "dot-20261218-publisher-01",
   "operator": "personal",
-  "done": "Added one 90-second monotonic search deadline for each distinct lot across shifts, legal rotations, grades and detached placement checks. Expired lots skip to the next distinct option in the existing bounded shortlist. No changes to runtime, installs, Save, cold reopening or writer policy.",
-  "blocker": "Synchronous detached native work cannot be interrupted mid-function; late results are discarded at the next safe boundary. No forced cancellation of writes.",
-  "remaining": "First and required second sites still need independent trusted site inputs. No spontaneous ground discovery on an unprovided site. Verify impact on actual admissions, not just planner timing.",
-  "next": "Use the limit in the next real qualification run and prefer previously authenticated sites. Keep total prompt-to-catalog measurement separate from this per-lot cutoff.",
+  "done": "Replaced the blanket zero-variant refusal with exact independently bound authored variants and mounted owner/door checks. General developer tool only, no site or role grants.",
+  "blocker": "No fully qualified new catalog admission in this checkpoint.",
+  "remaining": "Ordinary Copperdate site and real catalog approval are still open; faster launch handoff and connector are separate. Preserve historical receipts.",
+  "next": "Use the shared checker on exact candidate proof; continue genuine ordinary placement, Save, and offline reopen.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "19 focused owner tests passed with frozen Builder and exact tracked archives, including 90-second cutoff, automatic advance and unchanged owner data.",
-    "Agent normal CLI archived control preserved the ordinary no-fit verdict. Owner manifest verification passed for all 1,566 unchanged runtime assets."
+    "7 focused owner tests passed including exact Windshade and Copperdate variant/position negatives and Snowbud zero-override control",
+    "Exact independent Windshade mounted archive checks: 241 anchors and 6 door panels; 5 mutations rejected",
+    "1,566 unchanged runtime cache assets"
   ],
   "files": [
-    "tests/civ-road-ready-parcels.test.mjs",
-    "tools/civilization/initial-prestige.md",
-    "tools/civilization/paired-theater-frontage.mjs",
-    "tools/civilization/plan-initial-prestige-frontage.mjs",
-    "tools/civilization/prestige-archived-road-screen.mjs",
-    "tools/civilization/prestige-lot-budget.mjs",
-    "tools/civilization/prestige-qualification-flow.mjs",
-    "tools/civilization/rank-road-ready-parcels.mjs"
+    "tests/prestige-hearth-variants.test.mjs",
+    "tools/civilization/pending-prestige-source.mjs",
+    "tools/civilization/prepare-pending-prefab-visual-fixture.md",
+    "tools/civilization/prepare-pending-prefab-visual-fixture.mjs",
+    "tools/civilization/prestige-hearth-variants.mjs",
+    "tools/civilization/qualify-residential-building-family.mjs"
   ],
   "recovery": [
-    "Parent 1473 01fc247949a42cbb510fb4cd35661f675598ab78. Runtime manifest and production catalog unchanged.",
-    "Keep verified prior lot and gameplay evidence unchanged. Dot remains sole publisher."
+    "Code-only, tool-only change. Preserve existing scene, registry, public main and all signed earlier evidence. No user save changes."
   ]
 }
