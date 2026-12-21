@@ -1,0 +1,389 @@
+{
+  "origin": "http://127.0.0.1:37105",
+  "protocol": [
+    {
+      "utc": "2026-12-20T22:07:36.309Z",
+      "event": "Network.emulateNetworkConditions",
+      "offline": true
+    },
+    {
+      "utc": "2026-12-20T22:07:36.333Z",
+      "event": "Network.emulateNetworkConditions",
+      "offline": true
+    },
+    {
+      "utc": "2026-12-20T22:07:36.337Z",
+      "event": "Network.emulateNetworkConditions",
+      "offline": true
+    },
+    {
+      "utc": "2026-12-20T22:07:36.398Z",
+      "event": "Network.responseReceived",
+      "url": "http://127.0.0.1:37105/?alpha-preview",
+      "requestId": "E5ACAAAACC903FD014F38B9280E27BDE",
+      "status": 200,
+      "fromServiceWorker": true
+    },
+    {
+      "utc": "2026-12-20T22:07:36.407Z",
+      "event": "Page.frameNavigated",
+      "url": "http://127.0.0.1:37105/?alpha-preview"
+    },
+    {
+      "utc": "2026-12-20T22:07:38.078Z",
+      "event": "Network.emulateNetworkConditions",
+      "offline": true
+    },
+    {
+      "utc": "2026-12-20T22:07:43.287Z",
+      "event": "Network.emulateNetworkConditions",
+      "offline": true
+    },
+    {
+      "utc": "2026-12-20T22:07:43.291Z",
+      "event": "Page.navigate",
+      "url": "http://127.0.0.1:37105/?alpha-preview"
+    },
+    {
+      "utc": "2026-12-20T22:07:43.297Z",
+      "event": "Network.requestWillBeSent",
+      "url": "http://127.0.0.1:37105/?alpha-preview",
+      "requestId": "5BB8F2A538315C40E0587F55ECC4BE65",
+      "method": "GET",
+      "browserUTC": "2026-12-20T22:07:43.296Z"
+    },
+    {
+      "utc": "2026-12-20T22:07:43.304Z",
+      "event": "Network.responseReceived",
+      "url": "http://127.0.0.1:37105/?alpha-preview",
+      "requestId": "5BB8F2A538315C40E0587F55ECC4BE65",
+      "status": 200,
+      "fromServiceWorker": true
+    },
+    {
+      "utc": "2026-12-20T22:07:43.313Z",
+      "event": "Page.frameNavigated",
+      "url": "http://127.0.0.1:37105/?alpha-preview"
+    },
+    {
+      "utc": "2026-12-20T22:12:17.606Z",
+      "event": "Network.emulateNetworkConditions",
+      "offline": true
+    },
+    {
+      "utc": "2026-12-20T22:12:17.628Z",
+      "event": "Network.emulateNetworkConditions",
+      "offline": true
+    },
+    {
+      "utc": "2026-12-20T22:12:17.629Z",
+      "event": "Network.emulateNetworkConditions",
+      "offline": true
+    },
+    {
+      "utc": "2026-12-20T22:12:17.630Z",
+      "event": "Network.emulateNetworkConditions",
+      "offline": true
+    },
+    {
+      "utc": "2026-12-20T22:12:17.691Z",
+      "event": "Network.responseReceived",
+      "url": "http://127.0.0.1:37105/?alpha-preview",
+      "requestId": "A803A3058DC3567550D5F1B2EC25F5C4",
+      "status": 200,
+      "fromServiceWorker": true
+    },
+    {
+      "utc": "2026-12-20T22:12:17.699Z",
+      "event": "Page.frameNavigated",
+      "url": "http://127.0.0.1:37105/?alpha-preview"
+    },
+    {
+      "utc": "2026-12-20T22:12:17.756Z",
+      "event": "Network.emulateNetworkConditions",
+      "offline": true
+    },
+    {
+      "utc": "2026-12-20T22:12:17.884Z",
+      "event": "Network.emulateNetworkConditions",
+      "offline": true
+    }
+  ],
+  "network": {
+    "resume": {
+      "netlogInputSha256": "577a796ef924d854063231131043b21c4b4ccce7cd3a0e50a5c60430fa6a2643",
+      "localJobs": [
+        {
+          "utc": "2026-12-20T22:07:36.294Z",
+          "id": 19,
+          "url": "http://127.0.0.1:37105/?alpha-preview",
+          "method": "GET",
+          "outcomes": [
+            {
+              "utc": "2026-12-20T22:07:36.317Z",
+              "event": "URL_REQUEST_START_JOB",
+              "netError": -102,
+              "error": "ERR_CONNECTION_REFUSED"
+            },
+            {
+              "utc": "2026-12-20T22:07:36.318Z",
+              "event": "REQUEST_ALIVE",
+              "netError": -102,
+              "error": "ERR_CONNECTION_REFUSED"
+            }
+          ]
+        },
+        {
+          "utc": "2026-12-20T22:07:59.542Z",
+          "id": 60,
+          "url": "http://127.0.0.1:37105/sw-m5.js",
+          "method": "GET",
+          "outcomes": [
+            {
+              "utc": "2026-12-20T22:07:59.543Z",
+              "event": "URL_REQUEST_START_JOB",
+              "netError": -102,
+              "error": "ERR_CONNECTION_REFUSED"
+            },
+            {
+              "utc": "2026-12-20T22:07:59.543Z",
+              "event": "REQUEST_ALIVE",
+              "netError": -102,
+              "error": "ERR_CONNECTION_REFUSED"
+            }
+          ]
+        }
+      ],
+      "preboot": 0
+    },
+    "cold": {
+      "netlogInputSha256": "5ec9dff5e566d725b6a03324ddb770945e15e496ee88253426da4d5d6de2bcab",
+      "localJobs": [
+        {
+          "utc": "2026-12-20T22:12:17.596Z",
+          "id": 19,
+          "url": "http://127.0.0.1:37105/?alpha-preview",
+          "method": "GET",
+          "outcomes": [
+            {
+              "utc": "2026-12-20T22:12:17.623Z",
+              "event": "URL_REQUEST_START_JOB",
+              "netError": -102,
+              "error": "ERR_CONNECTION_REFUSED"
+            },
+            {
+              "utc": "2026-12-20T22:12:17.623Z",
+              "event": "REQUEST_ALIVE",
+              "netError": -102,
+              "error": "ERR_CONNECTION_REFUSED"
+            }
+          ]
+        }
+      ],
+      "preboot": 0
+    }
+  },
+  "originProbes": [
+    {
+      "when": "before-resume",
+      "utc": "2026-12-20T22:07:35.949Z",
+      "ms": 0.847,
+      "result": "ECONNREFUSED"
+    },
+    {
+      "when": "ready-resume",
+      "utc": "2026-12-20T22:07:55.672Z",
+      "ms": 19723.393,
+      "result": "ECONNREFUSED"
+    },
+    {
+      "when": "after-save",
+      "utc": "2026-12-20T22:12:17.325Z",
+      "ms": 281376.051,
+      "result": "ECONNREFUSED"
+    },
+    {
+      "when": "before-cold",
+      "utc": "2026-12-20T22:12:17.329Z",
+      "ms": 281380.929,
+      "result": "ECONNREFUSED"
+    },
+    {
+      "when": "ready-cold",
+      "utc": "2026-12-20T22:12:30.246Z",
+      "ms": 294297.136,
+      "result": "ECONNREFUSED"
+    },
+    {
+      "when": "after-cold-readback",
+      "utc": "2026-12-20T22:12:30.341Z",
+      "ms": 294392.599,
+      "result": "ECONNREFUSED"
+    }
+  ],
+  "instances": [
+    {
+      "label": "resume",
+      "utc": "2026-12-20T22:07:43.266Z",
+      "ms": 7317.198,
+      "version": "156.0.8078.79",
+      "navigations": [
+        {
+          "utc": "2026-12-20T22:07:43.300Z",
+          "ms": 7351.893,
+          "url": "http://127.0.0.1:37105/?alpha-preview",
+          "requestId": "5BB8F2A538315C40E0587F55ECC4BE65",
+          "method": "GET"
+        },
+        {
+          "utc": "2026-12-20T22:07:43.304Z",
+          "ms": 7355.976,
+          "url": "http://127.0.0.1:37105/?alpha-preview",
+          "requestId": "5BB8F2A538315C40E0587F55ECC4BE65",
+          "status": 200,
+          "serviceWorker": true
+        }
+      ],
+      "failed": [],
+      "priorPages": [
+        "about:blank",
+        "about:blank"
+      ],
+      "pid": 60049,
+      "restored": false,
+      "htmlSha256": "86a392b87e0e2179151aa98ca13bc0cee0dea9d1c628adf933a08d6cd9447301",
+      "page": {
+        "online": false,
+        "document": "http://127.0.0.1:37105/?alpha-preview",
+        "worker": "http://127.0.0.1:37105/sw-m5.js",
+        "workerState": "activated",
+        "release": "20261220-alpha-prestige-terrace-stream-dev-a",
+        "count": 1564,
+        "timeOrigin": 1797804463295.9,
+        "pose": {
+          "x": 0.5,
+          "z": 0.5,
+          "feet": 9,
+          "yaw": 3.141592653589793,
+          "seed": 2131249359,
+          "creative": false,
+          "onGround": true
+        },
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "viewport": [
+          932,
+          430
+        ],
+        "canvas": [
+          596,
+          369
+        ]
+      },
+      "closed": {
+        "utc": "2026-12-20T22:12:17.324Z",
+        "ms": 281375.966
+      }
+    },
+    {
+      "label": "cold",
+      "utc": "2026-12-20T22:12:17.846Z",
+      "ms": 281897.861,
+      "version": "156.0.8078.79",
+      "navigations": [],
+      "failed": [],
+      "priorPages": [
+        "about:blank",
+        "http://127.0.0.1:37105/?alpha-preview",
+        "about:blank"
+      ],
+      "pid": 60492,
+      "restored": true,
+      "timing": {
+        "name": "http://127.0.0.1:37105/?alpha-preview",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 2153.699999999255,
+        "navigationId": 7867,
+        "initiatorType": "navigation",
+        "deliveryType": "cache",
+        "nextHopProtocol": "",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 25.699999999254942,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 110.89999999850988,
+        "domainLookupStart": 110.89999999850988,
+        "domainLookupEnd": 110.89999999850988,
+        "connectStart": 110.89999999850988,
+        "secureConnectionStart": 0,
+        "connectEnd": 110.89999999850988,
+        "requestStart": 110.89999999850988,
+        "responseStart": 117.30000000074506,
+        "firstInterimResponseStart": 117.30000000074506,
+        "finalResponseHeadersStart": 0,
+        "responseEnd": 147.80000000074506,
+        "transferSize": 0,
+        "encodedBodySize": 188003,
+        "decodedBodySize": 188003,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 311.6000000014901,
+        "domContentLoadedEventStart": 2151.300000000745,
+        "domContentLoadedEventEnd": 2151.39999999851,
+        "domComplete": 2153.60000000149,
+        "loadEventStart": 2153.699999999255,
+        "loadEventEnd": 2153.699999999255,
+        "type": "back_forward",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "high"
+        }
+      },
+      "cachedHtmlSha256": "86a392b87e0e2179151aa98ca13bc0cee0dea9d1c628adf933a08d6cd9447301",
+      "page": {
+        "online": false,
+        "document": "http://127.0.0.1:37105/?alpha-preview",
+        "worker": "http://127.0.0.1:37105/sw-m5.js",
+        "workerState": "activated",
+        "release": "20261220-alpha-prestige-terrace-stream-dev-a",
+        "count": 1564,
+        "timeOrigin": 1797804737570.3,
+        "pose": {
+          "x": 0.5,
+          "z": 0.5,
+          "feet": 9,
+          "yaw": 3.141592653589793,
+          "seed": 2131249359,
+          "creative": false,
+          "onGround": true
+        },
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "viewport": [
+          932,
+          430
+        ],
+        "canvas": [
+          596,
+          369
+        ]
+      },
+      "closed": {
+        "utc": "2026-12-20T22:12:35.924Z",
+        "ms": 299975.669
+      }
+    }
+  ],
+  "protocolInputSha256": "8c3fdcbfe105bd2202b72d2b7bb947261e3c7001a9ab576590d25e1a17286c32"
+}

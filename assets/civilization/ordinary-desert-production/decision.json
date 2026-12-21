@@ -2,28 +2,32 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 227,
+  "priorProductionVersions": 228,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r2:theater:temperate:medium:01",
-      "sourceVersion": "a9aaa621be325eae9cd166768fe2dee84c9bde1b71fe8be90a359ce45094900d",
+      "canonicalId": "r1:greenhouse:snow:small:001",
+      "sourceVersion": "8d236275eadd1806e2bf26b5ec3f353c0e900ebde3e54871329a5e0f2155c1cd",
       "role": "passive-public-access",
-      "placementContractSha256": "64f3dba3e0ce787facb3bf89cb0143d211b57fd755328bb2c1254286b78d1342",
-      "prefabDependenciesSha256": "181e2e1a050c33dcce0b358d239782d564559b060f6bed45c14ed49241cd41d0",
-      "biome": "temperate",
+      "placementContractSha256": "29166787d39caf383db1d5bf920956a8a86a745c45f3da62a472f11261eb547c",
+      "prefabDependenciesSha256": "a9e062e6e15bcea189152a4294f6166c3743c2b0c2ff8fb1be1fc89f8bc3a0a6",
+      "biome": "snow",
       "classes": [
         "village"
       ],
-      "native": "sha256:648b1f48727dfdece3b3b359495b1def53d673777b333ab09450f7ff0d03fe2e#r2:theater:temperate:medium:01",
-      "originalVisual": "sha256:648b1f48727dfdece3b3b359495b1def53d673777b333ab09450f7ff0d03fe2e#r2:theater:temperate:medium:01",
-      "functional": "sha256:f0a845ad4fbb9630f4733bf49b4c5b4e72a01417c4ed3ad313dd09fc319d9960#r2:theater:temperate:medium:01",
-      "placementReceipt": "sha256:4588a8e965679eb34b0c71f70663ca4d05d875a8786fb70b81176ee6b3eafbce#r2:theater:temperate:medium:01",
-      "prefabQualificationReceiptSha256": "91d3b89b4eb5bf39ceb8c9dee367016de6513bf3aad84da1936f17883fa12f58",
+      "source": {
+        "path": "src/building-pool/roadmap-1b/m2-asymmetric-services.mjs",
+        "blob": "a84b1694f0492bc09988935e5074948d59232ac7"
+      },
+      "native": "sha256:2a73ca66961d60158db090279c45a89c98e2a833733b6faa54f7582f36d6ee0d#r1:greenhouse:snow:small:001",
+      "originalVisual": "sha256:2a73ca66961d60158db090279c45a89c98e2a833733b6faa54f7582f36d6ee0d#r1:greenhouse:snow:small:001",
+      "functional": "sha256:1b87a773d7f607ca0894ad5e98ac600bd11ac60e9a618956c4070de6a33061e5#r1:greenhouse:snow:small:001",
+      "placementReceipt": "sha256:32bdd53fce958afa6a8cdde5fb53965f2146af7fcf46245c9bf3a77eb999449c#r1:greenhouse:snow:small:001",
+      "prefabQualificationReceiptSha256": "2a57c63a87b3543bf43a9b0a87c7b9541cadb4ba319dcb00401a42346f1cc822",
       "siteQualificationReceiptsSha256": [
-        "4588a8e965679eb34b0c71f70663ca4d05d875a8786fb70b81176ee6b3eafbce"
-      ],
-      "alphaSingleSitePolicySha256": "9e3347c542bfe7cee3f51114057e04be51ffe74e4ce7d9e73f2a3fdf17ac8811"
+        "32bdd53fce958afa6a8cdde5fb53965f2146af7fcf46245c9bf3a77eb999449c",
+        "8870af3976419d35c58799f3a21adda87984a704b440c8d1dd797a6470d2da05"
+      ]
     }
   ]
 }

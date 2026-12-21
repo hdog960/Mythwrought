@@ -1,0 +1,135 @@
+{
+  "reader": "tools/civilization/prepublish-prestige.mjs#prepare",
+  "indexPin": "7070d8222f6ce752e23ab27d8e789d1d836391f27696f4113739188eb43a6d78",
+  "control": false,
+  "node": "v24.22.3",
+  "platform": "linux",
+  "arch": "x64",
+  "writerCalled": false,
+  "ok": true,
+  "ms": 2424,
+  "readbackPlanSha256": "017d07c5cdeba0229a9909cc3ed8fca195f753eddef118cf751acb6a9700544d",
+  "result": {
+    "control": false,
+    "input": "7070d8222f6ce752e23ab27d8e789d1d836391f27696f4113739188eb43a6d78",
+    "prior": {
+      "count": 228,
+      "sha256": "0c0ecf4fbe981c3eb81c98ab25fba988d2174dde501167cebd1129bf40202878"
+    },
+    "subject": {
+      "canonicalId": "r1:greenhouse:snow:small:001",
+      "sourceVersion": "8d236275eadd1806e2bf26b5ec3f353c0e900ebde3e54871329a5e0f2155c1cd",
+      "role": "passive-public-access",
+      "placementContractSha256": "29166787d39caf383db1d5bf920956a8a86a745c45f3da62a472f11261eb547c",
+      "prefabDependenciesSha256": "a9e062e6e15bcea189152a4294f6166c3743c2b0c2ff8fb1be1fc89f8bc3a0a6"
+    },
+    "doorPairs": 0,
+    "overrides": 0,
+    "scopes": [
+      {
+        "site": "civ:surface-v1:2131249359:1:-2",
+        "seed": 2131249359,
+        "generator": "mythwrought-world-ascension-v120",
+        "biome": "snow",
+        "classification": "village",
+        "origin": [
+          1212,
+          13,
+          -1196
+        ],
+        "turns": 0,
+        "placementAuthority": "prestige",
+        "servicePath": "ordinary",
+        "placementSha256": "9f13ca53979c314ff58705a3fa56f489e79e69be48ca7826db98ce9cd86b3f4d",
+        "pavingSha256": "c3d6cd54282cb6fa45d1e1b79061bfcbab44b95b84f562bb0f25855f5d4bce89",
+        "baselineSha256": "9df1828309c40753f95c2af334e9e8c353062d787fb90dd0f01b9352a426a244",
+        "runtimeDependenciesSha256": "2441e3bc04c2f0f4218ee3858dda8045039ad54723ed239a7e97994d32211f8c",
+        "prestigePlanSha256": "42b4c5a47f5e48c2516f353fe49be93b6ae772abbe1e2874bde677de57773f3e",
+        "prestigeBeforeSha256": "9df1828309c40753f95c2af334e9e8c353062d787fb90dd0f01b9352a426a244"
+      },
+      {
+        "site": "civ:surface-v1:1775983142:-3:3",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "biome": "snow",
+        "classification": "village",
+        "origin": [
+          -1956,
+          11,
+          2820
+        ],
+        "turns": 0,
+        "placementAuthority": "prestige",
+        "servicePath": "ordinary",
+        "placementSha256": "fa44384dbee417ae0687e00557e205191c8979a8025571e5ef39e0f0202a18d8",
+        "pavingSha256": "ef731e975dce6521e287518ba672245393f966d37318a54d607df1053ee1186e",
+        "baselineSha256": "81e99f9587117d447b935ca6eca765718c2eb9f597a17b8f7eb1ef1002d29fc2",
+        "runtimeDependenciesSha256": "78fdc7d2fb419b35a094eff9098c9e3f94526f6ddde0b8e81f0235072b67afd7",
+        "prestigePlanSha256": "8f0fd0e4edb8313a9efdcef7349d6d2ff336bea7bf179900e7472337f8ec9d21",
+        "prestigeBeforeSha256": "81e99f9587117d447b935ca6eca765718c2eb9f597a17b8f7eb1ef1002d29fc2"
+      }
+    ],
+    "dependencyDrift": [],
+    "currentSeal": "78fdc7d2fb419b35a094eff9098c9e3f94526f6ddde0b8e81f0235072b67afd7",
+    "approvalGranted": false,
+    "newlyAdmitted": 0,
+    "status": "needs-independent-owner-review",
+    "retainedLaunches": [
+      {
+        "launch": "9fc0e5aec732654ae96d58c0238556b32c22cbc440902a3f783d00168a2bee13",
+        "site": "32bdd53fce958afa6a8cdde5fb53965f2146af7fcf46245c9bf3a77eb999449c",
+        "pair": "3825ed1b547abb385c250b4dde49596a27638a1253cfd4afa46e848ebaa4122d",
+        "head": "d7f30861218db52edaac8a53732f647627c932fa",
+        "release": "20261220-alpha-prestige-terrace-stream-dev-a",
+        "launcher": "c6840949b73ae86337254abd00759f9e92ebb313b50f8c4fb43471f0e7ec3899",
+        "seal": "2441e3bc04c2f0f4218ee3858dda8045039ad54723ed239a7e97994d32211f8c",
+        "reviewLauncher": "f1f8ddb571aa17fc321afdf9833bfc0275e257780976da2101448691a942c9ce",
+        "reviewSeal": "78fdc7d2fb419b35a094eff9098c9e3f94526f6ddde0b8e81f0235072b67afd7",
+        "requiresIndependentSite": true,
+        "originalPrefab": "19d75ec34c52e38f5df5d28ac861292fdf95afa50c37f95279e38e2e6756c8e0",
+        "reviewPrefab": "2a57c63a87b3543bf43a9b0a87c7b9541cadb4ba319dcb00401a42346f1cc822",
+        "refusal": "fb4c9613ad3dadf5e3dc2ebd602a8cc0bb6f025f2dfe1e5a03fd2cdaaf31996d",
+        "continuation": "66883b210312e5a65b98b2e2f1a5a16575ead525a50433d86fdcf99130e72a30"
+      }
+    ]
+  },
+  "plan": {
+    "id": "r1:greenhouse:snow:small:001",
+    "version": "8d236275eadd1806e2bf26b5ec3f353c0e900ebde3e54871329a5e0f2155c1cd",
+    "classes": [
+      "village"
+    ],
+    "subject": {
+      "canonicalId": "r1:greenhouse:snow:small:001",
+      "sourceVersion": "8d236275eadd1806e2bf26b5ec3f353c0e900ebde3e54871329a5e0f2155c1cd",
+      "role": "passive-public-access",
+      "placementContractSha256": "29166787d39caf383db1d5bf920956a8a86a745c45f3da62a472f11261eb547c",
+      "prefabDependenciesSha256": "a9e062e6e15bcea189152a4294f6166c3743c2b0c2ff8fb1be1fc89f8bc3a0a6"
+    },
+    "prior": {
+      "count": 228,
+      "sha256": "0c0ecf4fbe981c3eb81c98ab25fba988d2174dde501167cebd1129bf40202878"
+    },
+    "approvals": "655252dab724a5694d85f04ac3f8461c5104c9372968f24a8c5e82a917811efd",
+    "receipts": {
+      "structural": "2a73ca66961d60158db090279c45a89c98e2a833733b6faa54f7582f36d6ee0d",
+      "visual": "2a73ca66961d60158db090279c45a89c98e2a833733b6faa54f7582f36d6ee0d",
+      "placement": "32bdd53fce958afa6a8cdde5fb53965f2146af7fcf46245c9bf3a77eb999449c",
+      "functional": "1b87a773d7f607ca0894ad5e98ac600bd11ac60e9a618956c4070de6a33061e5"
+    },
+    "prefab": "2a57c63a87b3543bf43a9b0a87c7b9541cadb4ba319dcb00401a42346f1cc822",
+    "sites": [
+      "32bdd53fce958afa6a8cdde5fb53965f2146af7fcf46245c9bf3a77eb999449c",
+      "8870af3976419d35c58799f3a21adda87984a704b440c8d1dd797a6470d2da05"
+    ],
+    "fixtures": {
+      "count": 0,
+      "paired": false,
+      "sha256": "4b5921457c179c3c0448f5f002a6c139a7f4812784ad178e613ce39a82b7e2e5"
+    },
+    "doors": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "statics": "55e5831641d2e65626dddef9394f28b2fcde9b9fdd11992157cdb74720ccd953",
+    "otherServices": "2eafdb952c6ed26906503c7331d4814d98250ac7fc0c4e530e01a9db89ea3981",
+    "otherHomes": "6ee10196514bd7693c8a2aa9008f27bac8a8968e39e79b0d8c46573c84fe3bae"
+  }
+}

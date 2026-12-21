@@ -1,0 +1,53 @@
+{
+  "scope": "Warm document events only. The first exterior failed before a second browser could start.",
+  "events": [
+    {
+      "utc": "2026-12-20T21:58:58.432Z",
+      "method": "Page.navigate",
+      "url": "http://127.0.0.1:37105/preboot"
+    },
+    {
+      "utc": "2026-12-20T21:58:58.443Z",
+      "method": "Network.requestWillBeSent",
+      "requestId": "A01A07230609FA0BC934DC724F140F90",
+      "url": "http://127.0.0.1:37105/preboot"
+    },
+    {
+      "utc": "2026-12-20T21:58:58.458Z",
+      "method": "Network.responseReceived",
+      "requestId": "A01A07230609FA0BC934DC724F140F90",
+      "status": 200,
+      "url": "http://127.0.0.1:37105/preboot",
+      "fromServiceWorker": false
+    },
+    {
+      "utc": "2026-12-20T21:59:11.662Z",
+      "method": "Network.emulateNetworkConditions",
+      "offline": true
+    },
+    {
+      "utc": "2026-12-20T21:59:11.663Z",
+      "method": "Network.emulateNetworkConditions",
+      "offline": true
+    },
+    {
+      "utc": "2026-12-20T21:59:11.664Z",
+      "method": "Page.navigate",
+      "url": "http://127.0.0.1:37105/?alpha-preview"
+    },
+    {
+      "utc": "2026-12-20T21:59:11.670Z",
+      "method": "Network.requestWillBeSent",
+      "requestId": "5FD84621777455E3E6E1D0AFCB44A1FD",
+      "url": "http://127.0.0.1:37105/?alpha-preview"
+    },
+    {
+      "utc": "2026-12-20T21:59:11.674Z",
+      "method": "Network.responseReceived",
+      "requestId": "5FD84621777455E3E6E1D0AFCB44A1FD",
+      "status": 200,
+      "url": "http://127.0.0.1:37105/?alpha-preview",
+      "fromServiceWorker": true
+    }
+  ]
+}
