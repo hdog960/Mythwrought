@@ -17,6 +17,19 @@ const sides = [[1, 0], [0, -1], [-1, 0], [0, 1]];
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const reach = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[2] - b[2]);
 export const point = at => Array.isArray(at) && at.length === 3 && at.every(Number.isSafeInteger) && physicalCellY(at[1]);
+// A final connector runs from the authored threshold to the retained cobble.
+// Count the straight recessed treads, then each approach edge (including bends).
+// The last approach point is also road point zero. Count it only once.
+export const maxBuildingConnectorSteps = 50;
+export function connectorRoadPointLimit(contract, approach) {
+  // Distance to the footprint edge is invariant under a turn. The receiver
+  // verifies this straight prefix and each cardinal approach step separately.
+  const { at: [x, , z], facing } = contract.entrances[0];
+  const [width, , depth] = contract.dimensions;
+  const inset = { north: z, south: depth - 1 - z, west: x, east: width - 1 - x }[facing];
+  return maxBuildingConnectorSteps - inset - approach.length + 1;
+}
+
 const dryRoadRegion = (world, site, x, z) => inSettlementSiteRegion(site, x, z) &&
   settlementBiomeAt(x, z, world.seed) === site.biome;
 const paved = (world, x, feet, z) => world.get(x, feet - 1, z) === VILLAGE_ROAD_PAVING_ID &&
@@ -102,22 +115,26 @@ export function createPrestigeRoadPlanner({ world, site, reservedAt, isCurrent =
   });
 
   function connect(start, end, bounds, lane = []) {
+    return boundedConnect(start, end, bounds, lane, maxRoadPoints);
+  }
+
+  function boundedConnect(start, end, bounds, lane, pointLimit) {
     const started = performance.now();
     try {
-      return plan(start, end, bounds, lane);
+      return plan(start, end, bounds, lane, pointLimit);
     } finally {
       counts.milliseconds += performance.now() - started;
     }
   }
 
-  function plan(start, end, bounds, lane) {
+  function plan(start, end, bounds, lane, pointLimit) {
     counts.routes++;
     if (!live()) return refuse('stale-road-revision');
     if (same(start, end)) return refuse('road-already-joined', end);
     const conflict = endpointConflict(world, site, start, false, reservedAt) ??
       endpointConflict(world, site, end, true, reservedAt);
     if (conflict) return refuse(conflict.reason, conflict.at);
-    if (reach(start, end) >= maxRoadPoints) return refuse('road-beyond-bound', end);
+    if (reach(start, end) >= pointLimit) return refuse('road-beyond-bound', end);
     // Paving the reviewed doorway lane would change its approved feet.
     const keep = new Set(lane.map(([x, , z]) => x + ',' + z));
     const read = bearings();
@@ -129,7 +146,7 @@ export function createPrestigeRoadPlanner({ world, site, reservedAt, isCurrent =
     function reserved(x, z) {
       const at = [x, 0, z];
       // No route within the point ceiling can use a column outside this ellipse.
-      if (reach(start, at) + reach(at, end) >= maxRoadPoints) return true;
+      if (reach(start, at) + reach(at, end) >= pointLimit) return true;
       if (x >= bounds.min[0] && x < bounds.max[0] && z >= bounds.min[2] && z < bounds.max[2] ||
           keep.has(x + ',' + z)) return true;
       return remember(closed, x + ',' + z, () => {
@@ -149,7 +166,7 @@ export function createPrestigeRoadPlanner({ world, site, reservedAt, isCurrent =
       }
       if (!step.value) return refuse(live() ? 'no-legal-detour' : 'stale-road-revision');
       const { route, forward, reverse } = step.value;
-      if (!same(route.at(-1), end) || route.length < 3 || route.length > maxRoadPoints) return refuse('road-beyond-bound', end);
+      if (!same(route.at(-1), end) || route.length < 3 || route.length > pointLimit) return refuse('road-beyond-bound', end);
       if (!forward.ok || !reverse.ok) return refuse('native-walk-refused');
       const road = prepareRoad[site.classification](world, { site, routes: [route], reserved, retainNaturalApproaches: true });
       if (!road) return refuse('stock-road-refused');
@@ -199,10 +216,11 @@ export function createPrestigeRoadPlanner({ world, site, reservedAt, isCurrent =
 
   /** Yield the reviewed anchor first, then alternates by shortest legal road.
    * A caller stops as soon as one proposal passes its full preflight. */
-  function* roads({ approach, roadAnchor, reviewedRoadAnchors }, bounds, trials = []) {
+  function* roads({ approach, roadAnchor, reviewedRoadAnchors }, bounds, trials = [], contract) {
     const start = approach.at(-1);
+    const pointLimit = contract ? connectorRoadPointLimit(contract, approach) : maxRoadPoints;
     function attempt(anchor) {
-      const { route, cells, ...result } = connect(start, anchor, bounds, approach.slice(0, -1));
+      const { route, cells, ...result } = boundedConnect(start, anchor, bounds, approach.slice(0, -1), pointLimit);
       trials.push({ anchor, ...result, ...(route && { routePoints: route.length }) });
       return route && { anchor, road: { route, cells } };
     }

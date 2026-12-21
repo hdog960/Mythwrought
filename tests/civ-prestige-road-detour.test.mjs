@@ -85,25 +85,61 @@ test('a graded detour keeps the stock single step in both directions', async t =
   walkPaved(options, { route, cells: bend.writes.pavers });
 });
 
-test('a longer detour still stops at the existing reviewed paving ceiling', async t => {
-  const { result } = await preflight(t, { landmark: row(-4, 4, -2), trunk }, parcel(at(0, -4), { road: straight(4) }));
-  assert.equal(result.ok, false);
-  assert.equal(result.proposal, undefined);
-  assert.equal(result.reviewRequest.routePoints, 15);
-  assert.deepEqual(result.candidates.at(-1).conflicts.map(({ reason }) => reason), ['unverified-paving']);
+test('a retained connector can detour beyond nine points without crossing protected columns', async t => {
+  const options = { landmark: row(-4, 4, -2), trunk };
+  const { result } = await preflight(t, options, parcel(at(0, -4), { road: straight(4) }));
+  assert.equal(result.preferredStep, 'bend');
+  assert.equal(result.reviewRequest, undefined);
+  assert.equal(result.proposal.road.route.length, 15);
+  for (const key of options.landmark) assert.ok(!columns(result.proposal.road.route).has(key.join()));
+  walkPaved(options, result.proposal.road);
 });
 
-test('a shorter alternate can clear the ceiling or narrow the one review request', async t => {
+test('retain the original reviewed anchor when a legal longer bend now fits', async t => {
   const reviewed = (wall, anchors) => preflight(t, { landmark: row(-4, wall, -2), trunk },
     parcel(at(0, -4), { road: straight(4), reviewedRoadAnchors: anchors }));
-  const cleared = (await reviewed(1, [at(3, -4)])).result;
-  assert.equal(cleared.preferredStep, 'bend', 'a passing detour to the reviewed anchor stays first');
-  const { result } = await reviewed(3, [at(6, -4), at(4, -4)]);
-  assert.deepEqual([result.ok, result.preferredStep, result.proposal.road.route.at(-1)], [true, 'detour', at(4, -4)]);
-  assert.equal(result.proposal.road.route.length, 9);
-  const narrowed = (await reviewed(5, [at(6, -4)])).result;
-  assert.equal(narrowed.ok, false);
-  assert.deepEqual([narrowed.reviewRequest.roadAnchor, narrowed.reviewRequest.routePoints], [at(6, -4), 11]);
+  for (const width of [1, 3, 5]) {
+    const { result } = await reviewed(width, [at(6, -4), at(4, -4)]);
+    assert.equal(result.preferredStep, 'bend');
+    assert.deepEqual(result.proposal.road.route.at(-1), at(0, -4));
+    assert.equal(result.roadDetours[0].trials.length, 1);
+  }
+});
+
+test('count the recessed porch, approach and every detour edge against 50 steps', async t => {
+  // One porch step, three approach steps, 46 road edges. The unscoped
+  // road planner retains its separate 45-point ceiling.
+  assert.equal(maxRoadPoints, 45);
+  const options = { trunk: [[0, -46]] };
+  const { result } = await preflight(t, options, parcel(at(0, -46)));
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.proposal.road, straight(46));
+  walkPaved(options, result.proposal.road);
+  const blocked = { landmark: [[0, -10]], trunk: [[0, -45]] };
+  const bent = await preflight(t, blocked, parcel(at(0, -45)));
+  assert.equal(bent.result.ok, false, 'the extra two bend edges must count');
+  const tooFar = { trunk: [[0, -47]] };
+  const refused = await preflight(t, tooFar, parcel(at(0, -47)));
+  assert.equal(refused.result.ok, false);
+  assert.equal(refused.result.roadDetours[0].trials[0].reason, 'road-beyond-bound');
+  const reviewed = parcel(at(0, -47), { road: straight(47) });
+  const opened = await openPreflight(openPlain(tooFar), [reviewed]);
+  const before = opened.image();
+  const denied = await receive(opened, reviewed);
+  assert.equal(denied.state, 'connector-too-long');
+  assert.equal(denied.placement, undefined);
+  assert.equal(opened.image(), before);
+});
+
+test('a longer connector requires an intact retained anchor and a clear corridor', async t => {
+  const distance = 36, reviewed = parcel(at(0, -distance), { road: straight(distance) });
+  const absent = await openPreflight(openPlain(), [reviewed]);
+  assert.equal((await receive(absent, reviewed)).state, 'unverified-paving');
+  const options = { landmark: row(-40, 40, -18), trunk: [[0, -distance]] };
+  const { result } = await preflight(t, options, reviewed);
+  assert.equal(result.ok, false);
+  assert.equal(result.proposal, undefined);
+  assert.ok(result.candidates[0].conflicts.some(c => c.reason === 'protected-paving'));
 });
 
 test('an alternate reviewed anchor on the same road is used when the first cannot be reached', async t => {
@@ -120,7 +156,7 @@ test('an alternate reviewed anchor on the same road is used when the first canno
 });
 
 test('alternates must be reviewed, paved and joined to the same road', async t => {
-  const options = { landmark: [[-1, -3], [0, -3], [1, -3]], trunk: row(-1, 1, -4), spurs: [[4, -2]] };
+  const options = { landmark: [[-1, -3], [0, -3], [1, -3], [0, -5]], trunk: row(-1, 1, -4), spurs: [[4, -2]] };
   const refused = async (reviewedRoadAnchors, reasons) => {
     const { result } = await preflight(t, options, parcel(at(0, -4), { road: straight(4), reviewedRoadAnchors }));
     assert.equal(result.ok, false);

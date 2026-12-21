@@ -3,7 +3,7 @@ import { bindReviewedHillFooting, isReviewedHillFooting } from './reviewed-hill-
 import { derivePrestigeFirstExteriorFooting, deriveRetainedTwoTread, deriveInitialTwoTread, retainedFirstTreadLane } from './settlement-first-exterior-footing.mjs';
 import { hasExactPrestigeApproachFill, projectPrestigeApproachFill } from './prestige-approach-fill.mjs';
 import { matchesPrestigePavedRoute } from './prestige-paved-route.mjs';
-import { pavingProtection } from './prestige-road-detour.mjs';
+import { connectorRoadPointLimit, endpointConflict, pavingProtection } from './prestige-road-detour.mjs';
 import { STEP_HEIGHT } from '../physics.mjs';
 import { BLOCK, collides, worldKey } from '../voxel.mjs';
 import { physicalCellY, PHYSICAL_MAX_Y } from '../world-height.mjs';
@@ -95,8 +95,10 @@ function exactPorts(world, site, bounds, threshold, lane, reservedAt, occupied, 
   };
 }
 
-function deferredRoadMatchesInput(road, terminal, local, site) {
-  return Array.isArray(road?.route) && road.route.length >= 3 && road.route.length <= 9 &&
+// New streets and other unanchored paving keep the original short-road limit.
+const shortRoadPoints = 9;
+function deferredRoadMatchesInput(road, terminal, local, site, pointLimit = shortRoadPoints) {
+  return Array.isArray(road?.route) && road.route.length >= 3 && road.route.length <= pointLimit &&
     road.route.every(at => tuple(at) && !local(at[0], at[2]) && inSettlementSiteRegion(site, at[0], at[2])) &&
     same(road.route[0], terminal) && Array.isArray(road.cells) && road.cells.length > 0 &&
     road.cells.length < road.route.length - 1 && road.cells.every(cell =>
@@ -247,8 +249,15 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
   const terminal = approach.at(-1);
   if (deferredRoad?.retainedLanding!==undefined&&composedHillJointRoad===undefined) return fail('unverified-composed-hill-joint-road');
   if (deferredRoad !== undefined) {
+    const pointLimit = prestige ? connectorRoadPointLimit(contract, approach) : shortRoadPoints;
+    if (prestige && deferredRoad?.route?.length > pointLimit) return fail('connector-too-long', terminal);
+    // Only a final link to a real, unreserved retained cobble gets the extra reach.
+    // Initial paving and the authenticated permit path retain their own checks.
     const verifiedRoad = pavedRoute === undefined
-      ? deferredRoadMatchesInput(deferredRoad, terminal, local, site)
+      ? deferredRoadMatchesInput(deferredRoad, terminal, local, site, pointLimit) &&
+        (deferredRoad.route.length <= shortRoadPoints ||
+          !endpointConflict(world, site, terminal, false, reservedAt) &&
+          !endpointConflict(world, site, deferredRoad.route.at(-1), true, reservedAt))
       : matchesPrestigePavedRoute(pavedRoute, { world, site, canonicalId, sourceVersion: entry.sourceVersion,
         pose, approach, terminal, road: deferredRoad, approachFill }) &&
         deferredRoad.route.every(at => !local(at[0], at[2]) && inSettlementSiteRegion(site, at[0], at[2]));

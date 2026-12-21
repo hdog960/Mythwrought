@@ -5,7 +5,7 @@ import { settlementEarthworksDigest } from './settlement-earthworks.mjs';
 import { inSettlementSiteRegion, previewSettlementEntranceCuts } from './settlement-entrance-cuts.mjs';
 import { prepareHillsideReceiver } from './settlement-hillside.mjs';
 import { readVillagePlacementSave } from './placement-save-repair.mjs';
-import { createPrestigeRoadPlanner, endpointConflict, maxRoadPoints, point, prepareRoad } from './prestige-road-detour.mjs';
+import { connectorRoadPointLimit, createPrestigeRoadPlanner, endpointConflict, point, prepareRoad } from './prestige-road-detour.mjs';
 import { scoutCatalogFooting } from './prestige-footing-scout.mjs';
 import { prestigeProposalKind } from './settlement-prestige.mjs';
 import { readSettlementPlotBearing, settlementBiomeAt, settlementCellProtected } from './site-discovery.mjs';
@@ -45,7 +45,7 @@ function scanReviewedTurn(world, site, entry, catalog, parcel, turns, reservedAt
     approach: approaches[0], road: undefined, bounds: plan.bounds } };
 }
 
-function inspectRoad(world, site, parcel, inspection, reservedAt) {
+function inspectRoad(world, site, parcel, inspection, reservedAt, contract) {
   const { road, roadAnchor } = parcel;
   const terminal = parcel.approach.at(-1);
   const route = Array.isArray(road?.route) ? road.route : [];
@@ -58,7 +58,8 @@ function inspectRoad(world, site, parcel, inspection, reservedAt) {
   if (endConflict) conflicts.push(endConflict);
   if (!same(farEnd, roadAnchor)) conflicts.push({ kind: 'road-socket', reason: 'reviewed-road-anchor-mismatch', at: farEnd });
   if (road === undefined) return conflicts;
-  if (!Array.isArray(road?.route) || road.route.length < 3 || road.route.length > maxRoadPoints ||
+  if (!Array.isArray(road?.route) || road.route.length < 3 ||
+      road.route.length > connectorRoadPointLimit(contract, parcel.approach) ||
       !road.route.every(point) || !reversed && !same(road.route[0], terminal) || !Array.isArray(road.cells) ||
       !road.cells.every(row => point(row?.at)))
     return [...conflicts, { kind: 'road', reason: 'invalid-reviewed-road-plan' }];
@@ -148,7 +149,7 @@ export async function preflightPrestigeParcels({ world, storage, site, catalog, 
       candidates.push(row);
       return row;
     }
-    const roadConflicts = inspectRoad(world, site, { road, roadAnchor, approach }, data, reservedAt);
+    const roadConflicts = inspectRoad(world, site, { road, roadAnchor, approach }, data, reservedAt, entry.placement);
     if (entrance !== undefined && !same(entrance, data.entrance))
       roadConflicts.push({ kind: 'entrance', reason: 'different-prestige-entrance' });
     const conflicts = Array.from(new Map([...data.conflicts, ...roadConflicts]
@@ -175,6 +176,8 @@ export async function preflightPrestigeParcels({ world, storage, site, catalog, 
     const editCount = earthworkCells + writes.pavers.length;
     const proposal = { kind: prestigeProposalKind, scope, beforeSha256, original: { canonicalId, sourceVersion },
       pose, approach, ...(data.entrance && { entrance: data.entrance }), ...(road && { road }), earthworks: data.terrain };
+    // A reversed reviewed survey still needs the existing signed permit (10+ points).
+    // Overlength connectors fail in the receiver before any review request.
     const ceilingOnly = conflicts.length === 1 && conflicts[0].reason === 'unverified-paving' &&
       road?.route?.length > 9 && data.groundPlanComplete;
     // A shorter alternate replaces only this parcel's own detour request.
@@ -214,14 +217,12 @@ export async function preflightPrestigeParcels({ world, storage, site, catalog, 
     const trials = [];
     roadDetours.push({ id: parcel.id, step: reviewedStep, turns: parcel.pose.turns, trials });
     let planned = false;
-    for (const { anchor, road } of planner.roads(parcel, bounds, trials)) {
+    for (const { anchor, road } of planner.roads(parcel, bounds, trials, entry.placement)) {
       planned = true;
       const alternate = !same(anchor, parcel.roadAnchor);
       if (!alternate && same(road, parcel.road)) continue;
       const row = await inspect({ ...parcel, road, roadAnchor: anchor }, alternate ? 'detour' : reviewedStep);
       if (row.state === 'preflight-pass') return { planned, clear: noEarthworks(row) };
-      // Later alternates are never shorter, so the same point ceiling applies.
-      if (alternate && road.route.length > 9) break;
     }
     return { planned, clear: false };
   }

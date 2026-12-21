@@ -12,9 +12,10 @@ import { buildReviewedHearthOverlay } from '../src/civilization/reviewed-hearth-
 import { mountSettlementConstruction } from '../src/civilization/settlement-materializer.mjs';
 import { preparePrestigeSettlement, prestigeProposalKind } from '../src/civilization/settlement-prestige.mjs';
 import { preflightPrestigeParcels } from '../src/civilization/settlement-prestige-preflight.mjs';
-import { discoverProceduralSettlementSite, settlementCellProtected } from '../src/civilization/site-discovery.mjs';
+import { createPrestigeRoadPlanner } from '../src/civilization/prestige-road-detour.mjs';
+import { discoverProceduralSettlementSite, readSettlementPlotBearing, settlementCellProtected } from '../src/civilization/site-discovery.mjs';
 import { groundCell } from '../src/block-packs/pack-2/ground.mjs';
-import { verifyPavedVillageConnections } from '../src/civilization/village-connection.mjs';
+import { inspectWalkableSettlementEntrance, verifyPavedVillageConnections } from '../src/civilization/village-connection.mjs';
 import { paveVillageRoad, prepareTownRoad, VILLAGE_ROAD_PAVING_ID } from '../src/civilization/village-road.mjs';
 import { createMountainV8CandidateWorld } from '../src/manual-biomes/mountain-v8-new-world-admission.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../src/manual-biomes/m2-runtime-bridge.mjs';
@@ -262,4 +263,61 @@ test('natural first road supports exactly two straight treads and preserves rese
   flooded.get = (x,y,z) => x === 2541 && y === 12 && z === 2703 ? 76 : world.get(x,y,z);
   assert.equal(plan({ world: flooded }), null);
   assert.equal(snapshot(), before);
+});
+
+test('long final connector stages a consecutive pair and preserves the retained socket on reopen', async t => {
+  const { request, scope, before, reviewed } = await sharedNativeFixture();
+  const storage = storageForVillageImage(seed, JSON.parse(before));
+  const { world } = openM2World(storage, planM2WorldChoice(String(seed)));
+  mountSettlementConstruction(world, storage, { includePack3: true, allowCompactPack1: true });
+  const x = 2542, z = 2654;
+  const bearing = readSettlementPlotBearing(world, x, z, request.site.biome);
+  assert.ok(bearing && !bearing.water);
+  const floor = [x, bearing.topY, z], roadAnchor = [x, bearing.topY + 1, z];
+  assert.equal(Boolean(settlementCellProtected(world, ...floor)), false);
+  const paver = groundCell(VILLAGE_ROAD_PAVING_ID);
+  assert.ok(paveVillageRoad(world, [{ at: floor, prior: world.get(...floor), state: paver }]));
+  assert.ok(saveM2World(storage, world).ok);
+  const snapshot = () => JSON.stringify(readVillagePlacementSave(storage, seed, { includePack3: true }));
+  const prior = snapshot();
+  // Only the read-only, already mounted endpoint may be shared with the owner.
+  const reservedAt = (...at) => !at.every((n, i) => n === floor[i]) &&
+    Boolean(settlementCellProtected(world, ...at) || world.getPack2State(...at));
+  const input = { ...request, world, storage, reservedAt, original: request.proposal.original, beforeSha256: hash(prior),
+    reviewedParcels: [{ id: reviewed.id, pose: reviewed.pose, approach, roadAnchor }] };
+  const contract = request.catalog.get(canonicalId).placement, trials = [];
+  const [w, h, d] = contract.dimensions, s = contract.setbacks, [ox, oy, oz] = origin;
+  const bounds = { min: [ox - s, oy, oz - s], max: [ox + w + s, oy + h, oz + d + s] };
+  const planned = createPrestigeRoadPlanner(input).roads(input.reviewedParcels[0], bounds, trials, contract).next().value;
+  assert.ok(planned, JSON.stringify(trials));
+  input.reviewedParcels[0].road = planned.road;
+  const result = await preflightPrestigeParcels(input);
+  assert.ok(result.ok, JSON.stringify([result.roadDetours, result.candidates.map(c => c.conflicts.slice(0, 2))]));
+  const { proposal } = result;
+  const staged = await preparePrestigeSettlement({ ...input, proposal });
+  assert.ok(staged.ok, staged.state);
+  assert.ok(consecutiveVillageRoadStages(staged.placement, staged.paving, scope));
+  assert.equal(snapshot(), prior);
+  const { stage } = openVillagePlacementStage(staged.paving, scope);
+  const coldStorage = storageForVillageImage(seed, stage.staged);
+  const cold = openM2World(coldStorage, planM2WorldChoice(String(seed)));
+  assert.equal(cold.source, 'primary');
+  mountSettlementConstruction(cold.world, coldStorage, { includePack3: true, allowCompactPack1: true });
+  assert.deepEqual(cold.world.getPack2State(...floor), paver);
+  assert.deepEqual(stage.road, proposal.road.cells);
+  const mounted = JSON.parse(staged.planBytes).approaches[0];
+  assert.deepEqual(mounted.at(-1), proposal.road.route[0]);
+  // Use the stock open-leaf offset and actual deck height. Count each road
+  // column once, omitting the interior point and the duplicated terminal.
+  const walk = inspectWalkableSettlementEntrance(cold.world,
+    { plan: { entrances: [proposal.entrance] }, approaches: [mounted] }, proposal.entrance);
+  assert.ok(walk?.forward.ok && walk.reverse.ok);
+  const prefix = walk.course.slice(2, -1).toReversed().map(({ x, feet, z }) => [x, feet, z]);
+  const fullWalk = [...prefix, ...proposal.road.route];
+  assert.deepEqual(fullWalk.at(-1), roadAnchor);
+  assert.deepEqual(verifyPavedVillageConnections(cold.world, [fullWalk]), { ok: true });
+  const steps = fullWalk.length - 1;
+  t.diagnostic(JSON.stringify({ steps, threshold: fullWalk[0], roadAnchor, pavers: stage.road.length,
+    placement: hash(staged.placement), paving: hash(staged.paving) }));
+  assert.equal(steps, 50);
 });
