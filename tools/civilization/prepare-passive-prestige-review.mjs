@@ -58,7 +58,7 @@ if (direct) {
   }
   for (const pin of [sourceVersion,candidate.artifactSha256]) assert.equal(references['artifacts/'+pin],pin);
 } else assert.equal(candidate.payload, 'assets/civilization/'+producer+'/'+sourceVersion+'.json.gz');
-const packet = await preparePrefabReviewPacket({root:process.cwd(),manifest,builderEvidence:artifacts});
+const packet = await preparePrefabReviewPacket({root:process.cwd(),manifest,builderEvidence:artifacts,frozenBuilder:builder});
 const [review] = packet.results;
 assert.deepEqual([review.status,review.builder,packet.approvalsSha256],
   ['ready-for-owner-review','reverified',approvalsSha256], JSON.stringify(review.missing));

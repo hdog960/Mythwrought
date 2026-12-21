@@ -36,3 +36,31 @@ The owner reviewer may pin the explicit `mythwrought.prestige-installed-continua
 The reference supplies evidence only. It cannot open a one-site policy, authorize an unusual approach or terrain adjustment, or grant catalog or settlement approval. This release changes only developer-side prepublish tooling, not the browser launcher, runtime, or registry.
 
 Independent frozen-1468 controls: Snowbud source `8d236275eadd1806e2bf26b5ec3f353c0e900ebde3e54871329a5e0f2155c1cd`, Glazestead v120 seed `2131249359[1,-2]`, pair `3825ed1b547abb385c250b4dde49596a27638a1253cfd4afa46e848ebaa4122d`, continuation archive `66883b210312e5a65b98b2e2f1a5a16575ead525a50433d86fdcf99130e72a30`. The unchanged stock boundary accepted both linked artifacts for this site. Rehashed mutations affecting prior refusal, profile independence, refused origin, cache membership, or target order were rejected. Additional boundary controls rejected a different role, raw navigation in place of the explicit reference, and the original failed report presented alone. Snowbud is not admitted by this tooling change.
+
+## Early prefab freshness check
+
+For a pending R1 Hearth original, run the existing prefab entry with the independently pinned
+manifest and evidence directory before committing to a site. Set `BUILDER` to the clean frozen
+checkout. Resolve manifest paths from the game root, or use absolute paths. The normal passive
+and prepublication reviewers use this same check before installed site review.
+
+```sh
+node tools/civilization/prepare-prefab-review-packet.mjs MANIFEST.json --builder-evidence=ARTIFACT_DIRECTORY
+```
+
+Read the candidate's `status` and `freshness` from the JSON. A successful process exit alone
+does not mean the candidate passed.
+
+* `reuse` retains the exact unsigned receipt bytes. No qualifier or browser run is needed for this check.
+* `rebuild-required` blocks site review. Inspect `firstDependency` and run the returned `argv`
+  directly from the game root with an unused output path. This selects one exact original with
+  the stock native qualifier. Reassemble the prefab evidence from the new physical report and
+  its dependencies and harness, then repeat the prefab check. Never patch the hashes in place.
+* `refused` blocks dispatch. Follow `nextAction` to restore the original, clean Builder, runtime,
+  dependency or pinned evidence. A missing or changed physical report cannot trigger a rebuild.
+
+This path checks single-original turn-zero selected Hearth reports for current R1 residences,
+passive services and other R1 entries citing the archived physical report. Existing controls
+and recorded historical mode keep their existing semantics. No site credit, policy, owner
+signature or publication is granted. Installed build compatibility and independent sites
+retain their separate requirements.

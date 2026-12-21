@@ -262,6 +262,14 @@ export async function prepare({indexFile,indexPin,control=false}){
   assert.equal(authored.contacts,placement.foundations.length);
   const closure=authored.closure??authored.currentDependencies;
   assert(closure?.length&&hash(closure)===subject.prefabDependenciesSha256);
+  if(!control){
+    const file=h=>child(folder,'artifacts/'+pin(h));
+    const manifest={schema:'mythwrought.prefab-review-manifest.v1',candidates:[{...subject,placement,
+      payload:file(version),artifact:file(proof),artifactSha256:proof,closure:closure.map(([p])=>p)}]};
+    const {results:[review]}=await preparePrefabReviewPacket({root:process.cwd(),manifest,builderEvidence:child(folder,'artifacts')});
+    assert.equal(review.status,'ready-for-owner-review',JSON.stringify(review.missing));
+    assert.equal(review.unsignedReceiptSha256,spec.prefab.sha256);
+  }
   const drift=closure.filter(([path,h])=>{try{return sha(read(child(process.cwd(),path)))!==h}catch{return true}}).map(([p])=>p);
   if(!control)assert.deepEqual(drift,[],'stale prefab dependencies');
   if(!control){
@@ -275,14 +283,6 @@ export async function prepare({indexFile,indexPin,control=false}){
     const frozen=await openPinnedBuilderSources(process.env.BUILDER);
     assert.deepEqual(frozen.sources.get(id),authored.source.record);
     assert.equal(authored.source.record.version,version);
-  }
-  if(!control){
-    const file=h=>child(folder,'artifacts/'+pin(h));
-    const manifest={schema:'mythwrought.prefab-review-manifest.v1',candidates:[{...subject,placement,
-      payload:file(version),artifact:file(proof),artifactSha256:proof,closure:closure.map(([p])=>p)}]};
-    const {results:[review]}=await preparePrefabReviewPacket({root:process.cwd(),manifest,builderEvidence:child(folder,'artifacts')});
-    assert.equal(review.status,'ready-for-owner-review',JSON.stringify(review.missing));
-    assert.equal(review.unsignedReceiptSha256,spec.prefab.sha256);
   }
   const nativeReport=JSON.parse(artifact(authored.archivedPhysicalSha256??authored.pins['native.json']));
   const [native]=nativeReport.results??[nativeReport.result];

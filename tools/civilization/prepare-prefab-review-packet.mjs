@@ -1,3 +1,5 @@
+import { dependencyReader, localDependency, preflightPrefab } from './prestige-prefab-freshness.mjs';
+import { qualifierEntry } from './prefab-intrinsic-reuse.mjs';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { isAbsolute, resolve } from 'node:path';
@@ -45,7 +47,7 @@ const builderDigests = a => [a.native, a.builderVisuals, a.installedPaintAndSilh
   a.archivedPhysicalSha256].filter(value => digest.test(value ?? ''));
 
 /** Deterministic unsigned owner-review packet, or exact per-candidate refusals. No approvals, pins or writes. */
-export async function preparePrefabReviewPacket({ root, manifest, builderEvidence, pendingBuilder, read = readFile }) {
+export async function preparePrefabReviewPacket({ root, manifest, builderEvidence, pendingBuilder, frozenBuilder = pendingBuilder ?? process.env.BUILDER, read = readFile }) {
   if (manifest?.schema !== 'mythwrought.prefab-review-manifest.v1' || !Array.isArray(manifest.candidates))
     throw Error('Expected a mythwrought.prefab-review-manifest.v1 manifest');
   const at = path => isAbsolute(path) ? path : resolve(root, path);
@@ -95,6 +97,11 @@ export async function preparePrefabReviewPacket({ root, manifest, builderEvidenc
     }
     const contract = binding ? binding.placement : typeof placement === 'string' ? JSON.parse(await tryRead(placement) ?? 'null') : placement ?? null;
     if (contract?.canonicalId !== canonicalId || contract?.sourceVersion !== sourceVersion) refuse('foundationContract', 'missing-or-foreign-contract');
+    // Existing controls and recorded-only audits never enter pending rebuild dispatch.
+    const intrinsic = !control && dependencies !== 'recorded' && canonicalId.startsWith('r1:') &&
+      (['passive-public-access','residence'].includes(role) || authored?.archivedPhysicalSha256 !== undefined ||
+       authored?.pins?.['native.json'] !== undefined || (Array.isArray(closure) && closure.includes(qualifierEntry)));
+    const readDependency = intrinsic ? dependencyReader(root,read) : null;
     let closureRows = null;
     if (dependencies === 'recorded') {
       // Historical verification of authored evidence only; it can never yield a ready candidate.
@@ -108,9 +115,13 @@ export async function preparePrefabReviewPacket({ root, manifest, builderEvidenc
     } else if (Array.isArray(closure) && closure.length) {
       closureRows = [];
       for (const path of closure) {
-        const bytes = await tryRead(path);
-        if (!bytes) { refuse('dependencies', 'missing-dependency', path); continue; }
-        closureRows.push([path, sha(bytes)]);
+        const bytes = !intrinsic ? await tryRead(path) :
+          localDependency(path) ? await readDependency(at(path)).catch(() => null) : null;
+        if (!bytes) {
+          refuse('dependencies', 'missing-dependency', path);
+          if (!intrinsic) continue;
+        }
+        closureRows.push([path, bytes ? sha(bytes) : null]);
       }
     } else refuse('dependencies', 'missing-closure');
     const subject = { canonicalId, sourceVersion, role, placementContractSha256: hash(contract),
@@ -124,15 +135,25 @@ export async function preparePrefabReviewPacket({ root, manifest, builderEvidenc
       for (const check of prefabChecks) if (!gateContent[check](authored)) refuse(check, 'metadata-only');
     }
     // Optional re-resolution of cited Builder digests from an explicitly authorized local directory.
-    let builder = 'not-reverified';
+    let builder = 'not-reverified', physical;
+    const physicalPin = authored?.archivedPhysicalSha256 ?? authored?.pins?.['native.json'];
     if (authored && builderEvidence) {
       const unresolved = [];
-      for (const value of builderDigests(authored)) {
+      const digests = new Set(builderDigests(authored));
+      if (intrinsic && digest.test(physicalPin ?? '')) digests.add(physicalPin);
+      for (const value of digests) {
         const bytes = await tryRead(resolve(builderEvidence, value));
         if (!bytes || sha(bytes) !== value) unresolved.push(value);
+        else if (value === physicalPin) physical = bytes;
       }
       builder = unresolved.length ? { unresolved } : 'reverified';
       if (unresolved.length) refuse('builder', 'missing-builder-evidence', unresolved);
+    }
+    if (intrinsic && authored) {
+      const blockers = missing.filter(m => m.reason !== 'stale-dependency' && m.reason !== 'missing-dependency');
+      row.freshness = await preflightPrefab({root,candidate,contract,authored,current:closureRows,physical,
+        builder:frozenBuilder,approvalsSha256:sha(approvalsBytes),binding,blockers,read:readDependency});
+      if (row.freshness.state !== 'reuse') refuse('freshness', row.freshness.reason, row.freshness);
     }
     const subjectKey = hash(subject);
     if (seenSubjects.has(subjectKey)) {
