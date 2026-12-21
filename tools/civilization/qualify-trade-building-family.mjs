@@ -16,6 +16,7 @@ import { BLOCK, collides } from '../../src/voxel.mjs';
 import { runtimeSectionForY } from '../../src/world-height.mjs';
 import { allowsNewAlphaBuilding, requireNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
 import { authoredServiceWorkdayCategories, verifyAuthoredServiceWorkday } from './original-service-workday.mjs';
+import { createDerivedTradeContract } from './derived-trade-contract.mjs';
 import { chooseNorthRoofOrigin } from './north-roof-budget.mjs';
 import { authenticatePinnedBlueprint, openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { reuseFrozenBuilderCohorts } from './frozen-builder-cohorts.mjs';
@@ -131,7 +132,7 @@ for (const { canonicalId, sourceVersion, placement, testedSite } of batch) {
     check = 'native-bearing-and-materials';
     const turns = testedSite?.turns ?? 0;
     const contract = placement ? createPlacementContract(placement) :
-      createTradeFixtureContract(blueprint, { sourceVersion, turns, maxFoundationCells: 3000 });
+      createDerivedTradeContract(blueprint, sourceVersion, turns, createTradeFixtureContract);
     if (derived) assert.deepEqual(contract.dimensions, entry.dimensions);
     const phase = coordinate => (coordinate % 16 + 16) % 16;
     const authoredRoof = blueprint.voxels.filter(cell => cell.material.startsWith('pack3:'));

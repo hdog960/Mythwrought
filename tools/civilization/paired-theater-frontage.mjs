@@ -18,6 +18,7 @@ import { requireNewAlphaBuilding } from '../../src/civilization/alpha-building-s
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { orientedTradeShape, readOriginalTradeRouteTargets, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { inspectWalkableSettlementEntrance, verifyPavedVillageConnections } from '../../src/civilization/village-connection.mjs';
+import { createDerivedTradeContract, hasSingleTheaterEntrance } from './derived-trade-contract.mjs';
 import { openPinnedBuilderSources, authenticatePinnedBlueprint } from './pinned-builder-sources.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -26,16 +27,11 @@ const facing = ['north','east','south','west'];
 const directions = [[0,-1],[1,0],[0,1],[-1,0]];
 const sources = new WeakMap();
 
-// No archived fixture: derive each turn from the same original north edge. Like
-// the standard pending constructor, budget at most the stock four cells/contact.
+// No archived fixture: derive each turn from the same original north edge and native budget.
 // Returns geometry, never a fixture, recovered site, or placement authority.
 export function singleTheaterContract(blueprint,original,createTradeFixtureContract) {
-  assert.equal(blueprint.category,'theater');
-  const doors=blueprint.openings.filter(o=>o.type==='entrance');
-  assert(doors.length===1 && doors[0].doorSymbol==='pack2:020' && doors[0].y===2 &&
-    doors[0].z===0 && doors[0].clearHeightCells>=2,'expected a single authored Y2 north edge door');
+  assert(hasSingleTheaterEntrance(blueprint),'expected a single authored Y2 north edge door');
   assert(!blueprint.nativeMaterialOverrides?.length && blueprint.voxels.length===original.placements);
-  const contacts=blueprint.voxels.filter(v=>v.kind==='foundation').length;
   const placements=[],turnContracts=[],refusedTurns=[];
   assert(blueprint.routeTargets?.length,'missing original route targets');
   const targets=readOriginalTradeRouteTargets(blueprint);
@@ -48,7 +44,7 @@ export function singleTheaterContract(blueprint,original,createTradeFixtureContr
     assets.set(k,row);
   }
   for(const turns of [0,1,2,3]){
-    const placement=createTradeFixtureContract(blueprint,{sourceVersion:original.version,turns,maxFoundationCells:contacts*4});
+    const placement=createDerivedTradeContract(blueprint,original.version,turns,createTradeFixtureContract);
     assert.deepEqual(placement.dimensions,original.dimensions);
     assert.deepEqual(placement.orientations,[turns]);
     const failures=[];
