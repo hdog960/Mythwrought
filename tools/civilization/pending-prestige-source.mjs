@@ -8,6 +8,7 @@ import { pathToFileURL } from 'node:url';
 import { pins } from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
 import { buildHearthsDoorSuccessor } from '../../assets/civilization/seed42/catalog-runtime.mjs';
 import { requireNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
+import { orientFoundationContact } from '../../src/civilization/settlement-foundation-centers.mjs';
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hearth-overlay.mjs';
 import { isHearthLiveMaterial, resolveHearthCell } from '../../src/civilization/hearth-materializer.mjs';
@@ -24,6 +25,48 @@ export function occupiedOriginalType(plots,id) {
   const type=key=>/^r[1-4][ab]?:([a-z0-9-]+):[a-z-]+:(small|medium|large):\d+$/.exec(key)?.[1];
   const wanted=type(id);
   return wanted && wanted!=='house' ? plots.find(plot=>type(plot.canonicalId)===wanted)?.canonicalId : undefined;
+}
+
+// Source consistency only. auditLighthouseNavigation still owns mounted collision,
+// ground support, clearance and actual player access. No inferred stair facing.
+export function checkAuthoredUpperRoute(blueprint,mounted,turns) {
+  const identity=blueprint.architecturalIdentity;
+  if(!Object.hasOwn(identity??{},'upperRoute'))return;
+  const {approach,stairs,upperWalk}=identity.upperRoute??{};
+  const cell=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isSafeInteger);
+  const same=(p,q)=>cell(p)&&p.every((n,i)=>n===q[i]);
+  check(cell(approach)&&blueprint.walkable?.some(p=>same(p,approach)),'upper-route-missing-ground-approach');
+  check(Array.isArray(stairs)&&stairs.length&&Array.isArray(upperWalk)&&cell(upperWalk[0]),'upper-route-incomplete');
+  const {width,depth}=blueprint.footprint;
+  check([0,1,2,3].includes(turns),'upper-route-invalid-turn');
+  const orient=([x,y,z])=>{
+    const [u,v]=orientFoundationContact(x,z,width,depth,turns);
+    return [u,y,v];
+  };
+  const stairAt=(rows,at)=>{
+    const matches=rows.filter(p=>same(p.at,at));
+    if(matches.length===1&&matches[0].role==='stair'&&matches[0].asset==='pack2:017')return matches[0];
+  };
+  let previous=orient(approach);
+  for(const [i,step] of stairs.entries()){
+    const {at,yaw,landing}=step??{};
+    const where=' step '+(i+1)+' at '+JSON.stringify(at);
+    check(cell(at)&&cell(landing),'upper-route-incomplete'+where);
+    const raw=stairAt(blueprint.placements,at),active=stairAt(mounted.staticPlacements,at);
+    check(raw&&active,'upper-route-missing-or-ambiguous-stair'+where);
+    check([0,1,2,3].includes(yaw)&&raw.orientation!=null&&raw.orientation!=='none',
+      'upper-route-unresolved-direction'+where);
+    check(raw.orientation===active.orientation&&resolveHearthCell(active).orientation===yaw,
+      'upper-route-direction-mismatch'+where);
+    // The high half of Pack 2 stair 017 lies opposite its facing.
+    const [dx,dz]=[[0,1],[-1,0],[0,-1],[1,0]][(yaw+turns)%4];
+    const [x,y,z]=orient(at);
+    check(same(previous,[x-dx,y,z-dz]),'upper-route-disconnected-approach'+where);
+    previous=orient(landing);
+    check(same(previous,[x+dx,y+1,z+dz]),'upper-route-inconsistent-landing'+where);
+  }
+  check(same(previous,orient(upperWalk[0])),'upper-route-disconnected-upper-walk');
+  return {state:'source-consistent',stairs:stairs.length,turns};
 }
 
 // Run once per batch. All code loaded below comes from the pinned checkout, never an input export name.
@@ -51,11 +94,16 @@ export async function openPendingPrestigeSources(builder,production) {
       const {singleTheaterContract}=await import('./paired-theater-frontage.mjs');
       const {createTradeFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');
       const {placement,targets,turnContracts,refusedTurns}=singleTheaterContract(blueprint,original,createTradeFixtureContract);
+      // Symbolic stage stairs do not declare a traversable upper route. Keep
+      // the actual authored targets intact and expose the ambiguity to authors.
+      const symbolic=blueprint.voxels.filter(v=>v.shapeRotationStatus==='unresolved-symbolic'&&
+        v.lowerLanding&&v.upperLanding).map(({x,y,z,lowerLanding,upperLanding})=>({at:[x,y,z],lowerLanding,upperLanding}));
       const contractSha256=hash(placement);
       return {report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,sourcePath:original.sourcePath,
         sourceBlob:original.sourceBlob,contractSha256,turns:placement.orientations[0],turnContracts,refusedTurns,
         dimensions:placement.dimensions,contacts:placement.foundations.length,
         entrance:placement.entrances[0],targets,voxels:blueprint.voxels.length,state:'pending-source-derived',
+        ...(symbolic.length&&{authorFeedback:{reason:'unresolved-symbolic-stairs',cells:symbolic}}),
         basis:'single-trade-constructor',initialRequest:{producer:'frozen-builder',source:{...subject,placementContractSha256:contractSha256,turnContracts}},
         receiver:'--pending-theater',requires:['prefab-receipt','site-evidence','owner-review']},
         retainedRefusal:'requires-initial-theater-receiver'};
@@ -110,6 +158,8 @@ export async function openPendingPrestigeSources(builder,production) {
       report.doorSha256=hash(mounted.doors);
       report.overlaySha256=hash(mounted);
       check(report.pack5.state==='verified','unresolved-pack5-source');
+      const upper=checkAuthoredUpperRoute(blueprint,mounted,turns);
+      if(upper)report.upperRoute=upper;
       for(const cell of mounted.staticPlacements) {
         if(isHearthLiveMaterial(cell.asset))continue;
         const shape=resolveHearthCell(cell);
