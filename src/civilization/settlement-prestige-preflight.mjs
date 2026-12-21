@@ -263,6 +263,8 @@ export async function preflightPrestigeParcels({ world, storage, site, catalog, 
       point(parcel.pose?.origin) && point(parcel.roadAnchor)).slice(0, 2);
     for (const parcel of slots) {
       const found = scoutCatalogFooting({ world, site, catalog, canonicalId, sourceVersion,
+        notch: { blueprint, reservedAt, knownEmptyOwners: ['manual14','pack3','pack5'].filter(name =>
+          before[name]?.length && before[name].every(cell => cell === null)) },
         parcel: { ...parcel, reviewedTurns: Array.isArray(parcel.reviewedTurns) ? parcel.reviewedTurns : [] },
         reservedAt: (x, z) => reservedAt(x, parcel.pose.origin[1], z) !== false,
         isCurrent: current,

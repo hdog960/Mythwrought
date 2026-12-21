@@ -1,11 +1,12 @@
 import { isBiome130BlockId } from '../biome130-registry.mjs';
 import { LEGACY_WORLD_MIN_Y, WORLD_MAX_Y } from '../depth.mjs';
-import { environmentGround } from '../environment-ground.mjs';
+import { keepLegacyGroveTree } from '../manual-biomes/environment-v7.mjs';
+import { environmentGround, WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR } from '../environment-ground.mjs';
 import { isCandidateGeologyMaterial } from '../living-underworld/protected-entrance-envelope.mjs';
 import { MOUNTAIN_V8_MATERIAL, mountainV8Material } from '../manual-biomes/mountain-v8-materials.mjs';
 import { veilreachPlant } from '../veilreach/flora.mjs';
-import { BLOCK, baseBlock, terrainHeight, worldKey } from '../voxel.mjs';
-import { physicalCellY } from '../world-height.mjs';
+import { BLOCK, baseBlock, collides, terrainHeight, worldKey } from '../voxel.mjs';
+import { PHYSICAL_MAX_Y, physicalCellY } from '../world-height.mjs';
 import { settlementCellProtected } from './site-discovery.mjs';
 
 const neighbors = [[0, 0, 0], [0, -1, 0], [0, 1, 0], [-1, 0, 0], [1, 0, 0], [0, 0, -1], [0, 0, 1]];
@@ -107,6 +108,61 @@ function protectedTerrainAt(world, base, at, action) {
   if (base.environmentCaves.get(x, y, z) !== undefined) return 'authored-cave';
   if (settlementCellProtected(world, x, y, z)) return 'settlement-protection';
   return legacySourceAt(base, at, action);
+}
+
+// A read-only height observation for an unused exterior notch. Never a
+// cut, a foundation bearing, or permission to occupy an existing leaf.
+export function observeGroveGround(world, x, z, { reservedAt, knownEmptyOwners = [] }) {
+  const base = world.base;
+  if (typeof reservedAt !== 'function' || !Array.isArray(knownEmptyOwners) || !Number.isSafeInteger(world.seed) ||
+      base?.seed !== world.seed || typeof base.surfaceLandmarkReserved !== 'function' ||
+      typeof base.shatteredPeaksDiscoveryReserves !== 'function' ||
+      base.generationProfile?.generator !== WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR) return null;
+  const readers = readOwners(world, knownEmptyOwners);
+  if (!readers) return null;
+  try {
+    const district = base.liveDistrictAt(x, z);
+    if (district.seed !== world.seed || !Array.isArray(district.trees)) return null;
+    const leaves = [];
+    let tree;
+    const start = Math.max(WORLD_MAX_Y, base.shatteredPeaksTerraceTopY(x, z) ?? WORLD_MAX_Y);
+    if (!physicalCellY(start)) return null;
+    for (let y = start; y >= 2; y--) {
+      const at = [x, y, z], id = world.get(...at);
+      if (placedSourceAt(world, base, readers, at, reservedAt) || id !== base.naturalAndLandmarkBlock(...at)) return null;
+      const reason = protectedTerrainAt(world, base, at, 'observe');
+      if (id === BLOCK.LEAVES) {
+        if (reason !== 'district-feature' || baseBlock(...at, base.seed) !== BLOCK.AIR ||
+            base.legacyBlockAt(...at) !== BLOCK.AIR || district.get(...at, BLOCK.AIR) !== id) return null;
+        const here = ([a,b,c]) => x === a && y === b && z === c;
+        if (districtLandmarks.some(name => district[name] && district[name].cells.some(here))) return null;
+        const sources = district.trees.filter(plan => plan.cells.some(here));
+        if (sources.length !== 1 || (tree && tree !== sources[0]) ||
+            sources[0].cells.filter(here).length !== 1 || sources[0].cells.find(here)[3] !== id) return null;
+        tree = sources[0];
+        leaves.push(y);
+        continue;
+      }
+      if (reason) return null;
+      if (id === BLOCK.AIR) continue;
+      if (!tree || !keepLegacyGroveTree(world.seed, tree) || !isOrdinarySolid(id) ||
+          !isOrdinarySolid(world.get(x, y - 1, z)) ||
+          !collides(world, x + .5, y + .99, z + .5) || collides(world, x + .5, y + 1, z + .5)) return null;
+      for (let py = y - 2; py <= y + 2; py++) {
+        const cell = [x, py, z];
+        if (settlementCellProtected(world, ...cell) || placedSourceAt(world, base, readers, cell, reservedAt) ||
+            protectedTerrainAt(world, base, cell, 'observe') ||
+            world.get(...cell) !== base.naturalAndLandmarkBlock(...cell)) return null;
+      }
+      for (let a = x - 1; a <= x + 1; a++) for (let b = z - 1; b <= z + 1; b++)
+        for (let py = 0; py <= PHYSICAL_MAX_Y; py++) {
+          const material = world.get(a, py, b);
+          if (!Number.isSafeInteger(material) || material === 76 || world.getPack2State(a, py, b)?.id === 76) return null;
+        }
+      return { topY: y, id, leaves };
+    }
+  } catch { return null; }
+  return null;
 }
 
 /** Read one proposed natural edit and its face-adjacent protected sources.

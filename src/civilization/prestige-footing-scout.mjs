@@ -1,3 +1,5 @@
+import { BLOCK } from '../voxel.mjs';
+import { observeGroveGround } from './terrain-preparation-protection.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { inSettlementSiteRegion } from './settlement-entrance-cuts.mjs';
 import { readSettlementPlotBearing, settlementBiomeAt } from './site-discovery.mjs';
@@ -29,9 +31,74 @@ function orientedDoor(contract, turns) {
   return { dx, dy: ly, dz, facing: facings[(facings.indexOf(facing) + turns) % 4] };
 }
 
+// Only an original's explicit exterior notches can be considered. Removing
+// authored columns from the set also covers upper overhangs and fixture cells.
+function exteriorNotches(contract, bp) {
+  const [w,h,d] = contract.dimensions;
+  const design = bp?.architecturalIdentity;
+  if (bp?.schema !== 'mythwrought.building-pool.roadmap-1.v1' || bp.id !== contract.canonicalId ||
+      bp.biome !== 'temperate' || bp.footprint?.width !== w || bp.footprint.height !== h || bp.footprint.depth !== d ||
+      !Array.isArray(design?.exteriorNotches) || !design.exteriorNotches.length || design.outdoorCourtyard ||
+      !bp.placements?.length || !bp.walkable?.length || !Array.isArray(bp.footprintReservations) ||
+      !Array.isArray(bp.rooms) || !Array.isArray(bp.portals) || contract.entrances.length !== 1) return null;
+  const empty = new Set();
+  const mark = ([x,,z]) => empty.delete(x + ',' + z);
+  for (const rect of design.exteriorNotches) {
+    if (rect.length !== 4 || !rect.every(Number.isSafeInteger)) return null;
+    const [l,t,r,b] = rect;
+    if (l < 0 || t < 0 || r >= w || b >= d || r < l || b < t) return null;
+    for (let x = l; x <= r; x++) for (let z = t; z <= b; z++) empty.add(x + ',' + z);
+  }
+  for (const [x,z] of contract.foundations) mark([x,0,z]);
+  for (const {at} of bp.placements) mark(at);
+  for (const at of bp.walkable) mark(at);
+  for (const {anchor,extraCells} of bp.footprintReservations) { mark(anchor); extraCells.forEach(mark); }
+  for (const {min,max} of bp.rooms)
+    for (let x = min[0]; x < max[0]; x++) for (let z = min[2]; z < max[2]; z++) mark([x,0,z]);
+  for (const {rect:[l,t,r,b]} of design.roofWings ?? [])
+    for (let x=l; x<=r; x++) for (let z=t; z<=b; z++) mark([x,0,z]);
+  for (const {at} of bp.portals) mark(at);
+  const {at:[x,,z],facing} = contract.entrances[0], [dx,dz] = steps[facing];
+  mark([x-dx,0,z-dz]);
+  for (let a=x,b=z; a>=0 && a<w && b>=0 && b<d; a+=dx,b+=dz) mark([a,0,b]);
+  return empty;
+}
+
+// Keep the shared memo strict. A notch in this pose could be a contact in
+// the next one, and neither the road socket nor a fill can use this view.
+function poseColumns(memo, world, contract, empty, options, origin, turns) {
+  const [w,,d] = contract.dimensions, [x,,z] = origin;
+  const rows = new Map();
+  function column(px,pz) {
+    const raw = memo.column(px,pz);
+    if (raw.bearing || !raw.inRegion || !raw.kind) return raw;
+    const [a,b] = oriented(px-x,pz-z,turns%2?d:w,turns%2?w:d,(4-turns)%4);
+    if (!memo.current() || !empty.has(a+','+b)) return raw;
+    const key = px+','+pz;
+    if (!rows.has(key)) {
+      const ground = observeGroveGround(world,px,pz,options);
+      rows.set(key, ground ? { ...raw, bearing:ground } : raw);
+    }
+    return rows.get(key);
+  }
+  return { column, read:(px,pz)=>column(px,pz).bearing,
+    clearance(cache) {
+      return { clear:()=>cache.clear(), isColumnClear(px,pz,bottom,top) {
+        const leaves = rows.get(px+','+pz)?.bearing?.leaves;
+        if (!leaves) return cache.isColumnClear(px,pz,bottom,top);
+        for (let y=bottom; y<top; y++) {
+          if (leaves.includes(y) && memo.current() && world.get(px,y,pz) === BLOCK.LEAVES) continue;
+          if (!cache.isColumnClear(px,pz,y,y+1)) return false;
+        }
+        return true;
+      }};
+    }
+  };
+}
+
 /** One region, bearing and surface-kind read per column for one immutable source revision. A column outside the
  * site region is refused without a bearing read. */
-export function createColumnBearingMemo(world, site, contract, read = readSettlementPlotBearing) {
+export function createColumnBearingMemo(world, site, contract, read = readSettlementPlotBearing, notch) {
   const revision = createMobSourceRevision(world);
   const observed = revision();
   const columns = new Map();
@@ -52,17 +119,24 @@ export function createColumnBearingMemo(world, site, contract, read = readSettle
     }
     return row;
   };
-  return {
+  const memo = {
     get calls() { return calls; },
     get unique() { return calls; },
     current: () => revision() === observed,
     column,
     read: (x, z) => column(x, z).bearing,
   };
+  if (site.biome === 'temperate' && typeof notch?.reservedAt === 'function') {
+    const empty = exteriorNotches(contract, notch.blueprint);
+    if (empty?.size) memo.forPose = (origin, turns) => contract.orientations.includes(turns)
+      ? poseColumns(memo, world, contract, empty, notch, origin, turns) : memo;
+  }
+  return memo;
 }
 
 /** Exact no-cut footing of one pose, in the same terms as the stock plot planner. */
 export function screenPrestigeFooting(site, contract, origin, turns, memo, reservedAt) {
+  memo = memo.forPose?.(origin, turns) ?? memo;
   const [width, , depth] = contract.dimensions;
   const [w, d] = turns % 2 ? [depth, width] : [width, depth];
   const [x, , z] = origin;
@@ -168,7 +242,7 @@ export function prestigeSocketCandidates(contract, parcel, memo, roadPaving, opt
  * stops at the first stock-accepted pose within targetFills; when the fixed read or stock budget runs out it returns
  * the best stock-accepted pose found so far. rescue: true screens the whole bounded set and ranks by fills. */
 export function scoutPrestigeFooting({ world, site, contract, parcel, planBuildingPlacement, reservedAt = () => false,
-  roadPaving, connectRoad, isCurrent = () => true, options = {} }) {
+  roadPaving, connectRoad, notch, isCurrent = () => true, options = {} }) {
   const started = performance.now();
   if (!world || !site || !contract?.foundations?.length || contract.entrances?.length !== 1 ||
       !Array.isArray(parcel?.pose?.origin) || !contract.orientations.includes(parcel.pose.turns) ||
@@ -180,7 +254,7 @@ export function scoutPrestigeFooting({ world, site, contract, parcel, planBuildi
   const area = (fw + 2 * contract.setbacks) * (fd + 2 * contract.setbacks);
   const maxReads = Math.ceil(area * (opts.rescue ? opts.rescueReadsPerFootprint : opts.readsPerFootprint));
   const maxStock = opts.rescue ? opts.rescueStockChecks : opts.maxStockChecks;
-  const memo = createColumnBearingMemo(world, site, contract, opts.read);
+  const memo = createColumnBearingMemo(world, site, contract, opts.read, notch);
   const current = () => memo.current() && isCurrent();
   const reasons = {}, refusals = [], stockRefusals = {};
   const sound = [];
@@ -204,9 +278,10 @@ export function scoutPrestigeFooting({ world, site, contract, parcel, planBuildi
     stockChecks++;
     const [w, d] = row.turns % 2 ? [depth, width] : [width, depth];
     const [x, , z] = row.origin;
+    const view = memo.forPose?.(row.origin, row.turns) ?? memo;
     const search = scanHearthPlot(world, site, contract, planBuildingPlacement, site.classification, {
       centers: [[x + Math.floor(w / 2), row.baseY, z + Math.floor(d / 2)]], radius: 1, stride: 1,
-      bearingColumnAt: (px, pz) => memo.read(px, pz), clearance,
+      bearingColumnAt: view.read, clearance: view.clearance?.(clearance) ?? clearance,
       isReserved: (px, pz) => reservedAt(px, pz),
       screenFoundation: (px, pz, turns) => px !== x || pz !== z || turns !== row.turns ? 'other-pose' : null,
       acceptPlacement: ({ plan, approaches }) => plan.origin[0] === x && plan.origin[2] === z && plan.turns === row.turns &&

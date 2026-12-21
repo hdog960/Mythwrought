@@ -85,6 +85,7 @@ export function screenRoadFooting({ site, contract, projection, turns, socket, r
   const setbackColumns = (box[1] - box[0]) * (box[3] - box[2]);
   let column, reads = 0, paverChecks = 0, highest = -Infinity;
   let contactTopY, lowestContact = Infinity, highestContact = -Infinity;
+  memo = memo.forPose?.(origin, turns) ?? memo;
   const observedMemo = {
     column(px, pz) {
       column = memo.column(px, pz);
@@ -250,7 +251,8 @@ async function rankRoadReady({world,site,catalog,canonicalId,sourceVersion,place
     if(columnReads===maxColumns)throw blocked;
     columnReads++;
     return bank ? bank.read(x,z,()=>originalBearing(world,x,z,biome)) : originalBearing(world,x,z,biome);
-  });
+  }, { blueprint, reservedAt, knownEmptyOwners: ['manual14','pack3','pack5'].filter(name =>
+    roadStage.staged[name]?.length && roadStage.staged[name].every(cell => cell === null)) });
   const positive=[], approachStepSamples=[];
   const poseEvidence=includePoseEvidence?[]:null;
   const bearingRefusals=captureBearingRefusals?{foundation:[],setback:[]}:null;
