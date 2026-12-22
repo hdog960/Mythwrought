@@ -54,6 +54,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     assert.ok(approvedSnowCivicHallRows.has(entry),'Snow Civic Hall requires the typed two-site clerk owner writer');
   for(const entry of entries)if(entry.canonicalId===snowLibraryId&&!candidateOnly)
     assert.ok(approvedSnowLibraryRows.has(entry),'Snow Library requires the typed two-site librarian owner writer');
+  for(const entry of entries)if(entry.canonicalId===snowForgeId&&!candidateOnly)
+    assert.ok(approvedSnowForgeRows.has(entry),'Snow Forge requires the typed two-site worker and stock owner writer');
   const before = packet.admissions.length;
   const pending = candidateOnly || Boolean(candidateReceiving);
   if (pending) assert.ok(entries.every(entry => entry.originalVisual), 'A receiving candidate requires its own visual receipt');
@@ -117,6 +119,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
 const approvedLighthouseRows=new WeakMap();
 const approvedSandhemRows=new WeakMap();
 const approvedSnowLibraryRows=new WeakSet();
+const approvedSnowForgeRows=new WeakSet();
+const snowForgeId='r3:blacksmith:snow:medium:1';
 const snowLibraryId='r4:library:snow:medium:01';
 const approvedSnowCivicHallRows=new WeakSet();
 const snowCivicHallId='r4:civic-hall:snow:medium:01';
@@ -193,6 +197,14 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       const pins=verifyReviewedSnowLibrary({entry,sites,readArtifact:review.readSnowLibraryArtifact});
       row.staffedJobEvidenceSha256=pins;
       approvedSnowLibraryRows.add(row);
+    }
+    if(entry.canonicalId===snowForgeId){
+      const {verifyReviewedSnowForgeWorker}=await import('./reviewed-snow-forge-successor-receiver.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const pins=verifyReviewedSnowForgeWorker({entry,sites,readArtifact:review.readSnowForgeArtifact,proofs:review.snowForgeProofs});
+      row.staffedJobEvidenceSha256=pins;
+      row.functional='sha256:'+pins[0]+'#'+entry.canonicalId;
+      approvedSnowForgeRows.add(row);
     }
     if(entry.role==='bath-attendant'){
       const {verifyReviewedSnowBath}=await import('./reviewed-snow-bath-job.mjs');

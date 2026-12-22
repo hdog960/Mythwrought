@@ -3,6 +3,13 @@ import { PAIRED_STONE_SLAB } from '../block-packs/pack-1/stone-shapes.mjs';
 
 export const snowBlacksmithSource = Object.freeze({ canonicalId: 'r3:blacksmith:snow:medium:1',
   sourceVersion: '220e3a9cf9aec90da9840f0988a83270b1823575fe96de3966ee9aa872d2c596' });
+// The authored successor already contains the physical assembly. Do not route
+// it through the original-source geometry adapter a second time.
+export const snowBlacksmithSupportedSource = Object.freeze({ canonicalId: snowBlacksmithSource.canonicalId,
+  sourceVersion: '9daad8acf4a225bfece6e3c2156ca67f750f0b1cf8e6974fa649fa48f5c7329b' });
+export const isSupportedSnowBlacksmithSource = (id, version) =>
+  id === snowBlacksmithSource.canonicalId &&
+  (version === snowBlacksmithSource.sourceVersion || version === snowBlacksmithSupportedSource.sourceVersion);
 const originalHearths = new Map([
   ['r3:blacksmith:temperate:small:1', '5286d94566be0da942364102b5b42b937f212f347eda4baa52a080c06e3f8dd9'],
   ['r3:blacksmith:desert:small:1', '0b2d65cc23c3045dc02b445046d416c82ea754823b2e784d01511c4e4ffa18ea'],

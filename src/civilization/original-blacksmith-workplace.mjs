@@ -10,7 +10,7 @@ import { waterImmersion } from '../physics.mjs';
 import { collides } from '../voxel.mjs';
 import { ELDERWOOD_WORKERS } from '../world-ascension/aetherwilds-workplace-actors.mjs';
 import { matchesServiceFloor, observeGroundedService } from './grounded-service-visit.mjs';
-import { hasOriginalBlacksmithHearth, snowBlacksmithSource } from './original-blacksmith-hearth.mjs';
+import { hasOriginalBlacksmithHearth, isSupportedSnowBlacksmithSource, snowBlacksmithSource } from './original-blacksmith-hearth.mjs';
 import { readVillageCohortPlacements, readVillageExtensionPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
 import { redwashTerms } from './redwash-stock-commerce.mjs';
 import { combinedVillagePlacementScope, readCombinedVillagePlacementReceipt } from './service-placement.mjs';
@@ -46,7 +46,8 @@ const coppermarketForge = Object.freeze({
 
 /** Derive the stockroom, smith's anvil stance and visitor's stance from the authored workshop deck. */
 export function inspectOriginalBlacksmithWorkplace(world, blueprint, plot) {
-  if (blueprint.id !== plot.canonicalId || !hasOriginalBlacksmithHearth(blueprint.id, plot.sourceVersion)) return null;
+  if (blueprint.id !== plot.canonicalId || !(hasOriginalBlacksmithHearth(blueprint.id, plot.sourceVersion) ||
+      isSupportedSnowBlacksmithSource(blueprint.id, plot.sourceVersion) && plot.turns === 0)) return null;
   const { modules, features, navigation, spaces, envelope } = blueprint;
   const forge = spaces.find(space => space.kind === 'forge');
   const store = spaces.find(space => space.kind === 'storage');
@@ -183,8 +184,8 @@ export async function openPlacedDesertBlacksmith(ports, receipts, plots, catalog
 /** The same anvil workday and stock service, bound only to the exact authored Snow medium forge in a Snow City. */
 export async function openPlacedSnowBlacksmith(ports, receipts, plots, catalog) {
   if (settlementClassForSite(receipts.scope.site) !== 'city') return null;
-  const plot = plots.find(({ canonicalId, sourceVersion }) => canonicalId === snowMediumForge &&
-    snowBlacksmithStockPolicy(canonicalId) && hasOriginalBlacksmithHearth(canonicalId, sourceVersion));
+  const plot = plots.find(({ canonicalId, sourceVersion, turns }) => turns === 0 &&
+    snowBlacksmithStockPolicy(canonicalId) && isSupportedSnowBlacksmithSource(canonicalId, sourceVersion));
   const mounted = await openOriginalBlacksmithCourse(ports, plot,
     (id, version) => catalog?.loadBlueprint(id, { settlement: 'city', version }));
   return mounted ? openBlacksmithVenue(ports, receipts, plot, mounted, catalog) : null;

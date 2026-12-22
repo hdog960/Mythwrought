@@ -1,6 +1,6 @@
 import { snowHospitalSource } from './avalanche-hospital.mjs';
 import { snowCivicHallSource } from './original-civic-hall.mjs';
-import { snowBlacksmithSource } from './original-blacksmith-hearth.mjs';
+import { snowBlacksmithSource, snowBlacksmithSupportedSource } from './original-blacksmith-hearth.mjs';
 import { readVillageCohortPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
 import { inspectSettlementCatalogCapacity, representedSettlementFunctions } from './settlement-catalog-offer.mjs';
 import { settlementClassForSite } from './settlement-identity.mjs';
@@ -45,8 +45,8 @@ const civic = [{
 }];
 
 // The exact medium Snow forge, backed by its authored fixtures and stock workday.
-const industry = [{
-  ...snowBlacksmithSource, turns: [0],
+const industry = [snowBlacksmithSource, snowBlacksmithSupportedSource].map(source => ({
+  ...source, turns: [0],
   async inspect(...draft) {
     const { inspectOriginalBlacksmithWorkplace } = await import('./original-blacksmith-workplace.mjs');
     return inspectOriginalBlacksmithWorkplace(...draft);
@@ -57,7 +57,7 @@ const industry = [{
     return blacksmith && { citizens: [blacksmith.citizen], venues: [blacksmith.commerce],
       blacksmith, observe: blacksmith.observe };
   },
-}];
+}));
 
 // Market
 // No service in stock yet.

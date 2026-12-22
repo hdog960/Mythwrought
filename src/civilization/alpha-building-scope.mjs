@@ -20,6 +20,13 @@ export function alphaBuildingDisposition(canonicalId, sourceVersion) {
   }
   if (canonicalId==='r1:lighthouse:enchanted-forest:medium:003') return sourceVersion==='f1cc87eb765319f36f76862610c926bed1652773293310c3dfd10d732243d317' &&
     frozenAlphaBuildingDisposition(canonicalId,'e11f8d17d6923aeccf5e0ad24839987298d5559aadb52de84aa93106df459516')==='alpha' ? 'alpha' : undefined;
+  // Same frozen Alpha slot, exact reviewed Snow Forge collision repair only.
+  // Census/source archives keep the predecessor; production may receive only the repaired successor.
+  if (canonicalId === 'r3:blacksmith:snow:medium:1') {
+    return sourceVersion === '9daad8acf4a225bfece6e3c2156ca67f750f0b1cf8e6974fa649fa48f5c7329b' &&
+      frozenAlphaBuildingDisposition(canonicalId, '220e3a9cf9aec90da9840f0988a83270b1823575fe96de3966ee9aa872d2c596') === 'alpha' ?
+      'alpha' : undefined;
+  }
   if (canonicalId !== mirageId) return frozenAlphaBuildingDisposition(canonicalId, sourceVersion);
   return sourceVersion === revisedMirage && frozenAlphaBuildingDisposition(mirageId, priorMirage) === 'alpha'
     ? 'alpha' : undefined;

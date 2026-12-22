@@ -1,0 +1,110 @@
+{
+  "subject": {
+    "canonicalId": "r3:blacksmith:snow:medium:1",
+    "sourceVersion": "9daad8acf4a225bfece6e3c2156ca67f750f0b1cf8e6974fa649fa48f5c7329b",
+    "role": "blacksmith",
+    "placementContractSha256": "965f2600700ba71dd8c05dea9318d1351e6263faf87ec7ecf40c0719ecdfb3f6",
+    "prefabDependenciesSha256": "a7ab8a2a931039a8964ef59eec40d55eeaa5038237e87948faaf7c4ce43a726d"
+  },
+  "source": {
+    "head": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "tree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+    "sourceBlob": "189ac4deb11042534743045b5087a7a7525e3bf1",
+    "predecessor": "220e3a9cf9aec90da9840f0988a83270b1823575fe96de3966ee9aa872d2c596",
+    "successor": "9daad8acf4a225bfece6e3c2156ca67f750f0b1cf8e6974fa649fa48f5c7329b",
+    "repair": "3e06c4beefb0383f9b85c0cfa663cfc5ff25a4e0e25556d957561a5a6a49013b"
+  },
+  "closure": [
+    [
+      "src/civilization/original-blacksmith-workplace.mjs",
+      "8308ff8d4b47f05731b66651281691ea9446d85c3dea7308f0dd2a798dbeee44"
+    ],
+    [
+      "src/civilization/original-blacksmith-hearth.mjs",
+      "54b985a741d66ee8d8a009c14d6367f15e157284e683ca3d60f4af47b071ab31"
+    ],
+    [
+      "src/civilization/city-capability.mjs",
+      "f84798a70407b98d98692c22a94c83f5b44a793efd6479e5124d8fde3f7a4f30"
+    ],
+    [
+      "src/civilization/settlement-materializer.mjs",
+      "131200998871ef22e77f37943af9a50e5e1fee763d5fcc6fd5f7f224c3295e94"
+    ],
+    [
+      "src/civilization/workplace-citizen.mjs",
+      "4d089c5df0c194de22048a1df5e5ada8902ac634fc6e12f2ebb2daab3d221521"
+    ],
+    [
+      "src/civilization/grounded-service-visit.mjs",
+      "b6f6ecc8ab3de9c65b1d3ca56a513106e20fd458a72273a9f8fe142b4a194075"
+    ],
+    [
+      "src/civilization/placement-stage.mjs",
+      "0b48eb01fa021ebe022ed2f01261e3eb0fd74f3669a56a3cc7a9bf5811091a28"
+    ],
+    [
+      "src/civilization/trade-materializer.mjs",
+      "cf3e172cd7c75ec9dde06fc5ffca6029762d63e80fe7b8672e557c21a688ae84"
+    ],
+    [
+      "src/civilization/snow-city-service-bearing.mjs",
+      "3f6d20f4b63e9180aa7f4aaebc94e00f2de182edb4459a1004031d6d9fb3c46d"
+    ],
+    [
+      "src/civilization/snow-city-hill-preview.mjs",
+      "f69fcba0adb0702cf92bff31377197e9853d6824c8a0361af5dabbdb3f51b929"
+    ],
+    [
+      "src/civilization/village-road.mjs",
+      "7b777d2fe7e05fbb005ccd1d35f3920c4aa50326325b7640b71795d8e8f43784"
+    ],
+    [
+      "src/civilization/road-placement.mjs",
+      "67c5bf7e7e3cfc0b308d754024d30c0521b0479088cdb08d3ad16cdc48e260fb"
+    ],
+    [
+      "src/age-of-discovery/commerce-settlement.mjs",
+      "9c9e35f08e57f377c8e1320708479f02a4d678325a1bea7b24393b2365644b38"
+    ],
+    [
+      "src/age-of-integration/private-roster-adoption.mjs",
+      "4c6445df357d1a388f414d03416631b35a5766f543808f797fc5270d48032a66"
+    ],
+    [
+      "src/terrain-mesh-composition.mjs",
+      "690374bef2e47cc292111c9ed0c1db4c254d1c633a7c3ad1885373ee957717a8"
+    ],
+    [
+      "src/world-height-budget.mjs",
+      "d41be38683f910d2c14af53ff3fd92627d77be9714a980e2517635b47a3e96b4"
+    ],
+    [
+      "src/builder-assets/manual14-layer.mjs",
+      "a1919615f9e2e523f80c1e8d3c8a8f4541df0c656062355c5b5f4120ca5fb97f"
+    ],
+    [
+      "src/builder-assets/pack3-runtime.mjs",
+      "81a11386fc7aeed5ee1f89c7458077c708815e318d089982e358ddde9854c688"
+    ],
+    [
+      "tools/civilization/original-module-placement.mjs",
+      "9c7fb9445e475859102cc9bc11edfbd5a01c8eb3271d9afc8ba7fd8719a99555"
+    ]
+  ],
+  "structuralCells": 1900,
+  "contactColumns": 418,
+  "nativeReports": [
+    "e2acac35334e706b454991b4feac83efddf7456e69f20fd282aa22100d585e38",
+    "5a5ad26fcb30eb534cfa5afedf5c6e944d469bf15a2aaaf3dfdba2418f51ea27"
+  ],
+  "workerReports": [
+    "65bdf99509da245fb351dcdfbd0a73e93ab07b831fc82e8d053d34c49adfa3b4",
+    "5e032643e8df90e949bf3818523d175f8adc2f98427475c37c048ec6f4a2adde"
+  ],
+  "visual": {
+    "sha256": "12152cbea691f673255706c07b74a69f3a2097e61c71660e9edc82feb00dd25f",
+    "actual": true,
+    "views": 1
+  }
+}
