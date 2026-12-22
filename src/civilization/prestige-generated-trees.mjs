@@ -1,0 +1,238 @@
+// Prestige-only, opt-in clearance of whole generated Enchanted Forest trees that
+// truly block one reviewed parcel (its building volume, the bearing columns under
+// it, its approach lane or its deferred road). A cell is cleared only when exactly
+// the exact closed group of ordinary trees from one live generator claims it,
+// the actual material agrees with generator precedence, and nothing protects it.
+// Unknown, edited, cross-generator, district-owned or protected trees always refuse.
+import { ENVIRONMENT_GROUND as G } from '../environment-ground.mjs';
+import { enchantedTreeCandidateAtSite, keepLegacyGroveTree } from '../manual-biomes/environment-v7.mjs';
+import { ENCHANTED_TREE_MAX_RADIUS } from '../manual-biomes/enchanted-tree-candidates.mjs';
+import { WILDS_FAMILIES } from '../world-ascension/wilds-families.mjs';
+import { BLOCK, worldKey } from '../voxel.mjs';
+import { settlementCellProtected, readSettlementPlotBearing } from './site-discovery.mjs';
+import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
+import { WORLD_MAX_Y } from '../depth.mjs';
+
+export const maxGeneratedTreeClearanceTrees = 50;
+export const maxGeneratedTreeClearanceCells = 40960;
+const enchantedTreeMaterials = new Set([G.aetherBark, G.aetherLeaves, G.moonLeaves]);
+export const isEnchantedTreeMaterial = id => enchantedTreeMaterials.has(id);
+const districtPlans = ['court', 'rotunda', 'rotundaApproach', 'twinwood', 'canopyGate', 'archwood', 'fallenGiant'];
+const refuse = (reason, at) => ({ ok: false, reason, ...(at && { at }) });
+
+// Two live generators place Enchanted Forest trees on a v120 surface: the Wilds
+// canopy sites (large authored families) and the small Enchanted candidate trees.
+function readers(world) {
+  const base = world?.base ?? world;
+  if (typeof base?._columnPlan !== 'function' || typeof base._environmentBaseline !== 'function' ||
+      typeof base._environmentTreeAt !== 'function' || typeof base.wildsCanopySitesNear !== 'function' ||
+      typeof base.wildsCanopyCellAt !== 'function' || base.enchantedTreesEnabled !== true ||
+      !Number.isSafeInteger(base.seed) || typeof base.naturalAndLandmarkBlock !== 'function' ||
+      typeof base.liveDistrictAt !== 'function' || !(base.edits instanceof Map)) return null;
+  return {
+    base,
+    column: (x, z) => base._columnPlan(x, z),
+    cell: (x, y, z) => base._columnPlan(x, z).get(y) ?? base._environmentBaseline(x, y, z),
+  };
+}
+
+function enchantedSite(source, tx, tz) {
+  const tree = enchantedTreeCandidateAtSite(tx, tz, source.base.seed, source.column, source.cell);
+  return tree && { owner: 'enchanted-tree', site: tree.site, origin: tree.origin, family: 'Enchanted tree', cells: tree.cells,
+    live: (x, y, z) => source.base._environmentTreeAt(x, y, z) };
+}
+
+/** Every generated Enchanted Forest tree whose cells could reach this column. */
+function treesNear(source, x, z, cache) {
+  const trees = [], reach = ENCHANTED_TREE_MAX_RADIUS + 1;
+  for (let tx = Math.floor((x - reach) / 8); tx <= Math.floor((x + reach) / 8); tx++)
+    for (let tz = Math.floor((z - reach) / 8); tz <= Math.floor((z + reach) / 8); tz++) {
+      const key = 'e:' + tx + ',' + tz;
+      if (!cache.has(key)) cache.set(key, enchantedSite(source, tx, tz));
+      if (cache.get(key)) trees.push(cache.get(key));
+    }
+  for (const { site, plan } of source.base.wildsCanopySitesNear(x, z) ?? []) {
+    const key = 'w:' + site.join(',');
+    if (!cache.has(key)) cache.set(key, { owner: 'wilds-canopy', site, origin: [...plan.origin], family: plan.family,
+      kind: WILDS_FAMILIES[plan.id]?.kind, cells: plan.cells, live: (a, b, c) => source.base.wildsCanopyCellAt(a, b, c) });
+    trees.push(cache.get(key));
+  }
+  return trees;
+}
+const treeKey = tree => tree.owner + ':' + tree.site.join(',');
+
+const claims = (tree, [x, y, z]) => tree.cells.filter(([a, b, c]) => a === x && b === y && c === z);
+
+// Stock v120 suppresses whole legacy tree ownership in strong climates.
+// Only the original seeded district tree may be masked; named landmarks and
+// fresh-world owner checks remain independent. This is not permission to edit.
+export function isSuppressedForestGrove(base,district,tree) {
+  return base?.generationProfile?.generator==='mythwrought-world-ascension-v120' &&
+    base.enchantedTreesEnabled===true && !base.authoredTerrain &&
+    district?.seed===base.seed && tree?.seed===base.seed &&
+    district.trees?.includes(tree) && Array.isArray(tree.cells) &&
+    tree.blockCount===tree.cells.length && tree.cells.every(row=>row[3]===BLOCK.WOOD||row[3]===BLOCK.LEAVES) &&
+    !keepLegacyGroveTree(base.seed,tree);
+}
+function districtClaims(base, [x, y, z]) {
+  const district = base.liveDistrictAt(x, z);
+  if (!district) return false;
+  const plans = [...(Array.isArray(district.trees) ? district.trees.filter(tree=>!isSuppressedForestGrove(base,district,tree)) : []), ...districtPlans.map(name => district[name]).filter(Boolean)];
+  return plans.some(plan => !Array.isArray(plan.cells) || plan.cells.some(([a, b, c]) => a === x && b === y && c === z));
+}
+
+/** Plan the whole-tree clearance for the probe cells of one parcel. Read-only. */
+export function planGeneratedTreeClearance(world, { probes, reservedAt, maxTrees = maxGeneratedTreeClearanceTrees,
+  maxCells = maxGeneratedTreeClearanceCells } = {}) {
+  if (!Array.isArray(probes) || typeof reservedAt !== 'function' || !Number.isSafeInteger(maxTrees) ||
+      !Number.isSafeInteger(maxCells) || maxTrees < 1 || maxCells < 1) return refuse('invalid-tree-clearance');
+  const blocking = probes.filter(at => isEnchantedTreeMaterial(world.get(...at)));
+  if (!blocking.length) return { ok: true, trees: [], cells: [] };
+  const source = readers(world);
+  if (!source) return refuse('unverified-tree-generator', blocking[0]);
+  const cache = new Map(), chosen = new Map();
+  for (const at of blocking) {
+    const owners = treesNear(source, at[0], at[2], cache).filter(tree => claims(tree, at).length);
+    // Never launder: a tree material that no generated tree claims is not ordinary.
+    if (owners.length === 0) return refuse('unknown-tree-provenance', at);
+    if (owners.some(tree => tree.owner === 'wilds-canopy' && tree.kind !== 'tree') ||
+        new Set(owners.map(t=>t.owner)).size !== 1) return refuse('ambiguous-tree-provenance', at);
+    if (!owners.some(tree => claims(tree, at).some(row=>row[3]===world.get(...at)))) return refuse('changed-generated-tree', at);
+    for (const tree of owners) chosen.set(treeKey(tree), tree);
+  }
+  // Close over overlapping trees from the same ordinary generator. A leaf
+  // from an adjacent tree may win the stock generator's precedence. Clearing
+  // only a partial crown is not an acceptable fix. Cross-generator and
+  // landmark/district overlaps remain refused.
+  const queue=[...chosen.values()], ownersByCell=new Map();
+  for(let i=0;i<queue.length;i++) {
+    if(chosen.size>maxTrees)return refuse('tree-clearance-budget');
+    const tree=queue[i];
+    for(const [x,y,z,material] of tree.cells){
+      const at=[x,y,z],key=worldKey(...at);
+      const otherOwners=treesNear(source,x,z,cache).filter(t=>claims(t,at).length);
+      for(const other of otherOwners){
+        if(other.owner!==tree.owner || other.owner==='wilds-canopy' && other.kind!=='tree')return refuse('ambiguous-tree-provenance',at);
+        if(!chosen.has(treeKey(other))){chosen.set(treeKey(other),other);queue.push(other);}
+      }
+      if(!ownersByCell.has(key))ownersByCell.set(key,{at,claims:[]});
+      ownersByCell.get(key).claims.push({tree,material});
+      if(ownersByCell.size>maxCells)return refuse('tree-clearance-budget');
+    }
+  }
+  const trees=[...chosen.values()].sort((a,b)=>treeKey(a)<treeKey(b)?-1:treeKey(a)>treeKey(b)?1:0),keys=new Map();
+  for(const [key,{at,claims:cellClaims}] of ownersByCell){
+    const [x,y,z]=at;
+    if(source.base.edits.has(key)||world.edits instanceof Map&&world.edits!==source.base.edits&&world.edits.has(key))return refuse('edited-generated-tree',at);
+    if(world.getPack2State?.(...at))return refuse('pack2-generated-tree',at);
+    if(settlementCellProtected(world,...at))return refuse('protected-generated-tree',at);
+    if(reservedAt(...at)!==false)return refuse('reserved-generated-tree',at);
+    if(districtClaims(source.base,at))return refuse('district-feature-tree',at);
+    const material=world.get(...at);
+    if(!isEnchantedTreeMaterial(material)||source.base.naturalAndLandmarkBlock(...at)!==material||
+        !cellClaims.some(c=>c.material===material&&c.tree.live(...at)===material))return refuse('changed-generated-tree',at);
+    keys.set(key,{at,material});
+  }
+  if (keys.size > maxCells) return refuse('tree-clearance-budget');
+  return { ok: true, trees: trees.map(({ owner, site, origin, family, cells }) => ({ owner, family, site, origin, cellCount: cells.length })),
+    cells: [...keys.values()].sort(({ at: a }, { at: b }) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]) };
+}
+
+/** Read-only planning view: the world as if the generator had never grown the
+ * planned trees. Those cells read as natural air in both the live and natural
+ * readers; every other read, edit and owner passes through unchanged. */
+export function generatedTreeClearanceView(world, cells) {
+  const cleared = new Set(cells.map(({ at }) => worldKey(...at)));
+  if (!cleared.size) return world;
+  const isCleared = (x, y, z) => cleared.has(worldKey(x, y, z));
+  // Identity of collision readers is a stock freshness signal. Cache bound
+  // functions separately for each underlying owner, but refresh on replacement.
+  const methods = new WeakMap();
+  const pass = (target, prop) => {
+    const value = Reflect.get(target, prop, target);
+    if (typeof value !== 'function') return value;
+    let cached = methods.get(target);
+    if (!cached) methods.set(target, cached = new Map());
+    const previous = cached.get(prop);
+    if (previous?.value === value) return previous.bound;
+    const bound = value.bind(target);
+    cached.set(prop, {value, bound});
+    return bound;
+  };
+  const sourceBase = world.base ?? world;
+  const base = new Proxy(sourceBase, { get(target, prop) {
+    if (prop === 'naturalAndLandmarkBlock') return (x, y, z) => isCleared(x, y, z) ? BLOCK.AIR : target.naturalAndLandmarkBlock(x, y, z);
+    if (prop === 'get') return (x, y, z) => isCleared(x, y, z) ? BLOCK.AIR : target.get(x, y, z);
+    if (prop === 'set') return () => false;
+    return pass(target, prop);
+  } });
+  let view;
+  const owners = new Map();
+  const ownerView = owner => {
+    if (!owner || owner.world !== world) return owner;
+    // Owners are frozen records: inherit every reader and rebind only the world identity.
+    if (!owners.has(owner)) owners.set(owner, Object.freeze(Object.create(owner, { world: { value: view, enumerable: true } })));
+    return owners.get(owner);
+  };
+  view = new Proxy(world, { get(target, prop) {
+    if (prop === 'get') return (x, y, z) => isCleared(x, y, z) ? BLOCK.AIR : target.get(x, y, z);
+    if (prop === 'set') return () => false;
+    if (prop === 'base') return target.base ? base : undefined;
+    if (prop === 'naturalAndLandmarkBlock') return base.naturalAndLandmarkBlock;
+    if (prop === 'manual14Layer' || prop === 'pack3Runtime' || prop === 'pack5Layer') return ownerView(Reflect.get(target, prop, target));
+    return pass(target, prop);
+  } });
+  return view;
+}
+
+/** Re-plan on the draft, require the identical clearance, then write air; restore on any refused write. */
+export function applyGeneratedTreeClearance(world, expected, { probes, reservedAt }) {
+  const fresh = planGeneratedTreeClearance(world, { probes, reservedAt });
+  if (!fresh.ok) return fresh;
+  if (JSON.stringify(fresh.cells) !== JSON.stringify(expected.cells) || JSON.stringify(fresh.trees) !== JSON.stringify(expected.trees))
+    return refuse('stale-tree-clearance');
+  const written = [];
+  for (const { at, material } of fresh.cells) {
+    if (!world.set(...at, BLOCK.AIR)) {
+      for (const row of written.reverse()) world.set(...row.at, row.material);
+      return refuse('tree-clearance-write-refused', at);
+    }
+    written.push({ at, material });
+  }
+  return { ok: true, cleared: new Set(fresh.cells.map(({ at }) => worldKey(...at))) };
+}
+
+/** A per-lot read-only bearing repair index. One proof for an entire connected
+ * tree group, reused for every crown contact during immutable source scouting.
+ * The returned plan is not placement permission: stage must apply and recheck
+ * the exact whole-tree closure, and every unrelated owner remains untouched. */
+export function createGeneratedTreeBearingReader(world,{reservedAt,biome='enchanted-forest'}={}) {
+  const revision=createMobSourceRevision(world), epoch=revision(), byCell=new Map(), columns=new Map();
+  const metrics={nativeProofs:0,proofReuses:0};
+  function read(x,z){
+    if(revision()!==epoch)return refuse('stale-tree-survey',[x,z]);
+    const key=x+','+z;
+    if(columns.has(key))return columns.get(key);
+    const bearing=readSettlementPlotBearing(world,x,z,biome);
+    if(bearing){const row={ok:!bearing.water,bearing,plan:null};columns.set(key,row);return row;}
+    let probe;
+    // Match the stock Forest surface bearing band. Upper islands are separate owners, never candidate ground.
+    for(let y=WORLD_MAX_Y;y>=0;y--){const id=world.get(x,y,z);if(id===BLOCK.AIR)continue;if(isEnchantedTreeMaterial(id))probe=[x,y,z];break;}
+    if(!probe){const row=refuse('no-ordinary-tree-bearing',[x,z]);columns.set(key,row);return row;}
+    const cellKey=worldKey(...probe);
+    let entry=byCell.get(cellKey);
+    if(entry)metrics.proofReuses++;
+    else {
+      metrics.nativeProofs++;
+      const plan=planGeneratedTreeClearance(world,{probes:[probe],reservedAt});
+      if(!plan.ok){const row={...plan,probe};columns.set(key,row);return row;}
+      entry={plan,view:generatedTreeClearanceView(world,plan.cells)};
+      for(const row of plan.cells)byCell.set(worldKey(...row.at),entry);
+    }
+    const repaired=readSettlementPlotBearing(entry.view,x,z,biome);
+    const row=repaired&&!repaired.water?{ok:true,bearing:repaired,plan:entry.plan,probe}:refuse('tree-dependent-bearing-still-refused',probe);
+    columns.set(key,row);return row;
+  }
+  return Object.freeze({read,metrics});
+}
+

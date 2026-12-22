@@ -8,6 +8,7 @@ import { veilreachPlant } from '../veilreach/flora.mjs';
 import { TREE_VARIANTS } from '../voxel-trees.mjs';
 import { VoxelWorld, BLOCK, baseBlock, collides, terrainHeight, worldKey } from '../voxel.mjs';
 import { PHYSICAL_MAX_Y, physicalCellY } from '../world-height.mjs';
+import { maxPrestigeBrushEdits } from './prestige-hill-brush.mjs';
 import { settlementCellProtected, settlementRegionAt, settlementRegionContains,
   settlementClassAtRegion, settlementBiomeAt } from './site-discovery.mjs';
 
@@ -28,7 +29,7 @@ const ordinaryVegetation = new Map([
 
 export const settlementVegetationPair = (stem, bloom) => ordinaryVegetation.get(stem) === bloom && ordinaryVegetation.has(stem);
 
-function legacySourceAt(base, [x, y, z], action) {
+function legacySourceAt(base, [x, y, z], action, allowOrdinaryCaveFill = false) {
   const raw = baseBlock(x, y, z, base.seed);
   if (y >= LEGACY_WORLD_MIN_Y + 2 && raw === BLOCK.AIR && y < terrainHeight(x, z, base.seed) - 2)
     return 'generated-cave';
@@ -40,10 +41,7 @@ function legacySourceAt(base, [x, y, z], action) {
   if (!district || typeof district.get !== 'function') return 'unknown-district-source';
   const generated = district.get(x, y, z, legacy);
   if (!knownMaterial(generated)) return 'unknown-district-source';
-  if (generated !== legacy) {
-    if (action === 'fill' && base.suppressesOrdinaryGroveCell?.(x, y, z, district, generated) === true) return null;
-    return 'district-feature';
-  }
+  if (generated !== legacy && action === 'fill' && base.suppressesOrdinaryGroveCell?.(x,y,z,district,generated)===true)return null;
   // Named source geometry can use the same numeric stone as the natural
   // baseline; a material equality check alone does not prove ownership.
   if (!districtSourceCells.has(district)) {
@@ -54,7 +52,15 @@ function legacySourceAt(base, [x, y, z], action) {
       return 'unknown-district-source';
     districtSourceCells.set(district, new Set(plans.flatMap(plan => plan.cells.map(([a, b, c]) => worldKey(a, b, c)))));
   }
-  return districtSourceCells.get(district).has(worldKey(x, y, z)) ? 'district-feature' : null;
+  if(districtSourceCells.get(district).has(worldKey(x,y,z)))return 'district-feature';
+  if(generated!==legacy){
+    // The stock district's caveGet removes ordinary geology, after every named
+    // tree and landmark has been checked above. Only Prestige's explicit AIR-fill
+    // path can accept those cave voids. Never authorize a cut or an owned cell.
+    if(allowOrdinaryCaveFill&&action==='fill'&&generated===BLOCK.AIR&&(isOrdinarySolid(legacy)||legacy===BLOCK.ORE)&&Array.isArray(district.caves))return null;
+    return 'district-feature';
+  }
+  return null;
 }
 
 function readOwners(world, knownEmptyOwners) {
@@ -93,7 +99,7 @@ function placedSourceAt(world, base, readers, at, reservedAt) {
   return null;
 }
 
-function protectedTerrainAt(world, base, at, action) {
+function protectedTerrainAt(world, base, at, action, allowOrdinaryCaveFill = false) {
   const [x, y, z] = at;
   if (base.authoredTerrain) {
     if (typeof base.authoredTerrain.get !== 'function') return 'unknown-authored-source';
@@ -109,7 +115,7 @@ function protectedTerrainAt(world, base, at, action) {
   if (underworld) return 'underworld-route';
   if (base.environmentCaves.get(x, y, z) !== undefined) return 'authored-cave';
   if (settlementCellProtected(world, x, y, z)) return 'settlement-protection';
-  return legacySourceAt(base, at, action);
+  return legacySourceAt(base, at, action, allowOrdinaryCaveFill);
 }
 
 // A read-only height observation for an unused exterior notch. Never a
@@ -171,11 +177,12 @@ export function observeGroveGround(world, x, z, { reservedAt, knownEmptyOwners =
  * An absent construction layer is clear only when its owning store was independently verified empty.
  * The caller still owns supported placement, total terrain extent and the checked write transaction.
  */
+export function inspectPrestigeOrdinaryCaveFill(world,at,options={}) { return inspectNaturalCell(world,at,'fill',{...options,allowOrdinaryCaveFill:true},isOrdinarySolid); }
 export function inspectTerrainPreparationCell(world, at, action, options) {
   return inspectNaturalCell(world, at, action, options, isOrdinarySolid);
 }
 
-function inspectNaturalCell(world, at, action, { reservedAt = null, knownEmptyOwners = [] } = {}, canCut, grove) {
+function inspectNaturalCell(world, at, action, { reservedAt = null, knownEmptyOwners = [], allowOrdinaryCaveFill = false } = {}, canCut, grove) {
   if (!validCell(at) || !['cut', 'fill'].includes(action) || reservedAt !== null && typeof reservedAt !== 'function' ||
       !Array.isArray(knownEmptyOwners)) return blocked('invalid-proposal', at);
   const base = world?.base ?? world;
@@ -192,7 +199,7 @@ function inspectNaturalCell(world, at, action, { reservedAt = null, knownEmptyOw
     for (const [dx, dy, dz] of neighbors) {
       const cell = [at[0] + dx, at[1] + dy, at[2] + dz];
       if (!validCell(cell)) return blocked('unknown-neighbor', cell, material);
-      const reason = placedSourceAt(world, base, readers, cell, reservedAt) ?? protectedTerrainAt(world, base, cell, action);
+      const reason = placedSourceAt(world, base, readers, cell, reservedAt) ?? protectedTerrainAt(world, base, cell, action, allowOrdinaryCaveFill);
       if (grove?.has(worldKey(...cell)) && action === 'fill' && reason === 'district-feature' &&
           world.get(...cell) === grove.get(worldKey(...cell))) {
         if (!dx && !dy && !dz) material = BLOCK.AIR;
@@ -295,8 +302,10 @@ export function inspectTemperateGrove(world, site, at, reservedAt) {
 // One immutable read, no intermediate cleared view. Every selected tree
 // must pass the full source, neighbor and water checks in the original world.
 // The hillside receiver independently proves the transformed contacts.
-export function inspectTemperateGroveBatch(world, site, contacts, reservedAt) {
-  if (!Array.isArray(contacts) || contacts.length < 2 || contacts.length > 3 ||
+// Size is bounded per tree above and by the shared edit budget here, never by a tree count.
+export function inspectTemperateGroveBatch(world, site, contacts, reservedAt, maxEdits = maxPrestigeBrushEdits) {
+  if (!Number.isSafeInteger(maxEdits) || maxEdits < 1 || maxEdits > maxPrestigeBrushEdits ||
+      !Array.isArray(contacts) || contacts.length < 2 || contacts.length > maxEdits ||
       !Array.from(contacts).every(validCell)) return {ok:false,reason:'invalid-grove-contacts'};
   const trees = [], cells = [], ids = new Map(), roots = new Set();
   for (const at of contacts) {
@@ -306,7 +315,7 @@ export function inspectTemperateGroveBatch(world, site, contacts, reservedAt) {
     const key = worldKey(...origin);
     if (roots.has(key)) return {ok:false,reason:'duplicate-grove',at};
     roots.add(key);
-    if (cells.length + rows.length > maxGroveCells) return {ok:false,reason:'grove-budget',at};
+    if (cells.length + rows.length > maxEdits) return {ok:false,reason:'grove-budget',at};
     trees.push({at:[...at],origin,variant,count:rows.length});
     for (const row of rows) {
       const cell = worldKey(...row);
@@ -329,7 +338,12 @@ export function inspectSnowTreeSourceCell(world, at, id, options) {
 
 /** One loose Frostbound surface detail. Never extend the ordinary rock predicate. */
 export function inspectSettlementSnowPowder(world,at,options) {
-  const result=inspectNaturalCell(world,at,'cut',options,id=>id===271);
+  return inspectSettlementSnowDetail(world,at,271,options);
+}
+
+export function inspectSettlementSnowDetail(world,at,id,options) {
+  if(![271,273,274,281,283,306,370].includes(id))return blocked('unverified-snow-detail',at,id);
+  const result=inspectNaturalCell(world,at,'cut',options,material=>material===id);
   if(!result.ok)return result;
   const [x,y,z]=at, ground=[x,y-1,z], head=[x,y+1,z];
   const floor=inspectTerrainPreparationCell(world,ground,'cut',options);
@@ -338,7 +352,7 @@ export function inspectSettlementSnowPowder(world,at,options) {
   const clear=inspectTerrainPreparationCell(world,head,'fill',options);
   if(!clear.ok)return clear;
   try{
-    if(world.base?.isNaturalSnowPowderAt(x,y,z)===true)
+    if(world.base?.isNaturalSnowDetailAt(x,y,z,id)===true)
       return {ok:true,at,material:result.material,ground,cap:floor.material};
   }catch{/* A stale or authored generation profile is ineligible. */}
   return blocked('unverified-powder-source',at,result.material);

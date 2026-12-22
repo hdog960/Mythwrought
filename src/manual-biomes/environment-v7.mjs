@@ -461,3 +461,35 @@ export function environmentalTreesForChunk(cx,cz,seed,readColumn,readCell,option
     return experimentalTreesForChunk(cx,cz,seed,readColumn,readCell,options);
   return historicalTreesForChunk(cx,cz,seed,readColumn,readCell);
 }
+
+/** Read-only provenance mirror of ONE live Enchanted candidate site, exactly as
+ * the experimental chunk planner admits it (biome, density, grounding, shape,
+ * footings, Desert, all-air preflight and walking clearance). It returns the
+ * whole tree in world coordinates before chunk clipping and crown overlap
+ * ranking, or null. It never writes and never feeds the chunk builder. */
+export function enchantedTreeCandidateAtSite(tx,tz,seed,readColumn,readCell){
+  const roll=treeRoll(tx,tz,seed);
+  const x=tx*8+2+Math.floor(treeRoll(tx,tz,seed+51)*4);
+  const z=tz*8+2+Math.floor(treeRoll(tx,tz,seed+89)*4);
+  if(roll>=ENCHANTED_TREE_MAX_DENSITY_THRESHOLD)return null;
+  const biome=v6BiomeAt(x,z,seed);
+  if(!biome||biome.weight<.65||biome.name!=='enchanted')return null;
+  const canopy=undulation(x*.051+z*.037+Math.sin(z*.031));
+  if(roll>=.52+canopy*.34)return null;
+  const column=readColumn(x,z);
+  if(!column.size)return null;
+  const floor=Math.max(...column.keys());
+  const root=readCell(x,floor,z);
+  if(!(root===column.get(floor)&&readCell(x,floor-1,z)!==BLOCK.AIR))return null;
+  const shaped=buildEnchantedTreeCandidate(x,floor,z,treeRoll(tx,tz,seed+151));
+  if(!shaped)return null;
+  if(shaped.footprint.length>1){
+    if(!enchantedTreeFootingsSupported(x,floor,z,shaped.footprint,readColumn,readCell,BLOCK.AIR))return null;
+  }else if(shaped.footprint.some(([dx,dz])=>
+    readCell(x+dx,floor,z+dz)===BLOCK.AIR||readCell(x+dx,floor+1,z+dz)!==BLOCK.AIR))return null;
+  let tree=shaped.cells;
+  if(naturalTreeTouchesDesert(seed,tree,[x,floor,z]))return null;
+  if(tree.some(([a,b,c])=>b>WORLD_MAX_Y||readCell(a,b,c)!==BLOCK.AIR))return null;
+  tree=clearEnchantedCanopyForWalking(tree,readCell,BLOCK.AIR,null);
+  return {site:[tx,tz],origin:[x,floor,z],cells:tree.map(row=>row.slice(0,4))};
+}

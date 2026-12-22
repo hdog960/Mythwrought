@@ -15,15 +15,18 @@ const string=(x,z)=>x+','+z;
 const noise=(seed,x,z)=>((Math.imul(seed^Math.imul(x,73856093),19349663)^Math.imul(z,83492791))>>>0)%3;
 const dis=(x,z,lo,hi)=>Math.max(lo[0]-x,x-hi[0]+1,lo[1]-z,z-hi[1]+1,0);
 
-export function planPrestigeHillBrush({scope,biome,footprint,padY,clearHeight,shoulders=[],maxEdits=4096,readCell,current,inspectFill}={}){
+/** One detached transaction may change this many cells, whether earth, whole trees, support or paving. */
+export const maxPrestigeBrushEdits=40960;
+
+export function planPrestigeHillBrush({scope,biome,footprint,padY,clearHeight,shoulders=[],maxEdits=maxPrestigeBrushEdits,readCell,current,inspectFill}={}){
   const palette=Object.hasOwn(profiles,biome)?profiles[biome]:null;
   const {min,max}=footprint??{};
   const [w,d]=pair(min)&&pair(max)?[max[0]-min[0],max[1]-min[1]]:[0,0];
-  if(!palette||!pair(min)||!pair(max)||w<1||d<1||w>96||d>96||
+  if(!palette||!pair(min)||!pair(max)||w<1||d<1||w>192||d>192||
      !integer(padY)||!integer(clearHeight)||clearHeight<2||clearHeight>64||padY-10< -210||padY+clearHeight>256||
      !scope||!integer(scope.seed)||typeof scope.site!=='string'||typeof scope.generator!=='string'||
      !/^civ:surface-v1:-?\d+:-?\d+:-?\d+$/.test(scope.site)||Number(scope.site.split(':')[2])!==scope.seed||
-     scope.generator!=='mythwrought-world-ascension-v120'||!integer(maxEdits)||maxEdits<1||maxEdits>32768||
+     scope.generator!=='mythwrought-world-ascension-v120'||!integer(maxEdits)||maxEdits<1||maxEdits>40960||
      !digest.test(scope.beforeSha256??'')||typeof readCell!=='function'||typeof current!=='function'||(inspectFill!==undefined&&typeof inspectFill!=='function')||
      !Array.isArray(shoulders)||shoulders.length>32||!shoulders.every(pair))return fail('invalid-input');
   const lo=min.map(n=>n-1),hi=max.map(n=>n+1), shoulderKeys=new Set(shoulders.map(([x,z])=>string(x,z)));

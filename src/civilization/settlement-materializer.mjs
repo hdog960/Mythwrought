@@ -28,7 +28,8 @@ import { entranceCutWithinPlan, inSettlementSiteRegion, maxSettlementEntranceCut
 import { maxSettlementFootingFills } from './settlement-footing-fills.mjs';
 import { footprintCutsWithinPlan, maxSettlementFootprintCuts } from './settlement-footprint-cuts.mjs';
 import { applyHillsideReceiver, conflictsWithHillside, hillsideDeferredRoad, matchesHillsideGroveScope, matchesHillsideSource, verifyMountedHillsideReceiver } from './settlement-hillside.mjs';
-import { inspectSettlementVegetation, inspectTerrainPreparationCell } from './terrain-preparation-protection.mjs';
+import { inspectSettlementVegetation, inspectTemperateGrove, inspectTemperateGroveBatch, inspectTerrainPreparationCell } from './terrain-preparation-protection.mjs';
+import { prepareReviewedInactiveTheaterFixtures } from './original-trade-shop-fixtures.mjs';
 import { placeVillageTrade, tradeNativeMaterialOverrides, tradePlacementTransform } from './trade-materializer.mjs';
 import { verifyPavedVillageConnections } from './village-connection.mjs';
 import { prepareCityRoadPlacement, prepareTownRoadPlacement, prepareVillageRoadPlacement } from './road-placement.mjs';
@@ -402,7 +403,7 @@ export function applyPreparedSettlementTerrain(world, site, candidates, protecti
 }
 
 export async function prepareSettlementMaterializer({ world, survey, catalog, buildHearthsDoorSuccessor, priorSave }) {
-  const { site } = survey;
+  const { site, trees } = survey;
   const requireCurrent = () => {
     if (!survey.isCurrent()) throw Error('Source changed during settlement materialization');
   };
@@ -416,6 +417,11 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     const blueprint = await catalog.loadBlueprint(plan.canonicalId, { settlement: site.classification, version: plan.sourceVersion });
     requireCurrent();
     if (!blueprint) throw Error('The original catalog did not admit ' + plan.canonicalId);
+    if (blueprint.category === 'theater' && blueprint.voxels?.some(cell => cell.material === 'pack5:086' && !cell.physicalVariant)) {
+      if (!await prepareReviewedInactiveTheaterFixtures(blueprint, plan.sourceVersion))
+        throw new SettlementLayoutRefusal('Unreviewed inactive theater fixture source');
+      requireCurrent();
+    }
     if (planned.hillside) {
       if (hillside || !matchesHillsideSource(candidate, blueprint) ||
           survey.plots.some(row => row.candidate !== candidate && conflictsWithHillside(candidate, row.candidate)))
@@ -456,12 +462,33 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
   const mixedOwners = positioned.some(place => place.overlay && hearthUsesPack3(place));
   if (hillside && terrainCandidates.length)
     throw new SettlementLayoutRefusal('Hillside receiver needs its own terrain-preparation draft');
-  const includePack3 = mixedOwners || Boolean(hillside && world.pack3Runtime) || positioned.some(place => place.blueprint?.voxels.some(cell => cell.material.startsWith('pack3:'))) ||
+  if (trees && (hillside || positioned.length !== 1 || priorSave))
+    throw new SettlementLayoutRefusal('Grove removal requires its single detached site');
+  const includePack3 = mixedOwners || Boolean((hillside || trees) && world.pack3Runtime) || positioned.some(place => place.blueprint?.voxels.some(cell => cell.material.startsWith('pack3:'))) ||
     Boolean(priorSave && Object.hasOwn(priorSave, 'pack3'));
   const additions = settlementOverlayAdditions(positioned);
   const allowCompactPack1 = world.manual14Layer?.allowCompactPack1 === true;
   const { seed, generationProfile: { generator } } = world.base;
   const detachedDrafts = new WeakMap();
+  // Only stage() passes its exact original six banks. Throwing here or
+  // anywhere in mounting, saving or paving discards the private draft.
+  function removeGrove(candidateWorld, cells, treeBefore, foundation, preparedAir) {
+    const detachedBefore = detachedDrafts.get(candidateWorld);
+    if (!detachedBefore || JSON.stringify(detachedBefore) !== treeBefore)
+      throw new SettlementLayoutRefusal('Different grove before-image');
+    const size = candidateWorld.edits.size;
+    for (const [x,y,z,id] of cells) {
+      const key = worldKey(x,y,z);
+      if (candidateWorld.edits.has(key) || candidateWorld.get(x,y,z) !== id ||
+          !candidateWorld.set(x,y,z,BLOCK.AIR) || candidateWorld.edits.get(key) !== BLOCK.AIR ||
+          candidateWorld.get(x,y,z) !== BLOCK.AIR)
+        throw new SettlementLayoutRefusal('Grove removal refused');
+      if (foundation.some(row => row.x === x && row.z === z && row.fromY <= y && row.toYExclusive > y))
+        preparedAir.add(key);
+    }
+    if (candidateWorld.edits.size !== size + cells.length)
+      throw new SettlementLayoutRefusal('Unexpected grove edits');
+  }
   function place(candidateWorld, layers, storage) {
     requireCurrent();
     if (candidateWorld === world || candidateWorld.seed !== seed || candidateWorld.base.generationProfile?.generator !== generator)
@@ -475,27 +502,31 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
       const prepared = applyHillsideReceiver(hillside, candidateWorld, storage);
       if (!prepared.ok) throw new SettlementLayoutRefusal('Hillside terrain preparation refused: ' + prepared.reason);
       preparedFoundationAir = prepared.preparedAir;
-      if (prepared.grove) {
-        // Only stage() passes its exact original six banks. Throwing here or
-        // anywhere in mounting, saving or paving discards the private draft.
-        const detachedBefore = detachedDrafts.get(candidateWorld);
-        if (!detachedBefore || JSON.stringify(detachedBefore) !== prepared.treeBefore)
-          throw new SettlementLayoutRefusal('Different grove before-image');
-        const size = candidateWorld.edits.size;
-        for (const [x,y,z,id] of prepared.grove.cells) {
-          const key = worldKey(x,y,z);
-          if (candidateWorld.edits.has(key) || candidateWorld.get(x,y,z) !== id ||
-              !candidateWorld.set(x,y,z,BLOCK.AIR) || candidateWorld.edits.get(key) !== BLOCK.AIR ||
-              candidateWorld.get(x,y,z) !== BLOCK.AIR)
-            throw new SettlementLayoutRefusal('Grove removal refused');
-          if (hillside.plan.foundation.some(row => row.x === x && row.z === z && row.fromY <= y && row.toYExclusive > y))
-            preparedFoundationAir.add(key);
+      if(prepared.cave){
+        const before=detachedDrafts.get(candidateWorld);
+        if(!before||JSON.stringify(before)!==prepared.caveBefore)throw new SettlementLayoutRefusal("Different cave bearing before-image");
+        const cells=prepared.cave.columns.flatMap(row=>row.cells),size=candidateWorld.edits.size;
+        for(const [x,y,z,source,fill] of cells){
+          const key=worldKey(x,y,z);
+          if(source!==BLOCK.AIR||fill!==BLOCK.STONE||candidateWorld.edits.has(key)||candidateWorld.get(x,y,z)!==source||
+             !candidateWorld.set(x,y,z,fill)||candidateWorld.get(x,y,z)!==fill||candidateWorld.edits.get(key)!==fill)
+            throw new SettlementLayoutRefusal("Cave bearing write refused");
         }
-        if (candidateWorld.edits.size !== size + prepared.grove.cells.length)
-          throw new SettlementLayoutRefusal('Unexpected grove edits');
+        if(candidateWorld.edits.size!==size+cells.length)throw new SettlementLayoutRefusal("Unexpected cave bearing edits");
       }
-    } else preparedFoundationAir = applyPreparedSettlementTerrain(candidateWorld, site, terrainCandidates,
-      layers.pack3 === null ? { knownEmptyOwners: ['pack3'] } : undefined);
+      if (prepared.grove) {
+        removeGrove(candidateWorld, prepared.grove.cells, prepared.treeBefore, hillside.plan.foundation, preparedFoundationAir);
+      }
+    } else {
+      // Prove the same whole trees again on the untouched draft, before any preparation changes a neighbor.
+      const proof = trees && (trees.contacts.length === 1 ? inspectTemperateGrove(candidateWorld, site, trees.contacts[0], trees.reservedAt) :
+        inspectTemperateGroveBatch(candidateWorld, site, trees.contacts, trees.reservedAt));
+      if (trees && (!proof.ok || JSON.stringify(proof.record) !== trees.record))
+        throw new SettlementLayoutRefusal('Grove removal source changed: ' + (proof.reason ?? 'record'));
+      preparedFoundationAir = applyPreparedSettlementTerrain(candidateWorld, site, terrainCandidates,
+        layers.pack3 === null ? { knownEmptyOwners: ['pack3'] } : undefined);
+      if (trees) removeGrove(candidateWorld, proof.record.cells, trees.before, [], new Set());
+    }
     if (mixedOwners) placeHouses(candidateWorld, layers, positioned.filter(plot => plot.overlay), preparedFoundationAir);
     const mounted = positioned.map(plot => {
       if (!plot.overlay) return { ...plot, ...placeVillageTrade(candidateWorld, layers, plot.blueprint, plot.candidate, plot.orient) };
@@ -526,7 +557,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
   // The cohort owner supplies a storage port for the already-verified slot.
   function writeNative(storage) {
     requireCurrent();
-    if (hillside) throw new SettlementLayoutRefusal('Hillside receiver is detached-preview only');
+    if (hillside || trees) throw new SettlementLayoutRefusal('Hillside receiver is detached-preview only');
     const candidate = openSource(storage);
     saveNative(storage, candidate, mountSettlementConstruction(candidate, storage, { includePack3, allowCompactPack1 }));
   }
@@ -550,7 +581,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
         (layers.pack3 && (world.pack3Runtime ? layers.pack3.runtime.serialize() !== world.pack3Runtime.serialize() :
           layers.pack3.runtime.size() !== 0)))
       return { ok: false, state: 'unsaved-source' };
-    if (hillside) detachedDrafts.set(candidate, before);
+    if (hillside || trees) detachedDrafts.set(candidate, before);
     const reopened = saveNative(draft, candidate, layers, Boolean(takeReadback));
     requireCurrent();
     const scope = Object.freeze({ seed, generator, site: site.id });

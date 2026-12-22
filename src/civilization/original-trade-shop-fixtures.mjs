@@ -45,3 +45,38 @@ export function readOriginalMarketFixtures(blueprint, accepts) {
   return readTradeShopFixtures(blueprint, ({ material, role, purpose }) => material === counter ? 'ledger-service' :
     /(?:ore-display|mined-crystals)/.test(role ?? purpose) ? 'curio-arcade' : 'stepped-market-tray', accepts);
 }
+
+const inactiveTheaterRecords = Object.freeze({
+  'r2:theater:desert:medium:03': Object.freeze({
+    version: 'b428634210d4cc9e9d094528f438f18323db08ddffd5c8763c04be6dbbd3e9c7',
+    at: '5,2,6;11,2,6;38,2,6;6,2,15;32,2,15;5,2,35;42,2,35'
+  }),
+  'r2:theater:temperate:small:03': Object.freeze({
+    version: '438125568319e889022acecac3751fa8a86ebd38cde81f571311b5a7bd30572e',
+    at: '25,2,6;40,2,15;12,2,16;18,2,30;43,2,40;9,2,41;26,2,48'
+  })
+});
+const inactiveTheaterReceipts = new WeakMap();
+export async function prepareReviewedInactiveTheaterFixtures(blueprint, version) {
+  const record = inactiveTheaterRecords[blueprint?.id];
+  if (!record || version !== record.version || blueprint.category !== 'theater') return null;
+  const serialized = JSON.stringify(blueprint);
+  const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(serialized))),
+    byte => byte.toString(16).padStart(2, '0')).join('');
+  if (digest !== version || JSON.stringify(blueprint) !== serialized) return null;
+  const at = new Set(record.at.split(';'));
+  const props = blueprint.voxels.filter(cell => cell.material === counter);
+  if (props.length !== at.size || props.some(cell => !at.delete(cellKey(cell.x,cell.y,cell.z)) ||
+      cell.noGameplayPower !== true || cell.physicalVariant !== undefined) || at.size ||
+      blueprint.voxels.some(cell => cell.material.startsWith('pack5:') && cell.material !== counter && !cell.physicalVariant)) return null;
+  const choices = readTradeShopFixtures(blueprint, () => 'ledger-service',
+    cell => cell.material === counter && cell.noGameplayPower === true);
+  if (!choices || choices.length !== props.length) return null;
+  inactiveTheaterReceipts.set(blueprint, { version, serialized, choices: structuredClone(choices) });
+  return structuredClone(choices);
+}
+export function readPreparedInactiveTheaterFixtures(blueprint, version) {
+  const receipt = inactiveTheaterReceipts.get(blueprint);
+  return receipt && receipt.version === version && JSON.stringify(blueprint) === receipt.serialized ?
+    structuredClone(receipt.choices) : null;
+}

@@ -35,8 +35,8 @@ const dryRoadRegion = (world, site, x, z) => inSettlementSiteRegion(site, x, z) 
 const paved = (world, x, feet, z) => world.get(x, feet - 1, z) === VILLAGE_ROAD_PAVING_ID &&
   world.getPack2State?.(x, feet - 1, z)?.id === VILLAGE_ROAD_PAVING_ID;
 
-export function endpointConflict(world, site, at, retained, reservedAt) {
-  if (!point(at) || !dryRoadRegion(world, site, at[0], at[2]))
+export function endpointConflict(world, site, at, retained, reservedAt, roadBiomeAllowed) {
+  if (!point(at) || (!dryRoadRegion(world,site,at[0],at[2]) && !(inSettlementSiteRegion(site,at[0],at[2]) && roadBiomeAllowed?.(at[0],at[2])===true)))
     return { kind: 'road-endpoint', reason: 'unreviewed-road-endpoint', at };
   const [x, feet, z] = at;
   if (retained && !paved(world, x, feet, z))

@@ -56,6 +56,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
   bearingColumnAt = (x, z) => readSettlementPlotBearing(world, x, z, site.biome), screenPose, screenHigherPose = screenPose,
   clearance = createPlotClearanceCache(world), adaptEntranceTerrain = false, canAdaptFooting = () => false,
   maxGradeCells = maxSettlementFootingFills, canAdaptFootprint = () => false, maxFootprintCuts = maxSettlementFootprintCuts,
+  approachSurfaceAt, approachReserved,
 } = {}) {
   const surfaces = new Map();
   const readRevision = createMobSourceRevision(world);
@@ -74,9 +75,9 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     return surfaces.get(key);
   }
 
-  function isClear({ min: [x0, y0, z0], max: [x1, y1, z1] }, grade) {
+  function isClear({ min: [x0, y0, z0], max: [x1, y1, z1] }, grade, reserved = isReserved) {
     for (let z = z0; z < z1; z++) for (let x = x0; x < x1; x++) {
-      if (isReserved(x, z)) return false;
+      if (reserved(x, z)) return false;
       if (grade?.columns.has(x + ',' + z)) {
         for (let y = y0; y < y1; y++)
           if (grade.world.get(x, y, z) !== BLOCK.AIR || settlementCellProtected(world, x, y, z)) return false;
@@ -103,22 +104,24 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
       const forward = offset - lateral;
       const px = x + forward * dx + lateral * side * dz;
       const pz = z + forward * dz - lateral * side * dx;
-      const surface = readSurface(px, pz);
-      if (surface?.kind !== surfaceKind) break;
+      const foreign = settlementBiomeAt(px,pz,world.seed) !== site.biome;
+      const surface = foreign ? approachSurfaceAt?.(px,pz) : readSurface(px,pz);
+      if (!surface || (!foreign && surface.kind !== surfaceKind)) break;
       const fromY = surface.topY + 1;
       // Continue an existing Hearth descent only until it can meet the natural landing.
       const continueDescent = supportApproach && !tradeApproach && previousWasFilled && step < length - 1;
       const gradedY = gradeApproach && offset < 4 ? y - offset + first - 1 :
         continueDescent ? previousY - 1 : fromY;
       let feetY = Math.max(fromY, gradedY);
-      if (feetY - previousY > STEP_HEIGHT && canCut?.(px, pz, step)) {
+      if(foreign && feetY!==fromY)break; // Cross only a natural, already grounded tread outside the building biome.
+      if (feetY - previousY > STEP_HEIGHT && !foreign && canCut?.(px, pz, step)) {
         feetY = previousY + 1;
         const planned = planSettlementEntranceCut(world, prepared, cutKeys, site, px, pz, feetY, fromY,
           maxSettlementEntranceCuts - cuts.length);
         if (!planned) break;
         cuts.push(...planned);
       } else if (Math.abs(feetY - previousY) > STEP_HEIGHT ||
-          feetY - fromY > 4 || !isClear({ min: [px, fromY, pz], max: [px + 1, feetY + 2, pz + 1] }, grade) ||
+          feetY - fromY > 4 || !isClear({ min: [px, fromY, pz], max: [px + 1, feetY + 2, pz + 1] }, grade, foreign ? approachReserved : isReserved) ||
           collides(terrain, px + .5, feetY, pz + .5)) break;
       route.push([px, feetY, pz]);
       previousWasFilled = feetY > fromY;
@@ -130,6 +133,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
       // hollow. Fill that hollow when both adjoining surfaces are level.
       for (let index = 1; index < route.length - 1; index++) {
         const [px, feetY, pz] = route[index];
+        if(settlementBiomeAt(px,pz,world.seed)!==site.biome)continue;
         if (cuts.some(({ at: [x, , z] }) => x === px && z === pz)) continue;
         const raisedY = feetY + 1;
         if (route[index - 1][1] !== raisedY || route[index + 1][1] !== raisedY) continue;
@@ -388,7 +392,7 @@ export function* scanHearthPlot(world, site, contract, planBuildingPlacement, cl
   isReserved, stride = searchStride, radius = site.radius - site.radius % stride,
   tradeApproach = false, supportApproach = false, detourApproach = false,
   centers = [site.center], acceptPlacement = () => true, bearingColumnAt, clearance, screenFoundation, screenPose,
-  includeFineAlignments = false, adaptEntranceTerrain = false, adaptFootingTerrain = false,
+  approachSurfaceAt, approachReserved, includeFineAlignments = false, adaptEntranceTerrain = false, adaptFootingTerrain = false,
   adaptFootprintTerrain = false, maxFootprintCuts = maxSettlementFootprintCuts,
   maxGradeCells = maxSettlementFootingFills, screenFootingFoundation,
 } = {}) {
@@ -401,7 +405,7 @@ export function* scanHearthPlot(world, site, contract, planBuildingPlacement, cl
   if (!Array.isArray(centers) || !centers.length || centers.length > 8 || typeof acceptPlacement !== 'function' ||
       !centers.every(center => Array.isArray(center) && center.length === 3 && center.every(Number.isSafeInteger))) return result;
   const tryPlot = createPlotPlanner(world, site, contract, planBuildingPlacement, classification, {
-    isReserved, tradeApproach, supportApproach, detourApproach, bearingColumnAt, clearance, adaptEntranceTerrain, maxGradeCells,
+    isReserved, tradeApproach, supportApproach, detourApproach, bearingColumnAt, clearance, adaptEntranceTerrain, maxGradeCells, approachSurfaceAt, approachReserved,
     canAdaptFooting() {
       if (!adaptFootingTerrain || maxGradeCells < 1 || (result.footingAdaptationProbes ?? 0) >= maxFootingAdaptationProbes) return false;
       result.footingAdaptationProbes = (result.footingAdaptationProbes ?? 0) + 1;

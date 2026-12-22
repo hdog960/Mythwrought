@@ -1,3 +1,5 @@
+import {checkGeneratedTreeBearing} from './generated-tree-bearing-repair.mjs';
+import {checkCaveBearing} from './cave-bearing-repair.mjs';
 // Completeness check and unsigned review inputs only. The receiving owner must independently
 // authenticate the evidence, two sites and scope before using the qualified writer.
 import {checkColdCustody} from '../../tests/helpers/civ-prestige-cold-custody.mjs';
@@ -290,7 +292,7 @@ async function verifySite(prefix) {
   // A recessed entrance prepends the original authored porch to the exterior proposal.
   if (dz===1) assert.deepEqual(plan.approaches[0][0],[ox+dx,oy+dy,oz]);
   assert.deepEqual(proposal, { kind:plan.kind, scope, beforeSha256:plan.beforeSha256, original:plan.original,
-    pose:plan.pose, road:plan.road, approach:plan.approaches[0].slice(dz) });
+    pose:plan.pose, road:plan.road, approach:plan.approaches[0].slice(dz), ...(plan.caveBearing&&{caveBearingColumns:plan.caveBearing.columns.map(({x,z})=>[x,z])}), ...(plan.forestTrees&&{forestTreeContacts:proposal.forestTreeContacts}), ...(plan.snowTrees&&{snowTreeContacts:proposal.snowTreeContacts}) });
   assert.deepEqual(report.scope, scope);
   assert.deepEqual(plan.original, { canonicalId, sourceVersion });
   if (!earlier) assert.deepEqual(native.source, { ...plan.original, placementContractSha256:hash(contract) });
@@ -299,10 +301,12 @@ async function verifySite(prefix) {
   assert.deepEqual(plan.approaches[0].at(-1),plan.road.route[0]);
   const supportKeys = lighthouse ? ['derivedApproachFill'] : recessed ? ['recessLanding','derivedApproachFill'] : [];
   assert(!Object.keys(plan).some(k => !['kind','scope','beforeSha256','original','pose','approaches','volumeSha256',
-    'volumeCells','cuts','foundation','road',...supportKeys].includes(k)), 'Special support or access needs separate review');
+    'volumeCells','cuts','foundation','road','caveBearing','forestTrees','snowTrees',...supportKeys].includes(k)), 'Special support or access needs separate review');
   assert(plan.volumeCells > 0 && plan.road.cells.length && consecutiveVillageRoadStages(placement,paving,scope));
   const placed = openVillagePlacementStage(placement,scope).stage, paved = openVillagePlacementStage(paving,scope).stage;
   assert.equal(hash(placed.before),plan.beforeSha256);
+  if(plan.caveBearing)checkCaveBearing(plan,placed,paved,contract,report.identity.biome);
+  if(plan.forestTrees||plan.snowTrees)checkGeneratedTreeBearing(plan,proposal,placed,paved,contract,report.identity.biome);
   assert.equal(report.beforeSha256,plan.beforeSha256);
   if (!earlier) assert.equal(native.beforeSha256,plan.beforeSha256);
   assert.deepEqual(Object.keys(placed.before).sort(), ['base','manual14','pack2','pack3','pack5','profile']);

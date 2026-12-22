@@ -41,7 +41,7 @@ function fixture(depth, columns = 1) {
   return { world, input, edits, states, changes, at, prepare: () => prepareHillsideReceiver(input) };
 }
 
-test('Prestige only cuts occupied levels, retains the floor and rejects six and aggregate 25', () => {
+test('Prestige only cuts occupied levels, retains the floor, allows original-budget cuts and rejects six-deep or overbudget', () => {
   for (const n of [0,1,2,3,4,5]) {
     const { prepare, at, world } = fixture(n);
     const result = prepare();
@@ -55,7 +55,10 @@ test('Prestige only cuts occupied levels, retains the floor and rejects six and 
   ordinary.input.prestige = false;
   assert.equal(ordinary.prepare().reason, 'hillside-cut-budget');
   assert.equal(fixture(6).prepare().reason, 'prestige-cut-depth');
-  assert.equal(fixture(5,5).prepare().reason, 'hillside-cut-budget');
+  const approved=fixture(5,5).prepare();
+  assert(approved.ok,JSON.stringify(approved));
+  assert.equal(readHillsideTerrainPlan(approved.candidate).cuts.length,25);
+  assert.equal(fixture(5,10).prepare().reason, 'hillside-cut-budget');
 });
 
 test('no bridging holes, protected edits, water halo or stale draft writes', () => {

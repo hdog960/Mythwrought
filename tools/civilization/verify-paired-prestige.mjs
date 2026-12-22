@@ -1,3 +1,5 @@
+import {checkGeneratedTreeBearing} from './generated-tree-bearing-repair.mjs';
+import {checkCaveBearing} from './cave-bearing-repair.mjs';
 /** Pure extraction of the Frostmug owner-review input validation loop.
  * Does not open typed receipts, decide admission, sign, or write. */
 import {createHash} from 'node:crypto';
@@ -21,7 +23,7 @@ const fields=['plan','stagePair','nativeCold','browserWarm','browserCold'];
 
 /** Caller must supply trusted manifest pins; this verifies bytes and explicit assertions against the pins.
  * readArtifact receives a digest only and returns bytes. No filepaths or authority ports enter this helper. */
-export async function verifyPairedPrestigeEvidence(manifest, {readArtifact}={}) {
+export async function verifyPairedPrestigeEvidence(manifest, {readArtifact,placementContract}={}) {
   assert(manifest?.schema===schema&&typeof readArtifact==='function','manifest','expected v1 and a byte reader');
   const {subject, sites}=manifest;
   assert(ident.test(subject?.canonicalId??'')&&[subject?.sourceVersion,subject?.placementContractSha256].every(x=>digest.test(x??''))&&
@@ -84,6 +86,8 @@ export async function verifyPairedPrestigeEvidence(manifest, {readArtifact}={}) 
       'stage-chain',label);
     const placed=openVillagePlacementStage(placement,liveScope).stage;
     const paved=openVillagePlacementStage(paving,liveScope).stage;
+    if(plan.caveBearing){assert(placementContract&&hashJson(placementContract)===subject.placementContractSha256,"cave-contract",label);checkCaveBearing(plan,placed,paved,placementContract,biome);}
+    if(plan.forestTrees||plan.snowTrees){assert(placementContract&&hashJson(placementContract)===subject.placementContractSha256,"tree-contract",label);checkGeneratedTreeBearing(plan,pair.proposal,placed,paved,placementContract,biome);}
     const exact=placed.plots.filter(plot=>plot.canonicalId===subject.canonicalId);
     assert(exact.length===1&&exact[0].sourceVersion===subject.sourceVersion&&sameArray(exact[0].origin,origin)&&exact[0].turns===turns&&
       hashJson(placed.before)===plan.beforeSha256,'placed-original',label+' staged');

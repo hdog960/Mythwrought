@@ -1,5 +1,8 @@
 // Bounded triangle-aligned CPU emission pages; never extra GPU owners.
-import {UPPER_SECTION_BYTES,UpperTerrainBudgetExceeded} from './world-height-budget.mjs';
+// Voxel meshing loads this module before the pack-aware budget validators.
+import {SKY_MESH_MAX_VERTICES,SKY_MESH_VERTEX_BYTES} from './floating-islands/sky-source-mesh.mjs';
+export const UPPER_SECTION_BYTES=SKY_MESH_MAX_VERTICES*SKY_MESH_VERTEX_BYTES;
+export class UpperTerrainBudgetExceeded extends RangeError {}
 export const UPPER_PAGE_BYTES=216*1024;
 // Only the transient raw triangle stream grows. Finished section and GPU budgets stay separate.
 export const UPPER_RAW_MESH_BYTES=10*UPPER_SECTION_BYTES;

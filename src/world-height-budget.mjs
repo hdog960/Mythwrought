@@ -1,16 +1,16 @@
 // Retain authenticated upper source budgets: 24,576 vertices x 36 bytes,
  // 2 MiB total staged bytes, at most eight nonempty upper owners.
 import {isIndexedTransparentStream,transparentStreamBytes} from './indexed-transparent-stream.mjs';
-import {SKY_MESH_MAX_VERTICES,SKY_MESH_VERTEX_BYTES,SKY_MESH_MAX_STAGED_BYTES} from './floating-islands/sky-source-mesh.mjs';
+import {SKY_MESH_VERTEX_BYTES,SKY_MESH_MAX_STAGED_BYTES} from './floating-islands/sky-source-mesh.mjs';
+import {UPPER_SECTION_BYTES,UpperTerrainBudgetExceeded} from './world-height-mesh-pages.mjs';
 import {PACK3_ROOF_INSTANCE_FIELDS,PACK3_ROOF_STRIP_SELECTORS,pack3RoofInstanceBytes} from './builder-assets/pack3-roof-instancing.mjs';
 import {PACK3_RUNTIME_CHUNK_VERTEX_LIMIT} from './builder-assets/pack3-runtime.mjs';
 import {MANUAL14_VERTICES_PER_CHUNK,MANUAL14_PACKED_INPUTS_PER_CHUNK,MANUAL14_PACKED_BYTES_PER_CHUNK} from './builder-assets/manual14-mesh.mjs';
 import {MAX_INDEXED_TERRAIN_VERTICES} from './indexed-terrain-geometry.mjs';
-export const UPPER_SECTION_BYTES=SKY_MESH_MAX_VERTICES*SKY_MESH_VERTEX_BYTES;
+export {UPPER_SECTION_BYTES,UpperTerrainBudgetExceeded};
 export const UPPER_STAGE_BYTES=SKY_MESH_MAX_STAGED_BYTES;
 export const UPPER_GPU_OWNERS=8;
 export const UPPER_RESIDENT_BYTES=UPPER_GPU_OWNERS*UPPER_SECTION_BYTES;
-export class UpperTerrainBudgetExceeded extends RangeError {}
 export const terrainGpuChunkBytes=c=>(c.count+c.waterCount)*SKY_MESH_VERTEX_BYTES+
  ((c.indexCount??0)+(c.waterIndexCount??0))*Uint16Array.BYTES_PER_ELEMENT+(c.packedOpaque?.bytes??0)+(c.instancedRoof?.bytes??0)+(c.styledOpaque?.bytes??0);
 export function upperGpuStats(chunks){

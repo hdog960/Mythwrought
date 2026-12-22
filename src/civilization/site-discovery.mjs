@@ -31,7 +31,7 @@ const latestTerraces = new Set([WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR, WORLD_ASC
   WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR]);
 const usesLatestTerraces = generator => latestTerraces.has(generator) || isConnectedUnderworldGenerator(generator);
 const bearingMaterial = id => id !== BLOCK.AIR &&
-  (isCandidateGeologyMaterial(id) || mountainV8Material(id)?.terrain === true);
+  (isCandidateGeologyMaterial(id) || [262,263,264].includes(id) || mountainV8Material(id)?.terrain === true);
 
 export function settlementRegionAt(x, z) {
   if (![x, z].every(Number.isFinite)) return null;
@@ -80,10 +80,16 @@ export function settlementBiomeAt(x, z, seed) {
   return name === 'enchanted' ? 'enchanted-forest' : name ?? 'temperate';
 }
 
-export function settlementCellProtected(world, x, y, z) {
+export function settlementCellProtected(world, x, y, z, preparedTreeAir, preparedFootingCells) {
   const base = world.base ?? world;
   const at = [x, y, z];
-  return base.edits.has(worldKey(x, y, z)) || base.naturalUnderworldCutAt(x, y, z) ||
+  // Only the actual erased cells of a freshly verified detached whole-tree
+  // operation may ignore their own zero-valued edit. All independent owners
+  // and protections are still checked. Default gameplay reads are unchanged.
+  const key=worldKey(x,y,z);
+  const verifiedAir=preparedTreeAir?.has(key)===true && world.get(x,y,z)===BLOCK.AIR && base.edits.get(key)===BLOCK.AIR;
+  const verifiedFill=preparedFootingCells?.has(key)===true && world.get(x,y,z)===BLOCK.STONE && base.edits.get(key)===BLOCK.STONE && base.naturalAndLandmarkBlock(x,y,z)===BLOCK.AIR;
+  return (base.edits.has(key) && !verifiedAir && !verifiedFill) || base.naturalUnderworldCutAt(x, y, z) ||
     base.environmentCaves.get(x, y, z) !== undefined ||
     base.surfaceLandmarkReserved?.(x, y, z) ||
     (usesLatestTerraces(base.generationProfile?.generator) &&
@@ -92,11 +98,12 @@ export function settlementCellProtected(world, x, y, z) {
       world.pack5Layer?.cell?.(at));
 }
 
-export function readSettlementBearingColumn(world, x, z, { beneathCanopy = false } = {}) {
+export function readSettlementBearingColumn(world, x, z, { beneathCanopy = false, preparedTreeAir, preparedFootingCells } = {}) {
   const base = world.base ?? world;
   const terrace = usesLatestTerraces(base.generationProfile?.generator)
     ? base.shatteredPeaksTerraceTopY(x, z) : undefined;
-  for (let y = Math.max(WORLD_MAX_Y, terrace ?? WORLD_MAX_Y); y >= 2; y--) {
+  // Y=0 is a valid exposed surface when Y=-1 is solid, dry and unprotected.
+  for (let y = Math.max(WORLD_MAX_Y, terrace ?? WORLD_MAX_Y); y >= 0; y--) {
     const id = world.get(x, y, z);
     if (id === BLOCK.AIR) continue;
     // Woodland canopy is overhead cover, not supporting ground. The exact
@@ -105,9 +112,9 @@ export function readSettlementBearingColumn(world, x, z, { beneathCanopy = false
         !settlementCellProtected(world, x, y, z)) continue;
     if (id === 76 && world.getPack2State?.(x, y, z)?.source)
       return { water: true };
-    if (!bearingMaterial(id) || !bearingMaterial(world.get(x, y - 1, z))) return null;
+    if (!bearingMaterial(id) || !(bearingMaterial(world.get(x, y - 1, z)) || world.get(x, y - 1, z) === BLOCK.ORE)) return null;
     for (let py = y - 2; py <= y + 2; py++) {
-      if (settlementCellProtected(world, x, py, z)) return null;
+      if (settlementCellProtected(world, x, py, z, preparedTreeAir, preparedFootingCells)) return null;
     }
     if (!collides(world, x + .5, y + .99, z + .5) ||
         collides(world, x + .5, y + 1, z + .5)) return null;
@@ -116,8 +123,8 @@ export function readSettlementBearingColumn(world, x, z, { beneathCanopy = false
   return null;
 }
 
-export function readSettlementPlotBearing(world, x, z, biome) {
-  return readSettlementBearingColumn(world, x, z, { beneathCanopy: biome === 'enchanted-forest' });
+export function readSettlementPlotBearing(world, x, z, biome, preparedTreeAir, preparedFootingCells) {
+  return readSettlementBearingColumn(world, x, z, { beneathCanopy: biome === 'enchanted-forest', preparedTreeAir, preparedFootingCells });
 }
 
 /** Retain the exact bearing observations shared by nearby attempts in one region. */
@@ -148,7 +155,7 @@ export function createRegionalBearingReader(world, regionX, regionZ, biome, read
       const bearing = read(source, x, z, targetBiome);
       if (!bearing) page[column] = 1;
       else if (bearing.water) page[column] = 2;
-      else if (Number.isInteger(bearing.topY) && bearing.topY >= 1 && bearing.topY <= 65535 &&
+      else if (Number.isInteger(bearing.topY) && bearing.topY >= 0 && bearing.topY <= 65535 &&
           Number.isInteger(bearing.id) && bearing.id >= 0 && bearing.id <= 65535) page[column] = (bearing.topY << 16) | bearing.id;
       return bearing;
     };
@@ -314,3 +321,4 @@ function readSettlementSite(world, seed, regionX, regionZ, classification, x, z,
     waterSamples: samples.length - bearing.length
   });
 }
+

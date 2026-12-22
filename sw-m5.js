@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261222-alpha-duneflute-job-dev-a';
-const ASSET_RELEASE='20261222-alpha-duneflute-job-dev-a';
+const CACHE_NAME=CACHE_PREFIX+'20261222-alpha-prestige-terrain-dev-a';
+const ASSET_RELEASE='20261222-alpha-prestige-terrain-dev-a';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/coppermarket-shelter.json",
   "./src/veilreach/generation.mjs",
@@ -755,6 +755,9 @@ const SOURCE_ASSETS=[
   "./src/civilization/prestige-soft-border.mjs",
   "./src/civilization/reviewed-hill-footing.mjs",
   "./src/civilization/settlement-hillside.mjs",
+  "./src/civilization/prestige-generated-trees.mjs",
+  "./src/civilization/prestige-bearing-gap.mjs",
+  "./src/civilization/prestige-snow-bearing.mjs",
   "./src/civilization/settlement-first-exterior-footing.mjs",
   "./src/civilization/settlement-prestige-preflight.mjs",
   "./src/civilization/settlement-prestige.mjs",

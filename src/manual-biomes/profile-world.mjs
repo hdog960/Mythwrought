@@ -832,11 +832,12 @@ export class FourRegionWorld extends VoxelWorld{
   }
   // Confirm the winning source, including any higher priority landmark with
   // the same material. Only the synchronous outer read omits the detail.
-  isNaturalSnowPowderAt(x,y,z){
+  isNaturalSnowPowderAt(x,y,z){return this.isNaturalSnowDetailAt(x,y,z,271);}
+  isNaturalSnowDetailAt(x,y,z,id){
     this.#freshSnowSurvey();
     if(this.#groveSourceProbe||![x,y,z].every(Number.isSafeInteger)||
-       this.surfaceLandmarkReserved(x,y,z)||this.#frostboundDetails?.(x,y,z)!==271||
-       this.naturalAndLandmarkBlock(x,y,z)!==271)return false;
+       this.surfaceLandmarkReserved(x,y,z)||![271,273,274,281,283,306,370].includes(id)||this.#frostboundDetails?.(x,y,z)!==id||
+       this.naturalAndLandmarkBlock(x,y,z)!==id)return false;
     const probe={x,y,z,entered:false,ordinary:false,omitPowder:true};
     this.#groveSourceProbe=probe;
     try{return this.naturalAndLandmarkBlock(x,y,z)===BLOCK.AIR&&probe.ordinary;}
@@ -1300,6 +1301,10 @@ export class FourRegionWorld extends VoxelWorld{
   get celestialFrontierArchipelago(){return this.#upperSource?.archipelago;}
   get celestialFrontierDungeon(){return this.#upperSource?.dungeon??null;}
   get celestialFrontierStructure(){return this.#upperSource?.structure;}
+  /** Read-only: admitted Wilds canopy sites whose envelope reaches this column (generated-tree provenance). */
+  wildsCanopySitesNear(x,z){return this.#wildsCanopies?.sitesNear(x,z)??null;}
+  /** Read-only: the Wilds canopy row at this cell, before any higher-precedence landmark. */
+  wildsCanopyCellAt(x,y,z){return this.#wildsCanopies?.get(x,y,z);}
   get celestialFrontierTrees(){return this.#upperSource?.trees??null;}
   get celestialFrontierCavern(){return this.#upperSource?.cavern;}
   get celestialFrontierBotany(){return this.#upperSource?.botany??null;}

@@ -17,7 +17,7 @@ import {removeHiddenRoofUnderlayFaces,touchingRoofUnderlays} from './pack3-roof-
 import {PHYSICAL_MIN_Y as WORLD_MIN_Y,PHYSICAL_MAX_Y as WORLD_MAX_Y,runtimeSectionBounds as sectionBounds,runtimeSectionForY as sectionForY,UpperIndexedMap} from '../world-height.mjs';
 
 export const PACK3_RUNTIME_FORMAT='mythwrought.pack3-construction-overlay.v1';
-export const PACK3_RUNTIME_LIMIT=4096;
+export const PACK3_RUNTIME_LIMIT=40960;
 // Equal to the Pack 3 live chunk GPU vertex budget; checked before any write.
 export const PACK3_RUNTIME_CHUNK_VERTEX_LIMIT=120000;
 // Geometry-only policy: 10x headroom, independent of persistence/owner limits.

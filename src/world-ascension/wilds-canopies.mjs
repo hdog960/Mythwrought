@@ -86,6 +86,18 @@ export function createAscensionWildsCanopies(world, readNatural, protectedAt) {
   }
 
   return Object.freeze({
+    // Read-only provenance: every admitted site whose envelope reaches column
+    // (x, z), with its whole plan. Uses the same cached site decision as get().
+    sitesNear(x, z) {
+      if (![x, z].every(Number.isSafeInteger)) return [];
+      const found = [];
+      for (let tx = Math.floor((x - WILDS_RADIUS) / grid); tx <= Math.floor((x + WILDS_RADIUS) / grid); tx++)
+        for (let tz = Math.floor((z - WILDS_RADIUS) / grid); tz <= Math.floor((z + WILDS_RADIUS) / grid); tz++) {
+          const plan = site(tx, tz);
+          if (plan) found.push({ site: [tx, tz], plan });
+        }
+      return found;
+    },
     get(x, y, z) {
       if (y < 1 || y > maxY || ![x, y, z].every(Number.isSafeInteger) || Math.max(Math.abs(x), Math.abs(z)) > worldRadius)
         return undefined;

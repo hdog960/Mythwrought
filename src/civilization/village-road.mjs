@@ -36,10 +36,10 @@ export function prepareTownRoad(world, options) {
   return prepareRoadNetwork(world, options, 'town');
 }
 
-function prepareRoadNetwork(world, { site, route, routes, reserved, retainNaturalApproaches = false, composedHillJointRoad }, classification) {
-  if (routes === undefined) return prepareSettlementRoad(world, site, route, reserved, classification);
+function prepareRoadNetwork(world, { site, route, routes, reserved, retainNaturalApproaches = false, composedHillJointRoad, roadBiomeAllowed }, classification) {
+  if (routes === undefined) return prepareSettlementRoad(world, site, route, reserved, classification, false, undefined, roadBiomeAllowed);
   if (route !== undefined || !Array.isArray(routes) || !routes.length) return null;
-  const paths = Array.from(routes, path => prepareSettlementRoad(world, site, path, reserved, classification, retainNaturalApproaches, composedHillJointRoad));
+  const paths = Array.from(routes, path => prepareSettlementRoad(world, site, path, reserved, classification, retainNaturalApproaches, composedHillJointRoad, roadBiomeAllowed));
   if (paths.some(path => !path) || !connectedRoadRoutes(routes)) return null;
 
   // One native paving cell owns each junction. Keep the first route's
@@ -100,7 +100,7 @@ function connectedRoadRoutes(routes) {
   return true;
 }
 
-function prepareSettlementRoad(world, site, route, reserved, classification, deferApproachTransitions = false, composedHillJointRoad) {
+function prepareSettlementRoad(world, site, route, reserved, classification, deferApproachTransitions = false, composedHillJointRoad, roadBiomeAllowed) {
   const base = world.base ?? world;
   if (!isWorldAscensionGenerator(base.generationProfile?.generator) || site?.classification !== classification ||
       typeof reserved !== 'function' || !Array.isArray(route) || route.length < 3 ||
@@ -126,8 +126,9 @@ function prepareSettlementRoad(world, site, route, reserved, classification, def
     const cells = [];
     for (let i = 1; i < path.length - 1; i++) {
       const [x, feet, z] = path[i], y = feet - 1;
-      if (reserved(x, z) || settlementBiomeAt(x, z, base.seed) !== site.biome) return null;
-      const column = readSettlementPlotBearing(world, x, z, site.biome) ?? (composedHillJointRoad&&
+      const biome=settlementBiomeAt(x,z,base.seed);
+      if (reserved(x,z) || (biome!==site.biome && roadBiomeAllowed?.(x,z)!==true)) return null;
+      const column = readSettlementPlotBearing(world,x,z,biome) ?? (biome===site.biome&&composedHillJointRoad&&
         readComposedHillJointRoadBearing(composedHillJointRoad,world,x,z,site.biome));
       if (column?.topY !== y || column.water) return null;
       const state = groundCell(VILLAGE_ROAD_PAVING_ID, path[i + 1][0] === x ? 0 : 1);

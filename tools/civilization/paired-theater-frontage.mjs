@@ -7,15 +7,16 @@ import { pathToFileURL } from 'node:url';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { createMobSourceRevision } from '../../src/mobs/source-edit-epoch.mjs';
 import { settlementFootprintBounds } from '../../src/civilization/settlement-footprint-cuts.mjs';
-import { BLOCK, collides } from '../../src/voxel.mjs';
+import { BLOCK, BODY_RADIUS, collides } from '../../src/voxel.mjs';
 import { surveyHearthVillagePlot, hearthPlotReservation } from '../../src/civilization/village-plot.mjs';
 import { prepareVillageRoad } from '../../src/civilization/village-road.mjs';
 import { inspectTerrainPreparationCell } from '../../src/civilization/terrain-preparation-protection.mjs';
 import { endpointConflict, pavingProtection } from '../../src/civilization/prestige-road-detour.mjs';
-import { readSettlementPlotBearing } from '../../src/civilization/site-discovery.mjs';
+import { readSettlementPlotBearing, settlementBiomeAt } from '../../src/civilization/site-discovery.mjs';
 import { pins } from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
 import { requireNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
+import { prepareReviewedInactiveTheaterFixtures, readPreparedInactiveTheaterFixtures } from '../../src/civilization/original-trade-shop-fixtures.mjs';
 import { orientedTradeShape, readOriginalTradeRouteTargets, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { inspectWalkableSettlementEntrance, verifyPavedVillageConnections } from '../../src/civilization/village-connection.mjs';
 import { createDerivedTradeContract, hasSingleTheaterEntrance } from './derived-trade-contract.mjs';
@@ -27,16 +28,36 @@ const facing = ['north','east','south','west'];
 const directions = [[0,-1],[1,0],[0,1],[-1,0]];
 const sources = new WeakMap();
 
-// No archived fixture: derive each turn from the same original north edge and native budget.
+// Conservative source screen for a recess. Use the pinned Builder's own edges
+// and targets. Each touched column must have a floor and two empty body cells.
+// The real exterior bearing, open panels and two-way walk still require a mount.
+function checkRecess(blueprint, targets, traceTradeNavigation) {
+  assert.equal(typeof traceTradeNavigation, 'function', 'missing Builder theater navigation check');
+  const cells = new Map(blueprint.voxels.map(v => [[v.x, v.y, v.z].join(), v.kind]));
+  traceTradeNavigation({...blueprint, routeTargets: targets}, ([x, y, z]) => {
+    for (let u = Math.floor(x - BODY_RADIUS); u <= Math.floor(x + BODY_RADIUS); u++)
+      for (let v = Math.floor(z - BODY_RADIUS); v <= Math.floor(z + BODY_RADIUS); v++)
+        if (cells.get([u, y - 1, v].join()) !== 'floor' ||
+            cells.has([u, y, v].join()) || cells.has([u, y + 1, v].join())) return false;
+    return true;
+  });
+}
+
+// No archived fixture: derive each turn from the original door and native budget.
 // Returns geometry, never a fixture, recovered site, or placement authority.
-export function singleTheaterContract(blueprint,original,createTradeFixtureContract) {
-  assert(hasSingleTheaterEntrance(blueprint),'expected a single authored Y2 north edge door');
+export function singleTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation) {
+  assert(hasSingleTheaterEntrance(blueprint),'invalid or obstructed single Y2 north theater entrance');
   assert(!blueprint.nativeMaterialOverrides?.length && blueprint.voxels.length===original.placements);
   const placements=[],turnContracts=[],refusedTurns=[];
   assert(blueprint.routeTargets?.length,'missing original route targets');
   const targets=readOriginalTradeRouteTargets(blueprint);
+  if(blueprint.openings.find(o=>o.type==='entrance').z>0)
+    checkRecess(blueprint,targets,traceTradeNavigation);
   const assets=new Map();
-  for(const {material,orientation=0,physicalVariant} of blueprint.voxels) {
+  const prepared=new Map((readPreparedInactiveTheaterFixtures(blueprint,original.version)??[]).map(row=>[row.at.join(','),row]));
+  for(const voxel of blueprint.voxels) {
+    const {material,x,y,z}=voxel, reviewed=prepared.get([x,y,z].join(','));
+    const orientation=reviewed?.orientation??voxel.orientation??0, physicalVariant=reviewed?.variant??voxel.physicalVariant;
     if(material.startsWith('pack5:'))assert(physicalVariant,'missing physical variant');
     const k=JSON.stringify([material,orientation,physicalVariant]);
     const row=assets.get(k)??{material,orientation,physicalVariant,count:0};
@@ -81,7 +102,8 @@ export async function openPendingTheater(builder, source) {
   const {traceTradeNavigation} = await load('tools/building-pool/trace-trade-navigation.mjs');
   if(!fixture) {
     assert.equal(frozen.git('rev-parse',frozen.builderHead+':'+original.sourcePath),original.sourceBlob);
-    const {placement,placements,targets,turnContracts}=singleTheaterContract(blueprint,original,createTradeFixtureContract);
+    if(blueprint.voxels.some(v=>v.material==='pack5:086'&&!v.physicalVariant)) await prepareReviewedInactiveTheaterFixtures(blueprint,version);
+    const {placement,placements,targets,turnContracts}=singleTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation);
     assert.equal(digest(placement),placementContractSha256);
     // No widening of a prior fixed request. The precursor supplies the exact
     // ordered set for a new search. Re-derive it before opening any world.
@@ -219,10 +241,10 @@ export function theaterFootprintMask(placement,center,radius,blockedXZ) {
     mask[(z-z0)*size+x-x0]===1};
 }
 
-export function surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bounds,metrics,lotBudget}) {
+export function surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bounds,metrics,lotBudget,roadBiomeAllowed,roadReservedAt,repairBearing}) {
   const {placement,planBuildingPlacement,tradeApproach,supportApproach}=input;
   const {radius,maxColumns,maxChecks,targetScores}=bounds;
-  const seen=new Map(), key=(x,z)=>x+','+z;
+  const gapRepairs=new Map(),seen=new Map(), key=(x,z)=>x+','+z;
   const revision=createMobSourceRevision(world), epoch=revision();
   // Only enumerate the ordered turns derived by the pinned Builder. The stock
   // survey sorts nearest translations first. Each actual terrain call still
@@ -256,8 +278,10 @@ export function surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bound
     const k=key(x,z);
     metrics.bearingRequests++;
     if(!seen.has(k)) {
-      if(seen.size>=maxColumns)return null;
-      seen.set(k,readSettlementPlotBearing(world,x,z,site.biome));
+      if(seen.size+roadColumns.size>=maxColumns)return null;
+      let observed=readSettlementPlotBearing(world,x,z,site.biome);
+      if(!observed&&repairBearing){const repair=repairBearing(x,z);if(repair.ok&&repair.fills.length){observed=repair.bearing;gapRepairs.set(k,repair.fills);(metrics.repairedBearingColumns??=[]).push({at:[x,z],fills:repair.fills.length});}}
+      seen.set(k,observed);
       metrics.columns++;
     }
     return seen.get(k);
@@ -266,6 +290,21 @@ export function surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bound
     const col=bearingColumnAt(x,z);
     return !col || col.water || reservedAt(x,col.topY,z)!==false;
   }
+  const roadColumns=new Map();
+  const foreign=(x,z)=>settlementBiomeAt(x,z,world.seed)!==site.biome;
+  function roadBearing(x,z) {
+    if(!foreign(x,z))return bearingColumnAt(x,z);
+    if(roadBiomeAllowed?.(x,z)!==true||typeof roadReservedAt!=='function')return null;
+    const k=key(x,z);metrics.bearingRequests++;
+    if(!roadColumns.has(k)){
+      if(seen.size+roadColumns.size>=maxColumns)return null;
+      roadColumns.set(k,readSettlementPlotBearing(world,x,z,settlementBiomeAt(x,z,world.seed)));metrics.columns++;
+    }
+    return roadColumns.get(k);
+  }
+  const roadReserved=(x,z)=>{if(!foreign(x,z))return isReserved(x,z);const col=roadBearing(x,z);return !col||col.water||roadReservedAt(x,col.topY,z)!==false;};
+  const approachSurfaceAt=(x,z)=>{if(roadReserved(x,z))return null;const col=roadBearing(x,z);return col&&{topY:col.topY,bearing:true,kind:settlementBiomeAt(x,z,world.seed)};};
+  const effectiveReservedAt=(x,y,z)=>foreign(x,z)&&roadBiomeAllowed?.(x,z)===true?roadReservedAt(x,y,z):reservedAt(x,y,z);
   // Only the survey reuses the exact same top-Y decision, on one immutable revision.
   // Keep recheck, approach, road and fill readers live. Never cache a spent budget.
   function surveyReserved(x,z) {
@@ -279,13 +318,15 @@ export function surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bound
         const column=seen.get(k);
         // A null stock bearing can also mean protected terrain or a collision.
         // Never describe it as an occupied building or cache an exhausted budget.
-        space.deniedColumns[!column?'noBearing':column.water?'water':'ownerOrBuffer']++;
+        const reason=!column?'noBearing':column.water?'water':'ownerOrBuffer';space.deniedColumns[reason]++;
+        const samples=space.deniedColumnSamples??=[];if(samples.length<12)samples.push({at:[x,z],reason,biome:settlementBiomeAt(x,z,world.seed),top:column?.topY??null});
         for(const mask of masks.values())mask.exclude(x,z);
       }
     }
     return denied;
   }
-  const options={tradeApproach,supportApproach,isReserved};
+  // The stock planner's own bounded cuts and footing fills. Each lane keeps its original threshold and street end.
+  const options={tradeApproach,supportApproach,isReserved,adaptFootingTerrain:true,adaptFootprintTerrain:true,approachSurfaceAt,approachReserved:roadReserved};
   if(revision()===epoch && Object.values(space.afterStatic).every(n=>n===0)){
     space.excludedBeforeSurvey=(2*radius+1)**2*masks.size;
     metrics.poses=0;
@@ -304,9 +345,9 @@ export function surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bound
         if(skip>0){skip--;return 'prior-probe';}
         if(lotBudget?.overallExpired())return 'search-timed-out';
         if(lotBudget?.expired(key(x,z)))return 'lot-timed-out';
-        if(seen.size>=maxColumns || metrics.checks>=Math.min(maxChecks,targetScores))return 'bounded-out';
+        if(seen.size+roadColumns.size>=maxColumns || metrics.checks>=Math.min(maxChecks,targetScores))return 'bounded-out';
         if(masks.get(turns).refuses(x,z,turns)){metrics.maskRefusals++;return 'plot-reserved';}
-        if(outlets.get(turns)?.some(([a,b])=>blocked(x+a,z+b)))return 'protected-outlet';
+        if(outlets.get(turns)?.some(([a,b])=>blocked(x+a,z+b)&&roadBiomeAllowed?.(x+a,z+b)!==true))return 'protected-outlet';
         if(revision()!==epoch)return 'stale-frontage';
       },
       acceptPlacement(candidate) {
@@ -320,20 +361,28 @@ export function surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bound
         const occupied=hearthPlotReservation(candidate),route=[];
         for(let n=3;n>=0;n--){
           const a=x+n*dx,b=z+n*dz;
-          if((n && occupied(a,b)) || isReserved(a,b))return 'protected-outlet';
-          const p=[a,bearingColumnAt(a,b).topY+1,b];
-          if(endpointConflict(world,site,p,false,reservedAt))return 'protected-endpoint';
+          if((n && occupied(a,b)) || roadReserved(a,b))return 'protected-outlet';
+          const p=[a,roadBearing(a,b).topY+1,b];
+          if(endpointConflict(world,site,p,false,effectiveReservedAt,roadBiomeAllowed))return 'protected-endpoint';
           route.push(p);
         }
-        if(approaches.flat().some(p=>endpointConflict(world,site,p,false,reservedAt)))return 'protected-approach';
-        const reserved=(a,b)=>occupied(a,b)||isReserved(a,b);
-        const stock=prepareVillageRoad(world,{site,routes:[route],retainNaturalApproaches:true,reserved});
+        if(approaches.flat().some(p=>endpointConflict(world,site,p,false,effectiveReservedAt,roadBiomeAllowed)))return 'protected-approach';
+        // Only the exact candidate's verified grounded approach/road columns may bleed.
+        // Keep the entire building and setback in its authored biome. Count the
+        // combined unique footprint and connector columns against the 20% policy.
+        const contract=choices.get(plan.turns),[w,,d]=contract.dimensions;
+        const columns=new Set([...route,...approaches.flat()].map(([a,,b])=>key(a,b)));
+        const outside=[...columns].filter(k=>foreign(...k.split(',').map(Number)));
+        if(outside.length*5 > w*d+outside.length)return 'outside-biome-road-budget';
+        const allowed=new Set(outside),approvedRoadBiome=(a,b)=>allowed.has(key(a,b))&&roadBiomeAllowed?.(a,b)===true;
+        const reserved=(a,b)=>occupied(a,b)||roadReserved(a,b);
+        const stock=prepareVillageRoad(world,{site,routes:[route],retainNaturalApproaches:true,reserved,roadBiomeAllowed:approvedRoadBiome});
         if(!stock?.cells.length || !stock.isCurrent() || stock.cells.some(c=>pavingProtection(world,c.at)) ||
           !verifyPavedVillageConnections(world,[route]).ok)return 'unverified-stock-road';
         try { pairedTheaterLinks({...input,placement:choices.get(plan.turns)},candidate,route); }catch(e){return e.message;}
         if(lotBudget?.overallExpired())return 'search-timed-out';
         if(lotBudget?.expired(lot))return 'lot-timed-out';
-        road={route,reserved,cells:stock.cells};
+        road={route,reserved,cells:stock.cells,roadBiomeAllowed:approvedRoadBiome};
         return true;
       },
     });
@@ -346,15 +395,16 @@ export function surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bound
     for(const [reason,n] of Object.entries(result.refusals))if(reason!=='prior-probe')
       metrics.refusals[reason]=(metrics.refusals[reason]??0)+n;
     const selected=candidate && choices.get(candidate.plan.turns);
-    return {candidate,road,options,placement:selected,
-      ...(candidate && (input.placements||lotBudget) && metrics.checks<Math.min(maxChecks,targetScores) && seen.size<maxColumns && {next})};
+    const gapFills=candidate?[...gapRepairs.entries()].filter(([k])=>{const [x,z]=k.split(',').map(Number),{min,max}=candidate.plan.bounds,edge=selected.setbacks;return x>=min[0]-edge&&x<max[0]+edge&&z>=min[2]-edge&&z<max[2]+edge;}).flatMap(([,cells])=>cells):[];
+    return {candidate,road,options,placement:selected,gapFills,
+      ...(candidate && (input.placements||lotBudget) && metrics.checks<Math.min(maxChecks,targetScores) && seen.size+roadColumns.size<maxColumns && {next})};
   }
 }
 
-export function checkTheaterSupport(world,candidate,reservedAt) {
+export function checkTheaterSupport(world,candidate,reservedAt,inspectFill=(at)=>inspectTerrainPreparationCell(world,at,'fill',{reservedAt})) {
   for(const {x,z,fromY,toYExclusive} of [...candidate.plan.foundation,...candidate.approachFill]){
     for(let y=fromY;y<toYExclusive;y++) {
-      const cell=inspectTerrainPreparationCell(world,[x,y,z],'fill',{reservedAt});
+      const cell=inspectFill([x,y,z]);
       assert(cell.ok,JSON.stringify(cell));
     }
   }

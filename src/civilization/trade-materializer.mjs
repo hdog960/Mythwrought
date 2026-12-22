@@ -2,7 +2,7 @@ import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.m
 import { resolveAuthoredPack3Asset } from '../builder-assets/pack3.mjs';
 import { biome130Block } from '../biome130-registry.mjs';
 import { BLOCK } from '../voxel.mjs';
-import { readOriginalButcherFixtures, readOriginalMarketFixtures } from './original-trade-shop-fixtures.mjs';
+import { readOriginalButcherFixtures, readOriginalMarketFixtures, readPreparedInactiveTheaterFixtures } from './original-trade-shop-fixtures.mjs';
 import { requireFittedConstruction } from './settlement-fit.mjs';
 
 const liveIds = { 'live:stone': BLOCK.STONE, 'live:wood': BLOCK.WOOD };
@@ -81,7 +81,8 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
   const overrides = tradeNativeMaterialOverrides(blueprint);
   const artisans = [], roofs = [], furnishings = [];
   const choices = blueprint.category === 'butcher' ? readOriginalButcherFixtures(blueprint) :
-    blueprint.category === 'market-square' ? readOriginalMarketFixtures(blueprint, cell => cell.physicalVariant === undefined) : null;
+    blueprint.category === 'market-square' ? readOriginalMarketFixtures(blueprint, cell => cell.physicalVariant === undefined) :
+    blueprint.category === 'theater' ? readPreparedInactiveTheaterFixtures(blueprint, plan.sourceVersion) : null;
   const fixtures = new Map(choices?.map(choice => [choice.at.join(','), choice]));
   const fixtureChoices = [...(choices ?? [])];
   for (const voxel of blueprint.voxels) {

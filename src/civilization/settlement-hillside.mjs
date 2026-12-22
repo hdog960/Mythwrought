@@ -10,10 +10,15 @@ import { physicalCellY, PHYSICAL_MAX_Y } from '../world-height.mjs';
 import { orientFoundationContact } from './settlement-foundation-centers.mjs';
 import { inSettlementSiteRegion, maxSettlementEntranceCuts, maxSettlementTerrainCutDepth,
   previewSettlementEntranceCuts } from './settlement-entrance-cuts.mjs';
+import { planPrestigeBearingGap, prestigeBearingGapView } from './prestige-bearing-gap.mjs';
+
 import { settlementFootingContacts } from './settlement-footing-fills.mjs';
 import { maxSettlementFootprintCuts } from './settlement-footprint-cuts.mjs';
 import { readSettlementPlotBearing, settlementBiomeAt, settlementCellProtected } from './site-discovery.mjs';
 import { inspectTemperateGrove, inspectTemperateGroveBatch, inspectTerrainPreparationCell } from './terrain-preparation-protection.mjs';
+import { maxPrestigeBrushEdits } from './prestige-hill-brush.mjs';
+import { planGeneratedTreeClearance, generatedTreeClearanceView, maxGeneratedTreeClearanceCells } from './prestige-generated-trees.mjs';
+import {planSnowTreeClearance} from './prestige-snow-bearing.mjs';
 import { isSharedYardEdge, proveSoftYardBorder, softMarginGeometry } from './prestige-soft-border.mjs';
 import { hasWalkableSettlementEntrance, verifyPavedVillageConnections } from './village-connection.mjs';
 import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
@@ -23,6 +28,9 @@ const issued = new WeakMap();
 // Prestige only. This limits the depth of actual authorized intersections,
 // never the size of the excavation or the amount of foundation fill.
 export const maxPrestigeTerrainCutDepth = 5;
+// Prestige's authenticated original sets the total earthwork budget; ordinary
+// settlement's legacy 24-cell preparation policy remains unchanged.
+export function prestigeFootprintCutBudget(contract){return Number.isSafeInteger(contract?.maxFoundationCells)&&contract.maxFoundationCells>0?Math.min(contract.maxFoundationCells,maxPrestigeBrushEdits):0;}
 
 // This is the existing direct short-road shape, not a reviewed long-route permit.
 // Preserve the submitted town geometry. The returned lane is a support probe only.
@@ -110,7 +118,70 @@ function deferredRoadMatchesInput(road, terminal, local, site, pointLimit = shor
  * supplies the exact catalog blueprint and an owner-reviewed road-facing lane.
  * Only the existing Builder planner can validate the resulting placement.
  */
-export function prepareHillsideReceiver({ world, site, catalog, blueprint, canonicalId, pose, approach,
+export function prepareHillsideReceiver(input) {
+  const {caveBearingColumns,world,site,catalog,canonicalId,pose,approach,deferredRoad,reservedAt,preflight,caveBefore,prestige}=input;
+  if(caveBearingColumns===undefined)return prepareHillsideTreeReceiver(input);
+  const contract=catalog?.get(canonicalId)?.placement;
+  if(!prestige||!contract||!tuple(pose?.origin)||!Array.isArray(approach)||!Array.isArray(caveBearingColumns)||
+     !caveBearingColumns.length||caveBearingColumns.length>contract.foundations.length+approach.length+(deferredRoad?.route?.length??0)||
+     caveBearingColumns.some(at=>!Array.isArray(at)||at.length!==2||!at.every(Number.isSafeInteger))||
+     new Set(caveBearingColumns.map(at=>at.join(","))).size!==caveBearingColumns.length||typeof reservedAt!=="function"||
+     !preflight&&typeof caveBefore!=="string"||input.reviewedHillFooting||input.sharedYardEdge||input.pavedRoute||
+     input.composedHillJointRoad||input.temperateTreeAt!==undefined||input.temperateTreeContacts!==undefined)return fail("unsupported-cave-bearing-receiver");
+  const supported=new Set([...settlementFootingContacts(contract,pose),...approach.map(([x,,z])=>[x,z]),...(deferredRoad?.route??[]).map(([x,,z])=>[x,z])].map(at=>at.join(",")));
+  if(caveBearingColumns.some(at=>!supported.has(at.join(","))))return fail("unrelated-cave-bearing");
+  const columns=[],fills=[];
+  for(const [x,z] of caveBearingColumns){
+    const proof=planPrestigeBearingGap(world,site,x,z,{reservedAt});
+    if(!proof.ok||!proof.fills.length)return fail(proof.reason??"unverified-cave-bearing",[x,0,z]);
+    columns.push({x,z,topY:proof.cap,cells:proof.fills.map(({at,material,fill})=>[...at,material,fill])});fills.push(...proof.fills);
+  }
+  if(fills.length>maxPrestigeBrushEdits)return fail("cave-bearing-budget");
+  const result=prepareHillsideTreeReceiver({...input,caveBearingColumns:undefined,caveBefore:undefined,world:prestigeBearingGapView(world,fills)});
+  if(!result.ok||preflight)return result;
+  const proof=issued.get(result.candidate);
+  if(!proof)return fail("unverified-cave-bearing-placement");
+  const cuts=JSON.parse(proof.cuts),plan=JSON.parse(proof.plan),keys=new Set(fills.map(row=>worldKey(...row.at)));
+  if(cuts.some(({at})=>keys.has(worldKey(...at)))||plan.foundation.some(({x,z,fromY,toYExclusive})=>fills.some(({at:[a,b,c]})=>x===a&&z===c&&b>=fromY&&b<toYExclusive))||
+     fills.length+cuts.length+plan.foundationCells+(deferredRoad?.cells?.length??0)+(proof.grove?JSON.parse(proof.grove).cells.length:0)>maxPrestigeBrushEdits)
+    return fail("cave-bearing-overlap-or-budget");
+  issued.set(result.candidate,{...proof,cave:JSON.stringify({kind:"cave-bearing-gap-v1",columns}),inputs:{...proof.inputs,site:structuredClone(site),caveBearingColumns:structuredClone(caveBearingColumns),caveBefore}});
+  return result;
+}
+
+function prepareHillsideTreeReceiver(input) {
+  const {forestTreeContacts,snowTreeContacts,world,site,catalog,canonicalId,pose,approach,deferredRoad,reservedAt,treeBefore,prestige,preflight}=input;
+  if(forestTreeContacts===undefined&&snowTreeContacts===undefined)return prepareHillsideReceiverCore(input);
+  const snow=snowTreeContacts!==undefined, contacts=snow?snowTreeContacts:forestTreeContacts;
+  if(snow&&forestTreeContacts!==undefined)return fail('mixed-tree-receiver');
+  const entry=catalog?.get(canonicalId),contract=entry?.placement;
+  if(!prestige||site?.biome!==(snow?'snow':'enchanted-forest')||entry?.biome!==site.biome||!contract||!tuple(pose?.origin)||
+     !Array.isArray(contacts)||!contacts.length||!contacts.every(tuple)||
+     !Array.isArray(approach)||typeof reservedAt!=='function'||!preflight&&!treeBefore||
+     input.temperateTreeAt!==undefined||input.temperateTreeContacts!==undefined||input.reviewedHillFooting||
+     input.sharedYardEdge||input.pavedRoute||input.composedHillJointRoad)return fail('unsupported-forest-tree-receiver');
+  const [x,y,z]=pose.origin,[width,height,depth]=contract.dimensions,[w,d]=pose.turns%2?[depth,width]:[width,depth];
+  const foundation=new Set(contract.foundations.map(([a,b])=>{const [u,v]=orientFoundationContact(a,b,width,depth,pose.turns);return (x+u)+','+(z+v)}));
+  const lanes=new Set([...approach,...(deferredRoad?.route??[])].map(([a,,b])=>a+','+b));
+  // Only tree groups intersecting actual authored building contacts/volume or
+  // the exact access lane may be requested. No arbitrary forest clearing.
+  if(contacts.some(([a,b,c])=>!foundation.has(a+','+c)&&!(a>=x&&a<x+w&&c>=z&&c<z+d&&b>=y&&b<y+height)&&!lanes.has(a+','+c)))
+    return fail('unrelated-forest-tree');
+  const clearance=snow?planSnowTreeClearance(world,site,{probes:contacts,reservedAt}):planGeneratedTreeClearance(world,{probes:contacts,reservedAt});
+  if(!clearance.ok||!clearance.cells.length)return fail(clearance.reason??'empty-forest-tree-repair',clearance.at);
+  const view=generatedTreeClearanceView(world,clearance.cells);
+  const result=prepareHillsideReceiverCore({...input,forestTreeContacts:undefined,snowTreeContacts:undefined,treeBefore:undefined,world:view});
+  if(!result.ok||preflight)return result;
+  const proof=issued.get(result.candidate);
+  if(!proof)return fail('unverified-forest-tree-placement');
+  const terrain=JSON.parse(proof.plan),cuts=JSON.parse(proof.cuts);
+  if(!Number.isSafeInteger(terrain.foundationCells)||clearance.cells.length+cuts.length+terrain.foundationCells+(deferredRoad?.cells?.length??0)>maxGeneratedTreeClearanceCells)return fail('forest-brush-budget');
+  const record={...(snow?{kind:'snow-tree-bearing-v1',groups:clearance.groups}:{kind:'generated-forest-tree-v1',trees:clearance.trees}),cells:clearance.cells.map(({at,material})=>[...at,material])};
+  issued.set(result.candidate,{...proof,grove:JSON.stringify(record),inputs:{...proof.inputs,site:structuredClone(site),...(snow?{snowTreeContacts:structuredClone(contacts)}:{forestTreeContacts:structuredClone(contacts)}),treeBefore}});
+  return result;
+}
+
+function prepareHillsideReceiverCore({ world, site, catalog, blueprint, canonicalId, pose, approach,
   reservedAt, deferredRoad, knownEmptyOwners = [], enabled = true, prestige = false, pavedRoute, approachFill, preflight = false,
   sharedYardEdge, reviewedHillFooting, hillFootingStorage, composedHillJointRoad, raisedBeforeSha256, temperateTreeAt, temperateTreeContacts, treeBefore }) {
   if(composedHillJointRoad!==undefined&&(!prestige||!deferredRoad||pavedRoute!==undefined||approachFill!==undefined||
@@ -340,7 +411,7 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
   const hits = batch ? temperateTreeContacts : [temperateTreeAt];
   if (temperateTreeAt !== undefined || batch) {
     if (!prestige || batch && (temperateTreeAt !== undefined || !Array.isArray(hits) ||
-        hits.length < 2 || hits.length > 3) || !Array.from(hits).every(tuple) || !preflight && !treeBefore ||
+        hits.length < 2 || hits.length > maxPrestigeBrushEdits) || !Array.from(hits).every(tuple) || !preflight && !treeBefore ||
         reviewedHillFooting || sharedYardEdge || pavedRoute || composedHillJointRoad ||
         contract.canonicalId !== canonicalId || contract.sourceVersion !== entry.sourceVersion ||
         blueprint.biome !== 'temperate' || entry.biome !== 'temperate')
@@ -384,7 +455,7 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
     const footprint = prestige && kind === 'interior';
     if (footprint && py - y >= maxPrestigeTerrainCutDepth) return fail('prestige-cut-depth', at);
     if (count > (footprint ? maxPrestigeTerrainCutDepth : maxSettlementTerrainCutDepth) ||
-        (kind === 'interior' ? ++interiorCount > maxSettlementFootprintCuts : ++laneCount > maxSettlementEntranceCuts))
+        (kind === 'interior' ? ++interiorCount > (footprint?prestigeFootprintCutBudget(contract):maxSettlementFootprintCuts) : ++laneCount > maxSettlementEntranceCuts))
       return fail('hillside-cut-budget', at);
     const check = inspectTerrainPreparationCell(world, [px, py, pz], 'cut', { reservedAt, knownEmptyOwners });
     if (!check.ok) return { ...fail('protected-cut', at), protection: check.reason,
@@ -637,6 +708,10 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
   const landingCells = (approachFill ?? []).reduce((n, row) => n + row.toYExclusive - row.fromY, 0);
   if (plan.foundationCells + (proposedCuts ?? cuts).size + landingCells > contract.maxFoundationCells &&
       record(fail('foundation-budget'), 'placement')) return fail('foundation-budget');
+  // Several whole trees share one edit budget with the cuts, support and paving around them.
+  if (batch && grove.record.cells.length + (proposedCuts ?? cuts).size + plan.foundationCells + landingCells +
+      (Array.isArray(deferredRoad?.cells) ? deferredRoad.cells.length : 0) > maxPrestigeBrushEdits &&
+      record(fail('grove-budget'), 'placement')) return fail('grove-budget');
   if (preflight) return conflicts.length ? { ...fail(conflicts[0].reason), inspection: inspected } :
     { ok: true, inspection: inspected };
   const mountedApproach = recessed ? [...prefix, ...visibleApproach] : visibleApproach;
@@ -656,7 +731,7 @@ export function prepareHillsideReceiver({ world, site, catalog, blueprint, canon
 /** Soft yard border of an issued Prestige candidate, from its own typed plan only (prestige-soft-border.mjs). */
 export function proveHillsideSoftBorder(candidate, world) {
   const proof = issued.get(candidate);
-  if (!proof?.inputs.prestige || proof.grove) return null;
+  if (!proof?.inputs.prestige || proof.grove || proof.cave) return null;
   const { plan, approaches, approachFill } = candidate;
   const { min, max } = plan.bounds, s = proof.setback, entrance = plan.entrances[0];
   const [vx, vz] = vector[directions.indexOf(entrance.facing)];
@@ -675,7 +750,8 @@ export function readHillsideTerrainPlan(candidate) {
   return {
     volume: proof.volume && JSON.parse(proof.volume),
     cuts: JSON.parse(proof.cuts),
-    ...(proof.grove && { temperateTree: JSON.parse(proof.grove) }),
+    ...(proof.grove && (proof.inputs.snowTreeContacts ? {snowTrees:JSON.parse(proof.grove)} : proof.inputs.forestTreeContacts ? {forestTrees:JSON.parse(proof.grove)} : {temperateTree:JSON.parse(proof.grove)})),
+    ...(proof.cave && {caveBearing:JSON.parse(proof.cave)}),
     foundation: JSON.parse(proof.plan).foundation,
     ...(proof.derivedApproachFill && { derivedApproachFill: JSON.parse(proof.approachFill) }),
     ...(proof.recessLanding && { recessLanding: JSON.parse(proof.recessLanding) }),
@@ -684,7 +760,7 @@ export function readHillsideTerrainPlan(candidate) {
 
 export function matchesHillsideGroveScope(candidate, site, singleDraft) {
   const proof = issued.get(candidate);
-  if (!proof?.grove) return true;
+  if (!proof?.grove && !proof?.cave) return true;
   const owner = proof.inputs.site;
   return singleDraft && owner.id === site.id && owner.classification === site.classification &&
     owner.biome === site.biome && same(owner.center,site.center);
@@ -720,7 +796,7 @@ export function verifyMountedHillsideReceiver(candidate, world, hearth) {
 
 export function conflictsWithHillside(candidate, other) {
   const proof = issued.get(candidate);
-  if (!proof || proof.grove) return true;
+  if (!proof || proof.grove || proof.cave) return true;
   const { min, max } = other.plan.bounds, bounds = candidate.plan.bounds;
   if (bounds.min[0] < max[0] && min[0] < bounds.max[0] &&
       bounds.min[2] < max[2] && min[2] < bounds.max[2]) return true;
@@ -739,7 +815,7 @@ export function applyHillsideReceiver(candidate, world, hillFootingStorage) {
   const fresh = prepareHillsideReceiver({ ...proof.inputs, world, hillFootingStorage });
   if (!fresh.ok || fresh.mode !== 'hillside' ||
       !same(fresh.candidate.plan, candidate.plan) || issued.get(fresh.candidate).cuts !== proof.cuts ||
-      issued.get(fresh.candidate).grove !== proof.grove ||
+      issued.get(fresh.candidate).grove !== proof.grove || issued.get(fresh.candidate).cave !== proof.cave ||
       issued.get(fresh.candidate).mountedApproach !== proof.mountedApproach ||
       issued.get(fresh.candidate).volume !== proof.volume ||
       issued.get(fresh.candidate).approachFill !== proof.approachFill ||
@@ -750,5 +826,6 @@ export function applyHillsideReceiver(candidate, world, hillFootingStorage) {
   for (const {at} of cuts) if (!world.set(...at, BLOCK.AIR)) return fail('hillside-write-refused',at);
   // Only the materializer's private six-bank placement draft can remove a tree.
   return {ok:true,preparedAir:new Set(cuts.map(({at}) => worldKey(...at))),
+    ...(proof.cave && {cave:JSON.parse(proof.cave),caveBefore:proof.inputs.caveBefore}),
     ...(proof.grove && { grove: JSON.parse(proof.grove), treeBefore: proof.inputs.treeBefore })};
 }
