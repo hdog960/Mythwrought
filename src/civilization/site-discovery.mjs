@@ -2,7 +2,7 @@ import { WORLD_MAX_Y } from '../depth.mjs';
 import { ENVIRONMENT_GROUND, isConnectedUnderworldGenerator, isWorldAscensionGenerator, WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR, WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,
   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR, WORLD_ASCENSION_DEEP_STAIR_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR, WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR,
-  WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR } from '../environment-ground.mjs';
+  WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR, WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR } from '../environment-ground.mjs';
 import { isCandidateGeologyMaterial } from '../living-underworld/protected-entrance-envelope.mjs';
 import { mountainV8Material } from '../manual-biomes/mountain-v8-materials.mjs';
 import { v6BiomeAt } from '../manual-biomes/v6-balanced-biomes.mjs';
@@ -241,8 +241,8 @@ function* forestVillageAlternates(world, regionX, regionZ, allowNearbyClearing) 
 
 /** Check nearby mountain terrain when the original regional center was refused. */
 export function surveyMountainSettlementAlternate(world, regionX, regionZ) {
-  const alternate = readMountainAlternate(world, regionX, regionZ);
-  return alternate && !discoverSettlementSite(world, regionX, regionZ) ? alternate : null;
+  if (discoverSettlementSite(world, regionX, regionZ)) return null;
+  return readMountainAlternate(world, regionX, regionZ);
 }
 
 function readMountainAlternate(world, regionX, regionZ) {
@@ -251,12 +251,22 @@ function readMountainAlternate(world, regionX, regionZ) {
       !Number.isSafeInteger(regionX) || !Number.isSafeInteger(regionZ) ||
       Math.abs(regionX) > 1000000 || Math.abs(regionZ) > 1000000) return null;
   const classification = settlementClassAtRegion(seed, regionX, regionZ);
-  if (classification === 'village') return null;
+  const village = classification === 'village';
+  if (village) {
+    // Preserve old profiles and the region's seeded biome. Only the current
+    // ordinary v120 Mountain Village with a refused primary may use the
+    // existing bounded same-region district centers. Never relabel a region.
+    if (base.generationProfile?.generator !== WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR ||
+        settlementBiomeAt(...primarySettlementCenter(seed, regionX, regionZ), seed) !== 'mountain') return null;
+  }
 
   for (const [x, z] of mountainSettlementCenters(regionX, regionZ)) {
     if (settlementBiomeAt(x, z, seed) !== 'mountain') continue;
     const candidate = readSettlementSite(world, seed, regionX, regionZ, classification, x, z);
-    if (candidate) return candidate;
+    // A newly discovered village clearing must be fully dry on its stock
+    // sampled descriptor; actual full footprint, protected owner, road and
+    // placement admission remain separate. District alternate logic unchanged.
+    if (candidate && (!village || candidate.bearingSamples === 25 && candidate.waterSamples === 0)) return candidate;
   }
   return null;
 }
