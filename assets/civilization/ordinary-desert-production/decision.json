@@ -2,39 +2,41 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 251,
+  "priorProductionVersions": 252,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r1:farm-barn:enchanted-forest:large:001",
-      "sourceVersion": "f832eecbb32a04eeaf92222c3199e81fb1a549216fb604740ec10385edd435a0",
+      "canonicalId": "r1:bathhouse:enchanted-forest:large:001",
+      "sourceVersion": "c06a877f56990a126387edb4966e4cea759c10e2b5f04d76b2351726f364fedc",
       "biome": "enchanted-forest",
       "source": {
-        "path": "src/building-pool/roadmap-1b/m2-community-expansion.mjs",
-        "blob": "1f18ecec08d88ce76080f0d70ad113a17044f31d"
+        "path": "src/building-pool/roadmap-1b/m2-next-regions.mjs",
+        "blob": "d318f16bb801398a0d25a740d154ce243d5bd587"
       },
-      "role": "barn-worker",
+      "role": "bath-attendant",
       "classes": [
         "town"
       ],
-      "prefabDependenciesSha256": "ed51b4dd8e723ecfc49d7ae940c56e5c4c94f1f1d3b4730840d9523a6845d2ab",
-      "native": "sha256:569dd99e77136295e0cba36729b7111a25223481e03607b3d991121065cff96d#r1:farm-barn:enchanted-forest:large:001",
-      "originalVisual": "sha256:fb012ec6c960ed103b476ccef05507701ce770597b3589ed35bdec4109f0038a#r1:farm-barn:enchanted-forest:large:001",
-      "functional": "sha256:f6c9997460f8d34397f7bdee05692cd9aa34acc9c060b71eca6b83c520129d3a#r1:farm-barn:enchanted-forest:large:001",
-      "placementReceipt": "sha256:ad00d2450508083a0f6a5f956563d1292d456156e93fa1d5d847222d63785d85#r1:farm-barn:enchanted-forest:large:001",
-      "prefabQualificationReceiptSha256": "246e4297748030d6e5bc8ce32af95052d03b0da743e0a717b846e2ef505a215c",
+      "prefabDependenciesSha256": "0aa9cdba56c60b6087ee29d93f232970fcb91a2bc58f14b76d9d2e1d62089ec1",
+      "native": "sha256:569dd99e77136295e0cba36729b7111a25223481e03607b3d991121065cff96d#r1:bathhouse:enchanted-forest:large:001",
+      "originalVisual": "sha256:93760553242ee8cfacedb4b1bf20bfa7f03897e25ffdc9ef870d9a19061c1c7d#r1:bathhouse:enchanted-forest:large:001",
+      "functional": "sha256:6b1600e18398d2feb7a5169fabbb977abd5cd4c0bf5d9d3e572c3d08a0a60922#r1:bathhouse:enchanted-forest:large:001",
+      "placementReceipt": "sha256:c9e8f6a37e41ad044cef00a597f38a306d3378e262f190449d6517c50a0a5e97#r1:bathhouse:enchanted-forest:large:001",
+      "prefabQualificationReceiptSha256": "7da9b00e12b4d959a87fa4c09fbbff80cd45daae3136a4c2925613eb3d62d67c",
       "siteQualificationReceiptsSha256": [
-        "ad00d2450508083a0f6a5f956563d1292d456156e93fa1d5d847222d63785d85",
-        "13a418e5f4614bf7726852ebd0f33e3ffd2e4c558f661e8ed1e03c445663581e"
+        "c9e8f6a37e41ad044cef00a597f38a306d3378e262f190449d6517c50a0a5e97",
+        "ce26e04d54af3e3105c599041a3318053f4df1d056ea5733646971180fd44bb8"
       ],
       "staffedJobEvidenceSha256": [
-        "f6c9997460f8d34397f7bdee05692cd9aa34acc9c060b71eca6b83c520129d3a",
-        "ee69dc0fb37282bf5f70998b9ce58d5aaed137dedfd4bf1d78416a163c6e5cc2",
-        "9e754a4953833e280e2a250e731aab80a1998bddf96efa18ef719bab9cffefe8",
-        "9fc0a7ef2ce01155f530d9456aded8a554f78005498a96ac3dd2deaf750c3cf3",
-        "2483f2642394e95f0573157332324c0a2b2b85086d061755c913b6aa2364aa9b"
+        "6b1600e18398d2feb7a5169fabbb977abd5cd4c0bf5d9d3e572c3d08a0a60922",
+        "be1120ba6b26324a76289c28eb9539570358f1de29ffe8d6aea38e66b8da24f9",
+        "3bcf181d9714c1c0525ca563bf623596514d681b81b59e664975e9802959bf7a",
+        "ca4fc5ba7cd736fb12075049f44c294b908ffaef40fb97baca0fb6fca261667d",
+        "49e308ad98b6ae565eb838dfcd898e39f022b894cb0d5eae6f270ce4a6715877",
+        "f4a4b833872f6f6de814d99dbf946ebeb2ea4522fe54a0db89318c96c0bc1cf2",
+        "872fa0e60935fad03e05be360d0d111bb1acf708beb18fa6537fdffbab268311"
       ],
-      "placementContractSha256": "6cae4b04fdd45ca8526647969a9aae6ea5037beb8836207381f86f92a2064d60"
+      "placementContractSha256": "38dc82db2921049d6d17678c32041589bb76d893b7a5f2168a0b1bfa25fc59fa"
     }
   ]
 }

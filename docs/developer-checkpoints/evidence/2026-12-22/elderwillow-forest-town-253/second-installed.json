@@ -1,0 +1,1642 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:17666723:-3:1",
+    "seed": 17666723,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:bathhouse:enchanted-forest:large:001",
+    "sourceVersion": "c06a877f56990a126387edb4966e4cea759c10e2b5f04d76b2351726f364fedc",
+    "origin": [
+      -1870,
+      8,
+      1056
+    ],
+    "turns": 0
+  },
+  "version": "20261222-v1545099",
+  "manifest": "872fa0e60935fad03e05be360d0d111bb1acf708beb18fa6537fdffbab268311",
+  "nativeBase": "77b622c5d8ad1831187476681c903b3be1c1d20b",
+  "officialBase": "77b622c5d8ad1831187476681c903b3be1c1d20b",
+  "placementSha256": "85b7ee95495e64fa1e1f427c4074f9cc688e743fa7d6175e35080807f5a5fa2a",
+  "pavingSha256": "74616db35c2296cd2e40757840de19bfaa55af89e706faac82fabe66ad10a2c6",
+  "nativePin": "f4a4b833872f6f6de814d99dbf946ebeb2ea4522fe54a0db89318c96c0bc1cf2",
+  "errors": [],
+  "steps": [
+    {
+      "msg": "exact Elderwillow Town shell activated and both aliases/runtime hashes verified",
+      "seconds": 5.766394
+    },
+    {
+      "msg": "stock exact signed owner receipt recovered, actual paved cells present",
+      "seconds": 41.0423658
+    },
+    {
+      "msg": "actual grounded stock Elderwillow worker serving authored bath station",
+      "seconds": 67.1445437
+    },
+    {
+      "msg": "actual free staffed bathing court used and exact navigation landmark persisted",
+      "seconds": 67.85090240000001
+    },
+    {
+      "msg": "normal Settings Save verified",
+      "seconds": 68.48395149999999
+    },
+    {
+      "msg": "stopped-origin cold reopened exact saved free-service ledger, landmark and workday",
+      "seconds": 85.693827
+    },
+    {
+      "msg": "independent cold browser recovered actual worker, ledger and exact owner with origin stopped",
+      "seconds": 86.5744938
+    }
+  ],
+  "candidateOnly": true,
+  "installed": true,
+  "admitted": false,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:58579",
+    "profileAbsentMs": 1797970662805,
+    "launcherSha256": "c292803cd51e7b937cda8302164d6092ab7ca8804e88ec2a519b95e56da5bb59",
+    "helperSha256": "8410b48e6751d304b5cec87fc6481ccc46f5602ff5b8fb29f0afcc1ec66cb628",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1797970663619,
+        "requests": [
+          {
+            "requestId": "CFE94233E3FEE8E63A2DA967D6EA84A5",
+            "method": "GET",
+            "url": "http://127.0.0.1:58579/preboot",
+            "ms": 1797970663631
+          },
+          {
+            "requestId": "ED488175C6B9D887AC34CD34B120BE68",
+            "method": "GET",
+            "url": "http://127.0.0.1:58579/?alpha-preview",
+            "ms": 1797970684895
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "CFE94233E3FEE8E63A2DA967D6EA84A5",
+            "url": "http://127.0.0.1:58579/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1797970663644
+          },
+          {
+            "requestId": "ED488175C6B9D887AC34CD34B120BE68",
+            "url": "http://127.0.0.1:58579/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1797970684897
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:58579/preboot",
+            "ms": 1797970663647
+          },
+          {
+            "url": "http://127.0.0.1:58579/?alpha-preview",
+            "ms": 1797970684900
+          }
+        ],
+        "closedMs": 1797970731456,
+        "sessions": [
+          {
+            "name": "Session_13442444265913385",
+            "bytes": 12325,
+            "sha256": "0e22c518a608365db8067f54ff5d3b04858ee61c84c224b7642894fd07d265f3",
+            "createdMs": 1797970665913.482,
+            "modifiedMs": 1797970731301.2837,
+            "visits": [
+              "http://127.0.0.1:58579/preboot",
+              "http://127.0.0.1:58579/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1797970732074,
+        "requests": [
+          {
+            "requestId": "390463ED5F69A1E40B0B17DBD29F8803",
+            "method": "GET",
+            "url": "http://127.0.0.1:58579/?alpha-preview",
+            "ms": 1797970732085
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "390463ED5F69A1E40B0B17DBD29F8803",
+            "url": "http://127.0.0.1:58579/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1797970732829
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:58579/?alpha-preview",
+            "ms": 1797970732833
+          }
+        ],
+        "closedMs": 1797970749459,
+        "sessions": [
+          {
+            "name": "Session_13442444265913385",
+            "bytes": 12325,
+            "sha256": "0e22c518a608365db8067f54ff5d3b04858ee61c84c224b7642894fd07d265f3",
+            "createdMs": 1797970665913.482,
+            "modifiedMs": 1797970731301.2837,
+            "visits": [
+              "http://127.0.0.1:58579/preboot",
+              "http://127.0.0.1:58579/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442444334369928",
+            "bytes": 9623,
+            "sha256": "686ce3cd8c0098da6b9a87cff5dd5a90267f4352aca5c95ebd9da37e4dac861e",
+            "createdMs": 1797970734369.7986,
+            "modifiedMs": 1797970749353.447,
+            "visits": [
+              "http://127.0.0.1:58579/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "9d320392d1086904cb989d13ccda3df940b9fe0298bb94e3c085f512726ce558"
+      }
+    ]
+  },
+  "workerExpectedCount": 1615,
+  "activation": {
+    "ok": true,
+    "release": "20261222-alpha-elderwillow-second-town-trial-a",
+    "count": 1615,
+    "pins": {
+      "./": "330aed99d1c6168d3e8b16c2ca6b9ca85e72200e34ee21e2280916c3019fca1f",
+      "./index.html": "330aed99d1c6168d3e8b16c2ca6b9ca85e72200e34ee21e2280916c3019fca1f",
+      "./src/main.mjs": "bfa4cc5808b1d396a13413dc27a12fb65ad1727b53269b2712d5eb96483d3757",
+      "./src/civilization/ordinary-desert-village.mjs": "ef61e76ab611aab7606ae251f03c2339d14c1af01a5baffd4dd3decfec81134e"
+    }
+  },
+  "held": {
+    "receipt": {
+      "placementSha256": "85b7ee95495e64fa1e1f427c4074f9cc688e743fa7d6175e35080807f5a5fa2a",
+      "pavedStageSha256": "74616db35c2296cd2e40757840de19bfaa55af89e706faac82fabe66ad10a2c6",
+      "plots": [
+        {
+          "canonicalId": "r1:bathhouse:enchanted-forest:large:001",
+          "sourceVersion": "c06a877f56990a126387edb4966e4cea759c10e2b5f04d76b2351726f364fedc",
+          "origin": [
+            -1870,
+            8,
+            1056
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "physical": [
+      71,
+      71,
+      71
+    ],
+    "owners": {
+      "base": "711f3cccf3d5fd050f8bba1f614f9e629b45e9eabd3eaad2c2dae9f566ef26a2",
+      "profile": "b1dbd1e159c69ff4db510b745b05975871520b90f57e658e4fc68d24580bd0e6",
+      "pack2": "d04f6862e537e5186d505536b5aa40bdc518e95574a4c987a1b0880c25ab7a90",
+      "manual14": "6dc3353dbc7938b9b319a91301f86f736990d9dc206d0312bd9bb2741cf1f164",
+      "pack5": "2dbda6e2b0352e03d1bfbebfbde97830f36025aaf44ea8c0c458a9b4cc4aea5d",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "roadStart": {
+    "x": -1854.5,
+    "z": 1052.5,
+    "feet": 8.929990154903193,
+    "yaw": 3.141592653589793,
+    "seed": 17666723,
+    "creative": false,
+    "onGround": true
+  },
+  "bathStance": {
+    "x": -1863.5,
+    "z": 1072.5,
+    "feet": 9.001535642,
+    "yaw": 0,
+    "seed": 17666723,
+    "creative": false,
+    "onGround": true
+  },
+  "initialLedger": "05af9d4843b989eadda7e260f6a47dcb82bf95d6e516cdb19593719b64d0cfba",
+  "defense": [],
+  "healthObservations": [
+    {
+      "p": {
+        "x": -1863.5,
+        "z": 1072.5,
+        "feet": 9.001535642,
+        "yaw": 0,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 0.3067999999999957,
+      "w": {
+        "id": "civ:surface-v1:17666723:-3:1:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -1847.4386666666667,
+            9,
+            1085.5
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": -1863.5,
+        "z": 1072.5,
+        "feet": 9.001535642,
+        "yaw": 0,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 1.3469999999999964,
+      "w": {
+        "id": "civ:surface-v1:17666723:-3:1:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -1846.5098803461844,
+            9,
+            1084.6008290045136
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": -1863.5,
+        "z": 1072.5,
+        "feet": 9.001535642,
+        "yaw": 0,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 2.396800000000002,
+      "w": {
+        "id": "civ:surface-v1:17666723:-3:1:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -1846.5002519559919,
+            9,
+            1082.850944513674
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-ainqb-2",
+          "species": "zombie",
+          "position": [
+            -1851.5,
+            9.000004392000001,
+            1080.5
+          ],
+          "state": "idle",
+          "d": 14.422205101855958
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": -1863.5,
+        "z": 1072.5,
+        "feet": 9.001535642,
+        "yaw": 0,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 3.4803000000000037,
+      "w": {
+        "id": "civ:surface-v1:17666723:-3:1:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -1846.5000022938361,
+            9,
+            1080.8580983499128
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-ainqb-4",
+          "species": "goblin",
+          "position": [
+            -1872.5,
+            9.000004392000001,
+            1064.5
+          ],
+          "state": "idle",
+          "d": 12.041594578792296
+        },
+        {
+          "id": "mob-ainqb-2",
+          "species": "zombie",
+          "position": [
+            -1852.343560284136,
+            9.000004392000001,
+            1080.482108394997
+          ],
+          "state": "active",
+          "d": 13.717878901754169
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": -1863.5,
+        "z": 1072.5,
+        "feet": 9.001535642,
+        "yaw": 0,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 4.496800000000005,
+      "w": {
+        "id": "civ:surface-v1:17666723:-3:1:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -1847.951919209051,
+            9,
+            1080.504172407125
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-ainqb-4",
+          "species": "goblin",
+          "position": [
+            -1872.5,
+            9.000004392000001,
+            1064.5
+          ],
+          "state": "idle",
+          "d": 12.041594578792296
+        },
+        {
+          "id": "mob-ainqb-2",
+          "species": "zombie",
+          "position": [
+            -1853.355832625099,
+            9.000004392000001,
+            1080.4606384689932
+          ],
+          "state": "active",
+          "d": 12.89480114480325
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": -1863.5,
+        "z": 1072.5,
+        "feet": 9.001535642,
+        "yaw": 0,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 5.54680000000001,
+      "w": {
+        "id": "civ:surface-v1:17666723:-3:1:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -1848.4956586078265,
+            9,
+            1079.048680921639
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-ainqb-2",
+          "species": "zombie",
+          "position": [
+            -1853.963196029677,
+            9.000004392000001,
+            1080.447756513391
+          ],
+          "state": "idle",
+          "d": 12.41440548574586
+        },
+        {
+          "id": "mob-ainqb-4",
+          "species": "goblin",
+          "position": [
+            -1872.8863180807148,
+            9.000004392000001,
+            1064.3626743268255
+          ],
+          "state": "active",
+          "d": 12.422521331181422
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": -1863.5,
+        "z": 1072.5,
+        "feet": 9.001535642,
+        "yaw": 0,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 6.548500000000013,
+      "w": {
+        "id": "civ:surface-v1:17666723:-3:1:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -1848.499950973093,
+            9,
+            1077.247690327309
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-ainqb-2",
+          "species": "zombie",
+          "position": [
+            -1853.963196029677,
+            9.000004392000001,
+            1080.447756513391
+          ],
+          "state": "idle",
+          "d": 12.41440548574586
+        },
+        {
+          "id": "mob-ainqb-4",
+          "species": "goblin",
+          "position": [
+            -1873.9164996292875,
+            9.000004392000001,
+            1063.996472531694
+          ],
+          "state": "idle",
+          "d": 13.446688957924934
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": -1863.5,
+        "z": 1072.5,
+        "feet": 9.001535642,
+        "yaw": 0,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 7.638700000000023,
+      "w": {
+        "id": "civ:surface-v1:17666723:-3:1:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -1849.8287052893304,
+            9,
+            1076.5057727171175
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-ainqb-2",
+          "species": "zombie",
+          "position": [
+            -1853.963196029677,
+            9.000004392000001,
+            1080.447756513391
+          ],
+          "state": "idle",
+          "d": 12.41440548574586
+        },
+        {
+          "id": "mob-ainqb-4",
+          "species": "goblin",
+          "position": [
+            -1873.9164996292875,
+            9.000004392000001,
+            1063.996472531694
+          ],
+          "state": "idle",
+          "d": 13.446688957924934
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": -1863.5,
+        "z": 1072.5,
+        "feet": 9.001535642,
+        "yaw": 0,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 8.711900000000032,
+      "w": {
+        "id": "civ:surface-v1:17666723:-3:1:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -1851.75232506613,
+            9,
+            1076.5000532634558
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-ainqb-2",
+          "species": "zombie",
+          "position": [
+            -1853.963196029677,
+            9.000004392000001,
+            1080.447756513391
+          ],
+          "state": "idle",
+          "d": 12.41440548574586
+        },
+        {
+          "id": "mob-ainqb-4",
+          "species": "goblin",
+          "position": [
+            -1873.9164996292875,
+            9.000004392000001,
+            1063.996472531694
+          ],
+          "state": "idle",
+          "d": 13.446688957924934
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": -1863.5,
+        "z": 1072.5,
+        "feet": 9.001535642,
+        "yaw": 0,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 9.78340000000003,
+      "w": {
+        "id": "civ:surface-v1:17666723:-3:1:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -1853.6616592596454,
+            9,
+            1076.5000003964665
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-ainqb-2",
+          "species": "zombie",
+          "position": [
+            -1853.963196029677,
+            9.000004392000001,
+            1080.447756513391
+          ],
+          "state": "idle",
+          "d": 12.41440548574586
+        },
+        {
+          "id": "mob-ainqb-4",
+          "species": "goblin",
+          "position": [
+            -1873.942328685096,
+            9.000004392000001,
+            1064.4056581373507
+          ],
+          "state": "active",
+          "d": 13.212138303734863
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": -1863.5,
+        "z": 1072.5,
+        "feet": 9.001535642,
+        "yaw": 0,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 10.816700000000031,
+      "w": {
+        "id": "civ:surface-v1:17666723:-3:1:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -1855.5296583486738,
+            9,
+            1076.50000000398
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-ainqb-2",
+          "species": "zombie",
+          "position": [
+            -1853.963196029677,
+            9.000004392000001,
+            1080.447756513391
+          ],
+          "state": "idle",
+          "d": 12.41440548574586
+        },
+        {
+          "id": "mob-ainqb-4",
+          "species": "goblin",
+          "position": [
+            -1873.968157740905,
+            9.000004392000001,
+            1064.8148437430073
+          ],
+          "state": "idle",
+          "d": 12.986298671402334
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": -1863.5,
+        "z": 1072.5,
+        "feet": 9.001535642,
+        "yaw": 0,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 11.883400000000021,
+      "w": {
+        "id": "civ:surface-v1:17666723:-3:1:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -1857.4652139767077,
+            9,
+            1076.50000000004
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-ainqb-2",
+          "species": "zombie",
+          "position": [
+            -1853.963196029677,
+            9.000004392000001,
+            1080.447756513391
+          ],
+          "state": "idle",
+          "d": 12.41440548574586
+        },
+        {
+          "id": "mob-ainqb-4",
+          "species": "goblin",
+          "position": [
+            -1873.6556897165729,
+            9.000004392000001,
+            1063.6959902323906
+          ],
+          "state": "idle",
+          "d": 13.440558827945548
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": -1863.5,
+        "z": 1072.5,
+        "feet": 9.001535642,
+        "yaw": 0,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 12.950200000000022,
+      "w": {
+        "id": "civ:surface-v1:17666723:-3:1:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -1859.3858339780825,
+            9,
+            1076.5000000000002
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-ainqb-6",
+          "species": "briarlurker",
+          "position": [
+            -1857.5,
+            9.000004392000001,
+            1069.5
+          ],
+          "state": "idle",
+          "d": 6.708203932499369
+        },
+        {
+          "id": "mob-ainqb-2",
+          "species": "zombie",
+          "position": [
+            -1853.82318465899,
+            9.000004392000001,
+            1080.353557900989
+          ],
+          "state": "active",
+          "d": 12.462709450524587
+        },
+        {
+          "id": "mob-ainqb-4",
+          "species": "goblin",
+          "position": [
+            -1873.6790493490553,
+            9.000004392000001,
+            1063.5613347261979
+          ],
+          "state": "active",
+          "d": 13.546688987630112
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": -1863.5,
+        "z": 1072.5,
+        "feet": 9.001535642,
+        "yaw": 0,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 14.083400000000015,
+      "w": {
+        "id": "civ:surface-v1:17666723:-3:1:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -1859.4991815144836,
+            9,
+            1074.4647673304976
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-ainqb-6",
+          "species": "briarlurker",
+          "position": [
+            -1857.5,
+            9.000004392000001,
+            1069.5
+          ],
+          "state": "idle",
+          "d": 6.708203932499369
+        },
+        {
+          "id": "mob-ainqb-2",
+          "species": "zombie",
+          "position": [
+            -1852.871107338318,
+            9.000004392000001,
+            1079.7130073366561
+          ],
+          "state": "active",
+          "d": 12.845265044062362
+        },
+        {
+          "id": "mob-ainqb-4",
+          "species": "goblin",
+          "position": [
+            -1873.8776062251568,
+            9.000004392000001,
+            1062.4167629235594
+          ],
+          "state": "idle",
+          "d": 14.469498294831064
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": -1863.5,
+        "z": 1072.5,
+        "feet": 9.001535642,
+        "yaw": 0,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 15.11680000000002,
+      "w": {
+        "id": "civ:surface-v1:17666723:-3:1:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -1859.4999916821478,
+            9,
+            1072.5942615716629
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-ainqb-6",
+          "species": "briarlurker",
+          "position": [
+            -1857.5,
+            9.000004392000001,
+            1069.5
+          ],
+          "state": "idle",
+          "d": 6.708203932499369
+        },
+        {
+          "id": "mob-ainqb-8",
+          "species": "goblin",
+          "position": [
+            -1872.5,
+            10.000004392000001,
+            1075.5
+          ],
+          "state": "idle",
+          "d": 9.486832980505138
+        },
+        {
+          "id": "mob-ainqb-2",
+          "species": "zombie",
+          "position": [
+            -1852.0030368400585,
+            9.000004392000001,
+            1079.1289759397644
+          ],
+          "state": "active",
+          "d": 13.271152320391291
+        },
+        {
+          "id": "mob-ainqb-4",
+          "species": "goblin",
+          "position": [
+            -1873.8776062251568,
+            9.000004392000001,
+            1062.4167629235594
+          ],
+          "state": "idle",
+          "d": 14.469498294831064
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": -1863.5,
+        "z": 1072.5,
+        "feet": 9.001535642,
+        "yaw": 0,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 16.166900000000016,
+      "w": {
+        "id": "civ:surface-v1:17666723:-3:1:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -1859.4999999037786,
+            9,
+            1070.6637694737512
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-ainqb-6",
+          "species": "briarlurker",
+          "position": [
+            -1857.5,
+            9.000004392000001,
+            1069.5
+          ],
+          "state": "idle",
+          "d": 6.708203932499369
+        },
+        {
+          "id": "mob-ainqb-8",
+          "species": "goblin",
+          "position": [
+            -1872.5,
+            10.000004392000001,
+            1075.5
+          ],
+          "state": "idle",
+          "d": 9.486832980505138
+        },
+        {
+          "id": "mob-ainqb-2",
+          "species": "zombie",
+          "position": [
+            -1851.414989083173,
+            9.000004392000001,
+            1078.7333417676764
+          ],
+          "state": "idle",
+          "d": 13.597868893782152
+        },
+        {
+          "id": "mob-ainqb-4",
+          "species": "goblin",
+          "position": [
+            -1873.8776062251568,
+            9.000004392000001,
+            1062.4167629235594
+          ],
+          "state": "idle",
+          "d": 14.469498294831064
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": -1863.5,
+        "z": 1072.5,
+        "feet": 9.001535642,
+        "yaw": 0,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 17.1685,
+      "w": {
+        "id": "civ:surface-v1:17666723:-3:1:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -1859.4999999981794,
+            9,
+            1068.8570401141696
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-ainqb-6",
+          "species": "briarlurker",
+          "position": [
+            -1857.5,
+            9.000004392000001,
+            1069.5
+          ],
+          "state": "idle",
+          "d": 6.708203932499369
+        },
+        {
+          "id": "mob-ainqb-8",
+          "species": "goblin",
+          "position": [
+            -1872.5,
+            10.000004392000001,
+            1075.5
+          ],
+          "state": "idle",
+          "d": 9.486832980505138
+        },
+        {
+          "id": "mob-ainqb-2",
+          "species": "zombie",
+          "position": [
+            -1851.414989083173,
+            9.000004392000001,
+            1078.7333417676764
+          ],
+          "state": "idle",
+          "d": 13.597868893782152
+        },
+        {
+          "id": "mob-ainqb-4",
+          "species": "goblin",
+          "position": [
+            -1873.6706702944698,
+            9.000004392000001,
+            1062.6886335392978
+          ],
+          "state": "active",
+          "d": 14.131717732285836
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": -1863.5,
+        "z": 1072.5,
+        "feet": 9.001535642,
+        "yaw": 0,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 18.258599999999962,
+      "w": {
+        "id": "civ:surface-v1:17666723:-3:1:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -1861.1950539290956,
+            9,
+            1068.503393268501
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-ainqb-6",
+          "species": "briarlurker",
+          "position": [
+            -1857.5,
+            9.000004392000001,
+            1069.5
+          ],
+          "state": "idle",
+          "d": 6.708203932499369
+        },
+        {
+          "id": "mob-ainqb-8",
+          "species": "goblin",
+          "position": [
+            -1872.5,
+            10.000004392000001,
+            1075.5
+          ],
+          "state": "idle",
+          "d": 9.486832980505138
+        },
+        {
+          "id": "mob-ainqb-4",
+          "species": "goblin",
+          "position": [
+            -1872.346280338073,
+            9.000004392000001,
+            1064.4286054800225
+          ],
+          "state": "active",
+          "d": 11.975144480001081
+        },
+        {
+          "id": "mob-ainqb-2",
+          "species": "zombie",
+          "position": [
+            -1851.414989083173,
+            9.000004392000001,
+            1078.7333417676764
+          ],
+          "state": "idle",
+          "d": 13.597868893782152
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": -1863.5,
+        "z": 1072.5,
+        "feet": 9.001535642,
+        "yaw": 0,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 19.314999999999937,
+      "w": {
+        "id": "civ:surface-v1:17666723:-3:1:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -1863.1197780866753,
+            9,
+            1068.5000354919212
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-ainqb-6",
+          "species": "briarlurker",
+          "position": [
+            -1857.5,
+            9.000004392000001,
+            1069.5
+          ],
+          "state": "idle",
+          "d": 6.708203932499369
+        },
+        {
+          "id": "mob-ainqb-8",
+          "species": "goblin",
+          "position": [
+            -1872.5,
+            10.000004392000001,
+            1075.5
+          ],
+          "state": "idle",
+          "d": 9.486832980505138
+        },
+        {
+          "id": "mob-ainqb-4",
+          "species": "goblin",
+          "position": [
+            -1871.6013109875998,
+            9.000004392000001,
+            1065.4073396966771
+          ],
+          "state": "idle",
+          "d": 10.767407761208736
+        },
+        {
+          "id": "mob-ainqb-2",
+          "species": "zombie",
+          "position": [
+            -1851.414989083173,
+            9.000004392000001,
+            1078.7333417676764
+          ],
+          "state": "idle",
+          "d": 13.597868893782152
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": -1863.5,
+        "z": 1072.5,
+        "feet": 9.001535642,
+        "yaw": 0,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 20.403399999999927,
+      "w": {
+        "id": "civ:surface-v1:17666723:-3:1:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -1863.4973844874814,
+            9,
+            1070.196687681386
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-ainqb-6",
+          "species": "briarlurker",
+          "position": [
+            -1857.5,
+            9.000004392000001,
+            1069.5
+          ],
+          "state": "idle",
+          "d": 6.708203932499369
+        },
+        {
+          "id": "mob-ainqb-8",
+          "species": "goblin",
+          "position": [
+            -1872.5,
+            10.000004392000001,
+            1075.5
+          ],
+          "state": "idle",
+          "d": 9.486832980505138
+        },
+        {
+          "id": "mob-ainqb-4",
+          "species": "goblin",
+          "position": [
+            -1872.0446720846026,
+            9.000004392000001,
+            1066.097144696416
+          ],
+          "state": "active",
+          "d": 10.67745180612017
+        },
+        {
+          "id": "mob-ainqb-2",
+          "species": "zombie",
+          "position": [
+            -1851.414989083173,
+            9.000004392000001,
+            1078.7333417676764
+          ],
+          "state": "idle",
+          "d": 13.597868893782152
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": -1863.5,
+        "z": 1072.5,
+        "feet": 9.001535642,
+        "yaw": 0,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 21.470199999999895,
+      "w": {
+        "id": "civ:surface-v1:17666723:-3:1:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-ainqb-1",
+          "position": [
+            -1862.5212726187178,
+            9,
+            1071.2848009413442
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-ainqb-6",
+          "species": "briarlurker",
+          "position": [
+            -1857.5,
+            9.000004392000001,
+            1069.5
+          ],
+          "state": "idle",
+          "d": 6.708203932499369
+        },
+        {
+          "id": "mob-ainqb-8",
+          "species": "goblin",
+          "position": [
+            -1872.0478405992562,
+            10.000004392000001,
+            1075.1927601575915
+          ],
+          "state": "active",
+          "d": 8.961949351374686
+        },
+        {
+          "id": "mob-ainqb-4",
+          "species": "goblin",
+          "position": [
+            -1872.3771929073548,
+            9.000004392000001,
+            1066.6144984462203
+          ],
+          "state": "idle",
+          "d": 10.650994434978072
+        },
+        {
+          "id": "mob-ainqb-2",
+          "species": "zombie",
+          "position": [
+            -1851.603677986659,
+            9.000004392000001,
+            1078.4953069798785
+          ],
+          "state": "active",
+          "d": 13.321643413185956
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    }
+  ],
+  "bathWorkday": {
+    "id": "civ:surface-v1:17666723:-3:1:elderwillow-bath-sanctuary:bath-attendant",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "attend-bathing-court",
+    "restored": false,
+    "actor": {
+      "id": "mob-ainqb-1",
+      "position": [
+        -1862.5008577481053,
+        9,
+        1072.4101414407794
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "beforeVisit": null,
+  "action": {
+    "label": "Use the bathing court",
+    "once": true,
+    "message": "You use the staffed bathing court at Elderwillow Three-Crown Bath Sanctuary.",
+    "price": null
+  },
+  "landmark": {
+    "id": "civ_-3_1_elderwillow-bath-sanctuary",
+    "kind": "institution",
+    "x": -1863.5,
+    "y": 9,
+    "z": 1072.5,
+    "label": "Elderwillow Three-Crown Bath Sanctuary"
+  },
+  "freeBath": {
+    "ledgerSha256": "05af9d4843b989eadda7e260f6a47dcb82bf95d6e516cdb19593719b64d0cfba",
+    "unchangedLedger": true,
+    "commerceActions": 0
+  },
+  "warm": {
+    "held": {
+      "receipt": {
+        "placementSha256": "85b7ee95495e64fa1e1f427c4074f9cc688e743fa7d6175e35080807f5a5fa2a",
+        "pavedStageSha256": "74616db35c2296cd2e40757840de19bfaa55af89e706faac82fabe66ad10a2c6",
+        "plots": [
+          {
+            "canonicalId": "r1:bathhouse:enchanted-forest:large:001",
+            "sourceVersion": "c06a877f56990a126387edb4966e4cea759c10e2b5f04d76b2351726f364fedc",
+            "origin": [
+              -1870,
+              8,
+              1056
+            ],
+            "turns": 0
+          }
+        ]
+      },
+      "physical": [
+        71,
+        71,
+        71
+      ],
+      "owners": {
+        "base": "711f3cccf3d5fd050f8bba1f614f9e629b45e9eabd3eaad2c2dae9f566ef26a2",
+        "profile": "b1dbd1e159c69ff4db510b745b05975871520b90f57e658e4fc68d24580bd0e6",
+        "pack2": "d04f6862e537e5186d505536b5aa40bdc518e95574a4c987a1b0880c25ab7a90",
+        "manual14": "6dc3353dbc7938b9b319a91301f86f736990d9dc206d0312bd9bb2741cf1f164",
+        "pack5": "2dbda6e2b0352e03d1bfbebfbde97830f36025aaf44ea8c0c458a9b4cc4aea5d",
+        "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+      }
+    },
+    "landmark": {
+      "id": "civ_-3_1_elderwillow-bath-sanctuary",
+      "kind": "institution",
+      "x": -1863.5,
+      "y": 9,
+      "z": 1072.5,
+      "label": "Elderwillow Three-Crown Bath Sanctuary"
+    },
+    "workdaySha256": "56a5d1ff4593adbde7ac7d67cbf4b8f518eea5fc5fe7a27f8e81b0d4b18b5405",
+    "ledgerSha256": "05af9d4843b989eadda7e260f6a47dcb82bf95d6e516cdb19593719b64d0cfba"
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldPersisted": {
+    "exactOwners": true,
+    "exactLedger": true,
+    "exactLandmark": true,
+    "exactInitialWorkday": true
+  },
+  "coldStance": {
+    "x": -1863.5,
+    "z": 1072.5,
+    "feet": 9.001535642,
+    "yaw": 3.141592653589793,
+    "seed": 17666723,
+    "creative": false,
+    "onGround": true
+  },
+  "cold": {
+    "exactOwners": true,
+    "exactLedger": true,
+    "exactLandmark": true,
+    "exactInitialWorkday": true,
+    "recoveredWorker": "civ:surface-v1:17666723:-3:1:elderwillow-bath-sanctuary:bath-attendant",
+    "worker": {
+      "id": "civ:surface-v1:17666723:-3:1:elderwillow-bath-sanctuary:bath-attendant",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-bathing-court",
+      "restored": true,
+      "actor": {
+        "id": "mob-ainqb-b",
+        "position": [
+          -1862.5008577481053,
+          9,
+          1072.4101414407794
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "health": 100,
+    "glError": 0,
+    "contextLost": false,
+    "offline": true
+  },
+  "ok": true,
+  "wallSeconds": 86.7049562
+}

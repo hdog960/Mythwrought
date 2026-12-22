@@ -1,0 +1,1280 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:167826651:3:-4",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:bathhouse:enchanted-forest:large:001",
+    "sourceVersion": "c06a877f56990a126387edb4966e4cea759c10e2b5f04d76b2351726f364fedc",
+    "origin": [
+      2692,
+      8,
+      -2631
+    ],
+    "turns": 0
+  },
+  "version": "20261222-v1542099",
+  "manifest": "3bcf181d9714c1c0525ca563bf623596514d681b81b59e664975e9802959bf7a",
+  "nativeBase": "d1f367e74ed98934b0a823ab9289b017f18924cd",
+  "officialBase": "d1f367e74ed98934b0a823ab9289b017f18924cd",
+  "placementSha256": "538911204081396339152acdc57a9e3c5abccb728d37cd7db946fad4835349f2",
+  "pavingSha256": "9bbd7a981c2ea98486383ff51f56412d1071e0f676e9e0e0a137905e08683c53",
+  "nativePin": "be1120ba6b26324a76289c28eb9539570358f1de29ffe8d6aea38e66b8da24f9",
+  "errors": [],
+  "steps": [
+    {
+      "msg": "exact Elderwillow Town shell activated and both aliases/runtime hashes verified",
+      "seconds": 5.533162399999999
+    },
+    {
+      "msg": "stock exact signed owner receipt recovered, actual paved cells present",
+      "seconds": 26.6152885
+    },
+    {
+      "msg": "actual grounded stock Elderwillow worker serving authored bath station",
+      "seconds": 50.3098845
+    },
+    {
+      "msg": "actual free staffed bathing court used and exact navigation landmark persisted",
+      "seconds": 50.987192199999996
+    },
+    {
+      "msg": "normal Settings Save verified",
+      "seconds": 51.849047899999995
+    },
+    {
+      "msg": "stopped-origin cold reopened exact saved free-service ledger, landmark and workday",
+      "seconds": 61.98124
+    }
+  ],
+  "candidateOnly": true,
+  "installed": false,
+  "admitted": false,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:56625",
+    "profileAbsentMs": 1797969343866,
+    "launcherSha256": "c292803cd51e7b937cda8302164d6092ab7ca8804e88ec2a519b95e56da5bb59",
+    "helperSha256": "8410b48e6751d304b5cec87fc6481ccc46f5602ff5b8fb29f0afcc1ec66cb628",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1797969344514,
+        "requests": [
+          {
+            "requestId": "B615E10FC4AF614D6C5A96E77E7610FD",
+            "method": "GET",
+            "url": "http://127.0.0.1:56625/preboot",
+            "ms": 1797969344526
+          },
+          {
+            "requestId": "32181AB671493BC6AACE60D4A04B3124",
+            "method": "GET",
+            "url": "http://127.0.0.1:56625/?alpha-preview",
+            "ms": 1797969358929
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "B615E10FC4AF614D6C5A96E77E7610FD",
+            "url": "http://127.0.0.1:56625/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1797969344532
+          },
+          {
+            "requestId": "32181AB671493BC6AACE60D4A04B3124",
+            "url": "http://127.0.0.1:56625/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1797969358932
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:56625/preboot",
+            "ms": 1797969344535
+          },
+          {
+            "url": "http://127.0.0.1:56625/?alpha-preview",
+            "ms": 1797969358936
+          }
+        ],
+        "closedMs": 1797969395897,
+        "sessions": [
+          {
+            "name": "Session_13442442946793105",
+            "bytes": 12325,
+            "sha256": "2810a60f0f128231942fec3ec6adac1bfeb45ddb96982eb581d03339d3fc525d",
+            "createdMs": 1797969346793.3782,
+            "modifiedMs": 1797969395746.943,
+            "visits": [
+              "http://127.0.0.1:56625/preboot",
+              "http://127.0.0.1:56625/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1797969396507,
+        "requests": [
+          {
+            "requestId": "D3DA5856C548D98042788F4D6F32034F",
+            "method": "GET",
+            "url": "http://127.0.0.1:56625/?alpha-preview",
+            "ms": 1797969396518
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "D3DA5856C548D98042788F4D6F32034F",
+            "url": "http://127.0.0.1:56625/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1797969396541
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:56625/?alpha-preview",
+            "ms": 1797969396544
+          }
+        ],
+        "closedMs": 1797969426115,
+        "sessions": [
+          {
+            "name": "Session_13442442946793105",
+            "bytes": 12325,
+            "sha256": "2810a60f0f128231942fec3ec6adac1bfeb45ddb96982eb581d03339d3fc525d",
+            "createdMs": 1797969346793.3782,
+            "modifiedMs": 1797969395746.943,
+            "visits": [
+              "http://127.0.0.1:56625/preboot",
+              "http://127.0.0.1:56625/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442442998780676",
+            "bytes": 9623,
+            "sha256": "88361f235874b57b30c1c4b25ee185e2aaf99370729c9d2752c6beb680266e78",
+            "createdMs": 1797969398780.6917,
+            "modifiedMs": 1797969407697.5593,
+            "visits": [
+              "http://127.0.0.1:56625/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "f54723befd995d8ed7c9308d2485d6b6f2c60dde867cb81ab46befd7203b3054"
+      }
+    ]
+  },
+  "workerExpectedCount": 1615,
+  "activation": {
+    "ok": true,
+    "release": "20261222-alpha-elderwillow-town-trial-a",
+    "count": 1615,
+    "pins": {
+      "./": "4c91f087fa481e2dcbb4bd1aaf5d8f27eaab140f131df11615e7aae98cc2f17e",
+      "./index.html": "4c91f087fa481e2dcbb4bd1aaf5d8f27eaab140f131df11615e7aae98cc2f17e",
+      "./src/main.mjs": "44ae36e1e9d091850affa507abc327c4e931dd11c890f7ab720ccb134c66f4f7",
+      "./src/civilization/ordinary-desert-village.mjs": "ef61e76ab611aab7606ae251f03c2339d14c1af01a5baffd4dd3decfec81134e"
+    }
+  },
+  "held": {
+    "receipt": {
+      "placementSha256": "538911204081396339152acdc57a9e3c5abccb728d37cd7db946fad4835349f2",
+      "pavedStageSha256": "9bbd7a981c2ea98486383ff51f56412d1071e0f676e9e0e0a137905e08683c53",
+      "plots": [
+        {
+          "canonicalId": "r1:bathhouse:enchanted-forest:large:001",
+          "sourceVersion": "c06a877f56990a126387edb4966e4cea759c10e2b5f04d76b2351726f364fedc",
+          "origin": [
+            2692,
+            8,
+            -2631
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "physical": [
+      71,
+      71,
+      71
+    ],
+    "owners": {
+      "base": "a31bd26bc3327c536874deaf550b066f5ebeb060231e26398f39fc1d80024ae6",
+      "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+      "pack2": "2542cc1f34cdffc2de79398062e5a5f9f15499f644595e37684e2668189099e1",
+      "manual14": "70ad1fbf1ac72c1fad54bf9e5d6f74fa818a0064ef719cb458d0248f63f8ff05",
+      "pack5": "2172d3cf879c17ef3dd6d724c4577fec0a7866111ac1da45b5bdc1f2ecca2e8a",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "roadStart": {
+    "x": 2707.5,
+    "z": -2634.5,
+    "feet": 6.931559967,
+    "yaw": 3.141592653589793,
+    "seed": 167826651,
+    "creative": false,
+    "onGround": true
+  },
+  "bathStance": {
+    "x": 2698.5,
+    "z": -2614.5,
+    "feet": 9.001469247,
+    "yaw": 0,
+    "seed": 167826651,
+    "creative": false,
+    "onGround": true
+  },
+  "initialLedger": "84df835221b6465df45bfcc8ef33b08616b9fe3e0f9a8e80d04a82b956c037d5",
+  "defense": [],
+  "healthObservations": [
+    {
+      "p": {
+        "x": 2698.5,
+        "z": -2614.5,
+        "feet": 9.001469247,
+        "yaw": 0,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 0.32160000000000033,
+      "w": {
+        "id": "civ:surface-v1:167826651:3:-4:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false
+      },
+      "nearby": [],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": 2698.5,
+        "z": -2614.5,
+        "feet": 9.001469247,
+        "yaw": 0,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 1.3540000000000059,
+      "w": {
+        "id": "civ:surface-v1:167826651:3:-4:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-2rx3vf-1",
+          "position": [
+            2715.4797680284237,
+            9,
+            -2602.293532583241
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-2rx3vf-2",
+          "species": "giant-spider",
+          "position": [
+            2710.5,
+            9.000023066444443,
+            -2621.5
+          ],
+          "state": "idle",
+          "d": 13.892443989449806
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": 2698.5,
+        "z": -2614.5,
+        "feet": 9.001469247,
+        "yaw": 0,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 2.4207000000000063,
+      "w": {
+        "id": "civ:surface-v1:167826651:3:-4:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-2rx3vf-1",
+          "position": [
+            2715.4997480440074,
+            9,
+            -2604.1490554863235
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-2rx3vf-2",
+          "species": "giant-spider",
+          "position": [
+            2709.7885333333325,
+            9.000023066444443,
+            -2621.5
+          ],
+          "state": "active",
+          "d": 13.282732580977376
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": 2698.5,
+        "z": -2614.5,
+        "feet": 9.001469247,
+        "yaw": 0,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 3.4372000000000074,
+      "w": {
+        "id": "civ:surface-v1:167826651:3:-4:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-2rx3vf-1",
+          "position": [
+            2715.4999965275338,
+            9,
+            -2605.957901650088
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-2rx3vf-2",
+          "species": "giant-spider",
+          "position": [
+            2707.5424319070953,
+            9.000023066444443,
+            -2621.540009940924
+          ],
+          "state": "active",
+          "d": 11.459813033499417
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": 2698.5,
+        "z": -2614.5,
+        "feet": 9.001469247,
+        "yaw": 0,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 4.504200000000012,
+      "w": {
+        "id": "civ:surface-v1:167826651:3:-4:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-2rx3vf-1",
+          "position": [
+            2714.1707439032543,
+            9,
+            -2606.494893788128
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-2rx3vf-2",
+          "species": "giant-spider",
+          "position": [
+            2707.62880050956,
+            9.000023066444443,
+            -2623.4645542859294
+          ],
+          "state": "active",
+          "d": 12.79446100032018
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": 2698.5,
+        "z": -2614.5,
+        "feet": 9.001469247,
+        "yaw": 0,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 5.5372000000000146,
+      "w": {
+        "id": "civ:surface-v1:167826651:3:-4:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-2rx3vf-1",
+          "position": [
+            2713.505797231303,
+            9,
+            -2607.7673248378755
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-2rx3vf-2",
+          "species": "giant-spider",
+          "position": [
+            2709.4068019211695,
+            9.000023066444443,
+            -2623.49974710129
+          ],
+          "state": "idle",
+          "d": 14.140501265330075
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": 2698.5,
+        "z": -2614.5,
+        "feet": 9.001469247,
+        "yaw": 0,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 6.570700000000021,
+      "w": {
+        "id": "civ:surface-v1:167826651:3:-4:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-2rx3vf-1",
+          "position": [
+            2713.5000570703005,
+            9,
+            -2609.629643006292
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-2rx3vf-2",
+          "species": "giant-spider",
+          "position": [
+            2709.1404339275064,
+            9.000023066444443,
+            -2623.4845704102377
+          ],
+          "state": "idle",
+          "d": 13.926282333133518
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": 2698.5,
+        "z": -2614.5,
+        "feet": 9.001469247,
+        "yaw": 0,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 7.637500000000024,
+      "w": {
+        "id": "civ:surface-v1:167826651:3:-4:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-2rx3vf-1",
+          "position": [
+            2712.3552879077133,
+            9,
+            -2610.4926450557914
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-2rx3vf-2",
+          "species": "giant-spider",
+          "position": [
+            2709.051526393339,
+            9.000023066444443,
+            -2623.4867124060315
+          ],
+          "state": "active",
+          "d": 13.859859634860982
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": 2698.5,
+        "z": -2614.5,
+        "feet": 9.001469247,
+        "yaw": 0,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 8.724500000000024,
+      "w": {
+        "id": "civ:surface-v1:167826651:3:-4:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-2rx3vf-1",
+          "position": [
+            2710.431674933405,
+            9,
+            -2610.499933628607
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-2rx3vf-2",
+          "species": "giant-spider",
+          "position": [
+            2707.502441723153,
+            9.000023066444443,
+            -2622.3936146348533
+          ],
+          "state": "active",
+          "d": 11.973015868290473
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": 2698.5,
+        "z": -2614.5,
+        "feet": 9.001469247,
+        "yaw": 0,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 9.85780000000002,
+      "w": {
+        "id": "civ:surface-v1:167826651:3:-4:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-2rx3vf-1",
+          "position": [
+            2708.399674073688,
+            9,
+            -2610.499999574528
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-2rx3vf-2",
+          "species": "giant-spider",
+          "position": [
+            2708.4664654870653,
+            9.000023066444443,
+            -2620.9706600496347
+          ],
+          "state": "active",
+          "d": 11.882755395227262
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": 2698.5,
+        "z": -2614.5,
+        "feet": 9.001469247,
+        "yaw": 0,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 10.891300000000022,
+      "w": {
+        "id": "civ:surface-v1:167826651:3:-4:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-2rx3vf-1",
+          "position": [
+            2706.5316749846565,
+            9,
+            -2610.499999995769
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-2rx3vf-2",
+          "species": "giant-spider",
+          "position": [
+            2709.4895773997755,
+            9.000023066444443,
+            -2619.7064514395342
+          ],
+          "state": "idle",
+          "d": 12.16050772039904
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": 2698.5,
+        "z": -2614.5,
+        "feet": 9.001469247,
+        "yaw": 0,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 11.909500000000017,
+      "w": {
+        "id": "civ:surface-v1:167826651:3:-4:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-2rx3vf-1",
+          "position": [
+            2704.6386336874357,
+            9,
+            -2610.4999999999386
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-2rx3vf-2",
+          "species": "giant-spider",
+          "position": [
+            2709.4930812936286,
+            9.000023066444443,
+            -2619.97322843016
+          ],
+          "state": "active",
+          "d": 12.280230689080648
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": 2698.5,
+        "z": -2614.5,
+        "feet": 9.001469247,
+        "yaw": 0,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 12.977900000000012,
+      "w": {
+        "id": "civ:surface-v1:167826651:3:-4:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-2rx3vf-1",
+          "position": [
+            2702.725995864939,
+            9,
+            -2610.499999999999
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-2rx3vf-2",
+          "species": "giant-spider",
+          "position": [
+            2708.081754530716,
+            9.000023066444443,
+            -2621.4937508312887
+          ],
+          "state": "active",
+          "d": 11.862654449028097
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": 2698.5,
+        "z": -2614.5,
+        "feet": 9.001469247,
+        "yaw": 0,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 14.03260000000001,
+      "w": {
+        "id": "civ:surface-v1:167826651:3:-4:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-2rx3vf-1",
+          "position": [
+            2702.502566260272,
+            9,
+            -2612.25678547047
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-2rx3vf-2",
+          "species": "giant-spider",
+          "position": [
+            2707.5399629889207,
+            9.000023066444443,
+            -2623.4149939415347
+          ],
+          "state": "active",
+          "d": 12.696379319264869
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": 2698.5,
+        "z": -2614.5,
+        "feet": 9.001469247,
+        "yaw": 0,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 15.184400000000009,
+      "w": {
+        "id": "civ:surface-v1:167826651:3:-4:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-2rx3vf-1",
+          "position": [
+            2702.5000119969027,
+            9,
+            -2614.3640458101004
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-2rx3vf-2",
+          "species": "giant-spider",
+          "position": [
+            2709.0510896635915,
+            9.000023066444443,
+            -2623.4987800783783
+          ],
+          "state": "idle",
+          "d": 13.867355046589303
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": 2698.5,
+        "z": -2614.5,
+        "feet": 9.001469247,
+        "yaw": 0,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 16.18950000000001,
+      "w": {
+        "id": "civ:surface-v1:167826651:3:-4:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-2rx3vf-1",
+          "position": [
+            2702.5000002043284,
+            9,
+            -2616.1522305262474
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-2rx3vf-2",
+          "species": "giant-spider",
+          "position": [
+            2709.0510896635915,
+            9.000023066444443,
+            -2623.4987800783783
+          ],
+          "state": "idle",
+          "d": 13.867355046589303
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": 2698.5,
+        "z": -2614.5,
+        "feet": 9.001469247,
+        "yaw": 0,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 17.272800000000007,
+      "w": {
+        "id": "civ:surface-v1:167826651:3:-4:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-2rx3vf-1",
+          "position": [
+            2702.50000000182,
+            9,
+            -2618.142959885834
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-2rx3vf-2",
+          "species": "giant-spider",
+          "position": [
+            2709.317888678451,
+            9.000023066444443,
+            -2623.4995051093265
+          ],
+          "state": "active",
+          "d": 14.071880033319912
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": 2698.5,
+        "z": -2614.5,
+        "feet": 9.001469247,
+        "yaw": 0,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 18.34129999999999,
+      "w": {
+        "id": "civ:surface-v1:167826651:3:-4:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-2rx3vf-1",
+          "position": [
+            2700.804946070907,
+            9,
+            -2618.496606731499
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-2rx3vf-2",
+          "species": "giant-spider",
+          "position": [
+            2709.702656560383,
+            9.000023066444443,
+            -2623.563113493765
+          ],
+          "state": "idle",
+          "d": 14.409702988290578
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": 2698.5,
+        "z": -2614.5,
+        "feet": 9.001469247,
+        "yaw": 0,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 19.413399999999985,
+      "w": {
+        "id": "civ:surface-v1:167826651:3:-4:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-2rx3vf-1",
+          "position": [
+            2698.8802219133236,
+            9,
+            -2618.4999645080793
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-2rx3vf-2",
+          "species": "giant-spider",
+          "position": [
+            2709.1690853718646,
+            9.000023066444443,
+            -2623.568658472146
+          ],
+          "state": "idle",
+          "d": 14.002497961312608
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": 2698.5,
+        "z": -2614.5,
+        "feet": 9.001469247,
+        "yaw": 0,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 20.465099999999964,
+      "w": {
+        "id": "civ:surface-v1:167826651:3:-4:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-2rx3vf-1",
+          "position": [
+            2698.5036732482404,
+            9,
+            -2616.9259744248498
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-2rx3vf-2",
+          "species": "giant-spider",
+          "position": [
+            2709.1690853718646,
+            9.000023066444443,
+            -2623.568658472146
+          ],
+          "state": "idle",
+          "d": 14.002497961312608
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    {
+      "p": {
+        "x": 2698.5,
+        "z": -2614.5,
+        "feet": 9.001469247,
+        "yaw": 0,
+        "seed": 167826651,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 100,
+      "elapsed": 21.481699999999925,
+      "w": {
+        "id": "civ:surface-v1:167826651:3:-4:elderwillow-bath-sanctuary:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-2rx3vf-1",
+          "position": [
+            2699.460627036082,
+            9,
+            -2615.8983066158526
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "nearby": [
+        {
+          "id": "mob-2rx3vf-2",
+          "species": "giant-spider",
+          "position": [
+            2709.1690853718646,
+            9.000023066444443,
+            -2623.568658472146
+          ],
+          "state": "idle",
+          "d": 14.002497961312608
+        }
+      ],
+      "status": "Move, look, mine and place · ☰ for help"
+    }
+  ],
+  "bathWorkday": {
+    "id": "civ:surface-v1:167826651:3:-4:elderwillow-bath-sanctuary:bath-attendant",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "attend-bathing-court",
+    "restored": false,
+    "actor": {
+      "id": "mob-2rx3vf-1",
+      "position": [
+        2699.4991422518947,
+        9,
+        -2614.5898585592195
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "beforeVisit": null,
+  "action": {
+    "label": "Use the bathing court",
+    "once": true,
+    "message": "You use the staffed bathing court at Elderwillow Three-Crown Bath Sanctuary.",
+    "price": null
+  },
+  "landmark": {
+    "id": "civ_3_-4_elderwillow-bath-sanctuary",
+    "kind": "institution",
+    "x": 2698.5,
+    "y": 9,
+    "z": -2614.5,
+    "label": "Elderwillow Three-Crown Bath Sanctuary"
+  },
+  "freeBath": {
+    "ledgerSha256": "84df835221b6465df45bfcc8ef33b08616b9fe3e0f9a8e80d04a82b956c037d5",
+    "unchangedLedger": true,
+    "commerceActions": 0
+  },
+  "warm": {
+    "held": {
+      "receipt": {
+        "placementSha256": "538911204081396339152acdc57a9e3c5abccb728d37cd7db946fad4835349f2",
+        "pavedStageSha256": "9bbd7a981c2ea98486383ff51f56412d1071e0f676e9e0e0a137905e08683c53",
+        "plots": [
+          {
+            "canonicalId": "r1:bathhouse:enchanted-forest:large:001",
+            "sourceVersion": "c06a877f56990a126387edb4966e4cea759c10e2b5f04d76b2351726f364fedc",
+            "origin": [
+              2692,
+              8,
+              -2631
+            ],
+            "turns": 0
+          }
+        ]
+      },
+      "physical": [
+        71,
+        71,
+        71
+      ],
+      "owners": {
+        "base": "a31bd26bc3327c536874deaf550b066f5ebeb060231e26398f39fc1d80024ae6",
+        "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+        "pack2": "2542cc1f34cdffc2de79398062e5a5f9f15499f644595e37684e2668189099e1",
+        "manual14": "70ad1fbf1ac72c1fad54bf9e5d6f74fa818a0064ef719cb458d0248f63f8ff05",
+        "pack5": "2172d3cf879c17ef3dd6d724c4577fec0a7866111ac1da45b5bdc1f2ecca2e8a",
+        "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+      }
+    },
+    "landmark": {
+      "id": "civ_3_-4_elderwillow-bath-sanctuary",
+      "kind": "institution",
+      "x": 2698.5,
+      "y": 9,
+      "z": -2614.5,
+      "label": "Elderwillow Three-Crown Bath Sanctuary"
+    },
+    "workdaySha256": "3e727640de23a3146fdf714e129677f8111aec2f4416efce8c9c172ef883fc02",
+    "ledgerSha256": "84df835221b6465df45bfcc8ef33b08616b9fe3e0f9a8e80d04a82b956c037d5"
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldPersisted": {
+    "exactOwners": true,
+    "exactLedger": true,
+    "exactInitialWorkday": true
+  },
+  "coldStance": {
+    "x": 2698.5,
+    "z": -2614.5,
+    "feet": 9.001601743,
+    "yaw": 3.141592653589793,
+    "seed": 167826651,
+    "creative": false,
+    "onGround": true
+  },
+  "error": "page.waitForFunction: Timeout 20000ms exceeded.",
+  "ok": false,
+  "failedWorker": {
+    "id": "civ:surface-v1:167826651:3:-4:elderwillow-bath-sanctuary:bath-attendant",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "attend-bathing-court",
+    "restored": true,
+    "actor": {
+      "id": "mob-2rx3vf-e",
+      "position": [
+        2699.4991422518947,
+        9,
+        -2614.5898585592195
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "actualFailureState": {
+    "dialogs": [
+      {
+        "label": "Trade at Saffroncup",
+        "open": false,
+        "text": ""
+      },
+      {
+        "label": null,
+        "open": false,
+        "text": ""
+      }
+    ],
+    "health": 100,
+    "status": "Move, look, mine and place · ☰ for help",
+    "pose": {
+      "x": 2698.5,
+      "z": -2614.5,
+      "feet": 9.001601743,
+      "yaw": 3.141592653589793,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "wallSeconds": 82.26814470000001
+}

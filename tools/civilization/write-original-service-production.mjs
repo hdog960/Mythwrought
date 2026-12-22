@@ -13,6 +13,8 @@ import { requirePrestigeHandback } from './prestige-site-handback.mjs';
 
 const handbackGuards = new WeakMap();
 const approvedAlphaRows = new WeakMap();
+const forestTownBathId='r1:bathhouse:enchanted-forest:large:001';
+const approvedForestTownBathRows=new WeakSet();
 const forestFiberBarnId='r1:farm-barn:enchanted-forest:large:001';
 const approvedForestFiberBarnRows=new WeakSet();
 const approvedResidenceRows=new WeakMap();
@@ -44,6 +46,8 @@ export async function openOriginalServiceProduction(directory, { builderHead, bu
 /** Authenticate the assembled catalog through the live reader and write a reproducible service packet. */
 export async function writeOriginalServiceProduction({ output, builderHead, builderTree, catalog, packet, geometry, entries, payloads,
   candidateReceiving, candidateOnly = false }) {
+  for(const entry of entries)if(entry.canonicalId===forestTownBathId&&!candidateOnly)
+    assert.ok(approvedForestTownBathRows.has(entry),'Elderwillow requires typed exact two-site Forest Town bath owner writer');
   for(const entry of entries)if(entry.canonicalId===forestFiberBarnId&&!candidateOnly)
     assert.ok(approvedForestFiberBarnRows.has(entry),'Briarhall requires the typed two-site Forest Town barn owner writer');
   for (const entry of entries) if (Object.hasOwn(entry, 'alphaSingleSitePolicySha256'))
@@ -232,8 +236,9 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       approvedTemperateGatehouseRows.add(row);
     }
     if(entry.role==='bath-attendant'){
-      const {verifyReviewedSnowBath}=await import('./reviewed-snow-bath-job.mjs');
-      const jobPins=await verifyReviewedSnowBath({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
+      const verifier=entry.canonicalId===forestTownBathId ? (await import('./reviewed-forest-town-bath-job.mjs')).verifyReviewedForestTownBath : (await import('./reviewed-snow-bath-job.mjs')).verifyReviewedSnowBath;
+      const jobPins=await verifier({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
+      if(entry.canonicalId===forestTownBathId)approvedForestTownBathRows.add(row);
       row.staffedJobEvidenceSha256=jobPins;
       row.functional="sha256:"+jobPins[0]+"#"+entry.canonicalId;
     }

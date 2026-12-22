@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261222-alpha-canopy-gate-tree-volume-dev-a';
-const ASSET_RELEASE='20261222-alpha-canopy-gate-tree-volume-dev-a';
+const CACHE_NAME=CACHE_PREFIX+'20261222-alpha-elderwillow-forest-town-dev-a';
+const ASSET_RELEASE='20261222-alpha-elderwillow-forest-town-dev-a';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/f832eecbb32a04eeaf92222c3199e81fb1a549216fb604740ec10385edd435a0.json.gz",
   "./src/civilization/frostward-temple.mjs",
@@ -853,6 +853,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/alpha-building-scope.mjs",
   "./assets/civilization/alpha-1515-scope.mjs",
   "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+  "./assets/civilization/ordinary-desert-production/services/c06a877f56990a126387edb4966e4cea759c10e2b5f04d76b2351726f364fedc.json.gz",
   "./assets/civilization/ordinary-desert-production/services/012edd5fbbda042dd59aa2451dccf2f231c4b4327cdebbc3b0880caaace6b4f1.json.gz",
   "./assets/civilization/ordinary-desert-production/services/f5654e160395cad937d5ff7e5d638368097dbe771819088442c9ad5a8ec43495.json.gz",
   "./assets/civilization/ordinary-desert-production/services/678c25a5478f09d3cc9aca928446dd7abfc16c994febaf94dcf2f0b17c031813.json.gz",
