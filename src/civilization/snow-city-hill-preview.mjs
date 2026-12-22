@@ -1,6 +1,6 @@
 import {BLOCK,collides,worldKey} from '../voxel.mjs';
 import {isCandidateGeologyMaterial} from '../living-underworld/protected-entrance-envelope.mjs';
-import {inspectTerrainPreparationCell,inspectSnowHillCutCell} from './terrain-preparation-protection.mjs';
+import {inspectSnowHillFillCell,inspectSnowHillCutCell} from './terrain-preparation-protection.mjs';
 import {generatedTreeClearanceView} from './prestige-generated-trees.mjs';
 import {readSettlementPlotBearing,settlementCellProtected} from './site-discovery.mjs';
 import {planPrestigeHillBrush} from './prestige-hill-brush.mjs';
@@ -37,7 +37,7 @@ export function prepareSnowCityHill(world,site,shape,view,{padY,beforeSha256,res
     },
     inspectFill(x,y,z){
       if(world.get(x,y,z)!==BLOCK.AIR&&clearedDetail?.get(worldKey(x,y,z))!==world.get(x,y,z))return 'protected';
-      const c=inspectTerrainPreparationCell(cutView,[x,y,z],'fill',{reservedAt});
+      const c=inspectSnowHillFillCell(cutView,[x,y,z],{reservedAt});
       return c.ok?'clear':protectedReasons.has(c.reason)?'protected':'unverified';
     },
   });
@@ -69,7 +69,7 @@ export function prepareSnowCityHill(world,site,shape,view,{padY,beforeSha256,res
       if(target+1-previous>1||target-top>10)break;
       const cells=[];
       for(let y=top+1;y<=target;y++){
-        const at=[x,y,z],c=inspectTerrainPreparationCell(rise,at,'fill',{reservedAt});
+        const at=[x,y,z],c=inspectSnowHillFillCell(rise,at,{reservedAt});
         if(!c.ok||world.get(...at)!==BLOCK.AIR){last={ok:false,reason:c.reason??'foreign-hill-tread',at:c.at??at};break;}
         cells.push({at,material:BLOCK.AIR,fill:y===target?272:278});
       }

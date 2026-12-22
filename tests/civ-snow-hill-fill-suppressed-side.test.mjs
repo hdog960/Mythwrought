@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {FourRegionWorld,fourRegionProfile} from '../src/manual-biomes/profile-world.mjs';
+import {Pack2LiveWorld} from '../src/pack2-world.mjs';
+import {mountSettlementConstruction} from '../src/civilization/settlement-materializer.mjs';
+import {inspectSnowHillFillCell,inspectTerrainPreparationCell} from '../src/civilization/terrain-preparation-protection.mjs';
+import {readSettlementPlotBearing} from '../src/civilization/site-discovery.mjs';
+import {isSuppressedForestGrove} from '../src/civilization/prestige-generated-trees.mjs';
+import {worldKey} from '../src/voxel.mjs';
+const seed=1417612859,target=[-352,6,1979],below=[-352,5,1979],side=[-352,6,1980],activeTree=[-365,8,1971];
+test('Snow hill can fill genuine AIR beside source-proven ordinary ground over absent legacy tree, without overwrites',()=>{
+ const base=new FourRegionWorld(seed,fourRegionProfile(seed,'mythwrought-world-ascension-v120')),world=new Pack2LiveWorld(base),m=new Map();
+ mountSettlementConstruction(world,{getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)},{includePack3:true,allowCompactPack1:true});
+ const no={reservedAt:()=>false},district=base.liveDistrictAt(side[0],side[2]),tree=district.trees.find(t=>t.cells.some(c=>c.slice(0,3).join()===side.join()));
+ assert.deepEqual(tree.origin,[-352,3,1980]);assert.equal(tree.cells.length,226);assert.equal(isSuppressedForestGrove(base,district,tree),true);
+ assert.deepEqual([world.get(...target),world.get(...below),world.get(...side),base.legacyBlockAt(...side)],[0,276,276,0]);
+ assert.equal(readSettlementPlotBearing(world,target[0],target[2],'snow').topY,5);
+ assert.equal(base.isWinningNaturalSnowHillCell(...side,276),true);assert.equal(base.isWinningNaturalSnowHillCell(...side,278),false);
+ const before=JSON.stringify(world.save());
+ assert.deepEqual(inspectSnowHillFillCell(world,target,no),{ok:true,material:0});
+ assert.equal(inspectTerrainPreparationCell(world,target,'fill',no).reason,'district-feature','generic fill keeps its existing scope');
+ assert.equal(inspectSnowHillFillCell(world,side,no).ok,false,'actual ground may not be overwritten');
+ assert.equal(inspectSnowHillFillCell(world,activeTree,no).ok,false,'active tree is not fill AIR');
+ const named=[district.court,district.rotunda,district.canopyGate,district.archwood,district.twinwood,district.fallenGiant].find(Boolean);assert(named);assert.equal(inspectSnowHillFillCell(world,named.cells[0].slice(0,3),no).ok,false,'named owner stays protected');
+ assert.equal(inspectSnowHillFillCell(world,target,{reservedAt:(...p)=>p.join()===side.join()}).reason,'reserved');
+ assert.equal(JSON.stringify(world.save()),before,'read-only source proof');
+ base.edits.set(worldKey(...side),276);assert.equal(inspectSnowHillFillCell(world,target,no).reason,'saved-edit');
+});

@@ -30,7 +30,7 @@ const ordinaryVegetation = new Map([
 
 export const settlementVegetationPair = (stem, bloom) => ordinaryVegetation.get(stem) === bloom && ordinaryVegetation.has(stem);
 
-function legacySourceAt(base, [x, y, z], action, allowOrdinaryCaveFill = false, naturalCaveStoneNeighbor = false, naturalSnowBelow = false, snowTreeCutNeighbor = false, snowHillCut = false) {
+function legacySourceAt(base, [x, y, z], action, allowOrdinaryCaveFill = false, naturalCaveStoneNeighbor = false, naturalSnowBelow = false, snowTreeCutNeighbor = false, snowHillCut = false, snowHillFillNeighbor = false) {
   const raw = baseBlock(x, y, z, base.seed);
   if (y >= LEGACY_WORLD_MIN_Y + 2 && raw === BLOCK.AIR && y < terrainHeight(x, z, base.seed) - 2 && !allowOrdinaryCaveFill)
     return 'generated-cave';
@@ -68,7 +68,8 @@ function legacySourceAt(base, [x, y, z], action, allowOrdinaryCaveFill = false, 
       settlementBiomeAt(x,z,base.seed) === 'snow' &&
       (base.naturalAndLandmarkBlock(x,y,z) === BLOCK.AIR || action === 'fill' && naturalSnowBelow &&
         base.isWinningNaturalSnowColumnBearing?.(x,y,z,base.naturalAndLandmarkBlock(x,y,z))===true ||
-        action === 'cut' && snowHillCut && base.isWinningNaturalSnowHillCell?.(x,y,z,base.naturalAndLandmarkBlock(x,y,z))===true) &&
+        (action === 'cut' && snowHillCut || action === 'fill' && snowHillFillNeighbor) &&
+        base.isWinningNaturalSnowHillCell?.(x,y,z,base.naturalAndLandmarkBlock(x,y,z))===true) &&
       district.caveMaterialAt?.(x,y,z,legacy) === BLOCK.AIR &&
       Array.isArray(district.trees)) {
     const here=([a,b,c])=>a===x&&b===y&&c===z;
@@ -142,7 +143,7 @@ function placedSourceAt(world, base, readers, at, reservedAt) {
   return null;
 }
 
-function protectedTerrainAt(world, base, at, action, allowOrdinaryCaveFill = false, naturalCaveStoneNeighbor = false, naturalSnowBelow = false, snowTreeCutNeighbor = false, snowHillCut = false) {
+function protectedTerrainAt(world, base, at, action, allowOrdinaryCaveFill = false, naturalCaveStoneNeighbor = false, naturalSnowBelow = false, snowTreeCutNeighbor = false, snowHillCut = false, snowHillFillNeighbor = false) {
   const [x, y, z] = at;
   if (base.authoredTerrain) {
     if (typeof base.authoredTerrain.get !== 'function') return 'unknown-authored-source';
@@ -158,7 +159,7 @@ function protectedTerrainAt(world, base, at, action, allowOrdinaryCaveFill = fal
   if (underworld) return 'underworld-route';
   if (base.environmentCaves.get(x, y, z) !== undefined) return 'authored-cave';
   if (settlementCellProtected(world, x, y, z)) return 'settlement-protection';
-  return legacySourceAt(base, at, action, allowOrdinaryCaveFill, naturalCaveStoneNeighbor, naturalSnowBelow, snowTreeCutNeighbor, snowHillCut);
+  return legacySourceAt(base, at, action, allowOrdinaryCaveFill, naturalCaveStoneNeighbor, naturalSnowBelow, snowTreeCutNeighbor, snowHillCut, snowHillFillNeighbor);
 }
 
 // A read-only height observation for an unused exterior notch. Never a
@@ -249,7 +250,13 @@ export function inspectSnowHillCutCell(world, at, options) {
   return inspectNaturalCell(world, at, 'cut', options, isOrdinarySolid, undefined, false, true);
 }
 
-function inspectNaturalCell(world, at, action, { reservedAt = null, knownEmptyOwners = [], allowOrdinaryCaveFill = false, naturalCaveStoneNeighbor = false, allowVerifiedCaveShelfAbove = false } = {}, canCut, grove, snowTreeCut = false, snowHillCut = false) {
+/** Only a Snow hill fill's non-target neighbors may be proven ordinary
+ * current Snow ground over absent legacy tree ownership. Fill itself is AIR. */
+export function inspectSnowHillFillCell(world, at, options) {
+  return inspectNaturalCell(world, at, 'fill', options, isOrdinarySolid, undefined, false, false, true);
+}
+
+function inspectNaturalCell(world, at, action, { reservedAt = null, knownEmptyOwners = [], allowOrdinaryCaveFill = false, naturalCaveStoneNeighbor = false, allowVerifiedCaveShelfAbove = false } = {}, canCut, grove, snowTreeCut = false, snowHillCut = false, snowHillFillNeighbor = false) {
   if (!validCell(at) || !['cut', 'fill'].includes(action) || reservedAt !== null && typeof reservedAt !== 'function' ||
       !Array.isArray(knownEmptyOwners)) return blocked('invalid-proposal', at);
   const base = world?.base ?? world;
@@ -269,7 +276,7 @@ function inspectNaturalCell(world, at, action, { reservedAt = null, knownEmptyOw
       const reason = placedSourceAt(world, base, readers, cell, reservedAt) ?? protectedTerrainAt(world, base, cell, action, allowOrdinaryCaveFill,
         naturalCaveStoneNeighbor===true&&(dy===-1||dy===0&&(dx!==0||dz!==0)||
           dy===1&&allowVerifiedCaveShelfAbove===true&&isPrestigeOrdinaryCaveStoneShelf(world,cell,{reservedAt,knownEmptyOwners})),
-        action==='fill'&&dy===-1, snowTreeCut&&action==='cut'&&Boolean(dx||dy||dz),snowHillCut&&action==='cut');
+        action==='fill'&&dy===-1, snowTreeCut&&action==='cut'&&Boolean(dx||dy||dz),snowHillCut&&action==='cut',snowHillFillNeighbor&&action==='fill'&&Boolean(dx||dy||dz));
       if (grove?.has(worldKey(...cell)) && action === 'fill' && reason === 'district-feature' &&
           world.get(...cell) === grove.get(worldKey(...cell))) {
         if (!dx && !dy && !dz) material = BLOCK.AIR;
