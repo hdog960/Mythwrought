@@ -24,9 +24,22 @@ async function exactTheaterBuild(){
 
 export function theaterAudience(blueprint){
  assert(blueprint.category==='theater'&&blueprint.features.includes('audience-area'));
- const matches=readOriginalTradeRouteTargets(blueprint).filter(t=>/^(?:spectators|spectator seats|north-audience)$/.test(t.name));
+ const matches=readOriginalTradeRouteTargets(blueprint).filter(t=>/^(?:spectators|spectator seats|north-audience|audience-center)$/.test(t.name));
  assert.equal(matches.length,1,'Expected one source-authored spectator area');
  return matches[0];
+}
+
+export function theaterSpectatorRouteEndpoints(blueprint){
+ const audience=theaterAudience(blueprint);
+ const doors=blueprint.openings.filter(o=>o.type==='entrance');
+ assert.equal(doors.length,1,'Expected one exact theater entrance');
+ const [door]=doors;
+ const from=[door.x,door.y,door.z+1],goal=[audience.x,audience.y,audience.z];
+ const cells=new Map(blueprint.voxels.map(v=>[[v.x,v.y,v.z].join(),v]));
+ for(const [x,y,z] of [from,goal]){
+  assert(cells.get([x,y-1,z].join())?.kind==='floor'&&!cells.has([x,y,z].join())&&!cells.has([x,y+1,z].join()),'No clear authored spectator route endpoint');
+ }
+ return {audience,from,goal};
 }
 
 export async function inspectOrdinaryPassiveTheaterSource(builder,request){
@@ -35,7 +48,7 @@ export async function inspectOrdinaryPassiveTheaterSource(builder,request){
  const handle=await openPendingTheater(builder,source);
  const input=theaterInputs(handle,source,site),{blueprint,placement}=input;
  assert.equal(placement.entrances.length,1,'This installed protocol currently covers one authored theater door');
- const audience=theaterAudience(blueprint);
+ const {audience}=theaterSpectatorRouteEndpoints(blueprint);
  const props=readPreparedInactiveTheaterFixtures(blueprint,source.sourceVersion)??[];
  assert(!blueprint.voxels.some(v=>v.operational||v.workingMechanics||v.commerce||v.job),
   'A functional authored fixture needs its role-specific receiver');

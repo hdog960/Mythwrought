@@ -23,7 +23,7 @@ import {checkTurnedStage,orientPrestigeOriginal,viewLighthouseSignal} from '../t
 import {prepareOrdinaryTheaterInstall} from './helpers/civ-ordinary-theater-install.mjs';
 import {openPendingTheater,theaterInputs} from '../tools/civilization/paired-theater-frontage.mjs';
 import {tradePlacementTransform} from '../src/civilization/trade-materializer.mjs';
-import {theaterAudience} from '../tools/civilization/ordinary-theater-admission-ticket.mjs';
+import {theaterSpectatorRouteEndpoints} from '../tools/civilization/ordinary-theater-admission-ticket.mjs';
 import {collides} from '../src/voxel.mjs';
 const [file,pairPin,requestFile,summaryFile,summaryPin,builder,manifestPin,out]=process.argv.slice(2);
 assert(out);
@@ -53,10 +53,7 @@ const mounted=await inspectSavedVillageStage(paving,world=>{
   assert.ok(walk?.forward.ok&&walk.reverse.ok);
   const road=data.route.slice(0,-1).map(([x,y,z])=>[x+.5,world.get(x,y-1,z)===71?pavedRoadPosition(world,x,y,z).feet:y,z+.5]);
   // Reach the real authored spectator area, not merely an empty cell beside the door.
-  const viewers=readOriginalTradeRouteTargets(original).find(row=>row.name==='north-audience');
-  assert(viewers,'no authored spectator area');
-  const door=input.placement.entrances[0].at;
-  const from=[door[0],door[1],door[2]+1], goal=[viewers.x,viewers.y,viewers.z];
+  const {from,goal}=theaterSpectatorRouteEndpoints(original);
   const key=at=>at.join(','), authoredFloor=new Set(original.voxels.filter(v=>v.kind==='floor').map(v=>key([v.x,v.y+1,v.z])));
   const center=([x,y,z])=>globalAt([x+.5,y,z+.5],0);
   const clear=at=>{const [x,y,z]=center(at);return authoredFloor.has(key(at))&&!collides(world,x,y,z)&&collides(world,x,y-.002,z);};
