@@ -90,7 +90,13 @@ function appendOnly(a,b,subject) {
       need(text.split(line).length===2,'service cache entry');
       text=text.replace(line,'');
     }
-    same(text,a.get(file).toString().replaceAll(old,next).replaceAll(a.version,b.version),'shared '+file);
+    const expected=a.get(file).toString().replaceAll(old,next).replaceAll(a.version,b.version);
+    // The stock staging release updates its fallback pointer to the exact just-replaced seal.
+    // Only that one constant may differ; all worker behavior and other bytes must remain identical.
+    const prior=expected.match(/const STAGE_PREVIOUS_VERSION='([0-9]{8}-v[0-9]+)';/);
+    if(file==='sw-nonblock-stage.js'&&prior&&text!==expected)
+      same(text,expected.replace(prior[0],"const STAGE_PREVIOUS_VERSION='"+a.version+"';"),'shared '+file);
+    else same(text,expected,'shared '+file);
   }
   return [...shell,...data,manifest,'recover.html',area+'decision.json','tests/creative-integration/g2b-input-safety.test.mjs'];
 }
@@ -154,6 +160,25 @@ function capturedReview(input,site,prefab,approvals,current,verifySite) {
   need(owner?.operator&&owner.session,'owner identity');same(JSON.parse(git('cat-file','blob',to.commit+':'+active)).active,owner,'owner mismatch');
   git('merge-base','--is-ancestor',from.commit,to.commit);
   const a=snapshot(from),b=snapshot(to),allowed=appendOnly(a,b,prefab.subject);allowed.push(...deployment(to.commit));
+  // The exact prior Boulderfall owner bridge was committed together with its unrelated catalog append.
+  // These four unsealed owner-only tools are not browser/runtime inputs. Keep all existing stock
+  // captured evidence, append-only, source/role, owner and independent verifier requirements.
+  if (from.commit==='e3683b178f64130e549cac57deab750a072a2057' &&
+      to.commit==='226022409ccbec23e8fe4420d8c8fdccbf8fe264' &&
+      prefab.subject.canonicalId==='r1:lighthouse:enchanted-forest:large:004' &&
+      prefab.subject.sourceVersion==='d228b347a329887337269b0ddde9d6d364095962f7ed576abdd3b2170862b98e' &&
+      prefab.subject.role==='passive-public-access' && site.scope.biome==='enchanted-forest' &&
+      site.scope.classification==='town' && site.scope.turns===1) {
+    const ownerOnly=['tools/civilization/production-qualification-receipts.mjs',
+      'tools/civilization/review-boulderfall-cross-build-owner.mjs',
+      'tools/civilization/reviewed-boulderfall-cross-build.mjs',
+      'tools/civilization/write-original-service-production.mjs'];
+    for(const path of ownerOnly){
+      need(!Object.hasOwn(a.assets,'./'+path)&&!Object.hasOwn(b.assets,'./'+path),'owner bridge runtime asset '+path);
+      need(read(path).equals(b.get(path)),'uncommitted owner bridge '+path);
+      allowed.push(path);
+    }
+  }
   for(const p of changed(from.commit,to.commit))need(allowed.includes(p),'shared change '+p);
   const extra=b.ledger.admissions.at(-1),payload=JSON.parse(gunzipSync(b.get(area+'services/'+extra.sourceVersion+'.json.gz')));
   need(payload.biome&&Array.isArray(extra.settlements),'unknown appended biome or class');

@@ -1,0 +1,332 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 598,
+    "columns": 4096,
+    "bearingRequests": 311718,
+    "supported": 198,
+    "scored": 160,
+    "checks": 2,
+    "waterColumns": 3547,
+    "refusals": {
+      "missing-dry-bearing": 390,
+      "no-straight-outlet": 10,
+      "incomplete-authored-cut": 3,
+      "protected-cut": 1
+    },
+    "forestTreeSurvey": {
+      "nativeProofs": 46,
+      "proofReuses": 178
+    },
+    "detour": {
+      "natural": 22,
+      "scored": 0,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 4706,
+    "coarseParcelSurvivors": 4703,
+    "rankMs": 8438,
+    "caveRepairColumns": 91,
+    "brushHintColumns": 0,
+    "exactCutRefusals": [
+      {
+        "at": [
+          -1926,
+          12,
+          -2568
+        ],
+        "contacts": 25,
+        "reason": "unknown-tree-provenance",
+        "sourceAt": [
+          -1926,
+          12,
+          -2568
+        ],
+        "material": 409
+      }
+    ],
+    "firstRefusal": {
+      "pose": {
+        "origin": [
+          -1927,
+          10,
+          -2574
+        ],
+        "turns": 1
+      },
+      "approach": [
+        [
+          -1894,
+          11,
+          -2558
+        ],
+        [
+          -1893,
+          11,
+          -2558
+        ],
+        [
+          -1892,
+          11,
+          -2558
+        ]
+      ],
+      "at": [
+        -1926,
+        12,
+        -2568
+      ],
+      "reason": "protected-cut",
+      "protection": "not-ordinary-solid"
+    },
+    "exactCutRepairs": 2,
+    "receiverMs": 7785
+  },
+  "planSha256": "a9c5e7c6330e05fa606b5a9625c179c91e14b314450ff210f0b166a25d24058e",
+  "pendingIntrinsic": {
+    "sha256": "1bf7ea237ab4ca20ee1643065ac6fcba2a65aa8a08fa55b9cb9871faf1b5f100",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "settlement": "town"
+  },
+  "pairSha256": "7ca607b83a4d65bad39d349a425365156bc2ee065767240661c62a7e78f9f86d",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:167826651:-3:-4",
+      "seed": 167826651,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+    "original": {
+      "canonicalId": "r1:lighthouse:enchanted-forest:large:004",
+      "sourceVersion": "d228b347a329887337269b0ddde9d6d364095962f7ed576abdd3b2170862b98e"
+    },
+    "pose": {
+      "origin": [
+        -1926,
+        10,
+        -2574
+      ],
+      "turns": 1
+    },
+    "road": {
+      "route": [
+        [
+          -1891,
+          11,
+          -2558
+        ],
+        [
+          -1890,
+          11,
+          -2558
+        ],
+        [
+          -1889,
+          11,
+          -2558
+        ],
+        [
+          -1888,
+          11,
+          -2558
+        ],
+        [
+          -1887,
+          11,
+          -2558
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            -1890,
+            10,
+            -2558
+          ],
+          "prior": 404,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        },
+        {
+          "at": [
+            -1889,
+            10,
+            -2558
+          ],
+          "prior": 404,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        },
+        {
+          "at": [
+            -1888,
+            10,
+            -2558
+          ],
+          "prior": 404,
+          "state": {
+            "id": 71,
+            "rotation": 1
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        -1893,
+        11,
+        -2558
+      ],
+      [
+        -1892,
+        11,
+        -2558
+      ],
+      [
+        -1891,
+        11,
+        -2558
+      ]
+    ],
+    "forestTreeContacts": [
+      [
+        -1901,
+        16,
+        -2566
+      ],
+      [
+        -1902,
+        16,
+        -2566
+      ],
+      [
+        -1903,
+        18,
+        -2566
+      ],
+      [
+        -1904,
+        16,
+        -2566
+      ],
+      [
+        -1905,
+        16,
+        -2566
+      ],
+      [
+        -1898,
+        12,
+        -2550
+      ],
+      [
+        -1897,
+        12,
+        -2549
+      ],
+      [
+        -1898,
+        19,
+        -2549
+      ],
+      [
+        -1899,
+        12,
+        -2549
+      ],
+      [
+        -1898,
+        12,
+        -2548
+      ],
+      [
+        -1917,
+        17,
+        -2565
+      ],
+      [
+        -1918,
+        17,
+        -2565
+      ],
+      [
+        -1919,
+        19,
+        -2565
+      ],
+      [
+        -1920,
+        17,
+        -2565
+      ],
+      [
+        -1921,
+        17,
+        -2565
+      ],
+      [
+        -1923,
+        16,
+        -2565
+      ],
+      [
+        -1924,
+        16,
+        -2565
+      ],
+      [
+        -1925,
+        18,
+        -2565
+      ],
+      [
+        -1922,
+        17,
+        -2557
+      ],
+      [
+        -1923,
+        17,
+        -2557
+      ],
+      [
+        -1924,
+        19,
+        -2557
+      ],
+      [
+        -1925,
+        17,
+        -2557
+      ],
+      [
+        -1921,
+        14,
+        -2534
+      ],
+      [
+        -1923,
+        17,
+        -2547
+      ]
+    ]
+  },
+  "inputSha256": "9264d6d831e202ca59e8c5263dca6bd9b6a8e2708344d9b3da86bc3e81e1a57d",
+  "beforeSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+  "source": {
+    "canonicalId": "r1:lighthouse:enchanted-forest:large:004",
+    "sourceVersion": "d228b347a329887337269b0ddde9d6d364095962f7ed576abdd3b2170862b98e",
+    "placementContractSha256": "0776c30ca404f6bdbd93a676eef39428b3c8e1514a243cc5320f37a2e97bb30b",
+    "turns": 1
+  },
+  "siteSha256": "f517d93b2e25a962d42beafdaf5b3a74168a2ec1e43b87085c9919ca9effcaab",
+  "sourceUnchanged": true,
+  "milliseconds": 33416,
+  "authority": "detached-only",
+  "admitted": false
+}

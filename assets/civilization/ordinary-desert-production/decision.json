@@ -2,33 +2,32 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 258,
+  "priorProductionVersions": 259,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r2:theater:mountain:small:01",
-      "sourceVersion": "76f6404a573d5defad4c5e9e4da690bd66f483b53afe858c412ad185c4fbbbbc",
+      "canonicalId": "r1:lighthouse:enchanted-forest:large:004",
+      "sourceVersion": "d228b347a329887337269b0ddde9d6d364095962f7ed576abdd3b2170862b98e",
       "role": "passive-public-access",
-      "placementContractSha256": "3293568b8922291d29da053a69903d4a9d97caf03cc23b7395b24739f3f5c9c0",
-      "prefabDependenciesSha256": "699e02a842d283493c45bd13ac22e1e1d968751de0aa1b48a303324d57a45c61",
-      "biome": "mountain",
+      "placementContractSha256": "0776c30ca404f6bdbd93a676eef39428b3c8e1514a243cc5320f37a2e97bb30b",
+      "prefabDependenciesSha256": "aa74849083d22e79fc6a844f45b255cd61fed154f64bd29b56a5131217943d30",
+      "biome": "enchanted-forest",
       "classes": [
-        "village"
+        "town"
       ],
       "source": {
-        "path": "src/building-pool/roadmap-2b/m1-cliff-and-festival.mjs",
-        "blob": "9797e29905072171b5408f8a80940e4c98a4c99d"
+        "path": "src/building-pool/unified/regional-lighthouses.mjs",
+        "blob": "16dbc905489447c3e06bbb85330e0660ed60b79c"
       },
-      "native": "sha256:4ec29d1dd798fd44223a02b7ea21c9967e8361bc04eb81f1606a49f7c841e7c6#r2:theater:mountain:small:01",
-      "originalVisual": "sha256:4ec29d1dd798fd44223a02b7ea21c9967e8361bc04eb81f1606a49f7c841e7c6#r2:theater:mountain:small:01",
-      "functional": "sha256:2e635feb7f5330ffff52130ca52eec10930262338899f7c43c27b52bc71eea5f#r2:theater:mountain:small:01",
-      "placementReceipt": "sha256:0f169c0ee4d6e0adf775e1bdd19d07e3ddfd247c8d10bd64c212b02dee100288#r2:theater:mountain:small:01",
-      "prefabQualificationReceiptSha256": "9d02b7d0ac8bb50dac348b035b234001f8a56b445649a75fc2b3ecc7d26475cf",
+      "native": "sha256:a5071d1e166e2a282521dec59c67585bdd39025e110a05675fb9ff8e37ea6f3e#r1:lighthouse:enchanted-forest:large:004",
+      "originalVisual": "sha256:a5071d1e166e2a282521dec59c67585bdd39025e110a05675fb9ff8e37ea6f3e#r1:lighthouse:enchanted-forest:large:004",
+      "functional": "sha256:44c2005e4d60883c9851e42c25af3ac48cb4f712ffedcbe0189d4dd39ac47390#r1:lighthouse:enchanted-forest:large:004",
+      "placementReceipt": "sha256:eda12523a90278092cd0fe8e3d8aa45328506adb66ca747cc84745db3844776c#r1:lighthouse:enchanted-forest:large:004",
+      "prefabQualificationReceiptSha256": "50ffa647f5b6bdfabdf1b048edb2a50c9d8c51fb7a0d33235c6cb4c015e5c9eb",
       "siteQualificationReceiptsSha256": [
-        "0f169c0ee4d6e0adf775e1bdd19d07e3ddfd247c8d10bd64c212b02dee100288",
-        "5d9cb6b3e6c6a802b4f0288a232500110db42e561079cfe6dd7e6fbe3fcce4fc"
-      ],
-      "reviewedCrossBuildSha256": "4b67551e0fc0a5200ae5ac5f3c14a9c38d8f5bb8f6f857b28e07fa151ba8f959"
+        "eda12523a90278092cd0fe8e3d8aa45328506adb66ca747cc84745db3844776c",
+        "84ee183617ae32b3061d60a6a9a5441219bbaf7c0f6fec9d3aee8b9605c1fc8c"
+      ]
     }
   ]
 }

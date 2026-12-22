@@ -1,0 +1,3 @@
+Briarwatch Twin Gallery Beacon - two independent ordinary Forest Town sites (Rowancross and Glimmerway).
+Both genuine rotated placement and stock installed paths, stairs, beacon access, normal Settings Save and independent cold reopening verified under frozen v1562005. Source-bound first native evidence retains the original earlier seal. Current v1562006 handback verified unchanged including stock tree ownership and site-specific projection after a disjoint Mountain Village admission.
+The root owner accepted exact captured review pins and the stock writer admitted exactly one new passive Town source; no runtime settlement generation claim or signal-worker role is implied. Original historical receipts and proofs are retained without repinning.
