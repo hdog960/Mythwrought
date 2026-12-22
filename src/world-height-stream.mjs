@@ -129,6 +129,17 @@ export function planHeightStream(world,player,legacy,surfaceCandidates){
   if(surfaceCandidates.every(c=>keys.has(c.key)))surfaceCandidates.length=0;
  }
  for(const c of ground)insert(c);
+ // A dense authored structure can require one more ground section even after
+ // the roof-aware shortlist. Keep the near-body terrain and every prior owner;
+ // only add a bounded actual authored ground/roof pair, never natural extras.
+ if(moreSurfaceOwners&&active===0&&chosen.length===25){
+  const occupied=constructionAtSurface(world);
+  if(occupied)for(const c of ground){
+   if(chosen.length>=28)break;
+   const k=runtimeMeshKey(c.cx,c.cz,0),above=runtimeMeshKey(c.cx,c.cz,1);
+   if(!keys.has(k)&&occupied(c)&&keys.has(above)&&upperOccupancy(world,above,{natural:false})){chosen.push(c);keys.add(k);}
+  }
+ }
  return chosen;
 }
 
@@ -150,3 +161,4 @@ export function surfaceTurnExchange(candidates,planes,player,chunks){
  }
  return null;
 }
+

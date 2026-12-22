@@ -38,3 +38,14 @@ test('resolved Pack 5 fixture does not suppress authored outer ground coverage',
  const fallback=planHeightStream({...world,pack5Layer:{count:()=>1}},player,legacy).map(c=>runtimeMeshKey(c.cx,c.cz,c.section));
  assert(!fallback.includes('70,-20')&&!fallback.includes('72,-20'));
 });
+// Genuine Meadowacre Starfield owner topology: eleven upper owners, twelve ground owners, and three natural near-body sections.
+test('surface authored ground can retain one extra region without evicting nearby natural ground',()=>{
+ const player={x:-4240.5,feet:7,z:1104.5},legacy=chunkWindow(player.x,player.z,2).map(c=>({...c,section:0}));
+ const columns=Array.from({length:4},(_,i)=>-267+i).flatMap(x=>[69,70,71].map(z=>`${x},${z}`));
+ const roofs=new Set(columns.filter(k=>k!=='-267,69').map(k=>'sky:'+k+',0'));
+ const edits=new Map(columns.map(k=>{const [x,z]=k.split(',').map(Number);return [[x*16,9,z*16].join(','),3]}));
+ edits.upperOccupied=k=>roofs.has(k);
+ const world={get(){throw Error('no voxel scans');},edits,pack2Cells:new Map(),pack3Runtime:{entries:()=>[]},manual14Layer:{entriesInSection:()=>[]},pack5Layer:{count:()=>0,list:()=>[]}};
+ const selected=planHeightStream(world,player,legacy),keys=new Set(selected.map(c=>runtimeMeshKey(c.cx,c.cz,c.section)));
+ assert.equal(selected.length,26);for(const k of [...columns,...roofs,'-266,68','-267,68','-265,68'])assert(keys.has(k),k);
+});
