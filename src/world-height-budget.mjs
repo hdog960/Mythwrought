@@ -10,6 +10,7 @@ import {MAX_INDEXED_TERRAIN_VERTICES} from './indexed-terrain-geometry.mjs';
 export {UPPER_SECTION_BYTES,UpperTerrainBudgetExceeded};
 export const UPPER_STAGE_BYTES=SKY_MESH_MAX_STAGED_BYTES;
 export const UPPER_GPU_OWNERS=8;
+export const SURFACE_CONSTRUCTION_GPU_OWNERS=12;
 export const UPPER_RESIDENT_BYTES=UPPER_GPU_OWNERS*UPPER_SECTION_BYTES;
 export const terrainGpuChunkBytes=c=>(c.count+c.waterCount)*SKY_MESH_VERTEX_BYTES+
  ((c.indexCount??0)+(c.waterIndexCount??0))*Uint16Array.BYTES_PER_ELEMENT+(c.packedOpaque?.bytes??0)+(c.instancedRoof?.bytes??0)+(c.styledOpaque?.bytes??0);
@@ -54,7 +55,8 @@ export function validateUpperSectionGeometry(vertices,water,indices,packedOpaque
 }
 // Validate BEFORE any GPU allocation. Replacement peak retains all old
 // buffers plus new staging bytes until atomic publication.
-export function admitUpperGpuBatch(chunks,batch){
+export function admitUpperGpuBatch(chunks,batch,ownerCapacity=UPPER_GPU_OWNERS){
+ if(!Number.isInteger(ownerCapacity)||ownerCapacity<UPPER_GPU_OWNERS||ownerCapacity>SURFACE_CONSTRUCTION_GPU_OWNERS)throw Error('Invalid upper owner capacity');
  let {bytes,owners}=upperGpuStats(chunks),staged=0;
  const seen=new Set();
  for(const item of batch){
@@ -65,7 +67,7 @@ export function admitUpperGpuBatch(chunks,batch){
   const old=chunks.get(item.key),prior=old?terrainGpuChunkBytes(old):0;
   staged+=n;bytes+=n-prior;owners+=Number(n>0)-Number(prior>0);
  }
- if(staged>UPPER_STAGE_BYTES||bytes>UPPER_RESIDENT_BYTES||owners>UPPER_GPU_OWNERS)
+ if(staged>UPPER_STAGE_BYTES||bytes>ownerCapacity*UPPER_SECTION_BYTES||owners>ownerCapacity)
   throw Error('Upper aggregate GPU budget exceeded');
  return {bytes,owners,staged,peak:upperGpuStats(chunks).bytes+staged};
 }

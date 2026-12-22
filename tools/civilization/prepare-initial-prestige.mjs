@@ -111,7 +111,7 @@ const { catalog: archive } = direct ? {catalog:null} : await openReviewedBounded
 // A bounded pack for another class authenticates geometry only. Independently derive
 // the candidate contract from frozen Builder input, as in audit-hearth-clearing-village.
 // The single-row planner is local to this detached run and can never schedule a plot.
-let lighthouse;
+let lighthouse,pendingFixtureOverrides=[];
 async function pendingSource() {
   const {canonicalId:id,sourceVersion:version,placementContractSha256:contractPin} = source;
   const base = stock.catalog.get(id), prior = archive?.get(id);
@@ -135,9 +135,16 @@ async function pendingSource() {
     reportBytes:await readFile(intrinsic),reportSha256:intrinsicPin,
     request:{canonicalId:id,sourceVersion:version,placementContractSha256:contractPin,turns:0,mode:'--selected-hearth-services'}});
   assert.equal(evidence.decision,'reuse',JSON.stringify(evidence.reasons));
-  assert.deepEqual(evidence.row.fixtureOverrides,[]);
+  assert(Array.isArray(evidence.row.fixtureOverrides));
   const {blueprint} = await readPinnedBlueprint(frozen.inherited,original);
   assert.equal(sha(JSON.stringify(blueprint)),version);
+  for(const item of evidence.row.fixtureOverrides){
+    assert(Array.isArray(item)&&item.length===2&&Number.isSafeInteger(item[0]));
+    const [i,patch]=item,cell=blueprint.placements[i];
+    assert(cell?.asset==="pack5:080"&&cell.occupancy?.kind==="unresolved"&&cell.variant===undefined);
+    assert.deepEqual(patch,{variant:"hearth-running-bond"});
+  }
+  pendingFixtureOverrides=structuredClone(evidence.row.fixtureOverrides);
   if (direct) {
     assert.equal(blueprint.id,id);
     const payload = gunzipSync(await readFile(join(intrinsic+'.geometry',version+'.json.gz')));
@@ -182,7 +189,7 @@ const result = await planInitialPrestigeFrontage({world, storage, site, siteSha2
       assert.deepEqual(blueprint,lighthouse.mounted.original);
       return structuredClone(lighthouse.mounted);
     }
-    return buildReviewedHearthOverlay(blueprint, source.sourceVersion, {}, buildHearthsDoorSuccessor);
+    return buildReviewedHearthOverlay(blueprint, source.sourceVersion, {fixtureOverlays:{[source.canonicalId]:{sourceVersion:source.sourceVersion,overrides:pendingFixtureOverrides}}}, buildHearthsDoorSuccessor);
   }});
 assert.deepEqual(readVillagePlacementSave(storage,seed,{includePack3:true}), before);
 const { pair, ordinary, ...summary } = result;

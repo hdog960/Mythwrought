@@ -54,7 +54,7 @@ import {enableOrdinarySettlementSlot, readOrdinarySettlementIndex, describeOrdin
   storeOrdinarySettlementLocation, verifyOrdinarySettlementLocation, recoverOrdinarySettlementPlacement} from './civilization/ordinary-settlement-index.mjs';
 import {PHYSICAL_MAX_Y,runtimeSectionForY,runtimeSectionBounds,runtimeMeshKey,runtimeEditSections,physicalBodyRegions,upperOccupancyRevision,upperOccupancy} from './world-height.mjs';
 import {planHeightStream,surfaceTurnExchange} from './world-height-stream.mjs';
-import {UPPER_SECTION_BYTES,UPPER_STAGE_BYTES,admitUpperGpuBatch,upperGpuStats,validateUpperSectionGeometry,createUpperBatchBuilder,terrainGpuChunkBytes} from './world-height-budget.mjs';
+import {UPPER_GPU_OWNERS,SURFACE_CONSTRUCTION_GPU_OWNERS,UPPER_SECTION_BYTES,UPPER_STAGE_BYTES,admitUpperGpuBatch,upperGpuStats,validateUpperSectionGeometry,createUpperBatchBuilder,terrainGpuChunkBytes} from './world-height-budget.mjs';
 import {DEFAULT_WORLD_SEED,SELECTED_SEED_KEY,LEGACY_WORLD_KEY,worldSeedFromText,worldSlotKey} from './seeds.mjs';
 import {SKY_VERTEX_SHADER,SKY_FRAGMENT_SHADER,refineTwilightShader} from './sky.mjs';
 import {sampleSkyAtmosphere,projectSunToScreen} from './sky-atmosphere.mjs';
@@ -1163,6 +1163,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const targetInfo=document.getElementById('targetInfo');
   let lastTargetText='',dungeonGatePrompt='',puzzleCluePrompt='';
   const chunks=new Map(),pending=new Map();
+  let upperOwnerCapacity=UPPER_GPU_OWNERS;
+  const effectiveUpperOwnerCapacity=()=>Math.max(upperOwnerCapacity,Math.min(SURFACE_CONSTRUCTION_GPU_OWNERS,upperGpuStats(chunks).owners));
   // Cave-only outer-ring opaque meshes, never scheduled in normal save profiles.
   // Keep accepted M5/legacy module graph free of cave-only imports.
   const caveFarGpu=createCaveFarWallGpu(gl);
@@ -4519,7 +4521,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           if(chunks.has(key))continue;
           const mesh=meshPlayableChunk(cx,cz,section),water=meshPlayableWater(cx,cz,section,mesh);
           if(mesh.packedOpaque||mesh.indexedManual14||mesh.indexedUpperFittings){
-            const admission=admitUpperGpuBatch(chunks,[{key,section,...mesh,water}]);
+            const admission=admitUpperGpuBatch(chunks,[{key,section,...mesh,water}],effectiveUpperOwnerCapacity());
             nearbyIslandTerrain.fit(admission.bytes);
           }
           const staged=uploadPack2Chunk(mesh,water,section);
@@ -5384,7 +5386,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   function publishEditedChunkBatch(batch){return traceMeasure?traceMeasure('gpuBatchPublish',()=>publishEditedChunkBatchOriginal(batch)):publishEditedChunkBatchOriginal(batch);}
   function publishEditedChunkBatchOriginal(batch){
     if(gl.isContextLost())throw Error('Graphics context lost before edit mesh staging');
-    const admission=admitUpperGpuBatch(chunks,batch);
+    const admission=admitUpperGpuBatch(chunks,batch,effectiveUpperOwnerCapacity());
     nearbyIslandTerrain.fit(admission.bytes);
     const owner=world;
     const originals=batch.map(item=>chunks.get(item.key));
@@ -6107,6 +6109,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       surfaceCandidates.length=0;
       const basePlan=planHeightStream(world,player,legacy,surfaceCandidates);
       const desired=bufferedSky?planVeilreachFlightStream(world,player,basePlan,bodyKeys,lookahead,chunks,islandRangeProbes):basePlan;
+      upperOwnerCapacity=bufferedSky?UPPER_GPU_OWNERS:Math.max(UPPER_GPU_OWNERS,Math.min(SURFACE_CONSTRUCTION_GPU_OWNERS,desired.filter(c=>c.section>0&&c.occupied).length));
       wanted=new Set(desired.map(c=>runtimeMeshKey(c.cx,c.cz,c.section)));
       gpuRetry.keepOnly(wanted);
       // Keep only the immediate bounded vertical section neighborhood.
@@ -6163,7 +6166,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             data.vertices.byteLength+transparentStreamBytes(water)+(data.indices?.byteLength??0)}):[];
         const finalResidents=retiring.length?new Map(chunks):chunks;
         for(const key of retiring)finalResidents.delete(key);
-        const admission=admitUpperGpuBatch(finalResidents,[{key:k,section,...data,water}]);
+        const admission=admitUpperGpuBatch(finalResidents,[{key:k,section,...data,water}],effectiveUpperOwnerCapacity());
         const buffers=uploadPack2Chunk(data,water,section);
         if(gl.isContextLost())throw Error('Context lost before chunk publication');
         if(bufferedSky){

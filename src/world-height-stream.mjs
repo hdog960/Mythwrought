@@ -1,7 +1,7 @@
 // Renderer-owned bounded selection. No voxel reads or GPU allocation.
 import {runtimeSectionForY,runtimeMeshKey,runtimeSectionBounds,upperOccupancy,UPPER_SECTION_COUNT,physicalBodyRegions} from './world-height.mjs';
 import {veilreachOutsideSideFrustum as outside} from './veilreach/native-volume-frustum.mjs';
-import {UPPER_GPU_OWNERS} from './world-height-budget.mjs';
+import {UPPER_GPU_OWNERS,SURFACE_CONSTRUCTION_GPU_OWNERS} from './world-height-budget.mjs';
 import {isWorldAscensionGenerator} from './environment-ground.mjs';
 import {limitCompositionDepthWindow} from './world-ascension/depth-residency.mjs';
 import {createMobSourceRevision} from './mobs/source-edit-epoch.mjs';
@@ -63,10 +63,17 @@ export function planHeightStream(world,player,legacy,surfaceCandidates){
  }
  if(!upper.length)return legacy;
  upper.sort((a,b)=>Number(b.required)-Number(a.required)||a.score-b.score||a.section-b.section||a.cz-b.cz||a.cx-b.cx);
+ // At surface height, retain authored roofs and the terrain competing with them.
+ // Preserve the original cap unless the ordinary shortlist actually drops authored construction.
+ const isAuthored=c=>c.occupied&&upperOccupancy(world,runtimeMeshKey(c.cx,c.cz,c.section),{natural:false});
+ const occupiedUpper=upper.filter(c=>c.occupied);
+ const moreSurfaceOwners=active===0&&!near&&!natural&&occupiedUpper.slice(UPPER_GPU_OWNERS).some(isAuthored);
+ const upperCapacity=moreSurfaceOwners?Math.min(SURFACE_CONSTRUCTION_GPU_OWNERS,occupiedUpper.length):UPPER_GPU_OWNERS;
+ if(moreSurfaceOwners)upper.sort((a,b)=>Number(b.required)-Number(a.required)||Number(isAuthored(b))-Number(isAuthored(a))||a.score-b.score||a.section-b.section||a.cz-b.cz||a.cx-b.cx);
  const chosen=[],keys=new Set();let occupiedCount=0;
  const insert=c=>{
   const k=runtimeMeshKey(c.cx,c.cz,c.section);
-  if(chosen.length>=25||keys.has(k)||c.section>0&&c.occupied&&occupiedCount>=UPPER_GPU_OWNERS)return;
+  if(chosen.length>=25||keys.has(k)||c.section>0&&c.occupied&&occupiedCount>=upperCapacity)return;
   chosen.push(c);keys.add(k);if(c.section>0&&c.occupied)occupiedCount++;
  };
  for(const c of upper.filter(c=>c.required))insert(c);
@@ -101,7 +108,7 @@ export function planHeightStream(world,player,legacy,surfaceCandidates){
  }
  // Retain only the existing near-first shortlist at an overflowing surface.
  // A camera turn must not rerun terrain discovery or reorder the ground/body window.
- if(surfaceCandidates&&!natural&&occupiedCount===UPPER_GPU_OWNERS){
+ if(surfaceCandidates&&!natural&&occupiedCount===upperCapacity){
   for(const c of upper){
    if(c.section!==1||c.required||!c.occupied)continue;
    const key=runtimeMeshKey(c.cx,c.cz,c.section);
