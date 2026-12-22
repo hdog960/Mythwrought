@@ -169,17 +169,19 @@ export function planGeneratedTreeClearance(world, { probes, reservedAt, maxTrees
     }
   }
   const trees=[...chosen.values()].sort((a,b)=>treeKey(a)<treeKey(b)?-1:treeKey(a)>treeKey(b)?1:0),keys=new Map();
+  const group=typeof reservedAt.generatedTreeCell==='function'?[...ownersByCell.values()].map(c=>c.at):null;
   for(const [key,{at,claims:cellClaims}] of ownersByCell){
     const [x,y,z]=at;
     if(source.base.edits.has(key)||world.edits instanceof Map&&world.edits!==source.base.edits&&world.edits.has(key))return refuse('edited-generated-tree',at);
     if(world.getPack2State?.(...at))return refuse('pack2-generated-tree',at);
     if(settlementCellProtected(world,...at))return refuse('protected-generated-tree',at);
-    if(reservedAt(...at)!==false)return refuse('reserved-generated-tree',at);
     if(districtClaims(source.base,at))return refuse('district-feature-tree',at);
     const material=world.get(...at);
     const sourceMaterial=c=>c.material===material&&c.tree.live(...at)===material&&
       (treeMaterial(material,biome)||[BLOCK.CRYSTAL,G.gneiss].includes(material)&&decorativeCanopy(c.tree));
     if(source.base.naturalAndLandmarkBlock(...at)!==material||!cellClaims.some(sourceMaterial))return refuse('changed-generated-tree',at);
+    const reserved=group?reservedAt.generatedTreeCell(world,at,group):reservedAt(...at);
+    if(reserved!==false)return refuse('reserved-generated-tree',at);
     keys.set(key,{at,material});
   }
   if (keys.size > maxCells) return refuse('tree-clearance-budget');

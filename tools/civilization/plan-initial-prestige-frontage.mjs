@@ -1,3 +1,4 @@
+import {attachCanopyGateTreeReservation} from './prestige-canopy-gate-tree-volume.mjs';
 import {discoverTemperateTheaterTreeContacts} from './nominate-temperate-theater-tree-contacts.mjs';
 import {isGeneratedTreeCutRetryReason,planExactGeneratedTreeCutRetry} from './plan-exact-generated-tree-cut-retry.mjs';
 import {planExactForestFillRetry} from './plan-exact-forest-fill-retry.mjs';
@@ -78,9 +79,10 @@ function suppressedGrove(world, district, tree) {
 }
 
 // Cheap conservative rejection only. A claimed district column cannot be a shortcut through an unseen crown.
-export function claimedColumns(base, x0, z0, x1, z1, world, owners, released, forest=false) {
+export function claimedColumns(base, x0, z0, x1, z1, world, owners, released, forest=false, claimRecords) {
   const districts = new Set(), blocked = new Set();
-  const claim = (x,z,why) => { const k=key(x,z); blocked.add(k); if (owners && owners.get(k)!=='landmark') owners.set(k,why); };
+  const claim = (x,z,why,record) => { const k=key(x,z); blocked.add(k); if (owners && owners.get(k)!=='landmark') owners.set(k,why);
+    if(claimRecords){const rows=claimRecords.get(k)??[];if(!rows.some(r=>r.kind===record.kind&&r.plan===record.plan))rows.push(record);claimRecords.set(k,rows);} };
   for (let z = z0; z <= z1; z++) for (let x = x0; x <= x1; x++) districts.add(base.liveDistrictAt(x,z));
   for (const district of districts) {
     if (!Array.isArray(district?.trees)) return null;
@@ -90,11 +92,12 @@ export function claimedColumns(base, x0, z0, x1, z1, world, owners, released, fo
       if (forest && world?.base===base && isSuppressedForestGrove(base,district,tree)) continue;
       if (world && world.base===base && tree.cells.some(([a,,b])=>a>=x0&&a<=x1&&b>=z0&&b<=z1) &&
           suppressedGrove(world,district,tree)) continue;
-      for (const [x,,z] of tree.cells) claim(x,z,'district-tree');
+      for (const [x,,z] of tree.cells) claim(x,z,'district-tree',{kind:'district-tree',plan:tree});
     }
-    for (const plan of landmarks.map(k => district[k]).filter(Boolean)) {
+    for (const kind of landmarks) {
+      const plan=district[kind];if(!plan)continue;
       if (!Array.isArray(plan.cells)) return null;
-      for (const [x,,z] of plan.cells) claim(x,z,'landmark');
+      for (const [x,,z] of plan.cells) claim(x,z,'landmark',{kind,plan});
     }
   }
   // The older voxel landmark layer is distinct from district courts and trees.
@@ -104,7 +107,7 @@ export function claimedColumns(base, x0, z0, x1, z1, world, owners, released, fo
     const shape=voxelLandmarksForChunk(cx,cz,base.seed,{heightAt:terrainHeight,baseAt:baseBlock,maxY:WORLD_MAX_Y,
       grass:BLOCK.GRASS,air:BLOCK.AIR,stone:BLOCK.STONE,wood:BLOCK.WOOD,crystal:BLOCK.CRYSTAL,ore:BLOCK.ORE});
     for(const [cell,id] of shape.blocks){const [x,y,z]=cell.split(',').map(Number);if(x<x0||x>x1||z<z0||z>z1)continue;
-      if(base.legacyBlockAt(x,y,z)===id&&base.naturalAndLandmarkBlock(x,y,z)===id)claim(x,z,'landmark');}
+      if(base.legacyBlockAt(x,y,z)===id&&base.naturalAndLandmarkBlock(x,y,z)===id)claim(x,z,'landmark',{kind:'legacy-landmark'});}
   }
   return blocked;
 }
@@ -219,7 +222,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       !current() || hash(site) !== siteSha256 || hash(contract) !== placementContractSha256) return refuse('changed-source-or-before');
   const s = contract.setbacks;
   const wet = new Map();
-  let claimed;
+  let claimed;const treeClaimRecords=new Map();
   function inside(x,z) { return settlementRegionContains(regionX,regionZ,x,z) && settlementBiomeAt(x,z,seed) === site.biome; }
   if (theater) {
     // Explicit whole trees only. Their own claims are released; other trees and landmarks on the same columns stay.
@@ -284,7 +287,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     return refuse('occupied-recess');
   const x0 = cx-Math.floor(w/2), z0 = cz-Math.floor(d/2), pad = radius+s;
   const desertWorld=site.biome==='desert'?world:undefined;
-  claimed = claimedColumns(world.base,x0-pad+Math.min(0,7*ox),z0-pad+Math.min(0,7*oz),x0+w+pad+Math.max(0,7*ox),z0+d+pad+Math.max(0,7*oz),site.biome==='enchanted-forest'?world:desertWorld,undefined,undefined,site.biome==='enchanted-forest');
+  claimed = claimedColumns(world.base,x0-pad+Math.min(0,7*ox),z0-pad+Math.min(0,7*oz),x0+w+pad+Math.max(0,7*ox),z0+d+pad+Math.max(0,7*oz),site.biome==='enchanted-forest'?world:desertWorld,undefined,undefined,site.biome==='enchanted-forest',site.biome==='enchanted-forest'?treeClaimRecords:undefined);
   if (!claimed) return refuse('unknown-district');
   // Candidate reservations only add protections; generated owners and water remain stock checks.
   if(town)addHeldForestTownReservations(claimed,town.heldLots);
@@ -333,13 +336,18 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     return wet.get(k);
   }
   function reservedAt(x,y,z) { return reservedTerrainAt(x,y,z,false); }
-  function reservedTerrainAt(x,y,z,roadOnly) {
-    if (!(roadOnly ? settlementRegionContains(regionX,regionZ,x,z) : inside(x,z)) || claimed.has(key(x,z)) || world.edits.has(worldKey(x,y,z)) ||
+  function reservedTerrainAt(x,y,z,roadOnly,treeGateException=false) {
+    if (!(roadOnly ? settlementRegionContains(regionX,regionZ,x,z) : inside(x,z)) || claimed.has(key(x,z))&&!treeGateException || world.edits.has(worldKey(x,y,z)) ||
         world.base.edits.has(worldKey(x,y,z)) ||
         world.getPack2State(x,y,z)!==null || settlementCellProtected(world,x,y,z)) return true;
     for(let i=x-1;i<=x+1;i++) for(let j=z-1;j<=z+1;j++) if(water(i,j)) return true;
     return false;
   }
+  // Only stock whole-generated-tree clearance invokes this scoped callback.
+  // Keep the original coarse mask for every lot, terrain cut, foundation and road.
+  if(site.biome==='enchanted-forest')attachCanopyGateTreeReservation(reservedAt,{claimed,claimRecords:treeClaimRecords,
+    heldAt:(x,y,z)=>Boolean(town?.heldLots.some(([a,b,c,d])=>x>=a&&x<c&&z>=b&&z<d)),
+    reservedExceptClaim:(x,y,z)=>reservedTerrainAt(x,y,z,false,true)});
   function clear(x,z,blocked) {
     for(let j=z-s;j<z+d+s;j++) for(let i=x-s;i<x+w+s;i++) if(blocked(i,j)) return false;
     return true;
