@@ -122,7 +122,7 @@ export function dispatch(candidate,out,{rankOnly=false,builder,report,reportSha2
 // once, before expensive scanning, not once for each unrelated terrain candidate.
 export async function readyBankIntrinsic(candidate,out,builder,report,reportSha256,{run=spawnSync,log=()=>{}}={}){
   const request={canonicalId:candidate.canonicalId,sourceVersion:candidate.sourceVersion,
-    placementContractSha256:candidate.placementContractSha256,turns:0,
+    placementContractSha256:candidate.placementContractSha256,turns:candidate.turns??0,
     mode:candidate.canonicalId.startsWith('r1:house:')?'--selected-houses':'--selected-hearth-services'};
   const identity=await builderIdentity(builder);
   const assess=async(file,pin)=>assessIntrinsicReuse({root,reportBytes:readFileSync(file),reportSha256:pin,

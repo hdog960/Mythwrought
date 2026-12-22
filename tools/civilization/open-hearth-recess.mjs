@@ -33,13 +33,13 @@ export function isOpenRecess(blueprint) {
     ['floor','foundation'].includes(p.role)&&p.occupancy?.kind==='full-cell'));
 }
 
-export function openRecessPlacement(blueprint,sourceVersion,createPlacementContract) {
+export function openRecessPlacement(blueprint,sourceVersion,createPlacementContract,turns=0) {
   if(!isOpenRecess(blueprint))throw Error('unverified open recess');
   const {width,height,depth}=blueprint.footprint;
   const foundations=blueprint.placements.filter(p=>p.role==='foundation').map(({at:[x,,z]})=>[x,z]);
   const {at}=blueprint.portals.find(p=>p.from==='outside');
   return createPlacementContract({canonicalId:blueprint.id,sourceVersion,dimensions:[width,height,depth],
-    foundations,orientations:[0],surfaceKinds:[blueprint.biome==='enchanted-forest'?'enchanted':blueprint.biome],
+    foundations,orientations:[turns],surfaceKinds:[blueprint.biome==='enchanted-forest'?'enchanted':blueprint.biome],
     entrances:[{at,facing:'north',road:true}],setbacks:1,
     maxFoundationDepth:4,maxFoundationCells:foundations.length*4,maxSurfaceRise:4});
 }

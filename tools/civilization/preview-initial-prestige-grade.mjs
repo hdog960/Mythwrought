@@ -13,6 +13,7 @@ import { readSettlementPlotBearing } from '../../src/civilization/site-discovery
 import { prepareVillageRoad } from '../../src/civilization/village-road.mjs';
 import { inspectWalkableSettlementEntrance, verifyPavedVillageConnections } from '../../src/civilization/village-connection.mjs';
 import { endpointConflict, pavingProtection } from '../../src/civilization/prestige-road-detour.mjs';
+import { orientPrestigeContract } from './prestige-turn.mjs';
 
 // Same distinction as openPrestigeHillComposed. The stock brush clips a
 // positively protected fringe column, never a platform or an unknown read.
@@ -44,7 +45,7 @@ function overlay(world, additions, paving=new Map(), before) {
 }
 
 export function previewInitialHill({world,site,source,contract,catalog,blueprint,before,beforeSha256,pose,lane,reservedAt,current}) {
-  const [x,y,z]=pose.origin,[w,h,d]=contract.dimensions, door=contract.entrances[0];
+  const [x,y,z]=pose.origin,h=contract.dimensions[1],{w,d,inset,authored,column}=orientPrestigeContract(contract,pose.turns);
   const scope={site:site.id,seed:world.seed,generator:world.base.generationProfile.generator,beforeSha256};
   const footprint={min:[x,z],max:[x+w,z+d]}, padY=y-1;
   if (!current() || !verifyPavedVillageConnections(world,[lane]).ok) return fail('blocked-natural-lane');
@@ -146,20 +147,20 @@ export function previewInitialHill({world,site,source,contract,catalog,blueprint
   if(!groundPlanComplete||terrain.cuts.length||terrain.foundation.length||derivedApproachFill?.length||
     !same(readOnlyPath,inputApproach))return fail('additional-terrain-required',pose.origin);
   const approach=[...inputApproach],preview=new Map(additions);
-  const u=entrance.at[0];
   // Project only exact full authored floor cells for the doorway walk. A
   // vacant recessed lip can use one protected stone above verified grade.
-  const lipZ=z+Math.max(0,door.at[2]-1);
-  for(let v=z;v<lipZ;v++) {
-    const outer=bearing(u,v);
+  // Each step in from the outer wall line is one authored column and its turned world column.
+  const lip=Math.max(0,inset-1), doorway=step=>{const [a,b]=column(step);return [x+a,z+b];};
+  for(let step=0;step<lip;step++) {
+    const [u,v]=doorway(step), outer=bearing(u,v);
     if(!outer||outer.water || additions.has(key([u,outer.topY,v])) ||
        !same(readSettlementPlotBearing(world,u,v,site.biome),outer) ||
-       (door.at[2]===3 && [...additions.keys()].some(k=>k.startsWith(u+',')&&k.endsWith(','+v))))
+       (inset===3 && [...additions.keys()].some(k=>k.startsWith(u+',')&&k.endsWith(','+v))))
       return fail('changed-outer-tread',[u,v]);
     approach.unshift([u,outer.topY+1,v]);
   }
-  for(let v=lipZ;v<=entrance.at[2]+1;v++) {
-    const at=[u,y,v],local=[u-x,0,v-z],feet=[local[0],1,local[2]];
+  for(let step=lip;step<=inset+1;step++) {
+    const [u,v]=doorway(step),[a,b]=authored(step), at=[u,y,v],local=[a,0,b],feet=[a,1,b];
     const floor=blueprint.placements.find(c=>same(c.at,local));
     if (floor) {
       if(!['foundation','floor'].includes(floor.role)||floor.occupancy?.kind!=='full-cell'||
@@ -167,7 +168,7 @@ export function previewInitialHill({world,site,source,contract,catalog,blueprint
         return fail('unsupported-authored-entry',at);
       preview.set(key(at),floor.asset==='live:stone'?BLOCK.STONE:BLOCK.WOOD);
     } else {
-      if(v!==lipZ||![1,2,3].includes(door.at[2])||recessLanding?.kind!=='one-block'||
+      if(step!==lip||![1,2,3].includes(inset)||recessLanding?.kind!=='one-block'||
          !same(recessLanding.rows,[{x:u,z:v,fromY:y,toYExclusive:y+1}])||!inspect(at,'fill').ok)
         return fail('unverified-recess',at);
       preview.set(key(at),BLOCK.STONE);
@@ -175,7 +176,7 @@ export function previewInitialHill({world,site,source,contract,catalog,blueprint
     if(blueprint.placements.some(c=>c.at[0]===local[0]&&c.at[2]===local[2]&&[1,2].includes(c.at[1])))
       return fail('occupied-authored-entry',at);
   }
-  if(door.at[2]>0)approach.unshift([u,y+1,lipZ]);
+  if(inset>0){const [u,v]=doorway(lip);approach.unshift([u,y+1,v]);}
   const walk=inspectWalkableSettlementEntrance(overlay(world,preview,paving),
     {plan:{entrances:[entrance]},approaches:[approach]},entrance);
   if(!walk?.forward.ok||!walk.reverse.ok)return fail('hill-entrance-refused',approach);
