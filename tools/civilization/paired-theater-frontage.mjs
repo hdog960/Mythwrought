@@ -1,5 +1,7 @@
 import {traceReviewedTheaterCirculation} from './reviewed-theater-circulation.mjs';
 import {SettlementLayoutRefusal, describeSettlementLayoutRefusal} from '../../src/civilization/settlement-fit.mjs';
+import {checkStageStairRoute} from './authored-stage-stairs.mjs';
+import {prepareAuthoredStageStairs,readPreparedAuthoredStageStairs,requiresAuthoredStageStairs} from '../../src/civilization/authored-stage-stair-receiving.mjs';
 import {theaterPlacementChoices} from './nominate-temperate-theater-tree-contacts.mjs';
 // Developer-only ordinary plot path. No hillside, cohort, worker, installer or admission authority.
 import assert from 'node:assert/strict';
@@ -83,7 +85,9 @@ export function singleTheaterContract(blueprint,original,createTradeFixtureContr
   if(blueprint.openings.find(o=>o.type==='entrance').z>0)
     checkRecess(blueprint,targets,traceTradeNavigation);
   const assets=new Map();
-  const prepared=new Map((readPreparedInactiveTheaterFixtures(blueprint,original.version)??[]).map(row=>[row.at.join(','),row]));
+  const stageStairs=readPreparedAuthoredStageStairs(blueprint,original.version);
+  assert(!requiresAuthoredStageStairs(blueprint)||stageStairs,'Unverified authored stage stairs');
+  const prepared=new Map([...(readPreparedInactiveTheaterFixtures(blueprint,original.version)??[]),...(stageStairs??[])].map(row=>[row.at.join(','),row]));
   for(const voxel of blueprint.voxels) {
     const {material,x,y,z}=voxel, reviewed=prepared.get([x,y,z].join(','));
     const orientation=reviewed?.orientation??voxel.orientation??0, physicalVariant=reviewed?.variant??voxel.physicalVariant;
@@ -130,6 +134,7 @@ export async function openPendingTheater(builder, source) {
   const {planBuildingPlacement} = await load('src/building-pool/unified/placement.mjs');
   const {traceTradeNavigation} = await load('tools/building-pool/trace-trade-navigation.mjs');
   if(!fixture) {
+    if(requiresAuthoredStageStairs(blueprint))assert(await prepareAuthoredStageStairs(blueprint,version),'Unverified authored stage stairs');
     assert.equal(frozen.git('rev-parse',frozen.builderHead+':'+original.sourcePath),original.sourceBlob);
     if(blueprint.voxels.some(v=>v.material==='pack5:086'&&!v.physicalVariant)) await prepareReviewedInactiveTheaterFixtures(blueprint,version);
     const {placement,placements,targets,turnContracts}=singleTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation);
@@ -244,6 +249,18 @@ export function verifyMountedTheater(world,input,candidate,road) {
     for(const {x,y,z,name} of targets){
       const [u,h,v]=placedAt([x+.5,y,z+.5],0);
       assert(collides(world,u,h-.002,v),'unsupported theater target '+name);
+    }
+  }
+  if(requiresAuthoredStageStairs(input.blueprint)){
+    const stairs=readPreparedAuthoredStageStairs(input.blueprint,candidate.plan.sourceVersion);
+    assert(stairs?.length,'unverified mounted stage stairs');
+    for(const stair of stairs){
+      const shape=orientedTradeShape(stair.asset,stair.orientation,candidate.plan.turns,stair.variant);
+      const owner=world.manual14Layer?.get(placedAt(stair.at));
+      assert(owner?.asset===stair.asset&&owner.numericId===shape.numericId&&owner.orientation===shape.orientation&&
+        owner.variant===stair.variant,'missing exact mounted stage stair owner '+stair.at);
+      const checked=checkStageStairRoute(world,placedAt,stair);
+      assert(checked.forward&&checked.reverse,'unwalkable authored stage stair '+stair.at);
     }
   }
   return checks;

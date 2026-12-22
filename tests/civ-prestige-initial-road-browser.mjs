@@ -21,6 +21,7 @@ import {checkTurnedStage,orientPrestigeOriginal,orientTwoDoorOriginal,viewLighth
 import {checkTwoDoorGround,circuitCovers,openPendingTwoDoor,readTwoDoorPlan,twoDoorCircuit,twoDoorPlanKind,walkTwoDoors} from '../tools/civilization/two-door-plan.mjs';
 
 const args=process.argv.slice(2);
+const fastArgs=args.at(-3)==='--fast-native-route'?args.splice(-3):[];
 let compatibility;
 if(args.at(-4)==='--site-compatibility') {
   const [,builder,specPath,specSha256]=args.splice(-4);
@@ -209,6 +210,20 @@ if(functionalMode){
   for(let i=1;i<flight.length;i++)assert.deepEqual(flight[i-1].to,flight[i].from);
   route.push(...flight.map(({to:[x,y,z]})=>pointAt([x+.5,y,z+.5])));
 }
+let fastPlan, fastPlanSha256;
+if(fastArgs.length){
+  assert(beaconMode&&lighthouse.doorway.door,'Fast route pilot requires the exact stock paired-door passive lighthouse');
+  const {bindLighthouseRouteSource}=await import('../tools/civilization/native-lighthouse-route-replay.mjs');
+  const {compileLighthouseFastInstalledPlan,lighthouseFastPlanSha256}=await import('../tools/civilization/lighthouse-fast-route-proof.mjs');
+  const {pins}=await import('../assets/civilization/ordinary-desert-production/catalog-pins.mjs');
+  const {execFileSync}=await import('node:child_process');
+  const binding=bindLighthouseRouteSource({original,contract,door:lighthouse.doorway.door,pairBytes:bytes,pairSha256:pairPin,
+    groundStops:interior,intrinsicBytes:await readFile(intrinsic),intrinsicSha256:intrinsicPin,placementContractSha256:lighthouse.contractPin});
+  fastPlan=compileLighthouseFastInstalledPlan({binding,nativeBytes:await readFile(fastArgs[1]),nativeSha256:fastArgs[2],
+    currentBuild:{commit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),seal:manifestPin,approvals:pins.expectedApprovalSha256}});
+  fastPlanSha256=lighthouseFastPlanSha256(fastPlan);
+  assert.equal(fastPlan.routeSha256,hash(route));
+}
 const expected=[sha(placement),sha(paving)];
 const banks=image=>Object.fromEntries(Object.entries(image).map(([k,v])=>[k,hash(v)]));
 // The road's far end is where the front view is taken. A bent road may end beside the building, so that is only recorded.
@@ -216,6 +231,7 @@ const report={scope,identity,plot:P.plots[0],orientation:{...orientation,roadEnd
   beforeSha256:plan.beforeSha256,expectedBanks:banks(R.staged),mounted,route,errors:[],elapsed:{},
   settlementApproval:false,catalogApproval:false};
 if(beacon)report.beacon=beacon;
+if(fastPlan)Object.assign(report,{schema:'mythwrought.lighthouse-fast-representative-browser.v1',planSha256:fastPlanSha256,nativeSha256:fastPlan.nativeSha256,routeSha256:fastPlan.routeSha256,build:fastPlan.build,pairSha256:pairPin,sourceVersion:fastPlan.sourceVersion,turns:fastPlan.turns,admitted:false,placementAuthority:false,segments:[]});
 if(out==='-'){
   // Flush preflight evidence before exiting, ahead of profile or journal creation.
   const data=JSON.stringify({...report,readOnly:true,installed:false,setupMs:performance.now()-started},null,2);
@@ -382,7 +398,7 @@ try{
   // A large original can span more owners than the renderer keeps at once.
   // Observe only the existing grounded walk. Never move the player for this.
   const allKeys=[...new Set(original.placements.map(row=>physicalRegionAt(...globalAt(row.at)).key))].sort();
-  const coverage=page.evaluate(async ({keys,limit})=>{
+  const coverage=!fastPlan&&page.evaluate(async ({keys,limit})=>{
     const t=window.__mythwroughtTest, canvas=document.querySelector('#scene');
     const streak=new Map(), hits=new Map();
     const start=performance.now();
@@ -426,7 +442,55 @@ try{
       report.secondView=await takeExterior('second','second.png',route[mounted.circuit.second]);
     }}] : [];
 
-  for(const [key,points] of [['inward',route],['outward',route.toReversed()]]){
+  if(fastPlan){
+    const groundAt=async at=>{
+      await page.evaluate(([x,y,z])=>window.__mythwroughtTest.teleportCave(Math.floor(x),Math.ceil(y),Math.floor(z)),at);
+      await page.waitForFunction(([x,y,z])=>{const t=window.__mythwroughtTest,p=t.m5ObservedPose();return t.flightInfo().resident&&p.onGround&&!p.creative&&Math.hypot(p.x-x,p.z-z)<=.18&&Math.abs(p.feet-y)<=.025;},at,{timeout:20000});
+    };
+    const hits=new Map();
+    async function observe(at){
+      const keys=allKeys.filter(k=>!hits.has(k)&&ownersNear(at).has(k));
+      if(!keys.length)return;
+      const row=await page.evaluate(async ({keys,at})=>{
+        const t=window.__mythwroughtTest,d=document.querySelector('#scene').dataset;
+        const start=performance.now(),streak=new Map(),hits=new Map();let last=-1;
+        while(performance.now()-start<16000&&hits.size<keys.length){
+          await new Promise(requestAnimationFrame);const frame=Number(d.renderedFrames);if(frame===last)continue;last=frame;
+          const s=t.snapshot(),p=t.m5ObservedPose();if(s.graphics.lost||t.gpuUploadFaults().length)throw Error('Invalid rendering during target coverage');
+          for(const k of keys){if(hits.has(k))continue;const ready=s.graphics.shaderReady&&s.chunks.includes(k)&&!s.pending.includes(k)&&p.onGround&&!p.creative&&Math.hypot(p.x-at[0],p.z-at[2])<=.18&&Math.abs(p.feet-at[1])<=.025;
+          const count=ready?(streak.get(k)??0)+1:0;streak.set(k,count);if(count>=4)hits.set(k,{key:k,frame,count,x:p.x,feet:p.feet,z:p.z});}
+        }return [...hits.values()];
+      },{keys,at});
+      for(const h of row)hits.set(h.key,h);
+    }
+    await observe(route[0]);
+    for(const segment of fastPlan.segments){
+      await groundAt(segment.start);await observe(segment.start);
+      const inward=await walkStockStopBatch(page,segment.points,0,90000);
+      assert.equal(inward.completed.length,segment.points.length,JSON.stringify(inward.blocked));
+      await observe(segment.points.at(-1));
+      const outward=await walkStockStopBatch(page,segment.points.toReversed(),0,90000);
+      assert.equal(outward.completed.length,segment.points.length,JSON.stringify(outward.blocked));
+      report.segments.push({kind:segment.kind,start:segment.start,initialization:'test-only-separate-grounded-start',inward,outward});
+    }
+    await groundAt(fastPlan.beaconView);
+    const beaconTrip=await walkStockStopBatch(page,[fastPlan.beaconView],0,12000);assert.equal(beaconTrip.completed.length,1);
+    report.beaconView=beaconTrip.completed[0];await aimStockVoxel(page,beacon.crystal);
+    await observe(fastPlan.beaconView);
+    report.inside=sha(await page.screenshot({path:resolve(out,'inside.png')}));
+    // Only missing real authored owners justify an extra covered route viewpoint.
+    report.targetedCoverage=[];
+    const unused=[...route];
+    while(hits.size<allKeys.length){
+      const score=at=>[...ownersNear(at)].filter(k=>allKeys.includes(k)&&!hits.has(k)).length;
+      unused.sort((a,b)=>score(b)-score(a));const at=unused.shift();
+      assert(at&&score(at)>0,'Missing actual authored owner coverage');
+      await groundAt(at);await observe(at);report.targetedCoverage.push(at);
+    }
+    await groundAt(route[0]);
+    report.ownerCoverage={keys:allKeys,hits:[...hits.values()]};
+    await progress('representative');
+  }else for(const [key,points] of [['inward',route],['outward',route.toReversed()]]){
     report[key]=twoDoor ? await walkCircuit(points,key==='inward'?views:[]) : await walkStockStopBatch(page,points,0,210000);
     await progress(key);
     assert.equal(report[key].completed.length,points.length,JSON.stringify(report[key].blocked));
@@ -447,7 +511,8 @@ try{
   }
   await aimStockVoxel(page,threshold.at,2);
   report.returnView=await takeExterior('return','returned.png');
-  report.ownerCoverage=await coverage;
+  if(!fastPlan)report.ownerCoverage=await coverage;
+  if(fastPlan)report.visuals={front:report.front,inside:report.inside,returned:report.returnView};
   assert(!report.ownerCoverage.error,report.ownerCoverage.error);
   assert.deepEqual(report.ownerCoverage.hits.map(r=>r.key).sort(),allKeys);
   if(functionalMode){

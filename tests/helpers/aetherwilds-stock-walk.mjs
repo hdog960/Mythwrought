@@ -63,10 +63,10 @@ export async function walkStockStop(page,target,pitch=0){
 }
 
 /** Keep the real forward input held between verified stops on one bounded route. */
-export function walkStockStopBatch(page, targets, pitch = 0, maxMs = null) {
+export function walkStockStopBatch(page, targets, pitch = 0, maxMs = null, heightAware=false) {
   assert.ok(targets.length > 0 && targets.length <= 64);
   assert.ok(maxMs === null || Number.isFinite(maxMs) && maxMs > 0);
-  return page.evaluate(({ targets, pitch, maxMs }) => new Promise(resolve => {
+  return page.evaluate(({ targets, pitch, maxMs, heightAware }) => new Promise(resolve => {
     document.activeElement?.blur();
     const game = window.__mythwroughtTest, completed = [];
     const deadline = maxMs === null ? Infinity : performance.now() + maxMs;
@@ -87,7 +87,7 @@ export function walkStockStopBatch(page, targets, pitch = 0, maxMs = null) {
         resolve({ completed, blocked: { point, pose, deadline: 'movement' } });
         return;
       }
-      if (pose.onGround && !pose.creative && Math.abs(pose.feet - feet) < .045 && range < .14) {
+      if (pose.onGround && !pose.creative && Math.abs(pose.feet - feet) < (heightAware?.025:.045) && range < .14) {
         completed.push({ point, reached: pose });
         until = undefined;
         if (completed.length === targets.length) {
@@ -102,11 +102,12 @@ export function walkStockStopBatch(page, targets, pitch = 0, maxMs = null) {
         resolve({ completed, blocked: { point, pose } });
         return;
       } else {
-        if (range > .085) game.setOrientation(Math.atan2(dx, dz), pitch);
-        forward(range > .085);
+        const steer=range>(heightAware&&Math.abs(pose.feet-feet)>.025?.008:.085);
+        if (steer) game.setOrientation(Math.atan2(dx, dz), pitch);
+        forward(steer);
       }
       requestAnimationFrame(observe);
     }
     requestAnimationFrame(observe);
-  }), { targets, pitch, maxMs });
+  }), { targets, pitch, maxMs, heightAware });
 }

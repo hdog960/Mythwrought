@@ -119,19 +119,31 @@ export async function openPendingPrestigeSources(builder,production) {
         const {prepareReviewedInactiveTheaterFixtures}=await import('../../src/civilization/original-trade-shop-fixtures.mjs');
         await prepareReviewedInactiveTheaterFixtures(blueprint,sourceVersion);
       }
+      const {prepareAuthoredStageStairs,requiresAuthoredStageStairs}=await import('../../src/civilization/authored-stage-stair-receiving.mjs');
+      if(requiresAuthoredStageStairs(blueprint))
+        check(await prepareAuthoredStageStairs(blueprint,sourceVersion),'unverified-authored-stage-stairs');
       const {placement,targets,turnContracts,refusedTurns}=singleTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation);
       // Symbolic stage stairs do not declare a traversable upper route. Keep
       // the actual authored targets intact and expose the ambiguity to authors.
       const symbolic=blueprint.voxels.filter(v=>v.shapeRotationStatus==='unresolved-symbolic'&&
         v.lowerLanding&&v.upperLanding).map(({x,y,z,lowerLanding,upperLanding})=>({at:[x,y,z],lowerLanding,upperLanding}));
       const contractSha256=hash(placement);
+      const authorFeedback=symbolic.length?{reason:'unresolved-symbolic-stairs',cells:symbolic}:null;
+      if(authorFeedback&&canonicalId==='r2:theater:enchanted-forest:medium:01'){
+        const {resolveAuthoredStageStairs}=await import('./authored-stage-stairs.mjs');
+        const resolved=resolveAuthoredStageStairs(blueprint,sourceVersion);
+        if(resolved.ok){
+          authorFeedback.sourceResolution=resolved;
+          authorFeedback.receiverReadiness='requires-native-authored-stair-and-site-proof';
+        }
+      }
       // Expose only the exact stock canonical contract/payload to the guarded owner writer.
       // Site, role, and approval receipts are still independently required.
       return {...(!symbolic.length&&{placement,readTransfer}),report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,sourcePath:original.sourcePath,
         sourceBlob:original.sourceBlob,contractSha256,turns:placement.orientations[0],turnContracts,refusedTurns,
         dimensions:placement.dimensions,contacts:placement.foundations.length,
         entrance:placement.entrances[0],targets,voxels:blueprint.voxels.length,state:'pending-source-derived',
-        ...(symbolic.length&&{authorFeedback:{reason:'unresolved-symbolic-stairs',cells:symbolic}}),
+        ...(authorFeedback&&{authorFeedback}),
         basis:'single-trade-constructor',initialRequest:{producer:'frozen-builder',source:{...subject,placementContractSha256:contractSha256,turnContracts}},
         receiver:'--pending-theater',requires:['prefab-receipt','site-evidence','owner-review']},
         retainedRefusal:'requires-initial-theater-receiver'};

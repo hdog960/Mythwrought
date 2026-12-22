@@ -1,3 +1,4 @@
+import {readPreparedAuthoredStageStairs, requiresAuthoredStageStairs} from './authored-stage-stair-receiving.mjs';
 import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
 import { resolveAuthoredPack3Asset } from '../builder-assets/pack3.mjs';
 import { biome130Block } from '../biome130-registry.mjs';
@@ -73,6 +74,8 @@ export function orientedTradeShape(material, orientation, turns, variant) {
 // Adapt the pinned Builder trade fixture to the receiving native save owners.
 export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpperTradeCell }, blueprint, candidate, orient, cleared) {
   const { plan, approachFill } = candidate;
+  const stageStairs=readPreparedAuthoredStageStairs(blueprint,plan.sourceVersion);
+  requirePlacement(!requiresAuthoredStageStairs(blueprint)||stageStairs,'Unverified authored stage stairs');
   for (const { x, z, fromY, toYExclusive } of [...plan.foundation, ...approachFill]) for (let y = fromY; y < toYExclusive; y++) {
     requirePlacement(world.get(x, y, z) === BLOCK.AIR, 'Service foundation is occupied');
     requirePlacement(world.set(x, y, z, BLOCK.STONE), 'Service foundation was refused');
@@ -83,8 +86,8 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
   const choices = blueprint.category === 'butcher' ? readOriginalButcherFixtures(blueprint) :
     blueprint.category === 'market-square' ? readOriginalMarketFixtures(blueprint, cell => cell.physicalVariant === undefined) :
     blueprint.category === 'theater' ? readPreparedInactiveTheaterFixtures(blueprint, plan.sourceVersion) : null;
-  const fixtures = new Map(choices?.map(choice => [choice.at.join(','), choice]));
-  const fixtureChoices = [...(choices ?? [])];
+  const fixtureChoices = [...(choices ?? []),...(stageStairs ?? [])];
+  const fixtures = new Map(fixtureChoices.map(choice => [choice.at.join(','), choice]));
   for (const voxel of blueprint.voxels) {
     const { x, y, z, material, orientation = 0, physicalVariant } = voxel;
     const local = [x, y, z], key = local.join(','), at = orient(local), native = overrides.get(key);

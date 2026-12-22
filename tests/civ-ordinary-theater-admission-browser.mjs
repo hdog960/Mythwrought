@@ -25,8 +25,11 @@ import {openPendingTheater,theaterInputs} from '../tools/civilization/paired-the
 import {tradePlacementTransform} from '../src/civilization/trade-materializer.mjs';
 import {theaterSpectatorRouteEndpoints} from '../tools/civilization/ordinary-theater-admission-ticket.mjs';
 import {collides} from '../src/voxel.mjs';
-const [file,pairPin,requestFile,summaryFile,summaryPin,builder,manifestPin,out]=process.argv.slice(2);
-assert(out);
+import {readPreparedAuthoredStageStairs,requiresAuthoredStageStairs} from '../src/civilization/authored-stage-stair-receiving.mjs';
+import {checkStageStairRoute} from '../tools/civilization/authored-stage-stairs.mjs';
+const [file,pairPin,requestFile,summaryFile,summaryPin,builder,manifestPin,out,mode]=process.argv.slice(2);
+assert(out&&(!mode||mode==='--fast-representative'));
+const fastMode=mode==='--fast-representative';
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex'),hash=x=>sha(JSON.stringify(x));
 const started=performance.now();
 const bytes=await readFile(file), request=await readFile(requestFile), summary=await readFile(summaryFile), manifest=await readFile('nonblock-stage-assets.json');
@@ -43,11 +46,13 @@ const identity=describeProceduralSettlement(site);
 assert(identity&&prepared.review.entrances.length===1);
 const threshold=prepared.review.entrances[0], lane=data.approaches[0], globalAt=tradePlacementTransform(original,pose);
 const authoredCells=original.voxels.map(v=>[v.x,v.y,v.z]);
+const exactStairs=requiresAuthoredStageStairs(original)?readPreparedAuthoredStageStairs(original,source.sourceVersion):[];assert(Array.isArray(exactStairs));
+const expectedStairs=exactStairs.map(c=>({at:globalAt(c.at),asset:c.asset,numericId:16,orientation:(c.orientation+pose.turns)%4,variant:c.variant}));
 const orientation={turns:pose.turns,originalDoor:threshold.at,facing:threshold.facing};
 const dirs={north:[0,-1],east:[1,0],south:[0,1],west:[-1,0]};
 const [dx,dz]=dirs[threshold.facing], facesDoor=p=>(p[0]-threshold.at[0]-.5)*dx+(p[2]-threshold.at[2]-.5)*dz>0;
 const features=[],beacon=null,functionalMode=false,display=null;
-const mounted=await inspectSavedVillageStage(paving,world=>{
+const mounted=await inspectSavedVillageStage(paving,async world=>{
   assert.ok(verifyPavedVillageConnections(world,[data.route]).ok);
   const walk=inspectWalkableSettlementEntrance(world,{plan:{entrances:[threshold]},approaches:[lane]},threshold);
   assert.ok(walk?.forward.ok&&walk.reverse.ok);
@@ -72,7 +77,15 @@ const mounted=await inspectSavedVillageStage(paving,world=>{
   assert(seen.has(key(goal)),'no grounded route to original spectators');
   const inside=[];for(let at=goal;at;at=seen.get(key(at)))inside.unshift(center(at));
   assert(inside.length<=256,'bounded spectator route overflow');
-  return {walk,road,inside,audience:center(goal)};
+  const stairs=exactStairs.map((stair,index)=>{const expected=expectedStairs[index],row=world.manual14Layer?.get(expected.at);assert.deepEqual([row?.asset,row?.numericId,row?.orientation,row?.variant],[expected.asset,expected.numericId,expected.orientation,expected.variant]);const clear=checkStageStairRoute(world,globalAt,stair,true);assert(clear.forward&&clear.reverse,'authored stage stair obstructed');return {...expected,lower:globalAt(stair.lowerTarget,0),upper:globalAt(stair.upperTarget,0),clear};});
+  const extraRoutes=[];
+  if(fastMode&&exactStairs.length){for(const target of input.targets){const destination=[target.x,target.y,target.z];if(key(destination)===key(goal))continue;
+    assert(clear(destination),'Missing current authored standing target '+target.name);const q=[goal],visited=new Map([[key(goal),null]]);
+    for(const next of q){if(key(next)===key(destination))break;for(const [dx,dz] of [[0,1],[1,0],[-1,0],[0,-1]]){const p=[next[0]+dx,next[1],next[2]+dz];if(visited.has(key(p))||!clear(p))continue;const a=center(next),b=center(p);if(!Array.from({length:9},(_,i)=>i*.125).every(t=>!collides(world,...a.map((v,i)=>v+(b[i]-v)*t))))continue;visited.set(key(p),next);q.push(p);}}
+    assert(visited.has(key(destination)),'No genuine grounded audience-to-target route: '+target.name);const points=[];for(let p=destination;p;p=visited.get(key(p)))points.unshift(center(p));extraRoutes.push({name:target.name,points});}}
+  const result={walk,road,inside,audience:center(goal),stairs,extraRoutes};
+  if(fastMode){const {compileTheaterFastRoute}=await import('../tools/civilization/theater-fast-route-complement.mjs');result.fast=compileTheaterFastRoute({world,...result,threshold});}
+  return result;
 },{allowCompactPack1:true});
 const doorway=mounted.walk.course.map(({x,feet,z})=>[x+.5,feet,z+.5]);
 const route=mounted.road.concat(doorway,mounted.inside.filter((p,i)=>i!==0||!p.every((n,j)=>Math.abs(n-doorway.at(-1)[j])<.04)));
@@ -83,6 +96,7 @@ const report={scope,identity,plot:P.plots[0],orientation:{...orientation,roadEnd
   beforeSha256:data.beforeSha256,expectedBanks:banks(R.staged),mounted,route,errors:[],elapsed:{},
   settlementApproval:false,catalogApproval:false};
 if(beacon)report.beacon=beacon;
+if(fastMode)Object.assign(report,{schema:'mythwrought.theater-fast-representative-browser.v1',nativeRouteSha256:hash(mounted.fast),placementAuthority:false,admitted:false});
 if(out==='-'){
   // Flush preflight evidence before exiting, ahead of profile or journal creation.
   const data=JSON.stringify({...report,readOnly:true,installed:false,setupMs:performance.now()-started},null,2);
@@ -150,7 +164,7 @@ async function boot(){
   if(await page.locator('#closeHelp').isVisible())await page.locator('#closeHelp').tap();
 }
 async function inspect(){
-  const result=await page.evaluate(async ({scope,road,features})=>{
+  const result=await page.evaluate(async ({scope,road,features,expectedStairs})=>{
     const [{inspectCombinedVillagePlacement},{mountainV8Storage},{readVillagePlacementSave},
       {settlementStageDigest:sha},{readOrdinarySettlementIndex,verifyOrdinarySettlementLocation}]=await Promise.all([
       import('/src/civilization/service-placement.mjs'),import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'),
@@ -168,11 +182,12 @@ async function inspect(){
     return {revisions:[journal.receipt?.revision,journal.paving?.revision,journal.revision],
       expected:[journal.placementSha256,journal.pavedStageSha256],name:row.name,roads:row.roads,
       blocks:road.map(({at})=>t.block(...at)),faults:t.gpuUploadFaults(),
+      stairs:expectedStairs.map(({at})=>{const r=t.manual14Block(...at);return {at,asset:r?.asset,numericId:r?.numericId,orientation:r?.orientation,variant:r?.variant};}),
       features:features.map(f=>({...f,id:t.block(...f.at)})),
       banks:Object.fromEntries(await Promise.all(Object.entries(image).map(async([k,v])=>[k,await sha(JSON.stringify(v))])))};
-  },{scope,road:R.road,features});
+  },{scope,road:R.road,features,expectedStairs});
   assert.deepEqual(result,{revisions:[1,2,2],expected,name:identity.name,roads:R.road.map(c=>c.at.join(',')),
-    blocks:R.road.map(()=>71),features,faults:[],banks:report.expectedBanks});
+    blocks:R.road.map(()=>71),features,faults:[],stairs:expectedStairs,banks:report.expectedBanks});
   return result;
 }
 try{
@@ -248,7 +263,7 @@ try{
   // A large original can span more owners than the renderer keeps at once.
   // Observe only the existing grounded walk. Never move the player for this.
   const allKeys=[...new Set(authoredCells.map(at=>physicalRegionAt(...globalAt(at)).key))].sort();
-  const coverage=page.evaluate(async keys=>{
+  const coverage=!fastMode&&page.evaluate(async keys=>{
     const t=window.__mythwroughtTest, canvas=document.querySelector('#scene');
     const streak=new Map(), hits=new Map();
     const start=performance.now();
@@ -271,7 +286,14 @@ try{
     return {keys,hits:[...hits.values()],elapsedMs:performance.now()-start};
   },allKeys).catch(e=>({error:String(e)}));
 
-  for(const [key,points] of [['inward',route],['outward',route.toReversed()]]){
+  if(fastMode){
+    const {walkRepresentativeSegments}=await import('./helpers/civ-fast-representative.mjs');
+    const atOwners=([x,,z])=>new Set(authoredCells.map(at=>physicalRegionAt(...globalAt(at))).filter(k=>Math.abs(k.cx-Math.floor(x/16))<=2&&Math.abs(k.cz-Math.floor(z/16))<=2).map(k=>k.key));
+    Object.assign(report,await walkRepresentativeSegments(page,{segments:mounted.fast.segments,route,owners:allKeys,atOwners,view:async segment=>{
+      if(segment.kind==='authored-spectator-floor'){await aimStockVoxel(page,threshold.at);report.inside=sha(await page.screenshot({path:resolve(out,'inside.png')}));}
+    }}));
+    await progress('representative');
+  }else for(const [key,points] of [['inward',route],['outward',route.toReversed()]]){
     report[key]=await walkStockStopBatch(page,points,0,210000);
     await progress(key);
     assert.equal(report[key].completed.length,points.length,JSON.stringify(report[key].blocked));
@@ -292,7 +314,7 @@ try{
   }
   await aimStockVoxel(page,threshold.at,2);
   report.returnView=await takeExterior('return','returned.png');
-  report.ownerCoverage=await coverage;
+  if(!fastMode)report.ownerCoverage=await coverage;
   assert(!report.ownerCoverage.error,report.ownerCoverage.error);
   assert.deepEqual(report.ownerCoverage.hits.map(r=>r.key).sort(),allKeys);
   if(functionalMode){
@@ -327,6 +349,7 @@ try{
   await custody.closed('cold');
   assert.deepEqual(report.errors,[]);
   report.ok=true;
+  if(fastMode){const {verifyTheaterFastMovement}=await import('../tools/civilization/theater-fast-route-complement.mjs');report.fastMovement=verifyTheaterFastMovement({proof:mounted.fast,report});}
   await progress('cold');
 }catch(e){
   report.error=String(e);report.ok=false;

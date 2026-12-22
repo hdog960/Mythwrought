@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {reviewedTheaterClosedPocket} from './reviewed-theater-circulation.mjs';
 import {openPendingTheater,theaterInputs} from './paired-theater-frontage.mjs';
 import {exactCurrentBuild} from './compile-passive-admission-ticket.mjs';
+import {verifyTheaterFastSourceBound} from './theater-fast-route-complement.mjs';
 import {readPreparedInactiveTheaterFixtures} from '../../src/civilization/original-trade-shop-fixtures.mjs';
 import {readOriginalTradeRouteTargets,tradePlacementTransform} from '../../src/civilization/trade-materializer.mjs';
 import {physicalRegionAt} from '../../src/world-height.mjs';
@@ -59,7 +60,8 @@ export async function inspectOrdinaryPassiveTheaterSource(builder,request){
  if(input.placements)assert.deepEqual(turns,source.turnContracts);
  assert.equal(turns[0].placementContractSha256,source.placementContractSha256);
  const closedPocket=reviewedTheaterClosedPocket(blueprint);
- return {handle,blueprint,placement,turns,audience,props,...(closedPocket&&{closedPocket})};
+ let fastStairs;if(blueprint.id==='r2:theater:enchanted-forest:medium:01'){const runtime=await import('../../src/civilization/authored-stage-stair-receiving.mjs').catch(e=>{if(e.code==='ERR_MODULE_NOT_FOUND')return null;throw e;});fastStairs=runtime?.readPreparedAuthoredStageStairs(blueprint,source.sourceVersion)??undefined;}
+ return {handle,blueprint,placement,turns,audience,props,...(fastStairs&&{fastStairs}),...(closedPocket&&{closedPocket})};
 }
 
 function bindSlot(bytes,pin){
@@ -75,18 +77,20 @@ function bindSlot(bytes,pin){
  return {request,slot:{site:site.id,seed,generator,beforeSha256,siteSha256,requestSha256:pin}};
 }
 
-export async function compileOrdinaryTheaterTicket({builder,requests}){
+const fastPolicy='native-full-plus-installed-representative-v1';
+function movementObligation(source,policy){if(policy===undefined)return {};assert.equal(policy,fastPolicy);assert(source.blueprint.id==='r2:theater:enchanted-forest:medium:01'&&source.fastStairs?.length===2,'No independently supported fast proof for this source');return {movementPolicy:fastPolicy};}
+export async function compileOrdinaryTheaterTicket({builder,requests,movementPolicy}){
  assert(requests?.length===2,'Two authentic bound Village requests required');
  const [a,b]=requests.map(({bytes,sha256})=>bindSlot(bytes,sha256));
  assert.notEqual(a.slot.seed,b.slot.seed,'Independent theater site seeds required');
  assert.deepEqual(a.request.source,b.request.source);
- const {handle,turns,audience,props,closedPocket}=await inspectOrdinaryPassiveTheaterSource(builder,a.request);
+ const inspected=await inspectOrdinaryPassiveTheaterSource(builder,a.request);const {handle,turns,audience,props,closedPocket}=inspected;
  assert.deepEqual([b.request.site.biome,b.request.producer],[a.request.site.biome,a.request.producer]);
  const {canonicalId,sourceVersion,placementContractSha256,turnBasisSha256,sourceBlob,biome}=handle;
  return {schema:ordinaryTheaterTicketSchema,
   subject:{canonicalId,sourceVersion,placementContractSha256,sourceBlob,turnBasisSha256,turnContracts:turns,
    classification:'village',biome,role},build:await exactTheaterBuild(),
-  obligations:{audience,inactiveFixtures:props,...(closedPocket&&{closedPocket}),receiptAuthority:'ordinary',roadBothWays:true,settingsSave:true,offlineRecovery:true},
+  obligations:{audience,inactiveFixtures:props,...(closedPocket&&{closedPocket}),...movementObligation(inspected,movementPolicy),receiptAuthority:'ordinary',roadBothWays:true,settingsSave:true,offlineRecovery:true},
   siteSlots:[a.slot,b.slot]};
 }
 
@@ -101,7 +105,7 @@ export async function verifyOrdinaryTheaterDispatch({builder,ticketBytes,ticketS
  const h=source.handle;
  assert.deepEqual(ticket.subject,{canonicalId:h.canonicalId,sourceVersion:h.sourceVersion,placementContractSha256:h.placementContractSha256,
   sourceBlob:h.sourceBlob,turnBasisSha256:h.turnBasisSha256,turnContracts:source.turns,classification:'village',biome:h.biome,role});
- assert.deepEqual(ticket.obligations,{audience:source.audience,inactiveFixtures:source.props,...(source.closedPocket&&{closedPocket:source.closedPocket}),receiptAuthority:'ordinary',
+ assert.deepEqual(ticket.obligations,{audience:source.audience,inactiveFixtures:source.props,...(source.closedPocket&&{closedPocket:source.closedPocket}),...movementObligation(source,ticket.obligations.movementPolicy),receiptAuthority:'ordinary',
   roadBothWays:true,settingsSave:true,offlineRecovery:true});
  return {ticket,slot,request,ticketSha256,slotIndex,source};
 }
@@ -143,7 +147,9 @@ export function verifyOrdinaryTheaterInstalled(binding,deposit,reportBytes,{fron
   [deposit.banks,[1,2,2],deposit.stages,deposit.roads,deposit.roads.map(()=>71),[]]);
  const {x,y,z}=source.audience,goal=tradePlacementTransform(source.blueprint,deposit.plot)([x+.5,y,z+.5],0);
  assert.deepEqual(report.route.at(-1),goal);assert.deepEqual(report.mounted.audience,goal);
- for(const [trip,points] of [[report.inward,report.route],[report.outward,report.route.toReversed()]]){
+ const fast=ticket.obligations?.movementPolicy===fastPolicy;
+ if(fast)verifyTheaterFastSourceBound({blueprint:source.blueprint,deposit,report,audience:source.audience,choices:source.fastStairs});
+ else for(const [trip,points] of [[report.inward,report.route],[report.outward,report.route.toReversed()]]){
   assert.deepEqual(trip.completed.map(s=>s.point),points);
   for(const {point:[x,y,z],reached:r} of trip.completed)assert(r.seed===deposit.scope.seed&&r.onGround&&r.creative===false&&
    Math.abs(r.feet-y)<=.025&&Math.hypot(r.x-x,r.z-z)<=.18);
@@ -159,7 +165,7 @@ export function verifyOrdinaryTheaterInstalled(binding,deposit,reportBytes,{fron
   for(const phase of ['before','after'])for(const key of ['missing','pending','faults'])assert.deepEqual(check[phase].last[key],[]);
  }
  assert.deepEqual([report.front,report.inside,report.returnView],[sha(front),sha(inside),sha(returned)]);
- return {schema:'mythwrought.ordinary-theater-installed-observation.v1',nativeDepositSha256:hash(deposit),
+ return {schema:fast?'mythwrought.ordinary-theater-fast-installed-observation.v1':'mythwrought.ordinary-theater-installed-observation.v1',...(fast&&{movementPolicy:fastPolicy,nativeRouteSha256:report.nativeRouteSha256}),nativeDepositSha256:hash(deposit),
   ticketSha256:deposit.ticketSha256,slotIndex:deposit.slotIndex,reportSha256:sha(reportBytes),scope:deposit.scope,
   audience:goal,authority:false};
 }

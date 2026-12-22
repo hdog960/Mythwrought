@@ -28,7 +28,8 @@ const closurePaths=[
  'src/indexed-transparent-stream.mjs','src/world-height-stream.mjs','src/world-height-budget.mjs','src/builder-assets/manual14-mesh.mjs',
  'tools/civilization/paired-theater-frontage.mjs','tools/civilization/reviewed-theater-circulation.mjs','tools/civilization/plan-initial-prestige-frontage.mjs',
  'tools/civilization/prepare-initial-prestige-worker.mjs','tools/civilization/ordinary-theater-admission-ticket.mjs',
- 'tests/helpers/civ-ordinary-theater-install.mjs','tests/civ-ordinary-theater-admission-browser.mjs'
+ 'tests/helpers/civ-ordinary-theater-install.mjs','tests/civ-ordinary-theater-admission-browser.mjs',
+ ...(ticket.obligations.movementPolicy?['src/civilization/authored-stage-stair-receiving.mjs','src/physics.mjs','tools/civilization/authored-stage-stairs.mjs','tools/civilization/theater-fast-route-complement.mjs','tools/civilization/native-lighthouse-route-replay.mjs','tests/helpers/civ-fast-representative.mjs','tests/helpers/aetherwilds-stock-walk.mjs']:[])
 ].sort();
 const seal=JSON.parse(await readFile('nonblock-stage-assets.json'));
 const closure=await Promise.all(closurePaths.map(async path=>{

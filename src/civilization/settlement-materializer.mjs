@@ -1,3 +1,4 @@
+import {prepareAuthoredStageStairs, requiresAuthoredStageStairs} from './authored-stage-stair-receiving.mjs';
 import {rederiveOrdinaryTheaterHill} from './ordinary-theater-hill.mjs';
 import { generatedTreeClearanceView, planGeneratedTreeClearance } from './prestige-generated-trees.mjs';
 import { rederivePrestigeBearingGaps } from './prestige-bearing-gap.mjs';
@@ -482,6 +483,10 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     const blueprint = await catalog.loadBlueprint(plan.canonicalId, { settlement: site.classification, version: plan.sourceVersion });
     requireCurrent();
     if (!blueprint) throw Error('The original catalog did not admit ' + plan.canonicalId);
+    if(requiresAuthoredStageStairs(blueprint)){
+      if(!await prepareAuthoredStageStairs(blueprint,plan.sourceVersion))throw new SettlementLayoutRefusal('Unverified authored stage stairs');
+      requireCurrent();
+    }
     if (blueprint.category === 'theater' && blueprint.voxels?.some(cell => cell.material === 'pack5:086' && !cell.physicalVariant)) {
       if (!await prepareReviewedInactiveTheaterFixtures(blueprint, plan.sourceVersion))
         throw new SettlementLayoutRefusal('Unreviewed inactive theater fixture source');

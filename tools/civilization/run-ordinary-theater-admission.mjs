@@ -37,8 +37,8 @@ if(mode==='--plan-review'){
  const plan=await openPlan(ticketFile,ticketSha256,planFile,planSha256);
  await finish({ticketFile,ticketSha256,planSha256,plan,...(mode==='--retry-review'?{attempt:token}:{recoverToken:token})});
 }else if(mode==='--compile'){
- const [a,aSha,b,bSha,out,...extra]=args;assert(out&&!extra.length,'BUILDER REQUEST1 SHA1 REQUEST2 SHA2 TICKET_OUT');
- const ticket=await compileOrdinaryTheaterTicket({builder,requests:[{bytes:await readFile(a),sha256:aSha},{bytes:await readFile(b),sha256:bSha}]});
+ const [a,aSha,b,bSha,out,...extra]=args;assert(out&&(!extra.length||(extra.length===1&&extra[0]==='--fast-representative')),'BUILDER REQUEST1 SHA1 REQUEST2 SHA2 TICKET_OUT [--fast-representative]');
+ const ticket=await compileOrdinaryTheaterTicket({builder,requests:[{bytes:await readFile(a),sha256:aSha},{bytes:await readFile(b),sha256:bSha}],...(extra.length&&{movementPolicy:'native-full-plus-installed-representative-v1'})});
  const bytes=Buffer.from(JSON.stringify(ticket)+'\n');await writeFile(out,bytes,{flag:'wx'});
  console.log(JSON.stringify({ticketSha256:sha(bytes),admitted:false}));
 }else{
@@ -64,7 +64,7 @@ if(mode==='--plan-review'){
   const deposit=verifyOrdinaryTheaterNative(binding,await readFile(pairFile),await readFile(summaryFile));
   assert.deepEqual(JSON.parse(await readFile(join(native,'ordinary-theater-native-deposit.json'))),deposit);
   const launcher=resolve('tests/civ-ordinary-theater-admission-browser.mjs');
-  if(run(launcher,[pairFile,deposit.ordinarySha256,requestFile,summaryFile,deposit.summarySha256,builder,binding.ticket.build.seal,trial])){
+  if(run(launcher,[pairFile,deposit.ordinarySha256,requestFile,summaryFile,deposit.summarySha256,builder,binding.ticket.build.seal,trial,...(binding.ticket.obligations.movementPolicy?['--fast-representative']:[])])){
    const report=await readFile(join(trial,'report.json'));
    assert.equal(JSON.parse(report).executedLauncherSha256,sha(await readFile(launcher)));
    const visuals=Object.fromEntries(await Promise.all(['front','inside','returned'].map(async name=>[name,await readFile(join(trial,name+'.png'))])));
