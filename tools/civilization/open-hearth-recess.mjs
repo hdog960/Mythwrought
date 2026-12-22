@@ -1,6 +1,8 @@
+import {deepPairedRecess} from '../../src/civilization/deep-paired-recess.mjs';
 // Strict subset of the frozen openPortalPlacement constructor. This only derives
 // a candidate. The native path must still match the independent intrinsic report.
 export function isOpenRecess(blueprint) {
+  if(deepPairedRecess(blueprint))return true;
   if(!Array.isArray(blueprint.placements)||!Array.isArray(blueprint.walkable))return false;
   const doors=blueprint.portals?.filter(p=>p.from==='outside');
   if(doors?.length!==1 || doors[0].passable!==true ||

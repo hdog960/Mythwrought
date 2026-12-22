@@ -94,11 +94,15 @@ function openPortalPlacement(blueprint, sourceVersion, turns, createPlacementCon
     assert.ok(room, 'The original exterior portal must name an interior room');
     const walkway = opening === 'walkway';
     const authoredLighthouseOpening=blueprint.category==='lighthouse' && viaUnobstructedAperture(opening);
-    assert.ok(passable && (opening === 'two-high-physical-opening' || walkway || authoredLighthouseOpening), 'Expected a passable original open exterior portal');
+    // Two cells side by side and three high. The name alone is not enough: `whole` checks both cells below.
+    const paired = opening === 'three-high paired aperture';
+    assert.ok(passable && (opening === 'two-high-physical-opening' || walkway || paired || authoredLighthouseOpening), 'Expected a passable original open exterior portal');
     if (authoredLighthouseOpening) assert(!occupied.has(at.join(',')) && !occupied.has([x,y+1,z].join(',')), 'Authored open lighthouse aperture is blocked');
-    const clearance = ([dx, dz]) => {
-      let px = x + dx, pz = z + dz;
-      const inward = [x - dx, y, z - dz];
+    const grounded = (px, pz) => blueprint.placements.some(cell => cell.at[0] === px && cell.at[1] === y - 1 && cell.at[2] === pz &&
+      ['floor', 'foundation'].includes(cell.role) && cell.occupancy?.kind === 'full-cell');
+    const clearance = ([dx, dz], cx = x, cz = z) => {
+      let px = cx + dx, pz = cz + dz;
+      const inward = [cx - dx, y, cz - dz];
       if (!inward.every((value, axis) => value >= room.min[axis] && value < room.max[axis]) ||
           !walk.has(inward.join(',')) || !walkway && walk.has([px, y, pz].join(','))) return false;
       while (inside(px, pz)) {
@@ -116,8 +120,6 @@ function openPortalPlacement(blueprint, sourceVersion, turns, createPlacementCon
       const inward = [x - dx, y, z - dz];
       if (!holds(room, inward) || !walk.has(inward.join(','))) return false;
       const open = (px, pz) => !occupied.has([px, y, pz].join(',')) && !occupied.has([px, y + 1, pz].join(','));
-      const grounded = (px, pz) => blueprint.placements.some(cell => cell.at[0] === px && cell.at[1] === y - 1 && cell.at[2] === pz &&
-        ['floor', 'foundation'].includes(cell.role) && cell.occupancy?.kind === 'full-cell');
       let px = x + dx, pz = z + dz, cells = 0;
       for (; inside(px, pz) && walk.has([px, y, pz].join(',')); px += dx, pz += dz, cells++)
         if (!open(px, pz) || !grounded(px, pz) || blueprint.rooms.some(other => holds(other, [px, y, pz]))) return false;
@@ -125,7 +127,9 @@ function openPortalPlacement(blueprint, sourceVersion, turns, createPlacementCon
         if (!open(px, pz) || occupied.has([px, y - 1, pz].join(',')) || walk.has([px, y, pz].join(','))) return false;
       return cells > 0;
     };
-    let facings = Object.entries(facingSteps).filter(([, step]) => clearance(step));
+    const whole = ([dx, dz]) => [[x, z], [x + Math.abs(dz), z + Math.abs(dx)]].every(([cx, cz]) => grounded(cx, cz) &&
+      walk.has([cx, y, cz].join(',')) && [0, 1, 2].every(up => !occupied.has([cx, y + up, cz].join(','))) && clearance([dx, dz], cx, cz));
+    let facings = Object.entries(facingSteps).filter(([, step]) => paired ? whole(step) : clearance(step));
     if (!facings.length && opening === 'two-high-physical-opening')
       facings = Object.entries(facingSteps).filter(([, step]) => porch(step));
     assert.equal(facings.length, 1, 'Cannot uniquely face the original exterior portal at ' + at.join(','));

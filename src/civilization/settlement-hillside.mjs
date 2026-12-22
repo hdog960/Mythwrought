@@ -1,3 +1,4 @@
+import {deepPairedRecess,verifyDeepPairedTreads} from './deep-paired-recess.mjs';
 import {highpassAuthoredPassage,previewHighpassPassage} from './highpass-passage.mjs';
 import {matchesComposedHillJointRoad,readComposedHillJointRoadBearing,isInitialHillJointRoad} from './prestige-hill-composed.mjs';
 import { bindReviewedHillFooting, isReviewedHillFooting } from './reviewed-hill-footing.mjs';
@@ -238,6 +239,9 @@ function prepareHillsideReceiverCore({ world, site, catalog, blueprint, canonica
   const lip = [threshold[0] + dx, threshold[1], threshold[2] + dz];
   const recessed = local(lip[0], lip[2]);
   const authoredPassage=prestige&&deferredRoad&&!reviewedHillFooting&&!sharedYardEdge&&!pavedRoute&&site.classification==='village'?highpassAuthoredPassage(blueprint,contract,turns):null;
+  const pairedSource=prestige&&deferredRoad&&!reviewedHillFooting&&!sharedYardEdge&&!pavedRoute&&site.classification==='village'&&turns===0&&dx===0&&dz===-1?deepPairedRecess(blueprint):null;
+  const pairedDeep=pairedSource&&same(toWorld(pairedSource.at),threshold);
+  let pairedTreads;
   let recessProof;
   const outerTreads = [];
   if (recessed) {
@@ -261,17 +265,26 @@ function prepareHillsideReceiverCore({ world, site, catalog, blueprint, canonica
         .concat((blueprint.footprintReservations ?? []).flatMap(item => item.extraCells));
       // Beyond the lip every vacant tread must use untouched, independently verified ground.
       // The stock approach still starts outside and never supplies this height.
+      if(pairedDeep){
+        pairedTreads=verifyDeepPairedTreads({anchor:threshold,
+          readBearing:(a,b)=>inSettlementSiteRegion(site,a,b)&&settlementBiomeAt(a,b,world.seed)===site.biome&&
+            readSettlementPlotBearing(world,a,b,site.biome),
+          isClear:(at,support)=>physicalCellY(at[1])&&reservedAt(...at)===false&&
+            (support||world.get(...at)===BLOCK.AIR)&&
+            inspectTerrainPreparationCell(world,at,support?'cut':'fill',{reservedAt,knownEmptyOwners}).ok});
+        if(!pairedTreads)return fail('unverified-paired-recess-tread',lip);
+      }
       while (local(outside[0], outside[2])) {
         const [a,,b] = outside;
         if (!prestige || !deferredRoad || reviewedHillFooting || sharedYardEdge ||
-            site.classification !== 'village' || outerTreads.length>=2 ||
-            (outerTreads.length===1 && (entry.category!=='greenhouse' || turns!==0 || dx!==0 || dz!==-1 ||
+            site.classification !== 'village' || outerTreads.length>=(pairedDeep?3:2) ||
+            (!pairedDeep && outerTreads.length===1 && (entry.category!=='greenhouse' || turns!==0 || dx!==0 || dz!==-1 ||
               threshold[1]!==y+1 || threshold[2]!==z+3 || blueprint.walkable.some(at=>{
                 const [px,,pz]=toWorld(at);return px===a&&pz>=z&&pz<threshold[2];
               }))) ||
             !inSettlementSiteRegion(site,a,b) || settlementBiomeAt(a,b,world.seed)!==site.biome ||
             !blueprint.portals?.some(p=>p.from==='outside' && p.passable===true &&
-              (p.opening==='two-high-physical-opening'||authoredPassage&&p.opening==='passage') && same(toWorld(p.at),threshold)) ||
+              (p.opening==='two-high-physical-opening'||pairedDeep&&p.opening==='three-high paired aperture'||authoredPassage&&p.opening==='passage') && same(toWorld(p.at),threshold)) ||
             claimed.some(at=>!tuple(at) || (toWorld(at)[0]===a && toWorld(at)[2]===b)) ||
             contract.foundations.some(([i,j])=>{const [u,,v]=toWorld([i,0,j]);return u===a && v===b;}))
           return fail('unverified-porch',outside);
@@ -535,6 +548,8 @@ function prepareHillsideReceiverCore({ world, site, catalog, blueprint, canonica
     const [px, py, pz] = put, support = [px, py - 1, pz];
     const options = { reservedAt, knownEmptyOwners };
     const originalLane = [...prefix, ...approach];
+    if(pairedTreads?.some(at=>depthByColumn.has(at[0]+','+at[2])||cuts.has(worldKey(...at))||view.get(...at)!==world.get(...at)))
+      return fail('changed-paired-recess-tread',lip);
     if (outerTreads.length===2) for (const [a,,b] of outerTreads)
       if (depthByColumn.has(a+','+b)) return fail('changed-outer-tread',[a,b]);
     // Existing natural ground wins. Otherwise exactly one block may close the

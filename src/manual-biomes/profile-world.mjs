@@ -1339,6 +1339,14 @@ export class FourRegionWorld extends VoxelWorld{
   wildsCanopySitesNear(x,z){return this.#wildsCanopies?.sitesNear(x,z)??null;}
   /** Read-only: the Wilds canopy row at this cell, before any higher-precedence landmark. */
   wildsCanopyCellAt(x,y,z){return this.#wildsCanopies?.get(x,y,z);}
+  /** An independently empty background, not a reservation or placement grant. */
+  wildsCanopyHasEmptyBackground(x,y,z){
+    return this.#wildsCanopies?.get(x,y,z)!==undefined &&
+      this.#wildsStarfallAltars?.get(x,y,z)===undefined &&
+      this.#wildsObservatories?.get(x,y,z)===undefined &&
+      this.#wildsUncommonLandmarks?.get(x,y,z)===undefined &&
+      this.#withoutWildsCanopies(x,y,z)===BLOCK.AIR;
+  }
   get celestialFrontierTrees(){return this.#upperSource?.trees??null;}
   get celestialFrontierCavern(){return this.#upperSource?.cavern;}
   get celestialFrontierBotany(){return this.#upperSource?.botany??null;}

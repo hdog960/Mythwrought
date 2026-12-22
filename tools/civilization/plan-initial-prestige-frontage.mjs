@@ -1,3 +1,4 @@
+import {deepPairedRecess} from '../../src/civilization/deep-paired-recess.mjs';
 import {highpassAuthoredPassage,highpassRecessCellBlocks} from '../../src/civilization/highpass-passage.mjs';
 import {attachCanopyGateTreeReservation} from './prestige-canopy-gate-tree-volume.mjs';
 import {discoverTemperateTheaterTreeContacts} from './nominate-temperate-theater-tree-contacts.mjs';
@@ -282,7 +283,8 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     return refuse('unsupported-frontage');
   // From here every world read uses the turned footprint, contacts and doorway. The authored source stays as it is.
   const {turns,w,d,foundations,out:[ox,oz],inset,authored,column} = orientPrestigeContract(contract,contractTurn(contract));
-  if (inset > 3) return refuse('unsupported-frontage');
+  const pairedDeep=inset===4&&turns===0&&ox===0&&oz===-1&&deepPairedRecess(blueprint);
+  if (inset > 3 && !pairedDeep) return refuse('unsupported-frontage');
   const onDoorway = step => { const [a,b] = authored(step); return ([x,,z]) => x === a && z === b; };
   // A recessed opening may have no authored porch. Only the stock natural landing or
   // a single stock-supported infill can connect it. Allow at most one additional
@@ -294,7 +296,8 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       !blueprint.portals.some(p=>p.from==='outside'&&p.at.join()===door.at.join())))return refuse('unverified-open-recess');
   const outerCount = Math.max(0,inset-1), deepEntry = outerCount>0;
   const needsLanding = inset > 0 && !porch;
-  if (outerCount===2 && maxColumns<contract.foundations.length+10) return refuse('insufficient-contact-and-lane-budget');
+  const extraLaneColumns=pairedDeep?7:outerCount===2?2:0;
+  if ((outerCount===2||pairedDeep) && maxColumns<contract.foundations.length+8+extraLaneColumns) return refuse('insufficient-contact-and-lane-budget');
   // Beyond the lip only consecutive, unoccupied natural treads are eligible.
   const authoredPassage=highpassAuthoredPassage(blueprint,contract,turns);
   if (deepEntry && Array.from({length:inset},(_,step)=>onDoorway(step)).some(open=>blueprint.placements.some(({at})=>open(at)&&
@@ -421,7 +424,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   const edge = column(0);
   if (needsLanding && contract.foundations.length >= 64) {
     const ranked = [];
-    const limit = Math.min(Math.floor(maxColumns/3),maxColumns-contract.foundations.length-(outerCount===2?10:8));
+    const limit = Math.min(Math.floor(maxColumns/3),maxColumns-contract.foundations.length-(8+extraLaneColumns));
     const pitch = Math.max(3,Math.ceil(Math.sqrt((2*radius+w)*(2*radius+d)/Math.max(1,limit))));
     for (const option of order) {
       if(lotBudget.overallExpired())break;
@@ -469,8 +472,8 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     // columns, reserving every possible lane and recess read before probing.
     const room=maxColumns-columns.size;
     const laneBudget=7+Number(needsLanding)+outerCount;
-    if (room<contract.foundations.length+laneBudget) {
-      let needed=0;
+    if (room<contract.foundations.length+laneBudget+(pairedDeep?4:0)) {
+      let needed=pairedDeep?4:0;
       for(let step=-7;step<laneBudget-7;step++) {
         const [a,b]=column(step);
         if (!columns.has(key(x+a,z+b))) needed++;
@@ -498,6 +501,8 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       if (landing!==null) deferred.push({x,z,lane,landing,dist});
       reject('no-dry-door-landing'); continue;
     }
+    if(pairedDeep && Array.from({length:4},(_,j)=>column(j)).some(([a,b],j)=>
+      claimed.has(key(x+a+1,z+b)) || bearing(x+a+1,z+b)!==tread(j))) {reject('no-dry-paired-tread');continue;}
     let tooDeep=false;
     if (needsLanding && foundations.some(([dx,dz])=>{
       const k = key(x+dx,z+dz);
@@ -550,7 +555,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
         continue;
       }
       const approach = lane.slice(0,3).map(at=>[...at]), rise=y-front;
-      if(deepEntry && (rise>0 || Math.abs(y+1-outer)>1)) continue;
+      if(deepEntry && (rise>0 || Math.abs(y+1-outer)>1) || pairedDeep&&y+1!==landing) continue;
       if(rise===2 && (cuts || lane[1][1]!==front || lane[2][1]!==front) || rise===1 && lane[1][1]<front) continue;
       if(rise===2 && lane.slice(0,3).some(([a,,b],i)=>{const [dx,dz]=column(-1-i);return a!==x+dx||b!==z+dz;})) continue; // the stock two-tread support is straight only
       if(rise>0) approach[0][1]+=rise;
@@ -683,10 +688,11 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   // A hill preview is unsigned and never an accepted stage pair. Do not
   // increase the receiver check budget or disturb successful shallow plans.
   const limit=Math.min(3,maxChecks-metrics.checks);
-  if (limit>0 && (deferred.length||deep.length||raised.length) && s===1 && w<=96 && d<=96 && h<=64) {
+  // The paired aperture needs an untouched natural throat, never a speculative hill fill.
+  if (!pairedDeep && limit>0 && (deferred.length||deep.length||raised.length) && s===1 && w<=96 && d<=96 && h<=64) {
     const started=performance.now(), attempts=[], blocked=[], shortlist=[], around=[], later=[];
     for(const {x,z,dist} of deep) {
-      if(columns.size+(outerCount===2?10:8)>maxColumns)break;
+      if(columns.size+8+extraLaneColumns>maxColumns)break;
       if(!clear(x,z,(a,b)=>claimed.has(key(a,b))))continue;
       const lane=outlet(x,z);
       if(lane.length<5){raised.push({x,z,dist});continue;}

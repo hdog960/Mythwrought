@@ -23,6 +23,7 @@ export const isForestCanopyClearanceMaterial = (id,world,...at) => isEnchantedTr
   id===G.gneiss&&(world?.base??world)?.wildsCanopyCellAt?.(...at)===id;
 const decorativeCanopy=tree=>tree.owner==='wilds-canopy'&&tree.kind==='fungus'&&
   (tree.familyId===5&&tree.family==='Lumenspire'||tree.familyId===6&&tree.family==='Velvet Umbrella');
+const amethystCrown=tree=>tree.owner==='wilds-canopy'&&tree.kind==='tree'&&tree.familyId===3&&tree.family==='Amethyst Crown';
 const unsupportedCanopy=tree=>tree.owner==='wilds-canopy'&&tree.kind!=='tree'&&!decorativeCanopy(tree);
 const mountainTreeMaterials=new Set([BLOCK.WOOD,G.coldNeedles]);
 const treeMaterial=(id,biome)=>biome==='mountain'?mountainTreeMaterials.has(id):isEnchantedTreeMaterial(id);
@@ -125,7 +126,9 @@ export function planGeneratedTreeClearance(world, { probes, reservedAt, maxTrees
     if(source.mountain&&owners.some(tree=>tree.owner!=='mountain-m7-conifer'))return refuse('ambiguous-mountain-tree-provenance',at);
     if (owners.some(unsupportedCanopy) || new Set(owners.map(t=>t.owner)).size !== 1)
       return refuse('ambiguous-tree-provenance', at);
-    if([BLOCK.CRYSTAL,G.gneiss].includes(world.get(...at))&&!owners.every(decorativeCanopy))return refuse('not-source-owned-decorative-accent',at);
+    if([BLOCK.CRYSTAL,G.gneiss].includes(world.get(...at))&&!owners.every(decorativeCanopy)&&
+       !(world.get(...at)===BLOCK.CRYSTAL&&owners.length===1&&amethystCrown(owners[0])))
+      return refuse('not-source-owned-decorative-accent',at);
     if (!owners.some(tree => claims(tree, at).some(row=>row[3]===world.get(...at)))) return refuse('changed-generated-tree', at);
     for (const tree of owners) chosen.set(treeKey(tree), tree);
   }
@@ -177,8 +180,14 @@ export function planGeneratedTreeClearance(world, { probes, reservedAt, maxTrees
     if(settlementCellProtected(world,...at))return refuse('protected-generated-tree',at);
     if(districtClaims(source.base,at))return refuse('district-feature-tree',at);
     const material=world.get(...at);
+    const amethystClaims=cellClaims.filter(c=>amethystCrown(c.tree));
+    if(amethystClaims.length&&(source.base.generationProfile?.generator!=='mythwrought-world-ascension-v120'||
+       source.base.authoredTerrain||source.base.wildsCanopyHasEmptyBackground?.(...at)!==true))
+      return refuse('nonempty-amethyst-crown-background',at);
+    const uniqueAmethystCrystal=material===BLOCK.CRYSTAL&&cellClaims.length===1&&amethystClaims.length===1;
     const sourceMaterial=c=>c.material===material&&c.tree.live(...at)===material&&
-      (treeMaterial(material,biome)||[BLOCK.CRYSTAL,G.gneiss].includes(material)&&decorativeCanopy(c.tree));
+      (treeMaterial(material,biome)||[BLOCK.CRYSTAL,G.gneiss].includes(material)&&decorativeCanopy(c.tree)||
+       uniqueAmethystCrystal&&amethystCrown(c.tree));
     if(source.base.naturalAndLandmarkBlock(...at)!==material||!cellClaims.some(sourceMaterial))return refuse('changed-generated-tree',at);
     const reserved=group?reservedAt.generatedTreeCell(world,at,group):reservedAt(...at);
     if(reserved!==false)return refuse('reserved-generated-tree',at);
