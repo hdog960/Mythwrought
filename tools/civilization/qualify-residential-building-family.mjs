@@ -78,6 +78,10 @@ function readInstancedHearthComposition(world, layers, sections, stockAdvisory =
   });
 }
 
+function viaUnobstructedAperture(opening) {
+  return opening===undefined || ['two-high-authored-opening','two-wide three-high entry','passage'].includes(opening);
+}
+
 function openPortalPlacement(blueprint, sourceVersion, turns, createPlacementContract) {
   const { width, height, depth } = blueprint.footprint;
   const occupied = new Set(blueprint.placements.map(({ at }) => at.join(',')));
@@ -89,7 +93,9 @@ function openPortalPlacement(blueprint, sourceVersion, turns, createPlacementCon
     const room = blueprint.rooms.find(({ id }) => id === to);
     assert.ok(room, 'The original exterior portal must name an interior room');
     const walkway = opening === 'walkway';
-    assert.ok(passable && (opening === 'two-high-physical-opening' || walkway), 'Expected a passable original open exterior portal');
+    const authoredLighthouseOpening=blueprint.category==='lighthouse' && viaUnobstructedAperture(opening);
+    assert.ok(passable && (opening === 'two-high-physical-opening' || walkway || authoredLighthouseOpening), 'Expected a passable original open exterior portal');
+    if (authoredLighthouseOpening) assert(!occupied.has(at.join(',')) && !occupied.has([x,y+1,z].join(',')), 'Authored open lighthouse aperture is blocked');
     const clearance = ([dx, dz]) => {
       let px = x + dx, pz = z + dz;
       const inward = [x - dx, y, z - dz];
@@ -204,7 +210,7 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
       assert.equal(blueprint.id, canonicalId);
 
       check = 'materials-and-entrance';
-      const pairedDoors=category==='lighthouse' ? await readPinnedHearthDoors(original,blueprint,load) : undefined;
+      const pairedDoors=category==='lighthouse' && original.pairedDoorOverlay ? await readPinnedHearthDoors(original,blueprint,load) : undefined;
       const { overlay, overrides } = nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, auditM1PhysicalSources, pairedDoors });
       if(pairedDoors) {
         assert.deepEqual(overlay.staticPlacements,blueprint.placements);
