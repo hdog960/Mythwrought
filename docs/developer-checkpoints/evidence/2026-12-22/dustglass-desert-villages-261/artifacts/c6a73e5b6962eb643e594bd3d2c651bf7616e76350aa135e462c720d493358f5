@@ -1,0 +1,83 @@
+{
+  "purpose": "installed-site",
+  "schema": "mythwrought.ordinary-theater-render-compatibility.v1",
+  "original": {
+    "commit": "a6f88340279ab7248766bbe712ed88d217cb91cd",
+    "seal": "5ca71ab8e6775a2189329b2b638ce0f7e23388da27735fa04f3a6cd00baf5861",
+    "approvals": "2534004494664b5bf47bdebf52094aa63467773f76bc249c197fdf1ffef0b8b8"
+  },
+  "current": {
+    "commit": "8ec7752206acedfa02cac7c47cdd18101defa7db",
+    "seal": "0765fb77c28717c78da42da5ebbcd832ae3c2641ba7678d1a96307c8b671917e",
+    "approvals": "2534004494664b5bf47bdebf52094aa63467773f76bc249c197fdf1ffef0b8b8"
+  },
+  "delta": {
+    "sha256": "2cd342df6a36b60f27c97a872c86dd102c008d8475e7113251b9bc536bd77958",
+    "paths": [
+      "index.html",
+      "nonblock-stage-assets.json",
+      "recover.html",
+      "src/app-update.mjs",
+      "src/builder-assets/pack3-runtime.mjs",
+      "src/indexed-terrain-style.mjs",
+      "src/main.mjs",
+      "src/terrain-mesh-composition.mjs",
+      "src/world-height-budget.mjs",
+      "sw-m5.js",
+      "sw-nonblock-stage.js",
+      "tests/civ-authored-ground-cpu.test.mjs",
+      "tests/civ-ordinary-theater-admission-browser.mjs",
+      "tools/civilization/ordinary-theater-compatible-install.mjs"
+    ]
+  },
+  "ticketPin": "b202383056a562f00016da21ad35e691c0e7bc791477d13fa39fac3f4c8299e7",
+  "requestPin": "7734aa95029fd3cde2102aee91a22f27a5e07a9487f35784edd8c6285829aac0",
+  "deposit": {
+    "schema": "mythwrought.ordinary-theater-native-deposit.v1",
+    "ticketSha256": "b202383056a562f00016da21ad35e691c0e7bc791477d13fa39fac3f4c8299e7",
+    "slotIndex": 0,
+    "requestSha256": "7734aa95029fd3cde2102aee91a22f27a5e07a9487f35784edd8c6285829aac0",
+    "ordinarySha256": "3ae2def9de7e30083e0b8a785ce2acfb89ffcd792a8925be789c65fb1a90350c",
+    "summarySha256": "b0457c1131689f645ff9b1bbce483b0f2382f2b20ec8d24a0ee5fed36e92a9fc",
+    "stages": [
+      "f7734f0649ce019ceb60b1d2c2e68bcedca64fcf3aa9e0e1ba335c5d60027860",
+      "b8b2d569aa57ea5cedccdca519de01ef90b5253cb4820553d66865e4f1cf1463"
+    ],
+    "scope": {
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120",
+      "site": "civ:surface-v1:1417612859:5:2"
+    },
+    "plot": {
+      "canonicalId": "r2:theater:desert:small:02",
+      "sourceVersion": "7836273aa46e977b6ffefd186c4d3457c74f05bfa3096e9fddb896a3296b260e",
+      "origin": [
+        4275,
+        11,
+        1849
+      ],
+      "turns": 2
+    },
+    "selected": {
+      "turns": 2,
+      "placementContractSha256": "88068e77bb479fefba2f970b77e17152297bea93afb4341b9458d423a2e7825e"
+    },
+    "roads": [
+      "4290,10,1889",
+      "4290,10,1888"
+    ],
+    "banks": {
+      "base": "95ed088f37976c09f887336120eac6fb34189cbb7e5cc387fc0a018d1d8551dc",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "3bbd95f62450c19e084fa122850c9fdf1e008c45e42c466bc238cb09fe02cf00",
+      "manual14": "f9d2692b7c39b27f4507ceb0a5ca8c7b7ddc01d6444f0c1b53a78532da3af022",
+      "pack5": "b974ea9950838493dd8ecceae58d158bd2086f41253acaa81ceda7fa8e6e899c",
+      "pack3": "29ba7d39615ed1f9583293d18a071ba512346aea390a6e18189c8c6106fa90b7"
+    },
+    "authority": false
+  },
+  "depositBytesSha256": "f7f18934625f2b7cc13febcfd675181dc8b2a0025300502e85e4a69c7889da02",
+  "launcherSha256": "947f33dbf52713ef6cdc7247d2f6ff7d5805231d1c29992d9744ec8123d44b59",
+  "authority": false,
+  "admitted": false
+}

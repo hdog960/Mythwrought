@@ -1,0 +1,95 @@
+{
+  "purpose": "installed-site",
+  "schema": "mythwrought.ordinary-theater-render-compatibility.v1",
+  "original": {
+    "commit": "45e48067926bb8ef36095e745a678f87ac75fe84",
+    "seal": "8668246a6034eb4eb520bc014b03c6433321aa28b269bc778e1e19ffddb5ff37",
+    "approvals": "2534004494664b5bf47bdebf52094aa63467773f76bc249c197fdf1ffef0b8b8"
+  },
+  "current": {
+    "commit": "a6f88340279ab7248766bbe712ed88d217cb91cd",
+    "seal": "5ca71ab8e6775a2189329b2b638ce0f7e23388da27735fa04f3a6cd00baf5861",
+    "approvals": "2534004494664b5bf47bdebf52094aa63467773f76bc249c197fdf1ffef0b8b8"
+  },
+  "delta": {
+    "sha256": "4e7695cdfb887274424ff9f8a632256e68dbc17f5412bd6ee8f31e286b4a1f8e",
+    "paths": [
+      "index.html",
+      "nonblock-stage-assets.json",
+      "recover.html",
+      "src/app-update.mjs",
+      "src/civilization/settlement-materializer.mjs",
+      "src/indexed-terrain-geometry.mjs",
+      "src/indexed-terrain-style.mjs",
+      "src/main.mjs",
+      "src/terrain-mesh-composition.mjs",
+      "src/world-height-budget.mjs",
+      "src/world-height-stream.mjs",
+      "sw-m5.js",
+      "sw-nonblock-stage.js",
+      "tests/civ-authored-upper-queue.test.mjs",
+      "tests/civ-global-vertex-dedup.test.mjs",
+      "tests/civ-ordinary-theater-admission-browser.mjs",
+      "tests/civ-ordinary-theater-compatible-install.test.mjs",
+      "tests/civ-paired-theater-render-refusal.test.mjs",
+      "tests/civ-upper-cpu-composition-budget.test.mjs",
+      "tests/civ-upper-style-no-roof.test.mjs",
+      "tests/ordinary-theater-admission-ticket.test.mjs",
+      "tools/civilization/ordinary-theater-admission-ticket.mjs",
+      "tools/civilization/ordinary-theater-browser-dependency.mjs",
+      "tools/civilization/ordinary-theater-compatible-install.mjs",
+      "tools/civilization/paired-theater-frontage.mjs",
+      "tools/civilization/plan-initial-prestige-frontage.mjs",
+      "tools/civilization/run-ordinary-theater-admission.mjs"
+    ]
+  },
+  "ticketPin": "4e923b1349e21c5f36d1fb4663b2192ce240c388fe6feb73be7406a994fe7837",
+  "requestPin": "e54748518cc0a9f1c27b7a0cbdd920c5e766e405d510ac399b07b9d134f3b609",
+  "deposit": {
+    "schema": "mythwrought.ordinary-theater-native-deposit.v1",
+    "ticketSha256": "4e923b1349e21c5f36d1fb4663b2192ce240c388fe6feb73be7406a994fe7837",
+    "slotIndex": 1,
+    "requestSha256": "e54748518cc0a9f1c27b7a0cbdd920c5e766e405d510ac399b07b9d134f3b609",
+    "ordinarySha256": "5e2cb1dfe95a713cb94b6e6b2ce9b680bc8edcbe4c95be7419ff3b21e7cf9cdf",
+    "summarySha256": "520e2b2dcd7e86e77764d4189e0896703c7813b774dafab110e9d333fb55fa8f",
+    "stages": [
+      "2c701c068bda1736ff65b5529d459cd4ea5994861622053d03c4681d6a7ac7d1",
+      "45ff82dec50021375ead4e8037e3545a9acc89f415448f487df81dc4b6f249b6"
+    ],
+    "scope": {
+      "seed": -269042980,
+      "generator": "mythwrought-world-ascension-v120",
+      "site": "civ:surface-v1:-269042980:2:-1"
+    },
+    "plot": {
+      "canonicalId": "r2:theater:desert:small:02",
+      "sourceVersion": "7836273aa46e977b6ffefd186c4d3457c74f05bfa3096e9fddb896a3296b260e",
+      "origin": [
+        1858,
+        12,
+        -399
+      ],
+      "turns": 3
+    },
+    "selected": {
+      "turns": 3,
+      "placementContractSha256": "7c02b07804c15c10bdc9aaac754b313a2a27fb18283f079f3c4dd7a7acf074a5"
+    },
+    "roads": [
+      "1852,10,-384"
+    ],
+    "banks": {
+      "base": "645007dd5dc6d3dd7d2fafc964969a5ca79834d1d22a0862b4deb99545474802",
+      "profile": "f4f689bca5c897c01ba708e41d132c0ddc79c125dec7e566d9b02b0ad73ebff6",
+      "pack2": "861ef5fb1b5ec198684fc3ecdf85cc22c1005d2d536aa8170c13349a18247277",
+      "manual14": "8bb9dbf0e3c7989f1b4e5c50ebbc0724ec17c05565a37804d15d02a72072c561",
+      "pack5": "b45fa8bd8880e291ef156b4170db325460abc8acb462355e1ded5ff695eb87b9",
+      "pack3": "4860045cb40c8634c3729a59e5ecd83d23a46ad809bb1ac637e22c96b2a8615d"
+    },
+    "authority": false
+  },
+  "depositBytesSha256": "c46702d2151c90aef14011ababcf4f759fb96cd68434249cd91ac3c5734df67e",
+  "launcherSha256": "37d5dca750209228ee060a12b869a1f6311e736eca529d91cd35af94cdba383a",
+  "authority": false,
+  "admitted": false
+}

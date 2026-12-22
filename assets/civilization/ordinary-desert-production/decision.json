@@ -2,31 +2,31 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 259,
+  "priorProductionVersions": 260,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r1:lighthouse:enchanted-forest:large:004",
-      "sourceVersion": "d228b347a329887337269b0ddde9d6d364095962f7ed576abdd3b2170862b98e",
+      "canonicalId": "r2:theater:desert:small:02",
+      "sourceVersion": "7836273aa46e977b6ffefd186c4d3457c74f05bfa3096e9fddb896a3296b260e",
       "role": "passive-public-access",
-      "placementContractSha256": "0776c30ca404f6bdbd93a676eef39428b3c8e1514a243cc5320f37a2e97bb30b",
-      "prefabDependenciesSha256": "aa74849083d22e79fc6a844f45b255cd61fed154f64bd29b56a5131217943d30",
-      "biome": "enchanted-forest",
+      "placementContractSha256": "ffc506daf9247026efbb5d5f16ab4ad6ed829ebe6b4b32aef117f5e1f45fff98",
+      "prefabDependenciesSha256": "af9b1406d33ce0b8fd9785f7ad6b84b26a7a40989138856adbf751b3bdc04e5b",
+      "biome": "desert",
       "classes": [
-        "town"
+        "village"
       ],
       "source": {
-        "path": "src/building-pool/unified/regional-lighthouses.mjs",
-        "blob": "16dbc905489447c3e06bbb85330e0660ed60b79c"
+        "path": "src/building-pool/roadmap-2b/m1-shadowstage.mjs",
+        "blob": "1eec2baff0deee3875ac2cf286784700dab4e515"
       },
-      "native": "sha256:a5071d1e166e2a282521dec59c67585bdd39025e110a05675fb9ff8e37ea6f3e#r1:lighthouse:enchanted-forest:large:004",
-      "originalVisual": "sha256:a5071d1e166e2a282521dec59c67585bdd39025e110a05675fb9ff8e37ea6f3e#r1:lighthouse:enchanted-forest:large:004",
-      "functional": "sha256:44c2005e4d60883c9851e42c25af3ac48cb4f712ffedcbe0189d4dd39ac47390#r1:lighthouse:enchanted-forest:large:004",
-      "placementReceipt": "sha256:eda12523a90278092cd0fe8e3d8aa45328506adb66ca747cc84745db3844776c#r1:lighthouse:enchanted-forest:large:004",
-      "prefabQualificationReceiptSha256": "50ffa647f5b6bdfabdf1b048edb2a50c9d8c51fb7a0d33235c6cb4c015e5c9eb",
+      "native": "sha256:095a3d974a98ecc24ccec3136e3f246af02aaa08dd074e96756d6a518b05854b#r2:theater:desert:small:02",
+      "originalVisual": "sha256:095a3d974a98ecc24ccec3136e3f246af02aaa08dd074e96756d6a518b05854b#r2:theater:desert:small:02",
+      "functional": "sha256:ee7a1af8db9825cd6c8de157375d07d88641d116dc5b4eedf86dfef94a446938#r2:theater:desert:small:02",
+      "placementReceipt": "sha256:0581535073ff33a942b4326638ebb1310fe9a57d93bde9f9a805d784c39ccf23#r2:theater:desert:small:02",
+      "prefabQualificationReceiptSha256": "3454ada5e3b6b81170578fe37c79f8b37c18f42ae31721e96eadb402ab1ba9e3",
       "siteQualificationReceiptsSha256": [
-        "eda12523a90278092cd0fe8e3d8aa45328506adb66ca747cc84745db3844776c",
-        "84ee183617ae32b3061d60a6a9a5441219bbaf7c0f6fec9d3aee8b9605c1fc8c"
+        "0581535073ff33a942b4326638ebb1310fe9a57d93bde9f9a805d784c39ccf23",
+        "83ac2a0728a5fe08d5015e6a106ab247d043ea69c8d9d385d3a7d18384640203"
       ]
     }
   ]
