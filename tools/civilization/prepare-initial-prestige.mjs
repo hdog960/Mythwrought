@@ -129,16 +129,20 @@ async function pendingSource() {
   assert.equal(frozen.builderHead,builderHead);
   assert.equal(original?.version,version);
   assert.deepEqual([entry.sourceVersion,entry.category,entry.biome,entry.size],[version,base.category,base.biome,base.size]);
-  assert(entry.category==='greenhouse' && id.startsWith('r1:greenhouse:'));
+  const residential=direct&&entry.category==='house'&&id.startsWith('r1:house:');
+  assert(residential||entry.category==='greenhouse'&&id.startsWith('r1:greenhouse:'));
   const evidence = await assessIntrinsicReuse({root:fileURLToPath(new URL('../../',import.meta.url)),
     builder:await builderIdentity(builder),approvedBuilderHead:frozen.builderHead,
     reportBytes:await readFile(intrinsic),reportSha256:intrinsicPin,
-    request:{canonicalId:id,sourceVersion:version,placementContractSha256:contractPin,turns:0,mode:'--selected-hearth-services'}});
+    request:{canonicalId:id,sourceVersion:version,placementContractSha256:contractPin,turns:0,mode:residential?'--selected-houses':'--selected-hearth-services'}});
   assert.equal(evidence.decision,'reuse',JSON.stringify(evidence.reasons));
   assert(Array.isArray(evidence.row.fixtureOverrides));
   const {blueprint} = await readPinnedBlueprint(frozen.inherited,original);
   assert.equal(sha(JSON.stringify(blueprint)),version);
-  for(const item of evidence.row.fixtureOverrides){
+  if(residential){
+    const {prepareResidentialReceiving}=await import('./residential-receiving-input.mjs');
+    await prepareResidentialReceiving({blueprint,result:evidence.row,fixtureSha256:sha(JSON.stringify(evidence.row.fixtureOverrides)),contractSha256:contractPin});
+  }else for(const item of evidence.row.fixtureOverrides){
     assert(Array.isArray(item)&&item.length===2&&Number.isSafeInteger(item[0]));
     const [i,patch]=item,cell=blueprint.placements[i];
     assert(cell?.asset==="pack5:080"&&cell.occupancy?.kind==="unresolved"&&cell.variant===undefined);
@@ -215,3 +219,4 @@ Object.assign(summary, {inputSha256:pin, beforeSha256, source, siteSha256, sourc
 await writeFile(join(output,'summary.json'), JSON.stringify(summary,null,2)+'\n', {flag:'wx'});
 console.log(JSON.stringify(summary));
 if (!result.ok) process.exitCode = 1;
+

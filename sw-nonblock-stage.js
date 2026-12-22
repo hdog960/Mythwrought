@@ -3,9 +3,9 @@ const workerUrl=new URL(self.location.href);
 const staging=['localhost','127.0.0.1'].includes(workerUrl.hostname)&&
   workerUrl.searchParams.get('nonblock-staging')==='1';
 const CACHE_PREFIX='mythwrought-nonblock-stage-shell-';
-const STAGE_VERSION='20261222-v1500001';
+const STAGE_VERSION='20261222-v1501001';
 const STAGE_PREVIOUS_VERSION='20261221-v1483001';
-const SITE_RELEASE='20261222-alpha-starfield-catalog-dev-a';
+const SITE_RELEASE='20261222-alpha-desert013-catalog-dev-a';
 const CACHE_NAME=CACHE_PREFIX+STAGE_VERSION;
 const scopeUrl=new URL(self.registration.scope);
 const manifestUrl=new URL('./nonblock-stage-assets.json',scopeUrl).href;
@@ -95,5 +95,6 @@ self.addEventListener('fetch',event=>{
     return new Response(response.body,{status:200,headers});
   })());
 });
+
 
 
