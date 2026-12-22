@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {FourRegionWorld, fourRegionProfile} from '../src/manual-biomes/profile-world.mjs';
+import {Pack2LiveWorld} from '../src/pack2-world.mjs';
+import {mountSettlementConstruction} from '../src/civilization/settlement-materializer.mjs';
+import {inspectTerrainPreparationCell} from '../src/civilization/terrain-preparation-protection.mjs';
+import {worldKey} from '../src/voxel.mjs';
+const seed=1417612859, below=[-374,6,1980], fill=[-374,7,1980];
+test('ordinary Snow below-neighbor survives stale suppressed trunk, without authorizing edits',()=>{
+ const stable=new FourRegionWorld(seed,fourRegionProfile(seed,'mythwrought-world-ascension-v120'));
+ const world=new Pack2LiveWorld(stable);
+ const saves=new Map();
+ mountSettlementConstruction(world,{getItem:key=>saves.get(key)??null,setItem:(k,v)=>saves.set(k,v),removeItem:k=>saves.delete(k)},{includePack3:true,allowCompactPack1:true});
+ const noReservation={reservedAt:()=>false};
+ const check=(p,action,opt=noReservation)=>inspectTerrainPreparationCell(world,p,action,opt);
+ assert.equal(world.get(...below),272);
+ assert.equal(world.get(...fill),0);
+ const saved=JSON.stringify(world.save());
+ assert.equal(stable.isWinningNaturalSnowColumnBearing(...below,272),true);
+ assert.equal(stable.isWinningNaturalSnowColumnBearing(...below,276),false);
+ assert.deepEqual(check(fill,'fill'),{ok:true,material:0});
+ assert.equal(check(below,'fill').ok,false);
+ assert.equal(check(below,'cut').ok,false);
+ assert.equal(check(fill,'cut').ok,false);
+ assert.equal(check(fill,'fill',{reservedAt:(...a)=>a.join()===below.join()}).reason,'reserved');
+ assert.equal(JSON.stringify(world.save()),saved);
+ // Same numeric material is not proof when a saved player edit claims the cell.
+ stable.edits.set(worldKey(...below),272);
+ assert.deepEqual(check(fill,'fill').at,below);
+ assert.equal(check(fill,'fill').reason,'saved-edit');
+});
