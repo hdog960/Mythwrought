@@ -2,33 +2,32 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 238,
+  "priorProductionVersions": 239,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r1:house:snow:small:012",
-      "sourceVersion": "81b5db8f441b82844dbf7a04379107540f469f5d0f516dfd3f0d980f049e2ce0",
-      "role": "residence",
-      "biome": "snow",
+      "canonicalId": "r1:lighthouse:mountain:medium:002",
+      "sourceVersion": "9a20b2f6d341dffc6fc609201750447e2fe6872af9bf76ddb200e51b8102b665",
+      "role": "passive-public-access",
+      "placementContractSha256": "b97f59b36d8518145c17a0e3b35145b7d759680f531a1fcbc90bbc1fcc89f271",
+      "prefabDependenciesSha256": "360288c8593e5575e8da2a230acb3e8b8403e72396cf612e683bbad151fe85ea",
+      "biome": "mountain",
       "classes": [
         "village"
       ],
-      "prefabDependenciesSha256": "6ebdd8a6b9715c8572d1f1c008dc4b4fc334029f74956f1b812d65abb5405ce3",
       "source": {
-        "path": "src/building-pool/builder-b-hearths/session03-houses.mjs",
-        "blob": "9312b1858af1df3b1abcb8bc9636ca48b2093a8e"
+        "path": "src/building-pool/unified/regional-lighthouses.mjs",
+        "blob": "16dbc905489447c3e06bbb85330e0660ed60b79c"
       },
-      "native": "sha256:7ccb281e5fc75ec3cfdfce90be1b6e84bb2480bd67442d9149a5b6c6c87df5fe#r1:house:snow:small:012",
-      "originalVisual": "sha256:7ccb281e5fc75ec3cfdfce90be1b6e84bb2480bd67442d9149a5b6c6c87df5fe#r1:house:snow:small:012",
-      "functional": "sha256:84849cb4c0f003122829ad527bd2c725079b61ab993bc44916b90cf73d1c918e#r1:house:snow:small:012",
-      "placementReceipt": "sha256:6a004dc6bdf5bcb37dbc1350bc566ea3f6004b86aa09e75ad3a91598b6e890fa#r1:house:snow:small:012",
-      "prefabQualificationReceiptSha256": "fccfb2733057b310f83039faf221f603b6629d5151612523bc6235ceae32ed28",
+      "native": "sha256:759791613ae716a371a52202d2d1be18e00320a58ee6097af5bbfd0857edef08#r1:lighthouse:mountain:medium:002",
+      "originalVisual": "sha256:759791613ae716a371a52202d2d1be18e00320a58ee6097af5bbfd0857edef08#r1:lighthouse:mountain:medium:002",
+      "functional": "sha256:49f2a65ca9be11dce4e63291860e3a03129e909b5ecf3804dd526a2198c99d70#r1:lighthouse:mountain:medium:002",
+      "placementReceipt": "sha256:587ba2bfbd8ec1c2ec9f87200bb56ea497f31ccfcb09ca251d690267be70ca51#r1:lighthouse:mountain:medium:002",
+      "prefabQualificationReceiptSha256": "dbd2be59f286296afab4a46309ef1206acbacbe798ce61ecf9b97369ca6ed739",
       "siteQualificationReceiptsSha256": [
-        "6a004dc6bdf5bcb37dbc1350bc566ea3f6004b86aa09e75ad3a91598b6e890fa",
-        "75ae0cbc78993ffb210719590c1ed4373b55a0a9b045d51a42e46cdb9a6d9634"
-      ],
-      "residentCapacity": 2,
-      "placementContractSha256": "cd35ca3a52bbe1c82b43b8dccbdf3f9fef9fd3a56b586bcb214750c87412fe1e"
+        "587ba2bfbd8ec1c2ec9f87200bb56ea497f31ccfcb09ca251d690267be70ca51",
+        "3c2cdf02f0c18c74d55fc9c0a66ca5856eccfd072d0f87752ee8a653365338b9"
+      ]
     }
   ]
 }

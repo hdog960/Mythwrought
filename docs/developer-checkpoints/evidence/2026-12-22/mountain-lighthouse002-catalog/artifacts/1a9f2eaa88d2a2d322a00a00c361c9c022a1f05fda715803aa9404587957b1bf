@@ -1,0 +1,130 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 4537,
+    "columns": 9627,
+    "bearingRequests": 1232062,
+    "supported": 1259,
+    "scored": 118,
+    "checks": 1,
+    "waterColumns": 2301,
+    "refusals": {
+      "no-straight-outlet": 1035,
+      "missing-dry-bearing": 2243,
+      "prestige-cut-depth": 274
+    },
+    "coarseParcelRefusals": 4872,
+    "coarseParcelSurvivors": 4537,
+    "rankMs": 4091,
+    "caveRepairColumns": 136,
+    "brushHintColumns": 0,
+    "receiverMs": 1434
+  },
+  "planSha256": "160b02bcad2c471c0428615f6524c5496e84794c693a566b374e163eda9707c9",
+  "pendingIntrinsic": {
+    "sha256": "e563abc4893441200a4a9e4a2244e66cd30f492b36b814fbb1b0152b68712f45",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "settlement": "village"
+  },
+  "pairSha256": "e1ff49c25b6fcfdc11eb0f7ca7b5b6f9f45a6707c1621017aef639d1a32fd7f9",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:1518278573:-6:8",
+      "seed": 1518278573,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "110bf8cdac4b118a2a842aef81f8f6bda10c10522e098721763b9d8097754c09",
+    "original": {
+      "canonicalId": "r1:lighthouse:mountain:medium:002",
+      "sourceVersion": "9a20b2f6d341dffc6fc609201750447e2fe6872af9bf76ddb200e51b8102b665"
+    },
+    "pose": {
+      "origin": [
+        -4269,
+        16,
+        6498
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          -4252,
+          15,
+          6495
+        ],
+        [
+          -4252,
+          15,
+          6494
+        ],
+        [
+          -4252,
+          15,
+          6493
+        ],
+        [
+          -4252,
+          15,
+          6492
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            -4252,
+            14,
+            6494
+          ],
+          "prior": 506,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -4252,
+            14,
+            6493
+          ],
+          "prior": 506,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        -4252,
+        16,
+        6497
+      ],
+      [
+        -4252,
+        15,
+        6496
+      ],
+      [
+        -4252,
+        15,
+        6495
+      ]
+    ]
+  },
+  "inputSha256": "cd042971b0d95131b976e3fef8d56b873e04191faab558c31cd59249dc665a84",
+  "beforeSha256": "110bf8cdac4b118a2a842aef81f8f6bda10c10522e098721763b9d8097754c09",
+  "source": {
+    "canonicalId": "r1:lighthouse:mountain:medium:002",
+    "sourceVersion": "9a20b2f6d341dffc6fc609201750447e2fe6872af9bf76ddb200e51b8102b665",
+    "placementContractSha256": "b97f59b36d8518145c17a0e3b35145b7d759680f531a1fcbc90bbc1fcc89f271"
+  },
+  "siteSha256": "2fdbf6f165371b56bc25fe2525f1726bbe666299129ffd2799e4ffc66d96f5a1",
+  "sourceUnchanged": true,
+  "milliseconds": 34466,
+  "authority": "detached-only",
+  "admitted": false
+}

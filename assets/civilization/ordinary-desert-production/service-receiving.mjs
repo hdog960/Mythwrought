@@ -243,5 +243,41 @@ export const fixtureOverlays = {
   "r1:greenhouse:temperate:medium:003": {
     "sourceVersion": "d85c28c7c61540508da3c21f50f373898506f9c1d1d2cbe549f436e0110f562c",
     "overrides": []
+  },
+  "r1:lighthouse:mountain:medium:002": {
+    "sourceVersion": "9a20b2f6d341dffc6fc609201750447e2fe6872af9bf76ddb200e51b8102b665",
+    "overrides": [],
+    "pairedDoors": [
+      {
+        "id": "r1:lighthouse:mountain:medium:002#portal:17,1,1",
+        "portalAt": [
+          17,
+          1,
+          1
+        ],
+        "cells": [
+          [
+            17,
+            1,
+            1
+          ],
+          [
+            17,
+            2,
+            1
+          ]
+        ],
+        "axis": [
+          0,
+          1
+        ],
+        "yaw": 0,
+        "openOffset": 0.1,
+        "asset": "pack2:020",
+        "initialOpen": true,
+        "from": "outside",
+        "to": "keeper-hall"
+      }
+    ]
   }
 };
