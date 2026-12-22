@@ -1,7 +1,7 @@
 import {planExactForestFillRetry} from './plan-exact-forest-fill-retry.mjs';
 import {createPrestigeLotBudget} from './prestige-lot-budget.mjs';
-import {planPrestigeBearingGap,prestigeBearingGapView,readPrestigeOpenDryGround} from '../../src/civilization/prestige-bearing-gap.mjs';
-import {createGeneratedTreeBearingReader,planGeneratedTreeClearance,generatedTreeClearanceView,isSuppressedForestGrove,isEnchantedTreeMaterial} from '../../src/civilization/prestige-generated-trees.mjs';
+import {planPrestigeBearingGap,prestigeBearingGapView,readPrestigeOpenDryGround,rederivePrestigeBearingGaps} from '../../src/civilization/prestige-bearing-gap.mjs';
+import {createGeneratedTreeBearingReader,planGeneratedTreeClearance,generatedTreeClearanceView,isSuppressedForestGrove,isForestCanopyClearanceMaterial} from '../../src/civilization/prestige-generated-trees.mjs';
 import {createSnowTreeBearingReader,planSnowTreeClearance} from '../../src/civilization/prestige-snow-bearing.mjs';
 import {FourRegionWorld} from '../../src/manual-biomes/profile-world.mjs';
 import {Pack2LiveWorld} from '../../src/pack2-world.mjs';
@@ -175,7 +175,7 @@ export async function rankResidentialTurns(world,site,contracts,bounds) {
 }
 
 export async function planInitialPrestigeFrontage({ world, storage, site, catalog, source, beforeSha256,
-  siteSha256, buildHearthsDoorSuccessor, bounds, pendingTheater, cityFirstRoad=false, stageVillageHill=false, lotBudget=createPrestigeLotBudget() } = {}) {
+  siteSha256, buildHearthsDoorSuccessor, bounds, pendingTheater, nativeUpperReview, cityFirstRoad=false, stageVillageHill=false, lotBudget=createPrestigeLotBudget() } = {}) {
   const { radius, maxColumns, targetScores, maxChecks } = bounds ?? {};
   const metrics = { poses:0, columns:0, bearingRequests:0, supported:0, scored:0, checks:0, waterColumns:0, refusals:{} };
   const refuse = state => ({ ok:false, state, metrics });
@@ -607,14 +607,14 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     const proposal = { kind:prestigeProposalKind, scope:{site:site.id,seed,generator}, beforeSha256,
       original:{canonicalId,sourceVersion}, pose, road, approach,...(forestPlan&&{[treeField]:forestContacts}),...(selectedCaveColumns.length&&{caveBearingColumns:selectedCaveColumns}) };
     const started = performance.now();
-    const result = await preparePrestigeSettlement({world, storage, site, catalog, proposal, reservedAt, buildHearthsDoorSuccessor});
+    const result = await preparePrestigeSettlement({world, storage, site, catalog, proposal, reservedAt, buildHearthsDoorSuccessor,nativeUpperReview});
     metrics.receiverMs = (metrics.receiverMs??0) + Math.round(performance.now()-started);
     if (!current() || hash(site)!==siteSha256 || hash(contract)!==placementContractSha256)
       return refuse('stale-frontage');
     if(lotBudget.expired(lot)||lotBudget.overallExpired())continue;
     if (!result.ok || !result.placement || !result.paving) {
       const failure={...refuse(result.state ?? 'missing-initial-pair'),proposal,at:result.at,
-        protection:result.protection,reason:result.reason,sectionKey:result.sectionKey,pack3Budget:result.pack3Budget};
+        protection:result.protection,reason:result.reason,sectionKey:result.sectionKey,pack3Budget:result.pack3Budget,nativeUpperMeasurement:result.nativeUpperMeasurement};
       if(result.state!=='prestige-stock-refusal') return failure;
       // Only a layout refusal on the unchanged primary may advance to the next
       // independent fit. Never retry a stale input, owner error or failed journal.
@@ -624,7 +624,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       continue;
     }
     const {planBytes, planSha256, placement, paving} = result;
-    return {ok:true, metrics, planSha256, pair:{scope:proposal.scope, proposal, planBytes, placement, paving}};
+    return {ok:true, metrics, planSha256,nativeUpperMeasurement:result.nativeUpperMeasurement,pair:{scope:proposal.scope, proposal, planBytes, placement, paving}};
   }
   // A hill preview is unsigned and never an accepted stage pair. Do not
   // increase the receiver check budget or disturb successful shallow plans.
@@ -797,19 +797,20 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
   const cleared=grove ? treesCleared(world,grove.has) : !forest ? world : generatedTreeClearanceView(world,(x,y,z)=>{
     const k=worldKey(x,y,z);
     if(forestProofs.has(k))return true;
-    if(forestDenied.has(k)||!isEnchantedTreeMaterial(world.get(x,y,z)))return false;
+    if(forestDenied.has(k)||!isForestCanopyClearanceMaterial(world.get(x,y,z),world,x,y,z))return false;
     const proof=planGeneratedTreeClearance(world,{probes:[[x,y,z]],reservedAt});
     if(!proof.ok||!proof.cells.length){forestDenied.add(k);forestMetrics.denied++;return false;}
     for(const {at} of proof.cells)forestProofs.set(worldKey(...at),at);
     forestMetrics.sourceProofs++;
     return forestProofs.has(k);
   });
-  let result=surveyPairedTheater({input:original,site,world:cleared,reservedAt,blockedXZ,bounds,metrics,lotBudget,roadBiomeAllowed,roadReservedAt,repairBearing:(x,z)=>planPrestigeBearingGap(world,site,x,z,{reservedAt,view:cleared})});
+  let hillChoice;
+  let result=surveyPairedTheater({input:original,site,world:cleared,reservedAt,blockedXZ,bounds,metrics,lotBudget,roadBiomeAllowed,roadReservedAt,
+    onFootingRefused:forest?(pose,contract)=>{hillChoice??={pose,contract};}:undefined,repairBearing:(x,z)=>planPrestigeBearingGap(world,site,x,z,{reservedAt,view:cleared})});
   let firstFailure;
   while(result.candidate){
     const {candidate,road,options,placement}=result;
-    // Until the detached placement owner applies these exact repaired columns, never stage a projected-only bearing.
-    if(result.gapFills?.length)return {ok:false,state:"cave-gap-stage-required",metrics,pose:{origin:candidate.plan.origin,turns:candidate.plan.turns},gapFills:result.gapFills};
+    const useCave=Boolean(result.gapFills?.length);
     const input={...original,placement};
     const {plan,approaches}=candidate;
     if(lotBudget.overallExpired())return {ok:false,state:'search-timed-out',metrics};
@@ -846,6 +847,14 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
             record:JSON.stringify({trees:p.trees,cells:p.cells.map(({at,material})=>[...at,material])}),before:JSON.stringify(before)};
         }else exactWorld=world;
       }
+      let ordinaryTheaterCave;
+      if(useCave){
+        assert(!grove,'mixed-temperate-grove-and-cave');
+        const proven=rederivePrestigeBearingGaps(world,site,result.gapFills,{reservedAt,view:exactWorld});
+        assert(proven,'stale-theater-cave-fill');
+        ordinaryTheaterCave={...proven,before:JSON.stringify(before),reservedAt};
+        exactWorld=prestigeBearingGapView(exactWorld,proven.fills);
+      }
       checkTheaterSupport(exactWorld,candidate,reservedAt,grove?.inspectFill);
       const exactBearing=(x,z)=>readSettlementPlotBearing(exactWorld,x,z,settlementBiomeAt(x,z,world.seed));
       const exactReserved=(x,z,road=false)=>{
@@ -854,19 +863,19 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
         const col=exactBearing(x,z);
         return !col||col.water||(foreign?roadReservedAt:reservedAt)(x,col.topY,z)!==false;
       };
-      const replay=forest?{...options,bearingColumnAt:exactBearing,isReserved:exactReserved,
+      const replay=forest||useCave?{...options,bearingColumnAt:exactBearing,isReserved:exactReserved,
         approachReserved:(x,z)=>exactReserved(x,z,true),approachSurfaceAt:(x,z)=>exactReserved(x,z,true)?null:
           {topY:exactBearing(x,z).topY,bearing:true,kind:settlementBiomeAt(x,z,world.seed)}}:options;
       // Re-evaluate the exact selected threshold, footprint and outlet without remote trial trees.
-      if(forest)assert(road.route.every(([a,b,c])=>!endpointConflict(exactWorld,site,[a,b,c],false,
+      if(forest||useCave)assert(road.route.every(([a,b,c])=>!endpointConflict(exactWorld,site,[a,b,c],false,
           (x,y,z)=>settlementBiomeAt(x,z,world.seed)===site.biome?reservedAt(x,y,z):roadReservedAt(x,y,z),roadBiomeAllowed)) &&
         verifyPavedVillageConnections(exactWorld,[road.route]).ok,'forest-exact-road-refused');
       const fresh=prepareHearthVillagePlacement(()=>exactWorld,site,placement,planBuildingPlacement,candidate,replay);
       assert(fresh.ok,fresh.reason);
       const stable=()=>currentSource() && !fresh.checkRevision();
-      const materializer=await prepareSettlementMaterializer({world,...(!grove && !forestTrees && {priorSave:before}),
+      const materializer=await prepareSettlementMaterializer({world,...(!grove && !forestTrees && !ordinaryTheaterCave && {priorSave:before}),
         survey:{site,plots:[{candidate}],isCurrent:stable,
-          ...(grove && {trees:{contacts,reservedAt,record:JSON.stringify(grove.record),before:JSON.stringify(before)}}),...(forestTrees && {trees:forestTrees})},
+          ...(grove && {trees:{contacts,reservedAt,record:JSON.stringify(grove.record),before:JSON.stringify(before)}}),...(forestTrees && {trees:forestTrees}),...(ordinaryTheaterCave&&{ordinaryTheaterCave})},
         catalog:{get:id=>id===source.canonicalId?{sourceVersion:source.sourceVersion,placement}:null,loadBlueprint:async(id,o)=>id===source.canonicalId && o.version===source.sourceVersion &&
           o.settlement==='village'?blueprint:null}});
       if(lotBudget.expired(lot)||lotBudget.overallExpired()){result=advanceTimedOut();continue;}
@@ -891,11 +900,14 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
       assert(consecutiveVillageRoadStages(record,paved.record,scope));
       const final=reopen(paved.record);
       assert.deepEqual(final.stage.road,road.cells);
+      if(ordinaryTheaterCave)for(const {at,fill} of ordinaryTheaterCave.fills)
+        assert.equal(final.loaded.get(...at),fill,'lost theater cave fill on cold reopen');
       const walks=verifyMountedTheater(final.loaded,input,candidate,road.route);
       assert(stable() && fresh.recheck().ok,'stale theater draft');
       if(lotBudget.expired(lot)||lotBudget.overallExpired()){result=advanceTimedOut();continue;}
       return {ok:true,state:'detached-ordinary-theater',metrics,...(basis && {selectedContract:basis}),pose:{origin:plan.origin,turns:plan.turns},
         foundationCells:plan.foundationCells,contacts:placement.foundations.length,approaches,route:road.route,
+        ...(ordinaryTheaterCave&&{caveFill:{columns:ordinaryTheaterCave.columns,cells:ordinaryTheaterCave.fills.length}}),
         entrances:walks.map(w=>({door:w.entrance,forward:w.forward.ok,reverse:w.reverse.ok})),
         ordinary:{placement:record,paving:paved.record,scope}};
     } catch(e) {
@@ -906,6 +918,15 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
       if(!basis || !result.next)break;
       result=result.next();
     }
+  }
+  if(hillChoice&&!lotBudget.overallExpired()){
+    try{
+      const {stageOrdinaryTheaterHill}=await import('./stage-ordinary-theater-hill.mjs');
+      const hill=await stageOrdinaryTheaterHill({world,site,before,source,handle,input:original,...hillChoice,forestProofs,
+        current,reservedAt,blockedXZ,roadBiomeAllowed,roadReservedAt,bounds,lotBudget});
+      if(hill.ok)return {...hill,metrics:{...metrics,ordinaryTheaterHill:hill.metrics}};
+      metrics.ordinaryTheaterHill={reason:hill.reason,at:hill.at};
+    }catch(e){metrics.ordinaryTheaterHill={reason:e.message};}
   }
   return lotBudget.overallExpired()?{ok:false,state:'search-timed-out',metrics}:lotBudget.timedOut.size?{ok:false,state:'lot-timed-out',metrics}:
     firstFailure??{ok:false,state:'no-paired-theater-frontage',metrics};

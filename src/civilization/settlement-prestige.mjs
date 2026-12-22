@@ -1,4 +1,4 @@
-import {exactWispglassNativeFinalLimit} from './reviewed-settlement-upper-allowance.mjs';
+import {exactWispglassNativeFinalLimit,bindNativeUpperReview} from './reviewed-settlement-upper-allowance.mjs';
 import { reviewedHillFootingStamp } from './reviewed-hill-footing.mjs';
 import { settlementEarthworksDigest } from './settlement-earthworks.mjs';
 import { consecutiveVillageRoadStages, openVillagePlacementStage } from './placement-stage.mjs';
@@ -19,7 +19,7 @@ const sha = text => settlementEarthworksDigest(text);
  * terrain nor road rows from a proposal are ever used directly for writes.
  */
 export async function preparePrestigeSettlement({ world, storage, site, catalog, proposal,
-  reservedAt, buildHearthsDoorSuccessor, expectedPlanBytes, pavedRoutePermit, verifyPavedRoutePermit, sharedYardEdge, reviewedHillFooting, composedHillJointRoad }) {
+  reservedAt, buildHearthsDoorSuccessor, expectedPlanBytes, pavedRoutePermit, verifyPavedRoutePermit, sharedYardEdge, reviewedHillFooting, composedHillJointRoad, nativeUpperReview }) {
   const scope = { site: site?.id, seed: world?.seed, generator: world?.base.generationProfile?.generator };
   if (typeof scope.site !== 'string' || typeof scope.generator !== 'string' || !Number.isSafeInteger(scope.seed) ||
       proposal?.kind !== prestigeProposalKind || !digest.test(proposal.beforeSha256 ?? '') ||
@@ -95,9 +95,14 @@ export async function preparePrestigeSettlement({ world, storage, site, catalog,
   const planSha256 = await sha(planBytes);
   const isCurrent = () => bytes(readBefore()) === before;
   if (!isCurrent()) return refused('stale-prestige-before-image');
+  const nativeUpper = nativeUpperReview===undefined ? null :
+    await bindNativeUpperReview(nativeUpperReview,{scope,original:{canonicalId,sourceVersion},
+      pose:{origin:candidate.plan.origin,turns:candidate.plan.turns},beforeSha256:proposal.beforeSha256,
+      contract:entry.placement,blueprint,planBytes,planSha256,isCurrent});
+  if(nativeUpperReview!==undefined&&!nativeUpper)return refused('different-native-upper-review');
   try {
     const materializer = await prepareSettlementMaterializer({ world, catalog, buildHearthsDoorSuccessor,
-      survey: { site, plots: [{ candidate }], isCurrent, ownedFinalLimit(key){ return exactWispglassNativeFinalLimit({scope,plan:{...proposal.original,...proposal.pose},beforeSha256:proposal.beforeSha256,planSha256},key); } } });
+      survey: { site, plots: [{ candidate }], isCurrent,nativeUpperGroup:nativeUpper?.group?nativeUpper:undefined, ownedFinalLimit(key){ return nativeUpper ? nativeUpper.tokenFor(key) : exactWispglassNativeFinalLimit({scope,plan:{...proposal.original,...proposal.pose},beforeSha256:proposal.beforeSha256,planSha256},key); } } });
     const result = materializer.stage(storage);
     if (!result.ok) return result;
     const placement = openVillagePlacementStage(result.record, scope).stage;
@@ -105,9 +110,10 @@ export async function preparePrestigeSettlement({ world, storage, site, catalog,
         result.paving && !consecutiveVillageRoadStages(result.record, result.paving, scope))
       return refused('different-prestige-stage-chain');
     return Object.freeze({ ok: true, planBytes, planSha256, placement: result.record,
-      ...(result.paving && { paving: result.paving }) });
+      ...(result.paving && { paving: result.paving }),
+      ...(nativeUpper?.evidence() && {nativeUpperMeasurement:nativeUpper.evidence()}) });
   } catch (error) {
     if (!(error instanceof SettlementLayoutRefusal)) throw error;
-    return { ...refused('prestige-stock-refusal'), ...describeSettlementLayoutRefusal(error) };
+    return { ...refused('prestige-stock-refusal'), ...describeSettlementLayoutRefusal(error), ...(nativeUpper?.evidence()&&{nativeUpperMeasurement:nativeUpper.evidence()}) };
   }
 }

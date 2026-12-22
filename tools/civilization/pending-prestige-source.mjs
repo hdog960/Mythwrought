@@ -92,6 +92,24 @@ export async function openPendingPrestigeSources(builder,production) {
     assert.deepEqual([registered.category,registered.biome,registered.size,entry.sourceVersion],[category,biome,size,sourceVersion]);
     const eligibleClasses=classes.filter(c=>isSettlementSizeEligible(c,size));
     const ordinaryClasses=eligibleClasses.filter(classification=>production.acceptsSite({biome,classification}));
+    if(category==='theater' && fixture && ordinaryClasses.includes('village')){
+      const {hasArchivedAdjacentTheaterLeaves,openPendingTheater,theaterInputs}=await import('./paired-theater-frontage.mjs');
+      if(hasArchivedAdjacentTheaterLeaves(blueprint,fixture.placement)){
+        const placementContractSha256=hash(fixture.placement);
+        const source={...subject,placementContractSha256};
+        const reviewed=await openPendingTheater(builder,source);
+        const {placement,expectedNavigation}=theaterInputs(reviewed,source,{classification:'village',biome});
+        return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,
+          sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256:placementContractSha256,
+          turns:reviewed.turns,dimensions:placement.dimensions,contacts:placement.foundations.length,
+          entrances:placement.entrances,targets:blueprint.routeTargets,voxels:blueprint.voxels.length,
+          basis:'archived-adjacent-trade-frontage',intrinsic:{builderEvidenceSha256:reviewed.evidenceSha256,
+            preservedDoorPairs:2,reachedPositions:expectedNavigation,siteProofTransferred:false},
+          state:'pending-source-derived',initialRequest:{producer:'frozen-builder',source},
+          receiver:'--pending-theater',requires:['prefab-receipt','site-evidence','owner-review']},
+          retainedRefusal:'requires-initial-theater-receiver'};
+      }
+    }
     if(category==='theater' && !fixture && ordinaryClasses.includes('village')) {
       const {singleTheaterContract}=await import('./paired-theater-frontage.mjs');
       const {createTradeFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');

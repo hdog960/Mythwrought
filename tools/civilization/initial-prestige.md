@@ -149,3 +149,18 @@ Detached drafts do not change the predecessor. No timer is applied to install,
 normal gameplay, Save, offline recovery, or publication. A required independent
 site still needs its own authenticated input; timing out does not authorize
 another site or count as an independent placement.
+
+### Exact native upper-section measurement
+
+For a known final-render refusal, a byte-pinned --pending-intrinsic request may set
+bounds.exactOrigin and bounds.reviewedUpperSection (a single key such as
+sky:-217,-121,0, or all-authored for a complete scoped staging group).
+This developer path accepts turn-zero frozen originals only, not discovery or a
+widened site search. Use the same pristine before image and a current intrinsic
+report. Source, contract, exact derived plan and before bytes must match. The
+section must contain original source cells, and terrain and roads still pass the
+usual receiver. The report includes nativeUpperMeasurement only from the stock composed geometry; a group reports every affected section,
+both full and above-default bytes. A stage requires every native phase to fit 2 MiB
+and the combined group to fit unchanged surface-construction resident ceilings;
+all affected sections are recomposed from the persisted after-paving owners. It cannot be used as a runtime grant, site approval, or a
+substitute for installed visuals, Settings Save and stopped-origin recovery.

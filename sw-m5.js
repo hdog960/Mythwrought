@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261222-alpha-gatehouse-251-dev-a';
-const ASSET_RELEASE='20261222-alpha-gatehouse-251-dev-a';
+const CACHE_NAME=CACHE_PREFIX+'20261222-alpha-terrain-source-review-dev-a';
+const ASSET_RELEASE='20261222-alpha-terrain-source-review-dev-a';
 const SOURCE_ASSETS=[
   "./src/civilization/ordinary-gatehouse.mjs",
   "./src/civilization/original-gatehouse-gate.mjs",
@@ -765,6 +765,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/settlement-hillside.mjs",
   "./src/civilization/prestige-generated-trees.mjs",
   "./src/civilization/prestige-bearing-gap.mjs",
+  "./src/civilization/ordinary-theater-hill.mjs",
   "./src/civilization/prestige-snow-bearing.mjs",
   "./src/civilization/snow-city-service-bearing.mjs",
   "./src/civilization/snow-city-hill-preview.mjs",
@@ -789,6 +790,8 @@ const SOURCE_ASSETS=[
   "./src/civilization/reviewed-settlement-upper-allowance.mjs",
   "./assets/civilization/reviewed-wispglass-upper/pair.json",
   "./assets/civilization/reviewed-wispglass-upper/source.json",
+  "./assets/civilization/reviewed-wispglass-upper/alternate-pair.json",
+  "./assets/civilization/reviewed-wispglass-upper/alternate-measurement.json",
   "./src/civilization/reviewed-frostfold-whitehook.mjs",
   "./src/civilization/village-connection.mjs",
   "./src/civilization/village-plot.mjs",

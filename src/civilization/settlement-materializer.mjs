@@ -1,4 +1,6 @@
-import { planGeneratedTreeClearance } from './prestige-generated-trees.mjs';
+import {rederiveOrdinaryTheaterHill} from './ordinary-theater-hill.mjs';
+import { generatedTreeClearanceView, planGeneratedTreeClearance } from './prestige-generated-trees.mjs';
+import { rederivePrestigeBearingGaps } from './prestige-bearing-gap.mjs';
 import { verifySnowCityServiceBearing } from './snow-city-service-bearing.mjs';
 import { MANUAL14_EXPANDED_MAX_ROWS } from '../builder-assets/manual14-expanded-documents.mjs';
 import { createManual14ExpandedBridge, createManual14SavedBridge, MANUAL14_MAX_CELLS,
@@ -16,7 +18,7 @@ import { PACK5_BUILDER_MAX_INSTANCES, PACK5_FIRED_BRICK } from '../pack5-integra
 import { combineTerrainVertices, composeTerrainMesh, prepareOwnedUpperSource } from '../terrain-mesh-composition.mjs';
 import { BLOCK, CHUNK_SIZE, chunkCoord, meshChunk, worldKey } from '../voxel.mjs';
 import { physicalCellY, runtimeMeshKey, runtimeSectionForY } from '../world-height.mjs';
-import { UpperTerrainBudgetExceeded, validateUpperSectionGeometry } from '../world-height-budget.mjs';
+import { planNativeUpperStaging, UpperTerrainBudgetExceeded, validateUpperSectionGeometry } from '../world-height-budget.mjs';
 import { createHearthRoofScreen, housePositions, placeHouse, placeHouses, resolveHearthCell, validateHearthManual14Budget } from './hearth-materializer.mjs';
 import { originalBlacksmithHearthPlacements } from './original-blacksmith-hearth.mjs';
 import { openManual14ConstructionWorldStorage } from './manual14-construction-world-storage.mjs';
@@ -318,12 +320,12 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
     const [cx, cz, section] = name.split(',').map(Number);
     if (section === 0) surfaceOwners.add(runtimeMeshKey(cx, cz, section));
   }
-  function validateUpperFurnishings(ownedFinalLimit) {
+  function validateUpperFurnishings(ownedFinalLimit, nativeUpperGroup) {
     const measured = [];
-    for (const key of new Set([...upperFurnitureOwners, ...upperFittingOwners, ...upperTradeOwners, ...surfaceOwners, ...roofOwners])) {
+    for (const key of new Set([...upperFurnitureOwners, ...upperFittingOwners, ...upperTradeOwners, ...surfaceOwners, ...roofOwners, ...(nativeUpperGroup?.keys??[])])) {
       const upper = key.startsWith('sky:');
       const [cx, cz, index] = (upper ? key.slice(4) : key).split(',').map(Number), section = upper ? index + 1 : 0;
-      const indexedRoofCandidate = roofOwners.has(key) && pack3?.runtime.chunkNeedsIndex(cx, cz, section);
+      const indexedRoofCandidate = (roofOwners.has(key)||nativeUpperGroup?.keys.includes(key)) && pack3?.runtime.chunkNeedsIndex(cx, cz, section);
       try {
         if (!upper && !indexedRoofCandidate) {
           const rows = manual14.layer.entriesInSection(cx, cz, section);
@@ -336,7 +338,7 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
             original = prepareOwnedUpperSource(meshChunk(world, cx, cz, section), count);
         } });
         if (!upper && !indexedRoofCandidate && !fittings.indexedOpaque) continue;
-        if (upper && !indexedRoofCandidate && !expandedManual14Store && !fittings.packedOpaque && !fittings.indexedOpaque && !fittings.indexedTransparent &&
+        if (upper && !nativeUpperGroup?.keys.includes(key) && !indexedRoofCandidate && !expandedManual14Store && !fittings.packedOpaque && !fittings.indexedOpaque && !fittings.indexedTransparent &&
             !upperFurnitureOwners.has(key) && !upperTradeOwners.has(key)) continue;
         original ??= meshChunk(world, cx, cz, section);
         const { vertices, indices, roofInstances, indexedRoofSelectors, styledOpaque } = composeTerrainMesh(original, pack3?.runtime, fittings.opaque,
@@ -354,6 +356,13 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
           throw error;
         throw new SettlementLayoutRefusal(error.message, key);
       }
+    }
+    if(nativeUpperGroup){
+      const result=nativeUpperGroup.evidence();
+      if(!result?.complete)throw new SettlementLayoutRefusal('Incomplete authenticated upper section measurement');
+      const phases=planNativeUpperStaging(result.sections);
+      if(!phases)throw new SettlementLayoutRefusal('Authenticated upper section phases exceed stock staging or resident owner budget');
+      nativeUpperGroup.recordPhases(phases);
     }
     upperFurnitureOwners.clear();
     upperFittingOwners.clear();
@@ -455,7 +464,7 @@ export function applyPreparedSettlementTerrain(world, site, candidates, protecti
 }
 
 export async function prepareSettlementMaterializer({ world, survey, catalog, buildHearthsDoorSuccessor, priorSave }) {
-  const { site, trees, snowCityBearing } = survey;
+  const { site, trees, snowCityBearing, ordinaryTheaterCave, ordinaryTheaterHill } = survey;
   const requireCurrent = () => {
     if (!survey.isCurrent()) throw Error('Source changed during settlement materialization');
   };
@@ -535,21 +544,28 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
   const mixedOwners = positioned.some(place => place.overlay && hearthUsesPack3(place));
   if (hillside && terrainCandidates.length)
     throw new SettlementLayoutRefusal('Hillside receiver needs its own terrain-preparation draft');
-  if(trees?.kind==='ordinary-forest-theater'){
+  if(trees?.kind==='ordinary-forest-theater'||ordinaryTheaterCave){
     const {blueprint,plan,approaches}=positioned[0]??{}, contract=plan&&catalog.get?.(plan.canonicalId)?.placement;
     const edge=contract?.setbacks, basis=approaches?.[0]?.at(-1), direction=plan&&[[0,-1],[1,0],[0,1],[-1,0]][plan.turns];
-    if(site.biome!=='enchanted-forest'||site.classification!=='village'||blueprint?.category!=='theater'||
-      contract?.sourceVersion!==plan?.sourceVersion||!Number.isInteger(edge)||edge<0||edge>8||!basis||!direction||
-      !Array.isArray(trees.contacts)||!trees.contacts.length)throw new SettlementLayoutRefusal('Unverified Forest theater clearance');
+    if(trees?.kind==='ordinary-forest-theater'&&site.biome!=='enchanted-forest'||site.classification!=='village'||blueprint?.category!=='theater'||
+      contract?.sourceVersion!==plan?.sourceVersion||!Number.isInteger(edge)||edge<0||edge>8||!basis||!direction)
+      throw new SettlementLayoutRefusal('Unverified ordinary theater terrain preparation');
     const lanes=new Set([...approaches.flat(),...Array.from({length:3},(_,i)=>[basis[0]+direction[0]*(i+1),0,basis[2]+direction[1]*(i+1)])].map(([x,,z])=>x+','+z));
     const {min,max}=plan.bounds;
-    if(trees.contacts.some(at=>!Array.isArray(at)||at.length!==3||!at.every(Number.isSafeInteger)||
-      !lanes.has(at[0]+','+at[2])&&!(at[0]>=min[0]-edge&&at[0]<max[0]+edge&&at[2]>=min[2]-edge&&at[2]<max[2]+edge)))
+    const inScope=at=>Array.isArray(at)&&at.length===3&&at.every(Number.isSafeInteger)&&
+      (lanes.has(at[0]+','+at[2])||at[0]>=min[0]-edge&&at[0]<max[0]+edge&&at[2]>=min[2]-edge&&at[2]<max[2]+edge);
+    if(trees?.kind==='ordinary-forest-theater'&&(!Array.isArray(trees.contacts)||!trees.contacts.length||trees.contacts.some(at=>!inScope(at))))
       throw new SettlementLayoutRefusal('Unrelated Forest theater clearance');
+    if(ordinaryTheaterCave&&(hillside||priorSave||positioned.length!==1||trees&&trees.kind!=='ordinary-forest-theater'||snowCityBearing||
+      typeof ordinaryTheaterCave.before!=='string'||!Array.isArray(ordinaryTheaterCave.fills)||!ordinaryTheaterCave.fills.length||
+      ordinaryTheaterCave.fills.some(f=>!inScope(f?.at))))throw new SettlementLayoutRefusal('Unrelated theater cave preparation');
   }
+  if(ordinaryTheaterHill&&(hillside||trees||ordinaryTheaterCave||snowCityBearing||priorSave||positioned.length!==1||
+      positioned[0].blueprint?.category!=='theater'||site.biome!=='enchanted-forest'||site.classification!=='village'))
+    throw new SettlementLayoutRefusal('Unrelated ordinary theater hill');
   if (trees && (hillside || positioned.length !== 1 || priorSave))
     throw new SettlementLayoutRefusal('Grove removal requires its single detached site');
-  const includePack3 = mixedOwners || Boolean((hillside || trees || snowCityBearing) && world.pack3Runtime) || positioned.some(place => place.blueprint?.voxels.some(cell => cell.material.startsWith('pack3:'))) ||
+  const includePack3 = mixedOwners || Boolean((hillside || trees || snowCityBearing || ordinaryTheaterCave || ordinaryTheaterHill) && world.pack3Runtime) || positioned.some(place => place.blueprint?.voxels.some(cell => cell.material.startsWith('pack3:'))) ||
     Boolean(priorSave && Object.hasOwn(priorSave, 'pack3'));
   const additions = settlementOverlayAdditions(positioned);
   const allowCompactPack1 = world.manual14Layer?.allowCompactPack1 === true;
@@ -618,6 +634,17 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
             throw new SettlementLayoutRefusal('Snow City bearing write refused');
         }
       }
+      if(ordinaryTheaterHill){
+        const bank=detachedDrafts.get(candidateWorld), plan=positioned[0].plan;
+        const bound=bank&&rederiveOrdinaryTheaterHill(ordinaryTheaterHill,candidateWorld,{before:JSON.stringify(bank),site,
+          pose:{origin:plan.origin,turns:plan.turns},contract:catalog.get?.(plan.canonicalId)?.placement});
+        if(!bound)throw new SettlementLayoutRefusal('Ordinary theater hill source changed');
+        removeGrove(candidateWorld,bound.trees.cells.map(({at,material})=>[...at,material]),JSON.stringify(bank),[],new Set(),cleared);
+        for(const {at,state} of bound.brush.edits){
+          if(candidateWorld.get(...at)!==BLOCK.AIR||!candidateWorld.set(...at,state.id)||candidateWorld.get(...at)!==state.id||
+             candidateWorld.edits.get(worldKey(...at))!==state.id)throw new SettlementLayoutRefusal('Ordinary theater hill write refused');
+        }
+      }
       // Prove the same whole trees again on the untouched draft, before any preparation changes a neighbor.
       const autoForest=trees?.kind === 'ordinary-forest-theater';
       const plan=autoForest && planGeneratedTreeClearance(candidateWorld,{probes:trees.contacts,reservedAt:trees.reservedAt});
@@ -626,7 +653,26 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
           inspectTemperateGroveBatch(candidateWorld, site, trees.contacts, trees.reservedAt));
       if (trees && (!proof.ok || JSON.stringify(proof.record) !== trees.record))
         throw new SettlementLayoutRefusal('Grove removal source changed: ' + (proof.reason ?? 'record'));
+      let cave;
+      if(ordinaryTheaterCave){
+        const before=detachedDrafts.get(candidateWorld);
+        if(!before||JSON.stringify(before)!==ordinaryTheaterCave.before)
+          throw new SettlementLayoutRefusal('Different theater cave before-image');
+        const view=autoForest?generatedTreeClearanceView(candidateWorld,plan.cells):candidateWorld;
+        cave=rederivePrestigeBearingGaps(candidateWorld,site,ordinaryTheaterCave.fills,{reservedAt:ordinaryTheaterCave.reservedAt,view});
+        if(!cave)throw new SettlementLayoutRefusal('Theater cave fill source changed');
+      }
       if(autoForest) removeGrove(candidateWorld,proof.record.cells,trees.before,[],new Set(),cleared);
+      if(cave){
+        const size=candidateWorld.edits.size;
+        for(const {at,material,fill} of cave.fills){
+          const key=worldKey(...at);
+          if(candidateWorld.edits.has(key)||candidateWorld.get(...at)!==material||!candidateWorld.set(...at,fill)||
+             candidateWorld.get(...at)!==fill||candidateWorld.edits.get(key)!==fill)
+            throw new SettlementLayoutRefusal('Theater cave fill write refused');
+        }
+        if(candidateWorld.edits.size!==size+cave.fills.length)throw new SettlementLayoutRefusal('Unexpected theater cave edits');
+      }
       const otherAir = applyPreparedSettlementTerrain(candidateWorld, site, terrainCandidates,
         layers.pack3 === null ? { knownEmptyOwners: ['pack3'] } : undefined);
       if(otherAir){preparedFoundationAir??=new Set();for(const key of otherAir)preparedFoundationAir.add(key);}
@@ -639,7 +685,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
         { writePack5: plot.writePack5, preparedFoundationAir, cleared });
       return plot;
     });
-    layers.validateUpperFurnishings(survey.ownedFinalLimit);
+    layers.validateUpperFurnishings(survey.ownedFinalLimit,survey.nativeUpperGroup);
     if (hillside && !verifyMountedHillsideReceiver(hillside, candidateWorld, hillsideHearth))
       throw new SettlementLayoutRefusal('Mounted hillside floor or approach is not walkable');
     return mounted;
@@ -686,7 +732,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
         (layers.pack3 && (world.pack3Runtime ? layers.pack3.runtime.serialize() !== world.pack3Runtime.serialize() :
           layers.pack3.runtime.size() !== 0)))
       return { ok: false, state: 'unsaved-source' };
-    if (hillside || trees || snowCityBearing) detachedDrafts.set(candidate, before);
+    if (hillside || trees || snowCityBearing || ordinaryTheaterCave || ordinaryTheaterHill) detachedDrafts.set(candidate, before);
     const reopened = saveNative(draft, candidate, layers, Boolean(takeReadback));
     requireCurrent();
     const scope = Object.freeze({ seed, generator, site: site.id });
@@ -713,7 +759,14 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
         throw new SettlementLayoutRefusal('Hillside deferred paving differs from the exact plan');
       const pavedDraft = draftVillagePlacementStorage(seed, roadStage.staged, world.base.authoredTerrain);
       const paved = openSource(pavedDraft);
-      mountSettlementConstruction(paved, pavedDraft, owners);
+      const pavedLayers=mountSettlementConstruction(paved, pavedDraft, owners);
+      // Independent native cold readback: rebuild every affected upper section
+      // from all six persisted after-paving banks. A changed measured byte count
+      // is refused by the same token before any proof is returned.
+      if(survey.nativeUpperGroup){
+        pavedLayers.validateUpperFurnishings(survey.ownedFinalLimit,survey.nativeUpperGroup);
+        survey.nativeUpperGroup.recordColdReadback();
+      }
       if(retainedLanding){
         const [x,feet,z]=retainedLanding, [rx,rf,rz]=route.at(-1);
         const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);

@@ -45,6 +45,16 @@ function checkRecess(blueprint, targets, traceTradeNavigation) {
 
 // No archived fixture: derive each turn from the original door and native budget.
 // Returns geometry, never a fixture, recovered site, or placement authority.
+// Adjacent leaves are distinct doors in one north frontage. Keep their order
+// and stock road participation; never turn the secondary leaf into a prop.
+export function hasArchivedAdjacentTheaterLeaves(blueprint,placement) {
+  const doors=blueprint?.category==='theater'&&blueprint.openings?.filter(o=>o.type==='entrance');
+  return !!(doors?.length===2&&doors.every(d=>d.doorSymbol==='pack2:020'&&d.y===2&&d.z===1&&d.clearHeightCells>=2)&&
+    Math.abs(doors[0].x-doors[1].x)===1&&placement?.entrances?.length===2&&
+    placement.entrances.every((d,i)=>d.road===true&&d.facing==='north'&&
+      JSON.stringify(d.at)===JSON.stringify([doors[i].x,doors[i].y,doors[i].z])));
+}
+
 export function singleTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation) {
   assert(hasSingleTheaterEntrance(blueprint),'invalid or obstructed single Y2 north theater entrance');
   assert(!blueprint.nativeMaterialOverrides?.length && blueprint.voxels.length===original.placements);
@@ -136,9 +146,7 @@ export async function openPendingTheater(builder, source) {
   assert.deepEqual(row.entrances,prior.entrances);
   assert.deepEqual(row.origin,prior.origin);
   assert(row.replay.navigation.reachedPositions>0);
-  const doors = blueprint.openings.filter(o=>o.type==='entrance');
-  assert(doors.length===2 && doors.every(d=>d.doorSymbol==='pack2:020' && d.y===2 && d.z===1) &&
-    Math.abs(doors[0].x-doors[1].x)===1,'expected two adjacent original trade entrances');
+  assert(hasArchivedAdjacentTheaterLeaves(blueprint,placement),'expected two adjacent original trade entrances');
   assert(blueprint.voxels.every(v=>!v.material.startsWith('pack5:') || v.physicalVariant),'missing physical variant');
   const handle = Object.freeze({canonicalId:id,sourceVersion:version,placementContractSha256,
     turns:prior.turns,biome:entry.biome,size:entry.size,evidenceSha256:prior.evidenceSha256});
@@ -241,9 +249,12 @@ export function theaterFootprintMask(placement,center,radius,blockedXZ) {
     mask[(z-z0)*size+x-x0]===1};
 }
 
-export function surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bounds,metrics,lotBudget,roadBiomeAllowed,roadReservedAt,repairBearing}) {
+export function surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bounds,metrics,lotBudget,roadBiomeAllowed,roadReservedAt,repairBearing,onFootingRefused}) {
   const {placement,planBuildingPlacement,tradeApproach,supportApproach}=input;
-  const {radius,maxColumns,maxChecks,targetScores}=bounds;
+  const {radius,maxColumns,maxChecks,targetScores,exactOrigin,exactTurns}=bounds;
+  if(exactOrigin!==undefined)assert(Array.isArray(exactOrigin)&&exactOrigin.length===3&&exactOrigin.every(Number.isSafeInteger)&&
+    [0,1,2,3].includes(exactTurns),'invalid exact theater pose');
+  else assert(exactTurns===undefined,'exact theater turn needs an origin');
   const gapRepairs=new Map(),seen=new Map(), key=(x,z)=>x+','+z;
   const revision=createMobSourceRevision(world), epoch=revision();
   // Only enumerate the ordered turns derived by the pinned Builder. The stock
@@ -332,17 +343,23 @@ export function surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bound
     metrics.poses=0;
     return {candidate:null,road:null,options};
   }
-  const place=(_,pose,terrain)=>planBuildingPlacement(choices.get(pose.turns),pose,terrain);
+  const place=(_,pose,terrain)=>{
+    const contract=choices.get(pose.turns),result=planBuildingPlacement(contract,pose,terrain);
+    if(result.reason==='foundation-depth')onFootingRefused?.(pose,contract);
+    return result;
+  };
   let tried=0;
   return next();
   function next() {
     let road, skip=tried;
     const result=surveyHearthVillagePlot(world,site,surveyContract,place,{
       ...options,isReserved:surveyReserved,bearingColumnAt,radius,stride:1,
+      ...(exactOrigin&&{screenPose:({origin})=>origin[1]===exactOrigin[1]||'outside-exact-pose'}),
       screenFoundation(x,z,turns){
         // A rejected draft can resume on the same immutable revision and budget.
         // Skip its completed prefix before consulting any world owner.
         if(skip>0){skip--;return 'prior-probe';}
+        if(exactOrigin&&(x!==exactOrigin[0]||z!==exactOrigin[2]||turns!==exactTurns))return 'outside-exact-pose';
         if(lotBudget?.overallExpired())return 'search-timed-out';
         if(lotBudget?.expired(key(x,z)))return 'lot-timed-out';
         if(seen.size+roadColumns.size>=maxColumns || metrics.checks>=Math.min(maxChecks,targetScores))return 'bounded-out';
@@ -395,7 +412,8 @@ export function surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bound
     for(const [reason,n] of Object.entries(result.refusals))if(reason!=='prior-probe')
       metrics.refusals[reason]=(metrics.refusals[reason]??0)+n;
     const selected=candidate && choices.get(candidate.plan.turns);
-    const gapFills=candidate?[...gapRepairs.entries()].filter(([k])=>{const [x,z]=k.split(',').map(Number),{min,max}=candidate.plan.bounds,edge=selected.setbacks;return x>=min[0]-edge&&x<max[0]+edge&&z>=min[2]-edge&&z<max[2]+edge;}).flatMap(([,cells])=>cells):[];
+    const usedRoute=new Set(candidate?[...candidate.approaches.flat(),...road.route].map(([x,,z])=>key(x,z)):[]);
+    const gapFills=candidate?[...gapRepairs.entries()].filter(([k])=>{const [x,z]=k.split(',').map(Number),{min,max}=candidate.plan.bounds,edge=selected.setbacks;return usedRoute.has(k)||x>=min[0]-edge&&x<max[0]+edge&&z>=min[2]-edge&&z<max[2]+edge;}).flatMap(([,cells])=>cells):[];
     return {candidate,road,options,placement:selected,gapFills,
       ...(candidate && (input.placements||lotBudget) && metrics.checks<Math.min(maxChecks,targetScores) && seen.size+roadColumns.size<maxColumns && {next})};
   }

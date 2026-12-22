@@ -20,6 +20,7 @@ import { openPinnedBuilderSources, readPinnedBlueprint } from './pinned-builder-
 import { assessIntrinsicReuse, builderIdentity, certifiedResidentialTurns } from './prefab-intrinsic-reuse.mjs';
 import { pins } from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
 import {createPrestigeLotBudget,LOT_DEADLINE_MS} from './prestige-lot-budget.mjs';
+import {openNativeUpperReview} from '../../src/civilization/reviewed-settlement-upper-allowance.mjs';
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
 
 const start = performance.now();
@@ -210,9 +211,16 @@ async function pendingSource(subject=source) {
 }
 const initialCatalog = pendingTheater ? null : mode ? await pendingSource() : archive;
 world??=reopen();
+const reviewedSection=bounds.reviewedUpperSection;
+const nativeUpperReview=reviewedSection===undefined?undefined:openNativeUpperReview({
+  scope:{site:site.id,seed,generator:world.base.generationProfile.generator},
+  original:{canonicalId:source.canonicalId,sourceVersion:source.sourceVersion},
+  pose:{origin:bounds.exactOrigin,turns:requestedTurn},beforeSha256,contractSha256:source.placementContractSha256,section:reviewedSection});
+assert(reviewedSection===undefined||mode==='--pending-intrinsic'&&producer==='frozen-builder'&&!discover&&!autoTurns&&nativeUpperReview,
+  'Native upper measurement requires an exact reviewed detached pending request');
 mountSettlementConstruction(world, storage, { includePack3: true, allowCompactPack1: true });
 const plan=async(subject,catalog,lotBudget)=>planInitialPrestigeFrontage({world, storage, site, siteSha256, source:subject, catalog,
-  beforeSha256, bounds, pendingTheater, lotBudget, stageVillageHill:!pendingTheater,
+  beforeSha256, bounds, pendingTheater,nativeUpperReview, lotBudget, stageVillageHill:!pendingTheater&&!nativeUpperReview,
   buildHearthsDoorSuccessor(blueprint) {
     assert.equal(sha(JSON.stringify(blueprint)), subject.sourceVersion);
     if (lighthouse) {

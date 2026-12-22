@@ -16,6 +16,8 @@ for (const [canonicalId,sourceVersion,placementContractSha256,turns,origin,conta
     'dffc30800730e6aa7634c58391b9bc299ad2fa51ce98f1a6bbee5a2478772fe1',0,[70,10,-395],725,[[84,12,-395]]],
   ['r2:theater:enchanted-forest:medium:02','f16ad70dcd049ba5d861dc7690da544ab7fb965c6abab60d07926bbf45544772',
     '5242a31f28a86994f723f8729c7f876f20f567222948afe531bbdb6e1fa91461',1,[70,10,-395],915,[[104,12,-376],[104,12,-375]]],
+  ['r2:theater:mountain:small:02','11302f61e276761a697faf6740fc2dd886874df056531d187fb175b5af8c9119',
+    'a1bb0f0493b81251917ff7fd501e9cb89be67ec7f777007e96751797ac05fe79',0,[-545,17,112],904,[[-530,19,113],[-529,19,113]]],
   ['r2:theater:temperate:small:02','201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b',
     '5ec353ee9e7a5cb3283cc37d65e5ce5d4ea436e6f470d996195822d004d513a3',2,[95,11,36],763,[[122,13,69],[121,13,69]]],
 ]) test(canonicalId,{skip:!process.env.BUILDER},async t=>{
@@ -74,12 +76,13 @@ for (const [canonicalId,sourceVersion,placementContractSha256,turns,origin,conta
   assert.deepEqual(outlet.route,road);
   assert.throws(()=>pairedTheaterLinks(input,{...candidate,approaches:candidate.approaches.slice(0,-1)},road));
   assert.throws(()=>pairedTheaterLinks(input,{...candidate,plan:{...candidate.plan,turns:(turns+1)%4}},road));
+  if(doors.length===2)assert.throws(()=>pairedTheaterLinks(input,{...candidate,approaches:candidate.approaches.toReversed()},road));
   assert.equal(pairedTheaterLinks(input,candidate,road).length,doors.length);
   placeVillageTrade(world,layers,blueprint,candidate,orient);
   const paving=prepareVillageRoad(world,{site,routes:[road],retainNaturalApproaches:true,reserved:()=>false});
   assert(paving?.isCurrent() && paveVillageRoad(world,paving.cells));
   const result=verifyMountedTheater(world,input,candidate,road);
-  if(turns===0){
+  if(turns===0&&doors.length===1){
     assert.equal(blueprint.voxels.length,2988);
     assert.equal(input.targets.length,7);
     assert(input.targets.every(t=>t.y===2));
@@ -227,4 +230,30 @@ test('automatic turn and shift retain original roof, posts and east route',{skip
   assert.equal(saved.entries.filter(v=>v.authoredRoof && v.orientation===1).length,roofs);
   t.diagnostic(JSON.stringify({setupMs,siteMs,pose:[plan.origin,plan.turns],source,first,metrics,closed:closed.metrics,
     roofs,posts,contacts:placement.foundations.length,targets:input.targets.length,road:road.route,elapsedMs:performance.now()-start}));
+});
+
+test('archived Cragwick paired fixture enters the honest pending selector',{skip:!process.env.BUILDER},async()=>{
+  const {openOrdinaryDesertProduction}=await import('../src/civilization/ordinary-desert-production.mjs');
+  const {readFile}=await import('node:fs/promises');
+  const {openPendingPrestigeSources}=await import('../tools/civilization/pending-prestige-source.mjs');
+  const {hasArchivedAdjacentTheaterLeaves}=await import('../tools/civilization/paired-theater-frontage.mjs');
+  const stock=await openOrdinaryDesertProduction({assets:new URL('http://localhost/'),
+    fetcher:async path=>new Response(await readFile(new URL('../assets/civilization/'+new URL(path).pathname.slice(1),import.meta.url)))});
+  const id='r2:theater:mountain:small:02';
+  const item=await (await openPendingPrestigeSources(process.env.BUILDER,stock)).inspect(id);
+  assert.equal(stock.catalog.get(id).sourceVersion,null);
+  assert.equal(item.report.state,'pending-source-derived',item.report.reason);
+  assert.equal(item.report.basis,'archived-adjacent-trade-frontage');
+  assert.equal(item.report.intrinsic.reachedPositions,673);
+  assert.equal(item.report.intrinsic.siteProofTransferred,false);
+  assert.equal(item.report.grantsPlacementAuthority, false);
+  assert.deepEqual(item.report.entrances,item.placement.entrances);
+  const source=item.report.initialRequest.source, site={classification:'village',biome:'mountain'};
+  assert.equal(source.turnContracts,undefined);
+  await assert.rejects(openPendingTheater(process.env.BUILDER,{...source,placementContractSha256:'f'.repeat(64)}));
+  const opened=theaterInputs(await openPendingTheater(process.env.BUILDER,source),source,site);
+  const doors=opened.blueprint.openings.filter(o=>o.type==='entrance');
+  assert(hasArchivedAdjacentTheaterLeaves(opened.blueprint,opened.placement));
+  for(const change of [{x:doors[1].x+2},{y:doors[1].y+1},{z:doors[1].z+1},{x:doors[0].x},{doorSymbol:'pack2:017'}])
+    assert.equal(hasArchivedAdjacentTheaterLeaves({...opened.blueprint,openings:[doors[0],{...doors[1],...change}]},opened.placement),false);
 });

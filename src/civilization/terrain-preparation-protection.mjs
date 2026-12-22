@@ -30,7 +30,7 @@ const ordinaryVegetation = new Map([
 
 export const settlementVegetationPair = (stem, bloom) => ordinaryVegetation.get(stem) === bloom && ordinaryVegetation.has(stem);
 
-function legacySourceAt(base, [x, y, z], action, allowOrdinaryCaveFill = false) {
+function legacySourceAt(base, [x, y, z], action, allowOrdinaryCaveFill = false, naturalCaveStoneNeighbor = false) {
   const raw = baseBlock(x, y, z, base.seed);
   if (y >= LEGACY_WORLD_MIN_Y + 2 && raw === BLOCK.AIR && y < terrainHeight(x, z, base.seed) - 2 && !allowOrdinaryCaveFill)
     return 'generated-cave';
@@ -75,6 +75,13 @@ function legacySourceAt(base, [x, y, z], action, allowOrdinaryCaveFill = false) 
     // Require the independent cave-only generator, not a guessed terrain material.
     // The preceding named-source and saved-owner checks still apply.
     if(allowOrdinaryCaveFill&&(['fill','cut'].includes(action))&&(generated===BLOCK.AIR||isOrdinarySolid(generated))&&(isOrdinarySolid(legacy)||legacy===BLOCK.ORE)&&Array.isArray(district.caves)&&district.caveMaterialAt?.(x,y,z,legacy)===generated)return null;
+    // A real v120 cave generator can form its Stone floor over legacy AIR.
+    // Never grant a cut or write to that floor: the caller provides this flag
+    // only for untouched side/below neighbors of a natural AIR fill target.
+    if(naturalCaveStoneNeighbor&&action==='fill'&&allowOrdinaryCaveFill&&
+      base.generationProfile?.generator==='mythwrought-world-ascension-v120'&&legacy===BLOCK.AIR&&
+      generated===BLOCK.STONE&&y>=LEGACY_WORLD_MIN_Y+2&&y<terrainHeight(x,z,base.seed)-2&&
+      Array.isArray(district.caves)&&district.caveMaterialAt?.(x,y,z,legacy)===BLOCK.STONE)return null;
     return 'district-feature';
   }
   return null;
@@ -116,7 +123,7 @@ function placedSourceAt(world, base, readers, at, reservedAt) {
   return null;
 }
 
-function protectedTerrainAt(world, base, at, action, allowOrdinaryCaveFill = false) {
+function protectedTerrainAt(world, base, at, action, allowOrdinaryCaveFill = false, naturalCaveStoneNeighbor = false) {
   const [x, y, z] = at;
   if (base.authoredTerrain) {
     if (typeof base.authoredTerrain.get !== 'function') return 'unknown-authored-source';
@@ -132,7 +139,7 @@ function protectedTerrainAt(world, base, at, action, allowOrdinaryCaveFill = fal
   if (underworld) return 'underworld-route';
   if (base.environmentCaves.get(x, y, z) !== undefined) return 'authored-cave';
   if (settlementCellProtected(world, x, y, z)) return 'settlement-protection';
-  return legacySourceAt(base, at, action, allowOrdinaryCaveFill);
+  return legacySourceAt(base, at, action, allowOrdinaryCaveFill, naturalCaveStoneNeighbor);
 }
 
 // A read-only height observation for an unused exterior notch. Never a
@@ -196,12 +203,12 @@ export function observeGroveGround(world, x, z, { reservedAt, knownEmptyOwners =
  */
 // The cut still requires actual solid geology at the target; a verified unowned district cave may only be adjacent.
 export function inspectPrestigeOrdinaryCaveAdjacentCut(world,at,options={}) { return inspectNaturalCell(world,at,'cut',{...options,allowOrdinaryCaveFill:true},isOrdinarySolid); }
-export function inspectPrestigeOrdinaryCaveFill(world,at,options={}) { return inspectNaturalCell(world,at,'fill',{...options,allowOrdinaryCaveFill:true},isOrdinarySolid); }
+export function inspectPrestigeOrdinaryCaveFill(world,at,options={}) { return inspectNaturalCell(world,at,'fill',{...options,allowOrdinaryCaveFill:true,naturalCaveStoneNeighbor:true},isOrdinarySolid); }
 export function inspectTerrainPreparationCell(world, at, action, options) {
   return inspectNaturalCell(world, at, action, options, isOrdinarySolid);
 }
 
-function inspectNaturalCell(world, at, action, { reservedAt = null, knownEmptyOwners = [], allowOrdinaryCaveFill = false } = {}, canCut, grove) {
+function inspectNaturalCell(world, at, action, { reservedAt = null, knownEmptyOwners = [], allowOrdinaryCaveFill = false, naturalCaveStoneNeighbor = false } = {}, canCut, grove) {
   if (!validCell(at) || !['cut', 'fill'].includes(action) || reservedAt !== null && typeof reservedAt !== 'function' ||
       !Array.isArray(knownEmptyOwners)) return blocked('invalid-proposal', at);
   const base = world?.base ?? world;
@@ -218,7 +225,8 @@ function inspectNaturalCell(world, at, action, { reservedAt = null, knownEmptyOw
     for (const [dx, dy, dz] of neighbors) {
       const cell = [at[0] + dx, at[1] + dy, at[2] + dz];
       if (!validCell(cell)) return blocked('unknown-neighbor', cell, material);
-      const reason = placedSourceAt(world, base, readers, cell, reservedAt) ?? protectedTerrainAt(world, base, cell, action, allowOrdinaryCaveFill);
+      const reason = placedSourceAt(world, base, readers, cell, reservedAt) ?? protectedTerrainAt(world, base, cell, action, allowOrdinaryCaveFill,
+        naturalCaveStoneNeighbor===true&&(dy===-1||dy===0&&(dx!==0||dz!==0)));
       if (grove?.has(worldKey(...cell)) && action === 'fill' && reason === 'district-feature' &&
           world.get(...cell) === grove.get(worldKey(...cell))) {
         if (!dx && !dy && !dz) material = BLOCK.AIR;

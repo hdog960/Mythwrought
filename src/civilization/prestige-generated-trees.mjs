@@ -17,6 +17,13 @@ export const maxGeneratedTreeClearanceTrees = 50;
 export const maxGeneratedTreeClearanceCells = 40960;
 const enchantedTreeMaterials = new Set([G.aetherBark, G.aetherLeaves, G.moonLeaves]);
 export const isEnchantedTreeMaterial = id => enchantedTreeMaterials.has(id);
+// Lumenspire's generic Crystal accent is only eligible after matching its
+// exact repeatable flora source. It never authorizes mining generic Crystal.
+export const isForestCanopyClearanceMaterial = (id,world,...at) => isEnchantedTreeMaterial(id) || id===BLOCK.CRYSTAL ||
+  id===G.gneiss&&(world?.base??world)?.wildsCanopyCellAt?.(...at)===id;
+const decorativeCanopy=tree=>tree.owner==='wilds-canopy'&&tree.kind==='fungus'&&
+  (tree.familyId===5&&tree.family==='Lumenspire'||tree.familyId===6&&tree.family==='Velvet Umbrella');
+const unsupportedCanopy=tree=>tree.owner==='wilds-canopy'&&tree.kind!=='tree'&&!decorativeCanopy(tree);
 const mountainTreeMaterials=new Set([BLOCK.WOOD,G.coldNeedles]);
 const treeMaterial=(id,biome)=>biome==='mountain'?mountainTreeMaterials.has(id):isEnchantedTreeMaterial(id);
 const districtPlans = ['court', 'rotunda', 'rotundaApproach', 'twinwood', 'canopyGate', 'archwood', 'fallenGiant'];
@@ -73,7 +80,7 @@ function treesNear(source, x, z, cache) {
   for (const { site, plan } of source.base.wildsCanopySitesNear(x, z) ?? []) {
     const key = 'w:' + site.join(',');
     if (!cache.has(key)) cache.set(key, { owner: 'wilds-canopy', site, origin: [...plan.origin], family: plan.family,
-      kind: WILDS_FAMILIES[plan.id]?.kind, cells: plan.cells, live: (a, b, c) => source.base.wildsCanopyCellAt(a, b, c) });
+      kind: WILDS_FAMILIES[plan.id]?.kind, familyId:plan.id, footprint:plan.footprint, cells: plan.cells, live: (a, b, c) => source.base.wildsCanopyCellAt(a, b, c) });
     trees.push(cache.get(key));
   }
   return trees;
@@ -105,7 +112,7 @@ export function planGeneratedTreeClearance(world, { probes, reservedAt, maxTrees
   maxCells = maxGeneratedTreeClearanceCells, biome='enchanted-forest' } = {}) {
   if (!Array.isArray(probes) || typeof reservedAt !== 'function' || !Number.isSafeInteger(maxTrees) ||
       !Number.isSafeInteger(maxCells) || maxTrees < 1 || maxCells < 1) return refuse('invalid-tree-clearance');
-  const blocking = probes.filter(at => treeMaterial(world.get(...at),biome));
+  const blocking = probes.filter(at => biome==='mountain'?treeMaterial(world.get(...at),biome):isForestCanopyClearanceMaterial(world.get(...at),world,...at));
   if(biome==='mountain'&&blocking.length!==probes.length)return refuse('not-source-owned-mountain-tree',probes.find(at=>!blocking.includes(at)));
   if (!blocking.length) return { ok: true, trees: [], cells: [] };
   const source = readers(world,biome);
@@ -116,8 +123,9 @@ export function planGeneratedTreeClearance(world, { probes, reservedAt, maxTrees
     // Never launder: a tree material that no generated tree claims is not ordinary.
     if (owners.length === 0) return refuse('unknown-tree-provenance', at);
     if(source.mountain&&owners.some(tree=>tree.owner!=='mountain-m7-conifer'))return refuse('ambiguous-mountain-tree-provenance',at);
-    if (owners.some(tree => tree.owner === 'wilds-canopy' && tree.kind !== 'tree') ||
-        new Set(owners.map(t=>t.owner)).size !== 1) return refuse('ambiguous-tree-provenance', at);
+    if (owners.some(unsupportedCanopy) || new Set(owners.map(t=>t.owner)).size !== 1)
+      return refuse('ambiguous-tree-provenance', at);
+    if([BLOCK.CRYSTAL,G.gneiss].includes(world.get(...at))&&!owners.every(decorativeCanopy))return refuse('not-source-owned-decorative-accent',at);
     if (!owners.some(tree => claims(tree, at).some(row=>row[3]===world.get(...at)))) return refuse('changed-generated-tree', at);
     for (const tree of owners) chosen.set(treeKey(tree), tree);
   }
@@ -133,7 +141,8 @@ export function planGeneratedTreeClearance(world, { probes, reservedAt, maxTrees
       const at=[x,y,z],key=worldKey(...at);
       const otherOwners=treesNear(source,x,z,cache).filter(t=>claims(t,at).length);
       for(const other of otherOwners){
-        if(other.owner!==tree.owner || other.owner==='wilds-canopy' && other.kind!=='tree')return refuse('ambiguous-tree-provenance',at);
+        if(other.owner!==tree.owner || unsupportedCanopy(other) || decorativeCanopy(other)!==decorativeCanopy(tree))
+          return refuse('ambiguous-tree-provenance',at);
         if(!chosen.has(treeKey(other))){chosen.set(treeKey(other),other);queue.push(other);}
       }
       if(!ownersByCell.has(key))ownersByCell.set(key,{at,claims:[]});
@@ -148,6 +157,17 @@ export function planGeneratedTreeClearance(world, { probes, reservedAt, maxTrees
        !readSettlementPlotBearing(generatedTreeClearanceView(world,tree.cells.map(([x,y,z])=>({at:[x,y,z]}))),root[0],root[2],'mountain'))
       return refuse('protected-or-unverified-mountain-root',root);
   }
+  for(const tree of chosen.values())if(decorativeCanopy(tree)){
+    if(source.base.generationProfile?.generator!=='mythwrought-world-ascension-v120'||source.base.authoredTerrain||
+      !tree.footprint?.length)return refuse('unverified-decorative-canopy-origin',tree.origin);
+    for(const [x,z] of tree.footprint)for(const y of [tree.origin[1],tree.origin[1]-1]){
+      const at=[x,y,z],root=world.get(...at);
+      if(root===BLOCK.AIR||root===76||source.base.naturalAndLandmarkBlock(...at)!==root||
+        reservedAt(...at)!==false||source.base.edits.has(worldKey(...at))||world.edits?.has(worldKey(...at))||
+        world.getPack2State?.(...at)||districtClaims(source.base,at)||settlementCellProtected(world,...at))
+        return refuse('protected-or-unverified-decorative-canopy-root',at);
+    }
+  }
   const trees=[...chosen.values()].sort((a,b)=>treeKey(a)<treeKey(b)?-1:treeKey(a)>treeKey(b)?1:0),keys=new Map();
   for(const [key,{at,claims:cellClaims}] of ownersByCell){
     const [x,y,z]=at;
@@ -157,8 +177,9 @@ export function planGeneratedTreeClearance(world, { probes, reservedAt, maxTrees
     if(reservedAt(...at)!==false)return refuse('reserved-generated-tree',at);
     if(districtClaims(source.base,at))return refuse('district-feature-tree',at);
     const material=world.get(...at);
-    if(!treeMaterial(material,biome)||source.base.naturalAndLandmarkBlock(...at)!==material||
-        !cellClaims.some(c=>c.material===material&&c.tree.live(...at)===material))return refuse('changed-generated-tree',at);
+    const sourceMaterial=c=>c.material===material&&c.tree.live(...at)===material&&
+      (treeMaterial(material,biome)||[BLOCK.CRYSTAL,G.gneiss].includes(material)&&decorativeCanopy(c.tree));
+    if(source.base.naturalAndLandmarkBlock(...at)!==material||!cellClaims.some(sourceMaterial))return refuse('changed-generated-tree',at);
     keys.set(key,{at,material});
   }
   if (keys.size > maxCells) return refuse('tree-clearance-budget');
@@ -245,7 +266,7 @@ export function createGeneratedTreeBearingReader(world,{reservedAt,biome='enchan
     if(bearing){const row={ok:!bearing.water,bearing,plan:null};columns.set(key,row);return row;}
     let probe;
     // Match the stock Forest surface bearing band. Upper islands are separate owners, never candidate ground.
-    for(let y=WORLD_MAX_Y;y>=0;y--){const id=world.get(x,y,z);if(id===BLOCK.AIR)continue;if(treeMaterial(id,biome))probe=[x,y,z];break;}
+    for(let y=WORLD_MAX_Y;y>=0;y--){const id=world.get(x,y,z);if(id===BLOCK.AIR)continue;if(biome==='mountain'?treeMaterial(id,biome):isForestCanopyClearanceMaterial(id,world,x,y,z))probe=[x,y,z];break;}
     if(!probe){const row=refuse('no-ordinary-tree-bearing',[x,z]);columns.set(key,row);return row;}
     const cellKey=worldKey(...probe);
     let entry=byCell.get(cellKey);

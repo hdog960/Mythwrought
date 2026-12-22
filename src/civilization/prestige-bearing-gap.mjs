@@ -97,3 +97,21 @@ export function planPrestigeAdjacentCaveFills(world,site,cuts,{reservedAt,knownE
   }
   return [...fills.values()].sort((a,b)=>a.at[0]-b.at[0]||a.at[2]-b.at[2]||a.at[1]-b.at[1]);
 }
+
+// Re-derive selected dry gap fills against the untouched terrain. Packed cells
+// are evidence, not an authority: each whole column must match stock proof.
+export function rederivePrestigeBearingGaps(world,site,fills,{reservedAt,view=world}={}){
+  if(!Array.isArray(fills)||!fills.length||fills.length>40960||typeof reservedAt!=='function')return null;
+  const columns=new Map(),seen=new Set();
+  for(const f of fills){
+    if(!Array.isArray(f?.at)||f.at.length!==3||!f.at.every(Number.isSafeInteger)||f.material!==BLOCK.AIR||f.fill!==BLOCK.STONE)return null;
+    const [x,y,z]=f.at,k=x+','+z,id=worldKey(x,y,z);
+    if(seen.has(id))return null;
+    seen.add(id);const list=columns.get(k)??[];list.push(f);columns.set(k,list);
+  }
+  for(const [key,wanted] of columns){
+    const [x,z]=key.split(',').map(Number), proof=planPrestigeBearingGap(world,site,x,z,{reservedAt,view});
+    if(!proof.ok||!proof.fills.length||JSON.stringify(proof.fills)!==JSON.stringify(wanted))return null;
+  }
+  return {columns:columns.size, fills:structuredClone(fills)};
+}
