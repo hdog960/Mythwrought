@@ -9,6 +9,7 @@ import {planVoxelTree,TREE_VARIANTS} from '../../src/voxel-trees.mjs';
 import {isCandidateGeologyMaterial} from '../../src/living-underworld/protected-entrance-envelope.mjs';
 import {isOpenRecess} from './open-hearth-recess.mjs';
 import {contractTurn,orientPrestigeContract} from './prestige-turn.mjs';
+import {authoredCutDepth,clearOf,findHillWaysOut,findNaturalLane,meetsBrushRefusal} from './prestige-frontage-detour.mjs';
 import assert from 'node:assert/strict';
 import { prepareHearthVillagePlacement } from '../../src/civilization/village-plot.mjs';
 import { prepareSettlementMaterializer, mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
@@ -32,7 +33,7 @@ import { discoverProceduralSettlementSite, settlementBiomeAt, settlementCellProt
   settlementRegionContains, readSettlementPlotBearing } from '../../src/civilization/site-discovery.mjs';
 import { inspectTemperateGrove, inspectTemperateGroveBatch } from '../../src/civilization/terrain-preparation-protection.mjs';
 import { endpointConflict, pavingProtection } from '../../src/civilization/prestige-road-detour.mjs';
-import { prepareVillageRoad } from '../../src/civilization/village-road.mjs';
+import { prepareCityRoad, prepareVillageRoad } from '../../src/civilization/village-road.mjs';
 import { verifyPavedVillageConnections } from '../../src/civilization/village-connection.mjs';
 
 const hash = obj => createHash('sha256').update(JSON.stringify(obj ?? null)).digest('hex');
@@ -139,7 +140,7 @@ export const treesCleared = (world,has) => {
  * Default path supports Hearths at turn zero or their contract's one proven turn. Frozen paired trade fixtures use the
  * ordinary plot owner. */
 export async function planInitialPrestigeFrontage({ world, storage, site, catalog, source, beforeSha256,
-  siteSha256, buildHearthsDoorSuccessor, bounds, pendingTheater, lotBudget=createPrestigeLotBudget() } = {}) {
+  siteSha256, buildHearthsDoorSuccessor, bounds, pendingTheater, cityFirstRoad=false, lotBudget=createPrestigeLotBudget() } = {}) {
   const { radius, maxColumns, targetScores, maxChecks } = bounds ?? {};
   const metrics = { poses:0, columns:0, bearingRequests:0, supported:0, scored:0, checks:0, waterColumns:0, refusals:{} };
   const refuse = state => ({ ok:false, state, metrics });
@@ -150,7 +151,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   const seed = world?.seed, generator = world?.base?.generationProfile?.generator;
   if (typeof buildHearthsDoorSuccessor !== 'function' || !world?.base?.edits || !world?.edits || !world?.manual14Layer || !world.pack3Runtime || !world.pack5Layer ||
       !storage || world.base.authoredTerrain || generator !== 'mythwrought-world-ascension-v120' ||
-      !Array.isArray(site?.center) || site.classification !== 'village' || hash(site) !== siteSha256)
+      !Array.isArray(site?.center) || site.classification !== (cityFirstRoad ? 'city' : 'village') || cityFirstRoad && (site.biome !== 'desert' || pendingTheater) || hash(site) !== siteSha256)
     return refuse('unverified-initial-owners-or-site');
   const revision = createMobSourceRevision(world), epoch = revision();
   const read = () => readVillagePlacementSave(storage,seed,{includePack3:true});
@@ -286,6 +287,30 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     }
     return lane;
   }
+  // Same dry natural ground and one-block steps as outlet(), allowed to turn, or to leave a raised pad along its own edge.
+  // The real water halo and owner readers then see every natural cell. A column they refuse stays closed for later lots too.
+  const refused=new Set(), raised=[], detour=metrics.detour={natural:0,scored:0,checks:0};
+  const footprintAt=(x,z)=>({min:[x,z],max:[x+w,z+d]});
+  function proven(find,naturalCells) {
+    for(let tries=0;tries<4;tries++) {
+      const found=find(), bad=found && naturalCells(found).find(at=>endpointConflict(world,site,at,false,reservedAt));
+      if(!bad) return found;
+      refused.add(key(bad[0],bad[2]));
+    }
+    return null;
+  }
+  const openColumn=spare=>(a,b)=>!claimed.has(key(a,b)) && !refused.has(key(a,b)) && (columns.has(key(a,b)) || columns.size<spare);
+  // Spend no column that a full contact read may still need.
+  const laneStart=(x,z)=>{const [a,b]=column(-1);return [x+a,z+b];};
+  const bend=(x,z)=>proven(()=>findNaturalLane({start:laneStart(x,z),footprint:footprintAt(x,z),setback:s,feetAt:bearing,
+    open:openColumn(maxColumns-contract.foundations.length)}),lane=>lane);
+  const waysOff=(x,z,padFeet)=>proven(()=>findHillWaysOut({start:laneStart(x,z),footprint:footprintAt(x,z),padFeet,feetAt:bearing,out:[ox,oz],
+    open:openColumn(maxColumns)}),ways=>ways.flatMap(way=>way.path.slice(way.edge))) ?? [];
+  const footings=new Set(foundations.map(([a,b])=>key(a,b)));
+  const cutDepth=authoredCutDepth(blueprint,contract.foundations), platform=[], skirt=[];
+  const reach={mountain:1,snow:2,'enchanted-forest':2}[site.biome]??3; // slope rings that every stock brush plan includes
+  for(let j=-1-reach;j<=d+reach;j++)for(let i=-1-reach;i<=w+reach;i++)
+    (clearOf({min:[0,0],max:[w,d]},i,j)<=1?platform:skirt).push([i,j]);
   const focus=bounds.exactOrigin;
   if(focus!==undefined&&(!Array.isArray(focus)||focus.length!==3||!focus.every(Number.isSafeInteger)))
     return refuse('invalid-exact-origin');
@@ -299,7 +324,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   // thousands of probes on trees or terrain it can never use.
   const {theaterFootprintMask}=await import('./paired-theater-frontage.mjs');
   const parcelMask=theaterFootprintMask({...contract,orientations:[turns]},site.center,radius,(a,b)=>claimed.has(key(a,b))||!inside(a,b));
-  const laneColumns=[2,3,4,5].map(offset=>column(-offset)), laneClaimed=(x,z)=>laneColumns.some(([a,b])=>claimed.has(key(x+a,z+b)));
+  const laneColumns=[1].map(offset=>column(-offset)), laneClaimed=(x,z)=>laneColumns.some(([a,b])=>claimed.has(key(x+a,z+b)));
   const order0=offsets.filter(({x,z})=>!parcelMask.refuses(x,z,turns)&&!laneClaimed(x,z));
   metrics.coarseParcelRefusals=offsets.length-order0.length;metrics.coarseParcelSurvivors=order0.length;
   let order = order0.sort((a,b)=>a.dist-b.dist);
@@ -364,9 +389,11 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     }
     if (!clear(x,z,(i,j)=>claimed.has(key(i,j))) || laneClaimed(x,z)) continue;
     metrics.poses++;
-    const lane = outlet(x,z), tread = step => { const [a,b]=column(step); return bearing(x+a,z+b); };
-    if (lane.length<5) { reject('no-straight-outlet'); continue; }
-    const landing = needsLanding ? tread(outerCount) : null;
+    const straight=outlet(x,z), bent=straight.length<5, lane=bent ? bend(x,z) : straight;
+    const tread=step=>{const [a,b]=column(step);return bearing(x+a,z+b);};
+    if(!lane){reject('no-straight-outlet');raised.push({x,z,dist});continue;}
+    if(bent)detour.natural++;
+    const landing=needsLanding?tread(outerCount):null;
     let outer=lane[0][1];
     for(let j=0;j<outerCount;j++) {
       const next=tread(j);
@@ -389,7 +416,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       return !b || b.water || tooDeep ||
         b.topY+1<Math.max(2,lane[0][1]-2,landing-1)-contract.maxFoundationDepth;
     })) {
-      if (tooDeep) { reject('prestige-cut-depth'); continue; }
+      if (tooDeep) { reject('prestige-cut-depth'); raised.push({x,z,landing,dist}); continue; }
       // Do not spend another column read on the direct path. Later distinguish
       // shallow height conflicts from a real missing or wet bearing.
       deferred.push({x,z,lane,landing,dist});
@@ -414,9 +441,10 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     const lowest = Math.max(2,front-2,needsLanding ? landing-1 : 0);
     if (needsLanding && metrics.supported<=3)
       (metrics.supportSamples ??= []).push({x,z,min,max,front,landing,lowest,highest});
-    if (max-(focus?.[1]??highest) > maxPrestigeTerrainCutDepth) { reject('prestige-cut-depth'); continue; }
-    const priorScores=scores.length;
+    if (max-(focus?.[1]??highest) > maxPrestigeTerrainCutDepth) { reject('prestige-cut-depth'); raised.push({x,z,landing,dist}); continue; }
+    const priorScores=scores.length, complete=heights.reduce((y,feet,i)=>Math.max(y,feet-cutDepth[i]),0);
     for(let y=highest;y>=lowest;y--) {
+      if (y<complete) { if(y===highest) reject('incomplete-authored-cut'); break; }
       if (y-min>contract.maxFoundationDepth || max-y>maxPrestigeTerrainCutDepth) continue;
       let cuts=0, fill=0;
       for(const feet of heights) { cuts+=Math.max(0,feet-y); fill+=Math.max(0,y-feet); }
@@ -433,16 +461,17 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       const approach = lane.slice(0,3).map(at=>[...at]), rise=y-front;
       if(deepEntry && (rise>0 || Math.abs(y+1-outer)>1)) continue;
       if(rise===2 && (cuts || lane[1][1]!==front || lane[2][1]!==front) || rise===1 && lane[1][1]<front) continue;
+      if(rise===2 && lane.slice(0,3).some(([a,,b],i)=>{const [dx,dz]=column(-1-i);return a!==x+dx||b!==z+dz;})) continue; // the stock two-tread support is straight only
       if(rise>0) approach[0][1]+=rise;
       if(rise===2) approach[1][1]++;
       const addedLanding = needsLanding && y===landing;
-      const cost=cuts*6+fill+(rise>0?150:0)+(addedLanding?12:0)+Math.sqrt(dist);
-      scores.push({x,y,z,cost,lane,approach,landing,dist});
-      metrics.scored++;
-      if(!cuts && rise<=0 && !addedLanding) metrics.naturalEntry=true;
+      const cost=cuts*6+fill+(rise>0?150:0)+(addedLanding?12:0)+(bent?20:0)+Math.sqrt(dist);
+      scores.push({x,y,z,cost,lane,approach,landing,dist,bent});
+      metrics.scored++; if(bent) detour.scored++;
+      if(!cuts && rise<=0 && !addedLanding && !bent) metrics.naturalEntry=true;
     }
     if (scores.length===priorScores) deferred.push({x,z,lane,landing,dist});
-    if (scores.length>=targetScores && metrics.naturalEntry) break;
+    if (scores.length-detour.scored>=targetScores && metrics.naturalEntry) break;
   }
   metrics.rankMs = Math.round(performance.now()-startRanking);metrics.caveRepairColumns=caveRepairs.size;metrics.brushHintColumns=brushHints.size;
   // Scores are hints. Only stock road, walk, support and protection readers can return a proposal.
@@ -465,7 +494,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     if(lotBudget.overallExpired())return refuse('search-timed-out');
     const idx=phases.size ? queue.findIndex(row=>!phases.has(phase(row))) : 0;
     const [option]=queue.splice(Math.max(0,idx),1);
-    const {x,y,z,lane,approach,landing,dist}=option;
+    const {x,y,z,lane,approach,landing,dist,bent}=option;
     const lot=key(x,z);
     if(lotBudget.expired(lot))continue;
     n++;
@@ -473,7 +502,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
         columns.get(key(a,c))?.topY<b)) {
       reject('same-protected-fill'); continue;
     }
-    metrics.checks++;
+    metrics.checks++; if(bent)detour.checks++;
     const forestContacts=[...new Map(foundations.map(([a,b])=>[key(x+a,z+b),forestRepairs.get(key(x+a,z+b))]).concat(lane.map(([a,,b])=>[key(a,b),forestRepairs.get(key(a,b))])).filter(([,at])=>at)).values()];
     let forestPlan=forestContacts.length?(snowTree?planSnowTreeClearance(world,site,{probes:forestContacts,reservedAt}):planGeneratedTreeClearance(world,{probes:forestContacts,reservedAt})):null;
     if(forestPlan&&!forestPlan.ok){reject(forestPlan.reason);continue;}
@@ -486,9 +515,9 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     }
     if (!verifyPavedVillageConnections(candidateWorld,[lane]).ok) { reject('blocked-natural-lane'); continue; }
     let road;
-    for(let n=lane.length;n>=5;n--) {
+    for(let n=lane.length;n>=(bent?lane.length:5);n--) {
       const route=lane.slice(2,n);
-      const stock=prepareVillageRoad(candidateWorld,{site,routes:[route],retainNaturalApproaches:true,
+      const stock=(cityFirstRoad?prepareCityRoad:prepareVillageRoad)(candidateWorld,{site,routes:[route],retainNaturalApproaches:true,
         reserved:(u,v)=>{ const feet=bearing(u,v); return feet===null || reservedAt(u,feet-1,v); }});
       if (!stock?.cells.length || !stock.isCurrent() || stock.cells.some(c=>pavingProtection(candidateWorld,c.at))) continue;
       road={route,cells:stock.cells};
@@ -561,25 +590,26 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   // A hill preview is unsigned and never an accepted stage pair. Do not
   // increase the receiver check budget or disturb successful shallow plans.
   const limit=Math.min(3,maxChecks-metrics.checks);
-  if (limit>0 && (deferred.length||deep.length) && s===1 && w<=96 && d<=96 && h<=64) {
-    const started=performance.now(), attempts=[], blocked=[], shortlist=[];
+  if (limit>0 && (deferred.length||deep.length||raised.length) && s===1 && w<=96 && d<=96 && h<=64) {
+    const started=performance.now(), attempts=[], blocked=[], shortlist=[], around=[], later=[];
     for(const {x,z,dist} of deep) {
       if(columns.size+(outerCount===2?10:8)>maxColumns)break;
       if(!clear(x,z,(a,b)=>claimed.has(key(a,b))))continue;
       const lane=outlet(x,z);
-      if(lane.length<5)continue;
+      if(lane.length<5){raised.push({x,z,dist});continue;}
       const [a,b]=column(outerCount), landing=bearing(x+a,z+b);
       if(landing!==null)deferred.push({x,z,lane,landing,dist});
     }
-    const brush=metrics.brush={attempts,blocked,deepSamples:deep.length,deferred:deferred.length,missing:0,tooSteep:0,partialChecks:0,inspected:0};
+    const brush=metrics.brush={attempts,blocked,deepSamples:deep.length,deferred:deferred.length,raised:raised.length,missing:0,tooSteep:0,partialChecks:0,inspected:0,detours:0,noWayOut:0,repeated:0,cliffs:0};
     // Work only in the already visited window. Rank by the actual cached
     // contacts, then try at most twelve incomplete masks within the same read cap.
     // Non-contact cells still face full platform protection and clearance in
     // the brush. They are not structural contacts for sampling or ranking.
-    for (const option of deferred) {
-      const {x,z,lane,dist}=option, front=lane[0][1];
+    // A pad may stand too high for the natural lane, or have none. Its own edge can still reach level ground elsewhere.
+    for (const option of [...deferred,...raised]) {
+      const {x,z,lane,dist}=option, front=lane?.[0][1];
       if(rejectedCuts.has(key(x,z))) continue;
-      let low=front, high=front, samples=0, total=0;
+      let low=front??Infinity, high=front??-Infinity, samples=0, total=0;
       if(foundations.some(([i,j])=>{
         const b=columns.get(key(x+i,z+j));
         if(b===undefined)return false;
@@ -588,38 +618,70 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
         low=Math.min(low,feet);high=Math.max(high,feet);
         total+=feet;samples++;return false;
       })){brush.missing++;continue;}
-      if(!samples||high-low>10||high-front>3){brush.tooSteep++;continue;}
+      if(!samples||high-low>10){brush.tooSteep++;continue;}
+      const level=!lane||high-front>3;
       // At a boundary, the protected face next to a necessary fill is often
       // outside the biome. Prefer room on all sides, but let stock decide.
       const edge=Number(![x-2,x+w+1].every(i=>[z-2,z+d+1].every(j=>inside(i,j))));
-      shortlist.push({...option,samples,edge,cost:(high-total/samples)*100+Math.sqrt(dist)});
+      (level?around:shortlist).push({...option,samples,edge,level,high,cost:(high-total/samples)*100+Math.sqrt(dist)});
     }
-    brush.shortlist=shortlist.length;
+    brush.shortlist=shortlist.length;brush.detours=around.length;
     if(revision()!==epoch)return refuse('stale-frontage');
     const stable=()=>current() && hash(site)===siteSha256 && hash(blueprint)===sourceVersion &&
       hash(catalog.get(canonicalId)?.placement)===placementContractSha256;
     const byPriority=(a,b)=>a.edge-b.edge||b.samples-a.samples||a.cost-b.cost;
-    for(const option of shortlist.sort(byPriority)) {
-      if (brush.inspected>=maxChecks||attempts.length>=limit) break;
-      if(option.samples<contract.foundations.length) {
-        if(brush.partialChecks>=12)continue;
+    shortlist.sort(byPriority);around.sort(byPriority);
+    // Straight lanes keep their order. A detour with a proven way out may use the last of the same three attempts, and
+    // four of the same twelve incomplete masks. No limit is raised.
+    const straightTries=Math.max(1,limit-1), share={straight:around.length?8:12,level:12}, refusals=[];
+    // One blocked cell refuses every pad that needs it. A higher pad still meets blocked or bottomless fill, so a lower bound
+    // is enough for those. A protrusion depends on the exact level.
+    const repeats=({x,z},padFeet,exact)=>refusals.some(row=>(exact||row.reason!=='protrusion') &&
+      meetsBrushRefusal(row,{footprint:footprintAt(x,z),padY:padFeet-1,clearHeight:h},site.biome));
+    while(shortlist.length||around.length||later.length) {
+      if (attempts.length>=limit) break;
+      if (brush.inspected>=maxChecks) { shortlist.length=around.length=0; if(!later.length) break; } // these were already counted
+      const option=shortlist.length&&(attempts.length<straightTries||!around.length)?shortlist.shift():around.shift()??shortlist.shift()??later.shift();
+      if(repeats(option,Math.max(option.high,option.landing??0),false)){brush.repeated++;continue;}
+      if(!option.late&&option.samples<contract.foundations.length) {
+        if(brush.partialChecks>=(option.level?share.level:share.straight))continue;
         brush.partialChecks++;
       }
       const {x,z,lane}=option, lot=key(x,z);
       if(lotBudget.overallExpired())return refuse('search-timed-out');
       if(lotBudget.expired(lot))continue;
-      brush.inspected++;
-      let y=Math.max(lane[0][1],option.landing??0),low=y;
-      if(foundations.some(([dx,dz])=>{
+      if(!option.late)brush.inspected++;
+      let y=option.level?option.landing??0:Math.max(lane[0][1],option.landing??0),low=option.level?Infinity:y;
+      // The stock pad covers every column and a one-cell edge, and must clear them all. Reading only the footings sets it one
+      // block too low beside rising ground, which is a certain protrusion.
+      const unread=[];
+      if(platform.some(([dx,dz])=>{
         const a=x+dx,c=z+dz;
         if(columns.size>=maxColumns&&!columns.has(key(a,c)))return true;
         const feet=bearing(a,c)??(brushHints.has(key(a,c))?brushHints.get(key(a,c)).topY+1:null);
+        if(feet===null&&!footings.has(key(dx,dz))){unread.push([a,c]);return false;}
         if(feet===null)return true;
         y=Math.max(y,feet);low=Math.min(low,feet);return false;
       })){brush.missing++;continue;}
       if(skip(x,y,z))continue;
-      if(y<3||y-low>10||y-lane[0][1]>3){brush.tooSteep++;continue;}
-      const pose={origin:[x,y,z],turns}, row={pose,anchor:lane.at(-1)};
+      if(y<3||y-low>10){brush.tooSteep++;continue;}
+      // A column without a footing may lack plain ground, but the brush still needs its air. Snow cover may yet be removable.
+      if(site.biome!=='snow'&&unread.some(([a,c])=>{for(let v=y;v<y+h;v++)if(world.get(a,v,c)!==BLOCK.AIR)return true;return false;})){
+        brush.missing++;continue;
+      }
+      const level=option.level||y-lane[0][1]>3; // too high above its own lane: look for level ground beside the pad
+      if(repeats(option,y,true)){brush.repeated++;continue;}
+      const ways=waysOff(x,z,y);
+      if(level&&!ways.length){brush.noWayOut++;continue;}
+      // The brush also slopes the ground just outside the pad, and gives up where that drops more than ten blocks. Try such a
+      // pad last: a protected or wet fringe column can still excuse it.
+      if(!option.late&&skirt.some(([i,j])=>{
+        if(columns.size>=maxColumns&&!columns.has(key(x+i,z+j)))return false; // unread is not known to be a cliff
+        const feet=bearing(x+i,z+j);return feet!==null&&feet<y-10;
+      })){
+        brush.cliffs++;later.push({...option,late:true});continue;
+      }
+      const pose={origin:[x,y,z],turns}, row={pose,anchor:(level?ways[0].path:lane).at(-1),...(level&&{detour:true})};
       if (revision()!==epoch) return refuse('stale-frontage');
       let conflict;
       clear(x,z,(i,j)=>{
@@ -643,7 +705,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
         }
         return true;
       });
-      for(const point of lane) conflict??=endpointConflict(world,site,point,false,reservedAt);
+      if(!level)for(const point of lane) conflict??=endpointConflict(world,site,point,false,reservedAt);
       if (conflict) { blocked.push({...row,conflict}); continue; }
       if(!stable())return refuse('stale-frontage');
       attempts.push(row);
@@ -651,17 +713,18 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       const r=site.biome==='snow'?17:7;
       const district=claimedColumns(world.base,x-r+Math.min(0,ox),z-r+Math.min(0,oz),x+w+r+Math.max(0,ox),z+d+r+Math.max(0,oz),desertWorld);
       if (!district) return refuse('unknown-district');
-      const outcome=previewInitialHill({world,site,source,contract,catalog,blueprint,before,beforeSha256,pose,lane,
+      const outcome=previewInitialHill({world,site,source,contract,catalog,blueprint,before,beforeSha256,pose,ways,...(!level&&{lane}),
         reservedAt:(a,b,c)=>district.has(key(a,c)) || reservedAt(a,b,c),current:()=>revision()===epoch});
       metrics.brush.ms=Math.round(performance.now()-started);
       if (!stable()) return refuse('stale-frontage');
       if(lotBudget.expired(lot)||lotBudget.overallExpired())continue;
       if (outcome.ok) {
         const hillPreview=outcome.proposal;
-        row.proposalSha256=hash(hillPreview);
+        row.proposalSha256=hash(hillPreview);if(hillPreview.detour)row.detour=hillPreview.detour.kind;
         return {...refuse('hill-proposal-needs-independent-review'),hillPreview};
       }
       Object.assign(row,outcome);
+      if(outcome.at&&clearOf(footprintAt(x,z),outcome.at[0],outcome.at[2])<=1)refusals.push({reason:outcome.reason,at:outcome.at,padY:y-1});
     }
     metrics.brush.ms=Math.round(performance.now()-started);
     if(!stable())return refuse('stale-frontage');
