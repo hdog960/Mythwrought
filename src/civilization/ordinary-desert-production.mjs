@@ -20,7 +20,9 @@ import { originalScreeledgeBath } from './original-screeledge-bath.mjs';
 import { originalRegionalStableShelters } from './original-stable-shelters.mjs';
 import { buildReviewedHearthOverlay } from './reviewed-hearth-overlay.mjs';
 import { inspectRedwashWorkday } from './redwash-citizen.mjs';
-import { inspectSettlementCatalogCapacity } from './settlement-catalog-offer.mjs';
+import { settlementClassForSite } from './settlement-identity.mjs';
+import { settlementBiomeAt, settlementRegionContains } from './site-discovery.mjs';
+import { inspectSettlementCatalogCapacity, isSettlementSizeEligible } from './settlement-catalog-offer.mjs';
 import { inspectSnowVillageWorkplaces } from './snow-village-workplaces.mjs';
 import { hasWalkableSettlementEntrance } from './village-connection.mjs';
 import { inspectVillageGuestRooms } from './village-lodging.mjs';
@@ -130,6 +132,27 @@ export async function openOrdinaryDesertProduction({
       site.biome === 'snow' && site.classification === 'city' && snowCity.ready,
     buildHearthsDoorSuccessor: blueprint => buildReviewedHearthOverlay(blueprint,
       opened.catalog.get(blueprint.id).sourceVersion, overlays, buildHearthsDoorSuccessor),
+    // A narrow authored passive Town candidate, not complete Forest Town generation authority.
+    async inspectReviewedForestTownBeacon({ site, canonicalId, sourceVersion, turns }) {
+      const id='r1:lighthouse:enchanted-forest:large:004';
+      const version='d228b347a329887337269b0ddde9d6d364095962f7ed576abdd3b2170862b98e';
+      if(canonicalId!==id||sourceVersion!==version||turns!==1||site?.classification!=='town'||site.biome!=='enchanted-forest'||
+          settlementClassForSite(site.id)!=='town'||!Array.isArray(site.center)||site.center.length!==3||!site.center.every(Number.isSafeInteger))return null;
+      const [seed,rx,rz]=site.id.split(':').slice(2).map(Number);
+      if(!settlementRegionContains(rx,rz,site.center[0],site.center[2])||settlementBiomeAt(site.center[0],site.center[2],seed)!==site.biome)return null;
+      const entry=opened.catalog.get(id);
+      if(!entry||entry.sourceVersion!==version||entry.category!=='lighthouse'||!entry.settlements.includes('town')||
+          !isSettlementSizeEligible('town',entry.size)||!entry.placement.orientations.includes(turns)||
+          !allowsNewAlphaBuilding(entry)||!opened.catalog.query({biome:site.biome,settlement:'town',category:'lighthouse'}).includes(entry))return null;
+      const blueprint=await opened.catalog.loadBlueprint(id,{settlement:'town',version});
+      if(!blueprint||blueprint.id!==id||blueprint.placements.some(p=>p.operational||p.workingMechanics)||
+          blueprint.architecturalIdentity?.beaconRoom?.use!=='beacon-service')return null;
+      const mounted=buildReviewedHearthOverlay(blueprint,version,overlays,buildHearthsDoorSuccessor);
+      const sha=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value)))),b=>b.toString(16).padStart(2,'0')).join('');
+      if(await sha(blueprint)!==version||await sha(entry.placement)!=='0776c30ca404f6bdbd93a676eef39428b3c8e1514a243cc5320f37a2e97bb30b'||
+          await sha(mounted.doors)!=='c73cdb3d980f5dc1116f532cc400b7ae4c4e4c1b44be2bf0817aa02852d7518f')throw Error('Reviewed Forest Town beacon source or receiving overlay changed');
+      return Object.freeze({state:'reviewed-town-source-ready',entry,blueprint,mounted,turns,role:'passive-public-access',classification:'town',biome:site.biome,site:site.id,placementAuthority:false});
+    },
     async verifyServices(world, site, plots, surveyedPlots, { includeHomes = false, road, catalog = opened.catalog } = {}) {
       const homes = inspectSettlementHomes(world, site.id, plots, residences.templates, site.biome);
       let services;

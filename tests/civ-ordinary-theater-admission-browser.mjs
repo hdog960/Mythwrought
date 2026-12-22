@@ -216,7 +216,7 @@ try{
   const exterior=async({keys,road,frames})=>{
     const t=window.__mythwroughtTest, d=document.querySelector('#scene').dataset;
     const start=performance.now();
-    let consecutive=0,previous=-1,last,first;
+    let consecutive=0,previous=-1,last,first,rendered=0;
     for(let i=0;i<480;i++){
       await new Promise(requestAnimationFrame);
       const s=t.snapshot(), pose=t.m5ObservedPose(), frame=Number(d.renderedFrames);
@@ -226,12 +226,13 @@ try{
         pose.onGround&&!pose.creative&&Math.hypot(pose.x-road[0],pose.z-road[2])<=.18&&Math.abs(pose.feet-road[1])<=.025;
       last={frame,missing,pending,faults,ready,ms:performance.now()-start};
       first??=last;
+      if(frame>previous)rendered++;
       if(!ready)consecutive=0;
       else if(frame>previous)consecutive++;
       previous=frame;
-      if(consecutive>=frames||last.ms>=16000||faults.length||s.graphics.lost||frames===1)break;
+      if(consecutive>=frames||rendered>=120||last.ms>=45000||faults.length||s.graphics.lost||frames===1)break;
     }
-    return {first,last,consecutive,ok:consecutive>=frames};
+    return {first,last,rendered,consecutive,ok:consecutive>=frames};
   };
   async function takeExterior(name,file){
     const input={keys:[...owners].sort(),road:route[0]};

@@ -279,5 +279,41 @@ export const fixtureOverlays = {
         "to": "keeper-hall"
       }
     ]
+  },
+  "r1:lighthouse:enchanted-forest:large:004": {
+    "sourceVersion": "d228b347a329887337269b0ddde9d6d364095962f7ed576abdd3b2170862b98e",
+    "overrides": [],
+    "pairedDoors": [
+      {
+        "id": "r1:lighthouse:enchanted-forest:large:004#portal:16,1,1",
+        "portalAt": [
+          16,
+          1,
+          1
+        ],
+        "cells": [
+          [
+            16,
+            1,
+            1
+          ],
+          [
+            16,
+            2,
+            1
+          ]
+        ],
+        "axis": [
+          0,
+          1
+        ],
+        "yaw": 0,
+        "openOffset": 0.1,
+        "asset": "pack2:020",
+        "initialOpen": true,
+        "from": "outside",
+        "to": "keeper-hall"
+      }
+    ]
   }
 };
