@@ -19,8 +19,8 @@ import {startColdCustody,retireSavedTab} from './helpers/civ-prestige-cold-custo
 import {walkStockStopBatch,aimStockVoxel} from './helpers/aetherwilds-stock-walk.mjs';
 
 const [file,pairPin,sourceFile,manifestPin,out,extraStops='[]',mode,builder,intrinsic,intrinsicPin,...unknown]=process.argv.slice(2);
-const beaconMode=mode==='--lighthouse';
-assert(mode===undefined || (beaconMode && builder && intrinsic && /^[a-f0-9]{64}$/.test(intrinsicPin)),
+const beaconMode=mode==='--lighthouse', functionalMode=mode==='--functional-lighthouse';
+assert(mode===undefined || ((beaconMode||functionalMode) && builder && intrinsic && /^[a-f0-9]{64}$/.test(intrinsicPin)),
   'Lighthouse requires --lighthouse BUILDER REPORT REPORT_SHA256 after ground stops. Use output - for read-only preflight.');
 assert.ok(out && !unknown.length,'PAIR PAIR_SHA256 ORIGINAL_JSON_OR_GZ MANIFEST_SHA256 FRESH_OUTPUT [INTERIOR_STOPS]');
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -50,7 +50,7 @@ const original=JSON.parse(sourceFile.endsWith('.gz')?gunzipSync(raw):raw);
 assert.equal(hash(original),plan.original.sourceVersion);
 assert.equal(original.id,plan.original.canonicalId);
 assert.equal(plan.pose.turns,0);
-assert.ok(beaconMode ? original.category==='lighthouse' : (['house','greenhouse','theater','bathhouse'].includes(original.category) || original.category==='farm-barn' && original.id==='r1:farm-barn:snow:small:003'));
+assert.ok(beaconMode||functionalMode ? original.category==='lighthouse' : (['house','greenhouse','theater','bathhouse'].includes(original.category) || original.category==='farm-barn' && original.id==='r1:farm-barn:snow:small:003'));
 const identity=describeProceduralSettlement({id:scope.site,biome:original.biome,classification:'village'});
 assert.ok(identity);
 const portals=original.portals.filter(p=>p.from==='outside'&&p.passable===true);
@@ -87,6 +87,14 @@ if(beaconMode){
       for(const at of cells)assert.deepEqual(world.getPack2State(...at),state);
       return pending.checkBeacon(world,globalAt);
     }};
+}
+if(functionalMode) {
+  assert.equal(hash(original),'07dee143fb77f3a338beee382179d31b9d31916915dcffaf39791e97c2b2b534');
+  const {route:flight,stand,lens}=original.architecturalIdentity.alphaFunctionalProposal;
+  assert.equal(flight.filter(x=>x.stair).length,19);
+  assert.deepEqual(flight[0].from,[6,1,2]);
+  assert.deepEqual(flight.at(-1).to,stand);
+  features.push({at:globalAt(lens),purpose:'functional-navigation-beacon-lens',id:BLOCK.CRYSTAL});
 }
 const display=features.find(f=>f.purpose==='winter-root-display-no-harvest');
 if(original.id==='r1:greenhouse:snow:small:001')
@@ -127,6 +135,11 @@ if(beacon){
   route.push(...upper.map(at=>globalAt(center(at))));
   const {check,...facts}=beacon;
   beacon={...facts,deck:route.at(-1)};
+}
+if(functionalMode){
+  const {route:flight}=original.architecturalIdentity.alphaFunctionalProposal;
+  for(let i=1;i<flight.length;i++)assert.deepEqual(flight[i-1].to,flight[i].from);
+  route.push(...flight.map(({to:[x,y,z]})=>globalAt([x+.5,y,z+.5])));
 }
 const expected=[sha(placement),sha(paving)];
 const banks=image=>Object.fromEntries(Object.entries(image).map(([k,v])=>[k,hash(v)]));
@@ -326,6 +339,7 @@ try{
     await progress(key);
     assert.equal(report[key].completed.length,points.length,JSON.stringify(report[key].blocked));
     if(key==='inward'){
+      if(functionalMode) await page.waitForFunction(name=>document.querySelector('#lighthouseNavigationSignal')?.dataset.activated===name,identity.name,{timeout:12000});
       const bed=original.placements.find(p=>p.asset==='pack5:082');
       if(bed){
         const at=globalAt(bed.at);
@@ -344,6 +358,17 @@ try{
   report.ownerCoverage=await coverage;
   assert(!report.ownerCoverage.error,report.ownerCoverage.error);
   assert.deepEqual(report.ownerCoverage.hits.map(r=>r.key).sort(),allKeys);
+  if(functionalMode){
+    const {lens}=original.architecturalIdentity.alphaFunctionalProposal;
+    const [sx,,sz]=globalAt(lens);
+    await page.evaluate(([x,z])=>window.__mythwroughtTest.teleportCave(x,9,z),[sx,sz+60]);
+    await page.waitForFunction(([name,x,z])=>{
+      const node=document.querySelector('#lighthouseNavigationSignal'), p=window.__mythwroughtTest.m5ObservedPose();
+      return p.onGround&&!p.creative&&Math.hypot(p.x-x-.5,p.z-z-.5)<.12&&node&&!node.hidden&&node.textContent===name+' lighthouse · 000° · 60 blocks';
+    },[identity.name,sx,sz+60],{timeout:12000});
+    report.functionalSignal={hud:await page.locator('#lighthouseNavigationSignal').textContent(),
+      visibleReadback:sha(await page.screenshot({path:resolve(out,'beacon-signal.png')})),sessionOnly:true};
+  }
   await page.locator('#menu').tap();
   if(await page.locator('#advancedMenu').getAttribute('open')===null)await page.locator('#advancedMenu summary').first().tap();
   await page.locator('#save').tap();

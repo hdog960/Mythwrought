@@ -172,6 +172,19 @@ export async function openProductionBoundedSettlementCatalog(geometryDirectory, 
         admission.residentCapacity !== undefined && (!Number.isSafeInteger(admission.residentCapacity) ||
           admission.residentCapacity < 1 || admission.residentCapacity > 64)))
     throw Error('Production settlement evidence does not match the pinned Builder and catalog');
+  const lighthouseRows=new Map();
+  for(const a of admissions){
+    const r=a.lighthouseSignalRole;
+    if(r===undefined)continue;
+    if(!/^r1:lighthouse:[a-z-]+:(small|medium|large):\d+$/.test(a.canonicalId)||
+       r.role!=='lighthouse-signal'||r.canonicalId!==a.canonicalId||r.sourceVersion!==a.sourceVersion||
+       !versionPattern.test(r.prefabReceiptSha256??'')||!Array.isArray(r.siteReceiptSha256)||
+       r.siteReceiptSha256.length!==2||new Set(r.siteReceiptSha256).size!==2||
+       r.siteReceiptSha256.some(pin=>!versionPattern.test(pin))||
+       !a.settlements?.includes('village')||lighthouseRows.has(a.canonicalId))
+      throw Error('Invalid typed lighthouse approval');
+    lighthouseRows.set(a.canonicalId,Object.freeze({...r,siteReceiptSha256:Object.freeze(r.siteReceiptSha256.slice())}));
+  }
   const catalog = await openBoundedBuildingCatalog(directory, { ...catalogOptions, expectedBuilderHead,
     expectedIndexSha256, fetchGeometry, admissions });
   const residences = new Map(admissions.filter(admission => admission.residentCapacity !== undefined).map(admission =>
@@ -179,5 +192,9 @@ export async function openProductionBoundedSettlementCatalog(geometryDirectory, 
   if ([...residences.keys()].some(id => catalog.get(id)?.category !== 'house'))
     throw Error('Production residence capacity requires an original house');
   return Object.freeze({ catalog, qualifiedVersions: admissions.length,
+    lighthouseSignalRole:plot=>{
+      const role=lighthouseRows.get(plot?.canonicalId),entry=catalog.get(plot?.canonicalId);
+      return role?.sourceVersion===plot?.sourceVersion&&entry?.sourceVersion===role?.sourceVersion?role:null;
+    },
     residentCapacity: entry => catalog.get(entry?.canonicalId) === entry ? residences.get(entry.canonicalId) ?? 0 : 0 });
 }

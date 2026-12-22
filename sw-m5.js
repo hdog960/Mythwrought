@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261222-alpha-mountain-lighthouse-dev-a';
-const ASSET_RELEASE='20261222-alpha-mountain-lighthouse-dev-a';
+const CACHE_NAME=CACHE_PREFIX+'20261222-alpha-hailneedle-dev-a';
+const ASSET_RELEASE='20261222-alpha-hailneedle-dev-a';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/coppermarket-shelter.json",
   "./src/veilreach/generation.mjs",
@@ -774,6 +774,8 @@ const SOURCE_ASSETS=[
   "./src/civilization/settlement-foundation-centers.mjs",
   "./src/civilization/ordinary-settlement-generation.mjs",
   "./src/civilization/ordinary-settlement-index.mjs",
+  "./src/civilization/lighthouse-signal.mjs",
+  "./src/civilization/lighthouse-signal-binding.mjs",
   "./src/civilization/reviewed-frostfold-whitehook.mjs",
   "./src/civilization/village-connection.mjs",
   "./src/civilization/village-plot.mjs",
@@ -832,6 +834,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/alpha-building-scope.mjs",
   "./assets/civilization/alpha-1515-scope.mjs",
   "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+  "./assets/civilization/ordinary-desert-production/services/07dee143fb77f3a338beee382179d31b9d31916915dcffaf39791e97c2b2b534.json.gz",
   "./assets/civilization/ordinary-desert-production/services/9a20b2f6d341dffc6fc609201750447e2fe6872af9bf76ddb200e51b8102b665.json.gz",
   "./assets/civilization/ordinary-desert-production/services/81b5db8f441b82844dbf7a04379107540f469f5d0f516dfd3f0d980f049e2ce0.json.gz",
   "./assets/civilization/ordinary-desert-production/services/d29409524de27a9eeb3c54cf6b44a0e2f691657fc2677fb7c2cc6e50f918e39a.json.gz",

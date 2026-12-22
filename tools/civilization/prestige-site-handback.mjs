@@ -5,6 +5,7 @@ import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {gunzipSync} from 'node:zlib';
 import {isDeepStrictEqual as equal} from 'node:util';
+import {inspectFunctionalLighthouseHandback} from './reviewed-functional-lighthouse-handback.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const manifest='nonblock-stage-assets.json', active='docs/developer-checkpoints/active-development.json';
@@ -321,6 +322,12 @@ export function assessPrestigeHandback({sites,prefab,approvals,siteReviews,verif
     const checking=side=>field=>{step=side+'.'+field};
     try {
       const input=siteReviews?.get(site.sha256);
+      if(input&&JSON.parse(checked(input.bytes,input.expectedSha256,'owner pin')).schema==='prestige-owner-functional-lighthouse-site-review-v1'){
+        const body=JSON.parse(checked(input.bytes,input.expectedSha256,'functional lighthouse owner pin'));
+        inspectFunctionalLighthouseHandback({body,input,site,prefab,approvals,current,
+          ops:{head,git,checked,same,need,snapshot,hash,sha,changed,area,active,manifest,gunzip:gunzipSync}});
+        return {...d,from:body.from.commit,owner:body.owner,review:input.expectedSha256,state:'verified-unchanged'};
+      }
       if(input&&JSON.parse(checked(input.bytes,input.expectedSha256,'owner pin')).schema==='prestige-owner-candidate-site-review-v1'){
         const {body}=candidateReview(input,site,prefab,approvals,current,verifySite);
         return {...d,from:body.from.commit,owner:body.owner,review:input.expectedSha256,state:'verified-unchanged'};

@@ -14,6 +14,10 @@ export function frozenAlphaBuildingDisposition(canonicalId, sourceVersion) {
 }
 
 export function alphaBuildingDisposition(canonicalId, sourceVersion) {
+  if (canonicalId==='r1:lighthouse:snow:small:001') {
+    return sourceVersion==='07dee143fb77f3a338beee382179d31b9d31916915dcffaf39791e97c2b2b534' &&
+      frozenAlphaBuildingDisposition(canonicalId,'9b5f397fe5accd66fcbb0566da99923a1a21a1b1ae72cb91ebaa9042ea2cd587')==='alpha' ? 'alpha' : undefined;
+  }
   if (canonicalId !== mirageId) return frozenAlphaBuildingDisposition(canonicalId, sourceVersion);
   return sourceVersion === revisedMirage && frozenAlphaBuildingDisposition(mirageId, priorMirage) === 'alpha'
     ? 'alpha' : undefined;

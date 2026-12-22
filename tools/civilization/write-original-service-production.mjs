@@ -46,6 +46,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     assert.ok(approvedAlphaRows.has(entry) && approvedAlphaRows.get(entry) === entry.alphaSingleSitePolicySha256 && !candidateOnly && !candidateReceiving,
       'Alpha single-site shortcut requires the typed owner writer');
   for(const entry of entries)if(entry.residentCapacity!==undefined)assert.equal(approvedResidenceRows.get(entry),entry.residentCapacity,'Residential capacity requires the typed owner writer');
+  for(const entry of entries)if(entry.role==='lighthouse-signal'&&!candidateOnly)
+    assert.ok(approvedLighthouseRows.has(entry),'Lighthouse roles require the typed owner writer');
   const before = packet.admissions.length;
   const pending = candidateOnly || Boolean(candidateReceiving);
   if (pending) assert.ok(entries.every(entry => entry.originalVisual), 'A receiving candidate requires its own visual receipt');
@@ -59,7 +61,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
   packet.indexSha256 = sha(index);
   for (const entry of entries) {
     packet.admissions.push({ canonicalId: entry.canonicalId, sourceVersion: entry.sourceVersion,
-      settlements: entry.classes, placement: entry.placement, ...(entry.residentCapacity!==undefined&&{residentCapacity:entry.residentCapacity}), receipts: originalServiceReceiptReferences(entry, decisionSha256) });
+      settlements: entry.classes, placement: entry.placement, ...(entry.residentCapacity!==undefined&&{residentCapacity:entry.residentCapacity}), receipts: originalServiceReceiptReferences(entry, decisionSha256),
+      ...(approvedLighthouseRows.has(entry)&&{lighthouseSignalRole:approvedLighthouseRows.get(entry)}) });
   }
   const approvals = JSON.stringify(packet);
   const pins = { expectedBuilderHead: builderHead, expectedIndexBytes: Buffer.byteLength(index), expectedIndexSha256: sha(index),
@@ -105,6 +108,7 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
 }
 
 /** Only the receiving owner calls this after reviewing typed, independently pinned evidence. */
+const approvedLighthouseRows=new WeakMap();
 export async function writeQualifiedOriginalServiceProduction({ expectedApprovalSha256, reviewedEntries, ...ports }) {
   assert.equal(sha(JSON.stringify(ports.packet)), expectedApprovalSha256, 'Production baseline changed before owner intake');
   const current = new Map(ports.packet.admissions.map(entry => [entry.canonicalId, entry]));
@@ -131,6 +135,13 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
     assert(!Object.hasOwn(entry,'residentCapacity'),'Caller cannot supply residential capacity');
     const row = { ...entry, ...result.writerEvidence, prefabQualificationReceiptSha256: result.prefabReceiptSha256,
       siteQualificationReceiptsSha256: result.siteReceiptSha256 };
+    if(entry.role==='lighthouse-signal'){
+      assert(/^r1:lighthouse:[a-z-]+:(small|medium|large):\d+$/.test(entry.canonicalId));
+      assert.equal(result.siteReceiptSha256.length,2);
+      assert(row.classes.includes('village')&&!result.alphaSingleSitePolicySha256);
+      approvedLighthouseRows.set(row,{role:entry.role,canonicalId:entry.canonicalId,sourceVersion:entry.sourceVersion,
+        prefabReceiptSha256:result.prefabReceiptSha256,siteReceiptSha256:result.siteReceiptSha256});
+    }
     if (result.alphaSingleSitePolicySha256) {
       row.alphaSingleSitePolicySha256 = result.alphaSingleSitePolicySha256;
       approvedAlphaRows.set(row, result.alphaSingleSitePolicySha256);

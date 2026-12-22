@@ -1212,6 +1212,38 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const civCitizens=[...(developmentHost?.citizens??[])];
   let desertCityResidents=[],stockDesertCity=null,stockSettlement=null,nativeFauna=[];
   let stockCoppermarketShelter=null;
+  let lighthouseSignals=[], signalPollAt=0;
+  const beaconOutput=document.createElement('output');
+  beaconOutput.id='lighthouseNavigationSignal';
+  beaconOutput.hidden=true;
+  beaconOutput.setAttribute('aria-live','polite');
+  Object.assign(beaconOutput.style,{position:'fixed',top:'max(8px, env(safe-area-inset-top))',left:'50%',
+    translate:'-50% 0',padding:'5px 10px',borderRadius:'5px',background:'#17252b',color:'#e8fbff',
+    font:'600 12px system-ui',zIndex:'12',pointerEvents:'none'});
+  document.body.append(beaconOutput);
+  function tickLighthouseSignal(now){
+    if(now<signalPollAt)return;
+    signalPollAt=now+500;
+    if(!lighthouseSignals.length||g2CreativeEnabled||!help.hidden){
+      beaconOutput.hidden=true;return;
+    }
+    const pose={x:player.x,feet:player.feet,z:player.z,onGround:player.onGround,creative:g2CreativeEnabled};
+    const [x,y,z]=eye();
+    let closest;
+    for(const {signal,name} of lighthouseSignals){
+      if(signal.activate(pose)){
+        beaconOutput.dataset.activated=name;
+        message(name+' lighthouse navigation signal active');
+      }
+      const reading=signal.observe({x,y,z},now);
+      if(reading&&(!closest||reading.distance<closest.distance))closest={...reading,name};
+    }
+    beaconOutput.hidden=!closest;
+    if(closest){
+      const text=closest.name+' lighthouse · '+String(closest.bearing).padStart(3,'0')+'° · '+closest.distance+' blocks';
+      if(beaconOutput.textContent!==text)beaconOutput.textContent=text;
+    }
+  }
   let ordinaryStock=[],ordinaryShelters=[],ordinaryWallGates=[],ordinarySurvey=null,ordinaryDeferred=null,ordinaryCatalog=null,ordinaryProbe=0,ordinarySurveyStarts=0;
   let ordinaryWorld=null,ordinaryEnabled=false,ordinaryLocations=new Map(),ordinaryRefusals=new Set(),ordinaryLastPlacement=null;
   function readOrdinaryProduction() {
@@ -1360,7 +1392,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     canvas.dataset.mobWriter='pending';
     mobWriterPending=Promise.resolve(mobWriterPending).then(async()=>{
       if(epoch!==mobWriterEpoch)return;
-      let population=null,settlement=null,ordinary=[],shelters=[],walls=[],coppermarket=null,enabled=false;
+      let population=null,settlement=null,ordinary=[],shelters=[],walls=[],coppermarket=null,enabled=false,signals=[];
       const writer=await openLeasedLiveMobSession({...options,locks:navigator.locks,storage:rawStorage,isolated:true,
         async loadCanonicalRoster(storage,isHeld){
           const result=await readOrdinaryCreatureRoster({indexedDB:databaseFactory,world:ownerWorld,storage,
@@ -1408,9 +1440,17 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
                 isReady:()=>nonblockWorld===ownerWorld&&Boolean(nonblockScene)&&
                   typeof ownerWorld.stagedNonblockCollision==='function',
               }):null;
-              return owner||shelter||wallGates||coppermarketShelter?{location,owner,shelter,wallGates,coppermarketShelter}:null;
+              let signal;
+              if(verified){
+                const production=await readOrdinaryProduction();
+                const {openOrdinaryLighthouseSignal}=await import('./civilization/lighthouse-signal-binding.mjs');
+                signal=await openOrdinaryLighthouseSignal({world:ownerWorld,location,indexedDB:rawDatabase,isCurrent:current,
+                  readApprovedRole:plot=>production.lighthouseSignalRole(plot)});
+              }
+              return owner||shelter||wallGates||coppermarketShelter||signal?{location,owner,shelter,wallGates,coppermarketShelter,signal}:null;
             }))).filter(Boolean);
             ordinary=opened.filter(site=>site.owner);
+            signals=opened.flatMap(row=>row.signal?[{signal:row.signal,name:row.location.name}]:[]);
             shelters=opened.flatMap(site=>site.shelter?[site.shelter]:[]);
             walls=opened.flatMap(site=>site.wallGates?[site.wallGates]:[]);
             coppermarket=opened.find(site=>site.coppermarketShelter)?.coppermarketShelter??null;
@@ -1471,6 +1511,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       ordinaryStock=ordinary.map(row=>row.owner);
       ordinaryShelters=shelters;
       stockCoppermarketShelter=coppermarket;
+      lighthouseSignals=signals;
       ordinaryWallGates=walls;
       ordinaryWorld=ownerWorld;
       ordinaryDeferred=null;
@@ -1496,6 +1537,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     ordinaryStock=[];
     ordinaryShelters=[];
     stockCoppermarketShelter=null;
+    lighthouseSignals=[];
     ordinaryWallGates=[];
     ordinaryEnabled=false;
     if(mobWriter){
@@ -6428,6 +6470,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         caveObservationWorld=world;
         if(caveDiscovery.entered){exploration.observeCavePassage();message('Natural cave passage discovered · explore carefully');}
       }
+      tickLighthouseSignal(now);
       const buffer=bufferDimensions(canvas.clientWidth,canvas.clientHeight,renderPreset,devicePixelRatio||1);
       const w=buffer.width,h=buffer.height;
       canvas.dataset.renderPreset=renderPreset;
