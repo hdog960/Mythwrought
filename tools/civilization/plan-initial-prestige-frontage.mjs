@@ -139,6 +139,41 @@ export const treesCleared = (world,has) => {
  * mounted, empty construction owners. Reservations are read from that pristine world. Detached stages only.
  * Default path supports Hearths at turn zero or their contract's one proven turn. Frozen paired trade fixtures use the
  * ordinary plot owner. */
+// Cheap owner/biome footprint survey only. A shortlist grants no build or road authority.
+export async function rankResidentialTurns(world,site,contracts,bounds) {
+  const radius=bounds.radius;
+  assert(inRange(radius,48) && contracts.length && contracts.length<=4);
+  const [cx,,cz]=site.center, {regionX,regionZ}=settlementRegionAt(cx,cz);
+  const extent=radius+8+Math.max(...contracts.map(c=>Math.ceil(Math.max(c.dimensions[0],c.dimensions[2])/2)+c.setbacks));
+  const hasGeneratedOwners=['desert','enchanted-forest'].includes(site.biome);
+  const claimed=claimedColumns(world.base,cx-extent,cz-extent,cx+extent,cz+extent,hasGeneratedOwners?world:undefined,
+    undefined,undefined,site.biome==='enchanted-forest');
+  if(!claimed)return [];
+  const {theaterFootprintMask}=await import('./paired-theater-frontage.mjs');
+  const seen=new Map(),blocked=(a,b)=>{
+    const k=key(a,b);
+    if(!seen.has(k))seen.set(k,claimed.has(k)||!settlementRegionContains(regionX,regionZ,a,b)||
+      settlementBiomeAt(a,b,world.seed)!==site.biome);
+    return seen.get(k);
+  };
+  const scores=[];
+  for(const contract of contracts){
+    const turn=contractTurn(contract),{w,d,column}=orientPrestigeContract(contract,turn);
+    const mask=theaterFootprintMask(contract,site.center,radius,blocked);
+    const x0=cx-Math.floor(w/2),z0=cz-Math.floor(d/2);
+    const [a,b]=column(-1),[u,v]=column(-5);
+    let open=0,outlets=0;
+    for(let z=z0-radius;z<=z0+radius;z++)for(let x=x0-radius;x<=x0+radius;x++){
+      if(bounds.exactOrigin&&(x!==bounds.exactOrigin[0]||z!==bounds.exactOrigin[2]))continue;
+      if(mask.refuses(x,z,turn)||blocked(x+a,z+b))continue;
+      open++;
+      if(!blocked(x+u,z+v))outlets++;
+    }
+    scores.push({turn,open,outlets});
+  }
+  return scores.sort((a,b)=>b.outlets-a.outlets||b.open-a.open||a.turn-b.turn);
+}
+
 export async function planInitialPrestigeFrontage({ world, storage, site, catalog, source, beforeSha256,
   siteSha256, buildHearthsDoorSuccessor, bounds, pendingTheater, cityFirstRoad=false, lotBudget=createPrestigeLotBudget() } = {}) {
   const { radius, maxColumns, targetScores, maxChecks } = bounds ?? {};
@@ -334,6 +369,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     const limit = Math.min(Math.floor(maxColumns/3),maxColumns-contract.foundations.length-(outerCount===2?10:8));
     const pitch = Math.max(3,Math.ceil(Math.sqrt((2*radius+w)*(2*radius+d)/Math.max(1,limit))));
     for (const option of order) {
+      if(lotBudget.overallExpired())break;
       const {x,z,dist} = option;
       const samples = [];
       let edgeDistance = Infinity, edgeFeet;

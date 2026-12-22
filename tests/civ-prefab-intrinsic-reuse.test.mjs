@@ -170,3 +170,31 @@ test('site-scoped proof never transfers between distinct sites', () => {
   assert.equal(other.decision, 'fresh');
   assert.deepEqual(other.reasons, ['different-subject']);
 });
+
+test('a pending house reuses only its independently certified requested turn', async () => {
+  const { root, report, cleanup } = await fixture();
+  try {
+    const [base] = report.results;
+    report.scopeMode='--selected-houses';
+    base.canonicalId='r1:house:temperate:medium:001';
+    base.placement={...base.placement,canonicalId:base.canonicalId};
+    base.fixtureOverrides=[];
+    const rotated={...base,turns:3,placement:{...base.placement,orientations:[3]},nativeSnapshot:sha('west'),
+      rooms:[{room:'bedroom'}],nativeAccess:{exteriorWalks:[{frames:95}]}};
+    base.residentialTurns=[rotated];
+    const opts={request:{canonicalId:base.canonicalId,mode:report.scopeMode,turns:3,
+      placementContractSha256:sha(JSON.stringify(rotated.placement))}};
+    const valid=await decide(root,report,opts);
+    assert.equal(valid.decision,'reuse');
+    assert.equal(valid.row.nativeSnapshot,rotated.nativeSnapshot);
+    assert.equal(valid.baseRow.turns,0);
+    const changed=structuredClone(report);
+    delete changed.results[0].residentialTurns[0].nativeAccess.exteriorWalks;
+    assert.ok(reasons(await decide(root,changed,opts)).includes('unproven-residential-turn'));
+    const duplicates=structuredClone(report);
+    duplicates.results[0].residentialTurns.push(rotated);
+    assert.ok(reasons(await decide(root,duplicates,opts)).includes('missing-or-ambiguous-residential-turn'));
+    assert.ok(reasons(await decide(root,report,{request:{...opts.request,
+      placementContractSha256:sha(JSON.stringify(base.placement))}})).includes('contract-changed'));
+  } finally { await cleanup(); }
+});

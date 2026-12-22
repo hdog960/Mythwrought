@@ -15,10 +15,11 @@ import { mountSettlementConstruction } from '../../src/civilization/settlement-m
 import { consecutiveVillageRoadStages } from '../../src/civilization/placement-stage.mjs';
 import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { discoverProceduralSettlementSite, mayHaveSettlementBiome, settlementClassAtRegion } from '../../src/civilization/site-discovery.mjs';
-import { planInitialPrestigeFrontage } from './plan-initial-prestige-frontage.mjs';
+import { planInitialPrestigeFrontage, rankResidentialTurns } from './plan-initial-prestige-frontage.mjs';
 import { openPinnedBuilderSources, readPinnedBlueprint } from './pinned-builder-sources.mjs';
 import { assessIntrinsicReuse, builderIdentity } from './prefab-intrinsic-reuse.mjs';
 import { pins } from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
+import {createPrestigeLotBudget,LOT_DEADLINE_MS} from './prestige-lot-budget.mjs';
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
 
 const start = performance.now();
@@ -36,6 +37,11 @@ const bytes = await readFile(input);
 assert.equal(sha(bytes), inputPin);
 const request=JSON.parse(bytes);
 const { seed, before, beforeSha256, source, producer, bounds } = request;
+const autoTurns=source.autoTurns===true;
+assert(!autoTurns || (mode==='--pending-intrinsic' && source.turns===undefined && /^r1:house:/.test(source.canonicalId)), 'Auto turns require an exact pending house');
+const requestedTurn=source.turns??0;
+assert([0,1,2,3].includes(requestedTurn));
+assert(!requestedTurn || (mode==='--pending-intrinsic' && /^r1:house:/.test(source.canonicalId)), 'Uncertified residential quarter-turn request');
 let {site,siteSha256}=request, pin=inputPin;
 assert(Number.isSafeInteger(seed) && typeof producer === 'string' && /^[a-z0-9-]+$/.test(producer));
 assert.equal(sha(JSON.stringify(before)), beforeSha256);
@@ -112,7 +118,8 @@ const { catalog: archive } = direct ? {catalog:null} : await openReviewedBounded
 // the candidate contract from frozen Builder input, as in audit-hearth-clearing-village.
 // The single-row planner is local to this detached run and can never schedule a plot.
 let lighthouse,pendingFixtureOverrides=[];
-async function pendingSource() {
+async function pendingSource(subject=source) {
+  const source=subject,requestedTurn=source.turns??0;
   const {canonicalId:id,sourceVersion:version,placementContractSha256:contractPin} = source;
   const base = stock.catalog.get(id), prior = archive?.get(id);
   assert(base && !base.sourceVersion && !base.placement && base.settlements.length===0);
@@ -136,7 +143,7 @@ async function pendingSource() {
   const evidence = await assessIntrinsicReuse({root:fileURLToPath(new URL('../../',import.meta.url)),
     builder:await builderIdentity(builder),approvedBuilderHead:frozen.builderHead,
     reportBytes:await readFile(intrinsic),reportSha256:intrinsicPin,
-    request:{canonicalId:id,sourceVersion:version,placementContractSha256:contractPin,turns:0,mode:residential?'--selected-houses':'--selected-hearth-services'}});
+    request:{canonicalId:id,sourceVersion:version,placementContractSha256:contractPin,turns:requestedTurn,mode:residential?'--selected-houses':'--selected-hearth-services'}});
   assert.equal(evidence.decision,'reuse',JSON.stringify(evidence.reasons));
   assert(Array.isArray(evidence.row.fixtureOverrides));
   if(staffedBath){const {workday}=evidence.row;assert(workday?.occupation==='bath-attendant'&&workday.derivedFromOriginalRooms&&workday.verifiedMovementTicks?.every(n=>n>0)&&workday.nativeBinding?.canonicalId===id&&workday.nativeBinding.sourceVersion===version,'requires exact native bath workday');}
@@ -151,7 +158,9 @@ async function pendingSource() {
   assert.equal(sha(JSON.stringify(blueprint)),version);
   if(residential){
     const {prepareResidentialReceiving}=await import('./residential-receiving-input.mjs');
-    await prepareResidentialReceiving({blueprint,result:evidence.row,fixtureSha256:sha(JSON.stringify(evidence.row.fixtureOverrides)),contractSha256:contractPin});
+    const canonical=evidence.baseRow??evidence.row;
+    await prepareResidentialReceiving({blueprint,result:canonical,fixtureSha256:sha(JSON.stringify(canonical.fixtureOverrides)),
+      contractSha256:requestedTurn?sha(JSON.stringify(canonical.placement)):contractPin});
   }else for(const item of evidence.row.fixtureOverrides){
     assert(Array.isArray(item)&&item.length===2&&Number.isSafeInteger(item[0]));
     const [i,patch]=item,cell=blueprint.placements[i];
@@ -177,12 +186,13 @@ async function pendingSource() {
   const foundations=blueprint.placements.filter(p=>p.role==='foundation').map(({at:[x,,z]})=>[x,z]);
   // The legacy fixture constructor asserts z=1. Bind a deeper open doorway to its
   // independently qualified placement and derive every physical field anew.
-  const placement = deep ? openRecessPlacement(blueprint,version,createPlacementContract) : recessed ? createPlacementContract({canonicalId:id,sourceVersion:version,
+  const northPlacement = deep ? openRecessPlacement(blueprint,version,createPlacementContract) : recessed ? createPlacementContract({canonicalId:id,sourceVersion:version,
     dimensions:[width,height,depth],foundations,orientations:[0],surfaceKinds:[site.biome==="enchanted-forest"?"enchanted":site.biome],
     entrances:[{at:portals[0].at,facing:'north',road:true}],setbacks:1,
     maxFoundationDepth:4,maxFoundationCells:foundations.length*4,maxSurfaceRise:4}) :
     createHearthFixtureContract(blueprint,{sourceVersion:version,turns:0,
     maxFoundationCells:blueprint.placements.filter(c=>c.role==='foundation').length*4});
+  const placement=requestedTurn?createPlacementContract({...northPlacement,orientations:[requestedTurn]}):northPlacement;
   assert.deepEqual(placement,evidence.row.placement);
   assert.equal(sha(JSON.stringify(placement)),contractPin);
   const candidate = Object.freeze({canonicalId:id,sourceVersion:version,biome:entry.biome,size:entry.size,
@@ -190,21 +200,54 @@ async function pendingSource() {
   const exact = (key,o)=>key===id && o?.version===version && o.settlement==='village';
   return Object.freeze({get:key=>key===id?candidate:null,
     loadBlueprint:async(key,o)=>exact(key,o)?blueprint:null,
-    planPlacement:(key,o,ground)=>exact(key,o)&&o.turns===0 ?
-      planBuildingPlacement(placement,{origin:o.origin,turns:0},ground):null});
+    planPlacement:(key,o,ground)=>exact(key,o)&&o.turns===requestedTurn ?
+      planBuildingPlacement(placement,{origin:o.origin,turns:requestedTurn},ground):null});
 }
-const catalog = pendingTheater ? null : mode ? await pendingSource() : archive;
+const initialCatalog = pendingTheater ? null : mode ? await pendingSource() : archive;
 world??=reopen();
 mountSettlementConstruction(world, storage, { includePack3: true, allowCompactPack1: true });
-const result = await planInitialPrestigeFrontage({world, storage, site, siteSha256, source, catalog, beforeSha256, bounds, pendingTheater,
+const plan=async(subject,catalog,lotBudget)=>planInitialPrestigeFrontage({world, storage, site, siteSha256, source:subject, catalog,
+  beforeSha256, bounds, pendingTheater, lotBudget,
   buildHearthsDoorSuccessor(blueprint) {
-    assert.equal(sha(JSON.stringify(blueprint)), source.sourceVersion);
+    assert.equal(sha(JSON.stringify(blueprint)), subject.sourceVersion);
     if (lighthouse) {
       assert.deepEqual(blueprint,lighthouse.mounted.original);
       return structuredClone(lighthouse.mounted);
     }
-    return buildReviewedHearthOverlay(blueprint, source.sourceVersion, {fixtureOverlays:{[source.canonicalId]:{sourceVersion:source.sourceVersion,overrides:pendingFixtureOverrides}}}, buildHearthsDoorSuccessor);
+    const overlay=buildReviewedHearthOverlay(blueprint, subject.sourceVersion, {fixtureOverlays:{[subject.canonicalId]:{sourceVersion:subject.sourceVersion,overrides:pendingFixtureOverrides}}}, buildHearthsDoorSuccessor);
+    return subject.turns?{...overlay,authoredRoofOrientations:true}:overlay;
   }});
+let result, appliedSource=source;
+if (autoTurns) {
+  const nativeBytes=await readFile(intrinsic);
+  assert.equal(sha(nativeBytes),intrinsicPin);
+  const report=JSON.parse(nativeBytes[0]===0x1f&&nativeBytes[1]===0x8b?gunzipSync(nativeBytes):nativeBytes);
+  const matches=report.results.filter(row=>row.canonicalId===source.canonicalId&&row.sourceVersion===source.sourceVersion);
+  assert.equal(matches.length,1);
+  const [north]=matches;
+  assert.equal(sha(JSON.stringify(north.placement)),source.placementContractSha256);
+  const variants=[north,...(north.residentialTurns??[])].filter(row=>row.state==='native-compatible');
+  assert(variants.length<=4&&new Set(variants.map(row=>row.turns)).size===variants.length);
+  const ranked=await rankResidentialTurns(world,site,variants.map(row=>row.placement),bounds);
+  const trials=[], maxEnd=start+LOT_DEADLINE_MS;
+  const shortlist=ranked.filter(row=>row.open>0).slice(0,2);
+  for (const [index,rank] of shortlist.entries()) {
+    if(performance.now()>=maxEnd)break;
+    const variant=variants.find(row=>row.turns===rank.turn);
+    const subject={canonicalId:source.canonicalId,sourceVersion:source.sourceVersion,turns:variant.turns,
+      placementContractSha256:sha(JSON.stringify(variant.placement))};
+    const catalog=variant.turns ? await pendingSource(subject):initialCatalog;
+    const now=()=>performance.now();
+    const end=index===0&&shortlist.length>1?now()+Math.max(0,maxEnd-now())*.62:maxEnd;
+    const tested=await plan(subject,catalog,createPrestigeLotBudget(now,end));
+    trials.push({turn:rank.turn,state:tested.state,contract:subject.placementContractSha256,metrics:tested.metrics});
+    result=tested;
+    if(tested.ok){appliedSource=subject;break;}
+  }
+  result??={ok:false,state:performance.now()>=maxEnd?'site-timed-out':'no-coarse-residential-parcel'};
+  result.residentialRotation={ranked,trials};
+} else result=await plan(source,initialCatalog);
+
 assert.deepEqual(readVillagePlacementSave(storage,seed,{includePack3:true}), before);
 const { pair, ordinary, ...summary } = result;
 if (pendingTheater) Object.assign(summary,{pendingTheater,theaterSetupMs});
@@ -224,7 +267,7 @@ if (pair) {
   summary.pairSha256 = sha(data);
   summary.proposal = pair.proposal;
 }
-Object.assign(summary, {inputSha256:pin, beforeSha256, source, siteSha256, sourceUnchanged:true,
+Object.assign(summary, {inputSha256:pin, beforeSha256, source:appliedSource, siteSha256, sourceUnchanged:true,
   milliseconds: Math.round(performance.now()-start), authority:'detached-only', admitted:false});
 await writeFile(join(output,'summary.json'), JSON.stringify(summary,null,2)+'\n', {flag:'wx'});
 console.log(JSON.stringify(summary));

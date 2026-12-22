@@ -142,11 +142,28 @@ export async function assessIntrinsicReuse({ root, reportBytes, reportSha256, re
   // Exact original row, contract and orientation.
   const rows = report.results.filter(row => row?.canonicalId === request?.canonicalId && row?.sourceVersion === request?.sourceVersion);
   const distinct = new Set(rows.map(row => JSON.stringify(row)));
-  let row = null;
+  let row = null, baseRow;
   if (!rows.length) refuse('subject', 'no-exact-row');
   else if (distinct.size > 1) refuse('subject', 'ambiguous-row');
   else {
     row = rows[0];
+    if (request.mode==='--selected-houses' && [1,2,3].includes(request.turns) && row.residentialTurns!==undefined) {
+      const base=row, turnRows=base.residentialTurns;
+      const matching=Array.isArray(turnRows)?turnRows.filter(item=>item.turns===request.turns):[];
+      if (matching.length!==1) refuse('subject','missing-or-ambiguous-residential-turn');
+      else {
+        const [variant]=matching;
+        if (base.state!=='native-compatible' || base.turns!==0 || !base.placement ||
+          variant.canonicalId!==base.canonicalId || variant.sourceVersion!==base.sourceVersion ||
+          hash(variant.producer)!==hash(base.producer) ||
+          hash(variant.fixtureOverrides??null)!==hash(base.fixtureOverrides??null) ||
+          hash({...variant.placement,orientations:[0]})!==hash(base.placement) ||
+          !variant.rooms?.length || !variant.nativeAccess?.exteriorWalks?.every(w=>w.frames>0) ||
+          !variant.nativeAccess.exteriorWalks.length || variant.placement.orientations?.length!==1 ||
+          variant.placement.orientations[0]!==request.turns) refuse('subject','unproven-residential-turn');
+        else {row=variant; baseRow=base;}
+      }
+    }
     if (row.state !== 'native-compatible' || !row.placement || !row.nativeSnapshot) refuse('subject', 'not-passed', row.failedCheck ?? row.state);
     if (!digest.test(request?.placementContractSha256 ?? '')) refuse('contract', 'missing-requested-contract');
     else if (hash(row.placement) !== request.placementContractSha256) refuse('contract', 'contract-changed');
@@ -155,7 +172,7 @@ export async function assessIntrinsicReuse({ root, reportBytes, reportSha256, re
   }
   const intrinsic = row && { nativeSnapshot: row.nativeSnapshot ?? null, placementContractSha256: row.placement ? hash(row.placement) : null,
     turns: row.turns ?? null, closureDigest: report.dependencies.digest, builderHead: report.builderHead };
-  return result({ closureUnchanged: drift.length === 0, intrinsic, ...(reasons.length ? {} : { row }) });
+  return result({ closureUnchanged: drift.length === 0, intrinsic, ...(reasons.length ? {} : {row,...(baseRow&&{baseRow})}) });
 }
 
 const siteFields = ['site', 'seed', 'generator', 'classification', 'biome', 'turns', 'baselineSha256', 'runtimeDependenciesSha256',

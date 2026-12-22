@@ -122,13 +122,14 @@ if (mode === '--reconcile') {
   const cohort = options.includes('--cohort'), pending = options.includes('--pending');
   const allowCompactPack1 = options.includes('--compact-pack1');
   const probeQuarterTurn = options.includes('--probe-quarter-turn');
+  const residentialTurns = options.includes('--residential-turns');
   const selection = new Set(sourceList?.split(','));
   const ranges = options.filter(option => !['--reuse=', '--reuse-dir=', '--transfers=', '--sources=', '--biome=', '--category=']
-    .some(prefix => option.startsWith(prefix)) && !['--compact-pack1', '--cohort', '--pending', '--probe-quarter-turn'].includes(option));
+    .some(prefix => option.startsWith(prefix)) && !['--compact-pack1', '--cohort', '--pending', '--probe-quarter-turn', '--residential-turns'].includes(option));
   const [start = '0', limit = cohort ? '120' : '24'] = ranges;
   const selected = mode === '--selected-hearth-services' || mode === '--selected-houses';
   assert.ok(options.length === ranges.length + reuse.length + reuseDirectories.length + Number(Boolean(transfers)) +
-    Number(Boolean(sourceList)) + Number(probeQuarterTurn) + Number(allowCompactPack1) + Number(cohort) + Number(pending) + Number(Boolean(biome)) +
+    Number(Boolean(sourceList)) + Number(probeQuarterTurn) + Number(residentialTurns) + Number(allowCompactPack1) + Number(cohort) + Number(pending) + Number(Boolean(biome)) +
     Number(Boolean(category)) && ranges.length <= 2 && [...reuse, ...reuseDirectories].every(Boolean) &&
     (!biome || members.some(row => row.biome === biome)) && (!category || members.some(row => row.category === category)) &&
     Boolean(sourceList) === selected &&
@@ -150,6 +151,9 @@ if (mode === '--reconcile') {
       (!biome || original.biome === biome) && (!category || original.category === category);
   }).slice(Number(start), Number(start) + Number(limit));
   assert.ok(planned.length > 0);
+  if (residentialTurns) assert.ok(mode === '--selected-houses' && pending && planned.length === 1 &&
+    !planned[0].testedSite && !planned[0].placement && !cohort && !allowCompactPack1 && !probeQuarterTurn &&
+    !transfers && !reuse.length && !reuseDirectories.length, 'Residential turns require one fresh pending original');
   if (probeQuarterTurn) assert.ok(mode === '--selected-hearth-services' && pending && planned.length === 1 &&
     selection.size === 1 && inherited.get(planned[0].canonicalId).category === 'greenhouse' &&
     !planned[0].testedSite && !planned[0].placement && !cohort && !allowCompactPack1 &&
@@ -175,6 +179,23 @@ if (mode === '--reconcile') {
     for (let start = 0; start < planned.length; start += batchSize) {
       const part = await qualifyHearthBatch({ builder, builderHead, inherited: producer.catalog, sources, git, batch: planned.slice(start, start + batchSize),
         geometryDirectory, transfers, previous: reusable.previous, allowCompactPack1, probeQuarterTurn });
+      if (residentialTurns && part.results[0].state === 'native-compatible') {
+        const parent=part.results[0];
+        const variants=[];
+        for (const residentialTurn of [1,2,3]) {
+          const variant=await qualifyHearthBatch({builder,builderHead,inherited:producer.catalog,sources,git,batch:planned,
+            residentialTurn});
+          const [row]=variant.results;
+          if (row.state === 'native-compatible') {
+            assert.deepEqual(row.fixtureOverrides,parent.fixtureOverrides);
+            assert.deepEqual({...row.placement,orientations:[0]},parent.placement);
+          }
+          variants.push(row);
+          part.geometryReads+=variant.geometryReads;
+          part.milliseconds+=variant.milliseconds;
+        }
+        parent.residentialTurns=variants;
+      }
       dependencies = modules.size === dependencies.files.length ? dependencies : await capture();
       parts.push(part);
       if (cohort) {

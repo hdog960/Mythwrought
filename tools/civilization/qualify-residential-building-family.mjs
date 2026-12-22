@@ -127,7 +127,9 @@ export function intrinsicHearthContract(blueprint,sourceVersion,turns,createHear
 }
 
 export async function qualifyHearthBatch({ builder, builderHead, inherited, sources, git, batch, geometryDirectory,
-  transfers, previous, allowCompactPack1 = false, roofInstanceWitnesses, probeQuarterTurn = false, prefabVisualCapture }) {
+  transfers, previous, allowCompactPack1 = false, roofInstanceWitnesses, probeQuarterTurn = false, residentialTurn, prefabVisualCapture }) {
+  assert.ok(residentialTurn === undefined || ([1,2,3].includes(residentialTurn) && !probeQuarterTurn &&
+    !prefabVisualCapture && !previous && !roofInstanceWitnesses && !geometryDirectory));
   assert.ok(!probeQuarterTurn || prefabVisualCapture === undefined,
     'Quarter-turn advisory cannot issue a prefab visual fixture');
   if (prefabVisualCapture !== undefined) assert.ok(typeof prefabVisualCapture === 'function' &&
@@ -152,6 +154,7 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
     const result = { canonicalId, sourceVersion, biome, category,
       producer: { path: original.sourcePath, blob: original.sourceBlob } };
     const roofWitness = roofInstanceWitnesses?.get(canonicalId);
+    if (residentialTurn !== undefined) assert(category==='house' && !testedSite && !placement);
     const prior = previous?.get(canonicalId), previousResult = prior?.row;
     if (previousResult?.sourceVersion === sourceVersion && previousResult.producer.path === original.sourcePath &&
         previousResult.producer.blob === original.sourceBlob) {
@@ -212,6 +215,7 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
       check = 'materials-and-entrance';
       const pairedDoors=category==='lighthouse' && original.pairedDoorOverlay ? await readPinnedHearthDoors(original,blueprint,load) : undefined;
       const { overlay, overrides } = nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, auditM1PhysicalSources, pairedDoors });
+      if (residentialTurn !== undefined) overlay.authoredRoofOrientations=true;
       if(pairedDoors) {
         assert.deepEqual(overlay.staticPlacements,blueprint.placements);
         result.pairedDoorSha256=sha(JSON.stringify(overlay.doors));
@@ -221,7 +225,7 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
       if (floorPortals.length) result.portalApproaches = floorPortals.map(({ portalAt, axis, sourceStowedAt, from, to }) =>
         ({ portalAt, axis, sourceStowedAt, from, to }));
       let origin;
-      if (probeQuarterTurn) {
+      if (probeQuarterTurn || residentialTurn !== undefined) {
         assert.ok(!testedSite && !placement && !roofWitness);
         origin = [8, 8, 8]; // One fixed advisory alignment; no alignment hunt.
       } else if (testedSite) {
@@ -254,7 +258,7 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
         origin = result.roofAlignment.origin;
       }
       check = 'authored-structural-contract';
-      const turns = probeQuarterTurn ? 1 : testedSite?.turns ?? 0;
+      const turns = residentialTurn ?? (probeQuarterTurn ? 1 : testedSite?.turns ?? 0);
       if (!testedSite) {
         const schema = Object.hasOwn(hearthSchema.QUOTAS, category) ? hearthSchema : communitySchema;
         schema.validateBlueprint(blueprint);
@@ -262,8 +266,8 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
       check = 'native-placement-contract';
       const contract = placement ? createPlacementContract(placement) :
         intrinsicHearthContract(blueprint,sourceVersion,turns,createHearthFixtureContract,createPlacementContract);
-      const recessAt = probeQuarterTurn
-        ? housePositions(overlay, { origin, turns, entrances: [{ facing:'east' }] }).at : null;
+      const recessAt = turns !== 0 && !testedSite
+        ? housePositions(overlay, { origin, turns, entrances: [{ facing:['north','east','south','west'][turns] }] }).at : null;
       const recessed = !testedSite ? new Set(contract.foundations.filter((_, index) => index % 4 === 0)
         .map(([x,z]) => {
           const [wx,,wz] = recessAt ? recessAt([x,0,z]) : [origin[0]+x,0,origin[2]+z];
@@ -366,7 +370,7 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
       });
       const [{ walkableCellsChecked, doorPairsChecked }] = verifiedEntrances;
       result.nativeAccess = { walkableCellsChecked, doorPairsChecked,
-        ...(verifiedEntrances.length > 1 && { exteriorWalks: verifiedEntrances.map(({ exteriorWalk }) => exteriorWalk) }) };
+        ...((verifiedEntrances.length > 1 || residentialTurn !== undefined) && { exteriorWalks: verifiedEntrances.map(({ exteriorWalk }) => exteriorWalk) }) };
 
       if(pairedDoors) {
         assert.equal(doorPairsChecked,pairedDoors.length);
