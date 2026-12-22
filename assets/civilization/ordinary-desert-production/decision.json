@@ -2,36 +2,36 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 236,
+  "priorProductionVersions": 237,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r1:bathhouse:snow:medium:002",
-      "sourceVersion": "fbb4c646371076da7f95b56153c6feb8effc172df63eb8702f4fb8a68904192e",
-      "role": "bath-attendant",
+      "canonicalId": "r1:farm-barn:snow:small:003",
+      "sourceVersion": "d29409524de27a9eeb3c54cf6b44a0e2f691657fc2677fb7c2cc6e50f918e39a",
+      "role": "barn-worker",
       "biome": "snow",
       "classes": [
         "village"
       ],
       "prefabDependenciesSha256": "729b7d3bdff3cdf84e0aa596a4cdacbc9db1244a08f4bf02f4f20457a35da061",
       "source": {
-        "path": "src/building-pool/roadmap-1b/m2o-regional-source.mjs",
-        "blob": "773358d81cddbcc7ed5318c4f10c2009349c8f7a"
+        "path": "src/building-pool/roadmap-1b/m2r-regional-source.mjs",
+        "blob": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3"
       },
-      "native": "sha256:0d361785082a3d48266cdb225721a965df642b3fa7a928181931353878a3ea23#r1:bathhouse:snow:medium:002",
-      "originalVisual": "sha256:0d361785082a3d48266cdb225721a965df642b3fa7a928181931353878a3ea23#r1:bathhouse:snow:medium:002",
-      "functional": "sha256:0817b2d3a00e0d9f16f015e28a12c3e2b9b0eb92f54c59b7ce86844dc4c3f5a7#r1:bathhouse:snow:medium:002",
-      "placementReceipt": "sha256:2d278c9bed951ee83be905b9dddb60c3c28c01e191f7dcc2ef375cf5139c13be#r1:bathhouse:snow:medium:002",
-      "prefabQualificationReceiptSha256": "6126b297293bd7b2a234c45ca2198557ec374e81ac515b2cb26d2ef17af965b0",
+      "native": "sha256:77ab75895006af909ec6a59eaaebd6f562bcf9bfcf83dc12b7bc0ca79335e53e#r1:farm-barn:snow:small:003",
+      "originalVisual": "sha256:77ab75895006af909ec6a59eaaebd6f562bcf9bfcf83dc12b7bc0ca79335e53e#r1:farm-barn:snow:small:003",
+      "functional": "sha256:5d4c6d68261d060c35f35b821bf2a3f4d4439934fc8a1aa39e2cef46051c976d#r1:farm-barn:snow:small:003",
+      "placementReceipt": "sha256:f46d4a72f3a4408fe6c6ad71fef1ba4cdb293ad613a54ba55a34d682ca0403e7#r1:farm-barn:snow:small:003",
+      "prefabQualificationReceiptSha256": "54f6d350650a3569cadfedb3cebfa7f9b0aa36307ee632a596b63df1cc5ee733",
       "siteQualificationReceiptsSha256": [
-        "2d278c9bed951ee83be905b9dddb60c3c28c01e191f7dcc2ef375cf5139c13be",
-        "3b7d784f816113a7f649d59c96c8a25953ac2ae0e69d7073bc90528a1236e6b3"
+        "f46d4a72f3a4408fe6c6ad71fef1ba4cdb293ad613a54ba55a34d682ca0403e7",
+        "a55b2390f745b19eeb95b45ae246761db804603f0b0613137b3db8c0e4728bbc"
       ],
       "staffedJobEvidenceSha256": [
-        "0817b2d3a00e0d9f16f015e28a12c3e2b9b0eb92f54c59b7ce86844dc4c3f5a7",
-        "1c5a435aec4c9eaee3da5f3e40f38988163934c310c5920b63c242038b6b782e"
+        "5d4c6d68261d060c35f35b821bf2a3f4d4439934fc8a1aa39e2cef46051c976d",
+        "4f2e4802c1b0074f86e7dbc1283febbdd22c9e30758981fe962c25ef38cf51f2"
       ],
-      "placementContractSha256": "2c4424167a92bece25748d2ff7067aa35be8763f758512a7e27e023ea83b2448"
+      "placementContractSha256": "b3242dcff9bcd89049534d3ff4bc696dfaa43a08c1c14b1c951f2c9811733b45"
     }
   ]
 }

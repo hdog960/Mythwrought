@@ -1,0 +1,101 @@
+{
+  "control": false,
+  "input": "3711b4ccdad5be3edef1bcd1bba9670ed685c9acd3e18b2a66d08c5fcc39fe9a",
+  "prior": {
+    "count": 237,
+    "sha256": "7e6ce679c57978f78d5946b294ee3fb31e4bb9e064bff62b2d1da1211b02c674"
+  },
+  "subject": {
+    "canonicalId": "r1:farm-barn:snow:small:003",
+    "sourceVersion": "d29409524de27a9eeb3c54cf6b44a0e2f691657fc2677fb7c2cc6e50f918e39a",
+    "role": "barn-worker",
+    "placementContractSha256": "b3242dcff9bcd89049534d3ff4bc696dfaa43a08c1c14b1c951f2c9811733b45",
+    "prefabDependenciesSha256": "729b7d3bdff3cdf84e0aa596a4cdacbc9db1244a08f4bf02f4f20457a35da061"
+  },
+  "doorPairs": 0,
+  "overrides": 0,
+  "scopes": [
+    {
+      "site": "civ:surface-v1:1775983142:-3:3",
+      "seed": 1775983142,
+      "generator": "mythwrought-world-ascension-v120",
+      "biome": "snow",
+      "classification": "village",
+      "origin": [
+        -1958,
+        11,
+        2791
+      ],
+      "turns": 0,
+      "baselineSha256": "769e557ebeb81cc5e8a4be4a9241be2d69459a1da4d7e8b9a1596bcd82fb61dd",
+      "runtimeDependenciesSha256": "caca37e035ab76c966604326329248e44a5d27567980f69b707c49c221d98e6d",
+      "placementSha256": "74bc853602ce2c27b831aea4591b41520dbc1d7724a367cd0e3612944b0de206",
+      "pavingSha256": "1acfcdf5992bab858dd657c124fce41eabfb8bf35da0a1a5ce73ea44fa4ca812",
+      "placementAuthority": "prestige",
+      "servicePath": "ordinary",
+      "prestigePlanSha256": "af973c4f91c0f8eda162a5a0aed2deb7d13f754f2dfc8d3c14df15cc55356f10",
+      "prestigeBeforeSha256": "769e557ebeb81cc5e8a4be4a9241be2d69459a1da4d7e8b9a1596bcd82fb61dd"
+    },
+    {
+      "site": "civ:surface-v1:1417612859:4:0",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120",
+      "biome": "snow",
+      "classification": "village",
+      "origin": [
+        3515,
+        8,
+        348
+      ],
+      "turns": 0,
+      "baselineSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+      "runtimeDependenciesSha256": "caca37e035ab76c966604326329248e44a5d27567980f69b707c49c221d98e6d",
+      "placementSha256": "986050c495c66e439cdf33434555e35175302f9ceb6af3527f20f26226728295",
+      "pavingSha256": "3ad0d53cf803287a6028c1168de2e2e01afb80aaac0a5c5bb7f874993f180735",
+      "placementAuthority": "prestige",
+      "servicePath": "ordinary",
+      "prestigePlanSha256": "3d0a9b6a26d9a4dc8f7e568120d732151b1fcc6c6401161adfd0b3c057d91586",
+      "prestigeBeforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae"
+    }
+  ],
+  "dependencyDrift": [],
+  "currentSeal": "0ebd25a3c7473bbf582984b367715e853d8dcf79c7620972f83ed4141daf0a16",
+  "approvalGranted": false,
+  "newlyAdmitted": 0,
+  "status": "needs-independent-owner-review",
+  "handback": [
+    {
+      "site": "civ:surface-v1:1775983142:-3:3",
+      "receipt": "f46d4a72f3a4408fe6c6ad71fef1ba4cdb293ad613a54ba55a34d682ca0403e7",
+      "seal": "caca37e035ab76c966604326329248e44a5d27567980f69b707c49c221d98e6d",
+      "to": "3ef3cb5ef3efd8d058e1a49949f1a5621d99aea6",
+      "targetSeal": "0ebd25a3c7473bbf582984b367715e853d8dcf79c7620972f83ed4141daf0a16",
+      "differences": [],
+      "recheck": [],
+      "from": "f9b81619418ca8e3bbc6901553d5d0e9f57a9b1e",
+      "owner": {
+        "operator": "personal",
+        "session": "dot-20261218-publisher-01"
+      },
+      "review": "814693d2b0f4ad65a53c65935814a6de8d7a87fc339dfa5f7048d8e5ad74d72d",
+      "state": "verified-unchanged"
+    },
+    {
+      "site": "civ:surface-v1:1417612859:4:0",
+      "receipt": "a55b2390f745b19eeb95b45ae246761db804603f0b0613137b3db8c0e4728bbc",
+      "seal": "caca37e035ab76c966604326329248e44a5d27567980f69b707c49c221d98e6d",
+      "to": "3ef3cb5ef3efd8d058e1a49949f1a5621d99aea6",
+      "targetSeal": "0ebd25a3c7473bbf582984b367715e853d8dcf79c7620972f83ed4141daf0a16",
+      "differences": [],
+      "recheck": [],
+      "from": "f9b81619418ca8e3bbc6901553d5d0e9f57a9b1e",
+      "owner": {
+        "operator": "personal",
+        "session": "dot-20261218-publisher-01"
+      },
+      "review": "4ba056c0ab1651ee38afdbef0ea06fb0a149cd4f46ec89f5f3f91cf3e863a702",
+      "state": "verified-unchanged"
+    }
+  ],
+  "tamperRejected": true
+}
