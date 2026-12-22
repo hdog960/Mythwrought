@@ -110,11 +110,13 @@ export function dispatch(candidate,out,{rankOnly=false,builder,report,reportSha2
     const {canonicalId,sourceVersion,placementContractSha256}=candidate;
     const body=JSON.stringify({...request,source:{canonicalId,sourceVersion,placementContractSha256,...(turns.length&&{autoTurns:true})},producer:'frozen-builder',bounds:candidate.bounds},null,2)+'\n';
     writeFileSync(input,body,{flag:'wx'});
-    const start=performance.now(),result=run(process.execPath,[join(root,'tools/civilization/prepare-initial-prestige.mjs'),input,sha(body),join(folder,'native'),
-      '--pending-intrinsic',builder,report,reportSha256],{cwd:root,timeout:Math.min(candidate.siteMs??siteBudgetMs,siteBudgetMs),killSignal:'SIGKILL',encoding:'utf8',maxBuffer:1<<26});
+    const start=performance.now(),result=run(process.execPath,[join(root,'tools/civilization/prepare-initial-prestige.mjs'),'--deadline-ms='+Math.min(candidate.siteMs??siteBudgetMs,siteBudgetMs),input,sha(body),join(folder,'native'),
+      '--pending-intrinsic',builder,report,reportSha256],{cwd:root,encoding:'utf8',maxBuffer:1<<26});
     const pairPath=join(folder,'native','pair.json'),ok=result.status===0&&existsSync(pairPath);
     const attemptMs=Math.round(performance.now()-start);
-    const entry={...facts,ms:attemptMs,attemptMs,state:ok?'new-pair':result.error?.code==='ETIMEDOUT'?'site-timed-out':'refused',
+    const nativeResult=(()=>{try{return JSON.parse(result.stdout);}catch{return null;}})();
+    const entry={...facts,ms:attemptMs,attemptMs,state:ok?'new-pair':result.status===124||nativeResult?.state==='site-timed-out'||result.error?.code==='ETIMEDOUT'?'site-timed-out':'refused',
+      ...(nativeResult?.supervisorTiming||nativeResult?.timing?{nativeTiming:nativeResult.supervisorTiming??nativeResult.timing}:{}),
       ...(ok?{pair:pairPath}:{detail:(result.stderr||result.stdout||'').trim().split('\n').find(line=>/AssertionError|Error:|refus/i.test(line))?.trim().slice(0,500)??(result.stderr||result.stdout||'').trim().slice(0,500)})};
     (ok?chosen:attempts).push(entry);log(entry.state+' '+entry.site);
   }

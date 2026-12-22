@@ -16,7 +16,7 @@ export async function exactRendererClosure(root=process.cwd()){
   const manifest=await buildStageCacheManifest(root);
   const stored=JSON.parse(await readFile(resolve(root,'nonblock-stage-assets.json'),'utf8'));
   if(!same(manifest,stored))return null;
-  const hostPaths=['tools/civilization/prepare-initial-prestige.mjs','tools/civilization/plan-initial-prestige-frontage.mjs','tools/civilization/render-failure-evidence.mjs','tools/civilization/pinned-builder-sources.mjs'];
+  const hostPaths=['tools/civilization/prepare-initial-prestige.mjs','tools/civilization/prepare-initial-prestige-worker.mjs','tools/civilization/prestige-lot-supervisor.mjs','tools/civilization/plan-initial-prestige-frontage.mjs','tools/civilization/render-failure-evidence.mjs','tools/civilization/pinned-builder-sources.mjs'];
   const host=await Promise.all(hostPaths.map(async p=>[p,sha(await readFile(resolve(root,p)))]));
   return sha(JSON.stringify({version:manifest.version,assets:manifest.assets,host,node:process.version}));
 }

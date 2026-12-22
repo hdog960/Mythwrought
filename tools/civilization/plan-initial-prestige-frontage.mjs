@@ -184,7 +184,7 @@ export async function rankResidentialTurns(world,site,contracts,bounds) {
 }
 
 export async function planInitialPrestigeFrontage({ world, storage, site, catalog, source, beforeSha256,
-  siteSha256, buildHearthsDoorSuccessor, bounds, pendingTheater, nativeUpperReview, inspectPriorRenderFailure, cityFirstRoad=false, forestTownCandidate, desertTownPassive, stageVillageHill=false, lotBudget=createPrestigeLotBudget() } = {}) {
+  siteSha256, buildHearthsDoorSuccessor, bounds, pendingTheater, nativeUpperReview, inspectPriorRenderFailure, cityFirstRoad=false, forestTownCandidate, desertTownPassive, stageVillageHill=false, lotBudget=createPrestigeLotBudget(), onPhase } = {}) {
   const { radius, maxColumns, targetScores, maxChecks } = bounds ?? {};
   const metrics = { poses:0, columns:0, bearingRequests:0, supported:0, scored:0, checks:0, waterColumns:0, refusals:{} };
   const refuse = state => ({ ok:false, state, metrics });
@@ -234,6 +234,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   if (twoDoor && (town || cityFirstRoad || nativeUpperReview || entry.category !== 'greenhouse' || contractTurn(contract) !== 0))
     return refuse('unsupported-frontage');
   if (theater || twoDoor) {
+    onPhase?.('paired-site-protection-mask');
     // Explicit whole trees only. Their own claims are released; other trees and landmarks on the same columns stay.
     let contacts=bounds.temperateTreeContacts;
     const owner=([x,y,z])=>world.base.liveDistrictAt(x,z)?.trees?.filter(t=>
@@ -274,7 +275,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
         beforeSha256,grove,contacts,buildHearthsDoorSuccessor,current:()=>current() && hash(site)===siteSha256,reservedAt,blockedXZ,bounds,metrics,lotBudget});
     }
     return planInitialTheater({handle:pendingTheater,source,site,world,storage,before,grove,contacts,
-      lotBudget,current:()=>current() && hash(site)===siteSha256,reservedAt,blockedXZ,bounds,metrics,roadBiomeAllowed:(a,b)=>index.reasonAt(a,b)==='outside-biome',roadReservedAt:(a,y,b)=>reservedTerrainAt(a,y,b,true)});
+      lotBudget,onPhase,current:()=>current() && hash(site)===siteSha256,reservedAt,blockedXZ,bounds,metrics,roadBiomeAllowed:(a,b)=>index.reasonAt(a,b)==='outside-biome',roadReservedAt:(a,y,b)=>reservedTerrainAt(a,y,b,true)});
   }
   const [door] = contract.entrances, h = contract.dimensions[1];
   if (contract.entrances.length !== 1 || !door.road || !['north','east','south','west'].includes(door.facing) || door.at[1] !== 1 ||
@@ -309,6 +310,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   if (!claimed) return refuse('unknown-district');
   // Candidate reservations only add protections; generated owners and water remain stock checks.
   if(town)addHeldForestTownReservations(claimed,town.heldLots);
+  onPhase?.('rank-frontage-ground');
   const startRanking = performance.now();
   const columns = new Map(), scores = [], deferred = [];
   const snowTree=site.biome==='snow'&&site.classification==='village';
@@ -569,6 +571,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     if (scores.length===priorScores) deferred.push({x,z,lane,landing,dist});
     if (scores.length-detour.scored>=targetScores && metrics.naturalEntry) break;
   }
+  onPhase?.('check-ranked-frontage');
   metrics.rankMs = Math.round(performance.now()-startRanking);metrics.caveRepairColumns=caveRepairs.size;metrics.brushHintColumns=brushHints.size;
   // Scores are hints. Only stock road, walk, support and protection readers can return a proposal.
   const held=new Set(), protectedFills=[], rejectedCuts=new Set();
@@ -663,7 +666,9 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     const proposal = { kind:prestigeProposalKind, scope:{site:site.id,seed,generator}, beforeSha256,
       original:{canonicalId,sourceVersion}, pose, road, approach,...(forestPlan&&{[treeField]:forestContacts}),...(selectedCaveColumns.length&&{caveBearingColumns:selectedCaveColumns}) };
     const started = performance.now();
+    onPhase?.('stock-materializer-and-road');
     const result = await preparePrestigeSettlement({world, storage, site, catalog, proposal, reservedAt, buildHearthsDoorSuccessor,nativeUpperReview,inspectPriorRenderFailure});
+    onPhase?.('check-ranked-frontage');
     metrics.receiverMs = (metrics.receiverMs??0) + Math.round(performance.now()-started);
     if (!current() || hash(site)!==siteSha256 || hash(contract)!==placementContractSha256)
       return refuse('stale-frontage');
@@ -820,6 +825,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       if (outcome.ok) {
         const hillPreview=outcome.proposal;
         row.proposalSha256=hash(hillPreview);if(hillPreview.detour)row.detour=hillPreview.detour.kind;
+        onPhase?.('grade-or-hill-road');
         if (stageVillageHill && site.classification==='village' && !hillPreview.snowCover) {
           const {stageInitialPrestigeHill}=await import('./stage-initial-prestige-hill.mjs');
           const stage=await stageInitialPrestigeHill({world,storage,site,catalog,preview:hillPreview,buildHearthsDoorSuccessor});
@@ -845,7 +851,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
 
 // Private, after the same original six banks, v120 descriptor and reservation checks as the Hearth path.
 // The ordinary records are never returned as a Prestige proposal or an install token.
-async function planInitialTheater({handle,source,site,world,storage,before,grove,contacts,current,reservedAt,blockedXZ,bounds,metrics,lotBudget,roadBiomeAllowed,roadReservedAt}) {
+async function planInitialTheater({handle,source,site,world,storage,before,grove,contacts,current,reservedAt,blockedXZ,bounds,metrics,lotBudget,roadBiomeAllowed,roadReservedAt,onPhase}) {
   const {theaterInputs,surveyPairedTheater,checkTheaterSupport,verifyMountedTheater}=await import('./paired-theater-frontage.mjs');
   const original=theaterInputs(handle,source,site);
   const {planBuildingPlacement,blueprint}=original;
@@ -933,6 +939,7 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
       const fresh=prepareHearthVillagePlacement(()=>exactWorld,site,placement,planBuildingPlacement,candidate,replay);
       assert(fresh.ok,fresh.reason);
       const stable=()=>currentSource() && !fresh.checkRevision();
+      onPhase?.('theater-stock-materializer');
       const materializer=await prepareSettlementMaterializer({world,...(!grove && !forestTrees && !ordinaryTheaterCave && {priorSave:before}),
         survey:{site,plots:[{candidate}],isCurrent:stable,
           ...(grove && {trees:{contacts,reservedAt,record:JSON.stringify(grove.record),before:JSON.stringify(before)}}),...(forestTrees && {trees:forestTrees}),...(ordinaryTheaterCave&&{ordinaryTheaterCave})},
@@ -954,6 +961,7 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
       const {bank,loaded,stage}=reopen(record);
       assert.deepEqual(stage.before,before);
       assert.deepEqual(stage.plots,[{canonicalId:source.canonicalId,sourceVersion:source.sourceVersion,origin:plan.origin,turns:plan.turns}]);
+      onPhase?.('theater-stock-road');
       const paved=prepareVillageRoadPlacement({getWorld:()=>loaded,storage:bank,site,plots:[plan],
         routes:[road.route],retainNaturalApproaches:true,verifyNavigation:true,retainPack3Owner:true,reserved:road.reserved,roadBiomeAllowed:road.roadBiomeAllowed});
       assert(paved.ok,paved.state);

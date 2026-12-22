@@ -75,6 +75,8 @@ node tests/civ-prestige-initial-road-browser.mjs $pair $pairSha $originalJsonOrG
 
 Use `-` as the output for the read-only preflight. The installed run walks the whole circuit in both directions and also saves `second.png`, the view of the second door. `twoDoorSiteReceipt` in `two-door-plan.mjs` writes the unsigned site receipt from that pair and report.
 
+The initial CLI supervises one detached lot attempt for at most 90 seconds, including startup, discovery, turns, grading and stock staging. On timeout it exits 124 with `site-timed-out` and the last observed phase; there is no final pair or summary to reuse. A completed attempt includes `supervisor-timing.json` next to its unchanged stock summary. Callers may request a shorter deadline with `--deadline-ms=N` before the other arguments. Do not put a hard process timeout around the supervisor itself. The site bank advances to its next distinct request; the installed test and owner writer have separate lifecycles.
+
 ## Verify installed access
 
 Use Playwright and Chromium in a disposable local environment. Supply the current generated cache manifest SHA-256. The UI test serves only verified assets on ephemeral loopback, opens the exact pair via the isolated placement journal, and uses an initial test camera at the road. All measured travel uses stock player input. A worker or sale needs its own corresponding gameplay proof. This passive test cannot establish those functions.
