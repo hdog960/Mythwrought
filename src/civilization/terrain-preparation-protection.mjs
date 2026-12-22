@@ -32,7 +32,7 @@ export const settlementVegetationPair = (stem, bloom) => ordinaryVegetation.get(
 
 function legacySourceAt(base, [x, y, z], action, allowOrdinaryCaveFill = false) {
   const raw = baseBlock(x, y, z, base.seed);
-  if (y >= LEGACY_WORLD_MIN_Y + 2 && raw === BLOCK.AIR && y < terrainHeight(x, z, base.seed) - 2)
+  if (y >= LEGACY_WORLD_MIN_Y + 2 && raw === BLOCK.AIR && y < terrainHeight(x, z, base.seed) - 2 && !allowOrdinaryCaveFill)
     return 'generated-cave';
   if (y < LEGACY_WORLD_MIN_Y || y > WORLD_MAX_Y) return null;
   const legacy = base.legacyBlockAt(x, y, z);
@@ -71,10 +71,10 @@ function legacySourceAt(base, [x, y, z], action, allowOrdinaryCaveFill = false) 
   }
   if(districtSourceCells.get(district).has(worldKey(x,y,z)))return 'district-feature';
   if(generated!==legacy){
-    // The stock district's caveGet removes ordinary geology, after every named
-    // tree and landmark has been checked above. Only Prestige's explicit AIR-fill
-    // path can accept those cave voids. Never authorize a cut or an owned cell.
-    if(allowOrdinaryCaveFill&&action==='fill'&&generated===BLOCK.AIR&&(isOrdinarySolid(legacy)||legacy===BLOCK.ORE)&&Array.isArray(district.caves))return null;
+    // Only the explicit Prestige paths may accept an exact ordinary cave floor or void.
+    // Require the independent cave-only generator, not a guessed terrain material.
+    // The preceding named-source and saved-owner checks still apply.
+    if(allowOrdinaryCaveFill&&(['fill','cut'].includes(action))&&(generated===BLOCK.AIR||isOrdinarySolid(generated))&&(isOrdinarySolid(legacy)||legacy===BLOCK.ORE)&&Array.isArray(district.caves)&&district.caveMaterialAt?.(x,y,z,legacy)===generated)return null;
     return 'district-feature';
   }
   return null;
@@ -194,6 +194,8 @@ export function observeGroveGround(world, x, z, { reservedAt, knownEmptyOwners =
  * An absent construction layer is clear only when its owning store was independently verified empty.
  * The caller still owns supported placement, total terrain extent and the checked write transaction.
  */
+// The cut still requires actual solid geology at the target; a verified unowned district cave may only be adjacent.
+export function inspectPrestigeOrdinaryCaveAdjacentCut(world,at,options={}) { return inspectNaturalCell(world,at,'cut',{...options,allowOrdinaryCaveFill:true},isOrdinarySolid); }
 export function inspectPrestigeOrdinaryCaveFill(world,at,options={}) { return inspectNaturalCell(world,at,'fill',{...options,allowOrdinaryCaveFill:true},isOrdinarySolid); }
 export function inspectTerrainPreparationCell(world, at, action, options) {
   return inspectNaturalCell(world, at, action, options, isOrdinarySolid);

@@ -1,5 +1,5 @@
-import {BLOCK,worldKey} from '../voxel.mjs';
-import {WORLD_MAX_Y} from '../depth.mjs';
+import {BLOCK,worldKey,baseBlock,terrainHeight} from '../voxel.mjs';
+import {WORLD_MAX_Y,LEGACY_WORLD_MIN_Y} from '../depth.mjs';
 import {PHYSICAL_MIN_Y,PHYSICAL_MAX_Y} from '../world-height.mjs';
 import {isCandidateGeologyMaterial} from '../living-underworld/protected-entrance-envelope.mjs';
 import {mountainV8Material} from '../manual-biomes/mountain-v8-materials.mjs';
@@ -78,4 +78,22 @@ export function readPrestigeOpenDryGround(world,x,z,{reservedAt,maxDepth=10}={})
    return {topY:y,id,brushOnly:true};
  }
  return null;
+}
+// A cut may expose a verified naturally generated cavity at its side or base.
+// Seal the void into ordinary Stone only where it is not planned open space.
+// No authored cave, landmark, owner, water buffer, or unknown source is editable.
+export function planPrestigeAdjacentCaveFills(world,site,cuts,{reservedAt,knownEmptyOwners=[],canFillAt}) {
+  const fills=new Map(),base=world.base??world,neighbors=[[1,0,0],[-1,0,0],[0,-1,0],[0,1,0],[0,0,1],[0,0,-1]],cutKeys=new Set(cuts.map(({at})=>worldKey(...at)));
+  const ordinaryVoid=at=>{const [x,y,z]=at;if(world.get(...at)!==BLOCK.AIR||base.naturalAndLandmarkBlock(...at)!==BLOCK.AIR)return false;
+    const raw=baseBlock(x,y,z,base.seed),legacy=base.legacyBlockAt(...at),district=base.liveDistrictAt(x,z);
+    return raw===legacy&&(solid(raw)||raw===BLOCK.AIR&&y>=LEGACY_WORLD_MIN_Y+2&&y<terrainHeight(x,z,base.seed)-2)&&district.caveMaterialAt?.(x,y,z,legacy)===BLOCK.AIR&&district.get(x,y,z,legacy)===BLOCK.AIR;};
+  for(const {at:cut} of cuts)for(const delta of neighbors){const at=cut.map((v,i)=>v+delta[i]),key=worldKey(...at);if(fills.has(key)||cutKeys.has(key)||!canFillAt(at)||!ordinaryVoid(at))continue;
+    const [x,y,z]=at;let safe=true;for(let a=x-1;a<=x+1&&safe;a++)for(let b=z-1;b<=z+1&&safe;b++)for(let level=Math.min(0,y-11);level<=PHYSICAL_MAX_Y;level++){const mat=world.get(a,level,b);if(!Number.isSafeInteger(mat)||mat===76||world.getPack2State?.(a,level,b)?.id===76){safe=false;break;}}
+    if(!safe)continue;const column=[];let grounded=false;
+    for(let depth=0;depth<10;depth++){const cell=[x,y-depth,z],k=worldKey(...cell);if(fills.has(k)){grounded=true;break;}if(!ordinaryVoid(cell)){grounded=solid(world.get(...cell))&&!settlementCellProtected(world,...cell)&&reservedAt(...cell)===false;break;}if(!canFillAt(cell)||cutKeys.has(k))break;
+      const observed=inspectPrestigeOrdinaryCaveFill(world,cell,{reservedAt,knownEmptyOwners});if(!observed.ok)break;column.push({at:cell,material:BLOCK.AIR,fill:BLOCK.STONE});}
+    if(!grounded&&column.length===10){const below=[x,y-10,z];grounded=solid(world.get(...below))&&!settlementCellProtected(world,...below)&&reservedAt(...below)===false;}
+    if(grounded)for(const row of column)fills.set(worldKey(...row.at),row);
+  }
+  return [...fills.values()].sort((a,b)=>a.at[0]-b.at[0]||a.at[2]-b.at[2]||a.at[1]-b.at[1]);
 }
