@@ -1,0 +1,51 @@
+import {openVillagePlacementStage,consecutiveVillageRoadStages} from '../../src/civilization/placement-stage.mjs';
+export const suncisternBasisPin='c28e3f7986b3da60991e8dd2418be53cb080f254a83d8951051945ab1418f7a2';
+const from='9916b06b19cec30cfd833954eec37597064790d2',to='aa81e1063f04c315b3d45607fd926f09545a7ae8';
+export function inspectSuncisternTownHandback({body,input,site,prefab,approvals,current,ops}){
+ const {head,git,checked,same,need,snapshot,hash,sha,active}=ops;
+ const artifact=p=>checked(input.readArtifact(p),p,'Suncistern exact artifact '+p),json=p=>JSON.parse(artifact(p));
+ const b=json(suncisternBasisPin),m=b.sites.find(x=>x.scope.site===site.scope.site);
+ need(m&&b.sites.length===2&&new Set(b.sites.map(x=>x.scope.seed)).size===2,'Suncistern exact independent sites');
+ same([b.from.commit,b.to.commit,head()],[from,to,to],'Suncistern exact builds');
+ same(body.from,b.from,'Suncistern tested build');
+ same(body.to,{commit:to,seal:current,approvals},'Suncistern receiving build');
+ same([current,approvals],[b.to.seal,b.to.approval],'Suncistern current seal');
+ same([body.site,body.prefab,body.basis],[site.sha256,prefab.sha256,suncisternBasisPin],'Suncistern review subject');
+ same(body.owner,JSON.parse(git('cat-file','blob',to+':'+active)).active,'Suncistern repository owner');
+ need(body.owner?.operator==='personal'&&body.owner.session,'Suncistern scoped receiving owner');
+ same(body.ownerReviewedImages,b.sites.map(x=>x.visual.front),'Suncistern independently reviewed exact front images');
+ const old=snapshot({commit:b.from.commit,seal:b.from.seal,approvals:b.from.approval}),next=snapshot(body.to),tail=next.ledger.admissions.at(-1);
+ same(next.ledger.admissions.slice(0,-1),old.ledger.admissions,'Suncistern prior approvals');
+ same(next.catalog.sources.slice(0,-1),old.catalog.sources,'Suncistern prior sources');
+ same(next.catalog.geometry.records.slice(0,-1),old.catalog.geometry.records,'Suncistern prior geometry');
+ same([next.ledger.admissions.length,tail.canonicalId],[254,'r1:lighthouse:mountain:small:001'],'Suncistern only Highpass append');
+ const files=git('diff','--name-only','--no-renames','-z',from,to,'--','src').toString().split('\0').filter(Boolean);
+ same(files,b.closure.map(x=>x.p),'Suncistern exact changed runtime set');
+ for(const f of b.closure){
+  same(sha(next.get(f.p)),f.current,'Suncistern current raw '+f.p);
+  if(f.old!==null)same(sha(old.get(f.p)),f.old,'Suncistern tested raw '+f.p);
+ }
+ // The changed hillside capability is explicitly Village-only. The changed render projection
+ // can attach only prevalidated source-owned lighthouse signals, not an unstaffed greenhouse.
+ need(next.get('src/civilization/settlement-hillside.mjs').toString().includes("site.classification==='village'?highpassAuthoredPassage"),'Suncistern hillside guard');
+ need(next.get('src/main.mjs').toString().includes('lighthouseSignals.flatMap(({signal})=>'),'Suncistern render guard');
+ const {canonicalId,sourceVersion,role,placementContractSha256}=prefab.subject;
+ same([canonicalId,sourceVersion,role,placementContractSha256],[b.source.id,b.source.version,b.source.role,b.source.contract],'Suncistern exact original subject');
+ same(site.scope,{...m.scope,biome:'desert',classification:'town',origin:m.plot.origin,turns:0,placementAuthority:'prestige',servicePath:'ordinary',placementSha256:m.placement,pavingSha256:m.paving,baselineSha256:m.before,runtimeDependenciesSha256:b.from.seal,prestigePlanSha256:sha(json(m.pair).planBytes),prestigeBeforeSha256:m.before},'Suncistern exact site receipt');
+ same(['bearing','road','gameplay','settingsSave','offlineRecovery'].map(k=>site.evidence[k].artifactSha256),[m.pair,m.pair,m.report,m.report,m.report],'Suncistern raw site references');
+ for(const x of b.sites){
+  const p=json(x.pair),q=json(x.request),r=json(x.report),plan=JSON.parse(p.planBytes);
+  need(consecutiveVillageRoadStages(p.placement,p.paving,p.scope),'Suncistern consecutive stage pair');
+  const placed=openVillagePlacementStage(p.placement,p.scope).stage,paved=openVillagePlacementStage(p.paving,p.scope).stage;
+  same([p.scope,q.site.id,q.site.classification,q.site.biome,r.identity.classification,r.identity.biome],[x.scope,x.scope.site,'town','desert','town','desert'],'Suncistern native Town identity');
+  same([sha(p.placement),sha(p.paving),hash(placed.before),q.beforeSha256,r.pairPin,r.manifestPin,r.browserCustody.launcherSha256],[x.placement,x.paving,x.before,x.before,x.pair,b.from.seal,'c1655bd2c60b2edd66f062d2dff7e1fc7c7086a766f4d63e8ff7e5d68faaee02'],'Suncistern original install custody');
+  same([placed.plots,paved.plots,r.plot,q.before,paved.road],[[x.plot],[x.plot],x.plot,placed.before,plan.road.cells],'Suncistern exact plot, road and before');
+  const banks=Object.fromEntries(Object.entries(paved.staged).map(([k,v])=>[k,hash(v)]));
+  same([r.before.banks,r.saved.banks,r.cold.banks,r.expectedBanks],[banks,banks,banks,x.exactBanks],'Suncistern exact six owners');
+  same(r.before,r.saved,'Suncistern Save state');same(r.saved,r.cold,'Suncistern independent cold state');
+  need(r.ok&&!r.errors.length&&!r.catalogApproval&&r.settingsSave==='World edits verified and saved'&&r.originClosed==='ECONNREFUSED'&&paved.road.length===3,'Suncistern actual normal Save and cold');
+  need(r.inward.completed.length===11&&r.outward.completed.length===11&&[...r.inward.completed,...r.outward.completed].every(o=>o.reached.onGround&&!o.reached.creative&&o.reached.seed===x.scope.seed),'Suncistern grounded two-way connection');
+  same([r.front,r.inside,r.returnView],[x.visual.front,x.visual.inside,x.visual.returned],'Suncistern actual visual pins');
+  Object.values(x.visual).forEach(artifact);
+ }
+}

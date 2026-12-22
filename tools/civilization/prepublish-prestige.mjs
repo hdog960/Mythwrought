@@ -23,6 +23,7 @@ import {buildHearthsDoorSuccessor} from '../../assets/civilization/seed42/catalo
 import {continuationAuditSchema,inspectInstalledContinuation} from './inspect-installed-prestige-continuation.mjs';
 import {requireNewAlphaBuilding} from '../../src/civilization/alpha-building-scope.mjs';
 import {inspectOccupiedConnector,authenticateRunner,runnerAllowlistSchema} from './inspect-occupied-connector-evidence.mjs';
+import {desertTownPassiveOriginals} from './desert-town-passive-receiver.mjs';
 
 // Pinned stock launcher before cold custody. Only historical continuation controls can use it.
 const legacyLauncher='c6840949b73ae86337254abd00759f9e92ebb313b50f8c4fb43471f0e7ec3899';
@@ -291,7 +292,10 @@ export async function prepare({indexFile,indexPin,control=false,siteReviews,veri
   };
   const entry=JSON.parse(data(spec.entry));
   const {canonicalId:id,sourceVersion:version,classes,placement}=entry;
-  assert.deepEqual(classes,['village']);
+  // Only a reviewed passive Town original is offered to Towns, and only under its exact contract and role.
+  const town=desertTownPassiveOriginals.find(o=>o.canonicalId===id&&o.sourceVersion===version);
+  assert.deepEqual(classes,[town?'town':'village']);
+  if(town)assert.deepEqual([hash(placement),entry.role],[town.placementContractSha256,'passive-public-access'],'not the reviewed Town original');
   requireNewAlphaBuilding(entry);
   assert(['residence','passive-public-access','bath-attendant','barn-worker'].includes(entry.role),'use the dedicated job verifier');
   const existing=rows.find(row=>row.canonicalId===id);

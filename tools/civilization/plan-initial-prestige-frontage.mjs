@@ -40,6 +40,7 @@ import { endpointConflict, pavingProtection } from '../../src/civilization/prest
 import { prepareCityRoad, prepareTownRoad, prepareVillageRoad } from '../../src/civilization/village-road.mjs';
 import { verifyPavedVillageConnections } from '../../src/civilization/village-connection.mjs';
 import { inspectForestTownCandidateReview,verifyForestTownCandidateStagePair,addHeldForestTownReservations } from './forest-town-candidate-receiver.mjs';
+import { inspectDesertTownPassiveReview,verifyDesertTownPassiveStagePair } from './desert-town-passive-receiver.mjs';
 
 const hash = obj => createHash('sha256').update(JSON.stringify(obj ?? null)).digest('hex');
 const inRange = (n, max) => Number.isSafeInteger(n) && n > 0 && n <= max;
@@ -182,7 +183,7 @@ export async function rankResidentialTurns(world,site,contracts,bounds) {
 }
 
 export async function planInitialPrestigeFrontage({ world, storage, site, catalog, source, beforeSha256,
-  siteSha256, buildHearthsDoorSuccessor, bounds, pendingTheater, nativeUpperReview, inspectPriorRenderFailure, cityFirstRoad=false, forestTownCandidate, stageVillageHill=false, lotBudget=createPrestigeLotBudget() } = {}) {
+  siteSha256, buildHearthsDoorSuccessor, bounds, pendingTheater, nativeUpperReview, inspectPriorRenderFailure, cityFirstRoad=false, forestTownCandidate, desertTownPassive, stageVillageHill=false, lotBudget=createPrestigeLotBudget() } = {}) {
   const { radius, maxColumns, targetScores, maxChecks } = bounds ?? {};
   const metrics = { poses:0, columns:0, bearingRequests:0, supported:0, scored:0, checks:0, waterColumns:0, refusals:{} };
   const refuse = state => ({ ok:false, state, metrics });
@@ -191,7 +192,10 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     return refuse('invalid-bounds');
   const { canonicalId, sourceVersion, placementContractSha256 } = source ?? {};
   const seed = world?.seed, generator = world?.base?.generationProfile?.generator;
-  const town = forestTownCandidate ? inspectForestTownCandidateReview(forestTownCandidate,{world,site,catalog,source}) : null;
+  const town = desertTownPassive ? inspectDesertTownPassiveReview(desertTownPassive,{world,site,catalog,source}) :
+    forestTownCandidate ? inspectForestTownCandidateReview(forestTownCandidate,{world,site,catalog,source}) : null;
+  if(desertTownPassive&&(!town||forestTownCandidate||cityFirstRoad||pendingTheater||nativeUpperReview||stageVillageHill))
+    return refuse('unverified-desert-town-passive');
   if(forestTownCandidate&&!town || town&&(cityFirstRoad||pendingTheater||nativeUpperReview||stageVillageHill))return refuse('unverified-forest-town-candidate');
   if (typeof buildHearthsDoorSuccessor !== 'function' || !world?.base?.edits || !world?.edits || !world?.manual14Layer || !world.pack3Runtime || !world.pack5Layer ||
       !storage || world.base.authoredTerrain || generator !== 'mythwrought-world-ascension-v120' ||
@@ -663,7 +667,9 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       continue;
     }
     const {planBytes, planSha256, placement, paving} = result;
-    if(town&&!verifyForestTownCandidateStagePair(forestTownCandidate,{scope:proposal.scope,placement,paving},beforeSha256))return refuse('invalid-forest-town-stage-pair');
+    if(desertTownPassive&&!verifyDesertTownPassiveStagePair(desertTownPassive,{scope:proposal.scope,planBytes,placement,paving},beforeSha256))
+      return refuse('invalid-desert-town-stage-pair');
+    if(forestTownCandidate&&!verifyForestTownCandidateStagePair(forestTownCandidate,{scope:proposal.scope,placement,paving},beforeSha256))return refuse('invalid-forest-town-stage-pair');
     return {ok:true, metrics, planSha256,nativeUpperMeasurement:result.nativeUpperMeasurement,pair:{scope:proposal.scope, proposal, planBytes, placement, paving}};
   }
   // A hill preview is unsigned and never an accepted stage pair. Do not

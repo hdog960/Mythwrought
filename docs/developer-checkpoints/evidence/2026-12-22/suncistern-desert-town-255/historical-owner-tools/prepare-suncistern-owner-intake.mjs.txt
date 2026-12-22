@@ -1,0 +1,70 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {gunzipSync} from 'node:zlib';
+import {resolve} from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {openPinnedBuilderSources,readPinnedBlueprint} from './pinned-builder-sources.mjs';
+import {openOriginalServiceProduction,writeQualifiedOriginalServiceProduction} from './write-original-service-production.mjs';
+import {openProductionQualificationReceipt,assessOriginalProductionIntake} from './production-qualification-receipts.mjs';
+import {requirePrestigeHandback} from './prestige-site-handback.mjs';
+import {suncisternBasisPin} from './reviewed-suncistern-town-handback.mjs';
+const [mode,builder,basisFile,artifactDir,approvalFile,approvalPin,output,...extra]=process.argv.slice(2);
+assert(['--dry','--owner-write'].includes(mode)&&builder&&basisFile&&artifactDir&&approvalFile&&output&&!extra.length,
+ '--dry|--owner-write BUILDER BASIS CONTENT_ADDRESSED_ARTIFACTS OWNER_REVIEW OWNER_REVIEW_SHA NEW_EXPORT');
+const sha=b=>createHash('sha256').update(b).digest('hex'),hash=o=>sha(JSON.stringify(o)),read=f=>fs.readFileSync(f);
+const git=(...a)=>execFileSync('git',a,{maxBuffer:32*1024*1024}),head=git('rev-parse','HEAD').toString().trim();
+const expect=(bytes,pin)=>{assert.match(pin,/^[a-f0-9]{64}$/);assert.equal(sha(bytes),pin);return bytes};
+const basisBytes=expect(read(basisFile),suncisternBasisPin),basis=JSON.parse(basisBytes),{id:canonicalId,version:sourceVersion,role}=basis.source;
+assert.equal(head,basis.to.commit);assert(!fs.existsSync(output));
+const owner=JSON.parse(git('show',head+':docs/developer-checkpoints/active-development.json')).active;
+const approval=JSON.parse(expect(read(approvalFile),approvalPin));
+assert.deepEqual(approval,{schema:'mythwrought.suncistern-owner-evidence-review.v1',basis:suncisternBasisPin,owner,reviewedFrontImages:basis.sites.map(x=>x.visual.front)});
+const cache=new Map([[suncisternBasisPin,basisBytes]]);
+const readArtifact=p=>{
+ if(!cache.has(p)){assert.match(p,/^[a-f0-9]{64}$/);cache.set(p,expect(read(resolve(artifactDir,p)),p));}
+ return cache.get(p);
+};
+const frozen=await openPinnedBuilderSources(builder),original=frozen.sources.get(canonicalId),meta=frozen.inherited.get(canonicalId);
+const {blueprint}=await readPinnedBlueprint(frozen.inherited,original),payload=Buffer.from(JSON.stringify(blueprint));
+assert.equal(sha(payload),sourceVersion);assert.equal(original.version,sourceVersion);
+assert.deepEqual([meta.category,meta.biome,meta.size],['greenhouse','desert','large']);
+const native=JSON.parse(readArtifact(basis.source.intrinsic)),r=native.results.find(x=>x.canonicalId===canonicalId&&x.sourceVersion===sourceVersion);
+assert.deepEqual([r.state,r.turns,r.fixtureOverrides,r.nativeAccess.walkableCellsChecked],['native-compatible',0,[],546]);
+assert.deepEqual([native.builderHead,native.builderTree,r.producer.path,r.producer.blob],[frozen.builderHead,frozen.builderTree,original.sourcePath,original.sourceBlob]);
+const placement=r.placement;assert.equal(hash(placement),basis.source.contract);
+assert.deepEqual([placement.dimensions,placement.entrances,placement.foundations.length],[[33,19,37],[{at:[16,1,1],facing:'north',road:true}],771]);
+const closureData=Buffer.from(JSON.stringify({basis:suncisternBasisPin,native:basis.source.intrinsic,current:basis.to,source:sourceVersion,visual:basis.sites.map(x=>x.visual.front)}));
+const closure=sha(closureData);cache.set(closure,closureData);
+const subject={canonicalId,sourceVersion,role,placementContractSha256:basis.source.contract,prefabDependenciesSha256:closure};
+const entry={...subject,biome:'desert',classes:['town'],placement,source:{path:original.sourcePath,blob:original.sourceBlob}};
+const schema='mythwrought.production-qualification-receipt.v1',refs=p=>Object.fromEntries(Object.entries(p).map(([check,artifactSha256])=>[check,{assertion:check,artifactSha256}]));
+const prefabEvidence=refs(Object.fromEntries(['structure','collision','entrance','foundationContract','renderBudget','visual','authoredRole'].map(k=>[k,closure])));
+const open=async d=>{const bytes=Buffer.from(JSON.stringify(d));return openProductionQualificationReceipt({bytes,expectedSha256:sha(bytes),readArtifact,
+ verifyAssertion:({check,reference,bytes})=>d.evidence[check].artifactSha256===reference.artifactSha256&&sha(bytes)===reference.artifactSha256});};
+const prefab=await open({schema,kind:'prefab',subject,evidence:prefabEvidence});
+const expectedScopes=basis.sites.map(x=>({...x.scope,biome:'desert',classification:'town',origin:x.plot.origin,turns:0,placementAuthority:'prestige',servicePath:'ordinary',placementSha256:x.placement,pavingSha256:x.paving,baselineSha256:x.before,runtimeDependenciesSha256:basis.from.seal,prestigePlanSha256:sha(JSON.parse(readArtifact(x.pair)).planBytes),prestigeBeforeSha256:x.before}));
+const sites=await Promise.all(basis.sites.map((x,i)=>open({schema,kind:'site',subject,scope:expectedScopes[i],
+ evidence:refs({bearing:x.pair,road:x.pair,gameplay:x.report,settingsSave:x.report,offlineRecovery:x.report})})));
+const assessment=assessOriginalProductionIntake({entry,prefab,sites,expectedScopes});assert.equal(assessment.state,'ready-for-owner-write',JSON.stringify(assessment));
+const siteReviews=new Map(sites.map(s=>{const bytes=Buffer.from(JSON.stringify({schema:'prestige-owner-suncistern-town-site-review-v1',basis:suncisternBasisPin,site:s.sha256,prefab:prefab.sha256,owner,ownerReviewedImages:approval.reviewedFrontImages,from:basis.from,to:{commit:head,seal:basis.to.seal,approvals:basis.to.approval}}));return[s.sha256,{bytes,expectedSha256:sha(bytes),readArtifact}]}));
+const {decisions,guard}=requirePrestigeHandback({sites,prefab,approvals:basis.to.approval,siteReviews});guard();
+const {builderHead,builderTree}=frozen;const {catalog,packet,geometry}=await openOriginalServiceProduction('assets/civilization/ordinary-desert-production',{builderHead,builderTree});
+assert.equal(hash(packet),basis.to.approval);assert.equal(packet.admissions.length,254);
+const before=structuredClone({catalog,packet});
+assert(!catalog.sources.some(x=>x.canonicalId===canonicalId||x.version===sourceVersion));
+assert(!catalog.geometry.records.some(x=>x.canonicalId===canonicalId||x.version===sourceVersion));
+assert(!Object.hasOwn(geometry,sourceVersion));
+catalog.sources.push({...original,sourceSelection:'bounded'});catalog.geometry.records.push({canonicalId,version:sourceVersion,sourcePath:original.sourcePath,
+ sourceExport:original.sourceExport,sourceBlob:original.sourceBlob,producerId:canonicalId,bytes:payload.length});
+geometry[sourceVersion]='ordinary-desert-production/services';
+assert.equal(catalog.geometry.records.length,catalog.sources.length);
+assert(catalog.sources.every(row=>row.sourceSelection==='bounded'));
+const summary={mode,head,assessment,decisions,entry,prefabPin:prefab.sha256,sitePins:sites.map(s=>s.sha256)};
+if(mode==='--dry'){console.log(JSON.stringify({...summary,writerInvoked:false},null,2));process.exit(0);}
+const result=await writeQualifiedOriginalServiceProduction({output:resolve(output),expectedApprovalSha256:basis.to.approval,reviewedEntries:[{entry,prefab,sites,expectedScopes}],siteReviews,builderHead,builderTree,catalog,packet,geometry,payloads:new Map([[sourceVersion,payload]])});
+const after=await openOriginalServiceProduction(resolve(output),{builderHead,builderTree});
+assert.deepEqual([result.newlyAdmitted,result.qualifiedVersions],[1,255]);
+assert.deepEqual(after.packet.admissions.slice(0,-1),before.packet.admissions);assert.deepEqual(after.catalog.sources.slice(0,-1),before.catalog.sources);assert.deepEqual(after.catalog.geometry.records.slice(0,-1),before.catalog.geometry.records);
+assert.equal(sha(gunzipSync(read(resolve(output,'services',sourceVersion+'.json.gz')))),sourceVersion);
+console.log(JSON.stringify({...summary,writerInvoked:true,prior254Unchanged:true,result},null,2));

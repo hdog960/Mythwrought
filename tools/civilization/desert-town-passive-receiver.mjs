@@ -1,0 +1,146 @@
+// Receives one exact passive original into an ordinary Desert Town as a detached first building with its own road.
+// Passive means public floor only: no worker, job, stock or working fixture. Briarhall keeps its own Forest receiver.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {resolve} from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {openPinnedBuilderSources,readPinnedBlueprint} from './pinned-builder-sources.mjs';
+import {assessIntrinsicReuse,builderIdentity} from './prefab-intrinsic-reuse.mjs';
+import {orientPrestigeOriginal} from './prestige-pose.mjs';
+import {allowsNewAlphaBuilding} from '../../src/civilization/alpha-building-scope.mjs';
+import {isSettlementSizeEligible} from '../../src/civilization/settlement-catalog-offer.mjs';
+import {openVillagePlacementStage,consecutiveVillageRoadStages} from '../../src/civilization/placement-stage.mjs';
+import {proceduralSettlementSites,settlementBiomeAt,settlementClassAtRegion,settlementRegionContains} from '../../src/civilization/site-discovery.mjs';
+
+const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const generator='mythwrought-world-ascension-v120',classification='town',biome='desert',role='passive-public-access';
+const handles=new WeakMap();
+
+/** Closed list. One row is one reviewed original, bound to its exact source and contract. `inert` names the functions
+ * that the original's own source must declare switched off. Another building needs its own row and its own review. */
+export const desertTownPassiveOriginals=Object.freeze([
+  Object.freeze({canonicalId:'r1:greenhouse:desert:large:001',category:'greenhouse',size:'large',turns:0,
+    sourceVersion:'5211a182e38544f070b609601486e919034156edbb57771d4ab145fdbce0a27e',
+    placementContractSha256:'c551ef04ac3a75df672faddeb254a6d88d66f272c3b41c49e4d0d1da03359ff3',
+    inert:Object.freeze(['irrigation','plantGrowth','cisternFunctional'])}),
+]);
+
+function ordinaryTown(site){
+  const match=/^civ:surface-v1:(-?\d+):(-?\d+):(-?\d+)$/.exec(site?.id??'');
+  if(!match||site.classification!==classification||site.biome!==biome||!Array.isArray(site.center)||site.center.length!==3||
+    !site.center.every(Number.isSafeInteger))return null;
+  const [seed,rx,rz]=match.slice(1).map(Number),[x,,z]=site.center;
+  return seed===(seed|0)&&settlementClassAtRegion(seed,rx,rz)===classification&&settlementRegionContains(rx,rz,x,z)&&
+    settlementBiomeAt(x,z,seed)===biome?{seed,rx,rz}:null;
+}
+
+const validLots=(lots,{rx,rz})=>Array.isArray(lots)&&lots.length<=32&&lots.every(r=>Array.isArray(r)&&r.length===4&&
+  r.every(Number.isSafeInteger)&&r[0]<r[2]&&r[1]<r[3]&&r[2]-r[0]<=128&&r[3]-r[1]<=128&&
+  settlementRegionContains(rx,rz,r[0],r[1])&&settlementRegionContains(rx,rz,r[2]-1,r[3]-1));
+
+const bankNames=['base','manual14','pack2','pack3','pack5','profile'];
+/** All six owner banks are present for this world, and nothing has been built in any of them. */
+export function isUntouchedTownSave(before,seed){
+  try{
+    if(!same(Object.keys(before).sort(),bankNames)||
+      !['manual14','pack2','pack3','pack5'].every(k=>before[k].length&&before[k].every(v=>v===null)))return false;
+    const [primary,journal,backup]=before.base,world=JSON.parse(primary),profile=JSON.parse(JSON.parse(before.profile[0]).raw);
+    return world.seed===seed&&Array.isArray(world.edits)&&world.edits.length===0&&(journal===null||JSON.parse(journal).raw===primary)&&
+      (backup===null||backup===primary)&&profile.seed===seed&&profile.generator===generator;
+  }catch{return false;}
+}
+
+// The authored source has to say it is passive, and the native run must not have found a workday in it.
+function assertPassive(policy,blueprint,row){
+  assert(!Object.hasOwn(row,'workday'),'A staffed original needs its own job review');
+  assert.deepEqual(row.fixtureOverrides,[]);
+  assert(policy.inert.every(name=>blueprint.architecturalIdentity?.[name]===false),'The source does not declare itself inert');
+  assert(blueprint.placements.every(p=>!p.operational&&!p.workingMechanics),'The source has working fixtures');
+  assert(blueprint.portals.every(p=>p.passable===true)&&blueprint.portals.filter(p=>p.from==='outside').length===1);
+  assert.equal(row.nativeAccess.walkableCellsChecked,blueprint.walkable.length);
+}
+
+/** Candidate only. Returns null when the site, the original or its roster row is not exactly the reviewed one, before the
+ * Builder is read. A handle carries the exact source and a one-building Town catalog. It never carries approval. */
+export async function openDesertTownPassiveReview({builder,stock,site,source,intrinsic,heldLots=[]}={}){
+  const region=ordinaryTown(site),policy=desertTownPassiveOriginals.find(p=>p.canonicalId===source?.canonicalId&&
+    p.sourceVersion===source.sourceVersion&&p.placementContractSha256===source.placementContractSha256&&p.turns===(source.turns??0));
+  if(!region||!policy||typeof builder!=='string'||!validLots(heldLots,region)||stock?.acceptsSite?.(site)!==true)return null;
+  const {canonicalId:id,sourceVersion:version,placementContractSha256,category,size,turns}=policy,base=stock.catalog.get(id);
+  // Only the untouched roster row. An original that is already offered anywhere has its own route.
+  if(!base||base.canonicalId!==id||base.biome!==biome||base.category!==category||base.size!==size||base.sourceVersion||base.placement||
+    !Array.isArray(base.settlements)||base.settlements.length||!isSettlementSizeEligible(classification,size)||
+    !allowsNewAlphaBuilding(policy))return null;
+  const frozen=await openPinnedBuilderSources(builder),original=frozen.sources.get(id),meta=frozen.inherited.get(id);
+  const evidence=await assessIntrinsicReuse({root:fileURLToPath(new URL('../../',import.meta.url)),builder:await builderIdentity(builder),
+    approvedBuilderHead:frozen.builderHead,reportBytes:intrinsic?.reportBytes,reportSha256:intrinsic?.reportSha256,
+    request:{canonicalId:id,sourceVersion:version,placementContractSha256,turns,mode:'--selected-hearth-services'}});
+  assert.equal(evidence.decision,'reuse',JSON.stringify(evidence.reasons));
+  const {row}=evidence,{blueprint}=await readPinnedBlueprint(frozen.inherited,original);
+  assert.deepEqual([original.version,hash(blueprint),blueprint.id,blueprint.category,blueprint.biome,meta.size],
+    [version,version,id,category,biome,size]);
+  assertPassive(policy,blueprint,row);
+  const load=name=>import(pathToFileURL(resolve(builder,name)));
+  const {planBuildingPlacement}=await load('src/building-pool/unified/placement.mjs');
+  const {createHearthFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');
+  const placement=createHearthFixtureContract(blueprint,{sourceVersion:version,turns,
+    maxFoundationCells:blueprint.placements.filter(p=>p.role==='foundation').length*4});
+  assert.deepEqual(placement,row.placement);
+  assert.equal(hash(placement),placementContractSha256);
+  const entry=Object.freeze({canonicalId:id,sourceVersion:version,biome,category,size,placement,settlements:Object.freeze([classification])});
+  const exact=(key,o)=>key===id&&o?.version===version&&o.settlement===classification;
+  const catalog=Object.freeze({get:key=>key===id?entry:null,loadBlueprint:async(key,o)=>exact(key,o)?structuredClone(blueprint):null,
+    planPlacement:(key,o,ground)=>exact(key,o)&&o.turns===turns?planBuildingPlacement(placement,{origin:o.origin,turns},ground):null});
+  const handle=Object.freeze({role,source:Object.freeze({canonicalId:id,sourceVersion:version,placementContractSha256,turns}),catalog,
+    scope:Object.freeze({site:site.id,seed:region.seed,generator}),grantsAuthority:false,admitted:false});
+  handles.set(handle,{site:structuredClone(site),region,blueprint,placement,heldLots:structuredClone(heldLots)});
+  return handle;
+}
+
+/** Ask the stock survey for this region's own Town sites again. Only an unchanged descriptor counts. A moved or missing
+ * one is reported with what stock offers now, and is never replaced. Reads at most three descriptors and no lots. */
+export function describeDesertTownPassiveSite(handle,{site,catalog,source,world}={}){
+  const saved=handles.get(handle),refuse=(reason,offered)=>({ok:false,reason,...(offered&&{offered})});
+  if(!saved)return refuse('unknown-candidate-handle');
+  if(!same(saved.site,site)||catalog!==handle.catalog||!same(handle.source,source))return refuse('changed-bound-inputs');
+  if(world?.seed!==saved.region.seed||world.base?.generationProfile?.generator!==generator)return refuse('wrong-active-world');
+  const offered=[];
+  for(const next of proceduralSettlementSites(world,saved.region.rx,saved.region.rz)){
+    if(same(next,site))return {ok:true,index:offered.length};
+    if(offered.push(next)===3)break;
+  }
+  return refuse('different-stock-site',offered);
+}
+
+export function inspectDesertTownPassiveReview(handle,context={}){
+  return describeDesertTownPassiveSite(handle,context).ok?{heldLots:structuredClone(handles.get(handle).heldLots)}:null;
+}
+
+const paving=({pack2:[bytes]})=>bytes===null?[]:JSON.parse(bytes).cells.map(cell=>JSON.stringify(cell));
+
+/** The detached pair must be this building, alone, on an untouched save. Its road must be the one its own plan laid from its
+ * own door, and the only paving that the second stage added. Checks bytes only. It signs, saves and approves nothing. */
+export function verifyDesertTownPassiveStagePair(handle,pair,beforeSha256){
+  const saved=handles.get(handle),scope=handle?.scope;
+  if(!saved||!same(pair?.scope,scope)||!consecutiveVillageRoadStages(pair.placement,pair.paving,scope))return false;
+  const {region,blueprint,placement:contract,heldLots}=saved,{canonicalId,sourceVersion,turns}=handle.source,original={canonicalId,sourceVersion};
+  const built=openVillagePlacementStage(pair.placement,scope).stage,paved=openVillagePlacementStage(pair.paving,scope).stage;
+  const [plot]=built.plots,pose={origin:plot.origin,turns};
+  if(built.plots.length!==1||!same(plot,{...original,...pose})||hash(built.before)!==beforeSha256||
+    !isUntouchedTownSave(built.before,region.seed))return false;
+  let plan;
+  try{plan=JSON.parse(pair.planBytes);}catch{return false;}
+  if(!same([plan?.scope,plan?.beforeSha256,plan?.original,plan?.pose],[scope,beforeSha256,original,pose]))return false;
+  const {road:{route,cells}={},approaches}=plan,{lip,orientation:{footprint:{min,max}}}=orientPrestigeOriginal(blueprint,plot,contract);
+  if(!Array.isArray(route)||!Array.isArray(cells)||cells.length<2||!same(cells,paved.road)||approaches?.length!==1||
+    !same([approaches[0][0][0],approaches[0][0][2]],lip)||!same(route[0],approaches[0].at(-1))||
+    !same(paving(paved.staged).sort(),[...paving(built.staged),...cells.map(({at,state})=>JSON.stringify([...at,state.id,state]))].sort()))
+    return false;
+  const steps=new Set(route.slice(1,-1).map(([x,feet,z])=>[x,feet-1,z].join())),s=contract.setbacks;
+  const [left,near,right,far]=[min[0]-s,min[1]-s,max[0]+s,max[1]+s],yard=(x,z)=>x>=left&&x<right&&z>=near&&z<far;
+  const free=(x,z)=>settlementRegionContains(region.rx,region.rz,x,z)&&settlementBiomeAt(x,z,region.seed)===biome&&
+    !heldLots.some(([a,b,c,d])=>x>=a&&x<c&&z>=b&&z<d);
+  for(let z=near;z<far;z++)for(let x=left;x<right;x++)if(!free(x,z))return false;
+  return cells.every(({at})=>steps.has(at.join())&&free(at[0],at[2])&&!yard(at[0],at[2]));
+}

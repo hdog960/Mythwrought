@@ -40,6 +40,19 @@ When a pad has no straight lane, or stands more than three blocks above it, the 
 
 `hill-proposal-needs-independent-review` keeps `ok: false`, exits with code 1 and emits no `pair.json`. The hash in the successful brush attempt binds the compact JSON serialization of `hillPreview`. Keep the request and summary together for independent review. A proposal carries no installation rights.
 
+### A passive original in an ordinary Desert Town
+
+A large original has no Village weight, so its first class is a Town. `prepare-desert-town-passive.mjs` prepares one there when the building needs no worker. The Village command keeps its Village rule, and Briarhall keeps its own Forest receiver.
+
+```powershell
+node tools/civilization/qualify-original-building-families.mjs $builder $report --selected-hearth-services --pending --sources=r1:greenhouse:desert:large:001
+node tools/civilization/prepare-desert-town-passive.mjs $request $requestSha $newTrialDirectory $builder $report $reportSha
+```
+
+The request has the Village fields without `producer`: `seed`, `before`, `beforeSha256`, `site`, `siteSha256`, `source`, `bounds`, and optional `heldLots` as `[minX, minZ, maxX, maxZ]` rows that must stay free. Add `--describe-site` to check the site against the stock survey without reading any lot. A changed site is refused, and `summary.json` lists what stock offers now.
+
+`desertTownPassiveOriginals` is a closed list. Each row names one exact source and contract, and the functions that the source itself declares switched off. The receiver also refuses a source with working fixtures, or a native report that found a workday. A row is not an approval. The result is a detached pair, and the building still needs two independent Towns, installed checks and owner review.
+
 ## Derive a pending Village contract from the frozen original
 
 A reviewed City archive can supply exact source bytes while carrying no Village grant. For a pending turn-zero R1 greenhouse whose frozen source, unmodified placement contract and current selected-service intrinsic report all agree, use the opt-in path below. The ordinary production reader must support the biome and class, the size must have positive Village weight and the exact Alpha source must still be pending.
