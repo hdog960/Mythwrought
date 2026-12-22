@@ -6230,6 +6230,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   let lastStreamingCenter='';
   let wanted=new Set();
+  // Local QA only; disabled unless a visual witness requests it.
+  let civVisualWitnessEnabled=false,civVisualWitnessFrame=null;
   let islandRangeProbes=[],islandRangeChanged=false;
   const nearbyIslandTerrain=createVeilreachNearbyTerrain(gl,{
     uploadInstancedRoof:(instances,indexBytes,indexedRoofSelectors)=>uploadPack3RoofInstances(gl,roofGpuForUpload(),instances,indexBytes,traceMeasure,indexedRoofSelectors)
@@ -6888,12 +6890,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           gl.useProgram(terrainPass);
         }
       };
+      const civDrawKeys=civVisualWitnessEnabled?new Set():null;
       for(const [key,c] of chunks){
         const styled=c.styledOpaque,primary=Boolean(c.buffer&&c.count||styled),packed=c.packedOpaque,instanced=c.instancedRoof;
         if(!primary&&!packed&&!instanced)continue;
         const primaryVisible=primary&&(!upperPlanes||!veilreachOutsideSideFrustum(upperPlanes,c.visualBounds));
         const packedVisible=packed&&(!upperPlanes||!veilreachOutsideSideFrustum(upperPlanes,packed.bounds));
         const instancedVisible=instanced&&(!upperPlanes||!veilreachOutsideSideFrustum(upperPlanes,instanced.bounds));
+        if(primaryVisible||packedVisible||instancedVisible)civDrawKeys?.add(key);
         if(primaryVisible){
           if(styled)drawStyledTerrain(styled);
           else drawTerrainBuffer(c.buffer,c.count,c.indexBuffer,c.indexCount,c.indexRanges);
@@ -6936,10 +6940,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           upperDrawnVertices+=c.packedOpaque.vertexCount;
           drawn=true;
         }
-        if(drawn)visibleIslandOwners?.push(key);
+        if(drawn){visibleIslandOwners?.push(key);civDrawKeys?.add(key);}
         if(c.water)visibleIslandExtras.push({x:c.x,z:c.z,section:c.section,
           waterBuffer:c.water.buffer,waterCount:c.water.count,waterVisualBounds:c.water.bounds,indexedWater:c.water});
       }
+      if(civDrawKeys)civVisualWitnessFrame={frame,camera:veilreachCamera,pose:{x:player.x,z:player.z,feet:player.feet,onGround:player.onGround,creative:g2Active()},yaw:player.yaw,pitch:renderPitch,wanted:[...wanted],resident:[...chunks.keys(),...nearbyIslandTerrain.entries.keys()],pending:[...pending.keys()],drawn:[...civDrawKeys]};
       if(nearbyIslandStats.owners)gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);
       if(loopback){
         canvas.dataset.veilreachVisibleOwners=visibleIslandOwners.join(';');
@@ -9049,6 +9054,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   if(['localhost','127.0.0.1'].includes(location.hostname)){
     // Local-only regression interface; absent from the public Pages runtime.
     window.__mythwroughtTest=Object.freeze({
+      startCivVisualWitness(){civVisualWitnessEnabled=true;civVisualWitnessFrame=null;},
+      civVisualWitnessFrame(){return civVisualWitnessFrame&&{...civVisualWitnessFrame,graphics:{lost:graphicsLost,shaderReady:Boolean(program&&skyProgram),faults:[...gpuRetry.faults.keys()]}};},
+      stopCivVisualWitness(){civVisualWitnessEnabled=false;civVisualWitnessFrame=null;},
       caveMode(){return {enabled:!!caveSession,seed:world.seed,
         profile:caveSession?.profile??null,
         entranceSites:caveSession?.runtime.entrancePlan.entrances.map(e=>({
