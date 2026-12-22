@@ -175,6 +175,37 @@ export function discoverSettlementSite(world, regionX, regionZ, onVillagePrimary
     classification === 'village' ? onVillagePrimaryRefusal : undefined);
 }
 
+/**
+ * Read the stock primary only, without alternates or owner writes. Use this
+ * on a short list in the same opened world; a descriptor is not a lot.
+ */
+export function inspectPrimarySettlementSite(world, regionX, regionZ) {
+  const base = world.base ?? world, { seed } = base;
+  if (!isWorldAscensionGenerator(base.generationProfile?.generator) ||
+      !Number.isSafeInteger(regionX) || !Number.isSafeInteger(regionZ) ||
+      Math.abs(regionX) > 1000000 || Math.abs(regionZ) > 1000000)
+    return Object.freeze({ site: null, refusal: Object.freeze({ reason: 'invalid-discovery-scope' }) });
+  const classification = settlementClassAtRegion(seed, regionX, regionZ);
+  const [x, z] = primarySettlementCenter(seed, regionX, regionZ);
+  let refusal = null;
+  const site = readSettlementSite(world, seed, regionX, regionZ, classification, x, z, event => {
+    refusal = Object.freeze({ ...event, classification, centerXZ: Object.freeze([x, z]) });
+  });
+  return Object.freeze({ site, refusal });
+}
+
+/** Exact biome-only primary prefilter (no world). Alternates are not scored. */
+export function matchesPrimarySettlementBiome(seed, regionX, regionZ, biome) {
+  if (!Number.isSafeInteger(seed) || !Number.isSafeInteger(regionX) || !Number.isSafeInteger(regionZ) ||
+      Math.abs(regionX) > 1000000 || Math.abs(regionZ) > 1000000 || !civilizationBiomes.includes(biome)) return false;
+  const [x, z] = primarySettlementCenter(seed, regionX, regionZ);
+  const { radius } = siteLimits[settlementClassAtRegion(seed, regionX, regionZ)];
+  if (settlementBiomeAt(x, z, seed) !== biome) return false;
+  for (const [sx, sz] of settlementSamplePositions(x, z, radius))
+    if (settlementBiomeAt(sx, sz, seed) !== biome) return false;
+  return true;
+}
+
 /** Keep the primary center when it meets the terrain contract. */
 export function discoverProceduralSettlementSite(world, regionX, regionZ, candidate = 0, onVillagePrimaryRefusal) {
   if (!Number.isSafeInteger(candidate) || candidate < 0) return null;
@@ -271,7 +302,7 @@ function readMountainAlternate(world, regionX, regionZ) {
   return null;
 }
 
-function notifyVillagePrimaryRefusal(observe, seed, regionX, regionZ, biome, reason, evidence) {
+function notifyPrimaryRefusal(observe, seed, regionX, regionZ, biome, reason, evidence) {
   try {
     observe(Object.freeze({ site: 'civ:surface-v1:' + [seed, regionX, regionZ].join(':'),
       biome, reason, ...evidence }));
@@ -280,16 +311,19 @@ function notifyVillagePrimaryRefusal(observe, seed, regionX, regionZ, biome, rea
   }
 }
 
+function* settlementSamplePositions(x, z, radius) {
+  const offsets = [-radius, -radius / 2, 0, radius / 2, radius];
+  for (const dz of offsets) for (const dx of offsets) yield [x + dx, z + dz];
+}
+
 function readSettlementSite(world, seed, regionX, regionZ, classification, x, z, observe) {
   const { radius, relief } = siteLimits[classification];
   const biome = settlementBiomeAt(x, z, seed);
-  const offsets = [-radius, -radius / 2, 0, radius / 2, radius];
   const positions = [];
-  for (const dz of offsets) for (const dx of offsets) {
-    const sx = x + dx, sz = z + dz;
+  for (const [sx, sz] of settlementSamplePositions(x, z, radius)) {
     const sampledBiome = settlementBiomeAt(sx, sz, seed);
     if (sampledBiome !== biome) {
-      if (observe) notifyVillagePrimaryRefusal(observe, seed, regionX, regionZ, biome, 'biome-mismatch',
+      if (observe) notifyPrimaryRefusal(observe, seed, regionX, regionZ, biome, 'biome-mismatch',
         { x: sx, z: sz, expectedBiome: biome, actualBiome: sampledBiome });
       return null;
     }
@@ -298,7 +332,7 @@ function readSettlementSite(world, seed, regionX, regionZ, classification, x, z,
 
   const center = readSettlementBearingColumn(world, x, z);
   if (!center || center.water) {
-    if (observe) notifyVillagePrimaryRefusal(observe, seed, regionX, regionZ, biome,
+    if (observe) notifyPrimaryRefusal(observe, seed, regionX, regionZ, biome,
       center ? 'center-water' : 'center-bearing-missing', { x, z });
     return null;
   }
@@ -310,7 +344,7 @@ function readSettlementSite(world, seed, regionX, regionZ, classification, x, z,
   const bearing = samples.filter(column => !column.water);
   const minimumBearingSamples = 19;
   if (bearing.length < minimumBearingSamples) {
-    if (observe) notifyVillagePrimaryRefusal(observe, seed, regionX, regionZ, biome, 'insufficient-dry-bearing',
+    if (observe) notifyPrimaryRefusal(observe, seed, regionX, regionZ, biome, 'insufficient-dry-bearing',
       { bearingSamples: bearing.length, minimumBearingSamples });
     return null;
   }
@@ -318,7 +352,7 @@ function readSettlementSite(world, seed, regionX, regionZ, classification, x, z,
   const minY = Math.min(...top), maxY = Math.max(...top);
   const maximumRelief = relief + (biome === 'mountain' ? 2 : 0);
   if (maxY - minY > maximumRelief) {
-    if (observe) notifyVillagePrimaryRefusal(observe, seed, regionX, regionZ, biome, 'excess-relief',
+    if (observe) notifyPrimaryRefusal(observe, seed, regionX, regionZ, biome, 'excess-relief',
       { minY, maxY, maximumRelief });
     return null;
   }
