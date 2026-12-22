@@ -5,6 +5,7 @@ import {checkCaveBearing} from './cave-bearing-repair.mjs';
 import {requirePrestigeHandback} from './prestige-site-handback.mjs';
 export {assessPrestigeHandback} from './prestige-site-handback.mjs';
 import {checkColdCustody} from '../../tests/helpers/civ-prestige-cold-custody.mjs';
+import {checkTurnedStage,orientPrestigeOriginal,selectNativeTurnProof} from './prestige-pose.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {spawn} from 'node:child_process';
@@ -19,7 +20,6 @@ import {openPinnedBuilderSources,readPinnedHearthDoors} from './pinned-builder-s
 import {openVillagePlacementStage,consecutiveVillageRoadStages} from '../../src/civilization/placement-stage.mjs';
 import {buildReviewedHearthOverlay} from '../../src/civilization/reviewed-hearth-overlay.mjs';
 import {buildHearthsDoorSuccessor} from '../../assets/civilization/seed42/catalog-runtime.mjs';
-import {resolvePack2BuilderAsset} from '../../src/builder-assets/pack2.mjs';
 import {continuationAuditSchema,inspectInstalledContinuation} from './inspect-installed-prestige-continuation.mjs';
 import {requireNewAlphaBuilding} from '../../src/civilization/alpha-building-scope.mjs';
 import {inspectOccupiedConnector,authenticateRunner,runnerAllowlistSchema} from './inspect-occupied-connector-evidence.mjs';
@@ -81,33 +81,18 @@ async function expectedMount(source,authored,native,loadArtifact){
   }
   return {fixture,mounted};
 }
-function checkStage(image,mounted,origin){
-  const at=local=>local.map((n,i)=>n+origin[i]);
-  const cells=JSON.parse(image.pack2[0]??'{}').cells??[];
-  for(const door of mounted.doors){
-    const {state,blockId}=resolvePack2BuilderAsset(door.asset,door.yaw,{open:door.initialOpen});
-    assert.equal(door.cells.length,2);
-    for(const p of door.cells)assert.deepEqual(cells.filter(c=>c.slice(0,3).join()===at(p).join()),[[...at(p),blockId,state]]);
-  }
-  const actual=JSON.parse(image.pack5[0]??'{}').entries??[];
-  const fixtures=mounted.staticPlacements.filter(c=>c.asset.startsWith('pack5:'));
-  assert.equal(actual.length,fixtures.length);
-  const table=new Map(actual.map(c=>[c.slice(0,3).join(),c]));
-  for(const c of fixtures){
-    const a=at(c.at),rotation=['north','east','south','west'].indexOf(c.orientation);
-    assert.deepEqual(table.get(a.join()),[...a,c.asset,rotation,c.variant]);
-  }
-}
 function inspectInstalledEvidence(receipt,artifact,entry,mounted,launch,seen,stockLauncher,control=false,custody=checkColdCustody){
   const {scope:s,evidence:e}=receipt, pair=JSON.parse(artifact(e.bearing.artifactSha256));
   const {scope,placement,paving,planBytes}=pair,plan=JSON.parse(planBytes);
   const r=JSON.parse(artifact(e.gameplay.artifactSha256)),origin=s.origin;
   const original={canonicalId:entry.canonicalId,sourceVersion:entry.sourceVersion};
-  assert.equal(s.turns,0,'preserve rotated legacy verifier');
+  // The reviewed contract must allow this exact turn. prepare() also requires the native run to have proved it.
+  const {turns}=s;
+  assert(entry.placement.orientations.includes(turns),'site turn is not in the reviewed contract');
   assert.equal(s.placementAuthority,'prestige');assert.equal(s.servicePath,'ordinary');
   assert.deepEqual(scope,{site:s.site,seed:s.seed,generator:s.generator});
   assert.deepEqual(plan.scope,scope);assert.deepEqual(r.scope,scope);
-  assert.deepEqual(plan.original,original);assert.deepEqual(plan.pose,{origin,turns:0});
+  assert.deepEqual(plan.original,original);assert.deepEqual(plan.pose,{origin,turns});
   assert.equal(s.prestigeBeforeSha256,s.baselineSha256);
   assert.equal(sha(planBytes),s.prestigePlanSha256);assert.equal(plan.beforeSha256,s.baselineSha256);
   assert.equal(r.planSha256,s.prestigePlanSha256);assert.equal(r.beforeSha256,s.baselineSha256);
@@ -119,7 +104,11 @@ function inspectInstalledEvidence(receipt,artifact,entry,mounted,launch,seen,sto
   assert.equal(hash(a.before),s.baselineSha256);assert.deepEqual(a.staged,b.before);
   assert.deepEqual(a.plots,[{...original,...plan.pose}]);assert.deepEqual(b.plots,a.plots);
   assert.deepEqual(r.plot,a.plots[0]);assert.deepEqual(b.road,plan.road.cells);
-  for(const stage of [a,b])checkStage(stage.staged,mounted,origin);
+  // Turn-zero runs recorded before the orientation field are checked exactly as before. Every other run must name the
+  // authored door, its turned side, the footprint and the threshold that the contract and stock transform give here.
+  const pose=turns===0&&r.orientation===undefined ? undefined : orientPrestigeOriginal(mounted.original,a.plots[0],entry.placement);
+  if(pose)assert.deepEqual(r.orientation,{...pose.orientation,roadEndFacesDoor:pose.facesDoor(r.route[0])},'installed orientation');
+  for(const stage of [a,b])checkTurnedStage(stage.staged,mounted,pose?.globalAt??(local=>local.map((n,i)=>n+origin[i])),turns);
   if(plan.caveBearing)checkCaveBearing(plan,a,b,entry.placement,s.biome);
   if(plan.forestTrees||plan.snowTrees)checkGeneratedTreeBearing(plan,pair.proposal,a,b,entry.placement,s.biome,mounted.original);
   assert.deepEqual(r.expected,[sha(placement),sha(paving)]);
@@ -148,6 +137,7 @@ function inspectInstalledEvidence(receipt,artifact,entry,mounted,launch,seen,sto
     }
   }else walk=r.mounted.walk;
   assert(walk.forward.ok&&walk.reverse.ok);
+  if(pose)assert.deepEqual({at:walk.entrance.at,facing:walk.entrance.facing},pose.threshold,'walked a different doorway');
   const covers=([x,y,z])=>r.route.some(([a,h,b])=>Math.floor(a)===x&&Math.floor(b)===z&&Math.abs(h-y)<.18);
   assert(plan.road.route.every(covers)&&plan.approaches.flat().every(covers)&&covers(walk.entrance.at));
   for(const [trip,points] of [[r.inward,r.route],[r.outward,r.route.toReversed()]]){
@@ -339,9 +329,9 @@ export async function prepare({indexFile,indexPin,control=false,siteReviews,veri
     assert.equal(authored.source.record.version,version);
   }
   const nativeReport=JSON.parse(artifact(authored.archivedPhysicalSha256??authored.pins['native.json']));
-  const [native]=nativeReport.results??[nativeReport.result];
-  assert.deepEqual([native.canonicalId,native.sourceVersion,native.state,native.turns],[id,version,'native-compatible',0]);
-  assert.deepEqual(native.placement,placement);assert(native.nativeAccess.walkableCellsChecked>0);
+  const provedTurn=placement.orientations.length===1 ? placement.orientations[0] : (nativeReport.results?.[0]??nativeReport.result)?.turns;
+  const native=selectNativeTurnProof(nativeReport,{canonicalId:id,sourceVersion:version,contract:placement,turns:provedTurn});
+  assert(native,'no exact native proof for the reviewed contract and turn');
   if(!control&&native.pairedDoorSha256)assert(process.env.BUILDER,'external panels require their original frozen producer');
   const {mounted,fixture}=await expectedMount(source,authored,native,artifact);
   if(fixture.pairedDoors)files.set(hash(fixture.pairedDoors),Buffer.from(JSON.stringify(fixture.pairedDoors)));
@@ -359,6 +349,7 @@ export async function prepare({indexFile,indexPin,control=false,siteReviews,veri
       firstRoadReview ? await inspectReviewedFirstRoadPrestigeEvidence({receipt:site,receiptBytes:bytes,receiptPin:row.sha256,artifact,entry,mounted,launch:row.launch,seen,review:firstRoadReview}) : inspectInstalledPrestigeEvidence(site,artifact,entry,mounted,row.launch,seen,launcher,control);
     const {report:r,launcher:tested}=inspected;
     assert.equal(site.scope.runtimeDependenciesSha256,row.seal);
+    assert.equal(site.scope.turns,native.turns,'the native run proved a different turn');
     if(!control&&!occupiedReview&&!firstRoadReview)assert.equal(tested,launcher,'changed launcher');
     if(native.nativeAccess.beacon){
       assert.deepEqual(r.mounted.beacon,native.nativeAccess.beacon);

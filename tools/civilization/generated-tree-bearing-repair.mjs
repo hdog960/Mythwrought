@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {planGeneratedTreeClearance} from '../../src/civilization/prestige-generated-trees.mjs';
 import {planSnowTreeClearance} from '../../src/civilization/prestige-snow-bearing.mjs';
 import {settlementFootingContacts} from '../../src/civilization/settlement-footing-fills.mjs';
+import {orientFoundationContact} from '../../src/civilization/settlement-foundation-centers.mjs';
 import {mountSettlementConstruction} from '../../src/civilization/settlement-materializer.mjs';
 import {openM2World,planM2WorldChoice} from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import {discoverProceduralSettlementSite,settlementRegionContains,settlementBiomeAt,settlementCellProtected} from '../../src/civilization/site-discovery.mjs';
@@ -51,9 +52,10 @@ export function checkGeneratedTreeBearing(plan,proposal,placed,paved,contract,ex
  if(original!==undefined){
   assert.equal(original.id,contract.canonicalId);assert.equal(hash(original),contract.sourceVersion);
   assert.deepEqual(plan.original,{canonicalId:original.id,sourceVersion:contract.sourceVersion});
-  if(plan.pose.turns===0)for(const c of original.placements){
-   if(c.asset==='live:wood'&&c.occupancy?.kind==='full-cell'&&xyz(c.at))
-    sameAuthoredWood.add(worldKey(c.at[0]+ox,c.at[1]+oy,c.at[2]+oz));
+  for(const c of original.placements){
+   if(c.asset!=='live:wood'||c.occupancy?.kind!=='full-cell'||!xyz(c.at))continue;
+   const [u,v]=orientFoundationContact(c.at[0],c.at[2],w0,d0,plan.pose.turns);
+   sameAuthoredWood.add(worldKey(u+ox,c.at[1]+oy,v+oz));
   }
  }
  for(const [x,y,z,id] of record.cells){const k=worldKey(x,y,z);assert(!declared.has(k)&&!before.has(k)&&world.get(x,y,z)===id,'duplicate or edited source tree');declared.add(k);

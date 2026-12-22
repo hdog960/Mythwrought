@@ -12,8 +12,8 @@ import {preparePendingSources} from '../tools/civilization/prestige-qualificatio
 const root = fileURLToPath(new URL('../',import.meta.url)), builder = process.env.BUILDER;
 const sha = b => createHash('sha256').update(b).digest('hex');
 const bytes = o => Buffer.from(JSON.stringify(o)), hash = o => sha(bytes(o));
-const id = 'r1:farm-barn:snow:small:003';
-const version = 'd29409524de27a9eeb3c54cf6b44a0e2f691657fc2677fb7c2cc6e50f918e39a';
+const id = 'r1:bathhouse:enchanted-forest:large:001';
+const version = 'c06a877f56990a126387edb4966e4cea759c10e2b5f04d76b2351726f364fedc';
 const mode = '--selected-hearth-services';
 
 // A tiny in-memory harness graph for fault injection. Only original/contract binding
@@ -27,7 +27,7 @@ test('stock prefab entry checks freshness before issuing unsigned bytes', {skip:
   const path = 'src/voxel.mjs', file = Buffer.from('export default 1');
   const entry = Buffer.from('throw Error("the native qualifier must never run")');
   const closure = [[path,sha(file)],[qualifierEntry,sha(entry)]];
-  const subject = {canonicalId:id,sourceVersion:version,role:'barn-worker',
+  const subject = {canonicalId:id,sourceVersion:version,role:'bath-attendant',
     placementContractSha256:hash(placement),prefabDependenciesSha256:hash(closure)};
   const group = files => ({files,digest:hash(files)});
   const report = {builderHead:identity.head,builderTree:identity.tree,originalFixtureSha256:identity.fixtureSha256,

@@ -1,4 +1,5 @@
 // Read-only. A rebuild instruction is never an assertion verifier or a replacement receipt.
+import {selectNativeTurnProof} from './prestige-pose.mjs';
 import {createHash} from 'node:crypto';
 import {relative, resolve, sep} from 'node:path';
 import {realpath} from 'node:fs/promises';
@@ -56,18 +57,19 @@ export async function preflightPrefab({root, candidate, contract, authored, curr
     if (rows.get(p) !== h) return restore('physical-closure-mismatch');
   const mode = canonicalId.startsWith('r1:house:') ? '--selected-houses' : '--selected-hearth-services';
   const source = authored.source;
-  const native = report.results?.[0];
+  const turns = authored.currentRun?.turns ?? (contract?.orientations?.length===1 ? contract.orientations[0] : report.results?.[0]?.turns);
+  const native = selectNativeTurnProof(report,{canonicalId,sourceVersion,contract,turns});
   // A report must never opt itself into compact mounting. A separately pinned
   // run description can request it for a non-passive original.
   const run = authored.currentRun;
   const allowCompactPack1 = role !== 'passive-public-access' && run?.allowCompactPack1 === true &&
-    run.reportSha256 === pin && run.mode === mode && run.turns === 0;
+    run.reportSha256 === pin && run.mode === mode && run.turns === turns;
   const snapshot = authored.rendererScope?.nativeSnapshot ?? run?.nativeSnapshot;
   if (!Array.isArray(report.results) || report.results.length !== 1 || report.inspected !== 1 || report.passed !== 1 ||
       native?.canonicalId !== canonicalId || native.sourceVersion !== sourceVersion ||
       native.state !== 'native-compatible' || !digest.test(native.nativeSnapshot) ||
       !Number.isSafeInteger(native.nativeAccess?.walkableCellsChecked) || native.nativeAccess.walkableCellsChecked < 1 ||
-      hash(native.placement ?? null) !== hash(contract) || native.turns !== 0 || report.scopeMode !== mode ||
+      hash(native.placement ?? null) !== hash(contract) || turns === undefined || report.scopeMode !== mode ||
       ![true,false,undefined].includes(report.allowCompactPack1) ||
       (snapshot !== undefined && native.nativeSnapshot !== snapshot) ||
       (run?.reportSha256 !== undefined && run.reportSha256 !== pin))
@@ -100,7 +102,7 @@ export async function preflightPrefab({root, candidate, contract, authored, curr
     catch (error) { unreadable ??= relative(root,file).split(sep).join('/'); throw error; }
   };
   const check = await assessIntrinsicReuse({root, builder:identity, approvedBuilderHead:pins.expectedBuilderHead,
-    reportBytes:physical, reportSha256:pin, read:checkedRead, request:{canonicalId,sourceVersion,mode,turns:0,
+    reportBytes:physical, reportSha256:pin, read:checkedRead, request:{canonicalId,sourceVersion,mode,turns,
       allowCompactPack1,placementContractSha256:hash(contract)}});
   // The assessor uses "fresh" for BOTH drift and invalid proof. Only actual drift is repairable here.
   if (unreadable) {

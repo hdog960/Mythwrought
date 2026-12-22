@@ -15,7 +15,7 @@ Use a UTF-8 JSON object with schema `prestige-sealed-review-v1`. Set `directory`
 
 * A single site requires an independent Alpha policy. Optional `policy` is its artifact digest for cross-checking only. If absent, obtain owner review and reassemble with the reviewed reference before readback. The normal owner must still call openAlphaSingleSiteIntakePolicy and use the guarded writer.
 * With two sites the scopes, plans, placement/paving stages and browser sessions must be distinct. A changed launcher still refuses. The CLI accepts only a current installed seal.
-* This first path handles turn-zero Village first-road residences and passive public buildings. Keep jobs, rotated or retained-road proofs, and house template/bed registration on their own paths. A residential fixture proposal never creates a housing role.
+* This first path handles Village first-road residences and passive public buildings at turn zero, or at the one quarter turn that their contract and native run both prove. A turned run must also record its orientation, which is checked against the contract. Keep jobs, retained-road proofs, and house template/bed registration on their own paths. A residential fixture proposal never creates a housing role.
 * Append `--existing` only to audit an already published row. Drift is reported, never reused as a fresh seal. This mode outputs no receiving or readback proposal. It cannot add an admission.
 
 ## Detached owner handback
@@ -108,7 +108,7 @@ does not mean the candidate passed.
 * `refused` blocks dispatch. Follow `nextAction` to restore the original, clean Builder, runtime,
   dependency or pinned evidence. A missing or changed physical report cannot trigger a rebuild.
 
-This path checks single-original turn-zero selected Hearth reports for current R1 residences,
+This path checks single-original selected Hearth reports, at the one turn their contract allows, for current R1 residences,
 passive services and other R1 entries citing the archived physical report. Existing controls
 and recorded historical mode keep their existing semantics. No site credit, policy, owner
 signature or publication is granted. Installed build compatibility and independent sites

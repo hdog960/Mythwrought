@@ -10,7 +10,9 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { pins } from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
-import { resolveHearthCell } from '../../src/civilization/hearth-materializer.mjs';
+import { housePositions, resolveHearthCell } from '../../src/civilization/hearth-materializer.mjs';
+import { orientPrestigeOriginal } from './prestige-pose.mjs';
+import { contractTurn } from './prestige-turn.mjs';
 import { openPinnedBuilderSources, readPinnedBlueprint, readPinnedHearthDoors } from './pinned-builder-sources.mjs';
 import { pathToFileURL } from 'node:url';
 import { resolvePack2BuilderAsset } from '../../src/builder-assets/pack2.mjs';
@@ -185,6 +187,9 @@ else if (recessed) assert.deepEqual(source.portals.map(p=>p.opening),
   [gallery?'three-cell-glass-entry':'wide-storm-vestibule','two-high-authored-opening']);
 else assert(source.portals.every(p=>p.opening==='passage'));
 assert.deepEqual(contract.entrances,[{at:doors[0].at,facing:'north',road:true}]);
+// Only a current lighthouse has been read at another turn here. Every other original keeps its turn-zero rules.
+const turns = contractTurn(contract);
+assert(turns===0 || turns!==undefined && currentLighthouse && !historicLighthouse, 'This review reads other originals at turn zero');
 
 const sessionHashes = new Set();
 // Both detached sites must cite the same pinned intrinsic report in the
@@ -199,7 +204,7 @@ if (gallery || direct) {
   assert.equal(frozen.tree,builderTree);
   const evidence = await assessIntrinsicReuse({root:process.cwd(),builder:frozen,approvedBuilderHead:pins.expectedBuilderHead,
     reportBytes:bytes,reportSha256:physical,
-    request:{canonicalId,sourceVersion,placementContractSha256:hash(contract),turns:0,mode:'--selected-hearth-services'}});
+    request:{canonicalId,sourceVersion,placementContractSha256:hash(contract),turns,mode:'--selected-hearth-services'}});
   assert.equal(evidence.decision,'reuse',JSON.stringify(evidence.reasons));
   assert.deepEqual(evidence.row.placement,contract);
   assert.deepEqual(evidence.row.fixtureOverrides,[]);
@@ -308,14 +313,16 @@ async function verifySite(prefix) {
   const [dx,dy,dz] = doors[0].at;
   assert(alder ? dz===2 : [0,1].includes(dz));
   const [ox,oy,oz] = plan.pose.origin;
+  // Stock house positions of the authored source at this pose. At turn zero this is the plain origin offset.
+  const { at:worldAt, playerAt } = housePositions({original:source},{...plan.pose,turns,entrances:[{facing:['north','east','south','west'][turns]}]});
   // A recessed entrance prepends the original authored porch to the exterior proposal.
-  if (dz===1) assert.deepEqual(plan.approaches[0][0],[ox+dx,oy+dy,oz]);
+  if (dz===1) assert.deepEqual(plan.approaches[0][0],worldAt([dx,dy,0]));
   assert.deepEqual(proposal, { kind:plan.kind, scope, beforeSha256:plan.beforeSha256, original:plan.original,
     pose:plan.pose, road:plan.road, approach:plan.approaches[0].slice(dz), ...(plan.caveBearing&&{caveBearingColumns:plan.caveBearing.columns.map(({x,z})=>[x,z])}), ...(plan.forestTrees&&{forestTreeContacts:proposal.forestTreeContacts}), ...(plan.snowTrees&&{snowTreeContacts:proposal.snowTreeContacts}) });
   assert.deepEqual(report.scope, scope);
   assert.deepEqual(plan.original, { canonicalId, sourceVersion });
   if (!earlier) assert.deepEqual(native.source, { ...plan.original, placementContractSha256:hash(contract) });
-  assert.equal(plan.pose.turns, 0);
+  assert.equal(plan.pose.turns, turns);
   assert.equal(plan.approaches.length, 1);
   assert.deepEqual(plan.approaches[0].at(-1),plan.road.route[0]);
   const supportKeys = lighthouse ? ['derivedApproachFill'] : recessed ? ['recessLanding','derivedApproachFill'] : [];
@@ -344,7 +351,7 @@ async function verifySite(prefix) {
     if (support!==undefined) {
       assert(validPrestigeApproachFill(support,proposal.approach));
       assert.deepEqual(support,[{x,z,fromY:feet-1,toYExclusive:feet}]);
-      assert.deepEqual([x,feet,z],[ox+dx,oy,oz-1]);
+      assert.deepEqual([x,feet,z],worldAt([dx,0,-1]));
       assert(!plan.foundation.some(f=>f.x===x && f.z===z));
       assert(!plan.cuts.some(c=>c.at[0]===x && c.at[2]===z));
     }
@@ -394,9 +401,13 @@ async function verifySite(prefix) {
   assert.deepEqual(paved.road,plan.road.cells);
   assert.deepEqual(report.plot,placed.plots[0]);
   assert(!report.settlementApproval && !report.catalogApproval);
-  const { origin, turns } = plan.pose;
-  const worldAt = at => at.map((v,i)=>v+origin[i]);
+  const { origin } = plan.pose;
   assert.deepEqual(report.mounted.walk.entrance.at,worldAt(doors[0].at));
+  if (turns!==0 || report.orientation!==undefined) {
+    const pose = orientPrestigeOriginal(source,placed.plots[0],contract), { at, facing } = report.mounted.walk.entrance;
+    assert.deepEqual(report.orientation,{...pose.orientation,roadEndFacesDoor:pose.facesDoor(report.route[0])});
+    assert.deepEqual({at,facing},pose.threshold);
+  }
   assert(report.mounted.walk.forward.ok && report.mounted.walk.reverse.ok);
   assert.deepEqual([report.identity.biome,report.identity.classification,report.identity.id],[source.biome,'village',scope.site]);
   const seal = earlier ? await input(prefix+'seal.json') : await readFile('nonblock-stage-assets.json');
@@ -432,7 +443,7 @@ async function verifySite(prefix) {
   assert.equal(Object.keys(banks).length,6);
   let panels;
   if (lighthouse) {
-    const {state,blockId}=resolvePack2BuilderAsset(panel.asset,panel.yaw,{open:panel.initialOpen});
+    const {state,blockId}=resolvePack2BuilderAsset(panel.asset,(panel.yaw+turns)%4,{open:panel.initialOpen});
     const cells=panel.cells.map(worldAt);
     for (const stage of [placed,paved]) {
       const bank=JSON.parse(stage.staged.pack2[0]);
@@ -526,7 +537,9 @@ async function verifySite(prefix) {
       b===y && source.walkable.some(([i,j,k])=>i+ox===Math.floor(a) && j+oy===b && k+oz===Math.floor(c))));
   const roomId = talus ? 'descending-glazed-plant-wing' : keystone ? 'rear-left-coldframe-drying-turn' : alder ? 'low-west-shade-appendix' : nursery ? 'front-moss-glass-gallery' : gallery ? 'west-shaded-plant-wing' : winter ? 'rear-stem-winter-growing-nave' : 'potting-workroom';
   const room = lighthouse ? identity.beaconRoom : source.rooms.find(r=>r.id===roomId);
-  assert(room && route.at(-1).every((v,i)=>v>=room.min[i]+origin[i] && v<room.max[i]+origin[i]));
+  assert(room);
+  const corners = [room.min,room.max].map(playerAt);
+  assert(route.at(-1).every((v,i)=>v>=Math.min(...corners.map(c=>c[i])) && v<Math.max(...corners.map(c=>c[i]))));
   for (const [trip,points] of [[report.inward,route],[report.outward,route.toReversed()]]) {
     assert.deepEqual(trip.completed.map(c=>c.point),points);
     for (const {point:[x,y,z],reached:p} of trip.completed) assert(p.seed===scope.seed && p.onGround &&

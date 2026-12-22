@@ -1,11 +1,12 @@
 // Deterministic view-coverage suggestion before an installed run. No movement,
 // placement or visual qualification is granted by this read-only graph search.
-import assert from 'node:assert/strict';import {physicalRegionAt} from '../../src/world-height.mjs';
+import assert from 'node:assert/strict';import {physicalRegionAt} from '../../src/world-height.mjs';import {housePositions} from '../../src/civilization/hearth-materializer.mjs';
 const key=p=>p.join(','),center=([x,y,z])=>[x+.5,y,z+.5],neighbors=([x,y,z])=>[[x+1,y,z],[x-1,y,z],[x,y,z+1],[x,y,z-1]];
 export function selectPrestigeOwnerRoute(original,pose,{maxStops=32,ownerReach=1}={}){
- assert(pose.turns===0&&Array.isArray(original.walkable)&&original.walkable.length&&ownerReach===1);
+ const facing=['north','east','south','west'][pose.turns];assert(facing&&Array.isArray(original.walkable)&&original.walkable.length&&ownerReach===1);
  const source=new Map(original.walkable.map(p=>[key(p),p]));const portal=original.portals.find(p=>p.from==='outside'&&p.passable);assert(portal);const start=source.get(key(portal.at))??source.get(key([portal.at[0],portal.at[1],portal.at[2]+1]));assert(start,'no authored entry floor');
- const global=p=>p.map((v,i)=>v+pose.origin[i]),region=p=>physicalRegionAt(...global(p));
+ // Stops stay in authored coordinates, as the launcher takes them. Only the observed sections use the placed turn.
+ const {at:global}=housePositions({original},{...pose,entrances:[{facing}]}),region=p=>physicalRegionAt(...global(p));
  const ownerMap=new Map();for(const {at} of original.placements){const o=region(at);ownerMap.set(o.key,{cx:o.cx,cz:o.cz});}
  const pending=new Set(ownerMap.keys()),cover=p=>{const r=region(p),hits=[];for(const k of pending){const o=ownerMap.get(k);if(Math.max(Math.abs(r.cx-o.cx),Math.abs(r.cz-o.cz))<=ownerReach)hits.push(k);}return hits;};
  const remove=p=>cover(p).forEach(k=>pending.delete(k));const path=[start];let current=start;remove(current);

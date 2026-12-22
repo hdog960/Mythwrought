@@ -1,4 +1,4 @@
-// One typed, fresh, turn-zero original. Empty profile only. No catalog, settlement or role grant.
+// One typed, fresh original at its proven turn. Empty profile only. No catalog, settlement or role grant.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {createServer} from 'node:http';
@@ -17,11 +17,12 @@ import {inspectSavedVillageStage} from '../tools/civilization/village-plot-repla
 import {recoverScopedSettlementFixture} from './helpers/civ-reviewed-offline-stage.mjs';
 import {startColdCustody,retireSavedTab} from './helpers/civ-prestige-cold-custody.mjs';
 import {walkStockStopBatch,aimStockVoxel} from './helpers/aetherwilds-stock-walk.mjs';
+import {checkTurnedStage,orientPrestigeOriginal,viewLighthouseSignal} from '../tools/civilization/prestige-pose.mjs';
 
 const [file,pairPin,sourceFile,manifestPin,out,extraStops='[]',mode,builder,intrinsic,intrinsicPin,...unknown]=process.argv.slice(2);
-const beaconMode=mode==='--lighthouse', functionalMode=mode==='--functional-lighthouse';
-assert(mode===undefined || ((beaconMode||functionalMode) && builder && intrinsic && /^[a-f0-9]{64}$/.test(intrinsicPin)),
-  'Lighthouse requires --lighthouse BUILDER REPORT REPORT_SHA256 after ground stops. Use output - for read-only preflight.');
+const beaconMode=mode==='--lighthouse', functionalMode=mode==='--functional-lighthouse', turnedHouseMode=mode==='--pending-turned-house';
+assert(mode===undefined || ((beaconMode||functionalMode||turnedHouseMode) && builder && intrinsic && /^[a-f0-9]{64}$/.test(intrinsicPin)),
+  'A source-bound launcher mode requires BUILDER REPORT REPORT_SHA256 after ground stops. Use output - for read-only preflight.');
 assert.ok(out && !unknown.length,'PAIR PAIR_SHA256 ORIGINAL_JSON_OR_GZ MANIFEST_SHA256 FRESH_OUTPUT [INTERIOR_STOPS]');
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const hash=x=>sha(JSON.stringify(x));
@@ -49,61 +50,101 @@ const raw=await readFile(sourceFile);
 const original=JSON.parse(sourceFile.endsWith('.gz')?gunzipSync(raw):raw);
 assert.equal(hash(original),plan.original.sourceVersion);
 assert.equal(original.id,plan.original.canonicalId);
-assert.equal(plan.pose.turns,0);
 assert.ok(beaconMode||functionalMode ? original.category==='lighthouse' : (['house','greenhouse','theater','bathhouse'].includes(original.category) || original.category==='farm-barn' && original.id==='r1:farm-barn:snow:small:003'));
 const identity=describeProceduralSettlement({id:scope.site,biome:original.biome,classification:'village'});
 assert.ok(identity);
-const portals=original.portals.filter(p=>p.from==='outside'&&p.passable===true);
-assert.equal(portals.length,1);
-const globalAt=local=>local.map((n,i)=>n+plan.pose.origin[i]);
+// Pending light towers and quarter-turned houses bring their own pinned native evidence.
+// Stock originals still require their exact catalog contract, and a functional signal still requires its existing role approval.
+const production=beaconMode||functionalMode||plan.pose.turns!==0 ? await (async()=>{
+  const {openOrdinaryDesertProduction}=await import('../src/civilization/ordinary-desert-production.mjs');
+  return openOrdinaryDesertProduction({assets:new URL('http://localhost/'),
+    fetcher:async path=>new Response(await readFile(new URL('../assets/civilization/'+new URL(path).pathname.slice(1),import.meta.url)))});
+})() : undefined;
+const lighthouse=beaconMode ? await (await import('../tools/civilization/pending-lighthouse.mjs')).openPendingLighthouse({
+  stock:production,builder,site:{biome:identity.biome,classification:identity.classification},source:plan.original,intrinsic,intrinsicPin}) : undefined;
+if(beaconMode){
+  assert.equal(lighthouse.turns,plan.pose.turns,'The native run proved a different turn');
+  assert.deepEqual(original,lighthouse.mounted.original);
+}
+let pendingHouse;
+if(turnedHouseMode){
+  assert(original.category==='house'&&original.id.startsWith('r1:house:')&&[1,2,3].includes(plan.pose.turns));
+  const base=production.catalog.get(original.id);
+  assert(base?.category==='house'&&base.biome===original.biome&&!base.sourceVersion&&base.settlements.length===0,'not a pending original house');
+  const [{openPinnedBuilderSources,readPinnedBlueprint},{assessIntrinsicReuse,builderIdentity},{selectNativeTurnProof},
+    {prepareResidentialReceiving},{buildReviewedHearthOverlay},{buildHearthsDoorSuccessor}]=await Promise.all([
+      import('../tools/civilization/pinned-builder-sources.mjs'),import('../tools/civilization/prefab-intrinsic-reuse.mjs'),
+      import('../tools/civilization/prestige-pose.mjs'),import('../tools/civilization/residential-receiving-input.mjs'),
+      import('../src/civilization/reviewed-hearth-overlay.mjs'),import('../assets/civilization/seed42/catalog-runtime.mjs')]);
+  const pinned=await openPinnedBuilderSources(builder), version=plan.original.sourceVersion, candidate=pinned.sources.get(original.id);
+  assert.equal(candidate?.version,version);const {blueprint}=await readPinnedBlueprint(pinned.inherited,candidate);
+  assert.deepEqual(blueprint,original);
+  const payload=gunzipSync(await readFile(resolve(intrinsic+'.geometry',version+'.json.gz')));
+  assert.equal(sha(payload),version);assert.deepEqual(JSON.parse(payload),original);
+  const record=await readFile(intrinsic);assert.equal(sha(record),intrinsicPin);
+  const report=JSON.parse(record[0]===31?gunzipSync(record):record), turns=plan.pose.turns;
+  const [primary]=report.results??[], [variant,duplicate]=primary?.residentialTurns?.filter(row=>row?.turns===turns)??[];
+  assert(variant&&!duplicate&&selectNativeTurnProof(report,{canonicalId:original.id,sourceVersion:version,contract:variant.placement,turns}));
+  const proof=await assessIntrinsicReuse({root:process.cwd(),builder:await builderIdentity(builder),
+    approvedBuilderHead:pinned.builderHead,reportBytes:record,reportSha256:intrinsicPin,
+    request:{canonicalId:original.id,sourceVersion:version,placementContractSha256:hash(variant.placement),turns,mode:'--selected-houses'}});
+  assert.equal(proof.decision,'reuse',JSON.stringify(proof.reasons));assert(proof.baseRow);
+  const canonical=proof.baseRow;
+  await prepareResidentialReceiving({blueprint,result:canonical,fixtureSha256:hash(canonical.fixtureOverrides),contractSha256:hash(canonical.placement)});
+  pendingHouse={contract:variant.placement,mounted:buildReviewedHearthOverlay(blueprint,version,
+    {fixtureOverlays:{[original.id]:{sourceVersion:version,overrides:variant.fixtureOverrides}}},buildHearthsDoorSuccessor)};
+}
+const contract=pendingHouse?.contract??(lighthouse?.catalog??production?.catalog)?.get(original.id)?.placement;
+const {globalAt,pointAt,threshold,lip,facesDoor,orientation}=orientPrestigeOriginal(original,P.plots[0],contract);
+if(production){
+  const mounted=pendingHouse?.mounted??lighthouse?.mounted??production.buildHearthsDoorSuccessor(original);
+  for(const image of [P.staged,R.staged])checkTurnedStage(image,mounted,globalAt,plan.pose.turns);
+}
 const features=original.placements.filter(p=>p.purpose && (p.operational===false ||
   (p.role==='furnishing' && p.workingMechanics===false && p.operational===undefined)) &&
   ['live:dirt','live:wood'].includes(p.asset)).map(p=>({at:globalAt(p.at),purpose:p.purpose,
     id:p.asset==='live:dirt'?BLOCK.DIRT:BLOCK.WOOD}));
 let beacon;
 if(beaconMode){
-  const {openPendingLighthouse}=await import('../tools/civilization/pending-lighthouse.mjs');
-  const {openOrdinaryDesertProduction}=await import('../src/civilization/ordinary-desert-production.mjs');
   const {resolvePack2BuilderAsset}=await import('../src/builder-assets/pack2.mjs');
-  const stock=await openOrdinaryDesertProduction({assets:new URL('http://localhost/'),
-    fetcher:async path=>new Response(await readFile(new URL('../assets/civilization/'+new URL(path).pathname.slice(1),import.meta.url)))});
-  const site={biome:identity.biome,classification:identity.classification};
-  const pending=await openPendingLighthouse({stock,builder,site,source:plan.original,intrinsic,intrinsicPin});
-  assert.deepEqual(original,pending.mounted.original);
-  const [door]=pending.mounted.doors;
-  const {state,blockId}=resolvePack2BuilderAsset(door.asset,door.yaw,{open:door.initialOpen});
-  const cells=door.cells.map(globalAt);
-  for(const image of [P.staged,R.staged]){
-    const bank=JSON.parse(image.pack2[0]);
-    assert.equal(bank.seed,scope.seed);
-    for(const at of cells)assert.deepEqual(bank.cells.filter(c=>c.slice(0,3).join()===at.join()),[[...at,blockId,state]]);
-  }
+  // A stock paired door turns with its building. An authored opening has no door and must stay empty.
+  const {door,cells:doorway}=lighthouse.doorway, cells=doorway.map(globalAt);
+  const {state,blockId}=door ? resolvePack2BuilderAsset(door.asset,(door.yaw+plan.pose.turns)%4,{open:door.initialOpen}) :
+    {state:null,blockId:BLOCK.AIR};
+  for(const image of [P.staged,R.staged])assert.equal(JSON.parse(image.pack2[0]).seed,scope.seed);
   const lights=original.placements.filter(p=>p.role==='lighting');
   assert(lights.length===1 && lights[0].asset==='live:crystal');
   const crystal=globalAt(lights[0].at);
   features.push(...cells.map(at=>({at,purpose:'authored-entrance',id:blockId})),{at:crystal,purpose:'beacon',id:BLOCK.CRYSTAL});
-  beacon={intrinsicPin,contractPin:pending.contractPin,doorPin:pending.doorPin,cells,state,crystal,
+  beacon={intrinsicPin,contractPin:lighthouse.contractPin,doorPin:lighthouse.doorPin,cells,state,crystal,
     check(world){
-      for(const at of cells)assert.deepEqual(world.getPack2State(...at),state);
-      return pending.checkBeacon(world,globalAt);
+      for(const at of cells)door ? assert.deepEqual(world.getPack2State(...at),state) : assert.equal(world.get(...at),BLOCK.AIR);
+      return lighthouse.checkBeacon(world,{at:globalAt,playerAt:pointAt});
     }};
 }
+let signal;
 if(functionalMode) {
-  assert.equal(hash(original),'07dee143fb77f3a338beee382179d31b9d31916915dcffaf39791e97c2b2b534');
   const {route:flight,stand,lens}=original.architecturalIdentity.alphaFunctionalProposal;
-  assert.equal(flight.filter(x=>x.stair).length,19);
-  assert.deepEqual(flight[0].from,[6,1,2]);
   assert.deepEqual(flight.at(-1).to,stand);
+  assert.ok(original.walkable.some(at=>at.join()===flight[0].from.join()));
+  for(const {stair} of flight)if(stair)assert.ok(original.placements.some(p=>p.asset==='pack2:017'&&p.at.join()===stair.join()));
   features.push({at:globalAt(lens),purpose:'functional-navigation-beacon-lens',id:BLOCK.CRYSTAL});
+  // This sealed build must itself name the exact source, approve its role and place its signal at this turn.
+  const binding=await import('../src/civilization/lighthouse-signal-binding.mjs'), {createLighthouseSignal}=await import('../src/civilization/lighthouse-signal.mjs');
+  const role=production.lighthouseSignalRole(P.plots[0]), specs=[binding.proposal,binding.authoredForest003].filter(Boolean);
+  const mounts=specs.map(spec=>binding.bindApprovedLighthousePlot(scope,P.plots[0],role,spec)).filter(Boolean);
+  assert.equal(mounts.length,1,'This build has no approved signal for this exact lighthouse and turn');
+  assert.deepEqual([mounts[0].stand,mounts[0].lens],[globalAt(stand),globalAt(lens)]);
+  signal={check:world=>viewLighthouseSignal(world,createLighthouseSignal({world,verifiedMount:mounts[0],isCurrent:()=>true}),mounts[0],identity.name,identity.biome)};
 }
 const display=features.find(f=>f.purpose==='winter-root-display-no-harvest');
 if(original.id==='r1:greenhouse:snow:small:001')
   assert.deepEqual(features.map(f=>f.purpose),['cold-storage-bench','dry-tools-bin','empty-frost-tray','winter-root-display-no-harvest']);
-const threshold={at:globalAt(portals[0].at),facing:'north'};
 assert.equal(plan.approaches.length,1);
 const lane=plan.approaches[0];
 assert.deepEqual(lane.at(-1),plan.road.route[0]);
-assert.deepEqual([lane[0][0],lane[0][2]],[threshold.at[0],threshold.at[2]-1]);
+assert.deepEqual([lane[0][0],lane[0][2]],lip);
+assert(plan.pose.turns===0 || facesDoor(lane.at(-1)),'The road does not leave from the authored door');
 const mounted=await inspectSavedVillageStage(paving,world=>{
   assert.ok(verifyPavedVillageConnections(world,[plan.road.route]).ok);
   const walk=inspectWalkableSettlementEntrance(world,{plan:{entrances:[threshold]},approaches:[lane]},threshold);
@@ -112,7 +153,7 @@ const mounted=await inspectSavedVillageStage(paving,world=>{
     const feet=world.get(x,y-1,z)===71?pavedRoadPosition(world,x,y,z).feet:y;
     return [x+.5,feet,z+.5];
   });
-  return {walk,road,...(beacon && {beacon:beacon.check(world)})};
+  return {walk,road,...(beacon && {beacon:beacon.check(world)}),...(signal && {signal:signal.check(world)})};
 },{allowCompactPack1:true});
 const entrance=mounted.walk.course.map(({x,feet,z})=>[x+.5,feet,z+.5]);
 const route=mounted.road.concat(entrance);
@@ -121,7 +162,7 @@ assert.ok(Array.isArray(interior)&&interior.length<=32);
 for(const point of interior){
   assert.ok(point.length===3&&point.every(Number.isFinite));
   assert.ok(original.walkable.some(at=>at.every((n,i)=>n===Math.floor(point[i]))));
-  route.push(globalAt(point));
+  route.push(pointAt(point));
 }
 if(beacon){
   // Ground stops remain on the declared walkable floor. Only the authenticated
@@ -132,23 +173,23 @@ if(beacon){
   assert.deepEqual(stairs.at(-1).landing,upperWalk[0]);
   const upper=stairs.map(step=>step.landing).concat(upperWalk.slice(1));
   assert(interior.length+upper.length<=32 && route.length+upper.length<=64);
-  route.push(...upper.map(at=>globalAt(center(at))));
+  route.push(...upper.map(at=>pointAt(center(at))));
   const {check,...facts}=beacon;
   beacon={...facts,deck:route.at(-1)};
 }
 if(functionalMode){
   const {route:flight}=original.architecturalIdentity.alphaFunctionalProposal;
   for(let i=1;i<flight.length;i++)assert.deepEqual(flight[i-1].to,flight[i].from);
-  route.push(...flight.map(({to:[x,y,z]})=>globalAt([x+.5,y,z+.5])));
+  route.push(...flight.map(({to:[x,y,z]})=>pointAt([x+.5,y,z+.5])));
 }
 const expected=[sha(placement),sha(paving)];
 const banks=image=>Object.fromEntries(Object.entries(image).map(([k,v])=>[k,hash(v)]));
-const report={scope,identity,plot:P.plots[0],expected,pairPin,manifestPin,release,planSha256:sha(planBytes),
+// The road's far end is where the front view is taken. A bent road may end beside the building, so that is only recorded.
+const report={scope,identity,plot:P.plots[0],orientation:{...orientation,roadEndFacesDoor:facesDoor(route[0])},expected,pairPin,manifestPin,release,planSha256:sha(planBytes),
   beforeSha256:plan.beforeSha256,expectedBanks:banks(R.staged),mounted,route,errors:[],elapsed:{},
   settlementApproval:false,catalogApproval:false};
 if(beacon)report.beacon=beacon;
 if(out==='-'){
-  assert(beaconMode);
   // Flush preflight evidence before exiting, ahead of profile or journal creation.
   const data=JSON.stringify({...report,readOnly:true,installed:false,setupMs:performance.now()-started},null,2);
   await new Promise((ok,no)=>process.stdout.write(data+'\n',err=>err?no(err):ok()));
@@ -359,13 +400,13 @@ try{
   assert(!report.ownerCoverage.error,report.ownerCoverage.error);
   assert.deepEqual(report.ownerCoverage.hits.map(r=>r.key).sort(),allKeys);
   if(functionalMode){
-    const {lens}=original.architecturalIdentity.alphaFunctionalProposal;
-    const [sx,,sz]=globalAt(lens);
-    await page.evaluate(([x,z])=>window.__mythwroughtTest.teleportCave(x,9,z),[sx,sz+60]);
-    await page.waitForFunction(([name,x,z])=>{
+    // Stand where the saved village already showed this build's own signal, and require that exact reading.
+    const {feet,text}=mounted.signal;
+    await page.evaluate(([x,y,z])=>window.__mythwroughtTest.teleportCave(x,y,z),feet);
+    await page.waitForFunction(([text,x,z])=>{
       const node=document.querySelector('#lighthouseNavigationSignal'), p=window.__mythwroughtTest.m5ObservedPose();
-      return p.onGround&&!p.creative&&Math.hypot(p.x-x-.5,p.z-z-.5)<.12&&node&&!node.hidden&&node.textContent===name+' lighthouse · 000° · 60 blocks';
-    },[identity.name,sx,sz+60],{timeout:12000});
+      return p.onGround&&!p.creative&&Math.hypot(p.x-x-.5,p.z-z-.5)<.12&&node&&!node.hidden&&node.textContent===text;
+    },[text,feet[0],feet[2]],{timeout:12000});
     report.functionalSignal={hud:await page.locator('#lighthouseNavigationSignal').textContent(),
       visibleReadback:sha(await page.screenshot({path:resolve(out,'beacon-signal.png')})),sessionOnly:true};
   }
