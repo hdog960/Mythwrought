@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
+import {reviewedTheaterClosedPocket} from './reviewed-theater-circulation.mjs';
 import {openPendingTheater,theaterInputs} from './paired-theater-frontage.mjs';
 import {exactCurrentBuild} from './compile-passive-admission-ticket.mjs';
 import {readPreparedInactiveTheaterFixtures} from '../../src/civilization/original-trade-shop-fixtures.mjs';
@@ -44,7 +45,8 @@ export async function inspectOrdinaryPassiveTheaterSource(builder,request){
  const turns=(input.placements??[placement]).map(c=>({turns:c.orientations[0],placementContractSha256:hash(c)}));
  if(input.placements)assert.deepEqual(turns,source.turnContracts);
  assert.equal(turns[0].placementContractSha256,source.placementContractSha256);
- return {handle,blueprint,placement,turns,audience,props};
+ const closedPocket=reviewedTheaterClosedPocket(blueprint);
+ return {handle,blueprint,placement,turns,audience,props,...(closedPocket&&{closedPocket})};
 }
 
 function bindSlot(bytes,pin){
@@ -65,13 +67,13 @@ export async function compileOrdinaryTheaterTicket({builder,requests}){
  const [a,b]=requests.map(({bytes,sha256})=>bindSlot(bytes,sha256));
  assert.notEqual(a.slot.seed,b.slot.seed,'Independent theater site seeds required');
  assert.deepEqual(a.request.source,b.request.source);
- const {handle,turns,audience,props}=await inspectOrdinaryPassiveTheaterSource(builder,a.request);
+ const {handle,turns,audience,props,closedPocket}=await inspectOrdinaryPassiveTheaterSource(builder,a.request);
  assert.deepEqual([b.request.site.biome,b.request.producer],[a.request.site.biome,a.request.producer]);
  const {canonicalId,sourceVersion,placementContractSha256,turnBasisSha256,sourceBlob,biome}=handle;
  return {schema:ordinaryTheaterTicketSchema,
   subject:{canonicalId,sourceVersion,placementContractSha256,sourceBlob,turnBasisSha256,turnContracts:turns,
    classification:'village',biome,role},build:await exactTheaterBuild(),
-  obligations:{audience,inactiveFixtures:props,receiptAuthority:'ordinary',roadBothWays:true,settingsSave:true,offlineRecovery:true},
+  obligations:{audience,inactiveFixtures:props,...(closedPocket&&{closedPocket}),receiptAuthority:'ordinary',roadBothWays:true,settingsSave:true,offlineRecovery:true},
   siteSlots:[a.slot,b.slot]};
 }
 
@@ -86,7 +88,7 @@ export async function verifyOrdinaryTheaterDispatch({builder,ticketBytes,ticketS
  const h=source.handle;
  assert.deepEqual(ticket.subject,{canonicalId:h.canonicalId,sourceVersion:h.sourceVersion,placementContractSha256:h.placementContractSha256,
   sourceBlob:h.sourceBlob,turnBasisSha256:h.turnBasisSha256,turnContracts:source.turns,classification:'village',biome:h.biome,role});
- assert.deepEqual(ticket.obligations,{audience:source.audience,inactiveFixtures:source.props,receiptAuthority:'ordinary',
+ assert.deepEqual(ticket.obligations,{audience:source.audience,inactiveFixtures:source.props,...(source.closedPocket&&{closedPocket:source.closedPocket}),receiptAuthority:'ordinary',
   roadBothWays:true,settingsSave:true,offlineRecovery:true});
  return {ticket,slot,request,ticketSha256,slotIndex,source};
 }

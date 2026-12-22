@@ -1,3 +1,4 @@
+import {traceReviewedTheaterCirculation} from './reviewed-theater-circulation.mjs';
 import {theaterPlacementChoices} from './nominate-temperate-theater-tree-contacts.mjs';
 // Developer-only ordinary plot path. No hillside, cohort, worker, installer or admission authority.
 import assert from 'node:assert/strict';
@@ -218,8 +219,8 @@ export function verifyMountedTheater(world,input,candidate,road) {
   for(const check of checks.slice(1))assert.deepEqual(checks[0].roadStart,check.roadStart);
   // Older trade originals omit target Y. Only a unique clear authored floor can supply it.
   const targets=readOriginalTradeRouteTargets(input.blueprint);
-  const navigation=input.traceTradeNavigation({...input.blueprint,routeTargets:targets},
-    point=>!collides(world,...placedAt(point,0)));
+  const navigation=traceReviewedTheaterCirculation({blueprint:input.blueprint,targets,trace:input.traceTradeNavigation,
+    clear:point=>!collides(world,...placedAt(point,0))});
   if(input.expectedNavigation!==undefined)assert.equal(navigation.reachedPositions,input.expectedNavigation);
   else {
     assert.deepEqual(targets,input.targets);

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
+import {reviewedTheaterClosedPocket} from './reviewed-theater-circulation.mjs';
 import {verifyOrdinaryTheaterDispatch,verifyOrdinaryTheaterNative,verifyOrdinaryTheaterInstalled} from './ordinary-theater-admission-ticket.mjs';
 import {openPinnedBuilderSources} from './pinned-builder-sources.mjs';
 import {bindPendingWriterSources} from './prestige-qualification-flow.mjs';
@@ -25,7 +26,7 @@ const closurePaths=[
  'src/civilization/terrain-preparation-protection.mjs','src/voxel.mjs','src/world-height.mjs','src/builder-assets/manual-five-pack.mjs',
  'src/builder-assets/pack2.mjs','src/main.mjs','src/indexed-terrain-geometry.mjs','src/terrain-mesh-composition.mjs',
  'src/indexed-transparent-stream.mjs','src/world-height-stream.mjs','src/world-height-budget.mjs','src/builder-assets/manual14-mesh.mjs',
- 'tools/civilization/paired-theater-frontage.mjs','tools/civilization/plan-initial-prestige-frontage.mjs',
+ 'tools/civilization/paired-theater-frontage.mjs','tools/civilization/reviewed-theater-circulation.mjs','tools/civilization/plan-initial-prestige-frontage.mjs',
  'tools/civilization/prepare-initial-prestige-worker.mjs','tools/civilization/ordinary-theater-admission-ticket.mjs',
  'tests/helpers/civ-ordinary-theater-install.mjs','tests/civ-ordinary-theater-admission-browser.mjs'
 ].sort();
@@ -69,7 +70,7 @@ const artifactSha256=store({subject,source:{commit:frozen.builderHead,tree:froze
  blob:original.sourceBlob,payloadSha256:sourceVersion},closure,isoClaims:prefabChecks,materials:{native:authored.blueprint.voxels.length},
  contacts:entry.placement.foundations.length,doors:entry.placement.entrances.length,archivedPhysicalSha256:rows[0].summary,
  rendererScope:{seal:ticket.build.seal,reports:rows.map(r=>r.report)},exportedVisuals:{sha256:store(rows.map(r=>r.visuals)),views:6},
- reservedWitness:{audience:authored.audience,inactiveFixtures:authored.props,actualAudiences:rows.map(r=>r.audience)}});
+ reservedWitness:{reviewedClosedPocket:reviewedTheaterClosedPocket(authored.blueprint),audience:authored.audience,inactiveFixtures:authored.props,actualAudiences:rows.map(r=>r.audience)}});
 const artifacts=resolve(out,'artifacts');await mkdir(out);await mkdir(artifacts);
 for(const [pin,bytes] of keep)await writeFile(join(artifacts,pin),bytes,{flag:'wx'});
 const {results:[review]}=await preparePrefabReviewPacket({root,builderEvidence:artifacts,pendingBuilder:builder,
