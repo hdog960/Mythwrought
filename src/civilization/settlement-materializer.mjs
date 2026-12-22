@@ -355,7 +355,9 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
         if (!(error instanceof UpperTerrainBudgetExceeded || error instanceof RangeError &&
             (error.message.includes('budget') || error.message === 'Indexed terrain section exceeds addressable vertices')))
           throw error;
-        throw new SettlementLayoutRefusal(error.message, key);
+        const refusal=new SettlementLayoutRefusal(error.message, key);
+        if(error.renderBudget)refusal.renderBudget=error.renderBudget;
+        throw refusal;
       }
     }
     if(nativeUpperGroup){

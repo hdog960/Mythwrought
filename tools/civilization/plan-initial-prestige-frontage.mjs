@@ -175,7 +175,7 @@ export async function rankResidentialTurns(world,site,contracts,bounds) {
 }
 
 export async function planInitialPrestigeFrontage({ world, storage, site, catalog, source, beforeSha256,
-  siteSha256, buildHearthsDoorSuccessor, bounds, pendingTheater, nativeUpperReview, cityFirstRoad=false, stageVillageHill=false, lotBudget=createPrestigeLotBudget() } = {}) {
+  siteSha256, buildHearthsDoorSuccessor, bounds, pendingTheater, nativeUpperReview, inspectPriorRenderFailure, cityFirstRoad=false, stageVillageHill=false, lotBudget=createPrestigeLotBudget() } = {}) {
   const { radius, maxColumns, targetScores, maxChecks } = bounds ?? {};
   const metrics = { poses:0, columns:0, bearingRequests:0, supported:0, scored:0, checks:0, waterColumns:0, refusals:{} };
   const refuse = state => ({ ok:false, state, metrics });
@@ -607,19 +607,19 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     const proposal = { kind:prestigeProposalKind, scope:{site:site.id,seed,generator}, beforeSha256,
       original:{canonicalId,sourceVersion}, pose, road, approach,...(forestPlan&&{[treeField]:forestContacts}),...(selectedCaveColumns.length&&{caveBearingColumns:selectedCaveColumns}) };
     const started = performance.now();
-    const result = await preparePrestigeSettlement({world, storage, site, catalog, proposal, reservedAt, buildHearthsDoorSuccessor,nativeUpperReview});
+    const result = await preparePrestigeSettlement({world, storage, site, catalog, proposal, reservedAt, buildHearthsDoorSuccessor,nativeUpperReview,inspectPriorRenderFailure});
     metrics.receiverMs = (metrics.receiverMs??0) + Math.round(performance.now()-started);
     if (!current() || hash(site)!==siteSha256 || hash(contract)!==placementContractSha256)
       return refuse('stale-frontage');
     if(lotBudget.expired(lot)||lotBudget.overallExpired())continue;
     if (!result.ok || !result.placement || !result.paving) {
       const failure={...refuse(result.state ?? 'missing-initial-pair'),proposal,at:result.at,
-        protection:result.protection,reason:result.reason,sectionKey:result.sectionKey,pack3Budget:result.pack3Budget,nativeUpperMeasurement:result.nativeUpperMeasurement};
+        protection:result.protection,reason:result.reason,sectionKey:result.sectionKey,pack3Budget:result.pack3Budget,nativeUpperMeasurement:result.nativeUpperMeasurement,renderFailure:result.renderFailure,historicalRenderRefusal:result.historicalRenderRefusal};
       if(result.state!=='prestige-stock-refusal') return failure;
       // Only a layout refusal on the unchanged primary may advance to the next
       // independent fit. Never retry a stale input, owner error or failed journal.
       if (deepEntry && result.sectionKey) phases.add(phase(option));
-      (metrics.stockRefusals??=[]).push({pose,reason:result.reason,sectionKey:result.sectionKey,pack3Budget:result.pack3Budget});
+      (metrics.stockRefusals??=[]).push({pose,reason:result.reason,sectionKey:result.sectionKey,pack3Budget:result.pack3Budget,renderFailure:result.renderFailure,historicalRenderRefusal:result.historicalRenderRefusal});
       if(metrics.stockRefusals.length>=3 || metrics.checks>=Math.min(scores.length,maxChecks,targetScores)) return failure;
       continue;
     }

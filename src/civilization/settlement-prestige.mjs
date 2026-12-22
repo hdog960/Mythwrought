@@ -19,7 +19,7 @@ const sha = text => settlementEarthworksDigest(text);
  * terrain nor road rows from a proposal are ever used directly for writes.
  */
 export async function preparePrestigeSettlement({ world, storage, site, catalog, proposal,
-  reservedAt, buildHearthsDoorSuccessor, expectedPlanBytes, pavedRoutePermit, verifyPavedRoutePermit, sharedYardEdge, reviewedHillFooting, composedHillJointRoad, nativeUpperReview }) {
+  reservedAt, buildHearthsDoorSuccessor, expectedPlanBytes, pavedRoutePermit, verifyPavedRoutePermit, sharedYardEdge, reviewedHillFooting, composedHillJointRoad, nativeUpperReview, inspectPriorRenderFailure }) {
   const scope = { site: site?.id, seed: world?.seed, generator: world?.base.generationProfile?.generator };
   if (typeof scope.site !== 'string' || typeof scope.generator !== 'string' || !Number.isSafeInteger(scope.seed) ||
       proposal?.kind !== prestigeProposalKind || !digest.test(proposal.beforeSha256 ?? '') ||
@@ -100,6 +100,12 @@ export async function preparePrestigeSettlement({ world, storage, site, catalog,
       pose:{origin:candidate.plan.origin,turns:candidate.plan.turns},beforeSha256:proposal.beforeSha256,
       contract:entry.placement,blueprint,planBytes,planSha256,isCurrent});
   if(nativeUpperReview!==undefined&&!nativeUpper)return refused('different-native-upper-review');
+  if(!nativeUpperReview&&typeof inspectPriorRenderFailure==='function'&&isCurrent()){
+    const known=await inspectPriorRenderFailure({scope,original:{canonicalId,sourceVersion},
+      pose:{origin:candidate.plan.origin,turns:candidate.plan.turns},beforeSha256:proposal.beforeSha256,planSha256});
+    if(!isCurrent())return refused('stale-prestige-before-image');
+    if(known===true)return {...refused('prestige-stock-refusal'),reason:'Exact previously measured render refusal; identical sealed plan not replayed',historicalRenderRefusal:true};
+  }
   try {
     const materializer = await prepareSettlementMaterializer({ world, catalog, buildHearthsDoorSuccessor,
       survey: { site, plots: [{ candidate }], isCurrent,nativeUpperGroup:nativeUpper?.group?nativeUpper:undefined, ownedFinalLimit(key){ return nativeUpper ? nativeUpper.tokenFor(key) : exactWispglassNativeFinalLimit({scope,plan:{...proposal.original,...proposal.pose},beforeSha256:proposal.beforeSha256,planSha256},key); } } });
@@ -114,6 +120,11 @@ export async function preparePrestigeSettlement({ world, storage, site, catalog,
       ...(nativeUpper?.evidence() && {nativeUpperMeasurement:nativeUpper.evidence()}) });
   } catch (error) {
     if (!(error instanceof SettlementLayoutRefusal)) throw error;
-    return { ...refused('prestige-stock-refusal'), ...describeSettlementLayoutRefusal(error), ...(nativeUpper?.evidence()&&{nativeUpperMeasurement:nativeUpper.evidence()}) };
+    const measured=error.renderBudget;
+    const renderFailure=measured&&isCurrent()&&nativeUpperReview===undefined&&error.sectionKey&&
+      Number.isSafeInteger(measured.bytes)&&Number.isSafeInteger(measured.cap)&&measured.bytes>measured.cap?
+      {scope,original:{canonicalId,sourceVersion},pose:{origin:candidate.plan.origin,turns:candidate.plan.turns},
+        beforeSha256:proposal.beforeSha256,planSha256,sectionKey:error.sectionKey,...measured}:undefined;
+    return { ...refused('prestige-stock-refusal'), ...describeSettlementLayoutRefusal(error), ...(renderFailure&&{renderFailure}), ...(nativeUpper?.evidence()&&{nativeUpperMeasurement:nativeUpper.evidence()}) };
   }
 }

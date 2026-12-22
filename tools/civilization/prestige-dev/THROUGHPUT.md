@@ -67,3 +67,43 @@ Review does not change the existing launcher rules. No new evidence is
 mandatory, and disjoint evidence is not approval, current selection, retained
 owner parity, or installed qualification. Reuse the usual owner and save/cold
 checks; do not manufacture missing evidence.
+
+## Optional upper source pressure advisory
+
+Before physical staging of a large voxel-family original, inspect its exact
+pinned source's upper-section distribution at a proposed pose:
+
+    node tools/civilization/check-upper-source-pressure.mjs SPEC.json SPEC_SHA256
+
+The spec contains sourcePath, sourceVersion (exact file digest), canonicalId,
+scope, pose (origin, turns), and optional witnesses (array of path, sha256).
+It uses stock world section keys and cell transforms, not guessed section
+boundaries. Historical Frostward renderer instrumentation logs are supported
+as descriptive measurements. A source/pose/scope mismatch does not carry
+forward previous measurements. Logs without an exact renderer-closure and
+saved-owner pin cannot establish current failure; they remain advisory.
+Do not treat row counts as predicted mesh bytes or add a source count cap.
+Frostward's 462-row peak fell to 297 in a balanced alternate but the exact
+native stage still refused the same section. No mesh experiment, runtime
+permission, new guard, placement or catalog write is performed.
+
+The normal detached initial-Prestige launcher now records an actual measured
+indexed-staging or resident-section budget refusal in summary.json when the
+full stock asset manifest, selected native host files and Node runtime agree
+before and after the attempt. The record includes exact source/pose, the
+actual unchanged complete saved-owner digest, the rederived construction plan
+digest, host input fingerprint, actual section key, measured bytes and cap.
+No seal is made for a native reviewed budget grant, unverified closure, or
+unmeasured refusal.
+
+Extract one reviewed renderFailureWitnesses entry as a separate JSON file,
+independently pin its raw bytes, and append to the usual
+prepare-initial-prestige.mjs arguments:
+
+    --render-failure-witness WITNESS.json WITNESS_SHA256
+
+Only an identical rederived plan with the same stock renderer and saved owners
+can skip its known failed physical staging attempt. A mismatch or missing
+witness follows the ordinary path. No hint becomes an approval; the exact
+cap and actual runtime budget validation remain unchanged. A historical skip
+is expressly marked historicalRenderRefusal, never a fresh measured run.

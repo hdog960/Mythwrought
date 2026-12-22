@@ -76,7 +76,7 @@ export function validateUpperSectionGeometry(vertices,water,indices,packedOpaque
  const opaqueBytes=styledOpaque?.geometryBytes??vertices.byteLength+(indices?.byteLength??0);
  const n=opaqueBytes+transparentStreamBytes(water)+packedBytes+instancedBytes;
  const limit=Math.max(reviewedNativeUpperLimit(reviewedSectionToken),measureReviewedNativeUpper(reviewedSectionToken,n),reviewedUpperDrawLimit(vertices,indices,water,runtimeKey));
- if(n>limit)throw new UpperTerrainBudgetExceeded('Upper section exceeds inherited 864 KiB budget');
+ if(n>limit){const error=new UpperTerrainBudgetExceeded('Upper section exceeds inherited 864 KiB budget');error.renderBudget={phase:'section-resident',bytes:n,cap:limit};throw error;}
  return n;
 }
 // Validate BEFORE any GPU allocation. Replacement peak retains all old

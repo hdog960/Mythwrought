@@ -26,6 +26,8 @@ import { isSettlementSizeEligible } from '../../src/civilization/settlement-cata
 const start = performance.now();
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const args=process.argv.slice(2);
+let priorRenderArgs;
+if(args.at(-3)==='--render-failure-witness')priorRenderArgs=args.splice(-3).slice(1);
 const discover=args[0]==='--discover';
 if(discover)args.shift();
 const [input, inputPin, destination, mode, builder, intrinsic, intrinsicPin, ...extra] = args;
@@ -219,8 +221,17 @@ const nativeUpperReview=reviewedSection===undefined?undefined:openNativeUpperRev
 assert(reviewedSection===undefined||mode==='--pending-intrinsic'&&producer==='frozen-builder'&&!discover&&!autoTurns&&nativeUpperReview,
   'Native upper measurement requires an exact reviewed detached pending request');
 mountSettlementConstruction(world, storage, { includePack3: true, allowCompactPack1: true });
-const plan=async(subject,catalog,lotBudget)=>planInitialPrestigeFrontage({world, storage, site, siteSha256, source:subject, catalog,
-  beforeSha256, bounds, pendingTheater,nativeUpperReview, lotBudget, stageVillageHill:!pendingTheater&&!nativeUpperReview,
+const renderEvidence=await import('./render-failure-evidence.mjs');
+const initialClosure=pendingTheater||nativeUpperReview?null:await renderEvidence.exactRendererClosure().catch(()=>null);
+const priorRender=priorRenderArgs?await renderEvidence.readPriorRenderFailure(...priorRenderArgs).catch(()=>null):null;
+const hostInputs=subject=>sha(JSON.stringify({mode:mode??null,producer,builderHead:builderHead??null,intrinsicPin:intrinsicPin??null,
+  contract:subject.placementContractSha256,fixtureOverrides:pendingFixtureOverrides}));
+const failureContexts=new Map();
+const plan=async(subject,catalog,lotBudget)=>{
+  const hostInputsSha256=hostInputs(subject);
+  const inspectPriorRenderFailure=priorRender?async expected=>renderEvidence.matchesRenderFailure(priorRender,{...expected,hostInputsSha256},initialClosure):undefined;
+  const result=await planInitialPrestigeFrontage({world, storage, site, siteSha256, source:subject, catalog,
+  beforeSha256, bounds, pendingTheater,nativeUpperReview,inspectPriorRenderFailure, lotBudget, stageVillageHill:!pendingTheater&&!nativeUpperReview,
   buildHearthsDoorSuccessor(blueprint) {
     assert.equal(sha(JSON.stringify(blueprint)), subject.sourceVersion);
     if (lighthouse) {
@@ -230,6 +241,10 @@ const plan=async(subject,catalog,lotBudget)=>planInitialPrestigeFrontage({world,
     const overlay=buildReviewedHearthOverlay(blueprint, subject.sourceVersion, {fixtureOverlays:{[subject.canonicalId]:{sourceVersion:subject.sourceVersion,overrides:pendingFixtureOverrides}}}, buildHearthsDoorSuccessor);
     return subject.turns?{...overlay,authoredRoofOrientations:true}:overlay;
   }});
+  for(const failure of [result.renderFailure,...(result.metrics?.stockRefusals??[]).map(r=>r.renderFailure)].filter(Boolean))
+    failureContexts.set(failure.planSha256,hostInputsSha256);
+  return result;
+};
 let result, appliedSource=source;
 if (autoTurns) {
   const nativeBytes=await readFile(intrinsic);
@@ -263,6 +278,15 @@ if (autoTurns) {
 
 assert.deepEqual(readVillagePlacementSave(storage,seed,{includePack3:true}), before);
 const { pair, ordinary, ...summary } = result;
+const rawFailures=[result.renderFailure,...(result.metrics?.stockRefusals??[]).map(r=>r.renderFailure)].filter(Boolean);
+if(rawFailures.length){
+  // Both snapshots must agree; an in-flight asset edit cannot become sealed evidence.
+  const finalClosure=await renderEvidence.exactRendererClosure().catch(()=>null);
+  if(initialClosure&&initialClosure===finalClosure){
+    const seen=new Set(),witnesses=rawFailures.map(r=>renderEvidence.sealRenderFailure({...r,hostInputsSha256:failureContexts.get(r.planSha256)},initialClosure)).filter(r=>r&&!seen.has(r.planSha256)&&seen.add(r.planSha256));
+    summary.renderFailureWitnesses=witnesses;
+  }else summary.renderFailureWitnessWarning='Renderer closure absent or changed; diagnostic only';
+}
 if (pendingTheater) Object.assign(summary,{pendingTheater,theaterSetupMs});
 else if (mode) summary.pendingIntrinsic = {sha256:intrinsicPin,builderHead,settlement:site.classification};
 await mkdir(output);

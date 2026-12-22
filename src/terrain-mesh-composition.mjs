@@ -10,8 +10,11 @@ const vertexBytes = 9 * Float32Array.BYTES_PER_ELEMENT;
 const indexBytes = Uint16Array.BYTES_PER_ELEMENT;
 
 function requireUpperStaging(bytes) {
-  if (bytes > UPPER_STAGE_BYTES)
-    throw new UpperTerrainBudgetExceeded('Indexed upper terrain exceeds the staging budget');
+  if (bytes > UPPER_STAGE_BYTES) {
+    const error=new UpperTerrainBudgetExceeded('Indexed upper terrain exceeds the staging budget');
+    error.renderBudget={phase:'indexed-staging',bytes,cap:UPPER_STAGE_BYTES};
+    throw error;
+  }
 }
 
 function countTerrainSources(parts, existingBuffers = []) {
