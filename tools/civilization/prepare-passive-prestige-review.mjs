@@ -1,6 +1,6 @@
 import {checkGeneratedTreeBearing} from './generated-tree-bearing-repair.mjs';
 import {verifyDeepPassiveCompanion} from './deep-passive-site-companion.mjs';
-import {deepPairedRecess} from '../../src/civilization/deep-paired-recess.mjs';
+import {passiveEvidenceProfile,compilePassiveAccess} from './passive-evidence-profile.mjs';
 import {checkCaveBearing} from './cave-bearing-repair.mjs';
 // Completeness check and unsigned review inputs only. The receiving owner must independently
 // authenticate the evidence, two sites and scope before using the qualified writer.
@@ -30,8 +30,11 @@ import { openOriginalServiceProduction, writeOriginalServiceProduction } from '.
 const [directory, indexSha, out, ...options] = process.argv.slice(2);
 const witnessOnly = options.includes('--witness-only');
 const unsignedOnly = options.includes('--unsigned-only');
+const ticketFile=options.find(s=>s.startsWith('--admission-ticket='))?.slice('--admission-ticket='.length);
+const ticketSha=options.find(s=>s.startsWith('--admission-ticket-sha='))?.slice('--admission-ticket-sha='.length);
+assert(Boolean(ticketFile)===Boolean(ticketSha)&&(!ticketFile||unsignedOnly),'Admission Ticket needs the read-only pair intake');
 const builder = options.find(s=>s.startsWith('--builder='))?.slice('--builder='.length);
-assert(out && !(witnessOnly&&unsignedOnly) && options.length===Number(witnessOnly)+Number(unsignedOnly)+Number(Boolean(builder)),
+assert(out && !(witnessOnly&&unsignedOnly) && options.length===Number(witnessOnly)+Number(unsignedOnly)+Number(Boolean(builder))+2*Number(Boolean(ticketFile)),
   'EVIDENCE_DIRECTORY INPUTS_SHA256 NEW_DRAFT_DIRECTORY [--witness-only|--unsigned-only] [--builder=FROZEN_CHECKOUT]');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const hash = obj => sha(JSON.stringify(obj));
@@ -87,11 +90,15 @@ if (direct) {
   assert.deepEqual((await readPinnedBlueprint(frozen.inherited,original)).blueprint,source);
 } else assert.deepEqual(JSON.parse(gunzipSync(await readFile(candidate.payload))),source);
 assert.equal(subject.role, 'passive-public-access');
-const historicLighthouse = canonicalId==='r1:lighthouse:temperate:small:003' &&
-  sourceVersion==='6214b023dae640b7d180c1300e66307cad8ff65eb4db0c380792745d60938d99';
-const currentLighthouse = direct && !historicLighthouse &&
-  /^r1:lighthouse:[a-z-]+:(small|medium|large):\d+$/.test(canonicalId) && source.category==='lighthouse';
-const lighthouse = historicLighthouse || currentLighthouse;
+const passiveProfile=passiveEvidenceProfile(source,producer), accessObligations=compilePassiveAccess(source,passiveProfile);
+const {historicLighthouse,currentLighthouse,lighthouse,paired,winter,gallery,nursery,alder,keystone,talus,
+  mountainDisplay,recessed}=passiveProfile;
+if (paired) {
+  assert(!witnessOnly && source.architecturalIdentity?.sourceOnly===true);
+  assert(source.placements.every(p=>!p.operational&&!p.workingMechanics));
+  assert(authored.reservedWitness?.service==='passive-public-access');
+}
+if (alder || mountainDisplay) assert.equal(Object.keys(references).some(k=>k.startsWith('site-2/')),!witnessOnly);
 let panel, access;
 if (lighthouse) {
   assert(direct && !witnessOnly);
@@ -107,32 +114,6 @@ if (lighthouse) {
   assert.match(canonicalId, /^r1:greenhouse:[a-z-]+:(small|medium):\d+$/);
   assert.deepEqual([source.id,source.category],[canonicalId,'greenhouse']);
 }
-const winter = canonicalId==='r1:greenhouse:snow:small:001' &&
-  sourceVersion==='8d236275eadd1806e2bf26b5ec3f353c0e900ebde3e54871329a5e0f2155c1cd';
-const gallery = canonicalId==='r1:greenhouse:temperate:medium:001' &&
-  sourceVersion==='e7b8a749e04d4b8344d59722b3dd0a03d3fc40ba5a746dcc585f4df7270251b8';
-// Direct intake supplies bytes, never a passive role. The two-cell recess
-// and original display fixtures require the same checks at both sites.
-const nursery = canonicalId==='r1:greenhouse:temperate:small:001' &&
-  sourceVersion==='eb32ec0b9551af608e0382010c1f87068ecdf63938fbce1c0965aa0f3dd9875d';
-const alder = canonicalId==='r1:greenhouse:temperate:small:002' &&
-  sourceVersion==='823b136d364c2e70677e727262ab9feeca70e4e43971ba9e07a0ee253a3bf756';
-const keystone = canonicalId==='r1:greenhouse:mountain:small:001' &&
-  sourceVersion==='1cc1a21af2b9ac7fef28f5cda5c8cc0027a92b284bb567b05204744989dade8b';
-const talus = canonicalId==='r1:greenhouse:mountain:medium:001' &&
-  sourceVersion==='0d065a4743ce0f9759fba298ddc35bbeea9b75fde6f438b46d86ca48c7ae969f';
-const mountainDisplay = keystone || talus;
-const paired = direct && Boolean(deepPairedRecess(source));
-if (paired) {
-  assert(!witnessOnly && source.architecturalIdentity?.sourceOnly===true);
-  assert(source.placements.every(p=>!p.operational&&!p.workingMechanics));
-  assert(authored.reservedWitness?.service==='passive-public-access');
-}
-// A single witness is archival only. A pair must go through both
-// complete site checks, including their own session and photograph digests.
-if (alder || mountainDisplay) assert.equal(Object.keys(references).some(k=>k.startsWith('site-2/')),!witnessOnly);
-assert.equal(direct,lighthouse || nursery || alder || mountainDisplay || paired);
-const recessed = winter || gallery || nursery || alder || mountainDisplay;
 const identity = source.architecturalIdentity;
 const exhibits = talus ? ['unpowered-mountain-thermometer','dry-soil-inventory','cold-fern-trellis-no-growing','unwatered-rock-garden']
   : keystone ? ['retaining-wall-seed-collection','wool-seal-box','stone-slope-fern-tray','mountain-rock-collection']
@@ -295,7 +276,7 @@ async function verifySite(prefix) {
     assert.equal(request.seed,scope.seed);
     assert.equal(request.site.biome,source.biome);
     assert.equal(request.producer,producer);
-    if (currentLighthouse || paired) {
+    if (currentLighthouse || paired || ticketFile) {
       const reacquired=openBankSite(request);
       assert(reacquired,'Site and before banks must independently rederive from stock');
       assert.deepEqual([reacquired.seed,reacquired.site],[scope.seed,request.site]);
@@ -333,7 +314,7 @@ async function verifySite(prefix) {
     pose:plan.pose, road:plan.road, approach:plan.approaches[0].slice(dz), ...(plan.caveBearing&&{caveBearingColumns:plan.caveBearing.columns.map(({x,z})=>[x,z])}), ...(plan.forestTrees&&{forestTreeContacts:proposal.forestTreeContacts}), ...(plan.snowTrees&&{snowTreeContacts:proposal.snowTreeContacts}) });
   assert.deepEqual(report.scope, scope);
   assert.deepEqual(plan.original, { canonicalId, sourceVersion });
-  if (!earlier) assert.deepEqual(native.source, { ...plan.original, placementContractSha256:hash(contract), ...(paired&&{turns}) });
+  if (!earlier) assert.deepEqual(native.source, { ...plan.original, placementContractSha256:hash(contract), ...((paired||ticketFile)&&{turns}) });
   assert.equal(plan.pose.turns, turns);
   assert.equal(plan.approaches.length, 1);
   assert.deepEqual(plan.approaches[0].at(-1),plan.road.route[0]);
@@ -496,8 +477,7 @@ async function verifySite(prefix) {
   const covers = ([x,y,z]) => route.some(([u,v,w])=>Math.floor(u)===x && Math.floor(w)===z && Math.abs(y-v)<.18);
   assert(paved.road.every(({at:[x,y,z]})=>covers([x,y+1,z])));
   assert(plan.road.route.every(covers) && plan.approaches[0].every(covers));
-  const browserPortals=paired ? doors : source.portals;
-  assert(browserPortals.every(p=>covers(worldAt(p.at))));
+  assert(accessObligations.browserPortals.every(p=>covers(worldAt(p.at))));
   if(paired){
     const proof=await checked(prefix+'supplemental-interior-native.json');
     verifyDeepPassiveCompanion({source,plan,placed,paved,report,proof,reportSha256:references[prefix+'report.json']});
@@ -561,9 +541,7 @@ async function verifySite(prefix) {
   if (recessed) for (const {at:[x,y,z]} of stops)
     assert(route.some(([a,b,c])=>Math.abs(Math.floor(a)-x)+Math.abs(Math.floor(c)-z)===1 &&
       b===y && source.walkable.some(([i,j,k])=>i+ox===Math.floor(a) && j+oy===b && k+oz===Math.floor(c))));
-  const roomId = paired ? doors[0].to : talus ? 'descending-glazed-plant-wing' : keystone ? 'rear-left-coldframe-drying-turn' : alder ? 'low-west-shade-appendix' : nursery ? 'front-moss-glass-gallery' : gallery ? 'west-shaded-plant-wing' : winter ? 'rear-stem-winter-growing-nave' : 'potting-workroom';
-  const room = lighthouse ? identity.beaconRoom : source.rooms.find(r=>r.id===roomId);
-  assert(room);
+  const room=accessObligations.room;
   const corners = [room.min,room.max].map(playerAt);
   assert(route.at(-1).every((v,i)=>v>=Math.min(...corners.map(c=>c[i])) && v<Math.max(...corners.map(c=>c[i]))));
   for (const [trip,points] of [[report.inward,route],[report.outward,route.toReversed()]]) {
@@ -628,7 +606,9 @@ async function preparePair() {
     await mkdir(out);
     for(const [name,value] of Object.entries({prefab:JSON.parse(unsignedReceipt),site1:first,site2:second,entry}))
       await writeFile(join(out,name+'.unsigned.json'),JSON.stringify(value),{flag:'wx'});
+    const handoff=ticketFile?await handoffVerifiedPassiveTicket({entry,sites}):null;
     const status={status:'pending-independent-review',prefabReceiptSha256,sitePins,baselineApprovalsSha256:approvalsSha256,
+      ...(handoff&&{admissionHandoff:handoff.state,readyEventSha256:handoff.eventSha256}),
       approvalGranted:false,newlyAdmitted:0};
     await writeFile(join(out,'review.json'),JSON.stringify(status,null,2)+'\n',{flag:'wx'});
     console.log(status);return;
@@ -671,4 +651,46 @@ async function preparePair() {
     approvalGranted:false, newlyAdmitted:0};
   await writeFile(join(out,'review.json'),JSON.stringify(summary,null,2)+'\n',{flag:'wx'});
   console.log(summary);
+}
+
+/** This function is below the actual stock prefab and both complete site checks.
+ * Its verifier can acknowledge only the exact receipts just produced there. */
+async function handoffVerifiedPassiveTicket({entry,sites}){
+  const {recordAdmissionSiteDeposit,assessAdmissionTicketHandoff}=await import('./admission-ticket-handoff.mjs');
+  const {exactCurrentBuild}=await import('./compile-passive-admission-ticket.mjs');
+  const ticketBytes=await readFile(ticketFile);
+  assert.equal(sha(ticketBytes),ticketSha);
+  const ticket=JSON.parse(ticketBytes),currentBuild=await exactCurrentBuild();
+  assert.deepEqual(ticket.build,currentBuild,'A receiving build change requires independent compatibility outside this same-build automatic flow');
+  assert.deepEqual(ticket.obligations.receiptRoom,accessObligations.room.id);
+  assert.deepEqual(ticket.obligations.browserInteriorPortals,accessObligations.indoorBrowserPortals.map(p=>p.at));
+  assert.deepEqual(ticket.obligations.requireSupplementalStockNativeInterior,accessObligations.nativeInterior.map(({from,to,at})=>({from,to,at})));
+  const trustedReceipts=new Map([[prefabReceiptSha256,Buffer.from(unsignedReceipt)],...sites.map(site=>[hash(site),Buffer.from(JSON.stringify(site))])]);
+  const artifacts=new Map(Object.entries(references).map(([name,pin])=>[pin,name]));
+  const readArtifact=async pin=>trustedReceipts.get(pin)??(artifacts.has(pin)?input(artifacts.get(pin)):null);
+  const verifiedSlots=new Map(),deposits=[];
+  for(const [slotIndex,site] of sites.entries()){
+    const prefix='site-'+(slotIndex+1)+'/',nativeDeposit=await checked(prefix+'admission-native-deposit.json');
+    const observed=await checked(prefix+'admission-browser-observation.json');
+    assert.deepEqual(observed,{schema:'mythwrought.admission-browser-observation.v1',ticketSha256:ticketSha,slotIndex,
+      nativePairSha256:references[prefix+'pair.json'],reportSha256:references[prefix+'report.json'],
+      launchSha256:references[prefix+'launch.json'],authority:false});
+    const deposit=await recordAdmissionSiteDeposit({ticketBytes,expectedTicketSha256:ticketSha,slotIndex,
+      requestSha256:references[prefix+'request.json'],nativePairSha256:references[prefix+'pair.json'],
+      siteReceiptSha256:hash(site),readArtifact,nativeDeposit});
+    verifiedSlots.set(hash(site),JSON.stringify(ticket.siteSlots[slotIndex]));deposits.push(deposit);
+    await writeFile(join(out,'site'+(slotIndex+1)+'.admission-deposit.json'),JSON.stringify(deposit)+'\n',{flag:'wx'});
+  }
+  const {packet}=await openOriginalServiceProduction('assets/civilization/ordinary-desert-production',
+    {builderHead:pins.expectedBuilderHead,builderTree});
+  const existing=packet.admissions.find(x=>x.canonicalId===canonicalId);
+  const handoff=await assessAdmissionTicketHandoff({ticketBytes,expectedTicketSha256:ticketSha,entry,prefabReceiptSha256,
+    deposits,readArtifact,currentBuild,existing,
+    verifyAssertion:({receipt,check,reference,bytes})=>{
+      const checked=trustedReceipts.get(receipt.sha256);
+      return Boolean(checked)&&hash(JSON.parse(checked).evidence[check])===hash(reference)&&sha(bytes)===reference.artifactSha256;
+    },
+    verifyObligations:({site,slot})=>verifiedSlots.get(site.sha256)===JSON.stringify(slot)});
+  await writeFile(join(out,'admission-handoff.json'),JSON.stringify(handoff,null,2)+'\n',{flag:'wx'});
+  return handoff;
 }

@@ -12,8 +12,8 @@ const absent=path=>lstat(path).then(()=>false,e=>{if(e.code==='ENOENT')return tr
 const bufferLimit=8*1024*1024;
 
 /** Supervise one detached attempt, including module startup and artifact sealing. */
-export async function runSupervisedInitialPrestige(raw,{file=worker,onPhase}={}){
- const start=performance.now(),args=[...raw];
+export async function runSupervisedInitialPrestige(raw,{file=worker,onPhase,dispatchStart=performance.now()}={}){
+ const start=dispatchStart,args=[...raw];
  const cap=args[0]?.match(/^--deadline-ms=(\d+)$/);
  if(cap)args.shift();
  const budget=cap?Number(cap[1]):LOT_DEADLINE_MS;

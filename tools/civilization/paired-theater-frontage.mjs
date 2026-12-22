@@ -250,7 +250,33 @@ export function theaterFootprintMask(placement,center,radius,blockedXZ) {
     mask[(z-z0)*size+x-x0]===1};
 }
 
-export function surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bounds,metrics,lotBudget,roadBiomeAllowed,roadReservedAt,repairBearing,onFootingRefused}) {
+// Negative-only developer preflight. A missed bit is not proof of bearing, ownership or a road.
+export function pairedTheaterHardPreflight({placements,center,radius,reasonAt,exactOrigin,exactTurns,current=()=>true}){
+  const start=performance.now(), finish=(noRoom,turns,poses)=>({noRoom,turns,poses,ms:Math.round(performance.now()-start)});
+  if(typeof reasonAt!=='function'||!current()||!Number.isSafeInteger(radius)||radius<1||radius>48)return finish(false,0,0);
+  const hard=(x,z)=>['landmark','outside-region'].includes(reasonAt(x,z));
+  let turns=0,poses=0;
+  for(const p of placements){
+    const [turn]=p.orientations;
+    if(exactOrigin&&turn!==exactTurns)continue;
+    if(exactOrigin){
+      const [x,,z]=exactOrigin,[width,,depth]=p.dimensions,s=p.setbacks;
+      const {max:[w,d]}=settlementFootprintBounds({width,depth},{origin:[0,0,0],turns:turn});
+      if(Math.abs(x-center[0]+Math.floor(w/2))>radius||Math.abs(z-center[2]+Math.floor(d/2))>radius)return finish(false,0,0);
+      let blocked=false;
+      for(let b=z-s;b<z+d+s&&!blocked;b++)for(let a=x-s;a<x+w+s;a++)if(hard(a,b)){blocked=true;break;}
+      if(!blocked)return finish(false,turns+1,poses+1);
+      poses++;
+    }else{
+      const mask=theaterFootprintMask(p,center,radius,hard);
+      poses+=(2*radius+1)**2;
+      if(mask.remaining())return finish(false,turns+1,poses);
+    }
+    turns++;
+  }
+  return finish(turns>0&&current(),turns,poses);
+}
+ export function surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bounds,metrics,lotBudget,roadBiomeAllowed,roadReservedAt,repairBearing,onFootingRefused}) {
   const {placement,planBuildingPlacement,tradeApproach,supportApproach}=input;
   const {radius,maxColumns,maxChecks,targetScores,exactOrigin,exactTurns}=bounds;
   if(exactOrigin!==undefined)assert(Array.isArray(exactOrigin)&&exactOrigin.length===3&&exactOrigin.every(Number.isSafeInteger)&&

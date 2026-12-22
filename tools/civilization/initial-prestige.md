@@ -77,6 +77,42 @@ Use `-` as the output for the read-only preflight. The installed run walks the w
 
 The initial CLI supervises one detached lot attempt for at most 90 seconds, including startup, discovery, turns, grading and stock staging. On timeout it exits 124 with `site-timed-out` and the last observed phase; there is no final pair or summary to reuse. A completed attempt includes `supervisor-timing.json` next to its unchanged stock summary. Callers may request a shorter deadline with `--deadline-ms=N` before the other arguments. Do not put a hard process timeout around the supervisor itself. The site bank advances to its next distinct request; the installed test and owner writer have separate lifecycles.
 
+## Preflight passive receipts before native
+
+For the passive trial launcher, the exact source, declared room and required browser/interior stops, and supplied stock shell seal are checked before any detached world process. An unsupported receipt profile is not a placement failure. To explore geometry without claiming a ready handoff use the detached native CLI independently.
+
+For a normal passive workflow with both separately captured bound Village requests, compile one receipt intent:
+
+```powershell
+node tools/civilization/compile-passive-admission-ticket.mjs $builder $nativeReport $nativeReportSha $request1 $request1Sha $request2 $request2Sha '[]' $newTicket
+node tools/civilization/prepare-initial-prestige.mjs $request1 $request1Sha $newOutput --pending-intrinsic $builder $nativeReport $nativeReportSha --admission-ticket $newTicket $ticketSha 0
+```
+
+Use slot 1 for the independent second site. A ticket freezes passive intent, the source/contract, release, and exact planned site requests; it is not approval and contains no predicted fit, placement, road, or installed result. The live and final reviewer still require real native, physical route, normal Save, and offline proof. A deep paired entrance declares its supplemental stock-native interior proof separately from browser exterior access.
+
+### Normal ticket-bound passive launch
+
+For an eligible frozen Village greenhouse, use one already compiled ticket and a separately pinned trial plan. Launch each exact slot with the same ticket, plan, source geometry, and shell seal:
+
+```powershell
+node tools/civilization/run-passive-prestige-trial.mjs --bound $request $requestSha $trial $originalGz $sourceSha $seal $stopsJson --pending-intrinsic $builder $nativeReport $nativeReportSha --admission-ticket $ticket $ticketSha $slot --auto-handoff $plan $planSha
+```
+
+The plan uses schema `mythwrought.passive-ticket-trial-plan.v1` and fields `ticketSha256`, `trials` (two distinct directories in ticket-slot order), `builder`, `intrinsic`, `intrinsicSha256`, `prefabDirectory`, `evidenceDirectory`, and `draftDirectory`. Use fresh output directories; reserve the same plan and ticket for both prompts. An already authenticated prefab packet can instead supply its `prefabManifestSha256`. Normally the tool builds the unsigned original visual packet from slot 0's actual report and pixels after it finishes.
+
+After a stock native success, the CLI deposits the untouched pair before starting the browser. Real installed walking, Save, and cold reopen produce a separate observed browser record. A deep paired source additionally runs the stock grounded interior check against that exact saved pair; this is not browser movement. Missing or refused proof leaves the slot incomplete. Only once both slots are complete does stock unsigned qualification assess the pair. The stock draft's `admission-handoff.json` is a ready-for-review assessment only; the single immutable signal is `<draftDirectory>.admission-state/ready.json`, which pins that assessment. Nothing calls the catalog writer. Split builds remain held for separate compatibility review. The legacy discovery launcher remains available for exploratory or unsupported source profiles and does not emit ticket readiness.
+
+### Resume evidence assembly without replaying gameplay
+
+A resolved stock refusal is stored and its active lock is released. Inspect the named phase and retained attempt output, then choose a fresh attempt name without rerunning the browser. An interrupted process does **not** expire by time. The operator can recover only an exact reported lock token and only when the OS confirms that the assessor and every recorded stock child no longer exist.
+
+```powershell
+node tools/civilization/finish-bound-passive-trials.mjs --recover-lock $plan $planSha $ticket $ticketSha $reportedLockToken
+node tools/civilization/finish-bound-passive-trials.mjs --retry $plan $planSha $ticket $ticketSha retry1
+```
+
+`--recover-lock` is for crashes only, not ordinary refusals. Each retry uses fresh output directories with the attempt suffix. The ticket, plan, installed evidence, and any prior ready signal stay unchanged.
+
 ## Verify installed access
 
 Use Playwright and Chromium in a disposable local environment. Supply the current generated cache manifest SHA-256. The UI test serves only verified assets on ephemeral loopback, opens the exact pair via the isolated placement journal, and uses an initial test camera at the road. All measured travel uses stock player input. A worker or sale needs its own corresponding gameplay proof. This passive test cannot establish those functions.

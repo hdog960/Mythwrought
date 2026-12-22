@@ -124,8 +124,13 @@ export function theaterReservationIndex(base,site,placement,radius,world,release
   const owners=new Map(), claimed=claimedColumns(base,x-extent,z-extent,x+extent,z+extent,['desert','enchanted-forest'].includes(site.biome)?world:undefined,owners,released,site.biome==='enchanted-forest');
   if(!claimed)return null;
   const {regionX,regionZ}=settlementRegionAt(x,z);
-  const reasonAt=(a,b)=>owners.get(key(a,b)) ?? (!settlementRegionContains(regionX,regionZ,a,b) ? 'outside-region' :
-    settlementBiomeAt(a,b,base.seed)!==site.biome ? 'outside-biome' : null);
+  const reasons=new Map();
+  const reasonAt=(a,b)=>{
+    const k=key(a,b);
+    if(!reasons.has(k))reasons.set(k,owners.get(k) ?? (!settlementRegionContains(regionX,regionZ,a,b) ? 'outside-region' :
+      settlementBiomeAt(a,b,base.seed)!==site.biome ? 'outside-biome' : null));
+    return reasons.get(k);
+  };
   return {claimed,reasonAt,blockedXZ:(a,b)=>reasonAt(a,b)!==null};
 }
 
@@ -245,6 +250,13 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     const staticClaims=metrics.staticClaims={};
     if (!index) return refuse('unknown-district');
     claimed=index.claimed;
+    if(theater){
+      onPhase?.('paired-site-hard-footprint-preflight');
+      const {pairedTheaterHardPreflight}=await import('./paired-theater-frontage.mjs');
+      metrics.hardFootprintPreflight=pairedTheaterHardPreflight({placements:theater.placements??[contract],
+        center:site.center,radius,reasonAt:index.reasonAt,exactOrigin:bounds.exactOrigin,exactTurns:bounds.exactTurns,current});
+      if(metrics.hardFootprintPreflight.noRoom)return refuse('hard-footprint-no-room');
+    }
     const inspect=hits=>hits.length===1 ? inspectTemperateGrove(world,site,hits[0],reservedAt) :
       inspectTemperateGroveBatch(world,site,hits,reservedAt);
     let grove=contacts && inspect(contacts);
@@ -871,6 +883,7 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
     return forestProofs.has(k);
   });
   let hillChoice;
+  onPhase?.('paired-theater-stock-survey');
   let result=surveyPairedTheater({input:original,site,world:cleared,reservedAt,blockedXZ,bounds,metrics,lotBudget,roadBiomeAllowed,roadReservedAt,
     onFootingRefused:forest?(pose,contract)=>{hillChoice??={pose,contract};}:undefined,repairBearing:(x,z)=>planPrestigeBearingGap(world,site,x,z,{reservedAt,view:cleared})});
   let firstFailure;
