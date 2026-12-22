@@ -19,6 +19,20 @@ Use a UTF-8 JSON object with schema `prestige-sealed-review-v1`. Set `directory`
 * An original with two authored doors has `ordinary` site receipts with no Prestige digest. Both doors, both lanes, the rooms between them and the whole road must be on the installed walk, and `artifacts` also holds the second door's view. It always needs two independent sites. The one-site policy requires a single entrance.
 * Append `--existing` only to audit an already published row. Drift is reported, never reused as a fresh seal. This mode outputs no receiving or readback proposal. It cannot add an admission.
 
+## Hand a passive building to the writer
+
+For a passive public building in one Village or Town class, let the sealed index feed the stock writer. Nobody types catalog rows, receipts or build digests.
+
+```js
+const {buildIdentity,openPassiveCatalogHandoff}=await import('./tools/civilization/passive-catalog-handoff.mjs');
+const handoff=await openPassiveCatalogHandoff({indexFile,indexPin,siteReviews,verifySite});
+// Only the receiving owner, after independent review, invokes handoff.write(newFolderOutsideTheCheckout).
+```
+
+The state says what to do next. `format-only` lists each missing or misnamed field, such as `to.approvals` found as `approval`; correct it, and give the corrected bytes a new pin. `evidence-differs` carries the stock check's own reason and any site decisions; renaming fields cannot fix it. `not-eligible` means that the role or class has another route. Only `ready-for-owner-write` can write, and only a detached packet for the owner to review.
+
+In an owner review, use `buildIdentity(fullCommit)` for the `commit`, `seal` and `approvals` of `from` and `to`. To check an index without writing, run `node tools/civilization/passive-catalog-handoff.mjs INDEX.json INDEX_SHA256`.
+
 ## Detached owner handback
 
 Keep each site receipt, report, launcher, pair and manifest on its original digest. The index and

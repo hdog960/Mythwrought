@@ -417,7 +417,8 @@ export async function prepare({indexFile,indexPin,control=false,siteReviews,veri
   if(handback?.decisions.some(d=>d.state==='verified-unchanged')){
     result.handback=handback.decisions;
   }
-  return {plan,result,files,fixture,services,entry};
+  // The opened receipts go on to the writer, so the owner's script does not open or describe them again.
+  return {plan,result,files,fixture,services,entry,prefab,sites};
 }
 // Encode data only. No imports from evidence and no changes to other rows.
 export function serviceDraft(plan,fixture,services){
