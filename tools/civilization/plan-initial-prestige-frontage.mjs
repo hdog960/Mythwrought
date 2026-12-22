@@ -1,3 +1,4 @@
+import {discoverTemperateTheaterTreeContacts} from './nominate-temperate-theater-tree-contacts.mjs';
 import {planExactForestFillRetry} from './plan-exact-forest-fill-retry.mjs';
 import {createPrestigeLotBudget} from './prestige-lot-budget.mjs';
 import {planPrestigeBearingGap,prestigeBearingGapView,readPrestigeOpenDryGround,rederivePrestigeBearingGaps} from '../../src/civilization/prestige-bearing-gap.mjs';
@@ -221,15 +222,36 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   function inside(x,z) { return settlementRegionContains(regionX,regionZ,x,z) && settlementBiomeAt(x,z,seed) === site.biome; }
   if (theater) {
     // Explicit whole trees only. Their own claims are released; other trees and landmarks on the same columns stay.
-    const contacts=bounds.temperateTreeContacts, owner=([x,y,z])=>world.base.liveDistrictAt(x,z)?.trees?.filter(t=>
+    let contacts=bounds.temperateTreeContacts;
+    const owner=([x,y,z])=>world.base.liveDistrictAt(x,z)?.trees?.filter(t=>
       t.cells.some(([a,b,c])=>a===x&&b===y&&c===z)).map(t=>String(t.origin))??[];
     if (contacts!==undefined && (!Array.isArray(contacts) || !contacts.length ||
         !contacts.every(at=>Array.isArray(at) && at.length===3 && at.every(Number.isSafeInteger)))) return refuse('invalid-grove-contacts');
-    const index=theaterReservationIndex(world.base,site,contract,radius,world,new Set(contacts?.flatMap(owner))), staticClaims=metrics.staticClaims={};
+    let index=theaterReservationIndex(world.base,site,contract,radius,world,new Set(contacts?.flatMap(owner)));
+    const staticClaims=metrics.staticClaims={};
     if (!index) return refuse('unknown-district');
     claimed=index.claimed;
-    const grove=contacts && (contacts.length===1 ? inspectTemperateGrove(world,site,contacts[0],reservedAt) :
-      inspectTemperateGroveBatch(world,site,contacts,reservedAt));
+    const inspect=hits=>hits.length===1 ? inspectTemperateGrove(world,site,hits[0],reservedAt) :
+      inspectTemperateGroveBatch(world,site,hits,reservedAt);
+    let grove=contacts && inspect(contacts);
+    if(contacts===undefined && site.biome==='temperate' && site.classification==='village' && !bounds.exactOrigin){
+      const {theaterFootprintMask}=await import('./paired-theater-frontage.mjs');
+      let pending;
+      const nomination=discoverTemperateTheaterTreeContacts({placements:theater.placements??[contract],center:site.center,radius,
+        reasonAt:index.reasonAt,districtAt:(x,z)=>world.base.liveDistrictAt(x,z),footprintMask:theaterFootprintMask,
+        expired:()=>lotBudget.overallExpired(),authenticate(hits,roots){
+          if(!current()||lotBudget.overallExpired())return null;
+          const draft=theaterReservationIndex(world.base,site,contract,radius,world,new Set(roots));
+          if(!draft)return null;
+          const prior=claimed;claimed=draft.claimed;
+          try{const proof=inspect(hits);if(proof.ok&&current())pending={draft,proof};return proof;}
+          finally{claimed=prior;}
+        }});
+      if(nomination&&pending){
+          contacts=nomination.contacts;index=pending.draft;claimed=index.claimed;grove=pending.proof;
+          metrics.temperateTreeNomination={contacts:contacts.length,cells:grove.record.cells.length,pose:nomination.pose};
+      }
+    }
     if (grove && !grove.ok) return {...refuse(grove.reason),at:grove.at};
     // The survey asks once per column, so these are exact column counts by owner.
     const blockedXZ=(a,b)=>{ const why=index.reasonAt(a,b); if(why)staticClaims[why]=(staticClaims[why]??0)+1; return why!==null; };

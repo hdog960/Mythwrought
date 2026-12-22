@@ -1,3 +1,4 @@
+import {theaterPlacementChoices} from './nominate-temperate-theater-tree-contacts.mjs';
 // Developer-only ordinary plot path. No hillside, cohort, worker, installer or admission authority.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -260,7 +261,7 @@ export function surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bound
   // Only enumerate the ordered turns derived by the pinned Builder. The stock
   // survey sorts nearest translations first. Each actual terrain call still
   // receives a single-turn contract, never the enumeration view.
-  const choices=new Map((input.placements??[placement]).map(p=>[p.orientations[0],p]));
+  const choices=theaterPlacementChoices(input.placements??[placement]);
   const surveyContract=input.placements?{...placement,orientations:[...choices.keys()]}:placement;
   const masks=new Map(), outlets=new Map();
   const staticColumns=new Map();
@@ -270,7 +271,7 @@ export function surveyPairedTheater({input,site,world,reservedAt,blockedXZ,bound
     return staticColumns.get(k);
   }
   for(const [turns,p] of choices) {
-    masks.set(turns,theaterFootprintMask(p,site.center,radius,blockedXZ && blocked));
+    masks.set(turns,theaterFootprintMask({...p,orientations:[turns]},site.center,radius,blockedXZ && blocked));
     if(input.placements){
       const at=tradePlacementTransform(input.blueprint,{origin:[0,0,0],turns});
       const [a,,b]=at(p.entrances[0].at), [dx,dz]=directions[turns];
