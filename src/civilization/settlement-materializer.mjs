@@ -1,6 +1,7 @@
 import {rederiveOrdinaryTheaterHill} from './ordinary-theater-hill.mjs';
 import { generatedTreeClearanceView, planGeneratedTreeClearance } from './prestige-generated-trees.mjs';
 import { rederivePrestigeBearingGaps } from './prestige-bearing-gap.mjs';
+import { frostwardExactCityHillDimensions } from './frostward-temple.mjs';
 import { verifySnowCityServiceBearing } from './snow-city-service-bearing.mjs';
 import { MANUAL14_EXPANDED_MAX_ROWS } from '../builder-assets/manual14-expanded-documents.mjs';
 import { createManual14ExpandedBridge, createManual14SavedBridge, MANUAL14_MAX_CELLS,
@@ -500,10 +501,11 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
       terrainCandidates.push(planned);
     const institution = isOriginalInstitutionBlueprint(blueprint);
     if(snowCityBearing){
-      const dims=institution?blueprint.bounds:isOriginalModuleBlueprint(blueprint)?[blueprint.envelope.width,blueprint.envelope.height,blueprint.envelope.depth]:null;
       const shape=snowCityBearing.receipt?.shape;
       const expectedContract=catalog.get?.(plan.canonicalId)?.placement;
       const exactSource=Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(blueprint)))),v=>v.toString(16).padStart(2,'0')).join('');
+      const dims=institution?blueprint.bounds:isOriginalModuleBlueprint(blueprint)?
+        [blueprint.envelope.width,blueprint.envelope.height,blueprint.envelope.depth]:snowCityBearing.hill&&frostwardExactCityHillDimensions(blueprint,plan,exactSource);
       if(snowCityBearing.hill){
         const r=snowCityBearing.receipt, front=snowCityBearing.hill.front;
         const beforeBytes=snowCityBearing.before;
@@ -518,7 +520,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
         !shape||!dims||blueprint.biome!=='snow'||!expectedContract||expectedContract.sourceVersion!==plan.sourceVersion||!expectedContract.orientations.includes(plan.turns)||
         JSON.stringify(shape.origin)!==JSON.stringify([plan.origin[0],plan.origin[2]])||
         JSON.stringify(shape.dimensions)!==JSON.stringify(plan.turns%2?[dims[2],dims[0]]:[dims[0],dims[2]])||shape.setbacks!==expectedContract.setbacks)
-        throw new SettlementLayoutRefusal('Snow City bearing only supports the exact detached institution/module footprint');
+        throw new SettlementLayoutRefusal('Snow City bearing only supports the exact detached institution/module or reviewed Frostward footprint');
     }
     if (blueprint.type === 'city-wall') {
       const plot = originalWallPlot(blueprint, plan);

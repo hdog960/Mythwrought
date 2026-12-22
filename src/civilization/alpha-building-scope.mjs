@@ -29,6 +29,11 @@ export function alphaBuildingDisposition(canonicalId, sourceVersion) {
   }
   if (canonicalId==='r3:barracks:temperate:small:1') return sourceVersion==='678c25a5478f09d3cc9aca928446dd7abfc16c994febaf94dcf2f0b17c031813' &&
     frozenAlphaBuildingDisposition(canonicalId,'019c2b825a161a4fad2230606985c357606da7547188f540089176005ea41a7d')==='alpha' ? 'alpha' : undefined;
+  if (canonicalId === 'r2:temple:snow:large:01') {
+    return sourceVersion === '5104d3749e45968a911e8b803e0f43b76f0eef42f0ebfb30f6657cbbf6913949' &&
+      frozenAlphaBuildingDisposition(canonicalId, '174181f7d988ff97f83a8a7b60bb25f474b36eaa0a97f72dc59fc1f3b91809e0') === 'alpha' ?
+      'alpha' : undefined;
+  }
   if (canonicalId !== mirageId) return frozenAlphaBuildingDisposition(canonicalId, sourceVersion);
   return sourceVersion === revisedMirage && frozenAlphaBuildingDisposition(mirageId, priorMirage) === 'alpha'
     ? 'alpha' : undefined;

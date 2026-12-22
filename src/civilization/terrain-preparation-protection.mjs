@@ -59,6 +59,20 @@ function legacySourceAt(base, [x, y, z], action, allowOrdinaryCaveFill = false, 
         districtLandmarks.every(name=>!district[name]||Array.isArray(district[name].cells)&&
           !district[name].cells.some(here))) return null;
   }
+  // A Snow profile may hide a legacy district grove. The ground really is AIR,
+  // so its old named-free leaf/trunk record does not carry a fill reservation.
+  if (action === 'fill' && generated !== legacy && legacy === BLOCK.AIR &&
+      (generated === BLOCK.WOOD || generated === BLOCK.LEAVES) &&
+      settlementBiomeAt(x,z,base.seed) === 'snow' && base.naturalAndLandmarkBlock(x,y,z) === BLOCK.AIR &&
+      district.caveMaterialAt?.(x,y,z,legacy) === BLOCK.AIR &&
+      Array.isArray(district.trees)) {
+    const here=([a,b,c])=>a===x&&b===y&&c===z;
+    const owners=district.trees.filter(tree=>Array.isArray(tree.cells)&&tree.cells.some(here));
+    if (owners.length===1 && owners[0].cells.filter(here).length===1 &&
+        owners[0].cells.find(here)[3]===generated && isSuppressedForestGrove(base,district,owners[0]) &&
+        districtLandmarks.every(name=>!district[name] ||
+          Array.isArray(district[name].cells) && !district[name].cells.some(here))) return null;
+  }
   // Named source geometry can use the same numeric stone as the natural
   // baseline; a material equality check alone does not prove ownership.
   if (!districtSourceCells.has(district)) {

@@ -114,6 +114,10 @@ export async function openPendingPrestigeSources(builder,production) {
       const {singleTheaterContract}=await import('./paired-theater-frontage.mjs');
       const {createTradeFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');
       const {traceTradeNavigation}=await load('tools/building-pool/trace-trade-navigation.mjs');
+      if(blueprint.voxels.some(v=>v.material==='pack5:086'&&!v.physicalVariant)) {
+        const {prepareReviewedInactiveTheaterFixtures}=await import('../../src/civilization/original-trade-shop-fixtures.mjs');
+        await prepareReviewedInactiveTheaterFixtures(blueprint,sourceVersion);
+      }
       const {placement,targets,turnContracts,refusedTurns}=singleTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation);
       // Symbolic stage stairs do not declare a traversable upper route. Keep
       // the actual authored targets intact and expose the ambiguity to authors.

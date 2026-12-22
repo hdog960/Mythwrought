@@ -6,8 +6,16 @@ const supportDepth = 4;
 export function hasSingleTheaterEntrance(blueprint) {
   if (blueprint.category !== 'theater') return false;
   const doors = blueprint.openings.filter(o => o.type === 'entrance');
-  return doors.length === 1 && doors[0].doorSymbol === 'pack2:020' && doors[0].y === 2 &&
-    doors[0].z === 0 && doors[0].clearHeightCells >= 2;
+  if (doors.length !== 1) return false;
+  const [door] = doors;
+  if (door.doorSymbol !== 'pack2:020' || door.y !== 2 || door.clearHeightCells < 2) return false;
+  if (door.z === 0) return true;
+  // A two-cell exterior forecourt, not an authored floor or a relocated door.
+  if (door.z !== 2 || !Number.isSafeInteger(door.x) || door.x < 1 ||
+      door.x + 1 >= blueprint.extents?.x || !Array.isArray(blueprint.voxels)) return false;
+  const lane = v => v.x === door.x;
+  return blueprint.voxels.some(v => lane(v) && v.z === door.z && v.y === door.y - 1 && v.kind === 'floor') &&
+    !blueprint.voxels.some(v => lane(v) && v.z >= 0 && v.z < door.z);
 }
 
 // Only for sources without an archived fixture. The single-door road path must

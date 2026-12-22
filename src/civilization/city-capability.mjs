@@ -1,3 +1,4 @@
+import { frostwardTempleSource } from './frostward-temple.mjs';
 import { snowHospitalSource } from './avalanche-hospital.mjs';
 import { snowCivicHallSource } from './original-civic-hall.mjs';
 import { snowBlacksmithSource, snowBlacksmithSupportedSource } from './original-blacksmith-hearth.mjs';
@@ -63,9 +64,18 @@ const industry = [snowBlacksmithSource, snowBlacksmithSupportedSource].map(sourc
 // No service in stock yet.
 const market = [];
 
-// Religion
-// No service in stock yet.
-const religion = [];
+// Exact source only; discovery is self-service and does not register a temple worker.
+const religion = [{
+  canonicalId:frostwardTempleSource.canonicalId,sourceVersion:frostwardTempleSource.sourceVersion,turns:[0],
+  async inspect(...draft) {
+    const {inspectPlacedFrostwardTemple}=await import('./frostward-temple.mjs');
+    return inspectPlacedFrostwardTemple(...draft);
+  },
+  async open(...city) {
+    const {openFrostwardSelfService}=await import('./frostward-temple.mjs');
+    return openFrostwardSelfService(...city);
+  },
+}];
 
 // The Avalanche field hospital is optional and never stands in for another City role.
 const health = [{

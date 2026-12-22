@@ -28,8 +28,8 @@ const facing = ['north','east','south','west'];
 const directions = [[0,-1],[1,0],[0,1],[-1,0]];
 const sources = new WeakMap();
 
-// Conservative source screen for a recess. Use the pinned Builder's own edges
-// and targets. Each touched column must have a floor and two empty body cells.
+// Source trace starts at the authored sill, never at the unbuilt exterior apron.
+// Use the pinned Builder edges and targets; require floor and two clear body cells.
 // The real exterior bearing, open panels and two-way walk still require a mount.
 function checkRecess(blueprint, targets, traceTradeNavigation) {
   assert.equal(typeof traceTradeNavigation, 'function', 'missing Builder theater navigation check');
