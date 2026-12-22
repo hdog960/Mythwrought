@@ -12,7 +12,7 @@ import { physicalCellY, PHYSICAL_MAX_Y } from '../world-height.mjs';
 import { orientFoundationContact } from './settlement-foundation-centers.mjs';
 import { inSettlementSiteRegion, maxSettlementEntranceCuts, maxSettlementTerrainCutDepth,
   previewSettlementEntranceCuts } from './settlement-entrance-cuts.mjs';
-import { planPrestigeBearingGap, prestigeBearingGapView, planPrestigeAdjacentCaveFills } from './prestige-bearing-gap.mjs';
+import { planPrestigeBearingGap, prestigeBearingGapView, planPrestigeAdjacentCaveFills, inspectPrestigeCaveFoundationColumn } from './prestige-bearing-gap.mjs';
 
 import { settlementFootingContacts } from './settlement-footing-fills.mjs';
 import { maxSettlementFootprintCuts } from './settlement-footprint-cuts.mjs';
@@ -714,13 +714,21 @@ function prepareHillsideReceiverCore({ world, site, catalog, blueprint, canonica
   }
   if (approachFill?.some(fill => plan.foundation.some(footing => fill.x === footing.x && fill.z === footing.z &&
       fill.fromY < footing.toYExclusive && footing.fromY < fill.toYExclusive))) return fail('overlapping-approach-fill');
+  const caveFoundation=[];
   if (prestige) {
-    for (const { x: px, z: pz, fromY, toYExclusive } of plan.foundation) {
+    for (const foundation of plan.foundation) {
+      const { x:px,z:pz,fromY,toYExclusive }=foundation;
       for (let py = fromY; py < toYExclusive; py++) {
         const at = [px, py, pz];
         const check = grove ? grove.inspectFill(at) :
           inspectTerrainPreparationCell(world, at, 'fill', { reservedAt, knownEmptyOwners });
         if (!check.ok) {
+          if(!grove&&!pavedRoute&&!reviewedHillFooting&&!composedHillJointRoad&&!sharedYardEdge&&
+             check.reason==='district-feature'){
+            const proven=inspectPrestigeCaveFoundationColumn(world,site,foundation,
+              {reservedAt,knownEmptyOwners,maxDepth:contract.maxFoundationDepth});
+            if(proven){caveFoundation.push(proven);break;}
+          }
           const failure = record({ ...fail('protected-fill', at), protection: check.reason, observedAt: check.at }, 'fill', at);
           if (failure) return { ...fail('protected-fill', at), protection: check.reason };
         }
@@ -761,7 +769,7 @@ function prepareHillsideReceiverCore({ world, site, catalog, blueprint, canonica
     ...(grove && { ...(batch ? {temperateTreeContacts:structuredClone(hits)} : {temperateTreeAt:[...temperateTreeAt]}), treeBefore }),
     canonicalId, pose:structuredClone(pose), approach:structuredClone(approach), reservedAt, deferredRoad: structuredClone(deferredRoad), knownEmptyOwners:[...knownEmptyOwners], prestige, pavedRoute, approachFill:structuredClone(requestedApproachFill), sharedYardEdge, reviewedHillFooting, composedHillJointRoad, raisedBeforeSha256 },
     derivedApproachFill, recessLanding: JSON.stringify(recessLanding), mountedApproach: JSON.stringify([mountedApproach]), approachFill: JSON.stringify(candidate.approachFill), deferredRoad: structuredClone(deferredRoad),
-    plan: JSON.stringify(plan), cuts: JSON.stringify([...cuts.values()]), cutCaveFills:JSON.stringify(cutCaveFills), volume: JSON.stringify(volume),
+    plan: JSON.stringify(plan), cuts: JSON.stringify([...cuts.values()]), cutCaveFills:JSON.stringify(cutCaveFills), caveFoundation:JSON.stringify(caveFoundation), volume: JSON.stringify(volume),
     sharedYardEdge: JSON.stringify(sharedEdge), setback });
   return {ok:true,mode:'hillside',baseline,candidate,cutCells:cuts.size,cutColumns:depthByColumn.size,
     ...(sharedEdge.length && { sharedYardEdge: sharedEdge })};
@@ -770,7 +778,7 @@ function prepareHillsideReceiverCore({ world, site, catalog, blueprint, canonica
 /** Soft yard border of an issued Prestige candidate, from its own typed plan only (prestige-soft-border.mjs). */
 export function proveHillsideSoftBorder(candidate, world) {
   const proof = issued.get(candidate);
-  if (!proof?.inputs.prestige || proof.grove || proof.cave || JSON.parse(proof.cutCaveFills??"[]").length) return null;
+  if (!proof?.inputs.prestige || proof.grove || proof.cave || JSON.parse(proof.caveFoundation??"[]").length || JSON.parse(proof.cutCaveFills??"[]").length) return null;
   const { plan, approaches, approachFill } = candidate;
   const { min, max } = plan.bounds, s = proof.setback, entrance = plan.entrances[0];
   const [vx, vz] = vector[directions.indexOf(entrance.facing)];
@@ -793,6 +801,7 @@ export function readHillsideTerrainPlan(candidate) {
     ...(proof.grove && (proof.inputs.snowTreeContacts ? {snowTrees:JSON.parse(proof.grove)} : proof.inputs.mountainTreeContacts ? {mountainTrees:JSON.parse(proof.grove)} : proof.inputs.forestTreeContacts ? {forestTrees:JSON.parse(proof.grove)} : {temperateTree:JSON.parse(proof.grove)})),
     ...(proof.cave && {caveBearing:JSON.parse(proof.cave)}),
     foundation: JSON.parse(proof.plan).foundation,
+    ...(JSON.parse(proof.caveFoundation??"[]").length&&{caveFoundation:JSON.parse(proof.caveFoundation)}),
     ...(proof.derivedApproachFill && { derivedApproachFill: JSON.parse(proof.approachFill) }),
     ...(proof.recessLanding && { recessLanding: JSON.parse(proof.recessLanding) }),
   };
@@ -800,7 +809,7 @@ export function readHillsideTerrainPlan(candidate) {
 
 export function matchesHillsideGroveScope(candidate, site, singleDraft) {
   const proof = issued.get(candidate);
-  if (!proof?.grove && !proof?.cave && !JSON.parse(proof?.cutCaveFills??"[]").length) return true;
+  if (!proof?.grove && !proof?.cave && !JSON.parse(proof?.caveFoundation??"[]").length && !JSON.parse(proof?.cutCaveFills??"[]").length) return true;
   const owner = proof.inputs.site;
   return singleDraft && owner.id === site.id && owner.classification === site.classification &&
     owner.biome === site.biome && same(owner.center,site.center);
@@ -836,7 +845,7 @@ export function verifyMountedHillsideReceiver(candidate, world, hearth) {
 
 export function conflictsWithHillside(candidate, other) {
   const proof = issued.get(candidate);
-  if (!proof || proof.grove || proof.cave || JSON.parse(proof.cutCaveFills??"[]").length) return true;
+  if (!proof || proof.grove || proof.cave || JSON.parse(proof.caveFoundation??"[]").length || JSON.parse(proof.cutCaveFills??"[]").length) return true;
   const { min, max } = other.plan.bounds, bounds = candidate.plan.bounds;
   if (bounds.min[0] < max[0] && min[0] < bounds.max[0] &&
       bounds.min[2] < max[2] && min[2] < bounds.max[2]) return true;
@@ -857,6 +866,7 @@ export function applyHillsideReceiver(candidate, world, hillFootingStorage) {
       !same(fresh.candidate.plan, candidate.plan) || issued.get(fresh.candidate).cuts !== proof.cuts ||
       issued.get(fresh.candidate).grove !== proof.grove || issued.get(fresh.candidate).cave !== proof.cave ||
       issued.get(fresh.candidate).cutCaveFills !== proof.cutCaveFills ||
+      issued.get(fresh.candidate).caveFoundation !== proof.caveFoundation ||
       issued.get(fresh.candidate).mountedApproach !== proof.mountedApproach ||
       issued.get(fresh.candidate).volume !== proof.volume ||
       issued.get(fresh.candidate).approachFill !== proof.approachFill ||

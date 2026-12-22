@@ -119,6 +119,37 @@ export function planPrestigeAdjacentCaveFills(world,site,cuts,{reservedAt,knownE
   return [...fills.values()].sort((a,b)=>a.at[0]-b.at[0]||a.at[2]-b.at[2]||a.at[1]-b.at[1]);
 }
 
+// A sound exposed cave floor already bears the parcel, but ordinary footing
+// cannot raise it unless its exact native cave mouth is independently proved.
+// This returns evidence for the existing foundation cells, never extra edits.
+export function inspectPrestigeCaveFoundationColumn(world,site,column,{reservedAt,knownEmptyOwners=[],maxDepth}={}) {
+  const {x,z,fromY,toYExclusive}=column??{},base=world?.base??world;
+  const bottom=[x,fromY-1,z],mouth=[x,fromY,z];
+  if(![x,z,fromY,toYExclusive,maxDepth].every(Number.isSafeInteger)||typeof reservedAt!=='function'||
+    maxDepth<1||maxDepth>10||toYExclusive<=fromY||toYExclusive-fromY>maxDepth||
+    base?.generationProfile?.generator!=='mythwrought-world-ascension-v120'||base.authoredTerrain)return null;
+  const bearing=readSettlementPlotBearing(world,x,z,site.biome);
+  if(bearing?.topY!==bottom[1]||bearing.id!==BLOCK.STONE||reservedAt(...bottom)!==false)return null;
+  const district=base.liveDistrictAt(x,z);
+  if(!Array.isArray(district?.caves)||district.seed!==base.seed)return null;
+  const exact=(at,expected)=>{
+    const raw=baseBlock(...at,base.seed);
+    return solid(raw)&&raw!==expected&&base.legacyBlockAt(...at)===raw&&
+      district.caveMaterialAt?.(...at,raw)===expected&&district.get(...at,raw)===expected&&
+      base.naturalAndLandmarkBlock(...at)===expected&&world.get(...at)===expected;
+  };
+  if(!exact(bottom,BLOCK.STONE)||!exact(mouth,BLOCK.AIR))return null;
+  for(let a=x-1;a<=x+1;a++)for(let b=z-1;b<=z+1;b++)for(let y=Math.min(0,fromY-maxDepth-1);y<=PHYSICAL_MAX_Y;y++){
+    const mat=world.get(a,y,b);
+    if(!Number.isSafeInteger(mat)||mat===76||world.getPack2State?.(a,y,b)?.id===76)return null;
+  }
+  for(let y=fromY;y<toYExclusive;y++){
+    const at=[x,y,z],observed=inspectPrestigeOrdinaryCaveFill(world,at,{reservedAt,knownEmptyOwners});
+    if(!observed.ok||observed.material!==BLOCK.AIR)return null;
+  }
+  return {x,z,fromY,toYExclusive,floor:bottom};
+}
+
 // Re-derive selected dry gap fills against the untouched terrain. Packed cells
 // are evidence, not an authority: each whole column must match stock proof.
 export function rederivePrestigeBearingGaps(world,site,fills,{reservedAt,view=world}={}){
