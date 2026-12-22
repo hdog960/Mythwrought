@@ -147,6 +147,12 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       row.staffedJobEvidenceSha256=jobPins;
       row.functional="sha256:"+jobPins[0]+"#"+entry.canonicalId;
     }
+    if(entry.role==='barn-worker'){
+      const {verifyReviewedSnowBarn}=await import('./reviewed-snow-barn-job.mjs');
+      const jobPins=await verifyReviewedSnowBarn({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
+      row.staffedJobEvidenceSha256=jobPins;
+      row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
+    }
     if(entry.role==='residence'){
       const {reviewedResidentialCapacity}=await import('./reviewed-residential-capacity.mjs');
       row.residentCapacity=await reviewedResidentialCapacity({entry,prefab,sites,readArtifact:review.readResidentialArtifact});

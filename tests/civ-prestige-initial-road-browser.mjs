@@ -50,7 +50,7 @@ const original=JSON.parse(sourceFile.endsWith('.gz')?gunzipSync(raw):raw);
 assert.equal(hash(original),plan.original.sourceVersion);
 assert.equal(original.id,plan.original.canonicalId);
 assert.equal(plan.pose.turns,0);
-assert.ok(beaconMode ? original.category==='lighthouse' : ['house','greenhouse','theater','bathhouse'].includes(original.category));
+assert.ok(beaconMode ? original.category==='lighthouse' : (['house','greenhouse','theater','bathhouse'].includes(original.category) || original.category==='farm-barn' && original.id==='r1:farm-barn:snow:small:003'));
 const identity=describeProceduralSettlement({id:scope.site,biome:original.biome,classification:'village'});
 assert.ok(identity);
 const portals=original.portals.filter(p=>p.from==='outside'&&p.passable===true);
@@ -215,7 +215,7 @@ async function inspect(){
     const journal=await inspectCombinedVillagePlacement({indexedDB,identity:scope,isCurrent,includePaving:true});
     const image=readVillagePlacementSave(storage,scope.seed,{includePack3:true});
     const row=readOrdinarySettlementIndex(storage,scope.seed,scope.generator)?.sites.find(r=>r.scope.site===scope.site);
-    if(!row||!await verifyOrdinarySettlementLocation(indexedDB,row,isCurrent))throw Error('ordinary owner did not reopen');
+    if(!row||!await verifyOrdinarySettlementLocation(indexedDB,row,isCurrent,async()=>{const {openOrdinaryDesertProduction}=await import('/src/civilization/ordinary-desert-production.mjs');return (await openOrdinaryDesertProduction()).catalog}))throw Error('ordinary owner did not reopen: '+JSON.stringify({row,placement:journal.receipt,paving:journal.paving}));
     return {revisions:[journal.receipt?.revision,journal.paving?.revision,journal.revision],
       expected:[journal.placementSha256,journal.pavedStageSha256],name:row.name,roads:row.roads,
       blocks:road.map(({at})=>t.block(...at)),faults:t.gpuUploadFaults(),

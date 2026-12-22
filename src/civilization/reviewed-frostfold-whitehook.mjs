@@ -1,5 +1,6 @@
 import { consecutiveVillageRoadStages, openVillagePlacementStage, readVillageCohortPlacements,
   villagePlacementReceiptReference } from './placement-stage.mjs';
+import { settlementClassForSite } from './settlement-identity.mjs';
 import { VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
 
 const scope = Object.freeze({
@@ -62,3 +63,24 @@ export function matchesFrostfoldWhitehookReceipts({ scope: identity, placement, 
 export const frostfoldWhitehookPaversIntact = world =>
   pavers.every(cell => world.get(...cell) === VILLAGE_ROAD_PAVING_ID &&
     world.getPack2State?.(...cell)?.rotation === 0);
+
+const placementContractSha256 = 'b3242dcff9bcd89049534d3ff4bc696dfaa43a08c1c14b1c951f2c9811733b45';
+const localDoor = Object.freeze([24,1,2]);
+export async function approvesOrdinaryWhitehook(identity,plots,catalog) {
+ if(!identity||identity.site===scope.site||identity.generator!==scope.generator||settlementClassForSite(identity.site)!=='village')return false;
+ const copies=plots?.filter(plot=>plot.canonicalId===canonicalId)??[];
+ if(copies.length!==1||copies[0].sourceVersion!==sourceVersion||copies[0].turns!==0||plots.some(plot=>plot.canonicalId.split(':')[2]!=='snow'))return false;
+ const row=catalog?.get?.(canonicalId);
+ if(row?.canonicalId!==canonicalId||row.sourceVersion!==sourceVersion||row.category!=='farm-barn'||row.biome!=='snow'||!row.settlements?.includes('village')||!row.placement)return false;
+ const {settlementStageDigest}=await import('./combined-settlement-region.mjs');
+ return await settlementStageDigest(JSON.stringify(row.placement))===placementContractSha256;
+}
+export async function authorizeOrdinaryWhitehook(world,{scope:identity,placement,paving,placementSha256:placed,pavedStageSha256:paved},plots,catalog,recordedRoads){
+ if(!await approvesOrdinaryWhitehook(identity,plots,catalog))return false;
+ const road=villagePlacementReceiptReference(identity,paved,'road');
+ if(placed===paved||placement?.revision!==1||placement.claim!==identity.site||paving?.revision!==2||paving.claim!==identity.site+':road'||placement.request?.evidence!==villagePlacementReceiptReference(identity,placed)||paving.request?.evidence!==road||paving.outcome!==road)return false;
+ const {origin:at}=plots.find(plot=>plot.canonicalId===canonicalId);
+ const [x,y,z]=at.map((v,i)=>v+localDoor[i]);
+ const street=(Array.isArray(recordedRoads)?recordedRoads:[]).map(cell=>cell.split(',').map(Number)).filter(([a,b,c])=>c<z&&Math.abs(a-x)+Math.abs(c-z)<=12&&Math.abs(b+1-y)<=3);
+ return street.length>0&&street.every(cell=>world.get(...cell)===VILLAGE_ROAD_PAVING_ID&&world.getPack2State?.(...cell)?.rotation===0);
+}

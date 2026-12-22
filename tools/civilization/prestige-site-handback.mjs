@@ -163,6 +163,50 @@ function capturedReview(input,site,prefab,approvals,current,verifySite) {
   return {body};
 }
 
+// A staffed original must be installed before the final admission can activate its job.
+// Only the exact same original's private candidate-only append is eligible for this review.
+// All other runtime assets, prior rows, original bytes and the canonical owner must match.
+function candidateReview(input,site,prefab,approvals,current,verifySite) {
+  const body=JSON.parse(checked(input.bytes,input.expectedSha256,'candidate owner pin'));
+  const {from,to,owner,capture}=body;
+  need(body.schema==='prestige-owner-candidate-site-review-v1'&&body.site===site.sha256&&body.prefab===prefab.sha256,'candidate receipt identity');
+  need(head()===to.commit&&from.seal===site.scope.runtimeDependenciesSha256&&to.seal===current&&to.approvals===approvals,'candidate build identity');
+  same(JSON.parse(git('cat-file','blob',to.commit+':'+active)).active,owner,'candidate owner identity');
+  need(owner?.operator&&owner.session,'missing candidate owner');
+  same(git('rev-parse',from.commit+'^').toString().trim(),git('rev-parse',to.commit+'^').toString().trim(),'candidate not a detached sibling');
+  const a=snapshot(to),b=snapshot(from),{canonicalId:id,sourceVersion:v}=prefab.subject;
+  need(prefab.subject.role==='barn-worker'&&site.scope.servicePath==='ordinary'&&site.scope.biome==='snow'&&site.scope.classification==='village','candidate role scope');
+  const extra=(first,last,label)=>{need(last.length===first.length+1&&hash(last.slice(0,-1))===hash(first),'changed prior '+label);return last.at(-1)};
+  const row=extra(a.ledger.admissions,b.ledger.admissions,'approval');
+  same({...b.ledger,admissions:a.ledger.admissions,indexSha256:a.ledger.indexSha256},a.ledger,'candidate ledger metadata');
+  same([row.canonicalId,row.sourceVersion,row.settlements,hash(row.placement)],[id,v,['village'],prefab.subject.placementContractSha256],'candidate placement row');
+  need(!a.ledger.admissions.some(r=>r.canonicalId===id||r.sourceVersion===v),'candidate already admitted');
+  const source=extra(a.catalog.sources,b.catalog.sources,'source'),record=extra(a.catalog.geometry.records,b.catalog.geometry.records,'geometry');
+  same([source.canonicalId,source.version,record.canonicalId,record.version],[id,v,id,v],'candidate geometry identity');
+  same({...b.catalog,sources:a.catalog.sources,geometry:{...b.catalog.geometry,records:a.catalog.geometry.records}},a.catalog,'candidate catalog metadata');
+  same(b.pins.geometry,{...a.pins.geometry,[v]:'ordinary-desert-production/services'},'candidate geometry mapping');
+  const service=area+'services/'+v+'.json.gz',bytes=checked(gunzipSync(b.get(service)),v,'candidate payload');
+  same([JSON.parse(bytes).id,bytes.length],[id,record.bytes],'candidate source identity');
+  const decision=b.get(area+'decision.json'),d=JSON.parse(decision);
+  same([d.status,d.candidateVersions,d.priorProductionVersions,d.entries.length,d.entries[0].canonicalId,d.entries[0].sourceVersion,d.entries[0].role,row.receipts.approval],['pending-canonical-review',1,a.ledger.admissions.length,1,id,v,'barn-worker','sha256:'+sha(decision)+'#'+id],'candidate-only decision');
+  need(!Object.hasOwn(d,'newlyAdmitted'),'candidate decision claims admission');same(a.version,b.version,'candidate runtime version');
+  const data=[area+'catalog-pins.mjs',area+'catalog.json.gz',area+'production-approvals.json.gz',service,'sw-m5.js'];
+  const delta=[...new Set([...Object.keys(a.assets),...Object.keys(b.assets)])].filter(k=>a.assets[k]!==b.assets[k]);
+  same(delta.sort(),data.map(p=>'./'+p).sort(),'candidate shared runtime changed');
+  for(const k of delta){if(k!=='./'+service)checked(a.get(k.slice(2)),a.assets[k],k);checked(b.get(k.slice(2)),b.assets[k],k)}
+  const line='  "./'+service+'",\n',worker=b.get('sw-m5.js').toString();
+  need(worker.split(line).length===2,'candidate cache entry');same(worker.replace(line,''),a.get('sw-m5.js').toString(),'candidate worker code');
+  same(capture.pair,site.evidence.bearing.artifactSha256,'candidate capture pair');
+  for(const k of ['gameplay','settingsSave','offlineRecovery'])same(capture.report,site.evidence[k].artifactSha256,'candidate capture '+k);
+  need(digest(capture.launch)&&digest(capture.runner)&&digest(capture.job),'candidate capture evidence');
+  same(sha(b.get('tests/civ-prestige-initial-road-browser.mjs')),capture.runner,'candidate launcher');
+  same(sha(a.get('tests/civ-prestige-initial-road-browser.mjs')),capture.runner,'canonical launcher');
+  need(typeof verifySite==='function','candidate capture verifier missing');
+  const actual=verifySite({kind:'candidate-only-staffed',site,prefab,owner:structuredClone(owner),from:structuredClone(from),to:structuredClone(to),capture:structuredClone(capture)});
+  same(actual,{site:site.sha256,prefab:prefab.sha256,from:from.commit,to:to.commit,seal:from.seal,scope:site.scope,pair:capture.pair,report:capture.report,runner:capture.runner,launch:capture.launch,job:capture.job},'candidate captured review differs');
+  return {body};
+}
+
 const nonempty=x=>Array.isArray(x)&&x.length>0;
 const position=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite);
 function native(input,build,tree,s,checking) {
@@ -274,6 +318,10 @@ export function assessPrestigeHandback({sites,prefab,approvals,siteReviews,verif
     const checking=side=>field=>{step=side+'.'+field};
     try {
       const input=siteReviews?.get(site.sha256);
+      if(input&&JSON.parse(checked(input.bytes,input.expectedSha256,'owner pin')).schema==='prestige-owner-candidate-site-review-v1'){
+        const {body}=candidateReview(input,site,prefab,approvals,current,verifySite);
+        return {...d,from:body.from.commit,owner:body.owner,review:input.expectedSha256,state:'verified-unchanged'};
+      }
       if(input&&JSON.parse(checked(input.bytes,input.expectedSha256,'owner pin')).schema==='prestige-owner-captured-site-review-v1'){
         const {body}=capturedReview(input,site,prefab,approvals,current,verifySite);
         return {...d,from:body.from.commit,owner:body.owner,review:input.expectedSha256,state:'verified-unchanged'};

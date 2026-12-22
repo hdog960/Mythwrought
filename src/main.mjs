@@ -1399,7 +1399,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
                 ({catalog}=await readOrdinaryProduction());
                 wallGates=await openOrdinaryCityWallGates(ports,location,catalog,localStorage);
               }
-              const verified=await verifyOrdinarySettlementLocation(rawDatabase,location,current);
+              const verified=await verifyOrdinarySettlementLocation(rawDatabase,location,current,async()=>(await readOrdinaryProduction()).catalog);
               const owner=verified?await openOrdinarySettlement(ports,location.scope,{catalog,reviewedPopulation:population,roads:location.roads,
                 readCatalog:async()=>(await readOrdinaryProduction()).catalog}):null;
               const shelter=verified&&!owner?await openUnstaffedTownShelter(ports,location):null;
@@ -3861,7 +3861,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(!['stale-world','stale-survey','placement-status-unavailable'].includes(ready.state))ordinaryRefusals.add(id);
         return;
       }
-      const location=deferred?.location??await describeOrdinarySettlementLocation(ready,scope);
+      const location=deferred?.location??await describeOrdinarySettlementLocation(ready,scope,(await readOrdinaryProduction()).catalog);
       if(!location||!current()||!ready.survey.isCurrent()||nativeDimension||g2CreativeEnabled||!player.onGround)return;
       if(ready.survey.plots.some(({candidate:{plan:{bounds:{min,max}},entranceCuts=[]}})=>
           player.x>=min[0]-1&&player.x<=max[0]+1&&player.z>=min[2]-1&&player.z<=max[2]+1||
@@ -3896,7 +3896,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         villagePlayLease=nextLease;
         storageReadOnly=false;
         const previous=()=>world===active&&villagePlayLease===nextLease&&nextLease.isCurrent();
-        if(!await verifyOrdinarySettlementLocation(rawDatabase,location,previous)){
+        if(!await verifyOrdinarySettlementLocation(rawDatabase,location,previous,async()=>(await readOrdinaryProduction()).catalog)){
           if(failure)throw failure;
           if(loopback)canvas.dataset.ordinaryVillagePhase=result?.state??'placement-not-verified';
           ordinaryProbe=performance.now()+3000;
