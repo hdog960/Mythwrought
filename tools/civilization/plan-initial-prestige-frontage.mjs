@@ -1,4 +1,5 @@
 import {discoverTemperateTheaterTreeContacts} from './nominate-temperate-theater-tree-contacts.mjs';
+import {isGeneratedTreeCutRetryReason,planExactGeneratedTreeCutRetry} from './plan-exact-generated-tree-cut-retry.mjs';
 import {planExactForestFillRetry} from './plan-exact-forest-fill-retry.mjs';
 import {createPrestigeLotBudget} from './prestige-lot-budget.mjs';
 import {planPrestigeBearingGap,prestigeBearingGapView,readPrestigeOpenDryGround,rederivePrestigeBearingGaps} from '../../src/civilization/prestige-bearing-gap.mjs';
@@ -598,12 +599,12 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     let fit=receive();
     // Repair exact additional source cells discovered by the real receiver,
     // not just the canopy over sampled footing columns. Revalidate all cuts.
-    while(forestSurvey&&!fit.ok&&(fit.reason==='protected-cut'||!snowTree&&fit.reason==='protected-fill')&&Array.isArray(fit.at)&&
+    while(forestSurvey&&!fit.ok&&(isGeneratedTreeCutRetryReason(fit.reason)||!snowTree&&fit.reason==='protected-fill')&&Array.isArray(fit.at)&&
           !lotBudget.expired(lot)&&!lotBudget.overallExpired()){
       const at=fit.at;
       if(forestContacts.some(p=>p.join()===at.join()))break;
-      const next=[...forestContacts,at];
-      const corrected=fit.reason==='protected-fill'&&!mountainTree?planExactForestFillRetry(world,site,fit,forestContacts,reservedAt):planTrees(next);
+      const corrected=fit.reason==='protected-fill'&&!mountainTree?planExactForestFillRetry(world,site,fit,forestContacts,reservedAt):
+        fit.reason==='protected-fill'?planTrees([...forestContacts,at]):planExactGeneratedTreeCutRetry(fit,forestContacts,planTrees);
       if(!corrected.ok||!corrected.cells.some(c=>c.at.join()===at.join())){(fit.reason==='protected-fill'?(metrics.exactForestFillRefusals??=[]):(metrics.exactCutRefusals??=[])).push({at,contacts:forestContacts.length,reason:corrected.reason,sourceAt:corrected.at,material:world.get(...at)});break;}
       forestContacts.push(at);forestPlan=corrected;
       const count=fit.reason==='protected-fill'?'exactForestFillRepairs':'exactCutRepairs';
