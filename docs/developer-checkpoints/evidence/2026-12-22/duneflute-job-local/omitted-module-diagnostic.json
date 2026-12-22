@@ -1,0 +1,24 @@
+{
+  "refusal": "ECONNREFUSED",
+  "fromServiceWorker": true,
+  "faults": [
+    {
+      "url": "http://127.0.0.1:49758/src/civilization/prestige-generated-trees.mjs",
+      "failure": {
+        "errorText": "net::ERR_CONNECTION_REFUSED"
+      }
+    }
+  ],
+  "logs": [
+    "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "<meta name=\"apple-mobile-web-app-capable\" content=\"yes\"> is deprecated. Please include <meta name=\"mobile-web-app-capable\" content=\"yes\">",
+    "Error while trying to use the following icon from the Manifest: http://127.0.0.1:49758/assets/icon.svg (Download error or resource isn't a valid image)"
+  ],
+  "state": {
+    "status": "Preparing world…",
+    "game": false,
+    "cacheNames": [
+      "mythwrought-m5-shell-20261222-duneflute-qualification-private-a"
+    ]
+  }
+}

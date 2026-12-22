@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261222-alpha-kestrel-catalog-dev-a';
-const ASSET_RELEASE='20261222-alpha-kestrel-catalog-dev-a';
+const CACHE_NAME=CACHE_PREFIX+'20261222-alpha-duneflute-job-dev-a';
+const ASSET_RELEASE='20261222-alpha-duneflute-job-dev-a';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/coppermarket-shelter.json",
   "./src/veilreach/generation.mjs",
@@ -1071,6 +1071,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/avalanche-hospital-health.mjs",
   "./src/civilization/hearth-materializer.mjs",
   "./src/civilization/duneflute-citizen.mjs",
+  "./src/civilization/ordinary-duneflute-resident.mjs",
   "./src/civilization/duneflute-city-workday.mjs",
   "./src/civilization/seed180-citizens.mjs",
   "./src/civilization/frostmug-citizen.mjs",

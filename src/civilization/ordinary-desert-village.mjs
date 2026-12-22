@@ -138,6 +138,16 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
     const sameReviewedPopulation = reviewedPopulation?.site === scope.site &&
       reviewedPopulation.placementSha256 === placementSha256 && reviewedPopulation.pavedStageSha256 === pavedStageSha256;
     const hasShops = plots.some(plot => originalDesertShopWorkplaces.some(({ canonicalId }) => canonicalId === plot.canonicalId));
+    async function openCityPopulation() {
+      if(sameReviewedPopulation)return {citizens:await reviewedPopulation.residents,duneflute:null};
+      if(plots.some(plot=>plot.canonicalId==='r1:tavern:desert:large:002')) {
+        const {openOrdinaryDuneflutePublican}=await import('./ordinary-duneflute-resident.mjs');
+        const duneflute=await openOrdinaryDuneflutePublican(activePorts,receipts,
+          catalog??await Promise.resolve().then(readCatalog).catch(()=>null),roads);
+        if(duneflute)return {citizens:duneflute.citizens,duneflute};
+      }
+      return {citizens:await openOrdinaryVillageResidents(activePorts,receipts,biome),duneflute:null};
+    }
     async function openCityWorkplaces() {
       // The City bindings use the same bounded geometry reader.
       const library = hasLibrary ? await import('./original-library-service.mjs').then(({ openPlacedDesertLibrary }) =>
@@ -150,8 +160,8 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
         await openPlacedSunspireSchool(activePorts, receipts, catalog) : null;
       return { library, blacksmith, civic, sunspire };
     }
-    const [residents, school, produce, workplaces, auxiliary, shops, sunbarter] = await Promise.all([
-      sameReviewedPopulation ? reviewedPopulation.residents : openOrdinaryVillageResidents(activePorts, receipts, biome),
+    const [population, school, produce, workplaces, auxiliary, shops, sunbarter] = await Promise.all([
+      openCityPopulation(),
       import('./saffrongate-teacher.mjs').then(({ openOrdinarySaffrongateSchool }) => openOrdinarySaffrongateSchool(activePorts, receipts)),
       openCinnabarProduceMarket(activePorts, receipts),
       openCityWorkplaces(),
@@ -164,11 +174,11 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
     const trade = routeStockSettlementVenues([produce?.commerce, blacksmith?.commerce, ...auxiliary.grains,
       ...shops.map(({ commerce }) => commerce), ...sunbarter.map(({ commerce }) => commerce)].filter(Boolean));
     const workers = [produce?.citizen, library?.citizen, blacksmith?.citizen, civic?.citizen].filter(Boolean);
-    return Object.freeze({ site: scope.site, citizens: [...residents, ...(school?.citizens ?? []), ...(sunspire?.citizens ?? []), ...workers,
+    return Object.freeze({ site: scope.site, citizens: [...population.citizens, ...(school?.citizens ?? []), ...(sunspire?.citizens ?? []), ...workers,
       ...auxiliary.workplaces.map(({ citizen }) => citizen), ...shops.map(({ citizen }) => citizen),
       ...sunbarter.map(({ citizen }) => citizen)],
-      temple, schoolLesson: school?.lesson, libraryLesson: library?.lesson, civicLesson: civic?.lesson, blacksmith,
-      observe: () => temple?.read() ?? school?.lesson.observe() ?? sunspire?.observe() ?? library?.lesson.observe() ??
+      temple, duneflute:population.duneflute, schoolLesson: school?.lesson, libraryLesson: library?.lesson, civicLesson: civic?.lesson, blacksmith,
+      observe: () => temple?.read() ?? population.duneflute?.observe() ?? school?.lesson.observe() ?? sunspire?.observe() ?? library?.lesson.observe() ??
         civic?.lesson.observe() ?? blacksmith?.observe() ?? auxiliary.barn?.observe() ??
         shops.find(workplace => workplace.observe())?.observe() ??
         sunbarter[0]?.observe() ?? sunbarter[1]?.observe() ?? null, isCurrent,

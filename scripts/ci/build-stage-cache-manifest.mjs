@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 import {readFile,writeFile} from 'node:fs/promises';
-import {resolve} from 'node:path';
+import {resolve,posix} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
 const stagedPaths=[
@@ -35,6 +35,25 @@ async function includeProductionGeometry(root,worker,paths,updatePins){
   return [...paths.slice(0,index),...absent,...paths.slice(index)];
 }
 
+// Detect new runtime module edges that would otherwise make the game boot
+// online and hang on a cold install. Includes literal dynamic imports and
+// re-exports. Staging-only assets are listed separately but part of the seal.
+// Conservatively reject any unresolved literal relative source, never cache
+// it implicitly or silently rely on a network request after installation.
+export async function assertOfflineModuleClosure(root,paths){
+  const known=new Set(paths),missing=new Map();
+  const pattern=/\b(?:import\s+(?:[^;]*?\sfrom\s*)?|export\s+(?:[^;]*?\sfrom\s*)?|import\s*\(\s*)['"]((?:\.\.?\/)[^'"]+\.mjs)['"]/g;
+  await Promise.all(paths.filter(path=>path.startsWith('./src/')&&path.endsWith('.mjs')).map(async asset=>{
+    const bytes=await readFile(resolve(root,asset),'utf8');
+    for(const match of bytes.matchAll(pattern)){
+      const imported='./'+posix.normalize(posix.join(posix.dirname(asset),match[1]));
+      if(!known.has(imported)){
+        const refs=missing.get(imported)??new Set();refs.add(asset);missing.set(imported,refs);
+      }
+    }
+  }));
+  if(missing.size)throw Error('Missing offline runtime module(s): '+[...missing].sort(([a],[b])=>a.localeCompare(b)).map(([path,refs])=>path+' from '+[...refs].sort().join(', ')).join('; '));
+}
 export async function buildStageCacheManifest(root,{updatePins=false}={}) {
   const worker=await readFile(resolve(root,'sw-m5.js'),'utf8');
   const stage=await readFile(resolve(root,'sw-nonblock-stage.js'),'utf8');
@@ -49,6 +68,7 @@ export async function buildStageCacheManifest(root,{updatePins=false}={}) {
   const paths=[...publicPaths,...stagedPaths];
   if(!paths.length||new Set(paths).size!==paths.length||paths.some(path=>
       path.includes('..')||/[?#]/.test(path)))throw new Error('Stage shell paths invalid');
+  await assertOfflineModuleClosure(root,paths);
   const indexPath=resolve(root,'index.html');
   const index=await readFile(indexPath,'utf8');
   const imports=Object.fromEntries(paths.filter(path=>path.endsWith('.mjs'))

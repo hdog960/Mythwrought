@@ -14,7 +14,7 @@ import { observeGroundedService, matchesServiceFloor } from './grounded-service-
 import { villagePlacementReceiptReference } from './placement-stage.mjs';
 import { saffroncupStockTerms } from './saffroncup-stock-terms.mjs';
 import { saffroncupOriginal } from './saffroncup-town-identity.mjs';
-import { settlementRegionContains } from './site-discovery.mjs';
+import { settlementRegionContains,settlementBiomeAt,readSettlementPlotBearing } from './site-discovery.mjs';
 import { combinedVillagePlacementScope } from './service-placement.mjs';
 import { openStockSettlementCommerce } from './stock-settlement-commerce.mjs';
 import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
@@ -74,7 +74,7 @@ function roadGraph(world, roads, scope) {
   return graph;
 }
 
-function roadCourse(graph, entrances, destinations) {
+function roadCourse(graph, entrances, destinations, bridge) {
   const queue = entrances.map(entry => entry.node);
   const previous = new Map(entrances.map((entry) => [entry.node.id, { entry }]));
   const end = new Map(destinations.map(entry => [entry.node.id, entry]));
@@ -87,7 +87,7 @@ function roadCourse(graph, entrances, destinations) {
       while (current) {
         nodes.push(current);
         const prior = previous.get(current.id);
-        if (prior.entry) return { nodes: nodes.reverse(), first: prior.entry.path, last: destination.path };
+        if (prior.entry) return { nodes: nodes.reverse(), first: prior.entry.path, last: destination.path, bridges: previous };
         current = prior.node;
       }
     }
@@ -98,13 +98,33 @@ function roadCourse(graph, entrances, destinations) {
       previous.set(next.id, { node });
       queue.push(next);
     }
+    // A stock street may retain a single natural tread at a corner. Only
+    // admit that connector if its real forward and reverse movement succeeds.
+    // Independently verified adjacent roads can share one retained natural
+    // endpoint instead of laying a paver over it. Bridge exactly that single
+    // cardinal tread, never arbitrary gaps in an otherwise disconnected street.
+    if(bridge)for(const [dx,dz] of cardinal){
+      const middle=[x+dx,z+dz],next=graph.get(columnKey(x+2*dx,z+2*dz));
+      if(!next||previous.has(next.id)||graph.has(columnKey(...middle)))continue;
+      const path=bridge(node,next,middle);
+      if(!path)continue;
+      previous.set(next.id,{node,path});queue.push(next);
+    }
+    if(bridge)for(const dx of [-1,1])for(const dz of [-1,1]){
+      const next=graph.get(columnKey(x+dx,z+dz));
+      if(!next||previous.has(next.id)||graph.has(columnKey(x+dx,z))||graph.has(columnKey(x,z+dz)))continue;
+      const path=bridge(node,next);
+      if(!path)continue;
+      previous.set(next.id,{node,path});
+      queue.push(next);
+    }
   }
   return null;
 }
 
 // Keep the native authored approach offset through an existing narrow stair.
 // The local navigator centers grid nodes, which cannot certify this doorway.
-function walkApron(query, path) {
+function walkApron(query, path, onRefusal) {
   const actor = { position: [...path[0]], species, velocity: [0, 0, 0], grounded: true };
   for (const point of path.slice(1)) {
     let arrived = false;
@@ -120,12 +140,12 @@ function walkApron(query, path) {
       moveBody(query, actor, remaining < .06 ? [0, 0] : [dx / remaining, dz / remaining], 1 / 60,
         { mode: 'walk', pace: Math.min(.8, remaining * 4) });
     }
-    if (!arrived) return false;
+    if (!arrived) { onRefusal?.({target:point,actual:actor.position,grounded:actor.grounded}); return false; }
   }
   return true;
 }
 
-function existingApron(query, inside, road) {
+function existingApron(query, inside, road, onRefusal) {
   const [x, , z] = inside, [rx, , rz] = road;
   for (const axes of [[2, 0], [0, 2]]) {
     let current = [...inside];
@@ -136,7 +156,7 @@ function existingApron(query, inside, road) {
         const next = [...current];
         next[axis] += Math.sign(target - current[axis]) * Math.min(1, Math.abs(target - current[axis]));
         const support = supportedPosition(query, next[0], next[2], current[1] + 1.12, current[1] - 1.18, species.body);
-        if (!support || query.environment(support).hazard) break;
+        if (!support || query.environment(support).hazard) { onRefusal?.({reason:"apron-support",axis,at:next,prior:current}); break; }
         path.push(support);
         current = support;
       }
@@ -144,8 +164,8 @@ function existingApron(query, inside, road) {
     if (Math.hypot(current[0] - rx, current[2] - rz) < .001 &&
         Math.abs(current[1] - road[1]) < .025) {
       path[path.length - 1] = road;
-      if (walkApron(query, path) && walkApron(query, path.toReversed())) return path;
-    }
+      if (walkApron(query, path, detail=>onRefusal?.({reason:"apron-forward",...detail})) && walkApron(query, path.toReversed(), detail=>onRefusal?.({reason:"apron-reverse",...detail}))) return path;
+    } else onRefusal?.({reason:"apron-endpoint",current,road});
   }
   return null;
 }
@@ -156,6 +176,12 @@ export function inspectOrdinarySaffroncup(world, scope, plots, catalog, homes, r
   if (!plot || scope.generator !== WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR) return refuse('source-or-generator');
   const ledgerAt = positioned(plot.origin, ledger), publicAt = positioned(plot.origin, standing);
   if (!mountedLedger(world, ledgerAt) || !matchesServiceFloor(world, publicAt, BLOCK.STONE)) return refuse('ledger-or-public-floor', { ledgerAt, publicAt });
+  const room = interior.map(point => positioned(plot.origin, point));
+  return inspectResidentStreet(world, scope, homes, roads, { ledgerAt, publicAt, room, refuse });
+}
+
+// Shared mounted street planner. Only the detached City adapter requests a north threshold.
+export function inspectResidentStreet(world, scope, homes, roads, { ledgerAt, publicAt, room, refuse, north = false, diagnostics }) {
   const graph = roadGraph(world, roads, scope);
   if (!graph.size) return refuse('no-native-road-cells');
   const query = createWorldQuery(createM7MobCollisionReader(world), {
@@ -181,10 +207,16 @@ export function inspectOrdinarySaffroncup(world, scope, plots, catalog, homes, r
       const route = findRoute(query, species, from, to, { quota: 96, radius: 9 });
       const reverse = findRoute(query, species, to, from, { quota: 96, radius: 9 });
       if (route.status === 'complete' && reverse.status === 'complete') return [{ node, path: route.nodes }];
-      const apron = existingApron(query, point, road);
+      const apron = existingApron(query, point, road, intoRoad?detail=>diagnostics?.({road:node.at,...detail}):null);
       return apron ? [{ node, path: (intoRoad ? apron : apron.toReversed()).slice(1) }] : [];
     });
-  const room = interior.map(point => positioned(plot.origin, point));
+  if (north) {
+    const [x, y, z] = room[0];
+    const outside = supportedPosition(query, x, z - 1, y + 1.12, y - 1.18, species.body) ??
+      supportedPosition(query, x, z - 1, y, y - 1.18, species.body);
+    if (!outside || !dryGround(outside)) return refuse('north-threshold');
+    room = [outside, ...room];
+  }
   if (!room.every(dryGround)) return refuse('interior-grounding', { first: room.find(point => !dryGround(point)) });
   const destinations = connectors(room[0], false);
   if (!destinations.length) return refuse('frontage-road', { frontage: room[0], roadCells: graph.size });
@@ -198,17 +230,27 @@ export function inspectOrdinarySaffroncup(world, scope, plots, catalog, homes, r
     // Several residents can share a door. Check each mounted entrance once
     // so a nearer house with many bedrooms cannot hide a connected house.
     const entrance = home.route[0], key = entrance.join(',');
-    if (!accessByEntrance.has(key))
-      accessByEntrance.set(key, roadCourse(graph, connectors(entrance, true), destinations));
+    if (!accessByEntrance.has(key)) { const from=connectors(entrance,true); diagnostics?.({reason:"graph-endpoints",home:home.id,from:from.map(row=>row.node.at),to:destinations.map(row=>row.node.at)}); accessByEntrance.set(key,roadCourse(graph,from,destinations,north?(a,b,middle)=>{
+      if(middle){const [x,z]=middle,[,,,rx,rz]=scope.site.split(':').map(Number),biome=settlementBiomeAt(a.at[0],a.at[2],world.seed);
+        if(!settlementRegionContains(rx,rz,x,z)||settlementBiomeAt(x,z,world.seed)!==biome)return null;
+        const bearing=readSettlementPlotBearing(world,x,z,biome);
+        if(!bearing||bearing.water||world.base?.edits?.has([x,bearing.topY,z].join(','))||
+          world.base?.naturalAndLandmarkBlock?.(x,bearing.topY,z)!==bearing.id)return null;
+      }
+      const path=existingApron(query,pose(a),pose(b));
+      return path&&(!middle||path.some(([x,,z])=>Math.floor(x)===middle[0]&&Math.floor(z)===middle[1]))?path:null;
+    }:null)); }
     const result = accessByEntrance.get(key);
-    if (!result) continue;
-    const road = result.nodes.map(pose);
+    if (!result) { diagnostics?.({reason:"no-connected-home-road",home:home.id,entrance}); continue; }
+    const road = result.nodes.flatMap((node,index)=>index===0?[pose(node)]:(result.bridges.get(node.id)?.path?.slice(1)??[pose(node)]));
     const course = [...home.route.toReversed(), ...result.first, ...road.slice(1), ...result.last, ...room.slice(1)]
       .filter((point, index, values) => index === 0 || !samePoint(point, values[index - 1]));
+    // Grid connectivity alone cannot certify stair transitions or the offset door.
+    const traversable = () => walkApron(query, course, detail=>diagnostics?.({reason:"forward-walk",...detail})) && walkApron(query, course.toReversed(), detail=>diagnostics?.({reason:"reverse-walk",...detail}));
     const pavers = result.nodes.map(node => node.at);
     const isGrounded = () => mountedLedger(world, ledgerAt) && pavers.every(at => world.get(...at) === VILLAGE_ROAD_PAVING_ID) &&
-      course.every(dryGround) && dryGround(center);
-    if (isGrounded()) return { home, course, publicAt, isGrounded };
+      course.every(dryGround) && dryGround(center) && (!north || traversable());
+    if (isGrounded()) return { home, course, publicAt, isGrounded }; diagnostics?.({reason:"route-refused",home:home.id,ledger:mountedLedger(world,ledgerAt),road:pavers.every(at=>world.get(...at)===VILLAGE_ROAD_PAVING_ID),firstBad:course.find(p=>!dryGround(p)),stops:course.length});
   }
   return refuse('resident-road', { homes: ranked.length, destinations: destinations.length });
 }
