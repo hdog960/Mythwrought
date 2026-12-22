@@ -175,7 +175,7 @@ export async function rankResidentialTurns(world,site,contracts,bounds) {
 }
 
 export async function planInitialPrestigeFrontage({ world, storage, site, catalog, source, beforeSha256,
-  siteSha256, buildHearthsDoorSuccessor, bounds, pendingTheater, cityFirstRoad=false, lotBudget=createPrestigeLotBudget() } = {}) {
+  siteSha256, buildHearthsDoorSuccessor, bounds, pendingTheater, cityFirstRoad=false, stageVillageHill=false, lotBudget=createPrestigeLotBudget() } = {}) {
   const { radius, maxColumns, targetScores, maxChecks } = bounds ?? {};
   const metrics = { poses:0, columns:0, bearingRequests:0, supported:0, scored:0, checks:0, waterColumns:0, refusals:{} };
   const refuse = state => ({ ok:false, state, metrics });
@@ -757,6 +757,17 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       if (outcome.ok) {
         const hillPreview=outcome.proposal;
         row.proposalSha256=hash(hillPreview);if(hillPreview.detour)row.detour=hillPreview.detour.kind;
+        if (stageVillageHill && site.classification==='village' && !hillPreview.snowCover) {
+          const {stageInitialPrestigeHill}=await import('./stage-initial-prestige-hill.mjs');
+          const stage=await stageInitialPrestigeHill({world,storage,site,catalog,preview:hillPreview,buildHearthsDoorSuccessor});
+          if(!stable())return refuse('stale-frontage');
+          if(stage.ok && !lotBudget.overallExpired() && !lotBudget.expired(lot))
+            return {ok:true,state:stage.state,metrics,planSha256:stage.planSha256,hill:stage.hill,hillPreview,
+              pair:{scope:stage.scope,proposal:stage.proposal,planBytes:stage.planBytes,placement:stage.placement,paving:stage.paving}};
+          const mountRefusals=brush.mountRefusals??=[];
+          mountRefusals.push({pose,state:stage.state,detail:stage.detail});
+          continue;
+        }
         return {...refuse('hill-proposal-needs-independent-review'),hillPreview};
       }
       Object.assign(row,outcome);

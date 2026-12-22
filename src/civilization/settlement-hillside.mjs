@@ -1,4 +1,4 @@
-import {matchesComposedHillJointRoad} from './prestige-hill-composed.mjs';
+import {matchesComposedHillJointRoad,readComposedHillJointRoadBearing,isInitialHillJointRoad} from './prestige-hill-composed.mjs';
 import { bindReviewedHillFooting, isReviewedHillFooting } from './reviewed-hill-footing.mjs';
 import { derivePrestigeFirstExteriorFooting, deriveRetainedTwoTread, deriveInitialTwoTread, retainedFirstTreadLane } from './settlement-first-exterior-footing.mjs';
 import { hasExactPrestigeApproachFill, projectPrestigeApproachFill } from './prestige-approach-fill.mjs';
@@ -341,6 +341,8 @@ function prepareHillsideReceiverCore({ world, site, catalog, blueprint, canonica
     for (const { at } of Array.isArray(deferredRoad?.cells) ? deferredRoad.cells.filter(cell => tuple(cell?.at)) : []) {
       if (reservedAt(...at) !== false || settlementCellProtected(world, ...at)) continue; // stock road refusal
       const protection = pavingProtection(world, at);
+      if (protection==='unknown-natural-occupancy' && isInitialHillJointRoad(composedHillJointRoad) &&
+          readComposedHillJointRoadBearing(composedHillJointRoad,world,at[0],at[2],site.biome)?.topY===at[1]) continue;
       if (!protection) continue;
       const failure = record({ ...fail('protected-paving', at), protection, observedAt: at }, 'paving', at);
       if (failure) return failure;

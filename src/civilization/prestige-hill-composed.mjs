@@ -5,10 +5,10 @@ import {createMobSourceRevision} from '../mobs/source-edit-epoch.mjs';
 import {readVillagePlacementSave} from './placement-save-repair.mjs';
 import {openVillagePlacementStage} from './placement-stage.mjs';
 import {inspectTerrainPreparationCell} from './terrain-preparation-protection.mjs';
-import {settlementCellProtected,readSettlementPlotBearing} from './site-discovery.mjs';
-import {inspectWalkableSettlementEntrance} from './village-connection.mjs';
+import {settlementCellProtected,readSettlementPlotBearing,discoverProceduralSettlementSite} from './site-discovery.mjs';
+import {inspectWalkableSettlementEntrance,verifyPavedVillageConnections} from './village-connection.mjs';
 import {planPrestigeHillBrush} from './prestige-hill-brush.mjs';
-import {reviewedHillFootingStamp,isReviewedHillFooting} from './reviewed-hill-footing.mjs';
+import {reviewedHillFootingStamp,isReviewedHillFooting,readReviewedRaisedHill} from './reviewed-hill-footing.mjs';
 import {planPrestigeHillRoute} from './prestige-hill-route.mjs';
 
 const jointRoads=new WeakMap();
@@ -53,6 +53,53 @@ export function readComposedHillJointRoadBearing(token,world,x,z,biome){
   return b?.topY===top&&b.id===p.additions.get(key([x,top,z]))&&p.current()?b:null;
  }catch{return null;}
 }
+// The first road ends at an untouched natural bearing, not a claimed retained street.
+// Stock rebuilds paving in a separate native draft after the original has been mounted.
+export async function openInitialHillJointRoad({originalWorld,originalStorage,raised,raisedStorage,site,original,pose,
+  footing,approach,road,reservedAt}={}) {
+  try {
+    const scope=scopeOf(originalWorld,site), before=readVillagePlacementSave(originalStorage,scope.seed,{includePack3:true}),
+      after=readVillagePlacementSave(raisedStorage,scope.seed,{includePack3:true});
+    const proof=readReviewedRaisedHill(footing,{scope,original,pose,before,raised:after});
+    const [rx,rz]=site.id.split(':').slice(-2).map(Number);
+    if(!proof||site.classification!=='village'||!same(site,discoverProceduralSettlementSite(originalWorld,rx,rz))||
+       originalWorld.base.edits.size||originalWorld.edits.size||originalWorld.pack2Snapshot().cells.length||
+       !['pack2','manual14','pack5','pack3'].every(k=>before[k].every(v=>v===null))||
+       before.base[0]!==bytes(originalWorld.save())||after.base[0]!==bytes(raised.save())||
+       !Array.isArray(approach)||approach.length<3||approach.length>5||road?.retainedLanding!==undefined||
+       !Array.isArray(road?.route)||road.route.length<3||road.route.length>9||
+       !same(approach.at(-1),road.route[0])||!Array.isArray(road.cells)||!road.cells.length||
+       !verifyPavedVillageConnections(raised,[road.route]).ok)return null;
+    const [x,feet,z]=road.route.at(-1), natural=readSettlementPlotBearing(originalWorld,x,z,site.biome);
+    if(!natural||natural.water||natural.topY!==feet-1||reservedAt(x,feet-1,z)!==false||
+       [feet-2,feet-1,feet,feet+1].some(y=>raised.get(x,y,z)!==originalWorld.get(x,y,z)||
+         originalWorld.getPack2State(x,y,z)!==null))return null;
+    const additions=new Map(), pavers=new Map();
+    for(const [i,cell] of road.cells.entries()){
+      const point=road.route[i+1], at=[point[0],point[1]-1,point[2]];
+      if(!same(cell.at,at)||!Number.isSafeInteger(cell.prior)||cell.state?.id!==71||
+         reservedAt(...at)!==false||raised.get(...at)!==cell.prior||raised.getPack2State(...at)!==null)return null;
+      for(let y=at[1]-2;y<=at[1]+2;y++){
+        const local=[at[0],y,at[2]], id=proof.additions.get(worldKey(...local));
+        if(id!==undefined)additions.set(key(local),id);
+      }
+      if(proof.additions.has(worldKey(...at)))pavers.set(key([at[0],at[2]]),at[1]);
+    }
+    if(road.cells.length!==road.route.length-2)return null;
+    const epoch=createMobSourceRevision(originalWorld), tick=epoch();
+    const port=()=>readVillagePlacementSave(originalStorage,scope.seed,{includePack3:true});
+    const current=()=>epoch()===tick&&same(before,port())&&before.base[0]===bytes(originalWorld.save());
+    const raisedBeforeSha256=await sha(bytes(after));
+    if(!current())return null;
+    const token=Object.freeze({});
+    jointRoads.set(token,{stamp:proof.stamp,scope,original:structuredClone(original),pose:structuredClone(pose),
+      approach:structuredClone(approach),road:structuredClone(road),raisedBeforeSha256,current,originalWorld,
+      composed:raised,additions,biome:site.biome,pavers,initial:true});
+    return token;
+  }catch{return null;}
+}
+export const isInitialHillJointRoad = token=>jointRoads.get(token)?.initial===true;
+
 const constructionReads=['manual14Layer','manual14Collision','pack3Runtime','pack5Layer','pack5Collision','stagedNonblockCollision'];
 
 const protectedReasons=new Set(['reserved','generated-cave','authored-cave','underworld-route','district-feature',

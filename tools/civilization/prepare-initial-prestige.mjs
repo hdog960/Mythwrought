@@ -212,7 +212,7 @@ const initialCatalog = pendingTheater ? null : mode ? await pendingSource() : ar
 world??=reopen();
 mountSettlementConstruction(world, storage, { includePack3: true, allowCompactPack1: true });
 const plan=async(subject,catalog,lotBudget)=>planInitialPrestigeFrontage({world, storage, site, siteSha256, source:subject, catalog,
-  beforeSha256, bounds, pendingTheater, lotBudget,
+  beforeSha256, bounds, pendingTheater, lotBudget, stageVillageHill:!pendingTheater,
   buildHearthsDoorSuccessor(blueprint) {
     assert.equal(sha(JSON.stringify(blueprint)), subject.sourceVersion);
     if (lighthouse) {

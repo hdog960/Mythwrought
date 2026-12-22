@@ -22,6 +22,13 @@ import { orientPrestigeContract } from './prestige-turn.mjs';
 const protectedReasons=new Set(['reserved','generated-cave','authored-cave','underworld-route','district-feature',
   'legacy-landmark','settlement-protection','saved-edit','pack2-cell','pack2-state','authored-terrain','manual14-cell',
   'pack3-cell','pack5-cell','manual14-bearing','pack5-bearing','dungeon-construction']);
+const initialHillReviews=new WeakMap();
+export function readInitialHillReview(proposal,world,storageBefore) {
+  const record=initialHillReviews.get(proposal);
+  return record?.world===world&&record.current()&&same(record.before,storageBefore)&&
+    JSON.stringify(proposal)===record.bytes?{current:record.current,reservedAt:record.reservedAt,
+      inputApproach:JSON.parse(record.approachBytes)}:null;
+}
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const fail=(reason,at,detail)=>({ok:false,reason,at,detail});
 const key=at=>at.join(',');
@@ -185,11 +192,14 @@ export function previewInitialHill({world,site,source,contract,catalog,blueprint
     {plan:{entrances:[entrance]},approaches:[approach]},entrance);
   if(!walk?.forward.ok||!walk.reverse.ok)return fail('hill-entrance-refused',approach);
   if(!current())return fail('stale-hill');
-  return {ok:true,proposal:{kind:'initial-prestige-hill-preview-v1',scope,source,pose,brush,snowCover:cover?.record,recessLanding,
+  const proposal={kind:'initial-prestige-hill-preview-v1',scope,source,pose,brush,snowCover:cover?.record,recessLanding,
     approach,road:{route,cells:road.cells},walk,checkedContacts:contract.foundations.length,
     ...(detour&&{detour:{kind:detour.stockRoute?'stock-hill-route':'natural-road',padCells:detour.edge,
       outlet:{kind:'natural-outlet',at:detour.outlet},beyond:detour.beyond}}),
-    grantsAuthority:false,mounted:false}};
+    grantsAuthority:false,mounted:false};
+  initialHillReviews.set(proposal,{world,current,before:structuredClone(before),bytes:JSON.stringify(proposal),
+    approachBytes:JSON.stringify(inputApproach),reservedAt:blocked});
+  return {ok:true,proposal};
 
   function followLane() {
     const path=[];

@@ -115,3 +115,11 @@ export async function confirmReviewedHillFootingRaised({proof,world,storage,expe
 export const isReviewedHillFooting = proof => typeof issued.get(proof)?.raisedBytes==='string';
 
 export const reviewedHillFootingStamp = proof => issued.get(proof)?.stampSha256;
+
+// First-road binding may read the exact typed stamp, never from proposal rows.
+export function readReviewedRaisedHill(proof,{scope,original,pose,before,raised}={}) {
+  const p=issued.get(proof);
+  if(!p?.raisedBytes||!same(p.scope,scope)||!same(p.original,original)||!same(p.pose,pose)||
+    !same(p.before,before)||p.raisedBytes!==json(raised))return null;
+  return {stamp:p.stampSha256, additions:new Map(p.all)};
+}
