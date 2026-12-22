@@ -1,0 +1,736 @@
+diff --git a/tests/civ-prestige-initial-road-browser.mjs b/tests/civ-prestige-initial-road-browser.mjs
+index 94b106b..b2a1276 100644
+--- a/tests/civ-prestige-initial-road-browser.mjs
++++ b/tests/civ-prestige-initial-road-browser.mjs
+@@ -19,9 +19,9 @@ import {startColdCustody,retireSavedTab} from './helpers/civ-prestige-cold-custo
+ import {walkStockStopBatch,aimStockVoxel} from './helpers/aetherwilds-stock-walk.mjs';
+ 
+ const [file,pairPin,sourceFile,manifestPin,out,extraStops='[]',mode,builder,intrinsic,intrinsicPin,...unknown]=process.argv.slice(2);
+-const beaconMode=mode==='--lighthouse';
+-assert(mode===undefined || (beaconMode && builder && intrinsic && /^[a-f0-9]{64}$/.test(intrinsicPin)),
+-  'Lighthouse requires --lighthouse BUILDER REPORT REPORT_SHA256 after ground stops. Use output - for read-only preflight.');
++const beaconMode=mode==='--lighthouse',connectorMode=mode==='--kestrel-connector';
++assert(mode===undefined || ((beaconMode||connectorMode) && builder && intrinsic && /^[a-f0-9]{64}$/.test(intrinsicPin)),
++  'Use --lighthouse BUILDER REPORT REPORT_SHA256 or --kestrel-connector capture ENVELOPE ENVELOPE_SHA256 after ground stops. Use output - for read-only preflight.');
+ assert.ok(out && !unknown.length,'PAIR PAIR_SHA256 ORIGINAL_JSON_OR_GZ MANIFEST_SHA256 FRESH_OUTPUT [INTERIOR_STOPS]');
+ const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+ const hash=x=>sha(JSON.stringify(x));
+@@ -43,8 +43,10 @@ assert.deepEqual(R.plots,P.plots);
+ assert.deepEqual(R.road,plan.road.cells);
+ assert.ok(R.road.length && !P.extension && !R.extension);
+ assert.deepEqual(Object.keys(P.before).sort(),['base','manual14','pack2','pack3','pack5','profile']);
+-assert.deepEqual(JSON.parse(P.before.base[0]).edits,[]);
+-for(const k of ['manual14','pack2','pack3','pack5'])assert.ok(P.before[k].every(v=>v===null));
++if(!connectorMode){
++  assert.deepEqual(JSON.parse(P.before.base[0]).edits,[]);
++  for(const k of ['manual14','pack2','pack3','pack5'])assert.ok(P.before[k].every(v=>v===null));
++}
+ const raw=await readFile(sourceFile);
+ const original=JSON.parse(sourceFile.endsWith('.gz')?gunzipSync(raw):raw);
+ assert.equal(hash(original),plan.original.sourceVersion);
+@@ -96,6 +98,16 @@ assert.equal(plan.approaches.length,1);
+ const lane=plan.approaches[0];
+ assert.deepEqual(lane.at(-1),plan.road.route[0]);
+ assert.deepEqual([lane[0][0],lane[0][2]],[threshold.at[0],threshold.at[2]-1]);
++let bridge,connector,previous;
++if(connectorMode){
++  bridge=await import('../tools/civilization/kestrel-connector.mjs');
++  assert.equal(builder,'capture');
++  connector=bridge.readConnector(intrinsic,intrinsicPin,original,pairPin,manifestPin);
++  assert.deepEqual(JSON.parse(extraStops),connector.localStops);
++  assert.equal(sha(placement),connector.binding.native[0]);
++  assert.equal(sha(paving),connector.binding.native[1]);
++  previous=await bridge.checkOccupiedPredecessor(connector);
++}
+ const mounted=await inspectSavedVillageStage(paving,world=>{
+   assert.ok(verifyPavedVillageConnections(world,[plan.road.route]).ok);
+   const walk=inspectWalkableSettlementEntrance(world,{plan:{entrances:[threshold]},approaches:[lane]},threshold);
+@@ -104,10 +116,10 @@ const mounted=await inspectSavedVillageStage(paving,world=>{
+     const feet=world.get(x,y-1,z)===71?pavedRoadPosition(world,x,y,z).feet:y;
+     return [x+.5,feet,z+.5];
+   });
+-  return {walk,road,...(beacon && {beacon:beacon.check(world)})};
++  return {walk,road,...(connector && {retained:bridge.checkOccupiedFinal(world,connector,previous)}),...(beacon && {beacon:beacon.check(world)})};
+ },{allowCompactPack1:true});
+ const entrance=mounted.walk.course.map(({x,feet,z})=>[x+.5,feet,z+.5]);
+-const route=mounted.road.concat(entrance);
++const route=connector ? mounted.retained.walk.course.slice(1).map(({x,feet,z})=>[x+.5,feet,z+.5]) : mounted.road.concat(entrance);
+ const interior=JSON.parse(extraStops);
+ assert.ok(Array.isArray(interior)&&interior.length<=32);
+ for(const point of interior){
+@@ -134,13 +146,23 @@ const report={scope,identity,plot:P.plots[0],expected,pairPin,manifestPin,releas
+   beforeSha256:plan.beforeSha256,expectedBanks:banks(R.staged),mounted,route,errors:[],elapsed:{},
+   settlementApproval:false,catalogApproval:false};
+ if(beacon)report.beacon=beacon;
++if(connector){
++  report.connector=connector.binding;
++  report.previous=previous;
++  assert(route.length<=64);
++  bridge.checkConnectorRoute(connector,report);
++}
+ if(out==='-'){
+-  assert(beaconMode);
++  assert(beaconMode||connectorMode);
+   // Flush preflight evidence before exiting, ahead of profile or journal creation.
+   const data=JSON.stringify({...report,readOnly:true,installed:false,setupMs:performance.now()-started},null,2);
+   await new Promise((ok,no)=>process.stdout.write(data+'\n',err=>err?no(err):ok()));
+   process.exit(0);
+ }
++if(connectorMode){
++  assert(process.platform==='win32'&&process.env.PRESTIGE_NATIVE_GPU==='1','Windows native GPU capture only');
++  assert.equal(process.env.KESTREL_DISPOSABLE_CAPTURE,connector.binding.pin,'explicit disposable run required');
++}
+ await mkdir(out);
+ const profile=resolve(out,'profile');
+ const progress=async phase=>{
+@@ -174,6 +196,7 @@ async function launch(label){
+   context=await chromium.launchPersistentContext(profile,{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,
+     headless:true,viewport:{width:932,height:430},isMobile:true,hasTouch:true,
+     args:nativeGpu ? ['--enable-gpu','--disable-crash-reporter'] : ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-crash-reporter']});
++  if(connector)assert(context.pages().length===1&&context.pages()[0].url()==='about:blank','one blank startup tab required');
+   page=context.pages()[0]??await context.newPage();
+   page.on('pageerror',e=>report.errors.push(e.message));
+   page.on('crash',()=>report.errors.push('renderer crashed'));
+@@ -185,6 +208,12 @@ async function boot(){
+   await context.setOffline(true);
+   const response=await page.goto(origin+'/?alpha-preview',{waitUntil:'domcontentloaded'});
+   assert.ok(response.fromServiceWorker());
++  if(connector){
++    const observed={offline:await page.evaluate(()=>navigator.onLine===false),status:response.status(),
++      worker:response.fromServiceWorker(),url:response.url()};
++    (report.documents??=[]).push(observed);
++    assert(observed.offline&&observed.status===200&&observed.url===origin+'/?alpha-preview');
++  }
+   assert.equal(sha(await response.body()),assets['./']);
+   await page.waitForFunction(s=>{
+     const t=window.__mythwroughtTest,p=t?.fourBiomeProfile();
+@@ -197,11 +226,12 @@ async function boot(){
+       return info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : 'unknown';
+     });
+     (report.renderers??=[]).push(gpu);
++    if(connector)assert(/NVIDIA|GeForce|Radeon|AMD|Intel/i.test(gpu)&&!/SwiftShader|llvmpipe|WARP|basic render|software/i.test(gpu),'native GPU unconfirmed '+gpu);
+   }
+   if(await page.locator('#closeHelp').isVisible())await page.locator('#closeHelp').tap();
+ }
+ async function inspect(){
+-  const result=await page.evaluate(async ({scope,road,features})=>{
++  const result=await page.evaluate(async ({scope,road,features,reference,portal,fixture,passage})=>{
+     const [{inspectCombinedVillagePlacement},{mountainV8Storage},{readVillagePlacementSave},
+       {settlementStageDigest:sha},{readOrdinarySettlementIndex,verifyOrdinarySettlementLocation}]=await Promise.all([
+       import('/src/civilization/service-placement.mjs'),import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'),
+@@ -214,15 +244,49 @@ async function inspect(){
+     };
+     const journal=await inspectCombinedVillagePlacement({indexedDB,identity:scope,isCurrent,includePaving:true});
+     const image=readVillagePlacementSave(storage,scope.seed,{includePack3:true});
+-    const row=readOrdinarySettlementIndex(storage,scope.seed,scope.generator)?.sites.find(r=>r.scope.site===scope.site);
++    const rows=readOrdinarySettlementIndex(storage,scope.seed,scope.generator)?.sites;
++    if(reference&&(!journal.ok||rows?.length!==1))throw Error('unexpected journal or index');
++    const row=rows?.find(r=>r.scope.site===scope.site);
+     if(!row||!await verifyOrdinarySettlementLocation(indexedDB,row,isCurrent))throw Error('ordinary owner did not reopen');
+-    return {revisions:[journal.receipt?.revision,journal.paving?.revision,journal.revision],
++    let extension,openPortal,ownerFacts,house,opened;
++    if(reference){
++      const {readCombinedVillagePlacementReceipt}=await import('/src/civilization/service-placement.mjs');
++      const {readVillageExtensionPlacements,readVillageCohortPlacements}=await import('/src/civilization/placement-stage.mjs');
++      const replay=await readCombinedVillagePlacementReceipt({indexedDB,reference,isCurrent});
++      if(!replay?.ok||!replay.replayed)throw Error('extension missing on replay');
++      const {receipt:r}=replay;
++      const pavers=new Map(JSON.parse(image.pack2[0]).cells.map(a=>[a.slice(0,3).join(),a]));
++      const base=new Map(JSON.parse(image.base[0]).edits.map(a=>[a.slice(0,3).join(),a[3]]));
++      const body=[portal,[portal[0],portal[1]+1,portal[2]]];
++      const sampleAt=fixture.slice(0,3),live=t.pack5Block(...sampleAt);
++      const sample=JSON.parse(image.pack5[0]).entries.find(a=>a.slice(0,3).join()===sampleAt.join());
++      openPortal={portal,body:body.map(at=>({at,id:t.block(...at)})),
++        outsideDoor:body.map(at=>pavers.get(at.join())).filter(Boolean),sample,
++        liveSample:live&&{symbolicId:live.symbolicId,variant:live.variant}};
++      const profile=t.fourBiomeProfile();
++      opened={profile:{seed:profile.seed,generator:profile.generator},site:row.scope};
++      house={entrance:openPortal.outsideDoor.map(r=>r[3]),openPortal:{portal,fixture:sample,
++        footing:passage.map(([x,feet,z])=>[x,feet-1,z,t.block(x,feet-1,z)])}};
++      ownerFacts=road.map(({at})=>({at,base:base.get(at.join()),cell:pavers.get(at.join()),live:t.block(...at)}));
++      extension={replayed:replay.replayed,revision:r.revision,expectedRevision:r.request.expectedRevision,
++        reference:r.request.evidence,outcomeSha256:await sha(r.outcome),plots:readVillageExtensionPlacements(reference,r.outcome),
++        base:readVillageCohortPlacements(journal.receipt.request.evidence,journal.receipt.outcome),
++        indexed:[row.placementSha256,row.pavedStageSha256],ownerRows:road.every(({at,state})=>
++          base.get(at.join())===0&&JSON.stringify(pavers.get(at.join()))===JSON.stringify([...at,state.id,state]))};
++    }
++    return {...(extension&&{extension,openPortal,ownerFacts,house,opened}),revisions:[journal.receipt?.revision,journal.paving?.revision,journal.revision],
+       expected:[journal.placementSha256,journal.pavedStageSha256],name:row.name,roads:row.roads,
+       blocks:road.map(({at})=>t.block(...at)),faults:t.gpuUploadFaults(),
+       features:features.map(f=>({...f,id:t.block(...f.at)})),
+       banks:Object.fromEntries(await Promise.all(Object.entries(image).map(async([k,v])=>[k,await sha(JSON.stringify(v))])))};
+-  },{scope,road:R.road,features});
+-  assert.deepEqual(result,{revisions:[1,2,2],expected,name:identity.name,roads:R.road.map(c=>c.at.join(',')),
++  },{scope,road:connector?.roads??R.road,features,reference:connector?.reference,
++    portal:connector?.binding.threshold,fixture:connector?.fixture,passage:previous?.portalImage.passage});
++  if(connector){
++    (report.rawReads??=[]).push(result);
++    bridge.checkConnectorReadback(connector,result,identity.name,features);
++    assert.deepEqual(result.house.openPortal.footing,previous.portalImage.footing);
++  }
++  else assert.deepEqual(result,{revisions:[1,2,2],expected,name:identity.name,roads:R.road.map(c=>c.at.join(',')),
+     blocks:R.road.map(()=>71),features,faults:[],banks:report.expectedBanks});
+   return result;
+ }
+@@ -242,7 +306,11 @@ try{
+   },release);
+   assert.equal(report.worker.release,release);
+   assert.equal(report.worker.count,Object.keys(assets).length-2);
+-  assert.ok(await recoverScopedSettlementFixture(page,{identity:scope,placement,paving,expected,name:identity.name}));
++  if(connector){
++    assert(await page.evaluate(async()=>localStorage.length===0&&(await indexedDB.databases()).length===0),'nonempty target');
++    const {installOccupiedConnector}=await import('./helpers/civ-kestrel-connector.mjs');
++    report.install=await installOccupiedConnector(page,connector,identity.name);
++  }else assert.ok(await recoverScopedSettlementFixture(page,{identity:scope,placement,paving,expected,name:identity.name}));
+   await progress('mounted');
+   await boot();
+   report.before=await inspect();
+@@ -295,6 +363,7 @@ try{
+     return sha(bytes);
+   }
+   report.front=await takeExterior('front','front.png');
++  if(connector)await progress('exterior');
+   // A large original can span more owners than the renderer keeps at once.
+   // Observe only the existing grounded walk. Never move the player for this.
+   const allKeys=[...new Set(original.placements.map(row=>physicalRegionAt(...globalAt(row.at)).key))].sort();
+@@ -332,7 +401,8 @@ try{
+         report.bed=await page.evaluate(at=>window.__mythwroughtTest.pack5Block(...at),at);
+         assert.equal(report.bed?.symbolicId,bed.asset);
+         await aimStockVoxel(page,at);
+-      }else if(beacon) await aimStockVoxel(page,beacon.crystal);
++      }else if(connector) await aimStockVoxel(page,features.find(f=>f.purpose==='dry-prickly-pear-display').at);
++      else if(beacon) await aimStockVoxel(page,beacon.crystal);
+       else if(display) await aimStockVoxel(page,display.at);
+       else await aimStockVoxel(page,globalAt([Math.floor(original.footprint.width/2),1,Math.floor(original.footprint.depth/2)]));
+       await page.waitForTimeout(500);
+@@ -350,6 +420,7 @@ try{
+   await page.getByText('World edits verified and saved',{exact:true}).waitFor();
+   report.settingsSave='World edits verified and saved';
+   report.saved=await inspect();
++  if(connector)assert.deepEqual(report.saved,report.before);
+   await retireSavedTab(page,origin);
+   await context.close();context=null;
+   await custody.closed('warm');
+@@ -363,7 +434,17 @@ try{
+   assert.deepEqual(report.cold,report.saved);
+   await context.close();context=null;
+   await custody.closed('cold');
++  if(connector){
++    const {readDocumentHistory}=await import('./helpers/civ-prestige-cold-custody.mjs');
++    report.documentHistory=await readDocumentHistory(profile,report.browserCustody);
++  }
+   assert.deepEqual(report.errors,[]);
++  if(connector){
++    const observations=await bridge.reviewCapture(connector,report);
++    for(const [k,row] of Object.entries(observations))await writeFile(resolve(out,k+'.json'),JSON.stringify(row),{flag:'wx'});
++    await writeFile(resolve(out,'extension.json'),connector.record,{flag:'wx'});
++    report.connectorChecks={observed:true,approved:false,siteCredit:false};
++  }
+   report.ok=true;
+   await progress('cold');
+ }catch(e){
+diff --git a/tests/helpers/civ-kestrel-connector.mjs b/tests/helpers/civ-kestrel-connector.mjs
+new file mode 100644
+index 0000000..fd3ebe0
+--- /dev/null
++++ b/tests/helpers/civ-kestrel-connector.mjs
+@@ -0,0 +1,47 @@
++// One isolated, fresh profile. Never re-index the connector as a second settlement.
++import assert from 'node:assert/strict';
++import {recoverScopedSettlementFixture} from './civ-reviewed-offline-stage.mjs';
++import {checkConnectorInstall} from '../../tools/civilization/kestrel-connector.mjs';
++
++export async function installOccupiedConnector(page,c,name){
++  const {scope,prior,record,reference,predecessor,old}=c;
++  assert(await recoverScopedSettlementFixture(page,{identity:scope,placement:prior.placement,
++    paving:prior.paving,expected:predecessor,name}));
++  const result=await page.evaluate(async({scope,record,reference,predecessor,name,oldRoad})=>{
++    const [{mountainV8Storage},{inspectCombinedVillagePlacement,placeCombinedReviewedExtension},
++      {readVillagePlacementSave},{openVillagePlacementStage,readVillageCohortPlacements,villagePlacementReceiptReference},
++      {readOrdinarySettlementIndex,verifyOrdinarySettlementLocation},{settlementStageDigest:sha}]=await Promise.all([
++        import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'),import('/src/civilization/service-placement.mjs'),
++        import('/src/civilization/placement-save-repair.mjs'),import('/src/civilization/placement-stage.mjs'),
++        import('/src/civilization/ordinary-settlement-index.mjs'),import('/src/civilization/combined-settlement-region.mjs')]);
++    const storage=mountainV8Storage(localStorage);
++    const current=s=>s?.site===scope.site&&s.seed===scope.seed&&s.generator===scope.generator;
++    const {stage}=openVillagePlacementStage(record,scope);
++    const snapshot=()=>readVillagePlacementSave(storage,scope.seed,{includePack3:true});
++    const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
++    const digest=async image=>Object.fromEntries(await Promise.all(Object.entries(image).map(async([k,v])=>[k,await sha(JSON.stringify(v))])));
++    const before=snapshot();
++    const journal=await inspectCombinedVillagePlacement({indexedDB,identity:scope,isCurrent:current,includePaving:true});
++    const index=()=>readOrdinarySettlementIndex(storage,scope.seed,scope.generator)?.sites;
++    const rows=index(),row=rows?.[0];
++    const base=journal.receipt?.request.evidence,road=journal.paving?.request.evidence;
++    if(!journal.ok||!stage?.extension||!equal(before,stage.before)||!equal([journal.receipt?.revision,journal.paving?.revision,journal.revision],[1,2,2])||
++      base!==villagePlacementReceiptReference(scope,predecessor[0])||road!==villagePlacementReceiptReference(scope,predecessor[1],'road')||
++      !equal(readVillageCohortPlacements(base,journal.receipt.outcome),stage.plots.slice(0,-1))||
++      rows?.length!==1||row.name!==name||!current(row.scope)||!equal(row.roads,oldRoad)||
++      !await verifyOrdinarySettlementLocation(indexedDB,row,current)||
++      reference!==villagePlacementReceiptReference(scope,await sha(record),'extension',stage.extension))
++      throw Error('occupied owner mismatch before extension');
++    const result=await placeCombinedReviewedExtension({storage:localStorage,indexedDB,scope,record,
++      placementReference:base,pavingReference:road,extensionReference:reference,
++      verifyWriteAuthority:s=>current(s)&&s.isolated===true});
++    const after=snapshot();
++    if(!result.ok||result.state!=='finalized'||result.receipt?.request.evidence!==reference||!equal(after,stage.staged)||!equal(rows,index()))
++      throw Error('extension commit or readback failed '+result.state);
++    return {state:result.state,revisions:[journal.receipt.revision,journal.paving.revision,result.receipt.revision],
++      predecessor:[journal.placementSha256,journal.pavedStageSha256],reference:result.receipt.request.evidence,
++      outcomeSha256:await sha(result.receipt.outcome),before:await digest(before),after:await digest(after),index:row.roads};
++  },{scope,record,reference,predecessor,name,oldRoad:old.road.map(r=>r.at.join())});
++  checkConnectorInstall(c,result);
++  return result;
++}
+diff --git a/tools/civilization/kestrel-connector.mjs b/tools/civilization/kestrel-connector.mjs
+new file mode 100644
+index 0000000..af802ec
+--- /dev/null
++++ b/tools/civilization/kestrel-connector.mjs
+@@ -0,0 +1,339 @@
++// Detached installation evidence only. Never replaces either native pair or the index.
++import {inspectConnectorPortalImage} from './retained-open-portal.mjs';
++import {checkInstalledObservations} from './installed-retained-road-review.mjs';
++import {waterImmersion,stepPlayer} from '../../src/physics.mjs';
++import assert from 'node:assert/strict';
++import {createHash} from 'node:crypto';
++import {readFileSync as read} from 'node:fs';
++import {join,dirname} from 'node:path';
++import {gunzipSync} from 'node:zlib';
++import {BLOCK,collides} from '../../src/voxel.mjs';
++import {resolveHearthCell} from '../../src/civilization/hearth-materializer.mjs';
++import {consecutiveVillageRoadStages,openVillagePlacementStage,encodeVillagePlacementStage,
++  villagePlacementReceiptReference,villageExtensionPlacementOutcome,readVillageExtensionPlacements} from '../../src/civilization/placement-stage.mjs';
++import {prepareVillageRoad,VILLAGE_ROAD_PAVING_ID as cobble} from '../../src/civilization/village-road.mjs';
++import {maxBuildingConnectorSteps,endpointConflict,pavingProtection} from '../../src/civilization/prestige-road-detour.mjs';
++import {originalSettlementBuildingCount} from '../../src/civilization/settlement-catalog-offer.mjs';
++import {inspectTerrainPreparationCell} from '../../src/civilization/terrain-preparation-protection.mjs';
++import {settlementCellProtected,settlementBiomeAt,settlementRegionContains} from '../../src/civilization/site-discovery.mjs';
++import {verifyPavedVillageConnections,inspectWalkableSettlementEntrance} from '../../src/civilization/village-connection.mjs';
++import {traverseRetainedDescent} from '../../src/living-underworld/retained-switchback-descent-route.mjs';
++import {openOrdinaryDesertProduction} from '../../src/civilization/ordinary-desert-production.mjs';
++import {pins as production} from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
++import {harnessClosure} from './prefab-intrinsic-reuse.mjs';
++import {inspectPrestigeCandidatePair} from './prestige-candidate-pair.mjs';
++import {matchRetainedRoadOwners} from './inspect-retained-road-envelope.mjs';
++import {inspectSavedVillageStage} from './village-plot-replay.mjs';
++
++export const inputPin='63fee327b99ff8cd4d5288626eefb28c28aa6706b680d801941a28135fcce7bb';
++const sha=x=>createHash('sha256').update(x).digest('hex'), hash=o=>sha(JSON.stringify(o));
++const banks=b=>Object.fromEntries(Object.entries(b).map(([k,v])=>[k,hash(v)]));
++const same=assert.deepEqual,plus=(a,b)=>a.map((x,i)=>x+b[i]),feet=({at})=>plus(at,[0,1,0]);
++const unpack=b=>JSON.parse(gunzipSync(b,{maxOutputLength:16*1024*1024}));
++const key=r=>(Array.isArray(r)?r.slice(0,3):r.at).join();
++const table=(b,k)=>{const o=JSON.parse(b[k][0]);return o.entries??o.cells??o.edits};
++const inBox=([x,,z],[a,b,c,d])=>x>=a&&x<b&&z>=c&&z<d;
++const siteBox=[-1846,-1819,-379,-348],heldBox=[-1865,-1851,-372,-359];
++const fixture=[-1827,10,-373,'pack5:080',0,'hearth-running-bond'];
++const threshold=[-1835,10,-377],socket=[-1860,9,-377];
++export function exactRows(image,k,expected){
++  const rows=table(image,k),m=new Map(rows.map(r=>[key(r),r]));
++  assert(m.size===rows.length&&rows.length===expected.length,'unexpected '+k+' delta');
++  for(const r of expected){same(m.get(key(r)),r,'changed '+k+' owner '+key(r));m.delete(key(r))}
++  assert(!m.size);
++}
++export function checkRoad(old,A,B,plan,donor){
++  same(old.staged,A.before,'wrong occupied before-image');same(A.staged,B.before,'wrong paving predecessor');
++  same(old.road,donor.road.cells,'changed donor road');same(old.road.map(feet),[[-1860,9,-376],socket]);
++  const {route,cells}=plan.road;
++  same(route.at(-1),socket,'wrong anchor');same(route[0],plan.approaches[0].at(-1),'disconnected lane');
++  same(cells,B.road,'changed paving stage');
++  const held=new Set([...donor.road.route,...donor.approaches.flat()].map(([x,,z])=>[x,z].join()));
++  const steps=[threshold,...plan.approaches[0],...route.slice(1)];
++  assert(steps.length===34&&steps.length-1<=maxBuildingConnectorSteps);
++  const seen=new Set();
++  for(const [i,p] of steps.entries()){
++    const [x,y,z]=p,id=[x,z].join(),q=steps[i-1];
++    assert(p.length===3&&p.every(Number.isSafeInteger)&&!seen.has(id),'duplicate or invalid route');seen.add(id);
++    if(i)assert(Math.abs(x-q[0])+Math.abs(z-q[2])===1&&Math.abs(y-q[1])<=1,'broken route');
++    assert(!inBox(p,heldBox)&&(i===steps.length-1||!held.has(id)),'Windward corridor');
++  }
++  assert(route.length===30&&cells.length===27);
++  // Two unpaved start positions. The retained anchor is never a new write.
++  same(route.slice(0,2),[[-1835,8,-381],[-1836,7,-381]]);
++  for(const [i,c] of cells.entries()){
++    same(feet(c),route[i+2],'paver off route');
++    same(c.state,{id:cobble,rotation:Number(route[i+3][0]!==c.at[0])},'rotation');
++    assert(!inBox(c.at,siteBox)&&!inBox(c.at,heldBox));
++  }
++  same(A.staged.pack2,old.staged.pack2,'unexpected Pack 2 placement');
++  exactRows(B.staged,'pack2',[...table(A.staged,'pack2'),...cells.map(c=>[...c.at,cobble,c.state])]);
++  exactRows(B.staged,'base',[...table(A.staged,'base'),...cells.map(c=>[...c.at,BLOCK.AIR])]);
++  for(const k of ['manual14','pack3','pack5','profile'])same(B.staged[k],A.staged[k]);
++  return steps;
++}
++function checkPlacement(A,plan,source,contract){
++  const {origin}=plan.pose,at=p=>plus(origin,p),added={};
++  for(const k of ['base','pack3','pack5','manual14'])added[k]=table(A.before,k).slice();
++  same(A.before.profile,A.staged.profile);
++  same(plan.recessLanding,{at:[-1835,9,-378],kind:'one-block',rows:[{x:-1835,z:-378,fromY:9,toYExclusive:10}]});
++  same(plan.cuts,[{at:[-1843,9,-352],material:260}]);
++  const contact=new Set(contract.foundations.map(([x,z])=>at([x,0,z]).join()));
++  assert(contact.size===383&&plan.foundation.length===260);
++  const fills=[];
++  for(const f of plan.foundation.concat(plan.recessLanding.rows)){
++    if(f!==plan.recessLanding.rows[0])assert(f.toYExclusive===9&&f.fromY>=5&&f.fromY<9&&Number.isInteger(f.fromY));
++    assert(contact.has([f.x,9,f.z].join())||[f.x,9,f.z].join()===plan.recessLanding.at.join());
++    for(let y=f.fromY;y<f.toYExclusive;y++){const p=[f.x,y,f.z];added.base.push([...p,BLOCK.STONE]);fills.push(p)}
++  }
++  assert(fills.length===391&&fills.length+1<=contract.maxFoundationCells);
++  for(const [i,c] of source.placements.entries()){
++    const p=at(c.at);
++    assert(!c.operational&&!c.workingMechanics&&inBox(p,siteBox));
++    if(c.asset==='live:stone'||c.asset==='live:wood')added.base.push([...p,c.asset==='live:stone'?BLOCK.STONE:BLOCK.WOOD]);
++    else if(i===1468){same([c.at,c.asset],[[18,1,5],fixture[3]]);added.pack5.push(fixture)}
++    else{
++      const {sourcePack,numericId,orientation,variant}=resolveHearthCell(c);
++      assert([3,4].includes(sourcePack)&&variant===null);
++      added[sourcePack===3?'pack3':'manual14'].push({at:p,asset:c.asset,...(sourcePack===4&&{numericId}),orientation});
++    }
++  }
++  for(const [k,rows] of Object.entries(added))exactRows(A.staged,k,rows);
++  return fills;
++}
++export function readConnector(file,pin,source,pairPin,manifestPin){
++  const raw=read(file);assert(pin===inputPin&&sha(raw)===pin,'wrong envelope');
++  const {pins,localStops,manifest}=JSON.parse(raw);same([pairPin,manifestPin],[pins.pair,manifest]);
++  const load=k=>{
++    const b=read(join(dirname(file),k+(k==='source'?'.json.gz':'.json')));
++    assert(sha(b)===pins[k],'changed '+k);
++    return k==='source'?unpack(b):JSON.parse(b);
++  };
++  same(source,load('source'));
++  const prior=load('prior'),pair=load('pair'),receipt=load('receipt'),native=load('intrinsic'),readback=load('readback');
++  const {site,candidate,report,reuse}=receipt,{canonicalId,sourceVersion}=candidate;
++  same([source.id,hash(source),source.biome],[canonicalId,sourceVersion,'desert']);
++  same([report.doorCount,report.doorSha256,report.pack5.state,report.state],[0,hash([]),'verified','pending-source-derived']);
++  same(source.portals.filter(p=>p.from==='outside').map(p=>[p.at,p.passable,p.opening]),[[[10,1,1],true,'two-high-authored-opening']]);
++  const row=native.results[0],contract=row.placement;
++  same([native.results.length,row.canonicalId,row.sourceVersion,row.turns,row.state,row.fixtureOverrides,hash(contract)],
++    [1,canonicalId,sourceVersion,0,'native-compatible',[[1468,{variant:'hearth-running-bond'}]],candidate.contractSha256]);
++  same([reuse.decision,reuse.reportSha256,reuse.closureUnchanged],['reuse',pins.intrinsic,true]);
++  same(native.runtime,{node:'v24.22.3',platform:'linux',arch:'x64'});
++  same(contract.entrances,[{at:[10,1,1],facing:'north',road:true}]);
++  const {scope,proposal,placement,paving,planBytes}=pair,plan=JSON.parse(planBytes),donor=JSON.parse(prior.planBytes);
++  const predecessor=[sha(prior.placement),sha(prior.paving)];
++  same(scope,prior.scope);same(scope,receipt.scope);same(scope.site,site.id);
++  assert(consecutiveVillageRoadStages(prior.placement,prior.paving,scope));
++  const open=s=>openVillagePlacementStage(s,scope).stage;
++  const first=open(prior.placement),old=open(prior.paving),P=open(placement),R=open(paving);
++  same(first.staged,old.before);same(first.plots,old.plots);same(old.plots,receipt.donor);
++  same(old.plots,[{...donor.original,...donor.pose}]);same(donor.pose,{origin:[-1864,9,-371],turns:0});
++  same(JSON.parse(first.before.base[0]).edits,[]);
++  for(const k of ['pack2','manual14','pack3','pack5'])assert(first.before[k].every(v=>v===null));
++  same(predecessor,[receipt.road.expectedPlacementSha256,receipt.road.expectedPavingSha256]);
++  same(hash(old.staged),receipt.beforeSha256);
++  assert(site.classification==='village'&&originalSettlementBuildingCount(site)>old.plots.length);
++  const codec=inspectPrestigeCandidatePair(read(join(dirname(file),'pair.json')),pairPin,{canonicalId,sourceVersion,placement:contract});
++  same(readback.codec,codec);same(P.plots,[codec.plot]);same(P.plots,R.plots);
++  same(plan.pose,{origin:[-1845,9,-378],turns:0});
++  const pre=load('preflight'),parcel=load('parcel');
++  assert(pre.ok&&pre.state==='reviewed-parcel-preflight'&&pre.candidates.length===1&&!pre.candidates[0].conflicts.length);
++  same(pre.proposal,proposal);same(proposal.road,plan.road);same(proposal.earthworks,{cuts:plan.cuts,foundation:plan.foundation});
++  same([parcel.roadAnchor,parcel.road,parcel.approach,parcel.pose],[socket,plan.road,plan.approaches[0].slice(1),plan.pose]);
++  const steps=checkRoad(old,P,R,plan,donor),fills=checkPlacement(P,plan,source,contract);
++  const extension='connector-'+pairPin.slice(0,20),roster=[...old.plots,...P.plots];
++  const record=encodeVillagePlacementStage({...scope,plans:roster,before:old.staged,staged:R.staged,extension});
++  const ext=open(record);same(ext.plots,roster);same(ext.before,old.staged);same(ext.staged,R.staged);
++  const reference=villagePlacementReceiptReference(scope,sha(record),'extension',extension);
++  const outcome=villageExtensionPlacementOutcome(reference,record);
++  same(readVillageExtensionPlacements(reference,outcome),roster);
++  const binding={pin,pins,predecessor,roadRowsSha256:hash(old.road),addedRowsSha256:hash(R.road),roster,reference,outcomeSha256:sha(outcome),
++    native:[sha(placement),sha(paving)],before:banks(old.staged),intermediate:banks(P.staged),after:banks(R.staged),
++    site,socket,fixture,threshold,steps:steps.length-1,fills:fills.length,cut:plan.cuts[0],sourceRuntime:native.runtime,
++    captureRuntime:{node:process.version,platform:process.platform,arch:process.arch}};
++  same([binding.before,binding.intermediate,binding.after],[readback.banks.before,readback.banks.placed,readback.banks.paved]);
++  same(sha(record),'4a9d39bebd2f026d1b8e26908e9b3765849400c7967c78bbd9ec57430e3e195c');
++  const nativePortal={scope,subject:{id:canonicalId,sourceVersion,biome:site.biome,contractSha256:candidate.contractSha256},
++    pose:plan.pose,proposed:{portal:threshold,anchor:socket}};
++  return {scope,prior,nativePortal,ext,pairPlacement:placement,record,reference,predecessor,old,P,R,site,binding,donor,source,plan,steps,fills,roster,localStops,
++    roads:[...old.road,...R.road],native,receipt,contract,readback,fixture};
++}
++
++// Authenticate the sealed Linux input on the capture host. This is not a
++// cross-runtime reuse decision, a new prefab check, or authority to admit.
++export async function checkOccupiedPredecessor(c){
++  const {old,native,receipt,site,source,scope,prior,P,plan,fills,steps,donor}=c;
++  same(native.builderHead,production.expectedBuilderHead);
++  same(receipt.registrySha256,production.expectedApprovalSha256);
++  const bytes=gunzipSync(read('assets/civilization/ordinary-desert-production/production-approvals.json.gz'));
++  same(sha(bytes),receipt.registrySha256);
++  const {admissions}=JSON.parse(bytes),[home]=old.plots;
++  assert(!admissions.some(r=>r.canonicalId===source.id||r.sourceVersion===c.contract.sourceVersion));
++  assert(admissions.some(r=>r.canonicalId===home.canonicalId&&r.sourceVersion===home.sourceVersion));
++  for(const [path,pin] of native.dependencies.files)same(sha(read(path)),pin,'dependency drift '+path);
++  same(await harnessClosure(process.cwd()),native.harness.files,'qualifier closure changed');
++  const stock=await openOrdinaryDesertProduction({assets:new URL('http://localhost/'),
++    fetcher:async u=>new Response(read('assets/civilization/'+new URL(u).pathname.slice(1)))});
++  assert(stock.acceptsSite(site));
++  const entry=stock.catalog.get(home.canonicalId);
++  same([entry.sourceVersion,entry.category,hash(entry.placement)],[home.sourceVersion,'house','794b79f97297911581f10cf35bf2c2498928d19290a1237d9206da2a583874ec']);
++  const original=await stock.catalog.loadBlueprint(home.canonicalId,{version:home.sourceVersion,settlement:site.classification});
++  same(hash(original),home.sourceVersion);
++  const retained=new Set([...donor.road.route,...donor.approaches.flat()].map(([x,,z])=>[x,z].join()));
++  for(const k of ['base','pack2','manual14','pack3','pack5'])for(const r of table(old.staged,k)){
++    const a=Array.isArray(r)?r:r.at;
++    assert(!inBox(a,siteBox),'occupied setback');retained.add([a[0],a[2]].join());
++  }
++  const blocked=(x,z)=>inBox([x,0,z],heldBox)||retained.has([x,z].join())||
++    !settlementRegionContains(-3,-1,x,z)||settlementBiomeAt(x,z,scope.seed)!==site.biome;
++  const before=await inspectSavedVillageStage(prior.paving,world=>{
++    const reserved=(x,y,z)=>blocked(x,z)||Boolean(settlementCellProtected(world,x,y,z)||world.getPack2State(x,y,z));
++    const floor=old.road[1].at;
++    const endpoint=(x,y,z)=>x===socket[0]&&z===socket[2]?
++      (y===floor[1]?Boolean(world.manual14Layer.get(floor)||world.pack3Runtime.get(floor)||world.pack5Layer.cell(floor)):
++      Boolean(settlementCellProtected(world,x,y,z)||world.getPack2State(x,y,z))):reserved(x,y,z);
++    assert(matchRetainedRoadOwners(world,old.road));
++    assert.equal(endpointConflict(world,site,socket,true,endpoint),undefined);
++    for(let x=siteBox[0];x<siteBox[1];x++)for(let z=siteBox[2];z<siteBox[3];z++)assert(!blocked(x,z),'retained owner in plot');
++    for(const a of fills){
++      const check=inspectTerrainPreparationCell(world,a,'fill',{reservedAt:reserved});
++      assert(check.ok&&inBox(a,siteBox),'protected fill '+a+' '+check.reason);
++    }
++    const [{at,material}]=plan.cuts;
++    assert(world.get(...at)===material&&inspectTerrainPreparationCell(world,at,'cut',{reservedAt:reserved}).ok);
++    for(const [x,y,z] of steps.slice(0,-1))assert(!reserved(x,y,z)&&!reserved(x,y+1,z),'occupied lane');
++    for(const row of c.R.road){
++      assert(!reserved(...row.at)&&world.get(...row.at)===row.prior&&pavingProtection(world,row.at)===null,'protected paver');
++    }
++    return checkWindward(world,c);
++  },{allowCompactPack1:true});
++  // Re-read only the supplied route against the physical placement image.
++  // No pathfinding, reprojection of the plot or paving writes.
++  await inspectSavedVillageStage(c.pairPlacement,world=>{
++    assert(matchRetainedRoadOwners(world,old.road));
++    const expected=prepareVillageRoad(world,{site,routes:[plan.road.route],retainNaturalApproaches:true,
++      reserved:(x,z)=>blocked(x,z)||inBox([x,0,z],siteBox)});
++    assert(expected?.isCurrent(),'unverified route transitions');
++    same(expected.cells,c.R.road,'incorrect transition, prior, paver or rotation');
++    same(hash(P.staged),hash(c.R.before));
++  },{allowCompactPack1:true});
++  const portalImage=inspectConnectorPortalImage({native:c.nativePortal,plan,extension:c.ext});
++  return {before,portalImage,verifiedPlacements:2,originalOwners:548,checkedPavers:c.R.road.length,held:old.road.length,
++    checkedFills:fills.length,retainedNatural:plan.road.route.slice(0,2),anchor:socket};
++}
++function checkWindward(world,c){
++  const {old,donor}=c;
++  assert(matchRetainedRoadOwners(world,old.road));
++  assert(verifyPavedVillageConnections(world,[donor.road.route]).ok);
++  const entry={at:plus(old.plots[0].origin,[4,1,1]),facing:'north'};
++  const walk=inspectWalkableSettlementEntrance(world,{plan:{entrances:[entry]},approaches:donor.approaches},entry);
++  assert(walk?.forward.ok&&walk.reverse.ok,'Windward entry blocked');
++  return {course:walk.course,road:donor.road.route};
++}
++export function checkOccupiedFinal(world,c,previous){
++  const home=checkWindward(world,c);same(home,previous.before);
++  assert(matchRetainedRoadOwners(world,c.roads),'changed road owners');
++  const actual=world.pack5Layer.cell(fixture.slice(0,3));
++  same([actual.symbolicId,actual.variant],[fixture[3],fixture[5]]);
++  const entry={at:threshold,facing:'north',road:true};
++  const walk=inspectWalkableSettlementEntrance(world,{plan:{entrances:[entry]},approaches:[c.steps.slice(1)]},entry);
++  same(walk,c.readback.connector.full,'different mounted route');
++  for(const [x,y,z] of [threshold,plus(threshold,[0,0,1]),plus(threshold,[0,0,-1])]){
++    assert(!collides(world,x+.5,y,z+.5)&&collides(world,x+.5,y-.002,z+.5),'blocked entrance or no bearing');
++  }
++  const inner=c.localStops.map(([x,feet,z])=>({x:x-.5-1845,feet:feet+9,z:z-.5-378}));
++  same(walk.course[0],walk.course[1],'expected duplicate join');
++  const path=walk.course.slice(1).concat(inner);
++  const dry={collides,stepPlayer(w,p,input,dt){stepPlayer(w,p,input,dt);assert.equal(waterImmersion(w,p),0)}};
++  const both=[path,path.toReversed()].map(p=>traverseRetainedDescent(world,p,dry));
++  assert(both.every(x=>x.ok),JSON.stringify(both));
++  return {home,owners:c.roads.length,walk,both};
++}
++
++export function checkConnectorInstall(c,result){
++  const {before,after,outcomeSha256}=c.binding;
++  same(result,{state:'finalized',revisions:[1,2,3],predecessor:c.predecessor,reference:c.reference,
++    outcomeSha256,before,after,index:c.old.road.map(r=>r.at.join())},'changed committed extension');
++}
++export function validateOpenPortal(facts){
++  same(facts,{portal:threshold,body:[{at:threshold,id:0},{at:plus(threshold,[0,1,0]),id:0}],outsideDoor:[],
++    sample:fixture,liveSample:{symbolicId:fixture[3],variant:fixture[5]}},'wrong open portal or Pack 5 sample');
++}
++export function checkConnectorReadback(c,result,name,features){
++  const {openPortal,ownerFacts,house,opened,...state}=result;
++  same([opened.profile.seed,opened.profile.generator,opened.site],[c.scope.seed,c.scope.generator,{...c.scope,isolated:true}]);
++  same(house.entrance,[]);same(house.openPortal.portal,threshold);same(house.openPortal.fixture,fixture);
++  assert(house.openPortal.footing.length===4);
++  validateOpenPortal(openPortal);
++  same(ownerFacts,c.roads.map(({at,state})=>({at,base:0,cell:[...at,cobble,state],live:cobble})),'wrong retained or added paver');
++  same(state,{revisions:[1,2,3],expected:c.predecessor,name,roads:c.old.road.map(r=>r.at.join()),
++    blocks:c.roads.map(()=>cobble),features,faults:[],banks:c.binding.after,
++    extension:{replayed:true,revision:3,expectedRevision:2,reference:c.reference,
++      outcomeSha256:c.binding.outcomeSha256,plots:c.roster,base:c.old.plots,
++      indexed:c.predecessor,ownerRows:true}},'changed installed predecessor, connector or banks');
++}
++export function checkConnectorRoute(c,r){
++  const {source,plan,steps}=c,at=p=>plus(p,plan.pose.origin);
++  const {route}=r;
++  assert(route.length===64&&route.every(([x,y,z],i)=>!i||Math.abs(y-route[i-1][1])<=1.01&&
++    Math.hypot(x-route[i-1][0],z-route[i-1][2])<=1.46),'discontinuous-grounded-route');
++  assert(route.length<=64&&route.every(p=>p.length===3&&p.every(Number.isFinite)));
++  const covers=([x,y,z],[a,b,d])=>Math.floor(a)===x&&Math.abs(b-y)<.18&&Math.floor(d)===z;
++  // Every actual road and approach tread must be walked in order. The entrance
++  // inspector can name the same join twice (center and its lateral adjustment).
++  const observed=route.filter(([x,,z],i)=>!i||Math.floor(x)!==Math.floor(route[i-1][0])||Math.floor(z)!==Math.floor(route[i-1][2]));
++  assert(steps.toReversed().every((p,i)=>observed[i]&&covers(p,observed[i])),'lost-traveler-route');
++  for(const portal of source.portals)assert(route.some(p=>covers(at(portal.at),p)),'unvisited portal');
++  for(const f of source.placements.filter(c=>c.role==='furnishing')){
++    const [x,y,z]=at(f.at);
++    assert(route.some(([a,h,d])=>h===y&&Math.abs(Math.floor(a)-x)+Math.abs(Math.floor(d)-z)===1&&
++      source.walkable.some(p=>covers(at(p),[a,h,d]))),'unvisited display '+f.purpose);
++  }
++  const last=source.rooms.find(room=>room.id===source.portals.at(-1).to);
++  assert(last&&route.at(-1).every((n,i)=>n>=at(last.min)[i]&&n<at(last.max)[i]),'missing destination');
++}
++
++// Only after genuine stock custody, both live walks, Save and independent cold.
++// The connector consumes two pairs. The ordinary retained-only packet stays unchanged.
++export async function reviewCapture(c,r){
++  const {scope,reference,ext,old:road,nativePortal:native,plan,binding}=c;
++  same(r.errors,[]);same(r.rawReads,[r.before,r.saved,r.cold]);
++  assert(r.browserCustody.launches.length===2&&r.documentHistory.rows.length===3);
++  assert(r.documents.length===2&&r.documents.every(d=>d.status===200&&d.worker===true&&d.offline===true));
++  assert(r.originClosed==='ECONNREFUSED'&&r.settingsSave==='World edits verified and saved');
++  checkConnectorInstall(c,r.install);checkConnectorRoute(c,r);
++  const {pair,source,receipt}=binding.pins;
++  same(r.pairPin,pair);same(r.expected,binding.native);same(r.beforeSha256,plan.beforeSha256);
++  same(r.planSha256,hash(plan));same(r.expectedBanks,binding.after);
++  same(r.manifestPin,sha(read('nonblock-stage-assets.json')));
++  const seal=JSON.parse(read('nonblock-stage-assets.json'));
++  assert(/^\d{8}-v\d+$/.test(seal.version)&&['./','./src/main.mjs','./src/civilization/service-placement.mjs',
++    './src/civilization/placement-save-repair.mjs','./sw-m5.js'].every(k=>/^[0-9a-f]{64}$/.test(seal.assets[k])));
++  const proposal={approved:false,scope,original:plan.original,pose:plan.pose,extension:ext.extension,
++    footprintContractSha256:native.subject.contractSha256,record:{sha256:sha(c.record)},nativePlanSha256:hash(plan),
++    beforeRoster:road.plots,beforeOwners:binding.before,stagedOwners:binding.after,
++    retainedPavers:{count:road.road.length,sha256:hash(road.road),introduced:c.R.road.length},
++    connector:{sha256:hash(c.R.road),socket,pair,source,receipt,stages:binding.native,intermediate:binding.intermediate},
++    expected:{revisions:[1,2,3],extensionReference:reference,outcomeSha256:binding.outcomeSha256,
++      placementReference:villagePlacementReceiptReference(scope,c.predecessor[0]),
++      pavingReference:villagePlacementReceiptReference(scope,c.predecessor[1],'road')}};
++  const pins={extension:sha(c.record),plan:hash(plan),proposal:hash(proposal),seal:r.manifestPin};
++  const savedState=s=>({revision:s.extension.revision,replayed:s.extension.replayed,route:s.extension.reference,
++    plots:s.extension.plots,pair:s.expected,rev:s.revisions.slice(0,2),journalRevision:s.revisions[2],
++    index:s.extension.indexed,roadIndexMatches:hash(s.roads)===hash(road.road.map(p=>p.at.join())),
++    retained:s.roads.length,owners:s.banks});
++  const record=(mode,s)=>({mode,ok:r.errors.length===0&&s.extension.replayed===true,errors:r.errors,
++    roleGrants:false,scope,pair:s.expected,sourceSeal:r.manifestPin,extensionSha:JSON.parse(s.extension.reference).digest,
++    proposalSha:pins.proposal,planSha:r.planSha256,opened:s.opened,house:s.house,preSave:savedState(s),
++    paverOwners:s.ownerFacts});
++  const warm={...record('warm',r.before),inbound:r.inward,outbound:r.outward,normalSettingsSave:r.settingsSave,
++    afterSave:savedState(r.saved),applied:{state:r.install.state,revision:r.install.revisions[2],
++      road:r.install.index.length,verifiedBeforeOwners:Object.keys(r.install.before).length,
++      verifiedAfterOwners:Object.keys(r.install.after).length}};
++  const cold={...record('cold',r.cold),originClosed:r.originClosed,fromServiceWorker:r.documents[1].worker};
++  same(warm.inbound.completed.map(v=>v.point),r.route);same(warm.outbound.completed.map(v=>v.point),r.route.toReversed());
++  await checkInstalledObservations({scope,pose:plan.pose,canonicalId:plan.original.canonicalId,
++    after:binding.after,reference,road,extension:ext,native,pair:c.predecessor,pins,warm,cold,plan});
++  return {warm,cold,proposal};
++}
+diff --git a/tools/civilization/installed-retained-road-review.mjs b/tools/civilization/installed-retained-road-review.mjs
+--- a/tools/civilization/installed-retained-road-review.mjs
++++ b/tools/civilization/installed-retained-road-review.mjs
+@@ -56,6 +56,16 @@
+   require(/^\d{8}-v\d+$/.test(seal.version??'')&&['./','./src/main.mjs','./src/civilization/service-placement.mjs',
+     './src/civilization/placement-save-repair.mjs','./sw-m5.js'].every(k=>pin(seal.assets?.[k])),'invalid-installed-seal');
+   const warm=JSON.parse(all.warm),cold=JSON.parse(all.cold);
++  const {inbound,outbound}=await checkInstalledObservations({scope,pose,canonicalId,after,reference,road,
++    extension,native,pair,pins,warm,cold,plan:JSON.parse(all.plan)});
++  return {state:'retained-installed-evidence-ready-for-review',...noAuthority,scope,original,pose,revisions:[1,2,3],
++    pavers:road.road.length,walk:{inbound:inbound.length,outbound:outbound.length},beforeOwners:before,afterOwners:after,
++    release:seal.version,reportedStoppedOrigin:true,normalSettingsSave:true,reviewInputSha256:expectedPacketSha256};
++ }catch(e){return {state:'refused',...noAuthority,reason:e.message};}
++}
++
++// Shared observation checks only. Each caller must authenticate its own stage chain.
++export async function checkInstalledObservations({scope,pose,canonicalId,after,reference,road,extension,native,pair,pins,warm,cold,plan}){
+   const okay=(x,mode)=>x.mode===mode&&x.ok===true&&same(x.errors,[])&&x.roleGrants===false&&same(x.scope,scope)&&
+     same(x.pair,pair)&&x.sourceSeal===pins.seal&&x.extensionSha===pins.extension&&x.proposalSha===pins.proposal&&x.planSha===pins.plan&&
+     x.opened?.profile?.seed===scope.seed&&x.opened.profile.generator===scope.generator&&
+@@ -97,10 +107,7 @@
+     'walk-does-not-cross-exact-entry');
+   if(openPortal){
+     const {checkInstalledOpenPortal}=await import('./retained-open-portal.mjs');
+-    checkInstalledOpenPortal({native,plan:JSON.parse(all.plan),extension,warm,cold});
++    checkInstalledOpenPortal({native,plan,extension,warm,cold});
+   }
+-  return {state:'retained-installed-evidence-ready-for-review',...noAuthority,scope,original,pose,revisions:[1,2,3],
+-    pavers:road.road.length,walk:{inbound:inbound.length,outbound:outbound.length},beforeOwners:before,afterOwners:after,
+-    release:seal.version,reportedStoppedOrigin:true,normalSettingsSave:true,reviewInputSha256:expectedPacketSha256};
+- }catch(e){return {state:'refused',...noAuthority,reason:e.message};}
++  return {inbound,outbound};
+ }
+diff --git a/tools/civilization/retained-open-portal.mjs b/tools/civilization/retained-open-portal.mjs
+--- a/tools/civilization/retained-open-portal.mjs
++++ b/tools/civilization/retained-open-portal.mjs
+@@ -1,5 +1,6 @@
+ // Developer review only. The caller authenticates the source, contract, plan,
+ // extension and both installed owner images before selecting this exception.
++import {createHash} from 'node:crypto';
+ import {isDeepStrictEqual as same} from 'node:util';
+ import {draftVillagePlacementStorage} from '../../src/civilization/placement-save-repair.mjs';
+ import {mountSettlementConstruction} from '../../src/civilization/settlement-materializer.mjs';
+@@ -30,10 +31,17 @@
+   const [ox,oy,oz]=origin, x=ox+10,y=oy+1,z=oz+1;
+   const portal=[x,y,z],lip=[x,y,z-1],inside=[x,y,z+1];
+   const lane=plan.approaches?.[0];
++  // Only this sealed, independently checked occupied connector can terminate
++  // beyond the natural approach. All ordinary no-connector plans keep their original test.
++  const connector=plan.road!=null;
++  if(connector)check(createHash('sha256').update(JSON.stringify(plan)).digest('hex')===
++    'e710458f2572abd2d77c7a9deacb1377cbaa792f96f646c23ee3fa7edb96e58a'&&
++    same(lane?.at(-1),plan.road.route[0])&&same(plan.road.route.at(-1),proposed.anchor)&&
++    same(proposed.anchor,[-1860,9,-377]),'different-portal-connector');
+   check(same(proposed.portal,portal)&&plan.approaches?.length===1&&Array.isArray(lane)&&
+     lane.length>=4&&lane.length<=6&&lane.every(point)&&same(lane[0],lip)&&
+     lane[1][0]===x&&lane[1][2]===z-2&&Math.abs(lane[1][1]-y)<=1&&
+-    same(lane.at(-1),proposed.anchor),'different-open-portal');
++    same(lane.at(-1),connector?plan.road.route[0]:proposed.anchor),'different-open-portal');
+   return {portal,passage:[lane[1],lip,portal,inside],fixture:[ox+18,y,oz+5,'pack5:080',0,'hearth-running-bond']};
+ }
+ 
+@@ -83,7 +91,7 @@
+   check(traverseRetainedDescent(world,route,dryController).ok,'blocked-open-portal');
+ }
+ 
+-export function checkInstalledOpenPortal({native,plan,extension,warm,cold}){
++function openImage({native,plan,extension}){
+   const {portal,fixture,passage}=pinnedEntrance(native,plan);
+   const {staged}=extension;
+   checkFixture(extension,fixture);
+@@ -92,8 +100,7 @@
+   const [ox,oy,oz]=native.pose.origin;
+   const hingeInFootprint=world.pack2Snapshot().cells.some(([u,h,v,id])=>pack2IsHinged(id)&&
+     u>=ox&&u<ox+25&&h>=oy&&h<oy+17&&v>=oz&&v<oz+29);
+-  check(!hingeInFootprint&&!world.getPack2State(x,y,z)&&!world.getPack2State(x,y+1,z)&&same(warm.house?.entrance,[])&&
+-    same(cold.house,warm.house),'different-installed-entry');
++  check(!hingeInFootprint&&!world.getPack2State(x,y,z)&&!world.getPack2State(x,y+1,z),'different-installed-entry');
+   const footing=passage.map(([u,h,v],i)=>{
+     const id=world.get(u,h-1,v);
+     check(id!==BLOCK.AIR&&(i<2||id===BLOCK.STONE)&&world.get(u,h,v)===BLOCK.AIR&&
+@@ -102,11 +109,24 @@
+     dry(world,{x:u+.5,feet:h,z:v+.5});
+     return [u,h-1,v,id];
+   });
+-  check(same(warm.house.openPortal,{portal,fixture,footing}),'different-live-open-portal');
+   const [a,b,c]=native.proposed.anchor;
+   const top=world.get(a,b,c)===VILLAGE_ROAD_PAVING_ID?b+1:b;
+   check(world.get(a,top-1,c)===VILLAGE_ROAD_PAVING_ID,'different-portal-anchor');
+   const road=pavedRoadPosition(world,a,top,c);
++  return {world,passage,portal,footing,fixture,road};
++}
++
++// No warm/cold observations or site credit can be produced by this path.
++export function inspectConnectorPortalImage({native,plan,extension}){
++  check(plan.road!=null,'missing-connector');
++  const {passage,portal,footing,fixture,road}=openImage({native,plan,extension});
++  return {passage,portal,footing,fixture,road};
++}
++
++export function checkInstalledOpenPortal({native,plan,extension,warm,cold}){
++  const {world,passage,road,portal,fixture,footing}=openImage({native,plan,extension});
++  check(same(warm?.house?.entrance,[])&&same(cold?.house,warm.house),'different-installed-entry');
++  check(same(warm.house.openPortal,{portal,fixture,footing}),'different-live-open-portal');
+   const inbound=warm.inbound.completed,outbound=warm.outbound.completed;
+   for(const p of [inbound[0].reached,outbound.at(-1).reached])
+     check(Math.abs(p.feet-road.feet)<.05,'different-portal-anchor');

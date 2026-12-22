@@ -1,0 +1,563 @@
+diff --git a/tests/civ-prestige-initial-road-browser.mjs b/tests/civ-prestige-initial-road-browser.mjs
+--- a/tests/civ-prestige-initial-road-browser.mjs
++++ b/tests/civ-prestige-initial-road-browser.mjs
+@@ -12,13 +12,17 @@
+ import {inspectWalkableSettlementEntrance,verifyPavedVillageConnections} from '../src/civilization/village-connection.mjs';
+ import {pavedRoadPosition} from '../src/civilization/village-road.mjs';
+ import {BLOCK} from '../src/voxel.mjs';
+-import {physicalRegionAt} from '../src/world-height.mjs';
++import * as ochre from './helpers/ochrehollow.mjs';
+ import {inspectSavedVillageStage} from '../tools/civilization/village-plot-replay.mjs';
+ import {recoverScopedSettlementFixture} from './helpers/civ-reviewed-offline-stage.mjs';
+ import {startColdCustody,retireSavedTab} from './helpers/civ-prestige-cold-custody.mjs';
+ import {walkStockStopBatch,aimStockVoxel} from './helpers/aetherwilds-stock-walk.mjs';
+ 
+ const [file,pairPin,sourceFile,manifestPin,out,extraStops='[]',mode,builder,intrinsic,intrinsicPin,...unknown]=process.argv.slice(2);
++// Dedicated detached capture. Never installed as a general launcher.
++assert.equal(mode,undefined);
++assert.equal(pairPin,ochre.pairPin);assert.equal(manifestPin,ochre.seal);
++assert.equal(createHash('sha256').update(extraStops).digest('hex'),'0d02298e96d18d3ed153ea28c168921aeeab2fc3ead0f495e3f3cfb7e8be9040');
+ const beaconMode=mode==='--lighthouse';
+ assert(mode===undefined || (beaconMode && builder && intrinsic && /^[a-f0-9]{64}$/.test(intrinsicPin)),
+   'Lighthouse requires --lighthouse BUILDER REPORT REPORT_SHA256 after ground stops. Use output - for read-only preflight.');
+@@ -96,7 +100,9 @@
+ const lane=plan.approaches[0];
+ assert.deepEqual(lane.at(-1),plan.road.route[0]);
+ assert.deepEqual([lane[0][0],lane[0][2]],[threshold.at[0],threshold.at[2]-1]);
+-const mounted=await inspectSavedVillageStage(paving,world=>{
++let imageCheck;
++const mounted=await inspectSavedVillageStage(paving,(world,image)=>{
++  imageCheck=ochre.inspectImage(world,original,plan,image);
+   assert.ok(verifyPavedVillageConnections(world,[plan.road.route]).ok);
+   const walk=inspectWalkableSettlementEntrance(world,{plan:{entrances:[threshold]},approaches:[lane]},threshold);
+   assert.ok(walk?.forward.ok&&walk.reverse.ok);
+@@ -134,13 +140,17 @@
+   beforeSha256:plan.beforeSha256,expectedBanks:banks(R.staged),mounted,route,errors:[],elapsed:{},
+   settlementApproval:false,catalogApproval:false};
+ if(beacon)report.beacon=beacon;
++assert.equal(route.length,40);
++report.ochrehollow=imageCheck.ready(route);
++assert.equal(report.ochrehollow.keys.length,10);
+ if(out==='-'){
+-  assert(beaconMode);
++  assert.equal(report.ochrehollow.travel.reverse.ok,true);
+   // Flush preflight evidence before exiting, ahead of profile or journal creation.
+   const data=JSON.stringify({...report,readOnly:true,installed:false,setupMs:performance.now()-started},null,2);
+   await new Promise((ok,no)=>process.stdout.write(data+'\n',err=>err?no(err):ok()));
+   process.exit(0);
+ }
++assert(process.platform==='win32'&&process.env.PRESTIGE_NATIVE_GPU==='1'&&process.env.OCHRE_DISPOSABLE===pairPin,'private Windows GPU only');
+ await mkdir(out);
+ const profile=resolve(out,'profile');
+ const progress=async phase=>{
+@@ -174,7 +184,11 @@
+   context=await chromium.launchPersistentContext(profile,{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,
+     headless:true,viewport:{width:932,height:430},isMobile:true,hasTouch:true,
+     args:nativeGpu ? ['--enable-gpu','--disable-crash-reporter'] : ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-crash-reporter']});
+-  page=context.pages()[0]??await context.newPage();
++  assert.equal(context.pages().length,1,'one normal blank startup tab required');
++  page=context.pages()[0];
++  assert.equal(page.url(),'about:blank');
++  if(label==='warm')await page.addInitScript(ochre.observeGround,{
++    ground:report.ochrehollow.ground,alphaOnly:report.ochrehollow.channels.alphaOnly});
+   page.on('pageerror',e=>report.errors.push(e.message));
+   page.on('crash',()=>report.errors.push('renderer crashed'));
+   page.on('dialog',d=>d.accept());
+@@ -185,6 +199,10 @@
+   await context.setOffline(true);
+   const response=await page.goto(origin+'/?alpha-preview',{waitUntil:'domcontentloaded'});
+   assert.ok(response.fromServiceWorker());
++  const observed={status:response.status(),url:response.url(),worker:response.fromServiceWorker(),
++    offline:await page.evaluate(()=>navigator.onLine===false),body:sha(await response.body())};
++  (report.documents??=[]).push(observed);
++  assert.deepEqual(observed,{status:200,url:origin+'/?alpha-preview',worker:true,offline:true,body:assets['./']});
+   assert.equal(sha(await response.body()),assets['./']);
+   await page.waitForFunction(s=>{
+     const t=window.__mythwroughtTest,p=t?.fourBiomeProfile();
+@@ -197,11 +215,12 @@
+       return info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : 'unknown';
+     });
+     (report.renderers??=[]).push(gpu);
++    assert(/NVIDIA|GeForce|Radeon|AMD|Intel/i.test(gpu)&&!/SwiftShader|llvmpipe|WARP|basic render|software/i.test(gpu),'hardware renderer unconfirmed '+gpu);
+   }
+   if(await page.locator('#closeHelp').isVisible())await page.locator('#closeHelp').tap();
+ }
+ async function inspect(){
+-  const result=await page.evaluate(async ({scope,road,features})=>{
++  const result=await page.evaluate(async ({scope,road,features,portal,fixture,passage})=>{
+     const [{inspectCombinedVillagePlacement},{mountainV8Storage},{readVillagePlacementSave},
+       {settlementStageDigest:sha},{readOrdinarySettlementIndex,verifyOrdinarySettlementLocation}]=await Promise.all([
+       import('/src/civilization/service-placement.mjs'),import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'),
+@@ -216,13 +235,25 @@
+     const image=readVillagePlacementSave(storage,scope.seed,{includePack3:true});
+     const row=readOrdinarySettlementIndex(storage,scope.seed,scope.generator)?.sites.find(r=>r.scope.site===scope.site);
+     if(!row||!await verifyOrdinarySettlementLocation(indexedDB,row,isCurrent))throw Error('ordinary owner did not reopen');
+-    return {revisions:[journal.receipt?.revision,journal.paving?.revision,journal.revision],
++    if(!journal.ok)throw Error('initial journal refused');
++    const cells=JSON.parse(image.pack2[0]).cells;
++    const pack=new Map(cells.map(c=>[c.slice(0,3).join(),c]));
++    const base=new Map(JSON.parse(image.base[0]).edits.map(c=>[c.slice(0,3).join(),c[3]]));
++    const body=[portal,[portal[0],portal[1]+1,portal[2]]],live=t.pack5Block(...fixture.slice(0,3));
++    const openPortal={body:body.map(at=>({at,id:t.block(...at)})),entrance:body.map(p=>pack.get(p.join())).filter(Boolean),
++      footing:passage.map(([x,y,z])=>[x,y-1,z,t.block(x,y-1,z)]),pack5:JSON.parse(image.pack5[0]).entries,
++      sample:live&&{symbolicId:live.symbolicId,variant:live.variant},pack2Count:cells.length,
++      ownerFacts:road.map(({at})=>({at,base:base.get(at.join()),cell:pack.get(at.join()),id:t.block(...at)}))};
++    return {openPortal,revisions:[journal.receipt?.revision,journal.paving?.revision,journal.revision],
+       expected:[journal.placementSha256,journal.pavedStageSha256],name:row.name,roads:row.roads,
+       blocks:road.map(({at})=>t.block(...at)),faults:t.gpuUploadFaults(),
+       features:features.map(f=>({...f,id:t.block(...f.at)})),
+       banks:Object.fromEntries(await Promise.all(Object.entries(image).map(async([k,v])=>[k,await sha(JSON.stringify(v))])))};
+-  },{scope,road:R.road,features});
+-  assert.deepEqual(result,{revisions:[1,2,2],expected,name:identity.name,roads:R.road.map(c=>c.at.join(',')),
++  },{scope,road:R.road,features,portal:ochre.portal,fixture:ochre.fixture,passage:ochre.passage});
++  const openPortal={body:[ochre.portal,[1115,13,-394]].map(at=>({at,id:0})),entrance:[],footing:report.ochrehollow.footing,
++    pack5:[ochre.fixture],sample:{symbolicId:'pack5:080',variant:'hearth-running-bond'},pack2Count:3,
++    ownerFacts:R.road.map(({at,state})=>({at,base:0,cell:[...at,71,state],id:71}))};
++  assert.deepEqual(result,{openPortal,revisions:[1,2,2],expected,name:identity.name,roads:R.road.map(c=>c.at.join(',')),
+     blocks:R.road.map(()=>71),features,faults:[],banks:report.expectedBanks});
+   return result;
+ }
+@@ -254,72 +285,32 @@
+     return t.flightInfo().resident&&p.onGround&&!p.creative&&Math.hypot(p.x-x,p.z-z)<.06&&Math.abs(p.feet-y)<.025;
+   },[x,y,z]);
+   await aimStockVoxel(page,threshold.at,1.8);
+-  // Flight readiness covers the player, not every authored section in the
+-  // road view. Wait for the actual in-window owners, including the lower
+-  // walls beneath the roof. An incomplete exterior must fail with evidence.
+-  const owners=new Set();
+-  for(const row of original.placements){
+-    const cell=physicalRegionAt(...globalAt(row.at));
+-    assert(cell);
+-    if(Math.abs(cell.cx-Math.floor(x/16))<=2&&Math.abs(cell.cz-Math.floor(z/16))<=2)owners.add(cell.key);
+-  }
+-  assert(owners.size>0);
+-  const exterior=async({keys,road,frames})=>{
+-    const t=window.__mythwroughtTest, d=document.querySelector('#scene').dataset;
+-    const start=performance.now();
+-    let consecutive=0,previous=-1,last,first;
+-    for(let i=0;i<480;i++){
+-      await new Promise(requestAnimationFrame);
+-      const s=t.snapshot(), pose=t.m5ObservedPose(), frame=Number(d.renderedFrames);
+-      const missing=keys.filter(k=>!s.chunks.includes(k)), pending=keys.filter(k=>s.pending.includes(k));
+-      const faults=t.gpuUploadFaults();
+-      const ready=!missing.length&&!pending.length&&!faults.length&&!s.graphics.lost&&s.graphics.shaderReady&&
+-        pose.onGround&&!pose.creative&&Math.hypot(pose.x-road[0],pose.z-road[2])<=.18&&Math.abs(pose.feet-road[1])<=.025;
+-      last={frame,missing,pending,faults,ready,ms:performance.now()-start};
+-      first??=last;
+-      if(!ready)consecutive=0;
+-      else if(frame>previous)consecutive++;
+-      previous=frame;
+-      if(consecutive>=frames||last.ms>=16000||faults.length||s.graphics.lost||frames===1)break;
+-    }
+-    return {first,last,consecutive,ok:consecutive>=frames};
+-  };
+-  async function takeExterior(name,file){
+-    const input={keys:[...owners].sort(),road:route[0]};
+-    const capture=report[name+'Residency']={keys:input.keys};
+-    capture.before=await page.evaluate(exterior,{...input,frames:4});
+-    assert(capture.before.ok,JSON.stringify(capture.before.last));
++  const allKeys=report.ochrehollow.keys;
++  async function takeCamera(name,file,target){
++    const pose=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
++    const selection=imageCheck.select(pose),keys=selection.selected;
++    const capture=report[name+'Residency']={keys,selection};
++    const params={keys,all:allKeys,target};
++    capture.before=await page.evaluate(ochre.waitCamera,{...params,frames:4});
++    assert(capture.before.ok,name+' camera '+JSON.stringify(capture.before.last));
+     const bytes=await page.screenshot({path:resolve(out,file)});
+-    capture.after=await page.evaluate(exterior,{...input,frames:1});
+-    assert(capture.after.ok,JSON.stringify(capture.after.last));
++    capture.after=await page.evaluate(ochre.waitCamera,{...params,frames:1,afterFrame:capture.before.last.frame});
++    assert(capture.after.ok,name+' post-capture '+JSON.stringify(capture.after.last));
+     return sha(bytes);
+   }
+-  report.front=await takeExterior('front','front.png');
+-  // A large original can span more owners than the renderer keeps at once.
+-  // Observe only the existing grounded walk. Never move the player for this.
+-  const allKeys=[...new Set(original.placements.map(row=>physicalRegionAt(...globalAt(row.at)).key))].sort();
+-  const coverage=page.evaluate(async keys=>{
+-    const t=window.__mythwroughtTest, canvas=document.querySelector('#scene');
+-    const streak=new Map(), hits=new Map();
+-    const start=performance.now();
+-    let previous=-1;
+-    while(performance.now()-start<205000 && hits.size<keys.length){
+-      await new Promise(requestAnimationFrame);
+-      const frame=Number(canvas.dataset.renderedFrames);
+-      if(frame===previous)continue;
+-      previous=frame;
+-      const s=t.snapshot(), pose=t.m5ObservedPose();
+-      if(s.graphics.lost||t.gpuUploadFaults().length)throw Error('Invalid rendering during approach');
+-      for(const k of keys){
+-        if(hits.has(k))continue;
+-        const ready=s.graphics.shaderReady&&s.chunks.includes(k)&&!s.pending.includes(k);
+-        const count=ready?(streak.get(k)??0)+1:0;
+-        streak.set(k,count);
+-        if(count>=4&&pose.onGround&&!pose.creative)hits.set(k,{key:k,frame,count,x:pose.x,feet:pose.feet,z:pose.z});
+-      }
+-    }
+-    return {keys,hits:[...hits.values()],elapsedMs:performance.now()-start};
+-  },allKeys).catch(e=>({error:String(e)}));
++  report.front=await takeCamera('front','front.png',route[0]);
++  await progress('front');
++  // Start at the road. Do not count loading frames, a different camera or a different document.
++  const coverage=page.evaluate(ochre.observeWalk,allKeys).catch(e=>({error:String(e)}));
++
++  // Keep the original road pose and aim. Observe a real streak before departing.
++  const alphaOnly=report.ochrehollow.channels.alphaOnly;
++  const frontKeys=report.frontResidency.keys;
++  assert(alphaOnly.length&&alphaOnly.every(c=>frontKeys.includes(c.key)));
++  report.transparentRoad=await page.evaluate(ochre.waitCamera,{keys:frontKeys,all:allKeys,target:route[0],
++    frames:4,requiredAlpha:alphaOnly.map(c=>c.key),afterFrame:report.frontResidency.after.last.frame});
++  assert(report.transparentRoad.ok,'transparent road draw '+JSON.stringify(report.transparentRoad.last));
++  for(const sample of report.transparentRoad.samples)for(const a of alphaOnly)ochre.verifyAlpha(sample,a);
+ 
+   for(const [key,points] of [['inward',route],['outward',route.toReversed()]]){
+     report[key]=await walkStockStopBatch(page,points,0,210000);
+@@ -336,12 +327,20 @@
+       else if(display) await aimStockVoxel(page,display.at);
+       else await aimStockVoxel(page,globalAt([Math.floor(original.footprint.width/2),1,Math.floor(original.footprint.depth/2)]));
+       await page.waitForTimeout(500);
+-      report.inside=sha(await page.screenshot({path:resolve(out,'inside.png')}));
++      report.inside=await takeCamera('inside','inside.png',route.at(-1));
+     }
+   }
+   await aimStockVoxel(page,threshold.at,2);
+-  report.returnView=await takeExterior('return','returned.png');
++  report.returnView=await takeCamera('return','returned.png',route[0]);
++  await page.evaluate(()=>{window.__ochreWalkFinished=true});
+   report.ownerCoverage=await coverage;
++  await progress('observed');
++  ochre.verifyCoverage(report.ownerCoverage,allKeys,alphaOnly);
++  for(const [trip,points] of [[report.inward,route],[report.outward,route.toReversed()]]){
++    assert.deepEqual(trip.completed.map(t=>t.point),points);
++    for(const {point:[px,py,pz],reached:p} of trip.completed)
++      assert(p.seed===scope.seed&&p.onGround&&!p.creative&&Math.hypot(p.x-px,p.z-pz)<=.18&&Math.abs(p.feet-py)<=.025,'stock reviewer checkpoint');
++  }
+   assert(!report.ownerCoverage.error,report.ownerCoverage.error);
+   assert.deepEqual(report.ownerCoverage.hits.map(r=>r.key).sort(),allKeys);
+   await page.locator('#menu').tap();
+@@ -350,6 +349,7 @@
+   await page.getByText('World edits verified and saved',{exact:true}).waitFor();
+   report.settingsSave='World edits verified and saved';
+   report.saved=await inspect();
++  assert.deepEqual(report.saved,report.before);
+   await retireSavedTab(page,origin);
+   await context.close();context=null;
+   await custody.closed('warm');
+@@ -363,6 +363,8 @@
+   assert.deepEqual(report.cold,report.saved);
+   await context.close();context=null;
+   await custody.closed('cold');
++  const {readDocumentHistory}=await import('./helpers/civ-prestige-cold-custody.mjs');
++  report.documentHistory=await readDocumentHistory(profile,report.browserCustody);
+   assert.deepEqual(report.errors,[]);
+   report.ok=true;
+   await progress('cold');
+diff --git a/tests/helpers/ochrehollow.mjs b/tests/helpers/ochrehollow.mjs
+new file mode 100644
+--- /dev/null
++++ b/tests/helpers/ochrehollow.mjs
+@@ -0,0 +1,303 @@
++import assert from 'node:assert/strict';
++import {createHash} from 'node:crypto';
++import {physicalRegionAt,runtimeMeshKey} from '../../src/world-height.mjs';
++import {planHeightStream} from '../../src/world-height-stream.mjs';
++import {sectionWindow,sectionChunkRadius} from '../../src/depth.mjs';
++import {meshChunk,chunkWindow,collides} from '../../src/voxel.mjs';
++import {waterImmersion} from '../../src/physics.mjs';
++import {meshManual14Chunk} from '../../src/builder-assets/manual14-mesh.mjs';
++import {upperOccupancy} from '../../src/world-height.mjs';
++import {pack2WaterSectionVertices} from '../../src/pack2-integration.mjs';
++import {veilreachUploadedBounds} from '../../src/veilreach/native-volume-frustum.mjs';
++import {composeTerrainMesh,prepareOwnedUpperSource,combineTerrainVertices} from '../../src/terrain-mesh-composition.mjs';
++import {traverseRetainedDescent} from '../../src/living-underworld/retained-switchback-descent-route.mjs';
++import {pavedRoadPosition} from '../../src/civilization/village-road.mjs';
++const eq=assert.deepEqual,sha=x=>createHash('sha256').update(x).digest('hex'),hash=x=>sha(JSON.stringify(x));
++export const pairPin='b26b7d872d1c230a0f145c874070305a0f774f8069a4ca98f3782cc5f56a15cc';
++export const seal='ce1b13b9d5cdf595899951c4da6f9653f813eab9ae156fc823f435337087fd12';
++export const sourceVersion='d7a898149e4d9228651806ff4f44332f6bd2663b185a3b7b4dd831dfe201cbb3';
++export const portal=[1115,12,-394],fixture=[1123,12,-390,'pack5:080',0,'hearth-running-bond'];
++export const passage=[[1115,11,-396],[1115,12,-395],portal,[1115,12,-393]];
++const at=p=>p.map((v,i)=>v+[1105,11,-395][i]);
++const xyz=([x,feet,z])=>({x:x-.5,feet,z:z-.5});
++export function checkRoute(world,route,source){
++  assert(route.length<=64);
++  for(const [i,[x,y,z]] of route.entries()){
++    if(i){const [a,b,c]=route[i-1];assert(Math.hypot(x-a,z-c)<=1.46&&Math.abs(y-b)<=1.01,'noncontinuous '+i)}
++    assert(!collides(world,x,y,z)&&collides(world,x,y-.002,z)&&waterImmersion(world,{x,z,feet:y})===0,'dry support '+i);
++  }
++  const covers=([a,b,c])=>route.some(([x,y,z])=>Math.floor(x)===a&&Math.abs(y-b)<.18&&Math.floor(z)===c);
++  for(const p of source.portals)assert(covers(at(p.at)),'unvisited portal');
++  for(const p of source.placements.filter(c=>c.role==='furnishing')){
++    const [x,,z]=at(p.at);
++    assert(route.some(([i,,k])=>Math.hypot(i-x-.5,k-z-.5)<2.5),'unvisited exhibit '+p.purpose);
++  }
++  const points=route.map(xyz);
++  const forward=traverseRetainedDescent(world,points),reverse=traverseRetainedDescent(world,points.toReversed());
++  assert(forward.ok&&reverse.ok,JSON.stringify({forward,reverse}));
++  return {forward,reverse};
++}
++// Read the sealed paving image only. No calls to discovery, planning, placement or storage.
++// Select by the exact drawing stream, never by a missing key or a material name.
++// Mixed sections retain their existing opaque witness. No indexed fallback.
++export function upperDrawChannels(world,owners){
++  const alphaOnly=[],opaque=[];
++  for(const {cx,cz,key,kind} of owners.values()){
++    if(kind!=='upper')continue;
++    const section=1;
++    eq(runtimeMeshKey(cx,cz,section),key,'outside the reviewed first upper section');
++    assert(upperOccupancy(world,key));
++    let raw=meshChunk(world,cx,cz,section);
++    const layer=meshManual14Chunk(world.manual14Layer,cx,cz,section,{beforeUpperOpaque:n=>{
++      if(!world.pack3Runtime.chunkNeedsIndex(cx,cz,section))raw=prepareOwnedUpperSource(raw,n);
++    }});
++    const mesh=composeTerrainMesh(raw,world.pack3Runtime,layer.opaque,world.pack5Layer?.upperMesh(key),cx,cz,section,
++      layer.packedOpaque,layer.indexedOpaque,{reuseSurfaceSource:true});
++    if(mesh.vertices.length||mesh.styledOpaque||mesh.roofInstances||layer.packedOpaque){opaque.push(key);continue}
++    assert(!layer.indexedOpaque&&!layer.indexedTransparent&&layer.transparent.length>0,'unknown transparent representation');
++    const natural=pack2WaterSectionVertices(world,cx,cz,section);
++    eq(natural.length,0,'mixed natural/constructed transparent stream');
++    const v=combineTerrainVertices(natural,layer.transparent);
++    assert(v instanceof Float32Array&&v.length%27===0);
++    const position=new Float32Array(v.length/3);
++    for(let i=0;i<v.length/9;i++)for(let a=0;a<3;a++)position[3*i+a]=v[9*i+a];
++    alphaOnly.push({key,count:v.length/9,byteLength:v.byteLength,positionSha256:sha(position),
++      streamSha256:sha(v),bounds:veilreachUploadedBounds(v)});
++  }
++  assert(new Set(alphaOnly.map(r=>r.streamSha256)).size===alphaOnly.length);
++  return {opaque:opaque.sort(),alphaOnly};
++}
++export function inspectImage(world,source,plan,image){
++  eq(hash(source),sourceVersion);eq(plan.pose,{origin:[1105,11,-395],turns:0});
++  eq(plan.scope,{site:'civ:surface-v1:-269042980:1:-1',seed:-269042980,generator:'mythwrought-world-ascension-v120'});
++  eq(plan.original,{canonicalId:'r1:greenhouse:desert:small:001',sourceVersion});
++  eq(source.placements[1468].asset,fixture[3]);eq(at(source.placements[1468].at),fixture.slice(0,3));
++  eq(source.portals.filter(p=>p.from==='outside').map(p=>at(p.at)),[portal]);
++  eq(source.architecturalIdentity.growing,false);
++  assert(!source.placements.some(p=>p.role==='door'||p.operational||p.workingMechanics));
++  eq(JSON.parse(image.pack5[0]).entries,[fixture]);
++  eq(world.pack5Layer.cell(fixture.slice(0,3)),{anchor:fixture.slice(0,3),symbolicId:fixture[3],rotation:0,variant:fixture[5]});
++  const owners=new Map();
++  for(const row of source.placements){
++    const region=physicalRegionAt(...at(row.at));owners.set(region.key,region);
++  }
++  const keys=[...owners.keys()].sort(),ground=[];
++  eq(keys.length,10);
++  for(const {cx,cz,kind,key} of owners.values()){
++    if(kind!=='surface')continue;
++    const layer=meshManual14Chunk(world.manual14Layer,cx,cz,0);
++    const m=composeTerrainMesh(meshChunk(world,cx,cz,0),world.pack3Runtime,layer.opaque,null,cx,cz,0,layer.packedOpaque,layer.indexedOpaque,{reuseSurfaceSource:true});
++    assert(!m.styledOpaque&&!m.indices&&!m.indexRanges&&m.vertices.length>0);
++    const vertices=m.vertices,count=vertices.length/9,positions=new Float32Array(count*3);
++    for(let i=0;i<count;i++)for(let k=0;k<3;k++)positions[i*3+k]=vertices[i*9+k];
++    ground.push({key,count,positionSha256:sha(Buffer.from(positions.buffer))});
++  }
++  eq(new Set(ground.map(v=>v.positionSha256)).size,5);
++  const channels=upperDrawChannels(world,owners);
++  eq([...channels.opaque,...channels.alphaOnly.map(r=>r.key),...ground.map(r=>r.key)].sort(),keys);
++  const select=pose=>{
++    const {x,z,feet}=pose;assert([x,z,feet].every(Number.isFinite)&&feet>3&&feet<16);
++    const sections=sectionWindow(feet,false),candidates=[];
++    const legacy=sections.flatMap(s=>chunkWindow(x,z,sectionChunkRadius(s,sections[0])).map(c=>({...c,section:s})));
++    const chosen=planHeightStream(world,pose,legacy,candidates).map(c=>runtimeMeshKey(c.cx,c.cz,c.section));
++    // A nonempty exchange list would require dynamic frustum/eviction decisions.
++    // Refuse such a camera instead of treating a static ranking as a live request.
++    eq(candidates,[],'surface turn exchange requires separate capture');
++    const selected=keys.filter(k=>chosen.includes(k));assert(selected.length>0);
++    return {pose,chosen,selected,deferred:keys.filter(k=>!chosen.includes(k)),exchangeCandidates:candidates};
++  };
++  const surfaces=[];
++  for(const [i,{at:[x,y,z],state,prior}] of plan.road.cells.entries()){
++    eq([x,y,z,prior,state],[1115,10,-399-i,261,{id:71,rotation:0}]);
++    eq(world.getPack2State(x,y,z),state);eq(world.get(x,y,z),71);eq(world.base.get(x,y,z),0);
++    const probes=[0,.1].map(dx=>{
++      const {feet}=pavedRoadPosition(world,x+dx,y+1,z);
++      const p={x:x+dx+.5,feet,z:z+.5};
++      assert(!collides(world,p.x,feet,p.z)&&collides(world,p.x,feet-.002,p.z)&&waterImmersion(world,p)===0);
++      return p;
++    });
++    eq(probes.map(p=>p.feet),[10.93017578125,10.920166015625]);surfaces.push(probes);
++  }
++  eq(surfaces.length,3);
++  const footing=passage.map(([x,y,z])=>[x,y-1,z,world.get(x,y-1,z)]);
++  for(const [x,y,z] of [portal,[1115,13,-394]]){eq(world.get(x,y,z),0);eq(world.getPack2State(x,y,z),null)}
++  const ready=route=>{
++    const road=select({x:route[0][0],feet:route[0][1],z:route[0][2]}),[x,feet,z]=route.at(-1),interior=select({x,feet,z});
++    eq(road.selected.length,8);eq(interior.selected,keys);
++    return {keys,channels,ground,road,interior,surfaces,footing,fixture,portal,travel:checkRoute(world,route,source)};
++  };
++  return {ready,select};
++}
++
++// Playwright init observer, following tests/helpers/upper-compact-roof-witness.mjs.
++// The upper list only covers opaque geometry. Ground and purely transparent
++// sections require positive evidence from the appropriate draw pass.
++// Forward every original call untouched. No GL writes, frame changes or game hooks.
++export function observeGround({ground:expected,alphaOnly}){
++  if(location.pathname!=='/'||location.search!=='?alpha-preview')return;
++  const proto=WebGL2RenderingContext.prototype,put=proto.bufferData,draw=proto.drawArrays;
++  const attached=new WeakMap(),records=new WeakMap(),frames=new Map(),errors=[];
++  const sizes=new Set([...expected,...alphaOnly].map(g=>g.count)),alphaFrames=new Map();
++  const alphaKeys=alphaOnly.map(x=>x.key);
++  const hex=buffer=>Array.from(new Uint8Array(buffer),b=>b.toString(16).padStart(2,'0')).join('');
++  const bind=proto.bindBuffer;
++  proto.bindBuffer=function(target,buffer){
++    const answer=Reflect.apply(bind,this,arguments);
++    if(target===this.ARRAY_BUFFER)attached.set(this,buffer);return answer;
++  };
++  proto.bufferData=function(target,data){
++    const answer=Reflect.apply(put,this,arguments);
++    try{
++      const buffer=attached.get(this);
++      if(target===this.ARRAY_BUFFER&&buffer){
++        records.delete(buffer);
++        if(data instanceof Float32Array && sizes.has(data.length/9)&&this.canvas.id==='scene'&&arguments.length===3){
++          const count=data.length/9,xyz=new Float32Array(count*3),row={};
++          for(let i=0;i<count;i++)for(let k=0;k<3;k++)xyz[i*3+k]=data[i*9+k];
++          records.set(buffer,row);
++          const candidates=alphaOnly.filter(a=>a.count===count&&a.byteLength===data.byteLength);
++          Promise.all([crypto.subtle.digest('SHA-256',xyz),candidates.length?crypto.subtle.digest('SHA-256',data):null])
++            .then(([raw,full])=>{
++              const h=hex(raw);
++              row.owner=expected.find(g=>g.positionSha256===h&&g.count===count);
++              if(full)row.alpha=candidates.find(a=>a.positionSha256===h&&a.streamSha256===hex(full));
++            }).catch(e=>errors.push(String(e)));
++        }
++      }
++    }catch(e){errors.push(String(e))}
++    return answer;
++  };
++  // Reject a stale upload hash after an in-place update.
++  const sub=proto.bufferSubData;
++  proto.bufferSubData=function(target){
++    const answer=Reflect.apply(sub,this,arguments);
++    if(target===this.ARRAY_BUFFER)records.delete(attached.get(this));
++    return answer;
++  };
++  proto.drawArrays=function(mode,first,count){
++    const answer=Reflect.apply(draw,this,arguments);
++    try{
++      if(mode===this.TRIANGLES&&first===0&&sizes.has(count)&&this.canvas.id==='scene'){
++        const buf=attached.get(this),row=records.get(buf);
++        if(row?.alpha?.count===count){
++          const gl=this,program=gl.getParameter(gl.CURRENT_PROGRAM),idx=gl.getAttribLocation(program,'aPos');
++          if(idx<0||gl.getParameter(gl.ARRAY_BUFFER_BINDING)!==buf||
++            gl.getVertexAttrib(idx,gl.VERTEX_ATTRIB_ARRAY_BUFFER_BINDING)!==buf||
++            !gl.getVertexAttrib(idx,gl.VERTEX_ATTRIB_ARRAY_ENABLED)||
++            gl.getVertexAttrib(idx,gl.VERTEX_ATTRIB_ARRAY_TYPE)!==gl.FLOAT||
++            gl.getVertexAttribOffset(idx,gl.VERTEX_ATTRIB_ARRAY_POINTER)!==0||
++            gl.getVertexAttrib(idx,gl.VERTEX_ATTRIB_ARRAY_STRIDE)!==36||
++            gl.getVertexAttrib(idx,gl.VERTEX_ATTRIB_ARRAY_SIZE)!==3)throw Error('wrong transparent vertex stream');
++          const frame=Number(gl.canvas.dataset.renderedFrames);
++          const sample={frame,key:row.alpha.key,streamSha256:row.alpha.streamSha256,positionSha256:row.alpha.positionSha256,
++            mode,first,count,blend:gl.isEnabled(gl.BLEND),depthWrite:gl.getParameter(gl.DEPTH_WRITEMASK),
++            src:gl.getParameter(gl.BLEND_SRC_RGB),dst:gl.getParameter(gl.BLEND_DST_RGB)};
++          if(!sample.blend||sample.depthWrite||sample.src!==gl.SRC_ALPHA||sample.dst!==gl.ONE_MINUS_SRC_ALPHA)
++            throw Error('unexpected transparent draw state');
++          if(!alphaFrames.has(frame))alphaFrames.set(frame,new Map());
++          alphaFrames.get(frame).set(sample.key,sample);
++          while(alphaFrames.size>8)alphaFrames.delete(alphaFrames.keys().next().value);
++        }
++        if(row?.owner?.count===count){
++          // Check that the live position stream uses this same bound array.
++          if(!row.checked){
++            const program=this.getParameter(this.CURRENT_PROGRAM),idx=this.getAttribLocation(program,'aPos');
++            if(idx<0 || this.getVertexAttrib(idx,this.VERTEX_ATTRIB_ARRAY_BUFFER_BINDING)!==buf ||
++                this.getVertexAttrib(idx,this.VERTEX_ATTRIB_ARRAY_STRIDE)!==36 ||
++                this.getVertexAttrib(idx,this.VERTEX_ATTRIB_ARRAY_SIZE)!==3)throw Error('unexpected terrain position binding');
++            row.checked=true;
++          }
++          const frame=Number(this.canvas.dataset.renderedFrames);
++          if(!frames.has(frame))frames.set(frame,new Set());
++          frames.get(frame).add(row.owner.key);
++          while(frames.size>8)frames.delete(frames.keys().next().value);
++        }
++      }
++    }catch(e){if(!errors.length)errors.push(String(e))}
++    return answer;
++  };
++  Object.defineProperty(window,'__ochreDraws',{value:frame=>({keys:[...(frames.get(frame)??[])],errors:[...errors],
++    alphaKeys:[...alphaKeys],alpha:[...(alphaFrames.get(frame)?.values()??[])]})});
++}
++
++export async function waitCamera({keys,all,target,frames,afterFrame,requiredAlpha=[]}){
++  const t=window.__mythwroughtTest,canvas=document.querySelector('#scene'),start=performance.now();
++  let previous=Math.max(Number(canvas.dataset.renderedFrames),afterFrame??-1),first,last,consecutive=0;
++  const samples=[];
++  for(let i=0;i<480;i++){
++    await new Promise(requestAnimationFrame);
++    const frame=Number(canvas.dataset.renderedFrames);
++    if(frame<=previous){if(performance.now()-start>=16000)break;continue}
++    const s=t.snapshot(),pose=t.m5ObservedPose(),faults=t.gpuUploadFaults(),wet=t.observedWaterImmersion();
++    const requested=all.filter(k=>s.chunks.includes(k)||s.pending.includes(k));
++    const missing=keys.filter(k=>!s.chunks.includes(k)),pending=keys.filter(k=>s.pending.includes(k));
++    const unexpected=requested.filter(k=>!keys.includes(k));
++    const ground=window.__ochreDraws(frame),upper=(canvas.dataset.veilreachVisibleOwners??'').split(';').filter(k=>all.includes(k));
++    const alphaKeys=ground.alpha.map(a=>a.key);
++    const drawn=[...ground.keys,...upper.filter(k=>!ground.alphaKeys.includes(k)),...alphaKeys].sort();
++    const alphaMissing=requiredAlpha.filter(k=>!alphaKeys.includes(k));
++    const ready=!alphaMissing.length&&!missing.length&&!pending.length&&!unexpected.length&&!faults.length&&!s.graphics.lost&&
++      !ground.errors.length&&s.graphics.shaderReady&&pose.onGround&&!pose.creative&&wet===0&&
++      Math.hypot(pose.x-target[0],pose.z-target[2])<=.18&&Math.abs(pose.feet-target[1])<=.025;
++    last={frame,pose,wet,alpha:ground.alpha,alphaMissing,missing,pending,unexpected,requested,drawn,errors:ground.errors,faults,ready,ms:performance.now()-start};
++    first??=last;
++    if(!ready||frame!==previous+1){consecutive=0;samples.length=0}
++    if(ready){consecutive++;samples.push(last)}
++    previous=frame;
++    if(consecutive>=frames||last.ms>=16000||faults.length||s.graphics.lost||ground.errors.length||frames===1)break;
++  }
++  return {first,last,consecutive,samples,ok:consecutive>=frames};
++}
++
++// Observe actual draws concurrently over the views and movement. Sampling never supplies a movement input.
++export async function observeWalk(keys){
++  const t=window.__mythwroughtTest,canvas=document.querySelector('#scene'),start=performance.now();
++  const rows=new Map(keys.map(k=>[k,[]])),hits=new Map();
++  let prev=-1,firstFrame=null,last;
++  while(performance.now()-start<205000 && hits.size<keys.length){
++    await new Promise(requestAnimationFrame);
++    const frame=Number(canvas.dataset.renderedFrames);
++    if(!Number.isSafeInteger(frame)||frame<=prev)continue;
++    firstFrame??=frame;
++    const s=t.snapshot(),p=t.m5ObservedPose(),ground=window.__ochreDraws(frame);
++    const sky=(canvas.dataset.veilreachVisibleOwners??'').split(';').filter(Boolean);
++    if(s.graphics.lost||t.gpuUploadFaults().length||ground.errors.length)throw Error('draw observation fault '+JSON.stringify(ground.errors));
++    const wet=t.observedWaterImmersion();
++    const drawn=keys.filter(k=>ground.alphaKeys.includes(k)?ground.alpha.some(a=>a.key===k&&a.frame===frame):
++      (k.startsWith('sky:')?sky:ground.keys).includes(k));
++    last={frame,drawn,alpha:ground.alpha,resident:keys.filter(k=>s.chunks.includes(k)),pending:keys.filter(k=>s.pending.includes(k)),pose:p,wet};
++    for(const key of keys){
++      if(hits.has(key))continue;
++      const streak=rows.get(key);
++      if(prev+1!==frame)streak.length=0;
++      if(!drawn.includes(key)||!s.chunks.includes(key)||s.pending.includes(key)||!s.graphics.shaderReady||!p.onGround||p.creative||wet!==0){
++        streak.length=0;continue;
++      }
++      streak.push(last);
++      if(streak.length===4)hits.set(key,{key,frame,count:4,x:p.x,feet:p.feet,z:p.z,
++        source:ground.alphaKeys.includes(key)?'WebGL2.drawArrays.alpha':key.startsWith('sky:')?'veilreachVisibleOwners':'WebGL2.drawArrays',samples:[...streak]});
++    }
++    prev=frame;
++    if(window.__ochreWalkFinished)break;
++  }
++  return {keys,hits:[...hits.values()],firstFrame,last,elapsedMs:performance.now()-start,missing:keys.filter(k=>!hits.has(k))};
++}
++export function verifyAlpha(frame,owner){
++  const matches=frame.alpha.filter(a=>a.key===owner.key);eq(matches.length,1);
++  // WebGL TRIANGLES, SRC_ALPHA, ONE_MINUS_SRC_ALPHA.
++  eq(matches[0],{frame:frame.frame,key:owner.key,streamSha256:owner.streamSha256,positionSha256:owner.positionSha256,
++    mode:4,first:0,count:owner.count,blend:true,depthWrite:false,src:770,dst:771});
++}
++export function verifyCoverage(proof,keys,alphaOnly){
++  assert(!proof.error,proof.error);eq(proof.keys,keys);eq(proof.missing,[]);
++  eq(proof.hits.map(h=>h.key).sort(),keys);
++  for(const h of proof.hits){
++    const alpha=alphaOnly.find(a=>a.key===h.key);
++    eq(h.source,alpha?'WebGL2.drawArrays.alpha':h.key.startsWith('sky:')?'veilreachVisibleOwners':'WebGL2.drawArrays');
++    eq(h.count,4);eq(h.samples.length,4);
++    for(const [i,s] of h.samples.entries()){
++      eq(s.frame,h.frame-3+i);if(alpha)verifyAlpha(s,alpha);
++      assert(s.drawn.includes(h.key)&&s.resident.includes(h.key)&&!s.pending.includes(h.key)&&s.pose.onGround&&!s.pose.creative&&s.wet===0);
++    }
++  }
++}

@@ -1,0 +1,136 @@
+{
+  "result": {
+    "control": false,
+    "input": "39e877ba1b16f5ae7792e273eb7518c115b8ff4c749e87ca83b250d075f52a6e",
+    "prior": {
+      "count": 230,
+      "sha256": "0febb9d49ae0e78b87bc5b535f923c560102da7b22e5bd4612da3657e0d447ad"
+    },
+    "subject": {
+      "canonicalId": "r1:greenhouse:desert:small:001",
+      "sourceVersion": "d7a898149e4d9228651806ff4f44332f6bd2663b185a3b7b4dd831dfe201cbb3",
+      "role": "passive-public-access",
+      "placementContractSha256": "87ee7ddc1ff53e72feddecfef5f9b6ea4a7076d58bec91017790865c67771fab",
+      "prefabDependenciesSha256": "898cb05ab759e9510ea2fa2bb51e8b153e869a4a4dd408a41f546c16af80c16c"
+    },
+    "doorPairs": 0,
+    "overrides": 1,
+    "scopes": [
+      {
+        "site": "civ:surface-v1:-1992588763:-3:-1",
+        "seed": -1992588763,
+        "generator": "mythwrought-world-ascension-v120",
+        "classification": "village",
+        "biome": "desert",
+        "origin": [
+          -1845,
+          9,
+          -378
+        ],
+        "turns": 0,
+        "baselineSha256": "3489d60bda7b1be87a8e65084541fb7c33e206d0b1109f33a1e8a87e5d791daa",
+        "runtimeDependenciesSha256": "0892ed71420ed4af617ef89841125c2aeab9a36c075b173676f75972c347b0a6",
+        "placementSha256": "422d4ee191f31d05060ef9dbcdf7194cf8fac30205bea823a0a76895a10a80d5",
+        "pavingSha256": "4ce0d734d8eae75996fcc3a274072bb375dcbbacd87be0c3649f326754475f82",
+        "placementAuthority": "prestige",
+        "servicePath": "ordinary",
+        "prestigePlanSha256": "e710458f2572abd2d77c7a9deacb1377cbaa792f96f646c23ee3fa7edb96e58a",
+        "prestigeBeforeSha256": "3489d60bda7b1be87a8e65084541fb7c33e206d0b1109f33a1e8a87e5d791daa"
+      },
+      {
+        "site": "civ:surface-v1:-269042980:1:-1",
+        "seed": -269042980,
+        "generator": "mythwrought-world-ascension-v120",
+        "biome": "desert",
+        "classification": "village",
+        "origin": [
+          1105,
+          11,
+          -395
+        ],
+        "turns": 0,
+        "baselineSha256": "58ca8d98dfdaf59fe9ba045ef1269afba118781d85cd36beb84f1b47af38163b",
+        "runtimeDependenciesSha256": "ce1b13b9d5cdf595899951c4da6f9653f813eab9ae156fc823f435337087fd12",
+        "placementSha256": "3a969d0b330f96a6b3e772e356f37eb6bc7704a0f939bcc91ce53c43bb9a1498",
+        "pavingSha256": "cf843bb7d7eb8fcbf7b2d52069321362e359e648327805c8c5cf258c80ed3ad5",
+        "placementAuthority": "prestige",
+        "servicePath": "ordinary",
+        "prestigePlanSha256": "c20f04765a907f45f04a04e6297f11ae5da49d008008d7e78b523fd5d4c7c609",
+        "prestigeBeforeSha256": "58ca8d98dfdaf59fe9ba045ef1269afba118781d85cd36beb84f1b47af38163b"
+      }
+    ],
+    "dependencyDrift": [],
+    "currentSeal": "ce1b13b9d5cdf595899951c4da6f9653f813eab9ae156fc823f435337087fd12",
+    "approvalGranted": false,
+    "newlyAdmitted": 0,
+    "status": "needs-independent-owner-review",
+    "handback": [
+      {
+        "site": "civ:surface-v1:-1992588763:-3:-1",
+        "receipt": "4dba1c588184f2d6c4f6c10b835d746c43fa25ddedfdc578845e08720bf5ba56",
+        "seal": "0892ed71420ed4af617ef89841125c2aeab9a36c075b173676f75972c347b0a6",
+        "to": "d857ca3aeacb9d7465016d3230ef3aa27b8d3625",
+        "targetSeal": "ce1b13b9d5cdf595899951c4da6f9653f813eab9ae156fc823f435337087fd12",
+        "differences": [],
+        "recheck": [],
+        "from": "40db90a628e198641df56c2b3d9d2d1e4f93f3b1",
+        "owner": {
+          "operator": "personal",
+          "session": "dot-20261218-publisher-01"
+        },
+        "review": "b9682dda7c3d816a531c6ca9db88c412ff978723bf84b1d640b9a2f72eac0044",
+        "state": "verified-unchanged"
+      },
+      {
+        "site": "civ:surface-v1:-269042980:1:-1",
+        "receipt": "45efa9ec87c253d3262e6df61a2e43c69e50d88532819f82eb348333bcc15e21",
+        "seal": "ce1b13b9d5cdf595899951c4da6f9653f813eab9ae156fc823f435337087fd12",
+        "to": "d857ca3aeacb9d7465016d3230ef3aa27b8d3625",
+        "targetSeal": "ce1b13b9d5cdf595899951c4da6f9653f813eab9ae156fc823f435337087fd12",
+        "differences": [],
+        "recheck": [],
+        "state": "current"
+      }
+    ]
+  },
+  "plan": {
+    "id": "r1:greenhouse:desert:small:001",
+    "version": "d7a898149e4d9228651806ff4f44332f6bd2663b185a3b7b4dd831dfe201cbb3",
+    "classes": [
+      "village"
+    ],
+    "subject": {
+      "canonicalId": "r1:greenhouse:desert:small:001",
+      "sourceVersion": "d7a898149e4d9228651806ff4f44332f6bd2663b185a3b7b4dd831dfe201cbb3",
+      "role": "passive-public-access",
+      "placementContractSha256": "87ee7ddc1ff53e72feddecfef5f9b6ea4a7076d58bec91017790865c67771fab",
+      "prefabDependenciesSha256": "898cb05ab759e9510ea2fa2bb51e8b153e869a4a4dd408a41f546c16af80c16c"
+    },
+    "prior": {
+      "count": 230,
+      "sha256": "0febb9d49ae0e78b87bc5b535f923c560102da7b22e5bd4612da3657e0d447ad"
+    },
+    "approvals": "bfd148534ba4402839d729d2f058bc7bf556a0ada131918c244f9757f5348783",
+    "receipts": {
+      "structural": "ebf0f9dc4f9a090b8c6a3827e996029cafd5a92584eda496bfe911800c80993c",
+      "visual": "ebf0f9dc4f9a090b8c6a3827e996029cafd5a92584eda496bfe911800c80993c",
+      "placement": "4dba1c588184f2d6c4f6c10b835d746c43fa25ddedfdc578845e08720bf5ba56",
+      "functional": "9589a11fd900fdeb61cdb3b08d4d8c525a0cff7e1811e56523274f6b679d8738"
+    },
+    "prefab": "0500a230f3f84a944c18222f46ea38e0fd062a560ad2affcbfc38f9d25df77fc",
+    "sites": [
+      "4dba1c588184f2d6c4f6c10b835d746c43fa25ddedfdc578845e08720bf5ba56",
+      "45efa9ec87c253d3262e6df61a2e43c69e50d88532819f82eb348333bcc15e21"
+    ],
+    "fixtures": {
+      "count": 1,
+      "paired": false,
+      "sha256": "f37b39dfebe71289a632b4a3c57ef67ddda71bff82b7a49ab12e2ac1ed5b80cf"
+    },
+    "doors": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "statics": "1ca59c5593946c181a9bfd99423ec650e0e9bb3a9323f9a5f6db875427ced845",
+    "otherServices": "2eafdb952c6ed26906503c7331d4814d98250ac7fc0c4e530e01a9db89ea3981",
+    "otherHomes": "6ee10196514bd7693c8a2aa9008f27bac8a8968e39e79b0d8c46573c84fe3bae"
+  },
+  "ownerReviewPin": "b9682dda7c3d816a531c6ca9db88c412ff978723bf84b1d640b9a2f72eac0044"
+}

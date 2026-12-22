@@ -1,0 +1,333 @@
+diff --git a/tests/civ-prestige-initial-road-browser.mjs b/tests/civ-prestige-initial-road-browser.mjs
+index b2a1276e5ca27bd606839228065d2c0f30b30c15..2b4df2b5f35bfea3df6a6a52eb3cc81c1d3ab06e 100644
+--- a/tests/civ-prestige-initial-road-browser.mjs
++++ b/tests/civ-prestige-initial-road-browser.mjs
+@@ -108,6 +108,12 @@ if(connectorMode){
+   assert.equal(sha(paving),connector.binding.native[1]);
+   previous=await bridge.checkOccupiedPredecessor(connector);
+ }
++// The connector uses the real stock window on this same reopened final image.
++const allKeys=[...new Set(original.placements.map(row=>physicalRegionAt(...globalAt(row.at)).key))].sort();
++const view=connector&&await import('./helpers/prestige-connector-view.mjs');
++const observer=connector&&await import('./helpers/prestige-connector-draws.mjs');
++let selection,draws;
++const connectorCourse=retained=>retained.walk.course.slice(1).map(({x,feet,z})=>[x+.5,feet,z+.5]);
+ const mounted=await inspectSavedVillageStage(paving,world=>{
+   assert.ok(verifyPavedVillageConnections(world,[plan.road.route]).ok);
+   const walk=inspectWalkableSettlementEntrance(world,{plan:{entrances:[threshold]},approaches:[lane]},threshold);
+@@ -116,10 +122,15 @@ const mounted=await inspectSavedVillageStage(paving,world=>{
+     const feet=world.get(x,y-1,z)===71?pavedRoadPosition(world,x,y,z).feet:y;
+     return [x+.5,feet,z+.5];
+   });
+-  return {walk,road,...(connector && {retained:bridge.checkOccupiedFinal(world,connector,previous)}),...(beacon && {beacon:beacon.check(world)})};
++  const retained=connector&&bridge.checkOccupiedFinal(world,connector,previous);
++  if(connector){
++    assert.equal(assets['./src/main.mjs'],observer.gamePin);
++    selection=view.walkPlans(world,allKeys,connectorCourse(retained).concat(connector.localStops.map(globalAt)));
++  }
++  return {walk,road,...(connector && {retained}),...(beacon && {beacon:beacon.check(world)})};
+ },{allowCompactPack1:true});
+ const entrance=mounted.walk.course.map(({x,feet,z})=>[x+.5,feet,z+.5]);
+-const route=connector ? mounted.retained.walk.course.slice(1).map(({x,feet,z})=>[x+.5,feet,z+.5]) : mounted.road.concat(entrance);
++const route=connector ? connectorCourse(mounted.retained) : mounted.road.concat(entrance);
+ const interior=JSON.parse(extraStops);
+ assert.ok(Array.isArray(interior)&&interior.length<=32);
+ for(const point of interior){
+@@ -147,6 +158,7 @@ const report={scope,identity,plot:P.plots[0],expected,pairPin,manifestPin,releas
+   settlementApproval:false,catalogApproval:false};
+ if(beacon)report.beacon=beacon;
+ if(connector){
++  Object.assign(report,{selection,allKeys,frontKeys:selection.views.front.keys});
+   report.connector=connector.binding;
+   report.previous=previous;
+   assert(route.length<=64);
+@@ -326,13 +338,13 @@ try{
+   // road view. Wait for the actual in-window owners, including the lower
+   // walls beneath the roof. An incomplete exterior must fail with evidence.
+   const owners=new Set();
+-  for(const row of original.placements){
++  if(!connector)for(const row of original.placements){
+     const cell=physicalRegionAt(...globalAt(row.at));
+     assert(cell);
+     if(Math.abs(cell.cx-Math.floor(x/16))<=2&&Math.abs(cell.cz-Math.floor(z/16))<=2)owners.add(cell.key);
+   }
+-  assert(owners.size>0);
+-  const exterior=async({keys,road,frames})=>{
++  assert(connector||owners.size>0);
++  const exterior=async({keys,road,frames,center,seed})=>{
+     const t=window.__mythwroughtTest, d=document.querySelector('#scene').dataset;
+     const start=performance.now();
+     let consecutive=0,previous=-1,last,first;
+@@ -341,20 +353,23 @@ try{
+       const s=t.snapshot(), pose=t.m5ObservedPose(), frame=Number(d.renderedFrames);
+       const missing=keys.filter(k=>!s.chunks.includes(k)), pending=keys.filter(k=>s.pending.includes(k));
+       const faults=t.gpuUploadFaults();
+-      const ready=!missing.length&&!pending.length&&!faults.length&&!s.graphics.lost&&s.graphics.shaderReady&&
++      const current=[Math.floor(pose.x/16),Math.floor(pose.z/16)];
++      const ready=(!center||current.join()===center.join()&&pose.seed===seed)&&
++        !missing.length&&!pending.length&&!faults.length&&!s.graphics.lost&&s.graphics.shaderReady&&
+         pose.onGround&&!pose.creative&&Math.hypot(pose.x-road[0],pose.z-road[2])<=.18&&Math.abs(pose.feet-road[1])<=.025;
+-      last={frame,missing,pending,faults,ready,ms:performance.now()-start};
++      last={frame,missing,pending,faults,ready,ms:performance.now()-start,...(center&&{current,pose})};
+       first??=last;
+       if(!ready)consecutive=0;
+-      else if(frame>previous)consecutive++;
++      else if(frame>previous)consecutive=center&&frame!==previous+1?1:consecutive+1;
+       previous=frame;
+       if(consecutive>=frames||last.ms>=16000||faults.length||s.graphics.lost||frames===1)break;
+     }
+     return {first,last,consecutive,ok:consecutive>=frames};
+   };
+   async function takeExterior(name,file){
+-    const input={keys:[...owners].sort(),road:route[0]};
+-    const capture=report[name+'Residency']={keys:input.keys};
++    const window=selection?.views[name];
++    const input=window?{keys:window.keys,road:window.at,center:window.center,seed:scope.seed}:{keys:[...owners].sort(),road:route[0]};
++    const capture=report[name+'Residency']=window?{...input}:{keys:input.keys};
+     capture.before=await page.evaluate(exterior,{...input,frames:4});
+     assert(capture.before.ok,JSON.stringify(capture.before.last));
+     const bytes=await page.screenshot({path:resolve(out,file)});
+@@ -363,11 +378,14 @@ try{
+     return sha(bytes);
+   }
+   report.front=await takeExterior('front','front.png');
+-  if(connector)await progress('exterior');
++  if(connector){
++    await progress('exterior');
++    draws=await observer.observeDraws(page,origin,assets['./src/main.mjs'],allKeys,scope.seed,
++      report.frontResidency.after.last.frame,selection,route);
++  }
+   // A large original can span more owners than the renderer keeps at once.
+   // Observe only the existing grounded walk. Never move the player for this.
+-  const allKeys=[...new Set(original.placements.map(row=>physicalRegionAt(...globalAt(row.at)).key))].sort();
+-  const coverage=page.evaluate(async keys=>{
++  const coverage=page.evaluate(async ({keys,seed})=>{
+     const t=window.__mythwroughtTest, canvas=document.querySelector('#scene');
+     const streak=new Map(), hits=new Map();
+     const start=performance.now();
+@@ -376,19 +394,21 @@ try{
+       await new Promise(requestAnimationFrame);
+       const frame=Number(canvas.dataset.renderedFrames);
+       if(frame===previous)continue;
++      if(seed!==undefined&&frame!==previous+1)streak.clear();
+       previous=frame;
+       const s=t.snapshot(), pose=t.m5ObservedPose();
+       if(s.graphics.lost||t.gpuUploadFaults().length)throw Error('Invalid rendering during approach');
+       for(const k of keys){
+         if(hits.has(k))continue;
+-        const ready=s.graphics.shaderReady&&s.chunks.includes(k)&&!s.pending.includes(k);
++        const ready=(seed===undefined||pose.seed===seed&&pose.onGround&&!pose.creative)&&
++          s.graphics.shaderReady&&s.chunks.includes(k)&&!s.pending.includes(k);
+         const count=ready?(streak.get(k)??0)+1:0;
+         streak.set(k,count);
+         if(count>=4&&pose.onGround&&!pose.creative)hits.set(k,{key:k,frame,count,x:pose.x,feet:pose.feet,z:pose.z});
+       }
+     }
+     return {keys,hits:[...hits.values()],elapsedMs:performance.now()-start};
+-  },allKeys).catch(e=>({error:String(e)}));
++  },{keys:allKeys,seed:connector?scope.seed:undefined}).catch(e=>({error:String(e)}));
+ 
+   for(const [key,points] of [['inward',route],['outward',route.toReversed()]]){
+     report[key]=await walkStockStopBatch(page,points,0,210000);
+@@ -406,14 +426,20 @@ try{
+       else if(display) await aimStockVoxel(page,display.at);
+       else await aimStockVoxel(page,globalAt([Math.floor(original.footprint.width/2),1,Math.floor(original.footprint.depth/2)]));
+       await page.waitForTimeout(500);
+-      report.inside=sha(await page.screenshot({path:resolve(out,'inside.png')}));
++      report.inside=connector?await takeExterior('inside','inside.png'):sha(await page.screenshot({path:resolve(out,'inside.png')}));
+     }
+   }
+   await aimStockVoxel(page,threshold.at,2);
+   report.returnView=await takeExterior('return','returned.png');
++  if(draws)report.drawCoverage=await draws.finish();
+   report.ownerCoverage=await coverage;
+   assert(!report.ownerCoverage.error,report.ownerCoverage.error);
+   assert.deepEqual(report.ownerCoverage.hits.map(r=>r.key).sort(),allKeys);
++  if(connector){
++    const lower=report.frontResidency.after.last.frame,upper=report.returnResidency.after.last.frame;
++    assert(report.ownerCoverage.hits.every(h=>h.frame>lower&&h.frame<=upper));
++    observer.requireDraws(report.drawCoverage,allKeys,scope.seed,lower,upper,selection,route);
++  }
+   await page.locator('#menu').tap();
+   if(await page.locator('#advancedMenu').getAttribute('open')===null)await page.locator('#advancedMenu summary').first().tap();
+   await page.locator('#save').tap();
+@@ -448,6 +474,7 @@ try{
+   report.ok=true;
+   await progress('cold');
+ }catch(e){
++  if(draws&&!report.drawCoverage)report.drawCoverage=await draws.finish().catch(e=>({error:String(e)}));
+   report.error=String(e);report.ok=false;
+   if(page&&!page.isClosed())await page.screenshot({path:resolve(out,'failure.png'),timeout:6000}).catch(()=>{});
+   throw e;
+diff --git a/tests/helpers/prestige-connector-draws.mjs b/tests/helpers/prestige-connector-draws.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..7e5e5fd5b99d05e5f05147fcff24721c91b138ff
+--- /dev/null
++++ b/tests/helpers/prestige-connector-draws.mjs
+@@ -0,0 +1,107 @@
++// Test-only, non-pausing DevTools observation. No rewritten app, canvas hooks,
++// globals, new game events or storage writes. One logpoint after opaque draws.
++import assert from 'node:assert/strict';
++import {createHash,randomUUID} from 'node:crypto';
++const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
++const anchor='if(c.section>0){';
++const line=6737;
++export const gamePin='6da6c22b873b6c2d36fccf937b51bd214feeb2ac942f7320cc266e7354903a31';
++export function drawCondition(keys,tag){
++  // Use the same positive post-branch counts as main.mjs:6738, for both
++  // surface and sky. Every path returns false. No request, retry or pause.
++  return '('+JSON.stringify(keys)+'.includes(key) && (primaryVisible||packedVisible||instancedVisible) && '+
++    'player.onGround && !pending.has(key) && (console.debug('+JSON.stringify(tag)+
++    ',key,frame,performance.now(),world.seed,player.x,player.feet,player.z,player.onGround,g2Active(),'+
++    'pending.has(key),graphicsLost,!!(program&&skyProgram),gpuRetry.faults.size,'+
++    'primaryVisible?(styled?.vertexCount??c.count):0,packedVisible?packed.vertexCount:0,'+
++    'instancedVisible?instanced.vertexCount:0),false)) || false';
++}
++function valid(s,seed,lower,upper,start){
++  return typeof s.key==='string'&&s.seed===seed&&Number.isSafeInteger(s.frame)&&s.frame>lower&&s.frame<=upper&&
++    [start,s.ms,s.x,s.feet,s.z].every(Number.isFinite)&&s.ms>=start&&s.ms-start<205000&&
++    s.onGround===true&&s.creative===false&&s.pending===false&&s.lost===false&&s.shader===true&&s.faults===0&&
++    [s.primary,s.packed,s.instanced].every(n=>Number.isSafeInteger(n)&&n>=0)&&s.primary+s.packed+s.instanced>0;
++}
++// Accept observations only from selected route windows and the actual stop cells.
++// Frustum culling is legitimate. Every owner still needs four positive submissions.
++function onRoute(s,selection,route){
++  const id=[Math.floor(s.x/16),Math.floor(s.z/16)].join();
++  return selection.windows[id]?.keys.includes(s.key) && route.slice(1).some((b,i)=>
++    [s.x,s.feet,s.z].every((v,j)=>Math.floor(v)>=Math.floor(Math.min(b[j],route[i][j])) &&
++      Math.floor(v)<=Math.floor(Math.max(b[j],route[i][j]))));
++}
++export function collectDraws(keys,seed,lower,start,selection,route){
++  const runs=new Map(),finished=new Set(),expected=new Set(keys);
++  assert(keys.length>0&&keys.length===expected.size);
++  return {
++    accept(values){
++      const [key,frame,ms,worldSeed,x,feet,z,onGround,creative,pending,lost,shader,faults,primary,packed,instanced]=values;
++      const s={key,frame,ms,seed:worldSeed,x,feet,z,onGround,creative,pending,lost,shader,faults,primary,packed,instanced};
++      if(!expected.has(key)||finished.has(key)||!valid(s,seed,lower,Infinity,start)||!onRoute(s,selection,route))return;
++      let rows=runs.get(key)??[];
++      if(rows.length&&frame<=rows.at(-1).frame)return;
++      if(rows.length&&(frame!==rows.at(-1).frame+1||ms<=rows.at(-1).ms))rows=[];
++      rows.push(s);runs.set(key,rows);
++      if(rows.length===4)finished.add(key);
++    },
++    get complete(){return finished.size===expected.size;},
++    result(){return {start,keys,hits:keys.map(key=>({key,frames:runs.get(key)??[]})),missing:keys.filter(k=>!finished.has(k))};}
++  };
++}
++export function requireDraws(report,keys,seed,lower,upper,selection,route){
++  assert.equal(report.sourceSha256,gamePin);
++  assert.equal(report.line,line);
++  assert.equal(report.column,13);
++  assert.deepEqual(report.keys,keys);
++  assert.deepEqual(report.hits.map(h=>h.key),keys);
++  assert.deepEqual(report.missing,[],'missing actual draw coverage '+report.missing.join(';'));
++  for(const {key,frames} of report.hits){
++    assert.equal(frames.length,4,'incomplete draw '+key);
++    for(const [i,s] of frames.entries()){
++      assert(s.key===key&&valid(s,seed,lower,upper,report.start)&&onRoute(s,selection,route),'unverified draw '+key);
++      if(i)assert(s.frame===frames[i-1].frame+1&&s.ms>frames[i-1].ms,'broken draw streak '+key);
++    }
++  }
++}
++export async function observeDraws(page,origin,pin,keys,seed,lower,selection,route){
++  assert.equal(pin,gamePin);
++  const session=await page.context().newCDPSession(page);
++  const tag='route-'+randomUUID(),ids=new Set();
++  const parsed=({url,scriptId})=>{
++    if(url.split('?')[0]===origin+'/src/main.mjs')ids.add(scriptId);
++  };
++  session.on('Debugger.scriptParsed',parsed);
++  try{
++    await session.send('Runtime.enable');
++    await session.send('Debugger.enable');
++    assert.equal(ids.size,1,'expected one loaded main module');
++    const [scriptId]=ids;
++    const {scriptSource}=await session.send('Debugger.getScriptSource',{scriptId});
++    assert.equal(sha(scriptSource),pin,'unexpected main module');
++    const text=scriptSource.split('\n')[line-1];
++    assert.equal(text.trim(),anchor);
++    const location={scriptId,lineNumber:line-1,columnNumber:text.indexOf(anchor)};
++    const condition=drawCondition(keys,tag);
++    const {breakpointId,actualLocation}=await session.send('Debugger.setBreakpoint',{location,condition});
++    assert.equal(actualLocation.scriptId,scriptId);
++    assert.equal(actualLocation.lineNumber,line-1,'unresolved post-draw observation');
++    assert.equal(actualLocation.columnNumber,13,'unreviewed draw observation');
++    const start=await page.evaluate(()=>performance.now());
++    const trace=collectDraws(keys,seed,lower,start,selection,route);
++    let closing;
++    function close(){
++      return closing??=session.send('Debugger.removeBreakpoint',{breakpointId})
++        .then(()=>session.detach()).then(()=>null,e=>String(e));
++    }
++    session.on('Runtime.consoleAPICalled',({type,args})=>{
++      if(type!=='debug'||args[0]?.value!==tag)return;
++      trace.accept(args.slice(1).map(a=>a.value));
++      if(trace.complete)void close();
++    });
++    return {async finish(){
++      const error=await close();
++      if(error)throw Error(error);
++      return {sourceSha256:pin,line,column:actualLocation.columnNumber,...trace.result()};
++    }};
++  }catch(error){await session.detach().catch(()=>{});throw error;}
++}
+diff --git a/tests/helpers/prestige-connector-view.mjs b/tests/helpers/prestige-connector-view.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..26acb8bfc516637fbcb6ddb591a04f141029cc24
+--- /dev/null
++++ b/tests/helpers/prestige-connector-view.mjs
+@@ -0,0 +1,53 @@
++// Test-only. Run the exact v120 surface selector on the reopened, paved image.
++// Never infer what should be wanted from what happened to arrive in a browser.
++import assert from 'node:assert/strict';
++import {chunkWindow,chunkCoord} from '../../src/voxel.mjs';
++import {sectionWindow,sectionChunkRadius} from '../../src/depth.mjs';
++import {runtimeMeshKey,physicalBodyRegions} from '../../src/world-height.mjs';
++import {planHeightStream} from '../../src/world-height-stream.mjs';
++
++const key=c=>runtimeMeshKey(c.cx,c.cz,c.section);
++export function surfacePlan(world,at,owners){
++  const [x,feet,z]=at,player={x,feet,z};
++  // Only the measured surface course. No cave, flight, buffered sky or guessed swap.
++  assert(feet>=3&&feet<16);
++  const visible=sectionWindow(feet,false);
++  assert.deepEqual(visible,[0]);
++  const legacy=visible.flatMap(section=>chunkWindow(x,z,sectionChunkRadius(section,visible[0]))
++    .map(c=>({...c,section})));
++  const swaps=[],chosen=planHeightStream(world,player,legacy,swaps);
++  assert.equal(swaps.length,0,'dynamic camera exchange needs an independent observation');
++  const wanted=chosen.map(key);
++  assert.equal(new Set(wanted).size,wanted.length);
++  const keys=owners.filter(k=>wanted.includes(k));
++  assert(keys.length>0);
++  return {at,center:[chunkCoord(x),chunkCoord(z)],body:physicalBodyRegions(player).map(r=>r.key),
++    pack5:world.pack5Layer?.count(),legacy:legacy.map(key),wanted,keys,
++    baseCount:chosen.filter(c=>!c.section).length,upperCount:chosen.filter(c=>c.section>0).length};
++}
++
++export function walkPlans(world,owners,route){
++  const plans={};
++  function record(at){
++    const plan=surfacePlan(world,at,owners);
++    const id=plan.center.join(',');
++    if(plans[id])assert.deepEqual(plans[id].keys,plan.keys,'unstable route window');
++    else plans[id]=plan;
++    return id;
++  }
++  const first=route.map(record);
++  const views={front:surfacePlan(world,route[0],owners),inside:surfacePlan(world,route.at(-1),owners),
++    return:surfacePlan(world,route[0],owners)};
++  for(const plan of Object.values(views)){
++    // All three captures lie at cell centers. Confirm the selection also at
++    // the original position tolerances, including body and ordering boundaries.
++    for(const dx of [-.18,0,.18])for(const dz of [-.18,0,.18])for(const dy of [-.025,.025]){
++      const [x,y,z]=plan.at,other=surfacePlan(world,[x+dx,y+dy,z+dz],owners);
++      assert.deepEqual(other.body,plan.body);
++      assert.deepEqual(other.keys,plan.keys);
++    }
++  }
++  assert.deepEqual([...new Set(Object.values(plans).flatMap(p=>p.keys))].sort(),owners,
++    'not all source owners can be requested on this route');
++  return {views,windows:plans,first};
++}
