@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {createServer} from 'node:http';
-import {createRequire} from 'node:module';
+import {ordinaryTheaterBrowserDependency} from '../tools/civilization/ordinary-theater-browser-dependency.mjs';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {extname,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -89,6 +89,8 @@ if(out==='-'){
   await new Promise((ok,no)=>process.stdout.write(data+'\n',err=>err?no(err):ok()));
   process.exit(0);
 }
+const {chromium,executablePath,identity:browserDependency}=ordinaryTheaterBrowserDependency();
+report.browserDependency=browserDependency;
 await mkdir(out);
 const profile=resolve(out,'profile');
 const progress=async phase=>{
@@ -96,7 +98,6 @@ const progress=async phase=>{
   await writeFile(resolve(out,'progress.json'),JSON.stringify(report,null,2)+'\n');
   console.log(phase,Math.round(report.elapsed[phase]));
 };
-const {chromium}=createRequire(import.meta.url)('playwright');
 const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.json':'application/json',
   '.css':'text/css','.webmanifest':'application/manifest+json','.gz':'application/gzip','.svg':'image/svg+xml','.png':'image/png'};
 const server=createServer(async(req,res)=>{
@@ -119,7 +120,7 @@ let context,page,custody;
 // viewport, inputs and movement deadlines run in both independent launches.
 const nativeGpu = process.env.PRESTIGE_NATIVE_GPU==='1';
 async function launch(label){
-  context=await chromium.launchPersistentContext(profile,{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,
+  context=await chromium.launchPersistentContext(profile,{executablePath,
     headless:true,viewport:{width:932,height:430},isMobile:true,hasTouch:true,
     args:nativeGpu ? ['--enable-gpu','--disable-crash-reporter'] : ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-crash-reporter']});
   page=context.pages()[0]??await context.newPage();

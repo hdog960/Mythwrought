@@ -5,9 +5,11 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {compileOrdinaryTheaterTicket,verifyOrdinaryTheaterDispatch,verifyOrdinaryTheaterNative,
   verifyOrdinaryTheaterInstalled} from './ordinary-theater-admission-ticket.mjs';
+import {ordinaryTheaterBrowserDependency} from './ordinary-theater-browser-dependency.mjs';
 import {prepareTheaterReviewPlan,openTheaterReviewPlan,finishTheaterReview} from './ordinary-theater-review-lifecycle.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const started=performance.now(),[mode,builder,...args]=process.argv.slice(2);
+if(mode==='--check-browser'){assert(!builder);console.log(JSON.stringify({browser:ordinaryTheaterBrowserDependency().identity,authority:false}));process.exit(0);}
 assert(builder&&['--compile','--native','--install','--plan-review','--retry-review','--recover-review'].includes(mode));
 const run=(file,argv)=>{
  const r=spawnSync(process.execPath,[file,...argv],{stdio:['ignore','inherit','inherit']});
@@ -45,6 +47,7 @@ if(mode==='--plan-review'){
   'BUILDER TICKET TICKET_SHA SLOT REQUEST REQUEST_SHA NATIVE_DIR [NEW_INSTALLED_DIR PLAN PLAN_SHA]');
  const binding=await verifyOrdinaryTheaterDispatch({builder,ticketBytes:await readFile(ticketFile),ticketSha256,slotIndex:Number(slot),
   requestBytes:await readFile(requestFile),requestSha256});
+ ordinaryTheaterBrowserDependency();
  if(mode==='--native'){
   const remaining=Math.floor(90000-(performance.now()-started));
   if(remaining<1){console.log(JSON.stringify({state:'site-timed-out',authority:false}));process.exitCode=124;}
