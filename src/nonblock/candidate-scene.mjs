@@ -163,8 +163,8 @@ function intersectsBounds(object,origin,unit,max) {
   return true;
 }
 
-function canAttach(object,blockAt,editedAt) {
-  if (!object.supports.every(support=>blockAt(...support)&&!editedAt(...support))) return false;
+function canAttach(object,blockAt,editedAt,ownedAttachment) {
+  if (!object.supports.every(support=>blockAt(...support)&&(!editedAt(...support)||ownedAttachment(object,support,'support')))) return false;
   const min = object.min.map(x=>Math.floor(x+1e-6));
   // The exposed root has a shallow buried base. Its support is still
   // protected and the exact ray cannot select geometry behind terrain.
@@ -173,7 +173,7 @@ function canAttach(object,blockAt,editedAt) {
   for (let x=min[0];x<=max[0];x++) {
     for (let y=min[1];y<=max[1];y++) {
       for (let z=min[2];z<=max[2];z++) {
-        if (blockAt(x,y,z) || editedAt(x,y,z)) return false;
+        if (blockAt(x,y,z) || editedAt(x,y,z)&&!ownedAttachment(object,[x,y,z],'volume')) return false;
       }
     }
   }
@@ -203,7 +203,7 @@ function readSidecar(raw,{version,seed,worldId}) {
 }
 
 export function createCandidateScene(seed,worldId,layout,{
-  storage,blockAt,voxelPick,editedAt=()=>false,residentAt=()=>true,ownedRemoval=()=>false
+  storage,blockAt,voxelPick,editedAt=()=>false,residentAt=()=>true,ownedRemoval=()=>false,ownedAttachment=()=>false
 }) {
   validateLayout(layout);
   const objects = layout.map(placement=>describeCandidateObject(seed,placement));
@@ -227,7 +227,7 @@ export function createCandidateScene(seed,worldId,layout,{
   let uncertain = false;
   let epoch = 0;
   const mounted=object=>!removed.has(object.instanceKey)&&!ownedRemoval(object.instanceKey)&&residentAt(...object.anchor)&&
-    object.supports.every(support=>residentAt(...support))&&canAttach(object,blockAt,editedAt);
+    object.supports.every(support=>residentAt(...support))&&canAttach(object,blockAt,editedAt,ownedAttachment);
   function visible(){return objects.filter(mounted);}
   function pickFrom(origin,direction,max,checkedObjects=null) {
     if (uncertain || !Array.isArray(origin) || origin.length!==3 ||

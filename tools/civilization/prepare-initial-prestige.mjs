@@ -26,16 +26,19 @@ import { isSettlementSizeEligible } from '../../src/civilization/settlement-cata
 const start = performance.now();
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const args=process.argv.slice(2);
+const sourcePreflight=args.at(-1)==='--source-preflight';if(sourcePreflight)args.pop();
 let priorRenderArgs;
 if(args.at(-3)==='--render-failure-witness')priorRenderArgs=args.splice(-3).slice(1);
 const discover=args[0]==='--discover';
 if(discover)args.shift();
 const [input, inputPin, destination, mode, builder, intrinsic, intrinsicPin, ...extra] = args;
 const theaterMode=mode==='--pending-theater' && builder && !intrinsic && !intrinsicPin;
+const highpassMode=mode==='--pending-highpass'&&builder&&intrinsic&&/^[a-f0-9]{64}$/.test(intrinsicPin);
 const output=discover?join(destination,'plan'):destination;
-assert(output && !extra.length && (mode===undefined || theaterMode || (mode==='--pending-intrinsic' &&
+assert(!sourcePreflight||highpassMode&&!discover,'Source-only preflight is exact pending Highpass only');
+assert(output && !extra.length && (mode===undefined || theaterMode || highpassMode || (mode==='--pending-intrinsic' &&
   builder && intrinsic && /^[0-9a-f]{64}$/.test(intrinsicPin))),
-  'REQUEST.json REQUEST_SHA256 FRESH_OUTPUT_DIR [--pending-theater BUILDER | --pending-intrinsic BUILDER REPORT REPORT_SHA256]');
+  'REQUEST.json REQUEST_SHA256 FRESH_OUTPUT_DIR [--pending-theater BUILDER | --pending-intrinsic BUILDER REPORT REPORT_SHA256 | --pending-highpass BUILDER SOURCE SOURCE_SHA256]');
 const bytes = await readFile(input);
 assert.equal(sha(bytes), inputPin);
 const request=JSON.parse(bytes);
@@ -106,7 +109,7 @@ const directory = new URL(producer + '/', assets);
 // with production-pinned Builder and a current --selected-hearth-services report.
 // Set request.producer to frozen-builder and keep REPORT.geometry/ from that run.
 const direct = producer === 'frozen-builder';
-if (direct && !pendingTheater) assert.equal(mode,'--pending-intrinsic');
+if (direct && !pendingTheater && !highpassMode) assert.equal(mode,'--pending-intrinsic');
 const review = direct ? null : (await import(new URL('review.mjs', directory))).review;
 const builderHead = direct ? pins.expectedBuilderHead : review.builderHead;
 const { catalog: archive } = direct ? {catalog:null} : await openReviewedBoundedSettlementCatalog('http://localhost/source/', {
@@ -128,6 +131,13 @@ async function pendingSource(subject=source) {
   const base = stock.catalog.get(id), prior = archive?.get(id);
   assert(base && !base.sourceVersion && !base.placement && base.settlements.length===0);
   assert(site.classification==='village' && base.biome===site.biome && isSettlementSizeEligible('village',base.size));
+  if(highpassMode){
+    assert(direct&&requestedTurn===0&&base.category==='lighthouse'&&producer==='frozen-builder'&&version===intrinsicPin);
+    const {openPendingHighpassSuccessor}=await import('./pending-highpass-successor.mjs');
+    const highpass=await openPendingHighpassSuccessor(builder,intrinsic);
+    assert.equal(id,highpass.blueprint.id);assert.equal(version,highpass.sourceVersion);assert.equal(contractPin,highpass.contractSha256);
+    return highpass.catalog;
+  }
   if (direct && base.category==='lighthouse') {
     const {openPendingLighthouse}=await import('./pending-lighthouse.mjs');
     lighthouse=await openPendingLighthouse({stock,builder,site,source,intrinsic,intrinsicPin});
@@ -212,6 +222,13 @@ async function pendingSource(subject=source) {
       planBuildingPlacement(placement,{origin:o.origin,turns:requestedTurn},ground):null});
 }
 const initialCatalog = pendingTheater ? null : mode ? await pendingSource() : archive;
+if(sourcePreflight){
+  const entry=initialCatalog.get(source.canonicalId);
+  assert.equal(entry.sourceVersion,source.sourceVersion);
+  assert.equal(sha(JSON.stringify(entry.placement)),source.placementContractSha256);
+  console.log(JSON.stringify({state:'exact-highpass-source-ready-before-world',source,scope:{site:site.id,seed,generator:'mythwrought-world-ascension-v120'},beforeSha256,siteSha256,mode,worldOpened:false,admitted:false}));
+  process.exit(0);
+}
 world??=reopen();
 const reviewedSection=bounds.reviewedUpperSection;
 const nativeUpperReview=reviewedSection===undefined?undefined:openNativeUpperReview({
@@ -288,6 +305,7 @@ if(rawFailures.length){
   }else summary.renderFailureWitnessWarning='Renderer closure absent or changed; diagnostic only';
 }
 if (pendingTheater) Object.assign(summary,{pendingTheater,theaterSetupMs});
+else if(highpassMode) summary.pendingHighpass={sha256:intrinsicPin,settlement:site.classification,authority:"detached-source-only"};
 else if (mode) summary.pendingIntrinsic = {sha256:intrinsicPin,builderHead,settlement:site.classification};
 await mkdir(output);
 if (ordinary) {

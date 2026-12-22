@@ -2,6 +2,7 @@ import {inspectCombinedVillagePlacement} from './service-placement.mjs';
 import {readVillageCohortPlacements} from './placement-stage.mjs';
 import {createLighthouseSignal} from './lighthouse-signal.mjs';
 import {housePositions} from './hearth-materializer.mjs';
+import {highpassFunctionalSpec,bindHighpassLadders} from './highpass-source-ladder.mjs';
 export const proposal=Object.freeze({
  canonicalId:'r1:lighthouse:snow:small:001',
  sourceVersion:'07dee143fb77f3a338beee382179d31b9d31916915dcffaf39791e97c2b2b534',
@@ -13,7 +14,7 @@ export const authoredForest003=Object.freeze({
  turns:3,footprint:Object.freeze({width:32,depth:29}),
  stand:Object.freeze([10,16,18]),lens:Object.freeze([12,17,12])
 });
-const exactSources=new Map([proposal,authoredForest003].map(s=>[s.sourceVersion,s]));
+const exactSources=new Map([proposal,authoredForest003,highpassFunctionalSpec].map(s=>[s.sourceVersion,s]));
 // The proposed table cannot grant a role. registryRole must come from the
 // authenticated catalog role receipt for this exact version, not from art.
 export function bindApprovedLighthousePlot(scope,plot,registryRole,spec){
@@ -41,5 +42,8 @@ export async function openOrdinaryLighthouseSignal({world,location,indexedDB,rea
  const [plot]=matches,role=await readApprovedRole(plot);
  const mount=bindApprovedLighthousePlot(scope,plot,role,exactSources.get(plot.sourceVersion));
  if(!mount||isCurrent(scope)!==true)return null;
- return createLighthouseSignal({world,verifiedMount:mount,isCurrent:()=>isCurrent(scope)===true});
+ const current=()=>isCurrent(scope)===true;
+ const signal=createLighthouseSignal({world,verifiedMount:mount,isCurrent:current});
+ const sourceLadders=bindHighpassLadders({world,plot,mount,isCurrent:current});
+ return sourceLadders?Object.freeze({...signal,sourceLadders}):signal;
 }

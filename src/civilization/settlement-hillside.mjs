@@ -1,3 +1,4 @@
+import {highpassAuthoredPassage,previewHighpassPassage} from './highpass-passage.mjs';
 import {matchesComposedHillJointRoad,readComposedHillJointRoadBearing,isInitialHillJointRoad} from './prestige-hill-composed.mjs';
 import { bindReviewedHillFooting, isReviewedHillFooting } from './reviewed-hill-footing.mjs';
 import { derivePrestigeFirstExteriorFooting, deriveRetainedTwoTread, deriveInitialTwoTread, retainedFirstTreadLane } from './settlement-first-exterior-footing.mjs';
@@ -75,7 +76,7 @@ function groundedLane(world, lane, threshold) {
   return true;
 }
 
-function exactPorts(world, site, bounds, threshold, lane, reservedAt, occupied, hillFooting) {
+function exactPorts(world, site, bounds, threshold, lane, reservedAt, occupied, hillFooting, walkingWorld=world) {
   return {
     isClear(box) {
       const full = occupied && same(box, bounds);
@@ -95,10 +96,10 @@ function exactPorts(world, site, bounds, threshold, lane, reservedAt, occupied, 
         kind: site.biome === 'enchanted-forest' ? 'enchanted' : site.biome } : null;
     },
     canUseEntrance(anchor) {
-      return same(anchor.at, threshold) && groundedLane(world, lane.slice(0, 1), threshold);
+      return same(anchor.at, threshold) && groundedLane(walkingWorld, lane.slice(0, 1), threshold);
     },
     canConnectRoad(anchor) {
-      return same(anchor.at, threshold) && groundedLane(world, lane, threshold);
+      return same(anchor.at, threshold) && groundedLane(walkingWorld, lane, threshold);
     },
   };
 }
@@ -236,6 +237,7 @@ function prepareHillsideReceiverCore({ world, site, catalog, blueprint, canonica
   const [dx, dz] = vector[facing];
   const lip = [threshold[0] + dx, threshold[1], threshold[2] + dz];
   const recessed = local(lip[0], lip[2]);
+  const authoredPassage=prestige&&deferredRoad&&!reviewedHillFooting&&!sharedYardEdge&&!pavedRoute&&site.classification==='village'?highpassAuthoredPassage(blueprint,contract,turns):null;
   let recessProof;
   const outerTreads = [];
   if (recessed) {
@@ -269,7 +271,7 @@ function prepareHillsideReceiverCore({ world, site, catalog, blueprint, canonica
               }))) ||
             !inSettlementSiteRegion(site,a,b) || settlementBiomeAt(a,b,world.seed)!==site.biome ||
             !blueprint.portals?.some(p=>p.from==='outside' && p.passable===true &&
-              p.opening==='two-high-physical-opening' && same(toWorld(p.at),threshold)) ||
+              (p.opening==='two-high-physical-opening'||authoredPassage&&p.opening==='passage') && same(toWorld(p.at),threshold)) ||
             claimed.some(at=>!tuple(at) || (toWorld(at)[0]===a && toWorld(at)[2]===b)) ||
             contract.foundations.some(([i,j])=>{const [u,,v]=toWorld([i,0,j]);return u===a && v===b;}))
           return fail('unverified-porch',outside);
@@ -291,8 +293,8 @@ function prepareHillsideReceiverCore({ world, site, catalog, blueprint, canonica
             same(toWorld(portal.at), threshold)) ||
           !blueprint.walkable?.some(at => same(toWorld(at), inside)) ||
           !fullAuthored(floorAt(threshold)) || !fullAuthored(floorAt(inside)) ||
-          claimed.some(at => !tuple(at) || shaft.some(cell => same(toWorld(at), cell)))) return fail('unverified-porch', lip);
-      recessProof = { porchFloor, shaft, authoredFloors: [floorAt(threshold), floorAt(inside)] };
+          claimed.some(at => !tuple(at) || shaft.some(cell => same(toWorld(at), cell)&&!(authoredPassage&&same(cell,porchFloor))))) return fail('unverified-porch', lip);
+      if(!authoredPassage)recessProof = { porchFloor, shaft, authoredFloors: [floorAt(threshold), floorAt(inside)] };
     }
   }
   const prefix = [lip,...outerTreads];
@@ -359,7 +361,7 @@ function prepareHillsideReceiverCore({ world, site, catalog, blueprint, canonica
   }
 
   if (!Array.isArray(blueprint.placements) || !Array.isArray(blueprint.walkable) ||
-      !blueprint.walkable.length || !blueprint.walkable.every(at=>tuple(at)&&at[1]===1) ||
+      !blueprint.walkable.length || !blueprint.walkable.every(at=>tuple(at)&&(at[1]===1||authoredPassage)) ||
       !blueprint.placements.every(p=>tuple(p.at))) return fail('hillside-layout-unsupported');
   const slots = new Set(blueprint.placements.filter(p=>['floor','foundation'].includes(p.role))
     .map(({ at })=>worldKey(...at)));
@@ -372,11 +374,12 @@ function prepareHillsideReceiverCore({ world, site, catalog, blueprint, canonica
       if (slots.has(key) && contacts.has(key)) interior.push(toWorld(cell.at));
     }
   }
-  const floors = blueprint.walkable.map(([a, b, c])=>[a, b-1, c]);
+  const floors = blueprint.walkable.filter(at=>!authoredPassage||at[1]===1).map(([a, b, c])=>[a, b-1, c]);
   if (floors.some(at=>!slots.has(worldKey(...at)))) return fail('unsupported-authored-floor');
   for (const at of floors) interior.push(toWorld(at), toWorld([at[0], at[1]+1, at[2]]),
     toWorld([at[0], at[1]+2, at[2]]));
   interior.push(threshold, [threshold[0], threshold[1]+1, threshold[2]]);
+  if(authoredPassage)interior.push(lip,[lip[0],lip[1]+1,lip[2]]);
   let volume;
   if (prestige) {
     const authored = blueprint.placements.map(({ at }) => at)
@@ -649,14 +652,20 @@ function prepareHillsideReceiverCore({ world, site, catalog, blueprint, canonica
   }
   if (grove) for (const at of hits)
     if (inTreeLane(approach,at) && !inTreeLane(visibleApproach,at)) return fail('changed-grove-approach',at);
-  const checkedApproach = recessLanding ? [...prefix, ...visibleApproach] : visibleApproach;
-  const ports = exactPorts(view, site, bounds, threshold, checkedApproach, reservedAt, occupied, hillFooting);
+  const checkedApproach = recessLanding||authoredPassage ? [...prefix, ...visibleApproach] : visibleApproach;
+  const authoredFloorCells=authoredPassage?.floors.map(toWorld)??[];
+  // Preview the exact known stock floor only for walking; the placement
+  // receiver still sees unoccupied construction cells and plans real footing.
+  const walkingWorld=authoredPassage?previewHighpassPassage({world:view,reservedAt,authoredFloorCells,
+    lane:checkedApproach,threshold,facing:directions[facing]}):view;
+  if(!walkingWorld)return fail('blocked-entry',lip);
+  const ports = exactPorts(view, site, bounds, threshold, checkedApproach, reservedAt, occupied, hillFooting, walkingWorld);
   if (deferredRoad === undefined && !prestige) {
     for (const [px, py, pz] of floors.map(toWorld)) {
       if (ports.surfaceAt(px, pz)?.topY !== py - 1) return fail('unsupported-floor', [px, py - 1, pz]);
     }
   }
-  const grounded = groundedLane(view, checkedApproach, threshold);
+  const grounded = groundedLane(walkingWorld, checkedApproach, threshold);
   if (!grounded && record(fail('blocked-entry'), 'approach')) return fail('blocked-entry');
   // On a refused path, still ask the stock planner for its foundation diagnostics.
   const plan = stock(preflight && !grounded ? { ...ports,
@@ -731,7 +740,7 @@ function prepareHillsideReceiverCore({ world, site, catalog, blueprint, canonica
     { ok: true, inspection: inspected };
   const mountedApproach = recessed ? [...prefix, ...visibleApproach] : visibleApproach;
   const candidate = Object.freeze({ plan, approaches: [structuredClone(mountedApproach)], approachFill: structuredClone(approachFill ?? []), hillside: true });
-  issued.set(candidate, { source: JSON.stringify(blueprint), floorFeet: blueprint.walkable.map(toWorld),
+  issued.set(candidate, { source: JSON.stringify(blueprint), floorFeet: blueprint.walkable.filter(at=>!authoredPassage||at[1]===1).map(toWorld),
     grove: grove && JSON.stringify(grove.record),
     inputs: { site: grove ? structuredClone(site) : site, catalog, blueprint: structuredClone(blueprint),
     ...(grove && { ...(batch ? {temperateTreeContacts:structuredClone(hits)} : {temperateTreeAt:[...temperateTreeAt]}), treeBefore }),

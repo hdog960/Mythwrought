@@ -828,7 +828,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const cx=streamed?chunkCoord(player.x):0,cz=streamed?chunkCoord(player.z):0;
     const roof=streamed?terrainHeight(Math.floor(player.x),Math.floor(player.z),world.seed)-2:null;
     const caveSection=streamed&&player.feet<roof?Math.floor(player.feet/8):null;
-    const center=streamed?cx+','+cz+(caveSection===null?'':':'+caveSection):null;
+    const ownedLadders=streamed?lighthouseSignals.flatMap(({signal})=>{
+      const owner=signal.sourceLadders;
+      return owner?.current()&&owner.layout.some(({anchor:[x,,z]})=>Math.abs(chunkCoord(x)-cx)<=1&&Math.abs(chunkCoord(z)-cz)<=1)?[owner]:[];
+    }):[];
+    const ladderLayout=ownedLadders.flatMap(owner=>owner.layout);
+    const ladderKey=ladderLayout.map(p=>p.anchor.join(',')).join(';');
+    const center=streamed?cx+','+cz+(caveSection===null?'':':'+caveSection)+(ladderKey?':ladders:'+ladderKey:''):null;
     if(nonblockWorld!==world||nonblockChunk!==center){
       nonblockWorld=world;
       nonblockChunk=center;
@@ -837,7 +843,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const worldId=caveSession?.profile??world.base?.generationProfile?.generator??'legacy';
         const placed=(x,y,z)=>Boolean(manual14.layer.get([x,y,z])||pack3.getAt(x,y,z)||
           pack5Builder?.layer.cell([x,y,z])||world.getPack2State?.(x,y,z));
-        const layout=streamed?planEnvironmentalScenery(world.base,cx,cz,{occupied:placed,caveSection}):nonblockStage.layout;
+        const environmentLayout=streamed?planEnvironmentalScenery(world.base,cx,cz,{occupied:placed,caveSection}):nonblockStage.layout;
+        const ladderAnchors=new Set(ladderLayout.map(p=>p.anchor.join(',')));
+        const layout=ladderLayout.length?[
+          ...ladderLayout,...environmentLayout.filter(p=>!ladderAnchors.has(p.anchor.join(','))).slice(0,Math.max(0,32-ladderLayout.length))
+        ]:environmentLayout;
         nonblockScene=nonblockGeometry.createCandidateScene(world.seed,worldId,layout,{
           storage:localStorage,
           residentAt:(x,y,z)=>{if(!streamed)return true;const s=runtimeSectionForY(y);return s!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),s));},
@@ -848,6 +858,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             return block!==BLOCK.AIR&&block!==76;
           },
           editedAt:(x,y,z)=>world.edits.has([x,y,z].join(','))||Boolean(streamed&&placed(x,y,z)),
+          ...(ownedLadders.length&&{ownedAttachment:(object,cell,kind)=>ownedLadders.some(owner=>owner.allowsEditedAttachment(object,cell,kind))}),
           ...(buttonForageEnabled&&streamed&&hasButtonMushroomForaging(world)?{ownedRemoval:key=>{
             if(!key.startsWith(buttonMushroomInstancePrefix))return false;
             return buttonForageWorld!==world||!buttonForage||buttonForage.isDepleted(key);

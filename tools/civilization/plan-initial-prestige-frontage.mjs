@@ -1,3 +1,4 @@
+import {highpassAuthoredPassage,highpassRecessCellBlocks} from '../../src/civilization/highpass-passage.mjs';
 import {attachCanopyGateTreeReservation} from './prestige-canopy-gate-tree-volume.mjs';
 import {discoverTemperateTheaterTreeContacts} from './nominate-temperate-theater-tree-contacts.mjs';
 import {isGeneratedTreeCutRetryReason,planExactGeneratedTreeCutRetry} from './plan-exact-generated-tree-cut-retry.mjs';
@@ -283,7 +284,9 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   const needsLanding = inset > 0 && !porch;
   if (outerCount===2 && maxColumns<contract.foundations.length+10) return refuse('insufficient-contact-and-lane-budget');
   // Beyond the lip only consecutive, unoccupied natural treads are eligible.
-  if (deepEntry && Array.from({length:inset},(_,step)=>onDoorway(step)).some(open=>blueprint.placements.some(({at})=>open(at))))
+  const authoredPassage=highpassAuthoredPassage(blueprint,contract,turns);
+  if (deepEntry && Array.from({length:inset},(_,step)=>onDoorway(step)).some(open=>blueprint.placements.some(({at})=>open(at)&&
+      highpassRecessCellBlocks(authoredPassage,at))))
     return refuse('occupied-recess');
   const x0 = cx-Math.floor(w/2), z0 = cz-Math.floor(d/2), pad = radius+s;
   const desertWorld=site.biome==='desert'?world:undefined;

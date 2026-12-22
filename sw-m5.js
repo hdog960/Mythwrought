@@ -789,6 +789,8 @@ const SOURCE_ASSETS=[
   "./src/civilization/ordinary-settlement-index.mjs",
   "./src/civilization/lighthouse-signal.mjs",
   "./src/civilization/lighthouse-signal-binding.mjs",
+  "./src/civilization/highpass-passage.mjs",
+  "./src/civilization/highpass-source-ladder.mjs",
   "./src/civilization/reviewed-settlement-upper-allowance.mjs",
   "./assets/civilization/reviewed-wispglass-upper/pair.json",
   "./assets/civilization/reviewed-wispglass-upper/source.json",
