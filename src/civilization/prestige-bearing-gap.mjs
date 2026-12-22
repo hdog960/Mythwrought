@@ -48,18 +48,18 @@ export function applyPrestigeBearingGap(world,site,x,z,expected,{reservedAt,maxD
 // Keep every stock construction/terrain reader available on the projection,
 // including the original owner identity. The source is not modified.
 export function prestigeBearingGapView(world,fills){
- const keys=new Set(fills.map(({at})=>worldKey(...at)));
+ const keys=new Map(fills.map(({at,fill})=>[worldKey(...at),fill??BLOCK.STONE]));
  if(!keys.size)return world;
- const has=(x,y,z)=>keys.has(worldKey(x,y,z)),methods=new WeakMap();
+ const fillAt=(x,y,z)=>keys.get(worldKey(x,y,z)),methods=new WeakMap();
  const pass=(target,prop)=>{const val=Reflect.get(target,prop,target);if(typeof val!=='function')return val;let m=methods.get(target);if(!m)methods.set(target,m=new Map());if(m.get(prop)?.value!==val)m.set(prop,{value:val,bound:val.bind(target)});return m.get(prop).bound;};
  const src=world.base??world,base=new Proxy(src,{get(target,prop){
-   if(prop==='get')return (x,y,z)=>has(x,y,z)?BLOCK.STONE:target.get(x,y,z);
-   if(prop==='naturalAndLandmarkBlock')return (x,y,z)=>has(x,y,z)?BLOCK.STONE:target.naturalAndLandmarkBlock(x,y,z);
+   if(prop==='get')return (x,y,z)=>fillAt(x,y,z)??target.get(x,y,z);
+   if(prop==='naturalAndLandmarkBlock')return (x,y,z)=>fillAt(x,y,z)??target.naturalAndLandmarkBlock(x,y,z);
    if(prop==='set')return ()=>false;return pass(target,prop);
  }});
  let view;const owners=new Map(),ownerView=owner=>{if(!owner||owner.world!==world)return owner;if(!owners.has(owner))owners.set(owner,Object.freeze(Object.create(owner,{world:{value:view,enumerable:true}})));return owners.get(owner);};
  view=new Proxy(world,{get(target,prop){
-   if(prop==='get')return (x,y,z)=>has(x,y,z)?BLOCK.STONE:target.get(x,y,z);
+   if(prop==='get')return (x,y,z)=>fillAt(x,y,z)??target.get(x,y,z);
    if(prop==='set')return ()=>false;
    if(prop==='base')return target.base?base:undefined;
    if(prop==='naturalAndLandmarkBlock')return base.naturalAndLandmarkBlock;

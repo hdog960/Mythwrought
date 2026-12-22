@@ -3,6 +3,7 @@ import { groundCell, groundShape } from '../block-packs/pack-2/ground.mjs';
 import { isWorldAscensionGenerator } from '../environment-ground.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { STEP_HEIGHT } from '../physics.mjs';
+import { readSnowCityHillRoad } from './snow-city-service-bearing.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
 import { readSettlementPlotBearing, settlementBiomeAt } from './site-discovery.mjs';
 
@@ -36,10 +37,10 @@ export function prepareTownRoad(world, options) {
   return prepareRoadNetwork(world, options, 'town');
 }
 
-function prepareRoadNetwork(world, { site, route, routes, reserved, retainNaturalApproaches = false, composedHillJointRoad, roadBiomeAllowed }, classification) {
-  if (routes === undefined) return prepareSettlementRoad(world, site, route, reserved, classification, false, undefined, roadBiomeAllowed);
+function prepareRoadNetwork(world, { site, route, routes, reserved, retainNaturalApproaches = false, composedHillJointRoad, roadBiomeAllowed, snowCityHillRoad }, classification) {
+  if (routes === undefined) return prepareSettlementRoad(world, site, route, reserved, classification, false, undefined, roadBiomeAllowed, snowCityHillRoad);
   if (route !== undefined || !Array.isArray(routes) || !routes.length) return null;
-  const paths = Array.from(routes, path => prepareSettlementRoad(world, site, path, reserved, classification, retainNaturalApproaches, composedHillJointRoad, roadBiomeAllowed));
+  const paths = Array.from(routes, path => prepareSettlementRoad(world, site, path, reserved, classification, retainNaturalApproaches, composedHillJointRoad, roadBiomeAllowed, snowCityHillRoad));
   if (paths.some(path => !path) || !connectedRoadRoutes(routes)) return null;
 
   // One native paving cell owns each junction. Keep the first route's
@@ -100,7 +101,7 @@ function connectedRoadRoutes(routes) {
   return true;
 }
 
-function prepareSettlementRoad(world, site, route, reserved, classification, deferApproachTransitions = false, composedHillJointRoad, roadBiomeAllowed) {
+function prepareSettlementRoad(world, site, route, reserved, classification, deferApproachTransitions = false, composedHillJointRoad, roadBiomeAllowed, snowCityHillRoad) {
   const base = world.base ?? world;
   if (!isWorldAscensionGenerator(base.generationProfile?.generator) || site?.classification !== classification ||
       typeof reserved !== 'function' || !Array.isArray(route) || route.length < 3 ||
@@ -129,7 +130,7 @@ function prepareSettlementRoad(world, site, route, reserved, classification, def
       const biome=settlementBiomeAt(x,z,base.seed);
       if (reserved(x,z) || (biome!==site.biome && roadBiomeAllowed?.(x,z)!==true)) return null;
       const column = readSettlementPlotBearing(world,x,z,biome) ?? (biome===site.biome&&composedHillJointRoad&&
-        readComposedHillJointRoadBearing(composedHillJointRoad,world,x,z,site.biome));
+        readComposedHillJointRoadBearing(composedHillJointRoad,world,x,z,site.biome)) ?? (classification==='city'&&biome==='snow'?readSnowCityHillRoad(snowCityHillRoad,world,x,z):null);
       if (column?.topY !== y || column.water) return null;
       const state = groundCell(VILLAGE_ROAD_PAVING_ID, path[i + 1][0] === x ? 0 : 1);
       cells.push(Object.freeze({ at: Object.freeze([x, y, z]), prior: column.id, state }));

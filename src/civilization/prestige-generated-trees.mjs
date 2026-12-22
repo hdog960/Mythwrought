@@ -170,9 +170,9 @@ export function planGeneratedTreeClearance(world, { probes, reservedAt, maxTrees
  * planned trees. Those cells read as natural air in both the live and natural
  * readers; every other read, edit and owner passes through unchanged. */
 export function generatedTreeClearanceView(world, cells) {
-  const cleared = new Set(cells.map(({ at }) => worldKey(...at)));
-  if (!cleared.size) return world;
-  const isCleared = (x, y, z) => cleared.has(worldKey(x, y, z));
+  const cleared = typeof cells === 'function' ? null : new Set(cells.map(({ at }) => worldKey(...at)));
+  if (cleared && !cleared.size) return world;
+  const isCleared = cleared ? (x, y, z) => cleared.has(worldKey(x, y, z)) : cells;
   // Identity of collision readers is a stock freshness signal. Cache bound
   // functions separately for each underlying owner, but refresh on replacement.
   const methods = new WeakMap();

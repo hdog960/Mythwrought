@@ -7,6 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { alphaBuildingDisposition } from '../../src/civilization/alpha-building-scope.mjs';
 import { openProductionQualificationReceipt } from './production-qualification-receipts.mjs';
+import { inspectOwnerPrefabCheckout } from '../devkit/catalog-handoff.mjs';
 
 // The seven prefab gates of mythwrought.production-qualification-receipt.v1 (production-qualification-receipts.mjs).
 export const prefabChecks = Object.freeze(['structure', 'collision', 'entrance', 'foundationContract', 'renderBudget', 'visual', 'authoredRole']);
@@ -50,6 +51,12 @@ const builderDigests = a => [a.native, a.builderVisuals, a.installedPaintAndSilh
 export async function preparePrefabReviewPacket({ root, manifest, builderEvidence, pendingBuilder, frozenBuilder = pendingBuilder ?? process.env.BUILDER, read = readFile }) {
   if (manifest?.schema !== 'mythwrought.prefab-review-manifest.v1' || !Array.isArray(manifest.candidates))
     throw Error('Expected a mythwrought.prefab-review-manifest.v1 manifest');
+  // Compare real current Git-tracked bytes before constructing any proof pins.
+  // Injected-reader and recorded-history audits retain their previous semantics.
+  if(read===readFile){
+    const current=manifest.candidates.filter(row=>row.dependencies!=='recorded'&&Array.isArray(row.closure)&&row.closure.length);
+    if(current.length)inspectOwnerPrefabCheckout({root,manifest:{candidates:current}});
+  }
   const at = path => isAbsolute(path) ? path : resolve(root, path);
   const tryRead = async path => { try { return await read(at(path)); } catch { return null; } };
   const approvalsBytes = gunzipSync(await read(resolve(root, 'assets/civilization/ordinary-desert-production/production-approvals.json.gz')));

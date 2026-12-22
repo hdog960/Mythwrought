@@ -56,7 +56,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
   bearingColumnAt = (x, z) => readSettlementPlotBearing(world, x, z, site.biome), screenPose, screenHigherPose = screenPose,
   clearance = createPlotClearanceCache(world), adaptEntranceTerrain = false, canAdaptFooting = () => false,
   maxGradeCells = maxSettlementFootingFills, canAdaptFootprint = () => false, maxFootprintCuts = maxSettlementFootprintCuts,
-  approachSurfaceAt, approachReserved,
+  approachSurfaceAt, approachReserved, snowHillApproach,
 } = {}) {
   const surfaces = new Map();
   const readRevision = createMobSourceRevision(world);
@@ -102,8 +102,9 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
       const offset = first + step;
       const lateral = Math.min(sideLength, Math.max(0, step - straightLength + 1));
       const forward = offset - lateral;
-      const px = x + forward * dx + lateral * side * dz;
-      const pz = z + forward * dz - lateral * side * dx;
+      const row = tradeApproach && snowHillApproach?.(x,y,z,facing)?.[step];
+      const px = row?.[0] ?? x + forward * dx + lateral * side * dz;
+      const pz = row?.[1] ?? z + forward * dz - lateral * side * dx;
       const foreign = settlementBiomeAt(px,pz,world.seed) !== site.biome;
       const surface = foreign ? approachSurfaceAt?.(px,pz) : readSurface(px,pz);
       if (!surface || (!foreign && surface.kind !== surfaceKind)) break;
@@ -392,7 +393,7 @@ export function* scanHearthPlot(world, site, contract, planBuildingPlacement, cl
   isReserved, stride = searchStride, radius = site.radius - site.radius % stride,
   tradeApproach = false, supportApproach = false, detourApproach = false,
   centers = [site.center], acceptPlacement = () => true, bearingColumnAt, clearance, screenFoundation, screenPose,
-  approachSurfaceAt, approachReserved, includeFineAlignments = false, adaptEntranceTerrain = false, adaptFootingTerrain = false,
+  approachSurfaceAt, approachReserved, snowHillApproach, includeFineAlignments = false, adaptEntranceTerrain = false, adaptFootingTerrain = false,
   adaptFootprintTerrain = false, maxFootprintCuts = maxSettlementFootprintCuts,
   maxGradeCells = maxSettlementFootingFills, screenFootingFoundation,
 } = {}) {
@@ -405,7 +406,7 @@ export function* scanHearthPlot(world, site, contract, planBuildingPlacement, cl
   if (!Array.isArray(centers) || !centers.length || centers.length > 8 || typeof acceptPlacement !== 'function' ||
       !centers.every(center => Array.isArray(center) && center.length === 3 && center.every(Number.isSafeInteger))) return result;
   const tryPlot = createPlotPlanner(world, site, contract, planBuildingPlacement, classification, {
-    isReserved, tradeApproach, supportApproach, detourApproach, bearingColumnAt, clearance, adaptEntranceTerrain, maxGradeCells, approachSurfaceAt, approachReserved,
+    isReserved, tradeApproach, supportApproach, detourApproach, bearingColumnAt, clearance, adaptEntranceTerrain, maxGradeCells, approachSurfaceAt, approachReserved, snowHillApproach,
     canAdaptFooting() {
       if (!adaptFootingTerrain || maxGradeCells < 1 || (result.footingAdaptationProbes ?? 0) >= maxFootingAdaptationProbes) return false;
       result.footingAdaptationProbes = (result.footingAdaptationProbes ?? 0) + 1;

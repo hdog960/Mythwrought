@@ -1,7 +1,7 @@
 import {planExactForestFillRetry} from './plan-exact-forest-fill-retry.mjs';
 import {createPrestigeLotBudget} from './prestige-lot-budget.mjs';
 import {planPrestigeBearingGap,prestigeBearingGapView,readPrestigeOpenDryGround} from '../../src/civilization/prestige-bearing-gap.mjs';
-import {createGeneratedTreeBearingReader,planGeneratedTreeClearance,generatedTreeClearanceView,isSuppressedForestGrove} from '../../src/civilization/prestige-generated-trees.mjs';
+import {createGeneratedTreeBearingReader,planGeneratedTreeClearance,generatedTreeClearanceView,isSuppressedForestGrove,isEnchantedTreeMaterial} from '../../src/civilization/prestige-generated-trees.mjs';
 import {createSnowTreeBearingReader,planSnowTreeClearance} from '../../src/civilization/prestige-snow-bearing.mjs';
 import {FourRegionWorld} from '../../src/manual-biomes/profile-world.mjs';
 import {Pack2LiveWorld} from '../../src/pack2-world.mjs';
@@ -789,7 +789,21 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
   const {theaterInputs,surveyPairedTheater,checkTheaterSupport,verifyMountedTheater}=await import('./paired-theater-frontage.mjs');
   const original=theaterInputs(handle,source,site);
   const {planBuildingPlacement,blueprint}=original;
-  const cleared=grove ? treesCleared(world,grove.has) : world;
+  const forest=site.biome==='enchanted-forest' && !grove;
+  const forestProofs=new Map(), forestDenied=new Set();
+  const forestMetrics=forest&&(metrics.forestTheaterTrees={sourceProofs:0,denied:0});
+  // Lazily query exact source provenance only for trees contacted by evaluated parcels.
+  // The survey is read-only and never exports these broad cached air projections.
+  const cleared=grove ? treesCleared(world,grove.has) : !forest ? world : generatedTreeClearanceView(world,(x,y,z)=>{
+    const k=worldKey(x,y,z);
+    if(forestProofs.has(k))return true;
+    if(forestDenied.has(k)||!isEnchantedTreeMaterial(world.get(x,y,z)))return false;
+    const proof=planGeneratedTreeClearance(world,{probes:[[x,y,z]],reservedAt});
+    if(!proof.ok||!proof.cells.length){forestDenied.add(k);forestMetrics.denied++;return false;}
+    for(const {at} of proof.cells)forestProofs.set(worldKey(...at),at);
+    forestMetrics.sourceProofs++;
+    return forestProofs.has(k);
+  });
   let result=surveyPairedTheater({input:original,site,world:cleared,reservedAt,blockedXZ,bounds,metrics,lotBudget,roadBiomeAllowed,roadReservedAt,repairBearing:(x,z)=>planPrestigeBearingGap(world,site,x,z,{reservedAt,view:cleared})});
   let firstFailure;
   while(result.candidate){
@@ -818,13 +832,41 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
       for(const at of contacts??[])assert((contacts.length===1?grove.record.cells:world.base.liveDistrictAt(at[0],at[2]).trees.find(t=>
         t.cells.some(([a,b,c])=>a===at[0]&&b===at[1]&&c===at[2])).cells).some(([a,,b])=>lanes.has(key(a,b)) ||
         a>=min[0]-s && a<max[0]+s && b>=min[2]-s && b<max[2]+s),'unrelated-grove');
-      checkTheaterSupport(cleared,candidate,reservedAt,grove?.inspectFill);
-      const fresh=prepareHearthVillagePlacement(()=>cleared,site,placement,planBuildingPlacement,candidate,options);
+      let exactWorld=cleared, forestTrees;
+      if(forest){
+        const {min,max}=plan.bounds, edge=placement.setbacks, lanes=[...approaches.flat(),...road.route];
+        const laneKeys=new Set(lanes.map(([a,,b])=>key(a,b)));
+        const inScope=(a,b,c)=>(a>=min[0]-edge&&a<max[0]+edge&&c>=min[2]-edge&&c<max[2]+edge)||laneKeys.has(key(a,c));
+        const contacts=[...forestProofs.values()].filter(at=>inScope(...at));
+        if(contacts.length){
+          const p=planGeneratedTreeClearance(world,{probes:contacts,reservedAt});
+          assert(p.ok && p.cells.length,p.reason??'missing-selected-forest-proof');
+          exactWorld=generatedTreeClearanceView(world,p.cells);
+          forestTrees={kind:'ordinary-forest-theater',contacts,reservedAt,
+            record:JSON.stringify({trees:p.trees,cells:p.cells.map(({at,material})=>[...at,material])}),before:JSON.stringify(before)};
+        }else exactWorld=world;
+      }
+      checkTheaterSupport(exactWorld,candidate,reservedAt,grove?.inspectFill);
+      const exactBearing=(x,z)=>readSettlementPlotBearing(exactWorld,x,z,settlementBiomeAt(x,z,world.seed));
+      const exactReserved=(x,z,road=false)=>{
+        const foreign=settlementBiomeAt(x,z,world.seed)!==site.biome;
+        if(foreign&&(!road||roadBiomeAllowed(x,z)!==true))return true;
+        const col=exactBearing(x,z);
+        return !col||col.water||(foreign?roadReservedAt:reservedAt)(x,col.topY,z)!==false;
+      };
+      const replay=forest?{...options,bearingColumnAt:exactBearing,isReserved:exactReserved,
+        approachReserved:(x,z)=>exactReserved(x,z,true),approachSurfaceAt:(x,z)=>exactReserved(x,z,true)?null:
+          {topY:exactBearing(x,z).topY,bearing:true,kind:settlementBiomeAt(x,z,world.seed)}}:options;
+      // Re-evaluate the exact selected threshold, footprint and outlet without remote trial trees.
+      if(forest)assert(road.route.every(([a,b,c])=>!endpointConflict(exactWorld,site,[a,b,c],false,
+          (x,y,z)=>settlementBiomeAt(x,z,world.seed)===site.biome?reservedAt(x,y,z):roadReservedAt(x,y,z),roadBiomeAllowed)) &&
+        verifyPavedVillageConnections(exactWorld,[road.route]).ok,'forest-exact-road-refused');
+      const fresh=prepareHearthVillagePlacement(()=>exactWorld,site,placement,planBuildingPlacement,candidate,replay);
       assert(fresh.ok,fresh.reason);
       const stable=()=>currentSource() && !fresh.checkRevision();
-      const materializer=await prepareSettlementMaterializer({world,...(!grove && {priorSave:before}),
+      const materializer=await prepareSettlementMaterializer({world,...(!grove && !forestTrees && {priorSave:before}),
         survey:{site,plots:[{candidate}],isCurrent:stable,
-          ...(grove && {trees:{contacts,reservedAt,record:JSON.stringify(grove.record),before:JSON.stringify(before)}})},
+          ...(grove && {trees:{contacts,reservedAt,record:JSON.stringify(grove.record),before:JSON.stringify(before)}}),...(forestTrees && {trees:forestTrees})},
         catalog:{get:id=>id===source.canonicalId?{sourceVersion:source.sourceVersion,placement}:null,loadBlueprint:async(id,o)=>id===source.canonicalId && o.version===source.sourceVersion &&
           o.settlement==='village'?blueprint:null}});
       if(lotBudget.expired(lot)||lotBudget.overallExpired()){result=advanceTimedOut();continue;}

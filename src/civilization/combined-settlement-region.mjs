@@ -1,3 +1,4 @@
+import { bindSnowCityHillRoad } from './snow-city-service-bearing.mjs';
 import { openM2World, planM2WorldChoice } from '../manual-biomes/m2-runtime-bridge.mjs';
 import { mountainV8Storage } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { draftVillagePlacementStorage, writeReviewedVillageSave } from './placement-save-repair.mjs';
@@ -19,14 +20,14 @@ const roadBySettlement = {
 };
 
 export function prepareSurveyedRoadPlacement({ survey, world, storage, retainNaturalApproaches, verifyNavigation,
-  expandedManual14Store, retainPack3Owner = false, isReserved = () => false }) {
+  expandedManual14Store, retainPack3Owner = false, isReserved = () => false, snowCityHillRoad }) {
   const reservations = survey.plots.map(({ candidate }) => hearthPlotReservation(candidate));
   const oasisApproach = new Set(survey.oasisAccess?.route.map(([x, , z]) => x + ',' + z));
   const reserved = (x, z) => isReserved(x, z) || oasisApproach.has(x + ',' + z) || reservations.some(check => check(x, z));
   const prepare = roadBySettlement[survey.site.classification];
   const plan = prepare({ getWorld: () => world, storage, site: survey.site,
     plots: survey.plots.map(({ candidate }) => candidate.plan), routes: survey.links, reserved,
-    retainNaturalApproaches, verifyNavigation, expandedManual14Store, retainPack3Owner });
+    retainNaturalApproaches, verifyNavigation, expandedManual14Store, retainPack3Owner, snowCityHillRoad });
   return { plan, reserved };
 }
 
@@ -49,7 +50,7 @@ function prepareSettlementRoad({ scope, record, survey, isReserved, verifyNaviga
   mountSettlementConstruction(world, storage, { includePack3: Object.hasOwn(stage.staged, 'pack3'),
     allowCompactPack1: readback?.allowCompactPack1 ?? allowCompactPack1, expandedManual14Store });
   const { plan } = prepareSurveyedRoadPlacement({ survey, world, storage, retainNaturalApproaches: true,
-    verifyNavigation, isReserved, expandedManual14Store, retainPack3Owner: Object.hasOwn(stage.staged, 'pack3') });
+    verifyNavigation, isReserved, expandedManual14Store,snowCityHillRoad:bindSnowCityHillRoad(survey.snowCityBearing?.proof,stage), retainPack3Owner: Object.hasOwn(stage.staged, 'pack3') });
   return plan.ok ? Object.freeze({ ok: true, record: plan.record }) : plan;
 }
 

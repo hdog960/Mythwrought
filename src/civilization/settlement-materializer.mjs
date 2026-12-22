@@ -1,3 +1,4 @@
+import { planGeneratedTreeClearance } from './prestige-generated-trees.mjs';
 import { verifySnowCityServiceBearing } from './snow-city-service-bearing.mjs';
 import { MANUAL14_EXPANDED_MAX_ROWS } from '../builder-assets/manual14-expanded-documents.mjs';
 import { createManual14ExpandedBridge, createManual14SavedBridge, MANUAL14_MAX_CELLS,
@@ -444,6 +445,16 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
       const shape=snowCityBearing.receipt?.shape;
       const expectedContract=catalog.get?.(plan.canonicalId)?.placement;
       const exactSource=Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(blueprint)))),v=>v.toString(16).padStart(2,'0')).join('');
+      if(snowCityBearing.hill){
+        const r=snowCityBearing.receipt, front=snowCityBearing.hill.front;
+        const beforeBytes=snowCityBearing.before;
+        const beforeHash=typeof beforeBytes==='string'&&Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(beforeBytes))),v=>v.toString(16).padStart(2,'0')).join('');
+        if(r?.beforeSha256!==beforeHash||!Number.isSafeInteger(r?.padY)||r.padY+1!==plan.origin[1]||
+           plan.entrances?.length!==1||front?.facing!==plan.entrances[0].facing||
+           JSON.stringify(front?.at)!==JSON.stringify(plan.entrances[0].at)||
+           JSON.stringify(r?.approach)!==JSON.stringify(candidate.approaches?.[0]?.map(([x,,z])=>[x,z])))
+          throw new SettlementLayoutRefusal('Snow City hill does not match the exact source, before-image and routed threshold');
+      }
       if(exactSource!==plan.sourceVersion||site.biome!=='snow'||site.classification!=='city'||priorSave||trees||survey.plots.length!==1||planned.hillside||
         !shape||!dims||blueprint.biome!=='snow'||!expectedContract||expectedContract.sourceVersion!==plan.sourceVersion||!expectedContract.orientations.includes(plan.turns)||
         JSON.stringify(shape.origin)!==JSON.stringify([plan.origin[0],plan.origin[2]])||
@@ -474,6 +485,18 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
   const mixedOwners = positioned.some(place => place.overlay && hearthUsesPack3(place));
   if (hillside && terrainCandidates.length)
     throw new SettlementLayoutRefusal('Hillside receiver needs its own terrain-preparation draft');
+  if(trees?.kind==='ordinary-forest-theater'){
+    const {blueprint,plan,approaches}=positioned[0]??{}, contract=plan&&catalog.get?.(plan.canonicalId)?.placement;
+    const edge=contract?.setbacks, basis=approaches?.[0]?.at(-1), direction=plan&&[[0,-1],[1,0],[0,1],[-1,0]][plan.turns];
+    if(site.biome!=='enchanted-forest'||site.classification!=='village'||blueprint?.category!=='theater'||
+      contract?.sourceVersion!==plan?.sourceVersion||!Number.isInteger(edge)||edge<0||edge>8||!basis||!direction||
+      !Array.isArray(trees.contacts)||!trees.contacts.length)throw new SettlementLayoutRefusal('Unverified Forest theater clearance');
+    const lanes=new Set([...approaches.flat(),...Array.from({length:3},(_,i)=>[basis[0]+direction[0]*(i+1),0,basis[2]+direction[1]*(i+1)])].map(([x,,z])=>x+','+z));
+    const {min,max}=plan.bounds;
+    if(trees.contacts.some(at=>!Array.isArray(at)||at.length!==3||!at.every(Number.isSafeInteger)||
+      !lanes.has(at[0]+','+at[2])&&!(at[0]>=min[0]-edge&&at[0]<max[0]+edge&&at[2]>=min[2]-edge&&at[2]<max[2]+edge)))
+      throw new SettlementLayoutRefusal('Unrelated Forest theater clearance');
+  }
   if (trees && (hillside || positioned.length !== 1 || priorSave))
     throw new SettlementLayoutRefusal('Grove removal requires its single detached site');
   const includePack3 = mixedOwners || Boolean((hillside || trees || snowCityBearing) && world.pack3Runtime) || positioned.some(place => place.blueprint?.voxels.some(cell => cell.material.startsWith('pack3:'))) ||
@@ -534,26 +557,30 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     } else {
       if(snowCityBearing){
         const before=detachedDrafts.get(candidateWorld);
-        const receipt=before&&JSON.stringify(before)===snowCityBearing.before&&verifySnowCityServiceBearing(candidateWorld,site,snowCityBearing.receipt);
+        const receipt=before&&JSON.stringify(before)===snowCityBearing.before&&verifySnowCityServiceBearing(candidateWorld,site,snowCityBearing.receipt,snowCityBearing.hill);
         if(!receipt)throw new SettlementLayoutRefusal('Snow City bearing source changed');
         preparedFoundationAir=new Set();
         removeGrove(candidateWorld,receipt.cells,snowCityBearing.before,positioned[0].plan.foundation,preparedFoundationAir,cleared);
-        for(const [x,y,z,source,fill] of receipt.fillCells){
+        for(const [x,y,z,source,fill] of [...receipt.fillCells,...(receipt.hillCells??[])]){
           const key=worldKey(x,y,z);
-          if(source!==BLOCK.AIR||fill!==BLOCK.STONE||candidateWorld.edits.has(key)||candidateWorld.get(x,y,z)!==source||
+          if(source!==BLOCK.AIR||![BLOCK.STONE,272,278].includes(fill)||candidateWorld.edits.has(key)&&!(cleared.has(key)&&candidateWorld.edits.get(key)===BLOCK.AIR)||candidateWorld.get(x,y,z)!==source||
             !candidateWorld.set(x,y,z,fill)||candidateWorld.get(x,y,z)!==fill)
-            throw new SettlementLayoutRefusal('Snow City cave bearing write refused');
+            throw new SettlementLayoutRefusal('Snow City bearing write refused');
         }
       }
       // Prove the same whole trees again on the untouched draft, before any preparation changes a neighbor.
-      const proof = trees && (trees.contacts.length === 1 ? inspectTemperateGrove(candidateWorld, site, trees.contacts[0], trees.reservedAt) :
-        inspectTemperateGroveBatch(candidateWorld, site, trees.contacts, trees.reservedAt));
+      const autoForest=trees?.kind === 'ordinary-forest-theater';
+      const plan=autoForest && planGeneratedTreeClearance(candidateWorld,{probes:trees.contacts,reservedAt:trees.reservedAt});
+      const proof=autoForest ? {...plan,record:plan.ok && {trees:plan.trees,cells:plan.cells.map(({at,material})=>[...at,material])}} :
+        trees && (trees.contacts.length === 1 ? inspectTemperateGrove(candidateWorld, site, trees.contacts[0], trees.reservedAt) :
+          inspectTemperateGroveBatch(candidateWorld, site, trees.contacts, trees.reservedAt));
       if (trees && (!proof.ok || JSON.stringify(proof.record) !== trees.record))
         throw new SettlementLayoutRefusal('Grove removal source changed: ' + (proof.reason ?? 'record'));
+      if(autoForest) removeGrove(candidateWorld,proof.record.cells,trees.before,[],new Set(),cleared);
       const otherAir = applyPreparedSettlementTerrain(candidateWorld, site, terrainCandidates,
         layers.pack3 === null ? { knownEmptyOwners: ['pack3'] } : undefined);
       if(otherAir){preparedFoundationAir??=new Set();for(const key of otherAir)preparedFoundationAir.add(key);}
-      if (trees) removeGrove(candidateWorld, proof.record.cells, trees.before, [], new Set(), cleared);
+      if (trees && !autoForest) removeGrove(candidateWorld, proof.record.cells, trees.before, [], new Set(), cleared);
     }
     if (mixedOwners) placeHouses(candidateWorld, layers, positioned.filter(plot => plot.overlay), preparedFoundationAir, cleared);
     const mounted = positioned.map(plot => {

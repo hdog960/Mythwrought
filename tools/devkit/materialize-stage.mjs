@@ -4,12 +4,14 @@ import { createHash } from 'node:crypto';
 import { chmod, copyFile, lstat, link, mkdir, mkdtemp, readFile, rename, rm, unlink, writeFile } from 'node:fs/promises';
 import { basename, dirname, resolve } from 'node:path';
 import { promisify } from 'node:util';
+import { auditCatalogRelease } from './catalog-handoff.mjs';
 
 const [arg, ...options] = process.argv.slice(2);
 const priorArg = options.find(option => /^--reuse=.+$/.test(option));
 const sourceArg = options.find(option => /^--source-ref=[a-f0-9]{40}$/.test(option));
-if (!arg || options.length !== Number(Boolean(priorArg)) + Number(Boolean(sourceArg)))
-  throw Error('Pass STAGE_DIRECTORY, optionally --reuse=IMMUTABLE_STAGE_DIRECTORY and --source-ref=EXACT_COMMIT_SHA');
+const catalogBaseArg = options.find(option => /^--catalog-base=[a-f0-9]{40}$/.test(option));
+if (!arg || catalogBaseArg&&!sourceArg || options.length !== Number(Boolean(priorArg)) + Number(Boolean(sourceArg)) + Number(Boolean(catalogBaseArg)))
+  throw Error('Pass STAGE_DIRECTORY, optionally --reuse=IMMUTABLE_STAGE_DIRECTORY and --source-ref=EXACT_COMMIT_SHA [--catalog-base=EXACT_PRIOR_COMMIT]');
 const stage = resolve(arg);
 const prior = priorArg && resolve(priorArg.slice('--reuse='.length));
 const sourceCommit = sourceArg?.slice('--source-ref='.length);
@@ -18,6 +20,8 @@ if (sourceCommit) {
   const {stdout} = await git('git', ['cat-file', '-t', sourceCommit]);
   if (stdout.trim() !== 'commit') throw Error('Stage source must be an exact local commit');
 }
+// Real catalog-pack preflight: exact append-only source and every Git asset are verified before making a directory.
+const catalogHandoff=catalogBaseArg ? auditCatalogRelease({base:catalogBaseArg.slice('--catalog-base='.length),commit:sourceCommit}) : null;
 async function readProduct(relative) {
   if (sourceCommit) {
     const {stdout} = await git('git', ['cat-file', 'blob', sourceCommit + ':' + relative],
@@ -79,7 +83,7 @@ try {
       let bytes = reused?.bytes;
       if (!reused) {
         if (sourceCommit) {
-          bytes = await readProduct(relative);
+          bytes = catalogHandoff ? await readFile(relative) : await readProduct(relative);
           await writeFile(target, bytes, {flag:'wx', mode:0o444});
         } else {
           await copy(resolve(relative), target);
@@ -126,4 +130,5 @@ try {
   throw error;
 }
 console.log(JSON.stringify({ version, assets: inventory.length, files: entries.length, assetBytes, linked, copied,
-  sourceCommit, manifestSha256: digest(manifest), recoverySha256, recoveryModuleSha256 }));
+  sourceCommit, manifestSha256: digest(manifest), recoverySha256, recoveryModuleSha256,
+  ...(catalogHandoff&&{catalogHandoff}) }));
