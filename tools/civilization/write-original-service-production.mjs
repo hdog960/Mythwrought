@@ -13,6 +13,8 @@ import { requirePrestigeHandback } from './prestige-site-handback.mjs';
 
 const handbackGuards = new WeakMap();
 const approvedAlphaRows = new WeakMap();
+const forestFiberBarnId='r1:farm-barn:enchanted-forest:large:001';
+const approvedForestFiberBarnRows=new WeakSet();
 const approvedResidenceRows=new WeakMap();
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
@@ -42,6 +44,8 @@ export async function openOriginalServiceProduction(directory, { builderHead, bu
 /** Authenticate the assembled catalog through the live reader and write a reproducible service packet. */
 export async function writeOriginalServiceProduction({ output, builderHead, builderTree, catalog, packet, geometry, entries, payloads,
   candidateReceiving, candidateOnly = false }) {
+  for(const entry of entries)if(entry.canonicalId===forestFiberBarnId&&!candidateOnly)
+    assert.ok(approvedForestFiberBarnRows.has(entry),'Briarhall requires the typed two-site Forest Town barn owner writer');
   for (const entry of entries) if (Object.hasOwn(entry, 'alphaSingleSitePolicySha256'))
     assert.ok(approvedAlphaRows.has(entry) && approvedAlphaRows.get(entry) === entry.alphaSingleSitePolicySha256 && !candidateOnly && !candidateReceiving,
       'Alpha single-site shortcut requires the typed owner writer');
@@ -234,8 +238,9 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       row.functional="sha256:"+jobPins[0]+"#"+entry.canonicalId;
     }
     if(entry.role==='barn-worker'){
-      const {verifyReviewedSnowBarn}=await import('./reviewed-snow-barn-job.mjs');
-      const jobPins=await verifyReviewedSnowBarn({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
+      const verifier=entry.canonicalId===forestFiberBarnId ? (await import('./reviewed-forest-fiber-barn-job.mjs')).verifyReviewedForestFiberBarn : (await import('./reviewed-snow-barn-job.mjs')).verifyReviewedSnowBarn;
+      const jobPins=await verifier({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
+      if(entry.canonicalId===forestFiberBarnId)approvedForestFiberBarnRows.add(row);
       row.staffedJobEvidenceSha256=jobPins;
       row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
     }

@@ -2,38 +2,39 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 250,
+  "priorProductionVersions": 251,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r3:gatehouse:temperate:small:1",
-      "sourceVersion": "012edd5fbbda042dd59aa2451dccf2f231c4b4327cdebbc3b0880caaace6b4f1",
-      "biome": "temperate",
+      "canonicalId": "r1:farm-barn:enchanted-forest:large:001",
+      "sourceVersion": "f832eecbb32a04eeaf92222c3199e81fb1a549216fb604740ec10385edd435a0",
+      "biome": "enchanted-forest",
       "source": {
-        "path": "src/building-pool/master-builder/session29-gatehouses.mjs",
-        "blob": "06dad98a9e6123716b5ed4d3d5e0fe9255f628e4"
+        "path": "src/building-pool/roadmap-1b/m2-community-expansion.mjs",
+        "blob": "1f18ecec08d88ce76080f0d70ad113a17044f31d"
       },
+      "role": "barn-worker",
       "classes": [
-        "village"
+        "town"
       ],
-      "role": "gatehouse-guard",
-      "prefabDependenciesSha256": "453eca6da1274cd3523fdf7a9a19be3bbcc1edcd6bad13552a1b06b9d3d1f8b1",
-      "native": "sha256:47bf722e508da5e0dfea15a9cf641d5b740a021197d9bf60fc271b9c6199619e#r3:gatehouse:temperate:small:1",
-      "originalVisual": "sha256:47bf722e508da5e0dfea15a9cf641d5b740a021197d9bf60fc271b9c6199619e#r3:gatehouse:temperate:small:1",
-      "functional": "sha256:c0bd29744d6ec067d0a7cd3064b97e1faf6e0e9465d094071050b768f7630b4e#r3:gatehouse:temperate:small:1",
-      "placementReceipt": "sha256:953350bddf75cde64fa0a3c0e1218d90fe1a1d09880a6402572ffbac496c1746#r3:gatehouse:temperate:small:1",
-      "prefabQualificationReceiptSha256": "1b08ec1d7bc13544dfc47461f3f6d5b92f187cf03b4e77103d6c1bda2c517c84",
+      "prefabDependenciesSha256": "ed51b4dd8e723ecfc49d7ae940c56e5c4c94f1f1d3b4730840d9523a6845d2ab",
+      "native": "sha256:569dd99e77136295e0cba36729b7111a25223481e03607b3d991121065cff96d#r1:farm-barn:enchanted-forest:large:001",
+      "originalVisual": "sha256:fb012ec6c960ed103b476ccef05507701ce770597b3589ed35bdec4109f0038a#r1:farm-barn:enchanted-forest:large:001",
+      "functional": "sha256:f6c9997460f8d34397f7bdee05692cd9aa34acc9c060b71eca6b83c520129d3a#r1:farm-barn:enchanted-forest:large:001",
+      "placementReceipt": "sha256:ad00d2450508083a0f6a5f956563d1292d456156e93fa1d5d847222d63785d85#r1:farm-barn:enchanted-forest:large:001",
+      "prefabQualificationReceiptSha256": "246e4297748030d6e5bc8ce32af95052d03b0da743e0a717b846e2ef505a215c",
       "siteQualificationReceiptsSha256": [
-        "953350bddf75cde64fa0a3c0e1218d90fe1a1d09880a6402572ffbac496c1746",
-        "6ee164315e3acb0abd207d5368392d6d36636629a3481d4bd9741ba01192bcab"
+        "ad00d2450508083a0f6a5f956563d1292d456156e93fa1d5d847222d63785d85",
+        "13a418e5f4614bf7726852ebd0f33e3ffd2e4c558f661e8ed1e03c445663581e"
       ],
       "staffedJobEvidenceSha256": [
-        "4c9ae90cf3eb0d1657b230173a156fc0654e0759f701ac1c36f650930a7f89f4",
-        "c0bd29744d6ec067d0a7cd3064b97e1faf6e0e9465d094071050b768f7630b4e",
-        "11e55812713e5172c1719c64ee6d3964cca9352866f54200a1a1305b7bc771cf",
-        "8ea0d9f5c7cd00a8644fdcb0a375c0b34fb4cbc5c828cd8519cda3d14068386f"
+        "f6c9997460f8d34397f7bdee05692cd9aa34acc9c060b71eca6b83c520129d3a",
+        "ee69dc0fb37282bf5f70998b9ce58d5aaed137dedfd4bf1d78416a163c6e5cc2",
+        "9e754a4953833e280e2a250e731aab80a1998bddf96efa18ef719bab9cffefe8",
+        "9fc0a7ef2ce01155f530d9456aded8a554f78005498a96ac3dd2deaf750c3cf3",
+        "2483f2642394e95f0573157332324c0a2b2b85086d061755c913b6aa2364aa9b"
       ],
-      "placementContractSha256": "d64af17addfd3f96fb767443ea6db20c7dc48dfa547a1969e3180a7c9f68d441"
+      "placementContractSha256": "6cae4b04fdd45ca8526647969a9aae6ea5037beb8836207381f86f92a2064d60"
     }
   ]
 }

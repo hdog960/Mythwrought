@@ -44,3 +44,21 @@ export const originalFiberBarns = [
     stockPolicyRevision: 'adventure:ad6:briarhall-fiber-v1', intents: fiberWorkdayIntents,
   },
 ];
+
+// Briarhall is a large original. The roster gives large buildings no Village weight (settlement-catalog-offer.mjs),
+// so a Town is its first permitted class. It opens only where the catalog admits this exact version for Towns.
+export const briarhallCuringBarn = originalFiberBarns.find(({ key }) => key === 'briarhall');
+
+export function isExactBriarhallTownPlot(plot) {
+  const { canonicalId, sourceVersion, turns } = briarhallCuringBarn;
+  return plot?.canonicalId === canonicalId && plot.sourceVersion === sourceVersion && plot.turns === turns;
+}
+
+export function admittedBriarhallTownPlot(plots, catalog) {
+  const { canonicalId, sourceVersion, turns } = briarhallCuringBarn;
+  const plot = plots?.find(isExactBriarhallTownPlot);
+  const entry = plot && catalog?.get?.(canonicalId);
+  return plot?.sourceVersion === sourceVersion && plot.turns === turns && entry?.sourceVersion === sourceVersion &&
+    entry.biome === 'enchanted-forest' && entry.category === 'farm-barn' && entry.settlements?.includes('town') &&
+    entry.placement?.orientations?.includes(turns) === true ? plot : null;
+}

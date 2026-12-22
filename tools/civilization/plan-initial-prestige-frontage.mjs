@@ -33,8 +33,9 @@ import { discoverProceduralSettlementSite, settlementBiomeAt, settlementCellProt
   settlementRegionContains, readSettlementPlotBearing } from '../../src/civilization/site-discovery.mjs';
 import { inspectTemperateGrove, inspectTemperateGroveBatch } from '../../src/civilization/terrain-preparation-protection.mjs';
 import { endpointConflict, pavingProtection } from '../../src/civilization/prestige-road-detour.mjs';
-import { prepareCityRoad, prepareVillageRoad } from '../../src/civilization/village-road.mjs';
+import { prepareCityRoad, prepareTownRoad, prepareVillageRoad } from '../../src/civilization/village-road.mjs';
 import { verifyPavedVillageConnections } from '../../src/civilization/village-connection.mjs';
+import { inspectForestTownCandidateReview,verifyForestTownCandidateStagePair,addHeldForestTownReservations } from './forest-town-candidate-receiver.mjs';
 
 const hash = obj => createHash('sha256').update(JSON.stringify(obj ?? null)).digest('hex');
 const inRange = (n, max) => Number.isSafeInteger(n) && n > 0 && n <= max;
@@ -175,7 +176,7 @@ export async function rankResidentialTurns(world,site,contracts,bounds) {
 }
 
 export async function planInitialPrestigeFrontage({ world, storage, site, catalog, source, beforeSha256,
-  siteSha256, buildHearthsDoorSuccessor, bounds, pendingTheater, nativeUpperReview, inspectPriorRenderFailure, cityFirstRoad=false, stageVillageHill=false, lotBudget=createPrestigeLotBudget() } = {}) {
+  siteSha256, buildHearthsDoorSuccessor, bounds, pendingTheater, nativeUpperReview, inspectPriorRenderFailure, cityFirstRoad=false, forestTownCandidate, stageVillageHill=false, lotBudget=createPrestigeLotBudget() } = {}) {
   const { radius, maxColumns, targetScores, maxChecks } = bounds ?? {};
   const metrics = { poses:0, columns:0, bearingRequests:0, supported:0, scored:0, checks:0, waterColumns:0, refusals:{} };
   const refuse = state => ({ ok:false, state, metrics });
@@ -184,9 +185,11 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     return refuse('invalid-bounds');
   const { canonicalId, sourceVersion, placementContractSha256 } = source ?? {};
   const seed = world?.seed, generator = world?.base?.generationProfile?.generator;
+  const town = forestTownCandidate ? inspectForestTownCandidateReview(forestTownCandidate,{world,site,catalog,source}) : null;
+  if(forestTownCandidate&&!town || town&&(cityFirstRoad||pendingTheater||nativeUpperReview||stageVillageHill))return refuse('unverified-forest-town-candidate');
   if (typeof buildHearthsDoorSuccessor !== 'function' || !world?.base?.edits || !world?.edits || !world?.manual14Layer || !world.pack3Runtime || !world.pack5Layer ||
       !storage || world.base.authoredTerrain || generator !== 'mythwrought-world-ascension-v120' ||
-      !Array.isArray(site?.center) || site.classification !== (cityFirstRoad ? 'city' : 'village') || cityFirstRoad && (site.biome !== 'desert' || pendingTheater) || hash(site) !== siteSha256)
+      !Array.isArray(site?.center) || site.classification !== (town ? 'town' : cityFirstRoad ? 'city' : 'village') || cityFirstRoad && (site.biome !== 'desert' || pendingTheater) || hash(site) !== siteSha256)
     return refuse('unverified-initial-owners-or-site');
   const revision = createMobSourceRevision(world), epoch = revision();
   const read = () => readVillagePlacementSave(storage,seed,{includePack3:true});
@@ -196,7 +199,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   if (!current() || !['pack2','pack3','manual14','pack5'].every(k => before[k]?.length && before[k].every(v => v === null)))
     return refuse('changed-or-occupied-before-image');
   const [cx,,cz] = site.center, {regionX,regionZ} = settlementRegionAt(cx,cz) ?? {};
-  if (hash(discoverProceduralSettlementSite(world,regionX,regionZ)) !== siteSha256) return refuse('different-stock-site');
+  if (!town && hash(discoverProceduralSettlementSite(world,regionX,regionZ)) !== siteSha256) return refuse('different-stock-site');
   let theater, entry = catalog?.get(canonicalId);
   if (pendingTheater) {
     const {theaterInputs} = await import('./paired-theater-frontage.mjs');
@@ -260,6 +263,8 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   const desertWorld=site.biome==='desert'?world:undefined;
   claimed = claimedColumns(world.base,x0-pad+Math.min(0,7*ox),z0-pad+Math.min(0,7*oz),x0+w+pad+Math.max(0,7*ox),z0+d+pad+Math.max(0,7*oz),site.biome==='enchanted-forest'?world:desertWorld,undefined,undefined,site.biome==='enchanted-forest');
   if (!claimed) return refuse('unknown-district');
+  // Candidate reservations only add protections; generated owners and water remain stock checks.
+  if(town)addHeldForestTownReservations(claimed,town.heldLots);
   const startRanking = performance.now();
   const columns = new Map(), scores = [], deferred = [];
   const snowTree=site.biome==='snow'&&site.classification==='village';
@@ -557,7 +562,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     let road;
     for(let n=lane.length;n>=(bent?lane.length:5);n--) {
       const route=lane.slice(2,n);
-      const stock=(cityFirstRoad?prepareCityRoad:prepareVillageRoad)(candidateWorld,{site,routes:[route],retainNaturalApproaches:true,
+      const stock=(town?prepareTownRoad:cityFirstRoad?prepareCityRoad:prepareVillageRoad)(candidateWorld,{site,routes:[route],retainNaturalApproaches:true,
         reserved:(u,v)=>{ const feet=bearing(u,v); return feet===null || reservedAt(u,feet-1,v); }});
       if (!stock?.cells.length || !stock.isCurrent() || stock.cells.some(c=>pavingProtection(candidateWorld,c.at))) continue;
       road={route,cells:stock.cells};
@@ -624,6 +629,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       continue;
     }
     const {planBytes, planSha256, placement, paving} = result;
+    if(town&&!verifyForestTownCandidateStagePair(forestTownCandidate,{scope:proposal.scope,placement,paving},beforeSha256))return refuse('invalid-forest-town-stage-pair');
     return {ok:true, metrics, planSha256,nativeUpperMeasurement:result.nativeUpperMeasurement,pair:{scope:proposal.scope, proposal, planBytes, placement, paving}};
   }
   // A hill preview is unsigned and never an accepted stage pair. Do not

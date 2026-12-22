@@ -1,0 +1,246 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:17666723:-3:1",
+    "seed": 17666723,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:farm-barn:enchanted-forest:large:001",
+    "sourceVersion": "f832eecbb32a04eeaf92222c3199e81fb1a549216fb604740ec10385edd435a0",
+    "origin": [
+      -1927,
+      11,
+      1073
+    ],
+    "turns": 0
+  },
+  "version": "20261222-v1539099",
+  "manifest": "f1ef5657e77d7dd2cac831dbbb587a0109b40d01fb5f1f1a0f0fdcb68d9e59b5",
+  "nativeBase": "74c153d1e0cbdafa1d65313a585edba927502ade",
+  "officialBase": "74c153d1e0cbdafa1d65313a585edba927502ade",
+  "placementSha256": "9251deef54835bb9209bcd1c70cef7a81846dce3358c2136917e083b34ef6d09",
+  "pavingSha256": "5728f418c84d686eea0fdb80c655ce18360c057bbee770021bd761a862d5ca3f",
+  "nativePin": "e41f7a491a5a78d6691184fb5c24723bae97ff191adfadd3015003ea4456b13a",
+  "errors": [],
+  "steps": [
+    {
+      "msg": "cold exact paid site and all owners verified; visual only",
+      "seconds": 14.721937599999999
+    },
+    {
+      "msg": "exact 18 barn source mesh owners resident before visual camera",
+      "seconds": 16.79284
+    },
+    {
+      "msg": "actual all 801 roof cells, all source wood/stone and 8 authored windows verified",
+      "seconds": 16.9641114
+    },
+    {
+      "msg": "actual grounded source-resident exterior frame captured",
+      "seconds": 17.365779000000003
+    },
+    {
+      "msg": "captured actual cold rendered site without new trade or Save",
+      "seconds": 17.462721000000002
+    }
+  ],
+  "candidateOnly": true,
+  "installed": false,
+  "admitted": false,
+  "resumed": true,
+  "originalReportSha256": "85d991f48034a6dc1e11b792e837ec7c2089d54e5210f7b3c697cd3a8f02968d",
+  "custody": {
+    "schema": "mythwrought.retained-job-resume-observation.v1",
+    "originalReportSha256": "85d991f48034a6dc1e11b792e837ec7c2089d54e5210f7b3c697cd3a8f02968d",
+    "origin": "http://127.0.0.1:58421",
+    "launches": [
+      {
+        "label": "cold",
+        "startedMs": 1797968356204,
+        "requests": [
+          {
+            "requestId": "1CBED130B63A395417CD5C81B691A3DA",
+            "url": "http://127.0.0.1:58421/?alpha-preview",
+            "method": "GET",
+            "ms": 1797968356216
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "1CBED130B63A395417CD5C81B691A3DA",
+            "url": "http://127.0.0.1:58421/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1797968356235
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:58421/?alpha-preview",
+            "ms": 1797968356238
+          }
+        ],
+        "initialPages": [
+          "about:blank"
+        ],
+        "closedMs": 1797968373085,
+        "sessions": [
+          {
+            "name": "Session_13442441876313058",
+            "bytes": 9623,
+            "sha256": "0bb812ead7721af58a45b1bf81f7951915a96c12ffeb6bd50bcba5c4a1026f54",
+            "createdMs": 1797968276312.517,
+            "modifiedMs": 1797968292242.8545,
+            "visits": [
+              "http://127.0.0.1:58421/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442441958531852",
+            "bytes": 9623,
+            "sha256": "90ed57b81364ce33a79857258df71aeae479ba5ad0b2a121360a5bfd4c9d4dea",
+            "createdMs": 1797968358531.7183,
+            "modifiedMs": 1797968372251.2444,
+            "visits": [
+              "http://127.0.0.1:58421/?alpha-preview"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "paidReportSha256": "9fc0a7ef2ce01155f530d9456aded8a554f78005498a96ac3dd2deaf750c3cf3",
+  "originClosed": "ECONNREFUSED",
+  "latestWorkday": {
+    "sha256": "dcc4d390e1a4346435f8eb7cc2139398cb0216f28f11fe4a90bd98e56672dab8",
+    "payload": {
+      "version": 1,
+      "id": "civ:surface-v1:17666723:-3:1:briarhall:barn-worker",
+      "placement": "9251deef54835bb9209bcd1c70cef7a81846dce3358c2136917e083b34ef6d09",
+      "movement": {
+        "shift": 0,
+        "waypoint": 18,
+        "wait": 4.033333333333329,
+        "position": [
+          -1910.4998957988944,
+          12,
+          1078.6162220784252
+        ],
+        "completedCycles": 1
+      }
+    }
+  },
+  "views": [
+    {
+      "name": "grounded-exterior-front",
+      "camera": [
+        -1912,
+        1055
+      ],
+      "target": [
+        -1912,
+        18,
+        1083
+      ],
+      "keys": [
+        "-121,67",
+        "-120,67",
+        "-119,67",
+        "sky:-121,67,0",
+        "sky:-120,67,0",
+        "sky:-119,67,0"
+      ],
+      "actual": {
+        "x": -1911.5,
+        "z": 1055.5,
+        "feet": 9,
+        "yaw": 0,
+        "seed": 17666723,
+        "creative": false,
+        "onGround": true
+      },
+      "chunks": [
+        "-120,67",
+        "-121,67",
+        "-119,67",
+        "-120,66",
+        "-121,66",
+        "-119,66",
+        "sky:-120,67,0",
+        "sky:-121,67,0",
+        "sky:-119,67,0",
+        "-120,65"
+      ],
+      "renderedFrames": 101,
+      "actualDrawnUpper": "sky:-120,67,0;sky:-121,67,0;sky:-119,67,0",
+      "glError": 0,
+      "sha256": "fb012ec6c960ed103b476ccef05507701ce770597b3589ed35bdec4109f0038a",
+      "file": "grounded-exterior-front.png"
+    }
+  ],
+  "expectedSourceKeys": [
+    "-121,67",
+    "-121,68",
+    "-121,69",
+    "-120,67",
+    "-120,68",
+    "-120,69",
+    "-119,67",
+    "-119,68",
+    "-119,69",
+    "sky:-121,67,0",
+    "sky:-120,67,0",
+    "sky:-119,67,0",
+    "sky:-121,68,0",
+    "sky:-121,69,0",
+    "sky:-120,68,0",
+    "sky:-120,69,0",
+    "sky:-119,68,0",
+    "sky:-119,69,0"
+  ],
+  "primePose": {
+    "x": -1911.5,
+    "z": 1089.5,
+    "feet": 12
+  },
+  "primeResidency": {
+    "chunks": [
+      "-120,68",
+      "-120,67",
+      "-121,68",
+      "-119,68",
+      "-120,69",
+      "-121,67",
+      "-119,67",
+      "-121,69",
+      "-119,69",
+      "-120,66",
+      "-122,68",
+      "-118,68",
+      "-120,70",
+      "-121,66",
+      "-119,66",
+      "-122,67",
+      "sky:-120,68,0",
+      "sky:-120,67,0",
+      "sky:-121,68,0",
+      "sky:-119,68,0",
+      "sky:-120,69,0",
+      "sky:-121,67,0",
+      "sky:-119,67,0",
+      "sky:-121,69,0",
+      "sky:-119,69,0"
+    ],
+    "frames": 91
+  },
+  "physical": {
+    "roof": 801,
+    "woodCount": 2029,
+    "stoneCount": 1023,
+    "windows": 8,
+    "mismatches": []
+  },
+  "actualSavedProofUnchanged": true,
+  "ok": true,
+  "wallSeconds": 17.5722945
+}
