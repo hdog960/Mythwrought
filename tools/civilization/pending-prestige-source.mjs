@@ -146,6 +146,21 @@ export async function openPendingPrestigeSources(builder,production) {
         cells:overlay.staticPlacements.length,state:'source-bound-only',basis:'frozen-original-institution',
         requires:['prefab-receipt','site-evidence','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
     }
+    // Source-only binding of the original Snow librarian's certified turn.
+    if(!fixture && canonicalId==='r4:library:snow:medium:01') {
+      check(sourceVersion==='2c80c30e7d6e27954e9006f9e27cdf6309f7443339302a063f5cdc23758ea611' &&
+        category==='library' && biome==='snow' && size==='medium','unsupported-city-library-source');
+      const {prepareOriginalInstitution}=await import('./original-institution-placement.mjs');
+      const {contract,overlay}=prepareOriginalInstitution(blueprint,sourceVersion,createPlacementContract);
+      check(contract.orientations.includes(0)&&contract.entrances.length===1&&overlay.staticPlacements.length===original.placements,
+        'incompatible-city-library-contract');
+      const placement=createPlacementContract({...contract,orientations:[0]});
+      return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,
+        sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256:hash(placement),
+        dimensions:placement.dimensions,contacts:placement.foundations.length,turns:0,
+        cells:overlay.staticPlacements.length,state:'source-bound-only',basis:'frozen-original-institution',
+        requires:['prefab-receipt','site-evidence','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
+    }
     const portals=blueprint.portals?.filter(p=>p.from==='outside');
     const deep=!fixture && isOpenRecess(blueprint);
     if(!Array.isArray(blueprint.placements) || !Array.isArray(blueprint.walkable) || portals?.length!==1 ||
