@@ -7,7 +7,7 @@ const pointOK = p => Array.isArray(p) && p.length === 3 && p.every(Number.isFini
 /** Refine just the three authored steps straddling a verified open door. No
  *  source or position authority: only existing mounted leaves and safe AABB
  *  interpolation yield a route; the original endpoints are never replaced. */
-export function fitAuthoredWorkerDoorway(world, {local,doorway,turns,at,playerAt,check}) {
+export function fitAuthoredWorkerDoorway(world, {local,doorway,turns,at,playerAt,check,certifiedEndpoint=false}) {
   if (!Array.isArray(local) || local.length < 5 || !local.every(pointOK) ||
       !pointOK(doorway?.at) || doorway.plannedClosure !== 'pack2:020' ||
       ![0,1,2,3].includes(turns)) return null;
@@ -22,10 +22,12 @@ export function fitAuthoredWorkerDoorway(world, {local,doorway,turns,at,playerAt
   })) return null;
   const axis = facing%2===1 ? 0 : 2, lateral = axis===0 ? 2 : 0;
   const doorIndex = local.findIndex(p => key(p.map(Math.floor))===key(doorway.at));
-  if (doorIndex < 2 || doorIndex > local.length-3) return null;
-  const indices = [doorIndex-1,doorIndex,doorIndex+1];
-  const [a,,b] = indices.map(i=>local[i][axis]);
-  if (a+b !== 2*local[doorIndex][axis] || Math.abs(a-b)!==2 ||
+  const endpoint=certifiedEndpoint===true&&(doorIndex===0||doorIndex===local.length-1);
+  if (!endpoint&&(doorIndex < 2 || doorIndex > local.length-3)) return null;
+  const direction=doorIndex===0?1:-1;
+  const indices=endpoint?[doorIndex,doorIndex+direction,doorIndex+2*direction]:[doorIndex-1,doorIndex,doorIndex+1];
+  const [a,b,c] = indices.map(i=>local[i][axis]);
+  if (a+c !== 2*b || Math.abs(a-c)!==2 ||
       !indices.every(i=>Math.floor(local[i][lateral])===doorway.at[lateral]&&local[i][1]===doorway.at[1])) return null;
   const safe = route => route.every((to,i) => check(to) && (!i ||
     Array.from({length:15},(_,j)=>(j+1)/16).every(t=>check(to.map((v,k)=>route[i-1][k]+(v-route[i-1][k])*t)))));

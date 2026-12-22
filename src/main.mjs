@@ -1474,7 +1474,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
                   }
                 }catch{/* missing or foreign review assets leave inherited budget unchanged */}
               }
-              const owner=verified?await openOrdinarySettlement(ports,location.scope,{catalog,reviewedPopulation:population,roads:location.roads,
+              let owner=verified?await openOrdinarySettlement(ports,location.scope,{catalog,reviewedPopulation:population,roads:location.roads,
                 readCatalog:async()=>(await readOrdinaryProduction()).catalog}):null;
               const shelter=verified&&!owner?await openUnstaffedTownShelter(ports,location):null;
               const coppermarketShelter=verified?await openStockCoppermarketShelter({
@@ -1485,6 +1485,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
               let signal;
               if(verified){
                 const production=await readOrdinaryProduction();
+                if(settlementClassForSite(location.scope.site)==='village'&&production.catalog.get('r3:gatehouse:temperate:small:1')?.settlements?.includes('village')){
+                  const {openOrdinaryGatehouse,withOrdinaryGatehouseGuard}=await import('./civilization/ordinary-gatehouse.mjs');
+                  const gatehouse=await openOrdinaryGatehouse(ports,location,production.catalog,localStorage);
+                  owner=withOrdinaryGatehouseGuard(owner,location.scope,gatehouse);
+                  wallGates??=gatehouse?.gate;
+                }
                 const {openOrdinaryLighthouseSignal}=await import('./civilization/lighthouse-signal-binding.mjs');
                 signal=await openOrdinaryLighthouseSignal({world:ownerWorld,location,indexedDB:rawDatabase,isCurrent:current,
                   readApprovedRole:plot=>production.lighthouseSignalRole(plot)});

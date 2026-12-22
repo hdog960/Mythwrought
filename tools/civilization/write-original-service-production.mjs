@@ -58,6 +58,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     assert.ok(approvedSnowForgeRows.has(entry),'Snow Forge requires the typed two-site worker and stock owner writer');
   for(const entry of entries)if(entry.canonicalId===barracksId&&!candidateOnly)
     assert.ok(approvedBarracksRows.has(entry),'Barracks requires the typed exact two-site guard owner writer');
+  for(const entry of entries)if(entry.canonicalId===temperateGatehouseId&&!candidateOnly)
+    assert.ok(approvedTemperateGatehouseRows.has(entry),'Original Gatehouse requires the typed two-site guard and gate owner writer');
   const before = packet.admissions.length;
   const pending = candidateOnly || Boolean(candidateReceiving);
   if (pending) assert.ok(entries.every(entry => entry.originalVisual), 'A receiving candidate requires its own visual receipt');
@@ -120,6 +122,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
 /** Only the receiving owner calls this after reviewing typed, independently pinned evidence. */
 const approvedLighthouseRows=new WeakMap();
 const approvedSandhemRows=new WeakMap();
+const approvedTemperateGatehouseRows=new WeakSet();
+const temperateGatehouseId='r3:gatehouse:temperate:small:1';
 const approvedSnowLibraryRows=new WeakSet();
 const approvedSnowForgeRows=new WeakSet();
 const snowForgeId='r3:blacksmith:snow:medium:1';
@@ -215,6 +219,13 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       const {assertReviewedBarracksTypedSites}=await import('./reviewed-barracks-candidate-qa.mjs');
       row.staffedJobEvidenceSha256=assertReviewedBarracksTypedSites({entry,sites,readArtifact:review.readBarracksArtifact});
       approvedBarracksRows.add(row);
+    }
+    if(entry.canonicalId===temperateGatehouseId){
+      const {verifyReviewedTemperateVillageGatehouse}=await import('./reviewed-temperate-gatehouse-job.mjs');
+      assert(!result.alphaSingleSitePolicySha256 && result.siteReceiptSha256.length===2);
+      const pins=verifyReviewedTemperateVillageGatehouse({entry,sites,readArtifact:review.readGatehouseArtifact});
+      row.staffedJobEvidenceSha256=pins.flat();
+      approvedTemperateGatehouseRows.add(row);
     }
     if(entry.role==='bath-attendant'){
       const {verifyReviewedSnowBath}=await import('./reviewed-snow-bath-job.mjs');

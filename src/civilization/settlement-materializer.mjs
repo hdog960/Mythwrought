@@ -23,6 +23,7 @@ import { openManual14ConstructionWorldStorage } from './manual14-construction-wo
 import { isOriginalInstitutionBlueprint, originalInstitutionPlacement } from './original-institution.mjs';
 import { isOriginalMountainMarket, prepareOriginalMountainMarket } from './original-mountain-market.mjs';
 import { readOriginalWallDoors } from './original-wall-gate-assemblies.mjs';
+import { originalGatehouseDoors } from './original-gatehouse-gate.mjs';
 import { draftVillagePlacementStorage, readVillagePlacementSave } from './placement-save-repair.mjs';
 import { encodeVillagePlacementStage, openVillagePlacementStage } from './placement-stage.mjs';
 import { SettlementLayoutRefusal } from './settlement-fit.mjs';
@@ -99,7 +100,9 @@ function originalModulePlot(blueprint, plan) {
       facing === entrance.facing && at([x, y, z]).every((value, axis) => value === entrance.at[axis])))
       throw Error('Original module entrance differs from its plan');
   }
-  return { overlay: { staticPlacements: originalModuleStaticPlacements(blueprint, plan.sourceVersion), doors: [] }, at };
+  // The exact authored gatehouse gate reuses the native gate panels; every other module keeps no doors.
+  return { overlay: { staticPlacements: originalModuleStaticPlacements(blueprint, plan.sourceVersion),
+    doors: originalGatehouseDoors(blueprint, plan.sourceVersion) }, at };
 }
 
 // The original industry source leaves the Fired Brick course and yaw open.
