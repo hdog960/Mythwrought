@@ -1,0 +1,159 @@
+{
+  "ok": true,
+  "state": "detached-ordinary-theater",
+  "metrics": {
+    "poses": 1,
+    "columns": 1030,
+    "bearingRequests": 11806,
+    "supported": 0,
+    "scored": 0,
+    "checks": 1,
+    "waterColumns": 1178,
+    "refusals": {},
+    "footprintSpace": {
+      "afterStatic": {
+        "0": 3724,
+        "1": 3609,
+        "2": 3724,
+        "3": 3609
+      },
+      "deniedColumns": {
+        "noBearing": 0,
+        "water": 0,
+        "ownerOrBuffer": 0
+      },
+      "afterObservedColumns": {
+        "0": 3724,
+        "1": 3609,
+        "2": 3724,
+        "3": 3609
+      }
+    },
+    "maskRefusals": 0,
+    "reservationReads": 1027
+  },
+  "selectedContract": {
+    "basis": "single-trade-constructor",
+    "turnBasisSha256": "3d02cdb0e63b47c44117e1c7daeff43b9513f39a8a2456d47fb2f47e33683716",
+    "placementContractSha256": "d6891dddb7f86d2d36a17c73801f06fa255a986f497fe21b1f6880b05e7f03e4",
+    "turns": 1
+  },
+  "pose": {
+    "origin": [
+      -307,
+      18,
+      377
+    ],
+    "turns": 1
+  },
+  "foundationCells": 1015,
+  "contacts": 899,
+  "approaches": [
+    [
+      [
+        -276,
+        19,
+        391
+      ],
+      [
+        -275,
+        18,
+        391
+      ],
+      [
+        -274,
+        17,
+        391
+      ],
+      [
+        -273,
+        17,
+        391
+      ],
+      [
+        -272,
+        17,
+        391
+      ]
+    ]
+  ],
+  "route": [
+    [
+      -269,
+      17,
+      391
+    ],
+    [
+      -270,
+      17,
+      391
+    ],
+    [
+      -271,
+      17,
+      391
+    ],
+    [
+      -272,
+      17,
+      391
+    ]
+  ],
+  "entrances": [
+    {
+      "door": {
+        "index": 0,
+        "at": [
+          -277,
+          20,
+          391
+        ],
+        "facing": "east"
+      },
+      "forward": true,
+      "reverse": true
+    }
+  ],
+  "pendingTheater": {
+    "canonicalId": "r2:theater:mountain:small:01",
+    "sourceVersion": "76f6404a573d5defad4c5e9e4da690bd66f483b53afe858c412ad185c4fbbbbc",
+    "placementContractSha256": "2e7e0d6b90540b908c4a016cfa484a9bbc72c4a6d377b8789ebab4bbfb558226",
+    "turnBasisSha256": "3d02cdb0e63b47c44117e1c7daeff43b9513f39a8a2456d47fb2f47e33683716",
+    "biome": "mountain",
+    "size": "small",
+    "sourceBlob": "9797e29905072171b5408f8a80940e4c98a4c99d",
+    "targets": 5
+  },
+  "theaterSetupMs": 542,
+  "ordinarySha256": "69b4831a204dac04b16e2dfa03d6d5e9467f5f8ec60ebb9bfbd6bd6896ac3b9f",
+  "inputSha256": "2a5f3bcc0286a2a0020319709effe1efe045e0414c6c7ac7798f5425d23b6652",
+  "beforeSha256": "110bf8cdac4b118a2a842aef81f8f6bda10c10522e098721763b9d8097754c09",
+  "source": {
+    "canonicalId": "r2:theater:mountain:small:01",
+    "sourceVersion": "76f6404a573d5defad4c5e9e4da690bd66f483b53afe858c412ad185c4fbbbbc",
+    "placementContractSha256": "2e7e0d6b90540b908c4a016cfa484a9bbc72c4a6d377b8789ebab4bbfb558226",
+    "turnContracts": [
+      {
+        "turns": 0,
+        "placementContractSha256": "2e7e0d6b90540b908c4a016cfa484a9bbc72c4a6d377b8789ebab4bbfb558226"
+      },
+      {
+        "turns": 1,
+        "placementContractSha256": "d6891dddb7f86d2d36a17c73801f06fa255a986f497fe21b1f6880b05e7f03e4"
+      },
+      {
+        "turns": 2,
+        "placementContractSha256": "9265f022feba9e46f43c9b189d020befd2611cfcdd2d86cf1d5e5eb4bd21a8e6"
+      },
+      {
+        "turns": 3,
+        "placementContractSha256": "a4ab98bba6641bfee53443e8d51d68457429864eb35ff23d10e7440c1f3594f9"
+      }
+    ]
+  },
+  "siteSha256": "1892fcea74d97159dada9aec56b48b6af409477ac24b967ac428e52527ac0d14",
+  "sourceUnchanged": true,
+  "milliseconds": 41306,
+  "authority": "detached-only",
+  "admitted": false
+}

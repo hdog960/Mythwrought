@@ -160,17 +160,17 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
     assert.deepEqual([ports.builderHead, ports.builderTree], [pending.builderHead, pending.builderTree]);
   }
   for (const [index, review] of reviewedEntries.entries()) {
-    const { prefab, sites, expectedScopes, alphaSingleSitePolicy } = review;
+    const { prefab, sites, expectedScopes, alphaSingleSitePolicy, reviewedBoulderfallCrossBuild } = review;
     const entry = pending ? { ...review.entry, ...pending.bound[index] } : review.entry;
     assert.ok(!seen.has(entry.canonicalId), 'Duplicate reviewed original: ' + entry.canonicalId);
     seen.add(entry.canonicalId);
-    const result = assessOriginalProductionIntake({ entry, prefab, sites, expectedScopes, alphaSingleSitePolicy, existing: current.get(entry.canonicalId) });
+    const result = assessOriginalProductionIntake({ entry, prefab, sites, expectedScopes, alphaSingleSitePolicy, reviewedBoulderfallCrossBuild, existing: current.get(entry.canonicalId) });
     if (result.state === 'existing') continue;
     assert.equal(result.state, 'ready-for-owner-write', JSON.stringify(result));
     assert.ok(!Object.hasOwn(entry, 'alphaSingleSitePolicySha256'), 'Candidate entry cannot supply an Alpha policy decision');
     assert(!Object.hasOwn(entry,'residentCapacity'),'Caller cannot supply residential capacity');
     const row = { ...entry, ...result.writerEvidence, prefabQualificationReceiptSha256: result.prefabReceiptSha256,
-      siteQualificationReceiptsSha256: result.siteReceiptSha256 };
+      siteQualificationReceiptsSha256: result.siteReceiptSha256, ...(result.reviewedCrossBuildSha256&&{reviewedCrossBuildSha256:result.reviewedCrossBuildSha256}) };
     if(entry.role==='lighthouse-signal'){
       assert(/^r1:lighthouse:[a-z-]+:(small|medium|large):\d+$/.test(entry.canonicalId));
       assert.equal(result.siteReceiptSha256.length,2);

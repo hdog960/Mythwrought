@@ -10,6 +10,7 @@ const settlementChecks = ['composition', 'residents', 'connectedRoads', 'discove
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const hasDigests = (object, keys) => keys.every(key => digest.test(object?.[key] ?? ''));
 const opened = new WeakSet();
+const reviewedCrossBuild = new WeakMap();
 const sourceBoundBarracksSites = new WeakSet();
 const barracksSubject = s => s?.canonicalId==='r3:barracks:temperate:small:1' &&
   s.sourceVersion==='678c25a5478f09d3cc9aca928446dd7abfc16c994febaf94dcf2f0b17c031813' && s.role==='barracks-guard';
@@ -191,9 +192,18 @@ export async function openAlphaSingleSiteIntakePolicy({ bytes, expectedSha256, p
   return scoped;
 }
 
+/** Exact owner-reviewed cross-build equivalence; no receipt is reissued or re-pinned. */
+export async function openReviewedBoulderfallCrossBuild({entry,oldSite,newSite,prefab,builder,readArtifact}){
+ if(!opened.has(oldSite)||!opened.has(newSite)||!opened.has(prefab)||!fullInstalledSite(oldSite)||!fullInstalledSite(newSite)||prefab.kind!=='prefab')throw Error('Expected opened independent installed receipts');
+ const {verifyReviewedBoulderfallBridge}=await import('./reviewed-boulderfall-cross-build.mjs');
+ const result=await verifyReviewedBoulderfallBridge({entry,oldSite,newSite,prefab,builder,readArtifact});
+ reviewedCrossBuild.set(result,{oldSite,newSite,prefab,subject:freeze({...entry,placementContractSha256:sha256(JSON.stringify(entry.placement))})});
+ return result;
+}
+
 /** A building intake cannot use a settlement receipt or a reviewed-site extension as ordinary proof. Typed Prestige
  * sites count as independent placements only with their own complete installed evidence. */
-export function assessOriginalProductionIntake({ entry, existing, prefab, sites = [], expectedScopes = [], alphaSingleSitePolicy }) {
+export function assessOriginalProductionIntake({ entry, existing, prefab, sites = [], expectedScopes = [], alphaSingleSitePolicy, reviewedBoulderfallCrossBuild }) {
   if (!Array.isArray(entry.classes) || entry.classes.length === 0 ||
       entry.classes.some(classification => !classes.includes(classification)) ||
       new Set(entry.classes).size !== entry.classes.length || !biomeNames.includes(entry.biome))
@@ -209,7 +219,9 @@ export function assessOriginalProductionIntake({ entry, existing, prefab, sites 
   }
   if (!opened.has(prefab) || prefab.kind !== 'prefab' || !sameSubject(prefab.subject, subject))
     return { state: 'needs-prefab-receipt' };
-  if (sites.some(site => !opened.has(site) || site.kind !== 'site' || !sameSubject(site.subject, subject) ||
+  const bridge=reviewedCrossBuild.get(reviewedBoulderfallCrossBuild);
+  if(reviewedBoulderfallCrossBuild!==undefined&&(!bridge||bridge.prefab!==prefab||!sameSubject(bridge.subject,subject)||sites.length!==2||!sites.includes(bridge.oldSite)||!sites.includes(bridge.newSite)||!sameSubject(bridge.newSite.subject,subject)))throw Error('Unverified old/current Boulderfall compatibility');
+  if (sites.some(site => !opened.has(site) || site.kind !== 'site' || !(sameSubject(site.subject, subject)||bridge?.oldSite===site) ||
     site.scope.biome !== entry.biome || !entry.classes.includes(site.scope.classification) ||
     !expectedScopes.some(expected => sameSitePlacement(site.scope, expected))))
     throw Error('Site evidence differs from the reviewed original or requested class');
@@ -244,6 +256,7 @@ export function assessOriginalProductionIntake({ entry, existing, prefab, sites 
     state: 'ready-for-owner-write',
     siteReceiptSha256: placement.map(site => site.sha256),
     prefabReceiptSha256: prefab.sha256,
+    ...(bridge && { reviewedCrossBuildSha256: sha256(JSON.stringify(reviewedBoulderfallCrossBuild)) }),
     ...(singleSiteClass && { alphaSingleSitePolicySha256: alphaSingleSitePolicy.sha256 }),
     writerEvidence: {
       native: reference(prefab, 'structure'),
