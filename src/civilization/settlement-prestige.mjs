@@ -1,3 +1,4 @@
+import {exactWispglassNativeFinalLimit} from './reviewed-settlement-upper-allowance.mjs';
 import { reviewedHillFootingStamp } from './reviewed-hill-footing.mjs';
 import { settlementEarthworksDigest } from './settlement-earthworks.mjs';
 import { consecutiveVillageRoadStages, openVillagePlacementStage } from './placement-stage.mjs';
@@ -96,7 +97,7 @@ export async function preparePrestigeSettlement({ world, storage, site, catalog,
   if (!isCurrent()) return refused('stale-prestige-before-image');
   try {
     const materializer = await prepareSettlementMaterializer({ world, catalog, buildHearthsDoorSuccessor,
-      survey: { site, plots: [{ candidate }], isCurrent } });
+      survey: { site, plots: [{ candidate }], isCurrent, ownedFinalLimit(key){ return exactWispglassNativeFinalLimit({scope,plan:{...proposal.original,...proposal.pose},beforeSha256:proposal.beforeSha256,planSha256},key); } } });
     const result = materializer.stage(storage);
     if (!result.ok) return result;
     const placement = openVillagePlacementStage(result.record, scope).stage;

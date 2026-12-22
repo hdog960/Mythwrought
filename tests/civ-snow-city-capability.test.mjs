@@ -24,7 +24,7 @@ const missing = services => inspectCityCapability(production, 'desert', services
 const snow = [
   ['r2:market-square:snow:medium:01', '25d9fea5d2a6aebfe58ed136b7aa324b28fcb8df4d55bc05d6dafdc137be5aaa', 0],
   ['r3:blacksmith:snow:medium:1', '220e3a9cf9aec90da9840f0988a83270b1823575fe96de3966ee9aa872d2c596', 0],
-  ['r4:civic-hall:snow:medium:01', 'e104fbaae7a122bb862c2a42a37701403c107106982b13a8616c7455cc1f6efc', 0],
+  ['r4:civic-hall:snow:medium:01', 'e104fbaae7a122bb862c2a42a37701403c107106982b13a8616c7455cc1f6efc', 2],
   ['r4:library:snow:medium:01', '2c80c30e7d6e27954e9006f9e27cdf6309f7443339302a063f5cdc23758ea611', 0],
   ['r2:temple:snow:large:02', 'd8f3792484f1e0c122eac0b486e4c1c257e9499180e712c41630da49cde6217e', 1],
 ].map(([canonicalId, sourceVersion, turns]) => ({ canonicalId, sourceVersion, turns, ...working }));
@@ -48,6 +48,10 @@ test('Snow services never stand in for catalog approval', () => {
   const capability = inspectCityCapability(production, 'snow', snow);
   assert.deepEqual(capability.missingRoles, unapproved.map(({ canonicalId }) => roleOf(canonicalId)));
   assert.equal(capability.ready, unapproved.length === 0);
+  const hall = snow.find(({ canonicalId }) => canonicalId === 'r4:civic-hall:snow:medium:01');
+  assert.deepEqual(catalog.get(hall.canonicalId).placement.orientations, [2]);
+  assert.ok(!capability.missingRoles.includes('civic'));
+  assert.ok(inspectCityCapability(production, 'snow', snow.map(row => row === hall ? { ...row, turns: 0 } : row)).missingRoles.includes('civic'));
   assert.ok(capability.byCount[0].possibleBeds >= capability.minimumResidents, 'approved Snow homes already hold a City');
   assert.equal(production.acceptsSite({ biome: 'snow', classification: 'city' }),
     inspectCityCapability(production, 'snow', snowCityServices).ready);

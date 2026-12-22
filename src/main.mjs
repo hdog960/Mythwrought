@@ -1,3 +1,4 @@
+import {markReviewedUpperDraw,openReviewedSettlementUpperAllowance,readReviewedUpperOwnerAssets} from './civilization/reviewed-settlement-upper-allowance.mjs';
 import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnderworldGenerator,isFullUnderworldGenerator,
   isGeneratedDungeonGenerator,isSurveyedFrontierGenerator,isVeilreachGenerator,isWorldAscensionGenerator,usesMountainV8Terrain,
   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
@@ -1245,6 +1246,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
   }
   let ordinaryStock=[],ordinaryShelters=[],ordinaryWallGates=[],ordinarySurvey=null,ordinaryDeferred=null,ordinaryCatalog=null,ordinaryProbe=0,ordinarySurveyStarts=0;
+  const reviewedUpperOwnerGrants=new WeakMap();
   let ordinaryWorld=null,ordinaryEnabled=false,ordinaryLocations=new Map(),ordinaryRefusals=new Set(),ordinaryLastPlacement=null;
   function readOrdinaryProduction() {
     ordinaryCatalog??=import('./civilization/ordinary-desert-production.mjs')
@@ -1432,6 +1434,17 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
                 wallGates=await openOrdinaryCityWallGates(ports,location,catalog,localStorage);
               }
               const verified=await verifyOrdinarySettlementLocation(rawDatabase,location,current,async()=>(await readOrdinaryProduction()).catalog);
+              if(verified&&location.scope.site==='civ:surface-v1:2131249359:-2:2'){
+                try{
+                  const assets=await readReviewedUpperOwnerAssets();
+                  const grant=assets&&await openReviewedSettlementUpperAllowance({...assets,world:ownerWorld,
+                    location,indexedDB:rawDatabase,storage,isCurrent:()=>current()});
+                  if(grant&&current()){
+                    reviewedUpperOwnerGrants.set(ownerWorld,grant);
+                    gpuRetry.success(grant.sectionKey);
+                  }
+                }catch{/* missing or foreign review assets leave inherited budget unchanged */}
+              }
               const owner=verified?await openOrdinarySettlement(ports,location.scope,{catalog,reviewedPopulation:population,roads:location.roads,
                 readCatalog:async()=>(await readOrdinaryProduction()).catalog}):null;
               const shelter=verified&&!owner?await openUnstaffedTownShelter(ports,location):null;
@@ -5473,14 +5486,18 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const original=yield*prepareChunkMesh(world,cx,cz,section);
     const mesh=finishPlayableMesh(original,cx,cz,section);
     if(mesh.styledOpaque)throw Error('Nearby terrain requires an ordinary vertex stream');
-    return {...mesh,water:meshPlayableWater(cx,cz,section,mesh)};
+    return {...mesh,water:meshPlayableWater(cx,cz,section,mesh,false)};
   }
-  function meshPlayableWater(cx,cz,section,mesh){
+  function meshPlayableWater(cx,cz,section,mesh,allowReviewedOwner=true){
     const natural=pack2WaterSectionVertices(world,cx,cz,section);
     if(mesh?.packedOpaque||mesh?.indexedManual14)return natural;
     const fittings=manual14AtChunk(cx,cz,section);
-    return fittings.indexedTransparent?composeIndexedTransparentStream(natural,fittings.indexedTransparent):
+    const water=fittings.indexedTransparent?composeIndexedTransparentStream(natural,fittings.indexedTransparent):
       combineTerrainVertices(natural,fittings.transparent);
+    const key=allowReviewedOwner&&section>0&&runtimeMeshKey(cx,cz,section);
+    const grant=key&&reviewedUpperOwnerGrants.get(world);
+    return grant&&key===grant.sectionKey
+      ?markReviewedUpperDraw(grant,key,mesh.vertices,mesh.indices,water):water;
   }
   // Synchronous real renderer owner: retain all old loaded entries until
   // the complete upload batch is ready. No awaits, save writes or callbacks
@@ -6278,7 +6295,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         }
         for(const key of retiring){
           const old=chunks.get(key);
-          if(old.styledOpaque||!nearbyIslandTerrain.retain(key,old))deleteChunkBuffers(old);
+          if(old.reviewedUpper||old.styledOpaque||!nearbyIslandTerrain.retain(key,old))deleteChunkBuffers(old);
           chunks.delete(key);
         }
         if(bufferedSky){
@@ -6287,7 +6304,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         }
         pending.delete(k);gpuRetry.success(k);
         const old=chunks.get(k);
-        chunks.set(k,{x,z,section,...buffers});
+        chunks.set(k,{x,z,section,...buffers,reviewedUpper:section>0 && terrainGpuChunkBytes(buffers)>UPPER_SECTION_BYTES});
         deleteChunkBuffers(old);
       }catch(error){
         const state=gpuRetry.fail(k,performance.now(),error.message);
@@ -6307,7 +6324,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
     if(frame%45===0&&(!bufferedSky||!pending.size))for(const [k,c] of chunks){
       if(!wanted.has(k)){
-        if(c.styledOpaque||!nearbyIslandTerrain.retain(k,c))deleteChunkBuffers(c);
+        if(c.reviewedUpper||c.styledOpaque||!nearbyIslandTerrain.retain(k,c))deleteChunkBuffers(c);
         chunks.delete(k);
       }
     }

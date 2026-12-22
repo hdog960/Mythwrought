@@ -268,7 +268,7 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
     const [cx, cz, section] = name.split(',').map(Number);
     if (section === 0) surfaceOwners.add(runtimeMeshKey(cx, cz, section));
   }
-  function validateUpperFurnishings() {
+  function validateUpperFurnishings(ownedFinalLimit) {
     const measured = [];
     for (const key of new Set([...upperFurnitureOwners, ...upperFittingOwners, ...upperTradeOwners, ...surfaceOwners, ...roofOwners])) {
       const upper = key.startsWith('sky:');
@@ -297,7 +297,7 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
         const stockRoofUsesNaturalWater = indexedRoofCandidate && roofInstances && (fittings.packedOpaque || fittings.indexedOpaque);
         const water = stockRoofUsesNaturalWater ? naturalWater : fittings.indexedTransparent ?
           composeIndexedTransparentStream(naturalWater, fittings.indexedTransparent) : combineTerrainVertices(naturalWater, fittings.transparent);
-        measured.push({ key, bytes: validateUpperSectionGeometry(vertices, water, indices, fittings.packedOpaque, roofInstances, indexedRoofSelectors, styledOpaque) });
+        measured.push({ key, bytes: validateUpperSectionGeometry(vertices, water, indices, fittings.packedOpaque, roofInstances, indexedRoofSelectors, styledOpaque, ownedFinalLimit?.(key)) });
       } catch (error) {
         if (!(error instanceof UpperTerrainBudgetExceeded || error instanceof RangeError &&
             (error.message.includes('budget') || error.message === 'Indexed terrain section exceeds addressable vertices')))
@@ -589,7 +589,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
         { writePack5: plot.writePack5, preparedFoundationAir, cleared });
       return plot;
     });
-    layers.validateUpperFurnishings();
+    layers.validateUpperFurnishings(survey.ownedFinalLimit);
     if (hillside && !verifyMountedHillsideReceiver(hillside, candidateWorld, hillsideHearth))
       throw new SettlementLayoutRefusal('Mounted hillside floor or approach is not walkable');
     return mounted;

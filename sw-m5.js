@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261222-alpha-forest-ordinary-tree-dev-a';
-const ASSET_RELEASE='20261222-alpha-forest-ordinary-tree-dev-a';
+const CACHE_NAME=CACHE_PREFIX+'20261222-alpha-wispglass-owner-dev-a';
+const ASSET_RELEASE='20261222-alpha-wispglass-owner-dev-a';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/bc09cf4463eb94efe17346a5394f074f1a596462af9dcf7a8cdbe5944ca40b04.json.gz",
   "./assets/civilization/ordinary-desert-production/services/0ed399b39aeb380e5cd52e238b23cfc087fb28879d9dde78e1a0d1619f510639.json.gz",
@@ -781,6 +781,9 @@ const SOURCE_ASSETS=[
   "./src/civilization/ordinary-settlement-index.mjs",
   "./src/civilization/lighthouse-signal.mjs",
   "./src/civilization/lighthouse-signal-binding.mjs",
+  "./src/civilization/reviewed-settlement-upper-allowance.mjs",
+  "./assets/civilization/reviewed-wispglass-upper/pair.json",
+  "./assets/civilization/reviewed-wispglass-upper/source.json",
   "./src/civilization/reviewed-frostfold-whitehook.mjs",
   "./src/civilization/village-connection.mjs",
   "./src/civilization/village-plot.mjs",

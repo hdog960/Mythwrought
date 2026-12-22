@@ -1,3 +1,4 @@
+import {reviewedUpperDrawLimit,reviewedNativeUpperLimit} from './civilization/reviewed-settlement-upper-allowance.mjs';
 // Retain authenticated upper source budgets: 24,576 vertices x 36 bytes,
  // 2 MiB total staged bytes, at most eight nonempty upper owners.
 import {isIndexedTransparentStream,transparentStreamBytes} from './indexed-transparent-stream.mjs';
@@ -23,7 +24,7 @@ export function upperGpuStats(chunks){
  }
  return {bytes,owners};
 }
-export function validateUpperSectionGeometry(vertices,water,indices,packedOpaque,roofInstances,indexedRoofSelectors=false,styledOpaque){
+export function validateUpperSectionGeometry(vertices,water,indices,packedOpaque,roofInstances,indexedRoofSelectors=false,styledOpaque, reviewedSectionToken){
  if(!(vertices instanceof Float32Array)||vertices.length%9||
     !(water instanceof Float32Array&&water.length%9===0||isIndexedTransparentStream(water)))throw Error('Invalid upper packed vertices');
  if(indices&&(!(indices instanceof Uint16Array)||indices.length%3))throw Error('Invalid upper terrain indices');
@@ -50,7 +51,8 @@ export function validateUpperSectionGeometry(vertices,water,indices,packedOpaque
   throw Error('Invalid styled opaque terrain section');
  const opaqueBytes=styledOpaque?.geometryBytes??vertices.byteLength+(indices?.byteLength??0);
  const n=opaqueBytes+transparentStreamBytes(water)+packedBytes+instancedBytes;
- if(n>UPPER_SECTION_BYTES)throw new UpperTerrainBudgetExceeded('Upper section exceeds inherited 864 KiB budget');
+ const limit=Math.max(reviewedNativeUpperLimit(reviewedSectionToken),reviewedUpperDrawLimit(vertices,indices,water));
+ if(n>limit)throw new UpperTerrainBudgetExceeded('Upper section exceeds inherited 864 KiB budget');
  return n;
 }
 // Validate BEFORE any GPU allocation. Replacement peak retains all old
