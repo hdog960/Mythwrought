@@ -1,0 +1,43 @@
+{
+  "base": "c7e85a840503a876764f0cd3c9eb78bef5267879",
+  "version": "20261222-v1537001",
+  "purpose": "Read-only early historical proof conflict detection; no writer or full qualification.",
+  "focused": "6/6 focused regression tests passed",
+  "actualComparisons": [
+    {
+      "routeEvidence": "grounded inbound/outbound observed",
+      "sharedColumns": 17,
+      "sourceTerrainContacts": 83,
+      "status": "exact-contact-refuse-historical-reuse",
+      "sharedVoxels": 33,
+      "subject": "Snowveil/Juniperwake"
+    },
+    {
+      "routeEvidence": "candidate grounded route observed, incumbent report absent",
+      "sharedBaseEdits": 176,
+      "status": "exact-contact-refuse-historical-reuse",
+      "sharedVoxels": 861,
+      "subject": "Forest014/Ferncircle"
+    },
+    {
+      "routeEvidence": "candidate grounded route observed, incumbent report absent",
+      "sharedBaseEdits": 387,
+      "status": "exact-contact-refuse-historical-reuse",
+      "sharedVoxels": 224,
+      "subject": "Forest014/Glowglass"
+    },
+    {
+      "routeEvidence": "Gatehouse grounded guard endpoints only; Barracks recorded walks",
+      "status": "observed-geometry-disjoint-route-incomplete",
+      "subject": "Gatehouse/Barracks",
+      "allInspectedExactAndColumnIntersections": 0
+    }
+  ],
+  "scope": "Explicit SHA-bound pair, stock consecutive native stages, pinned source geometry, actual base edits, listed roads and available recorded routes. Column contact or shared edits/roads require review. No present selection or full owner parity claim.",
+  "catalog": "All prior 251 admissions preserved",
+  "files": {
+    "tests/candidate-site-compatibility.test.mjs": "d559f20759217fdbd694e775686cd30defb000855c8c736b646bb28793722c9e",
+    "tools/civilization/candidate-site-compatibility.mjs": "1cbba8c77eb9f243ae001ab8570fd82c08a4b22f18ac60309a52efaec6c9a674",
+    "tools/civilization/check-candidate-site-compatibility.mjs": "a7af8eef245aca6a2fe57a73ed384089c074d060cdbb549f693f61dd11d88a14"
+  }
+}
