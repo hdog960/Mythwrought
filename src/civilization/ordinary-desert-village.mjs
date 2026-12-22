@@ -11,7 +11,8 @@ import { openDesertLumberyard } from './original-desert-lumberyard.mjs';
 import { canOpenSandhemFromCatalog, openOriginalDesertShops, originalDesertShopWorkplaces, sandhemWorkplace } from './original-desert-shop-workplaces.mjs';
 import { openOriginalMountainMarketStaff } from './original-mountain-market-workday.mjs';
 import { originalFiberBarns } from './original-fiber-barns.mjs';
-import { originalForestBathhouses } from './original-forest-bathhouses.mjs';
+import { isExactElderwillowPlot, ordinaryForestSettlementBaths, originalForestBathhouses } from './original-forest-bathhouses.mjs';
+import { authorizesElderwillowTownService } from './elderwillow-town-capability.mjs';
 import { forestLumberyardWorkday } from './original-forest-lumberyard.mjs';
 import { originalRegionalGrainBarns } from './original-grain-barns.mjs';
 import { originalRegionalInns } from './original-regional-inns.mjs';
@@ -103,6 +104,30 @@ export async function openUnstaffedTownShelter(ports, location) {
   const paving = JSON.parse(recordedRoad).map(cell => cell.split(',').map(Number));
   const paved = () => current() && paving.every(([x, y, z]) => world.get(x, y, z) === VILLAGE_ROAD_PAVING_ID);
   return openStandaloneStableShelter(world, plots[0], paved);
+}
+
+/**
+ * Existing ordinary Forest Town only. The stock lumberyard and exact Elderwillow bath attendant open
+ * independently through the shared workplace owner; whichever opens is returned, and nothing opens without either.
+ */
+export async function openForestSettlementServices(ports, receipts, plots, classification,
+  { workplaces = openVillageWorkplaces, residents = openOrdinaryVillageResidents, bathAuthorized = false } = {}) {
+  const biome = 'enchanted-forest';
+  if (!['town', 'city'].includes(classification) || !plots?.length ||
+      plots.some(plot => plot.canonicalId.split(':')[2] !== biome)) return null;
+  const hasBath = bathAuthorized === true && classification === 'town' && plots.some(isExactElderwillowPlot);
+  const [yards, baths] = await Promise.all([
+    classification === 'town' ? workplaces(ports, receipts, { biome, contracts: [forestLumberyardWorkday] }) : [],
+    hasBath ? workplaces(ports, receipts, { biome, contracts: ordinaryForestSettlementBaths }) : [],
+  ]);
+  const [yard] = yards;
+  const bath = baths.find(workplace => workplace.occupation === 'bath-attendant');
+  if (!ports.isCurrent() || !yard && !bath) return null;
+  const townsfolk = classification === 'town' ? await residents(ports, receipts, biome) : [];
+  if (!ports.isCurrent()) return null;
+  return Object.freeze({ site: receipts.scope.site, citizens: [...townsfolk, ...yard ? [yard.citizen] : [], ...bath ? [bath.citizen] : []],
+    isCurrent: ports.isCurrent, isTradeAvailable: () => false,
+    ...(bath && { readWarmRoom: () => ports.canTrade?.() === true ? bath.observe?.() ?? null : null }) });
 }
 
 /** Attach an actual generated settlement to the existing actor and trade owners. */
@@ -226,12 +251,12 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
       get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
       openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable });
   }
-  if (classification === 'town' && biome === 'enchanted-forest') {
-    const [yard] = await openVillageWorkplaces(activePorts, receipts, { biome, contracts: [forestLumberyardWorkday] });
-    if (!yard || !isCurrent()) return null;
-    const residents = await openOrdinaryVillageResidents(activePorts, receipts, biome);
+  if (biome === 'enchanted-forest' && classification === 'town') {
+    const sourceCatalog = plots.some(isExactElderwillowPlot) ?
+      catalog ?? await Promise.resolve().then(readCatalog).catch(() => null) : null;
     if (!isCurrent()) return null;
-    return Object.freeze({ site: scope.site, citizens: [...residents, yard.citizen], isCurrent, isTradeAvailable: () => false });
+    const bathAuthorized = authorizesElderwillowTownService(world, receipts, sourceCatalog, roads);
+    return openForestSettlementServices(activePorts, receipts, plots, classification, { bathAuthorized });
   }
   const desertTown = classification === 'town' && biome === 'desert';
   if (desertTown && scope.site === 'civ:surface-v1:180:3:3' &&

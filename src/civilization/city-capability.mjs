@@ -32,7 +32,7 @@ const education = [{
 
 // The original municipal clerk and its records/council course.
 const civic = [{
-  ...snowCivicHallSource, turns: [0],
+  ...snowCivicHallSource, turns: [0, 2],
   async inspect(...draft) {
     const { inspectOriginalCivicHall } = await import('./original-civic-hall.mjs');
     return inspectOriginalCivicHall(...draft);

@@ -1,3 +1,4 @@
+import { snowCityServices } from '../src/civilization/city-capability.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { hasOriginalBlacksmithHearth } from '../src/civilization/original-blacksmith-hearth.mjs';
@@ -40,4 +41,12 @@ test('the Desert openers still refuse the Snow originals', async () => {
     loadBlueprint() { throw Error('blueprint loaded past a Desert gate'); } };
   assert.equal(await openPlacedDesertBlacksmith(ports(), receipts(sites.city), [forge], catalog), null);
   assert.equal(await openPlacedDesertCivicHall(ports(), receipts(sites.city), [hall], catalog), null);
+});
+
+test('the exact proven Snow civic hall binds only its witnessed receiving turns', () => {
+  const clerk = snowCityServices.find(row => row.canonicalId === snowCivicHallSource.canonicalId);
+  assert.equal(clerk.sourceVersion, snowCivicHallSource.sourceVersion);
+  assert.deepEqual(clerk.turns, [0, 2]);
+  const smith = snowCityServices.find(row => row.canonicalId === snowMediumForge);
+  assert.deepEqual(smith.turns, [0], 'no forge turn is granted by a civic proof');
 });

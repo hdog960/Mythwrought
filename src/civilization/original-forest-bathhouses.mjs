@@ -37,3 +37,10 @@ export const originalForestBathhouses = [
     ],
   },
 ];
+
+// Existing ordinary Forest Towns can receive only the exact Elderwillow original through the same stock attendant contract.
+// Its version and turns are checked again by the shared workplace owner before any registration.
+export const elderwillowBathSanctuary = originalForestBathhouses.find(contract => contract.key === 'elderwillow-bath-sanctuary');
+export const ordinaryForestSettlementBaths = Object.freeze([elderwillowBathSanctuary]);
+export const isExactElderwillowPlot = plot => plot?.canonicalId === elderwillowBathSanctuary.canonicalId &&
+  plot.sourceVersion === elderwillowBathSanctuary.sourceVersion && plot.turns === elderwillowBathSanctuary.turns;
