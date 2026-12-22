@@ -1,0 +1,741 @@
+{
+  "mode": "warm-resume",
+  "scope": {
+    "site": "civ:surface-v1:1467945716:3:-1",
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:tailor:desert:large:03",
+    "sourceVersion": "0ed399b39aeb380e5cd52e238b23cfc087fb28879d9dde78e1a0d1619f510639",
+    "origin": [
+      2715,
+      10,
+      -345
+    ],
+    "turns": 1
+  },
+  "pair": [
+    "851d744a6a9d064fff7a566f913d4611bca2cac9af9dc7ff427fd3f9da65a26c",
+    "46c8310cc6190ac4b39d59903a0d491092139dfec9ffb1d4613fab7e33e11899"
+  ],
+  "beforeBanks": {
+    "base": "0adbb9c427675e3c7c4288f2c6bb228f2e0f6f3f1f12eb3791a691f6154a9684",
+    "profile": "6bc0cec64b76e2717dc3db77f64fb2588a4156638c72d712001cde691dc81e9f",
+    "pack2": "fe44a8cccd89edae70b54c5e58399979bd7d8b12643a8396ad62d089a781b692",
+    "manual14": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738",
+    "pack5": "fe44a8cccd89edae70b54c5e58399979bd7d8b12643a8396ad62d089a781b692"
+  },
+  "owners": {
+    "base": "669521908e89a32c585deedc4973c9d26c845d0e557d6a5d9234ce23683ea63c",
+    "profile": "6bc0cec64b76e2717dc3db77f64fb2588a4156638c72d712001cde691dc81e9f",
+    "pack2": "f5ec9b34c5572508baf186ae415ef801e2881822f79d22235e8314008996e727",
+    "manual14": "c8ee4b41616c0c3731db286d395b4a6d92714a2d978b8ff1794c13bb038a817f",
+    "pack5": "2f6567702b220796e06d37e4be8485f8c276aeef022e3b83dc9a15f2c1f07af0"
+  },
+  "roadsSha256": "91e0183d0e976ed28109c53210d8add1cbac20d423d2fd0f0576b4c99dd951fd",
+  "sealSha": "9e55af65443815aae2906702779a9d473209fb31baf3d7c6d6acb636b2e51e56",
+  "devOnly": true,
+  "catalogAuthority": false,
+  "errors": [],
+  "console": [
+    "<meta name=\"apple-mobile-web-app-capable\" content=\"yes\"> is deprecated. Please include <meta name=\"mobile-web-app-capable\" content=\"yes\">",
+    "[.WebGL-0x6dfc02807600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x6dfc02807600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x6dfc02807600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x6dfc02807600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "custody": "stock-normal-city-receiving",
+  "walk": {
+    "completed": [
+      {
+        "point": [
+          2744.5,
+          12,
+          -327.5
+        ],
+        "reached": {
+          "x": 2744.5,
+          "z": -327.39367704575244,
+          "feet": 12.000996249999998,
+          "yaw": 3.141592653589793,
+          "seed": 1467945716,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "beforeTrade": {
+    "owners": {
+      "base": "669521908e89a32c585deedc4973c9d26c845d0e557d6a5d9234ce23683ea63c",
+      "profile": "6bc0cec64b76e2717dc3db77f64fb2588a4156638c72d712001cde691dc81e9f",
+      "pack2": "f5ec9b34c5572508baf186ae415ef801e2881822f79d22235e8314008996e727",
+      "manual14": "c8ee4b41616c0c3731db286d395b4a6d92714a2d978b8ff1794c13bb038a817f",
+      "pack5": "2f6567702b220796e06d37e4be8485f8c276aeef022e3b83dc9a15f2c1f07af0"
+    },
+    "placement": [
+      "851d744a6a9d064fff7a566f913d4611bca2cac9af9dc7ff427fd3f9da65a26c",
+      "46c8310cc6190ac4b39d59903a0d491092139dfec9ffb1d4613fab7e33e11899"
+    ],
+    "rev": [
+      1,
+      2
+    ],
+    "wallet": null,
+    "commerce": null,
+    "pending": null,
+    "inventory": 0,
+    "actions": [],
+    "supply": [],
+    "schedule": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:1467945716:3:-1:sandhem:tailor\\\",\\\"placement\\\":\\\"851d744a6a9d064fff7a566f913d4611bca2cac9af9dc7ff427fd3f9da65a26c\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":34,\\\"wait\\\":0,\\\"position\\\":[2742.5351579662392,12,-326.49916903796276],\\\"completedCycles\\\":1}}\",\"checksum\":\"926a064b\"}"
+  },
+  "stockWait": {
+    "bounds": {
+      "active": 105,
+      "wall": 240
+    },
+    "samples": [
+      {
+        "elapsed": 0.46670000000000084,
+        "worker": {
+          "id": "civ:surface-v1:1467945716:3:-1:sandhem:tailor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "walk-to-tailor-counter",
+          "restored": true,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-o9z65w-6",
+            "position": [
+              2743.209824382692,
+              12,
+              -326.49975008870507
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "pose": {
+          "x": 2744.5,
+          "z": -327.39693803090984,
+          "feet": 12.000996249999998,
+          "yaw": 3.141592653589793,
+          "seed": 1467945716,
+          "creative": false,
+          "onGround": true
+        },
+        "wallSeconds": 0
+      },
+      {
+        "elapsed": 0.46670000000000084,
+        "worker": {
+          "id": "civ:surface-v1:1467945716:3:-1:sandhem:tailor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "walk-to-tailor-counter",
+          "restored": true,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-o9z65w-6",
+            "position": [
+              2743.209824382692,
+              12,
+              -326.49975008870507
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "pose": {
+          "x": 2744.5,
+          "z": -327.39693803090984,
+          "feet": 12.000996249999998,
+          "yaw": 3.141592653589793,
+          "seed": 1467945716,
+          "creative": false,
+          "onGround": true
+        },
+        "wallSeconds": 0.022
+      },
+      {
+        "elapsed": 0.6583000000000013,
+        "worker": {
+          "id": "civ:surface-v1:1467945716:3:-1:sandhem:tailor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "walk-to-tailor-counter",
+          "restored": true,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-o9z65w-6",
+            "position": [
+              2743.506527095521,
+              12,
+              -326.4999109687019
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "pose": {
+          "x": 2744.5,
+          "z": -327.39693803090984,
+          "feet": 12.000996249999998,
+          "yaw": 3.141592653589793,
+          "seed": 1467945716,
+          "creative": false,
+          "onGround": true
+        },
+        "wallSeconds": 0.976
+      },
+      {
+        "elapsed": 0.8666000000000008,
+        "worker": {
+          "id": "civ:surface-v1:1467945716:3:-1:sandhem:tailor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "walk-to-tailor-counter",
+          "restored": true,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-o9z65w-6",
+            "position": [
+              2743.8745270940435,
+              12,
+              -326.49994394747506
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "pose": {
+          "x": 2744.5,
+          "z": -327.39693803090984,
+          "feet": 12.000996249999998,
+          "yaw": 3.141592653589793,
+          "seed": 1467945716,
+          "creative": false,
+          "onGround": true
+        },
+        "wallSeconds": 1.884
+      },
+      {
+        "elapsed": 1.0916000000000006,
+        "worker": {
+          "id": "civ:surface-v1:1467945716:3:-1:sandhem:tailor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "walk-to-tailor-counter",
+          "restored": true,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-o9z65w-6",
+            "position": [
+              2744.303860425653,
+              12,
+              -326.49998242271045
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "pose": {
+          "x": 2744.5,
+          "z": -327.39693803090984,
+          "feet": 12.000996249999998,
+          "yaw": 3.141592653589793,
+          "seed": 1467945716,
+          "creative": false,
+          "onGround": true
+        },
+        "wallSeconds": 2.674
+      },
+      {
+        "elapsed": 1.2648999999999995,
+        "worker": {
+          "id": "civ:surface-v1:1467945716:3:-1:sandhem:tailor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "walk-to-tailor-counter",
+          "restored": true,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-o9z65w-6",
+            "position": [
+              2744.589713527278,
+              12,
+              -326.49999297116864
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "pose": {
+          "x": 2744.5,
+          "z": -327.39693803090984,
+          "feet": 12.000996249999998,
+          "yaw": 3.141592653589793,
+          "seed": 1467945716,
+          "creative": false,
+          "onGround": true
+        },
+        "wallSeconds": 3.475
+      },
+      {
+        "elapsed": 1.4547000000000003,
+        "worker": {
+          "id": "civ:surface-v1:1467945716:3:-1:sandhem:tailor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "walk-to-tailor-counter",
+          "restored": true,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-o9z65w-6",
+            "position": [
+              2744.9577135272684,
+              12,
+              -326.4999958127027
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "pose": {
+          "x": 2744.5,
+          "z": -327.39693803090984,
+          "feet": 12.000996249999998,
+          "yaw": 3.141592653589793,
+          "seed": 1467945716,
+          "creative": false,
+          "onGround": true
+        },
+        "wallSeconds": 4.259
+      },
+      {
+        "elapsed": 1.576400000000001,
+        "worker": {
+          "id": "civ:surface-v1:1467945716:3:-1:sandhem:tailor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "walk-to-tailor-counter",
+          "restored": true,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-o9z65w-6",
+            "position": [
+              2745.2030468605954,
+              12,
+              -326.49999770705864
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "pose": {
+          "x": 2744.5,
+          "z": -327.39693803090984,
+          "feet": 12.000996249999998,
+          "yaw": 3.141592653589793,
+          "seed": 1467945716,
+          "creative": false,
+          "onGround": true
+        },
+        "wallSeconds": 5.091
+      },
+      {
+        "elapsed": 1.7497999999999985,
+        "worker": {
+          "id": "civ:surface-v1:1467945716:3:-1:sandhem:tailor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "walk-to-tailor-counter",
+          "restored": true,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-o9z65w-6",
+            "position": [
+              2745.47755188937,
+              12,
+              -326.4999993896873
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "pose": {
+          "x": 2744.5,
+          "z": -327.39693803090984,
+          "feet": 12.000996249999998,
+          "yaw": 3.141592653589793,
+          "seed": 1467945716,
+          "creative": false,
+          "onGround": true
+        },
+        "wallSeconds": 5.957
+      },
+      {
+        "elapsed": 1.9230999999999976,
+        "worker": {
+          "id": "civ:surface-v1:1467945716:3:-1:sandhem:tailor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "walk-to-tailor-counter",
+          "restored": true,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-o9z65w-6",
+            "position": [
+              2745.7842185560353,
+              12,
+              -326.4999995727407
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "pose": {
+          "x": 2744.5,
+          "z": -327.39693803090984,
+          "feet": 12.000996249999998,
+          "yaw": 3.141592653589793,
+          "seed": 1467945716,
+          "creative": false,
+          "onGround": true
+        },
+        "wallSeconds": 6.788
+      },
+      {
+        "elapsed": 2.096399999999997,
+        "worker": {
+          "id": "civ:surface-v1:1467945716:3:-1:sandhem:tailor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "walk-to-tailor-counter",
+          "restored": true,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-o9z65w-6",
+            "position": [
+              2746.0908852227008,
+              12,
+              -326.49999975579414
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "pose": {
+          "x": 2744.5,
+          "z": -327.39693803090984,
+          "feet": 12.000996249999998,
+          "yaw": 3.141592653589793,
+          "seed": 1467945716,
+          "creative": false,
+          "onGround": true
+        },
+        "wallSeconds": 7.638
+      },
+      {
+        "elapsed": 2.286499999999996,
+        "worker": {
+          "id": "civ:surface-v1:1467945716:3:-1:sandhem:tailor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "walk-to-tailor-counter",
+          "restored": true,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-o9z65w-6",
+            "position": [
+              2746.393365105432,
+              12,
+              -326.5609416097238
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "pose": {
+          "x": 2744.5,
+          "z": -327.39693803090984,
+          "feet": 12.000996249999998,
+          "yaw": 3.141592653589793,
+          "seed": 1467945716,
+          "creative": false,
+          "onGround": true
+        },
+        "wallSeconds": 8.556
+      },
+      {
+        "elapsed": 2.5130999999999957,
+        "worker": {
+          "id": "civ:surface-v1:1467945716:3:-1:sandhem:tailor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "walk-to-tailor-counter",
+          "restored": true,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-o9z65w-6",
+            "position": [
+              2746.4418067848433,
+              12,
+              -326.98753335226803
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "pose": {
+          "x": 2744.5,
+          "z": -327.39693803090984,
+          "feet": 12.000996249999998,
+          "yaw": 3.141592653589793,
+          "seed": 1467945716,
+          "creative": false,
+          "onGround": true
+        },
+        "wallSeconds": 9.334
+      },
+      {
+        "elapsed": 2.704799999999997,
+        "worker": {
+          "id": "civ:surface-v1:1467945716:3:-1:sandhem:tailor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "walk-to-tailor-counter",
+          "restored": true,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-o9z65w-6",
+            "position": [
+              2746.483328224338,
+              12,
+              -327.35318341730596
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "pose": {
+          "x": 2744.5,
+          "z": -327.39693803090984,
+          "feet": 12.000996249999998,
+          "yaw": 3.141592653589793,
+          "seed": 1467945716,
+          "creative": false,
+          "onGround": true
+        },
+        "wallSeconds": 10.111
+      },
+      {
+        "elapsed": 2.861499999999998,
+        "worker": {
+          "id": "civ:surface-v1:1467945716:3:-1:sandhem:tailor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-tailor-counter",
+          "restored": true,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-o9z65w-6",
+            "position": [
+              2746.488440902208,
+              12,
+              -327.3982071693321
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "pose": {
+          "x": 2744.5,
+          "z": -327.39693803090984,
+          "feet": 12.000996249999998,
+          "yaw": 3.141592653589793,
+          "seed": 1467945716,
+          "creative": false,
+          "onGround": true
+        },
+        "wallSeconds": 10.874
+      }
+    ],
+    "ready": {
+      "activeSeconds": 2.3947999999999974,
+      "wallSeconds": 10.874
+    }
+  },
+  "panelBefore": "Choose an offer.",
+  "lastQuoteStatus": "120 coins — confirm to trade.",
+  "quoted": {
+    "raw": "120 coins — confirm to trade.",
+    "cost": 120,
+    "currencyLabel": "coins",
+    "offer": "Buy Sandhem Finished Robe",
+    "quantityBasis": "stock UI buy offer uses exactly one item"
+  },
+  "beforeConfirm": {
+    "owners": {
+      "base": "669521908e89a32c585deedc4973c9d26c845d0e557d6a5d9234ce23683ea63c",
+      "profile": "6bc0cec64b76e2717dc3db77f64fb2588a4156638c72d712001cde691dc81e9f",
+      "pack2": "f5ec9b34c5572508baf186ae415ef801e2881822f79d22235e8314008996e727",
+      "manual14": "c8ee4b41616c0c3731db286d395b4a6d92714a2d978b8ff1794c13bb038a817f",
+      "pack5": "2f6567702b220796e06d37e4be8485f8c276aeef022e3b83dc9a15f2c1f07af0"
+    },
+    "placement": [
+      "851d744a6a9d064fff7a566f913d4611bca2cac9af9dc7ff427fd3f9da65a26c",
+      "46c8310cc6190ac4b39d59903a0d491092139dfec9ffb1d4613fab7e33e11899"
+    ],
+    "rev": [
+      1,
+      2
+    ],
+    "wallet": 1000,
+    "commerce": {
+      "stock": 1,
+      "currencyRef": "adventure:coin",
+      "currencyLabel": "coins",
+      "itemId": "artifice:material:sandhem-finished-robe",
+      "merchantId": "r2:tailor:desert:large:03"
+    },
+    "pending": null,
+    "inventory": 0,
+    "actions": [],
+    "supply": [
+      {
+        "revision": 4,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "civ:commerce:restock",
+          "attemptId": "supply:1:restock",
+          "expectedRevision": 3,
+          "sourceRevision": "0",
+          "evidence": "1"
+        },
+        "claim": "supply:1:restock",
+        "outcome": "{\"kind\":\"adventure-merchant-restock\",\"merchantId\":\"r2:tailor:desert:large:03\",\"itemId\":\"artifice:material:sandhem-finished-robe\",\"cycle\":1,\"quantity\":1}"
+      }
+    ],
+    "schedule": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:1467945716:3:-1:sandhem:tailor\\\",\\\"placement\\\":\\\"851d744a6a9d064fff7a566f913d4611bca2cac9af9dc7ff427fd3f9da65a26c\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":34,\\\"wait\\\":0,\\\"position\\\":[2742.5351579662392,12,-326.49916903796276],\\\"completedCycles\\\":1}}\",\"checksum\":\"926a064b\"}"
+  },
+  "afterConfirm": {
+    "owners": {
+      "base": "669521908e89a32c585deedc4973c9d26c845d0e557d6a5d9234ce23683ea63c",
+      "profile": "6bc0cec64b76e2717dc3db77f64fb2588a4156638c72d712001cde691dc81e9f",
+      "pack2": "f5ec9b34c5572508baf186ae415ef801e2881822f79d22235e8314008996e727",
+      "manual14": "c8ee4b41616c0c3731db286d395b4a6d92714a2d978b8ff1794c13bb038a817f",
+      "pack5": "2f6567702b220796e06d37e4be8485f8c276aeef022e3b83dc9a15f2c1f07af0"
+    },
+    "placement": [
+      "851d744a6a9d064fff7a566f913d4611bca2cac9af9dc7ff427fd3f9da65a26c",
+      "46c8310cc6190ac4b39d59903a0d491092139dfec9ffb1d4613fab7e33e11899"
+    ],
+    "rev": [
+      1,
+      2
+    ],
+    "wallet": 880,
+    "commerce": {
+      "stock": 0,
+      "currencyRef": "adventure:coin",
+      "currencyLabel": "coins",
+      "itemId": "artifice:material:sandhem-finished-robe",
+      "merchantId": "r2:tailor:desert:large:03"
+    },
+    "pending": null,
+    "inventory": 1,
+    "actions": [
+      {
+        "revision": 6,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "civ:commerce:action",
+          "sourceRevision": "0",
+          "attemptId": "3719db81-28f8-4b9d-b7f7-66f5f3ce81da:action",
+          "expectedRevision": 5,
+          "evidence": "{\"scope\":{\"worldId\":\"world:1467945716:civ:surface-v1:1467945716:3:-1\",\"profileId\":\"mythwrought-world-ascension-v120\",\"generation\":\"combined-civ-placement-v1\",\"actorId\":\"civ-builder\"},\"attemptId\":\"3719db81-28f8-4b9d-b7f7-66f5f3ce81da:action\",\"itemId\":\"artifice:material:sandhem-finished-robe\",\"merchantId\":\"r2:tailor:desert:large:03\",\"side\":\"buy\",\"quantity\":1,\"expectedAggregateRevision\":5,\"expectedStockRevision\":1,\"expectedCatalogRevision\":\"civ:sandhem:wares-v1\",\"expectedValuationRevision\":\"adventure:ad5:sandhem-v1\",\"expectedStockPolicyRevision\":\"adventure:ad6:sandhem-workday-v1\",\"expectedCurrencyRef\":\"adventure:coin\",\"expectedTotalUnits\":120}"
+        },
+        "claim": "3719db81-28f8-4b9d-b7f7-66f5f3ce81da:action",
+        "outcome": "{\"kind\":\"adventure-trade\",\"pendingRevision\":\"3719db81-28f8-4b9d-b7f7-66f5f3ce81da\",\"quoteId\":\"3719db81-28f8-4b9d-b7f7-66f5f3ce81da\",\"merchantId\":\"r2:tailor:desert:large:03\",\"itemId\":\"artifice:material:sandhem-finished-robe\",\"side\":\"buy\",\"quantity\":1,\"currencyRef\":\"adventure:coin\",\"totalUnits\":120}"
+      }
+    ],
+    "supply": [
+      {
+        "revision": 4,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "civ:commerce:restock",
+          "attemptId": "supply:1:restock",
+          "expectedRevision": 3,
+          "sourceRevision": "0",
+          "evidence": "1"
+        },
+        "claim": "supply:1:restock",
+        "outcome": "{\"kind\":\"adventure-merchant-restock\",\"merchantId\":\"r2:tailor:desert:large:03\",\"itemId\":\"artifice:material:sandhem-finished-robe\",\"cycle\":1,\"quantity\":1}"
+      }
+    ],
+    "schedule": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:1467945716:3:-1:sandhem:tailor\\\",\\\"placement\\\":\\\"851d744a6a9d064fff7a566f913d4611bca2cac9af9dc7ff427fd3f9da65a26c\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":34,\\\"wait\\\":0,\\\"position\\\":[2742.5351579662392,12,-326.49916903796276],\\\"completedCycles\\\":1}}\",\"checksum\":\"926a064b\"}"
+  },
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "owners": {
+      "base": "669521908e89a32c585deedc4973c9d26c845d0e557d6a5d9234ce23683ea63c",
+      "profile": "6bc0cec64b76e2717dc3db77f64fb2588a4156638c72d712001cde691dc81e9f",
+      "pack2": "f5ec9b34c5572508baf186ae415ef801e2881822f79d22235e8314008996e727",
+      "manual14": "c8ee4b41616c0c3731db286d395b4a6d92714a2d978b8ff1794c13bb038a817f",
+      "pack5": "2f6567702b220796e06d37e4be8485f8c276aeef022e3b83dc9a15f2c1f07af0"
+    },
+    "placement": [
+      "851d744a6a9d064fff7a566f913d4611bca2cac9af9dc7ff427fd3f9da65a26c",
+      "46c8310cc6190ac4b39d59903a0d491092139dfec9ffb1d4613fab7e33e11899"
+    ],
+    "rev": [
+      1,
+      2
+    ],
+    "wallet": 880,
+    "commerce": {
+      "stock": 0,
+      "currencyRef": "adventure:coin",
+      "currencyLabel": "coins",
+      "itemId": "artifice:material:sandhem-finished-robe",
+      "merchantId": "r2:tailor:desert:large:03"
+    },
+    "pending": null,
+    "inventory": 1,
+    "actions": [
+      {
+        "revision": 6,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "civ:commerce:action",
+          "sourceRevision": "0",
+          "attemptId": "3719db81-28f8-4b9d-b7f7-66f5f3ce81da:action",
+          "expectedRevision": 5,
+          "evidence": "{\"scope\":{\"worldId\":\"world:1467945716:civ:surface-v1:1467945716:3:-1\",\"profileId\":\"mythwrought-world-ascension-v120\",\"generation\":\"combined-civ-placement-v1\",\"actorId\":\"civ-builder\"},\"attemptId\":\"3719db81-28f8-4b9d-b7f7-66f5f3ce81da:action\",\"itemId\":\"artifice:material:sandhem-finished-robe\",\"merchantId\":\"r2:tailor:desert:large:03\",\"side\":\"buy\",\"quantity\":1,\"expectedAggregateRevision\":5,\"expectedStockRevision\":1,\"expectedCatalogRevision\":\"civ:sandhem:wares-v1\",\"expectedValuationRevision\":\"adventure:ad5:sandhem-v1\",\"expectedStockPolicyRevision\":\"adventure:ad6:sandhem-workday-v1\",\"expectedCurrencyRef\":\"adventure:coin\",\"expectedTotalUnits\":120}"
+        },
+        "claim": "3719db81-28f8-4b9d-b7f7-66f5f3ce81da:action",
+        "outcome": "{\"kind\":\"adventure-trade\",\"pendingRevision\":\"3719db81-28f8-4b9d-b7f7-66f5f3ce81da\",\"quoteId\":\"3719db81-28f8-4b9d-b7f7-66f5f3ce81da\",\"merchantId\":\"r2:tailor:desert:large:03\",\"itemId\":\"artifice:material:sandhem-finished-robe\",\"side\":\"buy\",\"quantity\":1,\"currencyRef\":\"adventure:coin\",\"totalUnits\":120}"
+      }
+    ],
+    "supply": [
+      {
+        "revision": 4,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "civ:commerce:restock",
+          "attemptId": "supply:1:restock",
+          "expectedRevision": 3,
+          "sourceRevision": "0",
+          "evidence": "1"
+        },
+        "claim": "supply:1:restock",
+        "outcome": "{\"kind\":\"adventure-merchant-restock\",\"merchantId\":\"r2:tailor:desert:large:03\",\"itemId\":\"artifice:material:sandhem-finished-robe\",\"cycle\":1,\"quantity\":1}"
+      }
+    ],
+    "schedule": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:1467945716:3:-1:sandhem:tailor\\\",\\\"placement\\\":\\\"851d744a6a9d064fff7a566f913d4611bca2cac9af9dc7ff427fd3f9da65a26c\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":38,\\\"wait\\\":1.0333333333333332,\\\"position\\\":[2746.488440902208,12,-327.3982071693321],\\\"completedCycles\\\":1}}\",\"checksum\":\"d8764f63\"}"
+  },
+  "ok": true
+}

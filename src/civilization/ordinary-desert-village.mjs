@@ -8,7 +8,7 @@ import { openPlacedIcetrailShelter, openRegionalAnimalShelter, openStandaloneSta
 import { openCinnabarProduceMarket } from './original-cinnabar-produce.mjs';
 import { hasOriginalBlacksmithHearth } from './original-blacksmith-hearth.mjs';
 import { openDesertLumberyard } from './original-desert-lumberyard.mjs';
-import { openOriginalDesertShops, originalDesertShopWorkplaces } from './original-desert-shop-workplaces.mjs';
+import { canOpenSandhemFromCatalog, openOriginalDesertShops, originalDesertShopWorkplaces, sandhemWorkplace } from './original-desert-shop-workplaces.mjs';
 import { openOriginalMountainMarketStaff } from './original-mountain-market-workday.mjs';
 import { originalFiberBarns } from './original-fiber-barns.mjs';
 import { originalForestBathhouses } from './original-forest-bathhouses.mjs';
@@ -140,7 +140,8 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
     const hasCivicHall = plots.some(plot => catalog?.get(plot.canonicalId)?.category === 'civic-hall');
     const sameReviewedPopulation = reviewedPopulation?.site === scope.site &&
       reviewedPopulation.placementSha256 === placementSha256 && reviewedPopulation.pavedStageSha256 === pavedStageSha256;
-    const hasShops = plots.some(plot => originalDesertShopWorkplaces.some(({ canonicalId }) => canonicalId === plot.canonicalId));
+    const hasShops = plots.some(plot => originalDesertShopWorkplaces.some(({ canonicalId }) => canonicalId === plot.canonicalId) ||
+      plot.canonicalId === sandhemWorkplace.canonicalId && canOpenSandhemFromCatalog(catalog));
     async function openCityPopulation() {
       if(sameReviewedPopulation)return {citizens:await reviewedPopulation.residents,duneflute:null};
       if(plots.some(plot=>plot.canonicalId==='r1:tavern:desert:large:002')) {
@@ -169,7 +170,7 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
       openCinnabarProduceMarket(activePorts, receipts),
       openCityWorkplaces(),
       openDesertSettlementWorkplaces(activePorts, receipts),
-      hasShops ? openOriginalDesertShops(activePorts, receipts) : [],
+      hasShops ? openOriginalDesertShops(activePorts, receipts, { catalog }) : [],
       plots.some(hasOriginalSunbarterMarket) ? openOriginalSunbarterMarketStaff(activePorts, receipts) : [],
     ]);
     if (!isCurrent()) return null;

@@ -35,6 +35,8 @@ export const originalShopWares = Object.freeze([
     item: Object.freeze({ id: 'artifice:material:desert-scarab-ornament', name: 'Desert Scarab Ornament', stackMax: 16 }), capacity: 8 }),
   Object.freeze({ canonicalId: 'r2:butcher:desert:large:03', policy: 'adventure:ad6:carmineford-workday-v1',
     item: Object.freeze({ id: 'artifice:material:salted-provisions', name: 'Salted Provisions', stackMax: 16 }), capacity: 8 }),
+  Object.freeze({ canonicalId: 'r2:tailor:desert:large:03', policy: 'adventure:ad6:sandhem-workday-v1',
+    item: Object.freeze({ id: 'artifice:material:sandhem-finished-robe', name: 'Sandhem Finished Robe', stackMax: 16 }), capacity: 8 }),
   sunbarterWesternProduceWare,
   switchbackCliffOreWare,
   switchbackCliffWoolWare,

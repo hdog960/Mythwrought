@@ -48,6 +48,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
   for(const entry of entries)if(entry.residentCapacity!==undefined)assert.equal(approvedResidenceRows.get(entry),entry.residentCapacity,'Residential capacity requires the typed owner writer');
   for(const entry of entries)if(entry.role==='lighthouse-signal'&&!candidateOnly)
     assert.ok(approvedLighthouseRows.has(entry),'Lighthouse roles require the typed owner writer');
+  for(const entry of entries)if(entry.canonicalId===sandhemId&&!candidateOnly)
+    assert.ok(approvedSandhemRows.has(entry),'Sandhem requires the typed staffed City owner writer');
   const before = packet.admissions.length;
   const pending = candidateOnly || Boolean(candidateReceiving);
   if (pending) assert.ok(entries.every(entry => entry.originalVisual), 'A receiving candidate requires its own visual receipt');
@@ -109,6 +111,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
 
 /** Only the receiving owner calls this after reviewing typed, independently pinned evidence. */
 const approvedLighthouseRows=new WeakMap();
+const approvedSandhemRows=new WeakMap();
+const sandhemId='r2:tailor:desert:large:03';
 export async function writeQualifiedOriginalServiceProduction({ expectedApprovalSha256, reviewedEntries, ...ports }) {
   assert.equal(sha(JSON.stringify(ports.packet)), expectedApprovalSha256, 'Production baseline changed before owner intake');
   const current = new Map(ports.packet.admissions.map(entry => [entry.canonicalId, entry]));
@@ -151,6 +155,22 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       const { guard } = requirePrestigeHandback({ sites: prestige, prefab, approvals: expectedApprovalSha256,
         siteReviews: ports.siteReviews, verifySite: ports.verifySite });
       handbackGuards.set(row, guard);
+    }
+    if(entry.canonicalId===sandhemId){
+      const {verifySandhemStaffedTrial}=await import('./reviewed-sandhem-staffed-trial.mjs');
+      assert.equal(result.siteReceiptSha256.length,2);
+      assert.ok(!result.alphaSingleSitePolicySha256);
+      const verified=verifySandhemStaffedTrial({...review.sandhemTrial,entry});
+      assert.deepEqual(sites.map(s=>s.scope.site).sort(),verified.map(p=>p.site).sort());
+      for(const proof of verified){
+        const s=sites.find(x=>x.scope.site===proof.site);
+        assert.deepEqual([s.scope.placementAuthority,s.scope.servicePath,s.scope.classification,s.scope.biome,s.scope.turns,
+          s.scope.placementSha256,s.scope.pavingSha256,s.evidence.gameplay.artifactSha256,
+          s.evidence.settingsSave.artifactSha256,s.evidence.offlineRecovery.artifactSha256],
+          ['ordinary','ordinary','city','desert',1,proof.placement,proof.paving,proof.warm,proof.warm,proof.cold]);
+      }
+      row.staffedJobEvidenceSha256=verified.flatMap(p=>[p.warm,p.cold]);
+      approvedSandhemRows.set(row,verified);
     }
     if(entry.role==='bath-attendant'){
       const {verifyReviewedSnowBath}=await import('./reviewed-snow-bath-job.mjs');

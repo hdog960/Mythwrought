@@ -1,0 +1,39 @@
+{
+  "unsigned": true,
+  "scope": "exact-staffed-workday-desert-city-owner-review",
+  "current": "472b8ec4f5586e61ec5823f2d6d967ad04eb091c",
+  "historical": "9d3d4eeea0e4563ab537f970c71d7c41527effca",
+  "baseline": 241,
+  "approvalSha256": "76d7f14fa76a8dce0d45423d29a8014942ffed9e72151d6d1450ee74369a63cf",
+  "unsignedPrefab": "b8cd16080275d229e15ef6db7b0fc7f4f02c083ff1b21978cf7889cd9fb01079",
+  "historicalTrialDecision": "bed07d25c1ac3061784d22111fd3b7de89d292d319fb5dfa448b94390ae5ed00",
+  "employeeProof": [
+    {
+      "site": "civ:surface-v1:1467945716:3:-1",
+      "warm": "1115ad7d34be3ed25523f3bc7d6378ff4c9f2574ecef2036eaa590d2775618dc",
+      "cold": "17b6e82be8b6378e6cc641e8e1ce80022be1fec232d3cd448fdebac99fa0fb88",
+      "placement": "851d744a6a9d064fff7a566f913d4611bca2cac9af9dc7ff427fd3f9da65a26c",
+      "paving": "46c8310cc6190ac4b39d59903a0d491092139dfec9ffb1d4613fab7e33e11899",
+      "trade": "04da1dbd75b8cd2b3ea328fd6167096488a1850e94ac116b05874e869c2b1e54"
+    },
+    {
+      "site": "civ:surface-v1:1417612859:0:-4",
+      "warm": "4e6d270c46152dbba030443906ee795ed6e631991207f2c7a70cf9ba3f7acf5e",
+      "cold": "311b34b9b0e81532973683d6a5e9154fad107c7c5bd37b87e3d3ce71d808c0cf",
+      "placement": "c84065fe2b119897ca9f8c04ffe94a86a1b62c8d52a0b29cf2a08ac00c4b5847",
+      "paving": "0eba5b7c9653bf9a76453cd374ad2f7fcadb4295e35ae2fac01db058b9470912",
+      "trade": "186f93a977b30c4589948386f1356f0c3b2f61c65e41affb8e5b9e2657a03906"
+    }
+  ],
+  "currentRuntimeChangedFiles": [
+    "src/app-update.mjs",
+    "src/civilization/alpha-building-scope.mjs",
+    "src/civilization/bounded-building-source.mjs",
+    "src/civilization/lighthouse-signal-binding.mjs",
+    "src/civilization/lighthouse-signal.mjs",
+    "src/main.mjs"
+  ],
+  "currentRuntimeDeltaSha256": "4ffee962cad5a8fdb11a223d7644c365074a148b932200274e18440f37c964a8",
+  "nextStage": "20261222-v1512001",
+  "productionApproved": false
+}

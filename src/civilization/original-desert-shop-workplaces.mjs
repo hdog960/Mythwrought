@@ -8,6 +8,41 @@ import { openWorkdaySettlementCommerce } from './stock-settlement-commerce.mjs';
 const wares = new Map(originalShopWares.map(ware => [ware.canonicalId, ware]));
 
 // Original room routes and public counter stances verified at both native City placements.
+export const sandhemWorkplace = Object.freeze({
+  key: 'sandhem', canonicalId: 'r2:tailor:desert:large:03',
+  sourceVersion: '0ed399b39aeb380e5cd52e238b23cfc087fb28879d9dde78e1a0d1619f510639',
+  turns: 1, extents: { x: 46, z: 38 }, building: 'Sandhem Cloth Court',
+  displayName: 'Tailor', occupation: 'tailor', appearance: 'aw:seed-trader',
+  floor: BLOCK.WOOD, publicCell: [17, 2, 8], publicShift: 0,
+  stockPolicyRevision: wares.get('r2:tailor:desert:large:03').policy,
+  fixtures: [
+    { asset: 'pack5:086', at: [17, 2, 7], orientation: 0, variant: 'ledger-service' },
+    { asset: 'pack5:087', at: [29, 2, 9], orientation: 0, variant: 'stepped-market-tray' },
+    { asset: 'pack4:059', at: [37, 2, 21], orientation: 0, numericId: 172 },
+  ],
+  // Authored cutting hall to the staff side of the ledger counter; exact
+  // source-local course observed on a pinned native City archive.
+  route: [
+    [38, 2, 24], [37, 2, 24], [36, 2, 24], [35, 2, 24], [34, 2, 24],
+    [34, 2, 23], [34, 2, 22], [34, 2, 21], [33, 2, 21], [32, 2, 21],
+    [31, 2, 21], [30, 2, 21], [29, 2, 21], [28, 2, 21], [27, 2, 21],
+    [26, 2, 21], [25, 2, 21], [24, 2, 21], [23, 2, 21], [22, 2, 21],
+    [22, 2, 20], [22, 2, 19], [21, 2, 19], [21, 2, 18], [21, 2, 17],
+    [21, 2, 16], [21, 2, 15], [21, 2, 14], [21, 2, 13], [21, 2, 12],
+    [20, 2, 12], [19, 2, 12], [18, 2, 12], [18, 2, 11], [18, 2, 10],
+    [18, 2, 9], [18, 2, 8], [18, 2, 7], [18, 2, 6], [17, 2, 6],
+  ],
+  intents: { travel: ['walk-to-tailor-counter', 'return-to-cutting-hall'],
+    rest: ['staff-tailor-counter', 'prepare-finished-robes'] },
+});
+
+
+export function canOpenSandhemFromCatalog(catalog) {
+  const row = catalog?.get(sandhemWorkplace.canonicalId);
+  return row?.canonicalId === sandhemWorkplace.canonicalId && row.sourceVersion === sandhemWorkplace.sourceVersion &&
+    row.biome === 'desert' && row.settlements?.includes('city') && row.placement?.orientations?.includes(1);
+}
+
 export const originalDesertShopWorkplaces = [
   {
     key: "ochreprint",
@@ -137,12 +172,13 @@ export const originalDesertShopWorkplaces = [
   },
 ];
 
-export async function openOriginalDesertShops(ports, receipts) {
-  const workplaces = await openVillageWorkplaces(ports, receipts, { biome: 'desert', contracts: originalDesertShopWorkplaces });
+export async function openOriginalDesertShops(ports, receipts, { catalog } = {}) {
+  const contracts = canOpenSandhemFromCatalog(catalog) ? [...originalDesertShopWorkplaces, sandhemWorkplace] : originalDesertShopWorkplaces;
+  const workplaces = await openVillageWorkplaces(ports, receipts, { biome: 'desert', contracts });
   const shops = await Promise.all(workplaces.map(async workplace => {
     const ware = wares.get(workplace.canonicalId);
     const delivery = deliveryStockForPolicy(ware.policy);
-    const contract = originalDesertShopWorkplaces.find(row => row.canonicalId === workplace.canonicalId);
+    const contract = contracts.find(row => row.canonicalId === workplace.canonicalId);
     const commerce = await openWorkdaySettlementCommerce(ports, receipts, workplace, { label: contract.building, terms: {
       ...redwashTerms, itemId: delivery.itemId, merchantId: workplace.canonicalId, placementVersion: workplace.sourceVersion,
       catalogRevision: 'civ:' + contract.key + ':wares-v1', valuationRevision: 'adventure:ad5:' + contract.key + '-v1',
