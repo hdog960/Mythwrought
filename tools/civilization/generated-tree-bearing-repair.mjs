@@ -17,7 +17,7 @@ const hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
 const edits=i=>new Map(JSON.parse(i.base[0]).edits.map(([x,y,z,id])=>[worldKey(x,y,z),id]));
 const xyz=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isSafeInteger);
 const xz=(x,z)=>x+','+z;
-export function checkGeneratedTreeBearing(plan,proposal,placed,paved,contract,expectedBiome){
+export function checkGeneratedTreeBearing(plan,proposal,placed,paved,contract,expectedBiome,original){
  const snow=plan.snowTrees!==undefined,forest=plan.forestTrees!==undefined;
  if(!snow&&!forest)return {ok:true,absent:true};
  assert(snow!==forest&&!plan.temperateTree,'mixed terrain-tree records');
@@ -44,7 +44,20 @@ export function checkGeneratedTreeBearing(plan,proposal,placed,paved,contract,ex
  const before=edits(placed.before),staged=edits(placed.staged),final=edits(paved.staged),declared=new Set(),cuts=new Set((plan.cuts??[]).map(c=>worldKey(...c.at))),fill=new Set();
  for(const r of [...(plan.foundation??[]),...(plan.approachFill??[]),...(plan.derivedApproachFill??[]),...(plan.recessLanding?.rows??[])])for(let y=r.fromY;y<r.toYExclusive;y++)fill.add(worldKey(r.x,y,r.z));
  for(const row of plan.caveBearing?.columns??[])for(const at of row.cells)fill.add(worldKey(...at.slice(0,3)));
+ // Mounting an authored full-cell wood block onto an identical natural trunk
+ // block legitimately serializes no base edit. Authenticate the exact source
+ // and occupied cell rather than mistaking the material match for a live tree.
+ const sameAuthoredWood=new Set();
+ if(original!==undefined){
+  assert.equal(original.id,contract.canonicalId);assert.equal(hash(original),contract.sourceVersion);
+  assert.deepEqual(plan.original,{canonicalId:original.id,sourceVersion:contract.sourceVersion});
+  if(plan.pose.turns===0)for(const c of original.placements){
+   if(c.asset==='live:wood'&&c.occupancy?.kind==='full-cell'&&xyz(c.at))
+    sameAuthoredWood.add(worldKey(c.at[0]+ox,c.at[1]+oy,c.at[2]+oz));
+  }
+ }
  for(const [x,y,z,id] of record.cells){const k=worldKey(x,y,z);assert(!declared.has(k)&&!before.has(k)&&world.get(x,y,z)===id,'duplicate or edited source tree');declared.add(k);
+ if(id===BLOCK.WOOD&&sameAuthoredWood.has(k)&&!staged.has(k)&&!final.has(k))continue;
  assert(staged.has(k)&&staged.get(k)!==id,'tree remained in stage');assert(final.get(k)===staged.get(k),'paving changed source removal');
  assert(staged.get(k)===BLOCK.AIR||fill.has(k)&&staged.get(k)===BLOCK.STONE||volume([x,y,z]),'unrelated source tree replacement');}
  assert(declared.size+cuts.size+fill.size+(plan.road?.cells?.length??0)<=maxPrestigeBrushEdits,'combined tree terrain budget');

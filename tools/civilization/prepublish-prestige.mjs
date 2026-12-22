@@ -121,7 +121,7 @@ function inspectInstalledEvidence(receipt,artifact,entry,mounted,launch,seen,sto
   assert.deepEqual(r.plot,a.plots[0]);assert.deepEqual(b.road,plan.road.cells);
   for(const stage of [a,b])checkStage(stage.staged,mounted,origin);
   if(plan.caveBearing)checkCaveBearing(plan,a,b,entry.placement,s.biome);
-  if(plan.forestTrees||plan.snowTrees)checkGeneratedTreeBearing(plan,pair.proposal,a,b,entry.placement,s.biome);
+  if(plan.forestTrees||plan.snowTrees)checkGeneratedTreeBearing(plan,pair.proposal,a,b,entry.placement,s.biome,mounted.original);
   assert.deepEqual(r.expected,[sha(placement),sha(paving)]);
   assert.deepEqual(r.expected,[s.placementSha256,s.pavingSha256]);
   const banks=Object.fromEntries(Object.entries(b.staged).map(([k,v])=>[k,hash(v)]));
