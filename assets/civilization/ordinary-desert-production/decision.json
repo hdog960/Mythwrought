@@ -2,35 +2,38 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 247,
+  "priorProductionVersions": 248,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r3:blacksmith:snow:medium:1",
-      "sourceVersion": "9daad8acf4a225bfece6e3c2156ca67f750f0b1cf8e6974fa649fa48f5c7329b",
-      "biome": "snow",
+      "canonicalId": "r3:barracks:temperate:small:1",
+      "sourceVersion": "678c25a5478f09d3cc9aca928446dd7abfc16c994febaf94dcf2f0b17c031813",
+      "biome": "temperate",
       "classes": [
-        "city"
+        "village"
       ],
-      "role": "blacksmith",
-      "prefabDependenciesSha256": "a7ab8a2a931039a8964ef59eec40d55eeaa5038237e87948faaf7c4ce43a726d",
-      "source": "reviewed-exact-repaired-successor",
-      "sourcePath": "src/building-pool/roadmap-3/m1.mjs",
-      "sourceBlob": "189ac4deb11042534743045b5087a7a7525e3bf1",
-      "native": "sha256:aba93b53df8be7330acdf3221aa13f8d9111b06293d940e2bc0aa72c441494e1#r3:blacksmith:snow:medium:1",
-      "originalVisual": "sha256:aba93b53df8be7330acdf3221aa13f8d9111b06293d940e2bc0aa72c441494e1#r3:blacksmith:snow:medium:1",
-      "functional": "sha256:65bdf99509da245fb351dcdfbd0a73e93ab07b831fc82e8d053d34c49adfa3b4#r3:blacksmith:snow:medium:1",
-      "placementReceipt": "sha256:614efee54fa353740c5b2b515d4acd83dd6b403d6294ad9c85384f8f44377750#r3:blacksmith:snow:medium:1",
-      "prefabQualificationReceiptSha256": "a3e76f313b207b4d5aecf2a27396360f5f8a936d4e6ea9eb4edeaf590dbb63cd",
+      "role": "barracks-guard",
+      "source": {
+        "path": "src/building-pool/roadmap-3b/m3-barracks-small-first.mjs",
+        "blob": "6ab087e3ff9af2362cc9e9970bbe90e34ef2b1de"
+      },
+      "prefabDependenciesSha256": "23bd9043ea1ff3a29e46142be7a20287f1c5f259dfdf5fa4fe57766a0105ad26",
+      "sourcePath": "src/building-pool/roadmap-3b/m3-barracks-small-first.mjs",
+      "sourceBlob": "6ab087e3ff9af2362cc9e9970bbe90e34ef2b1de",
+      "native": "sha256:6a9cc720bfc38b6e9c92049e0fcac2dc8ef5d59ba2ff32bc0da28aa22a8dbd4d#r3:barracks:temperate:small:1",
+      "originalVisual": "sha256:6a9cc720bfc38b6e9c92049e0fcac2dc8ef5d59ba2ff32bc0da28aa22a8dbd4d#r3:barracks:temperate:small:1",
+      "functional": "sha256:af35cafffef6b59b54dabb8770027cae8baa828809a14ef5047a46f7075c3a41#r3:barracks:temperate:small:1",
+      "placementReceipt": "sha256:0de1a4cee5fd237b1370cc7e2e466a06eec74a7448bfc216cdef72938fa66c1b#r3:barracks:temperate:small:1",
+      "prefabQualificationReceiptSha256": "a6c3e17d493cdef77114657e75d8c095403fbd0b2efc3fba3dbca2d7bcbce31e",
       "siteQualificationReceiptsSha256": [
-        "614efee54fa353740c5b2b515d4acd83dd6b403d6294ad9c85384f8f44377750",
-        "b6f3e61060da79e320af7b4d99689f0c4022fa85ee926b14d7889467deb30590"
+        "0de1a4cee5fd237b1370cc7e2e466a06eec74a7448bfc216cdef72938fa66c1b",
+        "a7ac3f5e41c1d0cde24a6d7e96c1619e568d134ca11b7dcb156aecca6ef71630"
       ],
       "staffedJobEvidenceSha256": [
-        "65bdf99509da245fb351dcdfbd0a73e93ab07b831fc82e8d053d34c49adfa3b4",
-        "5e032643e8df90e949bf3818523d175f8adc2f98427475c37c048ec6f4a2adde"
+        "af35cafffef6b59b54dabb8770027cae8baa828809a14ef5047a46f7075c3a41",
+        "6fd27eff445f5be0d58619f3490021ba4062882c12b81d60ad94d58dade82a08"
       ],
-      "placementContractSha256": "965f2600700ba71dd8c05dea9318d1351e6263faf87ec7ecf40c0719ecdfb3f6"
+      "placementContractSha256": "54e99adabcb0f21a03eafae92ac048aac70f9db8c9ad2f566889957eeb68ee3b"
     }
   ]
 }

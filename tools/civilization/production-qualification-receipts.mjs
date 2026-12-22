@@ -10,6 +10,9 @@ const settlementChecks = ['composition', 'residents', 'connectedRoads', 'discove
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const hasDigests = (object, keys) => keys.every(key => digest.test(object?.[key] ?? ''));
 const opened = new WeakSet();
+const sourceBoundBarracksSites = new WeakSet();
+const barracksSubject = s => s?.canonicalId==='r3:barracks:temperate:small:1' &&
+  s.sourceVersion==='678c25a5478f09d3cc9aca928446dd7abfc16c994febaf94dcf2f0b17c031813' && s.role==='barracks-guard';
 
 function buildingSubject(subject) {
   return typeof subject?.canonicalId === 'string' && subject.canonicalId.length > 0 &&
@@ -35,7 +38,7 @@ function sitePlacement(scope) {
   if (scope.placementAuthority === 'prestige' && !prestigeSite(scope)) return false;
   if (scope.placementAuthority !== 'prestige' && (scope.prestigePlanSha256 !== undefined || scope.prestigeBeforeSha256 !== undefined))
     return false;
-  return ['ordinary', 'reviewed-site', 'prestige'].includes(scope.placementAuthority) &&
+  return ['ordinary', 'reviewed-site', 'prestige', 'source-bound-native'].includes(scope.placementAuthority) &&
     ['ordinary', 'reviewed-site', 'unverified'].includes(scope.servicePath) &&
     Array.isArray(scope.origin) && scope.origin.length === 3 && scope.origin.every(Number.isSafeInteger) &&
     [0, 1, 2, 3].includes(scope.turns) && hasDigests(scope, ['placementSha256', 'pavingSha256']);
@@ -48,7 +51,10 @@ function requirements(receipt) {
       return { required: prefabChecks, optional: [] };
     case 'site':
       if (!buildingSubject(receipt.subject) || !generatedSite(receipt.scope) || !sitePlacement(receipt.scope)) break;
-      return prestigeSite(receipt.scope) ? { required: [...physicalChecks, ...installedChecks], optional: [] } :
+      if(receipt.scope.placementAuthority==='source-bound-native' &&
+        (!barracksSubject(receipt.subject)||receipt.scope.classification!=='village'||receipt.scope.biome!=='temperate'||
+          receipt.scope.turns!==0||receipt.scope.servicePath!=='ordinary'))break;
+      return (prestigeSite(receipt.scope)||receipt.scope.placementAuthority==='source-bound-native') ? { required: [...physicalChecks, ...installedChecks], optional: [] } :
         { required: physicalChecks, optional: installedChecks };
     case 'settlement':
       if (!generatedSite(receipt.scope) || receipt.subject !== undefined ||
@@ -66,7 +72,7 @@ function freeze(value) {
 }
 
 /** Open an exact receipt pinned by the reviewing owner, never by the candidate being evaluated. */
-export async function openProductionQualificationReceipt({ bytes, expectedSha256, readArtifact, verifyAssertion }) {
+export async function openProductionQualificationReceipt({ bytes, expectedSha256, readArtifact, verifyAssertion, barracksNativeEntry }) {
   if (!digest.test(expectedSha256 ?? '') || sha256(bytes) !== expectedSha256)
     throw Error('Qualification receipt differs from its owner pin');
   const receipt = JSON.parse(bytes);
@@ -97,6 +103,11 @@ export async function openProductionQualificationReceipt({ bytes, expectedSha256
     if (await verifyAssertion({ check, reference, receipt: verified,
       bytes: artifacts.get(reference.artifactSha256) }) !== true)
       throw Error('Reviewed artifact did not establish the scoped assertion: ' + check);
+  }
+  if(verified.kind==='site'&&verified.scope.placementAuthority==='source-bound-native'){
+    const {assertReviewedBarracksNativeSite}=await import('./reviewed-barracks-candidate-qa.mjs');
+    assertReviewedBarracksNativeSite({entry:barracksNativeEntry,receipt:verified,readArtifact});
+    sourceBoundBarracksSites.add(verified);
   }
   opened.add(verified);
   return verified;
@@ -203,7 +214,8 @@ export function assessOriginalProductionIntake({ entry, existing, prefab, sites 
     !expectedScopes.some(expected => sameSitePlacement(site.scope, expected))))
     throw Error('Site evidence differs from the reviewed original or requested class');
 
-  const placement = sites.filter(site => site.scope.placementAuthority === 'ordinary' || prestigeSite(site.scope));
+  const placement = sites.filter(site => site.scope.placementAuthority === 'ordinary' || prestigeSite(site.scope) ||
+    barracksSubject(subject)&&sourceBoundBarracksSites.has(site));
   const installed = placement.filter(site => site.scope.servicePath === 'ordinary' &&
     installedChecks.every(check => Object.hasOwn(site.evidence, check)));
   let singleSiteClass, singleSiteWitness;

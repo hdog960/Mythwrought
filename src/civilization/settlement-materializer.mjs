@@ -17,7 +17,7 @@ import { combineTerrainVertices, composeTerrainMesh, prepareOwnedUpperSource } f
 import { BLOCK, CHUNK_SIZE, chunkCoord, meshChunk, worldKey } from '../voxel.mjs';
 import { physicalCellY, runtimeMeshKey, runtimeSectionForY } from '../world-height.mjs';
 import { UpperTerrainBudgetExceeded, validateUpperSectionGeometry } from '../world-height-budget.mjs';
-import { createHearthRoofScreen, housePositions, placeHouse, placeHouses, validateHearthManual14Budget } from './hearth-materializer.mjs';
+import { createHearthRoofScreen, housePositions, placeHouse, placeHouses, resolveHearthCell, validateHearthManual14Budget } from './hearth-materializer.mjs';
 import { originalBlacksmithHearthPlacements } from './original-blacksmith-hearth.mjs';
 import { openManual14ConstructionWorldStorage } from './manual14-construction-world-storage.mjs';
 import { isOriginalInstitutionBlueprint, originalInstitutionPlacement } from './original-institution.mjs';
@@ -35,6 +35,8 @@ import { prepareReviewedInactiveTheaterFixtures } from './original-trade-shop-fi
 import { placeVillageTrade, tradeNativeMaterialOverrides, tradePlacementTransform } from './trade-materializer.mjs';
 import { verifyPavedVillageConnections } from './village-connection.mjs';
 import { prepareCityRoadPlacement, prepareTownRoadPlacement, prepareVillageRoadPlacement } from './road-placement.mjs';
+
+import { resolvePack5BlueprintPhysical } from '../pack5-integration/blueprint-handoff.mjs';
 
 export const hearthUsesPack3 = ({ overlay }) => overlay.staticPlacements.some(cell => cell.asset.startsWith('pack3:'));
 
@@ -107,8 +109,52 @@ const desertLumberyardBrickVersions = new Map([
   ['r3:lumberyard:desert:medium:4', '5dc35cbe81887462046d770f04bb05e517427a40a3c7dc1a2a3dab662b38d24e'],
 ]);
 
+const moduleWallTrim='pack5:079';
+const wallBackingRoles=new Set(['wall','room-bulkhead','structural']);
+const temperateSmallBarracksTrim=Object.freeze({
+  canonicalId:'r3:barracks:temperate:small:1',
+  sourceVersion:'678c25a5478f09d3cc9aca928446dd7abfc16c994febaf94dcf2f0b17c031813',
+  anchors:new Set(['1,3,4','20,3,13','3,3,23','20,3,1']),
+});
+const approvedBarracksFinish=Object.freeze({orientation:'east',variant:'chalk-lime'});
+
+function declaredModuleWallTrim(blueprint,sourceVersion){
+  const index=new Map(),trim=[];
+  for(const {role,cells} of blueprint.modules)for(const row of cells){
+    const key=row.slice(0,3).join(),group=index.get(key)??[];
+    group.push({role,row});index.set(key,group);
+    if(row[3]===moduleWallTrim)trim.push({key,role,row});
+  }
+  const exact=blueprint.id===temperateSmallBarracksTrim.canonicalId&&
+    sourceVersion===temperateSmallBarracksTrim.sourceVersion;
+  if(exact&&(trim.length!==temperateSmallBarracksTrim.anchors.size||
+    trim.some(({key,role,row})=>role!=='equipment-store'||row.length!==4||!temperateSmallBarracksTrim.anchors.has(key))))
+    throw Error('Original module wall trim differs from the four reviewed Barracks anchors');
+  const bindings=new Map();
+  for(const {key,row:[x,y,z,asset,authored,...extra]} of trim){
+    const at=[x,y,z],finish=exact?approvedBarracksFinish:authored;
+    const refuse=()=>{throw Error('Original module wall trim needs a verified finish and full authored backing at '+key);};
+    if(index.get(key)?.length!==1||extra.length||!bearings.includes(finish?.orientation)||
+      !['chalk-lime','hand-troweled'].includes(finish?.variant)||
+      Object.keys(finish).some(k=>!['orientation','variant'].includes(k)))refuse();
+    const resolved=resolvePack5BlueprintPhysical({at,asset,...finish});
+    const [back]=resolved.physical.requiredSupports;
+    if(resolved.attachment!=='wall'||resolved.physical.requiredSupports.length!==1)refuse();
+    const backing=index.get(back.join());
+    if(backing?.length!==1||!wallBackingRoles.has(backing[0].role))refuse();
+    const [,,,backingAsset,backingAuthored,...remainder]=backing[0].row;
+    if(!/^pack1:\d{3}$/.test(backingAsset)||remainder.length||exact&&backingAsset!=='pack1:002')refuse();
+    const shape=resolveHearthCell({asset:backingAsset,orientation:backingAuthored?.orientation,variant:backingAuthored?.variant});
+    if(shape.collisionBoxes.length!==1||shape.collisionBoxes[0].join()!=='0,0,0,1,1,1')refuse();
+    bindings.set(key,finish);
+  }
+  return bindings;
+}
+
 export function originalModuleStaticPlacements(blueprint, sourceVersion) {
   const { width, height, depth } = blueprint.envelope;
+  const trimBindings=blueprint.modules.some(({cells})=>cells.some(row=>row[3]===moduleWallTrim))?
+    declaredModuleWallTrim(blueprint,sourceVersion):null;
   const brickVersion = desertLumberyardBrickVersions.get(blueprint.id);
   const receivesBrick = brickVersion !== undefined && brickVersion === sourceVersion;
   const staticPlacements = blueprint.modules.flatMap(({ role, cells }) => cells.map(([x, y, z, asset, authored, ...extra]) => {
@@ -124,9 +170,10 @@ export function originalModuleStaticPlacements(blueprint, sourceVersion) {
         Object.keys(authored).some(key => !['orientation', 'state', 'variant'].includes(key))))
       throw Error('Original module contains a physical state that requires a receiving contract: ' + asset);
     if (extra.length || ![x, y, z].every(Number.isSafeInteger) ||
-        x < 0 || x >= width || y < 0 || y >= height || z < 0 || z >= depth || !(registeredMaterial || anvil || declaredAnvil || brick))
+        x < 0 || x >= width || y < 0 || y >= height || z < 0 || z >= depth || !(registeredMaterial || anvil || declaredAnvil || brick || asset===moduleWallTrim&&trimBindings?.has(cell.join())))
       throw Error('Original module cell needs a verified material and orientation: ' + asset);
     if (brick) return { at: cell, asset, orientation: 'north', variant: 'hearth-running-bond', role };
+    if(asset===moduleWallTrim)return {at:cell,asset,...trimBindings.get(cell.join())};
     const orientation = authored?.orientation, variant = authored?.variant ?? (anvil ? 'blackiron-horn' : undefined);
     return { at: cell, asset, orientation, variant };
   }));

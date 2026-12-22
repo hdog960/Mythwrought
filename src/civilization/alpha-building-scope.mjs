@@ -27,6 +27,8 @@ export function alphaBuildingDisposition(canonicalId, sourceVersion) {
       frozenAlphaBuildingDisposition(canonicalId, '220e3a9cf9aec90da9840f0988a83270b1823575fe96de3966ee9aa872d2c596') === 'alpha' ?
       'alpha' : undefined;
   }
+  if (canonicalId==='r3:barracks:temperate:small:1') return sourceVersion==='678c25a5478f09d3cc9aca928446dd7abfc16c994febaf94dcf2f0b17c031813' &&
+    frozenAlphaBuildingDisposition(canonicalId,'019c2b825a161a4fad2230606985c357606da7547188f540089176005ea41a7d')==='alpha' ? 'alpha' : undefined;
   if (canonicalId !== mirageId) return frozenAlphaBuildingDisposition(canonicalId, sourceVersion);
   return sourceVersion === revisedMirage && frozenAlphaBuildingDisposition(mirageId, priorMirage) === 'alpha'
     ? 'alpha' : undefined;

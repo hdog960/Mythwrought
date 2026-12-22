@@ -56,6 +56,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     assert.ok(approvedSnowLibraryRows.has(entry),'Snow Library requires the typed two-site librarian owner writer');
   for(const entry of entries)if(entry.canonicalId===snowForgeId&&!candidateOnly)
     assert.ok(approvedSnowForgeRows.has(entry),'Snow Forge requires the typed two-site worker and stock owner writer');
+  for(const entry of entries)if(entry.canonicalId===barracksId&&!candidateOnly)
+    assert.ok(approvedBarracksRows.has(entry),'Barracks requires the typed exact two-site guard owner writer');
   const before = packet.admissions.length;
   const pending = candidateOnly || Boolean(candidateReceiving);
   if (pending) assert.ok(entries.every(entry => entry.originalVisual), 'A receiving candidate requires its own visual receipt');
@@ -123,6 +125,8 @@ const approvedSnowForgeRows=new WeakSet();
 const snowForgeId='r3:blacksmith:snow:medium:1';
 const snowLibraryId='r4:library:snow:medium:01';
 const approvedSnowCivicHallRows=new WeakSet();
+const approvedBarracksRows=new WeakSet();
+const barracksId='r3:barracks:temperate:small:1';
 const snowCivicHallId='r4:civic-hall:snow:medium:01';
 const sandhemId='r2:tailor:desert:large:03';
 export async function writeQualifiedOriginalServiceProduction({ expectedApprovalSha256, reviewedEntries, ...ports }) {
@@ -205,6 +209,12 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       row.staffedJobEvidenceSha256=pins;
       row.functional='sha256:'+pins[0]+'#'+entry.canonicalId;
       approvedSnowForgeRows.add(row);
+    }
+    if(entry.canonicalId===barracksId){
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const {assertReviewedBarracksTypedSites}=await import('./reviewed-barracks-candidate-qa.mjs');
+      row.staffedJobEvidenceSha256=assertReviewedBarracksTypedSites({entry,sites,readArtifact:review.readBarracksArtifact});
+      approvedBarracksRows.add(row);
     }
     if(entry.role==='bath-attendant'){
       const {verifyReviewedSnowBath}=await import('./reviewed-snow-bath-job.mjs');

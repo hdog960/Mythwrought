@@ -326,9 +326,14 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
         return openOrdinaryThistleAndTankard(activePorts, receipts,
           catalog ?? await Promise.resolve().then(readCatalog).catch(() => null));
       }) : null;
-    const [residents, workplaces, publican] = await Promise.all([housing,
+    const hasGuard = biome === 'temperate' && classification === 'village' &&
+      plots.some(plot => plot.canonicalId==='r3:barracks:temperate:small:1');
+    const barracks = hasGuard ? import('./original-barracks-guard.mjs').then(async ({openPlacedBarracksGuard}) =>
+      openPlacedBarracksGuard({ ...activePorts, indexedDB: mountainV8DatabaseFactory(ports.indexedDB) }, receipts, plots,
+        catalog ?? await Promise.resolve().then(readCatalog).catch(() => null))) : null;
+    const [residents, workplaces, publican, guard] = await Promise.all([housing,
       openVillageWorkplaces(activePorts, receipts, { biome, contracts: [...originalBarns, ...originalInns, ...originalBaths] }),
-      cloverstead]);
+      cloverstead, barracks]);
     if (!isCurrent()) return null;
     const venues = await Promise.all(workplaces.filter(workplace => workplace.occupation === 'barn-worker').map(workplace => {
       const contract = originalBarns.find(barn => barn.canonicalId === workplace.canonicalId);
@@ -344,7 +349,8 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
     const trade = routeStockSettlementVenues(venues.filter(Boolean));
     const temple = biome === 'temperate' ? openOriginalTemperateVillageTemple(activePorts, receipts, plots) : null;
     return Object.freeze({ site: scope.site, citizens: [...residents, ...workplaces.map(site => site.citizen),
-      ...(publican ? [publican.citizen] : [])], isCurrent,
+      ...(publican ? [publican.citizen] : []), ...(guard ? [guard.citizen] : [])], isCurrent,
+      ...(guard ? { barracksGuard: guard } : {}),
       ...(temple ? { temple } : {}),
       ...(temple || publican ? { observe: () => temple?.read() ?? publican?.observe() ?? null } : {}),
       get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
