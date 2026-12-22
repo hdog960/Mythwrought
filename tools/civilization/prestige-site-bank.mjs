@@ -81,16 +81,19 @@ export function bankRequests(biome,requestPins=[]){
 export function dispatch(candidate,out,{rankOnly=false,builder,report,reportSha256,run=spawnSync,log=()=>{}}={}){
   assert(/^[0-9a-f]{64}$/.test(candidate.sourceVersion)&&/^[0-9a-f]{64}$/.test(candidate.placementContractSha256),'exact version and contract required');
   assert(candidate.dimensions?.every(Number.isSafeInteger)&&Number.isSafeInteger(candidate.setbacks)&&candidate.bounds?.radius<=48,'exact size and bounds required');
+  const wallStart=performance.now();
   mkdirSync(out);
   const {files,sites}=bankRequests(candidate.biome,candidate.requests??[]),folders=[...files.map(f=>dirname(resolve(root,f))),...(candidate.pairs??[])];
+  const rankStart=performance.now();
   const skipped=[];const ranked=sites.map(({file,request})=>{const start=performance.now();if((candidate.skipSites??[]).includes(request.site.id)){skipped.push({site:request.site.id,seed:request.seed,file,state:'already-tried'});return null;}const opened=openBankSite(request);
     if(!opened){log('refused '+file);return null;}
     const pair=folders.map(folder=>exactPair(folder,candidate,request)).find(Boolean)??null;
     return {site:request.site.id,seed:request.seed,region:opened.region,file,request,pair,...(pair?{open:0,level:0,bearingReads:0}:rankBankSite(opened,candidate)),ms:Math.round(performance.now()-start)};
   }).filter(Boolean).sort((a,b)=>Number(Boolean(b.pair))-Number(Boolean(a.pair))||b.level-a.level||b.open-a.open);
+  const rankWallMs=Math.round(performance.now()-rankStart);
   const chosen=[],attempts=[...skipped];
   for(const row of ranked){
-    const {request,...facts}=row;
+    const {request,...facts}=row; facts.rankMs=facts.ms;
     if(chosen.length===2||!chosen.every(prior=>independent(prior,row)))continue;
     if(row.pair){chosen.push({...facts,state:'reused-pair'});continue;}
     if((candidate.skipSites??[]).includes(row.site)){attempts.push({...facts,state:'already-tried'});continue;}
@@ -102,12 +105,13 @@ export function dispatch(candidate,out,{rankOnly=false,builder,report,reportSha2
     const start=performance.now(),result=run(process.execPath,[join(root,'tools/civilization/prepare-initial-prestige.mjs'),input,sha(body),join(folder,'native'),
       '--pending-intrinsic',builder,report,reportSha256],{cwd:root,timeout:Math.min(candidate.siteMs??siteBudgetMs,siteBudgetMs),killSignal:'SIGKILL',encoding:'utf8',maxBuffer:1<<26});
     const pairPath=join(folder,'native','pair.json'),ok=result.status===0&&existsSync(pairPath);
-    const entry={...facts,ms:Math.round(performance.now()-start),state:ok?'new-pair':result.error?.code==='ETIMEDOUT'?'site-timed-out':'refused',
+    const attemptMs=Math.round(performance.now()-start);
+    const entry={...facts,ms:attemptMs,attemptMs,state:ok?'new-pair':result.error?.code==='ETIMEDOUT'?'site-timed-out':'refused',
       ...(ok?{pair:pairPath}:{detail:(result.stderr||result.stdout||'').trim().split('\n').at(-1)?.slice(0,200)})};
     (ok?chosen:attempts).push(entry);log(entry.state+' '+entry.site);
   }
   const summary={schema:'mythwrought.prestige-site-bank.v1',candidate:candidate.canonicalId,state:chosen.length===2?'two-independent-pairs':rankOnly?'ranked':'needs-more-sites',
-    chosen,attempts,skippedAsDependent:ranked.filter(r=>![...chosen,...attempts].some(c=>c.site===r.site)).map(r=>r.site),grantsAuthority:false};
+    chosen,attempts,timing:{rankWallMs,attemptWallMs:[...chosen,...attempts].reduce((sum,row)=>sum+(row.attemptMs??0),0),totalWallMs:Math.round(performance.now()-wallStart)},skippedAsDependent:ranked.filter(r=>![...chosen,...attempts].some(c=>c.site===r.site)).map(r=>r.site),grantsAuthority:false};
   writeFileSync(join(out,'site-bank.json'),JSON.stringify(summary,null,2)+'\n',{flag:'wx'});
   return summary;
 }
