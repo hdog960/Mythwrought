@@ -2,38 +2,34 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 248,
+  "priorProductionVersions": 249,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r3:barracks:temperate:small:1",
-      "sourceVersion": "678c25a5478f09d3cc9aca928446dd7abfc16c994febaf94dcf2f0b17c031813",
-      "biome": "temperate",
+      "canonicalId": "r4:healers-house:snow:medium:01",
+      "sourceVersion": "f5654e160395cad937d5ff7e5d638368097dbe771819088442c9ad5a8ec43495",
+      "role": "healer",
       "classes": [
-        "village"
+        "city"
       ],
-      "role": "barracks-guard",
+      "biome": "snow",
+      "prefabDependenciesSha256": "0c6823501fe32cc22112bcf18d1988d9d1cc882880fafcab65c92d5ae81c1863",
+      "sourcePath": "src/building-pool/roadmap-4b/m2-healing-library.mjs",
+      "sourceBlob": "fe3bd70477c9dc87ba02c5b2b3430cc69112fee1",
       "source": {
-        "path": "src/building-pool/roadmap-3b/m3-barracks-small-first.mjs",
-        "blob": "6ab087e3ff9af2362cc9e9970bbe90e34ef2b1de"
+        "path": "src/building-pool/roadmap-4b/m2-healing-library.mjs",
+        "blob": "fe3bd70477c9dc87ba02c5b2b3430cc69112fee1"
       },
-      "prefabDependenciesSha256": "23bd9043ea1ff3a29e46142be7a20287f1c5f259dfdf5fa4fe57766a0105ad26",
-      "sourcePath": "src/building-pool/roadmap-3b/m3-barracks-small-first.mjs",
-      "sourceBlob": "6ab087e3ff9af2362cc9e9970bbe90e34ef2b1de",
-      "native": "sha256:6a9cc720bfc38b6e9c92049e0fcac2dc8ef5d59ba2ff32bc0da28aa22a8dbd4d#r3:barracks:temperate:small:1",
-      "originalVisual": "sha256:6a9cc720bfc38b6e9c92049e0fcac2dc8ef5d59ba2ff32bc0da28aa22a8dbd4d#r3:barracks:temperate:small:1",
-      "functional": "sha256:af35cafffef6b59b54dabb8770027cae8baa828809a14ef5047a46f7075c3a41#r3:barracks:temperate:small:1",
-      "placementReceipt": "sha256:0de1a4cee5fd237b1370cc7e2e466a06eec74a7448bfc216cdef72938fa66c1b#r3:barracks:temperate:small:1",
-      "prefabQualificationReceiptSha256": "a6c3e17d493cdef77114657e75d8c095403fbd0b2efc3fba3dbca2d7bcbce31e",
+      "native": "sha256:c5d989d7eb01077ff414563b4c1825b706a98193f9cce1f1613d1fdca56f1805#r4:healers-house:snow:medium:01",
+      "originalVisual": "sha256:b3f2619d5064389339df593ad7d46858d8584a87bbaadf6939f8136dbfa4bde4#r4:healers-house:snow:medium:01",
+      "functional": "sha256:b95dd60bab78c0e2716cadd57f9d83dc3e7099b485229d2f746405d6eb7ee996#r4:healers-house:snow:medium:01",
+      "placementReceipt": "sha256:f0948d8e0867a3665148da68dc8a70138d59210617e8ee2c3cbc0b57fc9ce2c0#r4:healers-house:snow:medium:01",
+      "prefabQualificationReceiptSha256": "95c5bd679895ca4777fbe319a06750e43bc809c007fdec978feed677a483d441",
       "siteQualificationReceiptsSha256": [
-        "0de1a4cee5fd237b1370cc7e2e466a06eec74a7448bfc216cdef72938fa66c1b",
-        "a7ac3f5e41c1d0cde24a6d7e96c1619e568d134ca11b7dcb156aecca6ef71630"
+        "f0948d8e0867a3665148da68dc8a70138d59210617e8ee2c3cbc0b57fc9ce2c0",
+        "55bd78c0cfa64c4fff83754acbf49bf63a7eeaef680f5f81d5911501fd41eb4b"
       ],
-      "staffedJobEvidenceSha256": [
-        "af35cafffef6b59b54dabb8770027cae8baa828809a14ef5047a46f7075c3a41",
-        "6fd27eff445f5be0d58619f3490021ba4062882c12b81d60ad94d58dade82a08"
-      ],
-      "placementContractSha256": "54e99adabcb0f21a03eafae92ac048aac70f9db8c9ad2f566889957eeb68ee3b"
+      "placementContractSha256": "84071e235393011441e303d4e0e9620a9213228daefb1cfc4485779c43782cff"
     }
   ]
 }

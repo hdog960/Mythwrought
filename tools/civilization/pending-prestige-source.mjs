@@ -164,6 +164,21 @@ export async function openPendingPrestigeSources(builder,production) {
         cells:overlay.staticPlacements.length,state:'source-bound-only',basis:'frozen-original-institution',
         requires:['prefab-receipt','site-evidence','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
     }
+    // Source-only binding of the exact frozen Snow healer's original contract.
+    if(!fixture && canonicalId==='r4:healers-house:snow:medium:01') {
+      check(sourceVersion==='f5654e160395cad937d5ff7e5d638368097dbe771819088442c9ad5a8ec43495' &&
+        category==='healers-house' && biome==='snow' && size==='medium','unsupported-city-healer-source');
+      const {prepareOriginalInstitution}=await import('./original-institution-placement.mjs');
+      const {contract,overlay}=prepareOriginalInstitution(blueprint,sourceVersion,createPlacementContract);
+      check(contract.orientations.includes(0)&&contract.entrances.length===1&&overlay.staticPlacements.length===original.placements,
+        'incompatible-city-healer-contract');
+      const placement=contract;
+      return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,
+        sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256:hash(placement),
+        dimensions:placement.dimensions,contacts:placement.foundations.length,turns:0,
+        cells:overlay.staticPlacements.length,state:'source-bound-only',basis:'frozen-original-institution',
+        requires:['prefab-receipt','site-evidence','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
+    }
     const portals=blueprint.portals?.filter(p=>p.from==='outside');
     const deep=!fixture && isOpenRecess(blueprint);
     if(!Array.isArray(blueprint.placements) || !Array.isArray(blueprint.walkable) || portals?.length!==1 ||
