@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261222-alpha-ferncircle-247-dev-a';
-const ASSET_RELEASE='20261222-alpha-ferncircle-247-dev-a';
+const CACHE_NAME=CACHE_PREFIX+'20261222-alpha-temporal-checkpoints-dev-a';
+const ASSET_RELEASE='20261222-alpha-temporal-checkpoints-dev-a';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/bc09cf4463eb94efe17346a5394f074f1a596462af9dcf7a8cdbe5944ca40b04.json.gz",
   "./assets/civilization/ordinary-desert-production/services/0ed399b39aeb380e5cd52e238b23cfc087fb28879d9dde78e1a0d1619f510639.json.gz",
@@ -1473,6 +1473,7 @@ const SOURCE_ASSETS=[
   "./src/manual-biomes/exploration-ink.mjs",
   "./src/manual-biomes/m2-runtime-bridge.mjs",
   "./src/manual-biomes/m5-offline-registration.mjs",
+  "./src/manual-biomes/private-v123-release.mjs",
   "./src/manual-biomes/mountain-pass-v5.mjs",
   "./src/manual-biomes/v6-balanced-biomes.mjs",
   "./src/manual-biomes/overland-walk-m5.mjs",

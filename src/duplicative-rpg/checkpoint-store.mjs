@@ -1,6 +1,7 @@
 import {immutableJSON} from './receipts.mjs';
 import {integrity} from './recording.mjs';
 
+const ARCHIVE_PAGE_SIZE = 128;
 const encoder = new TextEncoder();
 const transactionDone = transaction => new Promise((resolve, reject) => {
   transaction.oncomplete = () => resolve();
@@ -68,12 +69,13 @@ export async function openCheckpointStore(factory, name, {existingOnly = false} 
     const done = transactionDone(transaction);
     let result, failure;
     const heads = transaction.objectStore('heads'), lives = transaction.objectStore('lives');
+    const fail = error => { failure = error; transaction.abort(); };
     const lookup = heads.get(slot);
     lookup.onsuccess = () => {
       // Schedule all dependent operations directly in the active IndexedDB
       // request callback, including on WebKit.
-      try { operation(lookup.result,{heads,lives,deliver:value => {result=value;}}); }
-      catch (error) { failure=error; transaction.abort(); }
+      try { operation(lookup.result,{heads,lives,fail,deliver:value => {result=value;}}); }
+      catch (error) { fail(error); }
     };
     try { await done; } catch (error) { throw failure ?? error; }
     return result;
@@ -102,16 +104,32 @@ export async function openCheckpointStore(factory, name, {existingOnly = false} 
     },
     async load(slot, {previous = false} = {}) {
       validateSlot(slot);
-      return withSlot(slot,'readonly',(value,{lives,deliver}) => {
+      return withSlot(slot,'readonly',(value,{lives,deliver,fail}) => {
         const head = previous ? value?.previous : value?.current;
         if (!head) { deliver(null); return; }
         const {state,revision,runtime} = checkHead(head);
-        if (!state.lives) { deliver({revision,state,runtime,recordings:[]}); return; }
-        const rows = lives.getAll(IDBKeyRange.bound([slot,1],[slot,state.lives]));
-        rows.onsuccess = () => deliver({revision,state,runtime,recordings:rows.result});
-      }).then(result => {
-        if (result && result.recordings.length !== result.state.lives) throw new Error('Temporal archive is incomplete');
-        return result;
+        if (!Number.isSafeInteger(state.lives) || state.lives < 0) throw new Error('Temporal archive is incomplete');
+        const recordings = [];
+        const readNext = () => {
+          if (recordings.length === state.lives) {
+            deliver({revision,state,runtime,recordings});
+            return;
+          }
+          const first = recordings.length + 1;
+          const count = Math.min(ARCHIVE_PAGE_SIZE, state.lives - recordings.length);
+          const rows = lives.getAll(IDBKeyRange.bound([slot,first],[slot,first + count - 1]), count);
+          rows.onsuccess = () => {
+            // Stay in the same active readonly transaction across pages.
+            try {
+              if (rows.result.length !== count ||
+                  rows.result.some((recording, index) => recording?.id !== first + index))
+                throw new Error('Temporal archive is incomplete');
+              recordings.push(...rows.result);
+              readNext();
+            } catch (error) { fail(error); }
+          };
+        };
+        readNext();
       });
     }
   });

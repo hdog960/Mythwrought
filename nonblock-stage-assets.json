@@ -1,5 +1,5 @@
 {
-  "version": "20261222-v1526001",
+  "version": "20261222-v1527001",
   "assets": {
     "./assets/civilization/ordinary-desert-production/services/bc09cf4463eb94efe17346a5394f074f1a596462af9dcf7a8cdbe5944ca40b04.json.gz": "d3dc821aea186b8ccd49682e08971a21aa63c3729e3f0d0c7bff8b15727acee0",
     "./assets/civilization/ordinary-desert-production/services/0ed399b39aeb380e5cd52e238b23cfc087fb28879d9dde78e1a0d1619f510639.json.gz": "6d554296c12ade8940c3bd1f6098e860b01e65e48da0b125206d5a56a132f198",
@@ -796,7 +796,7 @@
     "./src/age-of-harvest/activity.mjs": "e42c7a26bc43545574613d76eba1af237fb8927a87a38b644b3d634a0de3a3ad",
     "./src/age-of-harvest/fishing-owner-observer.mjs": "005fb8ef9acfa581a55e5a52cf89e4fd794790cba5fd879bd999fe5b267753ab",
     "./src/duplicative-rpg/canonical-receipts.mjs": "83fa7f8a3638fb4e1818ce0cbdd34479daffdbb34155ed91a541c9ab990c27e8",
-    "./src/duplicative-rpg/checkpoint-store.mjs": "d595cb400d2b2485105a41c740379cf9237195ce421f5f0fb46a3f6196ec84cb",
+    "./src/duplicative-rpg/checkpoint-store.mjs": "1bd53c68cbf11127abfff52a05c83059f2552ccf74e38c73221c2f2d9463f1ac",
     "./src/duplicative-rpg/columns.mjs": "1f10800a6ef5d09359e8dce5734e876be22b241c0f0b0e8db1f84e9beb2736a6",
     "./src/duplicative-rpg/driver.mjs": "37df705cab97851893bcc10104cf6b0cedbcc2429eecc2c57ff9aa369f958665",
     "./src/duplicative-rpg/game-mode.mjs": "e0432a4e077894494a787eaa3afb9de264c6220414c1ee4822103f0306e965bf",
@@ -1298,9 +1298,9 @@
     "./src/sky-stars.mjs": "92c65df7f06b0fb94c6591c8b8a067271c42a88153e60a8437a6ce85df793438",
     "./src/world-clock.mjs": "de6848e90c98f598bfad13a9e4e0dea379d0f75f543c8cb30c5259e5e70370a4",
     "./src/sky-v6-adapter.mjs": "b5df32965ade0b78033fb5135e815e670e413f0779c29ed91ad46acae18075f1",
-    "./": "4807a73ee470da05ef3f0b5783213d1198e65959d514b6ef8f1f5ae0d6df09b2",
+    "./": "e188f188fec29df5fda7bca23ecce8a540aae5beaf6fd95b589358cb3e2b26d9",
     "./assets/icon.svg": "23db589fabc2394a9415cb553465524d3e1041e14363660f80e9fc91c3c4919f",
-    "./index.html": "4807a73ee470da05ef3f0b5783213d1198e65959d514b6ef8f1f5ae0d6df09b2",
+    "./index.html": "e188f188fec29df5fda7bca23ecce8a540aae5beaf6fd95b589358cb3e2b26d9",
     "./manifest.webmanifest": "0e9e0ab922ba9a1239982ae35b665503dc1f5772737e78e950c9baf0c82fc3b8",
     "./src/auto-block-catalog/biome130/ancient-ruin-details.mjs": "bc9f916c76bd32789ed2b482cf887528f4e519e20e8062592d2d4d0368d0359e",
     "./src/auto-block-catalog/biome130/ancient-ruin-foundations.mjs": "a0be2ccba487cd44db302d95773bbae2dd296efcab51e53b85b0a19837b6a0d5",
@@ -1458,9 +1458,9 @@
     "./src/interactions/shape-edit-transaction.mjs": "6e2605bbaa9894e3a130baff1622f7ee92b46a2e0a1eef47329b8892b859d6b1",
     "./src/layout.mjs": "237a5529c726300291cde7fbed0b7ecc98ae545748aff23e31528aecbc1beea0",
     "./src/live-voxel-world.mjs": "c258f450b657a39d8e69068a51977af6cbe6f952689b5a5d233b3a74c49d227b",
-    "./src/app-update.mjs": "58df8fc0bd5dbdc8970b07565c1768831ec835828acb4b068bdafe09590d7dd3",
+    "./src/app-update.mjs": "a085afe138108d92d24a0d01cc6977b48d18bc2965afc2537b9860392453c821",
     "./src/gameplay-recorder.mjs": "fd655c94b25de30228640ee39e55f3ec822d2e2b7ffcebb6b43eab0c23c5442e",
-    "./src/main.mjs": "016d80aec32d4c60f88569ac019a24393a44c7e552f20d9bafc3e12f41df322e",
+    "./src/main.mjs": "a246ab85d3fea1b510d224a67476d853d426ad68c2539148d8701c48f55fa8e7",
     "./src/manual-biomes/desert-m3.mjs": "7fada685d2887a495ee9d097c2d62909408d4cddee764260066d9952eeab518e",
     "./src/manual-biomes/desert-bilateral-rgb.mjs": "7819c6a5ada37da04267dd774e994649c874d891268fd80b71ecd4c7515b6b5e",
     "./src/manual-biomes/desert-seam-vertex-tint.mjs": "4eff1be29be0a18f87050f496d50fb07892b52bf4d69133160ba2a62e9e7ab0f",
@@ -1468,6 +1468,7 @@
     "./src/manual-biomes/exploration-ink.mjs": "9c16ec1277c762a328331e17d7aab61a55152dc601844473a8a7a85577dac5ed",
     "./src/manual-biomes/m2-runtime-bridge.mjs": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf",
     "./src/manual-biomes/m5-offline-registration.mjs": "dd42b7b74444ce688a0246a7ae492f3ced66073ecdd32188a8636c050156e001",
+    "./src/manual-biomes/private-v123-release.mjs": "84a3d494a69e217a36b145ebdc10dea60b457aeee0e1e19e71cf1e0f08b43a6e",
     "./src/manual-biomes/mountain-pass-v5.mjs": "6202dd29472d126229fa5aec381c14a3947b5478efe8a08883d59ae5d566c147",
     "./src/manual-biomes/v6-balanced-biomes.mjs": "8ecae4258684b63148ca548af8f27771fa70fe6a0e84a55ac1ef75ff43f182cc",
     "./src/manual-biomes/overland-walk-m5.mjs": "aba7a6568996f431fd984c5f090a03ce14534aabd4792d69198ba99ddccba3d7",
@@ -1570,7 +1571,7 @@
     "./src/west-gallery-world.mjs": "916fcf64548e967102a2c57c5109b6629eb0cddd563fc1e0159fc5d781f9f8de",
     "./src/world-atmosphere/canopy-bridges.mjs": "bbe5465cccd8b5e70dbd9cc344f2ff71233df31d0f4ccc4abf14e6c949106dd2",
     "./styles.css": "a74a6e0ce423ba3a95f7c108c11f4904ac9e3d2a0bbe91fafb03ed73c2d8a4a4",
-    "./sw-m5.js": "9e738a897dc839039c0ea8ff8d1afa7a2006bb0a98fa058715d7580bb970ed63",
+    "./sw-m5.js": "78a34d68159aaab11c9127d1a0e8617995c416ad7db897b171cd7a57763b35c5",
     "./src/creative-integration/creative-catalog.mjs": "72a76b50e101ae5bea974abc6777c8bb4f764721c77de043f093b66979bbe797",
     "./src/creative-integration/creative-history.mjs": "e37efc8732e8da68af46977db0e4f4b6ade09bd5fc4123b5e08a97d71ff43585",
     "./src/creative-integration/creative-voxel-batch.mjs": "4f917f319753bae1f90ab179d1a7b4829379fa874d2f7d7ec5f7da57081c0548",
@@ -1601,6 +1602,6 @@
     "./src/navigation00/observed-landmarks.mjs": "db1ebda10858507e499d970389fcdeb1cf1817b08691fbb4a0350d254b1948ba",
     "./src/navigation00/observed-navigation.mjs": "367f9eda050601e47c517c96cdd1b692ea1d90788120a5192cd7ec90645b258d",
     "./src/nonblock/stage-offline.mjs": "da998c5e067defd0d9c1b3678ed56bfeba00230e6358328fc095ce72de7597c5",
-    "./sw-nonblock-stage.js": "e17e4fa1d1fb4e3a9a82f33e9d5e25bb2026b168ad63047dfbac6236300f4631"
+    "./sw-nonblock-stage.js": "bc752100b848e550f553cd056f030e7164f795d5a91549d8ff6023944c0a9fa7"
   }
 }

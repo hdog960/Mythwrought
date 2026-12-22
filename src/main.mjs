@@ -1,3 +1,4 @@
+import {privateV123Release,privateV123ReleasePublicKey,openPrivateV123Release,matchesPrivateV123World,privateV123NewWorld} from './manual-biomes/private-v123-release.mjs';
 import {markReviewedUpperDraw,openReviewedSettlementUpperAllowance,readReviewedUpperOwnerAssets} from './civilization/reviewed-settlement-upper-allowance.mjs';
 import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnderworldGenerator,isFullUnderworldGenerator,
   isGeneratedDungeonGenerator,isSurveyedFrontierGenerator,isVeilreachGenerator,isWorldAscensionGenerator,usesMountainV8Terrain,
@@ -204,6 +205,33 @@ function fatal(s){notice.hidden=false;notice.textContent=s;message('3D renderer 
 // Rule #492: alternate generators exist only in loopback developer fixtures.
 const loopback=['localhost','127.0.0.1'].includes(location.hostname);
 const launchOptions=new URLSearchParams(location.search);
+const hostedGateway=privateV123Release?await openPrivateV123Release({
+  config:privateV123Release,publicKey:privateV123ReleasePublicKey,
+  origin:location.origin,search:location.search,secure:globalThis.isSecureContext,
+  documentRelease:document.querySelector('meta[name="mythwrought-release"]')?.content,moduleUrl:import.meta.url,
+}):null;
+let hostedGatewayController=null;
+async function hostedGatewayWorkerRelease(){
+  if(!hostedGateway)return null;
+  const worker=navigator.serviceWorker?.controller;
+  if(!worker||worker.state!=='activated'||worker.scriptURL!==new URL('../sw-m5.js',import.meta.url).href)return null;
+  const registration=await navigator.serviceWorker.getRegistration(new URL('../',import.meta.url).href).catch(()=>null);
+  if(registration?.scope!==new URL('../',import.meta.url).href||registration.active!==worker)return null;
+  const result=await new Promise(resolve=>{
+    const channel=new MessageChannel();
+    const finish=release=>{clearTimeout(timer);channel.port1.close();resolve(release);};
+    const timer=setTimeout(()=>finish(null),1000);
+    channel.port1.onmessage=event=>finish(event.data);
+    try{worker.postMessage('mythwrought-worker-release',[channel.port2]);}
+    catch{channel.port2.close();finish(null);}
+  });
+  if(result!==hostedGateway.release||navigator.serviceWorker.controller!==worker)return null;
+  hostedGatewayController=worker;
+  return result;
+}
+if(hostedGateway)await hostedGatewayWorkerRelease();
+const hostedGatewayCurrent=()=>hostedGatewayController!==null&&
+  navigator.serviceWorker.controller===hostedGatewayController;
 const civGameFixture=loopback&&launchOptions.has('civ-host-fixture');
 const alphaPreview=loopback&&!civGameFixture&&!launchOptions.has('nonblock-stage')&&launchOptions.has('alpha-preview');
 const stagedSnowEarthworks=alphaPreview&&launchOptions.get('snow-earthworks')==='v1';
@@ -386,11 +414,12 @@ function newWorldGeneratorFor(seed){
 }
 if(!gl)fatal('This browser does not provide WebGL2. A compatible iPhone or desktop browser is required.');
 else if(civGameFixture)void startCivGameFixture();
-else if(loopback&&(alphaPreview||launchOptions.has('forgotten-depths-fixture')))
+else if(hostedGateway||loopback&&(alphaPreview||launchOptions.has('forgotten-depths-fixture')))
   void Promise.all([import('./forgotten-depths/closed-v41-entrance.mjs'),import('./forgotten-depths/render-models.mjs')])
     .then(([{mountClosedV41Entrance},{createDungeonRenderModels,createMimicCofferModel}])=>{
       const models=new Map(Object.entries(createDungeonRenderModels()));
       models.set(MIMIC_COFFER_MODEL,createMimicCofferModel());
+      if(hostedGateway)return startLatestProductionWorld((world,storage)=>hostedGatewayCurrent()&&matchesPrivateV123World(hostedGateway,world)?mountClosedV41Entrance(world,storage):world,models);
       if(!alphaPreview)return start(null,null,mountClosedV41Entrance,models);
       return startLatestProductionWorld((world,storage)=>isAetherwildsRelicGenerator(world.base.generationProfile.generator)?
         mountClosedV41Entrance(world,storage):world,models);
@@ -4344,7 +4373,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }):null;
   let relicRuntime=null,relicRuntimeWorld=null;
   function syncRelicRuntime(){
-    if(!loopback||!isolatedMountain||relicRuntimeWorld===world)return;
+    if(!loopback&&!(hostedGatewayCurrent()&&matchesPrivateV123World(hostedGateway,world))){
+      relicRuntime?.close();relicRuntime=null;relicRuntimeWorld=null;return;
+    }
+    if(!isolatedMountain||relicRuntimeWorld===world)return;
     relicRuntime?.close();
     relicRuntimeWorld=world;
     // The relic host requires the ordinary creature writer. A closed civic
@@ -8604,7 +8636,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     newWorldMode.append(choice);
   }
   newWorldMode.value='rpg';
-  async function createLatestMenuWorld(next,admission,mode='rpg',prepareEarthworks){
+  async function createLatestMenuWorld(next,admission,mode='rpg',prepareEarthworks,privateChoice){
     requireWorldTransfer();
     const selectedMode=resolveGameMode(mode);
     if(prepareEarthworks&&selectedMode!=='rpg')throw Error('Staged Snow earthworks requires RPG mode');
@@ -8613,9 +8645,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(!mountainEnabled)throw Error('Latest world creation not available in staging');
     const gameName=GAME_MODES.find(choice=>choice.id===selectedMode).label;
     if(!window.confirm(newWorldLabel+' for unused seed '+next+' in '+gameName+'? Existing worlds stay intact.'))return false;
+    if(privateChoice&&(!hostedGatewayCurrent()||privateChoice.seed!==next||
+      privateChoice.generator!==hostedGateway?.generator||selectedMode!=='rpg'))throw Error('Private Alpha release changed before creation');
     if(storageReadOnly||!(temporalSlot?await temporalSlot.save():save()))throw Error('Save current world before creating a new seed');
     const former=world;
-    const generator=prepareEarthworks?WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR:newWorldGeneratorFor(next);
+    const generator=privateChoice?.generator??(prepareEarthworks?WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR:newWorldGeneratorFor(next));
     if(selectedMode===DUPLICATIVE_RPG_MODE){
       await createStockDuplicativeSlot({rawStorage,indexedDB:rawDatabase,seed:next,generator,admission,admissionOptions:ordinaryAlphaAdmission});
       if(world!==former||changed)throw Error('Current world changed; new world retained separately');
@@ -8627,6 +8661,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       import('./manual-biomes/mountain-v8-new-world-admission.mjs'),
       alphaPreview?import('./civilization/reviewed-settlement-startup.mjs'):null
     ]);
+    if(privateChoice&&!hostedGatewayCurrent())throw Error('Private Alpha release changed before world admission');
     const loaded=await createMountainV8IsolatedWorld(String(next),{confirmed:true,generator,storage:rawStorage,
       ...(prepareEarthworks?{}:ordinaryAlphaAdmission),admission,prepareEarthworks});
     if(world!==former||changed)throw Error('Current world changed; new world retained separately');
@@ -8661,9 +8696,18 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       requireWorldTransfer();
       if(alphaPreview)seedMessage.textContent='Checking the new world site…';
       const trial=stagedSnowEarthworks?await import('./civilization/fresh-snow-earthworks.mjs'):null;
-      const choice=trial?{seed:trial.stagedSnowEarthworksSeed}:await unusedCombinedSeed(rawStorage,world.seed);
+      let privateChoice=null;
+      if(hostedGateway){
+        const controllerRelease=await hostedGatewayWorkerRelease();
+        const scoped=mountainV8Storage(rawStorage);
+        privateChoice=privateV123NewWorld(hostedGateway,{controllerRelease,mode,currentSeed:world.seed,
+          isUnused:seed=>isUnclaimedWorldSeed(rawStorage,seed)&&isUnclaimedWorldSeed(scoped,seed)&&!readFourRegionProfile(scoped,seed),
+          survey:surveyCombinedRandomSeed});
+        if(!privateChoice)throw Error('Private Alpha requires its exact installed build and the unused Gateway seed in RPG mode');
+      }
+      const choice=privateChoice??(trial?{seed:trial.stagedSnowEarthworksSeed}:await unusedCombinedSeed(rawStorage,world.seed));
       if(!choice)throw Error('Could not find a safe unused seed. Try again.');
-      if(!await createLatestMenuWorld(choice.seed,choice.admission,mode,trial?.prepareStagedSnowEarthworks)&&alphaPreview)seedMessage.textContent='';
+      if(!await createLatestMenuWorld(choice.seed,choice.admission,mode,trial?.prepareStagedSnowEarthworks,privateChoice)&&alphaPreview)seedMessage.textContent='';
     }catch(error){seedMessage.textContent='New world refused; original world retained: '+String(error.message||error);}
     finally{button.disabled=false;newWorldMode.disabled=false;}
   };

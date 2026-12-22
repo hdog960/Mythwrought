@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-export function nativeJournalDatabases({abortPut = () => false} = {}) {
+export function nativeJournalDatabases({abortPut = () => false, readPage = ({rows}) => rows} = {}) {
   // Model only IndexedDB requests and committed rows. The real stock owner,
   // checkpoint store, GI2 reducer and Adventure planner perform every write.
   const databases = new Map();
@@ -30,10 +30,13 @@ export function nativeJournalDatabases({abortPut = () => false} = {}) {
             assert.equal(store.has(encoded), false);
             store.set(encoded, structuredClone(value));
           }),
-          getAll: ({lower, upper}) => lookup([...store.entries()].flatMap(([key, value]) => {
-            const [slot, id] = JSON.parse(key);
-            return slot === lower[0] && id >= lower[1] && id <= upper[1] ? [value] : [];
-          })),
+          getAll: ({lower, upper}, count) => {
+            const rows = [...store.entries()].flatMap(([key, value]) => {
+              const [slot, id] = JSON.parse(key);
+              return slot === lower[0] && id >= lower[1] && id <= upper[1] ? [value] : [];
+            }).slice(0, count);
+            return lookup(readPage({tx, mode: _mode, lower, upper, count, rows}));
+          },
         };
       }};
       setImmediate(() => {
