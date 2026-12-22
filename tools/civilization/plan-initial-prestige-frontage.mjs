@@ -326,7 +326,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   for(const {x,z,dist} of order) {
     if(lotBudget.overallExpired())return refuse('search-timed-out');
     const lot=key(x,z);
-    if(lotBudget.expired(lot))continue;
+    if(lotBudget.expired(lot,'rank'))continue;
     // Adjacent placements share most of their real samples. Charge only new
     // columns, reserving every possible lane and recess read before probing.
     const room=maxColumns-columns.size;
@@ -378,7 +378,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       if(feet===null) break;
       heights.push(feet);
     }
-    if(lotBudget.expired(lot))continue;
+    if(lotBudget.expired(lot,'rank'))continue;
     if (heights.length !== contract.foundations.length) { reject('missing-dry-bearing'); continue; }
     metrics.supported++;
     const min = Math.min(...heights), max = Math.max(...heights), front = lane[0][1];

@@ -8,9 +8,11 @@ export function createPrestigeLotBudget(now = () => performance.now(), end = now
   return {
     overallExpired: () => now() >= end,
     timedOut,
-    expired(key) {
-      if (!lots.has(key)) lots.set(key, now() + LOT_DEADLINE_MS);
-      if (now() < lots.get(key)) return false;
+    expired(key, phase = 'check') {
+      // A ranked but queued lot must not age while another lot is inspected.
+      const clockKey = phase + ':' + key;
+      if (!lots.has(clockKey)) lots.set(clockKey, now() + LOT_DEADLINE_MS);
+      if (now() < lots.get(clockKey)) return false;
       timedOut.add(key);
       return true;
     },
