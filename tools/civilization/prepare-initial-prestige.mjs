@@ -131,7 +131,8 @@ async function pendingSource() {
   assert.deepEqual([entry.sourceVersion,entry.category,entry.biome,entry.size],[version,base.category,base.biome,base.size]);
   const residential=direct&&entry.category==='house'&&id.startsWith('r1:house:');
   const staffedBath=direct&&entry.category==='bathhouse'&&id.startsWith('r1:bathhouse:');
-  assert(residential||staffedBath||entry.category==='greenhouse'&&id.startsWith('r1:greenhouse:'));
+  const staffedBarn=direct&&entry.category==='farm-barn'&&id.startsWith('r1:farm-barn:');
+  assert(residential||staffedBath||staffedBarn||entry.category==='greenhouse'&&id.startsWith('r1:greenhouse:'));
   const evidence = await assessIntrinsicReuse({root:fileURLToPath(new URL('../../',import.meta.url)),
     builder:await builderIdentity(builder),approvedBuilderHead:frozen.builderHead,
     reportBytes:await readFile(intrinsic),reportSha256:intrinsicPin,
@@ -139,6 +140,13 @@ async function pendingSource() {
   assert.equal(evidence.decision,'reuse',JSON.stringify(evidence.reasons));
   assert(Array.isArray(evidence.row.fixtureOverrides));
   if(staffedBath){const {workday}=evidence.row;assert(workday?.occupation==='bath-attendant'&&workday.derivedFromOriginalRooms&&workday.verifiedMovementTicks?.every(n=>n>0)&&workday.nativeBinding?.canonicalId===id&&workday.nativeBinding.sourceVersion===version,'requires exact native bath workday');}
+  if(staffedBarn){
+    const {workday}=evidence.row, occupation='barn-worker';
+    assert(workday?.occupation===occupation&&workday.derivedFromOriginalRooms===true&&
+      workday.verifiedMovementTicks?.length===2&&workday.verifiedMovementTicks.every(n=>Number.isSafeInteger(n)&&n>0)&&
+      workday.nativeBinding?.occupation===occupation&&workday.nativeBinding.canonicalId===id&&
+      workday.nativeBinding.sourceVersion===version&&workday.nativeBinding.turns===0,'requires exact native workday');
+  }
   const {blueprint} = await readPinnedBlueprint(frozen.inherited,original);
   assert.equal(sha(JSON.stringify(blueprint)),version);
   if(residential){
