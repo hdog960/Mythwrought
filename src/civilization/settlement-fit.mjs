@@ -16,3 +16,7 @@ export function requireFittedConstruction(result) {
   if (result.layoutConstraint) throw new SettlementLayoutRefusal(result.reason, result.sectionKey, result.pack3Budget);
   throw Error(result.reason);
 }
+
+/** Name, on each construction row, the native block this same transaction verified and removed from that cell. */
+export const withVerifiedClearance = (rows, cleared) => cleared?.size ? rows.map(row => cleared.has(row.at.join(',')) ?
+  { ...row, cleared: cleared.get(row.at.join(',')) } : row) : rows;

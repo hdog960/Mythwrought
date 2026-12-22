@@ -1,0 +1,49 @@
+{
+  "schema": "mythwrought.prestige-site-bank.v1",
+  "candidate": "r1:house:snow:small:012",
+  "state": "two-independent-pairs",
+  "chosen": [
+    {
+      "site": "civ:surface-v1:1775983142:-3:3",
+      "seed": 1775983142,
+      "region": [
+        -3,
+        3
+      ],
+      "open": 0,
+      "level": 0,
+      "bearingReads": 0,
+      "ms": 5855,
+      "state": "reused-pair"
+    },
+    {
+      "site": "civ:surface-v1:1417612859:2:3",
+      "seed": 1417612859,
+      "region": [
+        2,
+        3
+      ],
+      "open": 2908,
+      "level": 872,
+      "bearingReads": 135,
+      "ms": 36277,
+      "state": "new-pair"
+    }
+  ],
+  "attempts": [
+    {
+      "site": "civ:surface-v1:1518278573:-1:3",
+      "seed": 1518278573,
+      "state": "already-tried"
+    },
+    {
+      "site": "civ:surface-v1:1417612859:4:0",
+      "seed": 1417612859,
+      "state": "already-tried"
+    }
+  ],
+  "skippedAsDependent": [
+    "civ:surface-v1:1417612859:1:3"
+  ],
+  "grantsAuthority": false
+}

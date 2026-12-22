@@ -340,7 +340,7 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     overlays.delete(k);
     return true;
   }
-  function normalize(record,allowAuthoredRoofs){
+  function normalize(record,allowAuthoredRoofs,allowCleared){
     if(!record||typeof record!=='object')throw new TypeError('Invalid physical placement');
     const at=[...coord(record.at)],symbol=record.asset;
     if(!PACK3_BUILDER_SYMBOLS.includes(symbol))throw new RangeError('Unregistered Pack 3 symbol');
@@ -348,24 +348,33 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     const asset=resolveAsset(symbol,record.orientation??'north',authored);
     if(record.authoredRoof!==undefined&&(!authored||asset.kind!=='roof-surface'))
       throw new RangeError('Invalid authored Pack 3 roof orientation record');
+    const {cleared}=record;
+    if(cleared!==undefined&&(allowCleared!==true||!Number.isSafeInteger(cleared)||cleared===BLOCK.AIR))
+      throw new RangeError('Invalid cleared terrain record');
     return Object.freeze({at:Object.freeze(at),asset:symbol,id:asset.blockId,yaw:asset.yaw,
-      ...(authored&&{authoredRoof:true})});
+      ...(authored&&{authoredRoof:true}),...(cleared!==undefined&&{cleared})});
+  }
+  // Any saved edit refuses construction, except where the record names the native block that a verified clearance removed
+  // from this exact cell. The edit must be AIR and the unedited world must still generate that block here. AIR alone is no proof.
+  function editRefuses({at,cleared},k){
+    if(cleared===undefined)return world.edits.has(k);
+    return world.edits.get(k)!==BLOCK.AIR||(world.base??world).naturalAndLandmarkBlock?.(...at)!==cleared;
   }
   function available(entry,temporary){
     const k=key(entry.at);
-    if((overlays.has(k)&&!temporary?.has(k))||world.edits.has(k)||
+    if((overlays.has(k)&&!temporary?.has(k))||editRefuses(entry,k)||
        world.ownsForgottenDepthsConstructionCell?.(...entry.at)||
        world.manual14Layer?.get?.(entry.at)||world.pack5Layer?.cell?.(entry.at)||
        world.get(...entry.at)!==BLOCK.AIR)
       throw new Error('Occupied or player-edited voxel cannot be replaced');
   }
-  function placeMany(records,{playerBody=null,allowAuthoredRoofs=false}={}){
+  function placeMany(records,{playerBody=null,allowAuthoredRoofs=false,allowCleared=false}={}){
     if(!Array.isArray(records)||!records.length||records.length>maxCells)
       throw new RangeError('Invalid construction placements');
     if(overlays.size+records.length>maxCells)throw new RangeError('Construction overlay full');
     const planned=new Map();
     for(const raw of records){
-      const e=normalize(raw,allowAuthoredRoofs),k=key(e.at);
+      const e=normalize(raw,allowAuthoredRoofs,allowCleared),k=key(e.at);
       if(planned.has(k))throw new Error('Duplicate construction cell');
       available(e,planned);
       planned.set(k,e);
@@ -528,7 +537,8 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
   }
   function serialize(){
     const doc={format:PACK3_RUNTIME_FORMAT,seed:world.seed,worldId,
-      entries:entries().map(e=>({at:e.at,asset:e.asset,orientation:e.yaw,...(e.authoredRoof&&{authoredRoof:true})}))};
+      entries:entries().map(e=>({at:e.at,asset:e.asset,orientation:e.yaw,...(e.authoredRoof&&{authoredRoof:true}),
+        ...(e.cleared!==undefined&&{cleared:e.cleared})}))};
     const raw=JSON.stringify(doc);
     if(raw.length>400000)throw new RangeError('Pack 3 overlay exceeds storage limit');
     return raw; // This is NOT the game's schema-1 save.
@@ -541,7 +551,7 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
       throw new Error('Foreign or invalid physical overlay');
     if(overlays.size)throw new Error('Restore requires a fresh, empty overlay');
     if(doc.entries.length===0)return 0;
-    return placeMany(doc.entries,{allowAuthoredRoofs:true});
+    return placeMany(doc.entries,{allowAuthoredRoofs:true,allowCleared:true});
   }
   return Object.freeze({
     format:PACK3_RUNTIME_FORMAT,liveGameRegistered:false,

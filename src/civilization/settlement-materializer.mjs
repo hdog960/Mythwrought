@@ -472,7 +472,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
   const detachedDrafts = new WeakMap();
   // Only stage() passes its exact original six banks. Throwing here or
   // anywhere in mounting, saving or paving discards the private draft.
-  function removeGrove(candidateWorld, cells, treeBefore, foundation, preparedAir) {
+  function removeGrove(candidateWorld, cells, treeBefore, foundation, preparedAir, cleared) {
     const detachedBefore = detachedDrafts.get(candidateWorld);
     if (!detachedBefore || JSON.stringify(detachedBefore) !== treeBefore)
       throw new SettlementLayoutRefusal('Different grove before-image');
@@ -483,6 +483,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
           !candidateWorld.set(x,y,z,BLOCK.AIR) || candidateWorld.edits.get(key) !== BLOCK.AIR ||
           candidateWorld.get(x,y,z) !== BLOCK.AIR)
         throw new SettlementLayoutRefusal('Grove removal refused');
+      cleared.set(key, id);
       if (foundation.some(row => row.x === x && row.z === z && row.fromY <= y && row.toYExclusive > y))
         preparedAir.add(key);
     }
@@ -495,6 +496,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
       throw Error('Settlement materializer requires a matching draft world');
     requireOverlayCapacity(layers, additions);
     let preparedFoundationAir;
+    const cleared = new Map();
     if (hillside) {
       if (!matchesHillsideGroveScope(hillside,site,detachedDrafts.has(candidateWorld) &&
           positioned.length === 1 && !priorSave))
@@ -515,7 +517,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
         if(candidateWorld.edits.size!==size+cells.length)throw new SettlementLayoutRefusal("Unexpected cave bearing edits");
       }
       if (prepared.grove) {
-        removeGrove(candidateWorld, prepared.grove.cells, prepared.treeBefore, hillside.plan.foundation, preparedFoundationAir);
+        removeGrove(candidateWorld, prepared.grove.cells, prepared.treeBefore, hillside.plan.foundation, preparedFoundationAir, cleared);
       }
     } else {
       // Prove the same whole trees again on the untouched draft, before any preparation changes a neighbor.
@@ -525,13 +527,13 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
         throw new SettlementLayoutRefusal('Grove removal source changed: ' + (proof.reason ?? 'record'));
       preparedFoundationAir = applyPreparedSettlementTerrain(candidateWorld, site, terrainCandidates,
         layers.pack3 === null ? { knownEmptyOwners: ['pack3'] } : undefined);
-      if (trees) removeGrove(candidateWorld, proof.record.cells, trees.before, [], new Set());
+      if (trees) removeGrove(candidateWorld, proof.record.cells, trees.before, [], new Set(), cleared);
     }
-    if (mixedOwners) placeHouses(candidateWorld, layers, positioned.filter(plot => plot.overlay), preparedFoundationAir);
+    if (mixedOwners) placeHouses(candidateWorld, layers, positioned.filter(plot => plot.overlay), preparedFoundationAir, cleared);
     const mounted = positioned.map(plot => {
-      if (!plot.overlay) return { ...plot, ...placeVillageTrade(candidateWorld, layers, plot.blueprint, plot.candidate, plot.orient) };
+      if (!plot.overlay) return { ...plot, ...placeVillageTrade(candidateWorld, layers, plot.blueprint, plot.candidate, plot.orient, cleared) };
       if (!mixedOwners) placeHouse(candidateWorld, layers, plot.overlay, plot.plan, plot.at, plot.approachFill,
-        { writePack5: plot.writePack5, preparedFoundationAir });
+        { writePack5: plot.writePack5, preparedFoundationAir, cleared });
       return plot;
     });
     layers.validateUpperFurnishings();

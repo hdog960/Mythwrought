@@ -1,0 +1,6 @@
+Verified tree clearance and independent site dispatch
+- Exact original snow house 012, previously refused when a same-transaction whole natural tree removal left an AIR edit in an authored roof cell. The receiver now binds the native original block identity and actual cleared cell; other edits and unproven AIR are refused.
+- Three focused tests pass; 62/64 broader Pack 3 controls pass. Both failures reproduce unchanged on the pre-patch Whitehook baseline: the historical 4096 expectation versus authorized 40960 cell cap, and the unchanged 400000-character overlay storage cap at the cohort capacity. No capacity changes here.
+- Authentic Pinewick installed walk, all 16 render owners, normal Save and independent stopped-origin cold reload passed in 73.712 seconds; evidence captured on the isolated b064 plus roof patch build, not this publication seal.
+- The developer-only site bank reused Pinewick and independently mounted/paved a second real snow village at seed 1417612859 region [2,3] in 36.277 seconds; two already-failed sites skipped. This is native placement evidence, not a catalog grant. No catalog change.
+- Independent bank-selected site's installed gameplay, normal Save and stopped-origin cold reload also passed in 71.707 seconds; not yet an admitted building.

@@ -3,7 +3,7 @@ import { resolveAuthoredPack3Asset } from '../builder-assets/pack3.mjs';
 import { biome130Block } from '../biome130-registry.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { readOriginalButcherFixtures, readOriginalMarketFixtures, readPreparedInactiveTheaterFixtures } from './original-trade-shop-fixtures.mjs';
-import { requireFittedConstruction } from './settlement-fit.mjs';
+import { requireFittedConstruction, withVerifiedClearance } from './settlement-fit.mjs';
 
 const liveIds = { 'live:stone': BLOCK.STONE, 'live:wood': BLOCK.WOOD };
 const templeAltarVariants = Object.freeze({ 'ceremonial-stone-altar': 'runesworn-stone-altar',
@@ -71,7 +71,7 @@ export function orientedTradeShape(material, orientation, turns, variant) {
 }
 
 // Adapt the pinned Builder trade fixture to the receiving native save owners.
-export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpperTradeCell }, blueprint, candidate, orient) {
+export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpperTradeCell }, blueprint, candidate, orient, cleared) {
   const { plan, approachFill } = candidate;
   for (const { x, z, fromY, toYExclusive } of [...plan.foundation, ...approachFill]) for (let y = fromY; y < toYExclusive; y++) {
     requirePlacement(world.get(x, y, z) === BLOCK.AIR, 'Service foundation is occupied');
@@ -121,7 +121,7 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
   }
   if (roofs.length) {
     requirePlacement(pack3, 'Trade roof requires its Pack 3 construction owner');
-    requireFittedConstruction(pack3.placeMany(roofs, { allowAuthoredRoofs: roofs.some(row => row.authoredRoof) }));
+    requireFittedConstruction(pack3.placeMany(withVerifiedClearance(roofs, cleared), { allowAuthoredRoofs: roofs.some(row => row.authoredRoof), allowCleared: Boolean(cleared?.size) }));
   }
   requireFittedConstruction(manual14.placeMany(artisans));
   for (const { at, material, orientation, variant } of furnishings) {

@@ -8,7 +8,7 @@ import { PACK5_FIRED_BRICK } from '../pack5-integration/construction-layer.mjs';
 import { BLOCK, CHUNK_SIZE, chunkCoord, worldKey } from '../voxel.mjs';
 import { physicalCellY, runtimeSectionForY } from '../world-height.mjs';
 import { isOriginalInstitutionBlueprint, originalInstitutionPlacement } from './original-institution.mjs';
-import { requireFittedConstruction, SettlementLayoutRefusal } from './settlement-fit.mjs';
+import { requireFittedConstruction, SettlementLayoutRefusal, withVerifiedClearance } from './settlement-fit.mjs';
 
 const liveIds = { 'live:stone': BLOCK.STONE, 'live:wood': BLOCK.WOOD, 'live:crystal': BLOCK.CRYSTAL,
   'live:dirt': BLOCK.DIRT, 'live:deepstone': BLOCK.DEEPSTONE,
@@ -135,11 +135,11 @@ export function createHearthRoofScreen(catalog, buildHearthsDoorSuccessor, { all
   });
 }
 
-export function placeHouse(world, layers, overlay, plan, at, approachFill, { writePack5 = true, preparedFoundationAir } = {}) {
-  placeHouses(world, layers, [{ overlay, plan, at, approachFill, writePack5 }], preparedFoundationAir);
+export function placeHouse(world, layers, overlay, plan, at, approachFill, { writePack5 = true, preparedFoundationAir, cleared } = {}) {
+  placeHouses(world, layers, [{ overlay, plan, at, approachFill, writePack5 }], preparedFoundationAir, cleared);
 }
 
-export function placeHouses(world, { manual14, pack5, pack3, registerRoofPlacements }, plots, preparedFoundationAir) {
+export function placeHouses(world, { manual14, pack5, pack3, registerRoofPlacements }, plots, preparedFoundationAir, cleared) {
   // A layout can combine individually supported originals and still exhaust the seed overlay.
   let roofCells = 0;
   for (const { overlay } of plots) for (const { asset } of overlay.staticPlacements) {
@@ -157,7 +157,7 @@ export function placeHouses(world, { manual14, pack5, pack3, registerRoofPlaceme
   for (const { overlay, plan, at, approachFill = [] } of plots)
     placeHearthShell(world, overlay, plan, at, approachFill, manualRows, roofRows, furnishingRows, preparedFoundationAir);
   if (roofRows.length) {
-    requireFittedConstruction(pack3.placeMany(roofRows, { allowAuthoredRoofs: true }));
+    requireFittedConstruction(pack3.placeMany(withVerifiedClearance(roofRows, cleared), { allowAuthoredRoofs: true, allowCleared: Boolean(cleared) }));
     registerRoofPlacements?.(roofRows);
   }
   function placeFurnishing({ asset, position, orientation, variant }) {

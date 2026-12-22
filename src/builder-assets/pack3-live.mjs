@@ -106,12 +106,12 @@ export function createPack3LiveBridge(world,storage,{worldId='seed-'+world?.seed
   }
   // A verified settlement draft owns the same native overlay key and
   // previous-good copy as the normal single-block builder.
-  function placeMany(records,{allowAuthoredRoofs=false}={}){
+  function placeMany(records,{allowAuthoredRoofs=false,allowCleared=false}={}){
     if(blocked)return {ok:false,reason:blocked};
     let prior,added=0;
     try{
       prior=readPrimary();
-      added=runtime.placeMany(records,{allowAuthoredRoofs});
+      added=runtime.placeMany(records,{allowAuthoredRoofs,allowCleared});
       saveChange(prior);
       return {ok:true,added};
     }catch(error){
@@ -162,7 +162,8 @@ export function createPack3LiveBridge(world,storage,{worldId='seed-'+world?.seed
         try{
           if(mode==='place')runtime.remove(cell);
           else runtime.placeMany([{at:prior.at,asset:prior.asset,orientation:prior.yaw,
-            ...(prior.authoredRoof&&{authoredRoof:true})}],{allowAuthoredRoofs:true});
+            ...(prior.authoredRoof&&{authoredRoof:true}),
+            ...(prior.cleared!==undefined&&{cleared:prior.cleared})}],{allowAuthoredRoofs:true,allowCleared:true});
 
         }catch(rollbackError){
           blocked='Pack 3 storage rollback not verified; editing disabled: '+String(rollbackError);
