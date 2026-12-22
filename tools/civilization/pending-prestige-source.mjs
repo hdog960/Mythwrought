@@ -14,6 +14,7 @@ import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hear
 import { isHearthLiveMaterial, resolveHearthCell } from '../../src/civilization/hearth-materializer.mjs';
 import { authenticatePinnedBlueprint, openPinnedBuilderSources, readPinnedHearthDoors } from './pinned-builder-sources.mjs';
 import { inspectPack5SourceAdmissibility } from './prestige-pack5-source-precheck.mjs';
+import { isTwoDoorOriginal, twoDoorContract } from './two-door-plan.mjs';
 
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const hash=value=>sha(JSON.stringify(value));
@@ -203,18 +204,20 @@ export async function openPendingPrestigeSources(builder,production) {
     }
     const portals=blueprint.portals?.filter(p=>p.from==='outside');
     const deep=!fixture && isOpenRecess(blueprint);
-    if(!Array.isArray(blueprint.placements) || !Array.isArray(blueprint.walkable) || portals?.length!==1 ||
-      portals[0].passable!==true || (portals[0].at[2]!==1&&!deep))
+    // Two authored outside doors keep both. The native constructor reads each side, or this source stays refused.
+    const paired=!fixture && isTwoDoorOriginal(blueprint) ? await twoDoorContract(blueprint,sourceVersion,load).catch(e=>e) : null;
+    if(paired instanceof Error || !paired && (!Array.isArray(blueprint.placements) || !Array.isArray(blueprint.walkable) || portals?.length!==1 ||
+      portals[0].passable!==true || (portals[0].at[2]!==1&&!deep)))
       return {report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,state:'refused',
-        reason:'requires-different-entrance-receiver',outside:portals?.map(p=>p.at)??[]}};
+        reason:'requires-different-entrance-receiver',...(paired&&{detail:paired.message.slice(0,200)}),outside:portals?.map(p=>p.at)??[]}};
     const contacts=blueprint.placements.filter(p=>p.role==='foundation').length;
     check(contacts>0,'no-authored-footing');
     // Same non-fixture standard entrance constructor and limits as qualify-residential-building-family.
     // This derivation is only a geometry candidate. It never substitutes for an intrinsic receipt.
     const turns=fixture ? fixture.testedSite.turns : 0;
-    const placement=deep ? openRecessPlacement(blueprint,sourceVersion,createPlacementContract) :
+    const placement=paired ?? (deep ? openRecessPlacement(blueprint,sourceVersion,createPlacementContract) :
       createHearthFixtureContract(blueprint,{sourceVersion,turns,
-      maxFoundationCells:fixture ? fixture.placement.maxFoundationCells : contacts*4});
+      maxFoundationCells:fixture ? fixture.placement.maxFoundationCells : contacts*4}));
     assert.deepEqual(placement.dimensions,original.dimensions);
     let witness=null;
     if(fixture){
@@ -232,7 +235,8 @@ export async function openPendingPrestigeSources(builder,production) {
     const contractSha256=hash(placement);
     const report={...subject,sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,category,biome,size,
       eligibleClasses,ordinaryClasses,contractSha256,turns,contacts,dimensions:placement.dimensions,
-      entrance:placement.entrances[0],basis:fixture?'frozen-fixture':deep?'open-recess-intrinsic':'standard-intrinsic-constructor',witness};
+      entrance:placement.entrances[0],...(paired&&{entrances:placement.entrances,receiver:'--pending-intrinsic'}),
+      basis:fixture?'frozen-fixture':paired?'two-door-intrinsic':deep?'open-recess-intrinsic':'standard-intrinsic-constructor',witness};
     let mounted;
     try {
       const doors=original.pairedDoorOverlay?await readPinnedHearthDoors(original,blueprint,load,overlays):undefined;

@@ -16,6 +16,7 @@ Use a UTF-8 JSON object with schema `prestige-sealed-review-v1`. Set `directory`
 * A single site requires an independent Alpha policy. Optional `policy` is its artifact digest for cross-checking only. If absent, obtain owner review and reassemble with the reviewed reference before readback. The normal owner must still call openAlphaSingleSiteIntakePolicy and use the guarded writer.
 * With two sites the scopes, plans, placement/paving stages and browser sessions must be distinct. A changed launcher still refuses. The CLI accepts only a current installed seal.
 * This first path handles Village first-road residences and passive public buildings at turn zero, or at the one quarter turn that their contract and native run both prove. A turned run must also record its orientation, which is checked against the contract. Keep jobs, retained-road proofs, and house template/bed registration on their own paths. A residential fixture proposal never creates a housing role.
+* An original with two authored doors has `ordinary` site receipts with no Prestige digest. Both doors, both lanes, the rooms between them and the whole road must be on the installed walk, and `artifacts` also holds the second door's view. It always needs two independent sites. The one-site policy requires a single entrance.
 * Append `--existing` only to audit an already published row. Drift is reported, never reused as a fresh seal. This mode outputs no receiving or readback proposal. It cannot add an admission.
 
 ## Detached owner handback

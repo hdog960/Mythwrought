@@ -63,6 +63,18 @@ node tools/civilization/prepare-initial-prestige.mjs $request $requestSha $newDi
 
 Use a clean pinned Builder checkout and a current report from `qualify-original-building-families.mjs` with `--selected-hearth-services --pending`. The tool rederives the placement from the original foundations and validates the intrinsic dependency closure. It gives only the detached planner a single candidate. The historical settlement, stage, staff, and permissions are excluded. Omitting this option leaves the existing bounded-catalog path in place.
 
+### Two authored outside doors
+
+A worker-free greenhouse whose source names two outside doors uses the same command. The contract comes from the native constructor and keeps both doors, each on its own side. A doorway may stand behind its own grounded porch. `prepare-initial-prestige.mjs` then leaves the one-door receiver and the hill preview alone and uses the ordinary plot owner, which already gives every door its own lane. It scores the whole window by earthwork, plans the most level lot again from its exact ground, and requires a street at the first door, one stock road from there to the second, and the stock player walk through both doors and the rooms between them on the reopened village. `pair.json` carries a typed `mythwrought.two-door-village.v1` plan. A lot whose second door has no dry, unreserved way round is refused.
+
+Launch it with an empty interior list and the pinned native report:
+
+```powershell
+node tests/civ-prestige-initial-road-browser.mjs $pair $pairSha $originalJsonOrGz $seal $newOutput '[]' --pending-two-doors $builder $report $reportSha
+```
+
+Use `-` as the output for the read-only preflight. The installed run walks the whole circuit in both directions and also saves `second.png`, the view of the second door. `twoDoorSiteReceipt` in `two-door-plan.mjs` writes the unsigned site receipt from that pair and report.
+
 ## Verify installed access
 
 Use Playwright and Chromium in a disposable local environment. Supply the current generated cache manifest SHA-256. The UI test serves only verified assets on ephemeral loopback, opens the exact pair via the isolated placement journal, and uses an initial test camera at the road. All measured travel uses stock player input. A worker or sale needs its own corresponding gameplay proof. This passive test cannot establish those functions.

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 import { consecutiveVillageRoadStages, openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
+import { checkTwoDoorGround, readTwoDoorPlan, twoDoorPlanKind } from './two-door-plan.mjs';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
@@ -29,15 +30,24 @@ export function inspectPrestigeCandidatePair(bytes, expectedSha256, source) {
   const pins = { placementSha256: sha(placement), pavingSha256: sha(paving) };
   if (Object.hasOwn(pair, 'planBytes')) {
     const plan = JSON.parse(planBytes);
-    assert.equal(plan.kind, 'mythwrought.settlement-prestige.v1');
+    const twoDoor = plan.kind === twoDoorPlanKind;
+    if (!twoDoor) assert.equal(plan.kind, 'mythwrought.settlement-prestige.v1');
     assert.deepEqual(pair.scope, plan.scope);
     assert.deepEqual(plan.original, { canonicalId, sourceVersion });
     assert.deepEqual(plan.pose, { origin: plot.origin, turns: plot.turns });
     assert.equal(P.plots.length, 1);
     assert.equal(plan.beforeSha256, sha(JSON.stringify(P.before)));
     assert.deepEqual(plan.road?.cells, R.road);
-    pins.prestigePlanSha256 = sha(planBytes);
-    pins.prestigeBeforeSha256 = plan.beforeSha256;
+    if (twoDoor) {
+      // An ordinary lot carries no Prestige digest. Both doors, lanes and roads must meet the exact pending contract.
+      readTwoDoorPlan(plan, source.placement);
+      checkTwoDoorGround(plan, P.staged);
+      pins.twoDoorPlanSha256 = sha(planBytes);
+      pins.baselineSha256 = plan.beforeSha256;
+    } else {
+      pins.prestigePlanSha256 = sha(planBytes);
+      pins.prestigeBeforeSha256 = plan.beforeSha256;
+    }
   } else assert(!Object.hasOwn(pair, 'proposal'), 'missing-typed-plan');
   return { state: 'cohort-match-only', scope, plot, ...pins, provesSite: false };
 }

@@ -22,6 +22,7 @@ import { pins } from '../../assets/civilization/ordinary-desert-production/catal
 import {createPrestigeLotBudget,LOT_DEADLINE_MS} from './prestige-lot-budget.mjs';
 import {openNativeUpperReview} from '../../src/civilization/reviewed-settlement-upper-allowance.mjs';
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
+import { isTwoDoorOriginal, twoDoorContract } from './two-door-plan.mjs';
 
 const start = performance.now();
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -204,7 +205,7 @@ async function pendingSource(subject=source) {
   const foundations=blueprint.placements.filter(p=>p.role==='foundation').map(({at:[x,,z]})=>[x,z]);
   // The legacy fixture constructor asserts z=1. Bind a deeper open doorway to its
   // independently qualified placement and derive every physical field anew.
-  const northPlacement = deep ? openRecessPlacement(blueprint,version,createPlacementContract) : recessed ? createPlacementContract({canonicalId:id,sourceVersion:version,
+  const northPlacement = direct && isTwoDoorOriginal(blueprint) ? await twoDoorContract(blueprint,version,load) : deep ? openRecessPlacement(blueprint,version,createPlacementContract) : recessed ? createPlacementContract({canonicalId:id,sourceVersion:version,
     dimensions:[width,height,depth],foundations,orientations:[0],surfaceKinds:[site.biome==="enchanted-forest"?"enchanted":site.biome],
     entrances:[{at:portals[0].at,facing:'north',road:true}],setbacks:1,
     maxFoundationDepth:4,maxFoundationCells:foundations.length*4,maxSurfaceRise:4}) :

@@ -38,7 +38,7 @@ import { traceOriginalHearthRoutes } from './original-hearth-routes.mjs';
 import { verifyAuthoredHearthWorkday, verifyAuthoredInnReception } from './original-service-workday.mjs';
 import { verifyOriginalStableShelter } from './original-stable-shelter.mjs';
 import { walkResidentRoute } from './resident-route-traversal.mjs';
-import { verifyMountedHearthAccess } from './mounted-hearth-access.mjs';
+import { walkHouse } from './mounted-hearth-access.mjs';
 import { authenticatePinnedBlueprint } from './pinned-builder-sources.mjs';
 
 const sha = value => createHash('sha256').update(value).digest('hex');
@@ -109,7 +109,25 @@ function openPortalPlacement(blueprint, sourceVersion, turns, createPlacementCon
       }
       return true;
     };
-    const facings = Object.entries(facingSteps).filter(([, step]) => clearance(step));
+    // The same opening can stand behind its own authored porch. This is read only where no bare opening faces out, so no
+    // other original changes. The porch is grounded, open and outside every room. Beyond it nothing is authored.
+    const porch = ([dx, dz]) => {
+      const holds = ({ min, max }, at) => at.every((value, axis) => value >= min[axis] && value < max[axis]);
+      const inward = [x - dx, y, z - dz];
+      if (!holds(room, inward) || !walk.has(inward.join(','))) return false;
+      const open = (px, pz) => !occupied.has([px, y, pz].join(',')) && !occupied.has([px, y + 1, pz].join(','));
+      const grounded = (px, pz) => blueprint.placements.some(cell => cell.at[0] === px && cell.at[1] === y - 1 && cell.at[2] === pz &&
+        ['floor', 'foundation'].includes(cell.role) && cell.occupancy?.kind === 'full-cell');
+      let px = x + dx, pz = z + dz, cells = 0;
+      for (; inside(px, pz) && walk.has([px, y, pz].join(',')); px += dx, pz += dz, cells++)
+        if (!open(px, pz) || !grounded(px, pz) || blueprint.rooms.some(other => holds(other, [px, y, pz]))) return false;
+      for (; inside(px, pz); px += dx, pz += dz)
+        if (!open(px, pz) || occupied.has([px, y - 1, pz].join(',')) || walk.has([px, y, pz].join(','))) return false;
+      return cells > 0;
+    };
+    let facings = Object.entries(facingSteps).filter(([, step]) => clearance(step));
+    if (!facings.length && opening === 'two-high-physical-opening')
+      facings = Object.entries(facingSteps).filter(([, step]) => porch(step));
     assert.equal(facings.length, 1, 'Cannot uniquely face the original exterior portal at ' + at.join(','));
     return { at, facing: facings[0][0], road: true };
   });
@@ -366,7 +384,8 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
         const { at: [ex, , ez], facing } = entrance;
         const [dx, dz] = facingSteps[facing];
         const approach = [2, 3, 4, 5, 6].map(length => [ex + dx * length, origin[1], ez + dz * length]);
-        return verifyMountedHearthAccess(cold, overlay, { ...plan, entrances: [entrance] }, approach, doorSource.hearthsDoorCrossing);
+        // Same stock transform as the whole plan above. A second door may stand on another side of the original.
+        return walkHouse(cold, { overlay, plan: { ...plan, entrances: [entrance] }, approach, ...positions }, doorSource.hearthsDoorCrossing);
       });
       const [{ walkableCellsChecked, doorPairsChecked }] = verifiedEntrances;
       result.nativeAccess = { walkableCellsChecked, doorPairsChecked,

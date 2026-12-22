@@ -17,7 +17,8 @@ import {inspectSavedVillageStage} from '../tools/civilization/village-plot-repla
 import {recoverScopedSettlementFixture} from './helpers/civ-reviewed-offline-stage.mjs';
 import {startColdCustody,retireSavedTab} from './helpers/civ-prestige-cold-custody.mjs';
 import {walkStockStopBatch,aimStockVoxel} from './helpers/aetherwilds-stock-walk.mjs';
-import {checkTurnedStage,orientPrestigeOriginal,viewLighthouseSignal} from '../tools/civilization/prestige-pose.mjs';
+import {checkTurnedStage,orientPrestigeOriginal,orientTwoDoorOriginal,viewLighthouseSignal} from '../tools/civilization/prestige-pose.mjs';
+import {checkTwoDoorGround,circuitCovers,openPendingTwoDoor,readTwoDoorPlan,twoDoorCircuit,twoDoorPlanKind,walkTwoDoors} from '../tools/civilization/two-door-plan.mjs';
 
 const args=process.argv.slice(2);
 let compatibility;
@@ -26,8 +27,9 @@ if(args.at(-4)==='--site-compatibility') {
   compatibility={builder,specPath,specSha256};
 }
 const [file,pairPin,sourceFile,manifestPin,out,extraStops='[]',mode,builder,intrinsic,intrinsicPin,...unknown]=args;
-const beaconMode=mode==='--lighthouse', functionalMode=mode==='--functional-lighthouse', turnedHouseMode=mode==='--pending-turned-house';
-assert(mode===undefined || ((beaconMode||functionalMode||turnedHouseMode) && builder && intrinsic && /^[a-f0-9]{64}$/.test(intrinsicPin)),
+const beaconMode=mode==='--lighthouse', functionalMode=mode==='--functional-lighthouse', turnedHouseMode=mode==='--pending-turned-house',
+  twoDoorMode=mode==='--pending-two-doors';
+assert(mode===undefined || ((beaconMode||functionalMode||turnedHouseMode||twoDoorMode) && builder && intrinsic && /^[a-f0-9]{64}$/.test(intrinsicPin)),
   'A source-bound launcher mode requires BUILDER REPORT REPORT_SHA256 after ground stops. Use output - for read-only preflight.');
 assert.ok(out && !unknown.length,'PAIR PAIR_SHA256 ORIGINAL_JSON_OR_GZ MANIFEST_SHA256 FRESH_OUTPUT [INTERIOR_STOPS]');
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -39,7 +41,7 @@ const {scope,placement,paving,planBytes}=JSON.parse(bytes);
 const {assets}=JSON.parse(manifest), plan=JSON.parse(planBytes);
 assert.deepEqual(await buildStageCacheManifest(process.cwd()),JSON.parse(manifest));
 const release=(await readFile('sw-m5.js','utf8')).match(/const ASSET_RELEASE='([^']+)'/)[1];
-assert.equal(plan.kind,'mythwrought.settlement-prestige.v1');
+assert.equal(plan.kind,twoDoorMode ? twoDoorPlanKind : 'mythwrought.settlement-prestige.v1');
 assert.deepEqual(scope,plan.scope);
 assert.ok(consecutiveVillageRoadStages(placement,paving,scope));
 const P=openVillagePlacementStage(placement,scope).stage,R=openVillagePlacementStage(paving,scope).stage;
@@ -67,7 +69,7 @@ const identity=describeProceduralSettlement({id:scope.site,biome:original.biome,
 assert.ok(identity);
 // Pending light towers and quarter-turned houses bring their own pinned native evidence.
 // Stock originals still require their exact catalog contract, and a functional signal still requires its existing role approval.
-const production=beaconMode||functionalMode||plan.pose.turns!==0 ? await (async()=>{
+const production=beaconMode||functionalMode||twoDoorMode||plan.pose.turns!==0 ? await (async()=>{
   const {openOrdinaryDesertProduction}=await import('../src/civilization/ordinary-desert-production.mjs');
   return openOrdinaryDesertProduction({assets:new URL('http://localhost/'),
     fetcher:async path=>new Response(await readFile(new URL('../assets/civilization/'+new URL(path).pathname.slice(1),import.meta.url)))});
@@ -106,10 +108,13 @@ if(turnedHouseMode){
   pendingHouse={contract:variant.placement,mounted:buildReviewedHearthOverlay(blueprint,version,
     {fixtureOverlays:{[original.id]:{sourceVersion:version,overrides:variant.fixtureOverrides}}},buildHearthsDoorSuccessor)};
 }
-const contract=pendingHouse?.contract??(lighthouse?.catalog??production?.catalog)?.get(original.id)?.placement;
-const {globalAt,pointAt,threshold,lip,facesDoor,orientation}=orientPrestigeOriginal(original,P.plots[0],contract);
+// Two authored doors keep both. The pinned source and native report name them, and the typed plan must reach each one.
+const twoDoor=twoDoorMode ? await openPendingTwoDoor({root:process.cwd(),production,builder,original,source:plan.original,intrinsic,intrinsicPin}) : undefined;
+if(twoDoor){readTwoDoorPlan(plan,twoDoor.contract);checkTwoDoorGround(plan,P.staged);}
+const contract=pendingHouse?.contract??twoDoor?.contract??(lighthouse?.catalog??production?.catalog)?.get(original.id)?.placement;
+const {globalAt,pointAt,threshold,lip,facesDoor,orientation}=(twoDoor?orientTwoDoorOriginal:orientPrestigeOriginal)(original,P.plots[0],contract);
 if(production){
-  const mounted=pendingHouse?.mounted??lighthouse?.mounted??production.buildHearthsDoorSuccessor(original);
+  const mounted=pendingHouse?.mounted??twoDoor?.mounted??lighthouse?.mounted??production.buildHearthsDoorSuccessor(original);
   for(const image of [P.staged,R.staged])checkTurnedStage(image,mounted,globalAt,plan.pose.turns);
 }
 const features=original.placements.filter(p=>p.purpose && (p.operational===false ||
@@ -152,12 +157,18 @@ if(functionalMode) {
 const display=features.find(f=>f.purpose==='winter-root-display-no-harvest');
 if(original.id==='r1:greenhouse:snow:small:001')
   assert.deepEqual(features.map(f=>f.purpose),['cold-storage-bench','dry-tools-bin','empty-frost-tray','winter-root-display-no-harvest']);
-assert.equal(plan.approaches.length,1);
 const lane=plan.approaches[0];
-assert.deepEqual(lane.at(-1),plan.road.route[0]);
-assert.deepEqual([lane[0][0],lane[0][2]],lip);
-assert(plan.pose.turns===0 || facesDoor(lane.at(-1)),'The road does not leave from the authored door');
+if(!twoDoor){
+  assert.equal(plan.approaches.length,1);
+  assert.deepEqual(lane.at(-1),plan.road.route[0]);
+  assert.deepEqual([lane[0][0],lane[0][2]],lip);
+  assert(plan.pose.turns===0 || facesDoor(lane.at(-1)),'The road does not leave from the authored door');
+}
 const mounted=await inspectSavedVillageStage(paving,world=>{
+  if(twoDoor){
+    const {walks,through}=walkTwoDoors(world,plan,original,twoDoor.contract);
+    return {walk:walks[0],doors:walks,through,circuit:twoDoorCircuit(world,plan,{walks,through})};
+  }
   assert.ok(verifyPavedVillageConnections(world,[plan.road.route]).ok);
   const walk=inspectWalkableSettlementEntrance(world,{plan:{entrances:[threshold]},approaches:[lane]},threshold);
   assert.ok(walk?.forward.ok&&walk.reverse.ok);
@@ -168,9 +179,13 @@ const mounted=await inspectSavedVillageStage(paving,world=>{
   return {walk,road,...(beacon && {beacon:beacon.check(world)}),...(signal && {signal:signal.check(world)})};
 },{allowCompactPack1:true});
 const entrance=mounted.walk.course.map(({x,feet,z})=>[x+.5,feet,z+.5]);
-const route=mounted.road.concat(entrance);
+const route=twoDoor ? mounted.circuit.route : mounted.road.concat(entrance);
 const interior=JSON.parse(extraStops);
 assert.ok(Array.isArray(interior)&&interior.length<=32);
+if(twoDoor){
+  assert(!interior.length,'Two authored doors use the authored way between them. Pass [] for interior stops.');
+  assert([...plan.road.routes.flat(),...plan.approaches.flat(),...mounted.through.cells].every(at=>circuitCovers(route,at)),'The planned walk skips a door, lane or road');
+}
 for(const point of interior){
   assert.ok(point.length===3&&point.every(Number.isFinite));
   assert.ok(original.walkable.some(at=>at.every((n,i)=>n===Math.floor(point[i]))));
@@ -323,13 +338,16 @@ try{
   // Flight readiness covers the player, not every authored section in the
   // road view. Wait for the actual in-window owners, including the lower
   // walls beneath the roof. An incomplete exterior must fail with evidence.
-  const owners=new Set();
-  for(const row of original.placements){
-    const cell=physicalRegionAt(...globalAt(row.at));
-    assert(cell);
-    if(Math.abs(cell.cx-Math.floor(x/16))<=2&&Math.abs(cell.cz-Math.floor(z/16))<=2)owners.add(cell.key);
-  }
-  assert(owners.size>0);
+  const ownersNear=([x,,z])=>{
+    const owners=new Set();
+    for(const row of original.placements){
+      const cell=physicalRegionAt(...globalAt(row.at));
+      assert(cell);
+      if(Math.abs(cell.cx-Math.floor(x/16))<=2&&Math.abs(cell.cz-Math.floor(z/16))<=2)owners.add(cell.key);
+    }
+    assert(owners.size>0);
+    return owners;
+  };
   const exterior=async({keys,road,frames})=>{
     const t=window.__mythwroughtTest, d=document.querySelector('#scene').dataset;
     const start=performance.now();
@@ -350,8 +368,8 @@ try{
     }
     return {first,last,consecutive,ok:consecutive>=frames};
   };
-  async function takeExterior(name,file){
-    const input={keys:[...owners].sort(),road:route[0]};
+  async function takeExterior(name,file,at=route[0]){
+    const input={keys:[...ownersNear(at)].sort(),road:at};
     const capture=report[name+'Residency']={keys:input.keys};
     capture.before=await page.evaluate(exterior,{...input,frames:4});
     assert(capture.before.ok,JSON.stringify(capture.before.last));
@@ -364,12 +382,12 @@ try{
   // A large original can span more owners than the renderer keeps at once.
   // Observe only the existing grounded walk. Never move the player for this.
   const allKeys=[...new Set(original.placements.map(row=>physicalRegionAt(...globalAt(row.at)).key))].sort();
-  const coverage=page.evaluate(async keys=>{
+  const coverage=page.evaluate(async ({keys,limit})=>{
     const t=window.__mythwroughtTest, canvas=document.querySelector('#scene');
     const streak=new Map(), hits=new Map();
     const start=performance.now();
     let previous=-1;
-    while(performance.now()-start<205000 && hits.size<keys.length){
+    while(performance.now()-start<limit && hits.size<keys.length){
       await new Promise(requestAnimationFrame);
       const frame=Number(canvas.dataset.renderedFrames);
       if(frame===previous)continue;
@@ -385,13 +403,34 @@ try{
       }
     }
     return {keys,hits:[...hits.values()],elapsedMs:performance.now()-start};
-  },allKeys).catch(e=>({error:String(e)}));
+  },{keys:allKeys,limit:twoDoor?410000:205000}).catch(e=>({error:String(e)}));
+  // A two-door circuit is walked in the same held batches. It pauses for the inside and for the view of the second door.
+  async function walkCircuit(points,views){
+    const completed=[];
+    for(const {to,view} of [...views,{to:points.length}]){
+      while(completed.length<to){
+        const part=await walkStockStopBatch(page,points.slice(completed.length,Math.min(to,completed.length+64)),0,210000);
+        completed.push(...part.completed);
+        if(part.blocked)return {completed,blocked:part.blocked};
+      }
+      await view?.();
+    }
+    return {completed};
+  }
+  const views=twoDoor ? [{to:mounted.circuit.inside+1,view:async()=>{
+      await aimStockVoxel(page,globalAt([Math.floor(original.footprint.width/2),1,Math.floor(original.footprint.depth/2)]));
+      await page.waitForTimeout(500);
+      report.inside=sha(await page.screenshot({path:resolve(out,'inside.png')}));
+    }},{to:mounted.circuit.second+1,view:async()=>{
+      await aimStockVoxel(page,mounted.doors[1].entrance.at,1.8);
+      report.secondView=await takeExterior('second','second.png',route[mounted.circuit.second]);
+    }}] : [];
 
   for(const [key,points] of [['inward',route],['outward',route.toReversed()]]){
-    report[key]=await walkStockStopBatch(page,points,0,210000);
+    report[key]=twoDoor ? await walkCircuit(points,key==='inward'?views:[]) : await walkStockStopBatch(page,points,0,210000);
     await progress(key);
     assert.equal(report[key].completed.length,points.length,JSON.stringify(report[key].blocked));
-    if(key==='inward'){
+    if(key==='inward'&&!twoDoor){
       if(functionalMode) await page.waitForFunction(name=>document.querySelector('#lighthouseNavigationSignal')?.dataset.activated===name,identity.name,{timeout:12000});
       const bed=original.placements.find(p=>p.asset==='pack5:082');
       if(bed){

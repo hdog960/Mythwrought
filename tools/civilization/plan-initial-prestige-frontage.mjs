@@ -229,7 +229,10 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   const wet = new Map();
   let claimed;const treeClaimRecords=new Map();
   function inside(x,z) { return settlementRegionContains(regionX,regionZ,x,z) && settlementBiomeAt(x,z,seed) === site.biome; }
-  if (theater) {
+  const twoDoor = !theater && contract.entrances.length === 2;
+  if (twoDoor && (town || cityFirstRoad || nativeUpperReview || entry.category !== 'greenhouse' || contractTurn(contract) !== 0))
+    return refuse('unsupported-frontage');
+  if (theater || twoDoor) {
     // Explicit whole trees only. Their own claims are released; other trees and landmarks on the same columns stay.
     let contacts=bounds.temperateTreeContacts;
     const owner=([x,y,z])=>world.base.liveDistrictAt(x,z)?.trees?.filter(t=>
@@ -246,7 +249,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     if(contacts===undefined && site.biome==='temperate' && site.classification==='village' && !bounds.exactOrigin){
       const {theaterFootprintMask}=await import('./paired-theater-frontage.mjs');
       let pending;
-      const nomination=discoverTemperateTheaterTreeContacts({placements:theater.placements??[contract],center:site.center,radius,
+      const nomination=discoverTemperateTheaterTreeContacts({placements:theater?.placements??[contract],center:site.center,radius,
         reasonAt:index.reasonAt,districtAt:(x,z)=>world.base.liveDistrictAt(x,z),footprintMask:theaterFootprintMask,
         expired:()=>lotBudget.overallExpired(),authenticate(hits,roots){
           if(!current()||lotBudget.overallExpired())return null;
@@ -264,6 +267,11 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     if (grove && !grove.ok) return {...refuse(grove.reason),at:grove.at};
     // The survey asks once per column, so these are exact column counts by owner.
     const blockedXZ=(a,b)=>{ const why=index.reasonAt(a,b); if(why)staticClaims[why]=(staticClaims[why]??0)+1; return why!==null; };
+    if (twoDoor) {
+      const {planTwoDoorFrontage}=await import('./two-door-frontage.mjs');
+      return planTwoDoorFrontage({ground:grove?treesCleared(world,grove.has):world,world,storage,site,source,contract,blueprint,catalog,before,
+        beforeSha256,grove,contacts,buildHearthsDoorSuccessor,current:()=>current() && hash(site)===siteSha256,reservedAt,blockedXZ,bounds,metrics,lotBudget});
+    }
     return planInitialTheater({handle:pendingTheater,source,site,world,storage,before,grove,contacts,
       lotBudget,current:()=>current() && hash(site)===siteSha256,reservedAt,blockedXZ,bounds,metrics,roadBiomeAllowed:(a,b)=>index.reasonAt(a,b)==='outside-biome',roadReservedAt:(a,y,b)=>reservedTerrainAt(a,y,b,true)});
   }

@@ -5,7 +5,8 @@ import {checkCaveBearing} from './cave-bearing-repair.mjs';
 import {requirePrestigeHandback} from './prestige-site-handback.mjs';
 export {assessPrestigeHandback} from './prestige-site-handback.mjs';
 import {checkColdCustody} from '../../tests/helpers/civ-prestige-cold-custody.mjs';
-import {checkTurnedStage,orientPrestigeOriginal,selectNativeTurnProof} from './prestige-pose.mjs';
+import {checkTurnedStage,orientPrestigeOriginal,orientTwoDoorOriginal,selectNativeTurnProof} from './prestige-pose.mjs';
+import {checkTwoDoorGround,circuitCovers,readTwoDoorPlan,throughRoute,twoDoorPlanKind} from './two-door-plan.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {spawn} from 'node:child_process';
@@ -90,13 +91,19 @@ function inspectInstalledEvidence(receipt,artifact,entry,mounted,launch,seen,sto
   // The reviewed contract must allow this exact turn. prepare() also requires the native run to have proved it.
   const {turns}=s;
   assert(entry.placement.orientations.includes(turns),'site turn is not in the reviewed contract');
-  assert.equal(s.placementAuthority,'prestige');assert.equal(s.servicePath,'ordinary');
+  // A two-door lot comes from the ordinary plot owner. Its receipt says so and carries no Prestige digest.
+  const twoDoor=plan.kind===twoDoorPlanKind;
+  if(!control)assert.equal(twoDoor,entry.placement.entrances.length===2,'the plan and the contract name different doors');
+  assert.equal(s.placementAuthority,twoDoor?'ordinary':'prestige');assert.equal(s.servicePath,'ordinary');
   assert.deepEqual(scope,{site:s.site,seed:s.seed,generator:s.generator});
   assert.deepEqual(plan.scope,scope);assert.deepEqual(r.scope,scope);
   assert.deepEqual(plan.original,original);assert.deepEqual(plan.pose,{origin,turns});
-  assert.equal(s.prestigeBeforeSha256,s.baselineSha256);
-  assert.equal(sha(planBytes),s.prestigePlanSha256);assert.equal(plan.beforeSha256,s.baselineSha256);
-  assert.equal(r.planSha256,s.prestigePlanSha256);assert.equal(r.beforeSha256,s.baselineSha256);
+  if(!twoDoor){
+    assert.equal(s.prestigeBeforeSha256,s.baselineSha256);
+    assert.equal(sha(planBytes),s.prestigePlanSha256);
+  }
+  assert.equal(plan.beforeSha256,s.baselineSha256);
+  assert.equal(r.planSha256,sha(planBytes));assert.equal(r.beforeSha256,s.baselineSha256);
   assert.equal(r.pairPin,e.bearing.artifactSha256);assert.equal(r.manifestPin,s.runtimeDependenciesSha256);
   assert.equal(r.identity.biome,s.biome);assert.equal(r.identity.classification,s.classification);
   assert(consecutiveVillageRoadStages(placement,paving,scope));
@@ -107,7 +114,9 @@ function inspectInstalledEvidence(receipt,artifact,entry,mounted,launch,seen,sto
   assert.deepEqual(r.plot,a.plots[0]);assert.deepEqual(b.road,plan.road.cells);
   // Turn-zero runs recorded before the orientation field are checked exactly as before. Every other run must name the
   // authored door, its turned side, the footprint and the threshold that the contract and stock transform give here.
-  const pose=turns===0&&r.orientation===undefined ? undefined : orientPrestigeOriginal(mounted.original,a.plots[0],entry.placement);
+  const pose=twoDoor ? orientTwoDoorOriginal(mounted.original,a.plots[0],entry.placement) :
+    turns===0&&r.orientation===undefined ? undefined : orientPrestigeOriginal(mounted.original,a.plots[0],entry.placement);
+  if(twoDoor){readTwoDoorPlan(plan,entry.placement);checkTwoDoorGround(plan,a.staged);}
   if(pose)assert.deepEqual(r.orientation,{...pose.orientation,roadEndFacesDoor:pose.facesDoor(r.route[0])},'installed orientation');
   for(const stage of [a,b])checkTurnedStage(stage.staged,mounted,pose?.globalAt??(local=>local.map((n,i)=>n+origin[i])),turns);
   if(plan.caveBearing)checkCaveBearing(plan,a,b,entry.placement,s.biome);
@@ -126,6 +135,7 @@ function inspectInstalledEvidence(receipt,artifact,entry,mounted,launch,seen,sto
   const audit=JSON.parse(artifact(launch));
   let walk;
   if(audit.schema===continuationAuditSchema){
+    assert(!twoDoor,'continuation does not prove a second door');
     assert.equal(entry.role,'passive-public-access','continuation does not prove specialized role');
     assert.deepEqual(mounted.doors,[],'continuation does not prove operable doors');
     const {walk:priorWalk}=inspectInstalledContinuation(audit,r,artifact,{
@@ -139,15 +149,24 @@ function inspectInstalledEvidence(receipt,artifact,entry,mounted,launch,seen,sto
   }else walk=r.mounted.walk;
   assert(walk.forward.ok&&walk.reverse.ok);
   if(pose)assert.deepEqual({at:walk.entrance.at,facing:walk.entrance.facing},pose.threshold,'walked a different doorway');
-  const covers=([x,y,z])=>r.route.some(([a,h,b])=>Math.floor(a)===x&&Math.floor(b)===z&&Math.abs(h-y)<.18);
-  assert(plan.road.route.every(covers)&&plan.approaches.flat().every(covers)&&covers(walk.entrance.at));
+  if(twoDoor){
+    // Both doors, the authored rooms between them and the whole road, on the installed walk itself.
+    const {doors,through}=r.mounted, thresholds=pose.orientation.doors.map(d=>d.threshold);
+    assert(doors.length===2&&doors.every(w=>w.forward.ok&&w.reverse.ok)&&through.forward.ok&&through.reverse.ok);
+    assert.deepEqual(doors.map(({entrance:{at,facing}})=>({at,facing})),thresholds,'walked different doorways');
+    assert.deepEqual(through.cells,throughRoute(mounted.original,entry.placement).cells.map(pose.globalAt),'walked different rooms');
+    assert([...plan.road.routes.flat(),...plan.approaches.flat(),...through.cells].every(at=>circuitCovers(r.route,at)),'the walk skips a door, lane or road');
+  }else{
+    const covers=([x,y,z])=>r.route.some(([a,h,b])=>Math.floor(a)===x&&Math.floor(b)===z&&Math.abs(h-y)<.18);
+    assert(plan.road.route.every(covers)&&plan.approaches.flat().every(covers)&&covers(walk.entrance.at));
+  }
   for(const [trip,points] of [[r.inward,r.route],[r.outward,r.route.toReversed()]]){
     assert.deepEqual(trip.completed.map(c=>c.point),points);
     for(const {point:[x,y,z],reached:p} of trip.completed)assert(p.onGround&&p.creative===false&&p.seed===s.seed&&
       Math.abs(p.feet-y)<=.025&&Math.hypot(p.x-x,p.z-z)<=.18);
   }
-  for(const key of ['front','inside','returnView'])artifact(r[key]);
-  for(const view of [r.frontResidency,r.returnResidency])for(const [sample,min] of [[view.before,4],[view.after,1]]){
+  for(const key of ['front','inside','returnView',...(twoDoor?['secondView']:[])])artifact(r[key]);
+  for(const view of [r.frontResidency,r.returnResidency,...(twoDoor?[r.secondResidency]:[])])for(const [sample,min] of [[view.before,4],[view.after,1]]){
     assert(sample.ok&&sample.consecutive>=min&&sample.last.ready);
     for(const k of ['missing','pending','faults'])assert.deepEqual(sample.last[k],[]);
   }
@@ -365,7 +384,8 @@ export async function prepare({indexFile,indexPin,control=false,siteReviews,veri
       verifyAssertion:({check,reference})=>reference.artifactSha256===(
         ['bearing','road'].includes(check)?r.pairPin:site.evidence.gameplay.artifactSha256)}));
   }
-  for(const k of ['site','placementSha256','pavingSha256','prestigePlanSha256'])
+  if(placement.entrances.length!==1)assert.equal(spec.policy,undefined,'Two authored doors need two independent sites');
+  for(const k of ['site','placementSha256','pavingSha256',...(sites.some(s=>s.scope.placementAuthority==='prestige')?['prestigePlanSha256']:[])])
     assert.equal(new Set(sites.map(s=>s.scope[k])).size,sites.length,'repeated '+k);
   if(entry.role==='bath-attendant'){const {verifyReviewedSnowBath}=await import('./reviewed-snow-bath-job.mjs');await verifyReviewedSnowBath({entry,prefab,sites,readArtifact:artifact});}
   if(entry.role==='barn-worker'){const {verifyReviewedSnowBarn}=await import('./reviewed-snow-barn-job.mjs');await verifyReviewedSnowBarn({entry,prefab,sites,readArtifact:artifact});}

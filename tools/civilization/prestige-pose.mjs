@@ -41,6 +41,18 @@ export function orientPrestigeOriginal(original, { canonicalId, sourceVersion, o
   };
 }
 
+/** The same geometry for an original with two authored outside doors. The first door is where its street arrives. Each door is
+ *  read by the one-door rules above, and the contract must name exactly the doors that the source itself declares. */
+export function orientTwoDoorOriginal(original, plot, contract) {
+  const outside = original.portals.filter(p => p.from === 'outside');
+  assert.equal(outside.length, 2);
+  assert.deepEqual(contract?.entrances.map(({ at, road }) => ({ at, road })), outside.map(({ at }) => ({ at, road: true })), 'Different authored entrances');
+  const doors = contract.entrances.map((entrance, i) =>
+    orientPrestigeOriginal({ ...original, portals: [outside[i]] }, plot, { ...contract, entrances: [entrance] }));
+  return { ...doors[0], orientation: { ...doors[0].orientation,
+    doors: doors.map(({ threshold, orientation: { authoredEntrance } }) => ({ authoredEntrance, threshold })) } };
+}
+
 /** Every authored door and Pack 5 fixture of one mounted original, exactly where and how stock turned it, and no other door.
  *  `mounted` is the reviewed overlay of the original. A doorway it leaves open must have no door in the saved stage either. */
 export function checkTurnedStage(image, mounted, at, turns) {
