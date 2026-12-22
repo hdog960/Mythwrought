@@ -130,13 +130,15 @@ async function pendingSource() {
   assert.equal(original?.version,version);
   assert.deepEqual([entry.sourceVersion,entry.category,entry.biome,entry.size],[version,base.category,base.biome,base.size]);
   const residential=direct&&entry.category==='house'&&id.startsWith('r1:house:');
-  assert(residential||entry.category==='greenhouse'&&id.startsWith('r1:greenhouse:'));
+  const staffedBath=direct&&entry.category==='bathhouse'&&id.startsWith('r1:bathhouse:');
+  assert(residential||staffedBath||entry.category==='greenhouse'&&id.startsWith('r1:greenhouse:'));
   const evidence = await assessIntrinsicReuse({root:fileURLToPath(new URL('../../',import.meta.url)),
     builder:await builderIdentity(builder),approvedBuilderHead:frozen.builderHead,
     reportBytes:await readFile(intrinsic),reportSha256:intrinsicPin,
     request:{canonicalId:id,sourceVersion:version,placementContractSha256:contractPin,turns:0,mode:residential?'--selected-houses':'--selected-hearth-services'}});
   assert.equal(evidence.decision,'reuse',JSON.stringify(evidence.reasons));
   assert(Array.isArray(evidence.row.fixtureOverrides));
+  if(staffedBath){const {workday}=evidence.row;assert(workday?.occupation==='bath-attendant'&&workday.derivedFromOriginalRooms&&workday.verifiedMovementTicks?.every(n=>n>0)&&workday.nativeBinding?.canonicalId===id&&workday.nativeBinding.sourceVersion===version,'requires exact native bath workday');}
   const {blueprint} = await readPinnedBlueprint(frozen.inherited,original);
   assert.equal(sha(JSON.stringify(blueprint)),version);
   if(residential){
@@ -219,4 +221,5 @@ Object.assign(summary, {inputSha256:pin, beforeSha256, source, siteSha256, sourc
 await writeFile(join(output,'summary.json'), JSON.stringify(summary,null,2)+'\n', {flag:'wx'});
 console.log(JSON.stringify(summary));
 if (!result.ok) process.exitCode = 1;
+
 

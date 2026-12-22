@@ -447,7 +447,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     }
     metrics.checks++;
     const forestContacts=[...new Map(contract.foundations.map(([a,b])=>[key(x+a,z+b),forestRepairs.get(key(x+a,z+b))]).concat(lane.map(([a,,b])=>[key(a,b),forestRepairs.get(key(a,b))])).filter(([,at])=>at)).values()];
-    const forestPlan=forestContacts.length?(snowTree?planSnowTreeClearance(world,site,{probes:forestContacts,reservedAt}):planGeneratedTreeClearance(world,{probes:forestContacts,reservedAt})):null;
+    let forestPlan=forestContacts.length?(snowTree?planSnowTreeClearance(world,site,{probes:forestContacts,reservedAt}):planGeneratedTreeClearance(world,{probes:forestContacts,reservedAt})):null;
     if(forestPlan&&!forestPlan.ok){reject(forestPlan.reason);continue;}
     const caveColumns=[...new Map(contract.foundations.map(([a,b])=>[key(x+a,z+b),[x+a,z+b]]).concat(lane.map(([a,,b])=>[key(a,b),[a,b]]))).entries()].filter(([k])=>caveRepairs.has(k)).map(([,at])=>at);
     const caveFills=caveColumns.flatMap(([a,b])=>caveRepairs.get(key(a,b)).fills);
@@ -470,7 +470,21 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     const selectedColumns=new Set(contract.foundations.map(([a,b])=>key(x+a,z+b)).concat([...approach,...road.route].map(([a,,b])=>key(a,b))));
     const selectedCaveColumns=caveColumns.filter(([a,b])=>selectedColumns.has(key(a,b)));
     const pose={origin:[x,y,z],turns:0};
-    const fit=prepareHillsideReceiver({world,site,catalog,blueprint,canonicalId,pose,approach,reservedAt,deferredRoad:road,prestige:true,...(forestPlan&&{[snowTree?"snowTreeContacts":"forestTreeContacts"]:forestContacts,treeBefore:JSON.stringify(before)}),...(selectedCaveColumns.length&&{caveBearingColumns:selectedCaveColumns,caveBefore:JSON.stringify(before)})});
+    const receive=(preflight=false)=>prepareHillsideReceiver({world,site,catalog,blueprint,canonicalId,pose,approach,reservedAt,deferredRoad:road,prestige:true,preflight,...(forestPlan&&{[snowTree?"snowTreeContacts":"forestTreeContacts"]:forestContacts,treeBefore:JSON.stringify(before)}),...(selectedCaveColumns.length&&{caveBearingColumns:selectedCaveColumns,caveBefore:JSON.stringify(before)})});
+    let fit=receive();
+    // Repair exact additional source cells discovered by the real receiver,
+    // not just the canopy over sampled footing columns. Revalidate all cuts.
+    while(forestSurvey&&!fit.ok&&fit.reason==='protected-cut'&&Array.isArray(fit.at)&&
+          !lotBudget.expired(lot)&&!lotBudget.overallExpired()){
+      const at=fit.at;
+      if(forestContacts.some(p=>p.join()===at.join()))break;
+      const next=[...forestContacts,at];
+      const corrected=snowTree?planSnowTreeClearance(world,site,{probes:next,reservedAt}):planGeneratedTreeClearance(world,{probes:next,reservedAt});
+      if(!corrected.ok||!corrected.cells.some(c=>c.at.join()===at.join())){(metrics.exactCutRefusals??=[]).push({at,contacts:forestContacts.length,reason:corrected.reason,sourceAt:corrected.at,material:world.get(...at)});break;}
+      forestContacts.push(at);forestPlan=corrected;
+      metrics.exactCutRepairs=(metrics.exactCutRepairs??0)+1;
+      fit=receive();
+    }
     if(lotBudget.expired(lot)||lotBudget.overallExpired())continue;
     if(!fit.ok) {
       reject(fit.reason);

@@ -303,7 +303,7 @@ export async function prepare({indexFile,indexPin,control=false,siteReviews,veri
   const {canonicalId:id,sourceVersion:version,classes,placement}=entry;
   assert.deepEqual(classes,['village']);
   requireNewAlphaBuilding(entry);
-  assert(['residence','passive-public-access'].includes(entry.role),'use the dedicated job verifier');
+  assert(['residence','passive-public-access','bath-attendant'].includes(entry.role),'use the dedicated job verifier');
   const existing=rows.find(row=>row.canonicalId===id);
   assert.equal(Boolean(existing),control,'existing originals only in --existing mode');
   const source=JSON.parse(artifact(version));
@@ -372,6 +372,7 @@ export async function prepare({indexFile,indexPin,control=false,siteReviews,veri
   }
   for(const k of ['site','placementSha256','pavingSha256','prestigePlanSha256'])
     assert.equal(new Set(sites.map(s=>s.scope[k])).size,sites.length,'repeated '+k);
+  if(entry.role==='bath-attendant'){const {verifyReviewedSnowBath}=await import('./reviewed-snow-bath-job.mjs');await verifyReviewedSnowBath({entry,prefab,sites,readArtifact:artifact});}
   const assessment=assessOriginalProductionIntake({entry,prefab,sites,expectedScopes:sites.map(s=>s.scope)});
   const single=sites.length===1 && spec.policy ? oneSiteReferences(pin(spec.policy),prefab,sites[0],artifact):undefined;
   if(control&&sites.length===1)assert(single,'one-site historical control requires recorded policy');

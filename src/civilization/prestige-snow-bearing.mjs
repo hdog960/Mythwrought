@@ -8,12 +8,13 @@ import {generatedTreeClearanceView} from './prestige-generated-trees.mjs';
 import {readSettlementPlotBearing} from './site-discovery.mjs';
 // Read only: authentic source tree groups intersecting an actual Snow bearing
 // contact; the materializer must subsequently revalidate and apply exact roots.
-export function inspectPrestigeSnowBearing(world,site,x,z,{reservedAt}={}){
+export function inspectPrestigeSnowBearing(world,site,x,z,{reservedAt,cutAt}={}){
  if(site?.biome!=='snow'||site.classification!=='village'||world.edits.size||world.pack2Cells.size||typeof reservedAt!=='function')return {ok:false,reason:'not-pristine-snow'};
  let probe,material;for(let y=WORLD_MAX_Y;y>=0;y--){const id=world.get(x,y,z);if(id===BLOCK.AIR)continue;if([BLOCK.WOOD,G.coldNeedles,G.snowyNeedles,369,370,371,372,G.aetherBark,271,273,274,281,283,306].includes(id)){probe=[x,y,z];material=id;}break;}
+ if(cutAt){probe=cutAt;material=world.get(...cutAt);}
  if(!probe)return {ok:false,reason:'not-snow-tree'};
  const detail=[271,273,274,281,283,306,370].includes(material)?inspectSettlementSnowDetail(world,probe,material,{reservedAt}):null;
- if(detail?.ok){const cells=[{at:probe,material}],bearing=readSettlementPlotBearing(generatedTreeClearanceView(world,cells),x,z,'snow');if(bearing&&!bearing.water)return {ok:true,probe,bearing,plan:{kind:'snow-tree-bearing-v1',groups:[{source:'frostbound-detail',tx:x,tz:z,root:detail.ground,cells:[[...probe,material]]}],cells}};}
+ if(detail?.ok){const cells=[{at:probe,material}],bearing=readSettlementPlotBearing(generatedTreeClearanceView(world,cells),x,z,'snow');if(cutAt||bearing&&!bearing.water)return {ok:true,probe,bearing,plan:{kind:'snow-tree-bearing-v1',groups:[{source:'frostbound-detail',tx:x,tz:z,root:detail.ground,cells:[[...probe,material]]}],cells}};}
  const natural=new Pack2LiveWorld(world.base),bounds={minX:x-17,maxX:x+18,minZ:z-17,maxZ:z+18};
  const footprint={seed:world.seed,generator:world.base.generationProfile.generator,biome:'snow',classification:'village',site:site.id,lots:[{min:[x,z],max:[x+1,z+1],approach:[]}],roads:[]};
  try{
@@ -33,7 +34,7 @@ export function inspectPrestigeSnowBearing(world,site,x,z,{reservedAt}={}){
        for(const other of source.candidates)if(!groups.includes(other)&&other.cells.some(([a,b,c])=>cells.has(worldKey(a,b,c))))groups.push(other);
      }
      const rows=[...cells.values()],view=generatedTreeClearanceView(world,rows),bearing=readSettlementPlotBearing(view,x,z,'snow');
-     if(bearing&&!bearing.water)return {ok:true,probe,bearing,plan:{kind:'snow-tree-bearing-v1',groups,cells:rows}};
+     if(cutAt||bearing&&!bearing.water)return {ok:true,probe,bearing,plan:{kind:'snow-tree-bearing-v1',groups,cells:rows}};
      // A second tree or loose snow ornament can remain directly below the
      // first canopy. Prove that exact remaining top contact before proceeding.
      let remaining;for(let y=WORLD_MAX_Y;y>=0;y--){const id=view.get(x,y,z);if(id!==BLOCK.AIR){remaining={at:[x,y,z],id,below:view.get(x,y-1,z)};break;}}
@@ -55,7 +56,8 @@ export function planSnowTreeClearance(world,site,{probes,reservedAt,maxTrees=50,
  const groups=new Map(),cells=new Map();
  for(const at of probes){
   const key=worldKey(...at);if(cells.has(key))continue;
-  const result=inspectPrestigeSnowBearing(world,site,at[0],at[2],{reservedAt});
+  let result=inspectPrestigeSnowBearing(world,site,at[0],at[2],{reservedAt});
+  if(!result.ok||!result.probe.every((v,i)=>v===at[i]))result=inspectPrestigeSnowBearing(world,site,at[0],at[2],{reservedAt,cutAt:at});
   if(!result.ok||!result.probe.every((v,i)=>v===at[i]))return {ok:false,reason:result.reason??'changed-snow-contact',at};
   for(const group of result.plan.groups){const id=group.source+':'+group.tx+','+group.tz;const old=groups.get(id);if(old&&JSON.stringify(old)!==JSON.stringify(group))return {ok:false,reason:'changed-snow-tree-group',at};groups.set(id,group);}
   for(const cell of result.plan.cells){const id=worldKey(...cell.at),old=cells.get(id);if(old&&old.material!==cell.material)return {ok:false,reason:'conflicting-snow-tree-ownership',at:cell.at};cells.set(id,cell);}

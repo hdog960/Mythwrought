@@ -141,6 +141,12 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
         siteReviews: ports.siteReviews, verifySite: ports.verifySite });
       handbackGuards.set(row, guard);
     }
+    if(entry.role==='bath-attendant'){
+      const {verifyReviewedSnowBath}=await import('./reviewed-snow-bath-job.mjs');
+      const jobPins=await verifyReviewedSnowBath({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
+      row.staffedJobEvidenceSha256=jobPins;
+      row.functional="sha256:"+jobPins[0]+"#"+entry.canonicalId;
+    }
     if(entry.role==='residence'){
       const {reviewedResidentialCapacity}=await import('./reviewed-residential-capacity.mjs');
       row.residentCapacity=await reviewedResidentialCapacity({entry,prefab,sites,readArtifact:review.readResidentialArtifact});

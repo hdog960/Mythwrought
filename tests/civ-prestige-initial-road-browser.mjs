@@ -50,7 +50,7 @@ const original=JSON.parse(sourceFile.endsWith('.gz')?gunzipSync(raw):raw);
 assert.equal(hash(original),plan.original.sourceVersion);
 assert.equal(original.id,plan.original.canonicalId);
 assert.equal(plan.pose.turns,0);
-assert.ok(beaconMode ? original.category==='lighthouse' : ['house','greenhouse','theater'].includes(original.category));
+assert.ok(beaconMode ? original.category==='lighthouse' : ['house','greenhouse','theater','bathhouse'].includes(original.category));
 const identity=describeProceduralSettlement({id:scope.site,biome:original.biome,classification:'village'});
 assert.ok(identity);
 const portals=original.portals.filter(p=>p.from==='outside'&&p.passable===true);
