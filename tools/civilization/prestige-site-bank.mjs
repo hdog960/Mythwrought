@@ -16,6 +16,8 @@ import {discoverProceduralSettlementSite,readSettlementPlotBearing,settlementReg
 import {openM2World,planM2WorldChoice} from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import {claimedColumns} from './plan-initial-prestige-frontage.mjs';
 import {storageForVillageImage} from './village-plot-replay.mjs';
+import {assessIntrinsicReuse,builderIdentity,qualifierEntry} from './prefab-intrinsic-reuse.mjs';
+import {pins} from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..'),evidence='docs/developer-checkpoints/evidence';
 const sha=value=>createHash('sha256').update(typeof value==='string'||Buffer.isBuffer(value)?value:JSON.stringify(value)).digest('hex');
@@ -107,7 +109,7 @@ export function dispatch(candidate,out,{rankOnly=false,builder,report,reportSha2
     const pairPath=join(folder,'native','pair.json'),ok=result.status===0&&existsSync(pairPath);
     const attemptMs=Math.round(performance.now()-start);
     const entry={...facts,ms:attemptMs,attemptMs,state:ok?'new-pair':result.error?.code==='ETIMEDOUT'?'site-timed-out':'refused',
-      ...(ok?{pair:pairPath}:{detail:(result.stderr||result.stdout||'').trim().split('\n').at(-1)?.slice(0,200)})};
+      ...(ok?{pair:pairPath}:{detail:(result.stderr||result.stdout||'').trim().split('\n').find(line=>/AssertionError|Error:|refus/i.test(line))?.trim().slice(0,500)??(result.stderr||result.stdout||'').trim().slice(0,500)})};
     (ok?chosen:attempts).push(entry);log(entry.state+' '+entry.site);
   }
   const summary={schema:'mythwrought.prestige-site-bank.v1',candidate:candidate.canonicalId,state:chosen.length===2?'two-independent-pairs':rankOnly?'ranked':'needs-more-sites',
@@ -116,9 +118,33 @@ export function dispatch(candidate,out,{rankOnly=false,builder,report,reportSha2
   return summary;
 }
 
+// The exact source proof is global to both lots. Refresh a changed native dependency
+// once, before expensive scanning, not once for each unrelated terrain candidate.
+export async function readyBankIntrinsic(candidate,out,builder,report,reportSha256,{run=spawnSync,log=()=>{}}={}){
+  const request={canonicalId:candidate.canonicalId,sourceVersion:candidate.sourceVersion,
+    placementContractSha256:candidate.placementContractSha256,turns:0,
+    mode:candidate.canonicalId.startsWith('r1:house:')?'--selected-houses':'--selected-hearth-services'};
+  const identity=await builderIdentity(builder);
+  const assess=async(file,pin)=>assessIntrinsicReuse({root,reportBytes:readFileSync(file),reportSha256:pin,
+    request,builder:identity,approvedBuilderHead:pins.expectedBuilderHead});
+  let decision=await assess(report,reportSha256);
+  if(decision.decision==='reuse')return {report,reportSha256,refreshed:false};
+  assert(decision.reasons.length&&decision.reasons.every(r=>['dependency-drift','harness-drift'].includes(r.reason)),
+    'Intrinsic proof cannot be refreshed automatically: '+JSON.stringify(decision.reasons));
+  const fresh=resolve(out+'.intrinsic.json');assert(!existsSync(fresh),'Fresh report output already exists');
+  log('Refreshing exact native proof once before survey: '+candidate.canonicalId);
+  const result=run(process.execPath,[join(root,qualifierEntry),builder,fresh,request.mode,'--sources='+request.canonicalId,'--pending'],
+    {cwd:root,timeout:90_000,encoding:'utf8',maxBuffer:1<<26});
+  assert(result.status===0&&existsSync(fresh),'Intrinsic refresh failed: '+(result.stderr||result.stdout||result.error?.message||'unknown').slice(0,2000));
+  const reportPin=sha(readFileSync(fresh));decision=await assess(fresh,reportPin);
+  assert.equal(decision.decision,'reuse',JSON.stringify(decision.reasons));
+  return {report:fresh,reportSha256:reportPin,refreshed:true};
+}
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
   const [input,out,mode,report,reportSha256]=process.argv.slice(2),rankOnly=mode==='--rank-only';
   assert(input&&out&&(rankOnly||mode&&report&&/^[0-9a-f]{64}$/.test(reportSha256??'')),'CANDIDATE.json OUT [--rank-only | BUILDER REPORT REPORT_SHA256]');
-  const summary=dispatch(json(input),resolve(out),{rankOnly,builder:mode,report,reportSha256,log:line=>console.error(line)});
+  const candidate=json(input),log=line=>console.error(line);
+  const intrinsic=rankOnly?{report,reportSha256}:await readyBankIntrinsic(candidate,resolve(out),mode,report,reportSha256,{log});
+  const summary=dispatch(candidate,resolve(out),{rankOnly,builder:mode,...intrinsic,log});
   console.log(JSON.stringify(summary,null,1));process.exitCode=summary.state==='needs-more-sites'?1:0;
 }

@@ -100,12 +100,15 @@ const tools=['tests/prestige-site-handback-1490.replay.mjs','tools/civilization/
 const capturedTools=['tests/prefab-phase-closure.replay.mjs','tools/civilization/inspect-occupied-connector-evidence.mjs','tools/civilization/prefab-intrinsic-reuse.mjs','tools/civilization/qualify-original-building-families.mjs'];
 const changed=(from,to)=>git('diff','--no-ext-diff','--no-renames','--name-only','-z',from,to)
   .toString().split('\0').filter(p=>p&&!p.startsWith('docs/developer-checkpoints/'));
-function deployment(target) {
+function deployment(target,{sameSealOnly=false}={}) {
   const sealed=git('log','-1','--format=%H',target,'--',manifest).toString().trim();
   need(/^[0-9a-f]{40}$/.test(sealed),'missing manifest history');
   const delta=changed(sealed,target);
   if(!delta.length)return [];
-  need(tools.every(p=>delta.includes(p))&&delta.every(p=>[...tools,...capturedTools].includes(p)),'unexpected changes after sealed build: '+delta.join(', '));
+  // Same installed runtime seal: committed developer-only scripts do not invalidate real play.
+  // Cross-seal proofs retain the original narrow deployment allowlist and replay rules.
+  const detached=p=>/^tools\/civilization\/[a-z0-9._-]+\.(mjs|md)$/.test(p)||/^tests\/civ-[a-z0-9._-]+\.(test|replay)\.mjs$/.test(p);
+  need(sameSealOnly?delta.every(detached):tools.every(p=>delta.includes(p))&&delta.every(p=>[...tools,...capturedTools].includes(p)),'unexpected changes after sealed build: '+delta.join(', '));
   const {assets}=JSON.parse(git('cat-file','blob',target+':'+manifest));
   const tree=git('ls-tree','-z',target,'--',...delta).toString().split('\0').filter(Boolean);
   same(tree.map(line=>line.split('\t')[1]),delta,'incomplete handback deployment');
@@ -290,7 +293,7 @@ function refresh(rows) {
     const {to,targetSeal}=rows[0];
     need(head()===to,'HEAD advanced');
     checked(read(manifest),targetSeal,'working seal differs from HEAD');
-    deployment(to);
+    deployment(to,{sameSealOnly:rows.every(d=>d.state==='current')});
     if(rows.some(d=>d.state==='verified-unchanged')) {
       const currentOwner=JSON.parse(read(active)).active;
       for(const d of rows) if(d.state==='verified-unchanged')same(currentOwner,d.owner,'owner changed');

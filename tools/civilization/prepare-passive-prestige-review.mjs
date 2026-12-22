@@ -2,6 +2,7 @@ import {checkGeneratedTreeBearing} from './generated-tree-bearing-repair.mjs';
 import {checkCaveBearing} from './cave-bearing-repair.mjs';
 // Completeness check and unsigned review inputs only. The receiving owner must independently
 // authenticate the evidence, two sites and scope before using the qualified writer.
+import {openBankSite} from './prestige-site-bank.mjs';
 import {checkColdCustody} from '../../tests/helpers/civ-prestige-cold-custody.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -81,8 +82,11 @@ if (direct) {
   assert.deepEqual((await readPinnedBlueprint(frozen.inherited,original)).blueprint,source);
 } else assert.deepEqual(JSON.parse(gunzipSync(await readFile(candidate.payload))),source);
 assert.equal(subject.role, 'passive-public-access');
-const lighthouse = canonicalId==='r1:lighthouse:temperate:small:003' &&
+const historicLighthouse = canonicalId==='r1:lighthouse:temperate:small:003' &&
   sourceVersion==='6214b023dae640b7d180c1300e66307cad8ff65eb4db0c380792745d60938d99';
+const currentLighthouse = direct && !historicLighthouse &&
+  /^r1:lighthouse:[a-z-]+:(small|medium|large):\d+$/.test(canonicalId) && source.category==='lighthouse';
+const lighthouse = historicLighthouse || currentLighthouse;
 let panel, access;
 if (lighthouse) {
   assert(direct && !witnessOnly);
@@ -129,7 +133,8 @@ const trim = nursery && source.placements.find(p=>p.purpose==='timber-trim-sourc
 const displays = alder && source.placements.filter(p=>p.asset==='pack4:059');
 if (lighthouse) {
   assert(source.placements.every(p=>!p.operational && !p.workingMechanics));
-  assert.equal(identity.upperRoute.stairs.length,10);
+  assert(Array.isArray(identity.upperRoute.stairs) && identity.upperRoute.stairs.length>0);
+  if (historicLighthouse) assert.equal(identity.upperRoute.stairs.length,10);
 } else if (mountainDisplay) {
   if (talus) assert.deepEqual([identity.plantsGrowing,identity.irrigation],[false,false]);
   else assert.equal(identity.growing,false);
@@ -202,7 +207,17 @@ if (gallery || direct) {
     assert.equal(evidence.row.pairedDoorSha256,hash([panel]));
     access=evidence.row.nativeAccess;
     assert(access.doorPairsChecked===1 && access.beacon.beaconReached);
+    if (currentLighthouse) assert.equal(access.beacon.stairs,identity.upperRoute.stairs.length);
     assert.deepEqual(authored.reservedWitness.beacon,access.beacon);
+    if (currentLighthouse) {
+      const prior=authored.installedIntrinsicSha256 ?? physical;
+      assert.match(prior,/^[0-9a-f]{64}$/);
+      assert.equal(references['artifacts/'+prior],prior);
+      const audited=JSON.parse(await input('artifacts/'+prior));
+      assert.deepEqual([audited.builderHead,audited.builderTree,audited.scopeMode],
+        [frozen.head,builderTree,'--selected-hearth-services']);
+      assert.deepEqual(audited.results.find(r=>r.canonicalId===canonicalId),evidence.row);
+    }
     assert.deepEqual(authored.reservedWitness.upperRoute,identity.upperRoute);
     assert.deepEqual([authored.contacts,authored.materials.native,authored.doors],[contract.foundations.length,source.placements.length,1]);
     assert.deepEqual(candidate.closure,[...new Set(['dependencies','harness'].flatMap(key=>
@@ -230,7 +245,7 @@ async function earlierLighthouse(prefix,report) {
 async function verifySite(prefix) {
   const native = await checked(prefix+'native.json'), pair = await checked(prefix+'pair.json'), report = await checked(prefix+'report.json');
   const { scope, placement, paving, planBytes, proposal } = pair, plan = JSON.parse(planBytes);
-  const earlier=lighthouse && prefix==='site-2/';
+  const earlier=historicLighthouse && prefix==='site-2/';
   let request;
   if (earlier) {
     // The transferred original pair predates the CLI summary. Verify the raw
@@ -263,7 +278,11 @@ async function verifySite(prefix) {
     assert.equal(request.seed,scope.seed);
     assert.equal(request.site.biome,source.biome);
     assert.equal(request.producer,producer);
-    if (direct) {
+    if (currentLighthouse) {
+      const reacquired=openBankSite(request);
+      assert(reacquired,'Site and before banks must independently rederive from stock');
+      assert.deepEqual([reacquired.seed,reacquired.site],[scope.seed,request.site]);
+    } else if (direct) {
       const acquired = await checked(prefix+'acquisition.json');
       if (lighthouse) {
         const [match]=acquired.regions.filter(r=>r.descriptor?.id===scope.site);
@@ -274,7 +293,7 @@ async function verifySite(prefix) {
     }
     assert.deepEqual(request.source,native.source);
     assert(native.ok && native.sourceUnchanged && !native.admitted && native.authority==='detached-only');
-    if (gallery || direct) assert.deepEqual(native.pendingIntrinsic,{sha256:physical,builderHead:pins.expectedBuilderHead,settlement:'village'});
+    if (gallery || direct) assert.deepEqual(native.pendingIntrinsic,{sha256:currentLighthouse?(authored.installedIntrinsicSha256 ?? physical):physical,builderHead:pins.expectedBuilderHead,settlement:'village'});
     else assert.equal(native.pendingIntrinsic,undefined);
     assert.deepEqual(native.proposal, proposal);
     assert.equal(native.pairSha256, references[prefix+'pair.json']);
@@ -429,7 +448,7 @@ async function verifySite(prefix) {
     });
     assert.deepEqual(report.route.slice(-upper.length),upper);
     assert.deepEqual(report.mounted.beacon,access.beacon);
-    assert.deepEqual(report.beacon,{intrinsicPin:earlier?references[prefix+'intrinsic.json']:physical,
+    assert.deepEqual(report.beacon,{intrinsicPin:earlier?references[prefix+'intrinsic.json']:currentLighthouse?(authored.installedIntrinsicSha256 ?? physical):physical,
       contractPin:hash(contract),doorPin:hash([panel]),cells,state,crystal,deck:upper.at(-1)});
     panels=[...cells.map(at=>({at,purpose:'authored-entrance',id:blockId})),{at:crystal,purpose:'beacon',id:BLOCK.CRYSTAL}];
   }
