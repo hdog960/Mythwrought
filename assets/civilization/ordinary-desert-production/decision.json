@@ -2,29 +2,28 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 242,
+  "priorProductionVersions": 243,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r1:tavern:desert:large:002",
-      "sourceVersion": "bc09cf4463eb94efe17346a5394f074f1a596462af9dcf7a8cdbe5944ca40b04",
-      "role": "staffed-ledger",
+      "canonicalId": "r1:lighthouse:enchanted-forest:medium:003",
+      "sourceVersion": "f1cc87eb765319f36f76862610c926bed1652773293310c3dfd10d732243d317",
+      "role": "lighthouse-signal",
+      "placementContractSha256": "67b78db6d01b559ea06900bcb80d2372d8bcf232d4a10636ec9b708e86239cba",
+      "prefabDependenciesSha256": "f2547d886fa0694aad039b12abf548c8a4775a237002d67395388b41f536b533",
+      "biome": "enchanted-forest",
       "classes": [
-        "city"
+        "village"
       ],
-      "biome": "desert",
-      "turns": 0,
-      "prefabDependenciesSha256": "1b54d493083bf7987bd02671cf4f79fb64e1f73835e4028bf013ec6ac38125fa",
-      "native": "sha256:bc09cf4463eb94efe17346a5394f074f1a596462af9dcf7a8cdbe5944ca40b04#r1:tavern:desert:large:002",
-      "originalVisual": "sha256:4b5adab58767df48c8f2f469a361736e8cca7342d6e6102522e75d5b0c5a3db7#r1:tavern:desert:large:002",
-      "functional": "sha256:dd40ae4e10bc094e33a8f5e588d39134b8a0261251f3e46cd9989acbe766cf9e#r1:tavern:desert:large:002",
-      "placementReceipt": "sha256:e9e121b443f2ddb28661dc9efbc1fb4b10c6c5b63fcda03d5c4f3b7ea3080ca8#r1:tavern:desert:large:002",
-      "prefabQualificationReceiptSha256": "4fbd6b7fc744b9b5b72f34f579afdc06110e22b3c81fbb801166e3719af33dc3",
+      "native": "sha256:ceeee2f96b3cee03d24f5e5ac848d7a3c4fd872f1a0db21a5c680a3b94879046#r1:lighthouse:enchanted-forest:medium:003",
+      "originalVisual": "sha256:ceeee2f96b3cee03d24f5e5ac848d7a3c4fd872f1a0db21a5c680a3b94879046#r1:lighthouse:enchanted-forest:medium:003",
+      "functional": "sha256:8dce7f5cd9457ea3b7a262a6b0dfa9e847ad77372ab0a283facabdc6a75f1fa2#r1:lighthouse:enchanted-forest:medium:003",
+      "placementReceipt": "sha256:4d109563c06064a8988af2fc3c213ee55dc8ba4648dc2c2b747c85b5b0a15cd6#r1:lighthouse:enchanted-forest:medium:003",
+      "prefabQualificationReceiptSha256": "2934f55cee0936de42a39fa7f54c11f9762f610c057867d552573cc781ccffff",
       "siteQualificationReceiptsSha256": [
-        "e9e121b443f2ddb28661dc9efbc1fb4b10c6c5b63fcda03d5c4f3b7ea3080ca8",
-        "054ad7d3dc651b46b1316978a8f066f5b19d4e8fedccd2f42cbb46adea850bd3"
-      ],
-      "placementContractSha256": "35cd7de025bc4a80ef218a2c878e7ba8b697aedeec43780d4ac6bba88b58fcd6"
+        "4d109563c06064a8988af2fc3c213ee55dc8ba4648dc2c2b747c85b5b0a15cd6",
+        "eefc81541537f900220d7c5203b4a236a59ed5dc3915b62f00b48418848c7269"
+      ]
     }
   ]
 }

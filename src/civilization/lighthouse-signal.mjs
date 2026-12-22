@@ -4,7 +4,7 @@ const digest=/^[a-f0-9]{64}$/;
 export function createLighthouseSignal({world,verifiedMount:m,isCurrent}){
  if(!m||m.seed!==world?.seed||!m.site?.startsWith('civ:surface-v1:'+m.seed+':')||
     !/^r1:lighthouse:[a-z-]+:(small|medium|large):\d+$/.test(m.entry)||
-    !digest.test(m.source)||m.turns!==0||!intCell(m.stand)||!intCell(m.lens)||
+    !digest.test(m.source)||![0,1,2,3].includes(m.turns)||!intCell(m.stand)||!intCell(m.lens)||
     m.lens[1]<=m.stand[1]||typeof isCurrent!=='function')
    throw Error('Signal requires an exact verified mounted lighthouse');
  const stand=m.stand.slice(),lens=m.lens.slice(),site=m.site;
