@@ -859,6 +859,13 @@ export class FourRegionWorld extends VoxelWorld{
       [x,y,z].every(Number.isSafeInteger)&&[272,276,279].includes(id)&&!this.surfaceLandmarkReserved(x,y,z)&&
       this._columnPlan(x,z).get(y)===id&&this.naturalAndLandmarkBlock(x,y,z)===id;
   }
+  // The Snow hill caller needs exact cap and supporting subsoil provenance.
+  // Actual live named/overlay sources and all saved owners remain separate.
+  isWinningNaturalSnowHillCell(x,y,z,id){
+    return this.profile.generator===WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR&&!this.#authoredTerrain&&
+      [x,y,z].every(Number.isSafeInteger)&&[272,276,278,279].includes(id)&&!this.surfaceLandmarkReserved(x,y,z)&&
+      this._columnPlan(x,z).get(y)===id&&this.naturalAndLandmarkBlock(x,y,z)===id;
+  }
   isNaturalSnowPowderAt(x,y,z){return this.isNaturalSnowDetailAt(x,y,z,271);}
   isNaturalSnowDetailAt(x,y,z,id){
     this.#freshSnowSurvey();

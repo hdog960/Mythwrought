@@ -1,6 +1,6 @@
 import {BLOCK,collides,worldKey} from '../voxel.mjs';
 import {isCandidateGeologyMaterial} from '../living-underworld/protected-entrance-envelope.mjs';
-import {inspectTerrainPreparationCell} from './terrain-preparation-protection.mjs';
+import {inspectTerrainPreparationCell,inspectSnowHillCutCell} from './terrain-preparation-protection.mjs';
 import {generatedTreeClearanceView} from './prestige-generated-trees.mjs';
 import {readSettlementPlotBearing,settlementCellProtected} from './site-discovery.mjs';
 import {planPrestigeHillBrush} from './prestige-hill-brush.mjs';
@@ -19,7 +19,7 @@ export function prepareSnowCityHill(world,site,shape,view,{padY,beforeSha256,res
     if(!bearing||bearing.water)return {ok:false,reason:'hill-nonbearing-cut-column',at:[x,z]};
     if(bearing.topY-padY>5)return {ok:false,reason:'hill-cut-depth',at:[x,bearing.topY,z]};
     for(let y=bearing.topY;y>padY;y--){
-      const c=inspectTerrainPreparationCell(view,[x,y,z],'cut',{reservedAt});
+      const c=inspectSnowHillCutCell(view,[x,y,z],{reservedAt});
       if(!c.ok||world.get(x,y,z)!==c.material)return {ok:false,reason:c.reason??'changed-hill-cut',at:c.at??[x,y,z]};
       cuts.push({at:[x,y,z],material:c.material});
     }
