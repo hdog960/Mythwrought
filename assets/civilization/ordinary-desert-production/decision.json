@@ -2,33 +2,36 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 235,
+  "priorProductionVersions": 236,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r1:house:desert:small:013",
-      "sourceVersion": "b96cc816b3f8f9d2ebca4ca86c8bdac24373e9a9ff6f463645a56d02dec3e643",
-      "role": "residence",
-      "biome": "desert",
+      "canonicalId": "r1:bathhouse:snow:medium:002",
+      "sourceVersion": "fbb4c646371076da7f95b56153c6feb8effc172df63eb8702f4fb8a68904192e",
+      "role": "bath-attendant",
+      "biome": "snow",
       "classes": [
         "village"
       ],
-      "prefabDependenciesSha256": "d6a77e31e0f408214e72aa7abd5f3e480c19a482efedcbac8c7afc365ef8f4ca",
+      "prefabDependenciesSha256": "729b7d3bdff3cdf84e0aa596a4cdacbc9db1244a08f4bf02f4f20457a35da061",
       "source": {
-        "path": "src/building-pool/builder-b-hearths/session03-houses.mjs",
-        "blob": "9312b1858af1df3b1abcb8bc9636ca48b2093a8e"
+        "path": "src/building-pool/roadmap-1b/m2o-regional-source.mjs",
+        "blob": "773358d81cddbcc7ed5318c4f10c2009349c8f7a"
       },
-      "native": "sha256:fab80f80ec437b4bc4ebae4734f21dbb459edbf5afd525d09fe3b1d409da1128#r1:house:desert:small:013",
-      "originalVisual": "sha256:fab80f80ec437b4bc4ebae4734f21dbb459edbf5afd525d09fe3b1d409da1128#r1:house:desert:small:013",
-      "functional": "sha256:f9dd7e7f3144a2bf2a4e42b2c7e63d301f3238d835e20f4e0211ebe1c3fa19fd#r1:house:desert:small:013",
-      "placementReceipt": "sha256:8e2a45fee89f14507bf9673b814f81754971a022d0062cc3f374e124bb6f0c17#r1:house:desert:small:013",
-      "prefabQualificationReceiptSha256": "7bbfab7d988b9f27227222e6cbe2b8feadfc72b0415ec8d9756dcab9e62fd59c",
+      "native": "sha256:0d361785082a3d48266cdb225721a965df642b3fa7a928181931353878a3ea23#r1:bathhouse:snow:medium:002",
+      "originalVisual": "sha256:0d361785082a3d48266cdb225721a965df642b3fa7a928181931353878a3ea23#r1:bathhouse:snow:medium:002",
+      "functional": "sha256:0817b2d3a00e0d9f16f015e28a12c3e2b9b0eb92f54c59b7ce86844dc4c3f5a7#r1:bathhouse:snow:medium:002",
+      "placementReceipt": "sha256:2d278c9bed951ee83be905b9dddb60c3c28c01e191f7dcc2ef375cf5139c13be#r1:bathhouse:snow:medium:002",
+      "prefabQualificationReceiptSha256": "6126b297293bd7b2a234c45ca2198557ec374e81ac515b2cb26d2ef17af965b0",
       "siteQualificationReceiptsSha256": [
-        "8e2a45fee89f14507bf9673b814f81754971a022d0062cc3f374e124bb6f0c17",
-        "c85139241e438d98b7c3d664157fee90183a7b9627ee4058b594989cc19ea603"
+        "2d278c9bed951ee83be905b9dddb60c3c28c01e191f7dcc2ef375cf5139c13be",
+        "3b7d784f816113a7f649d59c96c8a25953ac2ae0e69d7073bc90528a1236e6b3"
       ],
-      "placementContractSha256": "f4ed48c5eeaa6089d7a79c260bc30628bc5e494e4d1ee512992b9976857eb5e2",
-      "residentCapacity": 2
+      "staffedJobEvidenceSha256": [
+        "0817b2d3a00e0d9f16f015e28a12c3e2b9b0eb92f54c59b7ce86844dc4c3f5a7",
+        "1c5a435aec4c9eaee3da5f3e40f38988163934c310c5920b63c242038b6b782e"
+      ],
+      "placementContractSha256": "2c4424167a92bece25748d2ff7067aa35be8763f758512a7e27e023ea83b2448"
     }
   ]
 }

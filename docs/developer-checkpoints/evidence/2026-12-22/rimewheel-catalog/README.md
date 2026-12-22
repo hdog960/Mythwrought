@@ -1,0 +1,1 @@
+Rimewheel Cross-Court Snow Thermae: two ordinary independent native placements; both authentic installed player walk, Save and stopped-origin reopen; both exact staffed warm-room jobs normal Save and independent stopped-origin recovery. Typed bath-attendant writer requires exact stock native job contract and two site-bound job reports. All 236 prior admissions unchanged.

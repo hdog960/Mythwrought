@@ -1,0 +1,85 @@
+{
+  "stage": "original Snow bath saved from Settings and recovered with its server stopped",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:4:0",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "errors": [],
+  "original": {
+    "canonicalId": "r1:bathhouse:snow:medium:002",
+    "sourceVersion": "fbb4c646371076da7f95b56153c6feb8effc172df63eb8702f4fb8a68904192e",
+    "occupation": "bath-attendant"
+  },
+  "initial": null,
+  "release": "20261222-alpha-snow-cut-dev-a",
+  "receipts": {
+    "placementSha256": "b17bae3c0bd533ccaeeb0118990daa5bf4d63f547db4dc204669aafbf3be21cd",
+    "pavedStageSha256": "2ced4626dd310ecc669da59f6edcae732ee5cd8a69af1d62eac8ed4e0eeb4fcb"
+  },
+  "settlement": {
+    "site": {
+      "site": "civ:surface-v1:1417612859:4:0",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120",
+      "isolated": true
+    },
+    "name": "Pinewick",
+    "phase": "reopened",
+    "citizens": [
+      "civ:surface-v1:1417612859:4:0:r1-bathhouse-snow-medium-002:bath-attendant"
+    ],
+    "tradeAvailable": false
+  },
+  "bathStance": {
+    "x": 3535.5,
+    "z": 370.5,
+    "feet": 11.01,
+    "yaw": 0,
+    "seed": 1417612859,
+    "creative": false,
+    "onGround": true
+  },
+  "bathWorkday": {
+    "id": "civ:surface-v1:1417612859:4:0:r1-bathhouse-snow-medium-002:bath-attendant",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "attend-bathing-court",
+    "restored": false,
+    "actor": {
+      "id": "mob-ng0d2z-1",
+      "position": [
+        3536.4999995487965,
+        11,
+        370.41636856488145
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "cold": {
+    "exactLedger": true,
+    "exactReceipts": true,
+    "recoveredWorker": "civ:surface-v1:1417612859:4:0:r1-bathhouse-snow-medium-002:bath-attendant",
+    "offline": true,
+    "glError": 0,
+    "contextLost": false
+  },
+  "stoppedOrigin": {
+    "originState": "ECONNREFUSED",
+    "saveStatus": "World edits verified and saved",
+    "workdaySha256": "eef8de2c7a1f8d41ee5627ed0e2220192d25f4a7b7ed34a7d2cd1ab34fcd2906",
+    "coldWorkdaySha256": "eef8de2c7a1f8d41ee5627ed0e2220192d25f4a7b7ed34a7d2cd1ab34fcd2906",
+    "sameWorker": true,
+    "samePlacement": true,
+    "exactLedger": true,
+    "landmark": {
+      "id": "civ_4_0_r1-bathhouse-snow-medium-002",
+      "kind": "institution",
+      "x": 3535.5,
+      "y": 11,
+      "z": 370.5,
+      "label": "Rimewheel Cross-Court Snow Thermae"
+    }
+  }
+}
