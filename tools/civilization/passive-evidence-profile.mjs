@@ -1,6 +1,8 @@
 import {createHash} from 'node:crypto';
 const sourceFingerprint=source=>createHash('sha256').update(JSON.stringify(source)).digest('hex');
 import assert from 'node:assert/strict';
+import {resolvePack2BuilderAsset} from '../../src/builder-assets/pack2.mjs';
+import {BLOCK} from '../../src/voxel.mjs';
 import {deepPairedRecess} from '../../src/civilization/deep-paired-recess.mjs';
 
 /** Classifies only supported evidence shapes; this is never role or placement approval. */
@@ -53,9 +55,72 @@ export function compilePassiveAccess(source,profile){
    defaultEnd:[doors[0].at[0]+.5,1,doors[0].at[2]+1.5],lighthouse};
 }
 
+// Exact existing direct paired-door beacon lane; no role is inferred from the word lighthouse.
+export function preflightLighthouseStops(source, profile, stops) {
+ const {doors,authoredRoom}=profile,identity=source.architecturalIdentity;
+ assert(profile.currentLighthouse && source.category==='lighthouse' && source.portals.length===1 &&
+   doors[0].passable===true && doors[0].opening==='two-high-physical-opening' && doors[0].at[1]===1,
+   'Stock beacon requires one physical authored entrance');
+ assert(source.placements.every(p=>!p.operational&&!p.workingMechanics) &&
+   identity.signalLightEnabled!==false && identity.upperTowerAccess!==false,
+   'Source does not declare an accessible passive beacon');
+ const point=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isSafeInteger);
+ const inside=(p,room)=>point(p)&&p.every((v,i)=>v>=room.min[i]&&v<room.max[i]);
+ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const walk=new Set(source.walkable.map(p=>p.join()));
+ const route=identity.upperRoute;
+ assert(point(authoredRoom.min)&&point(authoredRoom.max)&&authoredRoom.use==='beacon-service' &&
+   point(identity.beaconStation)&&inside(identity.beaconStation,authoredRoom),'Missing authored beacon room/station');
+ assert(route&&point(route.approach)&&walk.has(route.approach.join())&&Array.isArray(route.stairs)&&route.stairs.length>0 &&
+   Array.isArray(route.stations)&&route.stations.length>0&&Array.isArray(route.upperWalk)&&route.upperWalk.length>0,
+   'Missing authored stock staircase or deck');
+ const stairs=new Map(source.placements.filter(p=>p.asset==='pack2:017'&&p.role==='stair').map(p=>[p.at.join(),p]));
+ assert.equal(stairs.size,route.stairs.length,'Native staircase declarations must cover actual authored stairs');
+ const seen=new Set();
+ for(const {at,yaw,landing} of route.stairs){
+   assert(point(at)&&point(landing)&&Number.isInteger(yaw)&&yaw>=0&&yaw<4&&stairs.has(at.join())&&!seen.has(at.join()),
+     'Missing/duplicate authored staircase step');
+   seen.add(at.join());
+   assert.equal(landing[1],at[1]+1);
+ }
+ assert(route.stations.every(point)&&route.stations.every(p=>route.stairs.some(s=>same(s.landing,p)))&&
+   same(route.stairs.at(-1).landing,route.upperWalk[0])&&route.upperWalk.every(p=>inside(p,authoredRoom)) &&
+   route.upperWalk.some(p=>same(p,identity.beaconStation)),'Authored stair/deck endpoints differ');
+ const light=source.placements.filter(p=>p.role==='lighting');
+ assert(light.length===1&&light[0].asset==='live:crystal'&&inside(light[0].at,authoredRoom),'Missing actual authored beacon crystal');
+ assert(Array.isArray(stops)&&stops.length<=32&&stops.every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite)&&
+   walk.has(p.map(Math.floor).join())),'Browser ground stops must be authored walkable floor');
+ const center=([x,y,z])=>[x+.5,y,z+.5];
+ assert.deepEqual(stops.at(-1),center(route.approach),'Ground route must end at exact stock stair approach');
+ const upper=route.stairs.map(s=>s.landing).concat(route.upperWalk.slice(1));
+ assert(stops.length+upper.length<=32,'Stock beacon ground+stairs exceeds launcher stop contract');
+ return {receiptRoom:authoredRoom.use,browserInteriorPortals:[],requireSupplementalStockNativeInterior:[],browserStops:stops.length,
+   lighthouseBeacon:{entrance:doors[0].at,approach:route.approach,stairs:route.stairs,stations:route.stations,
+     upperWalk:route.upperWalk,crystal:light[0].at,station:identity.beaconStation,route:[route.approach,...upper]}};
+}
+
+/** Bind the source-derived obligation to the stock positive intrinsic row and exact pinned paired-door overlay. */
+export function verifyLighthouseTicketIntrinsic(source,obligations,row,pairedDoors){
+ const beacon=obligations.lighthouseBeacon, evidence=row?.nativeAccess?.beacon;
+ assert(beacon&&row?.canonicalId===source.id&&row.sourceVersion===sourceFingerprint(source)&&row.turns===0&&
+   row.state==='native-compatible'&&row.nativeAccess.doorPairsChecked===1&&row.fixtureOverrides?.length===0,
+   'Missing exact turn-zero stock lighthouse native/door proof');
+ assert(evidence?.beaconReached===true&&evidence.stairs===beacon.stairs.length&&
+   evidence.upperPositions===beacon.upperWalk.length&&Number.isSafeInteger(evidence.samples)&&evidence.samples>0,
+   'Missing actual grounded stock beacon ascent');
+ assert.deepEqual(evidence.stations,beacon.stations);
+ assert(Array.isArray(pairedDoors)&&pairedDoors.length===1);
+ const [door]=pairedDoors,[x,y,z]=beacon.entrance;
+ assert(door.from==='outside'&&door.asset==='pack2:020'&&door.initialOpen);
+ assert.deepEqual(door.portalAt,beacon.entrance);
+ assert.deepEqual(door.cells,[[x,y,z],[x,y+1,z]]);
+ assert.equal(row.pairedDoorSha256,sourceFingerprint(pairedDoors));
+ assert.deepEqual(row.placement?.entrances,[{at:beacon.entrance,facing:'north',road:true}]);
+ return true;
+}
 /** This is a declaration check, never substitutes for the installed movement witness. */
 export function preflightPassiveStops(source, profile, stops) {
- assert(!profile.lighthouse,'Use the scoped lighthouse receiver and launcher');
+ if(profile.lighthouse)return preflightLighthouseStops(source,profile,stops);
  assert(source.category==='greenhouse'&&source.portals.every(p=>p.passable===true&&p.at[1]===1),
    'Passive greenhouse requires its actual passable authored portals');
  assert(source.placements.every(p=>!p.operational&&!p.workingMechanics),'Functional source needs its own service receiver');
@@ -76,4 +141,30 @@ export function preflightPassiveStops(source, profile, stops) {
  return {receiptRoom:profile.roomId,browserInteriorPortals:plan.indoorBrowserPortals.map(p=>p.at),
    requireSupplementalStockNativeInterior:plan.nativeInterior.map(p=>({from:p.from,to:p.to,at:p.at})),
    browserStops:stops.length};
+}
+
+// Compare the real browser tape against the complete compiled beacon route; not a replacement for the stock final review.
+export function verifyLighthouseTicketSite({source,profile,obligations,report,beaconEvidence,door,intrinsicPin,contractPin}){
+ const b=obligations.lighthouseBeacon, origin=report.plot.origin;
+ assert(b&&report.ok&&report.plot.turns===0&&report.originClosed==='ECONNREFUSED'&&
+   report.settingsSave==='World edits verified and saved'&&report.errors.length===0);
+ const world=p=>p.map((v,i)=>v+origin[i]), local=p=>p.map((v,i)=>v-origin[i]);
+ const point=p=>{const [x,y,z]=world(p);return [x+.5,y,z+.5]};
+ const upper=b.route.slice(1),prefix=report.mounted.road.length+report.mounted.walk.course.length;
+ const ground=report.route.slice(prefix,report.route.length-upper.length).map(local);
+ assert.deepEqual(preflightLighthouseStops(source,profile,ground),obligations,'Installed lighthouse stops differ from compiled ticket');
+ assert.deepEqual(report.route.slice(-b.route.length),b.route.map(point),'Installed lighthouse ascent/deck differs');
+ assert.deepEqual(report.mounted.beacon,beaconEvidence,'Installed native beacon proof differs');
+ const {state,blockId}=resolvePack2BuilderAsset(door.asset,door.yaw,{open:door.initialOpen});
+ const cells=door.cells.map(world),crystal=world(b.crystal),deck=point(b.route.at(-1));
+ assert.deepEqual(report.beacon,{intrinsicPin,contractPin,doorPin:sourceFingerprint([door]),cells,state,crystal,deck});
+ const features=[...cells.map(at=>({at,purpose:'authored-entrance',id:blockId})),{at:crystal,purpose:'beacon',id:BLOCK.CRYSTAL}];
+ for(const stage of [report.before,report.saved,report.cold])assert.deepEqual(stage.features,features);
+ assert.deepEqual(report.before,report.saved);assert.deepEqual(report.saved,report.cold);
+ for(const [trip,route] of [[report.inward,report.route],[report.outward,report.route.toReversed()]]){
+  assert.deepEqual(trip.completed.map(c=>c.point),route);
+  for(const {point:[x,y,z],reached:p} of trip.completed)
+   assert(p.onGround&&p.creative===false&&p.seed===report.scope.seed&&Math.abs(p.feet-y)<=.025&&Math.hypot(p.x-x,p.z-z)<=.18);
+ }
+ return true;
 }

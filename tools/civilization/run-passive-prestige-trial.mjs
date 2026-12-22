@@ -46,7 +46,7 @@ try {
   let profile;
   try{profile=passiveEvidenceProfile(source,request.producer);}catch(e){if(boundMode)throw e;}
   const requestedStops=JSON.parse(stops);
-  if(profile&&!profile.lighthouse)info.accessObligations=preflightPassiveStops(source,profile,requestedStops);
+  if(profile&&(!profile.lighthouse||boundMode))info.accessObligations=preflightPassiveStops(source,profile,requestedStops);
   else {
     assert(Array.isArray(requestedStops)&&requestedStops.length<=32&&requestedStops.every(point=>
       Array.isArray(point)&&point.length===3&&point.every(Number.isFinite)&&
@@ -54,7 +54,8 @@ try {
     info.accessObligations={state:'legacy-trial-no-ticket-handoff'};
   }
   if(boundMode){
-    assert(profile&&!profile.lighthouse&&request.producer==='frozen-builder','Bound passive runner needs a supported frozen greenhouse profile');
+    assert(profile&&request.producer==='frozen-builder','Bound trial needs a supported frozen passive profile');
+    if(profile.lighthouse)assert(extra.length===4,'Bound lighthouse requires exact stock intrinsic and Builder');
     const {checkPassiveTicketDispatch}=await import('./compile-passive-admission-ticket.mjs');
     const [,ticketFile,ticketSha256,slot]=ticketArgs;
     const binding=await checkPassiveTicketDispatch({ticketFile,ticketSha256,slot:Number(slot),requestFile:input,requestSha256:inputPin});
@@ -94,7 +95,7 @@ try {
   info.phase='shell';
   assert.equal(sha(await readFile('nonblock-stage-assets.json')),seal,'Frozen cache manifest changed during native');
   // The unchanged launcher regenerates and compares the entire manifest before starting Chromium.
-  run('browser','tests/civ-prestige-initial-road-browser.mjs',[pairFile,info.pairPin,geometry,seal,live,stops]);
+  run('browser','tests/civ-prestige-initial-road-browser.mjs',[pairFile,info.pairPin,geometry,seal,live,stops,...(boundMode&&profile.lighthouse?['--lighthouse',...extra.slice(1)]:[])]);
   info.phase='readback';
   const bytes=await readFile(join(live,'report.json')), report=JSON.parse(bytes);
   assert(report.ok && !report.errors.length && report.originClosed==='ECONNREFUSED' &&

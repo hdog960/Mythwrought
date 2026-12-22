@@ -4,11 +4,12 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {pathToFileURL,fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
+import {requireNewAlphaBuilding} from '../../src/civilization/alpha-building-scope.mjs';
 import {isSettlementSizeEligible} from '../../src/civilization/settlement-catalog-offer.mjs';
 import {gunzipSync} from 'node:zlib';
-import {openPinnedBuilderSources,readPinnedBlueprint} from './pinned-builder-sources.mjs';
+import {openPinnedBuilderSources,readPinnedBlueprint,readPinnedHearthDoors} from './pinned-builder-sources.mjs';
 import {assessIntrinsicReuse,builderIdentity} from './prefab-intrinsic-reuse.mjs';
-import {passiveEvidenceProfile,preflightPassiveStops} from './passive-evidence-profile.mjs';
+import {passiveEvidenceProfile,preflightPassiveStops,verifyLighthouseTicketIntrinsic} from './passive-evidence-profile.mjs';
 
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex'),hash=value=>sha(JSON.stringify(value));
 const hex=/^[a-f0-9]{64}$/;
@@ -37,6 +38,7 @@ export async function compilePassiveAdmissionTicket({builder,intrinsic,intrinsic
  });
  const first=a.request;
  const {canonicalId,sourceVersion,placementContractSha256}=first.source;
+ requireNewAlphaBuilding({canonicalId,sourceVersion});
  assert(first.source.turns===0&&hex.test(sourceVersion)&&hex.test(placementContractSha256),'Only the scoped turn-zero passive receiver is supported');
  assert.equal(first.producer,'frozen-builder');
  const frozen=await openPinnedBuilderSources(builder),original=frozen.sources.get(canonicalId);
@@ -48,7 +50,12 @@ export async function compilePassiveAdmissionTicket({builder,intrinsic,intrinsic
  const measured=await assessIntrinsicReuse({root,builder:await builderIdentity(builder),approvedBuilderHead:frozen.builderHead,
   reportBytes:intrinsic,reportSha256:intrinsicSha256,request:{canonicalId,sourceVersion,placementContractSha256,turns:0,mode:'--selected-hearth-services'}});
  assert.equal(measured.decision,'reuse',JSON.stringify(measured.reasons));
- const obligations=preflightPassiveStops(blueprint,passiveEvidenceProfile(blueprint,first.producer),stops);
+ const profile=passiveEvidenceProfile(blueprint,first.producer);
+ const obligations=preflightPassiveStops(blueprint,profile,stops);
+ if(profile.lighthouse){
+  const paired=await readPinnedHearthDoors(original,blueprint,name=>import(pathToFileURL(resolve(builder,name))));
+  verifyLighthouseTicketIntrinsic(blueprint,obligations,measured.row,paired);
+ }
  const biome=blueprint.biome,classification='village';
  const siteSlots=[a,b].map(({request,requestSha256})=>{
   const {site,seed,before,beforeSha256,siteSha256}=request;
@@ -76,6 +83,7 @@ export async function checkPassiveTicketDispatch({ticketFile,ticketSha256,slot,r
  assert(ticket.schema==='mythwrought.admission-ticket.v1'&&Array.isArray(ticket.siteSlots)&&ticket.siteSlots.length===2&&
     ticket.siteSlots[0].seed!==ticket.siteSlots[1].seed&&[0,1].includes(slot),'Invalid independent Admission Ticket slots');
  assert.deepEqual(ticket.subject.role,role);
+ requireNewAlphaBuilding(ticket.subject);
  const build=await exactCurrentBuild();
  assert.deepEqual(ticket.build,build,'Admission Ticket is frozen to a different runtime');
  const raw=await readFile(requestFile),selected=ticket.siteSlots[slot];

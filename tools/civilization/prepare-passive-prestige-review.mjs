@@ -1,6 +1,6 @@
 import {checkGeneratedTreeBearing} from './generated-tree-bearing-repair.mjs';
 import {verifyDeepPassiveCompanion} from './deep-passive-site-companion.mjs';
-import {passiveEvidenceProfile,compilePassiveAccess} from './passive-evidence-profile.mjs';
+import {passiveEvidenceProfile,compilePassiveAccess,verifyLighthouseTicketSite} from './passive-evidence-profile.mjs';
 import {checkCaveBearing} from './cave-bearing-repair.mjs';
 // Completeness check and unsigned review inputs only. The receiving owner must independently
 // authenticate the evidence, two sites and scope before using the qualified writer.
@@ -662,7 +662,7 @@ async function handoffVerifiedPassiveTicket({entry,sites}){
   assert.equal(sha(ticketBytes),ticketSha);
   const ticket=JSON.parse(ticketBytes),currentBuild=await exactCurrentBuild();
   assert.deepEqual(ticket.build,currentBuild,'A receiving build change requires independent compatibility outside this same-build automatic flow');
-  assert.deepEqual(ticket.obligations.receiptRoom,accessObligations.room.id);
+  assert.deepEqual(ticket.obligations.receiptRoom,accessObligations.room.id??(lighthouse?accessObligations.room.use:undefined));
   assert.deepEqual(ticket.obligations.browserInteriorPortals,accessObligations.indoorBrowserPortals.map(p=>p.at));
   assert.deepEqual(ticket.obligations.requireSupplementalStockNativeInterior,accessObligations.nativeInterior.map(({from,to,at})=>({from,to,at})));
   const trustedReceipts=new Map([[prefabReceiptSha256,Buffer.from(unsignedReceipt)],...sites.map(site=>[hash(site),Buffer.from(JSON.stringify(site))])]);
@@ -672,6 +672,9 @@ async function handoffVerifiedPassiveTicket({entry,sites}){
   for(const [slotIndex,site] of sites.entries()){
     const prefix='site-'+(slotIndex+1)+'/',nativeDeposit=await checked(prefix+'admission-native-deposit.json');
     const observed=await checked(prefix+'admission-browser-observation.json');
+    if(lighthouse)verifyLighthouseTicketSite({source,profile:passiveProfile,obligations:ticket.obligations,
+      report:await checked(prefix+'report.json'),beaconEvidence:access.beacon,door:panel,
+      intrinsicPin:authored.installedIntrinsicSha256??physical,contractPin:hash(contract)});
     assert.deepEqual(observed,{schema:'mythwrought.admission-browser-observation.v1',ticketSha256:ticketSha,slotIndex,
       nativePairSha256:references[prefix+'pair.json'],reportSha256:references[prefix+'report.json'],
       launchSha256:references[prefix+'launch.json'],authority:false});

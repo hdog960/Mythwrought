@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
-import {join} from 'node:path';
-import {openPinnedBuilderSources,readPinnedBlueprint} from './pinned-builder-sources.mjs';
-import {passiveEvidenceProfile} from './passive-evidence-profile.mjs';
+import {join,resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {openPinnedBuilderSources,readPinnedBlueprint,readPinnedHearthDoors} from './pinned-builder-sources.mjs';
+import {passiveEvidenceProfile,verifyLighthouseTicketIntrinsic,verifyLighthouseTicketSite} from './passive-evidence-profile.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex'),hash=o=>sha(JSON.stringify(o));
 const json=o=>Buffer.from(JSON.stringify(o));
 
@@ -14,7 +15,8 @@ export async function assembleBoundDeepPrefab({ticket,ticketSha256,trial,builder
  const frozen=await openPinnedBuilderSources(builder),original=frozen.sources.get(canonicalId);
  const {blueprint}=await readPinnedBlueprint(frozen.inherited,original),payload=json(blueprint);
  assert.equal(sha(payload),sourceVersion);
- assert(!passiveEvidenceProfile(blueprint,'frozen-builder').lighthouse&&blueprint.category==='greenhouse');
+ const profile=passiveEvidenceProfile(blueprint,'frozen-builder');
+ assert(profile.lighthouse||blueprint.category==='greenhouse');
  const intrinsicBytes=await readFile(intrinsic), native=JSON.parse(intrinsicBytes);
  assert.equal(sha(intrinsicBytes),intrinsicSha256);
  assert.deepEqual([native.builderHead,native.builderTree],[frozen.builderHead,frozen.builderTree]);
@@ -36,7 +38,16 @@ export async function assembleBoundDeepPrefab({ticket,ticketSha256,trial,builder
  assert.deepEqual(report.saved,report.cold);
  assert.deepEqual([sha(front),sha(inside),sha(returned)],[report.front,report.inside,report.returnView]);
  assert([front,inside,returned].every(p=>p.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))));
- const closure=[...new Map([...native.dependencies.files,...native.harness.files])].sort(([a],[b])=>a.localeCompare(b,'en'));
+ let reservedWitness={service:role.kind,authoredProgram:blueprint.architecturalIdentity.program};
+ if(profile.lighthouse){
+   const paired=await readPinnedHearthDoors(original,blueprint,name=>import(pathToFileURL(resolve(builder,name))));
+   verifyLighthouseTicketIntrinsic(blueprint,ticket.obligations,row,paired);
+   verifyLighthouseTicketSite({source:blueprint,profile,obligations:ticket.obligations,report,
+     beaconEvidence:row.nativeAccess.beacon,door:paired[0],intrinsicPin:intrinsicSha256,contractPin:placementContractSha256});
+   reservedWitness={...reservedWitness,beacon:row.nativeAccess.beacon,upperRoute:blueprint.architecturalIdentity.upperRoute};
+ }
+ const closure=[...new Map([...native.dependencies.files,...native.harness.files])].sort(([a],[b])=>
+   profile.lighthouse?(a<b?-1:a>b?1:0):a.localeCompare(b,'en'));
  const subject={canonicalId,sourceVersion,role:role.kind,placementContractSha256,prefabDependenciesSha256:hash(closure)};
  const visual={report:sha(reportBytes),pair:sha(pair),nativeSite:sha(nativeSite),plan:report.planSha256,scope:report.scope,
    pose:{origin:report.plot.origin,turns:report.plot.turns},front:sha(front),inside:sha(inside),returned:sha(returned)};
@@ -46,7 +57,7 @@ export async function assembleBoundDeepPrefab({ticket,ticketSha256,trial,builder
    materials:{native:blueprint.placements.length},contacts:row.placement.foundations.length,doors:row.placement.entrances.length,
    archivedPhysicalSha256:intrinsicSha256,rendererScope:{nativeSnapshot:row.nativeSnapshot},
    exportedVisuals:{sha256:visual.front,insideSha256:visual.inside,returnedSha256:visual.returned,views:3},
-   evidence:{visual},reservedWitness:{service:role.kind,authoredProgram:blueprint.architecturalIdentity.program}});
+   evidence:{visual},reservedWitness});
  const manifest=json({schema:'mythwrought.prefab-review-manifest.v1',candidates:[{canonicalId,sourceVersion,role:role.kind,
    placement:row.placement,closure:closure.map(([p])=>p),payload:'artifacts/'+sourceVersion,artifactSha256:sha(artifact)}]});
  await mkdir(out);await mkdir(join(out,'artifacts'));
