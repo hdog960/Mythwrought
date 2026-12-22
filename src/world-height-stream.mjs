@@ -42,7 +42,7 @@ function constructionAtSurface(world){
  return c=>cache.occupied.has(runtimeMeshKey(c.cx,c.cz,0))||
    world.manual14Layer.entriesInSection(c.cx,c.cz,0).length>0;
 }
-export function planHeightStream(world,player,legacy,surfaceCandidates){
+export function planHeightStream(world,player,legacy,surfaceCandidates,planes=null){
  const {x,feet,z}=player;
  const base=world.base??world;
  const active=runtimeSectionForY(feet)??0,cx=Math.floor(x/16),cz=Math.floor(z/16);
@@ -76,9 +76,22 @@ export function planHeightStream(world,player,legacy,surfaceCandidates){
  // Preserve the original cap unless the ordinary shortlist actually drops authored construction.
  const isAuthored=c=>c.occupied&&upperOccupancy(world,runtimeMeshKey(c.cx,c.cz,c.section),{natural:false});
  const occupiedUpper=upper.filter(c=>c.occupied);
- const moreSurfaceOwners=active===0&&!near&&!natural&&occupiedUpper.slice(UPPER_GPU_OWNERS).some(isAuthored);
- const upperCapacity=moreSurfaceOwners?Math.min(SURFACE_CONSTRUCTION_GPU_OWNERS,occupiedUpper.length):UPPER_GPU_OWNERS;
- if(moreSurfaceOwners)upper.sort((a,b)=>Number(b.required)-Number(a.required)||Number(isAuthored(b))-Number(isAuthored(a))||a.score-b.score||a.section-b.section||a.cz-b.cz||a.cx-b.cx);
+ const originalSurfaceOwners=active===0&&!near&&!natural&&occupiedUpper.slice(UPPER_GPU_OWNERS).some(isAuthored);
+ // A high surface approach is still ordinary terrain, not flight. Only an
+ // actual authored upper owner in the current stock frustum may request the
+ // already-supported surface expansion. Keep the previous shortlist as well
+ // whenever it fits; never change the global GPU or mesh byte limits.
+ const approach=active===0&&near&&!natural&&player.onGround===true&&planes;
+ const initialOwners=new Set(occupiedUpper.slice(0,UPPER_GPU_OWNERS));
+ const visibleAuthored=new Set(approach?occupiedUpper.filter(c=>c.section<=2&&isAuthored(c)&&!outside(planes,upperBounds(c))):[]);
+ const missingVisible=[...visibleAuthored].filter(c=>!initialOwners.has(c));
+ const expandedApproach=missingVisible.length>0;
+ const protectedOwners=new Set([...initialOwners,...visibleAuthored]);
+ const moreSurfaceOwners=originalSurfaceOwners||expandedApproach;
+ const upperCapacity=expandedApproach?Math.min(SURFACE_CONSTRUCTION_GPU_OWNERS,protectedOwners.size):
+  moreSurfaceOwners?Math.min(SURFACE_CONSTRUCTION_GPU_OWNERS,occupiedUpper.length):UPPER_GPU_OWNERS;
+ if(expandedApproach)upper.sort((a,b)=>Number(b.required)-Number(a.required)||Number(initialOwners.has(b))-Number(initialOwners.has(a))||Number(visibleAuthored.has(b))-Number(visibleAuthored.has(a))||a.score-b.score||a.section-b.section||a.cz-b.cz||a.cx-b.cx);
+ else if(moreSurfaceOwners)upper.sort((a,b)=>Number(b.required)-Number(a.required)||Number(isAuthored(b))-Number(isAuthored(a))||a.score-b.score||a.section-b.section||a.cz-b.cz||a.cx-b.cx);
  const chosen=[],keys=new Set();let occupiedCount=0;
  const insert=c=>{
   const k=runtimeMeshKey(c.cx,c.cz,c.section);
@@ -116,10 +129,11 @@ export function planHeightStream(world,player,legacy,surfaceCandidates){
   }
  }
  // Retain only the existing near-first shortlist at an overflowing surface.
- // A camera turn must not rerun terrain discovery or reorder the ground/body window.
+ // A grounded turn uses this sparse shortlist; a newly visible upper owner
+ // may request one bounded refresh without changing body ownership.
  if(surfaceCandidates&&!natural&&occupiedCount===upperCapacity){
   for(const c of upper){
-   if(c.section!==1||c.required||!c.occupied)continue;
+   if((c.section!==1&&!(active===0&&near&&c.section===2))||c.required||!c.occupied)continue;
    const key=runtimeMeshKey(c.cx,c.cz,c.section);
    if(!upperOccupancy(world,key,{natural:false}))continue;
    const {minY,maxY}=runtimeSectionBounds(c.section),x=16*c.cx,z=16*c.cz;
@@ -143,9 +157,22 @@ export function planHeightStream(world,player,legacy,surfaceCandidates){
  return chosen;
 }
 
-// Only lend a slot when the entire section (with one cell of hysteresis) AND
-// all uploaded geometry are out of view. An unknown bound protects that owner.
-// A retired candidate cannot request itself back in the same view.
+function upperBounds(c){
+ const {minY,maxY}=runtimeSectionBounds(c.section),x=16*c.cx,z=16*c.cz;
+ return [x,minY,z,x+16,maxY+1,z+16];
+}
+
+// Called only on the existing sparse shortlist. Views outside the current
+// frustum, natural-only owners, moving/airborne players and the hard cap
+// cannot demand a refresh. Caller records a signature per streaming center.
+export function surfaceVisiblePrioritySignature(candidates,planes,player,wanted,capacity){
+ if(!planes||player.onGround!==true||runtimeSectionForY(player.feet)!==0||player.feet<16||
+    Math.hypot(player.vX??0,player.vZ??0)>.001||capacity>=SURFACE_CONSTRUCTION_GPU_OWNERS)return '';
+ return candidates.filter(c=>c.section<=2&&!c.required&&c.occupied&&!wanted.has(c.key)&&!outside(planes,c.bounds)).map(c=>c.key).sort().join(';');
+}
+
+// Only lend a slot when the entire section (with hysteresis) AND all uploaded
+// geometry are out of view. Unknown bounds protect that owner.
 export function surfaceTurnExchange(candidates,planes,player,chunks){
  if(!planes||!player.onGround||Math.hypot(player.vX,player.vZ)>.001)return null;
  const next=candidates.find(c=>!chunks.has(c.key)&&!outside(planes,c.bounds));

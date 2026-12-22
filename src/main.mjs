@@ -55,7 +55,7 @@ import {settlementClassForSite,settlementLandmarkId} from './civilization/settle
 import {enableOrdinarySettlementSlot, readOrdinarySettlementIndex, describeOrdinarySettlementLocation,
   storeOrdinarySettlementLocation, verifyOrdinarySettlementLocation, recoverOrdinarySettlementPlacement} from './civilization/ordinary-settlement-index.mjs';
 import {PHYSICAL_MAX_Y,runtimeSectionForY,runtimeSectionBounds,runtimeMeshKey,runtimeEditSections,physicalBodyRegions,upperOccupancyRevision,upperOccupancy} from './world-height.mjs';
-import {planHeightStream,surfaceTurnExchange} from './world-height-stream.mjs';
+import {planHeightStream,surfaceTurnExchange,surfaceVisiblePrioritySignature} from './world-height-stream.mjs';
 import {UPPER_GPU_OWNERS,SURFACE_CONSTRUCTION_GPU_OWNERS,UPPER_SECTION_BYTES,UPPER_STAGE_BYTES,admitUpperGpuBatch,upperGpuStats,validateUpperSectionGeometry,createUpperBatchBuilder,terrainGpuChunkBytes} from './world-height-budget.mjs';
 import {DEFAULT_WORLD_SEED,SELECTED_SEED_KEY,LEGACY_WORLD_KEY,worldSeedFromText,worldSlotKey} from './seeds.mjs';
 import {SKY_VERTEX_SHADER,SKY_FRAGMENT_SHADER,refineTwilightShader} from './sky.mjs';
@@ -6238,6 +6238,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   });
   let veilreachStreamStats=null;
   const surfaceCandidates=[];
+  let surfacePriorityCenter='',surfacePriorityAttempts=new Set();
   function stream(planes){return traceMeasure?traceMeasure('stream',()=>streamOriginal(planes)):streamOriginal(planes);}
   function streamOriginal(planes){
     if(temporal?.invalidated.size){
@@ -6265,7 +6266,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       '|cave:'+Math.floor(player.x/8)+','+Math.floor(player.z/8)+':'+[...bodyKeys].join(';'):'';
     const center=baseCenter+caveFocus+(player.feet>=16||player.feet>=3&&occupancy!=='0:0:0:0:0:0'?'|height:'+active+':'+Number(player.feet>=16)+':'+occupancy+':'+[...bodyKeys].join(';')+':'+[player.x,player.feet,player.z].map(v=>Math.floor(v/2)).join(','):'')+
       (lookahead?.size?'|flight:'+Array.from(lookahead.keys()).sort().join(';'):'');
-    if(center!==lastStreamingCenter||islandRangeChanged){
+    if(center!==surfacePriorityCenter){surfacePriorityCenter=center;surfacePriorityAttempts.clear();}
+    const prioritySignature=surfaceVisiblePrioritySignature(surfaceCandidates,planes,player,wanted,upperOwnerCapacity);
+    const priorityKeys=prioritySignature?prioritySignature.split(';'):[];
+    const priorityRefresh=priorityKeys.some(key=>!surfacePriorityAttempts.has(key));
+    if(priorityRefresh)for(const key of priorityKeys)surfacePriorityAttempts.add(key);
+    if(center!==lastStreamingCenter||islandRangeChanged||priorityRefresh){
       if(center!==lastStreamingCenter)meshCadence.resetCooldown();
       lastStreamingCenter=center;
       islandRangeChanged=false;
@@ -6274,7 +6280,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         chunkWindow(player.x,player.z,sectionChunkRadius(section,visibleSections[0]))
           .map(c=>({...c,section})));
       surfaceCandidates.length=0;
-      const basePlan=planHeightStream(world,player,legacy,surfaceCandidates);
+      const basePlan=planHeightStream(world,player,legacy,surfaceCandidates,planes);
       const desired=bufferedSky?planVeilreachFlightStream(world,player,basePlan,bodyKeys,lookahead,chunks,islandRangeProbes):basePlan;
       upperOwnerCapacity=bufferedSky?UPPER_GPU_OWNERS:Math.max(UPPER_GPU_OWNERS,Math.min(SURFACE_CONSTRUCTION_GPU_OWNERS,desired.filter(c=>c.section>0&&c.occupied).length));
       wanted=new Set(desired.map(c=>runtimeMeshKey(c.cx,c.cz,c.section)));
@@ -6295,7 +6301,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const swap=surfaceTurnExchange(surfaceCandidates,planes,player,chunks);
       if(swap){
         // Normal surface eviction before allocation. Keep the same mesh cadence,
-        // retry, validation and upload paths; never stage a ninth GPU owner.
+        // retry, validation and upload paths; never exceed the admitted owner capacity.
         const {retire,next}=swap;
         deleteChunkBuffers(chunks.get(retire));chunks.delete(retire);
         wanted.delete(retire);wanted.add(next.key);
