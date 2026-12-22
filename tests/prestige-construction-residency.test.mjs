@@ -23,3 +23,18 @@ test('expanded admission preserves default and staging/section checks',()=>{
  assert.throws(()=>admitUpperGpuBatch(resident,[{...item,vertices:new Float32Array(UPPER_SECTION_BYTES/4+9)}],9),/864 KiB/);
  assert.throws(()=>admitUpperGpuBatch(resident,[item],13),/capacity/);
 });
+
+// Exact Sundial owner layout with one resolved authored Pack 5 fixture. The
+// sparse control checks the window selection, not the independent saved proof.
+test('resolved Pack 5 fixture does not suppress authored outer ground coverage',()=>{
+ const player={x:1149.5,feet:10,z:-349.5},legacy=chunkWindow(player.x,player.z,2).map(c=>({...c,section:0}));
+ const columns=['70,-20','70,-21','70,-22','71,-20','71,-21','71,-22','72,-20','72,-21','72,-22'];
+ const roofs=new Set(columns.filter(k=>k!=='70,-22').map(k=>'sky:'+k+',0'));
+ const edits=new Map(columns.map(k=>{const [x,z]=k.split(',').map(Number);return [[x*16,11,z*16].join(','),3]}));
+ edits.upperOccupied=k=>roofs.has(k);
+ const world={get(){throw Error('no voxel scans');},edits,pack2Cells:new Map(),pack3Runtime:{entries:()=>[]},manual14Layer:{entriesInSection:()=>[]},pack5Layer:{count:()=>1,list:()=>[{symbolicId:'pack5:080',variant:'hearth-running-bond',anchor:[1148,11,-333],rotation:0}]}};
+ const selected=planHeightStream(world,player,legacy),keys=new Set(selected.map(c=>runtimeMeshKey(c.cx,c.cz,c.section)));
+ assert.equal(selected.length,25);for(const k of [...columns,...roofs])assert(keys.has(k),k);
+ const fallback=planHeightStream({...world,pack5Layer:{count:()=>1}},player,legacy).map(c=>runtimeMeshKey(c.cx,c.cz,c.section));
+ assert(!fallback.includes('70,-20')&&!fallback.includes('72,-20'));
+});

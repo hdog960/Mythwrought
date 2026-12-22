@@ -5,14 +5,16 @@ import {UPPER_GPU_OWNERS,SURFACE_CONSTRUCTION_GPU_OWNERS} from './world-height-b
 import {isWorldAscensionGenerator} from './environment-ground.mjs';
 import {limitCompositionDepthWindow} from './world-ascension/depth-residency.mjs';
 import {createMobSourceRevision} from './mobs/source-edit-epoch.mjs';
+import {orientedParts} from './block-packs/pack-5/fixture.mjs';
+import {resolvePack5BuilderAsset} from './pack5-integration/catalog.mjs';
 
 // This is a sparse owner index, never a voxel scan. A Pack 5 anchor alone
-// cannot prove its footprint, so preserve the legacy window in those worlds.
+// cannot prove its footprint; only a real layer list permits physical indexing.
 const surfaceByWorld=new WeakMap();
 function constructionAtSurface(world){
  if(typeof world.get!=='function'||!world.edits?.keys||!world.pack2Cells?.keys||
     (world.pack3Runtime!=null&&typeof world.pack3Runtime.entries!=='function')||!world.manual14Layer?.entriesInSection||
-    world.pack5Layer&&world.pack5Layer.count?.()!==0)return null;
+    world.pack5Layer&&world.pack5Layer.count?.()!==0&&typeof world.pack5Layer.list!=='function')return null;
  let cache=surfaceByWorld.get(world);
  if(!cache){
   cache={read:createMobSourceRevision(world)};
@@ -27,6 +29,13 @@ function constructionAtSurface(world){
   for(const cells of [world.edits,world.pack2Cells])
    for(const id of cells.keys())mark(id.split(',').map(Number));
   for(const row of world.pack3Runtime?.entries()??[])mark(row.at);
+  // Use real rotated fixture backing cells, not an anchor approximation. The
+  // same world mutation revision invalidates the cache on place/remove/restore.
+  for(const row of world.pack5Layer?.list?.()??[]){
+   const {descriptor}=resolvePack5BuilderAsset(row.symbolicId,row.variant);
+   for(const part of orientedParts(descriptor,row.rotation))
+    mark(part.cell.map((v,i)=>v+row.anchor[i]));
+  }
   cache.occupied=occupied;
   cache.revision=revision;
  }
