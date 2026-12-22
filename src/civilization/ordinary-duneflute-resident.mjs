@@ -6,7 +6,7 @@ import { observeGroundedService } from './grounded-service-visit.mjs';
 import { inspectSettlementHomes, openOrdinaryVillageResidents, readProductionResidenceCatalog } from './desert-village-residents.mjs';
 import { inspectResidentStreet } from './ordinary-saffroncup-publican.mjs';
 import { readVillageCohortPlacements, villagePlacementReceiptReference, villagePlacementReceiptRoute } from './placement-stage.mjs';
-import { settlementClassForSite } from './settlement-identity.mjs';
+import { settlementClassForSite, settlementLandmarkId } from './settlement-identity.mjs';
 
 export const dunefluteOrdinaryId = 'r1:tavern:desert:large:002';
 const id = dunefluteOrdinaryId;
@@ -124,7 +124,7 @@ export async function openOrdinaryDuneflutePublican(ports,receipts,catalog,roads
   const {scope}=receipts,{residentId,publicAt,counter,participates}=plan;
   const serving='staff-tavern-ledger';
   const visit=()=>observeGroundedService({getWorld:ports.getWorld,readPlayer:ports.readPlayer,
-    isCurrent:participates,point:publicAt,floor:BLOCK.STONE,source:{id:scope.site+':duneflute-tavern',
+    isCurrent:participates,point:publicAt,floor:BLOCK.STONE,source:{id:settlementLandmarkId(scope.site,'duneflute-tavern'),
       label:'Duneflute Caravan Tavern',canonicalId:id,sourceVersion:version,citizenId:residentId}})?.read()??null;
   const nearCounter=position=>Array.isArray(position)&&position.length===3&&
     Math.abs(position[1]-counter[1])<=.025&&Math.hypot(position[0]-counter[0],position[2]-counter[2])<=.2;
