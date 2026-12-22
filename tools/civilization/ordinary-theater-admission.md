@@ -6,11 +6,15 @@ A ticket requires two independently captured, bound and pristine Village request
 
 ```powershell
 node tools/civilization/run-ordinary-theater-admission.mjs --compile $builder $request1 $request1Pin $request2 $request2Pin $ticket
+node tools/civilization/run-ordinary-theater-admission.mjs --plan-review $builder $ticket $ticketPin $request1 $native1 $disposable1 $request2 $native2 $disposable2 $unsignedReview $plan
 node tools/civilization/run-ordinary-theater-admission.mjs --native $builder $ticket $ticketPin 0 $request1 $request1Pin $native1
-node tools/civilization/run-ordinary-theater-admission.mjs --install $builder $ticket $ticketPin 0 $request1 $request1Pin $native1 $disposable1
+node tools/civilization/run-ordinary-theater-admission.mjs --install $builder $ticket $ticketPin 0 $request1 $request1Pin $native1 $disposable1 $plan $planPin
 # Repeat native and install with the genuinely independent request/slot 1.
-node tools/civilization/review-ordinary-theater-admission.mjs $builder $ticket $ticketPin $request1 $request2 $native1 $native2 $disposable1 $disposable2 $unsignedReview
+node tools/civilization/run-ordinary-theater-admission.mjs --native $builder $ticket $ticketPin 1 $request2 $request2Pin $native2
+node tools/civilization/run-ordinary-theater-admission.mjs --install $builder $ticket $ticketPin 1 $request2 $request2Pin $native2 $disposable2 $plan $planPin
 ```
+
+Use the exact printed ticket and plan SHA-256 pins. The second completed observation automatically runs the review using the same bound plan. The durable ready pointer is at `$unsignedReview.admission-state/ready.json`; the unsigned packet is at `$unsignedReview.initial`. A stock refusal keeps the raw outputs: use `--retry-review BUILDER TICKET TICKET_SHA PLAN PLAN_SHA NEW_ATTEMPT` to create a fresh review-only output without replay. For a crashed lock, first use `--recover-review BUILDER TICKET TICKET_SHA PLAN PLAN_SHA EXACT_LOCK_TOKEN`; this refuses while its recorded PID is alive.
 
 The one-lot supervisor stages the untouched `ordinary-theater.json` pair and summary first. The theater adapter deposits it separately before the browser. The installed proof uses the ordinary loopback receiver, real stock controls from the road through the authored entrance to the spectator area and back, visible rendered owners, normal Settings Save, and an independent cold browser reopening with the origin stopped. The reviewer reopens only the authenticated disposable outputs, validates the two installed proofs and real original visuals, and passes the ordinary scopes to the stock unsigned receipt reader and intake assessor. The resulting review packet has no approval and no writer invocation.
 

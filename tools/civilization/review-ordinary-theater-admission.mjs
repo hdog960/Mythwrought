@@ -10,8 +10,8 @@ import {openProductionQualificationReceipt,assessOriginalProductionIntake} from 
 import {checkColdCustody,readSessions,readDocumentHistory} from '../../tests/helpers/civ-prestige-cold-custody.mjs';
 
 const sha=b=>createHash('sha256').update(b).digest('hex'),json=o=>Buffer.from(JSON.stringify(o)),hash=o=>sha(json(o));
-const [builder,ticketFile,ticketSha256,req1,req2,native1,native2,live1,live2,out,...extra]=process.argv.slice(2);
-assert(out&&!extra.length,'BUILDER TICKET TICKET_SHA REQUEST1 REQUEST2 NATIVE1 NATIVE2 INSTALLED1 INSTALLED2 NEW_UNSIGNED_OUT');
+export async function reviewOrdinaryTheaterAdmission({builder,ticketFile,ticketSha256,plan,out}){
+const [[req1,native1,live1],[req2,native2,live2]]=plan.sites.map(({request,native,live})=>[request,native,live]);
 const ticketBytes=await readFile(ticketFile),ticket=JSON.parse(ticketBytes);
 const root=process.cwd(),frozen=await openPinnedBuilderSources(builder);
 const keep=new Map(),store=b=>{const bytes=Buffer.isBuffer(b)?b:json(b),pin=sha(bytes);keep.set(pin,bytes);return pin;};
@@ -96,4 +96,6 @@ await write('entry.unsigned.json',json(entry));await write('prefab.unsigned.json
 for(const [i,bytes] of siteBytes.entries())await write('site'+(i+1)+'.unsigned.json',bytes);
 const result={state:'ready-for-independent-owner-review',ticketSha256,prefabReceiptSha256:sha(prefabBytes),
  siteReceiptSha256:siteBytes.map(sha),expectedScopes,authority:false,writerInvoked:false};
-await write('review.json',json(result));console.log(JSON.stringify(result));
+await write('review.json',json(result));
+return result;
+}

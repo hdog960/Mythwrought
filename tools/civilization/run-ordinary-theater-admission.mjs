@@ -5,24 +5,44 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {compileOrdinaryTheaterTicket,verifyOrdinaryTheaterDispatch,verifyOrdinaryTheaterNative,
   verifyOrdinaryTheaterInstalled} from './ordinary-theater-admission-ticket.mjs';
+import {prepareTheaterReviewPlan,openTheaterReviewPlan,finishTheaterReview} from './ordinary-theater-review-lifecycle.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const started=performance.now(),[mode,builder,...args]=process.argv.slice(2);
-assert(builder&&['--compile','--native','--install'].includes(mode));
+assert(builder&&['--compile','--native','--install','--plan-review','--retry-review','--recover-review'].includes(mode));
 const run=(file,argv)=>{
  const r=spawnSync(process.execPath,[file,...argv],{stdio:['ignore','inherit','inherit']});
  if(r.error)throw r.error;
  if(r.status!==0){process.exitCode=r.status??1;return false;}
  return true;
 };
-if(mode==='--compile'){
+const openPlan=async(ticketFile,ticketSha256,file,planSha256)=>openTheaterReviewPlan({ticketFile,ticketSha256,planBytes:await readFile(file),planSha256});
+const finish=async({ticketFile,ticketSha256,planSha256,plan,attempt,recoverToken})=>{
+ const result=await finishTheaterReview({ticketSha256,planSha256,plan,attempt,recoverToken,review:async out=>{
+  const {reviewOrdinaryTheaterAdmission}=await import('./review-ordinary-theater-admission.mjs');
+  await reviewOrdinaryTheaterAdmission({builder,ticketFile,ticketSha256,plan,out});
+ }});
+ console.log(JSON.stringify(result));
+ if(result.state==='needs-stock-review')process.exitCode=1;
+};
+if(mode==='--plan-review'){
+ const [ticketFile,ticketSha256,request1,native1,live1,request2,native2,live2,out,planFile,...extra]=args;
+ assert(planFile&&!extra.length);
+ const planSha256=await prepareTheaterReviewPlan({ticketFile,ticketSha256,locations:[[request1,native1,live1],[request2,native2,live2]],out,planFile});
+ console.log(JSON.stringify({planSha256,authority:false}));
+}else if(mode==='--retry-review'||mode==='--recover-review'){
+ const [ticketFile,ticketSha256,planFile,planSha256,token,...extra]=args;
+ assert(token&&!extra.length&&(mode!=='--retry-review'||token!=='initial'));
+ const plan=await openPlan(ticketFile,ticketSha256,planFile,planSha256);
+ await finish({ticketFile,ticketSha256,planSha256,plan,...(mode==='--retry-review'?{attempt:token}:{recoverToken:token})});
+}else if(mode==='--compile'){
  const [a,aSha,b,bSha,out,...extra]=args;assert(out&&!extra.length,'BUILDER REQUEST1 SHA1 REQUEST2 SHA2 TICKET_OUT');
  const ticket=await compileOrdinaryTheaterTicket({builder,requests:[{bytes:await readFile(a),sha256:aSha},{bytes:await readFile(b),sha256:bSha}]});
  const bytes=Buffer.from(JSON.stringify(ticket)+'\n');await writeFile(out,bytes,{flag:'wx'});
  console.log(JSON.stringify({ticketSha256:sha(bytes),admitted:false}));
 }else{
- const [ticketFile,ticketSha256,slot,requestFile,requestSha256,native,trial,...extra]=args;
- assert(native&&['0','1'].includes(slot)&&!extra.length&&(mode==='--native'?!trial:Boolean(trial)),
-  'BUILDER TICKET TICKET_SHA SLOT REQUEST REQUEST_SHA NATIVE_DIR [NEW_INSTALLED_DIR]');
+ const [ticketFile,ticketSha256,slot,requestFile,requestSha256,native,trial,planFile,planSha256,...extra]=args;
+ assert(native&&['0','1'].includes(slot)&&!extra.length&&(mode==='--native'?!trial:Boolean(trial&&planFile&&planSha256)),
+  'BUILDER TICKET TICKET_SHA SLOT REQUEST REQUEST_SHA NATIVE_DIR [NEW_INSTALLED_DIR PLAN PLAN_SHA]');
  const binding=await verifyOrdinaryTheaterDispatch({builder,ticketBytes:await readFile(ticketFile),ticketSha256,slotIndex:Number(slot),
   requestBytes:await readFile(requestFile),requestSha256});
  if(mode==='--native'){
@@ -35,6 +55,8 @@ if(mode==='--compile'){
    console.log(JSON.stringify({state:'native-deposited-awaiting-installed',...deposit}));
   }
  }else{
+  const plan=await openPlan(ticketFile,ticketSha256,planFile,planSha256);
+  assert.deepEqual(plan.sites[Number(slot)],{request:resolve(requestFile),native:resolve(native),live:resolve(trial)});
   const pairFile=join(native,'ordinary-theater.json'),summaryFile=join(native,'summary.json');
   const deposit=verifyOrdinaryTheaterNative(binding,await readFile(pairFile),await readFile(summaryFile));
   assert.deepEqual(JSON.parse(await readFile(join(native,'ordinary-theater-native-deposit.json'))),deposit);
@@ -45,7 +67,8 @@ if(mode==='--compile'){
    const visuals=Object.fromEntries(await Promise.all(['front','inside','returned'].map(async name=>[name,await readFile(join(trial,name+'.png'))])));
    const observed=verifyOrdinaryTheaterInstalled(binding,deposit,report,visuals);
    await writeFile(join(trial,'ordinary-theater-installed-observation.json'),JSON.stringify(observed,null,2)+'\n',{flag:'wx'});
-   console.log(JSON.stringify({state:'installed-observed-awaiting-independent-receipt',...observed}));
+   console.log(JSON.stringify({state:'installed-observed',...observed}));
+   await finish({ticketFile,ticketSha256,planSha256,plan});
   }
  }
 }
