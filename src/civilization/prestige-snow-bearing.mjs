@@ -5,20 +5,23 @@ import {Pack2LiveWorld} from '../pack2-world.mjs';
 import {inspectSnowParcelDecoration} from './settlement-snow-decoration.mjs';
 import {inspectSnowTreeSourceCell,inspectSettlementSnowDetail} from './terrain-preparation-protection.mjs';
 import {generatedTreeClearanceView} from './prestige-generated-trees.mjs';
-import {readSettlementPlotBearing} from './site-discovery.mjs';
+import {readSettlementPlotBearing,discoverProceduralSettlementSite,settlementRegionAt,settlementRegionContains,settlementBiomeAt} from './site-discovery.mjs';
 // Read only: authentic source tree groups intersecting an actual Snow bearing
 // contact; the materializer must subsequently revalidate and apply exact roots.
-export function inspectPrestigeSnowBearing(world,site,x,z,{reservedAt,cutAt}={}){
- if(site?.biome!=='snow'||site.classification!=='village'||world.edits.size||world.pack2Cells.size||typeof reservedAt!=='function')return {ok:false,reason:'not-pristine-snow'};
+export function inspectPrestigeSnowBearing(world,site,x,z,{reservedAt,cutAt,cityService=false}={}){
+ const region=cityService&&site?.classification==='city'&&settlementRegionAt(site.center?.[0],site.center?.[2]);
+ const city=region&&settlementRegionContains(region.regionX,region.regionZ,x,z)&&settlementBiomeAt(x,z,world.seed)==='snow'&&
+   JSON.stringify(discoverProceduralSettlementSite(world,region.regionX,region.regionZ))===JSON.stringify(site);
+ if(site?.biome!=='snow'||(site.classification!=='village'&&!city)||world.edits.size||world.pack2Cells.size||typeof reservedAt!=='function')return {ok:false,reason:'not-pristine-snow'};
  let probe,material;for(let y=WORLD_MAX_Y;y>=0;y--){const id=world.get(x,y,z);if(id===BLOCK.AIR)continue;if([BLOCK.WOOD,G.coldNeedles,G.snowyNeedles,369,370,371,372,G.aetherBark,271,273,274,281,283,306].includes(id)){probe=[x,y,z];material=id;}break;}
  if(cutAt){probe=cutAt;material=world.get(...cutAt);}
  if(!probe)return {ok:false,reason:'not-snow-tree'};
  const detail=[271,273,274,281,283,306,370].includes(material)?inspectSettlementSnowDetail(world,probe,material,{reservedAt}):null;
  if(detail?.ok){const cells=[{at:probe,material}],bearing=readSettlementPlotBearing(generatedTreeClearanceView(world,cells),x,z,'snow');if(cutAt||bearing&&!bearing.water)return {ok:true,probe,bearing,plan:{kind:'snow-tree-bearing-v1',groups:[{source:'frostbound-detail',tx:x,tz:z,root:detail.ground,cells:[[...probe,material]]}],cells}};}
  const natural=new Pack2LiveWorld(world.base),bounds={minX:x-17,maxX:x+18,minZ:z-17,maxZ:z+18};
- const footprint={seed:world.seed,generator:world.base.generationProfile.generator,biome:'snow',classification:'village',site:site.id,lots:[{min:[x,z],max:[x+1,z+1],approach:[]}],roads:[]};
+ const footprint={seed:world.seed,generator:world.base.generationProfile.generator,biome:'snow',classification:site.classification,site:site.id,lots:[{min:[x,z],max:[x+1,z+1],approach:[]}],roads:[]};
  try{
-   const source=inspectSnowParcelDecoration(natural,footprint,bounds,{reservedAt,knownEmptyOwners:['manual14','pack3','pack5']});
+   const source=inspectSnowParcelDecoration(natural,footprint,bounds,{reservedAt,knownEmptyOwners:['manual14','pack3','pack5'],...(city&&{citySite:site})});
    const groups=source.candidates.filter(t=>t.cells.some(c=>c.slice(0,3).every((a,i)=>a===probe[i])));
    if(!groups.length)return {ok:false,reason:'unattributed-snow-needle',probe};
    const cells=new Map();let inspected=0;
@@ -51,13 +54,13 @@ export function inspectPrestigeSnowBearing(world,site,x,z,{reservedAt,cutAt}={})
 
 // Aggregate actual blocking contacts; never delete trees merely because a nearby
 // column was scouted. Re-run fresh source inspection for each new contact group.
-export function planSnowTreeClearance(world,site,{probes,reservedAt,maxTrees=50,maxCells=40960}={}){
+export function planSnowTreeClearance(world,site,{probes,reservedAt,maxTrees=50,maxCells=40960,cityService=false}={}){
  if(!Array.isArray(probes)||!probes.length||typeof reservedAt!=='function'||probes.some(p=>!Array.isArray(p)||p.length!==3||!p.every(Number.isSafeInteger)))return {ok:false,reason:'invalid-snow-tree-contacts'};
  const groups=new Map(),cells=new Map();
  for(const at of probes){
   const key=worldKey(...at);if(cells.has(key))continue;
-  let result=inspectPrestigeSnowBearing(world,site,at[0],at[2],{reservedAt});
-  if(!result.ok||!result.probe.every((v,i)=>v===at[i]))result=inspectPrestigeSnowBearing(world,site,at[0],at[2],{reservedAt,cutAt:at});
+  let result=inspectPrestigeSnowBearing(world,site,at[0],at[2],{reservedAt,cityService});
+  if(!result.ok||!result.probe.every((v,i)=>v===at[i]))result=inspectPrestigeSnowBearing(world,site,at[0],at[2],{reservedAt,cutAt:at,cityService});
   if(!result.ok||!result.probe.every((v,i)=>v===at[i]))return {ok:false,reason:result.reason??'changed-snow-contact',at};
   for(const group of result.plan.groups){const id=group.source+':'+group.tx+','+group.tz;const old=groups.get(id);if(old&&JSON.stringify(old)!==JSON.stringify(group))return {ok:false,reason:'changed-snow-tree-group',at};groups.set(id,group);}
   for(const cell of result.plan.cells){const id=worldKey(...cell.at),old=cells.get(id);if(old&&old.material!==cell.material)return {ok:false,reason:'conflicting-snow-tree-ownership',at:cell.at};cells.set(id,cell);}
