@@ -1,3 +1,4 @@
+import {planExactForestFillRetry} from './plan-exact-forest-fill-retry.mjs';
 import {createPrestigeLotBudget} from './prestige-lot-budget.mjs';
 import {planPrestigeBearingGap,prestigeBearingGapView,readPrestigeOpenDryGround} from '../../src/civilization/prestige-bearing-gap.mjs';
 import {createGeneratedTreeBearingReader,planGeneratedTreeClearance,generatedTreeClearanceView,isSuppressedForestGrove} from '../../src/civilization/prestige-generated-trees.mjs';
@@ -384,13 +385,18 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       reject('known-contact-conflict'); continue;
     }
     const heights = [];
+    let brushOnly = false;
     for (const [dx,dz] of contract.foundations) {
       const feet = bearing(x+dx,z+dz);
-      if(feet===null) break;
+      if(feet===null) { brushOnly=brushHints.has(key(x+dx,z+dz)); break; }
       heights.push(feet);
     }
     if(lotBudget.expired(lot,'rank'))continue;
-    if (heights.length !== contract.foundations.length) { reject('missing-dry-bearing'); continue; }
+    if (heights.length !== contract.foundations.length) {
+      if(brushOnly)deferred.push({x,z,lane,landing,dist});
+      reject(brushOnly?'brush-only-bearing':'missing-dry-bearing');
+      continue;
+    }
     metrics.supported++;
     const min = Math.min(...heights), max = Math.max(...heights), front = lane[0][1];
     const highest = needsLanding ? Math.min(landing,front+1) : Math.min(max+1,front+2);
@@ -485,15 +491,17 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     let fit=receive();
     // Repair exact additional source cells discovered by the real receiver,
     // not just the canopy over sampled footing columns. Revalidate all cuts.
-    while(forestSurvey&&!fit.ok&&fit.reason==='protected-cut'&&Array.isArray(fit.at)&&
+    while(forestSurvey&&!fit.ok&&(fit.reason==='protected-cut'||!snowTree&&fit.reason==='protected-fill')&&Array.isArray(fit.at)&&
           !lotBudget.expired(lot)&&!lotBudget.overallExpired()){
       const at=fit.at;
       if(forestContacts.some(p=>p.join()===at.join()))break;
       const next=[...forestContacts,at];
-      const corrected=snowTree?planSnowTreeClearance(world,site,{probes:next,reservedAt}):planGeneratedTreeClearance(world,{probes:next,reservedAt});
-      if(!corrected.ok||!corrected.cells.some(c=>c.at.join()===at.join())){(metrics.exactCutRefusals??=[]).push({at,contacts:forestContacts.length,reason:corrected.reason,sourceAt:corrected.at,material:world.get(...at)});break;}
+      const corrected=fit.reason==='protected-fill'?planExactForestFillRetry(world,site,fit,forestContacts,reservedAt):
+        snowTree?planSnowTreeClearance(world,site,{probes:next,reservedAt}):planGeneratedTreeClearance(world,{probes:next,reservedAt});
+      if(!corrected.ok||!corrected.cells.some(c=>c.at.join()===at.join())){(fit.reason==='protected-fill'?(metrics.exactForestFillRefusals??=[]):(metrics.exactCutRefusals??=[])).push({at,contacts:forestContacts.length,reason:corrected.reason,sourceAt:corrected.at,material:world.get(...at)});break;}
       forestContacts.push(at);forestPlan=corrected;
-      metrics.exactCutRepairs=(metrics.exactCutRepairs??0)+1;
+      const count=fit.reason==='protected-fill'?'exactForestFillRepairs':'exactCutRepairs';
+      metrics[count]=(metrics[count]??0)+1;
       fit=receive();
     }
     if(lotBudget.expired(lot)||lotBudget.overallExpired())continue;
