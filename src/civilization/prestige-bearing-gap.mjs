@@ -4,7 +4,7 @@ import {PHYSICAL_MIN_Y,PHYSICAL_MAX_Y} from '../world-height.mjs';
 import {isCandidateGeologyMaterial} from '../living-underworld/protected-entrance-envelope.mjs';
 import {mountainV8Material} from '../manual-biomes/mountain-v8-materials.mjs';
 import {readSettlementPlotBearing,settlementCellProtected} from './site-discovery.mjs';
-import {inspectPrestigeOrdinaryCaveFill} from './terrain-preparation-protection.mjs';
+import {inspectPrestigeOrdinaryCaveFill,isPrestigeOrdinaryCaveStoneShelf} from './terrain-preparation-protection.mjs';
 import {previewSettlementFootingFills} from './settlement-footing-fills.mjs';
 const solid=id=>id!==BLOCK.AIR&&(isCandidateGeologyMaterial(id)||[262,263,264].includes(id)||mountainV8Material(id)?.terrain===true);
 /** Read-only repair of a natural solid cap over a shallow ordinary cave.
@@ -19,7 +19,28 @@ export function planPrestigeBearingGap(world,site,x,z,{reservedAt,view=world,max
  if(!cap||!solid(cap.id)||world.get(x,cap.y,z)!==cap.id||settlementCellProtected(world,x,cap.y,z))return fail('unverified-natural-cap',[x,cap?.y,z]);
  // Preserve the full one-column radius around any natural water.
  for(let a=x-1;a<=x+1;a++)for(let b=z-1;b<=z+1;b++)for(let y=Math.min(0,cap.y-maxDepth-1);y<=PHYSICAL_MAX_Y;y++){const id=world.get(a,y,b);if(!Number.isSafeInteger(id)||id===76||world.getPack2State?.(a,y,b)?.id===76)return fail('protected-water-buffer',[a,y,b]);}
- const fills=[];let ground;for(let y=cap.y-1;y>PHYSICAL_MIN_Y&&cap.y-y<=maxDepth+1;y--){const id=view.get(x,y,z);if(id!==BLOCK.AIR){if(!solid(id)||!(solid(view.get(x,y-1,z))||view.get(x,y-1,z)===BLOCK.ORE)||settlementCellProtected(world,x,y,z)||settlementCellProtected(world,x,y-1,z)||reservedAt(x,y,z))return fail('unverified-gap-ground',[x,y,z]);ground=y;break;}if(fills.length>=maxDepth)return fail('gap-too-deep',[x,y,z]);const at=[x,y,z],check=inspectPrestigeOrdinaryCaveFill(world,at,{reservedAt});if(!check.ok)return fail(check.reason,check.at);fills.push({at,material:check.material,fill:BLOCK.STONE});}
+ const fills=[];let ground,retainedShelf=false;
+ for(let y=cap.y-1;y>PHYSICAL_MIN_Y&&cap.y-y<=maxDepth+1;y--){
+  const at=[x,y,z],id=view.get(...at);
+  if(id!==BLOCK.AIR){
+   if(!solid(id)||settlementCellProtected(world,...at)||settlementCellProtected(world,x,y-1,z)||reservedAt(...at))return fail('unverified-gap-ground',at);
+   const below=view.get(x,y-1,z);
+   if(solid(below)||below===BLOCK.ORE){
+    if(retainedShelf&&(reservedAt(x,y-1,z)!==false||world.get(...at)!==id||world.get(x,y-1,z)!==below||
+      world.base?.naturalAndLandmarkBlock(...at)!==id||world.base?.naturalAndLandmarkBlock(x,y-1,z)!==below))
+     return fail('unverified-gap-ground',at);
+    ground=y;break;
+   }
+   // Keep a proven cave-generated shelf intact. It is not bearing unless
+   // all the gaps around it reach the same bounded paired solid ground.
+   if(below===BLOCK.AIR&&isPrestigeOrdinaryCaveStoneShelf(world,at,{reservedAt})){retainedShelf=true;continue;}
+   return fail('unverified-gap-ground',at);
+  }
+  if(fills.length>=maxDepth)return fail('gap-too-deep',at);
+  const check=inspectPrestigeOrdinaryCaveFill(world,at,{reservedAt,allowVerifiedCaveShelfAbove:true});
+  if(!check.ok)return fail(check.reason,check.at);
+  fills.push({at,material:check.material,fill:BLOCK.STONE});
+ }
  if(ground===undefined||!fills.length)return fail('no-supported-gap',[x,cap.y,z]);const projected=previewSettlementFootingFills(view,fills),bearing=readSettlementPlotBearing(projected,x,z,site.biome);if(bearing?.topY!==cap.y||bearing.water)return fail('unverified-cave-gap-bearing',[x,cap.y,z]);return {ok:true,bearing,fills,ground,cap:cap.y};
 }
 

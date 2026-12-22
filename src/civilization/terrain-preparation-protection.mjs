@@ -220,11 +220,27 @@ export function observeGroveGround(world, x, z, { reservedAt, knownEmptyOwners =
 // The cut still requires actual solid geology at the target; a verified unowned district cave may only be adjacent.
 export function inspectPrestigeOrdinaryCaveAdjacentCut(world,at,options={}) { return inspectNaturalCell(world,at,'cut',{...options,allowOrdinaryCaveFill:true},isOrdinarySolid); }
 export function inspectPrestigeOrdinaryCaveFill(world,at,options={}) { return inspectNaturalCell(world,at,'fill',{...options,allowOrdinaryCaveFill:true,naturalCaveStoneNeighbor:true},isOrdinarySolid); }
+
+/** A thin naturally generated district cave stone shelf is retained, not a fill or cut target. */
+export function isPrestigeOrdinaryCaveStoneShelf(world,at,{reservedAt,knownEmptyOwners=[]}={}) {
+  if(!validCell(at)||typeof reservedAt!=='function')return false;
+  const base=world?.base??world, readers=world&&readOwners(world,knownEmptyOwners);
+  if(!readers||base?.generationProfile?.generator!=='mythwrought-world-ascension-v120')return false;
+  try{
+    const [x,y,z]=at, raw=baseBlock(...at,base.seed), district=base.liveDistrictAt(x,z);
+    return Number.isSafeInteger(base.seed)&&world.get(...at)===BLOCK.STONE&&
+      world.get(x,y-1,z)===BLOCK.AIR&&base.naturalAndLandmarkBlock(...at)===BLOCK.STONE&&
+      raw===BLOCK.AIR&&base.legacyBlockAt(...at)===raw&&Array.isArray(district?.caves)&&
+      district.caveMaterialAt?.(...at,raw)===BLOCK.STONE&&district.get(...at,raw)===BLOCK.STONE&&
+      !placedSourceAt(world,base,readers,at,reservedAt)&&
+      !protectedTerrainAt(world,base,at,'fill',true,true);
+  }catch{return false;}
+}
 export function inspectTerrainPreparationCell(world, at, action, options) {
   return inspectNaturalCell(world, at, action, options, isOrdinarySolid);
 }
 
-function inspectNaturalCell(world, at, action, { reservedAt = null, knownEmptyOwners = [], allowOrdinaryCaveFill = false, naturalCaveStoneNeighbor = false } = {}, canCut, grove) {
+function inspectNaturalCell(world, at, action, { reservedAt = null, knownEmptyOwners = [], allowOrdinaryCaveFill = false, naturalCaveStoneNeighbor = false, allowVerifiedCaveShelfAbove = false } = {}, canCut, grove) {
   if (!validCell(at) || !['cut', 'fill'].includes(action) || reservedAt !== null && typeof reservedAt !== 'function' ||
       !Array.isArray(knownEmptyOwners)) return blocked('invalid-proposal', at);
   const base = world?.base ?? world;
@@ -242,7 +258,8 @@ function inspectNaturalCell(world, at, action, { reservedAt = null, knownEmptyOw
       const cell = [at[0] + dx, at[1] + dy, at[2] + dz];
       if (!validCell(cell)) return blocked('unknown-neighbor', cell, material);
       const reason = placedSourceAt(world, base, readers, cell, reservedAt) ?? protectedTerrainAt(world, base, cell, action, allowOrdinaryCaveFill,
-        naturalCaveStoneNeighbor===true&&(dy===-1||dy===0&&(dx!==0||dz!==0)),
+        naturalCaveStoneNeighbor===true&&(dy===-1||dy===0&&(dx!==0||dz!==0)||
+          dy===1&&allowVerifiedCaveShelfAbove===true&&isPrestigeOrdinaryCaveStoneShelf(world,cell,{reservedAt,knownEmptyOwners})),
         action==='fill'&&dy===-1);
       if (grove?.has(worldKey(...cell)) && action === 'fill' && reason === 'district-feature' &&
           world.get(...cell) === grove.get(worldKey(...cell))) {
