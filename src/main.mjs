@@ -55,7 +55,7 @@ import {settlementClassForSite,settlementLandmarkId} from './civilization/settle
 import {enableOrdinarySettlementSlot, readOrdinarySettlementIndex, describeOrdinarySettlementLocation,
   storeOrdinarySettlementLocation, verifyOrdinarySettlementLocation, recoverOrdinarySettlementPlacement} from './civilization/ordinary-settlement-index.mjs';
 import {PHYSICAL_MAX_Y,runtimeSectionForY,runtimeSectionBounds,runtimeMeshKey,runtimeEditSections,physicalBodyRegions,upperOccupancyRevision,upperOccupancy} from './world-height.mjs';
-import {planHeightStream,surfaceTurnExchange,surfaceVisiblePrioritySignature} from './world-height-stream.mjs';
+import {planHeightStream,surfaceTurnExchange,surfaceGroundTurnExchange,surfaceVisiblePrioritySignature} from './world-height-stream.mjs';
 import {UPPER_GPU_OWNERS,SURFACE_CONSTRUCTION_GPU_OWNERS,UPPER_SECTION_BYTES,UPPER_STAGE_BYTES,admitUpperGpuBatch,upperGpuStats,validateUpperSectionGeometry,createUpperBatchBuilder,terrainGpuChunkBytes} from './world-height-budget.mjs';
 import {DEFAULT_WORLD_SEED,SELECTED_SEED_KEY,LEGACY_WORLD_KEY,worldSeedFromText,worldSlotKey} from './seeds.mjs';
 import {SKY_VERTEX_SHADER,SKY_FRAGMENT_SHADER,refineTwilightShader} from './sky.mjs';
@@ -6248,7 +6248,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     uploadInstancedRoof:(instances,indexBytes,indexedRoofSelectors)=>uploadPack3RoofInstances(gl,roofGpuForUpload(),instances,indexBytes,traceMeasure,indexedRoofSelectors)
   });
   let veilreachStreamStats=null;
-  const surfaceCandidates=[];
+  const surfaceCandidates=[],surfaceGroundCandidates=[];
   let surfacePriorityCenter='',surfacePriorityAttempts=new Set();
   function stream(planes){return traceMeasure?traceMeasure('stream',()=>streamOriginal(planes)):streamOriginal(planes);}
   function streamOriginal(planes){
@@ -6291,7 +6291,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         chunkWindow(player.x,player.z,sectionChunkRadius(section,visibleSections[0]))
           .map(c=>({...c,section})));
       surfaceCandidates.length=0;
-      const basePlan=planHeightStream(world,player,legacy,surfaceCandidates,planes);
+      surfaceGroundCandidates.length=0;
+      const basePlan=planHeightStream(world,player,legacy,surfaceCandidates,planes,surfaceGroundCandidates);
       const desired=bufferedSky?planVeilreachFlightStream(world,player,basePlan,bodyKeys,lookahead,chunks,islandRangeProbes):basePlan;
       upperOwnerCapacity=bufferedSky?UPPER_GPU_OWNERS:Math.max(UPPER_GPU_OWNERS,Math.min(SURFACE_CONSTRUCTION_GPU_OWNERS,desired.filter(c=>c.section>0&&c.occupied).length));
       wanted=new Set(desired.map(c=>runtimeMeshKey(c.cx,c.cz,c.section)));
@@ -6308,8 +6309,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(!chunks.has(k)&&!pending.has(k))
           pending.set(k,[c.cx,c.cz,c.section]);
       }
-    }else if(surfaceCandidates.length&&!pending.size){
-      const swap=surfaceTurnExchange(surfaceCandidates,planes,player,chunks);
+    }else if((surfaceCandidates.length||surfaceGroundCandidates.length)&&!pending.size){
+      const swap=surfaceTurnExchange(surfaceCandidates,planes,player,chunks)??
+        surfaceGroundTurnExchange(world,surfaceGroundCandidates,planes,player,chunks,wanted);
       if(swap){
         // Normal surface eviction before allocation. Keep the same mesh cadence,
         // retry, validation and upload paths; never exceed the admitted owner capacity.

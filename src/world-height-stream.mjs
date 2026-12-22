@@ -11,7 +11,7 @@ import {resolvePack5BuilderAsset} from './pack5-integration/catalog.mjs';
 // This is a sparse owner index, never a voxel scan. A Pack 5 anchor alone
 // cannot prove its footprint; only a real layer list permits physical indexing.
 const surfaceByWorld=new WeakMap();
-function constructionAtSurface(world){
+function constructionAtSurface(world,positive=false){
  if(typeof world.get!=='function'||!world.edits?.keys||!world.pack2Cells?.keys||
     (world.pack3Runtime!=null&&typeof world.pack3Runtime.entries!=='function')||!world.manual14Layer?.entriesInSection||
     world.pack5Layer&&world.pack5Layer.count?.()!==0&&typeof world.pack5Layer.list!=='function')return null;
@@ -22,12 +22,14 @@ function constructionAtSurface(world){
  }
  const revision=cache.read();
  if(cache.revision!==revision){
-  const occupied=new Set();
-  const mark=([x,y,z])=>{
-   if(runtimeSectionForY(y)===0)occupied.add(runtimeMeshKey(Math.floor(x/16),Math.floor(z/16),0));
+  const occupied=new Set(),solid=new Set();
+  const mark=([x,y,z],physical=true)=>{
+   if(runtimeSectionForY(y)!==0)return;
+   const key=runtimeMeshKey(Math.floor(x/16),Math.floor(z/16),0);
+   occupied.add(key);if(physical)solid.add(key);
   };
-  for(const cells of [world.edits,world.pack2Cells])
-   for(const id of cells.keys())mark(id.split(',').map(Number));
+  for(const id of world.edits.keys())mark(id.split(',').map(Number),Number.isInteger(world.edits.get?.(id))&&world.edits.get(id)>0);
+  for(const id of world.pack2Cells.keys())mark(id.split(',').map(Number));
   for(const row of world.pack3Runtime?.entries()??[])mark(row.at);
   // Use real rotated fixture backing cells, not an anchor approximation. The
   // same world mutation revision invalidates the cache on place/remove/restore.
@@ -36,13 +38,13 @@ function constructionAtSurface(world){
    for(const part of orientedParts(descriptor,row.rotation))
     mark(part.cell.map((v,i)=>v+row.anchor[i]));
   }
-  cache.occupied=occupied;
+  cache.occupied=occupied;cache.solid=solid;
   cache.revision=revision;
  }
- return c=>cache.occupied.has(runtimeMeshKey(c.cx,c.cz,0))||
+ return c=>(positive?cache.solid:cache.occupied).has(runtimeMeshKey(c.cx,c.cz,0))||
    world.manual14Layer.entriesInSection(c.cx,c.cz,0).length>0;
 }
-export function planHeightStream(world,player,legacy,surfaceCandidates,planes=null){
+export function planHeightStream(world,player,legacy,surfaceCandidates,planes=null,groundCandidates){
  const {x,feet,z}=player;
  const base=world.base??world;
  const active=runtimeSectionForY(feet)??0,cx=Math.floor(x/16),cz=Math.floor(z/16);
@@ -154,6 +156,18 @@ export function planHeightStream(world,player,legacy,surfaceCandidates,planes=nu
    if(!keys.has(k)&&occupied(c)&&keys.has(above)&&upperOccupancy(world,above,{natural:false})){chosen.push(c);keys.add(k);}
   }
  }
+ // Keep the stock initial allocation. The stationary exchange below needs
+ // actual uploaded bounds and water state before retiring any ground owner.
+ if(groundCandidates&&planes&&active===0&&!natural&&chosen.length>=25){
+  for(const c of ground){
+   if(Math.max(Math.abs(c.cx-cx),Math.abs(c.cz-cz))<=1)continue;
+   const key=runtimeMeshKey(c.cx,c.cz,0);
+   const [x,z]=[16*c.cx,16*c.cz],{minY,maxY}=runtimeSectionBounds(0);
+   groundCandidates.push({...c,key,bounds:[x,minY,z,x+16,maxY+1,z+16],
+    padded:[x-1,minY-1,z-1,x+17,maxY+2,z+17]});
+  }
+  if(groundCandidates.every(c=>keys.has(c.key)))groundCandidates.length=0;
+ }
  return chosen;
 }
 
@@ -189,3 +203,25 @@ export function surfaceTurnExchange(candidates,planes,player,chunks){
  return null;
 }
 
+
+/** Borrow one existing ground slot for exact authored geometry in the stock view. */
+export function surfaceGroundTurnExchange(world,candidates,planes,player,chunks,wanted){
+ if(!candidates.length||!planes||player.onGround!==true||player.feet<3||runtimeSectionForY(player.feet)!==0||
+    ![player.vX,player.vZ].every(Number.isFinite)||Math.hypot(player.vX,player.vZ)>.001)return null;
+ const authored=constructionAtSurface(world),physical=constructionAtSurface(world,true);
+ if(!authored||!physical)return null;
+ const inner=c=>Math.max(Math.abs(c.cx-Math.floor(player.x/16)),Math.abs(c.cz-Math.floor(player.z/16)))<=1;
+ const next=candidates.find(c=>!inner(c)&&!wanted.has(c.key)&&!chunks.has(c.key)&&
+    !outside(planes,c.bounds)&&physical(c));
+ if(!next)return null;
+ for(let i=candidates.length-1;i>=0;i--){
+  const c=candidates[i],gpu=chunks.get(c.key);
+  if(!gpu||!wanted.has(c.key)||inner(c)||authored(c)||!outside(planes,c.padded)||
+     gpu.waterCount!==0||gpu.water?.count>0)continue;
+  if((gpu.count||gpu.styledOpaque)&&!outside(planes,gpu.visualBounds)||
+     gpu.packedOpaque&&!outside(planes,gpu.packedOpaque.bounds)||
+     gpu.instancedRoof&&!outside(planes,gpu.instancedRoof.bounds))continue;
+  return {retire:c.key,next};
+ }
+ return null;
+}
