@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261222-alpha-desert013-catalog-dev-a';
-const ASSET_RELEASE='20261222-alpha-desert013-catalog-dev-a';
+const CACHE_NAME=CACHE_PREFIX+'20261222-alpha-resident-capacity-dev-a';
+const ASSET_RELEASE='20261222-alpha-resident-capacity-dev-a';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/coppermarket-shelter.json",
   "./src/veilreach/generation.mjs",
@@ -1745,6 +1745,7 @@ self.addEventListener('fetch',event=>{
     return direct(response)&&!response.headers.get('Content-Type')?.startsWith('text/html')?response:Response.error();
   })());
 });
+
 
 
 

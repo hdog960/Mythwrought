@@ -2,8 +2,8 @@ export const pins = {
   "expectedBuilderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "expectedIndexBytes": 1154641,
   "expectedIndexSha256": "066a8d2fbfcd65acb0a3625286150c54b614325b677c9cc732427187b1c8d5e2",
-  "expectedApprovalBytes": 1674336,
-  "expectedApprovalSha256": "0310154286e5669a4ff4f6016101879e25e27b23a6c047d30964284714feb42d",
+  "expectedApprovalBytes": 1674357,
+  "expectedApprovalSha256": "9edcdb94243235257f39677534da4f74547ee05e135738c7f419b94ee7ce9019",
   "geometry": {
     "691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78": "seed27051-desert-village",
     "215f985769bf82253eee01497b30eaf9b7128a139a78c52af6d0be8adfbd0e33": "seed27051-desert-village",

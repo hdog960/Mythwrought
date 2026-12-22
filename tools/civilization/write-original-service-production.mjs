@@ -13,6 +13,7 @@ import { requirePrestigeHandback } from './prestige-site-handback.mjs';
 
 const handbackGuards = new WeakMap();
 const approvedAlphaRows = new WeakMap();
+const approvedResidenceRows=new WeakMap();
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
 export function originalServiceReceiptReferences(entry, decisionSha256) {
@@ -44,6 +45,7 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
   for (const entry of entries) if (Object.hasOwn(entry, 'alphaSingleSitePolicySha256'))
     assert.ok(approvedAlphaRows.has(entry) && approvedAlphaRows.get(entry) === entry.alphaSingleSitePolicySha256 && !candidateOnly && !candidateReceiving,
       'Alpha single-site shortcut requires the typed owner writer');
+  for(const entry of entries)if(entry.residentCapacity!==undefined)assert.equal(approvedResidenceRows.get(entry),entry.residentCapacity,'Residential capacity requires the typed owner writer');
   const before = packet.admissions.length;
   const pending = candidateOnly || Boolean(candidateReceiving);
   if (pending) assert.ok(entries.every(entry => entry.originalVisual), 'A receiving candidate requires its own visual receipt');
@@ -57,7 +59,7 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
   packet.indexSha256 = sha(index);
   for (const entry of entries) {
     packet.admissions.push({ canonicalId: entry.canonicalId, sourceVersion: entry.sourceVersion,
-      settlements: entry.classes, placement: entry.placement, receipts: originalServiceReceiptReferences(entry, decisionSha256) });
+      settlements: entry.classes, placement: entry.placement, ...(entry.residentCapacity!==undefined&&{residentCapacity:entry.residentCapacity}), receipts: originalServiceReceiptReferences(entry, decisionSha256) });
   }
   const approvals = JSON.stringify(packet);
   const pins = { expectedBuilderHead: builderHead, expectedIndexBytes: Buffer.byteLength(index), expectedIndexSha256: sha(index),
@@ -126,6 +128,7 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
     if (result.state === 'existing') continue;
     assert.equal(result.state, 'ready-for-owner-write', JSON.stringify(result));
     assert.ok(!Object.hasOwn(entry, 'alphaSingleSitePolicySha256'), 'Candidate entry cannot supply an Alpha policy decision');
+    assert(!Object.hasOwn(entry,'residentCapacity'),'Caller cannot supply residential capacity');
     const row = { ...entry, ...result.writerEvidence, prefabQualificationReceiptSha256: result.prefabReceiptSha256,
       siteQualificationReceiptsSha256: result.siteReceiptSha256 };
     if (result.alphaSingleSitePolicySha256) {
@@ -138,6 +141,11 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
         siteReviews: ports.siteReviews, verifySite: ports.verifySite });
       handbackGuards.set(row, guard);
     }
+    if(entry.role==='residence'){
+      const {reviewedResidentialCapacity}=await import('./reviewed-residential-capacity.mjs');
+      row.residentCapacity=await reviewedResidentialCapacity({entry,prefab,sites,readArtifact:review.readResidentialArtifact});
+      approvedResidenceRows.set(row,row.residentCapacity);
+    }
     entries.push(row);
   }
   if (entries.length === 0) return { newlyAdmitted: 0, qualifiedVersions: current.size, geometryReads: 0 };
@@ -149,3 +157,5 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
     catalog, packet, geometry, payloads, entries,
   });
 }
+
+
