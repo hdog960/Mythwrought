@@ -119,7 +119,7 @@ export async function openPendingPrestigeSources(builder,production) {
         const {prepareReviewedInactiveTheaterFixtures}=await import('../../src/civilization/original-trade-shop-fixtures.mjs');
         await prepareReviewedInactiveTheaterFixtures(blueprint,sourceVersion);
       }
-      const {prepareAuthoredStageStairs,requiresAuthoredStageStairs}=await import('../../src/civilization/authored-stage-stair-receiving.mjs');
+      const {prepareAuthoredStageStairs,readPreparedAuthoredStageStairs,requiresAuthoredStageStairs}=await import('../../src/civilization/authored-stage-stair-receiving.mjs');
       if(requiresAuthoredStageStairs(blueprint))
         check(await prepareAuthoredStageStairs(blueprint,sourceVersion),'unverified-authored-stage-stairs');
       const {placement,targets,turnContracts,refusedTurns}=singleTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation);
@@ -129,17 +129,27 @@ export async function openPendingPrestigeSources(builder,production) {
         v.lowerLanding&&v.upperLanding).map(({x,y,z,lowerLanding,upperLanding})=>({at:[x,y,z],lowerLanding,upperLanding}));
       const contractSha256=hash(placement);
       const authorFeedback=symbolic.length?{reason:'unresolved-symbolic-stairs',cells:symbolic}:null;
+      let exactResolvedStairTransfer=false;
       if(authorFeedback&&canonicalId==='r2:theater:enchanted-forest:medium:01'){
         const {resolveAuthoredStageStairs}=await import('./authored-stage-stairs.mjs');
         const resolved=resolveAuthoredStageStairs(blueprint,sourceVersion);
         if(resolved.ok){
           authorFeedback.sourceResolution=resolved;
           authorFeedback.receiverReadiness='requires-native-authored-stair-and-site-proof';
+          const prepared=readPreparedAuthoredStageStairs(blueprint,sourceVersion);
+          const exactRows=rows=>rows.map(({at,asset,orientation,variant})=>({at,asset,orientation,variant}));
+          const unresolved=blueprint.voxels.filter(v=>v.shapeRotationStatus==='unresolved-symbolic');
+          exactResolvedStairTransfer=requiresAuthoredStageStairs(blueprint)&&resolved.sourceVersion===sourceVersion&&
+            prepared?.length===2&&symbolic.length===2&&unresolved.length===2&&resolved.choices.length===2&&
+            hash(exactRows(prepared))===hash(exactRows(resolved.choices))&&
+            hash(symbolic.map(s=>s.at))===hash(prepared.map(s=>s.at))&&
+            resolved.choices.every(c=>c.sourceClearance.forward&&c.sourceClearance.reverse);
+          if(exactResolvedStairTransfer)authorFeedback.receiverReadiness='exact-source-transfer-ready-site-proof-still-required';
         }
       }
       // Expose only the exact stock canonical contract/payload to the guarded owner writer.
       // Site, role, and approval receipts are still independently required.
-      return {...(!symbolic.length&&{placement,readTransfer}),report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,sourcePath:original.sourcePath,
+      return {...((!symbolic.length||exactResolvedStairTransfer)&&{placement,readTransfer}),report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,sourcePath:original.sourcePath,
         sourceBlob:original.sourceBlob,contractSha256,turns:placement.orientations[0],turnContracts,refusedTurns,
         dimensions:placement.dimensions,contacts:placement.foundations.length,
         entrance:placement.entrances[0],targets,voxels:blueprint.voxels.length,state:'pending-source-derived',
