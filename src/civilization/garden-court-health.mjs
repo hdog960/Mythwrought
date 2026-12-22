@@ -6,6 +6,8 @@ import { createWorldHealthHost, validWorldHealth } from '../age-of-integration/w
 const healthScope = ({ scope: { seed, generator } }, namespace) => Object.freeze({
   worldId: 'world:' + seed, profileId: generator, generation: 'civ:' + namespace + '-player-health',
 });
+/** Per-world player health journal for one clinic namespace. */
+export const wardHealthScope = (scope, namespace) => healthScope({ scope }, namespace);
 export const temperateHealthScope = healthScope(town, 'temperate-town');
 export const temperateCityHealthScope = healthScope(city, 'temperate-city');
 const reviewedWards = new Map([
@@ -15,12 +17,16 @@ const reviewedWards = new Map([
 const currentTownScope = healthScope({ scope: { ...town.scope, generator: 'mythwrought-world-ascension-v120' } }, 'temperate-town');
 const actorId = 'ordinary-player';
 
-export async function openGardenCourtHealth({ indexedDB, site = town.scope.site, generator, createTreatment, readTreatment,
-  isCurrent, isPatientPresent, ...ports }) {
+export async function openGardenCourtHealth({ indexedDB, site = town.scope.site, generator, ...ports }) {
   const ward = site === town.scope.site && generator === currentTownScope.profileId ?
     { scope: currentTownScope, namespace: 'temperate-town' } : reviewedWards.get(site);
   if (!ward || generator !== undefined && ward.scope.profileId !== generator) return null;
-  const { scope, namespace } = ward;
+  return openWardHealth({ ...ports, indexedDB, site, ward });
+}
+
+/** The same ordinary-player health owner and treatment journal for a clinic ward the caller has authenticated. */
+export async function openWardHealth({ indexedDB, site, ward: { scope, namespace }, createTreatment, readTreatment,
+  isCurrent, isPatientPresent, ...ports }) {
   const isPresent = state => state.settlement === site && isCurrent() && isPatientPresent();
   const treatment = createTreatment({ scope, actorId, isPresent });
   const validateState = raw => {

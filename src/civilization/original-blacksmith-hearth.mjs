@@ -1,11 +1,15 @@
 import { OPEN_FLUE_MASONRY } from '../block-packs/pack-4/hearth-civic.mjs';
 import { PAIRED_STONE_SLAB } from '../block-packs/pack-1/stone-shapes.mjs';
 
+export const snowBlacksmithSource = Object.freeze({ canonicalId: 'r3:blacksmith:snow:medium:1',
+  sourceVersion: '220e3a9cf9aec90da9840f0988a83270b1823575fe96de3966ee9aa872d2c596' });
 const originalHearths = new Map([
   ['r3:blacksmith:temperate:small:1', '5286d94566be0da942364102b5b42b937f212f347eda4baa52a080c06e3f8dd9'],
   ['r3:blacksmith:desert:small:1', '0b2d65cc23c3045dc02b445046d416c82ea754823b2e784d01511c4e4ffa18ea'],
   ['r3:blacksmith:desert:medium:1', 'b613ecfcafdd6a8a65f4843c416fd7d3b5d63e782ae767ef66c89e02aef7ef2d'],
   ['r3:blacksmith:desert:large:1', '8ed5be2c79cc6979830ac7bc2791a8a536d6eb2c032fbe91394895e154e8715c'],
+  // Builder adcdef73, roadmap-3/m1.mjs blob 189ac4de, createM1Blueprint('blacksmith','snow','medium').
+  [snowBlacksmithSource.canonicalId, snowBlacksmithSource.sourceVersion],
 ]);
 const bearingRoles = new Set(['structure', 'wall', 'flue-support', 'support']);
 const chimney = 'pack4:063';

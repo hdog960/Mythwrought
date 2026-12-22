@@ -3,6 +3,7 @@ import { fixtureOverlays as serviceFixtures } from '../../assets/civilization/or
 import { buildHearthsDoorSuccessor, createBuildingCatalog } from '../../assets/civilization/seed42/catalog-runtime.mjs';
 import { allowsNewAlphaBuilding } from './alpha-building-scope.mjs';
 import { openProductionBoundedSettlementCatalog } from './bounded-building-source.mjs';
+import { inspectCityCapability, inspectCityDraftServices, snowCityServices } from './city-capability.mjs';
 import { inspectSettlementHomes, readProductionResidenceCatalog } from './desert-village-residents.mjs';
 import { inspectDesertVillageWorkplaces, inspectVillageWorkplaces } from './desert-village-workplaces.mjs';
 import { inspectIcetrailShelter, inspectRegionalStableShelter } from './icetrail-animal-shelter.mjs';
@@ -107,6 +108,7 @@ export async function openOrdinaryDesertProduction({
   const townReady = desertTown.byCount.some(row => row.state === 'ready-for-terrain-survey');
   const desertCity = inspectSettlementCatalogCapacity({ ...scheduling, biome: 'desert', classification: 'city' });
   const cityReady = desertCity.byCount.some(row => row.state === 'ready-for-terrain-survey');
+  const snowCity = inspectCityCapability(scheduling, 'snow', snowCityServices);
   // External paired panels are separate from the immutable static placements.
   // The fixture source guard also runs when the original is materialized.
   const doorOverlays = { ...residences.doorOverlays };
@@ -124,13 +126,17 @@ export async function openOrdinaryDesertProduction({
     homeTemplates: residences.templates,
     villageBiomes,
     acceptsSite: site => site.classification === 'village' ? villageBiomes.includes(site.biome) :
-      site.biome === 'desert' && (site.classification === 'town' && townReady || site.classification === 'city' && cityReady),
+      site.biome === 'desert' && (site.classification === 'town' && townReady || site.classification === 'city' && cityReady) ||
+      site.biome === 'snow' && site.classification === 'city' && snowCity.ready,
     buildHearthsDoorSuccessor: blueprint => buildReviewedHearthOverlay(blueprint,
       opened.catalog.get(blueprint.id).sourceVersion, overlays, buildHearthsDoorSuccessor),
     async verifyServices(world, site, plots, surveyedPlots, { includeHomes = false, road, catalog = opened.catalog } = {}) {
       const homes = inspectSettlementHomes(world, site.id, plots, residences.templates, site.biome);
       let services;
-      if (site.classification === 'city') {
+      if (site.classification === 'city' && site.biome === 'snow') {
+        services = await inspectCityDraftServices(world, plots, { catalog, beds: homes.length,
+          minimumResidents: snowCity.minimumResidents, surveyedPlots, services: snowCityServices });
+      } else if (site.classification === 'city') {
         const { inspectOriginalDesertCityServices } = await import('./original-desert-city-services.mjs');
         services = await inspectOriginalDesertCityServices(world, site, plots, residences.templates, desertCity.minimumResidents,
           opened.catalog, surveyedPlots, homes.length);

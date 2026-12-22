@@ -6,16 +6,27 @@ import { observeGroundedService } from './grounded-service-visit.mjs';
 import { originalInstitutionPlacement } from './original-institution.mjs';
 import { inspectOriginalLibraryCourse } from './original-library-course.mjs';
 import { settlementLandmarkId } from './settlement-identity.mjs';
+import { snowLibrary } from './snow-library-librarian.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
 
-const intents = Object.freeze({ travel: ['walk-to-reading-room', 'walk-to-catalogue'],
-  rest: ['tend-reading-room', 'tend-catalogue'] });
+const desertLibrary = Object.freeze({ biome: 'desert', label: 'Desert Library', displayName: 'Librarian',
+  intents: Object.freeze({ travel: ['walk-to-reading-room', 'walk-to-catalogue'], rest: ['tend-reading-room', 'tend-catalogue'] }) });
 const facings = ['north', 'east', 'south', 'west'];
 const originalFloor = { 'live:wood': BLOCK.WOOD, 'live:stone': BLOCK.STONE };
+const isSnowLibrary = ({ canonicalId, sourceVersion }) =>
+  canonicalId === snowLibrary.canonicalId && sourceVersion === snowLibrary.sourceVersion;
 
 export function inspectPlacedDesertLibrary(world, blueprint, plot) {
-  if (blueprint.id !== plot.canonicalId || blueprint.biome !== 'desert') return null;
-  const course = inspectOriginalLibraryCourse(world, blueprint, plot);
+  return inspectPlacedLibrary(world, blueprint, plot, desertLibrary);
+}
+
+export function inspectPlacedSnowLibrary(world, blueprint, plot) {
+  return isSnowLibrary(plot) ? inspectPlacedLibrary(world, blueprint, plot, snowLibrary) : null;
+}
+
+function inspectPlacedLibrary(world, blueprint, plot, { biome, course: recorded }) {
+  if (blueprint.id !== plot.canonicalId || blueprint.biome !== biome) return null;
+  const course = inspectOriginalLibraryCourse(world, blueprint, plot, recorded);
   if (!course) return null;
   const { route } = course;
   const { overlay, materials } = originalInstitutionPlacement(blueprint, plot.sourceVersion);
@@ -36,16 +47,26 @@ export function inspectPlacedDesertLibrary(world, blueprint, plot) {
   return { route, catalogue, reading, floors, fixtures };
 }
 
-/** Attach the original library's staffed study to the existing citizen and Journal owners. */
-export async function openPlacedDesertLibrary(ports, { scope, placement, placementSha256 }, plots, catalog) {
+export function openPlacedDesertLibrary(ports, receipts, plots, catalog) {
   const plot = plots.find(candidate => catalog?.get(candidate.canonicalId)?.category === 'library');
-  if (!plot || !ports.isCurrent()) return null;
+  return openPlacedLibrary(ports, receipts, plot, catalog, desertLibrary);
+}
+
+/** Only the exact original that the catalog approves for Cities can open. */
+export function openPlacedSnowLibrary(ports, receipts, plots, catalog) {
+  return openPlacedLibrary(ports, receipts, plots.find(isSnowLibrary), catalog, snowLibrary);
+}
+
+/** Attach the original library's staffed study to the existing citizen and Journal owners. */
+async function openPlacedLibrary(ports, { scope, placement, placementSha256 }, plot, catalog, library) {
+  if (!plot || !catalog || !ports.isCurrent()) return null;
+  const { biome, displayName, intents } = library;
   const { canonicalId, sourceVersion } = plot;
   const blueprint = await catalog.loadBlueprint(canonicalId, { settlement: 'city', version: sourceVersion });
   if (!blueprint || !ports.isCurrent()) return null;
   const { getWorld, readPlayer, readSchoolPlayer = readPlayer, readCitizen, storage } = ports;
   const world = getWorld(), current = () => getWorld() === world && ports.isCurrent();
-  const course = inspectPlacedDesertLibrary(world, blueprint, plot);
+  const course = inspectPlacedLibrary(world, blueprint, plot, library);
   if (!course) return null;
   const { route, catalogue, reading, floors } = course;
   const revision = createMobSourceRevision(world);
@@ -55,13 +76,13 @@ export async function openPlacedDesertLibrary(ports, { scope, placement, placeme
     if (!current()) return false;
     const observedRevision = revision();
     if (lastRevision !== observedRevision) {
-      routeClear = JSON.stringify(inspectPlacedDesertLibrary(world, blueprint, plot)) === exactCourse;
+      routeClear = JSON.stringify(inspectPlacedLibrary(world, blueprint, plot, library)) === exactCourse;
       lastRevision = observedRevision;
     }
     return routeClear;
   }
   if (!participates()) return null;
-  const label = catalog.get(canonicalId).name ?? 'Desert Library';
+  const label = catalog.get(canonicalId).name ?? library.label;
   const classroom = { id: settlementLandmarkId(scope.site, 'library-catalogue'), label: label + ' Catalogue', point: catalogue };
   const studyRoom = { id: settlementLandmarkId(scope.site, 'library-reading-room'), label: label + ' Reading Room', point: reading };
   const worldScope = { worldId: 'world:' + scope.seed, profileId: scope.generator };
@@ -70,7 +91,7 @@ export async function openPlacedDesertLibrary(ports, { scope, placement, placeme
   const citizen = await openWorkplaceCitizen({ indexedDB, storage, scope: worldScope,
     placement: { scope, digest: placementSha256 }, placementReceipt: placement, reference: placement.request.evidence,
     isCurrent: current, participates, scopeToSite: true, registryGeneration: id, workplace: id,
-    displayName: 'Librarian', appearance: 'aw:root-archivist', biome: 'desert',
+    displayName, appearance: 'aw:root-archivist', biome,
     assignment: { id, occupation: 'librarian', home: route[0], readingRoom: route.at(-1), placement: placementSha256 },
     shifts: [route.slice(1), route.slice(0, -1).reverse()], intents,
   });

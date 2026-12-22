@@ -133,6 +133,19 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
     const visits = await openCombinedSeed180VillageVisits(activePorts);
     return visits && Object.freeze({ ...visits, site: scope.site, citizens: [], isCurrent, isTradeAvailable: () => false });
   }
+  if (classification === 'city' && biome === 'snow') {
+    const { openCityServices, snowCityServices } = await import('./city-capability.mjs');
+    const services = await openCityServices(activePorts, receipts,
+      catalog ?? await Promise.resolve().then(readCatalog).catch(() => null), { biome, services: snowCityServices });
+    if (!services) return null;
+    const residents = plots.some(({ canonicalId }) => canonicalId.includes(':house:')) ?
+      await openOrdinaryVillageResidents(activePorts, receipts, biome) : [];
+    if (!isCurrent()) return null;
+    const trade = routeStockSettlementVenues(services.venues);
+    return Object.freeze({ ...services.fields, site: scope.site, citizens: [...residents, ...services.citizens],
+      observe: services.observe, isCurrent, get commerce() { return trade.commerce; },
+      get commerceLabel() { return trade.commerceLabel; }, openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable });
+  }
   if (classification === 'city' && biome === 'desert') {
     const temple = openOriginalDesertTemple(activePorts, receipts, plots);
     const hasLibrary = plots.some(plot => catalog?.get(plot.canonicalId)?.category === 'library');

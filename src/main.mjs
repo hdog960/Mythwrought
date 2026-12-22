@@ -1261,7 +1261,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const avalancheHospitalHealer=civCitizens.find(citizen=>citizen.id.startsWith('citizen:avalanche-field-hospital:'));
   const connectAvalancheHospital=developmentHost?.connectAvalancheHospital;
   let avalancheHealth=null,mountAvalancheHealth=null;
-  let gardenCourtHealth=null;
+  let gardenCourtHealth=null,ordinaryClinicHealth=null;
   const sunshaleAttendant=civCitizens.find(citizen=>citizen.id.startsWith('citizen:sunshale:'));
   const dunefluteInnkeeper=civCitizens.find(citizen=>citizen.id.startsWith('citizen:duneflute:'));
   const frostmugInnkeeper=civCitizens.find(citizen=>citizen.id.startsWith('citizen:frostmug:'));
@@ -1520,7 +1520,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       ordinaryLocations=new Map(ordinary.map(({location})=>[
         location.scope.site,{...location,roadCells:new Set(location.roads),discovered:false},
       ]));
+      // One clinic owns player health per session: a stock clinic first, never beside the preview fixture.
+      const ordinaryClinic=ordinary.find(row=>row.owner.clinic)?.owner.clinic;
       if(settlement?.createTemperateTreatment)void mountGardenCourtHealth(settlement,writer);
+      else if(!connectAvalancheHospital&&ordinaryClinic)void mountOrdinaryClinicHealth(ordinaryClinic,writer);
       if(population||settlement||ordinary.length)restartMobRenderer();
       const merchant=stockTradeVenue();
       if(merchant?.commerce)void mountStockCityInventory(merchant);
@@ -1552,6 +1555,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     avalancheHealth=null;
     gardenCourtHealth?.close();
     gardenCourtHealth=null;
+    ordinaryClinicHealth?.close();
+    ordinaryClinicHealth=null;
     mobSession=null;
   }
   function disposeLiveMobSession(){releaseLiveMobSession(true);}
@@ -2784,7 +2789,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     dungeonDiscovery?.tickFloods();
     dungeonDiscovery?.tickPlatforms();
     dungeonDiscovery?.tickTraps();
-    const clinicHealth=gardenCourtHealth?.health??avalancheHealth?.health;
+    const clinicHealth=gardenCourtHealth?.health??avalancheHealth?.health??ordinaryClinicHealth?.health;
     if(mobSession&&clinicHealth?.isCurrent()&&dungeonDiscovery?.trapStatus()?.exposure.length)
       void dungeonDiscovery.settleTrapDamage(mobSession.settleDamage).catch(()=>{});
     dungeonDiscovery?.tickGravity();
@@ -3183,6 +3188,62 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(owner.health.project()?.health===0){respawnPrototype();void session.revive();}
     }catch{if(isCurrent())message('The Garden-Court health record is unavailable.');}
   }
+  const ordinaryClinicControls=document.createElement('div');
+  ordinaryClinicControls.className='world-context-actions';
+  ordinaryClinicControls.hidden=true;
+  const ordinaryClinicAid=document.createElement('button');
+  ordinaryClinicAid.type='button';
+  ordinaryClinicAid.className='action';
+  ordinaryClinicControls.append(ordinaryClinicAid);
+  let ordinaryClinicLabel='';
+  async function mountOrdinaryClinicHealth(clinic,writer){
+    const healthWorld=world,session=writer.session;
+    const isCurrent=()=>world===healthWorld&&mobSession===session&&mobWriter===writer&&writer.isCurrent()&&!storageReadOnly;
+    const readPlayer=()=>!nativeDimension&&!g2CreativeEnabled?shrinePlayer():null;
+    try{
+      const {openWardHealth,wardHealthScope}=await import('./civilization/garden-court-health.mjs');
+      if(!isCurrent())return;
+      const generator=healthWorld.base?.generationProfile?.generator;
+      const owner=await openWardHealth({indexedDB:databaseFactory,site:clinic.healthSite,
+        ward:{scope:wardHealthScope({seed:healthWorld.seed,generator},'snow-city'),namespace:'snow-city'},
+        createTreatment:clinic.createTreatment,readTreatment:()=>readPlayer()?clinic.readTreatment():null,
+        isPatientPresent:()=>Boolean(readPlayer()),isCurrent,
+        legacyHealth:()=>session.status().health,now:()=>Math.floor(session.status().elapsed*1000),
+        authorizeDamage(event){
+          if(!readPlayer()||event?.type!=='damage'||event.target!=='player')return false;
+          if(dungeonDiscovery?.authorizesTrapDamage(event))return true;
+          const source=session.engine.get(event.source);
+          return source?.species.classification==='hostile'&&source.species.combat.damage===event.amount&&
+            session.query.residentAt(source.position);
+        },
+        candidateRespawn(){
+          const spawn=newPlayer(healthWorld);
+          return isCurrent()&&Math.hypot(player.x-spawn.x,player.z-spawn.z)<.05&&
+            Math.abs(player.feet-spawn.feet)<.2&&!collides(healthWorld,player.x,player.feet,player.z);
+        },
+      });
+      if(!owner||!isCurrent()||gardenCourtHealth||avalancheHealth||!session.useCanonicalHealth(owner.health)){owner?.close();return;}
+      ordinaryClinicHealth=owner;
+      ordinaryClinicLabel=clinic.label;
+      ordinaryClinicAid.textContent='Ask '+clinic.label+' for aid';
+      if(!ordinaryClinicControls.isConnected)canvas.parentElement.append(ordinaryClinicControls);
+      if(owner.health.project()?.health===0){respawnPrototype();void session.revive();}
+    }catch{if(isCurrent())message('The field hospital health record is unavailable.');}
+  }
+  ordinaryClinicAid.onclick=async event=>{
+    const owner=ordinaryClinicHealth;
+    if(!owner?.observe()||nativeDimension||g2CreativeEnabled)return;
+    ordinaryClinicAid.disabled=true;
+    try{
+      const result=await owner.treat();
+      if(owner!==ordinaryClinicHealth)return;
+      if(result.ok){
+        const {healthBefore,healthAfter}=JSON.parse(result.receipt.outcome);
+        message(ordinaryClinicLabel+' restored '+(healthAfter-healthBefore)+' health.');
+      }else message(result.reason==='full-health'?'Your health is already full.':'Stand in the staffed treatment room for aid.');
+    }catch{if(owner===ordinaryClinicHealth)message('The treatment could not be saved. Try again.');}
+    finally{ordinaryClinicAid.disabled=false;if(event.detail>0)canvas.focus({preventScroll:true});}
+  };
   gardenCourtAid.onclick=async event=>{
     const owner=gardenCourtHealth;
     if(!owner?.observe()||nativeDimension||g2CreativeEnabled)return;
@@ -3874,7 +3935,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         ordinaryDeferred=null;
       const deferred=ordinaryDeferred?.id===id?ordinaryDeferred:null;
       const classification=sites.settlementClassAtRegion(active.seed,regionX,regionZ);
-      const biomes=classification==='village'?sites.civilizationBiomes:['desert'];
+      const biomes=generation.ordinaryDiscoveryBiomes(classification);
       if(!biomes.some(biome=>sites.mayHaveSettlementBiome(active.seed,regionX,regionZ,biome,false))){
         ordinaryRefusals.add(id);
         return;
@@ -6415,6 +6476,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(stockCommerceControls)stockCommerceControls.hidden=stockCommerceDialog.open||!stockTradeVenue()?.isTradeAvailable();
     if(hospitalControls)hospitalControls.hidden=!avalancheHealth?.observe();
     gardenCourtControls.hidden=nativeDimension||g2CreativeEnabled||!gardenCourtHealth?.observe();
+    ordinaryClinicControls.hidden=nativeDimension||g2CreativeEnabled||!ordinaryClinicHealth?.observe();
     updateWillowchoirQuestControls?.();
     stockTemple?.update();
     willowchoirTemple?.update();
@@ -8952,6 +9014,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           saveLease:villagePlayLease?.isCurrent()===true,surveying:Boolean(ordinarySurvey),
           deferred:ordinaryDeferred?.id??null,surveyStarts:ordinarySurveyStarts,
           phase:canvas.dataset.ordinaryVillagePhase});
+      },
+      ordinaryClinic(site){
+        const clinic=ordinaryStock.find(owner=>owner.site===site)?.clinic;
+        return clinic?Object.freeze({healer:mobSession?.citizenStatus?.(clinic.citizen.id)??null,treatment:clinic.readTreatment(),
+          health:ordinaryClinicHealth?.health.project()??null,owner:ordinaryClinicHealth?'ordinary-clinic':
+            gardenCourtHealth?'garden-court':avalancheHealth?'preview-fixture':null}):null;
       },
       ordinaryVillageWorkday(occupation,site){
         const owners=site===undefined?ordinaryStock:ordinaryStock.filter(owner=>owner.site===site);

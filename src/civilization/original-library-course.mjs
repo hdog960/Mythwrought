@@ -8,8 +8,9 @@ const moves = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 const key = point => point.join(',');
 const { species } = ELDERWOOD_WORKERS.find(({ id }) => id === 'aw:root-archivist');
 
-/** Follow the authored navigation between two original rooms at walking height. */
-export function inspectOriginalGroundedInstitutionCourse(world, original, plot, firstKind, destinationKind) {
+/** Follow the authored navigation between two original rooms at walking height.
+ * A recorded course keeps the doorway offsets that a cell-centered walk cannot find. */
+export function inspectOriginalGroundedInstitutionCourse(world, original, plot, firstKind, destinationKind, recorded) {
   const first = original.spaces.find(({ kind }) => kind === firstKind)?.access;
   const destination = original.spaces.find(({ kind }) => kind === destinationKind)?.access;
   if (!first || !destination) return null;
@@ -22,6 +23,11 @@ export function inspectOriginalGroundedInstitutionCourse(world, original, plot, 
   const waypoints = new Set(original.navigation.map(({ at }) => key(at)));
   if (!waypoints.has(key(first)) || !waypoints.has(key(destination)) ||
       !query.grounded(place(first), species.body) || !query.grounded(place(destination), species.body)) return null;
+  if (recorded) {
+    const local = recorded.map(point => point.map(Math.floor)), route = recorded.map(playerAt);
+    return key(local[0]) === key(first) && key(local.at(-1)) === key(destination) && local.every(cell => waypoints.has(key(cell))) &&
+      route.every(point => query.grounded(point, species.body)) ? { first, destination, local, route } : null;
+  }
   const prior = new Map([[key(first), null]]);
   const queue = [first], goal = key(destination);
   for (let index = 0; index < queue.length && !prior.has(goal); index++) {
@@ -42,8 +48,8 @@ export function inspectOriginalGroundedInstitutionCourse(world, original, plot, 
 }
 
 /** Derive a librarian's course from the original catalogue and reading room. */
-export function inspectOriginalLibraryCourse(world, original, plot) {
+export function inspectOriginalLibraryCourse(world, original, plot, recorded) {
   if (original.type !== 'library') return null;
-  const course = inspectOriginalGroundedInstitutionCourse(world, original, plot, 'catalogue', 'reading-room');
+  const course = inspectOriginalGroundedInstitutionCourse(world, original, plot, 'catalogue', 'reading-room', recorded);
   return course && { catalogue: course.first, reader: course.destination, local: course.local, route: course.route };
 }

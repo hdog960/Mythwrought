@@ -318,8 +318,13 @@ export function createLiveMobSession({
       }
     }
     if(!owner.isCurrent()){
-      const position=citizen.actorId&&engine.get(citizen.actorId)?.position;
+      const actor=citizen.actorId&&engine.get(citizen.actorId),position=actor?.position;
       if(citizen.actorId){
+        if(!owner.continueUnloaded){
+          // Pause body and schedule together, so the cleared route resumes from one place that Save accepts.
+          if(actor?.grounded)owner.saveWorkday?.(citizen.workday.snapshot([...position]));
+          citizen.workday=owner.createWorkday();
+        }
         engine.transition(citizen.actorId,'removed');
         citizenActors.delete(citizen.actorId);
       }

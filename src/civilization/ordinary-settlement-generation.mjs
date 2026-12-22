@@ -1,4 +1,5 @@
 import { allowsNewAlphaBuilding } from './alpha-building-scope.mjs';
+import { snowCityServices, staffsEveryCityRole } from './city-capability.mjs';
 import { prepareProceduralSettlementRegion } from './combined-settlement-region.mjs';
 import { createHearthRoofScreen } from './hearth-materializer.mjs';
 import { withReviewedSettlementStartup } from './placement-owner.mjs';
@@ -7,12 +8,18 @@ import { createCityPlotBudgetScreen } from './settlement-materializer.mjs';
 import { createSettlementBearingTerrainReader } from './settlement-foundation-centers.mjs';
 import { supportsStockPack3RoofInstancing } from '../builder-assets/pack3-live.mjs';
 import { MANUAL14_EXPANDED_MAX_ROWS } from '../builder-assets/manual14-expanded-documents.mjs';
-import { createRegionalBearingReader, proceduralSettlementSites, readSettlementPlotBearing,
+import { civilizationBiomes, createRegionalBearingReader, proceduralSettlementSites, readSettlementPlotBearing,
   settlementBiomeAt, settlementRegionAt } from './site-discovery.mjs';
 
 const retryableLayouts = new Set(['incomplete-settlement', 'incomplete-settlement-functions', 'incomplete-settlement-housing',
   'disconnected-settlement', 'incomplete-settlement-services', 'construction-layout-refused', 'road-preflight', 'road-navigation']);
 const regionalSiteAttempts = 3;
+
+/** Biomes worth a site survey before the catalog loads. The production rules still decide each site. */
+export function ordinaryDiscoveryBiomes(classification, snowServices = snowCityServices) {
+  if (classification === 'village') return civilizationBiomes;
+  return classification === 'city' && staffsEveryCityRole(snowServices) ? ['desert', 'snow'] : ['desert'];
+}
 
 /** Region admission starts with a resident, grounded Survival player. */
 export function observeOrdinarySettlementRegion(world, pose, isResident) {

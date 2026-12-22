@@ -1,4 +1,4 @@
-import { deliveryStockForPolicy, desertBlacksmithStockPolicy } from '../age-of-discovery/commerce-settlement.mjs';
+import { deliveryStockForPolicy, desertBlacksmithStockPolicy, snowBlacksmithStockPolicy } from '../age-of-discovery/commerce-settlement.mjs';
 import { PAIRED_STONE_SLAB } from '../block-packs/pack-1/stone-shapes.mjs';
 import { OPEN_FLUE_MASONRY } from '../block-packs/pack-4/hearth-civic.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
@@ -10,7 +10,7 @@ import { waterImmersion } from '../physics.mjs';
 import { collides } from '../voxel.mjs';
 import { ELDERWOOD_WORKERS } from '../world-ascension/aetherwilds-workplace-actors.mjs';
 import { matchesServiceFloor, observeGroundedService } from './grounded-service-visit.mjs';
-import { hasOriginalBlacksmithHearth } from './original-blacksmith-hearth.mjs';
+import { hasOriginalBlacksmithHearth, snowBlacksmithSource } from './original-blacksmith-hearth.mjs';
 import { readVillageCohortPlacements, readVillageExtensionPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
 import { redwashTerms } from './redwash-stock-commerce.mjs';
 import { combinedVillagePlacementScope, readCombinedVillagePlacementReceipt } from './service-placement.mjs';
@@ -26,6 +26,13 @@ const smith = { ...species, movement: { ...species.movement, stepHeight: 0 } };
 const intents = { travel: ['walk-to-anvil', 'return-to-forge-stock'], rest: ['work-at-anvil', 'sort-forge-stock'] };
 const pointKey = point => point.join(',');
 const smallDesertForge = 'r3:blacksmith:desert:small:1';
+// The one Snow original whose authored forge bay, stock bay, anvil and hearth match the Desert smithy course.
+export const snowMediumForge = snowBlacksmithSource.canonicalId;
+const smithBiomes = {
+  desert: { registryGeneration: 'civ-desert-blacksmith', label: 'Desert Blacksmith', stockPolicy: desertBlacksmithStockPolicy },
+  snow: { registryGeneration: 'civ-snow-blacksmith', label: 'Snow Blacksmith', stockPolicy: snowBlacksmithStockPolicy },
+};
+const smithBiome = canonicalId => canonicalId.split(':')[2];
 const coppermarketForge = Object.freeze({
   site: 'civ:surface-v1:1467945716:5:1',
   predecessor: 'b3a794dfc95b9e3fce9a74136a70622d2e924f0cd569f808705b0245e8bb08a9',
@@ -129,14 +136,15 @@ async function openOriginalBlacksmithCourse(ports, plot, readBlueprint) {
 }
 
 function registerOriginalBlacksmith(ports, { scope, placement, placementSha256 }, mounted,
-  indexedDB, servesAtStation) {
+  indexedDB, servesAtStation, biome = 'desert') {
   const { course: { route }, current, participates } = mounted;
   const id = scope.site + ':blacksmith';
+  const { registryGeneration } = smithBiomes[biome];
   return openWorkplaceCitizen({ ...ports, indexedDB,
     scope: { worldId: 'world:' + scope.seed, profileId: scope.generator },
     placement: { scope, digest: placementSha256 }, placementReceipt: placement, reference: placement.request.evidence,
-    isCurrent: current, participates, scopeToSite: true, registryGeneration: 'civ-desert-blacksmith', workplace: id,
-    displayName: 'Blacksmith', appearance: 'aw:seed-trader', biome: 'desert',
+    isCurrent: current, participates, scopeToSite: true, registryGeneration, workplace: id,
+    displayName: 'Blacksmith', appearance: 'aw:seed-trader', biome,
     assignment: { id, occupation: 'blacksmith', home: route[0], station: route.at(-1), placement: placementSha256 },
     shifts: [route.slice(1), route.slice(0, -1).reverse()], intents, trackCycles: true, servesAtStation,
   });
@@ -172,6 +180,16 @@ export async function openPlacedDesertBlacksmith(ports, receipts, plots, catalog
   return mounted ? openBlacksmithVenue(ports, receipts, plot, mounted, catalog) : null;
 }
 
+/** The same anvil workday and stock service, bound only to the exact authored Snow medium forge in a Snow City. */
+export async function openPlacedSnowBlacksmith(ports, receipts, plots, catalog) {
+  if (settlementClassForSite(receipts.scope.site) !== 'city') return null;
+  const plot = plots.find(({ canonicalId, sourceVersion }) => canonicalId === snowMediumForge &&
+    snowBlacksmithStockPolicy(canonicalId) && hasOriginalBlacksmithHearth(canonicalId, sourceVersion));
+  const mounted = await openOriginalBlacksmithCourse(ports, plot,
+    (id, version) => catalog?.loadBlueprint(id, { settlement: 'city', version }));
+  return mounted ? openBlacksmithVenue(ports, receipts, plot, mounted, catalog) : null;
+}
+
 export async function openReviewedCoppermarketSmallForge(ports, baseline, readCatalog) {
   const { scope, placementSha256, pavedStageSha256 } = baseline;
   const { site, predecessor, road, extension, digest, sourceVersion, origin } = coppermarketForge;
@@ -196,9 +214,10 @@ async function openBlacksmithVenue(ports, receipts, plot, mounted, catalog) {
   const { canonicalId, sourceVersion } = plot;
   const { course: { route, publicCell, anvil }, current, participates } = mounted;
   const { getWorld, readPlayer, readCitizen } = ports;
-  const label = catalog.get(canonicalId)?.name ?? 'Desert Blacksmith';
+  const biome = smithBiome(canonicalId);
+  const label = catalog.get(canonicalId)?.name ?? smithBiomes[biome].label;
   const id = scope.site + ':blacksmith';
-  const stockPolicyRevision = desertBlacksmithStockPolicy(canonicalId);
+  const stockPolicyRevision = smithBiomes[biome].stockPolicy(canonicalId);
   const supply = deliveryStockForPolicy(stockPolicyRevision);
   if (!supply) return null;
   const readPublic = () => observeGroundedService({ getWorld, readPlayer, isCurrent: participates, point: publicCell, floor,
@@ -206,7 +225,7 @@ async function openBlacksmithVenue(ports, receipts, plot, mounted, catalog) {
   })?.read();
   const indexedDB = mountainV8DatabaseFactory(ports.indexedDB);
   const citizen = await registerOriginalBlacksmith(ports, receipts, mounted, indexedDB,
-    () => ports.canTrade?.() === true && readSupplyCycle() > 0 && Boolean(readPublic()));
+    () => ports.canTrade?.() === true && readSupplyCycle() > 0 && Boolean(readPublic()), biome);
   if (!citizen) return null;
   function readSupplyCycle() {
     return Math.min(citizen.readCompletedCycles() ?? 0, supply.foundingLots);

@@ -12,13 +12,21 @@ const placement = Object.freeze({ scope, digest });
 const reference = villagePlacementReceiptReference(scope, digest, 'extension', 'snow-signed-library');
 const { source, claim } = villagePlacementReceiptRoute(reference);
 const citizenId = 'citizen:snow-library:19777:librarian';
-// Both original doorways need the open leaf's crossing offset.
-const course = Object.freeze([
-  [6.5, 2, 15.5], [6.5, 2, 14.5], [6.5, 2, 13.5], [6.5, 2, 12.5], [7.5, 2, 12.5],
-  [7.6, 2, 11.5], [7.5, 2, 10.5], [7.5, 2, 9.5], [7.5, 2, 8.5], [7.5, 2, 7.5],
-  [8.5, 2, 7.5], [9.5, 2, 7.5], [10.5, 2, 7.6], [11.5, 2, 7.5], [11.5, 2, 6.5],
-  [12.5, 2, 6.5], [13.5, 2, 6.5], [14.5, 2, 6.5], [15.5, 2, 6.5], [16.5, 2, 6.5],
-].map(point => Object.freeze(point.map((coordinate, axis) => coordinate + origin[axis]))));
+
+/** The exact original and its librarian's recorded day, in the building's own coordinates. */
+export const snowLibrary = Object.freeze({
+  canonicalId, sourceVersion, biome: 'snow', label: 'Snow Library', displayName: 'Snow Librarian',
+  // Both original doorways need the open leaf's crossing offset.
+  course: Object.freeze([
+    [6.5, 2, 15.5], [6.5, 2, 14.5], [6.5, 2, 13.5], [6.5, 2, 12.5], [7.5, 2, 12.5],
+    [7.6, 2, 11.5], [7.5, 2, 10.5], [7.5, 2, 9.5], [7.5, 2, 8.5], [7.5, 2, 7.5],
+    [8.5, 2, 7.5], [9.5, 2, 7.5], [10.5, 2, 7.6], [11.5, 2, 7.5], [11.5, 2, 6.5],
+    [12.5, 2, 6.5], [13.5, 2, 6.5], [14.5, 2, 6.5], [15.5, 2, 6.5], [16.5, 2, 6.5],
+  ].map(point => Object.freeze(point))),
+  intents: Object.freeze({ travel: ['walk-to-reading-hall', 'walk-to-catalogue'], rest: ['tend-reading-hall', 'tend-catalogue'] }),
+});
+const course = Object.freeze(snowLibrary.course.map(point =>
+  Object.freeze(point.map((coordinate, axis) => coordinate + origin[axis]))));
 const landmark = Object.freeze({ id: 'snow-library', label: 'Snow Library', point: Object.freeze([5306, 11, 4334]) });
 
 export function readSnowLibraryWorkday(receipt) {
@@ -32,9 +40,9 @@ export function readSnowLibraryWorkday(receipt) {
 export function openSnowLibraryLibrarian(ports, { course, placement, reference, citizenId }) {
   return openWorkplaceCitizen({ ...ports, placement, reference,
     shifts: [course.slice(1), course.slice(0, -1).reverse()],
-    displayName: 'Snow Librarian', appearance: 'aw:root-archivist', biome: 'snow', workplace: 'snow-library',
+    displayName: snowLibrary.displayName, appearance: 'aw:root-archivist', biome: snowLibrary.biome, workplace: 'snow-library',
     registryGeneration: 'civ-host-fixture-snow-librarian',
     assignment: { id: citizenId, occupation: 'librarian', home: course[0], readingHall: course.at(-1), placement: placement.digest },
-    intents: { travel: ['walk-to-reading-hall', 'walk-to-catalogue'], rest: ['tend-reading-hall', 'tend-catalogue'] },
+    intents: snowLibrary.intents,
   });
 }
