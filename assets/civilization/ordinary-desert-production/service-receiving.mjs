@@ -228,5 +228,16 @@ export const fixtureOverlays = {
   "r1:greenhouse:snow:medium:004": {
     "sourceVersion": "fe118031ae5da15a6f3e91a92051c3dc887e5f4b3f6e74db38a30e2bb02056ce",
     "overrides": []
+  },
+  "r1:greenhouse:desert:medium:002": {
+    "sourceVersion": "66941c2e84b648cd45a5ed19db8ce75d2d6bb4db1f0d24d81b67564c1d7b56c9",
+    "overrides": [
+      [
+        4046,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ]
+    ]
   }
 };
