@@ -17,7 +17,9 @@ import { previewInitialHill } from './preview-initial-prestige-grade.mjs';
 import { createHash } from 'node:crypto';
 import { createMobSourceRevision } from '../../src/mobs/source-edit-epoch.mjs';
 import { PHYSICAL_MAX_Y } from '../../src/world-height.mjs';
-import { BLOCK, baseBlock, worldKey } from '../../src/voxel.mjs';
+import { WORLD_MAX_Y } from '../../src/depth.mjs';
+import { voxelLandmarksForChunk } from '../../src/voxel-landmarks.mjs';
+import { BLOCK, baseBlock, terrainHeight, worldKey } from '../../src/voxel.mjs';
 import { draftVillagePlacementStorage, readVillagePlacementSave } from '../../src/civilization/placement-save-repair.mjs';
 import { allowsNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
@@ -88,6 +90,15 @@ export function claimedColumns(base, x0, z0, x1, z1, world, owners, released, fo
       if (!Array.isArray(plan.cells)) return null;
       for (const [x,,z] of plan.cells) claim(x,z,'landmark');
     }
+  }
+  // The older voxel landmark layer is distinct from district courts and trees.
+  // Index only real, still-present authored landmark cells before lot ranking.
+  // The stock receiver remains responsible for exact collision/protection checks.
+  if(base instanceof FourRegionWorld)for(let cz=Math.floor(z0/16);cz<=Math.floor(z1/16);cz++)for(let cx=Math.floor(x0/16);cx<=Math.floor(x1/16);cx++){
+    const shape=voxelLandmarksForChunk(cx,cz,base.seed,{heightAt:terrainHeight,baseAt:baseBlock,maxY:WORLD_MAX_Y,
+      grass:BLOCK.GRASS,air:BLOCK.AIR,stone:BLOCK.STONE,wood:BLOCK.WOOD,crystal:BLOCK.CRYSTAL,ore:BLOCK.ORE});
+    for(const [cell,id] of shape.blocks){const [x,y,z]=cell.split(',').map(Number);if(x<x0||x>x1||z<z0||z>z1)continue;
+      if(base.legacyBlockAt(x,y,z)===id&&base.naturalAndLandmarkBlock(x,y,z)===id)claim(x,z,'landmark');}
   }
   return blocked;
 }

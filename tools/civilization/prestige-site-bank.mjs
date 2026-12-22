@@ -91,14 +91,14 @@ export function dispatch(candidate,out,{rankOnly=false,builder,report,reportSha2
     return {site:request.site.id,seed:request.seed,region:opened.region,file,request,pair,...(pair?{open:0,level:0,bearingReads:0}:rankBankSite(opened,candidate)),ms:Math.round(performance.now()-start)};
   }).filter(Boolean).sort((a,b)=>Number(Boolean(b.pair))-Number(Boolean(a.pair))||b.level-a.level||b.open-a.open);
   const rankWallMs=Math.round(performance.now()-rankStart);
-  const chosen=[],attempts=[...skipped];
+  const chosen=[],attempts=[...skipped];let attemptSequence=0;
   for(const row of ranked){
     const {request,...facts}=row; facts.rankMs=facts.ms;
     if(chosen.length===2||!chosen.every(prior=>independent(prior,row)))continue;
     if(row.pair){chosen.push({...facts,state:'reused-pair'});continue;}
     if((candidate.skipSites??[]).includes(row.site)){attempts.push({...facts,state:'already-tried'});continue;}
     if(rankOnly||!row.open){attempts.push({...facts,state:row.open?'ranked':'no-open-lot'});continue;}
-    const folder=join(out,'site-'+(attempts.length+1)),input=join(folder,'request.json');mkdirSync(folder);
+    const folder=join(out,'site-'+(++attemptSequence)),input=join(folder,'request.json');mkdirSync(folder);
     const {canonicalId,sourceVersion,placementContractSha256}=candidate;
     const body=JSON.stringify({...request,source:{canonicalId,sourceVersion,placementContractSha256},producer:'frozen-builder',bounds:candidate.bounds},null,2)+'\n';
     writeFileSync(input,body,{flag:'wx'});
