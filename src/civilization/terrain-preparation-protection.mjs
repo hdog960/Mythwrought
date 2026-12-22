@@ -1,6 +1,7 @@
 import { isBiome130BlockId } from '../biome130-registry.mjs';
 import { LEGACY_WORLD_MIN_Y, WORLD_MAX_Y } from '../depth.mjs';
 import { keepLegacyGroveTree } from '../manual-biomes/environment-v7.mjs';
+import { isSuppressedForestGrove } from './prestige-generated-trees.mjs';
 import { environmentGround, WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR } from '../environment-ground.mjs';
 import { isCandidateGeologyMaterial } from '../living-underworld/protected-entrance-envelope.mjs';
 import { MOUNTAIN_V8_MATERIAL, mountainV8Material } from '../manual-biomes/mountain-v8-materials.mjs';
@@ -42,6 +43,22 @@ function legacySourceAt(base, [x, y, z], action, allowOrdinaryCaveFill = false) 
   const generated = district.get(x, y, z, legacy);
   if (!knownMaterial(generated)) return 'unknown-district-source';
   if (generated !== legacy && action === 'fill' && base.suppressesOrdinaryGroveCell?.(x,y,z,district,generated)===true)return null;
+  // The stock V120 Forest climate can suppress a nominal legacy tree and replace
+  // its old trunk/crown cell with ordinary woodland ground. A neighboring
+  // authentic cut must not be blocked by that absent tree. Keep every named
+  // landmark, remaining tree, edit, protection and unknown source fail-closed.
+  if (generated !== legacy && (generated===BLOCK.WOOD || generated===BLOCK.LEAVES) &&
+      (action==='cut'||action==='fill') && settlementBiomeAt(x,z,base.seed)==='enchanted-forest' &&
+      Array.isArray(district.trees)) {
+    const here=([a,b,c])=>a===x&&b===y&&c===z;
+    const claims=district.trees.filter(tree=>Array.isArray(tree.cells)&&tree.cells.some(here));
+    const natural=base.naturalAndLandmarkBlock(x,y,z);
+    if (claims.length && claims.every(tree=>isSuppressedForestGrove(base,district,tree)) &&
+        claims.some(tree=>tree.cells.some(row=>here(row)&&row[3]===generated)) &&
+        [BLOCK.AIR,403,404,405].includes(natural) &&
+        districtLandmarks.every(name=>!district[name]||Array.isArray(district[name].cells)&&
+          !district[name].cells.some(here))) return null;
+  }
   // Named source geometry can use the same numeric stone as the natural
   // baseline; a material equality check alone does not prove ownership.
   if (!districtSourceCells.has(district)) {
