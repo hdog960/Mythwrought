@@ -1,0 +1,3 @@
+# Rimeglass Crescent-Sun Greenhouse — Snow Villages
+
+Exact frozen source 026d863d2cc42f6adeff4eceba18ab732df27abc1eb308ed7e5ece370bedf677. Native source, terrain, placement, road, both actual independently installed sites, native stock movement, Settings Save and stopped-origin reopening passed on canonical stage 1493002 (seal 7314a639b8be865d75087638b13b5f8655a1c9eae7448848c028492f301876a2). The qualified stock writer admitted one original; stock reader confirmed 232 rows and all prior 231 unchanged. The successor release only appends this catalog original and updates release seals. No worker required. No new public deployment implied.

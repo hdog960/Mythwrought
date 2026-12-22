@@ -220,5 +220,9 @@ export const fixtureOverlays = {
         }
       ]
     ]
+  },
+  "r1:greenhouse:snow:small:002": {
+    "sourceVersion": "026d863d2cc42f6adeff4eceba18ab732df27abc1eb308ed7e5ece370bedf677",
+    "overrides": []
   }
 };

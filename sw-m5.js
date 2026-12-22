@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261222-alpha-prestige-terrain-dev-a';
-const ASSET_RELEASE='20261222-alpha-prestige-terrain-dev-a';
+const CACHE_NAME=CACHE_PREFIX+'20261222-alpha-rimeglass-catalog-dev-a';
+const ASSET_RELEASE='20261222-alpha-rimeglass-catalog-dev-a';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/coppermarket-shelter.json",
   "./src/veilreach/generation.mjs",
@@ -832,6 +832,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/alpha-building-scope.mjs",
   "./assets/civilization/alpha-1515-scope.mjs",
   "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+  "./assets/civilization/ordinary-desert-production/services/026d863d2cc42f6adeff4eceba18ab732df27abc1eb308ed7e5ece370bedf677.json.gz",
   "./assets/civilization/ordinary-desert-production/services/d7a898149e4d9228651806ff4f44332f6bd2663b185a3b7b4dd831dfe201cbb3.json.gz",
   "./assets/civilization/ordinary-desert-production/services/201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b.json.gz",
   "./assets/civilization/ordinary-desert-production/services/8d236275eadd1806e2bf26b5ec3f353c0e900ebde3e54871329a5e0f2155c1cd.json.gz",
