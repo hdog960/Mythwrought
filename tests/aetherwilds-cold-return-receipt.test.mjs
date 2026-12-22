@@ -86,5 +86,14 @@ test('v123 offline return uses the settled landing from the original seed 30248 
     assert.equal(JSON.parse(stored).receipts.at(-1).request.source, 'aetherwilds:crossing-cancelled');
     assert.deepEqual(JSON.parse(result.state).crossing, prior);
     assert.deepEqual((await reopen(stored)).result, result);
+    const cancelled = JSON.parse(stored);
+    const crossed = JSON.parse(cancelled.state);
+    crossed.crossing.player = original.crossing.player;
+    const wrongLanding = await reopen(JSON.stringify({...cancelled,state:JSON.stringify(crossed)}));
+    assert.equal(wrongLanding.result.reason,'crossing-receipt-mismatch','cancel must retain the verified source');
+    const wrongOutcome=structuredClone(cancelled);
+    wrongOutcome.receipts.at(-1).outcome=JSON.stringify({action:'retained-source',source:original.crossing.player});
+    assert.equal((await reopen(JSON.stringify(wrongOutcome))).result.reason,'crossing-receipt-mismatch');
+
   });
 });

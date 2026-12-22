@@ -139,10 +139,13 @@ export function installGameplayRecorder({
       if(requestedSeconds>=3&&Number.isFinite(duration)&&duration<2.3){
         reportError('Video encoder returned an incomplete clip');return;
       }
+      // Metadata can arrive after the fallback already exposed a download.
+      // Revoke known-bad output instead of leaving it saveable.
+      if(Number.isFinite(duration)&&duration>MAX_CAPTURE_MS/1000+3){
+        reportError('Video encoder returned a clip with incorrect duration');return;
+      }
       if(video.videoWidth<1||video.videoHeight<1){
         showPreview('Video has no decoded picture. Try native iPhone Screen Recording.',false);
-      }else if(Number.isFinite(duration)&&duration>MAX_CAPTURE_MS/1000+3){
-        showPreview('Video duration looks incorrect. Preview carefully before saving.',false);
       }else{
         showPreview(describe(Number.isFinite(duration)&&duration>0?duration:recordedSeconds));
       }

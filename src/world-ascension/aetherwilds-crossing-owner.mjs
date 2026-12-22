@@ -71,11 +71,11 @@ export function createAetherwildsCrossingOwner({ pair, actorId, readPose, observ
     return outcome({ ...state, crossing: { ...crossing, pending: null } },
       'aw:cancelled:' + pending.id, { action: 'retained-source', source: pending.source });
   }
-  function verifiesPrior(raw, request) {
+  function verifiesPrior(raw, request, reservedRevision) {
     if (request.source !== finish && request.source !== cancel) return true;
     const aggregate = JSON.parse(raw);
     const revision = request.source === finish ? request.expectedRevision :
-      JSON.parse(aggregate.state).crossing?.pending?.revision + 1;
+      reservedRevision ?? (JSON.parse(aggregate.state).crossing?.pending?.revision + 1);
     const prior = aggregate.receipts[revision - 1];
     return revision <= request.expectedRevision && prior?.revision === revision &&
       prior.request.source === reserve && prior.request.actorId === request.actorId &&
@@ -111,6 +111,23 @@ export function createAetherwildsCrossingOwner({ pair, actorId, readPose, observ
       if (!destination || last.request.actorId !== actorId || !verifiesPrior(snapshot.raw, last.request) ||
           crossing?.lastCrossingId !== last.request.attemptId || crossing.pending ||
           ['dimension', 'x', 'y', 'z'].some(key => crossing.player[key] !== destination[key]))
+        return { ok: false, reason: 'crossing-receipt-mismatch' };
+    }
+    else if (last?.request.source === cancel) {
+      const crossing = JSON.parse(state).crossing, request = last.request;
+      let pending;
+      try { pending = JSON.parse(request.evidence); } catch {}
+      const priorArrival = pending && Number.isSafeInteger(pending.revision) && pending.revision >= 0 ?
+        receipts.slice(0, pending.revision).findLast(row => row.request.source === finish) : null;
+      const lastCrossingId = priorArrival?.request.attemptId ?? null;
+      if (!pending || !validate({ player: pending.source, pending, lastCrossingId }) ||
+          pending.id !== request.attemptId || request.actorId !== actorId ||
+          request.sourceRevision !== 'pair:' + pair.id ||
+          last.claim !== 'aw:cancelled:' + pending.id ||
+          !verifiesPrior(snapshot.raw, request, pending.revision + 1) ||
+          last.outcome !== encode({ action: 'retained-source', source: pending.source }) ||
+          crossing?.pending !== null || crossing.lastCrossingId !== lastCrossingId ||
+          !equal(crossing.player, pending.source))
         return { ok: false, reason: 'crossing-receipt-mismatch' };
     }
     return resolvePending(owner, { ok: true, revision, state });

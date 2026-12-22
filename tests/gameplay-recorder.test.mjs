@@ -1,3 +1,4 @@
+import {resolveObjectURL} from 'node:buffer';
 import { summarizeCanvasReadback } from './helpers/gameplay-recorder-canvas-readback.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -313,4 +314,30 @@ test('Recorder trace pairs native canvas readbacks by flow and renderer, leaving
     openFlows:[{id:1,submittedMs:130}],
   });
   assert.equal(summarizeCanvasReadback(trace,undefined),null);
+});
+
+test('confirmed oversize duration discards video and disables Save and Share',t=>{
+  const advance=recorderClock(t);
+  const {controls,recorder,encoder,tracksStopped}=recorderFixture(t);
+  const click=()=>controls.button.dispatchEvent(new Event('click'));
+  click();encoder().onstart();advance(10000);
+  encoder().ondataavailable({data:new Blob([new Uint8Array(4096)])});
+  encoder().onstop();
+  assert.equal(recorder.state(),'finalizing');
+  // Safari-like slow preview may have exposed fallback Save before metadata;
+  // subsequently known-bad timing must revoke that stale preview too.
+  advance(6000);
+  assert.equal(recorder.state(),'ready');
+  assert.equal(controls.saveLink.hidden,false);
+  const preview=controls.video.src;
+  assert(resolveObjectURL(preview));
+  Object.assign(controls.video,{duration:13.01,videoWidth:800,videoHeight:370});
+  controls.video.onloadedmetadata();
+  assert.equal(recorder.state(),'idle');
+  assert.equal(controls.saveLink.hidden,true);
+  assert.equal(controls.shareButton.disabled,true);
+  assert.equal(controls.video.hidden,true);
+  assert.equal(tracksStopped(),1);
+  assert.equal(resolveObjectURL(preview),undefined);
+  assert.match(controls.info.textContent,/incorrect duration/);
 });
