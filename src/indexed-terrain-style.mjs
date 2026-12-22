@@ -1,4 +1,4 @@
-import { UPPER_SECTION_BYTES, UPPER_STAGE_BYTES, UpperTerrainBudgetExceeded } from './world-height-budget.mjs';
+import { UPPER_SECTION_BYTES, UPPER_STAGE_BYTES, UPPER_CPU_COMPOSITION_BYTES, OWNED_UPPER_STYLED_SECTION_BYTES, markOwnedUpperStyledPacket, UpperTerrainBudgetExceeded } from './world-height-budget.mjs';
 
 const positionFields = 3;
 const styleFields = 6;
@@ -8,16 +8,22 @@ const texelsPerStyle = 2;
 const componentsPerTexel = 4;
 const floatBytes = Float32Array.BYTES_PER_ELEMENT;
 
-function checkBytes(residentBytes, stagedBytes) {
-  if (residentBytes > UPPER_SECTION_BYTES)
-    throw new UpperTerrainBudgetExceeded('Exact indexed style section exceeds the inherited 864 KiB budget');
-  if (stagedBytes > UPPER_STAGE_BYTES)
-    throw new UpperTerrainBudgetExceeded('Exact indexed style section exceeds the inherited staging budget');
+function checkBytes(residentBytes, stagedBytes,cpuLimit,subphase='style-scratch') {
+  const limit=cpuLimit===UPPER_CPU_COMPOSITION_BYTES?OWNED_UPPER_STYLED_SECTION_BYTES:UPPER_SECTION_BYTES;
+  if (residentBytes > limit) {
+    const error=new UpperTerrainBudgetExceeded(limit>UPPER_SECTION_BYTES?'Owned upper indexed style section exceeds the 1.5 MiB budget':'Exact indexed style section exceeds the inherited 864 KiB budget');
+    error.renderBudget={phase:'section-resident',bytes:residentBytes,cap:limit};throw error;
+  }
+  if (stagedBytes > cpuLimit) {
+    const error=new UpperTerrainBudgetExceeded('Exact indexed style section exceeds the inherited staging budget');
+    error.renderBudget={phase:'indexed-staging',bytes:stagedBytes,cap:cpuLimit,subphase};throw error;
+  }
 }
 
 // Only the first (terrain) span owns this buffer. Copy its style words before
 // packing positions leftward into space whose vertices have already been read.
-export function encodeIndexedTerrainStyles(plan, original, { residentCompanions, retainedSourceBytes, allowSeparatePositions = false }) {
+export function encodeIndexedTerrainStyles(plan, original, { residentCompanions, retainedSourceBytes, allowSeparatePositions = false,cpuLimit=UPPER_STAGE_BYTES }) {
+  if(cpuLimit!==UPPER_STAGE_BYTES&&cpuLimit!==UPPER_CPU_COMPOSITION_BYTES)throw new RangeError('Invalid upper CPU composition limit');
   const { indices, vertexCount, visitVertexWords } = plan;
   const separate = vertexCount * positionFields > original.length;
   if (!vertexCount || !indices.length || original.byteOffset || original.byteLength !== original.buffer.byteLength ||
@@ -30,7 +36,7 @@ export function encodeIndexedTerrainStyles(plan, original, { residentCompanions,
   // it. Retain every original source byte in the staging calculation.
   const minimumStaged = retainedSourceBytes + styleIdBytes + indices.byteLength + (separate ? positionBytes : 0);
   const rowBytes = textureWidth * componentsPerTexel * floatBytes;
-  checkBytes(minimumResident + rowBytes, minimumStaged + rowBytes);
+  checkBytes(minimumResident + rowBytes, minimumStaged + rowBytes,cpuLimit);
   const styleIds = new Uint16Array(vertexCount);
   const known = new Map(), sources = [];
   let textureHeight = 1;
@@ -44,7 +50,7 @@ export function encodeIndexedTerrainStyles(plan, original, { residentCompanions,
       style = sources.length;
       const rows = Math.ceil((style + 1) * texelsPerStyle / textureWidth);
       if (rows > textureHeight) {
-        checkBytes(minimumResident + rows * rowBytes, minimumStaged + rows * rowBytes);
+        checkBytes(minimumResident + rows * rowBytes, minimumStaged + rows * rowBytes,cpuLimit);
         textureHeight = rows;
       }
       known.set(key, style);
@@ -52,12 +58,15 @@ export function encodeIndexedTerrainStyles(plan, original, { residentCompanions,
     }
     styleIds[vertex] = style;
   });
+  const compactBacking=minimumStaged+textureHeight*rowBytes>UPPER_STAGE_BYTES&&cpuLimit>UPPER_STAGE_BYTES&&!separate&&original.buffer.byteLength!==positionBytes;
+  // Charge possible transfer/copy coexistence before touching the original.
+  if(compactBacking)checkBytes(minimumResident+textureHeight*rowBytes,minimumStaged+textureHeight*rowBytes+positionBytes,cpuLimit,'style-transfer-copy');
   const texels = new Float32Array(textureHeight * textureWidth * componentsPerTexel);
   const textureWords = new Uint32Array(texels.buffer);
   for (const [style, { words, start }] of sources.entries())
     textureWords.set(words.subarray(start, start + styleFields), style * styleWords);
 
-  const positions = separate ? new Float32Array(vertexCount * positionFields) : original.subarray(0, vertexCount * positionFields);
+  let positions = separate ? new Float32Array(vertexCount * positionFields) : original.subarray(0, vertexCount * positionFields);
   const output = new Uint32Array(positions.buffer, positions.byteOffset, positions.length);
   visitVertexWords((source, offset, vertex) => {
     const target = vertex * positionFields;
@@ -66,5 +75,14 @@ export function encodeIndexedTerrainStyles(plan, original, { residentCompanions,
     output.set(source.subarray(offset, offset + positionFields), target);
   });
   const geometryBytes = positionBytes + styleIdBytes + indices.byteLength + texels.byteLength;
-  return { positions, indices, styleIds, texels, textureWidth, textureHeight, styleCount: sources.length, geometryBytes };
+  // The wider CPU allowance is transient, not a retained oversized backing
+  // store. Compact exclusive reused positions before returning them to the
+  // upload batch. Charge fallback copy coexistence before allocating it.
+  if(compactBacking){
+    if(typeof original.buffer.transferToFixedLength==='function') {
+      positions=new Float32Array(original.buffer.transferToFixedLength(positionBytes));
+    } else positions=positions.slice();
+  }
+  const packet={ positions, indices, styleIds, texels, textureWidth, textureHeight, styleCount: sources.length, geometryBytes };
+  return cpuLimit===UPPER_CPU_COMPOSITION_BYTES?markOwnedUpperStyledPacket(packet):packet;
 }

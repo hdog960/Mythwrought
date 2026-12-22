@@ -5525,7 +5525,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   function finishPlayableMesh(original,cx,cz,section,upperPack5Override){
     const key=runtimeMeshKey(cx,cz,section);
     const fittings=manual14AtChunk(cx,cz,section,count=>{
-      if(!pack3.runtime.chunkNeedsIndex(cx,cz,section))original=prepareOwnedUpperSource(original,count);
+      if(!pack3.runtime.chunkNeedsIndex(cx,cz,section))original=prepareOwnedUpperSource(original,count,{allowExpandedCpuScratch:section>0});
     });
     const upper=section>0?(upperPack5Override??world.pack5Layer?.upperMesh?.(key)):null;
     return {...composeTerrainMesh(original,pack3.runtime,fittings.opaque,upper,cx,cz,section,fittings.packedOpaque,fittings.indexedOpaque,{reuseSurfaceSource:true}),

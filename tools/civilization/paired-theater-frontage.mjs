@@ -1,4 +1,5 @@
 import {traceReviewedTheaterCirculation} from './reviewed-theater-circulation.mjs';
+import {SettlementLayoutRefusal, describeSettlementLayoutRefusal} from '../../src/civilization/settlement-fit.mjs';
 import {theaterPlacementChoices} from './nominate-temperate-theater-tree-contacts.mjs';
 // Developer-only ordinary plot path. No hillside, cohort, worker, installer or admission authority.
 import assert from 'node:assert/strict';
@@ -29,6 +30,22 @@ const digest = obj => hash(JSON.stringify(obj));
 const facing = ['north','east','south','west'];
 const directions = [[0,-1],[1,0],[0,1],[-1,0]];
 const sources = new WeakMap();
+
+// The stock materializer already attaches measured byte requirements and the
+// actual section. Do not throw away that observation in paired-theater review.
+// This is a diagnostic, not the sealed same-plan renderer witness or an allowance.
+export function describePairedTheaterStageRefusal(error,plan) {
+  const pose={origin:[...plan.origin],turns:plan.turns};
+  if(!(error instanceof SettlementLayoutRefusal))return {reason:error.message,pose};
+  const detail=describeSettlementLayoutRefusal(error),b=error.renderBudget;
+  const measured=b&&['indexed-staging','section-resident'].includes(b.phase)&&
+    Number.isSafeInteger(b.bytes)&&Number.isSafeInteger(b.cap)&&b.cap>0&&b.bytes>b.cap&&
+    /^sky:-?\d+,-?\d+,\d+$/.test(detail.sectionKey??'')?
+    {phase:b.phase,bytes:b.bytes,cap:b.cap,...(['global-hash','index-elements','dense-attributes','style-scratch','style-transfer-copy'].includes(b.subphase)&&{subphase:b.subphase})}:undefined;
+  const q=error.indexBudget,unique=q?.phase==='global-exact-unique'&&q.cap===65535&&q.requiredAtLeast===65536?
+    {phase:q.phase,requiredAtLeast:q.requiredAtLeast,cap:q.cap}:undefined;
+  return {...detail,pose,...(measured&&{renderBudget:measured}),...(unique&&{indexBudget:unique})};
+}
 
 // Source trace starts at the authored sill, never at the unbuilt exterior apron.
 // Use the pinned Builder edges and targets; require floor and two clear body cells.

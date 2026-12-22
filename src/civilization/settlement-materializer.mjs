@@ -336,7 +336,7 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
         const fittings = meshManual14Chunk(manual14.layer, cx, cz, section, { beforeUpperOpaque(count) {
           if ((expandedManual14Store || upperFurnitureOwners.has(key) || upperTradeOwners.has(key)) &&
               !pack3?.runtime.chunkNeedsIndex(cx, cz, section))
-            original = prepareOwnedUpperSource(meshChunk(world, cx, cz, section), count);
+            original = prepareOwnedUpperSource(meshChunk(world, cx, cz, section), count,{allowExpandedCpuScratch:section>0});
         } });
         if (!upper && !indexedRoofCandidate && !fittings.indexedOpaque) continue;
         if (upper && !nativeUpperGroup?.keys.includes(key) && !indexedRoofCandidate && !expandedManual14Store && !fittings.packedOpaque && !fittings.indexedOpaque && !fittings.indexedTransparent &&
@@ -357,6 +357,7 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
           throw error;
         const refusal=new SettlementLayoutRefusal(error.message, key);
         if(error.renderBudget)refusal.renderBudget=error.renderBudget;
+        if(error.indexBudget)refusal.indexBudget=error.indexBudget;
         throw refusal;
       }
     }

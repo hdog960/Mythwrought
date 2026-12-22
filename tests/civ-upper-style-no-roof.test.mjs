@@ -109,7 +109,7 @@ test('plain upper fittings reuse owned terrain before allocation and preserve ev
    assert.equal(k<3?positions[3*j+k]:texels[style.styleIds[j]*8+k-3],expected[9*i+k]);
   assert.deepEqual(new Uint32Array(fittings.buffer),expected.subarray(n*9));
   assert.equal(validateUpperSectionGeometry(mesh.vertices,new Float32Array(),mesh.indices,null,null,false,style),style.geometryBytes);
-  assert.throws(()=>validateUpperSectionGeometry(mesh.vertices,new Float32Array(9*24576),mesh.indices,null,null,false,style),/864 KiB/);
+  assert.throws(()=>validateUpperSectionGeometry(mesh.vertices,new Float32Array(9*43691),mesh.indices,null,null,false,style),/1.5 MiB/);
  }
  const tooLarge=triangles(20000);
  assert.throws(()=>prepareOwnedUpperSource(tooLarge,500),/staging budget/);

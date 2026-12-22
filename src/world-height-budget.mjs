@@ -10,6 +10,14 @@ import {MANUAL14_VERTICES_PER_CHUNK,MANUAL14_PACKED_INPUTS_PER_CHUNK,MANUAL14_PA
 import {MAX_INDEXED_TERRAIN_VERTICES} from './indexed-terrain-geometry.mjs';
 export {UPPER_SECTION_BYTES,UpperTerrainBudgetExceeded};
 export const UPPER_STAGE_BYTES=SKY_MESH_MAX_STAGED_BYTES;
+// One synchronous stock upper CPU composition may retain raw and indexed sources
+// together. Never use this transient scratch allowance for retained draw/upload bytes.
+export const UPPER_CPU_COMPOSITION_BYTES=8*1024*1024;
+// Only a stock-owned upper exact styled packet may use the wider individual ceiling.
+// Do not change the historical raw/natural budgets or whole-owner aggregate formula.
+export const OWNED_UPPER_STYLED_SECTION_BYTES=1536*1024;
+const ownedUpperStyledPackets=new WeakSet();
+export function markOwnedUpperStyledPacket(packet){ownedUpperStyledPackets.add(packet);return packet;}
 export const UPPER_GPU_OWNERS=8;
 export const SURFACE_CONSTRUCTION_GPU_OWNERS=12;
 export const UPPER_RESIDENT_BYTES=UPPER_GPU_OWNERS*UPPER_SECTION_BYTES;
@@ -75,8 +83,9 @@ export function validateUpperSectionGeometry(vertices,water,indices,packedOpaque
   throw Error('Invalid styled opaque terrain section');
  const opaqueBytes=styledOpaque?.geometryBytes??vertices.byteLength+(indices?.byteLength??0);
  const n=opaqueBytes+transparentStreamBytes(water)+packedBytes+instancedBytes;
- const limit=Math.max(reviewedNativeUpperLimit(reviewedSectionToken),measureReviewedNativeUpper(reviewedSectionToken,n),reviewedUpperDrawLimit(vertices,indices,water,runtimeKey));
- if(n>limit){const error=new UpperTerrainBudgetExceeded('Upper section exceeds inherited 864 KiB budget');error.renderBudget={phase:'section-resident',bytes:n,cap:limit};throw error;}
+ const ownedLimit=styledOpaque&&ownedUpperStyledPackets.has(styledOpaque)?OWNED_UPPER_STYLED_SECTION_BYTES:UPPER_SECTION_BYTES;
+ const limit=Math.max(ownedLimit,reviewedNativeUpperLimit(reviewedSectionToken),measureReviewedNativeUpper(reviewedSectionToken,n),reviewedUpperDrawLimit(vertices,indices,water,runtimeKey));
+ if(n>limit){const error=new UpperTerrainBudgetExceeded(ownedLimit>UPPER_SECTION_BYTES?'Owned upper styled section exceeds the 1.5 MiB budget':'Upper section exceeds inherited 864 KiB budget');error.renderBudget={phase:'section-resident',bytes:n,cap:limit};throw error;}
  return n;
 }
 // Validate BEFORE any GPU allocation. Replacement peak retains all old

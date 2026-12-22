@@ -864,7 +864,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
 // Private, after the same original six banks, v120 descriptor and reservation checks as the Hearth path.
 // The ordinary records are never returned as a Prestige proposal or an install token.
 async function planInitialTheater({handle,source,site,world,storage,before,grove,contacts,current,reservedAt,blockedXZ,bounds,metrics,lotBudget,roadBiomeAllowed,roadReservedAt,onPhase}) {
-  const {theaterInputs,surveyPairedTheater,checkTheaterSupport,verifyMountedTheater}=await import('./paired-theater-frontage.mjs');
+  const {theaterInputs,surveyPairedTheater,checkTheaterSupport,verifyMountedTheater,describePairedTheaterStageRefusal}=await import('./paired-theater-frontage.mjs');
   const original=theaterInputs(handle,source,site);
   const {planBuildingPlacement,blueprint}=original;
   const forest=site.biome==='enchanted-forest' && !grove;
@@ -992,7 +992,7 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
         entrances:walks.map(w=>({door:w.entrance,forward:w.forward.ok,reverse:w.reverse.ok})),
         ordinary:{placement:record,paving:paved.record,scope}};
     } catch(e) {
-      const refusal={reason:e.message,pose:{origin:plan.origin,turns:plan.turns}};
+      const refusal=describePairedTheaterStageRefusal(e,plan);
       if(!currentSource())return {ok:false,state:'changed-source-or-before',metrics};
       firstFailure??={ok:false,state:'paired-theater-stage-refused',...refusal,metrics};
       if(basis)(metrics.stageRefusals??=[]).push(refusal);

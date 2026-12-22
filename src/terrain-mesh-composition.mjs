@@ -4,15 +4,15 @@ import { PACK3_RUNTIME_EXPANDED_INPUT_LIMIT } from './builder-assets/pack3-runti
 import { pack3RoofInstanceBytes } from './builder-assets/pack3-roof-instancing.mjs';
 import { indexTerrainTriangles, indexTerrainTrianglesInFinalBuffers, MAX_INDEXED_TERRAIN_VERTICES, planIndexedTerrainFinalBuffers } from './indexed-terrain-geometry.mjs';
 import { encodeIndexedTerrainStyles } from './indexed-terrain-style.mjs';
-import { UPPER_SECTION_BYTES, UPPER_STAGE_BYTES, UpperTerrainBudgetExceeded, validateUpperSectionGeometry } from './world-height-budget.mjs';
+import { UPPER_SECTION_BYTES, UPPER_STAGE_BYTES, UPPER_CPU_COMPOSITION_BYTES, UpperTerrainBudgetExceeded, validateUpperSectionGeometry } from './world-height-budget.mjs';
 
 const vertexBytes = 9 * Float32Array.BYTES_PER_ELEMENT;
 const indexBytes = Uint16Array.BYTES_PER_ELEMENT;
 
-function requireUpperStaging(bytes) {
-  if (bytes > UPPER_STAGE_BYTES) {
+function requireUpperStaging(bytes, cpuLimit=UPPER_STAGE_BYTES,subphase) {
+  if (bytes > cpuLimit) {
     const error=new UpperTerrainBudgetExceeded('Indexed upper terrain exceeds the staging budget');
-    error.renderBudget={phase:'indexed-staging',bytes,cap:UPPER_STAGE_BYTES};
+    error.renderBudget={phase:'indexed-staging',bytes,cap:cpuLimit,...(subphase&&{subphase})};
     throw error;
   }
 }
@@ -28,23 +28,29 @@ function countTerrainSources(parts, existingBuffers = []) {
   return retainedBytes;
 }
 
-function indexUpperTerrain(parts, existingBuffers = [], extraBytes = 0) {
+function indexUpperTerrain(parts, existingBuffers = [], extraBytes = 0, cpuLimit=UPPER_STAGE_BYTES) {
   const retainedBytes = countTerrainSources(parts, existingBuffers);
-  return indexTerrainTrianglesInFinalBuffers(parts, null, outputBytes => requireUpperStaging(retainedBytes + outputBytes + extraBytes));
+  return indexTerrainTrianglesInFinalBuffers(parts, null, (outputBytes,subphase) => requireUpperStaging(retainedBytes + outputBytes + extraBytes,cpuLimit,subphase),{allowGlobalDedup:cpuLimit>UPPER_STAGE_BYTES,sourcesAlreadyCharged:true});
 }
 
 // Called only on a fresh meshChunk result before the plain fittings are allocated.
 // If even the initial element stream cannot coexist with both raw spans,
 // fold the first span left and transfer its backing store at its exact size.
-export function prepareOwnedUpperSource(original, fittingCount) {
+export function prepareOwnedUpperSource(original, fittingCount, {allowExpandedCpuScratch=false}={}) {
+  const cpuLimit=allowExpandedCpuScratch?UPPER_CPU_COMPOSITION_BYTES:UPPER_STAGE_BYTES;
   const count = original.length / 9;
+  // If the original/fitting/index spans already fit one wider synchronous CPU
+  // pass, avoid the intermediate dense transfer. The final style path can
+  // compact positions directly and keep its original GPU ceiling.
+  if(allowExpandedCpuScratch&&(count+fittingCount)*(vertexBytes+indexBytes)<=cpuLimit)return original;
   if ((count + fittingCount) * (vertexBytes + indexBytes) <= UPPER_STAGE_BYTES ||
       original.byteOffset || original.byteLength !== original.buffer.byteLength ||
       !original.buffer.transferToFixedLength) return original;
   const plan = planIndexedTerrainFinalBuffers([original], null,
-    bytes => requireUpperStaging(original.byteLength + bytes));
+    (bytes,_packed,scratch=0) => requireUpperStaging(original.byteLength + bytes+scratch,cpuLimit,scratch?'global-hash':'index-elements'),{allowGlobalDedup:allowExpandedCpuScratch});
   const size = plan.vertexCount * vertexBytes;
-  requireUpperStaging(size + plan.indices.byteLength + fittingCount * vertexBytes + (count + fittingCount) * indexBytes);
+  if(allowExpandedCpuScratch)requireUpperStaging(original.byteLength+plan.indices.byteLength+size+(plan.retainedIndexScratchBytes??0),cpuLimit);
+  requireUpperStaging(size + plan.indices.byteLength + fittingCount * vertexBytes + (count + fittingCount) * indexBytes,cpuLimit);
   plan.visitVertexWords((words, start, vertex) => words.copyWithin(vertex * 9, start, start + 9));
   const vertices = new Float32Array(original.buffer.transferToFixedLength(size));
   return { vertices, indices: plan.indices };
@@ -52,7 +58,7 @@ export function prepareOwnedUpperSource(original, fittingCount) {
 
 // The first span must own its storage before the style encoder can reuse it.
 // All other spans, including a packed roof, stay live and charged throughout.
-function indexUpperSpans(parts, compact, packedOpaque, retainedBytes, reuseSurfaceSource) {
+function indexUpperSpans(parts, compact, packedOpaque, retainedBytes, reuseSurfaceSource, cpuLimit) {
   const original = parts[0].vertices ?? parts[0];
   const spans = compact ? [...parts, compact] : parts;
   const exclusive = reuseSurfaceSource && parts[0].indices?.buffer !== original.buffer &&
@@ -64,18 +70,19 @@ function indexUpperSpans(parts, compact, packedOpaque, retainedBytes, reuseSurfa
     // The plan allocates just the index stream and visits the original
     // packed words in place. A dense copy is charged below only if built.
     const plan = planIndexedTerrainFinalBuffers(parts, compact,
-      elements => requireUpperStaging(retainedBytes + elements));
+      (elements,_packed,scratch=0) => requireUpperStaging(retainedBytes + elements+scratch,cpuLimit,scratch?'global-hash':'index-elements'),{allowGlobalDedup:cpuLimit>UPPER_STAGE_BYTES});
+    const actualRetained=retainedBytes+(plan.retainedIndexScratchBytes??0);
     const dense = plan.indices.byteLength + plan.vertexCount * vertexBytes;
-    if (retainedBytes + dense > UPPER_STAGE_BYTES || dense > UPPER_SECTION_BYTES) {
+    if (actualRetained + dense > UPPER_STAGE_BYTES || dense > UPPER_SECTION_BYTES) {
       const residentCompanions = packedOpaque ? packedOpaque.vertices.byteLength + packedOpaque.indices.byteLength : 0;
       const styledOpaque = encodeIndexedTerrainStyles(plan, original, {
-        residentCompanions, retainedSourceBytes: retainedBytes, allowSeparatePositions: true,
+        residentCompanions, retainedSourceBytes: actualRetained, allowSeparatePositions: true,cpuLimit,
       });
       return { vertices: new Float32Array(), indices: plan.indices, styledOpaque, indexedUpperFittings: true };
     }
     return { vertices: plan.materializeVertices(), indices: plan.indices };
   }
-  return indexTerrainTrianglesInFinalBuffers(parts, compact, outputBytes => requireUpperStaging(retainedBytes + outputBytes));
+  return indexTerrainTrianglesInFinalBuffers(parts, compact, (outputBytes,subphase) => requireUpperStaging(retainedBytes + outputBytes,cpuLimit,subphase),{allowGlobalDedup:cpuLimit>UPPER_STAGE_BYTES,sourcesAlreadyCharged:true});
 }
 
 export function combineTerrainVertices(base, extra) {
@@ -128,6 +135,10 @@ function indexSurfaceRanges(parts, suffix) {
 
 /** Assemble the same physical mesh for a proposed settlement and the stock renderer. */
 export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, section, packedOpaque, indexedFittings, { reuseSurfaceSource = false } = {}) {
+  // This stock caller owns one fresh upper CPU mesh; output buffers remain under
+  // the original per-section and aggregate GPU validators. Non-owned or surface
+  // composition keeps the original staging bound.
+  const cpuLimit=section>0&&reuseSurfaceSource?UPPER_CPU_COMPOSITION_BYTES:UPPER_STAGE_BYTES;
   const packedSources = packedOpaque ? [packedOpaque.vertices.buffer, packedOpaque.indices.buffer] : [];
   const roofNeedsIndex = roof?.chunkNeedsIndex(cx, cz, section);
   if (original.indices && (!reuseSurfaceSource || section <= 0 || !fittings.length || indexedFittings || packedOpaque || roofNeedsIndex))
@@ -136,7 +147,7 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
     const sourceSpans = [original.buffer, fittings.buffer, furniture?.buffer, indexedFittings?.vertices.buffer,
       indexedFittings?.indices.buffer, ...packedSources].filter(Boolean);
     for (const source of new Set(sourceSpans)) bytes += source.byteLength;
-    requireUpperStaging(bytes);
+    requireUpperStaging(bytes,cpuLimit);
   } }) : null;
   if (compact?.roofInstances) {
     const { roofInstances, roofInstanceScratchBytes, indexedRoofSelectors } = compact;
@@ -148,19 +159,19 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
           part.vertices.buffer === original.buffer || part.indices.buffer === original.buffer) &&
         !packedSources.includes(original.buffer)) {
       const retainedSourceBytes = countTerrainSources(parts, packedSources) + roofBytes + roofInstanceScratchBytes;
-      const plan = planIndexedTerrainFinalBuffers(parts, null, elementBytes => requireUpperStaging(retainedSourceBytes + elementBytes));
+      const plan = planIndexedTerrainFinalBuffers(parts, null, elementBytes => requireUpperStaging(retainedSourceBytes + elementBytes,cpuLimit));
       indices = plan.indices;
       const bakedBytes = packedOpaque ? packedOpaque.vertices.byteLength + packedOpaque.indices.byteLength : 0;
       const residentCompanions = bakedBytes + roofBytes + indices.byteLength;
       const denseBytes = plan.vertexCount * vertexBytes + indices.byteLength;
       if (retainedSourceBytes + denseBytes > UPPER_STAGE_BYTES || residentCompanions + denseBytes > UPPER_SECTION_BYTES) {
-        styledOpaque = encodeIndexedTerrainStyles(plan, original, { residentCompanions, retainedSourceBytes });
+        styledOpaque = encodeIndexedTerrainStyles(plan, original, { residentCompanions, retainedSourceBytes,cpuLimit });
         vertices = new Float32Array();
       } else {
         vertices = plan.materializeVertices();
       }
     } else {
-      ({ vertices, indices } = indexUpperTerrain(parts, packedSources, roofBytes + roofInstanceScratchBytes));
+      ({ vertices, indices } = indexUpperTerrain(parts, packedSources, roofBytes + roofInstanceScratchBytes,cpuLimit));
     }
     validateUpperSectionGeometry(vertices, new Float32Array(), indices, packedOpaque, roofInstances, indexedRoofSelectors, styledOpaque);
     return { vertices, indices, roofInstances, ...(indexedRoofSelectors && {indexedRoofSelectors}), ...(styledOpaque && {styledOpaque}) };
@@ -171,7 +182,12 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
     });
     // Keep the stock opaque ordering, including the existing packed roof suffix.
     const parts = [original, roofVertices, fittings, indexedFittings, furniture, compact].filter(Boolean);
-    return indexUpperTerrain(parts, packedSources);
+    // The existing exact upper style path can compact opaque positions and
+    // attributes without materializing another dense copy of indexed fittings.
+    // Retained companion buffers remain charged and exclusivity is checked
+    // inside indexUpperSpans before it touches the input.
+    if(section>0&&reuseSurfaceSource)return indexUpperSpans(parts,null,packedOpaque,countTerrainSources(parts,packedSources),reuseSurfaceSource,cpuLimit);
+    return indexUpperTerrain(parts, packedSources,0,cpuLimit);
   }
   if (roofNeedsIndex) {
     const parts = compact ? [original, fittings] :
@@ -192,7 +208,7 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
       // alongside the joined output, which is bounded by its full capacity.
       const allocationUpperBound = compact ? 2 * indexerBytes + suffixBytes : indexerBytes;
       if (retainedBytes + allocationUpperBound > UPPER_STAGE_BYTES) {
-        return indexUpperSpans(parts, compact, packedOpaque, retainedBytes, reuseSurfaceSource);
+        return indexUpperSpans(parts, compact, packedOpaque, retainedBytes, reuseSurfaceSource,cpuLimit);
       }
     }
     // Only normal surface composition can submit rebased ranges. Upper, styled,
@@ -217,7 +233,7 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
     const retained = new Set([original.buffer, ...parts.map(part => part.buffer), ...packedSources]);
     const retainedBytes = [...retained].reduce((total, part) => total + part.byteLength, 0);
     const outputBytes = parts.length > 1 ? parts.reduce((total, part) => total + part.byteLength, 0) : 0;
-    requireUpperStaging(retainedBytes + outputBytes);
+    requireUpperStaging(retainedBytes + outputBytes,cpuLimit);
     if (!outputBytes) return { vertices: parts[0] ?? original };
     const vertices = new Float32Array(outputBytes / Float32Array.BYTES_PER_ELEMENT);
     let offset = 0;
@@ -233,7 +249,7 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
       throw new RangeError('Pack 3 GPU chunk vertex budget');
     const parts = [original, roofVertices, fittings, furniture].filter(Boolean);
     if (original.indices || parts.reduce((total, part) => total + part.byteLength, 0) > UPPER_SECTION_BYTES)
-      return { ...indexUpperSpans(parts, null, null, countTerrainSources(parts), reuseSurfaceSource), indexedUpperFittings: true };
+      return { ...indexUpperSpans(parts, null, null, countTerrainSources(parts), reuseSurfaceSource,cpuLimit), indexedUpperFittings: true };
     const fitted = combineTerrainVertices(roofVertices?.length ? combineTerrainVertices(original, roofVertices) : original, fittings);
     return { vertices: furniture ? combineTerrainVertices(fitted, furniture) : fitted };
   }
