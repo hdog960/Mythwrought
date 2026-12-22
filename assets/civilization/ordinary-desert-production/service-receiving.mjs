@@ -239,5 +239,9 @@ export const fixtureOverlays = {
         }
       ]
     ]
+  },
+  "r1:greenhouse:temperate:medium:003": {
+    "sourceVersion": "d85c28c7c61540508da3c21f50f373898506f9c1d1d2cbe549f436e0110f562c",
+    "overrides": []
   }
 };
