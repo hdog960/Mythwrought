@@ -1,0 +1,76 @@
+{
+  "decision": {
+    "state": "ready-for-owner-write",
+    "siteReceiptSha256": [
+      "6a004dc6bdf5bcb37dbc1350bc566ea3f6004b86aa09e75ad3a91598b6e890fa",
+      "75ae0cbc78993ffb210719590c1ed4373b55a0a9b045d51a42e46cdb9a6d9634"
+    ],
+    "prefabReceiptSha256": "fccfb2733057b310f83039faf221f603b6629d5151612523bc6235ceae32ed28",
+    "writerEvidence": {
+      "native": "sha256:7ccb281e5fc75ec3cfdfce90be1b6e84bb2480bd67442d9149a5b6c6c87df5fe#r1:house:snow:small:012",
+      "originalVisual": "sha256:7ccb281e5fc75ec3cfdfce90be1b6e84bb2480bd67442d9149a5b6c6c87df5fe#r1:house:snow:small:012",
+      "functional": "sha256:84849cb4c0f003122829ad527bd2c725079b61ab993bc44916b90cf73d1c918e#r1:house:snow:small:012",
+      "placementReceipt": "sha256:6a004dc6bdf5bcb37dbc1350bc566ea3f6004b86aa09e75ad3a91598b6e890fa#r1:house:snow:small:012"
+    }
+  },
+  "prefab": "fccfb2733057b310f83039faf221f603b6629d5151612523bc6235ceae32ed28",
+  "sites": [
+    {
+      "name": "Pinewick",
+      "pin": "6a004dc6bdf5bcb37dbc1350bc566ea3f6004b86aa09e75ad3a91598b6e890fa",
+      "launch": "9f9896e04da92fdde8154722b0d9b503e118fafc4f8556ad1b1647fbbfc08d83",
+      "scope": {
+        "site": "civ:surface-v1:1775983142:-3:3",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120",
+        "biome": "snow",
+        "classification": "village",
+        "origin": [
+          -1951,
+          12,
+          2778
+        ],
+        "turns": 0,
+        "baselineSha256": "769e557ebeb81cc5e8a4be4a9241be2d69459a1da4d7e8b9a1596bcd82fb61dd",
+        "runtimeDependenciesSha256": "1eeb5e726f75067dd4f319a0cc6324ad3fc5802cf6bc62e35fa5be0f4ad2658f",
+        "placementSha256": "41ff765491dbbf3f3936169f2ace33f11b488835724f8ffae38a0b806803baba",
+        "pavingSha256": "2bbc290b15f7eb34670f2f7ef9384c5ba7f9402ca31174965ed810d6fca90705",
+        "placementAuthority": "prestige",
+        "servicePath": "ordinary",
+        "prestigePlanSha256": "4240051751cb1394cce3d7ff64f171bbbd9256d16efba757499e0de21d5fd4c4",
+        "prestigeBeforeSha256": "769e557ebeb81cc5e8a4be4a9241be2d69459a1da4d7e8b9a1596bcd82fb61dd"
+      },
+      "report": "84849cb4c0f003122829ad527bd2c725079b61ab993bc44916b90cf73d1c918e",
+      "pair": "d4f04a0e17d6bd1920129f08d859b55ea2f3f4e95532cdd43bc8eeb657b3657b"
+    },
+    {
+      "name": "Birchgrove",
+      "pin": "75ae0cbc78993ffb210719590c1ed4373b55a0a9b045d51a42e46cdb9a6d9634",
+      "launch": "332591d9bb4340370617c93070c76e0c3134252f2956c2e08a87828bb5e86fe7",
+      "scope": {
+        "site": "civ:surface-v1:1417612859:2:3",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120",
+        "biome": "snow",
+        "classification": "village",
+        "origin": [
+          1984,
+          7,
+          2700
+        ],
+        "turns": 0,
+        "baselineSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+        "runtimeDependenciesSha256": "1eeb5e726f75067dd4f319a0cc6324ad3fc5802cf6bc62e35fa5be0f4ad2658f",
+        "placementSha256": "01b85b9d8a7fd5ac1015eee9f8b84f14b7669702c9c6be74849808dfdcc89972",
+        "pavingSha256": "12c4be0c58858411256a278e128e69951b8491888d69d80f8b05e6a5b20ee135",
+        "placementAuthority": "prestige",
+        "servicePath": "ordinary",
+        "prestigePlanSha256": "4b9fdffe56285d19883af8ea0e7d773c54535ce1da51b2a34fc32f68c4522853",
+        "prestigeBeforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae"
+      },
+      "report": "1016006a6b8297e5bc32b151028c00acfb17bebbaceff244deb0ae4e14b535d3",
+      "pair": "8be2d29740035eb8e1566e2ccffdc677b97530ba2f92136ad7d55fa5b4250c2b"
+    }
+  ],
+  "authority": false
+}
