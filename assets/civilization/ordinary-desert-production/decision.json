@@ -2,41 +2,32 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 252,
+  "priorProductionVersions": 253,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r1:bathhouse:enchanted-forest:large:001",
-      "sourceVersion": "c06a877f56990a126387edb4966e4cea759c10e2b5f04d76b2351726f364fedc",
-      "biome": "enchanted-forest",
-      "source": {
-        "path": "src/building-pool/roadmap-1b/m2-next-regions.mjs",
-        "blob": "d318f16bb801398a0d25a740d154ce243d5bd587"
-      },
-      "role": "bath-attendant",
+      "canonicalId": "r1:lighthouse:mountain:small:001",
+      "sourceVersion": "8f00650c46b278845b78dcc31ec3783ac91c23f877d2bb4b77170baf689347c5",
+      "role": "lighthouse-signal",
+      "placementContractSha256": "9f34bae0fd48b2ef55745f337415ead0103ca55ebaa1b0aa3f646b532574e7aa",
+      "prefabDependenciesSha256": "9e7650fed40a9071b19f994884765d217604e3e1222132df9f5b538549d90241",
+      "biome": "mountain",
       "classes": [
-        "town"
+        "village"
       ],
-      "prefabDependenciesSha256": "0aa9cdba56c60b6087ee29d93f232970fcb91a2bc58f14b76d9d2e1d62089ec1",
-      "native": "sha256:569dd99e77136295e0cba36729b7111a25223481e03607b3d991121065cff96d#r1:bathhouse:enchanted-forest:large:001",
-      "originalVisual": "sha256:93760553242ee8cfacedb4b1bf20bfa7f03897e25ffdc9ef870d9a19061c1c7d#r1:bathhouse:enchanted-forest:large:001",
-      "functional": "sha256:6b1600e18398d2feb7a5169fabbb977abd5cd4c0bf5d9d3e572c3d08a0a60922#r1:bathhouse:enchanted-forest:large:001",
-      "placementReceipt": "sha256:c9e8f6a37e41ad044cef00a597f38a306d3378e262f190449d6517c50a0a5e97#r1:bathhouse:enchanted-forest:large:001",
-      "prefabQualificationReceiptSha256": "7da9b00e12b4d959a87fa4c09fbbff80cd45daae3136a4c2925613eb3d62d67c",
+      "source": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-22/highpass-functional-proposed/source.json",
+        "blob": "a64641014b1e834d71b241d275cadc91a5898277"
+      },
+      "native": "sha256:4dfb662c0f8bf910cf19d67345d19d594644a7a784e4e49057f0781a4e081cb1#r1:lighthouse:mountain:small:001",
+      "originalVisual": "sha256:4bded4ebf88125dd1eaf86b92b1e17653f95124c5955cea40fb3d7acd636bab2#r1:lighthouse:mountain:small:001",
+      "functional": "sha256:ff1127399385087005714732051ee838ea7435a576dd4b70a03d0cc8b66f6198#r1:lighthouse:mountain:small:001",
+      "placementReceipt": "sha256:5af2a33ae316a1688cf2f54dc016e3bec5d1649ce17971004d0410192572a4d4#r1:lighthouse:mountain:small:001",
+      "prefabQualificationReceiptSha256": "2861a5793addd454208b5aa09d09dee62ab4abe87dd1cf3a39a056ae1ebeb6c3",
       "siteQualificationReceiptsSha256": [
-        "c9e8f6a37e41ad044cef00a597f38a306d3378e262f190449d6517c50a0a5e97",
-        "ce26e04d54af3e3105c599041a3318053f4df1d056ea5733646971180fd44bb8"
-      ],
-      "staffedJobEvidenceSha256": [
-        "6b1600e18398d2feb7a5169fabbb977abd5cd4c0bf5d9d3e572c3d08a0a60922",
-        "be1120ba6b26324a76289c28eb9539570358f1de29ffe8d6aea38e66b8da24f9",
-        "3bcf181d9714c1c0525ca563bf623596514d681b81b59e664975e9802959bf7a",
-        "ca4fc5ba7cd736fb12075049f44c294b908ffaef40fb97baca0fb6fca261667d",
-        "49e308ad98b6ae565eb838dfcd898e39f022b894cb0d5eae6f270ce4a6715877",
-        "f4a4b833872f6f6de814d99dbf946ebeb2ea4522fe54a0db89318c96c0bc1cf2",
-        "872fa0e60935fad03e05be360d0d111bb1acf708beb18fa6537fdffbab268311"
-      ],
-      "placementContractSha256": "38dc82db2921049d6d17678c32041589bb76d893b7a5f2168a0b1bfa25fc59fa"
+        "5af2a33ae316a1688cf2f54dc016e3bec5d1649ce17971004d0410192572a4d4",
+        "51cf62c4c0070b759f00eb8265c6ffe5821914c42319e3a6933db457ebad61a4"
+      ]
     }
   ]
 }

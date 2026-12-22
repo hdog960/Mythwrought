@@ -1,0 +1,61 @@
+{
+  "base": "9916b06b19cec30cfd833954eec37597064790d2",
+  "patchSha256": "72ff5829dcb726d0f31a4af7a3d86a55a7dba04bbf2746701e1f8158443d55f4",
+  "publicSourceClosure": {
+    "src/civilization/alpha-building-scope.mjs": {
+      "sha256": "facd3b160f02575d637cd0f03a62ca037b394c0e6421e8d304d0487ae7a62b94",
+      "blob": "a72537cba81892c5f4fc6162feeaf2f6b7a3b14a"
+    },
+    "src/civilization/highpass-passage.mjs": {
+      "sha256": "e2fb0b689715698a2512a801e2f14773dd7f0dc096bbd56360b87ee8525b8dfe",
+      "blob": "880cd0bb3236a076a7f6d1dd493f949bd6b1ffab"
+    },
+    "src/civilization/highpass-source-ladder.mjs": {
+      "sha256": "ceb0ec319706ce45fc647dfc440def254dd3bf3edab404bbcbe8ab28222a4368",
+      "blob": "1a01edc813c802b7786aa865952f85162e01556e"
+    },
+    "src/civilization/lighthouse-signal-binding.mjs": {
+      "sha256": "e494c2bfa51a9093d27ed58048fa0565edeae5b59c91fffbf0bd4d1a35c81288",
+      "blob": "d07ad751f03c5988d52ada795fdf6a41eae1b211"
+    },
+    "src/civilization/settlement-hillside.mjs": {
+      "sha256": "e3dc0cfbdb9cbaa13eb983d741f07bc041c78d8ef2c14588bc595c3efa8e7210",
+      "blob": "abcfa3b0ad1020a692f3bd773262f3e2f07db7a4"
+    },
+    "src/nonblock/candidate-scene.mjs": {
+      "sha256": "ae0b26fe1250d3618271f546519ceb34befe006244d8d801c478ec3a31d28ee7",
+      "blob": "b06f28fbdf131158161d11c92fd86c2c5904a743"
+    },
+    "tools/civilization/prepare-initial-prestige.mjs": {
+      "sha256": "00cd592da03cbfec0893a672b6dbb54026647864542e703095aeac146581ddb6",
+      "blob": "3e44db491f1e240d3ec3acb290b407c3be1d610c"
+    },
+    "tools/civilization/pending-highpass-successor.mjs": {
+      "sha256": "5efa9e2aac31d9f592010bc193410aca1054aea62dcd4a7ce89f07ebbb4d7fbf",
+      "blob": "a87179083a8d0bcd8ad6e6cda14fe2f314249fff"
+    },
+    "tests/highpass-functional-source.test.mjs": {
+      "sha256": "c8be97094ff9234cad19e47d033fa21cdd1e582bbdc8641b6f6c56fb39600c9d",
+      "blob": "1e30b13cc6c5b180d4091b0d8f0dee2e55a09355"
+    },
+    "docs/developer-checkpoints/evidence/2026-12-22/highpass-functional-proposed/source.json": {
+      "sha256": "8f00650c46b278845b78dcc31ec3783ac91c23f877d2bb4b77170baf689347c5",
+      "blob": "a64641014b1e834d71b241d275cadc91a5898277"
+    },
+    "src/main.mjs": {
+      "sha256": "40cd81ba7b04625b15ba2bd86fc92ff6a8ae7e5737a9cf997f441e361c03dc70",
+      "blob": "c5cfb445776bf121971b2e6cfffef12200c6856c"
+    },
+    "tools/civilization/plan-initial-prestige-frontage.mjs": {
+      "sha256": "4ce3ac1d03549a4d9ad90854361157574026b9d052d2efe5f656934cc2067953",
+      "blob": "7e54fe37fbe31ef1ffbfbdde0cd7ac6b2f58803f"
+    },
+    "sw-m5.js": {
+      "sha256": "7e155f871e19d09c6f8e90ef0b910d3d35279e7472ded2676d3b7f981d63d7fe",
+      "blob": "bfbc385ebc319dfbadd145356d287ac2ec90643b"
+    }
+  },
+  "privateRoleFixtureRemoved": true,
+  "privateLadderObserverRemoved": true,
+  "sharedCurrentStockAnchorAndRendererPreserved": true
+}

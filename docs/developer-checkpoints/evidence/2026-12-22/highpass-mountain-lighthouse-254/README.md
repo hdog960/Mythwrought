@@ -1,0 +1,9 @@
+# Highpass Signal Beacon — Mountain Village #254
+
+User-approved same-footprint successor 8f00650c46b278845b78dcc31ec3783ac91c23f877d2bb4b77170baf689347c5 from exact predecessor aeba5104326926938dbc2ba83a9122322a2b53ff8431c7ca667857f54105218c. Two entrance stone cells removed, lintel/foundation retained, source-owned eight stock ladder assemblies, grounded exit, real turquoise signal crystal; no relocated door, size change, NPC or decorative-only downgrade.
+
+Independent Shalewick 1518278573[-13,-5], 30.836s native placement/paving, authentic 16 grounded checkpoints each direction, ladder ascent to grounded upper stand and descent, real lighthouse HUD, normal Settings Save and independent stopped-origin cold identical six banks and eight ladder owners. Later grounded exterior actual 1030 authored cells, 138 roof, all ten expected sections drawn. Root independently reviewed the genuine PNG; initial blank sky evidence not counted.
+
+Independent Stonebrook 167826651[6,17], 19.690s native, genuine full exterior with roof and visible turquoise cap. Initial installed attempt stopped at arbitrary distant-coordinate nonblock anchor cap; published stock anchor correction repaired the real issue. Corrected full service, grounded climb/descent, actual signal, Settings Save and cold identical ownership passed 62.888s. Earlier exterior and entry are retained exact evidence, not silently replaced.
+
+Owner writer ran exactly once against the source-support commit d1dcd0ccf358ae128c02568757699137afd08052: newlyAdmitted1, qualifiedVersions254, previous253 approval/source/geometry prefix exact, two qualified sites, typed lighthouse-signal role. No public deployment or iPhone claim. Durations above are individual genuine qualification phases, not whole prompt-to-catalog time. Raw artefact digests and exact received writer readback retained. Root independently reviewed two actual exterior images.
