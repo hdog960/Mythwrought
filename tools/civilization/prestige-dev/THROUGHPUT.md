@@ -37,3 +37,33 @@ That smoke test supplied no site harness and made no admissions.
   The mode preserves each advisory outcome and never hands off a claim.
   A Manual1/4 glass screen needs a separately authenticated pose and receiving
   overlay; a road/footing advisory alone does not supply either.
+
+## Optional same-site compatibility before browser
+
+When a candidate lot has a known incumbent (including a building cataloged
+after this lot's native proof), compare the independently pinned native pairs
+before spending browser time. Do not scan unrelated sites or demand a second
+report solely to run this optional check.
+
+    node tools/civilization/check-candidate-site-compatibility.mjs BUILDER SPEC.json
+
+The spec has `candidate` and `incumbent` objects, each with `pairPath`,
+`pairSha256`, `canonicalId`, and optional `reportPath`/`reportSha256`.
+An exact detached successor can supply `detachedSourcePath` only when its raw
+digest equals the native stage source version. Keep private artifacts local.
+
+For the stock initial-road browser launcher, append to the end of the existing
+arguments (after any source mode arguments):
+
+    --site-compatibility BUILDER SPEC.json SPEC_SHA256
+
+Supply the spec digest from the reviewed local handoff. This opt-in performs
+the check against the exact launcher pair/source/site before opening a browser
+or writing output. It logs one diagnostic: stop-before-browser on actual
+authenticated source conflict, continue-diagnostic-only on disjoint
+observed geometry without contact and complete route observations, or review
+on missing/incomplete/foreign evidence, shared road, or column contact.
+Review does not change the existing launcher rules. No new evidence is
+mandatory, and disjoint evidence is not approval, current selection, retained
+owner parity, or installed qualification. Reuse the usual owner and save/cold
+checks; do not manufacture missing evidence.

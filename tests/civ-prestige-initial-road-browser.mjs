@@ -19,7 +19,13 @@ import {startColdCustody,retireSavedTab} from './helpers/civ-prestige-cold-custo
 import {walkStockStopBatch,aimStockVoxel} from './helpers/aetherwilds-stock-walk.mjs';
 import {checkTurnedStage,orientPrestigeOriginal,viewLighthouseSignal} from '../tools/civilization/prestige-pose.mjs';
 
-const [file,pairPin,sourceFile,manifestPin,out,extraStops='[]',mode,builder,intrinsic,intrinsicPin,...unknown]=process.argv.slice(2);
+const args=process.argv.slice(2);
+let compatibility;
+if(args.at(-4)==='--site-compatibility') {
+  const [,builder,specPath,specSha256]=args.splice(-4);
+  compatibility={builder,specPath,specSha256};
+}
+const [file,pairPin,sourceFile,manifestPin,out,extraStops='[]',mode,builder,intrinsic,intrinsicPin,...unknown]=args;
 const beaconMode=mode==='--lighthouse', functionalMode=mode==='--functional-lighthouse', turnedHouseMode=mode==='--pending-turned-house';
 assert(mode===undefined || ((beaconMode||functionalMode||turnedHouseMode) && builder && intrinsic && /^[a-f0-9]{64}$/.test(intrinsicPin)),
   'A source-bound launcher mode requires BUILDER REPORT REPORT_SHA256 after ground stops. Use output - for read-only preflight.');
@@ -43,6 +49,12 @@ assert.deepEqual(P.plots,[{...plan.original,...plan.pose}]);
 assert.deepEqual(R.plots,P.plots);
 assert.deepEqual(R.road,plan.road.cells);
 assert.ok(R.road.length && !P.extension && !R.extension);
+if(compatibility){
+  const {runPreBrowserCompatibility}=await import('../tools/civilization/pre-browser-site-compatibility.mjs');
+  const checked=await runPreBrowserCompatibility({...compatibility,expected:{pairSha256:pairPin,canonicalId:plan.original.canonicalId,sourceVersion:plan.original.sourceVersion,scope}});
+  console.log(JSON.stringify({prestigeCompatibility:checked}));
+  assert.notEqual(checked.action,'stop-before-browser','Exact authenticated historical site collision: relocate instead of replaying browser.');
+}
 assert.deepEqual(Object.keys(P.before).sort(),['base','manual14','pack2','pack3','pack5','profile']);
 assert.deepEqual(JSON.parse(P.before.base[0]).edits,[]);
 for(const k of ['manual14','pack2','pack3','pack5'])assert.ok(P.before[k].every(v=>v===null));
