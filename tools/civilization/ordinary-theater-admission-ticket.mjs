@@ -1,0 +1,150 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
+import {openPendingTheater,theaterInputs} from './paired-theater-frontage.mjs';
+import {exactCurrentBuild} from './compile-passive-admission-ticket.mjs';
+import {readPreparedInactiveTheaterFixtures} from '../../src/civilization/original-trade-shop-fixtures.mjs';
+import {readOriginalTradeRouteTargets,tradePlacementTransform} from '../../src/civilization/trade-materializer.mjs';
+import {physicalRegionAt} from '../../src/world-height.mjs';
+import {consecutiveVillageRoadStages,openVillagePlacementStage} from '../../src/civilization/placement-stage.mjs';
+const hex=/^[a-f0-9]{64}$/;
+const sha=b=>createHash('sha256').update(b).digest('hex'),hash=o=>sha(JSON.stringify(o));
+const role={kind:'passive-public-access',priceCoins:null,worker:false};
+export const ordinaryTheaterTicketSchema='mythwrought.ordinary-theater-admission-ticket.v1';
+async function exactTheaterBuild(){
+ const build=await exactCurrentBuild(),root=new URL('../../',import.meta.url);
+ const manifest=JSON.parse(await readFile(new URL('nonblock-stage-assets.json',root)));
+ const module='src/civilization/original-trade-shop-fixtures.mjs';
+ assert.equal(sha(await readFile(new URL(module,root))),manifest.assets['./'+module],
+  'Reseal the current runtime before issuing a theater ticket');
+ return build;
+}
+
+
+export function theaterAudience(blueprint){
+ assert(blueprint.category==='theater'&&blueprint.features.includes('audience-area'));
+ const matches=readOriginalTradeRouteTargets(blueprint).filter(t=>/^(?:spectators|spectator seats|north-audience)$/.test(t.name));
+ assert.equal(matches.length,1,'Expected one source-authored spectator area');
+ return matches[0];
+}
+
+export async function inspectOrdinaryPassiveTheaterSource(builder,request){
+ const {source,site}=request;
+ assert.equal(request.producer,'frozen-builder');
+ const handle=await openPendingTheater(builder,source);
+ const input=theaterInputs(handle,source,site),{blueprint,placement}=input;
+ assert.equal(placement.entrances.length,1,'This installed protocol currently covers one authored theater door');
+ const audience=theaterAudience(blueprint);
+ const props=readPreparedInactiveTheaterFixtures(blueprint,source.sourceVersion)??[];
+ assert(!blueprint.voxels.some(v=>v.operational||v.workingMechanics||v.commerce||v.job),
+  'A functional authored fixture needs its role-specific receiver');
+ for(const cell of blueprint.voxels.filter(v=>v.role==='tickets'||v.role==='puppet-billboard'))
+  assert(props.some(p=>p.authoredUse===cell.role&&p.at.join()===[cell.x,cell.y,cell.z].join()),
+   'No independent inactive-fixture proof for authored ticket or display cell');
+ const turns=(input.placements??[placement]).map(c=>({turns:c.orientations[0],placementContractSha256:hash(c)}));
+ if(input.placements)assert.deepEqual(turns,source.turnContracts);
+ assert.equal(turns[0].placementContractSha256,source.placementContractSha256);
+ return {handle,blueprint,placement,turns,audience,props};
+}
+
+function bindSlot(bytes,pin){
+ assert(hex.test(pin)&&sha(bytes)===pin,'Changed exact theater request bytes');
+ const request=JSON.parse(bytes),{site,seed,before,beforeSha256,siteSha256}=request;
+ assert(site?.classification==='village'&&site.id.startsWith('civ:surface-v1:'+seed+':')&&Number.isSafeInteger(seed));
+ assert.equal(hash(site),siteSha256);assert.equal(hash(before),beforeSha256);
+ assert.deepEqual(Object.keys(before).sort(),['base','manual14','pack2','pack3','pack5','profile']);
+ assert.deepEqual(JSON.parse(before.base[0]),{schema:1,seed,edits:[]});
+ assert(['manual14','pack2','pack3','pack5'].every(k=>before[k]?.length&&before[k].every(v=>v===null)));
+ const generator=JSON.parse(JSON.parse(before.profile[0]).raw).generator;
+ assert.equal(generator,'mythwrought-world-ascension-v120');
+ return {request,slot:{site:site.id,seed,generator,beforeSha256,siteSha256,requestSha256:pin}};
+}
+
+export async function compileOrdinaryTheaterTicket({builder,requests}){
+ assert(requests?.length===2,'Two authentic bound Village requests required');
+ const [a,b]=requests.map(({bytes,sha256})=>bindSlot(bytes,sha256));
+ assert.notEqual(a.slot.seed,b.slot.seed,'Independent theater site seeds required');
+ assert.deepEqual(a.request.source,b.request.source);
+ const {handle,turns,audience,props}=await inspectOrdinaryPassiveTheaterSource(builder,a.request);
+ assert.deepEqual([b.request.site.biome,b.request.producer],[a.request.site.biome,a.request.producer]);
+ const {canonicalId,sourceVersion,placementContractSha256,turnBasisSha256,sourceBlob,biome}=handle;
+ return {schema:ordinaryTheaterTicketSchema,
+  subject:{canonicalId,sourceVersion,placementContractSha256,sourceBlob,turnBasisSha256,turnContracts:turns,
+   classification:'village',biome,role},build:await exactTheaterBuild(),
+  obligations:{audience,inactiveFixtures:props,receiptAuthority:'ordinary',roadBothWays:true,settingsSave:true,offlineRecovery:true},
+  siteSlots:[a.slot,b.slot]};
+}
+
+export async function verifyOrdinaryTheaterDispatch({builder,ticketBytes,ticketSha256,requestBytes,requestSha256,slotIndex}){
+ assert(hex.test(ticketSha256)&&sha(ticketBytes)===ticketSha256&&[0,1].includes(slotIndex));
+ const ticket=JSON.parse(ticketBytes),{request,slot}=bindSlot(requestBytes,requestSha256);
+ assert.equal(ticket.schema,ordinaryTheaterTicketSchema);
+ assert(ticket.siteSlots?.length===2&&ticket.siteSlots[0].seed!==ticket.siteSlots[1].seed);
+ assert.deepEqual(ticket.siteSlots[slotIndex],slot);
+ assert.deepEqual(ticket.build,await exactTheaterBuild());
+ const source=await inspectOrdinaryPassiveTheaterSource(builder,request);
+ const h=source.handle;
+ assert.deepEqual(ticket.subject,{canonicalId:h.canonicalId,sourceVersion:h.sourceVersion,placementContractSha256:h.placementContractSha256,
+  sourceBlob:h.sourceBlob,turnBasisSha256:h.turnBasisSha256,turnContracts:source.turns,classification:'village',biome:h.biome,role});
+ assert.deepEqual(ticket.obligations,{audience:source.audience,inactiveFixtures:source.props,receiptAuthority:'ordinary',
+  roadBothWays:true,settingsSave:true,offlineRecovery:true});
+ return {ticket,slot,request,ticketSha256,slotIndex,source};
+}
+
+/** Raw stock ordinary pair and actual selected constructor turn; never a receipt or approval. */
+export function verifyOrdinaryTheaterNative(binding,pairBytes,summaryBytes){
+ const {ticket,slot,request,source,slotIndex,ticketSha256}=binding;
+ const pair=JSON.parse(pairBytes),summary=JSON.parse(summaryBytes);
+ const {scope,placement,paving,...extra}=pair;
+ assert.deepEqual(extra,{},'Theater deposit requires plain ordinary stages, not a fabricated Prestige plan');
+ assert.deepEqual(scope,{site:slot.site,seed:slot.seed,generator:slot.generator});
+ assert(consecutiveVillageRoadStages(placement,paving,scope));
+ const before=openVillagePlacementStage(placement,scope).stage,paved=openVillagePlacementStage(paving,scope).stage;
+ const [plot]=before.plots,selected=source.turns.find(c=>c.turns===plot.turns);
+ assert(selected&&plot.canonicalId===ticket.subject.canonicalId&&plot.sourceVersion===ticket.subject.sourceVersion);
+ assert.deepEqual(before.before,request.before);assert.deepEqual(before.plots,[plot]);assert.deepEqual(paved.plots,[plot]);
+ assert(summary.ok&&summary.state==='detached-ordinary-theater'&&summary.authority==='detached-only'&&summary.sourceUnchanged===true&&!summary.admitted);
+ assert.deepEqual([summary.inputSha256,summary.ordinarySha256,summary.siteSha256,summary.beforeSha256],
+  [slot.requestSha256,sha(pairBytes),slot.siteSha256,slot.beforeSha256]);
+ assert.deepEqual(summary.source,request.source);
+ assert.deepEqual(summary.pose,{origin:plot.origin,turns:plot.turns});
+ if(ticket.subject.turnBasisSha256)assert.deepEqual(summary.selectedContract,{basis:'single-trade-constructor',
+  turns:plot.turns,turnBasisSha256:ticket.subject.turnBasisSha256,placementContractSha256:selected.placementContractSha256});
+ assert(paved.road.length&&summary.entrances?.length===1&&summary.entrances.every(e=>e.forward&&e.reverse));
+ return {schema:'mythwrought.ordinary-theater-native-deposit.v1',ticketSha256,slotIndex,requestSha256:slot.requestSha256,
+  ordinarySha256:sha(pairBytes),summarySha256:sha(summaryBytes),stages:[sha(placement),sha(paving)],scope,plot,selected,
+  roads:paved.road.map(c=>c.at.join(',')),banks:Object.fromEntries(Object.entries(paved.staged).map(([k,v])=>[k,hash(v)])),authority:false};
+}
+
+/** Verifies the actual browser result and its original audience target before an unsigned ordinary site handoff. */
+export function verifyOrdinaryTheaterInstalled(binding,deposit,reportBytes,{front,inside,returned}){
+ const report=JSON.parse(reportBytes),{ticket,source}=binding;
+ assert.deepEqual([report.scope,report.plot,report.expected,report.pairPin,report.manifestPin,report.ordinarySummarySha256],
+  [deposit.scope,deposit.plot,deposit.stages,deposit.ordinarySha256,ticket.build.seal,deposit.summarySha256]);
+ assert(report.ok&&report.originClosed==='ECONNREFUSED'&&report.settingsSave==='World edits verified and saved'&&
+  !report.settlementApproval&&!report.catalogApproval);assert.deepEqual(report.errors,[]);
+ assert.deepEqual(report.before,report.saved);assert.deepEqual(report.saved,report.cold);
+ assert.deepEqual([report.cold.banks,report.cold.revisions,report.cold.expected,report.cold.roads,report.cold.blocks,report.cold.faults],
+  [deposit.banks,[1,2,2],deposit.stages,deposit.roads,deposit.roads.map(()=>71),[]]);
+ const {x,y,z}=source.audience,goal=tradePlacementTransform(source.blueprint,deposit.plot)([x+.5,y,z+.5],0);
+ assert.deepEqual(report.route.at(-1),goal);assert.deepEqual(report.mounted.audience,goal);
+ for(const [trip,points] of [[report.inward,report.route],[report.outward,report.route.toReversed()]]){
+  assert.deepEqual(trip.completed.map(s=>s.point),points);
+  for(const {point:[x,y,z],reached:r} of trip.completed)assert(r.seed===deposit.scope.seed&&r.onGround&&r.creative===false&&
+   Math.abs(r.feet-y)<=.025&&Math.hypot(r.x-x,r.z-z)<=.18);
+ }
+ const at=tradePlacementTransform(source.blueprint,deposit.plot);
+ const sections=[...new Set(source.blueprint.voxels.map(v=>physicalRegionAt(...at([v.x,v.y,v.z])).key))].sort();
+ assert.deepEqual(report.ownerCoverage.keys,sections);
+ assert.deepEqual(report.ownerCoverage.hits.map(h=>h.key).sort(),sections);
+ for(const h of report.ownerCoverage.hits)assert(Number.isSafeInteger(h.count)&&h.count>=4&&Number.isSafeInteger(h.frame)&&
+   h.frame>=report.frontResidency.after.last.frame&&h.frame<=report.returnResidency.after.last.frame);
+ for(const check of [report.frontResidency,report.returnResidency]){
+  assert(check.before.ok&&check.before.consecutive>=4&&check.after.ok);
+  for(const phase of ['before','after'])for(const key of ['missing','pending','faults'])assert.deepEqual(check[phase].last[key],[]);
+ }
+ assert.deepEqual([report.front,report.inside,report.returnView],[sha(front),sha(inside),sha(returned)]);
+ return {schema:'mythwrought.ordinary-theater-installed-observation.v1',nativeDepositSha256:hash(deposit),
+  ticketSha256:deposit.ticketSha256,slotIndex:deposit.slotIndex,reportSha256:sha(reportBytes),scope:deposit.scope,
+  audience:goal,authority:false};
+}
