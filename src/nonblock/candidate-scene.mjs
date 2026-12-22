@@ -1,4 +1,5 @@
 import {candidateFamilies as families} from './candidate-families.mjs';
+import {physicalCellY,PHYSICAL_MIN_Y,PHYSICAL_MAX_Y} from '../world-height.mjs';
 
 const contract = 'nonblock-object-v1';
 const sidecarVersion = 'mythwrought-nonblock-removals-v1';
@@ -31,9 +32,16 @@ function keyOf(sceneId,seed,anchor,variant,orientation,family) {
     (family.lane==='36'||family.wall ? ':r'+orientation : '');
 }
 
+// The stock world owns integer X/Z cells and an explicit physical vertical
+// envelope. This renderer stores absolute Float32 mesh points, so require
+// both neighboring half-cell centers to remain representable. No arbitrary
+// distance-from-spawn cutoff: geometry itself is checked below.
+function representableCell(value) {
+  return Number.isSafeInteger(value) && Math.fround(value-.5)===value-.5 && Math.fround(value+.5)===value+.5;
+}
 function validAnchor(anchor) {
-  return Array.isArray(anchor) && anchor.length === 3 &&
-    anchor.every(value => Number.isInteger(value) && Math.abs(value) < 10_000);
+  return Array.isArray(anchor) && anchor.length===3 && representableCell(anchor[0]) &&
+    physicalCellY(anchor[1]) && representableCell(anchor[2]);
 }
 
 function placeMesh(mesh,origin,orientation){
@@ -42,9 +50,22 @@ function placeMesh(mesh,origin,orientation){
   const positions=new Float32Array(mesh.positions.length);
   for(let i=0;i<positions.length;i+=3){
     const [x,z]=rotation(mesh.positions[i],mesh.positions[i+2],orientation);
-    positions[i]=origin[0]+x;
-    positions[i+1]=origin[1]+mesh.positions[i+1];
-    positions[i+2]=origin[2]+z;
+    const p=[origin[0]+x,origin[1]+mesh.positions[i+1],origin[2]+z];
+    if(!p.every(Number.isFinite)||p[1]<PHYSICAL_MIN_Y||p[1]>PHYSICAL_MAX_Y+1)throw new RangeError('Nonblock geometry outside physical world');
+    positions.set(p,i);
+  }
+  // Refuse actual precision collapse/flip, rather than rejecting arbitrary
+  // coordinates that can render safely (including ordinary distant villages).
+  // Existing intentionally degenerate source triangles stay unchanged.
+  for(let i=0;i<positions.length;i+=9){
+    const normal=source=>{
+      const ax=source[i+3]-source[i],ay=source[i+4]-source[i+1],az=source[i+5]-source[i+2];
+      const bx=source[i+6]-source[i],by=source[i+7]-source[i+1],bz=source[i+8]-source[i+2];
+      return [ay*bz-az*by,az*bx-ax*bz,ax*by-ay*bx];
+    };
+    const original=normal(mesh.positions),[nx,nz]=rotation(original[0],original[2],orientation);
+    const before=[nx,original[1],nz],after=normal(positions);
+    if(dot(before,before)>1e-20&&(!(dot(after,after)>1e-20)||dot(before,after)<=0))throw new RangeError('Nonblock mesh loses representable geometry');
   }
   return positions;
 }
@@ -88,6 +109,7 @@ export function describeCandidateObject(seed, placement) {
     return [Math.min(left,right)+origin[0],box[1]+origin[1],Math.min(back,front)+origin[2],
       Math.max(left,right)+origin[0],box[4]+origin[1],Math.max(back,front)+origin[2]];
   });
+  if(supports.some(cell=>!validAnchor(cell)))throw new RangeError('Nonblock support outside physical world');
   const positions=placeMesh(mesh,origin,orientation);
   const min = [Infinity,Infinity,Infinity];
   const max = [-Infinity,-Infinity,-Infinity];
