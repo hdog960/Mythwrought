@@ -135,10 +135,12 @@ function indexSurfaceRanges(parts, suffix) {
 
 /** Assemble the same physical mesh for a proposed settlement and the stock renderer. */
 export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, section, packedOpaque, indexedFittings, { reuseSurfaceSource = false } = {}) {
-  // This stock caller owns one fresh upper CPU mesh; output buffers remain under
-  // the original per-section and aggregate GPU validators. Non-owned or surface
-  // composition keeps the original staging bound.
-  const cpuLimit=section>0&&reuseSurfaceSource?UPPER_CPU_COMPOSITION_BYTES:UPPER_STAGE_BYTES;
+  // A fresh stock upper mesh or an exact authored indexed-roof ground owner
+  // may need wider transient CPU scratch. Non-owned/natural ground stays bounded;
+  // only an authenticated ground styled roof can use the existing 1.5MiB
+  // styled owner ceiling. Aggregate/index/actual device upload guards stay intact.
+  const authoredGround=section===0&&reuseSurfaceSource&&roof?.hasOnlyAuthoredIndexedRoof?.(cx,cz,section)===true;
+  const cpuLimit=(section>0&&reuseSurfaceSource)||authoredGround?UPPER_CPU_COMPOSITION_BYTES:UPPER_STAGE_BYTES;
   const packedSources = packedOpaque ? [packedOpaque.vertices.buffer, packedOpaque.indices.buffer] : [];
   const roofNeedsIndex = roof?.chunkNeedsIndex(cx, cz, section);
   if (original.indices && (!reuseSurfaceSource || section <= 0 || !fittings.length || indexedFittings || packedOpaque || roofNeedsIndex))
@@ -147,7 +149,7 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
     const sourceSpans = [original.buffer, fittings.buffer, furniture?.buffer, indexedFittings?.vertices.buffer,
       indexedFittings?.indices.buffer, ...packedSources].filter(Boolean);
     for (const source of new Set(sourceSpans)) bytes += source.byteLength;
-    requireUpperStaging(bytes,cpuLimit);
+    requireUpperStaging(bytes,cpuLimit,'roof-instance-staging');
   } }) : null;
   if (compact?.roofInstances) {
     const { roofInstances, roofInstanceScratchBytes, indexedRoofSelectors } = compact;
@@ -159,13 +161,16 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
           part.vertices.buffer === original.buffer || part.indices.buffer === original.buffer) &&
         !packedSources.includes(original.buffer)) {
       const retainedSourceBytes = countTerrainSources(parts, packedSources) + roofBytes + roofInstanceScratchBytes;
-      const plan = planIndexedTerrainFinalBuffers(parts, null, elementBytes => requireUpperStaging(retainedSourceBytes + elementBytes,cpuLimit));
+      const plan = planIndexedTerrainFinalBuffers(parts, null, (elementBytes,_packed,scratch=0) => requireUpperStaging(retainedSourceBytes + elementBytes+scratch,cpuLimit,scratch?'global-hash':'index-elements'),{allowGlobalDedup:authoredGround});
+      const actualRetained=retainedSourceBytes+(plan.retainedIndexScratchBytes??0);
       indices = plan.indices;
       const bakedBytes = packedOpaque ? packedOpaque.vertices.byteLength + packedOpaque.indices.byteLength : 0;
       const residentCompanions = bakedBytes + roofBytes + indices.byteLength;
       const denseBytes = plan.vertexCount * vertexBytes + indices.byteLength;
-      if (retainedSourceBytes + denseBytes > UPPER_STAGE_BYTES || residentCompanions + denseBytes > UPPER_SECTION_BYTES) {
-        styledOpaque = encodeIndexedTerrainStyles(plan, original, { residentCompanions, retainedSourceBytes,cpuLimit });
+      if (actualRetained + denseBytes > UPPER_STAGE_BYTES || residentCompanions + denseBytes > UPPER_SECTION_BYTES) {
+        // The style packet owns the single terrain index buffer, so do not charge
+        // it again as a roof companion for the new authenticated ground path.
+        styledOpaque = encodeIndexedTerrainStyles(plan, original, { residentCompanions:residentCompanions-(authoredGround?indices.byteLength:0), retainedSourceBytes:actualRetained,cpuLimit,expandedResident:authoredGround,ownedGroundRoof:authoredGround,allowSeparatePositions:authoredGround });
         vertices = new Float32Array();
       } else {
         vertices = plan.materializeVertices();

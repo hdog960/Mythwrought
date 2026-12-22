@@ -225,3 +225,37 @@ export function surfaceGroundTurnExchange(world,candidates,planes,player,chunks,
  }
  return null;
 }
+
+
+// Change only the order of already wanted, retry-ready work. Unknown,
+// visible, authored, body, inner and wet owners remain ahead of a roof.
+export function pickVisibleAuthoredUpperQueue(world,queue,planes,player,wanted,body,ready){
+ const first=queue.find(([key])=>ready(key));
+ if(!first||first[1][2]!==0||!queue.some(([,at])=>at[2]>0)||!planes||player.onGround!==true||runtimeSectionForY(player.feet)!==0||
+    ![player.x,player.z,player.vX,player.vZ].every(Number.isFinite)||Math.hypot(player.vX,player.vZ)>.001||
+    typeof world.pack2WaterSectionEntries!=='function'||typeof world.base?.environmentOasisWaterEntries!=='function')return first;
+ const authored=constructionAtSurface(world);
+ if(!authored)return first;
+ const cx=Math.floor(player.x/16),cz=Math.floor(player.z/16);
+ let yielded=false;
+ for(const item of queue){
+  const [key,[x,z,section]]=item;
+  if(!ready(key))continue;
+  if(!wanted.has(key)||body.has(key))return first;
+  const owner={cx:x,cz:z,section},bounds=upperBounds(owner);
+  if(section>0){
+   if(!yielded)return first;
+   const physical=world.pack3Runtime?.upperOccupied?.(key)===true||
+     world.manual14Layer?.upperOccupied?.(key)===true||world.pack5Layer?.upperOccupied?.(key)===true;
+   return physical&&!outside(planes,bounds)?item:first;
+  }
+  const inner=Math.max(Math.abs(x-cx),Math.abs(z-cz))<=1;
+  if(section!==0||inner||authored(owner)||!outside(planes,bounds.map((n,i)=>n+(i<3?-1:1))))return first;
+  // Read the same source bucket the real Pack2 water mesh consumes. If
+  // the API is absent or yields an unrecognized entry, don't lend priority.
+  const water=world.pack2WaterSectionEntries(x,z,section);
+  if(!water?.[Symbol.iterator]||![...water].every(row=>Array.isArray(row)&&row[1]&&Number.isInteger(row[1].id)&&row[1].id!==76))return first;
+  yielded=true;
+ }
+ return first;
+}

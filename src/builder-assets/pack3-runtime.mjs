@@ -507,6 +507,12 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
   function chunkNeedsIndex(cx,cz,section=0){
     return allowIndexed&&meshChoice(cx,cz,section).indexed;
   }
+  // Only authenticated stock runtime rows, not a generic renderer section or natural ground.
+  function hasOnlyAuthoredIndexedRoof(cx,cz,section=0){
+    if(!allowIndexed)return false;
+    const {entries,indexed}=meshChoice(cx,cz,section);
+    return indexed&&entries.length>0&&entries.every(e=>e.authoredRoof===true);
+  }
   function compactChunkMesh(cx,cz,section=0,{requireRoofInstanceStaging}={}){
     if(!allowIndexed)return null;
     const {entries,compact}=meshChoice(cx,cz,section);
@@ -555,7 +561,7 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
   }
   return Object.freeze({
     format:PACK3_RUNTIME_FORMAT,liveGameRegistered:false,
-    placeMany,remove,get,entries,readShape,target,playerFits,chunkMesh,chunkNeedsIndex,compactChunkMesh,
+    placeMany,remove,get,entries,readShape,target,playerFits,chunkMesh,chunkNeedsIndex,hasOnlyAuthoredIndexedRoof,compactChunkMesh,
     serialize,restore,size:()=>overlays.size,
     upperOccupied:key=>overlays.upperOccupied(key),get upperRevision(){return overlays.upperRevision;}
   });

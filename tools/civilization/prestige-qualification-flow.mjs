@@ -162,13 +162,14 @@ async function pendingBatch({root,builder,ids},transfers) {
   const setupMs=Math.round(performance.now()-started);
   const records=[];
   for(const id of ids){
-    const {report,placement,readTransfer}=await opened.inspect(id);
+    const {report,placement,readTransfer,mounted}=await opened.inspect(id);
     if(placement){
       const {canonicalId,sourceVersion,biome,sourcePath:path,sourceBlob:blob,contractSha256}=report;
       check(placement.canonicalId===canonicalId && placement.sourceVersion===sourceVersion &&
         jsha(placement)===contractSha256,'pending-contract-mismatch');
       report.writerSource={canonicalId,sourceVersion,biome,source:{path,blob},placement};
-      if(transfers)transfers.push(readTransfer());
+      const receivingMount=mounted&&report.receivingParity?structuredClone(mounted):null;
+      if(transfers)transfers.push({...readTransfer(),...(receivingMount&&{receivingMount})});
     }
     const entranceClearance=await opened.entranceClearance(report);
     records.push(entranceClearance ? {...report,entranceClearance} : report);
@@ -218,7 +219,7 @@ export async function bindPendingWriterSources({root,builder,entries}){
       check(payloads.has(version) && sha(bytes)===version,'foreign-pending-payload');
     return {catalog,geometry,payloads};
   }
-  return {builderHead:batch.builderHead,builderTree:batch.builderTree,approvalsSha256:productionPins.expectedApprovalSha256,bound,prepareTransfer};
+  return {builderHead:batch.builderHead,builderTree:batch.builderTree,approvalsSha256:productionPins.expectedApprovalSha256,bound,prepareTransfer,receivingMounts:transfers.map(t=>t.receivingMount)};
 }
 
 export async function runQualificationFlow({root,work,validateOnly=false,now=()=>performance.now()}) {

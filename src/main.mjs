@@ -55,8 +55,8 @@ import {settlementClassForSite,settlementLandmarkId} from './civilization/settle
 import {enableOrdinarySettlementSlot, readOrdinarySettlementIndex, describeOrdinarySettlementLocation,
   storeOrdinarySettlementLocation, verifyOrdinarySettlementLocation, recoverOrdinarySettlementPlacement} from './civilization/ordinary-settlement-index.mjs';
 import {PHYSICAL_MAX_Y,runtimeSectionForY,runtimeSectionBounds,runtimeMeshKey,runtimeEditSections,physicalBodyRegions,upperOccupancyRevision,upperOccupancy} from './world-height.mjs';
-import {planHeightStream,surfaceTurnExchange,surfaceGroundTurnExchange,surfaceVisiblePrioritySignature} from './world-height-stream.mjs';
-import {UPPER_GPU_OWNERS,SURFACE_CONSTRUCTION_GPU_OWNERS,UPPER_SECTION_BYTES,UPPER_STAGE_BYTES,admitUpperGpuBatch,upperGpuStats,validateUpperSectionGeometry,createUpperBatchBuilder,terrainGpuChunkBytes} from './world-height-budget.mjs';
+import {planHeightStream,surfaceTurnExchange,surfaceGroundTurnExchange,surfaceVisiblePrioritySignature,pickVisibleAuthoredUpperQueue} from './world-height-stream.mjs';
+import {UPPER_GPU_OWNERS,SURFACE_CONSTRUCTION_GPU_OWNERS,UPPER_SECTION_BYTES,UPPER_STAGE_BYTES,admitUpperGpuBatch,upperGpuStats,validateUpperSectionGeometry,createUpperBatchBuilder,terrainGpuChunkBytes,isOwnedGroundStyledRoofPacket} from './world-height-budget.mjs';
 import {DEFAULT_WORLD_SEED,SELECTED_SEED_KEY,LEGACY_WORLD_KEY,worldSeedFromText,worldSlotKey} from './seeds.mjs';
 import {SKY_VERTEX_SHADER,SKY_FRAGMENT_SHADER,refineTwilightShader} from './sky.mjs';
 import {sampleSkyAtmosphere,projectSunToScreen} from './sky-atmosphere.mjs';
@@ -5488,7 +5488,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         packedOpaque=uploadPackedOpaqueTerrain(gl,packed,traceMeasure);
         packedOpaque.bounds=veilreachUploadedBounds(packed.vertices,8);
       }
-      if(roofInstances)instancedRoof=uploadPack3RoofInstances(gl,roofGpuForUpload(),roofInstances,indices.byteLength,traceMeasure,indexedRoofSelectors);
+      if(roofInstances)instancedRoof=uploadPack3RoofInstances(gl,roofGpuForUpload(),roofInstances,isOwnedGroundStyledRoofPacket(styled)?0:indices.byteLength,traceMeasure,indexedRoofSelectors);
       const result={buffer,count:vertices.length/9,indexBuffer,indexCount:indexBuffer?indices.length:0,indexRanges,waterBuffer,waterCount:waterVertices.length/9,
         waterIndexBuffer,waterIndexCount:waterIndices?.length??0,packedOpaque,instancedRoof,styledOpaque,manualVertices,manualInstances,
         visualBounds:section>0||world.base?.upperSourceProfile?veilreachUploadedBounds(styled?.positions??vertices,styled?3:9):null,
@@ -6250,8 +6250,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let veilreachStreamStats=null;
   const surfaceCandidates=[],surfaceGroundCandidates=[];
   let surfacePriorityCenter='',surfacePriorityAttempts=new Set();
-  function stream(planes){return traceMeasure?traceMeasure('stream',()=>streamOriginal(planes)):streamOriginal(planes);}
-  function streamOriginal(planes){
+  function stream(planes,camera){return traceMeasure?traceMeasure('stream',()=>streamOriginal(planes,camera)):streamOriginal(planes,camera);}
+  function streamOriginal(planes,camera){
     if(temporal?.invalidated.size){
       for(const [key,chunk] of chunks){
         if(temporal.invalidated.has(name(chunk.x,chunk.z)))
@@ -6338,7 +6338,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(g2Active()&&g2Flight.reason==='Unloaded region; holding position')veilreachStreamStats.flightWaits++;
     }
     const now=performance.now();
-    const next=queue.find(([key])=>gpuRetry.ready(key,now));
+    const priorityPlanes=planes??(camera&&queue.some(([,at])=>at[2]>0)&&player.onGround===true&&activeSection===0
+      ?veilreachSideFrustum(veilreachProductionVP(camera)):null);
+    const next=bufferedSky?queue.find(([key])=>gpuRetry.ready(key,now)):
+      pickVisibleAuthoredUpperQueue(world,queue,priorityPlanes,player,wanted,bodyKeys,key=>gpuRetry.ready(key,now));
     if(next&&meshCadence.ready()){
       const [k,[x,z,section]]=next;
       const begin=performance.now();
@@ -6775,7 +6778,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }
       const terrainStart=performance.now();
       const upperPlanes=world.base?.upperSourceProfile?veilreachSideFrustum(veilreachProductionVP(veilreachCamera)):null;
-      stream(upperPlanes);
+      stream(upperPlanes,veilreachCamera);
       nearbyIslandTerrain.step(world,player,veilreachCamera,chunks,prepareNearbyIslandMesh,terrainStart);
       mobEnvironment=atmosphere;
       if(help.hidden&&!exploration.isOpen()&&mobSession&&mobRenderer&&

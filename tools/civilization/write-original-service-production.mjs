@@ -12,6 +12,7 @@ import { assessOriginalProductionIntake } from './production-qualification-recei
 import { requirePrestigeHandback } from './prestige-site-handback.mjs';
 
 const handbackGuards = new WeakMap();
+const passiveReceivingPlans=new WeakMap();
 const approvedAlphaRows = new WeakMap();
 const forestTownBathId='r1:bathhouse:enchanted-forest:large:001';
 const approvedForestTownBathRows=new WeakSet();
@@ -76,7 +77,9 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
   const pending = candidateOnly || Boolean(candidateReceiving);
   if (pending) assert.ok(entries.every(entry => entry.originalVisual), 'A receiving candidate requires its own visual receipt');
   else entries.forEach(requireNewAlphaBuilding);
-  const decisions = entries.map(({ placement, ...entry }) => ({ ...entry, placementContractSha256: sha(JSON.stringify(placement)) }));
+  const parityPlans=pending?[]:entries.flatMap(e=>passiveReceivingPlans.has(e)?[passiveReceivingPlans.get(e)]:[]);
+  const receivingGate=parityPlans.length?await import('./passive-production-receiving-parity.mjs'):null;
+  const decisions = entries.map(row=>{const {placement,...entry}=row,proof=passiveReceivingPlans.get(row);return {...entry,placementContractSha256:sha(JSON.stringify(placement)),...(receivingGate&&proof&&{productionReceivingParity:receivingGate.receivingExpectation(row,proof.mounted)})};});
   const decision = JSON.stringify({ schema: 'mythwrought.original-service-production.v1', builderHead, builderTree,
     priorProductionVersions: before, ...(pending ? { status: 'pending-canonical-review', candidateVersions: decisions.length } :
       { newlyAdmitted: decisions.length }), entries: decisions }, null, 2) + '\n';
@@ -110,7 +113,14 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
       'Original building size has no selection weight for a requested production class: ' + canonicalId);
   }
   for (const entry of entries) assert.ok(await reopened.catalog.inspectPlacementSource(entry.canonicalId, entry.sourceVersion));
+  let receivingParity;
+  if(!pending){
+    const {requiresPassiveReceivingParity,stagePassiveReceivingParity}=await import('./passive-production-receiving-parity.mjs');
+    for(const entry of entries)if(requiresPassiveReceivingParity(entry))assert(passiveReceivingPlans.has(entry),'New passive lighthouse requires authenticated frozen production receiving parity');
+    if(parityPlans.length)receivingParity=await stagePassiveReceivingParity({catalog:reopened.catalog,plans:parityPlans});
+  }
   assert.equal(geometryReads, entries.length);
+  if(receivingParity)assert.deepEqual(receivingParity.verified,decisions.flatMap(d=>d.productionReceivingParity?[d.productionReceivingParity]:[]),'Staged receiving parity differs from bound decision');
   for (const entry of entries) handbackGuards.get(entry)?.();
   await mkdir(output);
   const transferred = [...payloads].filter(([version]) => geometry[version] === 'ordinary-desert-production/services');
@@ -124,11 +134,11 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     writeFile(resolve(output, 'production-approvals.json.gz'), gzipSync(approvals)),
     writeFile(resolve(output, 'catalog-pins.mjs'), 'export const pins = ' + JSON.stringify(pins, null, 2) + ';\n'),
     writeFile(resolve(output, 'decision.json'), decision),
-    ...(candidateReceiving ? [writeFile(resolve(output, 'service-receiving.mjs'),
-      'export const fixtureOverlays = ' + JSON.stringify(candidateReceiving, null, 2) + ';\n')] : [])]);
+    ...(candidateReceiving||receivingParity?.changed.length ? [writeFile(resolve(output, 'service-receiving.mjs'),
+      'export const fixtureOverlays = ' + JSON.stringify(candidateReceiving??receivingParity.fixtures, null, 2) + ';\n')] : [])]);
   const counts = pending ? { candidateVersions: entries.length } :
     { newlyAdmitted: entries.length, qualifiedVersions: reopened.qualifiedVersions };
-  return { ...counts, geometryReads, decisionSha256 };
+  return { ...counts, geometryReads, decisionSha256, ...(receivingParity&&{productionReceivingParity:receivingParity.verified,receivingFixtureChanges:receivingParity.changed}) };
 }
 
 /** Only the receiving owner calls this after reviewing typed, independently pinned evidence. */
@@ -265,6 +275,7 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       row.residentCapacity=await reviewedResidentialCapacity({entry,prefab,sites,readArtifact:review.readResidentialArtifact});
       approvedResidenceRows.set(row,row.residentCapacity);
     }
+    if(entry.role==='passive-public-access'&&pending?.receivingMounts[index])passiveReceivingPlans.set(row,{entry:row,sites,mounted:pending.receivingMounts[index]});
     entries.push(row);
   }
   if (entries.length === 0) return { newlyAdmitted: 0, qualifiedVersions: current.size, geometryReads: 0 };

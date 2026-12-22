@@ -55,6 +55,13 @@ export async function assertOfflineModuleClosure(root,paths){
   if(missing.size)throw Error('Missing offline runtime module(s): '+[...missing].sort(([a],[b])=>a.localeCompare(b)).map(([path,refs])=>path+' from '+[...refs].sort().join(', ')).join('; '));
 }
 export async function buildStageCacheManifest(root,{updatePins=false}={}) {
+  if(updatePins){
+    const decision=await readFile(resolve(root,productionDirectory,'decision.json'),'utf8').catch(e=>{if(e.code==='ENOENT')return null;throw e;});
+    if(decision&&JSON.parse(decision).entries?.some(x=>x.productionReceivingParity)){
+      const {verifyStagedProductionReceivingDecision}=await import(pathToFileURL(resolve(root,'tools/civilization/passive-production-receiving-parity.mjs')));
+      await verifyStagedProductionReceivingDecision(root);
+    }
+  }
   const worker=await readFile(resolve(root,'sw-m5.js'),'utf8');
   const stage=await readFile(resolve(root,'sw-nonblock-stage.js'),'utf8');
   const version=stage.match(/const STAGE_VERSION='(\d{8}-v\d+)'/)?.[1];

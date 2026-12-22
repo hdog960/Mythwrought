@@ -1,4 +1,4 @@
-import { UPPER_SECTION_BYTES, UPPER_STAGE_BYTES, UPPER_CPU_COMPOSITION_BYTES, OWNED_UPPER_STYLED_SECTION_BYTES, markOwnedUpperStyledPacket, UpperTerrainBudgetExceeded } from './world-height-budget.mjs';
+import { UPPER_SECTION_BYTES, UPPER_STAGE_BYTES, UPPER_CPU_COMPOSITION_BYTES, OWNED_UPPER_STYLED_SECTION_BYTES, markOwnedUpperStyledPacket, markOwnedGroundStyledRoofPacket, UpperTerrainBudgetExceeded } from './world-height-budget.mjs';
 
 const positionFields = 3;
 const styleFields = 6;
@@ -8,8 +8,8 @@ const texelsPerStyle = 2;
 const componentsPerTexel = 4;
 const floatBytes = Float32Array.BYTES_PER_ELEMENT;
 
-function checkBytes(residentBytes, stagedBytes,cpuLimit,subphase='style-scratch') {
-  const limit=cpuLimit===UPPER_CPU_COMPOSITION_BYTES?OWNED_UPPER_STYLED_SECTION_BYTES:UPPER_SECTION_BYTES;
+function checkBytes(residentBytes, stagedBytes,cpuLimit,expandedResident,subphase='style-scratch') {
+  const limit=expandedResident?OWNED_UPPER_STYLED_SECTION_BYTES:UPPER_SECTION_BYTES;
   if (residentBytes > limit) {
     const error=new UpperTerrainBudgetExceeded(limit>UPPER_SECTION_BYTES?'Owned upper indexed style section exceeds the 1.5 MiB budget':'Exact indexed style section exceeds the inherited 864 KiB budget');
     error.renderBudget={phase:'section-resident',bytes:residentBytes,cap:limit};throw error;
@@ -22,8 +22,8 @@ function checkBytes(residentBytes, stagedBytes,cpuLimit,subphase='style-scratch'
 
 // Only the first (terrain) span owns this buffer. Copy its style words before
 // packing positions leftward into space whose vertices have already been read.
-export function encodeIndexedTerrainStyles(plan, original, { residentCompanions, retainedSourceBytes, allowSeparatePositions = false,cpuLimit=UPPER_STAGE_BYTES }) {
-  if(cpuLimit!==UPPER_STAGE_BYTES&&cpuLimit!==UPPER_CPU_COMPOSITION_BYTES)throw new RangeError('Invalid upper CPU composition limit');
+export function encodeIndexedTerrainStyles(plan, original, { residentCompanions, retainedSourceBytes, allowSeparatePositions = false,cpuLimit=UPPER_STAGE_BYTES, expandedResident=cpuLimit===UPPER_CPU_COMPOSITION_BYTES, ownedGroundRoof=false }) {
+  if((ownedGroundRoof&&!expandedResident)||(expandedResident&&cpuLimit!==UPPER_CPU_COMPOSITION_BYTES)||(cpuLimit!==UPPER_STAGE_BYTES&&cpuLimit!==UPPER_CPU_COMPOSITION_BYTES))throw new RangeError('Invalid upper CPU composition limit');
   const { indices, vertexCount, visitVertexWords } = plan;
   const separate = vertexCount * positionFields > original.length;
   if (!vertexCount || !indices.length || original.byteOffset || original.byteLength !== original.buffer.byteLength ||
@@ -36,7 +36,7 @@ export function encodeIndexedTerrainStyles(plan, original, { residentCompanions,
   // it. Retain every original source byte in the staging calculation.
   const minimumStaged = retainedSourceBytes + styleIdBytes + indices.byteLength + (separate ? positionBytes : 0);
   const rowBytes = textureWidth * componentsPerTexel * floatBytes;
-  checkBytes(minimumResident + rowBytes, minimumStaged + rowBytes,cpuLimit);
+  checkBytes(minimumResident + rowBytes, minimumStaged + rowBytes,cpuLimit,expandedResident);
   const styleIds = new Uint16Array(vertexCount);
   const known = new Map(), sources = [];
   let textureHeight = 1;
@@ -50,7 +50,7 @@ export function encodeIndexedTerrainStyles(plan, original, { residentCompanions,
       style = sources.length;
       const rows = Math.ceil((style + 1) * texelsPerStyle / textureWidth);
       if (rows > textureHeight) {
-        checkBytes(minimumResident + rows * rowBytes, minimumStaged + rows * rowBytes,cpuLimit);
+        checkBytes(minimumResident + rows * rowBytes, minimumStaged + rows * rowBytes,cpuLimit,expandedResident);
         textureHeight = rows;
       }
       known.set(key, style);
@@ -60,7 +60,7 @@ export function encodeIndexedTerrainStyles(plan, original, { residentCompanions,
   });
   const compactBacking=minimumStaged+textureHeight*rowBytes>UPPER_STAGE_BYTES&&cpuLimit>UPPER_STAGE_BYTES&&!separate&&original.buffer.byteLength!==positionBytes;
   // Charge possible transfer/copy coexistence before touching the original.
-  if(compactBacking)checkBytes(minimumResident+textureHeight*rowBytes,minimumStaged+textureHeight*rowBytes+positionBytes,cpuLimit,'style-transfer-copy');
+  if(compactBacking)checkBytes(minimumResident+textureHeight*rowBytes,minimumStaged+textureHeight*rowBytes+positionBytes,cpuLimit,expandedResident,'style-transfer-copy');
   const texels = new Float32Array(textureHeight * textureWidth * componentsPerTexel);
   const textureWords = new Uint32Array(texels.buffer);
   for (const [style, { words, start }] of sources.entries())
@@ -84,5 +84,5 @@ export function encodeIndexedTerrainStyles(plan, original, { residentCompanions,
     } else positions=positions.slice();
   }
   const packet={ positions, indices, styleIds, texels, textureWidth, textureHeight, styleCount: sources.length, geometryBytes };
-  return cpuLimit===UPPER_CPU_COMPOSITION_BYTES?markOwnedUpperStyledPacket(packet):packet;
+  return ownedGroundRoof?markOwnedGroundStyledRoofPacket(packet):expandedResident?markOwnedUpperStyledPacket(packet):packet;
 }

@@ -16,8 +16,10 @@ export const UPPER_CPU_COMPOSITION_BYTES=8*1024*1024;
 // Only a stock-owned upper exact styled packet may use the wider individual ceiling.
 // Do not change the historical raw/natural budgets or whole-owner aggregate formula.
 export const OWNED_UPPER_STYLED_SECTION_BYTES=1536*1024;
-const ownedUpperStyledPackets=new WeakSet();
+const ownedUpperStyledPackets=new WeakSet(),ownedGroundStyledRoofPackets=new WeakSet();
 export function markOwnedUpperStyledPacket(packet){ownedUpperStyledPackets.add(packet);return packet;}
+export function markOwnedGroundStyledRoofPacket(packet){ownedGroundStyledRoofPackets.add(packet);return packet;}
+export function isOwnedGroundStyledRoofPacket(packet){return ownedGroundStyledRoofPackets.has(packet);}
 export const UPPER_GPU_OWNERS=8;
 export const SURFACE_CONSTRUCTION_GPU_OWNERS=12;
 export const UPPER_RESIDENT_BYTES=UPPER_GPU_OWNERS*UPPER_SECTION_BYTES;
@@ -71,19 +73,23 @@ export function validateUpperSectionGeometry(vertices,water,indices,packedOpaque
      elements.length>MANUAL14_PACKED_INPUTS_PER_CHUNK||packedBytes>MANUAL14_PACKED_BYTES_PER_CHUNK)
    throw new UpperTerrainBudgetExceeded('Packed opaque terrain exceeds the Manual 1/4 section budget');
  }
+ const ownedGroundRoof=!!roofInstances&&!!styledOpaque&&ownedGroundStyledRoofPackets.has(styledOpaque);
  let instancedBytes=0;
  if(roofInstances){
   if(!(roofInstances instanceof Float32Array)||!roofInstances.length||roofInstances.length%PACK3_ROOF_INSTANCE_FIELDS||
     roofInstances.length/PACK3_ROOF_INSTANCE_FIELDS*PACK3_ROOF_STRIP_SELECTORS.length>PACK3_RUNTIME_CHUNK_VERTEX_LIMIT||!indices?.length)
    throw Error('Invalid instanced Pack 3 roof section');
-  instancedBytes=pack3RoofInstanceBytes(roofInstances,indexedRoofSelectors)+indices.byteLength;
+  // The ground style VAO already owns the single terrain EBO; the roof VAO
+  // allocates its own selector/strip buffers, counted by pack3RoofInstanceBytes.
+  // Preserve the conservative legacy accounting for every other packet.
+  instancedBytes=pack3RoofInstanceBytes(roofInstances,indexedRoofSelectors)+(ownedGroundRoof?0:indices.byteLength);
  }
  if(styledOpaque&&(vertices.length||indices!==styledOpaque.indices||
    styledOpaque.geometryBytes!==styledOpaque.positions.byteLength+styledOpaque.styleIds.byteLength+styledOpaque.texels.byteLength+indices.byteLength))
   throw Error('Invalid styled opaque terrain section');
  const opaqueBytes=styledOpaque?.geometryBytes??vertices.byteLength+(indices?.byteLength??0);
  const n=opaqueBytes+transparentStreamBytes(water)+packedBytes+instancedBytes;
- const ownedLimit=styledOpaque&&ownedUpperStyledPackets.has(styledOpaque)?OWNED_UPPER_STYLED_SECTION_BYTES:UPPER_SECTION_BYTES;
+ const ownedLimit=styledOpaque&&(ownedUpperStyledPackets.has(styledOpaque)||ownedGroundRoof)?OWNED_UPPER_STYLED_SECTION_BYTES:UPPER_SECTION_BYTES;
  const limit=Math.max(ownedLimit,reviewedNativeUpperLimit(reviewedSectionToken),measureReviewedNativeUpper(reviewedSectionToken,n),reviewedUpperDrawLimit(vertices,indices,water,runtimeKey));
  if(n>limit){const error=new UpperTerrainBudgetExceeded(ownedLimit>UPPER_SECTION_BYTES?'Owned upper styled section exceeds the 1.5 MiB budget':'Upper section exceeds inherited 864 KiB budget');error.renderBudget={phase:'section-resident',bytes:n,cap:limit};throw error;}
  return n;

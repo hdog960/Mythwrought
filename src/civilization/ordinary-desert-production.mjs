@@ -77,6 +77,24 @@ async function inspectDesertTownServices(world, site, plots, homes, minimumResid
   return { ok: beds >= minimumResidents && missing.length === 0, beds, minimumResidents, missing };
 }
 
+/** The actual production receiver, including a future staged catalog and its real service registry. */
+export function createOrdinaryHearthReceiving(catalog,residences,fixtures=serviceFixtures){
+  // External paired panels are separate from the immutable static placements.
+  // The fixture source guard also runs when the original is materialized.
+  const doorOverlays = { ...residences.doorOverlays };
+  for (const [id, fixture] of Object.entries(fixtures)) if (fixture.pairedDoors !== undefined) {
+    if (Object.hasOwn(doorOverlays, id) || catalog.get(id)?.sourceVersion !== fixture.sourceVersion ||
+        !Array.isArray(fixture.pairedDoors) || !fixture.pairedDoors.length) throw Error('Conflicting paired service doors');
+    doorOverlays[id] = fixture.pairedDoors;
+  }
+  const overlays = {
+    doorOverlays,
+    fixtureOverlays: { ...residences.fixtureOverlays, ...fixtures },
+  };
+  const build=blueprint=>buildReviewedHearthOverlay(blueprint,catalog.get(blueprint.id).sourceVersion,overlays,buildHearthsDoorSuccessor);
+  return {build,overlays};
+}
+
 /** Use the same pinned asset transport in installed Survival and the native cohort. */
 export async function openOrdinaryDesertProduction({
   assets = new URL('../../assets/civilization/', import.meta.url), fetcher = globalThis.fetch,
@@ -111,18 +129,7 @@ export async function openOrdinaryDesertProduction({
   const desertCity = inspectSettlementCatalogCapacity({ ...scheduling, biome: 'desert', classification: 'city' });
   const cityReady = desertCity.byCount.some(row => row.state === 'ready-for-terrain-survey');
   const snowCity = inspectCityCapability(scheduling, 'snow', snowCityServices);
-  // External paired panels are separate from the immutable static placements.
-  // The fixture source guard also runs when the original is materialized.
-  const doorOverlays = { ...residences.doorOverlays };
-  for (const [id, fixture] of Object.entries(serviceFixtures)) if (fixture.pairedDoors !== undefined) {
-    if (Object.hasOwn(doorOverlays, id) || opened.catalog.get(id)?.sourceVersion !== fixture.sourceVersion ||
-        !Array.isArray(fixture.pairedDoors) || !fixture.pairedDoors.length) throw Error('Conflicting paired service doors');
-    doorOverlays[id] = fixture.pairedDoors;
-  }
-  const overlays = {
-    doorOverlays,
-    fixtureOverlays: { ...residences.fixtureOverlays, ...serviceFixtures },
-  };
+  const {build:buildInstalledHearth,overlays}=createOrdinaryHearthReceiving(opened.catalog,residences);
   return Object.freeze({
     ...scheduling,
     homeTemplates: residences.templates,
@@ -130,8 +137,7 @@ export async function openOrdinaryDesertProduction({
     acceptsSite: site => site.classification === 'village' ? villageBiomes.includes(site.biome) :
       site.biome === 'desert' && (site.classification === 'town' && townReady || site.classification === 'city' && cityReady) ||
       site.biome === 'snow' && site.classification === 'city' && snowCity.ready,
-    buildHearthsDoorSuccessor: blueprint => buildReviewedHearthOverlay(blueprint,
-      opened.catalog.get(blueprint.id).sourceVersion, overlays, buildHearthsDoorSuccessor),
+    buildHearthsDoorSuccessor: buildInstalledHearth,
     // A narrow authored passive Town candidate, not complete Forest Town generation authority.
     async inspectReviewedForestTownBeacon({ site, canonicalId, sourceVersion, turns }) {
       const id='r1:lighthouse:enchanted-forest:large:004';

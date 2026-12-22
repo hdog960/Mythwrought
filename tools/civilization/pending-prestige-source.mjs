@@ -257,6 +257,10 @@ export async function openPendingPrestigeSources(builder,production) {
       check(report.pack5.state==='verified','unresolved-pack5-source');
       const upper=checkAuthoredUpperRoute(blueprint,mounted,turns);
       if(upper)report.upperRoute=upper;
+      if(['lighthouse','greenhouse'].includes(category)){
+        const {describePendingReceivingParity}=await import('./passive-production-receiving-parity.mjs');
+        report.receivingParity=describePendingReceivingParity({source:{canonicalId,sourceVersion,placementContractSha256:contractSha256},mounted,installed:production.buildHearthsDoorSuccessor(mounted.original)});
+      }
       for(const cell of mounted.staticPlacements) {
         if(isHearthLiveMaterial(cell.asset))continue;
         const shape=resolveHearthCell(cell);
