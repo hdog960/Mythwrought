@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261222-alpha-snow-bearing-dev-a';
-const ASSET_RELEASE='20261222-alpha-snow-bearing-dev-a';
+const CACHE_NAME=CACHE_PREFIX+'20261222-alpha-recorder-remux-dev-a';
+const ASSET_RELEASE='20261222-alpha-recorder-remux-dev-a';
 const SOURCE_ASSETS=[
   "./src/civilization/frostward-temple.mjs",
   "./src/civilization/ordinary-gatehouse.mjs",
@@ -1478,6 +1478,7 @@ const SOURCE_ASSETS=[
   "./src/live-voxel-world.mjs",
   "./src/app-update.mjs",
   "./src/gameplay-recorder.mjs",
+  "./src/recorder-preactivation-hold.mjs",
   "./src/main.mjs",
   "./src/manual-biomes/desert-m3.mjs",
   "./src/manual-biomes/desert-bilateral-rgb.mjs",

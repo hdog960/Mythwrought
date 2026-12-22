@@ -1,4 +1,6 @@
 import {resolveObjectURL} from 'node:buffer';
+import {recorderMp4Fixture} from './recorder-preactivation-hold-fixture.mjs';
+import {shortenRecorderPreactivationHold} from '../src/recorder-preactivation-hold.mjs';
 import { summarizeCanvasReadback } from './helpers/gameplay-recorder-canvas-readback.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -340,4 +342,30 @@ test('confirmed oversize duration discards video and disables Save and Share',t=
   assert.equal(tracksStopped(),1);
   assert.equal(resolveObjectURL(preview),undefined);
   assert.match(controls.info.textContent,/incorrect duration/);
+});
+
+
+test('a verified preactivation timing-only repair exposes the same lossless Blob to preview and Save',async t=>{
+  const advance=recorderClock(t),{controls,recorder,encoder,tracksStopped}=recorderFixture(t);
+  const original=recorderMp4Fixture(),expected=shortenRecorderPreactivationHold(original,{requestedMs:7800,activeMs:3200});assert(expected);
+  let shared;const prior=Object.getOwnPropertyDescriptor(navigator,'share');
+  Object.defineProperty(navigator,'share',{configurable:true,value:async value=>{shared=value.files[0];}});
+  t.after(()=>prior?Object.defineProperty(navigator,'share',prior):delete navigator.share);
+  controls.button.dispatchEvent(new Event('click'));advance(4600);encoder().onstart();advance(3200);
+  controls.button.dispatchEvent(new Event('click'));encoder().ondataavailable({data:new Blob([original],{type:'video/mp4'})});encoder().onstop();
+  assert.equal(recorder.state(),'finalizing');assert.equal(controls.saveLink.hidden,true);
+  await new Promise(setImmediate);
+  assert.equal(tracksStopped(),1);assert.equal(recorder.state(),'finalizing');
+  const preview=controls.video.src,actual=new Uint8Array(await resolveObjectURL(preview).arrayBuffer());assert.deepEqual(actual,expected.bytes);
+  Object.assign(controls.video,{duration:expected.afterMs/1000,videoWidth:800,videoHeight:370});controls.video.onloadedmetadata();
+  assert.equal(recorder.state(),'ready');assert.equal(controls.saveLink.href,preview);assert.equal(controls.saveLink.hidden,false);
+  controls.shareButton.dispatchEvent(new Event('click'));await new Promise(setImmediate);
+  assert(shared);assert.equal(shared.type,'video/mp4');assert.equal(shared.name,controls.saveLink.download);assert.deepEqual(new Uint8Array(await shared.arrayBuffer()),expected.bytes);
+});
+test('canceling pending timing preparation cannot expose a stale video',async t=>{
+  const advance=recorderClock(t),{controls,recorder,encoder,tracksStopped}=recorderFixture(t);
+  controls.button.dispatchEvent(new Event('click'));advance(4600);encoder().onstart();advance(3200);
+  controls.button.dispatchEvent(new Event('click'));encoder().ondataavailable({data:new Blob([recorderMp4Fixture()],{type:'video/mp4'})});encoder().onstop();
+  controls.closeButton.dispatchEvent(new Event('click'));await new Promise(setImmediate);
+  assert.equal(recorder.state(),'idle');assert.equal(controls.saveLink.hidden,true);assert.equal(tracksStopped(),1);
 });

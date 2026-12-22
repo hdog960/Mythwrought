@@ -1,3 +1,4 @@
+import {shortenRecorderPreactivationHold} from './recorder-preactivation-hold.mjs';
 // Opt-in, local-only bounded capture of the existing Mythwrought WebGL canvas.
 // No audio, camera/microphone permission, world edits, persistence, or new renderer.
 export const MAX_CAPTURE_MS=10000;
@@ -103,7 +104,7 @@ export function installGameplayRecorder({
       },ENCODER_TIMEOUT_MS);
     }catch(error){interrupt('Could not finalize recording: '+String(error?.message||error));}
   }
-  function presentClip(){
+  async function presentClip(){
     timers();releaseTracks();
     const mime=String(recorder?.mimeType||recordedMime||'video/mp4').split(';')[0];
     recorder=null;
@@ -111,9 +112,23 @@ export function installGameplayRecorder({
     if(!parts.length||bytes<2048||bytes>MAX_CAPTURE_BYTES){
       reportError('Recording produced no usable video data');return;
     }
-    const clip=new Blob(parts,{type:mime});
+    let clip=new Blob(parts,{type:mime});
     if(!clip.size){reportError('Recording file is empty');return;}
-    const previewUrl=URL.createObjectURL(clip),token=generation;
+    const token=generation;
+    // Only the exact supported native MP4 structure can shorten a verified pre-activation hold.
+    // Bound peak transient repair buffers independently of the original clip budget.
+    if(mime==='video/mp4'&&requestedSeconds-recordedSeconds>=1&&recordedSeconds>=2.3&&clip.size<=MAX_CAPTURE_BYTES/4){
+      watchdog=setTimeout(()=>{if(token===generation&&state==='finalizing')interrupt('Video preparation did not finish');},ENCODER_TIMEOUT_MS);
+      try{
+        const input=new Uint8Array(await clip.arrayBuffer());
+        if(token!==generation||state!=='finalizing')return;
+        const repaired=shortenRecorderPreactivationHold(input,{requestedMs:requestedSeconds*1000,activeMs:recordedSeconds*1000});
+        if(repaired)clip=new Blob([repaired.bytes],{type:mime});
+      }catch(_){if(token!==generation||state!=='finalizing')return;}
+      if(token!==generation||state!=='finalizing')return;
+      clearTimeout(watchdog);watchdog=null;
+    }
+    const previewUrl=URL.createObjectURL(clip);
     objectUrl=previewUrl;
     const current=()=>token===generation&&objectUrl===previewUrl;
     const describe=seconds=>'Recorded '+seconds.toFixed(1)+
@@ -199,7 +214,8 @@ export function installGameplayRecorder({
       };
       recorder.onstop=()=>{
         if(token!==generation)return;
-        if(state==='finalizing')presentClip();
+        if(state==='finalizing'&&recorder)presentClip();
+        else if(state==='finalizing')return; // native duplicate Stop during bounded preparation
         else interrupt('Video encoder stopped unexpectedly');
       };
       recorder.start(1000);
