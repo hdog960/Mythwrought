@@ -95,13 +95,16 @@ export async function openPendingPrestigeSources(builder,production) {
     if(category==='theater' && !fixture && ordinaryClasses.includes('village')) {
       const {singleTheaterContract}=await import('./paired-theater-frontage.mjs');
       const {createTradeFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');
-      const {placement,targets,turnContracts,refusedTurns}=singleTheaterContract(blueprint,original,createTradeFixtureContract);
+      const {traceTradeNavigation}=await load('tools/building-pool/trace-trade-navigation.mjs');
+      const {placement,targets,turnContracts,refusedTurns}=singleTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation);
       // Symbolic stage stairs do not declare a traversable upper route. Keep
       // the actual authored targets intact and expose the ambiguity to authors.
       const symbolic=blueprint.voxels.filter(v=>v.shapeRotationStatus==='unresolved-symbolic'&&
         v.lowerLanding&&v.upperLanding).map(({x,y,z,lowerLanding,upperLanding})=>({at:[x,y,z],lowerLanding,upperLanding}));
       const contractSha256=hash(placement);
-      return {report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,sourcePath:original.sourcePath,
+      // Expose only the exact stock canonical contract/payload to the guarded owner writer.
+      // Site, role, and approval receipts are still independently required.
+      return {...(!symbolic.length&&{placement,readTransfer}),report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,sourcePath:original.sourcePath,
         sourceBlob:original.sourceBlob,contractSha256,turns:placement.orientations[0],turnContracts,refusedTurns,
         dimensions:placement.dimensions,contacts:placement.foundations.length,
         entrance:placement.entrances[0],targets,voxels:blueprint.voxels.length,state:'pending-source-derived',

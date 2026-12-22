@@ -2,36 +2,32 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 245,
+  "priorProductionVersions": 246,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r4:library:snow:medium:01",
-      "sourceVersion": "2c80c30e7d6e27954e9006f9e27cdf6309f7443339302a063f5cdc23758ea611",
-      "biome": "snow",
-      "source": {
-        "path": "src/building-pool/roadmap-4b/m1-exemplars.mjs",
-        "blob": "d6b64c19f2a76099fbeb80954e644d57d09d076b"
-      },
-      "role": "librarian",
+      "canonicalId": "r2:theater:enchanted-forest:small:01",
+      "sourceVersion": "d1c961868b23171feeb98efd433e4c3c23adc4ff404ea3403cd0a2ed092fdc9d",
+      "role": "passive-public-access",
+      "placementContractSha256": "72ec573e69637a509fa5b074cae048277421e0252c2e237cb5c09f35361d2f80",
+      "prefabDependenciesSha256": "1950ef73b0c534490601a6424efd844ba835e3cdbf1702e7092598a200e50c77",
+      "biome": "enchanted-forest",
       "classes": [
-        "city"
+        "village"
       ],
-      "prefabDependenciesSha256": "b64013db7edfa53061eacf98f88ad7e11cbe9445cfb619803fba71751e9aafa5",
-      "native": "sha256:124e7ad7e4697ac848787ffc78bb613df313bc917939ef34001789cecc1197c7#r4:library:snow:medium:01",
-      "originalVisual": "sha256:124e7ad7e4697ac848787ffc78bb613df313bc917939ef34001789cecc1197c7#r4:library:snow:medium:01",
-      "functional": "sha256:7371324e1b2b57e0a254784437a8e1ab750c6b6f7721b61de83552e1692ef694#r4:library:snow:medium:01",
-      "placementReceipt": "sha256:e9e8819b1333e5104ba7b0242103f15bac11d743ad6dc3cb90c8db9c45836646#r4:library:snow:medium:01",
-      "prefabQualificationReceiptSha256": "e3f8440fad4a2714917c0f758305aa487f489d670b4f8c5bafb8369f9088ef15",
+      "source": {
+        "path": "src/building-pool/roadmap-2b/m1-new-region-architectures.mjs",
+        "blob": "1975133b2aeecc0223491cc6e8d6da641c2a9de5"
+      },
+      "native": "sha256:393da72ca8631bcb2a62fbdc536d3e97c587a545f433c48859c7b4a1c8c99a25#r2:theater:enchanted-forest:small:01",
+      "originalVisual": "sha256:393da72ca8631bcb2a62fbdc536d3e97c587a545f433c48859c7b4a1c8c99a25#r2:theater:enchanted-forest:small:01",
+      "functional": "sha256:c08ae6f3bb25761cef5ea5ff7e7799813a94225b1435a17162989b0cf55aaa85#r2:theater:enchanted-forest:small:01",
+      "placementReceipt": "sha256:48e467330023d54796e7d9d316903e9fc332775cc147b4fa65220522a421fa3b#r2:theater:enchanted-forest:small:01",
+      "prefabQualificationReceiptSha256": "dad72426d8d69e33fd5af496942cdd3ca37fe7fefd177f632a8542891c15aaee",
       "siteQualificationReceiptsSha256": [
-        "e9e8819b1333e5104ba7b0242103f15bac11d743ad6dc3cb90c8db9c45836646",
-        "099c62e0af65f9dcc1b9ab6fcde21be13dc71e8968dcf8e45bc0581adf97dd62"
-      ],
-      "staffedJobEvidenceSha256": [
-        "7371324e1b2b57e0a254784437a8e1ab750c6b6f7721b61de83552e1692ef694",
-        "2ac086b384c30e0105f14f6f44457819648c337a7e15160cadecf5e7a8c62729"
-      ],
-      "placementContractSha256": "fc7f5acbfb523e7b75d6d1c2c2fee064d1edb97b2f2a70edf1a78f2b7c531394"
+        "48e467330023d54796e7d9d316903e9fc332775cc147b4fa65220522a421fa3b",
+        "f1fadf7ebb5f67b9f4891cbc70536b418b29f4526cb5364d246ed5aa179a04c0"
+      ]
     }
   ]
 }
