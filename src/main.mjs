@@ -4707,6 +4707,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       seedLabel.textContent=active?'AETHERWILDS':'WORLD '+world.seed;
       canvas.dataset.activeDimension=point.dimension;
       healthRealm=point.dimension;
+      // The destination's renderer owns its next target observation. Never carry a
+      // source-realm block coordinate or cached label across a settled crossing.
+      canvas.dataset.targetBlock='';
+      canvas.dataset.targetPlace='';
+      canvas.dataset.canPlace='false';
+      targetInfo.textContent='';
+      lastTargetText='';
       return Boolean(pose);
     }
     function observeFirstPair(rod){
