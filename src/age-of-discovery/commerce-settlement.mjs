@@ -14,6 +14,8 @@ export const saltwindGrainStockPolicy = 'adventure:ad6:saltwind-grain-v1';
 export const snowrootGrainStockPolicy = 'adventure:ad6:snowroot-grain-v1';
 export const cinnabarProduceStockPolicy = 'adventure:ad6:cinnabar-produce-workday-v1';
 export const desertLumberyardStockPolicy = 'adventure:ad6:desert-lumberyard-workday-v1';
+// The exact Forest yard keeps the Desert yard's ware, founding lots and capacity under its own merchant id.
+export const forestLumberyardStockPolicy = 'adventure:ad6:forest-lumberyard-workday-v1';
 const blacksmithPolicies = new Map(['small', 'medium', 'large'].map(size =>
   ['r3:blacksmith:desert:' + size + ':1', 'adventure:ad6:desert-blacksmith-' + size + '-workday-v1']));
 export const desertBlacksmithStockPolicy = canonicalId => blacksmithPolicies.get(canonicalId);
@@ -46,8 +48,9 @@ const blacksmithDeliveries = [...blacksmithPolicies, ...snowBlacksmithPolicies].
     foundingLots: foundingForgeLots, capacity: foundingForgeLots * flintRecipe.outputs[0].quantity })]);
 const staffedDeliveries = new Map([
   [cinnabarProduceStockPolicy, cinnabarDelivery],
-  [desertLumberyardStockPolicy, Object.freeze({ canonicalId: 'r3:lumberyard:desert:small:1',
-    itemId: 'artifice:material:splitwood-slat', capacity: 8 })],
+  ...[[desertLumberyardStockPolicy, 'r3:lumberyard:desert:small:1'],
+    [forestLumberyardStockPolicy, 'r3:lumberyard:enchanted-forest:small:1']].map(([policy, canonicalId]) =>
+    [policy, Object.freeze({ canonicalId, itemId: 'artifice:material:splitwood-slat', capacity: 8 })]),
   ...blacksmithDeliveries,
   ...originalShopWares.map(({ canonicalId, policy, item, capacity, stall }) => {
     const owner = stall ? { merchantId: originalStallMerchantId(canonicalId, stall.sourceVersion, stall.name) } : { canonicalId };

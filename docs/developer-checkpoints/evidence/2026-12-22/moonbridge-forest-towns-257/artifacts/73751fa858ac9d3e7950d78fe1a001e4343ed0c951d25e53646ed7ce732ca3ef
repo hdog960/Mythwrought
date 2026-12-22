@@ -1,0 +1,314 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:27051:-4:-2",
+    "seed": 27051,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:lumberyard:enchanted-forest:small:1",
+    "sourceVersion": "0a329532fb4cb5a6b20934e7b9d390074a5a8cfbd2aa1a0374a7dda6bed95633",
+    "origin": [
+      -2705,
+      13,
+      -1079
+    ],
+    "turns": 0
+  },
+  "pairSha256": "fcc182b1612abda7f588227e63e0629d6f8e1250d0555266a8a9dc436bca3d38",
+  "manifestSha256": "e378fcb8d184dd83f1dc511c9a7bc3a15f16e8739998f0f5748cd04cef42a2a2",
+  "candidateOnly": true,
+  "installed": true,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "message": "exact sealed native yard and 5 physical paved road cells recovered",
+      "seconds": 24.824764500000004
+    },
+    {
+      "message": "actual first grounded worker day at freight station",
+      "seconds": 75.4842374
+    },
+    {
+      "message": "real normal UI purchased one Splitwood Slat at 120",
+      "seconds": 76.5672142
+    },
+    {
+      "message": "normal Settings Save and raw paid ledger persisted",
+      "seconds": 77.6400628
+    },
+    {
+      "message": "independent stopped-origin offline exact worker and paid ledger recovered",
+      "seconds": 89.3201262
+    }
+  ],
+  "nativeVerified": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:64499",
+    "profileAbsentMs": 1797973637166,
+    "launcherSha256": "c292803cd51e7b937cda8302164d6092ab7ca8804e88ec2a519b95e56da5bb59",
+    "helperSha256": "8410b48e6751d304b5cec87fc6481ccc46f5602ff5b8fb29f0afcc1ec66cb628",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1797973637890,
+        "requests": [
+          {
+            "requestId": "FBCF8A442AEFD3BED142E3C1DE377066",
+            "method": "GET",
+            "url": "http://127.0.0.1:64499/preboot",
+            "ms": 1797973637907
+          },
+          {
+            "requestId": "1A75DF81FE9418B2C87491D1107E1BA4",
+            "method": "GET",
+            "url": "http://127.0.0.1:64499/?alpha-preview",
+            "ms": 1797973651955
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "FBCF8A442AEFD3BED142E3C1DE377066",
+            "url": "http://127.0.0.1:64499/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1797973637915
+          },
+          {
+            "requestId": "1A75DF81FE9418B2C87491D1107E1BA4",
+            "url": "http://127.0.0.1:64499/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1797973651961
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:64499/preboot",
+            "ms": 1797973637917
+          },
+          {
+            "url": "http://127.0.0.1:64499/?alpha-preview",
+            "ms": 1797973651965
+          }
+        ],
+        "closedMs": 1797973714999,
+        "sessions": [
+          {
+            "name": "Session_13442447240122077",
+            "bytes": 12321,
+            "sha256": "2f6736ed3b3c6ff180efd0393da74212676fa7f5234ba19d029fbfd40d185495",
+            "createdMs": 1797973640121.9443,
+            "modifiedMs": 1797973714850.4727,
+            "visits": [
+              "http://127.0.0.1:64499/preboot",
+              "http://127.0.0.1:64499/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1797973715726,
+        "requests": [
+          {
+            "requestId": "47A1FD38D9F374AA9C791A74B174AF75",
+            "method": "GET",
+            "url": "http://127.0.0.1:64499/?alpha-preview",
+            "ms": 1797973715741
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "47A1FD38D9F374AA9C791A74B174AF75",
+            "url": "http://127.0.0.1:64499/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1797973715765
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:64499/?alpha-preview",
+            "ms": 1797973715769
+          }
+        ],
+        "closedMs": 1797973726811,
+        "sessions": [
+          {
+            "name": "Session_13442447240122077",
+            "bytes": 12321,
+            "sha256": "2f6736ed3b3c6ff180efd0393da74212676fa7f5234ba19d029fbfd40d185495",
+            "createdMs": 1797973640121.9443,
+            "modifiedMs": 1797973714850.4727,
+            "visits": [
+              "http://127.0.0.1:64499/preboot",
+              "http://127.0.0.1:64499/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442447317991215",
+            "bytes": 10612,
+            "sha256": "7d57ea2f186a0e456fcc24ceff79416009454a9c373ae4cb27144f2cf5431e7f",
+            "createdMs": 1797973717990.7874,
+            "modifiedMs": 1797973726641.7625,
+            "visits": [
+              "http://127.0.0.1:64499/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "af173b100aad971e7affea916584a7561b78a5bcbf3b3221393041572d7bd26a"
+      }
+    ]
+  },
+  "activation": {
+    "ok": true,
+    "release": "20261222-alpha-moonbridge-two-town-trial-a",
+    "count": 1620,
+    "pins": {
+      "./": "dab8891a2c7e04d0a326aa2a44b0323a63d302a47f10bcd99909fa45d871ad23",
+      "./index.html": "dab8891a2c7e04d0a326aa2a44b0323a63d302a47f10bcd99909fa45d871ad23",
+      "./src/main.mjs": "c433fea537c4574ca42fa8502562113bc6fec1ad4587aa92b17ffa610b1d0e31",
+      "./src/civilization/ordinary-desert-village.mjs": "5e20234ee338d29e529d2e9e21d272a4eb2bff856adf4f8c01133392a85109f8",
+      "./src/civilization/original-forest-lumberyard.mjs": "41a026f1684388ebeeabb426d6e0fb0ef6fe3dbc4b6e8fe3f40211e469f9ab86"
+    }
+  },
+  "held": {
+    "receipt": {
+      "placementSha256": "4d8194624ff2904904394eed3e577786d164cf20d2d9eb19f5cb37d587835a85",
+      "pavedStageSha256": "886544c02d3db2d019c1da006030bb5dc466905a1d68c410866a2e55af2b6ae0",
+      "plots": [
+        {
+          "canonicalId": "r3:lumberyard:enchanted-forest:small:1",
+          "sourceVersion": "0a329532fb4cb5a6b20934e7b9d390074a5a8cfbd2aa1a0374a7dda6bed95633",
+          "origin": [
+            -2705,
+            13,
+            -1079
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "physical": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "owners": {
+      "base": "bf7872dab25c1d7278dfaf5de83d56240f6ce002a6144f4ec0ee606d285638ee",
+      "profile": "27a808878a747f3082d73eda7968eaeb23ab5700189f8dd31df1b6e6b1ec691a",
+      "pack2": "106e30e6ab7c611b7a126f622910805fd67702588da06c62ab71646b64b7596b",
+      "manual14": "f8133ae1f7384057c680e1245725e45ff7aa094b3fa5f2259d3073c28e6f54ba",
+      "pack5": "ce1545002ef3cfca86a62e2d2faa86222a978606752ea27310829d2d90dabb83",
+      "pack3": "18da45cec04d8ba4235a625e5062bd4331a89b0e7cbb5367a0324da33384768b"
+    }
+  },
+  "warm": {
+    "startedMs": 1797973637166,
+    "worker": {
+      "id": "civ:surface-v1:27051:-4:-2:forest-lumberyard:lumber-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-sapling-depot",
+      "restored": false,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-kvf-1",
+        "position": [
+          -2685.613567887496,
+          15,
+          -1060.5000000705736
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "pose": {
+      "x": -2685.5,
+      "z": -1059.5,
+      "feet": 15.001601743,
+      "yaw": 3.141592653589793,
+      "seed": 27051,
+      "creative": false,
+      "onGround": true
+    },
+    "receipt": {
+      "placementSha256": "4d8194624ff2904904394eed3e577786d164cf20d2d9eb19f5cb37d587835a85",
+      "pavedStageSha256": "886544c02d3db2d019c1da006030bb5dc466905a1d68c410866a2e55af2b6ae0",
+      "plots": [
+        {
+          "canonicalId": "r3:lumberyard:enchanted-forest:small:1",
+          "sourceVersion": "0a329532fb4cb5a6b20934e7b9d390074a5a8cfbd2aa1a0374a7dda6bed95633",
+          "origin": [
+            -2705,
+            13,
+            -1079
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "ledgerSha256": "1e3acfb6cf71347c1e011807d293fbe23517d559e74c20fe060acfaceacebb1e",
+    "workdaySha256": "991422f02ef03bb536ef90aa4f394cdc2e0822e9dd8f2c2ced5412f8a00b0a32",
+    "closedMs": 1797973714999
+  },
+  "saved": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "startedMs": 1797973715016,
+    "fromServiceWorker": true,
+    "worker": {
+      "id": "civ:surface-v1:27051:-4:-2:forest-lumberyard:lumber-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-sapling-depot",
+      "restored": true,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-kvf-f",
+        "position": [
+          -2685.613567887496,
+          15,
+          -1060.5000000705736
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "pose": {
+      "x": -2685.5,
+      "z": -1059.5,
+      "feet": 15.001535642,
+      "yaw": 3.141592653589793,
+      "seed": 27051,
+      "creative": false,
+      "onGround": true
+    },
+    "receipt": {
+      "placementSha256": "4d8194624ff2904904394eed3e577786d164cf20d2d9eb19f5cb37d587835a85",
+      "pavedStageSha256": "886544c02d3db2d019c1da006030bb5dc466905a1d68c410866a2e55af2b6ae0",
+      "plots": [
+        {
+          "canonicalId": "r3:lumberyard:enchanted-forest:small:1",
+          "sourceVersion": "0a329532fb4cb5a6b20934e7b9d390074a5a8cfbd2aa1a0374a7dda6bed95633",
+          "origin": [
+            -2705,
+            13,
+            -1079
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "ledgerSha256": "1e3acfb6cf71347c1e011807d293fbe23517d559e74c20fe060acfaceacebb1e",
+    "workdaySha256": "991422f02ef03bb536ef90aa4f394cdc2e0822e9dd8f2c2ced5412f8a00b0a32",
+    "glError": 0,
+    "contextLost": false
+  },
+  "verified": true,
+  "wallSeconds": 89.6698713
+}

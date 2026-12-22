@@ -1,4 +1,7 @@
+import { deliveryStockForPolicy, forestLumberyardStockPolicy } from '../age-of-discovery/commerce-settlement.mjs';
 import { BLOCK } from '../voxel.mjs';
+import { redwashTerms } from './redwash-stock-commerce.mjs';
+import { openWorkdaySettlementCommerce } from './stock-settlement-commerce.mjs';
 
 // Exact west-to-east lane through the Builder's woodland rack grove,
 // open cart ring, and sapling depot. The shared owner transforms the local
@@ -22,3 +25,29 @@ export const forestLumberyardWorkday = Object.freeze({
     rest: ['attend-sapling-depot', 'attend-livingwood-rack-grove'],
   },
 });
+
+// The same worker and route, with a customer beside the worker in the Builder's freight lane. Each completed day delivers
+// one lot of the approved lumber ware. The original's livingwood and saplings are symbolic, so neither is sold.
+export const forestLumberyardTrade = Object.freeze({
+  ...forestLumberyardWorkday, stockPolicyRevision: forestLumberyardStockPolicy, publicShift: 0, publicCell: [19, 2, 19],
+});
+
+export const isExactForestLumberyardPlot = plot => plot?.canonicalId === forestLumberyardWorkday.canonicalId &&
+  plot.sourceVersion === forestLumberyardWorkday.sourceVersion && plot.turns === forestLumberyardWorkday.turns;
+
+/** Trade opens only where the catalog admits this exact yard for Towns. Any other placed yard keeps its staffed workday. */
+export function admittedForestLumberyardPlot(plots, catalog) {
+  const plot = plots?.find(isExactForestLumberyardPlot);
+  const entry = plot && catalog?.get?.(plot.canonicalId);
+  return entry?.sourceVersion === plot?.sourceVersion && entry?.biome === 'enchanted-forest' && entry.category === 'lumberyard' &&
+    entry.settlements?.includes('town') && entry.placement?.orientations?.includes(plot.turns) === true ? plot : null;
+}
+
+export function openForestLumberyardCommerce(ports, receipts, yard) {
+  const delivery = deliveryStockForPolicy(forestLumberyardStockPolicy);
+  if (yard.canonicalId !== delivery.canonicalId || yard.sourceVersion !== forestLumberyardTrade.sourceVersion) return null;
+  return openWorkdaySettlementCommerce(ports, receipts, yard, { label: forestLumberyardTrade.building,
+    terms: { ...redwashTerms, itemId: delivery.itemId, merchantId: delivery.canonicalId, placementVersion: yard.sourceVersion,
+      catalogRevision: 'civ:forest-lumberyard:wares-v1', valuationRevision: 'adventure:ad5:forest-lumberyard-v1',
+      stockPolicyRevision: forestLumberyardStockPolicy, stockCapacity: delivery.capacity, stock: 0 } });
+}

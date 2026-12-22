@@ -146,7 +146,7 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
   (!townModuleProbe || !serviceReport && !homeReport && ids.every(id => /^r3[ab]?:/.test(id))) &&
   (!townShelterProbe || shelterReport && sourceStageFlag && terrainReachFlag && !townTradeProbe && !townModuleProbe &&
     (pristineTownShelterProbe ? !reservedLotsOption : reservedLotsOption)) &&
-  (!reservedLotsOption || villageHomeOption || townShelterProbe) &&
+  (!reservedLotsOption || villageHomeOption || townShelterProbe || townModuleProbe && terrainReachFlag) &&
   (!terrainCenterFlag || terrainReachFlag && terrainCenter?.every(Number.isSafeInteger) && settlementRegionContains(...region, ...terrainCenter)) &&
   (!terrainReachFlag || (ids.length === 1 || townModuleProbe && ids.length <= 4) && !wideSurvey && !retainedOption &&
     Number.isSafeInteger(terrainReach) && terrainReach >= 32 && terrainReach <= 192) &&

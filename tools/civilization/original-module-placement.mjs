@@ -4,6 +4,7 @@ import { traverseRetainedDescent } from '../../src/living-underworld/retained-sw
 import { collides } from '../../src/voxel.mjs';
 import { deriveOriginalGatehouseGate } from '../../src/civilization/original-gatehouse-gate.mjs';
 import { fitAuthoredWorkerDoorway } from '../../src/civilization/worker-doorway-course.mjs';
+import { forestLumberyardWorkday } from '../../src/civilization/original-forest-lumberyard.mjs';
 
 /** Construct the original default-facing footprint from a Builder module plan. */
 export function originalModulePlacement(blueprint, sourceVersion, surfaceKind) {
@@ -13,6 +14,18 @@ export function originalModulePlacement(blueprint, sourceVersion, surfaceKind) {
   return { canonicalId: blueprint.id, sourceVersion, dimensions: [width, height, depth], foundations, entrances,
     orientations: [0], surfaceKinds: [surfaceKind], setbacks: 1, maxFoundationDepth: 4, maxSurfaceRise: 4,
     maxFoundationCells: foundations.length * 4 };
+}
+
+// The Forest yard's side lanes leave its spine at a right angle. Its Builder clears each lane as a box, so a link may turn
+// only where both of its legs stay inside those boxes. Every other original keeps straight links only.
+function authoredCorner(blueprint, plan, a, b) {
+  const { canonicalId, sourceVersion } = forestLumberyardWorkday;
+  if (blueprint.id !== canonicalId || plan.sourceVersion !== sourceVersion || a.y !== b.y) return null;
+  const cleared = (x, z) => blueprint.clearances.some(lane => a.y === lane.y && x >= lane.x && x < lane.x + lane.width &&
+    z >= lane.z && z < lane.z + lane.depth);
+  const open = (from, to) => Array.from({ length: Math.abs(to.x - from.x) + Math.abs(to.z - from.z) + 1 }, (_, i) =>
+    [from.x + Math.sign(to.x - from.x) * i, from.z + Math.sign(to.z - from.z) * i]).every(cell => cleared(...cell));
+  return [{ x: a.x, y: a.y, z: b.z }, { x: b.x, y: a.y, z: a.z }].find(corner => open(a, corner) && open(corner, b)) ?? null;
 }
 
 export function verifyOriginalModuleNavigation(world, blueprint, plan) {
@@ -29,10 +42,14 @@ export function verifyOriginalModuleNavigation(world, blueprint, plan) {
   const courses = edges.map(({ from, to, kind }) => {
     assert.ok(kind==='level'||gate&&kind==='stair','Original module link needs a separate stair contract');
     const a = byId.get(from), b = byId.get(to);
-    assert.ok(a&&b&&(a.x===b.x||a.z===b.z),'Original module link needs an authored turn');
+    const corner=a&&b&&a.x!==b.x&&a.z!==b.z&&kind==='level'?authoredCorner(blueprint,plan,a,b):null;
+    assert.ok(a&&b&&(a.x===b.x||a.z===b.z||corner),'Original module link needs an authored turn');
     const length=Math.abs(a.x-b.x)+Math.abs(a.z-b.z), dy=b.y-a.y;
     assert.ok(length>0&&(kind==='level'?dy===0:Math.abs(dy)===length),'Original module link needs an authored height transition');
-    const local=Array.from({length:length+1},(_,i)=>
+    const local=corner?[[a,corner],[corner,b]].flatMap(([p,q],leg)=>
+      Array.from({length:Math.abs(q.x-p.x)+Math.abs(q.z-p.z)+1},(_,i)=>
+        [p.x+.5+Math.sign(q.x-p.x)*i,p.y,p.z+.5+Math.sign(q.z-p.z)*i]).slice(leg)):
+      Array.from({length:length+1},(_,i)=>
       [a.x+.5+Math.sign(b.x-a.x)*i,a.y+dy*i/length,a.z+.5+Math.sign(b.z-a.z)*i]);
     const atGate=doorway&&local.some(v=>v.map(Math.floor).join()===doorway.at.join());
     let route;

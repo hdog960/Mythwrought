@@ -17,6 +17,8 @@ const forestTownBathId='r1:bathhouse:enchanted-forest:large:001';
 const approvedForestTownBathRows=new WeakSet();
 const forestFiberBarnId='r1:farm-barn:enchanted-forest:large:001';
 const approvedForestFiberBarnRows=new WeakSet();
+const forestLumberyardId='r3:lumberyard:enchanted-forest:small:1';
+const approvedForestLumberyardRows=new WeakSet();
 const approvedResidenceRows=new WeakMap();
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
@@ -50,6 +52,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     assert.ok(approvedForestTownBathRows.has(entry),'Elderwillow requires typed exact two-site Forest Town bath owner writer');
   for(const entry of entries)if(entry.canonicalId===forestFiberBarnId&&!candidateOnly)
     assert.ok(approvedForestFiberBarnRows.has(entry),'Briarhall requires the typed two-site Forest Town barn owner writer');
+  for(const entry of entries)if((entry.canonicalId===forestLumberyardId||entry.role==='lumber-worker')&&!candidateOnly)
+    assert.ok(approvedForestLumberyardRows.has(entry),'Forest Lumberyard requires the typed two-site Forest Town sale owner writer');
   for (const entry of entries) if (Object.hasOwn(entry, 'alphaSingleSitePolicySha256'))
     assert.ok(approvedAlphaRows.has(entry) && approvedAlphaRows.get(entry) === entry.alphaSingleSitePolicySha256 && !candidateOnly && !candidateReceiving,
       'Alpha single-site shortcut requires the typed owner writer');
@@ -246,6 +250,13 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       const verifier=entry.canonicalId===forestFiberBarnId ? (await import('./reviewed-forest-fiber-barn-job.mjs')).verifyReviewedForestFiberBarn : (await import('./reviewed-snow-barn-job.mjs')).verifyReviewedSnowBarn;
       const jobPins=await verifier({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
       if(entry.canonicalId===forestFiberBarnId)approvedForestFiberBarnRows.add(row);
+      row.staffedJobEvidenceSha256=jobPins;
+      row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
+    }
+    if(entry.canonicalId===forestLumberyardId||entry.role==='lumber-worker'){
+      const {verifyReviewedForestLumberyard}=await import('./reviewed-forest-lumberyard-job.mjs');
+      const jobPins=await verifyReviewedForestLumberyard({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
+      approvedForestLumberyardRows.add(row);
       row.staffedJobEvidenceSha256=jobPins;
       row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
     }

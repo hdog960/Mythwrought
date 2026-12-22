@@ -13,7 +13,8 @@ import { openOriginalMountainMarketStaff } from './original-mountain-market-work
 import { admittedBriarhallTownPlot, briarhallCuringBarn, isExactBriarhallTownPlot, originalFiberBarns } from './original-fiber-barns.mjs';
 import { isExactElderwillowPlot, ordinaryForestSettlementBaths, originalForestBathhouses } from './original-forest-bathhouses.mjs';
 import { authorizesElderwillowTownService } from './elderwillow-town-capability.mjs';
-import { forestLumberyardWorkday } from './original-forest-lumberyard.mjs';
+import { admittedForestLumberyardPlot, forestLumberyardTrade, forestLumberyardWorkday, isExactForestLumberyardPlot,
+  openForestLumberyardCommerce } from './original-forest-lumberyard.mjs';
 import { originalRegionalGrainBarns } from './original-grain-barns.mjs';
 import { originalRegionalInns } from './original-regional-inns.mjs';
 import { originalScreeledgeBath } from './original-screeledge-bath.mjs';
@@ -109,19 +110,22 @@ export async function openUnstaffedTownShelter(ports, location) {
 /**
  * Existing ordinary Forest Town only. Stock lumberyard, exact Elderwillow bath attendant, exact Town-admitted
  * Briarhall barn worker and exact Hawthorn innkeeper open independently through the shared owners.
- * Each role retains its own service: fiber stock, warm room, or lodging.
+ * Each role retains its own service: fiber stock, warm room, or lodging. A Town-admitted yard also sells its lumber.
  */
 export async function openForestSettlementServices(ports, receipts, plots, classification,
   { workplaces = openVillageWorkplaces, residents = openOrdinaryVillageResidents, bathAuthorized = false,
-    catalog = null, barnStock = openBarnStockCommerce, lodging = openForestTownLodging } = {}) {
+    catalog = null, barnStock = openBarnStockCommerce, lumberStock = openForestLumberyardCommerce,
+    lodging = openForestTownLodging } = {}) {
   const biome = 'enchanted-forest';
   if (!['town', 'city'].includes(classification) || !plots?.length ||
       plots.some(plot => plot.canonicalId.split(':')[2] !== biome)) return null;
   const hasBath = bathAuthorized === true && classification === 'town' && plots.some(isExactElderwillowPlot);
   const hasBarn = classification === 'town' && Boolean(admittedBriarhallTownPlot(plots, catalog));
   const hasInn = classification === 'town' && Boolean(catalog) && plots.some(isForestTownInnPlot);
+  const yardWorkday = classification === 'town' && admittedForestLumberyardPlot(plots, catalog) ?
+    forestLumberyardTrade : forestLumberyardWorkday;
   const [yards, baths, barns, inn] = await Promise.all([
-    classification === 'town' ? workplaces(ports, receipts, { biome, contracts: [forestLumberyardWorkday] }) : [],
+    classification === 'town' ? workplaces(ports, receipts, { biome, contracts: [yardWorkday] }) : [],
     hasBath ? workplaces(ports, receipts, { biome, contracts: ordinaryForestSettlementBaths }) : [],
     hasBarn ? workplaces(ports, receipts, { biome, contracts: [briarhallCuringBarn] }) : [],
     hasInn ? lodging(ports, receipts, plots, catalog) : null,
@@ -131,23 +135,24 @@ export async function openForestSettlementServices(ports, receipts, plots, class
   const barn = barns.find(workplace => workplace.occupation === 'barn-worker' && workplace.canonicalId === briarhallCuringBarn.canonicalId);
   if (!ports.isCurrent() || !yard && !bath && !barn && !inn) return null;
   const { key, building, stockPolicyRevision } = briarhallCuringBarn;
-  const [townsfolk, fiber] = await Promise.all([
+  const [townsfolk, fiber, lumber] = await Promise.all([
     classification === 'town' ? residents(ports, receipts, biome) : [],
     barn ? barnStock(ports, receipts, barn, { label: building, catalogRevision: 'civ:' + key + ':wares-v1',
       valuationRevision: 'adventure:ad5:' + key + '-v1', stockPolicyRevision }) : null,
+    yard && yardWorkday === forestLumberyardTrade ? lumberStock(ports, receipts, yard) : null,
   ]);
   if (!ports.isCurrent()) return null;
-  const trade = routeStockSettlementVenues(fiber ? [fiber] : []);
+  const venues = [fiber, lumber].filter(Boolean), trade = routeStockSettlementVenues(venues);
   const owner = { site: receipts.scope.site,
     citizens: [...townsfolk, ...yard ? [yard.citizen] : [], ...bath ? [bath.citizen] : [], ...barn ? [barn.citizen] : [], ...inn ? [inn.citizen] : []],
     isCurrent: ports.isCurrent, isTradeAvailable: trade.isTradeAvailable,
-    ...(fiber && { openCommerce: trade.openCommerce }),
+    ...(venues.length && { openCommerce: trade.openCommerce }),
     ...(bath && { readWarmRoom: () => ports.canTrade?.() === true ? bath.observe?.() ?? null : null }),
     ...(inn && { readLodgingOffer: inn.lodging.readOffer, readGuestRest: inn.lodging.readRest }) };
   // A staffed counter and its store are available only after the worker arrives.
   // Object spread snapshots accessors at construction, losing the future venue
   // label and host. Preserve live routing through the exact stock owner.
-  if (fiber) Object.defineProperties(owner, {
+  if (venues.length) Object.defineProperties(owner, {
     commerce: { enumerable: true, get: () => trade.commerce },
     commerceLabel: { enumerable: true, get: () => trade.commerceLabel },
   });
@@ -276,7 +281,8 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
       openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable });
   }
   if (biome === 'enchanted-forest' && classification === 'town') {
-    const sourceCatalog = plots.some(plot => isExactElderwillowPlot(plot) || isExactBriarhallTownPlot(plot) || isForestTownInnPlot(plot)) ?
+    const sourceCatalog = plots.some(plot => isExactElderwillowPlot(plot) || isExactBriarhallTownPlot(plot) || isForestTownInnPlot(plot) ||
+      isExactForestLumberyardPlot(plot)) ?
       catalog ?? await Promise.resolve().then(readCatalog).catch(() => null) : null;
     if (!isCurrent()) return null;
     const bathAuthorized = authorizesElderwillowTownService(world, receipts, sourceCatalog, roads);
