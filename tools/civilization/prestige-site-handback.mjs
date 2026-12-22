@@ -97,6 +97,7 @@ function appendOnly(a,b,subject) {
 const tools=['tests/prestige-site-handback-1490.replay.mjs','tools/civilization/prepublish-prestige.md',
   'tools/civilization/prepublish-prestige.mjs','tools/civilization/prestige-site-handback.mjs',
   'tools/civilization/write-original-service-production.mjs'];
+const capturedTools=['tests/prefab-phase-closure.replay.mjs','tools/civilization/inspect-occupied-connector-evidence.mjs','tools/civilization/prefab-intrinsic-reuse.mjs','tools/civilization/qualify-original-building-families.mjs'];
 const changed=(from,to)=>git('diff','--no-ext-diff','--no-renames','--name-only','-z',from,to)
   .toString().split('\0').filter(p=>p&&!p.startsWith('docs/developer-checkpoints/'));
 function deployment(target) {
@@ -104,15 +105,15 @@ function deployment(target) {
   need(/^[0-9a-f]{40}$/.test(sealed),'missing manifest history');
   const delta=changed(sealed,target);
   if(!delta.length)return [];
-  same(delta,tools,'unexpected changes after sealed build: '+delta.join(', '));
+  need(tools.every(p=>delta.includes(p))&&delta.every(p=>[...tools,...capturedTools].includes(p)),'unexpected changes after sealed build: '+delta.join(', '));
   const {assets}=JSON.parse(git('cat-file','blob',target+':'+manifest));
-  const tree=git('ls-tree','-z',target,'--',...tools).toString().split('\0').filter(Boolean);
-  same(tree.map(line=>line.split('\t')[1]),tools,'incomplete handback deployment');
-  for(const [i,path] of tools.entries()){
+  const tree=git('ls-tree','-z',target,'--',...delta).toString().split('\0').filter(Boolean);
+  same(tree.map(line=>line.split('\t')[1]),delta,'incomplete handback deployment');
+  for(const [i,path] of delta.entries()){
     need(tree[i].startsWith('100644 blob ')&&!Object.hasOwn(assets,'./'+path),'runtime or non-file tool '+path);
     need(read(path).equals(git('cat-file','blob',target+':'+path)),'uncommitted handback tool '+path);
   }
-  return tools;
+  return delta;
 }
 
 function openReview(input,site,prefab,approvals,current) {
@@ -132,6 +133,34 @@ function openReview(input,site,prefab,approvals,current) {
   allowed.push(...deployment(to.commit));
   for(const p of changed(from.commit,to.commit))need(allowed.includes(p),'shared change '+p);
   return {body,a,b};
+}
+
+// Direct Prestige installations are not synthetic complete-settlement generation packets.
+// A narrow archived-capture handback is allowed only when every sealed runtime change
+// is the already verified single unrelated append; same biome/class pool changes refuse.
+// The trusted owner's verifier MUST reopen the archived original evidence using the
+// independently pinned runner and report, not echo the review JSON.
+function capturedReview(input,site,prefab,approvals,current,verifySite) {
+  const body=JSON.parse(checked(input.bytes,input.expectedSha256,'owner capture pin'));
+  const {from,to,owner,capture}=body;
+  need(body.schema==='prestige-owner-captured-site-review-v1'&&body.site===site.sha256&&body.prefab===prefab.sha256,'capture receipt identity');
+  need(head()===to.commit&&from.seal===site.scope.runtimeDependenciesSha256&&to.seal===current&&to.approvals===approvals,'capture build identity');
+  need(owner?.operator&&owner.session,'owner identity');same(JSON.parse(git('cat-file','blob',to.commit+':'+active)).active,owner,'owner mismatch');
+  git('merge-base','--is-ancestor',from.commit,to.commit);
+  const a=snapshot(from),b=snapshot(to),allowed=appendOnly(a,b,prefab.subject);allowed.push(...deployment(to.commit));
+  for(const p of changed(from.commit,to.commit))need(allowed.includes(p),'shared change '+p);
+  const extra=b.ledger.admissions.at(-1),payload=JSON.parse(gunzipSync(b.get(area+'services/'+extra.sourceVersion+'.json.gz')));
+  need(payload.biome&&Array.isArray(extra.settlements),'unknown appended biome or class');
+  need(payload.biome!==site.scope.biome||!extra.settlements.includes(site.scope.classification),'appended building changes captured site pool');
+  need(site.scope.baselineSha256===site.scope.prestigeBeforeSha256,'capture baseline differs');
+  same(capture.pair,site.evidence.bearing.artifactSha256,'different capture pair');same(capture.pair,site.evidence.road.artifactSha256,'different capture road');
+  for(const key of ['gameplay','settingsSave','offlineRecovery'])same(capture.report,site.evidence[key].artifactSha256,'different capture '+key);
+  need(digest(capture.proof)&&digest(capture.runner)&&digest(capture.launch),'missing owner capture pins');
+  need(typeof verifySite==='function','independent capture verifier missing');
+  const actual=verifySite({kind:'captured-connector',site,prefab,owner:structuredClone(owner),from:structuredClone(from),to:structuredClone(to),capture:structuredClone(capture)});
+  const expected={site:site.sha256,prefab:prefab.sha256,from:from.commit,to:to.commit,seal:from.seal,scope:site.scope,pair:capture.pair,report:capture.report,runner:capture.runner,launch:capture.launch,proof:capture.proof};
+  same(actual,expected,'independent captured site review differs');
+  return {body};
 }
 
 const nonempty=x=>Array.isArray(x)&&x.length>0;
@@ -245,6 +274,10 @@ export function assessPrestigeHandback({sites,prefab,approvals,siteReviews,verif
     const checking=side=>field=>{step=side+'.'+field};
     try {
       const input=siteReviews?.get(site.sha256);
+      if(input&&JSON.parse(checked(input.bytes,input.expectedSha256,'owner pin')).schema==='prestige-owner-captured-site-review-v1'){
+        const {body}=capturedReview(input,site,prefab,approvals,current,verifySite);
+        return {...d,from:body.from.commit,owner:body.owner,review:input.expectedSha256,state:'verified-unchanged'};
+      }
       const {body,a,b}=openReview(input,site,prefab,approvals,current);
       const {from,to,owner}=body;
       same(to.commit,target,'HEAD advanced');

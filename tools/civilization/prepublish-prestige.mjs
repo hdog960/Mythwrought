@@ -20,6 +20,7 @@ import {buildHearthsDoorSuccessor} from '../../assets/civilization/seed42/catalo
 import {resolvePack2BuilderAsset} from '../../src/builder-assets/pack2.mjs';
 import {continuationAuditSchema,inspectInstalledContinuation} from './inspect-installed-prestige-continuation.mjs';
 import {requireNewAlphaBuilding} from '../../src/civilization/alpha-building-scope.mjs';
+import {inspectOccupiedConnector,authenticateRunner,runnerAllowlistSchema} from './inspect-occupied-connector-evidence.mjs';
 
 // Pinned stock launcher before cold custody. Only historical continuation controls can use it.
 const legacyLauncher='c6840949b73ae86337254abd00759f9e92ebb313b50f8c4fb43471f0e7ec3899';
@@ -95,7 +96,7 @@ function checkStage(image,mounted,origin){
     assert.deepEqual(table.get(a.join()),[...a,c.asset,rotation,c.variant]);
   }
 }
-export function inspectInstalledPrestigeEvidence(receipt,artifact,entry,mounted,launch,seen,stockLauncher,control=false){
+function inspectInstalledEvidence(receipt,artifact,entry,mounted,launch,seen,stockLauncher,control=false,custody=checkColdCustody){
   const {scope:s,evidence:e}=receipt, pair=JSON.parse(artifact(e.bearing.artifactSha256));
   const {scope,placement,paving,planBytes}=pair,plan=JSON.parse(planBytes);
   const r=JSON.parse(artifact(e.gameplay.artifactSha256)),origin=s.origin;
@@ -160,7 +161,7 @@ export function inspectInstalledPrestigeEvidence(receipt,artifact,entry,mounted,
   if(audit.schema===continuationAuditSchema)return {report:r,launcher:r.originalLauncherSha256};
   assert.equal(audit.reportSha256,e.gameplay.artifactSha256);
   if(!control || audit.launcherSha256===stockLauncher || 'browserCustody' in r || 'documentHistory' in audit)
-    checkColdCustody(r.browserCustody,audit);
+    custody(r.browserCustody,audit);
   const [warm,cold]=audit.sessions;
   assert.equal(audit.sessions.length,2);assert.match(warm.visits[0],/^http:\/\/127\.0\.0\.1:\d+\/preboot$/);
   const url=new URL('/?alpha-preview',warm.visits[0]).href;
@@ -169,6 +170,53 @@ export function inspectInstalledPrestigeEvidence(receipt,artifact,entry,mounted,
     audit.returnMs<cold.createdMs&&warm.modifiedMs<cold.createdMs&&cold.createdMs<=audit.reportMs);
   for(const session of audit.sessions){assert(session.bytes>0&&!seen.has(pin(session.sha256)));seen.add(session.sha256)}
   return {report:r,launcher:audit.launcherSha256};
+}
+
+export function inspectInstalledPrestigeEvidence(receipt,artifact,entry,mounted,launch,seen,stockLauncher,control=false){
+  return inspectInstalledEvidence(receipt,artifact,entry,mounted,launch,seen,stockLauncher,control);
+}
+
+// A patched historical test runner may only supply evidence if the owner pins
+// its original bytes and exact sealed dependency closure. The stock first-road
+// assertions still run verbatim, using its independently reconstructed custody helper.
+export async function inspectReviewedFirstRoadPrestigeEvidence({receipt,receiptBytes,receiptPin,artifact,entry,mounted,launch,seen,review,root=process.cwd()}) {
+  assert.equal(sha(receiptBytes),pin(receiptPin));assert.deepEqual(JSON.parse(receiptBytes),receipt);
+  assert(review&&sha(review.allowlistBytes)===pin(review.expectedAllowlistSha256),'missing independently pinned runner allowlist');
+  const allow=JSON.parse(review.allowlistBytes),r=JSON.parse(artifact(receipt.evidence.gameplay.artifactSha256)),l=JSON.parse(artifact(launch));
+  assert.equal(allow.schema,runnerAllowlistSchema);
+  const rows=allow.runners.filter(row=>row.runner===l.launcherSha256);assert.equal(rows.length,1,'launcher not independently reviewed');
+  const [row]=rows;assert.equal(row.seal,receipt.scope.runtimeDependenciesSha256);assert.equal(row.seal,r.manifestPin);
+  const {value}=await authenticateRunner({root,row,artifact,inspect:({release,checkColdCustody:custody})=>{
+    assert.equal(release,r.release,'different capture release');
+    return inspectInstalledEvidence(receipt,artifact,entry,mounted,launch,seen,row.runner,false,custody);
+  }});
+  return {...value,reviewedRunner:true};
+}
+
+// A trusted owner remembers which pinned original report proves an occupied connector.
+// Nothing from a candidate-selected index enables this alternate parser, and the
+// ordinary first-road path, prefab rules, handback and writer remain unchanged.
+export async function inspectReviewedOccupiedPrestigeEvidence({receipt,receiptBytes,receiptPin,artifact,entry,mounted,launch,seen,review,root=process.cwd(),readerCommit}) {
+  assert(review&&sha(review.auditBytes)===pin(review.expectedAuditSha256),'missing independently pinned occupied audit');
+  assert.equal(sha(review.allowlistBytes),pin(review.expectedAllowlistSha256));
+  assert.equal(sha(receiptBytes),pin(receiptPin),'different occupied site receipt');assert.deepEqual(JSON.parse(receiptBytes),receipt);
+  const a=JSON.parse(review.auditBytes),{scope:s,evidence:e}=receipt;
+  assert.deepEqual(a.subject,{canonicalId:entry.canonicalId,sourceVersion:entry.sourceVersion,placementContractSha256:hash(entry.placement)});
+  assert.deepEqual(a.scope,{site:s.site,seed:s.seed,generator:s.generator,classification:s.classification,biome:s.biome});
+  assert.equal(s.placementAuthority,'prestige');assert.equal(s.servicePath,'ordinary');
+  assert.equal(a.pins.pair,e.bearing.artifactSha256);assert.equal(a.pins.pair,e.road.artifactSha256);
+  for(const check of ['gameplay','settingsSave','offlineRecovery'])assert.equal(a.pins.report,e[check].artifactSha256);
+  assert.equal(a.pins.launch,launch);
+  const result=await inspectOccupiedConnector({root,readerCommit,auditBytes:review.auditBytes,expectedAuditSha256:review.expectedAuditSha256,
+    allowlistBytes:review.allowlistBytes,expectedAllowlistSha256:review.expectedAllowlistSha256,readArtifact:artifact,mounted});
+  assert.equal(result.state,'consistent-for-owner-review',result.reason);
+  const p=result.supplement,r=JSON.parse(artifact(a.pins.report)),pair=JSON.parse(artifact(a.pins.pair)),plan=JSON.parse(pair.planBytes);
+  assert.deepEqual(plan.pose,{origin:s.origin,turns:s.turns});
+  assert.equal(p.baselineSha256,s.baselineSha256);assert.equal(p.baselineSha256,s.prestigeBeforeSha256);
+  assert.equal(p.planSha256,s.prestigePlanSha256);assert.equal(p.placementSha256,s.placementSha256);assert.equal(p.pavingSha256,s.pavingSha256);
+  assert.equal(result.compatibility.captured.seal,s.runtimeDependenciesSha256);
+  for(const session of result.sessions){assert(!seen.has(pin(session)),'reused browser session');seen.add(session);}
+  return {report:r,launcher:a.pins.runner,occupied:true,review:result};
 }
 
 // This checks references for the owner. It never creates an opened single-site
@@ -235,7 +283,7 @@ export async function checkReader(plan,control=false){
   assert.equal(hash(otherHomes),plan.otherHomes,'other home fixtures changed');
   return {rows:rows.length,priorRows:prior.count,doors,statics,unchangedPrior:true};
 }
-export async function prepare({indexFile,indexPin,control=false,siteReviews,verifySite}){
+export async function prepare({indexFile,indexPin,control=false,siteReviews,verifySite,occupiedReviews,firstRoadReviews}){
   const dir=dirname(resolve(indexFile));
   const spec=JSON.parse(readPinned(indexFile,indexPin));
   assert.equal(spec.schema,'prestige-sealed-review-v1');
@@ -301,9 +349,13 @@ export async function prepare({indexFile,indexPin,control=false,siteReviews,veri
   for(const row of spec.sites){
     const bytes=data(row),site=JSON.parse(bytes);
     assert.deepEqual(site.subject,subject);
-    const {report:r,launcher:tested}=inspectInstalledPrestigeEvidence(site,artifact,entry,mounted,row.launch,seen,launcher,control);
+    const occupiedReview=!control&&occupiedReviews?.get(row.sha256);
+    const firstRoadReview=!control&&firstRoadReviews?.get(row.sha256);assert(!(occupiedReview&&firstRoadReview),'duplicate owner review types');
+    const inspected=occupiedReview ? await inspectReviewedOccupiedPrestigeEvidence({receipt:site,receiptBytes:bytes,receiptPin:row.sha256,artifact,entry,mounted,launch:row.launch,seen,review:occupiedReview}) :
+      firstRoadReview ? await inspectReviewedFirstRoadPrestigeEvidence({receipt:site,receiptBytes:bytes,receiptPin:row.sha256,artifact,entry,mounted,launch:row.launch,seen,review:firstRoadReview}) : inspectInstalledPrestigeEvidence(site,artifact,entry,mounted,row.launch,seen,launcher,control);
+    const {report:r,launcher:tested}=inspected;
     assert.equal(site.scope.runtimeDependenciesSha256,row.seal);
-    if(!control)assert.equal(tested,launcher,'changed launcher');
+    if(!control&&!occupiedReview&&!firstRoadReview)assert.equal(tested,launcher,'changed launcher');
     if(native.nativeAccess.beacon){
       assert.deepEqual(r.mounted.beacon,native.nativeAccess.beacon);
       assert.equal(r.beacon.doorPin,hash(mounted.doors));

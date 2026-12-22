@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { link, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, link, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { constants as fsConstants } from 'node:fs';
 import { registerHooks } from 'node:module';
 import { basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,7 +11,7 @@ import { allowsNewAlphaBuilding, frozenAlphaBuildingDisposition, requireNewAlpha
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { readReusableHearthEvidence } from './hearth-qualification-evidence.mjs';
 import { reuseFrozenBuilderCohorts } from './frozen-builder-cohorts.mjs';
-import { harnessClosure, qualifierEntry, runtimeIdentity } from './prefab-intrinsic-reuse.mjs';
+import { loadedOutsidePhase, modeHarness, runtimeIdentity } from './prefab-intrinsic-reuse.mjs';
 
 const [builder, output, mode, ...options] = process.argv.slice(2);
 assert.ok(builder && output && ['--inventory', '--residential', '--derived-residential', '--hearth-services',
@@ -18,18 +19,30 @@ assert.ok(builder && output && ['--inventory', '--residential', '--derived-resid
   'Pass the frozen Builder checkout, a new report path and a supported qualification mode.');
 const began = performance.now();
 const initialCpu = process.cpuUsage();
-// Provenance for prefab-intrinsic-reuse.mjs: the entry and its imports load before the module hook below starts.
-const harnessFiles = mode !== '--inventory' && mode !== '--reconcile'
-  ? await harnessClosure(fileURLToPath(new URL('../../', import.meta.url))) : null;
-const provenance = harnessFiles ? {
-  harness: { entry: qualifierEntry, files: harnessFiles, digest: createHash('sha256').update(JSON.stringify(harnessFiles)).digest('hex') },
-  runtime: runtimeIdentity(),
-} : {};
+// Started before any dynamic import can run, so a module this mode leaves out of its closure cannot load unseen.
+const root = new URL('../../', import.meta.url).href;
+const modules = new Set();
+const hook = registerHooks({ load(url, context, next) {
+  if (url.startsWith(root)) modules.add(url);
+  return next(url, context);
+} });
+// Provenance for prefab-intrinsic-reuse.mjs: the entry and its static imports load before the module hook above starts.
+const provenance = mode !== '--inventory' && mode !== '--reconcile' ?
+  { harness: await modeHarness(fileURLToPath(root), mode), runtime: runtimeIdentity() } : {};
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 async function publishReport(filename, report) {
   const staged = filename + '.' + process.pid + '.writing';
   await writeFile(staged, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
-  try { await link(staged, filename); }
+  try {
+    try { await link(staged, filename); }
+    catch (error) {
+      // Some Windows volumes do not support hardlinks. Preserve exclusive creation;
+      // a partial failed copy can never authenticate against the final owner digest.
+      if(!['EPERM','ENOTSUP','EOPNOTSUPP','ENOSYS','EXDEV'].includes(error.code))throw error;
+      await copyFile(staged,filename,fsConstants.COPYFILE_EXCL);
+      assert.equal(sha(await readFile(filename)),sha(await readFile(staged)),'published report copy differs');
+    }
+  }
   finally { await rm(staged, { force: true }); }
 }
 const { builderHead, builderTree, git, inherited, sources } = await openPinnedBuilderSources(builder);
@@ -142,17 +155,12 @@ if (mode === '--reconcile') {
     !planned[0].testedSite && !planned[0].placement && !cohort && !allowCompactPack1 &&
     !transfers && !reuse.length && !reuseDirectories.length,
     'Quarter-turn advisory needs one pending greenhouse without retained placement or reuse.');
-  const root = new URL('../../', import.meta.url).href;
-  const modules = new Set();
-  const hook = registerHooks({ load(url, context, next) {
-    if (url.startsWith(root)) modules.add(url);
-    return next(url, context);
-  } });
   try {
     const { qualifyHearthBatch } = await import('./qualify-residential-building-family.mjs');
     const capture = async () => {
       const names = [...modules].sort();
       const files = await Promise.all(names.map(async name => [name.slice(root.length), sha(await readFile(new URL(name)))]));
+      assert.deepEqual(loadedOutsidePhase(files, provenance.harness.excluded), [], 'A module outside this mode loaded');
       return { files, digest: sha(JSON.stringify(files)) };
     };
     let dependencies = await capture();

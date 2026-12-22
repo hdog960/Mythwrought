@@ -113,3 +113,9 @@ passive services and other R1 entries citing the archived physical report. Exist
 and recorded historical mode keep their existing semantics. No site credit, policy, owner
 signature or publication is granted. Installed build compatibility and independent sites
 retain their separate requirements.
+
+## Direct captured Prestige handback
+
+The receiving owner supplies `occupiedReviews` and `firstRoadReviews` maps keyed by the exact unsigned site receipt digest, never by a candidate-selected flag. Each review pins the original runner, its exact stock base, test-only patches, and its complete runtime import closure. Occupied evidence is checked against the unchanged earlier owners, connector and original before/after stage bytes. First-road evidence uses the existing stock assertions and the reconstructed custody verifier. The original report, pair, launch and source are never re-signed. A different site, reused browser session, changed stage, capture or source refuses.
+
+For an older captured site, `prestige-owner-captured-site-review-v1` is an owner-pinned handback for a direct Prestige installation. The stock immutable snapshot, append-only catalog/asset/shell checks and current publisher lease still apply. The newly appended source must be outside the captured biome/class pool; all other sealed changes refuse. The independently supplied `verifySite` must bind the actual reviewed archived capture and exact receipt/owner/target. An omitted or different verifier refuses. This is not a substitute for a qualified original, actual playable proof or the final guarded writer. This lane is scoped to one unrelated append; a changed relevant pool or shared runtime remains held.

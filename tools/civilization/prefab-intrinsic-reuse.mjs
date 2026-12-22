@@ -22,10 +22,15 @@ export const runtimeIdentity = () => ({ node: process.version, platform: process
 
 const specifiers = /(?:^|[^\w$.])(?:import|export)\s[^'"`;]*?\sfrom\s*['"]([^'"\n]+)['"]|(?:^|[^\w$.])import\s*['"]([^'"\n]+)['"]|(?:^|[^\w$.])import\(\s*['"]([^'"\n]+)['"]\s*\)/g;
 
-/** Files of this checkout reachable from the qualifier entry by static, side-effect or literal dynamic imports. The
- * qualifier's own module hook starts after these load, so its dependency closure never records them. Over-binding is
- * deliberate: an extra bound file can only ask for fresh proof, never permit reuse. */
-export async function harnessClosure(root, entry = qualifierEntry, read = readFile) {
+// The one import that a single phase runs: `if (mode === '--reconcile')` in the qualifier, which writes no intrinsic report.
+// A native mode leaves this edge out. Every other import stays bound in every mode, and so does this one if it is ever static
+// or appears twice.
+const phaseImport = { file: qualifierEntry, specifier: './builder-handoff-reconciliation.mjs', phase: '--reconcile' };
+
+/** Files of this checkout reachable from the qualifier entry by static, side-effect or literal dynamic imports. The entry's
+ * static imports load before its module hook starts, so its dependency closure never records them. Over-binding is
+ * deliberate: an extra bound file can only ask for fresh proof, never permit reuse. Without a native mode nothing is left out. */
+export async function harnessClosure(root, entry = qualifierEntry, read = readFile, mode = undefined) {
   const base = resolve(root), seen = new Map(), queue = [resolve(base, entry)];
   while (queue.length) {
     const file = queue.shift();
@@ -35,13 +40,28 @@ export async function harnessClosure(root, entry = qualifierEntry, read = readFi
     try { bytes = await read(file); } catch { /* recorded as missing */ }
     seen.set(path, bytes ? sha(bytes) : null);
     if (!bytes) continue;
-    for (const match of String(bytes).matchAll(specifiers)) {
+    const imports = [...String(bytes).matchAll(specifiers)];
+    const phased = nativeModes.has(mode) && mode !== phaseImport.phase && path === phaseImport.file ?
+      imports.filter(match => (match[1] ?? match[2] ?? match[3]) === phaseImport.specifier) : [];
+    for (const match of imports) {
+      if (phased.length === 1 && match === phased[0] && match[3]) continue;
       const spec = match[1] ?? match[2] ?? match[3];
       if (spec.startsWith('./') || spec.startsWith('../')) queue.push(resolve(dirname(file), spec));
     }
   }
   return [...seen].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0);
 }
+
+/** The harness one mode binds, and the files it leaves out because only the other phase reaches them. */
+export async function modeHarness(root, mode, read = readFile) {
+  const cache = new Map(), once = file => cache.get(file) ?? cache.set(file, read(file)).get(file);
+  const files = await harnessClosure(root, qualifierEntry, once, mode), bound = new Set(files.map(([path]) => path));
+  const excluded = (await harnessClosure(root, qualifierEntry, once)).map(([path]) => path).filter(path => !bound.has(path));
+  return { entry: qualifierEntry, mode, files, excluded, digest: hash(files) };
+}
+
+/** Excluded files that loaded after all. Any one of them means the exclusion was wrong, so nothing may rest on it. */
+export const loadedOutsidePhase = (loaded, excluded) => loaded.map(([path]) => path).filter(path => excluded.includes(path));
 
 async function rehash(root, rows, read) {
   const drift = [];
@@ -100,12 +120,16 @@ export async function assessIntrinsicReuse({ root, reportBytes, reportSha256, re
   work.closureFilesRehashed = report.dependencies.files.length;
   const drift = await rehash(root, report.dependencies.files, read);
   if (drift.length) refuse('dependencies', 'dependency-drift', drift);
-  // Harness (entry and its imports, outside the recorded closure).
+  // Harness (entry and its imports, outside the recorded closure). A report without a mode predates the phase rule and is
+  // held to every import, as it always was.
   const harness = report.harness;
-  if (!harness || harness.entry !== qualifierEntry || !Array.isArray(harness.files) || harness.digest !== hash(harness.files))
+  if (!harness || harness.entry !== qualifierEntry || !Array.isArray(harness.files) || harness.digest !== hash(harness.files) ||
+      harness.mode !== undefined && (harness.mode !== report.scopeMode || !Array.isArray(harness.excluded)))
     refuse('harness', 'missing-harness-provenance');
   else {
-    const current = await harnessClosure(root, qualifierEntry, read);
+    const { files: current, excluded } = await modeHarness(root, harness.mode, read);
+    const loaded = loadedOutsidePhase(report.dependencies.files, [...excluded, ...harness.excluded ?? []]);
+    if (loaded.length) refuse('harness', 'excluded-phase-loaded', loaded);
     work.harnessFilesRehashed = current.length;
     const recorded = new Map(harness.files), now = new Map(current);
     const changed = [...new Set([...recorded.keys(), ...now.keys()])].sort()
