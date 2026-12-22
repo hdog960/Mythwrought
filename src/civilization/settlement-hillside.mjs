@@ -150,12 +150,15 @@ export function prepareHillsideReceiver(input) {
 }
 
 function prepareHillsideTreeReceiver(input) {
-  const {forestTreeContacts,snowTreeContacts,world,site,catalog,canonicalId,pose,approach,deferredRoad,reservedAt,treeBefore,prestige,preflight}=input;
-  if(forestTreeContacts===undefined&&snowTreeContacts===undefined)return prepareHillsideReceiverCore(input);
-  const snow=snowTreeContacts!==undefined, contacts=snow?snowTreeContacts:forestTreeContacts;
-  if(snow&&forestTreeContacts!==undefined)return fail('mixed-tree-receiver');
+  const {forestTreeContacts,snowTreeContacts,mountainTreeContacts,world,site,catalog,canonicalId,pose,approach,deferredRoad,reservedAt,treeBefore,prestige,preflight}=input;
+  const requested=[forestTreeContacts,snowTreeContacts,mountainTreeContacts].filter(v=>v!==undefined);
+  if(!requested.length)return prepareHillsideReceiverCore(input);
+  if(requested.length!==1)return fail('mixed-tree-receiver');
+  const snow=snowTreeContacts!==undefined, mountain=mountainTreeContacts!==undefined, [contacts]=requested;
+  const biome=snow?'snow':mountain?'mountain':'enchanted-forest';
+  const field=snow?'snowTreeContacts':mountain?'mountainTreeContacts':'forestTreeContacts';
   const entry=catalog?.get(canonicalId),contract=entry?.placement;
-  if(!prestige||site?.biome!==(snow?'snow':'enchanted-forest')||entry?.biome!==site.biome||!contract||!tuple(pose?.origin)||
+  if(!prestige||site?.biome!==biome||mountain&&site.classification!=='village'||entry?.biome!==site.biome||!contract||!tuple(pose?.origin)||
      !Array.isArray(contacts)||!contacts.length||!contacts.every(tuple)||
      !Array.isArray(approach)||typeof reservedAt!=='function'||!preflight&&!treeBefore||
      input.temperateTreeAt!==undefined||input.temperateTreeContacts!==undefined||input.reviewedHillFooting||
@@ -167,17 +170,17 @@ function prepareHillsideTreeReceiver(input) {
   // the exact access lane may be requested. No arbitrary forest clearing.
   if(contacts.some(([a,b,c])=>!foundation.has(a+','+c)&&!(a>=x&&a<x+w&&c>=z&&c<z+d&&b>=y&&b<y+height)&&!lanes.has(a+','+c)))
     return fail('unrelated-forest-tree');
-  const clearance=snow?planSnowTreeClearance(world,site,{probes:contacts,reservedAt}):planGeneratedTreeClearance(world,{probes:contacts,reservedAt});
+  const clearance=snow?planSnowTreeClearance(world,site,{probes:contacts,reservedAt}):planGeneratedTreeClearance(world,{probes:contacts,reservedAt,biome});
   if(!clearance.ok||!clearance.cells.length)return fail(clearance.reason??'empty-forest-tree-repair',clearance.at);
   const view=generatedTreeClearanceView(world,clearance.cells);
-  const result=prepareHillsideReceiverCore({...input,forestTreeContacts:undefined,snowTreeContacts:undefined,treeBefore:undefined,world:view});
+  const result=prepareHillsideReceiverCore({...input,forestTreeContacts:undefined,snowTreeContacts:undefined,mountainTreeContacts:undefined,treeBefore:undefined,world:view});
   if(!result.ok||preflight)return result;
   const proof=issued.get(result.candidate);
   if(!proof)return fail('unverified-forest-tree-placement');
   const terrain=JSON.parse(proof.plan),cuts=JSON.parse(proof.cuts);
   if(!Number.isSafeInteger(terrain.foundationCells)||clearance.cells.length+cuts.length+terrain.foundationCells+(deferredRoad?.cells?.length??0)>maxGeneratedTreeClearanceCells)return fail('forest-brush-budget');
-  const record={...(snow?{kind:'snow-tree-bearing-v1',groups:clearance.groups}:{kind:'generated-forest-tree-v1',trees:clearance.trees}),cells:clearance.cells.map(({at,material})=>[...at,material])};
-  issued.set(result.candidate,{...proof,grove:JSON.stringify(record),inputs:{...proof.inputs,site:structuredClone(site),...(snow?{snowTreeContacts:structuredClone(contacts)}:{forestTreeContacts:structuredClone(contacts)}),treeBefore}});
+  const record={...(snow?{kind:'snow-tree-bearing-v1',groups:clearance.groups}:{kind:mountain?'generated-mountain-conifer-v1':'generated-forest-tree-v1',trees:clearance.trees}),cells:clearance.cells.map(({at,material})=>[...at,material])};
+  issued.set(result.candidate,{...proof,grove:JSON.stringify(record),inputs:{...proof.inputs,site:structuredClone(site),[field]:structuredClone(contacts),treeBefore}});
   return result;
 }
 
@@ -763,7 +766,7 @@ export function readHillsideTerrainPlan(candidate) {
     volume: proof.volume && JSON.parse(proof.volume),
     cuts: JSON.parse(proof.cuts),
     ...(JSON.parse(proof.cutCaveFills??"[]").length&&{cutCaveFills:JSON.parse(proof.cutCaveFills)}),
-    ...(proof.grove && (proof.inputs.snowTreeContacts ? {snowTrees:JSON.parse(proof.grove)} : proof.inputs.forestTreeContacts ? {forestTrees:JSON.parse(proof.grove)} : {temperateTree:JSON.parse(proof.grove)})),
+    ...(proof.grove && (proof.inputs.snowTreeContacts ? {snowTrees:JSON.parse(proof.grove)} : proof.inputs.mountainTreeContacts ? {mountainTrees:JSON.parse(proof.grove)} : proof.inputs.forestTreeContacts ? {forestTrees:JSON.parse(proof.grove)} : {temperateTree:JSON.parse(proof.grove)})),
     ...(proof.cave && {caveBearing:JSON.parse(proof.cave)}),
     foundation: JSON.parse(proof.plan).foundation,
     ...(proof.derivedApproachFill && { derivedApproachFill: JSON.parse(proof.approachFill) }),

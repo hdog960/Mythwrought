@@ -9,6 +9,7 @@ import { createWorldQuery } from '../mobs/world-query.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
 import { housePositions } from './hearth-materializer.mjs';
+import { fitAuthoredWorkerDoorway } from './worker-doorway-course.mjs';
 import { readVillageCohortPlacements, readVillageExtensionPlacements, villagePlacementReceiptReference,
   villagePlacementReceiptRoute } from './placement-stage.mjs';
 import { settlementClassForSite } from './settlement-identity.mjs';
@@ -70,20 +71,20 @@ export function inspectPlacedSnowHospital(world, blueprint, plot) {
   if (blueprint?.id !== canonicalId || blueprint.type !== 'healers-house' ||
       plot?.canonicalId !== canonicalId || plot.sourceVersion !== sourceVersion ||
       ![0, 1].includes(plot.turns) || blueprint.bounds?.join() !== '24,10,27') return null;
-  const { course, treatmentPoint } = projectHospital(plot, facings[plot.turns], {});
+  const { treatmentPoint } = projectHospital(plot, facings[plot.turns], {});
   const body = ELDERWOOD_WORKERS.find(q => q.id === 'aw:canopy-healer')?.species.body;
   if (!body) return null;
   const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true });
   const dryGrounded = ([x, feet, z]) => query.grounded([x, feet, z], body) &&
     waterImmersion(world, { x, feet, z }) === 0;
-  if (!course.every(dryGrounded) ||
-      world.get(treatmentPoint[0], treatmentPoint[1] - 1, treatmentPoint[2]) !== BLOCK.WOOD) return null;
-  for (let i = 1; i < course.length; i++) {
-    const from = course[i - 1], to = course[i];
-    for (let sample = 1; sample < 8; sample++)
-      if (!dryGrounded(from.map((v, axis) => v + (to[axis] - v) * sample / 8))) return null;
-  }
-  return { course, treatmentPoint };
+  if (world.get(treatmentPoint[0], treatmentPoint[1] - 1, treatmentPoint[2]) !== BLOCK.WOOD) return null;
+  const { at, playerAt } = housePositions({ original: { footprint } },
+    { ...plot, entrances: [{ facing: facings[plot.turns] }] });
+  const doorway = blueprint.openings.find(row => row.kind === 'door' && row.at.join() === '10,2,6');
+  if (doorway?.plannedClosure !== 'pack2:020' || doorway.facing !== 'east') return null;
+  const fitted = fitAuthoredWorkerDoorway(world, { local: localCourse, doorway, turns: plot.turns, at, playerAt,
+    check: point => dryGrounded(point) && query.volume(point, body) === 'clear' });
+  return fitted && { course: fitted, treatmentPoint };
 }
 
 /** Workday for an ordinary Snow City that holds exactly one exact original; the signed preview keeps its own owner. */
@@ -120,23 +121,27 @@ export function createSnowHospitalClinic({ getWorld, readPlayer, readCitizen, is
 
 /** Open the Avalanche Field Hospital healer at a verified ordinary Snow City placement. */
 export async function openPlacedSnowHospital(ports, receipts, plots, catalog) {
-  const workday = readSnowCityHospitalWorkday(receipts ?? {}, plots);
+  const authored = readSnowCityHospitalWorkday(receipts ?? {}, plots);
   const { placement } = receipts ?? {};
-  if (!workday || !ports.isCurrent() || placement?.revision !== 1 || placement.claim !== receipts.scope.site ||
-      placement.request?.source !== 'civ:placement' || placement.request.evidence !== workday.reference) return null;
+  if (!authored || !ports.isCurrent() || placement?.revision !== 1 || placement.claim !== receipts.scope.site ||
+      placement.request?.source !== 'civ:placement' || placement.request.evidence !== authored.reference) return null;
   const { scope } = receipts, plot = plots.find(row => row.canonicalId === canonicalId);
   const world = ports.getWorld?.();
   if (!world) return null;
   const current = () => ports.isCurrent() && ports.getWorld() === world;
   const blueprint = await catalog?.loadBlueprint(canonicalId, { settlement: 'city', version: sourceVersion });
-  if (!blueprint || !current() || !inspectPlacedSnowHospital(world, blueprint, plot)) return null;
+  if (!blueprint || !current()) return null;
+  const fitted = inspectPlacedSnowHospital(world, blueprint, plot);
+  if (!fitted) return null;
+  const workday = Object.freeze({ ...authored, course: fitted.course });
+  const courseSignature = JSON.stringify(fitted.course);
   const revision = createMobSourceRevision(world);
   let lastRevision = revision(), clear = true;
   function participates() {
     if (!current()) return false;
     const observed = revision();
     if (observed !== lastRevision) {
-      clear = !!inspectPlacedSnowHospital(world, blueprint, plot);
+      clear = JSON.stringify(inspectPlacedSnowHospital(world, blueprint, plot)?.course) === courseSignature;
       lastRevision = observed;
     }
     return clear && lastRevision === revision();

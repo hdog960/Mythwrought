@@ -110,7 +110,7 @@ function inspectInstalledEvidence(receipt,artifact,entry,mounted,launch,seen,sto
   if(pose)assert.deepEqual(r.orientation,{...pose.orientation,roadEndFacesDoor:pose.facesDoor(r.route[0])},'installed orientation');
   for(const stage of [a,b])checkTurnedStage(stage.staged,mounted,pose?.globalAt??(local=>local.map((n,i)=>n+origin[i])),turns);
   if(plan.caveBearing)checkCaveBearing(plan,a,b,entry.placement,s.biome);
-  if(plan.forestTrees||plan.snowTrees)checkGeneratedTreeBearing(plan,pair.proposal,a,b,entry.placement,s.biome,mounted.original);
+  if(plan.forestTrees||plan.snowTrees||plan.mountainTrees)checkGeneratedTreeBearing(plan,pair.proposal,a,b,entry.placement,s.biome,mounted.original);
   assert.deepEqual(r.expected,[sha(placement),sha(paving)]);
   assert.deepEqual(r.expected,[s.placementSha256,s.pavingSha256]);
   const banks=Object.fromEntries(Object.entries(b.staged).map(([k,v])=>[k,hash(v)]));

@@ -272,7 +272,7 @@ function experimentalTreesForChunk(cx,cz,seed,readColumn,readCell,
     disableCandidateDensityCulling=false,
     candidateSiteBiomeCache=null,
     snowTreeAtSite=null,snowNeedles=null,acceptSnowS17Candidate=null,
-    candidateSourceCacheCapacity=DEFAULT_SOURCE_CACHE}={}){
+    onMountainConifer=null,candidateSourceCacheCapacity=DEFAULT_SOURCE_CACHE}={}){
   if(snowTreeAtSite!==null&&(typeof snowTreeAtSite!=='function'||!(snowNeedles instanceof Set)||!experimentalEnchantedTrees))
     throw Error('Snow experimental source requires explicit Enchanted-P2 successor context');
   if(acceptSnowS17Candidate!==null&&(snowTreeAtSite===null||typeof acceptSnowS17Candidate!=='function'))
@@ -417,6 +417,8 @@ function experimentalTreesForChunk(cx,cz,seed,readColumn,readCell,
         tree=clearEnchantedCanopyForWalking(tree,candidateReadCell,BLOCK.AIR,
           candidateClearanceCache);
       }
+      // The proof pass sees competing crowns too, even if both paint the same material.
+      if(onMountainConifer)onMountainConifer({tx,tz,root:[x,floor,z],cells:tree,mountain:biome.name==='mountain'});
       for(const [a,b,c,id] of tree)if(a>=minX&&a<=maxX&&c>=minZ&&c<=maxZ){
         const key=a+','+b+','+c;
         // The old M7 path and non-enchanted trees retain exactly their

@@ -57,13 +57,21 @@ function hospitalWorld(plot) {
   const [ox, oy, oz] = plot.origin;
   for (let x = ox - 12; x < ox + 40; x++) for (let z = oz - 12; z < oz + 40; z++) blocks.set([x, oy - 1, z].join(), BLOCK.STONE);
   for (const cell of blueprint.cells) blocks.set(at(cell.at).join(), cell.asset === 'live:wood' ? BLOCK.WOOD : BLOCK.STONE);
-  return { seed: 1467945716, generationProfile: { generator }, get: (x, y, z) => blocks.get([x, y, z].join()) ?? BLOCK.AIR };
+  const leaf = { id: 67, rotation: (1 + plot.turns) % 4, variant:'standard', open:true };
+  const door = new Set([[10,2,6],[10,3,6]].map(p=>at(p).join()));
+  return { seed: 1467945716, generationProfile: { generator },
+    get: (x, y, z) => door.has([x,y,z].join()) ? 67 : blocks.get([x, y, z].join()) ?? BLOCK.AIR,
+    getPack2State: (x,y,z) => door.has([x,y,z].join()) ? leaf : null };
 }
 
 for (const turns of [0, 1]) test('stock goblin damage 100 to 93, Aid restores 100, one block away refused (turns ' + turns + ')', async () => {
   const plot = { ...hospital, turns };
   const world = hospitalWorld(plot);
-  assert.ok(inspectPlacedSnowHospital(world, blueprint, plot));
+  const fitted=inspectPlacedSnowHospital(world, blueprint, plot);
+  assert.ok(fitted);
+  assert.equal(inspectPlacedSnowHospital({...world,getPack2State:(...p)=>{const s=world.getPack2State(...p);return s&&{...s,open:false};}},blueprint,plot),null);
+  assert.equal(inspectPlacedSnowHospital({...world,getPack2State:(...p)=>{const s=world.getPack2State(...p);return s&&{...s,rotation:(s.rotation+1)%4};}},blueprint,plot),null);
+  assert.equal(inspectPlacedSnowHospital({...world,getPack2State:()=>null},blueprint,plot),null);
   const dry=world.get;
   assert.equal(inspectPlacedSnowHospital({ ...world, get: (...xyz) => xyz[1] >= plot.origin[1] ? BLOCK.STONE : dry(...xyz) }, blueprint, plot), null);
   const workday = readSnowCityHospitalWorkday({ scope: scopeAt(site), placementSha256: digest }, [forge, hall, plot]);

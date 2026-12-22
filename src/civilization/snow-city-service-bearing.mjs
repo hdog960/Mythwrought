@@ -4,6 +4,7 @@ import { PHYSICAL_MAX_Y } from '../world-height.mjs';
 import { discoverProceduralSettlementSite,readSettlementPlotBearing,settlementRegionAt,settlementRegionContains,settlementBiomeAt } from './site-discovery.mjs';
 import { inspectPrestigeSnowBearing,planSnowTreeClearance } from './prestige-snow-bearing.mjs';
 import { generatedTreeClearanceView } from './prestige-generated-trees.mjs';
+import { inspectSettlementSnowDetail } from './terrain-preparation-protection.mjs';
 import { planPrestigeBearingGap,prestigeBearingGapView } from './prestige-bearing-gap.mjs';
 
 const lanes=new WeakMap();
@@ -50,18 +51,31 @@ export function inspectSnowCityServiceBearing(world,site,{origin,dimensions,setb
  }
  const trees=probes.length?planSnowTreeClearance(world,site,{probes,reservedAt,cityService:true}):{ok:true,groups:[],cells:[]};
  if(!trees.ok)return trees;
- const treeView=generatedTreeClearanceView(world,trees.cells), fills=[];
+ const treeView=generatedTreeClearanceView(world,trees.cells), details=[], fills=[];
+ // The first pass can prove a full tree but leave a native ground ornament
+ // hidden under its canopy. Revisit only those original blocking columns.
+ // The projected AIR is limited to the exact source-owned tree cells; the
+ // underlying generator still has to prove the detail (not just its ID).
  for(const [a,b] of unverified){
    if(readSettlementPlotBearing(treeView,a,b,'snow'))continue;
-   const gap=planPrestigeBearingGap(world,site,a,b,{reservedAt,view:treeView});
+   let y=WORLD_MAX_Y;while(y>=0&&treeView.get(a,y,b)===BLOCK.AIR)y--;
+   if(y<0)continue;
+   const detail=inspectSettlementSnowDetail(treeView,[a,y,b],treeView.get(a,y,b),{reservedAt});
+   if(detail.ok)details.push({at:[a,y,b],material:detail.material});
+ }
+ const cuts=[...trees.cells,...details];
+ const clearView=details.length?generatedTreeClearanceView(world,cuts):treeView;
+ for(const [a,b] of unverified){
+   if(readSettlementPlotBearing(clearView,a,b,'snow'))continue;
+   const gap=planPrestigeBearingGap(world,site,a,b,{reservedAt,view:clearView});
    if(!gap.ok)return fail(gap.reason,gap.at??[a,b]);
    fills.push(...gap.fills);
  }
- const cells=trees.cells.map(({at,material})=>[...at,material]);
+ const cells=cuts.map(({at,material})=>[...at,material]);
  const fillCells=fills.map(({at,material,fill})=>[...at,material,fill]);
  const shape={origin:origin.slice(),dimensions:dimensions.slice(),setbacks};
  const receipt={shape,site:site.id,generator:world.base.generationProfile.generator,cells,fillCells};
- const view=prestigeBearingGapView(treeView,fills);
+ const view=prestigeBearingGapView(clearView,fills);
  const result={ok:true,receipt,view};
  lanes.set(result,world);
  return result;

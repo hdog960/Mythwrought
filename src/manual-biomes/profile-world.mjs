@@ -780,12 +780,13 @@ export class FourRegionWorld extends VoxelWorld{
     }
     return cells.get(worldKey(x,y,z))??BLOCK.AIR;
   }
-  #readEnvironmentTreeChunk(cx,cz,needles,acceptSnowS17Candidate){
+  #readEnvironmentTreeChunk(cx,cz,needles,acceptSnowS17Candidate,onMountainConifer){
     return environmentalTreesForChunk(cx,cz,this.seed,
       (a,c)=>this._columnPlan(a,c),
       (a,b,c)=>this._columnPlan(a,c).get(b)??this._environmentBaseline(a,b,c),
       {experimentalEnchantedTrees:this.enchantedTreesEnabled,
         candidateSiteBiomeCache:this._environmentCandidateSiteBiomes??null,
+        ...(onMountainConifer&&{onMountainConifer}),
         ...(this._snowSource?{snowTreeAtSite:this._snowSource.site,snowNeedles:needles,acceptSnowS17Candidate}:{})});
   }
   #freshSnowSurvey(){
@@ -824,6 +825,26 @@ export class FourRegionWorld extends VoxelWorld{
     this.#freshSnowSurvey();
     if(![cx,cz].every(Number.isSafeInteger)||typeof visit!=='function')throw Error('Invalid Snow source inspection');
     this.#readEnvironmentTreeChunk(cx,cz,new Set(),candidate=>{visit(candidate);return true;});
+  }
+  inspectWholeMountainConifers(cx,cz,visit){
+    if(this.profile.generator!==WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR||this.profile.version!==1||
+       this.#authoredTerrain||this.#snowGeologyBounds||![cx,cz].every(Number.isSafeInteger)||typeof visit!=='function')
+      throw Error('Mountain vegetation survey requires its native v120 source');
+    this.#readEnvironmentTreeChunk(cx,cz,new Set(),null,visit);
+  }
+  // The independently generated V8 tree/flower must not be hidden by an identical
+  // profile pass. Only the exact winning ordinary M7 conifer belongs to this proof.
+  isUnlayeredMountainConiferCell(x,y,z,id){
+    if(!this.enchantedTreesEnabled||this.profile.generator!==WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR||
+       this.#authoredTerrain||this.get(x,y,z)!==id||this.naturalAndLandmarkBlock(x,y,z)!==id||
+       this._environmentTreeAt(x,y,z)!==id||this._environmentBaseline(x,y,z)!==BLOCK.AIR)return false;
+    const region=v6BiomeAt(x,z,this.seed);
+    if(this.#groveSourceProbe||region?.name!=='mountain'||(region.weight>=.82&&this._mountainV8ConiferAt(x,y,z)!==BLOCK.AIR))
+      return false;
+    const probe={x,y,z,entered:false,ordinary:false};
+    this.#groveSourceProbe=probe;
+    try{return this.naturalAndLandmarkBlock(x,y,z)===id&&probe.ordinary;}
+    finally{this.#groveSourceProbe=undefined;}
   }
   inspectFrostboundSurfaceCandidate(cx,cz){
     this.#freshSnowSurvey();
