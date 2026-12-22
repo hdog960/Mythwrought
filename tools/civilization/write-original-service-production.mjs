@@ -50,6 +50,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     assert.ok(approvedLighthouseRows.has(entry),'Lighthouse roles require the typed owner writer');
   for(const entry of entries)if(entry.canonicalId===sandhemId&&!candidateOnly)
     assert.ok(approvedSandhemRows.has(entry),'Sandhem requires the typed staffed City owner writer');
+  for(const entry of entries)if(entry.canonicalId===snowCivicHallId&&!candidateOnly)
+    assert.ok(approvedSnowCivicHallRows.has(entry),'Snow Civic Hall requires the typed two-site clerk owner writer');
   const before = packet.admissions.length;
   const pending = candidateOnly || Boolean(candidateReceiving);
   if (pending) assert.ok(entries.every(entry => entry.originalVisual), 'A receiving candidate requires its own visual receipt');
@@ -112,6 +114,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
 /** Only the receiving owner calls this after reviewing typed, independently pinned evidence. */
 const approvedLighthouseRows=new WeakMap();
 const approvedSandhemRows=new WeakMap();
+const approvedSnowCivicHallRows=new WeakSet();
+const snowCivicHallId='r4:civic-hall:snow:medium:01';
 const sandhemId='r2:tailor:desert:large:03';
 export async function writeQualifiedOriginalServiceProduction({ expectedApprovalSha256, reviewedEntries, ...ports }) {
   assert.equal(sha(JSON.stringify(ports.packet)), expectedApprovalSha256, 'Production baseline changed before owner intake');
@@ -171,6 +175,13 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       }
       row.staffedJobEvidenceSha256=verified.flatMap(p=>[p.warm,p.cold]);
       approvedSandhemRows.set(row,verified);
+    }
+    if(entry.canonicalId===snowCivicHallId){
+      const {verifyReviewedSnowCivicHall}=await import('./reviewed-snow-civic-hall.mjs');
+      assert(!result.alphaSingleSitePolicySha256 && result.siteReceiptSha256.length===2);
+      const pins=verifyReviewedSnowCivicHall({entry,sites,readArtifact:review.readSnowCivicHallArtifact});
+      row.staffedJobEvidenceSha256=pins.flat();
+      approvedSnowCivicHallRows.add(row);
     }
     if(entry.role==='bath-attendant'){
       const {verifyReviewedSnowBath}=await import('./reviewed-snow-bath-job.mjs');

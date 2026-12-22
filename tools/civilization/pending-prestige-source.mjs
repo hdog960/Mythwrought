@@ -130,6 +130,22 @@ export async function openPendingPrestigeSources(builder,production) {
         openings:inspected.entrances,cells:cells.length,state:'source-bound-only',basis:'frozen-original-module',
         requires:['prefab-receipt','site-evidence','owner-review']},retainedRefusal:'requires-module-placement-receiver'};
     }
+    // Exact Snow City clerk source; proof covers turn 2. This binds source only,
+    // never authorizes placement, an incomplete City, or the clerk job.
+    if(!fixture && canonicalId==='r4:civic-hall:snow:medium:01') {
+      check(sourceVersion==='e104fbaae7a122bb862c2a42a37701403c107106982b13a8616c7455cc1f6efc' &&
+        category==='civic-hall' && biome==='snow' && size==='medium','unsupported-city-institution-source');
+      const {prepareOriginalInstitution}=await import('./original-institution-placement.mjs');
+      const {contract,overlay}=prepareOriginalInstitution(blueprint,sourceVersion,createPlacementContract);
+      check(contract.orientations.includes(2)&&contract.entrances.length===1&&overlay.staticPlacements.length===original.placements,
+        'incompatible-city-institution-contract');
+      const placement=createPlacementContract({...contract,orientations:[2]});
+      return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,
+        sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256:hash(placement),
+        dimensions:placement.dimensions,contacts:placement.foundations.length,turns:2,
+        cells:overlay.staticPlacements.length,state:'source-bound-only',basis:'frozen-original-institution',
+        requires:['prefab-receipt','site-evidence','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
+    }
     const portals=blueprint.portals?.filter(p=>p.from==='outside');
     const deep=!fixture && isOpenRecess(blueprint);
     if(!Array.isArray(blueprint.placements) || !Array.isArray(blueprint.walkable) || portals?.length!==1 ||
