@@ -151,9 +151,10 @@ if (mode === '--reconcile') {
       (!biome || original.biome === biome) && (!category || original.category === category);
   }).slice(Number(start), Number(start) + Number(limit));
   assert.ok(planned.length > 0);
-  if (residentialTurns) assert.ok(mode === '--selected-houses' && pending && planned.length === 1 &&
+  const freshResidentialTurns=mode === '--selected-houses' && pending && planned.length === 1 &&
     !planned[0].testedSite && !planned[0].placement && !cohort && !allowCompactPack1 && !probeQuarterTurn &&
-    !transfers && !reuse.length && !reuseDirectories.length, 'Residential turns require one fresh pending original');
+    !transfers && !reuse.length && !reuseDirectories.length;
+  if (residentialTurns) assert.ok(freshResidentialTurns,'Residential turns require one fresh pending original');
   if (probeQuarterTurn) assert.ok(mode === '--selected-hearth-services' && pending && planned.length === 1 &&
     selection.size === 1 && inherited.get(planned[0].canonicalId).category === 'greenhouse' &&
     !planned[0].testedSite && !planned[0].placement && !cohort && !allowCompactPack1 &&
@@ -179,7 +180,7 @@ if (mode === '--reconcile') {
     for (let start = 0; start < planned.length; start += batchSize) {
       const part = await qualifyHearthBatch({ builder, builderHead, inherited: producer.catalog, sources, git, batch: planned.slice(start, start + batchSize),
         geometryDirectory, transfers, previous: reusable.previous, allowCompactPack1, probeQuarterTurn });
-      if (residentialTurns && part.results[0].state === 'native-compatible') {
+      if (freshResidentialTurns && part.results[0].state === 'native-compatible') {
         const parent=part.results[0];
         const variants=[];
         for (const residentialTurn of [1,2,3]) {

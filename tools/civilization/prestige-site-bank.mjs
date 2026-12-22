@@ -16,7 +16,7 @@ import {discoverProceduralSettlementSite,readSettlementPlotBearing,settlementReg
 import {openM2World,planM2WorldChoice} from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import {claimedColumns} from './plan-initial-prestige-frontage.mjs';
 import {storageForVillageImage} from './village-plot-replay.mjs';
-import {assessIntrinsicReuse,builderIdentity,qualifierEntry} from './prefab-intrinsic-reuse.mjs';
+import {assessIntrinsicReuse,builderIdentity,qualifierEntry,certifiedResidentialTurns} from './prefab-intrinsic-reuse.mjs';
 import {pins} from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..'),evidence='docs/developer-checkpoints/evidence';
@@ -80,7 +80,7 @@ export function bankRequests(biome,requestPins=[]){
   return {files,sites:[...sites.values()]};
 }
 
-export function dispatch(candidate,out,{rankOnly=false,builder,report,reportSha256,run=spawnSync,log=()=>{}}={}){
+export function dispatch(candidate,out,{rankOnly=false,builder,report,reportSha256,turns=[],run=spawnSync,log=()=>{}}={}){
   assert(/^[0-9a-f]{64}$/.test(candidate.sourceVersion)&&/^[0-9a-f]{64}$/.test(candidate.placementContractSha256),'exact version and contract required');
   assert(candidate.dimensions?.every(Number.isSafeInteger)&&Number.isSafeInteger(candidate.setbacks)&&candidate.bounds?.radius<=48,'exact size and bounds required');
   const wallStart=performance.now();
@@ -90,7 +90,13 @@ export function dispatch(candidate,out,{rankOnly=false,builder,report,reportSha2
   const skipped=[];const ranked=sites.map(({file,request})=>{const start=performance.now();if((candidate.skipSites??[]).includes(request.site.id)){skipped.push({site:request.site.id,seed:request.seed,file,state:'already-tried'});return null;}const opened=openBankSite(request);
     if(!opened){log('refused '+file);return null;}
     const pair=folders.map(folder=>exactPair(folder,candidate,request)).find(Boolean)??null;
-    return {site:request.site.id,seed:request.seed,region:opened.region,file,request,pair,...(pair?{open:0,level:0,bearingReads:0}:rankBankSite(opened,candidate)),ms:Math.round(performance.now()-start)};
+    const north=pair?{open:0,level:0,bearingReads:0}:rankBankSite(opened,candidate);
+    const [w,h,d]=candidate.dimensions;
+    // Keep one cheap rank per distinct footprint. The actual selected door/turn is always
+    // screened again against the pinned report by the real stock planner, never by this hint.
+    const turned=!pair&&w!==d&&turns.some(n=>n%2===1)?rankBankSite(opened,{...candidate,dimensions:[d,h,w]}):null;
+    const rank=turned&&(turned.level>north.level||turned.level===north.level&&turned.open>north.open)?turned:north;
+    return {site:request.site.id,seed:request.seed,region:opened.region,file,request,pair,...rank,ms:Math.round(performance.now()-start)};
   }).filter(Boolean).sort((a,b)=>Number(Boolean(b.pair))-Number(Boolean(a.pair))||b.level-a.level||b.open-a.open);
   const rankWallMs=Math.round(performance.now()-rankStart);
   const chosen=[],attempts=[...skipped];let attemptSequence=0;
@@ -102,7 +108,7 @@ export function dispatch(candidate,out,{rankOnly=false,builder,report,reportSha2
     if(rankOnly||!row.open){attempts.push({...facts,state:row.open?'ranked':'no-open-lot'});continue;}
     const folder=join(out,'site-'+(++attemptSequence)),input=join(folder,'request.json');mkdirSync(folder);
     const {canonicalId,sourceVersion,placementContractSha256}=candidate;
-    const body=JSON.stringify({...request,source:{canonicalId,sourceVersion,placementContractSha256},producer:'frozen-builder',bounds:candidate.bounds},null,2)+'\n';
+    const body=JSON.stringify({...request,source:{canonicalId,sourceVersion,placementContractSha256,...(turns.length&&{autoTurns:true})},producer:'frozen-builder',bounds:candidate.bounds},null,2)+'\n';
     writeFileSync(input,body,{flag:'wx'});
     const start=performance.now(),result=run(process.execPath,[join(root,'tools/civilization/prepare-initial-prestige.mjs'),input,sha(body),join(folder,'native'),
       '--pending-intrinsic',builder,report,reportSha256],{cwd:root,timeout:Math.min(candidate.siteMs??siteBudgetMs,siteBudgetMs),killSignal:'SIGKILL',encoding:'utf8',maxBuffer:1<<26});
@@ -128,7 +134,8 @@ export async function readyBankIntrinsic(candidate,out,builder,report,reportSha2
   const assess=async(file,pin)=>assessIntrinsicReuse({root,reportBytes:readFileSync(file),reportSha256:pin,
     request,builder:identity,approvedBuilderHead:pins.expectedBuilderHead});
   let decision=await assess(report,reportSha256);
-  if(decision.decision==='reuse')return {report,reportSha256,refreshed:false};
+  const sourceTurns=d=>request.mode==='--selected-houses'?certifiedResidentialTurns(d.row).map(row=>row.turns):[];
+  if(decision.decision==='reuse')return {report,reportSha256,refreshed:false,turns:sourceTurns(decision)};
   assert(decision.reasons.length&&decision.reasons.every(r=>['dependency-drift','harness-drift'].includes(r.reason)),
     'Intrinsic proof cannot be refreshed automatically: '+JSON.stringify(decision.reasons));
   const fresh=resolve(out+'.intrinsic.json');assert(!existsSync(fresh),'Fresh report output already exists');
@@ -138,7 +145,7 @@ export async function readyBankIntrinsic(candidate,out,builder,report,reportSha2
   assert(result.status===0&&existsSync(fresh),'Intrinsic refresh failed: '+(result.stderr||result.stdout||result.error?.message||'unknown').slice(0,2000));
   const reportPin=sha(readFileSync(fresh));decision=await assess(fresh,reportPin);
   assert.equal(decision.decision,'reuse',JSON.stringify(decision.reasons));
-  return {report:fresh,reportSha256:reportPin,refreshed:true};
+  return {report:fresh,reportSha256:reportPin,refreshed:true,turns:sourceTurns(decision)};
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
   const [input,out,mode,report,reportSha256]=process.argv.slice(2),rankOnly=mode==='--rank-only';

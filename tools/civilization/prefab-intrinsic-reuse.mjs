@@ -73,6 +73,26 @@ async function rehash(root, rows, read) {
   return drift;
 }
 
+function validResidentialVariant(base,variant,turns) {
+  return /^r1:house:/.test(base?.canonicalId??'') && base.state==='native-compatible' && base.turns===0 && !!base.placement &&
+    variant?.state==='native-compatible' && digest.test(variant.nativeSnapshot??'') && variant.turns===turns &&
+    variant.canonicalId===base.canonicalId && variant.sourceVersion===base.sourceVersion &&
+    !!variant.producer && !!base.producer && hash(variant.producer)===hash(base.producer) && hash(variant.fixtureOverrides??null)===hash(base.fixtureOverrides??null) &&
+    hash({...variant.placement,orientations:[0]})===hash(base.placement) && variant.rooms?.length>0 &&
+    Array.isArray(variant.nativeAccess?.exteriorWalks) && variant.nativeAccess.exteriorWalks.length>0 &&
+    variant.nativeAccess.exteriorWalks.every(w=>w?.frames>0) &&
+    variant.placement.orientations?.length===1 && variant.placement.orientations[0]===turns;
+}
+
+// Call only on the exact already-authenticated base row. A duplicate turn never enables the queue.
+export function certifiedResidentialTurns(base) {
+  if(!Array.isArray(base?.residentialTurns))return [];
+  return [1,2,3].flatMap(turn=>{
+    const matches=base.residentialTurns.filter(row=>row?.turns===turn);
+    return matches.length===1&&validResidentialVariant(base,matches[0],turn)?matches:[];
+  });
+}
+
 function intrinsicReport(report) {
   const rows = report?.dependencies?.files;
   return report && typeof report === 'object' && report.evidenceScope === intrinsicEvidenceScope &&
@@ -153,14 +173,7 @@ export async function assessIntrinsicReuse({ root, reportBytes, reportSha256, re
       if (matching.length!==1) refuse('subject','missing-or-ambiguous-residential-turn');
       else {
         const [variant]=matching;
-        if (base.state!=='native-compatible' || base.turns!==0 || !base.placement ||
-          variant.canonicalId!==base.canonicalId || variant.sourceVersion!==base.sourceVersion ||
-          hash(variant.producer)!==hash(base.producer) ||
-          hash(variant.fixtureOverrides??null)!==hash(base.fixtureOverrides??null) ||
-          hash({...variant.placement,orientations:[0]})!==hash(base.placement) ||
-          !variant.rooms?.length || !variant.nativeAccess?.exteriorWalks?.every(w=>w.frames>0) ||
-          !variant.nativeAccess.exteriorWalks.length || variant.placement.orientations?.length!==1 ||
-          variant.placement.orientations[0]!==request.turns) refuse('subject','unproven-residential-turn');
+        if (!validResidentialVariant(base,variant,request.turns)) refuse('subject','unproven-residential-turn');
         else {row=variant; baseRow=base;}
       }
     }

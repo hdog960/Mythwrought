@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { assessIntrinsicReuse, assessSiteEvidenceReuse, harnessClosure, intrinsicEvidenceScope }
+import { assessIntrinsicReuse, assessSiteEvidenceReuse, certifiedResidentialTurns, harnessClosure, intrinsicEvidenceScope }
   from '../tools/civilization/prefab-intrinsic-reuse.mjs';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -181,7 +181,9 @@ test('a pending house reuses only its independently certified requested turn', a
     base.fixtureOverrides=[];
     const rotated={...base,turns:3,placement:{...base.placement,orientations:[3]},nativeSnapshot:sha('west'),
       rooms:[{room:'bedroom'}],nativeAccess:{exteriorWalks:[{frames:95}]}};
+    assert.deepEqual(certifiedResidentialTurns(base),[]); // unchanged legacy singleton
     base.residentialTurns=[rotated];
+    assert.deepEqual(certifiedResidentialTurns(base).map(r=>r.turns),[3]);
     const opts={request:{canonicalId:base.canonicalId,mode:report.scopeMode,turns:3,
       placementContractSha256:sha(JSON.stringify(rotated.placement))}};
     const valid=await decide(root,report,opts);
@@ -193,6 +195,7 @@ test('a pending house reuses only its independently certified requested turn', a
     assert.ok(reasons(await decide(root,changed,opts)).includes('unproven-residential-turn'));
     const duplicates=structuredClone(report);
     duplicates.results[0].residentialTurns.push(rotated);
+    assert.deepEqual(certifiedResidentialTurns(duplicates.results[0]),[]);
     assert.ok(reasons(await decide(root,duplicates,opts)).includes('missing-or-ambiguous-residential-turn'));
     assert.ok(reasons(await decide(root,report,{request:{...opts.request,
       placementContractSha256:sha(JSON.stringify(base.placement))}})).includes('contract-changed'));

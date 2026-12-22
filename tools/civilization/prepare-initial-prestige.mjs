@@ -17,7 +17,7 @@ import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runti
 import { discoverProceduralSettlementSite, mayHaveSettlementBiome, settlementClassAtRegion } from '../../src/civilization/site-discovery.mjs';
 import { planInitialPrestigeFrontage, rankResidentialTurns } from './plan-initial-prestige-frontage.mjs';
 import { openPinnedBuilderSources, readPinnedBlueprint } from './pinned-builder-sources.mjs';
-import { assessIntrinsicReuse, builderIdentity } from './prefab-intrinsic-reuse.mjs';
+import { assessIntrinsicReuse, builderIdentity, certifiedResidentialTurns } from './prefab-intrinsic-reuse.mjs';
 import { pins } from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
 import {createPrestigeLotBudget,LOT_DEADLINE_MS} from './prestige-lot-budget.mjs';
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
@@ -37,7 +37,8 @@ const bytes = await readFile(input);
 assert.equal(sha(bytes), inputPin);
 const request=JSON.parse(bytes);
 const { seed, before, beforeSha256, source, producer, bounds } = request;
-const autoTurns=source.autoTurns===true;
+let autoTurns=source.autoTurns===true;
+let certifiedTurnRows=[];
 assert(!autoTurns || (mode==='--pending-intrinsic' && source.turns===undefined && /^r1:house:/.test(source.canonicalId)), 'Auto turns require an exact pending house');
 const requestedTurn=source.turns??0;
 assert([0,1,2,3].includes(requestedTurn));
@@ -159,6 +160,10 @@ async function pendingSource(subject=source) {
   if(residential){
     const {prepareResidentialReceiving}=await import('./residential-receiving-input.mjs');
     const canonical=evidence.baseRow??evidence.row;
+    if(subject===request.source && source.turns===undefined){
+      certifiedTurnRows=certifiedResidentialTurns(canonical);
+      if(source.autoTurns!==false&&certifiedTurnRows.length)autoTurns=true;
+    }
     await prepareResidentialReceiving({blueprint,result:canonical,fixtureSha256:sha(JSON.stringify(canonical.fixtureOverrides)),
       contractSha256:requestedTurn?sha(JSON.stringify(canonical.placement)):contractPin});
   }else for(const item of evidence.row.fixtureOverrides){
@@ -226,7 +231,7 @@ if (autoTurns) {
   assert.equal(matches.length,1);
   const [north]=matches;
   assert.equal(sha(JSON.stringify(north.placement)),source.placementContractSha256);
-  const variants=[north,...(north.residentialTurns??[])].filter(row=>row.state==='native-compatible');
+  const variants=[north,...certifiedTurnRows];
   assert(variants.length<=4&&new Set(variants.map(row=>row.turns)).size===variants.length);
   const ranked=await rankResidentialTurns(world,site,variants.map(row=>row.placement),bounds);
   const trials=[], maxEnd=start+LOT_DEADLINE_MS;
