@@ -754,7 +754,8 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       // independent fit. Never retry a stale input, owner error or failed journal.
       if (deepEntry && result.sectionKey) phases.add(phase(option));
       (metrics.stockRefusals??=[]).push({pose,reason:result.reason,sectionKey:result.sectionKey,pack3Budget:result.pack3Budget,renderFailure:result.renderFailure,historicalRenderRefusal:result.historicalRenderRefusal});
-      if(metrics.stockRefusals.length>=3 || metrics.checks>=Math.min(scores.length,maxChecks,targetScores)) return failure;
+      // Keep the original bounded search budget, but a different ranked lot is not vetoed by three unrelated refusals.
+      if(metrics.checks>=Math.min(scores.length,maxChecks,targetScores)) return failure;
       continue;
     }
     const {planBytes, planSha256, placement, paving} = result;
