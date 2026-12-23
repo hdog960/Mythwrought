@@ -274,6 +274,12 @@ async function openOrdinarySettlementRoles(ports, scope, { catalog, readCatalog,
   const classification = settlementClassForSite(scope.site);
   const receipts = { scope, placement, paving, placementSha256, pavedStageSha256 };
   const activePorts = { ...ports, isCurrent };
+  if(classification==='village'&&biome==='desert'&&plots.some(plot=>plot.canonicalId==='r2:temple:desert:small:01')){
+    const {openApprovedSunveilSanctuary}=await import('./ordinary-sunveil-sanctuary.mjs');
+    const sunveil=await openApprovedSunveilSanctuary(activePorts,receipts,plots,
+      catalog??await Promise.resolve().then(readCatalog).catch(()=>null));
+    if(sunveil)return Object.freeze({site:scope.site,citizens:[],isCurrent,temple:sunveil.temple,observe:sunveil.observe,isTradeAvailable:()=>false});
+  }
   if(classification==='village'&&biome==='temperate'&&plots.some(plot=>plot.canonicalId==='r2:temple:temperate:small:01')){
     const {openApprovedHearthSanctuary}=await import('./ordinary-hearth-sanctuary.mjs');
     const hearth=await openApprovedHearthSanctuary(activePorts,receipts,plots,

@@ -70,6 +70,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     assert.ok(approvedAthenaeumLibraryRows.has(entry),'Twin-Wing Athenaeum requires the typed exact two-site librarian owner writer');
   if(!candidateOnly)for(const entry of entries)if(entry.canonicalId==='r2:temple:temperate:small:01')
     assert(approvedHearthReligionRows.has(entry),'Hearth Sanctuary requires exact two-site self-service Religion verification');
+  if(!candidateOnly)for(const entry of entries)if(entry.canonicalId==='r2:temple:desert:small:01')
+    assert(approvedSunveilReligionRows.has(entry),'Sunveil Sanctuary requires exact two-site self-service Religion verification');
   if(!candidateOnly){
     const {villageCivicHallSources}=await import('../../src/civilization/original-civic-hall.mjs');
     for(const entry of entries)if(villageCivicHallSources.some(source=>source.canonicalId===entry.canonicalId))
@@ -218,6 +220,7 @@ const approvedTemperateGatehouseRows=new WeakSet();
 const temperateGatehouseId='r3:gatehouse:temperate:small:1';
 const approvedSnowLibraryRows=new WeakSet();
 const approvedHearthReligionRows=new WeakSet();
+const approvedSunveilReligionRows=new WeakSet();
 const approvedSnowForgeRows=new WeakSet();
 const snowForgeId='r3:blacksmith:snow:medium:1';
 const temperateSmallForgeId='r3:blacksmith:temperate:small:1',approvedTemperateSmallForgeRows=new WeakSet();
@@ -288,6 +291,12 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       assert(!result.alphaSingleSitePolicySha256&&sites.length===2);
       await validateHearthExactWriter({entry,sites,prefab,readArtifact:review.readHearthArtifact,builder:review.hearthBuilder});
       approvedHearthReligionRows.add(row);
+    }
+    if(entry.canonicalId==='r2:temple:desert:small:01'){
+      const {validateSunveilExactWriter}=await import('./reviewed-sunveil-sanctuary.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&sites.length===2);
+      await validateSunveilExactWriter({entry,sites,prefab,readArtifact:review.readSunveilArtifact,builder:review.sunveilBuilder});
+      approvedSunveilReligionRows.add(row);
     }
     if(entry.canonicalId===sandhemId){
       const {verifySandhemStaffedTrial}=await import('./reviewed-sandhem-staffed-trial.mjs');

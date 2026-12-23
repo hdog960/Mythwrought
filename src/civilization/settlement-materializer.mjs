@@ -40,6 +40,7 @@ import { footprintCutsWithinPlan, maxSettlementFootprintCuts } from './settlemen
 import { applyHillsideReceiver, conflictsWithHillside, hillsideDeferredRoad, matchesHillsideGroveScope, matchesHillsideSource, verifyMountedHillsideReceiver } from './settlement-hillside.mjs';
 import { inspectSettlementVegetation, inspectTemperateGrove, inspectTemperateGroveBatch, inspectTerrainPreparationCell } from './terrain-preparation-protection.mjs';
 import { prepareReviewedInactiveTheaterFixtures } from './original-trade-shop-fixtures.mjs';
+import { bindSunveilCatalogStructuralSource, readPreparedSunveilStructuralFloor, requiresSunveilStaging } from './sunveil-sanctuary-source-receiving.mjs';
 import { placeVillageTrade, tradeNativeMaterialOverrides, tradePlacementTransform } from './trade-materializer.mjs';
 import { verifyPavedVillageConnections } from './village-connection.mjs';
 import { prepareCityRoadPlacement, prepareTownRoadPlacement, prepareVillageRoadPlacement } from './road-placement.mjs';
@@ -487,6 +488,11 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     const blueprint = await catalog.loadBlueprint(plan.canonicalId, { settlement: site.classification, version: plan.sourceVersion });
     requireCurrent();
     if (!blueprint) throw Error('The original catalog did not admit ' + plan.canonicalId);
+    if(requiresSunveilStaging(blueprint)&&!readPreparedSunveilStructuralFloor(blueprint,plan.sourceVersion)){
+      if(site.classification!=='village'||site.biome!=='desert'||!await bindSunveilCatalogStructuralSource(blueprint,plan.sourceVersion,catalog.get?.(plan.canonicalId)))
+        throw new SettlementLayoutRefusal('Unverified approved Sunveil structural-floor source');
+      requireCurrent();
+    }
     if(requiresAuthoredStageStairs(blueprint)){
       if(!await prepareAuthoredStageStairs(blueprint,plan.sourceVersion))throw new SettlementLayoutRefusal('Unverified authored stage stairs');
       requireCurrent();

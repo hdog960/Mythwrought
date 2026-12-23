@@ -95,3 +95,22 @@ test('brick pass derives from actual stock terrain shader source, preserving fra
  assert.match(vertex,/vVeilreachSky=int\(uVeilreachWorld>.5&&aPos.y>=35.0\)/);
  assert.match(vertex,/vColor=aColor; vSkyWorld=aPos; vDistance=length\(d\); vTextureUv=aUv/);
 });
+test('second real Sunveil translation above counterfactual raw cap uses exact packet without widening any buffer',()=>{
+ const proof=process.env.SUNVEIL_OAK_SOURCE?fixture().voxels.filter(r=>r.material==='pack5:080')
+   .map(r=>[r.x+4927,r.y+12,r.z+1951,r.material,r.orientation,r.physicalVariant])
+   .filter(r=>pack5UpperRecord(r)?.has('sky:308,122,0')):
+   Array.from({length:179},(_,i)=>[4928+i%13,20,1952+Math.floor(i/13),'pack5:080',0,'hearth-running-bond']);
+ const key='sky:308,122,0';
+ assert.equal(proof.length,179);
+ assert.equal(proof.reduce((sum,row)=>sum+pack5UpperRecord(row).get(key).byteLength,0),9743328);
+ assert.equal(UPPER_SECTION_BYTES,884736);
+ const index=buildPack5UpperSections(proof), packet=index.section(key);
+ assert.equal(packet.dense.byteLength,0);
+ assert.equal(packet.brickRoof.geometryBytes,15924);
+ assert.equal(packet.brickRoof.vertexCount,270648);
+ assert.equal(index.withRemoved(proof[0].slice(0,3)).index.section(key).brickRoof.geometryBytes,15912);
+ const mixed=proof.map((r,i)=>i===proof.length-1?[...r.slice(0,4),1,r[5]]:r);
+ assert.throws(()=>buildPack5UpperSections(mixed),/geometry budget/);
+ const full=new Float32Array(UPPER_SECTION_BYTES/4),empty=new Float32Array();
+ assert.throws(()=>validateUpperSectionGeometry(full,empty,null,null,null,false,null,undefined,key,packet.brickRoof),/budget/);
+});

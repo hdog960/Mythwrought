@@ -1,4 +1,5 @@
 import {readPreparedGeneralStore,generalStoreSources} from './original-general-store.mjs';
+import { readPreparedSunveilStructuralFloor, requiresSunveilStaging } from './sunveil-sanctuary-source-receiving.mjs';
 import {readPreparedAuthoredStageStairs, requiresAuthoredStageStairs} from './authored-stage-stair-receiving.mjs';
 import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
 import { resolveAuthoredPack3Asset } from '../builder-assets/pack3.mjs';
@@ -83,7 +84,7 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
     registerUpperTradeCell?.(x, y, z);
   }
   const overrides = tradeNativeMaterialOverrides(blueprint);
-  const artisans = [], roofs = [], furnishings = [];
+  const artisans = [], roofs = [], furnishings = [], structuralFloors = [];
   const general=generalStoreSources.some(s=>s.canonicalId===blueprint.id)?readPreparedGeneralStore(blueprint,plan.sourceVersion):null;
   requirePlacement(!generalStoreSources.some(s=>s.canonicalId===blueprint.id)||general,'Unverified reviewed general-store fixture source');
   const includedUpper=new Set(general?.skip.map(at=>at.join(','))??[]);
@@ -91,6 +92,8 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
   for(const row of general?.supports??[]){const at=orient(row.at);
     requirePlacement(world.get(...at)===BLOCK.AIR&&!world.manual14Layer?.get?.(at)&&!world.pack5Layer?.cell?.(at)&&!world.pack3Runtime?.get?.(at),'Original lantern support cell occupied');
     requirePlacement(world.set(...at,BLOCK.WOOD),'Original lantern wood support refused');registerUpperTradeCell?.(...at);}
+  const sunveilFloor=readPreparedSunveilStructuralFloor(blueprint,plan.sourceVersion);
+  requirePlacement(!requiresSunveilStaging(blueprint)||sunveilFloor,'Unverified Sunveil structural-floor ordering');
   const choices = general?general.choices:blueprint.category === 'butcher' ? readOriginalButcherFixtures(blueprint) :
     blueprint.category === 'market-square' ? readOriginalMarketFixtures(blueprint, cell => cell.physicalVariant === undefined) :
     blueprint.category === 'theater' ? readPreparedInactiveTheaterFixtures(blueprint, plan.sourceVersion) : null;
@@ -128,12 +131,24 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
       orientation: shape.orientation, ...(shape.sourcePack === 1 && { variant: shape.variant }) });
     else {
       requirePlacement(shape.sourcePack === 5, 'Unknown service material owner for ' + material);
-      furnishings.push({ at, material, orientation: shape.orientation, variant: shape.variant });
+      const row={ at, material, orientation:shape.orientation, variant:shape.variant };
+      if(sunveilFloor?.has(key)){
+        requirePlacement(material==='pack5:081'&&variant==='moonwoven-glaze-sandstone-backed','Foreign Sunveil structural floor');
+        structuralFloors.push(row);
+      }else furnishings.push(row);
     }
   }
   if (roofs.length) {
     requirePlacement(pack3, 'Trade roof requires its Pack 3 construction owner');
     requireFittedConstruction(pack3.placeMany(withVerifiedClearance(roofs, cleared), { allowAuthoredRoofs: roofs.some(row => row.authoredRoof), allowCleared: Boolean(cleared?.size) }));
+  }
+  if(sunveilFloor){
+    requirePlacement(structuralFloors.length===sunveilFloor.size,'Missing authenticated Sunveil structural floor');
+    for(const {at,material,orientation,variant} of structuralFloors){
+      const placed=pack5.layer.place(material,at,orientation,variant);
+      requirePlacement(placed.ok,placed.reason);
+      requirePlacement(pack5.layer.structuralFloorBackingAt(at),'Unbacked Sunveil structural floor');
+    }
   }
   requireFittedConstruction(manual14.placeMany(artisans));
   for (const { at, material, orientation, variant } of furnishings) {

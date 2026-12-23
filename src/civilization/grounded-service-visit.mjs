@@ -4,6 +4,8 @@ import { collides } from '../voxel.mjs';
 export function matchesServiceFloor(world, [x, feet, z], floor) {
   const at = [Math.floor(x), Math.ceil(feet) - 1, Math.floor(z)];
   if (typeof floor === 'number') return world.get(...at) === floor;
+  if(floor?.asset==='pack5:081'&&floor.variant==='moonwoven-glaze-sandstone-backed')
+    return world.pack5Layer?.structuralFloorBackingAt(at)===true;
   const support = world.manual14Layer?.get(at);
   return floor?.asset !== undefined && support?.asset === floor.asset && support.variant === floor.variant;
 }

@@ -15,7 +15,7 @@ const willowchoir = Object.freeze({ actorId: privateCivilizationActor, claim: 'c
   religionScope: 'civ-fixture:2026:willowchoir', covenant: 'divinity:covenant:wandering-light',
   mappingRevision: 'fixture:willowchoir:1', discoveryKey: 'willowchoir', hasCourt: true });
 const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
-export const stockTempleDiscoveryKeys = Object.freeze(['pearvesper', 'frostward', 'hearth-sanctuary', ...desertTempleServices.map(({ temple }) => temple.discoveryKey)]);
+export const stockTempleDiscoveryKeys = Object.freeze(['pearvesper', 'frostward', 'hearth-sanctuary', 'sunveil-sanctuary', ...desertTempleServices.map(({ temple }) => temple.discoveryKey)]);
 const unknownDiscovery = Object.freeze({ known: false, revision: 0 });
 
 export async function openPrivateTempleDiscovery({ indexedDB, scope, placement = privateWillowchoirPlacement,
