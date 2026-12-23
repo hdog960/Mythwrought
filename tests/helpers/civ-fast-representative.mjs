@@ -6,17 +6,27 @@ export async function walkRepresentativeSegments(page,{segments,route,owners,atO
   await page.waitForFunction(([x,y,z])=>{const t=window.__mythwroughtTest,p=t.m5ObservedPose();return t.flightInfo().resident&&p.onGround&&!p.creative&&Math.hypot(p.x-x,p.z-z)<=.18&&Math.abs(p.feet-y)<=.025;},at,{timeout:20000});
  };
  const hits=new Map(),targetedCoverage=[],reports=[];
+ await page.evaluate(()=>window.__mythwroughtTest.startCivVisualWitness?.());
  const observe=async at=>{
   const keys=owners.filter(k=>!hits.has(k)&&atOwners(at).has(k));if(!keys.length)return;
-  const rows=await page.evaluate(async ({keys,at})=>{
+  const result=await page.evaluate(async ({keys,at,owners})=>{
    const t=window.__mythwroughtTest,d=document.querySelector('#scene').dataset,start=performance.now(),streak=new Map(),hits=new Map();let last=-1;
    while(performance.now()-start<16000&&hits.size<keys.length){
     await new Promise(requestAnimationFrame);const frame=Number(d.renderedFrames);if(frame===last)continue;last=frame;
-    const s=t.snapshot(),p=t.m5ObservedPose();if(s.graphics.lost||t.gpuUploadFaults().length)throw Error('Invalid rendering during target coverage');
+    const s=t.snapshot(),p=t.m5ObservedPose(),faults=t.gpuUploadFaults();
+    if(s.graphics.lost||faults.length){
+     const witness=t.civVisualWitnessFrame?.();
+     return {hits:[...hits.values()],fault:{kind:s.graphics.lost?'context-lost':'gpu-upload-retry',frame,elapsedMs:performance.now()-start,
+      at,pose:{x:p.x,feet:p.feet,z:p.z,onGround:p.onGround,creative:p.creative},graphics:s.graphics,gpuRetry:s.gpuRetry,
+      faults:faults.map(({key,reason,attempt,until,renderBudget})=>({key,reason,attempt,until,renderBudget:renderBudget??null,required:owners.includes(key),targetRequired:keys.includes(key),
+       pending:s.pending.includes(key),resident:s.chunks.includes(key),wanted:witness?.wanted?.includes(key)??null,drawn:witness?.drawn?.includes(key)??null})),
+      requiredMissing:keys.filter(k=>!s.chunks.includes(k)),requiredPending:keys.filter(k=>s.pending.includes(k)),camera:witness?.camera??null,stream:witness?.stream??null}};
+    }
     for(const k of keys){if(hits.has(k))continue;const ready=s.graphics.shaderReady&&s.chunks.includes(k)&&!s.pending.includes(k)&&p.onGround&&!p.creative&&Math.hypot(p.x-at[0],p.z-at[2])<=.18&&Math.abs(p.feet-at[1])<=.025;
      const count=ready?(streak.get(k)??0)+1:0;streak.set(k,count);if(count>=4)hits.set(k,{key:k,frame,count,x:p.x,feet:p.feet,z:p.z});}
-   }return [...hits.values()];
-  },{keys,at});for(const h of rows)hits.set(h.key,h);
+   }return {hits:[...hits.values()]};
+  },{keys,at,owners});for(const h of result.hits)hits.set(h.key,h);
+  if(result.fault){const e=new Error('Invalid rendering during target coverage');e.coverageFault={...result.fault,owners,observed:[...hits.values()],completedSegments:reports.map(r=>r.kind),targetedCoverage};throw e;}
  };
  await observe(route[0]);
  for(const segment of segments){
@@ -33,5 +43,6 @@ export async function walkRepresentativeSegments(page,{segments,route,owners,atO
   await groundAt(at);await observe(at);targetedCoverage.push(at);
  }
  await groundAt(route[0]);
+ await page.evaluate(()=>window.__mythwroughtTest.stopCivVisualWitness?.());
  return {segments:reports,targetedCoverage,ownerCoverage:{keys:owners,hits:[...hits.values()]}};
 }

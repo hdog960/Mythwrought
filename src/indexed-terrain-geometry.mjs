@@ -181,3 +181,42 @@ function sameVertex(bits, first, second) {
   }
   return true;
 }
+
+// One owner, complete ordered triangles, independent local Uint16 namespaces.
+export function planIndexedTerrainRanges(parts,suffix,requireBudget) {
+  const step=(MAX_INDEXED_TERRAIN_VERTICES-MAX_INDEXED_TERRAIN_VERTICES%6)*components;
+  const plans=[], ranges=[];
+  let vertexCount=0,indexCount=0;
+  function append(part) {
+    const plan=planIndexedTerrainFinalBuffers([part],null,bytes=>requireBudget(indexCount*2+bytes));
+    if(!plan.indices.length)return;
+    ranges.push({vertexOffset:vertexCount,indexOffset:indexCount,count:plan.indices.length,vertexCount:plan.vertexCount});
+    plans.push(plan);vertexCount+=plan.vertexCount;indexCount+=plan.indices.length;
+  }
+  for(const part of suffix?[...parts,suffix]:parts) {
+    if(part instanceof Float32Array) {
+      terrainInputCount([part]);
+      for(let start=0;start<part.length;start+=step)append(part.subarray(start,start+step));
+    } else append(part);
+  }
+  // Local streams and the joined stream coexist until the position pass.
+  requireBudget(indexCount*4);
+  const indices=new Uint16Array(indexCount);
+  for(let i=0;i<plans.length;i++)indices.set(plans[i].indices,ranges[i].indexOffset);
+  function visitVertexWords(visitor) {
+    for(let i=0;i<plans.length;i++)plans[i].visitVertexWords((words,start,v)=>visitor(words,start,v+ranges[i].vertexOffset));
+  }
+  return {indices,vertexCount,visitVertexWords,indexRanges:ranges,retainedIndexScratchBytes:indexCount*2};
+}
+export function validTerrainIndexRanges(indices,vertexCount,ranges) {
+  if(!(indices instanceof Uint16Array)||!Array.isArray(ranges)||ranges.length<2)return false;
+  let vo=0,io=0;
+  for(const r of ranges) {
+    if(r?.vertexOffset!==vo||r.indexOffset!==io||!Number.isSafeInteger(r.vertexCount)||r.vertexCount<1||
+       r.vertexCount>MAX_INDEXED_TERRAIN_VERTICES||!Number.isSafeInteger(r.count)||r.count<3||r.count%3||
+       io+r.count>indices.length)return false;
+    for(let i=io;i<io+r.count;i++)if(indices[i]>=r.vertexCount)return false;
+    vo+=r.vertexCount;io+=r.count;
+  }
+  return vo===vertexCount&&io===indices.length;
+}

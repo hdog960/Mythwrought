@@ -353,6 +353,7 @@ try{
   await progress('cold');
 }catch(e){
   report.error=String(e);report.ok=false;
+  if(e.coverageFault)report.coverageFault=e.coverageFault;
   if(page&&!page.isClosed())await page.screenshot({path:resolve(out,'failure.png'),timeout:6000}).catch(()=>{});
   throw e;
 }finally{

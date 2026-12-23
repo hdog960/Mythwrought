@@ -2,7 +2,7 @@ import { MAX_CHUNK_UPLOAD_BYTES } from './gpu-recovery.mjs';
 import { combinePack3ChunkMesh, PACK3_MAX_ADDED_VERTICES_PER_CHUNK } from './builder-assets/pack3-live.mjs';
 import { PACK3_RUNTIME_EXPANDED_INPUT_LIMIT } from './builder-assets/pack3-runtime.mjs';
 import { pack3RoofInstanceBytes } from './builder-assets/pack3-roof-instancing.mjs';
-import { indexTerrainTriangles, indexTerrainTrianglesInFinalBuffers, MAX_INDEXED_TERRAIN_VERTICES, planIndexedTerrainFinalBuffers } from './indexed-terrain-geometry.mjs';
+import { indexTerrainTriangles, indexTerrainTrianglesInFinalBuffers, MAX_INDEXED_TERRAIN_VERTICES, planIndexedTerrainFinalBuffers, planIndexedTerrainRanges } from './indexed-terrain-geometry.mjs';
 import { encodeIndexedTerrainStyles } from './indexed-terrain-style.mjs';
 import { UPPER_SECTION_BYTES, UPPER_STAGE_BYTES, UPPER_CPU_COMPOSITION_BYTES, UpperTerrainBudgetExceeded, validateUpperSectionGeometry } from './world-height-budget.mjs';
 
@@ -58,7 +58,7 @@ export function prepareOwnedUpperSource(original, fittingCount, {allowExpandedCp
 
 // The first span must own its storage before the style encoder can reuse it.
 // All other spans, including a packed roof, stay live and charged throughout.
-function indexUpperSpans(parts, compact, packedOpaque, retainedBytes, reuseSurfaceSource, cpuLimit) {
+function indexUpperSpans(parts, compact, packedOpaque, retainedBytes, reuseSurfaceSource, cpuLimit, {segmentedOnly=false,roofCompanionBytes=0}={}) {
   const original = parts[0].vertices ?? parts[0];
   const spans = compact ? [...parts, compact] : parts;
   const exclusive = reuseSurfaceSource && parts[0].indices?.buffer !== original.buffer &&
@@ -69,12 +69,21 @@ function indexUpperSpans(parts, compact, packedOpaque, retainedBytes, reuseSurfa
   if (exclusive) {
     // The plan allocates just the index stream and visits the original
     // packed words in place. A dense copy is charged below only if built.
-    const plan = planIndexedTerrainFinalBuffers(parts, compact,
-      (elements,_packed,scratch=0) => requireUpperStaging(retainedBytes + elements+scratch,cpuLimit,scratch?'global-hash':'index-elements'),{allowGlobalDedup:cpuLimit>UPPER_STAGE_BYTES});
+    let plan;
+    const segmented=()=>planIndexedTerrainRanges(parts,compact,bytes=>requireUpperStaging(retainedBytes+bytes,cpuLimit,'segmented-index-elements'));
+    if(segmentedOnly)plan=segmented();
+    else try {
+      plan=planIndexedTerrainFinalBuffers(parts,compact,
+        (elements,_packed,scratch=0)=>requireUpperStaging(retainedBytes+elements+scratch,cpuLimit,scratch?'global-hash':'index-elements'),
+        {allowGlobalDedup:cpuLimit>UPPER_STAGE_BYTES});
+    } catch(error) {
+      if(cpuLimit!==UPPER_CPU_COMPOSITION_BYTES||error.indexBudget?.phase!=='global-exact-unique')throw error;
+      plan=segmented();
+    }
     const actualRetained=retainedBytes+(plan.retainedIndexScratchBytes??0);
     const dense = plan.indices.byteLength + plan.vertexCount * vertexBytes;
-    if (actualRetained + dense > UPPER_STAGE_BYTES || dense > UPPER_SECTION_BYTES) {
-      const residentCompanions = packedOpaque ? packedOpaque.vertices.byteLength + packedOpaque.indices.byteLength : 0;
+    if (plan.indexRanges || actualRetained + dense > UPPER_STAGE_BYTES || dense > UPPER_SECTION_BYTES) {
+      const residentCompanions = (packedOpaque ? packedOpaque.vertices.byteLength + packedOpaque.indices.byteLength : 0) + roofCompanionBytes + (roofCompanionBytes?plan.indices.byteLength:0);
       const styledOpaque = encodeIndexedTerrainStyles(plan, original, {
         residentCompanions, retainedSourceBytes: actualRetained, allowSeparatePositions: true,cpuLimit,
       });
@@ -82,6 +91,7 @@ function indexUpperSpans(parts, compact, packedOpaque, retainedBytes, reuseSurfa
     }
     return { vertices: plan.materializeVertices(), indices: plan.indices };
   }
+  if(segmentedOnly)throw new RangeError('Indexed terrain section exceeds addressable vertices');
   return indexTerrainTrianglesInFinalBuffers(parts, compact, (outputBytes,subphase) => requireUpperStaging(retainedBytes + outputBytes,cpuLimit,subphase),{allowGlobalDedup:cpuLimit>UPPER_STAGE_BYTES,sourcesAlreadyCharged:true});
 }
 
@@ -176,7 +186,13 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
         vertices = plan.materializeVertices();
       }
     } else {
-      ({ vertices, indices } = indexUpperTerrain(parts, packedSources, roofBytes + roofInstanceScratchBytes,cpuLimit));
+      try { ({ vertices, indices } = indexUpperTerrain(parts, packedSources, roofBytes + roofInstanceScratchBytes,cpuLimit)); }
+      catch(error) {
+        if(section<=0||!reuseSurfaceSource||error.indexBudget?.phase!=='global-exact-unique')throw error;
+        ({vertices,indices,styledOpaque}=indexUpperSpans(parts,null,packedOpaque,
+          countTerrainSources(parts,packedSources)+roofBytes+roofInstanceScratchBytes,reuseSurfaceSource,cpuLimit,
+          {segmentedOnly:true,roofCompanionBytes:roofBytes}));
+      }
     }
     validateUpperSectionGeometry(vertices, new Float32Array(), indices, packedOpaque, roofInstances, indexedRoofSelectors, styledOpaque);
     return { vertices, indices, roofInstances, ...(indexedRoofSelectors && {indexedRoofSelectors}), ...(styledOpaque && {styledOpaque}) };

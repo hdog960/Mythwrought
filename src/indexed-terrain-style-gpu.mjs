@@ -1,5 +1,6 @@
 import { MAX_CHUNK_UPLOAD_BYTES, uploadChunkIndexBuffer } from './gpu-recovery.mjs';
-import { MAX_INDEXED_TERRAIN_VERTICES } from './indexed-terrain-geometry.mjs';
+import {markOwnedUpperStyledResident} from './world-height-budget.mjs';
+import { MAX_INDEXED_TERRAIN_VERTICES, validTerrainIndexRanges } from './indexed-terrain-geometry.mjs';
 
 const stockInput = 'in vec3 aPos; in vec3 aColor; in vec2 aUv; in float aMat;';
 const vertexEntry = 'void main(){';
@@ -22,15 +23,16 @@ export function indexedTerrainStyleVertex(stockSource) {
   return stockSource.replace(stockInput, styleInput).replace(vertexEntry, readStyle);
 }
 
-function validatePacket({ positions, indices, styleIds, texels, textureWidth, textureHeight, styleCount, geometryBytes }) {
+export function validateIndexedTerrainStylePacket({ positions, indices, styleIds, texels, textureWidth, textureHeight, styleCount, geometryBytes,indexRanges }) {
   if (!(positions instanceof Float32Array) || !positions.length || positions.length % 3 ||
       !(styleIds instanceof Uint16Array) || !(indices instanceof Uint16Array) || !indices.length || indices.length % 3 ||
       !(texels instanceof Float32Array) || !Number.isSafeInteger(textureWidth) || textureWidth < 1 ||
       !Number.isSafeInteger(textureHeight) || textureHeight < 1 || !Number.isSafeInteger(styleCount) || styleCount < 1)
     throw new Error('Invalid indexed terrain style upload');
   const vertexCount = positions.length / 3;
-  if (vertexCount > MAX_INDEXED_TERRAIN_VERTICES || styleIds.length !== vertexCount || styleCount > vertexCount ||
-      indices.some(index => index >= vertexCount) || styleIds.some(style => style >= styleCount) ||
+  if ((indexRanges ? !validTerrainIndexRanges(indices,vertexCount,indexRanges) :
+      vertexCount > MAX_INDEXED_TERRAIN_VERTICES || indices.some(index=>index>=vertexCount)) ||
+      styleIds.length !== vertexCount || styleCount > Math.min(vertexCount,0x10000) || styleIds.some(style => style >= styleCount) ||
       textureHeight !== Math.ceil(styleCount * 2 / textureWidth) ||
       texels.length !== textureWidth * textureHeight * 4 ||
       geometryBytes !== positions.byteLength + styleIds.byteLength + indices.byteLength + texels.byteLength ||
@@ -40,7 +42,7 @@ function validatePacket({ positions, indices, styleIds, texels, textureWidth, te
 }
 
 export function uploadIndexedTerrainStyle(gl, packet, { atPos, atStyle }, measure = null) {
-  const vertexCount = validatePacket(packet);
+  const vertexCount = validateIndexedTerrainStylePacket(packet);
   if (!Number.isInteger(atPos) || atPos < 0 || !Number.isInteger(atStyle) || atStyle < 0 || atPos === atStyle)
     throw new Error('Missing indexed terrain style attributes');
   const { positions, indices, styleIds, texels, textureWidth, textureHeight, geometryBytes } = packet;
@@ -67,7 +69,8 @@ export function uploadIndexedTerrainStyle(gl, packet, { atPos, atStyle }, measur
   ].map(([parameter, value]) => [parameter, value, gl.getParameter(parameter)])
     .filter(([, value, previous]) => value !== previous);
   const part = { vao: null, texture: null, positionBuffer: null, styleBuffer: null, indexBuffer: null,
-    indexCount: indices.length, vertexCount, bytes: geometryBytes };
+    indexCount: indices.length, vertexCount, bytes: geometryBytes,
+    ...(packet.indexRanges&&{indexRanges:packet.indexRanges.map(r=>({...r})),atPos,atStyle}) };
 
   let cleared = false;
   for (let i = 0; i < 8; i++) {
@@ -109,7 +112,7 @@ export function uploadIndexedTerrainStyle(gl, packet, { atPos, atStyle }, measur
     timed('glTexImage2D', () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, textureWidth, textureHeight,
       0, gl.RGBA, gl.FLOAT, texels));
     requireClean('lookup upload');
-    return part;
+    return markOwnedUpperStyledResident(packet,part);
   } catch (error) {
     deleteIndexedTerrainStyle(gl, part);
     throw error;
@@ -125,11 +128,20 @@ export function uploadIndexedTerrainStyle(gl, packet, { atPos, atStyle }, measur
 // The caller supplies the style program and texture, and normally draws from
 // stock terrain's default VAO. A different caller can supply its current VAO.
 export function drawIndexedTerrainStyle(gl, part, previousVao = null) {
+  const previousArray=part.indexRanges?gl.getParameter(gl.ARRAY_BUFFER_BINDING):null;
   gl.bindVertexArray(part.vao);
   try {
-    gl.drawElements(gl.TRIANGLES, part.indexCount, gl.UNSIGNED_SHORT, 0);
+    if(!part.indexRanges)gl.drawElements(gl.TRIANGLES,part.indexCount,gl.UNSIGNED_SHORT,0);
+    else for(const range of part.indexRanges) {
+      gl.bindBuffer(gl.ARRAY_BUFFER,part.positionBuffer);
+      gl.vertexAttribPointer(part.atPos,3,gl.FLOAT,false,0,range.vertexOffset*12);
+      gl.bindBuffer(gl.ARRAY_BUFFER,part.styleBuffer);
+      gl.vertexAttribIPointer(part.atStyle,1,gl.UNSIGNED_SHORT,0,range.vertexOffset*2);
+      gl.drawElements(gl.TRIANGLES,range.count,gl.UNSIGNED_SHORT,range.indexOffset*2);
+    }
   } finally {
     gl.bindVertexArray(previousVao);
+    if(part.indexRanges)gl.bindBuffer(gl.ARRAY_BUFFER,previousArray);
   }
 }
 

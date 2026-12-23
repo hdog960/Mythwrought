@@ -21,11 +21,11 @@ export class GpuUploadRetry{
     if(!Number.isFinite(now))throw Error('Invalid retry timestamp');
     return now >= (this.faults.get(key)?.until??-Infinity);
   }
-  fail(key,now,reason='GPU upload failed'){
+  fail(key,now,reason='GPU upload failed',renderBudget){
     if(!Number.isFinite(now)||typeof key!=='string')throw Error('Invalid GPU failure');
     const prev=this.faults.get(key),attempt=(prev?.attempt||0)+1;
     const delay=Math.min(this.maxDelayMs,this.baseDelayMs*2**Math.min(attempt-1,16));
-    const state={attempt,until:now+delay,reason:String(reason).slice(0,140)};
+    const state={attempt,until:now+delay,reason:String(reason).slice(0,140),...(renderBudget&&{renderBudget})};
     this.faults.set(key,state);this.totalFailures++;
     return state;
   }

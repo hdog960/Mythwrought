@@ -68,7 +68,7 @@ test('owned upper indexed fittings avoid dense intermediate and preserve exact s
  const pos=new Uint32Array(q.positions.buffer,q.positions.byteOffset,q.positions.length),tex=new Uint32Array(q.texels.buffer);
  for(const [i,j] of q.indices.entries())for(let f=0;f<9;f++)assert.equal(f<3?pos[3*j+f]:tex[8*q.styleIds[j]+f-3],expected[i*9+f]);
  assert.ok(validateUpperSectionGeometry(m.vertices,empty(),m.indices,null,null,false,q)<UPPER_SECTION_BYTES);
- assert.throws(()=>validateUpperSectionGeometry(m.vertices,new Float32Array(43691*9),m.indices,null,null,false,q),/1.5 MiB/);
+ assert.throws(()=>validateUpperSectionGeometry(m.vertices,new Float32Array(60000*9),m.indices,null,null,false,q),/2 MiB/);
 });
 
 test('owned upper exact historical hash byte counts fit transient 8MiB, not GPU or unowned staging',()=>{
@@ -104,11 +104,11 @@ test('owned exact styled outputs fit measured resident byte targets under unchan
   const item={key:'sky:1,1,0',section:1,...m,water:empty()};
   assert.equal(admitUpperGpuBatch(new Map(),[item]).bytes,bytes);
   const incumbents=new Map(Array.from({length:8},(_,i)=>['sky:'+i+',0,0',{section:1,count:24576,waterCount:0}]));
-  assert.equal(UPPER_RESIDENT_BYTES,7077888);assert.equal(UPPER_STAGE_BYTES,2097152);assert.equal(OWNED_UPPER_STYLED_SECTION_BYTES,1572864);
+  assert.equal(UPPER_RESIDENT_BYTES,7077888);assert.equal(UPPER_STAGE_BYTES,2097152);assert.equal(OWNED_UPPER_STYLED_SECTION_BYTES,2097152);
   assert.throws(()=>admitUpperGpuBatch(incumbents,[{...item,key:'sky:0,0,0'}]),/aggregate GPU budget/);
   if(bytes*2>UPPER_STAGE_BYTES)assert.throws(()=>admitUpperGpuBatch(new Map(),[item,{...item,key:'sky:2,1,0'}]),/aggregate GPU budget/);
   // A copied lookalike has no stock ownership identity and cannot claim wider ceiling.
   assert.throws(()=>validateUpperSectionGeometry(m.vertices,empty(),m.indices,null,null,false,{...q}),e=>e.renderBudget?.cap===884736);
-  assert.throws(()=>validateUpperSectionGeometry(m.vertices,new Float32Array(43691*9),m.indices,null,null,false,q),e=>e.renderBudget?.cap===1572864);
+  assert.throws(()=>validateUpperSectionGeometry(m.vertices,new Float32Array(43691*9),m.indices,null,null,false,q),e=>e.renderBudget?.cap===2097152);
  }
 });

@@ -4687,7 +4687,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           if(chunks.has(key))continue;
           const mesh=meshPlayableChunk(cx,cz,section),water=meshPlayableWater(cx,cz,section,mesh);
           if(mesh.packedOpaque||mesh.indexedManual14||mesh.indexedUpperFittings){
-            const admission=admitUpperGpuBatch(chunks,[{key,section,...mesh,water}],effectiveUpperOwnerCapacity());
+            const admission=admitUpperGpuBatch(chunks,[{key,section,...mesh,water}],effectiveUpperOwnerCapacity(),{sourceAuthored:key=>upperOccupancy(world,key,{natural:false})});
             nearbyIslandTerrain.fit(admission.bytes);
           }
           const staged=uploadPack2Chunk(mesh,water,section,key);
@@ -5562,7 +5562,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   function publishEditedChunkBatch(batch){return traceMeasure?traceMeasure('gpuBatchPublish',()=>publishEditedChunkBatchOriginal(batch)):publishEditedChunkBatchOriginal(batch);}
   function publishEditedChunkBatchOriginal(batch){
     if(gl.isContextLost())throw Error('Graphics context lost before edit mesh staging');
-    const admission=admitUpperGpuBatch(chunks,batch,effectiveUpperOwnerCapacity());
+    const admission=admitUpperGpuBatch(chunks,batch,effectiveUpperOwnerCapacity(),{sourceAuthored:key=>upperOccupancy(world,key,{natural:false})});
     nearbyIslandTerrain.fit(admission.bytes);
     const owner=world;
     const originals=batch.map(item=>chunks.get(item.key));
@@ -6355,7 +6355,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             data.vertices.byteLength+transparentStreamBytes(water)+(data.indices?.byteLength??0)}):[];
         const finalResidents=retiring.length?new Map(chunks):chunks;
         for(const key of retiring)finalResidents.delete(key);
-        const admission=admitUpperGpuBatch(finalResidents,[{key:k,section,...data,water}],effectiveUpperOwnerCapacity());
+        const admission=admitUpperGpuBatch(finalResidents,[{key:k,section,...data,water}],effectiveUpperOwnerCapacity(),{sourceAuthored:key=>upperOccupancy(world,key,{natural:false})});
         const buffers=uploadPack2Chunk(data,water,section,k);
         if(gl.isContextLost())throw Error('Context lost before chunk publication');
         if(bufferedSky){
@@ -6376,7 +6376,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         chunks.set(k,{x,z,section,...buffers,reviewedUpper:section>0 && terrainGpuChunkBytes(buffers)>UPPER_SECTION_BYTES});
         deleteChunkBuffers(old);
       }catch(error){
-        const state=gpuRetry.fail(k,performance.now(),error.message);
+        const state=gpuRetry.fail(k,performance.now(),error.message,error.renderBudget?.phase==='aggregate-admission'?{...error.renderBudget,incomingKey:k,wanted:[...wanted],body:[...bodyKeys],authoredUpper:[...wanted].filter(key=>key.startsWith('sky:')&&upperOccupancy(world,key,{natural:false})),residents:error.renderBudget.residents.map(row=>({...row,authored:upperOccupancy(world,row.key,{natural:false}),wanted:wanted.has(row.key),body:bodyKeys.has(row.key)}))}:error.renderBudget);
         if(state.attempt===1)message('Chunk GPU upload deferred safely; retry scheduled');
       }finally{
         meshCadence.finished(performance.now()-begin);

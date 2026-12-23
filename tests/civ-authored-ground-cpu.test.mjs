@@ -4,7 +4,7 @@ import {createPack3RuntimeStage} from '../src/builder-assets/pack3-runtime.mjs';
 import {composeTerrainMesh} from '../src/terrain-mesh-composition.mjs';
 import {planIndexedTerrainFinalBuffers} from '../src/indexed-terrain-geometry.mjs';
 import {encodeIndexedTerrainStyles} from '../src/indexed-terrain-style.mjs';
-import {UPPER_CPU_COMPOSITION_BYTES,UPPER_SECTION_BYTES,UPPER_STAGE_BYTES,OWNED_UPPER_STYLED_SECTION_BYTES,isOwnedGroundStyledRoofPacket,validateUpperSectionGeometry} from '../src/world-height-budget.mjs';
+import {UPPER_CPU_COMPOSITION_BYTES,UPPER_SECTION_BYTES,UPPER_STAGE_BYTES,OWNED_GROUND_STYLED_SECTION_BYTES,isOwnedGroundStyledRoofPacket,validateUpperSectionGeometry} from '../src/world-height-budget.mjs';
 import {pack3RoofInstanceBytes} from '../src/builder-assets/pack3-roof-instancing.mjs';
 const empty=()=>new Float32Array();
 const triangle=Float32Array.from([0,0,0,1,2,3,4,5,6,1,0,0,1,2,3,4,5,6,0,1,0,1,2,3,4,5,6]);
@@ -45,5 +45,5 @@ test('authored ground styled roof counts its one terrain EBO exactly once and ke
  assert.ok(expected+water.byteLength>UPPER_SECTION_BYTES);
  assert.equal(validateUpperSectionGeometry(empty(),water,styled.indices,null,roof,false,styled),expected+water.byteLength);
  assert.throws(()=>validateUpperSectionGeometry(empty(),water,styled.indices,null,null,false,styled),e=>e.renderBudget?.cap===UPPER_SECTION_BYTES);
- assert.throws(()=>validateUpperSectionGeometry(empty(),new Float32Array(43691*9),styled.indices,null,roof,false,styled),e=>e.renderBudget?.cap===OWNED_UPPER_STYLED_SECTION_BYTES);
+ assert.throws(()=>validateUpperSectionGeometry(empty(),new Float32Array(43691*9),styled.indices,null,roof,false,styled),e=>e.renderBudget?.cap===OWNED_GROUND_STYLED_SECTION_BYTES);
 });
