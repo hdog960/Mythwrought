@@ -1,0 +1,175 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 2131249359,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:2131249359:5:-1",
+    "classification": "town",
+    "biome": "desert",
+    "center": [
+      4388,
+      8,
+      -436
+    ],
+    "radius": 30,
+    "minY": 6,
+    "maxY": 12,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 64,
+  "townInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:healers-house:desert:large:01",
+      "sourceVersion": "023e2a5d5e7e8f9535f1391391b881041c48a6baf39145e836cdeda2b9d7a85b",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 4,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          4387,
+          11,
+          -453
+        ],
+        "turns": 0,
+        "foundations": 938,
+        "stageSha256": "2802ec345da2ae3e968403122aa5b2e901207fb9ce54662860345a451908261a",
+        "mountedEntrances": [
+          {
+            "at": [
+              4402,
+              13,
+              -452
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "treatment",
+              "entranceToRoom": 14,
+              "forward": 14,
+              "reverse": 14
+            },
+            {
+              "kind": "recovery",
+              "entranceToRoom": 14,
+              "forward": 14,
+              "reverse": 14
+            },
+            {
+              "kind": "waiting",
+              "entranceToRoom": 5,
+              "forward": 5,
+              "reverse": 5
+            },
+            {
+              "kind": "open-air-herbal-study",
+              "entranceToRoom": 33,
+              "forward": 33,
+              "reverse": 33
+            },
+            {
+              "kind": "isolation-rest-bay",
+              "entranceToRoom": 35,
+              "forward": 35,
+              "reverse": 35
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                4390,
+                14,
+                -452
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4392,
+                14,
+                -452
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4411,
+                14,
+                -452
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4413,
+                14,
+                -452
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4388,
+                14,
+                -447
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4415,
+                14,
+                -447
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                4401,
+                13,
+                -451
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                4403,
+                13,
+                -451
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "pavedStageSha256": "da429025db0ebaf622440e17deede11bc479327067e1ef7401244d766914a32a"
+      }
+    }
+  ],
+  "worldMilliseconds": 17380,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 25421
+}
