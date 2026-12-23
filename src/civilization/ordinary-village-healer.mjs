@@ -357,6 +357,118 @@ export const ordinaryVillageHealerSources = freeze([{
     "doorway": null
   }
 },{
+  "canonicalId": "r4:healers-house:desert:small:01",
+  "sourceVersion": "fbd0c2c4ca05ef355625fc8a5e9ed2ce890b58034f52a5f2dcbd17d7c54e9d29",
+  "biome": "desert",
+  "size": "small",
+  "key": "desert-small-healers-house-01",
+  "building": "Desert Village Healer's House",
+  "displayName": "Village Healer",
+  "placementContractSha256": "7937eed5c6f4fcca5e606543c9992966a7bdfdd6724480c6e95095dec3da3abf",
+  "station": {
+    "waitingRoom": "waiting-2",
+    "treatmentRoom": "treatment-0",
+    "level": 2,
+    "floor": 4,
+    "course": [
+      [
+        9.5,
+        2,
+        5.5
+      ],
+      [
+        9.5,
+        2,
+        6.5
+      ],
+      [
+        8.5,
+        2,
+        6.5
+      ],
+      [
+        7.5,
+        2,
+        6.5
+      ],
+      [
+        7.5,
+        2,
+        7.5
+      ],
+      [
+        6.5,
+        2,
+        7.5
+      ],
+      [
+        6.5,
+        2,
+        8.5
+      ],
+      [
+        6.5,
+        2,
+        9.5
+      ],
+      [
+        6.5,
+        2,
+        10.5
+      ],
+      [
+        5.5,
+        2,
+        10.5
+      ],
+      [
+        4.5,
+        2,
+        10.5
+      ]
+    ],
+    "patient": [
+      5,
+      2,
+      10
+    ],
+    "extents": {
+      "x": 21,
+      "z": 22
+    },
+    "entrance": {
+      "at": [
+        9,
+        2,
+        3
+      ],
+      "facing": "north"
+    },
+    "entry": [
+      [
+        9,
+        3
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        9,
+        5
+      ]
+    ],
+    "doorway": {
+      "at": [
+        4,
+        2,
+        10
+      ],
+      "facing": "east",
+      "plannedClosure": "pack2:020"
+    }
+  }
+}, {
   "canonicalId": "r4:healers-house:temperate:small:02",
   "sourceVersion": "ca378121e0212634a95c4af50d5545a4069f70d27cba9af48b6c1a4dc2a1dcf3",
   "biome": "temperate",
@@ -531,7 +643,8 @@ export function inspectOrdinaryVillageHealerRoute(world, plot) {
     const at = tradePlacementTransform(workday, plot);
     const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true, sectionAt: runtimeSectionForY,
       observe: ([x, feet, z]) => ({ hazard: waterImmersion(world, { x, feet, z }) > 0 }) });
-    const fitted = fitAuthoredWorkerDoorway(world, { local: course, doorway, turns: plot.turns, at, playerAt: point => at(point, 0),
+    const certifiedEndpoint = [course[0], course.at(-1)].some(point => point.map(Math.floor).join() === doorway.at.join());
+    const fitted = fitAuthoredWorkerDoorway(world, { local: course, doorway, turns: plot.turns, at, playerAt: point => at(point, 0), certifiedEndpoint,
       check: ([x, feet, z]) => query.grounded([x, feet, z], healer.body) && !collides(world, x, feet, z) &&
         collides(world, x, feet - .002, z) && waterImmersion(world, { x, feet, z }) === 0 });
     if (!fitted) return null;

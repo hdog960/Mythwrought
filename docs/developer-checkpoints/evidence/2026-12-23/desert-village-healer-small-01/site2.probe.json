@@ -1,0 +1,218 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1775983142,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1775983142:3:0",
+    "classification": "village",
+    "biome": "desert",
+    "center": [
+      2722,
+      5,
+      374
+    ],
+    "radius": 16,
+    "minY": 3,
+    "maxY": 9,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 96,
+  "villageInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:healers-house:desert:small:01",
+      "sourceVersion": "fbd0c2c4ca05ef355625fc8a5e9ed2ce890b58034f52a5f2dcbd17d7c54e9d29",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 293,
+      "indexedRefusals": 289,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "surface-rise": 215,
+        "foundation-depth": 74,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          2744,
+          11,
+          381
+        ],
+        "turns": 0,
+        "foundations": 349,
+        "stageSha256": "4ba3d8a3457491023fdbd5ea6876249ad5e3c3f1afb32fbfda676e56c38742d9",
+        "mountedEntrances": [
+          {
+            "at": [
+              2753,
+              13,
+              384
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "treatment",
+              "entranceToRoom": 13,
+              "forward": 13,
+              "reverse": 13
+            },
+            {
+              "kind": "recovery",
+              "entranceToRoom": 14,
+              "forward": 14,
+              "reverse": 14
+            },
+            {
+              "kind": "waiting",
+              "entranceToRoom": 3,
+              "forward": 3,
+              "reverse": 3
+            },
+            {
+              "kind": "herb-storage",
+              "entranceToRoom": 20,
+              "forward": 20,
+              "reverse": 20
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                2749,
+                14,
+                384
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2746,
+                14,
+                385
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2746,
+                14,
+                388
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2746,
+                14,
+                389
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2756,
+                14,
+                390
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2746,
+                14,
+                392
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2756,
+                14,
+                393
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2746,
+                14,
+                395
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2746,
+                14,
+                396
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2746,
+                14,
+                399
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2752,
+                14,
+                399
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2758,
+                14,
+                399
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2759,
+                13,
+                388
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                2758,
+                13,
+                395
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "pavedStageSha256": "f89e64861824db3f6aeb7419c327b7d20f2994a219f2a9a95b34fd40c8908738"
+      }
+    }
+  ],
+  "worldMilliseconds": 5468,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 14870
+}
