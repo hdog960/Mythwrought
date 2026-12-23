@@ -15,7 +15,8 @@ import { traverseRetainedDescent } from '../living-underworld/retained-switchbac
 import { WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR as generator } from '../environment-ground.mjs';
 export const villageCivicHallSources=Object.freeze([
  Object.freeze({canonicalId:'r4:civic-hall:temperate:small:01',sourceVersion:'660a7f9b405c6ec758bb154ea1b4102506131e106a280d7847c13d47eb7b6a86',biome:'temperate',placementSha256:'cabbef6485e2273370471c6bf348c19dc8b2b41ce5381414ea755dc94b2072e4'}),
- Object.freeze({canonicalId:'r4:civic-hall:snow:small:01',sourceVersion:'5d17ae1c4c6a9ec1c8f090c493245895797641ba243a404ba39f540cdaf738c2',biome:'snow',placementSha256:'fdc64f26289871c304b6f4ac332c656b48ceecd070b0d57c97637473a51f3e38'})
+ Object.freeze({canonicalId:'r4:civic-hall:snow:small:01',sourceVersion:'5d17ae1c4c6a9ec1c8f090c493245895797641ba243a404ba39f540cdaf738c2',biome:'snow',placementSha256:'fdc64f26289871c304b6f4ac332c656b48ceecd070b0d57c97637473a51f3e38'}),
+ Object.freeze({canonicalId:'r4:civic-hall:desert:small:01',sourceVersion:'52c5ef95e27f25670350194c3c51a7fc2131b71a669fb1c559140caad0f44061',biome:'desert',placementSha256:'c7ddf19bf6603b1d011ad12e64dec12d1ea64a5b7f8e630312ed6b7c671d5a96'})
 ]);
 const villageSource=plot=>villageCivicHallSources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot.sourceVersion&&plot.turns===0);
 const digest=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value)))),v=>v.toString(16).padStart(2,'0')).join('');
