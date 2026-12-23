@@ -727,6 +727,28 @@ export function createLiveMobSession({
     }
     engine.drainEvents();
   }
+  // Supplemental actual elapsed applies only to already resident grounded
+  // ordinary workers. No spawning, unloaded progression, guard/combat,
+  // ecology or weapon advancement, and recheck live authority every substep.
+  function advanceOrdinaryResidentCitizenSteps(steps){
+    if(!Number.isSafeInteger(steps)||steps<1||steps>9||!canAct()||!player.alive||riderPosition())return 0;
+    let advanced=0;
+    for(let tick=0;tick<steps;tick++){
+      if(!canAct()||!player.alive||riderPosition())break;
+      const ids=[];
+      for(const [id,citizen] of citizenActors){
+        const {owner,workday}=citizen,actor=engine.get(id);
+        if(owner.ordinaryResidentClock!==true||owner.watchHostiles||citizen.distant||!owner.isCurrent()||
+          !actor?.grounded||!['active','idle'].includes(actor.state)||actor.species.classification==='hostile'||
+          !queryResident(actor.position)||!queryResident(workday.goal))continue;
+        ids.push(id);
+      }
+      if(!ids.length||ids.length>8||!engine.advanceSelectedFixedStep(citizenCommand,ids))break;
+      advanced++;
+    }
+    if(advanced)engine.drainEvents();
+    return advanced;
+  }
   function drawEntities(){
     if(disposed)return [];
     const creatures=[];
@@ -1150,6 +1172,7 @@ export function createLiveMobSession({
       },
     }:{}),
     ...(citizens.size?{citizenStatus,aimedCitizen,saveCitizen,
+      ...(protectedCitizens.some(owner=>owner.ordinaryResidentClock===true)?{advanceOrdinaryResidentCitizenSteps}:{}),
       citizenTransitions:id=>(transitionLog.get(id)??[]).map(entry=>({...entry,point:[...entry.point]}))}:{}),
     ...(encounterAuthority?{
       admitDungeonEncounter:request=>canAct()?engine.admitEncounter(request):null,

@@ -57,6 +57,10 @@ export async function openWorkplaceCitizen({ indexedDB, storage, scope, placemen
         servesAtWorkplace: observer => isCurrent() && (servesAtStation ?? canStartAtWorkplace)(observer) === true,
       } : {}),
       ...(watchHostiles ? { watchHostiles: true } : {}),
+      // Only an actual ordinary-site, non-guard authored workplace may use
+      // the supplemental visible resident clock. Host fixture and guard time
+      // remain on the original game clock.
+      ...(scopeToSite && !watchHostiles && !/(guard|patrol|sentry|soldier)/i.test(assignment.occupation) ? { ordinaryResidentClock: true } : {}),
       // Opt-in: the schedule keeps walking its authored route while the route lies outside resident terrain.
       ...(continueUnloaded ? { continueUnloaded: true, startUnloaded, unloadedSpeed: species.movement.speed * citizenWalkPace } : {}),
       ...(trackCycles ? { readCompletedCycles: workday.readCompletedCycles } : {}) });

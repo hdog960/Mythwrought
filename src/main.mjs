@@ -1,3 +1,4 @@
+import { createOrdinaryCitizenFrameClock } from './civilization/ordinary-citizen-frame-clock.mjs';
 import {privateV123Release,privateV123ReleasePublicKey,openPrivateV123Release,matchesPrivateV123World,privateV123NewWorld} from './manual-biomes/private-v123-release.mjs';
 import {markReviewedUpperDraw,openReviewedSettlementUpperAllowance,readReviewedUpperOwnerAssets} from './civilization/reviewed-settlement-upper-allowance.mjs';
 import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnderworldGenerator,isFullUnderworldGenerator,
@@ -6609,8 +6610,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const eligible=!document.hidden&&help.hidden&&!exploration.isOpen()&&!graphicsLost;
     return miningTrace.frame(now,eligible,{feet:player.feet,owners:chunks.size},()=>drawOriginal(now));
   }
+  const ordinaryCitizenFrameClock=createOrdinaryCitizenFrameClock();
+  document.addEventListener('visibilitychange',()=>ordinaryCitizenFrameClock.reset());
   function drawOriginal(now){
     const dt=Math.min(.035,Math.max(0,(now-lastFrame)/1000));lastFrame=now;
+    const ordinaryClockSession=mobSession;
+    const ordinaryCitizenExtraSteps=ordinaryCitizenFrameClock.frame({now,baseSeconds:dt,epoch:ordinaryClockSession,
+      active:Boolean(ordinaryClockSession?.advanceOrdinaryResidentCitizenSteps&&mobRenderer&&
+        !document.hidden&&!graphicsLost&&!storageReadOnly&&!nativeDimension&&!temporalSlot&&
+        help.hidden&&!exploration.isOpen()&&!mobAcceptanceFrozen&&!mobRuntimeError&&!g2Active())});
     if(temporalPendingDeath)void resetDuplicativeLife();
     if(privateFishing)presentPrivateFishing(privateFishing.advance(Math.floor(performance.now())));
     redwashCommerceView?.update(help.hidden&&!exploration.isOpen()&&!document.hidden&&!graphicsLost);
@@ -6877,6 +6885,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             ((b.x*16+8-player.x)**2+(b.z*16+8-player.z)**2))
           .slice(0,32).map(c=>({cx:c.x,cz:c.z,section:c.section,feet:player.feet}));
         mobSession.advance(dt,regions);
+        if(ordinaryCitizenExtraSteps&&mobSession===ordinaryClockSession&&!document.hidden&&!graphicsLost&&
+           !storageReadOnly&&!nativeDimension&&!temporalSlot&&help.hidden&&!exploration.isOpen()&&!g2Active())
+          mobSession.advanceOrdinaryResidentCitizenSteps?.(ordinaryCitizenExtraSteps);
         const easternTownGuard=stockSettlement?.easternTownGuard;
         const activeStreetGuard=streetGuard??stockDesertCity?.guard??easternTownGuard;
         if(activeStreetGuard){

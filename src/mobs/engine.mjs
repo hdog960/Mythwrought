@@ -303,43 +303,57 @@ export class MobEngine {
     return false;
   }
 
+  #stepActors(controller, onlyId) {
+    // An event or controller may alter admission. Snapshot the bounded roster
+    // so entities created by a controller do not receive a same-tick step.
+    const actors = onlyId === null ? [...this.#entities.values()] :
+      (Array.isArray(onlyId) ? onlyId : [onlyId]).map(id => this.#entities.get(id));
+    for (const mob of actors) {
+      if (!mob || this.#entities.get(mob.id) !== mob) continue;
+      if (mob.state === 'downed') {
+        // Downing stops voluntary movement. A body that was falling still
+        // settles on real ground before it can become eligible for rescue.
+        if (this.#world.volume(mob.position, mob.species.body) === 'clear' &&
+            (mob.velocity[1] < 0 || !this.#world.grounded(mob.position, mob.species.body))) {
+          moveBody(this.#world, mob, NO_MOVEMENT, FIXED_STEP);
+        }
+        continue;
+      }
+      if (!awake.has(mob.state)) continue;
+      if (this.#world.volume(mob.position, mob.species.body) !== 'clear') {
+        this.transition(mob.id, 'dormant');
+        continue;
+      }
+      const command = controller?.(snapshot(mob), FIXED_STEP);
+      const direction = Array.isArray(command) ? command : command?.direction;
+      const heading = Array.isArray(direction) && direction.length === 2 &&
+        direction.every(Number.isFinite) ? direction : NO_MOVEMENT;
+      if (awake.has(mob.state) && this.#entities.get(mob.id) === mob) {
+        const moving = heading.some(Boolean) || (Number.isFinite(command?.vertical) && command.vertical !== 0);
+        const state = moving ? 'active' : 'idle';
+        if (state !== mob.state) this.transition(mob.id, state);
+        moveBody(this.#world, mob, heading, FIXED_STEP, Array.isArray(command) ? undefined : command);
+      }
+    }
+  }
+
+  // One real stock fixed physics step for a vetted selected set. Does not
+  // consume the shared combat/creature accumulator or advance other actors.
+  advanceSelectedFixedStep(controller, ids) {
+    if (this.#disposed || typeof controller !== 'function' || !Array.isArray(ids) ||
+        !ids.length || ids.length > 8 || new Set(ids).size !== ids.length ||
+        ids.some(id => typeof id !== 'string')) return false;
+    this.#stepActors(controller, ids);
+    return true;
+  }
+
   advance(seconds, controller, onlyId = null) {
     if (this.#disposed || !Number.isFinite(seconds) || seconds < 0) return 0;
     this.#time += Math.min(seconds, MAX_STEPS * FIXED_STEP);
     let steps = 0;
     while (steps < MAX_STEPS && this.#time + 1e-10 >= FIXED_STEP) {
       this.#time = Math.max(0, this.#time - FIXED_STEP);
-      // An event or controller may alter admission. Snapshot the bounded roster
-      // so entities created by a controller do not receive a same-tick step.
-      const actors = onlyId === null ? [...this.#entities.values()] :
-        (Array.isArray(onlyId) ? onlyId : [onlyId]).map(id => this.#entities.get(id));
-      for (const mob of actors) {
-        if (!mob || this.#entities.get(mob.id) !== mob) continue;
-        if (mob.state === 'downed') {
-          // Downing stops voluntary movement. A body that was falling still
-          // settles on real ground before it can become eligible for rescue.
-          if (this.#world.volume(mob.position, mob.species.body) === 'clear' &&
-              (mob.velocity[1] < 0 || !this.#world.grounded(mob.position, mob.species.body))) {
-            moveBody(this.#world, mob, NO_MOVEMENT, FIXED_STEP);
-          }
-          continue;
-        }
-        if (!awake.has(mob.state)) continue;
-        if (this.#world.volume(mob.position, mob.species.body) !== 'clear') {
-          this.transition(mob.id, 'dormant');
-          continue;
-        }
-        const command = controller?.(snapshot(mob), FIXED_STEP);
-        const direction = Array.isArray(command) ? command : command?.direction;
-        const heading = Array.isArray(direction) && direction.length === 2 &&
-          direction.every(Number.isFinite) ? direction : NO_MOVEMENT;
-        if (awake.has(mob.state) && this.#entities.get(mob.id) === mob) {
-          const moving = heading.some(Boolean) || (Number.isFinite(command?.vertical) && command.vertical !== 0);
-          const state = moving ? 'active' : 'idle';
-          if (state !== mob.state) this.transition(mob.id, state);
-          moveBody(this.#world, mob, heading, FIXED_STEP, Array.isArray(command) ? undefined : command);
-        }
-      }
+      this.#stepActors(controller, onlyId);
       steps++;
     }
     return steps;

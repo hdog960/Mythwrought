@@ -1,0 +1,2236 @@
+{
+  "schema": "mythwrought.private-normal-resident-clock-validation-v1",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-4:-6",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:blacksmith:temperate:small:1",
+    "sourceVersion": "5286d94566be0da942364102b5b42b937f212f347eda4baa52a080c06e3f8dd9",
+    "origin": [
+      -2691,
+      10,
+      -4302
+    ],
+    "turns": 0
+  },
+  "expected": [
+    "537faa8113a4ed7e57c83bebd74ba4f674959dcee0484c6d342343629f3954a3",
+    "a1319fdaa81b1f9d0df09ee722f09b84d1e0109feef4dbcf4c04ce2cb3d3d28f"
+  ],
+  "pairSha256": "31cfb4859a273413876a1cf26d1a9a16765309b466105e45951a8395afc7ec73",
+  "manifestSha256": "f6510210cd898d5803b585136422044d424b4684cab52e82616c2ce9e2a52228",
+  "release": "20261223-alpha-resident-clock-private-normal-338-a",
+  "normalGame": true,
+  "catalogUnchanged": true,
+  "officialAdmissions": 338,
+  "published": false,
+  "installed": true,
+  "errors": [],
+  "trades": [],
+  "cycles": [
+    {
+      "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "work-at-anvil",
+      "restored": false,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-ng0d2z-1",
+        "position": [
+          -2681.616138533216,
+          11.5,
+          -4291.499899333622
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    }
+  ],
+  "elapsed": {
+    "observedActor": 60211,
+    "firstActualCycle": 53232,
+    "complete": 67256
+  },
+  "browserDependency": {
+    "version": "1.58.2",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "718c91812946dcfbb4b724cfa0084ee3be205c571df09094f218bc4571f43c2b",
+    "executableSha256": "7f26a37051ac798bbe82b870f1eb7743634ae79902c635f30235c96451b203d4"
+  },
+  "actorSamples": [
+    {
+      "ms": 136,
+      "actor": {
+        "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -2684.5,
+            11.5,
+            -4296.73932444445
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:-4:-6",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Brookfield",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:-4:-6:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": -2680.5,
+        "z": -4290.5,
+        "feet": 11.500000518761109,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -2680.5,
+          "y": 11.500000518761109,
+          "z": -4290.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 3
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 37,
+        "simulationUpperSeconds": 1.0095999999523164,
+        "last": 18130.6,
+        "first": 17.200000047683716,
+        "visible": 37,
+        "elapsedMs": 18262.799999952316,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 1295,
+      "actor": {
+        "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -2684.5,
+            11.5,
+            -4294.940123197995
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:-4:-6",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Brookfield",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:-4:-6:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": -2680.5,
+        "z": -4290.5,
+        "feet": 11.500000518761109,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -2680.5,
+          "y": 11.500000518761109,
+          "z": -4290.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 6
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 45,
+        "simulationUpperSeconds": 1.234499999952314,
+        "last": 19114,
+        "first": 17.200000047683716,
+        "visible": 45,
+        "elapsedMs": 19541.799999952316,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 2781,
+      "actor": {
+        "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -2684.5,
+            11.5,
+            -4292.429338887142
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:-4:-6",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Brookfield",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:-4:-6:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": -2680.5,
+        "z": -4290.5,
+        "feet": 11.500000518761109,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -2680.5,
+          "y": 11.500000518761109,
+          "z": -4290.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 9
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 54,
+        "simulationUpperSeconds": 1.5128999999523114,
+        "last": 20530.6,
+        "first": 17.200000047683716,
+        "visible": 54,
+        "elapsedMs": 21027.600000023842,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 4158,
+      "actor": {
+        "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -2684.3779409661556,
+            11.5,
+            -4291.412288651311
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:-4:-6",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Brookfield",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:-4:-6:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": -2680.5,
+        "z": -4290.5,
+        "feet": 11.500000518761109,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -2680.5,
+          "y": 11.500000518761109,
+          "z": -4290.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 12
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 63,
+        "simulationUpperSeconds": 1.7726999999523139,
+        "last": 22047.3,
+        "first": 17.200000047683716,
+        "visible": 63,
+        "elapsedMs": 22377.399999976158,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 5274,
+      "actor": {
+        "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -2681.97366532703,
+            11.5,
+            -4291.499652747703
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:-4:-6",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Brookfield",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:-4:-6:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": -2680.5,
+        "z": -4290.5,
+        "feet": 11.500000518761109,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -2680.5,
+          "y": 11.500000518761109,
+          "z": -4290.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 14
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 71,
+        "simulationUpperSeconds": 1.9975999999523115,
+        "last": 23380.6,
+        "first": 17.200000047683716,
+        "visible": 71,
+        "elapsedMs": 23511.299999952316,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 6759,
+      "actor": {
+        "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -2681.61578579499,
+            11.5,
+            -4291.499915115418
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:-4:-6",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Brookfield",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:-4:-6:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": -2680.5,
+        "z": -4290.5,
+        "feet": 11.500000518761109,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -2680.5,
+          "y": 11.500000518761109,
+          "z": -4290.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 17
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 78,
+        "simulationUpperSeconds": 2.206099999952312,
+        "last": 24514,
+        "first": 17.200000047683716,
+        "visible": 78,
+        "elapsedMs": 25005.199999928474,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 8151,
+      "actor": {
+        "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -2681.61578579499,
+            11.5,
+            -4291.499915115418
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:-4:-6",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Brookfield",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:-4:-6:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": -2680.5,
+        "z": -4290.5,
+        "feet": 11.500000518761109,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -2680.5,
+          "y": 11.500000518761109,
+          "z": -4290.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 20
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 87,
+        "simulationUpperSeconds": 2.4660999999523097,
+        "last": 26014,
+        "first": 17.200000047683716,
+        "visible": 87,
+        "elapsedMs": 26352,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 9282,
+      "actor": {
+        "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -2681.61578579499,
+            11.5,
+            -4291.499915115418
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:-4:-6",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Brookfield",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:-4:-6:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": -2680.5,
+        "z": -4290.5,
+        "feet": 11.500000518761109,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -2680.5,
+          "y": 11.500000518761109,
+          "z": -4290.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 22
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 95,
+        "simulationUpperSeconds": 2.7078999999523097,
+        "last": 27364,
+        "first": 17.200000047683716,
+        "visible": 95,
+        "elapsedMs": 27489.399999976158,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 10717,
+      "actor": {
+        "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -2681.61578579499,
+            11.5,
+            -4291.499915115418
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:-4:-6",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Brookfield",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:-4:-6:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": -2680.5,
+        "z": -4290.5,
+        "feet": 11.500000518761109,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -2680.5,
+          "y": 11.500000518761109,
+          "z": -4290.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 102,
+        "simulationUpperSeconds": 2.916099999952311,
+        "last": 28480.6,
+        "first": 17.200000047683716,
+        "visible": 102,
+        "elapsedMs": 28963,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 11868,
+      "actor": {
+        "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -2683.9028110141076,
+            11.5,
+            -4291.499999568548
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:-4:-6",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Brookfield",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:-4:-6:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": -2680.5,
+        "z": -4290.5,
+        "feet": 11.500000518761109,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -2680.5,
+          "y": 11.500000518761109,
+          "z": -4290.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 111,
+        "simulationUpperSeconds": 3.212799999952313,
+        "last": 29947.3,
+        "first": 17.200000047683716,
+        "visible": 111,
+        "elapsedMs": 30111.600000023842,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 12997,
+      "actor": {
+        "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -2684.49704729202,
+            11.5,
+            -4291.276590047535
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:-4:-6",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Brookfield",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:-4:-6:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": -2680.5,
+        "z": -4290.5,
+        "feet": 11.500000518761109,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -2680.5,
+          "y": 11.500000518761109,
+          "z": -4290.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 118,
+        "simulationUpperSeconds": 3.4394999999523144,
+        "last": 31080.6,
+        "first": 17.200000047683716,
+        "visible": 118,
+        "elapsedMs": 31234.699999928474,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 14165,
+      "actor": {
+        "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -2684.499986484102,
+            11.5,
+            -4293.380415195976
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:-4:-6",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Brookfield",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:-4:-6:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": -2680.5,
+        "z": -4290.5,
+        "feet": 11.500000518761109,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -2680.5,
+          "y": 11.500000518761109,
+          "z": -4290.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 125,
+        "simulationUpperSeconds": 3.666199999952316,
+        "last": 32230.6,
+        "first": 17.200000047683716,
+        "visible": 125,
+        "elapsedMs": 32402.299999952316,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 15319,
+      "actor": {
+        "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -2684.4999999106144,
+            11.5,
+            -4295.415422421427
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:-4:-6",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Brookfield",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:-4:-6:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": -2680.5,
+        "z": -4290.5,
+        "feet": 11.500000518761109,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -2680.5,
+          "y": 11.500000518761109,
+          "z": -4290.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 132,
+        "simulationUpperSeconds": 3.8928999999523137,
+        "last": 33397.3,
+        "first": 17.200000047683716,
+        "visible": 132,
+        "elapsedMs": 33556.699999928474,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 16694,
+      "actor": {
+        "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -2684.4999999993006,
+            11.5,
+            -4297.529357216784
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:-4:-6",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Brookfield",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:-4:-6:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": -2680.5,
+        "z": -4290.5,
+        "feet": 11.500000518761109,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -2680.5,
+          "y": 11.500000518761109,
+          "z": -4290.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 139,
+        "simulationUpperSeconds": 4.11949999995232,
+        "last": 34563.9,
+        "first": 17.200000047683716,
+        "visible": 139,
+        "elapsedMs": 34734.299999952316,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 17787,
+      "actor": {
+        "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -2684.49999999994,
+            11.5,
+            -4298.416688221779
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:-4:-6",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Brookfield",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:-4:-6:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": -2680.5,
+        "z": -4290.5,
+        "feet": 11.500000518761109,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -2680.5,
+          "y": 11.500000518761109,
+          "z": -4290.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 146,
+        "simulationUpperSeconds": 4.346199999952326,
+        "last": 35714,
+        "first": 17.200000047683716,
+        "visible": 146,
+        "elapsedMs": 36011.5,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 18939,
+      "actor": {
+        "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -2684.49999999994,
+            11.5,
+            -4298.416688221779
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:-4:-6",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Brookfield",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:-4:-6:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": -2680.5,
+        "z": -4290.5,
+        "feet": 11.500000518761109,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -2680.5,
+          "y": 11.500000518761109,
+          "z": -4290.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 153,
+        "simulationUpperSeconds": 4.572899999952324,
+        "last": 36880.7,
+        "first": 17.200000047683716,
+        "visible": 153,
+        "elapsedMs": 37164.10000002384,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 20118,
+      "actor": {
+        "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -2684.49999999994,
+            11.5,
+            -4298.416688221779
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:-4:-6",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Brookfield",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:-4:-6:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": -2680.5,
+        "z": -4290.5,
+        "feet": 11.500000518761109,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -2680.5,
+          "y": 11.500000518761109,
+          "z": -4290.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 161,
+        "simulationUpperSeconds": 4.834599999952323,
+        "last": 38197.3,
+        "first": 17.200000047683716,
+        "visible": 161,
+        "elapsedMs": 38351.60000002384,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 21393,
+      "actor": {
+        "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-forge-stock",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -2684.49999999994,
+            11.5,
+            -4298.416688221779
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:-4:-6",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Brookfield",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:-4:-6:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": -2680.5,
+        "z": -4290.5,
+        "feet": 11.500000518761109,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -2680.5,
+          "y": 11.500000518761109,
+          "z": -4290.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 168,
+        "simulationUpperSeconds": 5.061299999952321,
+        "last": 39330.7,
+        "first": 17.200000047683716,
+        "visible": 168,
+        "elapsedMs": 39623.60000002384,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 22532,
+      "actor": {
+        "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -2684.499999999996,
+            11.5,
+            -4297.402858835858
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:-4:-6",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Brookfield",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:-4:-6:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": -2680.5,
+        "z": -4290.5,
+        "feet": 11.500000518761109,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -2680.5,
+          "y": 11.500000518761109,
+          "z": -4290.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 176,
+        "simulationUpperSeconds": 5.322999999952319,
+        "last": 40630.6,
+        "first": 17.200000047683716,
+        "visible": 176,
+        "elapsedMs": 40771.699999928474,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 23674,
+      "actor": {
+        "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -2684.4999999999995,
+            11.5,
+            -4295.348736443719
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:-4:-6",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Brookfield",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:-4:-6:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": -2680.5,
+        "z": -4290.5,
+        "feet": 11.500000518761109,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -2680.5,
+          "y": 11.500000518761109,
+          "z": -4290.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 183,
+        "simulationUpperSeconds": 5.549599999952319,
+        "last": 41747.3,
+        "first": 17.200000047683716,
+        "visible": 183,
+        "elapsedMs": 41898.89999997616,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 24759,
+      "actor": {
+        "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -2684.4999999999995,
+            11.5,
+            -4293.663677275943
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:-4:-6",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Brookfield",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:-4:-6:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": -2680.5,
+        "z": -4290.5,
+        "feet": 11.500000518761109,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -2680.5,
+          "y": 11.500000518761109,
+          "z": -4290.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 189,
+        "simulationUpperSeconds": 5.757899999952315,
+        "last": 42713.9,
+        "first": 17.200000047683716,
+        "visible": 189,
+        "elapsedMs": 42976.39999997616,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 25946,
+      "actor": {
+        "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -2684.4999999999995,
+            11.5,
+            -4291.2519531738
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:-4:-6",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Brookfield",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:-4:-6:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": -2680.5,
+        "z": -4290.5,
+        "feet": 11.500000518761109,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -2680.5,
+          "y": 11.500000518761109,
+          "z": -4290.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 197,
+        "simulationUpperSeconds": 6.019599999952313,
+        "last": 44013.9,
+        "first": 17.200000047683716,
+        "visible": 197,
+        "elapsedMs": 44168.5,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 27058,
+      "actor": {
+        "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -2683.8907797201787,
+            11.5,
+            -4291.454514413127
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:-4:-6",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Brookfield",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:-4:-6:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": -2680.5,
+        "z": -4290.5,
+        "feet": 11.500000518761109,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -2680.5,
+          "y": 11.500000518761109,
+          "z": -4290.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 204,
+        "simulationUpperSeconds": 6.246199999952313,
+        "last": 45147.3,
+        "first": 17.200000047683716,
+        "visible": 204,
+        "elapsedMs": 45295.699999928474,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 28400,
+      "actor": {
+        "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -2681.9128407410044,
+            11.5,
+            -4291.499642158544
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:-4:-6",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Brookfield",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:-4:-6:blacksmith"
+        ],
+        "tradeAvailable": false
+      },
+      "pose": {
+        "x": -2680.5,
+        "z": -4290.5,
+        "feet": 11.500000518761109,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -2680.5,
+          "y": 11.500000518761109,
+          "z": -4290.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 211,
+        "simulationUpperSeconds": 6.472999999952316,
+        "last": 46264,
+        "first": 17.200000047683716,
+        "visible": 211,
+        "elapsedMs": 46564.199999928474,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    },
+    {
+      "ms": 29514,
+      "actor": {
+        "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -2681.616138533216,
+            11.5,
+            -4291.499899333622
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1417612859:-4:-6",
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Brookfield",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1417612859:-4:-6:blacksmith"
+        ],
+        "tradeAvailable": true
+      },
+      "pose": {
+        "x": -2680.5,
+        "z": -4290.5,
+        "feet": 11.500000518761109,
+        "yaw": 3.141592653589793,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -2680.5,
+          "y": 11.500000518761109,
+          "z": -4290.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1417612859#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 25
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 218,
+        "simulationUpperSeconds": 6.699699999952315,
+        "last": 47530.6,
+        "first": 17.200000047683716,
+        "visible": 218,
+        "elapsedMs": 47701.299999952316,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    }
+  ],
+  "launches": [
+    {
+      "label": "warm",
+      "startedMs": 1798041074526,
+      "url": "http://127.0.0.1:56107/?alpha-preview",
+      "serviceWorker": true,
+      "closedMs": 1798041141759
+    }
+  ],
+  "commerceStatuses": [],
+  "initial": {
+    "receiptSources": [
+      "civ:placement",
+      "civ:road"
+    ],
+    "merchant": null,
+    "actor": {
+      "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-anvil",
+      "restored": false,
+      "completedCycles": 0
+    }
+  },
+  "firstActualCycle": {
+    "actor": {
+      "id": "civ:surface-v1:1417612859:-4:-6:blacksmith",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-anvil",
+      "restored": false,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-ng0d2z-1",
+        "position": [
+          -2684.499999999996,
+          11.5,
+          -4297.402858835858
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "venue": {
+      "site": {
+        "site": "civ:surface-v1:1417612859:-4:-6",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Brookfield",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:1417612859:-4:-6:blacksmith"
+      ],
+      "tradeAvailable": false
+    },
+    "pose": {
+      "x": -2680.5,
+      "z": -4290.5,
+      "feet": 11.500000518761109,
+      "yaw": 3.141592653589793,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "flight": {
+      "creativeEnabled": false,
+      "active": false,
+      "profile": "off",
+      "position": {
+        "x": -2680.5,
+        "y": 11.500000518761109,
+        "z": -4290.5
+      },
+      "blocked": false,
+      "reason": "off",
+      "controlsPaused": true,
+      "heldKeys": [],
+      "token": "1417612859#0",
+      "pendingPlans": 0,
+      "minY": -210,
+      "maxY": 255.22,
+      "bodyClear": true,
+      "resident": true,
+      "residentChunks": 25
+    },
+    "health": 100,
+    "visibility": "visible",
+    "frame": {
+      "frames": 176,
+      "simulationUpperSeconds": 5.322999999952319,
+      "last": 40630.6,
+      "first": 17.200000047683716,
+      "visible": 176,
+      "elapsedMs": 40771.699999928474,
+      "viewport": [
+        356,
+        305
+      ],
+      "preset": "balanced"
+    },
+    "loopMs": 22534
+  },
+  "matchedClock": {
+    "priorReportSha256": "f7cc2a091d3f8a2856cac4a0ecc4e9fcf1227d0b2ce9baae44ce743bb615a37e",
+    "sameScope": true,
+    "old": {
+      "loopMs": 94776,
+      "applicationWallMs": 104842.10000002384,
+      "baseClampSeconds": 23.54850000009551,
+      "rafFrames": 749,
+      "fps": 7.144076663857645,
+      "surface": [
+        356,
+        305
+      ],
+      "grounded": true,
+      "cycles": 1,
+      "health": 100
+    },
+    "patched": {
+      "loopMs": 22534,
+      "applicationWallMs": 40771.699999928474,
+      "baseClampSeconds": 5.322999999952319,
+      "rafFrames": 176,
+      "fps": 4.31671968547568,
+      "surface": [
+        356,
+        305
+      ],
+      "grounded": true,
+      "cycles": 1,
+      "health": 100
+    },
+    "nativeMovementTicks": [
+      386,
+      388
+    ],
+    "ordinaryOnly": true,
+    "clockUsesActualRAF": true,
+    "noInjectedTime": true
+  },
+  "resultStatus": "low-frame-observed",
+  "actualRealDelivery": {
+    "stock": 2,
+    "restock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r3:blacksmith:temperate:small:1",
+        "itemId": "artifice:material:flint-flake",
+        "cycle": 1,
+        "quantity": 2,
+        "recipeId": "artifice:recipe:flint-flake",
+        "consumed": [
+          {
+            "itemId": "artifice:material:flint-shard",
+            "quantity": 1
+          }
+        ]
+      }
+    ]
+  },
+  "saved": {
+    "ledgerSha256": "8ff4c11f9fa05d4cc07700a3096361fc39b4441b699c9aa837bda6718811d4bb",
+    "workdaySha256": "9b8a7388974e616c76e090d8b026f05dae2a02739702ee0273f529a673102ac5",
+    "cycle": 1
+  },
+  "verified": true,
+  "originClosed": "ECONNREFUSED"
+}
