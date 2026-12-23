@@ -161,3 +161,19 @@ test('a generated air cave remains protected even for an excavatable stone neigh
   assert.equal(shell.ok, false);
   assert.equal(shell.reason, 'generated-cave');
 });
+
+test('Prestige may fill genuine air beside a cave-generated stone above the legacy surface, never the stone itself', async()=>{
+ const {inspectPrestigeOrdinaryCaveFill,inspectPrestigeOrdinaryCaveAdjacentCut}=await import('../src/civilization/terrain-preparation-protection.mjs');
+ const seed=1417612859,world=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,'mythwrought-world-ascension-v120'))),bank=new Map();
+ mountSettlementConstruction(world,{getItem:k=>bank.get(k)??null,setItem:(k,v)=>bank.set(k,v),removeItem:k=>bank.delete(k)},{includePack3:true,allowCompactPack1:true});
+ const air=[-10976,6,8718],stone=[-10975,6,8718],base=world.base,district=base.liveDistrictAt(stone[0],stone[2]);
+ assert.equal(world.get(...air),BLOCK.AIR);assert.equal(world.get(...stone),BLOCK.STONE);
+ assert.equal(baseBlock(...stone,seed),BLOCK.AIR);assert.equal(district.caveMaterialAt(...stone,BLOCK.AIR),BLOCK.STONE);
+ assert.ok(stone[1]>terrainHeight(stone[0],stone[2],seed));
+ assert.equal(inspectTerrainPreparationCell(world,air,'fill').ok,false);
+ assert.deepEqual(inspectPrestigeOrdinaryCaveFill(world,air),{ok:true,material:BLOCK.AIR});
+ assert.equal(inspectPrestigeOrdinaryCaveFill(world,air,{reservedAt:(...p)=>same(p,stone)}).ok,false);
+ assert.equal(inspectPrestigeOrdinaryCaveFill(world,stone).ok,false);
+ assert.equal(inspectPrestigeOrdinaryCaveAdjacentCut(world,stone).ok,false);
+ assert.equal(world.get(...air),BLOCK.AIR);assert.equal(world.get(...stone),BLOCK.STONE);
+});

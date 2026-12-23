@@ -118,10 +118,11 @@ function legacySourceAt(base, [x, y, z], action, allowOrdinaryCaveFill = false, 
     if(allowOrdinaryCaveFill&&(['fill','cut'].includes(action))&&(generated===BLOCK.AIR||isOrdinarySolid(generated))&&(isOrdinarySolid(legacy)||legacy===BLOCK.ORE)&&Array.isArray(district.caves)&&district.caveMaterialAt?.(x,y,z,legacy)===generated)return null;
     // A real v120 cave generator can form its Stone floor over legacy AIR.
     // Never grant a cut or write to that floor: the caller provides this flag
-    // only for untouched side/below neighbors of a natural AIR fill target.
+    // only for untouched side/below neighbors of a natural AIR fill target. Exact cave
+    // source can rise above the legacy surface; legacy height is not ownership.
     if(naturalCaveStoneNeighbor&&action==='fill'&&allowOrdinaryCaveFill&&
       base.generationProfile?.generator==='mythwrought-world-ascension-v120'&&legacy===BLOCK.AIR&&
-      generated===BLOCK.STONE&&y>=LEGACY_WORLD_MIN_Y+2&&y<terrainHeight(x,z,base.seed)-2&&
+      generated===BLOCK.STONE&&y>=LEGACY_WORLD_MIN_Y+2&&
       Array.isArray(district.caves)&&district.caveMaterialAt?.(x,y,z,legacy)===BLOCK.STONE)return null;
     return 'district-feature';
   }
