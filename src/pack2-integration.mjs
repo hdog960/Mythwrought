@@ -108,6 +108,18 @@ export function pack2BodyIntersects(id,state,cell,player){
     feet+height>cell[1]+b[1]+e&&feet<cell[1]+b[4]-e&&
     z+radius>cell[2]+b[2]+e&&z-radius<cell[2]+b[5]-e);
 }
+/** A folding livestock panel is a real Pack2 owner; a matching vertical mate
+ * toggles atomically, while ambiguous or mismatched stacked states fail closed. */
+export function pack2FoldingDoorPair(at,state,readState){
+ if(state?.id!==67||state.variant!=='folding-livestock')return null;
+ if(!Array.isArray(at)||at.length!==3||!at.every(Number.isSafeInteger)||typeof readState!=='function')throw Error('Invalid folding door position');
+ const [x,y,z]=at,near=[-1,1].map(n=>({cell:[x,y+n,z],state:readState(x,y+n,z)})).filter(r=>r.state?.id===67&&r.state.variant==='folding-livestock');
+ if(!near.length)return{ok:true,cells:[at]};
+ if(near.length!==1||near[0].state.rotation!==state.rotation||near[0].state.open!==state.open)return{ok:false,reason:'Ambiguous or mismatched folding door pair'};
+ const [other]=near,far=y+2*(other.cell[1]-y),extra=readState(x,far,z);
+ if(extra?.id===67&&extra.variant==='folding-livestock')return{ok:false,reason:'Ambiguous folding door stack'};
+ return{ok:true,cells:[at,other.cell]};
+}
 export function pack2CycleState(id,state,action){
   const current=pack2NormalizeState(id,state),spec=pack2Spec(id);
   if(action==='rotate'){

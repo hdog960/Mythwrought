@@ -1,0 +1,52 @@
+{
+  "base": "ca9ad7d00081864eb95ed57f7f8fbb1e95a3dc75",
+  "runtime": [
+    {
+      "path": "src/block-packs/pack-2/joinery.mjs",
+      "base": "47d3485ddd7b3ab25e440aee4af9c574f6d82dacadb7eeba9e290a44e2b7edf4",
+      "successor": "b695c5f72f38ae90d3d899d49e11bb7b76732346d348aa54e7595201bf5d2c05"
+    },
+    {
+      "path": "src/block-packs/pack-2/manifest.json",
+      "base": "31b087b309e9426444db3569f8b1e9e8753336569ee03c7da7e3b0cce48778e8",
+      "successor": "4d0f228d77cb2f4d633dfa30ef481c983a188f74adc48e1b5e155a0381b87a12"
+    },
+    {
+      "path": "src/civilization/hearth-materializer.mjs",
+      "base": "17ce09d81900abec5f40c17bf75816531738fc30276c051bff94475320518835",
+      "successor": "f73b8843a2fe09d7868a59a8afec302cae6b8177c460044bc43ef90597ef8a90"
+    },
+    {
+      "path": "src/main.mjs",
+      "base": "2690115cbd559b6eab222220377a890aa6c153abd36b36a12eff906d0152c2c3",
+      "successor": "e0202222423fdbd69b6a54345e87923b0fd827a188d3d0a2ede6c8f14e5d50d3"
+    },
+    {
+      "path": "src/pack2-integration.mjs",
+      "base": "056508706caf242e05d95881ffa448e8f874cea7c517165330409f8f0938741c",
+      "successor": "37ae42d1256e96e9f14930a62b37fad460559c650a4bdecaa0962e9d97440e36"
+    },
+    {
+      "path": "src/mobs/navigation.mjs",
+      "base": "a327b5e82c99192cd07c644a0ffcdb0db1edc16252076e4ea915e69acf210617",
+      "successor": "949ef3734248d562e2bf866ff19b31bc37f2375b218b23c60d5d74bec8803d8f"
+    }
+  ],
+  "tests": [
+    {
+      "path": "tests/block-packs/pack-2/acceptance.test.mjs",
+      "base": "03e32b132a7808fbf812fa05ba2acf7cdf88c9694070443a6f0d7f9b7020ea89",
+      "successor": "46bb8e49b7185d6f6003afddf61acdca949cdae73adf28e61f9fd2f590112f40"
+    },
+    {
+      "path": "tests/folding-livestock-door.test.mjs",
+      "base": null,
+      "successor": "6afa228dcbb3fc9e576e51a1230780f5d0148855d38960fdb5aad6cf7660d6b2"
+    },
+    {
+      "path": "tests/mob-narrow-door-navigation.test.mjs",
+      "base": null,
+      "successor": "78c6c2fab27311cc3d1e54e6360353b8d3350e34afea0341c229c536d8e4444c"
+    }
+  ]
+}

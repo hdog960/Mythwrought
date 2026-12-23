@@ -1,0 +1,1791 @@
+{
+  "schema": "mythwrought.installed-regional-stable-controlled-receipt.v1",
+  "animalOrigin": "stock-controlled-acceptance-fixture-not-natural",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:2:9",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:stable:desert:medium:001",
+    "sourceVersion": "586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d",
+    "origin": [
+      1884,
+      9,
+      7270
+    ],
+    "turns": 1
+  },
+  "pairSha256": "773a2de015c52758e8aa47ee92f31a35bf46424ff44cfbcd4f15364c966723b9",
+  "animalPlanSha256": "857bddfb6df43ca485758a91845f90d2f06f5ee4020a132021a869a8c16f3848",
+  "manifestSha256": "688ccd7e4e0ae7d7e130183d40030dea455a185d5e926c930251def7dc6142a5",
+  "release": "20261223-alpha-ochreshade-folding-narrow-navigation-candidate-dot",
+  "expected": [
+    "5fe0d5203122ab6700cbfff076aa3bd7a7ebb46b28ddd4f88d04158b314d3815",
+    "f2e9058ecf45eeefd686d535fb48bbe6a2ecae08ee270cc15b10155ee8de7ddc"
+  ],
+  "browserDependency": {
+    "version": "1.58.2",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "718c91812946dcfbb4b724cfa0084ee3be205c571df09094f218bc4571f43c2b",
+    "executableSha256": "7f26a37051ac798bbe82b870f1eb7743634ae79902c635f30235c96451b203d4"
+  },
+  "errors": [],
+  "elapsed": {
+    "actualNormalMigration": 8091,
+    "sheltered": 122450,
+    "saved": 124376,
+    "cold": 136729
+  },
+  "installed": true,
+  "priorResumeReportSha256": "1a795791ee53920920e068cbc13ca1c34fadc01d9837f617b11a2e99bce9582a",
+  "priorCommandFailureSha256": "e227c92634cbf1e1003913f2610cb9ac36b16c04299a5d56d996610fdf660c4d",
+  "oldNarrowStallReportSha256": "ca21512bf5ecb98322218e2e98f828bce256f63640b43e72dbf44c06df6a620f",
+  "priorIncompleteInstallSha256": "257baea8459784a02c6fd2d93cacd63ee32cd0df94f4313be2c8f1f2ca7d396b",
+  "migrationBasis": {
+    "oldManifestPin": "ef065810c7e06128d900224c4f925515ea946990d8b41024b78a1b20a4d25bbb",
+    "newManifestPin": "688ccd7e4e0ae7d7e130183d40030dea455a185d5e926c930251def7dc6142a5",
+    "officialBase": "3bebe80a8073632309502b513078ccfa15fe11ba",
+    "oldRelease": "20261223-alpha-ochreshade-folding-livestock-candidate-dot",
+    "newRelease": "20261223-alpha-ochreshade-folding-narrow-navigation-candidate-dot",
+    "changed": [
+      "./src/veilreach/nearby-terrain.mjs",
+      "./src/age-of-integration/private-temple-discovery.mjs",
+      "./src/civilization/settlement-materializer.mjs",
+      "./src/civilization/ordinary-desert-village.mjs",
+      "./src/civilization/ordinary-sunveil-sanctuary.mjs",
+      "./src/civilization/sunveil-sanctuary-source-receiving.mjs",
+      "./src/civilization/alpha-building-scope.mjs",
+      "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+      "./assets/civilization/ordinary-desert-production/services/5ca9737558377becb8c85707abf2926ac3b97c8d7fb96636878d78052391cfa0.json.gz",
+      "./assets/civilization/ordinary-desert-production/catalog.json.gz",
+      "./assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+      "./src/civilization/grounded-service-visit.mjs",
+      "./src/civilization/trade-materializer.mjs",
+      "./src/mobs/navigation.mjs",
+      "./",
+      "./index.html",
+      "./src/app-update.mjs",
+      "./src/main.mjs",
+      "./src/pack5-integration/construction-layer.mjs",
+      "./src/world-height-budget.mjs",
+      "./src/pack5-integration/exact-brick-roof-plan.mjs",
+      "./src/pack5-integration/exact-brick-roof-gpu.mjs",
+      "./src/pack5-integration/upper-sections.mjs",
+      "./sw-m5.js",
+      "./sw-nonblock-stage.js"
+    ],
+    "oldReport": "ca21512bf5ecb98322218e2e98f828bce256f63640b43e72dbf44c06df6a620f",
+    "oldActualWaypoint": {
+      "i": 2,
+      "target": [
+        1906.5,
+        10,
+        7289.5
+      ],
+      "pre": [
+        1908.2848075787203,
+        10,
+        7288.750415345255
+      ],
+      "actual": [
+        1907.854546291089,
+        10,
+        7288.931116762363
+      ],
+      "grounded": true,
+      "monitor": {
+        "state": "arrived",
+        "distance": 1.4691575112178037,
+        "samples": 4,
+        "elapsed": 1133.1539000000012
+      }
+    }
+  },
+  "priorActualWaypoints": [
+    {
+      "i": 0,
+      "target": [
+        1910.5,
+        10,
+        7291.5
+      ],
+      "pre": [
+        1912.8200000000015,
+        10,
+        7291.5
+      ],
+      "actual": [
+        1912.0733333333355,
+        10,
+        7291.5
+      ],
+      "grounded": true
+    },
+    {
+      "i": 1,
+      "target": [
+        1910.5,
+        10,
+        7289.5
+      ],
+      "pre": [
+        1911.9800000000023,
+        10,
+        7291.5
+      ],
+      "actual": [
+        1911.4248131949525,
+        10,
+        7290.749747560749
+      ],
+      "grounded": true
+    }
+  ],
+  "priorActualFullExteriorCrossing": {
+    "threshold": [
+      1913,
+      10,
+      7291
+    ],
+    "from": [
+      1912.8200000000015,
+      10,
+      7291.5
+    ],
+    "to": [
+      1912.0733333333355,
+      10,
+      7291.5
+    ],
+    "grounded": true
+  },
+  "originalFailedReportSha256": "2c81fc121aaa78231ac368fe26ce9ed0848d499c9a843a163b3eacd1071ae430",
+  "priorDoorCycles": [
+    {
+      "id": "r1:stable:desert:medium:001#portal:21,1,1",
+      "closed": [
+        [
+          1913,
+          10,
+          7291,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ],
+        [
+          1913,
+          11,
+          7291,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ]
+      ],
+      "opened": [
+        [
+          1913,
+          10,
+          7291,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ],
+        [
+          1913,
+          11,
+          7291,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ]
+      ]
+    },
+    {
+      "id": "r1:stable:desert:medium:001#portal:17,1,8",
+      "closed": [
+        [
+          1906,
+          10,
+          7287,
+          67,
+          {
+            "id": 67,
+            "rotation": 2,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ],
+        [
+          1906,
+          11,
+          7287,
+          67,
+          {
+            "id": 67,
+            "rotation": 2,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ]
+      ],
+      "opened": [
+        [
+          1906,
+          10,
+          7287,
+          67,
+          {
+            "id": 67,
+            "rotation": 2,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ],
+        [
+          1906,
+          11,
+          7287,
+          67,
+          {
+            "id": 67,
+            "rotation": 2,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ]
+      ]
+    },
+    {
+      "id": "r1:stable:desert:medium:001#portal:5,1,14",
+      "closed": [
+        [
+          1900,
+          10,
+          7275,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ],
+        [
+          1900,
+          11,
+          7275,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ]
+      ],
+      "opened": [
+        [
+          1900,
+          10,
+          7275,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ],
+        [
+          1900,
+          11,
+          7275,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ]
+      ]
+    },
+    {
+      "id": "r1:stable:desert:medium:001#portal:13,1,14",
+      "closed": [
+        [
+          1900,
+          10,
+          7283,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ],
+        [
+          1900,
+          11,
+          7283,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": false
+          }
+        ]
+      ],
+      "opened": [
+        [
+          1900,
+          10,
+          7283,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ],
+        [
+          1900,
+          11,
+          7283,
+          67,
+          {
+            "id": 67,
+            "rotation": 1,
+            "variant": "folding-livestock",
+            "open": true
+          }
+        ]
+      ]
+    }
+  ],
+  "priorBodyClosureRefusal": {
+    "entity": "mob-ng0d2z-4",
+    "position": [
+      1913.5,
+      10,
+      7291.5
+    ],
+    "actual": "Cannot close a livestock door through an animal"
+  },
+  "priorWarmVisual": {
+    "schema": "mythwrought.stable-installed-warm-renderer.v1",
+    "initialization": "same-warm-installed-profile-native-proven-ground-camera",
+    "ownerCoverage": {
+      "keys": [
+        "117,454",
+        "117,455",
+        "118,454",
+        "118,455",
+        "118,456",
+        "118,457",
+        "119,454",
+        "119,455",
+        "119,456",
+        "119,457"
+      ],
+      "hits": [
+        {
+          "key": "117,454",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        },
+        {
+          "key": "117,455",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        },
+        {
+          "key": "118,454",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        },
+        {
+          "key": "118,455",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        },
+        {
+          "key": "118,456",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        },
+        {
+          "key": "118,457",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        },
+        {
+          "key": "119,454",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        },
+        {
+          "key": "119,455",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        },
+        {
+          "key": "119,456",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        },
+        {
+          "key": "119,457",
+          "frame": 82,
+          "count": 4,
+          "x": 1917.5,
+          "feet": 8.000996249999998,
+          "z": 7291.5
+        }
+      ]
+    },
+    "visuals": {
+      "front": {
+        "sha256": "f8421746cd0a200c2a202630b7286514eb3b1b0f9a681dd383a0d563441854b9",
+        "frame": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "117,454",
+            "117,455",
+            "118,454",
+            "118,455",
+            "118,456",
+            "118,457",
+            "119,454",
+            "119,455",
+            "119,456",
+            "119,457"
+          ],
+          "offscreen": [],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 1.1102230246251565e-16
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 72,
+          "pose": {
+            "x": 1917.5,
+            "z": 7291.5,
+            "feet": 8.000996249999998,
+            "onGround": true,
+            "creative": false
+          }
+        }
+      },
+      "inside": {
+        "sha256": "58f66416fc0c4b2440eb5d211ea4eff65c7ea6a8ce9e93109706903292dab293",
+        "frame": {
+          "ready": true,
+          "reason": "capture-for-review",
+          "expected": [
+            "118,454",
+            "118,455",
+            "118,456",
+            "119,454",
+            "119,455",
+            "119,456"
+          ],
+          "offscreen": [
+            "117,454",
+            "117,455",
+            "118,457",
+            "119,457"
+          ],
+          "ineligible": [],
+          "missing": [],
+          "pending": [],
+          "notDrawn": [],
+          "aimError": {
+            "yaw": 0,
+            "pitch": 0.002981444020840038
+          },
+          "legal": true,
+          "aimed": true,
+          "fresh": true,
+          "healthy": true,
+          "frame": 86,
+          "pose": {
+            "x": 1897.5,
+            "z": 7275.5,
+            "feet": 10.000996249999998,
+            "onGround": true,
+            "creative": false
+          }
+        }
+      }
+    },
+    "viewpoints": [
+      [
+        1917.5,
+        8,
+        7291.5
+      ],
+      [
+        1897.5,
+        10,
+        7275.5
+      ]
+    ],
+    "ok": true
+  },
+  "priorExteriorCrossing": {
+    "threshold": [
+      1913,
+      10,
+      7291
+    ],
+    "from": [
+      1914.5,
+      10,
+      7291.5
+    ],
+    "to": [
+      1912.9133333333348,
+      10,
+      7291.5
+    ],
+    "grounded": true
+  },
+  "installedPair": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "5fe0d5203122ab6700cbfff076aa3bd7a7ebb46b28ddd4f88d04158b314d3815",
+      "f2e9058ecf45eeefd686d535fb48bbe6a2ecae08ee270cc15b10155ee8de7ddc"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "0d57ddfcb4ff02134a956ff11bcfd17fc501d41e83eb019cf0ef48675a6c0700",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "1d3efecf087530fda9a7562b20193af1a3705ebf29068404fcf076720aa85b5c",
+      "manual14": "a47c839c9f9a4e57b76b8e44f451f95d882c053024f9158b1ecaf42308846964",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "resumedCustody": {
+    "schema": "mythwrought.retained-profile-continuation.v1",
+    "originalReportSha256": "2c81fc121aaa78231ac368fe26ce9ed0848d499c9a843a163b3eacd1071ae430",
+    "priorResumeReportSha256": "1a795791ee53920920e068cbc13ca1c34fadc01d9837f617b11a2e99bce9582a",
+    "priorCommandFailureSha256": "e227c92634cbf1e1003913f2610cb9ac36b16c04299a5d56d996610fdf660c4d",
+    "oldNarrowStallReportSha256": "ca21512bf5ecb98322218e2e98f828bce256f63640b43e72dbf44c06df6a620f",
+    "priorIncompleteInstallSha256": "257baea8459784a02c6fd2d93cacd63ee32cd0df94f4313be2c8f1f2ca7d396b",
+    "priorHistory": {
+      "sha256": "3d7f58eb075f10b9a6e2b30d2ef5c6816f49c0357804e639ec68426333a7ced7",
+      "rows": [
+        {
+          "id": 1,
+          "url": "http://127.0.0.1:64599/preboot",
+          "visit_time": "13442516192210217"
+        },
+        {
+          "id": 2,
+          "url": "http://127.0.0.1:64599/?alpha-preview",
+          "visit_time": "13442516200038084"
+        },
+        {
+          "id": 3,
+          "url": "http://127.0.0.1:64599/?alpha-preview",
+          "visit_time": "13442516977029909"
+        },
+        {
+          "id": 4,
+          "url": "http://127.0.0.1:64599/?alpha-preview",
+          "visit_time": "13442517128259297"
+        },
+        {
+          "id": 5,
+          "url": "http://127.0.0.1:64599/?alpha-preview",
+          "visit_time": "13442517309364339"
+        },
+        {
+          "id": 6,
+          "url": "http://127.0.0.1:64599/preboot",
+          "visit_time": "13442517720756817"
+        }
+      ]
+    },
+    "priorSessions": [
+      {
+        "name": "Session_13442517311671193",
+        "bytes": 13395,
+        "sha256": "d727fd832593c6373e4dd0a5b7dd0567ae56851e7ff2551e713c961421e97334",
+        "createdMs": 1798043711671.2837,
+        "modifiedMs": 1798043719465.1206,
+        "visits": [
+          "http://127.0.0.1:64599/?alpha-preview"
+        ]
+      },
+      {
+        "name": "Session_13442517722925473",
+        "bytes": 2944,
+        "sha256": "2812b49a7625d077dbe76423de210461c3f6fd30dce5c67101524ddca48fd0e6",
+        "createdMs": 1798044122924.7654,
+        "modifiedMs": 1798044122926.0293,
+        "visits": [
+          "http://127.0.0.1:64599/preboot"
+        ]
+      }
+    ],
+    "priorRosterLogSha256": "00e2023eea9423c464744ad990d2bdce9d9988390429a43466f92e2b119073c9",
+    "launches": [
+      {
+        "phase": "resume",
+        "startedMs": 1798044288684,
+        "requests": [
+          {
+            "requestId": "BF48F28D332340CCFE84F96B13FF7F9F",
+            "url": "http://127.0.0.1:64599/preboot",
+            "ms": 1798044288695
+          },
+          {
+            "requestId": "AC1CCA730723DCC0C72C232D533D1EB6",
+            "url": "http://127.0.0.1:64599/?alpha-preview",
+            "ms": 1798044295946
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "BF48F28D332340CCFE84F96B13FF7F9F",
+            "url": "http://127.0.0.1:64599/preboot",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798044288708
+          },
+          {
+            "requestId": "AC1CCA730723DCC0C72C232D533D1EB6",
+            "url": "http://127.0.0.1:64599/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798044295948
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:64599/preboot",
+            "ms": 1798044288710
+          },
+          {
+            "url": "http://127.0.0.1:64599/?alpha-preview",
+            "ms": 1798044295952
+          }
+        ],
+        "coreCacheHashes": {
+          "./index.html": "325c444227d2bb32d271c7851bd000365af619e379de9d6284cc57858e656684",
+          "./src/main.mjs": "e0202222423fdbd69b6a54345e87923b0fd827a188d3d0a2ede6c8f14e5d50d3",
+          "./src/mobs/live-game.mjs": "b1b74f42ead8b4b629714ded598d966e5483105f30c8d3d8f7e36a07a10230ad",
+          "./src/mobs/navigation.mjs": "949ef3734248d562e2bf866ff19b31bc37f2375b218b23c60d5d74bec8803d8f",
+          "./src/pack2-integration.mjs": "37ae42d1256e96e9f14930a62b37fad460559c650a4bdecaa0962e9d97440e36",
+          "./src/block-packs/pack-2/joinery.mjs": "b695c5f72f38ae90d3d899d49e11bb7b76732346d348aa54e7595201bf5d2c05",
+          "./src/civilization/original-stable-shelters.mjs": "ec81f00c4697df8e1c0aa32e6b973cbb5ac146d8a11939605f937f5303705773"
+        },
+        "closedMs": 1798044412220,
+        "sessions": [
+          {
+            "name": "Session_13442517722925473",
+            "bytes": 2944,
+            "sha256": "2812b49a7625d077dbe76423de210461c3f6fd30dce5c67101524ddca48fd0e6",
+            "createdMs": 1798044122924.7654,
+            "modifiedMs": 1798044122926.0293,
+            "visits": [
+              "http://127.0.0.1:64599/preboot"
+            ]
+          },
+          {
+            "name": "Session_13442517891010607",
+            "bytes": 16077,
+            "sha256": "6770d749541c0dc7b7a2eaa7f6e877d3dd284fd65ce137546e2efc0923102166",
+            "createdMs": 1798044291010.4482,
+            "modifiedMs": 1798044411526.0042,
+            "visits": [
+              "http://127.0.0.1:64599/preboot",
+              "http://127.0.0.1:64599/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "phase": "cold",
+        "startedMs": 1798044412680,
+        "requests": [
+          {
+            "requestId": "049CF3DA7A19302DC2B9C7645A4EB786",
+            "url": "http://127.0.0.1:64599/?alpha-preview",
+            "ms": 1798044412691
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "049CF3DA7A19302DC2B9C7645A4EB786",
+            "url": "http://127.0.0.1:64599/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798044412709
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:64599/?alpha-preview",
+            "ms": 1798044412711
+          }
+        ],
+        "coreCacheHashes": {
+          "./index.html": "325c444227d2bb32d271c7851bd000365af619e379de9d6284cc57858e656684",
+          "./src/main.mjs": "e0202222423fdbd69b6a54345e87923b0fd827a188d3d0a2ede6c8f14e5d50d3",
+          "./src/mobs/live-game.mjs": "b1b74f42ead8b4b629714ded598d966e5483105f30c8d3d8f7e36a07a10230ad",
+          "./src/mobs/navigation.mjs": "949ef3734248d562e2bf866ff19b31bc37f2375b218b23c60d5d74bec8803d8f",
+          "./src/pack2-integration.mjs": "37ae42d1256e96e9f14930a62b37fad460559c650a4bdecaa0962e9d97440e36",
+          "./src/block-packs/pack-2/joinery.mjs": "b695c5f72f38ae90d3d899d49e11bb7b76732346d348aa54e7595201bf5d2c05",
+          "./src/civilization/original-stable-shelters.mjs": "ec81f00c4697df8e1c0aa32e6b973cbb5ac146d8a11939605f937f5303705773"
+        },
+        "closedMs": 1798044424576,
+        "sessions": [
+          {
+            "name": "Session_13442517891010607",
+            "bytes": 16077,
+            "sha256": "6770d749541c0dc7b7a2eaa7f6e877d3dd284fd65ce137546e2efc0923102166",
+            "createdMs": 1798044291010.4482,
+            "modifiedMs": 1798044411526.0042,
+            "visits": [
+              "http://127.0.0.1:64599/preboot",
+              "http://127.0.0.1:64599/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442518015004486",
+            "bytes": 9623,
+            "sha256": "de28aa5f897e4b0746175d95d8dbb3095d4264192c66c28a29a45068d7fc558b",
+            "createdMs": 1798044415004.4473,
+            "modifiedMs": 1798044421592.7417,
+            "visits": [
+              "http://127.0.0.1:64599/?alpha-preview"
+            ]
+          }
+        ]
+      }
+    ],
+    "afterSaveHistory": {
+      "sha256": "4f0e6a6602641e75fcec30a03775b63dcb245b089061d88836465b2d12051c39",
+      "rows": [
+        {
+          "id": 1,
+          "url": "http://127.0.0.1:64599/preboot",
+          "visit_time": "13442516192210217"
+        },
+        {
+          "id": 2,
+          "url": "http://127.0.0.1:64599/?alpha-preview",
+          "visit_time": "13442516200038084"
+        },
+        {
+          "id": 3,
+          "url": "http://127.0.0.1:64599/?alpha-preview",
+          "visit_time": "13442516977029909"
+        },
+        {
+          "id": 4,
+          "url": "http://127.0.0.1:64599/?alpha-preview",
+          "visit_time": "13442517128259297"
+        },
+        {
+          "id": 5,
+          "url": "http://127.0.0.1:64599/?alpha-preview",
+          "visit_time": "13442517309364339"
+        },
+        {
+          "id": 6,
+          "url": "http://127.0.0.1:64599/preboot",
+          "visit_time": "13442517720756817"
+        },
+        {
+          "id": 7,
+          "url": "http://127.0.0.1:64599/preboot",
+          "visit_time": "13442517888710533"
+        },
+        {
+          "id": 8,
+          "url": "http://127.0.0.1:64599/?alpha-preview",
+          "visit_time": "13442517895952665"
+        }
+      ]
+    },
+    "finalHistory": {
+      "sha256": "35aba55cea66c8bc27b4beb47bf80a100f389e5437e2245da33d6a1d6781fb3b",
+      "rows": [
+        {
+          "id": 1,
+          "url": "http://127.0.0.1:64599/preboot",
+          "visit_time": "13442516192210217"
+        },
+        {
+          "id": 2,
+          "url": "http://127.0.0.1:64599/?alpha-preview",
+          "visit_time": "13442516200038084"
+        },
+        {
+          "id": 3,
+          "url": "http://127.0.0.1:64599/?alpha-preview",
+          "visit_time": "13442516977029909"
+        },
+        {
+          "id": 4,
+          "url": "http://127.0.0.1:64599/?alpha-preview",
+          "visit_time": "13442517128259297"
+        },
+        {
+          "id": 5,
+          "url": "http://127.0.0.1:64599/?alpha-preview",
+          "visit_time": "13442517309364339"
+        },
+        {
+          "id": 6,
+          "url": "http://127.0.0.1:64599/preboot",
+          "visit_time": "13442517720756817"
+        },
+        {
+          "id": 7,
+          "url": "http://127.0.0.1:64599/preboot",
+          "visit_time": "13442517888710533"
+        },
+        {
+          "id": 8,
+          "url": "http://127.0.0.1:64599/?alpha-preview",
+          "visit_time": "13442517895952665"
+        },
+        {
+          "id": 9,
+          "url": "http://127.0.0.1:64599/?alpha-preview",
+          "visit_time": "13442518012712964"
+        }
+      ]
+    }
+  },
+  "installObservations": [
+    {
+      "ms": 2862,
+      "observed": {
+        "activeRelease": "20261223-alpha-ochreshade-folding-livestock-candidate-dot",
+        "controllerState": "activated",
+        "installingState": "installing",
+        "waitingState": null,
+        "count": 78
+      }
+    },
+    {
+      "ms": 3416,
+      "observed": {
+        "activeRelease": "20261223-alpha-ochreshade-folding-livestock-candidate-dot",
+        "controllerState": "activated",
+        "installingState": "installing",
+        "waitingState": null,
+        "count": 362
+      }
+    },
+    {
+      "ms": 4013,
+      "observed": {
+        "activeRelease": "20261223-alpha-ochreshade-folding-livestock-candidate-dot",
+        "controllerState": "activated",
+        "installingState": "installing",
+        "waitingState": null,
+        "count": 758
+      }
+    },
+    {
+      "ms": 4658,
+      "observed": {
+        "activeRelease": "20261223-alpha-ochreshade-folding-livestock-candidate-dot",
+        "controllerState": "activated",
+        "installingState": "installing",
+        "waitingState": null,
+        "count": 1122
+      }
+    },
+    {
+      "ms": 5355,
+      "observed": {
+        "activeRelease": "20261223-alpha-ochreshade-folding-livestock-candidate-dot",
+        "controllerState": "activated",
+        "installingState": "installing",
+        "waitingState": null,
+        "count": 1512
+      }
+    },
+    {
+      "ms": 6084,
+      "observed": {
+        "activeRelease": null,
+        "controllerState": "redundant",
+        "installingState": null,
+        "waitingState": null,
+        "count": 1732
+      }
+    },
+    {
+      "ms": 6798,
+      "observed": {
+        "activeRelease": null,
+        "controllerState": "activating",
+        "installingState": null,
+        "waitingState": null,
+        "count": 1732
+      }
+    },
+    {
+      "ms": 7526,
+      "observed": {
+        "activeRelease": "20261223-alpha-ochreshade-folding-narrow-navigation-candidate-dot",
+        "controllerState": "activated",
+        "installingState": null,
+        "waitingState": null,
+        "count": 1732
+      }
+    }
+  ],
+  "actualNormalMigration": {
+    "beforeMigration": {
+      "keys": 20,
+      "sha256": "eed3499ed6296df77258924c65fe42094299737fbb4b0dcadc009215c55ac8e1",
+      "databases": [
+        "mythwrought-mountain-v8-isolated-v1:mythwrought-gameplay-transactions-v1"
+      ]
+    },
+    "afterMigration": {
+      "keys": 20,
+      "sha256": "eed3499ed6296df77258924c65fe42094299737fbb4b0dcadc009215c55ac8e1",
+      "databases": [
+        "mythwrought-mountain-v8-isolated-v1:mythwrought-gameplay-transactions-v1"
+      ]
+    },
+    "cacheAudit": {
+      "count": 1732,
+      "verifiedAll": true,
+      "changed": {
+        "./src/veilreach/nearby-terrain.mjs": "f8a6e179bc1951a8377e81eaf2d2bdf30d62f337d618c7a41697af46724178cf",
+        "./src/age-of-integration/private-temple-discovery.mjs": "1ce3cf4f47ebbc3951e66904c861eaabf539998e5a3644b0174ba9726b961b20",
+        "./src/civilization/settlement-materializer.mjs": "2cb85e791637bf6f44a1e4753aa0e062b5ad1ef8d5d91e42ad1e7d908f9614c3",
+        "./src/civilization/ordinary-desert-village.mjs": "3690827488818ece2e3d03982884125a364e6c0405c3273703e4aa8420eb8711",
+        "./src/civilization/ordinary-sunveil-sanctuary.mjs": "4c23b7733fd37ab62202451f60494b295a0268b3cf9d1aec7df0741aeb1c760c",
+        "./src/civilization/sunveil-sanctuary-source-receiving.mjs": "c65e644b1ee617ea6e566df5756e9130006833fcf17e953d004ba16697199c29",
+        "./src/civilization/alpha-building-scope.mjs": "2353736268f819f6d6e2e322c51cc9ba12d333e7ab65fe2bc7ae8dd8493efdd1",
+        "./assets/civilization/ordinary-desert-production/catalog-pins.mjs": "7827d819b4c6734cbd3c0aeb2c60a85cbb105b318e2b27ce83a260119fc48282",
+        "./assets/civilization/ordinary-desert-production/services/5ca9737558377becb8c85707abf2926ac3b97c8d7fb96636878d78052391cfa0.json.gz": "fd2f9bfdf00b12fa455931c9a143e13eb2bbb5a3d8f5e8930261829dd01289f2",
+        "./assets/civilization/ordinary-desert-production/catalog.json.gz": "80892415779f6faca8a5106be698f8ad0b4596543f1cd4b95104490c1677f7e4",
+        "./assets/civilization/ordinary-desert-production/production-approvals.json.gz": "1485687869f54ec2ff3c5f3b22c5fe79b13220404dded22c348546f19e157d29",
+        "./src/civilization/grounded-service-visit.mjs": "bdef392bbe25fa26b231f007eeee1c346ec09dbed2123772284790c122063068",
+        "./src/civilization/trade-materializer.mjs": "f70f4c8b9d2b6ac98c2dc36fed5345c567f96b7da11d3a987267cbabd15d4f94",
+        "./src/mobs/navigation.mjs": "949ef3734248d562e2bf866ff19b31bc37f2375b218b23c60d5d74bec8803d8f",
+        "./": "325c444227d2bb32d271c7851bd000365af619e379de9d6284cc57858e656684",
+        "./index.html": "325c444227d2bb32d271c7851bd000365af619e379de9d6284cc57858e656684",
+        "./src/app-update.mjs": "1978f63490e26756b1dff931ce12a200735e5a6b86c759682f1df89d593aa215",
+        "./src/main.mjs": "e0202222423fdbd69b6a54345e87923b0fd827a188d3d0a2ede6c8f14e5d50d3",
+        "./src/pack5-integration/construction-layer.mjs": "ac65ea058e7bda1f4c300e3c6be94b117bc7e46ffa5327d65ec6d5136e2e1faa",
+        "./src/world-height-budget.mjs": "f53f5a8ec1e67435660dd18ae5e0959a0abe8f88aebfb0fcfb8da5b784e2d595",
+        "./src/pack5-integration/exact-brick-roof-plan.mjs": "56dd5f1e4a3a390e471b1112d6677d41a2da03ed394ac53180258867ee0983e2",
+        "./src/pack5-integration/exact-brick-roof-gpu.mjs": "bb27bb5fcda3194c46030ea47250391b31522bf604a1b1ba8162f2d99be3d158",
+        "./src/pack5-integration/upper-sections.mjs": "696d59a30527819ba2025eaa93e16a383e06d7d34e352b637689ff4501edc2a9",
+        "./sw-m5.js": "6637134304a8a96ba7107d5b1c741fc1c367c3ece59d89a1d87d95c954b256ff"
+      },
+      "previousGoodRetained": true
+    },
+    "servedCount": 1731,
+    "previousGoodRetained": true
+  },
+  "resumePair": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "5fe0d5203122ab6700cbfff076aa3bd7a7ebb46b28ddd4f88d04158b314d3815",
+      "f2e9058ecf45eeefd686d535fb48bbe6a2ecae08ee270cc15b10155ee8de7ddc"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "0d57ddfcb4ff02134a956ff11bcfd17fc501d41e83eb019cf0ef48675a6c0700",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "f5d9e7f21b19c9a04bf18f9edc7db2771bf13704cd6d5a6b046eeb163799575c",
+      "manual14": "a47c839c9f9a4e57b76b8e44f451f95d882c053024f9158b1ecaf42308846964",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "animal": {
+    "id": "mob-ng0d2z-5",
+    "position": [
+      1897.9586268509493,
+      10,
+      7283.499998193636
+    ]
+  },
+  "resumedActor": {
+    "id": "mob-ng0d2z-5",
+    "species": {
+      "id": "cow",
+      "displayName": "Cow",
+      "classification": "passive",
+      "body": {
+        "radius": 0.47,
+        "height": 1.45,
+        "collision": "aabb"
+      },
+      "movement": {
+        "capabilities": [
+          "walk"
+        ],
+        "speed": 1.4,
+        "stepHeight": 0.76
+      },
+      "habitat": {
+        "biomes": [
+          "forest",
+          "meadow"
+        ],
+        "depth": [
+          -8,
+          20
+        ],
+        "light": [
+          0.2,
+          1
+        ]
+      },
+      "combat": {
+        "health": 31,
+        "damage": 0,
+        "reach": 0.8,
+        "windup": 0.4,
+        "cooldown": 3
+      },
+      "perception": {
+        "sight": 8,
+        "hearing": 6,
+        "threat": "avoid"
+      },
+      "population": {
+        "localLimit": 4,
+        "rarity": 0.75
+      },
+      "behavior": {
+        "social": "herd",
+        "territory": 9,
+        "defensive": false,
+        "grazes": true
+      },
+      "bonding": {
+        "eligible": false
+      },
+      "breeding": {
+        "eligible": true
+      },
+      "riding": {
+        "eligible": false
+      },
+      "taming": {
+        "eligible": true
+      },
+      "interactions": [],
+      "render": {
+        "model": "cow",
+        "animation": "quadruped"
+      },
+      "lifecycle": {
+        "replenishes": true,
+        "persistence": "transient"
+      },
+      "implementation": "preview"
+    },
+    "position": [
+      1906.5552325834594,
+      10,
+      7288.470018545106
+    ],
+    "velocity": [
+      0,
+      0,
+      0
+    ],
+    "yaw": -3.081851738283115,
+    "state": "idle",
+    "health": 31,
+    "grounded": true,
+    "origin": [
+      1914.5,
+      10,
+      7291.5
+    ],
+    "homeChunk": null,
+    "important": false,
+    "juvenile": false,
+    "motionMode": "walk",
+    "visual": "tamed-calm"
+  },
+  "followAlreadyActive": {
+    "visual": "tamed-calm",
+    "distance": 1.0314613108119581,
+    "playerOwned": true,
+    "staying": false
+  },
+  "cowWaypoints": [
+    {
+      "i": 3,
+      "target": [
+        1906.5,
+        10,
+        7284.5
+      ],
+      "pre": [
+        1906.5552325834594,
+        10,
+        7288.470018545106
+      ],
+      "actual": [
+        1906.500027650203,
+        10,
+        7286.033234032814
+      ],
+      "grounded": true,
+      "monitor": {
+        "state": "arrived",
+        "distance": 1.5332340330634275,
+        "samples": 21,
+        "elapsed": 6407.518199999999
+      }
+    },
+    {
+      "i": 4,
+      "target": [
+        1903.5,
+        10,
+        7283.5
+      ],
+      "pre": [
+        1906.5000252303598,
+        10,
+        7285.98656736621
+      ],
+      "actual": [
+        1904.6316942135238,
+        10,
+        7284.438003411233
+      ],
+      "grounded": true,
+      "monitor": {
+        "state": "arrived",
+        "distance": 1.4698918982046358,
+        "samples": 17,
+        "elapsed": 6643.923300000002
+      }
+    },
+    {
+      "i": 5,
+      "target": [
+        1903.5,
+        10,
+        7279.5
+      ],
+      "pre": [
+        1904.6316942135238,
+        10,
+        7284.438003411233
+      ],
+      "actual": [
+        1904.5000180911309,
+        10,
+        7280.673640062818
+      ],
+      "grounded": true,
+      "monitor": {
+        "state": "arrived",
+        "distance": 1.5419037517433292,
+        "samples": 27,
+        "elapsed": 10028.496600000002
+      }
+    },
+    {
+      "i": 6,
+      "target": [
+        1903.5,
+        10,
+        7275.5
+      ],
+      "pre": [
+        1904.5000132290456,
+        10,
+        7280.6269733964045
+      ],
+      "actual": [
+        1903.5000437922795,
+        10,
+        7277.075662540637
+      ],
+      "grounded": true,
+      "monitor": {
+        "state": "arrived",
+        "distance": 1.5756625412451435,
+        "samples": 31,
+        "elapsed": 10470.283500000005
+      }
+    },
+    {
+      "i": 7,
+      "target": [
+        1896.5,
+        10,
+        7275.5
+      ],
+      "pre": [
+        1903.500040242214,
+        10,
+        7277.028995874105
+      ],
+      "actual": [
+        1897.9606660074915,
+        10,
+        7275.500011534013
+      ],
+      "grounded": true,
+      "monitor": {
+        "state": "arrived",
+        "distance": 1.460666007536993,
+        "samples": 46,
+        "elapsed": 17330.221800000007
+      }
+    },
+    {
+      "i": 8,
+      "target": [
+        1903.5,
+        10,
+        7275.5
+      ],
+      "pre": [
+        1897.9606660074915,
+        10,
+        7275.500011534013
+      ],
+      "actual": [
+        1901.966321004001,
+        10,
+        7275.50000000095
+      ],
+      "grounded": true,
+      "monitor": {
+        "state": "arrived",
+        "distance": 1.5336789959990256,
+        "samples": 27,
+        "elapsed": 10494.391199999998
+      }
+    },
+    {
+      "i": 9,
+      "target": [
+        1903.5,
+        10,
+        7279.5
+      ],
+      "pre": [
+        1902.0129876706676,
+        10,
+        7275.500000000868
+      ],
+      "actual": [
+        1902.9723971663848,
+        10,
+        7278.080770789611
+      ],
+      "grounded": true,
+      "monitor": {
+        "state": "arrived",
+        "distance": 1.5141255897910342,
+        "samples": 20,
+        "elapsed": 7525.373299999992
+      }
+    },
+    {
+      "i": 10,
+      "target": [
+        1903.5,
+        10,
+        7283.5
+      ],
+      "pre": [
+        1902.9886583442783,
+        10,
+        7278.124512667386
+      ],
+      "actual": [
+        1903.4998965125353,
+        10,
+        7281.930131967438
+      ],
+      "grounded": true,
+      "monitor": {
+        "state": "arrived",
+        "distance": 1.5698680359732313,
+        "samples": 29,
+        "elapsed": 10716.013500000001
+      }
+    },
+    {
+      "i": 11,
+      "target": [
+        1896.5,
+        10,
+        7283.5
+      ],
+      "pre": [
+        1903.499904987155,
+        10,
+        7281.9767986333345
+      ],
+      "actual": [
+        1898.0986268509484,
+        10,
+        7283.499997642228
+      ],
+      "grounded": true,
+      "monitor": {
+        "state": "arrived",
+        "distance": 1.5986268509501875,
+        "samples": 66,
+        "elapsed": 20359.80870000001
+      }
+    }
+  ],
+  "cowCrossings": [
+    {
+      "threshold": [
+        1906,
+        10,
+        7287
+      ],
+      "from": [
+        1906.5552325834594,
+        10,
+        7288.470018545106
+      ],
+      "to": [
+        1906.500027650203,
+        10,
+        7286.033234032814
+      ],
+      "grounded": true
+    },
+    {
+      "threshold": [
+        1900,
+        10,
+        7275
+      ],
+      "from": [
+        1903.500040242214,
+        10,
+        7277.028995874105
+      ],
+      "to": [
+        1897.9606660074915,
+        10,
+        7275.500011534013
+      ],
+      "grounded": true
+    },
+    {
+      "threshold": [
+        1900,
+        10,
+        7275
+      ],
+      "from": [
+        1897.9606660074915,
+        10,
+        7275.500011534013
+      ],
+      "to": [
+        1901.966321004001,
+        10,
+        7275.50000000095
+      ],
+      "grounded": true
+    },
+    {
+      "threshold": [
+        1900,
+        10,
+        7283
+      ],
+      "from": [
+        1903.499904987155,
+        10,
+        7281.9767986333345
+      ],
+      "to": [
+        1898.0986268509484,
+        10,
+        7283.499997642228
+      ],
+      "grounded": true
+    }
+  ],
+  "animalInPen": {
+    "position": [
+      1897.9586268509493,
+      10,
+      7283.499998193636
+    ],
+    "insideAuthoredPen": true
+  },
+  "warmStatus": "40 authored species · 4 present · 4 active · 0 companions · health 65/100 · Cow sheltered at Ochreshade Split-Yard Stable",
+  "warmRoster": {
+    "engine": {
+      "seed": 1417612859,
+      "next": 11,
+      "maxEntities": 32,
+      "maxActive": 8,
+      "entities": [
+        {
+          "id": "mob-ng0d2z-5",
+          "species": "cow",
+          "origin": [
+            1914.5,
+            10,
+            7291.5
+          ],
+          "position": [
+            1897.9586268509493,
+            10,
+            7283.499998193636
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "yaw": -1.5707923881607335,
+          "state": "idle",
+          "health": 31,
+          "homeChunk": null,
+          "important": false,
+          "juvenile": false,
+          "randomState": 1131048614
+        },
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "sunskipper",
+          "origin": [
+            1903.5,
+            10.000996249999998,
+            7277.5
+          ],
+          "position": [
+            1903.9889875670135,
+            10.454667256944465,
+            7280.648046586686
+          ],
+          "velocity": [
+            -2.67986821630691,
+            3.8933333333333335,
+            -0.8113607971969196
+          ],
+          "yaw": -1.864784635691285,
+          "state": "active",
+          "health": 10,
+          "homeChunk": "118,454,0",
+          "important": false,
+          "juvenile": false,
+          "randomState": 2845577002
+        },
+        {
+          "id": "mob-ng0d2z-9",
+          "species": "skeleton",
+          "origin": [
+            1901.5,
+            10.000996249999998,
+            7280.5
+          ],
+          "position": [
+            1901.3927556331898,
+            10.00006048611111,
+            7283.416463972442
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "yaw": -1.4774969999279628,
+          "state": "idle",
+          "health": 24,
+          "homeChunk": "118,455,0",
+          "important": false,
+          "juvenile": false,
+          "randomState": 4276087694
+        },
+        {
+          "id": "mob-ng0d2z-a",
+          "species": "sunskipper",
+          "origin": [
+            1903.5,
+            10.000996249999998,
+            7277.5
+          ],
+          "position": [
+            1905.1301856751184,
+            10.77604138888894,
+            7279.140092339931
+          ],
+          "velocity": [
+            0,
+            -0.026666666666666394,
+            0
+          ],
+          "yaw": 2.13689718442687,
+          "state": "idle",
+          "health": 10,
+          "homeChunk": "118,454,0",
+          "important": false,
+          "juvenile": false,
+          "randomState": 118792288
+        }
+      ]
+    },
+    "companions": {
+      "capacity": 2,
+      "slots": []
+    },
+    "tamed": [
+      [
+        "mob-ng0d2z-5",
+        "player"
+      ]
+    ],
+    "stayingTames": [
+      "mob-ng0d2z-5"
+    ]
+  },
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "5fe0d5203122ab6700cbfff076aa3bd7a7ebb46b28ddd4f88d04158b314d3815",
+      "f2e9058ecf45eeefd686d535fb48bbe6a2ecae08ee270cc15b10155ee8de7ddc"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "0d57ddfcb4ff02134a956ff11bcfd17fc501d41e83eb019cf0ef48675a6c0700",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "f5d9e7f21b19c9a04bf18f9edc7db2771bf13704cd6d5a6b046eeb163799575c",
+      "manual14": "a47c839c9f9a4e57b76b8e44f451f95d882c053024f9158b1ecaf42308846964",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "5fe0d5203122ab6700cbfff076aa3bd7a7ebb46b28ddd4f88d04158b314d3815",
+      "f2e9058ecf45eeefd686d535fb48bbe6a2ecae08ee270cc15b10155ee8de7ddc"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "0d57ddfcb4ff02134a956ff11bcfd17fc501d41e83eb019cf0ef48675a6c0700",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "f5d9e7f21b19c9a04bf18f9edc7db2771bf13704cd6d5a6b046eeb163799575c",
+      "manual14": "a47c839c9f9a4e57b76b8e44f451f95d882c053024f9158b1ecaf42308846964",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "coldFoldingDoorStates": [
+    [
+      [
+        1913,
+        10,
+        7291,
+        67,
+        {
+          "id": 67,
+          "rotation": 1,
+          "variant": "folding-livestock",
+          "open": true
+        }
+      ],
+      [
+        1913,
+        11,
+        7291,
+        67,
+        {
+          "id": 67,
+          "rotation": 1,
+          "variant": "folding-livestock",
+          "open": true
+        }
+      ]
+    ],
+    [
+      [
+        1906,
+        10,
+        7287,
+        67,
+        {
+          "id": 67,
+          "rotation": 2,
+          "variant": "folding-livestock",
+          "open": true
+        }
+      ],
+      [
+        1906,
+        11,
+        7287,
+        67,
+        {
+          "id": 67,
+          "rotation": 2,
+          "variant": "folding-livestock",
+          "open": true
+        }
+      ]
+    ],
+    [
+      [
+        1900,
+        10,
+        7275,
+        67,
+        {
+          "id": 67,
+          "rotation": 1,
+          "variant": "folding-livestock",
+          "open": true
+        }
+      ],
+      [
+        1900,
+        11,
+        7275,
+        67,
+        {
+          "id": 67,
+          "rotation": 1,
+          "variant": "folding-livestock",
+          "open": true
+        }
+      ]
+    ],
+    [
+      [
+        1900,
+        10,
+        7283,
+        67,
+        {
+          "id": 67,
+          "rotation": 1,
+          "variant": "folding-livestock",
+          "open": true
+        }
+      ],
+      [
+        1900,
+        11,
+        7283,
+        67,
+        {
+          "id": 67,
+          "rotation": 1,
+          "variant": "folding-livestock",
+          "open": true
+        }
+      ]
+    ]
+  ],
+  "coldAnimal": {
+    "position": [
+      1897.9586268509493,
+      10,
+      7283.499998193636
+    ],
+    "insideAuthoredPen": true
+  },
+  "coldStatus": "40 authored species · 4 present · 2 active · 0 companions · health 100/100 · Cow sheltered at Ochreshade Split-Yard Stable"
+}

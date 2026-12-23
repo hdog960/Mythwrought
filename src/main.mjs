@@ -83,7 +83,7 @@ import {BIOME130_REGISTERED_IDS,biome130Block} from './biome130-registry.mjs';
 import {Pack2LiveWorld,loadPack2LiveWorld,savePack2LiveWorld,pack2ExportBundle,pack2ImportBundle} from './pack2-world.mjs';
 import {PACK2_LIVE_IDS,PACK2_LIVE_NAMES,isPack2LiveId,pack2IsHinged,
   pack2NormalizeState,pack2CycleState,pack2WaterSectionVertices,
-  pack2BodyIntersects} from './pack2-integration.mjs';
+  pack2BodyIntersects,pack2FoldingDoorPair} from './pack2-integration.mjs';
 import {recordWorldEditFeedback,sampleWorldEditFeedback} from './edit-feedback.mjs';
 import {naturalCaveCorridor,updateCaveDiscovery} from './exploration-cues.mjs';
 import {assertMountainV8WriteIdentity,authoredTerrainSlotKey,authoredTerrainSlotRecord,loadWorldSafe,saveWorldSafe,importWorldData,saveFingerprint,settlementEarthworksPlanKey,MAX_IMPORT_BYTES} from './persistence.mjs';
@@ -6249,12 +6249,21 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(existing?.id===selected){
         const next=pack2CycleState(selected,existing,'toggle');
         const readState=(...cell)=>world.getPack2State(...cell);
-        const mate=developmentHost?.readDoorMate?.(targeted,existing,readState);
+        const folding=pack2FoldingDoorPair(targeted,existing,readState);
+        if(folding&&!folding.ok){message(folding.reason);return;}
+        const mate=folding?folding.cells[1]:developmentHost?.readDoorMate?.(targeted,existing,readState);
         const leaves=mate?[targeted,mate]:[targeted];
         const previous=leaves.map(cell=>readState(...cell));
         if(!next.open&&leaves.some(cell=>pack2BodyIntersects(selected,next,cell,
           {x:player.x,z:player.z,feet:player.feet,radius:.28,height:1.78}))){
           message('Cannot close a door or gate through the player');return;
+        }
+        if(folding&&!next.open){
+          for(const mob of mobSession?.engine.all()??[]){
+            if(mob.state!=='active'&&mob.state!=='idle')continue;
+            const [x,feet,z]=mob.position,{radius,height}=mob.species.body;
+            if(leaves.some(cell=>pack2BodyIntersects(selected,next,cell,{x,feet,z,radius,height}))){message('Cannot close a livestock door through an animal');return;}
+          }
         }
         try{
           for(const cell of leaves)if(!world.updatePack2State(...cell,next))throw Error('Door leaf is missing');

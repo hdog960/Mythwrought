@@ -1,0 +1,144 @@
+{
+  "originalReportSha256": "2c81fc121aaa78231ac368fe26ce9ed0848d499c9a843a163b3eacd1071ae430",
+  "allPriorLinked": [
+    "2c81fc121aaa78231ac368fe26ce9ed0848d499c9a843a163b3eacd1071ae430",
+    "1a795791ee53920920e068cbc13ca1c34fadc01d9837f617b11a2e99bce9582a",
+    "e227c92634cbf1e1003913f2610cb9ac36b16c04299a5d56d996610fdf660c4d",
+    "ca21512bf5ecb98322218e2e98f828bce256f63640b43e72dbf44c06df6a620f",
+    "257baea8459784a02c6fd2d93cacd63ee32cd0df94f4313be2c8f1f2ca7d396b"
+  ],
+  "finalReportSha256": "b188eed02716c0788bf04eab07613002a2d481d3cdb867b4b79c260f22c5957e",
+  "migration": {
+    "beforeMigration": {
+      "keys": 20,
+      "sha256": "eed3499ed6296df77258924c65fe42094299737fbb4b0dcadc009215c55ac8e1",
+      "databases": [
+        "mythwrought-mountain-v8-isolated-v1:mythwrought-gameplay-transactions-v1"
+      ]
+    },
+    "afterMigration": {
+      "keys": 20,
+      "sha256": "eed3499ed6296df77258924c65fe42094299737fbb4b0dcadc009215c55ac8e1",
+      "databases": [
+        "mythwrought-mountain-v8-isolated-v1:mythwrought-gameplay-transactions-v1"
+      ]
+    },
+    "cacheAudit": {
+      "count": 1732,
+      "verifiedAll": true,
+      "changed": {
+        "./src/veilreach/nearby-terrain.mjs": "f8a6e179bc1951a8377e81eaf2d2bdf30d62f337d618c7a41697af46724178cf",
+        "./src/age-of-integration/private-temple-discovery.mjs": "1ce3cf4f47ebbc3951e66904c861eaabf539998e5a3644b0174ba9726b961b20",
+        "./src/civilization/settlement-materializer.mjs": "2cb85e791637bf6f44a1e4753aa0e062b5ad1ef8d5d91e42ad1e7d908f9614c3",
+        "./src/civilization/ordinary-desert-village.mjs": "3690827488818ece2e3d03982884125a364e6c0405c3273703e4aa8420eb8711",
+        "./src/civilization/ordinary-sunveil-sanctuary.mjs": "4c23b7733fd37ab62202451f60494b295a0268b3cf9d1aec7df0741aeb1c760c",
+        "./src/civilization/sunveil-sanctuary-source-receiving.mjs": "c65e644b1ee617ea6e566df5756e9130006833fcf17e953d004ba16697199c29",
+        "./src/civilization/alpha-building-scope.mjs": "2353736268f819f6d6e2e322c51cc9ba12d333e7ab65fe2bc7ae8dd8493efdd1",
+        "./assets/civilization/ordinary-desert-production/catalog-pins.mjs": "7827d819b4c6734cbd3c0aeb2c60a85cbb105b318e2b27ce83a260119fc48282",
+        "./assets/civilization/ordinary-desert-production/services/5ca9737558377becb8c85707abf2926ac3b97c8d7fb96636878d78052391cfa0.json.gz": "fd2f9bfdf00b12fa455931c9a143e13eb2bbb5a3d8f5e8930261829dd01289f2",
+        "./assets/civilization/ordinary-desert-production/catalog.json.gz": "80892415779f6faca8a5106be698f8ad0b4596543f1cd4b95104490c1677f7e4",
+        "./assets/civilization/ordinary-desert-production/production-approvals.json.gz": "1485687869f54ec2ff3c5f3b22c5fe79b13220404dded22c348546f19e157d29",
+        "./src/civilization/grounded-service-visit.mjs": "bdef392bbe25fa26b231f007eeee1c346ec09dbed2123772284790c122063068",
+        "./src/civilization/trade-materializer.mjs": "f70f4c8b9d2b6ac98c2dc36fed5345c567f96b7da11d3a987267cbabd15d4f94",
+        "./src/mobs/navigation.mjs": "949ef3734248d562e2bf866ff19b31bc37f2375b218b23c60d5d74bec8803d8f",
+        "./": "325c444227d2bb32d271c7851bd000365af619e379de9d6284cc57858e656684",
+        "./index.html": "325c444227d2bb32d271c7851bd000365af619e379de9d6284cc57858e656684",
+        "./src/app-update.mjs": "1978f63490e26756b1dff931ce12a200735e5a6b86c759682f1df89d593aa215",
+        "./src/main.mjs": "e0202222423fdbd69b6a54345e87923b0fd827a188d3d0a2ede6c8f14e5d50d3",
+        "./src/pack5-integration/construction-layer.mjs": "ac65ea058e7bda1f4c300e3c6be94b117bc7e46ffa5327d65ec6d5136e2e1faa",
+        "./src/world-height-budget.mjs": "f53f5a8ec1e67435660dd18ae5e0959a0abe8f88aebfb0fcfb8da5b784e2d595",
+        "./src/pack5-integration/exact-brick-roof-plan.mjs": "56dd5f1e4a3a390e471b1112d6677d41a2da03ed394ac53180258867ee0983e2",
+        "./src/pack5-integration/exact-brick-roof-gpu.mjs": "bb27bb5fcda3194c46030ea47250391b31522bf604a1b1ba8162f2d99be3d158",
+        "./src/pack5-integration/upper-sections.mjs": "696d59a30527819ba2025eaa93e16a383e06d7d34e352b637689ff4501edc2a9",
+        "./sw-m5.js": "6637134304a8a96ba7107d5b1c741fc1c367c3ece59d89a1d87d95c954b256ff"
+      },
+      "previousGoodRetained": true
+    },
+    "servedCount": 1731,
+    "previousGoodRetained": true
+  },
+  "installObservations": [
+    {
+      "ms": 2862,
+      "observed": {
+        "activeRelease": "20261223-alpha-ochreshade-folding-livestock-candidate-dot",
+        "controllerState": "activated",
+        "installingState": "installing",
+        "waitingState": null,
+        "count": 78
+      }
+    },
+    {
+      "ms": 3416,
+      "observed": {
+        "activeRelease": "20261223-alpha-ochreshade-folding-livestock-candidate-dot",
+        "controllerState": "activated",
+        "installingState": "installing",
+        "waitingState": null,
+        "count": 362
+      }
+    },
+    {
+      "ms": 4013,
+      "observed": {
+        "activeRelease": "20261223-alpha-ochreshade-folding-livestock-candidate-dot",
+        "controllerState": "activated",
+        "installingState": "installing",
+        "waitingState": null,
+        "count": 758
+      }
+    },
+    {
+      "ms": 4658,
+      "observed": {
+        "activeRelease": "20261223-alpha-ochreshade-folding-livestock-candidate-dot",
+        "controllerState": "activated",
+        "installingState": "installing",
+        "waitingState": null,
+        "count": 1122
+      }
+    },
+    {
+      "ms": 5355,
+      "observed": {
+        "activeRelease": "20261223-alpha-ochreshade-folding-livestock-candidate-dot",
+        "controllerState": "activated",
+        "installingState": "installing",
+        "waitingState": null,
+        "count": 1512
+      }
+    },
+    {
+      "ms": 6084,
+      "observed": {
+        "activeRelease": null,
+        "controllerState": "redundant",
+        "installingState": null,
+        "waitingState": null,
+        "count": 1732
+      }
+    },
+    {
+      "ms": 6798,
+      "observed": {
+        "activeRelease": null,
+        "controllerState": "activating",
+        "installingState": null,
+        "waitingState": null,
+        "count": 1732
+      }
+    },
+    {
+      "ms": 7526,
+      "observed": {
+        "activeRelease": "20261223-alpha-ochreshade-folding-narrow-navigation-candidate-dot",
+        "controllerState": "activated",
+        "installingState": null,
+        "waitingState": null,
+        "count": 1732
+      }
+    }
+  ],
+  "oldManifestSha256": "ef065810c7e06128d900224c4f925515ea946990d8b41024b78a1b20a4d25bbb",
+  "currentManifestSha256": "688ccd7e4e0ae7d7e130183d40030dea455a185d5e926c930251def7dc6142a5"
+}

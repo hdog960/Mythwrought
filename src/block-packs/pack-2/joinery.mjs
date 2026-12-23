@@ -28,7 +28,7 @@ export const PACK_2_JOINERY=Object.freeze([
     surface:{pattern:'diagonal crossbar and iron hinge',grainBands:2,feature:'single-sided hinge swing'},
     defaultState:{rotation:0,variant:'standard',open:false}}),
   immutableSpec({id:67,roster:20,key:'carved-timber-door',name:'Carved timber door panel',
-    kind:'door',variants:['standard'],rotatable:true,toggleable:true,
+    kind:'door',variants:['standard','folding-livestock'],rotatable:true,toggleable:true,
     palette:{wood:[.47,.29,.19],grain:[.24,.15,.11],trim:[.77,.51,.32],metal:[.36,.37,.35]},
     surface:{pattern:'three recessed upright door planks',grainBands:3,feature:'hinged vertical leaf and handle'},
     defaultState:{rotation:0,variant:'standard',open:false}}),
@@ -62,6 +62,14 @@ const basePieces=(spec,variant,open)=>{
           B(0,.67,.43,1,.79,.57),B(.45,.34,.44,.57,.76,.56,'trim'),
           B(.74,.42,.41,.87,.56,.59,'metal')];
     case 'door':
+      // Creator-approved two thin, reinforced folding panels. Each visible leaf
+      // remains real collision/selection geometry when folded against the jamb.
+      // Stowed max projection .026, clear aperture .974; stock cow diameter .94.
+      if(variant==='folding-livestock')return open
+        ?[B(.001,.02,.25,.012,.98,.749),B(.013,.02,.25,.024,.98,.749,'trim'),
+          B(.001,.19,.248,.026,.24,.266,'metal'),B(.001,.76,.732,.026,.81,.750,'metal')]
+        :[B(.001,.02,.489,.499,.98,.500),B(.501,.02,.489,.999,.98,.500,'trim'),
+          B(.493,.19,.487,.507,.24,.503,'metal'),B(.493,.76,.487,.507,.81,.503,'metal')];
       return open
         ?[B(.07,.04,.07,.23,.98,.93),B(.12,.46,.75,.27,.59,.85,'metal'),
           B(.09,.06,.09,.14,.98,.91,'trim')]

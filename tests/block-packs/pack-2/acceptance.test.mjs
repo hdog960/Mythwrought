@@ -68,9 +68,9 @@ test('full catalogue has exactly 18 exclusive physical candidate identities with
   assert.ok(ids.every(n=>n>=59&&n<=108&&n!==255));
   assert.equal(WATER_ASSET.roster,45);
 });
-test('all 121 physical state variants have finite, bounded, nondegenerate outward-facing triangles',()=>{
+test('all 129 physical state variants have finite, bounded, nondegenerate outward-facing triangles',()=>{
   const variants=allCandidateVariants();
-  assert.equal(variants.length,121);
+  assert.equal(variants.length,129);
   for(const {id,type,state,mesh:make} of variants){
     const m=make(),tag=id+' '+type+' '+JSON.stringify(state);
     assert.equal(m.indices.length%3,0,tag+' triangle index count');

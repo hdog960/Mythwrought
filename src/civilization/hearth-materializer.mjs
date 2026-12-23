@@ -172,7 +172,7 @@ export function placeHouses(world, { manual14, pack5, pack3, registerRoofPlaceme
   for (const { overlay, plan, at } of plots) {
     for (const door of overlay.doors) {
       const rotation = (door.yaw + plan.turns) % 4;
-      const state = { rotation, open: true };
+      const state = { rotation, open: true, ...(door.variant!==undefined&&{variant:door.variant}) };
       const shape = resolveManualFivePackAsset(door.asset, { orientation: rotation, state });
       for (const cell of door.cells) {
         requirePlacement(world.placePack2(...at(cell), shape.numericId, state), 'House door was refused');

@@ -67,19 +67,33 @@ export function findRoute(world, species, from, target, { quota = 72, radius = 9
     return { status: 'complete', nodes: [[...target]], work: 1 };
   const heuristic = point => horizontal(point, target) + Math.abs(point[1] - target[1]) * .3;
   const first = { point: [...from], cost: 0, score: heuristic(from), previous: null };
+  // A fractional body may be grounded beside a narrow real portal but its
+  // immediate cardinal edge may intersect the jamb. Keep a separately
+  // identified, physically verified same-cell alignment node; grid identity
+  // must not collapse that node into the off-center start.
+  const center = [Math.floor(from[0])+.5,from[1],Math.floor(from[2])+.5];
+  const align = horizontal(from,center)>.001 && world.grounded(center,species.body) &&
+    transition(world,species,from,center) ? center : null;
+  const firstKey = align ? key(from)+':exact-start' : key(from);
   const open = [first];
-  const visited = new Map([[key(from), 0]]);
+  const visited = new Map([[firstKey, 0]]);
   while (open.length && work < maxWork) {
     let best = 0;
     for (let i = 1; i < open.length; i++) if (open[i].score < open[best].score) best = i;
     const node = open.splice(best, 1)[0];
-    if (node.cost !== visited.get(key(node.point))) continue;
+    if (node.cost !== visited.get(node===first?firstKey:key(node.point))) continue;
     work++;
     if (horizontal(node.point, target) < .74 && Math.abs(node.point[1] - target[1]) < .62 &&
         world.grounded(target, species.body) && transition(world, species, node.point, target)) {
       const nodes = [[...target]];
       for (let path = node; path.previous; path = path.previous) nodes.unshift(path.point);
       return { status: 'complete', nodes, work };
+    }
+    // A same-cell alignment costs its genuine movement distance; all ordinary
+    // cardinal transitions and work/radius bounds remain unchanged.
+    if(node===first&&align){
+      const cost=horizontal(from,align),label=key(align);
+      visited.set(label,cost);open.push({point:align,cost,score:cost+heuristic(align),previous:node});
     }
     for (const [dx, dz] of offsets) {
       const x = Math.floor(node.point[0]) + .5 + dx;
@@ -145,7 +159,13 @@ export class LocalNavigator {
       route = { nodes, revision, target: [...target], retry: this.#tick + 15, position: mob.position, stuck: 0 };
       this.#paths.set(mob.id, route);
     }
-    while (route.nodes.length && horizontal(mob.position, route.nodes[0]) < .12) route.nodes.shift();
+    while (route.nodes.length && horizontal(mob.position, route.nodes[0]) < .12) {
+      // The existing .12 arrival deadzone is fine in a wide corridor, but
+      // cannot discard a centering waypoint if the real body cannot traverse
+      // the following edge from its actual fractional pose.
+      if(route.nodes.length>1&&!transition(this.#world,mob.species,mob.position,route.nodes[1]))break;
+      route.nodes.shift();
+    }
     const next = route.nodes[0];
     if (!next) return [0, 0];
     route.stuck = horizontal(mob.position, route.position) < .008 ? route.stuck + 1 : 0;
