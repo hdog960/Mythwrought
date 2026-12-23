@@ -15,7 +15,7 @@ import {runtimeSectionForY} from '../world-height.mjs';
 import {waterImmersion} from '../physics.mjs';
 const freeze=value=>{if(value&&typeof value==='object'&&!Object.isFrozen(value)){Object.values(value).forEach(freeze);Object.freeze(value)}return value};
 const sha=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value)))),v=>v.toString(16).padStart(2,'0')).join('');
-export const registeredLibrarySources=freeze([{
+export const registeredLibrarySources=freeze([{"canonicalId":"r4:library:enchanted-forest:small:02","sourceVersion":"42a538ac691a516db11bd1c908474e542230780a97a06938ea155abd9a004018","biome":"enchanted-forest","size":"small","settlement":"village","key":"r4-library-enchanted-forest-small-02","building":"Enchanted Forest Village Library 02","displayName":"Village Librarian","placementContractSha256":"04237240b6b13e4ae2d5555cd10b96a5e74ebdd1909fce219edd70d79bb3311a","station":{"extents":{"x":24,"z":25},"course":[[10.5,2,5.5],[10.5,2,6.5],[10.5,2,7.5],[10.5,2,8.5],[10.5,2,9.5],[11.5,2,9.5],[12.5,2,9.5],[13.5,2,9.5],[13.5,2,10.5],[13.5,2,11.5],[13.5,2,12.5],[13.5,2,13.5],[13.5,2,14.5],[13.5,2,15.5],[13.5,2,16.5],[14.5,2,16.5],[15.5,2,16.5],[16.5,2,16.5],[17.5,2,16.5]],"publicCell":[17,2,16],"entrance":{"at":[10,2,1],"facing":"north"},"entry":[[10,2,1],[10,2,2],[10,2,3],[10,2,4],[10,2,5]],"doorway":null,"floorAsset":"live:wood"}},{
   "canonicalId": "r4:library:desert:small:01",
   "sourceVersion": "a538999d0f05ddf4c0accdd8de7c978d1b3cce69b5d55d51da958733a81a53ee",
   "biome": "desert",
