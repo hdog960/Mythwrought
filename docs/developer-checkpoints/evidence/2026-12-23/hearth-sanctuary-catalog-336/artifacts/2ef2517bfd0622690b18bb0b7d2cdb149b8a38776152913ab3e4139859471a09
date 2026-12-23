@@ -1,0 +1,503 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:2131249359:-4:4",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:temple:temperate:small:01",
+    "sourceVersion": "e33b2a9446b1cd6ba1d9ec0420c6680ad4263292f34f85a4dfe6efcaaf4054fa",
+    "origin": [
+      -2767,
+      6,
+      3486
+    ],
+    "turns": 0
+  },
+  "priorNativePairSha256": "85cd21f41ac1524fa5e30590d1e4763d6a03745260339e08e56352a373b5ce95",
+  "priorNativeReportSha256": "a9d2fc257bf3e39d762dcf939ff0d28cc6a36885381895cadf7565c501d4003c",
+  "manifestSha256": "cea4f16067cc89ce0c0f8568561a4a58bd6dbb5fb737baf0525a14b61424bece",
+  "privateOnly": true,
+  "admitted": false,
+  "verified": true,
+  "browserDependency": {
+    "version": "1.58.2",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "718c91812946dcfbb4b724cfa0084ee3be205c571df09094f218bc4571f43c2b",
+    "executableSha256": "7f26a37051ac798bbe82b870f1eb7743634ae79902c635f30235c96451b203d4"
+  },
+  "elapsed": {
+    "front": 35112,
+    "actual-waypoints": 35133,
+    "joined": 99849,
+    "saved": 136822,
+    "cold": 207711
+  },
+  "errors": [],
+  "browserCustody": {
+    "schema": "mythwrought.hearth-exact-query-browser-custody.v1",
+    "origin": "http://127.0.0.1:54989",
+    "launcherSha256": "19b420d567664eb75f1d12634774d256d4fb92c62af624c6b55e3294d5aede78",
+    "profileAbsentMs": 1798038706126,
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798038706568,
+        "requests": [
+          {
+            "requestId": "20CF669AC02DC31B010FBB0513779A7F",
+            "method": "GET",
+            "url": "http://127.0.0.1:54989/preboot",
+            "ms": 1798038706575
+          },
+          {
+            "requestId": "41A8A1D3FA9E21688AED0BFC20C869A2",
+            "method": "GET",
+            "url": "http://127.0.0.1:54989/?alpha-preview&hearth-334-private-trial",
+            "ms": 1798038718370
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "20CF669AC02DC31B010FBB0513779A7F",
+            "url": "http://127.0.0.1:54989/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798038706581
+          },
+          {
+            "requestId": "41A8A1D3FA9E21688AED0BFC20C869A2",
+            "url": "http://127.0.0.1:54989/?alpha-preview&hearth-334-private-trial",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798038718373
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:54989/preboot",
+            "ms": 1798038706583
+          },
+          {
+            "url": "http://127.0.0.1:54989/?alpha-preview&hearth-334-private-trial",
+            "ms": 1798038718375
+          }
+        ],
+        "closedMs": 1798038842944,
+        "sessions": [
+          {
+            "name": "Session_13442512308846514",
+            "bytes": 16269,
+            "sha256": "ca7659fbd31689383099a49a568410d2e673d0680f93438fb5cc603c31e31966",
+            "visits": [
+              "http://127.0.0.1:54989/preboot",
+              "http://127.0.0.1:54989/?alpha-preview&hearth-334-private-trial"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798038843366,
+        "requests": [
+          {
+            "requestId": "66C6CE60E6461ACDF4EF22CACFDAA0A5",
+            "method": "GET",
+            "url": "http://127.0.0.1:54989/?alpha-preview&hearth-334-private-trial",
+            "ms": 1798038843372
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "66C6CE60E6461ACDF4EF22CACFDAA0A5",
+            "url": "http://127.0.0.1:54989/?alpha-preview&hearth-334-private-trial",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798038843388
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:54989/?alpha-preview&hearth-334-private-trial",
+            "ms": 1798038843390
+          }
+        ],
+        "closedMs": 1798038913832,
+        "sessions": [
+          {
+            "name": "Session_13442512308846514",
+            "bytes": 16269,
+            "sha256": "ca7659fbd31689383099a49a568410d2e673d0680f93438fb5cc603c31e31966",
+            "visits": [
+              "http://127.0.0.1:54989/preboot",
+              "http://127.0.0.1:54989/?alpha-preview&hearth-334-private-trial"
+            ]
+          },
+          {
+            "name": "Session_13442512445707464",
+            "bytes": 10804,
+            "sha256": "441a6d3e462f156cfeace69a44f056a5aac84a60a5d962e868c63fac5ddd9324",
+            "visits": [
+              "http://127.0.0.1:54989/?alpha-preview&hearth-334-private-trial"
+            ]
+          }
+        ],
+        "history": {
+          "sha256": "519f3f3e69ddf2139384146afaa6a7ffeda536fb29f481a1a7004d40e52d6c4b",
+          "rows": [
+            {
+              "id": 1,
+              "url": "http://127.0.0.1:54989/preboot",
+              "visitUs": 1798038706584303,
+              "core": 1
+            },
+            {
+              "id": 2,
+              "url": "http://127.0.0.1:54989/?alpha-preview&hearth-334-private-trial",
+              "visitUs": 1798038718377197,
+              "core": 1
+            },
+            {
+              "id": 3,
+              "url": "http://127.0.0.1:54989/?alpha-preview&hearth-334-private-trial",
+              "visitUs": 1798038843391546,
+              "core": 1
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "before": {
+    "receipt": {
+      "placementSha256": "a95ebfc37892d2e5c125ebc254fde8038e42c4dc7f0ff8c70f078f2e82b15c60",
+      "pavedStageSha256": "00efb8ccc2e91fea5fd0e13dcf215e999e75e09cbaf035bffd6fbba512d7a59d",
+      "plots": [
+        {
+          "canonicalId": "r2:temple:temperate:small:01",
+          "sourceVersion": "e33b2a9446b1cd6ba1d9ec0420c6680ad4263292f34f85a4dfe6efcaaf4054fa",
+          "origin": [
+            -2767,
+            6,
+            3486
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "e1c52a04036b849982b96bdfe3c4b5a05dfc047f97f9b3681c81244e61214eba",
+      "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+      "pack2": "3543ad21a4769a0323992d5f44a3776f3a506c505ae87a5ed15a6352214902a0",
+      "manual14": "64e0d759f343b12be9124954b8454fbae40dcf1128781d191e0df827884192b5",
+      "pack5": "dca4d4cb89a012b99b71326c2d11bb3c230502ade40cd3292c903f0d69094013",
+      "pack3": "89751533153f7169943ba7f43f74e4f21622af1f9bbf233fdcd0985ddadd16cb"
+    },
+    "roads": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "altar": {
+      "symbolicId": "pack5:093",
+      "anchor": [
+        -2760,
+        9,
+        3498
+      ],
+      "rotation": 0,
+      "variant": "runesworn-stone-altar"
+    },
+    "oak": 4
+  },
+  "front": {
+    "required": [
+      "-173,217",
+      "-173,218",
+      "sky:-173,217,0",
+      "sky:-173,218,0"
+    ],
+    "witness": {
+      "frame": 73,
+      "n": 4,
+      "ready": true,
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "pose": {
+        "x": -2759.5,
+        "z": 3476.5,
+        "feet": 6.92999016768704,
+        "yaw": 0,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "drawn": [
+        "-173,217",
+        "-173,216",
+        "-174,217",
+        "-172,217",
+        "-173,218",
+        "-174,218",
+        "-172,218",
+        "-173,219",
+        "-175,218",
+        "-171,218",
+        "-174,219",
+        "-172,219",
+        "sky:-173,217,0",
+        "sky:-173,218,0"
+      ]
+    },
+    "sha256": "281aea03de136919a954ce066bb9de2d16b7356d81e0cfa013483f50ba359dd1"
+  },
+  "course": [
+    [
+      -2759.5,
+      6.93,
+      3476.5
+    ],
+    [
+      -2759.5,
+      6.93,
+      3477.5
+    ],
+    [
+      -2759.5,
+      6.93,
+      3478.5
+    ],
+    [
+      -2759.5,
+      6.93,
+      3479.5
+    ],
+    [
+      -2759.5,
+      6.93,
+      3480.5
+    ],
+    [
+      -2759.5,
+      7,
+      3481.5
+    ],
+    [
+      -2759.4,
+      6,
+      3482.5
+    ],
+    [
+      -2759.4,
+      6,
+      3483.5
+    ],
+    [
+      -2759.4,
+      6,
+      3484.5
+    ],
+    [
+      -2759.4,
+      7,
+      3485.5
+    ],
+    [
+      -2759.4,
+      8,
+      3486.5
+    ],
+    [
+      -2759.4,
+      8,
+      3487.5
+    ],
+    [
+      -2759.5,
+      8,
+      3488.5
+    ],
+    [
+      -2759.5,
+      8,
+      3489.5
+    ],
+    [
+      -2759.5,
+      8,
+      3490.5
+    ],
+    [
+      -2759.5,
+      8,
+      3491.5
+    ],
+    [
+      -2759.5,
+      8,
+      3492.5
+    ],
+    [
+      -2759.5,
+      8,
+      3493.5
+    ],
+    [
+      -2759.5,
+      8,
+      3494.5
+    ],
+    [
+      -2759.5,
+      8,
+      3495.5
+    ],
+    [
+      -2759.5,
+      8,
+      3496.5
+    ],
+    [
+      -2759.5,
+      8,
+      3497.5
+    ]
+  ],
+  "walked": 22,
+  "religionSha256": "9fcecfb8620fec03f87f3134852d539b8d27e27c21f1cf7a2031edb92ee5cbdd",
+  "altar": {
+    "required": [
+      "-173,217",
+      "-173,218",
+      "sky:-173,217,0",
+      "sky:-173,218,0"
+    ],
+    "witness": {
+      "frame": 264,
+      "n": 4,
+      "ready": true,
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "pose": {
+        "x": -2759.5000000000014,
+        "z": 3497.3810866845197,
+        "feet": 8.000630482053175,
+        "yaw": 1.2192562495994318e-12,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "drawn": [
+        "-173,217",
+        "-173,218",
+        "-174,218",
+        "-172,218",
+        "-173,219",
+        "-174,219",
+        "-172,219",
+        "-173,220",
+        "-175,219",
+        "-171,219",
+        "-174,220",
+        "-172,220"
+      ]
+    },
+    "sha256": "4a7261fd148f2910c183754ab8cce0c83dd7c779cfcae6a29f7689e549990613"
+  },
+  "returned": 22,
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "receipt": {
+      "placementSha256": "a95ebfc37892d2e5c125ebc254fde8038e42c4dc7f0ff8c70f078f2e82b15c60",
+      "pavedStageSha256": "00efb8ccc2e91fea5fd0e13dcf215e999e75e09cbaf035bffd6fbba512d7a59d",
+      "plots": [
+        {
+          "canonicalId": "r2:temple:temperate:small:01",
+          "sourceVersion": "e33b2a9446b1cd6ba1d9ec0420c6680ad4263292f34f85a4dfe6efcaaf4054fa",
+          "origin": [
+            -2767,
+            6,
+            3486
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "e1c52a04036b849982b96bdfe3c4b5a05dfc047f97f9b3681c81244e61214eba",
+      "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+      "pack2": "3543ad21a4769a0323992d5f44a3776f3a506c505ae87a5ed15a6352214902a0",
+      "manual14": "64e0d759f343b12be9124954b8454fbae40dcf1128781d191e0df827884192b5",
+      "pack5": "dca4d4cb89a012b99b71326c2d11bb3c230502ade40cd3292c903f0d69094013",
+      "pack3": "89751533153f7169943ba7f43f74e4f21622af1f9bbf233fdcd0985ddadd16cb"
+    },
+    "roads": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "altar": {
+      "symbolicId": "pack5:093",
+      "anchor": [
+        -2760,
+        9,
+        3498
+      ],
+      "rotation": 0,
+      "variant": "runesworn-stone-altar"
+    },
+    "oak": 4
+  },
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "receipt": {
+      "placementSha256": "a95ebfc37892d2e5c125ebc254fde8038e42c4dc7f0ff8c70f078f2e82b15c60",
+      "pavedStageSha256": "00efb8ccc2e91fea5fd0e13dcf215e999e75e09cbaf035bffd6fbba512d7a59d",
+      "plots": [
+        {
+          "canonicalId": "r2:temple:temperate:small:01",
+          "sourceVersion": "e33b2a9446b1cd6ba1d9ec0420c6680ad4263292f34f85a4dfe6efcaaf4054fa",
+          "origin": [
+            -2767,
+            6,
+            3486
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "e1c52a04036b849982b96bdfe3c4b5a05dfc047f97f9b3681c81244e61214eba",
+      "profile": "0ceceb03035b442fde68a8ae498e53fd591bd7f15350df4b4c8f13377ed4b6bd",
+      "pack2": "3543ad21a4769a0323992d5f44a3776f3a506c505ae87a5ed15a6352214902a0",
+      "manual14": "64e0d759f343b12be9124954b8454fbae40dcf1128781d191e0df827884192b5",
+      "pack5": "dca4d4cb89a012b99b71326c2d11bb3c230502ade40cd3292c903f0d69094013",
+      "pack3": "89751533153f7169943ba7f43f74e4f21622af1f9bbf233fdcd0985ddadd16cb"
+    },
+    "roads": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "altar": {
+      "symbolicId": "pack5:093",
+      "anchor": [
+        -2760,
+        9,
+        3498
+      ],
+      "rotation": 0,
+      "variant": "runesworn-stone-altar"
+    },
+    "oak": 4
+  },
+  "coldReligionSha256": "9fcecfb8620fec03f87f3134852d539b8d27e27c21f1cf7a2031edb92ee5cbdd"
+}

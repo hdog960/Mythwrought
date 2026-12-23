@@ -68,6 +68,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
   candidateReceiving, candidateOnly = false }) {
   for(const entry of entries)if(entry.canonicalId===athenaeumLibraryId&&!candidateOnly)
     assert.ok(approvedAthenaeumLibraryRows.has(entry),'Twin-Wing Athenaeum requires the typed exact two-site librarian owner writer');
+  if(!candidateOnly)for(const entry of entries)if(entry.canonicalId==='r2:temple:temperate:small:01')
+    assert(approvedHearthReligionRows.has(entry),'Hearth Sanctuary requires exact two-site self-service Religion verification');
   if(!candidateOnly){
     const {villageCivicHallSources}=await import('../../src/civilization/original-civic-hall.mjs');
     for(const entry of entries)if(villageCivicHallSources.some(source=>source.canonicalId===entry.canonicalId))
@@ -213,6 +215,7 @@ const approvedSandhemRows=new WeakMap();
 const approvedTemperateGatehouseRows=new WeakSet();
 const temperateGatehouseId='r3:gatehouse:temperate:small:1';
 const approvedSnowLibraryRows=new WeakSet();
+const approvedHearthReligionRows=new WeakSet();
 const approvedSnowForgeRows=new WeakSet();
 const snowForgeId='r3:blacksmith:snow:medium:1';
 const snowLibraryId='r4:library:snow:medium:01';
@@ -276,6 +279,12 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       const { guard } = requirePrestigeHandback({ sites: prestige, prefab, approvals: expectedApprovalSha256,
         siteReviews: ports.siteReviews, verifySite: ports.verifySite });
       handbackGuards.set(row, guard);
+    }
+    if(entry.canonicalId==='r2:temple:temperate:small:01'){
+      const {validateHearthExactWriter}=await import('./reviewed-hearth-sanctuary.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&sites.length===2);
+      await validateHearthExactWriter({entry,sites,prefab,readArtifact:review.readHearthArtifact,builder:review.hearthBuilder});
+      approvedHearthReligionRows.add(row);
     }
     if(entry.canonicalId===sandhemId){
       const {verifySandhemStaffedTrial}=await import('./reviewed-sandhem-staffed-trial.mjs');

@@ -1,0 +1,136 @@
+{
+  "schema": "mythwrought.hearth-closed-save-cold-continuation.v1",
+  "origin": "http://127.0.0.1:50722",
+  "exactApp": "http://127.0.0.1:50722/?alpha-preview&hearth-334-private-trial",
+  "warmReportSha256": "cee74305a57693bdbf6a016aca5425b80b7b4e735049d25efa955435ffd7bcb5",
+  "warmClosedHistorySha256": "45911b3c2e6f67e0c3453b4c76e1a5543a73b89fca44361e766429215c0756a4",
+  "warmClosedSessionSha256": "afa37e193c344126ab4462a7847a649e71fe78f252555dcf8af238c40da6510a",
+  "seal": "cea4f16067cc89ce0c0f8568561a4a58bd6dbb5fb737baf0525a14b61424bece",
+  "nativePairSha256": "b7362542e40d73bd061d24fba238468f668a74d7585b55a2147d23161bdf7d50",
+  "warmAppTabRetired": false,
+  "clonedSavedProfileOnly": true,
+  "partialPriorCustody": true,
+  "verified": true,
+  "browserDependency": {
+    "version": "1.58.2",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "718c91812946dcfbb4b724cfa0084ee3be205c571df09094f218bc4571f43c2b",
+    "executableSha256": "7f26a37051ac798bbe82b870f1eb7743634ae79902c635f30235c96451b203d4"
+  },
+  "blankStartup": true,
+  "network": {
+    "startedMs": 1798038669949,
+    "requests": [
+      {
+        "requestId": "D00B09F4B9FC520BF6F135FCDA3DB56E",
+        "method": "GET",
+        "url": "http://127.0.0.1:50722/?alpha-preview&hearth-334-private-trial",
+        "ms": 1798038669958
+      }
+    ],
+    "responses": [
+      {
+        "requestId": "D00B09F4B9FC520BF6F135FCDA3DB56E",
+        "url": "http://127.0.0.1:50722/?alpha-preview&hearth-334-private-trial",
+        "status": 200,
+        "serviceWorker": true,
+        "ms": 1798038669977
+      }
+    ],
+    "visits": [
+      {
+        "url": "http://127.0.0.1:50722/?alpha-preview&hearth-334-private-trial",
+        "ms": 1798038669980
+      }
+    ]
+  },
+  "cold": {
+    "receipt": {
+      "placementSha256": "9d903f1e84f05aea31464ca6cebba1134b80144dd9fd4b6b2597a8b6383ee379",
+      "pavedStageSha256": "9d4cffd639af7f11c6baa7bd35ac64b227aa15d5db4bbe0bb799b94aefb20ad2",
+      "plots": [
+        {
+          "canonicalId": "r2:temple:temperate:small:01",
+          "sourceVersion": "e33b2a9446b1cd6ba1d9ec0420c6680ad4263292f34f85a4dfe6efcaaf4054fa",
+          "origin": [
+            1233,
+            8,
+            -391
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "5017fb5222212feaf906ffc5012cac6ddcf3a5fd319169ea7a4a127eaf117a57",
+      "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+      "pack2": "461a5ac732972a764f4ff25784fb074438708f838256ebf133ffb26f42ec4114",
+      "manual14": "3fa6d3df89f7aa4558f6e9e4d8d9ea6160bc37717735077d293f0029b40c0db5",
+      "pack5": "b0b3c04199de3e7b073934c5cb6bf4f44457519a169196d218d50edc4d8e8d05",
+      "pack3": "bf602b3c2cc5ad32d66fa33b63d1713c7a717099fb93ef7c7f8b2cdabd140588"
+    },
+    "roads": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "altar": {
+      "symbolicId": "pack5:093",
+      "anchor": [
+        1240,
+        11,
+        -379
+      ],
+      "rotation": 0,
+      "variant": "runesworn-stone-altar"
+    },
+    "oak": 4,
+    "ledgerSha256": "ed1d567835eaa0bf94d9a0c456c6a0ca33138d5e0c26c117ae2f84ac2f81c111",
+    "sameActualAltarUi": true
+  },
+  "originStoppedBeforeAndAfter": true,
+  "afterHistory": {
+    "sha256": "a4a59a9fe3b29f042d773c4cb8b69329219b37433297ac59e02066a6581686cd",
+    "rows": [
+      {
+        "id": 1,
+        "url": "http://127.0.0.1:50722/preboot",
+        "visitUs": 1798037779877039,
+        "core": 1
+      },
+      {
+        "id": 2,
+        "url": "http://127.0.0.1:50722/?alpha-preview&hearth-334-private-trial",
+        "visitUs": 1798037802425845,
+        "core": 1
+      },
+      {
+        "id": 3,
+        "url": "http://127.0.0.1:50722/?alpha-preview&hearth-334-private-trial",
+        "visitUs": 1798038669988855,
+        "core": 1
+      }
+    ]
+  },
+  "afterSessions": [
+    {
+      "name": "Session_13442511382150204",
+      "bytes": 15280,
+      "sha256": "afa37e193c344126ab4462a7847a649e71fe78f252555dcf8af238c40da6510a",
+      "visits": [
+        "http://127.0.0.1:50722/preboot",
+        "http://127.0.0.1:50722/?alpha-preview&hearth-334-private-trial"
+      ]
+    },
+    {
+      "name": "Session_13442512272279195",
+      "bytes": 10804,
+      "sha256": "f5828c24dd5349a0524df4926d731ff4871402b841aa1e5e601ca552b42b4a49",
+      "visits": [
+        "http://127.0.0.1:50722/?alpha-preview&hearth-334-private-trial"
+      ]
+    }
+  ]
+}

@@ -253,6 +253,13 @@ async function openOrdinarySettlementRoles(ports, scope, { catalog, readCatalog,
   const classification = settlementClassForSite(scope.site);
   const receipts = { scope, placement, paving, placementSha256, pavedStageSha256 };
   const activePorts = { ...ports, isCurrent };
+  if(classification==='village'&&biome==='temperate'&&plots.some(plot=>plot.canonicalId==='r2:temple:temperate:small:01')){
+    const {openApprovedHearthSanctuary}=await import('./ordinary-hearth-sanctuary.mjs');
+    const hearth=await openApprovedHearthSanctuary(activePorts,receipts,plots,
+      catalog??await Promise.resolve().then(readCatalog).catch(()=>null));
+    if(hearth)return Object.freeze({site:scope.site,citizens:[],isCurrent,temple:hearth.temple,observe:hearth.observe,isTradeAvailable:()=>false});
+  }
+
   if(classification==='town'&&biome==='temperate'){
     const [{includesOrdinaryAthenaeum,openOrdinaryAthenaeum},{includesOrdinaryGardenCourt,openOrdinaryGardenCourt}]=await Promise.all([
       import('./ordinary-athenaeum-librarian.mjs'),import('./ordinary-garden-court-healer.mjs')]);

@@ -1,0 +1,52 @@
+{
+  "schema": "mythwrought.production-qualification-receipt.v1",
+  "kind": "site",
+  "subject": {
+    "canonicalId": "r2:temple:temperate:small:01",
+    "sourceVersion": "e33b2a9446b1cd6ba1d9ec0420c6680ad4263292f34f85a4dfe6efcaaf4054fa",
+    "role": "self-service Eternal Flame sanctuary",
+    "placementContractSha256": "1c6aa812f335e8de8c460bc9bfa36ad04d0fa8577e12527459ac8bfd596e311c",
+    "prefabDependenciesSha256": "64d456d73d03a6230acbd096cdc6669b6a15f7d43de831225fba51383cfcb4c2"
+  },
+  "scope": {
+    "site": "civ:surface-v1:1518278573:1:-1",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120",
+    "classification": "village",
+    "biome": "temperate",
+    "origin": [
+      1233,
+      8,
+      -391
+    ],
+    "turns": 0,
+    "baselineSha256": "110bf8cdac4b118a2a842aef81f8f6bda10c10522e098721763b9d8097754c09",
+    "runtimeDependenciesSha256": "cea4f16067cc89ce0c0f8568561a4a58bd6dbb5fb737baf0525a14b61424bece",
+    "placementSha256": "9d903f1e84f05aea31464ca6cebba1134b80144dd9fd4b6b2597a8b6383ee379",
+    "pavingSha256": "9d4cffd639af7f11c6baa7bd35ac64b227aa15d5db4bbe0bb799b94aefb20ad2",
+    "placementAuthority": "ordinary",
+    "servicePath": "ordinary"
+  },
+  "evidence": {
+    "bearing": {
+      "assertion": "bearing",
+      "artifactSha256": "6b11addd3f1de7f00a33f58ad93ce480ca0f1f21bae66ffe55715ddb7e9cf4f7"
+    },
+    "road": {
+      "assertion": "road",
+      "artifactSha256": "6b11addd3f1de7f00a33f58ad93ce480ca0f1f21bae66ffe55715ddb7e9cf4f7"
+    },
+    "gameplay": {
+      "assertion": "gameplay",
+      "artifactSha256": "cee74305a57693bdbf6a016aca5425b80b7b4e735049d25efa955435ffd7bcb5"
+    },
+    "settingsSave": {
+      "assertion": "settingsSave",
+      "artifactSha256": "cee74305a57693bdbf6a016aca5425b80b7b4e735049d25efa955435ffd7bcb5"
+    },
+    "offlineRecovery": {
+      "assertion": "offlineRecovery",
+      "artifactSha256": "1fb925ee63a2ea39970268d7292b5a80aac90e12f727c728cbb6a33dbe6c5217"
+    }
+  }
+}

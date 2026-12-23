@@ -1,0 +1,62 @@
+{
+  "schema": "mythwrought.hearth-canonical-approval-append.v1",
+  "base": "1e64a1193c6d6d859d5a39aa770a17f5805c5ee0",
+  "head": "c209af71641416195b4cf2280c667f094ef8bfd3",
+  "indexPin": "09a0e5600e6031915513809d1a3557bb19fb6602fb1b55102e97a6022e86906f",
+  "unchangedPriorApprovedRows": 334,
+  "soleAppend": [
+    "r4:civic-hall:enchanted-forest:small:01",
+    "1dbb51b764673db5289ea8dfe06bc209a7fa0666bdab8db808c5ee31ba08726c"
+  ],
+  "independentCivicEvidence": [
+    {
+      "scope": {
+        "site": "civ:surface-v1:167826651:-3:3",
+        "seed": 167826651,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "artifactSha256": "677b936f020aba78a35c5edd3dfd1ae1a457bfe16f19fade79fd52675df71af2"
+    },
+    {
+      "scope": {
+        "site": "civ:surface-v1:1417612859:1:-1",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "artifactSha256": "f8583fd4ce26f214893f992822b8bfe5a7bcac7145b48726f5b851e7597d18f8"
+    }
+  ],
+  "previousApprovalSha256": "c28f8c2df3fa28d4986a3e3bfc95229d0af8c467ecbee0c65bbfb0e96e2ef663",
+  "currentApprovalSha256": "f446f00c031acff507469af6b4362176bb4fbaeea15645bf84cf89a3c510e22d",
+  "previousCompressedApprovalSha256": "e2862e6ff288b08a94d25c796c860ded0dfb4c53b8a825910f5fcc42be70e3a2",
+  "currentCompressedApprovalSha256": "c217223f5607eecd9b9a80a152fb52544f2e6d25494296edd0c0a073daaaa02c",
+  "installedSeal": "cea4f16067cc89ce0c0f8568561a4a58bd6dbb5fb737baf0525a14b61424bece",
+  "oldCanonicalSeal": "95cf56903fd9e207ebef5382cdeb032aac44637c625213d4f1b1b3a54bc1b24a",
+  "currentCanonicalSeal": "1558da9e978d6ae3a060e59af1ce8653167cd3f88fc7fba3c5dec8a66a936c54",
+  "originalReceiptPins": [
+    "365843f140486a3a65df3801a169f1bd027b909315f9891fc5b71292af7f9f5d",
+    "3f0cff52c3cb4a8ffed823245929d4adb1c61044c0bd1c74e848aae972dec6e7",
+    "1edf0ac7409b1e37667ddd9242b1f84a12022d4af774fc9e0c872b106b9a7716"
+  ],
+  "originalClosurePin": "64d456d73d03a6230acbd096cdc6669b6a15f7d43de831225fba51383cfcb4c2",
+  "manifestDelta": [
+    "./",
+    "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+    "./assets/civilization/ordinary-desert-production/catalog.json.gz",
+    "./assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+    "./assets/civilization/ordinary-desert-production/services/1dbb51b764673db5289ea8dfe06bc209a7fa0666bdab8db808c5ee31ba08726c.json.gz",
+    "./index.html",
+    "./src/app-update.mjs",
+    "./src/civilization/original-civic-hall.mjs",
+    "./sw-m5.js",
+    "./sw-nonblock-stage.js"
+  ],
+  "gitDelta": [
+    "src/app-update.mjs",
+    "src/civilization/original-civic-hall.mjs",
+    "tools/civilization/preflight-town-residential-dispatch.mjs",
+    "tools/civilization/prepare-town-residential.mjs"
+  ],
+  "noNewSiteAuthority": true,
+  "noNewGameplayClaim": true
+}

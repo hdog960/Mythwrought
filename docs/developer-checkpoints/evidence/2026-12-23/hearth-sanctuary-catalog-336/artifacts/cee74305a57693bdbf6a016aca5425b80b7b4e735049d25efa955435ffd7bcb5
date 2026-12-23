@@ -1,0 +1,367 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1518278573:1:-1",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:temple:temperate:small:01",
+    "sourceVersion": "e33b2a9446b1cd6ba1d9ec0420c6680ad4263292f34f85a4dfe6efcaaf4054fa",
+    "origin": [
+      1233,
+      8,
+      -391
+    ],
+    "turns": 0
+  },
+  "priorNativePairSha256": "b7362542e40d73bd061d24fba238468f668a74d7585b55a2147d23161bdf7d50",
+  "priorNativeReportSha256": "6b11addd3f1de7f00a33f58ad93ce480ca0f1f21bae66ffe55715ddb7e9cf4f7",
+  "manifestSha256": "cea4f16067cc89ce0c0f8568561a4a58bd6dbb5fb737baf0525a14b61424bece",
+  "privateOnly": true,
+  "admitted": false,
+  "verified": false,
+  "browserDependency": {
+    "version": "1.58.2",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "718c91812946dcfbb4b724cfa0084ee3be205c571df09094f218bc4571f43c2b",
+    "executableSha256": "7f26a37051ac798bbe82b870f1eb7743634ae79902c635f30235c96451b203d4"
+  },
+  "elapsed": {
+    "front": 58281,
+    "actual-waypoints": 58305,
+    "joined": 121039
+  },
+  "errors": [],
+  "browserCustody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:50722",
+    "profileAbsentMs": 1798037779412,
+    "launcherSha256": "8e05f93abc37108869a285d331bf3022ee4ade101b3149612dfe87e7c1f342f8",
+    "helperSha256": "8410b48e6751d304b5cec87fc6481ccc46f5602ff5b8fb29f0afcc1ec66cb628",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798037779860,
+        "requests": [
+          {
+            "requestId": "805D9C9AA45B7CB431AA8A9692D2BAC2",
+            "method": "GET",
+            "url": "http://127.0.0.1:50722/preboot",
+            "ms": 1798037779868
+          },
+          {
+            "requestId": "DB6B9F4799809153C0B1C13596793385",
+            "method": "GET",
+            "url": "unexpected",
+            "ms": 1798037802419
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "805D9C9AA45B7CB431AA8A9692D2BAC2",
+            "url": "http://127.0.0.1:50722/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798037779874
+          },
+          {
+            "requestId": "DB6B9F4799809153C0B1C13596793385",
+            "url": "unexpected",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798037802421
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:50722/preboot",
+            "ms": 1798037779876
+          },
+          {
+            "url": "unexpected",
+            "ms": 1798037802424
+          }
+        ]
+      }
+    ]
+  },
+  "before": {
+    "receipt": {
+      "placementSha256": "9d903f1e84f05aea31464ca6cebba1134b80144dd9fd4b6b2597a8b6383ee379",
+      "pavedStageSha256": "9d4cffd639af7f11c6baa7bd35ac64b227aa15d5db4bbe0bb799b94aefb20ad2",
+      "plots": [
+        {
+          "canonicalId": "r2:temple:temperate:small:01",
+          "sourceVersion": "e33b2a9446b1cd6ba1d9ec0420c6680ad4263292f34f85a4dfe6efcaaf4054fa",
+          "origin": [
+            1233,
+            8,
+            -391
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "5017fb5222212feaf906ffc5012cac6ddcf3a5fd319169ea7a4a127eaf117a57",
+      "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+      "pack2": "461a5ac732972a764f4ff25784fb074438708f838256ebf133ffb26f42ec4114",
+      "manual14": "3fa6d3df89f7aa4558f6e9e4d8d9ea6160bc37717735077d293f0029b40c0db5",
+      "pack5": "b0b3c04199de3e7b073934c5cb6bf4f44457519a169196d218d50edc4d8e8d05",
+      "pack3": "bf602b3c2cc5ad32d66fa33b63d1713c7a717099fb93ef7c7f8b2cdabd140588"
+    },
+    "roads": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "altar": {
+      "symbolicId": "pack5:093",
+      "anchor": [
+        1240,
+        11,
+        -379
+      ],
+      "rotation": 0,
+      "variant": "runesworn-stone-altar"
+    },
+    "oak": 4
+  },
+  "front": {
+    "required": [
+      "77,-24",
+      "77,-25",
+      "sky:77,-25,0"
+    ],
+    "witness": {
+      "frame": 79,
+      "n": 4,
+      "ready": true,
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "pose": {
+        "x": 1240.5,
+        "z": -400.5,
+        "feet": 6.929990098667145,
+        "yaw": 0,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "drawn": [
+        "77,-26",
+        "77,-25",
+        "76,-25",
+        "77,-24",
+        "76,-24",
+        "75,-24",
+        "sky:77,-25,0"
+      ]
+    },
+    "sha256": "16b6b2bd01dfb41bdcf2b7715bb782f17833313592b00d5c2d0d47518403e2f3"
+  },
+  "course": [
+    [
+      1240.5,
+      6.93,
+      -400.5
+    ],
+    [
+      1240.5,
+      6.93,
+      -399.5
+    ],
+    [
+      1240.5,
+      6.93,
+      -398.5
+    ],
+    [
+      1240.5,
+      6.93,
+      -397.5
+    ],
+    [
+      1240.5,
+      6.93,
+      -396.5
+    ],
+    [
+      1240.5,
+      7,
+      -395.5
+    ],
+    [
+      1240.6,
+      7,
+      -394.5
+    ],
+    [
+      1240.6,
+      7,
+      -393.5
+    ],
+    [
+      1240.6,
+      8,
+      -392.5
+    ],
+    [
+      1240.6,
+      9,
+      -391.5
+    ],
+    [
+      1240.6,
+      10,
+      -390.5
+    ],
+    [
+      1240.6,
+      10,
+      -389.5
+    ],
+    [
+      1240.5,
+      10,
+      -388.5
+    ],
+    [
+      1240.5,
+      10,
+      -387.5
+    ],
+    [
+      1240.5,
+      10,
+      -386.5
+    ],
+    [
+      1240.5,
+      10,
+      -385.5
+    ],
+    [
+      1240.5,
+      10,
+      -384.5
+    ],
+    [
+      1240.5,
+      10,
+      -383.5
+    ],
+    [
+      1240.5,
+      10,
+      -382.5
+    ],
+    [
+      1240.5,
+      10,
+      -381.5
+    ],
+    [
+      1240.5,
+      10,
+      -380.5
+    ],
+    [
+      1240.5,
+      10,
+      -379.5
+    ]
+  ],
+  "walked": 22,
+  "religionSha256": "ed1d567835eaa0bf94d9a0c456c6a0ca33138d5e0c26c117ae2f84ac2f81c111",
+  "altar": {
+    "required": [
+      "77,-24",
+      "77,-25",
+      "sky:77,-25,0"
+    ],
+    "witness": {
+      "frame": 259,
+      "n": 4,
+      "ready": true,
+      "missing": [],
+      "pending": [],
+      "faults": [],
+      "pose": {
+        "x": 1240.5000000000005,
+        "z": -379.6088138593577,
+        "feet": 10.000683441877364,
+        "yaw": -4.1012055093708394e-13,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "drawn": [
+        "77,-25",
+        "77,-24",
+        "76,-24",
+        "78,-24",
+        "77,-23",
+        "76,-23",
+        "78,-23",
+        "75,-23",
+        "77,-22",
+        "79,-23",
+        "76,-22",
+        "78,-22",
+        "75,-22"
+      ]
+    },
+    "sha256": "6f0f6371abf72441dcede5d994b47e9f8f4e079b131a1e395c0f2d53ab35cd87"
+  },
+  "returned": 22,
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "receipt": {
+      "placementSha256": "9d903f1e84f05aea31464ca6cebba1134b80144dd9fd4b6b2597a8b6383ee379",
+      "pavedStageSha256": "9d4cffd639af7f11c6baa7bd35ac64b227aa15d5db4bbe0bb799b94aefb20ad2",
+      "plots": [
+        {
+          "canonicalId": "r2:temple:temperate:small:01",
+          "sourceVersion": "e33b2a9446b1cd6ba1d9ec0420c6680ad4263292f34f85a4dfe6efcaaf4054fa",
+          "origin": [
+            1233,
+            8,
+            -391
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "banks": {
+      "base": "5017fb5222212feaf906ffc5012cac6ddcf3a5fd319169ea7a4a127eaf117a57",
+      "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+      "pack2": "461a5ac732972a764f4ff25784fb074438708f838256ebf133ffb26f42ec4114",
+      "manual14": "3fa6d3df89f7aa4558f6e9e4d8d9ea6160bc37717735077d293f0029b40c0db5",
+      "pack5": "b0b3c04199de3e7b073934c5cb6bf4f44457519a169196d218d50edc4d8e8d05",
+      "pack3": "bf602b3c2cc5ad32d66fa33b63d1713c7a717099fb93ef7c7f8b2cdabd140588"
+    },
+    "roads": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "altar": {
+      "symbolicId": "pack5:093",
+      "anchor": [
+        1240,
+        11,
+        -379
+      ],
+      "rotation": 0,
+      "variant": "runesworn-stone-altar"
+    },
+    "oak": 4
+  },
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'http://127.0.0.1:50722/?alpha-preview&hearth-334-private-trial'\n- 'http://127.0.0.1:50722/?alpha-preview'\n"
+}
