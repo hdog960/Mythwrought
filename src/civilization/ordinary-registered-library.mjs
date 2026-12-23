@@ -303,6 +303,262 @@ export const registeredLibrarySources=freeze([{
     },
     "floorAsset": "live:wood"
   }
+},
+{
+  "canonicalId": "r4:library:temperate:small:01",
+  "sourceVersion": "90ebb5d1ada989b77fa04ff90ed716ad16e1f38538add6602c18d9c68402847b",
+  "biome": "temperate",
+  "size": "small",
+  "settlement": "village",
+  "key": "r4-library-temperate-small-01",
+  "building": "Temperate Village Library 01",
+  "displayName": "Village Librarian",
+  "placementContractSha256": "9081da31ffb65e631467523c792ba6e1056e2fd13a16fdb3aeea2fb18a0f55ed",
+  "station": {
+    "extents": {
+      "x": 17,
+      "z": 19
+    },
+    "course": [
+      [
+        8.5,
+        2,
+        5.5
+      ],
+      [
+        8.5,
+        2,
+        6.5
+      ],
+      [
+        9.5,
+        2,
+        6.5
+      ],
+      [
+        10.5,
+        2,
+        6.5
+      ],
+      [
+        11.5,
+        2,
+        6.5
+      ],
+      [
+        12.5,
+        2,
+        6.5
+      ],
+      [
+        13.5,
+        2,
+        6.5
+      ]
+    ],
+    "publicCell": [
+      13,
+      2,
+      6
+    ],
+    "entrance": {
+      "at": [
+        8,
+        2,
+        1
+      ],
+      "facing": "north"
+    },
+    "entry": [
+      [
+        8,
+        2,
+        1
+      ],
+      [
+        8,
+        2,
+        2
+      ],
+      [
+        8,
+        2,
+        3
+      ],
+      [
+        8,
+        2,
+        4
+      ],
+      [
+        8,
+        2,
+        5
+      ]
+    ],
+    "doorway": {
+      "kind": "door",
+      "at": [
+        10,
+        2,
+        6
+      ],
+      "facing": "east",
+      "plannedClosure": "pack2:020"
+    },
+    "floorAsset": "live:wood"
+  }
+},
+{
+  "canonicalId": "r4:library:temperate:small:02",
+  "sourceVersion": "d4c885347741c518d8b56526d9da2a9e061cd9262953e68a55e9251af39b0f5e",
+  "biome": "temperate",
+  "size": "small",
+  "settlement": "village",
+  "key": "r4-library-temperate-small-02",
+  "building": "Temperate Village Library 02",
+  "displayName": "Village Librarian",
+  "placementContractSha256": "cc656c84760579a9c10c9db56c94d4027231882f86cc51dcd47f7bff31090647",
+  "station": {
+    "extents": {
+      "x": 24,
+      "z": 25
+    },
+    "course": [
+      [
+        12.5,
+        2,
+        5.5
+      ],
+      [
+        12.5,
+        2,
+        6.5
+      ],
+      [
+        12.5,
+        2,
+        7.5
+      ],
+      [
+        12.5,
+        2,
+        8.5
+      ],
+      [
+        12.5,
+        2,
+        9.5
+      ],
+      [
+        12.5,
+        2,
+        10.5
+      ],
+      [
+        12.5,
+        2,
+        11.5
+      ],
+      [
+        12.5,
+        2,
+        12.5
+      ],
+      [
+        12.5,
+        2,
+        13.5
+      ],
+      [
+        12.5,
+        2,
+        14.5
+      ],
+      [
+        12.5,
+        2,
+        15.5
+      ],
+      [
+        12.5,
+        2,
+        16.5
+      ],
+      [
+        13.5,
+        2,
+        16.5
+      ],
+      [
+        14.5,
+        2,
+        16.5
+      ],
+      [
+        15.5,
+        2,
+        16.5
+      ],
+      [
+        16.5,
+        2,
+        16.5
+      ],
+      [
+        17.5,
+        2,
+        16.5
+      ],
+      [
+        18.5,
+        2,
+        16.5
+      ]
+    ],
+    "publicCell": [
+      18,
+      2,
+      16
+    ],
+    "entrance": {
+      "at": [
+        12,
+        2,
+        1
+      ],
+      "facing": "north"
+    },
+    "entry": [
+      [
+        12,
+        2,
+        1
+      ],
+      [
+        12,
+        2,
+        2
+      ],
+      [
+        12,
+        2,
+        3
+      ],
+      [
+        12,
+        2,
+        4
+      ],
+      [
+        12,
+        2,
+        5
+      ]
+    ],
+    "doorway": null,
+    "floorAsset": "live:wood"
+  }
 }]);
 export const registeredLibraryFor=plot=>registeredLibrarySources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot?.sourceVersion)??null;
 export const includesRegisteredLibrary=plots=>plots?.some(p=>p.turns===0&&registeredLibraryFor(p))===true;
