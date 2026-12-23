@@ -193,11 +193,14 @@ export async function bindPendingWriterSources({root,builder,entries}){
       (entry.source===undefined || entry.source==='frozen-builder-pending' ||
         entry.source?.path===exact.source.path && entry.source?.blob===exact.source.blob),
     'pending-source-mismatch: '+(record.reason??entry.canonicalId));
-    check((entry.placement===undefined || jsha(entry.placement)===record.contractSha256) &&
-      (entry.contractSha256===undefined || entry.contractSha256===record.contractSha256) &&
-      (entry.placementContractSha256===undefined || entry.placementContractSha256===record.contractSha256),
+    const expanded=entry.placement?.orientations;
+    const mixed=entry.canonicalId.startsWith('r1:house:')&&Array.isArray(expanded)&&expanded.length>1&&expanded[0]===0&&expanded.every((v,i)=>Number.isInteger(v)&&v>=0&&v<4&&(i===0||v>expanded[i-1]))&&jsha({...entry.placement,orientations:[0]})===record.contractSha256;
+    const expected=mixed?jsha(entry.placement):record.contractSha256;
+    check((entry.placement===undefined || jsha(entry.placement)===expected) &&
+      (entry.contractSha256===undefined || entry.contractSha256===expected) &&
+      (entry.placementContractSha256===undefined || entry.placementContractSha256===expected),
     'pending-contract-mismatch');
-    return exact;
+    return mixed?{...exact,placement:entry.placement}:exact;
   });
   // Same bounded geometry transport as prepare-passive-prestige-review, without
   // modifying the baseline. Only the guarded owner writer may persist a result.

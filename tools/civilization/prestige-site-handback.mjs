@@ -62,7 +62,7 @@ export function checkResidentialReceiverAppend(before,after,id,version) {
   need(!a.templates.some(x=>x.house===id||x.sourceVersion===version)&&!Object.hasOwn(a.fixtures,id),'residential source already in receiver');
   const extra=b.templates.slice(a.templates.length);
   same(b.templates.slice(0,a.templates.length),a.templates,'changed earlier residential templates');
-  need(extra.length>0&&extra.every(x=>x.house===id&&x.sourceVersion===version&&typeof x.room==='string')&&new Set(extra.map(x=>x.room)).size===extra.length,'foreign or duplicate residential templates');
+  need(extra.length>0&&extra.every(x=>x.house===id&&x.sourceVersion===version&&typeof x.room==='string')&&new Set(extra.map(x=>JSON.stringify([x.turns??0,x.room]))).size===extra.length,'foreign or duplicate residential templates');
   const {[id]:fixture,...others}=b.fixtures;
   same(others,a.fixtures,'changed earlier residential fixtures');
   // The stock residential receiver omits an overlay when its exact native source
@@ -159,7 +159,7 @@ function deployment(target,{sameSealOnly=false}={}) {
   if(!delta.length)return [];
   // Same installed runtime seal: committed developer-only scripts do not invalidate real play.
   // Cross-seal proofs retain the original narrow deployment allowlist and replay rules.
-  const detached=p=>/^tools\/civilization\/[a-z0-9._-]+\.(mjs|md)$/.test(p)||/^tests\/(?:civ-|reviewed-)[a-z0-9._-]+\.(test|replay)\.mjs$/.test(p);
+  const detached=p=>['tests/passive-town-native-route.test.mjs','tests/civ-prestige-initial-road-browser.mjs'].includes(p)||/^tools\/civilization\/[a-z0-9._-]+\.(mjs|md)$/.test(p)||/^tests\/(?:civ-|reviewed-)[a-z0-9._-]+\.(test|replay)\.mjs$/.test(p);
   need(sameSealOnly?delta.every(detached):tools.every(p=>delta.includes(p))&&delta.every(p=>[...tools,...capturedTools].includes(p)),'unexpected changes after sealed build: '+delta.join(', '));
   const {assets}=JSON.parse(git('cat-file','blob',target+':'+manifest));
   const tree=git('ls-tree','-z',target,'--',...delta).toString().split('\0').filter(Boolean);

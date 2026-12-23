@@ -58,7 +58,10 @@ export async function preflightPrefab({root, candidate, contract, authored, curr
   const mode = canonicalId.startsWith('r1:house:') ? '--selected-houses' : '--selected-hearth-services';
   const source = authored.source;
   const turns = authored.currentRun?.turns ?? (contract?.orientations?.length===1 ? contract.orientations[0] : report.results?.[0]?.turns);
-  const native = selectNativeTurnProof(report,{canonicalId,sourceVersion,contract,turns});
+  const mixed=role==='residence'&&contract?.orientations?.length>1;
+  const exactContract=mixed?{...contract,orientations:[turns]}:contract;
+  if(mixed&&!contract.orientations.every(turn=>selectNativeTurnProof(report,{canonicalId,sourceVersion,contract:{...contract,orientations:[turn]},turns:turn})))return restore('uncertified-residential-turn');
+  const native = selectNativeTurnProof(report,{canonicalId,sourceVersion,contract:exactContract,turns});
   // A report must never opt itself into compact mounting. A separately pinned
   // run description can request it for a non-passive original.
   const run = authored.currentRun;
@@ -69,7 +72,7 @@ export async function preflightPrefab({root, candidate, contract, authored, curr
       native?.canonicalId !== canonicalId || native.sourceVersion !== sourceVersion ||
       native.state !== 'native-compatible' || !digest.test(native.nativeSnapshot) ||
       !Number.isSafeInteger(native.nativeAccess?.walkableCellsChecked) || native.nativeAccess.walkableCellsChecked < 1 ||
-      hash(native.placement ?? null) !== hash(contract) || turns === undefined || report.scopeMode !== mode ||
+      hash(native.placement ?? null) !== hash(exactContract) || turns === undefined || report.scopeMode !== mode ||
       ![true,false,undefined].includes(report.allowCompactPack1) ||
       (snapshot !== undefined && native.nativeSnapshot !== snapshot) ||
       (run?.reportSha256 !== undefined && run.reportSha256 !== pin))
@@ -103,7 +106,7 @@ export async function preflightPrefab({root, candidate, contract, authored, curr
   };
   const check = await assessIntrinsicReuse({root, builder:identity, approvedBuilderHead:pins.expectedBuilderHead,
     reportBytes:physical, reportSha256:pin, read:checkedRead, request:{canonicalId,sourceVersion,mode,turns,
-      allowCompactPack1,placementContractSha256:hash(contract)}});
+      allowCompactPack1,placementContractSha256:hash(exactContract)}});
   // The assessor uses "fresh" for BOTH drift and invalid proof. Only actual drift is repairable here.
   if (unreadable) {
     firstDependency ??= {path:unreadable,expected:rows.get(unreadable) ?? null,actual:null};

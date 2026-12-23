@@ -1,5 +1,7 @@
 import {checkGeneratedTreeBearing} from './generated-tree-bearing-repair.mjs';
 import {checkCaveBearing} from './cave-bearing-repair.mjs';
+import {physicalRegionAt} from '../../src/world-height.mjs';
+import {visualFrameHandoff} from '../../tests/helpers/civ-prestige-visual-handoff.mjs';
 // Read already sealed, per-original review handoffs. No grant, policy creation or production writer.
 // See prepublish-prestige.md. A live decision still requires the independent owner's reviewed entries.
 import {requirePrestigeHandback} from './prestige-site-handback.mjs';
@@ -173,6 +175,25 @@ function inspectInstalledEvidence(receipt,artifact,entry,mounted,launch,seen,sto
   }
   const {keys,hits}=r.ownerCoverage;
   assert(keys.length&&hits.every(h=>h.count>=4));assert.deepEqual(hits.map(h=>h.key).sort(),keys);
+  if(r.frontResidency.method==='stock-frustum-draw-witness-v1'){
+    assert(pose,'selected visual requires authenticated orientation');
+    const rows=mounted.original.placements.map(row=>({at:pose.globalAt(row.at)}));
+    assert.deepEqual(keys,[...new Set(rows.map(row=>physicalRegionAt(...row.at).key))].sort(),'incomplete source owner coverage');
+    const views=[r.frontResidency,r.returnResidency,...(twoDoor?[r.secondResidency]:[])];
+    for(const [i,view] of views.entries()){
+      assert.equal(view.method,'stock-frustum-draw-witness-v1');
+      const threshold=i===2?pose.orientation.doors[1].threshold.at:pose.threshold.at;
+      assert.deepEqual(view.target,[threshold[0]+.5,threshold[1]+1.8,threshold[2]+.5]);
+      for(const sample of [view.before,view.after]){
+        const f=sample.last,[dx,dy,dz]=f.camera.forward;
+        const recomputed=visualFrameHandoff(rows,{...f,yaw:Math.atan2(dx,dz),pitch:Math.atan2(dy,Math.hypot(dx,dz)),graphics:{shaderReady:true,lost:false,faults:f.faults}},{target:view.target,priorFrame:0});
+        assert(recomputed.legal&&recomputed.aimed&&recomputed.fresh&&recomputed.healthy&&recomputed.expected.length);
+        assert.deepEqual(recomputed.expected,view.keys);assert.deepEqual(recomputed.ineligible,view.deferred);
+        for(const k of ['missing','pending','notDrawn'])assert.deepEqual(recomputed[k],[]);
+        assert(view.deferred.every(key=>keys.includes(key)),'deferred source owner absent from actual route');
+      }
+    }
+  }
   if(audit.schema===continuationAuditSchema)return {report:r,launcher:r.originalLauncherSha256};
   assert.equal(audit.reportSha256,e.gameplay.artifactSha256);
   if(!control || audit.launcherSha256===stockLauncher || 'browserCustody' in r || 'documentHistory' in audit)
@@ -354,7 +375,10 @@ export async function prepare({indexFile,indexPin,control=false,siteReviews,veri
   }
   const nativeReport=JSON.parse(artifact(authored.archivedPhysicalSha256??authored.pins['native.json']));
   const provedTurn=placement.orientations.length===1 ? placement.orientations[0] : (nativeReport.results?.[0]??nativeReport.result)?.turns;
-  const native=selectNativeTurnProof(nativeReport,{canonicalId:id,sourceVersion:version,contract:placement,turns:provedTurn});
+  const mixed=entry.role==='residence'&&placement.orientations.length>1;
+  const perTurn=turn=>mixed?{...placement,orientations:[turn]}:placement;
+  if(mixed)for(const turn of placement.orientations)assert(selectNativeTurnProof(nativeReport,{canonicalId:id,sourceVersion:version,contract:perTurn(turn),turns:turn}),'uncertified residential turn');
+  const native=selectNativeTurnProof(nativeReport,{canonicalId:id,sourceVersion:version,contract:perTurn(provedTurn),turns:provedTurn});
   assert(native,'no exact native proof for the reviewed contract and turn');
   if(!control&&native.pairedDoorSha256)assert(process.env.BUILDER,'external panels require their original frozen producer');
   const {mounted,fixture}=await expectedMount(source,authored,native,artifact);
@@ -374,7 +398,7 @@ export async function prepare({indexFile,indexPin,control=false,siteReviews,veri
     const {report:r,launcher:tested}=inspected;
     if(town&&!control)assert.equal(JSON.parse(artifact(row.launch)).executedLauncherSha256,sha(townRunnerBytes(read(stockRunner))),'a Town run needs the exact Town copy of the stock runner');
     assert.equal(site.scope.runtimeDependenciesSha256,row.seal);
-    assert.equal(site.scope.turns,native.turns,'the native run proved a different turn');
+    assert(mixed?selectNativeTurnProof(nativeReport,{canonicalId:id,sourceVersion:version,contract:perTurn(site.scope.turns),turns:site.scope.turns}):site.scope.turns===native.turns,'the native run proved a different turn');
     if(!control&&!occupiedReview&&!firstRoadReview)assert.equal(tested,launcher,'changed launcher');
     if(native.nativeAccess.beacon){
       assert.deepEqual(r.mounted.beacon,native.nativeAccess.beacon);

@@ -17,6 +17,7 @@ import {inspectSavedVillageStage} from '../tools/civilization/village-plot-repla
 import {recoverScopedSettlementFixture} from './helpers/civ-reviewed-offline-stage.mjs';
 import {startColdCustody,retireSavedTab} from './helpers/civ-prestige-cold-custody.mjs';
 import {walkStockStopBatch,aimStockVoxel} from './helpers/aetherwilds-stock-walk.mjs';
+import {visualFrameHandoff} from './helpers/civ-prestige-visual-handoff.mjs';
 import {checkTurnedStage,orientPrestigeOriginal,orientTwoDoorOriginal,viewLighthouseSignal} from '../tools/civilization/prestige-pose.mjs';
 import {checkTwoDoorGround,circuitCovers,openPendingTwoDoor,readTwoDoorPlan,twoDoorCircuit,twoDoorPlanKind,walkTwoDoors} from '../tools/civilization/two-door-plan.mjs';
 
@@ -384,15 +385,47 @@ try{
     }
     return {first,last,consecutive,ok:consecutive>=frames};
   };
+  // Stock frustum and actual draw witness, not a rectangular guessed 5x5 owner
+  // window. Every visible authored owner must really be drawn; offscreen owners
+  // are proven separately by the full-route owner coverage below.
+  const visualRows=original.placements.map(row=>({at:globalAt(row.at)}));
   async function takeExterior(name,file,at=route[0]){
-    const input={keys:[...ownersNear(at)].sort(),road:at};
-    const capture=report[name+'Residency']={keys:input.keys};
-    capture.before=await page.evaluate(exterior,{...input,frames:4});
-    assert(capture.before.ok,JSON.stringify(capture.before.last));
-    const bytes=await page.screenshot({path:resolve(out,file)});
-    capture.after=await page.evaluate(exterior,{...input,frames:1});
-    assert(capture.after.ok,JSON.stringify(capture.after.last));
-    return sha(bytes);
+    const entrance=name==='second'&&twoDoor?mounted.doors[1].entrance.at:threshold.at;
+    const target=[entrance[0]+.5,entrance[1]+1.8,entrance[2]+.5];
+    await aimStockVoxel(page,entrance,1.8);
+    const capture=report[name+'Residency']={method:'stock-frustum-draw-witness-v1',target};
+    await page.evaluate(()=>window.__mythwroughtTest.startCivVisualWitness());
+    async function observe(frames){
+      const started=Date.now();let previous=-1,consecutive=0,last,first,lastKeys;
+      while(Date.now()-started<16000){
+        const frame=await page.evaluate(()=>window.__mythwroughtTest.civVisualWitnessFrame());
+        if(!frame||frame.frame===previous){await new Promise(r=>setTimeout(r,70));continue;}
+        const evidence=visualFrameHandoff(visualRows,frame,{target,priorFrame:0}),p=frame.pose;
+        const grounded=p.onGround&&!p.creative&&Math.hypot(p.x-at[0],p.z-at[2])<=.18&&Math.abs(p.feet-at[1])<=.025;
+        const selectedReady=evidence.legal&&evidence.aimed&&evidence.fresh&&evidence.healthy&&evidence.expected?.length>0&&!evidence.missing.length&&!evidence.pending.length&&!evidence.notDrawn.length;
+        // Some distant, occluded owners share the frustum but are not in the
+        // renderer's actual selected window. They are not claimed drawn here:
+        // the report keeps them and the full grounded route must cover each.
+        const ready=selectedReady&&grounded,keys=JSON.stringify([evidence.expected??[],evidence.ineligible??[]]);
+        last={...evidence,ready,frame:frame.frame,faults:frame.graphics?.faults??[],camera:frame.camera,pose:p,wanted:frame.wanted,resident:frame.resident,drawn:frame.drawn};
+        first??=last;
+        consecutive=ready?(keys===lastKeys?consecutive+1:1):0;lastKeys=keys;previous=frame.frame;
+        if(consecutive>=frames)return {first,last,consecutive,ok:true};
+        if(!evidence.healthy&&evidence.reason==='graphics')break;
+        await new Promise(r=>setTimeout(r,70));
+      }
+      return {first,last,consecutive,ok:false};
+    }
+    try{
+      capture.before=await observe(4);
+      assert(capture.before.ok,JSON.stringify(capture.before.last));
+      capture.keys=capture.before.last.expected;capture.deferred=capture.before.last.ineligible;
+      const bytes=await page.screenshot({path:resolve(out,file)});
+      capture.after=await observe(1);
+      assert(capture.after.ok,JSON.stringify(capture.after.last));
+      assert.deepEqual(capture.after.last.expected,capture.keys);assert.deepEqual(capture.after.last.ineligible,capture.deferred);
+      return sha(bytes);
+    }finally{await page.evaluate(()=>window.__mythwroughtTest.stopCivVisualWitness());}
   }
   report.front=await takeExterior('front','front.png');
   // A large original can span more owners than the renderer keeps at once.

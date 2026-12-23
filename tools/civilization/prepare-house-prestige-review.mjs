@@ -41,13 +41,15 @@ export async function proveResidentBedRoutes({pair,receiving,original}){
 
 /** Files the bytes of one native report and two finished runs. `seen` is the sentence of the person who looked at the pictures. */
 export async function assembleHousePacket({frozen,nativeBytes,runs,seen,approvals}){
-  const native=JSON.parse(nativeBytes),[row]=native.results,{canonicalId,sourceVersion,placement,turns}=row,original={canonicalId,sourceVersion};
+  const native=JSON.parse(nativeBytes),[row]=native.results,{canonicalId,sourceVersion,placement:basePlacement,turns}=row,original={canonicalId,sourceVersion};
   assert(native.scopeMode==='--selected-houses'&&native.results.length===1&&row.state==='native-compatible'&&turns===0,'needs one native house at turn zero');
   assert.deepEqual([native.builderHead,native.builderTree],[frozen.builderHead,frozen.builderTree],'native report from another Builder');
   assert(runs.length===2&&typeof seen==='string'&&/\S/.test(seen),'needs two runs and a sentence from the person who looked at the pictures');
   const record=frozen.sources.get(canonicalId),{blueprint}=await readPinnedBlueprint(frozen.inherited,record),payload=json(blueprint);
   assert.equal(sha(payload),sourceVersion);
-  const receiving=await prepareResidentialReceiving({blueprint,result:row,fixtureSha256:hash(row.fixtureOverrides),contractSha256:hash(placement)});
+  const orientations=[...new Set([0,...runs.map(run=>JSON.parse(run.report).plot.turns)])].sort();
+  const placement={...basePlacement,orientations};
+  const receiving=await prepareResidentialReceiving({blueprint,result:row,fixtureSha256:hash(row.fixtureOverrides),contractSha256:hash(basePlacement),orientations});
   const files=new Map(),store=bytes=>{files.set(sha(bytes),bytes);return sha(bytes)};
   store(payload);
   const report=store(nativeBytes),sites=[];
@@ -79,7 +81,7 @@ export async function assembleHousePacket({frozen,nativeBytes,runs,seen,approval
     prefabDependenciesSha256:subject.prefabDependenciesSha256}),
   'prefab.unsigned.json':json({schema,kind:'prefab',subject,evidence:Object.fromEntries(prefabChecks.map(check=>[check,{artifactSha256:authored,assertion:check}]))})};
   sites.forEach(({pair,result:run,pins:own},i)=>{
-    const {identity:{biome,classification},plot:{origin}}=run,before=run.beforeSha256;
+    const {identity:{biome,classification},plot:{origin,turns}}=run,before=run.beforeSha256;
     const scope={...pair.scope,biome,classification,origin,turns,baselineSha256:before,runtimeDependenciesSha256:run.manifestPin,
       placementSha256:sha(pair.placement),pavingSha256:sha(pair.paving),placementAuthority:'prestige',servicePath:'ordinary',
       prestigePlanSha256:run.planSha256,prestigeBeforeSha256:before};
@@ -114,5 +116,5 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   await Promise.all([...[...files].map(([name,bytes])=>write('review/artifacts/'+name,bytes)),
     ...Object.entries(documents).map(([name,bytes])=>write('review/'+name,bytes)),
     write('index.json',json(index)),write('residential-receiving.mjs',receiving.module)]);
-  console.log(JSON.stringify({index:join(out,'index.json'),sha256:hash(index),homes:receiving.rooms.length,rooms:receiving.state,grantsAuthority:false}));
+  console.log(JSON.stringify({index:join(out,'index.json'),sha256:hash(index),homes:receiving.capacity,rooms:receiving.state,grantsAuthority:false}));
 }
