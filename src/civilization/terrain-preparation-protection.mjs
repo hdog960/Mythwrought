@@ -299,7 +299,7 @@ function inspectNaturalCell(world, at, action, { reservedAt = null, knownEmptyOw
         naturalCaveStoneNeighbor===true&&(dy===-1||dy===0&&(dx!==0||dz!==0)||
           dy===1&&allowVerifiedCaveShelfAbove===true&&isPrestigeOrdinaryCaveStoneShelf(world,cell,{reservedAt,knownEmptyOwners})),
         action==='fill'&&dy===-1, snowTreeCut&&action==='cut'&&Boolean(dx||dy||dz),snowHillCut&&action==='cut',snowHillFillNeighbor&&action==='fill'&&Boolean(dx||dy||dz));
-      if (grove?.has(worldKey(...cell)) && action === 'fill' && reason === 'district-feature' &&
+      if (grove?.has(worldKey(...cell)) && (action === 'fill' || action === 'cut' && Boolean(dx||dy||dz)) && reason === 'district-feature' &&
           world.get(...cell) === grove.get(worldKey(...cell))) {
         if (!dx && !dy && !dz) material = BLOCK.AIR;
         continue;
@@ -394,7 +394,8 @@ export function inspectTemperateGrove(world, site, at, reservedAt) {
     return { ok:true, record:{ at:[...at], origin, variant, cells }, has:key=>ids.has(key),
       // Only the foundation inspector can consume this projection. Other
       // protected sources and neighbors are checked against the real world.
-      inspectFill:cell=>inspectNaturalCell(world,cell,'fill',{reservedAt},isOrdinarySolid,ids) };
+      inspectFill:cell=>inspectNaturalCell(world,cell,'fill',{reservedAt},isOrdinarySolid,ids),
+      inspectCut:cell=>inspectNaturalCell(world,cell,'cut',{reservedAt},isOrdinarySolid,ids) };
   } catch { return fail('unknown-grove-source'); }
 }
 

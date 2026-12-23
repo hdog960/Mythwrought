@@ -9,7 +9,7 @@ import {mountainV8Material} from '../manual-biomes/mountain-v8-materials.mjs';
 import {BLOCK,BODY_HEIGHT,collides} from '../voxel.mjs';
 import {isCandidateGeologyMaterial} from '../living-underworld/protected-entrance-envelope.mjs';
 import {generatedTreeClearanceView,isPrestigeHillTreeContact,planGeneratedTreeClearance} from './prestige-generated-trees.mjs';
-import {inspectTerrainPreparationCell,inspectPrestigeOrdinaryCaveFill,inspectTemperateGrove} from './terrain-preparation-protection.mjs';
+import {inspectTerrainPreparationCell,inspectPrestigeOrdinaryCaveAdjacentCut,inspectPrestigeOrdinaryCaveFill,inspectTemperateGrove} from './terrain-preparation-protection.mjs';
 import {planPrestigeHillBrush,maxPrestigeBrushEdits} from './prestige-hill-brush.mjs';
 import {prestigeBearingGapView} from './prestige-bearing-gap.mjs';
 
@@ -20,7 +20,7 @@ export const supportsOrdinaryInstitutionHillBiome=biome=>['enchanted-forest','mo
 export const isOrdinaryInstitutionHillTreeContact=(world,biome,x,y,z)=>biome==='temperate'?
  [BLOCK.WOOD,BLOCK.LEAVES].includes(world.get(x,y,z)):isPrestigeHillTreeContact(world,biome,x,y,z);
 function planInstitutionTemperateTrees(world,site,probes,reservedAt,current){
- const trees=[],cells=[],owners=new Set(),seen=new Set();
+ const trees=[],cells=[],proofs=[],owners=new Set(),seen=new Set();
  for(const at of probes){
   if(!current())return fail('stale-institution-tree',at);
   if(seen.has(key(at)))continue;
@@ -29,15 +29,15 @@ function planInstitutionTemperateTrees(world,site,probes,reservedAt,current){
   const {origin,variant,cells:whole}=proof.record;
   if(owners.has(key(origin))||whole.some(([x,y,z])=>seen.has(key([x,y,z]))))return fail('overlapping-institution-grove',at);
   if(cells.length+whole.length>maxPrestigeBrushEdits)return fail('institution-grove-budget',at);
-  owners.add(key(origin));trees.push({origin,variant,count:whole.length});
+  proofs.push(proof);owners.add(key(origin));trees.push({origin,variant,count:whole.length});
   for(const [x,y,z,material] of whole){const p=[x,y,z];seen.add(key(p));cells.push({at:p,material});}
  }
- return {ok:true,trees,cells};
+ return {ok:true,trees,cells,proofs};
 }
 
 // Brush core includes the stock one-cell setback; no cuts on the outer slope
 // or approach. The stock terrain classifier retains ownership of every cell.
-export function planInstitutionHillCuts(world,{x,y,z,width,depth,height,reservedAt,current}){
+export function planInstitutionHillCuts(world,{x,y,z,width,depth,height,reservedAt,current,groveProofs=[]}){
  const cuts=[],waterColumns=new Map();
  function wet(a,c){
   const k=key([a,c]);
@@ -58,7 +58,7 @@ export function planInstitutionHillCuts(world,{x,y,z,width,depth,height,reserved
    if(id===BLOCK.AIR)continue;
    if(b-y>=5)return fail('institution-cut-depth',at);
    for(let u=a-1;u<=a+1;u++)for(let v=c-1;v<=c+1;v++)if(wet(u,v))return fail('water-halo',at);
-   const checked=inspectTerrainPreparationCell(world,at,'cut',{reservedAt});
+   let checked=inspectTerrainPreparationCell(world,at,'cut',{reservedAt});if(!checked.ok&&checked.reason==='district-feature'){const grove=groveProofs.find(p=>p.has(key(checked.at)));if(grove)checked=grove.inspectCut(at);}if(!checked.ok&&['district-feature','generated-cave'].includes(checked.reason)){const cave=inspectPrestigeOrdinaryCaveAdjacentCut(world,at,{reservedAt});if(cave.ok)checked=cave;}
    if(!checked.ok||checked.material!==id)return fail(checked.reason??'changed-institution-cut',checked.at??at);
    cuts.push({at,material:id});
    if(cuts.length>maxPrestigeBrushEdits)return fail('institution-cut-budget',at);
@@ -76,7 +76,7 @@ function derive(world,input){
    planInstitutionTemperateTrees(world,site,probes,reservedAt,current):planGeneratedTreeClearance(world,{probes,reservedAt,biome:site.biome});
  if(!trees.ok)return trees;
  const treeView=generatedTreeClearanceView(world,trees.cells);
- const excavation=input.institution?planInstitutionHillCuts(treeView,{x,y,z,width,depth,height:h,reservedAt,current}):{ok:true,cuts:[]};
+ const excavation=input.institution?planInstitutionHillCuts(treeView,{x,y,z,width,depth,height:h,reservedAt,current,groveProofs:trees.proofs??[]}):{ok:true,cuts:[]};
  if(!excavation.ok)return excavation;
  const view=generatedTreeClearanceView(treeView,excavation.cuts),cleared=new Map(trees.cells.map(e=>[key(e.at),e.material]));
  const brush=planPrestigeHillBrush({scope:{...scope,beforeSha256},biome:site.biome,footprint:{min:[x,z],max:[x+width,z+depth]},
@@ -85,7 +85,8 @@ function derive(world,input){
      reservedAt(a,b,c)!==false?'protected':id===BLOCK.AIR?'empty':(isCandidateGeologyMaterial(id)||site.biome==='mountain'&&mountainV8Material(id)?.terrain===true)&&collides(view,a+.5,b+.99,c+.5)?'solid':'protected'};},
    inspectFill(a,b,c){const at=[a,b,c],id=world.get(...at);if(id!==BLOCK.AIR&&cleared.get(key(at))!==id)return 'protected';
      const plain=inspectTerrainPreparationCell(view,at,'fill',{reservedAt});
-     return plain.ok||inspectPrestigeOrdinaryCaveFill(view,at,{reservedAt}).ok?'clear':'protected';}});
+     const grove=plain.reason==='district-feature'&&trees.proofs?.find(p=>p.has(key(plain.at)));
+     return plain.ok||Boolean(grove&&grove.inspectFill(at).ok)||inspectPrestigeOrdinaryCaveFill(view,at,{reservedAt}).ok?'clear':'protected';}});
  if(!brush.ok)return brush;
  if(!brush.edits.length&&!excavation.cuts.length||brush.edits.length+trees.cells.length+excavation.cuts.length>maxPrestigeBrushEdits)return fail('invalid-theater-hill-work');
  let merchantGrade,raised=prestigeBearingGapView(view,brush.edits.map(e=>({at:e.at,fill:e.state.id})));
@@ -106,9 +107,9 @@ function derive(world,input){
    const grade=planInstitutionExteriorGrade(world,raised,site,{course,facing,reservedAt,current,existingFills:brush.edits});
    if(!grade.ok)return grade;
    if(brush.edits.length+excavation.cuts.length+trees.cells.length+grade.rows.length>maxPrestigeBrushEdits)return fail('institution-grade-budget');
-   return {ok:true,rows:{trees,cuts:excavation.cuts,brush:{...brush,edits:[...brush.edits,...grade.rows]},roadCourse:course},view:grade.view};
+   const {proofs:localProofs,...serializableTrees}=trees;return {ok:true,rows:{trees:serializableTrees,cuts:excavation.cuts,brush:{...brush,edits:[...brush.edits,...grade.rows]},roadCourse:course},view:grade.view};
  }
- return {ok:true,rows:{trees,brush,...(input.institution&&{cuts:excavation.cuts}),...(merchantGrade&&{merchantGrade})},view:raised};
+ const {proofs:localProofs,...serializableTrees}=trees;return {ok:true,rows:{trees:serializableTrees,brush,...(input.institution&&{cuts:excavation.cuts}),...(merchantGrade&&{merchantGrade})},view:raised};
 }
 
 // Only an authenticated single entrance or the original adjacent pair may
