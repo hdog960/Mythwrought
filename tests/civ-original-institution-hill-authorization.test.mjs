@@ -80,3 +80,18 @@ test('ordinary road lane ignores untouched above-body canopy, but detects lower 
  assert.equal(ordinaryInstitutionHillProbeCeiling(contract,pose,x,-1976),20);
  assert.equal(ordinaryInstitutionHillProbeCeiling(contract,pose,0,0),null);
 });
+test('actual Mountain school flower is cut as an authenticated pair, never when either cell is reserved',async()=>{
+ const {FourRegionWorld,fourRegionProfile}=await import('../src/manual-biomes/profile-world.mjs');
+ const {Pack2LiveWorld}=await import('../src/pack2-world.mjs');
+ const {mountSettlementConstruction}=await import('../src/civilization/settlement-materializer.mjs');
+ const seed=1417612859,world=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,'mythwrought-world-ascension-v120'))),bank=new Map();
+ mountSettlementConstruction(world,{getItem:k=>bank.get(k)??null,setItem:(k,v)=>bank.set(k,v),removeItem:k=>bank.delete(k)},{includePack3:true,allowCompactPack1:true});
+ const stem=[-5878,14,5108], bloom=[-5878,15,5108], [x,y,z]=stem;
+ assert.deepEqual([world.get(...stem),world.get(...bloom)],[507,508]);
+ const opts={x,y,z,width:1,depth:1,height:2,current:()=>true,reservedAt:()=>false};
+ const cut=planInstitutionHillCuts(world,opts);
+ assert.ok(cut.ok,JSON.stringify(cut));
+ assert.deepEqual(cut.cuts.filter(c=>String(c.at)===String(stem)||String(c.at)===String(bloom)),[{at:stem,material:507},{at:bloom,material:508}]);
+ for(const at of [stem,bloom])assert.equal(planInstitutionHillCuts(world,{...opts,reservedAt:(...p)=>String(p)===String(at)}).ok,false);
+ assert.deepEqual([world.get(...stem),world.get(...bloom)],[507,508]);
+});

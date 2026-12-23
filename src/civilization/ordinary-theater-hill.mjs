@@ -9,7 +9,7 @@ import {mountainV8Material} from '../manual-biomes/mountain-v8-materials.mjs';
 import {BLOCK,BODY_HEIGHT,collides} from '../voxel.mjs';
 import {isCandidateGeologyMaterial} from '../living-underworld/protected-entrance-envelope.mjs';
 import {generatedTreeClearanceView,isPrestigeHillTreeContact,planGeneratedTreeClearance} from './prestige-generated-trees.mjs';
-import {inspectTerrainPreparationCell,inspectPrestigeOrdinaryCaveAdjacentCut,inspectPrestigeOrdinaryCaveFill,inspectTemperateGrove} from './terrain-preparation-protection.mjs';
+import {inspectTerrainPreparationCell,inspectPrestigeOrdinaryCaveAdjacentCut,inspectPrestigeOrdinaryCaveFill,inspectTemperateGrove,inspectSettlementVegetation} from './terrain-preparation-protection.mjs';
 import {planPrestigeHillBrush,maxPrestigeBrushEdits} from './prestige-hill-brush.mjs';
 import {prestigeBearingGapView} from './prestige-bearing-gap.mjs';
 
@@ -38,7 +38,7 @@ function planInstitutionTemperateTrees(world,site,probes,reservedAt,current){
 // Brush core includes the stock one-cell setback; no cuts on the outer slope
 // or approach. The stock terrain classifier retains ownership of every cell.
 export function planInstitutionHillCuts(world,{x,y,z,width,depth,height,reservedAt,current,groveProofs=[]}){
- const cuts=[],waterColumns=new Map();
+ const cuts=[],vegetationCuts=new Set(),waterColumns=new Map();
  function wet(a,c){
   const k=key([a,c]);
   if(!waterColumns.has(k)){
@@ -55,10 +55,20 @@ export function planInstitutionHillCuts(world,{x,y,z,width,depth,height,reserved
   if(!current())return fail('stale-institution-cut',[a,c]);
   for(let b=y;b<y+height;b++){
    const at=[a,b,c],id=world.get(...at);
-   if(id===BLOCK.AIR)continue;
+   if(id===BLOCK.AIR||vegetationCuts.has(key(at)))continue;
    if(b-y>=5)return fail('institution-cut-depth',at);
    for(let u=a-1;u<=a+1;u++)for(let v=c-1;v<=c+1;v++)if(wet(u,v))return fail('water-halo',at);
    let checked=inspectTerrainPreparationCell(world,at,'cut',{reservedAt});if(!checked.ok&&checked.reason==='district-feature'){const grove=groveProofs.find(p=>p.has(key(checked.at)));if(grove)checked=grove.inspectCut(at);}if(!checked.ok&&['district-feature','generated-cave'].includes(checked.reason)){const cave=inspectPrestigeOrdinaryCaveAdjacentCut(world,at,{reservedAt});if(cave.ok)checked=cave;}
+   // Authenticated natural Alpine vegetation is a two-cell obstruction, not geology.
+   // Remove the exact stem and bloom together; every protection/ownership check remains.
+   if(!checked.ok&&checked.reason==='not-ordinary-solid'&&mountainV8Material(id)?.terrain===false){
+    const plant=inspectSettlementVegetation(world,at,{reservedAt});
+    if(plant.ok&&plant.cuts.every(c=>c.at[0]===a&&c.at[2]===at[2]&&c.at[1]>=y&&c.at[1]-y<5&&!vegetationCuts.has(key(c.at)))){
+     for(const row of plant.cuts){vegetationCuts.add(key(row.at));cuts.push(row);}
+     if(cuts.length>maxPrestigeBrushEdits)return fail('institution-cut-budget',at);
+     continue;
+    }
+   }
    if(!checked.ok||checked.material!==id)return fail(checked.reason??'changed-institution-cut',checked.at??at);
    cuts.push({at,material:id});
    if(cuts.length>maxPrestigeBrushEdits)return fail('institution-cut-budget',at);
