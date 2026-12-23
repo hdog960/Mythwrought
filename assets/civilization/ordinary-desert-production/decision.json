@@ -2,43 +2,43 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 315,
+  "priorProductionVersions": 316,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r4:library:snow:small:02",
-      "sourceVersion": "87ab46ec1c9e8f1a0f86251a5bbf02d8ff21c5b829552e5d0100000674cfb439",
+      "canonicalId": "r4:library:mountain:small:01",
+      "sourceVersion": "86cc53b6b9967510c9c0a38c81d113fd57761dbf25294827f3da768be8b8dfe7",
       "role": "librarian",
       "classes": [
         "village"
       ],
-      "biome": "snow",
+      "biome": "mountain",
       "source": {
-        "path": "src/building-pool/roadmap-4b/m2-variant02-completion.mjs",
-        "blob": "b0837e3cbfe24062e0af7f2ab593d27381e8abff"
+        "path": "src/building-pool/roadmap-4b/m2-distinctive.mjs",
+        "blob": "4a3bddd06d4d8d91f65279649c7545661c81729d"
       },
-      "placementContractSha256": "82c6ef4c85f8be95abcc2dd895f628f1a425a07d3f71396258e2044b19ca86d9",
+      "placementContractSha256": "ed7e54492115886874c2e8a22a6967bb050a4e70638386bbfb4c54e843dffd26",
       "prefabDependenciesSha256": "3bfa432756ec30abd633d88b38c4c6e2d129ed30dbd3b5212dedbb9967ce5eb7",
-      "native": "sha256:4f6b0c863672c897d8b60464a57c118e723793f246c181e5461e91a3da1f4b25#r4:library:snow:small:02",
-      "originalVisual": "sha256:4f6b0c863672c897d8b60464a57c118e723793f246c181e5461e91a3da1f4b25#r4:library:snow:small:02",
-      "functional": "sha256:3f3e103bbfc41f3b7e86fac9c143808269854f8a67140b1be789c88562cc4928#r4:library:snow:small:02",
-      "placementReceipt": "sha256:6d2649d7a60857f2a68ec0ea526abe068268b302b65a34a5cf2b4124112b2908#r4:library:snow:small:02",
-      "prefabQualificationReceiptSha256": "3a8b844fb930c3426f0a440ee8d7c77b9139d4df259dd29e700990a719274f76",
+      "native": "sha256:e6f66ac801190aaac1b170eadb449c51dce7c9ea7fb6dee3f52fd53f69d7d295#r4:library:mountain:small:01",
+      "originalVisual": "sha256:e6f66ac801190aaac1b170eadb449c51dce7c9ea7fb6dee3f52fd53f69d7d295#r4:library:mountain:small:01",
+      "functional": "sha256:b7939b5a946cf40ec87467dcf6d6369a2a8a3f0b95892bab98494a1cad69332d#r4:library:mountain:small:01",
+      "placementReceipt": "sha256:b7c710516d9e0502d6e1853522e14f28b1a8a7577853f85ad9e2ada42991c9fe#r4:library:mountain:small:01",
+      "prefabQualificationReceiptSha256": "cf5dcdd4c9e6e68d97efe1dd7c5358b3042bb9ec25bf8fcf061db6ac06ca5fe9",
       "siteQualificationReceiptsSha256": [
-        "6d2649d7a60857f2a68ec0ea526abe068268b302b65a34a5cf2b4124112b2908",
-        "5071933beb79b011036a8a84f7a182e83e9607d70674701bca6021f0af9f7cdc"
+        "b7c710516d9e0502d6e1853522e14f28b1a8a7577853f85ad9e2ada42991c9fe",
+        "89a0de414c96986188489227d4141235ccaea5068d2a62cdb0dfdda43cb48744"
       ],
       "staffedJobEvidenceSha256": [
-        "3f3e103bbfc41f3b7e86fac9c143808269854f8a67140b1be789c88562cc4928",
-        "e42204635c2761f5df058dfe99c46879bd96cf42f091b0780a03ebd526932a89",
+        "b7939b5a946cf40ec87467dcf6d6369a2a8a3f0b95892bab98494a1cad69332d",
+        "5f90cad06ba5f745ea9b691753360e1b6c1b0080f5925c5cd9692be05877949f",
         "05871f0de7e3a44237182a11716cd87dbb66d308004cd52ecd1f0d98b7327147",
-        "32bc11d1be324b1d7823c5a52fc1ecdff5232e33a628d05252e1607da56ad09f",
-        "2f6b8a5cf1c3f3c60c5d74f90600ed79f4077be67be20343cf98ec6a4b432e36",
-        "a08ce3ed579bade1d80730901c1063ece19ffb757c557880cc66e215d8b99af3",
-        "674b6c2e7d9f774d57a0e8e9116baf4edc323f4b067be4376d981a4b38a1c21a",
+        "f2bfbdeff9bd8b82a6abf6e57ef0694f1a6e885988029e12b84e2a787460963b",
+        "9ecc864e48c3e4eca86cd513ead58435573f2e05b1f1281d688d5de674c9499c",
+        "389c956cd15c52764194ba33d02ca1eb3696bfe9cb6d223904f6f70e02a9a550",
+        "5d7008a76c1224ece63a07850ca7cd76c0f20d03589882853ea1396b3a49a591",
         "05871f0de7e3a44237182a11716cd87dbb66d308004cd52ecd1f0d98b7327147",
-        "17ae73893151e6cb383680b7fcd407d58218a20e9882f2d9a1a885fd993d8630",
-        "86f91a0dae92a5d8cf1e8af5d4ca2137a217b8ce5dae8fd8267b0defc38df96c"
+        "ac9a214240725fbccacdef6f66e76d0ce5dd9426866c52ecc639007439ae4f09",
+        "c6c01de65214305a488e18cd20c56a3e73d35aa8e27e2fb7d9b81d278829b329"
       ]
     }
   ]
