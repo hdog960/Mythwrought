@@ -118,7 +118,7 @@ function deployment(target,{sameSealOnly=false}={}) {
   if(!delta.length)return [];
   // Same installed runtime seal: committed developer-only scripts do not invalidate real play.
   // Cross-seal proofs retain the original narrow deployment allowlist and replay rules.
-  const detached=p=>/^tools\/civilization\/[a-z0-9._-]+\.(mjs|md)$/.test(p)||/^tests\/civ-[a-z0-9._-]+\.(test|replay)\.mjs$/.test(p);
+  const detached=p=>/^tools\/civilization\/[a-z0-9._-]+\.(mjs|md)$/.test(p)||/^tests\/(?:civ-|reviewed-)[a-z0-9._-]+\.(test|replay)\.mjs$/.test(p);
   need(sameSealOnly?delta.every(detached):tools.every(p=>delta.includes(p))&&delta.every(p=>[...tools,...capturedTools].includes(p)),'unexpected changes after sealed build: '+delta.join(', '));
   const {assets}=JSON.parse(git('cat-file','blob',target+':'+manifest));
   const tree=git('ls-tree','-z',target,'--',...delta).toString().split('\0').filter(Boolean);
@@ -197,7 +197,8 @@ function capturedReview(input,site,prefab,approvals,current,verifySite) {
   need(owner?.operator&&owner.session,'owner identity');same(JSON.parse(git('cat-file','blob',to.commit+':'+active)).active,owner,'owner mismatch');
   git('merge-base','--is-ancestor',from.commit,to.commit);
   const a=snapshot(from),b=snapshot(to);
-  if(b.ledger.admissions.length>a.ledger.admissions.length+1){
+  const chain=b.ledger.admissions.length>a.ledger.admissions.length+1;
+  if(chain){
     checkCapturedAppendChain(from,to,prefab.subject,site.scope);
   } else {
   const allowed=appendOnly(a,b,prefab.subject);allowed.push(...deployment(to.commit));
@@ -233,7 +234,7 @@ function capturedReview(input,site,prefab,approvals,current,verifySite) {
   const actual=verifySite({kind:'captured-connector',site,prefab,owner:structuredClone(owner),from:structuredClone(from),to:structuredClone(to),capture:structuredClone(capture)});
   const expected={site:site.sha256,prefab:prefab.sha256,from:from.commit,to:to.commit,seal:from.seal,scope:site.scope,pair:capture.pair,report:capture.report,runner:capture.runner,launch:capture.launch,proof:capture.proof};
   same(actual,expected,'independent captured site review differs');
-  return {body};
+  return {body,chain};
 }
 
 // A staffed original must be installed before the final admission can activate its job.
@@ -363,7 +364,7 @@ function refresh(rows) {
     const {to,targetSeal}=rows[0];
     need(head()===to,'HEAD advanced');
     checked(read(manifest),targetSeal,'working seal differs from HEAD');
-    deployment(to,{sameSealOnly:rows.every(d=>d.state==='current')});
+    deployment(to,{sameSealOnly:rows.every(d=>d.state==='current'||d.state==='verified-unchanged'&&d.capturedChain===true)});
     if(rows.some(d=>d.state==='verified-unchanged')) {
       const currentOwner=JSON.parse(read(active)).active;
       for(const d of rows) if(d.state==='verified-unchanged')same(currentOwner,d.owner,'owner changed');
@@ -414,8 +415,8 @@ export function assessPrestigeHandback({sites,prefab,approvals,siteReviews,verif
         return {...d,from:body.from.commit,owner:body.owner,review:input.expectedSha256,state:'verified-unchanged'};
       }
       if(input&&JSON.parse(checked(input.bytes,input.expectedSha256,'owner pin')).schema==='prestige-owner-captured-site-review-v1'){
-        const {body}=capturedReview(input,site,prefab,approvals,current,verifySite);
-        return {...d,from:body.from.commit,owner:body.owner,review:input.expectedSha256,state:'verified-unchanged'};
+        const {body,chain}=capturedReview(input,site,prefab,approvals,current,verifySite);
+        return {...d,from:body.from.commit,owner:body.owner,review:input.expectedSha256,state:'verified-unchanged',...(chain&&{capturedChain:true})};
       }
       const {body,a,b}=openReview(input,site,prefab,approvals,current);
       const {from,to,owner}=body;
