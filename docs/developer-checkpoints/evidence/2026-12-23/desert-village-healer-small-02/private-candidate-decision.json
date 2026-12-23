@@ -1,0 +1,46 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 291,
+  "status": "pending-canonical-review",
+  "candidateVersions": 2,
+  "entries": [
+    {
+      "canonicalId": "r4:healers-house:desert:small:02",
+      "sourceVersion": "cab665df98767937ba6a2dd969e663543b8d95bfbdae1e8a9cf3f6fcd217b526",
+      "biome": "desert",
+      "source": {
+        "path": "src/building-pool/roadmap-4b/m2-variant02-completion.mjs",
+        "blob": "b0837e3cbfe24062e0af7f2ab593d27381e8abff"
+      },
+      "role": "healer",
+      "classes": [
+        "village"
+      ],
+      "turns": 0,
+      "native": "sha256:d187bd287088114c45bab120d2b21c1e734d69443ed73003a6087767e026e3c5#r4:healers-house:desert:small:02",
+      "functional": "sha256:d187bd287088114c45bab120d2b21c1e734d69443ed73003a6087767e026e3c5#pending-installed-run",
+      "originalVisual": "sha256:107dbb75cc745051277116989dc29052f740301f7a4fbbd4d1717450d9369182#pending-installed-run",
+      "placementContractSha256": "38f0ab82943c18f915e88db05b7df01a4d00c18199a56e5788eae1ee4fcc192c"
+    },
+    {
+      "canonicalId": "r4:healers-house:mountain:small:02",
+      "sourceVersion": "d454e235cde3f8b9b55b987f5ddc78ddc02129608417a733b42f335822d588c6",
+      "biome": "mountain",
+      "source": {
+        "path": "src/building-pool/roadmap-4b/m2-variant02-expansion.mjs",
+        "blob": "ca346ebb4a5621a678d92a2b92a69a1c4a8fd9d5"
+      },
+      "role": "healer",
+      "classes": [
+        "village"
+      ],
+      "turns": 0,
+      "native": "sha256:90c43f74d8cca754cddfd3510dc716585c0d4145b2247abe2ffbbbfbe173212b#r4:healers-house:mountain:small:02",
+      "functional": "sha256:90c43f74d8cca754cddfd3510dc716585c0d4145b2247abe2ffbbbfbe173212b#pending-installed-run",
+      "originalVisual": "sha256:20d9f0142037f8697dad67d963971ded2bf65941fb2e5b5831d21ab86ec674c3#pending-installed-run",
+      "placementContractSha256": "1cea44a52c14ed5ab04ba5553fe67af5d42939b48e1ad65c3b3a2d1d588ebab2"
+    }
+  ]
+}

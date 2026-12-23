@@ -469,6 +469,249 @@ export const ordinaryVillageHealerSources = freeze([{
     }
   }
 }, {
+  "canonicalId": "r4:healers-house:desert:small:02",
+  "sourceVersion": "cab665df98767937ba6a2dd969e663543b8d95bfbdae1e8a9cf3f6fcd217b526",
+  "biome": "desert",
+  "size": "small",
+  "key": "desert-small-healers-house-02",
+  "building": "Desert Village Healer's House",
+  "displayName": "Village Healer",
+  "placementContractSha256": "38f0ab82943c18f915e88db05b7df01a4d00c18199a56e5788eae1ee4fcc192c",
+  "station": {
+    "waitingRoom": "waiting-0",
+    "treatmentRoom": "treatment-1",
+    "level": 2,
+    "floor": 4,
+    "course": [
+      [
+        12.5,
+        2,
+        5.5
+      ],
+      [
+        12.5,
+        2,
+        6.5
+      ],
+      [
+        12.5,
+        2,
+        7.5
+      ],
+      [
+        11.5,
+        2,
+        7.5
+      ],
+      [
+        10.5,
+        2,
+        7.5
+      ],
+      [
+        10.5,
+        2,
+        8.5
+      ],
+      [
+        10.5,
+        2,
+        9.5
+      ],
+      [
+        9.5,
+        2,
+        9.5
+      ],
+      [
+        8.5,
+        2,
+        9.5
+      ],
+      [
+        7.5,
+        2,
+        9.5
+      ],
+      [
+        6.5,
+        2,
+        9.5
+      ]
+    ],
+    "patient": [
+      7,
+      2,
+      9
+    ],
+    "extents": {
+      "x": 24,
+      "z": 24
+    },
+    "entrance": {
+      "at": [
+        12,
+        2,
+        1
+      ],
+      "facing": "north"
+    },
+    "entry": [
+      [
+        12,
+        1
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        12,
+        3
+      ],
+      [
+        12,
+        4
+      ],
+      [
+        12,
+        5
+      ]
+    ],
+    "doorway": null
+  }
+},{
+  "canonicalId": "r4:healers-house:mountain:small:02",
+  "sourceVersion": "d454e235cde3f8b9b55b987f5ddc78ddc02129608417a733b42f335822d588c6",
+  "biome": "mountain",
+  "size": "small",
+  "key": "mountain-small-healers-house-02",
+  "building": "Mountain Village Healer's House",
+  "displayName": "Village Healer",
+  "placementContractSha256": "1cea44a52c14ed5ab04ba5553fe67af5d42939b48e1ad65c3b3a2d1d588ebab2",
+  "station": {
+    "waitingRoom": "waiting-0",
+    "treatmentRoom": "treatment-1",
+    "level": 2,
+    "floor": 4,
+    "course": [
+      [
+        13.5,
+        2,
+        4.5
+      ],
+      [
+        13.5,
+        2,
+        5.5
+      ],
+      [
+        13.5,
+        2,
+        6.5
+      ],
+      [
+        13.5,
+        2,
+        7.5
+      ],
+      [
+        13.5,
+        2,
+        8.5
+      ],
+      [
+        13.5,
+        2,
+        9.5
+      ],
+      [
+        13.5,
+        2,
+        10.5
+      ],
+      [
+        12.5,
+        2,
+        10.5
+      ],
+      [
+        11.5,
+        2,
+        10.5
+      ],
+      [
+        10.5,
+        2,
+        10.5
+      ],
+      [
+        9.5,
+        2,
+        10.5
+      ],
+      [
+        8.5,
+        2,
+        10.5
+      ],
+      [
+        7.5,
+        2,
+        10.5
+      ],
+      [
+        6.5,
+        2,
+        10.5
+      ]
+    ],
+    "patient": [
+      7,
+      2,
+      10
+    ],
+    "extents": {
+      "x": 25,
+      "z": 25
+    },
+    "entrance": {
+      "at": [
+        13,
+        2,
+        1
+      ],
+      "facing": "north"
+    },
+    "entry": [
+      [
+        13,
+        1
+      ],
+      [
+        13,
+        2
+      ],
+      [
+        13,
+        3
+      ],
+      [
+        13,
+        4
+      ]
+    ],
+    "doorway": {
+      "at": [
+        12,
+        2,
+        10
+      ],
+      "facing": "east",
+      "plannedClosure": "pack2:020"
+    }
+  }
+},{
   "canonicalId": "r4:healers-house:temperate:small:02",
   "sourceVersion": "ca378121e0212634a95c4af50d5545a4069f70d27cba9af48b6c1a4dc2a1dcf3",
   "biome": "temperate",
