@@ -1,0 +1,114 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1775983142,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1775983142:-1:-6",
+    "classification": "village",
+    "biome": "desert",
+    "center": [
+      -385,
+      10,
+      -4193
+    ],
+    "radius": 16,
+    "minY": 7,
+    "maxY": 13,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 48,
+  "terrainCenter": [
+    -385,
+    -4193
+  ],
+  "villageInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:civic-hall:desert:small:01",
+      "sourceVersion": "52c5ef95e27f25670350194c3c51a7fc2131b71a669fb1c559140caad0f44061",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 5,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3,
+        "road": 1
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          -402,
+          14,
+          -4184
+        ],
+        "turns": 0,
+        "foundations": 301,
+        "stageSha256": "0de05f7db1453a36641dd4f6546a485868a62d935ad41ce2061cc1aac4560a2f",
+        "mountedEntrances": [
+          {
+            "at": [
+              -394,
+              15,
+              -4184
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "meeting",
+              "entranceToRoom": 14,
+              "steps": 0,
+              "forward": 193,
+              "reverse": 193
+            },
+            {
+              "kind": "administration",
+              "entranceToRoom": 13,
+              "steps": 0,
+              "forward": 177,
+              "reverse": 177
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                -400,
+                16,
+                -4177
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -388,
+                16,
+                -4177
+              ],
+              "id": 159
+            }
+          ]
+        },
+        "pavedStageSha256": "b6dc635256ea7b72608dc247336cec3a5750b600110aecc55a7ac768f4a9fc20"
+      }
+    }
+  ],
+  "worldMilliseconds": 7351,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 12815
+}
