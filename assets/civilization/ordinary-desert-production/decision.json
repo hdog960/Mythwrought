@@ -2,44 +2,33 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 281,
+  "priorProductionVersions": 282,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r1:greenhouse:temperate:large:001",
-      "sourceVersion": "b2b77d45d6434021ae5dd9e4cdd9c2dd9ef0fa6042c44257e2aa731c566064cc",
-      "role": "passive-public-access",
-      "biome": "temperate",
+      "canonicalId": "r1:house:mountain:medium:001",
+      "sourceVersion": "fbadce45ceeb3911da542cb54935d1b90f332ad48b5ed0afc0536ebc902a8e10",
+      "role": "residence",
+      "biome": "mountain",
       "classes": [
-        "town"
+        "village"
       ],
       "prefabDependenciesSha256": "714124d40e90d7830c803c3e46a157583942e1ea29b13198c533657dfb707b6b",
       "source": {
-        "path": "src/building-pool/roadmap-1b/m2-grove-harbor.mjs",
-        "blob": "574619bf7c3f9aa89eb2d8922359db6b6f30455d"
+        "path": "src/building-pool/builder-b-hearths/session14-houses.mjs",
+        "blob": "04ce307f7895b8d5b0ca22499fff814693bbbbdb"
       },
-      "native": "sha256:36ee25e7812a1225fad817450b99193924a5d5896387fdba3e04add47d593c29#r1:greenhouse:temperate:large:001",
-      "originalVisual": "sha256:36ee25e7812a1225fad817450b99193924a5d5896387fdba3e04add47d593c29#r1:greenhouse:temperate:large:001",
-      "functional": "sha256:3812f67e6e60a598156fdf3592bc39893e35fa0dac5945c88ed333b6ac07a0e0#r1:greenhouse:temperate:large:001",
-      "placementReceipt": "sha256:867f48852891aad24b76ae17f904ae4591be6e700c31f21345ccf0ec88b8bc6c#r1:greenhouse:temperate:large:001",
-      "prefabQualificationReceiptSha256": "2c70f7c7335106874282a0bec0b650f1717cc91fd4c08d8b2b5053c84688072e",
+      "native": "sha256:ed6b3f57ac424faaa891b24bc29cecb5d6597b909227b78560cdef0c0c5604d0#r1:house:mountain:medium:001",
+      "originalVisual": "sha256:ed6b3f57ac424faaa891b24bc29cecb5d6597b909227b78560cdef0c0c5604d0#r1:house:mountain:medium:001",
+      "functional": "sha256:8d566c20d8ca7401a3836772dab087498e9240b89bb526d295d205f6619f9902#r1:house:mountain:medium:001",
+      "placementReceipt": "sha256:2fd0b0d751081625d4224352d6c15d7145d2dee6809ef42856a7e27c253a7ca4#r1:house:mountain:medium:001",
+      "prefabQualificationReceiptSha256": "99db8e9da49e600dbdb14626fdf341145bb204ea53cebe464e727562cbe9489a",
       "siteQualificationReceiptsSha256": [
-        "867f48852891aad24b76ae17f904ae4591be6e700c31f21345ccf0ec88b8bc6c",
-        "fc399b318a38a2afd5fb852512107eb731e3f3b7549bf854bc20f04db9b29e4e"
+        "2fd0b0d751081625d4224352d6c15d7145d2dee6809ef42856a7e27c253a7ca4",
+        "77525ff7878ec8c89e52fb82309f972a2fe80cfab55e352db56cedb813bf4a56"
       ],
-      "placementContractSha256": "1e2d81e31995bc73c4c3b296a21336b9fcf622b0817168d4fbeb1150c200931e",
-      "productionReceivingParity": {
-        "canonicalId": "r1:greenhouse:temperate:large:001",
-        "sourceVersion": "b2b77d45d6434021ae5dd9e4cdd9c2dd9ef0fa6042c44257e2aa731c566064cc",
-        "classes": [
-          "town"
-        ],
-        "turns": [
-          0
-        ],
-        "doorSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "overlaySha256": "1da153ab793c6815e9b218b4292eb6b23c8b5a924c93c38dc7ae5d60a7cf29d5"
-      }
+      "residentCapacity": 2,
+      "placementContractSha256": "af4d0589d5496868c7ac91a1c08e52e256a1f1a9b73eb7f8661b7255e6f2da23"
     }
   ]
 }
