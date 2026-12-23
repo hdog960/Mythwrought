@@ -29,6 +29,7 @@ const approvedRegisteredSchoolRows=new WeakSet();
 const gardenCourtId='r4:healers-house:temperate:medium:01';
 const approvedGardenCourtRows=new WeakSet();
 const approvedVillageHealerRows=new WeakSet();
+const approvedVillageCivicClerkRows=new WeakSet();
 const approvedResidenceRows=new WeakMap();
 const rootlanternId='r1:stable:enchanted-forest:medium:002';
 const verifiedStableRows=new WeakMap();
@@ -64,6 +65,11 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
   candidateReceiving, candidateOnly = false }) {
   for(const entry of entries)if(entry.canonicalId===athenaeumLibraryId&&!candidateOnly)
     assert.ok(approvedAthenaeumLibraryRows.has(entry),'Twin-Wing Athenaeum requires the typed exact two-site librarian owner writer');
+  if(!candidateOnly){
+    const {villageCivicHallSources}=await import('../../src/civilization/original-civic-hall.mjs');
+    for(const entry of entries)if(villageCivicHallSources.some(source=>source.canonicalId===entry.canonicalId))
+      assert(approvedVillageCivicClerkRows.has(entry),'Small Village Civic Hall requires a typed actual two-site clerk owner writer');
+  }
   if(!candidateOnly){
     const {registeredLibrarySources}=await import('../../src/civilization/ordinary-registered-library.mjs');
     for(const entry of entries)if(registeredLibrarySources.some(source=>source.canonicalId===entry.canonicalId))
@@ -263,6 +269,13 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       }
       row.staffedJobEvidenceSha256=verified.flatMap(p=>[p.warm,p.cold]);
       approvedSandhemRows.set(row,verified);
+    }
+    const {villageCivicHallSources}=await import('../../src/civilization/original-civic-hall.mjs');
+    if(villageCivicHallSources.some(source=>source.canonicalId===entry.canonicalId)){
+      const {verifyReviewedVillageCivicClerk}=await import('./reviewed-village-civic-clerk.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const pins=await verifyReviewedVillageCivicClerk({entry,prefab,sites,artifacts:review.villageCivicClerkArtifacts,readArtifact:review.readStaffedArtifact});
+      row.staffedJobEvidenceSha256=pins;approvedVillageCivicClerkRows.add(row);
     }
     if(entry.canonicalId===snowCivicHallId){
       const {verifyReviewedSnowCivicHall}=await import('./reviewed-snow-civic-hall.mjs');

@@ -9205,6 +9205,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           deferred:ordinaryDeferred?.id??null,surveyStarts:ordinarySurveyStarts,
           phase:canvas.dataset.ordinaryVillagePhase});
       },
+      ordinaryCivicHall(site){
+        const owner=ordinaryStock.find(row=>row.site===site&&row.civicLesson),clerk=owner?.citizens.find(c=>c.id===site+':civic-hall:clerk');
+        return clerk?{clerk:mobSession?.citizenStatus?.(clerk.id)??null,visit:owner.civicLesson.observe()}:null;
+      },
       ordinaryClinic(site){
         const clinic=ordinaryStock.find(owner=>owner.site===site)?.clinic;
         return clinic?Object.freeze({healer:mobSession?.citizenStatus?.(clinic.citizen.id)??null,treatment:clinic.readTreatment(),

@@ -1,12 +1,25 @@
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
-import { BLOCK } from '../voxel.mjs';
+import { BLOCK, collides } from '../voxel.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
 import { housePositions, resolveHearthCell } from './hearth-materializer.mjs';
 import { originalInstitutionPlacement } from './original-institution.mjs';
 import { inspectOriginalGroundedInstitutionCourse } from './original-library-course.mjs';
 import { settlementClassForSite, settlementLandmarkId } from './settlement-identity.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
+import { readVillageCohortPlacements,villagePlacementReceiptReference } from './placement-stage.mjs';
+import { settlementRegionContains } from './site-discovery.mjs';
+import { verifyPavedVillageConnections } from './village-connection.mjs';
+import { VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
+import { traverseRetainedDescent } from '../living-underworld/retained-switchback-descent-route.mjs';
+import { WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR as generator } from '../environment-ground.mjs';
+export const villageCivicHallSources=Object.freeze([
+ Object.freeze({canonicalId:'r4:civic-hall:temperate:small:01',sourceVersion:'660a7f9b405c6ec758bb154ea1b4102506131e106a280d7847c13d47eb7b6a86',biome:'temperate',placementSha256:'cabbef6485e2273370471c6bf348c19dc8b2b41ce5381414ea755dc94b2072e4'}),
+ Object.freeze({canonicalId:'r4:civic-hall:snow:small:01',sourceVersion:'5d17ae1c4c6a9ec1c8f090c493245895797641ba243a404ba39f540cdaf738c2',biome:'snow',placementSha256:'fdc64f26289871c304b6f4ac332c656b48ceecd070b0d57c97637473a51f3e38'})
+]);
+const villageSource=plot=>villageCivicHallSources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot.sourceVersion&&plot.turns===0);
+const digest=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value)))),v=>v.toString(16).padStart(2,'0')).join('');
+
 
 const facings = ['north', 'east', 'south', 'west'];
 const intents = { travel: ['walk-to-council', 'return-to-records'], rest: ['attend-council', 'staff-municipal-records'] };
@@ -22,7 +35,7 @@ const isSnowCivicHall = (blueprint, plot) => blueprint.biome === 'snow' &&
 
 export function inspectOriginalCivicHall(world, blueprint, plot) {
   if (blueprint.type !== 'civic-hall' || blueprint.id !== plot.canonicalId ||
-      blueprint.biome !== 'desert' && !isSnowCivicHall(blueprint, plot)) return null;
+      blueprint.biome !== 'desert' && !isSnowCivicHall(blueprint, plot) && villageSource(plot)?.biome!==blueprint.biome) return null;
   const course = inspectOriginalGroundedInstitutionCourse(world, blueprint, plot, 'administration', 'meeting');
   if (!course) return null;
   const { materials, overlay } = originalInstitutionPlacement(blueprint, plot.sourceVersion);
@@ -37,12 +50,17 @@ export function inspectOriginalCivicHall(world, blueprint, plot) {
   })) return null;
   const records = course.route[0].map(Math.floor), council = course.route.at(-1).map(Math.floor);
   if (![records, council].every(([x, y, z]) => world.get(x, y - 1, z) === BLOCK.STONE)) return null;
+  if(villageSource(plot)){
+    const lane=course.route.map(([x,feet,z])=>({x:x-.5,feet,z:z-.5}));
+    if(!traverseRetainedDescent(world,lane).ok||!traverseRetainedDescent(world,lane.toReversed()).ok)return null;
+  }
   return { ...course, records, council, fixtures };
 }
 
 const clerkBiomes = {
   desert: { registryGeneration: 'civ-desert-municipal-clerk',
     accepts: ({ canonicalId }) => canonicalId.split(':')[2] === 'desert' },
+  village: { registryGeneration: 'civ-village-municipal-clerk', accepts:plot=>!!villageSource(plot) },
   snow: { registryGeneration: 'civ-snow-municipal-clerk',
     accepts: ({ canonicalId, sourceVersion }) => canonicalId === snowCivicHallSource.canonicalId &&
       sourceVersion === snowCivicHallSource.sourceVersion },
@@ -56,13 +74,69 @@ export const openPlacedDesertCivicHall = (ports, receipts, plots, catalog) =>
 export const openPlacedSnowCivicHall = (ports, receipts, plots, catalog) =>
   openPlacedCivicHall(ports, receipts, plots, catalog, 'snow');
 
-async function openPlacedCivicHall(ports, { scope, placement, placementSha256 }, plots, catalog, biome) {
+// Only the original authenticated small civic Village sources. The ordinary
+// owner supplies verified placement/paving receipts and live road rows.
+export function civicVillageStreet(world,scope,plot,blueprint,roads){
+ if(!Array.isArray(roads)||roads.length>4096||!roads.length)return false;
+ const [,rx,rz]=scope.site.split(':').slice(2).map(Number),inside=(x,z)=>settlementRegionContains(rx,rz,x,z);
+ const {overlay,placement}=originalInstitutionPlacement(blueprint,plot.sourceVersion);
+ const {at}=housePositions(overlay,{...plot,entrances:[{facing:facings[plot.turns]}]});
+ const start=at(placement.entrances[0].at),[sx,sy,sz]=start;
+ if(!inside(sx,sz))return false;
+ const pavers=new Map();
+ for(const row of roads){
+  if(typeof row!=='string'||!/^[-]?\d+,[-]?\d+,[-]?\d+$/.test(row))return false;
+  const [x,y,z]=row.split(',').map(Number);
+  if(![x,y,z].every(Number.isSafeInteger)||!inside(x,z))return false;
+  if(Math.abs(x-sx)+Math.abs(z-sz)<=10&&world.get(x,y,z)===VILLAGE_ROAD_PAVING_ID&&world.getPack2State?.(x,y,z)?.id===VILLAGE_ROAD_PAVING_ID)pavers.set(x+','+z,[x,y+1,z]);
+ }
+ const dirs=[[1,0],[-1,0],[0,1],[0,-1]],key=p=>p.join(',');
+ const queue=[[start]],seen=new Set([key(start)]);
+ for(const path of queue){
+  const [x,y,z]=path.at(-1),paver=pavers.get(x+','+z);
+  if(paver&&paver[1]===y)for(const [dx,dz] of dirs){
+   const neighbor=pavers.get((x+dx)+','+(z+dz));
+   if(neighbor&&verifyPavedVillageConnections(world,[path.concat([neighbor])]).ok)return true;
+  }
+  if(path.length>=12)continue;
+  for(const [dx,dz] of dirs)for(const h of [y,y+1,y-1]){
+   const nx=x+dx,nz=z+dz,next=[nx,h,nz];
+   if(seen.has(key(next))||nz>sz||Math.abs(nx-sx)+Math.abs(nz-sz)>10||!inside(nx,nz))continue;
+   if(!pavers.has(nx+','+nz)&&(collides(world,nx+.5,h,nz+.5)||!collides(world,nx+.5,h-.002,nz+.5)))continue;
+   if(!verifyPavedVillageConnections(world,[[path.at(-1),next]]).ok)continue;
+   seen.add(key(next));queue.push(path.concat([next]));
+  }
+ }
+ return false;
+}
+export async function readVillageCivicCustody(world,receipts,roads,catalog,isCurrent){
+ const {scope,placement,paving,placementSha256:placed,pavedStageSha256:paved}=receipts??{};
+ if(!isCurrent()||scope?.generator!==generator||world?.seed!==scope.seed||world.base?.generationProfile?.generator!==generator||settlementClassForSite(scope.site)!=='village'||! /^[a-f0-9]{64}$/.test(placed??'')||! /^[a-f0-9]{64}$/.test(paved??'')||placed===paved)return null;
+ const ref=villagePlacementReceiptReference(scope,placed,'placement'),road=villagePlacementReceiptReference(scope,paved,'road');
+ if(placement?.revision!==1||placement.claim!==scope.site||placement.request?.source!=='civ:placement'||placement.request.evidence!==ref||
+    paving?.revision!==2||paving.claim!==scope.site+':road'||paving.request?.source!=='civ:road'||paving.request.expectedRevision!==1||paving.request.evidence!==road||paving.outcome!==road)return null;
+ const plots=readVillageCohortPlacements(ref,placement.outcome),matches=plots?.filter(villageSource)??[];
+ if(matches.length!==1)return null;
+ const plot=matches[0],source=villageSource(plot),entry=catalog?.get(plot.canonicalId);
+ const [scopeSeed,rx,rz]=scope.site.split(':').slice(2).map(Number);
+ if(scopeSeed!==scope.seed||!Array.isArray(plot.origin)||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2]))return null;
+ if(!plots.every(p=>p.canonicalId.split(':')[2]===source.biome)||entry?.canonicalId!==source.canonicalId||entry.sourceVersion!==source.sourceVersion||entry.category!=='civic-hall'||entry.biome!==source.biome||entry.size!=='small'||!entry.settlements?.includes('village')||await digest(entry.placement)!==source.placementSha256||!isCurrent())return null;
+ const blueprint=await catalog.loadBlueprint(plot.canonicalId,{settlement:'village',version:plot.sourceVersion});
+ if(!blueprint||await digest(blueprint)!==source.sourceVersion||!isCurrent()||!civicVillageStreet(world,scope,plot,blueprint,roads))return null;
+ return {plot,source,blueprint,roads:roads.slice()};
+}
+export async function openPlacedVillageCivicHall(ports,receipts,{roads,catalog}){
+ const custody=await readVillageCivicCustody(ports.getWorld(),receipts,roads,catalog,ports.isCurrent);
+ if(!custody)return null;
+ return openPlacedCivicHall(ports,receipts,[custody.plot],catalog,'village',custody);
+}
+async function openPlacedCivicHall(ports, { scope, placement, placementSha256 }, plots, catalog, biome,custody) {
   const { registryGeneration, accepts } = clerkBiomes[biome];
   if (biome === 'snow' && settlementClassForSite(scope.site) !== 'city') return null;
   const plot = plots.find(plot => catalog?.get(plot.canonicalId)?.category === 'civic-hall' && accepts(plot));
   if (!plot || !ports.isCurrent()) return null;
   const { canonicalId, sourceVersion } = plot;
-  const blueprint = await catalog.loadBlueprint(canonicalId, { settlement: 'city', version: sourceVersion });
+  const blueprint = custody?.blueprint??await catalog.loadBlueprint(canonicalId, { settlement: 'city', version: sourceVersion });
   if (!blueprint || !ports.isCurrent()) return null;
   const { getWorld, readPlayer, readSchoolPlayer = readPlayer, readCitizen } = ports;
   const world = getWorld();
@@ -77,7 +151,7 @@ async function openPlacedCivicHall(ports, { scope, placement, placementSha256 },
     if (!current()) return false;
     const revision = sourceRevision();
     if (revision !== lastRevision) {
-      clear = JSON.stringify(inspectOriginalCivicHall(world, blueprint, plot)) === expected;
+      clear = JSON.stringify(inspectOriginalCivicHall(world, blueprint, plot)) === expected && (!custody||civicVillageStreet(world,scope,plot,blueprint,custody.roads));
       lastRevision = revision;
     }
     return clear && lastRevision === sourceRevision();
@@ -90,7 +164,7 @@ async function openPlacedCivicHall(ports, { scope, placement, placementSha256 },
   const citizen = await openWorkplaceCitizen({ ...ports, indexedDB, scope: worldScope,
     placement: { scope, digest: placementSha256 }, placementReceipt: placement, reference: placement.request.evidence,
     isCurrent: current, participates, scopeToSite: true, registryGeneration, workplace: id,
-    displayName: 'Municipal Clerk', appearance: 'aw:root-archivist', biome,
+    displayName: 'Municipal Clerk', appearance: 'aw:root-archivist', biome:custody?.source.biome??biome,
     assignment: { id, occupation: 'clerk', home: route[0], station: route.at(-1), placement: placementSha256 },
     shifts: [route.slice(1), route.slice(0, -1).reverse()], intents,
   });
