@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
 import {generalStoreSources,prepareReviewedGeneralStore} from '../../src/civilization/original-general-store.mjs';
 import {villagePlacementStageScope,openVillagePlacementStage,consecutiveVillageRoadStages} from '../../src/civilization/placement-stage.mjs';
-import {checkColdCustody} from '../../tests/helpers/civ-prestige-cold-custody.mjs';
+import {checkKnownColdCustody} from '../../tests/helpers/civ-prestige-known-cold-custody.mjs';
 import {physicalRegionAt} from '../../src/world-height.mjs';
 const sha=x=>createHash('sha256').update(x).digest('hex'),hash=x=>sha(JSON.stringify(x)),pin=/^[a-f0-9]{64}$/;
 const baseCanonical=raw=>{const v=JSON.parse(raw);return {...v,edits:[...v.edits].sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]||a[3]-b[3])};};
@@ -34,6 +34,12 @@ export async function verifyReviewedGeneralStore({entry,prefab,sites,artifacts,r
   if(source.paired)assert(n.accepted.interiors.pairedPublicCourses?.length===2&&n.accepted.interiors.pairedPublicCourses.every(c=>c.forward.ok&&c.reverse.ok));
   const fixtures=role.fixtures.map(f=>{const at=offset(f.at);return f.block!==undefined?{at,block:f.block}:f.pack2?{at,...(source.paired&&{pack2:true}),numericId:f.numericId,rotation:f.orientation,open:f.open}:f.asset.startsWith('pack5:')?{at,asset:f.asset,variant:f.variant,orientation:f.orientation,anchor:at}:{at,numericId:f.numericId,orientation:f.orientation};});
   assert.deepEqual(r.held,{receipt:{placementSha256:s.placementSha256,pavedStageSha256:s.pavingSha256,plots:[plot]},physical:R.road.map(()=>71),fixtures,owners:{base:hash(baseCanonical(R.staged.base[0])),...Object.fromEntries(Object.entries(R.staged).filter(([k])=>k!=='base').map(([k,v])=>[k,hash(v)]))}});
+  // Exact source storage is part of the original shopkeeper contract, not a
+  // generic visual claim. Retain physical contacts in warm and cold receipts.
+  if(source.key==='maplebrook-crossway'){
+    const storage=bp.voxels.filter(v=>v.kind==='fixture'&&v.role==='storage'&&v.material==='pack4:057').map(v=>({at:offset([v.x,v.y,v.z]),numericId:170,orientation:0}));
+    assert.equal(storage.length,3);assert.deepEqual(r.storageWarm,storage);assert.deepEqual(r.storageCold,storage);
+  }
   function worker(w){assert.equal(w.id,workerId);assert.deepEqual([w.registrationRevision,w.placementRevision,w.intent,w.actor?.grounded],[1,1,role.intents.rest[0],true]);assert(w.completedCycles>=1&&Math.hypot(w.actor.position[0]-station[0],w.actor.position[2]-station[2])<=.18&&Math.abs(w.actor.position[1]-station[1])<=.025);}
   function customer(p){assert(p.onGround&&!p.creative&&p.seed===scope.seed&&Math.floor(p.x)===counter[0]&&Math.floor(p.z)===counter[2]&&Math.abs(p.feet-counter[1])<=.025);}
   for(const w of [...r.warm.workers,...r.cold.workers]){worker(w.w);customer(w.p);}
@@ -53,9 +59,9 @@ export async function verifyReviewedGeneralStore({entry,prefab,sites,artifacts,r
     // This exact paired merchant was qualified in a sheltered paid-job run,
     // then reviewed outdoors in a separate immutable cold profile clone.
     // Never substitute the supplemental screenshot for the job evidence.
-    assert.equal(source.key,'cragberry-east-gate');assert.equal(r.jobReady,true);assert.equal(r.frontage.verified,false);
+    assert(source.paired&&['cragberry-east-gate','maplebrook-crossway'].includes(source.key));assert.equal(r.jobReady,true);assert.equal(r.frontage.verified,false);
     const v=await open(a.facadeReportSha256);assert.deepEqual([v.scope,v.plot,v.jobReportSha256,v.manifestSha256,v.pairSha256,v.origin,v.visualOnly,v.verified,v.admitted,v.errors,v.held,v.exactOriginalColdLedgerSha256,v.glError,v.contextLost],[scope,plot,reportPin,r.manifestSha256,a.pairSha256,r.custody.origin,true,true,false,[],r.held,a.ledgerSha256,0,false]);
-    const front=v.frontage,view=front.witness,frontRows=bp.voxels.filter(p=>p.x>=28),keys=[...new Set(frontRows.map(p=>physicalRegionAt(plot.origin[0]+p.x,plot.origin[1]+p.y,plot.origin[2]+p.z).key))].sort();
+    const front=v.frontage,view=front.witness,frontRows=source.key==="cragberry-east-gate"?bp.voxels.filter(p=>p.x>=28):bp.voxels.filter(p=>p.z<=Math.floor(source.extents.z/3)),keys=[...new Set(frontRows.map(p=>physicalRegionAt(plot.origin[0]+p.x,plot.origin[1]+p.y,plot.origin[2]+p.z).key))].sort();
     assert.equal(front.frontageRows,frontRows.length);assert.equal(front.fullBankReadback,true);assert.equal(front.sha256,a.frontSha256);
     assert(view.ready&&view.legal&&view.aimed&&view.fresh&&view.healthy&&view.expected.length>0&&Number.isSafeInteger(view.frame)&&view.frame>8);
     assert([view.ineligible,view.missing,view.pending,view.notDrawn].every(a=>Array.isArray(a)&&a.length===0));assert.deepEqual([...new Set([...view.expected,...view.offscreen])].sort(),keys);
@@ -73,8 +79,8 @@ export async function verifyReviewedGeneralStore({entry,prefab,sites,artifacts,r
     assert(c.warmStartedMs>prior.custody.launches[0].closedMs&&c.coldStartedMs>c.warmClosedMs&&c.coldClosedMs>c.coldStartedMs);
     assert.deepEqual([audit.sessions,audit.historySha256],[c.finalSessions,c.finalHistorySha256]);assert(audit.sessions.length===2&&audit.sessions[0].sha256!==audit.sessions[1].sha256);
     assert(audit.history.length>=4&&audit.history.every(x=>[prior.custody.origin+'/preboot',prior.custody.origin+'/?alpha-preview'].includes(x.url)));
-  }else checkColdCustody(r.custody,audit);
+  }else checkKnownColdCustody(r.custody,audit);
   result.push(reportPin,a.ledgerSha256,a.workdaysSha256,a.coldAuditSha256);
  }
- assert.equal(new Set(result).size,result.length);assert(result.length===8||source.key==="cragberry-east-gate"&&result.length===12);return result;
+ assert.equal(new Set(result).size,result.length);assert(result.length===8||source.paired&&["cragberry-east-gate","maplebrook-crossway"].includes(source.key)&&result.length===12);return result;
 }

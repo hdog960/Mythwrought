@@ -1,0 +1,753 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1518278573:-2:3",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:general-store:temperate:small:04",
+    "sourceVersion": "80bff41b9f454e59452976726005e455cf7c358dcdedb5fe9db4bf8afc845a08",
+    "origin": [
+      -1202,
+      12,
+      2671
+    ],
+    "turns": 0
+  },
+  "pairSha256": "4d35634ca07c807c949e6b284b971a5c896c81d04a9b721ebf242df38e10ea49",
+  "manifestSha256": "11c30732eb9c80498892d805d54d755b78ec45bab697875314747b9f4b899bde",
+  "candidateOnly": true,
+  "installed": true,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "message": "exact sealed native market and physical paved street recovered",
+      "seconds": 42.461887600000004
+    },
+    {
+      "message": "actual grounded authored sheltered public counter reached before proximity-dependent worker registration",
+      "seconds": 43.069178099999995
+    },
+    {
+      "message": "exact clerk identity registered",
+      "seconds": 43.3569609
+    },
+    {
+      "message": "Dried Produce actual worker shift, buy120 sell80 buy120 verified; stock7 remains for next day",
+      "seconds": 114.08722680000001
+    },
+    {
+      "message": "Dried Produce actual later finished workday topped stock to 8",
+      "seconds": 161.8449764
+    },
+    {
+      "message": "normal Settings Save and actual paid/restocked ledger persisted",
+      "seconds": 162.2901838
+    },
+    {
+      "message": "independent stopped-origin offline exact shopkeeper and paid ledger recovered; catalog facade still pending",
+      "seconds": 182.6354592
+    }
+  ],
+  "trades": [
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "b2326d4d-e041-4e41-8bad-7336291bb65b",
+        "quoteId": "b2326d4d-e041-4e41-8bad-7336291bb65b",
+        "merchantId": "r2:general-store:temperate:small:04",
+        "itemId": "artifice:material:dried-produce",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Dried Produce\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "b23ad80d4da97c457668149628069214eb1cefb1d74fb0cc7928e8e346bce0a3",
+      "worker": {
+        "id": "civ:surface-v1:1518278573:-2:3:maplebrook-crossway:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -1183.4999999999577,
+            14,
+            2679.5961194609963
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "a8ad0a99-20ef-48e7-ad9d-83907d7d5609",
+        "quoteId": "a8ad0a99-20ef-48e7-ad9d-83907d7d5609",
+        "merchantId": "r2:general-store:temperate:small:04",
+        "itemId": "artifice:material:dried-produce",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "quote": "Commerce\nClose\nBuy Dried Produce\nReview offer\nSell Dried Produce\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "b8c64350b137b553f2bc128e21af83e8b239aa5bf9cbbc9bcb5ab374b917f473",
+      "worker": {
+        "id": "civ:surface-v1:1518278573:-2:3:maplebrook-crossway:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -1183.4999999999577,
+            14,
+            2679.5961194609963
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "d61bf680-1d1d-4843-a27a-847604153d14",
+        "quoteId": "d61bf680-1d1d-4843-a27a-847604153d14",
+        "merchantId": "r2:general-store:temperate:small:04",
+        "itemId": "artifice:material:dried-produce",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Dried Produce\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "a3cb6eaecd6d77462c86f0711aa037717c82bb0f42bc745d5fb6ed6c44c802f8",
+      "worker": {
+        "id": "civ:surface-v1:1518278573:-2:3:maplebrook-crossway:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -1183.4999999999577,
+            14,
+            2679.5961194609963
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    }
+  ],
+  "refills": [
+    {
+      "merchantId": "r2:general-store:temperate:small:04",
+      "cycle": 2,
+      "priorCycle": 1,
+      "stock": 8,
+      "worker": {
+        "id": "civ:surface-v1:1518278573:-2:3:maplebrook-crossway:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-sales-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -1183.4999999999577,
+            14,
+            2679.5961194609963
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "ledgerSha256": "b131e4d760c02b6f4f0109a65afa7a8693320cb119eb6fe10d7a3cf33bee7ebb"
+    }
+  ],
+  "nativeVerified": true,
+  "browserDependency": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "reportPin": "2269d8678e929fdf832c8ae85cbe0bb74a87db99a1d40af2bf8652d950a3a3a5",
+  "activation": {
+    "ok": true,
+    "release": "20261223-alpha-maplebrook-store-private-c",
+    "count": 1745,
+    "pins": {
+      "./": "54c9e5eb22141599792fcf6e4e8e5306f6e29f9d4665d8d719e9cde39c1a6c33",
+      "./index.html": "54c9e5eb22141599792fcf6e4e8e5306f6e29f9d4665d8d719e9cde39c1a6c33",
+      "./src/main.mjs": "e0202222423fdbd69b6a54345e87923b0fd827a188d3d0a2ede6c8f14e5d50d3",
+      "./src/civilization/ordinary-reviewed-general-store.mjs": "9ef5110540a20071b4d4bc17c6789001188f757eced34f243ef053a20c18bc55",
+      "./src/civilization/original-general-store.mjs": "2736ba997aba57031fb88aebfc89d534ff31f968349cf627e97876e13972d3a0"
+    }
+  },
+  "held": {
+    "receipt": {
+      "placementSha256": "6c01ee723e377f7b77f1e72dc482d7ea2fbfe8e443b42e1ec0b281b2dbc2bda0",
+      "pavedStageSha256": "56faf9091a2efb9ee13091d3ae77e5c72fe1395ce9e8d88ccf5f123d2eb2cb51",
+      "plots": [
+        {
+          "canonicalId": "r2:general-store:temperate:small:04",
+          "sourceVersion": "80bff41b9f454e59452976726005e455cf7c358dcdedb5fe9db4bf8afc845a08",
+          "origin": [
+            -1202,
+            12,
+            2671
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "physical": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -1184,
+          14,
+          2678
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 2,
+        "anchor": [
+          -1184,
+          14,
+          2678
+        ]
+      },
+      {
+        "at": [
+          -1174,
+          14,
+          2678
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 3,
+        "anchor": [
+          -1174,
+          14,
+          2678
+        ]
+      },
+      {
+        "at": [
+          -1195,
+          14,
+          2691
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 3,
+        "anchor": [
+          -1195,
+          14,
+          2691
+        ]
+      },
+      {
+        "at": [
+          -1165,
+          14,
+          2691
+        ],
+        "asset": "pack5:087",
+        "variant": "curio-arcade",
+        "orientation": 3,
+        "anchor": [
+          -1165,
+          14,
+          2691
+        ]
+      },
+      {
+        "at": [
+          -1178,
+          14,
+          2683
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1188,
+          14,
+          2694
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1171,
+          14,
+          2697
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1186,
+          14,
+          2704
+        ],
+        "numericId": 165,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -1180,
+          14,
+          2676
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 0,
+        "open": true
+      },
+      {
+        "at": [
+          -1180,
+          15,
+          2676
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 0,
+        "open": true
+      },
+      {
+        "at": [
+          -1179,
+          14,
+          2676
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 0,
+        "open": true
+      },
+      {
+        "at": [
+          -1179,
+          15,
+          2676
+        ],
+        "pack2": true,
+        "numericId": 67,
+        "rotation": 0,
+        "open": true
+      }
+    ],
+    "owners": {
+      "base": "6a678f9f22b86659aa07127f86582b2c31b8837d7dbbfa4b24fa0933cc1e352f",
+      "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+      "pack2": "5ee9e6e892e1f13290f1be753e2f7eb9216439875ccf4e6652776d55b166ed73",
+      "manual14": "7eca61458b22c2d966a001424790074de1c248cf3c682cbe06a49d52eeb58f1f",
+      "pack5": "1621bfe9a03a33137afe6325546189d8c0fe89779d453676df108d2f6315ca9f",
+      "pack3": "0be9f088c3cfac9418530f0d0e1346272e56e0993303c8f6e7d9dc055dd44b6d"
+    }
+  },
+  "storageWarm": [
+    {
+      "at": [
+        -1192,
+        14,
+        2702
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1165,
+        14,
+        2705
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1185,
+        14,
+        2707
+      ],
+      "numericId": 170,
+      "orientation": 0
+    }
+  ],
+  "frontage": {
+    "verified": false,
+    "pendingReason": "Prior actual wild creature encounter respawned the player during exterior camera. Complete real sheltered worker, trade, Save and stopped-origin cold before outdoor proof; no facade acceptance claimed."
+  },
+  "warm": {
+    "startedMs": 1798069729479,
+    "workers": [
+      {
+        "p": {
+          "x": -1183.5,
+          "z": 2677.5,
+          "feet": 14.001601743,
+          "yaw": 3.141592653589793,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:1518278573:-2:3:maplebrook-crossway:shopkeeper",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-sales-counter",
+          "restored": false,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-p3xz8t-1",
+            "position": [
+              -1183.4999999999577,
+              14,
+              2679.5961194609963
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "available": true
+      }
+    ],
+    "ledgerSha256": "b131e4d760c02b6f4f0109a65afa7a8693320cb119eb6fe10d7a3cf33bee7ebb",
+    "workdaySha256": [
+      "d08296c66159f6ec00bec7f1b936dc4a17e3e3a93b0a2cc6f85dac91377c4c4c"
+    ],
+    "closedMs": 1798069891962
+  },
+  "restockMovement": {
+    "walk": {
+      "completed": [
+        {
+          "point": [
+            -1182.5,
+            14,
+            2677.5
+          ],
+          "reached": {
+            "x": -1182.5794618189886,
+            "z": 2677.5,
+            "feet": 14.001601743,
+            "yaw": 1.5707963267948966,
+            "seed": 1518278573,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -1181.5,
+            14,
+            2677.5
+          ],
+          "reached": {
+            "x": -1181.5895294989969,
+            "z": 2677.5,
+            "feet": 14.001601743,
+            "yaw": 1.5707963267948966,
+            "seed": 1518278573,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    },
+    "off": {
+      "p": {
+        "x": -1181.5845413301076,
+        "z": 2677.5,
+        "feet": 14.001601743,
+        "yaw": 1.5707963267948966,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "w": {
+        "id": "civ:surface-v1:1518278573:-2:3:maplebrook-crossway:shopkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-sales-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-p3xz8t-1",
+          "position": [
+            -1187.499992387664,
+            14,
+            2703.283007278975
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "available": false
+    },
+    "back": {
+      "completed": [
+        {
+          "point": [
+            -1182.5,
+            14,
+            2677.5
+          ],
+          "reached": {
+            "x": -1182.3643918066366,
+            "z": 2677.5,
+            "feet": 14.001601743,
+            "yaw": -1.5707963267948966,
+            "seed": 1518278573,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            -1183.5,
+            14,
+            2677.5
+          ],
+          "reached": {
+            "x": -1183.4235171150542,
+            "z": 2677.5,
+            "feet": 14.001601743,
+            "yaw": -1.5707963267948966,
+            "seed": 1518278573,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    }
+  },
+  "saved": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "storageCold": [
+    {
+      "at": [
+        -1192,
+        14,
+        2702
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1165,
+        14,
+        2705
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1185,
+        14,
+        2707
+      ],
+      "numericId": 170,
+      "orientation": 0
+    }
+  ],
+  "cold": {
+    "startedMs": 1798069891971,
+    "fromServiceWorker": true,
+    "workers": [
+      {
+        "p": {
+          "x": -1183.5,
+          "z": 2677.5,
+          "feet": 14.001469247000001,
+          "yaw": 3.141592653589793,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:1518278573:-2:3:maplebrook-crossway:shopkeeper",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-sales-counter",
+          "restored": true,
+          "completedCycles": 2,
+          "actor": {
+            "id": "mob-p3xz8t-9",
+            "position": [
+              -1183.4999999999577,
+              14,
+              2679.5961194609963
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "available": true
+      }
+    ],
+    "ledgerSha256": "b131e4d760c02b6f4f0109a65afa7a8693320cb119eb6fe10d7a3cf33bee7ebb",
+    "workdaySha256": [
+      "d08296c66159f6ec00bec7f1b936dc4a17e3e3a93b0a2cc6f85dac91377c4c4c"
+    ],
+    "glError": 0,
+    "contextLost": false
+  },
+  "verified": true,
+  "jobReady": true,
+  "catalogVisualPending": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:53184",
+    "profileAbsentMs": 1798069729479,
+    "launcherSha256": "8e05f93abc37108869a285d331bf3022ee4ade101b3149612dfe87e7c1f342f8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798069729828,
+        "requests": [
+          {
+            "requestId": "DEA4F59980C578652031C36E7950BDB8",
+            "method": "GET",
+            "url": "http://127.0.0.1:53184/preboot",
+            "ms": 1798069729837
+          },
+          {
+            "requestId": "163B775D1A936835CB79DCFED2A131F5",
+            "method": "GET",
+            "url": "http://127.0.0.1:53184/?alpha-preview",
+            "ms": 1798069751247
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "DEA4F59980C578652031C36E7950BDB8",
+            "url": "http://127.0.0.1:53184/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798069729846
+          },
+          {
+            "requestId": "163B775D1A936835CB79DCFED2A131F5",
+            "url": "http://127.0.0.1:53184/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798069751249
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:53184/preboot",
+            "ms": 1798069729848
+          },
+          {
+            "url": "http://127.0.0.1:53184/?alpha-preview",
+            "ms": 1798069751252
+          }
+        ],
+        "closedMs": 1798069891962,
+        "sessions": [
+          {
+            "name": "Session_13442543332200135",
+            "bytes": 12321,
+            "sha256": "93722fa1eecb2d35576aa92e20b1596cb600f59e90e5540d421eec12f597b220",
+            "createdMs": 1798069732199.8335,
+            "modifiedMs": 1798069891810.0415,
+            "visits": [
+              "http://127.0.0.1:53184/preboot",
+              "http://127.0.0.1:53184/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798069892323,
+        "requests": [
+          {
+            "requestId": "FBAF692D45733F69BDF5F6A8DF226EB0",
+            "method": "GET",
+            "url": "http://127.0.0.1:53184/?alpha-preview",
+            "ms": 1798069892330
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "FBAF692D45733F69BDF5F6A8DF226EB0",
+            "url": "http://127.0.0.1:53184/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798069892343
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:53184/?alpha-preview",
+            "ms": 1798069892346
+          }
+        ],
+        "closedMs": 1798069912307,
+        "sessions": [
+          {
+            "name": "Session_13442543332200135",
+            "bytes": 12321,
+            "sha256": "93722fa1eecb2d35576aa92e20b1596cb600f59e90e5540d421eec12f597b220",
+            "createdMs": 1798069732199.8335,
+            "modifiedMs": 1798069891810.0415,
+            "visits": [
+              "http://127.0.0.1:53184/preboot",
+              "http://127.0.0.1:53184/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442543494699898",
+            "bytes": 10612,
+            "sha256": "40ac5f97669877b4f50968fc5647df3540252f9c3717fafdabf8026f596ad548",
+            "createdMs": 1798069894699.3894,
+            "modifiedMs": 1798069912171.8342,
+            "visits": [
+              "http://127.0.0.1:53184/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "958742cac06b2793aca50dee7cd8c3aaebb3378559eb0848114154b5777b4920"
+      }
+    ]
+  },
+  "wallSeconds": 182.8262104
+}
