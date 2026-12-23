@@ -209,6 +209,22 @@ export async function openPendingPrestigeSources(builder,production) {
         cells:overlay.staticPlacements.length,state:'source-bound-only',basis:'frozen-original-institution',
         requires:['prefab-receipt','site-evidence','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
     }
+    // Exact authored Twin-Wing library, turn zero. This only binds Builder
+    // geometry; two live ordinary Town receipts are still required by writer.
+    if(!fixture && canonicalId==='r4:library:temperate:medium:01') {
+      check(sourceVersion==='f6265cbc23984cb8f5503cbee7d18076e06ef390ca2b9bf4631b31fe4d97c25c' &&
+        category==='library'&&biome==='temperate'&&size==='medium','unsupported-temperate-town-library-source');
+      const {prepareOriginalInstitution}=await import('./original-institution-placement.mjs');
+      const {contract,overlay}=prepareOriginalInstitution(blueprint,sourceVersion,createPlacementContract);
+      const placement=createPlacementContract({...contract,orientations:[0]});
+      check(hash(placement)==='4259e2dfbe6c2e558272afe42915b80f5339c3a854584684ce4b51b9c417d7bc'&&
+        contract.entrances.length===1&&overlay.staticPlacements.length===original.placements,'incompatible-temperate-town-library-contract');
+      return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,
+        sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256:hash(placement),
+        dimensions:placement.dimensions,contacts:placement.foundations.length,turns:0,
+        cells:overlay.staticPlacements.length,state:'source-bound-only',basis:'frozen-original-institution',
+        requires:['prefab-receipt','site-evidence','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
+    }
     // Source-only binding of the exact frozen Snow healer's original contract.
     if(!fixture && canonicalId==='r4:healers-house:snow:medium:01') {
       check(sourceVersion==='f5654e160395cad937d5ff7e5d638368097dbe771819088442c9ad5a8ec43495' &&

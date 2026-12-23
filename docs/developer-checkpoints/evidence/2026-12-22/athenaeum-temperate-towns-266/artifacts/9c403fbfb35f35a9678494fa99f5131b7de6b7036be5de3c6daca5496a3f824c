@@ -1,0 +1,46 @@
+{
+  "schema": "mythwrought.athenaeum-two-private-seal-equivalence-preflight.v1",
+  "source": {
+    "canonicalId": "r4:library:temperate:medium:01",
+    "sourceVersion": "f6265cbc23984cb8f5503cbee7d18076e06ef390ca2b9bf4631b31fe4d97c25c",
+    "placementContractSha256": "4259e2dfbe6c2e558272afe42915b80f5339c3a854584684ce4b51b9c417d7bc",
+    "title": "Twin-Wing Athenaeum"
+  },
+  "first": {
+    "scope": {
+      "site": "civ:surface-v1:-1777979795:-7:-3",
+      "seed": -1777979795,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "version": "20261222-v1562206",
+    "pair": "b4d362c2874079bd2ec6a9eb25c662e4162036f093ea0086da752f5c452b0309",
+    "manifest": "1562420c9307013cf6ea4aed16c1212b09e626456312a7df25209004c11acb31",
+    "installedReportSha256": "7da8839ae7c117d3a1d1576a81cbcb6ddeca7386c5974250c2cd4321404a780a"
+  },
+  "second": {
+    "scope": {
+      "site": "civ:surface-v1:1518278573:-4:4",
+      "seed": 1518278573,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "version": "20261222-v1562207",
+    "pair": "412a7618df0a1f47316df4fc793ba4ade7ec42359b9bd19606e43f3bbfa77309",
+    "manifest": "ab0a2775c915a84d27e949a5a2a76a3a196efec8792ba05f4c7526e9afc91729",
+    "nativeReportSha256": "888a10a8454bddf95499185f6a3c637ae84836a53a46f29bbb75d7f79e43257f",
+    "installed": false
+  },
+  "changedAssets": [
+    "./",
+    "./index.html",
+    "./src/app-update.mjs",
+    "./src/main.mjs",
+    "./sw-m5.js",
+    "./sw-nonblock-stage.js"
+  ],
+  "firstMainSha256": "535bf3c4166905e6426bf7fc87fd8959529e2d9f233b7499a469a1dc7cbe01f9",
+  "secondMainSha256": "65e3b47f6ce826e6d30720166ad869dc8aede4eab1439da530a680047ddcd47f",
+  "singleExactMainPinReplacement": true,
+  "exactEqualAssets": 1627,
+  "firstEvidenceRewritten": false,
+  "approval": false
+}

@@ -179,6 +179,14 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
   const classification = settlementClassForSite(scope.site);
   const receipts = { scope, placement, paving, placementSha256, pavedStageSha256 };
   const activePorts = { ...ports, isCurrent };
+  if(classification==='town'&&biome==='temperate'){
+    const {includesOrdinaryAthenaeum,openOrdinaryAthenaeum}=await import('./ordinary-athenaeum-librarian.mjs');
+    if(!includesOrdinaryAthenaeum(plots))return null;
+    const sourceCatalog=catalog??await Promise.resolve().then(readCatalog).catch(()=>null);
+    const role=await openOrdinaryAthenaeum(activePorts,receipts,{roads,catalog:sourceCatalog});
+    return role&&isCurrent()?Object.freeze({site:scope.site,citizens:[role.citizen],isCurrent,
+      observe:role.observe,isTradeAvailable:()=>false}):null;
+  }
   if (classification === 'village' && biome === 'temperate' && scope.site === 'civ:surface-v1:180:4:-2' &&
       scope.generator === 'mythwrought-world-ascension-v120' &&
       placementSha256 === '6fdd9381d181c61f8596097be85fb3a65c3b670efc47f927728df71b3f2d098f' &&

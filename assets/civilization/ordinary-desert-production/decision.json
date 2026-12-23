@@ -2,31 +2,41 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 264,
+  "priorProductionVersions": 265,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r2:theater:temperate:medium:02",
-      "sourceVersion": "d9ee328fe7f5a1d1428f8ec5fe829be5e3f64edd539fb4f1a45c89f3e1bfb38c",
-      "role": "passive-public-access",
-      "placementContractSha256": "9a9a10c09be767fbd1e769d02a71ce6363ca454185e7c87f940c7a0c6f7e7e65",
-      "prefabDependenciesSha256": "27cf4d73e5f645e90f817e56b9d8306e07a55082a4958b8b768126a88dce29f4",
-      "biome": "temperate",
+      "canonicalId": "r4:library:temperate:medium:01",
+      "sourceVersion": "f6265cbc23984cb8f5503cbee7d18076e06ef390ca2b9bf4631b31fe4d97c25c",
+      "role": "librarian",
+      "placementContractSha256": "4259e2dfbe6c2e558272afe42915b80f5339c3a854584684ce4b51b9c417d7bc",
+      "prefabDependenciesSha256": "c9419f095ba0610358264fa8fa44fa7d633c4af37e18069e8e5e446724c898a6",
       "classes": [
-        "village"
+        "town"
       ],
+      "biome": "temperate",
       "source": {
-        "path": "src/building-pool/roadmap-2b/m1-rime-and-river.mjs",
-        "blob": "4926c7e3954e823b06aa760276ac8ac80dccf70a"
+        "path": "src/building-pool/roadmap-4b/m2-healing-library.mjs",
+        "blob": "fe3bd70477c9dc87ba02c5b2b3430cc69112fee1"
       },
-      "native": "sha256:2cdf369fbf274b57b954e87ad668cfa116f17714c5cdd9b15a76396e15a5bf69#r2:theater:temperate:medium:02",
-      "originalVisual": "sha256:2cdf369fbf274b57b954e87ad668cfa116f17714c5cdd9b15a76396e15a5bf69#r2:theater:temperate:medium:02",
-      "functional": "sha256:4c787260f299637549d1e74d3c2d0e4deff1c6f0f62e80a3edb8d7933f4ec604#r2:theater:temperate:medium:02",
-      "placementReceipt": "sha256:7fd2fb3bffdeac3bffebf29a4cad64e3019532584b45e84e6f1a374632bcbb9a#r2:theater:temperate:medium:02",
-      "prefabQualificationReceiptSha256": "9764e5d85d62dfc69eebb067e6c529e9352d62841c57a1f23618fedc9b3b057b",
+      "native": "sha256:f66ce129eb3876b3bade54955ab692c9ea21db9575346bc7bcc2851714a98e28#r4:library:temperate:medium:01",
+      "originalVisual": "sha256:f66ce129eb3876b3bade54955ab692c9ea21db9575346bc7bcc2851714a98e28#r4:library:temperate:medium:01",
+      "functional": "sha256:7da8839ae7c117d3a1d1576a81cbcb6ddeca7386c5974250c2cd4321404a780a#r4:library:temperate:medium:01",
+      "placementReceipt": "sha256:7edf75d4280417a3c22c0a8d3bef4cf66e74b269597cfd158555e16f9bf0b000#r4:library:temperate:medium:01",
+      "prefabQualificationReceiptSha256": "b884838e9da864fdfa08f247681fd9dc5f105e443005906a5828ce09c5ea2f15",
       "siteQualificationReceiptsSha256": [
-        "7fd2fb3bffdeac3bffebf29a4cad64e3019532584b45e84e6f1a374632bcbb9a",
-        "2408246b3b6f06f497d652b090d7530e3642c6de304f3bbda77debfb68a8dbc2"
+        "7edf75d4280417a3c22c0a8d3bef4cf66e74b269597cfd158555e16f9bf0b000",
+        "4edf147e2b19e9c6fb6c61d24bb63214d96d29f232d1520b61c09ab1dd42a0e9"
+      ],
+      "staffedJobEvidenceSha256": [
+        "7da8839ae7c117d3a1d1576a81cbcb6ddeca7386c5974250c2cd4321404a780a",
+        "b4d362c2874079bd2ec6a9eb25c662e4162036f093ea0086da752f5c452b0309",
+        "b83f10d833b82279c7a0e72c611d72834a9d27d0457e369ad8912e40fcf7d437",
+        "1562420c9307013cf6ea4aed16c1212b09e626456312a7df25209004c11acb31",
+        "d716ff441caaa9b899210702e23ecc220bd839c7a23c0ab909725eb9d17cec6d",
+        "412a7618df0a1f47316df4fc793ba4ade7ec42359b9bd19606e43f3bbfa77309",
+        "888a10a8454bddf95499185f6a3c637ae84836a53a46f29bbb75d7f79e43257f",
+        "ab0a2775c915a84d27e949a5a2a76a3a196efec8792ba05f4c7526e9afc91729"
       ]
     }
   ]
