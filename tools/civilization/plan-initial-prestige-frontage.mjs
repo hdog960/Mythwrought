@@ -379,7 +379,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   onPhase?.('rank-frontage-ground');
   const startRanking = performance.now();
   const columns = new Map(), scores = [], deferred = [];
-  const snowTree=site.biome==='snow'&&site.classification==='village';
+  const snowTree=site.biome==='snow'&&(site.classification==='village'||Boolean(town));
   const mountainTree=site.biome==='mountain'&&site.classification==='village';
   const treeField=snowTree?'snowTreeContacts':mountainTree?'mountainTreeContacts':'forestTreeContacts';
   const planTrees=probes=>snowTree?planSnowTreeClearance(world,site,{probes,reservedAt}):

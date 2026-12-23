@@ -5,14 +5,15 @@ import {Pack2LiveWorld} from '../pack2-world.mjs';
 import {inspectSnowParcelDecoration} from './settlement-snow-decoration.mjs';
 import {inspectSnowTreeSourceCell,inspectSettlementSnowDetail} from './terrain-preparation-protection.mjs';
 import {generatedTreeClearanceView} from './prestige-generated-trees.mjs';
-import {readSettlementPlotBearing,discoverProceduralSettlementSite,settlementRegionAt,settlementRegionContains,settlementBiomeAt} from './site-discovery.mjs';
+import {readSettlementPlotBearing,discoverProceduralSettlementSite,proceduralSettlementSites,settlementRegionAt,settlementRegionContains,settlementBiomeAt} from './site-discovery.mjs';
 // Read only: authentic source tree groups intersecting an actual Snow bearing
 // contact; the materializer must subsequently revalidate and apply exact roots.
 export function inspectPrestigeSnowBearing(world,site,x,z,{reservedAt,cutAt,cityService=false}={}){
- const region=cityService&&site?.classification==='city'&&settlementRegionAt(site.center?.[0],site.center?.[2]);
- const city=region&&settlementRegionContains(region.regionX,region.regionZ,x,z)&&settlementBiomeAt(x,z,world.seed)==='snow'&&
+ const region=(site?.classification==='town'||cityService&&site?.classification==='city')&&settlementRegionAt(site.center?.[0],site.center?.[2]);
+ const city=site?.classification==='city'&&region&&settlementRegionContains(region.regionX,region.regionZ,x,z)&&settlementBiomeAt(x,z,world.seed)==='snow'&&
    JSON.stringify(discoverProceduralSettlementSite(world,region.regionX,region.regionZ))===JSON.stringify(site);
- if(site?.biome!=='snow'||(site.classification!=='village'&&!city)||world.edits.size||world.pack2Cells.size||typeof reservedAt!=='function')return {ok:false,reason:'not-pristine-snow'};
+ const town=site?.classification==='town'&&region&&settlementRegionContains(region.regionX,region.regionZ,x,z)&&settlementBiomeAt(x,z,world.seed)==='snow'&&[...proceduralSettlementSites(world,region.regionX,region.regionZ)].some(s=>JSON.stringify(s)===JSON.stringify(site));
+ if(site?.biome!=='snow'||(site.classification!=='village'&&!city&&!town)||world.edits.size||world.pack2Cells.size||typeof reservedAt!=='function')return {ok:false,reason:'not-pristine-snow'};
  let probe,material;for(let y=WORLD_MAX_Y;y>=0;y--){const id=world.get(x,y,z);if(id===BLOCK.AIR)continue;if([BLOCK.WOOD,G.coldNeedles,G.snowyNeedles,369,370,371,372,G.aetherBark,271,273,274,281,283,306].includes(id)){probe=[x,y,z];material=id;}break;}
  if(cutAt){probe=cutAt;material=world.get(...cutAt);}
  if(!probe)return {ok:false,reason:'not-snow-tree'};
@@ -21,7 +22,7 @@ export function inspectPrestigeSnowBearing(world,site,x,z,{reservedAt,cutAt,city
  const natural=new Pack2LiveWorld(world.base),bounds={minX:x-17,maxX:x+18,minZ:z-17,maxZ:z+18};
  const footprint={seed:world.seed,generator:world.base.generationProfile.generator,biome:'snow',classification:site.classification,site:site.id,lots:[{min:[x,z],max:[x+1,z+1],approach:[]}],roads:[]};
  try{
-   const source=inspectSnowParcelDecoration(natural,footprint,bounds,{reservedAt,knownEmptyOwners:['manual14','pack3','pack5'],...(city&&{citySite:site})});
+   const source=inspectSnowParcelDecoration(natural,footprint,bounds,{reservedAt,knownEmptyOwners:['manual14','pack3','pack5'],...(city&&{citySite:site}),...(town&&{townSite:site})});
    const groups=source.candidates.filter(t=>t.cells.some(c=>c.slice(0,3).every((a,i)=>a===probe[i])));
    if(!groups.length)return {ok:false,reason:'unattributed-snow-needle',probe};
    const cells=new Map();let inspected=0;

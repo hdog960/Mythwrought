@@ -1,6 +1,6 @@
 import { BLOCK, chunkCoord } from '../voxel.mjs';
 import { ENVIRONMENT_GROUND as G } from '../environment-ground.mjs';
-import { discoverProceduralSettlementSite,settlementRegionAt } from './site-discovery.mjs';
+import { discoverProceduralSettlementSite,proceduralSettlementSites,settlementRegionAt,settlementRegionContains,settlementBiomeAt } from './site-discovery.mjs';
 import { inspectSnowTreeSourceCell } from './terrain-preparation-protection.mjs';
 
 const columnKey = (x,z) => x+','+z;
@@ -42,12 +42,14 @@ const xyz = point => Array.isArray(point)&&point.length===3&&point.every(Number.
 const inBounds = ({minX,maxX,minZ,maxZ},[x,,z]) => x>=minX&&x<maxX&&z>=minZ&&z<maxZ;
 
 /** Propose whole native Snow candidates before applying any saved exclusion. */
-export function inspectSnowParcelDecoration(world,plan,bounds,{reservedAt,knownEmptyOwners,citySite}={}) {
+export function inspectSnowParcelDecoration(world,plan,bounds,{reservedAt,knownEmptyOwners,citySite,townSite}={}) {
   const base=world.base;
   const region=citySite&&settlementRegionAt(citySite.center?.[0],citySite.center?.[2]);
   const scopedCity=plan.classification==='city'&&citySite?.id===plan.site&&citySite.classification==='city'&&citySite.biome==='snow'&&region&&
     JSON.stringify(discoverProceduralSettlementSite(world,region.regionX,region.regionZ))===JSON.stringify(citySite);
-  if(plan.biome!=='snow'||(plan.classification!=='village'&&!scopedCity)||world.seed!==plan.seed||
+  const townRegion=townSite&&settlementRegionAt(townSite.center?.[0],townSite.center?.[2]);
+  const scopedTown=plan.classification==='town'&&townSite?.id===plan.site&&townSite.classification==='town'&&townSite.biome==='snow'&&townRegion&&[...proceduralSettlementSites(world,townRegion.regionX,townRegion.regionZ)].some(s=>JSON.stringify(s)===JSON.stringify(townSite))&&plan.lots.every(({min,max})=>settlementRegionContains(townRegion.regionX,townRegion.regionZ,...min)&&settlementRegionContains(townRegion.regionX,townRegion.regionZ,max[0]-1,max[1]-1)&&settlementBiomeAt(...min,world.seed)==='snow');
+  if(plan.biome!=='snow'||(plan.classification!=='village'&&!scopedCity&&!scopedTown)||world.seed!==plan.seed||
      base.generationProfile.generator!==plan.generator||world.edits.size||world.pack2Cells.size||
      world.manual14Layer||world.pack3Runtime||world.pack5Layer||typeof reservedAt!=='function')
     throw Error('Snow decoration requires a fresh reserved footprint');
