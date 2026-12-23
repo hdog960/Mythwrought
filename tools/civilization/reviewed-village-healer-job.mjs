@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { deriveHealerStation } from '../../src/civilization/healer-station.mjs';
-import { ordinaryVillageHealerFor } from '../../src/civilization/ordinary-village-healer.mjs';
+import { ordinaryVillageHealerFor, healerSettlementFor } from '../../src/civilization/ordinary-village-healer.mjs';
 import { receiveVillageHealerSite, verifyVillageHealerTreatment } from './village-healer-site.mjs';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -15,7 +15,7 @@ const pin = /^[0-9a-f]{64}$/;
 export async function verifyReviewedVillageHealer({ entry, prefab, sites, readArtifact }) {
   const source = ordinaryVillageHealerFor(entry);
   assert.ok(source, 'Only a registered Village healers-house may use the village healer evidence');
-  assert.deepEqual([entry.role, entry.biome, entry.classes], ['healer', source.biome, ['village']], 'The village healer role needs one exact Village row');
+  assert.deepEqual([entry.role, entry.biome, entry.classes], ['healer', source.biome, [healerSettlementFor(source)]], 'The village healer role needs one exact Village row');
   assert.match(source.placementContractSha256 ?? '', pin, 'Pin this row\'s placement contract in ordinaryVillageHealerSources first');
   assert.equal(sha(JSON.stringify(entry.placement)), source.placementContractSha256, 'The catalog placement contract differs from the pinned one');
   assert.equal(prefab.subject.role, 'healer');
@@ -46,7 +46,7 @@ export async function verifyReviewedVillageHealer({ entry, prefab, sites, readAr
   const pins = [];
   for (const site of sites) {
     const { scope: s, evidence } = site;
-    assert.deepEqual([s.classification, s.biome, s.turns, s.servicePath], ['village', source.biome, 0, 'ordinary'], 'An ordinary unturned Village is required');
+    assert.deepEqual([s.classification, s.biome, s.turns, s.servicePath], [healerSettlementFor(source), source.biome, 0, 'ordinary'], 'An ordinary unturned Village is required');
     assert.ok(['ordinary', 'prestige'].includes(s.placementAuthority), 'Stock placement authority is required');
     const pairSha256 = evidence.bearing.artifactSha256;
     assert.equal(evidence.road.artifactSha256, pairSha256, 'Bearing and road must be one pair');

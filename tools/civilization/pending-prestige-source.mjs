@@ -257,7 +257,7 @@ export async function openPendingPrestigeSources(builder,production) {
     const villageHealer=ordinaryVillageHealerFor({canonicalId,sourceVersion});
     if(!fixture && villageHealer) {
       check(sourceVersion===villageHealer.sourceVersion &&
-        category==='healers-house'&&biome===villageHealer.biome&&size===villageHealer.size&&eligibleClasses.includes('village'),'unsupported-village-healer-source');
+        category==='healers-house'&&biome===villageHealer.biome&&size===villageHealer.size&&eligibleClasses.includes(villageHealer.settlement??'village'),'unsupported-registered-healer-source');
       const {prepareOriginalInstitution}=await import('./original-institution-placement.mjs');
       const {contract,overlay}=prepareOriginalInstitution(blueprint,sourceVersion,createPlacementContract);
       const placement=createPlacementContract({...contract,orientations:[0]});
@@ -267,7 +267,7 @@ export async function openPendingPrestigeSources(builder,production) {
         sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256:hash(placement),
         dimensions:placement.dimensions,contacts:placement.foundations.length,turns:0,
         cells:overlay.staticPlacements.length,state:'source-bound-only',basis:'frozen-original-institution',
-        requires:['prefab-receipt','two-installed-village-healer-jobs','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
+        requires:['prefab-receipt','two-installed-'+(villageHealer.settlement??'village')+'-healer-jobs','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
     }
     // The exact frozen Garden-Court Town infirmary source; no authority or job admission is implied.
     if(!fixture && canonicalId==='r4:healers-house:temperate:medium:01') {

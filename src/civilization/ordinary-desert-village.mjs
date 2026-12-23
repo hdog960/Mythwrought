@@ -162,7 +162,7 @@ export async function openForestSettlementServices(ports, receipts, plots, class
 /** Attach an actual generated settlement to the existing actor and trade owners. */
 export async function openOrdinarySettlement(ports, scope, options = {}) {
   const settlement = await openOrdinarySettlementRoles(ports, scope, options);
-  return settlementClassForSite(scope?.site) === 'village' ? attachOrdinaryVillageHealer(ports, scope, options, settlement) : settlement;
+  return ['village','town'].includes(settlementClassForSite(scope?.site)) ? attachOrdinaryVillageHealer(ports, scope, options, settlement) : settlement;
 }
 
 // An exact registered healers-house adds its healer and ward to whatever the Village already opened.

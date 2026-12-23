@@ -8,7 +8,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
-import { ordinaryVillageHealerFor } from '../../src/civilization/ordinary-village-healer.mjs';
+import { ordinaryVillageHealerFor, healerSettlementFor } from '../../src/civilization/ordinary-village-healer.mjs';
 import { openPinnedBuilderSources, readPinnedBlueprint } from './pinned-builder-sources.mjs';
 import { prepareOriginalInstitution } from './original-institution-placement.mjs';
 import { receiveVillageHealerSite } from './village-healer-site.mjs';
@@ -28,13 +28,13 @@ export async function villageHealerEntry(builder, source) {
   assert.ok(contract.entrances.length === 1 && overlay.staticPlacements.length === original.placements, 'Incompatible healers-house contract');
   assert.equal(sha(placement), source.placementContractSha256, 'The registered contract pin differs from the stock recipe');
   return { canonicalId: source.canonicalId, sourceVersion: source.sourceVersion, role: 'healer', placementContractSha256: sha(placement),
-    classes: ['village'], biome: source.biome, source: { path: original.sourcePath, blob: original.sourceBlob }, placement };
+    classes: [healerSettlementFor(source)], biome: source.biome, source: { path: original.sourcePath, blob: original.sourceBlob }, placement };
 }
 
 /** One unsigned site scope from an authenticated pair; the build pin and installed evidence wait for the run. */
 export function villageHealerSiteInputs(received) {
   const { scope, plot, placementSha256, pavedStageSha256, beforeSha256, pairSha256, source } = received;
-  return { scope: { site: scope.site, seed: scope.seed, generator: scope.generator, biome: source.biome, classification: 'village',
+  return { scope: { site: scope.site, seed: scope.seed, generator: scope.generator, biome: source.biome, classification: healerSettlementFor(source),
     origin: plot.origin, turns: plot.turns, placementAuthority: 'ordinary', servicePath: 'ordinary', placementSha256,
     pavingSha256: pavedStageSha256, baselineSha256: beforeSha256, runtimeDependenciesSha256: null },
   evidence: { bearing: pairSha256, road: pairSha256, gameplay: null, settingsSave: null, offlineRecovery: null } };

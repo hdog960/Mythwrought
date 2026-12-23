@@ -34,7 +34,7 @@ const root = new URL('http://localhost/assets/civilization/');
 const { catalog } = await (await staged('src/civilization/ordinary-desert-production.mjs')).openOrdinaryDesertProduction({ assets: root, fetcher: async url =>
   new Response(await readFile(join(stage, 'assets/civilization', new URL(url).pathname.slice(root.pathname.length)))) });
 const row = catalog.get(plot.canonicalId);
-assert.ok(row?.sourceVersion === plot.sourceVersion && row.settlements.includes('village') && /^[a-f0-9]{64}$/.test(source.placementContractSha256 ?? '') &&
+assert.ok(row?.sourceVersion === plot.sourceVersion && row.settlements.includes(source.settlement ?? 'village') && /^[a-f0-9]{64}$/.test(source.placementContractSha256 ?? '') &&
   sha(JSON.stringify(row.placement)) === source.placementContractSha256, 'Blocked: this build\'s own catalog does not approve this healers-house for Villages under its pinned contract');
 if (mode) {
   console.log(JSON.stringify({ ready: true, scope, plot, patient, healerId, walk: approach.length, pairSha256, manifestSha256, installed: false }));
@@ -91,7 +91,7 @@ async function openBrowser() {
       return wait(answer => { const text = document.querySelector('#status')?.textContent; return text?.includes(answer) && text; }, answer);
     },
     read: async () => {
-      const [, , generation] = villageHealerHealthRecord(scope, source.biome), bytes = await readOrdinaryServiceLedger(page, scope, generation);
+      const [, , generation] = villageHealerHealthRecord(scope, source.biome, source.settlement ?? 'village'), bytes = await readOrdinaryServiceLedger(page, scope, generation);
       const workday = await page.evaluate(async key => {
         const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
         return mountainV8Storage(localStorage).getItem(key);

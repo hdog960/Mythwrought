@@ -22,7 +22,8 @@ import { fitAuthoredWorkerDoorway } from './worker-doorway-course.mjs';
 const settlement = 'village', turns = 0, occupation = 'healer', appearance = 'aw:canopy-healer';
 const intents = Object.freeze({ travel: Object.freeze(['walk-to-treatment', 'return-to-waiting']), rest: Object.freeze(['staff-treatment', 'staff-waiting']) });
 export const villageHealerAidSource = 'civ:village-healer-aid';
-export const villageHealerWard = biome => Object.freeze({ namespace: 'ordinary-' + biome + '-village', name: 'village healer' });
+export const healerSettlementFor = source => source?.settlement ?? 'village';
+export const villageHealerWard = (biome, classification='village') => Object.freeze({ namespace: 'ordinary-' + biome + '-' + classification, name: classification + ' healer' });
 
 const freeze = value => Array.isArray(value) ? Object.freeze(value.map(freeze)) :
   value && typeof value === 'object' ? Object.freeze(Object.fromEntries(Object.entries(value).map(([key, row]) => [key, freeze(row)]))) : value;
@@ -1459,6 +1460,118 @@ export const ordinaryVillageHealerSources = freeze([{
   }
 },
 {
+  "canonicalId": "r4:healers-house:temperate:large:01",
+  "sourceVersion": "51eefc2231c9d1ef6a66c05765ebe2b329b017334ef915f28c6db87e3abad768",
+  "biome": "temperate",
+  "size": "large",
+  "settlement": "town",
+  "key": "temperate-large-healers-house-01",
+  "building": "Temperate Large Town Healer's House",
+  "displayName": "Town Healer",
+  "placementContractSha256": "18225721224ce8aa1b853059b2939279f28df4de4505c53c103da160f474d0b0",
+  "station": {
+    "waitingRoom": "arrival-waiting",
+    "treatmentRoom": "examination-suite",
+    "level": 2,
+    "floor": 4,
+    "course": [
+      [
+        13.5,
+        2,
+        5.5
+      ],
+      [
+        13.5,
+        2,
+        6.5
+      ],
+      [
+        12.5,
+        2,
+        6.5
+      ],
+      [
+        11.5,
+        2,
+        6.5
+      ],
+      [
+        10.5,
+        2,
+        6.5
+      ],
+      [
+        9.5,
+        2,
+        6.5
+      ],
+      [
+        8.5,
+        2,
+        6.5
+      ],
+      [
+        7.5,
+        2,
+        6.5
+      ],
+      [
+        6.5,
+        2,
+        6.5
+      ]
+    ],
+    "patient": [
+      7,
+      2,
+      6
+    ],
+    "extents": {
+      "x": 27,
+      "z": 27
+    },
+    "entrance": {
+      "at": [
+        13,
+        2,
+        1
+      ],
+      "facing": "north"
+    },
+    "entry": [
+      [
+        13,
+        1
+      ],
+      [
+        13,
+        2
+      ],
+      [
+        13,
+        3
+      ],
+      [
+        13,
+        4
+      ],
+      [
+        13,
+        5
+      ]
+    ],
+    "doorway": {
+      "at": [
+        11,
+        2,
+        6
+      ],
+      "facing": "east",
+      "plannedClosure": "pack2:020"
+    }
+  }
+},
+{
   "canonicalId": "r4:healers-house:snow:small:02",
   "sourceVersion": "7cc8dea5a75f4c9a56786ea7e1e9fc989a30603476fe550441d1d93bcec55e8f",
   "biome": "snow",
@@ -1634,17 +1747,17 @@ function isCommittedStage(scope, sha256, receipt, kind) {
 export async function readOrdinaryVillageHealerCustody({ world, receipts, roads, catalog, isCurrent } = {}) {
   const { scope, placement, paving, placementSha256, pavedStageSha256 } = receipts ?? {};
   if (isCurrent?.() !== true || scope?.generator !== generator || world?.seed !== scope.seed ||
-      world.base?.generationProfile?.generator !== generator || settlementClassForSite(scope.site) !== settlement ||
+      world.base?.generationProfile?.generator !== generator || !['village','town'].includes(settlementClassForSite(scope.site)) ||
       !isCommittedStage(scope, placementSha256, placement, 'placement') || !isCommittedStage(scope, pavedStageSha256, paving, 'road') ||
       paving.revision !== placement.revision + 1) return null;
   const [seed, regionX, regionZ] = scope.site.split(':').slice(2).map(Number);
   const plots = readVillageCohortPlacements(placement.request.evidence, placement.outcome);
   const healers = plots?.filter(isExactPlot) ?? [], [plot] = healers, source = ordinaryVillageHealerFor(plot);
-  if (seed !== scope.seed || healers.length !== 1 || !settlementRegionContains(regionX, regionZ, plot.origin[0], plot.origin[2]) ||
+  if (seed !== scope.seed || healers.length !== 1 || settlementClassForSite(scope.site) !== healerSettlementFor(source) || !settlementRegionContains(regionX, regionZ, plot.origin[0], plot.origin[2]) ||
       plots.some(row => row.canonicalId.split(':')[2] !== source.biome) || !/^[a-f0-9]{64}$/.test(source.placementContractSha256 ?? '')) return null;
   const entry = catalog?.get?.(source.canonicalId);
   if (entry?.canonicalId !== source.canonicalId || entry.sourceVersion !== source.sourceVersion || entry.category !== 'healers-house' ||
-      entry.biome !== source.biome || entry.size !== source.size || !entry.settlements?.includes(settlement) ||
+      entry.biome !== source.biome || entry.size !== source.size || !entry.settlements?.includes(healerSettlementFor(source)) ||
       await digest(entry.placement) !== source.placementContractSha256 || !isCurrent()) return null;
   const isPaved = cell => {
     const at = typeof cell === 'string' && /^-?\d+,-?\d+,-?\d+$/.test(cell) ? cell.split(',').map(Number) : null;
@@ -1698,5 +1811,5 @@ export async function openOrdinaryVillageHealer(ports, receipts, { roads, catalo
     return createPlayerTreatment({ scope, actorId, source: villageHealerAidSource, observe: readTreatment, isPresent });
   }
   return Object.freeze({ citizen, observe, readTreatment, createTreatment, healthSite: receipts.scope.site, label: contract.displayName,
-    ward: villageHealerWard(source.biome), canonicalId: source.canonicalId });
+    ward: villageHealerWard(source.biome, healerSettlementFor(source)), canonicalId: source.canonicalId });
 }

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { wardHealthScope } from '../../src/civilization/garden-court-health.mjs';
 import { inspectVillageWorkplaces } from '../../src/civilization/desert-village-workplaces.mjs';
-import { inspectOrdinaryVillageHealerRoute, ordinaryVillageHealerFor, villageHealerAidSource, villageHealerWard, villageHealerWorkday }
+import { healerSettlementFor, inspectOrdinaryVillageHealerRoute, ordinaryVillageHealerFor, villageHealerAidSource, villageHealerWard, villageHealerWorkday }
   from '../../src/civilization/ordinary-village-healer.mjs';
 import { consecutiveVillageRoadStages, openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
@@ -21,8 +21,8 @@ import { storageForVillageImage } from './village-plot-replay.mjs';
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const generator = 'mythwrought-world-ascension-v120';
 /** One world keeps one ordinary Village ward record per biome: [world, profile, generation]. */
-export const villageHealerHealthRecord = (scope, biome) => {
-  const { worldId, profileId, generation } = wardHealthScope(scope, villageHealerWard(biome).namespace);
+export const villageHealerHealthRecord = (scope, biome, classification = 'village') => {
+  const { worldId, profileId, generation } = wardHealthScope(scope, villageHealerWard(biome, classification).namespace);
   return [worldId, profileId, generation];
 };
 
@@ -66,11 +66,12 @@ export function receiveVillageHealerSite(bytes, { pairSha256, placementContract 
   const pair = JSON.parse(bytes), scope = villagePlacementStageScope(pair.placement);
   assert.deepEqual(pair.scope, scope, 'The pair names a different site than its placement');
   const [, , seed, regionX, regionZ] = scope.site.split(':').map(Number);
-  assert.deepEqual([scope.seed, scope.generator, settlementClassAtRegion(seed, regionX, regionZ)], [seed, generator, 'village'], 'This healer needs a stock v120 Village region');
+  assert.deepEqual([scope.seed, scope.generator], [seed, generator], 'This healer needs a stock v120 region');
   assert.ok(consecutiveVillageRoadStages(pair.placement, pair.paving, scope), 'The road must follow this exact placement');
   const { stage: placed } = openVillagePlacementStage(pair.placement, scope), { stage: paved } = openVillagePlacementStage(pair.paving, scope);
   const [plot, ...others] = placed.plots, source = ordinaryVillageHealerFor(plot);
   assert.ok(source && plot.turns === 0 && others.length === 0, 'The pair must hold only one registered healers-house, unturned');
+  assert.equal(settlementClassAtRegion(seed,regionX,regionZ),healerSettlementFor(source),'Wrong registered settlement class');
   const { station, biome } = source, workday = villageHealerWorkday(source), { extents, key, occupation } = workday;
   const { base, profile, ...construction } = placed.before;
   assert.ok(JSON.parse(base[0]).edits.length === 0 && Object.values(construction).flat().every(value => value === null), 'The house must start from untouched ground');
@@ -82,7 +83,7 @@ export function receiveVillageHealerSite(bytes, { pairSha256, placementContract 
     return world;
   };
   const [site] = proceduralSettlementSites(open(placed.before), regionX, regionZ);
-  assert.deepEqual([site?.id, site?.classification, site?.biome], [scope.site, 'village', biome], 'Stock discovery must find this Village');
+  assert.deepEqual([site?.id, site?.classification, site?.biome], [scope.site, healerSettlementFor(source), biome], 'Stock discovery must find this Village');
 
   const world = open(paved.staged), at = local => local.map((value, axis) => value + plot.origin[axis]), road = paved.road.map(cell => cell.at);
   if(placementContract){assert.equal(sha(JSON.stringify(placementContract)),source.placementContractSha256);verifyFoundationContactSupport(world,plot,placementContract);}
@@ -126,7 +127,7 @@ export function receiveVillageHealerSite(bytes, { pairSha256, placementContract 
 /** Check one installed treatment report and its raw health record against an authenticated Village site. */
 export function verifyVillageHealerTreatment({ report, journal, received }) {
   const { scope, plot, source, placementSha256, pavedStageSha256, pairSha256, patient, station, waiting, healerId, approach } = received, { warm, cold } = report;
-  const { intents, displayName } = villageHealerWorkday(source), namespace = villageHealerWard(source.biome).namespace;
+  const { intents, displayName } = villageHealerWorkday(source), namespace = villageHealerWard(source.biome, healerSettlementFor(source)).namespace;
   assert.deepEqual([report.scope, report.plot, report.pairSha256, report.errors, report.candidateOnly, report.installed, report.admitted],
     [scope, plot, pairSha256, [], true, true, false], 'A detached installed run of this exact site is required');
   assert.match(report.manifestSha256, /^[a-f0-9]{64}$/);
@@ -150,7 +151,7 @@ export function verifyVillageHealerTreatment({ report, journal, received }) {
 
   assert.equal(sha(journal), warm.journalSha256, 'The report must match its raw health record');
   const { scope: owner, receipts, state: encoded } = JSON.parse(journal), state = JSON.parse(encoded);
-  assert.deepEqual(JSON.parse(owner), villageHealerHealthRecord(scope, source.biome), 'The health record belongs to a different world or ward');
+  assert.deepEqual(JSON.parse(owner), villageHealerHealthRecord(scope, source.biome, healerSettlementFor(source)), 'The health record belongs to a different world or ward');
   const hits = (receipts.length - 2) / 3, sources = receipts.map(({ request }) => request.source);
   assert.ok(Number.isInteger(hits) && hits > 0, 'A real wound must come before the treatment');
   assert.deepEqual(sources, [namespace + ':initialize-health', ...Array(hits).fill(['health:reserve', 'health:event', 'health:clear']).flat(), villageHealerAidSource],
