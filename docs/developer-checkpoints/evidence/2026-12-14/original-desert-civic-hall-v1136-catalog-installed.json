@@ -1,0 +1,98 @@
+{
+  "release": "20261214-original-desert-civic-catalog-rc1",
+  "errors": [],
+  "catalog": {
+    "checked": [
+      {
+        "canonicalId": "r4:civic-hall:desert:medium:01",
+        "sourceVersion": "0e9a93e319aebf03966844b0af09c992d42d7ef8154a3dafe04ec7559c375818",
+        "classes": [
+          "city"
+        ],
+        "turns": [
+          1,
+          3
+        ],
+        "rooms": 0
+      }
+    ],
+    "offline": true,
+    "qualifiedVersions": 129,
+    "originalVersions": 3030,
+    "city": {
+      "biome": "desert",
+      "classification": "city",
+      "originalSizes": [
+        20,
+        30
+      ],
+      "minimumResidents": 32,
+      "qualifiedVersions": 22,
+      "uniqueBuildingCapacity": 18,
+      "missingRoles": [],
+      "byCount": [
+        {
+          "count": 20,
+          "possibleBeds": 32,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 21,
+          "possibleBeds": 32,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 22,
+          "possibleBeds": 32,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 23,
+          "possibleBeds": 32,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 24,
+          "possibleBeds": 32,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 25,
+          "possibleBeds": 32,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 26,
+          "possibleBeds": 32,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 27,
+          "possibleBeds": 32,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 28,
+          "possibleBeds": 32,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 29,
+          "possibleBeds": 32,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 30,
+          "possibleBeds": 32,
+          "state": "insufficient-eligible-buildings"
+        }
+      ]
+    },
+    "fetched": [
+      "/assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+      "/assets/civilization/ordinary-desert-production/catalog.json.gz",
+      "/assets/civilization/ordinary-desert-production/services/0e9a93e319aebf03966844b0af09c992d42d7ef8154a3dafe04ec7559c375818.json.gz"
+    ]
+  },
+  "stage": "exact original City catalog and building payloads verified offline"
+}

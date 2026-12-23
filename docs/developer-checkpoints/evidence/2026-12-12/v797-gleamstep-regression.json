@@ -1,0 +1,118 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v103-gleamstep-expedition",
+  "sourceVersion": "celestial-frontier-botany-windfold-chain-v1",
+  "errors": [],
+  "chapters": [
+    {
+      "id": "discovery:quest:frontier-expedition-gleamstep-line-in",
+      "name": "The Line Into Gleamstep",
+      "revision": 3
+    },
+    {
+      "id": "discovery:quest:frontier-expedition-different-terrace",
+      "name": "A Different Terrace",
+      "revision": 7
+    },
+    {
+      "id": "discovery:quest:frontier-expedition-sight-grains",
+      "name": "Grains for a Sight",
+      "revision": 10
+    },
+    {
+      "id": "discovery:quest:frontier-expedition-reverse-gleamstep",
+      "name": "The Reverse Gleamstep Reading",
+      "revision": 13
+    },
+    {
+      "id": "discovery:quest:frontier-expedition-lens-pressing",
+      "name": "A Pressing Under the Lens",
+      "revision": 17
+    },
+    {
+      "id": "discovery:quest:frontier-expedition-pair-of-readings",
+      "name": "A Pair of Readings",
+      "revision": 21
+    }
+  ],
+  "groundedTestStaging": true,
+  "build": "20261212-frontier-routes-rc3",
+  "stage": "complete",
+  "crossings": [
+    {
+      "revision": 2,
+      "id": "gleamstep-north-to-south",
+      "from": [
+        282,
+        9,
+        486
+      ],
+      "to": [
+        282,
+        9,
+        531
+      ]
+    },
+    {
+      "revision": 12,
+      "id": "gleamstep-south-to-north",
+      "from": [
+        282,
+        9,
+        531
+      ],
+      "to": [
+        282,
+        9,
+        486
+      ]
+    },
+    {
+      "revision": 19,
+      "id": "gleamstep-north-to-south",
+      "from": [
+        282,
+        9,
+        486
+      ],
+      "to": [
+        282,
+        9,
+        531
+      ]
+    },
+    {
+      "revision": 20,
+      "id": "gleamstep-south-to-north",
+      "from": [
+        282,
+        9,
+        531
+      ],
+      "to": [
+        282,
+        9,
+        486
+      ]
+    }
+  ],
+  "pass": true,
+  "questRevision": 21,
+  "harvestRevision": 9,
+  "badge": {
+    "revision": 1,
+    "request": {
+      "actorId": "player:veilreach",
+      "source": "adventure:achievement:claim",
+      "attemptId": "veilreach:achievement:paired-gleamstep-record",
+      "expectedRevision": 0,
+      "sourceRevision": "adventure:gleamstep-two-readings:21",
+      "evidence": "{\"questId\":\"discovery:quest:frontier-expedition-pair-of-readings\",\"sourceGeneration\":\"adventure:gleamstep-two-readings\",\"revision\":21,\"claim\":\"discovery:quest:frontier-expedition-pair-of-readings:complete\",\"requirements\":[\"adventure:gleamstep-two-readings:21\"]}"
+    },
+    "claim": "veilreach:achievement:paired-gleamstep-record",
+    "outcome": "{\"questId\":\"discovery:quest:frontier-expedition-pair-of-readings\",\"sourceGeneration\":\"adventure:gleamstep-two-readings\",\"revision\":21,\"claim\":\"discovery:quest:frontier-expedition-pair-of-readings:complete\",\"requirements\":[\"adventure:gleamstep-two-readings:21\"]}"
+  },
+  "recoveredLoreEntries": 6,
+  "exactOfflineRecovery": true,
+  "priorSavePreserved": true
+}

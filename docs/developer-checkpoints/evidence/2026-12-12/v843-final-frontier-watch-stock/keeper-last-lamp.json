@@ -1,0 +1,73 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v118-keeper-last-lamp",
+  "scenario": "veilreach:event:keeper-last-lamp",
+  "errors": [],
+  "groundedStartStaging": true,
+  "waypoints": [
+    [
+      635,
+      133,
+      589
+    ]
+  ],
+  "build": "20261212-frontier-final-watches-rc2",
+  "stage": "complete",
+  "outsideIntervalRefused": true,
+  "dungeonReward": {
+    "revision": 4,
+    "request": {
+      "actorId": "player:forgotten-depths",
+      "source": "artifice:loot:dungeon-site",
+      "sourceRevision": "celestial-frontier-dungeon-lantern-basin-archive-v1",
+      "attemptId": "veilreach:lantern-basin-archive:second-ledger-niche",
+      "expectedRevision": 3,
+      "evidence": "{\"station\":\"second-ledger-niche\",\"body\":[612.5,132.99999006083982,581.5]}"
+    },
+    "claim": "veilreach:lantern-basin-archive:second-ledger-niche",
+    "outcome": "{\"kind\":\"dungeon-reward-taken\",\"room\":\"second-ledger-niche\",\"awards\":[{\"itemId\":\"veilreach:artifact:lantern-basin-keeper-seal\",\"quantity\":1}]}"
+  },
+  "pass": true,
+  "completion": {
+    "open": {
+      "mode": "survival",
+      "id": "veilreach:event:keeper-last-lamp:1",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v118-keeper-last-lamp",
+        "generation": "celestial-frontier-dungeon-lantern-basin-archive-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 1,
+      "kind": "frontier-site-visited",
+      "sourceRef": "veilreach:island:lantern-basin",
+      "committedMs": 1797106764269,
+      "phaseMs": 1035221,
+      "dungeonRevision": 0
+    },
+    "finish": {
+      "mode": "survival",
+      "id": "veilreach:event:keeper-last-lamp:2",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v118-keeper-last-lamp",
+        "generation": "celestial-frontier-dungeon-lantern-basin-archive-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 2,
+      "kind": "dungeon-reward-inspected-verified",
+      "sourceRef": "veilreach:artifact:lantern-basin-keeper-seal",
+      "committedMs": 1797106774946,
+      "phaseMs": 1045898
+    },
+    "recognition": "Inspected the late-crew seal in the released archive niche."
+  },
+  "proof": {
+    "id": "veilreach:artifact:lantern-basin-keeper-seal",
+    "revision": 4,
+    "claim": "veilreach:lantern-basin-archive:second-ledger-niche"
+  },
+  "badge": null,
+  "exactOfflineRecovery": true,
+  "priorSavePreserved": true
+}

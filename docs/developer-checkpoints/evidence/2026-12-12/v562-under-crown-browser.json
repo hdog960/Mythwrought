@@ -1,0 +1,156 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v78",
+  "site": [
+    282,
+    164,
+    509
+  ],
+  "browser": "159.0.8154.58",
+  "errors": [],
+  "build": "20261212-windcut-lanterncap-combined-rc1",
+  "firstAscent": {
+    "launch": {
+      "x": 272.5,
+      "z": 251.3,
+      "feet": 8.000996249999998,
+      "yaw": 0,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "sill": {
+      "x": 272.5,
+      "z": 272.40805385661355,
+      "feet": 144.99999002521514,
+      "yaw": 0,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "receipts": [
+      [
+        "discovery:quest:frontier-survey-first-ascent",
+        {
+          "quest": "discovery:quest:frontier-survey-first-ascent"
+        }
+      ],
+      [
+        "windcut-updraft",
+        {
+          "id": "windcut-updraft",
+          "point": [
+            272,
+            8,
+            251
+          ]
+        }
+      ],
+      [
+        "windcut-gate",
+        {
+          "id": "windcut-gate",
+          "point": [
+            272,
+            145,
+            272
+          ]
+        }
+      ],
+      [
+        "discovery:quest:frontier-survey-first-ascent:complete",
+        {
+          "questId": "discovery:quest:frontier-survey-first-ascent",
+          "definitionVersion": 1,
+          "attempt": 1,
+          "scope": {
+            "worldId": "world:27206",
+            "profileId": "mythwrought-world-ascension-v78",
+            "generation": "adventure:windcut-first-ascent",
+            "actorId": "player:veilreach"
+          },
+          "objectiveCounts": {
+            "discovery:objective:frontier-survey-windcut-launch": 1,
+            "discovery:objective:frontier-survey-windcut-sill": 1
+          }
+        }
+      ]
+    ]
+  },
+  "stage": "reopen the same Adventure receipts offline",
+  "underCrown": {
+    "chamber": {
+      "x": 287.2292343955721,
+      "z": 272.2737552347785,
+      "feet": 144.99999002521514,
+      "yaw": 0,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "stance": {
+      "x": 289.3646635126282,
+      "z": 275.4540698463592,
+      "feet": 144.99999002521514,
+      "yaw": 0,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "cell": [
+      290,
+      145,
+      275
+    ],
+    "receipts": [
+      [
+        "discovery:quest:frontier-survey-hollow-record",
+        {
+          "quest": "discovery:quest:frontier-survey-hollow-record"
+        }
+      ],
+      [
+        "windcut-hollow",
+        {
+          "id": "windcut-hollow",
+          "point": [
+            287,
+            145,
+            272
+          ]
+        }
+      ],
+      [
+        "veilreach:flora:hollow-lanterncap",
+        {
+          "id": "veilreach:flora:hollow-lanterncap",
+          "point": [
+            290,
+            145,
+            275
+          ]
+        }
+      ],
+      [
+        "discovery:quest:frontier-survey-hollow-record:complete",
+        {
+          "questId": "discovery:quest:frontier-survey-hollow-record",
+          "definitionVersion": 1,
+          "attempt": 1,
+          "scope": {
+            "worldId": "world:27206",
+            "profileId": "mythwrought-world-ascension-v78",
+            "generation": "adventure:windcut-under-crown",
+            "actorId": "player:veilreach"
+          },
+          "objectiveCounts": {
+            "discovery:objective:frontier-survey-hollow-chamber": 1,
+            "discovery:objective:frontier-survey-hollow-cap": 1
+          }
+        }
+      ]
+    ]
+  },
+  "offline": true,
+  "pass": true
+}

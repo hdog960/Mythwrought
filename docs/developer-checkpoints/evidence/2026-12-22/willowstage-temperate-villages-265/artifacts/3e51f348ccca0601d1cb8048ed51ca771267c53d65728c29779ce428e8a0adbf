@@ -1,0 +1,166 @@
+{
+  "schema": "mythwrought.willowstage-current-read-only-projection.v1",
+  "old": "426422a56aeb024dc61b5def72eaa09d94086798",
+  "current": "ff8fb79ccbdc91ac1abedf8ac9094d456ad9092d",
+  "seal": "38a971169711c545bf720b9fcbe53873b7c5a7876e72c08d7d110869cfb9a8e0",
+  "assetCount": 1634,
+  "changed": [
+    "tests/theater-grove-selection.test.mjs",
+    "tests/theater-paving-owner.test.mjs",
+    "tests/theater-road-outlet.test.mjs",
+    "tools/civilization/paired-theater-frontage.mjs",
+    "tools/civilization/plan-initial-prestige-frontage.mjs",
+    "tools/civilization/rank-local-road-outlets.mjs",
+    "tools/civilization/theater-grove-selection.mjs",
+    "tools/civilization/theater-paving-owner.mjs",
+    "tools/civilization/theater-road-outlet.mjs"
+  ],
+  "ticketSha256": "da1cef3af0310f69069772305b9e99c0cb9c48520f5f65e9097b3a924c635ab4",
+  "evidence": [
+    {
+      "deposit": {
+        "schema": "mythwrought.ordinary-theater-native-deposit.v1",
+        "ticketSha256": "da1cef3af0310f69069772305b9e99c0cb9c48520f5f65e9097b3a924c635ab4",
+        "slotIndex": 0,
+        "requestSha256": "a54aaf2e5e747441bc984dc6a3e73c0d615992f02957bd01948621580dde2ad8",
+        "ordinarySha256": "11384649e6dc4e70749ea01e884b0ca322bafe50bd3e5dd435c1a83ec394edfb",
+        "summarySha256": "caa7a3797eefe18a9fdf8bd1a8e848066861345b39796a0c82f68fa2156ef2a6",
+        "stages": [
+          "f6304fc8096123bbdaa6b21d8521e5e33ee2d352541672e099ccb2c7c1f03d74",
+          "483d0995ba3895fa9c673e414fc9f1b55b4e6fa8835f519c8ae09f9214e9ad66"
+        ],
+        "scope": {
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "site": "civ:surface-v1:1518278573:0:2"
+        },
+        "plot": {
+          "canonicalId": "r2:theater:temperate:medium:02",
+          "sourceVersion": "d9ee328fe7f5a1d1428f8ec5fe829be5e3f64edd539fb4f1a45c89f3e1bfb38c",
+          "origin": [
+            352,
+            11,
+            1956
+          ],
+          "turns": 2
+        },
+        "selected": {
+          "turns": 2,
+          "placementContractSha256": "28808c4e9f3b1591809e4f750069c8b91ead4963e9c8756126b21c4497ae7f81"
+        },
+        "roads": [
+          "374,9,2002",
+          "374,9,2001"
+        ],
+        "banks": {
+          "base": "2597827549132f93aa8d5230d6ddf0bc03a3a565bc17ec26d6b3e7dd31163873",
+          "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+          "pack2": "839a8a34537774384ef15f3e152d97ccf15c59494ffff1b89bc3ef8898ad2af8",
+          "manual14": "bb79c9dd2a558da62e63c77479c5984023b9879dd358becbec9094afc9ca04ea",
+          "pack5": "a51f5d465a696661782557b82c25610c06b3cecda229fa67d7caaa2b50e2dc9e",
+          "pack3": "042c257594e7ad5214417b4d7dffcea7978c6906b65735d12deec24e220126e3"
+        },
+        "authority": false
+      },
+      "observation": {
+        "schema": "mythwrought.ordinary-theater-fast-installed-observation.v1",
+        "movementPolicy": "native-full-plus-installed-representative-v1",
+        "nativeRouteSha256": "21e2e74c82ffb889113a373051e83ba74b2a8ac9b5ce11e1e90d650dd35fa355",
+        "nativeDepositSha256": "99315a168482a9bf1821d5587e181aebcbf4d83ab165994e661da23408b47884",
+        "ticketSha256": "da1cef3af0310f69069772305b9e99c0cb9c48520f5f65e9097b3a924c635ab4",
+        "slotIndex": 0,
+        "reportSha256": "4c787260f299637549d1e74d3c2d0e4deff1c6f0f62e80a3edb8d7933f4ec604",
+        "scope": {
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "site": "civ:surface-v1:1518278573:0:2"
+        },
+        "audience": [
+          374.5,
+          13,
+          1984.5
+        ],
+        "authority": false
+      },
+      "visuals": {
+        "front": "5d81e1abb0dd908c1cb2e15a1203d3ba258b436bdc43939b100edd000bb666d9",
+        "inside": "c598ad45b501139ad923285b796c46aa2ba5e6dca708d69f1de3759cf6b4fc78",
+        "returned": "343273c0f75211ec0f0807613e88cdddc65ef92e55e5ba635395500ff41d079a"
+      }
+    },
+    {
+      "deposit": {
+        "schema": "mythwrought.ordinary-theater-native-deposit.v1",
+        "ticketSha256": "da1cef3af0310f69069772305b9e99c0cb9c48520f5f65e9097b3a924c635ab4",
+        "slotIndex": 1,
+        "requestSha256": "0277c2c4412bb07e4b3645416414aaf1ccb16847e5c45252c9d4aa6771785d28",
+        "ordinarySha256": "a93815b624af092e69343bd7107a12c653b0c94148d5aba4349ce51834d6a105",
+        "summarySha256": "7233d0d2117bd18f70d5f4cf3cf6d8e2520c16705764e880ae75fe34978f72d0",
+        "stages": [
+          "4ac0d003c82bcb563290c0ff3f348f2a1fe42ea98570d4db5a15ae93321c1124",
+          "7968ec0222da31141321543d5d9cd6b0b118dfcab87a0fb472091059376edff5"
+        ],
+        "scope": {
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "site": "civ:surface-v1:1417612859:-3:0"
+        },
+        "plot": {
+          "canonicalId": "r2:theater:temperate:medium:02",
+          "sourceVersion": "d9ee328fe7f5a1d1428f8ec5fe829be5e3f64edd539fb4f1a45c89f3e1bfb38c",
+          "origin": [
+            -1977,
+            9,
+            363
+          ],
+          "turns": 1
+        },
+        "selected": {
+          "turns": 1,
+          "placementContractSha256": "366d1aac3a31659147e0986183c6cb14375276e241d9e469f13386feddf578bb"
+        },
+        "roads": [
+          "-1931,6,382",
+          "-1932,6,382"
+        ],
+        "banks": {
+          "base": "3aa10e534135ff39408a624c03835bb45251f5d81793f884a00651e5d540a34a",
+          "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+          "pack2": "543437efeafca5a10640ba96014441ff6d3098ed43e62c710b95084658e52a83",
+          "manual14": "18ab29a9ab48394f7e7dcac3b52557a89d2c1a885fda1e0347e8ec236887e0c5",
+          "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+          "pack3": "652dbf38b4502e554f7cdbd1d1b780631f2d8e59d8c3398a436b7ab20c1c5014"
+        },
+        "authority": false
+      },
+      "observation": {
+        "schema": "mythwrought.ordinary-theater-fast-installed-observation.v1",
+        "movementPolicy": "native-full-plus-installed-representative-v1",
+        "nativeRouteSha256": "a77b5e79b0e3aec383dce504123df861b54bd0775e6db2f016f1fa63316a1ca5",
+        "nativeDepositSha256": "7f8155c80fb1410a61cb363f8a81295b7d508882b96db61d64b97beea1b93d22",
+        "ticketSha256": "da1cef3af0310f69069772305b9e99c0cb9c48520f5f65e9097b3a924c635ab4",
+        "slotIndex": 1,
+        "reportSha256": "5144f39872bd17b3d3070842b83e33bfa8fa5a0b8b76509d074c21c0dee6548a",
+        "scope": {
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "site": "civ:surface-v1:1417612859:-3:0"
+        },
+        "audience": [
+          -1948.5,
+          11,
+          382.5
+        ],
+        "authority": false
+      },
+      "visuals": {
+        "front": "3f8c0dd4eab82c92428ab0f2364021d30fbbb40ceaad369b47b8b283d74f6e72",
+        "inside": "7471481853fb4343f6a99bd34ca741e6c7111a5bb99cff74b15cdabf7ce42152",
+        "returned": "91193fc81043ec728f2d28442efb0f23a09d21c973c2bc46a4bbbf87c0b92c1e"
+      }
+    }
+  ],
+  "originalReportsUnchanged": true,
+  "authority": false,
+  "writerInvoked": false
+}

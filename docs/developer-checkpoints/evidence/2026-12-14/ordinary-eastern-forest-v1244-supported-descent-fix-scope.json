@@ -1,0 +1,259 @@
+{
+  "exactOriginal": {
+    "canonicalId": "r1:house:enchanted-forest:medium:012",
+    "sourceVersion": "0554cac96a3492248d2d42d4377386a6030bdc7f49c39960dfd84a8b38f220b4",
+    "turns": 1
+  },
+  "location": {
+    "seed": 17666723,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:17666723:-1:-1",
+    "clearingIndex": 2
+  },
+  "earlierRelocation": "ordinary-eastern-forest-v1244-medium-012-withdrawn-014-scope.json",
+  "diagnosis": {
+    "doorwayFeet": 11,
+    "naturalRoadFeet": 7,
+    "actualNaturalStepHeights": [
+      {
+        "door": [
+          -225,
+          11,
+          -508
+        ],
+        "direction": "east",
+        "columns": [
+          [
+            [
+              -224,
+              -508
+            ],
+            6
+          ],
+          [
+            [
+              -223,
+              -508
+            ],
+            6
+          ],
+          [
+            [
+              -222,
+              -508
+            ],
+            6
+          ],
+          [
+            [
+              -221,
+              -508
+            ],
+            6
+          ],
+          [
+            [
+              -220,
+              -508
+            ],
+            6
+          ],
+          [
+            [
+              -219,
+              -508
+            ],
+            6
+          ]
+        ]
+      },
+      {
+        "door": [
+          -225,
+          11,
+          -507
+        ],
+        "direction": "east",
+        "columns": [
+          [
+            [
+              -224,
+              -507
+            ],
+            6
+          ],
+          [
+            [
+              -223,
+              -507
+            ],
+            6
+          ],
+          [
+            [
+              -222,
+              -507
+            ],
+            6
+          ],
+          [
+            [
+              -221,
+              -507
+            ],
+            6
+          ],
+          [
+            [
+              -220,
+              -507
+            ],
+            6
+          ],
+          [
+            [
+              -219,
+              -507
+            ],
+            6
+          ]
+        ]
+      },
+      {
+        "door": [
+          -225,
+          11,
+          -506
+        ],
+        "direction": "east",
+        "columns": [
+          [
+            [
+              -224,
+              -506
+            ],
+            7
+          ],
+          [
+            [
+              -223,
+              -506
+            ],
+            6
+          ],
+          [
+            [
+              -222,
+              -506
+            ],
+            6
+          ],
+          [
+            [
+              -221,
+              -506
+            ],
+            6
+          ],
+          [
+            [
+              -220,
+              -506
+            ],
+            6
+          ],
+          [
+            [
+              -219,
+              -506
+            ],
+            6
+          ]
+        ]
+      },
+      {
+        "door": [
+          -225,
+          11,
+          -505
+        ],
+        "direction": "east",
+        "columns": [
+          [
+            [
+              -224,
+              -505
+            ],
+            7
+          ],
+          [
+            [
+              -223,
+              -505
+            ],
+            7
+          ],
+          [
+            [
+              -222,
+              -505
+            ],
+            6
+          ],
+          [
+            [
+              -221,
+              -505
+            ],
+            6
+          ],
+          [
+            [
+              -220,
+              -505
+            ],
+            6
+          ],
+          [
+            [
+              -219,
+              -505
+            ],
+            6
+          ]
+        ]
+      }
+    ],
+    "oldSupportedFeet": [
+      10,
+      9
+    ],
+    "firstUnsupportedOldDrop": 2,
+    "focus": [
+      -246,
+      10,
+      -512
+    ],
+    "poseCount": 1089,
+    "milliseconds": 19194
+  },
+  "source": {
+    "file": "src/civilization/village-plot.mjs",
+    "scope": "Extend only an ongoing supported Hearth descent before its natural final road column. The existing body, clearance and four-block support limits still apply."
+  },
+  "verification": {
+    "command": "node --test tests/civ-plot-surface-kind.test.mjs",
+    "focusedRegressionBeforeChange": "failed at missing supported route",
+    "suiteAfterChange": {
+      "passed": 5,
+      "failed": 0
+    },
+    "originalColdPlacement": "separate native run"
+  },
+  "raw": {
+    "path": "ordinary-eastern-forest-v1244-medium-012-native-doorway-diagnostics.json.gz",
+    "sha256": "7f47a32eba5e0ed0d5319010a845dc77333ee28de91191cd76c577d23b5af340",
+    "uncompressedSha256": "dce50d29e19ec065eecd5248fde05b277d4851beab08dc5bce3366ea8f8868e5"
+  },
+  "productionQualified": false
+}

@@ -1,0 +1,9 @@
+# Ordinary theater hill choice and optional skirt correction
+
+This is a shared Prestige correction, not a catalog addition. Registry remains 272. Existing originals and their catalog entries are not modified.
+
+The initial region 1518278573 [1,6] previously tried one candidate because every nearby rotation or shift was discarded. The exact-pose deduplication now retains alternatives, and a second real region [12,7] selected eight spatially separated hill poses instead of eight adjacent poses, within about 55 seconds. The eight separated attempts still refused genuine mandatory solid contact; they are not qualified. Optional decorative slopes may be clipped rather than floating over a deep void; the full pad, required apron and road shoulders still require solid contact within the existing depth policy.
+
+The known genuine Mountain Village 167826651 [-2,14] now produces a different ordinary pose, [-1319,13,11111] turn 1, with 1,213 foundation contacts and 10,298 fill cells rather than 12,496 at the previous valid pose. Both-way native paving and original entrance passed. The actual installed full walk, authored audience access, rendering, normal Settings Save and stopped-origin independent cold recovery passed on manifest 2ea23406f18f06203bcf42e66429e351fc36138ba69dd9cc3f6647a00d39e137, no browser errors. This is the same first site, not independent site two. Stonefall remains uncataloged.
+
+Files are the exact native request, pair and summary; installed report and inspected front/interior/return images; and the independent region's truthful refusal. No acceptance policy change.

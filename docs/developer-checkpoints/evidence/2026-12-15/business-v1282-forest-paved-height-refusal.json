@@ -1,0 +1,121 @@
+{
+  "stage": "walk the seven original road positions and observe both authored shifts",
+  "release": "20261215-forest-lumberyard-staff-rc1",
+  "manifest": "0266c9e50e0aa479037226a10aa66083428e9b9418de73eefe4acd309d8bdf20",
+  "workerPin": "61b698418e4d1e33b3db89321821ab9560db57317fead0c800cc135a3bd11c50",
+  "identity": {
+    "site": "civ:surface-v1:27206:-2:9",
+    "seed": 27206,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "name": "Moonbridge",
+  "plot": {
+    "canonicalId": "r3:lumberyard:enchanted-forest:small:1",
+    "sourceVersion": "0a329532fb4cb5a6b20934e7b9d390074a5a8cfbd2aa1a0374a7dda6bed95633",
+    "origin": [
+      -1302,
+      10,
+      7320
+    ],
+    "turns": 0
+  },
+  "receipts": [
+    "cae67995b60b55704f86aa63d12b3e066825ab947405df5b7454177219f34760",
+    "1e3bbac68cae0dd753587c999bed9395a0d15570ca85b40e88eb8d52e396642d"
+  ],
+  "citizenId": "civ:surface-v1:27206:-2:9:forest-lumberyard:lumber-worker",
+  "stations": [
+    [
+      -1282.5,
+      12,
+      7338.5
+    ],
+    [
+      -1293.5,
+      12,
+      7335.5
+    ]
+  ],
+  "roadPositions": [
+    [
+      -1289.5,
+      7,
+      7355.5
+    ],
+    [
+      -1289.5,
+      7,
+      7354.5
+    ],
+    [
+      -1289.5,
+      7,
+      7353.5
+    ],
+    [
+      -1289.5,
+      7,
+      7352.5
+    ],
+    [
+      -1289.5,
+      7,
+      7351.5
+    ],
+    [
+      -1289.5,
+      8,
+      7350.5
+    ],
+    [
+      -1289.5,
+      8,
+      7349.5
+    ]
+  ],
+  "scopedStaffing": false,
+  "productiveForestryQualified": false,
+  "commerceQualified": false,
+  "ordinaryTownQualified": false,
+  "productionAdmitted": false,
+  "errors": [],
+  "verifiedRuntime": {
+    "./src/main.mjs": "a1b57c628e51b6db7233fb2abee137f2389b08a77b8b520e840889af23729884",
+    "./src/civilization/original-forest-lumberyard.mjs": "3e57ee052d6fd3fe67c102cb2653b1a9790f4a4e0e5c58a745dde7aa9e3864c0",
+    "./src/civilization/desert-village-workplaces.mjs": "8f274ba98c9846137f72371cac179d176e3836076813df3c9459892c1bb2a17f",
+    "./src/civilization/workplace-citizen.mjs": "4d089c5df0c194de22048a1df5e5ada8902ac634fc6e12f2ebb2daab3d221521"
+  },
+  "elapsedMs": 81559,
+  "warmApproachStart": {
+    "pose": {
+      "x": -1289.5,
+      "z": 7355.5,
+      "feet": 7.00099625,
+      "yaw": 3.141592653589793,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "resident": true
+  },
+  "walk": {
+    "completed": [],
+    "blocked": {
+      "point": [
+        -1289.5,
+        7,
+        7354.5
+      ],
+      "pose": {
+        "x": -1289.5,
+        "z": 7354.4790397987645,
+        "feet": 6.929990190258026,
+        "yaw": 3.141592653589793,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    }
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: {\"point\":[-1289.5,7,7354.5],\"pose\":{\"x\":-1289.5,\"z\":7354.4790397987645,\"feet\":6.929990190258026,\"yaw\":3.141592653589793,\"seed\":27206,\"creative\":false,\"onGround\":true}}\n+ actual - expected\n\n+ {\n+   point: [\n+     -1289.5,\n+     7,\n+     7354.5\n+   ],\n+   pose: {\n+     creative: false,\n+     feet: 6.929990190258026,\n+     onGround: true,\n+     seed: 27206,\n+     x: -1289.5,\n+     yaw: 3.141592653589793,\n+     z: 7354.4790397987645\n+   }\n+ }\n- undefined\n\n    at file:///workspace/scratch/mythwrought-business-1308/forest-lumberyard/installed-forest-lumberyard.mjs:250:10"
+}

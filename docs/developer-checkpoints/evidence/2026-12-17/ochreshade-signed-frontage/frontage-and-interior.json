@@ -1,0 +1,398 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:19:3:4",
+    "seed": 19,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "stageDigests": [
+    "6f534cacecd2f1d21715beaed5e114b326db60304c064892adaaf485a8d50634",
+    "929d7a1550643474133a60a8ccb382081e1e873e87535571ddc16c5603e32caf"
+  ],
+  "sourceBlob": "d9e3323f866a0dcccdcbca880800e534e063f2e9",
+  "proof": {
+    "sourceVersion": "7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9",
+    "portal": {
+      "from": "outside",
+      "to": "arrival",
+      "at": [
+        13,
+        1,
+        1
+      ],
+      "passable": true,
+      "opening": "hinged-leaf"
+    },
+    "frontage": [
+      2757.6,
+      12.02,
+      3591.5
+    ],
+    "actualDoor": [
+      2757.5,
+      12,
+      3592.5
+    ],
+    "mountedLedger": true,
+    "exactInteriorCourse": [
+      [
+        2757.6,
+        12.02,
+        3591.5
+      ],
+      [
+        2757.6,
+        12,
+        3592.5
+      ],
+      [
+        2757.6,
+        12,
+        3593.5
+      ],
+      [
+        2757.5,
+        12,
+        3593.5
+      ],
+      [
+        2758.5,
+        12,
+        3593.5
+      ],
+      [
+        2759.5,
+        12,
+        3593.5
+      ],
+      [
+        2760.5,
+        12,
+        3593.5
+      ],
+      [
+        2760.5,
+        12,
+        3594.5
+      ],
+      [
+        2760.5,
+        12,
+        3595.5
+      ],
+      [
+        2760.5,
+        12,
+        3596.5
+      ],
+      [
+        2760.5,
+        12,
+        3597.5
+      ],
+      [
+        2760.5,
+        12,
+        3598.5
+      ],
+      [
+        2760.5,
+        12,
+        3599.5
+      ],
+      [
+        2760.5,
+        12,
+        3600.5
+      ],
+      [
+        2760.6,
+        12,
+        3600.5
+      ],
+      [
+        2760.6,
+        12,
+        3601.5
+      ],
+      [
+        2760.6,
+        12,
+        3602.5
+      ],
+      [
+        2760.5,
+        12,
+        3602.5
+      ],
+      [
+        2759.5,
+        12,
+        3602.5
+      ],
+      [
+        2758.5,
+        12,
+        3602.5
+      ],
+      [
+        2758.5,
+        12,
+        3603.5
+      ],
+      [
+        2758.5,
+        12,
+        3604.5
+      ],
+      [
+        2757.5,
+        12,
+        3604.5
+      ],
+      [
+        2757.5,
+        12,
+        3605.5
+      ],
+      [
+        2757.5,
+        12,
+        3606.5
+      ]
+    ],
+    "nearestPaver": 5.119570294468062,
+    "expectedDoorPoints": [
+      {
+        "point": [
+          2757.6,
+          12.02,
+          3591.5
+        ],
+        "grounded": true
+      },
+      {
+        "point": [
+          2757.6,
+          12,
+          3592.5
+        ],
+        "grounded": true
+      },
+      {
+        "point": [
+          2757.6,
+          12,
+          3593.5
+        ],
+        "grounded": true
+      },
+      {
+        "point": [
+          2757.5,
+          12,
+          3593.5
+        ],
+        "grounded": true
+      },
+      {
+        "point": [
+          2758.5,
+          12,
+          3593.5
+        ],
+        "grounded": true
+      },
+      {
+        "point": [
+          2759.5,
+          12,
+          3593.5
+        ],
+        "grounded": true
+      },
+      {
+        "point": [
+          2760.5,
+          12,
+          3593.5
+        ],
+        "grounded": true
+      }
+    ],
+    "interiorGrounded": 25,
+    "pavers": 1006,
+    "forward": {
+      "ok": true,
+      "reached": 25,
+      "ticks": 686,
+      "position": [
+        2757.5008676086336,
+        12.000008680555554,
+        3606.410088319503
+      ],
+      "grounded": true
+    },
+    "reverse": {
+      "ok": true,
+      "reached": 25,
+      "ticks": 694,
+      "position": [
+        2757.600082959151,
+        12,
+        3591.585597496419
+      ],
+      "grounded": true
+    }
+  },
+  "report": {
+    "ok": false,
+    "state": "no-grounded-service-connector-within-budget",
+    "pavers": 1006,
+    "groundedPavers": 1006,
+    "eligibleHomes": 14,
+    "serviceApproachStart": [
+      2757.6,
+      12.02,
+      3591.5
+    ],
+    "closestSignedPaverHorizontal": 5.119570294468062,
+    "serviceCandidates": 27,
+    "serviceLinks": 0,
+    "serviceFailures": {
+      "unreachable": 10,
+      "budget": 0
+    },
+    "homeLinks": [
+      {
+        "id": "civ:surface-v1:19:3:4:r1:house:desert:small:011:family-room",
+        "candidates": 12,
+        "links": 0,
+        "failures": {
+          "unreachable": 10,
+          "budget": 0
+        }
+      },
+      {
+        "id": "civ:surface-v1:19:3:4:r1:house:desert:medium:018:west-bedroom",
+        "candidates": 29,
+        "links": 0,
+        "failures": {
+          "unreachable": 10,
+          "budget": 0
+        }
+      },
+      {
+        "id": "civ:surface-v1:19:3:4:r1:house:desert:medium:019:west-bedroom",
+        "candidates": 26,
+        "links": 0,
+        "failures": {
+          "unreachable": 10,
+          "budget": 0
+        }
+      },
+      {
+        "id": "civ:surface-v1:19:3:4:r1:house:desert:medium:018:small-bedroom",
+        "candidates": 29,
+        "links": 0,
+        "failures": {
+          "unreachable": 10,
+          "budget": 0
+        }
+      },
+      {
+        "id": "civ:surface-v1:19:3:4:r1:house:desert:small:011:south-bedroom",
+        "candidates": 12,
+        "links": 0,
+        "failures": {
+          "unreachable": 10,
+          "budget": 0
+        }
+      },
+      {
+        "id": "civ:surface-v1:19:3:4:r1:house:desert:medium:019:east-bedroom",
+        "candidates": 26,
+        "links": 0,
+        "failures": {
+          "unreachable": 10,
+          "budget": 0
+        }
+      },
+      {
+        "id": "civ:surface-v1:19:3:4:r1:house:desert:medium:011:bedroom-west",
+        "candidates": 52,
+        "links": 0,
+        "failures": {
+          "unreachable": 10,
+          "budget": 0
+        }
+      },
+      {
+        "id": "civ:surface-v1:19:3:4:r1:house:desert:medium:011:bedroom-south",
+        "candidates": 52,
+        "links": 0,
+        "failures": {
+          "unreachable": 10,
+          "budget": 0
+        }
+      },
+      {
+        "id": "civ:surface-v1:19:3:4:r1:house:desert:medium:011:bedroom-east",
+        "candidates": 52,
+        "links": 0,
+        "failures": {
+          "unreachable": 10,
+          "budget": 0
+        }
+      },
+      {
+        "id": "civ:surface-v1:19:3:4:r1:house:desert:medium:018:east-bedroom",
+        "candidates": 29,
+        "links": 0,
+        "failures": {
+          "unreachable": 10,
+          "budget": 0
+        }
+      },
+      {
+        "id": "civ:surface-v1:19:3:4:r1:house:desert:medium:015:east-bedroom",
+        "candidates": 12,
+        "links": 0,
+        "failures": {
+          "unreachable": 10,
+          "budget": 0
+        }
+      },
+      {
+        "id": "civ:surface-v1:19:3:4:r1:house:desert:medium:015:west-bedroom",
+        "candidates": 12,
+        "links": 0,
+        "failures": {
+          "unreachable": 10,
+          "budget": 0
+        }
+      },
+      {
+        "id": "civ:surface-v1:19:3:4:r1:house:desert:medium:010:bedroom-east",
+        "candidates": 12,
+        "links": 0,
+        "failures": {
+          "unreachable": 10,
+          "budget": 0
+        }
+      },
+      {
+        "id": "civ:surface-v1:19:3:4:r1:house:desert:medium:010:bedroom-west",
+        "candidates": 12,
+        "links": 0,
+        "failures": {
+          "unreachable": 10,
+          "budget": 0
+        }
+      }
+    ],
+    "connectorLimit": 10,
+    "replayLimit": 4
+  },
+  "elapsedMs": 6503,
+  "writes": 0
+}

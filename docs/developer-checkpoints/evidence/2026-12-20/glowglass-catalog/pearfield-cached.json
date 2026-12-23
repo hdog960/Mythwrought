@@ -1,0 +1,138 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 1708,
+    "columns": 3006,
+    "bearingRequests": 154464,
+    "supported": 122,
+    "scored": 163,
+    "checks": 1,
+    "waterColumns": 455,
+    "refusals": {
+      "missing-dry-bearing": 1401,
+      "no-straight-outlet": 185
+    },
+    "naturalEntry": true,
+    "rankMs": 491,
+    "receiverMs": 2141
+  },
+  "planSha256": "b497a2c368e8c467cf76e9ddf7da0e462720d296953bb3312610ae7c95a34bc0",
+  "pairSha256": "ac5f401774d4576e3db4077d01290510f0c834583229ef3b733a6efd87d907b6",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:167826651:-2:2",
+      "seed": 167826651,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+    "original": {
+      "canonicalId": "r1:greenhouse:enchanted-forest:small:001",
+      "sourceVersion": "5980f67bd4a3facc6bf7df89261785bdef0e27c201bb6ef033411fa92a2a1d91"
+    },
+    "pose": {
+      "origin": [
+        -1196,
+        13,
+        1902
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          -1189,
+          12,
+          1899
+        ],
+        [
+          -1189,
+          12,
+          1898
+        ],
+        [
+          -1189,
+          12,
+          1897
+        ],
+        [
+          -1189,
+          12,
+          1896
+        ],
+        [
+          -1189,
+          12,
+          1895
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            -1189,
+            11,
+            1898
+          ],
+          "prior": 405,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -1189,
+            11,
+            1897
+          ],
+          "prior": 405,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -1189,
+            11,
+            1896
+          ],
+          "prior": 405,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        -1189,
+        13,
+        1901
+      ],
+      [
+        -1189,
+        12,
+        1900
+      ],
+      [
+        -1189,
+        12,
+        1899
+      ]
+    ]
+  },
+  "inputSha256": "3614332607003c9738f154ee2af6c2e4a02fcd8795228c896b918dfb9083f2e9",
+  "beforeSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+  "source": {
+    "canonicalId": "r1:greenhouse:enchanted-forest:small:001",
+    "sourceVersion": "5980f67bd4a3facc6bf7df89261785bdef0e27c201bb6ef033411fa92a2a1d91",
+    "placementContractSha256": "29c2eed209dd2a82a307fd303fb7cd82cf2c7bf8bd868e8c93c55eceb445e81d"
+  },
+  "siteSha256": "d404d54be6ed1602c7dd3d67de1debf336ba3a88fa788f753f83d3f418d589e9",
+  "sourceUnchanged": true,
+  "milliseconds": 10478,
+  "authority": "detached-only",
+  "admitted": false
+}

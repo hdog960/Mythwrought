@@ -1,0 +1,712 @@
+{
+  "seed": -757,
+  "generator": "mythwrought-world-ascension-v121",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "environment": {
+    "origin": "http://127.0.0.1:37983/",
+    "node": "v24.22.3",
+    "manifestVersion": "20261216-v1328",
+    "manifestSha256": "0bdc7ef3b999d79f9f8fbec81194f53bf8debb7c5b444572a66287f29a50a73f",
+    "viewport": {
+      "width": 720,
+      "height": 360
+    },
+    "browserArgs": [
+      "--enable-webgl",
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader"
+    ]
+  },
+  "entry": "?alpha-preview",
+  "stage": "reopen existing v48 on the same seed",
+  "build": "20261216-aetherwilds-face-refresh-rc1",
+  "oreAttempts": [
+    {
+      "cell": [
+        94,
+        -21,
+        152
+      ],
+      "item": "veil-metal",
+      "previousRevision": 1,
+      "revision": 3,
+      "current": {
+        "block": 0,
+        "target": "94,-20,152",
+        "notices": [
+          "Natural cave passage discovered · explore carefully",
+          "Aetherheart already collected",
+          "Removed block · saved",
+          "Collected Veil Metal"
+        ]
+      },
+      "receipts": [
+        {
+          "revision": 2,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-reservation",
+            "expectedRevision": 1,
+            "attemptId": "2",
+            "sourceRevision": "terrain:2",
+            "evidence": "{\"cell\":[94,-21,152],\"item\":\"veil-metal\",\"terrain\":2,\"before\":\"b405486f\",\"after\":\"7333c0ba\"}"
+          },
+          "claim": "aw:gateway:v2:-757:96:-28:155:reserve:2",
+          "outcome": "{\"pending\":true,\"cell\":[94,-21,152]}"
+        },
+        {
+          "revision": 3,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-settlement",
+            "expectedRevision": 2,
+            "attemptId": "3",
+            "sourceRevision": "world:7333c0ba",
+            "evidence": "{\"cell\":[94,-21,152],\"item\":\"veil-metal\",\"terrain\":2,\"before\":\"b405486f\",\"after\":\"7333c0ba\"}"
+          },
+          "claim": "aw:gateway:v2:-757:96:-28:155:ore:94:-21:152",
+          "outcome": "{\"item\":\"veil-metal\",\"cell\":[94,-21,152],\"quantity\":1}"
+        }
+      ]
+    },
+    {
+      "cell": [
+        98,
+        -21,
+        158
+      ],
+      "item": "veil-metal",
+      "previousRevision": 3,
+      "revision": 5,
+      "current": {
+        "block": 0,
+        "target": "98,-20,158",
+        "notices": [
+          "Natural cave passage discovered · explore carefully",
+          "Aetherheart already collected",
+          "Removed block · saved",
+          "Collected Veil Metal",
+          "Removed block · saved",
+          "Collected Veil Metal"
+        ]
+      },
+      "receipts": [
+        {
+          "revision": 4,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-reservation",
+            "expectedRevision": 3,
+            "attemptId": "4",
+            "sourceRevision": "terrain:3",
+            "evidence": "{\"cell\":[98,-21,158],\"item\":\"veil-metal\",\"terrain\":3,\"before\":\"7333c0ba\",\"after\":\"734e068d\"}"
+          },
+          "claim": "aw:gateway:v2:-757:96:-28:155:reserve:4",
+          "outcome": "{\"pending\":true,\"cell\":[98,-21,158]}"
+        },
+        {
+          "revision": 5,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-settlement",
+            "expectedRevision": 4,
+            "attemptId": "5",
+            "sourceRevision": "world:734e068d",
+            "evidence": "{\"cell\":[98,-21,158],\"item\":\"veil-metal\",\"terrain\":3,\"before\":\"7333c0ba\",\"after\":\"734e068d\"}"
+          },
+          "claim": "aw:gateway:v2:-757:96:-28:155:ore:98:-21:158",
+          "outcome": "{\"item\":\"veil-metal\",\"cell\":[98,-21,158],\"quantity\":1}"
+        }
+      ]
+    },
+    {
+      "cell": [
+        99,
+        -21,
+        152
+      ],
+      "item": "veil-metal",
+      "previousRevision": 5,
+      "revision": 7,
+      "current": {
+        "block": 0,
+        "target": "99,-20,152",
+        "notices": [
+          "Natural cave passage discovered · explore carefully",
+          "Aetherheart already collected",
+          "Removed block · saved",
+          "Collected Veil Metal",
+          "Removed block · saved",
+          "Collected Veil Metal",
+          "Removed block · saved",
+          "Collected Veil Metal"
+        ]
+      },
+      "receipts": [
+        {
+          "revision": 6,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-reservation",
+            "expectedRevision": 5,
+            "attemptId": "6",
+            "sourceRevision": "terrain:4",
+            "evidence": "{\"cell\":[99,-21,152],\"item\":\"veil-metal\",\"terrain\":4,\"before\":\"734e068d\",\"after\":\"0149823f\"}"
+          },
+          "claim": "aw:gateway:v2:-757:96:-28:155:reserve:6",
+          "outcome": "{\"pending\":true,\"cell\":[99,-21,152]}"
+        },
+        {
+          "revision": 7,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-settlement",
+            "expectedRevision": 6,
+            "attemptId": "7",
+            "sourceRevision": "world:0149823f",
+            "evidence": "{\"cell\":[99,-21,152],\"item\":\"veil-metal\",\"terrain\":4,\"before\":\"734e068d\",\"after\":\"0149823f\"}"
+          },
+          "claim": "aw:gateway:v2:-757:96:-28:155:ore:99:-21:152",
+          "outcome": "{\"item\":\"veil-metal\",\"cell\":[99,-21,152],\"quantity\":1}"
+        }
+      ]
+    },
+    {
+      "cell": [
+        92,
+        -27,
+        154
+      ],
+      "item": "luminal-stone",
+      "previousRevision": 7,
+      "revision": 9,
+      "current": {
+        "block": 0,
+        "target": "92,-28,154",
+        "notices": [
+          "Natural cave passage discovered · explore carefully",
+          "Aetherheart already collected",
+          "Removed block · saved",
+          "Collected Veil Metal",
+          "Removed block · saved",
+          "Collected Veil Metal",
+          "Removed block · saved",
+          "Collected Veil Metal",
+          "Removed block · saved",
+          "Collected Luminal Stone"
+        ]
+      },
+      "receipts": [
+        {
+          "revision": 8,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-reservation",
+            "expectedRevision": 7,
+            "attemptId": "8",
+            "sourceRevision": "terrain:5",
+            "evidence": "{\"cell\":[92,-27,154],\"item\":\"luminal-stone\",\"terrain\":5,\"before\":\"0149823f\",\"after\":\"aaec9718\"}"
+          },
+          "claim": "aw:gateway:v2:-757:96:-28:155:reserve:8",
+          "outcome": "{\"pending\":true,\"cell\":[92,-27,154]}"
+        },
+        {
+          "revision": 9,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-settlement",
+            "expectedRevision": 8,
+            "attemptId": "9",
+            "sourceRevision": "world:aaec9718",
+            "evidence": "{\"cell\":[92,-27,154],\"item\":\"luminal-stone\",\"terrain\":5,\"before\":\"0149823f\",\"after\":\"aaec9718\"}"
+          },
+          "claim": "aw:gateway:v2:-757:96:-28:155:ore:92:-27:154",
+          "outcome": "{\"item\":\"luminal-stone\",\"cell\":[92,-27,154],\"quantity\":1}"
+        }
+      ]
+    },
+    {
+      "cell": [
+        92,
+        -27,
+        155
+      ],
+      "item": "luminal-stone",
+      "previousRevision": 9,
+      "revision": 11,
+      "current": {
+        "block": 0,
+        "target": "91,-28,155",
+        "notices": [
+          "Natural cave passage discovered · explore carefully",
+          "Aetherheart already collected",
+          "Removed block · saved",
+          "Collected Veil Metal",
+          "Removed block · saved",
+          "Collected Veil Metal",
+          "Removed block · saved",
+          "Collected Veil Metal",
+          "Removed block · saved",
+          "Collected Luminal Stone",
+          "Removed block · saved",
+          "Collected Luminal Stone"
+        ]
+      },
+      "receipts": [
+        {
+          "revision": 10,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-reservation",
+            "expectedRevision": 9,
+            "attemptId": "10",
+            "sourceRevision": "terrain:6",
+            "evidence": "{\"cell\":[92,-27,155],\"item\":\"luminal-stone\",\"terrain\":6,\"before\":\"aaec9718\",\"after\":\"f932dbe2\"}"
+          },
+          "claim": "aw:gateway:v2:-757:96:-28:155:reserve:10",
+          "outcome": "{\"pending\":true,\"cell\":[92,-27,155]}"
+        },
+        {
+          "revision": 11,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-settlement",
+            "expectedRevision": 10,
+            "attemptId": "11",
+            "sourceRevision": "world:f932dbe2",
+            "evidence": "{\"cell\":[92,-27,155],\"item\":\"luminal-stone\",\"terrain\":6,\"before\":\"aaec9718\",\"after\":\"f932dbe2\"}"
+          },
+          "claim": "aw:gateway:v2:-757:96:-28:155:ore:92:-27:155",
+          "outcome": "{\"item\":\"luminal-stone\",\"cell\":[92,-27,155],\"quantity\":1}"
+        }
+      ]
+    }
+  ],
+  "ore": [
+    [
+      94,
+      -21,
+      152
+    ],
+    [
+      98,
+      -21,
+      158
+    ],
+    [
+      99,
+      -21,
+      152
+    ],
+    [
+      92,
+      -27,
+      154
+    ],
+    [
+      92,
+      -27,
+      155
+    ]
+  ],
+  "shadowUploadRecovery": {
+    "faultedOwner": "-95,67,-3",
+    "healthyOwner": "-95,67,-2",
+    "originalWarmPose": [
+      -1512.5,
+      -35,
+      1079.5
+    ],
+    "exactMeshes": [
+      {
+        "key": "-95,67,-3",
+        "length": 147096,
+        "sha256": "85b9989e438bc7a86496960da2e961b61a349cf3bc843a141683cca1040537b0"
+      },
+      {
+        "key": "-95,67,-2",
+        "length": 88128,
+        "sha256": "fcaec7a910c279c684f6abd45bbc0f54480801070fb8cd911fa2f4cc99785ef3"
+      }
+    ],
+    "warmed": {
+      "owners": 11,
+      "nonempty": 11,
+      "bytes": 2907792,
+      "peakStagedBytes": 1666440,
+      "loaded": 7,
+      "retired": 0,
+      "refreshed": 2,
+      "keys": [
+        "sky:18,76,0",
+        "sky:17,76,0",
+        "sky:18,75,0",
+        "sky:17,75,0",
+        "sky:19,76,0",
+        "-98,66,-3",
+        "-98,67,-3",
+        "-97,67,-3",
+        "-96,67,-3",
+        "-95,67,-3",
+        "-95,67,-2"
+      ]
+    },
+    "whileFaulted": {
+      "fault": {
+        "key": "-95,67,-3",
+        "buffer": 1,
+        "bytes": 147096,
+        "event": "result",
+        "code": 1285,
+        "actual": 0,
+        "injected": true,
+        "time": 80369.19999998808
+      },
+      "deletion": {
+        "key": "-95,67,-3",
+        "buffer": 1,
+        "bytes": 147096,
+        "event": "deleted",
+        "time": 80369.59999999404
+      },
+      "neighbor": {
+        "key": "-95,67,-2",
+        "buffer": 2,
+        "bytes": 88128,
+        "event": "result",
+        "code": 0,
+        "actual": 0,
+        "injected": false,
+        "time": 80493
+      },
+      "stats": {
+        "owners": 11,
+        "nonempty": 11,
+        "bytes": 2938464,
+        "peakStagedBytes": 1666440,
+        "loaded": 7,
+        "retired": 0,
+        "refreshed": 3,
+        "keys": [
+          "sky:18,76,0",
+          "sky:17,76,0",
+          "sky:18,75,0",
+          "sky:17,75,0",
+          "sky:19,76,0",
+          "-98,66,-3",
+          "-98,67,-3",
+          "-97,67,-3",
+          "-96,67,-3",
+          "-95,67,-3",
+          "-95,67,-2"
+        ]
+      }
+    },
+    "triggerReceipt": {
+      "revision": 21,
+      "request": {
+        "actorId": "ordinary-player",
+        "source": "aetherwilds:regional-trial",
+        "sourceRevision": "crossing:14",
+        "expectedRevision": 20,
+        "attemptId": "21",
+        "evidence": "{\"target\":{\"kind\":\"regional-gallery\",\"region\":\"shadow\",\"position\":{\"x\":-1508,\"y\":-39,\"z\":1080},\"cell\":[-1507,-38,1080]},\"tick\":null}"
+      },
+      "claim": "aw:underground25:entry-trial:3009692879:-1565:-39:1080:3:21",
+      "outcome": "{\"action\":\"regional-gallery\",\"region\":\"shadow\",\"site\":\"aw:underground25:entry-trial:3009692879:-1565:-39:1080:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"shadow-timing\",\"room\":\"aw:dungeon-room:3:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":6,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"gallery\":\"trial-verified\"}"
+    },
+    "recovered": {
+      "upload": {
+        "key": "-95,67,-3",
+        "buffer": 4,
+        "bytes": 147096,
+        "event": "result",
+        "code": 0,
+        "actual": 0,
+        "injected": false,
+        "time": 81188.09999999404
+      },
+      "stats": {
+        "owners": 11,
+        "nonempty": 11,
+        "bytes": 2947104,
+        "peakStagedBytes": 1666440,
+        "loaded": 7,
+        "retired": 0,
+        "refreshed": 4,
+        "keys": [
+          "sky:18,76,0",
+          "sky:17,76,0",
+          "sky:18,75,0",
+          "sky:17,75,0",
+          "sky:19,76,0",
+          "-98,66,-3",
+          "-98,67,-3",
+          "-97,67,-3",
+          "-96,67,-3",
+          "-95,67,-3",
+          "-95,67,-2"
+        ]
+      }
+    },
+    "events": [
+      {
+        "key": "-95,67,-3",
+        "buffer": 1,
+        "bytes": 147096,
+        "event": "upload",
+        "time": 80368.89999999106
+      },
+      {
+        "key": "-95,67,-3",
+        "buffer": 1,
+        "bytes": 147096,
+        "event": "result",
+        "code": 1285,
+        "actual": 0,
+        "injected": true,
+        "time": 80369.19999998808
+      },
+      {
+        "key": "-95,67,-3",
+        "buffer": 1,
+        "bytes": 147096,
+        "event": "deleted",
+        "time": 80369.59999999404
+      },
+      {
+        "key": "-95,67,-2",
+        "buffer": 2,
+        "bytes": 88128,
+        "event": "upload",
+        "time": 80492.79999999702
+      },
+      {
+        "key": "-95,67,-2",
+        "buffer": 2,
+        "bytes": 88128,
+        "event": "result",
+        "code": 0,
+        "actual": 0,
+        "injected": false,
+        "time": 80493
+      },
+      {
+        "key": "-95,67,-3",
+        "buffer": 3,
+        "bytes": 147096,
+        "event": "upload",
+        "time": 80627.19999998808
+      },
+      {
+        "key": "-95,67,-3",
+        "buffer": 3,
+        "bytes": 147096,
+        "event": "result",
+        "code": 1285,
+        "actual": 0,
+        "injected": true,
+        "time": 80627.5
+      },
+      {
+        "key": "-95,67,-3",
+        "buffer": 3,
+        "bytes": 147096,
+        "event": "deleted",
+        "time": 80627.5
+      },
+      {
+        "key": "-95,67,-3",
+        "buffer": 4,
+        "bytes": 147096,
+        "event": "upload",
+        "time": 81187.79999999702
+      },
+      {
+        "key": "-95,67,-3",
+        "buffer": 4,
+        "bytes": 147096,
+        "event": "result",
+        "code": 0,
+        "actual": 0,
+        "injected": false,
+        "time": 81188.09999999404
+      }
+    ]
+  },
+  "dreadmireShadow": {
+    "site": "aw:underground25:entry-trial:3009692879:-1565:-39:1080:3",
+    "rooms": [
+      {
+        "name": "Mourning gallery",
+        "center": [
+          -1491,
+          -35,
+          1077
+        ]
+      },
+      {
+        "name": "Eclipse sanctum",
+        "center": [
+          -1459,
+          -34,
+          1070
+        ]
+      }
+    ],
+    "reached": {
+      "x": -1458.500809152225,
+      "z": 1070.508915618155,
+      "feet": -33.99927230468751,
+      "yaw": 3.050858284112101,
+      "seed": -757,
+      "creative": false,
+      "onGround": true
+    },
+    "restored": {
+      "x": -1458.500809152225,
+      "z": 1070.508915618155,
+      "feet": -33.99927230468751,
+      "yaw": 3.050858284112101,
+      "seed": -757,
+      "creative": false,
+      "onGround": true
+    },
+    "nativeReturn": true,
+    "ticks": [
+      2,
+      4,
+      6
+    ],
+    "receipts": [
+      {
+        "revision": 17,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:14",
+          "expectedRevision": 16,
+          "attemptId": "17",
+          "evidence": "{\"target\":{\"kind\":\"regional-entry\",\"region\":\"shadow\",\"position\":{\"x\":-1538,\"y\":-39,\"z\":1080},\"cell\":[-1536,-38,1080]},\"tick\":null}"
+        },
+        "claim": "aw:underground25:entry-trial:3009692879:-1565:-39:1080:3:17",
+        "outcome": "{\"action\":\"regional-entry\",\"region\":\"shadow\",\"site\":\"aw:underground25:entry-trial:3009692879:-1565:-39:1080:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"room\":\"aw:dungeon-room:3:trial\",\"kind\":\"shadow-timing\",\"revision\":0,\"values\":[0,0,0],\"progress\":0,\"lastTick\":null,\"complete\":false}}"
+      },
+      {
+        "revision": 18,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:14",
+          "expectedRevision": 17,
+          "attemptId": "18",
+          "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"shadow\",\"ordinal\":0,\"position\":{\"x\":-1526,\"y\":-39,\"z\":1080},\"cell\":[-1526,-38,1079]},\"tick\":2}"
+        },
+        "claim": "aw:underground25:entry-trial:3009692879:-1565:-39:1080:3:18",
+        "outcome": "{\"action\":\"regional-device\",\"region\":\"shadow\",\"site\":\"aw:underground25:entry-trial:3009692879:-1565:-39:1080:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"shadow-timing\",\"room\":\"aw:dungeon-room:3:trial\",\"revision\":1,\"expectedRevision\":0,\"values\":[0,0,0],\"progress\":1,\"lastTick\":2,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+      },
+      {
+        "revision": 19,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:14",
+          "expectedRevision": 18,
+          "attemptId": "19",
+          "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"shadow\",\"ordinal\":1,\"position\":{\"x\":-1520,\"y\":-39,\"z\":1080},\"cell\":[-1520,-38,1079]},\"tick\":4}"
+        },
+        "claim": "aw:underground25:entry-trial:3009692879:-1565:-39:1080:3:19",
+        "outcome": "{\"action\":\"regional-device\",\"region\":\"shadow\",\"site\":\"aw:underground25:entry-trial:3009692879:-1565:-39:1080:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"shadow-timing\",\"room\":\"aw:dungeon-room:3:trial\",\"revision\":2,\"expectedRevision\":1,\"values\":[0,0,0],\"progress\":2,\"lastTick\":4,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+      },
+      {
+        "revision": 20,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:14",
+          "expectedRevision": 19,
+          "attemptId": "20",
+          "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"shadow\",\"ordinal\":2,\"position\":{\"x\":-1514,\"y\":-39,\"z\":1080},\"cell\":[-1514,-38,1079]},\"tick\":6}"
+        },
+        "claim": "aw:underground25:entry-trial:3009692879:-1565:-39:1080:3:20",
+        "outcome": "{\"action\":\"regional-device\",\"region\":\"shadow\",\"site\":\"aw:underground25:entry-trial:3009692879:-1565:-39:1080:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"shadow-timing\",\"room\":\"aw:dungeon-room:3:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":6,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"}}"
+      },
+      {
+        "revision": 21,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:14",
+          "expectedRevision": 20,
+          "attemptId": "21",
+          "evidence": "{\"target\":{\"kind\":\"regional-gallery\",\"region\":\"shadow\",\"position\":{\"x\":-1508,\"y\":-39,\"z\":1080},\"cell\":[-1507,-38,1080]},\"tick\":null}"
+        },
+        "claim": "aw:underground25:entry-trial:3009692879:-1565:-39:1080:3:21",
+        "outcome": "{\"action\":\"regional-gallery\",\"region\":\"shadow\",\"site\":\"aw:underground25:entry-trial:3009692879:-1565:-39:1080:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"shadow-timing\",\"room\":\"aw:dungeon-room:3:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":6,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"gallery\":\"trial-verified\"}"
+      },
+      {
+        "revision": 22,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:regional-trial",
+          "sourceRevision": "crossing:14",
+          "expectedRevision": 21,
+          "attemptId": "22",
+          "evidence": "{\"target\":{\"kind\":\"regional-sanctum\",\"region\":\"shadow\",\"position\":{\"x\":-1491,\"y\":-35,\"z\":1077}},\"tick\":null}"
+        },
+        "claim": "aw:underground25:entry-trial:3009692879:-1565:-39:1080:3:22",
+        "outcome": "{\"action\":\"regional-sanctum\",\"region\":\"shadow\",\"site\":\"aw:underground25:entry-trial:3009692879:-1565:-39:1080:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"shadow-timing\",\"room\":\"aw:dungeon-room:3:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":6,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"gallery\":\"trial-verified\",\"sanctum\":\"gallery-verified\"}"
+      }
+    ],
+    "exactOfflineRecovery": true,
+    "nativeProofSha256": "70b292c3ea91762e21037bfbb1f7ff1231c9c1975a4cb68eeaae163054e923d4",
+    "exactMainTerrain": true,
+    "stagedCaveStart": [
+      -1568,
+      -45,
+      1056
+    ]
+  },
+  "returnReceipt": {
+    "revision": 25,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:crossing-settled",
+      "attemptId": "crossing:23",
+      "expectedRevision": 24,
+      "sourceRevision": "pair:aw:pair:-757:96:-28:155",
+      "evidence": "{\"id\":\"crossing:23\",\"revision\":23,\"pairId\":\"aw:pair:-757:96:-28:155\",\"source\":{\"dimension\":\"aetherwilds_v1\",\"x\":296,\"y\":23,\"z\":1225},\"sourceRod\":{\"dimension\":\"aetherwilds_v1\",\"x\":297,\"y\":23,\"z\":1225},\"targetRod\":{\"dimension\":\"main\",\"x\":97,\"y\":-27,\"z\":154},\"destination\":{\"dimension\":\"main\",\"x\":96,\"y\":-27,\"z\":153}}"
+    },
+    "claim": "aw:crossed:crossing:23",
+    "outcome": "{\"type\":\"commit-dimensional-location\",\"id\":\"crossing:23\",\"expectedRevision\":24,\"destination\":{\"dimension\":\"main\",\"x\":96,\"y\":-27,\"z\":153},\"pairId\":\"aw:pair:-757:96:-28:155\"}"
+  },
+  "offlineDestination": true,
+  "existingSameSeed": {
+    "generator": "mythwrought-world-ascension-v48",
+    "edit": [
+      42,
+      240,
+      -42,
+      3
+    ],
+    "exactSaveAndProfileOffline": true
+  },
+  "receipt": {
+    "revision": 1,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:gateway-relic",
+      "attemptId": "aw:gateway:v2:-757:96:-28:155",
+      "expectedRevision": 0,
+      "sourceRevision": "terrain:1",
+      "evidence": "{\"siteId\":\"aw:gateway:v2:-757:96:-28:155\",\"pedestal\":{\"x\":96,\"y\":-25,\"z\":155},\"revision\":1}"
+    },
+    "claim": "aw:gateway:v2:-757:96:-28:155",
+    "outcome": "{\"item\":\"aetherheart\",\"quantity\":1}"
+  },
+  "offline": true,
+  "pass": true,
+  "wallSeconds": 255.2
+}

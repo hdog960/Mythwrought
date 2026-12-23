@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createAetherwildsArrival } from '../src/world-ascension/aetherwilds-arrival.mjs';
+import { GENERATED_AETHERWILDS_GATEWAY_SEED } from '../src/world-ascension/aetherwilds-gateway.mjs';
+import { aetherwildsFloraRenewal } from '../src/world-ascension/aetherwilds-flora-renewal.mjs';
+import { observeAetherwildsHarvest } from '../src/world-ascension/aetherwilds-local-harvest.mjs';
+import { traverseRetainedDescent } from '../src/living-underworld/retained-switchback-descent-route.mjs';
+import { BLOCK } from '../src/voxel.mjs';
+import { SKY_DAY_MS } from '../src/world-clock.mjs';
+
+const routeProof = JSON.parse(readFileSync(new URL(
+  '../docs/developer-checkpoints/evidence/2026-12-11/v480-generated-verdant-willow-route.json', import.meta.url)));
+const { seed, target: cell, aim, route } = routeProof;
+assert.equal(seed, GENERATED_AETHERWILDS_GATEWAY_SEED);
+const terrain = createAetherwildsArrival(seed);
+const { x, feet, z } = route.at(-1);
+const pose = { x: x + .5, feet, z: z + .5, onGround: true };
+const eye = [pose.x, feet + 1.55, pose.z];
+const delta = aim.map((value, axis) => value - eye[axis]);
+const facing = delta.map(value => value / Math.hypot(...delta));
+const plant = 'aw:silver-willow-leaves', item = 'silver-willow-cutting';
+const sight = () => observeAetherwildsHarvest(terrain, pose, eye, facing, () => true);
+assert.deepEqual(sight(), { cell, plant, item, cutting: true, revision: 0 });
+assert.equal(aetherwildsFloraRenewal(19, cell, plant), undefined);
+assert.equal(aetherwildsFloraRenewal(seed, [-1932, 43, -1914], plant), undefined);
+const outward = traverseRetainedDescent(terrain.world, route);
+assert.equal(outward.ok, true, JSON.stringify(outward));
+const readyAt = 1000 + SKY_DAY_MS;
+const record = { cell, plant, item, count: 1, readyAt };
+assert.equal(terrain.applyFloraRenewal(record, 1000, pose).length, 7);
+assert.equal(terrain.world.get(...cell), BLOCK.AIR);
+assert.equal(sight(), null);
+const inward = traverseRetainedDescent(terrain.world, route.toReversed());
+assert.equal(inward.ok, true, JSON.stringify(inward));
+assert.deepEqual(terrain.refreshFlora(readyAt - 1, pose), []);
+const beneath = { x: cell[0] + .5, feet: cell[1] - .7, z: cell[2] + .5 };
+assert.deepEqual(terrain.refreshFlora(readyAt, beneath), []);
+assert.equal(terrain.world.get(...cell), BLOCK.AIR);
+assert.equal(terrain.refreshFlora(readyAt, pose).length, 7);
+assert.equal(sight().item, item);
+console.log(JSON.stringify({ seed, cell, item, outward, inward, growthMs: SKY_DAY_MS,
+  deferredWhileOccupied: true, signedSiteKeptSeparate: true }, null, 2));

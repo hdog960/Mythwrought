@@ -1,0 +1,97 @@
+{
+  "release": "20261211-polish-edit-particles-rc1",
+  "testedRuntimeHead": "c6033bb009002d8141851a7b41ee42ecec006392",
+  "canonicalRuntimeHead": "870f57e6830f2a7f8522a80d14629f223710e6e3",
+  "originalSourceHead": "57a119b6dd37ebb531ec53d6c6faa1bfce64d11d",
+  "manifestSha256": "34f746b86e1b73c318ae0d1afbbf3a68a5a5b3219e95d8e31d7895caf6a9f280",
+  "cacheSources": 930,
+  "publicAssets": 928,
+  "recorderSha256": "43236373ec509133238c0f36a417f8cf018da77de5ee26a30030aaf9a3a7e891",
+  "focusedTestsPassed": 66,
+  "originalStandaloneWebGl": {
+    "chromium": "156.0.8078.79",
+    "result": {
+      "passed": true,
+      "particles": 256,
+      "vertices": 1536,
+      "bytes": 8192,
+      "contextRecovery": true,
+      "depthOcclusion": true,
+      "stateRestoration": true
+    },
+    "errors": []
+  },
+  "installedLiveEditReplay": {
+    "release": "20261211-polish-edit-particles-rc1",
+    "chromium": "156.0.8078.79",
+    "persistedEvents": [
+      0.13441666666666666,
+      0.09241666666666666
+    ],
+    "storedWorldSha256": "8de267b29611ae562901ab7ddbd8d2b73830e8dcb81b2245c7591f1f572ff3fd",
+    "saveAfterReloadExact": true,
+    "trustedAudioContexts": 1,
+    "rejectedEditSilent": true,
+    "mutedEditSilent": true,
+    "recorder": {
+      "fps": 24,
+      "audioTracks": 0,
+      "videoTracks": 1,
+      "dimensions": [
+        596,
+        369
+      ]
+    },
+    "particleInstances": [
+      12,
+      11,
+      10,
+      6,
+      3,
+      1,
+      5
+    ],
+    "rejectedEditNoParticles": true,
+    "reducedMotionSuppressesParticles": true,
+    "particleRecovery": {
+      "lost": false,
+      "lossCount": 1,
+      "restoredCount": 1,
+      "shaderReady": true
+    }
+  },
+  "installationRehearsal": {
+    "priorRelease": "20261211-polish-ambience-rc1",
+    "release": "20261211-polish-edit-particles-rc1",
+    "chromium": "156.0.8078.79",
+    "withheldAsset": "src/polish/particle/live-edits.mjs",
+    "historicalGenerator": "mythwrought-world-ascension-v41",
+    "retainedPreviousAssets": 924,
+    "verifiedCandidateAssets": 928,
+    "incompleteCandidateRefused": true,
+    "previousColdOfflineBoot": true,
+    "updatedColdOfflineBoot": true,
+    "lunarRenderer": "refined",
+    "historicalBytesPreserved": true,
+    "offlineRecControls": 1,
+    "offlineConfiguredSeconds": 30,
+    "media": {
+      "canvasStream": true,
+      "recorder": true,
+      "mp4": true,
+      "webm": true
+    }
+  },
+  "reproduce": [
+    "node scripts/ci/build-stage-cache-manifest.mjs --check",
+    "node --test tests/polish/particle-{observations,pool,renderer}.test.mjs tests/polish/view-canopy.test.mjs tests/polish/ambience-loops.test.mjs tests/polish/sound/*.test.mjs tests/gameplay-recorder.test.mjs tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs",
+    "Serve the checkout over loopback HTTP and run node tests/polish/sound/live-browser.mjs --particles with optional MYTHWROUGHT_SOUND_URL.",
+    "Open tests/polish/particle-renderer.html under the loopback server and inspect window.result for the original actual WebGL2 test."
+  ],
+  "scope": [
+    "The original pool, observations and shader run for stored ordinary edits through the current draw path.",
+    "The isolated original test confirms depth occlusion, restored GL state, 256-particle capacity, 8192-byte reusable upload and actual context recovery.",
+    "The canopy and camera guard are retained original source. Live landing and canopy mounts are pending.",
+    "The physical iPhone REC and creator playtest gates remain open."
+  ]
+}

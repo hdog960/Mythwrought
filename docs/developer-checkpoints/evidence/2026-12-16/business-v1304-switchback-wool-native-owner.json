@@ -1,0 +1,263 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1518278573:0:-4",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "case": "previously paid Ore r7, first Wool owner access [1]",
+  "pins": {
+    "closedOwner": "5bf237e02a231f2788ce4db95ed3ad9adcf6d45651c52b08baa675146c2e7eec",
+    "installedObservation": "2754d8a8f989647ebafd9c6ed7aaa0f3f3614d7c7353d8a56705e6b594c9467e",
+    "signedFrontage": "a4efcb5c0ebd695aa35b95e5a83f36c82f4ee592efc1036504c97dde00f0b0b9",
+    "signedPlacementPair": "9b73b4bebe53671be47a05c22b48e6b9f37a75e068dc34f09ae8d9d5102aeb43",
+    "existingNativeAdapter": "a2ab5c6c12de45c9dca2bf731aa1cd2b32c0b0e05fcad1a6d1f3a71c60121d54"
+  },
+  "predecessor": "a23158e1ae9617cc7200b0c5038a521561a8b3d5376e039207ada2cd441cbef8",
+  "physicalEvidence": {
+    "point": [
+      208,
+      13,
+      -2846
+    ],
+    "support": [
+      208,
+      12,
+      -2846,
+      59,
+      {
+        "id": 59,
+        "rotation": 0
+      }
+    ],
+    "recordedStaffedActor": "civ:surface-v1:1518278573:0:-4:switchback-cliff-wool-counter:market-vendor",
+    "observedCycle": 1,
+    "trustedRouteStops": 28,
+    "input": "Authenticated signed approach and staff observation replayed through the unchanged counter port",
+    "sourceRevision": 0,
+    "sourceRevisionScope": "Stable local modeled epoch, consistent with the paid owner",
+    "noTerrainMaterialization": true,
+    "noNewPhysicalWitness": true
+  },
+  "timingScope": "Native memory IndexedDB adapter only. These durations do not measure Chromium, disk durability, or scheduling.",
+  "healthy": {
+    "clickToHostMs": 4.095,
+    "initialLookups": [
+      {
+        "kind": "db-open",
+        "atMs": 1.559,
+        "connection": 1,
+        "durationMs": 0.178
+      },
+      {
+        "kind": "transaction-complete",
+        "atMs": 4.726,
+        "connection": 1,
+        "type": "readonly",
+        "durability": null,
+        "durationMs": 2.66,
+        "priorRevision": 7,
+        "keyReads": 2,
+        "planned": null
+      }
+    ],
+    "timeline": [
+      {
+        "kind": "db-open",
+        "atMs": 7.401,
+        "connection": 2,
+        "durationMs": 0.014
+      },
+      {
+        "kind": "transaction-complete",
+        "atMs": 7.877,
+        "connection": 2,
+        "type": "readonly",
+        "durability": null,
+        "durationMs": 0.461,
+        "priorRevision": 7,
+        "keyReads": 2,
+        "planned": null
+      },
+      {
+        "kind": "transaction-complete",
+        "atMs": 8.703,
+        "connection": 2,
+        "type": "readwrite",
+        "durability": "strict",
+        "durationMs": 0.605,
+        "priorRevision": 7,
+        "keyReads": 2,
+        "planned": {
+          "source": "civ:merchant-offer",
+          "revision": 8
+        }
+      },
+      {
+        "kind": "db-open",
+        "atMs": 8.745,
+        "connection": 3,
+        "durationMs": 0.007
+      },
+      {
+        "kind": "transaction-complete",
+        "atMs": 8.987,
+        "connection": 3,
+        "type": "readonly",
+        "durability": null,
+        "durationMs": 0.232,
+        "priorRevision": 8,
+        "keyReads": 2,
+        "planned": null
+      },
+      {
+        "kind": "db-open",
+        "atMs": 9.749,
+        "connection": 4,
+        "durationMs": 0.008
+      },
+      {
+        "kind": "transaction-complete",
+        "atMs": 10.355,
+        "connection": 4,
+        "type": "readwrite",
+        "durability": "strict",
+        "durationMs": 0.589,
+        "priorRevision": 8,
+        "keyReads": 2,
+        "planned": {
+          "source": "civ:commerce:restock",
+          "revision": 9
+        }
+      },
+      {
+        "kind": "db-open",
+        "atMs": 10.443,
+        "connection": 5,
+        "durationMs": 0.009
+      },
+      {
+        "kind": "transaction-complete",
+        "atMs": 10.706,
+        "connection": 5,
+        "type": "readonly",
+        "durability": null,
+        "durationMs": 0.251,
+        "priorRevision": 9,
+        "keyReads": 2,
+        "planned": null
+      }
+    ],
+    "journalAfter": "768ba5105aa0ab0621e4d2329bfac8aa88c84fd3f00c58de942851adfd867923",
+    "r6RetainedExact": true,
+    "originalRegistryRetainedExact": true,
+    "claimAtR8": "offer:r2:market-square:mountain:medium:01/stall/cliff-wool",
+    "firstCycleAtR9": 1,
+    "quantityAtR9": 1,
+    "offer": "Buy Cliff Wool",
+    "wallet": 880,
+    "newPurchases": 0
+  },
+  "adverse": [
+    {
+      "mode": "wrong-stall",
+      "deniedByUnchangedOwner": true,
+      "exactPaidR7Retained": true,
+      "strictWriteTransactions": 0,
+      "timeline": [
+        {
+          "kind": "db-open",
+          "atMs": 11.651,
+          "connection": 1,
+          "durationMs": 0.081
+        },
+        {
+          "kind": "transaction-complete",
+          "atMs": 11.832,
+          "connection": 1,
+          "type": "readonly",
+          "durability": null,
+          "durationMs": 0.168,
+          "priorRevision": 7,
+          "keyReads": 2,
+          "planned": null
+        },
+        {
+          "kind": "db-open",
+          "atMs": 12.268,
+          "connection": 2,
+          "durationMs": 0.011
+        },
+        {
+          "kind": "transaction-complete",
+          "atMs": 12.466,
+          "connection": 2,
+          "type": "readonly",
+          "durability": null,
+          "durationMs": 0.185,
+          "priorRevision": 7,
+          "keyReads": 2,
+          "planned": null
+        }
+      ]
+    },
+    {
+      "mode": "lost-lease-at-commit",
+      "deniedByUnchangedOwner": true,
+      "exactPaidR7Retained": true,
+      "strictWriteTransactions": 1,
+      "timeline": [
+        {
+          "kind": "db-open",
+          "atMs": 12.719,
+          "connection": 1,
+          "durationMs": 0.008
+        },
+        {
+          "kind": "transaction-complete",
+          "atMs": 12.934,
+          "connection": 1,
+          "type": "readonly",
+          "durability": null,
+          "durationMs": 0.178,
+          "priorRevision": 7,
+          "keyReads": 2,
+          "planned": null
+        },
+        {
+          "kind": "db-open",
+          "atMs": 13.33,
+          "connection": 2,
+          "durationMs": 0.013
+        },
+        {
+          "kind": "transaction-complete",
+          "atMs": 13.547,
+          "connection": 2,
+          "type": "readonly",
+          "durability": null,
+          "durationMs": 0.165,
+          "priorRevision": 7,
+          "keyReads": 2,
+          "planned": null
+        },
+        {
+          "kind": "revoked-existing-lease-before-owner-check",
+          "atMs": 13.674
+        },
+        {
+          "kind": "transaction-complete",
+          "atMs": 13.746,
+          "connection": 2,
+          "type": "readwrite",
+          "durability": "strict",
+          "durationMs": 0.078,
+          "priorRevision": 7,
+          "keyReads": 2,
+          "planned": null
+        }
+      ]
+    }
+  ],
+  "nativeOwnerDiagnosticPassed": true,
+  "executionMs": 13.796
+}

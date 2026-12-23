@@ -1,0 +1,118 @@
+{
+  "scope": "Exact installed library owner, mounted native building and real IndexedDB, isolated from world-cohort counting",
+  "identity": {
+    "site": "civ:surface-v1:1775983142:1:2",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "canonicalId": "r4:library:desert:large:03",
+  "sourceVersion": "998e6e7519cf1d6e6e3457ee1c44935330fdbcc502dc3fa4fc605f01851186fa",
+  "stageSha256": "95bbb4bf4dfaeaa0f28b1c68431f0832459d22d9b52267b6d20cc8093189923f",
+  "state": "original catalogue and reading room passed the shared librarian and three Journal receipts offline",
+  "errors": [],
+  "release": "20261214-windfold-return-line-rc1",
+  "study": {
+    "arrival": {
+      "visit": {
+        "id": "civ_1_2_library-catalogue",
+        "label": "Desert Library Catalogue",
+        "sourceRevision": 0,
+        "point": [
+          1167,
+          14,
+          1898
+        ]
+      },
+      "actor": {
+        "id": "mob-tddhd2-1",
+        "position": [
+          1167.4999913217541,
+          14,
+          1898.594318956305
+        ],
+        "state": "idle",
+        "grounded": true
+      },
+      "step": 573
+    },
+    "reading": {
+      "visit": {
+        "id": "civ_1_2_library-reading-room",
+        "label": "Desert Library Reading Room",
+        "sourceRevision": 0,
+        "point": [
+          1160,
+          14,
+          1913
+        ]
+      },
+      "actor": {
+        "id": "mob-tddhd2-1",
+        "position": [
+          1160.6156513128483,
+          14,
+          1913.4999216248468
+        ],
+        "state": "idle",
+        "grounded": true
+      },
+      "step": 335
+    },
+    "returned": {
+      "visit": {
+        "id": "civ_1_2_library-catalogue",
+        "label": "Desert Library Catalogue",
+        "sourceRevision": 0,
+        "point": [
+          1167,
+          14,
+          1898
+        ]
+      },
+      "actor": {
+        "id": "mob-tddhd2-1",
+        "position": [
+          1167.4999913217541,
+          14,
+          1898.594318956305
+        ],
+        "state": "idle",
+        "grounded": true
+      },
+      "step": 335
+    },
+    "journal": {
+      "ok": true,
+      "rows": [
+        {
+          "questId": "discovery:quest:library-study-1775983142-1-2",
+          "attempt": 1,
+          "title": "Study the library collection",
+          "description": "Visit the reading room, then return to the librarian at the catalogue.",
+          "status": "completed",
+          "stage": 0,
+          "objectives": [
+            {
+              "id": "discovery:objective:library-study-1775983142-1-2",
+              "description": "Visit the reading room, then return to the librarian at the catalogue.",
+              "optional": false,
+              "stage": 0,
+              "target": 1,
+              "progress": 1
+            }
+          ],
+          "rewardPreview": "Unverified rewards unavailable",
+          "mapGuidance": null
+        }
+      ]
+    },
+    "journalKey": "[\"world:1775983142\",\"mythwrought-world-ascension-v120\",\"civ-study:civ_1_2_library-catalogue\"]",
+    "raw": "{\"version\":1,\"scope\":\"[\\\"world:1775983142\\\",\\\"mythwrought-world-ascension-v120\\\",\\\"civ-study:civ_1_2_library-catalogue\\\"]\",\"revision\":3,\"state\":\"{\\\"run\\\":{\\\"version\\\":1,\\\"questId\\\":\\\"discovery:quest:library-study-1775983142-1-2\\\",\\\"definitionVersion\\\":1,\\\"scope\\\":{\\\"worldId\\\":\\\"world:1775983142\\\",\\\"profileId\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"generation\\\":\\\"civ-study:civ_1_2_library-catalogue\\\",\\\"actorId\\\":\\\"civ-builder\\\"},\\\"attempt\\\":1,\\\"status\\\":\\\"completed\\\",\\\"stage\\\":0,\\\"counts\\\":{\\\"discovery:objective:library-study-1775983142-1-2\\\":1},\\\"lastRevision\\\":2,\\\"seen\\\":[\\\"civ_1_2_library-reading-room\\\"],\\\"completionClaim\\\":\\\"discovery:quest:library-study-1775983142-1-2:complete\\\"},\\\"placement\\\":\\\"95bbb4bf4dfaeaa0f28b1c68431f0832459d22d9b52267b6d20cc8093189923f\\\",\\\"classroom\\\":{\\\"id\\\":\\\"civ_1_2_library-catalogue\\\",\\\"label\\\":\\\"Desert Library Catalogue\\\",\\\"sourceRevision\\\":0,\\\"point\\\":[1167,14,1898]},\\\"observation\\\":{\\\"id\\\":\\\"civ_1_2_library-reading-room\\\",\\\"label\\\":\\\"Desert Library Reading Room\\\",\\\"sourceRevision\\\":0,\\\"point\\\":[1160,14,1913]},\\\"review\\\":{\\\"id\\\":\\\"civ_1_2_library-catalogue\\\",\\\"label\\\":\\\"Desert Library Catalogue\\\",\\\"sourceRevision\\\":0,\\\"point\\\":[1167,14,1898]}}\",\"receipts\":[{\"revision\":1,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"adventure:quest:accept\",\"attemptId\":\"discovery:quest:library-study-1775983142-1-2\",\"expectedRevision\":0,\"sourceRevision\":\"0\",\"evidence\":\"{\\\"id\\\":\\\"civ_1_2_library-catalogue\\\",\\\"label\\\":\\\"Desert Library Catalogue\\\",\\\"sourceRevision\\\":0,\\\"point\\\":[1167,14,1898]}\"},\"claim\":\"discovery:quest:library-study-1775983142-1-2\",\"outcome\":\"{\\\"lesson\\\":\\\"discovery:quest:library-study-1775983142-1-2\\\",\\\"visit\\\":{\\\"id\\\":\\\"civ_1_2_library-catalogue\\\",\\\"label\\\":\\\"Desert Library Catalogue\\\",\\\"sourceRevision\\\":0,\\\"point\\\":[1167,14,1898]},\\\"source\\\":\\\"adventure:quest:accept\\\"}\"},{\"revision\":2,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"adventure:school:study\",\"attemptId\":\"civ_1_2_library-reading-room\",\"expectedRevision\":1,\"sourceRevision\":\"0\",\"evidence\":\"{\\\"id\\\":\\\"civ_1_2_library-reading-room\\\",\\\"label\\\":\\\"Desert Library Reading Room\\\",\\\"sourceRevision\\\":0,\\\"point\\\":[1160,14,1913]}\"},\"claim\":\"civ_1_2_library-reading-room\",\"outcome\":\"{\\\"lesson\\\":\\\"discovery:quest:library-study-1775983142-1-2\\\",\\\"visit\\\":{\\\"id\\\":\\\"civ_1_2_library-reading-room\\\",\\\"label\\\":\\\"Desert Library Reading Room\\\",\\\"sourceRevision\\\":0,\\\"point\\\":[1160,14,1913]},\\\"source\\\":\\\"adventure:school:study\\\"}\"},{\"revision\":3,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"adventure:quest:complete\",\"attemptId\":\"discovery:quest:library-study-1775983142-1-2:complete\",\"expectedRevision\":2,\"sourceRevision\":\"0\",\"evidence\":\"{\\\"id\\\":\\\"civ_1_2_library-catalogue\\\",\\\"label\\\":\\\"Desert Library Catalogue\\\",\\\"sourceRevision\\\":0,\\\"point\\\":[1167,14,1898]}\"},\"claim\":\"discovery:quest:library-study-1775983142-1-2:complete\",\"outcome\":\"{\\\"lesson\\\":\\\"discovery:quest:library-study-1775983142-1-2\\\",\\\"visit\\\":{\\\"id\\\":\\\"civ_1_2_library-catalogue\\\",\\\"label\\\":\\\"Desert Library Catalogue\\\",\\\"sourceRevision\\\":0,\\\"point\\\":[1167,14,1898]},\\\"source\\\":\\\"adventure:quest:complete\\\"}\"}]}",
+    "completion": "completed",
+    "worldExact": true,
+    "offline": true,
+    "actor": "civ:surface-v1:1775983142:1:2:library:librarian",
+    "placementRevision": 1,
+    "coldReceiptBytesExact": true
+  }
+}

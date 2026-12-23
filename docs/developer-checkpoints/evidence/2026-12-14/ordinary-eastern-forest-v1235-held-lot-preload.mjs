@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {registerHooks} from 'node:module';
+import {pathToFileURL} from 'node:url';
+import {resolve} from 'node:path';
+const tool=pathToFileURL(resolve('tools/civilization/audit-original-city-service-terrain.mjs')).href;
+const key=process.env.MYTHWROUGHT_FOREST_HELD_BOUNDS;
+assert.ok(key);
+const {held}=JSON.parse(readFileSync(key));
+const bounds=held.map(row=>row.bounds);
+assert.equal(bounds.length,7);
+const line='const outsideRegion = (x, z) => !settlementRegionContains(...region, x, z);';
+const updated='const fixedLots = '+JSON.stringify(bounds)+';\nconst outsideRegion = (x, z) => !settlementRegionContains(...region, x, z) ||\n  fixedLots.some(([minX,minZ,maxX,maxZ])=>x>=minX&&x<maxX&&z>=minZ&&z<maxZ);';
+registerHooks({load(url,context,next){
+  const loaded=next(url,context);
+  if(url!==tool)return loaded;
+  const source=String(loaded.source);
+  assert.equal(source.split(line).length,2);
+  return {...loaded,source:source.replace(line,updated)};
+}});

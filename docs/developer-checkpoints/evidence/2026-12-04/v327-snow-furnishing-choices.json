@@ -1,0 +1,673 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "surveySha256": "433f5789f383168567873f7a7e0f8a5344aff445f99f1a83daee5f2eaa415168",
+  "selectedVersions": 12,
+  "placements": 18,
+  "unambiguous": 0,
+  "ambiguous": 18,
+  "noCandidates": 0,
+  "individualFitOnly": true,
+  "productionAdmitted": false,
+  "rows": [
+    {
+      "id": "r1:house:snow:large:002",
+      "sourceVersion": "0dfd04ab52434257ce104837c349692102b4d2070eee646ea3c71f8a23b236a0",
+      "title": "Rimeglass Wintercourt Manor",
+      "unresolved": [
+        {
+          "at": [
+            5,
+            1,
+            19
+          ],
+          "asset": "pack5:084",
+          "orientation": "north",
+          "room": "library",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "pack5:084 physical AABB/support/rotation/load and save ABI pending central acceptance"
+          },
+          "variants": [
+            {
+              "variant": "scholar-oak-stack",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            },
+            {
+              "variant": "starbound-scrollcase",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            }
+          ],
+          "viable": 2
+        }
+      ]
+    },
+    {
+      "id": "r1:house:snow:large:003",
+      "sourceVersion": "17c62a4b1076ad7c1a17993913935e5e6a348779da4c0ab2c91a76fbe4411161",
+      "title": "Winterfire Longhouse",
+      "unresolved": [
+        {
+          "at": [
+            12,
+            1,
+            2
+          ],
+          "asset": "pack5:082",
+          "orientation": "north",
+          "room": "sleeping",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "pack5:082 remains a separate physical candidate; orientation, exact bounds and support are not integrated"
+          },
+          "variants": [
+            {
+              "variant": "wanderer-quilt",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            },
+            {
+              "variant": "moonwatch-canopy",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            }
+          ],
+          "viable": 2
+        },
+        {
+          "at": [
+            13,
+            1,
+            2
+          ],
+          "asset": "pack5:085",
+          "orientation": "east",
+          "room": "sleeping",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "pack5:085 remains a separate physical candidate; orientation, exact bounds and support are not integrated"
+          },
+          "variants": [
+            {
+              "variant": "pantry-cupboard",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            },
+            {
+              "variant": "heritage-wardrobe",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            }
+          ],
+          "viable": 2
+        },
+        {
+          "at": [
+            2,
+            1,
+            10
+          ],
+          "asset": "pack5:085",
+          "orientation": "north",
+          "room": "pantry",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "pack5:085 remains a separate physical candidate; orientation, exact bounds and support are not integrated"
+          },
+          "variants": [
+            {
+              "variant": "pantry-cupboard",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            },
+            {
+              "variant": "heritage-wardrobe",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            }
+          ],
+          "viable": 2
+        },
+        {
+          "at": [
+            12,
+            1,
+            10
+          ],
+          "asset": "pack5:084",
+          "orientation": "north",
+          "room": "study",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "pack5:084 remains a separate physical candidate; orientation, exact bounds and support are not integrated"
+          },
+          "variants": [
+            {
+              "variant": "scholar-oak-stack",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            },
+            {
+              "variant": "starbound-scrollcase",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            }
+          ],
+          "viable": 2
+        },
+        {
+          "at": [
+            14,
+            1,
+            10
+          ],
+          "asset": "pack5:091",
+          "orientation": "east",
+          "room": "study",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "pack5:091 remains a separate physical candidate; orientation, exact bounds and support are not integrated"
+          },
+          "variants": [
+            {
+              "variant": "cartographers-oak-desk",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            },
+            {
+              "variant": "moonstone-lectern",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            }
+          ],
+          "viable": 2
+        }
+      ]
+    },
+    {
+      "id": "r1:house:snow:large:004",
+      "sourceVersion": "d5e8c5f8edfc33ab58aaaf1df7b79f658fe6e5ba5f3854116f6d5c3a5cb4502f",
+      "title": "Snowreach Stagwing Winterhouse",
+      "unresolved": [
+        {
+          "at": [
+            14,
+            1,
+            20
+          ],
+          "asset": "pack5:084",
+          "orientation": "north",
+          "room": "observatory",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "pack5:084 physical AABB/support/rotation/load and save ABI pending central acceptance"
+          },
+          "variants": [
+            {
+              "variant": "scholar-oak-stack",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            },
+            {
+              "variant": "starbound-scrollcase",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            }
+          ],
+          "viable": 2
+        }
+      ]
+    },
+    {
+      "id": "r1:house:snow:large:005",
+      "sourceVersion": "accf5bcecdd7a45a2678008d850e270eff6051bb828efe1fe781ba4c1c859377",
+      "title": "Icereach Starlit Longhouse",
+      "unresolved": [
+        {
+          "at": [
+            15,
+            1,
+            22
+          ],
+          "asset": "pack5:084",
+          "orientation": "north",
+          "room": "observatory",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "pack5:084 physical AABB/support/rotation/load and save ABI pending central acceptance"
+          },
+          "variants": [
+            {
+              "variant": "scholar-oak-stack",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            },
+            {
+              "variant": "starbound-scrollcase",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            }
+          ],
+          "viable": 2
+        }
+      ]
+    },
+    {
+      "id": "r1:house:snow:large:007",
+      "sourceVersion": "c0eeacd322fb69db990312b064d3c506c4f07522c76f1decd9adaf85f7a1d673",
+      "title": "Paleshield U-Shaped Observatory",
+      "unresolved": [
+        {
+          "at": [
+            6,
+            1,
+            22
+          ],
+          "asset": "pack5:084",
+          "orientation": "north",
+          "room": "west-mid",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "pack5:084 physical AABB/support/rotation/load and save ABI pending central acceptance"
+          },
+          "variants": [
+            {
+              "variant": "scholar-oak-stack",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            },
+            {
+              "variant": "starbound-scrollcase",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            }
+          ],
+          "viable": 2
+        }
+      ]
+    },
+    {
+      "id": "r1:house:snow:large:008",
+      "sourceVersion": "3f1bae0e02a18767dd1138bd8871c43f384318b28569b8d0da606510b1b376b8",
+      "title": "Northstar Seven-Buffer Winterhold",
+      "unresolved": [
+        {
+          "at": [
+            31,
+            1,
+            22
+          ],
+          "asset": "pack5:084",
+          "orientation": "north",
+          "room": "east-dining",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "pack5:084 physical AABB/support/rotation/load and save ABI pending central acceptance"
+          },
+          "variants": [
+            {
+              "variant": "scholar-oak-stack",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            },
+            {
+              "variant": "starbound-scrollcase",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            }
+          ],
+          "viable": 2
+        }
+      ]
+    },
+    {
+      "id": "r1:house:snow:medium:002",
+      "sourceVersion": "c0678361426b03b1cc3a65753184c10dfd271584094fd266f05e7ca5184dd88e",
+      "title": "Northwind Log Chalet",
+      "unresolved": [
+        {
+          "at": [
+            2,
+            1,
+            9
+          ],
+          "asset": "pack5:082",
+          "orientation": "north",
+          "room": "sleeping",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "pack5:082 remains a separate physical candidate; orientation, exact bounds and support are not integrated"
+          },
+          "variants": [
+            {
+              "variant": "wanderer-quilt",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            },
+            {
+              "variant": "moonwatch-canopy",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            }
+          ],
+          "viable": 2
+        },
+        {
+          "at": [
+            3,
+            1,
+            9
+          ],
+          "asset": "pack5:085",
+          "orientation": "east",
+          "room": "sleeping",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "pack5:085 remains a separate physical candidate; orientation, exact bounds and support are not integrated"
+          },
+          "variants": [
+            {
+              "variant": "pantry-cupboard",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            },
+            {
+              "variant": "heritage-wardrobe",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            }
+          ],
+          "viable": 2
+        },
+        {
+          "at": [
+            9,
+            1,
+            9
+          ],
+          "asset": "pack5:085",
+          "orientation": "north",
+          "room": "pantry",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "pack5:085 remains a separate physical candidate; orientation, exact bounds and support are not integrated"
+          },
+          "variants": [
+            {
+              "variant": "pantry-cupboard",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            },
+            {
+              "variant": "heritage-wardrobe",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            }
+          ],
+          "viable": 2
+        }
+      ]
+    },
+    {
+      "id": "r1:house:snow:medium:003",
+      "sourceVersion": "7e54ae979037a9ecb556f011cc2ab05b136cd3d03a239b07874174b2bf381612",
+      "title": "Winterglass Twin-Study Residence",
+      "unresolved": [
+        {
+          "at": [
+            11,
+            1,
+            14
+          ],
+          "asset": "pack5:084",
+          "orientation": "north",
+          "room": "study",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "pack5:084 physical AABB/support/rotation/load and save ABI pending central acceptance"
+          },
+          "variants": [
+            {
+              "variant": "scholar-oak-stack",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            },
+            {
+              "variant": "starbound-scrollcase",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            }
+          ],
+          "viable": 2
+        }
+      ]
+    },
+    {
+      "id": "r1:house:snow:medium:004",
+      "sourceVersion": "3e4cefa2b7c4e6ca8ad8ac84892a145d94a1efe933ed3de0ba9a1629d5c46270",
+      "title": "Frostpine Cross-Hall Residence",
+      "unresolved": [
+        {
+          "at": [
+            9,
+            1,
+            13
+          ],
+          "asset": "pack5:084",
+          "orientation": "north",
+          "room": "library",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "pack5:084 physical AABB/support/rotation/load and save ABI pending central acceptance"
+          },
+          "variants": [
+            {
+              "variant": "scholar-oak-stack",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            },
+            {
+              "variant": "starbound-scrollcase",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            }
+          ],
+          "viable": 2
+        }
+      ]
+    },
+    {
+      "id": "r1:house:snow:medium:005",
+      "sourceVersion": "3f0ff99c7f1b4f22002f89f6d037ebf016d375018c0c91241fa89a603bd61ca7",
+      "title": "Northglaze Crosswind Hallhouse",
+      "unresolved": [
+        {
+          "at": [
+            5,
+            1,
+            16
+          ],
+          "asset": "pack5:084",
+          "orientation": "north",
+          "room": "gallery",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "pack5:084 physical AABB/support/rotation/load and save ABI pending central acceptance"
+          },
+          "variants": [
+            {
+              "variant": "scholar-oak-stack",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            },
+            {
+              "variant": "starbound-scrollcase",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            }
+          ],
+          "viable": 2
+        }
+      ]
+    },
+    {
+      "id": "r1:house:snow:medium:006",
+      "sourceVersion": "6e67f2fe8657698efc4e77d5776b101bcae457d3082f2bf8fac62b761e4eacfd",
+      "title": "Pinefrost Central-Bastion House",
+      "unresolved": [
+        {
+          "at": [
+            19,
+            1,
+            18
+          ],
+          "asset": "pack5:084",
+          "orientation": "north",
+          "room": "study",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "pack5:084 physical AABB/support/rotation/load and save ABI pending central acceptance"
+          },
+          "variants": [
+            {
+              "variant": "scholar-oak-stack",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            },
+            {
+              "variant": "starbound-scrollcase",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            }
+          ],
+          "viable": 2
+        }
+      ]
+    },
+    {
+      "id": "r1:house:snow:medium:007",
+      "sourceVersion": "0470c103614561466301e3f74e52a833d3a53b6f1827ddf15548fd4eb9c69cd0",
+      "title": "Silverpine Long-Spine Lodge",
+      "unresolved": [
+        {
+          "at": [
+            20,
+            1,
+            19
+          ],
+          "asset": "pack5:084",
+          "orientation": "north",
+          "room": "east-back",
+          "occupancy": {
+            "kind": "unresolved",
+            "bounds": null,
+            "reason": "pack5:084 physical AABB/support/rotation/load and save ABI pending central acceptance"
+          },
+          "variants": [
+            {
+              "variant": "scholar-oak-stack",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            },
+            {
+              "variant": "starbound-scrollcase",
+              "occupied": [],
+              "missingBacking": [],
+              "obstructed": [],
+              "viable": true
+            }
+          ],
+          "viable": 2
+        }
+      ]
+    }
+  ]
+}

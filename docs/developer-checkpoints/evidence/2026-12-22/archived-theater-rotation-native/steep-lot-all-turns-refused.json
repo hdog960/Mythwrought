@@ -1,0 +1,820 @@
+{
+  "ok": false,
+  "state": "no-paired-theater-frontage",
+  "metrics": {
+    "poses": 37636,
+    "columns": 9421,
+    "bearingRequests": 18824,
+    "supported": 0,
+    "scored": 0,
+    "checks": 0,
+    "waterColumns": 10446,
+    "refusals": {
+      "plot-reserved": 34388,
+      "foundation-depth": 3239,
+      "entrance": 2,
+      "protected-outlet": 7
+    },
+    "staticClaims": {
+      "landmark": 843
+    },
+    "hardFootprintPreflight": {
+      "noRoom": false,
+      "turns": 1,
+      "poses": 9409,
+      "ms": 25
+    },
+    "footprintSpace": {
+      "afterStatic": {
+        "0": 3613,
+        "1": 3644,
+        "2": 3613,
+        "3": 3644
+      },
+      "deniedColumns": {
+        "noBearing": 18,
+        "water": 0,
+        "ownerOrBuffer": 0
+      },
+      "deniedColumnSamples": [
+        {
+          "at": [
+            -1276,
+            11137
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            -1275,
+            11137
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            -1274,
+            11137
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            -1273,
+            11138
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            -1247,
+            11144
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            -1261,
+            11107
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            -1262,
+            11108
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            -1277,
+            11138
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            -1277,
+            11139
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            -1277,
+            11140
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            -1276,
+            11141
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            -1277,
+            11168
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        }
+      ],
+      "afterObservedColumns": {
+        "0": 866,
+        "1": 758,
+        "2": 866,
+        "3": 758
+      }
+    },
+    "maskRefusals": 34370,
+    "reservationReads": 9421,
+    "repairedBearingColumns": [
+      {
+        "at": [
+          -1304,
+          11088
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1305,
+          11088
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1306,
+          11088
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1304,
+          11087
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1305,
+          11087
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1309,
+          11089
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1301,
+          11085
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1306,
+          11087
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1304,
+          11086
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1302,
+          11085
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1305,
+          11086
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1307,
+          11087
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1303,
+          11085
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1309,
+          11088
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1306,
+          11086
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1304,
+          11085
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1310,
+          11088
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1307,
+          11086
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1305,
+          11085
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1309,
+          11087
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1303,
+          11084
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1306,
+          11085
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1304,
+          11084
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1310,
+          11087
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1307,
+          11085
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1305,
+          11084
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1303,
+          11083
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1304,
+          11083
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1305,
+          11083
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1303,
+          11082
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1304,
+          11082
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1305,
+          11082
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1303,
+          11081
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1304,
+          11081
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1309,
+          11083
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1305,
+          11081
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1303,
+          11080
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1306,
+          11081
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1310,
+          11083
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1304,
+          11080
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1309,
+          11082
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1307,
+          11081
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1305,
+          11080
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1303,
+          11079
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1308,
+          11081
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1310,
+          11082
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1306,
+          11080
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1304,
+          11079
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1309,
+          11081
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1307,
+          11080
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1305,
+          11079
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1308,
+          11080
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1310,
+          11081
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1303,
+          11078
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1306,
+          11079
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1304,
+          11078
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1309,
+          11080
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1307,
+          11079
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1305,
+          11078
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1308,
+          11079
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1303,
+          11077
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1306,
+          11078
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1304,
+          11077
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1307,
+          11078
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1305,
+          11077
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1303,
+          11076
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1306,
+          11077
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1304,
+          11076
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1307,
+          11077
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1305,
+          11076
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1303,
+          11075
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1306,
+          11076
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1304,
+          11075
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1303,
+          11074
+        ],
+        "fills": 3
+      }
+    ],
+    "hillCandidateCount": 3239,
+    "ordinaryTheaterHillAttempts": [
+      {
+        "origin": [
+          -1302,
+          17,
+          11100
+        ],
+        "reason": "no-solid-contact",
+        "at": [
+          -1303,
+          6,
+          11099
+        ]
+      },
+      {
+        "origin": [
+          -1243,
+          18,
+          11129
+        ],
+        "reason": "no-solid-contact",
+        "at": [
+          -1244,
+          7,
+          11140
+        ]
+      },
+      {
+        "origin": [
+          -1320,
+          13,
+          11135
+        ],
+        "reason": "protected-fill",
+        "at": [
+          -1321,
+          12,
+          11158
+        ]
+      },
+      {
+        "origin": [
+          -1320,
+          15,
+          11069
+        ],
+        "reason": "no-solid-contact",
+        "at": [
+          -1308,
+          4,
+          11074
+        ]
+      },
+      {
+        "origin": [
+          -1292,
+          18,
+          11070
+        ],
+        "reason": "no-solid-contact",
+        "at": [
+          -1293,
+          7,
+          11069
+        ]
+      },
+      {
+        "origin": [
+          -1319,
+          12,
+          11113
+        ],
+        "reason": "unverified-theater-hill-road"
+      },
+      {
+        "origin": [
+          -1319,
+          14,
+          11089
+        ],
+        "reason": "no-solid-contact",
+        "at": [
+          -1303,
+          3,
+          11088
+        ]
+      },
+      {
+        "origin": [
+          -1303,
+          12,
+          11083
+        ],
+        "reason": "unverified-theater-hill-road"
+      }
+    ],
+    "ordinaryTheaterHill": {
+      "reason": "unverified-theater-hill-road"
+    }
+  },
+  "pendingTheater": {
+    "canonicalId": "r2:theater:mountain:small:02",
+    "sourceVersion": "11302f61e276761a697faf6740fc2dd886874df056531d187fb175b5af8c9119",
+    "placementContractSha256": "a1bb0f0493b81251917ff7fd501e9cb89be67ec7f777007e96751797ac05fe79",
+    "turnBasisSha256": "d9e89feee307e8aca800b7c3113536ebec5fbd5837fdf52e1552d4808806c136",
+    "archivedTurns": 0,
+    "biome": "mountain",
+    "size": "small",
+    "evidenceSha256": "822e2f39d672e0f12d07b07eb054b89a06df5f86ba00c87e3cf8ca37f845a9f9"
+  },
+  "theaterSetupMs": 789,
+  "inputSha256": "d77c1c32ed22a24e34b0a5c0efd3ede331e4d3c1c35f3af872e498a9f5ddc73d",
+  "beforeSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+  "source": {
+    "canonicalId": "r2:theater:mountain:small:02",
+    "sourceVersion": "11302f61e276761a697faf6740fc2dd886874df056531d187fb175b5af8c9119",
+    "placementContractSha256": "a1bb0f0493b81251917ff7fd501e9cb89be67ec7f777007e96751797ac05fe79",
+    "turnContracts": [
+      {
+        "turns": 0,
+        "placementContractSha256": "a1bb0f0493b81251917ff7fd501e9cb89be67ec7f777007e96751797ac05fe79"
+      },
+      {
+        "turns": 1,
+        "placementContractSha256": "a99a26e34c81cb40417bb71591c246203565a753aae67ef3abc7f45958884461"
+      },
+      {
+        "turns": 2,
+        "placementContractSha256": "b6966867bb7ff8fa48cfc4f64714481b2ddd522b2aabfc91ffe6384f2753f854"
+      },
+      {
+        "turns": 3,
+        "placementContractSha256": "d6273d19a5862d8e57511ddca7e19b95217a3aed8d1bd63d58ef1964a090e17d"
+      }
+    ]
+  },
+  "siteSha256": "8148cfd22e3b306cfd164e7158f93479a9c980b3e79261ffc15340dcd6acff30",
+  "sourceUnchanged": true,
+  "milliseconds": 59465,
+  "authority": "detached-only",
+  "admitted": false
+}

@@ -1,0 +1,74 @@
+{
+  "release": "20261204-signed-snow-library-rc1",
+  "chromium": "156.0.8078.79",
+  "site": "civ:surface-v1:19777:7:5",
+  "seed": 19777,
+  "generator": "mythwrought-world-ascension-v45",
+  "placements": 5,
+  "pavingCells": 330,
+  "stockEntrances": [
+    "r4:library:snow:medium:01"
+  ],
+  "discoveredInstitutions": [
+    {
+      "id": "snow-library",
+      "label": "Snow Library",
+      "kind": "institution",
+      "x": 5306.5,
+      "y": 11,
+      "z": 4334.5
+    }
+  ],
+  "librarian": {
+    "serving": {
+      "id": "citizen:snow-library:19777:librarian",
+      "glError": 0,
+      "contextLost": false
+    },
+    "saved": {
+      "id": "citizen:snow-library:19777:librarian",
+      "registrationRevision": 1,
+      "placementRevision": 7,
+      "intent": "tend-reading-hall",
+      "restored": false,
+      "actor": {
+        "id": "mob-f9d-1",
+        "position": [
+          5312.4157729771,
+          11,
+          4338.500000652206
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "restored": {
+      "id": "citizen:snow-library:19777:librarian",
+      "registrationRevision": 1,
+      "placementRevision": 7,
+      "intent": "tend-reading-hall",
+      "restored": true,
+      "actor": {
+        "id": "mob-f9d-2",
+        "position": [
+          5312.4157729771,
+          11,
+          4338.500000652206
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    }
+  },
+  "extensionReceiptRevisions": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "libraryFixturesVerified": 8,
+  "exactStockSaveAndColdReopen": true,
+  "exactTypedReceiptReplay": true,
+  "roadReceiptRevision": 2
+}

@@ -1,0 +1,81 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v117-basin-star-opening",
+  "scenario": "veilreach:event:basin-star-opening",
+  "errors": [],
+  "groundedStartStaging": true,
+  "waypoints": [],
+  "build": "20261212-frontier-gather-watches-rc1",
+  "stage": "complete",
+  "beforeWatch": {
+    "revision": 1,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "harvest:foraging:basin-star",
+      "attemptId": "basin-star:561:159:580:1",
+      "sourceRevision": "1",
+      "expectedRevision": 0,
+      "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v117-basin-star-opening\",\"actor\":\"civ-builder\",\"attempt\":\"basin-star:561:159:580:1\",\"source\":\"harvest:foraging:basin-star\",\"kind\":\"foraging\",\"cell\":[561,159,580],\"expectedRevision\":1,\"outcome\":\"harvest-request\"},\"time\":1797105560192}"
+    },
+    "claim": "basin-star:561:159:580:1",
+    "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[561,159,580],\"itemId\":\"artifice:material:frontier-basin-star\",\"quantity\":1,\"readyAt\":1797109880192}"
+  },
+  "outsideIntervalRefused": true,
+  "previousGatheringRefused": true,
+  "newGathering": {
+    "revision": 2,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "harvest:foraging:basin-star",
+      "attemptId": "basin-star:587:152:599:1",
+      "sourceRevision": "1",
+      "expectedRevision": 1,
+      "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v117-basin-star-opening\",\"actor\":\"civ-builder\",\"attempt\":\"basin-star:587:152:599:1\",\"source\":\"harvest:foraging:basin-star\",\"kind\":\"foraging\",\"cell\":[587,152,599],\"expectedRevision\":1,\"outcome\":\"harvest-request\"},\"time\":1797106604191}"
+    },
+    "claim": "basin-star:587:152:599:1",
+    "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[587,152,599],\"itemId\":\"artifice:material:frontier-basin-star\",\"quantity\":1,\"readyAt\":1797110924191}"
+  },
+  "pass": true,
+  "completion": {
+    "open": {
+      "mode": "survival",
+      "id": "veilreach:event:basin-star-opening:1",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v117-basin-star-opening",
+        "generation": "celestial-frontier-botany-cloudwell-ring-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 1,
+      "kind": "frontier-site-visited",
+      "sourceRef": "veilreach:island:cloudwell-crown",
+      "committedMs": 1797106596559,
+      "phaseMs": 315326
+    },
+    "finish": {
+      "mode": "survival",
+      "id": "veilreach:event:basin-star-opening:2",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v117-basin-star-opening",
+        "generation": "celestial-frontier-botany-cloudwell-ring-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 2,
+      "kind": "frontier-plant-harvest-verified",
+      "sourceRef": "veilreach:flora:basin-star",
+      "committedMs": 1797106604720,
+      "phaseMs": 323487
+    },
+    "recognition": "Collected a Basin Star within the rim crew’s morning window."
+  },
+  "proof": {
+    "resourceId": "veilreach:flora:basin-star",
+    "revision": 2,
+    "claim": "basin-star:587:152:599:1",
+    "takenAt": 1797106604191
+  },
+  "badge": null,
+  "exactOfflineRecovery": true,
+  "priorSavePreserved": true
+}

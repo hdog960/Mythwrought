@@ -1,0 +1,37 @@
+{
+  "stage": "original temple discovery and covenant recovered byte for byte offline",
+  "canonicalId": "r2:temple:desert:large:03",
+  "sourceVersion": "15fbeb615e6638d55c6abfd36296919b0bd53113942836b2ea383f04044b5493",
+  "identity": {
+    "site": "civ:surface-v1:1467945716:3:-1",
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "stageSha256": "a69fc6e145044a9fce475d6b5a881bddac1676d69dbdee389d2f1e27d05ab4d6",
+  "errors": [],
+  "temple": {
+    "visit": {
+      "id": "civ_3_-1_sunlintel-procession-altar",
+      "label": "Sunlintel Temple of the Procession",
+      "sourceRevision": 0,
+      "point": [
+        2689,
+        14,
+        -241
+      ]
+    },
+    "covenant": "divinity:covenant:astral-communion",
+    "key": "sunlintel",
+    "joined": {
+      "ok": true,
+      "revision": 4,
+      "state": "{\"divinity\":{\"version\":2,\"core\":{\"version\":1,\"scope\":\"world:1467945716:divinity-v1\",\"active\":\"divinity:covenant:astral-communion\",\"records\":[{\"id\":\"divinity:covenant:astral-communion\",\"devotion\":0,\"joins\":1}],\"cursors\":{\"discovery\":1,\"activity\":0}},\"lastTick\":0,\"prayerReadyAt\":0,\"recent\":[],\"claimed\":[]},\"sunlintel\":{\"known\":true,\"revision\":1},\"divinityPending\":null}"
+    },
+    "worldExact": true
+  },
+  "release": "20261214-original-temple-courts-receiving-rc1",
+  "cold": {
+    "offline": true,
+    "exactLedger": true
+  }
+}

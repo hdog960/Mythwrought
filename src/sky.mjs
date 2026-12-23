@@ -156,6 +156,14 @@ export const SKY_FRAGMENT_SHADER=[
   'outColor=vec4(clamp(sky,0.0,1.0),1.0);',
   '}'
 ].join('\n');
+export function refineTwilightShader(source){
+  const uniforms='uniform float uStarVisibility,uTwinkleAngle;';
+  const twinkle='float twinkle=.87+.13*sin(uTwinkleAngle+starSeed*46.0);';
+  if(typeof source!=='string'||source.split(uniforms).length!==2||source.split(twinkle).length!==2)return source;
+  return source.replace(uniforms,'uniform float uStarVisibility,uTwinkleAngle,uTwinkleAmplitude;')
+    .replace(twinkle,'float phase=sin(uTwinkleAngle+starSeed*46.0);\n'+
+      '   float twinkle=uTwinkleAmplitude<0.0?.87+.13*phase:1.0-uTwinkleAmplitude*(.5+.5*phase);');
+}
 // Legacy export is retained for independent renderer contracts and previous
 // importers, but live rendering now uses clock-synchronized fog each frame.
 export const DISTANCE_FOG_COLOR=Object.freeze([.73,.82,.70]);

@@ -1,0 +1,47 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v87-halflight-cairns",
+  "ancientCell": [
+    630,
+    146,
+    587
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-ancient-materials-rc1",
+  "pass": true,
+  "bareHandRefused": true,
+  "cutstonePreserved": true,
+  "liveInventory": true,
+  "wedge": {
+    "revision": 7,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "artifice:recipe:bound-wedge",
+      "attemptId": "93323d9e-bcdc-4950-bc06-81345f5d5cce",
+      "expectedRevision": 6,
+      "sourceRevision": "6",
+      "evidence": "{\"elapsedTicks\":16,\"worldRevision\":7,\"pose\":[278.5,164.999990065625,529.5]}"
+    },
+    "claim": "craft:93323d9e-bcdc-4950-bc06-81345f5d5cce",
+    "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:bound-wedge\",\"ingredients\":[{\"itemId\":\"artifice:material:flint-shard\",\"quantity\":3},{\"itemId\":\"artifice:material:dry-twig\",\"quantity\":1},{\"itemId\":\"artifice:material:plant-fiber\",\"quantity\":2}],\"outputs\":[{\"itemId\":\"artifice:tool:bound-wedge\",\"quantity\":1}],\"inventoryRevision\":7}"
+  },
+  "sample": {
+    "revision": 8,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "harvest:mining:lantern-cairn-washer",
+      "attemptId": "lantern-cairn-washer:630:146:587:1",
+      "sourceRevision": "8",
+      "expectedRevision": 7,
+      "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v87-halflight-cairns\",\"actor\":\"civ-builder\",\"attempt\":\"lantern-cairn-washer:630:146:587:1\",\"source\":\"harvest:mining:lantern-cairn-washer\",\"kind\":\"mining\",\"cell\":[630,146,587],\"expectedRevision\":8,\"outcome\":\"mining-request\"},\"time\":1797099876974}"
+    },
+    "claim": "lantern-cairn-washer:630:146:587:1",
+    "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[630,146,587],\"itemId\":\"artifice:material:frontier-lantern-cairn-washer\",\"quantity\":1}"
+  },
+  "awarded": null,
+  "digest": [
+    "ba1816cc97e2b4a92cab497f4904be6784bc5621da7ab833fc653e34c73749a9"
+  ],
+  "exactOfflineRecovery": true
+}

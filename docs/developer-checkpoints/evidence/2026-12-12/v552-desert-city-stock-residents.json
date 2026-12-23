@@ -1,0 +1,75 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:32231:3:4",
+    "seed": 32231,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "chromium": "159.0.8154.58",
+  "errors": [],
+  "stage": "recover the original resident workday offline",
+  "build": "20261212-reviewed-32231-residents-rc1",
+  "streetPose": {
+    "x": 2677.4417057025516,
+    "z": 3330.5,
+    "feet": 7.930709753148807,
+    "yaw": -1.5707963267948966,
+    "seed": 32231,
+    "creative": false,
+    "onGround": true
+  },
+  "residents": {
+    "registered": 20,
+    "awake": 3,
+    "moving": {
+      "id": "citizen:desert-city:32231:3:4:large-012-east-bedroom",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-home-door",
+      "restored": false,
+      "actor": {
+        "id": "mob-ovb-3",
+        "position": [
+          2562.4378977225215,
+          13,
+          3441.1337541923504
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "savedWorkday": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"citizen:desert-city:32231:3:4:large-012-east-bedroom\\\",\\\"placement\\\":\\\"f6c723403fbee69ca8b334f7cd75aaf26742994da1b0a7f48f98c56b8d9ccb41\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":1,\\\"wait\\\":0,\\\"position\\\":[2562.4797680284237,13,3440.706467416759]}}\",\"checksum\":\"93d9dd04\"}",
+    "savedPosition": [
+      2562.4797680284237,
+      13,
+      3440.706467416759
+    ],
+    "restored": {
+      "id": "citizen:desert-city:32231:3:4:large-012-east-bedroom",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-home-door",
+      "restored": true,
+      "actor": {
+        "id": "mob-ovb-6",
+        "position": [
+          2562.551149552288,
+          13,
+          3440.594735625301
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "exactColdWorkday": true
+  },
+  "receipts": [
+    1,
+    2
+  ],
+  "placementSha256": "f6c723403fbee69ca8b334f7cd75aaf26742994da1b0a7f48f98c56b8d9ccb41",
+  "pavedStageSha256": "a019af298e60f858f1866f49454806ec9ff8774f05c1a2ec068bc86364d91e8c",
+  "placements": 20,
+  "browserAppliedNativeCohort": true,
+  "exactColdOrdinarySave": true,
+  "pass": true
+}

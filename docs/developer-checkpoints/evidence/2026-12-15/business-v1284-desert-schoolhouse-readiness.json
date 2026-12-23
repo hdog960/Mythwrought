@@ -1,0 +1,743 @@
+{
+  "alphaHead": "98348496eb6ded2edd272c5353348bfb3b1919d5",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "inputs": {
+    "reconciliation": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-15/business-v1283-builder-203-qualified-reconciliation.json.gz",
+      "gitBlob": "ad6f40ac76e3c0d048e5487662cd13fa7a6f03c2",
+      "archiveSha256": "1ef4d643e846c201b937485d950f967811da27d0f00af5e3958f036bfaf7e0c0",
+      "payloadSha256": "8a114f3e92526d8b5533f76d8670ecdcd83866e647b4ed09d072f816e632f368"
+    },
+    "architecture": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-14/original-building-architecture-3030-v1200-native.json.gz",
+      "gitBlob": "3b70bf226a8e587b320997be829949ac4f0a38ae",
+      "archiveSha256": "465195d7e941df2568b04f7abc9cec391cdfc3ce2a31ca68eb1e383971da909d",
+      "payloadSha256": "d29428ea61cad15a9764d8d24dd9b78f483549efbac3ef387d71c791a01f082e"
+    },
+    "v1214": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-14/original-eight-desert-institutions-v1214-scoped-native.json.gz",
+      "gitBlob": "f375d5b3210637dc65f26436ef6c00a0d524eb4d",
+      "archiveSha256": "4f7bcbee33e9f586edef294e7771695655cf14510b37038cba4b27b2f92769d5",
+      "payloadSha256": "2da027a2d9b278ca8f892550e9abc39d2a1a30f75ec3057d07b38d096a9ad878"
+    },
+    "v1263": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-14/original-seven-desert-institutions-1263-natural-city-native.json.gz",
+      "gitBlob": "b7c9680ad103fd2360ec420fee4933d0060e0252",
+      "archiveSha256": "88b2d5486a0b0177441bcd6cf0f9483694b867ae94f6643f5b4aba8928d5ceaf",
+      "payloadSha256": "806225fecc51bf9eecb2904fe5a276eedc547b25a3eab7c452075dcfda2ee775"
+    },
+    "prior": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-14/original-sunspire-school-1287-independent-native.json.gz",
+      "gitBlob": "e5a9f940d9f8659f18115273425bad34456a153d",
+      "archiveSha256": "f03ff66fad2e784daaaacef7b709ffe1c3e2215a924751738534c22a928d000a",
+      "payloadSha256": "7af7d7d3b54c21bbdfec6e95c0bc7e5a317b8369aa8576a30629e522976bb28f"
+    },
+    "priorStage": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-14/original-sunspire-school-1287-independent-stage.json.gz",
+      "gitBlob": "45d9cac18dad7fd601e108a8905b444c76b2cb73",
+      "archiveSha256": "dbebda48d57dad2f6628176977d7b107b0e7470e5f79179688030f1612be2fff",
+      "payloadSha256": "afd6181f6e1b16c0e8d828ee5072ab3b88d499c92b1800b6b50b172ccb30fcb3"
+    }
+  },
+  "counts": {
+    "admitted": 203,
+    "total": 3030,
+    "ready-for-admission": 0,
+    "automated-verification": 36,
+    "shared-correction": 2790,
+    "individual-remediation": 1
+  },
+  "geometryReads": 0,
+  "nativeWorldsGenerated": 0,
+  "newAdmissions": 0,
+  "rows": [
+    {
+      "canonicalId": "r4:schoolhouse:desert:large:02",
+      "sourceVersion": "750b4d920e67353dde6dc6812eeffa8d753b4ae15ba629fac63fdc8995520313",
+      "family": "e0c79d1e7618eed3859da4e7616f2414723a4803f887bd4b2ab00941064c7486",
+      "category": "schoolhouse",
+      "biome": "desert",
+      "size": "large",
+      "eligibleClasses": [
+        "town",
+        "city"
+      ],
+      "action": "automated-verification",
+      "dependency": "version-specific native and applicable installed evidence",
+      "inherited": {
+        "geometry": true
+      },
+      "producer": {
+        "path": "src/building-pool/roadmap-d/d1-original-institutions-wave3.mjs",
+        "blob": "bd91da50bdf3cd0a41b826ba259a5d4579191ced",
+        "export": "ROADMAP_D_WAVE3_BUILDINGS"
+      },
+      "dimensions": [
+        89,
+        20,
+        85
+      ],
+      "authoredCellRecords": 20057,
+      "authoredFoundationColumns": 5713,
+      "owners": [
+        [
+          "live",
+          19985
+        ],
+        [
+          "pack4",
+          72
+        ]
+      ],
+      "materials": [
+        [
+          "live:stone",
+          8043
+        ],
+        [
+          "live:wood",
+          11942
+        ],
+        [
+          "pack4:030",
+          70
+        ],
+        [
+          "pack4:058",
+          1
+        ],
+        [
+          "pack4:059",
+          1
+        ]
+      ],
+      "anchors": {
+        "spaces": 8,
+        "navigation": 5245,
+        "features": 2,
+        "openings": 73,
+        "dependencies": 3
+      },
+      "entrances": [
+        [
+          "entrance",
+          "north",
+          null
+        ],
+        [
+          "door",
+          "east",
+          null
+        ],
+        [
+          "door",
+          "east",
+          null
+        ]
+      ],
+      "fixtures": [
+        "[\"pack4:058\",\"north\",null]",
+        "[\"pack4:059\",\"north\",null]"
+      ],
+      "historicalRefusals": {}
+    },
+    {
+      "canonicalId": "r4:schoolhouse:desert:large:03",
+      "sourceVersion": "b7c19e115cb216c01b14642070f84c57ad501144e82f0707a795fbbe9beef359",
+      "family": "1ec4e947e25c9908780ff4a571774e8181ccb033fbc37a649e67cd993c100232",
+      "category": "schoolhouse",
+      "biome": "desert",
+      "size": "large",
+      "eligibleClasses": [
+        "town",
+        "city"
+      ],
+      "action": "automated-verification",
+      "dependency": "version-specific native and applicable installed evidence",
+      "inherited": {
+        "geometry": true
+      },
+      "runtimeEvidence": [
+        {
+          "state": "exception",
+          "report": "original-eight-desert-institutions-v1214-scoped-native.json.gz",
+          "digest": "4f7bcbee33e9f586edef294e7771695655cf14510b37038cba4b27b2f92769d5",
+          "currentDependencies": false,
+          "terrain": {
+            "site": "civ:surface-v1:1467945716:3:-1",
+            "seed": 1467945716,
+            "generator": "mythwrought-world-ascension-v120",
+            "biome": "desert",
+            "classification": "city"
+          },
+          "attempts": 0
+        }
+      ],
+      "producer": {
+        "path": "src/building-pool/roadmap-d/d1-original-institutions-wave6.mjs",
+        "blob": "b30b72fcf3dcf7457246acee087a661defab60c7",
+        "export": "ROADMAP_D_WAVE6_BUILDINGS"
+      },
+      "dimensions": [
+        101,
+        22,
+        95
+      ],
+      "authoredCellRecords": 26030,
+      "authoredFoundationColumns": 7523,
+      "owners": [
+        [
+          "live",
+          25940
+        ],
+        [
+          "pack4",
+          90
+        ]
+      ],
+      "materials": [
+        [
+          "live:stone",
+          10357
+        ],
+        [
+          "live:wood",
+          15583
+        ],
+        [
+          "pack4:030",
+          88
+        ],
+        [
+          "pack4:058",
+          1
+        ],
+        [
+          "pack4:059",
+          1
+        ]
+      ],
+      "anchors": {
+        "spaces": 8,
+        "navigation": 6944,
+        "features": 2,
+        "openings": 90,
+        "dependencies": 3
+      },
+      "entrances": [
+        [
+          "entrance",
+          "north",
+          null
+        ],
+        [
+          "door",
+          "east",
+          null
+        ]
+      ],
+      "fixtures": [
+        "[\"pack4:058\",\"north\",null]",
+        "[\"pack4:059\",\"north\",null]"
+      ],
+      "historicalRefusals": {
+        "v1214": {
+          "centers": 0,
+          "attempts": 0,
+          "refusals": {},
+          "mountedRefusals": []
+        }
+      }
+    },
+    {
+      "canonicalId": "r4:schoolhouse:desert:large:04",
+      "sourceVersion": "19b4885680c9c32b6a1855b3fac4b2232e06c4f306d73db562c99d2c36744b57",
+      "family": "76fe2d783614911dc4161e9763ff5bd917c2558a542f4c174fce31a11188da80",
+      "category": "schoolhouse",
+      "biome": "desert",
+      "size": "large",
+      "eligibleClasses": [
+        "town",
+        "city"
+      ],
+      "action": "automated-verification",
+      "dependency": "version-specific native and applicable installed evidence",
+      "inherited": {
+        "geometry": true
+      },
+      "runtimeEvidence": [
+        {
+          "state": "exception",
+          "report": "original-eight-desert-institutions-v1214-scoped-native.json.gz",
+          "digest": "4f7bcbee33e9f586edef294e7771695655cf14510b37038cba4b27b2f92769d5",
+          "currentDependencies": false,
+          "terrain": {
+            "site": "civ:surface-v1:1467945716:3:-1",
+            "seed": 1467945716,
+            "generator": "mythwrought-world-ascension-v120",
+            "biome": "desert",
+            "classification": "city"
+          },
+          "attempts": 0
+        }
+      ],
+      "producer": {
+        "path": "src/building-pool/master-builder/session7-schools.mjs",
+        "blob": "52e95f8abfdb9743a98e4818cdd71c469704ab6b",
+        "export": "getMasterBuilderSession7Schools"
+      },
+      "dimensions": [
+        99,
+        22,
+        77
+      ],
+      "authoredCellRecords": 14330,
+      "authoredFoundationColumns": 3631,
+      "owners": [
+        [
+          "live",
+          14242
+        ],
+        [
+          "pack4",
+          88
+        ]
+      ],
+      "materials": [
+        [
+          "live:stone",
+          6461
+        ],
+        [
+          "live:wood",
+          7781
+        ],
+        [
+          "pack4:030",
+          86
+        ],
+        [
+          "pack4:058",
+          1
+        ],
+        [
+          "pack4:059",
+          1
+        ]
+      ],
+      "anchors": {
+        "spaces": 8,
+        "navigation": 3063,
+        "features": 2,
+        "openings": 90,
+        "dependencies": 3
+      },
+      "entrances": [
+        [
+          "entrance",
+          "north",
+          null
+        ],
+        [
+          "door",
+          "east",
+          null
+        ],
+        [
+          "door",
+          "east",
+          null
+        ],
+        [
+          "door",
+          "north",
+          null
+        ]
+      ],
+      "fixtures": [
+        "[\"pack4:058\",\"north\",null]",
+        "[\"pack4:059\",\"north\",null]"
+      ],
+      "historicalRefusals": {
+        "v1214": {
+          "centers": 0,
+          "attempts": 0,
+          "refusals": {},
+          "mountedRefusals": []
+        }
+      }
+    },
+    {
+      "canonicalId": "r4:schoolhouse:desert:medium:02",
+      "sourceVersion": "12bb9525eff083b537f219cbc92bcce9f1a4dbdc4203da03c5e49ef0b63832a5",
+      "family": "1ec4e947e25c9908780ff4a571774e8181ccb033fbc37a649e67cd993c100232",
+      "category": "schoolhouse",
+      "biome": "desert",
+      "size": "medium",
+      "eligibleClasses": [
+        "village",
+        "town",
+        "city"
+      ],
+      "action": "automated-verification",
+      "dependency": "version-specific native and applicable installed evidence",
+      "inherited": {
+        "geometry": true
+      },
+      "runtimeEvidence": [
+        {
+          "state": "exception",
+          "report": "original-eight-desert-institutions-v1214-scoped-native.json.gz",
+          "digest": "4f7bcbee33e9f586edef294e7771695655cf14510b37038cba4b27b2f92769d5",
+          "currentDependencies": false,
+          "terrain": {
+            "site": "civ:surface-v1:1467945716:3:-1",
+            "seed": 1467945716,
+            "generator": "mythwrought-world-ascension-v120",
+            "biome": "desert",
+            "classification": "city"
+          },
+          "attempts": 0
+        }
+      ],
+      "producer": {
+        "path": "src/building-pool/master-builder/session19-wave5-aperture-repairs.mjs",
+        "blob": "beb140ad65181a690e0c9a78f64f13cdf88a8c60",
+        "export": "getMasterWave5ApertureRepairs"
+      },
+      "dimensions": [
+        70,
+        19,
+        72
+      ],
+      "authoredCellRecords": 13728,
+      "authoredFoundationColumns": 3786,
+      "owners": [
+        [
+          "live",
+          13671
+        ],
+        [
+          "pack4",
+          57
+        ]
+      ],
+      "materials": [
+        [
+          "live:stone",
+          5730
+        ],
+        [
+          "live:wood",
+          7941
+        ],
+        [
+          "pack4:030",
+          55
+        ],
+        [
+          "pack4:058",
+          1
+        ],
+        [
+          "pack4:059",
+          1
+        ]
+      ],
+      "anchors": {
+        "spaces": 7,
+        "navigation": 3419,
+        "features": 2,
+        "openings": 57,
+        "dependencies": 3
+      },
+      "entrances": [
+        [
+          "entrance",
+          "north",
+          null
+        ],
+        [
+          "door",
+          "east",
+          null
+        ]
+      ],
+      "fixtures": [
+        "[\"pack4:058\",\"north\",null]",
+        "[\"pack4:059\",\"north\",null]"
+      ],
+      "historicalRefusals": {
+        "v1214": {
+          "centers": 0,
+          "attempts": 0,
+          "refusals": {},
+          "mountedRefusals": []
+        },
+        "v1263": {
+          "centers": 15,
+          "attempts": 13724,
+          "refusals": {
+            "surface-rise": 2165,
+            "foundation-depth": 2645,
+            "plot-surface": 8914
+          },
+          "mountedRefusals": []
+        }
+      }
+    },
+    {
+      "canonicalId": "r4:schoolhouse:desert:medium:03",
+      "sourceVersion": "45eaef7dccaab126a41b3917c6325daa8c7a99a0879a99860bddd36c5f25e99d",
+      "family": "e0c79d1e7618eed3859da4e7616f2414723a4803f887bd4b2ab00941064c7486",
+      "category": "schoolhouse",
+      "biome": "desert",
+      "size": "medium",
+      "eligibleClasses": [
+        "village",
+        "town",
+        "city"
+      ],
+      "action": "automated-verification",
+      "dependency": "version-specific native and applicable installed evidence",
+      "inherited": {
+        "geometry": true
+      },
+      "runtimeEvidence": [
+        {
+          "state": "exception",
+          "report": "original-eight-desert-institutions-v1214-scoped-native.json.gz",
+          "digest": "4f7bcbee33e9f586edef294e7771695655cf14510b37038cba4b27b2f92769d5",
+          "currentDependencies": false,
+          "terrain": {
+            "site": "civ:surface-v1:1467945716:3:-1",
+            "seed": 1467945716,
+            "generator": "mythwrought-world-ascension-v120",
+            "biome": "desert",
+            "classification": "city"
+          },
+          "attempts": 0
+        }
+      ],
+      "producer": {
+        "path": "src/building-pool/roadmap-d/d1-original-institutions-wave9.mjs",
+        "blob": "e9147808fa5c1ece8859f4cbd309ef9cd8f4edd4",
+        "export": "ROADMAP_D_WAVE9_BUILDINGS"
+      },
+      "dimensions": [
+        89,
+        21,
+        85
+      ],
+      "authoredCellRecords": 21497,
+      "authoredFoundationColumns": 6310,
+      "owners": [
+        [
+          "live",
+          21435
+        ],
+        [
+          "pack4",
+          62
+        ]
+      ],
+      "materials": [
+        [
+          "live:stone",
+          8360
+        ],
+        [
+          "live:wood",
+          13075
+        ],
+        [
+          "pack4:030",
+          60
+        ],
+        [
+          "pack4:058",
+          1
+        ],
+        [
+          "pack4:059",
+          1
+        ]
+      ],
+      "anchors": {
+        "spaces": 7,
+        "navigation": 5893,
+        "features": 2,
+        "openings": 63,
+        "dependencies": 3
+      },
+      "entrances": [
+        [
+          "entrance",
+          "north",
+          null
+        ],
+        [
+          "door",
+          "east",
+          null
+        ],
+        [
+          "door",
+          "east",
+          null
+        ]
+      ],
+      "fixtures": [
+        "[\"pack4:058\",\"north\",null]",
+        "[\"pack4:059\",\"north\",null]"
+      ],
+      "historicalRefusals": {
+        "v1214": {
+          "centers": 0,
+          "attempts": 0,
+          "refusals": {},
+          "mountedRefusals": []
+        },
+        "v1263": {
+          "centers": 1,
+          "attempts": 1156,
+          "refusals": {
+            "foundation-depth": 20,
+            "plot-surface": 1136
+          },
+          "mountedRefusals": []
+        }
+      }
+    },
+    {
+      "canonicalId": "r4:schoolhouse:desert:medium:04",
+      "sourceVersion": "bed019d52a690a5f62818b8b4ca8d336e80fe6f76184a1048b2705de99d7cb00",
+      "family": "e0c79d1e7618eed3859da4e7616f2414723a4803f887bd4b2ab00941064c7486",
+      "category": "schoolhouse",
+      "biome": "desert",
+      "size": "medium",
+      "eligibleClasses": [
+        "village",
+        "town",
+        "city"
+      ],
+      "action": "automated-verification",
+      "dependency": "version-specific native and applicable installed evidence",
+      "inherited": {
+        "geometry": true
+      },
+      "runtimeEvidence": [
+        {
+          "state": "exception",
+          "report": "original-eight-desert-institutions-v1214-scoped-native.json.gz",
+          "digest": "4f7bcbee33e9f586edef294e7771695655cf14510b37038cba4b27b2f92769d5",
+          "currentDependencies": false,
+          "terrain": {
+            "site": "civ:surface-v1:1467945716:3:-1",
+            "seed": 1467945716,
+            "generator": "mythwrought-world-ascension-v120",
+            "biome": "desert",
+            "classification": "city"
+          },
+          "attempts": 0
+        }
+      ],
+      "producer": {
+        "path": "src/building-pool/master-builder/session35-wave13-aperture-repairs.mjs",
+        "blob": "1099d9e576a4fded9567d698d7c9ee20274ec850",
+        "export": "getMasterWave13ApertureRepairs"
+      },
+      "dimensions": [
+        96,
+        22,
+        97
+      ],
+      "authoredCellRecords": 27227,
+      "authoredFoundationColumns": 8117,
+      "owners": [
+        [
+          "live",
+          27158
+        ],
+        [
+          "pack4",
+          69
+        ]
+      ],
+      "materials": [
+        [
+          "live:stone",
+          10397
+        ],
+        [
+          "live:wood",
+          16761
+        ],
+        [
+          "pack4:030",
+          67
+        ],
+        [
+          "pack4:058",
+          1
+        ],
+        [
+          "pack4:059",
+          1
+        ]
+      ],
+      "anchors": {
+        "spaces": 8,
+        "navigation": 7654,
+        "features": 2,
+        "openings": 70,
+        "dependencies": 3
+      },
+      "entrances": [
+        [
+          "entrance",
+          "north",
+          null
+        ],
+        [
+          "door",
+          "east",
+          null
+        ],
+        [
+          "door",
+          "east",
+          null
+        ]
+      ],
+      "fixtures": [
+        "[\"pack4:058\",\"north\",null]",
+        "[\"pack4:059\",\"north\",null]"
+      ],
+      "historicalRefusals": {
+        "v1214": {
+          "centers": 0,
+          "attempts": 0,
+          "refusals": {},
+          "mountedRefusals": []
+        },
+        "v1263": {
+          "centers": 0,
+          "attempts": 0,
+          "refusals": {},
+          "mountedRefusals": []
+        }
+      }
+    }
+  ],
+  "nextRun": {
+    "candidate": "r4:schoolhouse:desert:medium:02",
+    "priorEvidenceSite": "civ:surface-v1:1417612859:0:-4",
+    "reason": "Smallest rectangular footprint and fewest authored cells. Its first City refusals were terrain only. This independent signed City was not screened for the same version.",
+    "command": "node tools/civilization/audit-original-city-service-terrain.mjs /workspace/scratch/mythwrought-frozen-builder /workspace/scratch/mythwrought-business-1308/desert-schoolhouse/independent-medium-02.json 1417612859 mythwrought-world-ascension-v120 0,-4 --prior-approach-refusals=/workspace/scratch/mythwrought-business-1308/desert-schoolhouse/independent-city-before.json --wide-city-survey --school-courses --geometry-directory=/workspace/scratch/mythwrought-business-1308/desert-schoolhouse/geometry r4:schoolhouse:desert:medium:02",
+    "schedule": "Execute once the Forest browser is no longer consuming the current four-core host quota."
+  },
+  "evidenceReconciliationMilliseconds": 278,
+  "reconciliationPythonCpuMilliseconds": 83
+}

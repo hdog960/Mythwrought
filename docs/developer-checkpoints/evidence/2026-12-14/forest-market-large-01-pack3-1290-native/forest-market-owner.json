@@ -1,0 +1,99 @@
+{
+  "scope": "Actual stock composition of the exact original Pack 3 overlay in isolation from receiver terrain",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "source": {
+    "id": "r2:market-square:enchanted-forest:large:01",
+    "version": "773ea5a02a824d3b40d54767d4c30efdd859be8318b16368edda03c5a8edb620",
+    "payload": "773ea5a02a824d3b40d54767d4c30efdd859be8318b16368edda03c5a8edb620",
+    "blob": "e5f75fd786be8ee386c6e17b473a5cdf52575af4",
+    "cells": 251
+  },
+  "refused": {
+    "origin": [
+      0,
+      4,
+      0
+    ],
+    "reason": "Pack 3 physical chunk GPU budget exceeded",
+    "section": "0,1,0",
+    "atomic": true
+  },
+  "originalNorthOrigin": [
+    5,
+    4,
+    3
+  ],
+  "coldBuffersMatch": true,
+  "snapshotSha256": "7feb90db5bf663b5dc3a04155fc1d0fe966e330081f944f9e0c5b98b1353c14a",
+  "peaks": {
+    "raw": 20580,
+    "inputs": 20580,
+    "vertices": 9240,
+    "bytes": 332640
+  },
+  "sections": [
+    {
+      "key": "0,0,0",
+      "raw": 12600,
+      "inputs": 12600,
+      "vertices": 8400,
+      "bytes": 327600,
+      "vertexSha256": "b702aa9ece8db05e211662a908ebabbe1e9f963584dfca67481ba74d4d04813f",
+      "indexSha256": "a2377c039185312a9db01b7198eaa2faca4f8bf4c6afe46eff4dfc073c223519"
+    },
+    {
+      "key": "0,1,0",
+      "raw": 18900,
+      "inputs": 18900,
+      "vertices": 4500,
+      "bytes": 199800,
+      "vertexSha256": "63578942c5e77e6629686ba810b98ad0a87236a1621650fb707d3bebbe98c3f5",
+      "indexSha256": "08de68e5c10395f1ecf51fdbce9f9332238f95ec88485b2bc8e295b9a017717f"
+    },
+    {
+      "key": "1,0,0",
+      "raw": 9240,
+      "inputs": 9240,
+      "vertices": 9240,
+      "bytes": 332640,
+      "vertexSha256": "6a4c5d1bf8d651869cc89d6c32eb23f4c69df6f6a87670131633d910e886a851"
+    },
+    {
+      "key": "1,1,0",
+      "raw": 20580,
+      "inputs": 20580,
+      "vertices": 4900,
+      "bytes": 217560,
+      "vertexSha256": "fa87b637b7afae137f8a6829e2137885058d71e4be461ac7f5bceb94b27469fd",
+      "indexSha256": "a88d7bab92c7d822e75ad3bd77d58d27861ca3908ee2c0e07b89e77bdca7cd1f"
+    },
+    {
+      "key": "1,2,0",
+      "raw": 12600,
+      "inputs": 12600,
+      "vertices": 8400,
+      "bytes": 327600,
+      "vertexSha256": "2ccaee6c275c58a9f68505fab6c1634fd3a61a76ced817f3438c481a8b5f2029",
+      "indexSha256": "a2377c039185312a9db01b7198eaa2faca4f8bf4c6afe46eff4dfc073c223519"
+    },
+    {
+      "key": "2,0,0",
+      "raw": 12600,
+      "inputs": 12600,
+      "vertices": 8400,
+      "bytes": 327600,
+      "vertexSha256": "1b6daeddad795e506b8cc899c2d7726c95079104c2f1e9b85ca3170a42cc68f6",
+      "indexSha256": "a2377c039185312a9db01b7198eaa2faca4f8bf4c6afe46eff4dfc073c223519"
+    },
+    {
+      "key": "2,1,0",
+      "raw": 18900,
+      "inputs": 18900,
+      "vertices": 4500,
+      "bytes": 199800,
+      "vertexSha256": "8f1fb0c3f50c2065834322f11425ab56bff0172986add9dcf6dd39d79bbc5def",
+      "indexSha256": "08de68e5c10395f1ecf51fdbce9f9332238f95ec88485b2bc8e295b9a017717f"
+    }
+  ]
+}

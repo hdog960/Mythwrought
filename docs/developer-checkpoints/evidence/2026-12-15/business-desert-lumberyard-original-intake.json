@@ -1,0 +1,1060 @@
+{
+  "receivingHead": "9c4c24bd0c7fe0a295a060722d0487bff10f9ec5",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "censusSha256": "465195d7e941df2568b04f7abc9cec391cdfc3ce2a31ca68eb1e383971da909d",
+  "approvalsSha256": "5ddb38b2df9589378c115b3723617ec72a77c350dd027fd71b14dfbcbed83fd2",
+  "approvedServiceGzipSha256": "6e29bad2cff34238c5de48db59cabb1a9b08f0fa451b6e5dd0f4445c53402fbe",
+  "approvedControl": {
+    "contract": {
+      "canonicalId": "r3:lumberyard:desert:small:1",
+      "sourceVersion": "51ea72d02a87ddbd20e283b8602f95780c22e606c22c2249f1e211e0c24877c6",
+      "turns": 0,
+      "extents": {
+        "x": 26,
+        "z": 22
+      },
+      "key": "desert-lumberyard",
+      "building": "Desert Lumberyard",
+      "displayName": "Lumberyard Worker",
+      "occupation": "lumber-worker",
+      "stockPolicyRevision": "adventure:ad6:desert-lumberyard-workday-v1",
+      "floor": {
+        "asset": "pack1:007",
+        "variant": "lower"
+      },
+      "publicShift": 0,
+      "publicCell": [
+        9,
+        1.5,
+        11
+      ],
+      "route": [
+        [
+          12,
+          1.5,
+          10
+        ],
+        [
+          11,
+          1.5,
+          10
+        ],
+        [
+          10,
+          1.5,
+          10
+        ],
+        [
+          9,
+          1.5,
+          10
+        ],
+        [
+          8,
+          1.5,
+          10
+        ],
+        [
+          8,
+          1.5,
+          11
+        ]
+      ],
+      "fixtures": [
+        {
+          "at": [
+            6,
+            2,
+            6
+          ],
+          "pack2": true,
+          "numericId": 59,
+          "orientation": 0
+        },
+        {
+          "at": [
+            19,
+            2,
+            6
+          ],
+          "block": 4
+        },
+        {
+          "at": [
+            19,
+            2,
+            15
+          ],
+          "numericId": 15,
+          "orientation": 0,
+          "variant": "lower"
+        }
+      ],
+      "intents": {
+        "travel": [
+          "carry-wood-to-shade",
+          "return-to-yard-court"
+        ],
+        "rest": [
+          "sort-sawn-stock",
+          "collect-yard-stock"
+        ]
+      }
+    },
+    "delivery": {
+      "canonicalId": "r3:lumberyard:desert:small:1",
+      "itemId": "artifice:material:splitwood-slat",
+      "capacity": 8
+    },
+    "admissionClasses": [
+      "town"
+    ]
+  },
+  "archiveReads": 3,
+  "cachedApprovedTransfers": 1,
+  "bodyFitMode": "Exact local source shapes, zero world, terrain, placement or installed tests",
+  "geometryWorldsOpened": 0,
+  "browserStarts": 0,
+  "results": [
+    {
+      "id": "r3:lumberyard:desert:small:1",
+      "sourceVersion": "51ea72d02a87ddbd20e283b8602f95780c22e606c22c2249f1e211e0c24877c6",
+      "sourceBlob": "e803474c0809276201350ed308dd7e3fd5a4f3d3",
+      "contract": {
+        "dimensions": [
+          26,
+          17,
+          22
+        ],
+        "foundations": 572,
+        "entrances": [
+          {
+            "at": [
+              12,
+              2,
+              21
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "legalTurns": [
+          0
+        ],
+        "foundationDepth": 4,
+        "foundationCells": 2288
+      },
+      "nativeMaterials": {
+        "builtin:stone": 572,
+        "pack1:007": 282,
+        "biome130:006": 390,
+        "pack1:002": 450,
+        "pack1:010": 28,
+        "pack2:015": 18,
+        "pack2:013": 18,
+        "builtin:wood": 48
+      },
+      "moduleCount": 9,
+      "features": [
+        {
+          "name": "pergola-columns",
+          "position": [
+            3,
+            3,
+            3
+          ],
+          "assetRef": "pack1:010",
+          "unresolvedDependency": null
+        },
+        {
+          "name": "sawn-planks-under-shade",
+          "position": [
+            6,
+            2,
+            6
+          ],
+          "assetRef": "pack2:013",
+          "unresolvedDependency": null
+        },
+        {
+          "name": "outdoor-timber-drying",
+          "position": [
+            19,
+            2,
+            6
+          ],
+          "assetRef": "builtin:wood",
+          "unresolvedDependency": null
+        },
+        {
+          "name": "stone-pallets",
+          "position": [
+            19,
+            2,
+            15
+          ],
+          "assetRef": "pack1:007",
+          "unresolvedDependency": null
+        },
+        {
+          "name": "dust-shading-behavior",
+          "position": [
+            8,
+            9,
+            8
+          ],
+          "assetRef": null,
+          "unresolvedDependency": "Dynamic weather and cooling unavailable"
+        }
+      ],
+      "received": 1806
+    },
+    {
+      "id": "r3:lumberyard:desert:small:2",
+      "sourceVersion": "d81b5c9a840d1cd474ff33c9908339f6c6fab2eb694487e65d8b90c45cf0b5d2",
+      "sourceBlob": "d295eeac83fcee7fd215326f27d40974a6330fe4",
+      "contract": {
+        "dimensions": [
+          27,
+          26,
+          26
+        ],
+        "foundations": 437,
+        "entrances": [
+          {
+            "at": [
+              12,
+              2,
+              25
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "legalTurns": [
+          0
+        ],
+        "foundationDepth": 4,
+        "foundationCells": 1748
+      },
+      "nativeMaterials": {
+        "builtin:stone": 437,
+        "pack1:007": 533,
+        "pack1:002": 580,
+        "pack3:025": 60,
+        "pack1:010": 118,
+        "pack2:015": 12,
+        "builtin:wood": 32,
+        "pack4:057": 36
+      },
+      "moduleCount": 12,
+      "features": [
+        {
+          "name": "source-west-process-zone",
+          "position": [
+            8,
+            2,
+            12
+          ],
+          "assetRef": "builtin:wood",
+          "unresolvedDependency": null
+        },
+        {
+          "name": "source-east-warehouse",
+          "position": [
+            21,
+            2,
+            20
+          ],
+          "assetRef": "pack4:057",
+          "unresolvedDependency": null
+        },
+        {
+          "name": "uneven-loading-zone",
+          "position": [
+            12,
+            2,
+            22
+          ],
+          "assetRef": "pack1:007",
+          "unresolvedDependency": null
+        },
+        {
+          "name": "stone-roof-bearing",
+          "position": [
+            3,
+            2,
+            12
+          ],
+          "assetRef": "pack1:010",
+          "unresolvedDependency": null
+        },
+        {
+          "name": "unbuilt-working-machinery",
+          "position": [
+            25,
+            3,
+            22
+          ],
+          "assetRef": null,
+          "unresolvedDependency": "biome130:006 building materials still lack approved per-cell shape/rotation; camel carts and timber drying are nonfunctional"
+        }
+      ],
+      "received": 1808,
+      "porch": {
+        "feetOffset": 1.5,
+        "floor": {
+          "asset": "pack1:007",
+          "variant": "lower"
+        },
+        "sourceOpening": {
+          "id": "two-wide-south-loading-door",
+          "facing": "south",
+          "x": 12,
+          "y": 2,
+          "z": 25,
+          "width": 2,
+          "height": 3
+        },
+        "originalReservations": [
+          {
+            "x": 12,
+            "y": 2,
+            "z": 0,
+            "width": 2,
+            "height": 3,
+            "depth": 26
+          },
+          {
+            "x": 8,
+            "y": 2,
+            "z": 12,
+            "width": 6,
+            "height": 3,
+            "depth": 2
+          },
+          {
+            "x": 12,
+            "y": 2,
+            "z": 20,
+            "width": 11,
+            "height": 3,
+            "depth": 2
+          }
+        ],
+        "entryLanes": [
+          [
+            12,
+            1.5,
+            25
+          ],
+          [
+            13,
+            1.5,
+            25
+          ]
+        ],
+        "roadHandoff": "Check outside south at z=26 and both approach lanes on signed real terrain",
+        "nodes": {
+          "entry": [
+            12,
+            1.5,
+            25
+          ],
+          "center": [
+            12,
+            1.5,
+            10
+          ],
+          "west": [
+            8,
+            1.5,
+            12
+          ],
+          "east": [
+            21,
+            1.5,
+            20
+          ]
+        },
+        "paths": [
+          [
+            [
+              12,
+              1.5,
+              25
+            ],
+            [
+              12,
+              1.5,
+              24
+            ],
+            [
+              12,
+              1.5,
+              23
+            ],
+            [
+              12,
+              1.5,
+              22
+            ],
+            [
+              12,
+              1.5,
+              21
+            ],
+            [
+              12,
+              1.5,
+              20
+            ],
+            [
+              12,
+              1.5,
+              19
+            ],
+            [
+              12,
+              1.5,
+              18
+            ],
+            [
+              12,
+              1.5,
+              17
+            ],
+            [
+              12,
+              1.5,
+              16
+            ],
+            [
+              12,
+              1.5,
+              15
+            ],
+            [
+              12,
+              1.5,
+              14
+            ],
+            [
+              12,
+              1.5,
+              13
+            ],
+            [
+              12,
+              1.5,
+              12
+            ],
+            [
+              12,
+              1.5,
+              11
+            ],
+            [
+              12,
+              1.5,
+              10
+            ]
+          ],
+          [
+            [
+              12,
+              1.5,
+              10
+            ],
+            [
+              12,
+              1.5,
+              11
+            ],
+            [
+              12,
+              1.5,
+              12
+            ],
+            [
+              11,
+              1.5,
+              12
+            ],
+            [
+              10,
+              1.5,
+              12
+            ],
+            [
+              9,
+              1.5,
+              12
+            ],
+            [
+              8,
+              1.5,
+              12
+            ]
+          ],
+          [
+            [
+              12,
+              1.5,
+              10
+            ],
+            [
+              12,
+              1.5,
+              11
+            ],
+            [
+              12,
+              1.5,
+              12
+            ],
+            [
+              12,
+              1.5,
+              13
+            ],
+            [
+              12,
+              1.5,
+              14
+            ],
+            [
+              12,
+              1.5,
+              15
+            ],
+            [
+              12,
+              1.5,
+              16
+            ],
+            [
+              12,
+              1.5,
+              17
+            ],
+            [
+              12,
+              1.5,
+              18
+            ],
+            [
+              12,
+              1.5,
+              19
+            ],
+            [
+              12,
+              1.5,
+              20
+            ],
+            [
+              13,
+              1.5,
+              20
+            ],
+            [
+              14,
+              1.5,
+              20
+            ],
+            [
+              15,
+              1.5,
+              20
+            ],
+            [
+              16,
+              1.5,
+              20
+            ],
+            [
+              17,
+              1.5,
+              20
+            ],
+            [
+              18,
+              1.5,
+              20
+            ],
+            [
+              19,
+              1.5,
+              20
+            ],
+            [
+              20,
+              1.5,
+              20
+            ],
+            [
+              21,
+              1.5,
+              20
+            ]
+          ]
+        ],
+        "provisionalPublicCell": [
+          9,
+          1.5,
+          13
+        ],
+        "cargo": [
+          {
+            "role": "sun-bleached-plank-bundles",
+            "authoredCount": 32,
+            "asset": "builtin:wood",
+            "firstCell": [
+              3,
+              2,
+              5
+            ],
+            "nearestToWorkday": [
+              6,
+              2,
+              8
+            ]
+          },
+          {
+            "role": "caravan-woven-crates",
+            "authoredCount": 36,
+            "asset": "pack4:057",
+            "firstCell": [
+              21,
+              2,
+              11
+            ],
+            "nearestToWorkday": [
+              21,
+              2,
+              14
+            ]
+          },
+          {
+            "role": "sandstone-loading-ramp",
+            "authoredCount": 8,
+            "asset": "pack1:007",
+            "firstCell": [
+              18,
+              2,
+              23
+            ],
+            "nearestToWorkday": [
+              21,
+              2,
+              23
+            ]
+          }
+        ],
+        "player": {
+          "radius": 0.28,
+          "height": 1.78
+        },
+        "worker": {
+          "radius": 0.29,
+          "height": 1.68,
+          "collision": "aabb"
+        },
+        "quarterCellSamples": 200
+      },
+      "sectionSample": [
+        {
+          "origin": [
+            0,
+            17,
+            0
+          ],
+          "manualRefusal": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 1,0,0",
+          "pass": false
+        },
+        {
+          "origin": [
+            0,
+            17,
+            4
+          ],
+          "manualRefusal": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 1,1,0",
+          "pass": false
+        },
+        {
+          "origin": [
+            0,
+            17,
+            8
+          ],
+          "manualRefusal": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 1,1,0",
+          "pass": false
+        },
+        {
+          "origin": [
+            0,
+            17,
+            12
+          ],
+          "manualRefusal": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 1,1,0",
+          "pass": false
+        },
+        {
+          "origin": [
+            4,
+            17,
+            0
+          ],
+          "manualRefusal": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 1,0,0",
+          "pass": false
+        },
+        {
+          "origin": [
+            4,
+            17,
+            4
+          ],
+          "manualRefusal": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 1,1,0",
+          "pass": false
+        },
+        {
+          "origin": [
+            4,
+            17,
+            8
+          ],
+          "manualRefusal": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 1,1,0",
+          "pass": false
+        },
+        {
+          "origin": [
+            4,
+            17,
+            12
+          ],
+          "manualRefusal": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 1,1,0",
+          "pass": false
+        },
+        {
+          "origin": [
+            8,
+            17,
+            0
+          ],
+          "manualRefusal": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 1,0,0",
+          "pass": false
+        },
+        {
+          "origin": [
+            8,
+            17,
+            4
+          ],
+          "manualRefusal": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 1,1,0",
+          "pass": false
+        },
+        {
+          "origin": [
+            8,
+            17,
+            8
+          ],
+          "manualRefusal": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 1,1,0",
+          "pass": false
+        },
+        {
+          "origin": [
+            8,
+            17,
+            12
+          ],
+          "manualRefusal": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 1,1,0",
+          "pass": false
+        },
+        {
+          "origin": [
+            12,
+            17,
+            0
+          ],
+          "manualRefusal": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 2,0,0",
+          "pass": false
+        },
+        {
+          "origin": [
+            12,
+            17,
+            4
+          ],
+          "manualRefusal": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 2,1,1",
+          "pass": false
+        },
+        {
+          "origin": [
+            12,
+            17,
+            8
+          ],
+          "manualRefusal": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 2,1,0",
+          "pass": false
+        },
+        {
+          "origin": [
+            12,
+            17,
+            12
+          ],
+          "manualRefusal": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 2,1,0",
+          "pass": false
+        }
+      ],
+      "ownerCounts": {
+        "manual14": 1267,
+        "pack3": 60
+      }
+    },
+    {
+      "id": "r3:lumberyard:desert:small:4",
+      "sourceVersion": "759d0d1f8b98a1e8ab17923785accdafffd4971d2aad53e8b78850ca28a9be38",
+      "sourceBlob": "77159e45fdcaab84cb40f5e7ffb63395b800be7d",
+      "contract": {
+        "dimensions": [
+          32,
+          40,
+          34
+        ],
+        "foundations": 787,
+        "entrances": [
+          {
+            "at": [
+              14,
+              2,
+              33
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "legalTurns": [
+          0
+        ],
+        "foundationDepth": 4,
+        "foundationCells": 3148
+      },
+      "nativeMaterials": {
+        "builtin:stone": 787,
+        "pack1:007": 787,
+        "pack5:080": 1567,
+        "pack3:025": 288,
+        "pack1:010": 261,
+        "pack2:015": 65,
+        "pack4:057": 24,
+        "pack4:056": 27
+      },
+      "moduleCount": 14,
+      "features": [
+        {
+          "name": "source-west-process-zone",
+          "position": [
+            6,
+            2,
+            11
+          ],
+          "assetRef": "pack4:057",
+          "unresolvedDependency": null
+        },
+        {
+          "name": "source-east-warehouse",
+          "position": [
+            27,
+            2,
+            25
+          ],
+          "assetRef": "pack4:056",
+          "unresolvedDependency": null
+        },
+        {
+          "name": "uneven-loading-zone",
+          "position": [
+            14,
+            2,
+            30
+          ],
+          "assetRef": "pack1:007",
+          "unresolvedDependency": null
+        },
+        {
+          "name": "stone-roof-bearing",
+          "position": [
+            3,
+            2,
+            6
+          ],
+          "assetRef": "pack1:010",
+          "unresolvedDependency": null
+        },
+        {
+          "name": "unbuilt-working-machinery",
+          "position": [
+            30,
+            3,
+            30
+          ],
+          "assetRef": null,
+          "unresolvedDependency": "Wind-quern rotation and trading remain future work"
+        }
+      ],
+      "received": 0,
+      "refusal": "Original module cell needs a verified material and orientation: pack5:080",
+      "pack5": {
+        "symbols": [
+          "pack5:080"
+        ],
+        "count": 1567,
+        "legacyWholeSeedCap": 4096,
+        "authoredVariantCells": 0,
+        "roles": {
+          "wall": 1540,
+          "source finished stock reserve": 27
+        },
+        "approvedVariants": [
+          {
+            "symbol": "pack5:080",
+            "numericId": 210,
+            "pack": 5,
+            "name": "Fired Brick Masonry"
+          }
+        ],
+        "resolverRefusal": "Pack 5 requires an explicit authored variant",
+        "firstCell": [
+          13,
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "id": "r3:lumberyard:desert:medium:4",
+      "sourceVersion": "5dc35cbe81887462046d770f04bb05e517427a40a3c7dc1a2a3dab662b38d24e",
+      "sourceBlob": "77159e45fdcaab84cb40f5e7ffb63395b800be7d",
+      "contract": {
+        "dimensions": [
+          45,
+          47,
+          40
+        ],
+        "foundations": 1318,
+        "entrances": [
+          {
+            "at": [
+              26,
+              2,
+              39
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "legalTurns": [
+          0
+        ],
+        "foundationDepth": 4,
+        "foundationCells": 5272
+      },
+      "nativeMaterials": {
+        "builtin:stone": 1318,
+        "pack1:007": 1318,
+        "pack5:080": 2340,
+        "pack3:025": 722,
+        "pack2:015": 186,
+        "pack1:010": 409,
+        "pack4:057": 27,
+        "pack4:056": 27
+      },
+      "moduleCount": 15,
+      "features": [
+        {
+          "name": "source-west-process-zone",
+          "position": [
+            13,
+            2,
+            27
+          ],
+          "assetRef": "pack4:057",
+          "unresolvedDependency": null
+        },
+        {
+          "name": "source-east-warehouse",
+          "position": [
+            39,
+            2,
+            10
+          ],
+          "assetRef": "pack4:056",
+          "unresolvedDependency": null
+        },
+        {
+          "name": "uneven-loading-zone",
+          "position": [
+            26,
+            2,
+            36
+          ],
+          "assetRef": "pack1:007",
+          "unresolvedDependency": null
+        },
+        {
+          "name": "stone-roof-bearing",
+          "position": [
+            3,
+            2,
+            20
+          ],
+          "assetRef": "pack1:010",
+          "unresolvedDependency": null
+        },
+        {
+          "name": "unbuilt-working-machinery",
+          "position": [
+            43,
+            3,
+            36
+          ],
+          "assetRef": null,
+          "unresolvedDependency": "Wind-quern rotation and trading remain future work"
+        }
+      ],
+      "received": 0,
+      "refusal": "Original module cell needs a verified material and orientation: pack5:080",
+      "pack5": {
+        "symbols": [
+          "pack5:080"
+        ],
+        "count": 2340,
+        "legacyWholeSeedCap": 4096,
+        "authoredVariantCells": 0,
+        "roles": {
+          "wall": 2313,
+          "source finished stock reserve": 27
+        },
+        "approvedVariants": [
+          {
+            "symbol": "pack5:080",
+            "numericId": 210,
+            "pack": 5,
+            "name": "Fired Brick Masonry"
+          }
+        ],
+        "resolverRefusal": "Pack 5 requires an explicit authored variant",
+        "firstCell": [
+          24,
+          2,
+          0
+        ]
+      }
+    }
+  ],
+  "elapsedMs": 1248.497471
+}

@@ -1,0 +1,373 @@
+{
+  "scope": "native exact signed v1272 lower corridor, no browser or danger replay",
+  "hit": {
+    "at": 908960000,
+    "pose": {
+      "x": 279.6064977663838,
+      "y": 8.000627558593713,
+      "z": 473.837022483255,
+      "yaw": -0.03203595800358614,
+      "pitch": -0.22
+    },
+    "outcome": {
+      "after": 92,
+      "amount": 8,
+      "before": 100
+    }
+  },
+  "light": 0.42,
+  "biomeAtHit": "snow",
+  "nearbyBiomes": [
+    "snow"
+  ],
+  "habitatAndDamageCandidates": [
+    {
+      "id": "wraith",
+      "reach": 1.55,
+      "windup": 0.48
+    },
+    {
+      "id": "frostwraith",
+      "reach": 4.6,
+      "windup": 0.83
+    }
+  ],
+  "rosterSnapshots": 29,
+  "nearbyHostileRows": 3,
+  "eightPointNearbyRows": [
+    {
+      "sequence": 99,
+      "id": "mob-kzq-g",
+      "species": "wraith",
+      "damage": 8,
+      "state": "active",
+      "origin": [
+        281.5,
+        7.999990839843713,
+        473.5
+      ],
+      "position": [
+        281.2756292965315,
+        8.402110273493173,
+        473.13805105753096
+      ],
+      "distance": 1.8535774840224304
+    },
+    {
+      "sequence": 102,
+      "id": "mob-kzq-g",
+      "species": "wraith",
+      "damage": 8,
+      "state": "idle",
+      "origin": [
+        281.5,
+        7.999990839843713,
+        473.5
+      ],
+      "position": [
+        279.706586493011,
+        8.23487200046801,
+        473.0429433909154
+      ],
+      "distance": 0.83393633848017
+    },
+    {
+      "sequence": 105,
+      "id": "mob-kzq-g",
+      "species": "wraith",
+      "damage": 8,
+      "state": "active",
+      "origin": [
+        281.5,
+        7.999990839843713,
+        473.5
+      ],
+      "position": [
+        280.1962639416934,
+        8.615192813645242,
+        475.80116757501526
+      ],
+      "distance": 2.140883120523344
+    }
+  ],
+  "groundCellsChecked": 400,
+  "candidateCells": 89,
+  "options": [
+    {
+      "side": -1,
+      "course": [
+        {
+          "x": 278,
+          "feet": 8,
+          "z": 471
+        },
+        {
+          "x": 277,
+          "feet": 8,
+          "z": 471
+        },
+        {
+          "x": 277,
+          "feet": 8,
+          "z": 472
+        },
+        {
+          "x": 277,
+          "feet": 8,
+          "z": 473
+        },
+        {
+          "x": 277,
+          "feet": 8,
+          "z": 474
+        },
+        {
+          "x": 277,
+          "feet": 8,
+          "z": 475
+        },
+        {
+          "x": 277,
+          "feet": 8,
+          "z": 476
+        },
+        {
+          "x": 277,
+          "feet": 9,
+          "z": 477
+        },
+        {
+          "x": 277,
+          "feet": 9,
+          "z": 478
+        },
+        {
+          "x": 277,
+          "feet": 9,
+          "z": 479
+        },
+        {
+          "x": 277,
+          "feet": 9,
+          "z": 480
+        },
+        {
+          "x": 278,
+          "feet": 9,
+          "z": 480
+        },
+        {
+          "x": 279,
+          "feet": 9,
+          "z": 480
+        },
+        {
+          "x": 280,
+          "feet": 9,
+          "z": 480
+        }
+      ],
+      "forward": {
+        "ok": true,
+        "frames": 189,
+        "reached": 14,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 208,
+        "reached": 14,
+        "reason": null
+      },
+      "minimumDistance": 2.1332878366501338
+    },
+    {
+      "side": 1,
+      "course": [
+        {
+          "x": 278,
+          "feet": 8,
+          "z": 471
+        },
+        {
+          "x": 279,
+          "feet": 8,
+          "z": 471
+        },
+        {
+          "x": 280,
+          "feet": 8,
+          "z": 471
+        },
+        {
+          "x": 281,
+          "feet": 8,
+          "z": 471
+        },
+        {
+          "x": 281,
+          "feet": 8,
+          "z": 472
+        },
+        {
+          "x": 281,
+          "feet": 8,
+          "z": 473
+        },
+        {
+          "x": 281,
+          "feet": 8,
+          "z": 474
+        },
+        {
+          "x": 281,
+          "feet": 8,
+          "z": 475
+        },
+        {
+          "x": 281,
+          "feet": 8,
+          "z": 476
+        },
+        {
+          "x": 281,
+          "feet": 9,
+          "z": 477
+        },
+        {
+          "x": 281,
+          "feet": 9,
+          "z": 478
+        },
+        {
+          "x": 281,
+          "feet": 9,
+          "z": 479
+        },
+        {
+          "x": 281,
+          "feet": 9,
+          "z": 480
+        },
+        {
+          "x": 280,
+          "feet": 9,
+          "z": 480
+        }
+      ],
+      "forward": {
+        "ok": true,
+        "frames": 189,
+        "reached": 14,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 208,
+        "reached": 14,
+        "reason": null
+      },
+      "minimumDistance": 1.92326151704047
+    }
+  ],
+  "worldAndPack2Unchanged": true,
+  "comparisons": [
+    {
+      "sequence": 99,
+      "name": "original",
+      "movement": {
+        "ok": true,
+        "frames": 144,
+        "reached": 6,
+        "reason": null
+      },
+      "health": 100,
+      "events": []
+    },
+    {
+      "sequence": 99,
+      "name": "western-detour",
+      "movement": {
+        "ok": true,
+        "frames": 189,
+        "reached": 14,
+        "reason": null
+      },
+      "health": 100,
+      "events": []
+    },
+    {
+      "sequence": 102,
+      "name": "original",
+      "movement": {
+        "ok": true,
+        "frames": 144,
+        "reached": 6,
+        "reason": null
+      },
+      "health": 92,
+      "events": [
+        {
+          "frame": 48,
+          "position": [
+            279.6081631456017,
+            8,
+            474.16982190394214
+          ],
+          "health": 92,
+          "amount": 8,
+          "down": false
+        }
+      ]
+    },
+    {
+      "sequence": 102,
+      "name": "western-detour",
+      "movement": {
+        "ok": true,
+        "frames": 189,
+        "reached": 14,
+        "reason": null
+      },
+      "health": 100,
+      "events": []
+    },
+    {
+      "sequence": 105,
+      "name": "original",
+      "movement": {
+        "ok": true,
+        "frames": 144,
+        "reached": 6,
+        "reason": null
+      },
+      "health": 92,
+      "events": [
+        {
+          "frame": 74,
+          "position": [
+            279.52505831683874,
+            8,
+            476.0064791777765
+          ],
+          "health": 92,
+          "amount": 8,
+          "down": false
+        }
+      ]
+    },
+    {
+      "sequence": 105,
+      "name": "western-detour",
+      "movement": {
+        "ok": true,
+        "frames": 189,
+        "reached": 14,
+        "reason": null
+      },
+      "health": 100,
+      "events": []
+    }
+  ],
+  "elapsedMs": 4704.348658
+}

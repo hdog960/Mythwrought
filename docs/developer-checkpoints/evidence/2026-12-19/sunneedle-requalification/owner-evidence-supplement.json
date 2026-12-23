@@ -1,0 +1,79 @@
+{
+  "schema": "mythwrought.owner-evidence-supplement.v1",
+  "status": "reviewed-supplement-no-catalog-row-write",
+  "reviewer": "dot-20261218-publisher-01",
+  "headReviewed": "d71cc8c833d6768296758f64c9b30f717b1470d5",
+  "originalAdmission": "6c863a75",
+  "subject": {
+    "canonicalId": "r1:greenhouse:desert:medium:001",
+    "sourceVersion": "c24c7a2ea6acf8a02daf4b4673da7fc83bdfb9654b6847e1e0a4103b118f3ce0",
+    "role": "unmanned-decorative-entry",
+    "placementContractSha256": "bb5aeede700835cc6c0a48eb624ebc119410d0f9ee94642a67ac3535c29eaf95",
+    "prefabDependenciesSha256": "1cb36c3ee36d02c875b503381d5044a6d04b26e2edb002fc171b184586b6e0bc"
+  },
+  "newScope": {
+    "site": "civ:surface-v1:2131249359:6:5",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120",
+    "classification": "town",
+    "biome": "desert",
+    "origin": [
+      4920,
+      9,
+      4094
+    ],
+    "turns": 0,
+    "baselineSha256": "9df1828309c40753f95c2af334e9e8c353062d787fb90dd0f01b9352a426a244",
+    "runtimeDependenciesSha256": "4c264bbe809d3d1284d03642f423f9f9f870e840886736a0a52d04d3772de085",
+    "placementAuthority": "ordinary",
+    "servicePath": "ordinary",
+    "placementSha256": "3992920ba3ed65b8cf34c66d4b96fe098e80d41251ce789fe8c3f4076f4ed2a1",
+    "pavingSha256": "6da20fe34445ef0a0db0d15ccb66d7967f6b32b31fae2b644f5a77ff84cf69ba"
+  },
+  "prior217Commit": "114764d48da26decde2323871aa07e69bfe95ff0",
+  "priorApprovalPacket": "2a9b4ddabda173c533b1b2935ee6bd4722042d997998952d8a3b6d079d10043a",
+  "unchangedActiveApprovalPacket": "3407777eda5a8ba3fbbd1edf8d0ee3f32d07553ab07f89506b65e7ffa26518b1",
+  "historicalPacketExcludedAsIndependentPlacement": {
+    "sha256": "fa7fde0ae99d1e4f159d42e7f807675e8573f150231ded29693b80ea8bec752c",
+    "reason": "reviewed-hardcoded-roster-not-independent-ordinary-authority"
+  },
+  "retainedValidPrestigeSiteSha256": "0d4b8d6d3f1c76241a5bfeb889a1f1d83289e9c405b606c342b2a535f8c4f6cf",
+  "acceptedFreshPhysicalReceiptSha256": "ab7e9cf5307ecc3c53470ccc94e0ac48c0edc436e18a9761cdc5cdcb257f7d6c",
+  "supplementalInstalledProof": {
+    "scope": "civ:surface-v1:2131249359:6:5",
+    "groundedStopsIncludingScopedSetup": 17,
+    "normalSettingsSave": true,
+    "independentlyStoppedOriginCold": true,
+    "naturalDiscoveryClaimed": false
+  },
+  "verification": {
+    "fromOriginal217": "ready-for-owner-write",
+    "oldReviewedPhysicalExcluded": true,
+    "duplicateUniqueScopes": 1,
+    "wrongScopeRejected": true,
+    "activeReplayDelta": 0
+  },
+  "counts": {
+    "packedBefore": 218,
+    "packedAfter": 218,
+    "verifiedBefore": 217,
+    "verifiedAfter": 218,
+    "strictSettlementsBefore": 22,
+    "strictSettlementsAfter": 22
+  },
+  "historicScope": {
+    "Switchback": "Creator-approved as tested within development; not an ordinary-placement precedent or strict settlement."
+  },
+  "artifacts": {
+    "coppermarket-physical-site-receipt.json": "ab7e9cf5307ecc3c53470ccc94e0ac48c0edc436e18a9761cdc5cdcb257f7d6c",
+    "installed-cold.json": "681abe341dbeed3a3e4f288f74e95d70e79a7fe8b50e96a6fa0fd6bf90206d34",
+    "installed-proof-index.json": "80f0808e6b856a0846ec17a93c81baaa4499cd2344e19de2d6ba5230eefb89f3",
+    "installed-warm.json": "a88d540abd616c606b2920c56b23263110c6dc58937680c7c61469b73de98fc7",
+    "native-capture.json.gz": "52544801100c96ed4ff98b9f7dfcfe6c57bd21dde78b56dda311016d7ed1987f",
+    "native-course.json": "87c3c780af8fc545faedf6e0f02b72222408bd9b4ef13f9428b77b55954700bc",
+    "native-execution-provenance.json": "eafe36c894cb005140f985163213210e07125f71366142f28d30a7230e9d1766",
+    "native-summary.json.gz": "a79a4e16b0179dc51f6a8222cb5a68454fe700a08f1a4d5d523f6c6e0e651459",
+    "reassessment-transcript.json": "d270140682d653d95d75d0a1b3acef65080af8ef7c4db83a1ce51eda8f168a3a",
+    "verify-reassessment.mjs": "bc5b887b3671e26f393707f8a2a0b9984ff17312074ac63f3d4e1917cd8fde77"
+  }
+}

@@ -10,7 +10,7 @@ const faces = [
 
 const palette = hex => [0, 2, 4].map(offset => parseInt(hex.slice(offset, offset + 2), 16) / 255);
 
-function model(build) {
+export function model(build) {
   const data = [];
   const box = (x, y, z, w, h, d, tint, joint = 0, tilt = 0, taper = 1) => {
     const color = palette(tint);

@@ -1,0 +1,42 @@
+{
+  "source": "72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954",
+  "generator": "mythwrought-world-ascension-v120",
+  "site": "civ:surface-v1:167826651:9:8",
+  "name": "Screeledge Switchback Stone Baths",
+  "nativeBinding": {
+    "path": "scoped-owner-original-intrinsic.json.gz",
+    "sha256": "f65ffd204ef524eabd45a3771bc8609632b33f02a128292115d4070c39313e39",
+    "uncompressedSha256": "ae7f66af355482d5a9cde0a9991596503db849a3ad87ab5c7a3c6ec8c8b785fc"
+  },
+  "nativeStagePair": "native-stage-pair.json.gz",
+  "testedWorkplace": {
+    "stonePublicCell": [
+      7369,
+      19,
+      6488
+    ],
+    "originalChangeBench": [
+      7361,
+      19,
+      6478
+    ],
+    "groundedRoutePositions": 16,
+    "mountedSourceAccepted": true,
+    "missingBenchRefused": true,
+    "intactSeparateRequirements": [
+      "barn-worker",
+      "animal-shelter",
+      "minimum-eight-residents"
+    ],
+    "removedBenchReinstates": "bathhouse-or-paid-lodging"
+  },
+  "productionCatalogTests": {
+    "command": "node --test tests/civ-production-building-catalog.test.mjs",
+    "passed": 2
+  },
+  "scopedNativeCommand": "node tools/civilization/qualify-original-building-families.mjs BUILDER NEW_JSON --selected-hearth-services --sources=r1:bathhouse:mountain:small:001 --transfers=assets/civilization/seed180-mountain",
+  "runWithPrivateCandidate": "node tools/civilization/audit-ordinary-village-cohort.mjs NEW_JSON mountain 1 0 --regional-candidate --count=8 --seed=167826651 --region=9,8 --generator=mythwrought-world-ascension-v120 --builder=BUILDER --bath-evidence=NEW_JSON_FROM_THE_INTRINSIC_TOOL",
+  "originalProductionApprovalsSha256": "2a276c61293481471b6b5aa9b9b2d96ee7a4964a31f1081b6cf2f0e2509c2efe",
+  "installedServiceQualified": false,
+  "productionApproved": false
+}

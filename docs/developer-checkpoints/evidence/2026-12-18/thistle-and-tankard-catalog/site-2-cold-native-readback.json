@@ -1,0 +1,162 @@
+{
+  "schema": "mythwrought.scratch-cloverstead-publican-readback.v1",
+  "label": "dot-1385-second-independent",
+  "dryRun": true,
+  "noApproval": true,
+  "noCatalogWrite": true,
+  "noSitePinChange": true,
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-2:-1",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "placementSha256": "f4c80037febbd4b34ad84781381f8a9a0dcdf0b10eb70649fe8d8babcce0ba9e",
+  "pavingSha256": "7bfd4bbc2fd409194935fabc8d93f266758d607b7884273f4eb610032c4ba3e2",
+  "stagesFileSha256": "9b3d5d3ecc11fa327bfd53f999ff4eee923f7ee2e37ff30e993901618c59e5c1",
+  "plots": [
+    {
+      "canonicalId": "r1:house:temperate:medium:019",
+      "sourceVersion": "bb41fcde7b7581216f5b602cd6fce60af2827858e730f4a48b6004a5fdebd850",
+      "origin": [
+        -951,
+        10,
+        -420
+      ],
+      "turns": 2
+    },
+    {
+      "canonicalId": "r1:farm-barn:temperate:small:001",
+      "sourceVersion": "8a506310b2d64f465bd86b073a7407adf235659617c30cd949b49fca36e1eafe",
+      "origin": [
+        -1090,
+        11,
+        -459
+      ],
+      "turns": 0
+    },
+    {
+      "canonicalId": "r1:stable:temperate:medium:004",
+      "sourceVersion": "74a7172fd5e59a4bfb1b38cee0b92c768a67e5d21e4ac4afe383efe94f816d76",
+      "origin": [
+        -1045,
+        8,
+        -536
+      ],
+      "turns": 0
+    },
+    {
+      "canonicalId": "r1:inn:temperate:medium:004",
+      "sourceVersion": "1e3cabfffc651b3b86f1135cba03e8f6555780b1e07c27483589348ed6eca1d8",
+      "origin": [
+        -1089,
+        10,
+        -390
+      ],
+      "turns": 0
+    },
+    {
+      "canonicalId": "r1:tavern:temperate:small:001",
+      "sourceVersion": "3dede30aa91d99bc3993e422243b5e17102507101a2a8d4dcaa5580e51341bba",
+      "origin": [
+        -1045,
+        7,
+        -426
+      ],
+      "turns": 0
+    },
+    {
+      "canonicalId": "r1:house:temperate:small:009",
+      "sourceVersion": "e4f0fa10104fe8f78bef2f4c31d0ddd94c8b8b95b4a3187f497e2ccbd201075d",
+      "origin": [
+        -1097,
+        11,
+        -324
+      ],
+      "turns": 0
+    },
+    {
+      "canonicalId": "r1:house:temperate:small:003",
+      "sourceVersion": "ea17cac971bff873cfd645deb1fe096b80b3815f87f0ec6f3f9bae5050555014",
+      "origin": [
+        -1173,
+        13,
+        -329
+      ],
+      "turns": 0
+    },
+    {
+      "canonicalId": "r1:house:temperate:medium:011",
+      "sourceVersion": "841d225a4010f9808d7ffa0531e68ec1ada2a896fdf5978989a1d4350c4df125",
+      "origin": [
+        -1083,
+        8,
+        -544
+      ],
+      "turns": 3
+    }
+  ],
+  "roadCells": 599,
+  "tavernApproach": 5,
+  "exactPublicanModuleSha256": "5490ed2f51e5eca6a191b63a0561fec78df3460caa765277ef269f1731f7727d",
+  "cloverstead": {
+    "origin": [
+      -1045,
+      7,
+      -426
+    ],
+    "turns": 0,
+    "sourceVersion": "3dede30aa91d99bc3993e422243b5e17102507101a2a8d4dcaa5580e51341bba"
+  },
+  "derived": [
+    {
+      "route": [
+        [
+          -1039.5,
+          8,
+          -421.5
+        ],
+        [
+          -1039.5,
+          8,
+          -422.5
+        ],
+        [
+          -1040.5,
+          8,
+          -422.5
+        ],
+        [
+          -1041.5,
+          8,
+          -422.5
+        ],
+        [
+          -1042.5,
+          8,
+          -422.5
+        ]
+      ],
+      "publicCell": [
+        -1041,
+        8,
+        -423
+      ]
+    }
+  ],
+  "villageServices": {
+    "ok": true,
+    "beds": 8,
+    "minimumResidents": 8,
+    "missing": []
+  },
+  "verifiedHomes": 8,
+  "mutations": {
+    "turns1": 0,
+    "turns2": 0,
+    "wrongSource": 0,
+    "shiftedOriginX": 0,
+    "ledgerFixtureVariant": 0
+  },
+  "blockedRoute": 0,
+  "milliseconds": 8010
+}

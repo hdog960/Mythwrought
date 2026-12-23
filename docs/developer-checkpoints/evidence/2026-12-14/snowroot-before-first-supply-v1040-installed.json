@@ -1,0 +1,161 @@
+{
+  "stage": "staffed Snowroot grain purchase",
+  "scope": {
+    "seed": 38612,
+    "generator": "mythwrought-world-ascension-v55",
+    "site": "civ:surface-v1:38612:-4:2"
+  },
+  "errors": [],
+  "release": "20261214-civilization-regional-inn-reception-rc1",
+  "initial": {
+    "kind": "mythwrought-generation-profile",
+    "version": 1,
+    "generator": "mythwrought-world-ascension-v55",
+    "seed": 38612
+  },
+  "receipts": {
+    "placementSha256": "2adbb824a755e913ed286f21f2d73e8da2be4742a4ff5e1228fde631aa782d74",
+    "pavedStageSha256": "3db31b473da8e28b3cb8cffbdf7f3e9bba2eef0d5af4fed8e4d69311806d0496"
+  },
+  "barnStance": {
+    "x": -2739.5,
+    "z": 1800.5,
+    "feet": 7.00099625,
+    "yaw": 0,
+    "seed": 38612,
+    "creative": false,
+    "onGround": true
+  },
+  "barnWorkday": {
+    "id": "civ:surface-v1:38612:-4:2:snowroot-provision-barn:barn-worker",
+    "workday": {
+      "id": "civ:surface-v1:38612:-4:2:snowroot-provision-barn:barn-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-sled-receiving",
+      "restored": false,
+      "completedCycles": 0,
+      "actor": {
+        "id": "mob-tsk-2",
+        "position": [
+          -2742.5,
+          7,
+          1806.2546666666667
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "tradeAvailable": false,
+    "warmRoom": null
+  },
+  "counterAttempts": [
+    {
+      "opened": true,
+      "openDialog": "Trade at Snowroot Provision Barn",
+      "current": {
+        "id": "civ:surface-v1:38612:-4:2:snowroot-provision-barn:barn-worker",
+        "workday": {
+          "id": "civ:surface-v1:38612:-4:2:snowroot-provision-barn:barn-worker",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "attend-sled-receiving",
+          "restored": false,
+          "completedCycles": 0,
+          "actor": {
+            "id": "mob-tsk-2",
+            "position": [
+              -2738.5000796632758,
+              7,
+              1800.6156791366793
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "tradeAvailable": true,
+        "warmRoom": null
+      }
+    }
+  ],
+  "failure": "locator.tap: Timeout 240000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Trade at Snowroot Provision Barn' }).locator('article').filter({ hasText: 'Buy Threshed Grain' }).getByRole('button', { name: 'Review offer', exact: true })\u001b[22m\n",
+  "failedBarnWorkday": {
+    "id": "civ:surface-v1:38612:-4:2:snowroot-provision-barn:barn-worker",
+    "workday": {
+      "id": "civ:surface-v1:38612:-4:2:snowroot-provision-barn:barn-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-sled-receiving",
+      "restored": false,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-tsk-2",
+        "position": [
+          -2738.500079679684,
+          7,
+          1800.6156794988433
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "tradeAvailable": true,
+    "warmRoom": null
+  },
+  "failedBathWorkday": {
+    "id": "civ:surface-v1:38612:-4:2:hearthfrost-winter-baths:bath-attendant",
+    "workday": {
+      "id": "civ:surface-v1:38612:-4:2:hearthfrost-winter-baths:bath-attendant",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-warming-room",
+      "restored": false
+    },
+    "tradeAvailable": true,
+    "warmRoom": null
+  },
+  "failedLedger": {
+    "revision": 3,
+    "state": {
+      "settlement": "civ:surface-v1:38612:-4:2",
+      "merchantOffer": {
+        "terms": {
+          "itemId": "artifice:material:threshed-grain",
+          "currencyRef": "adventure:coin",
+          "currencyLabel": "coins",
+          "catalogRevision": "civ:snowroot:wares-v1",
+          "valuationRevision": "adventure:ad5:snowroot-v1",
+          "stockPolicyRevision": "adventure:ad6:snowroot-grain-v1",
+          "stockCapacity": 8,
+          "stock": 0,
+          "items": 0,
+          "playerFunds": 1000,
+          "merchantFunds": 1000,
+          "baseUnits": 100,
+          "regionBps": 10000,
+          "rarityBps": 10000,
+          "conditionBps": 10000,
+          "merchantId": "r1:farm-barn:snow:small:001",
+          "placementVersion": "7b0cfe0ae6db3f2bdfe717ee2d57bc232e2f056636d3f4aa757815425c362703"
+        },
+        "placementReference": "{\"site\":\"civ:surface-v1:38612:-4:2\",\"seed\":38612,\"generator\":\"mythwrought-world-ascension-v55\",\"digest\":\"2adbb824a755e913ed286f21f2d73e8da2be4742a4ff5e1228fde631aa782d74\"}"
+      }
+    },
+    "sources": [
+      "civ:placement",
+      "civ:road",
+      "civ:merchant-offer"
+    ]
+  },
+  "observed": {
+    "notice": "",
+    "status": "3D pixel workload: Battery saver — fewer GPU pixels",
+    "writer": "active",
+    "profile": {
+      "kind": "mythwrought-generation-profile",
+      "version": 1,
+      "generator": "mythwrought-world-ascension-v55",
+      "seed": 38612
+    }
+  }
+}

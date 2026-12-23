@@ -1,0 +1,52 @@
+{
+  "schema": "mythwrought.production-qualification-receipt.v1",
+  "kind": "site",
+  "subject": {
+    "canonicalId": "r1:tavern:temperate:small:001",
+    "sourceVersion": "3dede30aa91d99bc3993e422243b5e17102507101a2a8d4dcaa5580e51341bba",
+    "role": "publican",
+    "placementContractSha256": "b5804c92829de45c2d00728ece73655938f814286615cb1db37ed11c59f6c9d0",
+    "prefabDependenciesSha256": "b9869402963185e4c5ceae375c3f1e05a4b976c0b3b212cfd4123d1f00e1fc89"
+  },
+  "scope": {
+    "site": "civ:surface-v1:-1794757414:1:-2",
+    "seed": -1794757414,
+    "generator": "mythwrought-world-ascension-v120",
+    "classification": "village",
+    "biome": "temperate",
+    "origin": [
+      1113,
+      10,
+      -1257
+    ],
+    "turns": 0,
+    "baselineSha256": "b6b6fc14c3f6729d91cf94d99bfbc6ecbfe2f5305fcfd4ec59c42c68f6b3ba11",
+    "runtimeDependenciesSha256": "f5b5e1fe30308f2d4f565bc1920dccd97fb8496faea8630d68767857496fb30d",
+    "placementSha256": "78690632a73797fef521622f9b900be74b549dc62f6fd8ecbfd1c5abfb845b0e",
+    "pavingSha256": "f62c2e96ab114c24b5910bc922fcaa1776a6af922bdc8b180a80a9802672a6f8",
+    "placementAuthority": "ordinary",
+    "servicePath": "ordinary"
+  },
+  "evidence": {
+    "bearing": {
+      "artifactSha256": "5d4c5e23d19551c73cb776fac73eb6aa292eb53b6b077ee6120ca57052700316",
+      "assertion": "bearing"
+    },
+    "road": {
+      "artifactSha256": "f7da7390b0a704438da3d3122e6412b593e9e67f89492a156555e93a060ea9b7",
+      "assertion": "road"
+    },
+    "gameplay": {
+      "artifactSha256": "b2b7ba743fe9f05ae85242aa43d83d423fc9b31c481903658c9e4db9272e701c",
+      "assertion": "gameplay"
+    },
+    "settingsSave": {
+      "artifactSha256": "6fb520c9da26a8ca23d2b54c1891b6f91718f5e826f236ab8a37e5397997d2d2",
+      "assertion": "settingsSave"
+    },
+    "offlineRecovery": {
+      "artifactSha256": "1c6bcd26a45dd1e7e2e37f33ac94d53fef9bb5a32c81f81b024626141f97374e",
+      "assertion": "offlineRecovery"
+    }
+  }
+}

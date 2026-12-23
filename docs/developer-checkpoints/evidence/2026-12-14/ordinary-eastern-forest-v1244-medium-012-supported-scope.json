@@ -1,0 +1,104 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:17666723:-1:-1",
+    "seed": 17666723,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "original": {
+    "canonicalId": "r1:house:enchanted-forest:medium:012",
+    "sourceVersion": "0554cac96a3492248d2d42d4377386a6030bdc7f49c39960dfd84a8b38f220b4",
+    "turns": 1,
+    "origin": [
+      -251,
+      10,
+      -521
+    ]
+  },
+  "previousFailure": "ordinary-eastern-forest-v1244-medium-012-withdrawn-014-scope.json",
+  "sharedApproachFix": "8ce2aa88",
+  "acceptedNativeHousing": {
+    "foundationCells": 2092,
+    "entrance": {
+      "at": [
+        -225,
+        11,
+        -505
+      ],
+      "facing": "east",
+      "road": true
+    },
+    "verifiedColdRooms": [
+      {
+        "id": "civ:surface-v1:17666723:-1:-1:r1:house:enchanted-forest:medium:012:bedroom-west",
+        "room": "bedroom-west",
+        "bed": [
+          -246,
+          11,
+          -515
+        ],
+        "bedVariant": "wanderer-quilt",
+        "bedRotation": 1,
+        "routePositions": 48
+      },
+      {
+        "id": "civ:surface-v1:17666723:-1:-1:r1:house:enchanted-forest:medium:012:bedroom-middle",
+        "room": "bedroom-middle",
+        "bed": [
+          -246,
+          11,
+          -494
+        ],
+        "bedVariant": "wanderer-quilt",
+        "bedRotation": 1,
+        "routePositions": 39
+      },
+      {
+        "id": "civ:surface-v1:17666723:-1:-1:r1:house:enchanted-forest:medium:012:bedroom-east",
+        "room": "bedroom-east",
+        "bed": [
+          -246,
+          11,
+          -484
+        ],
+        "bedVariant": "wanderer-quilt",
+        "bedRotation": 1,
+        "routePositions": 49
+      }
+    ],
+    "stageSha256": "b86da934faefe999de0c019d42aef995a1a1528f23f26cd75a2c577f0ed5b7b2",
+    "refusals": {
+      "unconnected-plot": 3,
+      "foundation-depth": 6,
+      "plot-surface": 16
+    },
+    "attempts": 26,
+    "elapsedMilliseconds": 52416,
+    "originalTerrainUnchanged": true
+  },
+  "originalCatalogScopePreserved": true,
+  "nextRetainedLayout": {
+    "historicalLots": 6,
+    "newExactNativeHouse": 1,
+    "releasedHistoricalHouse": "r1:house:enchanted-forest:small:014",
+    "independentColdCertificateForNewHouse": true,
+    "combinedLayoutQualified": false,
+    "remainingHousePlots": 1,
+    "provisionalBedsBeforeJointMount": 7
+  },
+  "evidence": [
+    {
+      "path": "ordinary-eastern-forest-v1244-medium-012-supported-native.json",
+      "sha256": "2152e2fff4af98eaa3f9150bd090005772a6c79dbaf2dd3e1fd871d629cb7ac0"
+    },
+    {
+      "path": "ordinary-eastern-forest-v1244-medium-012-supported-stage.json.gz",
+      "sha256": "102802699a2ffcb5d8f1b334b10a45bc009dcb597b81ac3604ba2bce64dc3f46"
+    },
+    {
+      "path": "ordinary-eastern-forest-v1244-held-seven-with-medium-012.json",
+      "sha256": "074556b8f745bd770d868dc8f66fb2d63f964c568331d728353a92053288ee04"
+    }
+  ],
+  "productionQualified": false,
+  "strictSettlementQualified": false
+}

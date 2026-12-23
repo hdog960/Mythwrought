@@ -1,0 +1,65 @@
+{
+  "mode": "unsigned-validate-only",
+  "index": "bd99de46b2e037d1a3cb2bcdc658e45b904ea5fb620bb629cf39f1ca0aba1b5d",
+  "prefab": "ready-for-owner-review",
+  "builderEvidence": "reverified",
+  "proposedGeometry": {
+    "canonicalId": "r2:theater:temperate:small:02",
+    "version": "201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b",
+    "sourcePath": "src/building-pool/unified/regional-trade-and-culture.mjs",
+    "sourceExport": "buildWillowcuePlayhouse",
+    "sourceBlob": "9a66e00960e18fd29b97b574e20e31735e53a7e4",
+    "producerId": "r2:theater:temperate:small:02",
+    "bytes": 552934
+  },
+  "preReceiptGate": "needs-prefab-receipt",
+  "oneOnly": {
+    "state": "needs-site-evidence",
+    "missing": [
+      {
+        "classification": "village",
+        "check": "independent-ordinary-placement",
+        "count": 1
+      }
+    ]
+  },
+  "stockAssessment": {
+    "state": "ready-for-owner-write",
+    "siteReceiptSha256": [
+      "234f7f3d5fe83c686c6f5e4d59a96cc1e239d7bc117337300e9cb4d49c6d3025",
+      "5c32c3a26cf1e429fad59c37329d58d23584b49b282a96c8de1be8a243809173"
+    ],
+    "prefabReceiptSha256": "909d6ca9d183497b4a8311c3ccfc1fd43def7a49ae46aab44d2faf3e957f52a8",
+    "writerEvidence": {
+      "native": "sha256:0f6e5ddb59a81358fdf16833362691df6c4e6e0308a0b370887af17af8cddd43#r2:theater:temperate:small:02",
+      "originalVisual": "sha256:0f6e5ddb59a81358fdf16833362691df6c4e6e0308a0b370887af17af8cddd43#r2:theater:temperate:small:02",
+      "functional": "sha256:315fb0ba3058c4be0389364548a6b3f388171b9401437fee6800ca6b741e5fcb#r2:theater:temperate:small:02",
+      "placementReceipt": "sha256:234f7f3d5fe83c686c6f5e4d59a96cc1e239d7bc117337300e9cb4d49c6d3025#r2:theater:temperate:small:02"
+    }
+  },
+  "siteOrder": [
+    "Hazelhollow",
+    "Oakwick"
+  ],
+  "checks": [
+    [
+      "bearing",
+      "road",
+      "gameplay",
+      "settingsSave",
+      "offlineRecovery"
+    ],
+    [
+      "bearing",
+      "road"
+    ]
+  ],
+  "sealDifferences": {
+    "Hazelhollow": 9,
+    "Oakwick": 26
+  },
+  "ownerReviewRequired": true,
+  "ownerPinsIssued": false,
+  "writerInvoked": false,
+  "publication": false
+}

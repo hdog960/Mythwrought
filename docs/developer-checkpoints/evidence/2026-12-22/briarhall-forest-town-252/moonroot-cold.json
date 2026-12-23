@@ -1,0 +1,278 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:167826651:-3:-4",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:farm-barn:enchanted-forest:large:001",
+    "sourceVersion": "f832eecbb32a04eeaf92222c3199e81fb1a549216fb604740ec10385edd435a0",
+    "origin": [
+      -1886,
+      8,
+      -2770
+    ],
+    "turns": 0
+  },
+  "version": "20261222-v1536099",
+  "manifest": "1fe76d0fd7955c58d530b672989894cd26a2e0afcddee651d9b085932fd4d946",
+  "nativeBase": "e735aac9387a61704c7cafe91e21d7c28780e76d",
+  "officialBase": "c7e85a840503a876764f0cd3c9eb78bef5267879",
+  "placementSha256": "c5c6b520e5df3d52ed8169b43699a9d4c359637b92de8212322ab8095d2260b0",
+  "pavingSha256": "15ba75e04ac334e420f69b41d31171d96b8ddff7708e2311feedb2a99a736b3e",
+  "nativePin": "7c802a592503b3374f561e701f7b4a93abdba03d1de3c551ce72f09d526709fe",
+  "errors": [],
+  "steps": [
+    {
+      "msg": "origin-stopped new browser exact saved workday, paid ledger and physical owner recovery",
+      "seconds": 9.833706
+    },
+    {
+      "msg": "same restored stock worker grounded at original counter, no extra delivery or payment",
+      "seconds": 10.5545433
+    }
+  ],
+  "candidateOnly": true,
+  "installed": true,
+  "admitted": false,
+  "resumed": true,
+  "originalReportSha256": "4678869d4d007ed502aeb200fac549e40391e05c48d3885e728562b4070d266b",
+  "custody": {
+    "schema": "mythwrought.retained-job-resume-observation.v1",
+    "originalReportSha256": "4678869d4d007ed502aeb200fac549e40391e05c48d3885e728562b4070d266b",
+    "origin": "http://127.0.0.1:59727",
+    "launches": [
+      {
+        "label": "cold",
+        "startedMs": 1797967538345,
+        "requests": [
+          {
+            "requestId": "E90C098B5C62596AD118F86DB01419D4",
+            "url": "http://127.0.0.1:59727/?alpha-preview",
+            "method": "GET",
+            "ms": 1797967538359
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "E90C098B5C62596AD118F86DB01419D4",
+            "url": "http://127.0.0.1:59727/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1797967538379
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:59727/?alpha-preview",
+            "ms": 1797967538382
+          }
+        ],
+        "initialPages": [
+          "about:blank"
+        ],
+        "closedMs": 1797967548382,
+        "sessions": [
+          {
+            "name": "Session_13442441018044946",
+            "bytes": 9623,
+            "sha256": "c31d2e978e0bcf88bec60fe711e0c56fad6e53c87596928df8fb43ab5465c629",
+            "createdMs": 1797967418044.7354,
+            "modifiedMs": 1797967427496.3113,
+            "visits": [
+              "http://127.0.0.1:59727/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442441140667526",
+            "bytes": 9623,
+            "sha256": "139b00b2686c56eda2bf2ae335b2bcc3103367f508880fe56fe1cf1359288ca0",
+            "createdMs": 1797967540667.6758,
+            "modifiedMs": 1797967548282.985,
+            "visits": [
+              "http://127.0.0.1:59727/?alpha-preview"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "paidReportSha256": "f6c9997460f8d34397f7bdee05692cd9aa34acc9c060b71eca6b83c520129d3a",
+  "fiber": {
+    "restock": {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r1:farm-barn:enchanted-forest:large:001",
+      "itemId": "artifice:material:plant-fiber",
+      "cycle": 1,
+      "quantity": 1
+    },
+    "purchase": {
+      "kind": "adventure-trade",
+      "pendingRevision": "1a8f2c81-8f3b-49c7-917f-14e133363c05",
+      "quoteId": "1a8f2c81-8f3b-49c7-917f-14e133363c05",
+      "merchantId": "r1:farm-barn:enchanted-forest:large:001",
+      "itemId": "artifice:material:plant-fiber",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    },
+    "inventory": {
+      "revision": 1,
+      "stock": {
+        "artifice:material:plant-fiber": 1
+      },
+      "capacity": {
+        "artifice:equipment:flint-dirk": 100,
+        "artifice:equipment:flint-knife": 100,
+        "artifice:equipment:splitwood-sword": 100,
+        "artifice:equipment:stoneback-seax": 100,
+        "artifice:material:clay-lump": 100,
+        "artifice:material:dry-twig": 100,
+        "artifice:material:flint-shard": 100,
+        "artifice:material:plant-fiber": 100,
+        "artifice:tool:bound-wedge": 100,
+        "artifice:tool:clay-faced-mallet": 100,
+        "artifice:tool:flint-edge-chisel": 100,
+        "artifice:tool:flint-point-pick": 100
+      }
+    },
+    "account": {
+      "wallet": 880,
+      "funds": 1120,
+      "stock": 0,
+      "revision": 2,
+      "lastSupplyCycle": 1
+    },
+    "paidLedgerSha256": "9e754a4953833e280e2a250e731aab80a1998bddf96efa18ef719bab9cffefe8"
+  },
+  "warm": {
+    "held": {
+      "receipt": {
+        "placementSha256": "c5c6b520e5df3d52ed8169b43699a9d4c359637b92de8212322ab8095d2260b0",
+        "pavedStageSha256": "15ba75e04ac334e420f69b41d31171d96b8ddff7708e2311feedb2a99a736b3e",
+        "plots": [
+          {
+            "canonicalId": "r1:farm-barn:enchanted-forest:large:001",
+            "sourceVersion": "f832eecbb32a04eeaf92222c3199e81fb1a549216fb604740ec10385edd435a0",
+            "origin": [
+              -1886,
+              8,
+              -2770
+            ],
+            "turns": 0
+          }
+        ]
+      },
+      "physical": [
+        71,
+        71,
+        71
+      ],
+      "owners": {
+        "base": "d2e1fbf4ab08daf503af270205be77e678dc0b2e897a699fe6df0bb846c26978",
+        "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+        "pack2": "ec7a4b5370db7293afa00c7f5046ff0111c7669b40fbb56397eff532c9a5a428",
+        "manual14": "9610d673b57a2419795fe18f75eebb255f2adbb5269d80440e8bff63c8039aa8",
+        "pack5": "2172d3cf879c17ef3dd6d724c4577fec0a7866111ac1da45b5bdc1f2ecca2e8a",
+        "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+      }
+    },
+    "workdaySha256": "b1d5af4dd29daad9d88a37b49ed4a55394c93ef26a7d733ea3bd786445f9fe7b",
+    "ledgerSha256": "9e754a4953833e280e2a250e731aab80a1998bddf96efa18ef719bab9cffefe8"
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldInitial": {
+    "workdaySha256": "b1d5af4dd29daad9d88a37b49ed4a55394c93ef26a7d733ea3bd786445f9fe7b",
+    "ledgerSha256": "9e754a4953833e280e2a250e731aab80a1998bddf96efa18ef719bab9cffefe8",
+    "held": {
+      "receipt": {
+        "placementSha256": "c5c6b520e5df3d52ed8169b43699a9d4c359637b92de8212322ab8095d2260b0",
+        "pavedStageSha256": "15ba75e04ac334e420f69b41d31171d96b8ddff7708e2311feedb2a99a736b3e",
+        "plots": [
+          {
+            "canonicalId": "r1:farm-barn:enchanted-forest:large:001",
+            "sourceVersion": "f832eecbb32a04eeaf92222c3199e81fb1a549216fb604740ec10385edd435a0",
+            "origin": [
+              -1886,
+              8,
+              -2770
+            ],
+            "turns": 0
+          }
+        ]
+      },
+      "physical": [
+        71,
+        71,
+        71
+      ],
+      "owners": {
+        "base": "d2e1fbf4ab08daf503af270205be77e678dc0b2e897a699fe6df0bb846c26978",
+        "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+        "pack2": "ec7a4b5370db7293afa00c7f5046ff0111c7669b40fbb56397eff532c9a5a428",
+        "manual14": "9610d673b57a2419795fe18f75eebb255f2adbb5269d80440e8bff63c8039aa8",
+        "pack5": "2172d3cf879c17ef3dd6d724c4577fec0a7866111ac1da45b5bdc1f2ecca2e8a",
+        "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+      }
+    }
+  },
+  "coldWorkerBefore": {
+    "worker": {
+      "id": "civ:surface-v1:167826651:-3:-4:briarhall:barn-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-fiber-reception",
+      "restored": true,
+      "completedCycles": 1
+    },
+    "pose": {
+      "x": 0.5,
+      "z": 0.5,
+      "feet": 8,
+      "yaw": 3.141592653589793,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "coldStance": {
+    "x": -1870.5,
+    "z": -2764.5,
+    "feet": 9.001535642,
+    "yaw": 3.141592653589793,
+    "seed": 167826651,
+    "creative": false,
+    "onGround": true
+  },
+  "cold": {
+    "exactOwners": true,
+    "exactLedger": true,
+    "exactInitialWorkday": true,
+    "recoveredWorker": "civ:surface-v1:167826651:-3:-4:briarhall:barn-worker",
+    "worker": {
+      "id": "civ:surface-v1:167826651:-3:-4:briarhall:barn-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-fiber-reception",
+      "restored": true,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-2rx3vf-1u",
+        "position": [
+          -1869.4998957988944,
+          9,
+          -2764.3837779215773
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "health": 100,
+    "glError": 0,
+    "contextLost": false,
+    "offline": true
+  },
+  "ok": true,
+  "wallSeconds": 10.661309300000001
+}

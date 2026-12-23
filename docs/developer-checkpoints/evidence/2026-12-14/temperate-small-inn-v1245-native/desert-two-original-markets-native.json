@@ -1,0 +1,61 @@
+{
+  "scope": "Source-derived intrinsic R2 contracts on bounded footing fixtures",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "originalIndexSha256": "d5d44171a3edef432b8e5251467eaa7170f20edadde04fc189f3d63e9176fd86",
+  "available": 2,
+  "checked": 2,
+  "geometryReads": 2,
+  "producerReuse": {
+    "producerCalls": 0,
+    "reusedPayloads": 0,
+    "peakRetainedCells": 0
+  },
+  "workdayRole": "market-square",
+  "workdays": 0,
+  "nativeCompatible": 0,
+  "exceptions": {
+    "native-roof-alignment": [
+      "r2:market-square:desert:small:01",
+      "r2:market-square:desert:small:04"
+    ]
+  },
+  "milliseconds": 633,
+  "results": [
+    {
+      "canonicalId": "r2:market-square:desert:small:01",
+      "sourceVersion": "f05b428e725a3108f12e516a96ef7928638958fea007325636516edc0a6ee45e",
+      "biome": "desert",
+      "category": "market-square",
+      "size": "small",
+      "producer": {
+        "path": "src/building-pool/roadmap-c-trades/wave1-desert-market.mjs",
+        "blob": "d54e7e434f9b835a918e7a5b4235cdd58cc317ad"
+      },
+      "payloadSha256": "f137403d051a8463ba4c51980ad91175d72c4046c3d8efcf092e3b71a33684f1",
+      "state": "exception",
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 1/4 overlay placement limit"
+    },
+    {
+      "canonicalId": "r2:market-square:desert:small:04",
+      "sourceVersion": "981a41dd26d073a5f2c413e736e57cda7956f24751fb3fada8f5fcf95cab4fc8",
+      "biome": "desert",
+      "category": "market-square",
+      "size": "small",
+      "producer": {
+        "path": "src/building-pool/builder-a/session12-commerce.mjs",
+        "blob": "9a342387d30fba4d514245ed1195a55c057d6980"
+      },
+      "payloadSha256": "981a41dd26d073a5f2c413e736e57cda7956f24751fb3fada8f5fcf95cab4fc8",
+      "roofAlignment": {
+        "roofCells": 393,
+        "count": 4864,
+        "failure": "Pack 3 section limit across bounded roof alignments"
+      },
+      "state": "exception",
+      "failedCheck": "native-roof-alignment",
+      "reason": "Pack 3 section limit across bounded roof alignments"
+    }
+  ]
+}

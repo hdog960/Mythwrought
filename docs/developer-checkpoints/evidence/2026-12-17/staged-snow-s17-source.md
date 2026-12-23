@@ -1,0 +1,21 @@
+# Snow settlement source screening
+
+Private stage v1370 follows canonical checkpoint 1369 (`eb4bb728fddaaafea28893a59989414d424cb1e2`). The staged New World admission can survey untouched v120 geology inside a fixed envelope, then store the exact parcel and road columns and the whole native S17 candidates under the existing immutable plan pin. The native tree reader applies the pin before clipping each candidate to a chunk. The existing reservation and protected-source checks cover every candidate cell and root. The same bounded geology reader refuses an S17 proposal where another source remains at its cells. Before any slot write, admission requires the decorated world to pass ordinary site discovery and dry bearing on every planned lot, setback, approach and road column. Preview receipt restrictions continue to apply.
+
+## Native and historical evidence
+
+The existing v120 source at `[451,10,-1232]` belongs to the 78-cell S17 candidate with root `[451,6,-1229]`. The test removes that candidate and a 43-cell candidate spanning chunks `[30,-77]` and `[31,-77]`. Every cell of a nearby 29-cell tree stays exact. The known bearing returns to `y=6, id=279`; before-images remain byte-identical. Reserved and unknown ownership and changed source bytes refuse.
+
+The authenticated Claude harness matched pinned stock `301858183a1adbe5be5087546eaa9dfca6e7c3e0` against the candidate for the seed-180 v45 Snow Village and seed-1467945716 v120 Carmineford controls. All 12 reported comparisons passed. Terrain, collision, bearing, protected-source, site and chunk-order digests matched. Report SHA-256 `90766191315a365c92c61778a55dac0d4cf0220f9896b927009c9829fecf819c`.
+
+The harness could not complete its fresh-site probe. Direct native New World admission at seed `1184566856`, fresh region `[2,3]`, canonical center `[1917,9,2669]`, and the six pinned originals refused at `[1927,2619]` in 10.238 seconds and left the slot empty. At that column the elevated id 406 remains at y13 in both stock and the bounded geology view. The y9 soil cap does not qualify while that source remains. The other new v120 attempts either lacked an ordinary site, failed native world admission or failed actual bearing before planning a whole footprint. The 81 historical translations at `[0,-2]` remain prior refusal evidence. No fresh parcel proceeded to mounted buildings, staffed service, ordinary Save or disconnected browser recovery. The 10.238 seconds measures refusal. Approval timing remains unmeasured.
+
+The 14 earthworks checks and 11 New World and menu checks passed. The sealed private package verifies 1,531 assets including the new source module. All static dependencies of the seven changed runtime modules are present in the cache manifest.
+
+## Approval-boundary reuse
+
+Both attached archives were authenticated. The Civic compiler ZIP is 7,749 bytes with SHA-256 `6d47951df574545b38ac233f68a93bb1016964e1696d15d3b9e290352d3d4d30`. The Claude ZIP is 25,515 bytes with SHA-256 `542fb524672a8896e7ea3d0684cafaf8280527614ea188f4916ff2722e7a1f8c`; its original verifier MJS is `bcb41c3c3a70a814a450792afbce58d5a9cf0ddb0dd9f69f9cbde422b463d73c`.
+
+The Civic compiler reused the exact Aldergrove wheat and Brookmere Willowcue scopes. Its authenticated receiving inputs are pinned to 1368 and were confirmed unchanged in 1369. Hazelspan Willowcue remains blocked for general admission at ordinary class and placement authority, authored role, Settings Save and stopped-origin recovery. The existing Town-only proof retains its own scope. The compiler reduced planned role checks from nine to three across the review in 359 ms. Output SHA-256 `bab3ed9b858e85402085f4878c0e5bb29508528426976f30b97dda1ab15c3ed2`. No signed catalog rows were added. The verified counts remain 211 of 1,515 general originals and 22 of 150 strict settlements.
+
+The private reports and exact native factory are in `/workspace/scratch/settlement-terrain-receiving-1366/snow-source-1369/`. The next Snow intake needs a separately cleared ordinary parcel and road envelope identified from the canonical site center, with retained canopy absent from the required bearing columns. Use the normal admission path and current source versions, then verify mounted approaches, authored services and disconnected recovery before seeking any signed catalog change.

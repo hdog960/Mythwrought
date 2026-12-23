@@ -1,0 +1,45 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 277,
+  "newlyAdmitted": 1,
+  "entries": [
+    {
+      "canonicalId": "r1:greenhouse:enchanted-forest:medium:002",
+      "sourceVersion": "011f4ebe38b55c1ee786fa8f8d8120b1820657d3c2fd9e44fde5c5324afe9085",
+      "role": "passive-public-access",
+      "placementContractSha256": "f2788ff00b3e05c8074b384b1920b9d131cc1564641885755fbf544e3f58a187",
+      "prefabDependenciesSha256": "714124d40e90d7830c803c3e46a157583942e1ea29b13198c533657dfb707b6b",
+      "biome": "enchanted-forest",
+      "classes": [
+        "village"
+      ],
+      "source": {
+        "path": "src/building-pool/roadmap-1b/m2n-regional-source.mjs",
+        "blob": "6ebc092017614ad9b9b4e374db1584362394988d"
+      },
+      "native": "sha256:898d3bea72292bde974ff0a2b8cf8eea1a4f942201fd2ed704a3829f3806b568#r1:greenhouse:enchanted-forest:medium:002",
+      "originalVisual": "sha256:898d3bea72292bde974ff0a2b8cf8eea1a4f942201fd2ed704a3829f3806b568#r1:greenhouse:enchanted-forest:medium:002",
+      "functional": "sha256:ba21aec52d9268052af98c26ccc98fc4dcfc998554b2397083d01b75a25c41eb#r1:greenhouse:enchanted-forest:medium:002",
+      "placementReceipt": "sha256:dee02d77ba1d469ffa1b59e696edccb749451b9195dcc9972c9e021c254e5de9#r1:greenhouse:enchanted-forest:medium:002",
+      "prefabQualificationReceiptSha256": "91bcbe6e78994d7272e3716c49bb3c73c5d5ada7d77f609d679f409d70962bf0",
+      "siteQualificationReceiptsSha256": [
+        "dee02d77ba1d469ffa1b59e696edccb749451b9195dcc9972c9e021c254e5de9",
+        "70423152f05cb4a2dc80ea8c87b8d6e75fb3ce06d375abc776e4040510aebaf7"
+      ],
+      "productionReceivingParity": {
+        "canonicalId": "r1:greenhouse:enchanted-forest:medium:002",
+        "sourceVersion": "011f4ebe38b55c1ee786fa8f8d8120b1820657d3c2fd9e44fde5c5324afe9085",
+        "classes": [
+          "village"
+        ],
+        "turns": [
+          0
+        ],
+        "doorSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "overlaySha256": "b292912e0bb98a90383c4a76f8fa5639f6c6f894185ebf414a8cd975f889794d"
+      }
+    }
+  ]
+}

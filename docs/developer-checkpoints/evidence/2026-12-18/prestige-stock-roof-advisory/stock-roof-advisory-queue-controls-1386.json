@@ -1,0 +1,85 @@
+{
+  "versions": {
+    "noAdvisory": {
+      "approvalsSha256": "ddbbe1085b9aa29307cae75da264c01a573cdc417e939aecef48c04101155527",
+      "row": {
+        "canonicalId": "r1:house:desert:small:005",
+        "sourceVersion": "c241a56b13f9a995423d39df3f484fc41c778fd68a9d87aeb46fb43dcd5807cb",
+        "state": "failed",
+        "stage": "intrinsic-evidence",
+        "reason": "native-qualifier-exception",
+        "kind": "intrinsic",
+        "detail": {
+          "check": "native-roof-alignment",
+          "reason": "Pack 3 section limit across bounded roof alignments"
+        },
+        "work": {
+          "units": 3,
+          "ms": 1.16
+        }
+      }
+    },
+    "pinned": {
+      "approvalsSha256": "ddbbe1085b9aa29307cae75da264c01a573cdc417e939aecef48c04101155527",
+      "row": {
+        "canonicalId": "r1:house:desert:small:005",
+        "sourceVersion": "c241a56b13f9a995423d39df3f484fc41c778fd68a9d87aeb46fb43dcd5807cb",
+        "state": "deferred",
+        "stage": "intrinsic-evidence",
+        "reason": "detached-stock-roof-phase-needs-exact-site-and-installed-proof",
+        "detail": {
+          "phase": [
+            7,
+            4,
+            6
+          ],
+          "advisory": "5550fd9ebe235aef9cb82c0415effddb313b0c9772b1a7844672e26bc8c62593",
+          "legacyFailure": "Pack 3 section limit across bounded roof alignments"
+        },
+        "work": {
+          "units": 3,
+          "ms": 8.32
+        }
+      }
+    },
+    "tampered": {
+      "approvalsSha256": "ddbbe1085b9aa29307cae75da264c01a573cdc417e939aecef48c04101155527",
+      "row": {
+        "canonicalId": "r1:house:desert:small:005",
+        "sourceVersion": "c241a56b13f9a995423d39df3f484fc41c778fd68a9d87aeb46fb43dcd5807cb",
+        "state": "failed",
+        "stage": "intrinsic-evidence",
+        "reason": "native-qualifier-exception",
+        "kind": "intrinsic",
+        "detail": {
+          "check": "native-roof-alignment",
+          "reason": "Pack 3 section limit across bounded roof alignments"
+        },
+        "work": {
+          "units": 3,
+          "ms": 1.52
+        }
+      }
+    },
+    "wrongGenerator": {
+      "approvalsSha256": "ddbbe1085b9aa29307cae75da264c01a573cdc417e939aecef48c04101155527",
+      "row": {
+        "canonicalId": "r1:house:desert:small:005",
+        "sourceVersion": "c241a56b13f9a995423d39df3f484fc41c778fd68a9d87aeb46fb43dcd5807cb",
+        "state": "failed",
+        "stage": "intrinsic-evidence",
+        "reason": "native-qualifier-exception",
+        "kind": "intrinsic",
+        "detail": {
+          "check": "native-roof-alignment",
+          "reason": "Pack 3 section limit across bounded roof alignments"
+        },
+        "work": {
+          "units": 3,
+          "ms": 5.67
+        }
+      }
+    }
+  },
+  "called": 0
+}

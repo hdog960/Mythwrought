@@ -1,0 +1,74 @@
+{
+  "schema": "mythwrought.original-watchtower-canonical-visual-review.v1",
+  "scope": {
+    "seed": -1777979795,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:-1777979795:-4:-2"
+  },
+  "tower": {
+    "canonicalId": "r3:watchtower:temperate:large:1",
+    "sourceVersion": "4eacfe7051512366eb44bd8cb1b0ded4b6c3b8337cfd89a66e3000a1fb26a17b",
+    "origin": [
+      -2707,
+      10,
+      -1098
+    ],
+    "turns": 0
+  },
+  "installedProofSha256": "d20f3f531afe717c91c0b87de53a457b5dc56c15b94a3fa726d7100295f9017d",
+  "receipts": [
+    "66fcc3ffe34c2232b7a849fcae6f5eb1ee1b267d9cab09cda1c4dc52be79640c",
+    "53d249a91a2b7a1923f20c44a73d8a828abf4242bf79f8f82ae6e960c5dd7eb9"
+  ],
+  "runtimeManifest": "425aba44cb1177ebbd8239948b25bcf9adceb817f46623fddf199520e9f31e0d",
+  "reviewed": true,
+  "productionQualified": false,
+  "captureReports": [
+    "b412d6a0e838edf1526a26e5738cf9ff8b9364781c0fdbdf2fd05fcbb0fd9678",
+    "7bad78ed7477b1cf3cd9f54f842144206e200afd799b2490ed417403e94d1750"
+  ],
+  "initialHolds": [
+    {
+      "id": "back-north",
+      "reason": "Foreground rise obscured the lower foundation",
+      "resolvedBy": "rear-foundation"
+    },
+    {
+      "id": "original-stair",
+      "reason": "Original stair was visible at a distance with limited tread detail",
+      "resolvedBy": "stair-treads"
+    }
+  ],
+  "views": [
+    {
+      "id": "front-south",
+      "file": "original-temperate-watchtower-v1268-optics/front-south.png",
+      "sha256": "899eda444374455d6b8267afbdeeedde46636835c70a73fc181d3d253d2a4863",
+      "observation": "The full south facade shows both wall edges, the original doorway and crenellated crown above the grounded stone plinth."
+    },
+    {
+      "id": "rear-foundation",
+      "file": "original-temperate-watchtower-v1268-optics-detail/rear-foundation.png",
+      "sha256": "1c32d9d23dfeb05638f0147fe449156540fd784a1834eb448aeddf81788caa09",
+      "observation": "The northwest diagonal shows the exposed original rear foundation and both visible walls to the crenellated crown."
+    },
+    {
+      "id": "stair-treads",
+      "file": "original-temperate-watchtower-v1268-optics-detail/stair-treads.png",
+      "sha256": "520ace8732da3a19e3908ecb3b59ac7c4ae8a97a61f5318f931bc51d19fef37d",
+      "observation": "The close view resolves individual original stone steps at three levels and shows the stock Stone Stair target."
+    },
+    {
+      "id": "static-signal-anchor",
+      "file": "original-temperate-watchtower-v1268-optics/static-signal-anchor.png",
+      "sha256": "986e285c3204dbdad674f34440cf3aa665facdefae2244a5d89eb020861df501",
+      "observation": "The original empty signal anchor is visible between the parapets above the lookout deck."
+    },
+    {
+      "id": "lookout",
+      "file": "original-temperate-watchtower-v1268-lookout.png",
+      "sha256": "d0e3aafa6c509cabc18bfae7bc488e8becdd3e401e594b6406a7e168df71a935",
+      "observation": "The original walkable lookout platform and paired parapets are visible from the completed stock route."
+    }
+  ]
+}

@@ -5,23 +5,27 @@
  */
 import {BLOCK,BODY_RADIUS,BODY_HEIGHT,raycast as legacyRaycast} from '../voxel.mjs';
 import {createPack5ConstructionLayer} from './construction-layer.mjs';
-import {resolvePack5BuilderAsset} from './catalog.mjs';
-import {orientedParts,rotateCellOffset} from '../block-packs/pack-5/fixture.mjs';
-import {pack5SidecarKey,loadPack5SidecarSafe,savePack5SidecarSafe,importPack5SidecarSafe} from './sidecar-storage.mjs';
+import {pack5SidecarKey,mountPack5SidecarStorage} from './sidecar-storage.mjs';
 export const PACK5_REACH=6;
 const validVec3=v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite);
 const playerBounds=p=>{
   if(!p||![p.x,p.feet,p.z].every(Number.isFinite))throw Error('Invalid Pack 5 builder player');
   return [p.x-BODY_RADIUS,p.feet,p.z-BODY_RADIUS,p.x+BODY_RADIUS,p.feet+BODY_HEIGHT,p.z+BODY_RADIUS];
 };
-export function createPack5LiveAdapter(world,{storage=null,upperRebuild=null}={}){
+export function createPack5LiveAdapter(world,{storage=null,upperRebuild=null,mountManual14=null}={}){
   const layer=createPack5ConstructionLayer(world,{upperRebuild});
-  const load=storage?loadPack5SidecarSafe(storage,layer):{source:'new',recovered:false,count:0};
+  let restoredManual14;
+  const recovery=mountManual14?{
+    restore(doc){restoredManual14=layer.restore(doc,{mountManual14});}
+  }:undefined;
+  const owner=storage?mountPack5SidecarStorage(storage,layer,recovery):null;
+  const load=owner?.load??{source:'new',recovered:false,count:0};
+  if(mountManual14&&!restoredManual14)throw Error('The original Pack 1/4 fixture needs its saved Pack 5 masonry');
   const persist=action=>{
     const old=layer.snapshot(),result=action();
     if(result===false||result?.ok===false)return result;
-    if(storage){
-      try{savePack5SidecarSafe(storage,layer);}
+    if(owner){
+      try{owner.save();}
       catch(error){
         // Rejected storage must not produce a silently unsaved game edit.
         if(error.rollbackVerified!==false){
@@ -34,29 +38,11 @@ export function createPack5LiveAdapter(world,{storage=null,upperRebuild=null}={}
     return result;
   };
   const api={
-    layer,load,
+    layer,load,...(restoredManual14&&{restoredManual14}),
     collision(box){return layer.collidesPack5(box);},
     // Live terrain mining must never remove the backing support beneath an
     // existing floor, wall or ceiling furnishing or a multi-cell floor piece.
-    supportsLegacyCell(cell){
-      if(!Array.isArray(cell)||cell.length!==3||!cell.every(Number.isSafeInteger))
-        throw Error('Invalid Pack 5 backing query');
-      for(const row of layer.list()){
-        const {descriptor}=resolvePack5BuilderAsset(row.symbolicId,row.variant);
-        let required=[];
-        if(descriptor.attachment==='floor')
-          required=orientedParts(descriptor,row.rotation).map(p=>[
-            row.anchor[0]+p.cell[0],row.anchor[1]+p.cell[1]-1,row.anchor[2]+p.cell[2]]);
-        if(descriptor.attachment==='ceiling')
-          required=[[row.anchor[0],row.anchor[1]+1,row.anchor[2]]];
-        if(descriptor.attachment==='wall'){
-          const back=rotateCellOffset([0,0,-1],row.rotation);
-          required=[row.anchor.map((n,i)=>n+back[i])];
-        }
-        if(required.some(c=>c.every((n,i)=>n===cell[i])))return true;
-      }
-      return false;
-    },
+    supportsLegacyCell:layer.supportsLegacyCell,
     inspect(origin,direction){
       if(!validVec3(origin)||!validVec3(direction))throw Error('Invalid Pack 5 builder aim');
       const shape=layer.raycast(origin,direction,PACK5_REACH),
@@ -91,11 +77,11 @@ export function createPack5LiveAdapter(world,{storage=null,upperRebuild=null}={}
       const result=persist(()=>desired?layer.place(desired.symbolicId,anchor,desired.rotation,desired.variant,{playerBox:playerBounds(player)}):layer.remove(anchor));
       return typeof result==='object'?result:{ok:result===true};
     },
-    save(){if(!storage)throw Error('No Pack 5 sidecar storage supplied');
-      return savePack5SidecarSafe(storage,layer);},
+    save(afterWrite){if(!owner)throw Error('No Pack 5 sidecar storage supplied');
+      return owner.save(afterWrite);},
     importJson(raw,{confirmReplace=false,playerBox=null}={}){
-      if(!storage)throw Error('No Pack 5 sidecar storage supplied');
-      return importPack5SidecarSafe(storage,layer,raw,{confirmReplace,playerBox});
+      if(!owner)throw Error('No Pack 5 sidecar storage supplied');
+      return owner.importJson(raw,{confirmReplace,playerBox});
     },
     snapshot(){return layer.snapshot();}
   };

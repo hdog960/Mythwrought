@@ -1,0 +1,180 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1467945716,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1467945716:3:-1",
+    "classification": "city",
+    "biome": "desert",
+    "center": [
+      2719,
+      8,
+      -333
+    ],
+    "radius": 48,
+    "minY": 5,
+    "maxY": 10,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      260,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 2,
+  "archiveReads": 0,
+  "transferReads": 2,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3:blacksmith:desert:medium:1",
+      "sourceVersion": "b613ecfcafdd6a8a65f4843c416fd7d3b5d63e782ae767ef66c89e02aef7ef2d",
+      "role": "industry",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 1766,
+      "indexedRefusals": 483,
+      "refusals": {
+        "manual14-section-budget": 964,
+        "road": 273,
+        "plot-surface": 169,
+        "surface-rise": 194,
+        "foundation-depth": 132,
+        "entrance": 30,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          2573,
+          12,
+          -397
+        ],
+        "turns": 0,
+        "foundations": 1012,
+        "stageSha256": "2a1b8d3dddd9f16ee1e64e33cf3a11dba451ad874088d48c6092ac15e54d5ddd",
+        "mountedEntrances": [
+          {
+            "at": [
+              2582,
+              14,
+              -379
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "forge-bay",
+              "accessNode": "work"
+            },
+            {
+              "id": "stock-bay",
+              "accessNode": "stock"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "work",
+              "positions": 5,
+              "movementTicks": [
+                58,
+                58
+              ]
+            },
+            {
+              "from": "work",
+              "to": "stock",
+              "positions": 12,
+              "movementTicks": [
+                157,
+                157
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "canonicalId": "r3:blacksmith:desert:large:1",
+      "sourceVersion": "8ed5be2c79cc6979830ac7bc2791a8a536d6eb2c032fbe91394895e154e8715c",
+      "role": "industry",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 1007,
+      "indexedRefusals": 328,
+      "refusals": {
+        "road": 252,
+        "entrance": 66,
+        "manual14-section-budget": 343,
+        "plot-surface": 208,
+        "foundation-depth": 48,
+        "surface-rise": 86,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          2684,
+          12,
+          -256
+        ],
+        "turns": 0,
+        "foundations": 807,
+        "stageSha256": "5a1794973ac7b9c7f7227a0cb6217edfc3d3557fd3f8c2d3c2c8c673de63592d",
+        "mountedEntrances": [
+          {
+            "at": [
+              2695,
+              14,
+              -234
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "forge-bay",
+              "accessNode": "work"
+            },
+            {
+              "id": "stock-bay",
+              "accessNode": "stock"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "work",
+              "positions": 5,
+              "movementTicks": [
+                58,
+                58
+              ]
+            },
+            {
+              "from": "work",
+              "to": "stock",
+              "positions": 16,
+              "movementTicks": [
+                214,
+                214
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 99578
+}

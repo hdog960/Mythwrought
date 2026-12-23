@@ -1,0 +1,148 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1467945716,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1467945716:3:-1",
+    "classification": "city",
+    "biome": "desert",
+    "center": [
+      2719,
+      8,
+      -333
+    ],
+    "radius": 48,
+    "minY": 5,
+    "maxY": 10,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      260,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 2,
+  "archiveReads": 0,
+  "transferReads": 2,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3:blacksmith:desert:medium:1",
+      "sourceVersion": "b613ecfcafdd6a8a65f4843c416fd7d3b5d63e782ae767ef66c89e02aef7ef2d",
+      "role": "industry",
+      "state": "exception",
+      "centers": 16,
+      "attempts": 1766,
+      "indexedRefusals": 483,
+      "refusals": {
+        "manual14-section-budget": 964,
+        "road": 273,
+        "plot-surface": 169,
+        "surface-rise": 194,
+        "foundation-depth": 132,
+        "entrance": 30,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [
+        {
+          "origin": [
+            2573,
+            12,
+            -397
+          ],
+          "type": "AssertionError",
+          "reason": "Original public approach is unusable"
+        },
+        {
+          "origin": [
+            2572,
+            12,
+            -397
+          ],
+          "type": "AssertionError",
+          "reason": "Original public approach is unusable"
+        },
+        {
+          "origin": [
+            2571,
+            12,
+            -397
+          ],
+          "type": "AssertionError",
+          "reason": "Original public approach is unusable"
+        },
+        {
+          "origin": [
+            2573,
+            12,
+            -396
+          ],
+          "type": "AssertionError",
+          "reason": "Original public approach is unusable"
+        }
+      ]
+    },
+    {
+      "canonicalId": "r3:blacksmith:desert:large:1",
+      "sourceVersion": "8ed5be2c79cc6979830ac7bc2791a8a536d6eb2c032fbe91394895e154e8715c",
+      "role": "industry",
+      "state": "exception",
+      "centers": 16,
+      "attempts": 1007,
+      "indexedRefusals": 328,
+      "refusals": {
+        "road": 252,
+        "entrance": 66,
+        "manual14-section-budget": 343,
+        "plot-surface": 208,
+        "foundation-depth": 48,
+        "surface-rise": 86,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [
+        {
+          "origin": [
+            2684,
+            12,
+            -256
+          ],
+          "type": "AssertionError",
+          "reason": "Original public approach is unusable"
+        },
+        {
+          "origin": [
+            2683,
+            12,
+            -255
+          ],
+          "type": "AssertionError",
+          "reason": "Original public approach is unusable"
+        },
+        {
+          "origin": [
+            2684,
+            12,
+            -257
+          ],
+          "type": "AssertionError",
+          "reason": "Original public approach is unusable"
+        },
+        {
+          "origin": [
+            2683,
+            12,
+            -256
+          ],
+          "type": "AssertionError",
+          "reason": "Original public approach is unusable"
+        }
+      ]
+    }
+  ],
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 101122
+}

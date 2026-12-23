@@ -1,0 +1,132 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 167826651,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:167826651:-3:-4",
+    "classification": "town",
+    "biome": "enchanted-forest",
+    "center": [
+      -1906,
+      8,
+      -2766
+    ],
+    "radius": 30,
+    "minY": 3,
+    "maxY": 9,
+    "bearingSamples": 21,
+    "surfaceMaterials": [
+      403,
+      404,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "terrainReach": 192,
+  "townModuleProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3:lumberyard:enchanted-forest:small:1",
+      "sourceVersion": "0a329532fb4cb5a6b20934e7b9d390074a5a8cfbd2aa1a0374a7dda6bed95633",
+      "role": "craft",
+      "state": "native-placement",
+      "centers": 3,
+      "attempts": 294,
+      "indexedRefusals": 274,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "entrance": 10,
+        "plot-surface": 274,
+        "clearance": 6,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          -1815,
+          12,
+          -2835
+        ],
+        "turns": 0,
+        "foundations": 1170,
+        "stageSha256": "298211e34c6e1e8b27a37139290f727dfc6d287094414f14dcc8da6472a51490",
+        "mountedEntrances": [
+          {
+            "at": [
+              -1803,
+              14,
+              -2811
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "western-worksite",
+              "accessNode": "west"
+            },
+            {
+              "id": "covered-and-open-main-court",
+              "accessNode": "spine"
+            },
+            {
+              "id": "eastern-freight-worksite",
+              "accessNode": "east"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "spine",
+              "positions": 15,
+              "movementTicks": [
+                199,
+                199
+              ]
+            },
+            {
+              "from": "spine",
+              "to": "west",
+              "positions": 10,
+              "movementTicks": [
+                130,
+                131
+              ]
+            },
+            {
+              "from": "spine",
+              "to": "east",
+              "positions": 16,
+              "movementTicks": [
+                216,
+                216
+              ]
+            }
+          ]
+        },
+        "pavedStageSha256": "76747f704eed387a025d54c00b339ce1e5fadf5cd478c4e250d0ccd0456080be"
+      }
+    }
+  ],
+  "reservedLotsEvidenceSha256": "232438c87eac8937a44d0d3a347dff39f7cc54999ad23dc79ccb67354e61fe4c",
+  "worldMilliseconds": 7065,
+  "sourcePlacementStage": {
+    "scope": {
+      "site": "civ:surface-v1:167826651:-3:-4",
+      "seed": 167826651,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "archiveSha256": "7c802a592503b3374f561e701f7b4a93abdba03d1de3c551ce72f09d526709fe",
+    "slot": "before"
+  },
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 22626
+}

@@ -1,0 +1,169 @@
+{
+  "subject": {
+    "canonicalId": "r3:barracks:temperate:small:1",
+    "sourceVersion": "678c25a5478f09d3cc9aca928446dd7abfc16c994febaf94dcf2f0b17c031813",
+    "role": "barracks-guard",
+    "placementContractSha256": "54e99adabcb0f21a03eafae92ac048aac70f9db8c9ad2f566889957eeb68ee3b",
+    "prefabDependenciesSha256": "23bd9043ea1ff3a29e46142be7a20287f1c5f259dfdf5fa4fe57766a0105ad26"
+  },
+  "closure": [
+    [
+      "src/civilization/original-barracks-guard.mjs",
+      "a4e82209cfa2231343fcb591bbf34e3bbca44933127a0e1173e4c0681a3de3a1"
+    ],
+    [
+      "src/civilization/barracks-guard-post.mjs",
+      "1ad285b62594ccee54d83e8fd1e4861adc7b4f7bd6fa255619f90702d8a6cf14"
+    ],
+    [
+      "src/civilization/ordinary-desert-village.mjs",
+      "d54f2ef4556d54d35d967526a2764464fe958bf357b37f5d1fac9ca7b388ae7b"
+    ],
+    [
+      "src/civilization/settlement-materializer.mjs",
+      "b8cfeb777c6ab89638fd8c7fed0b8845b1c312f856049ab918d6fc309ae45823"
+    ],
+    [
+      "src/civilization/hearth-materializer.mjs",
+      "17ce09d81900abec5f40c17bf75816531738fc30276c051bff94475320518835"
+    ],
+    [
+      "src/civilization/placement-stage.mjs",
+      "0b48eb01fa021ebe022ed2f01261e3eb0fd74f3669a56a3cc7a9bf5811091a28"
+    ],
+    [
+      "src/civilization/village-connection.mjs",
+      "4e2c9a38fa0c401703668ea0a40d8ef2d07d37dff1fb25509ee8d640540c4942"
+    ],
+    [
+      "src/voxel.mjs",
+      "d99658d0146fb781adb4ab9d1d7f583a8d742f2aec53d568f2b0b7c3f5be97e2"
+    ],
+    [
+      "src/world-height-stream.mjs",
+      "c19c9bb272c3b02772536606fb378cbdc2df4aabb5003712ae243b340bd42f3d"
+    ],
+    [
+      "src/world-height-budget.mjs",
+      "d41be38683f910d2c14af53ff3fd92627d77be9714a980e2517635b47a3e96b4"
+    ],
+    [
+      "src/main.mjs",
+      "1d70db304b7b42b012cff275cf0c4b9fb3335e2f5e3cb256b4fcfb39bdf4315d"
+    ]
+  ],
+  "gates": {
+    "structure": {
+      "originalParentSha256": "019c2b825a161a4fad2230606985c357606da7547188f540089176005ea41a7d",
+      "exactSource": "678c25a5478f09d3cc9aca928446dd7abfc16c994febaf94dcf2f0b17c031813",
+      "rows": 4499,
+      "repairCells": 170
+    },
+    "collision": {
+      "contactColumns": 762,
+      "native": [
+        "e25d67115f19f18fc472cf5601667c395a349f6eba8c40d2ad36f241ff0fb3fc",
+        "c65f05b8f662a9150e099ec5d31b045a61a7b54b07435bc961c932968fc494ae"
+      ]
+    },
+    "entrance": {
+      "oneCanonicalAuthoredPortal": true,
+      "frontContextSha256": "57eead499b705698e4cba7bd51eea7dfc75f21ee5dbc4a128ff74a2ef3ab6796",
+      "nativeAndInstalled": [
+        "af35cafffef6b59b54dabb8770027cae8baa828809a14ef5047a46f7075c3a41",
+        "6fd27eff445f5be0d58619f3490021ba4062882c12b81d60ad94d58dade82a08"
+      ]
+    },
+    "foundationContract": {
+      "contractSha256": "54e99adabcb0f21a03eafae92ac048aac70f9db8c9ad2f566889957eeb68ee3b",
+      "contactColumns": 762,
+      "pairedStages": [
+        "1fc63bb68a54fb51efc90783b30666bac6f18cb06d638d98ef74c102bb552ae4",
+        "499212ac714d2eea06889419f002e3346ba3db9b3437e80f0eb0ae4268739950"
+      ]
+    },
+    "renderBudget": {
+      "actualNativePlansAccepted": [
+        "e25d67115f19f18fc472cf5601667c395a349f6eba8c40d2ad36f241ff0fb3fc",
+        "c65f05b8f662a9150e099ec5d31b045a61a7b54b07435bc961c932968fc494ae"
+      ],
+      "actuallySubmitted": [
+        "-25,-125",
+        "-25,-126",
+        "-26,-125",
+        "-26,-126",
+        "-27,-125",
+        "-26,-127",
+        "-27,-126",
+        "-27,-127",
+        "sky:-25,-125,0",
+        "sky:-25,-126,0",
+        "sky:-26,-125,0",
+        "sky:-26,-126,0",
+        "sky:-27,-125,0",
+        "sky:-27,-126,0"
+      ]
+    },
+    "visual": {
+      "facadeSha256": "bb3aaefe0503acfd9afea7f6c2e4aa5f0d8eaf3f65a08eba198dc7caaddb424b",
+      "visualReportSha256": "79b25ea735349d14973902bc851dfdb6c0c333914ac70f54a48cb2d2ebb53604",
+      "doorwayContextSha256": "57eead499b705698e4cba7bd51eea7dfc75f21ee5dbc4a128ff74a2ef3ab6796",
+      "ownerIndependentlyReviewed": false
+    },
+    "authoredRole": {
+      "source": "original-authored-guard-post",
+      "actualNativeDuty": [
+        "6c60f88f93fb86062738a58c738a5bc2fa30fad695dffda23f42ee723ab627fd",
+        "c8837ee3fc65d6261a7ba732de2f3025b7d65538935523934b79dd1dfdaa3838"
+      ],
+      "actualInstalledDuty": [
+        "af35cafffef6b59b54dabb8770027cae8baa828809a14ef5047a46f7075c3a41",
+        "6fd27eff445f5be0d58619f3490021ba4062882c12b81d60ad94d58dade82a08"
+      ]
+    }
+  },
+  "sourceLineage": {
+    "slot": "roadmap-3b/barracks/temperate/small/1",
+    "canonicalId": "r3:barracks:temperate:small:1",
+    "sourcePath": "src/building-pool/roadmap-3b/m3-barracks-small-first.mjs",
+    "sourceBlob": "6ab087e3ff9af2362cc9e9970bbe90e34ef2b1de",
+    "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+    "sourceExport": "createM3BarracksSmallFirstBlueprint",
+    "sourceSelection": "bounded",
+    "sourceArguments": [
+      "barracks",
+      "temperate",
+      "small",
+      1
+    ],
+    "title": "Riverbank Garrison — alternating bunk wings, open central muster lane and high twinwood truss",
+    "dimensions": [
+      33,
+      15,
+      33
+    ],
+    "placements": 4499,
+    "rooms": 5,
+    "navigation": 10,
+    "version": "678c25a5478f09d3cc9aca928446dd7abfc16c994febaf94dcf2f0b17c031813"
+  },
+  "compatibility": {
+    "testedBase": "05d6232e3d918248abbf7636f0e41f6b704eec82",
+    "queuedBase": "5f744d3b04beb33084e17d97f3754a776033a250",
+    "exactRelevantBaseRows": [
+      "src/civilization/ordinary-desert-village.mjs",
+      "src/civilization/settlement-materializer.mjs",
+      "src/civilization/hearth-materializer.mjs",
+      "src/civilization/placement-stage.mjs",
+      "src/civilization/village-connection.mjs",
+      "src/voxel.mjs",
+      "src/world-height-stream.mjs",
+      "src/world-height-budget.mjs"
+    ],
+    "testedPrivateMainSha256": "1d70db304b7b42b012cff275cf0c4b9fb3335e2f5e3cb256b4fcfb39bdf4315d",
+    "queuedMainDiffSha256": "202ec06c1ba9ae94aea0e105610b50fb3c26c7b4e5127dba4c7598f1008d1bcf",
+    "mainChange": "dormant private v123 and new-world handlers only; these v120 localhost existing receivers exercise neither",
+    "queuedPrivateReleaseOff": true
+  },
+  "unsigned": true
+}

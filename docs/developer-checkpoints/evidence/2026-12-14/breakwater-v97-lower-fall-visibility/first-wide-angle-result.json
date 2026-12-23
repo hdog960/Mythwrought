@@ -1,0 +1,19 @@
+{
+  "sourceCheckout": "b080f864264b2c7752fb04e215fd19305ae87abd",
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v97-breakwater-wash",
+  "output": "Transcribed from the retained command output. The unsuccessful process did not write its final JSON.",
+  "completedZone": "whole-breakwater-with-west-rise",
+  "bounds": {"x": [575,640], "feet": [138,179], "z": [487,544]},
+  "maxLocalRayMetres": 59,
+  "supportCells": 1079,
+  "dryCenteredSupports": 1078,
+  "dryFineEyePositions": 8153,
+  "lowerSightlinesByCell": [0,0,0,0,0,0,0,0],
+  "rays": 326120,
+  "elapsedMsAtCompletedZone": 56941,
+  "exitCode": 1,
+  "subsequentFailure": "TypeError: Invalid fluid selection ray",
+  "firstFailureAuthority": "src/block-packs/pack-2/water.mjs",
+  "condition": "The later branch survey requested native water sightlines over the existing 64 metre ray limit. Its partial results were not accepted."
+}

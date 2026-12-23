@@ -7,9 +7,13 @@ import {createHash} from 'node:crypto';
 import {chromium} from 'playwright';
 import pngjs from 'pngjs';
 const {PNG}=pngjs;
-const HEAD=process.env.GITHUB_SHA||'unverified',OUT='artifacts/sky-s3';
+const HEAD=process.env.GITHUB_SHA||'unverified',OUT=process.env.SKY_ARTIFACT_DIR||'artifacts/sky-s3';
+const appUrl=process.env.MYTHWROUGHT_SKY_URL||'http://127.0.0.1:4173/';
+const useLunarFallback=process.argv.includes('--polish-lunar-fallback');
+const checkLunar=useLunarFallback||process.argv.includes('--polish-lunar');
+const lunarRenderer=useLunarFallback?'original':'refined';
 await mkdir(OUT,{recursive:true});
-const browser=await chromium.launch({headless:true,args:[
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,args:[
   '--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'
 ]});
 const manifest={stage:'S3',head:HEAD,render:'real original-game Chromium WebGL2 SwiftShader',
@@ -33,10 +37,30 @@ async function state(page){
       daylight:+c.dataset.skyDaylight,ambient:vec('skyAmbient'),fog:vec('skyFog'),
       pitch:+c.dataset.cameraPitch,yaw:+c.dataset.cameraYaw,
       chunks:+c.dataset.loadedChunks,rendered:+c.dataset.renderedFrames,
-      skyDrawn:c.dataset.skyDrawn,glError:gl.getError(),glNoError:gl.NO_ERROR,
+      skyDrawn:c.dataset.skyDrawn,lunarRenderer:c.dataset.polishLunar,glError:gl.getError(),glNoError:gl.NO_ERROR,
       noticeHidden:document.querySelector('#notice').hidden,
       canvas:[c.width,c.height],preset:c.dataset.renderPreset};
   });
+}
+async function verifyLunarRecovery(page,saved){
+  await page.evaluate(()=>{
+    const gl=document.querySelector('#scene').getContext('webgl2');
+    window.lunarContextProbe=gl.getExtension('WEBGL_lose_context');
+    if(!window.lunarContextProbe)throw Error('WEBGL_lose_context unavailable');
+    window.lunarContextProbe.loseContext();
+  });
+  await page.waitForFunction(()=>document.querySelector('#scene').getContext('webgl2').isContextLost(),
+    null,{timeout:15000,polling:100});
+  await page.evaluate(()=>window.lunarContextProbe.restoreContext());
+  await page.waitForFunction(()=>!document.querySelector('#scene').getContext('webgl2').isContextLost(),
+    null,{timeout:20000,polling:100});
+  await settle(page);
+  const restored=await state(page);
+  assert.equal(restored.lunarRenderer,lunarRenderer);
+  assert.equal(restored.glError,restored.glNoError);
+  if(useLunarFallback)assert.equal(await page.evaluate(()=>window.refinedLunarShaderRequests),2);
+  assertSkySaveIsolation(await nonSky(page),saved,'Lunar graphics recovery modified the original world save');
+  return restored.lunarRenderer;
 }
 async function settle(page){
   await page.waitForFunction(()=>{
@@ -119,15 +143,36 @@ async function shot(page,w,h,name,canvas=false){
 }
 let failure=null;
 try{
-  for(const [w,h] of [[667,375],[844,390],[932,430]]){
+  for(const [w,h] of checkLunar?[[932,430]]:[[667,375],[844,390],[932,430]]){
     const context=await browser.newContext({viewport:{width:w,height:h},deviceScaleFactor:1,
       isMobile:true,hasTouch:true});
     const page=await context.newPage(),errors=[],bad=[];
     page.on('pageerror',e=>errors.push(e.message));
     page.on('response',r=>{if(r.status()>=400)bad.push(r.status()+' '+r.url());});
     try{
-      await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle',timeout:45000});
+      if(useLunarFallback)await page.addInitScript(()=>{
+        const original=WebGL2RenderingContext.prototype.shaderSource;
+        window.refinedLunarShaderRequests=0;
+        WebGL2RenderingContext.prototype.shaderSource=function(shader,source){
+          if(source.includes('float phaseGlow=clamp(')){
+            window.refinedLunarShaderRequests++;
+            source+='\ninvalid_refined_lunar_shader';
+          }
+          return original.call(this,shader,source);
+        };
+      });
+      await page.goto(appUrl,{waitUntil:checkLunar?'domcontentloaded':'networkidle',timeout:45000});
+      if(checkLunar){
+        await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),null,{timeout:120000});
+        await context.setOffline(true);
+        assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+        assert.equal(await page.evaluate(()=>navigator.onLine),false);
+        manifest.installedOffline=true;
+        manifest.release=await page.locator('meta[data-mw-release]').getAttribute('data-mw-release');
+      }
       await settle(page);
+      if(checkLunar)assert.equal((await state(page)).lunarRenderer,lunarRenderer);
+      if(useLunarFallback)assert.equal(await page.evaluate(()=>window.refinedLunarShaderRequests),1);
       // One authentic schema-1 save; sky controls must never change its bytes.
       await page.locator('#menu').click(); await page.locator('#advancedMenu > summary').click();
       await page.locator('#save').click();
@@ -179,7 +224,7 @@ try{
           version:1,seed:179,wallEpochMs:Date.now()-2*1440000
         }));
       });
-      await page.reload({waitUntil:'networkidle',timeout:45000});
+      await page.reload({waitUntil:checkLunar?'domcontentloaded':'networkidle',timeout:45000});
       await settle(page);
       await choose(page,'night');
       await faceMoonSky(page);
@@ -199,7 +244,7 @@ try{
       if(w===932){
         const corrupted='{"version":1,"seed":999,"wallEpochMs":1}';
         await page.evaluate(raw=>localStorage.setItem('mythwrought-sky-s3-lunar-179',raw),corrupted);
-        await page.reload({waitUntil:'networkidle',timeout:45000});
+        await page.reload({waitUntil:checkLunar?'domcontentloaded':'networkidle',timeout:45000});
         await settle(page);
         const broken=await state(page);
         const raw=await page.evaluate(()=>localStorage.getItem('mythwrought-sky-s3-lunar-179'));
@@ -208,6 +253,7 @@ try{
         assert.equal(broken.glError,broken.glNoError);
         corrupt={persistence:broken.lunarPersistence,preserved:raw===corrupted};
       }
+      if(checkLunar)manifest.lunarRendererAfterRecovery=await verifyLunarRecovery(page,saved);
       assert.deepEqual(errors,[],'Original game JavaScript errors');
       assert.deepEqual(bad,[],'Original game missing resources');
       manifest.viewports.push({w,h,night,day,progressed,pigments,corrupt,

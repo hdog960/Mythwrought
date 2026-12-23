@@ -1,5 +1,6 @@
 // Shared live-game draw/admission budget. Preview combat keeps its own cap.
 export const LIVE_CREATURE_DRAW_LIMIT = 8;
+export const LIVE_CREATURE_DRAW_DISTANCE = 32;
 export const LIVE_PROJECTILE_LIMIT = 4;
 export const LIVE_PROJECTILE_IDS = Object.freeze([
   'projectile', 'briar-spore', 'frost-splinter', 'void-mote'

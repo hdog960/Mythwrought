@@ -1,0 +1,63 @@
+{
+  "scope": "Read-only crosscheck of the frozen Builder producer and existing exact-source evidence for Pack 5 fixtures in markets with Pack 4:062 canopies.",
+  "builder": {
+    "head": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "tree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+    "switchbackProducer": {
+      "path": "src/building-pool/roadmap-2b/m1-public-monuments.mjs",
+      "blob": "e5f75fd786be8ee386c6e17b473a5cdf52575af4",
+      "anchor": "booth, marketSwitchback",
+      "finding": "Original booth fixture rows specify source asset IDs, exact coordinates and functional roles. The producer supplies neither physical variant nor orientation."
+    },
+    "producerHandoff": {
+      "path": "docs/building-pool/roadmap-2b/M1_PUBLIC_MONUMENTS.md",
+      "blob": "4fc727d8021209159ce6332775404c90ddf20787",
+      "finding": "Producer physical variant and yaw are separately gated. The physical preflight rejects interpreting symbolic Pack 5 fixtures as resolved yaw or variant."
+    }
+  },
+  "inheritedCensus": {
+    "path": "original-building-architecture-3030-v1200-native.json.gz",
+    "sha256": "465195d7e941df2568b04f7abc9cec391cdfc3ce2a31ca68eb1e383971da909d",
+    "versions": 3030,
+    "filter": "Category market-square and exact Pack 4:062 material",
+    "exactSources": [
+      {
+        "id": "r2:market-square:desert:medium:01",
+        "version": "77b3b2fb87beb4cbf1cf526305cc6935bee0d371e452eb78e9a63346840229ef",
+        "canopies": 100
+      },
+      {
+        "id": "r2:market-square:mountain:small:01",
+        "version": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+        "canopies": 100
+      },
+      {
+        "id": "r2:market-square:temperate:large:01",
+        "version": "2d7b4585afa01aab721069d9016f8049e575db54033c0e22e6e1ca9ebccf72e4",
+        "canopies": 175
+      },
+      {
+        "id": "r2:market-square:temperate:medium:01",
+        "version": "5f891474ed192c25902658d6bccde1d42ec59ab5a049a79e0f640834140e4008",
+        "canopies": 125
+      }
+    ],
+    "results": "All four record Pack 5:086 and Pack 5:087 with default/unspecified variant and null orientation. No alternate canopy market supplies an explicitly authored choice in this census."
+  },
+  "historicalReceivingIndependence": {
+    "path": "original-mountain-upper-market-fixtures-v1054-native.json.gz",
+    "sha256": "aa46c683e6695cfc7a051e8a8eed589089028681373f09d96c1c2c477cce70c0",
+    "markets": 12,
+    "exactFixtureRows": 83,
+    "rowsWithSourceVariant": 0,
+    "rowsWithSourceOrientation": 0,
+    "switchback": {
+      "sourceRows": 16,
+      "counterRows": 12,
+      "displayRows": 4,
+      "scopedReceiver": "The existing exact-version receiving contract supplies ledger-service counters and stepped-market-tray displays using original roles and route targets. The archived receiving report records this candidate but its cold mounts cover Small:02, Medium:01 and the Large:02 levy."
+    }
+  },
+  "newGeometryReads": 0,
+  "qualification": "Source reconciliation only. Exact producer choices for the symbolic fixture rows remain unwitnessed. Receiving choices and previous fixture mounts retain their recorded scope."
+}

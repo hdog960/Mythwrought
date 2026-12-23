@@ -1,0 +1,40 @@
+{
+  "schema": "mythwrought.prefab-owner-review-packet.v1",
+  "unsigned": true,
+  "note": "Unsigned preparation only. The receiving owner reviews and pins each receipt; nothing here is an approval.",
+  "approvalsSha256": "1a73487e94737b2415de2f260a272d68e37dbb4d7e9e0bfaa001d3584d59e525",
+  "examined": 1,
+  "counts": {
+    "readyForOwnerReview": 1,
+    "controlsVerified": 0,
+    "controlsRefused": 0,
+    "controlsHistorical": 0,
+    "historical": 0,
+    "refused": 0,
+    "duplicates": 0
+  },
+  "newCandidates": 1,
+  "results": [
+    {
+      "canonicalId": "r1:farm-barn:snow:small:003",
+      "sourceVersion": "d29409524de27a9eeb3c54cf6b44a0e2f691657fc2677fb7c2cc6e50f918e39a",
+      "role": "barn-worker",
+      "freshness": {
+        "state": "reuse",
+        "physicalSha256": "d2cf6804a26f268cfba2349ab7bd6fc6ae6f3286750f19d945e6fc46ea973955"
+      },
+      "status": "ready-for-owner-review",
+      "subject": {
+        "canonicalId": "r1:farm-barn:snow:small:003",
+        "sourceVersion": "d29409524de27a9eeb3c54cf6b44a0e2f691657fc2677fb7c2cc6e50f918e39a",
+        "role": "barn-worker",
+        "placementContractSha256": "b3242dcff9bcd89049534d3ff4bc696dfaa43a08c1c14b1c951f2c9811733b45",
+        "prefabDependenciesSha256": "729b7d3bdff3cdf84e0aa596a4cdacbc9db1244a08f4bf02f4f20457a35da061"
+      },
+      "artifactSha256": "77ab75895006af909ec6a59eaaebd6f562bcf9bfcf83dc12b7bc0ca79335e53e",
+      "unsignedReceipt": "{\"schema\":\"mythwrought.production-qualification-receipt.v1\",\"kind\":\"prefab\",\"subject\":{\"canonicalId\":\"r1:farm-barn:snow:small:003\",\"sourceVersion\":\"d29409524de27a9eeb3c54cf6b44a0e2f691657fc2677fb7c2cc6e50f918e39a\",\"role\":\"barn-worker\",\"placementContractSha256\":\"b3242dcff9bcd89049534d3ff4bc696dfaa43a08c1c14b1c951f2c9811733b45\",\"prefabDependenciesSha256\":\"729b7d3bdff3cdf84e0aa596a4cdacbc9db1244a08f4bf02f4f20457a35da061\"},\"evidence\":{\"structure\":{\"artifactSha256\":\"77ab75895006af909ec6a59eaaebd6f562bcf9bfcf83dc12b7bc0ca79335e53e\",\"assertion\":\"structure\"},\"collision\":{\"artifactSha256\":\"77ab75895006af909ec6a59eaaebd6f562bcf9bfcf83dc12b7bc0ca79335e53e\",\"assertion\":\"collision\"},\"entrance\":{\"artifactSha256\":\"77ab75895006af909ec6a59eaaebd6f562bcf9bfcf83dc12b7bc0ca79335e53e\",\"assertion\":\"entrance\"},\"foundationContract\":{\"artifactSha256\":\"77ab75895006af909ec6a59eaaebd6f562bcf9bfcf83dc12b7bc0ca79335e53e\",\"assertion\":\"foundationContract\"},\"renderBudget\":{\"artifactSha256\":\"77ab75895006af909ec6a59eaaebd6f562bcf9bfcf83dc12b7bc0ca79335e53e\",\"assertion\":\"renderBudget\"},\"visual\":{\"artifactSha256\":\"77ab75895006af909ec6a59eaaebd6f562bcf9bfcf83dc12b7bc0ca79335e53e\",\"assertion\":\"visual\"},\"authoredRole\":{\"artifactSha256\":\"77ab75895006af909ec6a59eaaebd6f562bcf9bfcf83dc12b7bc0ca79335e53e\",\"assertion\":\"authoredRole\"}}}",
+      "unsignedReceiptSha256": "54f6d350650a3569cadfedb3cebfa7f9b0aa36307ee632a596b63df1cc5ee733",
+      "builder": "reverified"
+    }
+  ]
+}

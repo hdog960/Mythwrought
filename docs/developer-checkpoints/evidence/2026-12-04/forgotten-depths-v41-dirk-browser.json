@@ -1,0 +1,187 @@
+{
+  "release": "20261204-fd-v41-artifice-weapons-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v41",
+  "offlineAssets": 737,
+  "source": {
+    "id": "fd:v1:180:-1:0",
+    "graph": "fd1:ea34827bc9b99ae0",
+    "entrance": [
+      445,
+      -121,
+      124
+    ],
+    "hub": [
+      475,
+      -121,
+      124
+    ],
+    "socket": [
+      434,
+      -121,
+      124
+    ],
+    "theme": "sunken-treasury",
+    "architecture": 6,
+    "closedGates": 18
+  },
+  "preparedExpedition": {
+    "frames": 2131,
+    "revision": 5,
+    "rooms": [
+      "r0.0",
+      "r0.1",
+      "r0.12",
+      "r0.7"
+    ],
+    "openDoors": [],
+    "defeat": {
+      "encounterId": "encounter:r0.7",
+      "proposal": {
+        "id": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.7:member:0",
+        "modelId": "fd-species:vault-keeper",
+        "center": [
+          508.5,
+          -121,
+          91.5
+        ],
+        "revision": "fd1:ea34827bc9b99ae0"
+      },
+      "priorRevision": 4,
+      "controlledCombatProfile": true,
+      "reward": {
+        "id": "reward:r0.7",
+        "claimId": "fd-claim:2b65c459329fdef48ad19887800f88d5",
+        "fullKey": "[180,\"mythwrought-world-ascension-v41\",\"fd-v41-relocated-candidate-r2\",\"fd:v1:180:-1:0\",1,\"fd1:ea34827bc9b99ae0\",\"reward:r0.7\"]",
+        "sourceRef": "fd:miniboss:vault-keeper",
+        "roomId": "r0.7",
+        "kind": "miniboss",
+        "defeat": "encounter:r0.7",
+        "tier": "epic",
+        "cell": [
+          507,
+          -121,
+          96
+        ],
+        "head": [
+          507,
+          -120,
+          96
+        ],
+        "support": [
+          507,
+          -122,
+          96
+        ],
+        "seed": "fd-seed:c95757e8b946fe82908acfa90d4acc67"
+      },
+      "lockedBeforeDefeat": true
+    }
+  },
+  "poses": [
+    {
+      "x": 507.5,
+      "z": 96.59790504275448,
+      "feet": -120.99819936599998,
+      "yaw": 3.141592653589793,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 475.5,
+      "z": 94.61202566688031,
+      "feet": -120.99839825699999,
+      "yaw": 3.141592653589793,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 472.7070065593248,
+      "z": 93.56289423323922,
+      "feet": -120.99839825699999,
+      "yaw": -1.8800041389425137,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 507.5,
+      "z": 96.72974752409627,
+      "feet": -120.99900375,
+      "yaw": 3.141592653589793,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    }
+  ],
+  "defeat": {
+    "kind": "dungeon-defeat",
+    "receipt": {
+      "operationId": "[180,\"mythwrought-world-ascension-v41\",\"fd-v41-relocated-candidate-r2\",\"fd:v1:180:-1:0\",1,\"fd1:ea34827bc9b99ae0\",\"defeat\",\"encounter:r0.7\"]",
+      "encounterId": "encounter:r0.7",
+      "status": "committed",
+      "outcome": "defeated",
+      "actorIds": [
+        "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.7:member:0"
+      ],
+      "tick": 1,
+      "receiptId": "gi2:5"
+    }
+  },
+  "claim": {
+    "kind": "dungeon-reward-taken",
+    "rewardId": "reward:r0.7",
+    "tableId": "artifice:loot:vault-keeper",
+    "receipt": {
+      "claimId": "fd-claim:2b65c459329fdef48ad19887800f88d5",
+      "fullKey": "[180,\"mythwrought-world-ascension-v41\",\"fd-v41-relocated-candidate-r2\",\"fd:v1:180:-1:0\",1,\"fd1:ea34827bc9b99ae0\",\"reward:r0.7\"]",
+      "sourceRef": "fd:miniboss:vault-keeper",
+      "sourceRevision": "fd1:ea34827bc9b99ae0/1",
+      "status": "committed",
+      "receiptId": "gi2:6"
+    },
+    "awards": [
+      {
+        "itemId": "artifice:equipment:flint-dirk",
+        "quantity": 1
+      }
+    ]
+  },
+  "stock": {
+    "artifice:equipment:flint-dirk": 1
+  },
+  "exactColdRecovery": true,
+  "duplicateDenied": true,
+  "glError": 0,
+  "unchangedWorld": true,
+  "equipment": {
+    "kind": "dungeon-equipment-change",
+    "slot": "main-hand",
+    "itemId": "artifice:equipment:flint-dirk",
+    "receiptId": "gi2:7"
+  },
+  "equippedCold": true,
+  "unequipped": true,
+  "weapon": {
+    "actor": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.2:member:0",
+    "healthBefore": 24,
+    "healthAfterFirst": 12,
+    "terminal": {
+      "kind": "dungeon-defeat",
+      "receipt": {
+        "operationId": "[180,\"mythwrought-world-ascension-v41\",\"fd-v41-relocated-candidate-r2\",\"fd:v1:180:-1:0\",1,\"fd1:ea34827bc9b99ae0\",\"member-defeat\",\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.2:member:0\"]",
+        "encounterId": "encounter:r0.2",
+        "status": "committed",
+        "outcome": "defeated",
+        "actorIds": [
+          "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/encounter:r0.2:member:0"
+        ],
+        "tick": 1,
+        "receiptId": "gi2:9"
+      }
+    }
+  }
+}

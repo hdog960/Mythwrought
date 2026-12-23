@@ -1,11 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {VoxelWorld,BLOCK,collides} from '../src/voxel.mjs';
+import {Pack2LiveWorld} from '../src/pack2-world.mjs';
+import {createManual14SavedBridge,prepareManual14MasonryRecovery} from '../src/builder-assets/manual14-layer.mjs';
 import {createPack5ConstructionLayer} from '../src/pack5-integration/construction-layer.mjs';
 import {createPack5LiveAdapter} from '../src/pack5-integration/live-adapter.mjs';
+import {savedPack5EditBlocker} from '../src/builder-assets/manual-five-pack-live.mjs';
 import {pack5TerrainVertices,createPack5GpuStream} from '../src/pack5-integration/terrain-buffer.mjs';
 import {pack5SidecarKey,loadPack5SidecarSafe,savePack5SidecarSafe} from '../src/pack5-integration/sidecar-storage.mjs';
-const store=()=>{const m=new Map();return {m,getItem:k=>m.has(k)?m.get(k):null,setItem(k,v){m.set(k,v);}};};
+import {saveFingerprint} from '../src/persistence.mjs';
+const store=()=>{const m=new Map();return {m,getItem:k=>m.has(k)?m.get(k):null,setItem(k,v){m.set(k,v);},removeItem:k=>m.delete(k)};};
 const plainWorld=(seed=7)=>{const m=new Map();return {seed,get(x,y,z){return m.get([x,y,z].join(','))??0;},
   set(x,y,z,id){m.set([x,y,z].join(','),id);return true;}};};
 function mockGl(){
@@ -63,6 +68,86 @@ test('independent Pack 5 checksum sidecar survives new world/session without tou
   assert.equal(w.save().schema,1);
   assert.ok([...storage.m.keys()].every(k=>k.startsWith(key)));
 });
+test('original market counter reopens on a full Pack 2 plank and refuses an open door as backing',()=>{
+  const storage=store(),base=new VoxelWorld(179);
+  for(const x of [0,2])for(const y of [18,19])base.set(x,y,0,BLOCK.AIR);
+  const world=new Pack2LiveWorld(base);
+  assert.equal(world.placePack2(0,18,0,59,{rotation:0}),true);
+  assert.equal(world.placePack2(2,18,0,67,{rotation:0,open:true}),true);
+  const before=JSON.stringify(world.save()),pack2=world.pack2Snapshot();
+  const first=createPack5LiveAdapter(world,{storage});
+  assert.equal(first.layer.place('pack5:086',[0,19,0],2,'ledger-service').ok,true);
+  assert.equal(first.layer.place('pack5:086',[2,19,0],2,'ledger-service').ok,false);
+  assert.equal(first.supportsLegacyCell([0,18,0]),true);
+  first.save();
+  const reopened=createPack5LiveAdapter(new Pack2LiveWorld(base,pack2.cells),{storage});
+  assert.equal(reopened.load.source,'journal');
+  assert.equal(reopened.load.count,1);
+  assert.deepEqual(reopened.snapshot(),first.snapshot());
+  assert.equal(JSON.stringify(world.save()),before);
+  assert.deepEqual(world.pack2Snapshot(),pack2);
+});
+test('the original blackiron anvil keeps its authored Oak deck and exact cold attachment',()=>{
+  const storage=store(),base=new VoxelWorld(27206),anvil=[13,19,11],deck=[13,18,11],blocked=[16,19,11];
+  for(const cell of [anvil,deck,blocked,[16,18,11]])base.set(...cell,BLOCK.AIR);
+  base.set(13,17,11,BLOCK.STONE);
+  const world=new Pack2LiveWorld(base);
+  assert.equal(world.placePack2(...deck,59,{rotation:0}),true);
+  assert.equal(world.placePack2(16,18,11,67,{rotation:0,open:true}),true);
+  const before=JSON.stringify(world.save()),pack2=world.pack2Snapshot();
+  const placed=createPack5LiveAdapter(world,{storage});
+  assert.equal(placed.layer.place('pack5:088',anvil,0,'blackiron-horn').ok,true);
+  assert.deepEqual(placed.layer.place('pack5:088',blocked,0,'blackiron-horn'),
+    {ok:false,reason:'Missing world attachment'});
+  assert.ok(placed.save().ok);
+  const reopened=createPack5LiveAdapter(new Pack2LiveWorld(base,pack2.cells),{storage});
+  assert.equal(reopened.layer.cell(anvil).variant,'blackiron-horn');
+  assert.deepEqual(reopened.snapshot(),placed.snapshot());
+  assert.equal(JSON.stringify(world.save()),before);
+  assert.deepEqual(world.pack2Snapshot(),pack2);
+});
+test('Fired Brick and mounted Pack 1/4 fixtures restore together with both attachment directions intact',()=>{
+  const storage=store(),world=plainWorld(),manual=createManual14SavedBridge(world,storage);
+  world.manual14Layer=manual.layer;
+  const furnishings=createPack5LiveAdapter(world,{storage});
+  world.pack5Layer=furnishings.layer;
+  const backing=[2,19,3],lamp=[2,19,2],counterFloor=[4,18,2];
+  assert.ok(furnishings.layer.place('pack5:080',backing,1,'kiln-soldier-course').ok);
+  assert.ok(manual.placeMany([{asset:'pack4:064',numericId:177,orientation:0,at:lamp},
+    {asset:'pack1:002',numericId:10,at:counterFloor}]).ok);
+  assert.ok(furnishings.layer.place('pack5:086',[4,19,2],2,'ledger-service').ok);
+  assert.ok(furnishings.save().ok);
+  const exact=JSON.stringify([...storage.m]);
+  const reopened=plainWorld(),initial=createManual14SavedBridge(reopened,storage);
+  assert.match(initial.blocked,/Missing certified structural mount/);
+  reopened.manual14Layer=initial.layer;
+  const mountManual14=prepareManual14MasonryRecovery(reopened,storage,initial,{});
+  const recovered=createPack5LiveAdapter(reopened,{storage,mountManual14});
+  assert.equal(reopened.manual14Layer,initial.layer);
+  assert.deepEqual(recovered.snapshot(),furnishings.snapshot());
+  assert.deepEqual(recovered.restoredManual14.snapshot(),manual.snapshot());
+  assert.equal(JSON.stringify([...storage.m]),exact);
+  reopened.manual14Layer=recovered.restoredManual14.layer;
+  reopened.pack5Layer=recovered.layer;
+  assert.equal(recovered.layer.remove(backing),false);
+  assert.throws(()=>recovered.layer.restore({...recovered.snapshot(),entries:recovered.snapshot().entries.slice(1)}),/supports a mounted/);
+  assert.equal(recovered.restoredManual14.remove(counterFloor).ok,false);
+
+  const key=pack5SidecarKey(world.seed),raw=JSON.stringify({...recovered.snapshot(),entries:[[...backing,'pack5:081',0,'sunburst-encaustic']]});
+  storage.setItem(key+'.journal',JSON.stringify({version:1,seed:world.seed,checksum:saveFingerprint(raw),raw}));
+  const journalBytes=JSON.stringify([...storage.m]);
+  const fresh=plainWorld(),old=createManual14SavedBridge(fresh,storage);
+  const fallback=createPack5LiveAdapter(fresh,{storage,mountManual14:prepareManual14MasonryRecovery(fresh,storage,old,{})});
+  assert.equal(fallback.load.source,'primary');
+  assert.deepEqual(fallback.restoredManual14.snapshot(),manual.snapshot());
+  assert.throws(()=>fallback.save(),/Unreconciled Pack 5 sidecar journal/);
+  assert.equal(JSON.stringify([...storage.m]),journalBytes);
+  storage.removeItem(key);
+  assert.throws(()=>createPack5LiveAdapter(fresh,{storage,mountManual14:prepareManual14MasonryRecovery(fresh,storage,old,{})}),
+    /no saved bytes changed/);
+  assert.ok(recovered.restoredManual14.remove(lamp).ok);
+  assert.equal(recovered.layer.remove(backing),true);
+});
 test('malformed and cross-seed sidecars fail closed and do not destroy original or current placements',()=>{
   const s=store(),a=createPack5ConstructionLayer(plainWorld());
   a.place('pack5:080',[0,4,0]);
@@ -108,6 +193,37 @@ test('save failure rolls back Pack 5 placement without editing base world bytes'
   assert.equal(s.getItem(pack5SidecarKey(7)),'CORRUPT');
 });
 
+test('a stale live Pack 5 placement preserves another writer’s valid primary and journal',()=>{
+ const s=store(),w=plainWorld();
+ for(const x of [0,2,4])w.set(x,3,0,BLOCK.STONE);
+ const first=createPack5LiveAdapter(w,{storage:s});
+ const place=(adapter,x)=>adapter.placeFacing([x+.5,5.5,.5],[0,-1,0],'pack5:080',0,null,{x:20,feet:4,z:20});
+ assert.ok(place(first,0).ok);
+ const stale=createPack5LiveAdapter(w,{storage:s}),mounted=stale.snapshot();
+ assert.ok(place(first,2).ok);
+ const newest=new Map(s.m);
+
+ assert.equal(place(stale,4).ok,false);
+ assert.deepEqual(stale.snapshot(),mounted);
+ assert.deepEqual(s.m,newest);
+ assert.deepEqual(createPack5LiveAdapter(w,{storage:s}).snapshot(),first.snapshot());
+});
+
+test('a stale Pack 5 adapter rejects explicit save and import even when stored bytes are valid',()=>{
+ const s=store(),w=plainWorld();
+ w.set(0,3,0,BLOCK.STONE);
+ const first=createPack5LiveAdapter(w,{storage:s});
+ const stale=createPack5LiveAdapter(w,{storage:s}),mounted=stale.snapshot();
+ assert.ok(first.layer.place('pack5:080',[0,4,0]).ok);
+ assert.ok(first.save().ok);
+ const newest=new Map(s.m);
+
+ assert.throws(()=>stale.save(),/outside this session/);
+ assert.throws(()=>stale.importJson(JSON.stringify(mounted),{confirmReplace:true}),/outside this session/);
+ assert.deepEqual(stale.snapshot(),mounted);
+ assert.deepEqual(s.m,newest);
+});
+
 test('failed canonical write is compensated so next reload cannot resurrect rejected furniture',()=>{
   const s=store(),w=plainWorld(),layer=createPack5ConstructionLayer(w);
   s.removeItem=k=>s.m.delete(k);
@@ -126,6 +242,36 @@ test('failed canonical write is compensated so next reload cannot resurrect reje
   const restored=createPack5ConstructionLayer(w);
   assert.equal(loadPack5SidecarSafe(s,restored).count,1);
   assert.equal(JSON.stringify(restored.snapshot()),old);
+});
+test('a Pack 5 write interrupted during backup preserves a competing writer’s full save triple',()=>{
+ const s=store(),w=plainWorld(),layer=createPack5ConstructionLayer(w);
+ for(const x of [0,2,4])w.set(x,3,0,BLOCK.STONE);
+ assert.ok(layer.place('pack5:080',[0,4,0]).ok);
+ savePack5SidecarSafe(s,layer);
+ const competingStore=store();
+ for(const [key,value] of s.m)competingStore.setItem(key,value);
+ const competing=createPack5ConstructionLayer(w);
+ loadPack5SidecarSafe(competingStore,competing);
+ assert.ok(competing.place('pack5:080',[2,4,0]).ok);
+ savePack5SidecarSafe(competingStore,competing);
+ const latest=new Map(competingStore.m);
+
+ assert.ok(layer.place('pack5:080',[4,4,0]).ok);
+ const initialWrite=s.setItem;
+ const backupKey=pack5SidecarKey(w.seed)+'.backup';
+ let interrupted=false;
+ s.setItem=(key,value)=>{
+  initialWrite(key,value);
+  if(!interrupted&&key===backupKey){
+   interrupted=true;
+   for(const [key,value] of latest)initialWrite(key,value);
+  }
+ };
+ assert.throws(()=>savePack5SidecarSafe(s,layer),/journal recovery uncertain/);
+ assert.deepEqual(s.m,latest);
+ const recovered=createPack5ConstructionLayer(w);
+ loadPack5SidecarSafe(s,recovered);
+ assert.deepEqual(recovered.snapshot(),competing.snapshot());
 });
 test('explicit Pack 5 import rejects cross-seed and conflict without consent, preserves backup',()=>{
   const s=store(),w=plainWorld(),a=createPack5LiveAdapter(w,{storage:s});
@@ -220,4 +366,114 @@ test('stale pages are suppressed after a failed GPU upload; recovery never leaks
   assert.ok(stream.draw({atPos:0,atColor:1,atUv:2,atMat:3})>0);
   stream.dispose();
   assert.equal(stream.stats().bytes,0);
+});
+
+test('the stock Pack 5 mount retires interrupted world requests across a rapid same-seed return', async () => {
+  const storage = store();
+  const seedA = 179, seedB = 2026, firstA = new VoxelWorld(seedA), worldB = new VoxelWorld(seedB);
+  const a = [0,19,0], journalOnly = [2,19,0], b = [4,19,0];
+  for (const cell of [a, journalOnly, b]) {
+    firstA.set(...cell, BLOCK.AIR);
+    worldB.set(...cell, BLOCK.AIR);
+  }
+  const protectedA = createPack5LiveAdapter(firstA, {storage}), protectedB = createPack5LiveAdapter(worldB, {storage});
+  assert.ok(protectedA.layer.place('pack5:080', a).ok);
+  protectedA.save();
+  const keyA = pack5SidecarKey(seedA), beforePrimary = storage.getItem(keyA);
+  assert.ok(protectedA.layer.place('pack5:080', journalOnly, 1).ok);
+  protectedA.save();
+  const journalSnapshot = protectedA.snapshot();
+  // Restore just the preceding primary. The actual owner wrote the other two slots.
+  storage.setItem(keyA, beforePrimary);
+  assert.ok(protectedB.layer.place('pack5:080', b, 2).ok);
+  protectedB.save();
+  const bytes = new Map(storage.m);
+  const reopenedA = VoxelWorld.restore(firstA.save());
+
+  // Use the stock host bodies. Only module timing and the DOM/WebGL ports are
+  // supplied by this native harness.
+  const source = readFileSync(new URL('../src/main.mjs', import.meta.url), 'utf8');
+  function hostCode(start, end) {
+    const begin = source.indexOf(start), finish = source.indexOf(end, begin);
+    assert.ok(begin >= 0 && finish > begin);
+    return source.slice(begin, finish);
+  }
+  const reset = hostCode('  function resetPack5ForWorld(){', '  // G2B only:');
+  const mount = hostCode('  async function ensurePack5Loaded(){', "  pack5Enabled.addEventListener('change'")
+    .replace("import('./pack5-integration/live-adapter.mjs')", 'requestAdapter()')
+    .replace("import('./pack5-integration/terrain-buffer.mjs')", 'requestGpu()');
+  assert.match(mount, /requestAdapter\(\)/);
+  assert.match(mount, /requestGpu\(\)/);
+  let ready;
+  const module = new Promise(resolve => { ready = resolve; });
+  const gl = mockGl();
+  const host = new Function('ports', `
+    const { firstA, storage: localStorage, gl, requestAdapter, requestGpu,
+      savedPack5EditBlocker, createManual14SavedBridge, prepareManual14MasonryRecovery } = ports;
+    const document = { getElementById: () => ({}), createElement: () => ({}) };
+    const pack5Family = { replaceChildren(){}, append(){} }, pack5Status = {};
+    const alphaPreview = false, storageReadOnly = false, caveSession = null, temporalSlot = null;
+    const developmentHost = null, villagePlayLease = null;
+    const constructionLease = () => villagePlayLease;
+    const player = { x: 1, feet: 22, z: 3 }, eye = () => [1, 23.55, 3];
+    const manual14MeshCache = new Map(), refreshPack5Variants = () => {};
+    const rebuildUpperPack5 = () => { throw Error('Unexpected upper geometry'); };
+    const refreshManual14Cells = rebuildUpperPack5;
+    let pack5Builder = null, pack5Gpu = null, pack5LoadFailure = null, pack5Mode = false;
+    let pack5LoadPromise = null, pack5LoadWorld = null, creativePack5Owned = false, pack5ToggleEpoch = 0;
+    let world = firstA, manual14 = createManual14SavedBridge(world, localStorage);
+    ${reset}
+    ${mount}
+    return {
+      ensure: ensurePack5Loaded,
+      switchTo(next) {
+        world = next;
+        manual14 = createManual14SavedBridge(world, localStorage);
+        resetPack5ForWorld();
+      },
+      get builder() { return pack5Builder; },
+      get gpu() { return pack5Gpu; }
+    };
+  `)({ firstA, storage, gl, requestAdapter: () => module, requestGpu: () => Promise.resolve({createPack5GpuStream}),
+    savedPack5EditBlocker, createManual14SavedBridge, prepareManual14MasonryRecovery });
+
+  const retiredA = host.ensure();
+  host.switchTo(worldB);
+  const retiredB = host.ensure();
+  host.switchTo(reopenedA);
+  const current = host.ensure();
+  const opened = [];
+  ready({createPack5LiveAdapter(world, options) {
+    opened.push(world);
+    return createPack5LiveAdapter(world, options);
+  }});
+
+  assert.deepEqual(await Promise.all([retiredA, retiredB, current]), [false, false, true]);
+  assert.deepEqual(opened, [reopenedA]);
+  assert.equal(firstA.pack5Layer, undefined);
+  assert.equal(worldB.pack5Layer, undefined);
+  assert.equal(reopenedA.pack5Layer, host.builder.layer);
+  assert.equal(host.builder.load.recovered, true);
+  assert.deepEqual(host.builder.snapshot(), journalSnapshot);
+  assert.ok(host.builder.layer.cell(journalOnly));
+  assert.equal(host.builder.layer.cell(b), null);
+
+  const attrs = {atPos:0,atColor:1,atUv:2,atMat:3}, formerGpu = host.gpu;
+  assert.ok(formerGpu.draw(attrs) > 0);
+  assert.equal(formerGpu.refresh([4096, 23.55, 4096]), true);
+  assert.equal(formerGpu.draw(attrs), 0);
+  assert.deepEqual(host.builder.snapshot(), journalSnapshot);
+  assert.equal(formerGpu.refresh([1, 23.55, 3]), true);
+  assert.ok(formerGpu.draw(attrs) > 0);
+  host.switchTo(worldB);
+  assert.equal(formerGpu.draw(attrs), 0);
+  assert.equal(formerGpu.stats().bytes, 0);
+  assert.equal(host.builder, null);
+  assert.equal(await host.ensure(), true);
+  assert.deepEqual(opened, [reopenedA, worldB]);
+  assert.equal(worldB.pack5Layer, host.builder.layer);
+  assert.deepEqual(host.builder.snapshot(), protectedB.snapshot());
+  assert.equal(host.builder.layer.cell(journalOnly), null);
+  assert.ok(host.gpu.draw(attrs) > 0);
+  assert.deepEqual(storage.m, bytes);
 });

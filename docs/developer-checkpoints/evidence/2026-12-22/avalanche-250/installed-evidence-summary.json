@@ -1,0 +1,112 @@
+{
+  "schema": "mythwrought.avalanche-ordinary-city-installed-evidence.v1",
+  "status": "unsigned-qualified-evidence-for-owner-review",
+  "scopeOnly": "exact optional staffed Snow City healer source; never a replacement for mandatory City roles",
+  "canonicalId": "r4:healers-house:snow:medium:01",
+  "sourceVersion": "f5654e160395cad937d5ff7e5d638368097dbe771819088442c9ad5a8ec43495",
+  "sourceArchiveSha256": "4e91151de3d36af9407620f0733b3eb5df9f57ee12083ca306df4300a04bd83b",
+  "base": "5f744d3b04beb33084e17d97f3754a776033a250",
+  "stage": "20261222-v1527099",
+  "manifest": "e646a66571d7855c7a932c76b638f5a37123ba58c2db1c5e6c19eedd57a070ef",
+  "setupSha256": "b3994688763106d8acd3dc29c2458de2a8ec423513cf6f5e7898d979aab77edd",
+  "sites": [
+    {
+      "scope": {
+        "site": "civ:surface-v1:1417612859:-1:2",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "plot": {
+        "canonicalId": "r4:healers-house:snow:medium:01",
+        "sourceVersion": "f5654e160395cad937d5ff7e5d638368097dbe771819088442c9ad5a8ec43495",
+        "origin": [
+          -280,
+          12,
+          1931
+        ],
+        "turns": 0
+      },
+      "native": {
+        "sha256": "1f9dc55a2b4b03d54de16505a7129dbb65882d02a237c6da213ca803e1dbb84f",
+        "workdaySha256": "edf35dce00b5846a04566a1136eb5b4b893eff791ff0693dba6a73868fed85be"
+      },
+      "placementSha256": "9631c9d2b51d946c2cb076d2a888d9ff255d77ea70f97511b7013edae6506c6b",
+      "pavingSha256": "04676865628db8bf5bf5400de06c432fdf34dd890807aeceec36c2a60bef58d1",
+      "installed": {
+        "sha256": "b95dd60bab78c0e2716cadd57f9d83dc3e7099b485229d2f746405d6eb7ee996",
+        "journalSha256": "121eb4e0873ba18d5a58c56dd14caa8f8bb3accadffefbba44269010dc2ffa67",
+        "workdaySha256": "58bf2ef4edc24957836692984328a0db0a6550bc35cd6a8c44ea530a6dd1dbbb",
+        "warmWorkerId": "civ:surface-v1:1417612859:-1:2:avalanche-field-hospital:healer",
+        "coldWorkerId": "civ:surface-v1:1417612859:-1:2:avalanche-field-hospital:healer",
+        "normalSave": true,
+        "originStopped": true,
+        "freshBrowser": true,
+        "declaredPlayerWalk": false
+      },
+      "aid": {
+        "healthBefore": 100,
+        "healthAfterCombat": 93,
+        "healthAfterAid": 100
+      }
+    },
+    {
+      "scope": {
+        "site": "civ:surface-v1:1775983142:-9:4",
+        "seed": 1775983142,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "plot": {
+        "canonicalId": "r4:healers-house:snow:medium:01",
+        "sourceVersion": "f5654e160395cad937d5ff7e5d638368097dbe771819088442c9ad5a8ec43495",
+        "origin": [
+          -6530,
+          7,
+          3332
+        ],
+        "turns": 0
+      },
+      "native": {
+        "sha256": "dc8501d00ffbcc145114b4be74e061c78ee7dd22c69a38eb8eef12458986f869",
+        "workdaySha256": "6f23471135f670905057682c7ad1eace4e69eb21b1e366fca49fdaabaa9e10d4"
+      },
+      "placementSha256": "fa79ca7814205ac034e6ce1ad66aa71dcee290b28c361b15c8252a6207d572ac",
+      "pavingSha256": "2a3c2945e918811926d32cd5abd3ce302a2a8d8dba08537ed4c92fc604873f5b",
+      "installed": {
+        "sha256": "e6ba21feeb6a46a95c1ae06b5b07dabc855edf1eb9ff1e15cb2150e170cf6436",
+        "journalSha256": "31f35c2de2260ce8e223c8e62e907ebc9ef80990e38c3d97e326a25715869e99",
+        "workdaySha256": "fbef1000e3b4dc0ac097bce428203a742faab651df1c189fe251b45f8b1648c1",
+        "warmWorkerId": "civ:surface-v1:1775983142:-9:4:avalanche-field-hospital:healer",
+        "coldWorkerId": "civ:surface-v1:1775983142:-9:4:avalanche-field-hospital:healer",
+        "normalSave": true,
+        "originStopped": true,
+        "freshBrowser": true,
+        "declaredPlayerWalk": false
+      },
+      "aid": {
+        "healthBefore": 100,
+        "healthAfterCombat": 93,
+        "healthAfterAid": 100
+      }
+    }
+  ],
+  "visual": {
+    "path": "avalanche-first-browser-a/avalanche-exterior.png",
+    "sha256": "b3f2619d5064389339df593ad7d46858d8584a87bbaadf6939f8136dbfa4bde4",
+    "ownerReviewed": false
+  },
+  "intakeReviewRequired": true,
+  "officialClosureFiles": {
+    "src/civilization/avalanche-hospital.mjs": "0f7a8b53856f022e50dab576cccd984c25f462fcfce0353494ca87231ca75d5d",
+    "src/civilization/city-capability.mjs": "eba2899c437d9014b842e2b86e4ad4aed354a3a6f74a839c952010ece6337353",
+    "src/civilization/garden-court-health.mjs": "22670d8c4dd885c34c3a3ae02da23ec3b084a24f3e17b499d4d818d06ec601f3",
+    "src/civilization/workplace-citizen.mjs": "4d089c5df0c194de22048a1df5e5ada8902ac634fc6e12f2ebb2daab3d221521",
+    "src/civilization/service-placement.mjs": "09a5c342d0e9e4d1a65a1c3ada943ba0865837588dc5e3abf0310b00b08d3440",
+    "src/civilization/snow-city-service-bearing.mjs": "3f6d20f4b63e9180aa7f4aaebc94e00f2de182edb4459a1004031d6d9fb3c46d",
+    "src/civilization/snow-city-hill-preview.mjs": "f69fcba0adb0702cf92bff31377197e9853d6824c8a0361af5dabbdb3f51b929",
+    "src/mobs/live-game.mjs": "8ea6387122cb5fcac76ea8b0c1c82522da66443f1267c60fa3d16ddffd819f94",
+    "src/mobs/engine.mjs": "443cbadb50b475bdca992ee8a9f98bbd6604058f474800ff10da8294be3ce2e1",
+    "src/age-of-integration/world-health-owner.mjs": "421b134a2ab39282a3143f9d40fc961413306ebab7dac93f3dfc9a933355dfac"
+  },
+  "admitted": false,
+  "published": false
+}

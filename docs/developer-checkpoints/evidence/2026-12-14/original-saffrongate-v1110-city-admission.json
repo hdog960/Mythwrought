@@ -1,0 +1,58 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 121,
+  "newlyAdmitted": 1,
+  "entries": [
+    {
+      "canonicalId": "r4:schoolhouse:desert:medium:01",
+      "sourceVersion": "27ae8b4099f06a2771a1563cc65db6db291e2ba9f5773393d5c9a8fb1572df8a",
+      "classes": [
+        "city"
+      ],
+      "role": "original teacher and Adventure Journal study",
+      "native": "sha256:9a80fa53d38e9dc208c9d70ce738ac17c847866ac88a6c9578f026d9b01d750b#r4:schoolhouse:desert:medium:01",
+      "functional": "sha256:93d2c1539830873fe5d330f0d4c371b0dda3bb9f8b5fe497419b70f3a3dc84de#r4:schoolhouse:desert:medium:01",
+      "authenticatedCourse": "sha256:6f171f4309d9cf6b5aa190832bf5c3a86e5e14a9080361dbe97b4e430d9ba9b7#r4:schoolhouse:desert:medium:01",
+      "originalPlacement": {
+        "site": "civ:surface-v1:1467945716:3:-1",
+        "origin": [
+          2663,
+          12,
+          -277
+        ],
+        "turns": 0,
+        "stage": "5eca56e95a461389ff834887b6d6771f65ebcc5ffb8d591fe345adea2d00f753",
+        "receipt": "sha256:9a80fa53d38e9dc208c9d70ce738ac17c847866ac88a6c9578f026d9b01d750b#r4:schoolhouse:desert:medium:01"
+      },
+      "additionalPlacements": [
+        {
+          "site": "civ:surface-v1:1417612859:0:-4",
+          "origin": [
+            373,
+            11,
+            -2704
+          ],
+          "turns": 0,
+          "stage": "204935ed1daaa26f65e4c98574e2e2b8c3640a853a0ec959ba4e30bbd50ce042",
+          "receipt": "sha256:a726dcd86eccfcba5e3997d0eebcc32c94e53ce35dc61110e4eff853c4b79b94#r4:schoolhouse:desert:medium:01"
+        }
+      ],
+      "installedPlacement": {
+        "scope": {
+          "site": "civ:surface-v1:32231:3:4",
+          "seed": 32231,
+          "generator": "mythwrought-world-ascension-v55"
+        },
+        "stage": "2bae34e2d91350dbae405a93c4d4cf939a5a4611e3c2ce675bc797f6a85e9de3",
+        "lessonRevision": 3
+      },
+      "source": {
+        "path": "src/building-pool/roadmap-4b/m3-schoolhouses-second5.mjs",
+        "blob": "f2819fbc00be2055efa4e866e8c8e95d28671b2a"
+      },
+      "placementContractSha256": "24ce6a21d7bed69d4a70a14d5a60a4fa80b36d58d5b749f393bf2b3812214133"
+    }
+  ]
+}

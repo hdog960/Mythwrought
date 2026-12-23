@@ -1,0 +1,109 @@
+{
+  "mode": "cold",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:0:-4",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:tailor:desert:large:03",
+    "sourceVersion": "0ed399b39aeb380e5cd52e238b23cfc087fb28879d9dde78e1a0d1619f510639",
+    "origin": [
+      398,
+      11,
+      -2769
+    ],
+    "turns": 1
+  },
+  "pair": [
+    "c84065fe2b119897ca9f8c04ffe94a86a1b62c8d52a0b29cf2a08ac00c4b5847",
+    "0eba5b7c9653bf9a76453cd374ad2f7fcadb4295e35ae2fac01db058b9470912"
+  ],
+  "beforeBanks": {
+    "base": "1cfc229902d320484ffaa6535b09c5d43d0ec6b50985237198749de7e90f750f",
+    "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+    "pack2": "fe44a8cccd89edae70b54c5e58399979bd7d8b12643a8396ad62d089a781b692",
+    "manual14": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738",
+    "pack5": "fe44a8cccd89edae70b54c5e58399979bd7d8b12643a8396ad62d089a781b692"
+  },
+  "owners": {
+    "base": "0537e7e6299f3cc9834c1472b04059ddc6cc5069e9607914e23afe0d200d94a5",
+    "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+    "pack2": "4d9e431f26707b7130f3f99af128d695d497d200c14c22d328bf9d1721496251",
+    "manual14": "69b1889061efe602838b9f50e2fea49ea74c97bc0801198068899b6b227172fe",
+    "pack5": "62228fdd8cc460388ad626363282c16d8fa01295c6c2ebd00fea32ac87f99170"
+  },
+  "roadsSha256": "30c013f8fb9d082b8a0cef77bfda38f0296c63b7ef0925218d58cecc1f54b5c7",
+  "sealSha": "9e55af65443815aae2906702779a9d473209fb31baf3d7c6d6acb636b2e51e56",
+  "devOnly": true,
+  "catalogAuthority": false,
+  "errors": [],
+  "originClosed": "ECONNREFUSED",
+  "console": [
+    "<meta name=\"apple-mobile-web-app-capable\" content=\"yes\"> is deprecated. Please include <meta name=\"mobile-web-app-capable\" content=\"yes\">",
+    "[.WebGL-0x614c02247400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x614c02247400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x614c02247400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x614c02247400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "custody": "stock-normal-city-receiving",
+  "saved": {
+    "owners": {
+      "base": "0537e7e6299f3cc9834c1472b04059ddc6cc5069e9607914e23afe0d200d94a5",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "4d9e431f26707b7130f3f99af128d695d497d200c14c22d328bf9d1721496251",
+      "manual14": "69b1889061efe602838b9f50e2fea49ea74c97bc0801198068899b6b227172fe",
+      "pack5": "62228fdd8cc460388ad626363282c16d8fa01295c6c2ebd00fea32ac87f99170"
+    },
+    "placement": [
+      "c84065fe2b119897ca9f8c04ffe94a86a1b62c8d52a0b29cf2a08ac00c4b5847",
+      "0eba5b7c9653bf9a76453cd374ad2f7fcadb4295e35ae2fac01db058b9470912"
+    ],
+    "rev": [
+      1,
+      2
+    ],
+    "wallet": 880,
+    "commerce": {
+      "stock": 0,
+      "currencyRef": "adventure:coin",
+      "currencyLabel": "coins",
+      "itemId": "artifice:material:sandhem-finished-robe",
+      "merchantId": "r2:tailor:desert:large:03"
+    },
+    "pending": null,
+    "inventory": 1,
+    "actions": [
+      {
+        "revision": 6,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "civ:commerce:action",
+          "sourceRevision": "0",
+          "attemptId": "3a2d4a50-ad1a-4987-b71d-b5b5a835f450:action",
+          "expectedRevision": 5,
+          "evidence": "{\"scope\":{\"worldId\":\"world:1417612859:civ:surface-v1:1417612859:0:-4\",\"profileId\":\"mythwrought-world-ascension-v120\",\"generation\":\"combined-civ-placement-v1\",\"actorId\":\"civ-builder\"},\"attemptId\":\"3a2d4a50-ad1a-4987-b71d-b5b5a835f450:action\",\"itemId\":\"artifice:material:sandhem-finished-robe\",\"merchantId\":\"r2:tailor:desert:large:03\",\"side\":\"buy\",\"quantity\":1,\"expectedAggregateRevision\":5,\"expectedStockRevision\":1,\"expectedCatalogRevision\":\"civ:sandhem:wares-v1\",\"expectedValuationRevision\":\"adventure:ad5:sandhem-v1\",\"expectedStockPolicyRevision\":\"adventure:ad6:sandhem-workday-v1\",\"expectedCurrencyRef\":\"adventure:coin\",\"expectedTotalUnits\":120}"
+        },
+        "claim": "3a2d4a50-ad1a-4987-b71d-b5b5a835f450:action",
+        "outcome": "{\"kind\":\"adventure-trade\",\"pendingRevision\":\"3a2d4a50-ad1a-4987-b71d-b5b5a835f450\",\"quoteId\":\"3a2d4a50-ad1a-4987-b71d-b5b5a835f450\",\"merchantId\":\"r2:tailor:desert:large:03\",\"itemId\":\"artifice:material:sandhem-finished-robe\",\"side\":\"buy\",\"quantity\":1,\"currencyRef\":\"adventure:coin\",\"totalUnits\":120}"
+      }
+    ],
+    "supply": [
+      {
+        "revision": 4,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "civ:commerce:restock",
+          "attemptId": "supply:1:restock",
+          "expectedRevision": 3,
+          "sourceRevision": "0",
+          "evidence": "1"
+        },
+        "claim": "supply:1:restock",
+        "outcome": "{\"kind\":\"adventure-merchant-restock\",\"merchantId\":\"r2:tailor:desert:large:03\",\"itemId\":\"artifice:material:sandhem-finished-robe\",\"cycle\":1,\"quantity\":1}"
+      }
+    ],
+    "schedule": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:1417612859:0:-4:sandhem:tailor\\\",\\\"placement\\\":\\\"c84065fe2b119897ca9f8c04ffe94a86a1b62c8d52a0b29cf2a08ac00c4b5847\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":38,\\\"wait\\\":1.1333333333333335,\\\"position\\\":[429.4884409022078,13,-2751.3982071693335],\\\"completedCycles\\\":1}}\",\"checksum\":\"d2edf1e2\"}"
+  },
+  "ok": true
+}

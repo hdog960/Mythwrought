@@ -1,0 +1,276 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "generator": "mythwrought-world-ascension-v45",
+  "site": {
+    "id": "civ:surface-v1:19777:7:5",
+    "classification": "city",
+    "biome": "snow",
+    "center": [
+      5696,
+      10,
+      4130
+    ],
+    "radius": 48,
+    "minY": 6,
+    "maxY": 10,
+    "bearingSamples": 20,
+    "surfaceMaterials": [
+      272,
+      276,
+      279
+    ],
+    "waterSamples": 0
+  },
+  "census": {
+    "minX": 5184,
+    "minZ": 3618,
+    "size": 1024,
+    "columns": 1048576,
+    "usable": 466243
+  },
+  "protectedNeighborSites": [
+    "civ:surface-v1:19777:6:5",
+    "civ:surface-v1:19777:7:6"
+  ],
+  "offered": 44,
+  "expanded": true,
+  "selected": [
+    {
+      "id": "r1:bathhouse:snow:large:001",
+      "sourceVersion": "b0370576dc6b0f9c61b91bcb2ca49217d4e59165576e434404e171b2815110d1",
+      "origin": [
+        5697,
+        10,
+        4333
+      ],
+      "turns": 0,
+      "foundationCells": 1942,
+      "size": "large",
+      "category": "bathhouse"
+    },
+    {
+      "id": "r2:butcher:snow:medium:03",
+      "sourceVersion": "8996b217a9bedd13e1a619da035973271bd64f39c7fb16a2af498c6cd3811e36",
+      "origin": [
+        5549,
+        11,
+        4315
+      ],
+      "turns": 0,
+      "foundationCells": 1048,
+      "size": "medium",
+      "category": "butcher"
+    },
+    {
+      "id": "r1:inn:snow:medium:005",
+      "sourceVersion": "60ef35e33cf331d215c8ee2c5861456495274f5b55f17ef89ac67535e91e0c20",
+      "origin": [
+        5465,
+        9,
+        4319
+      ],
+      "turns": 0,
+      "foundationCells": 2084,
+      "size": "medium",
+      "category": "inn"
+    },
+    {
+      "id": "r4:healers-house:snow:medium:01",
+      "sourceVersion": "f5654e160395cad937d5ff7e5d638368097dbe771819088442c9ad5a8ec43495",
+      "origin": [
+        5750,
+        7,
+        4342
+      ],
+      "turns": 0,
+      "foundationCells": 447,
+      "size": "medium",
+      "category": "healers-house"
+    },
+    {
+      "id": "r1:farm-barn:snow:medium:001",
+      "sourceVersion": "ee311556bb44858344079f3ddf50c9703840f7fdd1b5f21355b94a6d78e8af7b",
+      "origin": [
+        5335,
+        7,
+        4463
+      ],
+      "turns": 0,
+      "foundationCells": 847,
+      "size": "medium",
+      "category": "farm-barn"
+    },
+    {
+      "id": "r1:tavern:snow:medium:001",
+      "sourceVersion": "e0b93a4830dd206d67207ffc0b45e7b2b8f3459bcc17ec09c0594a908278bae0",
+      "origin": [
+        5605,
+        9,
+        4311
+      ],
+      "turns": 0,
+      "foundationCells": 2175,
+      "size": "medium",
+      "category": "tavern"
+    },
+    {
+      "id": "r4:library:snow:medium:01",
+      "sourceVersion": "2c80c30e7d6e27954e9006f9e27cdf6309f7443339302a063f5cdc23758ea611",
+      "origin": [
+        5296,
+        9,
+        4332
+      ],
+      "turns": 0,
+      "foundationCells": 235,
+      "size": "medium",
+      "category": "library"
+    }
+  ],
+  "refused": {
+    "r1:house:snow:large:006": 12,
+    "r1:bathhouse:snow:large:001": 4,
+    "r1:house:snow:medium:008": 1
+  },
+  "sourceRefusals": [
+    {
+      "id": "r1:house:snow:large:002",
+      "asset": "pack5:084",
+      "at": [
+        5,
+        1,
+        19
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:house:snow:large:003",
+      "asset": "pack5:082",
+      "at": [
+        12,
+        1,
+        2
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:house:snow:large:004",
+      "asset": "pack5:084",
+      "at": [
+        14,
+        1,
+        20
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:house:snow:large:005",
+      "asset": "pack5:084",
+      "at": [
+        15,
+        1,
+        22
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:house:snow:large:007",
+      "asset": "pack5:084",
+      "at": [
+        6,
+        1,
+        22
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:house:snow:large:008",
+      "asset": "pack5:084",
+      "at": [
+        31,
+        1,
+        22
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:house:snow:medium:002",
+      "asset": "pack5:082",
+      "at": [
+        2,
+        1,
+        9
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:house:snow:medium:003",
+      "asset": "pack5:084",
+      "at": [
+        11,
+        1,
+        14
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:house:snow:medium:004",
+      "asset": "pack5:084",
+      "at": [
+        9,
+        1,
+        13
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:house:snow:medium:005",
+      "asset": "pack5:084",
+      "at": [
+        5,
+        1,
+        16
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:house:snow:medium:006",
+      "asset": "pack5:084",
+      "at": [
+        19,
+        1,
+        18
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:house:snow:medium:007",
+      "asset": "pack5:084",
+      "at": [
+        20,
+        1,
+        19
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:farm-barn:snow:large:001",
+      "reason": "Original fixture portal or bearing contract refused"
+    },
+    {
+      "id": "r1:greenhouse:snow:large:001",
+      "reason": "Original fixture portal or bearing contract refused"
+    },
+    {
+      "id": "r1:stable:snow:large:003",
+      "reason": "Unknown historical jamb material r1:stable:snow:large:003 11,1,18"
+    },
+    {
+      "id": "r1:stable:snow:medium:002",
+      "reason": "Unknown historical jamb material r1:stable:snow:medium:002 8,1,13"
+    }
+  ],
+  "productionAdmitted": false,
+  "state": "incomplete-settlement",
+  "minimum": 20
+}

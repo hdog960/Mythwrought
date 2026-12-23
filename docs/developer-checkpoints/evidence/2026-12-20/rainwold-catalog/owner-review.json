@@ -1,0 +1,131 @@
+{
+  "operator": "Dot",
+  "sourceVersion": "eb32ec0b9551af608e0382010c1f87068ecdf63938fbce1c0965aa0f3dd9875d",
+  "candidateCommit": "dc12c98e5ad9323e26ca649623f67c86a50ad7dd",
+  "expectedReceipts": [
+    "2ed5d9b2ecfff4e46aa14b81e5744bf77782274e030f8464fadb38ab65198490",
+    "8f3c4ffe8e836657c2ada61654703f0a8f3cf3fb6ad7d8187f6649a8cca43f99",
+    "70fbf7a1d92f13e2ca02c300e22e492b593c64027f119aa128d4fe294c3338e3"
+  ],
+  "assertions": [
+    {
+      "kind": "prefab",
+      "site": null,
+      "check": "structure",
+      "artifact": "3248d53973ea9d48d83e08c43f6aeaad3aeb6c8cda1824a13dc0bd490fb715b7"
+    },
+    {
+      "kind": "prefab",
+      "site": null,
+      "check": "collision",
+      "artifact": "3248d53973ea9d48d83e08c43f6aeaad3aeb6c8cda1824a13dc0bd490fb715b7"
+    },
+    {
+      "kind": "prefab",
+      "site": null,
+      "check": "entrance",
+      "artifact": "3248d53973ea9d48d83e08c43f6aeaad3aeb6c8cda1824a13dc0bd490fb715b7"
+    },
+    {
+      "kind": "prefab",
+      "site": null,
+      "check": "foundationContract",
+      "artifact": "3248d53973ea9d48d83e08c43f6aeaad3aeb6c8cda1824a13dc0bd490fb715b7"
+    },
+    {
+      "kind": "prefab",
+      "site": null,
+      "check": "renderBudget",
+      "artifact": "3248d53973ea9d48d83e08c43f6aeaad3aeb6c8cda1824a13dc0bd490fb715b7"
+    },
+    {
+      "kind": "prefab",
+      "site": null,
+      "check": "visual",
+      "artifact": "3248d53973ea9d48d83e08c43f6aeaad3aeb6c8cda1824a13dc0bd490fb715b7"
+    },
+    {
+      "kind": "prefab",
+      "site": null,
+      "check": "authoredRole",
+      "artifact": "3248d53973ea9d48d83e08c43f6aeaad3aeb6c8cda1824a13dc0bd490fb715b7"
+    },
+    {
+      "kind": "site",
+      "site": "civ:surface-v1:2131249359:-4:3",
+      "check": "bearing",
+      "artifact": "5ca8523372f05e386866bc84b450ae730cf91ff0782cfaf6915848c77fd5aeda"
+    },
+    {
+      "kind": "site",
+      "site": "civ:surface-v1:2131249359:-4:3",
+      "check": "road",
+      "artifact": "5ca8523372f05e386866bc84b450ae730cf91ff0782cfaf6915848c77fd5aeda"
+    },
+    {
+      "kind": "site",
+      "site": "civ:surface-v1:2131249359:-4:3",
+      "check": "gameplay",
+      "artifact": "49064f66d607b844f34e9eed0253df2aa83a29e3f36e5717237a9d9415b15e30"
+    },
+    {
+      "kind": "site",
+      "site": "civ:surface-v1:2131249359:-4:3",
+      "check": "settingsSave",
+      "artifact": "49064f66d607b844f34e9eed0253df2aa83a29e3f36e5717237a9d9415b15e30"
+    },
+    {
+      "kind": "site",
+      "site": "civ:surface-v1:2131249359:-4:3",
+      "check": "offlineRecovery",
+      "artifact": "49064f66d607b844f34e9eed0253df2aa83a29e3f36e5717237a9d9415b15e30"
+    },
+    {
+      "kind": "site",
+      "site": "civ:surface-v1:1518278573:-4:3",
+      "check": "bearing",
+      "artifact": "9a85a9e933c256bd1e8c4d4be79c28ca37bd7db02ae80fd413559a54b74b4cb3"
+    },
+    {
+      "kind": "site",
+      "site": "civ:surface-v1:1518278573:-4:3",
+      "check": "road",
+      "artifact": "9a85a9e933c256bd1e8c4d4be79c28ca37bd7db02ae80fd413559a54b74b4cb3"
+    },
+    {
+      "kind": "site",
+      "site": "civ:surface-v1:1518278573:-4:3",
+      "check": "gameplay",
+      "artifact": "132919cd72c2b9ad63a2ecb5b8e84b4f25b4af5cd0696f3afef51659b1ed680b"
+    },
+    {
+      "kind": "site",
+      "site": "civ:surface-v1:1518278573:-4:3",
+      "check": "settingsSave",
+      "artifact": "132919cd72c2b9ad63a2ecb5b8e84b4f25b4af5cd0696f3afef51659b1ed680b"
+    },
+    {
+      "kind": "site",
+      "site": "civ:surface-v1:1518278573:-4:3",
+      "check": "offlineRecovery",
+      "artifact": "132919cd72c2b9ad63a2ecb5b8e84b4f25b4af5cd0696f3afef51659b1ed680b"
+    },
+    {
+      "kind": "supplemental-visual",
+      "site": "civ:surface-v1:1518278573:-4:3",
+      "check": "initial-load-and-return",
+      "artifact": "e976c04f0eb8930f8130e48d9e55422c4d3192b4f8aba9d919c67257802e0727"
+    }
+  ],
+  "result": {
+    "newlyAdmitted": 1,
+    "qualifiedVersions": 222,
+    "geometryReads": 1,
+    "decisionSha256": "91cf1af943f4642c64c0db5f3c06d2bd5c500581c160fc43ce0fc8a034a24203"
+  },
+  "repeat": {
+    "newlyAdmitted": 0,
+    "qualifiedVersions": 222,
+    "geometryReads": 0
+  }
+}

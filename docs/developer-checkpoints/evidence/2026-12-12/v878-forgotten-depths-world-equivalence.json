@@ -1,0 +1,101 @@
+{
+  "beforeCommit": "71ae39706f70cac35f9f503d3de809281492ea15",
+  "timing": "Single fresh Windows Node process per revision, benchmark observed other local work. Geometry and save comparison is exact.",
+  "sameNativeWorlds": true,
+  "trials": [
+    {
+      "seed": 28461,
+      "generator": "mythwrought-world-ascension-v48",
+      "admits": false,
+      "refusal": "No complete generated Underworld route is available for this seed",
+      "beforeMs": 3383,
+      "afterMs": 1755
+    },
+    {
+      "seed": 27051,
+      "generator": "mythwrought-world-ascension-v47",
+      "admits": true,
+      "site": {
+        "region": [
+          0,
+          0
+        ],
+        "graphDigest": "fd1:45e73d4cd889a3fc",
+        "connection": [
+          380,
+          -136,
+          139
+        ],
+        "approach": [
+          [
+            379,
+            -136,
+            139
+          ]
+        ],
+        "socket": [
+          424,
+          -136,
+          139
+        ],
+        "offset": [
+          -1496,
+          -87,
+          -2160
+        ]
+      },
+      "cutDigest": "4c84c13cdf89bf9675803d935d9a0e6de2b918f9742ead0b24ec6c7f4448e020",
+      "saveDigest": "f68328af382f0adb02c02020d1842cb5b70cef9c323411d99692a074884565cb",
+      "landing": [
+        367,
+        -170,
+        143
+      ],
+      "beforeMs": 6094,
+      "afterMs": 3782
+    },
+    {
+      "seed": 30248,
+      "generator": "mythwrought-world-ascension-v48",
+      "admits": true,
+      "site": {
+        "region": [
+          0,
+          0
+        ],
+        "graphDigest": "fd1:3108ee8d7a856891",
+        "connection": [
+          648,
+          -146,
+          129
+        ],
+        "approach": [
+          [
+            647,
+            -146,
+            129
+          ]
+        ],
+        "socket": [
+          772,
+          -146,
+          129
+        ],
+        "offset": [
+          -1504,
+          -57,
+          -2075
+        ]
+      },
+      "cutDigest": "58b10ef8b71a36a063373def626dd2e4cd8a57d490d9ae3fea5d5542b2737c07",
+      "saveDigest": "b07c8ec2e3519b9748227ac6452e6b0fa972c436dce069b3d0c4c9bd5e5e3594",
+      "landing": [
+        640,
+        -176,
+        138
+      ],
+      "beforeMs": 10411,
+      "afterMs": 6367
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "seed": -757,
+  "generator": "mythwrought-world-ascension-v81",
+  "browser": "159.0.8154.58",
+  "errors": [],
+  "build": "20261212-surveyed-seed-propagation-combined-rc1",
+  "stage": "reap both mature crops after one original world day",
+  "ore": [
+    [
+      94,
+      -21,
+      152
+    ],
+    [
+      98,
+      -21,
+      158
+    ],
+    [
+      99,
+      -21,
+      152
+    ],
+    [
+      92,
+      -27,
+      154
+    ],
+    [
+      92,
+      -27,
+      155
+    ]
+  ],
+  "seedPropagation": {
+    "station": {
+      "x": 296.5,
+      "z": 1225.496586489858,
+      "feet": 23.001,
+      "yaw": -2.1580107834962825,
+      "seed": -757,
+      "creative": false,
+      "onGround": true
+    },
+    "worldDayMs": 1440000,
+    "growingRecords": [
+      {
+        "cell": [
+          297,
+          23,
+          1222
+        ],
+        "plant": "aw:cloud-clover",
+        "item": "clover-seed",
+        "cycles": 1,
+        "readyAt": 1797066182193
+      },
+      {
+        "cell": [
+          293,
+          22,
+          1223
+        ],
+        "plant": "aw:sun-grass",
+        "item": "sun-grass-grain",
+        "cycles": 1,
+        "readyAt": 1797066188993
+      }
+    ],
+    "finalRecords": [
+      {
+        "cell": [
+          297,
+          23,
+          1222
+        ],
+        "plant": "aw:cloud-clover",
+        "item": "clover-seed",
+        "cycles": 1,
+        "readyAt": null
+      },
+      {
+        "cell": [
+          293,
+          22,
+          1223
+        ],
+        "plant": "aw:sun-grass",
+        "item": "sun-grass-grain",
+        "cycles": 1,
+        "readyAt": null
+      }
+    ],
+    "exactOfflineRecovery": true,
+    "actions": [
+      {
+        "revision": 18,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:seed-propagation",
+          "sourceRevision": "seed-plot:1",
+          "expectedRevision": 17,
+          "attemptId": "aw:gateway:v2:-757:96:-28:155:seed:aw:cloud-clover:plant:1",
+          "evidence": "{\"action\":\"plant\",\"cell\":[297,23,1222],\"soil\":\"aw:dreamwood\",\"plant\":\"aw:cloud-clover\",\"item\":\"clover-seed\",\"revision\":1,\"time\":1797064742193}"
+        },
+        "claim": "aw:gateway:v2:-757:96:-28:155:seed:aw:cloud-clover:plant:1",
+        "outcome": "{\"action\":\"plant\",\"cell\":[297,23,1222],\"plant\":\"aw:cloud-clover\",\"item\":\"clover-seed\",\"quantity\":-1,\"readyAt\":1797066182193}"
+      },
+      {
+        "revision": 20,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:seed-propagation",
+          "sourceRevision": "seed-plot:2",
+          "expectedRevision": 19,
+          "attemptId": "aw:gateway:v2:-757:96:-28:155:seed:aw:sun-grass:plant:1",
+          "evidence": "{\"action\":\"plant\",\"cell\":[293,22,1223],\"soil\":\"aw:dreamwood\",\"plant\":\"aw:sun-grass\",\"item\":\"sun-grass-grain\",\"revision\":2,\"time\":1797064748993}"
+        },
+        "claim": "aw:gateway:v2:-757:96:-28:155:seed:aw:sun-grass:plant:1",
+        "outcome": "{\"action\":\"plant\",\"cell\":[293,22,1223],\"plant\":\"aw:sun-grass\",\"item\":\"sun-grass-grain\",\"quantity\":-1,\"readyAt\":1797066188993}"
+      },
+      {
+        "revision": 22,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:seed-propagation",
+          "sourceRevision": "seed-plot:2",
+          "expectedRevision": 21,
+          "attemptId": "aw:gateway:v2:-757:96:-28:155:seed:aw:cloud-clover:harvest:1",
+          "evidence": "{\"action\":\"harvest\",\"cell\":[297,23,1222],\"soil\":\"aw:dreamwood\",\"plant\":\"aw:cloud-clover\",\"item\":\"clover-seed\",\"revision\":2,\"time\":1797066196997}"
+        },
+        "claim": "aw:gateway:v2:-757:96:-28:155:seed:aw:cloud-clover:harvest:1",
+        "outcome": "{\"action\":\"harvest\",\"cell\":[297,23,1222],\"plant\":\"aw:cloud-clover\",\"item\":\"clover-seed\",\"quantity\":1,\"readyAt\":null}"
+      },
+      {
+        "revision": 23,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:seed-propagation",
+          "sourceRevision": "seed-plot:3",
+          "expectedRevision": 22,
+          "attemptId": "aw:gateway:v2:-757:96:-28:155:seed:aw:sun-grass:harvest:1",
+          "evidence": "{\"action\":\"harvest\",\"cell\":[293,22,1223],\"soil\":\"aw:dreamwood\",\"plant\":\"aw:sun-grass\",\"item\":\"sun-grass-grain\",\"revision\":3,\"time\":1797066198782}"
+        },
+        "claim": "aw:gateway:v2:-757:96:-28:155:seed:aw:sun-grass:harvest:1",
+        "outcome": "{\"action\":\"harvest\",\"cell\":[293,22,1223],\"plant\":\"aw:sun-grass\",\"item\":\"sun-grass-grain\",\"quantity\":1,\"readyAt\":null}"
+      }
+    ]
+  },
+  "returnReceipt": {
+    "revision": 25,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:crossing-settled",
+      "attemptId": "crossing:23",
+      "expectedRevision": 24,
+      "sourceRevision": "pair:aw:pair:-757:96:-28:155",
+      "evidence": "{\"id\":\"crossing:23\",\"revision\":23,\"pairId\":\"aw:pair:-757:96:-28:155\",\"source\":{\"dimension\":\"aetherwilds_v1\",\"x\":296,\"y\":23,\"z\":1225},\"sourceRod\":{\"dimension\":\"aetherwilds_v1\",\"x\":297,\"y\":23,\"z\":1225},\"targetRod\":{\"dimension\":\"main\",\"x\":97,\"y\":-27,\"z\":154},\"destination\":{\"dimension\":\"main\",\"x\":96,\"y\":-27,\"z\":153}}"
+    },
+    "claim": "aw:crossed:crossing:23",
+    "outcome": "{\"type\":\"commit-dimensional-location\",\"id\":\"crossing:23\",\"expectedRevision\":24,\"destination\":{\"dimension\":\"main\",\"x\":96,\"y\":-27,\"z\":153},\"pairId\":\"aw:pair:-757:96:-28:155\"}"
+  },
+  "offlineDestination": true,
+  "receipt": {
+    "revision": 1,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:gateway-relic",
+      "attemptId": "aw:gateway:v2:-757:96:-28:155",
+      "expectedRevision": 0,
+      "sourceRevision": "terrain:1",
+      "evidence": "{\"siteId\":\"aw:gateway:v2:-757:96:-28:155\",\"pedestal\":{\"x\":96,\"y\":-25,\"z\":155},\"revision\":1}"
+    },
+    "claim": "aw:gateway:v2:-757:96:-28:155",
+    "outcome": "{\"item\":\"aetherheart\",\"quantity\":1}"
+  },
+  "offline": true,
+  "pass": true
+}

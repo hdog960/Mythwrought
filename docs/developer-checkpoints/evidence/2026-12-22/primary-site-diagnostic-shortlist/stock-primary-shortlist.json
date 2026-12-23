@@ -1,0 +1,122 @@
+{
+  "schema": "mythwrought.four-winds-prospective-descriptor-shortlist.v1",
+  "head": "f29a67bfaa9aa04ff874a50bb81af642766ce2d3",
+  "scope": {
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "source": {
+    "id": "r2:market-square:snow:medium:01",
+    "version": "25d9fea5d2a6aebfe58ed136b7aa324b28fcb8df4d55bc05d6dafdc137be5aaa",
+    "contractSha256": "ee8f55702e1b9932fd0c8918f7c0584b3cab06ef8025525d41c6900610f6af34",
+    "dimensions": [
+      37,
+      14,
+      35
+    ]
+  },
+  "checked": [
+    {
+      "region": [
+        -4,
+        -5
+      ],
+      "site": null,
+      "refusal": {
+        "site": "civ:surface-v1:1775983142:-4:-5",
+        "biome": "snow",
+        "reason": "excess-relief",
+        "minY": 2,
+        "maxY": 11,
+        "maximumRelief": 8,
+        "classification": "city",
+        "centerXZ": [
+          -2636,
+          -3539
+        ]
+      }
+    },
+    {
+      "region": [
+        -10,
+        -10
+      ],
+      "site": null,
+      "refusal": {
+        "site": "civ:surface-v1:1775983142:-10:-10",
+        "biome": "snow",
+        "reason": "center-bearing-missing",
+        "x": -7247,
+        "z": -7277,
+        "classification": "city",
+        "centerXZ": [
+          -7247,
+          -7277
+        ]
+      }
+    },
+    {
+      "region": [
+        -12,
+        -10
+      ],
+      "site": {
+        "id": "civ:surface-v1:1775983142:-12:-10",
+        "classification": "city",
+        "biome": "snow",
+        "center": [
+          -8860,
+          9,
+          -7312
+        ],
+        "radius": 48,
+        "minY": 5,
+        "maxY": 12,
+        "bearingSamples": 25,
+        "surfaceMaterials": [
+          272,
+          276,
+          279
+        ],
+        "waterSamples": 0
+      },
+      "refusal": null
+    }
+  ],
+  "descriptorAccepted": true,
+  "before": {
+    "base": [
+      "{\"schema\":1,\"seed\":1775983142,\"edits\":[]}",
+      "{\"version\":1,\"seed\":1775983142,\"checksum\":\"f5972bc0\",\"raw\":\"{\\\"schema\\\":1,\\\"seed\\\":1775983142,\\\"edits\\\":[]}\"}",
+      null
+    ],
+    "profile": [
+      "{\"version\":1,\"checksum\":\"ebf10197\",\"raw\":\"{\\\"kind\\\":\\\"mythwrought-generation-profile\\\",\\\"version\\\":1,\\\"generator\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"seed\\\":1775983142}\"}",
+      "{\"version\":1,\"checksum\":\"ebf10197\",\"raw\":\"{\\\"kind\\\":\\\"mythwrought-generation-profile\\\",\\\"version\\\":1,\\\"generator\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"seed\\\":1775983142}\"}"
+    ],
+    "pack2": [
+      null,
+      null,
+      null
+    ],
+    "manual14": [
+      null,
+      null
+    ],
+    "pack5": [
+      null,
+      null,
+      null
+    ],
+    "pack3": [
+      null,
+      null
+    ]
+  },
+  "beforeSha256": "769e557ebeb81cc5e8a4be4a9241be2d69459a1da4d7e8b9a1596bcd82fb61dd",
+  "beforeArchiveSha256": "bc4233cddf8bc8d429bf5fa59327feb4c75b926baa88afac8e2764aa0eea0a8e",
+  "lotAccepted": false,
+  "placement": false,
+  "roleGranted": false,
+  "admitted": false
+}

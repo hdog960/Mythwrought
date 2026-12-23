@@ -1,0 +1,10 @@
+# Elderwillow Three-Crown Bath Sanctuary original Forest Town admission #253
+
+Exact authored original source c06a877f56990a126387edb4966e4cea759c10e2b5f04d76b2351726f364fedc; owner-reviewed raw artifact digests recorded in raw-artifact-pins.json. All copied raw files are byte-identical except first-installed-public.json, a digest-linked sanitized copy with only local stack frames removed; the private raw bytes were verified at owner write. No private player save or unrelated filesystem is committed.
+
+- Independent ordinary Forest Town, seed 167826651, region 3,-4, exact native placement/road 44.609s. Actual stock free bath service available/performed, normal Settings Save, cold reopen after origin stopped and actual restored grounded same-role worker. First harness falsely expected commerce cycles on a noncommerce role and reports the resulting timeout; retained cold observations are authentic, first GL reading not reached. No claim that failed harness itself passed.
+- Independent ordinary Forest Town, seed 17666723, region -3,1, native 49.476s, normal installed service/Save/stopped-origin cold 86.705s; actual restored worker, institution landmark and owner+ledger, health100 and GL0. Prior Briarhall and named gate/support are physically disjoint from exact staged edits.
+- Both sites' exact physical authored roof cells 829/829; genuine frontage/continuous walls and bath court ceilings pictured. Pictures are close-range rather than full exterior silhouette. This is a single source admission, not a full town-composition endorsement.
+- Stock owner writer output preserves all previous 252 approval/source/geometry records in exact order, adding one staffed Town-only row.
+
+Original elapsed prompt timestamp is not verified; durations above are measured individual qualification phases, not total prompt-to-catalog time. Local focused typed verifier: set MYTHWROUGHT_ELDERWILLOW_REVIEW_DIR to owner-retained raw artifact directory and run tests/reviewed-forest-town-bath-job.test.mjs.

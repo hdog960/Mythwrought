@@ -1,0 +1,744 @@
+{
+  "originalVersions": 3030,
+  "qualifiedVersions": 136,
+  "geometryReads": 0,
+  "metadataReads": [
+    "ordinary-desert-production/production-approvals.json.gz",
+    "ordinary-desert-production/catalog.json.gz"
+  ],
+  "milliseconds": 458,
+  "villageBiomes": [
+    "desert",
+    "snow",
+    "temperate",
+    "mountain",
+    "enchanted-forest"
+  ],
+  "matrix": [
+    {
+      "biome": "temperate",
+      "classification": "village",
+      "originalSizes": [
+        6,
+        8
+      ],
+      "minimumResidents": 8,
+      "qualifiedVersions": 19,
+      "uniqueBuildingCapacity": 17,
+      "missingRoles": [],
+      "byCount": [
+        {
+          "count": 6,
+          "possibleBeds": 9,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 7,
+          "possibleBeds": 11,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 8,
+          "possibleBeds": 13,
+          "state": "ready-for-terrain-survey"
+        }
+      ]
+    },
+    {
+      "biome": "temperate",
+      "classification": "town",
+      "originalSizes": [
+        12,
+        16
+      ],
+      "minimumResidents": 16,
+      "qualifiedVersions": 21,
+      "uniqueBuildingCapacity": 21,
+      "missingRoles": [
+        "market",
+        "craft",
+        "specialized-trade"
+      ],
+      "byCount": [
+        {
+          "count": 12,
+          "possibleBeds": 24,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 13,
+          "possibleBeds": 27,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 14,
+          "possibleBeds": 29,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 15,
+          "possibleBeds": 31,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 16,
+          "possibleBeds": 33,
+          "state": "insufficient-settlement-functions"
+        }
+      ]
+    },
+    {
+      "biome": "temperate",
+      "classification": "city",
+      "originalSizes": [
+        20,
+        30
+      ],
+      "minimumResidents": 32,
+      "qualifiedVersions": 15,
+      "uniqueBuildingCapacity": 15,
+      "missingRoles": [
+        "market",
+        "industry",
+        "civic",
+        "education",
+        "religion"
+      ],
+      "byCount": [
+        {
+          "count": 20,
+          "possibleBeds": 37,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 21,
+          "possibleBeds": 37,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 22,
+          "possibleBeds": 37,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 23,
+          "possibleBeds": 37,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 24,
+          "possibleBeds": 37,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 25,
+          "possibleBeds": 37,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 26,
+          "possibleBeds": 37,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 27,
+          "possibleBeds": 37,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 28,
+          "possibleBeds": 37,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 29,
+          "possibleBeds": 37,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 30,
+          "possibleBeds": 37,
+          "state": "insufficient-settlement-functions"
+        }
+      ]
+    },
+    {
+      "biome": "desert",
+      "classification": "village",
+      "originalSizes": [
+        6,
+        8
+      ],
+      "minimumResidents": 8,
+      "qualifiedVersions": 16,
+      "uniqueBuildingCapacity": 16,
+      "missingRoles": [],
+      "byCount": [
+        {
+          "count": 6,
+          "possibleBeds": 8,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 7,
+          "possibleBeds": 10,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 8,
+          "possibleBeds": 12,
+          "state": "ready-for-terrain-survey"
+        }
+      ]
+    },
+    {
+      "biome": "desert",
+      "classification": "town",
+      "originalSizes": [
+        12,
+        16
+      ],
+      "minimumResidents": 16,
+      "qualifiedVersions": 22,
+      "uniqueBuildingCapacity": 22,
+      "missingRoles": [],
+      "byCount": [
+        {
+          "count": 12,
+          "possibleBeds": 24,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 13,
+          "possibleBeds": 26,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 14,
+          "possibleBeds": 28,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 15,
+          "possibleBeds": 30,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 16,
+          "possibleBeds": 32,
+          "state": "ready-for-terrain-survey"
+        }
+      ]
+    },
+    {
+      "biome": "desert",
+      "classification": "city",
+      "originalSizes": [
+        20,
+        30
+      ],
+      "minimumResidents": 32,
+      "qualifiedVersions": 31,
+      "uniqueBuildingCapacity": 25,
+      "missingRoles": [],
+      "byCount": [
+        {
+          "count": 20,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 21,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 22,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 23,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 24,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 25,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 26,
+          "possibleBeds": 35,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 27,
+          "possibleBeds": 35,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 28,
+          "possibleBeds": 35,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 29,
+          "possibleBeds": 35,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 30,
+          "possibleBeds": 35,
+          "state": "insufficient-eligible-buildings"
+        }
+      ]
+    },
+    {
+      "biome": "snow",
+      "classification": "village",
+      "originalSizes": [
+        6,
+        8
+      ],
+      "minimumResidents": 8,
+      "qualifiedVersions": 21,
+      "uniqueBuildingCapacity": 21,
+      "missingRoles": [],
+      "byCount": [
+        {
+          "count": 6,
+          "possibleBeds": 9,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 7,
+          "possibleBeds": 12,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 8,
+          "possibleBeds": 14,
+          "state": "ready-for-terrain-survey"
+        }
+      ]
+    },
+    {
+      "biome": "snow",
+      "classification": "town",
+      "originalSizes": [
+        12,
+        16
+      ],
+      "minimumResidents": 16,
+      "qualifiedVersions": 24,
+      "uniqueBuildingCapacity": 24,
+      "missingRoles": [
+        "market",
+        "craft",
+        "specialized-trade"
+      ],
+      "byCount": [
+        {
+          "count": 12,
+          "possibleBeds": 24,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 13,
+          "possibleBeds": 27,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 14,
+          "possibleBeds": 29,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 15,
+          "possibleBeds": 31,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 16,
+          "possibleBeds": 33,
+          "state": "insufficient-settlement-functions"
+        }
+      ]
+    },
+    {
+      "biome": "snow",
+      "classification": "city",
+      "originalSizes": [
+        20,
+        30
+      ],
+      "minimumResidents": 32,
+      "qualifiedVersions": 15,
+      "uniqueBuildingCapacity": 15,
+      "missingRoles": [
+        "market",
+        "industry",
+        "civic",
+        "education",
+        "religion"
+      ],
+      "byCount": [
+        {
+          "count": 20,
+          "possibleBeds": 36,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 21,
+          "possibleBeds": 36,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 22,
+          "possibleBeds": 36,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 23,
+          "possibleBeds": 36,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 24,
+          "possibleBeds": 36,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 25,
+          "possibleBeds": 36,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 26,
+          "possibleBeds": 36,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 27,
+          "possibleBeds": 36,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 28,
+          "possibleBeds": 36,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 29,
+          "possibleBeds": 36,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 30,
+          "possibleBeds": 36,
+          "state": "insufficient-settlement-functions"
+        }
+      ]
+    },
+    {
+      "biome": "enchanted-forest",
+      "classification": "village",
+      "originalSizes": [
+        6,
+        8
+      ],
+      "minimumResidents": 8,
+      "qualifiedVersions": 18,
+      "uniqueBuildingCapacity": 16,
+      "missingRoles": [],
+      "byCount": [
+        {
+          "count": 6,
+          "possibleBeds": 9,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 7,
+          "possibleBeds": 11,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 8,
+          "possibleBeds": 13,
+          "state": "ready-for-terrain-survey"
+        }
+      ]
+    },
+    {
+      "biome": "enchanted-forest",
+      "classification": "town",
+      "originalSizes": [
+        12,
+        16
+      ],
+      "minimumResidents": 16,
+      "qualifiedVersions": 19,
+      "uniqueBuildingCapacity": 18,
+      "missingRoles": [
+        "market",
+        "craft",
+        "specialized-trade"
+      ],
+      "byCount": [
+        {
+          "count": 12,
+          "possibleBeds": 23,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 13,
+          "possibleBeds": 25,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 14,
+          "possibleBeds": 27,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 15,
+          "possibleBeds": 29,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 16,
+          "possibleBeds": 31,
+          "state": "insufficient-settlement-functions"
+        }
+      ]
+    },
+    {
+      "biome": "enchanted-forest",
+      "classification": "city",
+      "originalSizes": [
+        20,
+        30
+      ],
+      "minimumResidents": 32,
+      "qualifiedVersions": 10,
+      "uniqueBuildingCapacity": 10,
+      "missingRoles": [
+        "market",
+        "industry",
+        "civic",
+        "education",
+        "religion"
+      ],
+      "byCount": [
+        {
+          "count": 20,
+          "possibleBeds": 27,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 21,
+          "possibleBeds": 27,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 22,
+          "possibleBeds": 27,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 23,
+          "possibleBeds": 27,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 24,
+          "possibleBeds": 27,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 25,
+          "possibleBeds": 27,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 26,
+          "possibleBeds": 27,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 27,
+          "possibleBeds": 27,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 28,
+          "possibleBeds": 27,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 29,
+          "possibleBeds": 27,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 30,
+          "possibleBeds": 27,
+          "state": "insufficient-settlement-functions"
+        }
+      ]
+    },
+    {
+      "biome": "mountain",
+      "classification": "village",
+      "originalSizes": [
+        6,
+        8
+      ],
+      "minimumResidents": 8,
+      "qualifiedVersions": 19,
+      "uniqueBuildingCapacity": 18,
+      "missingRoles": [],
+      "byCount": [
+        {
+          "count": 6,
+          "possibleBeds": 9,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 7,
+          "possibleBeds": 11,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 8,
+          "possibleBeds": 13,
+          "state": "ready-for-terrain-survey"
+        }
+      ]
+    },
+    {
+      "biome": "mountain",
+      "classification": "town",
+      "originalSizes": [
+        12,
+        16
+      ],
+      "minimumResidents": 16,
+      "qualifiedVersions": 21,
+      "uniqueBuildingCapacity": 20,
+      "missingRoles": [
+        "market",
+        "craft",
+        "specialized-trade"
+      ],
+      "byCount": [
+        {
+          "count": 12,
+          "possibleBeds": 23,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 13,
+          "possibleBeds": 25,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 14,
+          "possibleBeds": 27,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 15,
+          "possibleBeds": 29,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 16,
+          "possibleBeds": 31,
+          "state": "insufficient-settlement-functions"
+        }
+      ]
+    },
+    {
+      "biome": "mountain",
+      "classification": "city",
+      "originalSizes": [
+        20,
+        30
+      ],
+      "minimumResidents": 32,
+      "qualifiedVersions": 11,
+      "uniqueBuildingCapacity": 11,
+      "missingRoles": [
+        "market",
+        "industry",
+        "civic",
+        "education",
+        "religion"
+      ],
+      "byCount": [
+        {
+          "count": 20,
+          "possibleBeds": 28,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 21,
+          "possibleBeds": 28,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 22,
+          "possibleBeds": 28,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 23,
+          "possibleBeds": 28,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 24,
+          "possibleBeds": 28,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 25,
+          "possibleBeds": 28,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 26,
+          "possibleBeds": 28,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 27,
+          "possibleBeds": 28,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 28,
+          "possibleBeds": 28,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 29,
+          "possibleBeds": 28,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 30,
+          "possibleBeds": 28,
+          "state": "insufficient-settlement-functions"
+        }
+      ]
+    }
+  ]
+}

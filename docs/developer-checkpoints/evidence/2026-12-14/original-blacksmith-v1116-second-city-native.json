@@ -1,0 +1,176 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:0:-4",
+    "classification": "city",
+    "biome": "desert",
+    "center": [
+      455,
+      9,
+      -2762
+    ],
+    "radius": 48,
+    "minY": 5,
+    "maxY": 11,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      257,
+      258,
+      260,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 2,
+  "archiveReads": 0,
+  "transferReads": 2,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3:blacksmith:desert:medium:1",
+      "sourceVersion": "b613ecfcafdd6a8a65f4843c416fd7d3b5d63e782ae767ef66c89e02aef7ef2d",
+      "role": "industry",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 336,
+      "indexedRefusals": 47,
+      "refusals": {
+        "manual14-section-budget": 265,
+        "foundation-depth": 7,
+        "surface-rise": 11,
+        "plot-surface": 33,
+        "road": 16,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          443,
+          11,
+          -2731
+        ],
+        "turns": 0,
+        "foundations": 520,
+        "stageSha256": "680f2609b7d90d94a444a0d70883531d405dd0726541be2fcf3e6bdfcabd3d62",
+        "mountedEntrances": [
+          {
+            "at": [
+              452,
+              13,
+              -2713
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "forge-bay",
+              "accessNode": "work"
+            },
+            {
+              "id": "stock-bay",
+              "accessNode": "stock"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "work",
+              "positions": 5,
+              "movementTicks": [
+                58,
+                58
+              ]
+            },
+            {
+              "from": "work",
+              "to": "stock",
+              "positions": 12,
+              "movementTicks": [
+                157,
+                157
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "canonicalId": "r3:blacksmith:desert:large:1",
+      "sourceVersion": "8ed5be2c79cc6979830ac7bc2791a8a536d6eb2c032fbe91394895e154e8715c",
+      "role": "industry",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 62,
+      "indexedRefusals": 27,
+      "refusals": {
+        "foundation-depth": 10,
+        "manual14-section-budget": 23,
+        "surface-rise": 25,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          488,
+          12,
+          -2797
+        ],
+        "turns": 0,
+        "foundations": 1300,
+        "stageSha256": "aa745a8ed85047e7a8c0e5ef43de71eb98b1b9668ace0e18e81eac7b2ee8e188",
+        "mountedEntrances": [
+          {
+            "at": [
+              499,
+              14,
+              -2775
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "forge-bay",
+              "accessNode": "work"
+            },
+            {
+              "id": "stock-bay",
+              "accessNode": "stock"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "work",
+              "positions": 5,
+              "movementTicks": [
+                58,
+                58
+              ]
+            },
+            {
+              "from": "work",
+              "to": "stock",
+              "positions": 16,
+              "movementTicks": [
+                214,
+                214
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 87478
+}

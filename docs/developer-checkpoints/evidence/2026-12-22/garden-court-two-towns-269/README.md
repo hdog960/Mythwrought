@@ -1,0 +1,1 @@
+Garden-Court: exact two ordinary independent Temperate Town native pairs, genuine installed treatment, normal Settings Save and stopped-origin cold reopen; owner reviewed front/ward/cold visuals and exact typed stock writer. Candidate was pending-only, never published. Old 268 admissions unchanged.

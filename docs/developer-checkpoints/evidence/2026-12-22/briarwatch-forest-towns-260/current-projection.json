@@ -1,0 +1,187 @@
+{
+  "schema": "mythwrought.preserved-typed-town-append-readback.v1",
+  "delta": {
+    "state": "unrelated-append-no-runtime-change",
+    "from": {
+      "commit": "e3683b178f64130e549cac57deab750a072a2057",
+      "seal": "02839b5f32827bca346781c76c0826e9ea294f5aec177df6e18295121310804d",
+      "approvals": "2534004494664b5bf47bdebf52094aa63467773f76bc249c197fdf1ffef0b8b8"
+    },
+    "to": {
+      "commit": "226022409ccbec23e8fe4420d8c8fdccbf8fe264",
+      "seal": "2087397f4a250d54a257d8477f93d9e44c76325481e0e278122ed2314f74a17c",
+      "approvals": "8b5da7ad02bae547947c8346e1b9a7c7ea01d54031449a47b9d4d8be8902ad51"
+    },
+    "subject": {
+      "canonicalId": "r1:lighthouse:enchanted-forest:large:004",
+      "sourceVersion": "d228b347a329887337269b0ddde9d6d364095962f7ed576abdd3b2170862b98e",
+      "role": "passive-public-access"
+    },
+    "siteScope": {
+      "biome": "enchanted-forest",
+      "classification": "town"
+    },
+    "delta": {
+      "additions": [
+        {
+          "canonicalId": "r2:theater:mountain:small:01",
+          "sourceVersion": "76f6404a573d5defad4c5e9e4da690bd66f483b53afe858c412ad185c4fbbbbc",
+          "biome": "mountain",
+          "classes": [
+            "village"
+          ]
+        }
+      ],
+      "rendererChanges": []
+    },
+    "authority": false
+  },
+  "facts": [
+    {
+      "tree": {
+        "ok": true,
+        "groups": 9,
+        "cells": 1071
+      },
+      "treeMs": 22372.1378,
+      "scope": {
+        "site": "civ:surface-v1:1518278573:4:-4",
+        "seed": 1518278573,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "report": "44c2005e4d60883c9851e42c25af3ac48cb4f712ffedcbe0189d4dd39ac47390",
+      "pair": "06568b76704f4f1ca635edcc7384bb549466cb5aa5a1bcc5c745d69115b479ca",
+      "stages": [
+        "437ead7622ab5f5ea6081ea0b3f7a9bfbe403d6a288c213ab5c7cae593294224",
+        "b2e436164272346448bfeacd32afaeb3937f9ad251875ac8cd7b2a9a7fdbb809"
+      ],
+      "banks": {
+        "base": "c0bddc8577327cabd88ba907a8bc2d4204511813e20b4cef3528e827e6f29ee3",
+        "profile": "3251de0364efce7bc3113da8bb56c88bc386fc9007f35816747bc685905c0501",
+        "pack2": "26df757cfebae8c6ce64e8d1265844c207d62e95c9d477929b86bdc86f6aa925",
+        "manual14": "3fbbc3db42e35babe93ebd376e411345e296c192c71aeee280ecc859eb265bc2",
+        "pack5": "a51f5d465a696661782557b82c25610c06b3cecda229fa67d7caaa2b50e2dc9e",
+        "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+      },
+      "source": "1bf7ea237ab4ca20ee1643065ac6fcba2a65aa8a08fa55b9cb9871faf1b5f100",
+      "descriptor": "216879134c9b5470b48ebf2014d9de3031ef7309da4e6ed89ea2b5f6957aed69",
+      "held": [],
+      "role": {
+        "intrinsicPin": "1bf7ea237ab4ca20ee1643065ac6fcba2a65aa8a08fa55b9cb9871faf1b5f100",
+        "contractPin": "0776c30ca404f6bdbd93a676eef39428b3c8e1514a243cc5320f37a2e97bb30b",
+        "doorPin": "c73cdb3d980f5dc1116f532cc400b7ae4c4e4c1b44be2bf0817aa02852d7518f",
+        "cells": [
+          [
+            3411,
+            8,
+            -2652
+          ],
+          [
+            3411,
+            9,
+            -2652
+          ]
+        ],
+        "state": {
+          "id": 67,
+          "rotation": 1,
+          "variant": "standard",
+          "open": true
+        },
+        "crystal": [
+          3391,
+          24,
+          -2642
+        ],
+        "deck": [
+          3391.5,
+          23,
+          -2642.5
+        ]
+      },
+      "custodySha256": "51f146107773a7757beb24f2489e9356237506af3d8db73f6d3bdff3d39c8fcd"
+    },
+    {
+      "tree": {
+        "ok": true,
+        "groups": 9,
+        "cells": 1036
+      },
+      "treeMs": 9420.8266,
+      "scope": {
+        "site": "civ:surface-v1:167826651:-3:-4",
+        "seed": 167826651,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "report": "9e0b08bd6cda72c22724856290a43b4559812c86d6b3fe6989fefc5061e5a1a7",
+      "pair": "7ca607b83a4d65bad39d349a425365156bc2ee065767240661c62a7e78f9f86d",
+      "stages": [
+        "225caec922616c33637782e5e44f41afb205e462924cfa288809653a80ea9376",
+        "59889d0328a959b069feee9810e19631c0dd4e166c69d61f29d0c4e7cb67298f"
+      ],
+      "banks": {
+        "base": "9db0bfe2bc19f7ec4e94d0819d3ec23c967782ba0758e7a594f7646aec84c2ca",
+        "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+        "pack2": "da4a3c2228b781d47d074ea7710a31a526ae27464efb3316d91bb3d8f7847812",
+        "manual14": "742906d937bcf525755286ccf2aafd79e9d0d2495c1409eb90faa1bec159b07e",
+        "pack5": "2172d3cf879c17ef3dd6d724c4577fec0a7866111ac1da45b5bdc1f2ecca2e8a",
+        "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+      },
+      "source": "1bf7ea237ab4ca20ee1643065ac6fcba2a65aa8a08fa55b9cb9871faf1b5f100",
+      "descriptor": "5b1ea8e51d8c1ccbeba26c9d64b9004f1fa60ab55def3460ff6d7f75a59b2fbf",
+      "held": [
+        [
+          -1893,
+          -2778,
+          -1850,
+          -2729
+        ],
+        [
+          -1817,
+          -2837,
+          -1787,
+          -2804
+        ]
+      ],
+      "role": {
+        "intrinsicPin": "1bf7ea237ab4ca20ee1643065ac6fcba2a65aa8a08fa55b9cb9871faf1b5f100",
+        "contractPin": "0776c30ca404f6bdbd93a676eef39428b3c8e1514a243cc5320f37a2e97bb30b",
+        "doorPin": "c73cdb3d980f5dc1116f532cc400b7ae4c4e4c1b44be2bf0817aa02852d7518f",
+        "cells": [
+          [
+            -1895,
+            11,
+            -2558
+          ],
+          [
+            -1895,
+            12,
+            -2558
+          ]
+        ],
+        "state": {
+          "id": 67,
+          "rotation": 1,
+          "variant": "standard",
+          "open": true
+        },
+        "crystal": [
+          -1915,
+          27,
+          -2548
+        ],
+        "deck": [
+          -1914.5,
+          26,
+          -2548.5
+        ]
+      },
+      "custodySha256": "5ad93d5e4a4fed29081821d5ad337df692bbfa8a4dc034557b1d60382d318148"
+    }
+  ],
+  "worldOpened": true,
+  "readOnlyPristineTreeClosure": true,
+  "browserOpened": false,
+  "admitted": false,
+  "authority": false
+}

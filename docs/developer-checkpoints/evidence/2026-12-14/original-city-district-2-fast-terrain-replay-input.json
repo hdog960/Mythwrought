@@ -1,0 +1,413 @@
+{
+  "status": "Authentic current natural district controls. Terrain preparation was not run in these historical-control probes.",
+  "scope": {
+    "seed": -1763390187,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:-1763390187:0:-1"
+  },
+  "siteCenter": [
+    510,
+    8,
+    -305
+  ],
+  "sourceCheckout": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "catalogImplementation": "d120572d77f5ecf19036afb315e8857a7e3ddf05",
+  "catalogSha256": "22adf727e2275945a46e31d6980340e0f9f1510219975dbf39d59cb553ef9f71",
+  "historicalCohort": {
+    "path": "ordinary-neg1763390187-city-v1227-district-2-native.json.gz",
+    "sha256": "5ec462ff17d02d9133a582fec90e5853d9032d34bf079798924918c5dbe7c4ba"
+  },
+  "probes": [
+    {
+      "path": "original-city-district-2-bounded-natural-search.json.gz",
+      "rawSha256": "809e14b1a972c5ec35c74f44caf8b8de9125b40ea8e5579a5ba4ffdb2e28512e",
+      "gzipSha256": "b47e5ac55ea3bb551a49e4d35d2faf7273043c29ac56fda8b8302a4b0969f0b5",
+      "worldMs": 21643,
+      "totalMs": 26624
+    },
+    {
+      "path": "original-city-district-2-exact-road-and-foundation-controls.json.gz",
+      "rawSha256": "a265cd3e930a22a4d60188c993ddb642e30bcbbf10ef71358d01a1b44342a5af",
+      "gzipSha256": "04b8a4723e523cd0920a6846a2a08c2bd41fbde2b8cea3a684432cf6585d01fc",
+      "worldMs": 23951,
+      "totalMs": 27030
+    }
+  ],
+  "exactReplay": [
+    {
+      "source": {
+        "canonicalId": "r2:temple:desert:medium:03",
+        "sourceVersion": "02915ecd13b4a53e0048f1f0b67128841a5c19e243cd0107adc0c42abece9f98",
+        "turns": 0
+      },
+      "options": {
+        "tradeApproach": true,
+        "supportApproach": false,
+        "detourApproach": true
+      },
+      "pose": {
+        "origin": [
+          460,
+          10,
+          -260
+        ],
+        "turns": 0
+      },
+      "naturalResult": "accepted",
+      "naturalFoundationCells": 2763,
+      "exactEntrances": [
+        {
+          "at": [
+            475,
+            12,
+            -259
+          ],
+          "facing": "north",
+          "road": true
+        },
+        {
+          "at": [
+            476,
+            12,
+            -259
+          ],
+          "facing": "north",
+          "road": true
+        }
+      ],
+      "naturalApproaches": [
+        [
+          [
+            475,
+            11,
+            -260
+          ],
+          [
+            475,
+            10,
+            -261
+          ],
+          [
+            475,
+            9,
+            -262
+          ],
+          [
+            475,
+            8,
+            -263
+          ],
+          [
+            475,
+            7,
+            -264
+          ]
+        ],
+        [
+          [
+            476,
+            11,
+            -260
+          ],
+          [
+            476,
+            10,
+            -261
+          ],
+          [
+            476,
+            9,
+            -262
+          ],
+          [
+            476,
+            8,
+            -263
+          ],
+          [
+            476,
+            8,
+            -264
+          ]
+        ]
+      ]
+    },
+    {
+      "source": {
+        "canonicalId": "r2:temple:desert:medium:03",
+        "sourceVersion": "02915ecd13b4a53e0048f1f0b67128841a5c19e243cd0107adc0c42abece9f98",
+        "turns": 0
+      },
+      "options": {
+        "tradeApproach": true,
+        "supportApproach": false,
+        "detourApproach": true
+      },
+      "pose": {
+        "origin": [
+          460,
+          10,
+          -261
+        ],
+        "turns": 0
+      },
+      "naturalResult": "road",
+      "firstRefusedAccess": {
+        "at": [
+          475,
+          12,
+          -260
+        ],
+        "facing": "north",
+        "road": true
+      },
+      "interpretation": "Unsupported route and descending steps. Excavation alone cannot create higher bearing in these four clear columns.",
+      "sourceColumns": [
+        {
+          "offset": 0,
+          "at": [
+            475,
+            12,
+            -260
+          ],
+          "bearing": {
+            "top": 7
+          },
+          "exactVerticalCells": [
+            [
+              10,
+              0
+            ],
+            [
+              11,
+              0
+            ],
+            [
+              12,
+              0
+            ],
+            [
+              13,
+              0
+            ],
+            [
+              14,
+              0
+            ]
+          ]
+        },
+        {
+          "offset": 1,
+          "at": [
+            475,
+            12,
+            -261
+          ],
+          "bearing": {
+            "top": 7
+          },
+          "exactVerticalCells": [
+            [
+              10,
+              0
+            ],
+            [
+              11,
+              0
+            ],
+            [
+              12,
+              0
+            ],
+            [
+              13,
+              0
+            ],
+            [
+              14,
+              0
+            ]
+          ]
+        },
+        {
+          "offset": 2,
+          "at": [
+            475,
+            12,
+            -262
+          ],
+          "bearing": {
+            "top": 7
+          },
+          "exactVerticalCells": [
+            [
+              10,
+              0
+            ],
+            [
+              11,
+              0
+            ],
+            [
+              12,
+              0
+            ],
+            [
+              13,
+              0
+            ],
+            [
+              14,
+              0
+            ]
+          ]
+        },
+        {
+          "offset": 3,
+          "at": [
+            475,
+            12,
+            -263
+          ],
+          "bearing": {
+            "top": 7
+          },
+          "exactVerticalCells": [
+            [
+              10,
+              0
+            ],
+            [
+              11,
+              0
+            ],
+            [
+              12,
+              0
+            ],
+            [
+              13,
+              0
+            ],
+            [
+              14,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "canonicalId": "r2:temple:desert:medium:03",
+        "sourceVersion": "02915ecd13b4a53e0048f1f0b67128841a5c19e243cd0107adc0c42abece9f98",
+        "turns": 0
+      },
+      "options": {
+        "tradeApproach": true,
+        "supportApproach": false,
+        "detourApproach": true
+      },
+      "pose": {
+        "origin": [
+          457,
+          11,
+          -260
+        ],
+        "turns": 0
+      },
+      "naturalResult": "foundation-depth",
+      "interpretation": "Separate foundation depth control; bounded entrance cuts do not alter the placement footing authority."
+    },
+    {
+      "source": {
+        "canonicalId": "r1:house:desert:medium:018",
+        "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+        "turns": 3
+      },
+      "options": {
+        "tradeApproach": false,
+        "supportApproach": true,
+        "detourApproach": true
+      },
+      "pose": {
+        "origin": [
+          515,
+          9,
+          -378
+        ],
+        "turns": 3
+      },
+      "naturalResult": "accepted",
+      "naturalFoundationCells": 2174,
+      "exactEntrances": [
+        {
+          "at": [
+            516,
+            10,
+            -354
+          ],
+          "facing": "west",
+          "road": true
+        }
+      ],
+      "naturalApproaches": [
+        [
+          [
+            514,
+            9,
+            -354
+          ],
+          [
+            513,
+            8,
+            -354
+          ],
+          [
+            512,
+            8,
+            -354
+          ],
+          [
+            511,
+            8,
+            -354
+          ],
+          [
+            510,
+            8,
+            -354
+          ]
+        ]
+      ]
+    },
+    {
+      "source": {
+        "canonicalId": "r1:house:desert:medium:018",
+        "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+        "turns": 3
+      },
+      "options": {
+        "tradeApproach": false,
+        "supportApproach": true,
+        "detourApproach": true
+      },
+      "pose": {
+        "origin": [
+          515,
+          9,
+          -377
+        ],
+        "turns": 3
+      },
+      "naturalResult": "foundation-depth",
+      "interpretation": "Separate foundation depth control; bounded entrance cuts do not alter the placement footing authority."
+    }
+  ],
+  "firstExecutable": "Read the exact five fixed origin/turn inputs from exactReplay. Open the original untouched v120 City region through the project candidate world owner, use the corresponding approved placement contracts and invoke scanHearthPlot in city mode with the same recorded approach options. Set the scan center to origin plus the rotated half-extents and reject alternate X/Z through screenFoundation. Compare each original positive and independent true refusal. This targeted input requires no ordinary settlement search or geometry archives.",
+  "qualifications": {
+    "nativeAdapted": 0,
+    "installed": 0,
+    "admitted": 0
+  }
+}

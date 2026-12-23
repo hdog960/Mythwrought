@@ -1,0 +1,46 @@
+{
+  "seed": 27206,
+  "layout": "windfold-chain",
+  "generator": "mythwrought-world-ascension-v85-windfold-chain",
+  "errors": [],
+  "groundedEndpointStaging": true,
+  "witnesses": [
+    {
+      "source": "windfold-verge:paired-spurs",
+      "kind": "frontier-route-segment-completed",
+      "revision": 1,
+      "start": {
+        "x": 506,
+        "z": 516,
+        "feet": 142
+      },
+      "end": {
+        "x": 525,
+        "z": 516,
+        "feet": 147
+      }
+    },
+    {
+      "source": "paired-spurs:windfold-headland",
+      "kind": "frontier-route-segment-completed",
+      "revision": 2,
+      "start": {
+        "x": 555,
+        "z": 516,
+        "feet": 147
+      },
+      "end": {
+        "x": 577,
+        "z": 516,
+        "feet": 142
+      }
+    }
+  ],
+  "build": "20261212-frontier-routes-rc3",
+  "shortcutRejected": true,
+  "stage": "complete",
+  "pass": true,
+  "badge": "veilreach:achievement:two-shoulders",
+  "exactOfflineRecovery": true,
+  "priorSavePreserved": true
+}

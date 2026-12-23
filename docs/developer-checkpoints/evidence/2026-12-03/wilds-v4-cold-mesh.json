@@ -1,0 +1,131 @@
+{
+  "node": "v24.22.3",
+  "platform": "linux",
+  "architecture": "x64",
+  "landmarkSource": "276148350f66b86eae277d6d6faad86af83f4c25",
+  "cases": [
+    {
+      "seed": -743,
+      "landmark": "Runestone Circle",
+      "pose": {
+        "x": -189.5,
+        "z": -585.5,
+        "feet": 7
+      },
+      "target": [
+        -187,
+        7,
+        -584,
+        400
+      ],
+      "changedOwners": [
+        "-12,-37"
+      ],
+      "results": [
+        {
+          "generator": "mythwrought-world-ascension-v3",
+          "owners": 25,
+          "upperOwners": 0,
+          "upperBytes": 0,
+          "windowMs": [
+            911,
+            688,
+            682
+          ],
+          "medianWindowMs": 688,
+          "slowestMeshMs": [
+            99,
+            56,
+            69
+          ],
+          "medianSlowestMeshMs": 69,
+          "windowDigest": "00cf29da9c1388b1d5a73b2ba70305cef0591ac0a18bd4b3bfee32c756186e87"
+        },
+        {
+          "generator": "mythwrought-world-ascension-v4",
+          "owners": 25,
+          "upperOwners": 0,
+          "upperBytes": 0,
+          "windowMs": [
+            935,
+            781,
+            727
+          ],
+          "medianWindowMs": 781,
+          "slowestMeshMs": [
+            95,
+            47,
+            43
+          ],
+          "medianSlowestMeshMs": 47,
+          "windowDigest": "70863e21a092d9755b3f276f99af5f660b501fc3bbbe9ba064650a3e2c7196e4"
+        }
+      ]
+    },
+    {
+      "seed": 10301,
+      "landmark": "Fallen Sacred Arch",
+      "pose": {
+        "x": 159.5,
+        "z": -727.5,
+        "feet": 8
+      },
+      "target": [
+        152,
+        8,
+        -730,
+        400
+      ],
+      "changedOwners": [
+        "9,-46"
+      ],
+      "results": [
+        {
+          "generator": "mythwrought-world-ascension-v3",
+          "owners": 25,
+          "upperOwners": 0,
+          "upperBytes": 0,
+          "windowMs": [
+            783,
+            800,
+            746
+          ],
+          "medianWindowMs": 783,
+          "slowestMeshMs": [
+            70,
+            54,
+            49
+          ],
+          "medianSlowestMeshMs": 54,
+          "windowDigest": "eac22044b03c15a6455e425184ed4fe84251909346a42f5f174a099fc6f370c5"
+        },
+        {
+          "generator": "mythwrought-world-ascension-v4",
+          "owners": 25,
+          "upperOwners": 0,
+          "upperBytes": 0,
+          "windowMs": [
+            708,
+            785,
+            744
+          ],
+          "medianWindowMs": 744,
+          "slowestMeshMs": [
+            47,
+            50,
+            52
+          ],
+          "medianSlowestMeshMs": 50,
+          "windowDigest": "a7efdeb9da5f5ef9d551a1418bea723799e5c2513aea67534be9a7240dcd4aa3"
+        }
+      ]
+    }
+  ],
+  "qualification": {
+    "codeHead": "6b2217ebc416c1636774c1939be17bc34c967228",
+    "sourceTree": "ab9937aef2214f4ac424138d477d6d8859cceda1",
+    "harnessSha256": "4f445bc81a5ccda7e8f420e9f06942c6160cbd186e1909db8b0170630de59f94",
+    "mountEvidenceSha256": "6552058669681611894d9a8499e2a558944a5923072de86a6379e6479d839eed",
+    "measured": "Linux Node owner selection and opaque/water mesh construction, three fresh worlds per profile and site."
+  }
+}

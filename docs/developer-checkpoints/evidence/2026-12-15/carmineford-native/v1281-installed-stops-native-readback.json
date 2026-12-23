@@ -1,0 +1,185 @@
+{
+  "release": "20261215-v1281",
+  "scope": {
+    "site": "civ:surface-v1:1467945716:3:-1",
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "inputs": [
+    {
+      "path": "v1281-stock-trade-installed.json",
+      "digest": "5cf3d3c0281e9664318e714fb7cc69746c343b88db5cbf3f8b24f455a326e57e"
+    },
+    {
+      "path": "v1281-stock-trade-corner-retry.json",
+      "digest": "9d6bff774533819db30fd8aa3fb80a95010aaec70c2528a98662f98948e7cc70"
+    },
+    {
+      "path": "confirmed/carmineford-1467945716-paving.stage.json.gz",
+      "digest": "c19e1e33b97e348a70750257440ab4fd2d29c85e259a9e9d32c2ad7d5a627d28"
+    }
+  ],
+  "assets": [
+    {
+      "path": "src/civilization/placement-stage.mjs",
+      "digest": "0b48eb01fa021ebe022ed2f01261e3eb0fd74f3669a56a3cc7a9bf5811091a28"
+    },
+    {
+      "path": "src/civilization/settlement-materializer.mjs",
+      "digest": "de2f7ddde3bf58f7b6337f2eea102a1c353694005b052c944b0dc8dca2e4db5c"
+    },
+    {
+      "path": "src/manual-biomes/m2-runtime-bridge.mjs",
+      "digest": "ef8a87574f49447b86b29ade0daf00fbf327b1a3b75c32099af6a092b2acddcf"
+    },
+    {
+      "path": "src/voxel.mjs",
+      "digest": "d99658d0146fb781adb4ab9d1d7f583a8d742f2aec53d568f2b0b7c3f5be97e2"
+    },
+    {
+      "path": "src/physics.mjs",
+      "digest": "bdfd703f1aadf19fba9d55c8d5d1082d8d453d09c0f5d8d7dc0f06bf2d1c27e0"
+    },
+    {
+      "path": "src/main.mjs",
+      "digest": "a1b57c628e51b6db7233fb2abee137f2389b08a77b8b520e840889af23729884"
+    }
+  ],
+  "originalApprovedSecondTarget": {
+    "point": [
+      2753.5,
+      12,
+      -335.5
+    ],
+    "reached": {
+      "x": 2753.5106076427173,
+      "z": -335.5028957999503,
+      "feet": 12.000970528354646,
+      "yaw": -1.5330115199358862,
+      "seed": 1467945716,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "exactSignedPriorBow": {
+    "point": [
+      2754.5,
+      12,
+      -335.5
+    ],
+    "reached": {
+      "x": 2754.5487296433594,
+      "z": -335.47675918265696,
+      "feet": 12.000970528354646,
+      "yaw": -1.7760703998163772,
+      "seed": 1467945716,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "stops": [
+    {
+      "initial": {
+        "x": 2749.7919910062537,
+        "z": -335.50000130308115,
+        "feet": 12.000970528354646,
+        "yaw": -1.570791864050892,
+        "seed": 1467945716,
+        "creative": false,
+        "onGround": true
+      },
+      "point": [
+        2749.5,
+        12,
+        -335.5
+      ],
+      "desiredDistance": 0.14,
+      "initialDistance": 0.291991006256646,
+      "samples": [
+        {
+          "frame": 1,
+          "x": 2749.7776497157447,
+          "feet": 12.000970528354646,
+          "z": -335.5000010091967,
+          "grounded": true,
+          "wall": false,
+          "distance": 0.2776497157465352
+        },
+        {
+          "frame": 2,
+          "x": 2749.7484361103507,
+          "feet": 12.000970528354646,
+          "z": -335.50000074795645,
+          "grounded": true,
+          "wall": false,
+          "distance": 0.24843611035179305
+        },
+        {
+          "frame": 3,
+          "x": 2749.708265533525,
+          "feet": 12.000970528354646,
+          "z": -335.500000531534,
+          "grounded": true,
+          "wall": false,
+          "distance": 0.2082655335254874
+        },
+        {
+          "frame": 4,
+          "x": 2749.660022560177,
+          "feet": 12.000970528354646,
+          "z": -335.50000034842077,
+          "grounded": true,
+          "wall": false,
+          "distance": 0.16002256017729183
+        },
+        {
+          "frame": 5,
+          "x": 2749.6058323608077,
+          "feet": 12.000970528354646,
+          "z": -335.50000019229026,
+          "grounded": true,
+          "wall": false,
+          "distance": 0.10583236080782812
+        }
+      ]
+    },
+    {
+      "initial": {
+        "x": 2753.6592748380317,
+        "z": -335.5060210346589,
+        "feet": 12.000970528354646,
+        "yaw": -1.5465091339136507,
+        "seed": 1467945716,
+        "creative": false,
+        "onGround": true
+      },
+      "point": [
+        2753.5,
+        12,
+        -335.5
+      ],
+      "desiredDistance": 0.14,
+      "initialDistance": 0.15938860338302027,
+      "samples": [
+        {
+          "frame": 1,
+          "x": 2753.644943783775,
+          "feet": 12.000970528354646,
+          "z": -335.50547928069795,
+          "grounded": true,
+          "wall": false,
+          "distance": 0.1450473128740782
+        },
+        {
+          "frame": 2,
+          "x": 2753.61575102991,
+          "feet": 12.000970528354646,
+          "z": -335.5043757128966,
+          "grounded": true,
+          "wall": false,
+          "distance": 0.11583370747998928
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "schema": "mythwrought.ochrelamp-owner-review.v1",
+  "canonicalBase": "d6cb442032e9a8b3c172fe5c698294b8a2868da4",
+  "eligibleBefore": 218,
+  "newAfter": 219,
+  "choice": {
+    "messageId": "Sentinel_75c9c3c0fa808191ac1212b2dedb79d3",
+    "choice": "ticket-desks-decorative",
+    "scope": "Alpha theater ticket desks; preserve the original desk visual, no ticket or NPC service claim"
+  },
+  "sourceVersion": "d7bb48c36fb0d6ddcd626468380217b9741044378cda9f87a2831b3257ba1cc4",
+  "approvalDelta": {
+    "newlyAdmitted": 1,
+    "qualifiedVersions": 219,
+    "geometryReads": 1,
+    "decisionSha256": "df30d5200d3563080b6d070c19bfbd38e4ddd8ab5e79a27ea057c540d5a0e2fa"
+  },
+  "duplicate": {
+    "newlyAdmitted": 0,
+    "qualifiedVersions": 219,
+    "geometryReads": 0
+  },
+  "reviewer": "Dot, authorized canonical publisher",
+  "runtimeInputs": {
+    "sourceHead": "d71cc8c833d6768296758f64c9b30f717b1470d5",
+    "detachedCandidateManifest": {
+      "catalog.json.gz": "066f1bc463a2a18036e529313e44be84b4d78143fb12010d9dd819c552afa65d",
+      "catalog-pins.mjs": "8f0a6716e079d29cdac8750b15c8ead11f9ad0d3467ca0a0aa8987ccf93c0a2f",
+      "production-approvals.json.gz": "ee1e57df34fd8e6546be621cd2f46b4687be31189f165c983addda1a9de04403",
+      "services/d7bb48c36fb0d6ddcd626468380217b9741044378cda9f87a2831b3257ba1cc4.json.gz": "d07d884f979b242204f19ca6396f412ec5ac54bd934de7292941f28b81f9faeb",
+      "decision.json": "eddfc919cbe263da6b4df31e037d401876b2e09c0e4cdc92423ea91a0e88ac06"
+    },
+    "stockBrowserSeal": "95c2af5339eb0b5f47bc89095b1dab22f87f7924c1139a82d75b79920e786b19",
+    "renderOnlySeal": "3ca433c03e13c78122dd8c62ee213da1e6e59ed91a1ddcf012d000574e09c89b"
+  },
+  "typedRecords": [
+    {
+      "file": "prefab-receipt.json",
+      "sha256": "99cdfedc8a5511a71954b76650d89ce5017aee7d1902d3311a2222d06164ed06"
+    },
+    {
+      "file": "site-1-receipt.json",
+      "sha256": "29a6c9599b359896d0a1226e7645adcd71a79a2ab84c502dc2074c54e05e82ec",
+      "scope": {
+        "seed": -1247,
+        "generator": "mythwrought-world-ascension-v120",
+        "site": "civ:surface-v1:-1247:2:3",
+        "classification": "town",
+        "biome": "desert",
+        "origin": [
+          1774,
+          12,
+          2572
+        ],
+        "turns": 2,
+        "baselineSha256": "ddd995a8971bbf3a4abf64d253e70559355fdce162a6066629042a20ec5eec41",
+        "runtimeDependenciesSha256": "2c1969b29661fa4166871d57e2b8d298e05d77e22387b551f46181407a0ddc1b",
+        "placementAuthority": "ordinary",
+        "servicePath": "ordinary",
+        "placementSha256": "bc62d8866f88b52b3a736764f17fb8c1dab26602a0ddbf1c1897bf93c18c5075",
+        "pavingSha256": "4d0b6e6b09b2bc0b1fda3dbaab12e4ae550fcf3a095f85324d2af8f7a0385270"
+      }
+    },
+    {
+      "file": "site-2-receipt.json",
+      "sha256": "d0088d48ad98f7c7ffadc23e3ed9a44ed0154697716868d139b41e5f4a24ea03",
+      "scope": {
+        "seed": 2131249359,
+        "generator": "mythwrought-world-ascension-v120",
+        "site": "civ:surface-v1:2131249359:6:5",
+        "classification": "town",
+        "biome": "desert",
+        "origin": [
+          4987,
+          11,
+          4080
+        ],
+        "turns": 2,
+        "baselineSha256": "9df1828309c40753f95c2af334e9e8c353062d787fb90dd0f01b9352a426a244",
+        "runtimeDependenciesSha256": "429add28c82fdf43fdb4539994f0297c595f6717ac334b20ba9a6410c7f9f8ff",
+        "placementAuthority": "ordinary",
+        "servicePath": "unverified",
+        "placementSha256": "3ec89e55df4eaccc7378bd1628aee70ef03d31a4ccc8e213468fcdb84e8d45c3",
+        "pavingSha256": "dc07a0d7b0fbd83b2ad12621b905d56fdfc13b2a6ccc7865395ed6c41793075e"
+      }
+    }
+  ],
+  "raw": {
+    "originalBytes": {
+      "file": "raw/originalBytes.gz",
+      "rawSha256": "d07d884f979b242204f19ca6396f412ec5ac54bd934de7292941f28b81f9faeb",
+      "gzipTransport": false
+    },
+    "ownerSourceMetadata": {
+      "file": "raw/ownerSourceMetadata.json",
+      "rawSha256": "090d04b5e32d13188b2d0df6120ba3eaf2c2bb680deea976b858de3c7010427e",
+      "gzipTransport": false
+    },
+    "historicalPhysicalMeasurements": {
+      "file": "raw/historicalPhysicalMeasurements.json",
+      "rawSha256": "89886780b4d40ea40cb52d2383c1b96d912d2235b55439df364aedb8e8ad341e",
+      "gzipTransport": false
+    },
+    "historicalNativeMeasurements": {
+      "file": "raw/historicalNativeMeasurements.json",
+      "rawSha256": "9c74b1cbc9afbf6781e53095ac937e5d99bc30eb59f77829be98e9f6f42dfbc9",
+      "gzipTransport": false
+    },
+    "scopePolicy": {
+      "file": "raw/scopePolicy.md",
+      "rawSha256": "dbd16e38705186ac3f4fab8b220cafc49adb6a970578b19a43b4a01e169fa442",
+      "gzipTransport": false
+    },
+    "materializerPolicy": {
+      "file": "raw/materializerPolicy.mjs",
+      "rawSha256": "2c0802f990e1a291abd2f8e1646656eaf0ccc3fc60ab7827eee2d295a0dbfdaa",
+      "gzipTransport": false
+    },
+    "stockLedgerPrecedent": {
+      "file": "raw/stockLedgerPrecedent.mjs",
+      "rawSha256": "050272d59793b8071b0d4223d48c4b6d3dcb1c10a52cad920f89dececa14b1cf",
+      "gzipTransport": false
+    },
+    "firstCandidateIsolation": {
+      "file": "raw/firstCandidateIsolation.json",
+      "rawSha256": "2da5709e6aa69792932e7a7b4912f75a036b680e5bab4fa83ef01ce30411ba00",
+      "gzipTransport": false
+    },
+    "firstNativeSummary": {
+      "file": "raw/firstNativeSummary.json.gz",
+      "rawSha256": "afff99c80ce6bf9f6bb209cb8914cc4aa776d376e35cd92a4f536bc627b6e5e1",
+      "gzipTransport": true
+    },
+    "firstNativeCapture": {
+      "file": "raw/firstNativeCapture.json.gz",
+      "rawSha256": "5d57a357b04d7a673ea5ff70b31cd12760b466bc1da793ea47813bbb82229cdc",
+      "gzipTransport": true
+    },
+    "firstInstalledWarm": {
+      "file": "raw/firstInstalledWarm.json",
+      "rawSha256": "dc0d7a83e036e6b17e005195636dc7fb2c8ffe2099d3a8aed2d36296cd8fd264",
+      "gzipTransport": false
+    },
+    "firstInstalledCold": {
+      "file": "raw/firstInstalledCold.json",
+      "rawSha256": "2ac5d0c6beee3a7ceddc6b8b522eddbb9cebb5ce767079ac1824645918c91002",
+      "gzipTransport": false
+    },
+    "firstBrowserCandidateSeal": {
+      "file": "raw/firstBrowserCandidateSeal.json.gz",
+      "rawSha256": "95c2af5339eb0b5f47bc89095b1dab22f87f7924c1139a82d75b79920e786b19",
+      "gzipTransport": true
+    },
+    "secondNativeSummary": {
+      "file": "raw/secondNativeSummary.json.gz",
+      "rawSha256": "8588dcfb2c2185c3897e8ca61199d6ff27456b8f0f705c5fd09bcbde5977fb12",
+      "gzipTransport": true
+    },
+    "secondNativeCapture": {
+      "file": "raw/secondNativeCapture.json.gz",
+      "rawSha256": "87eb98354c1ae99d994d9149dd3bbf66e3ea2ab709f50c9ef22754ed9beb5317",
+      "gzipTransport": true
+    },
+    "visualReport": {
+      "file": "raw/visualReport.json",
+      "rawSha256": "c16e52ac5e3ec4e583a9d0482feac124e0f49074365cdbc197acb2e598fe83ec",
+      "gzipTransport": false
+    },
+    "visualExterior": {
+      "file": "raw/visualExterior.png",
+      "rawSha256": "f80aa34b7f8a5bfd77ed23452f375b241e0cdcad4761b45e5869d1bdc3ef9888",
+      "gzipTransport": false
+    },
+    "visualStage": {
+      "file": "raw/visualStage.png",
+      "rawSha256": "4746033df6a907f0bfc5a20ee5771a9663cbd1f20d00db629b491cdb130f5e75",
+      "gzipTransport": false
+    },
+    "secondIndependentPhysicalReadback": {
+      "file": "raw/secondIndependentPhysicalReadback.json",
+      "rawSha256": "0f79eb42e015fcb8a19923475f08156fb39d09b751e18f5f7513755cea2fa066",
+      "gzipTransport": false
+    }
+  },
+  "limits": [
+    "Role is access to the authored theater, not ticket sales, staffing, performance, or rewards.",
+    "Second ordinary physical scope has no installed case: no gameplay, Settings Save, or offline claim for that site.",
+    "Original photography is prefab-only; no historical forced placement or Duet retained road counts.",
+    "No strict settlement increase and no public deployment or phone performance claim."
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "scope": "Read-only natural bearing and exterior placement plan for one exact original doorway footprint",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "source": {
+    "canonicalId": "r1:house:desert:small:010",
+    "version": "e600da40a86f282697147f27e6d2916f37b8f6eb10f2431892de83e586f8814f",
+    "sourcePath": "src/building-pool/roadmap-1a/m2-housing-wave9.mjs",
+    "sourceBlob": "8fc11b1ea780f90354d6826f1b2d728a522689f8",
+    "footprint": {
+      "width": 27,
+      "height": 12,
+      "depth": 26
+    }
+  },
+  "inheritedOpening": {
+    "file": "original-builder-doorway-compatibility-inputs.json.gz",
+    "sha256": "665e67a3487ea8fbf0664cab81b183cf4a05ae3863d6e0c19813fbd1e13c7dd2",
+    "portal": {
+      "from": "left-shelter",
+      "to": "bedchamber",
+      "at": [
+        5,
+        1,
+        20
+      ],
+      "passable": true,
+      "opening": "hinged-leaf"
+    },
+    "localStance": [
+      5,
+      1,
+      21
+    ],
+    "localFloor": [
+      5,
+      0,
+      21
+    ]
+  },
+  "seed": 1467945716,
+  "generator": "mythwrought-world-ascension-v120",
+  "region": [
+    -1,
+    -1
+  ],
+  "site": {
+    "id": "civ:surface-v1:1467945716:-1:-1",
+    "classification": "village",
+    "biome": "desert",
+    "center": [
+      -451,
+      9,
+      -349
+    ],
+    "radius": 16,
+    "minY": 7,
+    "maxY": 12,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "attempts": 1,
+  "refusals": {},
+  "plan": {
+    "origin": [
+      -478,
+      9,
+      -419
+    ],
+    "turns": 0,
+    "bounds": {
+      "min": [
+        -479,
+        9,
+        -420
+      ],
+      "max": [
+        -450,
+        21,
+        -392
+      ]
+    },
+    "entrances": [
+      {
+        "at": [
+          -462,
+          10,
+          -418
+        ],
+        "facing": "north",
+        "road": true
+      }
+    ],
+    "approaches": [
+      [
+        [
+          -462,
+          9,
+          -420
+        ],
+        [
+          -462,
+          8,
+          -421
+        ],
+        [
+          -462,
+          8,
+          -422
+        ],
+        [
+          -462,
+          8,
+          -423
+        ],
+        [
+          -462,
+          9,
+          -424
+        ]
+      ]
+    ]
+  },
+  "receivingFloor": {
+    "at": [
+      -473,
+      9,
+      -398
+    ],
+    "bearing": {
+      "topY": 7,
+      "id": 260
+    },
+    "highest": 8,
+    "observedBlock": 0,
+    "footing": null
+  },
+  "archiveReads": 1,
+  "saveUnchanged": true,
+  "state": "natural-receiving-floor-absent",
+  "productionQualified": false,
+  "milliseconds": 9492
+}

@@ -1,0 +1,65 @@
+{
+  "release": "20261211-polish-lunar-rc1",
+  "runtimeCommit": "fcd42e52f7d0a2a04ad4cafd51b35be6e4a99fef",
+  "frozenTestCheckout": "5c71f03d1c90e959f6e636096ebd8c53539e2ab8",
+  "releaseManifestSha256": "70691481151ebc52341223b89471b9efb5479a479e482cfee452a91c4df59f49",
+  "testedRootGlob": "tests/*.test.mjs",
+  "disjointPartitions": [
+    {
+      "includes": [
+        "tests/creative-integration-g2b.test.mjs",
+        "tests/pack2-live-webgl.test.mjs"
+      ],
+      "concurrency": 2,
+      "tests": 28,
+      "pass": 28,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "label": "All other tests in the root glob",
+      "concurrency": 3,
+      "tests": 2584,
+      "pass": 2584,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  ],
+  "totalPassed": 2612,
+  "viewportPairs": [
+    [
+      568,
+      320
+    ],
+    [
+      667,
+      375
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      932,
+      430
+    ],
+    [
+      956,
+      440
+    ],
+    [
+      1180,
+      520
+    ]
+  ],
+  "rendererReferenceCommits": {
+    "VEILREACH_SHELL_REFERENCE": "e09a6b934680c7e4729d42719de907c66ef8c980",
+    "VEILREACH_S26_ROOT": "a6f15043058c7f7b5971fe925087a2af9aa222d2",
+    "VEILREACH_V4_ROOT": "f9d3da14dd11608bab83b7ca312cf3db68c5e06c"
+  },
+  "physicalIphoneQualified": false
+}

@@ -1,0 +1,30 @@
+✔ live breeding authorizes both parents and verifies the offspring and cooldown together (435.151568ms)
+✔ live integrated catalog has exactly 20 passive and 20 hostile authored 3D meshes (0.548821ms)
+✔ an aimed tamed animal receives an order without changing a nearby bonded companion (460.971668ms)
+✔ all 40 authored creatures have at least one actually reachable V6/cave habitat (0.67023ms)
+✔ live session uses independent checksummed sidecar without modifying schema-1 world (2.729851ms)
+✔ damaged companion or mob sidecar fails closed without rewriting existing data (0.520978ms)
+✔ unified V6/Cave biome adapter preserves five source biome identities (5.008253ms)
+✔ creature occupancy uses original surface section 0 and exact offset deep sections (1.679177ms)
+✔ ranged hostile attack visuals use original GPU mesh, never invisible damage (0.435375ms)
+✔ live creature sightline respects real Pack 5 authoritative shape raycast (116.070126ms)
+✔ actual-game creature commands are safe without eligible tame, mount, breed or pet (1.585335ms)
+✔ cave-specific creature roster cannot overwrite ordinary world of same seed (3.320948ms)
+✔ original voxel gameplay tames, mounts, steers and safely reloads a real horse (315.094009ms)
+✔ tamed horse survives unloaded chunks beyond six-second ecology GC and restores exact ownership (186.085226ms)
+✔ owned livestock uses resident natural pasture and water through the verified roster (12.213845ms)
+✔ a versioned mob snapshot restores identities, companions and tames without writing world saves (360.215348ms)
+✔ bad version, damaged bytes and duplicate identities are rejected atomically (243.205171ms)
+✔ restored bodies stay dormant when their chunk is not currently resident (405.272277ms)
+✔ a breeding cooldown survives the original roster save and keeps its remaining time (173.243805ms)
+✔ future host view requires ready biome, sky and depth data and filters objects (115.025079ms)
+✔ cared-for calves restore growth, wait for adult clearance and publish only a durable maturation (181.496998ms)
+✔ owned-pair gestation reserves both parents and cold-recovers exactly one birth (304.390308ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5105.911758

@@ -1,0 +1,88 @@
+{
+  "scope": "Detached native renderer control with synthetic recessed support. No Dot terrain, roads, or ordinary placement.",
+  "id": "r1:house:desert:small:008",
+  "version": "e6c6f5c640f2f4eb67059e1789498802b332dfeb0e519ded696458cb456bf49b",
+  "fixtureSha256": "47f4505800df1296a24c6bff31fba34a04c9e20011a02615f7729e4161293b5d",
+  "seed": 1467945716,
+  "origin": [
+    3383,
+    13,
+    -1271
+  ],
+  "section": [
+    212,
+    -80,
+    0
+  ],
+  "turns": 0,
+  "orientationEvidence": "Turn zero from the archived detached fixture; exact Dot turn unverified.",
+  "fixtureOverrides": 376,
+  "sourceSectionCounts": {
+    "live": 191,
+    "pack5": 64,
+    "pack4": 3,
+    "pack3": 91,
+    "pack2": 3
+  },
+  "packing": [
+    {
+      "allowRoofInstancing": true,
+      "phase": "composed",
+      "mountedRoofCells": 432,
+      "roofOwnerSha256": "ed579fc30db2d89afe307ee3e86d88a9e2d81e0653ae638014dc6c849d238d72",
+      "inputParts": {
+        "terrain": {
+          "length": 59454,
+          "bytes": 237816,
+          "sha256": "6570ca252c7508eb2b4bb70205522b2be606530ad76eedc1cdf226bfaf6ed30a"
+        },
+        "manualOpaque": {
+          "length": 6804,
+          "bytes": 27216,
+          "sha256": "a9e2f1ce905e84ba554a240eb67824c02de896e7325f6ec956d5aae38f7b8437"
+        },
+        "manualPackedVertices": null,
+        "manualPackedIndices": null,
+        "manualIndexedVertices": null,
+        "manualIndexedIndices": null,
+        "water": {
+          "length": 3240,
+          "bytes": 12960,
+          "sha256": "d5db43380f44417af68f13e1d0c272762e4f2fc2b1d80e2544532d3e1aae9de3"
+        }
+      },
+      "parts": {
+        "vertices": {
+          "length": 111951,
+          "bytes": 447804,
+          "sha256": "6368f3f49d0b380fb2f92d80454650922f26b4eb00d250889bc06df311cdae19"
+        },
+        "indices": {
+          "length": 26532,
+          "bytes": 53064,
+          "sha256": "8cbb899d4308393283439a394982c4fd153c71d25673e0fb98146b16fc806dfc"
+        },
+        "roofInstances": {
+          "length": 8694,
+          "bytes": 34776,
+          "sha256": "8cd325fc08d5c188e55c14db1e9271152dce4ad2877f084142413b87dd6f6e7a"
+        },
+        "water": {
+          "length": 3240,
+          "bytes": 12960,
+          "sha256": "d5db43380f44417af68f13e1d0c272762e4f2fc2b1d80e2544532d3e1aae9de3"
+        }
+      },
+      "counts": {
+        "vertices": 12439,
+        "indices": 26532,
+        "roofInstances": 966,
+        "roofStripInputs": 4830
+      },
+      "indexedRoofSelectors": true,
+      "bytes": 601694,
+      "exactNativeRoofRecovery": true
+    }
+  ],
+  "wallMilliseconds": 2754
+}

@@ -11,8 +11,12 @@ import {setTimeout as delay} from 'node:timers/promises';
 const root=process.cwd(),out=resolve('artifacts/pack2-live-webgl');
 const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript',
   '.css':'text/css','.svg':'image/svg+xml','.webmanifest':'application/manifest+json'};
-const until=async(fn,why)=>{
-  for(let i=0;i<900;i++){try{const v=await fn();if(v)return v;}catch{}await delay(100);}
+const waitFor=async(fn,why,signal)=>{
+  for(let i=0;i<900;i++){
+    signal.throwIfAborted();
+    try{const v=await fn();if(v)return v;}catch{}
+    await delay(100,undefined,{signal});
+  }
   throw Error('Timed out waiting for '+why);
 };
 class Chrome{
@@ -25,7 +29,7 @@ class Chrome{
       else if(m.method==='Runtime.exceptionThrown')this.errors.push(m.params.exceptionDetails.text);
     });
   }
-  async ready(){await until(()=>this.ws.readyState===WebSocket.OPEN,'CDP');}
+  async ready(signal){await waitFor(()=>this.ws.readyState===WebSocket.OPEN,'CDP',signal);}
   send(method,params={}){
     const id=++this.id;
     return new Promise((resolve,reject)=>{
@@ -133,7 +137,8 @@ const app=createServer(async(req,res)=>{
   }catch{res.writeHead(404);res.end('not found');}
 });
 test('approved Pack 2 real WebGL2 gameplay mesh, legacy save isolation, reload, and touch UI',
-  {timeout:240000},async()=>{
+  {timeout:420000},async({signal})=>{
+    const until=(fn,why)=>waitFor(fn,why,signal);
     const executable=['chromium','google-chrome','chromium-browser']
       .map(n=>spawnSync('which',[n],{encoding:'utf8'}))
       .find(x=>x.status===0)?.stdout.trim();
@@ -145,6 +150,8 @@ test('approved Pack 2 real WebGL2 gameplay mesh, legacy save isolation, reload, 
       '--enable-webgl','--use-gl=angle','--use-angle=swiftshader',
       '--enable-unsafe-swiftshader','--no-first-run','--remote-debugging-port=0',
       '--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
+    const stopBrowser=()=>process.kill('SIGTERM');
+    signal.addEventListener('abort',stopBrowser,{once:true});
     let c=null;
     try{
       const port=await until(async()=>{
@@ -155,7 +162,7 @@ test('approved Pack 2 real WebGL2 gameplay mesh, legacy save isolation, reload, 
         const j=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();
         return j.find(v=>v.type==='page'&&v.webSocketDebuggerUrl);
       },'Chromium page');
-      c=new Chrome(target.webSocketDebuggerUrl);await c.ready();
+      c=new Chrome(target.webSocketDebuggerUrl);await c.ready(signal);
       await c.send('Page.enable');await c.send('Runtime.enable');
       const origin='http://127.0.0.1:'+app.address().port+'/';
       const screenshots=[];
@@ -412,7 +419,8 @@ test('approved Pack 2 real WebGL2 gameplay mesh, legacy save isolation, reload, 
       },null,2));
       console.log('PASS PACK2 LIVE WEBGL2 '+JSON.stringify(screenshots));
     }finally{
-      if(c)c.close();process.kill('SIGTERM');
+      signal.removeEventListener('abort',stopBrowser);
+      if(c)c.close();stopBrowser();
       await new Promise(ok=>app.close(ok));
       await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:100});
     }

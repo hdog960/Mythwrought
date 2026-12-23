@@ -1,0 +1,76 @@
+{
+  "decision": {
+    "state": "ready-for-owner-write",
+    "siteReceiptSha256": [
+      "85e7f9b07cd97522c5e3ded29d20d38120f38ff8887317364f070aa938328457",
+      "5192477e95affb338be38e9145a71e3dba006851bd9d2c96a8713589e752be39"
+    ],
+    "prefabReceiptSha256": "cf06f8ecdbfb6d284e13cb5cccdc6f9569be0e989b78ab1c2337a8ca37adfde7",
+    "writerEvidence": {
+      "native": "sha256:fff0174a34b1ffeb2ac1d5cbdeeec44ae6725f6efdd2553cdae6f7458bf21e77#r1:greenhouse:desert:medium:002",
+      "originalVisual": "sha256:fff0174a34b1ffeb2ac1d5cbdeeec44ae6725f6efdd2553cdae6f7458bf21e77#r1:greenhouse:desert:medium:002",
+      "functional": "sha256:c9ad31f7718b7b95d2f9d0e6ff8157063f9e2f29d082a57f7be1956151621549#r1:greenhouse:desert:medium:002",
+      "placementReceipt": "sha256:85e7f9b07cd97522c5e3ded29d20d38120f38ff8887317364f070aa938328457#r1:greenhouse:desert:medium:002"
+    }
+  },
+  "prefab": "cf06f8ecdbfb6d284e13cb5cccdc6f9569be0e989b78ab1c2337a8ca37adfde7",
+  "sites": [
+    {
+      "name": "Ochrehollow",
+      "pin": "85e7f9b07cd97522c5e3ded29d20d38120f38ff8887317364f070aa938328457",
+      "launch": "bb5e29fcc9ae7c92cdb0d98e1cb2d877049d5287f3508f901eb64e53742aefc0",
+      "scope": {
+        "site": "civ:surface-v1:-269042980:1:-1",
+        "seed": -269042980,
+        "generator": "mythwrought-world-ascension-v120",
+        "biome": "desert",
+        "classification": "village",
+        "origin": [
+          1129,
+          9,
+          -345
+        ],
+        "turns": 0,
+        "baselineSha256": "58ca8d98dfdaf59fe9ba045ef1269afba118781d85cd36beb84f1b47af38163b",
+        "runtimeDependenciesSha256": "9b7488d2026c63a20e2f11fba075af4752ece1c575c9d743a8b5b22d6fb0e490",
+        "placementSha256": "46f9882619f437c87fe7e250ada2a77e3b70b5a9231c42a4ca9c7009788e28d7",
+        "pavingSha256": "fde3a469ff9bdc3200a534b121851084f3b6dcdead05041b885543a0d0a4d36b",
+        "placementAuthority": "prestige",
+        "servicePath": "ordinary",
+        "prestigePlanSha256": "f1c2261eacdb5e511ef7bbd9e0c9fa743e95fcfde46305f301d59d7525cd2704",
+        "prestigeBeforeSha256": "58ca8d98dfdaf59fe9ba045ef1269afba118781d85cd36beb84f1b47af38163b"
+      },
+      "report": "c9ad31f7718b7b95d2f9d0e6ff8157063f9e2f29d082a57f7be1956151621549",
+      "pair": "23417db6149f3c940c21f5aa0c8416b28c0b1796369205ed799b517e55d3f8d8"
+    },
+    {
+      "name": "Copperfold",
+      "pin": "5192477e95affb338be38e9145a71e3dba006851bd9d2c96a8713589e752be39",
+      "launch": "5b34001304d27c30d8e915ab9a4dce9d50463571f8e15e96e576d37725db2dd5",
+      "scope": {
+        "site": "civ:surface-v1:1417612859:1:5",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120",
+        "biome": "desert",
+        "classification": "village",
+        "origin": [
+          1201,
+          9,
+          4260
+        ],
+        "turns": 0,
+        "baselineSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+        "runtimeDependenciesSha256": "9b7488d2026c63a20e2f11fba075af4752ece1c575c9d743a8b5b22d6fb0e490",
+        "placementSha256": "ffd024076343674ebfef6e046f02582784586d38eabe41a1eeab2c98a2f2cc83",
+        "pavingSha256": "c2d6190547a0273bfdf017915027e631791fd088b0d4621545dec94e88c34fc4",
+        "placementAuthority": "prestige",
+        "servicePath": "ordinary",
+        "prestigePlanSha256": "48ebeecd02f08ab53179276384424cd9e7a2bdb11a0f98c7015d50c4034527d8",
+        "prestigeBeforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae"
+      },
+      "report": "6c8c7fd68aa5ee48b85757eac47bd7a21626c5752db36089631ecfe2257a1ab7",
+      "pair": "caf54727ae472f10bab2eeff4222656835dd5cce55f4a3198056040f02bc9c8e"
+    }
+  ],
+  "authority": false
+}

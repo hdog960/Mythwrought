@@ -3,10 +3,12 @@
 // The live renderer/placement hookup is a separately tested release gate.
 import {BIOME130_REGISTERED_IDS} from '../biome130-registry.mjs';
 import {PACK1_BUILDER_CATALOG,pack1BuilderShape} from '../block-packs/pack-1/builder-handoff.mjs';
+import {PAIRED_STONE_SLAB} from '../block-packs/pack-1/stone-shapes.mjs';
 import {PACK2_BUILDER_SYMBOLS,PACK2_BUILDER_IDS,resolvePack2BuilderAsset} from './pack2.mjs';
 import {pack2ShapeOf} from '../pack2-integration.mjs';
 import {PACK3_BUILDER_SYMBOLS,PACK3_BUILDER_IDS,resolvePack3BuilderAsset} from './pack3.mjs';
 import {PACK4_BUILDER_CATALOG,pack4BuilderAsset} from '../block-packs/pack-4/builder-handoff.mjs';
+import {OPEN_FLUE_MASONRY} from '../block-packs/pack-4/hearth-civic.mjs';
 import {PACK5_BUILDER_CATALOG} from '../pack5-integration/catalog.mjs';
 import {resolvePack5BlueprintPhysical} from '../pack5-integration/blueprint-handoff.mjs';
 
@@ -90,6 +92,7 @@ export function resolveManualFivePackAsset(symbol,{
     const a=pack1BuilderShape(meta.numericId,{rotation:yaw,variant:variant??'lower'});
     visible=a.shape.boxes;selection=a.selection.boxes;collision=a.collision.boxes;
     supportPolicy=a.support;chosen=variant??'lower';
+    if(chosen===PAIRED_STONE_SLAB){supports=[[0,-1,0]];supportPolicy='stone-bearing';}
   }else if(meta.pack===2){
     if(variant!==null)throw Error('Pack 2 variants use explicit state');
     const a=resolvePack2BuilderAsset(symbol,yaw,state);
@@ -103,9 +106,9 @@ export function resolveManualFivePackAsset(symbol,{
     const a=resolvePack3BuilderAsset(symbol,yaw);
     visible=a.shape.boxes;selection=a.shape.boxes;collision=a.shape.boxes;
   }else if(meta.pack===4){
-    if(variant!==null||Object.keys(state).length)
+    if((variant!==null&&variant!==OPEN_FLUE_MASONRY)||Object.keys(state).length)
       throw Error('Pack 4 numeric variant must use numericId, not state');
-    const a=pack4BuilderAsset(symbol,{candidateId:meta.numericId,rotation:yaw});
+    const a=pack4BuilderAsset(symbol,{candidateId:meta.numericId,rotation:yaw,assembly:variant});
     visible=a.visible.map(x=>x.bounds);selection=a.selection;collision=a.collision;
     if(a.mountOffset){supports=[a.mountOffset];supportPolicy=a.mount;}
   }else{

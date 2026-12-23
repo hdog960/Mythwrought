@@ -1,0 +1,7 @@
+# Exact Temperate Village clearance reuse
+
+Non-adapted exact Temperate Village searches reuse the existing revision-scoped source clearance cache. Reservations, contacts, roof section checks, approach checks and their first reported refusals retain their existing order. All other source decisions still run normally. The cached facts cover only original air and protection reads. The survey discards them at the source revision boundary.
+
+In one native before-and-after experiment on v120 seed `-1794757414` site `[-1,2]`, both runs made 9,785,775 clearance requests and produced identical report fields apart from timings. Actual world cell reads fell from 1,998,719 to 1,418,686, eliminating 580,033 reads (29.0%). Elapsed shell time moved from 40.285 to 37.043 seconds in that instrumented pair. Each run made the same 13 authenticated geometry reads and left the four-of-six draft incomplete.
+
+The exact seven-building Aldergrove holdout retained all 17 geometry reads and the identical placement and paving stage bytes, SHA-256 `6f2a855082a63fb27e1711ece6372f5aa0e5d82a751c4f0c7bbd754c34d4da08`. Its non-timing report matched except for the explicit seven-building invocation fields. Local candidate holdout report SHA-256 `a103e4bff02b602633e843bed2e6f06ac9af88cc50b45fc61b51df3e427f5d5c`. The original accepted private development-stage proof and separate canonical intake requirement retain their scope. [Original Aldergrove acceptance](business-v1294-aldergrove-stock-qualification.md) · [Shared cache and planner](../../../../src/civilization/settlement-survey.mjs)

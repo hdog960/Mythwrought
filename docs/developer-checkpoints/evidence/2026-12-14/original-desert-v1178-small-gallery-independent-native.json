@@ -1,0 +1,149 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": -2096607461,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:-2096607461:1:1",
+    "classification": "village",
+    "biome": "desert",
+    "center": [
+      1199,
+      9,
+      1183
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 11,
+    "bearingSamples": 20,
+    "surfaceMaterials": [
+      256,
+      257,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 2,
+  "archiveReads": 0,
+  "transferReads": 2,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r1:house:desert:small:003",
+      "sourceVersion": "22bdbfbc2fda1ab3dfe0ed42b2fc4235bf905f229c3569d2b577dcfabf5d48dd",
+      "role": "housing",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 1246,
+      "indexedRefusals": 678,
+      "refusals": {
+        "pack3-section-budget": 442,
+        "plot-surface": 363,
+        "road": 89,
+        "foundation-depth": 210,
+        "surface-rise": 138,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          1239,
+          9,
+          1191
+        ],
+        "turns": 0,
+        "foundations": 581,
+        "stageSha256": "149014e66041388ecb7d0e05b127deec6393200e811994782115cefdb4efbac9",
+        "mountedEntrances": [
+          {
+            "at": [
+              1246,
+              10,
+              1192
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "civ:surface-v1:-2096607461:1:1:r1:house:desert:small:003:bedroom",
+              "room": "bedroom",
+              "bed": [
+                1242,
+                10,
+                1202
+              ],
+              "bedVariant": "wanderer-quilt",
+              "bedRotation": 0,
+              "routePositions": 19
+            }
+          ],
+          "exactColdHousing": true
+        }
+      }
+    },
+    {
+      "canonicalId": "r1:house:desert:small:007",
+      "sourceVersion": "bb031e02706b844e74f62cd8204e7407d338186beede807c51f5ebac30df00cb",
+      "role": "housing",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 12254,
+      "indexedRefusals": 5083,
+      "refusals": {
+        "pack3-section-budget": 5337,
+        "foundation-depth": 1144,
+        "plot-surface": 3936,
+        "road": 1237,
+        "surface-rise": 223,
+        "entrance": 15,
+        "already-tested-pose": 358,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          998,
+          13,
+          1144
+        ],
+        "turns": 0,
+        "foundations": 570,
+        "stageSha256": "d2289c5ab414ffbe10e49cf67ef52a9b82464abb27a54e1e75c165df5e9593a9",
+        "mountedEntrances": [
+          {
+            "at": [
+              1008,
+              14,
+              1145
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "civ:surface-v1:-2096607461:1:1:r1:house:desert:small:007:sleep",
+              "room": "sleep",
+              "bed": [
+                1010,
+                14,
+                1159
+              ],
+              "bedVariant": "wanderer-quilt",
+              "bedRotation": 0,
+              "routePositions": 31
+            }
+          ],
+          "exactColdHousing": true
+        }
+      }
+    }
+  ],
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 373197
+}

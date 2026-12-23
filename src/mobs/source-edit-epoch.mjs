@@ -28,12 +28,12 @@ export function markMobSourceMutation(owner){
   if(!Number.isSafeInteger(next))throw new RangeError('Mob source epoch exhausted');
   sourceEpochs.set(owner,next);
 }
-export function createMobSourceRevision(world){
+function sourceRevision(world, readScenery){
   if(!world||typeof world.get!=='function')throw new TypeError('Mob revision requires a readable world');
   const read=()=>[
     world.base,sourceEpochs.get(world)??0,sourceEpochs.get(world.base)??0,
     world.pack3Runtime,world.manual14Layer,world.manual14Collision,
-    world.pack5Layer,world.pack5Collision,world.stagedNonblockCollision
+    world.pack5Layer,world.pack5Collision,readScenery(world)
   ];
   const ledger=createMobSourceEditEpoch();
   let last=read();
@@ -45,4 +45,32 @@ export function createMobSourceRevision(world){
     }
     return ledger.revision();
   };
+}
+
+export function createMobSourceRevision(world) {
+  return sourceRevision(world, owner => owner.stagedNonblockCollision);
+}
+
+const streamedScenery = new WeakMap();
+
+// Only consecutive callbacks published by the stock stream for this world
+// share a token. General mob readers still track the callback itself.
+export function publishMobSceneryCollision(world, callback, { streamed }) {
+  const prior = streamedScenery.get(world);
+  const token = prior && prior.callback === world.stagedNonblockCollision ? prior.token : {};
+  world.stagedNonblockCollision = callback;
+  if (streamed) streamedScenery.set(world, { callback, token });
+  else retireMobSceneryCollision(world);
+}
+
+export function retireMobSceneryCollision(world) {
+  streamedScenery.delete(world);
+}
+
+export function createShelterSourceRevision(world) {
+  return sourceRevision(world, owner => {
+    const collision = owner.stagedNonblockCollision;
+    const scene = streamedScenery.get(owner);
+    return scene && scene.callback === collision ? scene.token : collision;
+  });
 }

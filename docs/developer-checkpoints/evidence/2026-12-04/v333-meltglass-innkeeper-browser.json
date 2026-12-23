@@ -1,0 +1,70 @@
+{
+  "release": "20261204-meltglass-inn-rc1",
+  "chromium": "156.0.8078.79",
+  "site": "civ:surface-v1:19777:7:5",
+  "seed": 19777,
+  "generator": "mythwrought-world-ascension-v45",
+  "placements": 4,
+  "pavingCells": 66,
+  "stockEntrances": [
+    "r1:inn:snow:medium:005"
+  ],
+  "discoveredInstitutions": [
+    {
+      "id": "meltglass-longhall-inn",
+      "label": "Meltglass Longhall Inn",
+      "kind": "institution",
+      "x": 5483.5,
+      "y": 10,
+      "z": 4321.5
+    }
+  ],
+  "innkeeper": {
+    "serving": {
+      "id": "citizen:meltglass:19777:innkeeper",
+      "glError": 0,
+      "contextLost": false
+    },
+    "saved": {
+      "id": "citizen:meltglass:19777:innkeeper",
+      "registrationRevision": 1,
+      "placementRevision": 4,
+      "intent": "staff-reception",
+      "restored": false,
+      "actor": {
+        "id": "mob-f9d-1",
+        "position": [
+          5483.499140460368,
+          10,
+          4323.589790828921
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "restored": {
+      "id": "citizen:meltglass:19777:innkeeper",
+      "registrationRevision": 1,
+      "placementRevision": 4,
+      "intent": "staff-reception",
+      "restored": true,
+      "actor": {
+        "id": "mob-f9d-3",
+        "position": [
+          5483.499140460368,
+          10,
+          4323.589790828921
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    }
+  },
+  "extensionReceiptRevisions": [
+    3,
+    4
+  ],
+  "exactStockSaveAndColdReopen": true,
+  "exactTypedReceiptReplay": true,
+  "roadReceiptRevision": 2
+}

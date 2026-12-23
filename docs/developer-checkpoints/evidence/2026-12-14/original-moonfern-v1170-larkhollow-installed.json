@@ -1,0 +1,55 @@
+{
+  "identity": {
+    "site": "civ:surface-v1:180:-1:3",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v45"
+  },
+  "canonicalId": "r1:bathhouse:enchanted-forest:small:001",
+  "sourceVersion": "4f7609a69f4f9f20519b03345c9430c5b286373c6e96b71e63c67fd49405ff2f",
+  "stageSha256": "cede4f8060f42c0b3f4e83cbfab1a89de97f5a4993e38712448f6de2587e3fcf",
+  "scope": "Representative installed Forest bathhouse on original generated terrain",
+  "stage": "original Forest bathhouse staffed, served its visitor and recovered offline",
+  "errors": [],
+  "release": "20261214-civilization-foundation-roof-screen-rc1",
+  "workday": {
+    "citizen": {
+      "id": "civ:surface-v1:180:-1:3:moonfern-pocket-bath-grove:bath-attendant",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-bathing-court",
+      "restored": false,
+      "actor": {
+        "id": "mob-50-1",
+        "position": [
+          -385.50000834616037,
+          12,
+          2755.595423984292
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "ticks": 86,
+    "visit": {
+      "id": "civ_-1_3_moonfern-pocket-bath-grove",
+      "label": "Moonfern Pocket Bath Grove",
+      "canonicalId": "r1:bathhouse:enchanted-forest:small:001",
+      "sourceVersion": "4f7609a69f4f9f20519b03345c9430c5b286373c6e96b71e63c67fd49405ff2f",
+      "service": "bathhouse",
+      "sourceRevision": 0,
+      "point": [
+        -387,
+        12,
+        2755
+      ]
+    },
+    "worldExact": true,
+    "ledgerKey": "[\"world:180:civ:surface-v1:180:-1:3\",\"mythwrought-world-ascension-v45\",\"combined-civ-placement-v1\"]",
+    "scheduleKey": "mythwrought-civ-civ:surface-v1:180:-1:3:moonfern-pocket-bath-grove-workday-v1:180"
+  },
+  "cold": {
+    "exactLedger": true,
+    "exactWorkday": true,
+    "offline": true
+  }
+}

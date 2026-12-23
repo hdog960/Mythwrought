@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import {createHash} from 'node:crypto';import {gunzipSync} from 'node:zlib';import {resolve} from 'node:path';import {execFileSync} from 'node:child_process';
+import {openPendingHighpassSuccessor} from './pending-highpass-successor.mjs';
+import {openOriginalServiceProduction,writeQualifiedOriginalServiceProduction} from './write-original-service-production.mjs';
+import {openProductionQualificationReceipt,assessOriginalProductionIntake} from './production-qualification-receipts.mjs';
+import {requirePrestigeHandback} from './prestige-site-handback.mjs';import {highpassOwnerPins as z} from './reviewed-highpass-handback.mjs';
+const [builder,dir,out,mode]=process.argv.slice(2);assert(builder&&dir&&out&&['--dry','--owner-write','--negative'].includes(mode));
+const sha=b=>createHash('sha256').update(b).digest('hex'),hash=o=>sha(JSON.stringify(o)),git=(...a)=>execFileSync('git',a,{maxBuffer:32*1024*1024});const head=git('rev-parse','HEAD').toString().trim();
+assert.equal(git('rev-parse',head+'^').toString().trim(),z.base);
+const files=new Map(fs.readdirSync(resolve(dir,'artifacts')).map(f=>{const b=fs.readFileSync(resolve(dir,'artifacts',f));assert.equal(sha(b),f);return[f,b]}));
+for(const f of ['handoff.json','source-role-closure-9916.json']){const b=fs.readFileSync(resolve(dir,f));files.set(sha(b),b)}
+const readArtifact=p=>files.get(p),read=p=>{const b=readArtifact(p);assert(b&&sha(b)===p);return JSON.parse(b)},handoff=read(z.handoff),closure=read(z.closure);
+const entry=JSON.parse(fs.readFileSync(resolve(dir,'entry.unsigned.json'))),sourcePath=entry.source.path,source=fs.readFileSync(sourcePath);
+assert.equal(sha(source),z.version);assert.equal(git('rev-parse',head+':'+sourcePath).toString().trim(),entry.source.blob);assert.equal(hash(entry.placement),z.contract);
+const pending=await openPendingHighpassSuccessor(builder,sourcePath);assert.equal(pending.contractSha256,z.contract);assert.deepEqual(pending.blueprint,JSON.parse(source));
+const {builderHead,builderTree,original}=handoff.lineage;
+const production=resolve('assets/civilization/ordinary-desert-production'),{catalog,packet,geometry}=await openOriginalServiceProduction(production,{builderHead,builderTree});
+assert.equal(hash(packet),z.approval);assert.equal(hash(catalog),handoff.canonical.sources.sha256);assert.equal(packet.admissions.length,253);assert(!packet.admissions.some(a=>a.canonicalId===z.id||a.sourceVersion===z.version));
+const old={catalog:structuredClone(catalog),packet:structuredClone(packet)};
+const definitions=[0,1,2].map(i=>JSON.parse(fs.readFileSync(resolve(dir,'receipt-'+i+'.unsigned.json'))));
+const rawPins=['2861a5793addd454208b5aa09d09dee62ab4abe87dd1cf3a39a056ae1ebeb6c3','5af2a33ae316a1688cf2f54dc016e3bec5d1649ce17971004d0410192572a4d4','51cf62c4c0070b759f00eb8265c6ffe5821914c42319e3a6933db457ebad61a4'];
+const opened=await Promise.all(definitions.map((d,i)=>{const raw=Buffer.from(JSON.stringify(d));assert.equal(sha(raw),rawPins[i]);return openProductionQualificationReceipt({bytes:raw,expectedSha256:rawPins[i],readArtifact,verifyAssertion:({check,reference,bytes})=>d.evidence[check].artifactSha256===reference.artifactSha256&&sha(bytes)===reference.artifactSha256})}));const [prefab,...sites]=opened,expectedScopes=handoff.sites.map(s=>s.scope);
+const assessment=assessOriginalProductionIntake({entry,prefab,sites,expectedScopes});assert.equal(assessment.state,'ready-for-owner-write');
+const targetSeal=sha(git('show',head+':nonblock-stage-assets.json')),owner=JSON.parse(git('show',head+':docs/developer-checkpoints/active-development.json')).active;
+const reviews=new Map(sites.map(s=>{const body={schema:'prestige-owner-highpass-site-review-v1',site:s.sha256,prefab:prefab.sha256,handoff:z.handoff,closure:z.closure,base:z.base,owner,ownerReviewedImages:handoff.sites.map(s=>s.visual),from:{commit:z.base,seal:s.scope.runtimeDependenciesSha256},to:{commit:head,seal:targetSeal,approvals:z.approval}};if(mode==='--negative')body.ownerReviewedImages.reverse();const bytes=Buffer.from(JSON.stringify(body));return[s.sha256,{bytes,expectedSha256:sha(bytes),readArtifact}]}));
+const {decisions,guard}=requirePrestigeHandback({sites,prefab,approvals:z.approval,siteReviews:reviews});guard();
+const {canonicalId,sourceVersion}=entry,sourceRow={...original,sourcePath,sourceBlob:entry.source.blob,sourceRef:head,sourceExport:'alphaHighpassFunctionalSuccessor',sourceSelection:'bounded',placements:1030,version:sourceVersion,producerId:canonicalId,evidencePath:original.sourcePath,evidenceBlob:original.sourceBlob};
+const record={canonicalId,version:sourceVersion,sourcePath,sourceExport:sourceRow.sourceExport,sourceBlob:sourceRow.sourceBlob,producerId:canonicalId,bytes:source.length};
+assert(!catalog.sources.some(r=>r.canonicalId===canonicalId||r.version===sourceVersion));assert(!catalog.geometry.records.some(r=>r.canonicalId===canonicalId||r.version===sourceVersion));assert(!Object.hasOwn(geometry,sourceVersion));
+catalog.sources.push(sourceRow);catalog.geometry.records.push(record);geometry[sourceVersion]='ordinary-desert-production/services';
+const payloads=new Map([[sourceVersion,source]]);const summary={mode,writerInvoked:false,head,targetSeal,assessment,decisions,sourceRow,record,receiptPins:opened.map(r=>r.sha256)};
+if(mode!=='--owner-write'){console.log(JSON.stringify(summary));process.exit(0)}
+assert(!fs.existsSync(out));const result=await writeQualifiedOriginalServiceProduction({output:resolve(out),expectedApprovalSha256:z.approval,reviewedEntries:[{entry,prefab,sites,expectedScopes}],siteReviews:reviews,builderHead,builderTree,catalog,packet,geometry,payloads});assert.deepEqual([result.newlyAdmitted,result.qualifiedVersions],[1,254]);
+const next=await openOriginalServiceProduction(resolve(out),{builderHead,builderTree});assert.deepEqual(next.packet.admissions.slice(0,-1),old.packet.admissions);assert.deepEqual(next.catalog.sources.slice(0,-1),old.catalog.sources);assert.deepEqual(next.catalog.geometry.records.slice(0,-1),old.catalog.geometry.records);assert.equal(next.packet.admissions.at(-1).canonicalId,z.id);assert.equal(hash(packet),z.approval);assert.equal(sha(gunzipSync(fs.readFileSync(resolve(out,'services',z.version+'.json.gz')))),z.version);
+const readback={...summary,writerInvoked:true,result,previous253Unchanged:true,catalogSha256:hash(next.catalog),approvalsSha256:hash(next.packet),last:next.packet.admissions.at(-1)};fs.writeFileSync(resolve(dir,'owner-output-readback.json'),JSON.stringify(readback,null,2)+'\n');console.log(JSON.stringify(readback));

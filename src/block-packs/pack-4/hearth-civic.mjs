@@ -8,6 +8,7 @@ export const PACK4_CIVIC_IDS=Object.freeze({
 });
 export const PACK4_CIVIC_FAMILIES=Object.freeze([63,64,65,66,67,68]);
 export const PACK4_CIVIC_STRIDE=10;
+export const OPEN_FLUE_MASONRY='open-flue';
 const pigment=Object.freeze({
   basalt:[.27,.29,.33,1], basaltEdge:[.40,.44,.48,1],
   ash:[.17,.16,.19,1], soot:[.09,.095,.105,1],
@@ -215,11 +216,38 @@ function turn(b,r){
  for(let k=0;k<r;k++)[x0,z0,x1,z1]=[1-z1,x0,1-z0,x1];
  return [x0,y0,z0,x1,y1,z1].map(v=>Math.round(v*1e6)/1e6);
 }
-export function civicShape(id,rotation=0){
+// Original Roadmap 3 pack4-hearth-junction detail. The added rim joins
+// masonry faces while keeping the authored .34–.66 shaft open.
+function assembledHearthParts(source){
+ if(source.id===PACK4_CIVIC_IDS.ASHEN_CHIMNEY){
+  return [...source.parts,...[
+   [.13,.96,.13,.29,1,.87],[.71,.96,.13,.87,1,.87],
+   [.29,.96,.13,.71,1,.29],[.29,.96,.71,.71,1,.87]
+  ].map(bounds=>part(bounds,'limestone'))];
+ }
+ if(source.id!==PACK4_CIVIC_IDS.HEARTHSTONE_FIREPLACE)throw RangeError('Open flue masonry requires an original hearth or chimney');
+ let mantels=0;
+ const fitted=source.parts.flatMap(piece=>{
+  const [x,y,z,X,Y,Z]=piece.bounds;
+  if(!(piece.material==='chalk'&&Y===.94||piece.material==='limestone'&&Y===.88))return [piece];
+  if(!(x<.34&&X>.66&&z<.34&&Z>.66))throw Error('Original hearth mantle bounds changed');
+  mantels++;
+  return [[x,y,z,.34,Y,Z],[.66,y,z,X,Y,Z],[.34,y,z,.66,Y,.34],[.34,y,.66,.66,Y,Z]]
+   .map(bounds=>part(bounds,piece.material,piece));
+ });
+ if(mantels!==2)throw Error('Missing original hearth mantle courses');
+ return [...fitted,...[
+  [.15,.94,.22,.34,1,.87],[.66,.94,.22,.85,1,.87],
+  [.34,.94,.22,.66,1,.34],[.34,.94,.66,.66,1,.87]
+ ].map(bounds=>part(bounds,'chalk'))];
+}
+export function civicShape(id,rotation=0,assembly=null){
  validateRotation(rotation);
  const a=civicAsset(id);
  if(!a)throw RangeError('Unknown Pack 4 civic block ID');
- const parts=Object.freeze(a.parts.map(p=>Object.freeze({...p,bounds:Object.freeze(turn(p.bounds,rotation))})));
+ if(assembly!==null&&assembly!==OPEN_FLUE_MASONRY)throw RangeError('Unknown Pack 4 masonry assembly');
+ const source=assembly===null?a.parts:assembledHearthParts(a);
+ const parts=Object.freeze(source.map(p=>Object.freeze({...p,bounds:Object.freeze(turn(p.bounds,rotation))})));
  return Object.freeze({id,rotation,mount:a.mount,
    occludesWholeCell:false,renderPass:'opaque',visible:parts,
    selection:Object.freeze(parts.filter(p=>p.selection).map(p=>p.bounds)),
@@ -250,8 +278,8 @@ const faces=[
  {n:[0,0,1],l:.9,q:b=>[[b[3],b[1],b[5]],[b[3],b[4],b[5]],[b[0],b[4],b[5]],[b[0],b[1],b[5]]]},
  {n:[0,0,-1],l:.79,q:b=>[[b[0],b[1],b[2]],[b[0],b[4],b[2]],[b[3],b[4],b[2]],[b[3],b[1],b[2]]]}
 ];
-export function civicPreviewMesh(id,rotation=0){
- const s=civicShape(id,rotation);
+export function civicPreviewMesh(id,rotation=0,assembly=null){
+ const s=civicShape(id,rotation,assembly);
  const opaque=[];
  for(const p of s.visible){
   const c=pigment[p.material];

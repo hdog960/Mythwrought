@@ -1,0 +1,37 @@
+{
+  "unsigned": true,
+  "pinned": false,
+  "note": "Draft site receipts for owner review. Not approvals or pins.",
+  "prefab": {
+    "unsignedReceiptSha256": "c7574da47d4e5012ec519913f1e4502232d7a102831b9e3c447914f3d5f90864",
+    "artifactSha256": "c404a122393bd0d810a71593dd70912ccdeaf5c3dc9877c08157df953a36439c",
+    "packetSha256": "78c223c00ec6ccb33cd89c5ccd60a97d0c5b6f234090be17be9aefd7623c7354"
+  },
+  "runtimeDependenciesSha256": "32f1cf5cdaf3a8343c4d677affd79abd9d5661fe637e492f3e210868aca845fe",
+  "prestigeBeforeSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+  "sites": [
+    {
+      "name": "Craggrove",
+      "site": "civ:surface-v1:167826651:9:8",
+      "receiptSha256": "6db7465588ab80bd657e82fa74dfed367a0e9e9f67b7c3d39b83d372c6902728",
+      "artifactSha256": "52158aca7c2989fc730f4e51b6ea8b574f6a1d4b496b388f5629e707c226cad9",
+      "prestigePlanSha256": "a2982fd70f1e6a6796fbb60882040f25d2d95da171948b8940f7c40793e8bc09",
+      "placementSha256": "e328031d057b852995822baeeffd8493a8d7c0532cf84ad9df917ea18587afd2",
+      "pavingSha256": "9556b5c3efa7e6cca932ccf4a04b1a0ec471b85b4f9ec5f07cebf826bd4d3a3d"
+    },
+    {
+      "name": "Slatefield",
+      "site": "civ:surface-v1:167826651:8:18",
+      "receiptSha256": "a4d0a13f829047124bb04baaad914a61b357f55b21ca2e61d2b163bd3e7f966b",
+      "artifactSha256": "0b6e1590b41e09712569025b00810d6a6b2b15006d0a9c12028d5fed097f2863",
+      "prestigePlanSha256": "4725fe00759d4361f9da5d604bb82cd800c0a358ec8eca3cae954e0b55130714",
+      "placementSha256": "f89b053d5ac41d8d7c3bf009e94d36a0ba4612d53dcc5a95e87421e115964663",
+      "pavingSha256": "3aaac44da470eb3096a8746828da6f2b57f0f1de96a5d375edb612bb84f10953"
+    }
+  ],
+  "intakeDryRun": {
+    "dryRun": true,
+    "state": "ready-for-owner-write",
+    "oneSiteOnly": "needs-site-evidence"
+  }
+}

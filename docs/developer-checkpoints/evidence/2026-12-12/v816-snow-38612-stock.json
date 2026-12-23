@@ -1,0 +1,383 @@
+{
+  "release": "20261212-frontier-scenarios-rc2",
+  "chromium": "159.0.8154.58",
+  "site": "civ:surface-v1:38612:-4:2",
+  "seed": 38612,
+  "generator": "mythwrought-world-ascension-v55",
+  "placementSha256": "2adbb824a755e913ed286f21f2d73e8da2be4742a4ff5e1228fde631aa782d74",
+  "placementReceiptRevision": 1,
+  "entrances": [
+    {
+      "id": "r1:house:snow:small:001",
+      "anchor": {
+        "at": [
+          -2783,
+          12,
+          1787
+        ],
+        "facing": "north",
+        "road": true
+      }
+    },
+    {
+      "id": "r1:farm-barn:snow:small:001",
+      "anchor": {
+        "at": [
+          -2740,
+          7,
+          1796
+        ],
+        "facing": "north",
+        "road": true
+      }
+    },
+    {
+      "id": "r1:stable:snow:small:004",
+      "anchor": {
+        "at": [
+          -2711,
+          9,
+          1795
+        ],
+        "facing": "north",
+        "road": true
+      }
+    },
+    {
+      "id": "r1:tavern:snow:small:001",
+      "anchor": {
+        "at": [
+          -2689,
+          7,
+          1802
+        ],
+        "facing": "north",
+        "road": true
+      }
+    },
+    {
+      "id": "r1:bathhouse:snow:small:001",
+      "anchor": {
+        "at": [
+          -2615,
+          9,
+          1793
+        ],
+        "facing": "north",
+        "road": true
+      }
+    },
+    {
+      "id": "r1:house:snow:small:011",
+      "anchor": {
+        "at": [
+          -2585,
+          9,
+          1777
+        ],
+        "facing": "north",
+        "road": true
+      }
+    }
+  ],
+  "exactColdWorld": true,
+  "road": {
+    "receiptRevision": 2,
+    "pavingCells": 233,
+    "walk": {
+      "from": [
+        -2781,
+        12,
+        1781
+      ],
+      "to": [
+        -2780,
+        12,
+        1781
+      ]
+    }
+  },
+  "snowVillage": {
+    "exactColdSidecars": true,
+    "exactPavingAfterStockSave": true,
+    "exactRoadReceiptRetry": true
+  },
+  "snowCaptures": [
+    {
+      "file": "house-snow-small-001.png",
+      "sha256": "e28a852c93626ee60068913a902db4b53808a0eb80f18f6000981382a9eb43eb",
+      "bytes": 233144,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r1:house:snow:small:001",
+      "sourceVersion": "fe4f348ad2062c1e35a174e86d3b3c6ea52c99c30a84d855bae6620936bc39da",
+      "origin": [
+        -2790,
+        11,
+        1786
+      ],
+      "turns": 0,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": -2782.4,
+          "z": 1781.5,
+          "feet": 12.000996249999998,
+          "yaw": -0.016665123713925596,
+          "seed": 38612,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 3,
+        "upperBytes": 50544,
+        "manual14Instances": 11,
+        "pack5Bytes": 82944
+      }
+    },
+    {
+      "file": "farm-barn-snow-small-001.png",
+      "sha256": "f90389aa4728184b5b1826be840081e7b79ffed84f7de93ce4a13409b890ad8d",
+      "bytes": 268189,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r1:farm-barn:snow:small:001",
+      "sourceVersion": "7b0cfe0ae6db3f2bdfe717ee2d57bc232e2f056636d3f4aa757815425c362703",
+      "origin": [
+        -2748,
+        6,
+        1795
+      ],
+      "turns": 0,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": -2739.5,
+          "z": 1790.5,
+          "feet": 5.01,
+          "yaw": 0,
+          "seed": 38612,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 3,
+        "upperBytes": 50544,
+        "manual14Instances": 11,
+        "pack5Bytes": 82944
+      }
+    },
+    {
+      "file": "stable-snow-small-004.png",
+      "sha256": "6143c4599ea0eecf3d97a6a84ea674580dccd167256f088d10f942cdd25c3dc0",
+      "bytes": 259211,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r1:stable:snow:small:004",
+      "sourceVersion": "6911280dc0fbba4aa2e007b9cf1412467b99196a457899ef1ab1192a46c5fdec",
+      "origin": [
+        -2720,
+        8,
+        1794
+      ],
+      "turns": 0,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": -2710.5,
+          "z": 1789.5,
+          "feet": 7.01,
+          "yaw": 0,
+          "seed": 38612,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 3,
+        "upperBytes": 50544,
+        "manual14Instances": 16,
+        "pack5Bytes": 38880
+      }
+    },
+    {
+      "file": "tavern-snow-small-001.png",
+      "sha256": "b86bf2d50e398011ca9ec884335414bc23303d6ab7ce2445574396d2eb1d9c28",
+      "bytes": 237494,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r1:tavern:snow:small:001",
+      "sourceVersion": "b8c5ce3276c99413493356438de6e5253a12f94e4fec4a924802919c099f4224",
+      "origin": [
+        -2694,
+        6,
+        1801
+      ],
+      "turns": 0,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": -2688.4,
+          "z": 1796.5,
+          "feet": 6.01,
+          "yaw": -0.016665123713925596,
+          "seed": 38612,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 2,
+        "upperBytes": 16848,
+        "manual14Instances": 22,
+        "pack5Bytes": 57024
+      }
+    },
+    {
+      "file": "bathhouse-snow-small-001.png",
+      "sha256": "a0c5ac458cf861ac2af4ed6bb83855890c31ebf89cf2729caf2d3e2efcd08e5f",
+      "bytes": 129569,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r1:bathhouse:snow:small:001",
+      "sourceVersion": "928dba3be2ebfef2b745b37d1b9118fbbf5c647567c8d0425d5ba7f110ab21aa",
+      "origin": [
+        -2623,
+        8,
+        1792
+      ],
+      "turns": 0,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": -2614.5,
+          "z": 1787.5,
+          "feet": 6.01,
+          "yaw": 0,
+          "seed": 38612,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 0,
+        "upperBytes": 0,
+        "manual14Instances": 19,
+        "pack5Bytes": 57024
+      }
+    },
+    {
+      "file": "house-snow-small-011.png",
+      "sha256": "dad6820f70c63fd1ed964645f1ebd287782e2911c900373680df7926399c4c03",
+      "bytes": 247864,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r1:house:snow:small:011",
+      "sourceVersion": "26186b81b1124c2c0e90ae9e8c4734a9a14c6d24a80f28ac98948ebbeebe05b4",
+      "origin": [
+        -2598,
+        8,
+        1776
+      ],
+      "turns": 0,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": -2584.4,
+          "z": 1772.5,
+          "feet": 6.00099625,
+          "yaw": -0.01999733397313235,
+          "seed": 38612,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 0,
+        "upperBytes": 0,
+        "manual14Instances": 20,
+        "pack5Bytes": 88128
+      }
+    }
+  ],
+  "primaryPlacementIdentities": {
+    "recordedPlacements": [
+      {
+        "canonicalId": "r1:house:snow:small:001",
+        "sourceVersion": "fe4f348ad2062c1e35a174e86d3b3c6ea52c99c30a84d855bae6620936bc39da",
+        "origin": [
+          -2790,
+          11,
+          1786
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r1:farm-barn:snow:small:001",
+        "sourceVersion": "7b0cfe0ae6db3f2bdfe717ee2d57bc232e2f056636d3f4aa757815425c362703",
+        "origin": [
+          -2748,
+          6,
+          1795
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r1:stable:snow:small:004",
+        "sourceVersion": "6911280dc0fbba4aa2e007b9cf1412467b99196a457899ef1ab1192a46c5fdec",
+        "origin": [
+          -2720,
+          8,
+          1794
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r1:tavern:snow:small:001",
+        "sourceVersion": "b8c5ce3276c99413493356438de6e5253a12f94e4fec4a924802919c099f4224",
+        "origin": [
+          -2694,
+          6,
+          1801
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r1:bathhouse:snow:small:001",
+        "sourceVersion": "928dba3be2ebfef2b745b37d1b9118fbbf5c647567c8d0425d5ba7f110ab21aa",
+        "origin": [
+          -2623,
+          8,
+          1792
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r1:house:snow:small:011",
+        "sourceVersion": "26186b81b1124c2c0e90ae9e8c4734a9a14c6d24a80f28ac98948ebbeebe05b4",
+        "origin": [
+          -2598,
+          8,
+          1776
+        ],
+        "turns": 0
+      }
+    ],
+    "foreignPoseRefused": true,
+    "exactLegacyRetry": true
+  }
+}

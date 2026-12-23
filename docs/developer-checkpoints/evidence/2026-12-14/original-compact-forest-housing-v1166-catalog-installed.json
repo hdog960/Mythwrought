@@ -1,0 +1,139 @@
+{
+  "release": "20261214-original-forest-housing-family-rc1",
+  "errors": [],
+  "catalog": {
+    "checked": [
+      {
+        "canonicalId": "r1:house:enchanted-forest:medium:002",
+        "sourceVersion": "1c575dbba7cdeb2b28677d75ff7afbe9e3fc7b0381d0b6c27612fc94f29e1e08",
+        "classes": [
+          "city",
+          "town",
+          "village"
+        ],
+        "turns": [
+          0
+        ],
+        "rooms": 1
+      },
+      {
+        "canonicalId": "r1:house:enchanted-forest:small:002",
+        "sourceVersion": "cc6667ba5280b4e2dffa446aaa90cfb62998b2491902c6da73c065237e5ca844",
+        "classes": [
+          "town",
+          "village"
+        ],
+        "turns": [
+          0
+        ],
+        "rooms": 1
+      },
+      {
+        "canonicalId": "r1:house:enchanted-forest:small:003",
+        "sourceVersion": "1475d21cc2e43ef1c169991b07e88efe11c76b28382629aac46174ac88aa92da",
+        "classes": [
+          "town",
+          "village"
+        ],
+        "turns": [
+          0
+        ],
+        "rooms": 1
+      },
+      {
+        "canonicalId": "r1:house:enchanted-forest:small:004",
+        "sourceVersion": "92762ef3efba20ccd5e3431818c03901fe7e425eb375cd8a717e281c71c7d755",
+        "classes": [
+          "town",
+          "village"
+        ],
+        "turns": [
+          0
+        ],
+        "rooms": 1
+      },
+      {
+        "canonicalId": "r1:house:enchanted-forest:medium:003",
+        "sourceVersion": "3e9ddfdb3c11d7524ed1f73508acaeff66a77270911ad0ee8f860ea9f7c98993",
+        "classes": [
+          "city",
+          "town",
+          "village"
+        ],
+        "turns": [
+          0
+        ],
+        "rooms": 1
+      },
+      {
+        "canonicalId": "r1:house:enchanted-forest:small:007",
+        "sourceVersion": "10f81c52596f6e5afceebbaeae5b897f045d95edd114c60256cb550c0f419c91",
+        "classes": [
+          "town",
+          "village"
+        ],
+        "turns": [
+          0
+        ],
+        "rooms": 1
+      }
+    ],
+    "offline": true,
+    "qualifiedVersions": 142,
+    "originalVersions": 3030,
+    "town": {
+      "biome": "enchanted-forest",
+      "classification": "town",
+      "originalSizes": [
+        12,
+        16
+      ],
+      "minimumResidents": 16,
+      "qualifiedVersions": 25,
+      "uniqueBuildingCapacity": 24,
+      "missingRoles": [
+        "market",
+        "craft",
+        "specialized-trade"
+      ],
+      "byCount": [
+        {
+          "count": 12,
+          "possibleBeds": 23,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 13,
+          "possibleBeds": 25,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 14,
+          "possibleBeds": 27,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 15,
+          "possibleBeds": 29,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 16,
+          "possibleBeds": 31,
+          "state": "insufficient-settlement-functions"
+        }
+      ]
+    },
+    "fetched": [
+      "/assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+      "/assets/civilization/ordinary-desert-production/catalog.json.gz",
+      "/assets/civilization/ordinary-desert-production/housing/1c575dbba7cdeb2b28677d75ff7afbe9e3fc7b0381d0b6c27612fc94f29e1e08.json.gz",
+      "/assets/civilization/ordinary-desert-production/housing/cc6667ba5280b4e2dffa446aaa90cfb62998b2491902c6da73c065237e5ca844.json.gz",
+      "/assets/civilization/ordinary-desert-production/housing/1475d21cc2e43ef1c169991b07e88efe11c76b28382629aac46174ac88aa92da.json.gz",
+      "/assets/civilization/ordinary-desert-production/housing/92762ef3efba20ccd5e3431818c03901fe7e425eb375cd8a717e281c71c7d755.json.gz",
+      "/assets/civilization/ordinary-desert-production/housing/3e9ddfdb3c11d7524ed1f73508acaeff66a77270911ad0ee8f860ea9f7c98993.json.gz",
+      "/assets/civilization/ordinary-desert-production/housing/10f81c52596f6e5afceebbaeae5b897f045d95edd114c60256cb550c0f419c91.json.gz"
+    ]
+  },
+  "stage": "exact original Town catalog and building payloads verified offline"
+}

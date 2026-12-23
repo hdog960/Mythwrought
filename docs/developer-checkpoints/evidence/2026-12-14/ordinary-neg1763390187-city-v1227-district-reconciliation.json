@@ -1,0 +1,94 @@
+{
+  "runtimeCommit": "288f9b284ce2078051a2db4aa13c95fe9bcc4cdc",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "catalogApprovalsSha256": "8b7c18758d48d7eb72bd27854381a451026e27fe51fecd589da0042f8080fb26",
+  "prior": {
+    "evidence": "ordinary-v1190-near-spawn-city-sixteen-plots-native.json.gz",
+    "evidenceSha256": "1072e0fc69efda16b77f3dbc668147a674a8ac050ee09f4e8465af3eb4184207",
+    "catalogApprovalsSha256": "73ab9c0ec18aed2f2f1b659457e4c7a51d87685772b9e7d6e0a84c3b67cd6356",
+    "totalApprovals": 168,
+    "desertCityApprovals": 31,
+    "primaryStrongestPlotReceiptsIdentical": true
+  },
+  "totalApprovals": 184,
+  "desertCityApprovals": 33,
+  "newCitySources": [
+    {
+      "canonicalId": "r2:temple:desert:large:03",
+      "sourceVersion": "15fbeb615e6638d55c6abfd36296919b0bd53113942836b2ea383f04044b5493"
+    },
+    {
+      "canonicalId": "r2:temple:desert:large:04",
+      "sourceVersion": "3002d5d788310287caee644606e14bb334d82e89e46e3abb3ac8b704776e4972"
+    }
+  ],
+  "acceptance": {
+    "requiredPlots": 20,
+    "requiredBeds": 32,
+    "qualified": false
+  },
+  "districts": [
+    {
+      "district": 0,
+      "center": [
+        390,
+        10,
+        -305
+      ],
+      "file": "ordinary-neg1763390187-city-v1227-district-0-native.json.gz",
+      "sha256": "de68224be69cbaad7ef4e877f8c9eeae7a5c0ce344420a49b15f28158768c4d9",
+      "command": "node tools/civilization/audit-ordinary-village-cohort.mjs <NEW_JSON> desert 1 0 --production --class=city --count=20 --seed=-1763390187 --region=0,-1",
+      "plots": 16,
+      "beds": 20,
+      "missingRequiredRoles": [],
+      "geometryReads": 19,
+      "worldAndSurveyMilliseconds": 134963,
+      "nativeMilliseconds": 110533
+    },
+    {
+      "district": 1,
+      "center": [
+        390,
+        9,
+        -425
+      ],
+      "file": "ordinary-neg1763390187-city-v1227-district-1-native.json.gz",
+      "sha256": "a90570aca6125bb24f05053677d7676f913f23981502a063dc3af0b33bac62d3",
+      "command": "node tools/civilization/audit-ordinary-village-cohort.mjs <NEW_JSON> desert 1 0 --production --class=city --count=20 --seed=-1763390187 --region=0,-1 --city-site=1",
+      "plots": 16,
+      "beds": 20,
+      "missingRequiredRoles": [],
+      "geometryReads": 19,
+      "worldAndSurveyMilliseconds": 102228,
+      "nativeMilliseconds": 82247
+    },
+    {
+      "district": 2,
+      "center": [
+        510,
+        8,
+        -305
+      ],
+      "file": "ordinary-neg1763390187-city-v1227-district-2-native.json.gz",
+      "sha256": "5ec462ff17d02d9133a582fec90e5853d9032d34bf079798924918c5dbe7c4ba",
+      "command": "node tools/civilization/audit-ordinary-village-cohort.mjs <NEW_JSON> desert 1 0 --production --class=city --count=20 --seed=-1763390187 --region=0,-1 --city-site=2",
+      "plots": 18,
+      "beds": 27,
+      "missingRequiredRoles": [],
+      "geometryReads": 20,
+      "worldAndSurveyMilliseconds": 170570,
+      "nativeMilliseconds": 145068
+    }
+  ],
+  "best": {
+    "district": 2,
+    "acceptedFullLayout": false,
+    "plotCount": 18,
+    "bedCount": 27,
+    "remainingRequiredHomes": [
+      "r1:house:desert:large:014",
+      "r1:house:desert:large:018"
+    ],
+    "exactReservationDisplacementRefusals": 60
+  }
+}

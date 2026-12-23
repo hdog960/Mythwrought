@@ -1,0 +1,322 @@
+{
+  "seed": -757,
+  "generator": "mythwrought-world-ascension-v89",
+  "browser": "159.0.8154.58",
+  "errors": [],
+  "build": "20261212-aetherwilds-regional-wildlife-combined-rc1",
+  "stage": "return through the paired rod",
+  "ore": [
+    [
+      94,
+      -21,
+      152
+    ],
+    [
+      98,
+      -21,
+      158
+    ],
+    [
+      99,
+      -21,
+      152
+    ],
+    [
+      92,
+      -27,
+      154
+    ],
+    [
+      92,
+      -27,
+      155
+    ]
+  ],
+  "glider": {
+    "id": "mob-1z141e3-1",
+    "species": "aw:meadow-glider",
+    "originalHome": [
+      315.5,
+      31,
+      1224.5
+    ],
+    "position": [
+      315.66799705098634,
+      31.02850633874695,
+      1224.5249772832003
+    ],
+    "motion": "fly",
+    "intent": "hold",
+    "state": "idle",
+    "health": 7,
+    "grounded": true,
+    "clearance": "clear",
+    "modelVertices": 144
+  },
+  "regionalWildlife": {
+    "aw:sand-sailer": {
+      "id": "mob-1z141e3-2",
+      "species": "aw:sand-sailer",
+      "originalHome": [
+        -1313.5,
+        -63,
+        536.5
+      ],
+      "position": [
+        -1314.413620884168,
+        -63,
+        536.2800910790874
+      ],
+      "motion": "walk",
+      "intent": "forage",
+      "state": "active",
+      "health": 15,
+      "grounded": true,
+      "clearance": "clear",
+      "modelVertices": 144
+    },
+    "aw:suncrest-hunter": {
+      "id": "mob-1z141e3-3",
+      "species": "aw:suncrest-hunter",
+      "originalHome": [
+        -1303.5,
+        -63,
+        552.5
+      ],
+      "position": [
+        -1303.8046752983964,
+        -63,
+        553.6723432029833
+      ],
+      "motion": "walk",
+      "intent": "pursuit-windup",
+      "state": "idle",
+      "health": 37,
+      "grounded": true,
+      "attack": null,
+      "clearance": "clear",
+      "modelVertices": 216
+    },
+    "aw:fen-turtle": {
+      "id": "mob-1z141e3-4",
+      "species": "aw:fen-turtle",
+      "originalHome": [
+        -915.5,
+        18,
+        1060.5
+      ],
+      "position": [
+        -915.3054785518129,
+        18,
+        1060.9655328442623
+      ],
+      "motion": "walk",
+      "intent": "forage",
+      "state": "active",
+      "health": 36,
+      "grounded": true,
+      "clearance": "clear",
+      "modelVertices": 180
+    },
+    "aw:mire-wraithling": {
+      "id": "mob-1z141e3-5",
+      "species": "aw:mire-wraithling",
+      "originalHome": [
+        -896.5,
+        18,
+        1053.5
+      ],
+      "position": [
+        -896.065445203366,
+        18,
+        1053.7893878240488
+      ],
+      "motion": "walk",
+      "intent": "shadow-stalk",
+      "state": "idle",
+      "health": 32,
+      "grounded": true,
+      "attack": null,
+      "clearance": "clear",
+      "modelVertices": 180
+    },
+    "exactOfflineRecovery": true
+  },
+  "savedWildlife": {
+    "seed": -757,
+    "next": 5,
+    "maxEntities": 9,
+    "maxActive": 8,
+    "entities": [
+      {
+        "id": "mob-1z141e3-1",
+        "species": "aw:meadow-glider",
+        "origin": [
+          315.5,
+          31,
+          1224.5
+        ],
+        "position": [
+          314.79929310639517,
+          31.179862219658652,
+          1224.5385244833758
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "yaw": 2.3871669411540695,
+        "state": "dormant",
+        "health": 7,
+        "homeChunk": null,
+        "important": false,
+        "juvenile": false,
+        "randomState": 1640531122
+      },
+      {
+        "id": "mob-1z141e3-2",
+        "species": "aw:sand-sailer",
+        "origin": [
+          -1313.5,
+          -63,
+          536.5
+        ],
+        "position": [
+          -1313.3558004854658,
+          -63,
+          537.5155944201475
+        ],
+        "velocity": [
+          -0.33935966987067884,
+          0,
+          0.5378949846069062
+        ],
+        "yaw": -0.5628330588459297,
+        "state": "active",
+        "health": 15,
+        "homeChunk": null,
+        "important": false,
+        "juvenile": false,
+        "randomState": 3281063545
+      },
+      {
+        "id": "mob-1z141e3-3",
+        "species": "aw:suncrest-hunter",
+        "origin": [
+          -1303.5,
+          -63,
+          552.5
+        ],
+        "position": [
+          -1303.4330062648648,
+          -63,
+          553.38752209564
+        ],
+        "velocity": [
+          -0.31277134285343705,
+          0,
+          0.46932940147582664
+        ],
+        "yaw": -0.5878330588459301,
+        "state": "active",
+        "health": 37,
+        "homeChunk": null,
+        "important": false,
+        "juvenile": false,
+        "randomState": 626626592
+      },
+      {
+        "id": "mob-1z141e3-4",
+        "species": "aw:fen-turtle",
+        "origin": [
+          -915.5,
+          18,
+          1060.5
+        ],
+        "position": [
+          -915.665658658477,
+          18,
+          1060.5588965949594
+        ],
+        "velocity": [
+          0.1582154392160909,
+          0,
+          -0.1287783941259536
+        ],
+        "yaw": 2.2539816339744836,
+        "state": "active",
+        "health": 36,
+        "homeChunk": null,
+        "important": false,
+        "juvenile": false,
+        "randomState": 2267159535
+      },
+      {
+        "id": "mob-1z141e3-5",
+        "species": "aw:mire-wraithling",
+        "origin": [
+          -896.5,
+          18,
+          1053.5
+        ],
+        "position": [
+          -896.065445203366,
+          18,
+          1053.7893878240488
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "yaw": 0.42079632679489676,
+        "state": "idle",
+        "health": 32,
+        "homeChunk": null,
+        "important": false,
+        "juvenile": false,
+        "randomState": 3907689878
+      }
+    ]
+  },
+  "gliderRecoveredOffline": true,
+  "arrival": {
+    "x": 296.5,
+    "z": 1225.5,
+    "feet": 23.001,
+    "yaw": -2.356194490192345,
+    "seed": -757,
+    "creative": false,
+    "onGround": true
+  },
+  "returnReceipt": {
+    "revision": 19,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:crossing-settled",
+      "attemptId": "crossing:17",
+      "expectedRevision": 18,
+      "sourceRevision": "pair:aw:pair:-757:96:-28:155",
+      "evidence": "{\"id\":\"crossing:17\",\"revision\":17,\"pairId\":\"aw:pair:-757:96:-28:155\",\"source\":{\"dimension\":\"aetherwilds_v1\",\"x\":296,\"y\":23,\"z\":1225},\"sourceRod\":{\"dimension\":\"aetherwilds_v1\",\"x\":297,\"y\":23,\"z\":1225},\"targetRod\":{\"dimension\":\"main\",\"x\":97,\"y\":-27,\"z\":154},\"destination\":{\"dimension\":\"main\",\"x\":96,\"y\":-27,\"z\":153}}"
+    },
+    "claim": "aw:crossed:crossing:17",
+    "outcome": "{\"type\":\"commit-dimensional-location\",\"id\":\"crossing:17\",\"expectedRevision\":18,\"destination\":{\"dimension\":\"main\",\"x\":96,\"y\":-27,\"z\":153},\"pairId\":\"aw:pair:-757:96:-28:155\"}"
+  },
+  "offlineDestination": true,
+  "receipt": {
+    "revision": 1,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:gateway-relic",
+      "attemptId": "aw:gateway:v2:-757:96:-28:155",
+      "expectedRevision": 0,
+      "sourceRevision": "terrain:1",
+      "evidence": "{\"siteId\":\"aw:gateway:v2:-757:96:-28:155\",\"pedestal\":{\"x\":96,\"y\":-25,\"z\":155},\"revision\":1}"
+    },
+    "claim": "aw:gateway:v2:-757:96:-28:155",
+    "outcome": "{\"item\":\"aetherheart\",\"quantity\":1}"
+  },
+  "offline": true,
+  "pass": true
+}

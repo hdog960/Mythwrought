@@ -1,0 +1,83 @@
+{
+  "observedAtUtc": "2026-12-16T04:53:38.800688+00:00",
+  "lastRecordedPlayback": {
+    "elapsed": 1398205.593954,
+    "clock": 1263480000,
+    "backlog": false
+  },
+  "originalArchiveRows": 161565,
+  "chromiumProcessTreePssKiB": 424735,
+  "processes": [
+    {
+      "pid": 139606,
+      "parentPid": 139594,
+      "role": "browser",
+      "rssKiB": 149164,
+      "pssKiB": 78680
+    },
+    {
+      "pid": 139627,
+      "parentPid": 139606,
+      "role": "zygote",
+      "rssKiB": 51048,
+      "pssKiB": 11331
+    },
+    {
+      "pid": 139628,
+      "parentPid": 139606,
+      "role": "zygote",
+      "rssKiB": 51052,
+      "pssKiB": 6911
+    },
+    {
+      "pid": 139660,
+      "parentPid": 139627,
+      "role": "gpu-process",
+      "rssKiB": 75200,
+      "pssKiB": 49514
+    },
+    {
+      "pid": 139662,
+      "parentPid": 139606,
+      "role": "utility",
+      "rssKiB": 63924,
+      "pssKiB": 23118
+    },
+    {
+      "pid": 139664,
+      "parentPid": 139628,
+      "role": "utility",
+      "rssKiB": 22552,
+      "pssKiB": 5235
+    },
+    {
+      "pid": 139682,
+      "parentPid": 139628,
+      "role": "renderer",
+      "rssKiB": 80800,
+      "pssKiB": 35866
+    },
+    {
+      "pid": 139736,
+      "parentPid": 139628,
+      "role": "renderer",
+      "rssKiB": 240468,
+      "pssKiB": 183585
+    },
+    {
+      "pid": 139748,
+      "parentPid": 139628,
+      "role": "renderer",
+      "rssKiB": 34808,
+      "pssKiB": 10532
+    },
+    {
+      "pid": 139973,
+      "parentPid": 139606,
+      "role": "utility",
+      "rssKiB": 55868,
+      "pssKiB": 19963
+    }
+  ],
+  "scope": "One sample of the Needlewatch Chromium process tree on Cloud Linux with software rendering. The separate Cloudwell browser and Node test harness are outside the tree."
+}

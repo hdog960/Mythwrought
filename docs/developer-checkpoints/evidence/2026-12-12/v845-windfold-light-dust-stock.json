@@ -1,0 +1,64 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v110-windfold-frame",
+  "ancientCell": [
+    612,
+    144,
+    514
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-light-dust-rc3",
+  "pass": true,
+  "craft": {
+    "revision": 17,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "artifice:recipe:frontier-light-dust-marker",
+      "attemptId": "b9886052-dd8d-478a-862c-686e901c023a",
+      "expectedRevision": 16,
+      "sourceRevision": "16",
+      "evidence": "{\"elapsedTicks\":24,\"worldRevision\":12,\"pose\":[496.5,141.99999002136232,516.5]}"
+    },
+    "claim": "craft:b9886052-dd8d-478a-862c-686e901c023a",
+    "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:frontier-light-dust-marker\",\"ingredients\":[{\"itemId\":\"artifice:material:frontier-cliff-light-dust\",\"quantity\":1},{\"itemId\":\"artifice:material:stone-grit\",\"quantity\":1},{\"itemId\":\"artifice:material:frontier-lichen-mordant\",\"quantity\":1}],\"outputs\":[{\"itemId\":\"artifice:tool:frontier-light-dust-marker\",\"quantity\":1}],\"inventoryRevision\":17}"
+  },
+  "vial": {
+    "revision": 10,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "artifice:recipe:frontier-field-vial",
+      "attemptId": "4b6f2432-5ac7-4335-8224-497d763f57c8",
+      "expectedRevision": 9,
+      "sourceRevision": "9",
+      "evidence": "{\"elapsedTicks\":23,\"worldRevision\":7,\"pose\":[278.5,165.00099625,529.5]}"
+    },
+    "claim": "craft:4b6f2432-5ac7-4335-8224-497d763f57c8",
+    "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:frontier-field-vial\",\"ingredients\":[{\"itemId\":\"artifice:material:clay-blank\",\"quantity\":1},{\"itemId\":\"artifice:material:cordage\",\"quantity\":1},{\"itemId\":\"artifice:material:wooden-peg\",\"quantity\":1}],\"outputs\":[{\"itemId\":\"artifice:tool:frontier-field-vial\",\"quantity\":1}],\"inventoryRevision\":10}"
+  },
+  "sample": {
+    "revision": 14,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "harvest:foraging:cliff-light-dust",
+      "attemptId": "cliff-light-dust:602:142:497:1",
+      "sourceRevision": "11",
+      "expectedRevision": 13,
+      "evidence": "{\"cell\":[602,142,497],\"phaseMs\":930110,\"sourceVersion\":\"celestial-frontier-botany-windfold-chain-v1\",\"takenAt\":1797102247847,\"cycle\":1}"
+    },
+    "claim": "cliff-light-dust:602:142:497:1",
+    "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[602,142,497],\"itemId\":\"artifice:material:frontier-cliff-light-dust\",\"quantity\":1,\"readyAt\":1797103687847}"
+  },
+  "mark": {
+    "id": "light-dust-windfold-verge",
+    "x": 496.5,
+    "z": 516.5,
+    "label": "Light Dust · Windfold Verge"
+  },
+  "unequippedRefused": true,
+  "outsideSurveyRefused": true,
+  "exactOfflineRecovery": true,
+  "stockRemoval": true,
+  "terrainBytesExact": true,
+  "digest": "d6597491260256fa8cb47434cc72df3975673e8b0694e06805d8ca0b5155be94"
+}

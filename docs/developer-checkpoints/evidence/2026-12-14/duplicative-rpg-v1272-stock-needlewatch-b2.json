@@ -1,0 +1,4944 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+  "chapters": [
+    "The First Ascent",
+    "Under the Crown",
+    "The Return Route",
+    "A Line for the Next Crew",
+    "The Missing Return Mark",
+    "Reading the Needle",
+    "The Sealed Register"
+  ],
+  "gleamstep": [
+    {
+      "x": 282.5,
+      "z": 486.3,
+      "upper": 165.12,
+      "name": "Gleamstep Updraft",
+      "lower": 9
+    },
+    {
+      "x": 282.5,
+      "z": 531.7,
+      "upper": 165.12,
+      "name": "Gleamstep Updraft",
+      "lower": 9
+    }
+  ],
+  "sourceHarvests": [
+    3,
+    9,
+    8
+  ],
+  "origin": "http://127.0.0.1:49259/",
+  "release": "20261214-construction-cells-and-kite-read-rc1",
+  "build": "20261214-v1272",
+  "manifestSha256": "dd076254f08ebdd54fce9b890c594f8c4374343f804a7260fb4f6e7be2f51669",
+  "checkedAssets": [
+    "./src/main.mjs",
+    "./src/duplicative-rpg/stock-world.mjs",
+    "./src/duplicative-rpg/checkpoint-store.mjs",
+    "./src/veilreach-expansion/frontier-quests.mjs",
+    "./src/age-of-integration/windcut-survey-adventure.mjs",
+    "./src/veilreach-expansion/gleamstep-harvest.mjs",
+    "./src/veilreach-expansion/windcut-lift.mjs",
+    "./src/age-of-integration/needlewalk-register.mjs",
+    "./src/duplicative-rpg/needlewalk-register-projection.mjs",
+    "./src/age-of-integration/needlewalk-vault-traps.mjs"
+  ],
+  "from": 3,
+  "through": 4,
+  "resumedFromSha256": "ad2f28836c31d56982d6f3532362aaf0e9079e9731037182b723632cbf3f153e",
+  "completed": [
+    {
+      "id": "discovery:quest:frontier-survey-first-ascent",
+      "name": "The First Ascent",
+      "quest": {
+        "completionClaim": "discovery:quest:frontier-survey-first-ascent:complete",
+        "stage": 1,
+        "status": "completed"
+      }
+    },
+    {
+      "id": "discovery:quest:frontier-survey-hollow-record",
+      "name": "Under the Crown",
+      "quest": {
+        "completionClaim": "discovery:quest:frontier-survey-hollow-record:complete",
+        "stage": 1,
+        "status": "completed"
+      }
+    },
+    {
+      "id": "discovery:quest:frontier-survey-return-route",
+      "name": "The Return Route",
+      "quest": {
+        "completionClaim": "discovery:quest:frontier-survey-return-route:complete",
+        "stage": 1,
+        "status": "completed"
+      }
+    },
+    {
+      "id": "discovery:quest:frontier-survey-crew-cordage",
+      "name": "A Line for the Next Crew",
+      "quest": {
+        "completionClaim": "discovery:quest:frontier-survey-crew-cordage:complete",
+        "stage": 1,
+        "status": "completed"
+      }
+    }
+  ],
+  "errors": [],
+  "confirmations": [],
+  "stage": "cold recover the accepted stock Journal and Gathering receipts",
+  "pass": true,
+  "steps": [],
+  "movementMs": 0,
+  "recoverCrew": true,
+  "startedChromium": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/159.0.8154.58",
+    "revision": "@dddaafb376caed960222ec039fe068737c3bb2db",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "jsVersion": "15.9.128.52"
+  },
+  "earnedCrew": {
+    "priorChapterSha": "287557fe313a53f0a0a0e041d37c3117be4570f6c733406c001818ef01a2d2a3",
+    "ready": {
+      "head": {
+        "revision": 52,
+        "identity": {
+          "seed": 27206,
+          "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "dimension": "overworld",
+          "startTime": 720000000,
+          "spawn": {
+            "x": 0.5,
+            "y": 6,
+            "z": 0.5,
+            "yaw": 3.141592653589793,
+            "pitch": -0.12
+          },
+          "profile": {
+            "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+            "kind": "mythwrought-generation-profile",
+            "seed": 27206,
+            "version": 1
+          }
+        },
+        "clock": 468260000,
+        "lives": 0,
+        "runtime": {
+          "health": 100,
+          "movement": {
+            "coyote": 0.09,
+            "jumpBuffer": 0,
+            "onGround": true,
+            "vX": 0,
+            "vY": 0,
+            "vZ": 0
+          },
+          "pending": null,
+          "stepTarget": null
+        },
+        "sha": "ba02188350540abbfc0ffe47e832c8d26bb86e16a931eab98da3c7bbb9627b57"
+      },
+      "questRows": {
+        "discovery:quest:frontier-survey-first-ascent": [
+          {
+            "at": 179350000,
+            "kind": "action",
+            "receipt": {
+              "domain": "quest",
+              "operation": "quest-progress",
+              "inventory": [],
+              "equipment": [],
+              "outcome": {
+                "evidence": {
+                  "quest": "discovery:quest:frontier-survey-first-ascent"
+                },
+                "progress": {
+                  "stage": 0,
+                  "status": "active"
+                },
+                "questId": "discovery:quest:frontier-survey-first-ascent"
+              },
+              "provenance": {
+                "actor": "player:veilreach",
+                "attempt": "discovery:quest:frontier-survey-first-ascent",
+                "claim": "discovery:quest:frontier-survey-first-ascent",
+                "ledger": "gi2:adventure:windcut-first-ascent",
+                "revision": 1,
+                "source": "adventure:quest:accept",
+                "sourceRevision": "1"
+              }
+            }
+          },
+          {
+            "at": 197860000,
+            "kind": "action",
+            "receipt": {
+              "domain": "quest",
+              "operation": "quest-progress",
+              "inventory": [],
+              "equipment": [],
+              "outcome": {
+                "evidence": {
+                  "id": "windcut-updraft",
+                  "point": [
+                    272,
+                    8,
+                    251
+                  ]
+                },
+                "progress": {
+                  "stage": 1,
+                  "status": "active"
+                },
+                "questId": "discovery:quest:frontier-survey-first-ascent"
+              },
+              "provenance": {
+                "actor": "player:veilreach",
+                "attempt": "windcut-updraft",
+                "claim": "windcut-updraft",
+                "ledger": "gi2:adventure:windcut-first-ascent",
+                "revision": 2,
+                "source": "frontier-site-visited",
+                "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:windcut-updraft"
+              }
+            }
+          },
+          {
+            "at": 219460000,
+            "kind": "action",
+            "receipt": {
+              "domain": "quest",
+              "operation": "quest-progress",
+              "inventory": [],
+              "equipment": [],
+              "outcome": {
+                "evidence": {
+                  "id": "windcut-gate",
+                  "point": [
+                    272,
+                    145,
+                    272
+                  ]
+                },
+                "progress": {
+                  "stage": 1,
+                  "status": "ready"
+                },
+                "questId": "discovery:quest:frontier-survey-first-ascent"
+              },
+              "provenance": {
+                "actor": "player:veilreach",
+                "attempt": "windcut-gate",
+                "claim": "windcut-gate",
+                "ledger": "gi2:adventure:windcut-first-ascent",
+                "revision": 3,
+                "source": "frontier-site-visited",
+                "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:windcut-gate"
+              }
+            }
+          },
+          {
+            "at": 220350000,
+            "kind": "action",
+            "receipt": {
+              "domain": "quest",
+              "operation": "quest-progress",
+              "inventory": [],
+              "equipment": [],
+              "outcome": {
+                "evidence": {
+                  "attempt": 1,
+                  "definitionVersion": 1,
+                  "objectiveCounts": {
+                    "discovery:objective:frontier-survey-windcut-launch": 1,
+                    "discovery:objective:frontier-survey-windcut-sill": 1
+                  },
+                  "questId": "discovery:quest:frontier-survey-first-ascent",
+                  "scope": {
+                    "actorId": "player:veilreach",
+                    "generation": "adventure:windcut-first-ascent",
+                    "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+                    "worldId": "world:27206"
+                  }
+                },
+                "progress": {
+                  "completionClaim": "discovery:quest:frontier-survey-first-ascent:complete",
+                  "stage": 1,
+                  "status": "completed"
+                },
+                "questId": "discovery:quest:frontier-survey-first-ascent"
+              },
+              "provenance": {
+                "actor": "player:veilreach",
+                "attempt": "discovery:quest:frontier-survey-first-ascent:complete",
+                "claim": "discovery:quest:frontier-survey-first-ascent:complete",
+                "ledger": "gi2:adventure:windcut-first-ascent",
+                "revision": 4,
+                "source": "adventure:quest:complete",
+                "sourceRevision": "1"
+              }
+            }
+          }
+        ],
+        "discovery:quest:frontier-survey-hollow-record": [
+          {
+            "at": 220500000,
+            "kind": "action",
+            "receipt": {
+              "domain": "quest",
+              "operation": "quest-progress",
+              "inventory": [],
+              "equipment": [],
+              "outcome": {
+                "evidence": {
+                  "quest": "discovery:quest:frontier-survey-hollow-record"
+                },
+                "progress": {
+                  "stage": 0,
+                  "status": "active"
+                },
+                "questId": "discovery:quest:frontier-survey-hollow-record"
+              },
+              "provenance": {
+                "actor": "player:veilreach",
+                "attempt": "discovery:quest:frontier-survey-hollow-record",
+                "claim": "discovery:quest:frontier-survey-hollow-record",
+                "ledger": "gi2:adventure:windcut-under-crown",
+                "revision": 1,
+                "source": "adventure:quest:accept",
+                "sourceRevision": "1"
+              }
+            }
+          },
+          {
+            "at": 226950000,
+            "kind": "action",
+            "receipt": {
+              "domain": "quest",
+              "operation": "quest-progress",
+              "inventory": [],
+              "equipment": [],
+              "outcome": {
+                "evidence": {
+                  "id": "windcut-hollow",
+                  "point": [
+                    287,
+                    145,
+                    272
+                  ]
+                },
+                "progress": {
+                  "stage": 1,
+                  "status": "active"
+                },
+                "questId": "discovery:quest:frontier-survey-hollow-record"
+              },
+              "provenance": {
+                "actor": "player:veilreach",
+                "attempt": "windcut-hollow",
+                "claim": "windcut-hollow",
+                "ledger": "gi2:adventure:windcut-under-crown",
+                "revision": 2,
+                "source": "frontier-site-visited",
+                "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:windcut-hollow"
+              }
+            }
+          },
+          {
+            "at": 229050000,
+            "kind": "action",
+            "receipt": {
+              "domain": "quest",
+              "operation": "quest-progress",
+              "inventory": [],
+              "equipment": [],
+              "outcome": {
+                "evidence": {
+                  "id": "veilreach:flora:hollow-lanterncap",
+                  "point": [
+                    290,
+                    145,
+                    275
+                  ]
+                },
+                "progress": {
+                  "stage": 1,
+                  "status": "ready"
+                },
+                "questId": "discovery:quest:frontier-survey-hollow-record"
+              },
+              "provenance": {
+                "actor": "player:veilreach",
+                "attempt": "veilreach:flora:hollow-lanterncap",
+                "claim": "veilreach:flora:hollow-lanterncap",
+                "ledger": "gi2:adventure:windcut-under-crown",
+                "revision": 3,
+                "source": "frontier-plant-examined",
+                "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:veilreach:flora:hollow-lanterncap"
+              }
+            }
+          },
+          {
+            "at": 229220000,
+            "kind": "action",
+            "receipt": {
+              "domain": "quest",
+              "operation": "quest-progress",
+              "inventory": [],
+              "equipment": [],
+              "outcome": {
+                "evidence": {
+                  "attempt": 1,
+                  "definitionVersion": 1,
+                  "objectiveCounts": {
+                    "discovery:objective:frontier-survey-hollow-cap": 1,
+                    "discovery:objective:frontier-survey-hollow-chamber": 1
+                  },
+                  "questId": "discovery:quest:frontier-survey-hollow-record",
+                  "scope": {
+                    "actorId": "player:veilreach",
+                    "generation": "adventure:windcut-under-crown",
+                    "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+                    "worldId": "world:27206"
+                  }
+                },
+                "progress": {
+                  "completionClaim": "discovery:quest:frontier-survey-hollow-record:complete",
+                  "stage": 1,
+                  "status": "completed"
+                },
+                "questId": "discovery:quest:frontier-survey-hollow-record"
+              },
+              "provenance": {
+                "actor": "player:veilreach",
+                "attempt": "discovery:quest:frontier-survey-hollow-record:complete",
+                "claim": "discovery:quest:frontier-survey-hollow-record:complete",
+                "ledger": "gi2:adventure:windcut-under-crown",
+                "revision": 4,
+                "source": "adventure:quest:complete",
+                "sourceRevision": "1"
+              }
+            }
+          }
+        ],
+        "discovery:quest:frontier-survey-return-route": [
+          {
+            "at": 229750000,
+            "kind": "action",
+            "receipt": {
+              "domain": "quest",
+              "operation": "quest-progress",
+              "inventory": [],
+              "equipment": [],
+              "outcome": {
+                "evidence": {
+                  "quest": "discovery:quest:frontier-survey-return-route"
+                },
+                "progress": {
+                  "stage": 0,
+                  "status": "active"
+                },
+                "questId": "discovery:quest:frontier-survey-return-route"
+              },
+              "provenance": {
+                "actor": "player:veilreach",
+                "attempt": "discovery:quest:frontier-survey-return-route",
+                "claim": "discovery:quest:frontier-survey-return-route",
+                "ledger": "gi2:adventure:gleamstep-return-route",
+                "revision": 1,
+                "source": "adventure:quest:accept",
+                "sourceRevision": "1"
+              }
+            }
+          },
+          {
+            "at": 370660000,
+            "kind": "action",
+            "receipt": {
+              "domain": "quest",
+              "operation": "quest-progress",
+              "inventory": [],
+              "equipment": [],
+              "outcome": {
+                "evidence": {
+                  "from": [
+                    282,
+                    9,
+                    486
+                  ],
+                  "id": "gleamstep-north-to-south",
+                  "to": [
+                    282,
+                    9,
+                    531
+                  ]
+                },
+                "progress": {
+                  "stage": 1,
+                  "status": "active"
+                },
+                "questId": "discovery:quest:frontier-survey-return-route"
+              },
+              "provenance": {
+                "actor": "player:veilreach",
+                "attempt": "gleamstep-north-to-south",
+                "claim": "gleamstep-north-to-south",
+                "ledger": "gi2:adventure:gleamstep-return-route",
+                "revision": 2,
+                "source": "frontier-crossing-completed",
+                "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:gleamstep-north-to-south"
+              }
+            }
+          },
+          {
+            "at": 420650000,
+            "kind": "action",
+            "receipt": {
+              "domain": "quest",
+              "operation": "quest-progress",
+              "inventory": [],
+              "equipment": [],
+              "outcome": {
+                "evidence": {
+                  "from": [
+                    282,
+                    9,
+                    531
+                  ],
+                  "id": "gleamstep-south-to-north",
+                  "to": [
+                    282,
+                    9,
+                    486
+                  ]
+                },
+                "progress": {
+                  "stage": 1,
+                  "status": "ready"
+                },
+                "questId": "discovery:quest:frontier-survey-return-route"
+              },
+              "provenance": {
+                "actor": "player:veilreach",
+                "attempt": "gleamstep-south-to-north",
+                "claim": "gleamstep-south-to-north",
+                "ledger": "gi2:adventure:gleamstep-return-route",
+                "revision": 3,
+                "source": "frontier-crossing-completed",
+                "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:gleamstep-south-to-north"
+              }
+            }
+          },
+          {
+            "at": 420840000,
+            "kind": "action",
+            "receipt": {
+              "domain": "quest",
+              "operation": "quest-progress",
+              "inventory": [],
+              "equipment": [],
+              "outcome": {
+                "evidence": {
+                  "attempt": 1,
+                  "definitionVersion": 1,
+                  "objectiveCounts": {
+                    "discovery:objective:frontier-survey-north-to-south": 1,
+                    "discovery:objective:frontier-survey-south-to-north": 1
+                  },
+                  "questId": "discovery:quest:frontier-survey-return-route",
+                  "scope": {
+                    "actorId": "player:veilreach",
+                    "generation": "adventure:gleamstep-return-route",
+                    "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+                    "worldId": "world:27206"
+                  }
+                },
+                "progress": {
+                  "completionClaim": "discovery:quest:frontier-survey-return-route:complete",
+                  "stage": 1,
+                  "status": "completed"
+                },
+                "questId": "discovery:quest:frontier-survey-return-route"
+              },
+              "provenance": {
+                "actor": "player:veilreach",
+                "attempt": "discovery:quest:frontier-survey-return-route:complete",
+                "claim": "discovery:quest:frontier-survey-return-route:complete",
+                "ledger": "gi2:adventure:gleamstep-return-route",
+                "revision": 4,
+                "source": "adventure:quest:complete",
+                "sourceRevision": "1"
+              }
+            }
+          }
+        ],
+        "discovery:quest:frontier-survey-crew-cordage": [
+          {
+            "at": 420990000,
+            "kind": "action",
+            "receipt": {
+              "domain": "quest",
+              "operation": "quest-progress",
+              "inventory": [],
+              "equipment": [],
+              "outcome": {
+                "evidence": {
+                  "before": 2,
+                  "quest": "discovery:quest:frontier-survey-crew-cordage"
+                },
+                "progress": {
+                  "stage": 0,
+                  "status": "active"
+                },
+                "questId": "discovery:quest:frontier-survey-crew-cordage"
+              },
+              "provenance": {
+                "actor": "player:veilreach",
+                "attempt": "discovery:quest:frontier-survey-crew-cordage",
+                "claim": "discovery:quest:frontier-survey-crew-cordage",
+                "ledger": "gi2:adventure:gleamstep-crew-cordage",
+                "revision": 1,
+                "source": "adventure:quest:accept",
+                "sourceRevision": "2"
+              }
+            }
+          },
+          {
+            "at": 450960000,
+            "kind": "action",
+            "receipt": {
+              "domain": "quest",
+              "operation": "quest-progress",
+              "inventory": [],
+              "equipment": [],
+              "outcome": {
+                "evidence": {
+                  "claim": "gleamstep-rush:277:166:522:1",
+                  "kind": "gathering-harvested",
+                  "revision": 3,
+                  "sourceRef": "harvest:foraging:gleamstep-rush"
+                },
+                "progress": {
+                  "stage": 0,
+                  "status": "active"
+                },
+                "questId": "discovery:quest:frontier-survey-crew-cordage"
+              },
+              "provenance": {
+                "actor": "player:veilreach",
+                "attempt": "gleamstep-rush:277:166:522:1",
+                "claim": "gleamstep-rush:277:166:522:1",
+                "ledger": "gi2:adventure:gleamstep-crew-cordage",
+                "revision": 2,
+                "source": "gathering-harvested",
+                "sourceRevision": "3"
+              }
+            }
+          },
+          {
+            "at": 459950000,
+            "kind": "action",
+            "receipt": {
+              "domain": "quest",
+              "operation": "quest-progress",
+              "inventory": [],
+              "equipment": [],
+              "outcome": {
+                "evidence": {
+                  "claim": "gleamstep-rush:274:166:493:1",
+                  "kind": "gathering-harvested",
+                  "revision": 4,
+                  "sourceRef": "harvest:foraging:gleamstep-rush"
+                },
+                "progress": {
+                  "stage": 0,
+                  "status": "active"
+                },
+                "questId": "discovery:quest:frontier-survey-crew-cordage"
+              },
+              "provenance": {
+                "actor": "player:veilreach",
+                "attempt": "gleamstep-rush:274:166:493:1",
+                "claim": "gleamstep-rush:274:166:493:1",
+                "ledger": "gi2:adventure:gleamstep-crew-cordage",
+                "revision": 3,
+                "source": "gathering-harvested",
+                "sourceRevision": "4"
+              }
+            }
+          },
+          {
+            "at": 468070000,
+            "kind": "action",
+            "receipt": {
+              "domain": "quest",
+              "operation": "quest-progress",
+              "inventory": [],
+              "equipment": [],
+              "outcome": {
+                "evidence": {
+                  "claim": "gleamstep-rush:275:167:523:1",
+                  "kind": "gathering-harvested",
+                  "revision": 5,
+                  "sourceRef": "harvest:foraging:gleamstep-rush"
+                },
+                "progress": {
+                  "stage": 1,
+                  "status": "active"
+                },
+                "questId": "discovery:quest:frontier-survey-crew-cordage"
+              },
+              "provenance": {
+                "actor": "player:veilreach",
+                "attempt": "gleamstep-rush:275:167:523:1",
+                "claim": "gleamstep-rush:275:167:523:1",
+                "ledger": "gi2:adventure:gleamstep-crew-cordage",
+                "revision": 4,
+                "source": "gathering-harvested",
+                "sourceRevision": "5"
+              }
+            }
+          },
+          {
+            "at": 468260000,
+            "kind": "action",
+            "receipt": {
+              "domain": "quest",
+              "operation": "quest-progress",
+              "inventory": [],
+              "equipment": [],
+              "outcome": {
+                "evidence": {
+                  "claim": "craft:2e86c653-fcc2-4744-b3ea-84c598858b9f",
+                  "kind": "artifice-crafted",
+                  "revision": 6,
+                  "sourceRef": "artifice:recipe:cordage"
+                },
+                "progress": {
+                  "stage": 1,
+                  "status": "ready"
+                },
+                "questId": "discovery:quest:frontier-survey-crew-cordage"
+              },
+              "provenance": {
+                "actor": "player:veilreach",
+                "attempt": "craft:2e86c653-fcc2-4744-b3ea-84c598858b9f",
+                "claim": "craft:2e86c653-fcc2-4744-b3ea-84c598858b9f",
+                "ledger": "gi2:adventure:gleamstep-crew-cordage",
+                "revision": 5,
+                "source": "artifice-crafted",
+                "sourceRevision": "6"
+              }
+            }
+          }
+        ]
+      },
+      "edits": [
+        {
+          "at": 450800000,
+          "kind": "action",
+          "receipt": {
+            "domain": "gather",
+            "operation": "base-voxel",
+            "inventory": [
+              [
+                "artifice:material:plant-fiber",
+                {
+                  "count": 1
+                }
+              ]
+            ],
+            "equipment": [],
+            "outcome": {
+              "after": 0,
+              "before": 421,
+              "cell": [
+                277,
+                166,
+                522
+              ]
+            },
+            "provenance": {
+              "actor": "civ-builder",
+              "attempt": "gleamstep-rush:277:166:522:1",
+              "claim": "gleamstep-rush:277:166:522:1",
+              "ledger": "gi2:frontier-gathering",
+              "revision": 3,
+              "source": "harvest:foraging:gleamstep-rush",
+              "sourceRevision": "0"
+            }
+          }
+        },
+        {
+          "at": 459760000,
+          "kind": "action",
+          "receipt": {
+            "domain": "gather",
+            "operation": "base-voxel",
+            "inventory": [
+              [
+                "artifice:material:plant-fiber",
+                {
+                  "count": 2
+                }
+              ]
+            ],
+            "equipment": [],
+            "outcome": {
+              "after": 0,
+              "before": 421,
+              "cell": [
+                274,
+                166,
+                493
+              ]
+            },
+            "provenance": {
+              "actor": "civ-builder",
+              "attempt": "gleamstep-rush:274:166:493:1",
+              "claim": "gleamstep-rush:274:166:493:1",
+              "ledger": "gi2:frontier-gathering",
+              "revision": 4,
+              "source": "harvest:foraging:gleamstep-rush",
+              "sourceRevision": "1"
+            }
+          }
+        },
+        {
+          "at": 467880000,
+          "kind": "action",
+          "receipt": {
+            "domain": "gather",
+            "operation": "base-voxel",
+            "inventory": [
+              [
+                "artifice:material:plant-fiber",
+                {
+                  "count": 3
+                }
+              ]
+            ],
+            "equipment": [],
+            "outcome": {
+              "after": 0,
+              "before": 421,
+              "cell": [
+                275,
+                167,
+                523
+              ]
+            },
+            "provenance": {
+              "actor": "civ-builder",
+              "attempt": "gleamstep-rush:275:167:523:1",
+              "claim": "gleamstep-rush:275:167:523:1",
+              "ledger": "gi2:frontier-gathering",
+              "revision": 5,
+              "source": "harvest:foraging:gleamstep-rush",
+              "sourceRevision": "2"
+            }
+          }
+        }
+      ],
+      "gatheringRecording": [
+        {
+          "at": 178050000,
+          "kind": "action",
+          "receipt": {
+            "domain": "gather",
+            "operation": "frontier-yield",
+            "inventory": [
+              [
+                "artifice:material:frontier-molted-kite-quill",
+                {
+                  "count": 1
+                }
+              ]
+            ],
+            "equipment": [],
+            "outcome": {
+              "itemId": "artifice:material:frontier-molted-kite-quill",
+              "kind": "harvest-collected",
+              "origin": [
+                272.5,
+                145,
+                257.5
+              ],
+              "quantity": 1,
+              "readyAt": 2338050
+            },
+            "provenance": {
+              "actor": "civ-builder",
+              "attempt": "kite-molt:272.5:145:257.5:1",
+              "claim": "kite-molt:272.5:145:257.5:1",
+              "ledger": "gi2:frontier-gathering",
+              "revision": 1,
+              "source": "harvest:foraging:windcut-kite-molt",
+              "sourceRevision": "0"
+            }
+          }
+        },
+        {
+          "at": 178760000,
+          "kind": "action",
+          "receipt": {
+            "domain": "gather",
+            "operation": "frontier-yield",
+            "inventory": [
+              [
+                "artifice:material:frontier-molted-kite-quill",
+                {
+                  "count": 2
+                }
+              ]
+            ],
+            "equipment": [],
+            "outcome": {
+              "itemId": "artifice:material:frontier-molted-kite-quill",
+              "kind": "harvest-collected",
+              "origin": [
+                272.5,
+                145,
+                255.5
+              ],
+              "quantity": 1,
+              "readyAt": 2338760
+            },
+            "provenance": {
+              "actor": "civ-builder",
+              "attempt": "kite-molt:272.5:145:255.5:1",
+              "claim": "kite-molt:272.5:145:255.5:1",
+              "ledger": "gi2:frontier-gathering",
+              "revision": 2,
+              "source": "harvest:foraging:windcut-kite-molt",
+              "sourceRevision": "0"
+            }
+          }
+        },
+        {
+          "at": 450800000,
+          "kind": "action",
+          "receipt": {
+            "domain": "gather",
+            "operation": "base-voxel",
+            "inventory": [
+              [
+                "artifice:material:plant-fiber",
+                {
+                  "count": 1
+                }
+              ]
+            ],
+            "equipment": [],
+            "outcome": {
+              "after": 0,
+              "before": 421,
+              "cell": [
+                277,
+                166,
+                522
+              ]
+            },
+            "provenance": {
+              "actor": "civ-builder",
+              "attempt": "gleamstep-rush:277:166:522:1",
+              "claim": "gleamstep-rush:277:166:522:1",
+              "ledger": "gi2:frontier-gathering",
+              "revision": 3,
+              "source": "harvest:foraging:gleamstep-rush",
+              "sourceRevision": "0"
+            }
+          }
+        },
+        {
+          "at": 459760000,
+          "kind": "action",
+          "receipt": {
+            "domain": "gather",
+            "operation": "base-voxel",
+            "inventory": [
+              [
+                "artifice:material:plant-fiber",
+                {
+                  "count": 2
+                }
+              ]
+            ],
+            "equipment": [],
+            "outcome": {
+              "after": 0,
+              "before": 421,
+              "cell": [
+                274,
+                166,
+                493
+              ]
+            },
+            "provenance": {
+              "actor": "civ-builder",
+              "attempt": "gleamstep-rush:274:166:493:1",
+              "claim": "gleamstep-rush:274:166:493:1",
+              "ledger": "gi2:frontier-gathering",
+              "revision": 4,
+              "source": "harvest:foraging:gleamstep-rush",
+              "sourceRevision": "1"
+            }
+          }
+        },
+        {
+          "at": 467880000,
+          "kind": "action",
+          "receipt": {
+            "domain": "gather",
+            "operation": "base-voxel",
+            "inventory": [
+              [
+                "artifice:material:plant-fiber",
+                {
+                  "count": 3
+                }
+              ]
+            ],
+            "equipment": [],
+            "outcome": {
+              "after": 0,
+              "before": 421,
+              "cell": [
+                275,
+                167,
+                523
+              ]
+            },
+            "provenance": {
+              "actor": "civ-builder",
+              "attempt": "gleamstep-rush:275:167:523:1",
+              "claim": "gleamstep-rush:275:167:523:1",
+              "ledger": "gi2:frontier-gathering",
+              "revision": 5,
+              "source": "harvest:foraging:gleamstep-rush",
+              "sourceRevision": "2"
+            }
+          }
+        },
+        {
+          "at": 468040000,
+          "kind": "action",
+          "receipt": {
+            "domain": "craft",
+            "operation": "frontier-handcraft",
+            "inventory": [
+              [
+                "artifice:material:plant-fiber",
+                null
+              ],
+              [
+                "artifice:material:cordage",
+                {
+                  "count": 1
+                }
+              ]
+            ],
+            "equipment": [],
+            "outcome": {
+              "ingredients": [
+                {
+                  "itemId": "artifice:material:plant-fiber",
+                  "quantity": 3
+                }
+              ],
+              "inventoryRevision": 6,
+              "kind": "private-handcraft",
+              "outputs": [
+                {
+                  "itemId": "artifice:material:cordage",
+                  "quantity": 1
+                }
+              ],
+              "recipeId": "artifice:recipe:cordage"
+            },
+            "provenance": {
+              "actor": "civ-builder",
+              "attempt": "2e86c653-fcc2-4744-b3ea-84c598858b9f",
+              "claim": "craft:2e86c653-fcc2-4744-b3ea-84c598858b9f",
+              "ledger": "gi2:frontier-gathering",
+              "revision": 6,
+              "source": "artifice:recipe:cordage",
+              "sourceRevision": "5"
+            }
+          }
+        }
+      ],
+      "gathering": [
+        {
+          "source": "harvest:foraging:windcut-kite-molt",
+          "claim": "kite-molt:272.5:145:257.5:1",
+          "revision": 1,
+          "outcome": {
+            "kind": "harvest-collected",
+            "origin": [
+              272.5,
+              145,
+              257.5
+            ],
+            "itemId": "artifice:material:frontier-molted-kite-quill",
+            "quantity": 1,
+            "readyAt": 2338050
+          },
+          "request": {
+            "actorId": "civ-builder",
+            "source": "harvest:foraging:windcut-kite-molt",
+            "attemptId": "kite-molt:272.5:145:257.5:1",
+            "sourceRevision": "0",
+            "expectedRevision": 0,
+            "evidence": "{\"origin\":[272.5,145,257.5],\"bird\":\"mob-kzq-3\",\"landedAt\":892600,\"takenAt\":898050}"
+          }
+        },
+        {
+          "source": "harvest:foraging:windcut-kite-molt",
+          "claim": "kite-molt:272.5:145:255.5:1",
+          "revision": 2,
+          "outcome": {
+            "kind": "harvest-collected",
+            "origin": [
+              272.5,
+              145,
+              255.5
+            ],
+            "itemId": "artifice:material:frontier-molted-kite-quill",
+            "quantity": 1,
+            "readyAt": 2338760
+          },
+          "request": {
+            "actorId": "civ-builder",
+            "source": "harvest:foraging:windcut-kite-molt",
+            "attemptId": "kite-molt:272.5:145:255.5:1",
+            "sourceRevision": "0",
+            "expectedRevision": 1,
+            "evidence": "{\"origin\":[272.5,145,255.5],\"bird\":\"mob-kzq-2\",\"landedAt\":896770,\"takenAt\":898760}"
+          }
+        },
+        {
+          "source": "harvest:foraging:gleamstep-rush",
+          "claim": "gleamstep-rush:277:166:522:1",
+          "revision": 3,
+          "outcome": {
+            "kind": "harvest-collected",
+            "cell": [
+              277,
+              166,
+              522
+            ],
+            "itemId": "artifice:material:plant-fiber",
+            "quantity": 1,
+            "readyAt": 2610800
+          },
+          "request": {
+            "actorId": "civ-builder",
+            "source": "harvest:foraging:gleamstep-rush",
+            "attemptId": "gleamstep-rush:277:166:522:1",
+            "sourceRevision": "0",
+            "expectedRevision": 2,
+            "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"actor\":\"civ-builder\",\"attempt\":\"gleamstep-rush:277:166:522:1\",\"source\":\"harvest:foraging:gleamstep-rush\",\"kind\":\"foraging\",\"cell\":[277,166,522],\"expectedRevision\":0,\"outcome\":\"harvest-request\"},\"time\":1170800}"
+          }
+        },
+        {
+          "source": "harvest:foraging:gleamstep-rush",
+          "claim": "gleamstep-rush:274:166:493:1",
+          "revision": 4,
+          "outcome": {
+            "kind": "harvest-collected",
+            "cell": [
+              274,
+              166,
+              493
+            ],
+            "itemId": "artifice:material:plant-fiber",
+            "quantity": 1,
+            "readyAt": 2619760
+          },
+          "request": {
+            "actorId": "civ-builder",
+            "source": "harvest:foraging:gleamstep-rush",
+            "attemptId": "gleamstep-rush:274:166:493:1",
+            "sourceRevision": "1",
+            "expectedRevision": 3,
+            "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"actor\":\"civ-builder\",\"attempt\":\"gleamstep-rush:274:166:493:1\",\"source\":\"harvest:foraging:gleamstep-rush\",\"kind\":\"foraging\",\"cell\":[274,166,493],\"expectedRevision\":1,\"outcome\":\"harvest-request\"},\"time\":1179760}"
+          }
+        },
+        {
+          "source": "harvest:foraging:gleamstep-rush",
+          "claim": "gleamstep-rush:275:167:523:1",
+          "revision": 5,
+          "outcome": {
+            "kind": "harvest-collected",
+            "cell": [
+              275,
+              167,
+              523
+            ],
+            "itemId": "artifice:material:plant-fiber",
+            "quantity": 1,
+            "readyAt": 2627880
+          },
+          "request": {
+            "actorId": "civ-builder",
+            "source": "harvest:foraging:gleamstep-rush",
+            "attemptId": "gleamstep-rush:275:167:523:1",
+            "sourceRevision": "2",
+            "expectedRevision": 4,
+            "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"actor\":\"civ-builder\",\"attempt\":\"gleamstep-rush:275:167:523:1\",\"source\":\"harvest:foraging:gleamstep-rush\",\"kind\":\"foraging\",\"cell\":[275,167,523],\"expectedRevision\":2,\"outcome\":\"harvest-request\"},\"time\":1187880}"
+          }
+        },
+        {
+          "source": "artifice:recipe:cordage",
+          "claim": "craft:2e86c653-fcc2-4744-b3ea-84c598858b9f",
+          "revision": 6,
+          "outcome": {
+            "kind": "private-handcraft",
+            "recipeId": "artifice:recipe:cordage",
+            "ingredients": [
+              {
+                "itemId": "artifice:material:plant-fiber",
+                "quantity": 3
+              }
+            ],
+            "outputs": [
+              {
+                "itemId": "artifice:material:cordage",
+                "quantity": 1
+              }
+            ],
+            "inventoryRevision": 6
+          },
+          "request": {
+            "actorId": "civ-builder",
+            "source": "artifice:recipe:cordage",
+            "attemptId": "2e86c653-fcc2-4744-b3ea-84c598858b9f",
+            "expectedRevision": 5,
+            "sourceRevision": "5",
+            "evidence": "{\"elapsedTicks\":6,\"worldRevision\":3,\"pose\":[275.50000000000006,166.9999903527833,522.4056753275153]}"
+          }
+        }
+      ],
+      "quests": {
+        "discovery:quest:frontier-survey-first-ascent": {
+          "completionClaim": "discovery:quest:frontier-survey-first-ascent:complete",
+          "stage": 1,
+          "status": "completed"
+        },
+        "discovery:quest:frontier-survey-hollow-record": {
+          "completionClaim": "discovery:quest:frontier-survey-hollow-record:complete",
+          "stage": 1,
+          "status": "completed"
+        },
+        "discovery:quest:frontier-survey-return-route": {
+          "completionClaim": "discovery:quest:frontier-survey-return-route:complete",
+          "stage": 1,
+          "status": "completed"
+        },
+        "discovery:quest:frontier-survey-crew-cordage": {
+          "stage": 1,
+          "status": "ready"
+        }
+      },
+      "inventory": {
+        "artifice:material:frontier-molted-kite-quill": {
+          "count": 2
+        },
+        "artifice:material:cordage": {
+          "count": 1
+        }
+      },
+      "equipment": {},
+      "journal": {
+        "discovery:quest:frontier-survey-first-ascent": [
+          {
+            "source": "adventure:quest:accept",
+            "claim": "discovery:quest:frontier-survey-first-ascent",
+            "revision": 1,
+            "outcome": {
+              "quest": "discovery:quest:frontier-survey-first-ascent"
+            },
+            "request": {
+              "actorId": "player:veilreach",
+              "source": "adventure:quest:accept",
+              "sourceRevision": "1",
+              "attemptId": "discovery:quest:frontier-survey-first-ascent",
+              "expectedRevision": 0,
+              "evidence": "{\"quest\":\"discovery:quest:frontier-survey-first-ascent\"}"
+            }
+          },
+          {
+            "source": "frontier-site-visited",
+            "claim": "windcut-updraft",
+            "revision": 2,
+            "outcome": {
+              "id": "windcut-updraft",
+              "point": [
+                272,
+                8,
+                251
+              ]
+            },
+            "request": {
+              "actorId": "player:veilreach",
+              "source": "frontier-site-visited",
+              "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:windcut-updraft",
+              "attemptId": "windcut-updraft",
+              "expectedRevision": 1,
+              "evidence": "{\"id\":\"windcut-updraft\",\"point\":[272,8,251]}"
+            }
+          },
+          {
+            "source": "frontier-site-visited",
+            "claim": "windcut-gate",
+            "revision": 3,
+            "outcome": {
+              "id": "windcut-gate",
+              "point": [
+                272,
+                145,
+                272
+              ]
+            },
+            "request": {
+              "actorId": "player:veilreach",
+              "source": "frontier-site-visited",
+              "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:windcut-gate",
+              "attemptId": "windcut-gate",
+              "expectedRevision": 2,
+              "evidence": "{\"id\":\"windcut-gate\",\"point\":[272,145,272]}"
+            }
+          },
+          {
+            "source": "adventure:quest:complete",
+            "claim": "discovery:quest:frontier-survey-first-ascent:complete",
+            "revision": 4,
+            "outcome": {
+              "questId": "discovery:quest:frontier-survey-first-ascent",
+              "definitionVersion": 1,
+              "attempt": 1,
+              "scope": {
+                "worldId": "world:27206",
+                "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+                "generation": "adventure:windcut-first-ascent",
+                "actorId": "player:veilreach"
+              },
+              "objectiveCounts": {
+                "discovery:objective:frontier-survey-windcut-launch": 1,
+                "discovery:objective:frontier-survey-windcut-sill": 1
+              }
+            },
+            "request": {
+              "actorId": "player:veilreach",
+              "source": "adventure:quest:complete",
+              "sourceRevision": "1",
+              "attemptId": "discovery:quest:frontier-survey-first-ascent:complete",
+              "expectedRevision": 3,
+              "evidence": "{\"questId\":\"discovery:quest:frontier-survey-first-ascent\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"generation\":\"adventure:windcut-first-ascent\",\"actorId\":\"player:veilreach\"},\"objectiveCounts\":{\"discovery:objective:frontier-survey-windcut-launch\":1,\"discovery:objective:frontier-survey-windcut-sill\":1}}"
+            }
+          }
+        ],
+        "discovery:quest:frontier-survey-hollow-record": [
+          {
+            "source": "adventure:quest:accept",
+            "claim": "discovery:quest:frontier-survey-hollow-record",
+            "revision": 1,
+            "outcome": {
+              "quest": "discovery:quest:frontier-survey-hollow-record"
+            },
+            "request": {
+              "actorId": "player:veilreach",
+              "source": "adventure:quest:accept",
+              "sourceRevision": "1",
+              "attemptId": "discovery:quest:frontier-survey-hollow-record",
+              "expectedRevision": 0,
+              "evidence": "{\"quest\":\"discovery:quest:frontier-survey-hollow-record\"}"
+            }
+          },
+          {
+            "source": "frontier-site-visited",
+            "claim": "windcut-hollow",
+            "revision": 2,
+            "outcome": {
+              "id": "windcut-hollow",
+              "point": [
+                287,
+                145,
+                272
+              ]
+            },
+            "request": {
+              "actorId": "player:veilreach",
+              "source": "frontier-site-visited",
+              "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:windcut-hollow",
+              "attemptId": "windcut-hollow",
+              "expectedRevision": 1,
+              "evidence": "{\"id\":\"windcut-hollow\",\"point\":[287,145,272]}"
+            }
+          },
+          {
+            "source": "frontier-plant-examined",
+            "claim": "veilreach:flora:hollow-lanterncap",
+            "revision": 3,
+            "outcome": {
+              "id": "veilreach:flora:hollow-lanterncap",
+              "point": [
+                290,
+                145,
+                275
+              ]
+            },
+            "request": {
+              "actorId": "player:veilreach",
+              "source": "frontier-plant-examined",
+              "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:veilreach:flora:hollow-lanterncap",
+              "attemptId": "veilreach:flora:hollow-lanterncap",
+              "expectedRevision": 2,
+              "evidence": "{\"id\":\"veilreach:flora:hollow-lanterncap\",\"point\":[290,145,275]}"
+            }
+          },
+          {
+            "source": "adventure:quest:complete",
+            "claim": "discovery:quest:frontier-survey-hollow-record:complete",
+            "revision": 4,
+            "outcome": {
+              "questId": "discovery:quest:frontier-survey-hollow-record",
+              "definitionVersion": 1,
+              "attempt": 1,
+              "scope": {
+                "worldId": "world:27206",
+                "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+                "generation": "adventure:windcut-under-crown",
+                "actorId": "player:veilreach"
+              },
+              "objectiveCounts": {
+                "discovery:objective:frontier-survey-hollow-chamber": 1,
+                "discovery:objective:frontier-survey-hollow-cap": 1
+              }
+            },
+            "request": {
+              "actorId": "player:veilreach",
+              "source": "adventure:quest:complete",
+              "sourceRevision": "1",
+              "attemptId": "discovery:quest:frontier-survey-hollow-record:complete",
+              "expectedRevision": 3,
+              "evidence": "{\"questId\":\"discovery:quest:frontier-survey-hollow-record\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"generation\":\"adventure:windcut-under-crown\",\"actorId\":\"player:veilreach\"},\"objectiveCounts\":{\"discovery:objective:frontier-survey-hollow-chamber\":1,\"discovery:objective:frontier-survey-hollow-cap\":1}}"
+            }
+          }
+        ],
+        "discovery:quest:frontier-survey-return-route": [
+          {
+            "source": "adventure:quest:accept",
+            "claim": "discovery:quest:frontier-survey-return-route",
+            "revision": 1,
+            "outcome": {
+              "quest": "discovery:quest:frontier-survey-return-route"
+            },
+            "request": {
+              "actorId": "player:veilreach",
+              "source": "adventure:quest:accept",
+              "sourceRevision": "1",
+              "attemptId": "discovery:quest:frontier-survey-return-route",
+              "expectedRevision": 0,
+              "evidence": "{\"quest\":\"discovery:quest:frontier-survey-return-route\"}"
+            }
+          },
+          {
+            "source": "frontier-crossing-completed",
+            "claim": "gleamstep-north-to-south",
+            "revision": 2,
+            "outcome": {
+              "id": "gleamstep-north-to-south",
+              "from": [
+                282,
+                9,
+                486
+              ],
+              "to": [
+                282,
+                9,
+                531
+              ]
+            },
+            "request": {
+              "actorId": "player:veilreach",
+              "source": "frontier-crossing-completed",
+              "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:gleamstep-north-to-south",
+              "attemptId": "gleamstep-north-to-south",
+              "expectedRevision": 1,
+              "evidence": "{\"id\":\"gleamstep-north-to-south\",\"from\":[282,9,486],\"to\":[282,9,531]}"
+            }
+          },
+          {
+            "source": "frontier-crossing-completed",
+            "claim": "gleamstep-south-to-north",
+            "revision": 3,
+            "outcome": {
+              "id": "gleamstep-south-to-north",
+              "from": [
+                282,
+                9,
+                531
+              ],
+              "to": [
+                282,
+                9,
+                486
+              ]
+            },
+            "request": {
+              "actorId": "player:veilreach",
+              "source": "frontier-crossing-completed",
+              "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:gleamstep-south-to-north",
+              "attemptId": "gleamstep-south-to-north",
+              "expectedRevision": 2,
+              "evidence": "{\"id\":\"gleamstep-south-to-north\",\"from\":[282,9,531],\"to\":[282,9,486]}"
+            }
+          },
+          {
+            "source": "adventure:quest:complete",
+            "claim": "discovery:quest:frontier-survey-return-route:complete",
+            "revision": 4,
+            "outcome": {
+              "questId": "discovery:quest:frontier-survey-return-route",
+              "definitionVersion": 1,
+              "attempt": 1,
+              "scope": {
+                "worldId": "world:27206",
+                "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+                "generation": "adventure:gleamstep-return-route",
+                "actorId": "player:veilreach"
+              },
+              "objectiveCounts": {
+                "discovery:objective:frontier-survey-north-to-south": 1,
+                "discovery:objective:frontier-survey-south-to-north": 1
+              }
+            },
+            "request": {
+              "actorId": "player:veilreach",
+              "source": "adventure:quest:complete",
+              "sourceRevision": "1",
+              "attemptId": "discovery:quest:frontier-survey-return-route:complete",
+              "expectedRevision": 3,
+              "evidence": "{\"questId\":\"discovery:quest:frontier-survey-return-route\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"generation\":\"adventure:gleamstep-return-route\",\"actorId\":\"player:veilreach\"},\"objectiveCounts\":{\"discovery:objective:frontier-survey-north-to-south\":1,\"discovery:objective:frontier-survey-south-to-north\":1}}"
+            }
+          }
+        ]
+      },
+      "schema1": [
+        [
+          "mythwrought-v002-world-179",
+          "{\"schema\":1,\"seed\":179,\"edits\":[]}"
+        ],
+        [
+          "mythwrought-v002-world-180",
+          "{\"schema\":1,\"seed\":180,\"edits\":[]}"
+        ],
+        [
+          "mythwrought-v002-world--743",
+          "{\"schema\":1,\"seed\":-743,\"edits\":[]}"
+        ],
+        [
+          "mythwrought-v002-world-19",
+          "{\"schema\":1,\"seed\":19,\"edits\":[]}"
+        ],
+        [
+          "mythwrought-v002-world--88",
+          "{\"schema\":1,\"seed\":-88,\"edits\":[]}"
+        ],
+        [
+          "mythwrought-v002-world-27051",
+          "{\"schema\":1,\"seed\":27051,\"edits\":[]}"
+        ],
+        [
+          "mythwrought-v002-world-27193",
+          "{\"schema\":1,\"seed\":27193,\"edits\":[]}"
+        ]
+      ]
+    },
+    "pose": {
+      "x": 275.50000000000006,
+      "z": 522.4056753275153,
+      "feet": 166.9999903527833,
+      "yaw": -0.07502395638416538,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "ownerReceipts": [
+      {
+        "source": "adventure:quest:accept",
+        "claim": "discovery:quest:frontier-survey-crew-cordage",
+        "revision": 1,
+        "outcome": {
+          "quest": "discovery:quest:frontier-survey-crew-cordage",
+          "before": 2
+        },
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "adventure:quest:accept",
+          "attemptId": "discovery:quest:frontier-survey-crew-cordage",
+          "sourceRevision": "2",
+          "expectedRevision": 0,
+          "evidence": "{\"quest\":\"discovery:quest:frontier-survey-crew-cordage\",\"before\":2}"
+        }
+      },
+      {
+        "source": "gathering-harvested",
+        "claim": "gleamstep-rush:277:166:522:1",
+        "revision": 2,
+        "outcome": {
+          "revision": 3,
+          "claim": "gleamstep-rush:277:166:522:1",
+          "kind": "gathering-harvested",
+          "sourceRef": "harvest:foraging:gleamstep-rush"
+        },
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "gathering-harvested",
+          "attemptId": "gleamstep-rush:277:166:522:1",
+          "sourceRevision": "3",
+          "expectedRevision": 1,
+          "evidence": "{\"revision\":3,\"claim\":\"gleamstep-rush:277:166:522:1\",\"kind\":\"gathering-harvested\",\"sourceRef\":\"harvest:foraging:gleamstep-rush\"}"
+        }
+      },
+      {
+        "source": "gathering-harvested",
+        "claim": "gleamstep-rush:274:166:493:1",
+        "revision": 3,
+        "outcome": {
+          "revision": 4,
+          "claim": "gleamstep-rush:274:166:493:1",
+          "kind": "gathering-harvested",
+          "sourceRef": "harvest:foraging:gleamstep-rush"
+        },
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "gathering-harvested",
+          "attemptId": "gleamstep-rush:274:166:493:1",
+          "sourceRevision": "4",
+          "expectedRevision": 2,
+          "evidence": "{\"revision\":4,\"claim\":\"gleamstep-rush:274:166:493:1\",\"kind\":\"gathering-harvested\",\"sourceRef\":\"harvest:foraging:gleamstep-rush\"}"
+        }
+      },
+      {
+        "source": "gathering-harvested",
+        "claim": "gleamstep-rush:275:167:523:1",
+        "revision": 4,
+        "outcome": {
+          "revision": 5,
+          "claim": "gleamstep-rush:275:167:523:1",
+          "kind": "gathering-harvested",
+          "sourceRef": "harvest:foraging:gleamstep-rush"
+        },
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "gathering-harvested",
+          "attemptId": "gleamstep-rush:275:167:523:1",
+          "sourceRevision": "5",
+          "expectedRevision": 3,
+          "evidence": "{\"revision\":5,\"claim\":\"gleamstep-rush:275:167:523:1\",\"kind\":\"gathering-harvested\",\"sourceRef\":\"harvest:foraging:gleamstep-rush\"}"
+        }
+      },
+      {
+        "source": "artifice-crafted",
+        "claim": "craft:2e86c653-fcc2-4744-b3ea-84c598858b9f",
+        "revision": 5,
+        "outcome": {
+          "revision": 6,
+          "claim": "craft:2e86c653-fcc2-4744-b3ea-84c598858b9f",
+          "kind": "artifice-crafted",
+          "sourceRef": "artifice:recipe:cordage"
+        },
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "artifice-crafted",
+          "attemptId": "craft:2e86c653-fcc2-4744-b3ea-84c598858b9f",
+          "sourceRevision": "6",
+          "expectedRevision": 4,
+          "evidence": "{\"revision\":6,\"claim\":\"craft:2e86c653-fcc2-4744-b3ea-84c598858b9f\",\"kind\":\"artifice-crafted\",\"sourceRef\":\"artifice:recipe:cordage\"}"
+        }
+      }
+    ]
+  },
+  "saved": {
+    "head": {
+      "revision": 55,
+      "identity": {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "dimension": "overworld",
+        "startTime": 720000000,
+        "spawn": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        },
+        "profile": {
+          "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "kind": "mythwrought-generation-profile",
+          "seed": 27206,
+          "version": 1
+        }
+      },
+      "clock": 468760000,
+      "lives": 0,
+      "runtime": {
+        "health": 100,
+        "movement": {
+          "coyote": 0.09,
+          "jumpBuffer": 0,
+          "onGround": true,
+          "vX": 0,
+          "vY": 0,
+          "vZ": 0
+        },
+        "pending": null,
+        "stepTarget": null
+      },
+      "sha": "245efc6fe92da2e94d5ac55d4ecb9044cce227bcf44bfb85a08b42d00a0e369e"
+    },
+    "questRows": {
+      "discovery:quest:frontier-survey-first-ascent": [
+        {
+          "at": 179350000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "quest": "discovery:quest:frontier-survey-first-ascent"
+              },
+              "progress": {
+                "stage": 0,
+                "status": "active"
+              },
+              "questId": "discovery:quest:frontier-survey-first-ascent"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "discovery:quest:frontier-survey-first-ascent",
+              "claim": "discovery:quest:frontier-survey-first-ascent",
+              "ledger": "gi2:adventure:windcut-first-ascent",
+              "revision": 1,
+              "source": "adventure:quest:accept",
+              "sourceRevision": "1"
+            }
+          }
+        },
+        {
+          "at": 197860000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "id": "windcut-updraft",
+                "point": [
+                  272,
+                  8,
+                  251
+                ]
+              },
+              "progress": {
+                "stage": 1,
+                "status": "active"
+              },
+              "questId": "discovery:quest:frontier-survey-first-ascent"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "windcut-updraft",
+              "claim": "windcut-updraft",
+              "ledger": "gi2:adventure:windcut-first-ascent",
+              "revision": 2,
+              "source": "frontier-site-visited",
+              "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:windcut-updraft"
+            }
+          }
+        },
+        {
+          "at": 219460000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "id": "windcut-gate",
+                "point": [
+                  272,
+                  145,
+                  272
+                ]
+              },
+              "progress": {
+                "stage": 1,
+                "status": "ready"
+              },
+              "questId": "discovery:quest:frontier-survey-first-ascent"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "windcut-gate",
+              "claim": "windcut-gate",
+              "ledger": "gi2:adventure:windcut-first-ascent",
+              "revision": 3,
+              "source": "frontier-site-visited",
+              "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:windcut-gate"
+            }
+          }
+        },
+        {
+          "at": 220350000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "attempt": 1,
+                "definitionVersion": 1,
+                "objectiveCounts": {
+                  "discovery:objective:frontier-survey-windcut-launch": 1,
+                  "discovery:objective:frontier-survey-windcut-sill": 1
+                },
+                "questId": "discovery:quest:frontier-survey-first-ascent",
+                "scope": {
+                  "actorId": "player:veilreach",
+                  "generation": "adventure:windcut-first-ascent",
+                  "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+                  "worldId": "world:27206"
+                }
+              },
+              "progress": {
+                "completionClaim": "discovery:quest:frontier-survey-first-ascent:complete",
+                "stage": 1,
+                "status": "completed"
+              },
+              "questId": "discovery:quest:frontier-survey-first-ascent"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "discovery:quest:frontier-survey-first-ascent:complete",
+              "claim": "discovery:quest:frontier-survey-first-ascent:complete",
+              "ledger": "gi2:adventure:windcut-first-ascent",
+              "revision": 4,
+              "source": "adventure:quest:complete",
+              "sourceRevision": "1"
+            }
+          }
+        }
+      ],
+      "discovery:quest:frontier-survey-hollow-record": [
+        {
+          "at": 220500000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "quest": "discovery:quest:frontier-survey-hollow-record"
+              },
+              "progress": {
+                "stage": 0,
+                "status": "active"
+              },
+              "questId": "discovery:quest:frontier-survey-hollow-record"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "discovery:quest:frontier-survey-hollow-record",
+              "claim": "discovery:quest:frontier-survey-hollow-record",
+              "ledger": "gi2:adventure:windcut-under-crown",
+              "revision": 1,
+              "source": "adventure:quest:accept",
+              "sourceRevision": "1"
+            }
+          }
+        },
+        {
+          "at": 226950000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "id": "windcut-hollow",
+                "point": [
+                  287,
+                  145,
+                  272
+                ]
+              },
+              "progress": {
+                "stage": 1,
+                "status": "active"
+              },
+              "questId": "discovery:quest:frontier-survey-hollow-record"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "windcut-hollow",
+              "claim": "windcut-hollow",
+              "ledger": "gi2:adventure:windcut-under-crown",
+              "revision": 2,
+              "source": "frontier-site-visited",
+              "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:windcut-hollow"
+            }
+          }
+        },
+        {
+          "at": 229050000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "id": "veilreach:flora:hollow-lanterncap",
+                "point": [
+                  290,
+                  145,
+                  275
+                ]
+              },
+              "progress": {
+                "stage": 1,
+                "status": "ready"
+              },
+              "questId": "discovery:quest:frontier-survey-hollow-record"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "veilreach:flora:hollow-lanterncap",
+              "claim": "veilreach:flora:hollow-lanterncap",
+              "ledger": "gi2:adventure:windcut-under-crown",
+              "revision": 3,
+              "source": "frontier-plant-examined",
+              "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:veilreach:flora:hollow-lanterncap"
+            }
+          }
+        },
+        {
+          "at": 229220000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "attempt": 1,
+                "definitionVersion": 1,
+                "objectiveCounts": {
+                  "discovery:objective:frontier-survey-hollow-cap": 1,
+                  "discovery:objective:frontier-survey-hollow-chamber": 1
+                },
+                "questId": "discovery:quest:frontier-survey-hollow-record",
+                "scope": {
+                  "actorId": "player:veilreach",
+                  "generation": "adventure:windcut-under-crown",
+                  "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+                  "worldId": "world:27206"
+                }
+              },
+              "progress": {
+                "completionClaim": "discovery:quest:frontier-survey-hollow-record:complete",
+                "stage": 1,
+                "status": "completed"
+              },
+              "questId": "discovery:quest:frontier-survey-hollow-record"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "discovery:quest:frontier-survey-hollow-record:complete",
+              "claim": "discovery:quest:frontier-survey-hollow-record:complete",
+              "ledger": "gi2:adventure:windcut-under-crown",
+              "revision": 4,
+              "source": "adventure:quest:complete",
+              "sourceRevision": "1"
+            }
+          }
+        }
+      ],
+      "discovery:quest:frontier-survey-return-route": [
+        {
+          "at": 229750000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "quest": "discovery:quest:frontier-survey-return-route"
+              },
+              "progress": {
+                "stage": 0,
+                "status": "active"
+              },
+              "questId": "discovery:quest:frontier-survey-return-route"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "discovery:quest:frontier-survey-return-route",
+              "claim": "discovery:quest:frontier-survey-return-route",
+              "ledger": "gi2:adventure:gleamstep-return-route",
+              "revision": 1,
+              "source": "adventure:quest:accept",
+              "sourceRevision": "1"
+            }
+          }
+        },
+        {
+          "at": 370660000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "from": [
+                  282,
+                  9,
+                  486
+                ],
+                "id": "gleamstep-north-to-south",
+                "to": [
+                  282,
+                  9,
+                  531
+                ]
+              },
+              "progress": {
+                "stage": 1,
+                "status": "active"
+              },
+              "questId": "discovery:quest:frontier-survey-return-route"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "gleamstep-north-to-south",
+              "claim": "gleamstep-north-to-south",
+              "ledger": "gi2:adventure:gleamstep-return-route",
+              "revision": 2,
+              "source": "frontier-crossing-completed",
+              "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:gleamstep-north-to-south"
+            }
+          }
+        },
+        {
+          "at": 420650000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "from": [
+                  282,
+                  9,
+                  531
+                ],
+                "id": "gleamstep-south-to-north",
+                "to": [
+                  282,
+                  9,
+                  486
+                ]
+              },
+              "progress": {
+                "stage": 1,
+                "status": "ready"
+              },
+              "questId": "discovery:quest:frontier-survey-return-route"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "gleamstep-south-to-north",
+              "claim": "gleamstep-south-to-north",
+              "ledger": "gi2:adventure:gleamstep-return-route",
+              "revision": 3,
+              "source": "frontier-crossing-completed",
+              "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:gleamstep-south-to-north"
+            }
+          }
+        },
+        {
+          "at": 420840000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "attempt": 1,
+                "definitionVersion": 1,
+                "objectiveCounts": {
+                  "discovery:objective:frontier-survey-north-to-south": 1,
+                  "discovery:objective:frontier-survey-south-to-north": 1
+                },
+                "questId": "discovery:quest:frontier-survey-return-route",
+                "scope": {
+                  "actorId": "player:veilreach",
+                  "generation": "adventure:gleamstep-return-route",
+                  "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+                  "worldId": "world:27206"
+                }
+              },
+              "progress": {
+                "completionClaim": "discovery:quest:frontier-survey-return-route:complete",
+                "stage": 1,
+                "status": "completed"
+              },
+              "questId": "discovery:quest:frontier-survey-return-route"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "discovery:quest:frontier-survey-return-route:complete",
+              "claim": "discovery:quest:frontier-survey-return-route:complete",
+              "ledger": "gi2:adventure:gleamstep-return-route",
+              "revision": 4,
+              "source": "adventure:quest:complete",
+              "sourceRevision": "1"
+            }
+          }
+        }
+      ],
+      "discovery:quest:frontier-survey-crew-cordage": [
+        {
+          "at": 420990000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "before": 2,
+                "quest": "discovery:quest:frontier-survey-crew-cordage"
+              },
+              "progress": {
+                "stage": 0,
+                "status": "active"
+              },
+              "questId": "discovery:quest:frontier-survey-crew-cordage"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "discovery:quest:frontier-survey-crew-cordage",
+              "claim": "discovery:quest:frontier-survey-crew-cordage",
+              "ledger": "gi2:adventure:gleamstep-crew-cordage",
+              "revision": 1,
+              "source": "adventure:quest:accept",
+              "sourceRevision": "2"
+            }
+          }
+        },
+        {
+          "at": 450960000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "claim": "gleamstep-rush:277:166:522:1",
+                "kind": "gathering-harvested",
+                "revision": 3,
+                "sourceRef": "harvest:foraging:gleamstep-rush"
+              },
+              "progress": {
+                "stage": 0,
+                "status": "active"
+              },
+              "questId": "discovery:quest:frontier-survey-crew-cordage"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "gleamstep-rush:277:166:522:1",
+              "claim": "gleamstep-rush:277:166:522:1",
+              "ledger": "gi2:adventure:gleamstep-crew-cordage",
+              "revision": 2,
+              "source": "gathering-harvested",
+              "sourceRevision": "3"
+            }
+          }
+        },
+        {
+          "at": 459950000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "claim": "gleamstep-rush:274:166:493:1",
+                "kind": "gathering-harvested",
+                "revision": 4,
+                "sourceRef": "harvest:foraging:gleamstep-rush"
+              },
+              "progress": {
+                "stage": 0,
+                "status": "active"
+              },
+              "questId": "discovery:quest:frontier-survey-crew-cordage"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "gleamstep-rush:274:166:493:1",
+              "claim": "gleamstep-rush:274:166:493:1",
+              "ledger": "gi2:adventure:gleamstep-crew-cordage",
+              "revision": 3,
+              "source": "gathering-harvested",
+              "sourceRevision": "4"
+            }
+          }
+        },
+        {
+          "at": 468070000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "claim": "gleamstep-rush:275:167:523:1",
+                "kind": "gathering-harvested",
+                "revision": 5,
+                "sourceRef": "harvest:foraging:gleamstep-rush"
+              },
+              "progress": {
+                "stage": 1,
+                "status": "active"
+              },
+              "questId": "discovery:quest:frontier-survey-crew-cordage"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "gleamstep-rush:275:167:523:1",
+              "claim": "gleamstep-rush:275:167:523:1",
+              "ledger": "gi2:adventure:gleamstep-crew-cordage",
+              "revision": 4,
+              "source": "gathering-harvested",
+              "sourceRevision": "5"
+            }
+          }
+        },
+        {
+          "at": 468260000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "claim": "craft:2e86c653-fcc2-4744-b3ea-84c598858b9f",
+                "kind": "artifice-crafted",
+                "revision": 6,
+                "sourceRef": "artifice:recipe:cordage"
+              },
+              "progress": {
+                "stage": 1,
+                "status": "ready"
+              },
+              "questId": "discovery:quest:frontier-survey-crew-cordage"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "craft:2e86c653-fcc2-4744-b3ea-84c598858b9f",
+              "claim": "craft:2e86c653-fcc2-4744-b3ea-84c598858b9f",
+              "ledger": "gi2:adventure:gleamstep-crew-cordage",
+              "revision": 5,
+              "source": "artifice-crafted",
+              "sourceRevision": "6"
+            }
+          }
+        },
+        {
+          "at": 468670000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "attempt": 1,
+                "definitionVersion": 1,
+                "objectiveCounts": {
+                  "discovery:objective:frontier-survey-craft-line": 1,
+                  "discovery:objective:frontier-survey-cut-rush": 3
+                },
+                "questId": "discovery:quest:frontier-survey-crew-cordage",
+                "scope": {
+                  "actorId": "player:veilreach",
+                  "generation": "adventure:gleamstep-crew-cordage",
+                  "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+                  "worldId": "world:27206"
+                }
+              },
+              "progress": {
+                "completionClaim": "discovery:quest:frontier-survey-crew-cordage:complete",
+                "stage": 1,
+                "status": "completed"
+              },
+              "questId": "discovery:quest:frontier-survey-crew-cordage"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "discovery:quest:frontier-survey-crew-cordage:complete",
+              "claim": "discovery:quest:frontier-survey-crew-cordage:complete",
+              "ledger": "gi2:adventure:gleamstep-crew-cordage",
+              "revision": 6,
+              "source": "adventure:quest:complete",
+              "sourceRevision": "6"
+            }
+          }
+        }
+      ]
+    },
+    "edits": [
+      {
+        "at": 450800000,
+        "kind": "action",
+        "receipt": {
+          "domain": "gather",
+          "operation": "base-voxel",
+          "inventory": [
+            [
+              "artifice:material:plant-fiber",
+              {
+                "count": 1
+              }
+            ]
+          ],
+          "equipment": [],
+          "outcome": {
+            "after": 0,
+            "before": 421,
+            "cell": [
+              277,
+              166,
+              522
+            ]
+          },
+          "provenance": {
+            "actor": "civ-builder",
+            "attempt": "gleamstep-rush:277:166:522:1",
+            "claim": "gleamstep-rush:277:166:522:1",
+            "ledger": "gi2:frontier-gathering",
+            "revision": 3,
+            "source": "harvest:foraging:gleamstep-rush",
+            "sourceRevision": "0"
+          }
+        }
+      },
+      {
+        "at": 459760000,
+        "kind": "action",
+        "receipt": {
+          "domain": "gather",
+          "operation": "base-voxel",
+          "inventory": [
+            [
+              "artifice:material:plant-fiber",
+              {
+                "count": 2
+              }
+            ]
+          ],
+          "equipment": [],
+          "outcome": {
+            "after": 0,
+            "before": 421,
+            "cell": [
+              274,
+              166,
+              493
+            ]
+          },
+          "provenance": {
+            "actor": "civ-builder",
+            "attempt": "gleamstep-rush:274:166:493:1",
+            "claim": "gleamstep-rush:274:166:493:1",
+            "ledger": "gi2:frontier-gathering",
+            "revision": 4,
+            "source": "harvest:foraging:gleamstep-rush",
+            "sourceRevision": "1"
+          }
+        }
+      },
+      {
+        "at": 467880000,
+        "kind": "action",
+        "receipt": {
+          "domain": "gather",
+          "operation": "base-voxel",
+          "inventory": [
+            [
+              "artifice:material:plant-fiber",
+              {
+                "count": 3
+              }
+            ]
+          ],
+          "equipment": [],
+          "outcome": {
+            "after": 0,
+            "before": 421,
+            "cell": [
+              275,
+              167,
+              523
+            ]
+          },
+          "provenance": {
+            "actor": "civ-builder",
+            "attempt": "gleamstep-rush:275:167:523:1",
+            "claim": "gleamstep-rush:275:167:523:1",
+            "ledger": "gi2:frontier-gathering",
+            "revision": 5,
+            "source": "harvest:foraging:gleamstep-rush",
+            "sourceRevision": "2"
+          }
+        }
+      }
+    ],
+    "gatheringRecording": [
+      {
+        "at": 178050000,
+        "kind": "action",
+        "receipt": {
+          "domain": "gather",
+          "operation": "frontier-yield",
+          "inventory": [
+            [
+              "artifice:material:frontier-molted-kite-quill",
+              {
+                "count": 1
+              }
+            ]
+          ],
+          "equipment": [],
+          "outcome": {
+            "itemId": "artifice:material:frontier-molted-kite-quill",
+            "kind": "harvest-collected",
+            "origin": [
+              272.5,
+              145,
+              257.5
+            ],
+            "quantity": 1,
+            "readyAt": 2338050
+          },
+          "provenance": {
+            "actor": "civ-builder",
+            "attempt": "kite-molt:272.5:145:257.5:1",
+            "claim": "kite-molt:272.5:145:257.5:1",
+            "ledger": "gi2:frontier-gathering",
+            "revision": 1,
+            "source": "harvest:foraging:windcut-kite-molt",
+            "sourceRevision": "0"
+          }
+        }
+      },
+      {
+        "at": 178760000,
+        "kind": "action",
+        "receipt": {
+          "domain": "gather",
+          "operation": "frontier-yield",
+          "inventory": [
+            [
+              "artifice:material:frontier-molted-kite-quill",
+              {
+                "count": 2
+              }
+            ]
+          ],
+          "equipment": [],
+          "outcome": {
+            "itemId": "artifice:material:frontier-molted-kite-quill",
+            "kind": "harvest-collected",
+            "origin": [
+              272.5,
+              145,
+              255.5
+            ],
+            "quantity": 1,
+            "readyAt": 2338760
+          },
+          "provenance": {
+            "actor": "civ-builder",
+            "attempt": "kite-molt:272.5:145:255.5:1",
+            "claim": "kite-molt:272.5:145:255.5:1",
+            "ledger": "gi2:frontier-gathering",
+            "revision": 2,
+            "source": "harvest:foraging:windcut-kite-molt",
+            "sourceRevision": "0"
+          }
+        }
+      },
+      {
+        "at": 450800000,
+        "kind": "action",
+        "receipt": {
+          "domain": "gather",
+          "operation": "base-voxel",
+          "inventory": [
+            [
+              "artifice:material:plant-fiber",
+              {
+                "count": 1
+              }
+            ]
+          ],
+          "equipment": [],
+          "outcome": {
+            "after": 0,
+            "before": 421,
+            "cell": [
+              277,
+              166,
+              522
+            ]
+          },
+          "provenance": {
+            "actor": "civ-builder",
+            "attempt": "gleamstep-rush:277:166:522:1",
+            "claim": "gleamstep-rush:277:166:522:1",
+            "ledger": "gi2:frontier-gathering",
+            "revision": 3,
+            "source": "harvest:foraging:gleamstep-rush",
+            "sourceRevision": "0"
+          }
+        }
+      },
+      {
+        "at": 459760000,
+        "kind": "action",
+        "receipt": {
+          "domain": "gather",
+          "operation": "base-voxel",
+          "inventory": [
+            [
+              "artifice:material:plant-fiber",
+              {
+                "count": 2
+              }
+            ]
+          ],
+          "equipment": [],
+          "outcome": {
+            "after": 0,
+            "before": 421,
+            "cell": [
+              274,
+              166,
+              493
+            ]
+          },
+          "provenance": {
+            "actor": "civ-builder",
+            "attempt": "gleamstep-rush:274:166:493:1",
+            "claim": "gleamstep-rush:274:166:493:1",
+            "ledger": "gi2:frontier-gathering",
+            "revision": 4,
+            "source": "harvest:foraging:gleamstep-rush",
+            "sourceRevision": "1"
+          }
+        }
+      },
+      {
+        "at": 467880000,
+        "kind": "action",
+        "receipt": {
+          "domain": "gather",
+          "operation": "base-voxel",
+          "inventory": [
+            [
+              "artifice:material:plant-fiber",
+              {
+                "count": 3
+              }
+            ]
+          ],
+          "equipment": [],
+          "outcome": {
+            "after": 0,
+            "before": 421,
+            "cell": [
+              275,
+              167,
+              523
+            ]
+          },
+          "provenance": {
+            "actor": "civ-builder",
+            "attempt": "gleamstep-rush:275:167:523:1",
+            "claim": "gleamstep-rush:275:167:523:1",
+            "ledger": "gi2:frontier-gathering",
+            "revision": 5,
+            "source": "harvest:foraging:gleamstep-rush",
+            "sourceRevision": "2"
+          }
+        }
+      },
+      {
+        "at": 468040000,
+        "kind": "action",
+        "receipt": {
+          "domain": "craft",
+          "operation": "frontier-handcraft",
+          "inventory": [
+            [
+              "artifice:material:plant-fiber",
+              null
+            ],
+            [
+              "artifice:material:cordage",
+              {
+                "count": 1
+              }
+            ]
+          ],
+          "equipment": [],
+          "outcome": {
+            "ingredients": [
+              {
+                "itemId": "artifice:material:plant-fiber",
+                "quantity": 3
+              }
+            ],
+            "inventoryRevision": 6,
+            "kind": "private-handcraft",
+            "outputs": [
+              {
+                "itemId": "artifice:material:cordage",
+                "quantity": 1
+              }
+            ],
+            "recipeId": "artifice:recipe:cordage"
+          },
+          "provenance": {
+            "actor": "civ-builder",
+            "attempt": "2e86c653-fcc2-4744-b3ea-84c598858b9f",
+            "claim": "craft:2e86c653-fcc2-4744-b3ea-84c598858b9f",
+            "ledger": "gi2:frontier-gathering",
+            "revision": 6,
+            "source": "artifice:recipe:cordage",
+            "sourceRevision": "5"
+          }
+        }
+      }
+    ],
+    "gathering": [
+      {
+        "source": "harvest:foraging:windcut-kite-molt",
+        "claim": "kite-molt:272.5:145:257.5:1",
+        "revision": 1,
+        "outcome": {
+          "kind": "harvest-collected",
+          "origin": [
+            272.5,
+            145,
+            257.5
+          ],
+          "itemId": "artifice:material:frontier-molted-kite-quill",
+          "quantity": 1,
+          "readyAt": 2338050
+        },
+        "request": {
+          "actorId": "civ-builder",
+          "source": "harvest:foraging:windcut-kite-molt",
+          "attemptId": "kite-molt:272.5:145:257.5:1",
+          "sourceRevision": "0",
+          "expectedRevision": 0,
+          "evidence": "{\"origin\":[272.5,145,257.5],\"bird\":\"mob-kzq-3\",\"landedAt\":892600,\"takenAt\":898050}"
+        }
+      },
+      {
+        "source": "harvest:foraging:windcut-kite-molt",
+        "claim": "kite-molt:272.5:145:255.5:1",
+        "revision": 2,
+        "outcome": {
+          "kind": "harvest-collected",
+          "origin": [
+            272.5,
+            145,
+            255.5
+          ],
+          "itemId": "artifice:material:frontier-molted-kite-quill",
+          "quantity": 1,
+          "readyAt": 2338760
+        },
+        "request": {
+          "actorId": "civ-builder",
+          "source": "harvest:foraging:windcut-kite-molt",
+          "attemptId": "kite-molt:272.5:145:255.5:1",
+          "sourceRevision": "0",
+          "expectedRevision": 1,
+          "evidence": "{\"origin\":[272.5,145,255.5],\"bird\":\"mob-kzq-2\",\"landedAt\":896770,\"takenAt\":898760}"
+        }
+      },
+      {
+        "source": "harvest:foraging:gleamstep-rush",
+        "claim": "gleamstep-rush:277:166:522:1",
+        "revision": 3,
+        "outcome": {
+          "kind": "harvest-collected",
+          "cell": [
+            277,
+            166,
+            522
+          ],
+          "itemId": "artifice:material:plant-fiber",
+          "quantity": 1,
+          "readyAt": 2610800
+        },
+        "request": {
+          "actorId": "civ-builder",
+          "source": "harvest:foraging:gleamstep-rush",
+          "attemptId": "gleamstep-rush:277:166:522:1",
+          "sourceRevision": "0",
+          "expectedRevision": 2,
+          "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"actor\":\"civ-builder\",\"attempt\":\"gleamstep-rush:277:166:522:1\",\"source\":\"harvest:foraging:gleamstep-rush\",\"kind\":\"foraging\",\"cell\":[277,166,522],\"expectedRevision\":0,\"outcome\":\"harvest-request\"},\"time\":1170800}"
+        }
+      },
+      {
+        "source": "harvest:foraging:gleamstep-rush",
+        "claim": "gleamstep-rush:274:166:493:1",
+        "revision": 4,
+        "outcome": {
+          "kind": "harvest-collected",
+          "cell": [
+            274,
+            166,
+            493
+          ],
+          "itemId": "artifice:material:plant-fiber",
+          "quantity": 1,
+          "readyAt": 2619760
+        },
+        "request": {
+          "actorId": "civ-builder",
+          "source": "harvest:foraging:gleamstep-rush",
+          "attemptId": "gleamstep-rush:274:166:493:1",
+          "sourceRevision": "1",
+          "expectedRevision": 3,
+          "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"actor\":\"civ-builder\",\"attempt\":\"gleamstep-rush:274:166:493:1\",\"source\":\"harvest:foraging:gleamstep-rush\",\"kind\":\"foraging\",\"cell\":[274,166,493],\"expectedRevision\":1,\"outcome\":\"harvest-request\"},\"time\":1179760}"
+        }
+      },
+      {
+        "source": "harvest:foraging:gleamstep-rush",
+        "claim": "gleamstep-rush:275:167:523:1",
+        "revision": 5,
+        "outcome": {
+          "kind": "harvest-collected",
+          "cell": [
+            275,
+            167,
+            523
+          ],
+          "itemId": "artifice:material:plant-fiber",
+          "quantity": 1,
+          "readyAt": 2627880
+        },
+        "request": {
+          "actorId": "civ-builder",
+          "source": "harvest:foraging:gleamstep-rush",
+          "attemptId": "gleamstep-rush:275:167:523:1",
+          "sourceRevision": "2",
+          "expectedRevision": 4,
+          "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"actor\":\"civ-builder\",\"attempt\":\"gleamstep-rush:275:167:523:1\",\"source\":\"harvest:foraging:gleamstep-rush\",\"kind\":\"foraging\",\"cell\":[275,167,523],\"expectedRevision\":2,\"outcome\":\"harvest-request\"},\"time\":1187880}"
+        }
+      },
+      {
+        "source": "artifice:recipe:cordage",
+        "claim": "craft:2e86c653-fcc2-4744-b3ea-84c598858b9f",
+        "revision": 6,
+        "outcome": {
+          "kind": "private-handcraft",
+          "recipeId": "artifice:recipe:cordage",
+          "ingredients": [
+            {
+              "itemId": "artifice:material:plant-fiber",
+              "quantity": 3
+            }
+          ],
+          "outputs": [
+            {
+              "itemId": "artifice:material:cordage",
+              "quantity": 1
+            }
+          ],
+          "inventoryRevision": 6
+        },
+        "request": {
+          "actorId": "civ-builder",
+          "source": "artifice:recipe:cordage",
+          "attemptId": "2e86c653-fcc2-4744-b3ea-84c598858b9f",
+          "expectedRevision": 5,
+          "sourceRevision": "5",
+          "evidence": "{\"elapsedTicks\":6,\"worldRevision\":3,\"pose\":[275.50000000000006,166.9999903527833,522.4056753275153]}"
+        }
+      }
+    ],
+    "quests": {
+      "discovery:quest:frontier-survey-first-ascent": {
+        "completionClaim": "discovery:quest:frontier-survey-first-ascent:complete",
+        "stage": 1,
+        "status": "completed"
+      },
+      "discovery:quest:frontier-survey-hollow-record": {
+        "completionClaim": "discovery:quest:frontier-survey-hollow-record:complete",
+        "stage": 1,
+        "status": "completed"
+      },
+      "discovery:quest:frontier-survey-return-route": {
+        "completionClaim": "discovery:quest:frontier-survey-return-route:complete",
+        "stage": 1,
+        "status": "completed"
+      },
+      "discovery:quest:frontier-survey-crew-cordage": {
+        "completionClaim": "discovery:quest:frontier-survey-crew-cordage:complete",
+        "stage": 1,
+        "status": "completed"
+      }
+    },
+    "inventory": {
+      "artifice:material:frontier-molted-kite-quill": {
+        "count": 2
+      },
+      "artifice:material:cordage": {
+        "count": 1
+      }
+    },
+    "equipment": {},
+    "journal": {
+      "discovery:quest:frontier-survey-first-ascent": [
+        {
+          "source": "adventure:quest:accept",
+          "claim": "discovery:quest:frontier-survey-first-ascent",
+          "revision": 1,
+          "outcome": {
+            "quest": "discovery:quest:frontier-survey-first-ascent"
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "adventure:quest:accept",
+            "sourceRevision": "1",
+            "attemptId": "discovery:quest:frontier-survey-first-ascent",
+            "expectedRevision": 0,
+            "evidence": "{\"quest\":\"discovery:quest:frontier-survey-first-ascent\"}"
+          }
+        },
+        {
+          "source": "frontier-site-visited",
+          "claim": "windcut-updraft",
+          "revision": 2,
+          "outcome": {
+            "id": "windcut-updraft",
+            "point": [
+              272,
+              8,
+              251
+            ]
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "frontier-site-visited",
+            "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:windcut-updraft",
+            "attemptId": "windcut-updraft",
+            "expectedRevision": 1,
+            "evidence": "{\"id\":\"windcut-updraft\",\"point\":[272,8,251]}"
+          }
+        },
+        {
+          "source": "frontier-site-visited",
+          "claim": "windcut-gate",
+          "revision": 3,
+          "outcome": {
+            "id": "windcut-gate",
+            "point": [
+              272,
+              145,
+              272
+            ]
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "frontier-site-visited",
+            "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:windcut-gate",
+            "attemptId": "windcut-gate",
+            "expectedRevision": 2,
+            "evidence": "{\"id\":\"windcut-gate\",\"point\":[272,145,272]}"
+          }
+        },
+        {
+          "source": "adventure:quest:complete",
+          "claim": "discovery:quest:frontier-survey-first-ascent:complete",
+          "revision": 4,
+          "outcome": {
+            "questId": "discovery:quest:frontier-survey-first-ascent",
+            "definitionVersion": 1,
+            "attempt": 1,
+            "scope": {
+              "worldId": "world:27206",
+              "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+              "generation": "adventure:windcut-first-ascent",
+              "actorId": "player:veilreach"
+            },
+            "objectiveCounts": {
+              "discovery:objective:frontier-survey-windcut-launch": 1,
+              "discovery:objective:frontier-survey-windcut-sill": 1
+            }
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "adventure:quest:complete",
+            "sourceRevision": "1",
+            "attemptId": "discovery:quest:frontier-survey-first-ascent:complete",
+            "expectedRevision": 3,
+            "evidence": "{\"questId\":\"discovery:quest:frontier-survey-first-ascent\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"generation\":\"adventure:windcut-first-ascent\",\"actorId\":\"player:veilreach\"},\"objectiveCounts\":{\"discovery:objective:frontier-survey-windcut-launch\":1,\"discovery:objective:frontier-survey-windcut-sill\":1}}"
+          }
+        }
+      ],
+      "discovery:quest:frontier-survey-hollow-record": [
+        {
+          "source": "adventure:quest:accept",
+          "claim": "discovery:quest:frontier-survey-hollow-record",
+          "revision": 1,
+          "outcome": {
+            "quest": "discovery:quest:frontier-survey-hollow-record"
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "adventure:quest:accept",
+            "sourceRevision": "1",
+            "attemptId": "discovery:quest:frontier-survey-hollow-record",
+            "expectedRevision": 0,
+            "evidence": "{\"quest\":\"discovery:quest:frontier-survey-hollow-record\"}"
+          }
+        },
+        {
+          "source": "frontier-site-visited",
+          "claim": "windcut-hollow",
+          "revision": 2,
+          "outcome": {
+            "id": "windcut-hollow",
+            "point": [
+              287,
+              145,
+              272
+            ]
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "frontier-site-visited",
+            "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:windcut-hollow",
+            "attemptId": "windcut-hollow",
+            "expectedRevision": 1,
+            "evidence": "{\"id\":\"windcut-hollow\",\"point\":[287,145,272]}"
+          }
+        },
+        {
+          "source": "frontier-plant-examined",
+          "claim": "veilreach:flora:hollow-lanterncap",
+          "revision": 3,
+          "outcome": {
+            "id": "veilreach:flora:hollow-lanterncap",
+            "point": [
+              290,
+              145,
+              275
+            ]
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "frontier-plant-examined",
+            "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:veilreach:flora:hollow-lanterncap",
+            "attemptId": "veilreach:flora:hollow-lanterncap",
+            "expectedRevision": 2,
+            "evidence": "{\"id\":\"veilreach:flora:hollow-lanterncap\",\"point\":[290,145,275]}"
+          }
+        },
+        {
+          "source": "adventure:quest:complete",
+          "claim": "discovery:quest:frontier-survey-hollow-record:complete",
+          "revision": 4,
+          "outcome": {
+            "questId": "discovery:quest:frontier-survey-hollow-record",
+            "definitionVersion": 1,
+            "attempt": 1,
+            "scope": {
+              "worldId": "world:27206",
+              "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+              "generation": "adventure:windcut-under-crown",
+              "actorId": "player:veilreach"
+            },
+            "objectiveCounts": {
+              "discovery:objective:frontier-survey-hollow-chamber": 1,
+              "discovery:objective:frontier-survey-hollow-cap": 1
+            }
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "adventure:quest:complete",
+            "sourceRevision": "1",
+            "attemptId": "discovery:quest:frontier-survey-hollow-record:complete",
+            "expectedRevision": 3,
+            "evidence": "{\"questId\":\"discovery:quest:frontier-survey-hollow-record\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"generation\":\"adventure:windcut-under-crown\",\"actorId\":\"player:veilreach\"},\"objectiveCounts\":{\"discovery:objective:frontier-survey-hollow-chamber\":1,\"discovery:objective:frontier-survey-hollow-cap\":1}}"
+          }
+        }
+      ],
+      "discovery:quest:frontier-survey-return-route": [
+        {
+          "source": "adventure:quest:accept",
+          "claim": "discovery:quest:frontier-survey-return-route",
+          "revision": 1,
+          "outcome": {
+            "quest": "discovery:quest:frontier-survey-return-route"
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "adventure:quest:accept",
+            "sourceRevision": "1",
+            "attemptId": "discovery:quest:frontier-survey-return-route",
+            "expectedRevision": 0,
+            "evidence": "{\"quest\":\"discovery:quest:frontier-survey-return-route\"}"
+          }
+        },
+        {
+          "source": "frontier-crossing-completed",
+          "claim": "gleamstep-north-to-south",
+          "revision": 2,
+          "outcome": {
+            "id": "gleamstep-north-to-south",
+            "from": [
+              282,
+              9,
+              486
+            ],
+            "to": [
+              282,
+              9,
+              531
+            ]
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "frontier-crossing-completed",
+            "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:gleamstep-north-to-south",
+            "attemptId": "gleamstep-north-to-south",
+            "expectedRevision": 1,
+            "evidence": "{\"id\":\"gleamstep-north-to-south\",\"from\":[282,9,486],\"to\":[282,9,531]}"
+          }
+        },
+        {
+          "source": "frontier-crossing-completed",
+          "claim": "gleamstep-south-to-north",
+          "revision": 3,
+          "outcome": {
+            "id": "gleamstep-south-to-north",
+            "from": [
+              282,
+              9,
+              531
+            ],
+            "to": [
+              282,
+              9,
+              486
+            ]
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "frontier-crossing-completed",
+            "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:gleamstep-south-to-north",
+            "attemptId": "gleamstep-south-to-north",
+            "expectedRevision": 2,
+            "evidence": "{\"id\":\"gleamstep-south-to-north\",\"from\":[282,9,531],\"to\":[282,9,486]}"
+          }
+        },
+        {
+          "source": "adventure:quest:complete",
+          "claim": "discovery:quest:frontier-survey-return-route:complete",
+          "revision": 4,
+          "outcome": {
+            "questId": "discovery:quest:frontier-survey-return-route",
+            "definitionVersion": 1,
+            "attempt": 1,
+            "scope": {
+              "worldId": "world:27206",
+              "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+              "generation": "adventure:gleamstep-return-route",
+              "actorId": "player:veilreach"
+            },
+            "objectiveCounts": {
+              "discovery:objective:frontier-survey-north-to-south": 1,
+              "discovery:objective:frontier-survey-south-to-north": 1
+            }
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "adventure:quest:complete",
+            "sourceRevision": "1",
+            "attemptId": "discovery:quest:frontier-survey-return-route:complete",
+            "expectedRevision": 3,
+            "evidence": "{\"questId\":\"discovery:quest:frontier-survey-return-route\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"generation\":\"adventure:gleamstep-return-route\",\"actorId\":\"player:veilreach\"},\"objectiveCounts\":{\"discovery:objective:frontier-survey-north-to-south\":1,\"discovery:objective:frontier-survey-south-to-north\":1}}"
+          }
+        }
+      ],
+      "discovery:quest:frontier-survey-crew-cordage": [
+        {
+          "source": "adventure:quest:accept",
+          "claim": "discovery:quest:frontier-survey-crew-cordage",
+          "revision": 1,
+          "outcome": {
+            "quest": "discovery:quest:frontier-survey-crew-cordage",
+            "before": 2
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "adventure:quest:accept",
+            "attemptId": "discovery:quest:frontier-survey-crew-cordage",
+            "sourceRevision": "2",
+            "expectedRevision": 0,
+            "evidence": "{\"quest\":\"discovery:quest:frontier-survey-crew-cordage\",\"before\":2}"
+          }
+        },
+        {
+          "source": "gathering-harvested",
+          "claim": "gleamstep-rush:277:166:522:1",
+          "revision": 2,
+          "outcome": {
+            "revision": 3,
+            "claim": "gleamstep-rush:277:166:522:1",
+            "kind": "gathering-harvested",
+            "sourceRef": "harvest:foraging:gleamstep-rush"
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "gathering-harvested",
+            "attemptId": "gleamstep-rush:277:166:522:1",
+            "sourceRevision": "3",
+            "expectedRevision": 1,
+            "evidence": "{\"revision\":3,\"claim\":\"gleamstep-rush:277:166:522:1\",\"kind\":\"gathering-harvested\",\"sourceRef\":\"harvest:foraging:gleamstep-rush\"}"
+          }
+        },
+        {
+          "source": "gathering-harvested",
+          "claim": "gleamstep-rush:274:166:493:1",
+          "revision": 3,
+          "outcome": {
+            "revision": 4,
+            "claim": "gleamstep-rush:274:166:493:1",
+            "kind": "gathering-harvested",
+            "sourceRef": "harvest:foraging:gleamstep-rush"
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "gathering-harvested",
+            "attemptId": "gleamstep-rush:274:166:493:1",
+            "sourceRevision": "4",
+            "expectedRevision": 2,
+            "evidence": "{\"revision\":4,\"claim\":\"gleamstep-rush:274:166:493:1\",\"kind\":\"gathering-harvested\",\"sourceRef\":\"harvest:foraging:gleamstep-rush\"}"
+          }
+        },
+        {
+          "source": "gathering-harvested",
+          "claim": "gleamstep-rush:275:167:523:1",
+          "revision": 4,
+          "outcome": {
+            "revision": 5,
+            "claim": "gleamstep-rush:275:167:523:1",
+            "kind": "gathering-harvested",
+            "sourceRef": "harvest:foraging:gleamstep-rush"
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "gathering-harvested",
+            "attemptId": "gleamstep-rush:275:167:523:1",
+            "sourceRevision": "5",
+            "expectedRevision": 3,
+            "evidence": "{\"revision\":5,\"claim\":\"gleamstep-rush:275:167:523:1\",\"kind\":\"gathering-harvested\",\"sourceRef\":\"harvest:foraging:gleamstep-rush\"}"
+          }
+        },
+        {
+          "source": "artifice-crafted",
+          "claim": "craft:2e86c653-fcc2-4744-b3ea-84c598858b9f",
+          "revision": 5,
+          "outcome": {
+            "revision": 6,
+            "claim": "craft:2e86c653-fcc2-4744-b3ea-84c598858b9f",
+            "kind": "artifice-crafted",
+            "sourceRef": "artifice:recipe:cordage"
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "artifice-crafted",
+            "attemptId": "craft:2e86c653-fcc2-4744-b3ea-84c598858b9f",
+            "sourceRevision": "6",
+            "expectedRevision": 4,
+            "evidence": "{\"revision\":6,\"claim\":\"craft:2e86c653-fcc2-4744-b3ea-84c598858b9f\",\"kind\":\"artifice-crafted\",\"sourceRef\":\"artifice:recipe:cordage\"}"
+          }
+        },
+        {
+          "source": "adventure:quest:complete",
+          "claim": "discovery:quest:frontier-survey-crew-cordage:complete",
+          "revision": 6,
+          "outcome": {
+            "questId": "discovery:quest:frontier-survey-crew-cordage",
+            "definitionVersion": 1,
+            "attempt": 1,
+            "scope": {
+              "worldId": "world:27206",
+              "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+              "generation": "adventure:gleamstep-crew-cordage",
+              "actorId": "player:veilreach"
+            },
+            "objectiveCounts": {
+              "discovery:objective:frontier-survey-cut-rush": 3,
+              "discovery:objective:frontier-survey-craft-line": 1
+            }
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "adventure:quest:complete",
+            "attemptId": "discovery:quest:frontier-survey-crew-cordage:complete",
+            "sourceRevision": "6",
+            "expectedRevision": 5,
+            "evidence": "{\"questId\":\"discovery:quest:frontier-survey-crew-cordage\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"generation\":\"adventure:gleamstep-crew-cordage\",\"actorId\":\"player:veilreach\"},\"objectiveCounts\":{\"discovery:objective:frontier-survey-cut-rush\":3,\"discovery:objective:frontier-survey-craft-line\":1}}"
+          }
+        }
+      ]
+    },
+    "schema1": [
+      [
+        "mythwrought-v002-world-179",
+        "{\"schema\":1,\"seed\":179,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-180",
+        "{\"schema\":1,\"seed\":180,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world--743",
+        "{\"schema\":1,\"seed\":-743,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-19",
+        "{\"schema\":1,\"seed\":19,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world--88",
+        "{\"schema\":1,\"seed\":-88,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-27051",
+        "{\"schema\":1,\"seed\":27051,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-27193",
+        "{\"schema\":1,\"seed\":27193,\"edits\":[]}"
+      ]
+    ]
+  },
+  "savedPose": {
+    "x": 275.50000000000006,
+    "z": 522.4056753275153,
+    "feet": 166.9999903527833,
+    "yaw": -0.07502395638416538,
+    "seed": 27206,
+    "creative": false,
+    "onGround": true
+  },
+  "coldChromium": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/159.0.8154.58",
+    "revision": "@dddaafb376caed960222ec039fe068737c3bb2db",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "jsVersion": "15.9.128.52"
+  },
+  "recovered": {
+    "head": {
+      "revision": 55,
+      "identity": {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "dimension": "overworld",
+        "startTime": 720000000,
+        "spawn": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        },
+        "profile": {
+          "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "kind": "mythwrought-generation-profile",
+          "seed": 27206,
+          "version": 1
+        }
+      },
+      "clock": 468760000,
+      "lives": 0,
+      "runtime": {
+        "health": 100,
+        "movement": {
+          "coyote": 0.09,
+          "jumpBuffer": 0,
+          "onGround": true,
+          "vX": 0,
+          "vY": 0,
+          "vZ": 0
+        },
+        "pending": null,
+        "stepTarget": null
+      },
+      "sha": "245efc6fe92da2e94d5ac55d4ecb9044cce227bcf44bfb85a08b42d00a0e369e"
+    },
+    "questRows": {
+      "discovery:quest:frontier-survey-first-ascent": [
+        {
+          "at": 179350000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "quest": "discovery:quest:frontier-survey-first-ascent"
+              },
+              "progress": {
+                "stage": 0,
+                "status": "active"
+              },
+              "questId": "discovery:quest:frontier-survey-first-ascent"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "discovery:quest:frontier-survey-first-ascent",
+              "claim": "discovery:quest:frontier-survey-first-ascent",
+              "ledger": "gi2:adventure:windcut-first-ascent",
+              "revision": 1,
+              "source": "adventure:quest:accept",
+              "sourceRevision": "1"
+            }
+          }
+        },
+        {
+          "at": 197860000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "id": "windcut-updraft",
+                "point": [
+                  272,
+                  8,
+                  251
+                ]
+              },
+              "progress": {
+                "stage": 1,
+                "status": "active"
+              },
+              "questId": "discovery:quest:frontier-survey-first-ascent"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "windcut-updraft",
+              "claim": "windcut-updraft",
+              "ledger": "gi2:adventure:windcut-first-ascent",
+              "revision": 2,
+              "source": "frontier-site-visited",
+              "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:windcut-updraft"
+            }
+          }
+        },
+        {
+          "at": 219460000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "id": "windcut-gate",
+                "point": [
+                  272,
+                  145,
+                  272
+                ]
+              },
+              "progress": {
+                "stage": 1,
+                "status": "ready"
+              },
+              "questId": "discovery:quest:frontier-survey-first-ascent"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "windcut-gate",
+              "claim": "windcut-gate",
+              "ledger": "gi2:adventure:windcut-first-ascent",
+              "revision": 3,
+              "source": "frontier-site-visited",
+              "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:windcut-gate"
+            }
+          }
+        },
+        {
+          "at": 220350000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "attempt": 1,
+                "definitionVersion": 1,
+                "objectiveCounts": {
+                  "discovery:objective:frontier-survey-windcut-launch": 1,
+                  "discovery:objective:frontier-survey-windcut-sill": 1
+                },
+                "questId": "discovery:quest:frontier-survey-first-ascent",
+                "scope": {
+                  "actorId": "player:veilreach",
+                  "generation": "adventure:windcut-first-ascent",
+                  "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+                  "worldId": "world:27206"
+                }
+              },
+              "progress": {
+                "completionClaim": "discovery:quest:frontier-survey-first-ascent:complete",
+                "stage": 1,
+                "status": "completed"
+              },
+              "questId": "discovery:quest:frontier-survey-first-ascent"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "discovery:quest:frontier-survey-first-ascent:complete",
+              "claim": "discovery:quest:frontier-survey-first-ascent:complete",
+              "ledger": "gi2:adventure:windcut-first-ascent",
+              "revision": 4,
+              "source": "adventure:quest:complete",
+              "sourceRevision": "1"
+            }
+          }
+        }
+      ],
+      "discovery:quest:frontier-survey-hollow-record": [
+        {
+          "at": 220500000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "quest": "discovery:quest:frontier-survey-hollow-record"
+              },
+              "progress": {
+                "stage": 0,
+                "status": "active"
+              },
+              "questId": "discovery:quest:frontier-survey-hollow-record"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "discovery:quest:frontier-survey-hollow-record",
+              "claim": "discovery:quest:frontier-survey-hollow-record",
+              "ledger": "gi2:adventure:windcut-under-crown",
+              "revision": 1,
+              "source": "adventure:quest:accept",
+              "sourceRevision": "1"
+            }
+          }
+        },
+        {
+          "at": 226950000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "id": "windcut-hollow",
+                "point": [
+                  287,
+                  145,
+                  272
+                ]
+              },
+              "progress": {
+                "stage": 1,
+                "status": "active"
+              },
+              "questId": "discovery:quest:frontier-survey-hollow-record"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "windcut-hollow",
+              "claim": "windcut-hollow",
+              "ledger": "gi2:adventure:windcut-under-crown",
+              "revision": 2,
+              "source": "frontier-site-visited",
+              "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:windcut-hollow"
+            }
+          }
+        },
+        {
+          "at": 229050000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "id": "veilreach:flora:hollow-lanterncap",
+                "point": [
+                  290,
+                  145,
+                  275
+                ]
+              },
+              "progress": {
+                "stage": 1,
+                "status": "ready"
+              },
+              "questId": "discovery:quest:frontier-survey-hollow-record"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "veilreach:flora:hollow-lanterncap",
+              "claim": "veilreach:flora:hollow-lanterncap",
+              "ledger": "gi2:adventure:windcut-under-crown",
+              "revision": 3,
+              "source": "frontier-plant-examined",
+              "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:veilreach:flora:hollow-lanterncap"
+            }
+          }
+        },
+        {
+          "at": 229220000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "attempt": 1,
+                "definitionVersion": 1,
+                "objectiveCounts": {
+                  "discovery:objective:frontier-survey-hollow-cap": 1,
+                  "discovery:objective:frontier-survey-hollow-chamber": 1
+                },
+                "questId": "discovery:quest:frontier-survey-hollow-record",
+                "scope": {
+                  "actorId": "player:veilreach",
+                  "generation": "adventure:windcut-under-crown",
+                  "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+                  "worldId": "world:27206"
+                }
+              },
+              "progress": {
+                "completionClaim": "discovery:quest:frontier-survey-hollow-record:complete",
+                "stage": 1,
+                "status": "completed"
+              },
+              "questId": "discovery:quest:frontier-survey-hollow-record"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "discovery:quest:frontier-survey-hollow-record:complete",
+              "claim": "discovery:quest:frontier-survey-hollow-record:complete",
+              "ledger": "gi2:adventure:windcut-under-crown",
+              "revision": 4,
+              "source": "adventure:quest:complete",
+              "sourceRevision": "1"
+            }
+          }
+        }
+      ],
+      "discovery:quest:frontier-survey-return-route": [
+        {
+          "at": 229750000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "quest": "discovery:quest:frontier-survey-return-route"
+              },
+              "progress": {
+                "stage": 0,
+                "status": "active"
+              },
+              "questId": "discovery:quest:frontier-survey-return-route"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "discovery:quest:frontier-survey-return-route",
+              "claim": "discovery:quest:frontier-survey-return-route",
+              "ledger": "gi2:adventure:gleamstep-return-route",
+              "revision": 1,
+              "source": "adventure:quest:accept",
+              "sourceRevision": "1"
+            }
+          }
+        },
+        {
+          "at": 370660000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "from": [
+                  282,
+                  9,
+                  486
+                ],
+                "id": "gleamstep-north-to-south",
+                "to": [
+                  282,
+                  9,
+                  531
+                ]
+              },
+              "progress": {
+                "stage": 1,
+                "status": "active"
+              },
+              "questId": "discovery:quest:frontier-survey-return-route"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "gleamstep-north-to-south",
+              "claim": "gleamstep-north-to-south",
+              "ledger": "gi2:adventure:gleamstep-return-route",
+              "revision": 2,
+              "source": "frontier-crossing-completed",
+              "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:gleamstep-north-to-south"
+            }
+          }
+        },
+        {
+          "at": 420650000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "from": [
+                  282,
+                  9,
+                  531
+                ],
+                "id": "gleamstep-south-to-north",
+                "to": [
+                  282,
+                  9,
+                  486
+                ]
+              },
+              "progress": {
+                "stage": 1,
+                "status": "ready"
+              },
+              "questId": "discovery:quest:frontier-survey-return-route"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "gleamstep-south-to-north",
+              "claim": "gleamstep-south-to-north",
+              "ledger": "gi2:adventure:gleamstep-return-route",
+              "revision": 3,
+              "source": "frontier-crossing-completed",
+              "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:gleamstep-south-to-north"
+            }
+          }
+        },
+        {
+          "at": 420840000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "attempt": 1,
+                "definitionVersion": 1,
+                "objectiveCounts": {
+                  "discovery:objective:frontier-survey-north-to-south": 1,
+                  "discovery:objective:frontier-survey-south-to-north": 1
+                },
+                "questId": "discovery:quest:frontier-survey-return-route",
+                "scope": {
+                  "actorId": "player:veilreach",
+                  "generation": "adventure:gleamstep-return-route",
+                  "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+                  "worldId": "world:27206"
+                }
+              },
+              "progress": {
+                "completionClaim": "discovery:quest:frontier-survey-return-route:complete",
+                "stage": 1,
+                "status": "completed"
+              },
+              "questId": "discovery:quest:frontier-survey-return-route"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "discovery:quest:frontier-survey-return-route:complete",
+              "claim": "discovery:quest:frontier-survey-return-route:complete",
+              "ledger": "gi2:adventure:gleamstep-return-route",
+              "revision": 4,
+              "source": "adventure:quest:complete",
+              "sourceRevision": "1"
+            }
+          }
+        }
+      ],
+      "discovery:quest:frontier-survey-crew-cordage": [
+        {
+          "at": 420990000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "before": 2,
+                "quest": "discovery:quest:frontier-survey-crew-cordage"
+              },
+              "progress": {
+                "stage": 0,
+                "status": "active"
+              },
+              "questId": "discovery:quest:frontier-survey-crew-cordage"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "discovery:quest:frontier-survey-crew-cordage",
+              "claim": "discovery:quest:frontier-survey-crew-cordage",
+              "ledger": "gi2:adventure:gleamstep-crew-cordage",
+              "revision": 1,
+              "source": "adventure:quest:accept",
+              "sourceRevision": "2"
+            }
+          }
+        },
+        {
+          "at": 450960000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "claim": "gleamstep-rush:277:166:522:1",
+                "kind": "gathering-harvested",
+                "revision": 3,
+                "sourceRef": "harvest:foraging:gleamstep-rush"
+              },
+              "progress": {
+                "stage": 0,
+                "status": "active"
+              },
+              "questId": "discovery:quest:frontier-survey-crew-cordage"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "gleamstep-rush:277:166:522:1",
+              "claim": "gleamstep-rush:277:166:522:1",
+              "ledger": "gi2:adventure:gleamstep-crew-cordage",
+              "revision": 2,
+              "source": "gathering-harvested",
+              "sourceRevision": "3"
+            }
+          }
+        },
+        {
+          "at": 459950000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "claim": "gleamstep-rush:274:166:493:1",
+                "kind": "gathering-harvested",
+                "revision": 4,
+                "sourceRef": "harvest:foraging:gleamstep-rush"
+              },
+              "progress": {
+                "stage": 0,
+                "status": "active"
+              },
+              "questId": "discovery:quest:frontier-survey-crew-cordage"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "gleamstep-rush:274:166:493:1",
+              "claim": "gleamstep-rush:274:166:493:1",
+              "ledger": "gi2:adventure:gleamstep-crew-cordage",
+              "revision": 3,
+              "source": "gathering-harvested",
+              "sourceRevision": "4"
+            }
+          }
+        },
+        {
+          "at": 468070000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "claim": "gleamstep-rush:275:167:523:1",
+                "kind": "gathering-harvested",
+                "revision": 5,
+                "sourceRef": "harvest:foraging:gleamstep-rush"
+              },
+              "progress": {
+                "stage": 1,
+                "status": "active"
+              },
+              "questId": "discovery:quest:frontier-survey-crew-cordage"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "gleamstep-rush:275:167:523:1",
+              "claim": "gleamstep-rush:275:167:523:1",
+              "ledger": "gi2:adventure:gleamstep-crew-cordage",
+              "revision": 4,
+              "source": "gathering-harvested",
+              "sourceRevision": "5"
+            }
+          }
+        },
+        {
+          "at": 468260000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "claim": "craft:2e86c653-fcc2-4744-b3ea-84c598858b9f",
+                "kind": "artifice-crafted",
+                "revision": 6,
+                "sourceRef": "artifice:recipe:cordage"
+              },
+              "progress": {
+                "stage": 1,
+                "status": "ready"
+              },
+              "questId": "discovery:quest:frontier-survey-crew-cordage"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "craft:2e86c653-fcc2-4744-b3ea-84c598858b9f",
+              "claim": "craft:2e86c653-fcc2-4744-b3ea-84c598858b9f",
+              "ledger": "gi2:adventure:gleamstep-crew-cordage",
+              "revision": 5,
+              "source": "artifice-crafted",
+              "sourceRevision": "6"
+            }
+          }
+        },
+        {
+          "at": 468670000,
+          "kind": "action",
+          "receipt": {
+            "domain": "quest",
+            "operation": "quest-progress",
+            "inventory": [],
+            "equipment": [],
+            "outcome": {
+              "evidence": {
+                "attempt": 1,
+                "definitionVersion": 1,
+                "objectiveCounts": {
+                  "discovery:objective:frontier-survey-craft-line": 1,
+                  "discovery:objective:frontier-survey-cut-rush": 3
+                },
+                "questId": "discovery:quest:frontier-survey-crew-cordage",
+                "scope": {
+                  "actorId": "player:veilreach",
+                  "generation": "adventure:gleamstep-crew-cordage",
+                  "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+                  "worldId": "world:27206"
+                }
+              },
+              "progress": {
+                "completionClaim": "discovery:quest:frontier-survey-crew-cordage:complete",
+                "stage": 1,
+                "status": "completed"
+              },
+              "questId": "discovery:quest:frontier-survey-crew-cordage"
+            },
+            "provenance": {
+              "actor": "player:veilreach",
+              "attempt": "discovery:quest:frontier-survey-crew-cordage:complete",
+              "claim": "discovery:quest:frontier-survey-crew-cordage:complete",
+              "ledger": "gi2:adventure:gleamstep-crew-cordage",
+              "revision": 6,
+              "source": "adventure:quest:complete",
+              "sourceRevision": "6"
+            }
+          }
+        }
+      ]
+    },
+    "edits": [
+      {
+        "at": 450800000,
+        "kind": "action",
+        "receipt": {
+          "domain": "gather",
+          "operation": "base-voxel",
+          "inventory": [
+            [
+              "artifice:material:plant-fiber",
+              {
+                "count": 1
+              }
+            ]
+          ],
+          "equipment": [],
+          "outcome": {
+            "after": 0,
+            "before": 421,
+            "cell": [
+              277,
+              166,
+              522
+            ]
+          },
+          "provenance": {
+            "actor": "civ-builder",
+            "attempt": "gleamstep-rush:277:166:522:1",
+            "claim": "gleamstep-rush:277:166:522:1",
+            "ledger": "gi2:frontier-gathering",
+            "revision": 3,
+            "source": "harvest:foraging:gleamstep-rush",
+            "sourceRevision": "0"
+          }
+        }
+      },
+      {
+        "at": 459760000,
+        "kind": "action",
+        "receipt": {
+          "domain": "gather",
+          "operation": "base-voxel",
+          "inventory": [
+            [
+              "artifice:material:plant-fiber",
+              {
+                "count": 2
+              }
+            ]
+          ],
+          "equipment": [],
+          "outcome": {
+            "after": 0,
+            "before": 421,
+            "cell": [
+              274,
+              166,
+              493
+            ]
+          },
+          "provenance": {
+            "actor": "civ-builder",
+            "attempt": "gleamstep-rush:274:166:493:1",
+            "claim": "gleamstep-rush:274:166:493:1",
+            "ledger": "gi2:frontier-gathering",
+            "revision": 4,
+            "source": "harvest:foraging:gleamstep-rush",
+            "sourceRevision": "1"
+          }
+        }
+      },
+      {
+        "at": 467880000,
+        "kind": "action",
+        "receipt": {
+          "domain": "gather",
+          "operation": "base-voxel",
+          "inventory": [
+            [
+              "artifice:material:plant-fiber",
+              {
+                "count": 3
+              }
+            ]
+          ],
+          "equipment": [],
+          "outcome": {
+            "after": 0,
+            "before": 421,
+            "cell": [
+              275,
+              167,
+              523
+            ]
+          },
+          "provenance": {
+            "actor": "civ-builder",
+            "attempt": "gleamstep-rush:275:167:523:1",
+            "claim": "gleamstep-rush:275:167:523:1",
+            "ledger": "gi2:frontier-gathering",
+            "revision": 5,
+            "source": "harvest:foraging:gleamstep-rush",
+            "sourceRevision": "2"
+          }
+        }
+      }
+    ],
+    "gatheringRecording": [
+      {
+        "at": 178050000,
+        "kind": "action",
+        "receipt": {
+          "domain": "gather",
+          "operation": "frontier-yield",
+          "inventory": [
+            [
+              "artifice:material:frontier-molted-kite-quill",
+              {
+                "count": 1
+              }
+            ]
+          ],
+          "equipment": [],
+          "outcome": {
+            "itemId": "artifice:material:frontier-molted-kite-quill",
+            "kind": "harvest-collected",
+            "origin": [
+              272.5,
+              145,
+              257.5
+            ],
+            "quantity": 1,
+            "readyAt": 2338050
+          },
+          "provenance": {
+            "actor": "civ-builder",
+            "attempt": "kite-molt:272.5:145:257.5:1",
+            "claim": "kite-molt:272.5:145:257.5:1",
+            "ledger": "gi2:frontier-gathering",
+            "revision": 1,
+            "source": "harvest:foraging:windcut-kite-molt",
+            "sourceRevision": "0"
+          }
+        }
+      },
+      {
+        "at": 178760000,
+        "kind": "action",
+        "receipt": {
+          "domain": "gather",
+          "operation": "frontier-yield",
+          "inventory": [
+            [
+              "artifice:material:frontier-molted-kite-quill",
+              {
+                "count": 2
+              }
+            ]
+          ],
+          "equipment": [],
+          "outcome": {
+            "itemId": "artifice:material:frontier-molted-kite-quill",
+            "kind": "harvest-collected",
+            "origin": [
+              272.5,
+              145,
+              255.5
+            ],
+            "quantity": 1,
+            "readyAt": 2338760
+          },
+          "provenance": {
+            "actor": "civ-builder",
+            "attempt": "kite-molt:272.5:145:255.5:1",
+            "claim": "kite-molt:272.5:145:255.5:1",
+            "ledger": "gi2:frontier-gathering",
+            "revision": 2,
+            "source": "harvest:foraging:windcut-kite-molt",
+            "sourceRevision": "0"
+          }
+        }
+      },
+      {
+        "at": 450800000,
+        "kind": "action",
+        "receipt": {
+          "domain": "gather",
+          "operation": "base-voxel",
+          "inventory": [
+            [
+              "artifice:material:plant-fiber",
+              {
+                "count": 1
+              }
+            ]
+          ],
+          "equipment": [],
+          "outcome": {
+            "after": 0,
+            "before": 421,
+            "cell": [
+              277,
+              166,
+              522
+            ]
+          },
+          "provenance": {
+            "actor": "civ-builder",
+            "attempt": "gleamstep-rush:277:166:522:1",
+            "claim": "gleamstep-rush:277:166:522:1",
+            "ledger": "gi2:frontier-gathering",
+            "revision": 3,
+            "source": "harvest:foraging:gleamstep-rush",
+            "sourceRevision": "0"
+          }
+        }
+      },
+      {
+        "at": 459760000,
+        "kind": "action",
+        "receipt": {
+          "domain": "gather",
+          "operation": "base-voxel",
+          "inventory": [
+            [
+              "artifice:material:plant-fiber",
+              {
+                "count": 2
+              }
+            ]
+          ],
+          "equipment": [],
+          "outcome": {
+            "after": 0,
+            "before": 421,
+            "cell": [
+              274,
+              166,
+              493
+            ]
+          },
+          "provenance": {
+            "actor": "civ-builder",
+            "attempt": "gleamstep-rush:274:166:493:1",
+            "claim": "gleamstep-rush:274:166:493:1",
+            "ledger": "gi2:frontier-gathering",
+            "revision": 4,
+            "source": "harvest:foraging:gleamstep-rush",
+            "sourceRevision": "1"
+          }
+        }
+      },
+      {
+        "at": 467880000,
+        "kind": "action",
+        "receipt": {
+          "domain": "gather",
+          "operation": "base-voxel",
+          "inventory": [
+            [
+              "artifice:material:plant-fiber",
+              {
+                "count": 3
+              }
+            ]
+          ],
+          "equipment": [],
+          "outcome": {
+            "after": 0,
+            "before": 421,
+            "cell": [
+              275,
+              167,
+              523
+            ]
+          },
+          "provenance": {
+            "actor": "civ-builder",
+            "attempt": "gleamstep-rush:275:167:523:1",
+            "claim": "gleamstep-rush:275:167:523:1",
+            "ledger": "gi2:frontier-gathering",
+            "revision": 5,
+            "source": "harvest:foraging:gleamstep-rush",
+            "sourceRevision": "2"
+          }
+        }
+      },
+      {
+        "at": 468040000,
+        "kind": "action",
+        "receipt": {
+          "domain": "craft",
+          "operation": "frontier-handcraft",
+          "inventory": [
+            [
+              "artifice:material:plant-fiber",
+              null
+            ],
+            [
+              "artifice:material:cordage",
+              {
+                "count": 1
+              }
+            ]
+          ],
+          "equipment": [],
+          "outcome": {
+            "ingredients": [
+              {
+                "itemId": "artifice:material:plant-fiber",
+                "quantity": 3
+              }
+            ],
+            "inventoryRevision": 6,
+            "kind": "private-handcraft",
+            "outputs": [
+              {
+                "itemId": "artifice:material:cordage",
+                "quantity": 1
+              }
+            ],
+            "recipeId": "artifice:recipe:cordage"
+          },
+          "provenance": {
+            "actor": "civ-builder",
+            "attempt": "2e86c653-fcc2-4744-b3ea-84c598858b9f",
+            "claim": "craft:2e86c653-fcc2-4744-b3ea-84c598858b9f",
+            "ledger": "gi2:frontier-gathering",
+            "revision": 6,
+            "source": "artifice:recipe:cordage",
+            "sourceRevision": "5"
+          }
+        }
+      }
+    ],
+    "gathering": [
+      {
+        "source": "harvest:foraging:windcut-kite-molt",
+        "claim": "kite-molt:272.5:145:257.5:1",
+        "revision": 1,
+        "outcome": {
+          "kind": "harvest-collected",
+          "origin": [
+            272.5,
+            145,
+            257.5
+          ],
+          "itemId": "artifice:material:frontier-molted-kite-quill",
+          "quantity": 1,
+          "readyAt": 2338050
+        },
+        "request": {
+          "actorId": "civ-builder",
+          "source": "harvest:foraging:windcut-kite-molt",
+          "attemptId": "kite-molt:272.5:145:257.5:1",
+          "sourceRevision": "0",
+          "expectedRevision": 0,
+          "evidence": "{\"origin\":[272.5,145,257.5],\"bird\":\"mob-kzq-3\",\"landedAt\":892600,\"takenAt\":898050}"
+        }
+      },
+      {
+        "source": "harvest:foraging:windcut-kite-molt",
+        "claim": "kite-molt:272.5:145:255.5:1",
+        "revision": 2,
+        "outcome": {
+          "kind": "harvest-collected",
+          "origin": [
+            272.5,
+            145,
+            255.5
+          ],
+          "itemId": "artifice:material:frontier-molted-kite-quill",
+          "quantity": 1,
+          "readyAt": 2338760
+        },
+        "request": {
+          "actorId": "civ-builder",
+          "source": "harvest:foraging:windcut-kite-molt",
+          "attemptId": "kite-molt:272.5:145:255.5:1",
+          "sourceRevision": "0",
+          "expectedRevision": 1,
+          "evidence": "{\"origin\":[272.5,145,255.5],\"bird\":\"mob-kzq-2\",\"landedAt\":896770,\"takenAt\":898760}"
+        }
+      },
+      {
+        "source": "harvest:foraging:gleamstep-rush",
+        "claim": "gleamstep-rush:277:166:522:1",
+        "revision": 3,
+        "outcome": {
+          "kind": "harvest-collected",
+          "cell": [
+            277,
+            166,
+            522
+          ],
+          "itemId": "artifice:material:plant-fiber",
+          "quantity": 1,
+          "readyAt": 2610800
+        },
+        "request": {
+          "actorId": "civ-builder",
+          "source": "harvest:foraging:gleamstep-rush",
+          "attemptId": "gleamstep-rush:277:166:522:1",
+          "sourceRevision": "0",
+          "expectedRevision": 2,
+          "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"actor\":\"civ-builder\",\"attempt\":\"gleamstep-rush:277:166:522:1\",\"source\":\"harvest:foraging:gleamstep-rush\",\"kind\":\"foraging\",\"cell\":[277,166,522],\"expectedRevision\":0,\"outcome\":\"harvest-request\"},\"time\":1170800}"
+        }
+      },
+      {
+        "source": "harvest:foraging:gleamstep-rush",
+        "claim": "gleamstep-rush:274:166:493:1",
+        "revision": 4,
+        "outcome": {
+          "kind": "harvest-collected",
+          "cell": [
+            274,
+            166,
+            493
+          ],
+          "itemId": "artifice:material:plant-fiber",
+          "quantity": 1,
+          "readyAt": 2619760
+        },
+        "request": {
+          "actorId": "civ-builder",
+          "source": "harvest:foraging:gleamstep-rush",
+          "attemptId": "gleamstep-rush:274:166:493:1",
+          "sourceRevision": "1",
+          "expectedRevision": 3,
+          "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"actor\":\"civ-builder\",\"attempt\":\"gleamstep-rush:274:166:493:1\",\"source\":\"harvest:foraging:gleamstep-rush\",\"kind\":\"foraging\",\"cell\":[274,166,493],\"expectedRevision\":1,\"outcome\":\"harvest-request\"},\"time\":1179760}"
+        }
+      },
+      {
+        "source": "harvest:foraging:gleamstep-rush",
+        "claim": "gleamstep-rush:275:167:523:1",
+        "revision": 5,
+        "outcome": {
+          "kind": "harvest-collected",
+          "cell": [
+            275,
+            167,
+            523
+          ],
+          "itemId": "artifice:material:plant-fiber",
+          "quantity": 1,
+          "readyAt": 2627880
+        },
+        "request": {
+          "actorId": "civ-builder",
+          "source": "harvest:foraging:gleamstep-rush",
+          "attemptId": "gleamstep-rush:275:167:523:1",
+          "sourceRevision": "2",
+          "expectedRevision": 4,
+          "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"actor\":\"civ-builder\",\"attempt\":\"gleamstep-rush:275:167:523:1\",\"source\":\"harvest:foraging:gleamstep-rush\",\"kind\":\"foraging\",\"cell\":[275,167,523],\"expectedRevision\":2,\"outcome\":\"harvest-request\"},\"time\":1187880}"
+        }
+      },
+      {
+        "source": "artifice:recipe:cordage",
+        "claim": "craft:2e86c653-fcc2-4744-b3ea-84c598858b9f",
+        "revision": 6,
+        "outcome": {
+          "kind": "private-handcraft",
+          "recipeId": "artifice:recipe:cordage",
+          "ingredients": [
+            {
+              "itemId": "artifice:material:plant-fiber",
+              "quantity": 3
+            }
+          ],
+          "outputs": [
+            {
+              "itemId": "artifice:material:cordage",
+              "quantity": 1
+            }
+          ],
+          "inventoryRevision": 6
+        },
+        "request": {
+          "actorId": "civ-builder",
+          "source": "artifice:recipe:cordage",
+          "attemptId": "2e86c653-fcc2-4744-b3ea-84c598858b9f",
+          "expectedRevision": 5,
+          "sourceRevision": "5",
+          "evidence": "{\"elapsedTicks\":6,\"worldRevision\":3,\"pose\":[275.50000000000006,166.9999903527833,522.4056753275153]}"
+        }
+      }
+    ],
+    "quests": {
+      "discovery:quest:frontier-survey-first-ascent": {
+        "completionClaim": "discovery:quest:frontier-survey-first-ascent:complete",
+        "stage": 1,
+        "status": "completed"
+      },
+      "discovery:quest:frontier-survey-hollow-record": {
+        "completionClaim": "discovery:quest:frontier-survey-hollow-record:complete",
+        "stage": 1,
+        "status": "completed"
+      },
+      "discovery:quest:frontier-survey-return-route": {
+        "completionClaim": "discovery:quest:frontier-survey-return-route:complete",
+        "stage": 1,
+        "status": "completed"
+      },
+      "discovery:quest:frontier-survey-crew-cordage": {
+        "completionClaim": "discovery:quest:frontier-survey-crew-cordage:complete",
+        "stage": 1,
+        "status": "completed"
+      }
+    },
+    "inventory": {
+      "artifice:material:frontier-molted-kite-quill": {
+        "count": 2
+      },
+      "artifice:material:cordage": {
+        "count": 1
+      }
+    },
+    "equipment": {},
+    "journal": {
+      "discovery:quest:frontier-survey-first-ascent": [
+        {
+          "source": "adventure:quest:accept",
+          "claim": "discovery:quest:frontier-survey-first-ascent",
+          "revision": 1,
+          "outcome": {
+            "quest": "discovery:quest:frontier-survey-first-ascent"
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "adventure:quest:accept",
+            "sourceRevision": "1",
+            "attemptId": "discovery:quest:frontier-survey-first-ascent",
+            "expectedRevision": 0,
+            "evidence": "{\"quest\":\"discovery:quest:frontier-survey-first-ascent\"}"
+          }
+        },
+        {
+          "source": "frontier-site-visited",
+          "claim": "windcut-updraft",
+          "revision": 2,
+          "outcome": {
+            "id": "windcut-updraft",
+            "point": [
+              272,
+              8,
+              251
+            ]
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "frontier-site-visited",
+            "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:windcut-updraft",
+            "attemptId": "windcut-updraft",
+            "expectedRevision": 1,
+            "evidence": "{\"id\":\"windcut-updraft\",\"point\":[272,8,251]}"
+          }
+        },
+        {
+          "source": "frontier-site-visited",
+          "claim": "windcut-gate",
+          "revision": 3,
+          "outcome": {
+            "id": "windcut-gate",
+            "point": [
+              272,
+              145,
+              272
+            ]
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "frontier-site-visited",
+            "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:windcut-gate",
+            "attemptId": "windcut-gate",
+            "expectedRevision": 2,
+            "evidence": "{\"id\":\"windcut-gate\",\"point\":[272,145,272]}"
+          }
+        },
+        {
+          "source": "adventure:quest:complete",
+          "claim": "discovery:quest:frontier-survey-first-ascent:complete",
+          "revision": 4,
+          "outcome": {
+            "questId": "discovery:quest:frontier-survey-first-ascent",
+            "definitionVersion": 1,
+            "attempt": 1,
+            "scope": {
+              "worldId": "world:27206",
+              "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+              "generation": "adventure:windcut-first-ascent",
+              "actorId": "player:veilreach"
+            },
+            "objectiveCounts": {
+              "discovery:objective:frontier-survey-windcut-launch": 1,
+              "discovery:objective:frontier-survey-windcut-sill": 1
+            }
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "adventure:quest:complete",
+            "sourceRevision": "1",
+            "attemptId": "discovery:quest:frontier-survey-first-ascent:complete",
+            "expectedRevision": 3,
+            "evidence": "{\"questId\":\"discovery:quest:frontier-survey-first-ascent\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"generation\":\"adventure:windcut-first-ascent\",\"actorId\":\"player:veilreach\"},\"objectiveCounts\":{\"discovery:objective:frontier-survey-windcut-launch\":1,\"discovery:objective:frontier-survey-windcut-sill\":1}}"
+          }
+        }
+      ],
+      "discovery:quest:frontier-survey-hollow-record": [
+        {
+          "source": "adventure:quest:accept",
+          "claim": "discovery:quest:frontier-survey-hollow-record",
+          "revision": 1,
+          "outcome": {
+            "quest": "discovery:quest:frontier-survey-hollow-record"
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "adventure:quest:accept",
+            "sourceRevision": "1",
+            "attemptId": "discovery:quest:frontier-survey-hollow-record",
+            "expectedRevision": 0,
+            "evidence": "{\"quest\":\"discovery:quest:frontier-survey-hollow-record\"}"
+          }
+        },
+        {
+          "source": "frontier-site-visited",
+          "claim": "windcut-hollow",
+          "revision": 2,
+          "outcome": {
+            "id": "windcut-hollow",
+            "point": [
+              287,
+              145,
+              272
+            ]
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "frontier-site-visited",
+            "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:windcut-hollow",
+            "attemptId": "windcut-hollow",
+            "expectedRevision": 1,
+            "evidence": "{\"id\":\"windcut-hollow\",\"point\":[287,145,272]}"
+          }
+        },
+        {
+          "source": "frontier-plant-examined",
+          "claim": "veilreach:flora:hollow-lanterncap",
+          "revision": 3,
+          "outcome": {
+            "id": "veilreach:flora:hollow-lanterncap",
+            "point": [
+              290,
+              145,
+              275
+            ]
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "frontier-plant-examined",
+            "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:veilreach:flora:hollow-lanterncap",
+            "attemptId": "veilreach:flora:hollow-lanterncap",
+            "expectedRevision": 2,
+            "evidence": "{\"id\":\"veilreach:flora:hollow-lanterncap\",\"point\":[290,145,275]}"
+          }
+        },
+        {
+          "source": "adventure:quest:complete",
+          "claim": "discovery:quest:frontier-survey-hollow-record:complete",
+          "revision": 4,
+          "outcome": {
+            "questId": "discovery:quest:frontier-survey-hollow-record",
+            "definitionVersion": 1,
+            "attempt": 1,
+            "scope": {
+              "worldId": "world:27206",
+              "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+              "generation": "adventure:windcut-under-crown",
+              "actorId": "player:veilreach"
+            },
+            "objectiveCounts": {
+              "discovery:objective:frontier-survey-hollow-chamber": 1,
+              "discovery:objective:frontier-survey-hollow-cap": 1
+            }
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "adventure:quest:complete",
+            "sourceRevision": "1",
+            "attemptId": "discovery:quest:frontier-survey-hollow-record:complete",
+            "expectedRevision": 3,
+            "evidence": "{\"questId\":\"discovery:quest:frontier-survey-hollow-record\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"generation\":\"adventure:windcut-under-crown\",\"actorId\":\"player:veilreach\"},\"objectiveCounts\":{\"discovery:objective:frontier-survey-hollow-chamber\":1,\"discovery:objective:frontier-survey-hollow-cap\":1}}"
+          }
+        }
+      ],
+      "discovery:quest:frontier-survey-return-route": [
+        {
+          "source": "adventure:quest:accept",
+          "claim": "discovery:quest:frontier-survey-return-route",
+          "revision": 1,
+          "outcome": {
+            "quest": "discovery:quest:frontier-survey-return-route"
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "adventure:quest:accept",
+            "sourceRevision": "1",
+            "attemptId": "discovery:quest:frontier-survey-return-route",
+            "expectedRevision": 0,
+            "evidence": "{\"quest\":\"discovery:quest:frontier-survey-return-route\"}"
+          }
+        },
+        {
+          "source": "frontier-crossing-completed",
+          "claim": "gleamstep-north-to-south",
+          "revision": 2,
+          "outcome": {
+            "id": "gleamstep-north-to-south",
+            "from": [
+              282,
+              9,
+              486
+            ],
+            "to": [
+              282,
+              9,
+              531
+            ]
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "frontier-crossing-completed",
+            "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:gleamstep-north-to-south",
+            "attemptId": "gleamstep-north-to-south",
+            "expectedRevision": 1,
+            "evidence": "{\"id\":\"gleamstep-north-to-south\",\"from\":[282,9,486],\"to\":[282,9,531]}"
+          }
+        },
+        {
+          "source": "frontier-crossing-completed",
+          "claim": "gleamstep-south-to-north",
+          "revision": 3,
+          "outcome": {
+            "id": "gleamstep-south-to-north",
+            "from": [
+              282,
+              9,
+              531
+            ],
+            "to": [
+              282,
+              9,
+              486
+            ]
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "frontier-crossing-completed",
+            "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:gleamstep-south-to-north",
+            "attemptId": "gleamstep-south-to-north",
+            "expectedRevision": 2,
+            "evidence": "{\"id\":\"gleamstep-south-to-north\",\"from\":[282,9,531],\"to\":[282,9,486]}"
+          }
+        },
+        {
+          "source": "adventure:quest:complete",
+          "claim": "discovery:quest:frontier-survey-return-route:complete",
+          "revision": 4,
+          "outcome": {
+            "questId": "discovery:quest:frontier-survey-return-route",
+            "definitionVersion": 1,
+            "attempt": 1,
+            "scope": {
+              "worldId": "world:27206",
+              "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+              "generation": "adventure:gleamstep-return-route",
+              "actorId": "player:veilreach"
+            },
+            "objectiveCounts": {
+              "discovery:objective:frontier-survey-north-to-south": 1,
+              "discovery:objective:frontier-survey-south-to-north": 1
+            }
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "adventure:quest:complete",
+            "sourceRevision": "1",
+            "attemptId": "discovery:quest:frontier-survey-return-route:complete",
+            "expectedRevision": 3,
+            "evidence": "{\"questId\":\"discovery:quest:frontier-survey-return-route\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"generation\":\"adventure:gleamstep-return-route\",\"actorId\":\"player:veilreach\"},\"objectiveCounts\":{\"discovery:objective:frontier-survey-north-to-south\":1,\"discovery:objective:frontier-survey-south-to-north\":1}}"
+          }
+        }
+      ],
+      "discovery:quest:frontier-survey-crew-cordage": [
+        {
+          "source": "adventure:quest:accept",
+          "claim": "discovery:quest:frontier-survey-crew-cordage",
+          "revision": 1,
+          "outcome": {
+            "quest": "discovery:quest:frontier-survey-crew-cordage",
+            "before": 2
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "adventure:quest:accept",
+            "attemptId": "discovery:quest:frontier-survey-crew-cordage",
+            "sourceRevision": "2",
+            "expectedRevision": 0,
+            "evidence": "{\"quest\":\"discovery:quest:frontier-survey-crew-cordage\",\"before\":2}"
+          }
+        },
+        {
+          "source": "gathering-harvested",
+          "claim": "gleamstep-rush:277:166:522:1",
+          "revision": 2,
+          "outcome": {
+            "revision": 3,
+            "claim": "gleamstep-rush:277:166:522:1",
+            "kind": "gathering-harvested",
+            "sourceRef": "harvest:foraging:gleamstep-rush"
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "gathering-harvested",
+            "attemptId": "gleamstep-rush:277:166:522:1",
+            "sourceRevision": "3",
+            "expectedRevision": 1,
+            "evidence": "{\"revision\":3,\"claim\":\"gleamstep-rush:277:166:522:1\",\"kind\":\"gathering-harvested\",\"sourceRef\":\"harvest:foraging:gleamstep-rush\"}"
+          }
+        },
+        {
+          "source": "gathering-harvested",
+          "claim": "gleamstep-rush:274:166:493:1",
+          "revision": 3,
+          "outcome": {
+            "revision": 4,
+            "claim": "gleamstep-rush:274:166:493:1",
+            "kind": "gathering-harvested",
+            "sourceRef": "harvest:foraging:gleamstep-rush"
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "gathering-harvested",
+            "attemptId": "gleamstep-rush:274:166:493:1",
+            "sourceRevision": "4",
+            "expectedRevision": 2,
+            "evidence": "{\"revision\":4,\"claim\":\"gleamstep-rush:274:166:493:1\",\"kind\":\"gathering-harvested\",\"sourceRef\":\"harvest:foraging:gleamstep-rush\"}"
+          }
+        },
+        {
+          "source": "gathering-harvested",
+          "claim": "gleamstep-rush:275:167:523:1",
+          "revision": 4,
+          "outcome": {
+            "revision": 5,
+            "claim": "gleamstep-rush:275:167:523:1",
+            "kind": "gathering-harvested",
+            "sourceRef": "harvest:foraging:gleamstep-rush"
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "gathering-harvested",
+            "attemptId": "gleamstep-rush:275:167:523:1",
+            "sourceRevision": "5",
+            "expectedRevision": 3,
+            "evidence": "{\"revision\":5,\"claim\":\"gleamstep-rush:275:167:523:1\",\"kind\":\"gathering-harvested\",\"sourceRef\":\"harvest:foraging:gleamstep-rush\"}"
+          }
+        },
+        {
+          "source": "artifice-crafted",
+          "claim": "craft:2e86c653-fcc2-4744-b3ea-84c598858b9f",
+          "revision": 5,
+          "outcome": {
+            "revision": 6,
+            "claim": "craft:2e86c653-fcc2-4744-b3ea-84c598858b9f",
+            "kind": "artifice-crafted",
+            "sourceRef": "artifice:recipe:cordage"
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "artifice-crafted",
+            "attemptId": "craft:2e86c653-fcc2-4744-b3ea-84c598858b9f",
+            "sourceRevision": "6",
+            "expectedRevision": 4,
+            "evidence": "{\"revision\":6,\"claim\":\"craft:2e86c653-fcc2-4744-b3ea-84c598858b9f\",\"kind\":\"artifice-crafted\",\"sourceRef\":\"artifice:recipe:cordage\"}"
+          }
+        },
+        {
+          "source": "adventure:quest:complete",
+          "claim": "discovery:quest:frontier-survey-crew-cordage:complete",
+          "revision": 6,
+          "outcome": {
+            "questId": "discovery:quest:frontier-survey-crew-cordage",
+            "definitionVersion": 1,
+            "attempt": 1,
+            "scope": {
+              "worldId": "world:27206",
+              "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+              "generation": "adventure:gleamstep-crew-cordage",
+              "actorId": "player:veilreach"
+            },
+            "objectiveCounts": {
+              "discovery:objective:frontier-survey-cut-rush": 3,
+              "discovery:objective:frontier-survey-craft-line": 1
+            }
+          },
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "adventure:quest:complete",
+            "attemptId": "discovery:quest:frontier-survey-crew-cordage:complete",
+            "sourceRevision": "6",
+            "expectedRevision": 5,
+            "evidence": "{\"questId\":\"discovery:quest:frontier-survey-crew-cordage\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"generation\":\"adventure:gleamstep-crew-cordage\",\"actorId\":\"player:veilreach\"},\"objectiveCounts\":{\"discovery:objective:frontier-survey-cut-rush\":3,\"discovery:objective:frontier-survey-craft-line\":1}}"
+          }
+        }
+      ]
+    },
+    "schema1": [
+      [
+        "mythwrought-v002-world-179",
+        "{\"schema\":1,\"seed\":179,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-180",
+        "{\"schema\":1,\"seed\":180,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world--743",
+        "{\"schema\":1,\"seed\":-743,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-19",
+        "{\"schema\":1,\"seed\":19,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world--88",
+        "{\"schema\":1,\"seed\":-88,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-27051",
+        "{\"schema\":1,\"seed\":27051,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-27193",
+        "{\"schema\":1,\"seed\":27193,\"edits\":[]}"
+      ]
+    ]
+  },
+  "coldPose": {
+    "x": 275.50000000000006,
+    "z": 522.4056753275153,
+    "feet": 166.9999903527833,
+    "yaw": -0.07502395638416538,
+    "seed": 27206,
+    "creative": false,
+    "onGround": true
+  },
+  "elapsedMs": 23672.6956
+}

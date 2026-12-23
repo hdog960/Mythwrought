@@ -1,0 +1,142 @@
+{
+  "mode": "reopen-real-loader",
+  "origin": "http://127.0.0.1:47819/",
+  "scope": {
+    "site": "civ:surface-v1:-1794757414:1:-2",
+    "seed": -1794757414,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "stageSha256": "037eac7ff980aa4437615a8d8c3437bb9cb9b5d46b4d2e94932b24d77f1eae08",
+  "checks": {
+    "originClosed": "ECONNREFUSED",
+    "fromServiceWorker": true,
+    "profile": {
+      "kind": "mythwrought-generation-profile",
+      "version": 1,
+      "generator": "mythwrought-world-ascension-v120",
+      "seed": -1794757414
+    },
+    "stockLoader": {
+      "id": "r1:tavern:temperate:small:001",
+      "sourceVersion": "3dede30aa91d99bc3993e422243b5e17102507101a2a8d4dcaa5580e51341bba",
+      "biome": "temperate",
+      "classes": [
+        "village"
+      ],
+      "normalizedContractSha256": "b5804c92829de45c2d00728ece73655938f814286615cb1db37ed11c59f6c9d0",
+      "normalization": {
+        "indexSha256": "852b711ee9004433701c9fdaef84e0fb9b3a5e98e16c634eb63f58ff7b3a08fd",
+        "approvalSha256": "d9b380c151d2ac2eebffca3080e746a04799c9bb1f244d0efc6cdeec50f5faca",
+        "sourceSha256": "3dede30aa91d99bc3993e422243b5e17102507101a2a8d4dcaa5580e51341bba",
+        "sourceAsset": "/assets/civilization/ordinary-desert-production/services/3dede30aa91d99bc3993e422243b5e17102507101a2a8d4dcaa5580e51341bba.json.gz"
+      },
+      "population": 148,
+      "fixtureOverlayEntries": 9,
+      "fixtures": [
+        {
+          "index": 558,
+          "asset": "pack5:086",
+          "variant": "ledger-service",
+          "local": [
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "index": 561,
+          "asset": "pack5:090",
+          "variant": "ashstone-bake-oven",
+          "local": [
+            7,
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "initialPose": {
+      "x": 0.5,
+      "z": 0.5,
+      "feet": 7,
+      "yaw": 3.141592653589793,
+      "seed": -1794757414,
+      "creative": false,
+      "onGround": true
+    },
+    "settlement": {
+      "site": {
+        "site": "civ:surface-v1:-1794757414:1:-2",
+        "seed": -1794757414,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Cloverstead",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:-1794757414:1:-2:r1:house:temperate:medium:011:bedroom-east",
+        "civ:surface-v1:-1794757414:1:-2:r1:house:temperate:medium:011:bedroom-west",
+        "civ:surface-v1:-1794757414:1:-2:r1:house:temperate:medium:011:bedroom-south",
+        "civ:surface-v1:-1794757414:1:-2:r1:house:temperate:medium:016:west-bedroom",
+        "civ:surface-v1:-1794757414:1:-2:r1:house:temperate:medium:016:east-bedroom",
+        "civ:surface-v1:-1794757414:1:-2:r1:house:temperate:medium:018:west-bedroom",
+        "civ:surface-v1:-1794757414:1:-2:r1:house:temperate:medium:018:middle-bedroom",
+        "civ:surface-v1:-1794757414:1:-2:r1:house:temperate:medium:018:east-bedroom",
+        "civ:surface-v1:-1794757414:1:-2:wheatfield:barn-worker",
+        "civ:surface-v1:-1794757414:1:-2:spinnerbrook:innkeeper",
+        "civ:surface-v1:-1794757414:1:-2:thistle-and-tankard:publican"
+      ],
+      "tradeAvailable": false
+    },
+    "receipts": [
+      "78690632a73797fef521622f9b900be74b549dc62f6fd8ecbfd1c5abfb845b0e",
+      "f62c2e96ab114c24b5910bc922fcaa1776a6af922bdc8b180a80a9802672a6f8",
+      1,
+      2
+    ],
+    "landmarkBeforeApproach": {
+      "id": "civ_1_-2_thistle-and-tankard",
+      "kind": "institution",
+      "x": 1117.5,
+      "y": 11,
+      "z": -1253.5,
+      "label": "Thistle and Tankard"
+    },
+    "live": {
+      "id": "civ:surface-v1:-1794757414:1:-2:thistle-and-tankard:publican",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-tavern-counter",
+      "restored": true
+    },
+    "grounded": {
+      "x": 1117.5,
+      "z": -1253.5,
+      "feet": 11.01,
+      "yaw": 3.141592653589793,
+      "seed": -1794757414,
+      "creative": false,
+      "onGround": true
+    },
+    "staffed": {
+      "id": "civ:surface-v1:-1794757414:1:-2:thistle-and-tankard:publican",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-tavern-counter",
+      "restored": true,
+      "actor": {
+        "id": "mob-15ck6ai-7",
+        "position": [
+          1115.615748229025,
+          11,
+          -1253.4999169000832
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    }
+  },
+  "errors": [],
+  "sealSha256": "f632daf1f252c3a8322b7dd03fdc965f6d8799d96d3eb0f934a147679b7d1a01",
+  "shellSha256": "0312c8fa230198214fb82606c855e6518f270085d7063bac74054bed820f9612"
+}

@@ -1,0 +1,45 @@
+{
+  "status": "pending-canonical-review",
+  "sourceBase": "d919fd0f134018180f8dcdb1a4fafe61bc3a93cb",
+  "productionQualified": false,
+  "prior": {
+    "build": "20261214-v124407",
+    "release": "20261214-sunbreak-private-catalog-rc1",
+    "manifestSha256": "69a73b6ea924f2199ebf4869469f4dea0bbad044e61f98a9e106bdb31815329c",
+    "missingImportedDependency": "./src/civilization/original-screeledge-bath.mjs",
+    "stockStopped": true,
+    "separateColdCatalogStarted": false,
+    "rawPartialSha256": "9602943ca6d57c927d280e0c4fefa01ca4eaa81419842ccecdbf303365e5c6d2"
+  },
+  "corrected": {
+    "status": "pending-canonical-review",
+    "release": "20261214-sunbreak-private-catalog-rc2",
+    "stage": "20261214-v124408",
+    "manifestSha256": "36fb1ab96ded9d2b2ec1e4b521df164c12752e594058d5d3198dcaa1f0fd2735",
+    "added": [
+      "./src/civilization/original-screeledge-bath.mjs"
+    ],
+    "removed": [],
+    "changed": [
+      "./",
+      "./index.html",
+      "./src/app-update.mjs",
+      "./sw-m5.js",
+      "./sw-nonblock-stage.js"
+    ],
+    "originalVersions": 3030,
+    "privateQualifiedVersions": 192,
+    "geometryReads": [
+      "assets/civilization/ordinary-desert-production/services/e044287890473f66c6ff745a61108b8da08580d52c7a42ec5708087341f7d9e6.json.gz"
+    ],
+    "sourceVersion": "e044287890473f66c6ff745a61108b8da08580d52c7a42ec5708087341f7d9e6",
+    "exactReceivingVariant": true,
+    "productionQualified": false,
+    "installedQualified": false,
+    "assets": 1483,
+    "recoverySha256": "f1ea144911b388a066c5cbcbf28b8fa334c580fced1ddcec2a45266c37f7e776",
+    "recoveryModuleSha256": "c0b96849cb236f01f3a6ae5ecee7ec30373b67f949be6d48502f8caa5441c63d",
+    "pendingDecisionSha256": "4ed6fe22737467c7711dd6d837782f2fdbefde6ff0eb91705b29a91b1bf9989d",
+    "capacitySha256": "107bf337170ef4b128754b2f2e1c4d87dee773950345152e1fb760b685cff7fe"
+  }
+}

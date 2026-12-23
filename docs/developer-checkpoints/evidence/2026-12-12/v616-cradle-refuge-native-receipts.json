@@ -1,0 +1,290 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v90-cradle-refuge",
+  "kind": "dial-alignment",
+  "item": "veilreach:artifact:cradle-runnel-plummet",
+  "doorStand": [
+    544,
+    133,
+    632
+  ],
+  "locked": true,
+  "unloaded": true,
+  "physicallyOpen": true,
+  "duplicate": true,
+  "restored": true,
+  "withdrawn": true,
+  "projected": 18,
+  "rune": [
+    {
+      "kind": "dungeon-puzzle-progress",
+      "station": "station-0",
+      "progress": {
+        "id": "puzzle:runnel-register",
+        "step": 0,
+        "dials": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "solved": false,
+        "revision": 1
+      }
+    },
+    {
+      "kind": "dungeon-puzzle-progress",
+      "station": "station-0",
+      "progress": {
+        "id": "puzzle:runnel-register",
+        "step": 0,
+        "dials": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "solved": false,
+        "revision": 2
+      }
+    },
+    {
+      "kind": "dungeon-puzzle-progress",
+      "station": "station-0",
+      "progress": {
+        "id": "puzzle:runnel-register",
+        "step": 0,
+        "dials": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "solved": false,
+        "revision": 3
+      }
+    },
+    {
+      "kind": "dungeon-puzzle-progress",
+      "station": "station-1",
+      "progress": {
+        "id": "puzzle:runnel-register",
+        "step": 0,
+        "dials": [
+          3,
+          1,
+          0,
+          0
+        ],
+        "solved": false,
+        "revision": 4
+      }
+    },
+    {
+      "kind": "dungeon-puzzle-progress",
+      "station": "station-3",
+      "progress": {
+        "id": "puzzle:runnel-register",
+        "step": 0,
+        "dials": [
+          3,
+          1,
+          0,
+          1
+        ],
+        "solved": false,
+        "revision": 5
+      }
+    },
+    {
+      "kind": "dungeon-puzzle-solved",
+      "station": "station-3",
+      "progress": {
+        "id": "puzzle:runnel-register",
+        "step": 0,
+        "dials": [
+          3,
+          1,
+          0,
+          2
+        ],
+        "solved": true,
+        "revision": 6
+      }
+    }
+  ],
+  "opened": {
+    "kind": "dungeon-concealed-door-revealed",
+    "edgeId": "spare-rung-cell",
+    "remove": [
+      [
+        543,
+        133,
+        631
+      ],
+      [
+        543,
+        134,
+        631
+      ],
+      [
+        543,
+        135,
+        631
+      ],
+      [
+        544,
+        133,
+        631
+      ],
+      [
+        544,
+        134,
+        631
+      ],
+      [
+        544,
+        135,
+        631
+      ],
+      [
+        545,
+        133,
+        631
+      ],
+      [
+        545,
+        134,
+        631
+      ],
+      [
+        545,
+        135,
+        631
+      ]
+    ],
+    "layoutDigest": "celestial-frontier-dungeon-cradle-refuge-v1"
+  },
+  "reward": {
+    "kind": "dungeon-reward-taken",
+    "room": "spare-rung-cell",
+    "awards": [
+      {
+        "itemId": "veilreach:artifact:cradle-runnel-plummet",
+        "quantity": 1
+      }
+    ]
+  },
+  "aggregate": {
+    "version": 1,
+    "scope": "[\"world:27206\",\"mythwrought-world-ascension-v90-cradle-refuge\",\"celestial-frontier-dungeon-cradle-refuge-v1\"]",
+    "revision": 8,
+    "state": "{\"progress\":{\"id\":\"puzzle:runnel-register\",\"step\":0,\"dials\":[3,1,0,2],\"solved\":true,\"revision\":6},\"openDoors\":[\"spare-rung-cell\"],\"inventory\":{\"revision\":1,\"stock\":{\"veilreach:artifact:cradle-runnel-plummet\":1},\"capacity\":{\"veilreach:artifact:cradle-runnel-plummet\":1},\"claimed\":[\"veilreach:cradle-refuge:spare-rung-cell\"]}}",
+    "receipts": [
+      {
+        "revision": 1,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "dungeon:puzzle:interact",
+          "sourceRevision": "celestial-frontier-dungeon-cradle-refuge-v1",
+          "attemptId": "puzzle:runnel-register/1",
+          "expectedRevision": 0,
+          "evidence": "{\"station\":\"station-0\",\"body\":[549.5,133,635.5]}"
+        },
+        "claim": "puzzle:runnel-register/1",
+        "outcome": "{\"kind\":\"dungeon-puzzle-progress\",\"station\":\"station-0\",\"progress\":{\"id\":\"puzzle:runnel-register\",\"step\":0,\"dials\":[1,0,0,0],\"solved\":false,\"revision\":1}}"
+      },
+      {
+        "revision": 2,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "dungeon:puzzle:interact",
+          "sourceRevision": "celestial-frontier-dungeon-cradle-refuge-v1",
+          "attemptId": "puzzle:runnel-register/2",
+          "expectedRevision": 1,
+          "evidence": "{\"station\":\"station-0\",\"body\":[549.5,133,635.5]}"
+        },
+        "claim": "puzzle:runnel-register/2",
+        "outcome": "{\"kind\":\"dungeon-puzzle-progress\",\"station\":\"station-0\",\"progress\":{\"id\":\"puzzle:runnel-register\",\"step\":0,\"dials\":[2,0,0,0],\"solved\":false,\"revision\":2}}"
+      },
+      {
+        "revision": 3,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "dungeon:puzzle:interact",
+          "sourceRevision": "celestial-frontier-dungeon-cradle-refuge-v1",
+          "attemptId": "puzzle:runnel-register/3",
+          "expectedRevision": 2,
+          "evidence": "{\"station\":\"station-0\",\"body\":[549.5,133,635.5]}"
+        },
+        "claim": "puzzle:runnel-register/3",
+        "outcome": "{\"kind\":\"dungeon-puzzle-progress\",\"station\":\"station-0\",\"progress\":{\"id\":\"puzzle:runnel-register\",\"step\":0,\"dials\":[3,0,0,0],\"solved\":false,\"revision\":3}}"
+      },
+      {
+        "revision": 4,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "dungeon:puzzle:interact",
+          "sourceRevision": "celestial-frontier-dungeon-cradle-refuge-v1",
+          "attemptId": "puzzle:runnel-register/4",
+          "expectedRevision": 3,
+          "evidence": "{\"station\":\"station-1\",\"body\":[552.5,133,632.5]}"
+        },
+        "claim": "puzzle:runnel-register/4",
+        "outcome": "{\"kind\":\"dungeon-puzzle-progress\",\"station\":\"station-1\",\"progress\":{\"id\":\"puzzle:runnel-register\",\"step\":0,\"dials\":[3,1,0,0],\"solved\":false,\"revision\":4}}"
+      },
+      {
+        "revision": 5,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "dungeon:puzzle:interact",
+          "sourceRevision": "celestial-frontier-dungeon-cradle-refuge-v1",
+          "attemptId": "puzzle:runnel-register/5",
+          "expectedRevision": 4,
+          "evidence": "{\"station\":\"station-3\",\"body\":[552.5,133,638.5]}"
+        },
+        "claim": "puzzle:runnel-register/5",
+        "outcome": "{\"kind\":\"dungeon-puzzle-progress\",\"station\":\"station-3\",\"progress\":{\"id\":\"puzzle:runnel-register\",\"step\":0,\"dials\":[3,1,0,1],\"solved\":false,\"revision\":5}}"
+      },
+      {
+        "revision": 6,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "dungeon:puzzle:interact",
+          "sourceRevision": "celestial-frontier-dungeon-cradle-refuge-v1",
+          "attemptId": "puzzle:runnel-register/6",
+          "expectedRevision": 5,
+          "evidence": "{\"station\":\"station-3\",\"body\":[552.5,133,638.5]}"
+        },
+        "claim": "puzzle:runnel-register/6",
+        "outcome": "{\"kind\":\"dungeon-puzzle-solved\",\"station\":\"station-3\",\"progress\":{\"id\":\"puzzle:runnel-register\",\"step\":0,\"dials\":[3,1,0,2],\"solved\":true,\"revision\":6}}"
+      },
+      {
+        "revision": 7,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "dungeon:concealed-door:reveal",
+          "sourceRevision": "celestial-frontier-dungeon-cradle-refuge-v1",
+          "attemptId": "concealed:spare-rung-cell",
+          "expectedRevision": 6,
+          "evidence": "{\"station\":\"spare-rung-cell\",\"body\":[544.5,133,632.5]}"
+        },
+        "claim": "concealed:spare-rung-cell",
+        "outcome": "{\"kind\":\"dungeon-concealed-door-revealed\",\"edgeId\":\"spare-rung-cell\",\"remove\":[[543,133,631],[543,134,631],[543,135,631],[544,133,631],[544,134,631],[544,135,631],[545,133,631],[545,134,631],[545,135,631]],\"layoutDigest\":\"celestial-frontier-dungeon-cradle-refuge-v1\"}"
+      },
+      {
+        "revision": 8,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "artifice:loot:dungeon-site",
+          "sourceRevision": "celestial-frontier-dungeon-cradle-refuge-v1",
+          "attemptId": "veilreach:cradle-refuge:spare-rung-cell",
+          "expectedRevision": 7,
+          "evidence": "{\"station\":\"spare-rung-cell\",\"body\":[544.5,133,627.5]}"
+        },
+        "claim": "veilreach:cradle-refuge:spare-rung-cell",
+        "outcome": "{\"kind\":\"dungeon-reward-taken\",\"room\":\"spare-rung-cell\",\"awards\":[{\"itemId\":\"veilreach:artifact:cradle-runnel-plummet\",\"quantity\":1}]}"
+      }
+    ]
+  }
+}

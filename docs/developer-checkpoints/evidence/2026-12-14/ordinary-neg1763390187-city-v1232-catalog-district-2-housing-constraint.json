@@ -1,0 +1,159 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:-1763390187:0:-1",
+    "seed": -1763390187,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "district": 2,
+  "center": [
+    510,
+    8,
+    -305
+  ],
+  "catalogCommit": "c8db0d1055841d99f4be495163874af616877f0b",
+  "catalogApprovalsSha256": "c296f3224c260418d6981170d10ce8df0bc785197e6486c5df2c580e2f393067",
+  "outerSurvey": {
+    "command": "node tools/civilization/audit-ordinary-village-cohort.mjs <NEW_JSON> desert 1 0 --production --class=city --count=20 --seed=-1763390187 --region=0,-1 --city-site=2 --city-outer-housing",
+    "evidence": {
+      "file": "ordinary-neg1763390187-city-v1232-catalog-district-2-outer-housing-diagnostic.json.gz",
+      "sha256": "aadc6463b865592c2f2c7dfc1daf386e046db1ca2e36bf10bb6cd398fc2fc18b"
+    },
+    "retainedPlots": 18,
+    "plannedBeds": 27,
+    "nativeMilliseconds": 321560
+  },
+  "isolatedHousing": {
+    "command": "node tools/civilization/audit-original-city-service-terrain.mjs <PINNED_BUILDER> <NEW_JSON> -1763390187 mythwrought-world-ascension-v120 0,-1 --city-site=2 --wide-city-survey --turn=1 --geometry-directory=<APPROVED_HOUSING_PAYLOADS> r1:house:desert:large:014 r1:house:desert:large:018",
+    "geometrySetup": "Copy the two matching .json.gz files from assets/civilization/ordinary-desert-production/housing to the geometry directory. The runner verifies the decompressed bytes against each original source version.",
+    "evidence": {
+      "file": "ordinary-neg1763390187-city-v1232-catalog-district-2-two-house-mounts-native.json.gz",
+      "sha256": "31292a985015e90c82f357da37f89f251176fd4b44b6e83fa13e5c34f6ff0975"
+    },
+    "recoveredGroundedBedRoutes": 6,
+    "archiveReads": 0,
+    "authenticatedTransfers": 2,
+    "saveUnchanged": true,
+    "mounts": [
+      {
+        "canonicalId": "r1:house:desert:large:014",
+        "sourceVersion": "ccf35219cc0a4e18aee71b75cb6ae6b35118b59244d4839581da7ee7869c1756",
+        "origin": [
+          461,
+          9,
+          -272
+        ],
+        "turns": 1,
+        "foundationCells": 1894,
+        "rooms": [
+          {
+            "room": "west-bedroom",
+            "routePositions": 67
+          },
+          {
+            "room": "east-bedroom",
+            "routePositions": 56
+          },
+          {
+            "room": "south-bedroom",
+            "routePositions": 69
+          }
+        ],
+        "rawStageSha256": "c4801f01f6278cf4f609cf24b638f658dad5e505531080cb653f2727448630d3",
+        "stage": {
+          "file": "ordinary-neg1763390187-city-v1232-catalog-district-2-house-014-placement.json.gz",
+          "sha256": "7b9710b05420c261c732dcab976c1ea762b01a3629f77c4c9adb489022dade86"
+        }
+      },
+      {
+        "canonicalId": "r1:house:desert:large:018",
+        "sourceVersion": "cb08671cb1d2b7a4a6254c19eb2da2b080e64bf9c94d5f1eee1586ca2fc76b8e",
+        "origin": [
+          488,
+          12,
+          -127
+        ],
+        "turns": 1,
+        "foundationCells": 2997,
+        "rooms": [
+          {
+            "room": "west-bedroom",
+            "routePositions": 59
+          },
+          {
+            "room": "middle-bedroom",
+            "routePositions": 43
+          },
+          {
+            "room": "east-bedroom",
+            "routePositions": 47
+          }
+        ],
+        "rawStageSha256": "0247b9592c6cfd9f9e591c42d8ac7311697ba96c404831bdede40e0e45f1c63e",
+        "stage": {
+          "file": "ordinary-neg1763390187-city-v1232-catalog-district-2-house-018-placement.json.gz",
+          "sha256": "f4dc4bdef832e206cf067c0d7f9b3128d8c4e2ff5f5585a6eae0983f27047bbb"
+        }
+      }
+    ],
+    "reservationBounds": [
+      {
+        "canonicalId": "r1:house:desert:large:014",
+        "bounds": [
+          460,
+          -273,
+          509,
+          -222
+        ],
+        "intersects": [
+          {
+            "canonicalId": "r1:house:desert:medium:002",
+            "bounds": [
+              486,
+              -278,
+              505,
+              -261
+            ]
+          },
+          {
+            "canonicalId": "r2:temple:desert:medium:03",
+            "bounds": [
+              459,
+              -261,
+              505,
+              -221
+            ]
+          }
+        ]
+      },
+      {
+        "canonicalId": "r1:house:desert:large:018",
+        "bounds": [
+          487,
+          -128,
+          530,
+          -71
+        ],
+        "intersects": [
+          {
+            "canonicalId": "r1:house:desert:large:001",
+            "bounds": [
+              487,
+              -118,
+              533,
+              -63
+            ]
+          }
+        ]
+      }
+    ],
+    "distinctPreservedLayoutConflicts": [
+      "r1:house:desert:medium:002",
+      "r2:temple:desert:medium:03",
+      "r1:house:desert:large:001"
+    ],
+    "mountedHousesOverlap": false,
+    "existingMaximumDisplacedLots": 2
+  },
+  "cityQualified": false,
+  "remaining": "Find a nearby original pose for either residence, or reconsider an overlapping retained plot within the existing displacement cap. Survey 20 original plots and 32 grounded bedrooms together, then verify connected paving, staffed services, stock travel and cold recovery."
+}

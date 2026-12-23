@@ -1,0 +1,44 @@
+✔ live breeding authorizes both parents and verifies the offspring and cooldown together (165.0092ms)
+✔ live integrated catalog has exactly 20 passive and 20 hostile authored 3D meshes (0.4022ms)
+✔ an aimed tamed animal receives an order without changing a nearby bonded companion (95.3386ms)
+✔ live taming and befriending report failure when the verified roster refuses the write (145.3667ms)
+✔ all 40 authored creatures have at least one actually reachable V6/cave habitat (0.2267ms)
+✔ live session uses independent checksummed sidecar without modifying schema-1 world (0.5729ms)
+✔ damaged companion or mob sidecar fails closed without rewriting existing data (0.3341ms)
+✔ unified V6/Cave biome adapter preserves five source biome identities (0.5105ms)
+✔ creature occupancy uses original surface section 0 and exact offset deep sections (0.5878ms)
+✔ ranged hostile attack visuals use original GPU mesh, never invisible damage (0.3471ms)
+✔ live creature sightline respects real Pack 5 authoritative shape raycast (21.7944ms)
+✔ actual-game creature commands are safe without eligible tame, mount, breed or pet (0.5007ms)
+✔ cave-specific creature roster cannot overwrite ordinary world of same seed (0.415ms)
+✔ original voxel gameplay tames, mounts, steers and safely reloads a real horse (106.3025ms)
+✔ tamed horse survives unloaded chunks beyond six-second ecology GC and restores exact ownership (99.1124ms)
+✔ owned livestock uses resident natural pasture and water through the verified roster (5.2003ms)
+✔ Glownewt bonds, follows, stays, follows, is downed, rescued and follows with the same ID (55.4377ms)
+✔ bonded assistance applies bounded damage only to a nearby hostile (16.1625ms)
+✔ passive capability descriptors distinguish grazers, riders, breeders and companions (0.3261ms)
+✔ a companion downed while falling lands before it can be rescued (3.9255ms)
+✔ a refused rescue restores the downed actor, active capacity and exact companion slot (2.8041ms)
+✔ each familiar species has distinct anatomy and enters its signature activity (123.5576ms)
+✔ breeding requires two nearby eligible parents and cannot be repeated immediately (153.9728ms)
+✔ a tamed and mounted horse carries its rider but clips against actual stone (22.818ms)
+✔ rabbit hops physically, and an alpine goat may climb only approved solid support (2.3804ms)
+✔ every familiar wildlife body respects a physical wall at a signed chunk coordinate (58.9714ms)
+✔ eligible familiar animals can produce one offspring in their own habitat (658.6434ms)
+✔ a versioned mob snapshot restores identities, companions and tames without writing world saves (159.6719ms)
+✔ bad version, damaged bytes and duplicate identities are rejected atomically (111.9736ms)
+✔ restored bodies stay dormant when their chunk is not currently resident (159.8583ms)
+✔ a breeding cooldown survives the original roster save and keeps its remaining time (73.1613ms)
+✔ future host view requires ready biome, sky and depth data and filters objects (74.3117ms)
+✔ cared-for calves restore growth, wait for adult clearance and publish only a durable maturation (70.1705ms)
+✔ owned-pair gestation reserves both parents and cold-recovers exactly one birth (87.6778ms)
+✔ a blocked calf does not monopolize the owned growth retry (76.3187ms)
+✔ a durable birth saves elapsed gestation for all eligible pairs in the same tick (66.0728ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1330.3998

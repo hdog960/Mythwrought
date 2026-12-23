@@ -1,0 +1,273 @@
+{
+  "scope": "Native Aetherwilds terrain and complete four-owner arrivals. Node desktop timing only.",
+  "versions": {
+    "old": "v870",
+    "new": "v874"
+  },
+  "locations": [
+    {
+      "x": -4608,
+      "z": -4608,
+      "biome": "verdant-highlands",
+      "transition": false
+    },
+    {
+      "x": -3840,
+      "z": -4608,
+      "biome": "verdant-highlands",
+      "transition": true
+    },
+    {
+      "x": -3776,
+      "z": -4608,
+      "biome": "fungal-expanse",
+      "transition": false
+    },
+    {
+      "x": -1536,
+      "z": -4608,
+      "biome": "fungal-expanse",
+      "transition": true
+    },
+    {
+      "x": -1472,
+      "z": -4608,
+      "biome": "dreadmire",
+      "transition": true
+    },
+    {
+      "x": -192,
+      "z": -4608,
+      "biome": "golden-savannah",
+      "transition": true
+    },
+    {
+      "x": 0,
+      "z": -4608,
+      "biome": "prismatic-valley",
+      "transition": true
+    },
+    {
+      "x": 512,
+      "z": -4608,
+      "biome": "golden-savannah",
+      "transition": false
+    },
+    {
+      "x": 832,
+      "z": -4608,
+      "biome": "prismatic-valley",
+      "transition": false
+    },
+    {
+      "x": -1472,
+      "z": -4544,
+      "biome": "dreadmire",
+      "transition": false
+    },
+    {
+      "x": 3712,
+      "z": -3136,
+      "biome": "elderwood",
+      "transition": true
+    },
+    {
+      "x": 3776,
+      "z": -3072,
+      "biome": "elderwood",
+      "transition": false
+    }
+  ],
+  "terrain": {
+    "columns": 20172,
+    "cells": 363096,
+    "digest": "501a9637eb1741f0da20a87740c11c54e3acdf451cd39a62110f405c5714df05"
+  },
+  "profiles": [
+    {
+      "seed": 19,
+      "arrival": {
+        "dimension": "aetherwilds_v1",
+        "x": -1964.5,
+        "feet": 34,
+        "z": -2029.5,
+        "rod": {
+          "dimension": "aetherwilds_v1",
+          "x": -1964,
+          "y": 34,
+          "z": -2030
+        }
+      },
+      "budget": {
+        "bytes": 1754352,
+        "owners": 4,
+        "staged": 1754352,
+        "peak": 1754352
+      },
+      "digestRows": [
+        [
+          "sky:-123,-127,0",
+          "ab5dd3d661aa868d56dc8c66b68827f31f455fa48c284bc6658043b2efa63cc3"
+        ],
+        [
+          "sky:-124,-127,0",
+          "d69107d4f798953d6be2db12e977549a41d5b36ed0822390dad33fdd5aec202c"
+        ],
+        [
+          "sky:-123,-128,0",
+          "c0fd516cc890ac9082d502702ba19a8cc5f2ce875ee6b9448c159a9b5e503394"
+        ],
+        [
+          "sky:-124,-128,0",
+          "988caf1a312f2dbbda6b17b19ded74926da6de09b7e4dd6bc0447141b12fb450"
+        ]
+      ],
+      "timingSamplesMs": [
+        [
+          1083.69,
+          1009.96,
+          996.85,
+          983.11,
+          1027,
+          992.6
+        ],
+        [
+          551.28,
+          675.31,
+          669.39,
+          647.22,
+          559.25,
+          623.57
+        ]
+      ],
+      "medianMs": [
+        1009.96,
+        647.22
+      ]
+    },
+    {
+      "seed": -941,
+      "generator": "mythwrought-world-ascension-v119",
+      "arrival": {
+        "dimension": "aetherwilds_v1",
+        "x": 889.5,
+        "feet": 23,
+        "z": 161.5,
+        "rod": {
+          "dimension": "aetherwilds_v1",
+          "x": 890,
+          "y": 23,
+          "z": 161
+        }
+      },
+      "budget": {
+        "bytes": 1961064,
+        "owners": 4,
+        "staged": 1961064,
+        "peak": 1961064
+      },
+      "digestRows": [
+        [
+          "sky:55,10,0",
+          "001e8fcd47597a0540ede085290dc822d0e08721a1ad07f61317a2f40cff3d8e"
+        ],
+        [
+          "sky:54,10,0",
+          "a1927690b141f89e9e862e2049282f2aa82fa53b4418b3d001b34c80f928cdf5"
+        ],
+        [
+          "sky:55,9,0",
+          "b307f94d713002696b8b8c82ffae203a8e81a497492d5a3ab1ed879468420015"
+        ],
+        [
+          "sky:54,9,0",
+          "ed382ed4dbbfe9ee4fdfe0cd30b77475848ff0585e615484ed74a026d2e9426b"
+        ]
+      ],
+      "timingSamplesMs": [
+        [
+          62.11,
+          58.62,
+          55.07,
+          56.7,
+          56.51,
+          57.92
+        ],
+        [
+          65.9,
+          59.17,
+          64.34,
+          56.18,
+          55.7,
+          61.92
+        ]
+      ],
+      "medianMs": [
+        57.92,
+        61.92
+      ]
+    },
+    {
+      "seed": -757,
+      "generator": "mythwrought-world-ascension-v83",
+      "arrival": {
+        "dimension": "aetherwilds_v1",
+        "x": 296.5,
+        "feet": 23,
+        "z": 1225.5,
+        "rod": {
+          "dimension": "aetherwilds_v1",
+          "x": 297,
+          "y": 23,
+          "z": 1225
+        }
+      },
+      "budget": {
+        "bytes": 1658232,
+        "owners": 4,
+        "staged": 1658232,
+        "peak": 1658232
+      },
+      "digestRows": [
+        [
+          "sky:18,76,0",
+          "09919577dbe34aa9afb375698911696f79dcbb9ca98291ee2fe1f5beb58998d2"
+        ],
+        [
+          "sky:17,76,0",
+          "037d38b7f69071bf8f497ab6e575fa7350b54e391cf396b93d5754da863bd3e3"
+        ],
+        [
+          "sky:18,75,0",
+          "c1c396420bd9f4e3bb096cca8a3c77640c34c5fe7668fd7da4736756177209ac"
+        ],
+        [
+          "sky:17,75,0",
+          "28673aff9df76d1270c72e814523579c5764172db9e141eb6987b9b65a77f99a"
+        ]
+      ],
+      "timingSamplesMs": [
+        [
+          376.37,
+          347.15,
+          335.61,
+          315.02,
+          475.6,
+          336.63
+        ],
+        [
+          196.15,
+          197.49,
+          184.34,
+          212.98,
+          266.77,
+          187.51
+        ]
+      ],
+      "medianMs": [
+        347.15,
+        197.49
+      ]
+    }
+  ]
+}

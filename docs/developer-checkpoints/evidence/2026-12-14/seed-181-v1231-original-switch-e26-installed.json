@@ -1,0 +1,474 @@
+{
+  "seed": 181,
+  "generator": "mythwrought-world-ascension-v120",
+  "lowest": [
+    640,
+    -176,
+    138
+  ],
+  "ingress": {
+    "start": [
+      648,
+      -34,
+      115
+    ],
+    "end": [
+      648,
+      -34,
+      114
+    ],
+    "forward": {
+      "ok": true,
+      "frames": 16,
+      "reached": 2,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 16,
+      "reached": 2,
+      "reason": null
+    }
+  },
+  "caves": [
+    {
+      "id": "cave:legacy:v46:30248:-54:0:75",
+      "cell": [
+        -52,
+        -1,
+        72
+      ]
+    },
+    {
+      "id": "cave:legacy:v46:30248:81:6:-22",
+      "cell": [
+        84,
+        5,
+        -25
+      ]
+    },
+    {
+      "id": "cave:legacy:v46:30248:-90:0:-122",
+      "cell": [
+        -88,
+        -1,
+        -120
+      ]
+    }
+  ],
+  "errors": [],
+  "stage": "complete",
+  "release": "20261214-frostgate-catalog-rc1",
+  "stations": {
+    "hub": {
+      "connectorStart": [
+        456,
+        -173,
+        380
+      ],
+      "entrance": [
+        468,
+        -173,
+        380
+      ],
+      "visited": [
+        {
+          "point": [
+            457,
+            -173,
+            380
+          ],
+          "stance": {
+            "x": 457.4288004966223,
+            "z": 380.5,
+            "feet": -172.998166683,
+            "yaw": 1.5707963267948966,
+            "seed": 181,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            468,
+            -173,
+            380
+          ],
+          "stance": {
+            "x": 468.40626671299987,
+            "z": 380.5,
+            "feet": -172.998166683,
+            "yaw": 1.5707963267948966,
+            "seed": 181,
+            "creative": false,
+            "onGround": true
+          }
+        },
+        {
+          "point": [
+            498,
+            -173,
+            380
+          ],
+          "stance": {
+            "x": 498.43974171300016,
+            "z": 380.5,
+            "feet": -172.998166683,
+            "yaw": 1.5707963267948966,
+            "seed": 181,
+            "creative": false,
+            "onGround": true
+          }
+        }
+      ]
+    },
+    "puzzles": [
+      {
+        "spec": "puzzle:r0.13",
+        "kind": "paired-switches",
+        "approach": [
+          {
+            "edge": "e10",
+            "walked": [
+              {
+                "point": [
+                  510,
+                  -173,
+                  380
+                ],
+                "stance": {
+                  "x": 510.415852141511,
+                  "z": 380.5,
+                  "feet": -172.998166683,
+                  "yaw": 1.5707963267948966,
+                  "seed": 181,
+                  "creative": false,
+                  "onGround": true
+                }
+              },
+              {
+                "point": [
+                  522,
+                  -173,
+                  380
+                ],
+                "stance": {
+                  "x": 522.4365521415119,
+                  "z": 380.5,
+                  "feet": -172.998166683,
+                  "yaw": 1.5707963267948966,
+                  "seed": 181,
+                  "creative": false,
+                  "onGround": true
+                }
+              },
+              {
+                "point": [
+                  528,
+                  -173,
+                  380
+                ],
+                "stance": {
+                  "x": 528.4358521415119,
+                  "z": 380.5,
+                  "feet": -172.998166683,
+                  "yaw": 1.5707963267948966,
+                  "seed": 181,
+                  "creative": false,
+                  "onGround": true
+                }
+              }
+            ]
+          },
+          {
+            "edge": "e13",
+            "walked": [
+              {
+                "point": [
+                  540,
+                  -173,
+                  380
+                ],
+                "stance": {
+                  "x": 540.3840593182939,
+                  "z": 380.5,
+                  "feet": -172.998166683,
+                  "yaw": 1.5707963267948966,
+                  "seed": 181,
+                  "creative": false,
+                  "onGround": true
+                }
+              },
+              {
+                "point": [
+                  552,
+                  -173,
+                  380
+                ],
+                "stance": {
+                  "x": 552.4255843182956,
+                  "z": 380.5,
+                  "feet": -172.998166683,
+                  "yaw": 1.5707963267948966,
+                  "seed": 181,
+                  "creative": false,
+                  "onGround": true
+                }
+              },
+              {
+                "point": [
+                  558,
+                  -173,
+                  380
+                ],
+                "stance": {
+                  "x": 558.3968343182963,
+                  "z": 380.5,
+                  "feet": -172.998166683,
+                  "yaw": 1.5707963267948966,
+                  "seed": 181,
+                  "creative": false,
+                  "onGround": true
+                }
+              }
+            ]
+          }
+        ],
+        "clues": [
+          {
+            "station": "s0",
+            "label": "The gaoler's tally · Set lamp 1 dark; this switch toggles lamps 1 and 2."
+          },
+          {
+            "station": "s1",
+            "label": "The gaoler's tally · Set lamp 2 lit; this switch toggles lamps 2 and 3."
+          },
+          {
+            "station": "s2",
+            "label": "The gaoler's tally · Set lamp 3 dark; this switch toggles lamps 3 and 4."
+          },
+          {
+            "station": "s3",
+            "label": "The gaoler's tally · Set lamp 4 lit; this switch toggles lamps 4 and 1."
+          }
+        ],
+        "receipts": [
+          {
+            "revision": 5,
+            "request": {
+              "actorId": "player:forgotten-depths",
+              "source": "dungeon:puzzle:interact",
+              "sourceRevision": "fd1:82607a89532faf29",
+              "attemptId": "puzzle:r0.13/1",
+              "evidence": "puzzle:r0.13/1",
+              "expectedRevision": 4
+            },
+            "claim": "fd:v1:181:0:0/fd1:82607a89532faf29/puzzle:r0.13/1",
+            "outcome": "{\"kind\":\"dungeon-puzzle-progress\",\"station\":\"s0\",\"progress\":{\"id\":\"puzzle:r0.13\",\"step\":0,\"dials\":[1,1,0,0],\"solved\":false,\"revision\":1},\"receipt\":null}"
+          },
+          {
+            "revision": 6,
+            "request": {
+              "actorId": "player:forgotten-depths",
+              "source": "dungeon:puzzle:interact",
+              "sourceRevision": "fd1:82607a89532faf29",
+              "attemptId": "puzzle:r0.13/2",
+              "evidence": "puzzle:r0.13/2",
+              "expectedRevision": 5
+            },
+            "claim": "fd:v1:181:0:0/fd1:82607a89532faf29/puzzle:r0.13/2",
+            "outcome": "{\"kind\":\"dungeon-puzzle-solved\",\"station\":\"s3\",\"progress\":{\"id\":\"puzzle:r0.13\",\"step\":0,\"dials\":[0,1,0,1],\"solved\":true,\"revision\":2},\"receipt\":{\"puzzleId\":\"puzzle:r0.13\",\"receiptId\":\"gi2:6\",\"status\":\"committed\",\"identity\":{\"seed\":181,\"profile\":\"mythwrought-world-ascension-v120\",\"sourceVersion\":\"fd-v48-generated-site-r1\",\"dungeonId\":\"fd:v1:181:0:0\",\"layoutVersion\":1,\"layoutDigest\":\"fd1:82607a89532faf29\"},\"progress\":{\"id\":\"puzzle:r0.13\",\"step\":0,\"dials\":[0,1,0,1],\"solved\":true,\"revision\":2}}}"
+          }
+        ],
+        "return": [
+          {
+            "edge": "e13",
+            "walked": [
+              {
+                "point": [
+                  546,
+                  -173,
+                  380
+                ],
+                "stance": {
+                  "x": 546.6020231717849,
+                  "z": 380.498767511809,
+                  "feet": -173.00000991434115,
+                  "yaw": -1.5587164412239138,
+                  "seed": 181,
+                  "creative": false,
+                  "onGround": true
+                }
+              },
+              {
+                "point": [
+                  534,
+                  -173,
+                  380
+                ],
+                "stance": {
+                  "x": 534.4899638340115,
+                  "z": 380.50000001006566,
+                  "feet": -173.00000991434115,
+                  "yaw": -1.5707953238474472,
+                  "seed": 181,
+                  "creative": false,
+                  "onGround": true
+                }
+              },
+              {
+                "point": [
+                  528,
+                  -173,
+                  380
+                ],
+                "stance": {
+                  "x": 528.61093883401,
+                  "z": 380.50000000028444,
+                  "feet": -173.00000991434115,
+                  "yaw": -1.5707963293584368,
+                  "seed": 181,
+                  "creative": false,
+                  "onGround": true
+                }
+              }
+            ]
+          },
+          {
+            "edge": "e10",
+            "walked": [
+              {
+                "point": [
+                  516,
+                  -173,
+                  380
+                ],
+                "stance": {
+                  "x": 516.6127638340106,
+                  "z": 380.50000000000244,
+                  "feet": -173.00000991434115,
+                  "yaw": -1.5707963268162928,
+                  "seed": 181,
+                  "creative": false,
+                  "onGround": true
+                }
+              },
+              {
+                "point": [
+                  504,
+                  -173,
+                  380
+                ],
+                "stance": {
+                  "x": 504.5703888340099,
+                  "z": 380.50000000000006,
+                  "feet": -173.00000991434115,
+                  "yaw": -1.5707963267956984,
+                  "seed": 181,
+                  "creative": false,
+                  "onGround": true
+                }
+              },
+              {
+                "point": [
+                  498,
+                  -173,
+                  380
+                ],
+                "stance": {
+                  "x": 498.5498388340102,
+                  "z": 380.50000000000006,
+                  "feet": -173.00000991434115,
+                  "yaw": -1.570796326795367,
+                  "seed": 181,
+                  "creative": false,
+                  "onGround": true
+                }
+              }
+            ]
+          }
+        ],
+        "concealed": {
+          "id": "e26",
+          "lockedRefused": true,
+          "entry": [
+            {
+              "point": [
+                558,
+                -173,
+                405
+              ],
+              "stance": {
+                "x": 558.500000003383,
+                "z": 405.4137372309032,
+                "feet": -173.00000991434115,
+                "yaw": -3.921804022703283e-8,
+                "seed": 181,
+                "creative": false,
+                "onGround": true
+              }
+            },
+            {
+              "point": [
+                558,
+                -173,
+                410
+              ],
+              "stance": {
+                "x": 558.5000000000676,
+                "z": 410.39218723090386,
+                "feet": -173.00000991434115,
+                "yaw": -6.265554299624827e-10,
+                "seed": 181,
+                "creative": false,
+                "onGround": true
+              }
+            }
+          ],
+          "receipt": {
+            "revision": 7,
+            "request": {
+              "actorId": "player:forgotten-depths",
+              "source": "dungeon:concealed-door:reveal",
+              "sourceRevision": "fd1:82607a89532faf29",
+              "attemptId": "e26",
+              "evidence": "e26",
+              "expectedRevision": 6
+            },
+            "claim": "fd:v1:181:0:0/fd1:82607a89532faf29/gate/e26",
+            "outcome": "{\"kind\":\"dungeon-concealed-door-revealed\",\"receipt\":{\"operationId\":\"[181,\\\"mythwrought-world-ascension-v120\\\",\\\"fd-v48-generated-site-r1\\\",\\\"fd:v1:181:0:0\\\",1,\\\"fd1:82607a89532faf29\\\",\\\"secret\\\",\\\"e26\\\"]\",\"scope\":[181,\"mythwrought-world-ascension-v120\",\"fd-v48-generated-site-r1\",\"fd:v1:181:0:0\",1,\"fd1:82607a89532faf29\"],\"edgeId\":\"e26\",\"sourceRevision\":\"fd1:82607a89532faf29\",\"remove\":[[557,-173,395],[558,-173,395],[559,-173,395],[557,-172,395],[558,-172,395],[559,-172,395],[557,-171,395],[558,-171,395],[559,-171,395],[557,-170,395],[558,-170,395],[559,-170,395]],\"receiptId\":\"gi2:7\",\"status\":\"committed\",\"settledRevision\":\"fd1:82607a89532faf29\"}}"
+          },
+          "enteredRoom": {
+            "scope": {
+              "worldId": "world:181",
+              "profileId": "mythwrought-world-ascension-v120",
+              "generation": "fd-v48-generated-site-r1",
+              "actorId": "player:forgotten-depths"
+            },
+            "sourceRevision": "fd1:82607a89532faf29",
+            "semanticId": "fd:v1:181:0:0/fd1:82607a89532faf29/r0.21",
+            "kind": "dungeon-room-observed",
+            "sourceType": "dungeon-room",
+            "fromRoom": "r0.13",
+            "edgeId": "e26"
+          },
+          "exactObservedBytes": "{\"version\":1,\"scope\":\"[\\\"world:181\\\",\\\"mythwrought-world-ascension-v120\\\",\\\"fd-v48-generated-site-r1\\\"]\",\"revision\":8,\"state\":\"{\\\"dungeon\\\":{\\\"schema\\\":1,\\\"seed\\\":181,\\\"profile\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"sourceVersion\\\":\\\"fd-v48-generated-site-r1\\\",\\\"dungeonId\\\":\\\"fd:v1:181:0:0\\\",\\\"layoutVersion\\\":1,\\\"layoutDigest\\\":\\\"fd1:82607a89532faf29\\\",\\\"discovered\\\":[\\\"r0.0\\\",\\\"r0.1\\\",\\\"r0.10\\\",\\\"r0.13\\\",\\\"r0.21\\\"],\\\"openDoors\\\":[\\\"e26\\\"],\\\"disarmedTraps\\\":[],\\\"solvedPuzzles\\\":[\\\"puzzle:r0.13\\\"],\\\"defeatedBosses\\\":[],\\\"claimedRewards\\\":[]},\\\"puzzleProgress\\\":[{\\\"id\\\":\\\"puzzle:r0.13\\\",\\\"step\\\":0,\\\"dials\\\":[0,1,0,1],\\\"solved\\\":true,\\\"revision\\\":2}],\\\"secretReceipts\\\":[{\\\"operationId\\\":\\\"[181,\\\\\\\"mythwrought-world-ascension-v120\\\\\\\",\\\\\\\"fd-v48-generated-site-r1\\\\\\\",\\\\\\\"fd:v1:181:0:0\\\\\\\",1,\\\\\\\"fd1:82607a89532faf29\\\\\\\",\\\\\\\"secret\\\\\\\",\\\\\\\"e26\\\\\\\"]\\\",\\\"scope\\\":[181,\\\"mythwrought-world-ascension-v120\\\",\\\"fd-v48-generated-site-r1\\\",\\\"fd:v1:181:0:0\\\",1,\\\"fd1:82607a89532faf29\\\"],\\\"edgeId\\\":\\\"e26\\\",\\\"sourceRevision\\\":\\\"fd1:82607a89532faf29\\\",\\\"remove\\\":[[557,-173,395],[558,-173,395],[559,-173,395],[557,-172,395],[558,-172,395],[559,-172,395],[557,-171,395],[558,-171,395],[559,-171,395],[557,-170,395],[558,-170,395],[559,-170,395]],\\\"receiptId\\\":\\\"gi2:7\\\",\\\"status\\\":\\\"committed\\\",\\\"settledRevision\\\":\\\"fd1:82607a89532faf29\\\"}]}\",\"receipts\":[{\"revision\":1,\"request\":{\"actorId\":\"player:forgotten-depths\",\"source\":\"adventure:dungeon-room:observe\",\"sourceRevision\":\"fd1:82607a89532faf29\",\"attemptId\":\"r0.0\",\"evidence\":\"r0.0\",\"expectedRevision\":0},\"claim\":\"fd:v1:181:0:0/fd1:82607a89532faf29/r0.0\",\"outcome\":\"{\\\"scope\\\":{\\\"worldId\\\":\\\"world:181\\\",\\\"profileId\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"generation\\\":\\\"fd-v48-generated-site-r1\\\",\\\"actorId\\\":\\\"player:forgotten-depths\\\"},\\\"sourceRevision\\\":\\\"fd1:82607a89532faf29\\\",\\\"semanticId\\\":\\\"fd:v1:181:0:0/fd1:82607a89532faf29/r0.0\\\",\\\"kind\\\":\\\"dungeon-room-observed\\\",\\\"sourceType\\\":\\\"dungeon-room\\\",\\\"fromRoom\\\":null,\\\"edgeId\\\":null}\"},{\"revision\":2,\"request\":{\"actorId\":\"player:forgotten-depths\",\"source\":\"adventure:dungeon-room:observe\",\"sourceRevision\":\"fd1:82607a89532faf29\",\"attemptId\":\"r0.1\",\"evidence\":\"r0.1\",\"expectedRevision\":1},\"claim\":\"fd:v1:181:0:0/fd1:82607a89532faf29/r0.1\",\"outcome\":\"{\\\"scope\\\":{\\\"worldId\\\":\\\"world:181\\\",\\\"profileId\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"generation\\\":\\\"fd-v48-generated-site-r1\\\",\\\"actorId\\\":\\\"player:forgotten-depths\\\"},\\\"sourceRevision\\\":\\\"fd1:82607a89532faf29\\\",\\\"semanticId\\\":\\\"fd:v1:181:0:0/fd1:82607a89532faf29/r0.1\\\",\\\"kind\\\":\\\"dungeon-room-observed\\\",\\\"sourceType\\\":\\\"dungeon-room\\\",\\\"fromRoom\\\":\\\"r0.0\\\",\\\"edgeId\\\":\\\"e0\\\"}\"},{\"revision\":3,\"request\":{\"actorId\":\"player:forgotten-depths\",\"source\":\"adventure:dungeon-room:observe\",\"sourceRevision\":\"fd1:82607a89532faf29\",\"attemptId\":\"r0.10\",\"evidence\":\"r0.10\",\"expectedRevision\":2},\"claim\":\"fd:v1:181:0:0/fd1:82607a89532faf29/r0.10\",\"outcome\":\"{\\\"scope\\\":{\\\"worldId\\\":\\\"world:181\\\",\\\"profileId\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"generation\\\":\\\"fd-v48-generated-site-r1\\\",\\\"actorId\\\":\\\"player:forgotten-depths\\\"},\\\"sourceRevision\\\":\\\"fd1:82607a89532faf29\\\",\\\"semanticId\\\":\\\"fd:v1:181:0:0/fd1:82607a89532faf29/r0.10\\\",\\\"kind\\\":\\\"dungeon-room-observed\\\",\\\"sourceType\\\":\\\"dungeon-room\\\",\\\"fromRoom\\\":\\\"r0.1\\\",\\\"edgeId\\\":\\\"e10\\\"}\"},{\"revision\":4,\"request\":{\"actorId\":\"player:forgotten-depths\",\"source\":\"adventure:dungeon-room:observe\",\"sourceRevision\":\"fd1:82607a89532faf29\",\"attemptId\":\"r0.13\",\"evidence\":\"r0.13\",\"expectedRevision\":3},\"claim\":\"fd:v1:181:0:0/fd1:82607a89532faf29/r0.13\",\"outcome\":\"{\\\"scope\\\":{\\\"worldId\\\":\\\"world:181\\\",\\\"profileId\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"generation\\\":\\\"fd-v48-generated-site-r1\\\",\\\"actorId\\\":\\\"player:forgotten-depths\\\"},\\\"sourceRevision\\\":\\\"fd1:82607a89532faf29\\\",\\\"semanticId\\\":\\\"fd:v1:181:0:0/fd1:82607a89532faf29/r0.13\\\",\\\"kind\\\":\\\"dungeon-room-observed\\\",\\\"sourceType\\\":\\\"dungeon-room\\\",\\\"fromRoom\\\":\\\"r0.10\\\",\\\"edgeId\\\":\\\"e13\\\"}\"},{\"revision\":5,\"request\":{\"actorId\":\"player:forgotten-depths\",\"source\":\"dungeon:puzzle:interact\",\"sourceRevision\":\"fd1:82607a89532faf29\",\"attemptId\":\"puzzle:r0.13/1\",\"evidence\":\"puzzle:r0.13/1\",\"expectedRevision\":4},\"claim\":\"fd:v1:181:0:0/fd1:82607a89532faf29/puzzle:r0.13/1\",\"outcome\":\"{\\\"kind\\\":\\\"dungeon-puzzle-progress\\\",\\\"station\\\":\\\"s0\\\",\\\"progress\\\":{\\\"id\\\":\\\"puzzle:r0.13\\\",\\\"step\\\":0,\\\"dials\\\":[1,1,0,0],\\\"solved\\\":false,\\\"revision\\\":1},\\\"receipt\\\":null}\"},{\"revision\":6,\"request\":{\"actorId\":\"player:forgotten-depths\",\"source\":\"dungeon:puzzle:interact\",\"sourceRevision\":\"fd1:82607a89532faf29\",\"attemptId\":\"puzzle:r0.13/2\",\"evidence\":\"puzzle:r0.13/2\",\"expectedRevision\":5},\"claim\":\"fd:v1:181:0:0/fd1:82607a89532faf29/puzzle:r0.13/2\",\"outcome\":\"{\\\"kind\\\":\\\"dungeon-puzzle-solved\\\",\\\"station\\\":\\\"s3\\\",\\\"progress\\\":{\\\"id\\\":\\\"puzzle:r0.13\\\",\\\"step\\\":0,\\\"dials\\\":[0,1,0,1],\\\"solved\\\":true,\\\"revision\\\":2},\\\"receipt\\\":{\\\"puzzleId\\\":\\\"puzzle:r0.13\\\",\\\"receiptId\\\":\\\"gi2:6\\\",\\\"status\\\":\\\"committed\\\",\\\"identity\\\":{\\\"seed\\\":181,\\\"profile\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"sourceVersion\\\":\\\"fd-v48-generated-site-r1\\\",\\\"dungeonId\\\":\\\"fd:v1:181:0:0\\\",\\\"layoutVersion\\\":1,\\\"layoutDigest\\\":\\\"fd1:82607a89532faf29\\\"},\\\"progress\\\":{\\\"id\\\":\\\"puzzle:r0.13\\\",\\\"step\\\":0,\\\"dials\\\":[0,1,0,1],\\\"solved\\\":true,\\\"revision\\\":2}}}\"},{\"revision\":7,\"request\":{\"actorId\":\"player:forgotten-depths\",\"source\":\"dungeon:concealed-door:reveal\",\"sourceRevision\":\"fd1:82607a89532faf29\",\"attemptId\":\"e26\",\"evidence\":\"e26\",\"expectedRevision\":6},\"claim\":\"fd:v1:181:0:0/fd1:82607a89532faf29/gate/e26\",\"outcome\":\"{\\\"kind\\\":\\\"dungeon-concealed-door-revealed\\\",\\\"receipt\\\":{\\\"operationId\\\":\\\"[181,\\\\\\\"mythwrought-world-ascension-v120\\\\\\\",\\\\\\\"fd-v48-generated-site-r1\\\\\\\",\\\\\\\"fd:v1:181:0:0\\\\\\\",1,\\\\\\\"fd1:82607a89532faf29\\\\\\\",\\\\\\\"secret\\\\\\\",\\\\\\\"e26\\\\\\\"]\\\",\\\"scope\\\":[181,\\\"mythwrought-world-ascension-v120\\\",\\\"fd-v48-generated-site-r1\\\",\\\"fd:v1:181:0:0\\\",1,\\\"fd1:82607a89532faf29\\\"],\\\"edgeId\\\":\\\"e26\\\",\\\"sourceRevision\\\":\\\"fd1:82607a89532faf29\\\",\\\"remove\\\":[[557,-173,395],[558,-173,395],[559,-173,395],[557,-172,395],[558,-172,395],[559,-172,395],[557,-171,395],[558,-171,395],[559,-171,395],[557,-170,395],[558,-170,395],[559,-170,395]],\\\"receiptId\\\":\\\"gi2:7\\\",\\\"status\\\":\\\"committed\\\",\\\"settledRevision\\\":\\\"fd1:82607a89532faf29\\\"}}\"},{\"revision\":8,\"request\":{\"actorId\":\"player:forgotten-depths\",\"source\":\"adventure:dungeon-room:observe\",\"sourceRevision\":\"fd1:82607a89532faf29\",\"attemptId\":\"r0.21\",\"evidence\":\"r0.21\",\"expectedRevision\":7},\"claim\":\"fd:v1:181:0:0/fd1:82607a89532faf29/r0.21\",\"outcome\":\"{\\\"scope\\\":{\\\"worldId\\\":\\\"world:181\\\",\\\"profileId\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"generation\\\":\\\"fd-v48-generated-site-r1\\\",\\\"actorId\\\":\\\"player:forgotten-depths\\\"},\\\"sourceRevision\\\":\\\"fd1:82607a89532faf29\\\",\\\"semanticId\\\":\\\"fd:v1:181:0:0/fd1:82607a89532faf29/r0.21\\\",\\\"kind\\\":\\\"dungeon-room-observed\\\",\\\"sourceType\\\":\\\"dungeon-room\\\",\\\"fromRoom\\\":\\\"r0.13\\\",\\\"edgeId\\\":\\\"e26\\\"}\"}]}"
+        },
+        "partialCold": {
+          "revision": 5,
+          "digest": "b4e48f50b6f82da94e9dae38278123463cd285ef1b21207543f10697cc9a98ee",
+          "resumedAt": [
+            555,
+            -173,
+            380
+          ]
+        }
+      }
+    ],
+    "originalNativeProof": "ace4f0a8be0b31456cb19862d0f1474799aafc1ef862c16ca8372a46ab638fb4",
+    "revision": 8,
+    "exactOfflineReceipts": true,
+    "exactTerrainAndPriorSave": true,
+    "finalColdDigest": "c3ec7fa64d2a94c54f1565b5c2f5a2320f76945c341a54236601395337df5d33"
+  }
+}

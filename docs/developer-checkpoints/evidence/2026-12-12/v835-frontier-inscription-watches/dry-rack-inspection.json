@@ -1,0 +1,106 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v115-dry-rack-inspection",
+  "scenario": "veilreach:event:dry-rack-inspection",
+  "errors": [],
+  "groundedStartStaging": true,
+  "waypoints": [
+    [
+      601,
+      159,
+      573
+    ],
+    [
+      602,
+      159,
+      573
+    ],
+    [
+      603,
+      159,
+      573
+    ],
+    [
+      604,
+      159,
+      573
+    ],
+    [
+      605,
+      159,
+      573
+    ],
+    [
+      607,
+      159,
+      573
+    ],
+    [
+      607,
+      159,
+      572
+    ],
+    [
+      608,
+      159,
+      572
+    ],
+    [
+      608,
+      159,
+      573
+    ]
+  ],
+  "build": "20261212-frontier-watch-rc1",
+  "stage": "complete",
+  "outsideIntervalRefused": true,
+  "pass": true,
+  "completion": {
+    "open": {
+      "mode": "survival",
+      "id": "veilreach:event:dry-rack-inspection:1",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v115-dry-rack-inspection",
+        "generation": "celestial-frontier-structure-dry-survey-rack-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 1,
+      "kind": "frontier-site-visited",
+      "sourceRef": "veilreach:island:sound-bastion",
+      "committedMs": 1797105597581,
+      "phaseMs": 495236
+    },
+    "finish": {
+      "mode": "survival",
+      "id": "veilreach:event:dry-rack-inspection:2",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v115-dry-rack-inspection",
+        "generation": "celestial-frontier-structure-dry-survey-rack-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 2,
+      "kind": "frontier-structure-observed",
+      "sourceRef": "dry-survey-rack",
+      "committedMs": 1797105607377,
+      "phaseMs": 505032
+    },
+    "recognition": "Inspected the sill that kept survey sheets dry."
+  },
+  "proof": {
+    "point": [
+      608,
+      159,
+      573
+    ],
+    "signature": [
+      605,
+      161,
+      571
+    ]
+  },
+  "badge": null,
+  "exactOfflineRecovery": true,
+  "priorSavePreserved": true
+}

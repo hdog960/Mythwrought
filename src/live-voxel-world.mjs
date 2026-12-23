@@ -286,6 +286,7 @@ export function liveVoxelDistrict(seed,dx,dz,legacyGet){
     westGalleries:[...enabledWest].map(i=>origins[i]),
     rotunda,twinwood,rotundaApproach,canopyGate,archwood,fallenGiant,
     blockCount:blocks.size,
+    caveMaterialAt(x,y,z,baseline){return caveGet(x,y,z,baseline);},
     get(x,y,z,baseline){return blocks.get(key(x,y,z))??caveGet(x,y,z,baseline);}
   };
 }

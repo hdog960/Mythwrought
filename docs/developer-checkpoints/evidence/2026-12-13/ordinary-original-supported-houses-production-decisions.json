@@ -1,0 +1,85 @@
+{
+  "schema": "mythwrought.residential-family-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 84,
+  "newlyAdmitted": 2,
+  "entries": [
+    {
+      "canonicalId": "r1:house:snow:small:001",
+      "sourceVersion": "fe4f348ad2062c1e35a174e86d3b3c6ea52c99c30a84d855bae6620936bc39da",
+      "roles": [
+        "residence"
+      ],
+      "classes": [
+        "village",
+        "town"
+      ],
+      "orientation": 0,
+      "rooms": 1,
+      "native": "sha256:aeac45cd3391cf7fd9d15b3ec828542d0289ad6f8713ff8fd0ab2157796c3297#r1:house:snow:small:001",
+      "nativeSnapshot": "1f8f345f51cd5db9051283ebbef4f4a02cb3a8970b66acf57a01260857c91769",
+      "structuralBasis": {
+        "sourceVersion": "fe4f348ad2062c1e35a174e86d3b3c6ea52c99c30a84d855bae6620936bc39da",
+        "foundationContacts": 156,
+        "exercisedFoundationCells": 39,
+        "outsidePortals": 1
+      },
+      "familyInstalledEvidence": "sha256:3d95bf4b3c058038e3f06c0dfd537aa7c676c37f16d57fa2ada755dbea9b550a",
+      "visual": {
+        "receipt": "sha256:3d95bf4b3c058038e3f06c0dfd537aa7c676c37f16d57fa2ada755dbea9b550a",
+        "scope": "shared installed rendering"
+      },
+      "pack5Bytes": 82944,
+      "originalSource": {
+        "path": "src/building-pool/roadmap-1a/legacy-buildings.mjs",
+        "blob": "b0c07602dd5625aed10d42f566bb60e18fa661dc"
+      }
+    },
+    {
+      "canonicalId": "r1:house:temperate:small:001",
+      "sourceVersion": "efb56353ef4fa9c23cfbc65c43cf23d8dfc3f59e6122aeb082cd7ee0fbf7bbf0",
+      "roles": [
+        "residence"
+      ],
+      "classes": [
+        "village",
+        "town"
+      ],
+      "orientation": 0,
+      "rooms": 1,
+      "native": "sha256:aeac45cd3391cf7fd9d15b3ec828542d0289ad6f8713ff8fd0ab2157796c3297#r1:house:temperate:small:001",
+      "nativeSnapshot": "53113f88457b41a43d023e006750c8d5b1c933656ecb62b5038c77844b19772f",
+      "structuralBasis": {
+        "sourceVersion": "efb56353ef4fa9c23cfbc65c43cf23d8dfc3f59e6122aeb082cd7ee0fbf7bbf0",
+        "foundationContacts": 132,
+        "exercisedFoundationCells": 33,
+        "outsidePortals": 1
+      },
+      "familyInstalledEvidence": "sha256:3d95bf4b3c058038e3f06c0dfd537aa7c676c37f16d57fa2ada755dbea9b550a",
+      "visual": {
+        "receipt": "sha256:3d95bf4b3c058038e3f06c0dfd537aa7c676c37f16d57fa2ada755dbea9b550a",
+        "scope": "shared installed rendering"
+      },
+      "pack5Bytes": 82944,
+      "originalSource": {
+        "path": "src/building-pool/roadmap-1a/legacy-buildings.mjs",
+        "blob": "b0c07602dd5625aed10d42f566bb60e18fa661dc"
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "canonicalId": "r1:house:enchanted-forest:small:001",
+      "sourceVersion": "23e681323e93f5baef7fbd9e04ecddfe02ce005dfb746e4a08f23f264824b1eb",
+      "check": "native-construction-and-render-budget",
+      "reason": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 1,0,0"
+    },
+    {
+      "canonicalId": "r1:house:mountain:small:001",
+      "sourceVersion": "29b522fed7503c16f9c05ee64a3aec13c7372cdfaee849d475f8353965583542",
+      "check": "native-construction-and-render-budget",
+      "reason": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 0,0,0"
+    }
+  ]
+}

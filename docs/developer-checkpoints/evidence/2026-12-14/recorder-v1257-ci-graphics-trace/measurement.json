@@ -1,0 +1,105 @@
+{
+  "workflow": {
+    "run": 49438004669,
+    "job": 152179881189,
+    "artifact": 16831644796,
+    "head": "53bb2e17ea8697636b0a0d30db958a4abe2f4729",
+    "nativeChecksPassed": 14,
+    "status": "INCOMPLETE",
+    "browser": "145.0.7632.6",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "recorderSha256": "dfca4dd953382bdf4fcbf99e338837e65c0191d1f0d08afd630a570032895bb6",
+    "clipCount": 0,
+    "artifactFiles": {
+      "original-job.zip": [
+        106206,
+        "ce103cbb7a3920032b91aecbe6b0d8841bd9091ac7f468f6d908ce22a51f1b9e"
+      ],
+      "original-video-proof.json": [
+        8526,
+        "2d9a3a2cd5bf156d8c99b6092b45bd1bcf413adbf72a7e2165fbaf9e86aaecae"
+      ],
+      "original-video-startup-trace.json": [
+        877476,
+        "20d2325782dd49fa1abd10389a17fca7a96bfdaf2451d22214b2e7654fe26472"
+      ]
+    }
+  },
+  "canvas": {
+    "width": 596,
+    "height": 369,
+    "requestedFPS": 24,
+    "notifications": 7,
+    "oneCopyNotifications": 0,
+    "acceleratedBitmapConversions": 7,
+    "yuvReadbacks": 0,
+    "readback": {
+      "copyCalls": 7,
+      "completed": [
+        {
+          "id": 380,
+          "submittedMs": 118.03,
+          "completedMs": 3804.334,
+          "elapsedMs": 3686.304
+        },
+        {
+          "id": 488,
+          "submittedMs": 286.585,
+          "completedMs": 3986.744,
+          "elapsedMs": 3700.159
+        },
+        {
+          "id": 684,
+          "submittedMs": 408.22,
+          "completedMs": 4214.753,
+          "elapsedMs": 3806.533
+        },
+        {
+          "id": 754,
+          "submittedMs": 3821.019,
+          "completedMs": 4380.667,
+          "elapsedMs": 559.648
+        }
+      ],
+      "openFlows": []
+    }
+  },
+  "nativeAfterTrustedRequestMs": {
+    "canvasNotification": 117.861,
+    "precedingGpuCommandFlush": {
+      "started": 508.021,
+      "ended": 508.045,
+      "wall": 0.024,
+      "threadCpu": 0.018
+    },
+    "firstGpuCopy": {
+      "started": 508.06,
+      "ended": 3803.826,
+      "wall": 3295.766,
+      "threadCpu": 1.093
+    },
+    "laterCompletedGpuCopyElapsed": [
+      175.349,
+      217.894,
+      167.456
+    ],
+    "remainingGpuCopyStarts": [
+      4380.653
+    ],
+    "encoderSupportKnown": 1.755,
+    "firstTrackDelivery": 3804.402,
+    "firstRecorderFrame": 3804.613,
+    "firstEncode": 3804.785,
+    "firstEncodedOutput": 3818.847,
+    "recorderStart": 3827
+  },
+  "manualGate": {
+    "activeControlMs": 3825.9,
+    "trustedMovementAfterActivationMs": 2.8,
+    "maximumRequestMs": 4500,
+    "minimumActiveMs": 2450,
+    "renderedFramesToActivation": 4,
+    "remainingActiveMs": 674.1,
+    "activeShortfallMs": 1775.9
+  }
+}

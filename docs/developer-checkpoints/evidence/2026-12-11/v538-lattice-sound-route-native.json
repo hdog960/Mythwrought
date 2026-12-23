@@ -1,0 +1,212 @@
+{
+  "generator": "mythwrought-world-ascension-v66",
+  "seed": 27206,
+  "source": {
+    "kind": "mythwrought-upper-source-profile",
+    "version": 1,
+    "generator": "mythwrought-upper-veilreach-frontier-lattice-sound-v1",
+    "sourceVersion": "celestial-frontier-lattice-sound-v1",
+    "seed": 27206
+  },
+  "approach": {
+    "x": 483.7,
+    "z": 516.5,
+    "upper": 144.12,
+    "name": "Archipelago Updraft",
+    "lower": 7
+  },
+  "spans": [
+    {
+      "from": "lattice-entrance",
+      "to": "lattice-pillars",
+      "axis": "x",
+      "across": "z",
+      "start": 506,
+      "stop": 533,
+      "constant": 516,
+      "floor": 143,
+      "endFloor": 151,
+      "gradeStart": 506,
+      "gradeStop": 533,
+      "x": 519,
+      "z": 516,
+      "radius": 15
+    },
+    {
+      "from": "lattice-pillars",
+      "to": "lattice-breakwater",
+      "axis": "x",
+      "across": "z",
+      "start": 561,
+      "stop": 580,
+      "constant": 516,
+      "floor": 151,
+      "endFloor": 146,
+      "gradeStart": 561,
+      "gradeStop": 580,
+      "x": 570,
+      "z": 516,
+      "radius": 11
+    },
+    {
+      "from": "sound-sill",
+      "to": "sound-mesa",
+      "axis": "x",
+      "across": "z",
+      "start": 512,
+      "stop": 526,
+      "constant": 573,
+      "floor": 148,
+      "endFloor": 153,
+      "gradeStart": 512,
+      "gradeStop": 526,
+      "x": 519,
+      "z": 573,
+      "radius": 8
+    },
+    {
+      "from": "sound-mesa",
+      "to": "sound-bastion",
+      "axis": "x",
+      "across": "z",
+      "start": 568,
+      "stop": 583,
+      "constant": 573,
+      "floor": 153,
+      "endFloor": 158,
+      "gradeStart": 568,
+      "gradeStop": 583,
+      "x": 575,
+      "z": 573,
+      "radius": 9
+    },
+    {
+      "from": "lattice-entrance",
+      "to": "sound-sill",
+      "axis": "z",
+      "across": "x",
+      "start": 524,
+      "stop": 560,
+      "constant": 496,
+      "floor": 143,
+      "endFloor": 148,
+      "gradeStart": 524,
+      "gradeStop": 560,
+      "x": 496,
+      "z": 542,
+      "radius": 19
+    },
+    {
+      "from": "lattice-pillars",
+      "to": "sound-mesa",
+      "axis": "z",
+      "across": "x",
+      "start": 527,
+      "stop": 554,
+      "constant": 547,
+      "floor": 151,
+      "endFloor": 153,
+      "gradeStart": 527,
+      "gradeStop": 554,
+      "x": 547,
+      "z": 540,
+      "radius": 15
+    },
+    {
+      "from": "lattice-breakwater",
+      "to": "sound-bastion",
+      "axis": "z",
+      "across": "x",
+      "start": 529,
+      "stop": 558,
+      "constant": 600,
+      "floor": 146,
+      "endFloor": 158,
+      "gradeStart": 529,
+      "gradeStop": 558,
+      "x": 600,
+      "z": 543,
+      "radius": 16
+    }
+  ],
+  "passed": [
+    {
+      "id": "lattice-entrance",
+      "x": 496.4724235628709,
+      "z": 516.5,
+      "feet": 143.99999010891386
+    },
+    {
+      "id": "lattice-pillars",
+      "x": 547.4753997534,
+      "z": 516.5,
+      "feet": 152.00064538235134
+    },
+    {
+      "id": "lattice-breakwater",
+      "x": 600.5325426106117,
+      "z": 516.5,
+      "feet": 146.99999057600238
+    },
+    {
+      "id": "sound-bastion",
+      "x": 600.4999876390592,
+      "z": 573.5187375930924,
+      "feet": 159.00072690412733
+    },
+    {
+      "id": "sound-mesa",
+      "x": 547.5187396419518,
+      "z": 573.50000841418,
+      "feet": 153.99999001905658
+    },
+    {
+      "id": "sound-sill",
+      "x": 496.51576345194474,
+      "z": 573.4999999767385,
+      "feet": 148.99999026404498
+    },
+    {
+      "id": "lattice-entrance",
+      "x": 496.4999964791874,
+      "z": 516.4812509814311,
+      "feet": 143.99999050903338
+    },
+    {
+      "id": "lattice-pillars",
+      "x": 547.4979066386121,
+      "z": 516.4999990227644,
+      "feet": 152.00064578247085
+    },
+    {
+      "id": "sound-mesa",
+      "x": 547.4999990242542,
+      "z": 573.5187513075647,
+      "feet": 154.00093289184585
+    },
+    {
+      "id": "lattice-pillars",
+      "x": 547.5000000044437,
+      "z": 516.5050608312926,
+      "feet": 151.99999018944652
+    },
+    {
+      "id": "lattice-entrance",
+      "x": 496.5020833378461,
+      "z": 516.4999999946207,
+      "feet": 143.99999026574056
+    }
+  ],
+  "returned": {
+    "x": 483.55785714737,
+    "z": 516.5000000001044,
+    "feet": 7,
+    "yaw": -1.570796326368072,
+    "onGround": true,
+    "vX": 0,
+    "vY": 0,
+    "vZ": 0,
+    "coyote": 0.09,
+    "jumpBuffer": 0
+  }
+}

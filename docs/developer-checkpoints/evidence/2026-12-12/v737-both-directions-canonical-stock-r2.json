@@ -1,0 +1,289 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+  "site": [
+    282,
+    164,
+    509
+  ],
+  "browser": "159.0.8154.58",
+  "errors": [],
+  "build": "20261212-needlewatch-integrated-rc1",
+  "firstAscent": {
+    "launch": {
+      "x": 272.5,
+      "z": 251.3,
+      "feet": 8.000996249999998,
+      "yaw": 0,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "sill": {
+      "x": 272.5,
+      "z": 272.4110616912082,
+      "feet": 144.99999002521514,
+      "yaw": 0,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "receipts": [
+      [
+        "discovery:quest:frontier-survey-first-ascent",
+        {
+          "quest": "discovery:quest:frontier-survey-first-ascent"
+        }
+      ],
+      [
+        "windcut-updraft",
+        {
+          "id": "windcut-updraft",
+          "point": [
+            272,
+            8,
+            251
+          ]
+        }
+      ],
+      [
+        "windcut-gate",
+        {
+          "id": "windcut-gate",
+          "point": [
+            272,
+            145,
+            272
+          ]
+        }
+      ],
+      [
+        "discovery:quest:frontier-survey-first-ascent:complete",
+        {
+          "questId": "discovery:quest:frontier-survey-first-ascent",
+          "definitionVersion": 1,
+          "attempt": 1,
+          "scope": {
+            "worldId": "world:27206",
+            "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+            "generation": "adventure:windcut-first-ascent",
+            "actorId": "player:veilreach"
+          },
+          "objectiveCounts": {
+            "discovery:objective:frontier-survey-windcut-launch": 1,
+            "discovery:objective:frontier-survey-windcut-sill": 1
+          }
+        }
+      ]
+    ]
+  },
+  "stage": "reopen the same Adventure receipts offline",
+  "underCrown": {
+    "chamber": {
+      "x": 287.2362008771,
+      "z": 272.27574366871494,
+      "feet": 144.99999002521514,
+      "yaw": 0,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "stance": {
+      "x": 289.37305440646315,
+      "z": 275.47046355603857,
+      "feet": 144.99999002521514,
+      "yaw": 0,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "cell": [
+      290,
+      145,
+      275
+    ],
+    "receipts": [
+      [
+        "discovery:quest:frontier-survey-hollow-record",
+        {
+          "quest": "discovery:quest:frontier-survey-hollow-record"
+        }
+      ],
+      [
+        "windcut-hollow",
+        {
+          "id": "windcut-hollow",
+          "point": [
+            287,
+            145,
+            272
+          ]
+        }
+      ],
+      [
+        "veilreach:flora:hollow-lanterncap",
+        {
+          "id": "veilreach:flora:hollow-lanterncap",
+          "point": [
+            290,
+            145,
+            275
+          ]
+        }
+      ],
+      [
+        "discovery:quest:frontier-survey-hollow-record:complete",
+        {
+          "questId": "discovery:quest:frontier-survey-hollow-record",
+          "definitionVersion": 1,
+          "attempt": 1,
+          "scope": {
+            "worldId": "world:27206",
+            "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+            "generation": "adventure:windcut-under-crown",
+            "actorId": "player:veilreach"
+          },
+          "objectiveCounts": {
+            "discovery:objective:frontier-survey-hollow-chamber": 1,
+            "discovery:objective:frontier-survey-hollow-cap": 1
+          }
+        }
+      ]
+    ]
+  },
+  "surveyorLore": {
+    "entries": [
+      {
+        "name": "The First Mark",
+        "text": "We cut the first mark at the foot of the wind. A mark at the top is of no use to the crew still on the ground."
+      },
+      {
+        "name": "A Steady Light",
+        "text": "Oil splashes when the sill shakes. Keep the amber caps in the dry half of the chamber. Even a weak light is enough to see the north passage."
+      },
+      {
+        "name": "Two Lines Across",
+        "text": "Draw the south route and then walk it backward. A safe crossing has two landings. Write down the one you cannot see from the shelter."
+      }
+    ],
+    "exactOffline": true
+  },
+  "returnRoute": {
+    "landings": [
+      {
+        "x": 282.5,
+        "z": 531.5288764137725,
+        "feet": 9,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      {
+        "x": 282.5,
+        "z": 486.4805784373106,
+        "feet": 9,
+        "yaw": 3.141592653589793,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    ],
+    "receipts": [
+      [
+        "discovery:quest:frontier-survey-return-route",
+        {
+          "quest": "discovery:quest:frontier-survey-return-route"
+        }
+      ],
+      [
+        "gleamstep-north-to-south",
+        {
+          "id": "gleamstep-north-to-south",
+          "from": [
+            282,
+            9,
+            486
+          ],
+          "to": [
+            282,
+            9,
+            531
+          ]
+        }
+      ],
+      [
+        "gleamstep-south-to-north",
+        {
+          "id": "gleamstep-south-to-north",
+          "from": [
+            282,
+            9,
+            531
+          ],
+          "to": [
+            282,
+            9,
+            486
+          ]
+        }
+      ],
+      [
+        "discovery:quest:frontier-survey-return-route:complete",
+        {
+          "questId": "discovery:quest:frontier-survey-return-route",
+          "definitionVersion": 1,
+          "attempt": 1,
+          "scope": {
+            "worldId": "world:27206",
+            "profileId": "mythwrought-world-ascension-v93-windfold-needlewalk",
+            "generation": "adventure:gleamstep-return-route",
+            "actorId": "player:veilreach"
+          },
+          "objectiveCounts": {
+            "discovery:objective:frontier-survey-north-to-south": 1,
+            "discovery:objective:frontier-survey-south-to-north": 1
+          }
+        }
+      ]
+    ]
+  },
+  "frontierAchievements": {
+    "receipts": [
+      {
+        "revision": 1,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "adventure:achievement:claim",
+          "attemptId": "veilreach:achievement:both-directions",
+          "expectedRevision": 0,
+          "sourceRevision": "adventure:gleamstep-return-route:4",
+          "evidence": "{\"questId\":\"discovery:quest:frontier-survey-return-route\",\"sourceGeneration\":\"adventure:gleamstep-return-route\",\"revision\":4,\"claim\":\"discovery:quest:frontier-survey-return-route:complete\",\"requirements\":[\"adventure:gleamstep-return-route:4\"]}"
+        },
+        "claim": "veilreach:achievement:both-directions",
+        "outcome": "{\"questId\":\"discovery:quest:frontier-survey-return-route\",\"sourceGeneration\":\"adventure:gleamstep-return-route\",\"revision\":4,\"claim\":\"discovery:quest:frontier-survey-return-route:complete\",\"requirements\":[\"adventure:gleamstep-return-route:4\"]}"
+      }
+    ]
+  },
+  "failure": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'Frontier achievements' }).getByRole('heading', { name: 'Both Directions', exact: true }) to be visible\u001b[22m\n",
+  "startup": {
+    "profile": {
+      "kind": "mythwrought-generation-profile",
+      "version": 1,
+      "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+      "seed": 27206
+    },
+    "notice": "",
+    "worker": "http://127.0.0.1:4308/sw-m5.js"
+  },
+  "lastPose": {
+    "x": 0.5,
+    "z": 0.5,
+    "feet": 6,
+    "yaw": 3.141592653589793,
+    "seed": 27206,
+    "creative": false,
+    "onGround": true
+  },
+  "status": "Move, look, mine and place · ☰ for help"
+}

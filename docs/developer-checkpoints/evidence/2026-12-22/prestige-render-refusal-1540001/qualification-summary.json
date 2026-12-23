@@ -1,0 +1,52 @@
+{
+  "base": "74c153d1e0cbdafa1d65313a585edba927502ade",
+  "version": "20261222-v1540001",
+  "purpose": "Preserve actual measured stock renderer refusal and optionally avoid identical sealed failed staging replay. No renderer cap, terrain edit or admission relaxation.",
+  "patchSha256": "5fdb2f0e8cac14730c3446a5d0a1372b9ec88d169d236a311742218819c7c627",
+  "focused": "6/6 focused controls passed including actual staging and resident cap checks",
+  "localClosure": "a3092dc9b12cef2b8a69bd53ff5b2e7ffcacf4a906ada54d6dba11b81ec69acf",
+  "historicalSourceChecks": [
+    {
+      "stagingBytes": 4876536,
+      "section": "sky:-25,123,0",
+      "sourceRows": 462,
+      "stagingCap": 2097152,
+      "origin": [
+        -398,
+        8,
+        1969
+      ],
+      "residentFloorBytes": 1217910,
+      "source": "r2:temple:snow:large:01",
+      "residentCap": 884736,
+      "status": "historical advisory only; incomplete closure/owner provenance"
+    },
+    {
+      "origin": [
+        -396,
+        8,
+        1973
+      ],
+      "source": "r2:temple:snow:large:01",
+      "section": "sky:-25,123,0",
+      "status": "historical native refusal unmeasured; advisory only",
+      "sourceRows": 297
+    }
+  ],
+  "scope": "Only explicitly pinned exact prior evidence matching source, pose, site, complete owner before digest, rederived plan, host inputs and verified stock renderer closure can skip native scratch replay. Mismatch remains ordinary path; no browser/writer or native qualification claimed.",
+  "catalog": "All prior 251 unchanged",
+  "files": {
+    "src/civilization/settlement-materializer.mjs": "542ee4c11f76a66a1dc80c9d556d67f4bd49aa47146ee223268798400dcb318d",
+    "src/civilization/settlement-prestige.mjs": "9a6ab23ca4929e1256213165d5954e88aa33f3de77d75b725c667235fc4becee",
+    "src/terrain-mesh-composition.mjs": "ed3bb8946c6abaafa902c557f00485d78c49b3ec3547eb4b19cc1c8144911a3c",
+    "src/world-height-budget.mjs": "ccafa5de8cabd0a61c27f64545560eb4e257f466402636e6c0d3aa645dc11b14",
+    "tests/render-failure-evidence.test.mjs": "5b86ef84585f6197846cbc2641035f0adb5d35ee0f10d3c92b9016014eb67f4c",
+    "tests/upper-source-pressure.test.mjs": "8a69d247c8dacabd24ba1876e1ab345b87d11f5dcee582129be0b702ed34456b",
+    "tools/civilization/check-upper-source-pressure.mjs": "4240e5a2c6daaa939d7989c9678c089c391c97c22c2c11cdd7e46675a72551c3",
+    "tools/civilization/plan-initial-prestige-frontage.mjs": "5fcadf25216ee66efce80d71dd94c1ca732c752ab33abf8f55d3c9adb0fefe75",
+    "tools/civilization/prepare-initial-prestige.mjs": "1be26f7c717d0a410414d60840b0f95ab52eafbb25a61c00ffd170336474aef7",
+    "tools/civilization/prestige-dev/THROUGHPUT.md": "8eb34a17fcc285c7f1fdaa095a3e9d24da9074fbbd7c61eced69006152e088b0",
+    "tools/civilization/render-failure-evidence.mjs": "66ef020357e2450562d6ea60f03774fd6525451e6a9c8f0c3410c3a2dee084e7",
+    "tools/civilization/upper-source-pressure.mjs": "2b0d40717d5779d106dc05e8333e3536bdc6a05b987c0fb6b1d491cc8cef86b7"
+  }
+}

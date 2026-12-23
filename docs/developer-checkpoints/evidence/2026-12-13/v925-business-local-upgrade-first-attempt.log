@@ -1,0 +1,50 @@
+Home Screen failure state {
+  profile: {
+    kind: 'mythwrought-generation-profile',
+    version: 1,
+    generator: 'mythwrought-world-ascension-v41',
+    seed: 2026
+  },
+  release: '20261213-rotated-underworld-stairs-rc1',
+  distanceVertices: undefined,
+  nativeRenderer: undefined,
+  pendingChunks: '7',
+  notice: undefined,
+  saveKeys: [
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-exploration-v1-2026',
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-mobs-v1-seed-2026',
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-navigation00-observations-v1-2026',
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-sky-s1-clock-2026',
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-sky-s3-lunar-2026',
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-v002-world-2026',
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-v002-world-2026-four-biomes-profile-v1',
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-v002-world-2026-four-biomes-profile-v1-journal',
+    'mythwrought-mountain-v8-isolated-v1:mythwrought-v002-world-2026-integrity-v009'
+  ]
+} {
+  errors: [],
+  failedRequests: [],
+  offlineRequests: [],
+  browserErrors: []
+}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'mythwrought-world-ascension-v41'
+- 'mythwrought-five-surface-regions-mountain-v8'
+               ^
+
+    at file:///workspace/scratch/mythwrought-rotated-gallery/tests/veilreach-home-screen-browser.mjs:148:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'mythwrought-world-ascension-v41',
+  expected: 'mythwrought-five-surface-regions-mountain-v8',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

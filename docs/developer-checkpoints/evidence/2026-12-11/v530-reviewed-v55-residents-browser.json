@@ -1,0 +1,162 @@
+{
+  "release": "20261212-reviewed-v55-residents-rc1",
+  "chromium": "159.0.8154.58",
+  "identity": {
+    "site": "civ:surface-v1:27206:-1:-3",
+    "seed": 27206,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "receiptRevisions": [
+    1,
+    2
+  ],
+  "paving": [
+    -470,
+    10,
+    -1838
+  ],
+  "dungeon": {
+    "id": "fd:v1:27206:0:0",
+    "graph": "fd1:0f5adc125e04e293",
+    "entrance": [
+      567,
+      -182,
+      390
+    ],
+    "hub": [
+      597,
+      -182,
+      390
+    ],
+    "socket": [
+      556,
+      -182,
+      390
+    ],
+    "theme": "fallen-sanctuary",
+    "architecture": 6,
+    "closedGates": 10
+  },
+  "services": null,
+  "residents": {
+    "registered": [
+      {
+        "id": "citizen:desert-village:27206:-1:-3:small-011-family-room",
+        "registrationRevision": 1,
+        "placementRevision": 1
+      },
+      {
+        "id": "citizen:desert-village:27206:-1:-3:small-011-south-bedroom",
+        "registrationRevision": 1,
+        "placementRevision": 1
+      },
+      {
+        "id": "citizen:desert-village:27206:-1:-3:small-012-east-bedroom",
+        "registrationRevision": 1,
+        "placementRevision": 1
+      },
+      {
+        "id": "citizen:desert-village:27206:-1:-3:small-012-west-bedroom",
+        "registrationRevision": 1,
+        "placementRevision": 1
+      },
+      {
+        "id": "citizen:desert-village:27206:-1:-3:small-015-east-bedroom",
+        "registrationRevision": 1,
+        "placementRevision": 1
+      },
+      {
+        "id": "citizen:desert-village:27206:-1:-3:small-015-west-bedroom",
+        "registrationRevision": 1,
+        "placementRevision": 1
+      },
+      {
+        "id": "citizen:desert-village:27206:-1:-3:small-016-east-bedroom",
+        "registrationRevision": 1,
+        "placementRevision": 1
+      },
+      {
+        "id": "citizen:desert-village:27206:-1:-3:small-016-west-bedroom",
+        "registrationRevision": 1,
+        "placementRevision": 1
+      }
+    ],
+    "awake": 2,
+    "moving": {
+      "id": "citizen:desert-village:27206:-1:-3:small-011-family-room",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-home-door",
+      "restored": false,
+      "actor": {
+        "id": "mob-kzq-3",
+        "position": [
+          -440.5,
+          15,
+          -1849.4139911111113
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "saved": {
+      "id": "citizen:desert-village:27206:-1:-3:small-011-family-room",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-home-door",
+      "restored": false,
+      "actor": {
+        "id": "mob-kzq-3",
+        "position": [
+          -440.5,
+          15,
+          -1849.168657777778
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "restored": {
+      "id": "citizen:desert-village:27206:-1:-3:small-011-family-room",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-home-door",
+      "restored": true,
+      "actor": {
+        "id": "mob-kzq-5",
+        "position": [
+          -440.5,
+          15,
+          -1849.0459911111113
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "exactColdWorkday": true
+  },
+  "existingSlotsByteExact": true,
+  "stockNewWorld": true,
+  "startupTimings": [
+    {
+      "phase": "create the exact reviewed v55 village through New World",
+      "seed": 27206,
+      "elapsedMs": 22966
+    },
+    {
+      "phase": "restore the exact resident workday from the same cold offline world",
+      "seed": 27206,
+      "elapsedMs": 13073
+    },
+    {
+      "phase": "open pre-existing v55 and v56 saves without a settlement reservation",
+      "seed": 27206,
+      "elapsedMs": 11048
+    },
+    {
+      "phase": "open pre-existing v55 and v56 saves without a settlement reservation",
+      "seed": 27070,
+      "elapsedMs": 19946
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "site": "civ:surface-v1:-743:2:0",
+  "generator": "mythwrought-world-ascension-v39",
+  "surveys": [
+    {
+      "canonicalId": "r1:house:temperate:small:009",
+      "attempts": 300,
+      "refusals": {
+        "plot-reserved": 145,
+        "plot-surface": 152,
+        "road": 1,
+        "entrance": 1
+      },
+      "origin": [
+        1901,
+        10,
+        523
+      ],
+      "foundationCells": 1857
+    }
+  ],
+  "residence": {
+    "schema": 1,
+    "baseEdits": 39501,
+    "pack2Cells": 249,
+    "manual14Cells": 148,
+    "pack5Instances": 13,
+    "pack5ReplaySource": "journal",
+    "snapshotSha256": "02c8ac1f67d12866450dab7cf23fc65e226459e0b1421472fba19872aad9443a",
+    "buildings": [
+      {
+        "id": "r1:house:temperate:small:009",
+        "walkableCellsChecked": 435,
+        "doorPairsChecked": 9,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 1,
+          "from": [
+            1913.6,
+            10,
+            518.5
+          ],
+          "to": [
+            1913.6,
+            11.00063671875,
+            525.014583333333
+          ]
+        },
+        "links": [
+          {
+            "forward": {
+              "ok": true,
+              "frames": 1817,
+              "reached": 125,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 1893,
+              "reached": 125,
+              "reason": null
+            }
+          }
+        ]
+      }
+    ],
+    "retainedRoutes": [
+      {
+        "forward": {
+          "ok": true,
+          "frames": 2138,
+          "reached": 145,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 2157,
+          "reached": 145,
+          "reason": null
+        }
+      }
+    ],
+    "upperSections": 0,
+    "maximumUpperBytes": 0,
+    "priorConstructionRetained": true,
+    "stage": {
+      "bytes": 1762760,
+      "sha256": "a3bb2264a6a8ece2f47405ed510f9bf698fb75c77a65c4e6a17c1f5e663f86b9",
+      "format": 5,
+      "exactJournalRepair": true
+    }
+  },
+  "productionAdmitted": false
+}

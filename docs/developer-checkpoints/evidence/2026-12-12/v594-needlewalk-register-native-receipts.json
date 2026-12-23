@@ -1,0 +1,226 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v84",
+  "guardUnloaded": true,
+  "guardBeforeSolution": true,
+  "guardNeighbor": true,
+  "guardDuplicate": true,
+  "guardWithdrawn": true,
+  "dials": [
+    {
+      "kind": "dungeon-puzzle-progress",
+      "station": "lower",
+      "progress": {
+        "id": "puzzle:wind-register",
+        "step": 0,
+        "dials": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "solved": false,
+        "revision": 1
+      }
+    },
+    {
+      "kind": "dungeon-puzzle-progress",
+      "station": "sill",
+      "progress": {
+        "id": "puzzle:wind-register",
+        "step": 0,
+        "dials": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "solved": false,
+        "revision": 2
+      }
+    },
+    {
+      "kind": "dungeon-puzzle-progress",
+      "station": "sill",
+      "progress": {
+        "id": "puzzle:wind-register",
+        "step": 0,
+        "dials": [
+          1,
+          2,
+          0,
+          0
+        ],
+        "solved": false,
+        "revision": 3
+      }
+    },
+    {
+      "kind": "dungeon-puzzle-progress",
+      "station": "ridge",
+      "progress": {
+        "id": "puzzle:wind-register",
+        "step": 0,
+        "dials": [
+          1,
+          2,
+          1,
+          0
+        ],
+        "solved": false,
+        "revision": 4
+      }
+    },
+    {
+      "kind": "dungeon-puzzle-progress",
+      "station": "ridge",
+      "progress": {
+        "id": "puzzle:wind-register",
+        "step": 0,
+        "dials": [
+          1,
+          2,
+          2,
+          0
+        ],
+        "solved": false,
+        "revision": 5
+      }
+    },
+    {
+      "kind": "dungeon-puzzle-solved",
+      "station": "ridge",
+      "progress": {
+        "id": "puzzle:wind-register",
+        "step": 0,
+        "dials": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "solved": true,
+        "revision": 6
+      }
+    }
+  ],
+  "solution": {
+    "progress": {
+      "id": "puzzle:wind-register",
+      "step": 0,
+      "dials": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "solved": true,
+      "revision": 6
+    },
+    "openDoors": []
+  },
+  "stillSealed": true,
+  "once": true,
+  "exactOpen": true,
+  "unprojected": true,
+  "restored": true,
+  "aggregate": {
+    "version": 1,
+    "scope": "[\"world:27206\",\"mythwrought-world-ascension-v84\",\"needlewalk-survey-vault-v1\"]",
+    "revision": 7,
+    "state": "{\"progress\":{\"id\":\"puzzle:wind-register\",\"step\":0,\"dials\":[1,2,3,0],\"solved\":true,\"revision\":6},\"openDoors\":[\"concealed-stone\"]}",
+    "receipts": [
+      {
+        "revision": 1,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "dungeon:puzzle:interact",
+          "sourceRevision": "needlewalk-survey-vault-v1",
+          "attemptId": "puzzle:wind-register/1",
+          "expectedRevision": 0,
+          "evidence": "{\"station\":\"lower\",\"body\":[218.5,140,285.5]}"
+        },
+        "claim": "puzzle:wind-register/1",
+        "outcome": "{\"kind\":\"dungeon-puzzle-progress\",\"station\":\"lower\",\"progress\":{\"id\":\"puzzle:wind-register\",\"step\":0,\"dials\":[1,0,0,0],\"solved\":false,\"revision\":1}}"
+      },
+      {
+        "revision": 2,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "dungeon:puzzle:interact",
+          "sourceRevision": "needlewalk-survey-vault-v1",
+          "attemptId": "puzzle:wind-register/2",
+          "expectedRevision": 1,
+          "evidence": "{\"station\":\"sill\",\"body\":[220.5,140,285.5]}"
+        },
+        "claim": "puzzle:wind-register/2",
+        "outcome": "{\"kind\":\"dungeon-puzzle-progress\",\"station\":\"sill\",\"progress\":{\"id\":\"puzzle:wind-register\",\"step\":0,\"dials\":[1,1,0,0],\"solved\":false,\"revision\":2}}"
+      },
+      {
+        "revision": 3,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "dungeon:puzzle:interact",
+          "sourceRevision": "needlewalk-survey-vault-v1",
+          "attemptId": "puzzle:wind-register/3",
+          "expectedRevision": 2,
+          "evidence": "{\"station\":\"sill\",\"body\":[220.5,140,285.5]}"
+        },
+        "claim": "puzzle:wind-register/3",
+        "outcome": "{\"kind\":\"dungeon-puzzle-progress\",\"station\":\"sill\",\"progress\":{\"id\":\"puzzle:wind-register\",\"step\":0,\"dials\":[1,2,0,0],\"solved\":false,\"revision\":3}}"
+      },
+      {
+        "revision": 4,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "dungeon:puzzle:interact",
+          "sourceRevision": "needlewalk-survey-vault-v1",
+          "attemptId": "puzzle:wind-register/4",
+          "expectedRevision": 3,
+          "evidence": "{\"station\":\"ridge\",\"body\":[218.5,140,286.5]}"
+        },
+        "claim": "puzzle:wind-register/4",
+        "outcome": "{\"kind\":\"dungeon-puzzle-progress\",\"station\":\"ridge\",\"progress\":{\"id\":\"puzzle:wind-register\",\"step\":0,\"dials\":[1,2,1,0],\"solved\":false,\"revision\":4}}"
+      },
+      {
+        "revision": 5,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "dungeon:puzzle:interact",
+          "sourceRevision": "needlewalk-survey-vault-v1",
+          "attemptId": "puzzle:wind-register/5",
+          "expectedRevision": 4,
+          "evidence": "{\"station\":\"ridge\",\"body\":[218.5,140,286.5]}"
+        },
+        "claim": "puzzle:wind-register/5",
+        "outcome": "{\"kind\":\"dungeon-puzzle-progress\",\"station\":\"ridge\",\"progress\":{\"id\":\"puzzle:wind-register\",\"step\":0,\"dials\":[1,2,2,0],\"solved\":false,\"revision\":5}}"
+      },
+      {
+        "revision": 6,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "dungeon:puzzle:interact",
+          "sourceRevision": "needlewalk-survey-vault-v1",
+          "attemptId": "puzzle:wind-register/6",
+          "expectedRevision": 5,
+          "evidence": "{\"station\":\"ridge\",\"body\":[218.5,140,286.5]}"
+        },
+        "claim": "puzzle:wind-register/6",
+        "outcome": "{\"kind\":\"dungeon-puzzle-solved\",\"station\":\"ridge\",\"progress\":{\"id\":\"puzzle:wind-register\",\"step\":0,\"dials\":[1,2,3,0],\"solved\":true,\"revision\":6}}"
+      },
+      {
+        "revision": 7,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "dungeon:concealed-door:reveal",
+          "sourceRevision": "needlewalk-survey-vault-v1",
+          "attemptId": "concealed-stone",
+          "expectedRevision": 6,
+          "evidence": "{\"station\":\"concealed-stone\",\"body\":[211.5,140,281.5]}"
+        },
+        "claim": "concealed-stone",
+        "outcome": "{\"kind\":\"dungeon-concealed-door-revealed\",\"edgeId\":\"concealed-stone\",\"remove\":[[210,140,282],[210,141,282],[210,142,282],[211,140,282],[211,141,282],[211,142,282],[212,140,282],[212,141,282],[212,142,282]],\"layoutDigest\":\"needlewalk-survey-vault-v1\"}"
+      }
+    ]
+  }
+}

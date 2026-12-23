@@ -1,0 +1,3070 @@
+{
+  "queueSha256": "e6cc8d21c1a3632bfa97fe89cd7fd5e733542f439caddae5b5c619fb61bc5791",
+  "architectureSha256": "465195d7e941df2568b04f7abc9cec391cdfc3ce2a31ca68eb1e383971da909d",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "heights": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18
+  ],
+  "matrix": [
+    0,
+    4,
+    8,
+    12
+  ],
+  "inheritedApprovedControl": "r3:watchtower:temperate:large:1 was not re-executed",
+  "cohort": [
+    {
+      "canonicalId": "r3:watchtower:snow:small:4",
+      "version": "f87cdd0e4b294ba1b525a754465d03bb9ea48878068cfa32900478fe9e978f0c",
+      "eligibleClasses": [
+        "village",
+        "town"
+      ],
+      "dimensions": [
+        34,
+        35,
+        45
+      ],
+      "manual14": 2208,
+      "pack3": 950,
+      "pack5": 1867,
+      "legacyOverage": 160,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:snow:medium:3",
+      "version": "5caa1bd58802ca45d71e442434849e196cd9b95169c6688e65aeb9b2b3b3741d",
+      "eligibleClasses": [
+        "village",
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        42,
+        31,
+        48
+      ],
+      "manual14": 2276,
+      "pack3": 1563,
+      "pack5": 2475,
+      "legacyOverage": 228,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:desert:small:5",
+      "version": "74260338f2f1688a6fe59af77648f72a37ac177ca6e7de6363af139cc4f2d7fe",
+      "eligibleClasses": [
+        "village",
+        "town"
+      ],
+      "dimensions": [
+        38,
+        34,
+        44
+      ],
+      "manual14": 2323,
+      "pack3": 739,
+      "pack5": 1788,
+      "legacyOverage": 275,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:temperate:small:3",
+      "version": "21e074dff1d2ba6c4997095a091841cd11078d4358b15c4c86090bf70014b626",
+      "eligibleClasses": [
+        "village",
+        "town"
+      ],
+      "dimensions": [
+        28,
+        25,
+        34
+      ],
+      "manual14": 2373,
+      "pack3": 668,
+      "pack5": 3,
+      "legacyOverage": 325,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:mountain:small:2",
+      "version": "e02126038e438a289ca0946f35d23e10879ca73cccc98c383787e95d5e65c5a1",
+      "eligibleClasses": [
+        "village",
+        "town"
+      ],
+      "dimensions": [
+        28,
+        27,
+        33
+      ],
+      "manual14": 2472,
+      "pack3": 488,
+      "pack5": 3,
+      "legacyOverage": 424,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:temperate:large:1",
+      "version": "4eacfe7051512366eb44bd8cb1b0ded4b6c3b8337cfd89a66e3000a1fb26a17b",
+      "eligibleClasses": [
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        23,
+        24,
+        28
+      ],
+      "manual14": 2628,
+      "pack3": 65,
+      "pack5": 0,
+      "legacyOverage": 580,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:desert:medium:3",
+      "version": "c7478c4c7b357f46a02f98c51805f9b9b5f7158f0b83eef1891c89f861790869",
+      "eligibleClasses": [
+        "village",
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        41,
+        30,
+        45
+      ],
+      "manual14": 2692,
+      "pack3": 1305,
+      "pack5": 1982,
+      "legacyOverage": 644,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:snow:large:2",
+      "version": "4cbe55a481e480009f4dc2ed16a4980b249b1f169e1539d886b1a1f7701218e3",
+      "eligibleClasses": [
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        51,
+        33,
+        58
+      ],
+      "manual14": 2704,
+      "pack3": 1573,
+      "pack5": 3070,
+      "legacyOverage": 656,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:snow:large:3",
+      "version": "b29851fe46ccf46d6754c2ea2b89962f357ad11dac661bfbc3b76a51e5b18f97",
+      "eligibleClasses": [
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        57,
+        36,
+        64
+      ],
+      "manual14": 3224,
+      "pack3": 4922,
+      "pack5": 4149,
+      "legacyOverage": 1176,
+      "expansionFits": true,
+      "pack3Fits": false,
+      "pack5Fits": false
+    },
+    {
+      "canonicalId": "r3:watchtower:mountain:small:3",
+      "version": "97b039f9b2b64e22f886814e722266bee50b078f27e262d75523f8187aa5f7af",
+      "eligibleClasses": [
+        "village",
+        "town"
+      ],
+      "dimensions": [
+        33,
+        27,
+        38
+      ],
+      "manual14": 3240,
+      "pack3": 683,
+      "pack5": 3,
+      "legacyOverage": 1192,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:temperate:medium:2",
+      "version": "d22b16e0e97aacb238603ac78c67e963f35a8cfc37fe96471252b502cc9f284a",
+      "eligibleClasses": [
+        "village",
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        34,
+        28,
+        42
+      ],
+      "manual14": 3316,
+      "pack3": 698,
+      "pack5": 3,
+      "legacyOverage": 1268,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:desert:medium:5",
+      "version": "8dd8721b4010720a7f35ff71cc2e4377bc1b1a2d25a8001470b8eda6b4652920",
+      "eligibleClasses": [
+        "village",
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        48,
+        39,
+        58
+      ],
+      "manual14": 3370,
+      "pack3": 1264,
+      "pack5": 2786,
+      "legacyOverage": 1322,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:snow:medium:5",
+      "version": "07209ba8ec2bd3d879c288e965748de6a1ef28076b35dc87c716389d6ea77370",
+      "eligibleClasses": [
+        "village",
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        51,
+        40,
+        63
+      ],
+      "manual14": 3383,
+      "pack3": 1567,
+      "pack5": 3597,
+      "legacyOverage": 1335,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:temperate:small:5",
+      "version": "2d0a998f8837465f24df04a77c5bab866504534e42d2020286a5bcb651590922",
+      "eligibleClasses": [
+        "village",
+        "town"
+      ],
+      "dimensions": [
+        34,
+        35,
+        45
+      ],
+      "manual14": 3409,
+      "pack3": 599,
+      "pack5": 7,
+      "legacyOverage": 1361,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:desert:medium:4",
+      "version": "ce7f8885286c38d0f85c71ad3539ec52ba569bac51ed77b2e10327c3b8295bab",
+      "eligibleClasses": [
+        "village",
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        46,
+        39,
+        54
+      ],
+      "manual14": 3430,
+      "pack3": 1483,
+      "pack5": 3430,
+      "legacyOverage": 1382,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:desert:large:2",
+      "version": "d18a926a85bb496fcfe568f9ca408632e9ce78cd2a9064354d0da35580d0b2b4",
+      "eligibleClasses": [
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        53,
+        33,
+        52
+      ],
+      "manual14": 3433,
+      "pack3": 1674,
+      "pack5": 2597,
+      "legacyOverage": 1385,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:temperate:small:4",
+      "version": "1d928034795a70535e0496f787b4f4a306fe43e0cdc3350730b71422ac262504",
+      "eligibleClasses": [
+        "village",
+        "town"
+      ],
+      "dimensions": [
+        32,
+        35,
+        43
+      ],
+      "manual14": 3726,
+      "pack3": 585,
+      "pack5": 3,
+      "legacyOverage": 1678,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:desert:large:3",
+      "version": "2a1c6a7dc52c96b89a090c64665c250f637786e1891be24df05617a9f9a843ce",
+      "eligibleClasses": [
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        56,
+        35,
+        59
+      ],
+      "manual14": 4091,
+      "pack3": 1602,
+      "pack5": 3185,
+      "legacyOverage": 2043,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:snow:medium:4",
+      "version": "652af4a09253cccb9785f76114af03b32eef365d39eb58e30012670b59eba8e4",
+      "eligibleClasses": [
+        "village",
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        48,
+        40,
+        58
+      ],
+      "manual14": 4096,
+      "pack3": 2159,
+      "pack5": 3097,
+      "legacyOverage": 2048,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:mountain:medium:2",
+      "version": "df3592fe977143612ac64c14e53c42b8da78ab6ec519c7a0e4f124224a7e6bae",
+      "eligibleClasses": [
+        "village",
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        38,
+        31,
+        47
+      ],
+      "manual14": 4118,
+      "pack3": 686,
+      "pack5": 3,
+      "legacyOverage": 2070,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:temperate:medium:3",
+      "version": "086467dc9930bba8dfc9ced0ca86b76321899cb2840097b0d705d48c8d2b51f0",
+      "eligibleClasses": [
+        "village",
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        39,
+        30,
+        46
+      ],
+      "manual14": 4126,
+      "pack3": 1489,
+      "pack5": 3,
+      "legacyOverage": 2078,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:snow:large:5",
+      "version": "d9f694798e173cc18343a21be46be3dabd2a09a48547ef7136ccaed8a5cc2f4a",
+      "eligibleClasses": [
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        68,
+        46,
+        78
+      ],
+      "manual14": 4410,
+      "pack3": 4212,
+      "pack5": 5834,
+      "legacyOverage": 2362,
+      "expansionFits": true,
+      "pack3Fits": false,
+      "pack5Fits": false
+    },
+    {
+      "canonicalId": "r3:watchtower:mountain:small:5",
+      "version": "83b3723bdbc2deeb95c2d244d0cc75701af8828500e5294784786fa8fdf30e86",
+      "eligibleClasses": [
+        "village",
+        "town"
+      ],
+      "dimensions": [
+        40,
+        36,
+        49
+      ],
+      "manual14": 4444,
+      "pack3": 1002,
+      "pack5": 9,
+      "legacyOverage": 2396,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:mountain:small:4",
+      "version": "d9734412bf9e8e9a7b130bcb2eefa8e92df06ea7a31e583e3069f9e911f47dd8",
+      "eligibleClasses": [
+        "village",
+        "town"
+      ],
+      "dimensions": [
+        37,
+        36,
+        47
+      ],
+      "manual14": 4912,
+      "pack3": 960,
+      "pack5": 3,
+      "legacyOverage": 2864,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:desert:large:4",
+      "version": "068a3a248cf08bd77c9402e6f845565e9e61542fc6ae1d79b14da4c28428a168",
+      "eligibleClasses": [
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        65,
+        45,
+        72
+      ],
+      "manual14": 5638,
+      "pack3": 3845,
+      "pack5": 6126,
+      "legacyOverage": 3590,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": false
+    },
+    {
+      "canonicalId": "r3:watchtower:mountain:medium:3",
+      "version": "5c159e49d6026a6660953baad79ee8ef4e0e80430562997c3e04158f792f1919",
+      "eligibleClasses": [
+        "village",
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        45,
+        32,
+        50
+      ],
+      "manual14": 5674,
+      "pack3": 1281,
+      "pack5": 3,
+      "legacyOverage": 3626,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:temperate:medium:5",
+      "version": "2f88c3bf30a1ea443094aa96e8f14099ae90e1f1f1624cbfa1d16001a6b26391",
+      "eligibleClasses": [
+        "village",
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        51,
+        39,
+        59
+      ],
+      "manual14": 5793,
+      "pack3": 1567,
+      "pack5": 15,
+      "legacyOverage": 3745,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:temperate:large:2",
+      "version": "0ebeecd256f30e2bd8a0cbf1dc330d5fcde50be2972a163d22b375485008cf0f",
+      "eligibleClasses": [
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        50,
+        32,
+        55
+      ],
+      "manual14": 5890,
+      "pack3": 2017,
+      "pack5": 3,
+      "legacyOverage": 3842,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:desert:large:5",
+      "version": "8ae4b5ae06b39e496e9361affc40da0511e5122e4a0bf740a51018ffc22fbf14",
+      "eligibleClasses": [
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        69,
+        45,
+        77
+      ],
+      "manual14": 5949,
+      "pack3": 3023,
+      "pack5": 4758,
+      "legacyOverage": 3901,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": false
+    },
+    {
+      "canonicalId": "r3:watchtower:temperate:medium:4",
+      "version": "6b269cf21ea2311444c7d443b78b84528ce12f9f7096da710747876c3b0d814f",
+      "eligibleClasses": [
+        "village",
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        47,
+        39,
+        56
+      ],
+      "manual14": 6248,
+      "pack3": 1525,
+      "pack5": 3,
+      "legacyOverage": 4200,
+      "expansionFits": false,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:snow:large:4",
+      "version": "42479cdd0207283c773023a2961178cf2cdb3d54f9bf18c0ed5803c7a1e89fef",
+      "eligibleClasses": [
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        66,
+        46,
+        76
+      ],
+      "manual14": 6450,
+      "pack3": 5197,
+      "pack5": 5613,
+      "legacyOverage": 4402,
+      "expansionFits": false,
+      "pack3Fits": false,
+      "pack5Fits": false
+    },
+    {
+      "canonicalId": "r3:watchtower:mountain:large:2",
+      "version": "9d972fdd37b130ef4825c02e2cdc54a6e8a5fc3adae4eaa46d6506184d9dd312",
+      "eligibleClasses": [
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        55,
+        35,
+        59
+      ],
+      "manual14": 7419,
+      "pack3": 2140,
+      "pack5": 3,
+      "legacyOverage": 5371,
+      "expansionFits": false,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:temperate:large:3",
+      "version": "f6d23712f5e7ffe87480f031f2d229da7365ef9fde5277cb415cbc4f9f1e8a16",
+      "eligibleClasses": [
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        55,
+        35,
+        61
+      ],
+      "manual14": 7419,
+      "pack3": 2701,
+      "pack5": 3,
+      "legacyOverage": 5371,
+      "expansionFits": false,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:mountain:medium:5",
+      "version": "971e4176c7f382cc3382c206f2e6c720658ca5608ac88a4db5821af56bc055b4",
+      "eligibleClasses": [
+        "village",
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        53,
+        41,
+        64
+      ],
+      "manual14": 7806,
+      "pack3": 1069,
+      "pack5": 27,
+      "legacyOverage": 5758,
+      "expansionFits": false,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:mountain:medium:4",
+      "version": "c2ce63e8b9a214f17ce4ed83871790b152e10cb2330d859556f97b7b7e1c615c",
+      "eligibleClasses": [
+        "village",
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        51,
+        41,
+        61
+      ],
+      "manual14": 8121,
+      "pack3": 1716,
+      "pack5": 3,
+      "legacyOverage": 6073,
+      "expansionFits": false,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:mountain:large:3",
+      "version": "edfa57e8d4c7fee214ed1e43ac835786ff3c568ac75b7d52cc10873cd0a02bf8",
+      "eligibleClasses": [
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        60,
+        37,
+        66
+      ],
+      "manual14": 8987,
+      "pack3": 4398,
+      "pack5": 3,
+      "legacyOverage": 6939,
+      "expansionFits": false,
+      "pack3Fits": false,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:temperate:large:5",
+      "version": "39347712a90e5c3d2da96231463cdcc14448268df0a933e755d4ea03f048b718",
+      "eligibleClasses": [
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        66,
+        45,
+        78
+      ],
+      "manual14": 9839,
+      "pack3": 2496,
+      "pack5": 17,
+      "legacyOverage": 7791,
+      "expansionFits": false,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:temperate:large:4",
+      "version": "66d65ee9610cc057c4673ff4ca59f695b6dc9965693d2d1aaf47ef074ecb6c83",
+      "eligibleClasses": [
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        63,
+        45,
+        74
+      ],
+      "manual14": 11026,
+      "pack3": 3098,
+      "pack5": 3,
+      "legacyOverage": 8978,
+      "expansionFits": false,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:mountain:large:5",
+      "version": "22e84c00c2c3d0f1c97cb06c25c2fa25c6520f08707e94d7af01d3650a85eb22",
+      "eligibleClasses": [
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        73,
+        47,
+        82
+      ],
+      "manual14": 12877,
+      "pack3": 3388,
+      "pack5": 30,
+      "legacyOverage": 10829,
+      "expansionFits": false,
+      "pack3Fits": true,
+      "pack5Fits": true
+    },
+    {
+      "canonicalId": "r3:watchtower:mountain:large:4",
+      "version": "02396be1d41f71b83b1397056b5eaffe4ebbf02e684eee0025bcc2bcf37f1693",
+      "eligibleClasses": [
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        69,
+        47,
+        78
+      ],
+      "manual14": 13375,
+      "pack3": 3886,
+      "pack5": 3,
+      "legacyOverage": 11327,
+      "expansionFits": false,
+      "pack3Fits": true,
+      "pack5Fits": true
+    }
+  ],
+  "exactResults": [
+    {
+      "canonicalId": "r3:watchtower:temperate:small:3",
+      "version": "21e074dff1d2ba6c4997095a091841cd11078d4358b15c4c86090bf70014b626",
+      "eligibleClasses": [
+        "village",
+        "town"
+      ],
+      "dimensions": [
+        28,
+        25,
+        34
+      ],
+      "manual14": 2373,
+      "pack3": 668,
+      "pack5": [
+        {
+          "at": [
+            9,
+            2,
+            10
+          ],
+          "module": "regional-inset-01",
+          "material": "pack5:079",
+          "authoredVariant": null,
+          "authoredRefusal": "Pack 5 requires an explicit authored variant",
+          "diagnosticVariant": "chalk-lime",
+          "attachment": "wall",
+          "required": [
+            9,
+            2,
+            9
+          ],
+          "originalBacking": null,
+          "attempt": {
+            "ok": false,
+            "reason": "Missing world attachment"
+          }
+        },
+        {
+          "at": [
+            9,
+            3,
+            10
+          ],
+          "module": "regional-inset-01",
+          "material": "pack5:079",
+          "authoredVariant": null,
+          "authoredRefusal": "Pack 5 requires an explicit authored variant",
+          "diagnosticVariant": "chalk-lime",
+          "attachment": "wall",
+          "required": [
+            9,
+            3,
+            9
+          ],
+          "originalBacking": null,
+          "attempt": {
+            "ok": false,
+            "reason": "Missing world attachment"
+          }
+        },
+        {
+          "at": [
+            9,
+            4,
+            10
+          ],
+          "module": "regional-inset-01",
+          "material": "pack5:079",
+          "authoredVariant": null,
+          "authoredRefusal": "Pack 5 requires an explicit authored variant",
+          "diagnosticVariant": "chalk-lime",
+          "attachment": "wall",
+          "required": [
+            9,
+            4,
+            9
+          ],
+          "originalBacking": null,
+          "attempt": {
+            "ok": false,
+            "reason": "Missing world attachment"
+          }
+        }
+      ],
+      "legacyOverage": 325,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true,
+      "blob": "affa871fb066a06c88c992c0c5bd5ed7f42d48ac",
+      "sourcePath": "src/building-pool/roadmap-3b/m2-watchtower-variant3-first.mjs",
+      "receivingRefusal": "Original module cell needs a verified material and orientation: pack5:079",
+      "manualFits": [
+        [
+          4,
+          10,
+          4
+        ],
+        [
+          4,
+          10,
+          8
+        ],
+        [
+          4,
+          10,
+          12
+        ],
+        [
+          8,
+          10,
+          8
+        ],
+        [
+          12,
+          10,
+          8
+        ],
+        [
+          0,
+          12,
+          4
+        ],
+        [
+          0,
+          12,
+          8
+        ],
+        [
+          0,
+          12,
+          12
+        ],
+        [
+          4,
+          12,
+          4
+        ],
+        [
+          4,
+          12,
+          8
+        ],
+        [
+          4,
+          12,
+          12
+        ],
+        [
+          8,
+          12,
+          8
+        ],
+        [
+          12,
+          12,
+          4
+        ],
+        [
+          12,
+          12,
+          8
+        ],
+        [
+          12,
+          12,
+          12
+        ],
+        [
+          0,
+          14,
+          0
+        ],
+        [
+          0,
+          14,
+          4
+        ],
+        [
+          0,
+          14,
+          8
+        ],
+        [
+          0,
+          14,
+          12
+        ],
+        [
+          4,
+          14,
+          0
+        ],
+        [
+          4,
+          14,
+          4
+        ],
+        [
+          4,
+          14,
+          8
+        ],
+        [
+          4,
+          14,
+          12
+        ],
+        [
+          8,
+          14,
+          4
+        ],
+        [
+          8,
+          14,
+          8
+        ],
+        [
+          8,
+          14,
+          12
+        ],
+        [
+          12,
+          14,
+          4
+        ],
+        [
+          12,
+          14,
+          8
+        ],
+        [
+          12,
+          14,
+          12
+        ],
+        [
+          0,
+          16,
+          0
+        ],
+        [
+          0,
+          16,
+          4
+        ],
+        [
+          0,
+          16,
+          8
+        ],
+        [
+          0,
+          16,
+          12
+        ],
+        [
+          4,
+          16,
+          0
+        ],
+        [
+          4,
+          16,
+          4
+        ],
+        [
+          4,
+          16,
+          8
+        ],
+        [
+          4,
+          16,
+          12
+        ],
+        [
+          8,
+          16,
+          0
+        ],
+        [
+          8,
+          16,
+          4
+        ],
+        [
+          8,
+          16,
+          8
+        ],
+        [
+          8,
+          16,
+          12
+        ],
+        [
+          12,
+          16,
+          4
+        ],
+        [
+          12,
+          16,
+          8
+        ],
+        [
+          12,
+          16,
+          12
+        ],
+        [
+          0,
+          18,
+          12
+        ],
+        [
+          4,
+          18,
+          4
+        ],
+        [
+          4,
+          18,
+          8
+        ],
+        [
+          4,
+          18,
+          12
+        ],
+        [
+          8,
+          18,
+          8
+        ],
+        [
+          8,
+          18,
+          12
+        ],
+        [
+          12,
+          18,
+          8
+        ],
+        [
+          12,
+          18,
+          12
+        ]
+      ],
+      "roofFits": [],
+      "bothFit": [],
+      "diagnosticPack5AttachmentFits": false,
+      "originalUnimplementedFeatures": [
+        {
+          "name": "unbuilt smoke warning",
+          "position": [
+            10,
+            12,
+            3
+          ],
+          "assetRef": null,
+          "unresolvedDependency": "Signal and fire not implemented"
+        }
+      ]
+    },
+    {
+      "canonicalId": "r3:watchtower:temperate:medium:2",
+      "version": "d22b16e0e97aacb238603ac78c67e963f35a8cfc37fe96471252b502cc9f284a",
+      "eligibleClasses": [
+        "village",
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        34,
+        28,
+        42
+      ],
+      "manual14": 3316,
+      "pack3": 698,
+      "pack5": [
+        {
+          "at": [
+            3,
+            2,
+            8
+          ],
+          "module": "regional-inset-01",
+          "material": "pack5:079",
+          "authoredVariant": null,
+          "authoredRefusal": "Pack 5 requires an explicit authored variant",
+          "diagnosticVariant": "chalk-lime",
+          "attachment": "wall",
+          "required": [
+            3,
+            2,
+            7
+          ],
+          "originalBacking": null,
+          "attempt": {
+            "ok": false,
+            "reason": "Missing world attachment"
+          }
+        },
+        {
+          "at": [
+            3,
+            3,
+            8
+          ],
+          "module": "regional-inset-01",
+          "material": "pack5:079",
+          "authoredVariant": null,
+          "authoredRefusal": "Pack 5 requires an explicit authored variant",
+          "diagnosticVariant": "chalk-lime",
+          "attachment": "wall",
+          "required": [
+            3,
+            3,
+            7
+          ],
+          "originalBacking": null,
+          "attempt": {
+            "ok": false,
+            "reason": "Missing world attachment"
+          }
+        },
+        {
+          "at": [
+            3,
+            4,
+            8
+          ],
+          "module": "regional-inset-01",
+          "material": "pack5:079",
+          "authoredVariant": null,
+          "authoredRefusal": "Pack 5 requires an explicit authored variant",
+          "diagnosticVariant": "chalk-lime",
+          "attachment": "wall",
+          "required": [
+            3,
+            4,
+            7
+          ],
+          "originalBacking": null,
+          "attempt": {
+            "ok": false,
+            "reason": "Missing world attachment"
+          }
+        }
+      ],
+      "legacyOverage": 1268,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true,
+      "blob": "d8f50ee663bf94eb538eb31a341fbce615bb4174",
+      "sourcePath": "src/building-pool/roadmap-3b/m2-watchtower-variant2-medium-large.mjs",
+      "receivingRefusal": "Original module cell needs a verified material and orientation: pack5:079",
+      "manualFits": [
+        [
+          4,
+          8,
+          4
+        ],
+        [
+          4,
+          8,
+          8
+        ],
+        [
+          4,
+          8,
+          12
+        ],
+        [
+          8,
+          8,
+          4
+        ],
+        [
+          8,
+          8,
+          8
+        ],
+        [
+          8,
+          8,
+          12
+        ],
+        [
+          12,
+          8,
+          4
+        ],
+        [
+          12,
+          8,
+          8
+        ],
+        [
+          12,
+          8,
+          12
+        ],
+        [
+          4,
+          10,
+          4
+        ],
+        [
+          4,
+          10,
+          8
+        ],
+        [
+          4,
+          10,
+          12
+        ],
+        [
+          8,
+          10,
+          0
+        ],
+        [
+          8,
+          10,
+          4
+        ],
+        [
+          8,
+          10,
+          8
+        ],
+        [
+          8,
+          10,
+          12
+        ],
+        [
+          12,
+          10,
+          0
+        ],
+        [
+          12,
+          10,
+          4
+        ],
+        [
+          12,
+          10,
+          8
+        ],
+        [
+          12,
+          10,
+          12
+        ],
+        [
+          0,
+          12,
+          8
+        ],
+        [
+          4,
+          12,
+          4
+        ],
+        [
+          4,
+          12,
+          8
+        ],
+        [
+          4,
+          12,
+          12
+        ],
+        [
+          8,
+          12,
+          0
+        ],
+        [
+          8,
+          12,
+          4
+        ],
+        [
+          8,
+          12,
+          8
+        ],
+        [
+          8,
+          12,
+          12
+        ],
+        [
+          12,
+          12,
+          0
+        ],
+        [
+          12,
+          12,
+          4
+        ],
+        [
+          12,
+          12,
+          8
+        ],
+        [
+          12,
+          12,
+          12
+        ],
+        [
+          0,
+          14,
+          4
+        ],
+        [
+          0,
+          14,
+          8
+        ],
+        [
+          0,
+          14,
+          12
+        ],
+        [
+          4,
+          14,
+          0
+        ],
+        [
+          4,
+          14,
+          4
+        ],
+        [
+          4,
+          14,
+          8
+        ],
+        [
+          4,
+          14,
+          12
+        ],
+        [
+          8,
+          14,
+          0
+        ],
+        [
+          8,
+          14,
+          4
+        ],
+        [
+          8,
+          14,
+          8
+        ],
+        [
+          8,
+          14,
+          12
+        ],
+        [
+          12,
+          14,
+          0
+        ],
+        [
+          12,
+          14,
+          4
+        ],
+        [
+          12,
+          14,
+          8
+        ],
+        [
+          12,
+          14,
+          12
+        ],
+        [
+          0,
+          16,
+          0
+        ],
+        [
+          0,
+          16,
+          4
+        ],
+        [
+          0,
+          16,
+          8
+        ],
+        [
+          0,
+          16,
+          12
+        ],
+        [
+          4,
+          16,
+          0
+        ],
+        [
+          4,
+          16,
+          4
+        ],
+        [
+          4,
+          16,
+          8
+        ],
+        [
+          4,
+          16,
+          12
+        ],
+        [
+          8,
+          16,
+          0
+        ],
+        [
+          8,
+          16,
+          4
+        ],
+        [
+          8,
+          16,
+          8
+        ],
+        [
+          8,
+          16,
+          12
+        ],
+        [
+          12,
+          16,
+          4
+        ],
+        [
+          12,
+          16,
+          8
+        ],
+        [
+          12,
+          16,
+          12
+        ],
+        [
+          0,
+          18,
+          12
+        ],
+        [
+          4,
+          18,
+          4
+        ],
+        [
+          4,
+          18,
+          8
+        ],
+        [
+          4,
+          18,
+          12
+        ],
+        [
+          8,
+          18,
+          4
+        ],
+        [
+          8,
+          18,
+          8
+        ],
+        [
+          8,
+          18,
+          12
+        ],
+        [
+          12,
+          18,
+          4
+        ],
+        [
+          12,
+          18,
+          8
+        ],
+        [
+          12,
+          18,
+          12
+        ]
+      ],
+      "roofFits": [],
+      "bothFit": [],
+      "diagnosticPack5AttachmentFits": false,
+      "originalUnimplementedFeatures": [
+        {
+          "name": "unbuilt smoke warning",
+          "position": [
+            13,
+            15,
+            3
+          ],
+          "assetRef": null,
+          "unresolvedDependency": "Signal and fire not implemented"
+        }
+      ]
+    },
+    {
+      "canonicalId": "r3:watchtower:temperate:small:5",
+      "version": "2d0a998f8837465f24df04a77c5bab866504534e42d2020286a5bcb651590922",
+      "eligibleClasses": [
+        "village",
+        "town"
+      ],
+      "dimensions": [
+        34,
+        35,
+        45
+      ],
+      "manual14": 3409,
+      "pack3": 599,
+      "pack5": [
+        {
+          "at": [
+            23,
+            15,
+            3
+          ],
+          "module": "skybridge-source-parapet-01",
+          "material": "pack5:079",
+          "authoredVariant": null,
+          "authoredRefusal": "Pack 5 requires an explicit authored variant",
+          "diagnosticVariant": "chalk-lime",
+          "attachment": "wall",
+          "required": [
+            23,
+            15,
+            2
+          ],
+          "originalBacking": null,
+          "attempt": {
+            "ok": false,
+            "reason": "Missing world attachment"
+          }
+        },
+        {
+          "at": [
+            23,
+            15,
+            5
+          ],
+          "module": "skybridge-source-parapet-01",
+          "material": "pack5:079",
+          "authoredVariant": null,
+          "authoredRefusal": "Pack 5 requires an explicit authored variant",
+          "diagnosticVariant": "chalk-lime",
+          "attachment": "wall",
+          "required": [
+            23,
+            15,
+            4
+          ],
+          "originalBacking": null,
+          "attempt": {
+            "ok": false,
+            "reason": "Missing world attachment"
+          }
+        },
+        {
+          "at": [
+            26,
+            15,
+            3
+          ],
+          "module": "skybridge-source-parapet-01",
+          "material": "pack5:079",
+          "authoredVariant": null,
+          "authoredRefusal": "Pack 5 requires an explicit authored variant",
+          "diagnosticVariant": "chalk-lime",
+          "attachment": "wall",
+          "required": [
+            26,
+            15,
+            2
+          ],
+          "originalBacking": null,
+          "attempt": {
+            "ok": false,
+            "reason": "Missing world attachment"
+          }
+        },
+        {
+          "at": [
+            26,
+            15,
+            5
+          ],
+          "module": "skybridge-source-parapet-01",
+          "material": "pack5:079",
+          "authoredVariant": null,
+          "authoredRefusal": "Pack 5 requires an explicit authored variant",
+          "diagnosticVariant": "chalk-lime",
+          "attachment": "wall",
+          "required": [
+            26,
+            15,
+            4
+          ],
+          "originalBacking": null,
+          "attempt": {
+            "ok": false,
+            "reason": "Missing world attachment"
+          }
+        },
+        {
+          "at": [
+            9,
+            2,
+            18
+          ],
+          "module": "regional-inset-01",
+          "material": "pack5:079",
+          "authoredVariant": null,
+          "authoredRefusal": "Pack 5 requires an explicit authored variant",
+          "diagnosticVariant": "chalk-lime",
+          "attachment": "wall",
+          "required": [
+            9,
+            2,
+            17
+          ],
+          "originalBacking": null,
+          "attempt": {
+            "ok": false,
+            "reason": "Missing world attachment"
+          }
+        },
+        {
+          "at": [
+            9,
+            3,
+            18
+          ],
+          "module": "regional-inset-01",
+          "material": "pack5:079",
+          "authoredVariant": null,
+          "authoredRefusal": "Pack 5 requires an explicit authored variant",
+          "diagnosticVariant": "chalk-lime",
+          "attachment": "wall",
+          "required": [
+            9,
+            3,
+            17
+          ],
+          "originalBacking": null,
+          "attempt": {
+            "ok": false,
+            "reason": "Missing world attachment"
+          }
+        },
+        {
+          "at": [
+            9,
+            4,
+            18
+          ],
+          "module": "regional-inset-01",
+          "material": "pack5:079",
+          "authoredVariant": null,
+          "authoredRefusal": "Pack 5 requires an explicit authored variant",
+          "diagnosticVariant": "chalk-lime",
+          "attachment": "wall",
+          "required": [
+            9,
+            4,
+            17
+          ],
+          "originalBacking": null,
+          "attempt": {
+            "ok": false,
+            "reason": "Missing world attachment"
+          }
+        }
+      ],
+      "legacyOverage": 1361,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true,
+      "blob": "98fe89210c43d167be77eaf3597ff73c5523d97d",
+      "sourcePath": "src/building-pool/roadmap-3b/m2-watchtower-variant5-final.mjs",
+      "receivingRefusal": "Original module cell needs a verified material and orientation: pack5:079",
+      "manualFits": [
+        [
+          0,
+          8,
+          4
+        ],
+        [
+          4,
+          8,
+          0
+        ],
+        [
+          4,
+          8,
+          4
+        ],
+        [
+          4,
+          8,
+          8
+        ],
+        [
+          4,
+          8,
+          12
+        ],
+        [
+          8,
+          8,
+          12
+        ],
+        [
+          12,
+          8,
+          0
+        ],
+        [
+          12,
+          8,
+          4
+        ],
+        [
+          12,
+          8,
+          8
+        ],
+        [
+          12,
+          8,
+          12
+        ],
+        [
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          10,
+          4
+        ],
+        [
+          0,
+          10,
+          8
+        ],
+        [
+          4,
+          10,
+          0
+        ],
+        [
+          4,
+          10,
+          4
+        ],
+        [
+          4,
+          10,
+          8
+        ],
+        [
+          4,
+          10,
+          12
+        ],
+        [
+          8,
+          10,
+          12
+        ],
+        [
+          12,
+          10,
+          4
+        ],
+        [
+          12,
+          10,
+          8
+        ],
+        [
+          12,
+          10,
+          12
+        ],
+        [
+          0,
+          12,
+          0
+        ],
+        [
+          0,
+          12,
+          4
+        ],
+        [
+          0,
+          12,
+          8
+        ],
+        [
+          0,
+          12,
+          12
+        ],
+        [
+          4,
+          12,
+          0
+        ],
+        [
+          4,
+          12,
+          4
+        ],
+        [
+          4,
+          12,
+          8
+        ],
+        [
+          4,
+          12,
+          12
+        ],
+        [
+          8,
+          12,
+          8
+        ],
+        [
+          8,
+          12,
+          12
+        ],
+        [
+          12,
+          12,
+          4
+        ],
+        [
+          12,
+          12,
+          8
+        ],
+        [
+          12,
+          12,
+          12
+        ],
+        [
+          0,
+          14,
+          0
+        ],
+        [
+          0,
+          14,
+          4
+        ],
+        [
+          0,
+          14,
+          8
+        ],
+        [
+          0,
+          14,
+          12
+        ],
+        [
+          4,
+          14,
+          4
+        ],
+        [
+          4,
+          14,
+          8
+        ],
+        [
+          4,
+          14,
+          12
+        ],
+        [
+          8,
+          14,
+          12
+        ],
+        [
+          12,
+          14,
+          12
+        ],
+        [
+          0,
+          16,
+          4
+        ],
+        [
+          0,
+          16,
+          8
+        ],
+        [
+          0,
+          16,
+          12
+        ],
+        [
+          4,
+          16,
+          4
+        ],
+        [
+          4,
+          16,
+          8
+        ],
+        [
+          4,
+          16,
+          12
+        ],
+        [
+          12,
+          16,
+          4
+        ],
+        [
+          0,
+          18,
+          4
+        ],
+        [
+          0,
+          18,
+          8
+        ],
+        [
+          4,
+          18,
+          4
+        ],
+        [
+          4,
+          18,
+          12
+        ]
+      ],
+      "roofFits": [
+        [
+          8,
+          16,
+          8
+        ],
+        [
+          8,
+          18,
+          8
+        ]
+      ],
+      "bothFit": [],
+      "diagnosticPack5AttachmentFits": false,
+      "originalUnimplementedFeatures": [
+        {
+          "name": "unbuilt smoke warning",
+          "position": [
+            12,
+            15,
+            3
+          ],
+          "assetRef": null,
+          "unresolvedDependency": "Signal and fire not implemented"
+        }
+      ]
+    },
+    {
+      "canonicalId": "r3:watchtower:temperate:small:4",
+      "version": "1d928034795a70535e0496f787b4f4a306fe43e0cdc3350730b71422ac262504",
+      "eligibleClasses": [
+        "village",
+        "town"
+      ],
+      "dimensions": [
+        32,
+        35,
+        43
+      ],
+      "manual14": 3726,
+      "pack3": 585,
+      "pack5": [
+        {
+          "at": [
+            9,
+            2,
+            22
+          ],
+          "module": "regional-inset-01",
+          "material": "pack5:079",
+          "authoredVariant": null,
+          "authoredRefusal": "Pack 5 requires an explicit authored variant",
+          "diagnosticVariant": "chalk-lime",
+          "attachment": "wall",
+          "required": [
+            9,
+            2,
+            21
+          ],
+          "originalBacking": null,
+          "attempt": {
+            "ok": false,
+            "reason": "Missing world attachment"
+          }
+        },
+        {
+          "at": [
+            9,
+            3,
+            22
+          ],
+          "module": "regional-inset-01",
+          "material": "pack5:079",
+          "authoredVariant": null,
+          "authoredRefusal": "Pack 5 requires an explicit authored variant",
+          "diagnosticVariant": "chalk-lime",
+          "attachment": "wall",
+          "required": [
+            9,
+            3,
+            21
+          ],
+          "originalBacking": null,
+          "attempt": {
+            "ok": false,
+            "reason": "Missing world attachment"
+          }
+        },
+        {
+          "at": [
+            9,
+            4,
+            22
+          ],
+          "module": "regional-inset-01",
+          "material": "pack5:079",
+          "authoredVariant": null,
+          "authoredRefusal": "Pack 5 requires an explicit authored variant",
+          "diagnosticVariant": "chalk-lime",
+          "attachment": "wall",
+          "required": [
+            9,
+            4,
+            21
+          ],
+          "originalBacking": null,
+          "attempt": {
+            "ok": false,
+            "reason": "Missing world attachment"
+          }
+        }
+      ],
+      "legacyOverage": 1678,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true,
+      "blob": "4aa3115296a3ee24a534dba41dde95d18ccebb1a",
+      "sourcePath": "src/building-pool/roadmap-3b/m2-watchtower-variant4-first.mjs",
+      "receivingRefusal": "Original module cell needs a verified material and orientation: pack5:079",
+      "manualFits": [
+        [
+          12,
+          8,
+          4
+        ],
+        [
+          12,
+          8,
+          8
+        ],
+        [
+          4,
+          10,
+          0
+        ],
+        [
+          4,
+          10,
+          4
+        ],
+        [
+          4,
+          10,
+          8
+        ],
+        [
+          4,
+          10,
+          12
+        ],
+        [
+          12,
+          10,
+          0
+        ],
+        [
+          12,
+          10,
+          4
+        ],
+        [
+          12,
+          10,
+          8
+        ],
+        [
+          12,
+          10,
+          12
+        ],
+        [
+          0,
+          12,
+          0
+        ],
+        [
+          0,
+          12,
+          4
+        ],
+        [
+          0,
+          12,
+          8
+        ],
+        [
+          4,
+          12,
+          0
+        ],
+        [
+          4,
+          12,
+          4
+        ],
+        [
+          4,
+          12,
+          8
+        ],
+        [
+          4,
+          12,
+          12
+        ],
+        [
+          12,
+          12,
+          4
+        ],
+        [
+          12,
+          12,
+          8
+        ],
+        [
+          0,
+          14,
+          0
+        ],
+        [
+          0,
+          14,
+          4
+        ],
+        [
+          0,
+          14,
+          8
+        ],
+        [
+          0,
+          14,
+          12
+        ],
+        [
+          4,
+          14,
+          4
+        ],
+        [
+          4,
+          14,
+          8
+        ],
+        [
+          0,
+          16,
+          8
+        ],
+        [
+          0,
+          16,
+          12
+        ]
+      ],
+      "roofFits": [],
+      "bothFit": [],
+      "diagnosticPack5AttachmentFits": false,
+      "originalUnimplementedFeatures": [
+        {
+          "name": "unbuilt smoke warning",
+          "position": [
+            12,
+            15,
+            3
+          ],
+          "assetRef": null,
+          "unresolvedDependency": "Signal and fire not implemented"
+        }
+      ]
+    },
+    {
+      "canonicalId": "r3:watchtower:temperate:large:2",
+      "version": "0ebeecd256f30e2bd8a0cbf1dc330d5fcde50be2972a163d22b375485008cf0f",
+      "eligibleClasses": [
+        "town",
+        "city"
+      ],
+      "dimensions": [
+        50,
+        32,
+        55
+      ],
+      "manual14": 5890,
+      "pack3": 2017,
+      "pack5": [
+        {
+          "at": [
+            3,
+            2,
+            16
+          ],
+          "module": "regional-inset-01",
+          "material": "pack5:079",
+          "authoredVariant": null,
+          "authoredRefusal": "Pack 5 requires an explicit authored variant",
+          "diagnosticVariant": "chalk-lime",
+          "attachment": "wall",
+          "required": [
+            3,
+            2,
+            15
+          ],
+          "originalBacking": null,
+          "attempt": {
+            "ok": false,
+            "reason": "Missing world attachment"
+          }
+        },
+        {
+          "at": [
+            3,
+            3,
+            16
+          ],
+          "module": "regional-inset-01",
+          "material": "pack5:079",
+          "authoredVariant": null,
+          "authoredRefusal": "Pack 5 requires an explicit authored variant",
+          "diagnosticVariant": "chalk-lime",
+          "attachment": "wall",
+          "required": [
+            3,
+            3,
+            15
+          ],
+          "originalBacking": null,
+          "attempt": {
+            "ok": false,
+            "reason": "Missing world attachment"
+          }
+        },
+        {
+          "at": [
+            3,
+            4,
+            16
+          ],
+          "module": "regional-inset-01",
+          "material": "pack5:079",
+          "authoredVariant": null,
+          "authoredRefusal": "Pack 5 requires an explicit authored variant",
+          "diagnosticVariant": "chalk-lime",
+          "attachment": "wall",
+          "required": [
+            3,
+            4,
+            15
+          ],
+          "originalBacking": null,
+          "attempt": {
+            "ok": false,
+            "reason": "Missing world attachment"
+          }
+        }
+      ],
+      "legacyOverage": 3842,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true,
+      "blob": "d8f50ee663bf94eb538eb31a341fbce615bb4174",
+      "sourcePath": "src/building-pool/roadmap-3b/m2-watchtower-variant2-medium-large.mjs",
+      "receivingRefusal": "Original module cell needs a verified material and orientation: pack5:079",
+      "manualFits": [
+        [
+          4,
+          8,
+          4
+        ],
+        [
+          4,
+          8,
+          8
+        ],
+        [
+          4,
+          8,
+          12
+        ],
+        [
+          8,
+          8,
+          0
+        ],
+        [
+          8,
+          8,
+          4
+        ],
+        [
+          8,
+          8,
+          8
+        ],
+        [
+          8,
+          8,
+          12
+        ],
+        [
+          12,
+          8,
+          0
+        ],
+        [
+          12,
+          8,
+          4
+        ],
+        [
+          12,
+          8,
+          8
+        ],
+        [
+          12,
+          8,
+          12
+        ],
+        [
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          10,
+          4
+        ],
+        [
+          4,
+          10,
+          0
+        ],
+        [
+          4,
+          10,
+          4
+        ],
+        [
+          4,
+          10,
+          8
+        ],
+        [
+          4,
+          10,
+          12
+        ],
+        [
+          8,
+          10,
+          0
+        ],
+        [
+          8,
+          10,
+          4
+        ],
+        [
+          8,
+          10,
+          8
+        ],
+        [
+          8,
+          10,
+          12
+        ],
+        [
+          12,
+          10,
+          0
+        ],
+        [
+          12,
+          10,
+          4
+        ],
+        [
+          12,
+          10,
+          8
+        ],
+        [
+          12,
+          10,
+          12
+        ],
+        [
+          0,
+          12,
+          0
+        ],
+        [
+          0,
+          12,
+          4
+        ],
+        [
+          0,
+          12,
+          8
+        ],
+        [
+          4,
+          12,
+          0
+        ],
+        [
+          4,
+          12,
+          4
+        ],
+        [
+          4,
+          12,
+          8
+        ],
+        [
+          4,
+          12,
+          12
+        ],
+        [
+          8,
+          12,
+          0
+        ],
+        [
+          8,
+          12,
+          4
+        ],
+        [
+          8,
+          12,
+          8
+        ],
+        [
+          8,
+          12,
+          12
+        ],
+        [
+          12,
+          12,
+          0
+        ],
+        [
+          12,
+          12,
+          4
+        ],
+        [
+          12,
+          12,
+          8
+        ],
+        [
+          12,
+          12,
+          12
+        ],
+        [
+          0,
+          14,
+          0
+        ],
+        [
+          0,
+          14,
+          4
+        ],
+        [
+          0,
+          14,
+          8
+        ],
+        [
+          0,
+          14,
+          12
+        ],
+        [
+          4,
+          14,
+          0
+        ],
+        [
+          4,
+          14,
+          4
+        ],
+        [
+          4,
+          14,
+          8
+        ],
+        [
+          4,
+          14,
+          12
+        ],
+        [
+          8,
+          14,
+          4
+        ],
+        [
+          8,
+          14,
+          12
+        ],
+        [
+          12,
+          14,
+          0
+        ],
+        [
+          12,
+          14,
+          4
+        ],
+        [
+          12,
+          14,
+          8
+        ],
+        [
+          12,
+          14,
+          12
+        ],
+        [
+          0,
+          16,
+          4
+        ],
+        [
+          0,
+          16,
+          8
+        ],
+        [
+          0,
+          16,
+          12
+        ],
+        [
+          4,
+          16,
+          4
+        ],
+        [
+          4,
+          16,
+          8
+        ],
+        [
+          4,
+          16,
+          12
+        ],
+        [
+          8,
+          16,
+          4
+        ],
+        [
+          8,
+          16,
+          12
+        ],
+        [
+          12,
+          16,
+          4
+        ],
+        [
+          12,
+          16,
+          8
+        ],
+        [
+          12,
+          16,
+          12
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          18,
+          4
+        ],
+        [
+          0,
+          18,
+          8
+        ],
+        [
+          0,
+          18,
+          12
+        ],
+        [
+          4,
+          18,
+          0
+        ],
+        [
+          4,
+          18,
+          4
+        ],
+        [
+          4,
+          18,
+          8
+        ],
+        [
+          4,
+          18,
+          12
+        ],
+        [
+          8,
+          18,
+          0
+        ],
+        [
+          8,
+          18,
+          4
+        ],
+        [
+          8,
+          18,
+          8
+        ],
+        [
+          8,
+          18,
+          12
+        ],
+        [
+          12,
+          18,
+          0
+        ],
+        [
+          12,
+          18,
+          4
+        ],
+        [
+          12,
+          18,
+          8
+        ],
+        [
+          12,
+          18,
+          12
+        ]
+      ],
+      "roofFits": [],
+      "bothFit": [],
+      "diagnosticPack5AttachmentFits": false,
+      "originalUnimplementedFeatures": [
+        {
+          "name": "unbuilt smoke warning",
+          "position": [
+            14,
+            19,
+            3
+          ],
+          "assetRef": null,
+          "unresolvedDependency": "Signal and fire not implemented"
+        }
+      ]
+    },
+    {
+      "canonicalId": "r3:watchtower:mountain:small:2",
+      "version": "e02126038e438a289ca0946f35d23e10879ca73cccc98c383787e95d5e65c5a1",
+      "eligibleClasses": [
+        "village",
+        "town"
+      ],
+      "dimensions": [
+        28,
+        27,
+        33
+      ],
+      "manual14": 2472,
+      "pack3": 488,
+      "pack5": [
+        {
+          "at": [
+            3,
+            2,
+            20
+          ],
+          "module": "regional-inset-01",
+          "material": "pack5:080",
+          "authoredVariant": null,
+          "authoredRefusal": "Pack 5 requires an explicit authored variant",
+          "diagnosticVariant": "hearth-running-bond",
+          "attachment": "none",
+          "required": null,
+          "originalBacking": null,
+          "attempt": {
+            "ok": true,
+            "cells": [
+              [
+                3,
+                2,
+                20
+              ]
+            ]
+          }
+        },
+        {
+          "at": [
+            3,
+            3,
+            20
+          ],
+          "module": "regional-inset-01",
+          "material": "pack5:080",
+          "authoredVariant": null,
+          "authoredRefusal": "Pack 5 requires an explicit authored variant",
+          "diagnosticVariant": "hearth-running-bond",
+          "attachment": "none",
+          "required": null,
+          "originalBacking": null,
+          "attempt": {
+            "ok": true,
+            "cells": [
+              [
+                3,
+                3,
+                20
+              ]
+            ]
+          }
+        },
+        {
+          "at": [
+            3,
+            4,
+            20
+          ],
+          "module": "regional-inset-01",
+          "material": "pack5:080",
+          "authoredVariant": null,
+          "authoredRefusal": "Pack 5 requires an explicit authored variant",
+          "diagnosticVariant": "hearth-running-bond",
+          "attachment": "none",
+          "required": null,
+          "originalBacking": null,
+          "attempt": {
+            "ok": true,
+            "cells": [
+              [
+                3,
+                4,
+                20
+              ]
+            ]
+          }
+        }
+      ],
+      "legacyOverage": 424,
+      "expansionFits": true,
+      "pack3Fits": true,
+      "pack5Fits": true,
+      "blob": "7007760e21a76443101602823af0285564419ffa",
+      "sourcePath": "src/building-pool/roadmap-3b/m2-watchtower-variant2-first.mjs",
+      "receivingRefusal": "Original module cell needs a verified material and orientation: pack5:080",
+      "manualFits": [],
+      "roofFits": [
+        [
+          12,
+          8,
+          4
+        ],
+        [
+          12,
+          10,
+          4
+        ],
+        [
+          12,
+          12,
+          4
+        ],
+        [
+          12,
+          16,
+          4
+        ],
+        [
+          12,
+          18,
+          4
+        ],
+        [
+          12,
+          18,
+          8
+        ]
+      ],
+      "bothFit": [],
+      "diagnosticPack5AttachmentFits": true,
+      "originalUnimplementedFeatures": [
+        {
+          "name": "unbuilt smoke warning",
+          "position": [
+            11,
+            14,
+            3
+          ],
+          "assetRef": null,
+          "unresolvedDependency": "Signal and fire not implemented"
+        }
+      ]
+    }
+  ],
+  "scope": "Exact source projection and existing physical section and attachment owners. No terrain, save, installed, or production admission."
+}

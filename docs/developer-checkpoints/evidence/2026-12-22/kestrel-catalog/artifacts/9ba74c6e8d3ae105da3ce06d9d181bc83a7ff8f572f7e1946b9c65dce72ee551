@@ -1,0 +1,282 @@
+diff --git a/tests/retained-open-portal.test.mjs b/tests/retained-open-portal.test.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..e136850188129e3ed4f2b0ce29c19e1077a92f4d
+--- /dev/null
++++ b/tests/retained-open-portal.test.mjs
+@@ -0,0 +1,122 @@
++// In-memory unit controls only. A short elevated strip isolates the four
++// measured cells and a paver. No installation, authentic lot or site receipt.
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {createMountainV8IsolatedWorld} from '../src/manual-biomes/mountain-v8-new-world-admission.mjs';
++import {mountainV8Storage} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
++import {openM2World,planM2WorldChoice,saveM2World} from '../src/manual-biomes/m2-runtime-bridge.mjs';
++import {draftVillagePlacementStorage,readVillagePlacementSave} from '../src/civilization/placement-save-repair.mjs';
++import {mountSettlementConstruction} from '../src/civilization/settlement-materializer.mjs';
++import {VILLAGE_ROAD_PAVING_ID,pavedRoadPosition} from '../src/civilization/village-road.mjs';
++import {BLOCK} from '../src/voxel.mjs';
++import {checkInstalledOpenPortal} from '../tools/civilization/retained-open-portal.mjs';
++
++const seed=17,generator='mythwrought-world-ascension-v1',y=56;
++const getBanks=s=>readVillagePlacementSave(s,seed,{includePack3:true});
++async function control(){
++  const data=new Map();
++  const raw={get length(){return data.size;},key:i=>[...data.keys()][i]??null,getItem:k=>data.get(k)??null,
++    setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)};
++  const storage=mountainV8Storage(raw);
++  const factory={databases:async()=>[],open:()=>assert.fail('unexpected database access')};
++  const {world}=await createMountainV8IsolatedWorld(String(seed),{confirmed:true,generator,storage:raw,factory});
++  const {pack5}=mountSettlementConstruction(world,storage,{includePack3:true});
++  const addFixture=x=>{
++    assert(world.set(x,y-1,5,BLOCK.STONE));
++    assert(pack5.layer.place('pack5:080',[x,y,5],0,'hearth-running-bond').ok);
++    pack5.save();
++    assert(saveM2World(storage,world).ok);
++  };
++  assert(world.set(10,y-2,-3,BLOCK.STONE));
++  assert(world.placePack2(10,y-1,-3,VILLAGE_ROAD_PAVING_ID,{rotation:0}));
++  addFixture(-5);
++  const before=getBanks(storage);
++  for(const z of [-2,-1,0,1,2])assert(world.set(10,y-1,z,BLOCK.STONE));
++  addFixture(18);
++  const subject={id:'r1:greenhouse:desert:small:001',biome:'desert',
++    sourceVersion:'d7a898149e4d9228651806ff4f44332f6bd2663b185a3b7b4dd831dfe201cbb3',
++    contractSha256:'87ee7ddc1ff53e72feddecfef5f9b6ea4a7076d58bec91017790865c67771fab'};
++  const portal=[10,y,1],anchor=[10,y,-3],pose={origin:[0,y-1,0],turns:0};
++  const native={subject,proposed:{portal,anchor},pose,scope:{seed,generator}};
++  const plan={approaches:[[0,-1,-2,-3].map(z=>[10,y,z])]};
++  const footing=[-1,0,1,2].map(z=>[10,y-1,z,BLOCK.STONE]);
++  const fixture=[18,y,5,'pack5:080',0,'hearth-running-bond'];
++  const house={entrance:[],openPortal:{portal:[...portal],fixture,footing}};
++  const rows=[-3,-2,-1,0,1,2].map(i=>{
++    const feet=i===-3?pavedRoadPosition(world,10,y,-3).feet:y;
++    return {point:[10.5,feet,i+.5],reached:{x:10.5,feet,z:i+.5,seed,onGround:true,creative:false}};
++  });
++  const warm={house,inbound:{completed:rows},outbound:{completed:structuredClone(rows.toReversed())}};
++  return {native,plan,extension:{before,staged:getBanks(storage)},warm,cold:{house:structuredClone(house)}};
++}
++
++// Mutate the test image through stock APIs so failures cannot be explained
++// by a stale journal or hash. Reported grounded flags stay true.
++function changeImage(input,edit){
++  const storage=draftVillagePlacementStorage(seed,input.extension.staged);
++  const {world}=openM2World(storage,planM2WorldChoice(String(seed)));
++  assert(edit(world));
++  assert(saveM2World(storage,world).ok);
++  input.extension.staged=getBanks(storage);
++}
++
++const good=await control();
++test('dry road to interior and reverse with an unrelated retained Pack 5 owner',()=>{
++  const copy=structuredClone(good);
++  checkInstalledOpenPortal(copy);
++  assert.deepEqual(copy,good);
++});
++const reject=(name,edit,reason)=>test(name,()=>{
++  const input=structuredClone(good);
++  edit(input);
++  assert.throws(()=>checkInstalledOpenPortal(input),reason);
++});
++reject('foreign source',i=>i.native.subject.sourceVersion='0'.repeat(64),/different-open-portal-source/);
++reject('wrong turn',i=>i.native.pose.turns=1,/different-open-portal-source/);
++reject('wrong portal',i=>i.native.proposed.portal[0]++,/different-open-portal$/);
++reject('wrong exterior column',i=>i.plan.approaches[0][1][0]++,/different-open-portal$/);
++reject('reported panels',i=>{i.warm.house.entrance=i.cold.house.entrance=[67,67];},/different-installed-entry/);
++for(const h of [y,y+1])reject('unexpected mounted open panel at '+h,
++  i=>changeImage(i,w=>w.placePack2(10,h,1,67,{open:true,rotation:0})),/different-installed-entry/);
++for(const z of [-1,0,1,2])reject('missing footing at z='+z,
++  i=>changeImage(i,w=>w.set(10,y-1,z,BLOCK.AIR)),/missing-open-portal-footing/);
++reject('wet crossing',i=>changeImage(i,w=>w.placePack2(10,y,-2,76,{})),/wet-portal-crossing/);
++reject('obstructed head',i=>changeImage(i,w=>w.set(10,y+1,0,BLOCK.STONE)),/clearance/);
++reject('missed return landing',i=>i.warm.outbound.completed.splice(2,1),/missed-open-portal/);
++reject('wrong installed fixture',i=>{
++  for(const r of [i.warm,i.cold])r.house.openPortal.fixture[4]=1;
++},/different-live-open-portal/);
++reject('cold fixture lost',i=>delete i.cold.house.openPortal.fixture,/different-installed-entry/);
++reject('missing native fixture',i=>i.extension.staged.pack5=i.extension.before.pack5,/different-portal-fixture/);
++reject('changed predecessor',i=>i.extension.before.pack5[0]=null,/different-portal-fixture/);
++reject('different placement contract',i=>i.native.subject.contractSha256='0'.repeat(64),/different-open-portal-source/);
++reject('wrong live portal in both reports',i=>{
++  for(const r of [i.warm,i.cold])r.house.openPortal.portal[0]++;
++},/different-live-open-portal/);
++reject('absent panel observation',i=>{
++  for(const r of [i.warm,i.cold])delete r.house.entrance;
++},/different-installed-entry/);
++reject('stray hinge beside the opening',i=>changeImage(i,w=>w.placePack2(11,y,1,67,{open:false,rotation:0})),
++  /different-installed-entry/);
++reject('unobserved footing in both reports',i=>{
++  for(const r of [i.warm,i.cold])r.house.openPortal.footing.shift();
++},/different-live-open-portal/);
++reject('wrong native fixture rotation',i=>{
++  const bank=i.extension.staged.pack5,doc=JSON.parse(bank[0]);
++  doc.entries.find(row=>row[0]===18)[4]=1;
++  bank[0]=JSON.stringify(doc);
++},/different-portal-fixture/);
++
++test('uses the real exterior height one step below the landing',()=>{
++  const i=structuredClone(good);
++  changeImage(i,w=>w.set(10,y-1,-2,BLOCK.AIR)&&w.set(10,y-2,-2,BLOCK.STONE)&&
++    w.set(10,y-1,-1,BLOCK.AIR)&&w.set(10,y-2,-1,BLOCK.STONE));
++  for(const at of i.plan.approaches[0].slice(1,3))at[1]--;
++  for(const r of [i.warm,i.cold])r.house.openPortal.footing[0][1]--;
++  for(const row of [...i.warm.inbound.completed,...i.warm.outbound.completed]){
++    if(![-2,-1].includes(Math.floor(row.reached.z)))continue;
++    row.point[1]--;
++    row.reached.feet--;
++  }
++  checkInstalledOpenPortal(i);
++});
+diff --git a/tools/civilization/installed-retained-road-review.mjs b/tools/civilization/installed-retained-road-review.mjs
+index 8771375c6b1f764887b697b421db2e2a7d6b1724..e73b003281c035fca91ee89b5a4c8c5f123a3b66 100644
+--- a/tools/civilization/installed-retained-road-review.mjs
++++ b/tools/civilization/installed-retained-road-review.mjs
+@@ -71,10 +71,13 @@ export async function verifyInstalledRetainedReview({packetBytes,expectedPacketS
+   require([warm.preSave,warm.afterSave,cold.preSave].every(state)&&same(warm.afterSave,warm.preSave)&&
+     same(cold.preSave,warm.afterSave),'different-installed-revision-or-owners');
+   const {portal,anchor}=native.proposed;
+-  const cells=new Map(JSON.parse(extension.staged.pack2[0]).cells.map(row=>[row.slice(0,3).join(','),row]));
+-  const door=[portal,[portal[0],portal[1]+1,portal[2]]].map(at=>cells.get(at.join(',')));
+-  require(door.every(r=>Number.isInteger(r?.[3])&&r[4]?.open===true)&&same(warm.house?.entrance,door.map(r=>r[3]))&&
+-    same(cold.house,warm.house),'different-installed-entry');
++  const openPortal=canonicalId==='r1:greenhouse:desert:small:001';
++  if(!openPortal){
++    const cells=new Map(JSON.parse(extension.staged.pack2[0]).cells.map(row=>[row.slice(0,3).join(','),row]));
++    const door=[portal,[portal[0],portal[1]+1,portal[2]]].map(at=>cells.get(at.join(',')));
++    require(door.every(r=>Number.isInteger(r?.[3])&&r[4]?.open===true)&&same(warm.house?.entrance,door.map(r=>r[3]))&&
++      same(cold.house,warm.house),'different-installed-entry');
++  }
+   const leg=x=>{
+     const rows=x?.completed;
+     require(Array.isArray(rows)&&rows.length>=2&&rows.length<=64&&rows.every(({point:p,reached:r})=>
+@@ -92,6 +95,10 @@ export async function verifyInstalledRetainedReview({packetBytes,expectedPacketS
+   const doorway=({reached:r})=>Math.floor(r.x)===portal[0]&&Math.floor(r.z)===portal[2]&&Math.abs(r.feet-portal[1])<.05;
+   require(inbound.some(doorway)&&outbound.some(doorway)&&atRoad(inbound[0])&&inside(inbound.at(-1))&&inside(outbound[0])&&atRoad(outbound.at(-1)),
+     'walk-does-not-cross-exact-entry');
++  if(openPortal){
++    const {checkInstalledOpenPortal}=await import('./retained-open-portal.mjs');
++    checkInstalledOpenPortal({native,plan:JSON.parse(all.plan),extension,warm,cold});
++  }
+   return {state:'retained-installed-evidence-ready-for-review',...noAuthority,scope,original,pose,revisions:[1,2,3],
+     pavers:road.road.length,walk:{inbound:inbound.length,outbound:outbound.length},beforeOwners:before,afterOwners:after,
+     release:seal.version,reportedStoppedOrigin:true,normalSettingsSave:true,reviewInputSha256:expectedPacketSha256};
+diff --git a/tools/civilization/retained-open-portal.mjs b/tools/civilization/retained-open-portal.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..1bbc4ff99a3b0af8285ec819b36696d4bb6454e6
+--- /dev/null
++++ b/tools/civilization/retained-open-portal.mjs
+@@ -0,0 +1,115 @@
++// Developer review only. The caller authenticates the source, contract, plan,
++// extension and both installed owner images before selecting this exception.
++import {isDeepStrictEqual as same} from 'node:util';
++import {draftVillagePlacementStorage} from '../../src/civilization/placement-save-repair.mjs';
++import {mountSettlementConstruction} from '../../src/civilization/settlement-materializer.mjs';
++import {openM2World,planM2WorldChoice} from '../../src/manual-biomes/m2-runtime-bridge.mjs';
++import {traverseRetainedDescent} from '../../src/living-underworld/retained-switchback-descent-route.mjs';
++import {pack2IsHinged} from '../../src/pack2-integration.mjs';
++import {BLOCK,collides} from '../../src/voxel.mjs';
++import {stepPlayer,waterImmersion} from '../../src/physics.mjs';
++import {VILLAGE_ROAD_PAVING_ID,pavedRoadPosition} from '../../src/civilization/village-road.mjs';
++
++const check=(ok,reason)=>{if(!ok)throw Error(reason);};
++const point=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isSafeInteger);
++const cellKey=row=>row.slice(0,3).join(',');
++const dry=(world,p)=>check(waterImmersion(world,p)===0,'wet-portal-crossing');
++const dryController={collides,stepPlayer(world,p,input,dt){
++  stepPlayer(world,p,input,dt);
++  dry(world,p);
++}};
++
++// Source and contract hashes come from the frozen original and its turn-0
++// Hearth contract. A missing panel alone can never select an open portal.
++function pinnedEntrance({subject,pose,proposed},plan){
++  const {origin,turns}=pose;
++  check(subject.id==='r1:greenhouse:desert:small:001'&&subject.biome==='desert'&&
++    subject.sourceVersion==='d7a898149e4d9228651806ff4f44332f6bd2663b185a3b7b4dd831dfe201cbb3'&&
++    subject.contractSha256==='87ee7ddc1ff53e72feddecfef5f9b6ea4a7076d58bec91017790865c67771fab'&&
++    turns===0&&point(origin),'different-open-portal-source');
++  const [ox,oy,oz]=origin, x=ox+10,y=oy+1,z=oz+1;
++  const portal=[x,y,z],lip=[x,y,z-1],inside=[x,y,z+1];
++  const lane=plan.approaches?.[0];
++  check(same(proposed.portal,portal)&&plan.approaches?.length===1&&Array.isArray(lane)&&
++    lane.length>=4&&lane.length<=6&&lane.every(point)&&same(lane[0],lip)&&
++    lane[1][0]===x&&lane[1][2]===z-2&&Math.abs(lane[1][1]-y)<=1&&
++    same(lane.at(-1),proposed.anchor),'different-open-portal');
++  return {portal,passage:[lane[1],lip,portal,inside],fixture:[ox+18,y,oz+5,'pack5:080',0,'hearth-running-bond']};
++}
++
++function checkFixture({before,staged},fixture){
++  const prior=before.pack5[0]===null?[]:JSON.parse(before.pack5[0]).entries;
++  const rows=JSON.parse(staged.pack5[0])?.entries;
++  check(Array.isArray(rows)&&rows.length===prior.length+1,'different-portal-fixture');
++  const remaining=new Map(rows.map(row=>[cellKey(row),row]));
++  check(remaining.size===rows.length&&prior.every(row=>same(remaining.get(cellKey(row)),row)&&
++    remaining.delete(cellKey(row)))&&same([...remaining.values()],[fixture]),'different-portal-fixture');
++}
++
++// Only the pinned six-owner image is opened. No live storage, terrain edits,
++// recovery writes or substitute support cells are available to this reader.
++function readWorld({seed,generator},image){
++  const draft=draftVillagePlacementStorage(seed,image);
++  const deny=()=>{throw Error('unexpected-portal-owner-write');};
++  const storage={getItem:draft.getItem,setItem:deny,removeItem:deny};
++  const opened=openM2World(storage,planM2WorldChoice(String(seed)));
++  const {world}=opened;
++  check(opened.source==='primary'&&!opened.recovered&&world.base.generationProfile?.generator===generator&&
++    JSON.stringify(world.base.save())===image.base[0]&&JSON.stringify(world.pack2Snapshot())===image.pack2[0],
++    'different-portal-owner-image');
++  const {pack5}=mountSettlementConstruction(world,storage,{includePack3:true,allowCompactPack1:true});
++  // Pack 5 reads its verified journal first, even when identical to primary.
++  check((pack5.load.source==='primary'||pack5.load.source==='journal'&&JSON.parse(image.pack5[1]).raw===image.pack5[0])&&
++    same(world.pack5Layer.snapshot(),JSON.parse(image.pack5[0])),'different-portal-fixture');
++  return world;
++}
++
++function checkCrossing(world,rows,passage){
++  let next=0;
++  const route=rows.map(({reached:p})=>{
++    const {x,feet,z}=p;
++    check([x,feet,z].every(Number.isFinite)&&!collides(world,x,feet,z)&&collides(world,x,feet-.002,z),
++      'unsupported-portal-crossing');
++    dry(world,p);
++    if(next<passage.length){
++      const at=([u,h,v])=>Math.floor(x)===u&&Math.floor(z)===v&&Math.abs(feet-h)<.05;
++      if(at(passage[next]))next++;
++      else check(!next||at(passage[next-1]),'missed-open-portal');
++    }
++    // Stock controller targets use cell coordinates and add half a cell.
++    return {x:x-.5,feet,z:z-.5};
++  });
++  check(next===passage.length,'missed-open-portal');
++  check(traverseRetainedDescent(world,route,dryController).ok,'blocked-open-portal');
++}
++
++export function checkInstalledOpenPortal({native,plan,extension,warm,cold}){
++  const {portal,fixture,passage}=pinnedEntrance(native,plan);
++  const {staged}=extension;
++  checkFixture(extension,fixture);
++  const world=readWorld(native.scope,staged);
++  const [x,y,z]=portal;
++  const [ox,oy,oz]=native.pose.origin;
++  const hingeInFootprint=world.pack2Snapshot().cells.some(([u,h,v,id])=>pack2IsHinged(id)&&
++    u>=ox&&u<ox+25&&h>=oy&&h<oy+17&&v>=oz&&v<oz+29);
++  check(!hingeInFootprint&&!world.getPack2State(x,y,z)&&!world.getPack2State(x,y+1,z)&&same(warm.house?.entrance,[])&&
++    same(cold.house,warm.house),'different-installed-entry');
++  const footing=passage.map(([u,h,v],i)=>{
++    const id=world.get(u,h-1,v);
++    check(id!==BLOCK.AIR&&(i<2||id===BLOCK.STONE)&&world.get(u,h,v)===BLOCK.AIR&&
++      world.get(u,h+1,v)===BLOCK.AIR&&!collides(world,u+.5,h,v+.5)&&collides(world,u+.5,h-.002,v+.5),
++      'missing-open-portal-footing-or-clearance');
++    dry(world,{x:u+.5,feet:h,z:v+.5});
++    return [u,h-1,v,id];
++  });
++  check(same(warm.house.openPortal,{portal,fixture,footing}),'different-live-open-portal');
++  const [a,b,c]=native.proposed.anchor;
++  const top=world.get(a,b,c)===VILLAGE_ROAD_PAVING_ID?b+1:b;
++  check(world.get(a,top-1,c)===VILLAGE_ROAD_PAVING_ID,'different-portal-anchor');
++  const road=pavedRoadPosition(world,a,top,c);
++  const inbound=warm.inbound.completed,outbound=warm.outbound.completed;
++  for(const p of [inbound[0].reached,outbound.at(-1).reached])
++    check(Math.abs(p.feet-road.feet)<.05,'different-portal-anchor');
++  checkCrossing(world,inbound,passage);
++  checkCrossing(world,outbound,passage.toReversed());
++}

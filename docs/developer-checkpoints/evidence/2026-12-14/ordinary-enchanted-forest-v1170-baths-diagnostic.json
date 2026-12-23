@@ -1,0 +1,343 @@
+{
+  "scope": "Source-bound native feasibility diagnostic without production admissions",
+  "requirePopulation": true,
+  "originalBuildingCount": 8,
+  "regionRadius": 7,
+  "forestClearing": 2,
+  "biome": "enchanted-forest",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "preservedIdentities": 3030,
+  "diagnosticServiceCandidates": [
+    "r1:bathhouse:enchanted-forest:medium:001",
+    "r1:bathhouse:enchanted-forest:small:001"
+  ],
+  "qualifiedVersions": 142,
+  "offered": [],
+  "geometryReads": 20,
+  "milliseconds": 148343,
+  "siteSurvey": {
+    "classAndBiome": 1,
+    "terrainRefusals": 0,
+    "suitable": 1
+  },
+  "rows": [
+    {
+      "seed": 17666723,
+      "generator": "mythwrought-world-ascension-v120",
+      "site": {
+        "id": "civ:surface-v1:17666723:-1:-1",
+        "classification": "village",
+        "biome": "enchanted-forest",
+        "center": [
+          -292,
+          7,
+          -267
+        ],
+        "radius": 16,
+        "minY": 5,
+        "maxY": 8,
+        "bearingSamples": 22,
+        "surfaceMaterials": [
+          1,
+          403,
+          405
+        ],
+        "waterSamples": 0
+      },
+      "state": "incomplete-settlement",
+      "originalBuildingCount": 8,
+      "nativeMilliseconds": 116036,
+      "checkedPlacements": {
+        "r1:house:enchanted-forest:medium:012": {
+          "searches": 22,
+          "centers": 4,
+          "attempts": 324,
+          "refusals": {
+            "surface-rise": 16,
+            "plot-surface": 252,
+            "foundation-depth": 56
+          },
+          "indexedRefusals": 324
+        },
+        "r1:house:enchanted-forest:medium:013": {
+          "searches": 23,
+          "centers": 0,
+          "attempts": 0,
+          "refusals": {}
+        },
+        "r1:house:enchanted-forest:medium:015": {
+          "searches": 23,
+          "centers": 0,
+          "attempts": 0,
+          "refusals": {}
+        },
+        "r1:house:enchanted-forest:medium:016": {
+          "searches": 23,
+          "centers": 4,
+          "attempts": 324,
+          "refusals": {
+            "foundation-depth": 8,
+            "plot-surface": 316
+          },
+          "indexedRefusals": 324
+        },
+        "r1:house:enchanted-forest:medium:017": {
+          "searches": 23,
+          "centers": 0,
+          "attempts": 0,
+          "refusals": {}
+        },
+        "r1:house:enchanted-forest:medium:001": {
+          "searches": 4,
+          "centers": 0,
+          "attempts": 0,
+          "refusals": {}
+        },
+        "r1:house:enchanted-forest:medium:002": {
+          "searches": 4,
+          "centers": 32,
+          "attempts": 2560,
+          "refusals": {
+            "plot-render-budget": 1356,
+            "clearance": 280,
+            "plot-surface": 616,
+            "road": 96,
+            "foundation-depth": 88,
+            "surface-rise": 124
+          },
+          "indexedRefusals": 772
+        },
+        "r1:house:enchanted-forest:medium:003": {
+          "searches": 22,
+          "centers": 70,
+          "attempts": 5576,
+          "refusals": {
+            "plot-render-budget": 751,
+            "plot-surface": 3312,
+            "clearance": 256,
+            "surface-rise": 426,
+            "foundation-depth": 55,
+            "road": 126,
+            "plot-reserved": 650
+          },
+          "indexedRefusals": 3745
+        },
+        "r1:house:enchanted-forest:small:018": {
+          "searches": 31,
+          "centers": 6,
+          "attempts": 486,
+          "refusals": {
+            "foundation-depth": 18,
+            "plot-surface": 468
+          },
+          "indexedRefusals": 486
+        },
+        "r1:house:enchanted-forest:small:020": {
+          "searches": 5,
+          "centers": 19,
+          "attempts": 89,
+          "refusals": {
+            "clearance": 10,
+            "plot-reserved": 30,
+            "plot-surface": 31,
+            "foundation-depth": 10,
+            "already-refused-pose": 3
+          },
+          "fits": 5,
+          "indexedRefusals": 41
+        },
+        "r1:farm-barn:enchanted-forest:small:001": {
+          "searches": 4,
+          "centers": 32,
+          "attempts": 4,
+          "refusals": {},
+          "fits": 4
+        },
+        "r1:stable:enchanted-forest:small:004": {
+          "searches": 6,
+          "centers": 48,
+          "attempts": 27,
+          "refusals": {
+            "clearance": 19,
+            "already-refused-pose": 1,
+            "plot-surface": 1
+          },
+          "fits": 6,
+          "indexedRefusals": 1
+        },
+        "r1:bathhouse:enchanted-forest:medium:001": {
+          "searches": 6,
+          "centers": 17,
+          "attempts": 162,
+          "refusals": {
+            "surface-rise": 54,
+            "plot-surface": 78,
+            "foundation-depth": 24
+          },
+          "fits": 6,
+          "indexedRefusals": 138
+        },
+        "r1:house:enchanted-forest:small:014": {
+          "searches": 25,
+          "centers": 3,
+          "attempts": 243,
+          "refusals": {
+            "plot-reserved": 66,
+            "plot-surface": 141,
+            "surface-rise": 24,
+            "foundation-depth": 4,
+            "road": 8
+          },
+          "indexedRefusals": 165
+        },
+        "r1:house:enchanted-forest:small:017": {
+          "searches": 27,
+          "centers": 4,
+          "attempts": 320,
+          "refusals": {
+            "surface-rise": 22,
+            "plot-surface": 236,
+            "plot-reserved": 58,
+            "foundation-depth": 4
+          },
+          "indexedRefusals": 262
+        },
+        "r1:inn:enchanted-forest:small:005": {
+          "searches": 25,
+          "centers": 3,
+          "attempts": 243,
+          "refusals": {
+            "surface-rise": 3,
+            "plot-surface": 240
+          },
+          "indexedRefusals": 243
+        },
+        "r1:house:enchanted-forest:small:001": {
+          "searches": 8,
+          "centers": 64,
+          "attempts": 2315,
+          "refusals": {
+            "plot-reserved": 640,
+            "plot-surface": 1267,
+            "foundation-depth": 21,
+            "clearance": 336,
+            "plot-render-budget": 42,
+            "already-refused-pose": 1
+          },
+          "fits": 8,
+          "indexedRefusals": 1288
+        },
+        "r1:house:enchanted-forest:small:002": {
+          "searches": 21,
+          "centers": 168,
+          "attempts": 13584,
+          "refusals": {
+            "surface-rise": 559,
+            "plot-surface": 9711,
+            "plot-reserved": 1992,
+            "foundation-depth": 177,
+            "clearance": 354,
+            "plot-render-budget": 742,
+            "road": 49
+          },
+          "indexedRefusals": 10245
+        },
+        "r1:house:enchanted-forest:small:003": {
+          "searches": 21,
+          "centers": 168,
+          "attempts": 13557,
+          "refusals": {
+            "plot-reserved": 2579,
+            "plot-surface": 9244,
+            "foundation-depth": 108,
+            "surface-rise": 486,
+            "clearance": 345,
+            "plot-render-budget": 730,
+            "road": 65
+          },
+          "indexedRefusals": 9801
+        },
+        "r1:house:enchanted-forest:small:004": {
+          "searches": 21,
+          "centers": 162,
+          "attempts": 13072,
+          "refusals": {
+            "surface-rise": 524,
+            "plot-surface": 9551,
+            "foundation-depth": 158,
+            "plot-reserved": 1825,
+            "clearance": 238,
+            "plot-render-budget": 687,
+            "road": 89
+          },
+          "indexedRefusals": 9948
+        },
+        "r1:house:enchanted-forest:small:007": {
+          "searches": 21,
+          "centers": 28,
+          "attempts": 2216,
+          "refusals": {
+            "plot-reserved": 205,
+            "plot-surface": 1342,
+            "surface-rise": 136,
+            "foundation-depth": 45,
+            "road": 96,
+            "plot-render-budget": 290,
+            "clearance": 102
+          },
+          "indexedRefusals": 1484
+        },
+        "r1:house:enchanted-forest:small:009": {
+          "searches": 21,
+          "centers": 2,
+          "attempts": 162,
+          "refusals": {
+            "foundation-depth": 4,
+            "plot-surface": 158
+          },
+          "indexedRefusals": 162
+        },
+        "r1:house:enchanted-forest:small:010": {
+          "searches": 19,
+          "centers": 0,
+          "attempts": 0,
+          "refusals": {}
+        },
+        "r1:inn:enchanted-forest:medium:004": {
+          "searches": 3,
+          "centers": 0,
+          "attempts": 0,
+          "refusals": {}
+        },
+        "r1:bathhouse:enchanted-forest:small:001": {
+          "searches": 2,
+          "centers": 16,
+          "attempts": 188,
+          "refusals": {
+            "plot-reserved": 60,
+            "plot-surface": 110,
+            "clearance": 16
+          },
+          "fits": 2,
+          "indexedRefusals": 110
+        },
+        "r1:farm-barn:enchanted-forest:medium:001": {
+          "searches": 1,
+          "centers": 5,
+          "attempts": 3,
+          "refusals": {
+            "clearance": 2
+          },
+          "fits": 1
+        }
+      },
+      "refusedLayouts": {},
+      "roads": [],
+      "reason": null,
+      "plotsFound": 5,
+      "beds": null
+    }
+  ],
+  "refusedSeeds": []
+}

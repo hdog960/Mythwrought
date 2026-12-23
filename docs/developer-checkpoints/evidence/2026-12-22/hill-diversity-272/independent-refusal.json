@@ -1,0 +1,1402 @@
+{
+  "ok": false,
+  "state": "no-paired-theater-frontage",
+  "metrics": {
+    "poses": 37636,
+    "columns": 8911,
+    "bearingRequests": 17797,
+    "supported": 0,
+    "scored": 0,
+    "checks": 0,
+    "waterColumns": 10006,
+    "refusals": {
+      "plot-reserved": 34184,
+      "foundation-depth": 3432,
+      "protected-outlet": 20
+    },
+    "staticClaims": {
+      "landmark": 193,
+      "district-tree": 51
+    },
+    "hardFootprintPreflight": {
+      "noRoom": false,
+      "turns": 1,
+      "poses": 9409,
+      "ms": 20
+    },
+    "footprintSpace": {
+      "afterStatic": {
+        "0": 1612,
+        "1": 1581,
+        "2": 1612,
+        "3": 1581
+      },
+      "deniedColumns": {
+        "noBearing": 25,
+        "water": 0,
+        "ownerOrBuffer": 0
+      },
+      "deniedColumnSamples": [
+        {
+          "at": [
+            9572,
+            5771
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            9625,
+            5747
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            9624,
+            5748
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            9624,
+            5749
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            9624,
+            5750
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            9625,
+            5751
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            9626,
+            5747
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            9626,
+            5748
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            9626,
+            5749
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            9627,
+            5747
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            9626,
+            5750
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            9626,
+            5751
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        }
+      ],
+      "afterObservedColumns": {
+        "0": 840,
+        "1": 886,
+        "2": 840,
+        "3": 886
+      }
+    },
+    "maskRefusals": 34159,
+    "reservationReads": 8911,
+    "repairedBearingColumns": [
+      {
+        "at": [
+          9571,
+          5723
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9570,
+          5723
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9571,
+          5722
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9569,
+          5723
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9570,
+          5722
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9568,
+          5723
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9571,
+          5721
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9569,
+          5722
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9570,
+          5721
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9567,
+          5723
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9568,
+          5722
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9571,
+          5720
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9569,
+          5721
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9567,
+          5722
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9570,
+          5720
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9568,
+          5721
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9571,
+          5719
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9569,
+          5720
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9567,
+          5721
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9570,
+          5719
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9568,
+          5720
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9569,
+          5719
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9571,
+          5718
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9567,
+          5720
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9570,
+          5718
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9568,
+          5719
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9569,
+          5718
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9571,
+          5717
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9567,
+          5719
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9570,
+          5717
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9568,
+          5718
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9569,
+          5717
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9571,
+          5716
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9567,
+          5718
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9568,
+          5717
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9570,
+          5716
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9569,
+          5716
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9567,
+          5717
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9571,
+          5715
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9568,
+          5716
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9570,
+          5715
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9569,
+          5715
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9567,
+          5716
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9571,
+          5714
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9568,
+          5715
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9567,
+          5715
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9561,
+          5713
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9561,
+          5712
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9561,
+          5711
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9576,
+          5705
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          9575,
+          5705
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          9574,
+          5705
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          9573,
+          5705
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          9572,
+          5705
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          9577,
+          5704
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          9576,
+          5704
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          9575,
+          5704
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          9574,
+          5704
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          9573,
+          5704
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          9564,
+          5707
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9566,
+          5706
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9572,
+          5704
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          9577,
+          5703
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          9563,
+          5707
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9565,
+          5706
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9575,
+          5703
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          9574,
+          5703
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          9573,
+          5703
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          9564,
+          5706
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9566,
+          5705
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9572,
+          5703
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          9577,
+          5702
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          9563,
+          5706
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9565,
+          5705
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9574,
+          5702
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          9564,
+          5705
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9573,
+          5702
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          9566,
+          5704
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9572,
+          5702
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          9563,
+          5705
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9565,
+          5704
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9577,
+          5701
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          9562,
+          5705
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9564,
+          5704
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9566,
+          5703
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9573,
+          5701
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          9572,
+          5701
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          9563,
+          5704
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9565,
+          5703
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9577,
+          5700
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          9564,
+          5703
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9566,
+          5702
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9572,
+          5700
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          9561,
+          5704
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          9565,
+          5702
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9577,
+          5699
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          9562,
+          5703
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          9561,
+          5703
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9562,
+          5702
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          9561,
+          5702
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9562,
+          5701
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9649,
+          5778
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9649,
+          5779
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9649,
+          5780
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9652,
+          5781
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9651,
+          5782
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9652,
+          5782
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9634,
+          5783
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9635,
+          5783
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9636,
+          5783
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9640,
+          5783
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9641,
+          5783
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9642,
+          5783
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9643,
+          5783
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9650,
+          5783
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9651,
+          5783
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9652,
+          5783
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9634,
+          5784
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9635,
+          5784
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9636,
+          5784
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9637,
+          5784
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9638,
+          5784
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9640,
+          5784
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9641,
+          5784
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9642,
+          5784
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9643,
+          5784
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9649,
+          5784
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9650,
+          5784
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9651,
+          5784
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9652,
+          5784
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9634,
+          5785
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9635,
+          5785
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9636,
+          5785
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9637,
+          5785
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9638,
+          5785
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9649,
+          5785
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9650,
+          5785
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9651,
+          5785
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9652,
+          5785
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9649,
+          5786
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9650,
+          5786
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9651,
+          5786
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9652,
+          5786
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9649,
+          5787
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9650,
+          5787
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9651,
+          5787
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9652,
+          5787
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          9561,
+          5701
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9563,
+          5700
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9562,
+          5700
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9562,
+          5699
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9562,
+          5698
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          9560,
+          5711
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9560,
+          5712
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          9560,
+          5713
+        ],
+        "fills": 3
+      }
+    ],
+    "hillCandidateCount": 3432,
+    "ordinaryTheaterHillAttempts": [
+      {
+        "origin": [
+          9580,
+          63,
+          5730
+        ],
+        "reason": "no-solid-contact",
+        "at": [
+          9579,
+          52,
+          5729
+        ]
+      },
+      {
+        "origin": [
+          9626,
+          52,
+          5769
+        ],
+        "reason": "no-solid-contact",
+        "at": [
+          9625,
+          41,
+          5768
+        ]
+      },
+      {
+        "origin": [
+          9561,
+          45,
+          5692
+        ],
+        "reason": "no-solid-contact",
+        "at": [
+          9560,
+          34,
+          5691
+        ]
+      },
+      {
+        "origin": [
+          9595,
+          53,
+          5693
+        ],
+        "reason": "no-solid-contact",
+        "at": [
+          9594,
+          42,
+          5692
+        ]
+      },
+      {
+        "origin": [
+          9629,
+          78,
+          5752
+        ],
+        "reason": "no-solid-contact",
+        "at": [
+          9628,
+          67,
+          5751
+        ]
+      },
+      {
+        "origin": [
+          9574,
+          63,
+          5705
+        ],
+        "reason": "no-solid-contact",
+        "at": [
+          9573,
+          52,
+          5704
+        ]
+      },
+      {
+        "origin": [
+          9562,
+          51,
+          5721
+        ],
+        "reason": "no-solid-contact",
+        "at": [
+          9561,
+          40,
+          5720
+        ]
+      },
+      {
+        "origin": [
+          9578,
+          53,
+          5692
+        ],
+        "reason": "no-solid-contact",
+        "at": [
+          9577,
+          42,
+          5691
+        ]
+      }
+    ],
+    "ordinaryTheaterHill": {
+      "reason": "no-solid-contact",
+      "at": [
+        9577,
+        42,
+        5691
+      ]
+    }
+  },
+  "pendingTheater": {
+    "canonicalId": "r2:theater:mountain:medium:01",
+    "sourceVersion": "20cae591f59f030425caf91c614fbc0af4b6a2699395a0ab01595c521d640496",
+    "placementContractSha256": "51a5ed97008923740c891021152d51371940c7204d5000fc16d596ed3014d837",
+    "turnBasisSha256": "870835e9461e665b8c44ced6c304f022b0a11f435101839b1bc2224425b0e06a",
+    "biome": "mountain",
+    "size": "medium",
+    "sourceBlob": "d589b0ffc718e8c4e79c025946090e2edce746f4",
+    "targets": 6
+  },
+  "theaterSetupMs": 682,
+  "inputSha256": "47c6569a22d39687ff5aed6f23fec791bbd2f954be5a4cf7d99e1800bf0573f7",
+  "beforeSha256": "110bf8cdac4b118a2a842aef81f8f6bda10c10522e098721763b9d8097754c09",
+  "source": {
+    "canonicalId": "r2:theater:mountain:medium:01",
+    "sourceVersion": "20cae591f59f030425caf91c614fbc0af4b6a2699395a0ab01595c521d640496",
+    "placementContractSha256": "51a5ed97008923740c891021152d51371940c7204d5000fc16d596ed3014d837",
+    "turnContracts": [
+      {
+        "turns": 0,
+        "placementContractSha256": "51a5ed97008923740c891021152d51371940c7204d5000fc16d596ed3014d837"
+      },
+      {
+        "turns": 1,
+        "placementContractSha256": "691747a2ba67a6d1ad964543c3650c99f41caa6d1c41c1d3d102ad2bc4071128"
+      },
+      {
+        "turns": 2,
+        "placementContractSha256": "982645a486143a4daaee0e642161ef07ac08f4fadb1cd2ff8b025171b10c3ada"
+      },
+      {
+        "turns": 3,
+        "placementContractSha256": "bbc7ce90d535497b316a1a727679a7dee65e8a88e7effc29a55a159bb29edbb6"
+      }
+    ]
+  },
+  "siteSha256": "d553d70afb64b2ca56ee8990b0ecc4caf32403d35c3e027e9cd784fbbd1c1d0e",
+  "sourceUnchanged": true,
+  "milliseconds": 53575,
+  "authority": "detached-only",
+  "admitted": false
+}

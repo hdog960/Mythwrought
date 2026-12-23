@@ -1,0 +1,72 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v110-windfold-frame",
+  "ancientCell": [
+    612,
+    144,
+    514
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-field-vial-rc1",
+  "pass": true,
+  "craft": {
+    "revision": 10,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "artifice:recipe:frontier-field-vial",
+      "attemptId": "d2cb6fd7-0f5b-4206-b3f9-46f54ef98f30",
+      "expectedRevision": 9,
+      "sourceRevision": "9",
+      "evidence": "{\"elapsedTicks\":23,\"worldRevision\":7,\"pose\":[278.5,165.00099625,529.5]}"
+    },
+    "claim": "craft:d2cb6fd7-0f5b-4206-b3f9-46f54ef98f30",
+    "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:frontier-field-vial\",\"ingredients\":[{\"itemId\":\"artifice:material:clay-blank\",\"quantity\":1},{\"itemId\":\"artifice:material:cordage\",\"quantity\":1},{\"itemId\":\"artifice:material:wooden-peg\",\"quantity\":1}],\"outputs\":[{\"itemId\":\"artifice:tool:frontier-field-vial\",\"quantity\":1}],\"inventoryRevision\":10}"
+  },
+  "recovered": {
+    "revision": 11,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "harvest:foraging:meadow-dawn-dew",
+      "attemptId": "meadow-dawn-dew:487:142:519:1",
+      "sourceRevision": "8",
+      "expectedRevision": 10,
+      "evidence": "{\"cell\":[487,142,519],\"phaseMs\":300526,\"sourceVersion\":\"celestial-frontier-botany-windfold-chain-v1\",\"takenAt\":1797101612003,\"cycle\":1}"
+    },
+    "claim": "meadow-dawn-dew:487:142:519:1",
+    "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[487,142,519],\"itemId\":\"artifice:material:frontier-meadow-dawn-dew\",\"quantity\":1,\"readyAt\":1797103052003}"
+  },
+  "awarded": {
+    "revision": 1,
+    "request": {
+      "actorId": "player:veilreach",
+      "source": "adventure:achievement:claim",
+      "attemptId": "veilreach:achievement:filled-at-dawn",
+      "expectedRevision": 0,
+      "sourceRevision": "frontier-survival-v1:10.11",
+      "evidence": "{\"sourceGeneration\":\"frontier-survival-v1\",\"resources\":[{\"resourceId\":\"artifice:recipe:frontier-field-vial\",\"revision\":10,\"claim\":\"craft:d2cb6fd7-0f5b-4206-b3f9-46f54ef98f30\"},{\"resourceId\":\"veilreach:resource:meadow-dawn-dew\",\"revision\":11,\"claim\":\"meadow-dawn-dew:487:142:519:1\"}],\"requirements\":[\"frontier-survival-v1:10\",\"frontier-survival-v1:11\"]}"
+    },
+    "claim": "veilreach:achievement:filled-at-dawn",
+    "outcome": "{\"sourceGeneration\":\"frontier-survival-v1\",\"resources\":[{\"resourceId\":\"artifice:recipe:frontier-field-vial\",\"revision\":10,\"claim\":\"craft:d2cb6fd7-0f5b-4206-b3f9-46f54ef98f30\"},{\"resourceId\":\"veilreach:resource:meadow-dawn-dew\",\"revision\":11,\"claim\":\"meadow-dawn-dew:487:142:519:1\"}],\"requirements\":[\"frontier-survival-v1:10\",\"frontier-survival-v1:11\"]}"
+  },
+  "noonRefused": true,
+  "midnightRefused": true,
+  "unequippedRefused": true,
+  "duplicateRefused": true,
+  "weather": {
+    "cell": [
+      487,
+      142,
+      519
+    ],
+    "phaseMs": 300526,
+    "sourceVersion": "celestial-frontier-botany-windfold-chain-v1",
+    "takenAt": 1797101612003,
+    "cycle": 1
+  },
+  "digest": [
+    "ee2476087b3b9113b1e68a220f15f3071f877a941b9207fd8d9e6d2bb2e53eaa",
+    "72cd296e9c8d68645d19f6bd0fc544ee540f983fa49bd6562f38404a8e150bdd"
+  ],
+  "exactOfflineRecovery": true
+}

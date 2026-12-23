@@ -1,0 +1,131 @@
+{
+  "release": "20261211-polish-canopy-rc1",
+  "testedHead": "bad5ba1047cd4ed64e7fb50fe7e227e517d56c55",
+  "canonicalRuntimeHead": "04b9ca5a2ddc6afa52dfc518667783aaa9f88c0a",
+  "retainedSourceHead": "57a119b6dd37ebb531ec53d6c6faa1bfce64d11d",
+  "manifestSha256": "0cd45c5d8c77dc679461df936a8fd5b61dec813361f59535776a19dff79b93b4",
+  "recorderSha256": "43236373ec509133238c0f36a417f8cf018da77de5ee26a30030aaf9a3a7e891",
+  "cacheSources": 931,
+  "publicAssets": 929,
+  "focusedTestsPassed": 81,
+  "authoredSourcePose": {
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v41",
+    "column": [
+      -32,
+      0
+    ],
+    "object": "nb1:nonblock%3Ad%3Adwarf-juniper:180:-498,7,5:0",
+    "sceneId": "nonblock:d:dwarf-juniper",
+    "anchor": [
+      -498,
+      7,
+      5
+    ],
+    "triangles": 88,
+    "pose": {
+      "x": -497.5,
+      "z": 3.5,
+      "feet": 7
+    },
+    "aim": [
+      -497.5,
+      7.75,
+      5.5
+    ],
+    "result": {
+      "at": [
+        -497.46454316342135,
+        7.173752349784552,
+        5.320386607683196
+      ],
+      "color": [
+        0.46,
+        0.56,
+        0.37
+      ],
+      "visible": true,
+      "resident": true,
+      "foliage": true
+    }
+  },
+  "installedNativeCanopyReplay": {
+    "release": "20261211-polish-canopy-rc1",
+    "chromium": "156.0.8078.79",
+    "loopFingerprints": {
+      "plains": 343015143,
+      "desert": 3998763764,
+      "cave": 1286437632
+    },
+    "initialJourney": {
+      "contexts": [
+        "running"
+      ],
+      "starts": [
+        343015143,
+        3998763764,
+        1286437632
+      ],
+      "active": [
+        1286437632
+      ],
+      "peak": 1
+    },
+    "cavePose": {
+      "x": 150.5,
+      "feet": -30.99,
+      "z": 128.5
+    },
+    "menuSuspended": true,
+    "ambientMuteSilentWithEffectsEnabled": true,
+    "ambientRearmedWithEffectsMuted": true,
+    "saveBytesPreserved": true,
+    "saveSha256": "bc6308709db42396e143af72c7a10d7be616953fc9150b1e4836441f09b46994",
+    "canopyReplay": {
+      "instanceKey": "nb1:nonblock%3Ad%3Adwarf-juniper:180:-498,7,5:0",
+      "firstLeaf": [
+        -497.5124206542969,
+        7.2015767097473145,
+        5.296022415161133,
+        0.46000000834465027,
+        0.5600000023841858,
+        0.3700000047683716,
+        4.597553253173828,
+        1
+      ],
+      "offAngleDraws": 0
+    }
+  },
+  "chromiumInstalledUpdate": {
+    "priorRelease": "20261211-polish-landing-particles-rc1",
+    "release": "20261211-polish-canopy-rc1",
+    "chromium": "156.0.8078.79",
+    "withheldAsset": "src/polish/particle/nonblock-canopy.mjs",
+    "historicalGenerator": "mythwrought-world-ascension-v41",
+    "retainedPreviousAssets": 928,
+    "verifiedCandidateAssets": 929,
+    "incompleteCandidateRefused": true,
+    "previousColdOfflineBoot": true,
+    "updatedColdOfflineBoot": true,
+    "lunarRenderer": "refined",
+    "historicalBytesPreserved": true,
+    "offlineRecControls": 1,
+    "offlineConfiguredSeconds": 30,
+    "media": {
+      "canvasStream": true,
+      "recorder": true,
+      "mp4": true,
+      "webm": true
+    }
+  },
+  "reproduce": [
+    "node scripts/ci/build-stage-cache-manifest.mjs --check",
+    "node --test tests/polish/particle-{observations,pool,renderer}.test.mjs tests/polish/view-canopy.test.mjs tests/polish/ambience-loops.test.mjs tests/polish/sound/*.test.mjs tests/gameplay-recorder.test.mjs tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs tests/*physics*.test.mjs",
+    "Serve the exact checkout over loopback HTTP and run node tests/polish/ambience-browser.mjs --canopy with optional MYTHWROUGHT_AMBIENCE_URL."
+  ],
+  "scope": [
+    "The original foliage observer consumes rendered and resident scenery. It retains the 32-object and 160-triangle bounds and one occlusion query per sample.",
+    "The browser test used an original live seed-180 generated Dwarf Juniper, local camera positioning and real GPU uploads.",
+    "Physical iPhone capture and creator playtest remain open."
+  ]
+}

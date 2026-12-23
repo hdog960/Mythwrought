@@ -1,0 +1,82 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:180:1:-6",
+    "classification": "village",
+    "biome": "snow",
+    "center": [
+      1186,
+      9,
+      -4237
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 10,
+    "bearingSamples": 23,
+    "surfaceMaterials": [
+      272,
+      276
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 64,
+  "terrainCenter": [
+    1299,
+    -4350
+  ],
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r1:stable:snow:small:002",
+      "sourceVersion": "6e3ad71bfdbce5e24871a64866328bdfac0b7deb1f734e1a6b3d14e2baed645f",
+      "role": "auxiliary",
+      "state": "native-placement",
+      "centers": 3,
+      "attempts": 6,
+      "indexedRefusals": 2,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3,
+        "surface-rise": 2
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          1237,
+          10,
+          -4382
+        ],
+        "turns": 0,
+        "foundations": 2734,
+        "stageSha256": "ee5c5e15597e0f66b78c62be8899798f173948cbc5261b5cb3e3be11c8623204",
+        "mountedEntrances": [
+          {
+            "at": [
+              1256,
+              11,
+              -4380
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "shelter": "cow",
+          "exactColdShelter": true
+        },
+        "pavedStageSha256": "fe046ca34a3676bd50e9d789423ec5c948612d2e234fd7120af7ec9df24e2572"
+      }
+    }
+  ],
+  "worldMilliseconds": 11164,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 14318
+}

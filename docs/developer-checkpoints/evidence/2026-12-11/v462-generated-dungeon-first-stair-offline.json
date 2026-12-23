@@ -1,0 +1,179 @@
+{
+  "release": "20261211-generated-oracle-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 27051,
+  "generator": "mythwrought-world-ascension-v47",
+  "source": {
+    "id": "fd:v1:27051:0:0",
+    "graph": "fd1:45e73d4cd889a3fc",
+    "entrance": [
+      435,
+      -136,
+      139
+    ],
+    "hub": [
+      465,
+      -136,
+      139
+    ],
+    "socket": [
+      424,
+      -136,
+      139
+    ],
+    "theme": "forbidden-archives",
+    "architecture": 6,
+    "closedGates": 15
+  },
+  "generation": "fd-v47-generated-site-r1",
+  "crossings": [
+    {
+      "start": [
+        442,
+        -136,
+        139
+      ],
+      "end": [
+        458,
+        -136,
+        139
+      ]
+    },
+    {
+      "start": [
+        465,
+        -136,
+        146
+      ],
+      "end": [
+        465,
+        -136,
+        162
+      ]
+    },
+    {
+      "start": [
+        465,
+        -136,
+        176
+      ],
+      "end": [
+        465,
+        -136,
+        192
+      ]
+    }
+  ],
+  "hatchCells": [
+    [
+      467,
+      -137,
+      173
+    ],
+    [
+      467,
+      -137,
+      174
+    ],
+    [
+      467,
+      -137,
+      175
+    ],
+    [
+      468,
+      -137,
+      173
+    ],
+    [
+      468,
+      -137,
+      174
+    ],
+    [
+      468,
+      -137,
+      175
+    ],
+    [
+      469,
+      -137,
+      173
+    ],
+    [
+      469,
+      -137,
+      174
+    ],
+    [
+      469,
+      -137,
+      175
+    ]
+  ],
+  "pickup": {
+    "kind": "dungeon-key-claimed",
+    "receipt": {
+      "kind": "key",
+      "operationId": "[27051,\"mythwrought-world-ascension-v47\",\"fd-v47-generated-site-r1\",\"fd:v1:27051:0:0\",1,\"fd1:45e73d4cd889a3fc\",\"key\",\"k0\",\"e30\"]",
+      "scope": [
+        27051,
+        "mythwrought-world-ascension-v47",
+        "fd-v47-generated-site-r1",
+        "fd:v1:27051:0:0",
+        1,
+        "fd1:45e73d4cd889a3fc"
+      ],
+      "keyId": "k0",
+      "gateId": "e30",
+      "sourceRevision": "fd1:45e73d4cd889a3fc",
+      "keyReceiptId": null,
+      "receiptId": "gi2:5",
+      "status": "committed"
+    }
+  },
+  "hatch": {
+    "kind": "dungeon-stair-hatch-opened",
+    "receipt": {
+      "kind": "hatch",
+      "operationId": "[27051,\"mythwrought-world-ascension-v47\",\"fd-v47-generated-site-r1\",\"fd:v1:27051:0:0\",1,\"fd1:45e73d4cd889a3fc\",\"hatch\",\"k0\",\"e30\"]",
+      "scope": [
+        27051,
+        "mythwrought-world-ascension-v47",
+        "fd-v47-generated-site-r1",
+        "fd:v1:27051:0:0",
+        1,
+        "fd1:45e73d4cd889a3fc"
+      ],
+      "keyId": "k0",
+      "gateId": "e30",
+      "sourceRevision": "fd1:45e73d4cd889a3fc",
+      "keyReceiptId": "gi2:5",
+      "receiptId": "gi2:6",
+      "status": "committed",
+      "settledRevision": "fd1:45e73d4cd889a3fc"
+    }
+  },
+  "discovered": [
+    "r0.0",
+    "r0.1",
+    "r0.2",
+    "r0.8",
+    "r1.0"
+  ],
+  "receipts": 7,
+  "exactOfflineColdRecovery": true,
+  "terrainSaveExact": true,
+  "startupTimings": [
+    {
+      "phase": "prepare the exact native generated save",
+      "seed": 27051,
+      "elapsedMs": 37726
+    },
+    {
+      "phase": "descend the original stair and cold reopen its committed receipts",
+      "seed": 27051,
+      "elapsedMs": 20296
+    }
+  ]
+}

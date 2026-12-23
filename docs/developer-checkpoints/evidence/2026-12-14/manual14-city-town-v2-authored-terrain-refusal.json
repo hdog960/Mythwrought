@@ -1,0 +1,128 @@
+{
+  "state": "The first native authored terrain owner rejected original registered materials before world construction",
+  "runtimeBase": "08fcf0fe",
+  "firstAttemptSha256": "c9f50d0837653427da74eb5295b15edca27fc6ed093b9621a805f4d9b742a24f",
+  "sourceOwner": "src/civilization/reviewed-authored-terrain.mjs",
+  "firstFailure": "The original terrain index accepted IDs only from BLOCK. Registered biome130 IDs from both signed archives were outside that set.",
+  "retainedIndependentNextGate": "The reviewed authored construction receiver separately refuses any source with an included Pack 3 owner and its legacy Manual 1/4 receiver has a 2,048-cell limit. The reviewed placement proof also independently requires empty Pack 3 keys.",
+  "combinedWorldMounted": false,
+  "secondWorldRun": false,
+  "productionQualified": false,
+  "cases": [
+    {
+      "site": "civ:surface-v1:1775983142:13:-2",
+      "placementSha256": "0357563acb7682f34bbb655a93e8a709fc7c0885238c1d55fd525674598293b6",
+      "roadSha256": "1c863e7252a15a6b12a6fbf79d53e5ac6b8936642387b0d4a0c2bd05c5519350",
+      "baseSha256": "b61984d394e61c50176d145d314e472a1280ce2888251cdf82338e76d94d5148",
+      "rawRows": 149868,
+      "packedRuns": 18082,
+      "missingOldOwnerRows": 903,
+      "registeredMaterialKinds": [
+        {
+          "id": 346,
+          "symbol": "biome130:091",
+          "name": "Desert adobe masonry",
+          "rows": 438,
+          "examples": [
+            [
+              10295,
+              9,
+              -972,
+              346
+            ],
+            [
+              10295,
+              9,
+              -970,
+              346
+            ],
+            [
+              10295,
+              9,
+              -969,
+              346
+            ]
+          ]
+        },
+        {
+          "id": 261,
+          "symbol": "biome130:006",
+          "name": "Wind-carved sandstone",
+          "rows": 465,
+          "examples": [
+            [
+              10380,
+              14,
+              -1040,
+              261
+            ],
+            [
+              10380,
+              14,
+              -1039,
+              261
+            ],
+            [
+              10380,
+              14,
+              -1038,
+              261
+            ]
+          ]
+        }
+      ],
+      "sourcePlacementsHaveExplicitRotations": false,
+      "pack3": {
+        "observed": true,
+        "originalRows": 583,
+        "assets": [
+          "pack3:024"
+        ],
+        "originalBytesSha256": "0cd6eefa5ddab316cd71fa6f327202c6b6bcdf4a409319a9b0895a01b424cf02",
+        "terrainSupportsMounted": false,
+        "nativePack3SectionBudgetsPass": true
+      }
+    },
+    {
+      "site": "civ:surface-v1:1775983142:-2:-2",
+      "placementSha256": "b21789b0c0973018a714a52422e0fdc59632643be8c18b18726a33626d8e7110",
+      "roadSha256": "6dd11b16235c4e902f6bf45274f871afb1081cfce2f9ab077a2d469c6bcd5f9e",
+      "baseSha256": "d3623981619754752a83271062b0a9f8657a7372f10998e8f07f1949bd6efe01",
+      "rawRows": 86982,
+      "packedRuns": 10709,
+      "missingOldOwnerRows": 390,
+      "registeredMaterialKinds": [
+        {
+          "id": 261,
+          "symbol": "biome130:006",
+          "name": "Wind-carved sandstone",
+          "rows": 390,
+          "examples": [
+            [
+              -1216,
+              13,
+              -1188,
+              261
+            ],
+            [
+              -1216,
+              13,
+              -1187,
+              261
+            ],
+            [
+              -1216,
+              13,
+              -1186,
+              261
+            ]
+          ]
+        }
+      ],
+      "sourcePlacementsHaveExplicitRotations": false,
+      "pack3": {
+        "observed": false
+      }
+    }
+  ]
+}

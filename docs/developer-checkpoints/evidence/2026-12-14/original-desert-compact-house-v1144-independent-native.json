@@ -1,0 +1,92 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:0:-4",
+    "classification": "city",
+    "biome": "desert",
+    "center": [
+      455,
+      9,
+      -2762
+    ],
+    "radius": 48,
+    "minY": 5,
+    "maxY": 11,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      257,
+      258,
+      260,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r1:house:desert:medium:002",
+      "sourceVersion": "44cf4e2008c32dc16da4366ed5814ca6d09be7d002f424c83ec20b0349a6cc95",
+      "role": "housing",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 2536,
+      "indexedRefusals": 540,
+      "refusals": {
+        "entrance": 1686,
+        "pack3-section-budget": 289,
+        "surface-rise": 92,
+        "plot-surface": 177,
+        "foundation-depth": 288,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          441,
+          10,
+          -2729
+        ],
+        "turns": 0,
+        "foundations": 152,
+        "stageSha256": "b25c74a4a6ecbbc7a820fdbc00ebfb0043735ac5a70eb95fdd43de04a60cd592",
+        "mountedEntrances": [
+          {
+            "at": [
+              450,
+              11,
+              -2728
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "civ:surface-v1:1417612859:0:-4:r1:house:desert:medium:002:sleeping",
+              "room": "sleeping",
+              "bed": [
+                443,
+                11,
+                -2721
+              ],
+              "bedVariant": "wanderer-quilt",
+              "bedRotation": 0,
+              "routePositions": 20
+            }
+          ],
+          "exactColdHousing": true
+        }
+      }
+    }
+  ],
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 29428
+}

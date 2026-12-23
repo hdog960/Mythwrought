@@ -1,0 +1,415 @@
+import {isOpenRecess,openRecessPlacement} from './open-hearth-recess.mjs';
+// Developer input for the existing read-only frontage screen. No catalog admission or site authority.
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { pins } from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
+import { buildHearthsDoorSuccessor } from '../../assets/civilization/seed42/catalog-runtime.mjs';
+import { requireNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
+import { orientFoundationContact } from '../../src/civilization/settlement-foundation-centers.mjs';
+import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
+import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hearth-overlay.mjs';
+import { isHearthLiveMaterial, resolveHearthCell } from '../../src/civilization/hearth-materializer.mjs';
+import { authenticatePinnedBlueprint, openPinnedBuilderSources, readPinnedHearthDoors } from './pinned-builder-sources.mjs';
+import { inspectPack5SourceAdmissibility } from './prestige-pack5-source-precheck.mjs';
+import { isTwoDoorOriginal, twoDoorContract } from './two-door-plan.mjs';
+
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+const hash=value=>sha(JSON.stringify(value));
+const check=(ok,message)=>{if(!ok)throw Error(message);};
+const classes=['village','town','city'];
+// The stage codec rejects a repeated original type except for houses (placement-stage.mjs).
+// Reject an already occupied type before opening terrain. No match here is never a site grant.
+export function occupiedOriginalType(plots,id) {
+  const type=key=>/^r[1-4][ab]?:([a-z0-9-]+):[a-z-]+:(small|medium|large):\d+$/.exec(key)?.[1];
+  const wanted=type(id);
+  return wanted && wanted!=='house' ? plots.find(plot=>type(plot.canonicalId)===wanted)?.canonicalId : undefined;
+}
+
+// Source consistency only. auditLighthouseNavigation still owns mounted collision,
+// ground support, clearance and actual player access. No inferred stair facing.
+export function checkAuthoredUpperRoute(blueprint,mounted,turns) {
+  const identity=blueprint.architecturalIdentity;
+  if(!Object.hasOwn(identity??{},'upperRoute'))return;
+  const {approach,stairs,upperWalk}=identity.upperRoute??{};
+  const cell=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isSafeInteger);
+  const same=(p,q)=>cell(p)&&p.every((n,i)=>n===q[i]);
+  check(cell(approach)&&blueprint.walkable?.some(p=>same(p,approach)),'upper-route-missing-ground-approach');
+  check(Array.isArray(stairs)&&stairs.length&&Array.isArray(upperWalk)&&cell(upperWalk[0]),'upper-route-incomplete');
+  const {width,depth}=blueprint.footprint;
+  check([0,1,2,3].includes(turns),'upper-route-invalid-turn');
+  const orient=([x,y,z])=>{
+    const [u,v]=orientFoundationContact(x,z,width,depth,turns);
+    return [u,y,v];
+  };
+  const stairAt=(rows,at)=>{
+    const matches=rows.filter(p=>same(p.at,at));
+    if(matches.length===1&&matches[0].role==='stair'&&matches[0].asset==='pack2:017')return matches[0];
+  };
+  let previous=orient(approach);
+  for(const [i,step] of stairs.entries()){
+    const {at,yaw,landing}=step??{};
+    const where=' step '+(i+1)+' at '+JSON.stringify(at);
+    check(cell(at)&&cell(landing),'upper-route-incomplete'+where);
+    const raw=stairAt(blueprint.placements,at),active=stairAt(mounted.staticPlacements,at);
+    check(raw&&active,'upper-route-missing-or-ambiguous-stair'+where);
+    check([0,1,2,3].includes(yaw)&&raw.orientation!=null&&raw.orientation!=='none',
+      'upper-route-unresolved-direction'+where);
+    check(raw.orientation===active.orientation&&resolveHearthCell(active).orientation===yaw,
+      'upper-route-direction-mismatch'+where);
+    // The high half of Pack 2 stair 017 lies opposite its facing.
+    const [dx,dz]=[[0,1],[-1,0],[0,-1],[1,0]][(yaw+turns)%4];
+    const [x,y,z]=orient(at);
+    check(same(previous,[x-dx,y,z-dz]),'upper-route-disconnected-approach'+where);
+    previous=orient(landing);
+    check(same(previous,[x+dx,y+1,z+dz]),'upper-route-inconsistent-landing'+where);
+  }
+  check(same(previous,orient(upperWalk[0])),'upper-route-disconnected-upper-walk');
+  return {state:'source-consistent',stairs:stairs.length,turns};
+}
+
+// Run once per batch. All code loaded below comes from the pinned checkout, never an input export name.
+export async function openPendingPrestigeSources(builder,production) {
+  const frozen=await openPinnedBuilderSources(builder);
+  check(frozen.builderHead===pins.expectedBuilderHead,'foreign-builder');
+  const load=name=>import(pathToFileURL(resolve(builder,name)));
+  const {createHearthFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');
+  const {planBuildingPlacement,createPlacementContract}=await load('src/building-pool/unified/placement.mjs');
+  const overlays=new Map();
+  async function inspect(canonicalId) {
+    const original=frozen.sources.get(canonicalId), registered=production.catalog.get(canonicalId);
+    check(original && registered,'unknown-original');
+    const sourceVersion=original.version, subject={canonicalId,sourceVersion};
+    requireNewAlphaBuilding(subject);
+    check(!registered.sourceVersion && !registered.placement && registered.settlements.length===0,'occupied-production-row');
+    check(frozen.git('rev-parse',frozen.builderHead+':'+original.sourcePath)===original.sourceBlob,'changed-producer');
+    const inspected=await frozen.inherited.inspectPlacementSource(canonicalId,sourceVersion);
+    const {entry,fixture,blueprint}=inspected;
+    check(authenticatePinnedBlueprint(blueprint,original)===sourceVersion,'requires-separate-payload-version');
+    const readTransfer=()=>({original:structuredClone(original),payload:Buffer.from(JSON.stringify(blueprint))});
+    const {category,biome,size}=entry;
+    assert.deepEqual([registered.category,registered.biome,registered.size,entry.sourceVersion],[category,biome,size,sourceVersion]);
+    const eligibleClasses=classes.filter(c=>isSettlementSizeEligible(c,size));
+    const ordinaryClasses=eligibleClasses.filter(classification=>production.acceptsSite({biome,classification}));
+    // The approved original stall-divider receipt pairs these authored cells. Reopen
+    // that receipt instead of asking the generic single-cell resolver to guess.
+    if(canonicalId==='r1:stable:enchanted-forest:medium:002'){
+      const {openPendingStable}=await import('./prepare-initial-stable.mjs');
+      const contractSha256='a29c12bad982df23cb1c76450095b6f6cf477a742d4b09df6279ed1f5a8fa5ed';
+      const reviewed=await openPendingStable(builder,{...subject,placementContractSha256:contractSha256});
+      const placement=reviewed.catalog.get(canonicalId).placement;
+      const mounted=reviewed.mount(blueprint);
+      check(hash(placement)===contractSha256&&ordinaryClasses.includes('village'),'incompatible-reviewed-stable-contract');
+      return {placement,readTransfer,mounted,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,
+        sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256,dimensions:placement.dimensions,
+        contacts:placement.foundations.length,turns:0,state:'source-bound-only',basis:'reviewed-original-stall-dividers',
+        requires:['prefab-receipt','two-installed-stable-witnesses','owner-review']},retainedRefusal:'requires-stock-stable-receiver'};
+    }
+    if(category==='theater' && fixture && ordinaryClasses.includes('village')){
+      const {hasArchivedAdjacentTheaterLeaves,openPendingTheater,theaterInputs}=await import('./paired-theater-frontage.mjs');
+      if(hasArchivedAdjacentTheaterLeaves(blueprint,fixture.placement)){
+        const placementContractSha256=hash(fixture.placement);
+        const source={...subject,placementContractSha256};
+        const reviewed=await openPendingTheater(builder,source);
+        const {placement,expectedNavigation}=theaterInputs(reviewed,source,{classification:'village',biome});
+        // Opt-in rotating request. The fixed initial request stays byte-identical, so a
+        // running turn-0 proof keeps its ticket. The archived receipt transfers no site.
+        let rotatingProof;
+        try {
+          const {archivedTheaterTurnContracts}=await import('./paired-theater-frontage.mjs');
+          const {createTradeFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');
+          const {turnContracts,refusedTurns}=archivedTheaterTurnContracts(blueprint,fixture,createTradeFixtureContract);
+          const rotatingSource={...source,turnContracts};
+          theaterInputs(await openPendingTheater(builder,rotatingSource),rotatingSource,{classification:'village',biome});
+          rotatingProof={turnContracts,refusedTurns,rotatingRequest:{producer:'frozen-builder',source:rotatingSource}};
+        } catch(error) { rotatingProof={rotatingRefusal:error.message}; }
+        return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,
+          sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256:placementContractSha256,
+          turns:reviewed.turns,dimensions:placement.dimensions,contacts:placement.foundations.length,
+          entrances:placement.entrances,targets:blueprint.routeTargets,voxels:blueprint.voxels.length,
+          basis:'archived-adjacent-trade-frontage',intrinsic:{builderEvidenceSha256:reviewed.evidenceSha256,
+            preservedDoorPairs:2,reachedPositions:expectedNavigation,siteProofTransferred:false},
+          state:'pending-source-derived',initialRequest:{producer:'frozen-builder',source},
+          ...rotatingProof,
+          receiver:'--pending-theater',requires:['prefab-receipt','site-evidence','owner-review']},
+          retainedRefusal:'requires-initial-theater-receiver'};
+      }
+    }
+    if(category==='theater' && !fixture && ordinaryClasses.includes('village')) {
+      const {nativeTheaterContract}=await import('./paired-theater-frontage.mjs');
+      const {createTradeFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');
+      const {traceTradeNavigation}=await load('tools/building-pool/trace-trade-navigation.mjs');
+      if(blueprint.voxels.some(v=>v.material==='pack5:086'&&!v.physicalVariant)) {
+        const {prepareReviewedInactiveTheaterFixtures}=await import('../../src/civilization/original-trade-shop-fixtures.mjs');
+        await prepareReviewedInactiveTheaterFixtures(blueprint,sourceVersion);
+      }
+      const {prepareAuthoredStageStairs,readPreparedAuthoredStageStairs,requiresAuthoredStageStairs}=await import('../../src/civilization/authored-stage-stair-receiving.mjs');
+      if(requiresAuthoredStageStairs(blueprint))
+        check(await prepareAuthoredStageStairs(blueprint,sourceVersion),'unverified-authored-stage-stairs');
+      const {placement,targets,turnContracts,refusedTurns}=nativeTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation);
+      // Symbolic stage stairs do not declare a traversable upper route. Keep
+      // the actual authored targets intact and expose the ambiguity to authors.
+      const symbolic=blueprint.voxels.filter(v=>v.shapeRotationStatus==='unresolved-symbolic'&&
+        v.lowerLanding&&v.upperLanding).map(({x,y,z,lowerLanding,upperLanding})=>({at:[x,y,z],lowerLanding,upperLanding}));
+      const contractSha256=hash(placement);
+      const authorFeedback=symbolic.length?{reason:'unresolved-symbolic-stairs',cells:symbolic}:null;
+      let exactResolvedStairTransfer=false;
+      if(authorFeedback&&canonicalId==='r2:theater:enchanted-forest:medium:01'){
+        const {resolveAuthoredStageStairs}=await import('./authored-stage-stairs.mjs');
+        const resolved=resolveAuthoredStageStairs(blueprint,sourceVersion);
+        if(resolved.ok){
+          authorFeedback.sourceResolution=resolved;
+          authorFeedback.receiverReadiness='requires-native-authored-stair-and-site-proof';
+          const prepared=readPreparedAuthoredStageStairs(blueprint,sourceVersion);
+          const exactRows=rows=>rows.map(({at,asset,orientation,variant})=>({at,asset,orientation,variant}));
+          const unresolved=blueprint.voxels.filter(v=>v.shapeRotationStatus==='unresolved-symbolic');
+          exactResolvedStairTransfer=requiresAuthoredStageStairs(blueprint)&&resolved.sourceVersion===sourceVersion&&
+            prepared?.length===2&&symbolic.length===2&&unresolved.length===2&&resolved.choices.length===2&&
+            hash(exactRows(prepared))===hash(exactRows(resolved.choices))&&
+            hash(symbolic.map(s=>s.at))===hash(prepared.map(s=>s.at))&&
+            resolved.choices.every(c=>c.sourceClearance.forward&&c.sourceClearance.reverse);
+          if(exactResolvedStairTransfer)authorFeedback.receiverReadiness='exact-source-transfer-ready-site-proof-still-required';
+        }
+      }
+      // Expose only the exact stock canonical contract/payload to the guarded owner writer.
+      // Site, role, and approval receipts are still independently required.
+      return {...((!symbolic.length||exactResolvedStairTransfer)&&{placement,readTransfer}),report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,sourcePath:original.sourcePath,
+        sourceBlob:original.sourceBlob,contractSha256,turns:placement.orientations[0],turnContracts,refusedTurns,
+        dimensions:placement.dimensions,contacts:placement.foundations.length,
+        entrance:placement.entrances[0],...(placement.entrances.length>1&&{entrances:placement.entrances}),targets,voxels:blueprint.voxels.length,state:'pending-source-derived',
+        ...(authorFeedback&&{authorFeedback}),
+        basis:placement.entrances.length===2?'derived-recessed-paired-trade-frontage':'single-trade-constructor',initialRequest:{producer:'frozen-builder',source:{...subject,placementContractSha256:contractSha256,turnContracts}},
+        receiver:'--pending-theater',requires:['prefab-receipt','site-evidence','owner-review']},
+        retainedRefusal:'requires-initial-theater-receiver'};
+    }
+    // Module plans have openings, not Hearth portals. Derive the *same bytes* as native
+    // placement, including Builder's contract ordering. No navigation or site grant here.
+    if(!fixture && /^r3:/.test(canonicalId) && Array.isArray(blueprint.modules)){
+      const {originalModulePlacement}=await import('./original-module-placement.mjs');
+      const {isOriginalModuleBlueprint,originalModuleStaticPlacements}=await import('../../src/civilization/settlement-materializer.mjs');
+      check(isOriginalModuleBlueprint(blueprint) && !original.pairedDoorOverlay,'unsupported-module-source');
+      const {x,y,z}=blueprint.envelope;
+      assert.deepEqual([blueprint.type,blueprint.biome,blueprint.size,x,y,z],[category,biome,size,0,0,0]);
+      const placement=createPlacementContract(originalModulePlacement(blueprint,sourceVersion,biome));
+      assert.deepEqual(placement.dimensions,original.dimensions);
+      assert.deepEqual(placement.foundations,inspected.foundations);
+      assert.deepEqual(placement.entrances,inspected.entrances.map(({at,facing})=>({at,facing,road:true})));
+      const cells=originalModuleStaticPlacements(blueprint,sourceVersion);
+      check(cells.length>0,'missing-module-cells');
+      return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,
+        sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256:hash(placement),
+        dimensions:placement.dimensions,contacts:placement.foundations.length,turns:0,
+        openings:inspected.entrances,cells:cells.length,state:'source-bound-only',basis:'frozen-original-module',
+        requires:['prefab-receipt','site-evidence','owner-review']},retainedRefusal:'requires-module-placement-receiver'};
+    }
+    // Exact Snow City clerk source; proof covers turn 2. This binds source only,
+    // never authorizes placement, an incomplete City, or the clerk job.
+    if(!fixture && canonicalId==='r4:civic-hall:snow:medium:01') {
+      check(sourceVersion==='e104fbaae7a122bb862c2a42a37701403c107106982b13a8616c7455cc1f6efc' &&
+        category==='civic-hall' && biome==='snow' && size==='medium','unsupported-city-institution-source');
+      const {prepareOriginalInstitution}=await import('./original-institution-placement.mjs');
+      const {contract,overlay}=prepareOriginalInstitution(blueprint,sourceVersion,createPlacementContract);
+      check(contract.orientations.includes(2)&&contract.entrances.length===1&&overlay.staticPlacements.length===original.placements,
+        'incompatible-city-institution-contract');
+      const placement=createPlacementContract({...contract,orientations:[2]});
+      return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,
+        sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256:hash(placement),
+        dimensions:placement.dimensions,contacts:placement.foundations.length,turns:2,
+        cells:overlay.staticPlacements.length,state:'source-bound-only',basis:'frozen-original-institution',
+        requires:['prefab-receipt','site-evidence','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
+    }
+    // Source-only binding of the original Snow librarian's certified turn.
+    if(!fixture && canonicalId==='r4:library:snow:medium:01') {
+      check(sourceVersion==='2c80c30e7d6e27954e9006f9e27cdf6309f7443339302a063f5cdc23758ea611' &&
+        category==='library' && biome==='snow' && size==='medium','unsupported-city-library-source');
+      const {prepareOriginalInstitution}=await import('./original-institution-placement.mjs');
+      const {contract,overlay}=prepareOriginalInstitution(blueprint,sourceVersion,createPlacementContract);
+      check(contract.orientations.includes(0)&&contract.entrances.length===1&&overlay.staticPlacements.length===original.placements,
+        'incompatible-city-library-contract');
+      const placement=createPlacementContract({...contract,orientations:[0]});
+      return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,
+        sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256:hash(placement),
+        dimensions:placement.dimensions,contacts:placement.foundations.length,turns:0,
+        cells:overlay.staticPlacements.length,state:'source-bound-only',basis:'frozen-original-institution',
+        requires:['prefab-receipt','site-evidence','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
+    }
+    // Exact authored Twin-Wing library, turn zero. This only binds Builder
+    // geometry; two live ordinary Town receipts are still required by writer.
+    if(!fixture && canonicalId==='r4:library:temperate:medium:01') {
+      check(sourceVersion==='f6265cbc23984cb8f5503cbee7d18076e06ef390ca2b9bf4631b31fe4d97c25c' &&
+        category==='library'&&biome==='temperate'&&size==='medium','unsupported-temperate-town-library-source');
+      const {prepareOriginalInstitution}=await import('./original-institution-placement.mjs');
+      const {contract,overlay}=prepareOriginalInstitution(blueprint,sourceVersion,createPlacementContract);
+      const placement=createPlacementContract({...contract,orientations:[0]});
+      check(hash(placement)==='4259e2dfbe6c2e558272afe42915b80f5339c3a854584684ce4b51b9c417d7bc'&&
+        contract.entrances.length===1&&overlay.staticPlacements.length===original.placements,'incompatible-temperate-town-library-contract');
+      return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,
+        sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256:hash(placement),
+        dimensions:placement.dimensions,contacts:placement.foundations.length,turns:0,
+        cells:overlay.staticPlacements.length,state:'source-bound-only',basis:'frozen-original-institution',
+        requires:['prefab-receipt','site-evidence','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
+    }
+    // The exact frozen Garden-Court Town infirmary source; no authority or job admission is implied.
+    if(!fixture && canonicalId==='r4:healers-house:temperate:medium:01') {
+      check(sourceVersion==='95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e' &&
+        category==='healers-house'&&biome==='temperate'&&size==='medium','unsupported-temperate-town-healer-source');
+      const {prepareOriginalInstitution}=await import('./original-institution-placement.mjs');
+      const {contract,overlay}=prepareOriginalInstitution(blueprint,sourceVersion,createPlacementContract);
+      const placement=createPlacementContract({...contract,orientations:[0]});
+      check(hash(placement)==='89127a6285348c0d70551745c31ac2d6c6b0628059b5ac0b4e4af949a8b9c6ed'&&
+        contract.entrances.length===1&&overlay.staticPlacements.length===original.placements,'incompatible-temperate-town-healer-contract');
+      return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,
+        sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256:hash(placement),
+        dimensions:placement.dimensions,contacts:placement.foundations.length,turns:0,
+        cells:overlay.staticPlacements.length,state:'source-bound-only',basis:'frozen-original-institution',
+        requires:['prefab-receipt','site-evidence','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
+    }
+    // Source-only binding of the exact frozen Snow healer's original contract.
+    if(!fixture && canonicalId==='r4:healers-house:snow:medium:01') {
+      check(sourceVersion==='f5654e160395cad937d5ff7e5d638368097dbe771819088442c9ad5a8ec43495' &&
+        category==='healers-house' && biome==='snow' && size==='medium','unsupported-city-healer-source');
+      const {prepareOriginalInstitution}=await import('./original-institution-placement.mjs');
+      const {contract,overlay}=prepareOriginalInstitution(blueprint,sourceVersion,createPlacementContract);
+      check(contract.orientations.includes(0)&&contract.entrances.length===1&&overlay.staticPlacements.length===original.placements,
+        'incompatible-city-healer-contract');
+      const placement=contract;
+      return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,
+        sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256:hash(placement),
+        dimensions:placement.dimensions,contacts:placement.foundations.length,turns:0,
+        cells:overlay.staticPlacements.length,state:'source-bound-only',basis:'frozen-original-institution',
+        requires:['prefab-receipt','site-evidence','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
+    }
+    // The exact authored four-vendor market is a Trade source, not a Hearth portal.
+    // This only transports frozen source and contract; the writer requires both real jobs.
+    if(canonicalId==='r2:market-square:snow:medium:01'){
+      check(sourceVersion==='25d9fea5d2a6aebfe58ed136b7aa324b28fcb8df4d55bc05d6dafdc137be5aaa'&&
+        original.sourceBlob==='1c6c44ae340dd57d04ffd27df6ab71aac1a0eec2'&&category==='market-square'&&biome==='snow'&&
+        size==='medium'&&eligibleClasses.includes('city'),'incompatible-four-winds-source');
+      const {createTradeFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');
+      const placement=createTradeFixtureContract(blueprint,{sourceVersion,turns:0,maxFoundationCells:3000});
+      const contractSha256=hash(placement);
+      check(contractSha256==='ee8f55702e1b9932fd0c8918f7c0584b3cab06ef8025525d41c6900610f6af34','incompatible-four-winds-contract');
+      return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,
+        sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256,dimensions:placement.dimensions,
+        contacts:placement.foundations.length,turns:0,state:'source-bound-only',basis:'frozen-original-four-vendor-market',
+        requires:['prefab-receipt','two-installed-snow-city-jobs','owner-review']},retainedRefusal:'requires-stock-snow-city-market-receiver'};
+    }
+    const portals=blueprint.portals?.filter(p=>p.from==='outside');
+    const deep=!fixture && isOpenRecess(blueprint);
+    // Two authored outside doors keep both. The native constructor reads each side, or this source stays refused.
+    const paired=!fixture && isTwoDoorOriginal(blueprint) ? await twoDoorContract(blueprint,sourceVersion,load).catch(e=>e) : null;
+    if(paired instanceof Error || !paired && (!Array.isArray(blueprint.placements) || !Array.isArray(blueprint.walkable) || portals?.length!==1 ||
+      portals[0].passable!==true || (portals[0].at[2]!==1&&!deep)))
+      return {report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,state:'refused',
+        reason:'requires-different-entrance-receiver',...(paired&&{detail:paired.message.slice(0,200)}),outside:portals?.map(p=>p.at)??[]}};
+    const contacts=blueprint.placements.filter(p=>p.role==='foundation').length;
+    check(contacts>0,'no-authored-footing');
+    // Same non-fixture standard entrance constructor and limits as qualify-residential-building-family.
+    // This derivation is only a geometry candidate. It never substitutes for an intrinsic receipt.
+    const turns=fixture ? fixture.testedSite.turns : 0;
+    const placement=paired ?? (deep ? openRecessPlacement(blueprint,sourceVersion,createPlacementContract) :
+      createHearthFixtureContract(blueprint,{sourceVersion,turns,
+      maxFoundationCells:fixture ? fixture.placement.maxFoundationCells : contacts*4}));
+    assert.deepEqual(placement.dimensions,original.dimensions);
+    let witness=null;
+    if(fixture){
+      const prior=fixture.testedSite;
+      assert.deepEqual(placement,fixture.placement);
+      const raw=await readFile(resolve(builder,'docs/building-pool/unified',prior.evidence));
+      check(sha(raw)===prior.evidenceSha256,'stale-native-evidence');
+      const matches=JSON.parse(raw).rows.filter(row=>row.canonicalId===canonicalId && row.version===sourceVersion);
+      check(matches.length===1,'missing-unique-native-source');
+      const [r]=matches;
+      assert.deepEqual([r.origin,r.turns,r.contactColumns,r.entrances??[r.entrance],r.replay.snapshotSha256??r.replay.snapshotDigest],
+        [prior.origin,turns,contacts,prior.entrances,prior.snapshotSha256]);
+      witness={file:prior.evidence,sha256:prior.evidenceSha256,snapshot:prior.snapshotSha256};
+    }
+    const contractSha256=hash(placement);
+    const report={...subject,sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,category,biome,size,
+      eligibleClasses,ordinaryClasses,contractSha256,turns,contacts,dimensions:placement.dimensions,
+      entrance:placement.entrances[0],...(paired&&{entrances:placement.entrances,receiver:'--pending-intrinsic'}),
+      basis:fixture?'frozen-fixture':paired?'two-door-intrinsic':deep?'open-recess-intrinsic':'standard-intrinsic-constructor',witness};
+    let mounted;
+    try {
+      const doors=original.pairedDoorOverlay?await readPinnedHearthDoors(original,blueprint,load,overlays):undefined;
+      const review=doors?{doorOverlays:{[canonicalId]:doors}}:{};
+      mounted=buildReviewedHearthOverlay(blueprint,sourceVersion,review,buildHearthsDoorSuccessor);
+      report.pack5=inspectPack5SourceAdmissibility({...subject,blueprint,mountedOverlay:mounted,expectedOverlaySha256:hash(mounted)});
+      if(report.pack5.state==='refused' && report.pack5.issues.some(i=>i.kind==='missing-variant')){
+        const {deriveHearthVariants}=await import('./prestige-hearth-variants.mjs');
+        const {auditM1PhysicalSources}=await load('src/building-pool/roadmap-1a/m1-physical-sources.mjs');
+        const derived=deriveHearthVariants(blueprint,sourceVersion,auditM1PhysicalSources,doors);
+        mounted=derived.mounted;
+        report.pack5=derived.pack5;
+        report.fixtureSha256=hash(derived.binding);
+      }
+      report.doorCount=mounted.doors.length;
+      report.doorSha256=hash(mounted.doors);
+      report.overlaySha256=hash(mounted);
+      check(report.pack5.state==='verified','unresolved-pack5-source');
+      const upper=checkAuthoredUpperRoute(blueprint,mounted,turns);
+      if(upper)report.upperRoute=upper;
+      if(['lighthouse','greenhouse'].includes(category)){
+        const {describePendingReceivingParity}=await import('./passive-production-receiving-parity.mjs');
+        report.receivingParity=describePendingReceivingParity({source:{canonicalId,sourceVersion,placementContractSha256:contractSha256},mounted,installed:production.buildHearthsDoorSuccessor(mounted.original)});
+      }
+      for(const cell of mounted.staticPlacements) {
+        if(isHearthLiveMaterial(cell.asset))continue;
+        const shape=resolveHearthCell(cell);
+        if(turns && (shape.sourcePack===1 || shape.sourcePack===4))
+          resolveHearthCell({...cell,orientation:(shape.orientation+turns)%4});
+      }
+    } catch(error) {
+      return {report:{...report,state:'refused',reason:error.message.slice(0,200)}};
+    }
+    report.state='pending-source-derived';
+    report.freshOrdinary=ordinaryClasses.length?'requires-exact-site':'unsupported-ordinary-biome-and-size';
+    report.requires=['prefab-receipt','site-evidence','owner-review'];
+    report.candidate={...subject,contractSha256,source:'frozen-builder-pending'};
+    // No production classes are assigned. The scoped view is local to a read-only road job.
+    function forScreen(candidate,site){
+      check(candidate.source==='frozen-builder-pending' && candidate.canonicalId===canonicalId && candidate.sourceVersion===sourceVersion &&
+        candidate.contractSha256===contractSha256 && hash(placement)===contractSha256 &&
+        hash(blueprint)===sourceVersion,'stale-pending-source');
+      const {classification}=site;
+      check(eligibleClasses.includes(classification) && site.biome===biome,'incompatible-pending-class-or-biome');
+      const row=Object.freeze({...subject,category,biome,size,settlements:Object.freeze([classification]),placement});
+      const matches=(id,o)=>id===canonicalId && o?.version===sourceVersion && o.settlement===classification;
+      return Object.freeze({get:id=>id===canonicalId?row:null,
+        loadBlueprint:async(id,o)=>matches(id,o)?structuredClone(blueprint):null,
+        planPlacement:(id,o,terrain)=>matches(id,o)&&o.turns===turns?
+          planBuildingPlacement(placement,{origin:o.origin,turns},terrain):null});
+    }
+    return {report,forScreen,mounted,placement:structuredClone(placement),readTransfer};
+  }
+  // Only the source-preparation report may show these local X lanes. No world or site proof.
+  async function entranceClearance({canonicalId:id,sourceVersion,reason,site=null,turns=0}) {
+    if(!id.startsWith('r2:temple:') || site!==null || turns!==0)return;
+    const original=frozen.sources.get(id);
+    if(!original)return;
+    // A compiled original has a catalog version distinct from its JSON payload digest.
+    const compiled=reason==='requires-separate-payload-version' && original.versionBasis==='compiled-cells-and-source';
+    if(sourceVersion!==original.version && !(compiled && sourceVersion===undefined))return;
+    const version=original.version;
+    try {
+      const {templeBypass}=await import('./door-checker/temple-bypass.mjs');
+      const r=await templeBypass(frozen,{id,version});
+      if(r.id!==id || r.version!==version || r.site!==null || r.scope!=='source' ||
+        r.result!=='reuse' || r.recorded!=='pass')return;
+      return {building:id,version,scope:r.scope,site:null,turns,threshold:r.at,lanes:r.bypassX,next:r.next};
+    } catch {
+      // An absent or stale optional receipt must never replace the original verdict.
+      return undefined;
+    }
+  }
+  return {builderHead:frozen.builderHead,builderTree:frozen.builderTree,entranceClearance,async inspect(id){
+    const start=performance.now();
+    let item;
+    try { item=await inspect(id); }
+    catch(e){ item={report:{canonicalId:id,state:'refused',reason:e.message.slice(0,200)}}; }
+    Object.assign(item.report,{milliseconds:Math.round(performance.now()-start),grantsPlacementAuthority:false,admitted:false});
+    return item;
+  }};
+}

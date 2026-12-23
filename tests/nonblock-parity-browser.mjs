@@ -169,14 +169,20 @@ try{
   }
 
   async function sampleOverviewFrames(page,habitat){
-    const timestamps=await page.evaluate(async()=>{
-      const result=[];
-      for(let i=0;i<19;i++)result.push(await new Promise(resolve=>requestAnimationFrame(resolve)));
-      return result;
+    const samples=await page.evaluate(async()=>{
+      const scene=document.querySelector('#scene'),samples=[];
+      for(let i=0;i<19;i++)samples.push(await new Promise(resolve=>requestAnimationFrame(timestamp=>{
+        const {renderedFrames,loadedChunks,pendingChunks,renderedMeshVertices}=scene.dataset;
+        resolve({timestamp,visible:!document.hidden,focused:document.hasFocus(),
+          renderedFrames:Number(renderedFrames),loadedChunks:Number(loadedChunks),
+          pendingChunks:Number(pendingChunks),renderedMeshVertices:Number(renderedMeshVertices)});
+      })));
+      return samples;
     });
     const history=new FrameHistory(18);
-    for(const timestamp of timestamps)history.frame(timestamp,true);
+    for(const {timestamp} of samples)history.frame(timestamp,true);
     const stats=history.stats();
+    if(stats.frames<12)console.error(JSON.stringify({habitat,validIntervals:stats.frames,samples}));
     assert.ok(stats.frames>=12,'Expected a warm frame sample for '+habitat);
     observations.push({habitat,softwareRenderer:'Chromium SwiftShader',...stats});
   }

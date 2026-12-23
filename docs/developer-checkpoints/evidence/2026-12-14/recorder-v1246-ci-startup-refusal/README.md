@@ -1,0 +1,5 @@
+# Original v1246 Recorder startup refusal
+
+Exact Linux SwiftShader run `49422567212` retained a trusted Recorder request, actual encoder activation and trusted movement in the original game. Activation took 2.2983 seconds after the request. At the 4.5-second request deadline only 2.2017 seconds could have elapsed with the encoder active, short of the harness's 2.45 seconds. The stop target never became eligible and the run produced no clips. The previous v1245 Linux pass retains its exact scope. [Workflow](https://github.com/hdog960/Mythwrought/actions/runs/49422567212/job/152126500501) · [Original refusal report](original-video-proof.json) · [v1245 evidence](../recorder-v1245-ci-exact/README.md)
+
+The unchanged Recorder module SHA-256 was `dfca4dd953382bdf4fcbf99e338837e65c0191d1f0d08afd630a570032895bb6`. The downloaded raw report SHA-256 is `ad8f87ce0ec183bec6b81ec6797e59423e75d6362c3b37c8a700cc3520bd2346`. The file, physical iPhone, and native Share gates received no new credit from this run.

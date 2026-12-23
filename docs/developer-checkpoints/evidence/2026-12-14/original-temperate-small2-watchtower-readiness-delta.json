@@ -1,0 +1,36 @@
+{
+  "independentSource": "Small Temperate Watchtower 2",
+  "architectureSha256": "465195d7e941df2568b04f7abc9cec391cdfc3ce2a31ca68eb1e383971da909d",
+  "baselineEvidenceCount": 77,
+  "additionalInputSha256": "332fe6fa370df9aad1bf4ce88a91edb56a0057ebf8ab512ec00f469e7ac541f6",
+  "sourceVersion": "8532e25c3bddfde459f6daf934a8ffc4f96c54c6eb925f6bcc188292ef365786",
+  "before": {
+    "admitted": 201,
+    "geometryReads": 0,
+    "action": "automated-verification",
+    "dependency": "version-specific native and applicable installed evidence",
+    "queue": {
+      "ready-for-admission": 0,
+      "automated-verification": 41,
+      "shared-correction": 2788,
+      "individual-remediation": 0
+    },
+    "reconciliationMilliseconds": 176
+  },
+  "after": {
+    "admitted": 201,
+    "geometryReads": 0,
+    "action": "individual-remediation",
+    "dependency": "exact authored fixture state and original structural backing",
+    "queue": {
+      "ready-for-admission": 0,
+      "automated-verification": 40,
+      "shared-correction": 2788,
+      "individual-remediation": 1
+    },
+    "reconciliationMilliseconds": 163
+  },
+  "otherRowsIdentical": 3029,
+  "processMillisecondsBoth": 1387,
+  "receiverChanged": false
+}

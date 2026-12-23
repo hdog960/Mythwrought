@@ -1,0 +1,492 @@
+{
+  "stage": "stock Return Route historical outcomes and offline recovery verified",
+  "mode": "duplicative-rpg",
+  "seed": 27206,
+  "errors": [],
+  "confirmations": [],
+  "release": "20261214-desert-town-recovery-and-return-rc1",
+  "created": {
+    "pose": {
+      "x": 282.49999999552114,
+      "z": 486.2625268311563,
+      "feet": 9,
+      "yaw": -3.1415926435641817,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "profile": {
+      "kind": "mythwrought-generation-profile",
+      "version": 1,
+      "generator": "mythwrought-world-ascension-v78",
+      "seed": 27206
+    },
+    "mode": "duplicative-rpg",
+    "flight": {
+      "creativeEnabled": false,
+      "active": false,
+      "profile": "off",
+      "position": {
+        "x": 282.49999999552114,
+        "y": 9,
+        "z": 486.2625268311563
+      },
+      "blocked": false,
+      "reason": "off",
+      "controlsPaused": true,
+      "heldKeys": [],
+      "token": "27206#0",
+      "pendingPlans": 0,
+      "minY": -210,
+      "maxY": 255.22,
+      "bodyClear": true,
+      "resident": true,
+      "residentChunks": 1
+    },
+    "temporal": {
+      "revision": 28,
+      "original": {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v78",
+        "dimension": "overworld",
+        "startTime": 720000000,
+        "spawn": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        },
+        "profile": {
+          "generator": "mythwrought-world-ascension-v78",
+          "kind": "mythwrought-generation-profile",
+          "seed": 27206,
+          "version": 1
+        }
+      },
+      "player": {
+        "id": 1,
+        "dimension": "overworld",
+        "pose": {
+          "x": 282.49999999552114,
+          "y": 9,
+          "z": 486.2625268311563,
+          "yaw": -3.1415926435641817,
+          "pitch": -0.22
+        }
+      },
+      "statistics": {
+        "lifetime": 1,
+        "historicalLives": 0,
+        "currentTime": 358840000,
+        "totalTime": 358840000,
+        "activeHistoricalLives": 0,
+        "fastestSuccessful": null,
+        "bossTimes": {},
+        "discoveredColumns": 2436,
+        "materializedColumns": 2436
+      },
+      "paused": false,
+      "replayBacklog": false,
+      "health": 100,
+      "inventory": {}
+    }
+  },
+  "hostile": {
+    "speciesId": "goblin",
+    "entityId": "mob-kzq-6",
+    "position": [
+      282.5,
+      9,
+      485.5
+    ],
+    "camera": [
+      3.1415926477160805,
+      -0.7980053494586192
+    ],
+    "worldSeed": 27206,
+    "schema": 1
+  },
+  "healthBeforeReset": 93,
+  "afterDeath": {
+    "pose": {
+      "x": 0.5,
+      "z": 0.5,
+      "feet": 6,
+      "yaw": 3.141592653589793,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "profile": {
+      "kind": "mythwrought-generation-profile",
+      "version": 1,
+      "generator": "mythwrought-world-ascension-v78",
+      "seed": 27206
+    },
+    "mode": "duplicative-rpg",
+    "flight": {
+      "creativeEnabled": false,
+      "active": false,
+      "profile": "off",
+      "position": {
+        "x": 0.5,
+        "y": 6,
+        "z": 0.5
+      },
+      "blocked": false,
+      "reason": "off",
+      "controlsPaused": true,
+      "heldKeys": [],
+      "token": "27206#0",
+      "pendingPlans": 0,
+      "minY": -210,
+      "maxY": 255.22,
+      "bodyClear": true,
+      "resident": true,
+      "residentChunks": 2
+    },
+    "temporal": {
+      "revision": 43,
+      "original": {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v78",
+        "dimension": "overworld",
+        "startTime": 720000000,
+        "spawn": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        },
+        "profile": {
+          "generator": "mythwrought-world-ascension-v78",
+          "kind": "mythwrought-generation-profile",
+          "seed": 27206,
+          "version": 1
+        }
+      },
+      "player": {
+        "id": 2,
+        "dimension": "overworld",
+        "pose": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        }
+      },
+      "statistics": {
+        "lifetime": 2,
+        "historicalLives": 1,
+        "currentTime": 100000,
+        "totalTime": 385180000,
+        "activeHistoricalLives": 1,
+        "fastestSuccessful": null,
+        "bossTimes": {},
+        "discoveredColumns": 2436,
+        "materializedColumns": 9
+      },
+      "paused": false,
+      "replayBacklog": false,
+      "health": 100,
+      "inventory": {}
+    }
+  },
+  "archivedReturn": [
+    {
+      "at": 146410000,
+      "kind": "action",
+      "receipt": {
+        "domain": "quest",
+        "operation": "quest-progress",
+        "inventory": [],
+        "equipment": [],
+        "outcome": {
+          "evidence": {
+            "quest": "discovery:quest:frontier-survey-return-route"
+          },
+          "progress": {
+            "stage": 0,
+            "status": "active"
+          },
+          "questId": "discovery:quest:frontier-survey-return-route"
+        },
+        "provenance": {
+          "actor": "player:veilreach",
+          "attempt": "discovery:quest:frontier-survey-return-route",
+          "claim": "discovery:quest:frontier-survey-return-route",
+          "ledger": "gi2:adventure:gleamstep-return-route",
+          "revision": 1,
+          "source": "adventure:quest:accept",
+          "sourceRevision": "1"
+        }
+      }
+    },
+    {
+      "at": 306090000,
+      "kind": "action",
+      "receipt": {
+        "domain": "quest",
+        "operation": "quest-progress",
+        "inventory": [],
+        "equipment": [],
+        "outcome": {
+          "evidence": {
+            "from": [
+              282,
+              9,
+              486
+            ],
+            "id": "gleamstep-north-to-south",
+            "to": [
+              282,
+              9,
+              531
+            ]
+          },
+          "progress": {
+            "stage": 1,
+            "status": "active"
+          },
+          "questId": "discovery:quest:frontier-survey-return-route"
+        },
+        "provenance": {
+          "actor": "player:veilreach",
+          "attempt": "gleamstep-north-to-south",
+          "claim": "gleamstep-north-to-south",
+          "ledger": "gi2:adventure:gleamstep-return-route",
+          "revision": 2,
+          "source": "frontier-crossing-completed",
+          "sourceRevision": "celestial-frontier-windcut-lanterncap-v1:gleamstep-north-to-south"
+        }
+      }
+    },
+    {
+      "at": 357820000,
+      "kind": "action",
+      "receipt": {
+        "domain": "quest",
+        "operation": "quest-progress",
+        "inventory": [],
+        "equipment": [],
+        "outcome": {
+          "evidence": {
+            "from": [
+              282,
+              9,
+              531
+            ],
+            "id": "gleamstep-south-to-north",
+            "to": [
+              282,
+              9,
+              486
+            ]
+          },
+          "progress": {
+            "stage": 1,
+            "status": "ready"
+          },
+          "questId": "discovery:quest:frontier-survey-return-route"
+        },
+        "provenance": {
+          "actor": "player:veilreach",
+          "attempt": "gleamstep-south-to-north",
+          "claim": "gleamstep-south-to-north",
+          "ledger": "gi2:adventure:gleamstep-return-route",
+          "revision": 3,
+          "source": "frontier-crossing-completed",
+          "sourceRevision": "celestial-frontier-windcut-lanterncap-v1:gleamstep-south-to-north"
+        }
+      }
+    },
+    {
+      "at": 358280000,
+      "kind": "action",
+      "receipt": {
+        "domain": "quest",
+        "operation": "quest-progress",
+        "inventory": [],
+        "equipment": [],
+        "outcome": {
+          "evidence": {
+            "attempt": 1,
+            "definitionVersion": 1,
+            "objectiveCounts": {
+              "discovery:objective:frontier-survey-north-to-south": 1,
+              "discovery:objective:frontier-survey-south-to-north": 1
+            },
+            "questId": "discovery:quest:frontier-survey-return-route",
+            "scope": {
+              "actorId": "player:veilreach",
+              "generation": "adventure:gleamstep-return-route",
+              "profileId": "mythwrought-world-ascension-v78",
+              "worldId": "world:27206"
+            }
+          },
+          "progress": {
+            "completionClaim": "discovery:quest:frontier-survey-return-route:complete",
+            "stage": 1,
+            "status": "completed"
+          },
+          "questId": "discovery:quest:frontier-survey-return-route"
+        },
+        "provenance": {
+          "actor": "player:veilreach",
+          "attempt": "discovery:quest:frontier-survey-return-route:complete",
+          "claim": "discovery:quest:frontier-survey-return-route:complete",
+          "ledger": "gi2:adventure:gleamstep-return-route",
+          "revision": 4,
+          "source": "adventure:quest:complete",
+          "sourceRevision": "1"
+        }
+      }
+    }
+  ],
+  "saved": {
+    "revision": 44,
+    "original": {
+      "seed": 27206,
+      "generator": "mythwrought-world-ascension-v78",
+      "dimension": "overworld",
+      "startTime": 720000000,
+      "spawn": {
+        "x": 0.5,
+        "y": 6,
+        "z": 0.5,
+        "yaw": 3.141592653589793,
+        "pitch": -0.12
+      },
+      "profile": {
+        "generator": "mythwrought-world-ascension-v78",
+        "kind": "mythwrought-generation-profile",
+        "seed": 27206,
+        "version": 1
+      }
+    },
+    "player": {
+      "id": 2,
+      "dimension": "overworld",
+      "pose": {
+        "x": 0.5,
+        "y": 6,
+        "z": 0.5,
+        "yaw": 3.141592653589793,
+        "pitch": -0.12
+      }
+    },
+    "statistics": {
+      "lifetime": 2,
+      "historicalLives": 1,
+      "currentTime": 358780000,
+      "totalTime": 743860000,
+      "activeHistoricalLives": 1,
+      "fastestSuccessful": null,
+      "bossTimes": {},
+      "discoveredColumns": 2436,
+      "materializedColumns": 2436
+    },
+    "paused": false,
+    "replayBacklog": false,
+    "health": 100,
+    "inventory": {}
+  },
+  "reopened": {
+    "pose": {
+      "x": 0.5,
+      "z": 0.5,
+      "feet": 6,
+      "yaw": 3.141592653589793,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "profile": {
+      "kind": "mythwrought-generation-profile",
+      "version": 1,
+      "generator": "mythwrought-world-ascension-v78",
+      "seed": 27206
+    },
+    "mode": "duplicative-rpg",
+    "flight": {
+      "creativeEnabled": false,
+      "active": false,
+      "profile": "off",
+      "position": {
+        "x": 0.5,
+        "y": 6,
+        "z": 0.5
+      },
+      "blocked": false,
+      "reason": "off",
+      "controlsPaused": true,
+      "heldKeys": [],
+      "token": "27206#0",
+      "pendingPlans": 0,
+      "minY": -210,
+      "maxY": 255.22,
+      "bodyClear": true,
+      "resident": true,
+      "residentChunks": 1
+    },
+    "temporal": {
+      "revision": 44,
+      "original": {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v78",
+        "dimension": "overworld",
+        "startTime": 720000000,
+        "spawn": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        },
+        "profile": {
+          "generator": "mythwrought-world-ascension-v78",
+          "kind": "mythwrought-generation-profile",
+          "seed": 27206,
+          "version": 1
+        }
+      },
+      "player": {
+        "id": 2,
+        "dimension": "overworld",
+        "pose": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        }
+      },
+      "statistics": {
+        "lifetime": 2,
+        "historicalLives": 1,
+        "currentTime": 358850000,
+        "totalTime": 743930000,
+        "activeHistoricalLives": 1,
+        "fastestSuccessful": null,
+        "bossTimes": {},
+        "discoveredColumns": 2436,
+        "materializedColumns": 2436
+      },
+      "paused": false,
+      "replayBacklog": false,
+      "health": 100,
+      "inventory": {}
+    }
+  },
+  "recoveredReturn": {
+    "historical": {
+      "completionClaim": "discovery:quest:frontier-survey-return-route:complete",
+      "stage": 1,
+      "status": "completed"
+    },
+    "current": null
+  }
+}

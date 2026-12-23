@@ -1,0 +1,122 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 27051,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:27051:-4:-2",
+    "classification": "town",
+    "biome": "enchanted-forest",
+    "center": [
+      -2658,
+      9,
+      -1216
+    ],
+    "radius": 30,
+    "minY": 5,
+    "maxY": 10,
+    "bearingSamples": 23,
+    "surfaceMaterials": [
+      1,
+      403,
+      404,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "terrainReach": 192,
+  "townModuleProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r3:lumberyard:enchanted-forest:small:1",
+      "sourceVersion": "0a329532fb4cb5a6b20934e7b9d390074a5a8cfbd2aa1a0374a7dda6bed95633",
+      "role": "craft",
+      "state": "native-placement",
+      "centers": 2,
+      "attempts": 23,
+      "indexedRefusals": 9,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "clearance": 10,
+        "surface-rise": 9,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          -2705,
+          13,
+          -1079
+        ],
+        "turns": 0,
+        "foundations": 1245,
+        "stageSha256": "4d8194624ff2904904394eed3e577786d164cf20d2d9eb19f5cb37d587835a85",
+        "mountedEntrances": [
+          {
+            "at": [
+              -2693,
+              15,
+              -1055
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "western-worksite",
+              "accessNode": "west"
+            },
+            {
+              "id": "covered-and-open-main-court",
+              "accessNode": "spine"
+            },
+            {
+              "id": "eastern-freight-worksite",
+              "accessNode": "east"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entry",
+              "to": "spine",
+              "positions": 15,
+              "movementTicks": [
+                199,
+                199
+              ]
+            },
+            {
+              "from": "spine",
+              "to": "west",
+              "positions": 10,
+              "movementTicks": [
+                130,
+                131
+              ]
+            },
+            {
+              "from": "spine",
+              "to": "east",
+              "positions": 16,
+              "movementTicks": [
+                216,
+                216
+              ]
+            }
+          ]
+        },
+        "pavedStageSha256": "886544c02d3db2d019c1da006030bb5dc466905a1d68c410866a2e55af2b6ae0"
+      }
+    }
+  ],
+  "worldMilliseconds": 6032,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 23430
+}

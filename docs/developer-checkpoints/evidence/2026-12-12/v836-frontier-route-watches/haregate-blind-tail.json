@@ -1,0 +1,75 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v116-haregate-blind-tail",
+  "scenario": "veilreach:event:haregate-blind-tail",
+  "errors": [],
+  "groundedStartStaging": true,
+  "waypoints": [
+    [
+      681,
+      149,
+      646
+    ]
+  ],
+  "build": "20261212-frontier-trails-watch-rc1",
+  "stage": "complete",
+  "outsideIntervalRefused": true,
+  "shortcutRefused": true,
+  "originalSpans": 1,
+  "pass": true,
+  "completion": {
+    "open": {
+      "mode": "survival",
+      "id": "veilreach:event:haregate-blind-tail:1",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v116-haregate-blind-tail",
+        "generation": "celestial-frontier-haregate-circuit-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 1,
+      "kind": "frontier-site-visited",
+      "sourceRef": "veilreach:island:haregate-east-lower",
+      "committedMs": 1797105056911,
+      "phaseMs": 855334
+    },
+    "finish": {
+      "mode": "survival",
+      "id": "veilreach:event:haregate-blind-tail:2",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v116-haregate-blind-tail",
+        "generation": "celestial-frontier-haregate-circuit-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 2,
+      "kind": "frontier-site-visited",
+      "sourceRef": "veilreach:island:haregate-blind-end",
+      "committedMs": 1797105079187,
+      "phaseMs": 877610
+    },
+    "recognition": "Reached the blind endpoint and distinguished it from the return circuit."
+  },
+  "proof": {
+    "point": [
+      681,
+      149,
+      646
+    ],
+    "span": {
+      "source": "haregate-east-lower:haregate-blind-end",
+      "kind": "frontier-route-segment-completed",
+      "from": [
+        681,
+        602
+      ],
+      "to": [
+        681,
+        631
+      ]
+    }
+  },
+  "badge": null,
+  "exactOfflineRecovery": true,
+  "priorSavePreserved": true
+}

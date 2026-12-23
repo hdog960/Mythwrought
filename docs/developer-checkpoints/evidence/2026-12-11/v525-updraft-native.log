@@ -1,0 +1,24 @@
+✔ witnessed terrain and landmarks persist per seed without changing fog (4.02073ms)
+✔ sampling is resident-only and bounded; paint is source free (0.811392ms)
+✔ corrupt and stale observations never overwrite storage (0.647431ms)
+✔ migration preserves the old map record when cleanup is interrupted and merges rollback observations (1.47674ms)
+✔ legacy-only classification fails closed at Y255 without physical evidence (0.316966ms)
+✔ upper cover never reads unoccupied or nonresident sections (0.251904ms)
+✔ physical map admits witnessed open flight at Y21, Y100 and ceiling without reading empty upper sections (0.997427ms)
+✔ physical map samples upper terrain but never reads unresident occupied sections (1.125659ms)
+✔ expanded flight radius is still witnessed and bounded, including negative coordinates (25.006344ms)
+✔ old version-one observations reopen with more than 8192 detailed tiles and preserve old entries (62.405339ms)
+✔ bounded live aerial survey maps actual ground when renderer has no ground mesh (2.26639ms)
+✔ aerial survey is opt-in, and cannot read unknown terrain outside the live footprint (0.423333ms)
+✔ ground below unknown sky island owners is mapped without touching those owners, caves remain covered (0.454788ms)
+✔ higher-than-eye upper sections do not spend survey budget; unknown lower sections remain unknown (0.296231ms)
+✔ quota refusal preserves the previous verified observation record and retries without losing in-memory discoveries (1.005071ms)
+✔ Survival crosses the entire ravine between the two original snow surfaces (14732.694561ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15973.499519

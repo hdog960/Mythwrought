@@ -1,0 +1,92 @@
+{
+  "seed": 38612,
+  "generator": "mythwrought-world-ascension-v104",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "ore": [
+    {
+      "label": "Veil Metal",
+      "cell": [
+        97,
+        -21,
+        147
+      ],
+      "from": [
+        95,
+        -25,
+        150
+      ]
+    },
+    {
+      "label": "Veil Metal",
+      "cell": [
+        98,
+        -21,
+        147
+      ],
+      "from": [
+        99,
+        -26,
+        149
+      ]
+    },
+    {
+      "label": "Veil Metal",
+      "cell": [
+        99,
+        -22,
+        147
+      ],
+      "from": [
+        101,
+        -24,
+        145
+      ]
+    },
+    {
+      "label": "Luminal Stone",
+      "cell": [
+        91,
+        -27,
+        149
+      ],
+      "from": [
+        90,
+        -27,
+        149
+      ]
+    },
+    {
+      "label": "Luminal Stone",
+      "cell": [
+        91,
+        -27,
+        150
+      ],
+      "from": [
+        90,
+        -27,
+        150
+      ]
+    }
+  ],
+  "groundedTestStaging": true,
+  "physicalIphone": false,
+  "build": "20261213-alternate-verdant-admission-rc1",
+  "stage": "mine 91,-27,150",
+  "claim": "aw:gateway:v2:38612:95:-28:150",
+  "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   'luminal-stone': 1,\n-   'luminal-stone': 2,\n    'veil-metal': 3,\n    aetherheart: 1\n  }\n",
+  "observed": {
+    "status": "Removed block · saved",
+    "target": "91,-28,150",
+    "pose": {
+      "x": 90.5,
+      "z": 150.5,
+      "feet": -27.000009947683715,
+      "yaw": 1.5707963267948966,
+      "seed": 38612,
+      "creative": false,
+      "onGround": true
+    }
+  }
+}

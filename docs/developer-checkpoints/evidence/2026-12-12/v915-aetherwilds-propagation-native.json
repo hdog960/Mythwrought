@@ -1,0 +1,106 @@
+{
+  "seed": -757,
+  "generator": "mythwrought-world-ascension-v96",
+  "arrival": {
+    "dimension": "aetherwilds_v1",
+    "x": 296.5,
+    "feet": 23,
+    "z": 1225.5,
+    "rod": {
+      "dimension": "aetherwilds_v1",
+      "x": 297,
+      "y": 23,
+      "z": 1225
+    }
+  },
+  "worldDayMs": 1440000,
+  "results": [
+    {
+      "plant": "aw:cloud-clover",
+      "seedSource": {
+        "cell": [
+          296,
+          23,
+          1222
+        ],
+        "plant": "aw:cloud-clover",
+        "item": "clover-seed",
+        "revision": 0
+      },
+      "plot": [
+        297,
+        23,
+        1222
+      ],
+      "forward": {
+        "ok": true,
+        "frames": 0,
+        "reached": 1,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 0,
+        "reached": 1,
+        "reason": null
+      },
+      "mature": {
+        "action": "harvest",
+        "cell": [
+          297,
+          23,
+          1222
+        ],
+        "soil": "aw:dreamwood",
+        "plant": "aw:cloud-clover",
+        "item": "clover-seed",
+        "revision": 1
+      }
+    },
+    {
+      "plant": "aw:sun-grass",
+      "seedSource": {
+        "cell": [
+          294,
+          21,
+          1221
+        ],
+        "plant": "aw:sun-grass",
+        "item": "sun-grass-grain",
+        "revision": 0
+      },
+      "plot": [
+        293,
+        22,
+        1223
+      ],
+      "forward": {
+        "ok": true,
+        "frames": 16,
+        "reached": 2,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 16,
+        "reached": 2,
+        "reason": null
+      },
+      "mature": {
+        "action": "harvest",
+        "cell": [
+          293,
+          22,
+          1223
+        ],
+        "soil": "aw:dreamwood",
+        "plant": "aw:sun-grass",
+        "item": "sun-grass-grain",
+        "revision": 1
+      }
+    }
+  ],
+  "immatureAtMs": 1440999,
+  "matureAtMs": 1441000,
+  "projectionOnly": true
+}

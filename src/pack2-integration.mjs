@@ -174,7 +174,7 @@ export function pack2WaterSectionVertices(world,cx,cz,section){
               world.getPack2State?.(x+delta,y,z):
               world.getPack2State?.(x,y,z+delta);
             if(neighbor?.id===76&&neighbor.level===state.level&&
-              neighbor.flow===state.flow&&neighbor.source===state.source)skip=true;
+              neighbor.flow===state.flow&&neighbor.source===state.source&&neighbor.falling===state.falling)skip=true;
           }
         }
       }

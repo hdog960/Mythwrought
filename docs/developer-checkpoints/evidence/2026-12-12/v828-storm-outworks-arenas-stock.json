@@ -1,0 +1,134 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v112-outworks-encounters",
+  "layout": "storm-outworks",
+  "fought": [
+    {
+      "id": "frontier-outworks-stormhorn",
+      "warning": {
+        "id": "veilreach:celestial-frontier-storm-outworks-v1:27206/encounter:frontier-outworks-stormhorn:boss",
+        "encounter": "frontier-outworks-stormhorn",
+        "health": 38,
+        "state": "idle",
+        "ability": "straight-charge",
+        "mode": "warning",
+        "cells": 10,
+        "lastStrike": null
+      },
+      "walk": {
+        "x": 605.5,
+        "z": 518.2763524539735,
+        "feet": 154.001469247,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "strike": {
+        "ability": "straight-charge",
+        "hit": false,
+        "cells": 10,
+        "body": [
+          605.5,
+          154.001469247,
+          518.2815491145266
+        ]
+      },
+      "attacks": [
+        30,
+        22,
+        14,
+        6,
+        0
+      ],
+      "receipt": {
+        "revision": 1,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "frontier-encounter-defeated",
+          "sourceRevision": "celestial-frontier-storm-outworks-v1",
+          "attemptId": "frontier-outworks-stormhorn",
+          "expectedRevision": 0,
+          "evidence": "{\"encounter\":\"frontier-outworks-stormhorn\",\"actorId\":\"veilreach:celestial-frontier-storm-outworks-v1:27206/encounter:frontier-outworks-stormhorn:boss\",\"point\":[607,154,516],\"artifact\":\"veilreach:artifact:stormhorn-front-ring\",\"sourceVersion\":\"celestial-frontier-storm-outworks-v1\"}"
+        },
+        "claim": "frontier-outworks-stormhorn",
+        "outcome": "{\"encounter\":\"frontier-outworks-stormhorn\",\"actorId\":\"veilreach:celestial-frontier-storm-outworks-v1:27206/encounter:frontier-outworks-stormhorn:boss\",\"point\":[607,154,516],\"artifact\":\"veilreach:artifact:stormhorn-front-ring\",\"sourceVersion\":\"celestial-frontier-storm-outworks-v1\"}"
+      }
+    },
+    {
+      "id": "frontier-storm-east-clamp",
+      "warning": {
+        "id": "veilreach:celestial-frontier-storm-outworks-v1:27206/encounter:frontier-storm-east-clamp:boss",
+        "encounter": "frontier-storm-east-clamp",
+        "health": 38,
+        "state": "idle",
+        "ability": "piston-strike",
+        "mode": "warning",
+        "cells": 8,
+        "lastStrike": null
+      },
+      "walk": {
+        "x": 664.5,
+        "z": 518.2685164794253,
+        "feet": 148.001469247,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "strike": {
+        "ability": "piston-strike",
+        "hit": false,
+        "cells": 8,
+        "body": [
+          664.5,
+          148.001469247,
+          518.2735042245691
+        ]
+      },
+      "attacks": [
+        30,
+        22,
+        14,
+        6,
+        0
+      ],
+      "receipt": {
+        "revision": 2,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "frontier-encounter-defeated",
+          "sourceRevision": "celestial-frontier-storm-outworks-v1",
+          "attemptId": "frontier-storm-east-clamp",
+          "expectedRevision": 1,
+          "evidence": "{\"encounter\":\"frontier-storm-east-clamp\",\"actorId\":\"veilreach:celestial-frontier-storm-outworks-v1:27206/encounter:frontier-storm-east-clamp:boss\",\"point\":[666,148,516],\"artifact\":\"veilreach:artifact:east-clamp-jaw-plate\",\"sourceVersion\":\"celestial-frontier-storm-outworks-v1\"}"
+        },
+        "claim": "frontier-storm-east-clamp",
+        "outcome": "{\"encounter\":\"frontier-storm-east-clamp\",\"actorId\":\"veilreach:celestial-frontier-storm-outworks-v1:27206/encounter:frontier-storm-east-clamp:boss\",\"point\":[666,148,516],\"artifact\":\"veilreach:artifact:east-clamp-jaw-plate\",\"sourceVersion\":\"celestial-frontier-storm-outworks-v1\"}"
+      }
+    }
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-arenas-rc1",
+  "pass": true,
+  "noRespawn": true,
+  "award": {
+    "revision": 1,
+    "request": {
+      "actorId": "player:veilreach",
+      "source": "adventure:achievement:claim",
+      "attemptId": "veilreach:achievement:storm-retreat",
+      "expectedRevision": 0,
+      "sourceRevision": "adventure:frontier-encounter-settlement:1.2",
+      "evidence": "{\"sourceGeneration\":\"adventure:frontier-encounter-settlement\",\"sourceVersion\":\"celestial-frontier-storm-outworks-v1\",\"encounters\":[{\"source\":\"frontier-outworks-stormhorn\",\"kind\":\"frontier-encounter-defeated\",\"revision\":1},{\"source\":\"frontier-storm-east-clamp\",\"kind\":\"frontier-encounter-defeated\",\"revision\":2}],\"requirements\":[\"adventure:frontier-encounter-settlement:1\",\"adventure:frontier-encounter-settlement:2\"]}"
+    },
+    "claim": "veilreach:achievement:storm-retreat",
+    "outcome": "{\"sourceGeneration\":\"adventure:frontier-encounter-settlement\",\"sourceVersion\":\"celestial-frontier-storm-outworks-v1\",\"encounters\":[{\"source\":\"frontier-outworks-stormhorn\",\"kind\":\"frontier-encounter-defeated\",\"revision\":1},{\"source\":\"frontier-storm-east-clamp\",\"kind\":\"frontier-encounter-defeated\",\"revision\":2}],\"requirements\":[\"adventure:frontier-encounter-settlement:1\",\"adventure:frontier-encounter-settlement:2\"]}"
+  },
+  "exactOfflineRecovery": true,
+  "digest": [
+    "03e3f0fbe5ea0ac4d8dd8f92a92122a4dc560eaa3a1891a1d46005f0554e708c",
+    "fcbf57c1f78a245d55b3ee91a94891e1c76b5a6ed0e2b9690d93a66892beb1ef"
+  ]
+}

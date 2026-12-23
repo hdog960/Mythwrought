@@ -1,0 +1,73 @@
+{
+  "identity": {
+    "site": "civ:surface-v1:1467945716:3:-1",
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "canonicalId": "r3:blacksmith:desert:medium:1",
+  "sourceVersion": "b613ecfcafdd6a8a65f4843c416fd7d3b5d63e782ae767ef66c89e02aef7ef2d",
+  "stageSha256": "2a1b8d3dddd9f16ee1e64e33cf3a11dba451ad874088d48c6092ac15e54d5ddd",
+  "scope": "Representative installed original forge and exact merchant transactions",
+  "stage": "original staffed smithy produced and sold Artifice stock and recovered offline",
+  "errors": [],
+  "release": "20261214-original-desert-blacksmith-workday-rc1",
+  "workday": {
+    "citizen": {
+      "id": "civ:surface-v1:1467945716:3:-1:blacksmith",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "work-at-anvil",
+      "restored": false,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-o9z65w-1",
+        "position": [
+          2588.3864886711176,
+          13.5,
+          -383.49999994006873
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "ticks": 782,
+    "worldExact": true,
+    "wallet": 880,
+    "stock": {
+      "artifice:material:flint-flake": 1
+    },
+    "ledgerKey": "[\"world:1467945716:civ:surface-v1:1467945716:3:-1\",\"mythwrought-world-ascension-v120\",\"combined-civ-placement-v1\"]",
+    "scheduleKey": "mythwrought-civ-civ:surface-v1:1467945716:3:-1:blacksmith-workday-v1:1467945716"
+  },
+  "output": {
+    "revision": 3,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "civ:commerce:restock",
+      "attemptId": "supply:1:restock",
+      "expectedRevision": 2,
+      "sourceRevision": "0",
+      "evidence": "1"
+    },
+    "claim": "supply:1:restock",
+    "outcome": "{\"kind\":\"adventure-merchant-restock\",\"merchantId\":\"r3:blacksmith:desert:medium:1\",\"itemId\":\"artifice:material:flint-flake\",\"cycle\":1,\"quantity\":2,\"recipeId\":\"artifice:recipe:flint-flake\",\"consumed\":[{\"itemId\":\"artifice:material:flint-shard\",\"quantity\":1}]}"
+  },
+  "purchase": {
+    "revision": 5,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "civ:commerce:action",
+      "sourceRevision": "0",
+      "attemptId": "6f774a83-0867-4daa-a275-2f13d28faf34:action",
+      "expectedRevision": 4,
+      "evidence": "{\"scope\":{\"worldId\":\"world:1467945716:civ:surface-v1:1467945716:3:-1\",\"profileId\":\"mythwrought-world-ascension-v120\",\"generation\":\"combined-civ-placement-v1\",\"actorId\":\"civ-builder\"},\"attemptId\":\"6f774a83-0867-4daa-a275-2f13d28faf34:action\",\"itemId\":\"artifice:material:flint-flake\",\"merchantId\":\"r3:blacksmith:desert:medium:1\",\"side\":\"buy\",\"quantity\":1,\"expectedAggregateRevision\":4,\"expectedStockRevision\":1,\"expectedCatalogRevision\":\"civ:desert-blacksmith:wares-v1\",\"expectedValuationRevision\":\"adventure:ad5:desert-blacksmith-v1\",\"expectedStockPolicyRevision\":\"adventure:ad6:desert-blacksmith-medium-workday-v1\",\"expectedCurrencyRef\":\"adventure:coin\",\"expectedTotalUnits\":120}"
+    },
+    "claim": "6f774a83-0867-4daa-a275-2f13d28faf34:action",
+    "outcome": "{\"kind\":\"adventure-trade\",\"pendingRevision\":\"6f774a83-0867-4daa-a275-2f13d28faf34\",\"quoteId\":\"6f774a83-0867-4daa-a275-2f13d28faf34\",\"merchantId\":\"r3:blacksmith:desert:medium:1\",\"itemId\":\"artifice:material:flint-flake\",\"side\":\"buy\",\"quantity\":1,\"currencyRef\":\"adventure:coin\",\"totalUnits\":120}"
+  },
+  "cold": {
+    "exactLedger": true,
+    "exactWorkday": true,
+    "offline": true
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "identity": {
+    "site": "civ:surface-v1:42:-9:-10",
+    "seed": 42,
+    "generator": "mythwrought-world-ascension-v45"
+  },
+  "placementSha256": "ef7f9b4f702bca0989cda25fb61a4091b6adf017684e0805ba3c100c5f4c4f47",
+  "pavingSha256": "875315999a7b2fca725446a58e520fcb87b842ad70f1b42f0e02c55fc2335a2c",
+  "originalMarket": {
+    "canonicalId": "r2:market-square:desert:medium:04",
+    "sourceVersion": "24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38",
+    "origin": [
+      -6818,
+      12,
+      -7450
+    ],
+    "turns": 2
+  },
+  "scope": "Reviewed City stage through the stock ordinary service adapter",
+  "stage": "verified original staffed City market purchase and exact offline recovery",
+  "errors": [],
+  "release": "20261214-original-desert-library-catalog-rc1",
+  "live": {
+    "site": {
+      "site": "civ:surface-v1:42:-9:-10",
+      "seed": 42,
+      "generator": "mythwrought-world-ascension-v45",
+      "isolated": true
+    },
+    "name": "Duneclasp",
+    "phase": "reopened",
+    "citizens": [
+      "civ:surface-v1:42:-9:-10:r1:house:desert:medium:011:bedroom-east",
+      "civ:surface-v1:42:-9:-10:r1:house:desert:medium:011:bedroom-south",
+      "civ:surface-v1:42:-9:-10:r1:house:desert:medium:011:bedroom-west",
+      "civ:surface-v1:42:-9:-10:r1:house:desert:medium:018:east-bedroom",
+      "civ:surface-v1:42:-9:-10:r1:house:desert:medium:018:small-bedroom",
+      "civ:surface-v1:42:-9:-10:r1:house:desert:medium:018:west-bedroom",
+      "civ:surface-v1:42:-9:-10:r1:house:desert:medium:010:bedroom-east",
+      "civ:surface-v1:42:-9:-10:r1:house:desert:medium:010:bedroom-west",
+      "civ:surface-v1:42:-9:-10:r1:house:desert:medium:014:east-bedroom",
+      "civ:surface-v1:42:-9:-10:r1:house:desert:medium:014:west-bedroom",
+      "civ:surface-v1:42:-9:-10:r1:house:desert:medium:015:west-bedroom",
+      "civ:surface-v1:42:-9:-10:r1:house:desert:medium:015:east-bedroom",
+      "civ:surface-v1:42:-9:-10:r1:house:desert:medium:019:west-bedroom",
+      "civ:surface-v1:42:-9:-10:r1:house:desert:medium:019:east-bedroom",
+      "civ:surface-v1:42:-9:-10:r1:house:desert:large:012:west-bedroom",
+      "civ:surface-v1:42:-9:-10:r1:house:desert:large:012:east-bedroom",
+      "civ:surface-v1:42:-9:-10:r1:house:desert:large:012:south-bedroom",
+      "civ:surface-v1:42:-9:-10:r1:house:desert:large:017:west-bedroom",
+      "civ:surface-v1:42:-9:-10:r1:house:desert:large:017:east-bedroom",
+      "civ:surface-v1:42:-9:-10:r1:house:desert:large:017:south-bedroom",
+      "civ:surface-v1:42:-9:-10:cinnabar-produce-counter:market-vendor"
+    ],
+    "tradeAvailable": false
+  },
+  "stance": {
+    "x": -6802.478417273501,
+    "z": -7444.5,
+    "feet": 14.000996249999998,
+    "yaw": -1.5707963267948966,
+    "seed": 42,
+    "creative": false,
+    "onGround": true
+  },
+  "workday": [
+    {
+      "vendor": {
+        "id": "civ:surface-v1:42:-9:-10:cinnabar-produce-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-produce-counter",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-16-1",
+          "position": [
+            -6802.615712463159,
+            14,
+            -7442.500073433735
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -6802.481686959715,
+        "z": -7444.5,
+        "feet": 14.000996249999998,
+        "yaw": -1.5707963267948966,
+        "seed": 42,
+        "creative": false,
+        "onGround": true
+      },
+      "trade": false
+    },
+    {
+      "vendor": {
+        "id": "civ:surface-v1:42:-9:-10:cinnabar-produce-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-produce-display",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-16-1",
+          "position": [
+            -6804.255853972671,
+            14,
+            -7442.500001890151
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -6802.481686959715,
+        "z": -7444.5,
+        "feet": 14.000996249999998,
+        "yaw": -1.5707963267948966,
+        "seed": 42,
+        "creative": false,
+        "onGround": true
+      },
+      "trade": false
+    },
+    {
+      "vendor": {
+        "id": "civ:surface-v1:42:-9:-10:cinnabar-produce-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-produce-display",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-16-1",
+          "position": [
+            -6811.090970248281,
+            14,
+            -7444.499999819222
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -6802.481686959715,
+        "z": -7444.5,
+        "feet": 14.000996249999998,
+        "yaw": -1.5707963267948966,
+        "seed": 42,
+        "creative": false,
+        "onGround": true
+      },
+      "trade": false
+    },
+    {
+      "vendor": {
+        "id": "civ:surface-v1:42:-9:-10:cinnabar-produce-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "sort-produce-supply",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-16-1",
+          "position": [
+            -6812.490647269746,
+            14,
+            -7443.600549946364
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -6802.481686959715,
+        "z": -7444.5,
+        "feet": 14.000996249999998,
+        "yaw": -1.5707963267948966,
+        "seed": 42,
+        "creative": false,
+        "onGround": true
+      },
+      "trade": false
+    },
+    {
+      "vendor": {
+        "id": "civ:surface-v1:42:-9:-10:cinnabar-produce-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "deliver-grain-to-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-16-1",
+          "position": [
+            -6809.063799882105,
+            14,
+            -7444.499951248442
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "pose": {
+        "x": -6802.481686959715,
+        "z": -7444.5,
+        "feet": 14.000996249999998,
+        "yaw": -1.5707963267948966,
+        "seed": 42,
+        "creative": false,
+        "onGround": true
+      },
+      "trade": false
+    }
+  ],
+  "vendor": {
+    "id": "civ:surface-v1:42:-9:-10:cinnabar-produce-counter:market-vendor",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "staff-produce-counter",
+    "restored": false,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-16-1",
+      "position": [
+        -6802.61571247277,
+        14,
+        -7442.500073433858
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "purchase": {
+    "revision": 6,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "civ:commerce:action",
+      "sourceRevision": "0",
+      "attemptId": "fd402e11-b298-409c-bc12-bcee6407811a:action",
+      "expectedRevision": 5,
+      "evidence": "{\"scope\":{\"worldId\":\"world:42:civ:surface-v1:42:-9:-10\",\"profileId\":\"mythwrought-world-ascension-v45\",\"generation\":\"combined-civ-placement-v1\",\"actorId\":\"civ-builder\"},\"attemptId\":\"fd402e11-b298-409c-bc12-bcee6407811a:action\",\"itemId\":\"artifice:material:threshed-grain\",\"merchantId\":\"r2:market-square:desert:medium:04/stall/produce\",\"side\":\"buy\",\"quantity\":1,\"expectedAggregateRevision\":5,\"expectedStockRevision\":1,\"expectedCatalogRevision\":\"civ:cinnabar-produce:wares-v1\",\"expectedValuationRevision\":\"adventure:ad5:cinnabar-produce-v1\",\"expectedStockPolicyRevision\":\"adventure:ad6:cinnabar-produce-workday-v1\",\"expectedCurrencyRef\":\"adventure:coin\",\"expectedTotalUnits\":120}"
+    },
+    "claim": "fd402e11-b298-409c-bc12-bcee6407811a:action",
+    "outcome": "{\"kind\":\"adventure-trade\",\"pendingRevision\":\"fd402e11-b298-409c-bc12-bcee6407811a\",\"quoteId\":\"fd402e11-b298-409c-bc12-bcee6407811a\",\"merchantId\":\"r2:market-square:desert:medium:04/stall/produce\",\"itemId\":\"artifice:material:threshed-grain\",\"side\":\"buy\",\"quantity\":1,\"currencyRef\":\"adventure:coin\",\"totalUnits\":120}"
+  },
+  "delivery": {
+    "revision": 4,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "civ:commerce:restock",
+      "attemptId": "supply:1:restock",
+      "expectedRevision": 3,
+      "sourceRevision": "0",
+      "evidence": "1"
+    },
+    "claim": "supply:1:restock",
+    "outcome": "{\"kind\":\"adventure-merchant-restock\",\"merchantId\":\"r2:market-square:desert:medium:04/stall/produce\",\"itemId\":\"artifice:material:threshed-grain\",\"cycle\":1,\"quantity\":1}"
+  },
+  "cold": {
+    "receipts": [
+      "ef7f9b4f702bca0989cda25fb61a4091b6adf017684e0805ba3c100c5f4c4f47",
+      "875315999a7b2fca725446a58e520fcb87b842ad70f1b42f0e02c55fc2335a2c"
+    ],
+    "residentsAndStaff": 21,
+    "exactLedger": true
+  }
+}

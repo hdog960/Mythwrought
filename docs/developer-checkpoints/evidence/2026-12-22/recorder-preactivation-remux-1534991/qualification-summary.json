@@ -1,0 +1,80 @@
+{
+  "schema": "mythwrought.recorder-qualified-runtime-handoff.v1",
+  "parent": "a026e38f2665d53ef92f30b63d957f1ad1429173",
+  "testedPrivateShell": "20261222-v1534991",
+  "testedManifestSha256": "424bde781e48a9bc7dffd9d45e1b787cb3c8e18f4ebcda27459b8848a50010b9",
+  "testedReportSha256": "34554ce0870804282f944e794dad2c452e4a4fa248665927c7851c1b2cf1be12",
+  "targetShell": "20261222-v1535001",
+  "realBrowser": "Windows Chrome SwiftShader, actual game manual + automatic",
+  "manual": {
+    "label": "three",
+    "filename": "real-original-game-three-second.mp4",
+    "mime": "video/mp4",
+    "sha256": "297bf111987515fae24a814e047e0cd17690c70777a6faf6cb1be3b5d21b525a",
+    "bytes": 253764,
+    "duration": 4.2328,
+    "codec": "h264",
+    "dimensions": [
+      596,
+      368
+    ],
+    "frames": 51,
+    "averageFramesPerSecond": 12.048762048762049,
+    "encodedRate": "66250/5291",
+    "distinctFrameSamples": 44,
+    "ffmpegDecoded": true
+  },
+  "automatic": {
+    "label": "10",
+    "filename": "real-original-game-10-second.mp4",
+    "mime": "video/mp4",
+    "sha256": "f5e3abacbf381ca0b38b982150096b012b7abdb71be4070f2c796b4158eaf925",
+    "bytes": 616957,
+    "duration": 9.7532,
+    "codec": "h264",
+    "dimensions": [
+      596,
+      368
+    ],
+    "frames": 113,
+    "averageFramesPerSecond": 11.585941024484272,
+    "encodedRate": "147500/12119",
+    "distinctFrameSamples": 112,
+    "ffmpegDecoded": true
+  },
+  "canonicalSchema1SavePreserved": true,
+  "realSaveVideoDownloads": true,
+  "shareCorrectedBlobParity": "20 focused native unit tests including mock Share; no physical native share claimed",
+  "physicalIphone": false,
+  "publicDeployment": false,
+  "officialTargetShellQualification": "same reviewed runtime bytes; release markers refreshed; no browser claim on new shell",
+  "catalog": {
+    "count": 251,
+    "approvalSha256": "d0e25803148fae1b3e5049f63a7faf0a16a647e8dd9680f06b7346040efdb061",
+    "catalogBytesIdentical": true,
+    "approvedRowsAndSourceGeometryUnchanged": true
+  },
+  "runtime": {
+    "recorder": "55aac624e6a2ad9854ba233a195f40cec5a71c9e235aaccc5b72bdee977d94e2",
+    "remux": "d0d33e03b7cd0f101daff0553d021052fcf7694da6d04d827b2d743fb33cb5ee"
+  },
+  "evidence": {
+    "real-game-932x430.png": "e4472c10942080881e9e7a4dfdc8ee4ff0f284abc3e9f45a9e403cd7495c4b6b",
+    "real-original-game-10-second.mp4": "f5e3abacbf381ca0b38b982150096b012b7abdb71be4070f2c796b4158eaf925",
+    "real-original-game-three-second.mp4": "297bf111987515fae24a814e047e0cd17690c70777a6faf6cb1be3b5d21b525a",
+    "remux-genuine-proof.json": "6d59c191282249bb842e0571dea55739ac7b86768e7dcc189f646ee88f2251e0",
+    "tested-stage-assets.json": "424bde781e48a9bc7dffd9d45e1b787cb3c8e18f4ebcda27459b8848a50010b9",
+    "native-report-without-private-path.json": "f6c430040d01b85a8086b0d8c2bab1f6af9277b3e0041527bf456e75946b587f"
+  },
+  "rawNativeTrace": {
+    "sha256": "6447f8541693316c693e7cce2091da56e0fe6c91a1f27a27cadd02d252f37006",
+    "retainedPrivately": true,
+    "reason": "Raw browser trace carries disposable browser launch profile paths; not exported."
+  },
+  "rawNativeReport": {
+    "sha256": "34554ce0870804282f944e794dad2c452e4a4fa248665927c7851c1b2cf1be12",
+    "retainedPrivately": true,
+    "publicDerivative": "native-report-without-private-path.json",
+    "redaction": "Only absolute startup trace output location omitted."
+  }
+}

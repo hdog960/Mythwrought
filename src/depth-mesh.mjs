@@ -24,7 +24,18 @@ const COLORS={
   4:[.60,.39,.23],5:[.36,.79,.92],6:[.70,.58,.33],
   7:[.27,.57,.31],8:[.32,.39,.48]
 };
-export function meshDepthSection(world,cx,cz,section){
+// Reuse original voxel reads only within one synchronous edit rebuild.
+export function createSharedMeshBlockReader(world,maxEntries){
+  const cells=new Map();
+  return (x,y,z)=>{
+    const key=x+','+y+','+z;
+    if(cells.has(key))return cells.get(key);
+    const value=world.get(x,y,z);
+    if(cells.size<maxEntries)cells.set(key,value);
+    return value;
+  };
+}
+export function meshDepthSection(world,cx,cz,section,readBlock=(x,y,z)=>world.get(x,y,z),readScopedMaterial){
   if(!world||typeof world.get!=='function'||![cx,cz,section].every(Number.isInteger)||section>=0)
     throw Error('Invalid deep mesh request');
   const bounds=sectionBounds(section);
@@ -36,12 +47,12 @@ export function meshDepthSection(world,cx,cz,section){
   const blockAt=(x,y,z)=>{
     if(x<minX||x>=minX+side||z<minZ||z>=minZ+side||y<minY||y>=minY+depth){
       const key=x+','+y+','+z;
-      if(!outside.has(key))outside.set(key,world.get(x,y,z));
+      if(!outside.has(key))outside.set(key,readBlock(x,y,z));
       return outside.get(key);
     }
     const index=((x-minX)*side+(z-minZ))*depth+(y-minY);
     if(cells[index]!==65535)return cells[index];
-    return (cells[index]=world.get(x,y,z));
+    return (cells[index]=readBlock(x,y,z));
   };
   let vertices=new Float32Array(4096),length=0;
   const emit=(x,y,z,r,g,b,u,v,mat)=>{
@@ -101,7 +112,7 @@ export function meshDepthSection(world,cx,cz,section){
           }
           continue;
         }
-        const naturalGround=environmentGround(id)??mountainV8Material(id);
+        const naturalGround=environmentGround(id)??mountainV8Material(id)??readScopedMaterial?.(id,x,y,z);
         const color=naturalGround?.color??COLORS[id]??COLORS[3];
         for(const face of FACES){
           const neighbor=blockAt(x+face.d[0],y+face.d[1],z+face.d[2]);

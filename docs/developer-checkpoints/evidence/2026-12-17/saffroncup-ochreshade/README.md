@@ -1,0 +1,13 @@
+# Saffroncup at the signed Ochreshade Town
+
+This owner decision qualifies Saffroncup Shade Tavern for the staffed ledger and Dry Twig trade at Town `civ:surface-v1:19:3:4`, v120. The exact retained original `r1:tavern:desert:medium:001` is at `[2744,11,3591]`, turn 0, with frozen source `7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9`. The signed pair preserves 12 plots and 1,006 pavers. The authenticated frontage connects the authored interior to the existing pavers. Eastern Town evidence supplies the same frozen original and source-local ledger and terms. Its separate placement, publican, paid journal, visual pose and cold proof remain bound to Eastern Town. [Ochreshade decision](decision.json) · [Retained native route](native-route.json) · [Eastern Town decision](../saffroncup-eastern-town/decision.json)
+
+The sealed v1373 game registered the exact Ochreshade publican through the stock settlement owner. The worker walked the 160-waypoint route and reached the grounded ledger. One stock purchase exchanged 120 coins for one Dry Twig and left 880 coins and seven in stock. The revision 6 journal was written and reread immediately. Normal Settings Save preserved it, the worker cursor and all six primary world owners. A separate Chromium process recovered those same bytes and all 16 registered residents while the origin refused connections. The complete passing run took 508.813 seconds. [Installed report](installed-report.json.gz) · [Settings Save](settings-saved.json.gz) · [Disconnected readback](disconnected.json.gz)
+
+The private v1374 checkpoint advances the cache identity. Compared with the proved v1373 manifest, only five shell entries differ, including the two manifest names for the same launch document. All gameplay, source and role assets are byte-identical. The read-only verifier checks both seals, source and owner bindings, the purchase and cold readback, and Saffroncup's exclusion from ordinary Desert Town offers without replaying gameplay.
+
+```sh
+node docs/developer-checkpoints/evidence/2026-12-17/saffroncup-ochreshade/verify.mjs
+```
+
+This adds one private exact-site decision. There are 14 staged exact-site decisions across the same 11 originals, with 10 originals still site-only. General approvals remain 212 staged and 211 published of 1,515. Strict settlement credit remains 22. The remaining general proof is stock Town selection and catalog-backed staffing for this exact source. The existing owner gate requires two independently verified ordinary placements and one installed ordinary role, Settings Save and cold witness. The signed Eastern and Ochreshade site records have no qualifying ordinary selection proof.

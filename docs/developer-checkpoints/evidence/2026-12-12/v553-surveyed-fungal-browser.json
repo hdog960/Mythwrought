@@ -1,0 +1,156 @@
+{
+  "seed": -757,
+  "generator": "mythwrought-world-ascension-v76",
+  "browser": "159.0.8154.58",
+  "errors": [],
+  "build": "20261212-surveyed-fungal-trial-rc1",
+  "stage": "open, walk and cold reopen the original Bloom Sanctum",
+  "ore": [
+    [
+      94,
+      -21,
+      152
+    ],
+    [
+      98,
+      -21,
+      158
+    ],
+    [
+      99,
+      -21,
+      152
+    ],
+    [
+      92,
+      -27,
+      154
+    ],
+    [
+      92,
+      -27,
+      155
+    ]
+  ],
+  "fungalTrial": {
+    "site": "aw:underground25:entry-trial:3009692879:1251:-45:1082:3",
+    "stagedAt": [
+      1248,
+      -53,
+      1056
+    ],
+    "receipts": [
+      {
+        "revision": 17,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:spore-lantern",
+          "sourceRevision": "crossing:14",
+          "expectedRevision": 16,
+          "attemptId": "17",
+          "evidence": "{\"kind\":\"spore-entry\",\"position\":{\"x\":1277,\"y\":-45,\"z\":1082},\"cell\":[1278,-44,1082]}"
+        },
+        "claim": "aw:underground25:entry-trial:3009692879:1251:-45:1082:3:17",
+        "outcome": "{\"action\":\"spore-entry\",\"site\":\"aw:underground25:entry-trial:3009692879:1251:-45:1082:3\",\"gate\":\"entry-verified\",\"relays\":{\"room\":\"aw:dungeon-room:2:trial\",\"kind\":\"spore-relays\",\"revision\":0,\"values\":[0,0,0],\"progress\":0,\"lastTick\":null,\"complete\":false}}"
+      },
+      {
+        "revision": 18,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:spore-lantern",
+          "sourceRevision": "crossing:14",
+          "expectedRevision": 17,
+          "attemptId": "18",
+          "evidence": "{\"kind\":\"spore-toggle\",\"ordinal\":0,\"position\":{\"x\":1288,\"y\":-45,\"z\":1082},\"cell\":[1288,-44,1081]}"
+        },
+        "claim": "aw:underground25:entry-trial:3009692879:1251:-45:1082:3:18",
+        "outcome": "{\"action\":\"spore-toggle\",\"site\":\"aw:underground25:entry-trial:3009692879:1251:-45:1082:3\",\"gate\":\"entry-verified\",\"relays\":{\"kind\":\"spore-relays\",\"room\":\"aw:dungeon-room:2:trial\",\"revision\":1,\"expectedRevision\":0,\"values\":[1,1,0],\"progress\":0,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+      },
+      {
+        "revision": 20,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:spore-lantern",
+          "sourceRevision": "crossing:14",
+          "expectedRevision": 19,
+          "attemptId": "20",
+          "evidence": "{\"kind\":\"spore-toggle\",\"ordinal\":1,\"position\":{\"x\":1295,\"y\":-45,\"z\":1082},\"cell\":[1295,-44,1081]}"
+        },
+        "claim": "aw:underground25:entry-trial:3009692879:1251:-45:1082:3:20",
+        "outcome": "{\"action\":\"spore-toggle\",\"site\":\"aw:underground25:entry-trial:3009692879:1251:-45:1082:3\",\"gate\":\"entry-verified\",\"relays\":{\"kind\":\"spore-relays\",\"room\":\"aw:dungeon-room:2:trial\",\"revision\":2,\"expectedRevision\":1,\"values\":[1,0,1],\"progress\":0,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"}}"
+      },
+      {
+        "revision": 21,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:spore-lantern",
+          "sourceRevision": "crossing:14",
+          "expectedRevision": 20,
+          "attemptId": "21",
+          "evidence": "{\"kind\":\"spore-gallery\",\"position\":{\"x\":1306,\"y\":-45,\"z\":1091},\"cell\":[1306,-44,1092]}"
+        },
+        "claim": "aw:underground25:entry-trial:3009692879:1251:-45:1082:3:21",
+        "outcome": "{\"action\":\"spore-gallery\",\"site\":\"aw:underground25:entry-trial:3009692879:1251:-45:1082:3\",\"gate\":\"entry-verified\",\"relays\":{\"kind\":\"spore-relays\",\"room\":\"aw:dungeon-room:2:trial\",\"revision\":2,\"expectedRevision\":1,\"values\":[1,0,1],\"progress\":0,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"gallery\":\"trial-verified\"}"
+      },
+      {
+        "revision": 22,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "aetherwilds:spore-lantern",
+          "sourceRevision": "crossing:14",
+          "expectedRevision": 21,
+          "attemptId": "22",
+          "evidence": "{\"kind\":\"spore-sanctum\",\"position\":{\"x\":1345,\"y\":-59,\"z\":1094}}"
+        },
+        "claim": "aw:underground25:entry-trial:3009692879:1251:-45:1082:3:22",
+        "outcome": "{\"action\":\"spore-sanctum\",\"site\":\"aw:underground25:entry-trial:3009692879:1251:-45:1082:3\",\"gate\":\"entry-verified\",\"relays\":{\"kind\":\"spore-relays\",\"room\":\"aw:dungeon-room:2:trial\",\"revision\":2,\"expectedRevision\":1,\"values\":[1,0,1],\"progress\":0,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"gallery\":\"trial-verified\",\"sanctum\":\"gallery-verified\"}"
+      }
+    ],
+    "trial": {
+      "site": "aw:underground25:entry-trial:3009692879:1251:-45:1082:3",
+      "gate": "entry-verified",
+      "relays": {
+        "kind": "spore-relays",
+        "room": "aw:dungeon-room:2:trial",
+        "revision": 2,
+        "expectedRevision": 1,
+        "values": [
+          1,
+          0,
+          1
+        ],
+        "progress": 0,
+        "lastTick": null,
+        "complete": true,
+        "result": "request-owner-puzzle-verification"
+      },
+      "gallery": "trial-verified",
+      "sanctum": "gallery-verified"
+    },
+    "reopened": {
+      "x": 1361.8231845306714,
+      "z": 1094.4944672485901,
+      "feet": -71.99922943699374,
+      "yaw": 1.5879141355792554,
+      "seed": -757,
+      "creative": false,
+      "onGround": true
+    },
+    "exactOfflineRecovery": true
+  },
+  "receipt": {
+    "revision": 1,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:gateway-relic",
+      "attemptId": "aw:gateway:v2:-757:96:-28:155",
+      "expectedRevision": 0,
+      "sourceRevision": "terrain:1",
+      "evidence": "{\"siteId\":\"aw:gateway:v2:-757:96:-28:155\",\"pedestal\":{\"x\":96,\"y\":-25,\"z\":155},\"revision\":1}"
+    },
+    "claim": "aw:gateway:v2:-757:96:-28:155",
+    "outcome": "{\"item\":\"aetherheart\",\"quantity\":1}"
+  },
+  "offline": true,
+  "pass": true
+}

@@ -1,0 +1,55 @@
+{
+  "documentHistory": {
+    "sha256": "ee5a691468bdb36fe7c0d5fd8e325ebd9a6dd47ad400c8941484fe700fb3f1c0",
+    "rows": [
+      {
+        "id": 1,
+        "url": "http://127.0.0.1:52870/preboot",
+        "visitUs": 1797869331489040,
+        "core": 1
+      },
+      {
+        "id": 2,
+        "url": "http://127.0.0.1:52870/?alpha-preview",
+        "visitUs": 1797869341803806,
+        "core": 1
+      },
+      {
+        "id": 3,
+        "url": "http://127.0.0.1:52870/?alpha-preview",
+        "visitUs": 1797869403085820,
+        "core": 1
+      }
+    ]
+  },
+  "source": "post-run metadata from the two Chromium Session files in this site’s isolated profile",
+  "reportSha256": "542e900eb7c0c8c940dab861f6d4d93a1da66c29509cd3d91aabfee08aa6056d",
+  "launcherSha256": "c77c7b538269c627e037718f8c09576ec17b5e27d8a18df9f969f9b1cd70c8fd",
+  "launcherModifiedMs": 1797869253417.0835,
+  "frontMs": 1797869355695.1558,
+  "returnMs": 1797869401177.4277,
+  "reportMs": 1797869410861.067,
+  "sessions": [
+    {
+      "name": "Session_13442342933643393",
+      "bytes": 12305,
+      "sha256": "975849fee4ae8a71f562848735b467fe498e2f5125c4c1b1b4a8ea9f840dee03",
+      "createdMs": 1797869333643.1355,
+      "modifiedMs": 1797869402315.8206,
+      "visits": [
+        "http://127.0.0.1:52870/preboot",
+        "http://127.0.0.1:52870/?alpha-preview"
+      ]
+    },
+    {
+      "name": "Session_13442343005363030",
+      "bytes": 9431,
+      "sha256": "ec3f04a7d513d11fbe91ce3b3535373133e142ecb8ca2f734ed7adc2bb44254b",
+      "createdMs": 1797869405362.3376,
+      "modifiedMs": 1797869410659.9517,
+      "visits": [
+        "http://127.0.0.1:52870/?alpha-preview"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "scope": "Exact whole original detached Hearth receiving, original signed sources and fixed approved native alignment evidence. The synthetic native fixture is separate from ordinary procedural terrain and installed acceptance.",
+  "candidateStage": "f0a98a4faca0ad6baa50ccc8a142e94c47c982f8",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "evidence": {
+    "path": "pack3-order-exact-instance-native.json",
+    "sha256": "b9b5d69167e94592a789d596ec7cff952c896392013ad969b7e099a233fe9519"
+  },
+  "group": "forest-snow",
+  "result": {
+    "evidenceScope": "Original Hearths source and runtime compatibility on bounded native support",
+    "inspected": 2,
+    "geometryReads": 2,
+    "reusedNative": 0,
+    "transferReads": 0,
+    "distinctOriginalEvidenceFiles": 0,
+    "passed": 0,
+    "failures": {
+      "native-construction-and-render-budget": [
+        "r1:house:enchanted-forest:small:006",
+        "r1:house:snow:small:006"
+      ]
+    },
+    "milliseconds": 2528,
+    "results": [
+      {
+        "canonicalId": "r1:house:enchanted-forest:small:006",
+        "sourceVersion": "7113541838cf29af3fd09c56788f973f518ee37d8aceded1a44ff503b279bab5",
+        "biome": "enchanted-forest",
+        "category": "house",
+        "producer": {
+          "path": "src/building-pool/roadmap-1a/m2-housing-wave5.mjs",
+          "blob": "3dad5db5516b01bbcb37fc5c1f8f7f8b0d5d2e4c"
+        },
+        "roofAlignment": {
+          "origin": [
+            8,
+            13,
+            11
+          ],
+          "instancedSections": [
+            "0,1,1"
+          ]
+        },
+        "structuralBasis": {
+          "sourceVersion": "7113541838cf29af3fd09c56788f973f518ee37d8aceded1a44ff503b279bab5",
+          "foundationContacts": 393,
+          "exercisedFoundationCells": 99,
+          "outsidePortals": 1
+        },
+        "state": "exception",
+        "failedCheck": "native-construction-and-render-budget",
+        "reason": "Pack 3 physical chunk GPU budget exceeded"
+      },
+      {
+        "canonicalId": "r1:house:snow:small:006",
+        "sourceVersion": "d43a1493d59e7eb1139775cf87d3f5a1b14b86b3fbd117b690abcbc230426e0a",
+        "biome": "snow",
+        "category": "house",
+        "producer": {
+          "path": "src/building-pool/roadmap-1a/m2-housing-wave5.mjs",
+          "blob": "3dad5db5516b01bbcb37fc5c1f8f7f8b0d5d2e4c"
+        },
+        "roofAlignment": {
+          "origin": [
+            11,
+            13,
+            6
+          ],
+          "instancedSections": [
+            "1,0,0"
+          ]
+        },
+        "structuralBasis": {
+          "sourceVersion": "d43a1493d59e7eb1139775cf87d3f5a1b14b86b3fbd117b690abcbc230426e0a",
+          "foundationContacts": 474,
+          "exercisedFoundationCells": 119,
+          "outsidePortals": 1
+        },
+        "state": "exception",
+        "failedCheck": "native-construction-and-render-budget",
+        "reason": "Pack 3 physical chunk GPU budget exceeded"
+      }
+    ]
+  }
+}

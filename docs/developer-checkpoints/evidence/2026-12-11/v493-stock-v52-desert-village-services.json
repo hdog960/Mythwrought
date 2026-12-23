@@ -1,0 +1,118 @@
+{
+  "release": "20261211-v52-reviewed-desert-village-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 27193,
+  "generator": "mythwrought-world-ascension-v52",
+  "dungeon": {
+    "id": "fd:v1:27193:0:0",
+    "graph": "fd1:f264a80017c0f541",
+    "entrance": [
+      507,
+      -158,
+      127
+    ],
+    "hub": [
+      537,
+      -158,
+      127
+    ],
+    "socket": [
+      496,
+      -158,
+      127
+    ],
+    "theme": "drowned-kingdom",
+    "architecture": 6,
+    "closedGates": 16
+  },
+  "village": {
+    "site": "civ:surface-v1:27193:0:0",
+    "plots": 6,
+    "pavingCells": 351,
+    "placementRevision": 1,
+    "pavingRevision": 2,
+    "services": {
+      "court": {
+        "id": "sunshale-court-27193-0-0",
+        "label": "Sunshale Court of the Five Lamps",
+        "point": [
+          453,
+          14,
+          259
+        ]
+      },
+      "counter": {
+        "canonicalId": "r2:butcher:desert:small:01",
+        "sourceVersion": "dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b",
+        "sourceRevision": 0,
+        "point": [
+          437,
+          11,
+          352
+        ]
+      },
+      "attendant": {
+        "id": "citizen:sunshale:27193:0:0:attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "attend-lamp-court",
+        "restored": true,
+        "actor": {
+          "id": "mob-kzd-6",
+          "position": [
+            453.38430375464975,
+            14,
+            259.50008050520165
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "merchant": {
+        "id": "citizen:redwash:27193:0:0:merchant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-counter",
+        "restored": true,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-kzd-5",
+          "position": [
+            435.3999374652901,
+            11,
+            352.50836835841574
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "exactOfflineWorkdays": true
+    }
+  },
+  "ordinaryNewWorldOffline": true,
+  "historicalWorldsPreserved": [
+    180,
+    -743,
+    19,
+    -88,
+    27051
+  ],
+  "existingV51SaveUnchanged": true,
+  "startupTimings": [
+    {
+      "phase": "create the verified v52 gateway seed with stock New World while offline",
+      "seed": 27193,
+      "elapsedMs": 34068
+    },
+    {
+      "phase": "restore both generated village workdays from the offline slot",
+      "seed": 27193,
+      "elapsedMs": 26779
+    },
+    {
+      "phase": "cold-open an existing v51 slot without new construction",
+      "seed": 27193,
+      "elapsedMs": 32805
+    }
+  ]
+}

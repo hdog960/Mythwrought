@@ -1,0 +1,386 @@
+{
+  "scope": "Diagnosis of the exact existing CI catalog timeout. Native source terrain, pose, target and schedule only. No replay of the installed catalog, release qualification, or source/catalog progress credit.",
+  "github": {
+    "run": 49410677467,
+    "job": 152084777458,
+    "attemptHead": "625a81422d585c970bed9a85673cd724f42693be",
+    "url": "https://github.com/hdog960/Mythwrought/actions/runs/49410677467/job/152084777458",
+    "lastPassed": "scene48:clover-clump",
+    "lastPassedUTC": "2026-12-14T22:52:59.5131188Z",
+    "errorUTC": "2026-12-14T22:53:48.2393864Z",
+    "timeoutMs": 45000,
+    "stack": [
+      "tests/nonblock-catalog-browser.mjs:129:38",
+      "tests/nonblock-catalog-browser.mjs:161:11"
+    ]
+  },
+  "inputs": {
+    "seed": 179,
+    "generator": "legacy",
+    "originalOrder": "Browser harness catalog default; native setup executed from its exact checked-out blob.",
+    "unchangedGitBlobs": {
+      "tests/nonblock-catalog-browser.mjs": "10a256c3e2afb81907ab74ccb662033c0732f45a",
+      "src/main.mjs": "eed2b47c60f1e6192eb16fe4504d79376b9be99c",
+      "src/world-height-stream.mjs": "1477fe4861b638ecc8d720337915d5724b968873",
+      "src/nonblock-scene48/flora-phase1.mjs": "85b6db32d786630ed12d6bdb93f4c5eee80c2a5e"
+    }
+  },
+  "assessment": {
+    "oldExpectedCenter": "0,-1",
+    "actualDerivedCenter": "0,-1|height:0:1:0:0:0:0:0:0:0,-1:4,8,-6",
+    "reason": "The original observer requires the raw terrain stream key to equal the horizontal coordinates. At the original Meadow Sedge view, feet exactly 16 enables the height suffix. The horizontal key remains the same as Clover before the transition. The exact catalog setup selects Meadow Sedge next, and all other original catalog views retain their plain keys.",
+    "safeObserver": "Capture the current rendered frame during the camera move. Check the horizontal component of the stream key on a newer published frame and retain the existing 25 resident and zero pending requirements. This avoids accepting Clover's previous settled frame at the same horizontal center.",
+    "distinction": "The original triangle target passes at ordinary reach. This case is independent of the Frontier long-distance fluid ray correction."
+  },
+  "adjacentCases": [
+    {
+      "i": 6,
+      "scene": "scene48:clover-clump",
+      "instance": "nb1:scene48%3Aclover-clump:179:7,11,-9:1",
+      "anchor": [
+        7,
+        11,
+        -9
+      ],
+      "triangles": 80,
+      "pose": {
+        "x": 6.5,
+        "z": -10.5,
+        "feet": 11
+      },
+      "view": {
+        "x": 6.5,
+        "z": -10.5,
+        "point": [
+          7.577258427937825,
+          11.06499989827474,
+          -8.483948389689127
+        ]
+      },
+      "horizontal": "0,-1",
+      "visible": [
+        0
+      ],
+      "occupancy": "0:0:0:0:0:0",
+      "streamingCenter": "0,-1",
+      "planned": 25,
+      "upper": 0,
+      "key": [
+        "0,-1"
+      ]
+    },
+    {
+      "i": 7,
+      "scene": "scene48:meadow-sedge",
+      "instance": "nb1:scene48%3Ameadow-sedge:179:10,15,-9:1",
+      "anchor": [
+        10,
+        15,
+        -9
+      ],
+      "triangles": 76,
+      "pose": {
+        "x": 9.5,
+        "z": -10.5,
+        "feet": 16
+      },
+      "view": {
+        "x": 9.5,
+        "z": -10.5,
+        "point": [
+          10.433634757995605,
+          15.3438933690389,
+          -8.3451509475708
+        ]
+      },
+      "horizontal": "0,-1",
+      "visible": [
+        0
+      ],
+      "occupancy": "0:0:0:0:0:0",
+      "streamingCenter": "0,-1|height:0:1:0:0:0:0:0:0:0,-1:4,8,-6",
+      "planned": 25,
+      "upper": 9,
+      "key": [
+        "0,-1"
+      ]
+    },
+    {
+      "i": 8,
+      "scene": "scene48:button-mushroom",
+      "instance": "nb1:scene48%3Abutton-mushroom:179:13,10,-9:1",
+      "anchor": [
+        13,
+        10,
+        -9
+      ],
+      "triangles": 96,
+      "pose": {
+        "x": 14.5,
+        "z": -10.5,
+        "feet": 10
+      },
+      "view": {
+        "x": 14.5,
+        "z": -10.5,
+        "point": [
+          13.52448304494222,
+          10.042773246765137,
+          -8.475647608439127
+        ]
+      },
+      "horizontal": "0,-1",
+      "visible": [
+        0
+      ],
+      "occupancy": "0:0:0:0:0:0",
+      "streamingCenter": "0,-1",
+      "planned": 25,
+      "upper": 0,
+      "key": [
+        "0,-1"
+      ]
+    }
+  ],
+  "native": {
+    "posesScreened": 31,
+    "nonPlainCenters": 1,
+    "preservedWorldSave": true,
+    "idlePhysicsFrames": 120,
+    "tombstones": [
+      "scene36:cloth-banner",
+      "scene48:low-grass",
+      "scene48:short-fern",
+      "scene48:single-wildflower",
+      "scene48:lavender-spike",
+      "scene48:heather-sprig",
+      "scene48:clover-clump"
+    ],
+    "remainingObjects": 24,
+    "pose": {
+      "x": 9.5,
+      "z": -10.5,
+      "feet": 16,
+      "onGround": true
+    },
+    "originalTarget": {
+      "instanceKey": "nb1:scene48%3Ameadow-sedge:179:10,15,-9:1",
+      "sceneId": "scene48:meadow-sedge",
+      "distance": 3.2221040900726767,
+      "epoch": 7
+    },
+    "legacyGroundMeshes": 16,
+    "emptyUpperOwners": 9,
+    "surfaceGeometryBytes": 1702512,
+    "sectionMeshes": [
+      [
+        "0,-1",
+        0,
+        2514,
+        90504,
+        0,
+        "e76dd53e1df70ea5430aa59311dc09e3fc8340cb3fafa37505e6c80280a54461"
+      ],
+      [
+        "0,-2",
+        0,
+        2016,
+        72576,
+        0,
+        "91f628b2b30aa83ec64e49c72c0f19f4e7b125a8b9e5fed0fe9f0f148eee5815"
+      ],
+      [
+        "-1,-1",
+        0,
+        2214,
+        79704,
+        0,
+        "4b6c796a25af031a4c493437821ca11e12dc16071ac59b7953a4fce10424563c"
+      ],
+      [
+        "1,-1",
+        0,
+        4584,
+        165024,
+        0,
+        "e17f352d281ef4a2412143737f3c22c2643a0fefe0f64390bf45b6dc9378e3d9"
+      ],
+      [
+        "0,0",
+        0,
+        3084,
+        111024,
+        0,
+        "d67a6e19a8d9941baa4218a6eb9a2e2797e3d5b76e4c439798b66ef4c53bf5cb"
+      ],
+      [
+        "-1,-2",
+        0,
+        3600,
+        129600,
+        0,
+        "20154ef24db6afb1e88cfe71b766761d910a72f8b55087e2e2858af66ce1645e"
+      ],
+      [
+        "1,-2",
+        0,
+        2772,
+        99792,
+        0,
+        "ece96f1cdb79034c3308c29fdc89e48f20587f977e2b6ab0e0343ff9cb844d33"
+      ],
+      [
+        "-1,0",
+        0,
+        2238,
+        80568,
+        0,
+        "8464a7f1debb8535c5d5c4cec8b2beda28921a8a54827e2ba2f66ba02cdcd837"
+      ],
+      [
+        "1,0",
+        0,
+        3558,
+        128088,
+        0,
+        "384a4c4cb27285c925566d7941f1ae0dcaf39364d8ca0024571735d7315896bf"
+      ],
+      [
+        "sky:0,-1,0",
+        1,
+        0,
+        0,
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      [
+        "sky:0,-2,0",
+        1,
+        0,
+        0,
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      [
+        "sky:1,-1,0",
+        1,
+        0,
+        0,
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      [
+        "sky:1,-2,0",
+        1,
+        0,
+        0,
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      [
+        "sky:-1,-1,0",
+        1,
+        0,
+        0,
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      [
+        "sky:0,0,0",
+        1,
+        0,
+        0,
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      [
+        "sky:-1,-2,0",
+        1,
+        0,
+        0,
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      [
+        "sky:1,0,0",
+        1,
+        0,
+        0,
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      [
+        "sky:-1,0,0",
+        1,
+        0,
+        0,
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      [
+        "0,-3",
+        0,
+        2598,
+        93528,
+        0,
+        "2994a45be139fb5230be59492011fda1cd481de189765a382ee7265a7269d39c"
+      ],
+      [
+        "-2,-1",
+        0,
+        1878,
+        67608,
+        0,
+        "2846b1bd0a3a39e1fec6d0022d56f567cfde16f4fd8850a22180c8acfaa4c08a"
+      ],
+      [
+        "2,-1",
+        0,
+        2400,
+        86400,
+        0,
+        "65790159de7b858d383bd15eef4998b09f76f8eae3651d2f2f3c89d5a1bcf297"
+      ],
+      [
+        "0,1",
+        0,
+        2262,
+        81432,
+        0,
+        "5821135e89a02cefff38ed9e99afe7c762caf94ec40a7ab0b05b04103a116b00"
+      ],
+      [
+        "-1,-3",
+        0,
+        5094,
+        183384,
+        0,
+        "d0b5da583e471082d04e5aad5771022d5c042dace48660403d3fea9168d0ac27"
+      ],
+      [
+        "1,-3",
+        0,
+        4056,
+        146016,
+        0,
+        "49b49764d1ee4ab4f711fe2160c0fe7e0ac45f7dbedfb80a3b40dfbceb9e095a"
+      ],
+      [
+        "-2,-2",
+        0,
+        2424,
+        87264,
+        0,
+        "1f0d670a8f7f899eae5100cc6dcc107cfb87ae79c874764c5d0be1a982d75d6a"
+      ]
+    ],
+    "upperGpuAdmission": {
+      "bytes": 0,
+      "owners": 0,
+      "staged": 0,
+      "peak": 0
+    }
+  },
+  "method": "Execute the exact browser test's deterministic setup before its first mkdir, excluding only Playwright and PNG imports. Use its original fixtures and views. Run the source depth window, planHeightStream, Pack2LiveWorld, native object tombstones and player physics, and the native mesh functions for each desired owner. The renderer skips allocation for empty positive sections, while those ready placeholders still count toward the complete stream. No Chrome launched.",
+  "nextGate": "Repeat the complete installed catalog under the corrected terrain observer carrying fresh transition diagnostics."
+}

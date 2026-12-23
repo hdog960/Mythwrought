@@ -12,14 +12,14 @@ export const PACK1_GPU_IDS=Object.freeze([
 ].map(x=>x.id));
 export const PACK1_GPU_FACES=Object.freeze(['west','east','bottom','top','north','south']);
 
-export function candidateParts(id,rotation=0){
+export function candidateParts(id,rotation=0,variant='lower'){
   if(!Number.isInteger(id)||id<9||id>38)throw new RangeError('Pack 1 candidate ID must be 9..38');
   if(!Number.isInteger(rotation)||rotation<0||rotation>3)
     throw new RangeError('Rotation must be integer 0..3');
   let descriptor;
   if(id<=14){
     descriptor=CORE_MASONRY.find(x=>x.id===id).shape;
-  }else if(id<=20)descriptor=stoneShapeDescriptor(id,{rotation});
+  }else if(id<=20)descriptor=stoneShapeDescriptor(id,{rotation,variant});
   else if(id<=23)descriptor=gardenDescriptor(id,{rotation});
   else if(id<=31)descriptor=foliageDescriptor(id,{rotation});
   else descriptor=floralDescriptor(id,{rotation});
@@ -52,8 +52,8 @@ const AXES=[
 // A geometry/role-bearing quad from a true exposed boundary of the source's AABB union.
 // Interior coplanar faces, overlapping parts and filled neighbors are deliberately culled.
 // The local unit cell is subdivided at all ACTUAL authored physical box boundaries.
-export function candidateSurface(id,rotation=0){
-  const {parts}=candidateParts(id,rotation);
+export function candidateSurface(id,rotation=0,variant='lower'){
+  const {parts}=candidateParts(id,rotation,variant);
   const coords=[0,1,2].map(a=>[...new Set([0,1,...parts.flatMap(p=>[p.box[a],p.box[a+3]])])]
     .sort((a,b)=>a-b));
   const dims=coords.map(a=>a.length-1),volume=dims[0]*dims[1]*dims[2];

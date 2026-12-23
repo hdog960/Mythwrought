@@ -1,0 +1,160 @@
+{
+  "mode": "cold",
+  "canonical": "d71cc8c833d6768296758f64c9b30f717b1470d5",
+  "release": "20261219-alpha-entrance-course-evidence-1406",
+  "baseSealSha256": "3ca433c03e13c78122dd8c62ee213da1e6e59ed91a1ddcf012d000574e09c89b",
+  "sealSha256": "95c2af5339eb0b5f47bc89095b1dab22f87f7924c1139a82d75b79920e786b19",
+  "exactCandidateOnlyReseal": [
+    "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+    "./assets/civilization/ordinary-desert-production/services/d7bb48c36fb0d6ddcd626468380217b9741044378cda9f87a2831b3257ba1cc4.json.gz",
+    "./assets/civilization/ordinary-desert-production/catalog.json.gz",
+    "./assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+    "./sw-m5.js"
+  ],
+  "scope": {
+    "seed": -1247,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:-1247:2:3"
+  },
+  "plot": {
+    "canonicalId": "r2:theater:desert:small:01",
+    "sourceVersion": "d7bb48c36fb0d6ddcd626468380217b9741044378cda9f87a2831b3257ba1cc4",
+    "origin": [
+      1774,
+      12,
+      2572
+    ],
+    "turns": 2
+  },
+  "pair": [
+    "bc62d8866f88b52b3a736764f17fb8c1dab26602a0ddbf1c1897bf93c18c5075",
+    "4d0b6e6b09b2bc0b1fda3dbaab12e4ae550fcf3a095f85324d2af8f7a0385270"
+  ],
+  "authority": "Scoped installed receiving fixture; not natural player discovery, not admission or staffed theater",
+  "origin": "http://127.0.0.1:48067/",
+  "checks": {
+    "originClosed": "ECONNREFUSED",
+    "fromSealedWorker": true,
+    "runtime": {
+      "kind": "mythwrought-generation-profile",
+      "version": 1,
+      "generator": "mythwrought-world-ascension-v120",
+      "seed": -1247
+    },
+    "loader": {
+      "id": "r2:theater:desert:small:01",
+      "version": "d7bb48c36fb0d6ddcd626468380217b9741044378cda9f87a2831b3257ba1cc4",
+      "classes": [
+        "town"
+      ],
+      "sourceHash": "d7bb48c36fb0d6ddcd626468380217b9741044378cda9f87a2831b3257ba1cc4",
+      "contractHash": "b127dbc989e11fafbb6f02ce5d34a3edc244634889ba7402031cd3f222a6cd12"
+    },
+    "before": {
+      "receipts": [
+        "bc62d8866f88b52b3a736764f17fb8c1dab26602a0ddbf1c1897bf93c18c5075",
+        "4d0b6e6b09b2bc0b1fda3dbaab12e4ae550fcf3a095f85324d2af8f7a0385270",
+        1,
+        2
+      ],
+      "roadOwnerMatches": 1002,
+      "roadLiveMatches": 1002,
+      "scopedOwnedPaver": {
+        "row": [
+          1801,
+          11,
+          2607,
+          71,
+          {
+            "id": 71,
+            "rotation": 1
+          }
+        ],
+        "live": 71
+      },
+      "stageFloor": 4,
+      "doors": [
+        {
+          "at": [
+            1797,
+            14,
+            2602
+          ],
+          "state": {
+            "id": 67,
+            "rotation": 2,
+            "variant": "standard",
+            "open": true
+          },
+          "live": 67
+        },
+        {
+          "at": [
+            1797,
+            15,
+            2602
+          ],
+          "state": {
+            "id": 67,
+            "rotation": 2,
+            "variant": "standard",
+            "open": true
+          },
+          "live": 67
+        },
+        {
+          "at": [
+            1796,
+            14,
+            2602
+          ],
+          "state": {
+            "id": 67,
+            "rotation": 2,
+            "variant": "standard",
+            "open": true
+          },
+          "live": 67
+        },
+        {
+          "at": [
+            1796,
+            15,
+            2602
+          ],
+          "state": {
+            "id": 67,
+            "rotation": 2,
+            "variant": "standard",
+            "open": true
+          },
+          "live": 67
+        }
+      ],
+      "plotReceiptMatches": true,
+      "ownerPins": {
+        "base": "c90fef1cd2c472cfd5751c20fe7aae169f0734ac7de3736bc9d0a18ad7d90dc0",
+        "profile": "5e71fd1f92f3a50cdb947d037cbcce4ef6950f58288fb2784d02ad2b08f3675c",
+        "pack2": "930e6c2bcd17b473f4a686ae559f94200da8e94d318b77d3523f7fa596e9b9b8",
+        "manual14": "5fe0806d87075dd86fc523ba5b0af8ce42ccd67929b0c86c5533af530d2a9703",
+        "pack5": "b04799f4d577f75f87baf34c2f93d0f009a33bec8778f98d4fd3b3b14b7b98fb",
+        "pack3": "bbaf3411b9afe513e7c5714fd34003f914eddddb0e36d829f388ac6b037ad5f2"
+      },
+      "exactOwnerMatches": {
+        "base": true,
+        "profile": true,
+        "pack2": true,
+        "manual14": true,
+        "pack5": true,
+        "pack3": true
+      }
+    },
+    "exactIndependentStoppedOriginReopen": true
+  },
+  "errors": [],
+  "timings": {
+    "exactReadback": 14840,
+    "coldAgreement": 14841,
+    "elapsed": 14841
+  }
+}

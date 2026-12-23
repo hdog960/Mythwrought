@@ -1,0 +1,67 @@
+{
+  "release": "20261211-polish-camera-motion-rc1",
+  "testedRuntimeHead": "09ef314eee806bae4f3544322ba5d443dbb3ce5c",
+  "testedHarnessHead": "6238e70c3ecc8e30682346288cf1267f76ce567a",
+  "canonicalRuntimeHead": "83857910ce7db718510943bd22c69d3af92f41c7",
+  "originalSourceHead": "57a119b6dd37ebb531ec53d6c6faa1bfce64d11d",
+  "manifestSha256": "5fa088dd901c64614522379e94a78bc045f65fc2c8f3cc32c23a2526ffedce07",
+  "recorderSha256": "43236373ec509133238c0f36a417f8cf018da77de5ee26a30030aaf9a3a7e891",
+  "cacheSources": 933,
+  "publicAssets": 931,
+  "focusedTestsPassed": 123,
+  "installedNativeCameraReplay": {
+    "release": "20261211-polish-camera-motion-rc1",
+    "chromium": "156.0.8078.79",
+    "touchMovement": true,
+    "disabled": {
+      "comparedFrames": 21,
+      "uniforms": 21,
+      "maxOffset": 0
+    },
+    "enabled": {
+      "comparedFrames": 21,
+      "uniforms": 21,
+      "maxOffset": 0.002378595767747557
+    },
+    "reduced": {
+      "comparedFrames": 21,
+      "uniforms": 21,
+      "maxOffset": 0
+    },
+    "authoritativeRayParity": true,
+    "fieldOfView": 72,
+    "saveSha256": "96da6a1ea213165ccdd826d5a302913397e42423bf6fe85af5222ce88a0e55c8"
+  },
+  "chromiumInstalledUpdate": {
+    "priorRelease": "20261211-polish-footsteps-rc1",
+    "release": "20261211-polish-camera-motion-rc1",
+    "chromium": "156.0.8078.79",
+    "withheldAsset": "src/polish/camera/effects.mjs",
+    "historicalGenerator": "mythwrought-world-ascension-v41",
+    "retainedPreviousAssets": 929,
+    "verifiedCandidateAssets": 931,
+    "incompleteCandidateRefused": true,
+    "previousColdOfflineBoot": true,
+    "updatedColdOfflineBoot": true,
+    "lunarRenderer": "refined",
+    "historicalBytesPreserved": true,
+    "offlineRecControls": 1,
+    "offlineConfiguredSeconds": 30,
+    "media": {
+      "canvasStream": true,
+      "recorder": true,
+      "mp4": true,
+      "webm": true
+    }
+  },
+  "reproduce": [
+    "node scripts/ci/build-stage-cache-manifest.mjs --check",
+    "node --test tests/polish/camera/effects.test.mjs tests/polish/camera-composition.test.mjs tests/polish/particle-{observations,pool,renderer}.test.mjs tests/polish/view-canopy.test.mjs tests/polish/ambience-loops.test.mjs tests/polish/sound/*.test.mjs tests/gameplay-recorder.test.mjs tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs tests/*physics*.test.mjs tests/*camera*.test.mjs",
+    "Serve the exact checkout over loopback HTTP and run node tests/polish/camera-browser.mjs with optional MYTHWROUGHT_CAMERA_URL."
+  ],
+  "scope": [
+    "The original cosmetic pitch remains opt-in and the authoritative eye, movement, targeting and fixed projection remain in the live host.",
+    "The legacy installed route directly observed actual sky and terrain uniforms across 63 live rendered frames.",
+    "Focused composition tests include clearance, cell-boundary and creature denial. Integrated scene and creature populations across additional layouts remain part of wider Alpha acceptance."
+  ]
+}

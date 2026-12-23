@@ -1,0 +1,69 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v114-cloudwell-ring-encounters",
+  "layout": "cloudwell-ring",
+  "fought": [
+    {
+      "id": "frontier-cloudwell-rim-resonator",
+      "warning": {
+        "id": "veilreach:celestial-frontier-cloudwell-ring-v1:27206/encounter:frontier-cloudwell-rim-resonator:boss",
+        "encounter": "frontier-cloudwell-rim-resonator",
+        "health": 38,
+        "state": "idle",
+        "ability": "vault-stomp",
+        "mode": "warning",
+        "cells": 24,
+        "lastStrike": null
+      },
+      "walk": {
+        "x": 566.5,
+        "z": 598.4183078688333,
+        "feet": 152.001535642,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "strike": {
+        "ability": "vault-stomp",
+        "hit": false,
+        "cells": 24,
+        "body": [
+          566.5,
+          152.001535642,
+          598.4942655172832
+        ]
+      },
+      "attacks": [
+        30,
+        22,
+        14,
+        6,
+        0
+      ],
+      "receipt": {
+        "revision": 1,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "frontier-encounter-defeated",
+          "sourceRevision": "celestial-frontier-cloudwell-ring-v1",
+          "attemptId": "frontier-cloudwell-rim-resonator",
+          "expectedRevision": 0,
+          "evidence": "{\"encounter\":\"frontier-cloudwell-rim-resonator\",\"actorId\":\"veilreach:celestial-frontier-cloudwell-ring-v1:27206/encounter:frontier-cloudwell-rim-resonator:boss\",\"point\":[568,152,596],\"artifact\":\"veilreach:artifact:resonance-clapper\",\"sourceVersion\":\"celestial-frontier-cloudwell-ring-v1\"}"
+        },
+        "claim": "frontier-cloudwell-rim-resonator",
+        "outcome": "{\"encounter\":\"frontier-cloudwell-rim-resonator\",\"actorId\":\"veilreach:celestial-frontier-cloudwell-ring-v1:27206/encounter:frontier-cloudwell-rim-resonator:boss\",\"point\":[568,152,596],\"artifact\":\"veilreach:artifact:resonance-clapper\",\"sourceVersion\":\"celestial-frontier-cloudwell-ring-v1\"}"
+      }
+    }
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-arenas-rc3",
+  "pass": true,
+  "noRespawn": true,
+  "award": null,
+  "exactOfflineRecovery": true,
+  "digest": [
+    "df6daf11924394e893d850e21516932a659f6d39b55ba09b552ae1ea8c5f726e"
+  ]
+}

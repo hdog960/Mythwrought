@@ -1,0 +1,563 @@
+{
+  "release": "20261211-polish-lunar-rc1",
+  "runtimeCommit": "fcd42e52f7d0a2a04ad4cafd51b35be6e4a99fef",
+  "testedRuntimeCommit": "5c71f03d1c90e959f6e636096ebd8c53539e2ab8",
+  "retainedPolishCandidate": "e37986930755a3058987b3b40e4fe7f991539d80",
+  "adoptedUniSource": "57a119b6dd37ebb531ec53d6c6faa1bfce64d11d",
+  "lunarShaderOriginalGitBlob": "386dfea5ac2c4da6ea19309a63904ea0f9266de3",
+  "releaseManifestSha256": "70691481151ebc52341223b89471b9efb5479a479e482cfee452a91c4df59f49",
+  "sourceVerifiedAssets": 919,
+  "recorderSha256": "43236373ec509133238c0f36a417f8cf018da77de5ee26a30030aaf9a3a7e891",
+  "focusedTestsPassed": 71,
+  "standaloneNativeWebglPixelComparison": {
+    "chromium": "156.0.8078.79",
+    "dimensions": [
+      320,
+      160
+    ],
+    "glError": 0,
+    "changedByMoon": [
+      980,
+      768,
+      1258
+    ],
+    "changedOutsideOriginalHalos": 0,
+    "unchangedPixels": 48194,
+    "originalPixelsSha256": "7941f49dde4b057b5d939b862a26b52f11a6f337beadc78f5f8e087500dbab99",
+    "candidatePixelsSha256": "e8ef28c6e6bc375cf2f284a8e3b11ddf8b9b96e66804b9b48945abbd547de30f"
+  },
+  "normalInstalledLunar": {
+    "stage": "S3",
+    "head": "5c71f03d1c90e959f6e636096ebd8c53539e2ab8",
+    "render": "real original-game Chromium WebGL2 SwiftShader",
+    "notPhysicalIPhone": true,
+    "expectedRenderer": "refined",
+    "viewports": [
+      {
+        "w": 932,
+        "h": 430,
+        "night": {
+          "moonCount": 3,
+          "phases": [
+            0.50198,
+            0.20126,
+            0.66082
+          ],
+          "illuminations": [
+            0.99996,
+            0.34927,
+            0.76574
+          ],
+          "screens": [
+            [
+              0.3468,
+              0.6204
+            ],
+            [
+              0.4944,
+              0.5233
+            ],
+            [
+              0.6561,
+              0.4868
+            ]
+          ],
+          "visibilities": [
+            1,
+            1,
+            1
+          ],
+          "lunarAgeDays": 0.01389,
+          "lunarPersistence": "saved",
+          "phase": 3847,
+          "worldSeed": "179",
+          "daylight": 0,
+          "ambient": [
+            0.5145,
+            0.6382,
+            0.825
+          ],
+          "fog": [
+            0.155,
+            0.204,
+            0.283
+          ],
+          "pitch": 0.43686400000000036,
+          "yaw": -3.141592653589793,
+          "chunks": 25,
+          "rendered": 139,
+          "skyDrawn": "true",
+          "lunarRenderer": "refined",
+          "glError": 0,
+          "glNoError": 0,
+          "noticeHidden": true,
+          "canvas": [
+            596,
+            369
+          ],
+          "preset": "balanced"
+        },
+        "day": {
+          "moonCount": 3,
+          "phases": [
+            0.50222,
+            0.20141,
+            0.66092
+          ],
+          "illuminations": [
+            0.99995,
+            0.34972,
+            0.76548
+          ],
+          "screens": [
+            [
+              -10,
+              -10
+            ],
+            [
+              -10,
+              -10
+            ],
+            [
+              -10,
+              -10
+            ]
+          ],
+          "visibilities": [
+            0,
+            0,
+            0
+          ],
+          "lunarAgeDays": 0.01556,
+          "lunarPersistence": "saved",
+          "phase": 720264,
+          "worldSeed": "179",
+          "daylight": 1,
+          "ambient": [
+            1,
+            1,
+            1
+          ],
+          "fog": [
+            0.73,
+            0.82,
+            0.7
+          ],
+          "pitch": 0.43686400000000036,
+          "yaw": -3.141592653589793,
+          "chunks": 25,
+          "rendered": 168,
+          "skyDrawn": "true",
+          "lunarRenderer": "refined",
+          "glError": 0,
+          "glNoError": 0,
+          "noticeHidden": true,
+          "canvas": [
+            596,
+            369
+          ],
+          "preset": "balanced"
+        },
+        "progressed": {
+          "moonCount": 3,
+          "phases": [
+            0.78716,
+            0.38274,
+            0.77824
+          ],
+          "illuminations": [
+            0.38433,
+            0.87031,
+            0.41174
+          ],
+          "screens": [
+            [
+              -10,
+              -10
+            ],
+            [
+              1.3977,
+              0.4884
+            ],
+            [
+              1.302,
+              0.6205
+            ]
+          ],
+          "visibilities": [
+            0,
+            1,
+            1
+          ],
+          "lunarAgeDays": 2.01009,
+          "lunarPersistence": "saved",
+          "phase": 4164,
+          "worldSeed": "179",
+          "daylight": 0,
+          "ambient": [
+            0.4928,
+            0.6125,
+            0.7944
+          ],
+          "fog": [
+            0.155,
+            0.204,
+            0.283
+          ],
+          "pitch": 0.44755200000000184,
+          "yaw": -3.141592653589793,
+          "chunks": 25,
+          "rendered": 130,
+          "skyDrawn": "true",
+          "lunarRenderer": "refined",
+          "glError": 0,
+          "glNoError": 0,
+          "noticeHidden": true,
+          "canvas": [
+            596,
+            369
+          ],
+          "preset": "balanced"
+        },
+        "pigments": [
+          {
+            "i": 0,
+            "center": [
+              0.9686274509803922,
+              0.9411764705882353,
+              0.8117647058823529
+            ],
+            "away": [
+              0.08627450980392157,
+              0.12549019607843137,
+              0.21176470588235294
+            ],
+            "delta": 0.8142870588235294
+          },
+          {
+            "i": 1,
+            "center": [
+              0.06666666666666667,
+              0.054901960784313725,
+              0.08627450980392157
+            ],
+            "away": [
+              0.10196078431372549,
+              0.15294117647058825,
+              0.23921568627450981
+            ],
+            "delta": -0.08866352941176471
+          },
+          {
+            "i": 2,
+            "center": [
+              0.5882352941176471,
+              0.9294117647058824,
+              0.807843137254902
+            ],
+            "away": [
+              0.12549019607843137,
+              0.16862745098039217,
+              0.2627450980392157
+            ],
+            "delta": 0.6818486274509804
+          }
+        ],
+        "corrupt": {
+          "persistence": "protected",
+          "preserved": true
+        },
+        "originalWorldSha256": "31a0217f61bba90c1f2d6919ae37a772f0f8bc970fd9db9339f189a231d8ec77"
+      }
+    ],
+    "errors": [],
+    "installedOffline": true,
+    "release": "20261211-polish-lunar-rc1",
+    "realContextLossRestored": true,
+    "lunarRendererAfterRecovery": "refined"
+  },
+  "originalLunarAfterDeliberateGlslRejection": {
+    "stage": "S3",
+    "head": "5c71f03d1c90e959f6e636096ebd8c53539e2ab8",
+    "render": "real original-game Chromium WebGL2 SwiftShader",
+    "notPhysicalIPhone": true,
+    "expectedRenderer": "original",
+    "viewports": [
+      {
+        "w": 932,
+        "h": 430,
+        "night": {
+          "moonCount": 3,
+          "phases": [
+            0.50193,
+            0.20123,
+            0.66079
+          ],
+          "illuminations": [
+            0.99996,
+            0.34917,
+            0.7658
+          ],
+          "screens": [
+            [
+              0.3468,
+              0.6197
+            ],
+            [
+              0.4944,
+              0.5226
+            ],
+            [
+              0.6562,
+              0.4861
+            ]
+          ],
+          "visibilities": [
+            1,
+            1,
+            1
+          ],
+          "lunarAgeDays": 0.01351,
+          "lunarPersistence": "saved",
+          "phase": 3974,
+          "worldSeed": "179",
+          "daylight": 0,
+          "ambient": [
+            0.5145,
+            0.6382,
+            0.825
+          ],
+          "fog": [
+            0.155,
+            0.204,
+            0.283
+          ],
+          "pitch": 0.4378880000000015,
+          "yaw": -3.141592653589793,
+          "chunks": 25,
+          "rendered": 139,
+          "skyDrawn": "true",
+          "lunarRenderer": "original",
+          "glError": 0,
+          "glNoError": 0,
+          "noticeHidden": true,
+          "canvas": [
+            596,
+            369
+          ],
+          "preset": "balanced"
+        },
+        "day": {
+          "moonCount": 3,
+          "phases": [
+            0.50216,
+            0.20138,
+            0.66089
+          ],
+          "illuminations": [
+            0.99995,
+            0.34961,
+            0.76555
+          ],
+          "screens": [
+            [
+              -10,
+              -10
+            ],
+            [
+              -10,
+              -10
+            ],
+            [
+              -10,
+              -10
+            ]
+          ],
+          "visibilities": [
+            0,
+            0,
+            0
+          ],
+          "lunarAgeDays": 0.01514,
+          "lunarPersistence": "saved",
+          "phase": 720263,
+          "worldSeed": "179",
+          "daylight": 1,
+          "ambient": [
+            1,
+            1,
+            1
+          ],
+          "fog": [
+            0.73,
+            0.82,
+            0.7
+          ],
+          "pitch": 0.4378880000000015,
+          "yaw": -3.141592653589793,
+          "chunks": 25,
+          "rendered": 168,
+          "skyDrawn": "true",
+          "lunarRenderer": "original",
+          "glError": 0,
+          "glNoError": 0,
+          "noticeHidden": true,
+          "canvas": [
+            596,
+            369
+          ],
+          "preset": "balanced"
+        },
+        "progressed": {
+          "moonCount": 3,
+          "phases": [
+            0.78709,
+            0.3827,
+            0.77821
+          ],
+          "illuminations": [
+            0.38452,
+            0.87023,
+            0.41183
+          ],
+          "screens": [
+            [
+              -10,
+              -10
+            ],
+            [
+              1.3987,
+              0.4955
+            ],
+            [
+              1.3046,
+              0.6282
+            ]
+          ],
+          "visibilities": [
+            0,
+            1,
+            1
+          ],
+          "lunarAgeDays": 2.00965,
+          "lunarPersistence": "saved",
+          "phase": 4354,
+          "worldSeed": "179",
+          "daylight": 0,
+          "ambient": [
+            0.4928,
+            0.6125,
+            0.7944
+          ],
+          "fog": [
+            0.155,
+            0.204,
+            0.283
+          ],
+          "pitch": 0.43711999999999884,
+          "yaw": -3.141592653589793,
+          "chunks": 25,
+          "rendered": 127,
+          "skyDrawn": "true",
+          "lunarRenderer": "original",
+          "glError": 0,
+          "glNoError": 0,
+          "noticeHidden": true,
+          "canvas": [
+            596,
+            369
+          ],
+          "preset": "balanced"
+        },
+        "pigments": [
+          {
+            "i": 0,
+            "center": [
+              0.9686274509803922,
+              0.9411764705882353,
+              0.8117647058823529
+            ],
+            "away": [
+              0.08627450980392157,
+              0.12549019607843137,
+              0.21176470588235294
+            ],
+            "delta": 0.8142870588235294
+          },
+          {
+            "i": 1,
+            "center": [
+              0.09411764705882353,
+              0.0784313725490196,
+              0.12549019607843137
+            ],
+            "away": [
+              0.10588235294117647,
+              0.15294117647058825,
+              0.23921568627450981
+            ],
+            "delta": -0.064001568627451
+          },
+          {
+            "i": 2,
+            "center": [
+              0.5882352941176471,
+              0.9294117647058824,
+              0.8117647058823529
+            ],
+            "away": [
+              0.12549019607843137,
+              0.16862745098039217,
+              0.2627450980392157
+            ],
+            "delta": 0.6821317647058824
+          }
+        ],
+        "corrupt": {
+          "persistence": "protected",
+          "preserved": true
+        },
+        "originalWorldSha256": "31a0217f61bba90c1f2d6919ae37a772f0f8bc970fd9db9339f189a231d8ec77"
+      }
+    ],
+    "errors": [],
+    "installedOffline": true,
+    "release": "20261211-polish-lunar-rc1",
+    "realContextLossRestored": true,
+    "lunarRendererAfterRecovery": "original"
+  },
+  "sameInstalledRollbackAndUpgrade": {
+    "priorRelease": "20261211-civ-profiled-cold-read-rc1",
+    "release": "20261211-polish-lunar-rc1",
+    "chromium": "156.0.8078.79",
+    "withheldAsset": "src/polish/sky/lunar-shader.mjs",
+    "historicalGenerator": "mythwrought-world-ascension-v41",
+    "retainedPreviousAssets": 916,
+    "verifiedCandidateAssets": 917,
+    "incompleteCandidateRefused": true,
+    "previousColdOfflineBoot": true,
+    "updatedColdOfflineBoot": true,
+    "lunarRenderer": "refined",
+    "historicalBytesPreserved": true,
+    "offlineRecControls": 1,
+    "offlineConfiguredSeconds": 30,
+    "media": {
+      "canvasStream": true,
+      "recorder": true,
+      "mp4": true,
+      "webm": true
+    }
+  },
+  "offlineRelativeImports": {
+    "parser": "5.9.3",
+    "modules": 786,
+    "relativeImports": 2280,
+    "missing": [],
+    "computed": []
+  },
+  "physicalIphoneQualified": false,
+  "reproduce": [
+    "Serve the recorded checkout over loopback HTTP, then run node tests/sky/s3-moons-browser.mjs --polish-lunar.",
+    "Repeat with --polish-lunar-fallback to make the actual browser reject the optional shader and verify the original path."
+  ]
+}

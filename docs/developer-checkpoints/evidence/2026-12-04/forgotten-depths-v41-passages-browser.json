@@ -1,0 +1,198 @@
+{
+  "release": "20261204-fd-v41-forgotten-passages-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v41",
+  "offlineAssets": 690,
+  "source": {
+    "id": "fd:v1:180:-1:0",
+    "graph": "fd1:ea34827bc9b99ae0",
+    "entrance": [
+      445,
+      -121,
+      124
+    ],
+    "hub": [
+      475,
+      -121,
+      124
+    ],
+    "socket": [
+      434,
+      -121,
+      124
+    ],
+    "theme": "sunken-treasury",
+    "architecture": 6,
+    "closedGates": 18
+  },
+  "route": [
+    [
+      475,
+      -121,
+      124
+    ],
+    [
+      505,
+      -121,
+      124
+    ],
+    [
+      505,
+      -121,
+      154
+    ],
+    [
+      505,
+      -121,
+      124
+    ],
+    [
+      475,
+      -121,
+      124
+    ],
+    [
+      475,
+      -121,
+      94
+    ],
+    [
+      445,
+      -121,
+      94
+    ]
+  ],
+  "poses": [
+    {
+      "x": 445.3982782888353,
+      "z": 124.5,
+      "feet": -120.99846435799999,
+      "yaw": 1.5707963267948966,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 475.27671628017055,
+      "z": 124.5,
+      "feet": -120.99846435799999,
+      "yaw": 1.5707963267948966,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 505.3378162801766,
+      "z": 124.5,
+      "feet": -120.99846435799999,
+      "yaw": 1.5707963267948966,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 505.7123530556677,
+      "z": 154.52866309226485,
+      "feet": -120.99846435799999,
+      "yaw": 0.005406071328259184,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 505.50092010982974,
+      "z": 124.67905213261227,
+      "feet": -120.99846435799999,
+      "yaw": -3.134521092818262,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 475.5760465775682,
+      "z": 124.2876194656131,
+      "feet": -120.99846435799999,
+      "yaw": -1.576764477307497,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 475.2870208655255,
+      "z": 94.5225387054081,
+      "feet": -120.99846435799999,
+      "yaw": -3.139039699922485,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 445.48708135321556,
+      "z": 94.28662373777958,
+      "feet": -120.99846435799999,
+      "yaw": -1.569170238859902,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    }
+  ],
+  "dungeon": {
+    "schema": 1,
+    "seed": 180,
+    "profile": "mythwrought-world-ascension-v41",
+    "sourceVersion": "fd-v41-relocated-candidate-r1",
+    "dungeonId": "fd:v1:180:-1:0",
+    "layoutVersion": 1,
+    "layoutDigest": "fd1:ea34827bc9b99ae0",
+    "discovered": [
+      "r0.0",
+      "r0.1",
+      "r0.12",
+      "r0.2",
+      "r0.20",
+      "r0.3"
+    ],
+    "openDoors": [],
+    "disarmedTraps": [],
+    "solvedPuzzles": [],
+    "defeatedBosses": [],
+    "claimedRewards": []
+  },
+  "quest": {
+    "version": 1,
+    "questId": "discovery:quest:forgotten-passages",
+    "definitionVersion": 1,
+    "scope": {
+      "worldId": "world:180",
+      "profileId": "mythwrought-world-ascension-v41",
+      "generation": "fd-v41-relocated-candidate-r1",
+      "actorId": "player:forgotten-depths"
+    },
+    "attempt": 1,
+    "status": "ready",
+    "stage": 0,
+    "counts": {
+      "discovery:objective:forgotten-passages": 5
+    },
+    "lastRevision": 7,
+    "seen": [
+      "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.1",
+      "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.12",
+      "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.20",
+      "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.2",
+      "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.3"
+    ]
+  },
+  "revision": 7,
+  "freshlyDiscovered": [
+    "r0.1",
+    "r0.12",
+    "r0.20",
+    "r0.2",
+    "r0.3"
+  ],
+  "untouchedPriorDiscovery": "r0.0",
+  "unchangedAfterOfflineReentry": true,
+  "unchangedWorld": true
+}

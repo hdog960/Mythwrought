@@ -1,0 +1,302 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:-1928978366:3:-3",
+    "seed": -1928978366,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:market-square:mountain:medium:01",
+    "sourceVersion": "e0cab7bbb2e597132777d6a1ff1d398503c0331f5156247aeab0d6c8a996b8e5",
+    "origin": [
+      2746,
+      18,
+      -1920
+    ],
+    "turns": 0
+  },
+  "fixtureSha256": "af69ddb7916cb7a4e5aa3005491e6e72a1ced10793b6ad5295025219fd4ed311",
+  "receipts": [
+    "8ba52b3b333109228922479c04487892b9719a2bf529c9da1646985509ce90cc",
+    "d1604663c82785a0af92fabfb05df384edd5448042444db6073a77e3e2097cfb"
+  ],
+  "counter": "r2:market-square:mountain:medium:01/stall/cliff-ore",
+  "expectedWorker": "civ:surface-v1:-1928978366:3:-3:switchback-cliff-ore-counter:market-vendor",
+  "stage": "original staffed cliff-ore counter discovered and recovered offline",
+  "from": [
+    2750.5,
+    20,
+    -1914.5
+  ],
+  "stops": [
+    [
+      2750.5,
+      20,
+      -1913.5
+    ],
+    [
+      2750.5,
+      20,
+      -1912.5
+    ]
+  ],
+  "commerceQualified": false,
+  "ordinaryTownQualified": false,
+  "errors": [],
+  "release": "20261218-alpha-prestige-placement-1383",
+  "manifest": "a11c363c8065bdebf08aa5bd988ca2b99d4fff80ea65c463e7c7c1a4b713dae6",
+  "walk": {
+    "completed": [
+      {
+        "point": [
+          2750.5,
+          20,
+          -1913.5
+        ],
+        "reached": {
+          "x": 2750.5,
+          "z": -1913.6357530014557,
+          "feet": 20.000996250000004,
+          "yaw": 0,
+          "seed": -1928978366,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2750.5,
+          20,
+          -1912.5
+        ],
+        "reached": {
+          "x": 2750.5,
+          "z": -1912.5680606813264,
+          "feet": 20.000996250000004,
+          "yaw": 0,
+          "seed": -1928978366,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "worker": {
+    "id": "civ:surface-v1:-1928978366:3:-3:switchback-cliff-ore-counter:market-vendor",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "staff-cliff-ore-counter",
+    "restored": false,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-134ncqq-1",
+      "position": [
+        2750.5341530307046,
+        20,
+        -1911.5859390786404
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "staffed": {
+    "verifiedOwners": [
+      "base",
+      "profile",
+      "pack2",
+      "manual14",
+      "pack5",
+      "pack3"
+    ],
+    "receipts": [
+      "8ba52b3b333109228922479c04487892b9719a2bf529c9da1646985509ce90cc",
+      "d1604663c82785a0af92fabfb05df384edd5448042444db6073a77e3e2097cfb"
+    ],
+    "historicalUnchanged": true,
+    "landmark": {
+      "id": "civ_3_-3_switchback-cliff-ore-counter",
+      "kind": "institution",
+      "x": 2750.5,
+      "y": 20,
+      "z": -1912.5,
+      "label": "Switchback Five-Trade Terrace"
+    },
+    "schedule": {
+      "version": 1,
+      "id": "civ:surface-v1:-1928978366:3:-3:switchback-cliff-ore-counter:market-vendor",
+      "placement": "8ba52b3b333109228922479c04487892b9719a2bf529c9da1646985509ce90cc",
+      "movement": {
+        "shift": 0,
+        "waypoint": 0,
+        "wait": 0,
+        "position": [
+          2752.4741822590804,
+          20,
+          -1911.612796614
+        ],
+        "completedCycles": 1
+      }
+    },
+    "gpuErrors": [],
+    "journalActions": [
+      "civ:placement",
+      "civ:road"
+    ],
+    "offline": true,
+    "terrain": {
+      "kind": "mythwrought-generation-profile",
+      "version": 1,
+      "generator": "mythwrought-world-ascension-v120",
+      "seed": -1928978366
+    },
+    "acceptance": {
+      "site": {
+        "site": "civ:surface-v1:-1928978366:3:-3",
+        "seed": -1928978366,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Slateford",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:-1928978366:3:-3:switchback-cliff-ore-counter:market-vendor",
+        "civ:surface-v1:-1928978366:3:-3:switchback-cliff-wool-counter:market-vendor",
+        "civ:surface-v1:-1928978366:3:-3:switchback-mountain-provisions-counter:market-vendor"
+      ],
+      "tradeAvailable": true
+    }
+  },
+  "settingsSaved": {
+    "verifiedOwners": [
+      "base",
+      "profile",
+      "pack2",
+      "manual14",
+      "pack5",
+      "pack3"
+    ],
+    "receipts": [
+      "8ba52b3b333109228922479c04487892b9719a2bf529c9da1646985509ce90cc",
+      "d1604663c82785a0af92fabfb05df384edd5448042444db6073a77e3e2097cfb"
+    ],
+    "historicalUnchanged": true,
+    "landmark": {
+      "id": "civ_3_-3_switchback-cliff-ore-counter",
+      "kind": "institution",
+      "x": 2750.5,
+      "y": 20,
+      "z": -1912.5,
+      "label": "Switchback Five-Trade Terrace"
+    },
+    "schedule": {
+      "version": 1,
+      "id": "civ:surface-v1:-1928978366:3:-3:switchback-cliff-ore-counter:market-vendor",
+      "placement": "8ba52b3b333109228922479c04487892b9719a2bf529c9da1646985509ce90cc",
+      "movement": {
+        "shift": 0,
+        "waypoint": 5,
+        "wait": 0.3,
+        "position": [
+          2750.5341530307046,
+          20,
+          -1911.5859390786404
+        ],
+        "completedCycles": 1
+      }
+    },
+    "gpuErrors": [],
+    "journalActions": [
+      "civ:placement",
+      "civ:road"
+    ],
+    "offline": true,
+    "terrain": {
+      "kind": "mythwrought-generation-profile",
+      "version": 1,
+      "generator": "mythwrought-world-ascension-v120",
+      "seed": -1928978366
+    },
+    "acceptance": {
+      "site": {
+        "site": "civ:surface-v1:-1928978366:3:-3",
+        "seed": -1928978366,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Slateford",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:-1928978366:3:-3:switchback-cliff-ore-counter:market-vendor",
+        "civ:surface-v1:-1928978366:3:-3:switchback-cliff-wool-counter:market-vendor",
+        "civ:surface-v1:-1928978366:3:-3:switchback-mountain-provisions-counter:market-vendor"
+      ],
+      "tradeAvailable": false
+    }
+  },
+  "cold": {
+    "verifiedOwners": [
+      "base",
+      "profile",
+      "pack2",
+      "manual14",
+      "pack5",
+      "pack3"
+    ],
+    "receipts": [
+      "8ba52b3b333109228922479c04487892b9719a2bf529c9da1646985509ce90cc",
+      "d1604663c82785a0af92fabfb05df384edd5448042444db6073a77e3e2097cfb"
+    ],
+    "historicalUnchanged": true,
+    "landmark": {
+      "id": "civ_3_-3_switchback-cliff-ore-counter",
+      "kind": "institution",
+      "x": 2750.5,
+      "y": 20,
+      "z": -1912.5,
+      "label": "Switchback Five-Trade Terrace"
+    },
+    "schedule": {
+      "version": 1,
+      "id": "civ:surface-v1:-1928978366:3:-3:switchback-cliff-ore-counter:market-vendor",
+      "placement": "8ba52b3b333109228922479c04487892b9719a2bf529c9da1646985509ce90cc",
+      "movement": {
+        "shift": 0,
+        "waypoint": 5,
+        "wait": 0.3,
+        "position": [
+          2750.5341530307046,
+          20,
+          -1911.5859390786404
+        ],
+        "completedCycles": 1
+      }
+    },
+    "gpuErrors": [],
+    "journalActions": [
+      "civ:placement",
+      "civ:road"
+    ],
+    "offline": true,
+    "terrain": {
+      "kind": "mythwrought-generation-profile",
+      "version": 1,
+      "generator": "mythwrought-world-ascension-v120",
+      "seed": -1928978366
+    },
+    "acceptance": {
+      "site": {
+        "site": "civ:surface-v1:-1928978366:3:-3",
+        "seed": -1928978366,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Slateford",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:-1928978366:3:-3:switchback-cliff-ore-counter:market-vendor",
+        "civ:surface-v1:-1928978366:3:-3:switchback-cliff-wool-counter:market-vendor",
+        "civ:surface-v1:-1928978366:3:-3:switchback-mountain-provisions-counter:market-vendor"
+      ],
+      "tradeAvailable": false
+    }
+  }
+}

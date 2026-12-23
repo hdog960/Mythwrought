@@ -1,0 +1,333 @@
+{
+  "scope": "Native production catalog cohort",
+  "requirePopulation": true,
+  "biome": "desert",
+  "classification": "city",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "preservedIdentities": 3030,
+  "qualifiedVersions": 132,
+  "offered": [],
+  "geometryReads": 15,
+  "milliseconds": 100648,
+  "siteSurvey": {
+    "classAndBiome": 1,
+    "terrainRefusals": 0,
+    "suitable": 1
+  },
+  "rows": [
+    {
+      "seed": 1467945716,
+      "generator": "mythwrought-world-ascension-v120",
+      "site": {
+        "id": "civ:surface-v1:1467945716:3:1",
+        "classification": "city",
+        "biome": "desert",
+        "center": [
+          2899,
+          11,
+          1182
+        ],
+        "radius": 48,
+        "minY": 4,
+        "maxY": 10,
+        "bearingSamples": 25,
+        "surfaceMaterials": [
+          3,
+          257,
+          258,
+          260,
+          261
+        ],
+        "waterSamples": 0
+      },
+      "state": "incomplete-settlement",
+      "nativeMilliseconds": 95798,
+      "checkedPlacements": {
+        "r1:house:desert:large:012": {
+          "searches": 1,
+          "centers": 8,
+          "attempts": 4,
+          "refusals": {
+            "road": 3
+          },
+          "fits": 1
+        },
+        "r2:market-square:desert:medium:04": {
+          "searches": 1,
+          "centers": 8,
+          "attempts": 43,
+          "refusals": {
+            "foundation-depth": 19,
+            "surface-rise": 16,
+            "road": 7
+          },
+          "fits": 1,
+          "indexedRefusals": 16
+        },
+        "r3:blacksmith:desert:medium:1": {
+          "searches": 1,
+          "centers": 8,
+          "attempts": 1,
+          "refusals": {},
+          "fits": 1
+        },
+        "r4:civic-hall:desert:medium:01": {
+          "searches": 1,
+          "centers": 8,
+          "attempts": 31,
+          "refusals": {
+            "road": 22,
+            "plot-surface": 8
+          },
+          "fits": 1,
+          "indexedRefusals": 8
+        },
+        "r4:library:desert:medium:01": {
+          "searches": 1,
+          "centers": 8,
+          "attempts": 4,
+          "refusals": {
+            "road": 3
+          },
+          "fits": 1
+        },
+        "r2:temple:desert:medium:04": {
+          "searches": 1,
+          "centers": 8,
+          "attempts": 82,
+          "refusals": {
+            "plot-reserved": 81
+          },
+          "fits": 1
+        },
+        "r1:house:desert:large:017": {
+          "searches": 30,
+          "centers": 240,
+          "attempts": 19314,
+          "refusals": {
+            "plot-reserved": 2864,
+            "surface-rise": 7370,
+            "foundation-depth": 2922,
+            "plot-surface": 5687,
+            "foundation-budget": 471
+          },
+          "indexedRefusals": 16450
+        },
+        "r1:house:desert:large:018": {
+          "searches": 30,
+          "centers": 240,
+          "attempts": 19440,
+          "refusals": {
+            "plot-reserved": 2058,
+            "foundation-depth": 4531,
+            "surface-rise": 7517,
+            "foundation-budget": 546,
+            "plot-surface": 4788
+          },
+          "indexedRefusals": 17382
+        },
+        "r1:house:desert:large:001": {
+          "searches": 30,
+          "centers": 240,
+          "attempts": 19227,
+          "refusals": {
+            "plot-reserved": 2004,
+            "surface-rise": 9144,
+            "plot-surface": 4321,
+            "foundation-depth": 3454,
+            "foundation-budget": 304
+          },
+          "indexedRefusals": 17223
+        },
+        "r1:house:desert:large:013": {
+          "searches": 30,
+          "centers": 240,
+          "attempts": 19336,
+          "refusals": {
+            "plot-reserved": 1872,
+            "surface-rise": 7165,
+            "plot-surface": 5386,
+            "foundation-depth": 4547,
+            "foundation-budget": 366
+          },
+          "indexedRefusals": 17464
+        },
+        "r1:house:desert:large:014": {
+          "searches": 30,
+          "centers": 240,
+          "attempts": 19251,
+          "refusals": {
+            "plot-reserved": 2037,
+            "plot-surface": 5146,
+            "surface-rise": 9608,
+            "foundation-depth": 2460
+          },
+          "indexedRefusals": 17214
+        },
+        "r4:schoolhouse:desert:medium:01": {
+          "searches": 20,
+          "centers": 160,
+          "attempts": 12960,
+          "refusals": {
+            "plot-reserved": 1700,
+            "plot-surface": 3321,
+            "foundation-depth": 1686,
+            "surface-rise": 6253
+          },
+          "indexedRefusals": 11260
+        },
+        "r1:bathhouse:desert:medium:001": {
+          "searches": 2,
+          "centers": 16,
+          "attempts": 2,
+          "refusals": {},
+          "fits": 2
+        },
+        "r2:bookshop:desert:medium:04": {
+          "searches": 2,
+          "centers": 16,
+          "attempts": 488,
+          "refusals": {
+            "plot-reserved": 308,
+            "plot-surface": 133,
+            "foundation-depth": 28,
+            "surface-rise": 17
+          },
+          "fits": 2,
+          "indexedRefusals": 173
+        },
+        "r1:farm-barn:desert:medium:001": {
+          "searches": 2,
+          "centers": 16,
+          "attempts": 164,
+          "refusals": {
+            "road": 104,
+            "entrance": 4,
+            "foundation-depth": 28,
+            "surface-rise": 26
+          },
+          "fits": 2,
+          "indexedRefusals": 54
+        },
+        "r1:house:desert:medium:019": {
+          "searches": 2,
+          "centers": 16,
+          "attempts": 502,
+          "refusals": {
+            "plot-reserved": 322,
+            "surface-rise": 74,
+            "foundation-depth": 22,
+            "plot-surface": 80,
+            "foundation-budget": 2
+          },
+          "fits": 2,
+          "indexedRefusals": 158
+        },
+        "r1:house:desert:medium:011": {
+          "searches": 5,
+          "centers": 40,
+          "attempts": 845,
+          "refusals": {
+            "plot-reserved": 738,
+            "foundation-depth": 40,
+            "plot-surface": 45,
+            "surface-rise": 5,
+            "road": 12
+          },
+          "fits": 5,
+          "indexedRefusals": 90
+        },
+        "r1:house:desert:medium:018": {
+          "searches": 6,
+          "centers": 48,
+          "attempts": 978,
+          "refusals": {
+            "plot-reserved": 810,
+            "foundation-depth": 54,
+            "plot-surface": 108
+          },
+          "fits": 6,
+          "indexedRefusals": 162
+        },
+        "r1:house:desert:medium:014": {
+          "searches": 27,
+          "centers": 216,
+          "attempts": 17352,
+          "refusals": {
+            "plot-reserved": 4866,
+            "surface-rise": 6324,
+            "foundation-depth": 2379,
+            "plot-surface": 3138,
+            "foundation-budget": 555,
+            "road": 90
+          },
+          "indexedRefusals": 12381
+        },
+        "r1:house:desert:medium:015": {
+          "searches": 20,
+          "centers": 160,
+          "attempts": 11678,
+          "refusals": {
+            "plot-reserved": 5010,
+            "surface-rise": 3065,
+            "foundation-depth": 2143,
+            "plot-surface": 1350,
+            "road": 108
+          },
+          "indexedRefusals": 6122,
+          "fits": 2
+        },
+        "r2:jeweler:desert:medium:04": {
+          "searches": 19,
+          "centers": 152,
+          "attempts": 11120,
+          "refusals": {
+            "plot-reserved": 5271,
+            "road": 49,
+            "foundation-depth": 2115,
+            "entrance": 94,
+            "plot-surface": 1263,
+            "surface-rise": 2324
+          },
+          "indexedRefusals": 5654,
+          "fits": 4
+        },
+        "r1:house:desert:medium:002": {
+          "searches": 8,
+          "centers": 64,
+          "attempts": 168,
+          "refusals": {
+            "foundation-depth": 48,
+            "surface-rise": 32,
+            "plot-render-budget": 47,
+            "plot-surface": 24,
+            "plot-reserved": 9
+          },
+          "fits": 8,
+          "indexedRefusals": 64
+        },
+        "r1:house:desert:medium:010": {
+          "searches": 14,
+          "centers": 112,
+          "attempts": 6602,
+          "refusals": {
+            "plot-reserved": 3139,
+            "plot-surface": 710,
+            "already-refused-pose": 1,
+            "foundation-depth": 833,
+            "surface-rise": 1914
+          },
+          "fits": 5,
+          "indexedRefusals": 3456
+        }
+      },
+      "refusedLayouts": {},
+      "roads": [],
+      "reason": null,
+      "plotsFound": 15,
+      "beds": null
+    }
+  ],
+  "refusedSeeds": []
+}

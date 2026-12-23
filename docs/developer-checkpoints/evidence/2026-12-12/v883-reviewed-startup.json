@@ -1,0 +1,562 @@
+{
+  "baselineHead": "80e4833823a159220294a55009da79a78896595b",
+  "comparison": {
+    "runtime": "Node 26.15.0 and Chromium 159.0.8154.58 on the same Windows host",
+    "workload": "Cold isolated browser origin, Alpha Preview seed 180 with all five reviewed sites, from DOM loaded to active game with at least eighteen rendered terrain chunks. The baseline wider creation harness then exercises the legacy and other worlds. Candidate reads settlement digests and proves cold offline reopen.",
+    "baselineMs": 192291,
+    "candidateMs": 81508,
+    "measuredSamplesPerRevision": 1,
+    "competingWorkloadsDuringTiming": false,
+    "addedOfflineCompressedBytes": 1375107,
+    "measuredResourceLimits": "Physical phone, peak memory, download duration and total project speed were not measured.",
+    "observedStartupReductionMs": 110783,
+    "setup": "Existing Node, installed Chromium, shared Playwright directory and frozen clean clone. No downloaded assets or new dependency were required for the trials.",
+    "milestoneElapsed": "Approximately 16 minutes of elapsed work including baseline setup, implementation, native and installed checks, and overlapping source review. No separate optional tooling pass."
+  },
+  "archives": [
+    {
+      "scope": {
+        "site": "civ:surface-v1:180:-3:0",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "path": "docs/developer-checkpoints/evidence/2026-12-10/v397-snow.stage.json.gz",
+      "fileBytes": 74352,
+      "fileSha256": "e2ac16cc8a2309290ed51d8b1b2640417c9ec989760fcfb3e49f3b1c8bd6b973",
+      "priorSaveSha256": "c8b247ab5d7a551175d66756c1a7a651edae965305fb959b8b8f7d35e7be7719",
+      "placementSha256": "eee6700e1cebaf98f06851a43b55f16efcd34450c42b70478d8cfa81b4c1209f",
+      "pavingSha256": "a999303d7f11c18c79afac7dec12e69168dd25b37899874e8ffb0cb959a123ac",
+      "buildings": 6,
+      "pavingCells": 303
+    },
+    {
+      "scope": {
+        "site": "civ:surface-v1:180:2:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "path": "docs/developer-checkpoints/evidence/2026-12-10/v401-mountain-after-snow.stage.json.gz",
+      "fileBytes": 254408,
+      "fileSha256": "e2756e7c38d9a0a7f7a7680fc96e7232c2e437ff5bd090279ec398ed1fbf3987",
+      "priorSaveSha256": "4efd3fb80a781d36a6a2e5cabafe544e0fd136a89222cc0e6410303db6547766",
+      "placementSha256": "4c74d2b18102b202c065a6dfad5a8292652d688e720aa2a6ca1d368377c20daa",
+      "pavingSha256": "c08bd5cda06093337c1d1ca43612a86b9aff05812473b5df77870645ae10ba4b",
+      "buildings": 6,
+      "pavingCells": 256
+    },
+    {
+      "scope": {
+        "site": "civ:surface-v1:180:-1:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "path": "docs/developer-checkpoints/evidence/2026-12-10/v408-larkhollow-after-snow-mountain.stage.json.gz",
+      "fileBytes": 374446,
+      "fileSha256": "3d121835ce3e9cdc0114639ebdaf4bd14482da59672f98741cd621986e23a8eb",
+      "priorSaveSha256": "307804b1d81190b30d6ef98befb4c106e01ae4959353109c17ac9570e6c8338a",
+      "placementSha256": "cede4f8060f42c0b3f4e83cbfab1a89de97f5a4993e38712448f6de2587e3fcf",
+      "pavingSha256": "17c347107a4df3da480fcc66d7655f2997b2446726c99de69e73a9a808022263",
+      "buildings": 6,
+      "pavingCells": 377
+    },
+    {
+      "scope": {
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45",
+        "site": "civ:surface-v1:180:4:-2"
+      },
+      "path": "docs/developer-checkpoints/evidence/2026-12-10/v410-brookmere-after-larkhollow.stage.json.gz",
+      "fileBytes": 284467,
+      "fileSha256": "35479881667ae6a0d3b6008608883ec8680c109376538cd0038dc0c6f7a41ee9",
+      "priorSaveSha256": "524f682f4fa413adcc8222881056c0b025429c03ea1043bace11584d6ca80633",
+      "placementSha256": "15a5aac878cdcf226872fb7e2562b5923f4770fc7636c56161ef454ea5ab616b",
+      "pavingSha256": "1a1c44c8636c4a3e9c05d55d49cd7108adcf329e98e6efe6a0d613e5b2eadd8d",
+      "buildings": 6,
+      "pavingCells": 346
+    },
+    {
+      "scope": {
+        "site": "civ:surface-v1:180:3:3",
+        "seed": 180,
+        "generator": "mythwrought-world-ascension-v45"
+      },
+      "path": "docs/developer-checkpoints/evidence/2026-12-10/v412-duneflute-after-brookmere.stage.json.gz",
+      "fileBytes": 387434,
+      "fileSha256": "767462fd77f714f0ca1850de7c7967ca2a1c6d55fc1c610b1437f3e7c57a8267",
+      "priorSaveSha256": "e4c960f72d182083548a5c0631979f452386ca5f6288bd3fc69c1129a8ecc625",
+      "placementSha256": "6910f145d82ba4f15375a3e80c2bc950bad9cd16af2e64b1927a72eaa97fb668",
+      "pavingSha256": "39ee541b382e9d8b3b9b2ee8fd940d9d2fce4a7cd1d043c2d5f18d6da27fbae7",
+      "buildings": 12,
+      "pavingCells": 870
+    }
+  ],
+  "baseline": {
+    "release": "20261212-brassfan-reception-rc1",
+    "chromium": "159.0.8154.58",
+    "offlineAssets": 1238,
+    "historicSeed": 2026,
+    "peaksSeed": -743,
+    "generator": "mythwrought-world-ascension-v45",
+    "firstRunCreatedCurrent": true,
+    "normalNewWorldCreatedCurrent": true,
+    "stairCell": [
+      404,
+      -177,
+      124
+    ],
+    "creatureWriterLeaseActive": true,
+    "offlineCreatedWorldBytesPreserved": true,
+    "historicalV1BytesPreserved": true,
+    "startupTimeout": 300000,
+    "startupTimings": [
+      {
+        "phase": "first-run fresh World Ascension creation",
+        "seed": 180,
+        "elapsedMs": 192291
+      },
+      {
+        "phase": "ordinary New World and shell installation",
+        "seed": 2026,
+        "elapsedMs": 4417
+      },
+      {
+        "phase": "ordinary New World and shell installation",
+        "seed": -743,
+        "elapsedMs": 33831
+      },
+      {
+        "phase": "offline new world and historical profile reopening",
+        "seed": -743,
+        "elapsedMs": 9929
+      },
+      {
+        "phase": "walk and mine the original north gallery in the newly created offline world",
+        "seed": -743,
+        "elapsedMs": 9191
+      },
+      {
+        "phase": "create the original Aetherwilds expedition world offline through New World",
+        "seed": 19,
+        "elapsedMs": 49364
+      },
+      {
+        "phase": "create the original Aetherwilds expedition world offline through New World",
+        "seed": 19,
+        "elapsedMs": 8676
+      },
+      {
+        "phase": "verify that the three signed Alpha saves remain exact",
+        "seed": 2026,
+        "elapsedMs": 4191
+      }
+    ],
+    "previewEvidence": {
+      "firstSeed": 180,
+      "secondSeed": -743,
+      "dungeon": {
+        "id": "fd:v1:-743:-1:-1",
+        "graph": "fd1:5023b94cfabe1726",
+        "entrance": [
+          -56,
+          -149,
+          375
+        ],
+        "hub": [
+          -26,
+          -149,
+          375
+        ],
+        "socket": [
+          -67,
+          -149,
+          375
+        ],
+        "theme": "shattered-conclave",
+        "architecture": 6,
+        "closedGates": 10
+      },
+      "mushroom": "nb1:scene48%3Abutton-mushroom:-743:-37,6,-14:1",
+      "firstJournal": {
+        "galleryThreshold": [
+          405,
+          -181,
+          128
+        ],
+        "dungeon": {
+          "id": "fd:v1:180:-1:0",
+          "graph": "fd1:ea34827bc9b99ae0",
+          "entrance": [
+            445,
+            -121,
+            124
+          ],
+          "hub": [
+            475,
+            -121,
+            124
+          ],
+          "socket": [
+            434,
+            -121,
+            124
+          ],
+          "theme": "sunken-treasury",
+          "architecture": 6,
+          "closedGates": 18
+        },
+        "firstDescent": true,
+        "forgottenPassages": true
+      },
+      "gallery": {
+        "stairJunction": [
+          -118,
+          -170,
+          364
+        ],
+        "elbow": [
+          -118,
+          -173,
+          360
+        ],
+        "threshold": [
+          -116,
+          -175,
+          360
+        ],
+        "wall": [
+          -115,
+          -174,
+          360
+        ],
+        "support": [
+          -116,
+          -176,
+          360
+        ],
+        "nativeMine": true,
+        "exactColdRecovery": true
+      },
+      "expeditionSeed": 19,
+      "expeditionRelicReopened": true,
+      "aetherheartCollected": true,
+      "firstSignedWorldPreserved": true
+    }
+  },
+  "candidate": {
+    "release": "20261212-reviewed-settlement-startup-rc1",
+    "chromium": "159.0.8154.58",
+    "generator": "mythwrought-world-ascension-v45",
+    "simultaneousFirstLaunches": 1,
+    "selectedSeed": 180,
+    "competingSeedUnclaimed": true,
+    "writers": [
+      "active"
+    ],
+    "startupMs": 81508,
+    "initialTerrainEdits": 160346,
+    "reviewedSettlement": {
+      "digest": "7098025faf47683d9713fbd410cdc50f6a358d533285ec1ca930b610ebce5272",
+      "buildings": 36,
+      "receiptRevisions": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "reservation": null,
+      "witness": null
+    },
+    "settlementPreparingTabs": 1,
+    "coldOfflineSaveExact": true,
+    "archiveWarnings": [],
+    "firstLaunchErrors": []
+  },
+  "baselineConcurrentFailure": {
+    "command": "node tests/world-ascension-peaks-offline-browser.mjs --concurrent-first-launch --alpha-preview-creation",
+    "exitCode": 1,
+    "observed": [
+      {
+        "notice": "Preparing settlement 1 of 5…"
+      },
+      {
+        "profile": null,
+        "notice": "",
+        "saveProtection": "SAVE PROTECTION: Use NEW WORLD to create the current combined generator Choose a different seed or import backup."
+      }
+    ],
+    "scope": "Single v882 attempt. Cross-tab activation timing remains a suspected cause. The following successful v883 run proves only the tested schedule."
+  },
+  "candidateConcurrent": {
+    "release": "20261212-reviewed-settlement-startup-rc1",
+    "chromium": "159.0.8154.58",
+    "generator": "mythwrought-world-ascension-v45",
+    "simultaneousFirstLaunches": 2,
+    "selectedSeed": 180,
+    "competingSeedUnclaimed": true,
+    "writers": [
+      "active",
+      "busy"
+    ],
+    "startupMs": 84828,
+    "initialTerrainEdits": 160346,
+    "reviewedSettlement": {
+      "digest": "7098025faf47683d9713fbd410cdc50f6a358d533285ec1ca930b610ebce5272",
+      "buildings": 36,
+      "receiptRevisions": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "reservation": null,
+      "witness": null
+    },
+    "settlementPreparingTabs": 1,
+    "coldOfflineSaveExact": true,
+    "archiveWarnings": [],
+    "firstLaunchErrors": []
+  },
+  "native": {
+    "passed": 30,
+    "failed": 0,
+    "command": "node --test tests/civ-pack3-placement-owner.test.mjs tests/civ-willowsetting-placement.test.mjs tests/civ-settlement-composition.test.mjs tests/manual-biomes/profile-world.test.mjs"
+  },
+  "sourceVerifiedManifestEntries": 1245,
+  "candidateMalformedSnowFallback": {
+    "release": "20261212-reviewed-settlement-startup-rc1",
+    "chromium": "159.0.8154.58",
+    "generator": "mythwrought-world-ascension-v45",
+    "simultaneousFirstLaunches": 1,
+    "selectedSeed": 180,
+    "competingSeedUnclaimed": true,
+    "writers": [
+      "active"
+    ],
+    "startupMs": 87462,
+    "initialTerrainEdits": 160346,
+    "reviewedSettlement": {
+      "digest": "7098025faf47683d9713fbd410cdc50f6a358d533285ec1ca930b610ebce5272",
+      "buildings": 36,
+      "receiptRevisions": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "reservation": null,
+      "witness": null
+    },
+    "settlementPreparingTabs": 1,
+    "coldOfflineSaveExact": true,
+    "archiveWarnings": [
+      "Reviewed settlement archive could not be verified. Rebuilding civ:surface-v1:180:-3:0 from its original sources."
+    ],
+    "firstLaunchErrors": []
+  },
+  "brassfanSharedOwnerRegression": {
+    "scope": {
+      "site": "civ:surface-v1:29705:-3:-2",
+      "seed": 29705,
+      "generator": "mythwrought-world-ascension-v55"
+    },
+    "stage": "complete",
+    "errors": [],
+    "rooms": [
+      {
+        "id": "west-guest",
+        "pose": {
+          "x": -1912.5,
+          "z": -1095.5,
+          "feet": 14.001601743,
+          "yaw": 3.141592653589793,
+          "seed": 29705,
+          "creative": false,
+          "onGround": true
+        },
+        "anchor": [
+          -1913,
+          14,
+          -1097
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 3
+      },
+      {
+        "id": "middle-guest",
+        "pose": {
+          "x": -1912.5,
+          "z": -1104.5,
+          "feet": 14.01,
+          "yaw": 3.141592653589793,
+          "seed": 29705,
+          "creative": false,
+          "onGround": true
+        },
+        "anchor": [
+          -1913,
+          14,
+          -1106
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 3
+      },
+      {
+        "id": "east-guest",
+        "pose": {
+          "x": -1912.5,
+          "z": -1112.5,
+          "feet": 14.01,
+          "yaw": 3.141592653589793,
+          "seed": 29705,
+          "creative": false,
+          "onGround": true
+        },
+        "anchor": [
+          -1913,
+          14,
+          -1114
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 3
+      }
+    ],
+    "build": "20261212-reviewed-settlement-startup-rc1",
+    "paved": 134,
+    "reception": {
+      "moving": {
+        "id": "citizen:brassfan:29705:innkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-brassfan-reception",
+        "restored": false,
+        "actor": {
+          "id": "mob-mx5-1",
+          "position": [
+            -1923.4059784585697,
+            14,
+            -1096.5184267728912
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "serving": {
+        "workday": {
+          "id": "citizen:brassfan:29705:innkeeper",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-brassfan-reception",
+          "restored": false,
+          "actor": {
+            "id": "mob-mx5-1",
+            "position": [
+              -1932.3847449519485,
+              14,
+              -1101.5000537574902
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "access": {
+          "id": "brassfan-reception-29705",
+          "label": "Brassfan Caravan Court Reception",
+          "sourceRevision": 0,
+          "point": [
+            -1933,
+            14,
+            -1103
+          ]
+        }
+      },
+      "saved": {
+        "version": 1,
+        "id": "citizen:brassfan:29705:innkeeper",
+        "placement": "4de06b7bcc0502377b88113ce1bc46b9e070f4f5491dd1d176f8f7eefb15662a",
+        "movement": {
+          "shift": 0,
+          "waypoint": 20,
+          "wait": 0.13333333333333333,
+          "position": [
+            -1932.3847449519485,
+            14,
+            -1101.5000537574902
+          ]
+        }
+      },
+      "samePlacementAndPaving": true,
+      "restored": {
+        "id": "citizen:brassfan:29705:innkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-brassfan-reception",
+        "restored": true,
+        "actor": {
+          "id": "mob-mx5-3",
+          "position": [
+            -1932.3847449519485,
+            14,
+            -1101.5000537574902
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "exactColdWorkday": true
+    },
+    "pass": true,
+    "exactOfflineRecovery": true,
+    "placementSha256": "4de06b7bcc0502377b88113ce1bc46b9e070f4f5491dd1d176f8f7eefb15662a",
+    "pavedStageSha256": "92f0ec659a98e4ea7f82094a8afef609d505decf4de613864c3605366c608432",
+    "nativeApproachPositions": 136,
+    "oldSavePreserved": true
+  }
+}

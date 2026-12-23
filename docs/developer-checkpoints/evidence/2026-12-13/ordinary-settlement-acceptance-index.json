@@ -1,0 +1,497 @@
+{
+  "schema": "mythwrought.ordinary-settlement-acceptance.v1",
+  "sites": [
+    {
+      "site": "civ:surface-v1:1467945716:-1:-1",
+      "release": "20261213-civilization-copperfold-production-rc3",
+      "contract": "desert-village-commerce-agriculture-bathhouse",
+      "native": {
+        "file": "ordinary-copperfold-production-planner-native-repeat.json.gz",
+        "sha256": "e7090feaf0bfc338d2681506887ba9135a6c949db17f64392424acc97ebf739e"
+      },
+      "installed": {
+        "file": "ordinary-copperfold-production-installed-acceptance.json.gz",
+        "sha256": "4aa7ee07e4b7b17a322091d4f0b7199c7fb55a015e2b8ab789b3a2b521607660"
+      }
+    },
+    {
+      "site": "civ:surface-v1:1775983142:-3:0",
+      "release": "20261213-civilization-residential-batch-rc1",
+      "contract": "desert-village-commerce-agriculture-bathhouse",
+      "installed": {
+        "file": "ordinary-sunfield-production-installed-acceptance.json.gz",
+        "sha256": "86a720a0fd00f43f1df29a1f095e33d3dda4ab1ed35ebc86136bb1812ea0e1c9"
+      },
+      "native": {
+        "file": "ordinary-sunfield-production-planner-v960-native.json.gz",
+        "sha256": "ddf14952fbb73a47b6f3555450498126c86ff489edcc11407f199fa97b459371"
+      },
+      "creation": {
+        "file": "ordinary-survival-unmodified-random-world-installed.json",
+        "sha256": "abf203bb057b9f737c80b71c1bef76932e3854c8e7f6c75407b6590bfc20c519"
+      }
+    },
+    {
+      "site": "civ:surface-v1:1775983142:0:0",
+      "release": "20261214-civilization-small-forest-home-rc1",
+      "contract": "regional-village-commerce-agriculture-paid-lodging-animal-shelter",
+      "native": {
+        "file": "ordinary-meadowacre-production-native.json.gz",
+        "date": "2026-12-14",
+        "sha256": "52698f8c3773fc3e607140057971c5cd1bef24887d5d1601752c17aa35f0402e"
+      },
+      "installed": {
+        "file": "ordinary-meadowacre-stock-installed.json.gz",
+        "date": "2026-12-14",
+        "sha256": "cf3cd5345deeff6afc7537d151e2b019de3c43047c03c6d2b6a0a4a2f8fe8a25"
+      },
+      "creation": {
+        "file": "ordinary-meadowacre-stock-new-world.json",
+        "date": "2026-12-14",
+        "sha256": "6dde11984be08370987b97e5b4cea2edc61be672fb5b7ff9a5f8cc9773d5e733"
+      },
+      "shelter": {
+        "file": "ashgrove-original-stable-offline-installed.json",
+        "date": "2026-12-14",
+        "sha256": "61e003413bfa5aa45c69bffb4c252af2af285c84cf50cda8e1e973890ed85590"
+      },
+      "originalRandomWorld": {
+        "file": "ordinary-survival-unmodified-random-world-installed.json",
+        "sha256": "abf203bb057b9f737c80b71c1bef76932e3854c8e7f6c75407b6590bfc20c519"
+      }
+    },
+    {
+      "site": "civ:surface-v1:1518278573:-1:0",
+      "release": "20261214-civilization-regional-stables-rc1",
+      "contract": "regional-village-commerce-agriculture-paid-lodging-animal-shelter",
+      "native": {
+        "file": "ordinary-mountain-exact-travel-v1028-native.json.gz",
+        "date": "2026-12-14",
+        "sha256": "9b7c2c921171c20d422c2a916a248a4d679d83dfbe9f375f12bdcea3aef6dc9e"
+      },
+      "installed": {
+        "file": "ordinary-granitestead-stock-installed.json.gz",
+        "date": "2026-12-14",
+        "sha256": "f50218144125027abce0672d563aeeeee7da8472da47c73755ec80da187d83dd"
+      },
+      "creation": {
+        "file": "ordinary-granitestead-stock-new-world.json",
+        "date": "2026-12-14",
+        "sha256": "8989140fb304fdb8dcf6c8d732faa9904f43e0341fe02eb9dafc0cac81f4a3e3"
+      },
+      "shelter": {
+        "file": "talus-original-stable-v1016-exact-settlement-installed.json",
+        "date": "2026-12-14",
+        "sha256": "6c73beb6b162f3d0c84827ddf6050fbbed37226f15c258fae19e77940d5a38ab"
+      }
+    },
+    {
+      "site": "civ:surface-v1:1518278573:-1:3",
+      "release": "20261213-civilization-snow-placement-screen-rc1",
+      "contract": "snow-village-commerce-agriculture-bathhouse-animal-shelter",
+      "native": {
+        "file": "ordinary-frostfold-placement-v982-native.json.gz",
+        "date": "2026-12-14",
+        "sha256": "a4eca77ee8c236d92655b3ad3e122775abdfb8af00ac9dd573d167d9a4f04133"
+      },
+      "installed": {
+        "file": "ordinary-frostfold-stock-installed.json.gz",
+        "date": "2026-12-14",
+        "sha256": "0107455d0e3a051168436c1af55c7458c1d7e7b7669131640c18bdbbc12fd099"
+      },
+      "creation": {
+        "file": "ordinary-frostfold-stock-new-world.json",
+        "date": "2026-12-14",
+        "sha256": "a04c07579bf85b106763064b55ed79773f787315bbe65ae183e80050f76828e6"
+      }
+    },
+    {
+      "site": "civ:surface-v1:1417612859:1:5",
+      "contract": "desert-village-commerce-agriculture-paid-lodging",
+      "release": "20261213-civilization-original-siltarch-production-rc1",
+      "native": {
+        "file": "ordinary-production-siltarch-natural-composition-native.json.gz",
+        "sha256": "e55cd0c193eb97cfd000be7a50d084e28251c720812a7fffb5c06bbf41c5c824"
+      },
+      "creation": {
+        "file": "ordinary-siltarch-new-world-installed.json",
+        "sha256": "84ae5aae2717ac0315a66c25b4d9e288ab2c8dea36fc5f8bb41bdf898531719b"
+      },
+      "installed": {
+        "file": "ordinary-siltarch-v990-stock-services-and-cold.json.gz",
+        "sha256": "8a3ff7dced85ab4f25f61d68ea37333d9c8f1e6388179c0de02457df826b65db",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "site": "civ:surface-v1:1467945716:5:1",
+      "release": "20261214-desert-town-entrances-rc1",
+      "contract": "desert-town-three-merchants-and-paid-lodging",
+      "native": {
+        "file": "ordinary-coppermarket-v1078-native.json.gz",
+        "date": "2026-12-14",
+        "sha256": "998baba209038c01abf0120703d915f254a9c7dd0d48e06c14fc7dfc6932d638"
+      },
+      "installed": {
+        "file": "ordinary-coppermarket-v1078-stock-services-and-cold.json.gz",
+        "date": "2026-12-14",
+        "sha256": "e63d716b9cc8e9b44f444d8296d88f3222b7e5173b6a4c6b65cd101f3262a8d5"
+      },
+      "creation": {
+        "file": "ordinary-coppermarket-v1078-stock-creation.json",
+        "date": "2026-12-14",
+        "sha256": "66b7ec3a7537d3300bf584cdb5871fecbce03a73fd7aba62c5c5de583de227a1"
+      },
+      "exploration": {
+        "file": "ordinary-coppermarket-v1078-stock-walk.json.gz",
+        "date": "2026-12-14",
+        "sha256": "8aea09a484221fc40b4a48fa6300052854811da96f88a17eaa1a6755f81c9bd4"
+      }
+    },
+    {
+      "site": "civ:surface-v1:1518278573:-2:1",
+      "release": "20261214-original-service-offline-rc1",
+      "contract": "desert-village-commerce-agriculture-bathhouse",
+      "native": {
+        "file": "ordinary-desert-v1090-second-cohort-native.json.gz",
+        "date": "2026-12-14",
+        "sha256": "67f12882566c7842466279ac685223ea03dea54047aae81e1c6cf0d3732d3925"
+      },
+      "installed": {
+        "file": "ordinary-saffronacre-v1092-stock-services-and-cold.json.gz",
+        "date": "2026-12-14",
+        "sha256": "6996c4cd74e022e93f6e42e6345b169059c9376ee95509b51e65f2968b989084"
+      },
+      "creation": {
+        "file": "ordinary-saffronacre-v1092-stock-creation.json",
+        "date": "2026-12-14",
+        "sha256": "5f599079b0324c22d8b69c3cacf238e7ff9c1bda10076cfe0bb453d54101e5ef"
+      }
+    },
+    {
+      "site": "civ:surface-v1:1775983142:-2:-2",
+      "release": "20261214-town-road-layout-rc1",
+      "contract": "desert-town-three-merchants-and-paid-lodging",
+      "native": {
+        "file": "ordinary-second-desert-town-v1108-native.json.gz",
+        "date": "2026-12-14",
+        "sha256": "5dab6c3bca266aca1a566d02d7ea1483133d9c5a0cdce01ef589284ce00eb8d0"
+      },
+      "installed": {
+        "file": "ordinary-sunford-v1108-stock-services-and-cold.json.gz",
+        "date": "2026-12-14",
+        "sha256": "60e822566cf5681c9e996726447be775b775cc22ce1aa64238ec237ef72c174c"
+      },
+      "creation": {
+        "file": "ordinary-second-desert-town-v1108-stock-creation.json",
+        "date": "2026-12-14",
+        "sha256": "3e7397171c41b0ca77944daa47c834734dff1d7f360e8714790f87828faed06f"
+      },
+      "exploration": {
+        "file": "ordinary-sunford-v1108-stock-walk.json.gz",
+        "date": "2026-12-14",
+        "sha256": "3a687d1e44ddce4d8e3435bf9bdc00c14b8f577889fcabcab8d9b6504dfdfd3b"
+      }
+    },
+    {
+      "site": "civ:surface-v1:1518278573:2:-1",
+      "release": "20261214-original-school-civic-rc1",
+      "contract": "desert-village-commerce-agriculture-paid-lodging",
+      "native": {
+        "file": "ordinary-desert-v1090-second-cohort-native.json.gz",
+        "date": "2026-12-14",
+        "sha256": "67f12882566c7842466279ac685223ea03dea54047aae81e1c6cf0d3732d3925"
+      },
+      "installed": {
+        "file": "ordinary-ambergrove-v1104-stock-services-and-cold.json.gz",
+        "date": "2026-12-14",
+        "sha256": "986dcebcad46217c03439b91dd752def9793833ea3698eff0603d9bcb2a0b988"
+      },
+      "creation": {
+        "file": "ordinary-ambergrove-v1104-stock-creation.json",
+        "date": "2026-12-14",
+        "sha256": "21948eda99786d73e846fbe8365b560782e0829aafd4f26bc67922b9ff5dbc17"
+      }
+    },
+    {
+      "site": "civ:surface-v1:-2096607461:1:1",
+      "release": "20261214-original-desert-gallery-housing-catalog-rc1",
+      "contract": "desert-village-commerce-agriculture-paid-lodging",
+      "native": {
+        "file": "ordinary-desert-v1158-independent-eight-building-cohort-native.json.gz",
+        "date": "2026-12-14",
+        "sha256": "5136c6ed4608e7f2b1f1b6605da6da2483d09a8d054959234bfca4a79c6fcdc4"
+      },
+      "installed": {
+        "file": "ordinary-independent-neg2096607461-v1160-stock-services-cold.json.gz",
+        "date": "2026-12-14",
+        "sha256": "ef917d26e9d0d42e2819699c18a4df34f2bade8d614311cc2c711b5f2f7d7c01"
+      },
+      "creation": {
+        "file": "ordinary-independent-neg2096607461-v1160-stock-creation.json",
+        "date": "2026-12-14",
+        "sha256": "02fbff2e5b6e65065439d4290f443c938b0c7bcacd0fea0cea0c04dffb9fa3f2"
+      }
+    },
+    {
+      "site": "civ:surface-v1:2131249359:0:-3",
+      "release": "20261214-original-desert-gallery-housing-catalog-rc1",
+      "contract": "desert-village-commerce-agriculture-paid-lodging",
+      "native": {
+        "file": "ordinary-desert-v1158-independent-eight-building-cohort-native.json.gz",
+        "date": "2026-12-14",
+        "sha256": "5136c6ed4608e7f2b1f1b6605da6da2483d09a8d054959234bfca4a79c6fcdc4"
+      },
+      "installed": {
+        "file": "ordinary-independent-2131249359-v1160-stock-services-cold.json.gz",
+        "date": "2026-12-14",
+        "sha256": "df1957bbc9e3f55e73211965de626bee58657874860e2cb84e3145e970fcffac"
+      },
+      "creation": {
+        "file": "ordinary-independent-2131249359-v1160-stock-creation.json",
+        "date": "2026-12-14",
+        "sha256": "576679941374a4d944811b0188df5433dbe61be3530c66b499947f6d6623a69c"
+      }
+    },
+    {
+      "site": "civ:surface-v1:-1828312652:2:0",
+      "release": "20261214-generated-dungeon-obstruction-rc1",
+      "contract": "regional-village-commerce-agriculture-paid-lodging-animal-shelter",
+      "native": {
+        "file": "ordinary-temperate-v1162-recovered-verified-draft.json.gz",
+        "date": "2026-12-14",
+        "sha256": "051f4c9bd807c19108eba33a3846deedb59de6c7561f904649661a3cd12bc2e3"
+      },
+      "installed": {
+        "file": "ordinary-temperate-v1162-recovered-stock-and-cold.json.gz",
+        "date": "2026-12-14",
+        "sha256": "54e4e69f19121c1bbdd845f9a4fbd3945e2f135645bb9bb5dc46133847864d80"
+      },
+      "creation": {
+        "file": "ordinary-temperate-v1162-recovered-stock-new-world.json",
+        "date": "2026-12-14",
+        "sha256": "5f8441ed6b61e20079ded7a0782c07ca680cc0526e4f8bf1b5850ce0e2def680"
+      },
+      "shelter": {
+        "file": "ordinary-temperate-v1162-recovered-stable-installed.json",
+        "date": "2026-12-14",
+        "sha256": "c433b9c779f33e71316209f8265fb1b283e8fb875ba0997d589d2671787edc43"
+      }
+    },
+    {
+      "site": "civ:surface-v1:2131249359:6:2",
+      "release": "20261214-civilization-mass-housing-cohort-rc1",
+      "contract": "desert-town-three-merchants-and-paid-lodging",
+      "native": {
+        "file": "ordinary-independent-desert-town-v1178-native.json.gz",
+        "date": "2026-12-14",
+        "sha256": "3cc506986a7a14ddbbf6954de5b26eb4cb7475883637dbbea0ad8e26168860fd"
+      },
+      "creation": {
+        "file": "ordinary-independent-desert-town-v1178-stock-creation.json",
+        "date": "2026-12-14",
+        "sha256": "1e65171902eef7f1559109b3907568d661ef5f74709f071504a5fe5cdd12a279"
+      },
+      "installed": {
+        "file": "ordinary-independent-desert-town-v1178-stock-services-and-cold.json.gz",
+        "date": "2026-12-14",
+        "sha256": "8928747995ee17cfaec28756c6308c975f68dc32bdaab5533885656a458833c8"
+      }
+    },
+    {
+      "site": "civ:surface-v1:-1777979795:-2:0",
+      "release": "20261214-dungeon-obstruction-prescreen-rc1",
+      "contract": "regional-village-commerce-agriculture-paid-lodging-animal-shelter",
+      "native": {
+        "file": "ordinary-temperate-neg1777979795-v1226-production-native.json.gz",
+        "date": "2026-12-14",
+        "sha256": "c422678cbff8d7790c7ae1d792d62865c09fce5af08a6bf31aee01f4abb8edff"
+      },
+      "installed": {
+        "file": "ordinary-temperate-neg1777979795-v1226-production-stock-installed.json.gz",
+        "date": "2026-12-14",
+        "sha256": "5d45516891283264f278503bc19b8845efeefda50c9453ebbda750a7f3cd3fa2"
+      },
+      "creation": {
+        "file": "ordinary-seed-neg1777979795-v1226-stock-new-world.json",
+        "date": "2026-12-14",
+        "sha256": "7e220da68c942e3519431dbb13ae5b0c8ee1cede3f456b6d5eb3a11b029add59"
+      },
+      "shelter": {
+        "file": "ordinary-temperate-neg1777979795-v1226-original-shelter-installed.json",
+        "date": "2026-12-14",
+        "sha256": "1609e8dd46f396988cafe419ed5b685c0a5c33f48cd8b4554faacdbd50faea49"
+      }
+    },
+    {
+      "site": "civ:surface-v1:1775983142:13:-2",
+      "release": "20261214-ordinary-city-catalog-cache-rc1",
+      "contract": "desert-city-original-services-and-recovery",
+      "native": {
+        "file": "ordinary-sunford-city-v1190-third-stock-district-native.json.gz",
+        "date": "2026-12-14",
+        "sha256": "c8d19d251b6a30c92a41997fb7916bda8efd2e4290bed24ee6146e12e4f108e0"
+      },
+      "installed": {
+        "file": "ordinary-copperhall-v1190-stock-services-and-cold.json.gz",
+        "date": "2026-12-14",
+        "sha256": "0de9c843164d56968393dd49610c533326ce5b4270e62fced63589ce598c45ba"
+      },
+      "creation": {
+        "file": "ordinary-copperhall-v1190-stock-creation.json",
+        "date": "2026-12-14",
+        "sha256": "4f49db132d90c923bf95681991f73c5dfbf3c23df6e960d48645a3b5781731e2"
+      },
+      "approach": {
+        "file": "ordinary-sunford-city-v1190-native-overland-bidirectional.json.gz",
+        "date": "2026-12-14",
+        "sha256": "a13a0e489d122c8ab6df3a9a9edde4b66cd1f457da30663dd4f57d6b74a9265a"
+      },
+      "serviceRoutes": {
+        "file": "ordinary-sunford-city-v1190-native-service-routes.json.gz",
+        "date": "2026-12-14",
+        "sha256": "909638385082b5f9c7ff296b9842fd31c1722761258fe77f788b3406196411c3"
+      }
+    },
+    {
+      "site": "civ:surface-v1:-2130162699:-1:-1",
+      "release": "20261214-alderlamps-catalog-rc1",
+      "contract": "regional-village-commerce-agriculture-paid-lodging-animal-shelter",
+      "native": {
+        "file": "ordinary-brookfold-v1235-exact-mounted-native.json.gz",
+        "date": "2026-12-14",
+        "sha256": "6bcc6bd6541e41c75bf49c00eb7d5ac63c12ee3ebbbdf6feba9fe8c19eb84e97"
+      },
+      "installed": {
+        "file": "ordinary-brookfold-v1235-stock-services-and-cold.json.gz",
+        "date": "2026-12-14",
+        "sha256": "d0cc4c5073d08e9804b2f573fa739982809aa8945105b1d3d3f628e08abf5758"
+      },
+      "creation": {
+        "file": "ordinary-brookfold-v1235-stock-creation.json",
+        "date": "2026-12-14",
+        "sha256": "74c71b33285b89c9f158c226f633bd45286133582ac97d6806d8800f8c2bc5e7"
+      },
+      "shelter": {
+        "file": "ordinary-brookfold-v1235-ashgrove-owned-animal-installed.json",
+        "date": "2026-12-14",
+        "sha256": "488468b1d4f0ee6bc43bcf28971ea3cb3a36cb1575c0d89b6dc8c6f3d78ba751"
+      }
+    },
+    {
+      "site": "civ:surface-v1:-1763390187:0:-2",
+      "release": "20261214-exact-opaque-and-residency-rc1",
+      "contract": "desert-village-commerce-agriculture-paid-lodging",
+      "native": {
+        "file": "ordinary-desert-neg1763390187-roof-screen-native.json.gz",
+        "date": "2026-12-14",
+        "sha256": "8cbd7a4d57c5ff1dfc3ffa360b5563381162ab78582cf24afd788738e642fd8e"
+      },
+      "installed": {
+        "file": "ordinary-dunestead-v1245-stock-services-and-cold.json.gz",
+        "date": "2026-12-14",
+        "sha256": "91763d847b2d3398529afbd436fecc796f3c6b3a91df976017c662cb5bdc1776"
+      },
+      "creation": {
+        "file": "ordinary-dunestead-v1245-stock-creation.json",
+        "date": "2026-12-14",
+        "sha256": "68ac29ef9d91a89f75d60b4a1a11ec03a8aecbf1b0fb133ef90fb4dccc7d6c54"
+      }
+    },
+    {
+      "site": "civ:surface-v1:17666723:-1:-1",
+      "release": "20261214-mosswick-ordinary-rc1",
+      "contract": "forest-village-commerce-agriculture-bathhouse-animal-shelter",
+      "native": {
+        "file": "ordinary-mosswick-v1249-native-draft.json.gz",
+        "date": "2026-12-14",
+        "sha256": "a31fbc58f0e7da42e50e5f98c92204088d3d43a184e586a59bbbb737094c1d35"
+      },
+      "installed": {
+        "file": "ordinary-mosswick-v1249-stock-installed.json.gz",
+        "date": "2026-12-14",
+        "sha256": "1d6af706b56aa717d65e589f6369b67129327ffd52370ae778417937d50f363b"
+      },
+      "creation": {
+        "file": "ordinary-mosswick-v1249-stock-creation.json",
+        "date": "2026-12-14",
+        "sha256": "bea8d1c697ec86437b15bb727b6836f39170f6d846dba8328851f9f93a4ff478"
+      },
+      "shelter": {
+        "file": "ordinary-mosswick-v1249-stable-owned-cold.json",
+        "date": "2026-12-14",
+        "sha256": "ad9a12c8413c53a21388d6808d27034ab42cbd90527d77610a3ef509ee85ef69"
+      }
+    },
+    {
+      "site": "civ:surface-v1:1467945716:-2:3",
+      "release": "20261214-duneshift-and-cloudwell-rc1",
+      "contract": "desert-village-commerce-agriculture-bathhouse",
+      "native": {
+        "file": "ordinary-ochrehollow-v1253-stock-recovered-cohort.json.gz",
+        "date": "2026-12-14",
+        "sha256": "e7786f9a90f03bea855a30bafebcc84fe4f4256e7e69763563fbe990ffb7648a"
+      },
+      "installed": {
+        "file": "ordinary-ochrehollow-v1253-installed-acceptance.json.gz",
+        "date": "2026-12-14",
+        "sha256": "6831f1bf99f3644059c82435152249da499e3af41194c7acbb6fc7e48af7a9b4"
+      },
+      "creation": {
+        "file": "ordinary-ochrehollow-v1253-stock-creation.json",
+        "date": "2026-12-14",
+        "sha256": "5eaec2b402078adf135e9ccd168f079b7192d87a733eb055d8ea9ff4129f5fc1"
+      }
+    },
+    {
+      "site": "civ:surface-v1:-1794757414:-2:0",
+      "release": "20261216-aldergrove-west-receiving-rc1",
+      "contract": "regional-village-commerce-agriculture-paid-lodging-animal-shelter",
+      "native": {
+        "file": "business-v1307-aldergrove-native-draft.json.gz",
+        "date": "2026-12-16",
+        "sha256": "377846ce7978f423b3cb773f31ff8ac8d3cec04944aada05ad1f8f0334870001"
+      },
+      "installed": {
+        "file": "business-v1307-aldergrove-installed-stock.json.gz",
+        "date": "2026-12-16",
+        "sha256": "8b835b212dcffb650516636d165c9a5aea2c899f350d0e68123e1323bc294585"
+      },
+      "creation": {
+        "file": "business-1337-aldergrove-stock-world.json",
+        "date": "2026-12-16",
+        "sha256": "effc2f39a986af78c363c50d94556f6a0772ee5371f8fa0c2dc17c577b3d57ee"
+      },
+      "shelter": {
+        "file": "business-v1307-meadowgate-owned-cold.json",
+        "date": "2026-12-16",
+        "sha256": "1fb08e9fe73971fc6305b406512887303a4bbe4a01f3d39a90fa2f8be6810400"
+      }
+    },
+    {
+      "site": "civ:surface-v1:1417612859:4:-1",
+      "release": "20261216-archive-recovery-rc1",
+      "contract": "desert-village-commerce-agriculture-bathhouse",
+      "native": {
+        "file": "business-v1311-desert-village-1417612859-4-minus1-native.json.gz",
+        "date": "2026-12-16",
+        "sha256": "032ff8cb80c5cbdcfad086e307de129dfdec4e2def5ce67523fc936c1fddc488"
+      },
+      "installed": {
+        "file": "business-v1311-desert-village-1417612859-4-minus1-stock-services.json.gz",
+        "date": "2026-12-16",
+        "sha256": "bea0253b799500d134a057629977ce6eaa14ac4eb3cb4b181894ab01d446c63c"
+      },
+      "creation": {
+        "file": "business-v1311-desert-village-1417612859-4-minus1-stock-creation.json",
+        "date": "2026-12-16",
+        "sha256": "2dbb0ce4f88f2d3423b6d64ef25f31fbd6994859fb0e79f526b7d3d310d6aba9"
+      },
+      "exploration": {
+        "file": "business-v1311-desert-village-1417612859-4-minus1-stock-exploration.json.gz",
+        "date": "2026-12-16",
+        "sha256": "213d435c49e1a0583d20e0019d1d21ca7357e53ad0d6040a517610ed7d979e5d"
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1467945716:5:1",
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "original": {
+    "canonicalId": "r3:blacksmith:desert:small:1",
+    "sourceVersion": "0b2d65cc23c3045dc02b445046d416c82ea754823b2e784d01511c4e4ffa18ea",
+    "origin": [
+      4267,
+      10,
+      1132
+    ],
+    "turns": 0
+  },
+  "stage": "original Small forge exact draw and save recovered in a separate offline launch",
+  "mode": "--cold",
+  "release": "20261214-surface-forge-and-expanded-receipts-rc1",
+  "manifestSha256": "b4366f10b0cfa16f74d012d86929fc34c19967118655627c02926e91d1d85d04",
+  "version": "20261214-v1267",
+  "assets": {
+    "./src/main.mjs": "b865516db4593d9046924cc4207278d109347f825d609babae11439efe3a42d4",
+    "./src/civilization/settlement-materializer.mjs": "4a757f25bf8c76c979b53d237a0831dc96fd4829a3bf170219da8557d2ed947e",
+    "./src/builder-assets/manual14-layer.mjs": "a1919615f9e2e523f80c1e8d3c8a8f4541df0c656062355c5b5f4120ca5fb97f",
+    "./src/builder-assets/manual14-mesh.mjs": "3e5d44c97db5950367273d62db5c7efd4479aadfa9b58309f7860f35f8983972",
+    "./src/terrain-mesh-composition.mjs": "9d8dfba597cc66e8e990387f3a5368714212669220ab5ad449c7538f578a7651",
+    "./src/civilization/original-blacksmith-hearth.mjs": "9beb9469600929f79cea26e74b4bd907bc27df1d0721e92ec6c63ec89a0616b5"
+  },
+  "fixtureSha256": "3eabfc16618cea04fd557831b465a893890da015e8aa145d2674bdf66691ed33",
+  "nativePlanSha256": "3d9750f772d75bc1ee2ac32164957eda121cae2f47998ed9a779ee49df65b40c",
+  "receipts": [
+    "93088b3ebbf18f824a2bf956452c72f18e927134b4071e0741050e1656925188",
+    "7b864a4e9be09b3e3424c407b23df2325cae376d5959c474fa3920c8de019390"
+  ],
+  "productionQualified": false,
+  "functionalQualified": false,
+  "errors": [],
+  "walk": [],
+  "warmReportSha256": "d7b2a1117d6a32ffc255275387c58747d82925bc60d82225e636ef6695cef882",
+  "draw": {
+    "vertexSha256": "a963f8311b46dd6ffa4023db4aba0f607e1173516f14c593d973c612f9d2dea0",
+    "indexSha256": "afc076db3a129f9d55ce4e5057af3e4b96df460b09970162ed37efb3adfa9d63",
+    "count": 17442,
+    "stockState": true
+  },
+  "recovery": {
+    "physical": "64fe517faeb1187af5ad65e9240cc8d067b54fe0cde119b3276042b60d6c0fc0",
+    "anvil": {
+      "symbolicId": "pack5:088",
+      "anchor": [
+        4279,
+        12,
+        1141
+      ],
+      "rotation": 0,
+      "variant": "blackiron-horn"
+    },
+    "offline": true,
+    "gpuErrors": 0,
+    "contextLost": false,
+    "exactImage": true,
+    "legacy": true,
+    "ownership": [
+      "93088b3ebbf18f824a2bf956452c72f18e927134b4071e0741050e1656925188",
+      "7b864a4e9be09b3e3424c407b23df2325cae376d5959c474fa3920c8de019390"
+    ]
+  }
+}

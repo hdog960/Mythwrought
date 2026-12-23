@@ -1,0 +1,611 @@
+{
+  "mode": "--owner-write",
+  "writerInvoked": true,
+  "head": "d1dcd0ccf358ae128c02568757699137afd08052",
+  "targetSeal": "cd03bdfc97ed88c126214dbf53819f2aaf870b601ce0b535a2761be46d972150",
+  "assessment": {
+    "state": "ready-for-owner-write",
+    "siteReceiptSha256": [
+      "5af2a33ae316a1688cf2f54dc016e3bec5d1649ce17971004d0410192572a4d4",
+      "51cf62c4c0070b759f00eb8265c6ffe5821914c42319e3a6933db457ebad61a4"
+    ],
+    "prefabReceiptSha256": "2861a5793addd454208b5aa09d09dee62ab4abe87dd1cf3a39a056ae1ebeb6c3",
+    "writerEvidence": {
+      "native": "sha256:4dfb662c0f8bf910cf19d67345d19d594644a7a784e4e49057f0781a4e081cb1#r1:lighthouse:mountain:small:001",
+      "originalVisual": "sha256:4bded4ebf88125dd1eaf86b92b1e17653f95124c5955cea40fb3d7acd636bab2#r1:lighthouse:mountain:small:001",
+      "functional": "sha256:ff1127399385087005714732051ee838ea7435a576dd4b70a03d0cc8b66f6198#r1:lighthouse:mountain:small:001",
+      "placementReceipt": "sha256:5af2a33ae316a1688cf2f54dc016e3bec5d1649ce17971004d0410192572a4d4#r1:lighthouse:mountain:small:001"
+    }
+  },
+  "decisions": [
+    {
+      "site": "civ:surface-v1:1518278573:-13:-5",
+      "receipt": "5af2a33ae316a1688cf2f54dc016e3bec5d1649ce17971004d0410192572a4d4",
+      "seal": "0e8fd76cb11123bb686070a534b2fd232c1293cecf0f001599fd790c98f4df5d",
+      "to": "d1dcd0ccf358ae128c02568757699137afd08052",
+      "targetSeal": "cd03bdfc97ed88c126214dbf53819f2aaf870b601ce0b535a2761be46d972150",
+      "differences": [],
+      "recheck": [],
+      "from": "9916b06b19cec30cfd833954eec37597064790d2",
+      "owner": {
+        "operator": "personal",
+        "session": "dot-20261218-publisher-01"
+      },
+      "review": "4e186351a4fb3e9212abc288d4db9968aa275f12ad0ae1b2538f9c61e3c306e5",
+      "state": "verified-unchanged"
+    },
+    {
+      "site": "civ:surface-v1:167826651:6:17",
+      "receipt": "51cf62c4c0070b759f00eb8265c6ffe5821914c42319e3a6933db457ebad61a4",
+      "seal": "9fc46bfe4a8c687a104e26e91d245dd6b780adc3a28ff695106ac196dc47dcd0",
+      "to": "d1dcd0ccf358ae128c02568757699137afd08052",
+      "targetSeal": "cd03bdfc97ed88c126214dbf53819f2aaf870b601ce0b535a2761be46d972150",
+      "differences": [],
+      "recheck": [],
+      "from": "9916b06b19cec30cfd833954eec37597064790d2",
+      "owner": {
+        "operator": "personal",
+        "session": "dot-20261218-publisher-01"
+      },
+      "review": "4a9d81f2fef703818f92cce7d004d50845b6592bf6a8dd27a9c773d5d3372c58",
+      "state": "verified-unchanged"
+    }
+  ],
+  "sourceRow": {
+    "slot": "roadmap-1b/lighthouse/mountain/small/1",
+    "canonicalId": "r1:lighthouse:mountain:small:001",
+    "sourcePath": "docs/developer-checkpoints/evidence/2026-12-22/highpass-functional-proposed/source.json",
+    "sourceBlob": "a64641014b1e834d71b241d275cadc91a5898277",
+    "sourceRef": "d1dcd0ccf358ae128c02568757699137afd08052",
+    "sourceExport": "alphaHighpassFunctionalSuccessor",
+    "sourceSelection": "bounded",
+    "title": "Highpass Signal Beacon",
+    "dimensions": [
+      15,
+      24,
+      15
+    ],
+    "placements": 1030,
+    "rooms": 3,
+    "navigation": 86,
+    "version": "8f00650c46b278845b78dcc31ec3783ac91c23f877d2bb4b77170baf689347c5",
+    "historicalEvidence": {
+      "path": "docs/building-pool/roadmap-b/OWNERSHIP_1B_ACCEPTED_PART_A.json",
+      "blob": "a5feda4d80603a25cb73802819689ebd63564902"
+    },
+    "producerId": "r1:lighthouse:mountain:small:001",
+    "evidencePath": "src/building-pool/roadmap-1b/m1-regional-services.mjs",
+    "evidenceBlob": "d3b2609caf83522b4bcdda39e2785b7e427320ae"
+  },
+  "record": {
+    "canonicalId": "r1:lighthouse:mountain:small:001",
+    "version": "8f00650c46b278845b78dcc31ec3783ac91c23f877d2bb4b77170baf689347c5",
+    "sourcePath": "docs/developer-checkpoints/evidence/2026-12-22/highpass-functional-proposed/source.json",
+    "sourceExport": "alphaHighpassFunctionalSuccessor",
+    "sourceBlob": "a64641014b1e834d71b241d275cadc91a5898277",
+    "producerId": "r1:lighthouse:mountain:small:001",
+    "bytes": 137623
+  },
+  "receiptPins": [
+    "2861a5793addd454208b5aa09d09dee62ab4abe87dd1cf3a39a056ae1ebeb6c3",
+    "5af2a33ae316a1688cf2f54dc016e3bec5d1649ce17971004d0410192572a4d4",
+    "51cf62c4c0070b759f00eb8265c6ffe5821914c42319e3a6933db457ebad61a4"
+  ],
+  "result": {
+    "newlyAdmitted": 1,
+    "qualifiedVersions": 254,
+    "geometryReads": 1,
+    "decisionSha256": "911f8885dedf9192e846c466404b2f8fed35a82885266f5563a5210d5e1c70ea"
+  },
+  "previous253Unchanged": true,
+  "catalogSha256": "d1c53f9854d3923e1c3ae0da621ea55312f951ddc88f96ff7ab3631fd0c600b0",
+  "approvalsSha256": "949148e38a17ee3dcae61223391be152470b1ca9786cc45b7203bd1413691568",
+  "last": {
+    "canonicalId": "r1:lighthouse:mountain:small:001",
+    "sourceVersion": "8f00650c46b278845b78dcc31ec3783ac91c23f877d2bb4b77170baf689347c5",
+    "settlements": [
+      "village"
+    ],
+    "placement": {
+      "canonicalId": "r1:lighthouse:mountain:small:001",
+      "sourceVersion": "8f00650c46b278845b78dcc31ec3783ac91c23f877d2bb4b77170baf689347c5",
+      "dimensions": [
+        15,
+        24,
+        15
+      ],
+      "foundations": [
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          10,
+          6
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          11,
+          5
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          12,
+          5
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          13,
+          7
+        ]
+      ],
+      "entrances": [
+        {
+          "at": [
+            7,
+            1,
+            2
+          ],
+          "facing": "north",
+          "road": true
+        }
+      ],
+      "orientations": [
+        0
+      ],
+      "surfaceKinds": [
+        "mountain"
+      ],
+      "setbacks": 1,
+      "maxFoundationDepth": 4,
+      "maxFoundationCells": 452,
+      "maxSurfaceRise": 4
+    },
+    "receipts": {
+      "structural": "sha256:4dfb662c0f8bf910cf19d67345d19d594644a7a784e4e49057f0781a4e081cb1#r1:lighthouse:mountain:small:001",
+      "functional": "sha256:ff1127399385087005714732051ee838ea7435a576dd4b70a03d0cc8b66f6198#r1:lighthouse:mountain:small:001",
+      "visual": "sha256:4bded4ebf88125dd1eaf86b92b1e17653f95124c5955cea40fb3d7acd636bab2#r1:lighthouse:mountain:small:001",
+      "placement": "sha256:5af2a33ae316a1688cf2f54dc016e3bec5d1649ce17971004d0410192572a4d4#r1:lighthouse:mountain:small:001",
+      "approval": "sha256:911f8885dedf9192e846c466404b2f8fed35a82885266f5563a5210d5e1c70ea#r1:lighthouse:mountain:small:001"
+    },
+    "lighthouseSignalRole": {
+      "role": "lighthouse-signal",
+      "canonicalId": "r1:lighthouse:mountain:small:001",
+      "sourceVersion": "8f00650c46b278845b78dcc31ec3783ac91c23f877d2bb4b77170baf689347c5",
+      "prefabReceiptSha256": "2861a5793addd454208b5aa09d09dee62ab4abe87dd1cf3a39a056ae1ebeb6c3",
+      "siteReceiptSha256": [
+        "5af2a33ae316a1688cf2f54dc016e3bec5d1649ce17971004d0410192572a4d4",
+        "51cf62c4c0070b759f00eb8265c6ffe5821914c42319e3a6933db457ebad61a4"
+      ]
+    }
+  }
+}

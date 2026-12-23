@@ -1,0 +1,77 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1518278573:0:-4",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:market-square:mountain:medium:01",
+    "sourceVersion": "e0cab7bbb2e597132777d6a1ff1d398503c0331f5156247aeab0d6c8a996b8e5",
+    "origin": [
+      178,
+      11,
+      -2853
+    ],
+    "turns": 0
+  },
+  "fixtureSha256": "9b73b4bebe53671be47a05c22b48e6b9f37a75e068dc34f09ae8d9d5102aeb43",
+  "receipts": [
+    "2bddfaf1eeeb7d66a4b9e1fe47b3252f3b0b61491172c54e182a1dea440c3430",
+    "39a0d464b53c2a46f730ed7f9aded49d0373756baba2dbed43121cee7d4dd33f"
+  ],
+  "counter": "r2:market-square:mountain:medium:01/stall/cliff-ore",
+  "expectedWorker": "civ:surface-v1:1518278573:0:-4:switchback-cliff-ore-counter:market-vendor",
+  "stage": "exact Switchback market scoped fixture verified",
+  "from": [
+    182.5,
+    13,
+    -2847.5
+  ],
+  "stops": [
+    [
+      182.5,
+      13,
+      -2846.5
+    ],
+    [
+      182.5,
+      13,
+      -2845.5
+    ]
+  ],
+  "commerceQualified": false,
+  "ordinaryTownQualified": false,
+  "errors": [],
+  "nativeFrontage": {
+    "route": [
+      {
+        "x": 182,
+        "feet": 13,
+        "z": -2848
+      },
+      {
+        "x": 182,
+        "feet": 13,
+        "z": -2847
+      },
+      {
+        "x": 182,
+        "feet": 13,
+        "z": -2846
+      }
+    ],
+    "forward": {
+      "ok": true,
+      "frames": 30,
+      "reached": 3,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 30,
+      "reached": 3,
+      "reason": null
+    },
+    "pavingCells": 5
+  }
+}

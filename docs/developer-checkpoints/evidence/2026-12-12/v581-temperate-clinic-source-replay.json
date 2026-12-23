@@ -1,0 +1,102 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:27193:-2:-4",
+    "seed": 27193,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "chromium": "159.0.8154.58",
+  "errors": [],
+  "stage": "reopen the exact town offline and recover the same grounded healer",
+  "build": "20261212-v566-temperate-clinic-rehearsal",
+  "registeredResidents": 19,
+  "neighbor": {
+    "citizen": {
+      "id": "citizen:temperate-town:27193:-2:-4:garden-court-healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-treatment",
+      "restored": false,
+      "actor": {
+        "id": "mob-kzd-2",
+        "position": [
+          -1077.583211216815,
+          11,
+          -2681.50000805311
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "witness": null
+  },
+  "treatment": {
+    "citizen": {
+      "id": "citizen:temperate-town:27193:-2:-4:garden-court-healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-treatment",
+      "restored": false,
+      "actor": {
+        "id": "mob-kzd-2",
+        "position": [
+          -1077.583211216815,
+          11,
+          -2681.50000805311
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "witness": {
+      "clinic": "r4:healers-house:temperate:medium:01",
+      "sourceVersion": "95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e",
+      "healerId": "citizen:temperate-town:27193:-2:-4:garden-court-healer",
+      "registrationRevision": 1,
+      "placement": "990c7049c2b2edd5526eccd4334af02846e254e6f19ad1c6ad37ba8563e3dfe9",
+      "sourceRevision": 0,
+      "point": [
+        -1079,
+        11,
+        -2682
+      ]
+    }
+  },
+  "cold": {
+    "citizen": {
+      "id": "citizen:temperate-town:27193:-2:-4:garden-court-healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-treatment",
+      "restored": true,
+      "actor": {
+        "id": "mob-kzd-4",
+        "position": [
+          -1077.583211216815,
+          11,
+          -2681.50000805311
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "witness": {
+      "clinic": "r4:healers-house:temperate:medium:01",
+      "sourceVersion": "95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e",
+      "healerId": "citizen:temperate-town:27193:-2:-4:garden-court-healer",
+      "registrationRevision": 1,
+      "placement": "990c7049c2b2edd5526eccd4334af02846e254e6f19ad1c6ad37ba8563e3dfe9",
+      "sourceRevision": 0,
+      "point": [
+        -1079,
+        11,
+        -2682
+      ]
+    }
+  },
+  "groundedStaffedAccess": true,
+  "placements": 14,
+  "exactColdOrdinarySave": true,
+  "placementSha256": "990c7049c2b2edd5526eccd4334af02846e254e6f19ad1c6ad37ba8563e3dfe9",
+  "pavedStageSha256": "9617b12d022b4e16e1d84fdf3618b51dd9a98c30dcd683b3de1c0d59aade2dfb",
+  "pass": true
+}

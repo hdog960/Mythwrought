@@ -1,0 +1,18 @@
+✔ compact default menu retains requested controls without old generators or diagnostics (2.176144ms)
+✔ HUD creative checkbox and REC are siblings within world header (0.900245ms)
+✔ runtime generated legacy and palette controls remain in Advanced (0.406382ms)
+✔ release ID matches HTML, updater and existing worker cache (0.202735ms)
+✔ NEW WORLD skips current and claimed seeds then uses verified combined world admission (3.316991ms)
+✔ cancel NEW WORLD before creating or saving any new seed (1.233766ms)
+✔ old save refusal prevents latest world activation (0.638962ms)
+✔ new save refusal never enters candidate world (0.628095ms)
+✔ bounded random search never creates claimed seed (0.538029ms)
+✔ random NEW WORLD skips cave-refused seeds before any confirmation or write (0.743579ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 96.682769

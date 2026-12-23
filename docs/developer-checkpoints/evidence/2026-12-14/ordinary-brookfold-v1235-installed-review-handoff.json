@@ -1,0 +1,49 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:-2130162699:-1:-1",
+    "seed": -2130162699,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "runtime": {
+    "commit": "b52e32feff0685e4194f67e945a90c560039c0cb",
+    "release": "20261214-alderlamps-catalog-rc1",
+    "manifestEntries": 1480,
+    "manifestSha256": "3c518f65aa9eadb2f40a8f605b4b446ddfa55a4b45688be9adcaa14829f9e788"
+  },
+  "servedImmutableOrigin": {
+    "origin": "http://127.0.0.1:49203/",
+    "release": "20261214-alderlamps-catalog-rc1",
+    "entries": 1480,
+    "manifestSha256": "3c518f65aa9eadb2f40a8f605b4b446ddfa55a4b45688be9adcaa14829f9e788"
+  },
+  "stockProof": "ordinary-brookfold-v1235-stock-and-cold-proof.json",
+  "independentShelter": {
+    "file": "ordinary-brookfold-v1235-ashgrove-owned-animal-installed.json",
+    "sha256": "488468b1d4f0ee6bc43bcf28971ea3cb3a36cb1575c0d89b6dc8c6f3d78ba751",
+    "physicalPlot": {
+      "canonicalId": "r1:stable:temperate:small:004",
+      "sourceVersion": "1e416d4abef52cc27707d8a210aa7263c218360266b6b6d7af027a1f8fc2eb32",
+      "origin": [
+        -394,
+        10,
+        -449
+      ],
+      "turns": 0
+    },
+    "exactReceiptPair": [
+      "05eaf3fe19ea32bd517657b2418dde52b680b735fad420bc58cfac43f76e7d13",
+      "9231377d0f4ecb15e4335c76bec969bbfa08af4177fcace0dd61a7c9abb168ce"
+    ],
+    "retainedAnimalId": "mob-zsv9x1-2",
+    "untamedRefused": true,
+    "sameOwnedAnimalOffline": true,
+    "firstPenStance": 1,
+    "errors": []
+  },
+  "candidate": {
+    "file": "ordinary-brookfold-v1235-strict-candidate.json",
+    "sha256": "328b11d1ecf80dc010c44ea4358cdacc8452a167ba911896cf394289f5184c63",
+    "status": "pending canonical owner review"
+  },
+  "reproducedBy": "Set CIV_STABLE_STAGE to the decoded exact placement and paving bundle and run node tests/civ-original-regional-stable-browser.mjs against the immutable v1235 preview."
+}

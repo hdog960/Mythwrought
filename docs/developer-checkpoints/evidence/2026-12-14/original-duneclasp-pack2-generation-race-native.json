@@ -1,0 +1,124 @@
+{
+    "scope":  "Native authenticated Duneclasp gate save-generation regression",
+    "command":  "node tools/civilization/audit-reviewed-duneclasp-gates.mjs",
+    "node":  "v26.15.0",
+    "milliseconds":  5394,
+    "seed":  -88,
+    "generator":  "mythwrought-world-ascension-v45",
+    "site":  "civ:surface-v1:-88:-9:10",
+    "originalWall":  {
+                         "canonicalId":  "r3:city-wall:desert:large:1",
+                         "sourceVersion":  "d391f702e3b7df5cc98d298348ea6ff6d6ea594316c855cf01a2bef50e208b84",
+                         "origin":  [
+                                        -6689,
+                                        15,
+                                        7936
+                                    ],
+                         "turns":  2
+                     },
+    "checkedOriginalStages":  4,
+    "groupedPanelCounts":  [
+                               6,
+                               6
+                           ],
+    "earlierFailure":  {
+                           "competingChange":  "The valid independent Pack 2 writer closed the original door at [-6595,13,8100] during gate redraw.",
+                           "oldGateResult":  "Opened geometry was closed and reported saved.",
+                           "actualColdOutcome":  "The unrelated door reopened. None of the independently published primary, journal and previous-good bytes survived."
+                       },
+    "gateRoutesRetained":  2,
+    "retainsUnrelatedUnsavedNeighbor":  true,
+    "occupantStaleAndMixedRefused":  true,
+    "previousFaultFixtures":  [
+                                  {
+                                      "failure":  "mesh",
+                                      "result":  {
+                                                     "ok":  false,
+                                                     "reason":  "Error: Injected mesh publication refusal",
+                                                     "requiresRecovery":  false
+                                                 },
+                                      "exactRollback":  true
+                                  },
+                                  {
+                                      "failure":  "backup",
+                                      "result":  {
+                                                     "ok":  false,
+                                                     "reason":  "Error: Error: Injected Pack 2 write refusal",
+                                                     "requiresRecovery":  false
+                                                 },
+                                      "exactRollback":  true
+                                  },
+                                  {
+                                      "failure":  "journal",
+                                      "result":  {
+                                                     "ok":  false,
+                                                     "reason":  "Error: Error: Injected Pack 2 write refusal",
+                                                     "requiresRecovery":  false
+                                                 },
+                                      "exactRollback":  true
+                                  },
+                                  {
+                                      "failure":  "primary",
+                                      "result":  {
+                                                     "ok":  false,
+                                                     "reason":  "Error: Error: Injected Pack 2 write refusal",
+                                                     "requiresRecovery":  false
+                                                 },
+                                      "exactRollback":  true
+                                  },
+                                  {
+                                      "failure":  "primary and restoring journal",
+                                      "result":  {
+                                                     "ok":  false,
+                                                     "reason":  "Error: Error: Injected Pack 2 write refusal",
+                                                     "requiresRecovery":  true
+                                                 },
+                                      "exactWholeGateRecovered":  true
+                                  }
+                              ],
+    "competingRefusals":  [
+                              {
+                                  "phase":  "capture",
+                                  "result":  {
+                                                 "ok":  false,
+                                                 "reason":  "Pack 2 save changed before placement",
+                                                 "requiresRecovery":  true
+                                             },
+                                  "originalIndependentDoor":  [
+                                                                  -6595,
+                                                                  13,
+                                                                  8100
+                                                              ],
+                                  "exactPublishedTriple":  true
+                              },
+                              {
+                                  "phase":  "backup",
+                                  "result":  {
+                                                 "ok":  false,
+                                                 "reason":  "Error: Error: Pack 2 save changed during placement",
+                                                 "requiresRecovery":  true
+                                             },
+                                  "originalIndependentDoor":  [
+                                                                  -6595,
+                                                                  13,
+                                                                  8100
+                                                              ],
+                                  "exactPublishedTriple":  true
+                              },
+                              {
+                                  "phase":  "redraw",
+                                  "result":  {
+                                                 "ok":  false,
+                                                 "reason":  "Error: Pack 2 save changed during placement",
+                                                 "requiresRecovery":  true
+                                             },
+                                  "originalIndependentDoor":  [
+                                                                  -6595,
+                                                                  13,
+                                                                  8100
+                                                              ],
+                                  "exactPublishedTriple":  true
+                              }
+                          ],
+    "installedBrowserQualification":  false
+}

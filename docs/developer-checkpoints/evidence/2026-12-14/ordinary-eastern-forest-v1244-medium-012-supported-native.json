@@ -1,0 +1,117 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 17666723,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:17666723:-1:-1",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      -292,
+      7,
+      -267
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 8,
+    "bearingSamples": 22,
+    "surfaceMaterials": [
+      1,
+      403,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 1,
+  "wideSurvey": true,
+  "archiveReads": 0,
+  "transferReads": 1,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r1:house:enchanted-forest:medium:012",
+      "sourceVersion": "0554cac96a3492248d2d42d4377386a6030bdc7f49c39960dfd84a8b38f220b4",
+      "role": "housing",
+      "state": "native-placement",
+      "centers": 1,
+      "attempts": 26,
+      "indexedRefusals": 18,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3,
+        "foundation-depth": 6,
+        "plot-surface": 16
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          -251,
+          10,
+          -521
+        ],
+        "turns": 1,
+        "foundations": 2092,
+        "stageSha256": "b86da934faefe999de0c019d42aef995a1a1528f23f26cd75a2c577f0ed5b7b2",
+        "mountedEntrances": [
+          {
+            "at": [
+              -225,
+              11,
+              -505
+            ],
+            "facing": "east",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "civ:surface-v1:17666723:-1:-1:r1:house:enchanted-forest:medium:012:bedroom-west",
+              "room": "bedroom-west",
+              "bed": [
+                -246,
+                11,
+                -515
+              ],
+              "bedVariant": "wanderer-quilt",
+              "bedRotation": 1,
+              "routePositions": 48
+            },
+            {
+              "id": "civ:surface-v1:17666723:-1:-1:r1:house:enchanted-forest:medium:012:bedroom-middle",
+              "room": "bedroom-middle",
+              "bed": [
+                -246,
+                11,
+                -494
+              ],
+              "bedVariant": "wanderer-quilt",
+              "bedRotation": 1,
+              "routePositions": 39
+            },
+            {
+              "id": "civ:surface-v1:17666723:-1:-1:r1:house:enchanted-forest:medium:012:bedroom-east",
+              "room": "bedroom-east",
+              "bed": [
+                -246,
+                11,
+                -484
+              ],
+              "bedVariant": "wanderer-quilt",
+              "bedRotation": 1,
+              "routePositions": 49
+            }
+          ],
+          "exactColdHousing": true
+        }
+      }
+    }
+  ],
+  "reservedLotsEvidenceSha256": "afce3ffa3cd097292d2cc81c04d1c49b1195ce637f2e0cad32a0be4abbcde2bf",
+  "worldMilliseconds": 14056,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 52416
+}

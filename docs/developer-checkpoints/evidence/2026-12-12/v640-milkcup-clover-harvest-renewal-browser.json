@@ -1,0 +1,128 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v92-windfold-chain",
+  "site": [
+    272,
+    144,
+    272
+  ],
+  "browser": "159.0.8154.58",
+  "errors": [],
+  "build": "20261212-frontier-original-botany-harvest-rc1",
+  "islands": [
+    {
+      "id": "windfold-verge",
+      "pose": {
+        "x": 496.4301389224205,
+        "z": 516.5,
+        "feet": 141.99999021710738,
+        "yaw": 1.5707963267948966,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "id": "paired-spurs",
+      "pose": {
+        "x": 540.3649646742774,
+        "z": 516.499999984159,
+        "feet": 147.00070799054487,
+        "yaw": 1.5707963267948966,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "id": "windfold-headland",
+      "pose": {
+        "x": 605.4262095005354,
+        "z": 516.499999984159,
+        "feet": 141.99999063913003,
+        "yaw": 1.5707963267948966,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "id": "paired-spurs",
+      "pose": {
+        "x": 540.6192218747937,
+        "z": 516.499999984159,
+        "feet": 147.00070841256752,
+        "yaw": -1.5707963267948966,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "id": "windfold-verge",
+      "pose": {
+        "x": 496.58075789157334,
+        "z": 516.499999984159,
+        "feet": 141.9999906974124,
+        "yaw": -1.5707963267948966,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    }
+  ],
+  "stage": "descend the original archipelago updraft",
+  "botany": {
+    "id": "veilreach:flora:milkcup-clover",
+    "name": "Milkcup Clover",
+    "cell": [
+      504,
+      142,
+      512
+    ],
+    "marker": "plant-milkcup-clover",
+    "route": 8,
+    "harvest": {
+      "item": "artifice:material:frontier-milkcup-clover",
+      "first": {
+        "kind": "harvest-collected",
+        "cell": [
+          504,
+          142,
+          512
+        ],
+        "itemId": "artifice:material:frontier-milkcup-clover",
+        "quantity": 1,
+        "readyAt": 1797083058068
+      },
+      "claims": [
+        "milkcup-clover:504:142:512:1",
+        "milkcup-clover:504:142:512:2"
+      ],
+      "raw": "{\"version\":1,\"scope\":\"[\\\"world:27206\\\",\\\"mythwrought-world-ascension-v92-windfold-chain\\\",\\\"frontier-survival-v1\\\"]\",\"revision\":2,\"state\":\"{\\\"inventory\\\":{\\\"revision\\\":2,\\\"stock\\\":{\\\"artifice:material:frontier-milkcup-clover\\\":2},\\\"capacity\\\":{\\\"artifice:equipment:flint-dirk\\\":100,\\\"artifice:equipment:flint-knife\\\":100,\\\"artifice:equipment:splitwood-sword\\\":100,\\\"artifice:equipment:stoneback-seax\\\":100,\\\"artifice:material:clay-lump\\\":100,\\\"artifice:material:dry-twig\\\":100,\\\"artifice:material:flint-shard\\\":100,\\\"artifice:material:plant-fiber\\\":100,\\\"artifice:tool:bound-wedge\\\":100,\\\"artifice:tool:clay-faced-mallet\\\":100,\\\"artifice:tool:flint-edge-chisel\\\":100,\\\"artifice:tool:flint-point-pick\\\":100,\\\"artifice:material:frontier-milkcup-clover\\\":32}}}\",\"receipts\":[{\"revision\":1,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:foraging:milkcup-clover\",\"attemptId\":\"milkcup-clover:504:142:512:1\",\"sourceRevision\":\"1\",\"expectedRevision\":0,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v92-windfold-chain\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"milkcup-clover:504:142:512:1\\\",\\\"source\\\":\\\"harvest:foraging:milkcup-clover\\\",\\\"kind\\\":\\\"foraging\\\",\\\"cell\\\":[504,142,512],\\\"expectedRevision\\\":1,\\\"outcome\\\":\\\"harvest-request\\\"},\\\"time\\\":1797077298068}\"},\"claim\":\"milkcup-clover:504:142:512:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[504,142,512],\\\"itemId\\\":\\\"artifice:material:frontier-milkcup-clover\\\",\\\"quantity\\\":1,\\\"readyAt\\\":1797083058068}\"},{\"revision\":2,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:foraging:milkcup-clover\",\"attemptId\":\"milkcup-clover:504:142:512:2\",\"sourceRevision\":\"2\",\"expectedRevision\":1,\"evidence\":\"{\\\"activity\\\":{\\\"version\\\":\\\"harvest-activity-v1\\\",\\\"world\\\":\\\"world:27206\\\",\\\"profile\\\":\\\"mythwrought-world-ascension-v92-windfold-chain\\\",\\\"actor\\\":\\\"civ-builder\\\",\\\"attempt\\\":\\\"milkcup-clover:504:142:512:2\\\",\\\"source\\\":\\\"harvest:foraging:milkcup-clover\\\",\\\"kind\\\":\\\"foraging\\\",\\\"cell\\\":[504,142,512],\\\"expectedRevision\\\":2,\\\"outcome\\\":\\\"harvest-request\\\"},\\\"time\\\":1797083058068}\"},\"claim\":\"milkcup-clover:504:142:512:2\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"cell\\\":[504,142,512],\\\"itemId\\\":\\\"artifice:material:frontier-milkcup-clover\\\",\\\"quantity\\\":1,\\\"readyAt\\\":1797088818068}\"}]}",
+      "exactColdSettlements": true
+    },
+    "exactColdMarker": true
+  },
+  "archipelagoStream": {
+    "loadedChunks": 25,
+    "upperGpuOwners": 8,
+    "upperGpuBytes": 701568
+  },
+  "returned": {
+    "x": 483.7129046914582,
+    "z": 516.499999984159,
+    "feet": 6.9999914378333,
+    "yaw": -1.5707963267948966,
+    "seed": 27206,
+    "creative": false,
+    "onGround": true
+  },
+  "offline": true,
+  "pass": true,
+  "originalLayout": {
+    "id": "windfold-chain",
+    "spans": 2,
+    "reopenedWithoutSelection": true
+  }
+}

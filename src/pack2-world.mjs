@@ -3,12 +3,13 @@ import {markMobSourceMutation} from './mobs/source-edit-epoch.mjs';
 // Legacy VoxelWorld and schema-1 saves remain byte-for-byte unchanged.
 // New candidate cells are written to a separate checksummed per-seed sidecar;
 // corrupted existing data is NEVER silently replaced, reset or migrated.
-import {VoxelWorld,BLOCK,CHUNK_SIZE} from './voxel.mjs';
+import {VoxelWorld,BLOCK,CHUNK_SIZE,worldKey} from './voxel.mjs';
 import {WORLD_MIN_Y} from './depth.mjs';
 import {PHYSICAL_MAX_Y,runtimeSectionForY,UpperIndexedMap} from './world-height.mjs';
 import {worldSlotKey} from './seeds.mjs';
 import {saveFingerprint,assertMountainV8WriteIdentity} from './persistence.mjs';
 import {isPack2LiveId,pack2NormalizeState} from './pack2-integration.mjs';
+import {openNaturalSpillway} from './liquids/water/natural-spillway.mjs';
 
 export const PACK2_SIDECAR_SUFFIX='-pack2-live-v1';
 const JOURNAL='-journal',BACKUP='-backup',MAX_CELLS=50000;
@@ -21,7 +22,7 @@ const sortCells=(a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2];
 const within=(x,y,z)=>[x,y,z].every(Number.isSafeInteger)&&
   y>=WORLD_MIN_Y&&y<=PHYSICAL_MAX_Y;
 const isExactState=(id,state)=>{
-  if(!state||typeof state!=='object'||Array.isArray(state))return false;
+  if(!state||typeof state!=='object'||Array.isArray(state)||state.falling===true)return false;
   let canonical;try{canonical=pack2NormalizeState(id,state)}catch{return false}
   return Object.keys(canonical).sort().join(',')===Object.keys(state).sort().join(',')&&
     Object.entries(canonical).every(([k,v])=>state[k]===v);
@@ -45,6 +46,22 @@ export class Pack2LiveWorld{
       this.pack2Cells.set(key,accepted);
       this._updateWaterBucket(key,null,accepted);
     }
+    const spillway=base.celestialFrontierSpillway;
+    if(spillway){
+      const bed=spillway.bed,support=base.naturalAndLandmarkBlock(...bed);
+      const covered=cell=>this.pack2Cells.has(coord(...cell))||this.pack3Runtime?.get?.(cell)||
+        this.manual14Layer?.get?.(cell)||this.pack5Layer?.cell?.(cell);
+      this._naturalSpillway=openNaturalSpillway(spillway,{
+        canDrawSource:()=>base.get(...bed)===support&&!base.edits.has(worldKey(...bed))&&!covered(bed),
+        isClear:cell=>base.get(...cell)===BLOCK.AIR&&!covered(cell),
+      });
+    }
+  }
+  advanceNaturalWater(seconds){
+    if(!this._naturalSpillway)return null;
+    const changed=this._naturalSpillway.advance(seconds);
+    if(changed.length)markMobSourceMutation(this);
+    return changed;
   }
   // Update only the small chunk/section bucket touched by an actual water
   // placement. Replacing an existing water state preserves insertion order.
@@ -66,17 +83,18 @@ export class Pack2LiveWorld{
     if(![cx,cz,section].every(Number.isInteger)||section>15)
       throw new TypeError('Invalid Pack 2 water chunk');
     const placed=this._pack2WaterBuckets.get(cx+','+cz+','+section)?.entries()??[];
+    if(section>0&&this._naturalSpillway)return [...placed,...this._naturalSpillway.entries(cx,cz,section)];
     if(section!==0||!this.base.environmentOasisWaterEntries)return placed;
     return [...placed,...this.base.environmentOasisWaterEntries(cx,cz)];
   }
   get biomeCellCount(){return this.base.biomeCellCount;}
   rotationAt(x,y,z){return this.base.rotationAt(x,y,z);}
-  get(x,y,z){return this.pack2Cells.get(coord(x,y,z))?.id??this.base.get(x,y,z);}
+  get(x,y,z){return this.pack2Cells.get(coord(x,y,z))?.id??this._naturalSpillway?.state(x,y,z)?.id??this.base.get(x,y,z);}
   // Existing subsystems call these pure, production-authentic voxel helpers.
   legacyBlockAt(...args){return this.base.legacyBlockAt(...args);}
   naturalAndLandmarkBlock(...args){return this.base.naturalAndLandmarkBlock(...args);}
   getPack2State(x,y,z){
-    return this.pack2Cells.get(coord(x,y,z))??this.base.environmentWaterState?.(x,y,z)??null;
+    return this.pack2Cells.get(coord(x,y,z))??this._naturalSpillway?.state(x,y,z)??this.base.environmentWaterState?.(x,y,z)??null;
   }
   set(x,y,z,id,rotation=0){
     if(!within(x,y,z)||!Number.isInteger(id)||
@@ -95,7 +113,7 @@ export class Pack2LiveWorld{
       if(rotation!==0||this.base.get(x,y,z)!==BLOCK.AIR)return false;
       const requested=this.nextPack2State?.id===id?this.nextPack2State:null;
       let state;try{state=pack2NormalizeState(id,requested??{})}catch{return false}
-      if(!previous&&this.pack2Cells.size>=MAX_CELLS)return false;
+      if(state.falling||!previous&&this.pack2Cells.size>=MAX_CELLS)return false;
       markMobSourceMutation(this);
       this.pack2Cells.set(key,state);
       this._updateWaterBucket(key,previous,state);
@@ -129,6 +147,7 @@ export class Pack2LiveWorld{
     const key=coord(x,y,z),prior=this.pack2Cells.get(key);
     if(!prior)return false;
     const normalized=pack2NormalizeState(prior.id,state);
+    if(normalized.falling)return false;
     markMobSourceMutation(this);
     this.pack2Cells.set(key,normalized);
     this._updateWaterBucket(key,prior,normalized);
@@ -151,6 +170,13 @@ export function validatePack2Snapshot(value,base){
   return new Pack2LiveWorld(base,value.cells);
 }
 export function pack2StorageKey(seed){return worldSlotKey(seed)+PACK2_SIDECAR_SUFFIX;}
+const pack2SaveKeys=seed=>{
+  const key=pack2StorageKey(seed);
+  return [key,key+JOURNAL,key+BACKUP];
+};
+export function readPack2SaveGeneration(storage,seed){
+  return new Map(pack2SaveKeys(seed).map(key=>[key,storage.getItem(key)]));
+}
 function readSnapshot(raw,base){
   if(raw===null)return null;
   try{const snapshot=JSON.parse(raw);return {raw,world:validatePack2Snapshot(snapshot,base)}}
@@ -220,6 +246,61 @@ export function savePack2LiveWorld(storage,world){
     if(storage.getItem(key)!==raw)throw Error('Pack 2 primary verification failed');
     return {ok:true,unchanged:prior===raw};
   }catch(error){return {ok:false,reason:String(error)};}
+}
+// Live construction also depends on the rebuilt geometry. Restore the exact
+// three owner slots if that combined action fails without a competing save.
+export function savePack2LiveWorldWithRebuild(storage,world,rebuild,{expectedGeneration,canWrite=()=>true}={}){
+  const keys=pack2SaveKeys(world.seed);
+  const observe=()=>readPack2SaveGeneration(storage,world.seed);
+  const matches=image=>keys.every(slot=>storage.getItem(slot)===image.get(slot));
+  const requireAuthority=()=>{
+    if(canWrite()!==true)throw Error('Pack 2 save authority expired');
+  };
+  const attempted=new Map();
+  let before;
+  try{
+    before=observe();
+    if(expectedGeneration&&keys.some(slot=>before.get(slot)!==expectedGeneration.get(slot)))
+      return {ok:false,reason:'Pack 2 save changed before placement',rollbackVerified:false};
+    requireAuthority();
+    const expected=new Map(before);
+    const port={
+      getItem:slot=>storage.getItem(slot),
+      setItem(slot,bytes){
+        requireAuthority();
+        if(!expected.has(slot)||!matches(expected))throw Error('Pack 2 save changed during placement');
+        attempted.set(slot,bytes);
+        storage.setItem(slot,bytes);
+        expected.set(slot,bytes);
+      },
+    };
+    const result=savePack2LiveWorld(port,world);
+    if(!result.ok)throw Error(result.reason);
+    requireAuthority();
+    rebuild();
+    requireAuthority();
+    if(!matches(expected))throw Error('Pack 2 save changed during placement');
+    return result;
+  }catch(error){
+    if(!before)return {ok:false,reason:String(error),rollbackVerified:false};
+    let rollbackVerified=false;
+    try{
+      const observed=observe();
+      if(keys.every(slot=>observed.get(slot)===before.get(slot)||observed.get(slot)===attempted.get(slot))){
+        for(const slot of [...attempted.keys()].reverse()){
+          const previous=before.get(slot);
+          if(observed.get(slot)===previous)continue;
+          requireAuthority();
+          if(!matches(observed))throw Error('Pack 2 save changed during rollback');
+          if(previous===null)storage.removeItem(slot);
+          else storage.setItem(slot,previous);
+          observed.set(slot,previous);
+        }
+        rollbackVerified=matches(before);
+      }
+    }catch{ /* An unverified recovery requires a reload. */ }
+    return {ok:false,reason:String(error),rollbackVerified};
+  }
 }
 export function pack2ExportBundle(world){
   if(!(world instanceof Pack2LiveWorld))throw TypeError('Expected Pack 2 world');

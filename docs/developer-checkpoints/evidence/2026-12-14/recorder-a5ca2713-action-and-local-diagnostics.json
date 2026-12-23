@@ -1,0 +1,268 @@
+{
+  "schema": 1,
+  "recordedUtc": "2026-12-14",
+  "repository": "hdog960/Mythwrought",
+  "pullRequest": 564,
+  "scope": "Historical CI and scoped original-game Windows SwiftShader Recorder evidence. The lifecycle successor requires a separate installed browser replay.",
+  "validatedImplementation": null,
+  "physicalIphone": false,
+  "hosted": [
+    {
+      "run": 49366062395,
+      "job": 151925930159,
+      "sha": "a5ca2713a01f1e99441c4472e446a330d1422fdb",
+      "source": "https://github.com/hdog960/Mythwrought/actions/runs/49366062395/job/151925930159",
+      "lines": [
+        "2026-12-14T18:55:31.9785848Z [command]/usr/bin/git checkout --progress --force a5ca2713a01f1e99441c4472e446a330d1422fdb",
+        "2026-12-14T18:56:23.4550596Z AssertionError [ERR_ASSERTION]: Genuine three seconds duration invalid: 0.0333",
+        "2026-12-14T18:56:23.4552202Z     at preserveVerifiedClip (file:///home/runner/work/Mythwrought/Mythwrought/tests/gameplay-recorder-browser.mjs:105:10)",
+        "2026-12-14T18:56:23.4554028Z     at async file:///home/runner/work/Mythwrought/Mythwrought/tests/gameplay-recorder-browser.mjs:177:23 {"
+      ],
+      "conclusion": "failure"
+    },
+    {
+      "run": 49365020727,
+      "job": 151922218062,
+      "sha": "9c0c45db39410ca67f648f56672d5ffbc2dbd6d2",
+      "source": "https://github.com/hdog960/Mythwrought/actions/runs/49365020727/job/151922218062",
+      "lines": [
+        "2026-12-14T18:50:16.1009923Z [command]/usr/bin/git checkout --progress --force 9c0c45db39410ca67f648f56672d5ffbc2dbd6d2",
+        "2026-12-14T18:51:00.9534158Z GENUINE_SOURCE_VIDEO_FILE_PASS {\"label\":\"three\",\"filename\":\"real-original-game-three-second.mp4\",\"mime\":\"video/mp4\",\"sha256\":\"b803dd13d67403e32f5dfb8b11187cc8cd78ba64a885e7b9aae0a37624b10fa0\",\"bytes\":60146,\"duration\":3.057,\"codec\":\"h264\",\"dimensions\":[596,368],\"frames\":7,\"averageFramesPerSecond\":2.289826627412496,\"encodedRate\":\"11000/3057\",\"distinctFrameSamples\":7,\"ffmpegDecoded\":true}",
+        "2026-12-14T18:51:00.9545032Z PASS REAL 3s VIDEO {",
+        "2026-12-14T18:51:27.3614546Z GENUINE_SOURCE_VIDEO_FILE_PASS {\"label\":\"20\",\"filename\":\"real-original-game-20-second.mp4\",\"mime\":\"video/mp4\",\"sha256\":\"1578b6b4e7d6267fdfdef94656a100c4d243e021307255bd3dcf5b5f84dcc9e3\",\"bytes\":1015306,\"duration\":19.6252,\"codec\":\"h264\",\"dimensions\":[596,368],\"frames\":194,\"averageFramesPerSecond\":9.885249577074374,\"encodedRate\":\"727500/73373\",\"distinctFrameSamples\":194,\"ffmpegDecoded\":true}",
+        "2026-12-14T18:51:27.4491076Z PASS REAL 20s VIDEO {"
+      ],
+      "conclusion": "success"
+    }
+  ],
+  "local": {
+    "environment": {
+      "os": "Windows",
+      "node": "26.15.0",
+      "playwright": "1.58.2",
+      "ffprobe": "9.0.2"
+    },
+    "attempts": [
+      {
+        "id": "baseline",
+        "scope": "Unchanged original game and Recorder runner",
+        "sourceHead": "a5ca2713a01f1e99441c4472e446a330d1422fdb",
+        "browser": "159.0.8154.58",
+        "graphicsMode": "forced-swiftshader",
+        "graphicsRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "recorderSha256": "bb43cec99d2bf28d892d01322e92568dcf9bcdd508257b8ecb9aeabbafe30165",
+        "status": "INCOMPLETE",
+        "clips": [],
+        "firstFailure": "AssertionError [ERR_ASSERTION]: No usable recorder output: Recording produced no usable video data Use iPhone Control Center Screen Recording if this browser cannot capture the game canvas."
+      },
+      {
+        "id": "readiness",
+        "scope": "Failed runner-only readiness experiment on the unchanged game",
+        "sourceHead": "a5ca2713a01f1e99441c4472e446a330d1422fdb",
+        "browser": "159.0.8154.58",
+        "graphicsMode": "forced-swiftshader",
+        "graphicsRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "recorderSha256": "bb43cec99d2bf28d892d01322e92568dcf9bcdd508257b8ecb9aeabbafe30165",
+        "status": "INCOMPLETE",
+        "clips": [],
+        "firstFailure": "AssertionError [ERR_ASSERTION]: No usable recorder output: Recording produced no usable video data Use iPhone Control Center Screen Recording if this browser cannot capture the game canvas.",
+        "inputReadiness": {
+          "before": {
+            "frames": 76,
+            "heading": "N · 000°",
+            "pendingChunks": 0,
+            "time": 9574.899999976158
+          },
+          "ready": {
+            "frames": 80,
+            "heading": "N · 347°",
+            "pendingChunks": 0,
+            "time": 10275.5
+          }
+        },
+        "manualCapture": {
+          "before": {
+            "frames": 80,
+            "heading": "N · 347°",
+            "pendingChunks": 0,
+            "time": 10298.399999976158
+          },
+          "after": {
+            "frames": 118,
+            "heading": "SW · 210°",
+            "pendingChunks": 0,
+            "time": 13637.699999988079
+          }
+        }
+      },
+      {
+        "id": "chunk-diagnostic",
+        "scope": "Failed read-only MediaRecorder event observation on the unchanged game",
+        "sourceHead": "a5ca2713a01f1e99441c4472e446a330d1422fdb",
+        "browser": "159.0.8154.58",
+        "graphicsMode": "forced-swiftshader",
+        "graphicsRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "recorderSha256": "bb43cec99d2bf28d892d01322e92568dcf9bcdd508257b8ecb9aeabbafe30165",
+        "status": "INCOMPLETE",
+        "clips": [],
+        "firstFailure": "AssertionError [ERR_ASSERTION]: No usable recorder output: Recording produced no usable video data Use iPhone Control Center Screen Recording if this browser cannot capture the game canvas.",
+        "inputReadiness": {
+          "before": {
+            "frames": 76,
+            "heading": "N · 000°",
+            "pendingChunks": 0,
+            "time": 8892.700000017881
+          },
+          "ready": {
+            "frames": 80,
+            "heading": "N · 345°",
+            "pendingChunks": 0,
+            "time": 9623.5
+          }
+        },
+        "manualCapture": {
+          "before": {
+            "frames": 80,
+            "heading": "N · 345°",
+            "pendingChunks": 0,
+            "time": 9640
+          },
+          "after": {
+            "frames": 118,
+            "heading": "SW · 208°",
+            "pendingChunks": 0,
+            "time": 12994.90000000596
+          }
+        },
+        "encoderEvents": [
+          {
+            "name": "canvas-capture",
+            "time": 9788,
+            "frames": 82,
+            "width": 596,
+            "height": 369,
+            "fps": 24,
+            "tracks": [
+              {
+                "state": "live",
+                "muted": false,
+                "enabled": true,
+                "settings": {
+                  "aspectRatio": 1.6151761517615175,
+                  "frameRate": 24,
+                  "height": 369,
+                  "resizeMode": "none",
+                  "width": 596
+                }
+              }
+            ]
+          },
+          {
+            "name": "encoder-start-request",
+            "time": 9788.200000017881,
+            "frames": 82,
+            "mime": "video/mp4;codecs=avc1.42E01E",
+            "state": "inactive",
+            "timeslice": 1000,
+            "tracks": [
+              {
+                "state": "live",
+                "muted": false,
+                "enabled": true,
+                "settings": {
+                  "aspectRatio": 1.6151761517615175,
+                  "frameRate": 24,
+                  "height": 369,
+                  "resizeMode": "none",
+                  "width": 596
+                }
+              }
+            ]
+          },
+          {
+            "name": "encoder-stop-request",
+            "time": 13164.700000017881,
+            "frames": 120,
+            "mime": "video/mp4;codecs=avc1.42E01E",
+            "state": "recording",
+            "tracks": [
+              {
+                "state": "live",
+                "muted": false,
+                "enabled": true,
+                "settings": {
+                  "aspectRatio": 1.6151761517615175,
+                  "frameRate": 24,
+                  "height": 369,
+                  "resizeMode": "none",
+                  "width": 596
+                }
+              }
+            ]
+          },
+          {
+            "name": "start",
+            "time": 13222,
+            "frames": 121,
+            "mime": "video/mp4;codecs=avc1.42001e",
+            "state": "inactive",
+            "tracks": [
+              {
+                "state": "live",
+                "muted": false,
+                "enabled": true,
+                "settings": {
+                  "aspectRatio": 1.6151761517615175,
+                  "frameRate": 24,
+                  "height": 369,
+                  "resizeMode": "none",
+                  "width": 596
+                }
+              }
+            ]
+          },
+          {
+            "name": "dataavailable",
+            "time": 13222.300000011921,
+            "frames": 121,
+            "mime": "video/mp4;codecs=avc1.42001e",
+            "state": "inactive",
+            "tracks": [
+              {
+                "state": "live",
+                "muted": false,
+                "enabled": true,
+                "settings": {
+                  "aspectRatio": 1.6151761517615175,
+                  "frameRate": 24,
+                  "height": 369,
+                  "resizeMode": "none",
+                  "width": 596
+                }
+              }
+            ],
+            "size": 0,
+            "type": "video/mp4;codecs=avc1.42001e",
+            "timecode": 0
+          },
+          {
+            "name": "stop",
+            "time": 13223.09999999404,
+            "frames": 121,
+            "mime": "video/mp4;codecs=avc1.42001e",
+            "state": "inactive",
+            "tracks": [
+              {
+                "state": "ended",
+                "muted": false,
+                "enabled": true,
+                "settings": {}
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "note": "The local MP4 encoder emitted its asynchronous start only after a manual stop request, then emitted a zero-byte chunk. The hosted failure emitted a 0.0333-second MP4. The logs establish two different observed outputs."
+}

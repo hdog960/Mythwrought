@@ -1,0 +1,52 @@
+{
+  "schema": "mythwrought.production-qualification-receipt.v1",
+  "kind": "site",
+  "subject": {
+    "canonicalId": "r1:greenhouse:desert:medium:001",
+    "sourceVersion": "c24c7a2ea6acf8a02daf4b4673da7fc83bdfb9654b6847e1e0a4103b118f3ce0",
+    "role": "unmanned-decorative-entry",
+    "placementContractSha256": "bb5aeede700835cc6c0a48eb624ebc119410d0f9ee94642a67ac3535c29eaf95",
+    "prefabDependenciesSha256": "1cb36c3ee36d02c875b503381d5044a6d04b26e2edb002fc171b184586b6e0bc"
+  },
+  "scope": {
+    "site": "civ:surface-v1:-1247:2:3",
+    "seed": -1247,
+    "generator": "mythwrought-world-ascension-v120",
+    "classification": "town",
+    "biome": "desert",
+    "origin": [
+      1776,
+      12,
+      2572
+    ],
+    "turns": 0,
+    "baselineSha256": "6f40db58f14ff178ae7cff9a3e5dbc34601187b814526d2390d42d08ee9d8116",
+    "placementAuthority": "ordinary",
+    "servicePath": "ordinary",
+    "runtimeDependenciesSha256": "df024da2eba7784ec96a265a12e3d37f0ab60a940ee09edba61e4f40b2ce7991",
+    "placementSha256": "eaebe9fe6667f65e8890ad7d75f12d9be01b9d4c1e5f776575989e821327e39c",
+    "pavingSha256": "d4f9d66164ad74ba7b0ca2371b488f583db40794b7159ae7a86d6710dcd280d8"
+  },
+  "evidence": {
+    "bearing": {
+      "artifactSha256": "84b54c68a351146043e9ea90b0c08b55f690e1ffc3733ec1559dd5c427a01704",
+      "assertion": "bearing"
+    },
+    "road": {
+      "artifactSha256": "96db1082aea44ddae48deadce0d49081cc1e5c66f5b6a0cfc115f127af42ee37",
+      "assertion": "road"
+    },
+    "gameplay": {
+      "artifactSha256": "c49095ab46efb1ff7960a5dd8c7e2eb92a58286a45beaaa9a573df63a28e0fc5",
+      "assertion": "gameplay"
+    },
+    "settingsSave": {
+      "artifactSha256": "451755ac580e3b40cd0d5e294c2759a91130c6c186d345ee3407cfc2476ef9c1",
+      "assertion": "settingsSave"
+    },
+    "offlineRecovery": {
+      "artifactSha256": "f509d83cb188269d22c5d1d8786ff3ecd5467424fb46fdda0d8b09ff1a039b7f",
+      "assertion": "offlineRecovery"
+    }
+  }
+}

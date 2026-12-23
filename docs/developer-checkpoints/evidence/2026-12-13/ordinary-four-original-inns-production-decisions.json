@@ -1,0 +1,101 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 105,
+  "newlyAdmitted": 4,
+  "entries": [
+    {
+      "canonicalId": "r1:inn:enchanted-forest:small:005",
+      "sourceVersion": "6e44cebb0a4d36b71cc53f133d5ad61e91fd12f1a5e844ea1b7afa76d8f586b1",
+      "turns": 1,
+      "classes": [
+        "village"
+      ],
+      "role": "staffed paid lodging",
+      "originalWitness": {
+        "file": "qualification/inns-and-taverns-native.json",
+        "digest": "d3eeb41bcd3af7d220c695a424453894a4f5bf2957891e197253bcac6ff6de8a",
+        "snapshot": "f6baf4a37777c76e8088ae7e0ea4b836f8151f80a425d461a96780cbea253ffd"
+      },
+      "guestRooms": 2,
+      "nativeSnapshot": "a9721f728a0dfc456a918476f9ec062a52b772d691925ff41e7e363cadcc1db5",
+      "native": "sha256:ae729e285a1b2fb360bcba52ecf36f3e2ba3b46866d295cce5f87ab28a4ab321#r1:inn:enchanted-forest:small:005",
+      "functional": "sha256:bd47f417a41e2e1fa88adb3187a564bfe2ca39f0462baf115bd29b2d5e8657dc#r1:inn:temperate:medium:004",
+      "source": {
+        "path": "src/building-pool/unified/inns-and-taverns.mjs",
+        "blob": "d9e3323f866a0dcccdcbca880800e534e063f2e9"
+      },
+      "placementContractSha256": "46f8b567cae79e2317b16695d785a87ff87b2b278af53191943960d8f1f24a53"
+    },
+    {
+      "canonicalId": "r1:inn:mountain:medium:002",
+      "sourceVersion": "6dfcb66343b248ae12408dd2af80d329aa80671d61b5556c07dda55a0291effc",
+      "turns": 2,
+      "classes": [
+        "village"
+      ],
+      "role": "staffed paid lodging",
+      "originalWitness": {
+        "file": "qualification/inns-and-taverns-native.json",
+        "digest": "d3eeb41bcd3af7d220c695a424453894a4f5bf2957891e197253bcac6ff6de8a",
+        "snapshot": "551445c9b811609fe574845b34adde120d9bc48bd4c3b104d89b86525b3c8e89"
+      },
+      "guestRooms": 3,
+      "nativeSnapshot": "87093744a870664e7ec2dbef2fe96831b9645728a34d6f3674d94eaec0add20b",
+      "native": "sha256:ae729e285a1b2fb360bcba52ecf36f3e2ba3b46866d295cce5f87ab28a4ab321#r1:inn:mountain:medium:002",
+      "functional": "sha256:bd47f417a41e2e1fa88adb3187a564bfe2ca39f0462baf115bd29b2d5e8657dc#r1:inn:temperate:medium:004",
+      "source": {
+        "path": "src/building-pool/unified/inns-and-taverns.mjs",
+        "blob": "d9e3323f866a0dcccdcbca880800e534e063f2e9"
+      },
+      "placementContractSha256": "8c54b791f251390e234a4e25fc0838eafee11b6d1670ff585824aee21f6fd709"
+    },
+    {
+      "canonicalId": "r1:inn:mountain:medium:004",
+      "sourceVersion": "e299063dcd707ab88eca6b2bf3ef4ff46dd029b450707ca2405b05eb63001c6d",
+      "turns": 0,
+      "classes": [
+        "village"
+      ],
+      "role": "staffed paid lodging",
+      "originalWitness": {
+        "file": "qualification/guesthouses-and-taprooms-native.json",
+        "digest": "5d1cded6e3f356fce497b613ddfffcebcac342c56223b39e7f973368d3842a53",
+        "snapshot": "192b1e35e8ce5e1ccfbdc75e4af61770f111a61b16280e4ff602c25a820763b8"
+      },
+      "guestRooms": 3,
+      "nativeSnapshot": "5d120fa82efb833dfc04fb8a998dc8c69368f84d6cb01037c1fbfb7b65140d92",
+      "native": "sha256:ae729e285a1b2fb360bcba52ecf36f3e2ba3b46866d295cce5f87ab28a4ab321#r1:inn:mountain:medium:004",
+      "functional": "sha256:bd47f417a41e2e1fa88adb3187a564bfe2ca39f0462baf115bd29b2d5e8657dc#r1:inn:temperate:medium:004",
+      "source": {
+        "path": "src/building-pool/unified/guesthouses-and-taprooms.mjs",
+        "blob": "18bbd6bb8906dab61ea1641464084fb4f7ae5ff1"
+      },
+      "placementContractSha256": "feaaf832aaf063adc7d20d430e0a196a43dcd1be204f3c75152719030826e087"
+    },
+    {
+      "canonicalId": "r1:inn:temperate:medium:004",
+      "sourceVersion": "1e3cabfffc651b3b86f1135cba03e8f6555780b1e07c27483589348ed6eca1d8",
+      "turns": 0,
+      "classes": [
+        "village"
+      ],
+      "role": "staffed paid lodging",
+      "originalWitness": {
+        "file": "qualification/inns-and-taverns-native.json",
+        "digest": "d3eeb41bcd3af7d220c695a424453894a4f5bf2957891e197253bcac6ff6de8a",
+        "snapshot": "38bc094a27d82d4d05fad0eab49a4b30d3c3f8825cc053a6daab2357a7984cb4"
+      },
+      "guestRooms": 3,
+      "nativeSnapshot": "f762e6c16039640399ba8e5c7269056fa62674c1c468b92e3db48a803f20e7e8",
+      "native": "sha256:ae729e285a1b2fb360bcba52ecf36f3e2ba3b46866d295cce5f87ab28a4ab321#r1:inn:temperate:medium:004",
+      "functional": "sha256:bd47f417a41e2e1fa88adb3187a564bfe2ca39f0462baf115bd29b2d5e8657dc#r1:inn:temperate:medium:004",
+      "source": {
+        "path": "src/building-pool/unified/inns-and-taverns.mjs",
+        "blob": "d9e3323f866a0dcccdcbca880800e534e063f2e9"
+      },
+      "placementContractSha256": "c36a8ad4905652f4f455367840c2ff75a864cd74f4a4e15848f15385394078af"
+    }
+  ]
+}

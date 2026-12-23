@@ -1,0 +1,162 @@
+{
+  "baseline": "fee316dc8f782ae21d98966110fda76b1f7af64f",
+  "candidate": "20261214-v1038",
+  "kind": "Native desktop process measurements with synthetic canonical-source histories under concurrent installed tests",
+  "command": "node --expose-gc perf/duplicative-rpg.mjs 10000 canonical",
+  "sequence": [
+    {
+      "run": "v1036-baseline-1",
+      "measurements": {
+        "scenario": "canonical",
+        "n": 10000,
+        "events": 670000,
+        "actions": 60000,
+        "encodedBytes": 22722500,
+        "hydrateMs": 8871.52,
+        "hydrateCpuMs": 3405.649,
+        "heapAfterHydrateMiB": 42.48,
+        "peakRssMiB": 296.31,
+        "activeAtStart": 10000,
+        "slices": 700,
+        "replayWallMs": 7107.79,
+        "replayCpuMs": 2561.409,
+        "totalDrawBatches": 13790,
+        "replayMs": {
+          "p50": 2.461,
+          "p95": 24.837,
+          "max": 54.722
+        },
+        "collectMs": {
+          "p50": 1.875,
+          "p95": 16.484,
+          "max": 42.497
+        },
+        "combinedSliceMs": {
+          "p50": 7.05,
+          "p95": 31.259,
+          "max": 76.233
+        },
+        "incrementalSnapshotMs": 0.18,
+        "terrainCacheBytes": 99004,
+        "materializedColumns": 106,
+        "result": "PASS"
+      }
+    },
+    {
+      "run": "candidate-1",
+      "measurements": {
+        "scenario": "canonical",
+        "n": 10000,
+        "events": 670000,
+        "actions": 60000,
+        "encodedBytes": 22722500,
+        "hydrateMs": 6194.91,
+        "hydrateCpuMs": 2415.403,
+        "heapAfterHydrateMiB": 42.67,
+        "peakRssMiB": 294.05,
+        "activeAtStart": 10000,
+        "slices": 700,
+        "replayWallMs": 7683.86,
+        "replayCpuMs": 2473.928,
+        "totalDrawBatches": 13790,
+        "replayMs": {
+          "p50": 2.251,
+          "p95": 26.86,
+          "max": 80.036
+        },
+        "collectMs": {
+          "p50": 1.28,
+          "p95": 18.493,
+          "max": 41.794
+        },
+        "combinedSliceMs": {
+          "p50": 6.788,
+          "p95": 35.472,
+          "max": 84.016
+        },
+        "incrementalSnapshotMs": 0.26,
+        "terrainCacheBytes": 99004,
+        "materializedColumns": 106,
+        "result": "PASS"
+      }
+    },
+    {
+      "run": "candidate-2",
+      "measurements": {
+        "scenario": "canonical",
+        "n": 10000,
+        "events": 670000,
+        "actions": 60000,
+        "encodedBytes": 22722500,
+        "hydrateMs": 4789.29,
+        "hydrateCpuMs": 2161.136,
+        "heapAfterHydrateMiB": 42.47,
+        "peakRssMiB": 288.52,
+        "activeAtStart": 10000,
+        "slices": 700,
+        "replayWallMs": 8049.17,
+        "replayCpuMs": 1937.176,
+        "totalDrawBatches": 13790,
+        "replayMs": {
+          "p50": 1.565,
+          "p95": 32.694,
+          "max": 65.34
+        },
+        "collectMs": {
+          "p50": 0.812,
+          "p95": 17.599,
+          "max": 39.411
+        },
+        "combinedSliceMs": {
+          "p50": 7.418,
+          "p95": 37.903,
+          "max": 76.913
+        },
+        "incrementalSnapshotMs": 0.25,
+        "terrainCacheBytes": 99004,
+        "materializedColumns": 106,
+        "result": "PASS"
+      }
+    },
+    {
+      "run": "v1036-baseline-2",
+      "measurements": {
+        "scenario": "canonical",
+        "n": 10000,
+        "events": 670000,
+        "actions": 60000,
+        "encodedBytes": 22722500,
+        "hydrateMs": 8628.16,
+        "hydrateCpuMs": 2550.419,
+        "heapAfterHydrateMiB": 42.42,
+        "peakRssMiB": 294.99,
+        "activeAtStart": 10000,
+        "slices": 700,
+        "replayWallMs": 12529.52,
+        "replayCpuMs": 3101.004,
+        "totalDrawBatches": 13790,
+        "replayMs": {
+          "p50": 5.546,
+          "p95": 30.304,
+          "max": 53.888
+        },
+        "collectMs": {
+          "p50": 6.634,
+          "p95": 32.596,
+          "max": 82.713
+        },
+        "combinedSliceMs": {
+          "p50": 14.959,
+          "p95": 42.623,
+          "max": 83.511
+        },
+        "incrementalSnapshotMs": 0.21,
+        "terrainCacheBytes": 99004,
+        "materializedColumns": 106,
+        "result": "PASS"
+      }
+    }
+  ],
+  "installedSourceManifestSha256": "413357a5221277dc3fd7e252edf73fd363a71d9d14eab4fc46a8a5e146b098ba",
+  "installedSourceManifestFileCount": 1390
+}

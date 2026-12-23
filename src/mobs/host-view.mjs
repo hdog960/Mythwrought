@@ -5,16 +5,16 @@ const biomes=new Set(['meadow','forest','wetland','alpine','desert','snow','cave
 const objectKinds=new Set(['door','switch','climb-surface']);
 const phases=new Set(['dawn','day','dusk','night']);
 
-export function createMobHostView(world,{resident,revision,biomeAt,skyAt,caveAt,objectsAt,overlayRayHit}={}) {
+export function createMobHostView(world,{resident,revision,biomeAt,skyAt,caveAt,objectsAt,overlayRayHit,sectionAt=sectionForY}={}) {
   // The environment query is invoked only after construction, so it can
   // recheck its own authoritative residency after all supplier callbacks.
   let query;
   query=createWorldQuery(world,{
-    resident,revision,overlayRayHit,
+    resident,revision,overlayRayHit,sectionAt,
     observe(point) {
       const originalPoint=Object.freeze([...point]);
       const originalRevision=typeof revision==='function'?revision():undefined;
-      const section=sectionForY(Math.floor(point[1]));
+      const section=sectionAt(Math.floor(point[1]));
       const biome=biomeAt?.(point);
       const cave=caveAt?.(point);
       const sky=skyAt?.(point);

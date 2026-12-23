@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 import {readFile,writeFile} from 'node:fs/promises';
-import {resolve} from 'node:path';
+import {resolve,posix} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
 const stagedPaths=[
@@ -9,18 +9,73 @@ const stagedPaths=[
 ];
 
 const importMapMarker=/<script type="importmap" id="releaseModulePins">[\s\S]*?<\/script>/;
+const productionDirectory='./assets/civilization/ordinary-desert-production/';
+const productionPins=productionDirectory+'catalog-pins.mjs';
+
+async function includeProductionGeometry(root,worker,paths,updatePins){
+  if(!paths.includes(productionPins))return paths;
+  const source=await readFile(resolve(root,productionPins),'utf8');
+  const declaration=/^export const pins = (\{[\s\S]*\});\s*$/.exec(source);
+  if(!declaration)throw new Error('Invalid ordinary production catalog pins');
+  const {geometry}=JSON.parse(declaration[1]);
+  const required=Object.entries(geometry).map(([version,producer])=>{
+    if(!/^[a-f0-9]{64}$/.test(version)||!/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(producer))
+      throw new Error('Invalid ordinary production geometry path');
+    return './assets/civilization/'+producer+'/'+version+'.json.gz';
+  });
+  const absent=required.filter(path=>!paths.includes(path)).sort();
+  if(!absent.length)return paths;
+  if(!updatePins)throw new Error('Missing ordinary production geometry from the offline shell: '+absent.join(', '));
+  const anchor='  '+JSON.stringify(productionPins)+',';
+  if(!worker.includes(anchor))throw new Error('Missing ordinary production asset insertion point');
+  const patched=worker.replace(anchor,()=>[anchor,...absent.map(path=>'  '+JSON.stringify(path)+',')].join('\n'));
+  const index=paths.indexOf(productionPins)+1;
+  await Promise.all(absent.map(path=>readFile(resolve(root,path))));
+  await writeFile(resolve(root,'sw-m5.js'),patched);
+  return [...paths.slice(0,index),...absent,...paths.slice(index)];
+}
+
+// Detect new runtime module edges that would otherwise make the game boot
+// online and hang on a cold install. Includes literal dynamic imports and
+// re-exports. Staging-only assets are listed separately but part of the seal.
+// Conservatively reject any unresolved literal relative source, never cache
+// it implicitly or silently rely on a network request after installation.
+export async function assertOfflineModuleClosure(root,paths){
+  const known=new Set(paths),missing=new Map();
+  const pattern=/\b(?:import\s+(?:[^;]*?\sfrom\s*)?|export\s+(?:[^;]*?\sfrom\s*)?|import\s*\(\s*)['"]((?:\.\.?\/)[^'"]+\.mjs)['"]/g;
+  await Promise.all(paths.filter(path=>path.startsWith('./src/')&&path.endsWith('.mjs')).map(async asset=>{
+    const bytes=await readFile(resolve(root,asset),'utf8');
+    for(const match of bytes.matchAll(pattern)){
+      const imported='./'+posix.normalize(posix.join(posix.dirname(asset),match[1]));
+      if(!known.has(imported)){
+        const refs=missing.get(imported)??new Set();refs.add(asset);missing.set(imported,refs);
+      }
+    }
+  }));
+  if(missing.size)throw Error('Missing offline runtime module(s): '+[...missing].sort(([a],[b])=>a.localeCompare(b)).map(([path,refs])=>path+' from '+[...refs].sort().join(', ')).join('; '));
+}
 export async function buildStageCacheManifest(root,{updatePins=false}={}) {
+  if(updatePins){
+    const decision=await readFile(resolve(root,productionDirectory,'decision.json'),'utf8').catch(e=>{if(e.code==='ENOENT')return null;throw e;});
+    if(decision&&JSON.parse(decision).entries?.some(x=>x.productionReceivingParity)){
+      const {verifyStagedProductionReceivingDecision}=await import(pathToFileURL(resolve(root,'tools/civilization/passive-production-receiving-parity.mjs')));
+      await verifyStagedProductionReceivingDecision(root);
+    }
+  }
   const worker=await readFile(resolve(root,'sw-m5.js'),'utf8');
   const stage=await readFile(resolve(root,'sw-nonblock-stage.js'),'utf8');
   const version=stage.match(/const STAGE_VERSION='(\d{8}-v\d+)'/)?.[1];
   const common=worker.match(/const SOURCE_ASSETS=\[([\s\S]*?)\];/)?.[1];
   const release=worker.match(/const ASSET_RELEASE='([^']+)'/)?.[1];
-  if(!version||!common||!release||!stage.includes("const SITE_RELEASE='"+release+"'"))
+  if(!version||!common||!release||!stage.includes("const SITE_RELEASE='"+release+"'")||
+      !worker.includes("const CACHE_NAME=CACHE_PREFIX+'"+release+"';"))
     throw new Error('Stage shell declarations missing or mismatched');
-  const publicPaths=[...common.matchAll(/^\s*"([.]\/[^"]*)",?$/gm)].map(m=>m[1]);
+  const listed=[...common.matchAll(/^\s*"([.]\/[^"]*)",?$/gm)].map(m=>m[1]);
+  const publicPaths=await includeProductionGeometry(root,worker,listed,updatePins);
   const paths=[...publicPaths,...stagedPaths];
   if(!paths.length||new Set(paths).size!==paths.length||paths.some(path=>
       path.includes('..')||/[?#]/.test(path)))throw new Error('Stage shell paths invalid');
+  await assertOfflineModuleClosure(root,paths);
   const indexPath=resolve(root,'index.html');
   const index=await readFile(indexPath,'utf8');
   const imports=Object.fromEntries(paths.filter(path=>path.endsWith('.mjs'))
@@ -45,6 +100,25 @@ export async function buildStageCacheManifest(root,{updatePins=false}={}) {
     pinnedIndex=pinnedIndex.replace(pattern,()=>expected);
   }
   if(pinnedIndex!==index)await writeFile(indexPath,pinnedIndex);
+  const updaterPath=resolve(root,'src/app-update.mjs');
+  const updater=await readFile(updaterPath,'utf8');
+  const releasePattern=/^export const GAME_RELEASE='[^']+';$/m;
+  const declaration=updater.match(releasePattern)?.[0];
+  const pinnedDeclaration="export const GAME_RELEASE='"+release+"';";
+  if(!declaration)throw new Error('Missing game updater release');
+  if(declaration!==pinnedDeclaration){
+    if(!updatePins)throw new Error('Stale game updater release');
+    await writeFile(updaterPath,updater.replace(releasePattern,()=>pinnedDeclaration));
+  }
+  const recoveryPath=resolve(root,'recover.html');
+  const recovery=await readFile(recoveryPath,'utf8');
+  const recoveryPin=/data-mw-release="[^"]+"/;
+  const expectedRecovery='data-mw-release="'+release+'"';
+  if(!recoveryPin.test(recovery))throw new Error('Missing recovery release');
+  if(recovery.match(recoveryPin)[0]!==expectedRecovery){
+    if(!updatePins)throw new Error('Stale recovery release');
+    await writeFile(recoveryPath,recovery.replace(recoveryPin,()=>expectedRecovery));
+  }
   const assets=await Promise.all(paths.map(async path=>{
     const bytes=await readFile(resolve(root,path==='./'?'index.html':path));
     return [path,createHash('sha256').update(bytes).digest('hex')];

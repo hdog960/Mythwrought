@@ -1,0 +1,121 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v114-lockwater-courts-encounters",
+  "layout": "lockwater-courts",
+  "fought": [
+    {
+      "id": "frontier-astral-orbit-bell",
+      "warning": {
+        "id": "veilreach:celestial-frontier-lockwater-courts-v1:27206/encounter:frontier-astral-orbit-bell:boss",
+        "encounter": "frontier-astral-orbit-bell",
+        "health": 38,
+        "state": "idle",
+        "ability": "arcane-orbit",
+        "mode": "warning",
+        "cells": 8,
+        "lastStrike": null
+      },
+      "walk": {
+        "x": 663.5,
+        "z": 635.4190616074416,
+        "feet": 148.00160174299998,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "strike": {
+        "ability": "arcane-orbit",
+        "hit": false,
+        "cells": 8,
+        "body": [
+          663.5,
+          148.00160174299998,
+          635.4937447639969
+        ]
+      },
+      "attacks": [
+        30,
+        22,
+        14,
+        6,
+        0
+      ],
+      "receipt": {
+        "revision": 1,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "frontier-encounter-defeated",
+          "sourceRevision": "celestial-frontier-lockwater-courts-v1",
+          "attemptId": "frontier-astral-orbit-bell",
+          "expectedRevision": 0,
+          "evidence": "{\"encounter\":\"frontier-astral-orbit-bell\",\"actorId\":\"veilreach:celestial-frontier-lockwater-courts-v1:27206/encounter:frontier-astral-orbit-bell:boss\",\"point\":[665,148,633],\"artifact\":\"veilreach:artifact:orbit-bell-inner-clapper\",\"sourceVersion\":\"celestial-frontier-lockwater-courts-v1\"}"
+        },
+        "claim": "frontier-astral-orbit-bell",
+        "outcome": "{\"encounter\":\"frontier-astral-orbit-bell\",\"actorId\":\"veilreach:celestial-frontier-lockwater-courts-v1:27206/encounter:frontier-astral-orbit-bell:boss\",\"point\":[665,148,633],\"artifact\":\"veilreach:artifact:orbit-bell-inner-clapper\",\"sourceVersion\":\"celestial-frontier-lockwater-courts-v1\"}"
+      }
+    },
+    {
+      "id": "frontier-lockwater-sill-slipper",
+      "warning": {
+        "id": "veilreach:celestial-frontier-lockwater-courts-v1:27206/encounter:frontier-lockwater-sill-slipper:boss",
+        "encounter": "frontier-lockwater-sill-slipper",
+        "health": 38,
+        "state": "idle",
+        "ability": "low-pounce",
+        "mode": "warning",
+        "cells": 2,
+        "lastStrike": null
+      },
+      "walk": {
+        "x": 603.5,
+        "z": 635.4109025915234,
+        "feet": 140.00160174299998,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "strike": {
+        "ability": "low-pounce",
+        "hit": false,
+        "cells": 2,
+        "body": [
+          603.5,
+          140.00160174299998,
+          635.5576106848187
+        ]
+      },
+      "attacks": [
+        30,
+        22,
+        14,
+        6,
+        0
+      ],
+      "receipt": {
+        "revision": 2,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "frontier-encounter-defeated",
+          "sourceRevision": "celestial-frontier-lockwater-courts-v1",
+          "attemptId": "frontier-lockwater-sill-slipper",
+          "expectedRevision": 1,
+          "evidence": "{\"encounter\":\"frontier-lockwater-sill-slipper\",\"actorId\":\"veilreach:celestial-frontier-lockwater-courts-v1:27206/encounter:frontier-lockwater-sill-slipper:boss\",\"point\":[605,140,633],\"artifact\":\"veilreach:artifact:sill-slipper-shell-runner\",\"sourceVersion\":\"celestial-frontier-lockwater-courts-v1\"}"
+        },
+        "claim": "frontier-lockwater-sill-slipper",
+        "outcome": "{\"encounter\":\"frontier-lockwater-sill-slipper\",\"actorId\":\"veilreach:celestial-frontier-lockwater-courts-v1:27206/encounter:frontier-lockwater-sill-slipper:boss\",\"point\":[605,140,633],\"artifact\":\"veilreach:artifact:sill-slipper-shell-runner\",\"sourceVersion\":\"celestial-frontier-lockwater-courts-v1\"}"
+      }
+    }
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-arenas-rc3",
+  "pass": true,
+  "noRespawn": true,
+  "award": null,
+  "exactOfflineRecovery": true,
+  "digest": [
+    "197c94b12934f437696ce6d2915b1e81ab3f8d1ec014238fb3513fa255d41c91"
+  ]
+}

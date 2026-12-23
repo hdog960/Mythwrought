@@ -1,0 +1,71 @@
+{
+  "wrote": {
+    "newlyAdmitted": 1,
+    "qualifiedVersions": 230,
+    "geometryReads": 1,
+    "decisionSha256": "4145f1d3a156e6a9f708789f490d16dfe7c33b7f9c81a08aad39e82dfd0d2d1d"
+  },
+  "originalReviewIndex": "bd99de46b2e037d1a3cb2bcdc658e45b904ea5fb620bb629cf39f1ca0aba1b5d",
+  "sites": [
+    {
+      "file": "site1.unsigned.json",
+      "sha256": "234f7f3d5fe83c686c6f5e4d59a96cc1e239d7bc117337300e9cb4d49c6d3025",
+      "name": "Hazelhollow",
+      "pair": "9586115759d2ad6bde4409b6bde5df8446807d212e882057fe24d08266ac7e3c",
+      "seal": "78fdc7d2fb419b35a094eff9098c9e3f94526f6ddde0b8e81f0235072b67afd7",
+      "report": "315fb0ba3058c4be0389364548a6b3f388171b9401437fee6800ca6b741e5fcb",
+      "readback": "f034070fb837270e8a60ea9adb02fb0ad3035e9968b188d92a068ae6ce718da3",
+      "launch": "acc4bda9b6034ac7dfce1266143aba9f86dcbfc2d4d72be27279aeb560498460"
+    },
+    {
+      "file": "site2.unsigned.json",
+      "sha256": "5c32c3a26cf1e429fad59c37329d58d23584b49b282a96c8de1be8a243809173",
+      "name": "Oakwick",
+      "pair": "06ab198ca0c214f9b7bd74337f16753df898e426e1d2a470fa4cee7d9a00e506",
+      "seal": "bbea3b896dacc8407bb38b2ce54c9cfd4f462028fac16a2d4d203bd5a6fba379",
+      "report": "455adfff62e78d2d40e123cde51b3d2dcd0b40992a202076887ef2efeba93464",
+      "readback": "b59466815f4996e3da299d7d00216f190e629693904b5fc3dbd1fdbbcd5f7b8c",
+      "historicalOnly": true
+    }
+  ],
+  "scopes": [
+    {
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120",
+      "site": "civ:surface-v1:1417612859:-1:-3",
+      "biome": "temperate",
+      "classification": "village",
+      "origin": [
+        -441,
+        11,
+        -2020
+      ],
+      "turns": 2,
+      "placementAuthority": "ordinary",
+      "servicePath": "ordinary",
+      "placementSha256": "e764de8ec65e88a8f3970edec15836c3525d094a7532c70c42a57ccfdcb9481c",
+      "pavingSha256": "f76f466a9d974bd96a40a24bdca9686561b801597241ddcbaf2eeb02bdc73dba",
+      "baselineSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+      "runtimeDependenciesSha256": "78fdc7d2fb419b35a094eff9098c9e3f94526f6ddde0b8e81f0235072b67afd7"
+    },
+    {
+      "seed": 1518278573,
+      "generator": "mythwrought-world-ascension-v120",
+      "site": "civ:surface-v1:1518278573:-5:3",
+      "biome": "temperate",
+      "classification": "village",
+      "origin": [
+        -3399,
+        8,
+        2424
+      ],
+      "turns": 2,
+      "placementAuthority": "ordinary",
+      "servicePath": "unverified",
+      "placementSha256": "00f4d2261ecc06924cea54425e85621e4366490fc725f54c7b70db47c28d91a4",
+      "pavingSha256": "6927ee80ea3b79796d1200b10cd9716a4bfadd3455fb409e2739d5bae4dcb5c5",
+      "baselineSha256": "110bf8cdac4b118a2a842aef81f8f6bda10c10522e098721763b9d8097754c09",
+      "runtimeDependenciesSha256": "bbea3b896dacc8407bb38b2ce54c9cfd4f462028fac16a2d4d203bd5a6fba379"
+    }
+  ]
+}

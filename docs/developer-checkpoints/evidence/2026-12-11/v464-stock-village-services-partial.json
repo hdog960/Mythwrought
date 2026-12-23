@@ -1,0 +1,95 @@
+{
+  "release": "20261211-v47-village-services-rc1",
+  "implementation": "d7dab2a91f9265537e71861b7464454d329e9c98",
+  "snapshotSourceEquivalent": "e6a6bb1cff3232f82d3ba96d8d4ccfeea0a478a6",
+  "phasesReached": [
+    "open a historical save with all four signed seeds occupied",
+    "create one unused random Alpha world through stock New World",
+    "cold-open the random world offline",
+    "walk into the mounted generated dungeon connector offline",
+    "follow the original temple approach and observe the serving attendant",
+    "observe the grounded butcher and save both generated workdays",
+    "restore both generated village workdays from the offline slot"
+  ],
+  "verifiedBeforeTimeout": {
+    "nativeNewWorld": true,
+    "installedOfflineWorldAndVillageReceipts": true,
+    "nativeDungeonConnectorWalk": true,
+    "groundedSunshaleAndCourtMarker": true,
+    "groundedRedwashAndOriginalCounter": true,
+    "stockSaveSucceeded": true,
+    "redwashExactServingPositionRestored": true
+  },
+  "waitingFor": "The grounded Sunshale attendant at its serving pose with restored=true",
+  "timeoutMs": 360000,
+  "diagnostic": {
+    "phase": "restore both generated village workdays from the offline slot",
+    "state": {
+      "notice": "",
+      "profile": {
+        "kind": "mythwrought-generation-profile",
+        "version": 1,
+        "generator": "mythwrought-world-ascension-v47",
+        "seed": 27051
+      },
+      "status": "Move, look, mine and place · ☰ for help",
+      "journal": "Trade at Saffroncup",
+      "dungeon": {
+        "id": "fd:v1:27051:0:0",
+        "graph": "fd1:45e73d4cd889a3fc",
+        "entrance": [
+          435,
+          -136,
+          139
+        ],
+        "hub": [
+          465,
+          -136,
+          139
+        ],
+        "socket": [
+          424,
+          -136,
+          139
+        ],
+        "theme": "forbidden-archives",
+        "architecture": 6,
+        "closedGates": 15
+      },
+      "mobWriter": "active",
+      "discovery": [],
+      "dungeonRevision": 0,
+      "pose": {
+        "x": -1169.5,
+        "z": 1792.5,
+        "feet": 15.000996249999998,
+        "yaw": 1.5707963267948966,
+        "seed": 27051,
+        "creative": false,
+        "onGround": true
+      },
+      "loadedChunks": "25",
+      "upperGpuBytes": "192240",
+      "targetBlock": "-1167,14,1792"
+    },
+    "startupTimings": [
+      {
+        "phase": "create one unused random Alpha world through stock New World",
+        "seed": 27051,
+        "elapsedMs": 69972
+      },
+      {
+        "phase": "cold-open the random world offline",
+        "seed": 27051,
+        "elapsedMs": 18088
+      },
+      {
+        "phase": "restore both generated village workdays from the offline slot",
+        "seed": 27051,
+        "elapsedMs": 18028
+      }
+    ],
+    "errors": []
+  },
+  "followup": "Save each worker while it is resident, then compare both stored workday records and their reopened serving positions. The failed replay saved once at Redwash and did not inspect the persisted Sunshale record."
+}

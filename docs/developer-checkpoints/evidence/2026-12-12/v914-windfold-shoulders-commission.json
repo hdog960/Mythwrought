@@ -1,0 +1,1707 @@
+{
+  "schema": 1,
+  "version": "v914",
+  "release": "20261212-windfold-shoulders-commission-rc1",
+  "original": {
+    "author": "433491938147a485115b0674dbfcc90d76ed3a61",
+    "blob": "4d91e90045cb59ba61db5d1de72a94da54298945",
+    "path": "src/veilreach-expansion/frontier-commissions.mjs",
+    "terminalHead": "bd89a261478e4cba4106f0cbce967bd8e53ef03f",
+    "exactWindfoldAndExistingHalflightDefinitions": true
+  },
+  "scope": "Seed 27206 original v85 Windfold Chain. Stock controls traverse both grades in one trip from a single staged original verge. No qualification of the journey to the verge, other editions, physical iPhone or release.",
+  "browser": "Chrome 159.0.8154.58, Playwright 1.58.2, isolated installed Chromium contexts and preview origins",
+  "historicalNative": {
+    "file": "v794-frontier-native-span-survey.json",
+    "scope": "Same original directional endpoints and both native grade directions. This report supplies fixture endpoints. The installed qualification was rerun under v914."
+  },
+  "checks": [
+    "node --test tests/veilreach-expansion-frontier-achievements.test.mjs tests/veilreach-expansion-frontier-events.test.mjs",
+    "node scripts/ci/build-stage-cache-manifest.mjs --check",
+    "Frozen original definition match and producer seed, edition, source and layout refusal"
+  ],
+  "definition": {
+    "id": "discovery:quest:frontier-commission-windfold-shoulders",
+    "version": 1,
+    "repeatable": false,
+    "category": "discovery",
+    "scope": "windfold-chain",
+    "name": "Across the Two Shoulders",
+    "description": "Follow the two different grades of the Windfold line.",
+    "prerequisites": [],
+    "stages": [
+      [
+        {
+          "kind": "frontier-site-visited",
+          "sourceRef": "veilreach:island:windfold-verge",
+          "description": "Stand on the landing verge.",
+          "target": 1,
+          "optional": false,
+          "id": "discovery:objective:commission-windfold-shoulders-1-1"
+        }
+      ],
+      [
+        {
+          "kind": "frontier-route-segment-completed",
+          "sourceRef": "windfold-verge:paired-spurs",
+          "description": "Walk the first ascent from the verge.",
+          "target": 1,
+          "optional": false,
+          "id": "discovery:objective:commission-windfold-shoulders-2-1"
+        }
+      ],
+      [
+        {
+          "kind": "frontier-route-segment-completed",
+          "sourceRef": "paired-spurs:windfold-headland",
+          "description": "Follow the exposed declining span to the headland.",
+          "target": 1,
+          "optional": false,
+          "id": "discovery:objective:commission-windfold-shoulders-3-1"
+        }
+      ]
+    ]
+  },
+  "installed": {
+    "sha256": "eb2828adbb3c95c40e2b32c52e8fa8da30e4fcd972590bd849b7964d975f839d",
+    "result": {
+      "seed": 27206,
+      "layout": "windfold-chain",
+      "generator": "mythwrought-world-ascension-v85-windfold-chain",
+      "errors": [],
+      "groundedEndpointStaging": true,
+      "witnesses": [
+        {
+          "source": "windfold-verge:paired-spurs",
+          "kind": "frontier-route-segment-completed",
+          "revision": 1,
+          "start": {
+            "x": 506,
+            "z": 516,
+            "feet": 142
+          },
+          "end": {
+            "x": 525,
+            "z": 516,
+            "feet": 147
+          }
+        },
+        {
+          "source": "paired-spurs:windfold-headland",
+          "kind": "frontier-route-segment-completed",
+          "revision": 2,
+          "start": {
+            "x": 555,
+            "z": 516,
+            "feet": 147
+          },
+          "end": {
+            "x": 577,
+            "z": 516,
+            "feet": 142
+          }
+        }
+      ],
+      "build": "20261212-windfold-shoulders-commission-rc1",
+      "shortcutRejected": true,
+      "stage": "complete",
+      "commission": {
+        "quest": "discovery:quest:frontier-commission-windfold-shoulders",
+        "stagedFirstApproach": [
+          496.5,
+          142,
+          516.5
+        ],
+        "shortcutAndPriorAwardRefused": true,
+        "activeRecoveredOffline": true,
+        "continuous": true,
+        "receipts": [
+          {
+            "revision": 1,
+            "request": {
+              "actorId": "player:veilreach",
+              "source": "adventure:quest:accept",
+              "attemptId": "discovery:quest:frontier-commission-windfold-shoulders",
+              "sourceRevision": "celestial-frontier-windfold-chain-v1",
+              "expectedRevision": 0,
+              "evidence": "{\"quest\":\"discovery:quest:frontier-commission-windfold-shoulders\",\"proof\":{\"quest\":\"discovery:quest:frontier-commission-windfold-shoulders\"}}"
+            },
+            "claim": "discovery:quest:frontier-commission-windfold-shoulders",
+            "outcome": "{\"quest\":\"discovery:quest:frontier-commission-windfold-shoulders\",\"proof\":{\"quest\":\"discovery:quest:frontier-commission-windfold-shoulders\"}}"
+          },
+          {
+            "revision": 2,
+            "request": {
+              "actorId": "player:veilreach",
+              "source": "frontier-site-visited",
+              "attemptId": "discovery:objective:commission-windfold-shoulders-1-1",
+              "sourceRevision": "celestial-frontier-windfold-chain-v1",
+              "expectedRevision": 1,
+              "evidence": "{\"quest\":\"discovery:quest:frontier-commission-windfold-shoulders\",\"proof\":{\"id\":\"veilreach:island:windfold-verge\",\"point\":[496,142,516]}}"
+            },
+            "claim": "discovery:objective:commission-windfold-shoulders-1-1",
+            "outcome": "{\"quest\":\"discovery:quest:frontier-commission-windfold-shoulders\",\"proof\":{\"id\":\"veilreach:island:windfold-verge\",\"point\":[496,142,516]}}"
+          },
+          {
+            "revision": 3,
+            "request": {
+              "actorId": "player:veilreach",
+              "source": "frontier-route-segment-completed",
+              "attemptId": "discovery:objective:commission-windfold-shoulders-2-1",
+              "sourceRevision": "celestial-frontier-windfold-chain-v1",
+              "expectedRevision": 2,
+              "evidence": "{\"quest\":\"discovery:quest:frontier-commission-windfold-shoulders\",\"proof\":{\"source\":\"windfold-verge:paired-spurs\",\"kind\":\"frontier-route-segment-completed\",\"from\":[506,516],\"to\":[525,516]}}"
+            },
+            "claim": "discovery:objective:commission-windfold-shoulders-2-1",
+            "outcome": "{\"quest\":\"discovery:quest:frontier-commission-windfold-shoulders\",\"proof\":{\"source\":\"windfold-verge:paired-spurs\",\"kind\":\"frontier-route-segment-completed\",\"from\":[506,516],\"to\":[525,516]}}"
+          },
+          {
+            "revision": 4,
+            "request": {
+              "actorId": "player:veilreach",
+              "source": "frontier-route-segment-completed",
+              "attemptId": "discovery:objective:commission-windfold-shoulders-3-1",
+              "sourceRevision": "celestial-frontier-windfold-chain-v1",
+              "expectedRevision": 3,
+              "evidence": "{\"quest\":\"discovery:quest:frontier-commission-windfold-shoulders\",\"proof\":{\"source\":\"paired-spurs:windfold-headland\",\"kind\":\"frontier-route-segment-completed\",\"from\":[555,516],\"to\":[577,516]}}"
+            },
+            "claim": "discovery:objective:commission-windfold-shoulders-3-1",
+            "outcome": "{\"quest\":\"discovery:quest:frontier-commission-windfold-shoulders\",\"proof\":{\"source\":\"paired-spurs:windfold-headland\",\"kind\":\"frontier-route-segment-completed\",\"from\":[555,516],\"to\":[577,516]}}"
+          },
+          {
+            "revision": 5,
+            "request": {
+              "actorId": "player:veilreach",
+              "source": "adventure:quest:complete",
+              "attemptId": "discovery:quest:frontier-commission-windfold-shoulders:complete",
+              "sourceRevision": "celestial-frontier-windfold-chain-v1",
+              "expectedRevision": 4,
+              "evidence": "{\"quest\":\"discovery:quest:frontier-commission-windfold-shoulders\",\"proof\":{\"questId\":\"discovery:quest:frontier-commission-windfold-shoulders\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v85-windfold-chain\",\"generation\":\"adventure:frontier-commission-windfold-shoulders\",\"actorId\":\"player:veilreach\"},\"objectiveCounts\":{\"discovery:objective:commission-windfold-shoulders-1-1\":1,\"discovery:objective:commission-windfold-shoulders-2-1\":1,\"discovery:objective:commission-windfold-shoulders-3-1\":1}}}"
+            },
+            "claim": "discovery:quest:frontier-commission-windfold-shoulders:complete",
+            "outcome": "{\"quest\":\"discovery:quest:frontier-commission-windfold-shoulders\",\"proof\":{\"questId\":\"discovery:quest:frontier-commission-windfold-shoulders\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v85-windfold-chain\",\"generation\":\"adventure:frontier-commission-windfold-shoulders\",\"actorId\":\"player:veilreach\"},\"objectiveCounts\":{\"discovery:objective:commission-windfold-shoulders-1-1\":1,\"discovery:objective:commission-windfold-shoulders-2-1\":1,\"discovery:objective:commission-windfold-shoulders-3-1\":1}}}"
+          }
+        ],
+        "state": "{\"discovery:quest:frontier-commission-windfold-shoulders\":{\"version\":1,\"questId\":\"discovery:quest:frontier-commission-windfold-shoulders\",\"definitionVersion\":1,\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v85-windfold-chain\",\"generation\":\"adventure:frontier-commission-windfold-shoulders\",\"actorId\":\"player:veilreach\"},\"attempt\":1,\"status\":\"completed\",\"stage\":2,\"counts\":{\"discovery:objective:commission-windfold-shoulders-1-1\":1,\"discovery:objective:commission-windfold-shoulders-2-1\":1,\"discovery:objective:commission-windfold-shoulders-3-1\":1},\"lastRevision\":4,\"seen\":[\"discovery:objective:commission-windfold-shoulders-1-1\",\"discovery:objective:commission-windfold-shoulders-2-1\",\"discovery:objective:commission-windfold-shoulders-3-1\"],\"completionClaim\":\"discovery:quest:frontier-commission-windfold-shoulders:complete\"}}",
+        "exactCompletedRecovery": true,
+        "priorAwardBytesPreserved": true
+      },
+      "pass": true,
+      "badge": "veilreach:achievement:two-shoulders",
+      "exactOfflineRecovery": true,
+      "priorSavePreserved": true
+    }
+  },
+  "installedRegressions": {
+    "halflight": {
+      "sha256": "a4c496a9cbdb1f429856156eda01ce0408ecf8b6a1606565c441dce47ea71743",
+      "result": {
+        "seed": 27206,
+        "layout": "lantern-confluence",
+        "generator": "mythwrought-world-ascension-v87-halflight-cairns",
+        "errors": [],
+        "groundedTestStaging": true,
+        "sightings": [],
+        "build": "20261212-windfold-shoulders-commission-rc1",
+        "stage": "complete",
+        "territorial": {
+          "before": {
+            "pose": {
+              "x": 624.454623249112,
+              "z": 600.4953771678407,
+              "feet": 142.001601743,
+              "yaw": 1.4692699350599971,
+              "seed": 27206,
+              "creative": false,
+              "onGround": true
+            },
+            "health": 100,
+            "actor": {
+              "id": "mob-kzq-4",
+              "mode": "walk",
+              "position": [
+                634.5,
+                142,
+                594.5
+              ],
+              "visual": "perch"
+            },
+            "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+          },
+          "inner": {
+            "pose": {
+              "x": 631.5000000000001,
+              "z": 589.5906856806691,
+              "feet": 142.001601743,
+              "yaw": -3.141592653589088,
+              "seed": 27206,
+              "creative": false,
+              "onGround": true
+            },
+            "health": 100,
+            "actor": {
+              "id": "mob-kzq-4",
+              "mode": "fly",
+              "position": [
+                632.248655140648,
+                142.00118438164736,
+                594.3071680650504
+              ],
+              "visual": "pursue"
+            },
+            "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+          },
+          "lastInner": {
+            "pose": {
+              "x": 631.5000000000001,
+              "z": 589.5856974943839,
+              "feet": 142.001601743,
+              "yaw": -3.141592653589088,
+              "seed": 27206,
+              "creative": false,
+              "onGround": true
+            },
+            "health": 98,
+            "actor": {
+              "id": "mob-kzq-4",
+              "mode": "fly",
+              "position": [
+                631.5895988223211,
+                142.0015517933187,
+                590.1507616750647
+              ],
+              "visual": "recover"
+            },
+            "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+          },
+          "returned": {
+            "pose": {
+              "x": 623.5804236704467,
+              "z": 600.4999999999634,
+              "feet": 142.001601743,
+              "yaw": -1.5707963263383715,
+              "seed": 27206,
+              "creative": false,
+              "onGround": true
+            },
+            "health": 98,
+            "actor": {
+              "id": "mob-kzq-4",
+              "mode": "fly",
+              "position": [
+                631.3066833323904,
+                142.00137856064134,
+                593.8173816797857
+              ],
+              "visual": "return-to-perch"
+            },
+            "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+          },
+          "walked": [
+            {
+              "pose": {
+                "x": 625.3826973156315,
+                "z": 600.4995430768478,
+                "feet": 142.001601743,
+                "yaw": 1.5668543595151927,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "walk",
+                "position": [
+                  634.5,
+                  142,
+                  594.5
+                ],
+                "visual": "perch"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 626.372255135588,
+                "z": 600.5001563543727,
+                "feet": 142.001601743,
+                "yaw": 1.5718283654112173,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "walk",
+                "position": [
+                  634.5,
+                  142,
+                  594.5
+                ],
+                "visual": "perch"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 627.4347335326145,
+                "z": 600.5000004772585,
+                "feet": 142.001601743,
+                "yaw": 1.5708036392657767,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "walk",
+                "position": [
+                  634.5,
+                  142,
+                  594.5
+                ],
+                "visual": "perch"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 628.4262583125243,
+                "z": 600.5000000304786,
+                "feet": 142.001601743,
+                "yaw": 1.570796740112419,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  634.5,
+                  142,
+                  594.5
+                ],
+                "visual": "detect"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 629.4177833094678,
+                "z": 600.5000000021753,
+                "feet": 142.001601743,
+                "yaw": 1.5707963532521985,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  634.417316792528,
+                  142.0000250237478,
+                  594.5937369398266
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 630.4097333094251,
+                "z": 600.5000000001704,
+                "feet": 142.001601743,
+                "yaw": 1.5707963286831181,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  634.2408783251137,
+                  142.00008697687377,
+                  594.8258083494087
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.4012583094245,
+                "z": 600.5000000000148,
+                "feet": 142.001601743,
+                "yaw": 1.570796326943606,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  634.0936285442654,
+                  142.00015412294297,
+                  595.0773321053169
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5271482568488,
+                "z": 599.5880795477116,
+                "feet": 142.001601743,
+                "yaw": -2.887866780628405,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  633.9429514144559,
+                  142.00024006754552,
+                  595.3745754534303
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.4936589669047,
+                "z": 598.6030377590811,
+                "feet": 142.001601743,
+                "yaw": 3.0927571450621962,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  633.7819791054095,
+                  142.00032957733274,
+                  595.6175512079335
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5007981442213,
+                "z": 597.610901302604,
+                "feet": 142.001601743,
+                "yaw": -3.136153884701386,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  633.5837974990626,
+                  142.0004400517128,
+                  595.8308356185433
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000020139233,
+                "z": 596.6193812439681,
+                "feet": 142.001601743,
+                "yaw": -3.14157578335346,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  633.3348927173785,
+                  142.00057882422686,
+                  595.979713611229
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000002215303,
+                "z": 595.6282813136638,
+                "feet": 142.001601743,
+                "yaw": -3.1415909266792217,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  633.0477103594427,
+                  142.0007389231725,
+                  595.997521753127
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000122774,
+                "z": 594.5649313146375,
+                "feet": 142.001601743,
+                "yaw": -3.1415924645071223,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  632.7668170071031,
+                  142.0008955160187,
+                  595.8267435911489
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000007803,
+                "z": 593.5734063146473,
+                "feet": 142.001601743,
+                "yaw": -3.1415926429584276,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  632.6006494283405,
+                  142.00098815136178,
+                  595.5881238697352
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000554,
+                "z": 592.5818813146474,
+                "feet": 142.001601743,
+                "yaw": -3.1415926529148233,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  632.4859713241192,
+                  142.00105208227757,
+                  595.3202291104807
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 591.5064144700181,
+                "feet": 142.001601743,
+                "yaw": -3.1415926535431886,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  632.3925777232682,
+                  142.0011041474775,
+                  595.0003808395443
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 590.5806706236244,
+                "feet": 142.001601743,
+                "yaw": -3.141592653589041,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  632.2988529245235,
+                  142.00115639731408,
+                  594.5944651535838
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 589.5906856806691,
+                "feet": 142.001601743,
+                "yaw": -3.141592653589088,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  632.248655140648,
+                  142.00118438164736,
+                  594.3071680650504
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 590.4362866128765,
+                "feet": 142.001601743,
+                "yaw": -8.516870431351562e-13,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 98,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.5895988223211,
+                  142.0015517933187,
+                  590.1507616750647
+                ],
+                "visual": "recover"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 591.4252275546337,
+                "feet": 142.001601743,
+                "yaw": -7.869684619845677e-13,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 98,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.5895988223211,
+                  142.0015517933187,
+                  590.1507616750647
+                ],
+                "visual": "recover"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 592.4957723943016,
+                "feet": 142.001601743,
+                "yaw": -7.431613092472349e-13,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 98,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.5895988223211,
+                  142.0015517933187,
+                  590.1507616750647
+                ],
+                "visual": "recover"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 593.4167471012871,
+                "feet": 142.001601743,
+                "yaw": -7.37135369877848e-13,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 98,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.5895988223211,
+                  142.0015517933187,
+                  590.1507616750647
+                ],
+                "visual": "recover"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 594.4082720959021,
+                "feet": 142.001601743,
+                "yaw": -7.005688073954447e-13,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 98,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.5895988223211,
+                  142.0015517933187,
+                  590.1507616750647
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 595.4002220958273,
+                "feet": 142.001601743,
+                "yaw": -6.641443489528641e-13,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 98,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.5841751171326,
+                  142.00155481693372,
+                  590.4423777232422
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 596.3921720958265,
+                "feet": 142.001601743,
+                "yaw": -6.343143845030153e-13,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 98,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.5797264946282,
+                  142.00155729695828,
+                  590.7340103673437
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 597.3832720958269,
+                "feet": 142.001601743,
+                "yaw": -6.070488572778301e-13,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 98,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.5759876888549,
+                  142.00155938127315,
+                  591.0256530173835
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 598.374797095827,
+                "feet": 142.001601743,
+                "yaw": -5.807670552934143e-13,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 98,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.5727848123419,
+                  142.0015611668174,
+                  591.3173020668511
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 599.4377220958272,
+                "feet": 142.001601743,
+                "yaw": -8.531659285573449e-13,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 98,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.5699990252372,
+                  142.00156271984204,
+                  591.6089554101803
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 600.4288220958272,
+                "feet": 142.001601743,
+                "yaw": -7.997503700896986e-13,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 98,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.5675452663652,
+                  142.00156408776712,
+                  591.9006117426642
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 630.5898964771844,
+                "z": 600.5299669057276,
+                "feet": 142.001601743,
+                "yaw": -1.8492693847825252,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 98,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.5496808019695,
+                  142.00156553254058,
+                  592.2332871958183
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 629.606081026892,
+                "z": 600.492666016635,
+                "feet": 142.001601743,
+                "yaw": -1.5153830895498959,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 98,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.4991421949741,
+                  142.00156679103958,
+                  592.5203729172734
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 628.6152801399969,
+                "z": 600.5008765356306,
+                "feet": 142.001601743,
+                "yaw": -1.576546708272593,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 98,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.4154555809369,
+                  142.00156801421483,
+                  592.7996090057569
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 627.622911123844,
+                "z": 600.4999974413763,
+                "feet": 142.001601743,
+                "yaw": -1.570775932881065,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 98,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.3006743162541,
+                  142.00156918794005,
+                  593.0675823207927
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 626.5608362088864,
+                "z": 600.4999998668071,
+                "feet": 142.001601743,
+                "yaw": -1.5707941374246825,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 98,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.1354376312648,
+                  142.00157045502817,
+                  593.3568622827466
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 625.5688862097549,
+                "z": 600.4999999920723,
+                "feet": 142.001601743,
+                "yaw": -1.5707962117115657,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 98,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  630.9651089015456,
+                  142.001571491537,
+                  593.5935003498852
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 624.5769362097666,
+                "z": 600.4999999994728,
+                "feet": 142.001601743,
+                "yaw": -1.5707963199423958,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 98,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  630.9807144672735,
+                  142.00151928199602,
+                  593.7477010491716
+                ],
+                "visual": "return-to-perch"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 623.5804236704467,
+                "z": 600.4999999999634,
+                "feet": 142.001601743,
+                "yaw": -1.5707963263383715,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 98,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.3066833323904,
+                  142.00137856064134,
+                  593.8173816797857
+                ],
+                "visual": "return-to-perch"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            }
+          ],
+          "hold": [
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 589.5906856806691,
+                "feet": 142.001601743,
+                "yaw": -3.141592653589088,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  632.248655140648,
+                  142.00118438164736,
+                  594.3071680650504
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 589.5856974943839,
+                "feet": 142.001601743,
+                "yaw": -3.141592653589088,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  632.1964526585464,
+                  142.00121348356274,
+                  593.9779477571612
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 589.5856974943839,
+                "feet": 142.001601743,
+                "yaw": -3.141592653589088,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  632.1442501780105,
+                  142.00124258547723,
+                  593.6487274490239
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 589.5856974943839,
+                "feet": 142.001601743,
+                "yaw": -3.141592653589088,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  632.0920476974749,
+                  142.00127168739172,
+                  593.3195071408866
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 589.5856974943839,
+                "feet": 142.001601743,
+                "yaw": -3.141592653589088,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  632.0398452169394,
+                  142.0013007893062,
+                  592.9902868327492
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 589.5856974943839,
+                "feet": 142.001601743,
+                "yaw": -3.141592653589088,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.9876427364039,
+                  142.0013298912207,
+                  592.6610665246119
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 589.5856974943839,
+                "feet": 142.001601743,
+                "yaw": -3.141592653589088,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.9354402558685,
+                  142.0013589931352,
+                  592.3318462164746
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 589.5856974943839,
+                "feet": 142.001601743,
+                "yaw": -3.141592653589088,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.883237775333,
+                  142.0013880950497,
+                  592.0026259083372
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 589.5856974943839,
+                "feet": 142.001601743,
+                "yaw": -3.141592653589088,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.8310352947976,
+                  142.00141719696418,
+                  591.6734056001999
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 589.5856974943839,
+                "feet": 142.001601743,
+                "yaw": -3.141592653589088,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.785358124329,
+                  142.00144266113935,
+                  591.3853378305797
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 589.5856974943839,
+                "feet": 142.001601743,
+                "yaw": -3.141592653589088,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.7331556437936,
+                  142.00147176305384,
+                  591.0561175224424
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 589.5856974943839,
+                "feet": 142.001601743,
+                "yaw": -3.141592653589088,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.6809531632582,
+                  142.00150086496834,
+                  590.726897214305
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 589.5856974943839,
+                "feet": 142.001601743,
+                "yaw": -3.141592653589088,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.6287506827227,
+                  142.00152996688283,
+                  590.3976769061677
+                ],
+                "visual": "pursue"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 589.5856974943839,
+                "feet": 142.001601743,
+                "yaw": -3.141592653589088,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.5895988223211,
+                  142.0015517933187,
+                  590.1507616750647
+                ],
+                "visual": "prepare-attack"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 589.5856974943839,
+                "feet": 142.001601743,
+                "yaw": -3.141592653589088,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.5895988223211,
+                  142.0015517933187,
+                  590.1507616750647
+                ],
+                "visual": "prepare-attack"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 589.5856974943839,
+                "feet": 142.001601743,
+                "yaw": -3.141592653589088,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 100,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.5895988223211,
+                  142.0015517933187,
+                  590.1507616750647
+                ],
+                "visual": "prepare-attack"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            },
+            {
+              "pose": {
+                "x": 631.5000000000001,
+                "z": 589.5856974943839,
+                "feet": 142.001601743,
+                "yaw": -3.141592653589088,
+                "seed": 27206,
+                "creative": false,
+                "onGround": true
+              },
+              "health": 98,
+              "actor": {
+                "id": "mob-kzq-4",
+                "mode": "fly",
+                "position": [
+                  631.5895988223211,
+                  142.0015517933187,
+                  590.1507616750647
+                ],
+                "visual": "recover"
+              },
+              "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues"
+            }
+          ],
+          "approachedDefensively": true,
+          "playerHit": true,
+          "closestActor": 0.29925313961382843
+        },
+        "commission": {
+          "definition": "discovery:quest:frontier-commission-let-bellfloat-settle",
+          "visit": {
+            "revision": 2,
+            "request": {
+              "actorId": "player:veilreach",
+              "source": "frontier-site-visited",
+              "attemptId": "discovery:objective:commission-let-bellfloat-settle-1-1",
+              "sourceRevision": "celestial-frontier-structure-halflight-cairns-v1",
+              "expectedRevision": 1,
+              "evidence": "{\"quest\":\"discovery:quest:frontier-commission-let-bellfloat-settle\",\"proof\":{\"id\":\"veilreach:island:lantern-basin\",\"point\":[623,142,589]}}"
+            },
+            "claim": "discovery:objective:commission-let-bellfloat-settle-1-1",
+            "outcome": "{\"quest\":\"discovery:quest:frontier-commission-let-bellfloat-settle\",\"proof\":{\"id\":\"veilreach:island:lantern-basin\",\"point\":[623,142,589]}}"
+          },
+          "defense": {
+            "revision": 3,
+            "request": {
+              "actorId": "player:veilreach",
+              "source": "frontier-defense-survived",
+              "attemptId": "discovery:objective:commission-let-bellfloat-settle-2-1",
+              "sourceRevision": "celestial-frontier-structure-halflight-cairns-v1",
+              "expectedRevision": 2,
+              "evidence": "{\"quest\":\"discovery:quest:frontier-commission-let-bellfloat-settle\",\"proof\":{\"id\":\"frontier-astral-bellfloat\",\"perch\":[634.5,142,594.5],\"challenge\":{\"actorId\":\"mob-kzq-4\",\"cue\":\"strike\",\"observer\":[631.5000000000001,142.001601743,589.5856974943839]},\"exit\":[624.080536209767,142.001601743,600.4999999997351]}}"
+            },
+            "claim": "discovery:objective:commission-let-bellfloat-settle-2-1",
+            "outcome": "{\"quest\":\"discovery:quest:frontier-commission-let-bellfloat-settle\",\"proof\":{\"id\":\"frontier-astral-bellfloat\",\"perch\":[634.5,142,594.5],\"challenge\":{\"actorId\":\"mob-kzq-4\",\"cue\":\"strike\",\"observer\":[631.5000000000001,142.001601743,589.5856974943839]},\"exit\":[624.080536209767,142.001601743,600.4999999997351]}}"
+          },
+          "receipts": [
+            {
+              "revision": 1,
+              "request": {
+                "actorId": "player:veilreach",
+                "source": "adventure:quest:accept",
+                "attemptId": "discovery:quest:frontier-commission-let-bellfloat-settle",
+                "sourceRevision": "celestial-frontier-structure-halflight-cairns-v1",
+                "expectedRevision": 0,
+                "evidence": "{\"quest\":\"discovery:quest:frontier-commission-let-bellfloat-settle\",\"proof\":{\"quest\":\"discovery:quest:frontier-commission-let-bellfloat-settle\"}}"
+              },
+              "claim": "discovery:quest:frontier-commission-let-bellfloat-settle",
+              "outcome": "{\"quest\":\"discovery:quest:frontier-commission-let-bellfloat-settle\",\"proof\":{\"quest\":\"discovery:quest:frontier-commission-let-bellfloat-settle\"}}"
+            },
+            {
+              "revision": 2,
+              "request": {
+                "actorId": "player:veilreach",
+                "source": "frontier-site-visited",
+                "attemptId": "discovery:objective:commission-let-bellfloat-settle-1-1",
+                "sourceRevision": "celestial-frontier-structure-halflight-cairns-v1",
+                "expectedRevision": 1,
+                "evidence": "{\"quest\":\"discovery:quest:frontier-commission-let-bellfloat-settle\",\"proof\":{\"id\":\"veilreach:island:lantern-basin\",\"point\":[623,142,589]}}"
+              },
+              "claim": "discovery:objective:commission-let-bellfloat-settle-1-1",
+              "outcome": "{\"quest\":\"discovery:quest:frontier-commission-let-bellfloat-settle\",\"proof\":{\"id\":\"veilreach:island:lantern-basin\",\"point\":[623,142,589]}}"
+            },
+            {
+              "revision": 3,
+              "request": {
+                "actorId": "player:veilreach",
+                "source": "frontier-defense-survived",
+                "attemptId": "discovery:objective:commission-let-bellfloat-settle-2-1",
+                "sourceRevision": "celestial-frontier-structure-halflight-cairns-v1",
+                "expectedRevision": 2,
+                "evidence": "{\"quest\":\"discovery:quest:frontier-commission-let-bellfloat-settle\",\"proof\":{\"id\":\"frontier-astral-bellfloat\",\"perch\":[634.5,142,594.5],\"challenge\":{\"actorId\":\"mob-kzq-4\",\"cue\":\"strike\",\"observer\":[631.5000000000001,142.001601743,589.5856974943839]},\"exit\":[624.080536209767,142.001601743,600.4999999997351]}}"
+              },
+              "claim": "discovery:objective:commission-let-bellfloat-settle-2-1",
+              "outcome": "{\"quest\":\"discovery:quest:frontier-commission-let-bellfloat-settle\",\"proof\":{\"id\":\"frontier-astral-bellfloat\",\"perch\":[634.5,142,594.5],\"challenge\":{\"actorId\":\"mob-kzq-4\",\"cue\":\"strike\",\"observer\":[631.5000000000001,142.001601743,589.5856974943839]},\"exit\":[624.080536209767,142.001601743,600.4999999997351]}}"
+            },
+            {
+              "revision": 4,
+              "request": {
+                "actorId": "player:veilreach",
+                "source": "adventure:quest:complete",
+                "attemptId": "discovery:quest:frontier-commission-let-bellfloat-settle:complete",
+                "sourceRevision": "celestial-frontier-structure-halflight-cairns-v1",
+                "expectedRevision": 3,
+                "evidence": "{\"quest\":\"discovery:quest:frontier-commission-let-bellfloat-settle\",\"proof\":{\"questId\":\"discovery:quest:frontier-commission-let-bellfloat-settle\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v87-halflight-cairns\",\"generation\":\"adventure:frontier-commission-let-bellfloat-settle\",\"actorId\":\"player:veilreach\"},\"objectiveCounts\":{\"discovery:objective:commission-let-bellfloat-settle-1-1\":1,\"discovery:objective:commission-let-bellfloat-settle-2-1\":1}}}"
+              },
+              "claim": "discovery:quest:frontier-commission-let-bellfloat-settle:complete",
+              "outcome": "{\"quest\":\"discovery:quest:frontier-commission-let-bellfloat-settle\",\"proof\":{\"questId\":\"discovery:quest:frontier-commission-let-bellfloat-settle\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v87-halflight-cairns\",\"generation\":\"adventure:frontier-commission-let-bellfloat-settle\",\"actorId\":\"player:veilreach\"},\"objectiveCounts\":{\"discovery:objective:commission-let-bellfloat-settle-1-1\":1,\"discovery:objective:commission-let-bellfloat-settle-2-1\":1}}}"
+            }
+          ],
+          "exactOfflineRecovery": true,
+          "liveSightingRequired": false,
+          "coldJournalCompleted": true
+        },
+        "pass": true,
+        "badge": null,
+        "exactOfflineRecovery": true,
+        "priorSavePreserved": true
+      }
+    },
+    "cloudwell": {
+      "sha256": "fa6a95bcbcb029ec9fb20a39ad663ef6e82ab0b75d468a0cb1e23e9bede1c461",
+      "result": {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v99-cloudwell-expedition",
+        "sourceVersion": "celestial-frontier-dungeon-cloudwell-sounding-vault-v1",
+        "errors": [],
+        "chapters": [
+          {
+            "id": "discovery:quest:frontier-expedition-rim-pair",
+            "name": "Two Rim Marks",
+            "revision": 4
+          },
+          {
+            "id": "discovery:quest:frontier-expedition-clean-sounding",
+            "name": "A Clean Sounding",
+            "revision": 8
+          },
+          {
+            "id": "discovery:quest:frontier-expedition-bench-for-returns",
+            "name": "A Bench for Returns",
+            "revision": 13
+          },
+          {
+            "id": "discovery:quest:frontier-expedition-forgotten-rib-order",
+            "name": "The Forgotten Rib Order",
+            "revision": 17
+          },
+          {
+            "id": "discovery:quest:frontier-expedition-fifth-sounding",
+            "name": "The Fifth Sounding",
+            "revision": 21
+          },
+          {
+            "id": "discovery:quest:frontier-expedition-carry-the-sounding",
+            "name": "Carry the Sounding Home",
+            "revision": 26
+          }
+        ],
+        "groundedTestStaging": true,
+        "build": "20261212-windfold-shoulders-commission-rc1",
+        "stage": "complete",
+        "pass": true,
+        "questRevision": 26,
+        "harvestRevision": 9,
+        "dungeonRevision": 6,
+        "badge": {
+          "revision": 2,
+          "request": {
+            "actorId": "player:veilreach",
+            "source": "adventure:achievement:claim",
+            "attemptId": "veilreach:achievement:carry-the-sounding",
+            "expectedRevision": 1,
+            "sourceRevision": "adventure:cloudwell-soundings:26",
+            "evidence": "{\"questId\":\"discovery:quest:frontier-expedition-carry-the-sounding\",\"sourceGeneration\":\"adventure:cloudwell-soundings\",\"revision\":26,\"claim\":\"discovery:quest:frontier-expedition-carry-the-sounding:complete\",\"requirements\":[\"adventure:cloudwell-soundings:26\"]}"
+          },
+          "claim": "veilreach:achievement:carry-the-sounding",
+          "outcome": "{\"questId\":\"discovery:quest:frontier-expedition-carry-the-sounding\",\"sourceGeneration\":\"adventure:cloudwell-soundings\",\"revision\":26,\"claim\":\"discovery:quest:frontier-expedition-carry-the-sounding:complete\",\"requirements\":[\"adventure:cloudwell-soundings:26\"]}"
+        },
+        "recoveredLoreEntries": 6,
+        "exactOfflineRecovery": true,
+        "priorSavePreserved": true
+      }
+    }
+  }
+}

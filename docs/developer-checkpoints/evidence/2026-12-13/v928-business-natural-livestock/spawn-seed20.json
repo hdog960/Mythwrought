@@ -1,0 +1,146 @@
+{
+  "seed": 20,
+  "generator": "mythwrought-world-ascension-v48",
+  "observer": [
+    0.5,
+    5,
+    0.5
+  ],
+  "sourceBiome": "plains",
+  "scope": "Actual complete live spawn roster, native terrain, first-visit surface regions and fixed daylight at one observer stance",
+  "births": [
+    {
+      "id": "mob-k-b",
+      "species": "horse",
+      "origin": [
+        12.5,
+        6,
+        -10.5
+      ],
+      "homeChunk": "0,-1,0",
+      "firstObservedAt": 53.6
+    },
+    {
+      "id": "mob-k-d",
+      "species": "horse",
+      "origin": [
+        -11.5,
+        6,
+        3.5
+      ],
+      "homeChunk": "-1,0,0",
+      "firstObservedAt": 65.9
+    },
+    {
+      "id": "mob-k-e",
+      "species": "horse",
+      "origin": [
+        -3.5,
+        6,
+        -5.5
+      ],
+      "homeChunk": "-1,-1,0",
+      "firstObservedAt": 67.1
+    },
+    {
+      "id": "mob-k-j",
+      "species": "cow",
+      "origin": [
+        -7.5,
+        6,
+        3.5
+      ],
+      "homeChunk": "-1,0,0",
+      "firstObservedAt": 80.9
+    },
+    {
+      "id": "mob-k-k",
+      "species": "cow",
+      "origin": [
+        16.5,
+        6,
+        -6.5
+      ],
+      "homeChunk": "1,-1,0",
+      "firstObservedAt": 84.5
+    }
+  ],
+  "sightings": {
+    "horse": {
+      "time": 67.1,
+      "actors": [
+        {
+          "id": "mob-k-d",
+          "species": "horse",
+          "origin": [
+            -11.5,
+            6,
+            3.5
+          ],
+          "homeChunk": "-1,0,0",
+          "firstObservedAt": 65.9,
+          "position": [
+            -13.532360590173386,
+            6,
+            2.6249531809158677
+          ]
+        },
+        {
+          "id": "mob-k-e",
+          "species": "horse",
+          "origin": [
+            -3.5,
+            6,
+            -5.5
+          ],
+          "homeChunk": "-1,-1,0",
+          "firstObservedAt": 67.1,
+          "position": [
+            -3.4325,
+            6,
+            -5.470000000000001
+          ]
+        }
+      ]
+    },
+    "cow": {
+      "time": 84.5,
+      "actors": [
+        {
+          "id": "mob-k-j",
+          "species": "cow",
+          "origin": [
+            -7.5,
+            6,
+            3.5
+          ],
+          "homeChunk": "-1,0,0",
+          "firstObservedAt": 80.9,
+          "position": [
+            -8.032527811249919,
+            6,
+            1.6622680895490185
+          ]
+        },
+        {
+          "id": "mob-k-k",
+          "species": "cow",
+          "origin": [
+            16.5,
+            6,
+            -6.5
+          ],
+          "homeChunk": "1,-1,0",
+          "firstObservedAt": 84.5,
+          "position": [
+            16.5,
+            6,
+            -6.5
+          ]
+        }
+      ]
+    }
+  },
+  "terrainSaveExact": true,
+  "pack2Exact": true
+}

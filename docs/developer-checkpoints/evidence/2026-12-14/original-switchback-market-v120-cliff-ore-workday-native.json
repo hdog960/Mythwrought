@@ -1,0 +1,104 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1518278573:0:-4",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:market-square:mountain:medium:01",
+    "sourceVersion": "e0cab7bbb2e597132777d6a1ff1d398503c0331f5156247aeab0d6c8a996b8e5",
+    "origin": [
+      178,
+      11,
+      -2853
+    ],
+    "turns": 0
+  },
+  "historicalSha256": "99c6734b03d9344a861b21b579644a529641b63fc91b797f661a1caf2c8c6c48",
+  "placement": "2bddfaf1eeeb7d66a4b9e1fe47b3252f3b0b61491172c54e182a1dea440c3430",
+  "paving": "39a0d464b53c2a46f730ed7f9aded49d0373756baba2dbed43121cee7d4dd33f",
+  "original": {
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+    "sourcePath": "src/building-pool/roadmap-2b/m1-regional-galleries.mjs",
+    "sourceBlob": "1c6c44ae340dd57d04ffd27df6ab71aac1a0eec2",
+    "payload": "e0cab7bbb2e597132777d6a1ff1d398503c0331f5156247aeab0d6c8a996b8e5"
+  },
+  "sourceImageSha256": "70b0b266b26e962212d3b05f37cf06cf9a349d8f2825b815619201f132466a94",
+  "counter": {
+    "id": "civ_0_-4_switchback-cliff-ore-counter",
+    "label": "Switchback Five-Trade Terrace",
+    "canonicalId": "r2:market-square:mountain:medium:01",
+    "sourceVersion": "e0cab7bbb2e597132777d6a1ff1d398503c0331f5156247aeab0d6c8a996b8e5",
+    "stall": "cliff-ore",
+    "sourceRevision": 0,
+    "point": [
+      182,
+      13,
+      -2846
+    ],
+    "merchantId": "r2:market-square:mountain:medium:01/stall/cliff-ore"
+  },
+  "workday": {
+    "id": "civ:surface-v1:1518278573:0:-4:switchback-cliff-ore-counter:market-vendor",
+    "route": [
+      [
+        184.5,
+        13,
+        -2844.5
+      ],
+      [
+        184.375,
+        13,
+        -2844.75
+      ],
+      [
+        184.625,
+        13,
+        -2845
+      ],
+      [
+        183.5,
+        13,
+        -2845.5
+      ],
+      [
+        183.25,
+        13,
+        -2845.75
+      ],
+      [
+        183,
+        13,
+        -2846
+      ],
+      [
+        182.5,
+        13,
+        -2844.5
+      ]
+    ],
+    "intents": [
+      "staff-cliff-ore-counter",
+      "attend-cliff-ore-supply"
+    ],
+    "groundedFrames": 1580,
+    "completedCycles": 1
+  },
+  "refused": [
+    "wrong source version",
+    "wrong source turn",
+    "airborne visitor",
+    "adjacent visitor",
+    "worker off duty",
+    "stale world"
+  ],
+  "coldWorkday": {
+    "exactCitizen": true,
+    "completedCycles": 1,
+    "sameMerchantId": true
+  },
+  "offerRegistered": false,
+  "ordinaryTownQualified": false,
+  "nativeMilliseconds": 103231
+}

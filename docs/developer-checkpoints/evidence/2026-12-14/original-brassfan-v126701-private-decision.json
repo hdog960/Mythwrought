@@ -1,0 +1,35 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 199,
+  "status": "pending-canonical-review",
+  "candidateVersions": 1,
+  "entries": [
+    {
+      "canonicalId": "r1:inn:desert:small:004",
+      "sourceVersion": "862051aa1c7d94e58916dc48caedacea4254907f02fcb3da9010d9e6c13d162d",
+      "turns": 3,
+      "classes": [
+        "village"
+      ],
+      "role": "staffed original paid lodging",
+      "source": {
+        "path": "src/building-pool/unified/hospitality-courtyards.mjs",
+        "blob": "d6c776ac79d4e41190366ac735f989632618edc1"
+      },
+      "originalWitness": {
+        "file": "qualification/hospitality-courtyards-native.json",
+        "digest": "9d41273f90519ca1164c9080a2de0492c2645adcdfec4ef87bfb57889d348799",
+        "snapshot": "8134b4b281472d99054c1bdffcd1cecc1d5569254307def1a99a3e732ee013b6"
+      },
+      "nativeSnapshot": "2668dd32bf4b92f98481ec1d999a110d5ffc5d368c5a367f89535a5d295dc7c9",
+      "stockCheckIn": "sha256:d9e15c2046812ae77c3a3f481d1c017ad2998a2da63897a0ea985448faea12c6#r1:inn:desert:small:004",
+      "native": "sha256:bd0e3058c1c9e3a505a0cea59d97554ebb9ac98e43c5cf49d2403e5a7f629891#r1:inn:desert:small:004",
+      "placementReceipt": "sha256:5a4adcb979937cb1ecff89eb070e30a5d3d01b2a49ea79128ad7cb14eefcc7a5#r1:inn:desert:small:004",
+      "functional": "sha256:956ebd8655021eabe98b276f4611652c633da2e8a8413d937e3f036ceb80b758#r1:inn:desert:small:004",
+      "originalVisual": "sha256:29b406980f93008cbd8e92ebab5ccf293ee29c1ff5b7100f83627db61eda5a8e#r1:inn:desert:small:004",
+      "placementContractSha256": "2958240b3c72a9e33b2ea9b3e6213e0459cade8661c678e8411ce1a06a27c568"
+    }
+  ]
+}

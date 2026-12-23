@@ -1,0 +1,71 @@
+{
+  "extraction": {
+    "receiptScope": "exact existing stock r182 active tape only",
+    "idbBlobSha256": "b840ce08ac20028252c54d657201bb63a4cb0c8108d01152061c3cfd7f02cd0b",
+    "decompressedBytes": 5886706,
+    "matchingTapeOffsets": [
+      7267,
+      2952707
+    ],
+    "recording": {
+      "metadata": {
+        "id": 1,
+        "count": 161548,
+        "last": 1768640000,
+        "complete": false,
+        "hash": 3112118263
+      },
+      "bytes": 2933822,
+      "sha": "a2966c39ad3f54de130b00524a702c216d958296c031cd0681e12e2ec2f8974b"
+    },
+    "identity": {
+      "seed": 27206,
+      "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+      "dimension": "overworld",
+      "startTime": 720000000,
+      "spawn": {
+        "x": 0.5,
+        "y": 6,
+        "z": 0.5,
+        "yaw": 3.141592653589793,
+        "pitch": -0.12
+      },
+      "profile": {
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "kind": "mythwrought-generation-profile",
+        "seed": 27206,
+        "version": 1
+      }
+    }
+  },
+  "replay": {
+    "scope": "native stock driver replay of the exact historical stock-authored tape",
+    "seed": 27206,
+    "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+    "sourceSha": "a2966c39ad3f54de130b00524a702c216d958296c031cd0681e12e2ec2f8974b",
+    "secondsToVerify": 19.396007552000004,
+    "recordedEvents": 161548,
+    "sealedEvents": 161550,
+    "archivedSha": "7f65e18156660a046cf172667f8c49876c9ee833a654754e649fa71259e9e8f9",
+    "fieldWitnesses": [
+      {
+        "tick": 976030000,
+        "before": {},
+        "after": {
+          "frontier-tool": {
+            "itemId": "artifice:tool:bound-wedge"
+          }
+        },
+        "receiptRevisions": [
+          null
+        ]
+      }
+    ],
+    "stockSave": 3,
+    "finalCurrentEquipment": {},
+    "activeHistoricalLives": 0,
+    "eventsAppliedOutsideColdRestore": 161550,
+    "exactHistoricalTapePrefix": true,
+    "archiveExactAcrossRecovery": true
+  }
+}

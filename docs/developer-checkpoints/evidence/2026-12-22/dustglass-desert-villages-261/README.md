@@ -1,0 +1,2 @@
+# Dustglass Tapered Shadowstage — admission 261
+Two independent Desert Village sites, each with the original actual native and installed seals retained. Exact current compatibility is recorded in current-projection.json. The stock writer accepted both qualified receipts and appended one source. Decorative fixtures and sealed pocket were owner-approved; no worker required. Artifact filenames are raw SHA-256.

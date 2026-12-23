@@ -1,0 +1,117 @@
+{
+  "release": "20261214-desert-city-housing-rc1",
+  "errors": [],
+  "catalog": {
+    "checked": [
+      {
+        "canonicalId": "r1:house:desert:medium:011",
+        "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+        "classes": [
+          "city",
+          "town",
+          "village"
+        ],
+        "turns": [
+          2
+        ],
+        "rooms": 3
+      },
+      {
+        "canonicalId": "r1:house:desert:medium:018",
+        "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+        "classes": [
+          "city",
+          "town",
+          "village"
+        ],
+        "turns": [
+          3
+        ],
+        "rooms": 3
+      }
+    ],
+    "offline": true,
+    "qualifiedVersions": 121,
+    "originalVersions": 3030,
+    "city": {
+      "biome": "desert",
+      "classification": "city",
+      "originalSizes": [
+        20,
+        30
+      ],
+      "minimumResidents": 32,
+      "qualifiedVersions": 14,
+      "uniqueBuildingCapacity": 14,
+      "missingRoles": [
+        "industry",
+        "civic",
+        "education"
+      ],
+      "byCount": [
+        {
+          "count": 20,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 21,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 22,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 23,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 24,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 25,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 26,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 27,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 28,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 29,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 30,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        }
+      ]
+    },
+    "fetched": [
+      "/assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+      "/assets/civilization/ordinary-desert-production/catalog.json.gz",
+      "/assets/civilization/negative1247-v55-western-desert-town/912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4.json.gz",
+      "/assets/civilization/negative1247-v55-western-desert-town/f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd.json.gz"
+    ]
+  },
+  "stage": "exact original City catalog and building payloads verified offline"
+}

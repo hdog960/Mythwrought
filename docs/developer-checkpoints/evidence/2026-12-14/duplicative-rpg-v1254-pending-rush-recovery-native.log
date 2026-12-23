@@ -1,0 +1,276 @@
+Runtime base 542592543e7cd31bc5807617c52be062eaa76c90 (v1254)
+Node v26.15.0 win32 x64
+Scope: staged original v56 Gleamstep rush, model IndexedDB lifecycle, real stock checkpoint and GI2 reducer.
+Installed stock browser recovery was not exercised in this native run.
+
+$ node --test --test-reporter=tap tests/duplicative-rpg.test.mjs tests/compact-menu.test.mjs
+TAP version 13
+# Subtest: compact default menu retains requested controls without old generators or diagnostics
+ok 1 - compact default menu retains requested controls without old generators or diagnostics
+  ---
+  duration_ms: 1.5434
+  type: 'test'
+  ...
+# Subtest: HUD creative checkbox and REC are siblings within world header
+ok 2 - HUD creative checkbox and REC are siblings within world header
+  ---
+  duration_ms: 0.6681
+  type: 'test'
+  ...
+# Subtest: runtime generated legacy and palette controls remain in Advanced
+ok 3 - runtime generated legacy and palette controls remain in Advanced
+  ---
+  duration_ms: 0.4282
+  type: 'test'
+  ...
+# Subtest: release ID matches HTML, updater and existing worker cache
+ok 4 - release ID matches HTML, updater and existing worker cache
+  ---
+  duration_ms: 0.2374
+  type: 'test'
+  ...
+# Subtest: NEW WORLD skips current and claimed seeds then uses verified combined world admission
+ok 5 - NEW WORLD skips current and claimed seeds then uses verified combined world admission
+  ---
+  duration_ms: 3.1759
+  type: 'test'
+  ...
+# Subtest: cancel NEW WORLD before creating or saving any new seed
+ok 6 - cancel NEW WORLD before creating or saving any new seed
+  ---
+  duration_ms: 0.4813
+  type: 'test'
+  ...
+# Subtest: old save refusal prevents latest world activation
+ok 7 - old save refusal prevents latest world activation
+  ---
+  duration_ms: 0.6424
+  type: 'test'
+  ...
+# Subtest: new save refusal never enters candidate world
+ok 8 - new save refusal never enters candidate world
+  ---
+  duration_ms: 0.5437
+  type: 'test'
+  ...
+# Subtest: bounded random search never creates claimed seed
+ok 9 - bounded random search never creates claimed seed
+  ---
+  duration_ms: 0.5197
+  type: 'test'
+  ...
+# Subtest: random NEW WORLD skips cave-refused seeds before any confirmation or write
+ok 10 - random NEW WORLD skips cave-refused seeds before any confirmation or write
+  ---
+  duration_ms: 0.61
+  type: 'test'
+  ...
+# Subtest: full canonical-height columns, exact stencil, progressive features and read isolation
+ok 11 - full canonical-height columns, exact stencil, progressive features and read isolation
+  ---
+  duration_ms: 5.9072
+  type: 'test'
+  ...
+# Subtest: failed generation publishes neither partial columns nor minimap cells, retries cleanly
+ok 12 - failed generation publishes neither partial columns nor minimap cells, retries cleanly
+  ---
+  duration_ms: 1.4896
+  type: 'test'
+  ...
+# Subtest: negative columns, exact corner crossings and independent dimension discovery
+ok 13 - negative columns, exact corner crossings and independent dimension discovery
+  ---
+  duration_ms: 1.5863
+  type: 'test'
+  ...
+# Subtest: minimap reuses stationary terrain and draws overlapping historical actors once per pixel
+ok 14 - minimap reuses stationary terrain and draws overlapping historical actors once per pixel
+  ---
+  duration_ms: 6.3981
+  type: 'test'
+  ...
+# Subtest: real canonical source span is identical before and after death, reads and meshes preserve void
+ok 15 - real canonical source span is identical before and after death, reads and meshes preserve void
+  ---
+  duration_ms: 258.8017
+  type: 'test'
+  ...
+# Subtest: production profile samples a real upper source through physical Y=256 with column parity
+ok 16 - production profile samples a real upper source through physical Y=256 with column parity
+  ---
+  duration_ms: 949.6082
+  type: 'test'
+  ...
+# Subtest: the stock temporal column gate keeps original Breakwater flow and voxel reads in agreement
+ok 17 - the stock temporal column gate keeps original Breakwater flow and voxel reads in agreement
+  ---
+  duration_ms: 7346.2889
+  type: 'test'
+  ...
+# Subtest: same tick events are ordered by older lifetime then capture sequence, including contested acquisition
+ok 18 - same tick events are ordered by older lifetime then capture sequence, including contested acquisition
+  ---
+  duration_ms: 3.9504
+  type: 'test'
+  ...
+# Subtest: recorded regrowth returns the original resource on time and preserves a current replacement
+ok 19 - recorded regrowth returns the original resource on time and preserves a current replacement
+  ---
+  duration_ms: 4.0494
+  type: 'test'
+  ...
+# Subtest: budget slicing preserves exact ordered receipts, storage, boss, magic and dimensional transitions
+ok 20 - budget slicing preserves exact ordered receipts, storage, boss, magic and dimensional transitions
+  ---
+  duration_ms: 4.3059
+  type: 'test'
+  ...
+# Subtest: reset retains discovery but no physical edits, active save restores movement and interleaving
+ok 21 - reset retains discovery but no physical edits, active save restores movement and interleaving
+  ---
+  duration_ms: 3.0541
+  type: 'test'
+  ...
+# Subtest: resuming a verified active stream appends byte-identical poses, owner outcomes and death
+ok 22 - resuming a verified active stream appends byte-identical poses, owner outcomes and death
+  ---
+  duration_ms: 31.5937
+  type: 'test'
+  ...
+# Subtest: recorded quest progress restores for the historical actor and keeps the new lifetime independent
+ok 23 - recorded quest progress restores for the historical actor and keeps the new lifetime independent
+  ---
+  duration_ms: 1.0403
+  type: 'test'
+  ...
+# Subtest: binary pose codec preserves float bits and verifies checksums, grammar and terminal death
+ok 24 - binary pose codec preserves float bits and verifies checksums, grammar and terminal death
+  ---
+  duration_ms: 0.9878
+  type: 'test'
+  ...
+# Subtest: accepted owner callbacks receive immutable results and cannot silently drop a replay
+ok 25 - accepted owner callbacks receive immutable results and cannot silently drop a replay
+  ---
+  duration_ms: 0.9873
+  type: 'test'
+  ...
+# Subtest: current player uses native physics and only accepted motion reveals columns
+ok 26 - current player uses native physics and only accepted motion reveals columns
+  ---
+  duration_ms: 8.0903
+  type: 'test'
+  ...
+# Subtest: cold stock recovery refuses a missing checkpoint database without creating it
+ok 27 - cold stock recovery refuses a missing checkpoint database without creating it
+  ---
+  duration_ms: 1.0161
+  type: 'test'
+  ...
+# Subtest: a rejected blocked checkpoint open cannot initialize the database later
+ok 28 - a rejected blocked checkpoint open cannot initialize the database later
+  ---
+  duration_ms: 0.1902
+  type: 'test'
+  ...
+# Subtest: stock lifetime saves resume native momentum and accept older checkpoints that omit it
+ok 29 - stock lifetime saves resume native momentum and accept older checkpoints that omit it
+  ---
+  duration_ms: 271.6501
+  type: 'test'
+  ...
+# Subtest: stock cold recovery continues both directions of an active original Windcut lift
+ok 30 - stock cold recovery continues both directions of an active original Windcut lift
+  ---
+  duration_ms: 6445.3346
+  type: 'test'
+  ...
+# Subtest: stock retries earlier accepted GI2 outcomes without changing current inventory or poisoning recovery
+ok 31 - stock retries earlier accepted GI2 outcomes without changing current inventory or poisoning recovery
+  ---
+  duration_ms: 207.1746
+  type: 'test'
+  ...
+# Subtest: stock recovery completes a previously accepted Frontier voxel projection in the same lifetime
+ok 32 - stock recovery completes a previously accepted Frontier voxel projection in the same lifetime
+  ---
+  duration_ms: 234.7542
+  type: 'test'
+  ...
+# Subtest: stock cold recovery captures the original pending rush after the final checkpoint transaction aborts
+ok 33 - stock cold recovery captures the original pending rush after the final checkpoint transaction aborts
+  ---
+  duration_ms: 348.8245
+  type: 'test'
+  ...
+# Subtest: stock can recover the same GI2 attempt after both owner replies are unavailable
+ok 34 - stock can recover the same GI2 attempt after both owner replies are unavailable
+  ---
+  duration_ms: 105.7235
+  type: 'test'
+  ...
+# Subtest: a save during historical backlog preserves the partially reached movement target
+ok 35 - a save during historical backlog preserves the partially reached movement target
+  ---
+  duration_ms: 1.6056
+  type: 'test'
+  ...
+# Subtest: instance batching processes all visible actors, spatial culling leaves simulation intact
+ok 36 - instance batching processes all visible actors, spatial culling leaves simulation intact
+  ---
+  duration_ms: 273.5851
+  type: 'test'
+  ...
+# Subtest: a genuine seeded legacy landmark is exposed column by column through the same world reader
+ok 37 - a genuine seeded legacy landmark is exposed column by column through the same world reader
+  ---
+  duration_ms: 23.0637
+  type: 'test'
+  ...
+# Subtest: construction and destruction have a deterministic shared projection while each life keeps its own outcomes
+ok 38 - construction and destruction have a deterministic shared projection while each life keeps its own outcomes
+  ---
+  duration_ms: 0.9094
+  type: 'test'
+  ...
+# Subtest: asynchronous canonical commits are fenced and their accepted receipts survive reload
+ok 39 - asynchronous canonical commits are fenced and their accepted receipts survive reload
+  ---
+  duration_ms: 1.2928
+  type: 'test'
+  ...
+# Subtest: one creation selector exposes three official modes and recognizes existing Creative and RPG labels
+ok 40 - one creation selector exposes three official modes and recognizes existing Creative and RPG labels
+  ---
+  duration_ms: 0.4752
+  type: 'test'
+  ...
+# Subtest: only an absent world mode record falls back to historical RPG
+ok 41 - only an absent world mode record falls back to historical RPG
+  ---
+  duration_ms: 0.4886
+  type: 'test'
+  ...
+# Subtest: same-tick heap keeps per-life causal order across budget boundaries
+ok 42 - same-tick heap keeps per-life causal order across budget boundaries
+  ---
+  duration_ms: 0.6078
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16993.7304
+
+
+Exit 0
+$ node tests/duplicative-rpg-alpha.mjs
+PASS: real Alpha GI2 authority, lost-response recovery, exact-once capture and deterministic replay
+
+
+Exit 0

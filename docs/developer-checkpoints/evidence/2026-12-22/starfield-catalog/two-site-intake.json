@@ -1,0 +1,76 @@
+{
+  "decision": {
+    "state": "ready-for-owner-write",
+    "siteReceiptSha256": [
+      "3453d75f4b87afe5104e27eeba7e695e72cdff7ae347b5f40e4eb7dab6583613",
+      "ab537d3b4c515fd9b2e73cffa7497ad45653ca0aa3d571bd9e20fe19c0a52e7c"
+    ],
+    "prefabReceiptSha256": "7bbc9589d1ea021f9d063eae331e9b4fda0423c9e24407b7172841441c533506",
+    "writerEvidence": {
+      "native": "sha256:ab6bd1d0e4b59d1f6315c2ebca577f101d6edcdc4281d4bf280e38d2dcf5c0c1#r1:greenhouse:temperate:medium:003",
+      "originalVisual": "sha256:ab6bd1d0e4b59d1f6315c2ebca577f101d6edcdc4281d4bf280e38d2dcf5c0c1#r1:greenhouse:temperate:medium:003",
+      "functional": "sha256:8f5c849895507388a235fdda0b09092b09ca1c558068a74799a0aff04ffe7e32#r1:greenhouse:temperate:medium:003",
+      "placementReceipt": "sha256:3453d75f4b87afe5104e27eeba7e695e72cdff7ae347b5f40e4eb7dab6583613#r1:greenhouse:temperate:medium:003"
+    }
+  },
+  "prefab": "7bbc9589d1ea021f9d063eae331e9b4fda0423c9e24407b7172841441c533506",
+  "sites": [
+    {
+      "name": "Oakwick",
+      "pin": "3453d75f4b87afe5104e27eeba7e695e72cdff7ae347b5f40e4eb7dab6583613",
+      "launch": "daa95e3c1399044575081d5a780b727d1b42aa9800fb801171f06cba4a37f8c7",
+      "scope": {
+        "site": "civ:surface-v1:1417612859:-1:-3",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120",
+        "biome": "temperate",
+        "classification": "village",
+        "origin": [
+          -451,
+          7,
+          -1962
+        ],
+        "turns": 0,
+        "baselineSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+        "runtimeDependenciesSha256": "9f9ec77f9f1bec4dcd6a5d01e93dfcae8541db57938e3acb66aedeac3422c734",
+        "placementSha256": "269f90701c166700eb8fa0f0e51ac1b0c3ccdb78cf4242ebd27dd93d28dfa86d",
+        "pavingSha256": "9e2af26cf4c5e8a2c7b78c409a9b5be0faaec6ddd13f9b1e9826bb64993969ea",
+        "placementAuthority": "prestige",
+        "servicePath": "ordinary",
+        "prestigePlanSha256": "8a06d31c4794a4b288e7f320abba67e48be96cad4d576ef10918970830fff7f5",
+        "prestigeBeforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae"
+      },
+      "report": "8f5c849895507388a235fdda0b09092b09ca1c558068a74799a0aff04ffe7e32",
+      "pair": "4ec9e6b33562720bc9b34a0424be2688d21a41e32c929872f21397ac7193ab3e"
+    },
+    {
+      "name": "Celandine1",
+      "pin": "ab537d3b4c515fd9b2e73cffa7497ad45653ca0aa3d571bd9e20fe19c0a52e7c",
+      "launch": "ae9df317ec31df87e507d153ae5cfcf9d91a7f3052e959686ec2e47324459e56",
+      "scope": {
+        "site": "civ:surface-v1:2131249359:-6:1",
+        "seed": 2131249359,
+        "generator": "mythwrought-world-ascension-v120",
+        "biome": "temperate",
+        "classification": "village",
+        "origin": [
+          -4263,
+          9,
+          1111
+        ],
+        "turns": 0,
+        "baselineSha256": "9df1828309c40753f95c2af334e9e8c353062d787fb90dd0f01b9352a426a244",
+        "runtimeDependenciesSha256": "9f9ec77f9f1bec4dcd6a5d01e93dfcae8541db57938e3acb66aedeac3422c734",
+        "placementSha256": "a62924fa7f5f86ec485319dc2c23964cced3ee2eb2f734ff4d20e4f25c28218f",
+        "pavingSha256": "9f8c1a0999f3742dcd4d35692635e97029226bf512aad52361ebc66ade8cb3fd",
+        "placementAuthority": "prestige",
+        "servicePath": "ordinary",
+        "prestigePlanSha256": "a5c4e7e15001db363ca20736ad10c95df0e2b767cab577aa4740a9e9b773ad71",
+        "prestigeBeforeSha256": "9df1828309c40753f95c2af334e9e8c353062d787fb90dd0f01b9352a426a244"
+      },
+      "report": "06dbaa964d24681f9368cfeb0845d7dcec672d9f06cbe8a0b5d1fe3b97275023",
+      "pair": "676c3585d87cda0f2812ae2f3a022733ebb27357b22e0a9209730e62403b9978"
+    }
+  ],
+  "authority": false
+}

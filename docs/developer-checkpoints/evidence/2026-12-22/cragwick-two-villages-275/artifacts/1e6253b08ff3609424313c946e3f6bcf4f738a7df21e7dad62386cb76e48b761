@@ -1,0 +1,183 @@
+{
+  "ok": true,
+  "state": "detached-ordinary-theater",
+  "metrics": {
+    "poses": 154,
+    "columns": 2783,
+    "bearingRequests": 18514,
+    "supported": 0,
+    "scored": 0,
+    "checks": 1,
+    "waterColumns": 3001,
+    "refusals": {
+      "foundation-depth": 147,
+      "plot-reserved": 6
+    },
+    "staticClaims": {
+      "landmark": 169,
+      "outside-biome": 2766,
+      "district-tree": 86
+    },
+    "hardFootprintPreflight": {
+      "noRoom": false,
+      "turns": 1,
+      "poses": 9409,
+      "ms": 31
+    },
+    "footprintSpace": {
+      "afterStatic": {
+        "0": 2817
+      },
+      "deniedColumns": {
+        "noBearing": 0,
+        "water": 0,
+        "ownerOrBuffer": 0
+      },
+      "afterObservedColumns": {
+        "0": 2817
+      }
+    },
+    "maskRefusals": 6,
+    "reservationReads": 2783,
+    "roadOutletRefusals": {}
+  },
+  "pose": {
+    "origin": [
+      359,
+      18,
+      -284
+    ],
+    "turns": 0
+  },
+  "foundationCells": 888,
+  "contacts": 904,
+  "approaches": [
+    [
+      [
+        374,
+        19,
+        -284
+      ],
+      [
+        374,
+        18,
+        -285
+      ],
+      [
+        374,
+        18,
+        -286
+      ],
+      [
+        374,
+        18,
+        -287
+      ],
+      [
+        374,
+        17,
+        -288
+      ]
+    ],
+    [
+      [
+        375,
+        19,
+        -284
+      ],
+      [
+        375,
+        18,
+        -285
+      ],
+      [
+        375,
+        17,
+        -286
+      ],
+      [
+        375,
+        17,
+        -287
+      ],
+      [
+        375,
+        17,
+        -288
+      ]
+    ]
+  ],
+  "route": [
+    [
+      374,
+      17,
+      -291
+    ],
+    [
+      374,
+      17,
+      -290
+    ],
+    [
+      374,
+      17,
+      -289
+    ],
+    [
+      374,
+      17,
+      -288
+    ]
+  ],
+  "entrances": [
+    {
+      "door": {
+        "index": 0,
+        "at": [
+          374,
+          20,
+          -283
+        ],
+        "facing": "north"
+      },
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "door": {
+        "index": 1,
+        "at": [
+          375,
+          20,
+          -283
+        ],
+        "facing": "north"
+      },
+      "forward": true,
+      "reverse": true
+    }
+  ],
+  "pendingTheater": {
+    "canonicalId": "r2:theater:mountain:small:02",
+    "sourceVersion": "11302f61e276761a697faf6740fc2dd886874df056531d187fb175b5af8c9119",
+    "placementContractSha256": "a1bb0f0493b81251917ff7fd501e9cb89be67ec7f777007e96751797ac05fe79",
+    "turns": 0,
+    "biome": "mountain",
+    "size": "small",
+    "evidenceSha256": "822e2f39d672e0f12d07b07eb054b89a06df5f86ba00c87e3cf8ca37f845a9f9"
+  },
+  "theaterSetupMs": 629,
+  "ordinarySha256": "ec8908c5a3557bdba87e857bb05bfff7453c6d5e10655295e5e27a5032e4cea1",
+  "inputSha256": "6e867f1b15fe6209434d31962723cb1cc2a2f84640e0d26d4951c094368940d2",
+  "beforeSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+  "source": {
+    "canonicalId": "r2:theater:mountain:small:02",
+    "sourceVersion": "11302f61e276761a697faf6740fc2dd886874df056531d187fb175b5af8c9119",
+    "placementContractSha256": "a1bb0f0493b81251917ff7fd501e9cb89be67ec7f777007e96751797ac05fe79"
+  },
+  "siteSha256": "d5ee8c89205dfcbf67f3280f5c6db63019d31bd2dc30f86f2d01d68df5508de3",
+  "sourceUnchanged": true,
+  "milliseconds": 20204,
+  "authority": "detached-only",
+  "admitted": false
+}

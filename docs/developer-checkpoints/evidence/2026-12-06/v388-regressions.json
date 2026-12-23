@@ -1,0 +1,116 @@
+{
+ "candidate": "20261206-counter-service-rc1",
+ "node": "24.22.3",
+ "browser": "Playwright Chromium 158.0.8127.88 (SwiftShader)",
+ "scenarios": {
+  "population": {
+   "passed": true,
+   "sha256": "147081f38a0d17da78d23b8e3beb492819ad6c953d4de356655cdb94463f561b"
+  },
+  "publican-retirement": {
+   "passed": true,
+   "sha256": "ab2c7d3f7ddaba34758efe30110691d6533fbb4f10846c91718c352a8c83945b"
+  },
+  "publican-route-block": {
+   "passed": true,
+   "sha256": "64f2aa23d1ae7a66b0d2d1e36d68ac3f41780728785d7521afd160cec8666ae7",
+   "transitions": [
+    [
+     "stood-down",
+     4.5
+    ],
+    [
+     "return",
+     4.5
+    ],
+    [
+     "left-behind",
+     428.0
+    ],
+    [
+     "return",
+     42.2
+    ]
+   ]
+  },
+  "publican-route-edit": {
+   "passed": true,
+   "sha256": "4531c14d9676a2450dafcc4c77922dc781cb9187e6d5e86c47fe01b4e9b363ed"
+  },
+  "publican-route-save-blocked": {
+   "passed": true,
+   "sha256": "29d16686109ab9a50e9960f18189dc964dca0b8b2b56cee45e0163d9c582fc6e",
+   "transitions": [
+    [
+     "left-behind",
+     428.0
+    ],
+    [
+     "return",
+     42.2
+    ]
+   ]
+  },
+  "stock-commerce": {
+   "passed": true,
+   "sha256": "9fc495d943712047c039465d39bb939b0d8605f3a6af4387928b34a13ca892ed"
+  },
+  "stock-counter-leave": {
+   "passed": true,
+   "sha256": "fd4fb118bf5246524da870cfed0c5ea0e0b141ad43fc80d6b56377e71e0c7b33",
+   "heldWhileServing": true,
+   "steppedOff": [
+    -2019,
+    11,
+    -262
+   ],
+   "returnSeconds": 243,
+   "transitions": [
+    [
+     "left-behind",
+     427.7
+    ],
+    [
+     "return",
+     42.2
+    ]
+   ]
+  },
+  "stock-counter-return": {
+   "passed": true,
+   "sha256": "b6b2ea09e48a9558dce1a9b52ceb4afaca78cd19adb490120359ba005b9aef80",
+   "heldWhileServing": true,
+   "steppedOff": [
+    -2019,
+    11,
+    -262
+   ],
+   "returnSeconds": 202,
+   "transitions": [
+    [
+     "route-edge",
+     41.9
+    ],
+    [
+     "restored-far",
+     2041.9
+    ],
+    [
+     "return",
+     42.2
+    ]
+   ]
+  },
+  "stock-handcraft": {
+   "passed": true,
+   "sha256": "e9999774e9303c7efdc5f8c9cf58eb5bea624906257a306a541ec43b41db2b50"
+  },
+  "stock-production-payout": {
+   "passed": true,
+   "sha256": "900cdd71eaae4e241e2fb43c98c212479ecbd03358e179e93cd65c208126607b"
+  }
+ },
+ "identicalToArchive": {
+  "stock-commerce": "v378 apart from browser version"
+ }
+}

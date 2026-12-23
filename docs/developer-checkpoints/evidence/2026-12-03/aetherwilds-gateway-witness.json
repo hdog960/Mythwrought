@@ -1,0 +1,130 @@
+{
+  "sourceHead": "8540637a96455919916bc54a32531982a2790ffb",
+  "sourceTree": "b7c31ae318ea2a098afd3f9e1afdf65da210b878",
+  "seed": 180,
+  "site": {
+    "x": 141,
+    "y": -31,
+    "z": 128
+  },
+  "generators": [
+    "mythwrought-world-ascension-v1",
+    "mythwrought-world-ascension-v2"
+  ],
+  "siteId": "aw:gateway:v2:180:141:-31:128",
+  "shapeSha256": "82cce065003c9128fa74a0e5c889f24a3cd926b7f7a002a902f0a6b534ab6c07",
+  "blueprintCells": 353,
+  "materials": [
+    "aetherstone",
+    "ancient-rune-masonry",
+    "luminal-stone",
+    "veil-metal"
+  ],
+  "floorContacts": 195,
+  "supportingFloorCells": 195,
+  "openEntranceCells": 2,
+  "blockedCells": 49,
+  "occupiedByMaterial": {
+    "3": 49
+  },
+  "protectedCuts": 0,
+  "outsideNetwork": 0,
+  "sectionCosts": [
+    {
+      "key": "8,7,-2",
+      "cx": 8,
+      "cz": 7,
+      "s": -2,
+      "cuts": 16,
+      "delta": 39,
+      "faces": 39
+    },
+    {
+      "key": "8,8,-2",
+      "cx": 8,
+      "cz": 8,
+      "s": -2,
+      "cuts": 25,
+      "delta": 19,
+      "faces": 19
+    },
+    {
+      "key": "9,7,-2",
+      "cx": 9,
+      "cz": 7,
+      "s": -2,
+      "cuts": 4,
+      "delta": 10,
+      "faces": 10
+    },
+    {
+      "key": "9,8,-2",
+      "cx": 9,
+      "cz": 8,
+      "s": -2,
+      "cuts": 4,
+      "delta": 10,
+      "faces": 10
+    }
+  ],
+  "faceGrowth": 78,
+  "withinCarveLimits": true,
+  "routes": [
+    {
+      "threshold": [
+        141,
+        -30,
+        120
+      ],
+      "open": true,
+      "supported": false,
+      "chamberFloor": {
+        "x": 141,
+        "feet": -31,
+        "z": 120
+      },
+      "routeCellsInBlueprint": 9,
+      "outward": {
+        "ok": true,
+        "frames": 131,
+        "reached": 10,
+        "reason": null
+      },
+      "inward": {
+        "ok": true,
+        "frames": 131,
+        "reached": 10,
+        "reason": null
+      }
+    },
+    {
+      "threshold": [
+        141,
+        -30,
+        136
+      ],
+      "open": true,
+      "supported": false,
+      "chamberFloor": {
+        "x": 141,
+        "feet": -31,
+        "z": 136
+      },
+      "routeCellsInBlueprint": 9,
+      "outward": {
+        "ok": true,
+        "frames": 131,
+        "reached": 10,
+        "reason": null
+      },
+      "inward": {
+        "ok": true,
+        "frames": 131,
+        "reached": 10,
+        "reason": null
+      }
+    }
+  ],
+  "productionAdmitted": false,
+  "savesChanged": false
+}

@@ -1,0 +1,78 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+  "chapters": [
+    "The First Ascent",
+    "Under the Crown",
+    "The Return Route",
+    "A Line for the Next Crew",
+    "The Missing Return Mark",
+    "Reading the Needle",
+    "The Sealed Register"
+  ],
+  "gleamstep": [
+    {
+      "x": 282.5,
+      "z": 486.3,
+      "upper": 165.12,
+      "name": "Gleamstep Updraft",
+      "lower": 9
+    },
+    {
+      "x": 282.5,
+      "z": 531.7,
+      "upper": 165.12,
+      "name": "Gleamstep Updraft",
+      "lower": 9
+    }
+  ],
+  "sourceHarvests": [
+    3,
+    9,
+    8
+  ],
+  "origin": "http://127.0.0.1:49259/",
+  "release": "20261214-construction-cells-and-kite-read-rc1",
+  "build": "20261214-v1272",
+  "manifestSha256": "dd076254f08ebdd54fce9b890c594f8c4374343f804a7260fb4f6e7be2f51669",
+  "checkedAssets": [
+    "./src/main.mjs",
+    "./src/duplicative-rpg/stock-world.mjs",
+    "./src/duplicative-rpg/checkpoint-store.mjs",
+    "./src/veilreach-expansion/frontier-quests.mjs",
+    "./src/age-of-integration/windcut-survey-adventure.mjs",
+    "./src/veilreach-expansion/gleamstep-harvest.mjs",
+    "./src/veilreach-expansion/windcut-lift.mjs",
+    "./src/age-of-integration/needlewalk-register.mjs",
+    "./src/duplicative-rpg/needlewalk-register-projection.mjs",
+    "./src/age-of-integration/needlewalk-vault-traps.mjs"
+  ],
+  "from": 0,
+  "through": 2,
+  "resumedFromSha256": "6a47dfea5134a0ea2d42e2da3e3b8efc1e768b1072b028642423f1a5d19cf6a8",
+  "completed": [],
+  "errors": [],
+  "confirmations": [],
+  "stage": "The First Ascent",
+  "pass": false,
+  "steps": [],
+  "movementMs": 0,
+  "startedChromium": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/159.0.8154.58",
+    "revision": "@dddaafb376caed960222ec039fe068737c3bb2db",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "jsVersion": "15.9.128.52"
+  },
+  "failure": "locator.waitFor: Timeout 120000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: /^(?:The First Ascent|Adventure Journal)$/ }).getByRole('heading', { name: 'The First Ascent', exact: true }) to be visible\u001b[22m\n\n    at begin (C:\\Users\\Hunter\\.codex\\worktrees\\alpha1263-unification\\Mythwrought\\tests\\duplicative-rpg-v93-reading-stock-browser.mjs:165:73)\n    at async Array.<anonymous> (C:\\Users\\Hunter\\.codex\\worktrees\\alpha1263-unification\\Mythwrought\\tests\\duplicative-rpg-v93-reading-stock-browser.mjs:335:5)\n    at async file:///C:/Users/Hunter/.codex/worktrees/alpha1263-unification/Mythwrought/tests/duplicative-rpg-v93-reading-stock-browser.mjs:545:22",
+  "pose": {
+    "x": 272.49999815532954,
+    "z": 256.4726964300427,
+    "feet": 144.99999025512696,
+    "yaw": 3.141577618840426,
+    "seed": 27206,
+    "creative": false,
+    "onGround": true
+  },
+  "elapsedMs": 130819.41059999999
+}

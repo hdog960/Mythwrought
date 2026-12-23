@@ -1,0 +1,127 @@
+{
+  "baseline": "1e60232aedf9dc5fe40f3b246845a22da3c35246",
+  "node": "v26.15.0",
+  "environment": "win32",
+  "processesPerRevision": 3,
+  "processOrder": [
+    "before",
+    "after",
+    "after",
+    "before",
+    "before",
+    "after"
+  ],
+  "generatorAndSaveBytesExact": true,
+  "worlds": [
+    {
+      "seed": 27051,
+      "generator": "mythwrought-world-ascension-v47",
+      "admits": true,
+      "site": {
+        "region": [
+          0,
+          0
+        ],
+        "graphDigest": "fd1:45e73d4cd889a3fc",
+        "connection": [
+          380,
+          -136,
+          139
+        ],
+        "approach": [
+          [
+            379,
+            -136,
+            139
+          ]
+        ],
+        "socket": [
+          424,
+          -136,
+          139
+        ],
+        "offset": [
+          -1496,
+          -87,
+          -2160
+        ]
+      },
+      "cutDigest": "4c84c13cdf89bf9675803d935d9a0e6de2b918f9742ead0b24ec6c7f4448e020",
+      "saveDigest": "f68328af382f0adb02c02020d1842cb5b70cef9c323411d99692a074884565cb",
+      "landing": [
+        367,
+        -170,
+        143
+      ],
+      "timings": {
+        "before": [
+          5228.9618,
+          5288.3706999999995,
+          5427.980100000001
+        ],
+        "after": [
+          5016.244000000001,
+          4907.7506,
+          5091.0083
+        ]
+      },
+      "medianBeforeMs": 5288,
+      "medianAfterMs": 5016
+    },
+    {
+      "seed": 30248,
+      "generator": "mythwrought-world-ascension-v48",
+      "admits": true,
+      "site": {
+        "region": [
+          0,
+          0
+        ],
+        "graphDigest": "fd1:3108ee8d7a856891",
+        "connection": [
+          648,
+          -146,
+          129
+        ],
+        "approach": [
+          [
+            647,
+            -146,
+            129
+          ]
+        ],
+        "socket": [
+          772,
+          -146,
+          129
+        ],
+        "offset": [
+          -1504,
+          -57,
+          -2075
+        ]
+      },
+      "cutDigest": "58b10ef8b71a36a063373def626dd2e4cd8a57d490d9ae3fea5d5542b2737c07",
+      "saveDigest": "b07c8ec2e3519b9748227ac6452e6b0fa972c436dce069b3d0c4c9bd5e5e3594",
+      "landing": [
+        640,
+        -176,
+        138
+      ],
+      "timings": {
+        "before": [
+          8904.1265,
+          8781.272400000002,
+          8711.4249
+        ],
+        "after": [
+          7251.535800000001,
+          7457.218999999999,
+          7540.442800000001
+        ]
+      },
+      "medianBeforeMs": 8781,
+      "medianAfterMs": 7457
+    }
+  ]
+}

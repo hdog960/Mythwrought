@@ -1,0 +1,2 @@
+# Four-Winds Winter Trade Lodge admission 264
+Two independent Snow City sites, each four real grounded staffed vendors with 12 paid actions and eight stock replenishments, normal Save and independent cold reopen. Distinct original actual sealed runtime receipts retained; current projection verifies exact source role compatibility and prior catalog continuity. Current role patch is the previously tested exact receiving implementation. Raw SHA-256 artifact names.

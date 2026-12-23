@@ -1,0 +1,324 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:167826651:-3:-4",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:lumberyard:enchanted-forest:small:1",
+    "sourceVersion": "0a329532fb4cb5a6b20934e7b9d390074a5a8cfbd2aa1a0374a7dda6bed95633",
+    "origin": [
+      -1815,
+      12,
+      -2835
+    ],
+    "turns": 0
+  },
+  "pairSha256": "96436e6497a4f59ec6fbad41bfc5489343f1c94f32fb1863fc824b1ba0c5d1bd",
+  "manifestSha256": "e378fcb8d184dd83f1dc511c9a7bc3a15f16e8739998f0f5748cd04cef42a2a2",
+  "candidateOnly": true,
+  "installed": true,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "message": "exact sealed native yard and 5 physical paved road cells recovered",
+      "seconds": 27.085630100000003
+    },
+    {
+      "message": "actual first grounded worker day at freight station",
+      "seconds": 77.5592932
+    },
+    {
+      "message": "retained original first shift and exact stock receipt recovered; no placement or workday replay",
+      "seconds": 10.6977969
+    },
+    {
+      "message": "real normal UI purchased one Splitwood Slat at 120",
+      "seconds": 12.185189699999999
+    },
+    {
+      "message": "normal Settings Save and raw paid ledger persisted",
+      "seconds": 13.0070335
+    },
+    {
+      "message": "independent stopped-origin offline exact worker and paid ledger recovered",
+      "seconds": 24.9323775
+    }
+  ],
+  "nativeVerified": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:53063",
+    "profileAbsentMs": 1797973427743,
+    "launcherSha256": "c292803cd51e7b937cda8302164d6092ab7ca8804e88ec2a519b95e56da5bb59",
+    "helperSha256": "8410b48e6751d304b5cec87fc6481ccc46f5602ff5b8fb29f0afcc1ec66cb628",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1797973428456,
+        "requests": [
+          {
+            "requestId": "3C0F54FC1984D1EA9E336346125BF0B4",
+            "method": "GET",
+            "url": "http://127.0.0.1:53063/preboot",
+            "ms": 1797973428466
+          },
+          {
+            "requestId": "C4DFA35BE563FAA90B1AFA54A4600826",
+            "method": "GET",
+            "url": "http://127.0.0.1:53063/?alpha-preview",
+            "ms": 1797973442695
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "3C0F54FC1984D1EA9E336346125BF0B4",
+            "url": "http://127.0.0.1:53063/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1797973428472
+          },
+          {
+            "requestId": "C4DFA35BE563FAA90B1AFA54A4600826",
+            "url": "http://127.0.0.1:53063/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1797973442697
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:53063/preboot",
+            "ms": 1797973428475
+          },
+          {
+            "url": "http://127.0.0.1:53063/?alpha-preview",
+            "ms": 1797973442701
+          }
+        ],
+        "closedMs": 1797973506125,
+        "sessions": [
+          {
+            "name": "Session_13442447030722707",
+            "bytes": 11332,
+            "sha256": "5809e08a314465832a15eca060321ddebed8ff86173c424518143a76ca1b6970",
+            "createdMs": 1797973430722.5579,
+            "modifiedMs": 1797973456932.7617,
+            "visits": [
+              "http://127.0.0.1:53063/preboot",
+              "http://127.0.0.1:53063/?alpha-preview"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "activation": {
+    "ok": true,
+    "release": "20261222-alpha-moonbridge-two-town-trial-a",
+    "count": 1620,
+    "pins": {
+      "./": "dab8891a2c7e04d0a326aa2a44b0323a63d302a47f10bcd99909fa45d871ad23",
+      "./index.html": "dab8891a2c7e04d0a326aa2a44b0323a63d302a47f10bcd99909fa45d871ad23",
+      "./src/main.mjs": "c433fea537c4574ca42fa8502562113bc6fec1ad4587aa92b17ffa610b1d0e31",
+      "./src/civilization/ordinary-desert-village.mjs": "5e20234ee338d29e529d2e9e21d272a4eb2bff856adf4f8c01133392a85109f8",
+      "./src/civilization/original-forest-lumberyard.mjs": "41a026f1684388ebeeabb426d6e0fb0ef6fe3dbc4b6e8fe3f40211e469f9ab86"
+    }
+  },
+  "held": {
+    "receipt": {
+      "placementSha256": "298211e34c6e1e8b27a37139290f727dfc6d287094414f14dcc8da6472a51490",
+      "pavedStageSha256": "76747f704eed387a025d54c00b339ce1e5fadf5cd478c4e250d0ccd0456080be",
+      "plots": [
+        {
+          "canonicalId": "r3:lumberyard:enchanted-forest:small:1",
+          "sourceVersion": "0a329532fb4cb5a6b20934e7b9d390074a5a8cfbd2aa1a0374a7dda6bed95633",
+          "origin": [
+            -1815,
+            12,
+            -2835
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "physical": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "owners": {
+      "base": "7dbe0b5d99fd5edfab14694c5f761bec458d6e11902d01ab73910d282300fb25",
+      "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+      "pack2": "171034af00016407ed4ca1994870b3c6a4dd2dd0c89f067af6f4708d99f09535",
+      "manual14": "908bc5ba96ca0beef1943cfbb543e5732d895dcaf6f900f99b937ad4526697d4",
+      "pack5": "2172d3cf879c17ef3dd6d724c4577fec0a7866111ac1da45b5bdc1f2ecca2e8a",
+      "pack3": "cc27e70e4ba1211013b542cb95ebe654eae4b21080737644d4cb1cafee92c8e9"
+    }
+  },
+  "warm": {
+    "worker": {
+      "id": "civ:surface-v1:167826651:-3:-4:forest-lumberyard:lumber-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-sapling-depot",
+      "restored": true,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-2rx3vf-b",
+        "position": [
+          -1795.6135678874944,
+          14,
+          -2816.5000000705736
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "pose": {
+      "x": -1795.5,
+      "z": -2815.5,
+      "feet": 14.001469247,
+      "yaw": 3.141592653589793,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    },
+    "startedMs": 1797973591136,
+    "receipt": {
+      "placementSha256": "298211e34c6e1e8b27a37139290f727dfc6d287094414f14dcc8da6472a51490",
+      "pavedStageSha256": "76747f704eed387a025d54c00b339ce1e5fadf5cd478c4e250d0ccd0456080be",
+      "plots": [
+        {
+          "canonicalId": "r3:lumberyard:enchanted-forest:small:1",
+          "sourceVersion": "0a329532fb4cb5a6b20934e7b9d390074a5a8cfbd2aa1a0374a7dda6bed95633",
+          "origin": [
+            -1815,
+            12,
+            -2835
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "ledgerSha256": "915924f2234b584047e8f401381000deddb960e638bcc06cbf8d777e8742231d",
+    "workdaySha256": "e2f2d0817ba855623e52c18a9bbb0d7ae369d817db6694c55553bbe589bd553b",
+    "closedMs": 1797973604460
+  },
+  "verified": true,
+  "wallSeconds": 103.5391636,
+  "initialFailure": {
+    "sha256": "4c76edb1ecaa58a6f43e4cdd6ee8333f9b1bb19a48ab66d4dd960ede2a94a83e",
+    "failure": "AssertionError [ERR_ASSERTION]: actual numeric quote not 120\n    at file:///[local-project]/Mythwrought-Moonbridge-de668-DOT/run-moonbridge-genuine-two-town-browser.mjs:60:203",
+    "steps": [
+      {
+        "message": "exact sealed native yard and 5 physical paved road cells recovered",
+        "seconds": 27.085630100000003
+      },
+      {
+        "message": "actual first grounded worker day at freight station",
+        "seconds": 77.5592932
+      },
+      {
+        "message": "retained original first shift and exact stock receipt recovered; no placement or workday replay",
+        "seconds": 10.6977969
+      },
+      {
+        "message": "real normal UI purchased one Splitwood Slat at 120",
+        "seconds": 12.185189699999999
+      },
+      {
+        "message": "normal Settings Save and raw paid ledger persisted",
+        "seconds": 13.0070335
+      },
+      {
+        "message": "independent stopped-origin offline exact worker and paid ledger recovered",
+        "seconds": 24.9323775
+      }
+    ],
+    "wallSeconds": 78.3985058
+  },
+  "continuation": {
+    "startedMs": 1797973591133,
+    "retainedProfile": true,
+    "noReplayPlacementOrCycle": true,
+    "warmStartedMs": 1797973591136,
+    "initialWorkdaySha256": "63a3c656a9ef9c703479b773894f980b05e1bd3765b2502bb5f5fd2adf49c114",
+    "initialWorkday": {
+      "version": 1,
+      "id": "civ:surface-v1:167826651:-3:-4:forest-lumberyard:lumber-worker",
+      "placement": "298211e34c6e1e8b27a37139290f727dfc6d287094414f14dcc8da6472a51490",
+      "movement": {
+        "shift": 0,
+        "waypoint": 23,
+        "wait": 0.3333333333333333,
+        "position": [
+          -1795.6135678874944,
+          14,
+          -2816.5000000705736
+        ],
+        "completedCycles": 1
+      }
+    },
+    "ledgerBeforeSha256": "f12a145648cf02d6ef5c200c03fde5fed5de1e86425b171d6376ea6583e547da",
+    "warmClosedMs": 1797973604460,
+    "coldStartedMs": 1797973604479,
+    "wallSeconds": 25.140660600000004
+  },
+  "saved": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "startedMs": 1797973604479,
+    "fromServiceWorker": true,
+    "worker": {
+      "id": "civ:surface-v1:167826651:-3:-4:forest-lumberyard:lumber-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-sapling-depot",
+      "restored": true,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-2rx3vf-d",
+        "position": [
+          -1795.6135678874944,
+          14,
+          -2816.5000000705736
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "pose": {
+      "x": -1795.5,
+      "z": -2815.5,
+      "feet": 14.001469247,
+      "yaw": 3.141592653589793,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    },
+    "receipt": {
+      "placementSha256": "298211e34c6e1e8b27a37139290f727dfc6d287094414f14dcc8da6472a51490",
+      "pavedStageSha256": "76747f704eed387a025d54c00b339ce1e5fadf5cd478c4e250d0ccd0456080be",
+      "plots": [
+        {
+          "canonicalId": "r3:lumberyard:enchanted-forest:small:1",
+          "sourceVersion": "0a329532fb4cb5a6b20934e7b9d390074a5a8cfbd2aa1a0374a7dda6bed95633",
+          "origin": [
+            -1815,
+            12,
+            -2835
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "ledgerSha256": "915924f2234b584047e8f401381000deddb960e638bcc06cbf8d777e8742231d",
+    "workdaySha256": "e2f2d0817ba855623e52c18a9bbb0d7ae369d817db6694c55553bbe589bd553b",
+    "glError": 0,
+    "contextLost": false
+  }
+}

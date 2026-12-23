@@ -1,0 +1,503 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "generator": "mythwrought-world-ascension-v45",
+  "canonicalId": "r3:city-wall:desert:large:1",
+  "version": "d391f702e3b7df5cc98d298348ea6ff6d6ea594316c855cf01a2bef50e208b84",
+  "originalLimits": 68834,
+  "maximumFillDepth": 15,
+  "regionsInspected": 497,
+  "viableRegions": 84,
+  "fullyDesertDistricts": 14,
+  "explored": [
+    {
+      "seed": 179,
+      "site": {
+        "id": "civ:surface-v1:179:7:10",
+        "classification": "city",
+        "biome": "desert",
+        "center": [
+          5776,
+          11,
+          8083
+        ],
+        "radius": 48,
+        "minY": 5,
+        "maxY": 13,
+        "bearingSamples": 25,
+        "surfaceMaterials": [
+          3,
+          257,
+          258,
+          260,
+          261
+        ],
+        "waterSamples": 0
+      },
+      "tried": 1,
+      "distinctColumns": 8925,
+      "refusals": {
+        "biome-edge": 1
+      }
+    },
+    {
+      "seed": 180,
+      "site": {
+        "id": "civ:surface-v1:180:-10:11",
+        "classification": "city",
+        "biome": "desert",
+        "center": [
+          -7343,
+          9,
+          8798
+        ],
+        "radius": 48,
+        "minY": 3,
+        "maxY": 11,
+        "bearingSamples": 24,
+        "surfaceMaterials": [
+          3,
+          257,
+          258,
+          260,
+          261
+        ],
+        "waterSamples": 0
+      },
+      "tried": 9,
+      "distinctColumns": 36026,
+      "refusals": {
+        "unsupported-native-surface": 7,
+        "surface-rise": 1,
+        "foundation-budget": 1
+      }
+    },
+    {
+      "seed": 180,
+      "site": {
+        "id": "civ:surface-v1:180:14:-9",
+        "classification": "city",
+        "biome": "desert",
+        "center": [
+          11194,
+          8,
+          -6562
+        ],
+        "radius": 48,
+        "minY": 6,
+        "maxY": 11,
+        "bearingSamples": 24,
+        "surfaceMaterials": [
+          257,
+          258,
+          261
+        ],
+        "waterSamples": 0
+      },
+      "tried": 12,
+      "distinctColumns": 28770,
+      "refusals": {
+        "unsupported-native-surface": 10,
+        "foundation-budget": 1,
+        "surface-rise": 1
+      }
+    },
+    {
+      "seed": 42,
+      "site": {
+        "id": "civ:surface-v1:42:-9:-10",
+        "classification": "city",
+        "biome": "desert",
+        "center": [
+          -6559,
+          11,
+          -7289
+        ],
+        "radius": 48,
+        "minY": 5,
+        "maxY": 13,
+        "bearingSamples": 25,
+        "surfaceMaterials": [
+          256,
+          257,
+          258,
+          260,
+          261
+        ],
+        "waterSamples": 0
+      },
+      "tried": 1,
+      "distinctColumns": 11334,
+      "refusals": {
+        "protected-geometry": 1
+      }
+    },
+    {
+      "seed": 42,
+      "site": {
+        "id": "civ:surface-v1:42:-1:14",
+        "classification": "city",
+        "biome": "desert",
+        "center": [
+          -407,
+          11,
+          11124
+        ],
+        "radius": 48,
+        "minY": 4,
+        "maxY": 12,
+        "bearingSamples": 24,
+        "surfaceMaterials": [
+          257,
+          258,
+          261
+        ],
+        "waterSamples": 0
+      },
+      "tried": 1,
+      "distinctColumns": 2050,
+      "refusals": {
+        "unsupported-native-surface": 1
+      }
+    },
+    {
+      "seed": 42,
+      "site": {
+        "id": "civ:surface-v1:42:-15:6",
+        "classification": "city",
+        "biome": "desert",
+        "center": [
+          -11219,
+          8,
+          4901
+        ],
+        "radius": 48,
+        "minY": 4,
+        "maxY": 11,
+        "bearingSamples": 23,
+        "surfaceMaterials": [
+          257,
+          258,
+          261
+        ],
+        "waterSamples": 0
+      },
+      "tried": 5,
+      "distinctColumns": 21560,
+      "refusals": {
+        "unsupported-native-surface": 4,
+        "foundation-budget": 1
+      }
+    },
+    {
+      "seed": -88,
+      "site": {
+        "id": "civ:surface-v1:-88:0:-3",
+        "classification": "city",
+        "biome": "desert",
+        "center": [
+          448,
+          9,
+          -1896
+        ],
+        "radius": 48,
+        "minY": 4,
+        "maxY": 11,
+        "bearingSamples": 24,
+        "surfaceMaterials": [
+          257,
+          258,
+          260,
+          261
+        ],
+        "waterSamples": 0
+      },
+      "tried": 1,
+      "distinctColumns": 4509,
+      "refusals": {
+        "unsupported-native-surface": 1
+      }
+    },
+    {
+      "seed": -88,
+      "site": {
+        "id": "civ:surface-v1:-88:-9:10",
+        "classification": "city",
+        "biome": "desert",
+        "center": [
+          -6455,
+          8,
+          7982
+        ],
+        "radius": 48,
+        "minY": 4,
+        "maxY": 11,
+        "bearingSamples": 23,
+        "surfaceMaterials": [
+          257,
+          258,
+          260,
+          261
+        ],
+        "waterSamples": 0
+      },
+      "tried": 1,
+      "distinctColumns": 11334,
+      "refusals": {},
+      "accepted": {
+        "origin": [
+          -6689,
+          15,
+          7936
+        ],
+        "turns": 2,
+        "foundationCells": 67948,
+        "maximumSupport": 15,
+        "approaches": [
+          {
+            "openingId": "gate-0",
+            "threshold": [
+              -6313,
+              16,
+              8313
+            ],
+            "lane": [
+              [
+                -6313,
+                15,
+                8314
+              ],
+              [
+                -6313,
+                14,
+                8315
+              ],
+              [
+                -6313,
+                13,
+                8316
+              ],
+              [
+                -6313,
+                12,
+                8317
+              ],
+              [
+                -6313,
+                11,
+                8318
+              ],
+              [
+                -6313,
+                10,
+                8319
+              ],
+              [
+                -6313,
+                9,
+                8320
+              ],
+              [
+                -6313,
+                8,
+                8321
+              ],
+              [
+                -6313,
+                7,
+                8322
+              ],
+              [
+                -6313,
+                8,
+                8323
+              ]
+            ]
+          },
+          {
+            "openingId": "gate-0",
+            "threshold": [
+              -6314,
+              16,
+              8313
+            ],
+            "lane": [
+              [
+                -6314,
+                15,
+                8314
+              ],
+              [
+                -6314,
+                14,
+                8315
+              ],
+              [
+                -6314,
+                13,
+                8316
+              ],
+              [
+                -6314,
+                12,
+                8317
+              ],
+              [
+                -6314,
+                11,
+                8318
+              ],
+              [
+                -6314,
+                10,
+                8319
+              ],
+              [
+                -6314,
+                9,
+                8320
+              ],
+              [
+                -6314,
+                8,
+                8321
+              ],
+              [
+                -6314,
+                7,
+                8322
+              ],
+              [
+                -6314,
+                7,
+                8323
+              ]
+            ]
+          },
+          {
+            "openingId": "gate-1",
+            "threshold": [
+              -6499,
+              16,
+              8313
+            ],
+            "lane": [
+              [
+                -6499,
+                15,
+                8314
+              ],
+              [
+                -6499,
+                14,
+                8315
+              ],
+              [
+                -6499,
+                13,
+                8316
+              ],
+              [
+                -6499,
+                12,
+                8317
+              ],
+              [
+                -6499,
+                11,
+                8318
+              ],
+              [
+                -6499,
+                11,
+                8319
+              ],
+              [
+                -6499,
+                11,
+                8320
+              ],
+              [
+                -6499,
+                11,
+                8321
+              ],
+              [
+                -6499,
+                11,
+                8322
+              ],
+              [
+                -6499,
+                11,
+                8323
+              ]
+            ]
+          },
+          {
+            "openingId": "gate-1",
+            "threshold": [
+              -6500,
+              16,
+              8313
+            ],
+            "lane": [
+              [
+                -6500,
+                15,
+                8314
+              ],
+              [
+                -6500,
+                14,
+                8315
+              ],
+              [
+                -6500,
+                13,
+                8316
+              ],
+              [
+                -6500,
+                12,
+                8317
+              ],
+              [
+                -6500,
+                11,
+                8318
+              ],
+              [
+                -6500,
+                11,
+                8319
+              ],
+              [
+                -6500,
+                11,
+                8320
+              ],
+              [
+                -6500,
+                11,
+                8321
+              ],
+              [
+                -6500,
+                11,
+                8322
+              ],
+              [
+                -6500,
+                11,
+                8323
+              ]
+            ]
+          }
+        ],
+        "approachFill": 92,
+        "naturalPlanDigest": "c51921c5f56c5dba04f80cce618f894daa81cfd49b5ac4b2d37f21da3a521ea6"
+      }
+    }
+  ],
+  "originalSaveUnchanged": true
+}

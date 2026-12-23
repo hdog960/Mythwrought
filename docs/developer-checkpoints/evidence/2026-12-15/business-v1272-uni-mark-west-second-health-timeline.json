@@ -1,0 +1,90 @@
+{
+  "health": [
+    {
+      "at": 551530000,
+      "pose": {
+        "x": 272.49999999980577,
+        "y": 8.9999908203125,
+        "z": 408.9885855579704,
+        "yaw": 3.14159265356933,
+        "pitch": -0.22
+      },
+      "outcome": {
+        "after": 92,
+        "amount": 8,
+        "before": 100
+      }
+    }
+  ],
+  "journal": [
+    {
+      "at": 484580000,
+      "pose": {
+        "x": 275.5,
+        "y": 166.9999903527833,
+        "z": 522.3998729770343,
+        "yaw": -0.07461868034680803,
+        "pitch": -0.8692253728779659
+      },
+      "revision": 1,
+      "claim": "discovery:quest:frontier-survey-needlewatch-mark",
+      "source": "adventure:quest:accept",
+      "outcome": {
+        "evidence": {
+          "quest": "discovery:quest:frontier-survey-needlewatch-mark"
+        },
+        "progress": {
+          "stage": 0,
+          "status": "active"
+        },
+        "questId": "discovery:quest:frontier-survey-needlewatch-mark"
+      }
+    },
+    {
+      "at": 629380000,
+      "pose": {
+        "x": 214.50000000163666,
+        "y": 147.00077052856446,
+        "z": 264.6071475980732,
+        "yaw": -3.1415926383149486,
+        "pitch": -0.22
+      },
+      "revision": 2,
+      "claim": "veilreach:needlewatch-relay",
+      "source": "frontier-site-visited",
+      "outcome": {
+        "evidence": {
+          "before": 6,
+          "id": "veilreach:needlewatch-relay",
+          "point": [
+            214,
+            147,
+            264
+          ]
+        },
+        "progress": {
+          "stage": 1,
+          "status": "active"
+        },
+        "questId": "discovery:quest:frontier-survey-needlewatch-mark"
+      }
+    }
+  ],
+  "gathering": [
+    {
+      "at": 773040000,
+      "pose": {
+        "x": 37.430319790389575,
+        "y": 7.999990800781235,
+        "z": 94.59681366666838,
+        "yaw": 1.6610575156896554,
+        "pitch": -0.046510530288789174
+      },
+      "revision": 7,
+      "claim": "fallen-bough:38:9:94:1",
+      "source": "harvest:woodcutting:fallen-giant-bough"
+    }
+  ],
+  "clock": 902480000,
+  "revision": 63
+}

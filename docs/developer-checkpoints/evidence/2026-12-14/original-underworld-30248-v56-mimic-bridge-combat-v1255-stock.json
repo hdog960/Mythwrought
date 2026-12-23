@@ -1,0 +1,220 @@
+{
+  "release": "20261214-upper-trade-receiving-rc1",
+  "chromium": "159.0.8154.58",
+  "seed": 30248,
+  "generator": "mythwrought-world-ascension-v56",
+  "dungeon": {
+    "id": "fd:v1:30248:0:0",
+    "graph": "fd1:3108ee8d7a856891",
+    "entrance": [
+      783,
+      -146,
+      129
+    ],
+    "hub": [
+      813,
+      -146,
+      129
+    ],
+    "socket": [
+      772,
+      -146,
+      129
+    ],
+    "theme": "forbidden-archives",
+    "architecture": 6,
+    "closedGates": 19
+  },
+  "prepared": {
+    "frames": 7439,
+    "revision": 15,
+    "rooms": [
+      "r0.0",
+      "r0.1",
+      "r0.10",
+      "r0.12",
+      "r0.15",
+      "r0.2",
+      "r0.4",
+      "r0.5",
+      "r1.0",
+      "r1.15",
+      "r1.4",
+      "r1.6",
+      "r1.7"
+    ],
+    "openDoors": [
+      "e54"
+    ],
+    "bridge": {
+      "id": "mimic-bridge:r1.15",
+      "roomId": "r1.15",
+      "walkway": {
+        "id": "walkway:r1.15",
+        "dungeonId": "fd:v1:30248:0:0",
+        "roomId": "r1.15",
+        "x": 813,
+        "y": -159,
+        "z": 129,
+        "deck": [
+          [
+            817,
+            -157,
+            123
+          ],
+          [
+            817,
+            -157,
+            124
+          ],
+          [
+            818,
+            -157,
+            123
+          ],
+          [
+            818,
+            -157,
+            124
+          ],
+          [
+            819,
+            -157,
+            123
+          ],
+          [
+            819,
+            -157,
+            124
+          ]
+        ]
+      },
+      "socket": [
+        818.5,
+        -158,
+        123.5
+      ]
+    }
+  },
+  "landed": {
+    "x": 818.3816679573181,
+    "z": 123.5,
+    "feet": -158.00000984683243,
+    "yaw": 1.5707963267948966,
+    "seed": 30248,
+    "creative": false,
+    "onGround": true
+  },
+  "actor": {
+    "id": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:mimic-bridge:r1.15:member:0",
+    "encounterId": "encounter:mimic-bridge:r1.15",
+    "actor": {
+      "position": [
+        818.5,
+        -158,
+        123.5
+      ],
+      "health": 42,
+      "state": "idle",
+      "height": 1.15,
+      "grounded": true,
+      "motionMode": "walk"
+    },
+    "visible": true
+  },
+  "collapse": {
+    "kind": "dungeon-mimic-bridge-collapsed",
+    "walkwayId": "walkway:r1.15",
+    "proposalId": "fd:v1:30248:0:0/walkway:r1.15:1",
+    "cells": [
+      [
+        817,
+        -157,
+        123
+      ],
+      [
+        817,
+        -157,
+        124
+      ],
+      [
+        818,
+        -157,
+        123
+      ],
+      [
+        818,
+        -157,
+        124
+      ],
+      [
+        819,
+        -157,
+        123
+      ],
+      [
+        819,
+        -157,
+        124
+      ]
+    ],
+    "layoutDigest": "fd1:3108ee8d7a856891"
+  },
+  "admission": {
+    "kind": "dungeon-bridge-mimic-admitted",
+    "record": {
+      "id": "mimic-bridge:r1.15",
+      "checkpoint": "{\"id\":\"mimic-bridge:r1.15\",\"deck\":\"{\\\"binding\\\":\\\"[\\\\\\\"fd:v1:30248:0:0\\\\\\\",\\\\\\\"walkway:r1.15\\\\\\\",[[817,-157,123],[817,-157,124],[818,-157,123],[818,-157,124],[819,-157,123],[819,-157,124]]]\\\",\\\"state\\\":{\\\"id\\\":\\\"walkway:r1.15\\\",\\\"phase\\\":\\\"collapsed\\\",\\\"until\\\":0,\\\"serial\\\":1,\\\"proposalId\\\":null,\\\"tick\\\":202}}\",\"actor\":\"{\\\"binding\\\":\\\"[{\\\\\\\"seed\\\\\\\":30248,\\\\\\\"profile\\\\\\\":\\\\\\\"mythwrought-world-ascension-v56\\\\\\\",\\\\\\\"sourceVersion\\\\\\\":\\\\\\\"fd-v48-generated-site-r1\\\\\\\",\\\\\\\"dungeonId\\\\\\\":\\\\\\\"fd:v1:30248:0:0\\\\\\\",\\\\\\\"layoutVersion\\\\\\\":1,\\\\\\\"layoutDigest\\\\\\\":\\\\\\\"fd1:3108ee8d7a856891\\\\\\\"},\\\\\\\"mimic-bridge:r1.15\\\\\\\",\\\\\\\"mimic-bridge\\\\\\\",\\\\\\\"fd-species:dungeon-mimic\\\\\\\",{\\\\\\\"center\\\\\\\":[818.5,-158,123.5],\\\\\\\"air\\\\\\\":[[817,-158,122],[817,-157,122],[817,-158,123],[817,-157,123],[817,-158,124],[817,-157,124],[818,-158,122],[818,-157,122],[818,-158,123],[818,-157,123],[818,-158,124],[818,-157,124],[819,-158,122],[819,-157,122],[819,-158,123],[819,-157,123],[819,-158,124],[819,-157,124]],\\\\\\\"support\\\\\\\":[[817,-159,122],[817,-159,123],[817,-159,124],[818,-159,122],[818,-159,123],[818,-159,124],[819,-159,122],[819,-159,123],[819,-159,124]],\\\\\\\"body\\\\\\\":[817.98,-158,122.98,819.02,-156.85,124.02]},null,null]\\\",\\\"state\\\":{\\\"id\\\":\\\"mimic-bridge:r1.15\\\",\\\"phase\\\":\\\"spent\\\",\\\"until\\\":0,\\\"serial\\\":1,\\\"proposal\\\":null,\\\"tick\\\":204}}\"}",
+      "receipt": {
+        "id": "[{\"seed\":30248,\"profile\":\"mythwrought-world-ascension-v56\",\"sourceVersion\":\"fd-v48-generated-site-r1\",\"dungeonId\":\"fd:v1:30248:0:0\",\"layoutVersion\":1,\"layoutDigest\":\"fd1:3108ee8d7a856891\"},\"mimic-bridge:r1.15\",1,\"admit\"]",
+        "actorId": "[{\"seed\":30248,\"profile\":\"mythwrought-world-ascension-v56\",\"sourceVersion\":\"fd-v48-generated-site-r1\",\"dungeonId\":\"fd:v1:30248:0:0\",\"layoutVersion\":1,\"layoutDigest\":\"fd1:3108ee8d7a856891\"},\"mimic-bridge:r1.15\",\"actor\"]",
+        "speciesId": "fd-species:dungeon-mimic",
+        "status": "committed",
+        "receiptId": "gi2:17"
+      }
+    }
+  },
+  "combat": {
+    "hits": [
+      34,
+      26,
+      18,
+      10,
+      2,
+      0
+    ],
+    "defeat": {
+      "kind": "dungeon-defeat",
+      "receipt": {
+        "operationId": "[30248,\"mythwrought-world-ascension-v56\",\"fd-v48-generated-site-r1\",\"fd:v1:30248:0:0\",1,\"fd1:3108ee8d7a856891\",\"member-defeat\",\"fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:mimic-bridge:r1.15:member:0\"]",
+        "encounterId": "encounter:mimic-bridge:r1.15",
+        "status": "committed",
+        "outcome": "defeated",
+        "actorIds": [
+          "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:mimic-bridge:r1.15:member:0"
+        ],
+        "tick": 1,
+        "receiptId": "gi2:18"
+      }
+    },
+    "damage": {
+      "before": 100,
+      "afterFirstLunge": 90,
+      "afterDefeat": 90
+    }
+  },
+  "exactOfflineMimicBridge": true,
+  "unchangedTerrain": true,
+  "startupTimings": [
+    {
+      "phase": "walk the native route to the original mimic bridge",
+      "seed": 30248,
+      "elapsedMs": 15716
+    },
+    {
+      "phase": "recover the exact deck and terminal bridge Mimic receipt offline",
+      "seed": 30248,
+      "elapsedMs": 15609
+    }
+  ]
+}

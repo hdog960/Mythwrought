@@ -4,7 +4,7 @@
 // Pack2LiveWorld adapter used by player mesh, raycast, collision and editing.
 import {VoxelWorld,withM8SaveReplay} from '../voxel.mjs';
 import {worldSeedFromText} from '../seeds.mjs';
-import {loadWorldSafe,saveWorldSafe,importWorldData,parseWorldData,MAX_IMPORT_BYTES} from '../persistence.mjs';
+import {assertAuthoredTerrainSlot,loadWorldSafe,saveWorldSafe,importWorldData,parseWorldData,MAX_IMPORT_BYTES} from '../persistence.mjs';
 import {Pack2LiveWorld,loadPack2LiveWorld,savePack2LiveWorld,
   pack2ExportBundle,pack2ImportBundle} from '../pack2-world.mjs';
 import {FourRegionWorld,fourRegionProfile,FOUR_REGION_GENERATOR,
@@ -65,7 +65,7 @@ function validChoice(c){
  * M2 integration approval. This returns the ACTUAL Pack2LiveWorld wrapper,
  * not the older read-only biome viewport or a second gameplay world.
  */
-export function openM2World(storage,choice){
+export function openM2World(storage,choice,{authoredTerrain}={}){
   if(!validChoice(choice))throw Error('Invalid/unconfirmed M2 world choice');
   const fresh=choice.mode!==M2_WORLD_MODE.OPEN;
   const newGenerator=choice.mode===M2_WORLD_MODE.CREATE_SNOW_P1?SNOW_P1_GENERATOR:
@@ -76,7 +76,7 @@ export function openM2World(storage,choice){
     M5_EXPERIMENTAL_GENERATOR:choice.mode===M2_WORLD_MODE.IMPORT_PROFILE?
       choice.generator:FOUR_REGION_GENERATOR;
   const result=loadFourRegionWorld(storage,choice.seed,{
-    enableNew:fresh,newGenerator
+    enableNew:fresh,newGenerator,authoredTerrain
   });
   if(fresh&&(!result.created||result.mode!=='four-regions'||
      result.world.generationProfile.generator!==newGenerator))
@@ -99,18 +99,20 @@ export function openM2World(storage,choice){
  * If either step fails, do not pretend an atomic success: surface a FAILED
  * result including whether a sidecar write may already have completed.
  */
-export function saveM2World(storage,world,{allowReplaceCorrupt=false}={}){
+export function saveM2World(storage,world,{select=true,allowReplaceCorrupt=false,includeReadback=false}={}){
   // Ordinary current-profile saves only. Explicit recovery/import and all
   // historical generators keep the original cold validation path.
-  const operation=()=>saveM2WorldOriginal(storage,world,{allowReplaceCorrupt});
+  const operation=()=>saveM2WorldOriginal(storage,world,{select,allowReplaceCorrupt,includeReadback});
   return !allowReplaceCorrupt&&Object.getPrototypeOf(world?.base??{})===FourRegionWorld.prototype?
     withM8SaveReplay(world.base,operation):operation();
 }
-function saveM2WorldOriginal(storage,world,{allowReplaceCorrupt=false}={}){
+function saveM2WorldOriginal(storage,world,{select,allowReplaceCorrupt,includeReadback}){
   if(!(world instanceof Pack2LiveWorld)||
      !(world.base instanceof VoxelWorld)||world.seed!==world.base.seed)
     throw Error('Expected real Pack2LiveWorld with VoxelWorld base');
   const profiled=world.base instanceof FourRegionWorld;
+  const {authoredTerrain}=world.base;
+  assertAuthoredTerrainSlot(storage,world.seed,authoredTerrain);
   const metadata=readFourRegionProfile(storage,world.seed);
   if(profiled&&!metadata)throw Error('Missing biome profile: save refused');
   if(profiled&&JSON.stringify(metadata.profile)!==
@@ -121,14 +123,17 @@ function saveM2WorldOriginal(storage,world,{allowReplaceCorrupt=false}={}){
   if(!p2.ok)return Object.freeze({ok:false,stage:'pack2',
     partialCommit:false,reason:p2.reason});
   let base;
-  try{base=profiled?saveFourRegionWorld(storage,world.base,{allowReplaceCorrupt}):
-    saveWorldSafe(storage,world,{allowReplaceCorrupt});}
+  // The combined reopen below verifies both profile-aware terrain and Pack 2.
+  // Reuse that verification for the normal save instead of restoring terrain twice.
+  try{base=profiled?saveFourRegionWorld(storage,world.base,{select,allowReplaceCorrupt,deferReloadVerification:!allowReplaceCorrupt}):
+    saveWorldSafe(storage,world,{select,allowReplaceCorrupt});}
   catch(e){return Object.freeze({ok:false,stage:'base',
     partialCommit:!p2.unchanged,reason:String(e)});}
   if(!base?.ok)return Object.freeze({ok:false,stage:'base',
     partialCommit:!p2.unchanged,reason:base?.detail||base?.reason||'Save failed'});
+  let reopened;
   try{
-    const reopened=openM2World(storage,planM2WorldChoice(String(world.seed)));
+    reopened=openM2World(storage,planM2WorldChoice(String(world.seed)),{authoredTerrain});
     if(JSON.stringify(reopened.world.save())!==JSON.stringify(world.save())||
        JSON.stringify(reopened.world.pack2Snapshot())!==
        JSON.stringify(world.pack2Snapshot())||
@@ -137,7 +142,7 @@ function saveM2WorldOriginal(storage,world,{allowReplaceCorrupt=false}={}){
   }catch(e){return Object.freeze({ok:false,stage:'verify',
     partialCommit:true,reason:String(e)});}
   return Object.freeze({ok:true,mode:profiled?'four-regions':'legacy',
-    pack2Unchanged:Boolean(p2.unchanged)});
+    pack2Unchanged:Boolean(p2.unchanged),...(includeReadback?{reopened}:{})});
 }
 
 /** Profile-bearing export is NEVER silently flattened to plain schema-1.
@@ -154,37 +159,42 @@ export function exportM2World(world){
   }
   return JSON.stringify(pack2ExportBundle(world));
 }
-export function inspectM2WorldExport(raw){
+export function inspectM2WorldExport(raw,{authoredTerrain}={}){
   if(typeof raw!=='string'||raw.length>20*1024*1024)
     throw Error('Invalid or oversized M2 world export');
   const record=JSON.parse(raw);
   if(!record||typeof record!=='object'||Array.isArray(record))
     throw Error('Malformed world export');
   if(record.kind==='mythwrought-four-biomes-export'){
-    if(Object.keys(record).sort().join(',')!=='kind,pack2,profile,version,world')
+    const hasReference=record.version===2&&Object.hasOwn(record,'authoredTerrain');
+    const fields=hasReference?'authoredTerrain,kind,pack2,profile,version,world':'kind,pack2,profile,version,world';
+    if(Object.keys(record).sort().join(',')!==fields)
       throw Error('Incomplete biome export: profile and Pack 2 required');
     const {pack2,...baseBundle}=record;
-    const base=inspectFourRegionExport(JSON.stringify(baseBundle));
+    const base=inspectFourRegionExport(JSON.stringify(baseBundle),{authoredTerrain});
     const world=pack2ImportBundle({pack2},base);
     return Object.freeze({mode:'four-regions',world,seed:base.seed});
   }
   if(Object.hasOwn(record,'profile')||Object.hasOwn(record,'kind'))
     throw Error('Profile-bearing export cannot be treated as legacy');
+  if(authoredTerrain!==undefined)throw Error('Legacy portable save lacks an authored terrain reference');
   const base=importWorldData(raw),world=pack2ImportBundle(record,base);
   return Object.freeze({mode:'legacy',world,seed:base.seed});
 }
 
-export function inspectSnapshotWorld(raw,seed){
+export function inspectSnapshotWorld(raw,seed,{authoredTerrain,resolveAuthoredTerrain}={}){
   if(typeof raw!=='string'||raw.length>MAX_IMPORT_BYTES)throw Error('Snapshot is invalid or oversized');
   const record=JSON.parse(raw);
   if(record?.kind!=='mythwrought-four-biomes-export'){
     if(record&&(Object.hasOwn(record,'profile')||Object.hasOwn(record,'kind')))
       throw Error('Unsupported snapshot profile');
+    if(authoredTerrain!==undefined)throw Error('Legacy snapshot lacks an authored terrain reference');
     const world=importWorldData(raw);
     if(seed!==undefined&&seed!==world.seed)throw Error('Snapshot world seed mismatch');
     return world;
   }
-  const {world}=inspectM2WorldExport(raw);
+  const terrain=authoredTerrain??(record.version===2?resolveAuthoredTerrain?.(record.profile?.seed):undefined);
+  const {world}=inspectM2WorldExport(raw,{authoredTerrain:terrain});
   if(seed!==undefined&&seed!==world.seed)throw Error('Snapshot world seed mismatch');
   return world;
 }

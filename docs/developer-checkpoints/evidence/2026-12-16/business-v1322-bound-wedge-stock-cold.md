@@ -1,0 +1,26 @@
+# Bound Wedge stock offline recovery
+
+The archived v1315 revision 203 is the genuine seed `27206` Windfold Needlewalk v93 Duplicative RPG world. Its original archived `frontier-tool-selection` is at tick `976030000`. The closed owner archive SHA-256 `514f4833b27ed17aaa180cee03079461a33d9dbd33c55be9a59a55ab777b2166` was verified while extracting a fresh disposable profile. The original was left intact. The recovered clock is `1799050000`, after the selection and before the recorded loss at `1836990000`. [Original native gear recording](business-v1312-original-bound-wedge-history.md) · [Preserved revision 203](business-v1315-weathered-history-r203-closed-owner.tar.gz)
+
+Stock v1322 installed the exact official-candidate asset package in an empty profile. A separate process received the unchanged signed owner files and opened through its registered worker after the origin returned `ECONNREFUSED`. Revision 203 recovered byte-exactly with the original generation identity, old slots, one completed 161,566-event tape and saved clock. The retired tape SHA-256 was `a7376f35840de38fb1112e89fcf5ec0475e1f970ae451cfee35779d27e94ad6e`. The active game projected `artifice:tool:bound-wedge` onto actor 1 only. Actor 2 equipment was empty and the runtime reported zero replay backlog. The preserved stock tape contained the exact gear selection and original death. No page errors occurred. Installation took 74.019 seconds and the complete scoped run took 87.365 seconds. [Exact cold report](business-v1322-bound-wedge-stock-cold.json) · [Raw owner inventory](business-v1322-bound-wedge-original-inventory.json) · [Scoped reproducer](business-v1322-bound-wedge-stock-reproduction.tar.gz)
+
+This qualifies installed readback after the recorded selection. Observing the selection live at its exact original tick on stock hardware remains separate and still uses the authentic r202 archive. The run created no new historical life or current inventory item. Device performance and general release gates remain open.
+
+## Original r202 timing attempt
+
+An independent current Chromium 156 process opened the exact r202 save through its installed worker with the origin stopped. The bootstrap install took 77.816 seconds. It confirmed the original 161,566-event history and the Bound Wedge selection due at tick 976030000. The saved clock was 1570000 and the latest retained sample was tick 10910000 after 270.685 wall seconds of playback. That is 9.340 game seconds at about 0.0345 times real time. At that rate the original action was approximately 7.8 wall hours away. The operator stopped only the disposable test. The trace records the expected browser-close exception after termination. The authentic source archive and the independently verified r203 profile were preserved. Live selection, a new normal Save and independent recovery for this r202 journey remain open.
+
+The earlier v1315 exact r202 archive ran at nearly real time. The stock temporal frame clamp and step source are unchanged. The current run did not record enough renderer or scheduling data to distinguish the cause. Before another full replay, sample rendered frames, stock clock, visibility, frame phases, process CPU, chunk queues and backlog for 10–15 seconds during the next scheduled stock session. Keep the normal clock and all acceptance tolerances.
+
+[Preserved partial trace](business-v1322-bound-wedge-ontime-partial.json) · [Earlier live resource samples](business-v1315-weathered-history-stock-replay-resources.jsonl)
+
+
+## On-time stock completion from the original r202 save
+
+The fresh-tab control closed five Chromium-restored tabs and advanced 14.950 game seconds in 15.171 wall seconds at 854 rendered frames, with no sampled replay backlog. The earlier restored-tab sample advanced 0.480 game seconds in 15.051 seconds at 14 frames. This comparison measures the same sealed game and owner history on this Cloud Chromium configuration. The stock clock and acceptance tolerances stayed fixed.
+
+The complete exact v1322 witness reopened the authentic r202 owner through its installed worker and kept a sole fresh tab. Both actors began with empty equipment. The original receipt at tick 976030000 equipped the Bound Wedge on actor 1. The observed live bracket was 975900000 through 976170000, with actor 2 still empty and replay backlog clear. The transition appeared after 977.698 seconds of measured stock playback. The full test took 999.352 wall seconds.
+
+Normal Settings Save produced revision 203 at tick 976370000. The exact 161,566-event completed lifetime has SHA256 `a7376f35840de38fb1112e89fcf5ec0475e1f970ae451cfee35779d27e94ad6e`. A separate Chromium 156 process reopened through the exact installed worker with the origin stopped and matched the new save and owner graph byte for byte. The new active owner hash is `bf1a565c2b3a28e9c627e785fe6d865da3f1a004ccbe5d286b4c2e8a1b583ffb`. The earlier independent r203 witness at clock 1799050000 remains a distinct preserved save.
+
+[On-time stock and cold proof](business-v1322-bound-wedge-stock-ontime.json) · [Closed owner archive](business-v1322-bound-wedge-ontime-r203-closed-owner.tar.gz) · [Exact reproduction and timing controls](business-v1322-bound-wedge-ontime-reproduction.tar.gz)

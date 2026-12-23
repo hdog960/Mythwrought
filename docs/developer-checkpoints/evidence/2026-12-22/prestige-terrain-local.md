@@ -1,0 +1,5 @@
+# Local Prestige terrain successor — 2026-12-22
+Preserves the 231-entry local Kestrel catalog and Duneflute worker successor. No remote publication.
+- Exact source-derived Snow/Forest whole-tree closure, natural Snow details, protected owner/landmark/water refusals, natural capped cave-bearing support and wider road/biome/footprint planning. Five-block cut depth persists; aggregate cut count is checked against the actual brush budget rather than 24.
+- Independent Rimeglass native Pinewick 43.04s (9 groups/349 cells) and Frostfold 48.64s (14 groups/203 cells) passed. Both source-specific final readers passed. Installed proof on related sealed scratch 1493001001: Pinewick 56.027s and Frostfold 162.137s, normal Save and independent stopped-origin recovery; the latter needed the actual authored rear route to load final render owner. Neither report is relabeled to this successor.
+- Native controls: 20 prior successful controls; updated cut policy 3/3; paired evidence 12/12 against exact archived bytes. Rimeglass stock two-site intake ready-for-owner-write on captured seal, pending stock production integration/readback.

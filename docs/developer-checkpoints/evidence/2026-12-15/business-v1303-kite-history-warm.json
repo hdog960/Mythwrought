@@ -1,0 +1,973 @@
+{
+  "seed": 27206,
+  "release": "20261214-construction-cells-and-kite-read-rc1",
+  "manifestSha256": "dd076254f08ebdd54fce9b890c594f8c4374343f804a7260fb4f6e7be2f51669",
+  "origin": "http://127.0.0.1:49259/",
+  "target": {
+    "release": "20261216-original-receiving-rc1",
+    "version": "20261216-v1303",
+    "manifestSha": "2740538fc58f11d2be9211ed7df3658e68796f3e8252d2006ac3af8e6b82c68c",
+    "workerSha": "ca7298ca1e716aa08e859e11f7f29065c5f1a481e8c8ad1b8892db3fd4e55bed",
+    "shellSha": "d54792e931458b42bba8d577d1d23e16a30f835acd7588391291c048b324c29a"
+  },
+  "mode": "--warm",
+  "stage": "stock next-life historical replay and save verified",
+  "startedUtc": "2026-12-16T04:23:57.714Z",
+  "originalProfile": "/dev/shm/mythwrought-business-v1272-kite-cold.FEKUkN/kite",
+  "originalRecordingSha": "323e6b6094924c3a4895c33b4e09f500aebd9fac004276ad7328aeec1e23b1b3",
+  "due": [
+    176690000,
+    177950000
+  ],
+  "browserErrors": [],
+  "pass": true,
+  "wallMs": 344870,
+  "firstUpdate": {
+    "run": "run-kite-c",
+    "startedUtc": "2026-12-16T04:19:54.899Z",
+    "wallMs": 97842
+  },
+  "borrowedClosedCopy": "run-kite-b",
+  "wallMsIncludingPreservedPause": 587686,
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/156.0.8078.79",
+    "revision": "@a21ce95c24ce3964416f09ae1862f53f319eb4d0",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "jsVersion": "15.6.75.27"
+  },
+  "transport": "net::ERR_INTERNET_DISCONNECTED",
+  "initial": {
+    "state": {
+      "revision": 7,
+      "original": {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "dimension": "overworld",
+        "startTime": 720000000,
+        "spawn": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        },
+        "profile": {
+          "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "kind": "mythwrought-generation-profile",
+          "seed": 27206,
+          "version": 1
+        }
+      },
+      "player": {
+        "id": 1,
+        "dimension": "overworld",
+        "pose": {
+          "x": 272.4999994453141,
+          "y": 144.99999025512696,
+          "z": 256.4330521609054,
+          "yaw": 3.1415859740503493,
+          "pitch": -0.22
+        }
+      },
+      "statistics": {
+        "lifetime": 1,
+        "historicalLives": 0,
+        "currentTime": 179070000,
+        "totalTime": 179070000,
+        "activeHistoricalLives": 0,
+        "fastestSuccessful": null,
+        "bossTimes": {},
+        "discoveredColumns": 1858,
+        "materializedColumns": 1858
+      },
+      "paused": false,
+      "replayBacklog": false,
+      "health": 100,
+      "inventory": {}
+    },
+    "pose": {
+      "x": 272.4999994453141,
+      "z": 256.4330521609054,
+      "feet": 144.99999025512696,
+      "yaw": 3.1415859740503493,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "profile": {
+      "kind": "mythwrought-generation-profile",
+      "version": 1,
+      "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+      "seed": 27206
+    }
+  },
+  "initialOwner": {
+    "revision": 7,
+    "original": {
+      "seed": 27206,
+      "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+      "dimension": "overworld",
+      "startTime": 720000000,
+      "spawn": {
+        "x": 0.5,
+        "y": 6,
+        "z": 0.5,
+        "yaw": 3.141592653589793,
+        "pitch": -0.12
+      },
+      "profile": {
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "kind": "mythwrought-generation-profile",
+        "seed": 27206,
+        "version": 1
+      }
+    },
+    "player": {
+      "id": 1,
+      "dimension": "overworld",
+      "pose": {
+        "x": 272.4999994453141,
+        "y": 144.99999025512696,
+        "z": 256.4330521609054,
+        "yaw": 3.1415859740503493,
+        "pitch": -0.22
+      }
+    },
+    "statistics": {
+      "lifetime": 1,
+      "historicalLives": 0,
+      "currentTime": 179630000,
+      "totalTime": 179630000,
+      "activeHistoricalLives": 0,
+      "fastestSuccessful": null,
+      "bossTimes": {},
+      "discoveredColumns": 1858,
+      "materializedColumns": 1858
+    },
+    "paused": false,
+    "replayBacklog": false,
+    "health": 100,
+    "inventory": {
+      "artifice:material:frontier-molted-kite-quill": 2
+    }
+  },
+  "before": {
+    "revision": 7,
+    "clock": 178760000,
+    "identity": {
+      "seed": 27206,
+      "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+      "dimension": "overworld",
+      "startTime": 720000000,
+      "spawn": {
+        "x": 0.5,
+        "y": 6,
+        "z": 0.5,
+        "yaw": 3.141592653589793,
+        "pitch": -0.12
+      },
+      "profile": {
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "kind": "mythwrought-generation-profile",
+        "seed": 27206,
+        "version": 1
+      }
+    },
+    "lives": 0,
+    "runtime": {
+      "health": 100,
+      "movement": {
+        "coyote": 0.09,
+        "jumpBuffer": 0,
+        "onGround": true,
+        "vX": 0,
+        "vY": 0,
+        "vZ": 0
+      },
+      "pending": null,
+      "stepTarget": null
+    },
+    "discoverySha": "4d9d343c7b29986b7ccb4cf01d48da92ee3838e558a6f94789be4fe060b5dacb",
+    "active": {
+      "id": 1,
+      "bytes": 329993,
+      "count": 16497,
+      "sha": "323e6b6094924c3a4895c33b4e09f500aebd9fac004276ad7328aeec1e23b1b3",
+      "prefixSha": null,
+      "receipts": [
+        {
+          "at": 176690000,
+          "kind": "action",
+          "receipt": {
+            "domain": "gather",
+            "operation": "frontier-yield",
+            "inventory": [
+              [
+                "artifice:material:frontier-molted-kite-quill",
+                {
+                  "count": 1
+                }
+              ]
+            ],
+            "equipment": [],
+            "outcome": {
+              "itemId": "artifice:material:frontier-molted-kite-quill",
+              "kind": "harvest-collected",
+              "origin": [
+                272.5,
+                145,
+                257.5
+              ],
+              "quantity": 1,
+              "readyAt": 2336690
+            },
+            "provenance": {
+              "actor": "civ-builder",
+              "attempt": "kite-molt:272.5:145:257.5:1",
+              "claim": "kite-molt:272.5:145:257.5:1",
+              "ledger": "gi2:frontier-gathering",
+              "revision": 1,
+              "source": "harvest:foraging:windcut-kite-molt",
+              "sourceRevision": "0"
+            }
+          }
+        },
+        {
+          "at": 177950000,
+          "kind": "action",
+          "receipt": {
+            "domain": "gather",
+            "operation": "frontier-yield",
+            "inventory": [
+              [
+                "artifice:material:frontier-molted-kite-quill",
+                {
+                  "count": 2
+                }
+              ]
+            ],
+            "equipment": [],
+            "outcome": {
+              "itemId": "artifice:material:frontier-molted-kite-quill",
+              "kind": "harvest-collected",
+              "origin": [
+                272.5,
+                145,
+                255.5
+              ],
+              "quantity": 1,
+              "readyAt": 2337950
+            },
+            "provenance": {
+              "actor": "civ-builder",
+              "attempt": "kite-molt:272.5:145:255.5:1",
+              "claim": "kite-molt:272.5:145:255.5:1",
+              "ledger": "gi2:frontier-gathering",
+              "revision": 2,
+              "source": "harvest:foraging:windcut-kite-molt",
+              "sourceRevision": "0"
+            }
+          }
+        }
+      ],
+      "last": {
+        "at": 177950000,
+        "kind": "action",
+        "receipt": {
+          "domain": "gather",
+          "operation": "frontier-yield",
+          "inventory": [
+            [
+              "artifice:material:frontier-molted-kite-quill",
+              {
+                "count": 2
+              }
+            ]
+          ],
+          "equipment": [],
+          "outcome": {
+            "itemId": "artifice:material:frontier-molted-kite-quill",
+            "kind": "harvest-collected",
+            "origin": [
+              272.5,
+              145,
+              255.5
+            ],
+            "quantity": 1,
+            "readyAt": 2337950
+          },
+          "provenance": {
+            "actor": "civ-builder",
+            "attempt": "kite-molt:272.5:145:255.5:1",
+            "claim": "kite-molt:272.5:145:255.5:1",
+            "ledger": "gi2:frontier-gathering",
+            "revision": 2,
+            "source": "harvest:foraging:windcut-kite-molt",
+            "sourceRevision": "0"
+          }
+        }
+      }
+    },
+    "archived": [],
+    "oldOwner": "{\"version\":1,\"scope\":\"[\\\"world:27206\\\",\\\"mythwrought-world-ascension-v93-windfold-needlewalk\\\",\\\"frontier-survival-v1\\\"]\",\"revision\":2,\"state\":\"{\\\"inventory\\\":{\\\"revision\\\":2,\\\"stock\\\":{\\\"artifice:material:frontier-molted-kite-quill\\\":2},\\\"capacity\\\":{\\\"artifice:equipment:flint-dirk\\\":100,\\\"artifice:equipment:flint-knife\\\":100,\\\"artifice:equipment:splitwood-sword\\\":100,\\\"artifice:equipment:stoneback-seax\\\":100,\\\"artifice:material:clay-lump\\\":100,\\\"artifice:material:dry-twig\\\":100,\\\"artifice:material:flint-shard\\\":100,\\\"artifice:material:plant-fiber\\\":100,\\\"artifice:tool:bound-wedge\\\":100,\\\"artifice:tool:clay-faced-mallet\\\":100,\\\"artifice:tool:flint-edge-chisel\\\":100,\\\"artifice:tool:flint-point-pick\\\":100,\\\"artifice:material:frontier-molted-kite-quill\\\":32}}}\",\"receipts\":[{\"revision\":1,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:foraging:windcut-kite-molt\",\"attemptId\":\"kite-molt:272.5:145:257.5:1\",\"sourceRevision\":\"0\",\"expectedRevision\":0,\"evidence\":\"{\\\"origin\\\":[272.5,145,257.5],\\\"bird\\\":\\\"mob-kzq-4\\\",\\\"landedAt\\\":895010,\\\"takenAt\\\":896690}\"},\"claim\":\"kite-molt:272.5:145:257.5:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"origin\\\":[272.5,145,257.5],\\\"itemId\\\":\\\"artifice:material:frontier-molted-kite-quill\\\",\\\"quantity\\\":1,\\\"readyAt\\\":2336690}\"},{\"revision\":2,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:foraging:windcut-kite-molt\",\"attemptId\":\"kite-molt:272.5:145:255.5:1\",\"sourceRevision\":\"0\",\"expectedRevision\":1,\"evidence\":\"{\\\"origin\\\":[272.5,145,255.5],\\\"bird\\\":\\\"mob-kzq-3\\\",\\\"landedAt\\\":894110,\\\"takenAt\\\":897950}\"},\"claim\":\"kite-molt:272.5:145:255.5:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"origin\\\":[272.5,145,255.5],\\\"itemId\\\":\\\"artifice:material:frontier-molted-kite-quill\\\",\\\"quantity\\\":1,\\\"readyAt\\\":2337950}\"}]}"
+  },
+  "beforeUi": {
+    "quillRows": [
+      "2 × Molted Kite Quill"
+    ],
+    "empty": false
+  },
+  "upgrade": {
+    "token": "20261216-original-receiving-rc1",
+    "shell": "20261216-original-receiving-rc1",
+    "servedManifest": "2740538fc58f11d2be9211ed7df3658e68796f3e8252d2006ac3af8e6b82c68c",
+    "servedWorker": "ca7298ca1e716aa08e859e11f7f29065c5f1a481e8c8ad1b8892db3fd4e55bed",
+    "servedShell": "d54792e931458b42bba8d577d1d23e16a30f835acd7588391291c048b324c29a",
+    "activeWorker": "20261216-original-receiving-rc1",
+    "cacheAssets": 1512
+  },
+  "updated": {
+    "state": {
+      "revision": 7,
+      "original": {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "dimension": "overworld",
+        "startTime": 720000000,
+        "spawn": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        },
+        "profile": {
+          "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "kind": "mythwrought-generation-profile",
+          "seed": 27206,
+          "version": 1
+        }
+      },
+      "player": {
+        "id": 1,
+        "dimension": "overworld",
+        "pose": {
+          "x": 272.4999994453141,
+          "y": 144.99999025512696,
+          "z": 256.4330521609054,
+          "yaw": 3.1415859740503493,
+          "pitch": -0.22
+        }
+      },
+      "statistics": {
+        "lifetime": 1,
+        "historicalLives": 0,
+        "currentTime": 178970000,
+        "totalTime": 178970000,
+        "activeHistoricalLives": 0,
+        "fastestSuccessful": null,
+        "bossTimes": {},
+        "discoveredColumns": 1858,
+        "materializedColumns": 1858
+      },
+      "paused": false,
+      "replayBacklog": false,
+      "health": 100,
+      "inventory": {}
+    },
+    "pose": {
+      "x": 272.4999994453141,
+      "z": 256.4330521609054,
+      "feet": 144.99999025512696,
+      "yaw": 3.1415859740503493,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "profile": {
+      "kind": "mythwrought-generation-profile",
+      "version": 1,
+      "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+      "seed": 27206
+    }
+  },
+  "updatedOwner": {
+    "revision": 7,
+    "original": {
+      "seed": 27206,
+      "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+      "dimension": "overworld",
+      "startTime": 720000000,
+      "spawn": {
+        "x": 0.5,
+        "y": 6,
+        "z": 0.5,
+        "yaw": 3.141592653589793,
+        "pitch": -0.12
+      },
+      "profile": {
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "kind": "mythwrought-generation-profile",
+        "seed": 27206,
+        "version": 1
+      }
+    },
+    "player": {
+      "id": 1,
+      "dimension": "overworld",
+      "pose": {
+        "x": 272.4999994453141,
+        "y": 144.99999025512696,
+        "z": 256.4330521609054,
+        "yaw": 3.1415859740503493,
+        "pitch": -0.22
+      }
+    },
+    "statistics": {
+      "lifetime": 1,
+      "historicalLives": 0,
+      "currentTime": 179870000,
+      "totalTime": 179870000,
+      "activeHistoricalLives": 0,
+      "fastestSuccessful": null,
+      "bossTimes": {},
+      "discoveredColumns": 1858,
+      "materializedColumns": 1858
+    },
+    "paused": false,
+    "replayBacklog": false,
+    "health": 100,
+    "inventory": {
+      "artifice:material:frontier-molted-kite-quill": 2
+    }
+  },
+  "updatedUi": {
+    "quillRows": [
+      "2 × Molted Kite Quill"
+    ],
+    "empty": false
+  },
+  "graphicsPreset": "balanced",
+  "hostile": {
+    "speciesId": "goblin",
+    "entityId": "mob-kzq-5",
+    "position": [
+      272.5,
+      145,
+      255.5
+    ],
+    "camera": [
+      3.141592059104352,
+      -0.6975443252851946
+    ],
+    "worldSeed": 27206,
+    "schema": 1
+  },
+  "deathWallMs": 58545,
+  "afterDeath": {
+    "state": {
+      "revision": 22,
+      "original": {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "dimension": "overworld",
+        "startTime": 720000000,
+        "spawn": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        },
+        "profile": {
+          "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "kind": "mythwrought-generation-profile",
+          "seed": 27206,
+          "version": 1
+        }
+      },
+      "player": {
+        "id": 2,
+        "dimension": "overworld",
+        "pose": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        }
+      },
+      "statistics": {
+        "lifetime": 2,
+        "historicalLives": 1,
+        "currentTime": 130000,
+        "totalTime": 206180000,
+        "activeHistoricalLives": 1,
+        "fastestSuccessful": null,
+        "bossTimes": {},
+        "discoveredColumns": 1858,
+        "materializedColumns": 9
+      },
+      "paused": false,
+      "replayBacklog": false,
+      "health": 100,
+      "inventory": {}
+    },
+    "pose": {
+      "x": 0.5,
+      "z": 0.5,
+      "feet": 6,
+      "yaw": 3.141592653589793,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "profile": {
+      "kind": "mythwrought-generation-profile",
+      "version": 1,
+      "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+      "seed": 27206
+    }
+  },
+  "ended": {
+    "revision": 22,
+    "clock": 0,
+    "identity": {
+      "seed": 27206,
+      "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+      "dimension": "overworld",
+      "startTime": 720000000,
+      "spawn": {
+        "x": 0.5,
+        "y": 6,
+        "z": 0.5,
+        "yaw": 3.141592653589793,
+        "pitch": -0.12
+      },
+      "profile": {
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "kind": "mythwrought-generation-profile",
+        "seed": 27206,
+        "version": 1
+      }
+    },
+    "lives": 1,
+    "runtime": {
+      "health": 100,
+      "movement": {
+        "coyote": 0,
+        "jumpBuffer": 0,
+        "onGround": false,
+        "vX": 0,
+        "vY": 0,
+        "vZ": 0
+      },
+      "pending": null,
+      "stepTarget": null
+    },
+    "discoverySha": "4d9d343c7b29986b7ccb4cf01d48da92ee3838e558a6f94789be4fe060b5dacb",
+    "active": {
+      "id": 2,
+      "bytes": 4,
+      "count": 0,
+      "sha": "bf1a565c2b3a28e9c627e785fe6d865da3f1a004ccbe5d286b4c2e8a1b583ffb",
+      "prefixSha": "bf1a565c2b3a28e9c627e785fe6d865da3f1a004ccbe5d286b4c2e8a1b583ffb",
+      "receipts": []
+    },
+    "archived": [
+      {
+        "id": 1,
+        "bytes": 331955,
+        "count": 16514,
+        "sha": "d55ae6e4ef2e4d91b529072571ed47df1106318d99f45d5eb7a05f1122763f61",
+        "prefixSha": "323e6b6094924c3a4895c33b4e09f500aebd9fac004276ad7328aeec1e23b1b3",
+        "receipts": [
+          {
+            "at": 176690000,
+            "kind": "action",
+            "receipt": {
+              "domain": "gather",
+              "operation": "frontier-yield",
+              "inventory": [
+                [
+                  "artifice:material:frontier-molted-kite-quill",
+                  {
+                    "count": 1
+                  }
+                ]
+              ],
+              "equipment": [],
+              "outcome": {
+                "itemId": "artifice:material:frontier-molted-kite-quill",
+                "kind": "harvest-collected",
+                "origin": [
+                  272.5,
+                  145,
+                  257.5
+                ],
+                "quantity": 1,
+                "readyAt": 2336690
+              },
+              "provenance": {
+                "actor": "civ-builder",
+                "attempt": "kite-molt:272.5:145:257.5:1",
+                "claim": "kite-molt:272.5:145:257.5:1",
+                "ledger": "gi2:frontier-gathering",
+                "revision": 1,
+                "source": "harvest:foraging:windcut-kite-molt",
+                "sourceRevision": "0"
+              }
+            }
+          },
+          {
+            "at": 177950000,
+            "kind": "action",
+            "receipt": {
+              "domain": "gather",
+              "operation": "frontier-yield",
+              "inventory": [
+                [
+                  "artifice:material:frontier-molted-kite-quill",
+                  {
+                    "count": 2
+                  }
+                ]
+              ],
+              "equipment": [],
+              "outcome": {
+                "itemId": "artifice:material:frontier-molted-kite-quill",
+                "kind": "harvest-collected",
+                "origin": [
+                  272.5,
+                  145,
+                  255.5
+                ],
+                "quantity": 1,
+                "readyAt": 2337950
+              },
+              "provenance": {
+                "actor": "civ-builder",
+                "attempt": "kite-molt:272.5:145:255.5:1",
+                "claim": "kite-molt:272.5:145:255.5:1",
+                "ledger": "gi2:frontier-gathering",
+                "revision": 2,
+                "source": "harvest:foraging:windcut-kite-molt",
+                "sourceRevision": "0"
+              }
+            }
+          }
+        ],
+        "last": {
+          "at": 206050000,
+          "kind": "death",
+          "cause": "combat"
+        }
+      }
+    ],
+    "oldOwner": "{\"version\":1,\"scope\":\"[\\\"world:27206\\\",\\\"mythwrought-world-ascension-v93-windfold-needlewalk\\\",\\\"frontier-survival-v1\\\"]\",\"revision\":2,\"state\":\"{\\\"inventory\\\":{\\\"revision\\\":2,\\\"stock\\\":{\\\"artifice:material:frontier-molted-kite-quill\\\":2},\\\"capacity\\\":{\\\"artifice:equipment:flint-dirk\\\":100,\\\"artifice:equipment:flint-knife\\\":100,\\\"artifice:equipment:splitwood-sword\\\":100,\\\"artifice:equipment:stoneback-seax\\\":100,\\\"artifice:material:clay-lump\\\":100,\\\"artifice:material:dry-twig\\\":100,\\\"artifice:material:flint-shard\\\":100,\\\"artifice:material:plant-fiber\\\":100,\\\"artifice:tool:bound-wedge\\\":100,\\\"artifice:tool:clay-faced-mallet\\\":100,\\\"artifice:tool:flint-edge-chisel\\\":100,\\\"artifice:tool:flint-point-pick\\\":100,\\\"artifice:material:frontier-molted-kite-quill\\\":32}}}\",\"receipts\":[{\"revision\":1,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:foraging:windcut-kite-molt\",\"attemptId\":\"kite-molt:272.5:145:257.5:1\",\"sourceRevision\":\"0\",\"expectedRevision\":0,\"evidence\":\"{\\\"origin\\\":[272.5,145,257.5],\\\"bird\\\":\\\"mob-kzq-4\\\",\\\"landedAt\\\":895010,\\\"takenAt\\\":896690}\"},\"claim\":\"kite-molt:272.5:145:257.5:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"origin\\\":[272.5,145,257.5],\\\"itemId\\\":\\\"artifice:material:frontier-molted-kite-quill\\\",\\\"quantity\\\":1,\\\"readyAt\\\":2336690}\"},{\"revision\":2,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:foraging:windcut-kite-molt\",\"attemptId\":\"kite-molt:272.5:145:255.5:1\",\"sourceRevision\":\"0\",\"expectedRevision\":1,\"evidence\":\"{\\\"origin\\\":[272.5,145,255.5],\\\"bird\\\":\\\"mob-kzq-3\\\",\\\"landedAt\\\":894110,\\\"takenAt\\\":897950}\"},\"claim\":\"kite-molt:272.5:145:255.5:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"origin\\\":[272.5,145,255.5],\\\"itemId\\\":\\\"artifice:material:frontier-molted-kite-quill\\\",\\\"quantity\\\":1,\\\"readyAt\\\":2337950}\"}]}"
+  },
+  "projection": [
+    {
+      "due": 176690000,
+      "wallMs": 177789,
+      "state": {
+        "revision": 22,
+        "original": {
+          "seed": 27206,
+          "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "dimension": "overworld",
+          "startTime": 720000000,
+          "spawn": {
+            "x": 0.5,
+            "y": 6,
+            "z": 0.5,
+            "yaw": 3.141592653589793,
+            "pitch": -0.12
+          },
+          "profile": {
+            "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+            "kind": "mythwrought-generation-profile",
+            "seed": 27206,
+            "version": 1
+          }
+        },
+        "player": {
+          "id": 2,
+          "dimension": "overworld",
+          "pose": {
+            "x": 0.5,
+            "y": 6,
+            "z": 0.5,
+            "yaw": 3.141592653589793,
+            "pitch": -0.12
+          }
+        },
+        "statistics": {
+          "lifetime": 2,
+          "historicalLives": 1,
+          "currentTime": 176700000,
+          "totalTime": 382750000,
+          "activeHistoricalLives": 1,
+          "fastestSuccessful": null,
+          "bossTimes": {},
+          "discoveredColumns": 1858,
+          "materializedColumns": 1858
+        },
+        "paused": false,
+        "replayBacklog": false,
+        "health": 100,
+        "inventory": {}
+      },
+      "prior": {
+        "dimension": "overworld",
+        "pose": {
+          "x": 272.4999844200527,
+          "y": 144.99999025512696,
+          "z": 258.43556501606093,
+          "yaw": 3.1414105704462827,
+          "pitch": -0.22
+        },
+        "inventory": {
+          "artifice:material:frontier-molted-kite-quill": {
+            "count": 1
+          }
+        },
+        "equipment": {}
+      },
+      "current": {
+        "dimension": "overworld",
+        "pose": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        },
+        "inventory": {},
+        "equipment": {}
+      }
+    },
+    {
+      "due": 177950000,
+      "wallMs": 179062,
+      "state": {
+        "revision": 22,
+        "original": {
+          "seed": 27206,
+          "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "dimension": "overworld",
+          "startTime": 720000000,
+          "spawn": {
+            "x": 0.5,
+            "y": 6,
+            "z": 0.5,
+            "yaw": 3.141592653589793,
+            "pitch": -0.12
+          },
+          "profile": {
+            "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+            "kind": "mythwrought-generation-profile",
+            "seed": 27206,
+            "version": 1
+          }
+        },
+        "player": {
+          "id": 2,
+          "dimension": "overworld",
+          "pose": {
+            "x": 0.5,
+            "y": 6,
+            "z": 0.5,
+            "yaw": 3.141592653589793,
+            "pitch": -0.12
+          }
+        },
+        "statistics": {
+          "lifetime": 2,
+          "historicalLives": 1,
+          "currentTime": 178000000,
+          "totalTime": 384050000,
+          "activeHistoricalLives": 1,
+          "fastestSuccessful": null,
+          "bossTimes": {},
+          "discoveredColumns": 1858,
+          "materializedColumns": 1858
+        },
+        "paused": false,
+        "replayBacklog": false,
+        "health": 100,
+        "inventory": {}
+      },
+      "prior": {
+        "dimension": "overworld",
+        "pose": {
+          "x": 272.4999994453141,
+          "y": 144.99999025512696,
+          "z": 256.4330521609054,
+          "yaw": 3.1415859740503493,
+          "pitch": -0.22
+        },
+        "inventory": {
+          "artifice:material:frontier-molted-kite-quill": {
+            "count": 2
+          }
+        },
+        "equipment": {}
+      },
+      "current": {
+        "dimension": "overworld",
+        "pose": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        },
+        "inventory": {},
+        "equipment": {}
+      }
+    }
+  ],
+  "afterUi": {
+    "quillRows": [],
+    "empty": true
+  },
+  "checkpoint": {
+    "revision": 23,
+    "clock": 178130000,
+    "identity": {
+      "seed": 27206,
+      "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+      "dimension": "overworld",
+      "startTime": 720000000,
+      "spawn": {
+        "x": 0.5,
+        "y": 6,
+        "z": 0.5,
+        "yaw": 3.141592653589793,
+        "pitch": -0.12
+      },
+      "profile": {
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "kind": "mythwrought-generation-profile",
+        "seed": 27206,
+        "version": 1
+      }
+    },
+    "lives": 1,
+    "runtime": {
+      "health": 100,
+      "movement": {
+        "coyote": 0.09,
+        "jumpBuffer": 0,
+        "onGround": true,
+        "vX": 0,
+        "vY": 0,
+        "vZ": 0
+      },
+      "pending": null,
+      "stepTarget": null
+    },
+    "discoverySha": "4d9d343c7b29986b7ccb4cf01d48da92ee3838e558a6f94789be4fe060b5dacb",
+    "active": {
+      "id": 2,
+      "bytes": 4,
+      "count": 0,
+      "sha": "bf1a565c2b3a28e9c627e785fe6d865da3f1a004ccbe5d286b4c2e8a1b583ffb",
+      "prefixSha": "bf1a565c2b3a28e9c627e785fe6d865da3f1a004ccbe5d286b4c2e8a1b583ffb",
+      "receipts": []
+    },
+    "archived": [
+      {
+        "id": 1,
+        "bytes": 331955,
+        "count": 16514,
+        "sha": "d55ae6e4ef2e4d91b529072571ed47df1106318d99f45d5eb7a05f1122763f61",
+        "prefixSha": "323e6b6094924c3a4895c33b4e09f500aebd9fac004276ad7328aeec1e23b1b3",
+        "receipts": [
+          {
+            "at": 176690000,
+            "kind": "action",
+            "receipt": {
+              "domain": "gather",
+              "operation": "frontier-yield",
+              "inventory": [
+                [
+                  "artifice:material:frontier-molted-kite-quill",
+                  {
+                    "count": 1
+                  }
+                ]
+              ],
+              "equipment": [],
+              "outcome": {
+                "itemId": "artifice:material:frontier-molted-kite-quill",
+                "kind": "harvest-collected",
+                "origin": [
+                  272.5,
+                  145,
+                  257.5
+                ],
+                "quantity": 1,
+                "readyAt": 2336690
+              },
+              "provenance": {
+                "actor": "civ-builder",
+                "attempt": "kite-molt:272.5:145:257.5:1",
+                "claim": "kite-molt:272.5:145:257.5:1",
+                "ledger": "gi2:frontier-gathering",
+                "revision": 1,
+                "source": "harvest:foraging:windcut-kite-molt",
+                "sourceRevision": "0"
+              }
+            }
+          },
+          {
+            "at": 177950000,
+            "kind": "action",
+            "receipt": {
+              "domain": "gather",
+              "operation": "frontier-yield",
+              "inventory": [
+                [
+                  "artifice:material:frontier-molted-kite-quill",
+                  {
+                    "count": 2
+                  }
+                ]
+              ],
+              "equipment": [],
+              "outcome": {
+                "itemId": "artifice:material:frontier-molted-kite-quill",
+                "kind": "harvest-collected",
+                "origin": [
+                  272.5,
+                  145,
+                  255.5
+                ],
+                "quantity": 1,
+                "readyAt": 2337950
+              },
+              "provenance": {
+                "actor": "civ-builder",
+                "attempt": "kite-molt:272.5:145:255.5:1",
+                "claim": "kite-molt:272.5:145:255.5:1",
+                "ledger": "gi2:frontier-gathering",
+                "revision": 2,
+                "source": "harvest:foraging:windcut-kite-molt",
+                "sourceRevision": "0"
+              }
+            }
+          }
+        ],
+        "last": {
+          "at": 206050000,
+          "kind": "death",
+          "cause": "combat"
+        }
+      }
+    ],
+    "oldOwner": "{\"version\":1,\"scope\":\"[\\\"world:27206\\\",\\\"mythwrought-world-ascension-v93-windfold-needlewalk\\\",\\\"frontier-survival-v1\\\"]\",\"revision\":2,\"state\":\"{\\\"inventory\\\":{\\\"revision\\\":2,\\\"stock\\\":{\\\"artifice:material:frontier-molted-kite-quill\\\":2},\\\"capacity\\\":{\\\"artifice:equipment:flint-dirk\\\":100,\\\"artifice:equipment:flint-knife\\\":100,\\\"artifice:equipment:splitwood-sword\\\":100,\\\"artifice:equipment:stoneback-seax\\\":100,\\\"artifice:material:clay-lump\\\":100,\\\"artifice:material:dry-twig\\\":100,\\\"artifice:material:flint-shard\\\":100,\\\"artifice:material:plant-fiber\\\":100,\\\"artifice:tool:bound-wedge\\\":100,\\\"artifice:tool:clay-faced-mallet\\\":100,\\\"artifice:tool:flint-edge-chisel\\\":100,\\\"artifice:tool:flint-point-pick\\\":100,\\\"artifice:material:frontier-molted-kite-quill\\\":32}}}\",\"receipts\":[{\"revision\":1,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:foraging:windcut-kite-molt\",\"attemptId\":\"kite-molt:272.5:145:257.5:1\",\"sourceRevision\":\"0\",\"expectedRevision\":0,\"evidence\":\"{\\\"origin\\\":[272.5,145,257.5],\\\"bird\\\":\\\"mob-kzq-4\\\",\\\"landedAt\\\":895010,\\\"takenAt\\\":896690}\"},\"claim\":\"kite-molt:272.5:145:257.5:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"origin\\\":[272.5,145,257.5],\\\"itemId\\\":\\\"artifice:material:frontier-molted-kite-quill\\\",\\\"quantity\\\":1,\\\"readyAt\\\":2336690}\"},{\"revision\":2,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"harvest:foraging:windcut-kite-molt\",\"attemptId\":\"kite-molt:272.5:145:255.5:1\",\"sourceRevision\":\"0\",\"expectedRevision\":1,\"evidence\":\"{\\\"origin\\\":[272.5,145,255.5],\\\"bird\\\":\\\"mob-kzq-3\\\",\\\"landedAt\\\":894110,\\\"takenAt\\\":897950}\"},\"claim\":\"kite-molt:272.5:145:255.5:1\",\"outcome\":\"{\\\"kind\\\":\\\"harvest-collected\\\",\\\"origin\\\":[272.5,145,255.5],\\\"itemId\\\":\\\"artifice:material:frontier-molted-kite-quill\\\",\\\"quantity\\\":1,\\\"readyAt\\\":2337950}\"}]}"
+  }
+}

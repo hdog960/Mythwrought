@@ -1,0 +1,65 @@
+{
+  "firstAttemptPreserved": "original-qasr-v125612-first-visual-review.json",
+  "replacesOriginalRefusedEntrance": true,
+  "visualApprovalPending": true,
+  "productionQualified": false,
+  "sameInstalledRelease": "20261214-qasr-sungate-private-rc1",
+  "source": {
+    "canonicalId": "r1:bathhouse:desert:large:001",
+    "sourceVersion": "07cf6befd8e57c83d4e0562e0e89e02e0dd474918c6fd4a7f7f1aa0e5e742e1e",
+    "origin": [
+      2736,
+      10,
+      -333
+    ],
+    "turns": 0
+  },
+  "scope": {
+    "site": "civ:surface-v1:1467945716:3:-1",
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "firstVisualCaptureSha256": "cb3d482674ed6ca5b6ef82b35dadd3fdeb90cecd6f170ec1cdc0a1e8702b31a4",
+  "supplementPlanSha256": "64b5e91fe1cb65032a42d67cfa4d78b66663c17a5f39861b91c104ac10c9850e",
+  "paidEvidenceSha256": "7baf63f0f7552a75943fb7f05b98e6cfb3c988951b8e8567aa10dbc6fdd8c3c6",
+  "rawCaptureJsonSha256": "fe281d2f54a95b79e98692314b3c657ea4664762f7233873f58f617efd2fc974",
+  "supplementalCaptureGzipSha256": "3df815d3e0b141f79f35719ab09a3a84f68081d49becc98462c48981df2d2f84",
+  "supplementalCaptureReport": "qasr-v125612-sungate-visual-threshold/capture-report.json.gz",
+  "elapsedSeconds": 12.4543551,
+  "stockTransactionsReplayed": 0,
+  "exactPaidLedgerAndBathLandmarkRetained": true,
+  "verifiedOriginalCells": 781,
+  "views": [
+    {
+      "id": "entrance-sill",
+      "image": "qasr-v125612-sungate-visual-threshold/r1-bathhouse-desert-large-001-entrance-sill.png",
+      "sha256": "b5e4b47dbdf68d37afc5c3696d38e3fadbf731772cae58daac073fab41cacc86",
+      "observation": "A close grounded frame shows the original stepped stone sill on the left, the dark open doorway behind and actual two-tone pavers descending beside the exterior. The approach is readable without the original foreground bank crossing the view.",
+      "nativePavingCells": 6,
+      "nativePavingElevations": 1,
+      "originalStoneLipRays": 9,
+      "trueApertureRays": 15
+    },
+    {
+      "id": "paved-grade",
+      "image": "qasr-v125612-sungate-visual-threshold/r1-bathhouse-desert-large-001-paved-grade.png",
+      "sha256": "cf42a75c440f1096b3fff49b76fe154462839a3772921f9ba62ad4392ed89938",
+      "observation": "The nearer frontal frame shows the narrow open entrance and the constructed pavers across the foreground, continuing over the graded ground and turning along the authentic facade.",
+      "nativePavingCells": 12,
+      "nativePavingElevations": 3,
+      "originalStoneLipRays": 9,
+      "trueApertureRays": 15
+    },
+    {
+      "id": "front-base",
+      "image": "qasr-v125612-sungate-visual-threshold/r1-bathhouse-desert-large-001-front-base.png",
+      "sha256": "b15e192b10b3323950d8ca23c41e921f70858c453bc611fd9936d528499184e2",
+      "observation": "The lower frontage spans the original stone body. The natural sand stays unedited in the foreground and gaps retain the visible paver path beside the base.",
+      "nativePavingCells": 11,
+      "nativePavingElevations": 2,
+      "originalStoneLipRays": 9,
+      "trueApertureRays": 15,
+      "lowerWallRays": 27
+    }
+  ]
+}

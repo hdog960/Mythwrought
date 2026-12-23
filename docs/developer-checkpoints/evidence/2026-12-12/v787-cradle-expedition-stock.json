@@ -1,0 +1,61 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v101-cradle-expedition",
+  "sourceVersion": "celestial-frontier-dungeon-cradle-refuge-v1",
+  "errors": [],
+  "chapters": [
+    {
+      "id": "discovery:quest:frontier-expedition-outwash-trace",
+      "name": "The Outwash Trace",
+      "revision": 5
+    },
+    {
+      "id": "discovery:quest:frontier-expedition-calibration-grains",
+      "name": "Calibration Grains",
+      "revision": 9
+    },
+    {
+      "id": "discovery:quest:frontier-expedition-bridge-and-bench",
+      "name": "The Bridge and the Bench",
+      "revision": 14
+    },
+    {
+      "id": "discovery:quest:frontier-expedition-runnel-readings",
+      "name": "Four Runnel Readings",
+      "revision": 18
+    },
+    {
+      "id": "discovery:quest:frontier-expedition-spare-rung",
+      "name": "The Spare Rung Cell",
+      "revision": 22
+    },
+    {
+      "id": "discovery:quest:frontier-expedition-trace-on-surface",
+      "name": "Mark the Trace on the Surface",
+      "revision": 27
+    }
+  ],
+  "groundedTestStaging": true,
+  "build": "20261212-frontier-expedition-chain-rc1",
+  "stage": "complete",
+  "pass": true,
+  "questRevision": 27,
+  "harvestRevision": 9,
+  "dungeonRevision": 9,
+  "badge": {
+    "revision": 2,
+    "request": {
+      "actorId": "player:veilreach",
+      "source": "adventure:achievement:claim",
+      "attemptId": "veilreach:achievement:quiet-reference",
+      "expectedRevision": 1,
+      "sourceRevision": "adventure:cradle-safe-line:27",
+      "evidence": "{\"questId\":\"discovery:quest:frontier-expedition-trace-on-surface\",\"sourceGeneration\":\"adventure:cradle-safe-line\",\"revision\":27,\"claim\":\"discovery:quest:frontier-expedition-trace-on-surface:complete\",\"requirements\":[\"adventure:cradle-safe-line:27\"]}"
+    },
+    "claim": "veilreach:achievement:quiet-reference",
+    "outcome": "{\"questId\":\"discovery:quest:frontier-expedition-trace-on-surface\",\"sourceGeneration\":\"adventure:cradle-safe-line\",\"revision\":27,\"claim\":\"discovery:quest:frontier-expedition-trace-on-surface:complete\",\"requirements\":[\"adventure:cradle-safe-line:27\"]}"
+  },
+  "recoveredLoreEntries": 6,
+  "exactOfflineRecovery": true,
+  "priorSavePreserved": true
+}

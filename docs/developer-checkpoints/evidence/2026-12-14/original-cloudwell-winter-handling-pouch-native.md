@@ -1,0 +1,13 @@
+# Original Cloudwell Sleet Lining and Winter Handling Pouch
+
+The original Cloudwell Ring profile `mythwrought-world-ascension-v92-cloudwell-ring` on seed `27206` already contains the Sleet Tassel and White-lip Lichen and has stock coverage for Rime Needle Cluster and the original Wallrunner Pad Scale. The frozen Sleet Lining recipe uses two Sleet Tassels, one White-lip Lichen and one Fiber Mat in 26 ticks. The original 12-tick Fiber Mat uses four Plant Fiber. The frozen 29-tick Winter Handling Pouch consumes that lining, one exact Cluster and one exact Pad Scale. [Frozen Sleet Lining](https://github.com/hdog960/Mythwrought/blob/bd89a261478e4cba4106f0cbce967bd8e53ef03f/src/veilreach-expansion/frontier-archipelago-recipes.mjs#L35-L36) ? [Frozen Winter Handling Pouch](https://github.com/hdog960/Mythwrought/blob/bd89a261478e4cba4106f0cbce967bd8e53ef03f/src/veilreach-expansion/frontier-field-recipes.mjs#L44-L45) ? [Prior same-world Cluster and Scale](../2026-12-12/v892-cloudwell-cold-sampler.json)
+
+The existing Frontier Gathering owner now exposes the original Fiber Mat and Sleet Lining only where both original frost plants mount on a Plant Fiber profile. The original Winter Handling Pouch also requires the established Cloudwell field-vial and original Wallrunner sources. These use the existing Handcraft reducer, exact registered material identities and ordinary durable receipt encoding. The original physical source and renewal owners continue to govern the plants. The authored equipment arrives with the existing single-piece field equipment inventory limit. [Original rooted plant census](../2026-12-12/v636-native-botany-cohort.json)
+
+The focused native check proved original supported first-hit Gather positions for distinct Tassels at `[564,151,510]` and `[560,148,513]` and one White-lip Lichen at `[576,153,507]`. The three ray lengths were 1.3454 m, 1.4866 m and 1.9051 m. All original terrain bytes were preserved. The existing inventory and recipe reducers refused missing ingredients and an early finish, then replayed the exact three recipes and restored one Pouch alongside the unrelated prior save field. The test supplies the previously qualified Cluster and Scale through their existing grant ports. [Independent stock qualification for those two ingredients](../2026-12-12/v892-cloudwell-cold-sampler.json)
+
+```sh
+node --test --test-name-pattern='original Frostcrown lining' tests/veilreach-expansion-surveyed-source.test.mjs
+```
+
+Installed acquisition, crafting and offline receipt recovery for this chain remain open. The separate original pouch use describes keeping cold-weather reference stones together. Its interaction and acceptance still need the authored receiving contract.

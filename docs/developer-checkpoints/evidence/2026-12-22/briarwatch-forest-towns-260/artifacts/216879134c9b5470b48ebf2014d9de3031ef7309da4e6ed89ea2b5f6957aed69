@@ -1,0 +1,92 @@
+{
+  "state": "descriptor-only",
+  "source": {
+    "canonicalId": "r1:lighthouse:enchanted-forest:large:004",
+    "sourceVersion": "d228b347a329887337269b0ddde9d6d364095962f7ed576abdd3b2170862b98e",
+    "placementContractSha256": "0776c30ca404f6bdbd93a676eef39428b3c8e1514a243cc5320f37a2e97bb30b",
+    "turns": 1
+  },
+  "requestPin": "a0a2065b546f51c886897b9b7c3512460e0301364cd6cedbcabdf74fec17edfb",
+  "intrinsicPin": "2535caf3ec69e7ea78c73ea461da5c912cc06caaa0c97776c5638620dc29b089",
+  "beforeSha256": "110bf8cdac4b118a2a842aef81f8f6bda10c10522e098721763b9d8097754c09",
+  "context": {
+    "ok": false,
+    "reason": "stock-descriptor-changed",
+    "archived": {
+      "id": "civ:surface-v1:1518278573:4:-4",
+      "classification": "town",
+      "biome": "enchanted-forest",
+      "center": [
+        3390,
+        9,
+        -2607
+      ],
+      "radius": 30,
+      "minY": 3,
+      "maxY": 9,
+      "bearingSamples": 19,
+      "surfaceMaterials": [
+        1,
+        3,
+        403,
+        404,
+        405
+      ],
+      "waterSamples": 0
+    },
+    "availableCenters": [
+      {
+        "alternate": 0,
+        "center": [
+          3390,
+          9,
+          -2607
+        ]
+      }
+    ],
+    "current": {
+      "id": "civ:surface-v1:1518278573:4:-4",
+      "classification": "town",
+      "biome": "enchanted-forest",
+      "center": [
+        3390,
+        9,
+        -2607
+      ],
+      "radius": 30,
+      "minY": 3,
+      "maxY": 9,
+      "bearingSamples": 20,
+      "surfaceMaterials": [
+        1,
+        3,
+        403,
+        404,
+        405
+      ],
+      "waterSamples": 0
+    },
+    "currentSha256": "5a766f9801a6ab5cb3245b22b5bbc6d17efb6aecff054cc1134b03298d84de9b",
+    "changed": [
+      {
+        "field": "bearingSamples",
+        "archived": 19,
+        "current": 20
+      }
+    ],
+    "grantsPlacementAuthority": false
+  },
+  "scope": {
+    "site": "civ:surface-v1:1518278573:4:-4",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120",
+    "classification": "town",
+    "biome": "enchanted-forest"
+  },
+  "worldOpened": true,
+  "worldUnchanged": true,
+  "poses": 0,
+  "placementAuthority": false,
+  "admitted": false,
+  "elapsedMs": 29423
+}

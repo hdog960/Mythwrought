@@ -1,0 +1,98 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:-1247:2:3",
+    "seed": -1247,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "chromium": "159.0.8154.58",
+  "errors": [],
+  "stage": "warn the nearby player about an in-game goblin from the original watch station",
+  "build": "20261212-eastern-watch-supply-rc1",
+  "departure": {
+    "id": "citizen:desert-town:-1247:2:3:medium-010-bedroom-west",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "patrol-west",
+    "restored": false,
+    "actor": {
+      "id": "mob-1z1410h-2",
+      "position": [
+        1982.5,
+        11,
+        2701.377333333333
+      ],
+      "state": "active",
+      "grounded": true
+    }
+  },
+  "staffed": {
+    "id": "citizen:desert-town:-1247:2:3:medium-010-bedroom-west",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "watch-threat",
+    "restored": false,
+    "alert": {
+      "id": "mob-1z1410h-6",
+      "species": "skeleton",
+      "post": "watch-west"
+    },
+    "actor": {
+      "id": "mob-1z1410h-2",
+      "position": [
+        1971.5833262385133,
+        9.930043402777773,
+        2673.4999999999995
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "beforeSave": {
+    "id": "citizen:desert-town:-1247:2:3:medium-010-bedroom-west",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "watch-threat",
+    "restored": false,
+    "alert": {
+      "id": "mob-1z1410h-6",
+      "species": "skeleton",
+      "post": "watch-west"
+    },
+    "actor": {
+      "id": "mob-1z1410h-2",
+      "position": [
+        1971.5833262385133,
+        9.930043402777773,
+        2673.4999999999995
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "restored": {
+    "id": "citizen:desert-town:-1247:2:3:medium-010-bedroom-west",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "watch-west",
+    "restored": true,
+    "actor": {
+      "id": "mob-1z1410h-c",
+      "position": [
+        1971.5833262385133,
+        9.930043402777773,
+        2673.4999999999995
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "alert": {
+    "id": "mob-1z1410h-d",
+    "species": "goblin",
+    "post": "watch-west"
+  },
+  "residents": 11,
+  "placements": 16,
+  "exactColdWorkdayAndTown": true,
+  "pass": true
+}

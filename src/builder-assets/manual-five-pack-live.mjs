@@ -4,8 +4,9 @@
 // settlement until a transaction coordinator owns that stronger guarantee.
 // Never changes biome130 generation, IDs, source files or schema-1 save format.
 import {BLOCK} from '../voxel.mjs';
+import {pack5SidecarKey} from '../seeds.mjs';
 import {PACK2_LIVE_IDS,pack2NormalizeState} from '../pack2-integration.mjs';
-import {Pack2LiveWorld,savePack2LiveWorld} from '../pack2-world.mjs';
+import {Pack2LiveWorld,savePack2LiveWorldWithRebuild} from '../pack2-world.mjs';
 import {resolveManualFivePackAsset,planManualFivePackBlueprint,
   MANUAL_FIVE_PACK_FAMILY_SYMBOLS,MANUAL_FIVE_PACK_COUNTS} from './manual-five-pack.mjs';
 const integerCell=at=>Array.isArray(at)&&at.length===3&&at.every(Number.isSafeInteger);
@@ -17,14 +18,29 @@ const success=(asset,at,kind='placed')=>Object.freeze({ok:true,kind,asset:asset.
  numericId:asset.numericId,pack:asset.sourcePack,at:Object.freeze([...at]),
  sourceExact:true,verifiedSave:true,worldSchema:1});
 
+// Stock contact and Builder actions wait until saved furniture can enforce its own occupancy and backing.
+export function savedPack5EditBlocker(storage,world,{mounted=Boolean(world.pack5Layer),loading=false,failure=null}={}){
+ if(mounted)return null;
+ try{
+  const key=pack5SidecarKey(world.seed);
+  if([key,key+'.journal',key+'.backup'].every(name=>storage.getItem(name)===null))return null;
+ }catch{
+  return {state:'protected',reason:'Saved construction could not be checked. Reload before editing.'};
+ }
+ if(loading)return {state:'loading',reason:'Saved Pack 5 furniture is loading. Retry the edit when ready.'};
+ if(failure==='player-overlap')return {state:'retry',reason:'Move clear of the saved furniture, then retry the edit.'};
+ if(failure)return {state:'protected',reason:'Saved Pack 5 furniture could not be restored. Check Pack 5 settings before editing.'};
+ return {state:'pending',reason:'Saved Pack 5 furniture must load before editing. Retry when ready.'};
+}
+
 export function createManualFivePackLiveBuilder({
  getWorld,getManual14,getPack3,getPack5=()=>null,loadPack5=null,getPlayer=()=>null,
- storage,canEdit=()=>false,rebuildPack2=null,rebuildPack3=null,rebuildPack5=null
+ storage,canEdit=()=>false,getEditBlocker=()=>null,rebuildPack2=null,rebuildPack3=null,rebuildPack5=null
 }={}){
  if(typeof getWorld!=='function'||typeof getManual14!=='function'||
     typeof getPack3!=='function'||typeof getPack5!=='function'||
     (loadPack5!==null&&typeof loadPack5!=='function')||
-    typeof getPlayer!=='function'||typeof canEdit!=='function'||
+    typeof getPlayer!=='function'||typeof canEdit!=='function'||typeof getEditBlocker!=='function'||
     !validApi(storage,'getItem')||!validApi(storage,'setItem'))
   throw TypeError('Invalid five-pack host or storage callbacks');
 
@@ -49,6 +65,8 @@ export function createManualFivePackLiveBuilder({
   let asset;
   try{
    if(!canEdit())return failure('Live builder is read-only; protected world or graphics state');
+   const blocker=getEditBlocker();
+   if(blocker)return failure(blocker);
    asset=getAsset(record);
    const world=getWorld(),at=[...record.at];
    if(!world||typeof world.save!=='function'||world.save().schema!==1)
@@ -61,7 +79,7 @@ export function createManualFivePackLiveBuilder({
      throw Error('Source-backed Pack1/4 seed layer is not mounted in this world');
     const row={asset:asset.symbol,numericId:asset.numericId,at,
      orientation:asset.orientation,
-     ...(asset.sourcePack===1?{variant:asset.variant}:{})};
+     ...(asset.variant!==null?{variant:asset.variant}:{})};
     if(record.supportAt!==undefined)row.supportAt=record.supportAt;
     const r=bridge.placeMany([row],{playerBody:body});
     if(!r.ok)return failure(r.reason);
@@ -74,18 +92,15 @@ export function createManualFivePackLiveBuilder({
     const normalized=pack2NormalizeState(asset.numericId,record.state??{});
     if(!world.placePack2(...at,asset.numericId,normalized))
      return failure('Rejected Pack2 authored placement');
-    let result;
-    try{
-     result=savePack2LiveWorld(storage,world);
-     if(!result.ok)throw Error(result.reason||'Pack2 separate save rejected');
-     rebuild(at[0],at[2],at[1]);
-    }catch(error){
-     // This exact cell was empty before this call. No generic data edits.
+    const redraw=()=>rebuild(at[0],at[2],at[1]);
+    const result=savePack2LiveWorldWithRebuild(storage,world,redraw);
+    if(!result.ok){
+     // The newly placed cell was empty. The owner already reconciled its save slots.
      const reversed=world.set(...at,BLOCK.AIR);
-     const restored=reversed&&savePack2LiveWorld(storage,world);
-     try{if(reversed)rebuild(at[0],at[2],at[1]);}catch{}
-     return failure('Pack2 live placement failed: '+String(error),{
-       storageUncertain:!restored?.ok,requiresRecovery:!restored?.ok});
+     let requiresRecovery=!reversed||!result.rollbackVerified;
+     if(reversed)try{redraw();}catch{requiresRecovery=true;}
+     return failure('Pack2 live placement failed: '+result.reason,{
+       storageUncertain:!result.rollbackVerified,requiresRecovery});
     }
     return success(asset,at);
    }
@@ -105,6 +120,7 @@ export function createManualFivePackLiveBuilder({
     if(!bridge&&loadPack5){
      const loaded=await loadPack5();
      if(!loaded||world!==getWorld())return failure('World changed before Pack5 was ready');
+     if(!canEdit())return failure('Live builder is read-only; protected world or graphics state');
      bridge=getPack5();
     }
     if(!bridge||!validApi(bridge,'save')||!bridge.layer)
@@ -114,15 +130,16 @@ export function createManualFivePackLiveBuilder({
     const placed=bridge.layer.place(asset.symbol,at,asset.orientation,asset.variant,
      {playerBox:body});
     if(!placed.ok)return failure(placed.reason);
-    try{bridge.save();rebuild();}
+    try{bridge.save(rebuild);}
     catch(error){
+     if(error.rollbackVerified===false)return failure('Pack5 save recovery is uncertain',
+      {storageUncertain:true,requiresRecovery:true,detail:String(error)});
      let recovery=null;
      try{
       bridge.layer.restore(previous);
-      bridge.save();
       rebuild();
      }catch(err){recovery=String(err);}
-     return failure('Pack5 live placement rolled back: '+String(error),
+     return failure('Pack5 live placement rolled back: '+String(error.cause??error),
       recovery?{storageUncertain:true,requiresRecovery:true,detail:recovery}:{});
     }
     return success(asset,at);
@@ -133,6 +150,8 @@ export function createManualFivePackLiveBuilder({
  function placeManual14Batch(records,{player=null}={}){
   try{
    if(!canEdit())return failure('Live builder is read-only');
+   const blocker=getEditBlocker();
+   if(blocker)return failure(blocker);
    if(!Array.isArray(records)||records.length<1||records.length>2048)
     throw Error('Invalid physical Pack1/4 builder batch');
    const world=getWorld(),bridge=getManual14();
@@ -143,7 +162,7 @@ export function createManualFivePackLiveBuilder({
     if(a.sourcePack!==1&&a.sourcePack!==4)
      throw Error('Mixed five-pack batch requires future multi-owner transaction approval');
     return {asset:a.symbol,numericId:a.numericId,at:[...record.at],
-      orientation:a.orientation,...(a.sourcePack===1?{variant:a.variant}:{}),
+      orientation:a.orientation,...(a.variant!==null?{variant:a.variant}:{}),
       ...(record.supportAt!==undefined?{supportAt:record.supportAt}:{})};
    });
    const result=bridge.placeMany(rows,{playerBody:playerBox(player??getPlayer())});

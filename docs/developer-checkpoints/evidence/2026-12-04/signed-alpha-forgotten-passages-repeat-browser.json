@@ -1,0 +1,472 @@
+{
+  "release": "20261204-native-repeat-forgotten-passages-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v43",
+  "offlineAssets": 755,
+  "source": {
+    "id": "fd:v1:180:-1:0",
+    "graph": "fd1:ea34827bc9b99ae0",
+    "entrance": [
+      445,
+      -121,
+      124
+    ],
+    "hub": [
+      475,
+      -121,
+      124
+    ],
+    "socket": [
+      434,
+      -121,
+      124
+    ],
+    "theme": "sunken-treasury",
+    "architecture": 6,
+    "closedGates": 18
+  },
+  "route": [
+    [
+      475,
+      -121,
+      124
+    ],
+    [
+      505,
+      -121,
+      124
+    ],
+    [
+      505,
+      -121,
+      154
+    ],
+    [
+      505,
+      -121,
+      124
+    ],
+    [
+      475,
+      -121,
+      124
+    ],
+    [
+      475,
+      -121,
+      94
+    ],
+    [
+      445,
+      -121,
+      94
+    ]
+  ],
+  "poses": [
+    {
+      "x": 445.26291721556635,
+      "z": 124.5,
+      "feet": -120.99846435799999,
+      "yaw": 1.5707963267948966,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 475.3044510621746,
+      "z": 124.5,
+      "feet": -120.99846435799999,
+      "yaw": 1.5707963267948966,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 505.26057606218245,
+      "z": 124.5,
+      "feet": -120.99846435799999,
+      "yaw": 1.5707963267948966,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 505.71255329669305,
+      "z": 154.45192963400225,
+      "feet": -120.99846435799999,
+      "yaw": 0.005614905585823815,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 505.5008963745808,
+      "z": 124.66971854444085,
+      "feet": -120.99846435799999,
+      "yaw": -3.1344962918083037,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 475.5617375017477,
+      "z": 124.2872890522644,
+      "feet": -120.99846435799999,
+      "yaw": -1.576453382232776,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 475.2917363191399,
+      "z": 94.55756280848858,
+      "feet": -120.99846435799999,
+      "yaw": -3.1395200442550792,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 445.7035322399542,
+      "z": 94.4958395193276,
+      "feet": -120.99846435799999,
+      "yaw": -1.5675637906797804,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    }
+  ],
+  "dungeon": {
+    "schema": 1,
+    "seed": 180,
+    "profile": "mythwrought-world-ascension-v43",
+    "sourceVersion": "fd-v41-relocated-candidate-r2",
+    "dungeonId": "fd:v1:180:-1:0",
+    "layoutVersion": 1,
+    "layoutDigest": "fd1:ea34827bc9b99ae0",
+    "discovered": [
+      "r0.0",
+      "r0.1",
+      "r0.12",
+      "r0.2",
+      "r0.20",
+      "r0.3"
+    ],
+    "openDoors": [],
+    "disarmedTraps": [],
+    "solvedPuzzles": [],
+    "defeatedBosses": [],
+    "claimedRewards": []
+  },
+  "quest": {
+    "version": 1,
+    "questId": "discovery:quest:forgotten-passages",
+    "definitionVersion": 1,
+    "scope": {
+      "worldId": "world:180",
+      "profileId": "mythwrought-world-ascension-v43",
+      "generation": "fd-v41-relocated-candidate-r2",
+      "actorId": "player:forgotten-depths"
+    },
+    "attempt": 1,
+    "status": "completed",
+    "stage": 0,
+    "counts": {
+      "discovery:objective:forgotten-passages": 5
+    },
+    "lastRevision": 7,
+    "seen": [
+      "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.1",
+      "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.12",
+      "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.20",
+      "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.2",
+      "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.3"
+    ],
+    "completionClaim": "discovery:quest:forgotten-passages:complete"
+  },
+  "completion": {
+    "revision": 8,
+    "request": {
+      "actorId": "player:forgotten-depths",
+      "source": "adventure:quest:complete",
+      "sourceRevision": "fd1:ea34827bc9b99ae0",
+      "attemptId": "discovery:quest:forgotten-passages:complete",
+      "evidence": "{\"questId\":\"discovery:quest:forgotten-passages\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v43\",\"generation\":\"fd-v41-relocated-candidate-r2\",\"actorId\":\"player:forgotten-depths\"},\"objectiveCounts\":{\"discovery:objective:forgotten-passages\":5}}",
+      "expectedRevision": 7
+    },
+    "claim": "discovery:quest:forgotten-passages:complete",
+    "outcome": "{\"kind\":\"adventure-quest-complete\",\"questId\":\"discovery:quest:forgotten-passages\",\"attempt\":1,\"observedRooms\":[\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.1\",\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.12\",\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.20\",\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.2\",\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.3\"],\"lastObjectiveRevision\":7}"
+  },
+  "revision": 8,
+  "freshlyDiscovered": [
+    "r0.1",
+    "r0.12",
+    "r0.20",
+    "r0.2",
+    "r0.3"
+  ],
+  "untouchedPriorDiscovery": "r0.0",
+  "unchangedAfterOfflineReentry": true,
+  "unchangedWorld": true,
+  "repeat": {
+    "added": [
+      "r0.4",
+      "r0.6",
+      "r0.5",
+      "r0.18",
+      "r0.13"
+    ],
+    "priorQuest": {
+      "version": 1,
+      "questId": "discovery:quest:forgotten-passages",
+      "definitionVersion": 1,
+      "scope": {
+        "worldId": "world:180",
+        "profileId": "mythwrought-world-ascension-v43",
+        "generation": "fd-v41-relocated-candidate-r2",
+        "actorId": "player:forgotten-depths"
+      },
+      "attempt": 1,
+      "status": "completed",
+      "stage": 0,
+      "counts": {
+        "discovery:objective:forgotten-passages": 5
+      },
+      "lastRevision": 7,
+      "seen": [
+        "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.1",
+        "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.12",
+        "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.20",
+        "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.2",
+        "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.3"
+      ],
+      "completionClaim": "discovery:quest:forgotten-passages:complete"
+    },
+    "completedQuest": {
+      "version": 1,
+      "questId": "discovery:quest:forgotten-passages",
+      "definitionVersion": 1,
+      "scope": {
+        "worldId": "world:180",
+        "profileId": "mythwrought-world-ascension-v43",
+        "generation": "fd-v41-relocated-candidate-r2",
+        "actorId": "player:forgotten-depths"
+      },
+      "attempt": 2,
+      "status": "completed",
+      "stage": 0,
+      "counts": {
+        "discovery:objective:forgotten-passages": 5
+      },
+      "lastRevision": 14,
+      "seen": [
+        "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.4",
+        "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.6",
+        "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.5",
+        "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.18",
+        "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.13"
+      ],
+      "completionClaim": "discovery:quest:forgotten-passages:2:complete"
+    },
+    "revision": 15,
+    "receipts": [
+      {
+        "revision": 1,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "adventure:dungeon-room:observe",
+          "sourceRevision": "fd1:ea34827bc9b99ae0",
+          "attemptId": "r0.0",
+          "evidence": "r0.0",
+          "expectedRevision": 0
+        },
+        "claim": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.0",
+        "outcome": "{\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v43\",\"generation\":\"fd-v41-relocated-candidate-r2\",\"actorId\":\"player:forgotten-depths\"},\"sourceRevision\":\"fd1:ea34827bc9b99ae0\",\"semanticId\":\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.0\",\"kind\":\"dungeon-room-observed\",\"sourceType\":\"dungeon-room\",\"fromRoom\":null,\"edgeId\":null}"
+      },
+      {
+        "revision": 2,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "adventure:quest:accept",
+          "sourceRevision": "fd1:ea34827bc9b99ae0",
+          "attemptId": "discovery:quest:forgotten-passages",
+          "evidence": "discovery:quest:forgotten-passages",
+          "expectedRevision": 1
+        },
+        "claim": "discovery:quest:forgotten-passages",
+        "outcome": "{\"kind\":\"adventure-quest-accept\",\"questId\":\"discovery:quest:forgotten-passages\",\"attempt\":1}"
+      },
+      {
+        "revision": 3,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "adventure:dungeon-room:observe",
+          "sourceRevision": "fd1:ea34827bc9b99ae0",
+          "attemptId": "r0.1",
+          "evidence": "r0.1",
+          "expectedRevision": 2
+        },
+        "claim": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.1",
+        "outcome": "{\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v43\",\"generation\":\"fd-v41-relocated-candidate-r2\",\"actorId\":\"player:forgotten-depths\"},\"sourceRevision\":\"fd1:ea34827bc9b99ae0\",\"semanticId\":\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.1\",\"kind\":\"dungeon-room-observed\",\"sourceType\":\"dungeon-room\",\"fromRoom\":\"r0.0\",\"edgeId\":\"e0\"}"
+      },
+      {
+        "revision": 4,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "adventure:dungeon-room:observe",
+          "sourceRevision": "fd1:ea34827bc9b99ae0",
+          "attemptId": "r0.12",
+          "evidence": "r0.12",
+          "expectedRevision": 3
+        },
+        "claim": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.12",
+        "outcome": "{\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v43\",\"generation\":\"fd-v41-relocated-candidate-r2\",\"actorId\":\"player:forgotten-depths\"},\"sourceRevision\":\"fd1:ea34827bc9b99ae0\",\"semanticId\":\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.12\",\"kind\":\"dungeon-room-observed\",\"sourceType\":\"dungeon-room\",\"fromRoom\":\"r0.1\",\"edgeId\":\"e21\"}"
+      },
+      {
+        "revision": 5,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "adventure:dungeon-room:observe",
+          "sourceRevision": "fd1:ea34827bc9b99ae0",
+          "attemptId": "r0.20",
+          "evidence": "r0.20",
+          "expectedRevision": 4
+        },
+        "claim": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.20",
+        "outcome": "{\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v43\",\"generation\":\"fd-v41-relocated-candidate-r2\",\"actorId\":\"player:forgotten-depths\"},\"sourceRevision\":\"fd1:ea34827bc9b99ae0\",\"semanticId\":\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.20\",\"kind\":\"dungeon-room-observed\",\"sourceType\":\"dungeon-room\",\"fromRoom\":\"r0.12\",\"edgeId\":\"e23\"}"
+      },
+      {
+        "revision": 6,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "adventure:dungeon-room:observe",
+          "sourceRevision": "fd1:ea34827bc9b99ae0",
+          "attemptId": "r0.2",
+          "evidence": "r0.2",
+          "expectedRevision": 5
+        },
+        "claim": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.2",
+        "outcome": "{\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v43\",\"generation\":\"fd-v41-relocated-candidate-r2\",\"actorId\":\"player:forgotten-depths\"},\"sourceRevision\":\"fd1:ea34827bc9b99ae0\",\"semanticId\":\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.2\",\"kind\":\"dungeon-room-observed\",\"sourceType\":\"dungeon-room\",\"fromRoom\":\"r0.1\",\"edgeId\":\"e1\"}"
+      },
+      {
+        "revision": 7,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "adventure:dungeon-room:observe",
+          "sourceRevision": "fd1:ea34827bc9b99ae0",
+          "attemptId": "r0.3",
+          "evidence": "r0.3",
+          "expectedRevision": 6
+        },
+        "claim": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.3",
+        "outcome": "{\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v43\",\"generation\":\"fd-v41-relocated-candidate-r2\",\"actorId\":\"player:forgotten-depths\"},\"sourceRevision\":\"fd1:ea34827bc9b99ae0\",\"semanticId\":\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.3\",\"kind\":\"dungeon-room-observed\",\"sourceType\":\"dungeon-room\",\"fromRoom\":\"r0.2\",\"edgeId\":\"e2\"}"
+      },
+      {
+        "revision": 8,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "adventure:quest:complete",
+          "sourceRevision": "fd1:ea34827bc9b99ae0",
+          "attemptId": "discovery:quest:forgotten-passages:complete",
+          "evidence": "{\"questId\":\"discovery:quest:forgotten-passages\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v43\",\"generation\":\"fd-v41-relocated-candidate-r2\",\"actorId\":\"player:forgotten-depths\"},\"objectiveCounts\":{\"discovery:objective:forgotten-passages\":5}}",
+          "expectedRevision": 7
+        },
+        "claim": "discovery:quest:forgotten-passages:complete",
+        "outcome": "{\"kind\":\"adventure-quest-complete\",\"questId\":\"discovery:quest:forgotten-passages\",\"attempt\":1,\"observedRooms\":[\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.1\",\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.12\",\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.20\",\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.2\",\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.3\"],\"lastObjectiveRevision\":7}"
+      },
+      {
+        "revision": 9,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "adventure:quest:accept",
+          "sourceRevision": "fd1:ea34827bc9b99ae0",
+          "attemptId": "discovery:quest:forgotten-passages:2",
+          "evidence": "discovery:quest:forgotten-passages:2",
+          "expectedRevision": 8
+        },
+        "claim": "discovery:quest:forgotten-passages:2",
+        "outcome": "{\"kind\":\"adventure-quest-accept\",\"questId\":\"discovery:quest:forgotten-passages\",\"attempt\":2}"
+      },
+      {
+        "revision": 10,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "adventure:dungeon-room:observe",
+          "sourceRevision": "fd1:ea34827bc9b99ae0",
+          "attemptId": "r0.4",
+          "evidence": "r0.4",
+          "expectedRevision": 9
+        },
+        "claim": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.4",
+        "outcome": "{\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v43\",\"generation\":\"fd-v41-relocated-candidate-r2\",\"actorId\":\"player:forgotten-depths\"},\"sourceRevision\":\"fd1:ea34827bc9b99ae0\",\"semanticId\":\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.4\",\"kind\":\"dungeon-room-observed\",\"sourceType\":\"dungeon-room\",\"fromRoom\":\"r0.2\",\"edgeId\":\"e4\"}"
+      },
+      {
+        "revision": 11,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "adventure:dungeon-room:observe",
+          "sourceRevision": "fd1:ea34827bc9b99ae0",
+          "attemptId": "r0.6",
+          "evidence": "r0.6",
+          "expectedRevision": 10
+        },
+        "claim": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.6",
+        "outcome": "{\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v43\",\"generation\":\"fd-v41-relocated-candidate-r2\",\"actorId\":\"player:forgotten-depths\"},\"sourceRevision\":\"fd1:ea34827bc9b99ae0\",\"semanticId\":\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.6\",\"kind\":\"dungeon-room-observed\",\"sourceType\":\"dungeon-room\",\"fromRoom\":\"r0.4\",\"edgeId\":\"e6\"}"
+      },
+      {
+        "revision": 12,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "adventure:dungeon-room:observe",
+          "sourceRevision": "fd1:ea34827bc9b99ae0",
+          "attemptId": "r0.5",
+          "evidence": "r0.5",
+          "expectedRevision": 11
+        },
+        "claim": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.5",
+        "outcome": "{\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v43\",\"generation\":\"fd-v41-relocated-candidate-r2\",\"actorId\":\"player:forgotten-depths\"},\"sourceRevision\":\"fd1:ea34827bc9b99ae0\",\"semanticId\":\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.5\",\"kind\":\"dungeon-room-observed\",\"sourceType\":\"dungeon-room\",\"fromRoom\":\"r0.1\",\"edgeId\":\"e5\"}"
+      },
+      {
+        "revision": 13,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "adventure:dungeon-room:observe",
+          "sourceRevision": "fd1:ea34827bc9b99ae0",
+          "attemptId": "r0.18",
+          "evidence": "r0.18",
+          "expectedRevision": 12
+        },
+        "claim": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.18",
+        "outcome": "{\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v43\",\"generation\":\"fd-v41-relocated-candidate-r2\",\"actorId\":\"player:forgotten-depths\"},\"sourceRevision\":\"fd1:ea34827bc9b99ae0\",\"semanticId\":\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.18\",\"kind\":\"dungeon-room-observed\",\"sourceType\":\"dungeon-room\",\"fromRoom\":\"r0.5\",\"edgeId\":\"e18\"}"
+      },
+      {
+        "revision": 14,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "adventure:dungeon-room:observe",
+          "sourceRevision": "fd1:ea34827bc9b99ae0",
+          "attemptId": "r0.13",
+          "evidence": "r0.13",
+          "expectedRevision": 13
+        },
+        "claim": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.13",
+        "outcome": "{\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v43\",\"generation\":\"fd-v41-relocated-candidate-r2\",\"actorId\":\"player:forgotten-depths\"},\"sourceRevision\":\"fd1:ea34827bc9b99ae0\",\"semanticId\":\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.13\",\"kind\":\"dungeon-room-observed\",\"sourceType\":\"dungeon-room\",\"fromRoom\":\"r0.0\",\"edgeId\":\"e13\"}"
+      },
+      {
+        "revision": 15,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "adventure:quest:complete",
+          "sourceRevision": "fd1:ea34827bc9b99ae0",
+          "attemptId": "discovery:quest:forgotten-passages:2:complete",
+          "evidence": "{\"questId\":\"discovery:quest:forgotten-passages\",\"definitionVersion\":1,\"attempt\":2,\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v43\",\"generation\":\"fd-v41-relocated-candidate-r2\",\"actorId\":\"player:forgotten-depths\"},\"objectiveCounts\":{\"discovery:objective:forgotten-passages\":5}}",
+          "expectedRevision": 14
+        },
+        "claim": "discovery:quest:forgotten-passages:2:complete",
+        "outcome": "{\"kind\":\"adventure-quest-complete\",\"questId\":\"discovery:quest:forgotten-passages\",\"attempt\":2,\"observedRooms\":[\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.4\",\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.6\",\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.5\",\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.18\",\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.13\"],\"lastObjectiveRevision\":14}"
+      }
+    ],
+    "exactColdRecovery": true
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1467945716,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1467945716:3:-1",
+    "classification": "city",
+    "biome": "desert",
+    "center": [
+      2719,
+      8,
+      -333
+    ],
+    "radius": 48,
+    "minY": 5,
+    "maxY": 10,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      260,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 4,
+  "results": [
+    {
+      "canonicalId": "r3:lumberyard:desert:medium:2",
+      "sourceVersion": "7ba05abc1599a0d2380ec6a66c4e35905e588ce39df31bcf422ee2df637afb23",
+      "role": "industry",
+      "state": "intrinsic-construction-limit",
+      "owner": "manual14",
+      "cells": 2298,
+      "limit": 2048,
+      "attempts": 0
+    },
+    {
+      "canonicalId": "r3:lumberyard:desert:medium:1",
+      "sourceVersion": "a6f6f15c3bdc249cde4a1fd2a1630883fd90b0ba47b3a1687f7cabd56593999b",
+      "role": "industry",
+      "state": "intrinsic-construction-limit",
+      "owner": "manual14",
+      "cells": 2388,
+      "limit": 2048,
+      "attempts": 0
+    },
+    {
+      "canonicalId": "r4:civic-hall:desert:medium:02",
+      "sourceVersion": "0379c865c38e020329530ba033db4da0d6426452ebb7429b5073718a4ddb0810",
+      "role": "civic",
+      "state": "exception",
+      "centers": 16,
+      "attempts": 18112,
+      "indexedRefusals": 10366,
+      "refusals": {
+        "surface-rise": 2688,
+        "foundation-depth": 2866,
+        "pack3-uncertified-rotation": 3650,
+        "road": 869,
+        "pack3-section-budget": 1326,
+        "plot-surface": 6472,
+        "already-tested-pose": 241
+      },
+      "mountedRefusals": []
+    },
+    {
+      "canonicalId": "r4:library:desert:medium:01",
+      "sourceVersion": "04680505ce95a8994cfb14d5a3e01895e27cb6a309dd891f584aef797cc92cfc",
+      "role": "education",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 4,
+      "indexedRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          2717,
+          10,
+          -330
+        ],
+        "turns": 0,
+        "foundations": 931,
+        "stageSha256": "d8a709ff802c6d857bc8d8f1839d4159722f11b7e040e897d53cbd893eb81d23",
+        "mountedEntrances": [
+          {
+            "at": [
+              2729,
+              12,
+              -329
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "collections",
+              "entranceToRoom": 13,
+              "forward": 13,
+              "reverse": 13
+            },
+            {
+              "kind": "reading-room",
+              "entranceToRoom": 13,
+              "forward": 13,
+              "reverse": 13
+            },
+            {
+              "kind": "catalogue",
+              "entranceToRoom": 5,
+              "forward": 5,
+              "reverse": 5
+            },
+            {
+              "kind": "scriptorium",
+              "entranceToRoom": 30,
+              "forward": 30,
+              "reverse": 30
+            },
+            {
+              "kind": "sandstone-indexing",
+              "entranceToRoom": 26,
+              "forward": 26,
+              "reverse": 26
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                2720,
+                13,
+                -329
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2722,
+                13,
+                -329
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2736,
+                13,
+                -329
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2738,
+                13,
+                -329
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2718,
+                13,
+                -324
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2740,
+                13,
+                -324
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2728,
+                12,
+                -328
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                2730,
+                12,
+                -328
+              ],
+              "id": 172
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 78351
+}

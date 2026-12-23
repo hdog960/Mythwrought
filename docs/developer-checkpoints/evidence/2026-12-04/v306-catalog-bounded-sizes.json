@@ -1,0 +1,37 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "originalCatalogAdmissions": 0,
+  "deterministicMetadataFixture": true,
+  "repeatedNonHouseTypeExcluded": true,
+  "differentHousesRetained": true,
+  "forwardedExactCatalogPlan": true,
+  "boundedSizeFallback": {
+    "limit": 16,
+    "preferredAttempts": 15,
+    "eligibleFallback": "medium",
+    "preferred": "small"
+  },
+  "rejectedGeography": 8,
+  "preferredSizes": {
+    "village": {
+      "small": 1019,
+      "medium": 280,
+      "large": 0
+    },
+    "town": {
+      "small": 80,
+      "medium": 470,
+      "large": 97
+    },
+    "city": {
+      "small": 0,
+      "medium": 342,
+      "large": 296
+    }
+  },
+  "draws": {
+    "village": 1299,
+    "town": 647,
+    "city": 638
+  }
+}

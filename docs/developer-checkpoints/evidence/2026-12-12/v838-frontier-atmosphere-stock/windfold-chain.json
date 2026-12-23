@@ -1,0 +1,91 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v110-windfold-frame",
+  "ancientCell": [
+    612,
+    144,
+    514
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-atmosphere-rc2",
+  "pass": true,
+  "layout": "windfold-chain",
+  "craft": {
+    "revision": 10,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "artifice:recipe:frontier-field-vial",
+      "attemptId": "ee59e459-6449-4e23-8ebe-df68054645ae",
+      "expectedRevision": 9,
+      "sourceRevision": "9",
+      "evidence": "{\"elapsedTicks\":23,\"worldRevision\":7,\"pose\":[278.5,165.00099625,529.5]}"
+    },
+    "claim": "craft:ee59e459-6449-4e23-8ebe-df68054645ae",
+    "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:frontier-field-vial\",\"ingredients\":[{\"itemId\":\"artifice:material:clay-blank\",\"quantity\":1},{\"itemId\":\"artifice:material:cordage\",\"quantity\":1},{\"itemId\":\"artifice:material:wooden-peg\",\"quantity\":1}],\"outputs\":[{\"itemId\":\"artifice:tool:frontier-field-vial\",\"quantity\":1}],\"inventoryRevision\":10}"
+  },
+  "recovered": [
+    {
+      "source": "veilreach:resource:meadow-dawn-dew",
+      "receipt": {
+        "revision": 11,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "harvest:foraging:meadow-dawn-dew",
+          "attemptId": "meadow-dawn-dew:501:142:509:1",
+          "sourceRevision": "8",
+          "expectedRevision": 10,
+          "evidence": "{\"cell\":[501,142,509],\"phaseMs\":270559,\"sourceVersion\":\"celestial-frontier-botany-windfold-chain-v1\",\"takenAt\":1797101581694,\"cycle\":1}"
+        },
+        "claim": "meadow-dawn-dew:501:142:509:1",
+        "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[501,142,509],\"itemId\":\"artifice:material:frontier-meadow-dawn-dew\",\"quantity\":1,\"readyAt\":1797103021694}"
+      },
+      "wrongHourRefused": true,
+      "unequippedRefused": true,
+      "duplicateRefused": true
+    },
+    {
+      "source": "veilreach:resource:cliff-light-dust",
+      "receipt": {
+        "revision": 12,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "harvest:foraging:cliff-light-dust",
+          "attemptId": "cliff-light-dust:602:142:497:1",
+          "sourceRevision": "9",
+          "expectedRevision": 11,
+          "evidence": "{\"cell\":[602,142,497],\"phaseMs\":930569,\"sourceVersion\":\"celestial-frontier-botany-windfold-chain-v1\",\"takenAt\":1797102513245,\"cycle\":1}"
+        },
+        "claim": "cliff-light-dust:602:142:497:1",
+        "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[602,142,497],\"itemId\":\"artifice:material:frontier-cliff-light-dust\",\"quantity\":1,\"readyAt\":1797103953245}"
+      },
+      "wrongHourRefused": true,
+      "unequippedRefused": true,
+      "duplicateRefused": true
+    },
+    {
+      "source": "veilreach:resource:ridge-wind-thread",
+      "receipt": {
+        "revision": 13,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "harvest:foraging:ridge-wind-thread",
+          "attemptId": "ridge-wind-thread:535:156:505:1",
+          "sourceRevision": "10",
+          "expectedRevision": 12,
+          "evidence": "{\"cell\":[535,156,505],\"phaseMs\":570521,\"sourceVersion\":\"celestial-frontier-botany-windfold-chain-v1\",\"takenAt\":1797103084443,\"cycle\":1}"
+        },
+        "claim": "ridge-wind-thread:535:156:505:1",
+        "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[535,156,505],\"itemId\":\"artifice:material:frontier-ridge-wind-thread\",\"quantity\":1,\"readyAt\":1797104524443}"
+      },
+      "wrongHourRefused": true,
+      "unequippedRefused": true,
+      "duplicateRefused": true
+    }
+  ],
+  "exactOfflineRecovery": true,
+  "digest": [
+    "6741e5c12584ff11b215f81d97b7b1d61515cf82767ad399b8f8e4cb6787b7c7",
+    "fc0e17e4b5f7359e7923145d0c3d49f2ea3ba70160e09d8d242bfcaf076202d1"
+  ]
+}

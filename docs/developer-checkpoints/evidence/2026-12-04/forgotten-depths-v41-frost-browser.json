@@ -1,0 +1,111 @@
+{
+  "release": "20261204-fd-v41-freezing-vent-damage-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v41",
+  "offlineAssets": 735,
+  "source": {
+    "id": "fd:v1:180:-1:0",
+    "graph": "fd1:ea34827bc9b99ae0",
+    "entrance": [
+      445,
+      -121,
+      124
+    ],
+    "hub": [
+      475,
+      -121,
+      124
+    ],
+    "socket": [
+      434,
+      -121,
+      124
+    ],
+    "theme": "sunken-treasury",
+    "architecture": 6,
+    "closedGates": 18
+  },
+  "poses": [
+    {
+      "x": 445.34160044258533,
+      "z": 124.5,
+      "feet": -120.99846435799999,
+      "yaw": 1.5707963267948966,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 445.4990431009429,
+      "z": 94.68123138983115,
+      "feet": -120.99846435799999,
+      "yaw": 3.1363127174073897,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 445.5000142829178,
+      "z": 69.62961035223448,
+      "feet": -120.99846435799999,
+      "yaw": 3.1415694695451695,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 445.49999970890764,
+      "z": 64.9083702092015,
+      "feet": -120.99846435799999,
+      "yaw": -3.141589678413215,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    }
+  ],
+  "ready": {
+    "id": "trap:r0.15",
+    "family": "freezing-vent",
+    "phase": "ready",
+    "cycle": 0,
+    "exposure": []
+  },
+  "warning": {
+    "id": "trap:r0.15",
+    "family": "freezing-vent",
+    "phase": "warning",
+    "cycle": 1,
+    "exposure": [],
+    "vertices": 360
+  },
+  "exposure": {
+    "id": "trap:r0.15",
+    "family": "freezing-vent",
+    "phase": "active",
+    "cycle": 1,
+    "exposure": [
+      [
+        445,
+        -121,
+        64
+      ],
+      [
+        445,
+        -120,
+        64
+      ]
+    ],
+    "vertices": 504
+  },
+  "frost": {
+    "safeHealth": 100,
+    "hitHealth": 95,
+    "cooldownHealth": 95,
+    "originalCycle": 1
+  },
+  "revision": 3,
+  "glError": 0,
+  "unchangedAfterOfflineReentry": true,
+  "unchangedWorld": true
+}

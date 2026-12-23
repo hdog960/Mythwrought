@@ -1,0 +1,104 @@
+{
+  "subject": {
+    "canonicalId": "r2:temple:temperate:small:03",
+    "sourceVersion": "8ed1cf1ba89fe17bfbdbb3d881bebc6df0e2b13f78c50b3df3d8504bade3edf1",
+    "role": "verdant-covenant-shrine",
+    "placementContractSha256": "a0d36d18e05bd7083a4e692d42eb06e157a030faac4a0144e257dd833e20ecbc",
+    "prefabDependenciesSha256": "eb89b55b948b165382e8d32610cf8fc0f87392e36cb33bb59d2b7b54429d4857"
+  },
+  "source": {
+    "commit": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "tree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+    "blob": "e39311d4a0aec2708bb6d0462f92e3c9cc1c7fa6",
+    "payloadSha256": "8ed1cf1ba89fe17bfbdbb3d881bebc6df0e2b13f78c50b3df3d8504bade3edf1"
+  },
+  "dimensions": [
+    40,
+    13,
+    27
+  ],
+  "turns": [
+    2
+  ],
+  "contacts": 597,
+  "doors": 2,
+  "materials": {
+    "native": 3633,
+    "pack4": 30,
+    "pack3": 0,
+    "pack5": 0
+  },
+  "exportedVisuals": {
+    "sha256": "890e475fb409fa9619df4a873ce8757bde910b36340c49b745b55576cc938019",
+    "views": 6
+  },
+  "closures": [
+    [
+      "assets/civilization/seed42/catalog-runtime.mjs",
+      "4561af69b0bf4db2d5e6378e13210b7135b3e75380f627875b695d6d61dffa40"
+    ],
+    [
+      "src/civilization/trade-materializer.mjs",
+      "2c0802f990e1a291abd2f8e1646656eaf0ccc3fc60ab7827eee2d295a0dbfdaa"
+    ],
+    [
+      "src/civilization/settlement-materializer.mjs",
+      "637327fdd2f575cb3da9ae18cccb591775099d32e7e774379bf88d5f0274b814"
+    ],
+    [
+      "src/civilization/settlement-temple.mjs",
+      "26d8e63af42c91d6434a2b12afb645d789d6414046fdf1efbec7eb312e3751e8"
+    ],
+    [
+      "src/civilization/grounded-service-visit.mjs",
+      "b6f6ecc8ab3de9c65b1d3ca56a513106e20fd458a72273a9f8fe142b4a194075"
+    ],
+    [
+      "src/civilization/village-connection.mjs",
+      "e562173b5c0f15d9f8f860dade53fb4ee383616e9d7c214d16cadf303ad0af0c"
+    ],
+    [
+      "src/civilization/ordinary-desert-village.mjs",
+      "b667f657098070cd1ee6649df53ebde7184983ab6a8b641384b2ad80dd4f6304"
+    ],
+    [
+      "src/builder-assets/manual14-layer.mjs",
+      "a1919615f9e2e523f80c1e8d3c8a8f4541df0c656062355c5b5f4120ca5fb97f"
+    ],
+    [
+      "src/builder-assets/manual-five-pack.mjs",
+      "3cb65acd6d056516922a3fdf0fcf4686f9026c9bcedc0ba83b4ecdeffdc063a5"
+    ],
+    [
+      "src/age-of-integration/private-temple-discovery.mjs",
+      "b30e7101fa039ef179c177a70761815c46eddaeb64e13654130835a94f82bd66"
+    ],
+    [
+      "src/voxel.mjs",
+      "d99658d0146fb781adb4ab9d1d7f583a8d742f2aec53d568f2b0b7c3f5be97e2"
+    ]
+  ],
+  "rendererScope": "representative current stock mount and inherited material budgets; all real sites still require native physical and composed renderer gates",
+  "archivedPhysicalSha256": "ea313fdb9f1463319b8b5f0913c60e65563e73f2c657efd447d428c8aa8c010c",
+  "reservedWitness": {
+    "scope": {
+      "seed": -2130162699,
+      "generator": "mythwrought-world-ascension-v120",
+      "site": "civ:surface-v1:-2130162699:0:-1"
+    },
+    "placement": "fcb13dc24cdd06df269b6382043655b6e5323c14c508dea87c3bbbbbda121c40",
+    "paving": "b2041974902e1754a466d52c7f47fa482668217dc551f530791e31e047287da6",
+    "native": "fc6c9bda0dbb27dbba237ffd3746b2601c3d4a9af73250847edc00c2bbaf034a",
+    "road": "8c02a949af42b57fe31137b9d5e1c98388e0347e8dfb7e3f4b153bcdd14e5db6",
+    "installed": "e580c289f85e937a64b96ca4a60bc97013203bfe001e39ab728ee9fc37a228de"
+  },
+  "isoClaims": [
+    "structure",
+    "collision",
+    "entrance",
+    "foundationContract",
+    "renderBudget",
+    "visual",
+    "authoredRole"
+  ]
+}

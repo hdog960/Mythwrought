@@ -1,0 +1,69 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v114-lantern-confluence-encounters",
+  "layout": "lantern-confluence",
+  "fought": [
+    {
+      "id": "frontier-keeper-of-lost-lamps",
+      "warning": {
+        "id": "veilreach:celestial-frontier-lantern-confluence-v1:27206/encounter:frontier-keeper-of-lost-lamps:boss",
+        "encounter": "frontier-keeper-of-lost-lamps",
+        "health": 38,
+        "state": "idle",
+        "ability": "lantern-flare",
+        "mode": "warning",
+        "cells": 6,
+        "lastStrike": null
+      },
+      "walk": {
+        "x": 621.5,
+        "z": 591.5030445487203,
+        "feet": 142.00160174299998,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "strike": {
+        "ability": "lantern-flare",
+        "hit": false,
+        "cells": 6,
+        "body": [
+          621.5,
+          142.00160174299998,
+          591.5082418794568
+        ]
+      },
+      "attacks": [
+        30,
+        22,
+        14,
+        6,
+        0
+      ],
+      "receipt": {
+        "revision": 1,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "frontier-encounter-defeated",
+          "sourceRevision": "celestial-frontier-lantern-confluence-v1",
+          "attemptId": "frontier-keeper-of-lost-lamps",
+          "expectedRevision": 0,
+          "evidence": "{\"encounter\":\"frontier-keeper-of-lost-lamps\",\"actorId\":\"veilreach:celestial-frontier-lantern-confluence-v1:27206/encounter:frontier-keeper-of-lost-lamps:boss\",\"point\":[623,142,589],\"artifact\":\"veilreach:artifact:keeper-triple-lamp\",\"sourceVersion\":\"celestial-frontier-lantern-confluence-v1\"}"
+        },
+        "claim": "frontier-keeper-of-lost-lamps",
+        "outcome": "{\"encounter\":\"frontier-keeper-of-lost-lamps\",\"actorId\":\"veilreach:celestial-frontier-lantern-confluence-v1:27206/encounter:frontier-keeper-of-lost-lamps:boss\",\"point\":[623,142,589],\"artifact\":\"veilreach:artifact:keeper-triple-lamp\",\"sourceVersion\":\"celestial-frontier-lantern-confluence-v1\"}"
+      }
+    }
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-arenas-rc3",
+  "pass": true,
+  "noRespawn": true,
+  "award": null,
+  "exactOfflineRecovery": true,
+  "digest": [
+    "355679cb90c1e29697299312ca70184ff5b950041be4215c8d5a40e1fb5ea57f"
+  ]
+}

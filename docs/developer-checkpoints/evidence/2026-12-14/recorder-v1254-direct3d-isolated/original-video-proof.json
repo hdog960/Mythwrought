@@ -1,0 +1,1610 @@
+{
+  "kind": "MYTHWROUGHT_ACTUAL_ORIGINAL_GAME_REC",
+  "sourceHead": "1cac8a94843fe041c05b9d7b5e91c60c486194bc",
+  "browser": "159.0.8154.58",
+  "graphicsMode": "browser-default",
+  "manualSetup": "REC during admitted gameplay",
+  "captureSeconds": 20,
+  "requestedFramesPerSecond": 24,
+  "byteLimit": 25165824,
+  "recorderSha256": "dfca4dd953382bdf4fcbf99e338837e65c0191d1f0d08afd630a570032895bb6",
+  "physicalIphone": false,
+  "productionDeployed": false,
+  "canonicalSchema1SavePreserved": true,
+  "clips": [
+    {
+      "label": "three",
+      "filename": "real-original-game-three-second.mp4",
+      "mime": "video/mp4",
+      "sha256": "59016d907b0edebeba95e65c37625d73f504870b578fff5b88cd22615ed2d0ad",
+      "bytes": 351985,
+      "duration": 4.2517,
+      "codec": "h264",
+      "dimensions": [
+        596,
+        368
+      ],
+      "frames": 50,
+      "averageFramesPerSecond": 11.760001881600303,
+      "encodedRate": "700000/42479",
+      "distinctFrameSamples": 46,
+      "ffmpegDecoded": true
+    },
+    {
+      "label": "20",
+      "filename": "real-original-game-20-second.mp4",
+      "mime": "video/mp4",
+      "sha256": "cd77512d9c56ee16f0648ff9fbd5a36c64fb3d53ca718eddf0053232f9dcf293",
+      "bytes": 2506212,
+      "duration": 20.002367,
+      "codec": "h264",
+      "dimensions": [
+        596,
+        368
+      ],
+      "frames": 480,
+      "averageFramesPerSecond": 23.99715993612156,
+      "encodedRate": "2880000/119837",
+      "distinctFrameSamples": 480,
+      "ffmpegDecoded": true
+    }
+  ],
+  "errors": [],
+  "status": "ORIGINAL_GAME_MANUAL_AND_AUTOMATIC_VIDEOS_DECODED_AND_AUTHENTIC",
+  "installedOffline": true,
+  "graphicsRenderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "manualGameplayPreflight": {
+    "audioEvents": [
+      {
+        "event": "created",
+        "state": "suspended",
+        "kind": "realtime"
+      },
+      {
+        "event": "changed",
+        "state": "running",
+        "kind": "realtime"
+      }
+    ],
+    "before": {
+      "atMs": 2598.5999999940395,
+      "player": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 12,
+        "yaw": 3.141592653589793,
+        "seed": 179,
+        "creative": false,
+        "onGround": true
+      },
+      "frames": 52,
+      "pending": 0,
+      "loaded": 25,
+      "recorderPressed": "false"
+    },
+    "audioBefore": [],
+    "after": {
+      "atMs": 3113.699999988079,
+      "player": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 12,
+        "yaw": 3.042982653589794,
+        "seed": 179,
+        "creative": false,
+        "onGround": true
+      },
+      "frames": 58,
+      "pending": 0,
+      "loaded": 25,
+      "recorderPressed": "false"
+    },
+    "audioAfter": [
+      "running"
+    ]
+  },
+  "manualCaptureTiming": {
+    "targetMs": 3150,
+    "limitMs": 4500,
+    "minimumActiveMs": 2450,
+    "minimumLiveFrames": 3,
+    "requestedAtMs": 3185.5999999940395,
+    "framesAtRequest": 62,
+    "deadlineAtMs": 6335.5999999940395,
+    "latestStopAtMs": 7685.5999999940395,
+    "activatedAtMs": 4972.5999999940395,
+    "framesAtActivation": 169,
+    "movementStartedAtMs": 4974.9000000059605,
+    "framesAtMovement": 169,
+    "deadlineReadyAtMs": 7424.5999999940395,
+    "stopClickedAtMs": 7426.5999999940395,
+    "stopElapsedMs": 4241,
+    "stopElapsedFromActivationMs": 2454,
+    "framesAtStop": 316
+  },
+  "manualRecorderStartupTrace": {
+    "path": "C:/Users/Hunter/AppData/Local/Temp/mw-rec1254-direct3d-idle/original-video-startup-trace.json",
+    "sha256": "e7cff6c9129403739f0c50a1b5d249d68ef5f04cedd6111d3aabf54d2de6f333",
+    "bytes": 374487,
+    "pageTimeline": {
+      "events": [
+        {
+          "name": "scene-counter",
+          "atMs": 3162.0999999940395,
+          "renderedFrames": 61
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3178.5,
+          "renderedFrames": 62
+        },
+        {
+          "name": "trusted-rec",
+          "atMs": 3185.5,
+          "renderedFrames": 62
+        },
+        {
+          "name": "capture-stream-call",
+          "atMs": 3186.300000011921,
+          "renderedFrames": 62,
+          "fps": 24,
+          "width": 596,
+          "height": 369
+        },
+        {
+          "name": "capture-stream-return",
+          "atMs": 3187.4000000059605,
+          "renderedFrames": 62,
+          "videoTracks": 1,
+          "audioTracks": 0
+        },
+        {
+          "name": "native-start-call",
+          "atMs": 3187.699999988079,
+          "renderedFrames": 62,
+          "timeslice": 1000,
+          "mime": "video/mp4;codecs=avc1.42E01E"
+        },
+        {
+          "name": "native-start-return",
+          "atMs": 3188.0999999940395,
+          "renderedFrames": 62,
+          "state": "recording"
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3196.199999988079,
+          "renderedFrames": 63
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3211.4000000059605,
+          "renderedFrames": 64
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3227.9000000059605,
+          "renderedFrames": 65
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3245.5,
+          "renderedFrames": 66
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3261.5999999940395,
+          "renderedFrames": 67
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3278.300000011921,
+          "renderedFrames": 68
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3295.199999988079,
+          "renderedFrames": 69
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3335.0999999940395,
+          "renderedFrames": 70
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3337,
+          "renderedFrames": 71
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3345.0999999940395,
+          "renderedFrames": 72
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3362.0999999940395,
+          "renderedFrames": 73
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3378.5,
+          "renderedFrames": 74
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3395.300000011921,
+          "renderedFrames": 75
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3413.4000000059605,
+          "renderedFrames": 76
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3427.9000000059605,
+          "renderedFrames": 77
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3446.300000011921,
+          "renderedFrames": 78
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3461.9000000059605,
+          "renderedFrames": 79
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3478.9000000059605,
+          "renderedFrames": 80
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3495.199999988079,
+          "renderedFrames": 81
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3512.0999999940395,
+          "renderedFrames": 82
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3527.800000011921,
+          "renderedFrames": 83
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3545.0999999940395,
+          "renderedFrames": 84
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3561.9000000059605,
+          "renderedFrames": 85
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3578.5999999940395,
+          "renderedFrames": 86
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3595.4000000059605,
+          "renderedFrames": 87
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3612.800000011921,
+          "renderedFrames": 88
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3628.300000011921,
+          "renderedFrames": 89
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3644.9000000059605,
+          "renderedFrames": 90
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3662.699999988079,
+          "renderedFrames": 91
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3678.4000000059605,
+          "renderedFrames": 92
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3695,
+          "renderedFrames": 93
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3717.0999999940395,
+          "renderedFrames": 94
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3728.199999988079,
+          "renderedFrames": 95
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3745.300000011921,
+          "renderedFrames": 96
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3761.800000011921,
+          "renderedFrames": 97
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3778.5999999940395,
+          "renderedFrames": 98
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3795.5999999940395,
+          "renderedFrames": 99
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3811.5,
+          "renderedFrames": 100
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3828.4000000059605,
+          "renderedFrames": 101
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3845,
+          "renderedFrames": 102
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3863.300000011921,
+          "renderedFrames": 103
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3878,
+          "renderedFrames": 104
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3895.4000000059605,
+          "renderedFrames": 105
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3911.5999999940395,
+          "renderedFrames": 106
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3928.5,
+          "renderedFrames": 107
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3945.300000011921,
+          "renderedFrames": 108
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3961.5999999940395,
+          "renderedFrames": 109
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3978.4000000059605,
+          "renderedFrames": 110
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 3995,
+          "renderedFrames": 111
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4011.9000000059605,
+          "renderedFrames": 112
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4029.5999999940395,
+          "renderedFrames": 113
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4044.9000000059605,
+          "renderedFrames": 114
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4062.9000000059605,
+          "renderedFrames": 115
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4078.5,
+          "renderedFrames": 116
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4095,
+          "renderedFrames": 117
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4113.9000000059605,
+          "renderedFrames": 118
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4128.199999988079,
+          "renderedFrames": 119
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4144.800000011921,
+          "renderedFrames": 120
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4162.800000011921,
+          "renderedFrames": 121
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4178.300000011921,
+          "renderedFrames": 122
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4194.800000011921,
+          "renderedFrames": 123
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4211.800000011921,
+          "renderedFrames": 124
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4228.0999999940395,
+          "renderedFrames": 125
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4245.0999999940395,
+          "renderedFrames": 126
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4262.9000000059605,
+          "renderedFrames": 127
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4277.800000011921,
+          "renderedFrames": 128
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4295,
+          "renderedFrames": 129
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4311.9000000059605,
+          "renderedFrames": 130
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4328.699999988079,
+          "renderedFrames": 131
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4344.800000011921,
+          "renderedFrames": 132
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4361.4000000059605,
+          "renderedFrames": 133
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4378.4000000059605,
+          "renderedFrames": 134
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4395.300000011921,
+          "renderedFrames": 135
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4411.699999988079,
+          "renderedFrames": 136
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4428.5999999940395,
+          "renderedFrames": 137
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4445,
+          "renderedFrames": 138
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4462.699999988079,
+          "renderedFrames": 139
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4478.0999999940395,
+          "renderedFrames": 140
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4494.9000000059605,
+          "renderedFrames": 141
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4511.9000000059605,
+          "renderedFrames": 142
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4528.5999999940395,
+          "renderedFrames": 143
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4545.0999999940395,
+          "renderedFrames": 144
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4562.800000011921,
+          "renderedFrames": 145
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4578.199999988079,
+          "renderedFrames": 146
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4595.300000011921,
+          "renderedFrames": 147
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4615.300000011921,
+          "renderedFrames": 148
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4628.5999999940395,
+          "renderedFrames": 149
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4645.300000011921,
+          "renderedFrames": 150
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4662.0999999940395,
+          "renderedFrames": 151
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4678.699999988079,
+          "renderedFrames": 152
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4694.800000011921,
+          "renderedFrames": 153
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4711.800000011921,
+          "renderedFrames": 154
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4728.9000000059605,
+          "renderedFrames": 155
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4745.699999988079,
+          "renderedFrames": 156
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4761.9000000059605,
+          "renderedFrames": 157
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4778.699999988079,
+          "renderedFrames": 158
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4795.4000000059605,
+          "renderedFrames": 159
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4812.199999988079,
+          "renderedFrames": 160
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4828.9000000059605,
+          "renderedFrames": 161
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4844.699999988079,
+          "renderedFrames": 162
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4862.5,
+          "renderedFrames": 163
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4878.199999988079,
+          "renderedFrames": 164
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4895.5,
+          "renderedFrames": 165
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4911.9000000059605,
+          "renderedFrames": 166
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4928.5999999940395,
+          "renderedFrames": 167
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4945.4000000059605,
+          "renderedFrames": 168
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4961.5,
+          "renderedFrames": 169
+        },
+        {
+          "name": "native-start-event",
+          "atMs": 4973.699999988079,
+          "renderedFrames": 169,
+          "mime": "video/mp4;codecs=avc1.42001f",
+          "state": "recording"
+        },
+        {
+          "name": "first-nonempty-data",
+          "atMs": 4974,
+          "renderedFrames": 169,
+          "bytes": 36,
+          "mime": "video/mp4;codecs=avc1.42001f",
+          "timecode": 0
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4978.199999988079,
+          "renderedFrames": 170
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 4995.300000011921,
+          "renderedFrames": 171
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5013,
+          "renderedFrames": 172
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5028.4000000059605,
+          "renderedFrames": 173
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5046.300000011921,
+          "renderedFrames": 174
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5062.199999988079,
+          "renderedFrames": 175
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5077.9000000059605,
+          "renderedFrames": 176
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5095.300000011921,
+          "renderedFrames": 177
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5113.4000000059605,
+          "renderedFrames": 178
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5128.199999988079,
+          "renderedFrames": 179
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5145,
+          "renderedFrames": 180
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5164.9000000059605,
+          "renderedFrames": 181
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5177.9000000059605,
+          "renderedFrames": 182
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5195.5,
+          "renderedFrames": 183
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5212.800000011921,
+          "renderedFrames": 184
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5228.800000011921,
+          "renderedFrames": 185
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5244.9000000059605,
+          "renderedFrames": 186
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5262.5999999940395,
+          "renderedFrames": 187
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5278.300000011921,
+          "renderedFrames": 188
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5294.800000011921,
+          "renderedFrames": 189
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5311.699999988079,
+          "renderedFrames": 190
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5328.5999999940395,
+          "renderedFrames": 191
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5344.800000011921,
+          "renderedFrames": 192
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5361.699999988079,
+          "renderedFrames": 193
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5378.0999999940395,
+          "renderedFrames": 194
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5394.699999988079,
+          "renderedFrames": 195
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5411.5999999940395,
+          "renderedFrames": 196
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5428.5,
+          "renderedFrames": 197
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5445.199999988079,
+          "renderedFrames": 198
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5462.5999999940395,
+          "renderedFrames": 199
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5481.199999988079,
+          "renderedFrames": 200
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5494.800000011921,
+          "renderedFrames": 201
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5512.0999999940395,
+          "renderedFrames": 202
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5528.800000011921,
+          "renderedFrames": 203
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 5545.300000011921,
+          "renderedFrames": 204
+        },
+        {
+          "name": "trusted-stop",
+          "atMs": 7426.5999999940395,
+          "renderedFrames": 316
+        },
+        {
+          "name": "native-stop-event",
+          "atMs": 7433,
+          "renderedFrames": 317
+        }
+      ],
+      "frameMarksTruncated": true
+    },
+    "categories": [
+      "blink.user_timing",
+      "media"
+    ],
+    "alignedTrustedRequest": true,
+    "events": {
+      "mythwrought-recorder-startup:trusted-rec": {
+        "count": 1,
+        "fromTrustedRecMs": 0
+      },
+      "mythwrought-recorder-startup:capture-stream-call": {
+        "count": 1,
+        "fromTrustedRecMs": 0.8
+      },
+      "mythwrought-recorder-startup:capture-stream-return": {
+        "count": 1,
+        "fromTrustedRecMs": 1.9
+      },
+      "mythwrought-recorder-startup:native-start-call": {
+        "count": 1,
+        "fromTrustedRecMs": 2.199
+      },
+      "VideoTrackRecorderImpl::VideoTrackRecorderImpl": {
+        "count": 1,
+        "fromTrustedRecMs": 2.242
+      },
+      "mythwrought-recorder-startup:native-start-return": {
+        "count": 1,
+        "fromTrustedRecMs": 2.599
+      },
+      "mythwrought-recorder-startup:scene-counter": {
+        "count": 142,
+        "fromTrustedRecMs": 10.699
+      },
+      "VideoTrackAdapter::DeliverFrameOnVideoTaskRunner": {
+        "count": 102,
+        "fromTrustedRecMs": 23.369
+      },
+      "VideoTrackRecorderImpl::OnVideoFrame": {
+        "count": 102,
+        "fromTrustedRecMs": 23.424
+      },
+      "VideoTrackRecorderImpl::OnEncoderSupportKnown": {
+        "count": 1,
+        "fromTrustedRecMs": 1782.276
+      },
+      "VideoTrackRecorderImpl::InitializeEncoder": {
+        "count": 1,
+        "fromTrustedRecMs": 1782.284
+      },
+      "Encoder::StartFrameEncode": {
+        "count": 102,
+        "fromTrustedRecMs": 1782.377
+      },
+      "PreEncodeFrame": {
+        "count": 70,
+        "fromTrustedRecMs": 1782.412
+      },
+      "MediaRecorderEncoderWrapper::OutputEncodeData": {
+        "count": 70,
+        "fromTrustedRecMs": 1786.529
+      },
+      "mythwrought-recorder-startup:native-start-event": {
+        "count": 1,
+        "fromTrustedRecMs": 1788.199
+      },
+      "mythwrought-recorder-startup:first-nonempty-data": {
+        "count": 1,
+        "fromTrustedRecMs": 1788.5
+      },
+      "mythwrought-recorder-startup:trusted-stop": {
+        "count": 1,
+        "fromTrustedRecMs": 4241.099
+      },
+      "mythwrought-recorder-startup:native-stop-event": {
+        "count": 1,
+        "fromTrustedRecMs": 4247.5
+      }
+    },
+    "canvasReadback": {
+      "copyCalls": 102,
+      "completed": [
+        {
+          "id": 0,
+          "submittedMs": 10.82,
+          "completedMs": 23.304,
+          "elapsedMs": 12.484
+        },
+        {
+          "id": 1,
+          "submittedMs": 60.147,
+          "completedMs": 64.302,
+          "elapsedMs": 4.155
+        },
+        {
+          "id": 2,
+          "submittedMs": 109.79,
+          "completedMs": 114.843,
+          "elapsedMs": 5.053
+        },
+        {
+          "id": 3,
+          "submittedMs": 151.642,
+          "completedMs": 157.373,
+          "elapsedMs": 5.731
+        },
+        {
+          "id": 4,
+          "submittedMs": 193.14,
+          "completedMs": 198.148,
+          "elapsedMs": 5.008
+        },
+        {
+          "id": 5,
+          "submittedMs": 228.07,
+          "completedMs": 232.57,
+          "elapsedMs": 4.5
+        },
+        {
+          "id": 6,
+          "submittedMs": 260.997,
+          "completedMs": 264.92,
+          "elapsedMs": 3.923
+        },
+        {
+          "id": 7,
+          "submittedMs": 309.872,
+          "completedMs": 315.067,
+          "elapsedMs": 5.195
+        },
+        {
+          "id": 8,
+          "submittedMs": 359.718,
+          "completedMs": 376.798,
+          "elapsedMs": 17.08
+        },
+        {
+          "id": 9,
+          "submittedMs": 393.267,
+          "completedMs": 398.069,
+          "elapsedMs": 4.802
+        },
+        {
+          "id": 10,
+          "submittedMs": 427.398,
+          "completedMs": 433.853,
+          "elapsedMs": 6.455
+        },
+        {
+          "id": 11,
+          "submittedMs": 477.398,
+          "completedMs": 481.069,
+          "elapsedMs": 3.671
+        },
+        {
+          "id": 12,
+          "submittedMs": 531.699,
+          "completedMs": 536.071,
+          "elapsedMs": 4.372
+        },
+        {
+          "id": 13,
+          "submittedMs": 559.907,
+          "completedMs": 564.619,
+          "elapsedMs": 4.712
+        },
+        {
+          "id": 14,
+          "submittedMs": 610.258,
+          "completedMs": 615.609,
+          "elapsedMs": 5.351
+        },
+        {
+          "id": 15,
+          "submittedMs": 643.139,
+          "completedMs": 649.54,
+          "elapsedMs": 6.401
+        },
+        {
+          "id": 16,
+          "submittedMs": 692.625,
+          "completedMs": 698.248,
+          "elapsedMs": 5.623
+        },
+        {
+          "id": 17,
+          "submittedMs": 726.157,
+          "completedMs": 731.243,
+          "elapsedMs": 5.086
+        },
+        {
+          "id": 18,
+          "submittedMs": 776.216,
+          "completedMs": 781.729,
+          "elapsedMs": 5.513
+        },
+        {
+          "id": 19,
+          "submittedMs": 809.651,
+          "completedMs": 814.126,
+          "elapsedMs": 4.475
+        },
+        {
+          "id": 20,
+          "submittedMs": 844.329,
+          "completedMs": 848.672,
+          "elapsedMs": 4.343
+        },
+        {
+          "id": 21,
+          "submittedMs": 893.156,
+          "completedMs": 898.042,
+          "elapsedMs": 4.886
+        },
+        {
+          "id": 22,
+          "submittedMs": 942.906,
+          "completedMs": 948.519,
+          "elapsedMs": 5.613
+        },
+        {
+          "id": 23,
+          "submittedMs": 977.472,
+          "completedMs": 983.3,
+          "elapsedMs": 5.828
+        },
+        {
+          "id": 24,
+          "submittedMs": 1026.473,
+          "completedMs": 1031.688,
+          "elapsedMs": 5.215
+        },
+        {
+          "id": 25,
+          "submittedMs": 1059.733,
+          "completedMs": 1065.046,
+          "elapsedMs": 5.313
+        },
+        {
+          "id": 26,
+          "submittedMs": 1092.341,
+          "completedMs": 1097.718,
+          "elapsedMs": 5.377
+        },
+        {
+          "id": 27,
+          "submittedMs": 1143.372,
+          "completedMs": 1148.084,
+          "elapsedMs": 4.712
+        },
+        {
+          "id": 28,
+          "submittedMs": 1193.028,
+          "completedMs": 1198.463,
+          "elapsedMs": 5.435
+        },
+        {
+          "id": 29,
+          "submittedMs": 1226.494,
+          "completedMs": 1231.609,
+          "elapsedMs": 5.115
+        },
+        {
+          "id": 30,
+          "submittedMs": 1259.686,
+          "completedMs": 1264.415,
+          "elapsedMs": 4.729
+        },
+        {
+          "id": 31,
+          "submittedMs": 1309.6,
+          "completedMs": 1314.612,
+          "elapsedMs": 5.012
+        },
+        {
+          "id": 32,
+          "submittedMs": 1359.722,
+          "completedMs": 1365.489,
+          "elapsedMs": 5.767
+        },
+        {
+          "id": 33,
+          "submittedMs": 1392.859,
+          "completedMs": 1398.572,
+          "elapsedMs": 5.713
+        },
+        {
+          "id": 34,
+          "submittedMs": 1443.324,
+          "completedMs": 1449.247,
+          "elapsedMs": 5.923
+        },
+        {
+          "id": 35,
+          "submittedMs": 1476.767,
+          "completedMs": 1481.344,
+          "elapsedMs": 4.577
+        },
+        {
+          "id": 36,
+          "submittedMs": 1509.394,
+          "completedMs": 1514.55,
+          "elapsedMs": 5.156
+        },
+        {
+          "id": 37,
+          "submittedMs": 1560.375,
+          "completedMs": 1565.77,
+          "elapsedMs": 5.395
+        },
+        {
+          "id": 38,
+          "submittedMs": 1610.076,
+          "completedMs": 1613.737,
+          "elapsedMs": 3.661
+        },
+        {
+          "id": 39,
+          "submittedMs": 1643.559,
+          "completedMs": 1647.851,
+          "elapsedMs": 4.292
+        },
+        {
+          "id": 40,
+          "submittedMs": 1677.143,
+          "completedMs": 1682.343,
+          "elapsedMs": 5.2
+        },
+        {
+          "id": 41,
+          "submittedMs": 1726.544,
+          "completedMs": 1730.261,
+          "elapsedMs": 3.717
+        },
+        {
+          "id": 42,
+          "submittedMs": 1776.063,
+          "completedMs": 1780.02,
+          "elapsedMs": 3.957
+        },
+        {
+          "id": 43,
+          "submittedMs": 1810.296,
+          "completedMs": 1828.448,
+          "elapsedMs": 18.152
+        },
+        {
+          "id": 44,
+          "submittedMs": 1861.307,
+          "completedMs": 1865.744,
+          "elapsedMs": 4.437
+        },
+        {
+          "id": 45,
+          "submittedMs": 1892.635,
+          "completedMs": 1897.83,
+          "elapsedMs": 5.195
+        },
+        {
+          "id": 46,
+          "submittedMs": 1928.465,
+          "completedMs": 1932.34,
+          "elapsedMs": 3.875
+        },
+        {
+          "id": 47,
+          "submittedMs": 1980.572,
+          "completedMs": 1984.13,
+          "elapsedMs": 3.558
+        },
+        {
+          "id": 48,
+          "submittedMs": 2027.522,
+          "completedMs": 2031.049,
+          "elapsedMs": 3.527
+        },
+        {
+          "id": 49,
+          "submittedMs": 2059.87,
+          "completedMs": 2065.335,
+          "elapsedMs": 5.465
+        },
+        {
+          "id": 50,
+          "submittedMs": 2109.575,
+          "completedMs": 2114.543,
+          "elapsedMs": 4.968
+        },
+        {
+          "id": 51,
+          "submittedMs": 2143.396,
+          "completedMs": 2148.147,
+          "elapsedMs": 4.751
+        },
+        {
+          "id": 52,
+          "submittedMs": 2176.422,
+          "completedMs": 2181.235,
+          "elapsedMs": 4.813
+        },
+        {
+          "id": 53,
+          "submittedMs": 2226.29,
+          "completedMs": 2231.066,
+          "elapsedMs": 4.776
+        },
+        {
+          "id": 54,
+          "submittedMs": 2277.417,
+          "completedMs": 2281.187,
+          "elapsedMs": 3.77
+        },
+        {
+          "id": 55,
+          "submittedMs": 2309.723,
+          "completedMs": 2315.123,
+          "elapsedMs": 5.4
+        },
+        {
+          "id": 56,
+          "submittedMs": 2343.75,
+          "completedMs": 2349.604,
+          "elapsedMs": 5.854
+        },
+        {
+          "id": 57,
+          "submittedMs": 2393.27,
+          "completedMs": 2398.138,
+          "elapsedMs": 4.868
+        },
+        {
+          "id": 58,
+          "submittedMs": 2427.043,
+          "completedMs": 2431.815,
+          "elapsedMs": 4.772
+        },
+        {
+          "id": 59,
+          "submittedMs": 2477.052,
+          "completedMs": 2484.096,
+          "elapsedMs": 7.044
+        },
+        {
+          "id": 60,
+          "submittedMs": 2526.374,
+          "completedMs": 2531.306,
+          "elapsedMs": 4.932
+        },
+        {
+          "id": 61,
+          "submittedMs": 2560.166,
+          "completedMs": 2565.362,
+          "elapsedMs": 5.196
+        },
+        {
+          "id": 62,
+          "submittedMs": 2592.75,
+          "completedMs": 2598.321,
+          "elapsedMs": 5.571
+        },
+        {
+          "id": 63,
+          "submittedMs": 2644.365,
+          "completedMs": 2648.863,
+          "elapsedMs": 4.498
+        },
+        {
+          "id": 64,
+          "submittedMs": 2694.572,
+          "completedMs": 2698.419,
+          "elapsedMs": 3.847
+        },
+        {
+          "id": 65,
+          "submittedMs": 2726.083,
+          "completedMs": 2731.344,
+          "elapsedMs": 5.261
+        },
+        {
+          "id": 66,
+          "submittedMs": 2779.421,
+          "completedMs": 2782.892,
+          "elapsedMs": 3.471
+        },
+        {
+          "id": 67,
+          "submittedMs": 2825.915,
+          "completedMs": 2831.818,
+          "elapsedMs": 5.903
+        },
+        {
+          "id": 68,
+          "submittedMs": 2842.984,
+          "completedMs": 2847.398,
+          "elapsedMs": 4.414
+        },
+        {
+          "id": 69,
+          "submittedMs": 2892.649,
+          "completedMs": 2898.906,
+          "elapsedMs": 6.257
+        },
+        {
+          "id": 70,
+          "submittedMs": 2944.559,
+          "completedMs": 2948.055,
+          "elapsedMs": 3.496
+        },
+        {
+          "id": 71,
+          "submittedMs": 2976.342,
+          "completedMs": 2981.427,
+          "elapsedMs": 5.085
+        },
+        {
+          "id": 72,
+          "submittedMs": 3026.701,
+          "completedMs": 3031.216,
+          "elapsedMs": 4.515
+        },
+        {
+          "id": 73,
+          "submittedMs": 3059.772,
+          "completedMs": 3065.021,
+          "elapsedMs": 5.249
+        },
+        {
+          "id": 74,
+          "submittedMs": 3093.251,
+          "completedMs": 3097.785,
+          "elapsedMs": 4.534
+        },
+        {
+          "id": 75,
+          "submittedMs": 3143.404,
+          "completedMs": 3147.888,
+          "elapsedMs": 4.484
+        },
+        {
+          "id": 76,
+          "submittedMs": 3193.363,
+          "completedMs": 3198.39,
+          "elapsedMs": 5.027
+        },
+        {
+          "id": 77,
+          "submittedMs": 3226.459,
+          "completedMs": 3231.77,
+          "elapsedMs": 5.311
+        },
+        {
+          "id": 78,
+          "submittedMs": 3260.084,
+          "completedMs": 3265.165,
+          "elapsedMs": 5.081
+        },
+        {
+          "id": 79,
+          "submittedMs": 3313.615,
+          "completedMs": 3317.016,
+          "elapsedMs": 3.401
+        },
+        {
+          "id": 80,
+          "submittedMs": 3360.69,
+          "completedMs": 3365.526,
+          "elapsedMs": 4.836
+        },
+        {
+          "id": 81,
+          "submittedMs": 3392.853,
+          "completedMs": 3397.945,
+          "elapsedMs": 5.092
+        },
+        {
+          "id": 82,
+          "submittedMs": 3445.614,
+          "completedMs": 3449.041,
+          "elapsedMs": 3.427
+        },
+        {
+          "id": 83,
+          "submittedMs": 3476.627,
+          "completedMs": 3481.663,
+          "elapsedMs": 5.036
+        },
+        {
+          "id": 84,
+          "submittedMs": 3509.605,
+          "completedMs": 3514.909,
+          "elapsedMs": 5.304
+        },
+        {
+          "id": 85,
+          "submittedMs": 3560.697,
+          "completedMs": 3564.873,
+          "elapsedMs": 4.176
+        },
+        {
+          "id": 86,
+          "submittedMs": 3609.688,
+          "completedMs": 3614.608,
+          "elapsedMs": 4.92
+        },
+        {
+          "id": 87,
+          "submittedMs": 3643.054,
+          "completedMs": 3648.715,
+          "elapsedMs": 5.661
+        },
+        {
+          "id": 88,
+          "submittedMs": 3693.058,
+          "completedMs": 3697.732,
+          "elapsedMs": 4.674
+        },
+        {
+          "id": 89,
+          "submittedMs": 3726.85,
+          "completedMs": 3731.862,
+          "elapsedMs": 5.012
+        },
+        {
+          "id": 90,
+          "submittedMs": 3776.351,
+          "completedMs": 3782.071,
+          "elapsedMs": 5.72
+        },
+        {
+          "id": 91,
+          "submittedMs": 3810.121,
+          "completedMs": 3815.307,
+          "elapsedMs": 5.186
+        },
+        {
+          "id": 92,
+          "submittedMs": 3842.821,
+          "completedMs": 3848.33,
+          "elapsedMs": 5.509
+        },
+        {
+          "id": 93,
+          "submittedMs": 3893.16,
+          "completedMs": 3898.337,
+          "elapsedMs": 5.177
+        },
+        {
+          "id": 94,
+          "submittedMs": 3944.617,
+          "completedMs": 3949.141,
+          "elapsedMs": 4.524
+        },
+        {
+          "id": 95,
+          "submittedMs": 3976.623,
+          "completedMs": 3982.428,
+          "elapsedMs": 5.805
+        },
+        {
+          "id": 96,
+          "submittedMs": 4010.216,
+          "completedMs": 4016.338,
+          "elapsedMs": 6.122
+        },
+        {
+          "id": 97,
+          "submittedMs": 4063.144,
+          "completedMs": 4067.753,
+          "elapsedMs": 4.609
+        },
+        {
+          "id": 98,
+          "submittedMs": 4110.729,
+          "completedMs": 4116.905,
+          "elapsedMs": 6.176
+        },
+        {
+          "id": 99,
+          "submittedMs": 4146.234,
+          "completedMs": 4151.134,
+          "elapsedMs": 4.9
+        },
+        {
+          "id": 100,
+          "submittedMs": 4192.324,
+          "completedMs": 4197.628,
+          "elapsedMs": 5.304
+        },
+        {
+          "id": 101,
+          "submittedMs": 4229.228,
+          "completedMs": 4233.451,
+          "elapsedMs": 4.223
+        }
+      ],
+      "openFlows": []
+    }
+  }
+}

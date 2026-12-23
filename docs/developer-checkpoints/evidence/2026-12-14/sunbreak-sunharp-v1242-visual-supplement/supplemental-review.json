@@ -1,0 +1,97 @@
+{
+  "status": "two-optical-gaps-retained",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:1:5",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "release": "20261214-consolidated-source-compatibility-rc1",
+  "initialVisualProofSha256": "3fd67ab885745c1e5776228a9e80deacc184bec35904711c18b78ee744f62c12",
+  "visualReportSha256": "ef41581856ca36a5db90ca2d8676d36464c0605d088e929d0433e42d9a766c3d",
+  "nativeVisualPlanSha256": "cb93bd04216f7962f5e893e4c6eebede358a318cbb34e1603b3195a5f339396b",
+  "paidReportSha256": "9db9dc814dc1b919bb81544c7ac694c31ee8d2f5249d4d18530936f266d9f3dc",
+  "manifestSha256": "84522b3ec9abecde4060ff74611f077f0f91789f5832ffa15b4d81ab74d9ffe7",
+  "supplementalCapturesReviewed": 7,
+  "visualApproval": false,
+  "productionQualified": false,
+  "entries": [
+    {
+      "plot": {
+        "canonicalId": "r1:farm-barn:desert:medium:002",
+        "sourceVersion": "e044287890473f66c6ff745a61108b8da08580d52c7a42ec5708087341f7d9e6",
+        "origin": [
+          1331,
+          12,
+          4234
+        ],
+        "turns": 0
+      },
+      "views": [
+        {
+          "id": "front",
+          "file": "r1-farm-barn-desert-medium-002-front.png",
+          "sha256": "acaa5c69f124617b613354122cb3946f67462354536161e0cda122a1957adec6",
+          "state": "readable",
+          "observation": "Centered front shows the complete authored serrated roof, both side limits and the principal opening with margin."
+        },
+        {
+          "id": "rear",
+          "file": "r1-farm-barn-desert-medium-002-rear.png",
+          "sha256": "e817f1c5f0c28fe1d6f865ed3a6727fdbec2543fc6eb7da800edde250c9766a5",
+          "state": "renderer-residency-refusal",
+          "observation": "The viewport shows only terrain. The camera is in surface chunk Z269 while the rear facade is in Z266, beyond the stock two-chunk radius. The native physical ray and front receipt remain valid."
+        },
+        {
+          "id": "inert-dune-scale",
+          "file": "r1-farm-barn-desert-medium-002-inert-dune-scale.png",
+          "sha256": "2c11fae561a8ea53233fa72e791ed43bad371815ac0fa1ae01f3047ca2b42b0f",
+          "state": "readable",
+          "observation": "Original timber scale is unobstructed, with its corner, square window and adjacent aisle visible."
+        },
+        {
+          "id": "shipping-arch-sign",
+          "file": "r1-farm-barn-desert-medium-002-shipping-arch-sign.png",
+          "sha256": "6009edf6e8c9a80a825c931b3a2dc740f3238971fc19f52853c567965db2e3fc",
+          "state": "readable",
+          "observation": "Original timber fixture is unobstructed in the arch-side aisle, with the other marker visible at a separate distance."
+        }
+      ]
+    },
+    {
+      "plot": {
+        "canonicalId": "r1:bathhouse:desert:small:002",
+        "sourceVersion": "501559c83313776b1ab4a4bbac5b2468ba0e5a3a25b4869e56f8ae8e996141b4",
+        "origin": [
+          1198,
+          10,
+          4258
+        ],
+        "turns": 0
+      },
+      "views": [
+        {
+          "id": "entrance",
+          "file": "r1-bathhouse-desert-small-002-entrance.png",
+          "sha256": "f7f9ef3f703a636b00440a35e694dc3ad09effa861da366c5859e2319d994190",
+          "state": "supplement",
+          "observation": "The stance and native doorway ray are exact. The photograph shows the original facade and its decorative roof but foreground grade hides the threshold floor and paved continuity."
+        },
+        {
+          "id": "quartz-cloak-seal",
+          "file": "r1-bathhouse-desert-small-002-quartz-cloak-seal.png",
+          "sha256": "7d72c9c715317a14ee4eb3f8b886f2d1bf9a28c3b02d96942de42978554c17ee",
+          "state": "readable",
+          "observation": "Original timber fitting and square window are individually visible with clear floor and side-wall context."
+        },
+        {
+          "id": "sunset-bath-route",
+          "file": "r1-bathhouse-desert-small-002-sunset-bath-route.png",
+          "sha256": "5a7a4d775961e6438add65ad3446950278358406565933e1514ac2c72e11084d",
+          "state": "readable",
+          "observation": "The complete original timber furnishing is centered and the resident and court aisle remain visible."
+        }
+      ]
+    }
+  ],
+  "visualReportGzipSha256": "6e5a7daa0e2c330057707328c0510af4ca9fb1a63c3b0e85bf33e1aaca07ad12"
+}

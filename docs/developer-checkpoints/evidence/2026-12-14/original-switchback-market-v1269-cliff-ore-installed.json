@@ -1,0 +1,231 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1518278573:0:-4",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:market-square:mountain:medium:01",
+    "sourceVersion": "e0cab7bbb2e597132777d6a1ff1d398503c0331f5156247aeab0d6c8a996b8e5",
+    "origin": [
+      178,
+      11,
+      -2853
+    ],
+    "turns": 0
+  },
+  "fixtureSha256": "9b73b4bebe53671be47a05c22b48e6b9f37a75e068dc34f09ae8d9d5102aeb43",
+  "receipts": [
+    "2bddfaf1eeeb7d66a4b9e1fe47b3252f3b0b61491172c54e182a1dea440c3430",
+    "39a0d464b53c2a46f730ed7f9aded49d0373756baba2dbed43121cee7d4dd33f"
+  ],
+  "counter": "r2:market-square:mountain:medium:01/stall/cliff-ore",
+  "expectedWorker": "civ:surface-v1:1518278573:0:-4:switchback-cliff-ore-counter:market-vendor",
+  "stage": "original staffed cliff-ore counter discovered and recovered offline",
+  "from": [
+    182.5,
+    13,
+    -2847.5
+  ],
+  "stops": [
+    [
+      182.5,
+      13,
+      -2846.5
+    ],
+    [
+      182.5,
+      13,
+      -2845.5
+    ]
+  ],
+  "commerceQualified": false,
+  "ordinaryTownQualified": false,
+  "errors": [],
+  "release": "20261214-ordinary-expanded-placement-and-windcut-clock-rc1",
+  "manifest": "67d38cd4d7606ec947c26ffb0e2f899b3ad18b4ffb5a815b05ebb0ab850fc144",
+  "walk": {
+    "completed": [
+      {
+        "point": [
+          182.5,
+          13,
+          -2846.5
+        ],
+        "reached": {
+          "x": 182.5,
+          "z": -2846.562450947065,
+          "feet": 13.001601743,
+          "yaw": 0,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          182.5,
+          13,
+          -2845.5
+        ],
+        "reached": {
+          "x": 182.5,
+          "z": -2845.6284836433024,
+          "feet": 13.001601743,
+          "yaw": 0,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "worker": {
+    "id": "civ:surface-v1:1518278573:0:-4:switchback-cliff-ore-counter:market-vendor",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "staff-cliff-ore-counter",
+    "restored": false,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-p3xz8t-1",
+      "position": [
+        182.53415303070415,
+        13,
+        -2844.5859390786377
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "staffed": {
+    "verifiedOwners": [
+      "base",
+      "profile",
+      "pack2",
+      "manual14",
+      "pack5",
+      "pack3"
+    ],
+    "receipts": [
+      "2bddfaf1eeeb7d66a4b9e1fe47b3252f3b0b61491172c54e182a1dea440c3430",
+      "39a0d464b53c2a46f730ed7f9aded49d0373756baba2dbed43121cee7d4dd33f"
+    ],
+    "historicalUnchanged": true,
+    "landmark": {
+      "id": "civ_0_-4_switchback-cliff-ore-counter",
+      "kind": "institution",
+      "x": 182.5,
+      "y": 13,
+      "z": -2845.5,
+      "label": "Switchback Five-Trade Terrace"
+    },
+    "schedule": {
+      "version": 1,
+      "id": "civ:surface-v1:1518278573:0:-4:switchback-cliff-ore-counter:market-vendor",
+      "placement": "2bddfaf1eeeb7d66a4b9e1fe47b3252f3b0b61491172c54e182a1dea440c3430",
+      "movement": {
+        "shift": 0,
+        "waypoint": 0,
+        "wait": 0,
+        "position": [
+          184.47418225908078,
+          13,
+          -2844.6127966139998
+        ],
+        "completedCycles": 1
+      }
+    },
+    "gpuErrors": [],
+    "journalActions": [
+      "civ:placement",
+      "civ:road"
+    ],
+    "offline": true,
+    "terrain": {
+      "kind": "mythwrought-generation-profile",
+      "version": 1,
+      "generator": "mythwrought-world-ascension-v120",
+      "seed": 1518278573
+    },
+    "acceptance": {
+      "site": {
+        "site": "civ:surface-v1:1518278573:0:-4",
+        "seed": 1518278573,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Highspan",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:1518278573:0:-4:switchback-cliff-ore-counter:market-vendor"
+      ],
+      "tradeAvailable": false
+    }
+  },
+  "cold": {
+    "verifiedOwners": [
+      "base",
+      "profile",
+      "pack2",
+      "manual14",
+      "pack5",
+      "pack3"
+    ],
+    "receipts": [
+      "2bddfaf1eeeb7d66a4b9e1fe47b3252f3b0b61491172c54e182a1dea440c3430",
+      "39a0d464b53c2a46f730ed7f9aded49d0373756baba2dbed43121cee7d4dd33f"
+    ],
+    "historicalUnchanged": true,
+    "landmark": {
+      "id": "civ_0_-4_switchback-cliff-ore-counter",
+      "kind": "institution",
+      "x": 182.5,
+      "y": 13,
+      "z": -2845.5,
+      "label": "Switchback Five-Trade Terrace"
+    },
+    "schedule": {
+      "version": 1,
+      "id": "civ:surface-v1:1518278573:0:-4:switchback-cliff-ore-counter:market-vendor",
+      "placement": "2bddfaf1eeeb7d66a4b9e1fe47b3252f3b0b61491172c54e182a1dea440c3430",
+      "movement": {
+        "shift": 0,
+        "waypoint": 5,
+        "wait": 0.1,
+        "position": [
+          182.53415303070415,
+          13,
+          -2844.5859390786377
+        ],
+        "completedCycles": 1
+      }
+    },
+    "gpuErrors": [],
+    "journalActions": [
+      "civ:placement",
+      "civ:road"
+    ],
+    "offline": true,
+    "terrain": {
+      "kind": "mythwrought-generation-profile",
+      "version": 1,
+      "generator": "mythwrought-world-ascension-v120",
+      "seed": 1518278573
+    },
+    "acceptance": {
+      "site": {
+        "site": "civ:surface-v1:1518278573:0:-4",
+        "seed": 1518278573,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Highspan",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:1518278573:0:-4:switchback-cliff-ore-counter:market-vendor"
+      ],
+      "tradeAvailable": false
+    }
+  }
+}

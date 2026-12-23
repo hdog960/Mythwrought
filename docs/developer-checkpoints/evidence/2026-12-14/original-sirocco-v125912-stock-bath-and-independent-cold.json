@@ -1,0 +1,123 @@
+{
+  "release": "20261214-sirocco-ochrekeep-private-rc1",
+  "build": "20261214-v125912",
+  "stageManifestSha256": "9f0883e8824052b15e3004c86b50da24b1876c49293122fd04c6dac834f983de",
+  "original": {
+    "canonicalId": "r1:bathhouse:desert:large:002",
+    "sourceVersion": "603cce996b46dd0a7726872d5c9140f0d9c625e87fe61c29a573e3e0e0088fce",
+    "origin": [
+      1129,
+      12,
+      1881
+    ],
+    "turns": 0
+  },
+  "scope": {
+    "site": "civ:surface-v1:1775983142:1:2",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "settlement": "Ochrekeep",
+  "worldLease": {
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120",
+    "saveLease": true,
+    "offline": true
+  },
+  "receipts": {
+    "placementSha256": "3d4996c5356a2adb82a710b5200e9521a05195a74937241a495478197d6a4bf5",
+    "pavedStageSha256": "7342b05698668c1aea267132bbee8e5135a4bf17c72d9f8b1f775eb1628c0f43"
+  },
+  "catalog": {
+    "qualifiedVersions": 197,
+    "originals": 3030,
+    "cityEligible": false,
+    "catalogVersion": null
+  },
+  "exactPack5Fixture": {
+    "anchor": [
+      1153,
+      13,
+      1888
+    ],
+    "symbolicId": "pack5:080",
+    "variant": "hearth-running-bond",
+    "rotation": 0
+  },
+  "groundedVisitor": {
+    "x": 1162.5,
+    "z": 1898.5,
+    "feet": 13.01,
+    "yaw": 3.141592653589793,
+    "seed": 1775983142,
+    "creative": false,
+    "onGround": true
+  },
+  "attendant": {
+    "id": "civ:surface-v1:1775983142:1:2:r1-bathhouse-desert-large-002:bath-attendant",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "attend-bathing-court",
+    "restored": false,
+    "actor": {
+      "id": "mob-tddhd2-1",
+      "position": [
+        1163.4999934864563,
+        13,
+        1898.4058628148382
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "savedLandmark": {
+    "id": "civ_1_2_r1-bathhouse-desert-large-002",
+    "kind": "institution",
+    "x": 1162.5,
+    "y": 13,
+    "z": 1898.5,
+    "label": "Sirocco Rift-Court Thermae"
+  },
+  "cold": {
+    "offline": true,
+    "exactLandmark": true,
+    "exactReceipts": true,
+    "ledgerSha256": "4aa94f958d8f435ff9e8d85d329a9aec6a4aeb0964c7505f695202c074109a2c",
+    "commerceActions": 0,
+    "glError": 0,
+    "contextLost": false
+  },
+  "stockBathActions": 1,
+  "commerceActions": 0,
+  "firstBrowserFailures": 0,
+  "reports": {
+    "firstActualStockAndInContextCold": {
+      "path": "original-sirocco-v125912-stock-bath-first-action.json.gz",
+      "jsonSha256": "884699c9f0ce9611ab34ad3cd1c41153a8cb3034fdf0672928cb865719b41d30",
+      "gzipSha256": "ce6e7468e11efbf182e3e2ef3ae7d42cec8519f4d60e42a003e9b1d24c6643be",
+      "elapsedSeconds": 69.3033245,
+      "exit": 0
+    },
+    "separateDisconnectedCold": {
+      "path": "original-sirocco-v125912-independent-cold.json.gz",
+      "jsonSha256": "9004566a7db924790ee56f2f4703d834ae0459b464b679f3043261f4f2bd201c",
+      "gzipSha256": "819fd850f377a94d90e4ef218c280bf76d9c8997472a6aaed188d85881b63baf",
+      "elapsedSeconds": 10.0666279,
+      "exit": 0
+    }
+  },
+  "timings": [
+    "START Sirocco first genuine stock bath 2026-12-14T19:37:23.5767786-06:00",
+    "END Sirocco first stock exit=0 elapsedSeconds=69.3033245 2026-12-14T19:38:32.8969584-06:00",
+    "START separate disconnected Sirocco without any actions 2026-12-14T19:39:07.6381000-06:00",
+    "END Sirocco independent cold exit=0 elapsedSeconds=10.0666279 2026-12-14T19:39:17.7160152-06:00"
+  ],
+  "environment": {
+    "chrome": "159.0.8154.58",
+    "node": "v26.15.0",
+    "playwright": "1.58.2"
+  },
+  "visualsApproved": false,
+  "productionQualified": false,
+  "wholeSettlementQualified": false
+}

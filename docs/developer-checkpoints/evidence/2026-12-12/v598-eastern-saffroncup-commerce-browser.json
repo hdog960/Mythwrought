@@ -1,0 +1,263 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:-1247:2:3",
+    "seed": -1247,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "chromium": "159.0.8154.58",
+  "errors": [],
+  "stage": "reopen the original town, quest and workday offline",
+  "build": "20261212-eastern-saffroncup-commerce-combined-rc1",
+  "registeredResidents": 11,
+  "homeDeparture": {
+    "id": "citizen:desert-town:-1247:2:3:medium-010-bedroom-east",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "walk-to-tavern-ledger",
+    "restored": false,
+    "completedCycles": 0,
+    "actor": {
+      "id": "mob-1z1410h-5",
+      "position": [
+        2001.5,
+        11,
+        2692.745333333334
+      ],
+      "state": "active",
+      "grounded": true
+    }
+  },
+  "neighbor": {
+    "citizen": {
+      "id": "citizen:desert-town:-1247:2:3:medium-010-bedroom-east",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-tavern-ledger",
+      "restored": false,
+      "completedCycles": 0,
+      "actor": {
+        "id": "mob-1z1410h-9",
+        "position": [
+          1939.5008676086338,
+          14.000062531625753,
+          2749.4100883195006
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "access": null
+  },
+  "ledger": {
+    "citizen": {
+      "id": "citizen:desert-town:-1247:2:3:medium-010-bedroom-east",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-tavern-ledger",
+      "restored": false,
+      "completedCycles": 0,
+      "actor": {
+        "id": "mob-1z1410h-9",
+        "position": [
+          1939.5008676086338,
+          14.000062531625753,
+          2749.4100883195006
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "access": {
+      "id": "saffroncup-shade-tavern--1247-2-3",
+      "label": "Saffroncup Shade Tavern",
+      "sourceVersion": "7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9",
+      "sourceRevision": 0,
+      "point": [
+        1939,
+        14,
+        2751
+      ]
+    }
+  },
+  "commerce": {
+    "receipts": [
+      {
+        "revision": 5,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "civ:commerce:action",
+          "sourceRevision": "0",
+          "attemptId": "a827827f-735b-42e9-aa3f-cf858fc8459b:action",
+          "expectedRevision": 4,
+          "evidence": "{\"scope\":{\"worldId\":\"world:-1247:civ:surface-v1:-1247:2:3\",\"profileId\":\"mythwrought-world-ascension-v55\",\"generation\":\"combined-civ-placement-v1\",\"actorId\":\"civ-builder\"},\"attemptId\":\"a827827f-735b-42e9-aa3f-cf858fc8459b:action\",\"itemId\":\"artifice:material:dry-twig\",\"merchantId\":\"r1:tavern:desert:medium:001\",\"side\":\"buy\",\"quantity\":1,\"expectedAggregateRevision\":4,\"expectedStockRevision\":0,\"expectedCatalogRevision\":\"civ:saffroncup:wares-v1\",\"expectedValuationRevision\":\"adventure:ad5:saffroncup-v1\",\"expectedStockPolicyRevision\":\"adventure:ad6:saffroncup-v1\",\"expectedCurrencyRef\":\"adventure:coin\",\"expectedTotalUnits\":120}"
+        },
+        "claim": "a827827f-735b-42e9-aa3f-cf858fc8459b:action",
+        "outcome": "{\"kind\":\"adventure-trade\",\"pendingRevision\":\"a827827f-735b-42e9-aa3f-cf858fc8459b\",\"quoteId\":\"a827827f-735b-42e9-aa3f-cf858fc8459b\",\"merchantId\":\"r1:tavern:desert:medium:001\",\"itemId\":\"artifice:material:dry-twig\",\"side\":\"buy\",\"quantity\":1,\"currencyRef\":\"adventure:coin\",\"totalUnits\":120}"
+      },
+      {
+        "revision": 8,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "civ:commerce:action",
+          "sourceRevision": "0",
+          "attemptId": "572fd4c7-61c2-4844-9346-9205d9dfd5c1:action",
+          "expectedRevision": 7,
+          "evidence": "{\"scope\":{\"worldId\":\"world:-1247:civ:surface-v1:-1247:2:3\",\"profileId\":\"mythwrought-world-ascension-v55\",\"generation\":\"combined-civ-placement-v1\",\"actorId\":\"civ-builder\"},\"attemptId\":\"572fd4c7-61c2-4844-9346-9205d9dfd5c1:action\",\"itemId\":\"artifice:material:dry-twig\",\"merchantId\":\"r1:tavern:desert:medium:001\",\"side\":\"buy\",\"quantity\":1,\"expectedAggregateRevision\":7,\"expectedStockRevision\":1,\"expectedCatalogRevision\":\"civ:saffroncup:wares-v1\",\"expectedValuationRevision\":\"adventure:ad5:saffroncup-v1\",\"expectedStockPolicyRevision\":\"adventure:ad6:saffroncup-v1\",\"expectedCurrencyRef\":\"adventure:coin\",\"expectedTotalUnits\":120}"
+        },
+        "claim": "572fd4c7-61c2-4844-9346-9205d9dfd5c1:action",
+        "outcome": "{\"kind\":\"adventure-trade\",\"pendingRevision\":\"572fd4c7-61c2-4844-9346-9205d9dfd5c1\",\"quoteId\":\"572fd4c7-61c2-4844-9346-9205d9dfd5c1\",\"merchantId\":\"r1:tavern:desert:medium:001\",\"itemId\":\"artifice:material:dry-twig\",\"side\":\"buy\",\"quantity\":1,\"currencyRef\":\"adventure:coin\",\"totalUnits\":120}"
+      },
+      {
+        "revision": 11,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "civ:commerce:action",
+          "sourceRevision": "0",
+          "attemptId": "4ac3ef87-ecc4-4bd1-b9c5-8aa245684f70:action",
+          "expectedRevision": 10,
+          "evidence": "{\"scope\":{\"worldId\":\"world:-1247:civ:surface-v1:-1247:2:3\",\"profileId\":\"mythwrought-world-ascension-v55\",\"generation\":\"combined-civ-placement-v1\",\"actorId\":\"civ-builder\"},\"attemptId\":\"4ac3ef87-ecc4-4bd1-b9c5-8aa245684f70:action\",\"itemId\":\"artifice:material:dry-twig\",\"merchantId\":\"r1:tavern:desert:medium:001\",\"side\":\"sell\",\"quantity\":1,\"expectedAggregateRevision\":10,\"expectedStockRevision\":2,\"expectedCatalogRevision\":\"civ:saffroncup:wares-v1\",\"expectedValuationRevision\":\"adventure:ad5:saffroncup-v1\",\"expectedStockPolicyRevision\":\"adventure:ad6:saffroncup-v1\",\"expectedCurrencyRef\":\"adventure:coin\",\"expectedTotalUnits\":80}"
+        },
+        "claim": "4ac3ef87-ecc4-4bd1-b9c5-8aa245684f70:action",
+        "outcome": "{\"kind\":\"adventure-trade\",\"pendingRevision\":\"4ac3ef87-ecc4-4bd1-b9c5-8aa245684f70\",\"quoteId\":\"4ac3ef87-ecc4-4bd1-b9c5-8aa245684f70\",\"merchantId\":\"r1:tavern:desert:medium:001\",\"itemId\":\"artifice:material:dry-twig\",\"side\":\"sell\",\"quantity\":1,\"currencyRef\":\"adventure:coin\",\"totalUnits\":80}"
+      }
+    ],
+    "account": {
+      "wallet": 840,
+      "funds": 1160,
+      "stock": 7,
+      "revision": 3
+    },
+    "inventory": {
+      "revision": 3,
+      "stock": {
+        "artifice:material:dry-twig": 1
+      },
+      "capacity": {
+        "artifice:equipment:flint-dirk": 100,
+        "artifice:equipment:flint-knife": 100,
+        "artifice:equipment:splitwood-sword": 100,
+        "artifice:equipment:stoneback-seax": 100,
+        "artifice:material:clay-lump": 100,
+        "artifice:material:dry-twig": 100,
+        "artifice:material:flint-shard": 100,
+        "artifice:material:plant-fiber": 100,
+        "artifice:tool:bound-wedge": 100,
+        "artifice:tool:clay-faced-mallet": 100,
+        "artifice:tool:flint-edge-chisel": 100,
+        "artifice:tool:flint-point-pick": 100
+      }
+    },
+    "raw": "{\"version\":1,\"scope\":\"[\\\"world:-1247:civ:surface-v1:-1247:2:3\\\",\\\"mythwrought-world-ascension-v55\\\",\\\"combined-civ-placement-v1\\\"]\",\"revision\":12,\"state\":\"{\\\"settlement\\\":\\\"civ:surface-v1:-1247:2:3\\\",\\\"merchantOffer\\\":{\\\"terms\\\":{\\\"itemId\\\":\\\"artifice:material:dry-twig\\\",\\\"currencyRef\\\":\\\"adventure:coin\\\",\\\"currencyLabel\\\":\\\"coins\\\",\\\"catalogRevision\\\":\\\"civ:saffroncup:wares-v1\\\",\\\"valuationRevision\\\":\\\"adventure:ad5:saffroncup-v1\\\",\\\"stockPolicyRevision\\\":\\\"adventure:ad6:saffroncup-v1\\\",\\\"stockCapacity\\\":10,\\\"stock\\\":8,\\\"items\\\":0,\\\"playerFunds\\\":1000,\\\"merchantFunds\\\":1000,\\\"baseUnits\\\":100,\\\"regionBps\\\":10000,\\\"rarityBps\\\":10000,\\\"conditionBps\\\":10000,\\\"merchantId\\\":\\\"r1:tavern:desert:medium:001\\\",\\\"placementVersion\\\":\\\"7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9\\\"},\\\"placementReference\\\":\\\"{\\\\\\\"site\\\\\\\":\\\\\\\"civ:surface-v1:-1247:2:3\\\\\\\",\\\\\\\"seed\\\\\\\":-1247,\\\\\\\"generator\\\\\\\":\\\\\\\"mythwrought-world-ascension-v55\\\\\\\",\\\\\\\"digest\\\\\\\":\\\\\\\"3c136612818c487b186820cbbbd9e047898b5838c4d7a487a4ad10894fb55025\\\\\\\"}\\\"},\\\"merchantAccount\\\":{\\\"wallet\\\":840,\\\"funds\\\":1160,\\\"stock\\\":7,\\\"revision\\\":3},\\\"adventure\\\":{\\\"pendingTrade\\\":null},\\\"inventory\\\":{\\\"revision\\\":3,\\\"stock\\\":{\\\"artifice:material:dry-twig\\\":1},\\\"capacity\\\":{\\\"artifice:equipment:flint-dirk\\\":100,\\\"artifice:equipment:flint-knife\\\":100,\\\"artifice:equipment:splitwood-sword\\\":100,\\\"artifice:equipment:stoneback-seax\\\":100,\\\"artifice:material:clay-lump\\\":100,\\\"artifice:material:dry-twig\\\":100,\\\"artifice:material:flint-shard\\\":100,\\\"artifice:material:plant-fiber\\\":100,\\\"artifice:tool:bound-wedge\\\":100,\\\"artifice:tool:clay-faced-mallet\\\":100,\\\"artifice:tool:flint-edge-chisel\\\":100,\\\"artifice:tool:flint-point-pick\\\":100}}}\",\"receipts\":[{\"revision\":1,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"civ:placement\",\"sourceRevision\":\"0\",\"attemptId\":\"civ:surface-v1:-1247:2:3\",\"expectedRevision\":0,\"evidence\":\"{\\\"site\\\":\\\"civ:surface-v1:-1247:2:3\\\",\\\"seed\\\":-1247,\\\"generator\\\":\\\"mythwrought-world-ascension-v55\\\",\\\"digest\\\":\\\"3c136612818c487b186820cbbbd9e047898b5838c4d7a487a4ad10894fb55025\\\"}\"},\"claim\":\"civ:surface-v1:-1247:2:3\",\"outcome\":\"{\\\"reference\\\":\\\"{\\\\\\\"site\\\\\\\":\\\\\\\"civ:surface-v1:-1247:2:3\\\\\\\",\\\\\\\"seed\\\\\\\":-1247,\\\\\\\"generator\\\\\\\":\\\\\\\"mythwrought-world-ascension-v55\\\\\\\",\\\\\\\"digest\\\\\\\":\\\\\\\"3c136612818c487b186820cbbbd9e047898b5838c4d7a487a4ad10894fb55025\\\\\\\"}\\\",\\\"placements\\\":[{\\\"canonicalId\\\":\\\"r1:house:desert:medium:011\\\",\\\"sourceVersion\\\":\\\"912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4\\\",\\\"origin\\\":[1813,13,2753],\\\"turns\\\":2},{\\\"canonicalId\\\":\\\"r1:bathhouse:desert:medium:001\\\",\\\"sourceVersion\\\":\\\"819f017cbe1057b9b16bc9d2eabd2072f72cdbd9a126a8294f90ef02550319f0\\\",\\\"origin\\\":[1848,11,2751],\\\"turns\\\":0},{\\\"canonicalId\\\":\\\"r2:butcher:desert:small:01\\\",\\\"sourceVersion\\\":\\\"dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b\\\",\\\"origin\\\":[1782,8,2735],\\\"turns\\\":1},{\\\"canonicalId\\\":\\\"r2:temple:desert:medium:04\\\",\\\"sourceVersion\\\":\\\"ffd45cc0a978f879c9009ff5a78a1ccf072fe60b7b1f2e101142c9b5fe62a637\\\",\\\"origin\\\":[1971,11,2794],\\\"turns\\\":1},{\\\"canonicalId\\\":\\\"r2:bookshop:desert:medium:04\\\",\\\"sourceVersion\\\":\\\"dbe37159a5fe73dd0833c60b169f5e7d680533f0f1a63fb29b6f3ad411f7be27\\\",\\\"origin\\\":[1811,10,2605],\\\"turns\\\":1},{\\\"canonicalId\\\":\\\"r1:stable:desert:medium:001\\\",\\\"sourceVersion\\\":\\\"586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d\\\",\\\"origin\\\":[2021,10,2776],\\\"turns\\\":1},{\\\"canonicalId\\\":\\\"r2:market-square:desert:medium:04\\\",\\\"sourceVersion\\\":\\\"24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38\\\",\\\"origin\\\":[1861,12,2715],\\\"turns\\\":2},{\\\"canonicalId\\\":\\\"r1:greenhouse:desert:medium:001\\\",\\\"sourceVersion\\\":\\\"c24c7a2ea6acf8a02daf4b4673da7fc83bdfb9654b6847e1e0a4103b118f3ce0\\\",\\\"origin\\\":[1776,12,2572],\\\"turns\\\":0},{\\\"canonicalId\\\":\\\"r1:house:desert:small:015\\\",\\\"sourceVersion\\\":\\\"691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78\\\",\\\"origin\\\":[1860,12,2570],\\\"turns\\\":3},{\\\"canonicalId\\\":\\\"r2:theater:desert:small:01\\\",\\\"sourceVersion\\\":\\\"d7bb48c36fb0d6ddcd626468380217b9741044378cda9f87a2831b3257ba1cc4\\\",\\\"origin\\\":[1776,12,2648],\\\"turns\\\":2},{\\\"canonicalId\\\":\\\"r1:tavern:desert:medium:001\\\",\\\"sourceVersion\\\":\\\"7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9\\\",\\\"origin\\\":[1926,13,2734],\\\"turns\\\":0},{\\\"canonicalId\\\":\\\"r1:house:desert:small:016\\\",\\\"sourceVersion\\\":\\\"79e083fd2342bf54a9c97452cbe8b031ac0e837e9d75b2662b1ddae211e7aef9\\\",\\\"origin\\\":[1821,10,2644],\\\"turns\\\":1},{\\\"canonicalId\\\":\\\"r1:inn:desert:small:003\\\",\\\"sourceVersion\\\":\\\"11266ba0d7921545e0c7caf0a5ed0b17307784a3ae0ad364fb604d0ef85a8152\\\",\\\"origin\\\":[2027,9,2591],\\\"turns\\\":0},{\\\"canonicalId\\\":\\\"r1:house:desert:medium:010\\\",\\\"sourceVersion\\\":\\\"36770197b6debcb95140b6f3c8c6b39d0031c56874f15b0a5435be211e6ce2fc\\\",\\\"origin\\\":[1971,10,2675],\\\"turns\\\":0},{\\\"canonicalId\\\":\\\"r1:house:desert:medium:019\\\",\\\"sourceVersion\\\":\\\"d2d49f26517d9c94aa7b74225de49e63c9963f437924bbd2514b3a997904ee0b\\\",\\\"origin\\\":[2075,10,2749],\\\"turns\\\":0},{\\\"canonicalId\\\":\\\"r2:jeweler:desert:large:03\\\",\\\"sourceVersion\\\":\\\"938d47d21100f8ba1a9ae14271ba0524a11e4680e241ec2cd29cb812cb64f8e4\\\",\\\"origin\\\":[1903,11,2551],\\\"turns\\\":1}]}\"},{\"revision\":2,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"civ:road\",\"sourceRevision\":\"0\",\"attemptId\":\"civ:surface-v1:-1247:2:3:road\",\"expectedRevision\":1,\"evidence\":\"{\\\"site\\\":\\\"civ:surface-v1:-1247:2:3\\\",\\\"seed\\\":-1247,\\\"generator\\\":\\\"mythwrought-world-ascension-v55\\\",\\\"digest\\\":\\\"3a3cc79085507b435a3a5ef313f357b7546452703a9fc1144eed7f9190b41bf4\\\",\\\"kind\\\":\\\"road\\\"}\"},\"claim\":\"civ:surface-v1:-1247:2:3:road\",\"outcome\":\"{\\\"site\\\":\\\"civ:surface-v1:-1247:2:3\\\",\\\"seed\\\":-1247,\\\"generator\\\":\\\"mythwrought-world-ascension-v55\\\",\\\"digest\\\":\\\"3a3cc79085507b435a3a5ef313f357b7546452703a9fc1144eed7f9190b41bf4\\\",\\\"kind\\\":\\\"road\\\"}\"},{\"revision\":3,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"civ:merchant-offer\",\"sourceRevision\":\"0\",\"attemptId\":\"offer:r1:tavern:desert:medium:001\",\"expectedRevision\":2,\"evidence\":\"{\\\"terms\\\":{\\\"itemId\\\":\\\"artifice:material:dry-twig\\\",\\\"currencyRef\\\":\\\"adventure:coin\\\",\\\"currencyLabel\\\":\\\"coins\\\",\\\"catalogRevision\\\":\\\"civ:saffroncup:wares-v1\\\",\\\"valuationRevision\\\":\\\"adventure:ad5:saffroncup-v1\\\",\\\"stockPolicyRevision\\\":\\\"adventure:ad6:saffroncup-v1\\\",\\\"stockCapacity\\\":10,\\\"stock\\\":8,\\\"items\\\":0,\\\"playerFunds\\\":1000,\\\"merchantFunds\\\":1000,\\\"baseUnits\\\":100,\\\"regionBps\\\":10000,\\\"rarityBps\\\":10000,\\\"conditionBps\\\":10000,\\\"merchantId\\\":\\\"r1:tavern:desert:medium:001\\\",\\\"placementVersion\\\":\\\"7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9\\\"},\\\"placementReference\\\":\\\"{\\\\\\\"site\\\\\\\":\\\\\\\"civ:surface-v1:-1247:2:3\\\\\\\",\\\\\\\"seed\\\\\\\":-1247,\\\\\\\"generator\\\\\\\":\\\\\\\"mythwrought-world-ascension-v55\\\\\\\",\\\\\\\"digest\\\\\\\":\\\\\\\"3c136612818c487b186820cbbbd9e047898b5838c4d7a487a4ad10894fb55025\\\\\\\"}\\\"}\"},\"claim\":\"offer:r1:tavern:desert:medium:001\",\"outcome\":\"{\\\"kind\\\":\\\"civ-merchant-offer\\\",\\\"binding\\\":{\\\"terms\\\":{\\\"itemId\\\":\\\"artifice:material:dry-twig\\\",\\\"currencyRef\\\":\\\"adventure:coin\\\",\\\"currencyLabel\\\":\\\"coins\\\",\\\"catalogRevision\\\":\\\"civ:saffroncup:wares-v1\\\",\\\"valuationRevision\\\":\\\"adventure:ad5:saffroncup-v1\\\",\\\"stockPolicyRevision\\\":\\\"adventure:ad6:saffroncup-v1\\\",\\\"stockCapacity\\\":10,\\\"stock\\\":8,\\\"items\\\":0,\\\"playerFunds\\\":1000,\\\"merchantFunds\\\":1000,\\\"baseUnits\\\":100,\\\"regionBps\\\":10000,\\\"rarityBps\\\":10000,\\\"conditionBps\\\":10000,\\\"merchantId\\\":\\\"r1:tavern:desert:medium:001\\\",\\\"placementVersion\\\":\\\"7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9\\\"},\\\"placementReference\\\":\\\"{\\\\\\\"site\\\\\\\":\\\\\\\"civ:surface-v1:-1247:2:3\\\\\\\",\\\\\\\"seed\\\\\\\":-1247,\\\\\\\"generator\\\\\\\":\\\\\\\"mythwrought-world-ascension-v55\\\\\\\",\\\\\\\"digest\\\\\\\":\\\\\\\"3c136612818c487b186820cbbbd9e047898b5838c4d7a487a4ad10894fb55025\\\\\\\"}\\\"}}\"},{\"revision\":4,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"civ:commerce:reserve\",\"sourceRevision\":\"0\",\"attemptId\":\"a827827f-735b-42e9-aa3f-cf858fc8459b:reserve\",\"expectedRevision\":3,\"evidence\":\"a827827f-735b-42e9-aa3f-cf858fc8459b\"},\"claim\":\"a827827f-735b-42e9-aa3f-cf858fc8459b:reserve\",\"outcome\":\"{\\\"kind\\\":\\\"trade-pending\\\",\\\"pendingRevision\\\":\\\"a827827f-735b-42e9-aa3f-cf858fc8459b\\\",\\\"attemptId\\\":\\\"a827827f-735b-42e9-aa3f-cf858fc8459b:action\\\",\\\"version\\\":1,\\\"pending\\\":{\\\"scope\\\":{\\\"worldId\\\":\\\"world:-1247:civ:surface-v1:-1247:2:3\\\",\\\"profileId\\\":\\\"mythwrought-world-ascension-v55\\\",\\\"generation\\\":\\\"combined-civ-placement-v1\\\"},\\\"actionKind\\\":\\\"trade\\\",\\\"quoteId\\\":\\\"a827827f-735b-42e9-aa3f-cf858fc8459b\\\",\\\"pendingRevision\\\":\\\"a827827f-735b-42e9-aa3f-cf858fc8459b\\\",\\\"request\\\":{\\\"actorId\\\":\\\"civ-builder\\\",\\\"source\\\":\\\"civ:commerce:action\\\",\\\"sourceRevision\\\":\\\"0\\\",\\\"attemptId\\\":\\\"a827827f-735b-42e9-aa3f-cf858fc8459b:action\\\",\\\"expectedRevision\\\":4,\\\"evidence\\\":\\\"{\\\\\\\"scope\\\\\\\":{\\\\\\\"worldId\\\\\\\":\\\\\\\"world:-1247:civ:surface-v1:-1247:2:3\\\\\\\",\\\\\\\"profileId\\\\\\\":\\\\\\\"mythwrought-world-ascension-v55\\\\\\\",\\\\\\\"generation\\\\\\\":\\\\\\\"combined-civ-placement-v1\\\\\\\",\\\\\\\"actorId\\\\\\\":\\\\\\\"civ-builder\\\\\\\"},\\\\\\\"attemptId\\\\\\\":\\\\\\\"a827827f-735b-42e9-aa3f-cf858fc8459b:action\\\\\\\",\\\\\\\"itemId\\\\\\\":\\\\\\\"artifice:material:dry-twig\\\\\\\",\\\\\\\"merchantId\\\\\\\":\\\\\\\"r1:tavern:desert:medium:001\\\\\\\",\\\\\\\"side\\\\\\\":\\\\\\\"buy\\\\\\\",\\\\\\\"quantity\\\\\\\":1,\\\\\\\"expectedAggregateRevision\\\\\\\":4,\\\\\\\"expectedStockRevision\\\\\\\":0,\\\\\\\"expectedCatalogRevision\\\\\\\":\\\\\\\"civ:saffroncup:wares-v1\\\\\\\",\\\\\\\"expectedValuationRevision\\\\\\\":\\\\\\\"adventure:ad5:saffroncup-v1\\\\\\\",\\\\\\\"expectedStockPolicyRevision\\\\\\\":\\\\\\\"adventure:ad6:saffroncup-v1\\\\\\\",\\\\\\\"expectedCurrencyRef\\\\\\\":\\\\\\\"adventure:coin\\\\\\\",\\\\\\\"expectedTotalUnits\\\\\\\":120}\\\"}}}\"},{\"revision\":5,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"civ:commerce:action\",\"sourceRevision\":\"0\",\"attemptId\":\"a827827f-735b-42e9-aa3f-cf858fc8459b:action\",\"expectedRevision\":4,\"evidence\":\"{\\\"scope\\\":{\\\"worldId\\\":\\\"world:-1247:civ:surface-v1:-1247:2:3\\\",\\\"profileId\\\":\\\"mythwrought-world-ascension-v55\\\",\\\"generation\\\":\\\"combined-civ-placement-v1\\\",\\\"actorId\\\":\\\"civ-builder\\\"},\\\"attemptId\\\":\\\"a827827f-735b-42e9-aa3f-cf858fc8459b:action\\\",\\\"itemId\\\":\\\"artifice:material:dry-twig\\\",\\\"merchantId\\\":\\\"r1:tavern:desert:medium:001\\\",\\\"side\\\":\\\"buy\\\",\\\"quantity\\\":1,\\\"expectedAggregateRevision\\\":4,\\\"expectedStockRevision\\\":0,\\\"expectedCatalogRevision\\\":\\\"civ:saffroncup:wares-v1\\\",\\\"expectedValuationRevision\\\":\\\"adventure:ad5:saffroncup-v1\\\",\\\"expectedStockPolicyRevision\\\":\\\"adventure:ad6:saffroncup-v1\\\",\\\"expectedCurrencyRef\\\":\\\"adventure:coin\\\",\\\"expectedTotalUnits\\\":120}\"},\"claim\":\"a827827f-735b-42e9-aa3f-cf858fc8459b:action\",\"outcome\":\"{\\\"kind\\\":\\\"adventure-trade\\\",\\\"pendingRevision\\\":\\\"a827827f-735b-42e9-aa3f-cf858fc8459b\\\",\\\"quoteId\\\":\\\"a827827f-735b-42e9-aa3f-cf858fc8459b\\\",\\\"merchantId\\\":\\\"r1:tavern:desert:medium:001\\\",\\\"itemId\\\":\\\"artifice:material:dry-twig\\\",\\\"side\\\":\\\"buy\\\",\\\"quantity\\\":1,\\\"currencyRef\\\":\\\"adventure:coin\\\",\\\"totalUnits\\\":120}\"},{\"revision\":6,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"civ:commerce:clear\",\"sourceRevision\":\"0\",\"attemptId\":\"a827827f-735b-42e9-aa3f-cf858fc8459b:clear\",\"expectedRevision\":5,\"evidence\":\"trade-action:5\"},\"claim\":\"a827827f-735b-42e9-aa3f-cf858fc8459b:clear\",\"outcome\":\"{\\\"kind\\\":\\\"trade-pending-cleared\\\",\\\"pendingRevision\\\":\\\"a827827f-735b-42e9-aa3f-cf858fc8459b\\\",\\\"status\\\":\\\"committed\\\",\\\"attemptId\\\":\\\"a827827f-735b-42e9-aa3f-cf858fc8459b:action\\\",\\\"version\\\":1,\\\"reservationRevision\\\":4,\\\"actionRevision\\\":5}\"},{\"revision\":7,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"civ:commerce:reserve\",\"sourceRevision\":\"0\",\"attemptId\":\"572fd4c7-61c2-4844-9346-9205d9dfd5c1:reserve\",\"expectedRevision\":6,\"evidence\":\"572fd4c7-61c2-4844-9346-9205d9dfd5c1\"},\"claim\":\"572fd4c7-61c2-4844-9346-9205d9dfd5c1:reserve\",\"outcome\":\"{\\\"kind\\\":\\\"trade-pending\\\",\\\"pendingRevision\\\":\\\"572fd4c7-61c2-4844-9346-9205d9dfd5c1\\\",\\\"attemptId\\\":\\\"572fd4c7-61c2-4844-9346-9205d9dfd5c1:action\\\",\\\"version\\\":1,\\\"pending\\\":{\\\"scope\\\":{\\\"worldId\\\":\\\"world:-1247:civ:surface-v1:-1247:2:3\\\",\\\"profileId\\\":\\\"mythwrought-world-ascension-v55\\\",\\\"generation\\\":\\\"combined-civ-placement-v1\\\"},\\\"actionKind\\\":\\\"trade\\\",\\\"quoteId\\\":\\\"572fd4c7-61c2-4844-9346-9205d9dfd5c1\\\",\\\"pendingRevision\\\":\\\"572fd4c7-61c2-4844-9346-9205d9dfd5c1\\\",\\\"request\\\":{\\\"actorId\\\":\\\"civ-builder\\\",\\\"source\\\":\\\"civ:commerce:action\\\",\\\"sourceRevision\\\":\\\"0\\\",\\\"attemptId\\\":\\\"572fd4c7-61c2-4844-9346-9205d9dfd5c1:action\\\",\\\"expectedRevision\\\":7,\\\"evidence\\\":\\\"{\\\\\\\"scope\\\\\\\":{\\\\\\\"worldId\\\\\\\":\\\\\\\"world:-1247:civ:surface-v1:-1247:2:3\\\\\\\",\\\\\\\"profileId\\\\\\\":\\\\\\\"mythwrought-world-ascension-v55\\\\\\\",\\\\\\\"generation\\\\\\\":\\\\\\\"combined-civ-placement-v1\\\\\\\",\\\\\\\"actorId\\\\\\\":\\\\\\\"civ-builder\\\\\\\"},\\\\\\\"attemptId\\\\\\\":\\\\\\\"572fd4c7-61c2-4844-9346-9205d9dfd5c1:action\\\\\\\",\\\\\\\"itemId\\\\\\\":\\\\\\\"artifice:material:dry-twig\\\\\\\",\\\\\\\"merchantId\\\\\\\":\\\\\\\"r1:tavern:desert:medium:001\\\\\\\",\\\\\\\"side\\\\\\\":\\\\\\\"buy\\\\\\\",\\\\\\\"quantity\\\\\\\":1,\\\\\\\"expectedAggregateRevision\\\\\\\":7,\\\\\\\"expectedStockRevision\\\\\\\":1,\\\\\\\"expectedCatalogRevision\\\\\\\":\\\\\\\"civ:saffroncup:wares-v1\\\\\\\",\\\\\\\"expectedValuationRevision\\\\\\\":\\\\\\\"adventure:ad5:saffroncup-v1\\\\\\\",\\\\\\\"expectedStockPolicyRevision\\\\\\\":\\\\\\\"adventure:ad6:saffroncup-v1\\\\\\\",\\\\\\\"expectedCurrencyRef\\\\\\\":\\\\\\\"adventure:coin\\\\\\\",\\\\\\\"expectedTotalUnits\\\\\\\":120}\\\"}}}\"},{\"revision\":8,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"civ:commerce:action\",\"sourceRevision\":\"0\",\"attemptId\":\"572fd4c7-61c2-4844-9346-9205d9dfd5c1:action\",\"expectedRevision\":7,\"evidence\":\"{\\\"scope\\\":{\\\"worldId\\\":\\\"world:-1247:civ:surface-v1:-1247:2:3\\\",\\\"profileId\\\":\\\"mythwrought-world-ascension-v55\\\",\\\"generation\\\":\\\"combined-civ-placement-v1\\\",\\\"actorId\\\":\\\"civ-builder\\\"},\\\"attemptId\\\":\\\"572fd4c7-61c2-4844-9346-9205d9dfd5c1:action\\\",\\\"itemId\\\":\\\"artifice:material:dry-twig\\\",\\\"merchantId\\\":\\\"r1:tavern:desert:medium:001\\\",\\\"side\\\":\\\"buy\\\",\\\"quantity\\\":1,\\\"expectedAggregateRevision\\\":7,\\\"expectedStockRevision\\\":1,\\\"expectedCatalogRevision\\\":\\\"civ:saffroncup:wares-v1\\\",\\\"expectedValuationRevision\\\":\\\"adventure:ad5:saffroncup-v1\\\",\\\"expectedStockPolicyRevision\\\":\\\"adventure:ad6:saffroncup-v1\\\",\\\"expectedCurrencyRef\\\":\\\"adventure:coin\\\",\\\"expectedTotalUnits\\\":120}\"},\"claim\":\"572fd4c7-61c2-4844-9346-9205d9dfd5c1:action\",\"outcome\":\"{\\\"kind\\\":\\\"adventure-trade\\\",\\\"pendingRevision\\\":\\\"572fd4c7-61c2-4844-9346-9205d9dfd5c1\\\",\\\"quoteId\\\":\\\"572fd4c7-61c2-4844-9346-9205d9dfd5c1\\\",\\\"merchantId\\\":\\\"r1:tavern:desert:medium:001\\\",\\\"itemId\\\":\\\"artifice:material:dry-twig\\\",\\\"side\\\":\\\"buy\\\",\\\"quantity\\\":1,\\\"currencyRef\\\":\\\"adventure:coin\\\",\\\"totalUnits\\\":120}\"},{\"revision\":9,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"civ:commerce:clear\",\"sourceRevision\":\"0\",\"attemptId\":\"572fd4c7-61c2-4844-9346-9205d9dfd5c1:clear\",\"expectedRevision\":8,\"evidence\":\"trade-action:8\"},\"claim\":\"572fd4c7-61c2-4844-9346-9205d9dfd5c1:clear\",\"outcome\":\"{\\\"kind\\\":\\\"trade-pending-cleared\\\",\\\"pendingRevision\\\":\\\"572fd4c7-61c2-4844-9346-9205d9dfd5c1\\\",\\\"status\\\":\\\"committed\\\",\\\"attemptId\\\":\\\"572fd4c7-61c2-4844-9346-9205d9dfd5c1:action\\\",\\\"version\\\":1,\\\"reservationRevision\\\":7,\\\"actionRevision\\\":8}\"},{\"revision\":10,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"civ:commerce:reserve\",\"sourceRevision\":\"0\",\"attemptId\":\"4ac3ef87-ecc4-4bd1-b9c5-8aa245684f70:reserve\",\"expectedRevision\":9,\"evidence\":\"4ac3ef87-ecc4-4bd1-b9c5-8aa245684f70\"},\"claim\":\"4ac3ef87-ecc4-4bd1-b9c5-8aa245684f70:reserve\",\"outcome\":\"{\\\"kind\\\":\\\"trade-pending\\\",\\\"pendingRevision\\\":\\\"4ac3ef87-ecc4-4bd1-b9c5-8aa245684f70\\\",\\\"attemptId\\\":\\\"4ac3ef87-ecc4-4bd1-b9c5-8aa245684f70:action\\\",\\\"version\\\":1,\\\"pending\\\":{\\\"scope\\\":{\\\"worldId\\\":\\\"world:-1247:civ:surface-v1:-1247:2:3\\\",\\\"profileId\\\":\\\"mythwrought-world-ascension-v55\\\",\\\"generation\\\":\\\"combined-civ-placement-v1\\\"},\\\"actionKind\\\":\\\"trade\\\",\\\"quoteId\\\":\\\"4ac3ef87-ecc4-4bd1-b9c5-8aa245684f70\\\",\\\"pendingRevision\\\":\\\"4ac3ef87-ecc4-4bd1-b9c5-8aa245684f70\\\",\\\"request\\\":{\\\"actorId\\\":\\\"civ-builder\\\",\\\"source\\\":\\\"civ:commerce:action\\\",\\\"sourceRevision\\\":\\\"0\\\",\\\"attemptId\\\":\\\"4ac3ef87-ecc4-4bd1-b9c5-8aa245684f70:action\\\",\\\"expectedRevision\\\":10,\\\"evidence\\\":\\\"{\\\\\\\"scope\\\\\\\":{\\\\\\\"worldId\\\\\\\":\\\\\\\"world:-1247:civ:surface-v1:-1247:2:3\\\\\\\",\\\\\\\"profileId\\\\\\\":\\\\\\\"mythwrought-world-ascension-v55\\\\\\\",\\\\\\\"generation\\\\\\\":\\\\\\\"combined-civ-placement-v1\\\\\\\",\\\\\\\"actorId\\\\\\\":\\\\\\\"civ-builder\\\\\\\"},\\\\\\\"attemptId\\\\\\\":\\\\\\\"4ac3ef87-ecc4-4bd1-b9c5-8aa245684f70:action\\\\\\\",\\\\\\\"itemId\\\\\\\":\\\\\\\"artifice:material:dry-twig\\\\\\\",\\\\\\\"merchantId\\\\\\\":\\\\\\\"r1:tavern:desert:medium:001\\\\\\\",\\\\\\\"side\\\\\\\":\\\\\\\"sell\\\\\\\",\\\\\\\"quantity\\\\\\\":1,\\\\\\\"expectedAggregateRevision\\\\\\\":10,\\\\\\\"expectedStockRevision\\\\\\\":2,\\\\\\\"expectedCatalogRevision\\\\\\\":\\\\\\\"civ:saffroncup:wares-v1\\\\\\\",\\\\\\\"expectedValuationRevision\\\\\\\":\\\\\\\"adventure:ad5:saffroncup-v1\\\\\\\",\\\\\\\"expectedStockPolicyRevision\\\\\\\":\\\\\\\"adventure:ad6:saffroncup-v1\\\\\\\",\\\\\\\"expectedCurrencyRef\\\\\\\":\\\\\\\"adventure:coin\\\\\\\",\\\\\\\"expectedTotalUnits\\\\\\\":80}\\\"}}}\"},{\"revision\":11,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"civ:commerce:action\",\"sourceRevision\":\"0\",\"attemptId\":\"4ac3ef87-ecc4-4bd1-b9c5-8aa245684f70:action\",\"expectedRevision\":10,\"evidence\":\"{\\\"scope\\\":{\\\"worldId\\\":\\\"world:-1247:civ:surface-v1:-1247:2:3\\\",\\\"profileId\\\":\\\"mythwrought-world-ascension-v55\\\",\\\"generation\\\":\\\"combined-civ-placement-v1\\\",\\\"actorId\\\":\\\"civ-builder\\\"},\\\"attemptId\\\":\\\"4ac3ef87-ecc4-4bd1-b9c5-8aa245684f70:action\\\",\\\"itemId\\\":\\\"artifice:material:dry-twig\\\",\\\"merchantId\\\":\\\"r1:tavern:desert:medium:001\\\",\\\"side\\\":\\\"sell\\\",\\\"quantity\\\":1,\\\"expectedAggregateRevision\\\":10,\\\"expectedStockRevision\\\":2,\\\"expectedCatalogRevision\\\":\\\"civ:saffroncup:wares-v1\\\",\\\"expectedValuationRevision\\\":\\\"adventure:ad5:saffroncup-v1\\\",\\\"expectedStockPolicyRevision\\\":\\\"adventure:ad6:saffroncup-v1\\\",\\\"expectedCurrencyRef\\\":\\\"adventure:coin\\\",\\\"expectedTotalUnits\\\":80}\"},\"claim\":\"4ac3ef87-ecc4-4bd1-b9c5-8aa245684f70:action\",\"outcome\":\"{\\\"kind\\\":\\\"adventure-trade\\\",\\\"pendingRevision\\\":\\\"4ac3ef87-ecc4-4bd1-b9c5-8aa245684f70\\\",\\\"quoteId\\\":\\\"4ac3ef87-ecc4-4bd1-b9c5-8aa245684f70\\\",\\\"merchantId\\\":\\\"r1:tavern:desert:medium:001\\\",\\\"itemId\\\":\\\"artifice:material:dry-twig\\\",\\\"side\\\":\\\"sell\\\",\\\"quantity\\\":1,\\\"currencyRef\\\":\\\"adventure:coin\\\",\\\"totalUnits\\\":80}\"},{\"revision\":12,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"civ:commerce:clear\",\"sourceRevision\":\"0\",\"attemptId\":\"4ac3ef87-ecc4-4bd1-b9c5-8aa245684f70:clear\",\"expectedRevision\":11,\"evidence\":\"trade-action:11\"},\"claim\":\"4ac3ef87-ecc4-4bd1-b9c5-8aa245684f70:clear\",\"outcome\":\"{\\\"kind\\\":\\\"trade-pending-cleared\\\",\\\"pendingRevision\\\":\\\"4ac3ef87-ecc4-4bd1-b9c5-8aa245684f70\\\",\\\"status\\\":\\\"committed\\\",\\\"attemptId\\\":\\\"4ac3ef87-ecc4-4bd1-b9c5-8aa245684f70:action\\\",\\\"version\\\":1,\\\"reservationRevision\\\":10,\\\"actionRevision\\\":11}\"}]}",
+    "exactColdRecovery": true
+  },
+  "restoredPublican": {
+    "citizen": {
+      "id": "citizen:desert-town:-1247:2:3:medium-010-bedroom-east",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-tavern-ledger",
+      "restored": true,
+      "completedCycles": 0,
+      "actor": {
+        "id": "mob-1z1410h-d",
+        "position": [
+          1939.5008676086338,
+          14.000062531625753,
+          2749.4100883195006
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "access": {
+      "id": "saffroncup-shade-tavern--1247-2-3",
+      "label": "Saffroncup Shade Tavern",
+      "sourceVersion": "7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9",
+      "sourceRevision": 0,
+      "point": [
+        1939,
+        14,
+        2751
+      ]
+    }
+  },
+  "workday": {
+    "shift": 0,
+    "waypoint": 180,
+    "wait": 0.2749999999999995,
+    "position": [
+      1939.5008676086338,
+      14.000062531625753,
+      2749.4100883195006
+    ],
+    "completedCycles": 0
+  },
+  "exactColdWorkday": true,
+  "placementSha256": "3c136612818c487b186820cbbbd9e047898b5838c4d7a487a4ad10894fb55025",
+  "pavedStageSha256": "3a3cc79085507b435a3a5ef313f357b7546452703a9fc1144eed7f9190b41bf4",
+  "placements": 16,
+  "questReceipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:quest:accept",
+        "attemptId": "discovery:quest:cinnabar-town",
+        "sourceRevision": "1",
+        "evidence": "{\"id\":\"settlement--1247-2-3\",\"label\":\"Cinnabar Town\",\"sourceRevision\":1,\"point\":[1870,14,2740],\"digest\":\"3c136612818c487b186820cbbbd9e047898b5838c4d7a487a4ad10894fb55025\"}",
+        "expectedRevision": 0
+      },
+      "claim": "discovery:quest:cinnabar-town",
+      "outcome": "{\"kind\":\"adventure:quest:accept\",\"questId\":\"discovery:quest:cinnabar-town\",\"townId\":\"settlement--1247-2-3\"}"
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:cinnabar:market",
+        "attemptId": "cinnabar-market--1247-2-3",
+        "sourceRevision": "2",
+        "evidence": "{\"id\":\"cinnabar-market--1247-2-3\",\"label\":\"Cinnabar Split Yard Exchange\",\"sourceRevision\":2,\"point\":[1880,14,2730],\"digest\":\"3c136612818c487b186820cbbbd9e047898b5838c4d7a487a4ad10894fb55025\"}",
+        "expectedRevision": 1
+      },
+      "claim": "cinnabar-market--1247-2-3",
+      "outcome": "{\"id\":\"cinnabar-market--1247-2-3\",\"label\":\"Cinnabar Split Yard Exchange\",\"sourceRevision\":2,\"point\":[1880,14,2730],\"digest\":\"3c136612818c487b186820cbbbd9e047898b5838c4d7a487a4ad10894fb55025\"}"
+    },
+    {
+      "revision": 3,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:quest:complete",
+        "attemptId": "discovery:quest:cinnabar-town:complete",
+        "sourceRevision": "2",
+        "evidence": "{\"questId\":\"discovery:quest:cinnabar-town\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:-1247\",\"profileId\":\"mythwrought-world-ascension-v55\",\"generation\":\"civ-adventure:settlement--1247-2-3\",\"actorId\":\"civ-builder\"},\"objectiveCounts\":{\"discovery:objective:find-cinnabar-market\":1}}",
+        "expectedRevision": 2
+      },
+      "claim": "discovery:quest:cinnabar-town:complete",
+      "outcome": "{\"kind\":\"adventure:quest:complete\",\"questId\":\"discovery:quest:cinnabar-town\",\"marketId\":\"cinnabar-market--1247-2-3\"}"
+    }
+  ],
+  "marketPose": {
+    "x": 1880.3487919778895,
+    "z": 2730.289771493492,
+    "feet": 14.001601743,
+    "yaw": 1.5876286845046887,
+    "seed": -1247,
+    "creative": false,
+    "onGround": true
+  },
+  "groundedMarketWitness": {
+    "id": "cinnabar-market--1247-2-3",
+    "label": "Cinnabar Split Yard Exchange",
+    "sourceRevision": 2,
+    "point": [
+      1880,
+      14,
+      2730
+    ],
+    "digest": "3c136612818c487b186820cbbbd9e047898b5838c4d7a487a4ad10894fb55025"
+  },
+  "browserAppliedNativeCohort": true,
+  "exactColdOrdinarySave": true,
+  "pass": true
+}

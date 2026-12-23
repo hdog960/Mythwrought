@@ -2,11 +2,19 @@
 // Original V2–V5 sky adapter remains byte-identical to accepted PR #269.
 // V6 terrain remains wholly owned by src/manual-biomes/v6-balanced-biomes.mjs.
 import {v6BiomeAt,V6_BIOME_TILE_SIZE} from './manual-biomes/v6-balanced-biomes.mjs';
-import {M6_BALANCED_GENERATOR,isEnvironmentGenerator} from './manual-biomes/profile-world.mjs';
+import {M6_BALANCED_GENERATOR,isEnvironmentGenerator,validateFourRegionProfile} from './manual-biomes/profile-world.mjs';
 const NAMES=Object.freeze(['mountain','desert','snow','enchanted']);
 const smooth=t=>{const u=Math.max(0,Math.min(1,t));return u*u*(3-2*u);};
 function verifiedV6(world){
   const p=world?.base?.generationProfile;
+  if(p?.version===2){
+    try{
+      const profile=validateFourRegionProfile(p,world.seed);
+      const terrain=world.base.authoredTerrain;
+      return world.base.seed===world.seed&&terrain?.sites?.[0]?.sha256===profile.settlementEarthworks.sha256&&
+        terrain.sites[0].site===profile.settlementEarthworks.site;
+    }catch{return false;}
+  }
   return Boolean(p&&typeof p==='object'&&!Array.isArray(p)&&
     Object.keys(p).sort().join(',')==='generator,kind,seed,version'&&
     p.kind==='mythwrought-generation-profile'&&p.version===1&&

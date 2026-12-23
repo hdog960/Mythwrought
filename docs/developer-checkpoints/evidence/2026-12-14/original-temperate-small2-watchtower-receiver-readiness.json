@@ -1,0 +1,245 @@
+{
+  "scope": "Original north-facing Temperate small Watchtower version 2 source receiving and readiness",
+  "canonicalId": "r3:watchtower:temperate:small:2",
+  "sourceVersion": "8532e25c3bddfde459f6daf934a8ffc4f96c54c6eb925f6bcc188292ef365786",
+  "sourceBlob": "7007760e21a76443101602823af0285564419ffa",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "queue": {
+    "canonicalId": "r3:watchtower:temperate:small:2",
+    "sourceVersion": "8532e25c3bddfde459f6daf934a8ffc4f96c54c6eb925f6bcc188292ef365786",
+    "family": "a8c44bbb85dc0c19f3eb1fca8f963a3f713bf844eaa19afc522ed9735ec84c87",
+    "category": "watchtower",
+    "biome": "temperate",
+    "size": "small",
+    "eligibleClasses": [
+      "village",
+      "town"
+    ],
+    "action": "automated-verification",
+    "dependency": "version-specific native and applicable installed evidence",
+    "inherited": {
+      "geometry": true
+    },
+    "sourceReportSha256": "445f530415d79ea1ee0978b517e9cb8f6d44ff12f0fe59da6957eb0d08883bcf"
+  },
+  "disposition": "Blocked by unresolved original Pack 5 fixture declarations and backing",
+  "receiverFailure": "Original module cell needs a verified material and orientation: pack5:079",
+  "fixtures": [
+    {
+      "at": [
+        3,
+        2,
+        10
+      ],
+      "asset": "pack5:079",
+      "authored": null,
+      "neighbors": {
+        "north": {
+          "at": [
+            3,
+            2,
+            9
+          ],
+          "source": null
+        },
+        "east": {
+          "at": [
+            4,
+            2,
+            10
+          ],
+          "source": {
+            "asset": "pack2:015"
+          }
+        },
+        "south": {
+          "at": [
+            3,
+            2,
+            11
+          ],
+          "source": null
+        },
+        "west": {
+          "at": [
+            2,
+            2,
+            10
+          ],
+          "source": {
+            "asset": "pack4:057"
+          }
+        }
+      }
+    },
+    {
+      "at": [
+        3,
+        3,
+        10
+      ],
+      "asset": "pack5:079",
+      "authored": null,
+      "neighbors": {
+        "north": {
+          "at": [
+            3,
+            3,
+            9
+          ],
+          "source": null
+        },
+        "east": {
+          "at": [
+            4,
+            3,
+            10
+          ],
+          "source": {
+            "asset": "pack2:015"
+          }
+        },
+        "south": {
+          "at": [
+            3,
+            3,
+            11
+          ],
+          "source": null
+        },
+        "west": {
+          "at": [
+            2,
+            3,
+            10
+          ],
+          "source": {
+            "asset": "pack4:057"
+          }
+        }
+      }
+    },
+    {
+      "at": [
+        3,
+        4,
+        10
+      ],
+      "asset": "pack5:079",
+      "authored": null,
+      "neighbors": {
+        "north": {
+          "at": [
+            3,
+            4,
+            9
+          ],
+          "source": null
+        },
+        "east": {
+          "at": [
+            4,
+            4,
+            10
+          ],
+          "source": {
+            "asset": "pack2:015"
+          }
+        },
+        "south": {
+          "at": [
+            3,
+            4,
+            11
+          ],
+          "source": null
+        },
+        "west": {
+          "at": [
+            2,
+            4,
+            10
+          ],
+          "source": {
+            "asset": "pack4:057"
+          }
+        }
+      }
+    }
+  ],
+  "missing": [
+    {
+      "placementIndex": 0,
+      "asset": "pack5:079",
+      "at": [
+        3,
+        2,
+        10
+      ],
+      "missing": [
+        "explicit-four-way-orientation",
+        "authored-variant"
+      ]
+    },
+    {
+      "placementIndex": 1,
+      "asset": "pack5:079",
+      "at": [
+        3,
+        3,
+        10
+      ],
+      "missing": [
+        "explicit-four-way-orientation",
+        "authored-variant"
+      ]
+    },
+    {
+      "placementIndex": 2,
+      "asset": "pack5:079",
+      "at": [
+        3,
+        4,
+        10
+      ],
+      "missing": [
+        "explicit-four-way-orientation",
+        "authored-variant"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "variant": "chalk-lime",
+      "artPartCount": 8,
+      "physicalBounds": [
+        0.025,
+        0.025,
+        0.025,
+        0.975,
+        0.975,
+        0.141
+      ]
+    },
+    {
+      "variant": "hand-troweled",
+      "artPartCount": 12,
+      "physicalBounds": [
+        0.025,
+        0.025,
+        0.025,
+        0.975,
+        0.975,
+        0.164
+      ]
+    }
+  ],
+  "sourceState": null,
+  "archiveGeometryReads": 1,
+  "transferredGeometryReads": 0,
+  "milliseconds": 258,
+  "productReceiverChanged": false,
+  "readinessConfirmed": false,
+  "productionQualified": false
+}

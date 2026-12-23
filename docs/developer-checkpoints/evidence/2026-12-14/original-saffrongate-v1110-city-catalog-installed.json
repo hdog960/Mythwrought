@@ -1,0 +1,126 @@
+{
+  "stage": "stock Survival world created offline after a controlled random draw",
+  "errors": [],
+  "release": "20261214-saffrongate-city-production-rc1",
+  "creationMilliseconds": 46518,
+  "replayedDraws": 1,
+  "created": {
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v56",
+    "status": {
+      "enabled": true,
+      "pack5Ready": false,
+      "saveLease": true,
+      "surveying": false
+    },
+    "spawn": {
+      "x": 0.5,
+      "z": 0.5,
+      "feet": 9,
+      "yaw": 3.141592653589793,
+      "seed": 1775983142,
+      "creative": false,
+      "onGround": true
+    },
+    "village": {
+      "site": null,
+      "citizens": [],
+      "tradeAvailable": false
+    },
+    "offline": true
+  },
+  "catalogVerification": {
+    "checked": [
+      {
+        "canonicalId": "r4:schoolhouse:desert:medium:01",
+        "sourceVersion": "27ae8b4099f06a2771a1563cc65db6db291e2ba9f5773393d5c9a8fb1572df8a",
+        "classes": [
+          "city"
+        ],
+        "turns": [
+          0
+        ]
+      }
+    ],
+    "city": {
+      "biome": "desert",
+      "classification": "city",
+      "originalSizes": [
+        20,
+        30
+      ],
+      "minimumResidents": 32,
+      "qualifiedVersions": 15,
+      "uniqueBuildingCapacity": 15,
+      "missingRoles": [
+        "industry",
+        "civic"
+      ],
+      "byCount": [
+        {
+          "count": 20,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 21,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 22,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 23,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 24,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 25,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 26,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 27,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 28,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 29,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 30,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        }
+      ]
+    },
+    "fetched": [
+      "/assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+      "/assets/civilization/ordinary-desert-production/catalog.json.gz",
+      "/assets/civilization/ordinary-desert-production/services/27ae8b4099f06a2771a1563cc65db6db291e2ba9f5773393d5c9a8fb1572df8a.json.gz"
+    ],
+    "offline": true,
+    "qualifiedVersions": 122,
+    "originalVersions": 3030
+  }
+}

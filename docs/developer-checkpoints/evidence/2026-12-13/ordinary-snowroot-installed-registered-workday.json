@@ -1,0 +1,52 @@
+{
+  "stage": "staffed Snowroot grain purchase",
+  "scope": {
+    "seed": 38612,
+    "generator": "mythwrought-world-ascension-v55",
+    "site": "civ:surface-v1:38612:-4:2"
+  },
+  "errors": [],
+  "release": "20261213-civilization-reviewed-workplaces-rc1",
+  "initial": {
+    "kind": "mythwrought-generation-profile",
+    "version": 1,
+    "generator": "mythwrought-world-ascension-v55",
+    "seed": 38612
+  },
+  "receipts": {
+    "placementSha256": "2adbb824a755e913ed286f21f2d73e8da2be4742a4ff5e1228fde631aa782d74",
+    "pavedStageSha256": "3db31b473da8e28b3cb8cffbdf7f3e9bba2eef0d5af4fed8e4d69311806d0496"
+  },
+  "barnStance": {
+    "x": -2739.5,
+    "z": 1800.5,
+    "feet": 7.00099625,
+    "yaw": 0,
+    "seed": 38612,
+    "creative": false,
+    "onGround": true
+  },
+  "barnWorkday": {
+    "id": "civ:surface-v1:38612:-4:2:snowroot-provision-barn:barn-worker",
+    "workday": {
+      "id": "civ:surface-v1:38612:-4:2:snowroot-provision-barn:barn-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-sled-receiving",
+      "restored": false,
+      "completedCycles": 0,
+      "actor": {
+        "id": "mob-tsk-2",
+        "position": [
+          -2742.5,
+          7,
+          1806.2546666666667
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "tradeAvailable": false,
+    "warmRoom": null
+  }
+}

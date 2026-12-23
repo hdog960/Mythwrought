@@ -1,0 +1,248 @@
+{
+  "snapshot": {
+    "upstream": "40db90a628e198641df56c2b3d9d2d1e4f93f3b1",
+    "checkpoint": 1488,
+    "independentDetachedSnapshot": "de64f2b8bc29ea21a1c60b1bee39cbf8bbdd4068",
+    "localTree": "f15fd893b5597985d78643f00f9680ad6edf0996",
+    "verifiedFiles": 10163,
+    "pathBlobIndexSha256": "d7cb6bdfaba2fa30b6fe2f2d05a7f1810767e4a08416eff9e85ac9ff6e56bee6"
+  },
+  "runtime": [
+    "v24.22.3",
+    "linux",
+    "x64"
+  ],
+  "site": {
+    "id": "civ:surface-v1:-1992588763:-3:-1",
+    "classification": "village",
+    "biome": "desert",
+    "center": [
+      -1860,
+      9,
+      -363
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 9,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      256,
+      257,
+      258,
+      260,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "scope": {
+    "site": "civ:surface-v1:-1992588763:-3:-1",
+    "seed": -1992588763,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "beforeSha256": "3489d60bda7b1be87a8e65084541fb7c33e206d0b1109f33a1e8a87e5d791daa",
+  "road": {
+    "archive": "windward/stages.json.gz",
+    "archiveSha256": "718499338ec1e0a96f071850f82a8940433b25e32c0d897b83336b3823422415",
+    "expectedPlacementSha256": "880dca0aad88c6adc9a2585e40c7983d9360c0dcc3aa59d44268962b49feaf85",
+    "expectedPavingSha256": "40d22a98d156da037f200cf9993cb269e3f6e52b582d530c60f0e07fca256c2b",
+    "site": {
+      "id": "civ:surface-v1:-1992588763:-3:-1",
+      "seed": -1992588763,
+      "generator": "mythwrought-world-ascension-v120",
+      "classification": "village",
+      "biome": "desert",
+      "center": [
+        -1860,
+        9,
+        -363
+      ]
+    },
+    "near": [
+      -1860,
+      -377
+    ],
+    "bounds": {
+      "maxSockets": 1,
+      "maxPoses": 1,
+      "maxResolved": 1,
+      "maxColumns": 4096
+    }
+  },
+  "registrySha256": "583530f055b7488eb512713a2d1eaff2997005f6a4ba648ed419171cd0d95142",
+  "registryEntries": 229,
+  "pending": true,
+  "donor": [
+    {
+      "canonicalId": "r1:house:desert:small:001",
+      "sourceVersion": "d25447b32e16a831becee57eca5aa771af06ea8a60ade5dd6deb7613389c7cb3",
+      "origin": [
+        -1864,
+        9,
+        -371
+      ],
+      "turns": 0
+    }
+  ],
+  "donorRoad": [
+    {
+      "at": [
+        -1860,
+        8,
+        -376
+      ],
+      "prior": 257,
+      "state": {
+        "id": 71,
+        "rotation": 0
+      }
+    },
+    {
+      "at": [
+        -1860,
+        8,
+        -377
+      ],
+      "prior": 257,
+      "state": {
+        "id": 71,
+        "rotation": 0
+      }
+    }
+  ],
+  "availableBefore": 7,
+  "candidate": {
+    "canonicalId": "r1:greenhouse:desert:small:001",
+    "sourceVersion": "d7a898149e4d9228651806ff4f44332f6bd2663b185a3b7b4dd831dfe201cbb3",
+    "contractSha256": "87ee7ddc1ff53e72feddecfef5f9b6ea4a7076d58bec91017790865c67771fab",
+    "source": "frozen-builder-pending",
+    "intrinsic": {
+      "file": "kestrel-1488/native.json",
+      "sha256": "491cc3d089d7b3fa5b9a64bbfd92ad4b3375497e9d2d56cba0ef24fb71e19d63",
+      "turns": 0,
+      "mode": "--selected-hearth-services"
+    }
+  },
+  "report": {
+    "canonicalId": "r1:greenhouse:desert:small:001",
+    "sourceVersion": "d7a898149e4d9228651806ff4f44332f6bd2663b185a3b7b4dd831dfe201cbb3",
+    "sourcePath": "src/building-pool/roadmap-1b/m2i-regional-source.mjs",
+    "sourceBlob": "159bec275114ba4f5333e7df06338afca0f6130a",
+    "category": "greenhouse",
+    "biome": "desert",
+    "size": "small",
+    "eligibleClasses": [
+      "village",
+      "town"
+    ],
+    "ordinaryClasses": [
+      "village",
+      "town"
+    ],
+    "contractSha256": "87ee7ddc1ff53e72feddecfef5f9b6ea4a7076d58bec91017790865c67771fab",
+    "turns": 0,
+    "contacts": 383,
+    "dimensions": [
+      25,
+      17,
+      29
+    ],
+    "entrance": {
+      "at": [
+        10,
+        1,
+        1
+      ],
+      "facing": "north",
+      "road": true
+    },
+    "basis": "standard-intrinsic-constructor",
+    "witness": null,
+    "pack5": {
+      "canonicalId": "r1:greenhouse:desert:small:001",
+      "sourceVersion": "d7a898149e4d9228651806ff4f44332f6bd2663b185a3b7b4dd831dfe201cbb3",
+      "scope": "pack5-source-variants-only",
+      "grantsPlacementAuthority": false,
+      "state": "verified",
+      "checked": 1,
+      "issueCount": 0,
+      "issues": []
+    },
+    "fixtureSha256": "f37b39dfebe71289a632b4a3c57ef67ddda71bff82b7a49ab12e2ac1ed5b80cf",
+    "doorCount": 0,
+    "doorSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "overlaySha256": "809ba62466ed72732f70257d7a17b273697d7a8ac30b78b793e925b10ba2d630",
+    "state": "pending-source-derived",
+    "freshOrdinary": "requires-exact-site",
+    "requires": [
+      "prefab-receipt",
+      "site-evidence",
+      "owner-review"
+    ],
+    "candidate": {
+      "canonicalId": "r1:greenhouse:desert:small:001",
+      "sourceVersion": "d7a898149e4d9228651806ff4f44332f6bd2663b185a3b7b4dd831dfe201cbb3",
+      "contractSha256": "87ee7ddc1ff53e72feddecfef5f9b6ea4a7076d58bec91017790865c67771fab",
+      "source": "frozen-builder-pending"
+    },
+    "milliseconds": 523,
+    "grantsPlacementAuthority": false,
+    "admitted": false
+  },
+  "fixture": {
+    "at": [
+      18,
+      1,
+      5
+    ],
+    "role": "furnishing",
+    "asset": "pack5:080",
+    "orientation": "north",
+    "occupancy": {
+      "kind": "unresolved",
+      "bounds": null,
+      "reason": "pack5:080 requires physical source AABB, orientation, transparent collision and supporting-mount acceptance"
+    },
+    "purpose": "desert-hardened-material-sample",
+    "physicalGeometryApproved": false,
+    "creatorApproval": false,
+    "variant": "hearth-running-bond"
+  },
+  "outside": [
+    {
+      "from": "outside",
+      "to": "crosswise-public-desert-chamber",
+      "at": [
+        10,
+        1,
+        1
+      ],
+      "passable": true,
+      "opening": "two-high-authored-opening"
+    }
+  ],
+  "reuse": {
+    "schema": "mythwrought.prefab-intrinsic-reuse.v1",
+    "decision": "reuse",
+    "canonicalId": "r1:greenhouse:desert:small:001",
+    "sourceVersion": "d7a898149e4d9228651806ff4f44332f6bd2663b185a3b7b4dd831dfe201cbb3",
+    "reportSha256": "491cc3d089d7b3fa5b9a64bbfd92ad4b3375497e9d2d56cba0ef24fb71e19d63",
+    "reasons": [],
+    "closureUnchanged": true,
+    "intrinsic": {
+      "nativeSnapshot": "2b88025f3ef98953517bd64fec6fc559da9287bd5d7f1e6e2a74bb0801fda3c4",
+      "placementContractSha256": "87ee7ddc1ff53e72feddecfef5f9b6ea4a7076d58bec91017790865c67771fab",
+      "turns": 0,
+      "closureDigest": "ab1a7fb94599bb6fbd9a6dc1664fe68adf176442e707cbde4a5e3d1751ec91ba",
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b"
+    },
+    "avoided": {
+      "qualifierRuns": 1
+    },
+    "work": {
+      "closureFilesRehashed": 519,
+      "harnessFilesRehashed": 649,
+      "milliseconds": 312.32
+    },
+    "note": "Evidence reuse only: a reuse decision means the intrinsic qualifier need not run again for this exact input. It is not an approval, receipt or pin, and site, Save and recovery proof always stays per site."
+  }
+}

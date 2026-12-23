@@ -1,0 +1,384 @@
+{
+  "release": "20261214-original-cinnabar-forest-clearing-rc1",
+  "checked": [
+    {
+      "id": "r1:inn:enchanted-forest:medium:004",
+      "version": "b38292beb3d55bafb111183d7d5b674712a929fe0240e47b4831b35298ae56a9",
+      "settlements": [
+        "town",
+        "village"
+      ],
+      "dimensions": [
+        40,
+        12,
+        35
+      ]
+    },
+    {
+      "id": "r1:inn:snow:medium:005",
+      "version": "60ef35e33cf331d215c8ee2c5861456495274f5b55f17ef89ac67535e91e0c20",
+      "settlements": [
+        "town",
+        "village"
+      ],
+      "dimensions": [
+        39,
+        12,
+        33
+      ]
+    },
+    {
+      "id": "r2:market-square:desert:medium:04",
+      "version": "24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38",
+      "settlements": [
+        "town"
+      ],
+      "dimensions": [
+        38,
+        13,
+        34
+      ]
+    }
+  ],
+  "offline": true,
+  "qualifiedVersions": 119,
+  "versionCount": 3030,
+  "villageBiomes": [
+    "desert",
+    "snow",
+    "temperate",
+    "mountain",
+    "enchanted-forest"
+  ],
+  "fetched": [
+    "/assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+    "/assets/civilization/ordinary-desert-production/catalog.json.gz",
+    "/assets/civilization/ordinary-desert-production/services/b38292beb3d55bafb111183d7d5b674712a929fe0240e47b4831b35298ae56a9.json.gz",
+    "/assets/civilization/ordinary-desert-production/services/60ef35e33cf331d215c8ee2c5861456495274f5b55f17ef89ac67535e91e0c20.json.gz",
+    "/assets/civilization/negative1247-v55-eastern-desert-town/24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38.json.gz"
+  ],
+  "matrix": [
+    {
+      "biome": "temperate",
+      "classification": "town",
+      "originalSizes": [
+        12,
+        16
+      ],
+      "minimumResidents": 16,
+      "qualifiedVersions": 21,
+      "uniqueBuildingCapacity": 21,
+      "missingRoles": [
+        "market",
+        "craft",
+        "specialized-trade"
+      ],
+      "byCount": [
+        {
+          "count": 12,
+          "possibleBeds": 24,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 13,
+          "possibleBeds": 27,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 14,
+          "possibleBeds": 29,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 15,
+          "possibleBeds": 31,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 16,
+          "possibleBeds": 33,
+          "state": "insufficient-settlement-functions"
+        }
+      ]
+    },
+    {
+      "biome": "desert",
+      "classification": "town",
+      "originalSizes": [
+        12,
+        16
+      ],
+      "minimumResidents": 16,
+      "qualifiedVersions": 14,
+      "uniqueBuildingCapacity": 14,
+      "missingRoles": [
+        "craft"
+      ],
+      "byCount": [
+        {
+          "count": 12,
+          "possibleBeds": 22,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 13,
+          "possibleBeds": 24,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 14,
+          "possibleBeds": 26,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 15,
+          "possibleBeds": 27,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 16,
+          "possibleBeds": 27,
+          "state": "insufficient-settlement-functions"
+        }
+      ]
+    },
+    {
+      "biome": "snow",
+      "classification": "town",
+      "originalSizes": [
+        12,
+        16
+      ],
+      "minimumResidents": 16,
+      "qualifiedVersions": 24,
+      "uniqueBuildingCapacity": 24,
+      "missingRoles": [
+        "market",
+        "craft",
+        "specialized-trade"
+      ],
+      "byCount": [
+        {
+          "count": 12,
+          "possibleBeds": 24,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 13,
+          "possibleBeds": 27,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 14,
+          "possibleBeds": 29,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 15,
+          "possibleBeds": 31,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 16,
+          "possibleBeds": 33,
+          "state": "insufficient-settlement-functions"
+        }
+      ]
+    },
+    {
+      "biome": "enchanted-forest",
+      "classification": "town",
+      "originalSizes": [
+        12,
+        16
+      ],
+      "minimumResidents": 16,
+      "qualifiedVersions": 19,
+      "uniqueBuildingCapacity": 18,
+      "missingRoles": [
+        "market",
+        "craft",
+        "specialized-trade"
+      ],
+      "byCount": [
+        {
+          "count": 12,
+          "possibleBeds": 23,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 13,
+          "possibleBeds": 25,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 14,
+          "possibleBeds": 27,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 15,
+          "possibleBeds": 29,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 16,
+          "possibleBeds": 31,
+          "state": "insufficient-settlement-functions"
+        }
+      ]
+    },
+    {
+      "biome": "mountain",
+      "classification": "town",
+      "originalSizes": [
+        12,
+        16
+      ],
+      "minimumResidents": 16,
+      "qualifiedVersions": 21,
+      "uniqueBuildingCapacity": 20,
+      "missingRoles": [
+        "market",
+        "craft",
+        "specialized-trade"
+      ],
+      "byCount": [
+        {
+          "count": 12,
+          "possibleBeds": 23,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 13,
+          "possibleBeds": 25,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 14,
+          "possibleBeds": 27,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 15,
+          "possibleBeds": 29,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 16,
+          "possibleBeds": 31,
+          "state": "insufficient-settlement-functions"
+        }
+      ]
+    }
+  ],
+  "services": [
+    {
+      "canonicalId": "r1:inn:desert:small:003",
+      "sourceVersion": "11266ba0d7921545e0c7caf0a5ed0b17307784a3ae0ad364fb604d0ef85a8152",
+      "biome": "desert",
+      "settlements": [
+        "town",
+        "village"
+      ],
+      "turns": [
+        0
+      ]
+    },
+    {
+      "canonicalId": "r1:inn:enchanted-forest:medium:004",
+      "sourceVersion": "b38292beb3d55bafb111183d7d5b674712a929fe0240e47b4831b35298ae56a9",
+      "biome": "enchanted-forest",
+      "settlements": [
+        "town",
+        "village"
+      ],
+      "turns": [
+        2
+      ]
+    },
+    {
+      "canonicalId": "r1:inn:enchanted-forest:small:005",
+      "sourceVersion": "6e44cebb0a4d36b71cc53f133d5ad61e91fd12f1a5e844ea1b7afa76d8f586b1",
+      "biome": "enchanted-forest",
+      "settlements": [
+        "town",
+        "village"
+      ],
+      "turns": [
+        1
+      ]
+    },
+    {
+      "canonicalId": "r1:inn:mountain:medium:002",
+      "sourceVersion": "6dfcb66343b248ae12408dd2af80d329aa80671d61b5556c07dda55a0291effc",
+      "biome": "mountain",
+      "settlements": [
+        "town",
+        "village"
+      ],
+      "turns": [
+        2
+      ]
+    },
+    {
+      "canonicalId": "r1:inn:mountain:medium:004",
+      "sourceVersion": "e299063dcd707ab88eca6b2bf3ef4ff46dd029b450707ca2405b05eb63001c6d",
+      "biome": "mountain",
+      "settlements": [
+        "town",
+        "village"
+      ],
+      "turns": [
+        0
+      ]
+    },
+    {
+      "canonicalId": "r1:inn:snow:medium:005",
+      "sourceVersion": "60ef35e33cf331d215c8ee2c5861456495274f5b55f17ef89ac67535e91e0c20",
+      "biome": "snow",
+      "settlements": [
+        "town",
+        "village"
+      ],
+      "turns": [
+        0
+      ]
+    },
+    {
+      "canonicalId": "r1:inn:temperate:medium:004",
+      "sourceVersion": "1e3cabfffc651b3b86f1135cba03e8f6555780b1e07c27483589348ed6eca1d8",
+      "biome": "temperate",
+      "settlements": [
+        "town",
+        "village"
+      ],
+      "turns": [
+        0
+      ]
+    },
+    {
+      "canonicalId": "r2:butcher:desert:small:01",
+      "sourceVersion": "dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b",
+      "biome": "desert",
+      "settlements": [
+        "town",
+        "village"
+      ],
+      "turns": [
+        1
+      ]
+    },
+    {
+      "canonicalId": "r2:market-square:desert:medium:04",
+      "sourceVersion": "24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38",
+      "biome": "desert",
+      "settlements": [
+        "town"
+      ],
+      "turns": [
+        2
+      ]
+    }
+  ]
+}

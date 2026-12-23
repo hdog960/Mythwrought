@@ -1,0 +1,100 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v78",
+  "scopedStances": true,
+  "harvests": [
+    {
+      "cell": [
+        286,
+        166,
+        499
+      ],
+      "pose": [
+        285.5,
+        165,
+        499.5
+      ],
+      "progress": {
+        "stage": 0,
+        "status": "active"
+      }
+    },
+    {
+      "cell": [
+        287,
+        166,
+        501
+      ],
+      "pose": [
+        287.5,
+        166,
+        500.5
+      ],
+      "progress": {
+        "stage": 0,
+        "status": "active"
+      }
+    },
+    {
+      "cell": [
+        277,
+        167,
+        517
+      ],
+      "pose": [
+        278.5,
+        166,
+        517.5
+      ],
+      "progress": {
+        "stage": 1,
+        "status": "active"
+      }
+    }
+  ],
+  "exactEvents": {
+    "revision": 4,
+    "events": [
+      {
+        "revision": 1,
+        "claim": "gleamstep-rush:286:166:499:1",
+        "kind": "gathering-harvested",
+        "sourceRef": "harvest:foraging:gleamstep-rush"
+      },
+      {
+        "revision": 2,
+        "claim": "gleamstep-rush:287:166:501:1",
+        "kind": "gathering-harvested",
+        "sourceRef": "harvest:foraging:gleamstep-rush"
+      },
+      {
+        "revision": 3,
+        "claim": "gleamstep-rush:277:167:517:1",
+        "kind": "gathering-harvested",
+        "sourceRef": "harvest:foraging:gleamstep-rush"
+      },
+      {
+        "revision": 4,
+        "claim": "craft:10c3e862-6ee3-4061-a377-1b80c093fa35",
+        "kind": "artifice-crafted",
+        "sourceRef": "artifice:recipe:cordage"
+      }
+    ]
+  },
+  "first": {
+    "completionClaim": "discovery:quest:frontier-survey-crew-cordage:complete",
+    "stage": 1,
+    "status": "completed"
+  },
+  "at": 40000,
+  "activeRevision": 21,
+  "recovered": {
+    "revision": 23,
+    "current": null,
+    "historical": {
+      "completionClaim": "discovery:quest:frontier-survey-crew-cordage:complete",
+      "stage": 1,
+      "status": "completed"
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v114-whiteglass-loom-encounters",
+  "layout": "whiteglass-loom",
+  "fought": [
+    {
+      "id": "frontier-whiteglass-loom-shuttle",
+      "warning": {
+        "id": "veilreach:celestial-frontier-whiteglass-loom-v1:27206/encounter:frontier-whiteglass-loom-shuttle:boss",
+        "encounter": "frontier-whiteglass-loom-shuttle",
+        "health": 38,
+        "state": "idle",
+        "ability": "silk-field",
+        "mode": "warning",
+        "cells": 9,
+        "lastStrike": null
+      },
+      "walk": {
+        "x": 550.5,
+        "z": 518.4194933456147,
+        "feet": 146.001601743,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "strike": {
+        "ability": "silk-field",
+        "hit": false,
+        "cells": 9,
+        "body": [
+          550.5,
+          146.001601743,
+          518.4950294586866
+        ]
+      },
+      "attacks": [
+        30,
+        22,
+        14,
+        6,
+        0
+      ],
+      "receipt": {
+        "revision": 1,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "frontier-encounter-defeated",
+          "sourceRevision": "celestial-frontier-whiteglass-loom-v1",
+          "attemptId": "frontier-whiteglass-loom-shuttle",
+          "expectedRevision": 0,
+          "evidence": "{\"encounter\":\"frontier-whiteglass-loom-shuttle\",\"actorId\":\"veilreach:celestial-frontier-whiteglass-loom-v1:27206/encounter:frontier-whiteglass-loom-shuttle:boss\",\"point\":[552,146,516],\"artifact\":\"veilreach:artifact:loom-shuttle-core\",\"sourceVersion\":\"celestial-frontier-whiteglass-loom-v1\"}"
+        },
+        "claim": "frontier-whiteglass-loom-shuttle",
+        "outcome": "{\"encounter\":\"frontier-whiteglass-loom-shuttle\",\"actorId\":\"veilreach:celestial-frontier-whiteglass-loom-v1:27206/encounter:frontier-whiteglass-loom-shuttle:boss\",\"point\":[552,146,516],\"artifact\":\"veilreach:artifact:loom-shuttle-core\",\"sourceVersion\":\"celestial-frontier-whiteglass-loom-v1\"}"
+      }
+    },
+    {
+      "id": "frontier-hollowstone-cracked-gate",
+      "warning": {
+        "id": "veilreach:celestial-frontier-whiteglass-loom-v1:27206/encounter:frontier-hollowstone-cracked-gate:boss",
+        "encounter": "frontier-hollowstone-cracked-gate",
+        "health": 38,
+        "state": "idle",
+        "ability": "heavy-sweep",
+        "mode": "warning",
+        "cells": 12,
+        "lastStrike": null
+      },
+      "walk": {
+        "x": 494.5,
+        "z": 467.417717624045,
+        "feet": 157.99999007565287,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "strike": {
+        "ability": "heavy-sweep",
+        "hit": false,
+        "cells": 12,
+        "body": [
+          494.5,
+          157.99999007565287,
+          467.42290108108585
+        ]
+      },
+      "attacks": [
+        30,
+        22,
+        14,
+        6,
+        0
+      ],
+      "receipt": {
+        "revision": 2,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "frontier-encounter-defeated",
+          "sourceRevision": "celestial-frontier-whiteglass-loom-v1",
+          "attemptId": "frontier-hollowstone-cracked-gate",
+          "expectedRevision": 1,
+          "evidence": "{\"encounter\":\"frontier-hollowstone-cracked-gate\",\"actorId\":\"veilreach:celestial-frontier-whiteglass-loom-v1:27206/encounter:frontier-hollowstone-cracked-gate:boss\",\"point\":[496,158,465],\"artifact\":\"veilreach:artifact:cracked-gate-hinge\",\"sourceVersion\":\"celestial-frontier-whiteglass-loom-v1\"}"
+        },
+        "claim": "frontier-hollowstone-cracked-gate",
+        "outcome": "{\"encounter\":\"frontier-hollowstone-cracked-gate\",\"actorId\":\"veilreach:celestial-frontier-whiteglass-loom-v1:27206/encounter:frontier-hollowstone-cracked-gate:boss\",\"point\":[496,158,465],\"artifact\":\"veilreach:artifact:cracked-gate-hinge\",\"sourceVersion\":\"celestial-frontier-whiteglass-loom-v1\"}"
+      }
+    }
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-arenas-rc3",
+  "pass": true,
+  "noRespawn": true,
+  "award": null,
+  "exactOfflineRecovery": true,
+  "digest": [
+    "c737ef564123179c6704785cec3074606bc7781e78f91dd3e6277344d1f07660"
+  ]
+}

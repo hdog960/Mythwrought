@@ -346,6 +346,10 @@ test('natural island meshes are deferred on the ground and bounded in flight',()
   const {x,z,y}=createSkylands(seed).region(0,0)[0];
   const ground=[{cx:Math.floor(x/16),cz:Math.floor(z/16),section:0}];
   assert.deepEqual(planHeightStream(world,{x:x+.5,z:z+.5,feet:9},ground),ground);
+  const ascent=planHeightStream(world,{x:x+.5,z:z+.5,feet:32},ground);
+  const topSection=runtimeSectionForY(y);
+  assert.ok(world.upperNaturalOccupied(runtimeMeshKey(ground[0].cx,ground[0].cz,topSection)));
+  assert.ok(!ascent.some(c=>c.section===topSection), 'A tall island must stay out of the early ascent window');
   const high=planHeightStream(world,{x:x+.5,z:z+.5,feet:y+10},ground);
   assert.ok(high.length<=25);
   assert.ok(high.filter(c=>c.occupied).length<=8);
@@ -398,6 +402,28 @@ test('flight retirement keeps required owners and prefers owners with published 
     'the currently protected body and lookahead retain absolute priority');
   assert.deepEqual([...chunks],before,'the retirement plan leaves visible owners untouched during staging');
   assert.throws(()=>planVeilreachRetirement(chunks,new Set(keys),player,incoming,()=>true),/residency budgets/);
+});
+
+test('temporal remeshing replaces the same physical slot at the upper and total residency limits',()=>{
+  const player={x:575.5,feet:152,z:521.5},section=runtimeSectionForY(player.feet);
+  const chunks=new Map();
+  for(let x=31;x<39;x++){
+    const key=runtimeMeshKey(x,32,section);
+    chunks.set(key,{x,z:32,section,count:24576,waterCount:0});
+  }
+  for(let x=22;x<39;x++){
+    const key=runtimeMeshKey(x,32,0);
+    chunks.set(key,{x,z:32,section:0,count:30,waterCount:0});
+  }
+  const wanted=new Set(chunks.keys()), before=[...chunks];
+  assert.equal(chunks.size,25);
+  assert.deepEqual(planVeilreachRetirement(chunks,wanted,player,
+    {key:runtimeMeshKey(36,32,section),section,bytes:884736}),[]);
+  assert.deepEqual(planVeilreachRetirement(chunks,wanted,player,
+    {key:runtimeMeshKey(36,32,0),section:0,bytes:1080}),[]);
+  assert.throws(()=>planVeilreachRetirement(chunks,wanted,player,
+    {key:runtimeMeshKey(39,32,section),section,bytes:1080}),/residency budgets/);
+  assert.deepEqual([...chunks],before);
 });
 
 test('natural trunks and foliage remove transactionally without overwriting player edits',()=>{

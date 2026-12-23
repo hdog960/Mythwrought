@@ -1,0 +1,5 @@
+# Stock compact landscape menu
+
+The v1239 full Chromium check failed at 667 × 375 because the collapsed menu extended beyond the scrollport. The same original v1241 game reproduced overflow at 667 × 375 and 568 × 320 in a separate Windows Chromium check. Moving the existing world-mode selector next to the seed field under 390 CSS pixels removed the overflow while retaining their labels, keyboard controls and stock navigation. [Original GitHub workflow](https://github.com/hdog960/Mythwrought/actions/runs/49410677467/job/152084777458) · [Local paired diagnostic](v1241-stock-and-css-ab.json)
+
+The exact v1242 loopback package then repeated the four stock viewport checks without injecting CSS. At 667 × 375 all visible action buttons and the world-mode selector remained at least 44 CSS pixels tall. The reduced landscape layout fit without scrolling at 667 × 375 and 568 × 320. The existing 956 × 440 and 932 × 430 dimensions matched the reference. Advanced stayed collapsed and Chromium emitted no page errors. [Exact execution](exact-v1242.json) · [667 × 375](v1242-667.png) · [568 × 320](v1242-568.png)

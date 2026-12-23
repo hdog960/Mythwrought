@@ -1,0 +1,182 @@
+{
+  "release": "20261210-civ-sunshale-rc1",
+  "chromium": {
+    "browser": "156.0.8078.79",
+    "scope": {
+      "site": "civ:surface-v1:19:3:4",
+      "seed": 19,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "placementSha256": "3d1f4147614c69367ef32e1475802a52f5c443a0d618098cf15b4d4f9383bf5e",
+    "pavedStageSha256": "11a2db8665a0ead09c36ee925ddcc04bc3ce321e5a0217364152ffb8ba5647eb",
+    "runs": {
+      "initialFallback": {
+        "seed": 19,
+        "generator": "mythwrought-world-ascension-v45",
+        "digest": "04eca6d56ee7d8c7bfd645927c994566a18370824b0c28ae3a5a9b97535d81c6",
+        "receipts": [
+          1,
+          2
+        ],
+        "buildings": 12,
+        "witnessRetired": true,
+        "reservedBeforeSelection": true,
+        "coldReopenExact": true,
+        "priorSeedPreserved": true
+      }
+    },
+    "attendant": {
+      "marker": {
+        "id": "sunshale-court-19-3-4",
+        "kind": "institution",
+        "x": 2630.5,
+        "y": 11,
+        "z": 3455.5,
+        "label": "Sunshale Court of the Five Lamps"
+      },
+      "activeStaff": {
+        "staff": {
+          "id": "citizen:sunshale:19:3:4:attendant",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "attend-lamp-court",
+          "restored": false,
+          "actor": {
+            "id": "mob-j-1",
+            "position": [
+              2630.3843037546494,
+              11,
+              3455.5000805052014
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "glError": 0,
+        "contextLost": false
+      },
+      "restored": {
+        "staff": {
+          "id": "citizen:sunshale:19:3:4:attendant",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "attend-lamp-court",
+          "restored": true,
+          "actor": {
+            "id": "mob-j-3",
+            "position": [
+              2630.3843037546494,
+              11,
+              3455.5000805052014
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "glError": 0,
+        "contextLost": false
+      },
+      "sameColdRegistration": true,
+      "exactColdServingPosition": true
+    }
+  },
+  "webkit": {
+    "browser": "26.5",
+    "scope": {
+      "site": "civ:surface-v1:19:3:4",
+      "seed": 19,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "placementSha256": "3d1f4147614c69367ef32e1475802a52f5c443a0d618098cf15b4d4f9383bf5e",
+    "pavedStageSha256": "11a2db8665a0ead09c36ee925ddcc04bc3ce321e5a0217364152ffb8ba5647eb",
+    "runs": {
+      "installedOffline": {
+        "seed": 19,
+        "generator": "mythwrought-world-ascension-v45",
+        "digest": "04eca6d56ee7d8c7bfd645927c994566a18370824b0c28ae3a5a9b97535d81c6",
+        "receipts": [
+          1,
+          2
+        ],
+        "buildings": 12,
+        "witnessRetired": true,
+        "coldReopenExact": true,
+        "priorSeedPreserved": true
+      }
+    },
+    "attendant": {
+      "marker": {
+        "id": "sunshale-court-19-3-4",
+        "kind": "institution",
+        "x": 2630.5,
+        "y": 11,
+        "z": 3455.5,
+        "label": "Sunshale Court of the Five Lamps"
+      },
+      "activeStaff": {
+        "staff": {
+          "id": "citizen:sunshale:19:3:4:attendant",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "attend-lamp-court",
+          "restored": false,
+          "actor": {
+            "id": "mob-j-1",
+            "position": [
+              2630.3843037546494,
+              11,
+              3455.5000805052014
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "glError": 0,
+        "contextLost": false
+      },
+      "restored": {
+        "staff": {
+          "id": "citizen:sunshale:19:3:4:attendant",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "attend-lamp-court",
+          "restored": true,
+          "actor": {
+            "id": "mob-j-3",
+            "position": [
+              2630.3843037546494,
+              11,
+              3455.5000805052014
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "glError": 0,
+        "contextLost": false
+      },
+      "sameColdRegistration": true,
+      "exactColdServingPosition": true
+    }
+  },
+  "historical": {
+    "browser": "156.0.8078.79",
+    "scope": {
+      "site": "civ:surface-v1:19:3:4",
+      "seed": 19,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "placementSha256": "3d1f4147614c69367ef32e1475802a52f5c443a0d618098cf15b4d4f9383bf5e",
+    "pavedStageSha256": "11a2db8665a0ead09c36ee925ddcc04bc3ce321e5a0217364152ffb8ba5647eb",
+    "runs": {
+      "historical": {
+        "seed": 19,
+        "generator": "mythwrought-world-ascension-v45",
+        "existingSaveExact": true,
+        "playerEditPreserved": true,
+        "cityReceiptsCreated": 0,
+        "attendantAbsent": true
+      }
+    }
+  }
+}

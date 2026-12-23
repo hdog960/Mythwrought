@@ -1,0 +1,136 @@
+{
+  "kind": "one unopened ordinary site metadata offer; no placement authority",
+  "canonical": "d71cc8c833d6768296758f64c9b30f717b1470d5",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "site": {
+    "id": "civ:surface-v1:-1247:2:3",
+    "biome": "desert",
+    "classification": "town"
+  },
+  "scope": {
+    "site": "civ:surface-v1:-1247:2:3",
+    "seed": -1247,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "artifactState": "pending-canonical-review",
+  "priorHistoricalDecisionSha": "97433d046ecfe039e9e9bc9466e1075c7caedc74174ce05c7f68c1eab024826f",
+  "invocation": "node ochrelamp-candidate-dry-offer-1406.mjs",
+  "initialOfferCall": "openSettlementCatalogOffer({requireFunctionalComposition:true,preserveBuildingCount:true,residentCapacity:stock.residentCapacity,populationBeforeInfill:false}); candidates(0,[],16)",
+  "untouchedBaselineRawFiles": {
+    "catalog.json.gz": "54c784f703b4414b7bbe9d6685259fecdae6ec07ce6f413ef5c0c12c7e1d3877",
+    "catalog-pins.mjs": "e4c195862c36c4536774607ffefbb692f3d97f97634e2f6ad48494f88ff1c218",
+    "production-approvals.json.gz": "986b1012444479f31bb1cb655ed4a30c262d77b5332dbf2a37b510f081ad6f4b"
+  },
+  "orderedLockedProductionApprovalRowsSha": "c962c3ebd4460aa4dd8abc41fabe9bac0cdc3e1f573e1dbd189203fb5f11a633",
+  "unchangedLockedApprovalRows": 218,
+  "localCandidateCount": 1,
+  "localReaderCount": 219,
+  "canonicalReaderCount": 218,
+  "manifest": {
+    "catalog.json.gz": "066f1bc463a2a18036e529313e44be84b4d78143fb12010d9dd819c552afa65d",
+    "catalog-pins.mjs": "8f0a6716e079d29cdac8750b15c8ead11f9ad0d3467ca0a0aa8987ccf93c0a2f",
+    "production-approvals.json.gz": "ee1e57df34fd8e6546be621cd2f46b4687be31189f165c983addda1a9de04403",
+    "services/d7bb48c36fb0d6ddcd626468380217b9741044378cda9f87a2831b3257ba1cc4.json.gz": "d07d884f979b242204f19ca6396f412ec5ac54bd934de7292941f28b81f9faeb",
+    "decision.json": "eddfc919cbe263da6b4df31e037d401876b2e09c0e4cdc92423ea91a0e88ac06"
+  },
+  "sourceSha256": "d7bb48c36fb0d6ddcd626468380217b9741044378cda9f87a2831b3257ba1cc4",
+  "placementContractSha256": "b127dbc989e11fafbb6f02ce5d34a3edc244634889ba7402031cd3f222a6cd12",
+  "writeResult": {
+    "candidateVersions": 1,
+    "geometryReads": 1,
+    "decisionSha256": "eddfc919cbe263da6b4df31e037d401876b2e09c0e4cdc92423ea91a0e88ac06"
+  },
+  "sourceBehaviorUnchanged": true,
+  "candidateExplicitlyInScratchTownQuery": true,
+  "candidateAdmittedByOfferEligibility": true,
+  "ordinarySelectedCount": 16,
+  "missingStockFunctions": [],
+  "initialSlots": [
+    {
+      "id": "r1:house:desert:medium:018",
+      "size": "medium",
+      "category": "house"
+    },
+    {
+      "id": "r1:house:desert:medium:019",
+      "size": "medium",
+      "category": "house"
+    },
+    {
+      "id": "r1:house:desert:medium:002",
+      "size": "medium",
+      "category": "house"
+    },
+    {
+      "id": "r1:house:desert:medium:010",
+      "size": "medium",
+      "category": "house"
+    },
+    {
+      "id": "r1:house:desert:medium:011",
+      "size": "medium",
+      "category": "house"
+    },
+    {
+      "id": "r1:house:desert:medium:014",
+      "size": "medium",
+      "category": "house"
+    },
+    {
+      "id": "r1:house:desert:medium:015",
+      "size": "medium",
+      "category": "house"
+    },
+    {
+      "id": "r1:house:desert:small:002",
+      "size": "small",
+      "category": "house"
+    },
+    {
+      "id": "r1:house:desert:small:011",
+      "size": "small",
+      "category": "house"
+    },
+    {
+      "id": "r1:house:desert:small:012",
+      "size": "small",
+      "category": "house"
+    },
+    {
+      "id": "r1:house:desert:small:015",
+      "size": "small",
+      "category": "house"
+    },
+    {
+      "id": "r1:house:desert:small:016",
+      "size": "small",
+      "category": "house"
+    },
+    {
+      "id": "r1:house:desert:small:020",
+      "size": "small",
+      "category": "house"
+    },
+    {
+      "id": "r1:house:desert:small:001",
+      "size": "small",
+      "category": "house"
+    },
+    {
+      "id": "r1:house:desert:large:014",
+      "size": "large",
+      "category": "house"
+    },
+    {
+      "id": "r1:house:desert:large:017",
+      "size": "large",
+      "category": "house"
+    }
+  ],
+  "candidateInInitialOffer": false,
+  "actualOrdinarySelectionObserved": false,
+  "optionalOfferObserved": false,
+  "optionalCheckStopped": "no authenticated preselected functional-and-bed progression under exact current catalog; no guessed or forced roster",
+  "elapsedMs": 1437
+}

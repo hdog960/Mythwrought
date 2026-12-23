@@ -1,0 +1,185 @@
+{
+  "release": "20261211-civ-profiled-cold-read-rc1",
+  "runtimeCommit": "114e41c0cc174a44d5dee78f2c13e7265a14cc2a",
+  "desktopRecorderNavigation": {
+    "kind": "MYTHWROUGHT_ACTUAL_ORIGINAL_GAME_REC",
+    "sourceHead": "b54ba2e93e8de39e1b49bb2b426cedab79a9fdc0",
+    "browser": "156.0.8078.79",
+    "captureSeconds": 30,
+    "requestedFramesPerSecond": 24,
+    "byteLimit": 25165824,
+    "recorderSha256": "43236373ec509133238c0f36a417f8cf018da77de5ee26a30030aaf9a3a7e891",
+    "physicalIphone": false,
+    "productionDeployed": false,
+    "canonicalSchema1SavePreserved": true,
+    "clips": [
+      {
+        "label": "after-pagehide",
+        "filename": "real-original-game-after-pagehide-second.mp4",
+        "mime": "video/mp4",
+        "sha256": "2fd993094371f599b9d3f880d79e6b1b384ff1b93bee198b6b0fb19a4a993bef",
+        "bytes": 131115,
+        "duration": 4.164833,
+        "codec": "h264",
+        "dimensions": [
+          596,
+          368
+        ],
+        "frames": 22,
+        "averageFramesPerSecond": 5.282324645429961,
+        "encodedRate": "150000/24989",
+        "distinctFrameSamples": 22,
+        "ffmpegDecoded": true
+      }
+    ],
+    "errors": [],
+    "status": "ACTUAL_PAGE_NAVIGATION_DISCARDED_PARTIAL_CAPTURE_AND_NEW_CLIP_DECODED",
+    "installedOffline": true,
+    "release": "20261211-civ-profiled-cold-read-rc1",
+    "interrupted": {
+      "persisted": false,
+      "visibleState": "visible",
+      "feedback": "Recording stopped when the page closed. Partial video discarded; world saves unchanged. Use iPhone Control Center Screen Recording if this browser cannot capture the game canvas.",
+      "panelVisible": true,
+      "saveHref": null,
+      "saveHidden": true,
+      "previewSource": null
+    },
+    "pagehideDiscardedPartialClip": true,
+    "reopenedOffline": true,
+    "postNavigationCaptureInputIntervalMs": 4753.5
+  },
+  "installedOriginalForgottenPassages": {
+    "chromium": "156.0.8078.79",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v43",
+    "offlineAssets": 916,
+    "source": {
+      "id": "fd:v1:180:-1:0",
+      "graph": "fd1:ea34827bc9b99ae0",
+      "entrance": [
+        445,
+        -121,
+        124
+      ],
+      "hub": [
+        475,
+        -121,
+        124
+      ],
+      "socket": [
+        434,
+        -121,
+        124
+      ],
+      "theme": "sunken-treasury",
+      "architecture": 6,
+      "closedGates": 18
+    },
+    "unchangedAfterOfflineReentry": true,
+    "unchangedWorld": true,
+    "replay": "node tests/world-ascension-sands-offline-browser.mjs --alpha-preview-passages-repeat",
+    "firstAttempt": {
+      "quest": {
+        "version": 1,
+        "questId": "discovery:quest:forgotten-passages",
+        "definitionVersion": 1,
+        "scope": {
+          "worldId": "world:180",
+          "profileId": "mythwrought-world-ascension-v43",
+          "generation": "fd-v41-relocated-candidate-r2",
+          "actorId": "player:forgotten-depths"
+        },
+        "attempt": 1,
+        "status": "completed",
+        "stage": 0,
+        "counts": {
+          "discovery:objective:forgotten-passages": 5
+        },
+        "lastRevision": 7,
+        "seen": [
+          "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.1",
+          "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.12",
+          "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.20",
+          "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.2",
+          "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.3"
+        ],
+        "completionClaim": "discovery:quest:forgotten-passages:complete"
+      },
+      "completion": {
+        "revision": 8,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "adventure:quest:complete",
+          "sourceRevision": "fd1:ea34827bc9b99ae0",
+          "attemptId": "discovery:quest:forgotten-passages:complete",
+          "evidence": "{\"questId\":\"discovery:quest:forgotten-passages\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v43\",\"generation\":\"fd-v41-relocated-candidate-r2\",\"actorId\":\"player:forgotten-depths\"},\"objectiveCounts\":{\"discovery:objective:forgotten-passages\":5}}",
+          "expectedRevision": 7
+        },
+        "claim": "discovery:quest:forgotten-passages:complete",
+        "outcome": "{\"kind\":\"adventure-quest-complete\",\"questId\":\"discovery:quest:forgotten-passages\",\"attempt\":1,\"observedRooms\":[\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.1\",\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.12\",\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.20\",\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.2\",\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.3\"],\"lastObjectiveRevision\":7}"
+      },
+      "revision": 8,
+      "originalNewRooms": [
+        "r0.1",
+        "r0.12",
+        "r0.20",
+        "r0.2",
+        "r0.3"
+      ]
+    },
+    "secondAttempt": {
+      "quest": {
+        "version": 1,
+        "questId": "discovery:quest:forgotten-passages",
+        "definitionVersion": 1,
+        "scope": {
+          "worldId": "world:180",
+          "profileId": "mythwrought-world-ascension-v43",
+          "generation": "fd-v41-relocated-candidate-r2",
+          "actorId": "player:forgotten-depths"
+        },
+        "attempt": 2,
+        "status": "completed",
+        "stage": 0,
+        "counts": {
+          "discovery:objective:forgotten-passages": 5
+        },
+        "lastRevision": 14,
+        "seen": [
+          "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.4",
+          "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.6",
+          "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.5",
+          "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.18",
+          "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.13"
+        ],
+        "completionClaim": "discovery:quest:forgotten-passages:2:complete"
+      },
+      "completion": {
+        "revision": 15,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "adventure:quest:complete",
+          "sourceRevision": "fd1:ea34827bc9b99ae0",
+          "attemptId": "discovery:quest:forgotten-passages:2:complete",
+          "evidence": "{\"questId\":\"discovery:quest:forgotten-passages\",\"definitionVersion\":1,\"attempt\":2,\"scope\":{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v43\",\"generation\":\"fd-v41-relocated-candidate-r2\",\"actorId\":\"player:forgotten-depths\"},\"objectiveCounts\":{\"discovery:objective:forgotten-passages\":5}}",
+          "expectedRevision": 14
+        },
+        "claim": "discovery:quest:forgotten-passages:2:complete",
+        "outcome": "{\"kind\":\"adventure-quest-complete\",\"questId\":\"discovery:quest:forgotten-passages\",\"attempt\":2,\"observedRooms\":[\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.4\",\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.6\",\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.5\",\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.18\",\"fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.13\"],\"lastObjectiveRevision\":14}"
+      },
+      "revision": 15,
+      "originalNewRooms": [
+        "r0.4",
+        "r0.6",
+        "r0.5",
+        "r0.18",
+        "r0.13"
+      ],
+      "exactColdRecovery": true,
+      "priorAttemptBytesExact": true
+    }
+  },
+  "physicalIphoneQualified": false,
+  "qualifiedDurationSeconds": null
+}

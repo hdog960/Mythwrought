@@ -1,0 +1,596 @@
+{
+  "ok": true,
+  "state": "detached-ordinary-theater",
+  "metrics": {
+    "poses": 27463,
+    "columns": 6222,
+    "bearingRequests": 12456,
+    "supported": 0,
+    "scored": 0,
+    "checks": 1,
+    "waterColumns": 6645,
+    "refusals": {
+      "plot-reserved": 26365,
+      "foundation-depth": 1005,
+      "protected-outlet": 88,
+      "entrance": 2,
+      "road": 2
+    },
+    "staticClaims": {
+      "district-tree": 847,
+      "landmark": 227
+    },
+    "hardFootprintPreflight": {
+      "noRoom": false,
+      "turns": 1,
+      "poses": 9409,
+      "ms": 17
+    },
+    "footprintSpace": {
+      "afterStatic": {
+        "0": 643,
+        "1": 608,
+        "2": 643,
+        "3": 608
+      },
+      "deniedColumns": {
+        "noBearing": 0,
+        "water": 0,
+        "ownerOrBuffer": 0
+      },
+      "afterObservedColumns": {
+        "0": 643,
+        "1": 608,
+        "2": 643,
+        "3": 608
+      }
+    },
+    "maskRefusals": 26365,
+    "reservationReads": 6219,
+    "repairedBearingColumns": [
+      {
+        "at": [
+          429,
+          1941
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          429,
+          1942
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          424,
+          1943
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          429,
+          1943
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          423,
+          1944
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          424,
+          1944
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          427,
+          1946
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          427,
+          1947
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          427,
+          1948
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          427,
+          1949
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          427,
+          1950
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          426,
+          1951
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          427,
+          1951
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          426,
+          1952
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          427,
+          1952
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          426,
+          1953
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          427,
+          1953
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          425,
+          1954
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          426,
+          1954
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          427,
+          1954
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          424,
+          1955
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          425,
+          1955
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          426,
+          1955
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          427,
+          1955
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          430,
+          1941
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          430,
+          1942
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          430,
+          1943
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          431,
+          1938
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          431,
+          1939
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          431,
+          1941
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          431,
+          1942
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          431,
+          1943
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          432,
+          1938
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          432,
+          1941
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          432,
+          1942
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          432,
+          1943
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          432,
+          1944
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          433,
+          1930
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          433,
+          1931
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          433,
+          1932
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          433,
+          1933
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          433,
+          1934
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          433,
+          1935
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          433,
+          1936
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          433,
+          1937
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          360,
+          1986
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          361,
+          1988
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          361,
+          1989
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          361,
+          1990
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          361,
+          1991
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          361,
+          1992
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          361,
+          1993
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          359,
+          1994
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          359,
+          1995
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          359,
+          1997
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          360,
+          1997
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          358,
+          1998
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          359,
+          1998
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          360,
+          1998
+        ],
+        "fills": 5
+      }
+    ],
+    "roadOutletRefusals": {},
+    "retainedUnrelatedGroveColumns": 21
+  },
+  "selectedContract": {
+    "basis": "single-trade-constructor",
+    "turnBasisSha256": "a362f5be2800980bebd3c2da61b6e298b1c66b2b928fab076394f10954b84d22",
+    "placementContractSha256": "28808c4e9f3b1591809e4f750069c8b91ead4963e9c8756126b21c4497ae7f81",
+    "turns": 2
+  },
+  "pose": {
+    "origin": [
+      352,
+      11,
+      1956
+    ],
+    "turns": 2
+  },
+  "foundationCells": 1783,
+  "contacts": 1128,
+  "approaches": [
+    [
+      [
+        374,
+        12,
+        1996
+      ],
+      [
+        374,
+        11,
+        1997
+      ],
+      [
+        374,
+        10,
+        1998
+      ],
+      [
+        374,
+        10,
+        1999
+      ],
+      [
+        374,
+        10,
+        2000
+      ]
+    ]
+  ],
+  "route": [
+    [
+      374,
+      10,
+      2003
+    ],
+    [
+      374,
+      10,
+      2002
+    ],
+    [
+      374,
+      10,
+      2001
+    ],
+    [
+      374,
+      10,
+      2000
+    ]
+  ],
+  "caveFill": {
+    "columns": 11,
+    "cells": 60
+  },
+  "entrances": [
+    {
+      "door": {
+        "index": 0,
+        "at": [
+          374,
+          13,
+          1995
+        ],
+        "facing": "south"
+      },
+      "forward": true,
+      "reverse": true
+    }
+  ],
+  "pendingTheater": {
+    "canonicalId": "r2:theater:temperate:medium:02",
+    "sourceVersion": "d9ee328fe7f5a1d1428f8ec5fe829be5e3f64edd539fb4f1a45c89f3e1bfb38c",
+    "placementContractSha256": "9a9a10c09be767fbd1e769d02a71ce6363ca454185e7c87f940c7a0c6f7e7e65",
+    "turnBasisSha256": "a362f5be2800980bebd3c2da61b6e298b1c66b2b928fab076394f10954b84d22",
+    "biome": "temperate",
+    "size": "medium",
+    "sourceBlob": "4926c7e3954e823b06aa760276ac8ac80dccf70a",
+    "targets": 5
+  },
+  "theaterSetupMs": 483,
+  "ordinarySha256": "11384649e6dc4e70749ea01e884b0ca322bafe50bd3e5dd435c1a83ec394edfb",
+  "inputSha256": "a54aaf2e5e747441bc984dc6a3e73c0d615992f02957bd01948621580dde2ad8",
+  "beforeSha256": "110bf8cdac4b118a2a842aef81f8f6bda10c10522e098721763b9d8097754c09",
+  "source": {
+    "canonicalId": "r2:theater:temperate:medium:02",
+    "sourceVersion": "d9ee328fe7f5a1d1428f8ec5fe829be5e3f64edd539fb4f1a45c89f3e1bfb38c",
+    "placementContractSha256": "9a9a10c09be767fbd1e769d02a71ce6363ca454185e7c87f940c7a0c6f7e7e65",
+    "turnContracts": [
+      {
+        "turns": 0,
+        "placementContractSha256": "9a9a10c09be767fbd1e769d02a71ce6363ca454185e7c87f940c7a0c6f7e7e65"
+      },
+      {
+        "turns": 1,
+        "placementContractSha256": "366d1aac3a31659147e0986183c6cb14375276e241d9e469f13386feddf578bb"
+      },
+      {
+        "turns": 2,
+        "placementContractSha256": "28808c4e9f3b1591809e4f750069c8b91ead4963e9c8756126b21c4497ae7f81"
+      },
+      {
+        "turns": 3,
+        "placementContractSha256": "a5e5ff3e19f4c42424b63c0cabe35260f154795c3a973ed750e4ddca42a8ca54"
+      }
+    ]
+  },
+  "siteSha256": "10fb3b764fd78264977bf5cfa0294455b10d0bd185580048978de359ab1a39af",
+  "sourceUnchanged": true,
+  "milliseconds": 30491,
+  "authority": "detached-only",
+  "admitted": false
+}

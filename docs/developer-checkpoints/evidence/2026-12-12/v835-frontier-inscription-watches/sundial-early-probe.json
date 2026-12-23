@@ -1,0 +1,106 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v115-sundial-early-probe",
+  "scenario": "veilreach:event:sundial-early-probe",
+  "errors": [],
+  "groundedStartStaging": true,
+  "waypoints": [
+    [
+      660,
+      148,
+      576
+    ],
+    [
+      661,
+      148,
+      576
+    ],
+    [
+      662,
+      148,
+      576
+    ],
+    [
+      663,
+      148,
+      576
+    ],
+    [
+      664,
+      148,
+      576
+    ],
+    [
+      666,
+      148,
+      576
+    ],
+    [
+      666,
+      149,
+      577
+    ],
+    [
+      666,
+      148,
+      576
+    ],
+    [
+      667,
+      148,
+      576
+    ]
+  ],
+  "build": "20261212-frontier-watch-rc1",
+  "stage": "complete",
+  "outsideIntervalRefused": true,
+  "pass": true,
+  "completion": {
+    "open": {
+      "mode": "survival",
+      "id": "veilreach:event:sundial-early-probe:1",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v115-sundial-early-probe",
+        "generation": "celestial-frontier-structure-sundial-probe-recess-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 1,
+      "kind": "frontier-site-visited",
+      "sourceRef": "veilreach:island:sundial-last-glow",
+      "committedMs": 1797105513992,
+      "phaseMs": 315144
+    },
+    "finish": {
+      "mode": "survival",
+      "id": "veilreach:event:sundial-early-probe:2",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v115-sundial-early-probe",
+        "generation": "celestial-frontier-structure-sundial-probe-recess-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 2,
+      "kind": "frontier-structure-observed",
+      "sourceRef": "sundial-probe-recess",
+      "committedMs": 1797105523612,
+      "phaseMs": 324764
+    },
+    "recognition": "Found the original probe recess and its protected notch."
+  },
+  "proof": {
+    "point": [
+      667,
+      148,
+      576
+    ],
+    "signature": [
+      665,
+      150,
+      574
+    ]
+  },
+  "badge": null,
+  "exactOfflineRecovery": true,
+  "priorSavePreserved": true
+}

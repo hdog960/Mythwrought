@@ -1,0 +1,689 @@
+{
+  "release": "20261211-generated-wind-return-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 27193,
+  "generator": "mythwrought-world-ascension-v50",
+  "site": "aw:gateway:v2:27193:139:-31:123",
+  "dungeon": {
+    "id": "fd:v1:27193:0:0",
+    "graph": "fd1:f264a80017c0f541",
+    "entrance": [
+      507,
+      -158,
+      127
+    ],
+    "hub": [
+      537,
+      -158,
+      127
+    ],
+    "socket": [
+      496,
+      -158,
+      127
+    ],
+    "theme": "drowned-kingdom",
+    "architecture": 6,
+    "closedGates": 16
+  },
+  "pose": {
+    "x": 139.5,
+    "z": 119.2927115732819,
+    "feet": -29.999003749999996,
+    "yaw": 0,
+    "seed": 27193,
+    "creative": false,
+    "onGround": true
+  },
+  "ordinaryNewWorldOffline": true,
+  "originalRelicReceipt": {
+    "revision": 1,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:gateway-relic",
+      "attemptId": "aw:gateway:v2:27193:139:-31:123",
+      "expectedRevision": 0,
+      "sourceRevision": "terrain:1",
+      "evidence": "{\"siteId\":\"aw:gateway:v2:27193:139:-31:123\",\"pedestal\":{\"x\":139,\"y\":-28,\"z\":123},\"revision\":1}"
+    },
+    "claim": "aw:gateway:v2:27193:139:-31:123",
+    "outcome": "{\"item\":\"aetherheart\",\"quantity\":1}"
+  },
+  "exactOfflineRelicReplay": false,
+  "historicalWorldsPreserved": [
+    180,
+    -743,
+    19,
+    -88,
+    27051
+  ],
+  "expedition": {
+    "edits": [
+      [
+        135,
+        -30,
+        122,
+        0
+      ],
+      [
+        135,
+        -30,
+        123,
+        0
+      ],
+      [
+        136,
+        -24,
+        126,
+        0
+      ],
+      [
+        137,
+        -24,
+        120,
+        0
+      ],
+      [
+        137,
+        -24,
+        126,
+        0
+      ]
+    ],
+    "arrival": {
+      "pose": {
+        "x": 225.5,
+        "z": -556.5,
+        "feet": 25.001,
+        "yaw": -2.356194490192345,
+        "seed": 27193,
+        "creative": false,
+        "onGround": true
+      },
+      "owners": {
+        "owners": 4,
+        "nonempty": 4,
+        "bytes": 1866240,
+        "peakStagedBytes": 1866240,
+        "loaded": 0,
+        "retired": 0,
+        "refreshed": 0,
+        "keys": [
+          "sky:14,-35,0",
+          "sky:13,-35,0",
+          "sky:14,-36,0",
+          "sky:13,-36,0"
+        ]
+      },
+      "error": 0
+    },
+    "reliquary": {
+      "site": "aw:underground25:entry-trial:3456462574:227:-41:-247:3",
+      "trial": {
+        "site": "aw:underground25:entry-trial:3456462574:227:-41:-247:3",
+        "gate": "entry-verified",
+        "bells": {
+          "kind": "wind-bells",
+          "room": "aw:dungeon-room:0:trial",
+          "revision": 3,
+          "expectedRevision": 2,
+          "values": [
+            0,
+            0,
+            0
+          ],
+          "progress": 3,
+          "lastTick": null,
+          "complete": true,
+          "result": "request-owner-puzzle-verification"
+        },
+        "sanctum": "gallery-verified",
+        "bridge": "crossing-admission",
+        "archive": "archive-admission",
+        "returnGate": "return-verified"
+      },
+      "galleryPose": {
+        "x": 308.4624032735096,
+        "z": -246.5,
+        "feet": -40.99900375,
+        "yaw": 1.5707963267948966,
+        "seed": 27193,
+        "creative": false,
+        "onGround": true
+      },
+      "sanctumPose": {
+        "x": 321.4988703712012,
+        "z": -280.32058552665023,
+        "feet": -40.99900375,
+        "yaw": 3.135295739207473,
+        "seed": 27193,
+        "creative": false,
+        "onGround": true
+      },
+      "archive": {
+        "trial": {
+          "site": "aw:underground25:entry-trial:3456462574:227:-41:-247:3",
+          "gate": "entry-verified",
+          "bells": {
+            "kind": "wind-bells",
+            "room": "aw:dungeon-room:0:trial",
+            "revision": 3,
+            "expectedRevision": 2,
+            "values": [
+              0,
+              0,
+              0
+            ],
+            "progress": 3,
+            "lastTick": null,
+            "complete": true,
+            "result": "request-owner-puzzle-verification"
+          },
+          "sanctum": "gallery-verified",
+          "bridge": "crossing-admission",
+          "archive": "archive-admission",
+          "returnGate": "return-verified"
+        },
+        "archivePose": {
+          "x": 308.4999999999356,
+          "z": -182.62686396051936,
+          "feet": -40.99900375,
+          "yaw": -8.27470031736053e-10,
+          "seed": 27193,
+          "creative": false,
+          "onGround": true
+        },
+        "returned": {
+          "x": 321.6275461758262,
+          "z": -246.49626797796847,
+          "feet": -40.99900375,
+          "yaw": -1.600048144720523,
+          "seed": 27193,
+          "creative": false,
+          "onGround": true
+        },
+        "receipts": [
+          {
+            "revision": 1,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:gateway-relic",
+              "attemptId": "aw:gateway:v2:27193:139:-31:123",
+              "expectedRevision": 0,
+              "sourceRevision": "terrain:1",
+              "evidence": "{\"siteId\":\"aw:gateway:v2:27193:139:-31:123\",\"pedestal\":{\"x\":139,\"y\":-28,\"z\":123},\"revision\":1}"
+            },
+            "claim": "aw:gateway:v2:27193:139:-31:123",
+            "outcome": "{\"item\":\"aetherheart\",\"quantity\":1}"
+          },
+          {
+            "revision": 2,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:ore-reservation",
+              "expectedRevision": 1,
+              "attemptId": "2",
+              "sourceRevision": "terrain:1",
+              "evidence": "{\"cell\":[137,-24,120],\"item\":\"veil-metal\",\"terrain\":1,\"before\":\"a073ddc7\",\"after\":\"fbbeaf60\"}"
+            },
+            "claim": "aw:gateway:v2:27193:139:-31:123:reserve:2",
+            "outcome": "{\"pending\":true,\"cell\":[137,-24,120]}"
+          },
+          {
+            "revision": 3,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:ore-settlement",
+              "expectedRevision": 2,
+              "attemptId": "3",
+              "sourceRevision": "world:fbbeaf60",
+              "evidence": "{\"cell\":[137,-24,120],\"item\":\"veil-metal\",\"terrain\":1,\"before\":\"a073ddc7\",\"after\":\"fbbeaf60\"}"
+            },
+            "claim": "aw:gateway:v2:27193:139:-31:123:ore:137:-24:120",
+            "outcome": "{\"item\":\"veil-metal\",\"cell\":[137,-24,120],\"quantity\":1}"
+          },
+          {
+            "revision": 4,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:ore-reservation",
+              "expectedRevision": 3,
+              "attemptId": "4",
+              "sourceRevision": "terrain:2",
+              "evidence": "{\"cell\":[137,-24,126],\"item\":\"veil-metal\",\"terrain\":2,\"before\":\"fbbeaf60\",\"after\":\"91b1fd5f\"}"
+            },
+            "claim": "aw:gateway:v2:27193:139:-31:123:reserve:4",
+            "outcome": "{\"pending\":true,\"cell\":[137,-24,126]}"
+          },
+          {
+            "revision": 5,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:ore-settlement",
+              "expectedRevision": 4,
+              "attemptId": "5",
+              "sourceRevision": "world:91b1fd5f",
+              "evidence": "{\"cell\":[137,-24,126],\"item\":\"veil-metal\",\"terrain\":2,\"before\":\"fbbeaf60\",\"after\":\"91b1fd5f\"}"
+            },
+            "claim": "aw:gateway:v2:27193:139:-31:123:ore:137:-24:126",
+            "outcome": "{\"item\":\"veil-metal\",\"cell\":[137,-24,126],\"quantity\":1}"
+          },
+          {
+            "revision": 6,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:ore-reservation",
+              "expectedRevision": 5,
+              "attemptId": "6",
+              "sourceRevision": "terrain:3",
+              "evidence": "{\"cell\":[136,-24,126],\"item\":\"veil-metal\",\"terrain\":3,\"before\":\"91b1fd5f\",\"after\":\"761b5f8d\"}"
+            },
+            "claim": "aw:gateway:v2:27193:139:-31:123:reserve:6",
+            "outcome": "{\"pending\":true,\"cell\":[136,-24,126]}"
+          },
+          {
+            "revision": 7,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:ore-settlement",
+              "expectedRevision": 6,
+              "attemptId": "7",
+              "sourceRevision": "world:761b5f8d",
+              "evidence": "{\"cell\":[136,-24,126],\"item\":\"veil-metal\",\"terrain\":3,\"before\":\"91b1fd5f\",\"after\":\"761b5f8d\"}"
+            },
+            "claim": "aw:gateway:v2:27193:139:-31:123:ore:136:-24:126",
+            "outcome": "{\"item\":\"veil-metal\",\"cell\":[136,-24,126],\"quantity\":1}"
+          },
+          {
+            "revision": 8,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:ore-reservation",
+              "expectedRevision": 7,
+              "attemptId": "8",
+              "sourceRevision": "terrain:4",
+              "evidence": "{\"cell\":[135,-30,122],\"item\":\"luminal-stone\",\"terrain\":4,\"before\":\"761b5f8d\",\"after\":\"4b03f9ff\"}"
+            },
+            "claim": "aw:gateway:v2:27193:139:-31:123:reserve:8",
+            "outcome": "{\"pending\":true,\"cell\":[135,-30,122]}"
+          },
+          {
+            "revision": 9,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:ore-settlement",
+              "expectedRevision": 8,
+              "attemptId": "9",
+              "sourceRevision": "world:4b03f9ff",
+              "evidence": "{\"cell\":[135,-30,122],\"item\":\"luminal-stone\",\"terrain\":4,\"before\":\"761b5f8d\",\"after\":\"4b03f9ff\"}"
+            },
+            "claim": "aw:gateway:v2:27193:139:-31:123:ore:135:-30:122",
+            "outcome": "{\"item\":\"luminal-stone\",\"cell\":[135,-30,122],\"quantity\":1}"
+          },
+          {
+            "revision": 10,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:ore-reservation",
+              "expectedRevision": 9,
+              "attemptId": "10",
+              "sourceRevision": "terrain:5",
+              "evidence": "{\"cell\":[135,-30,123],\"item\":\"luminal-stone\",\"terrain\":5,\"before\":\"4b03f9ff\",\"after\":\"48c91a40\"}"
+            },
+            "claim": "aw:gateway:v2:27193:139:-31:123:reserve:10",
+            "outcome": "{\"pending\":true,\"cell\":[135,-30,123]}"
+          },
+          {
+            "revision": 11,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:ore-settlement",
+              "expectedRevision": 10,
+              "attemptId": "11",
+              "sourceRevision": "world:48c91a40",
+              "evidence": "{\"cell\":[135,-30,123],\"item\":\"luminal-stone\",\"terrain\":5,\"before\":\"4b03f9ff\",\"after\":\"48c91a40\"}"
+            },
+            "claim": "aw:gateway:v2:27193:139:-31:123:ore:135:-30:123",
+            "outcome": "{\"item\":\"luminal-stone\",\"cell\":[135,-30,123],\"quantity\":1}"
+          },
+          {
+            "revision": 12,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:lightning-rod",
+              "attemptId": "aw:gateway:v2:27193:139:-31:123:rod",
+              "expectedRevision": 11,
+              "sourceRevision": "terrain:6",
+              "evidence": "{\"siteId\":\"aw:gateway:v2:27193:139:-31:123\",\"pedestal\":{\"x\":139,\"y\":-28,\"z\":123},\"revision\":6}"
+            },
+            "claim": "aw:gateway:v2:27193:139:-31:123:rod",
+            "outcome": "{\"inputs\":[{\"item\":\"aetherheart\",\"quantity\":1},{\"item\":\"veil-metal\",\"quantity\":3},{\"item\":\"luminal-stone\",\"quantity\":2}],\"output\":{\"item\":\"aetherwilds-lightning-rod\",\"quantity\":1}}"
+          },
+          {
+            "revision": 13,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:rod-installation",
+              "attemptId": "aw:gateway:v2:27193:139:-31:123:rod-installed",
+              "expectedRevision": 12,
+              "sourceRevision": "terrain:6",
+              "evidence": "{\"pair\":{\"id\":\"aw:pair:27193:139:-31:123\",\"a\":{\"dimension\":\"main\",\"x\":140,\"y\":-30,\"z\":122},\"b\":{\"dimension\":\"aetherwilds_v1\",\"x\":226,\"y\":25,\"z\":-557}},\"revision\":6}"
+            },
+            "claim": "aw:gateway:v2:27193:139:-31:123:rod-installed",
+            "outcome": "{\"installed\":{\"id\":\"aw:pair:27193:139:-31:123\",\"a\":{\"dimension\":\"main\",\"x\":140,\"y\":-30,\"z\":122},\"b\":{\"dimension\":\"aetherwilds_v1\",\"x\":226,\"y\":25,\"z\":-557}}}"
+          },
+          {
+            "revision": 14,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:first-pair",
+              "sourceRevision": "aw:pair:27193:139:-31:123",
+              "attemptId": "aw:pair:27193:139:-31:123:first-pair",
+              "expectedRevision": 13,
+              "evidence": "{\"dimension\":\"main\",\"x\":141,\"y\":-30,\"z\":124}"
+            },
+            "claim": "aw:pair:27193:139:-31:123:first-pair",
+            "outcome": "{\"type\":\"reserve-first-dimensional-pair\",\"expectedRevision\":13,\"id\":\"aw:pair:27193:139:-31:123:first-pair\",\"source\":{\"dimension\":\"main\",\"x\":140,\"y\":-30,\"z\":122},\"counterpart\":{\"dimension\":\"aetherwilds_v1\",\"x\":226,\"y\":25,\"z\":-557},\"arrival\":{\"dimension\":\"aetherwilds_v1\",\"x\":225,\"y\":25,\"z\":-557}}"
+          },
+          {
+            "revision": 15,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:crossing-reserved",
+              "attemptId": "crossing:14",
+              "expectedRevision": 14,
+              "sourceRevision": "pair:aw:pair:27193:139:-31:123",
+              "evidence": "{\"dimension\":\"main\",\"x\":141,\"y\":-30,\"z\":124}"
+            },
+            "claim": "aw:reserve:crossing:14",
+            "outcome": "{\"id\":\"crossing:14\",\"revision\":14,\"pairId\":\"aw:pair:27193:139:-31:123\",\"source\":{\"dimension\":\"main\",\"x\":141,\"y\":-30,\"z\":124},\"sourceRod\":{\"dimension\":\"main\",\"x\":140,\"y\":-30,\"z\":122},\"targetRod\":{\"dimension\":\"aetherwilds_v1\",\"x\":226,\"y\":25,\"z\":-557},\"destination\":{\"dimension\":\"aetherwilds_v1\",\"x\":225,\"y\":25,\"z\":-557}}"
+          },
+          {
+            "revision": 16,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:crossing-settled",
+              "attemptId": "crossing:14",
+              "expectedRevision": 15,
+              "sourceRevision": "pair:aw:pair:27193:139:-31:123",
+              "evidence": "{\"id\":\"crossing:14\",\"revision\":14,\"pairId\":\"aw:pair:27193:139:-31:123\",\"source\":{\"dimension\":\"main\",\"x\":141,\"y\":-30,\"z\":124},\"sourceRod\":{\"dimension\":\"main\",\"x\":140,\"y\":-30,\"z\":122},\"targetRod\":{\"dimension\":\"aetherwilds_v1\",\"x\":226,\"y\":25,\"z\":-557},\"destination\":{\"dimension\":\"aetherwilds_v1\",\"x\":225,\"y\":25,\"z\":-557}}"
+            },
+            "claim": "aw:crossed:crossing:14",
+            "outcome": "{\"type\":\"commit-dimensional-location\",\"id\":\"crossing:14\",\"expectedRevision\":15,\"destination\":{\"dimension\":\"aetherwilds_v1\",\"x\":225,\"y\":25,\"z\":-557},\"pairId\":\"aw:pair:27193:139:-31:123\"}"
+          },
+          {
+            "revision": 17,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:wind-reliquary",
+              "sourceRevision": "crossing:14",
+              "expectedRevision": 16,
+              "attemptId": "17",
+              "evidence": "{\"kind\":\"entry\",\"position\":{\"x\":251,\"y\":-41,\"z\":-247},\"cell\":[252,-40,-247]}"
+            },
+            "claim": "aw:underground25:entry-trial:3456462574:227:-41:-247:3:17",
+            "outcome": "{\"action\":\"entry\",\"site\":\"aw:underground25:entry-trial:3456462574:227:-41:-247:3\",\"gate\":\"entry-verified\",\"bells\":{\"room\":\"aw:dungeon-room:0:trial\",\"kind\":\"wind-bells\",\"revision\":0,\"values\":[0,0,0],\"progress\":0,\"lastTick\":null,\"complete\":false}}"
+          },
+          {
+            "revision": 18,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:wind-reliquary",
+              "sourceRevision": "crossing:14",
+              "expectedRevision": 17,
+              "attemptId": "18",
+              "evidence": "{\"kind\":\"bell\",\"ordinal\":2,\"position\":{\"x\":272,\"y\":-41,\"z\":-247},\"cell\":[272,-40,-248]}"
+            },
+            "claim": "aw:underground25:entry-trial:3456462574:227:-41:-247:3:18",
+            "outcome": "{\"action\":\"bell\",\"site\":\"aw:underground25:entry-trial:3456462574:227:-41:-247:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":1,\"expectedRevision\":0,\"values\":[0,0,0],\"progress\":1,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+          },
+          {
+            "revision": 19,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:save-position",
+              "sourceRevision": "crossing:14",
+              "expectedRevision": 18,
+              "attemptId": "19",
+              "evidence": "sha256:592ea540978fca8be1d6fd094c9daba92ff17380e5dbfd02b22ec0153d1666fa"
+            },
+            "claim": "aw:save-position:19",
+            "outcome": "{\"crossingId\":\"crossing:14\",\"pose\":{\"x\":272.4190020089531,\"feet\":-40.99900375,\"z\":-246.5,\"yaw\":3.0607709599539707,\"pitch\":-0.05078607515985672}}"
+          },
+          {
+            "revision": 20,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:wind-reliquary",
+              "sourceRevision": "crossing:14",
+              "expectedRevision": 19,
+              "attemptId": "20",
+              "evidence": "{\"kind\":\"bell\",\"ordinal\":0,\"position\":{\"x\":261,\"y\":-41,\"z\":-247},\"cell\":[261,-40,-248]}"
+            },
+            "claim": "aw:underground25:entry-trial:3456462574:227:-41:-247:3:20",
+            "outcome": "{\"action\":\"bell\",\"site\":\"aw:underground25:entry-trial:3456462574:227:-41:-247:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":2,\"expectedRevision\":1,\"values\":[0,0,0],\"progress\":2,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+          },
+          {
+            "revision": 21,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:wind-reliquary",
+              "sourceRevision": "crossing:14",
+              "expectedRevision": 20,
+              "attemptId": "21",
+              "evidence": "{\"kind\":\"bell\",\"ordinal\":1,\"position\":{\"x\":267,\"y\":-41,\"z\":-247},\"cell\":[267,-40,-248]}"
+            },
+            "claim": "aw:underground25:entry-trial:3456462574:227:-41:-247:3:21",
+            "outcome": "{\"action\":\"bell\",\"site\":\"aw:underground25:entry-trial:3456462574:227:-41:-247:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"}}"
+          },
+          {
+            "revision": 22,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:wind-reliquary",
+              "sourceRevision": "crossing:14",
+              "expectedRevision": 21,
+              "attemptId": "22",
+              "evidence": "{\"kind\":\"gallery\",\"position\":{\"x\":308,\"y\":-41,\"z\":-247}}"
+            },
+            "claim": "aw:underground25:entry-trial:3456462574:227:-41:-247:3:22",
+            "outcome": "{\"action\":\"gallery\",\"site\":\"aw:underground25:entry-trial:3456462574:227:-41:-247:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"sanctum\":\"gallery-verified\"}"
+          },
+          {
+            "revision": 23,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:wind-reliquary",
+              "sourceRevision": "crossing:14",
+              "expectedRevision": 22,
+              "attemptId": "23",
+              "evidence": "{\"kind\":\"bridge\",\"cell\":[308,-40,-236]}"
+            },
+            "claim": "aw:underground25:entry-trial:3456462574:227:-41:-247:3:23",
+            "outcome": "{\"action\":\"bridge\",\"site\":\"aw:underground25:entry-trial:3456462574:227:-41:-247:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"sanctum\":\"gallery-verified\",\"bridge\":\"crossing-admission\"}"
+          },
+          {
+            "revision": 24,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:wind-reliquary",
+              "sourceRevision": "crossing:14",
+              "expectedRevision": 23,
+              "attemptId": "24",
+              "evidence": "{\"kind\":\"archive\",\"cell\":[308,-40,-192]}"
+            },
+            "claim": "aw:underground25:entry-trial:3456462574:227:-41:-247:3:24",
+            "outcome": "{\"action\":\"archive\",\"site\":\"aw:underground25:entry-trial:3456462574:227:-41:-247:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"sanctum\":\"gallery-verified\",\"bridge\":\"crossing-admission\",\"archive\":\"archive-admission\"}"
+          },
+          {
+            "revision": 25,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:wind-reliquary",
+              "sourceRevision": "crossing:14",
+              "expectedRevision": 24,
+              "attemptId": "25",
+              "evidence": "{\"kind\":\"return\",\"cell\":[308,-40,-173]}"
+            },
+            "claim": "aw:underground25:entry-trial:3456462574:227:-41:-247:3:25",
+            "outcome": "{\"action\":\"return\",\"site\":\"aw:underground25:entry-trial:3456462574:227:-41:-247:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"sanctum\":\"gallery-verified\",\"bridge\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\"}"
+          },
+          {
+            "revision": 26,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:save-position",
+              "sourceRevision": "crossing:14",
+              "expectedRevision": 25,
+              "attemptId": "26",
+              "evidence": "sha256:db2d8aa7e6532959eb027c73a75944698efc7e7ebd4aef88f18e190e3dbd71fe"
+            },
+            "claim": "aw:save-position:26",
+            "outcome": "{\"crossingId\":\"crossing:14\",\"pose\":{\"x\":321.6275461758262,\"feet\":-40.99900375,\"z\":-246.49626797796847,\"yaw\":-1.600048144720523,\"pitch\":-0.0004979749859525815}}"
+          }
+        ]
+      },
+      "exactOfflineRecovery": true,
+      "receipts": [
+        {
+          "revision": 17,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:wind-reliquary",
+            "sourceRevision": "crossing:14",
+            "expectedRevision": 16,
+            "attemptId": "17",
+            "evidence": "{\"kind\":\"entry\",\"position\":{\"x\":251,\"y\":-41,\"z\":-247},\"cell\":[252,-40,-247]}"
+          },
+          "claim": "aw:underground25:entry-trial:3456462574:227:-41:-247:3:17",
+          "outcome": "{\"action\":\"entry\",\"site\":\"aw:underground25:entry-trial:3456462574:227:-41:-247:3\",\"gate\":\"entry-verified\",\"bells\":{\"room\":\"aw:dungeon-room:0:trial\",\"kind\":\"wind-bells\",\"revision\":0,\"values\":[0,0,0],\"progress\":0,\"lastTick\":null,\"complete\":false}}"
+        },
+        {
+          "revision": 18,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:wind-reliquary",
+            "sourceRevision": "crossing:14",
+            "expectedRevision": 17,
+            "attemptId": "18",
+            "evidence": "{\"kind\":\"bell\",\"ordinal\":2,\"position\":{\"x\":272,\"y\":-41,\"z\":-247},\"cell\":[272,-40,-248]}"
+          },
+          "claim": "aw:underground25:entry-trial:3456462574:227:-41:-247:3:18",
+          "outcome": "{\"action\":\"bell\",\"site\":\"aw:underground25:entry-trial:3456462574:227:-41:-247:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":1,\"expectedRevision\":0,\"values\":[0,0,0],\"progress\":1,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+        },
+        {
+          "revision": 19,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:save-position",
+            "sourceRevision": "crossing:14",
+            "expectedRevision": 18,
+            "attemptId": "19",
+            "evidence": "sha256:592ea540978fca8be1d6fd094c9daba92ff17380e5dbfd02b22ec0153d1666fa"
+          },
+          "claim": "aw:save-position:19",
+          "outcome": "{\"crossingId\":\"crossing:14\",\"pose\":{\"x\":272.4190020089531,\"feet\":-40.99900375,\"z\":-246.5,\"yaw\":3.0607709599539707,\"pitch\":-0.05078607515985672}}"
+        },
+        {
+          "revision": 20,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:wind-reliquary",
+            "sourceRevision": "crossing:14",
+            "expectedRevision": 19,
+            "attemptId": "20",
+            "evidence": "{\"kind\":\"bell\",\"ordinal\":0,\"position\":{\"x\":261,\"y\":-41,\"z\":-247},\"cell\":[261,-40,-248]}"
+          },
+          "claim": "aw:underground25:entry-trial:3456462574:227:-41:-247:3:20",
+          "outcome": "{\"action\":\"bell\",\"site\":\"aw:underground25:entry-trial:3456462574:227:-41:-247:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":2,\"expectedRevision\":1,\"values\":[0,0,0],\"progress\":2,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+        },
+        {
+          "revision": 21,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:wind-reliquary",
+            "sourceRevision": "crossing:14",
+            "expectedRevision": 20,
+            "attemptId": "21",
+            "evidence": "{\"kind\":\"bell\",\"ordinal\":1,\"position\":{\"x\":267,\"y\":-41,\"z\":-247},\"cell\":[267,-40,-248]}"
+          },
+          "claim": "aw:underground25:entry-trial:3456462574:227:-41:-247:3:21",
+          "outcome": "{\"action\":\"bell\",\"site\":\"aw:underground25:entry-trial:3456462574:227:-41:-247:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"}}"
+        },
+        {
+          "revision": 22,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:wind-reliquary",
+            "sourceRevision": "crossing:14",
+            "expectedRevision": 21,
+            "attemptId": "22",
+            "evidence": "{\"kind\":\"gallery\",\"position\":{\"x\":308,\"y\":-41,\"z\":-247}}"
+          },
+          "claim": "aw:underground25:entry-trial:3456462574:227:-41:-247:3:22",
+          "outcome": "{\"action\":\"gallery\",\"site\":\"aw:underground25:entry-trial:3456462574:227:-41:-247:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"sanctum\":\"gallery-verified\"}"
+        },
+        {
+          "revision": 23,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:wind-reliquary",
+            "sourceRevision": "crossing:14",
+            "expectedRevision": 22,
+            "attemptId": "23",
+            "evidence": "{\"kind\":\"bridge\",\"cell\":[308,-40,-236]}"
+          },
+          "claim": "aw:underground25:entry-trial:3456462574:227:-41:-247:3:23",
+          "outcome": "{\"action\":\"bridge\",\"site\":\"aw:underground25:entry-trial:3456462574:227:-41:-247:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"sanctum\":\"gallery-verified\",\"bridge\":\"crossing-admission\"}"
+        },
+        {
+          "revision": 24,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:wind-reliquary",
+            "sourceRevision": "crossing:14",
+            "expectedRevision": 23,
+            "attemptId": "24",
+            "evidence": "{\"kind\":\"archive\",\"cell\":[308,-40,-192]}"
+          },
+          "claim": "aw:underground25:entry-trial:3456462574:227:-41:-247:3:24",
+          "outcome": "{\"action\":\"archive\",\"site\":\"aw:underground25:entry-trial:3456462574:227:-41:-247:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"sanctum\":\"gallery-verified\",\"bridge\":\"crossing-admission\",\"archive\":\"archive-admission\"}"
+        },
+        {
+          "revision": 25,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:wind-reliquary",
+            "sourceRevision": "crossing:14",
+            "expectedRevision": 24,
+            "attemptId": "25",
+            "evidence": "{\"kind\":\"return\",\"cell\":[308,-40,-173]}"
+          },
+          "claim": "aw:underground25:entry-trial:3456462574:227:-41:-247:3:25",
+          "outcome": "{\"action\":\"return\",\"site\":\"aw:underground25:entry-trial:3456462574:227:-41:-247:3\",\"gate\":\"entry-verified\",\"bells\":{\"kind\":\"wind-bells\",\"room\":\"aw:dungeon-room:0:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"sanctum\":\"gallery-verified\",\"bridge\":\"crossing-admission\",\"archive\":\"archive-admission\",\"returnGate\":\"return-verified\"}"
+        },
+        {
+          "revision": 26,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:save-position",
+            "sourceRevision": "crossing:14",
+            "expectedRevision": 25,
+            "attemptId": "26",
+            "evidence": "sha256:db2d8aa7e6532959eb027c73a75944698efc7e7ebd4aef88f18e190e3dbd71fe"
+          },
+          "claim": "aw:save-position:26",
+          "outcome": "{\"crossingId\":\"crossing:14\",\"pose\":{\"x\":321.6275461758262,\"feet\":-40.99900375,\"z\":-246.49626797796847,\"yaw\":-1.600048144720523,\"pitch\":-0.0004979749859525815}}"
+        }
+      ]
+    },
+    "mainSaveExact": true
+  },
+  "startupTimings": [
+    {
+      "phase": "create the verified gateway seed with stock New World while offline",
+      "seed": 27193,
+      "elapsedMs": 20397
+    }
+  ]
+}

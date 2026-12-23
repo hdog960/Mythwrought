@@ -93,8 +93,12 @@ test('M2: pack2 placement above genuinely generated biome height saves with prof
   assert.equal(live.placePack2(x,y,z,59,{}),true);
   assert.equal(live.get(x,y,z),59);
   const before=live.pack2Snapshot();
-  const saved=saveM2World(store,live);
+  const saved=saveM2World(store,live,{includeReadback:true});
   assert.equal(saved.ok,true,JSON.stringify(saved));
+  assert.equal(saved.reopened.source,'primary');
+  assert.notEqual(saved.reopened.world,live);
+  assert.deepEqual(saved.reopened.world.save(),live.save());
+  assert.deepEqual(saved.reopened.world.pack2Snapshot(),before);
   const loaded=openM2World(store,choice(179)).world;
   assert.equal(loaded.get(x,y,z),59);
   assert.deepEqual(loaded.pack2Snapshot(),before);

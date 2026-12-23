@@ -1,0 +1,35 @@
+{
+  "release": "native-preflight-refusal-controls",
+  "cases": [
+    {
+      "id": "digest-mismatch",
+      "canonicalId": "r3:city-wall:desert:small:1",
+      "sourceVersion": "5930b81dcf743585745aa9bbea2287bf6dd46bc21b43109570580efa5ced96a5",
+      "turns": 0,
+      "name": "Desert City refusal control",
+      "stage": "original-large-desert-hearth-1467945716-joint-city-native-stage.json.gz",
+      "stageSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "gates": []
+    },
+    {
+      "id": "wall-absent",
+      "canonicalId": "r3:city-wall:desert:small:1",
+      "sourceVersion": "5930b81dcf743585745aa9bbea2287bf6dd46bc21b43109570580efa5ced96a5",
+      "turns": 0,
+      "name": "Desert City refusal control",
+      "stage": "original-large-desert-hearth-1467945716-joint-city-native-stage.json.gz",
+      "stageSha256": "9959b831689085eeba6901d4a1c50812d7ed2b38cbbeb5a3bce104edd0a975a2",
+      "gates": []
+    },
+    {
+      "id": "identity-mismatch",
+      "canonicalId": "r3:city-wall:desert:small:1",
+      "sourceVersion": "0000000000000000000000000000000000000000000000000000000000000000",
+      "turns": 0,
+      "name": "Desert City refusal control",
+      "stage": "original-large-desert-hearth-1467945716-joint-city-native-stage.json.gz",
+      "stageSha256": "9959b831689085eeba6901d4a1c50812d7ed2b38cbbeb5a3bce104edd0a975a2",
+      "gates": []
+    }
+  ]
+}

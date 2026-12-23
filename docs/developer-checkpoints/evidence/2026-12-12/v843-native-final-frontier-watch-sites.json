@@ -1,0 +1,864 @@
+{
+  "seed": 27206,
+  "output": [
+    {
+      "id": "springhare-dusk",
+      "layout": "skyroot-fork",
+      "seed": 27206,
+      "generator": "mythwrought-world-ascension-v118-springhare-dusk",
+      "sourceVersion": "celestial-frontier-skyroot-fork-v1",
+      "start": [
+        542,
+        150,
+        516
+      ],
+      "goal": "frontier-skyroot-springhare",
+      "hare": {
+        "perch": [
+          546.5,
+          156,
+          527.5
+        ],
+        "stances": [
+          {
+            "at": [
+              546.5,
+              156,
+              523.5
+            ],
+            "distance": 4
+          },
+          {
+            "at": [
+              546.5,
+              154,
+              531.5
+            ],
+            "distance": 4
+          },
+          {
+            "at": [
+              546.5,
+              156,
+              522.5
+            ],
+            "distance": 5
+          },
+          {
+            "at": [
+              546.5,
+              154,
+              532.5
+            ],
+            "distance": 5
+          },
+          {
+            "at": [
+              546.5,
+              156,
+              521.5
+            ],
+            "distance": 6
+          },
+          {
+            "at": [
+              546.5,
+              154,
+              533.5
+            ],
+            "distance": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "harbor-shadow-circuit",
+      "layout": "twin-harbors",
+      "seed": 27206,
+      "generator": "mythwrought-world-ascension-v118-harbor-shadow-circuit",
+      "sourceVersion": "celestial-frontier-cavern-harbors-underquay-v1",
+      "start": [
+        665,
+        144,
+        573
+      ],
+      "goal": "harbors-underquay",
+      "cavern": {
+        "point": [
+          678,
+          136,
+          585
+        ],
+        "approach": [
+          682,
+          144,
+          573
+        ],
+        "course": [
+          [
+            682,
+            144,
+            573
+          ],
+          [
+            681,
+            144,
+            573
+          ],
+          [
+            680,
+            143,
+            573
+          ],
+          [
+            679,
+            142,
+            573
+          ],
+          [
+            678,
+            141,
+            573
+          ],
+          [
+            677,
+            140,
+            573
+          ],
+          [
+            676,
+            139,
+            573
+          ],
+          [
+            675,
+            138,
+            573
+          ],
+          [
+            674,
+            137,
+            573
+          ],
+          [
+            673,
+            136,
+            573
+          ],
+          [
+            673,
+            136,
+            574
+          ],
+          [
+            673,
+            136,
+            575
+          ],
+          [
+            673,
+            136,
+            576
+          ],
+          [
+            673,
+            136,
+            577
+          ],
+          [
+            673,
+            136,
+            578
+          ],
+          [
+            673,
+            136,
+            579
+          ],
+          [
+            672,
+            136,
+            579
+          ],
+          [
+            671,
+            136,
+            579
+          ],
+          [
+            670,
+            136,
+            579
+          ],
+          [
+            670,
+            136,
+            580
+          ],
+          [
+            670,
+            136,
+            581
+          ],
+          [
+            670,
+            136,
+            582
+          ],
+          [
+            670,
+            136,
+            583
+          ],
+          [
+            670,
+            136,
+            584
+          ],
+          [
+            670,
+            136,
+            585
+          ],
+          [
+            671,
+            136,
+            585
+          ],
+          [
+            672,
+            136,
+            585
+          ],
+          [
+            673,
+            136,
+            585
+          ],
+          [
+            674,
+            136,
+            585
+          ],
+          [
+            675,
+            136,
+            585
+          ],
+          [
+            676,
+            136,
+            585
+          ],
+          [
+            677,
+            136,
+            585
+          ],
+          [
+            678,
+            136,
+            585
+          ]
+        ],
+        "replay": {
+          "ok": true,
+          "frames": 611,
+          "reached": 33,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "runnel-gauge-check",
+      "layout": "cradle-run",
+      "seed": 27206,
+      "generator": "mythwrought-world-ascension-v118-runnel-gauge-check",
+      "sourceVersion": "celestial-frontier-dungeon-cradle-refuge-v1",
+      "start": [
+        548,
+        140,
+        627
+      ],
+      "goal": "puzzle:runnel-register",
+      "dungeon": {
+        "id": "veilreach:cradle-refuge",
+        "puzzle": {
+          "id": "puzzle:runnel-register",
+          "roomId": "runnel-register",
+          "kind": "dial-alignment",
+          "target": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "stations": [
+            {
+              "id": "station-0",
+              "cell": [
+                549,
+                133,
+                635
+              ]
+            },
+            {
+              "id": "station-1",
+              "cell": [
+                552,
+                133,
+                632
+              ]
+            },
+            {
+              "id": "station-2",
+              "cell": [
+                555,
+                133,
+                635
+              ]
+            },
+            {
+              "id": "station-3",
+              "cell": [
+                552,
+                133,
+                638
+              ]
+            }
+          ],
+          "clue": "The chalk marks keep the high end at three, the inlet at one, the quiet sill at zero, and the outlet at two."
+        },
+        "solution": [
+          0,
+          0,
+          0,
+          1,
+          3,
+          3
+        ],
+        "reward": {
+          "room": "spare-rung-cell",
+          "item": "veilreach:artifact:cradle-runnel-plummet"
+        },
+        "door": [
+          [
+            543,
+            133,
+            631
+          ],
+          [
+            543,
+            134,
+            631
+          ],
+          [
+            543,
+            135,
+            631
+          ],
+          [
+            544,
+            133,
+            631
+          ],
+          [
+            544,
+            134,
+            631
+          ],
+          [
+            544,
+            135,
+            631
+          ],
+          [
+            545,
+            133,
+            631
+          ],
+          [
+            545,
+            134,
+            631
+          ],
+          [
+            545,
+            135,
+            631
+          ]
+        ],
+        "doorStand": [
+          544.5,
+          133,
+          632.5
+        ],
+        "rewardStand": [
+          544.5,
+          133,
+          627.5
+        ],
+        "approach": [
+          568,
+          140,
+          627
+        ],
+        "entry": [
+          560,
+          133,
+          627
+        ],
+        "course": [
+          [
+            568,
+            140,
+            627
+          ],
+          [
+            567,
+            140,
+            627
+          ],
+          [
+            566,
+            139,
+            627
+          ],
+          [
+            565,
+            138,
+            627
+          ],
+          [
+            564,
+            137,
+            627
+          ],
+          [
+            563,
+            136,
+            627
+          ],
+          [
+            562,
+            135,
+            627
+          ],
+          [
+            561,
+            134,
+            627
+          ],
+          [
+            560,
+            133,
+            627
+          ]
+        ],
+        "replay": {
+          "ok": true,
+          "frames": 245,
+          "reached": 9,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "keeper-last-lamp",
+      "layout": "lantern-confluence",
+      "seed": 27206,
+      "generator": "mythwrought-world-ascension-v118-keeper-last-lamp",
+      "sourceVersion": "celestial-frontier-dungeon-lantern-basin-archive-v1",
+      "start": [
+        623,
+        142,
+        589
+      ],
+      "goal": "veilreach:artifact:lantern-basin-keeper-seal",
+      "dungeon": {
+        "id": "veilreach:lantern-basin-archive",
+        "puzzle": {
+          "id": "puzzle:lamp-tally",
+          "roomId": "lamp-tally",
+          "kind": "paired-switches",
+          "target": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "stations": [
+            {
+              "id": "station-0",
+              "cell": [
+                625,
+                133,
+                589
+              ]
+            },
+            {
+              "id": "station-1",
+              "cell": [
+                628,
+                133,
+                586
+              ]
+            },
+            {
+              "id": "station-2",
+              "cell": [
+                631,
+                133,
+                589
+              ]
+            },
+            {
+              "id": "station-3",
+              "cell": [
+                628,
+                133,
+                592
+              ]
+            }
+          ],
+          "clue": "Keep a lit mark on the opposing storage doors. Adjacent lamps share a lever."
+        },
+        "solution": [
+          0,
+          1
+        ],
+        "reward": {
+          "room": "second-ledger-niche",
+          "item": "veilreach:artifact:lantern-basin-keeper-seal"
+        },
+        "door": [
+          [
+            611,
+            133,
+            585
+          ],
+          [
+            611,
+            134,
+            585
+          ],
+          [
+            611,
+            135,
+            585
+          ],
+          [
+            612,
+            133,
+            585
+          ],
+          [
+            612,
+            134,
+            585
+          ],
+          [
+            612,
+            135,
+            585
+          ],
+          [
+            613,
+            133,
+            585
+          ],
+          [
+            613,
+            134,
+            585
+          ],
+          [
+            613,
+            135,
+            585
+          ]
+        ],
+        "doorStand": [
+          612.5,
+          133,
+          586.5
+        ],
+        "rewardStand": [
+          612.5,
+          133,
+          581.5
+        ],
+        "approach": [
+          645,
+          142,
+          589
+        ],
+        "entry": [
+          635,
+          133,
+          589
+        ],
+        "course": [
+          [
+            645,
+            142,
+            589
+          ],
+          [
+            644,
+            142,
+            589
+          ],
+          [
+            643,
+            141,
+            589
+          ],
+          [
+            642,
+            140,
+            589
+          ],
+          [
+            641,
+            139,
+            589
+          ],
+          [
+            640,
+            138,
+            589
+          ],
+          [
+            639,
+            137,
+            589
+          ],
+          [
+            638,
+            136,
+            589
+          ],
+          [
+            637,
+            135,
+            589
+          ],
+          [
+            636,
+            134,
+            589
+          ],
+          [
+            635,
+            133,
+            589
+          ]
+        ],
+        "replay": {
+          "ok": true,
+          "frames": 311,
+          "reached": 11,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "keel-shift-tally",
+      "layout": "keel-channel",
+      "seed": 27206,
+      "generator": "mythwrought-world-ascension-v118-keel-shift-tally",
+      "sourceVersion": "celestial-frontier-dungeon-keel-ballast-vault-v1",
+      "start": [
+        651,
+        147,
+        578
+      ],
+      "goal": "veilreach:keel-ballast-vault:shipping-table",
+      "dungeon": {
+        "id": "veilreach:keel-ballast-vault",
+        "puzzle": {
+          "id": "puzzle:balance-room",
+          "roomId": "balance-room",
+          "kind": "weighted-pedestals",
+          "target": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "stations": [
+            {
+              "id": "station-0",
+              "cell": [
+                644,
+                139,
+                578
+              ]
+            },
+            {
+              "id": "station-1",
+              "cell": [
+                647,
+                139,
+                575
+              ]
+            },
+            {
+              "id": "station-2",
+              "cell": [
+                650,
+                139,
+                578
+              ]
+            },
+            {
+              "id": "station-3",
+              "cell": [
+                647,
+                139,
+                581
+              ]
+            }
+          ],
+          "clue": "Set weights on the two long-axis seals. The crosswise marks indicate empty pans."
+        },
+        "solution": [],
+        "reward": {
+          "room": "sunken-measure",
+          "item": "veilreach:artifact:keel-ballast-measure"
+        },
+        "door": [
+          [
+            646,
+            139,
+            582
+          ],
+          [
+            646,
+            140,
+            582
+          ],
+          [
+            646,
+            141,
+            582
+          ],
+          [
+            647,
+            139,
+            582
+          ],
+          [
+            647,
+            140,
+            582
+          ],
+          [
+            647,
+            141,
+            582
+          ],
+          [
+            648,
+            139,
+            582
+          ],
+          [
+            648,
+            140,
+            582
+          ],
+          [
+            648,
+            141,
+            582
+          ]
+        ],
+        "doorStand": [
+          647.5,
+          139,
+          580.5
+        ],
+        "rewardStand": [
+          647.5,
+          139,
+          586.5
+        ],
+        "approach": [
+          672,
+          147,
+          578
+        ],
+        "entry": [
+          663,
+          139,
+          578
+        ],
+        "course": [
+          [
+            672,
+            147,
+            578
+          ],
+          [
+            671,
+            147,
+            578
+          ],
+          [
+            670,
+            146,
+            578
+          ],
+          [
+            669,
+            145,
+            578
+          ],
+          [
+            668,
+            144,
+            578
+          ],
+          [
+            667,
+            143,
+            578
+          ],
+          [
+            666,
+            142,
+            578
+          ],
+          [
+            665,
+            141,
+            578
+          ],
+          [
+            664,
+            140,
+            578
+          ],
+          [
+            663,
+            139,
+            578
+          ]
+        ],
+        "replay": {
+          "ok": true,
+          "frames": 278,
+          "reached": 10,
+          "reason": null
+        },
+        "room": [
+          663,
+          139,
+          570
+        ]
+      }
+    }
+  ]
+}

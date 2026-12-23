@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+import {FourRegionWorld,fourRegionProfile} from './src/manual-biomes/profile-world.mjs';
+import {Pack2LiveWorld} from './src/pack2-world.mjs';
+import {createVeilreachNearbyTerrain} from './src/veilreach/nearby-terrain.mjs';
+import {groundCell} from './src/block-packs/pack-2/ground.mjs';
+import {newPlayer,stepPlayer,waterImmersion} from './src/physics.mjs';
+import {collides} from './src/voxel.mjs';
+const [historicalReport,output]=process.argv.slice(2);
+const started=performance.now();
+const report=JSON.parse(await readFile(historicalReport,'utf8'));
+const halted=JSON.parse(report.failure).ending;
+const base=new FourRegionWorld(report.seed,fourRegionProfile(report.seed,report.generator)),world=new Pack2LiveWorld(base);
+const destination=base.celestialFrontierArchipelago.islands.find(island=>island.id==='lattice-breakwater');
+assert.ok(world.placePack2(0,50,0,71,groundCell(71,0)));
+const prior=world.save(),priorPack2=world.pack2Snapshot();
+const player={...newPlayer(world),...halted,pitch:0};
+const viewport=createVeilreachNearbyTerrain({isContextLost:()=>false});
+function* noMesh(){return {vertices:new Float32Array(),indices:null,water:new Float32Array()};}
+const chunks=new Map(), samples=[], stats=[];
+let frames;
+for(frames=0;frames<1500;frames++){
+  const {x,z,feet,yaw}=player;
+  if(destination.x+.5-x<.15)break;
+  const eye=[x,feet+1.55,z], camera={eye,forward:[Math.sin(yaw),0,Math.cos(yaw)],
+    right:[-Math.cos(yaw),0,Math.sin(yaw)],up:[0,1,0],aspect:374/245,tan:Math.tan(72*Math.PI/360)};
+  stepPlayer(world,player,{forward:1},1/60);
+  viewport.step(world,player,camera,chunks,noMesh,performance.now());
+  if(frames%120===0){samples.push([player.x,player.feet,player.z]);stats.push(viewport.stats());}
+}
+assert.ok(frames<1500);
+assert.ok(player.onGround&&Math.abs(player.feet-destination.floor-1)<.04);
+assert.ok(Math.hypot(player.x-destination.x-.5,player.z-destination.z-.5)<.16);
+assert.ok(!collides(world,player.x,player.feet,player.z)&&waterImmersion(world,player)===0);
+assert.deepEqual(world.save(),prior);assert.deepEqual(world.pack2Snapshot(),priorPack2);
+const result={seed:report.seed,generator:report.generator,halted,destination:destination.id,frames,position:player,samples,
+  preservedTerrainAndPack2:true,maxSamplerFailures:Math.max(...stats.map(({failures})=>failures),viewport.stats().failures),
+  elapsedMs:Math.round(performance.now()-started)};
+await writeFile(output,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify(result));

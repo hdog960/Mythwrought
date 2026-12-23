@@ -1,0 +1,87 @@
+{
+  "identity": {
+    "site": "civ:surface-v1:1417612859:0:-4",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "canonicalId": "r2:jeweler:desert:medium:04",
+  "sourceVersion": "06f39e12bcbcbdfbc50613758d4cf6001bdbec6f12ec7354ae4d7cd1454d3463",
+  "stageSha256": "aeaf45406491725d15fe78f7e38631948f45976eafb619b4c73b79e9265aa24d",
+  "scope": "Representative installed City workplace on original generated terrain",
+  "stage": "original City workplace staffed, served its visitor and recovered offline",
+  "errors": [],
+  "release": "20261214-original-shop-floor-recovery-rc1",
+  "workday": {
+    "citizen": {
+      "id": "civ:surface-v1:1417612859:0:-4:ochrefacet:jeweler",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-jewelry-counter",
+      "restored": false,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-ng0d2z-1",
+        "position": [
+          404.60054953810095,
+          12,
+          -2680.4906480697555
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "ticks": 1457,
+    "visit": {
+      "id": "civ_0_-4_ochrefacet",
+      "label": "Ochrefacet Dogleg Jewel House",
+      "canonicalId": "r2:jeweler:desert:medium:04",
+      "sourceVersion": "06f39e12bcbcbdfbc50613758d4cf6001bdbec6f12ec7354ae4d7cd1454d3463",
+      "sourceRevision": 0,
+      "point": [
+        404,
+        12,
+        -2679
+      ]
+    },
+    "worldExact": true,
+    "trade": {
+      "wallet": 880,
+      "stock": {
+        "artifice:material:desert-bead-strand": 1
+      }
+    },
+    "ledgerKey": "[\"world:1417612859:civ:surface-v1:1417612859:0:-4\",\"mythwrought-world-ascension-v120\",\"combined-civ-placement-v1\"]",
+    "scheduleKey": "mythwrought-civ-civ:surface-v1:1417612859:0:-4:ochrefacet-workday-v1:1417612859"
+  },
+  "output": {
+    "revision": 3,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "civ:commerce:restock",
+      "attemptId": "supply:1:restock",
+      "expectedRevision": 2,
+      "sourceRevision": "0",
+      "evidence": "1"
+    },
+    "claim": "supply:1:restock",
+    "outcome": "{\"kind\":\"adventure-merchant-restock\",\"merchantId\":\"r2:jeweler:desert:medium:04\",\"itemId\":\"artifice:material:desert-bead-strand\",\"cycle\":1,\"quantity\":1}"
+  },
+  "purchase": {
+    "revision": 5,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "civ:commerce:action",
+      "sourceRevision": "0",
+      "attemptId": "96552ba6-752c-44eb-b0e7-da663785239c:action",
+      "expectedRevision": 4,
+      "evidence": "{\"scope\":{\"worldId\":\"world:1417612859:civ:surface-v1:1417612859:0:-4\",\"profileId\":\"mythwrought-world-ascension-v120\",\"generation\":\"combined-civ-placement-v1\",\"actorId\":\"civ-builder\"},\"attemptId\":\"96552ba6-752c-44eb-b0e7-da663785239c:action\",\"itemId\":\"artifice:material:desert-bead-strand\",\"merchantId\":\"r2:jeweler:desert:medium:04\",\"side\":\"buy\",\"quantity\":1,\"expectedAggregateRevision\":4,\"expectedStockRevision\":1,\"expectedCatalogRevision\":\"civ:ochrefacet:wares-v1\",\"expectedValuationRevision\":\"adventure:ad5:ochrefacet-v1\",\"expectedStockPolicyRevision\":\"adventure:ad6:ochrefacet-workday-v1\",\"expectedCurrencyRef\":\"adventure:coin\",\"expectedTotalUnits\":120}"
+    },
+    "claim": "96552ba6-752c-44eb-b0e7-da663785239c:action",
+    "outcome": "{\"kind\":\"adventure-trade\",\"pendingRevision\":\"96552ba6-752c-44eb-b0e7-da663785239c\",\"quoteId\":\"96552ba6-752c-44eb-b0e7-da663785239c\",\"merchantId\":\"r2:jeweler:desert:medium:04\",\"itemId\":\"artifice:material:desert-bead-strand\",\"side\":\"buy\",\"quantity\":1,\"currencyRef\":\"adventure:coin\",\"totalUnits\":120}"
+  },
+  "cold": {
+    "exactLedger": true,
+    "exactWorkday": true,
+    "offline": true
+  }
+}

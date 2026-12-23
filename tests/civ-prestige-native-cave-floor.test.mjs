@@ -1,0 +1,27 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {openBankSite} from '../tools/civilization/prestige-site-bank.mjs';
+import {inspectPrestigeOrdinaryCaveFill,inspectPrestigeOrdinaryCaveAdjacentCut,inspectTerrainPreparationCell} from '../src/civilization/terrain-preparation-protection.mjs';
+import {settlementCellProtected} from '../src/civilization/site-discovery.mjs';
+import {BLOCK} from '../src/voxel.mjs';
+test('untouched exact cave-generated floor can bear AIR fill but cannot itself be cut',()=>{
+ const q=JSON.parse(fs.readFileSync(new URL('../docs/developer-checkpoints/evidence/2026-12-20/glowglass-catalog/site-1/request.json',import.meta.url)));
+ const {world}=openBankSite(q),at=[-1235,3,1936],floor=[-1235,2,1936],b=world.base,d=b.liveDistrictAt(floor[0],floor[2]);
+ const reservedAt=(...p)=>settlementCellProtected(world,...p),original=JSON.stringify(world.save());
+ assert.equal(b.legacyBlockAt(...floor),BLOCK.AIR);assert.equal(d.caveMaterialAt(...floor,BLOCK.AIR),BLOCK.STONE);
+ assert.equal(world.get(...floor),BLOCK.STONE);assert.equal(world.get(...at),BLOCK.AIR);
+ assert.equal(inspectTerrainPreparationCell(world,at,'fill',{reservedAt}).ok,false);
+ assert.deepEqual(inspectPrestigeOrdinaryCaveFill(world,at,{reservedAt}),{ok:true,material:BLOCK.AIR});
+ assert.equal(inspectPrestigeOrdinaryCaveAdjacentCut(world,floor,{reservedAt}).ok,false);
+ assert.equal(inspectPrestigeOrdinaryCaveFill(world,floor,{reservedAt}).ok,false);
+ assert.equal(inspectPrestigeOrdinaryCaveFill(world,at,{reservedAt:(...p)=>reservedAt(...p)||p.join()===floor.join()}).reason,'reserved');
+ const sideFill=[-1231,2,1936],sideStone=[-1232,2,1936],sideDistrict=b.liveDistrictAt(sideStone[0],sideStone[2]);
+ assert.equal(sideDistrict.caveMaterialAt(...sideStone,BLOCK.AIR),BLOCK.STONE);
+ assert.deepEqual(inspectPrestigeOrdinaryCaveFill(world,sideFill,{reservedAt}),{ok:true,material:BLOCK.AIR});
+ assert.equal(inspectPrestigeOrdinaryCaveFill(world,sideStone,{reservedAt}).ok,false);
+ assert.equal(inspectPrestigeOrdinaryCaveFill(world,sideFill,{reservedAt:(...p)=>reservedAt(...p)||p.join()===sideStone.join()}).reason,'reserved');
+ assert.equal(JSON.stringify(world.save()),original);
+ assert(world.set(...floor,BLOCK.DIRT));
+ assert.equal(inspectPrestigeOrdinaryCaveFill(world,at,{reservedAt}).reason,'saved-edit');
+});

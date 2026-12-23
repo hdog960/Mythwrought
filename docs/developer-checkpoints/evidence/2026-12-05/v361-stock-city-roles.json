@@ -1,0 +1,66 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:-88:-3:-1",
+    "seed": -88,
+    "generator": "mythwrought-world-ascension-v45"
+  },
+  "namespace": "combined",
+  "chromium": "156.0.8078.79",
+  "placementSha256": "753e01aa7b8224faa2cb142a6dae2b122af291f6489f9c929875a3bbd6af83a3",
+  "pavedStageSha256": "c5e1c787d53737fa3b6ae98b3269c8d97c28921306bdc3dab40e9a6099807d18",
+  "receiptRevisions": [
+    1,
+    2
+  ],
+  "revokedAuthorityRefused": true,
+  "exactColdOrdinarySave": true,
+  "roadRetryReplayed": true,
+  "unrelatedOrdinarySavePreserved": true,
+  "stockStartupRecoveredCommittedJournal": true,
+  "nativeBaseCharacters": 10528282,
+  "storedBaseCharacters": 1331742,
+  "cityRoles": {
+    "worker": {
+      "marketWorker": {
+        "id": "citizen:cinnabar:-88:-3:-1:market-worker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-market-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-1z141wo-1",
+          "position": [
+            -1929.5,
+            13,
+            -310.3586666666665
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "awake": 1
+    },
+    "patrol": {
+      "guard": {
+        "id": "citizen:saffroncup-street:-88:guard",
+        "registrationRevision": 1,
+        "placementRevision": 2,
+        "intent": "patrol-east",
+        "restored": false,
+        "actor": {
+          "id": "mob-1z141wo-2",
+          "position": [
+            -2005.4753244444446,
+            9.930069878472223,
+            -286.5
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "awake": 3
+    },
+    "residents": 32,
+    "awakeLimit": 8
+  }
+}

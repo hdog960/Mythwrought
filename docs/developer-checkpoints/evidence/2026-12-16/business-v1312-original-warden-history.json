@@ -1,0 +1,107 @@
+{
+  "extraction": {
+    "receiptScope": "exact existing stock r187 active tape only",
+    "archiveSha256": "120fd5b15c72eaca70cdf6c8563a74fad38a688e6a973978e99c19630ef6df80",
+    "idbBlobSha256": "b5937e3ea02c69bec8cd652cbbb4ecefb7b1dd170f2af2305a1e6c063e83665a",
+    "decompressedBytes": 5911907,
+    "matchingTapeOffsets": [
+      7274,
+      2965311
+    ],
+    "bytes": 2946412,
+    "sha": "cafd609cd418d96a34c806e34eea943ef3e8251e215422f4b137bb2d80ac0d3e",
+    "identity": {
+      "seed": 27206,
+      "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+      "dimension": "overworld",
+      "startTime": 720000000,
+      "spawn": {
+        "x": 0.5,
+        "y": 6,
+        "z": 0.5,
+        "yaw": 3.141592653589793,
+        "pitch": -0.12
+      },
+      "profile": {
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "kind": "mythwrought-generation-profile",
+        "seed": 27206,
+        "version": 1
+      }
+    },
+    "clock": 1829150000,
+    "runtime": {
+      "health": 100,
+      "movement": {
+        "coyote": 0.09,
+        "jumpBuffer": 0,
+        "onGround": true,
+        "vX": 0,
+        "vY": 0,
+        "vZ": 0
+      },
+      "pending": null,
+      "stepTarget": null
+    },
+    "victory": {
+      "at": 1827960000,
+      "kind": "action",
+      "receipt": {
+        "domain": "explore",
+        "operation": "needlewalk-register-outcome",
+        "inventory": [
+          [
+            "veilreach:artifact:warden-vane",
+            {
+              "count": 1
+            }
+          ]
+        ],
+        "equipment": [],
+        "outcome": {
+          "awards": [
+            {
+              "itemId": "veilreach:artifact:warden-vane",
+              "quantity": 1
+            }
+          ],
+          "defeated": "veilreach:needlewalk-survey-vault-v1:27206/encounter:needlewatch-warden:boss",
+          "kind": "needlewatch-warden-defeated"
+        },
+        "provenance": {
+          "actor": "player:forgotten-depths",
+          "attempt": "veilreach:needlewalk-survey-vault:frontier-needlewatch-warden",
+          "claim": "veilreach:needlewalk-survey-vault:frontier-needlewatch-warden",
+          "ledger": "gi2:needlewalk-survey-vault-v1",
+          "revision": 12,
+          "source": "artifice:loot:needlewatch-warden",
+          "sourceRevision": "needlewalk-survey-vault-v1"
+        }
+      }
+    }
+  },
+  "replay": {
+    "scope": "native historical replay of the actual stock original Warden victory",
+    "seed": 27206,
+    "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+    "sourceSha": "cafd609cd418d96a34c806e34eea943ef3e8251e215422f4b137bb2d80ac0d3e",
+    "archiveSha": "d12f9c48e7dbb4154f93c88243e971549b41ddccabdbd21799bccb4e3dc2c401",
+    "originalEventCount": 162249,
+    "archiveEventCount": 162251,
+    "victoryAt": 1827960000,
+    "pastInventoryAtVictory": [
+      [
+        "veilreach:artifact:warden-vane",
+        {
+          "count": 1
+        }
+      ]
+    ],
+    "activeLifeVanes": 0,
+    "fastestSuccessful": 1827960000,
+    "completeArchiveRecovery": true,
+    "activeHistoricalLives": 0,
+    "appliedOutsideDurableRestore": 162251,
+    "nativeWallMs": 19870.559023
+  }
+}

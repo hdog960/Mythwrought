@@ -1,0 +1,247 @@
+{
+  "seed": -757,
+  "generator": "mythwrought-world-ascension-v121",
+  "site": "aw:underground25:entry-trial:3009692879:-1288:-63:544:3",
+  "originalEvidenceSha256": "02f9571191ee17b01c5d99071cee0682b53d990ecae38f06414b57db76c9ebf9",
+  "originalRouteSha256": "c830af74ebf2dda5c169b9038c8ec8cd945a1b3265563e8d0442b86008c5cc96",
+  "arrival": {
+    "dimension": "aetherwilds_v1",
+    "x": 296.5,
+    "feet": 23,
+    "z": 1225.5,
+    "rod": {
+      "dimension": "aetherwilds_v1",
+      "x": 297,
+      "y": 23,
+      "z": 1225
+    }
+  },
+  "positions": 2726,
+  "arrivalCourse": {
+    "forward": {
+      "ok": true,
+      "frames": 44672,
+      "reached": 2726,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 43071,
+      "reached": 2726,
+      "reason": null
+    }
+  },
+  "caveCourse": {
+    "forward": {
+      "ok": true,
+      "frames": 341,
+      "reached": 25,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 341,
+      "reached": 25,
+      "reason": null
+    }
+  },
+  "entryCourse": {
+    "forward": {
+      "ok": true,
+      "frames": 270,
+      "reached": 20,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 270,
+      "reached": 20,
+      "reason": null
+    }
+  },
+  "trialCourse": {
+    "forward": {
+      "ok": true,
+      "frames": 369,
+      "reached": 27,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 369,
+      "reached": 27,
+      "reason": null
+    }
+  },
+  "roomCourses": [
+    {
+      "forward": {
+        "ok": true,
+        "frames": 242,
+        "reached": 18,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 242,
+        "reached": 18,
+        "reason": null
+      }
+    },
+    {
+      "forward": {
+        "ok": true,
+        "frames": 566,
+        "reached": 34,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 475,
+        "reached": 34,
+        "reason": null
+      }
+    }
+  ],
+  "rooms": [
+    {
+      "name": "Bone gallery",
+      "center": [
+        -1226,
+        -63,
+        544
+      ]
+    },
+    {
+      "name": "Sun sanctum",
+      "center": [
+        -1198,
+        -68,
+        539
+      ]
+    }
+  ],
+  "changed": 15075,
+  "changedDigest": "9f277e617bdb447203ab2fd13081c524d9a1a27768ad758063d4832fbce995fe",
+  "receipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "ordinary-player",
+        "source": "aetherwilds:regional-trial",
+        "sourceRevision": "native-counterweight-modelled-arrival",
+        "expectedRevision": 0,
+        "attemptId": "1",
+        "evidence": "{\"target\":{\"kind\":\"regional-entry\",\"region\":\"counterweight\",\"position\":{\"x\":-1269,\"y\":-63,\"z\":544},\"cell\":[-1267,-62,544]},\"tick\":null}"
+      },
+      "claim": "aw:underground25:entry-trial:3009692879:-1288:-63:544:3:1",
+      "outcome": "{\"action\":\"regional-entry\",\"region\":\"counterweight\",\"site\":\"aw:underground25:entry-trial:3009692879:-1288:-63:544:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"room\":\"aw:dungeon-room:5:trial\",\"kind\":\"sun-counterweights\",\"revision\":0,\"values\":[0,0,0],\"progress\":0,\"lastTick\":null,\"complete\":false}}"
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "ordinary-player",
+        "source": "aetherwilds:regional-trial",
+        "sourceRevision": "native-counterweight-modelled-arrival",
+        "expectedRevision": 1,
+        "attemptId": "2",
+        "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"counterweight\",\"ordinal\":0,\"position\":{\"x\":-1258,\"y\":-63,\"z\":544},\"cell\":[-1258,-62,543],\"weight\":[-1259,-62,543]},\"tick\":null}"
+      },
+      "claim": "aw:underground25:entry-trial:3009692879:-1288:-63:544:3:2",
+      "outcome": "{\"action\":\"regional-device\",\"region\":\"counterweight\",\"site\":\"aw:underground25:entry-trial:3009692879:-1288:-63:544:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"sun-counterweights\",\"room\":\"aw:dungeon-room:5:trial\",\"revision\":1,\"expectedRevision\":0,\"values\":[1,0,0],\"progress\":0,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+    },
+    {
+      "revision": 3,
+      "request": {
+        "actorId": "ordinary-player",
+        "source": "aetherwilds:regional-trial",
+        "sourceRevision": "native-counterweight-modelled-arrival",
+        "expectedRevision": 2,
+        "attemptId": "3",
+        "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"counterweight\",\"ordinal\":0,\"position\":{\"x\":-1258,\"y\":-63,\"z\":544},\"cell\":[-1258,-62,543],\"weight\":[-1257,-62,543]},\"tick\":null}"
+      },
+      "claim": "aw:underground25:entry-trial:3009692879:-1288:-63:544:3:3",
+      "outcome": "{\"action\":\"regional-device\",\"region\":\"counterweight\",\"site\":\"aw:underground25:entry-trial:3009692879:-1288:-63:544:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"sun-counterweights\",\"room\":\"aw:dungeon-room:5:trial\",\"revision\":2,\"expectedRevision\":1,\"values\":[2,0,0],\"progress\":0,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+    },
+    {
+      "revision": 4,
+      "request": {
+        "actorId": "ordinary-player",
+        "source": "aetherwilds:regional-trial",
+        "sourceRevision": "native-counterweight-modelled-arrival",
+        "expectedRevision": 3,
+        "attemptId": "4",
+        "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"counterweight\",\"ordinal\":1,\"position\":{\"x\":-1253,\"y\":-63,\"z\":544},\"cell\":[-1253,-62,543],\"weight\":[-1254,-62,543]},\"tick\":null}"
+      },
+      "claim": "aw:underground25:entry-trial:3009692879:-1288:-63:544:3:4",
+      "outcome": "{\"action\":\"regional-device\",\"region\":\"counterweight\",\"site\":\"aw:underground25:entry-trial:3009692879:-1288:-63:544:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"sun-counterweights\",\"room\":\"aw:dungeon-room:5:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[2,1,0],\"progress\":0,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+    },
+    {
+      "revision": 5,
+      "request": {
+        "actorId": "ordinary-player",
+        "source": "aetherwilds:regional-trial",
+        "sourceRevision": "native-counterweight-modelled-arrival",
+        "expectedRevision": 4,
+        "attemptId": "5",
+        "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"counterweight\",\"ordinal\":1,\"position\":{\"x\":-1253,\"y\":-63,\"z\":544},\"cell\":[-1253,-62,543],\"weight\":[-1252,-62,543]},\"tick\":null}"
+      },
+      "claim": "aw:underground25:entry-trial:3009692879:-1288:-63:544:3:5",
+      "outcome": "{\"action\":\"regional-device\",\"region\":\"counterweight\",\"site\":\"aw:underground25:entry-trial:3009692879:-1288:-63:544:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"sun-counterweights\",\"room\":\"aw:dungeon-room:5:trial\",\"revision\":4,\"expectedRevision\":3,\"values\":[2,2,0],\"progress\":0,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+    },
+    {
+      "revision": 6,
+      "request": {
+        "actorId": "ordinary-player",
+        "source": "aetherwilds:regional-trial",
+        "sourceRevision": "native-counterweight-modelled-arrival",
+        "expectedRevision": 5,
+        "attemptId": "6",
+        "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"counterweight\",\"ordinal\":2,\"position\":{\"x\":-1248,\"y\":-63,\"z\":544},\"cell\":[-1248,-62,543],\"weight\":[-1249,-62,543]},\"tick\":null}"
+      },
+      "claim": "aw:underground25:entry-trial:3009692879:-1288:-63:544:3:6",
+      "outcome": "{\"action\":\"regional-device\",\"region\":\"counterweight\",\"site\":\"aw:underground25:entry-trial:3009692879:-1288:-63:544:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"sun-counterweights\",\"room\":\"aw:dungeon-room:5:trial\",\"revision\":5,\"expectedRevision\":4,\"values\":[2,2,1],\"progress\":0,\"lastTick\":null,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+    },
+    {
+      "revision": 7,
+      "request": {
+        "actorId": "ordinary-player",
+        "source": "aetherwilds:regional-trial",
+        "sourceRevision": "native-counterweight-modelled-arrival",
+        "expectedRevision": 6,
+        "attemptId": "7",
+        "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"counterweight\",\"ordinal\":2,\"position\":{\"x\":-1248,\"y\":-63,\"z\":544},\"cell\":[-1248,-62,543],\"weight\":[-1247,-62,543]},\"tick\":null}"
+      },
+      "claim": "aw:underground25:entry-trial:3009692879:-1288:-63:544:3:7",
+      "outcome": "{\"action\":\"regional-device\",\"region\":\"counterweight\",\"site\":\"aw:underground25:entry-trial:3009692879:-1288:-63:544:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"sun-counterweights\",\"room\":\"aw:dungeon-room:5:trial\",\"revision\":6,\"expectedRevision\":5,\"values\":[2,2,2],\"progress\":0,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"}}"
+    },
+    {
+      "revision": 8,
+      "request": {
+        "actorId": "ordinary-player",
+        "source": "aetherwilds:regional-trial",
+        "sourceRevision": "native-counterweight-modelled-arrival",
+        "expectedRevision": 7,
+        "attemptId": "8",
+        "evidence": "{\"target\":{\"kind\":\"regional-gallery\",\"region\":\"counterweight\",\"position\":{\"x\":-1243,\"y\":-63,\"z\":544},\"cell\":[-1242,-62,544]},\"tick\":null}"
+      },
+      "claim": "aw:underground25:entry-trial:3009692879:-1288:-63:544:3:8",
+      "outcome": "{\"action\":\"regional-gallery\",\"region\":\"counterweight\",\"site\":\"aw:underground25:entry-trial:3009692879:-1288:-63:544:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"sun-counterweights\",\"room\":\"aw:dungeon-room:5:trial\",\"revision\":6,\"expectedRevision\":5,\"values\":[2,2,2],\"progress\":0,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"gallery\":\"trial-verified\"}"
+    },
+    {
+      "revision": 9,
+      "request": {
+        "actorId": "ordinary-player",
+        "source": "aetherwilds:regional-trial",
+        "sourceRevision": "native-counterweight-modelled-arrival",
+        "expectedRevision": 8,
+        "attemptId": "9",
+        "evidence": "{\"target\":{\"kind\":\"regional-sanctum\",\"region\":\"counterweight\",\"position\":{\"x\":-1226,\"y\":-63,\"z\":544}},\"tick\":null}"
+      },
+      "claim": "aw:underground25:entry-trial:3009692879:-1288:-63:544:3:9",
+      "outcome": "{\"action\":\"regional-sanctum\",\"region\":\"counterweight\",\"site\":\"aw:underground25:entry-trial:3009692879:-1288:-63:544:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"sun-counterweights\",\"room\":\"aw:dungeon-room:5:trial\",\"revision\":6,\"expectedRevision\":5,\"values\":[2,2,2],\"progress\":0,\"lastTick\":null,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"gallery\":\"trial-verified\",\"sanctum\":\"gallery-verified\"}"
+    }
+  ],
+  "exactColdReceiptAndTerrain": true,
+  "physicalWeightRefusals": 12
+}

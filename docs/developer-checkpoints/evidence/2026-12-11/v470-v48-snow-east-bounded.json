@@ -1,0 +1,74 @@
+{
+  "schema": "mythwrought.bounded-builder-source.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "records": [
+    {
+      "canonicalId": "r1:bathhouse:snow:small:001",
+      "version": "928dba3be2ebfef2b745b37d1b9118fbbf5c647567c8d0425d5ba7f110ab21aa",
+      "sourceBlob": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "sourcePath": "src/building-pool/roadmap-1b/m2-community-structures.mjs",
+      "sourceExport": "buildSnowWarmingBath",
+      "producerId": "r1:bathhouse:snow:small:001",
+      "bytes": 172501
+    },
+    {
+      "canonicalId": "r1:farm-barn:snow:small:001",
+      "version": "7b0cfe0ae6db3f2bdfe717ee2d57bc232e2f056636d3f4aa757815425c362703",
+      "sourceBlob": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "sourcePath": "src/building-pool/roadmap-1b/m2-community-structures.mjs",
+      "sourceExport": "buildSnowRootBarn",
+      "producerId": "r1:farm-barn:snow:small:001",
+      "bytes": 178694
+    },
+    {
+      "canonicalId": "r1:greenhouse:snow:small:001",
+      "version": "8d236275eadd1806e2bf26b5ec3f353c0e900ebde3e54871329a5e0f2155c1cd",
+      "sourceBlob": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "sourcePath": "src/building-pool/roadmap-1b/m2-asymmetric-services.mjs",
+      "sourceExport": "getM2Asymmetric1BPlans",
+      "producerId": "r1:greenhouse:snow:small:001",
+      "bytes": 190840
+    },
+    {
+      "canonicalId": "r1:house:snow:small:001",
+      "version": "fe4f348ad2062c1e35a174e86d3b3c6ea52c99c30a84d855bae6620936bc39da",
+      "sourceBlob": "b0c07602dd5625aed10d42f566bb60e18fa661dc",
+      "sourcePath": "src/building-pool/roadmap-1a/legacy-buildings.mjs",
+      "sourceExport": "getM1Blueprints",
+      "producerId": "r1:house:snow:small:001",
+      "bytes": 104112
+    },
+    {
+      "canonicalId": "r1:stable:snow:small:004",
+      "version": "6911280dc0fbba4aa2e007b9cf1412467b99196a457899ef1ab1192a46c5fdec",
+      "sourceBlob": "1f18ecec08d88ce76080f0d70ad113a17044f31d",
+      "sourcePath": "src/building-pool/roadmap-1b/m2-community-expansion.mjs",
+      "sourceExport": "buildIcetrailStable",
+      "producerId": "r1:stable:snow:small:004",
+      "bytes": 227025
+    },
+    {
+      "canonicalId": "r1:tavern:snow:small:001",
+      "version": "b8c5ce3276c99413493356438de6e5253a12f94e4fec4a924802919c099f4224",
+      "sourceBlob": "b0c07602dd5625aed10d42f566bb60e18fa661dc",
+      "sourcePath": "src/building-pool/roadmap-1a/legacy-buildings.mjs",
+      "sourceExport": "getM1Blueprints",
+      "producerId": "r1:tavern:snow:small:001",
+      "bytes": 111141
+    }
+  ],
+  "cohortSha256": "7f53995bc84fe7c014fcdd78ec408c7be6bdd4d3090728107585a570ed84a240",
+  "manifestSha256": "a927bfa8d0f5f76749814430fca8d89a9a49a59cd3d397063177cda75a2fad97",
+  "catalogIdentities": 3030,
+  "independentlyVerifiedVersions": 6,
+  "eagerVersions": 619,
+  "eagerProducerGroups": 107,
+  "totalGeometryBytes": 984313,
+  "largestReadBytes": 227025,
+  "metadataReadWithoutGeometry": true,
+  "duplicateDispatchesOnce": true,
+  "concurrentBoundChecked": true,
+  "staleCorruptOversizeRefused": true,
+  "productionAdmissions": 0
+}

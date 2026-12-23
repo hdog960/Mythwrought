@@ -1,0 +1,99 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1518278573:-13:-5",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:lighthouse:mountain:small:001",
+    "sourceVersion": "8f00650c46b278845b78dcc31ec3783ac91c23f877d2bb4b77170baf689347c5",
+    "origin": [
+      -9548,
+      17,
+      -3513
+    ],
+    "turns": 0
+  },
+  "proofHash": "ff1127399385087005714732051ee838ea7435a576dd4b70a03d0cc8b66f6198",
+  "version": "20261222-v1543992",
+  "manifest": "c793991518d2c19981a66d8f55bcb38058373729e8ab680bedb9e3583d62b027",
+  "errors": [],
+  "visualOnly": true,
+  "approved": false,
+  "elapsed": {
+    "verified-update": 12547,
+    "retained-owner-match": 43155,
+    "legal-grounded-camera": 43655,
+    "actual-image-or-exact-refusal": 45466
+  },
+  "oldRelease": "20261222-alpha-highpass-visual-trial-b",
+  "newRelease": "20261222-alpha-highpass-visible-priority-trial-c",
+  "ground": [
+    -9552,
+    17,
+    -3520,
+    504
+  ],
+  "pose": {
+    "x": -9551.5,
+    "z": -3519.5,
+    "feet": 17.001535642000004,
+    "yaw": 3.141592653589793,
+    "seed": 1518278573,
+    "creative": false,
+    "onGround": true
+  },
+  "target": [
+    -9540.5,
+    28.5,
+    -3505.5
+  ],
+  "visual": {
+    "ok": false,
+    "reason": "actual-image-refused",
+    "occupancy": {
+      "count": 1030,
+      "roof": 138,
+      "failures": [],
+      "ok": true
+    },
+    "frame": {
+      "ready": true,
+      "reason": "capture-for-review",
+      "expected": [
+        "-596,-219",
+        "-596,-220",
+        "-597,-219",
+        "-597,-220",
+        "sky:-596,-219,0",
+        "sky:-596,-220,0",
+        "sky:-597,-219,0",
+        "sky:-597,-219,1",
+        "sky:-597,-220,0",
+        "sky:-597,-220,1"
+      ],
+      "offscreen": [],
+      "ineligible": [],
+      "missing": [],
+      "pending": [],
+      "notDrawn": [],
+      "aimError": {
+        "yaw": 0,
+        "pitch": 0
+      },
+      "legal": true,
+      "aimed": true,
+      "fresh": true,
+      "healthy": true,
+      "frame": 80
+    },
+    "review": {
+      "accepted": false,
+      "reason": "Awaiting actual independent PNG review",
+      "sha256": "bb26ee41f0c7e1fdc5ccc3ee0cb0f10199ccd547895b517ad4eda694daacf7ba"
+    }
+  },
+  "savedOwnersUnchanged": true,
+  "captureReady": true,
+  "elapsedMs": 45638
+}

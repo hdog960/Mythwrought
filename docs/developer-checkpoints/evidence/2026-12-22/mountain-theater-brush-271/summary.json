@@ -1,0 +1,852 @@
+{
+  "ok": true,
+  "state": "detached-ordinary-theater",
+  "metrics": {
+    "poses": 37636,
+    "columns": 8788,
+    "bearingRequests": 17559,
+    "supported": 0,
+    "scored": 0,
+    "checks": 0,
+    "waterColumns": 9350,
+    "refusals": {
+      "plot-reserved": 35292,
+      "foundation-depth": 2344
+    },
+    "staticClaims": {
+      "landmark": 568
+    },
+    "hardFootprintPreflight": {
+      "noRoom": false,
+      "turns": 1,
+      "poses": 9409,
+      "ms": 27
+    },
+    "footprintSpace": {
+      "afterStatic": {
+        "0": 3243,
+        "1": 3216,
+        "2": 3243,
+        "3": 3216
+      },
+      "deniedColumns": {
+        "noBearing": 17,
+        "water": 0,
+        "ownerOrBuffer": 0
+      },
+      "deniedColumnSamples": [
+        {
+          "at": [
+            -1276,
+            11137
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            -1275,
+            11137
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            -1274,
+            11137
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            -1273,
+            11138
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            -1247,
+            11144
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            -1261,
+            11107
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            -1262,
+            11108
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            -1277,
+            11139
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            -1277,
+            11140
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            -1276,
+            11141
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            -1277,
+            11168
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        },
+        {
+          "at": [
+            -1321,
+            11116
+          ],
+          "reason": "noBearing",
+          "biome": "mountain",
+          "top": null
+        }
+      ],
+      "afterObservedColumns": {
+        "0": 532,
+        "1": 640,
+        "2": 532,
+        "3": 640
+      }
+    },
+    "maskRefusals": 35275,
+    "reservationReads": 8788,
+    "repairedBearingColumns": [
+      {
+        "at": [
+          -1304,
+          11088
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1305,
+          11088
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1306,
+          11088
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1304,
+          11087
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1305,
+          11087
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1309,
+          11089
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1306,
+          11087
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1304,
+          11086
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1307,
+          11087
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1305,
+          11086
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1309,
+          11088
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1303,
+          11085
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1302,
+          11085
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1301,
+          11085
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1306,
+          11086
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1304,
+          11085
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1310,
+          11088
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1307,
+          11086
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1305,
+          11085
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1309,
+          11087
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1303,
+          11084
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1306,
+          11085
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1304,
+          11084
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1310,
+          11087
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1307,
+          11085
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1305,
+          11084
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1303,
+          11083
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1304,
+          11083
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1305,
+          11083
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1303,
+          11082
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1304,
+          11082
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1305,
+          11082
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1303,
+          11081
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1304,
+          11081
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1309,
+          11083
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1305,
+          11081
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1303,
+          11080
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1310,
+          11083
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1306,
+          11081
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1304,
+          11080
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1309,
+          11082
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1307,
+          11081
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1305,
+          11080
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1308,
+          11081
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1310,
+          11082
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1303,
+          11079
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1306,
+          11080
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1304,
+          11079
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1309,
+          11081
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1307,
+          11080
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1305,
+          11079
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1310,
+          11081
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1308,
+          11080
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1303,
+          11078
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1306,
+          11079
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1304,
+          11078
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1309,
+          11080
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1307,
+          11079
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1305,
+          11078
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1308,
+          11079
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1303,
+          11077
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1306,
+          11078
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1304,
+          11077
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1307,
+          11078
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1305,
+          11077
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1306,
+          11077
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1303,
+          11076
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1304,
+          11076
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1307,
+          11077
+        ],
+        "fills": 1
+      },
+      {
+        "at": [
+          -1305,
+          11076
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1306,
+          11076
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          -1303,
+          11075
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1304,
+          11075
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          -1303,
+          11074
+        ],
+        "fills": 3
+      }
+    ],
+    "ordinaryTheaterHillAttempts": [
+      {
+        "origin": [
+          -1304,
+          17,
+          11097
+        ],
+        "reason": "no-solid-contact",
+        "at": [
+          -1302,
+          6,
+          11094
+        ]
+      }
+    ],
+    "ordinaryTheaterHill": {
+      "poses": 8458,
+      "columns": 1770,
+      "bearingRequests": 3548,
+      "checks": 1,
+      "footprintSpace": {
+        "afterStatic": {
+          "0": 3243,
+          "1": 3216,
+          "2": 3243,
+          "3": 3216
+        },
+        "deniedColumns": {
+          "noBearing": 0,
+          "water": 0,
+          "ownerOrBuffer": 0
+        },
+        "afterObservedColumns": {
+          "0": 3243,
+          "1": 3216,
+          "2": 3243,
+          "3": 3216
+        }
+      },
+      "maskRefusals": 0,
+      "reservationReads": 1767,
+      "roadOutletRefusals": {},
+      "refusals": {
+        "outside-exact-pose": 8457
+      }
+    }
+  },
+  "selectedContract": {
+    "basis": "single-trade-constructor",
+    "turnBasisSha256": "870835e9461e665b8c44ced6c304f022b0a11f435101839b1bc2224425b0e06a",
+    "placementContractSha256": "691747a2ba67a6d1ad964543c3650c99f41caa6d1c41c1d3d102ad2bc4071128",
+    "turns": 1
+  },
+  "pose": {
+    "origin": [
+      -1317,
+      14,
+      11116
+    ],
+    "turns": 1
+  },
+  "foundationCells": 0,
+  "contacts": 1213,
+  "approaches": [
+    [
+      [
+        -1278,
+        15,
+        11136
+      ],
+      [
+        -1277,
+        14,
+        11136
+      ],
+      [
+        -1276,
+        14,
+        11136
+      ],
+      [
+        -1275,
+        14,
+        11136
+      ],
+      [
+        -1274,
+        14,
+        11136
+      ]
+    ]
+  ],
+  "route": [
+    [
+      -1271,
+      14,
+      11136
+    ],
+    [
+      -1272,
+      14,
+      11136
+    ],
+    [
+      -1273,
+      14,
+      11136
+    ],
+    [
+      -1274,
+      14,
+      11136
+    ]
+  ],
+  "hill": {
+    "fills": 12496,
+    "authenticCanopyCells": 0,
+    "brushSha256": "b5cdd44f4a6db5f521187e9d93178fb68c6fe5e0a018b194254b4dfc9118f4b6"
+  },
+  "entrances": [
+    {
+      "door": {
+        "index": 0,
+        "at": [
+          -1279,
+          16,
+          11136
+        ],
+        "facing": "east"
+      },
+      "forward": true,
+      "reverse": true
+    }
+  ],
+  "pendingTheater": {
+    "canonicalId": "r2:theater:mountain:medium:01",
+    "sourceVersion": "20cae591f59f030425caf91c614fbc0af4b6a2699395a0ab01595c521d640496",
+    "placementContractSha256": "51a5ed97008923740c891021152d51371940c7204d5000fc16d596ed3014d837",
+    "turnBasisSha256": "870835e9461e665b8c44ced6c304f022b0a11f435101839b1bc2224425b0e06a",
+    "biome": "mountain",
+    "size": "medium",
+    "sourceBlob": "d589b0ffc718e8c4e79c025946090e2edce746f4",
+    "targets": 6
+  },
+  "theaterSetupMs": 731,
+  "ordinarySha256": "6fa54cab40b55fe96ebb489ff794f209e2aa2977571ea33fec61a15fd00b3cd2",
+  "inputSha256": "60ef97263fa1d81e033f2169886a26567b33e9300bf071f1550456e1ebd7eae7",
+  "beforeSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+  "source": {
+    "canonicalId": "r2:theater:mountain:medium:01",
+    "sourceVersion": "20cae591f59f030425caf91c614fbc0af4b6a2699395a0ab01595c521d640496",
+    "placementContractSha256": "51a5ed97008923740c891021152d51371940c7204d5000fc16d596ed3014d837",
+    "turnContracts": [
+      {
+        "turns": 0,
+        "placementContractSha256": "51a5ed97008923740c891021152d51371940c7204d5000fc16d596ed3014d837"
+      },
+      {
+        "turns": 1,
+        "placementContractSha256": "691747a2ba67a6d1ad964543c3650c99f41caa6d1c41c1d3d102ad2bc4071128"
+      },
+      {
+        "turns": 2,
+        "placementContractSha256": "982645a486143a4daaee0e642161ef07ac08f4fadb1cd2ff8b025171b10c3ada"
+      },
+      {
+        "turns": 3,
+        "placementContractSha256": "bbc7ce90d535497b316a1a727679a7dee65e8a88e7effc29a55a159bb29edbb6"
+      }
+    ]
+  },
+  "siteSha256": "8148cfd22e3b306cfd164e7158f93479a9c980b3e79261ffc15340dcd6acff30",
+  "sourceUnchanged": true,
+  "milliseconds": 54177,
+  "authority": "detached-only",
+  "admitted": false
+}

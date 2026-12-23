@@ -1,0 +1,464 @@
+{
+  "schema": "mythwrought.mothlight-current-read-only-projection.v1",
+  "old": "79e07c24a3b4428c318d854d490676469edd1660",
+  "current": "5d3f10302085bf5d4ddc41fa65feb0d1e3ff26fd",
+  "seal": "04d0e16340e0704b6be4a9a113c21f55f6607b9a6c34902c0475215d8b656c17",
+  "assetCount": 1631,
+  "changed": [
+    "docs/developer-checkpoints/evidence/2026-12-22/four-winds-local-outlet-native/.gitattributes",
+    "docs/developer-checkpoints/evidence/2026-12-22/four-winds-local-outlet-native/README.md",
+    "docs/developer-checkpoints/evidence/2026-12-22/four-winds-local-outlet-native/native-result.json",
+    "tests/civ-ordinary-theater-admission-browser.mjs",
+    "tests/civ-rank-local-road-outlets.test.mjs",
+    "tests/theater-fast-flat-source.test.mjs",
+    "tools/civilization/ordinary-theater-admission-ticket.mjs",
+    "tools/civilization/rank-local-road-outlets.md",
+    "tools/civilization/rank-local-road-outlets.mjs",
+    "tools/civilization/theater-fast-route-complement.mjs"
+  ],
+  "tools": {
+    "tests/civ-ordinary-theater-admission-browser.mjs": "59b7b8954478fddafd1ce16d9c9dab48321bc83bacfe8c0da3caf8bbf496d78d",
+    "tools/civilization/ordinary-theater-admission-ticket.mjs": "8fe9d0a8cbbcd00c3b76db51d6c3c1b2566e17013ec434a46bcb996a66b4aef4",
+    "tools/civilization/theater-fast-route-complement.mjs": "e127fb6dbd52db308665220436234d3560df47d0f8731201014408c4ed1c5644"
+  },
+  "ticketSha256": "55cfddaee595f9c12cac6c4b4966455685e00f2bbc0008899cc5e19bbf9cf749",
+  "sites": [
+    {
+      "deposit": {
+        "schema": "mythwrought.ordinary-theater-native-deposit.v1",
+        "ticketSha256": "55cfddaee595f9c12cac6c4b4966455685e00f2bbc0008899cc5e19bbf9cf749",
+        "slotIndex": 0,
+        "requestSha256": "3da94fceebf732232e5c32d039b9fb81fe8802a0d4745ba5931ee72856944370",
+        "ordinarySha256": "42891ce0338536c0ea99adb0be3605ade94155ccec7c69d246de05711baffcd9",
+        "summarySha256": "14c89522d93c3567756c31e10e1969e31145309f8faca4c905b22e2cd0127263",
+        "stages": [
+          "756afb3e88e824f92dd613a4ede8ca63243bd6f36394e45b3f03a6a7bd4d0038",
+          "708665b448122c392103a5acb1ca1416c75ae7e322e1f9af122b889053b419b3"
+        ],
+        "scope": {
+          "seed": 167826651,
+          "generator": "mythwrought-world-ascension-v120",
+          "site": "civ:surface-v1:167826651:-1:-1"
+        },
+        "plot": {
+          "canonicalId": "r2:theater:enchanted-forest:small:02",
+          "sourceVersion": "c7ca3f6112f5b2f90caf18ad5d193e66c80917b721e94c1f0d44de4cb5a03875",
+          "origin": [
+            -483,
+            10,
+            -417
+          ],
+          "turns": 1
+        },
+        "selected": {
+          "turns": 1,
+          "placementContractSha256": "fd9af4672665131db3d77eb301097a4749a2ac4287c66b59f8cbddeb2dc40e68"
+        },
+        "roads": [
+          "-440,11,-400",
+          "-441,11,-400"
+        ],
+        "banks": {
+          "base": "c692a1327e9da2faefed5f6fe988d6135ffbd012e27e23cb03f081603c917d84",
+          "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+          "pack2": "8582bdb282a1d85150ab42bafbe8bb77ea8260fdf527e860a1778d074e7f1ea4",
+          "manual14": "99a907a167725963c37d0192eb77b3ac5ea51eb864b936a6b49a8a8d604b5163",
+          "pack5": "2172d3cf879c17ef3dd6d724c4577fec0a7866111ac1da45b5bdc1f2ecca2e8a",
+          "pack3": "22de268c95ef280c20dd82cf52dd6d91cad848b98073c21554f831ca86344068"
+        },
+        "authority": false
+      },
+      "observation": {
+        "schema": "mythwrought.ordinary-theater-fast-installed-observation.v1",
+        "movementPolicy": "native-full-plus-installed-representative-v1",
+        "nativeRouteSha256": "b6d1d5d7aa2154bca01c09a81b281645bb81430304841cb8b59f5d38d90130e1",
+        "nativeDepositSha256": "e659b84f0f0bf72533963d86e9773bd74fc00ab365cc84c2a47ff57839b08800",
+        "ticketSha256": "55cfddaee595f9c12cac6c4b4966455685e00f2bbc0008899cc5e19bbf9cf749",
+        "slotIndex": 0,
+        "reportSha256": "cd95933ddd5355cad2a6fb0303d6d04b7a758da43e2d11632a62e3a0158ed442",
+        "scope": {
+          "seed": 167826651,
+          "generator": "mythwrought-world-ascension-v120",
+          "site": "civ:surface-v1:167826651:-1:-1"
+        },
+        "audience": [
+          -452.5,
+          12,
+          -399.5
+        ],
+        "authority": false
+      },
+      "visuals": {
+        "front": "b8b5e136507e408e071d5084d8e0c8ce7135c0dec7ea2b62b212dcc480c31d50",
+        "inside": "068c14f427929473d857edd09809ab1e483f34815a65501b4c3d8ec2add3c05e",
+        "returned": "b79542ff7bbc5cc56cd0f0df6d50176cd3b9eab8da71f889838b774b6828702a"
+      },
+      "custodyReport": {
+        "schema": "mythwrought.prestige-cold-custody.v1",
+        "origin": "http://127.0.0.1:65189",
+        "profileAbsentMs": 1797984031005,
+        "launcherSha256": "607fa3d6d77fe39e445c53e551db5e762ab32623015d768f1d1776e4e50fa6f6",
+        "helperSha256": "8410b48e6751d304b5cec87fc6481ccc46f5602ff5b8fb29f0afcc1ec66cb628",
+        "launches": [
+          {
+            "label": "warm",
+            "startedMs": 1797984031703,
+            "requests": [
+              {
+                "requestId": "476C3E4F6AFD14C5AF3949DE40E830CD",
+                "method": "GET",
+                "url": "http://127.0.0.1:65189/preboot",
+                "ms": 1797984031711
+              },
+              {
+                "requestId": "21B979809D785491CCFB864F01EF87DB",
+                "method": "GET",
+                "url": "http://127.0.0.1:65189/?alpha-preview",
+                "ms": 1797984043856
+              }
+            ],
+            "responses": [
+              {
+                "requestId": "476C3E4F6AFD14C5AF3949DE40E830CD",
+                "url": "http://127.0.0.1:65189/preboot",
+                "status": 200,
+                "serviceWorker": false,
+                "ms": 1797984031721
+              },
+              {
+                "requestId": "21B979809D785491CCFB864F01EF87DB",
+                "url": "http://127.0.0.1:65189/?alpha-preview",
+                "status": 200,
+                "serviceWorker": true,
+                "ms": 1797984043858
+              }
+            ],
+            "visits": [
+              {
+                "url": "http://127.0.0.1:65189/preboot",
+                "ms": 1797984031722
+              },
+              {
+                "url": "http://127.0.0.1:65189/?alpha-preview",
+                "ms": 1797984043860
+              }
+            ],
+            "closedMs": 1797984063485,
+            "sessions": [
+              {
+                "name": "Session_13442457633996650",
+                "bytes": 12305,
+                "sha256": "bd2adf22a22986f2ce9030d2d50a1b87d60f17f2a368a487f927c9d54f1ffeb2",
+                "createdMs": 1797984033996.0847,
+                "modifiedMs": 1797984063378.034,
+                "visits": [
+                  "http://127.0.0.1:65189/preboot",
+                  "http://127.0.0.1:65189/?alpha-preview"
+                ]
+              }
+            ]
+          },
+          {
+            "label": "cold",
+            "startedMs": 1797984063991,
+            "requests": [
+              {
+                "requestId": "749410F1FE6AFB13A9F2A44BC67EE662",
+                "method": "GET",
+                "url": "http://127.0.0.1:65189/?alpha-preview",
+                "ms": 1797984063999
+              }
+            ],
+            "responses": [
+              {
+                "requestId": "749410F1FE6AFB13A9F2A44BC67EE662",
+                "url": "http://127.0.0.1:65189/?alpha-preview",
+                "status": 200,
+                "serviceWorker": true,
+                "ms": 1797984064016
+              }
+            ],
+            "visits": [
+              {
+                "url": "http://127.0.0.1:65189/?alpha-preview",
+                "ms": 1797984064018
+              }
+            ],
+            "closedMs": 1797984071673,
+            "sessions": [
+              {
+                "name": "Session_13442457633996650",
+                "bytes": 12305,
+                "sha256": "bd2adf22a22986f2ce9030d2d50a1b87d60f17f2a368a487f927c9d54f1ffeb2",
+                "createdMs": 1797984033996.0847,
+                "modifiedMs": 1797984063378.034,
+                "visits": [
+                  "http://127.0.0.1:65189/preboot",
+                  "http://127.0.0.1:65189/?alpha-preview"
+                ]
+              },
+              {
+                "name": "Session_13442457666332444",
+                "bytes": 9431,
+                "sha256": "b3108fee12c97a966773e7ec755d9c46da58df0b1f89f88c91ec2271536ebe25",
+                "createdMs": 1797984066332.5251,
+                "modifiedMs": 1797984071567.3718,
+                "visits": [
+                  "http://127.0.0.1:65189/?alpha-preview"
+                ]
+              }
+            ],
+            "historySha256": "9eb700f9b43a8087ba4bec2510c6e6596075c61ddaf931f03b8be483ce15ac37"
+          }
+        ]
+      },
+      "ownerCoverage": [
+        "-28,-24",
+        "-28,-25",
+        "-28,-26",
+        "-28,-27",
+        "-29,-24",
+        "-29,-25",
+        "-29,-26",
+        "-29,-27",
+        "-30,-24",
+        "-30,-25",
+        "-30,-26",
+        "-30,-27",
+        "-31,-25",
+        "-31,-26",
+        "-31,-27",
+        "sky:-29,-25,0",
+        "sky:-29,-26,0",
+        "sky:-30,-25,0",
+        "sky:-30,-26,0"
+      ],
+      "elapsed": {
+        "mounted": 22515.1568,
+        "warm": 32441.9424,
+        "representative": 40160.5865,
+        "saved": 42153.06,
+        "cold": 50353.0481
+      }
+    },
+    {
+      "deposit": {
+        "schema": "mythwrought.ordinary-theater-native-deposit.v1",
+        "ticketSha256": "55cfddaee595f9c12cac6c4b4966455685e00f2bbc0008899cc5e19bbf9cf749",
+        "slotIndex": 1,
+        "requestSha256": "7b15016c587fb797c44e6235fa355ae051aa04758b35d60faa6a1fac76af399d",
+        "ordinarySha256": "459ca79788878c7693d0537eaf578cccb7e402cccf6cfca2e751ea87b5e938b0",
+        "summarySha256": "931b823ad6bc383a3403fb1cea7d58477ccb3a1ec46a9c0a3d34ac09dfcfd180",
+        "stages": [
+          "b6303fe98623b9d1393573e41b069371718856f92b2155950a01ab710fde2e23",
+          "5615b7e78efa3752d9b623a26725c563a4e96f4a0008643cf1f628a4819135c1"
+        ],
+        "scope": {
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "site": "civ:surface-v1:1417612859:-1:1"
+        },
+        "plot": {
+          "canonicalId": "r2:theater:enchanted-forest:small:02",
+          "sourceVersion": "c7ca3f6112f5b2f90caf18ad5d193e66c80917b721e94c1f0d44de4cb5a03875",
+          "origin": [
+            -410,
+            11,
+            1115
+          ],
+          "turns": 0
+        },
+        "selected": {
+          "turns": 0,
+          "placementContractSha256": "3a7c8e6af2c897b385bde333c0841a86b3dbe165aba122cc049e8381a91690b7"
+        },
+        "roads": [
+          "-393,9,1108",
+          "-393,9,1109"
+        ],
+        "banks": {
+          "base": "d8aad366c19a3bf936b2cbf90a0ecc866e943746a9102b4b3b93eca30c4c64cd",
+          "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+          "pack2": "5feeed6b6e2288aaedd3980cea0c629da8ab226e78f579ecd42bd74f8bd07f85",
+          "manual14": "35ef2b78afcff94b3006a60008b5660bb74e789db836cb832270a59fe78ea29b",
+          "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+          "pack3": "47becb86fff5bce2eed3ef4fdc7c00d7496d60071f8961a6410461d1626ff9d1"
+        },
+        "authority": false
+      },
+      "observation": {
+        "schema": "mythwrought.ordinary-theater-fast-installed-observation.v1",
+        "movementPolicy": "native-full-plus-installed-representative-v1",
+        "nativeRouteSha256": "c25a79a2431130bdfae2cd4cba26dce270189bf542017bf946f12bc46012a527",
+        "nativeDepositSha256": "5c50eae1942edaf5cf73cd490753565c7bae9d6c5cb97ac0c2d27ca3d1a9bde3",
+        "ticketSha256": "55cfddaee595f9c12cac6c4b4966455685e00f2bbc0008899cc5e19bbf9cf749",
+        "slotIndex": 1,
+        "reportSha256": "790579241b06aab726d2a3c2058649d95e11fad4c0cab149d992405822d24a3a",
+        "scope": {
+          "seed": 1417612859,
+          "generator": "mythwrought-world-ascension-v120",
+          "site": "civ:surface-v1:1417612859:-1:1"
+        },
+        "audience": [
+          -392.5,
+          13,
+          1121.5
+        ],
+        "authority": false
+      },
+      "visuals": {
+        "front": "ff56ce278543b50adc131979db5d886247e5e64230115eb00af975debcd2c4f3",
+        "inside": "cd38aa7eb99b04f8b4250dbcd7de5063533a3e96158765c14198e196e033fd70",
+        "returned": "3be5a50687e3e22108f5db711874b3bbbecc30799c3779698a438969fb03a075"
+      },
+      "custodyReport": {
+        "schema": "mythwrought.prestige-cold-custody.v1",
+        "origin": "http://127.0.0.1:60239",
+        "profileAbsentMs": 1797984240125,
+        "launcherSha256": "607fa3d6d77fe39e445c53e551db5e762ab32623015d768f1d1776e4e50fa6f6",
+        "helperSha256": "8410b48e6751d304b5cec87fc6481ccc46f5602ff5b8fb29f0afcc1ec66cb628",
+        "launches": [
+          {
+            "label": "warm",
+            "startedMs": 1797984240814,
+            "requests": [
+              {
+                "requestId": "04DB90DF6EF49679109C9B572A143851",
+                "method": "GET",
+                "url": "http://127.0.0.1:60239/preboot",
+                "ms": 1797984240826
+              },
+              {
+                "requestId": "2CE9CD71B02149BB095E7AE25FE0DAC4",
+                "method": "GET",
+                "url": "http://127.0.0.1:60239/?alpha-preview",
+                "ms": 1797984252217
+              }
+            ],
+            "responses": [
+              {
+                "requestId": "04DB90DF6EF49679109C9B572A143851",
+                "url": "http://127.0.0.1:60239/preboot",
+                "status": 200,
+                "serviceWorker": false,
+                "ms": 1797984240829
+              },
+              {
+                "requestId": "2CE9CD71B02149BB095E7AE25FE0DAC4",
+                "url": "http://127.0.0.1:60239/?alpha-preview",
+                "status": 200,
+                "serviceWorker": true,
+                "ms": 1797984252219
+              }
+            ],
+            "visits": [
+              {
+                "url": "http://127.0.0.1:60239/preboot",
+                "ms": 1797984240829
+              },
+              {
+                "url": "http://127.0.0.1:60239/?alpha-preview",
+                "ms": 1797984252222
+              }
+            ],
+            "closedMs": 1797984268382,
+            "sessions": [
+              {
+                "name": "Session_13442457843102076",
+                "bytes": 12305,
+                "sha256": "6fe5d0ca5116b659fcc35a8fe2063029b555675c5ed97c6872d694a2a1a75175",
+                "createdMs": 1797984243101.62,
+                "modifiedMs": 1797984268195.824,
+                "visits": [
+                  "http://127.0.0.1:60239/preboot",
+                  "http://127.0.0.1:60239/?alpha-preview"
+                ]
+              }
+            ]
+          },
+          {
+            "label": "cold",
+            "startedMs": 1797984269020,
+            "requests": [
+              {
+                "requestId": "E8259482920A66B816C57ADB82CA201A",
+                "method": "GET",
+                "url": "http://127.0.0.1:60239/?alpha-preview",
+                "ms": 1797984269028
+              }
+            ],
+            "responses": [
+              {
+                "requestId": "E8259482920A66B816C57ADB82CA201A",
+                "url": "http://127.0.0.1:60239/?alpha-preview",
+                "status": 200,
+                "serviceWorker": true,
+                "ms": 1797984269049
+              }
+            ],
+            "visits": [
+              {
+                "url": "http://127.0.0.1:60239/?alpha-preview",
+                "ms": 1797984269051
+              }
+            ],
+            "closedMs": 1797984275532,
+            "sessions": [
+              {
+                "name": "Session_13442457843102076",
+                "bytes": 12305,
+                "sha256": "6fe5d0ca5116b659fcc35a8fe2063029b555675c5ed97c6872d694a2a1a75175",
+                "createdMs": 1797984243101.62,
+                "modifiedMs": 1797984268195.824,
+                "visits": [
+                  "http://127.0.0.1:60239/preboot",
+                  "http://127.0.0.1:60239/?alpha-preview"
+                ]
+              },
+              {
+                "name": "Session_13442457871294371",
+                "bytes": 9431,
+                "sha256": "01386c7aff50de2098cb68f1e4764a3568abe31dbd5585f052417cf7eb6c7690",
+                "createdMs": 1797984271294.4338,
+                "modifiedMs": 1797984275435.3567,
+                "visits": [
+                  "http://127.0.0.1:60239/?alpha-preview"
+                ]
+              }
+            ],
+            "historySha256": "606c3315ab0aab3862012e33b0b3b506a213c1e69732de82f766ad9ab94a6610"
+          }
+        ]
+      },
+      "ownerCoverage": [
+        "-24,69",
+        "-24,70",
+        "-24,71",
+        "-25,69",
+        "-25,70",
+        "-25,71",
+        "-26,69",
+        "-26,70",
+        "-26,71",
+        "sky:-24,69,0",
+        "sky:-24,70,0",
+        "sky:-24,71,0",
+        "sky:-25,71,0",
+        "sky:-26,69,0",
+        "sky:-26,70,0",
+        "sky:-26,71,0"
+      ],
+      "elapsed": {
+        "mounted": 19667.1042,
+        "warm": 27963.679,
+        "representative": 33915.9186,
+        "saved": 35842.2943,
+        "cold": 42996.598999999995
+      }
+    }
+  ],
+  "authority": false,
+  "writerInvoked": false,
+  "originalReportsUnchanged": true,
+  "scope": "same exact served runtime and registry; stock typed transport reconstructed after original execution, not original dispatch"
+}

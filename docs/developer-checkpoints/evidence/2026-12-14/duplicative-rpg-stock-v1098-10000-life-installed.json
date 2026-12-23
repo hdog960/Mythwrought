@@ -1,0 +1,31 @@
+{
+  "scope": "Installed stock Alpha with generated historical workloads on Linux Chromium",
+  "release": "20261214-temporal-recording-rc1",
+  "seed": 1775983142,
+  "cases": [
+    {
+      "count": 10000,
+      "stage": "all historical lives completed playback in the stock installation",
+      "errors": [],
+      "archive": {
+        "revision": 3,
+        "bytes": 21932500,
+        "events": 670000
+      },
+      "offlineBootMilliseconds": 21695.276388,
+      "replay": {
+        "frames": 273,
+        "wallMilliseconds": 39898.5,
+        "canonicalMilliseconds": 1420,
+        "p95FrameMilliseconds": 133.39999999999782,
+        "maxFrameMilliseconds": 18249.399999999998,
+        "playingMilliseconds": 21649.1,
+        "playingP95FrameMilliseconds": 133.39999999999782,
+        "backlogFrames": 232,
+        "peakVisibleActors": 8,
+        "peakSampledJsHeap": 190807001,
+        "materializedColumns": 106
+      }
+    }
+  ]
+}

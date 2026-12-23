@@ -1,0 +1,711 @@
+{
+  "stage": "detached-native-readback",
+  "source": "primary",
+  "site": {
+    "id": "civ:surface-v1:-1992588763:-3:-1",
+    "classification": "village",
+    "biome": "desert",
+    "center": [
+      -1860,
+      9,
+      -363
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 9,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      256,
+      257,
+      258,
+      260,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "scope": {
+    "site": "civ:surface-v1:-1992588763:-3:-1",
+    "seed": -1992588763,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "candidate": {
+    "canonicalId": "r1:greenhouse:desert:small:001",
+    "sourceVersion": "d7a898149e4d9228651806ff4f44332f6bd2663b185a3b7b4dd831dfe201cbb3",
+    "contractSha256": "87ee7ddc1ff53e72feddecfef5f9b6ea4a7076d58bec91017790865c67771fab",
+    "source": "frozen-builder-pending",
+    "intrinsic": {
+      "file": "kestrel-1488/native.json",
+      "sha256": "491cc3d089d7b3fa5b9a64bbfd92ad4b3375497e9d2d56cba0ef24fb71e19d63",
+      "turns": 0,
+      "mode": "--selected-hearth-services"
+    }
+  },
+  "pairSha256": "8ddf73e8fce6bf86f2f1a13ea0baf5e268f5e418c300367ca92375eef8245cab",
+  "codec": {
+    "state": "cohort-match-only",
+    "scope": {
+      "site": "civ:surface-v1:-1992588763:-3:-1",
+      "seed": -1992588763,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "plot": {
+      "canonicalId": "r1:greenhouse:desert:small:001",
+      "sourceVersion": "d7a898149e4d9228651806ff4f44332f6bd2663b185a3b7b4dd831dfe201cbb3",
+      "origin": [
+        -1845,
+        9,
+        -378
+      ],
+      "turns": 0
+    },
+    "placementSha256": "422d4ee191f31d05060ef9dbcdf7194cf8fac30205bea823a0a76895a10a80d5",
+    "pavingSha256": "4ce0d734d8eae75996fcc3a274072bb375dcbbacd87be0c3649f326754475f82",
+    "prestigePlanSha256": "e710458f2572abd2d77c7a9deacb1377cbaa792f96f646c23ee3fa7edb96e58a",
+    "prestigeBeforeSha256": "3489d60bda7b1be87a8e65084541fb7c33e206d0b1109f33a1e8a87e5d791daa",
+    "provesSite": false
+  },
+  "originalWindward": {
+    "placement": "880dca0aad88c6adc9a2585e40c7983d9360c0dcc3aa59d44268962b49feaf85",
+    "paving": "40d22a98d156da037f200cf9993cb269e3f6e52b582d530c60f0e07fca256c2b",
+    "retained": {
+      "base": 190,
+      "pack2": 22,
+      "manual14": 14,
+      "pack5": 148,
+      "pack3": 174
+    },
+    "priorCount": 548,
+    "retainedAtBothStages": true,
+    "road": [
+      {
+        "at": [
+          -1860,
+          8,
+          -376
+        ],
+        "prior": 257,
+        "state": {
+          "id": 71,
+          "rotation": 0
+        }
+      },
+      {
+        "at": [
+          -1860,
+          8,
+          -377
+        ],
+        "prior": 257,
+        "state": {
+          "id": 71,
+          "rotation": 0
+        }
+      }
+    ],
+    "route": [
+      [
+        -1860,
+        10,
+        -374
+      ],
+      [
+        -1860,
+        9,
+        -375
+      ],
+      [
+        -1860,
+        9,
+        -376
+      ],
+      [
+        -1860,
+        9,
+        -377
+      ],
+      [
+        -1860,
+        9,
+        -378
+      ]
+    ]
+  },
+  "banks": {
+    "before": {
+      "base": "951960ee4bfc7c7f6b43a31f680596debd7b9867a5c8d7c8fbf73c6d45765f81",
+      "profile": "d97a5aec9d4a7c8ce4a057ca648e2329a2c3fd16e2519e77e3812835d1f7cc92",
+      "pack2": "a1ad6ec9a4ebc9d7ad549967d5e0246ce1355cd2df3b8189d536e4b28717e42b",
+      "manual14": "35bc04a68bfac76e3c8d79d5008f1ac07dca26e0d05dc46fdc13dbef33c6a072",
+      "pack5": "c051bf5fee3b55a2d9fb4f06ddcf82ed3a589d3b69385d3256b5cf6794b52f94",
+      "pack3": "885141929bf9b8271f4eec5c701820c15c5bb3cd626920f7f6f7711e76156c1d"
+    },
+    "placed": {
+      "base": "793ea4c8a0e2231c7a35c4b3e7b976c3be052aa46a466511279acc1fe0377302",
+      "profile": "d97a5aec9d4a7c8ce4a057ca648e2329a2c3fd16e2519e77e3812835d1f7cc92",
+      "pack2": "a1ad6ec9a4ebc9d7ad549967d5e0246ce1355cd2df3b8189d536e4b28717e42b",
+      "manual14": "91e915f6fee4a62ee4312908ec90454b9de22667b2173b63fd139d4f48273435",
+      "pack5": "71f549fff387c285fc3dcfd0247276a262416b86782c7e94550bb967c96859da",
+      "pack3": "56ea518918964475547c0ed4394c2e05b94904cf52ac3d50809e5beab38626b9"
+    },
+    "paved": {
+      "base": "91a10cb597f09f6e5443298d13cc233ce4d41cee9cddb04c7fdad39b448cc90e",
+      "profile": "d97a5aec9d4a7c8ce4a057ca648e2329a2c3fd16e2519e77e3812835d1f7cc92",
+      "pack2": "a9f98a1df5f75b33f6d33844ecdf03d101ebc2f0bcac6d4c3914a8c173be075f",
+      "manual14": "91e915f6fee4a62ee4312908ec90454b9de22667b2173b63fd139d4f48273435",
+      "pack5": "71f549fff387c285fc3dcfd0247276a262416b86782c7e94550bb967c96859da",
+      "pack3": "56ea518918964475547c0ed4394c2e05b94904cf52ac3d50809e5beab38626b9"
+    }
+  },
+  "contract": "87ee7ddc1ff53e72feddecfef5f9b6ea4a7076d58bec91017790865c67771fab",
+  "origin": {
+    "origin": [
+      -1845,
+      9,
+      -378
+    ],
+    "turns": 0
+  },
+  "pack5": [
+    -1827,
+    10,
+    -373,
+    "pack5:080",
+    0,
+    "hearth-running-bond"
+  ],
+  "throat": [
+    {
+      "at": [
+        -1835,
+        10,
+        -377
+      ],
+      "id": 0,
+      "pack2": null
+    },
+    {
+      "at": [
+        -1835,
+        11,
+        -377
+      ],
+      "id": 0,
+      "pack2": null
+    }
+  ],
+  "body": [
+    {
+      "at": [
+        -1835,
+        10,
+        -376
+      ],
+      "free": true,
+      "ground": true
+    },
+    {
+      "at": [
+        -1835,
+        10,
+        -377
+      ],
+      "free": true,
+      "ground": true
+    },
+    {
+      "at": [
+        -1835,
+        10,
+        -378
+      ],
+      "free": true,
+      "ground": true
+    }
+  ],
+  "support": {
+    "dryContacts": 383,
+    "gapCounts": {
+      "0": 122,
+      "1": 150,
+      "2": 90,
+      "3": 20,
+      "-1": 1
+    },
+    "foundationRows": 260,
+    "fills": 390,
+    "cuts": [
+      {
+        "at": [
+          -1843,
+          9,
+          -352
+        ],
+        "material": 260
+      }
+    ],
+    "landing": {
+      "at": [
+        -1835,
+        9,
+        -378
+      ],
+      "kind": "one-block",
+      "rows": [
+        {
+          "x": -1835,
+          "z": -378,
+          "fromY": 9,
+          "toYExclusive": 10
+        }
+      ]
+    }
+  },
+  "connector": {
+    "pavers": 27,
+    "route": [
+      [
+        -1835,
+        8,
+        -381
+      ],
+      [
+        -1836,
+        7,
+        -381
+      ],
+      [
+        -1837,
+        7,
+        -381
+      ],
+      [
+        -1838,
+        8,
+        -381
+      ],
+      [
+        -1839,
+        8,
+        -381
+      ],
+      [
+        -1840,
+        8,
+        -381
+      ],
+      [
+        -1841,
+        8,
+        -381
+      ],
+      [
+        -1842,
+        8,
+        -381
+      ],
+      [
+        -1843,
+        9,
+        -381
+      ],
+      [
+        -1844,
+        9,
+        -381
+      ],
+      [
+        -1845,
+        9,
+        -381
+      ],
+      [
+        -1846,
+        9,
+        -381
+      ],
+      [
+        -1847,
+        8,
+        -381
+      ],
+      [
+        -1848,
+        9,
+        -381
+      ],
+      [
+        -1849,
+        9,
+        -381
+      ],
+      [
+        -1850,
+        9,
+        -381
+      ],
+      [
+        -1851,
+        9,
+        -381
+      ],
+      [
+        -1852,
+        9,
+        -381
+      ],
+      [
+        -1853,
+        9,
+        -381
+      ],
+      [
+        -1854,
+        9,
+        -381
+      ],
+      [
+        -1855,
+        9,
+        -381
+      ],
+      [
+        -1856,
+        9,
+        -381
+      ],
+      [
+        -1857,
+        9,
+        -381
+      ],
+      [
+        -1858,
+        9,
+        -381
+      ],
+      [
+        -1859,
+        9,
+        -381
+      ],
+      [
+        -1859,
+        9,
+        -380
+      ],
+      [
+        -1859,
+        9,
+        -379
+      ],
+      [
+        -1859,
+        9,
+        -378
+      ],
+      [
+        -1859,
+        9,
+        -377
+      ],
+      [
+        -1860,
+        9,
+        -377
+      ]
+    ],
+    "thresholdToAnchorEdges": 33,
+    "roadWalk": {
+      "ok": true
+    },
+    "approach": {
+      "entrance": {
+        "index": 0,
+        "at": [
+          -1835,
+          10,
+          -377
+        ],
+        "facing": "north"
+      },
+      "offset": 0.1,
+      "roadStart": {
+        "x": -1835,
+        "feet": 8,
+        "z": -381
+      },
+      "approachRoadEnd": {
+        "x": -1835,
+        "feet": 8,
+        "z": -381
+      },
+      "course": [
+        {
+          "x": -1835,
+          "feet": 8,
+          "z": -381
+        },
+        {
+          "x": -1834.9,
+          "feet": 8,
+          "z": -381
+        },
+        {
+          "x": -1834.9,
+          "feet": 8,
+          "z": -380
+        },
+        {
+          "x": -1834.9,
+          "feet": 9,
+          "z": -379
+        },
+        {
+          "x": -1834.9,
+          "feet": 10,
+          "z": -378
+        },
+        {
+          "x": -1834.9,
+          "feet": 10,
+          "z": -377
+        },
+        {
+          "x": -1835,
+          "feet": 10,
+          "z": -376
+        }
+      ],
+      "forward": {
+        "ok": true,
+        "frames": 74,
+        "reached": 7,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 111,
+        "reached": 7,
+        "reason": null
+      }
+    },
+    "full": {
+      "entrance": {
+        "index": 0,
+        "at": [
+          -1835,
+          10,
+          -377
+        ],
+        "facing": "north"
+      },
+      "offset": 0.1,
+      "roadStart": {
+        "x": -1860,
+        "feet": 8.93017578125,
+        "z": -377
+      },
+      "approachRoadEnd": {
+        "x": -1860,
+        "feet": 8.93017578125,
+        "z": -377
+      },
+      "course": [
+        {
+          "x": -1860,
+          "feet": 8.93017578125,
+          "z": -377
+        },
+        {
+          "x": -1860,
+          "feet": 8.93017578125,
+          "z": -377
+        },
+        {
+          "x": -1859,
+          "feet": 8.93017578125,
+          "z": -377
+        },
+        {
+          "x": -1859,
+          "feet": 8.93017578125,
+          "z": -378
+        },
+        {
+          "x": -1859,
+          "feet": 8.93017578125,
+          "z": -379
+        },
+        {
+          "x": -1859,
+          "feet": 8.93017578125,
+          "z": -380
+        },
+        {
+          "x": -1859,
+          "feet": 8.93017578125,
+          "z": -381
+        },
+        {
+          "x": -1858,
+          "feet": 8.93017578125,
+          "z": -381
+        },
+        {
+          "x": -1857,
+          "feet": 8.93017578125,
+          "z": -381
+        },
+        {
+          "x": -1856,
+          "feet": 8.93017578125,
+          "z": -381
+        },
+        {
+          "x": -1855,
+          "feet": 8.93017578125,
+          "z": -381
+        },
+        {
+          "x": -1854,
+          "feet": 8.93017578125,
+          "z": -381
+        },
+        {
+          "x": -1853,
+          "feet": 8.93017578125,
+          "z": -381
+        },
+        {
+          "x": -1852,
+          "feet": 8.93017578125,
+          "z": -381
+        },
+        {
+          "x": -1851,
+          "feet": 8.93017578125,
+          "z": -381
+        },
+        {
+          "x": -1850,
+          "feet": 8.93017578125,
+          "z": -381
+        },
+        {
+          "x": -1849,
+          "feet": 8.93017578125,
+          "z": -381
+        },
+        {
+          "x": -1848,
+          "feet": 8.93017578125,
+          "z": -381
+        },
+        {
+          "x": -1847,
+          "feet": 7.93017578125,
+          "z": -381
+        },
+        {
+          "x": -1846,
+          "feet": 8.93017578125,
+          "z": -381
+        },
+        {
+          "x": -1845,
+          "feet": 8.93017578125,
+          "z": -381
+        },
+        {
+          "x": -1844,
+          "feet": 8.93017578125,
+          "z": -381
+        },
+        {
+          "x": -1843,
+          "feet": 8.93017578125,
+          "z": -381
+        },
+        {
+          "x": -1842,
+          "feet": 7.93017578125,
+          "z": -381
+        },
+        {
+          "x": -1841,
+          "feet": 7.93017578125,
+          "z": -381
+        },
+        {
+          "x": -1840,
+          "feet": 7.93017578125,
+          "z": -381
+        },
+        {
+          "x": -1839,
+          "feet": 7.93017578125,
+          "z": -381
+        },
+        {
+          "x": -1838,
+          "feet": 7.93017578125,
+          "z": -381
+        },
+        {
+          "x": -1837,
+          "feet": 6.93017578125,
+          "z": -381
+        },
+        {
+          "x": -1836,
+          "feet": 7,
+          "z": -381
+        },
+        {
+          "x": -1834.9,
+          "feet": 8,
+          "z": -381
+        },
+        {
+          "x": -1834.9,
+          "feet": 8,
+          "z": -380
+        },
+        {
+          "x": -1834.9,
+          "feet": 9,
+          "z": -379
+        },
+        {
+          "x": -1834.9,
+          "feet": 10,
+          "z": -378
+        },
+        {
+          "x": -1834.9,
+          "feet": 10,
+          "z": -377
+        },
+        {
+          "x": -1835,
+          "feet": 10,
+          "z": -376
+        }
+      ],
+      "forward": {
+        "ok": true,
+        "frames": 582,
+        "reached": 36,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 609,
+        "reached": 36,
+        "reason": null
+      }
+    }
+  },
+  "browser": false,
+  "siteCredit": false
+}

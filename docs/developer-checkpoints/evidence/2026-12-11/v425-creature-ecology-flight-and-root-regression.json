@@ -1,0 +1,222 @@
+{
+  "release": "20261211-civ-ore-native-readback-rc1",
+  "runtimeCommit": "7dc6b73646013f85e86ddfd3158b82a15e145814",
+  "releaseManifestSha256": "408b82b299f6bcf285dfb7bca544a6927f4fcc3a4e714057e5cf6626781df97f",
+  "publicOfflineAssets": 916,
+  "rootRegression": {
+    "node": "24.22.3",
+    "testGlob": "tests/*.test.mjs",
+    "disjointPartitions": [
+      {
+        "label": "Pack 2 evidence producer and six-size G2B acceptance",
+        "concurrency": 2,
+        "tests": 28,
+        "pass": 28,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      {
+        "label": "Every other root regression",
+        "concurrency": 3,
+        "tests": 2583,
+        "pass": 2583,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    ],
+    "totalPassed": 2611,
+    "rendererReferenceCommits": {
+      "VEILREACH_SHELL_REFERENCE": "e09a6b934680c7e4729d42719de907c66ef8c980",
+      "VEILREACH_S26_ROOT": "a6f15043058c7f7b5971fe925087a2af9aa222d2",
+      "VEILREACH_V4_ROOT": "f9d3da14dd11608bab83b7ca312cf3db68c5e06c"
+    },
+    "contractTest": "tests/manual-four-biomes-m2-live-contract.test.mjs",
+    "scopedContractCorrection": "Assert the exact guarded ore readback and preserve the ordinary fallback to the original profiled save helper. Assertions for the legacy save and seed switch remain."
+  },
+  "installedRosebellRegrowth": {
+    "chromium": "156.0.8078.79",
+    "replay": "node tests/world-ascension-sands-offline-browser.mjs --aetherwilds-rosebell-regrowth",
+    "earlyColdPlantAbsent": true,
+    "firstHarvest": {
+      "cell": [
+        -1966,
+        34,
+        -2026
+      ],
+      "plant": "aw:rosebell",
+      "item": "rosebell-petal",
+      "count": 1,
+      "readyAt": 1796983565556
+    },
+    "secondHarvest": {
+      "cell": [
+        -1966,
+        34,
+        -2026
+      ],
+      "plant": "aw:rosebell",
+      "item": "rosebell-petal",
+      "count": 2,
+      "readyAt": 1796985017473
+    },
+    "originalInventory": 1,
+    "finalCanonicalRevision": 201,
+    "finalStateSha256": "03ae146e4a2b67561959b6478cbf8b16365fc6a5525b407d4ba923db2ee09f45",
+    "mainSavePreserved": true
+  },
+  "installedDuneHornbackStrike": {
+    "chromium": "156.0.8078.79",
+    "replay": "node tests/world-ascension-sands-offline-browser.mjs --aetherwilds-creature-strike",
+    "startingActor": {
+      "id": "mob-j-6",
+      "species": "aw:dune-hornback",
+      "originalHome": [
+        -2286.5,
+        26,
+        -2351.5
+      ],
+      "position": [
+        -2284.6624696912145,
+        26,
+        -2351.794008664994
+      ],
+      "motion": "walk",
+      "intent": "request-owner-attack",
+      "state": "idle",
+      "health": 37,
+      "attack": null,
+      "clearance": "clear",
+      "modelVertices": 252
+    },
+    "coldRestoredActor": {
+      "id": "mob-j-6",
+      "species": "aw:dune-hornback",
+      "originalHome": [
+        -2286.5,
+        26,
+        -2351.5
+      ],
+      "position": [
+        -2284.6624696912145,
+        26,
+        -2351.794008664994
+      ],
+      "motion": "walk",
+      "intent": "patrol",
+      "state": "downed",
+      "health": 0,
+      "attack": null,
+      "clearance": "clear",
+      "modelVertices": 252
+    },
+    "refusedStrikePreservedRoster": true,
+    "acceptedHealthValues": [
+      29,
+      21,
+      13,
+      5,
+      0
+    ],
+    "coldRevision": 102,
+    "finalStateSha256": "dfdb6547547bb9425ca7880e2a907fb0f595d3a397892c578ec9dbcdaab0041e",
+    "mainSavePreserved": true
+  },
+  "installedCreativeFlightRecorder": {
+    "kind": "MYTHWROUGHT_ACTUAL_ORIGINAL_GAME_REC",
+    "sourceHead": "dcccd558ca352753536ef341bd8edd18482efff5",
+    "browser": "156.0.8078.79",
+    "captureSeconds": 30,
+    "requestedFramesPerSecond": 24,
+    "byteLimit": 25165824,
+    "recorderSha256": "43236373ec509133238c0f36a417f8cf018da77de5ee26a30030aaf9a3a7e891",
+    "physicalIphone": false,
+    "productionDeployed": false,
+    "canonicalSchema1SavePreserved": true,
+    "clips": [
+      {
+        "label": "three",
+        "filename": "real-original-game-three-second.mp4",
+        "mime": "video/mp4",
+        "sha256": "f143658a9a70a221b79c6c27c4bd3c36a528116a7e698885e30f9de85678ce82",
+        "bytes": 49411,
+        "duration": 3.203967,
+        "codec": "h264",
+        "dimensions": [
+          596,
+          368
+        ],
+        "frames": 18,
+        "averageFramesPerSecond": 5.61803539175029,
+        "encodedRate": "630000/96119",
+        "distinctFrameSamples": 18,
+        "ffmpegDecoded": true
+      },
+      {
+        "label": "30",
+        "filename": "real-original-game-30-second.mp4",
+        "mime": "video/mp4",
+        "sha256": "701e0e47cf3d257d764ba61a835254dee70da548630e835bbc46e8daf87f031b",
+        "bytes": 392520,
+        "duration": 28.310933,
+        "codec": "h264",
+        "dimensions": [
+          596,
+          368
+        ],
+        "frames": 87,
+        "averageFramesPerSecond": 3.0730177631376545,
+        "encodedRate": "5160000/849187",
+        "distinctFrameSamples": 87,
+        "ffmpegDecoded": true
+      }
+    ],
+    "errors": [],
+    "status": "ORIGINAL_GAME_MANUAL_AND_AUTOMATIC_VIDEOS_DECODED_AND_AUTHENTIC",
+    "installedOffline": true,
+    "release": "20261211-civ-ore-native-readback-rc1",
+    "flightScene": {
+      "seed": 180,
+      "storageSha256": "752f7191c7bc144ac7888c6a2ac2d01459715a5c3fe3f62091f473e91579977f",
+      "initial": {
+        "x": 0.5,
+        "y": 44.43424624999971,
+        "z": 0.5,
+        "rendered": 186,
+        "active": true,
+        "resident": true,
+        "bodyClear": true
+      },
+      "manualInputIntervalSeconds": 3.386,
+      "recording": {
+        "start": {
+          "x": 0.5,
+          "y": 44.43424624999971,
+          "z": 0.5,
+          "rendered": 214,
+          "active": true,
+          "resident": true,
+          "bodyClear": true
+        },
+        "end": {
+          "x": 2.0384922847158564,
+          "y": 44.43424624999971,
+          "z": 3.494218862913997,
+          "rendered": 399,
+          "active": true,
+          "resident": true,
+          "bodyClear": true
+        },
+        "elapsedMs": 30118
+      }
+    },
+    "rendering": "Linux Chromium, ANGLE SwiftShader",
+    "singleRecControl": true,
+    "movingFramesInEveryThirdOfAutomaticClip": true
+  },
+  "physicalIphoneQualified": false,
+  "qualifiedDurationSeconds": null
+}

@@ -1,0 +1,2 @@
+# Whisperroot theater admission 262
+Two independent Forest Village sites; exact original private runtime seal on both actual tests, current official compatibility captured separately, never repinned. Full native movement, true in-game representative door, audience, both authored stairs, all rendered owners, Settings Save and independent offline reopen verified. The later private checkpoint is byte custody only, not a rewritten original test attribution. Artifact filenames are raw SHA-256.

@@ -3,7 +3,7 @@ import {VoxelWorld,meshChunk,chunkWindow} from '../src/voxel.mjs';
 import {Pack2LiveWorld} from '../src/pack2-world.mjs';
 import {planHeightStream} from '../src/world-height-stream.mjs';
 import {physicalBodyRegions,runtimeMeshKey} from '../src/world-height.mjs';
-import {admitUpperGpuBatch,upperGpuStats,UPPER_SECTION_BYTES,UPPER_STAGE_BYTES,UPPER_RESIDENT_BYTES} from '../src/world-height-budget.mjs';
+import {admitUpperGpuBatch,upperGpuStats,UPPER_SECTION_BYTES,UPPER_STAGE_BYTES,UPPER_RESIDENT_BYTES,validateUpperSectionGeometry} from '../src/world-height-budget.mjs';
 import {validateUpperNaturalProvider} from '../src/world-height-natural-contract.mjs';
 const zero=new Float32Array(),mesh=n=>new Float32Array(n/4),item=(key,bytes)=>({key,section:1,vertices:mesh(bytes),water:zero});
 test('exact inherited section and aggregate budgets reject before allocation',()=>{
@@ -37,4 +37,13 @@ test('future natural provider identity cannot alias other generator or seed',()=
  assert.equal(validateUpperNaturalProvider(p,{seed:179,generator:'future'}),p);
  assert.throws(()=>validateUpperNaturalProvider(p,{seed:180,generator:'future'}));
  assert.throws(()=>validateUpperNaturalProvider(p,{seed:179,generator:'historical'}));
+});
+
+test('the larger packed Manual 1/4 owner reaches the real upload admission path',()=>{
+ const vertices=new Float32Array(16000*8),indices=new Uint16Array(51000);
+ indices[0]=15999;
+ assert.equal(validateUpperSectionGeometry(zero,zero,undefined,{vertices,indices}),614000);
+ const invalid=new Uint16Array([0,65535,2]);
+ assert.throws(()=>validateUpperSectionGeometry(zero,zero,undefined,
+   {vertices:new Float32Array(65536*8),indices:invalid}),/Manual 1\/4 section budget/);
 });

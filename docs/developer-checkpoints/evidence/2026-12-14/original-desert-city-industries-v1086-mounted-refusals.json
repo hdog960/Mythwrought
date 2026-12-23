@@ -1,0 +1,246 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1467945716,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1467945716:3:-1",
+    "classification": "city",
+    "biome": "desert",
+    "center": [
+      2719,
+      8,
+      -333
+    ],
+    "radius": 48,
+    "minY": 5,
+    "maxY": 10,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      260,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 4,
+  "results": [
+    {
+      "canonicalId": "r3:blacksmith:desert:medium:1",
+      "sourceVersion": "b613ecfcafdd6a8a65f4843c416fd7d3b5d63e782ae767ef66c89e02aef7ef2d",
+      "role": "industry",
+      "state": "exception",
+      "centers": 16,
+      "attempts": 4,
+      "indexedRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [
+        {
+          "origin": [
+            2719,
+            9,
+            -340
+          ],
+          "type": "Error",
+          "reason": "Missing certified structural mount at 2721,17,-327"
+        },
+        {
+          "origin": [
+            2719,
+            10,
+            -341
+          ],
+          "type": "Error",
+          "reason": "Missing certified structural mount at 2721,18,-328"
+        },
+        {
+          "origin": [
+            2718,
+            10,
+            -340
+          ],
+          "type": "Error",
+          "reason": "Missing certified structural mount at 2720,18,-327"
+        },
+        {
+          "origin": [
+            2720,
+            9,
+            -340
+          ],
+          "type": "Error",
+          "reason": "Missing certified structural mount at 2722,17,-327"
+        }
+      ]
+    },
+    {
+      "canonicalId": "r3:blacksmith:desert:large:1",
+      "sourceVersion": "8ed5be2c79cc6979830ac7bc2791a8a536d6eb2c032fbe91394895e154e8715c",
+      "role": "industry",
+      "state": "exception",
+      "centers": 16,
+      "attempts": 32,
+      "indexedRefusals": 0,
+      "refusals": {
+        "road": 20,
+        "entrance": 8,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [
+        {
+          "origin": [
+            2732,
+            10,
+            -325
+          ],
+          "type": "Error",
+          "reason": "Missing certified structural mount at 2734,18,-308"
+        },
+        {
+          "origin": [
+            2732,
+            10,
+            -326
+          ],
+          "type": "Error",
+          "reason": "Missing certified structural mount at 2734,18,-309"
+        },
+        {
+          "origin": [
+            2731,
+            10,
+            -325
+          ],
+          "type": "Error",
+          "reason": "Missing certified structural mount at 2733,18,-308"
+        },
+        {
+          "origin": [
+            2731,
+            10,
+            -326
+          ],
+          "type": "Error",
+          "reason": "Missing certified structural mount at 2733,18,-309"
+        }
+      ]
+    },
+    {
+      "canonicalId": "r3:lumberyard:desert:medium:1",
+      "sourceVersion": "a6f6f15c3bdc249cde4a1fd2a1630883fd90b0ba47b3a1687f7cabd56593999b",
+      "role": "industry",
+      "state": "exception",
+      "centers": 16,
+      "attempts": 1572,
+      "indexedRefusals": 1475,
+      "refusals": {
+        "surface-rise": 853,
+        "foundation-depth": 184,
+        "RangeError": 20,
+        "plot-surface": 460,
+        "road": 44,
+        "entrance": 7,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [
+        {
+          "origin": [
+            2722,
+            10,
+            -345
+          ],
+          "type": "Error",
+          "reason": "Invalid manual 1/4 blueprint batch"
+        },
+        {
+          "origin": [
+            2723,
+            10,
+            -345
+          ],
+          "type": "Error",
+          "reason": "Invalid manual 1/4 blueprint batch"
+        },
+        {
+          "origin": [
+            2723,
+            10,
+            -344
+          ],
+          "type": "Error",
+          "reason": "Invalid manual 1/4 blueprint batch"
+        },
+        {
+          "origin": [
+            2724,
+            10,
+            -345
+          ],
+          "type": "Error",
+          "reason": "Invalid manual 1/4 blueprint batch"
+        }
+      ]
+    },
+    {
+      "canonicalId": "r3:lumberyard:desert:medium:2",
+      "sourceVersion": "7ba05abc1599a0d2380ec6a66c4e35905e588ce39df31bcf422ee2df637afb23",
+      "role": "industry",
+      "state": "exception",
+      "centers": 16,
+      "attempts": 1807,
+      "indexedRefusals": 1580,
+      "refusals": {
+        "surface-rise": 776,
+        "foundation-depth": 529,
+        "plot-surface": 388,
+        "RangeError": 87,
+        "road": 23,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [
+        {
+          "origin": [
+            2722,
+            10,
+            -335
+          ],
+          "type": "Error",
+          "reason": "Invalid manual 1/4 blueprint batch"
+        },
+        {
+          "origin": [
+            2721,
+            10,
+            -337
+          ],
+          "type": "Error",
+          "reason": "Invalid manual 1/4 blueprint batch"
+        },
+        {
+          "origin": [
+            2722,
+            10,
+            -336
+          ],
+          "type": "Error",
+          "reason": "Invalid manual 1/4 blueprint batch"
+        },
+        {
+          "origin": [
+            2720,
+            10,
+            -338
+          ],
+          "type": "Error",
+          "reason": "Invalid manual 1/4 blueprint batch"
+        }
+      ]
+    }
+  ],
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 40481
+}

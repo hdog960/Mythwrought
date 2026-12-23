@@ -1,0 +1,429 @@
+{
+  "ok": true,
+  "state": "detached-ordinary-theater",
+  "metrics": {
+    "poses": 22878,
+    "columns": 7886,
+    "bearingRequests": 15756,
+    "supported": 0,
+    "scored": 0,
+    "checks": 1,
+    "waterColumns": 9169,
+    "refusals": {
+      "plot-reserved": 21314,
+      "clearance": 228,
+      "foundation-depth": 1286,
+      "protected-outlet": 49
+    },
+    "staticClaims": {
+      "landmark": 229
+    },
+    "hardFootprintPreflight": {
+      "noRoom": false,
+      "turns": 1,
+      "poses": 9409,
+      "ms": 16
+    },
+    "forestTheaterTrees": {
+      "sourceProofs": 67,
+      "denied": 57
+    },
+    "footprintSpace": {
+      "afterStatic": {
+        "0": 4117,
+        "1": 4071,
+        "2": 4117,
+        "3": 4071
+      },
+      "deniedColumns": {
+        "noBearing": 30,
+        "water": 0,
+        "ownerOrBuffer": 0
+      },
+      "deniedColumnSamples": [
+        {
+          "at": [
+            -443,
+            -452
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        },
+        {
+          "at": [
+            -444,
+            -451
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        },
+        {
+          "at": [
+            -444,
+            -450
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        },
+        {
+          "at": [
+            -445,
+            -449
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        },
+        {
+          "at": [
+            -444,
+            -448
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        },
+        {
+          "at": [
+            -444,
+            -447
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        },
+        {
+          "at": [
+            -443,
+            -446
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        },
+        {
+          "at": [
+            -441,
+            -445
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        },
+        {
+          "at": [
+            -435,
+            -438
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        },
+        {
+          "at": [
+            -436,
+            -437
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        },
+        {
+          "at": [
+            -435,
+            -436
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        },
+        {
+          "at": [
+            -442,
+            -428
+          ],
+          "reason": "noBearing",
+          "biome": "enchanted-forest",
+          "top": null
+        }
+      ],
+      "afterObservedColumns": {
+        "0": 1125,
+        "1": 1185,
+        "2": 1125,
+        "3": 1185
+      }
+    },
+    "maskRefusals": 21284,
+    "reservationReads": 7886,
+    "repairedBearingColumns": [
+      {
+        "at": [
+          -445,
+          -452
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          -444,
+          -452
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          -445,
+          -451
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          -445,
+          -450
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          -445,
+          -448
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          -445,
+          -447
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          -445,
+          -446
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          -444,
+          -446
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          -445,
+          -445
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          -444,
+          -445
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          -443,
+          -445
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          -442,
+          -445
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          -444,
+          -444
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          -443,
+          -444
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          -442,
+          -444
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          -441,
+          -444
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          -440,
+          -444
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          -439,
+          -444
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          -438,
+          -444
+        ],
+        "fills": 6
+      },
+      {
+        "at": [
+          -412,
+          -432
+        ],
+        "fills": 3
+      }
+    ]
+  },
+  "selectedContract": {
+    "basis": "single-trade-constructor",
+    "turnBasisSha256": "9f4a720b93de7e6a5fc4fd495f5b5c6697ff6a50fda8d25bf3e2372e74ae86df",
+    "placementContractSha256": "fd9af4672665131db3d77eb301097a4749a2ac4287c66b59f8cbddeb2dc40e68",
+    "turns": 1
+  },
+  "pose": {
+    "origin": [
+      -483,
+      10,
+      -417
+    ],
+    "turns": 1
+  },
+  "foundationCells": 2506,
+  "contacts": 938,
+  "approaches": [
+    [
+      [
+        -446,
+        11,
+        -400
+      ],
+      [
+        -445,
+        11,
+        -400
+      ],
+      [
+        -444,
+        11,
+        -400
+      ],
+      [
+        -443,
+        11,
+        -400
+      ],
+      [
+        -442,
+        11,
+        -400
+      ]
+    ]
+  ],
+  "route": [
+    [
+      -439,
+      12,
+      -400
+    ],
+    [
+      -440,
+      12,
+      -400
+    ],
+    [
+      -441,
+      12,
+      -400
+    ],
+    [
+      -442,
+      11,
+      -400
+    ]
+  ],
+  "entrances": [
+    {
+      "door": {
+        "index": 0,
+        "at": [
+          -447,
+          12,
+          -400
+        ],
+        "facing": "east"
+      },
+      "forward": true,
+      "reverse": true
+    }
+  ],
+  "pendingTheater": {
+    "canonicalId": "r2:theater:enchanted-forest:small:02",
+    "sourceVersion": "c7ca3f6112f5b2f90caf18ad5d193e66c80917b721e94c1f0d44de4cb5a03875",
+    "placementContractSha256": "3a7c8e6af2c897b385bde333c0841a86b3dbe165aba122cc049e8381a91690b7",
+    "turnBasisSha256": "9f4a720b93de7e6a5fc4fd495f5b5c6697ff6a50fda8d25bf3e2372e74ae86df",
+    "biome": "enchanted-forest",
+    "size": "small",
+    "sourceBlob": "371094edbde23d17eb8ed6a8690020cc85c27d55",
+    "targets": 5
+  },
+  "theaterSetupMs": 530,
+  "ordinarySha256": "42891ce0338536c0ea99adb0be3605ade94155ccec7c69d246de05711baffcd9",
+  "inputSha256": "3da94fceebf732232e5c32d039b9fb81fe8802a0d4745ba5931ee72856944370",
+  "beforeSha256": "2ec20cccf6c3f549d9547f5db2c0fdad001456de357892b34929962f7fce8265",
+  "source": {
+    "canonicalId": "r2:theater:enchanted-forest:small:02",
+    "sourceVersion": "c7ca3f6112f5b2f90caf18ad5d193e66c80917b721e94c1f0d44de4cb5a03875",
+    "placementContractSha256": "3a7c8e6af2c897b385bde333c0841a86b3dbe165aba122cc049e8381a91690b7",
+    "turnContracts": [
+      {
+        "turns": 0,
+        "placementContractSha256": "3a7c8e6af2c897b385bde333c0841a86b3dbe165aba122cc049e8381a91690b7"
+      },
+      {
+        "turns": 1,
+        "placementContractSha256": "fd9af4672665131db3d77eb301097a4749a2ac4287c66b59f8cbddeb2dc40e68"
+      },
+      {
+        "turns": 2,
+        "placementContractSha256": "7e0804b06ad57471b9e80e5a0c0b23b922ece7e9ce1dfa8b47cde5f9f90bae4f"
+      },
+      {
+        "turns": 3,
+        "placementContractSha256": "ab155fc820f5892dcd90d8f35d2b22691d7cc1d57fc3e1ae68a94d2b4e996ee5"
+      }
+    ]
+  },
+  "siteSha256": "ed5018cad852dbff6e0b73b0bab3f0664cd2cb1301bd7c1a19e7ac4c04bf9f14",
+  "sourceUnchanged": true,
+  "milliseconds": 37036,
+  "authority": "detached-only",
+  "admitted": false
+}

@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "decision": "reviewed-exact-site",
+  "original": {
+    "canonicalId": "r1:tavern:desert:medium:001",
+    "sourceVersion": "7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9",
+    "origin": [
+      1926,
+      13,
+      2734
+    ],
+    "turns": 0
+  },
+  "scope": {
+    "site": "civ:surface-v1:-1247:2:3",
+    "seed": -1247,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "region": [
+    2,
+    3
+  ],
+  "qualification": {
+    "staffedGroundedLedger": true,
+    "dryTwigPurchase": true,
+    "settingsSave": true,
+    "separateStoppedOriginRecovery": true,
+    "generalAdmission": false,
+    "strictSettlementCredit": false
+  },
+  "receiving": {
+    "checkpoint": 1359,
+    "head": "bcf6f1a6c021673b1cd5af67dc59c3d2b36e3bd2",
+    "implementation": "2cfbca07fbd2576390ec08141ea3eecf298ab467",
+    "privatePacketSha256": "3601fba5edf5389530ba1435bec4361ae11dfbd27f6f951bcb92bea8cda396ef",
+    "guardedPatchSha256": "b65e933780d4f885fca366127e0a4297a981c11d4ddebb2be177457a6841020a"
+  },
+  "stage": {
+    "id": "20261217-v1345",
+    "release": "20261217-alpha-1515-saffroncup-private",
+    "manifestSha256": "b1f50a8c6da61575f076b3519b7204e97a94d95d2e0bf16a786039a79f4c02ee",
+    "assets": 1527,
+    "ownerAssets": {
+      "./assets/civilization/negative1247-v55-eastern-desert-town/saffroncup-workday.mjs": "55f50248c0159105629fe71434313d20610440b6ecc720be27669e208798fd97",
+      "./src/civilization/reviewed-eastern-town-publican.mjs": "8d8e259ff44400422e86d7e177a68f01f7cfb1f6ffdb4e1af24850bdf277b456",
+      "./src/civilization/saffroncup-stock-terms.mjs": "7acaf35aa9e1a75c4d52ca2c79ba68885c10aa1cd6ab8e9d50f660a81c923cc3",
+      "./src/civilization/stock-settlement-commerce.mjs": "1fc284428a5e58ec690340283c636b57a0f0f8bc8827afd4d9b99f1fc243879c",
+      "./src/civilization/ordinary-desert-village.mjs": "e1b3b66573c6158f1f862571ed1d1cfadac7a133b2412faa7c09b4aa825011f3"
+    }
+  },
+  "receipts": {
+    "ownerScope": [
+      "world:-1247:civ:surface-v1:-1247:2:3",
+      "mythwrought-world-ascension-v120",
+      "combined-civ-placement-v1"
+    ],
+    "placementRevision": 1,
+    "placementSha256": "eaebe9fe6667f65e8890ad7d75f12d9be01b9d4c1e5f776575989e821327e39c",
+    "pavingRevision": 2,
+    "pavedStageSha256": "d4f9d66164ad74ba7b0ca2371b488f583db40794b7159ae7a86d6710dcd280d8",
+    "tradeRevision": 5,
+    "paidJournalRevision": 6,
+    "paidJournalSha256": "bbeac1d5e51b32c76bb13d2b4fb448354cdd81e64e4b98f9907efb9dae9a36fa"
+  },
+  "physical": {
+    "plots": 16,
+    "pavers": 1245,
+    "workdayWaypoints": 182,
+    "publicanId": "citizen:desert-town:-1247:2:3:medium-010-bedroom-east"
+  },
+  "purchase": {
+    "item": "artifice:material:dry-twig",
+    "quantity": 1,
+    "currency": "adventure:coin",
+    "totalUnits": 120,
+    "wallet": 880,
+    "funds": 1120,
+    "stock": 7
+  },
+  "installed": {
+    "rawReportSha256": "34e0df17b41632af86d9423f71e63280370957ad3052d62208f1207fe8372f00",
+    "elapsedMs": 65590,
+    "modalMs": 1150,
+    "coldOrigin": "ECONNREFUSED"
+  },
+  "evidenceSha256": {
+    "stages.json.gz": "4e552998cf84dfe217fb914951094c1ba61d270a7381ae73ce0322c8a6dd773e",
+    "native-v120.json": "11329b98d7e43e626b34875cd548999b05c2da28df6cfe74b3206deb37193c20",
+    "native-v55.json": "d4c3c0fd71c2c7ed8c2fa4772c9f7df047996de58a04c2a87c4ffff9a64fdf11",
+    "exterior-and-journal.json": "a756efa02e2acf4ee7542cab1d3d4e44b01c7af6fb4e97fb5b27166e3317231a",
+    "purchase.png": "dc1f018c1beb79d383d4e997550b0ea23b2b84f8ddfdb616c3e51704cace6afe",
+    "frontage.png": "decc942d127b0ff3ec621aa66b3bb0de3f57ac43a90fece472bd1140b764de93",
+    "side-approach.png": "a7a29642208d3b4281f2a73de87562a50e8fda71c43a52700bf5c1593321fa59",
+    "stock-report.json.gz": "ed0ec939e1edbd4fdcc6914b74f475a2bc44fec6cca1bdedea4362398e7ba544"
+  }
+}

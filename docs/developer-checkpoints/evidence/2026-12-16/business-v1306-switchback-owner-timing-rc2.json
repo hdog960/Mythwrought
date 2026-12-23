@@ -1,0 +1,421 @@
+{
+  "stage": "finished focused two-counter stock diagnostic",
+  "manifest": "56f8109abe0f36a6ed7aa90c779b1e4b12a22b7d5cf862ce008526e591904857",
+  "release": "20261216-switchback-wool-receiving-rc2",
+  "visits": [
+    {
+      "case": "cliff-wool",
+      "elapsed": 4397.80000000447,
+      "open": true,
+      "label": "Trade at Cliff Wool Counter",
+      "status": "Move, look, mine and place · ☰ for help",
+      "visibleBuy": "CommerceCloseBuy Cliff WoolReview offerChoose an offer.Confirm tradeRecover trade",
+      "disabled": false,
+      "pose": {
+        "x": 208.5,
+        "z": -2845.5,
+        "feet": 13.000996249999998,
+        "yaw": 3.141592653589793,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "at": 213068.40000000596,
+      "journal": "768ba5105aa0ab0621e4d2329bfac8aa88c84fd3f00c58de942851adfd867923"
+    },
+    {
+      "case": "cliff-ore",
+      "elapsed": 4571.30000000447,
+      "open": true,
+      "label": "Trade at Cliff Ore Counter",
+      "status": "Move, look, mine and place · ☰ for help",
+      "visibleBuy": "CommerceCloseBuy Cliff OreReview offerSell Cliff OreReview offerChoose an offer.Confirm tradeRecover trade",
+      "disabled": false,
+      "pose": {
+        "x": 182.5,
+        "z": -2845.5,
+        "feet": 13.000996249999998,
+        "yaw": 3.141592653589793,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "at": 284150.80000000447,
+      "journal": "5169d41286c9c6c4f8ed47d5436f75eed4abee1cd90d929abb33def25c7775e8"
+    }
+  ],
+  "trace": [
+    {
+      "case": "cliff-wool",
+      "name": "trusted-click",
+      "detail": null,
+      "at": 207456.6000000015
+    },
+    {
+      "case": "cliff-wool",
+      "name": "main-entry",
+      "detail": null,
+      "at": 207470.90000000596
+    },
+    {
+      "case": "cliff-wool",
+      "name": "dispatch",
+      "detail": null,
+      "at": 207471.40000000596
+    },
+    {
+      "case": "cliff-wool",
+      "name": "venue-pick",
+      "detail": null,
+      "at": 207473.40000000596
+    },
+    {
+      "case": "cliff-wool",
+      "name": "adopt-snapshot-start",
+      "detail": null,
+      "at": 207759.20000000298
+    },
+    {
+      "case": "cliff-wool",
+      "name": "tx-complete",
+      "detail": {
+        "kind": "snapshot",
+        "write": false,
+        "ok": true
+      },
+      "at": 208971.80000000447
+    },
+    {
+      "case": "cliff-wool",
+      "name": "adopt-snapshot-validated",
+      "detail": null,
+      "at": 208972.1000000015
+    },
+    {
+      "case": "cliff-wool",
+      "name": "strict-sequence-start",
+      "detail": null,
+      "at": 208973.1000000015
+    },
+    {
+      "case": "cliff-wool",
+      "name": "tx-complete",
+      "detail": {
+        "kind": "commitSequence",
+        "write": true,
+        "ok": true
+      },
+      "at": 210357.90000000596
+    },
+    {
+      "case": "cliff-wool",
+      "name": "adoption-returned",
+      "detail": null,
+      "at": 210358.6000000015
+    },
+    {
+      "case": "cliff-wool",
+      "name": "roster-open",
+      "detail": null,
+      "at": 210359.1000000015
+    },
+    {
+      "case": "cliff-wool",
+      "name": "roster-snapshot-start",
+      "detail": null,
+      "at": 210961
+    },
+    {
+      "case": "cliff-wool",
+      "name": "tx-complete",
+      "detail": {
+        "kind": "snapshot",
+        "write": false,
+        "ok": true
+      },
+      "at": 211843.1000000015
+    },
+    {
+      "case": "cliff-wool",
+      "name": "roster-snapshot-ready",
+      "detail": null,
+      "at": 211843.40000000596
+    },
+    {
+      "case": "cliff-wool",
+      "name": "roster-replay-start",
+      "detail": null,
+      "at": 211844
+    },
+    {
+      "case": "cliff-wool",
+      "name": "commerce-post-roster",
+      "detail": null,
+      "at": 211844.6000000015
+    },
+    {
+      "case": "cliff-wool",
+      "name": "admitted-host-returned",
+      "detail": null,
+      "at": 211845.40000000596
+    },
+    {
+      "case": "cliff-wool",
+      "name": "modal-guard",
+      "detail": null,
+      "at": 211845.5
+    },
+    {
+      "case": "cliff-wool",
+      "name": "panel-mount",
+      "detail": null,
+      "at": 211846
+    },
+    {
+      "case": "cliff-wool",
+      "name": "commerce-read-offers",
+      "detail": null,
+      "at": 211846.90000000596
+    },
+    {
+      "case": "cliff-wool",
+      "name": "modal-show",
+      "detail": null,
+      "at": 211847.30000000447
+    },
+    {
+      "case": "cliff-wool",
+      "name": "dom-modal",
+      "detail": "Trade at Cliff Wool Counter",
+      "at": 211854.40000000596
+    },
+    {
+      "case": "cliff-wool",
+      "name": "dialog-status",
+      "detail": "Choose an offer.",
+      "at": 211854.5
+    },
+    {
+      "case": "cliff-wool",
+      "name": "next-paint-window",
+      "detail": null,
+      "at": 212142.70000000298
+    },
+    {
+      "case": "cliff-wool",
+      "name": "tx-complete",
+      "detail": {
+        "kind": "snapshot",
+        "write": false,
+        "ok": true
+      },
+      "at": 217349.80000000447
+    },
+    {
+      "case": "cliff-ore",
+      "name": "trusted-click",
+      "detail": null,
+      "at": 278519.5
+    },
+    {
+      "case": "cliff-ore",
+      "name": "main-entry",
+      "detail": null,
+      "at": 278522.80000000447
+    },
+    {
+      "case": "cliff-ore",
+      "name": "dispatch",
+      "detail": null,
+      "at": 278523.200000003
+    },
+    {
+      "case": "cliff-ore",
+      "name": "venue-pick",
+      "detail": null,
+      "at": 278524.1000000015
+    },
+    {
+      "case": "cliff-ore",
+      "name": "modal-guard",
+      "detail": null,
+      "at": 278762.1000000015
+    },
+    {
+      "case": "cliff-ore",
+      "name": "roster-open",
+      "detail": null,
+      "at": 278762.40000000596
+    },
+    {
+      "case": "cliff-ore",
+      "name": "roster-snapshot-start",
+      "detail": null,
+      "at": 279010.40000000596
+    },
+    {
+      "case": "cliff-ore",
+      "name": "tx-complete",
+      "detail": {
+        "kind": "snapshot",
+        "write": false,
+        "ok": true
+      },
+      "at": 280012.200000003
+    },
+    {
+      "case": "cliff-ore",
+      "name": "roster-snapshot-ready",
+      "detail": null,
+      "at": 280012.5
+    },
+    {
+      "case": "cliff-ore",
+      "name": "roster-replay-start",
+      "detail": null,
+      "at": 280013.1000000015
+    },
+    {
+      "case": "cliff-ore",
+      "name": "tx-complete",
+      "detail": {
+        "kind": "commit",
+        "write": true,
+        "ok": true
+      },
+      "at": 281544
+    },
+    {
+      "case": "cliff-ore",
+      "name": "roster-open",
+      "detail": null,
+      "at": 281544.200000003
+    },
+    {
+      "case": "cliff-ore",
+      "name": "roster-snapshot-start",
+      "detail": null,
+      "at": 282062.200000003
+    },
+    {
+      "case": "cliff-ore",
+      "name": "tx-complete",
+      "detail": {
+        "kind": "snapshot",
+        "write": false,
+        "ok": true
+      },
+      "at": 283084.90000000596
+    },
+    {
+      "case": "cliff-ore",
+      "name": "roster-snapshot-ready",
+      "detail": null,
+      "at": 283085.200000003
+    },
+    {
+      "case": "cliff-ore",
+      "name": "roster-replay-start",
+      "detail": null,
+      "at": 283086
+    },
+    {
+      "case": "cliff-ore",
+      "name": "panel-mount",
+      "detail": null,
+      "at": 283086.90000000596
+    },
+    {
+      "case": "cliff-ore",
+      "name": "commerce-read-offers",
+      "detail": null,
+      "at": 283087.5
+    },
+    {
+      "case": "cliff-ore",
+      "name": "modal-show",
+      "detail": null,
+      "at": 283087.90000000596
+    },
+    {
+      "case": "cliff-ore",
+      "name": "dom-modal",
+      "detail": "Trade at Cliff Ore Counter",
+      "at": 283090.80000000447
+    },
+    {
+      "case": "cliff-ore",
+      "name": "next-paint-window",
+      "detail": null,
+      "at": 283349.80000000447
+    },
+    {
+      "case": "cliff-ore",
+      "name": "tx-complete",
+      "detail": {
+        "kind": "snapshot",
+        "write": false,
+        "ok": true
+      },
+      "at": 287840.700000003
+    }
+  ],
+  "errors": [],
+  "before": "a23158e1ae9617cc7200b0c5038a521561a8b3d5376e039207ada2cd441cbef8",
+  "journal": {
+    "revision": 10,
+    "receipts": [
+      {
+        "claim": "civ:surface-v1:1518278573:0:-4",
+        "revision": 1,
+        "source": "civ:placement"
+      },
+      {
+        "claim": "civ:surface-v1:1518278573:0:-4:road",
+        "revision": 2,
+        "source": "civ:road"
+      },
+      {
+        "claim": "offer:r2:market-square:mountain:medium:01/stall/cliff-ore",
+        "revision": 3,
+        "source": "civ:merchant-offer"
+      },
+      {
+        "claim": "supply:1:restock",
+        "revision": 4,
+        "source": "civ:commerce:restock"
+      },
+      {
+        "claim": "bd162338-f522-4851-b7ba-6e2dce0173b5:reserve",
+        "revision": 5,
+        "source": "civ:commerce:reserve"
+      },
+      {
+        "claim": "bd162338-f522-4851-b7ba-6e2dce0173b5:action",
+        "revision": 6,
+        "source": "civ:commerce:action"
+      },
+      {
+        "claim": "bd162338-f522-4851-b7ba-6e2dce0173b5:clear",
+        "revision": 7,
+        "source": "civ:commerce:clear"
+      },
+      {
+        "claim": "offer:r2:market-square:mountain:medium:01/stall/cliff-wool",
+        "revision": 8,
+        "source": "civ:merchant-offer"
+      },
+      {
+        "claim": "supply:r2:market-square:mountain:medium:01/stall/cliff-wool:1:restock",
+        "revision": 9,
+        "source": "civ:commerce:restock"
+      },
+      {
+        "claim": "supply:3:restock",
+        "revision": 10,
+        "source": "civ:commerce:restock"
+      }
+    ]
+  },
+  "pass": true
+}

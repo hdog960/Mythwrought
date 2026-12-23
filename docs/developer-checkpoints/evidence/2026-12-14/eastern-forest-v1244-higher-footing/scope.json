@@ -1,0 +1,97 @@
+{
+  "site": "civ:surface-v1:17666723:-1:-1",
+  "seed": 17666723,
+  "generator": "mythwrought-world-ascension-v120",
+  "original": {
+    "canonicalId": "r1:house:enchanted-forest:medium:002",
+    "sourceVersion": "1c575dbba7cdeb2b28677d75ff7afbe9e3fc7b0381d0b6c27612fc94f29e1e08",
+    "turns": 0
+  },
+  "lowerOnlyControl": "../ordinary-eastern-forest-v1244-eighth-slot-compact-scope.json",
+  "experimentalRunner": {
+    "file": "predecessor-higher-footing-probe.mjs",
+    "exactPredecessor": "20c08d1b",
+    "purpose": "Probe the already observed section refusals before the shared fallback existed."
+  },
+  "testedOriginalPlacement": {
+    "minimumRefused": [
+      -441,
+      9,
+      -325
+    ],
+    "selected": [
+      -441,
+      12,
+      -325
+    ],
+    "roofReason": "pack3-section-budget",
+    "foundationCells": 878,
+    "sourceMaximumFoundationCells": 1088,
+    "sourceMaximumFoundationDepth": 4,
+    "roomRoutePositions": 22,
+    "placementSha256": "931071e869b15d023c27108250a09b6e8c05dc8781360029527771d92f46afe9",
+    "sharedRunnerStageMatchesProbe": true,
+    "oldReservationSha256": "074556b8f745bd770d868dc8f66fb2d63f964c568331d728353a92053288ee04",
+    "originalTerrainUnchanged": true
+  },
+  "measured": {
+    "sharedNativeMilliseconds": 141847,
+    "isolatedProbeBothVariantsMilliseconds": 76789
+  },
+  "controlCases": [
+    {
+      "canonicalId": "r1:house:enchanted-forest:medium:002",
+      "lowestSectionRefusals": 457,
+      "higherBasesChecked": 1823,
+      "roofSectionFits": 99,
+      "physicalRefusals": {
+        "clearance": 83,
+        "foundation-depth": 13
+      },
+      "localCandidates": 3
+    },
+    {
+      "canonicalId": "r1:house:enchanted-forest:small:003",
+      "lowestSectionRefusals": 186,
+      "higherBasesChecked": 744,
+      "roofSectionFits": 26,
+      "physicalRefusals": {
+        "foundation-depth": 8,
+        "clearance": 18
+      },
+      "localCandidates": 0
+    }
+  ],
+  "tests": {
+    "command": "node --test tests/civ-plot-surface-kind.test.mjs tests/civ-hearth-door-fixture.test.mjs tests/civ-settlement-composition.test.mjs",
+    "passed": 23,
+    "failed": 0
+  },
+  "next": "Use the existing eight original exact poses and verify the full connected Village on cold native readback.",
+  "evidence": [
+    {
+      "path": "original-shared-higher-placement.json",
+      "sha256": "9dad447d64779e500100d7ab40cfe1406d32bd5671462dbf2985e4253c357ed0"
+    },
+    {
+      "path": "native-stage.json.gz",
+      "sha256": "69855d270f672e05302c3fbce66b7fca70ec20548a19027798f6bd0ccfc312ab"
+    },
+    {
+      "path": "bounded-predecessor-probe.json.gz",
+      "sha256": "3ddbcc471e286ea02f46382bf16c9a7896af377e1cab959f06ea322394f83703"
+    },
+    {
+      "path": "original-bounded-both-variants-native.json.gz",
+      "sha256": "7e5cff6f0554668bcd061ca2ab238cf32fec06752c2b67618f7465412409f62f"
+    },
+    {
+      "path": "predecessor-higher-footing-probe.mjs",
+      "sha256": "8ab0a4411b6e0cb17fe46ea4ac82890ad9738e95d31a04f798679a2028795afa",
+      "originalShellFileSha256": "4ebbac01c207434214e2377d1847a81bcd979edf95be00ba4c507526013179ea"
+    }
+  ],
+  "installedQualified": false,
+  "wholeSettlementQualified": false,
+  "productionQualified": false
+}

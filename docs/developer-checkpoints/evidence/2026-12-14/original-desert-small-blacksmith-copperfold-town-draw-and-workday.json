@@ -1,0 +1,325 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1467945716:5:1",
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "site": {
+    "id": "civ:surface-v1:1467945716:5:1",
+    "classification": "town",
+    "biome": "desert",
+    "center": [
+      4269,
+      7,
+      1141
+    ],
+    "radius": 30,
+    "minY": 5,
+    "maxY": 11,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      260,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "original": "r3:blacksmith:desert:small:1",
+  "sourceVersion": "0b2d65cc23c3045dc02b445046d416c82ea754823b2e784d01511c4e4ffa18ea",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "archiveRead": true,
+  "previous": {
+    "path": "docs/developer-checkpoints/evidence/2026-12-14/ordinary-desert-town-v1076-native-stages.json.gz",
+    "sha256": "f37f968f149db7fb590369ce065a4da4d76bf082c7a14d01191f1bfd85e68f1a",
+    "beforeSha256": "2340f30f08472644d96e1b99a19887c081bd973c79be492c329e843edb0664dc"
+  },
+  "selectedRadius": 12,
+  "attempts": 48,
+  "refusals": {
+    "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 266,71,0": 43,
+    "unconnected-plot": 3,
+    "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 266,70,0": 1
+  },
+  "observations": [
+    {
+      "origin": [
+        4267,
+        10,
+        1132
+      ],
+      "turns": 0,
+      "foundationCells": 253,
+      "state": "private-native-original-mounted",
+      "exactStageSha256": "93088b3ebbf18f824a2bf956452c72f18e927134b4071e0741050e1656925188",
+      "indexed": [
+        {
+          "key": "266,71,0",
+          "section": 0,
+          "bytes": 511668,
+          "manualInputs": 13524,
+          "vertexBytes": 476784,
+          "indexBytes": 34884,
+          "indexCount": 17442,
+          "vertexSha256": "a963f8311b46dd6ffa4023db4aba0f607e1173516f14c593d973c612f9d2dea0",
+          "indexSha256": "afc076db3a129f9d55ce4e5057af3e4b96df460b09970162ed37efb3adfa9d63"
+        }
+      ],
+      "publicEntrance": true,
+      "entrances": [
+        {
+          "at": [
+            4274,
+            12,
+            1146
+          ],
+          "facing": "south",
+          "road": true
+        }
+      ],
+      "nativeApproaches": [
+        [
+          [
+            4274,
+            11,
+            1147
+          ],
+          [
+            4274,
+            10,
+            1148
+          ],
+          [
+            4274,
+            9,
+            1149
+          ],
+          [
+            4274,
+            9,
+            1150
+          ],
+          [
+            4274,
+            9,
+            1151
+          ]
+        ]
+      ],
+      "navigation": {
+        "rooms": [
+          {
+            "id": "forge-bay",
+            "accessNode": "work"
+          },
+          {
+            "id": "stock-bay",
+            "accessNode": "stock"
+          }
+        ],
+        "courses": [
+          {
+            "from": "entry",
+            "to": "work",
+            "positions": 5,
+            "movementTicks": [
+              58,
+              58
+            ]
+          },
+          {
+            "from": "work",
+            "to": "stock",
+            "positions": 8,
+            "movementTicks": [
+              101,
+              101
+            ]
+          }
+        ]
+      },
+      "workday": {
+        "anvil": [
+          4279,
+          12,
+          1141
+        ],
+        "hearth": [
+          4269,
+          12,
+          1141
+        ],
+        "floor": {
+          "asset": "pack1:007",
+          "variant": "lower"
+        },
+        "local": [
+          [
+            7,
+            1.5,
+            3
+          ],
+          [
+            7,
+            1.5,
+            4
+          ],
+          [
+            7,
+            1.5,
+            5
+          ],
+          [
+            7,
+            1.5,
+            6
+          ],
+          [
+            7,
+            1.5,
+            7
+          ],
+          [
+            7,
+            1.5,
+            8
+          ],
+          [
+            7,
+            1.5,
+            9
+          ],
+          [
+            7,
+            1.5,
+            10
+          ],
+          [
+            7,
+            1.5,
+            9
+          ],
+          [
+            8,
+            1.5,
+            9
+          ],
+          [
+            9,
+            1.5,
+            9
+          ],
+          [
+            10,
+            1.5,
+            9
+          ],
+          [
+            11,
+            1.5,
+            9
+          ]
+        ],
+        "route": [
+          [
+            4274.5,
+            11.5,
+            1135.5
+          ],
+          [
+            4274.5,
+            11.5,
+            1136.5
+          ],
+          [
+            4274.5,
+            11.5,
+            1137.5
+          ],
+          [
+            4274.5,
+            11.5,
+            1138.5
+          ],
+          [
+            4274.5,
+            11.5,
+            1139.5
+          ],
+          [
+            4274.5,
+            11.5,
+            1140.5
+          ],
+          [
+            4274.5,
+            11.5,
+            1141.5
+          ],
+          [
+            4274.5,
+            11.5,
+            1142.5
+          ],
+          [
+            4274.5,
+            11.5,
+            1141.5
+          ],
+          [
+            4275.5,
+            11.5,
+            1141.5
+          ],
+          [
+            4276.5,
+            11.5,
+            1141.5
+          ],
+          [
+            4277.5,
+            11.5,
+            1141.5
+          ],
+          [
+            4278.5,
+            11.5,
+            1141.5
+          ]
+        ],
+        "publicCell": [
+          4279,
+          11.5,
+          1142
+        ],
+        "forward": {
+          "ok": true,
+          "reached": 13,
+          "ticks": 388,
+          "position": [
+            4278.405689466085,
+            11.5,
+            1141.5000086889129
+          ],
+          "grounded": true
+        },
+        "reverse": {
+          "ok": true,
+          "reached": 13,
+          "ticks": 388,
+          "position": [
+            4274.500000000634,
+            11.5,
+            1135.5933339018086
+          ],
+          "grounded": true
+        },
+        "registeredStockPolicy": null
+      }
+    }
+  ],
+  "productionQualified": false,
+  "functionalQualified": false,
+  "elapsedMs": 8321
+}

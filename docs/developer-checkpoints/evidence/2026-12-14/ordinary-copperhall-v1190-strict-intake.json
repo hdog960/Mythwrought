@@ -1,0 +1,70 @@
+{
+  "site": {
+    "site": "civ:surface-v1:1775983142:13:-2",
+    "seed": 1775983142,
+    "biome": "desert",
+    "classification": "city",
+    "name": "Copperhall",
+    "buildings": 20,
+    "roads": 19,
+    "citizens": 39,
+    "groundedStops": 6123,
+    "visitedChunks": 790
+  },
+  "runtime": {
+    "commit": "d9182d163a69314233393bfe40a0ce3b0934c102",
+    "release": "20261214-ordinary-city-catalog-cache-rc1",
+    "manifestEntries": 1456,
+    "manifestSha256": "67dcdee62e00ce6275c726da13471ea9e862579d477014b790680742ac2a65f3"
+  },
+  "priorIndex": {
+    "file": "docs/developer-checkpoints/evidence/2026-12-13/ordinary-settlement-acceptance-index.json",
+    "sha256": "7bdd85fa44d331995e0b68a567419fc3fab42c2931b234d72464df07449e6941"
+  },
+  "candidate": {
+    "file": "docs/developer-checkpoints/evidence/2026-12-14/ordinary-copperhall-v1190-strict-candidate.json",
+    "sha256": "3e5c672003ffd2f7e3b703c11245a2f4b63eaca303ed05cb921e294ebd8da4ce"
+  },
+  "localIntake": {
+    "command": "node tools/civilization/qualify-ordinary-settlement-cohort.mjs docs/developer-checkpoints/evidence/2026-12-13/ordinary-settlement-acceptance-index.json docs/developer-checkpoints/evidence/2026-12-14/ordinary-copperhall-v1190-strict-candidate.json docs/developer-checkpoints/evidence/2026-12-13/ordinary-copperhall-v1190-local-intake-index.json",
+    "audit": "node tools/civilization/audit-production-settlement-acceptance.mjs docs/developer-checkpoints/evidence/2026-12-13/ordinary-copperhall-v1190-local-intake-index.json",
+    "added": [
+      "civ:surface-v1:1775983142:13:-2"
+    ],
+    "refused": [],
+    "settlementsByClass": {
+      "village": 11,
+      "town": 3,
+      "city": 1
+    },
+    "biomeClassPairs": 6,
+    "independentSeeds": 7
+  },
+  "installed": {
+    "controlledStockDraw": true,
+    "groundedApproachStops": 4326,
+    "groundedServiceStops": 1797,
+    "originalServices": [
+      "cinnabar-produce-counter",
+      "ochreprint",
+      "saffron-court-bathhouse",
+      "forge",
+      "civic",
+      "library",
+      "temple"
+    ],
+    "priorApproachReused": 4326,
+    "priorServiceStopsReused": 982,
+    "priorStockReportSha256": "d44cb1fbbd9aa7742ba42c5ba8f9712df3a6d17dcae0bf5665261ee673ffffe9",
+    "placementSha256": "0357563acb7682f34bbb655a93e8a709fc7c0885238c1d55fd525674598293b6",
+    "pavingSha256": "1c863e7252a15a6b12a6fbf79d53e5ac6b8936642387b0d4a0c2bd05c5519350",
+    "exactCold": {
+      "placement": true,
+      "paving": true,
+      "ledgers": true,
+      "map": true,
+      "offline": true
+    },
+    "errors": []
+  }
+}

@@ -1,0 +1,12 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 240000ms exceeded.
+    at wait (/workspace/scratch/mythwrought-v928-livestock-install/tests/ordinary-livestock-pairs-browser.mjs:28:47)
+    at observePair (/workspace/scratch/mythwrought-v928-livestock-install/tests/ordinary-livestock-pairs-browser.mjs:79:29)
+    at /workspace/scratch/mythwrought-v928-livestock-install/tests/ordinary-livestock-pairs-browser.mjs:125:33 {
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.3

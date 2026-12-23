@@ -1,0 +1,409 @@
+{
+  "schema": "mythwrought.owner-local-raw-proof-reference.v1",
+  "rawSha256": "f6c9997460f8d34397f7bdee05692cd9aa34acc9c060b71eca6b83c520129d3a",
+  "rawVerifiedByOwnerIntake": true,
+  "redaction": "Only local filesystem stack frames removed; initial cold worker wait timed out at spawn, independent moonroot-cold.json recovered same role on ordinary return.",
+  "record": {
+    "scope": {
+      "site": "civ:surface-v1:167826651:-3:-4",
+      "seed": 167826651,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "plot": {
+      "canonicalId": "r1:farm-barn:enchanted-forest:large:001",
+      "sourceVersion": "f832eecbb32a04eeaf92222c3199e81fb1a549216fb604740ec10385edd435a0",
+      "origin": [
+        -1886,
+        8,
+        -2770
+      ],
+      "turns": 0
+    },
+    "version": "20261222-v1536099",
+    "manifest": "1fe76d0fd7955c58d530b672989894cd26a2e0afcddee651d9b085932fd4d946",
+    "nativeBase": "e735aac9387a61704c7cafe91e21d7c28780e76d",
+    "officialBase": "c7e85a840503a876764f0cd3c9eb78bef5267879",
+    "placementSha256": "c5c6b520e5df3d52ed8169b43699a9d4c359637b92de8212322ab8095d2260b0",
+    "pavingSha256": "15ba75e04ac334e420f69b41d31171d96b8ddff7708e2311feedb2a99a736b3e",
+    "nativePin": "7c802a592503b3374f561e701f7b4a93abdba03d1de3c551ce72f09d526709fe",
+    "errors": [],
+    "steps": [
+      {
+        "msg": "corrected c7 exact sealed worker activated",
+        "seconds": 1.616712
+      },
+      {
+        "msg": "retained exact signed owner receipt, physical pavement, all owner pins unchanged; no placement replay",
+        "seconds": 12.1199157
+      },
+      {
+        "msg": "actual previously committed stock and saved workday verified, no cycle replay",
+        "seconds": 12.335213
+      },
+      {
+        "msg": "actual retained merchant panel open, exact Plant Fiber available",
+        "seconds": 13.4685302
+      },
+      {
+        "msg": "real Plant Fiber restock and paid UI purchase verified",
+        "seconds": 14.460276400000001
+      },
+      {
+        "msg": "normal Settings Save verified",
+        "seconds": 15.418672200000001
+      }
+    ],
+    "candidateOnly": true,
+    "installed": false,
+    "admitted": false,
+    "resumed": true,
+    "originalReportSha256": "4678869d4d007ed502aeb200fac549e40391e05c48d3885e728562b4070d266b",
+    "custody": {
+      "schema": "mythwrought.retained-job-resume-observation.v1",
+      "originalReportSha256": "4678869d4d007ed502aeb200fac549e40391e05c48d3885e728562b4070d266b",
+      "origin": "http://127.0.0.1:59727",
+      "launches": [
+        {
+          "label": "warm",
+          "startedMs": 1797967400275,
+          "requests": [
+            {
+              "requestId": "2A3DECA9557EC56C4F7E70261FA1E7E6",
+              "url": "http://127.0.0.1:59727/preboot",
+              "method": "GET",
+              "ms": 1797967400287
+            },
+            {
+              "requestId": "CE2A2292B6F40CFF0CA78EE4842CB97F",
+              "url": "http://127.0.0.1:59727/?alpha-preview",
+              "method": "GET",
+              "ms": 1797967401201
+            }
+          ],
+          "responses": [
+            {
+              "requestId": "2A3DECA9557EC56C4F7E70261FA1E7E6",
+              "url": "http://127.0.0.1:59727/preboot",
+              "status": 200,
+              "serviceWorker": true,
+              "ms": 1797967400308
+            },
+            {
+              "requestId": "CE2A2292B6F40CFF0CA78EE4842CB97F",
+              "url": "http://127.0.0.1:59727/?alpha-preview",
+              "status": 200,
+              "serviceWorker": true,
+              "ms": 1797967401205
+            }
+          ],
+          "visits": [
+            {
+              "url": "http://127.0.0.1:59727/preboot",
+              "ms": 1797967400311
+            },
+            {
+              "url": "http://127.0.0.1:59727/?alpha-preview",
+              "ms": 1797967401208
+            }
+          ],
+          "initialPages": [
+            "about:blank"
+          ],
+          "closedMs": 1797967415134,
+          "sessions": [
+            {
+              "name": "Session_13442440949399851",
+              "bytes": 10537,
+              "sha256": "26db73df149d0547272a21f8094793d1f5e94bf5f4c99f5ae97fb949cd921187",
+              "createdMs": 1797967349400.122,
+              "modifiedMs": 1797967359871.4885,
+              "visits": [
+                "http://127.0.0.1:59727/preboot",
+                "http://127.0.0.1:59727/?alpha-preview"
+              ]
+            },
+            {
+              "name": "Session_13442441002564458",
+              "bytes": 11526,
+              "sha256": "7927f5574c2d5204cdcca4fdba887367cc06e420980d99f2dae018eff661161e",
+              "createdMs": 1797967402564.6907,
+              "modifiedMs": 1797967415035.4563,
+              "visits": [
+                "http://127.0.0.1:59727/preboot",
+                "http://127.0.0.1:59727/?alpha-preview"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "cold",
+          "startedMs": 1797967415724,
+          "requests": [
+            {
+              "requestId": "4A15C650785D70FE7CB71932C5B5D2DA",
+              "url": "http://127.0.0.1:59727/?alpha-preview",
+              "method": "GET",
+              "ms": 1797967415732
+            }
+          ],
+          "responses": [
+            {
+              "requestId": "4A15C650785D70FE7CB71932C5B5D2DA",
+              "url": "http://127.0.0.1:59727/?alpha-preview",
+              "status": 200,
+              "serviceWorker": true,
+              "ms": 1797967415748
+            }
+          ],
+          "visits": [
+            {
+              "url": "http://127.0.0.1:59727/?alpha-preview",
+              "ms": 1797967415752
+            }
+          ],
+          "initialPages": [
+            "about:blank"
+          ],
+          "closedMs": 1797967515734,
+          "sessions": [
+            {
+              "name": "Session_13442441002564458",
+              "bytes": 11526,
+              "sha256": "7927f5574c2d5204cdcca4fdba887367cc06e420980d99f2dae018eff661161e",
+              "createdMs": 1797967402564.6907,
+              "modifiedMs": 1797967415035.4563,
+              "visits": [
+                "http://127.0.0.1:59727/preboot",
+                "http://127.0.0.1:59727/?alpha-preview"
+              ]
+            },
+            {
+              "name": "Session_13442441018044946",
+              "bytes": 9623,
+              "sha256": "c31d2e978e0bcf88bec60fe711e0c56fad6e53c87596928df8fb43ab5465c629",
+              "createdMs": 1797967418044.7354,
+              "modifiedMs": 1797967427496.3113,
+              "visits": [
+                "http://127.0.0.1:59727/?alpha-preview"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "workerExpectedCount": 1614,
+    "activation": {
+      "ok": true,
+      "release": "20261222-alpha-briarhall-local-live-commerce-d",
+      "count": 1614,
+      "pins": {
+        "./": "80516bf4d84c3771595d8d83f7a26277d498462b9a2c928cd665b3459ee79d57",
+        "./index.html": "80516bf4d84c3771595d8d83f7a26277d498462b9a2c928cd665b3459ee79d57",
+        "./src/main.mjs": "c40a50054788e97033ea3fb0b76db89edf7e44958bd69df65e56bca082abfdff",
+        "./src/civilization/ordinary-desert-village.mjs": "ef61e76ab611aab7606ae251f03c2339d14c1af01a5baffd4dd3decfec81134e"
+      }
+    },
+    "held": {
+      "receipt": {
+        "placementSha256": "c5c6b520e5df3d52ed8169b43699a9d4c359637b92de8212322ab8095d2260b0",
+        "pavedStageSha256": "15ba75e04ac334e420f69b41d31171d96b8ddff7708e2311feedb2a99a736b3e",
+        "plots": [
+          {
+            "canonicalId": "r1:farm-barn:enchanted-forest:large:001",
+            "sourceVersion": "f832eecbb32a04eeaf92222c3199e81fb1a549216fb604740ec10385edd435a0",
+            "origin": [
+              -1886,
+              8,
+              -2770
+            ],
+            "turns": 0
+          }
+        ]
+      },
+      "physical": [
+        71,
+        71,
+        71
+      ],
+      "owners": {
+        "base": "d2e1fbf4ab08daf503af270205be77e678dc0b2e897a699fe6df0bb846c26978",
+        "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+        "pack2": "ec7a4b5370db7293afa00c7f5046ff0111c7669b40fbb56397eff532c9a5a428",
+        "manual14": "9610d673b57a2419795fe18f75eebb255f2adbb5269d80440e8bff63c8039aa8",
+        "pack5": "2172d3cf879c17ef3dd6d724c4577fec0a7866111ac1da45b5bdc1f2ecca2e8a",
+        "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+      }
+    },
+    "labelFailureReportSha256": "ce13b087a975b2c064d7a3cd20f2669cf2edbeb6504e79a147c960abbbb1bd2a",
+    "defenseReportSha256": "2df7f32aac66481f70d58221e8727dff3a906edf54cb05140b13a90009161ed1",
+    "initialLedger": "649e7b4675678142955ecbdf82ef59acabe11588ddc3c7ce3252e1e23c50fee7",
+    "restoredWorkdaySha256": "b1d5af4dd29daad9d88a37b49ed4a55394c93ef26a7d733ea3bd786445f9fe7b",
+    "barnStance": {
+      "x": -1870.5,
+      "z": -2764.5,
+      "feet": 9.001535642,
+      "yaw": 3.141592653589793,
+      "seed": 167826651,
+      "creative": false,
+      "onGround": true
+    },
+    "barnWorkday": {
+      "id": "civ:surface-v1:167826651:-3:-4:briarhall:barn-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-fiber-reception",
+      "restored": true,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-2rx3vf-15",
+        "position": [
+          -1869.4998957988944,
+          9,
+          -2764.3837779215773
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "healthBeforeTrade": 100,
+    "beforeTrade": {
+      "status": "Move, look, mine and place · ☰ for help",
+      "dialog": [
+        {
+          "label": "Trade at Saffroncup",
+          "open": false
+        },
+        {
+          "label": null,
+          "open": false
+        }
+      ],
+      "health": 100
+    },
+    "tradeTrace": {
+      "open": {
+        "label": "Trade at Briarhall Triple-Gallery Curing Barn",
+        "text": "CommerceCloseBuy Plant FiberReview offerChoose an offer.Confirm tradeRecover trade"
+      },
+      "health": 100,
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    "actualQuote": {
+      "text": "120 coins — confirm to trade.",
+      "enabled": true
+    },
+    "actualTradeConfirmation": true,
+    "fiber": {
+      "restock": {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r1:farm-barn:enchanted-forest:large:001",
+        "itemId": "artifice:material:plant-fiber",
+        "cycle": 1,
+        "quantity": 1
+      },
+      "purchase": {
+        "kind": "adventure-trade",
+        "pendingRevision": "1a8f2c81-8f3b-49c7-917f-14e133363c05",
+        "quoteId": "1a8f2c81-8f3b-49c7-917f-14e133363c05",
+        "merchantId": "r1:farm-barn:enchanted-forest:large:001",
+        "itemId": "artifice:material:plant-fiber",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "inventory": {
+        "revision": 1,
+        "stock": {
+          "artifice:material:plant-fiber": 1
+        },
+        "capacity": {
+          "artifice:equipment:flint-dirk": 100,
+          "artifice:equipment:flint-knife": 100,
+          "artifice:equipment:splitwood-sword": 100,
+          "artifice:equipment:stoneback-seax": 100,
+          "artifice:material:clay-lump": 100,
+          "artifice:material:dry-twig": 100,
+          "artifice:material:flint-shard": 100,
+          "artifice:material:plant-fiber": 100,
+          "artifice:tool:bound-wedge": 100,
+          "artifice:tool:clay-faced-mallet": 100,
+          "artifice:tool:flint-edge-chisel": 100,
+          "artifice:tool:flint-point-pick": 100
+        }
+      },
+      "account": {
+        "wallet": 880,
+        "funds": 1120,
+        "stock": 0,
+        "revision": 2,
+        "lastSupplyCycle": 1
+      },
+      "paidLedgerSha256": "9e754a4953833e280e2a250e731aab80a1998bddf96efa18ef719bab9cffefe8"
+    },
+    "warm": {
+      "held": {
+        "receipt": {
+          "placementSha256": "c5c6b520e5df3d52ed8169b43699a9d4c359637b92de8212322ab8095d2260b0",
+          "pavedStageSha256": "15ba75e04ac334e420f69b41d31171d96b8ddff7708e2311feedb2a99a736b3e",
+          "plots": [
+            {
+              "canonicalId": "r1:farm-barn:enchanted-forest:large:001",
+              "sourceVersion": "f832eecbb32a04eeaf92222c3199e81fb1a549216fb604740ec10385edd435a0",
+              "origin": [
+                -1886,
+                8,
+                -2770
+              ],
+              "turns": 0
+            }
+          ]
+        },
+        "physical": [
+          71,
+          71,
+          71
+        ],
+        "owners": {
+          "base": "d2e1fbf4ab08daf503af270205be77e678dc0b2e897a699fe6df0bb846c26978",
+          "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+          "pack2": "ec7a4b5370db7293afa00c7f5046ff0111c7669b40fbb56397eff532c9a5a428",
+          "manual14": "9610d673b57a2419795fe18f75eebb255f2adbb5269d80440e8bff63c8039aa8",
+          "pack5": "2172d3cf879c17ef3dd6d724c4577fec0a7866111ac1da45b5bdc1f2ecca2e8a",
+          "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+        }
+      },
+      "workdaySha256": "b1d5af4dd29daad9d88a37b49ed4a55394c93ef26a7d733ea3bd786445f9fe7b",
+      "ledgerSha256": "9e754a4953833e280e2a250e731aab80a1998bddf96efa18ef719bab9cffefe8"
+    },
+    "originClosed": "ECONNREFUSED",
+    "error": "page.waitForFunction: Timeout 90000ms exceeded.",
+    "ok": false,
+    "failedWorker": {
+      "id": "civ:surface-v1:167826651:-3:-4:briarhall:barn-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-fiber-reception",
+      "restored": true,
+      "completedCycles": 1
+    },
+    "tradeTraceFinal": {
+      "trace": [],
+      "dialogs": [
+        {
+          "label": "Trade at Saffroncup",
+          "open": false,
+          "text": ""
+        },
+        {
+          "label": null,
+          "open": false,
+          "text": ""
+        }
+      ],
+      "health": 100,
+      "status": "Move, look, mine and place · ☰ for help"
+    },
+    "wallSeconds": 116.1594146
+  }
+}

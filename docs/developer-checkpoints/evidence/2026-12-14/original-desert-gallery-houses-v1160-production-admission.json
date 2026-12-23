@@ -1,0 +1,170 @@
+{
+  "schema": "mythwrought.residential-family-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 134,
+  "newlyAdmitted": 2,
+  "entries": [
+    {
+      "canonicalId": "r1:house:desert:medium:003",
+      "sourceVersion": "97cb15f6c6689bb2677a1756cf707cae1dc9eb9657f52e0801e6c55d578824b8",
+      "roles": [
+        "residence"
+      ],
+      "classes": [
+        "city"
+      ],
+      "orientation": 0,
+      "rooms": 1,
+      "native": "sha256:73bd9c9298f0f67a20758266a6b23cf2e51698fc053631c140c5c1c410742632#r1:house:desert:medium:003",
+      "nativeSnapshot": "078792bbd6e0688b252de66c74fdb5a282611f5a751d2df505345d1bdce0770b",
+      "structuralBasis": {
+        "sourceVersion": "97cb15f6c6689bb2677a1756cf707cae1dc9eb9657f52e0801e6c55d578824b8",
+        "foundationContacts": 420,
+        "exercisedFoundationCells": 105,
+        "outsidePortals": 1
+      },
+      "familyInstalledEvidence": "sha256:0342fa0b974a28220f5d204763d7dab17fb4ee4dd111309e9d1b745fd67b3231",
+      "indexedRoof": {
+        "roofCells": 420,
+        "count": 4864,
+        "origin": [
+          5,
+          13,
+          6
+        ],
+        "peak": 6080,
+        "indexedBytes": 265920,
+        "raw": 23520,
+        "compact": true,
+        "installed": [
+          "sha256:926851451cc5f3fe26180ecb5ab9134108f14253993c6f5f5553681810b4bfd5#r1:house:desert:medium:002"
+        ]
+      },
+      "galleryMount": {
+        "installed": "sha256:d4d3b8f4a8d4c566d82d5f4ff164f3711433b531dc94f537f5fa1981e97e3eb9#r1:house:desert:medium:003",
+        "placements": [
+          {
+            "scope": {
+              "seed": 1467945716,
+              "site": "civ:surface-v1:1467945716:3:1",
+              "generator": "mythwrought-world-ascension-v120"
+            },
+            "stageSha256": "68fe0951eedd4cab9840911336f94c5c15c164fbc67fca73587ee716b663afa1",
+            "origin": [
+              2982,
+              13,
+              1142
+            ],
+            "evidence": "sha256:8ebb24553a29879abd9080038b819ca28c5519a0e884eba5a01e51f839ecca34#r1:house:desert:medium:003"
+          },
+          {
+            "scope": {
+              "seed": 1417612859,
+              "site": "civ:surface-v1:1417612859:9:0",
+              "generator": "mythwrought-world-ascension-v120"
+            },
+            "stageSha256": "0dfcc8e4aaa7cac7e23fea70a6d5907087111c37b9d9b1821022795ffc9a99fc",
+            "origin": [
+              7222,
+              13,
+              518
+            ],
+            "evidence": "sha256:630c02180445eee501acd3c6670447fe1d932219fe84829472e6113d1a03149e#r1:house:desert:medium:003"
+          }
+        ]
+      },
+      "visual": {
+        "receipt": "sha256:0342fa0b974a28220f5d204763d7dab17fb4ee4dd111309e9d1b745fd67b3231",
+        "scope": "shared installed rendering"
+      },
+      "pack5Bytes": 18931968,
+      "originalSource": {
+        "path": "src/building-pool/roadmap-1a/m2-housing-tranche.mjs",
+        "blob": "5a7fe70a17850af9ea61dba58a399c57c2b4c386"
+      }
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:005",
+      "sourceVersion": "14a3ebea74e6b547f83734000a1bc113b29dcd366aaedf658bc020f4c9ea555f",
+      "roles": [
+        "residence"
+      ],
+      "classes": [
+        "city"
+      ],
+      "orientation": 0,
+      "rooms": 1,
+      "native": "sha256:73bd9c9298f0f67a20758266a6b23cf2e51698fc053631c140c5c1c410742632#r1:house:desert:medium:005",
+      "nativeSnapshot": "de68094d9d4d9d0f34782f0c8b03269817f18bd742a213ad6f09c8823f527e22",
+      "structuralBasis": {
+        "sourceVersion": "14a3ebea74e6b547f83734000a1bc113b29dcd366aaedf658bc020f4c9ea555f",
+        "foundationContacts": 506,
+        "exercisedFoundationCells": 127,
+        "outsidePortals": 1
+      },
+      "familyInstalledEvidence": "sha256:0342fa0b974a28220f5d204763d7dab17fb4ee4dd111309e9d1b745fd67b3231",
+      "indexedRoof": {
+        "roofCells": 506,
+        "count": 4864,
+        "origin": [
+          2,
+          14,
+          4
+        ],
+        "peak": 6384,
+        "indexedBytes": 275928,
+        "raw": 23052,
+        "compact": true,
+        "contacts": true,
+        "installed": [
+          "sha256:926851451cc5f3fe26180ecb5ab9134108f14253993c6f5f5553681810b4bfd5#r1:house:desert:medium:002",
+          "sha256:be42747accc83c30e12b1fc4b86cf16242f349cfa50514979a22c51d63e7ef83#r1:house:desert:medium:005"
+        ]
+      },
+      "galleryMount": {
+        "installed": "sha256:3cf42d91d0d017c7906647643a88203f95511ac02c15c6f0eb89987838d0b3b2#r1:house:desert:medium:005",
+        "placements": [
+          {
+            "scope": {
+              "seed": 1467945716,
+              "site": "civ:surface-v1:1467945716:3:1",
+              "generator": "mythwrought-world-ascension-v120"
+            },
+            "stageSha256": "807b1adb5575613243a4c5acc99923b4f0b1f9b773093672f925fc125e55c444",
+            "origin": [
+              2803,
+              14,
+              1124
+            ],
+            "evidence": "sha256:8ebb24553a29879abd9080038b819ca28c5519a0e884eba5a01e51f839ecca34#r1:house:desert:medium:005"
+          },
+          {
+            "scope": {
+              "seed": 1417612859,
+              "site": "civ:surface-v1:1417612859:9:0",
+              "generator": "mythwrought-world-ascension-v120"
+            },
+            "stageSha256": "29bc68311d9df2a0c60dc3db3272e4e3f8c7bd5ca8e5ff6854dc76c2940a2203",
+            "origin": [
+              7301,
+              14,
+              677
+            ],
+            "evidence": "sha256:630c02180445eee501acd3c6670447fe1d932219fe84829472e6113d1a03149e#r1:house:desert:medium:005"
+          }
+        ]
+      },
+      "visual": {
+        "receipt": "sha256:0342fa0b974a28220f5d204763d7dab17fb4ee4dd111309e9d1b745fd67b3231",
+        "scope": "shared installed rendering"
+      },
+      "pack5Bytes": 22263984,
+      "originalSource": {
+        "path": "src/building-pool/roadmap-1a/m2-housing-wave3.mjs",
+        "blob": "3dd1c207f1c543e7f5139df0e99424a1a03687b3"
+      }
+    }
+  ],
+  "exceptions": []
+}

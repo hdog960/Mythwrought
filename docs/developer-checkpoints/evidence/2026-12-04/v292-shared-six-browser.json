@@ -1,0 +1,378 @@
+{
+  "release": "20261204-road-endpoint-qualification-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "site": "civ:surface-v1:180:3:3",
+  "generator": "mythwrought-world-ascension-v45",
+  "placementSha256": "2370587aaf384633ce16bc10a844e0917e6a2b510a3f64b236aae26b36389a2c",
+  "entrance": {
+    "at": [
+      2542,
+      13,
+      2704
+    ],
+    "cross": 0,
+    "lane": 2542.6,
+    "approach": [
+      2542,
+      11,
+      2698
+    ]
+  },
+  "supports": [
+    [
+      2542,
+      11,
+      2702
+    ],
+    [
+      2500,
+      7,
+      2756
+    ],
+    [
+      2500,
+      7,
+      2757
+    ]
+  ],
+  "placementReceiptRevision": 1,
+  "exactColdWorld": true,
+  "originalDoorReached": true,
+  "residence": {
+    "entrance": {
+      "at": [
+        2500,
+        9,
+        2754
+      ],
+      "cross": 0,
+      "lane": 2500.4,
+      "approach": [
+        2500,
+        8,
+        2760
+      ]
+    },
+    "receipts": [
+      1,
+      2
+    ],
+    "exactPlacements": true
+  },
+  "road": {
+    "digest": "e92d90ba6a673ad03d3da06e08b0a16805bc4952834b70baa45d1abe00d72e27",
+    "cell": [
+      2501,
+      7,
+      2760
+    ],
+    "count": 103,
+    "receipt": 3,
+    "walk": {
+      "from": [
+        2502,
+        9,
+        2760
+      ],
+      "to": [
+        2503,
+        9,
+        2760
+      ]
+    }
+  },
+  "forest": {
+    "site": "civ:surface-v1:180:-1:3",
+    "placementSha256": "4a0dc660953f8e41eed32ef1023e0f902701994674a0443b65c42ce9387dc45b",
+    "revision": 1,
+    "entrance": {
+      "at": [
+        -311,
+        10,
+        2689
+      ],
+      "cross": 0,
+      "lane": -310.6,
+      "approach": [
+        -311,
+        9,
+        2695
+      ]
+    },
+    "exactColdWorld": true,
+    "priorTownHistoryPreserved": true,
+    "finalizedRetry": true
+  },
+  "temperate": {
+    "site": "civ:surface-v1:180:4:-2",
+    "entrances": [
+      {
+        "at": [
+          3439,
+          8,
+          -1056
+        ],
+        "cross": 0,
+        "lane": 3439.6,
+        "approach": [
+          3439,
+          7,
+          -1062
+        ]
+      },
+      {
+        "at": [
+          3403,
+          8,
+          -1060
+        ],
+        "cross": 0,
+        "lane": 3403.6,
+        "approach": [
+          3403,
+          6,
+          -1066
+        ]
+      }
+    ],
+    "pavingCells": 43,
+    "receipts": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "foreignPredecessorRefused": true,
+    "services": [
+      {
+        "canonicalId": "r2:temple:temperate:small:03",
+        "entrance": {
+          "at": [
+            3441,
+            10,
+            -1091
+          ],
+          "cross": 0,
+          "lane": 3441.4,
+          "approach": [
+            3441,
+            8,
+            -1086
+          ]
+        },
+        "revision": 3,
+        "placement": {
+          "canonicalId": "r2:temple:temperate:small:03",
+          "sourceVersion": "8ed1cf1ba89fe17bfbdbb3d881bebc6df0e2b13f78c50b3df3d8504bade3edf1",
+          "origin": [
+            3418,
+            8,
+            -1116
+          ],
+          "turns": 2
+        }
+      },
+      {
+        "canonicalId": "r2:theater:temperate:small:02",
+        "entrance": {
+          "at": [
+            3405,
+            13,
+            -1121
+          ],
+          "cross": 0,
+          "lane": 3405.4,
+          "approach": [
+            3405,
+            9,
+            -1116
+          ]
+        },
+        "revision": 4,
+        "placement": {
+          "canonicalId": "r2:theater:temperate:small:02",
+          "sourceVersion": "201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b",
+          "origin": [
+            3378,
+            11,
+            -1154
+          ],
+          "turns": 2
+        }
+      }
+    ],
+    "residences": [
+      {
+        "canonicalId": "r1:house:temperate:small:017",
+        "entrance": {
+          "at": [
+            3418,
+            12,
+            -1186
+          ],
+          "cross": 0,
+          "lane": 3418.6,
+          "approach": [
+            3418,
+            10,
+            -1192
+          ]
+        },
+        "supports": [],
+        "revision": 5,
+        "placements": [
+          {
+            "canonicalId": "r1:house:temperate:small:009",
+            "sourceVersion": "e4f0fa10104fe8f78bef2f4c31d0ddd94c8b8b95b4a3187f497e2ccbd201075d",
+            "origin": [
+              3427,
+              7,
+              -1057
+            ],
+            "turns": 0
+          },
+          {
+            "canonicalId": "r1:house:temperate:small:016",
+            "sourceVersion": "f92764ab8b901e96edb7f0f5835e2566e8fa87118edab4213685e8762e982ac7",
+            "origin": [
+              3385,
+              7,
+              -1061
+            ],
+            "turns": 0
+          },
+          {
+            "canonicalId": "r2:temple:temperate:small:03",
+            "sourceVersion": "8ed1cf1ba89fe17bfbdbb3d881bebc6df0e2b13f78c50b3df3d8504bade3edf1",
+            "origin": [
+              3418,
+              8,
+              -1116
+            ],
+            "turns": 2
+          },
+          {
+            "canonicalId": "r2:theater:temperate:small:02",
+            "sourceVersion": "201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b",
+            "origin": [
+              3378,
+              11,
+              -1154
+            ],
+            "turns": 2
+          },
+          {
+            "canonicalId": "r1:house:temperate:small:017",
+            "sourceVersion": "924e2f3cf5c0bd59a772473b5cce5fc01d80980e809eb2dd9bd1b47f46fe3708",
+            "origin": [
+              3403,
+              11,
+              -1187
+            ],
+            "turns": 0
+          }
+        ]
+      },
+      {
+        "canonicalId": "r1:house:temperate:medium:012",
+        "entrance": {
+          "at": [
+            3515,
+            10,
+            -1130
+          ],
+          "cross": 2,
+          "lane": -1129.6,
+          "approach": [
+            3509,
+            7,
+            -1130
+          ]
+        },
+        "supports": [
+          [
+            3513,
+            7,
+            -1130
+          ],
+          [
+            3513,
+            8,
+            -1130
+          ],
+          [
+            3512,
+            7,
+            -1130
+          ]
+        ],
+        "revision": 6,
+        "placements": [
+          {
+            "canonicalId": "r1:house:temperate:small:009",
+            "sourceVersion": "e4f0fa10104fe8f78bef2f4c31d0ddd94c8b8b95b4a3187f497e2ccbd201075d",
+            "origin": [
+              3427,
+              7,
+              -1057
+            ],
+            "turns": 0
+          },
+          {
+            "canonicalId": "r1:house:temperate:small:016",
+            "sourceVersion": "f92764ab8b901e96edb7f0f5835e2566e8fa87118edab4213685e8762e982ac7",
+            "origin": [
+              3385,
+              7,
+              -1061
+            ],
+            "turns": 0
+          },
+          {
+            "canonicalId": "r2:temple:temperate:small:03",
+            "sourceVersion": "8ed1cf1ba89fe17bfbdbb3d881bebc6df0e2b13f78c50b3df3d8504bade3edf1",
+            "origin": [
+              3418,
+              8,
+              -1116
+            ],
+            "turns": 2
+          },
+          {
+            "canonicalId": "r2:theater:temperate:small:02",
+            "sourceVersion": "201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b",
+            "origin": [
+              3378,
+              11,
+              -1154
+            ],
+            "turns": 2
+          },
+          {
+            "canonicalId": "r1:house:temperate:small:017",
+            "sourceVersion": "924e2f3cf5c0bd59a772473b5cce5fc01d80980e809eb2dd9bd1b47f46fe3708",
+            "origin": [
+              3403,
+              11,
+              -1187
+            ],
+            "turns": 0
+          },
+          {
+            "canonicalId": "r1:house:temperate:medium:012",
+            "sourceVersion": "bb395fc10401ef8f2161badabf276de75dcb4e0c234dda502e2f81ef871f593e",
+            "origin": [
+              3514,
+              9,
+              -1157
+            ],
+            "turns": 3
+          }
+        ]
+      }
+    ]
+  }
+}

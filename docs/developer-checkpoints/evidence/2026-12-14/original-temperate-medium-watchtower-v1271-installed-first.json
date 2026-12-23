@@ -1,0 +1,52 @@
+{
+  "identity": {
+    "seed": -1777979795,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:-1777979795:-1:-2"
+  },
+  "town": {
+    "canonicalId": "r3:watchtower:temperate:large:1",
+    "sourceVersion": "4eacfe7051512366eb44bd8cb1b0ded4b6c3b8337cfd89a66e3000a1fb26a17b",
+    "origin": [
+      -2707,
+      10,
+      -1098
+    ],
+    "turns": 0
+  },
+  "city": {
+    "canonicalId": "r3:watchtower:temperate:medium:1",
+    "sourceVersion": "ff2e4c1324692fcd19937fad8ca6874febf00f2e08c32957e08e984e97e2547d",
+    "origin": [
+      -440,
+      8,
+      -1046
+    ],
+    "turns": 0
+  },
+  "inputs": [
+    "36920441f16aca3c26637ba9dfb14505c1e34a0941cd4490ec8c5ce19ed94f4e",
+    "1f180c161a2752cd33f632e5e90bffe40dc7c8ac09bd85d55a7c302a64fec1e8"
+  ],
+  "cityStages": [
+    "e6cb6a1e40b1fcdc3c95cf8f4e0c138a6a2ef1c8136a88d8a3affda6e85328e9",
+    "bcfe724f384f6aa9d421702c253e99b253bdbc83979b22103a9c69aee9ed0bb4"
+  ],
+  "scopedConstructionOnly": true,
+  "errors": [],
+  "stage": "walk the City’s exact natural original entrance, stair, and observation route",
+  "runtime": {
+    "current": {
+      "origin": "http://127.0.0.1:49257/",
+      "release": "20261214-bounded-construction-cells-rc1",
+      "manifest": "feecb70064e49cfc39274d0ee138c9642c9c539c75d28c8660b5d4e45948dce2"
+    },
+    "older": {
+      "origin": "http://127.0.0.1:49258/",
+      "release": "20261214-original-temperate-watchtower-rc1",
+      "manifest": "b17cb25d29a3522ebbfe83228a774763b61250cf1070b5aa64a6a52d745d1687"
+    }
+  },
+  "failure": "page.evaluate: Error: Unsafe local-only underground camera position\n    at Object.teleportCave (http://127.0.0.1:49257/src/main.mjs?mw-cache-install=mythwrought-m5-shell-20261214-original-temperate-watchtower-rc1:8687:17)\n    at eval (eval at evaluate (:290:30), <anonymous>:1:41)\n    at UtilityScript.evaluate (<anonymous>:292:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at standAt (C:\\Users\\Hunter\\.codex\\worktrees\\alpha-uni-20261211\\Mythwrought\\tests\\civ-watchtower-compact-continuation-browser.mjs:121:14)\n    at C:\\Users\\Hunter\\.codex\\worktrees\\alpha-uni-20261211\\Mythwrought\\tests\\civ-watchtower-compact-continuation-browser.mjs:197:9",
+  "elapsedMs": 48378
+}

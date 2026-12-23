@@ -4,9 +4,14 @@
 const EPS = 1e-9;
 export function validateShape(shape) {
   if (!shape || !Array.isArray(shape.boxes) || !shape.boxes.length || shape.boxes.length > 32) return false;
-  return shape.boxes.every(b => Array.isArray(b) && b.length === 6 &&
-    b.every(Number.isFinite) && b.slice(0,3).every((v,i) => v >= 0 && v < b[i+3]) &&
-    b.slice(3).every(v => v <= 1));
+  for (const box of shape.boxes) {
+    if (!Array.isArray(box) || box.length !== 6) return false;
+    for (let axis = 0; axis < 3; axis++) {
+      const min = box[axis], max = box[axis + 3];
+      if (!Number.isFinite(min) || !Number.isFinite(max) || min < 0 || min >= max || max > 1) return false;
+    }
+  }
+  return true;
 }
 export const FULL_CUBE = Object.freeze({boxes: Object.freeze([[0,0,0,1,1,1]])});
 

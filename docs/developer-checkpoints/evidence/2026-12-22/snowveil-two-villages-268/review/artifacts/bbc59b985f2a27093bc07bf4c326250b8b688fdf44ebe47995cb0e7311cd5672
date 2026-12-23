@@ -1,0 +1,285 @@
+{
+  "ok": true,
+  "state": "detached-ordinary-theater",
+  "metrics": {
+    "poses": 28760,
+    "columns": 2022,
+    "bearingRequests": 12283,
+    "supported": 0,
+    "scored": 0,
+    "checks": 1,
+    "waterColumns": 2741,
+    "refusals": {
+      "plot-reserved": 28757,
+      "protected-outlet": 1,
+      "entrance": 1
+    },
+    "staticClaims": {
+      "landmark": 221,
+      "district-tree": 653,
+      "outside-biome": 686
+    },
+    "hardFootprintPreflight": {
+      "noRoom": false,
+      "turns": 1,
+      "poses": 9409,
+      "ms": 17
+    },
+    "footprintSpace": {
+      "afterStatic": {
+        "0": 2263,
+        "1": 2236,
+        "2": 2263,
+        "3": 2236
+      },
+      "deniedColumns": {
+        "noBearing": 83,
+        "water": 0,
+        "ownerOrBuffer": 0
+      },
+      "deniedColumnSamples": [
+        {
+          "at": [
+            -1877,
+            2760
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            -1849,
+            2762
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            -1924,
+            2771
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            -1929,
+            2773
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            -1930,
+            2774
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            -1931,
+            2775
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            -1931,
+            2776
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            -1931,
+            2777
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            -1930,
+            2778
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            -1929,
+            2779
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            -1933,
+            2780
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            -1921,
+            2781
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        }
+      ],
+      "afterObservedColumns": {
+        "0": 209,
+        "1": 204,
+        "2": 209,
+        "3": 204
+      }
+    },
+    "maskRefusals": 28674,
+    "reservationReads": 2019,
+    "roadOutletRefusals": {}
+  },
+  "selectedContract": {
+    "basis": "single-trade-constructor",
+    "turnBasisSha256": "b3b575a911b9f4a7b38bacb95358b0dde692b6f685931304b76e66a7d4db00a7",
+    "placementContractSha256": "6fc828892b721c5454746828835bd21334cf2da0e30a1347a2dc709cfb035722",
+    "turns": 3
+  },
+  "pose": {
+    "origin": [
+      -1925,
+      9,
+      2813
+    ],
+    "turns": 3
+  },
+  "foundationCells": 1049,
+  "contacts": 783,
+  "approaches": [
+    [
+      [
+        -1926,
+        10,
+        2826
+      ],
+      [
+        -1927,
+        9,
+        2826
+      ],
+      [
+        -1928,
+        9,
+        2826
+      ],
+      [
+        -1929,
+        9,
+        2826
+      ],
+      [
+        -1930,
+        9,
+        2826
+      ]
+    ]
+  ],
+  "route": [
+    [
+      -1933,
+      9,
+      2826
+    ],
+    [
+      -1932,
+      9,
+      2826
+    ],
+    [
+      -1931,
+      9,
+      2826
+    ],
+    [
+      -1930,
+      9,
+      2826
+    ]
+  ],
+  "entrances": [
+    {
+      "door": {
+        "index": 0,
+        "at": [
+          -1925,
+          11,
+          2826
+        ],
+        "facing": "west"
+      },
+      "forward": true,
+      "reverse": true
+    }
+  ],
+  "pendingTheater": {
+    "canonicalId": "r2:theater:snow:small:01",
+    "sourceVersion": "d3ee9f1d063f0d960004cf1540cab8bef16cceee9c9aa6c9beca8e6fc30fffa2",
+    "placementContractSha256": "d2614b704d28904ec376950f67cb684d4b85d5fe129963db768cc75a98eff5b6",
+    "turnBasisSha256": "b3b575a911b9f4a7b38bacb95358b0dde692b6f685931304b76e66a7d4db00a7",
+    "biome": "snow",
+    "size": "small",
+    "sourceBlob": "1ef444752a5fe1823964b9573e03f6b7a73bfbf8",
+    "targets": 5
+  },
+  "theaterSetupMs": 689,
+  "ordinarySha256": "ba2c9a57c710967b32fd7bade8ddf206696a8dcd944da45b2053f219d323e9a5",
+  "inputSha256": "db44e2ff5edbf6ecaf847f41e5678fac64111a97bf812dee48c674f07da848df",
+  "beforeSha256": "769e557ebeb81cc5e8a4be4a9241be2d69459a1da4d7e8b9a1596bcd82fb61dd",
+  "source": {
+    "canonicalId": "r2:theater:snow:small:01",
+    "sourceVersion": "d3ee9f1d063f0d960004cf1540cab8bef16cceee9c9aa6c9beca8e6fc30fffa2",
+    "placementContractSha256": "d2614b704d28904ec376950f67cb684d4b85d5fe129963db768cc75a98eff5b6",
+    "turnContracts": [
+      {
+        "turns": 0,
+        "placementContractSha256": "d2614b704d28904ec376950f67cb684d4b85d5fe129963db768cc75a98eff5b6"
+      },
+      {
+        "turns": 1,
+        "placementContractSha256": "c069c7a4d2ae718fbb597fd50a121c18682467624f0ec9456a560db04cbc8989"
+      },
+      {
+        "turns": 2,
+        "placementContractSha256": "d27db4c8260a58226fe3d656db4c5c6e6f056855e656fc654c795d977354f25d"
+      },
+      {
+        "turns": 3,
+        "placementContractSha256": "6fc828892b721c5454746828835bd21334cf2da0e30a1347a2dc709cfb035722"
+      }
+    ]
+  },
+  "siteSha256": "61e8952a3abf21b7ef402c69859d6d8d3998d64e418423e4f47b01e3b070c811",
+  "sourceUnchanged": true,
+  "milliseconds": 15548,
+  "authority": "detached-only",
+  "admitted": false
+}

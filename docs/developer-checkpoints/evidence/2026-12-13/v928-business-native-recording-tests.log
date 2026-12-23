@@ -1,0 +1,29 @@
+✔ 20-second maximum and bounded recording memory (1.38024ms)
+✔ canvas recording does not request audio codec (0.233602ms)
+✔ unavailable MediaRecorder returns explicit unsupported state (0.165159ms)
+✔ prefers MP4 H264 when the actual encoder supports it (0.202546ms)
+✔ uses WebM if MP4 is not available (0.234003ms)
+✔ uses default recorder settings if MIME support cannot be queried (0.160322ms)
+✔ a throwing isTypeSupported does not prevent safe fallback (0.275135ms)
+✔ video filename is timestamped and extension matches encoding (1.24793ms)
+✔ overflow discards the clip and releases tracks at the original capture settings (8.505326ms)
+✔ complete source-pinned recordings accepted as non-live evidence (0.779524ms)
+✔ source mismatch rejected (0.363457ms)
+✔ seed mismatch rejected (0.226631ms)
+✔ scenario mismatch rejected (0.140281ms)
+✔ synthetic recording rejected (0.100291ms)
+✔ production registration rejected (0.095524ms)
+✔ duplicate cadence rejected (0.091478ms)
+✔ missing frame rejected (0.092158ms)
+✔ nonfinite position rejected (0.106841ms)
+✔ timestamp manipulation rejected (0.272381ms)
+✔ duration mismatch rejected (0.252129ms)
+✔ invalid source pin rejected (0.114603ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 62.636787

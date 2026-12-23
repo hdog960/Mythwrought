@@ -1,0 +1,205 @@
+{
+  "release": "20261204-temperate-town-jeweler-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": -743,
+  "digest": "86aa31f83565612f6a52396ec96b84cd6e9c4b4d3fc76ff34aed4d63c81a7397",
+  "service": "r2:jeweler:temperate:large:04",
+  "door": [
+    1908,
+    11,
+    318
+  ],
+  "approach": [
+    1908,
+    8,
+    323
+  ],
+  "entrances": [
+    {
+      "at": [
+        1908,
+        11,
+        318
+      ],
+      "facing": "south",
+      "cross": 0,
+      "lane": 1908.4,
+      "approach": [
+        1908,
+        8,
+        323
+      ]
+    },
+    {
+      "at": [
+        1907,
+        11,
+        318
+      ],
+      "facing": "south",
+      "cross": 0,
+      "lane": 1907.4,
+      "approach": [
+        1907,
+        8,
+        323
+      ]
+    }
+  ],
+  "receipts": [
+    1,
+    2,
+    3
+  ],
+  "mountHeldForServiceReceipt": true,
+  "nativeApproachReopened": true,
+  "earlierReceiptsPreserved": true,
+  "placementOutcome": {
+    "reference": "{\"site\":\"civ:surface-v1:-743:2:0\",\"seed\":-743,\"generator\":\"mythwrought-world-ascension-v45\",\"digest\":\"86aa31f83565612f6a52396ec96b84cd6e9c4b4d3fc76ff34aed4d63c81a7397\",\"kind\":\"service\",\"service\":\"r2:jeweler:temperate:large:04\"}",
+    "placement": {
+      "canonicalId": "r2:jeweler:temperate:large:04",
+      "sourceVersion": "094fbb7d616b5d7451a1ada86973a271a245551142e60d910e87848c374ed5ed",
+      "origin": [
+        1886,
+        9,
+        282
+      ],
+      "turns": 2
+    }
+  },
+  "changedPoseRefused": true,
+  "unmatchedStageRefused": true,
+  "missingPredecessorRefused": true,
+  "exactServiceRetry": true,
+  "exactColdPlacementOutcome": true,
+  "generator": "mythwrought-world-ascension-v45",
+  "classification": "town",
+  "temperateEntrances": [
+    {
+      "canonicalId": "r1:house:temperate:medium:015",
+      "at": [
+        1989,
+        10,
+        423
+      ],
+      "facing": "north"
+    },
+    {
+      "canonicalId": "r1:house:temperate:small:016",
+      "at": [
+        1919,
+        8,
+        381
+      ],
+      "facing": "north"
+    },
+    {
+      "canonicalId": "r1:house:temperate:small:009",
+      "at": [
+        2004,
+        8,
+        370
+      ],
+      "facing": "north"
+    }
+  ],
+  "supports": [
+    [
+      1919,
+      6,
+      379
+    ],
+    [
+      2004,
+      6,
+      368
+    ]
+  ],
+  "jewelerEntrances": [
+    {
+      "at": [
+        1908,
+        11,
+        318
+      ],
+      "facing": "south",
+      "cross": 0,
+      "lane": 1908.4,
+      "approach": [
+        1908,
+        8,
+        323
+      ]
+    },
+    {
+      "at": [
+        1907,
+        11,
+        318
+      ],
+      "facing": "south",
+      "cross": 0,
+      "lane": 1907.4,
+      "approach": [
+        1907,
+        8,
+        323
+      ]
+    }
+  ],
+  "roadCount": 252,
+  "jeweler": {
+    "landmark": {
+      "marker": {
+        "id": "willowsetting-jeweler",
+        "kind": "institution",
+        "x": 1907.5,
+        "y": 11,
+        "z": 310.5,
+        "label": "Willowsetting Cross Hall Jeweler"
+      },
+      "discoveredAtOrdersGallery": true,
+      "coldExact": true
+    },
+    "citizen": {
+      "working": {
+        "id": "citizen:willowsetting:-743:jeweler",
+        "registrationRevision": 1,
+        "placementRevision": 3,
+        "intent": "tend-exhibition",
+        "restored": false,
+        "actor": {
+          "id": "mob-1z141eh-2",
+          "position": [
+            1904.5000084302276,
+            11,
+            300.404509967571
+          ],
+          "state": "idle",
+          "grounded": true
+        },
+        "glError": 0
+      },
+      "restored": {
+        "id": "citizen:willowsetting:-743:jeweler",
+        "registrationRevision": 1,
+        "placementRevision": 3,
+        "intent": "tend-exhibition",
+        "restored": true,
+        "actor": {
+          "id": "mob-1z141eh-5",
+          "position": [
+            1904.5000084302276,
+            11,
+            300.404509967571
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "exactSavedShift": true
+    }
+  },
+  "exactColdRoadNetwork": true,
+  "roadSha256": "a28bd0f0516404841aaaff7c8f98acd91d46d1fe6fd829c5d8ab858c0f0ee7db"
+}

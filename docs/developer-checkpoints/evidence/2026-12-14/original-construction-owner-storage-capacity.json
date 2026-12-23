@@ -1,0 +1,203 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "roofProjectionSeed": 1775983142,
+  "roofCoordinateOffsets": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1000,
+      10,
+      -1000
+    ],
+    [
+      10000,
+      10,
+      -10000
+    ]
+  ],
+  "limits": {
+    "pack3WholeSeedCells": 4096,
+    "pack3CodeUnits": 400000,
+    "manual14WholeSeedCells": 2048,
+    "manual14CodeUnits": 500000
+  },
+  "roof": [
+    {
+      "id": "r1:stable:enchanted-forest:medium:003",
+      "version": "672126186742869b8879c98499e125450f88be97581d3c7d824ad7308617ff55",
+      "sourceBlob": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5",
+      "cells": 4648,
+      "local": {
+        "utf8": 343432,
+        "codeUnits": 343432,
+        "gzip": 13628,
+        "sha256": "6cee94d9cf56b711f0e0bf94baf0621fae97f51724d598941cd964d1c84e9b13"
+      },
+      "fourDigitOffset": {
+        "utf8": 362656,
+        "codeUnits": 362656,
+        "gzip": 13746,
+        "sha256": "bc14cf02f5c2d7c205dfc40b6182128c3992e71332874c57a44ba345b3ff601e"
+      },
+      "fiveDigitOffset": {
+        "utf8": 371952,
+        "codeUnits": 371952,
+        "gzip": 13813,
+        "sha256": "bd0ced57fda4c42605348055879afbbc9b204c279e400023fdc8bc7af1b1cd9a"
+      },
+      "nativeRefusals": [
+        "Foreign or invalid physical overlay",
+        "Foreign or invalid physical overlay",
+        "Foreign or invalid physical overlay"
+      ],
+      "localSpatial": {
+        "columns": 28,
+        "sections": 41,
+        "maxSection": 256,
+        "max3x3": 1966,
+        "max5x5": 3797
+      },
+      "acrossHorizontalAlignments": {
+        "count": 256,
+        "max3x3Range": [
+          1889,
+          2210
+        ],
+        "max5x5Range": [
+          3767,
+          3817
+        ]
+      }
+    },
+    {
+      "id": "r1:house:temperate:large:020",
+      "version": "4d175c13123f3abb88568597e4ff4130033123cb2b43d0bfa44211cda7385dd8",
+      "sourceBlob": "dbb0e433035b92950dd5b440e70a485293a0d283",
+      "cells": 5080,
+      "local": {
+        "utf8": 370222,
+        "codeUnits": 370222,
+        "gzip": 14979,
+        "sha256": "6a3d9ce105908e5e89393e33e19be395a1690f44e868e3a82c4760db898bb698"
+      },
+      "fourDigitOffset": {
+        "utf8": 396396,
+        "codeUnits": 396396,
+        "gzip": 15276,
+        "sha256": "d6f047a2d1510ef551f352ff1123a7692a867ed9b9e13700dbf71f1dec5844e2"
+      },
+      "fiveDigitOffset": {
+        "utf8": 406556,
+        "codeUnits": 406556,
+        "gzip": 15650,
+        "sha256": "a352dad87036b51a3e9eb0b7985c73980e1f60efe357c215502e291d1517ea56"
+      },
+      "nativeRefusals": [
+        "Foreign or invalid physical overlay",
+        "Foreign or invalid physical overlay",
+        "Invalid physical overlay JSON"
+      ],
+      "localSpatial": {
+        "columns": 26,
+        "sections": 26,
+        "maxSection": 256,
+        "max3x3": 2204,
+        "max5x5": 4616
+      },
+      "acrossHorizontalAlignments": {
+        "count": 256,
+        "max3x3Range": [
+          2171,
+          2256
+        ],
+        "max5x5Range": [
+          4308,
+          4848
+        ]
+      }
+    }
+  ],
+  "manual14": {
+    "stages": [
+      {
+        "archive": "ordinary-sunford-city-v1188-native-construction-and-paving.json.gz",
+        "pavingSha256": "1c863e7252a15a6b12a6fbf79d53e5ac6b8936642387b0d4a0c2bd05c5519350",
+        "scope": {
+          "site": "civ:surface-v1:1775983142:13:-2",
+          "seed": 1775983142,
+          "generator": "mythwrought-world-ascension-v56"
+        },
+        "primary": {
+          "utf8": 101077,
+          "codeUnits": 101077,
+          "gzip": 4861,
+          "sha256": "70aacab15a09811e4bad964a2ee482c93ddbcd35b2536e91fc6c4ba95cd3ffa8"
+        },
+        "previousGood": {
+          "utf8": 98047,
+          "codeUnits": 98047,
+          "gzip": 4597,
+          "sha256": "cfcb71959b7c10559381807d0b8d0261df6bac26551198caac252b7789e4dc48"
+        },
+        "cells": 1148,
+        "spatial": {
+          "columns": 143,
+          "sections": 147,
+          "maxSection": 268,
+          "max3x3": 812,
+          "max5x5": 829
+        }
+      },
+      {
+        "archive": "ordinary-second-desert-town-v1108-native-stages.json.gz",
+        "pavingSha256": "6dd11b16235c4e902f6bf45274f871afb1081cfce2f9ab077a2d469c6bcd5f9e",
+        "scope": {
+          "site": "civ:surface-v1:1775983142:-2:-2",
+          "seed": 1775983142,
+          "generator": "mythwrought-world-ascension-v56"
+        },
+        "primary": {
+          "utf8": 87992,
+          "codeUnits": 87992,
+          "gzip": 4162,
+          "sha256": "78347154f3d2d6cf4061c55f43058b2cec6d5139d06fc4074827ce4b7d78931a"
+        },
+        "previousGood": {
+          "utf8": 86776,
+          "codeUnits": 86776,
+          "gzip": 4053,
+          "sha256": "eb6bd88c50272d21595ce46b77490b331ca19675608b171bbda7960e568f598f"
+        },
+        "cells": 987,
+        "spatial": {
+          "columns": 93,
+          "sections": 94,
+          "maxSection": 260,
+          "max3x3": 763,
+          "max5x5": 787
+        }
+      }
+    ],
+    "combined": {
+      "cells": 2135,
+      "wire": {
+        "utf8": 188985,
+        "codeUnits": 188985,
+        "gzip": 8941,
+        "sha256": "388f4200227747649d9f4653701954046e33ce46262fb86875a17b09dd2c2c93"
+      },
+      "spatial": {
+        "columns": 236,
+        "sections": 241,
+        "maxSection": 268,
+        "max3x3": 812,
+        "max5x5": 829
+      },
+      "nativeRefusal": "Foreign, damaged or oversized manual 1/4 sidecar"
+    }
+  }
+}

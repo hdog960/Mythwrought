@@ -1,0 +1,72 @@
+{
+  "baseline": "1cac8a94843fe041c05b9d7b5e91c60c486194bc",
+  "prior195": {
+    "catalogGzipSha256": "1f979a0921c83b1f0c3181208993549e8d55f12afeabedf89c5da7ff13d9cf22",
+    "approvalGzipSha256": "e6389b57d0804e94fba1986d8641c75bb9568e4682ee609fe331c0101b268254",
+    "approvalsSha256": "f175f72315775ac39bec9dff91c9a0dcc0cf6420bc0bba7499f436675e7c439b",
+    "sourcesSha256": "1d3f0af29f00b161b4652631a22cb1654efc38f284d14d8a92c793fd7cd5c20f",
+    "geometryRecordsSha256": "49c29ab27b6c40e6bf1ab41996ab5a5560b643a310bff5e5282f6b1183256bf9",
+    "geometryPinsSha256": "b4c888ce4eae779114e37be347196c7c1045730516c64c208a0ae5ec720df34b",
+    "receivingSha256": "340aca2df6aa844efbecacdb0e9dae09bd47ec021eb884cc925f7f35a7efe1c5"
+  },
+  "candidate": {
+    "canonicalId": "r1:farm-barn:desert:large:001",
+    "sourceVersion": "49a7f293703bb405fd9d4b423ee415f90b0d9f146c26831516b67edc46531344",
+    "classes": [
+      "city"
+    ],
+    "turns": [
+      0
+    ],
+    "exactFiles": {
+      "catalog.json.gz": "e0492bc3aede88c63455126443ac27ccedade1be9caf1d4a59569ffc6914c71c",
+      "production-approvals.json.gz": "1e68eb04873745232fe66916dbfa0df8abce393f6a0c20213cfced52a190471a",
+      "catalog-pins.mjs": "65dd7b42f5f6833789aba7a88ecc80da9db2abb10f7ec7642f49ccbbb7b5785e",
+      "decision.json": "0ecb80009128a77937ec77acddce9ac42a17fb62711c7bf84ccf2e0f1d62a371",
+      "services/49a7f293703bb405fd9d4b423ee415f90b0d9f146c26831516b67edc46531344.json.gz": "7f73120c0405990569728570238a9bca86956197a5e6d5265bb332e2458101c4"
+    }
+  },
+  "restoredExactBaseLeaves": 10,
+  "unchangedReceivingFixtureOverrides": true,
+  "pendingCanonicalReview": true,
+  "productionQualified": false,
+  "oldRelease": "20261214-footing-paving-and-city-stock-rc1",
+  "release": "20261214-oasiscourt-private-catalog-rc1",
+  "build": "20261214-v125414",
+  "privateStage": {
+    "priorBuild": "20261214-v1254",
+    "baseManifestSha256": "69e0eefdacabf226e897a675bbb578ab3c721295a41c997abb84463b1f941ce8",
+    "manifestSha256": "79eb59499a722106d4d76f79fd6df8c2825b5f0b0d90b7858ed78916b150796c",
+    "archiveAssets": 1491,
+    "changes": {
+      "added": [
+        "./assets/civilization/ordinary-desert-production/services/49a7f293703bb405fd9d4b423ee415f90b0d9f146c26831516b67edc46531344.json.gz"
+      ],
+      "removed": [],
+      "changed": [
+        "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+        "./assets/civilization/ordinary-desert-production/catalog.json.gz",
+        "./assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+        "./",
+        "./index.html",
+        "./src/app-update.mjs",
+        "./sw-m5.js",
+        "./sw-nonblock-stage.js"
+      ]
+    },
+    "recoverySha256": "a41b5184b1bd1b00496e4c2cf17b05feaf6e1c1495a8fcff5928401b5b813f30",
+    "recoveryModuleSha256": "c0b96849cb236f01f3a6ae5ecee7ec30373b67f949be6d48502f8caa5441c63d"
+  },
+  "exactCanonicalVisualDecision": {
+    "commit": "2f163666",
+    "path": "original-oasiscourt-v125212-sungate-canonical-visual-review.json",
+    "sha256": "bee0958e7debfb6a4229907823574be52673c1c8da7109da73c148ad15e99262"
+  },
+  "packerQualification": "An unapproved review was refused before output. Two approved package executions produced byte-identical candidate and private catalog files, including decision and geometry. Each read the unchanged original through one authenticated transfer.",
+  "capacitySha256": "4acdfc85d33ebb5e6bc0705c3f1623e35cb05a6d069173fee8a9dec079569132",
+  "independentTerrainSites": [
+    "civ:surface-v1:1467945716:3:-1",
+    "civ:surface-v1:1775983142:1:2"
+  ],
+  "stageQualification": "Stock creation and separate cold catalog checks are pending lane assignment."
+}

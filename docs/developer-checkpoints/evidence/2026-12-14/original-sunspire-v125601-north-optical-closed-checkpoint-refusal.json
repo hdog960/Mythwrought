@@ -1,0 +1,101 @@
+{
+  "release": "20261214-sunspire-private-rc1",
+  "manifestSha256": "8a5a7b9cc8009c975279c82a06cef10346c8e5bde708dc55b59d97d6144eea9b",
+  "fixtureSha256": "2d5ae89866b1a45cb011f0588f77d4a8d524516fb100dff946bdef88d1977d4d",
+  "identity": {
+    "site": "civ:surface-v1:1467945716:3:-1",
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "name": "Sungate",
+  "original": {
+    "canonicalId": "r4:schoolhouse:desert:large:01",
+    "sourceVersion": "7bf9c28bdcab8aeb0696f8afd35dff5380f814b77bc45ea9b86b7ab1d90d7b6d",
+    "origin": [
+      2488,
+      10,
+      -249
+    ],
+    "turns": 0
+  },
+  "scope": "Read-only optical observations from an isolated copy of the already qualified installed profile",
+  "productionQualified": false,
+  "wholeSettlementQualified": false,
+  "errors": [],
+  "stops": [],
+  "node": "26.15.0",
+  "playwright": "1.58.2",
+  "stage": "reopen the exact installed profile copy disconnected",
+  "visual": {
+    "pendingReview": true,
+    "priorProofSha256": "895d5a1be30870390b30d21c8abc039020f05dedf338ccd228f9b7968b0d6b18",
+    "planSha256": "3f5ae22a5e05ebe319858006ee2e655103586b14081b46fd614a31816e1a11dc",
+    "viewport": {
+      "width": 932,
+      "height": 430
+    },
+    "preset": "balanced",
+    "captures": []
+  },
+  "browser": "159.0.8154.58",
+  "live": {
+    "status": {
+      "enabled": true,
+      "pack5Ready": true,
+      "saveLease": true,
+      "surveying": false,
+      "deferred": null,
+      "surveyStarts": 0
+    },
+    "owner": {
+      "site": {
+        "site": "civ:surface-v1:1467945716:3:-1",
+        "seed": 1467945716,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Sungate",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:1467945716:3:-1:sunspire:teacher"
+      ],
+      "tradeAvailable": false
+    }
+  },
+  "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    '437b25da44894f6b0558c8be74078d767e16cc39e9aff361b20b9a4d8d07aad7',\n    'e6dbf34453593388d03a8fd8ec267b0cb81eae168c008ee155437d4f6f068a75',\n+   '{\"payload\":\"{\\\\\"version\\\\\":1,\\\\\"id\\\\\":\\\\\"civ:surface-v1:1467945716:3:-1:sunspire:teacher\\\\\",\\\\\"placement\\\\\":\\\\\"1d7faeae4e6f7581dd4f3c1f59dd1bb76e9d74d44f0c99f316a05b2d462e092b\\\\\",\\\\\"movement\\\\\":{\\\\\"shift\\\\\":0,\\\\\"waypoint\\\\\":31,\\\\\"wait\\\\\":0.06666666666666667,\\\\\"position\\\\\":[2501.490551767931,12,-231.60060358568984]}}\",\"checksum\":\"631a677c\"}',\n-   '{\"payload\":\"{\\\\\"version\\\\\":1,\\\\\"id\\\\\":\\\\\"civ:surface-v1:1467945716:3:-1:sunspire:teacher\\\\\",\\\\\"placement\\\\\":\\\\\"1d7faeae4e6f7581dd4f3c1f59dd1bb76e9d74d44f0c99f316a05b2d462e092b\\\\\",\\\\\"movement\\\\\":{\\\\\"shift\\\\\":1,\\\\\"waypoint\\\\\":31,\\\\\"wait\\\\\":0.16666666666666666,\\\\\"position\\\\\":[2514.499999999496,12,-242.38004561622358]}}\",\"checksum\":\"b70f77bc\"}',\n    'f1f41b94aefa2c4c31bff558b20e65ce99f8a9dd5d2c6f0f5489494ed31b4947'\n  ]\n",
+  "observed": {
+    "offline": true,
+    "pose": {
+      "x": 0.5,
+      "z": 0.5,
+      "feet": 9,
+      "yaw": 3.141592653589793,
+      "seed": 1467945716,
+      "creative": false,
+      "onGround": true
+    },
+    "status": "Move, look, mine and place · ☰ for help",
+    "site": {
+      "site": {
+        "site": "civ:surface-v1:1467945716:3:-1",
+        "seed": 1467945716,
+        "generator": "mythwrought-world-ascension-v120",
+        "isolated": true
+      },
+      "name": "Sungate",
+      "phase": "reopened",
+      "citizens": [
+        "civ:surface-v1:1467945716:3:-1:sunspire:teacher"
+      ],
+      "tradeAvailable": false
+    },
+    "teacher": {
+      "id": "civ:surface-v1:1467945716:3:-1:sunspire:teacher",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "teach-in-classroom",
+      "restored": true
+    }
+  },
+  "milliseconds": 12134
+}

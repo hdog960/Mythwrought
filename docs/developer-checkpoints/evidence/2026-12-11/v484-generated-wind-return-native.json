@@ -1,0 +1,100 @@
+{
+  "seed": 27193,
+  "observed": {
+    "kind": "return",
+    "cell": [
+      308,
+      -40,
+      -173
+    ]
+  },
+  "record": {
+    "site": "aw:underground25:entry-trial:3456462574:227:-41:-247:3",
+    "gate": "entry-verified",
+    "bells": {
+      "kind": "wind-bells",
+      "room": "aw:dungeon-room:0:trial",
+      "revision": 3,
+      "expectedRevision": 2,
+      "values": [
+        0,
+        0,
+        0
+      ],
+      "progress": 3,
+      "lastTick": null,
+      "complete": true,
+      "result": "request-owner-puzzle-verification"
+    },
+    "sanctum": "gallery-verified",
+    "bridge": "crossing-admission",
+    "archive": "archive-admission",
+    "returnGate": "return-verified"
+  },
+  "nextRevision": 8,
+  "routePositions": 103,
+  "forward": {
+    "ok": true,
+    "frames": 1463,
+    "reached": 103,
+    "reason": null
+  },
+  "backward": {
+    "ok": true,
+    "frames": 1464,
+    "reached": 103,
+    "reason": null
+  },
+  "returnCells": 503,
+  "turns": [
+    [
+      308,
+      -173
+    ],
+    [
+      308,
+      -172
+    ],
+    [
+      319,
+      -172
+    ],
+    [
+      319,
+      -218
+    ],
+    [
+      315,
+      -218
+    ],
+    [
+      315,
+      -225
+    ],
+    [
+      316,
+      -225
+    ],
+    [
+      316,
+      -226
+    ],
+    [
+      320,
+      -226
+    ],
+    [
+      320,
+      -227
+    ],
+    [
+      323,
+      -227
+    ],
+    [
+      323,
+      -247
+    ]
+  ],
+  "exactReconstruction": true
+}

@@ -1,0 +1,35 @@
+{
+  "kind": "MYTHWROUGHT_ACTUAL_ORIGINAL_GAME_REC",
+  "sourceHead": "a59c6b8381e2d587e78d0b1951dadac505f6f010",
+  "browser": "145.0.7632.6",
+  "graphicsMode": "forced-swiftshader",
+  "captureSeconds": 20,
+  "requestedFramesPerSecond": 24,
+  "byteLimit": 25165824,
+  "recorderSha256": "385200f526c2754ac0e947030f37cc2479bd8c62176225d18a637d8808462931",
+  "physicalIphone": false,
+  "productionDeployed": false,
+  "canonicalSchema1SavePreserved": false,
+  "clips": [],
+  "errors": [
+    "AssertionError [ERR_ASSERTION]: Genuine three seconds duration invalid: 0.0333\n    at preserveVerifiedClip (file:///home/runner/work/Mythwrought/Mythwrought/tests/gameplay-recorder-browser.mjs:208:10)\n    at async file:///home/runner/work/Mythwrought/Mythwrought/tests/gameplay-recorder-browser.mjs:275:23"
+  ],
+  "status": "INCOMPLETE",
+  "graphicsRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "manualCaptureTiming": {
+    "targetMs": 3150,
+    "limitMs": 4500,
+    "requestedAtMs": 15087.5,
+    "framesAtRequest": 78,
+    "deadlineAtMs": 18237.5,
+    "latestStopAtMs": 19587.5,
+    "movementStartedAtMs": 15134.5,
+    "activatedAtMs": 18753.79999999999,
+    "framesAtActivation": 82,
+    "deadlineReadyAtMs": 18753.899999999994,
+    "stopClickedAtMs": 18756.599999999977,
+    "stopElapsedMs": 3669.0999999999767,
+    "stopElapsedFromActivationMs": 2.7999999999883585,
+    "framesAtStop": 82
+  }
+}

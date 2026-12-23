@@ -1,0 +1,2 @@
+# Willowstage theater admission 265
+Two independent authentic Temperate Village native and installed sites, stock movement and all rendered owners, Settings Save and independent stopped-origin cold. Raw original frozen seal unchanged; retrospective review binds actual original proof, current ff8 tools-only and same served build. Exact source/prefab and original owner preservation. Hash-addressed raw artifacts.

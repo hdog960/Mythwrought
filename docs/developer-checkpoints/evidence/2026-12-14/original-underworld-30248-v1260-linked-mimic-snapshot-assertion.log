@@ -1,0 +1,308 @@
+{
+  "frames": 273,
+  "stages": [
+    {
+      "label": "walkway approach",
+      "frame": 87,
+      "target": [
+        813.5,
+        -158,
+        123.5
+      ],
+      "pose": {
+        "point": [
+          813.501080672849,
+          -158.00000913076016,
+          123.58729505272387
+        ],
+        "grounded": true,
+        "velocity": [
+          -0.03741987439651133,
+          0,
+          -3.0227185881013945
+        ]
+      }
+    },
+    {
+      "label": "walkway entry",
+      "frame": 132,
+      "target": [
+        816.5,
+        -156,
+        123.5
+      ],
+      "pose": {
+        "point": [
+          816.4282334880202,
+          -155.99922885732266,
+          123.4980077147775
+        ],
+        "grounded": true,
+        "velocity": [
+          2.8478094954009876,
+          0,
+          0.07888371329880758
+        ]
+      }
+    },
+    {
+      "label": "original deck contact",
+      "frame": 162,
+      "target": [
+        818.5,
+        -156,
+        123.5
+      ],
+      "pose": {
+        "point": [
+          818.4355728402776,
+          -155.99922885732266,
+          123.50010406306637
+        ],
+        "grounded": true,
+        "velocity": [
+          2.7659885868360803,
+          0,
+          -0.004148998300339276
+        ]
+      }
+    },
+    {
+      "label": "supported landing beneath original deck",
+      "frame": 209,
+      "pose": {
+        "point": [
+          818.4388656838335,
+          -158.00000997762294,
+          123.50009912378269
+        ],
+        "grounded": true,
+        "velocity": [
+          4.76165338132514e-49,
+          0,
+          -7.14250661768676e-52
+        ]
+      }
+    },
+    {
+      "label": "original socket clearance",
+      "frame": 254,
+      "target": [
+        818.5,
+        -158,
+        126.5
+      ],
+      "pose": {
+        "point": [
+          818.4985535059324,
+          -158.00000997762294,
+          126.42901959010105
+        ],
+        "grounded": true,
+        "velocity": [
+          0.057862388671718154,
+          0,
+          2.839345254101081
+        ]
+      }
+    }
+  ],
+  "pose": {
+    "point": [
+      818.4986223897283,
+      -158.00000997762294,
+      126.43239976302259
+    ],
+    "grounded": true,
+    "velocity": [
+      2.78597267491587e-36,
+      0,
+      1.3670950118317635e-34
+    ]
+  },
+  "damages": [],
+  "warning": null,
+  "attacks": [],
+  "damageFrames": [],
+  "revision": 17,
+  "actors": [
+    [
+      "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:mimic-bridge:r1.15:member:0",
+      [
+        818.5,
+        -158,
+        123.5
+      ],
+      42,
+      "idle"
+    ]
+  ]
+}
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Values have same structure but are not reference-equal:
+
+... Skipped lines
+{
+  encounter: true,
+  grounded: true,
+  health: 42,
+  homeChunk: null,
+  id: 'fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:mimic-bridge:r1.15:member:0',
+  important: false,
+  juvenile: false,
+  motionMode: 'walk',
+  origin: [
+    818.5,
+    -158,
+    123.5
+  ],
+  position: [
+    818.5,
+    -158,
+    123.5
+  ],
+  species: {
+    behavior: {
+      defensive: true,
+      grazes: false,
+      social: 'solitary',
+      territory: 14
+    },
+    body: {
+      collision: 'aabb',
+      dungeon: true,
+      height: 1.15,
+      radius: 0.52
+    },
+    bonding: {
+      eligible: false
+    },
+    breeding: {
+      eligible: false
+    },
+    classification: 'hostile',
+    combat: {
+      cooldown: 1.31,
+      damage: 10,
+      health: 42,
+      reach: 1.38,
+      windup: 0.31
+    },
+    displayName: 'Dungeon Mimic',
+    habitat: {
+      biomes: [
+        'cave'
+...}
+
+    at verifyCombat (file:///C:/Users/Hunter/.codex/worktrees/alpha-1298-dungeon-continuous/Mythwrought/tools/forgotten-depths/audit-original-30248-mimic-bridge.mjs:274:14)
+    at file:///C:/Users/Hunter/.codex/worktrees/alpha-1298-dungeon-continuous/Mythwrought/tools/forgotten-depths/audit-original-30248-mimic-bridge.mjs:371:28 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    id: 'fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:mimic-bridge:r1.15:member:0',
+    species: {
+      id: 'fd-species:dungeon-mimic',
+      displayName: 'Dungeon Mimic',
+      classification: 'hostile',
+      body: { radius: 0.52, height: 1.15, dungeon: true, collision: 'aabb' },
+      movement: {
+        capabilities: [ 'crawl', 'walk' ],
+        speed: 1.4,
+        stepHeight: 0.76
+      },
+      habitat: { biomes: [ 'cave' ], depth: [ -216, -4 ], light: [ 0, 0.45 ] },
+      combat: {
+        health: 42,
+        damage: 10,
+        reach: 1.38,
+        windup: 0.31,
+        cooldown: 1.31
+      },
+      perception: { sight: 11, hearing: 8, threat: 'hunt' },
+      population: { localLimit: 1, rarity: 0.75 },
+      behavior: {
+        social: 'solitary',
+        territory: 14,
+        defensive: true,
+        grazes: false
+      },
+      bonding: { eligible: false },
+      breeding: { eligible: false },
+      riding: { eligible: false },
+      taming: { eligible: false },
+      interactions: [],
+      render: { model: 'fd-species:dungeon-mimic', animation: 'crawler' },
+      lifecycle: { replenishes: false, persistence: 'transient' },
+      implementation: 'preview'
+    },
+    position: [ 818.5, -158, 123.5 ],
+    velocity: [ 0, 0, 0 ],
+    yaw: 0,
+    state: 'idle',
+    health: 42,
+    grounded: true,
+    origin: [ 818.5, -158, 123.5 ],
+    homeChunk: null,
+    important: false,
+    juvenile: false,
+    motionMode: 'walk',
+    encounter: true
+  },
+  expected: {
+    id: 'fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:mimic-bridge:r1.15:member:0',
+    species: {
+      id: 'fd-species:dungeon-mimic',
+      displayName: 'Dungeon Mimic',
+      classification: 'hostile',
+      body: { radius: 0.52, height: 1.15, dungeon: true, collision: 'aabb' },
+      movement: {
+        capabilities: [ 'crawl', 'walk' ],
+        speed: 1.4,
+        stepHeight: 0.76
+      },
+      habitat: { biomes: [ 'cave' ], depth: [ -216, -4 ], light: [ 0, 0.45 ] },
+      combat: {
+        health: 42,
+        damage: 10,
+        reach: 1.38,
+        windup: 0.31,
+        cooldown: 1.31
+      },
+      perception: { sight: 11, hearing: 8, threat: 'hunt' },
+      population: { localLimit: 1, rarity: 0.75 },
+      behavior: {
+        social: 'solitary',
+        territory: 14,
+        defensive: true,
+        grazes: false
+      },
+      bonding: { eligible: false },
+      breeding: { eligible: false },
+      riding: { eligible: false },
+      taming: { eligible: false },
+      interactions: [],
+      render: { model: 'fd-species:dungeon-mimic', animation: 'crawler' },
+      lifecycle: { replenishes: false, persistence: 'transient' },
+      implementation: 'preview'
+    },
+    position: [ 818.5, -158, 123.5 ],
+    velocity: [ 0, 0, 0 ],
+    yaw: 0,
+    state: 'idle',
+    health: 42,
+    grounded: true,
+    origin: [ 818.5, -158, 123.5 ],
+    homeChunk: null,
+    important: false,
+    juvenile: false,
+    motionMode: 'walk',
+    encounter: true
+  },
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.15.0

@@ -1,0 +1,158 @@
+{
+  "scope": "Installed exact ordinary indexed Snow roof and natural upper terrain composition",
+  "source": "r1:house:snow:medium:004",
+  "sourceVersion": "3e4cefa2b7c4e6ca8ad8ac84892a145d94a1efe933ed3de0ba9a1629d5c46270",
+  "seed": 180,
+  "generator": "mythwrought-upper-veilreach-v2",
+  "owner": [
+    5,
+    4,
+    8
+  ],
+  "key": "sky:5,4,7",
+  "stance": [
+    95,
+    146,
+    64
+  ],
+  "aim": [
+    93,
+    147,
+    70
+  ],
+  "stage": "exact composed owner drawn and recovered offline with strict ordinary indexed parity",
+  "expectedUpload": {
+    "vertices": "2ddc1201de31b791adb4378c439673c03b8852b488a7c1e9f9577582503b8418",
+    "indices": "d6f58576252b53febb72a962c1c536a5fdf844ec6be06b12219db37a4f7b4322",
+    "vertexBytes": 763920,
+    "indexBytes": 63660,
+    "indexCount": 31830
+  },
+  "manifest": {
+    "version": "20261214-v1242",
+    "sha256": "84522b3ec9abecde4060ff74611f077f0f91789f5832ffa15b4d81ab74d9ffe7",
+    "assets": {
+      "./src/main.mjs": "84698a73c565e71e1cfd7e0a3b15555fa633b876fa026db55bfcc19113704241",
+      "./src/terrain-mesh-composition.mjs": "4034aa803736d3d212a6fb55ddb8f10783fda6c355a931c2ed23a675ea5cd380",
+      "./src/indexed-terrain-geometry.mjs": "516aca4f862ce5db49a235b9e973fe5349bf15ef66c0080326db790ea590d3bb",
+      "./src/builder-assets/pack3-runtime.mjs": "ce26fc76947b898ffdd5a7f10259ac4072e7e410a9f7a3f1b62c471525bfdaae",
+      "./src/builder-assets/pack3-roof-compaction.mjs": "2f5de93956a4416b8f97768a6e91b2e1f0e2a3ce0c15ca81824c91d18f58ea79",
+      "./src/builder-assets/pack3-roof-contact.mjs": "679a4f3f3732cea19f72e547dac18e27f1198083258d8248ce72b935e694add8",
+      "./src/storybook-materials.mjs": "81c2e5ffa9941fb43821e47891b097bb9995d1467c7026c32b36c28bfec4d18c"
+    }
+  },
+  "errors": [],
+  "release": "20261214-consolidated-source-compatibility-rc1",
+  "beforeResidency": {
+    "upperBytes": 827580,
+    "upperOwners": 1
+  },
+  "beforeDraw": {
+    "vertexSha256": "2ddc1201de31b791adb4378c439673c03b8852b488a7c1e9f9577582503b8418",
+    "indexSha256": "d6f58576252b53febb72a962c1c536a5fdf844ec6be06b12219db37a4f7b4322",
+    "indexCount": 31830
+  },
+  "beforeGroundedView": {
+    "file": "v1242-ordinary-snow-first.json.grounded.png",
+    "sha256": "89588ab3544294617cab2e5bb7d3ebd4dcc134352e8288160cd776f5c64d5a1d"
+  },
+  "afterResidency": {
+    "upperBytes": 827580,
+    "upperOwners": 1
+  },
+  "afterDraw": {
+    "vertexSha256": "2ddc1201de31b791adb4378c439673c03b8852b488a7c1e9f9577582503b8418",
+    "indexSha256": "d6f58576252b53febb72a962c1c536a5fdf844ec6be06b12219db37a4f7b4322",
+    "indexCount": 31830
+  },
+  "afterGroundedView": {
+    "file": "v1242-ordinary-snow-first.json.grounded-cold.png",
+    "sha256": "a05fca1de060d87372b183cf2b5cf3ebb3a4187e42fbb2aeb67c29591049eda8"
+  },
+  "exactOriginalCells": 60,
+  "overlaySha256": "d1a1527d69f99d628bc624a0489a0de70bed93d827299ef4d324b02a8a3620c1",
+  "artParity": {
+    "scope": "installed upper roof shader replay",
+    "rise": 0,
+    "owner": [
+      5,
+      4,
+      8
+    ],
+    "observedCells": 60,
+    "contactUnderlay": false,
+    "visibleInputs": 16560,
+    "overlaySha256": "d1a1527d69f99d628bc624a0489a0de70bed93d827299ef4d324b02a8a3620c1",
+    "installedAssets": {
+      "./src/main.mjs": "84698a73c565e71e1cfd7e0a3b15555fa633b876fa026db55bfcc19113704241",
+      "./src/terrain-mesh-composition.mjs": "4034aa803736d3d212a6fb55ddb8f10783fda6c355a931c2ed23a675ea5cd380",
+      "./src/indexed-terrain-geometry.mjs": "516aca4f862ce5db49a235b9e973fe5349bf15ef66c0080326db790ea590d3bb",
+      "./src/builder-assets/pack3-runtime.mjs": "ce26fc76947b898ffdd5a7f10259ac4072e7e410a9f7a3f1b62c471525bfdaae",
+      "./src/builder-assets/pack3-roof-compaction.mjs": "2f5de93956a4416b8f97768a6e91b2e1f0e2a3ce0c15ca81824c91d18f58ea79",
+      "./src/builder-assets/pack3-roof-contact.mjs": "679a4f3f3732cea19f72e547dac18e27f1198083258d8248ce72b935e694add8",
+      "./src/storybook-materials.mjs": "81c2e5ffa9941fb43821e47891b097bb9995d1467c7026c32b36c28bfec4d18c"
+    },
+    "shaders": {
+      "vertex": "346ddd68198e5dc9e75833baeaa95ca33987d9a3956822486f53a94b4f12c715",
+      "fragment": "a4025e1b1cfb17ddb1c4c01c1e109158e53cd3c4dbf94274110aaeb38487dacf"
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "varyingVectors": 31,
+    "glError": 0,
+    "attributes": {
+      "triangles": 5520,
+      "packedVertices": 11040,
+      "literalTriangles": 0,
+      "packedBytes": 430560,
+      "uvTolerance": 0.000030517578125,
+      "maxUvError": 0,
+      "sourceSha256": "c4fde597805b75c4877d44622334fe9cf487b0956045be981c09b9daf8cae190",
+      "packedSha256": "95d9e2e18a44db842ed6f9c49443cd77107a2781e46b0d67484c4877e85d8d40",
+      "indicesSha256": "5f98ac20bccef15df5834e202a97cfde82291d9876661d9b2decbf2aff7a29d4"
+    },
+    "framebuffer": [
+      620,
+      460
+    ],
+    "rgbTolerance": 1,
+    "silhouetteTolerance": 0,
+    "views": [
+      {
+        "title": "above-detail",
+        "offset": [
+          0.75,
+          2,
+          -1.1
+        ],
+        "tanHalfFov": 0.3,
+        "visible": 285200,
+        "artPixels": 264651,
+        "silhouette": 0,
+        "changed": 0,
+        "aboveTolerance": 0,
+        "maxRgbDelta": 0,
+        "firstFailures": [],
+        "referenceSha256": "78de029baef043876b2b9fe36363bbb53cd8f690deb7d03772f01f1a4dc8fa69",
+        "indexedSha256": "78de029baef043876b2b9fe36363bbb53cd8f690deb7d03772f01f1a4dc8fa69"
+      },
+      {
+        "title": "beneath",
+        "offset": [
+          -7,
+          -10,
+          12
+        ],
+        "tanHalfFov": 0.58,
+        "visible": 19969,
+        "artPixels": 14623,
+        "silhouette": 0,
+        "changed": 0,
+        "aboveTolerance": 0,
+        "maxRgbDelta": 0,
+        "firstFailures": [],
+        "referenceSha256": "df384d67f4a4b07ba7a4ad95c8ec5b942cadcdca2e4e18e5be65f1dd9e657624",
+        "indexedSha256": "df384d67f4a4b07ba7a4ad95c8ec5b942cadcdca2e4e18e5be65f1dd9e657624"
+      }
+    ]
+  }
+}

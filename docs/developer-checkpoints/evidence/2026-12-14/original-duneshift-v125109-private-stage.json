@@ -1,0 +1,64 @@
+{
+  "release": "20261214-duneshift-saffronacre-private-rc1",
+  "build": "20261214-v125109",
+  "unchangedPrior194": {
+    "approvalsSha256": "501fd0a51299e77495b72c3b3d75bf7ecffaa2778ea3565a9c0eb5675f684328",
+    "sourceSha256": "f737e39619d79e95e4a78eac90894dd671c6c9566e12920b747523b79b8afb95",
+    "geometrySha256": "07e6839f4b625b3c367f48485a9efe8f74095b0810db30f932e8236555d67116",
+    "receivingSha256": "b6ec2e689664efafac3ac900a245334c55b1b76812394d8f672a282f3744336b",
+    "pinsSha256": "313162d83b8ec0d7f9a0d7b94901d5dc1fb45b6be8e27803ca1a2713cf2458d5"
+  },
+  "candidate": {
+    "canonicalId": "r1:farm-barn:desert:small:002",
+    "sourceVersion": "5a8602154700065a62671a1cf15d1b0734fabb0020cca7dc78c59e1ab0461bdd",
+    "turns": [
+      0
+    ],
+    "classes": [
+      "village"
+    ]
+  },
+  "pendingCanonicalReview": true,
+  "productionQualified": false,
+  "decisionSha256": "5efa1a1619b013794896b4070de3b8f3a976780e9ad968d8dc8b135e65678f7f",
+  "exactFiles": {
+    "catalog.json.gz": "1f979a0921c83b1f0c3181208993549e8d55f12afeabedf89c5da7ff13d9cf22",
+    "production-approvals.json.gz": "e6389b57d0804e94fba1986d8641c75bb9568e4682ee609fe331c0101b268254",
+    "catalog-pins.mjs": "9842e331d7e9dd6b9f352e6098638faa345a6c9b39f4a6a104e8c810be4a47c5",
+    "service-receiving.mjs": "340aca2df6aa844efbecacdb0e9dae09bd47ec021eb884cc925f7f35a7efe1c5",
+    "services/5a8602154700065a62671a1cf15d1b0734fabb0020cca7dc78c59e1ab0461bdd.json.gz": "d55fb479f496584088d807314d855905bbe7007bd37dedee9c71af0b4879f7ed"
+  },
+  "privateStage": {
+    "immutableBaseStock": "c48d704e",
+    "baseManifestSha256": "eee4dbdeadbcee46cb4500cba61c8a9e2e766dc6e9ed736a7f1d69a77136c535",
+    "manifestSha256": "c9ae7ee57d9a5a73915512410bd6ccd9b5f32b7fca6fc8e99af4a619f00762f9",
+    "assets": 1488,
+    "changes": {
+      "added": [
+        "./assets/civilization/ordinary-desert-production/services/5a8602154700065a62671a1cf15d1b0734fabb0020cca7dc78c59e1ab0461bdd.json.gz"
+      ],
+      "removed": [],
+      "changed": [
+        "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+        "./assets/civilization/ordinary-desert-production/service-receiving.mjs",
+        "./assets/civilization/ordinary-desert-production/catalog.json.gz",
+        "./assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+        "./",
+        "./index.html",
+        "./src/app-update.mjs",
+        "./sw-m5.js",
+        "./sw-nonblock-stage.js"
+      ]
+    },
+    "recoverySha256": "f6a91d0a42385f51311dcf25c1e54147f5f090d046de5c4ecf33f5ea7d0e3b44",
+    "recoveryModuleSha256": "c0b96849cb236f01f3a6ae5ecee7ec30373b67f949be6d48502f8caa5441c63d"
+  },
+  "exactCanonicalVisualDecision": {
+    "commit": "078b550b",
+    "path": "original-duneshift-v1251-saffronacre-canonical-visual-review.json",
+    "sha256": "52c1f9bb468b7faf009c656a9ede9a833d795e3b66a83606cd06b4f46dad2897"
+  },
+  "capacitySha256": "0302c2f7ac0eda55fdd41a8aa5a2531cbbc7a9b3950cd7ffd24af51bdeaae442",
+  "assembly": "Exact prior stage source archive and ten missing manifest leaves restored from the same committed base before any rendering. Existing pure capacity owner ran on the private candidate and read zero geometry. The compiler preserved all prior records. The exact network recovery module was copied unchanged.",
+  "installedQualificationPendingAtStage": true
+}

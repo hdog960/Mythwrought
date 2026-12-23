@@ -1,0 +1,343 @@
+{
+  "head": "1acd11130a6b65ced042ef627e23f2e7edb89273",
+  "manifest": "f071a2e0f3e8de07e9c5505d85f6c600a18f25a2de07f8e86651c66d9ee8ac1c",
+  "method": "Isolated in-memory receipt recovery and owner dispatch. Current 1344 receiving branch and v1321 cache. No animal spawn or browser launch.",
+  "cases": [
+    {
+      "scope": {
+        "site": "civ:surface-v1:1518278573:-11:-2",
+        "seed": 1518278573,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "classification": "town",
+      "biome": "mountain",
+      "receiptSha256": [
+        "4d5ff5df5e0c345ff87974776a9d1d346693008787ba00b3516e37aa3d77963e",
+        "90eb4aa0860acc73de1561845f45e1d9dcb9c752a6544788329f36c53c8fade3"
+      ],
+      "pavingPresent": true,
+      "plots": [
+        {
+          "canonicalId": "r1:stable:mountain:small:003",
+          "sourceVersion": "f234f2b3d6b06c9d6493288428f74f1e5dad77503b066d4e176af5aca3b7c012",
+          "origin": [
+            -7993,
+            18,
+            -1160
+          ],
+          "turns": 0
+        }
+      ],
+      "firstMatchIndex": 0,
+      "uniqueMatches": 1,
+      "stable": {
+        "canonicalId": "r1:stable:mountain:small:003",
+        "sourceVersion": "f234f2b3d6b06c9d6493288428f74f1e5dad77503b066d4e176af5aca3b7c012",
+        "origin": [
+          -7993,
+          18,
+          -1160
+        ],
+        "turns": 0
+      },
+      "roleInputs": {
+        "current": true,
+        "markets": 0,
+        "inns": 0,
+        "houses": 0
+      },
+      "ordinaryOwner": null,
+      "citizens": [],
+      "readerAttached": false,
+      "firstFailure": "openOrdinarySettlement / Mountain Town / !markets.length && !inn && !residents.length",
+      "pens": [
+        {
+          "pen": "short-stall",
+          "animal": "mob-p3xz8t-1",
+          "position": [
+            -7990.5,
+            19,
+            -1145.5
+          ],
+          "feetDelta": 0,
+          "grounded": true,
+          "physicalSections": true,
+          "headSection": 1,
+          "legacyHeadSection": null,
+          "legacyVolume": "unknown",
+          "bodyVolume": "clear",
+          "underVolume": "solid",
+          "pointCells": [
+            3,
+            0,
+            0
+          ],
+          "radius": 0.47,
+          "bodyColumns": [
+            [
+              -7991,
+              -1146
+            ]
+          ],
+          "checkedFloorRoof": 42,
+          "columnsSha256": "a12d20feaa63d9c5de72a4677cc0edb3cd07b48b5bc42fe509d77b9aa50587aa",
+          "direct": {
+            "id": "r1:stable:mountain:small:003",
+            "label": "Stonebridle Switch Yard Stable"
+          },
+          "ordinary": null,
+          "priorLiveOnE292": false,
+          "standalone": {
+            "id": "r1:stable:mountain:small:003",
+            "label": "Stonebridle Switch Yard Stable"
+          },
+          "outOfToleranceRefused": true
+        },
+        {
+          "pen": "long-stall",
+          "animal": "mob-p3xz8t-2",
+          "position": [
+            -7984.5,
+            19,
+            -1145.5
+          ],
+          "feetDelta": 0,
+          "grounded": true,
+          "physicalSections": true,
+          "headSection": 1,
+          "legacyHeadSection": null,
+          "legacyVolume": "unknown",
+          "bodyVolume": "clear",
+          "underVolume": "solid",
+          "pointCells": [
+            3,
+            0,
+            0
+          ],
+          "radius": 0.47,
+          "bodyColumns": [
+            [
+              -7985,
+              -1146
+            ]
+          ],
+          "checkedFloorRoof": 63,
+          "columnsSha256": "a2a1b8b935864be365685a1bc79370feb4d47bd8b11e646460611da1492427cd",
+          "direct": {
+            "id": "r1:stable:mountain:small:003",
+            "label": "Stonebridle Switch Yard Stable"
+          },
+          "ordinary": null,
+          "priorLiveOnE292": false,
+          "standalone": {
+            "id": "r1:stable:mountain:small:003",
+            "label": "Stonebridle Switch Yard Stable"
+          },
+          "outOfToleranceRefused": true
+        }
+      ],
+      "standaloneReader": true,
+      "refusalChecks": [
+        "changed placement",
+        "changed paving",
+        "no road",
+        "unrelated road",
+        "other site",
+        "expired lease",
+        "empty database",
+        "foreign source",
+        "turn",
+        "offset plot",
+        "other pen roof",
+        "other pen floor",
+        "last paver",
+        "wrong species",
+        "unsupported",
+        "out of footprint",
+        "shortened authentic index",
+        "shortened authentic index concealing damaged signed paver"
+      ],
+      "negatives": [
+        "wrong version",
+        "wrong turn",
+        "feet +0.026",
+        "stale world"
+      ],
+      "unchanged": true,
+      "ms": 19359
+    },
+    {
+      "scope": {
+        "site": "civ:surface-v1:28473:-1:0",
+        "seed": 28473,
+        "generator": "mythwrought-world-ascension-v55"
+      },
+      "classification": "town",
+      "biome": "mountain",
+      "receiptSha256": [
+        "e5511e1a7f386c5f2c303da3b2d3c46c8d31b2f7b9837df0232d2f36f638c6df",
+        "69be689266ad8831623e09395bc3861c81752fb638b659579534accde69b57de"
+      ],
+      "pavingPresent": true,
+      "plots": [
+        {
+          "canonicalId": "r1:house:mountain:small:016",
+          "sourceVersion": "e447bb6f0de9743facd1fb2b43540a5cadee45ce51ba2efb3d26ac2529d21c6b",
+          "origin": [
+            -322,
+            18,
+            276
+          ],
+          "turns": 1
+        },
+        {
+          "canonicalId": "r1:house:mountain:small:013",
+          "sourceVersion": "198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da",
+          "origin": [
+            -275,
+            9,
+            215
+          ],
+          "turns": 0
+        },
+        {
+          "canonicalId": "r1:stable:mountain:small:003",
+          "sourceVersion": "f234f2b3d6b06c9d6493288428f74f1e5dad77503b066d4e176af5aca3b7c012",
+          "origin": [
+            -312,
+            17,
+            380
+          ],
+          "turns": 0
+        }
+      ],
+      "firstMatchIndex": 2,
+      "uniqueMatches": 1,
+      "stable": {
+        "canonicalId": "r1:stable:mountain:small:003",
+        "sourceVersion": "f234f2b3d6b06c9d6493288428f74f1e5dad77503b066d4e176af5aca3b7c012",
+        "origin": [
+          -312,
+          17,
+          380
+        ],
+        "turns": 0
+      },
+      "roleInputs": {
+        "current": true,
+        "markets": 0,
+        "inns": 0,
+        "houses": 2
+      },
+      "ordinaryOwner": "civ:surface-v1:28473:-1:0",
+      "citizens": [
+        "civ:surface-v1:28473:-1:0:r1:house:mountain:small:013:west-bedroom",
+        "civ:surface-v1:28473:-1:0:r1:house:mountain:small:013:east-bedroom",
+        "civ:surface-v1:28473:-1:0:r1:house:mountain:small:016:west-bedroom",
+        "civ:surface-v1:28473:-1:0:r1:house:mountain:small:016:east-bedroom"
+      ],
+      "readerAttached": true,
+      "firstFailure": null,
+      "pens": [
+        {
+          "pen": "short-stall",
+          "animal": "mob-lyx-1",
+          "position": [
+            -309.5,
+            18,
+            394.5
+          ],
+          "feetDelta": 0,
+          "grounded": true,
+          "physicalSections": true,
+          "headSection": 0,
+          "legacyHeadSection": 0,
+          "legacyVolume": "clear",
+          "bodyVolume": "clear",
+          "underVolume": "solid",
+          "pointCells": [
+            3,
+            0,
+            0
+          ],
+          "radius": 0.47,
+          "bodyColumns": [
+            [
+              -310,
+              394
+            ]
+          ],
+          "checkedFloorRoof": 42,
+          "columnsSha256": "e0e22d3bf50d41017d26c0dce8ded86f9fda41e9aeee147ffca180c25843a706",
+          "direct": {
+            "id": "r1:stable:mountain:small:003",
+            "label": "Stonebridle Switch Yard Stable"
+          },
+          "ordinary": {
+            "id": "r1:stable:mountain:small:003",
+            "label": "Stonebridle Switch Yard Stable"
+          },
+          "priorLiveOnE292": true,
+          "standalone": null,
+          "outOfToleranceRefused": true
+        },
+        {
+          "pen": "long-stall",
+          "animal": "mob-lyx-1",
+          "position": [
+            -303.5,
+            18,
+            394.5
+          ],
+          "feetDelta": 0,
+          "grounded": true,
+          "physicalSections": true,
+          "headSection": 0,
+          "legacyHeadSection": 0,
+          "legacyVolume": "clear",
+          "bodyVolume": "clear",
+          "underVolume": "solid",
+          "pointCells": [
+            3,
+            0,
+            0
+          ],
+          "radius": 0.47,
+          "bodyColumns": [
+            [
+              -304,
+              394
+            ]
+          ],
+          "checkedFloorRoof": 63,
+          "columnsSha256": "09c83dd4b900b4f98d56719ddf2e384bfd099856db9e75ac1795b4e52d19a708",
+          "direct": {
+            "id": "r1:stable:mountain:small:003",
+            "label": "Stonebridle Switch Yard Stable"
+          },
+          "ordinary": {
+            "id": "r1:stable:mountain:small:003",
+            "label": "Stonebridle Switch Yard Stable"
+          },
+          "priorLiveOnE292": true,
+          "standalone": null,
+          "outOfToleranceRefused": true
+        }
+      ],
+      "standaloneReader": false,
+      "refusalChecks": [
+        "no fallback for resident district"
+      ],
+      "negatives": [
+        "wrong version",
+        "wrong turn",
+        "feet +0.026",
+        "stale world"
+      ],
+      "unchanged": true,
+      "ms": 14123
+    }
+  ],
+  "admitted": false,
+  "ms": 34026
+}

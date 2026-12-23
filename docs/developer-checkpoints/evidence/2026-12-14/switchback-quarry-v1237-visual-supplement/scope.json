@@ -1,0 +1,95 @@
+{
+  "schema": "mythwrought.switchback-quarry-visual-candidate.v1",
+  "pendingCanonicalReview": true,
+  "productionQualified": false,
+  "wholeSettlementQualified": false,
+  "physicalIPhoneVerified": false,
+  "visualReviewVerified": false,
+  "runtime": {
+    "build": "20261214-v1237",
+    "release": "20261214-native-ground-granary-rc1",
+    "manifestSha256": "6a1638b40497f2a29f28c6947f1a1b4add73656653404c9b84a9e902d49d1378"
+  },
+  "attempt": {
+    "number": 2,
+    "exitCode": 0,
+    "runner": "tests/civ-original-brookrail-grain-browser.mjs",
+    "reusedExactPaidProfile": true,
+    "rawReportSpanSeconds": 46
+  },
+  "nativePlan": {
+    "path": "native-plan.json.gz",
+    "sha256": "3f1fabb79911bf2432442bd8f9a2593574fe9a792e034fafb4ccc34bc1ae68e8"
+  },
+  "baselineVisualRecord": {
+    "path": "../switchback-quarry-v1237-visual/original-switchback-quarry-v1237-visual-attempt-01.json.gz",
+    "uncompressedSha256": "6018ad04d12145e181285cdc2b8d26f26affc6c89ee666e2d3f681ad1534a151"
+  },
+  "exactCaptureLedgerSha256": "016669d78d58af8f00f6c36aac0053bbcd8a4b62a251d1c4f930fd075a0e5b43",
+  "subject": {
+    "site": "civ:surface-v1:1518278573:-1:0",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120",
+    "canonicalId": "r1:farm-barn:mountain:medium:001",
+    "sourceVersion": "2a828ac5b52347cdf357328fe1a2d8103c051ce570066199a4aae4445e4dae1f",
+    "turns": 0
+  },
+  "receiptHashes": {
+    "placementSha256": "1464e6df92e878443d3fe543c7897ce79ddb64810b2f2875a14ae9d01975b900",
+    "pavedStageSha256": "fdccc0773b94155736098c1cd76199038c677ca24e3107a4aa9cbae9cc6071f5"
+  },
+  "report": {
+    "path": "stock-attempt-02.json.gz",
+    "sha256": "741262eb00fe8a3ea5e7b96a40ae12381a8ea559e02e09a45a8dfbb34c5c6745",
+    "uncompressedSha256": "50de56e35d92e31e5499f7dce98ff2ceaf646bf00ea87ee74fcff6947666ca6e"
+  },
+  "viewport": {
+    "width": 932,
+    "height": 430
+  },
+  "captures": [
+    {
+      "id": "front-complete",
+      "filename": "front-complete.png",
+      "sha256": "dad64a23e6d24398700b15e67d055090b20d214db24a6649a60e3b46395a0d9a",
+      "bytes": 385012,
+      "residentRenderKeys": [
+        "-19,24",
+        "-18,24",
+        "sky:-19,24,0",
+        "sky:-18,24,0"
+      ],
+      "review": "Complete near-front framing observed",
+      "detail": "The principal opening, both glazing groups, the base and the entire front fa?ade width remain visible. Real animals stay in the courtyard."
+    },
+    {
+      "id": "opposite-facade-roof",
+      "filename": "opposite-facade-roof.png",
+      "sha256": "c59cf8b5e68ddf01a5974bbbd7fbdf0e487b7922302a44581fcaab18db6ba967",
+      "bytes": 290342,
+      "residentRenderKeys": [
+        "-19,25",
+        "-18,25",
+        "sky:-19,25,0",
+        "sky:-18,25,0"
+      ],
+      "review": "Partial opposite fa?ade and rear roof evidence",
+      "detail": "The two eaves and ridge line are exposed. Naturally mounted grading and foliage screen parts of the lower wall. The sampled land does not give a grounded view over the roof slope."
+    },
+    {
+      "id": "drying-corner",
+      "filename": "drying-corner.png",
+      "sha256": "d99ad6fa92b8658b5e998fd729cbc20dbf3939fba7e2ef1b5964ab43202a64cd",
+      "bytes": 500706,
+      "residentRenderKeys": [
+        "-19,24"
+      ],
+      "review": "Sheep-free drying frame still required",
+      "detail": "Both original wooden blocks are more legible. A real sheep still touches the right edge of the furnishing and is visible in the frame."
+    }
+  ],
+  "remaining": [
+    "Sheep-free drying room capture",
+    "Canonical review of partial opposite view and catalog requirements"
+  ]
+}

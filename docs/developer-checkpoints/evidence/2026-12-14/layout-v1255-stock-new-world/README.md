@@ -1,0 +1,7 @@
+# v1255 stock mobile layout and released New World
+
+On Windows Chrome `159.0.8154.58`, the existing SwiftShader test ran against exact source checkpoint `dfb2723571317a5e26d8184c2aa5cdbe618db8f5` and verified v1255 manifest `d54b8cd9547f4e91d88808366bd35433953c24859914202099cb9422f4e6d144`. The complete test exited zero. Its stock dialogs, viewport and safe inset checks, simultaneous touch movement and actions, landscape sizing, keyboard accessibility, Advanced disclosure and saved control preference all passed.
+
+With one ordinary admissible draw, cancel left the original selected seed 179 intact. Acceptance through the same stock New World control created active seed 180 at the released `mythwrought-world-ascension-v41` profile with a new schema-1 save. The prior schema-1 slot remained byte-identical. The older exact v1248 CI wait used the obsolete Veilreach-only generator. The corrected test observes the acquired stock selection and asserts the released generator. Run `node tests/layout-browser.mjs` from the exact source, using `LAYOUT_ORIGIN` for an isolated preview port. [Original failed full CI](https://github.com/hdog960/Mythwrought/actions/runs/49425752379)
+
+The archived compact-menu and large-control images are original 932 by 430 test captures with SHA-256 `e6f00ad60b5758aa70d0ba74e08d13c90d1429beeab0f4114dbd0495943ead62` and `2d280185d107feed7cc337334308378f74742d4b9c546c793e8c4c82b64e63f7`. [Compact menu](compact-menu-932x430.png) · [Large controls](mythwrought-v005-large-landscape.png)

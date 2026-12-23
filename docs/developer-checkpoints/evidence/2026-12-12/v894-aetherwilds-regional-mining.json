@@ -1,0 +1,822 @@
+{
+  "release": "20261212-surveyed-aetherwilds-deposits-rc1",
+  "native": {
+    "seed": -757,
+    "generator": "mythwrought-world-ascension-v96",
+    "witnesses": [
+      {
+        "cell": [
+          776,
+          41,
+          1513
+        ],
+        "material": "aw:living-bark",
+        "resource": "elder-bark",
+        "item": "elder-bark",
+        "biome": "elderwood",
+        "stance": [
+          777,
+          42,
+          1513
+        ],
+        "approach": [
+          778,
+          42,
+          1513
+        ],
+        "aim": [
+          776.5,
+          41.5,
+          1513.5
+        ],
+        "reach": 2.280898945591406,
+        "forward": {
+          "ok": true,
+          "frames": 16,
+          "reached": 2,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 16,
+          "reached": 2,
+          "reason": null
+        },
+        "returned": {
+          "ok": true,
+          "frames": 16,
+          "reached": 2,
+          "reason": null
+        },
+        "unloadedRefused": true,
+        "airborneRefused": true,
+        "depletedRefused": true
+      },
+      {
+        "cell": [
+          83,
+          37,
+          727
+        ],
+        "material": "aw:refracted-marble",
+        "resource": "prism-mineral",
+        "item": "prism-mineral",
+        "biome": "prismatic-valley",
+        "stance": [
+          84,
+          36,
+          727
+        ],
+        "approach": [
+          85,
+          36,
+          727
+        ],
+        "aim": [
+          83.5,
+          37.5,
+          727.5
+        ],
+        "reach": 1.001249219725039,
+        "forward": {
+          "ok": true,
+          "frames": 16,
+          "reached": 2,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 16,
+          "reached": 2,
+          "reason": null
+        },
+        "returned": {
+          "ok": true,
+          "frames": 16,
+          "reached": 2,
+          "reason": null
+        },
+        "unloadedRefused": true,
+        "airborneRefused": true,
+        "depletedRefused": true
+      }
+    ]
+  },
+  "installed": {
+    "seed": -757,
+    "generator": "mythwrought-world-ascension-v96",
+    "browser": "159.0.8154.58",
+    "errors": [],
+    "entry": "?alpha-preview",
+    "build": "20261212-surveyed-aetherwilds-deposits-rc1",
+    "stage": "return through the paired rod",
+    "ore": [
+      [
+        94,
+        -21,
+        152
+      ],
+      [
+        98,
+        -21,
+        158
+      ],
+      [
+        99,
+        -21,
+        152
+      ],
+      [
+        92,
+        -27,
+        154
+      ],
+      [
+        92,
+        -27,
+        155
+      ]
+    ],
+    "regionalMining": {
+      "deposits": [
+        {
+          "deposit": {
+            "cell": [
+              776,
+              41,
+              1513
+            ],
+            "material": "aw:living-bark",
+            "resource": "elder-bark",
+            "item": "elder-bark"
+          },
+          "receipt": {
+            "revision": 17,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:natural-mining",
+              "sourceRevision": "mining:0",
+              "expectedRevision": 16,
+              "attemptId": "aw:gateway:v2:-757:96:-28:155:resource:776:41:1513",
+              "evidence": "{\"cell\":[776,41,1513],\"material\":\"aw:living-bark\",\"resource\":\"elder-bark\",\"item\":\"elder-bark\",\"revision\":0}"
+            },
+            "claim": "aw:gateway:v2:-757:96:-28:155:resource:776:41:1513",
+            "outcome": "{\"cell\":[776,41,1513],\"material\":\"aw:living-bark\",\"resource\":\"elder-bark\",\"item\":\"elder-bark\",\"quantity\":1}"
+          },
+          "duplicateRefused": true
+        },
+        {
+          "deposit": {
+            "cell": [
+              83,
+              37,
+              727
+            ],
+            "material": "aw:refracted-marble",
+            "resource": "prism-mineral",
+            "item": "prism-mineral"
+          },
+          "receipt": {
+            "revision": 18,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "aetherwilds:natural-mining",
+              "sourceRevision": "mining:1",
+              "expectedRevision": 17,
+              "attemptId": "aw:gateway:v2:-757:96:-28:155:resource:83:37:727",
+              "evidence": "{\"cell\":[83,37,727],\"material\":\"aw:refracted-marble\",\"resource\":\"prism-mineral\",\"item\":\"prism-mineral\",\"revision\":1}"
+            },
+            "claim": "aw:gateway:v2:-757:96:-28:155:resource:83:37:727",
+            "outcome": "{\"cell\":[83,37,727],\"material\":\"aw:refracted-marble\",\"resource\":\"prism-mineral\",\"item\":\"prism-mineral\",\"quantity\":1}"
+          },
+          "duplicateRefused": true
+        }
+      ],
+      "exactOfflineRecovery": true
+    },
+    "arrival": {
+      "x": 296.5,
+      "z": 1225.5,
+      "feet": 23.001,
+      "yaw": -2.356194490192345,
+      "seed": -757,
+      "creative": false,
+      "onGround": true
+    },
+    "returnReceipt": {
+      "revision": 21,
+      "request": {
+        "actorId": "ordinary-player",
+        "source": "aetherwilds:crossing-settled",
+        "attemptId": "crossing:19",
+        "expectedRevision": 20,
+        "sourceRevision": "pair:aw:pair:-757:96:-28:155",
+        "evidence": "{\"id\":\"crossing:19\",\"revision\":19,\"pairId\":\"aw:pair:-757:96:-28:155\",\"source\":{\"dimension\":\"aetherwilds_v1\",\"x\":296,\"y\":23,\"z\":1225},\"sourceRod\":{\"dimension\":\"aetherwilds_v1\",\"x\":297,\"y\":23,\"z\":1225},\"targetRod\":{\"dimension\":\"main\",\"x\":97,\"y\":-27,\"z\":154},\"destination\":{\"dimension\":\"main\",\"x\":96,\"y\":-27,\"z\":153}}"
+      },
+      "claim": "aw:crossed:crossing:19",
+      "outcome": "{\"type\":\"commit-dimensional-location\",\"id\":\"crossing:19\",\"expectedRevision\":20,\"destination\":{\"dimension\":\"main\",\"x\":96,\"y\":-27,\"z\":153},\"pairId\":\"aw:pair:-757:96:-28:155\"}"
+    },
+    "offlineDestination": true,
+    "receipt": {
+      "revision": 1,
+      "request": {
+        "actorId": "ordinary-player",
+        "source": "aetherwilds:gateway-relic",
+        "attemptId": "aw:gateway:v2:-757:96:-28:155",
+        "expectedRevision": 0,
+        "sourceRevision": "terrain:1",
+        "evidence": "{\"siteId\":\"aw:gateway:v2:-757:96:-28:155\",\"pedestal\":{\"x\":96,\"y\":-25,\"z\":155},\"revision\":1}"
+      },
+      "claim": "aw:gateway:v2:-757:96:-28:155",
+      "outcome": "{\"item\":\"aetherheart\",\"quantity\":1}"
+    },
+    "offline": true,
+    "pass": true
+  },
+  "existingVerdantRegression": "Exact original Dreamwood and Verdant Stone native source test passed under its prior profile.",
+  "surfaceScout": {
+    "seed": -757,
+    "generator": "mythwrought-world-ascension-v96",
+    "cases": [
+      {
+        "id": "elder-bark",
+        "biome": "elderwood",
+        "material": "aw:living-bark",
+        "center": [
+          776,
+          1513
+        ],
+        "inspected": 1,
+        "site": {
+          "cell": [
+            776,
+            41,
+            1513
+          ],
+          "stance": [
+            777,
+            42,
+            1513
+          ],
+          "start": [
+            778,
+            42,
+            1513
+          ],
+          "aim": [
+            776.5,
+            41.5,
+            1513.5
+          ],
+          "hitDistance": 1.7245821295935015,
+          "forward": {
+            "ok": true,
+            "frames": 16,
+            "reached": 2,
+            "reason": null
+          },
+          "reverse": {
+            "ok": true,
+            "frames": 16,
+            "reached": 2,
+            "reason": null
+          }
+        }
+      },
+      {
+        "id": "fungal-stone",
+        "biome": "fungal-expanse",
+        "material": "aw:glowing-fungal-stone",
+        "center": [
+          680,
+          841
+        ],
+        "inspected": 0,
+        "site": null
+      },
+      {
+        "id": "mire-mineral",
+        "biome": "dreadmire",
+        "material": "aw:cursed-stone",
+        "center": [
+          -280,
+          649
+        ],
+        "inspected": 0,
+        "site": null
+      },
+      {
+        "id": "prism-mineral",
+        "biome": "prismatic-valley",
+        "material": "aw:refracted-marble",
+        "center": [
+          104,
+          745
+        ],
+        "inspected": 46,
+        "site": {
+          "cell": [
+            83,
+            37,
+            727
+          ],
+          "stance": [
+            84,
+            36,
+            727
+          ],
+          "start": [
+            85,
+            36,
+            727
+          ],
+          "aim": [
+            83.5,
+            37.5,
+            727.5
+          ],
+          "hitDistance": 0.5006246098625196,
+          "forward": {
+            "ok": true,
+            "frames": 16,
+            "reached": 2,
+            "reason": null
+          },
+          "reverse": {
+            "ok": true,
+            "frames": 16,
+            "reached": 2,
+            "reason": null
+          }
+        }
+      },
+      {
+        "id": "sun-stone",
+        "biome": "golden-savannah",
+        "material": "aw:gold-sandstone",
+        "center": [
+          -856,
+          553
+        ],
+        "inspected": 0,
+        "site": null
+      }
+    ],
+    "portableResultSha256": "8105b4e5ed2bf2e00cd71834b1c278a9a6409f1979793508040d29f8e48b0668"
+  },
+  "boundedFacetSurvey": {
+    "seed": -757,
+    "generator": "mythwrought-world-ascension-v96",
+    "grid": [
+      -12,
+      12,
+      -12,
+      12
+    ],
+    "rotation": 3,
+    "ramps": [
+      {
+        "ramp": {
+          "i": 0,
+          "j": 3,
+          "x": 32,
+          "z": 800,
+          "start": 24,
+          "end": 224,
+          "from": 29,
+          "to": -60,
+          "distance": 445.62091512854283
+        },
+        "centerPositions": 205,
+        "lowerRoots": 82,
+        "minFeet": -59,
+        "connected": 300,
+        "outsideRamp": 0
+      },
+      {
+        "ramp": {
+          "i": -1,
+          "j": 1,
+          "x": -224,
+          "z": 288,
+          "start": -232,
+          "end": -32,
+          "from": 18,
+          "to": -66,
+          "distance": 836.556035182342
+        },
+        "centerPositions": 205,
+        "lowerRoots": 101,
+        "minFeet": -65,
+        "connected": 360,
+        "outsideRamp": 0
+      },
+      {
+        "ramp": {
+          "i": 1,
+          "j": 1,
+          "x": 288,
+          "z": 288,
+          "start": 280,
+          "end": 480,
+          "from": 53,
+          "to": -49,
+          "distance": 1007.0719934542913
+        },
+        "centerPositions": 205,
+        "lowerRoots": 51,
+        "minFeet": -48,
+        "connected": 198,
+        "outsideRamp": 0
+      },
+      {
+        "ramp": {
+          "i": 3,
+          "j": 1,
+          "x": 800,
+          "z": 288,
+          "start": 792,
+          "end": 992,
+          "from": 30,
+          "to": -57,
+          "distance": 1361.1943285218315
+        },
+        "centerPositions": 205,
+        "lowerRoots": 77,
+        "minFeet": -56,
+        "connected": 285,
+        "outsideRamp": 0
+      },
+      {
+        "ramp": {
+          "i": 1,
+          "j": -1,
+          "x": 288,
+          "z": -224,
+          "start": 280,
+          "end": 480,
+          "from": 41,
+          "to": -45,
+          "distance": 1459.923970623128
+        },
+        "centerPositions": 205,
+        "lowerRoots": 50,
+        "minFeet": -44,
+        "connected": 204,
+        "outsideRamp": 0
+      },
+      {
+        "ramp": {
+          "i": -7,
+          "j": 4,
+          "x": -1760,
+          "z": 1056,
+          "start": -1768,
+          "end": -1568,
+          "from": 35,
+          "to": -46,
+          "distance": 1486.5106794100068
+        },
+        "centerPositions": 205,
+        "lowerRoots": 55,
+        "minFeet": -52,
+        "connected": 974,
+        "outsideRamp": 0
+      },
+      {
+        "ramp": {
+          "i": -7,
+          "j": 6,
+          "x": -1760,
+          "z": 1568,
+          "start": -1768,
+          "end": -1568,
+          "from": 36,
+          "to": -54,
+          "distance": 1550.2419166052762
+        },
+        "centerPositions": 205,
+        "lowerRoots": 68,
+        "minFeet": -53,
+        "connected": 255,
+        "outsideRamp": 0
+      },
+      {
+        "ramp": {
+          "i": 0,
+          "j": -2,
+          "x": 32,
+          "z": -480,
+          "start": 24,
+          "end": 224,
+          "from": 23,
+          "to": -62,
+          "distance": 1632.1329602700878
+        },
+        "centerPositions": 205,
+        "lowerRoots": 91,
+        "minFeet": -61,
+        "connected": 327,
+        "outsideRamp": 0
+      },
+      {
+        "ramp": {
+          "i": 4,
+          "j": 0,
+          "x": 1056,
+          "z": 32,
+          "start": 1048,
+          "end": 1248,
+          "from": 24,
+          "to": -43,
+          "distance": 1721.0002905287379
+        },
+        "centerPositions": 205,
+        "lowerRoots": 57,
+        "minFeet": -42,
+        "connected": 240,
+        "outsideRamp": 0
+      },
+      {
+        "ramp": {
+          "i": -9,
+          "j": 4,
+          "x": -2272,
+          "z": 1056,
+          "start": -2280,
+          "end": -2080,
+          "from": 31,
+          "to": -61,
+          "distance": 1998.1236197993358
+        },
+        "centerPositions": 205,
+        "lowerRoots": 82,
+        "minFeet": -60,
+        "connected": 297,
+        "outsideRamp": 0
+      },
+      {
+        "ramp": {
+          "i": 0,
+          "j": 12,
+          "x": 32,
+          "z": 3104,
+          "start": 24,
+          "end": 224,
+          "from": 20,
+          "to": -55,
+          "distance": 2004.6471011128117
+        },
+        "centerPositions": 205,
+        "lowerRoots": 83,
+        "minFeet": -54,
+        "connected": 312,
+        "outsideRamp": 0
+      },
+      {
+        "ramp": {
+          "i": 1,
+          "j": 12,
+          "x": 288,
+          "z": 3104,
+          "start": 280,
+          "end": 480,
+          "from": 45,
+          "to": -42,
+          "distance": 2059.4489554247275
+        },
+        "centerPositions": 205,
+        "lowerRoots": 43,
+        "minFeet": -41,
+        "connected": 183,
+        "outsideRamp": 0
+      },
+      {
+        "ramp": {
+          "i": -9,
+          "j": 2,
+          "x": -2272,
+          "z": 544,
+          "start": -2280,
+          "end": -2080,
+          "from": 52,
+          "to": -43,
+          "distance": 2079.2426505821777
+        },
+        "centerPositions": 205,
+        "lowerRoots": 41,
+        "minFeet": -53,
+        "connected": 2083,
+        "outsideRamp": 0
+      },
+      {
+        "ramp": {
+          "i": 5,
+          "j": -1,
+          "x": 1312,
+          "z": -224,
+          "start": 1304,
+          "end": 1504,
+          "from": 49,
+          "to": -47,
+          "distance": 2081.5806494104427
+        },
+        "centerPositions": 205,
+        "lowerRoots": 49,
+        "minFeet": -46,
+        "connected": 198,
+        "outsideRamp": 0
+      },
+      {
+        "ramp": {
+          "i": -10,
+          "j": 5,
+          "x": -2528,
+          "z": 1312,
+          "start": -2536,
+          "end": -2336,
+          "from": 25,
+          "to": -46,
+          "distance": 2260.9135321811846
+        },
+        "centerPositions": 205,
+        "lowerRoots": 63,
+        "minFeet": -45,
+        "connected": 252,
+        "outsideRamp": 0
+      },
+      {
+        "ramp": {
+          "i": 4,
+          "j": -3,
+          "x": 1056,
+          "z": -736,
+          "start": 1048,
+          "end": 1248,
+          "from": 35,
+          "to": -56,
+          "distance": 2286.3599891530644
+        },
+        "centerPositions": 205,
+        "lowerRoots": 72,
+        "minFeet": -55,
+        "connected": 267,
+        "outsideRamp": 0
+      },
+      {
+        "ramp": {
+          "i": 11,
+          "j": 1,
+          "x": 2848,
+          "z": 288,
+          "start": 2840,
+          "end": 3040,
+          "from": 29,
+          "to": -42,
+          "distance": 3232.7007284931283
+        },
+        "centerPositions": 205,
+        "lowerRoots": 51,
+        "minFeet": -41,
+        "connected": 219,
+        "outsideRamp": 0
+      },
+      {
+        "ramp": {
+          "i": 11,
+          "j": 0,
+          "x": 2848,
+          "z": 32,
+          "start": 2840,
+          "end": 3040,
+          "from": 20,
+          "to": -47,
+          "distance": 3308.082526177362
+        },
+        "centerPositions": 205,
+        "lowerRoots": 69,
+        "minFeet": -46,
+        "connected": 276,
+        "outsideRamp": 0
+      },
+      {
+        "ramp": {
+          "i": 10,
+          "j": -3,
+          "x": 2592,
+          "z": -736,
+          "start": 2584,
+          "end": 2784,
+          "from": 30,
+          "to": -64,
+          "distance": 3416.953321308326
+        },
+        "centerPositions": 205,
+        "lowerRoots": 86,
+        "minFeet": -63,
+        "connected": 309,
+        "outsideRamp": 0
+      },
+      {
+        "ramp": {
+          "i": 12,
+          "j": 9,
+          "x": 3104,
+          "z": 2336,
+          "start": 3096,
+          "end": 3296,
+          "from": 32,
+          "to": -56,
+          "distance": 3590.1267387099306
+        },
+        "centerPositions": 205,
+        "lowerRoots": 74,
+        "minFeet": -55,
+        "connected": 276,
+        "outsideRamp": 0
+      },
+      {
+        "ramp": {
+          "i": -1,
+          "j": -11,
+          "x": -224,
+          "z": -2784,
+          "start": -232,
+          "end": -32,
+          "from": 58,
+          "to": -45,
+          "distance": 3907.3328499118165
+        },
+        "centerPositions": 205,
+        "lowerRoots": 42,
+        "minFeet": -44,
+        "connected": 174,
+        "outsideRamp": 0
+      },
+      {
+        "ramp": {
+          "i": 8,
+          "j": -9,
+          "x": 2080,
+          "z": -2272,
+          "start": 2072,
+          "end": 2272,
+          "from": 54,
+          "to": -65,
+          "distance": 4131.83373334407
+        },
+        "centerPositions": 205,
+        "lowerRoots": 71,
+        "minFeet": -67,
+        "connected": 2632,
+        "outsideRamp": 0
+      },
+      {
+        "ramp": {
+          "i": 7,
+          "j": -11,
+          "x": 1824,
+          "z": -2784,
+          "start": 1816,
+          "end": 2016,
+          "from": 52,
+          "to": -51,
+          "distance": 4435.138103824953
+        },
+        "centerPositions": 205,
+        "lowerRoots": 54,
+        "minFeet": -50,
+        "connected": 210,
+        "outsideRamp": 0
+      },
+      {
+        "ramp": {
+          "i": 7,
+          "j": -12,
+          "x": 1824,
+          "z": -3040,
+          "start": 1816,
+          "end": 2016,
+          "from": 25,
+          "to": -47,
+          "distance": 4662.228008152325
+        },
+        "centerPositions": 205,
+        "lowerRoots": 65,
+        "minFeet": -46,
+        "connected": 258,
+        "outsideRamp": 0
+      }
+    ],
+    "rampCandidates": 24,
+    "authoritativeAdmissions": 0,
+    "search": "Followed the two-block headroom and original support from each low ramp centerline. Considered the original rotation-3 52-block east extent and its 13-block lateral extent before candidate submission. No examined positions could clear the ramp footprint.",
+    "limitations": [
+      "Finite entrance grid and path-component limits. This survey does not cover all natural Prismatic cave mouths."
+    ]
+  },
+  "limitations": [
+    "The installed player was staged at each local approach and used stock movement, mining and return thereafter.",
+    "The two v96 deposits have exact native and installed evidence. The broad mining families and the physical iPhone remain open."
+  ]
+}

@@ -1,0 +1,17 @@
+# Recorder startup trace for the v1248 CI refusal
+
+GitHub Actions run `49425666220` on `72c142de59cd9b0668592f327a07c4ddacb5faaa` used Chromium `145.0.7632.6` with forced SwiftShader. The original REC press occurred at 8799.8 ms and the active button was observed at 11431.0 ms, a 2631.2 ms interval. The scene counter advanced from 79 to 83. Gameplay movement was dispatched 4.2 ms after activation and the original audio context was already running. The remaining 1868.8 ms in the 4500 ms window could not satisfy the 2450 ms active minimum.
+
+The exact Chromium version schedules the AVC Recorder `start` event after the first muxer write. The MP4 muxer writes a file-type box while handling the first accepted encoded video sample. This puts scene work, canvas frame delivery, encoder readiness and encoding, initial muxing, and browser event dispatch before the observed activation. Four scene counter advances cannot identify how much each stage contributed. [AVC muxer startup](https://github.com/chromium/chromium/blob/145.0.7632.6/media/muxers/mp4_muxer_delegate.cc#L265-L289) ? [Recorder event dispatch](https://github.com/chromium/chromium/blob/145.0.7632.6/third_party/blink/renderer/modules/mediarecorder/media_recorder.cc#L399-L443)
+
+Use the existing [browser setup](../../../CROSS_CODEX_CONTINUITY.md), the original loopback build and a fresh artifact directory. CI can set `RECORDER_TRACE_STARTUP=1` for its existing browser command or pass the explicit option below.
+
+```sh
+RECORDER_ORIGIN=http://127.0.0.1:4173/ \
+RECORDER_ARTIFACT_DIR=artifacts/recorder-startup-v1248 \
+node tests/gameplay-recorder-browser.mjs --trace-startup
+```
+
+The separate `original-video-startup-trace.json` contains Chromium's actual `media` trace. `original-video-proof.json` retains the original qualification result and records the trace SHA-256, the trusted press, canvas and native Recorder calls, scene counter, actual start and first nonempty `dataavailable` event. In the same renderer process, compare the first `VideoTrackRecorderImpl::OnVideoFrame`, `OnEncoderSupportKnown`, `Encoder::StartFrameEncode`, `PreEncodeFrame` and `OnEncodedVideo` times against the trusted press and native start. A late first input frame points to the frame delivery interval. Frames arriving before encoder support readiness distinguish backend startup. Delay after encode entry and before encoded video arrives at the muxer identifies the encoding and delivery interval. A late native `start` after muxer input leaves initial mux work and event dispatch to separate. The first chunk can contain only container metadata. Only the existing file and decode checks qualify a clip. [Frame and encoder trace points](https://github.com/chromium/chromium/blob/145.0.7632.6/third_party/blink/renderer/modules/mediarecorder/video_track_recorder.cc#L757-L842) ? [Muxer input trace point](https://github.com/chromium/chromium/blob/145.0.7632.6/media/muxers/muxer_timestamp_adapter.cc#L22-L52)
+
+The optional trace observes the same native stream and Recorder. It adds no extra sink, frame request, encoder warmup, capture conversion or timing change. A diagnostic run still uses the exact existing manual and automatic gates. If trace overhead affects elapsed time or the expected Chromium marks are unavailable, retain that result as diagnostic output. The traced run needs the original CI environment to identify the v1248 delay. Physical iPhone qualification remains separate.

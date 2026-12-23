@@ -1,0 +1,162 @@
+{
+  "release": "20261212-second-snow-village-rc2",
+  "chromium": "159.0.8154.58",
+  "identity": {
+    "site": "civ:surface-v1:27193:-8:-5",
+    "seed": 27193,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "confirmations": [
+    "CREATE NEW ALPHA PREVIEW WORLD for unused seed 27193? Existing worlds stay intact."
+  ],
+  "reviewedStageBytes": true,
+  "buildings": 6,
+  "pavingCells": 457,
+  "pavingSample": [
+    -5822,
+    7,
+    -3307
+  ],
+  "receiptRevisions": [
+    1,
+    2
+  ],
+  "dungeon": {
+    "id": "fd:v1:27193:0:0",
+    "graph": "fd1:f264a80017c0f541",
+    "entrance": [
+      507,
+      -158,
+      127
+    ],
+    "hub": [
+      537,
+      -158,
+      127
+    ],
+    "socket": [
+      496,
+      -158,
+      127
+    ],
+    "theme": "drowned-kingdom",
+    "architecture": 6,
+    "closedGates": 16
+  },
+  "services": {
+    "landmark": {
+      "id": "frostmug-hearth-27193--8--5",
+      "label": "Frostmug Hearth",
+      "point": [
+        -5825,
+        13,
+        -3397
+      ],
+      "floor": 4
+    },
+    "innkeeper": {
+      "id": "citizen:frostmug:27193:-8:-5:innkeeper",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "serve-at-counter",
+      "restored": true,
+      "actor": {
+        "id": "mob-kzd-3",
+        "position": [
+          -5826.499342794711,
+          13,
+          -3395.413433171872
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "exactOfflineWorkday": true
+  },
+  "historicalSaveExact": true,
+  "createdOfflineThroughStockSeedControl": true,
+  "exactColdOffline": true,
+  "residence": {
+    "bed": [
+      -5828,
+      8,
+      -3295
+    ],
+    "originalRoutePositions": 17,
+    "resident": {
+      "id": "citizen:snow-village:27193:-8:-5:rimepine-shelter:sleeping",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "pause-at-home-door",
+      "restored": true,
+      "actor": {
+        "id": "mob-kzd-6",
+        "position": [
+          -5822.407198691787,
+          8,
+          -3300.38781480953
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "exactOfflineWorkday": true
+  },
+  "shelter": {
+    "stable": {
+      "canonicalId": "r1:stable:snow:small:004",
+      "sourceVersion": "6911280dc0fbba4aa2e007b9cf1412467b99196a457899ef1ab1192a46c5fdec",
+      "origin": [
+        -5928,
+        8,
+        -3579
+      ],
+      "turns": 0
+    },
+    "cow": {
+      "speciesId": "cow",
+      "entityId": "mob-kzd-7",
+      "position": [
+        -5912.5,
+        9,
+        -3572.5
+      ],
+      "camera": [
+        3.141592653589793,
+        -0.5978575857127603
+      ],
+      "worldSeed": 27193,
+      "schema": 1
+    },
+    "recoveredId": "mob-kzd-7",
+    "untamedRefused": true,
+    "exactOfflineOwnership": true
+  },
+  "startupTimings": [
+    {
+      "phase": "create the exact reviewed Snow village with the origin disconnected",
+      "seed": 27193,
+      "elapsedMs": 29923
+    },
+    {
+      "phase": "restore the original Frostmug workday offline",
+      "seed": 27193,
+      "elapsedMs": 9571
+    },
+    {
+      "phase": "recover the same Rimepine Shelter resident workday from the installed cache",
+      "seed": 27193,
+      "elapsedMs": 15136
+    },
+    {
+      "phase": "recover the same owned cow and shelter acknowledgement offline",
+      "seed": 27193,
+      "elapsedMs": 15467
+    },
+    {
+      "phase": "reopen the procedural Snow layout without an active placement reservation",
+      "seed": 27193,
+      "elapsedMs": 20016
+    }
+  ]
+}

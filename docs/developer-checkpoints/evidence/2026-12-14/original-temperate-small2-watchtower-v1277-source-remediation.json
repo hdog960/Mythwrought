@@ -1,0 +1,222 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "implementation": "06402783fe0bfd2670e21c5d3a6bb4d1b962e77d",
+  "productVersion": "20261214-v1277",
+  "manifestSha256": "97529e27f03d3002ac4ccbb5934fc1e7930e330e673b3a39d732d836843645a4",
+  "scope": "Exact original Small Temperate Watchtower version 2 receiver reassay only",
+  "dependencies": {
+    "files": [
+      [
+        "src/civilization/settlement-materializer.mjs",
+        "de2f7ddde3bf58f7b6337f2eea102a1c353694005b052c944b0dc8dca2e4db5c"
+      ],
+      [
+        "src/civilization/hearth-materializer.mjs",
+        "d5ea6e8b8e95bc48a7cee0a6b39f43ffd067c052b3c35f24a0e1f96f7a3d6978"
+      ],
+      [
+        "src/civilization/settlement-footprint-cuts.mjs",
+        "0bd9a49046672383ba17115d1143b28f46ad72f5274d69c6a678b95dadbfdb0a"
+      ],
+      [
+        "src/civilization/terrain-preparation-protection.mjs",
+        "4c5a1d180d2f62b6032ea978c6ec4c2049bad65aac8f31f6fb80a26abe09e0ce"
+      ],
+      [
+        "src/pack5-integration/blueprint-handoff.mjs",
+        "a6e7625c970f57a46d3d028943d04021e051d7715fb1b94f7633b87c2a38a000"
+      ],
+      [
+        "src/pack5-integration/catalog.mjs",
+        "bf7c1a00d6aca6a404acff254f7f3a6fd3bc74b9759ca61832a90d5e20df304c"
+      ],
+      [
+        "src/pack5-integration/construction-layer.mjs",
+        "25fa9d38735b6c5916916c7ec6b0dfe7bcec18dbfb4d6f436b76bb53057adfbf"
+      ],
+      [
+        "src/block-packs/pack-5/architectural-surfaces.mjs",
+        "036dbd1f2fd0634a2df88a73148743655c1a9a8661c29c10c0283c8f61f1f19e"
+      ],
+      [
+        "src/block-packs/pack-5/fixture.mjs",
+        "03c154d69e8a7288d6f320fb4fa9cee56bbec4c6af65c789033f1334c23bcdef"
+      ]
+    ],
+    "digest": "50959ca584cc69420ce9e588caf5d11bf03d05f3efc284025f032da6761a8722"
+  },
+  "originalWitness": {
+    "file": "original-temperate-small2-watchtower-receiver-readiness.json",
+    "sha256": "e4c3438519a666bcfbf841926062b5e2ff13a8de13938e39af7751ca734965a9"
+  },
+  "previousTypedEvidenceSha256": "3c25d7630713e96857646d6ec98f1a7cdb0abc33528927681ea75007f112f4f9",
+  "receiverFailure": "Original module cell needs a verified material and orientation: pack5:079",
+  "sourceFixtures": [
+    {
+      "at": [
+        3,
+        2,
+        10
+      ],
+      "asset": "pack5:079",
+      "authored": null,
+      "backing": {
+        "north": null,
+        "east": {
+          "asset": "pack2:015"
+        },
+        "south": null,
+        "west": {
+          "asset": "pack4:057"
+        }
+      }
+    },
+    {
+      "at": [
+        3,
+        3,
+        10
+      ],
+      "asset": "pack5:079",
+      "authored": null,
+      "backing": {
+        "north": null,
+        "east": {
+          "asset": "pack2:015"
+        },
+        "south": null,
+        "west": {
+          "asset": "pack4:057"
+        }
+      }
+    },
+    {
+      "at": [
+        3,
+        4,
+        10
+      ],
+      "asset": "pack5:079",
+      "authored": null,
+      "backing": {
+        "north": null,
+        "east": {
+          "asset": "pack2:015"
+        },
+        "south": null,
+        "west": {
+          "asset": "pack4:057"
+        }
+      }
+    }
+  ],
+  "missing": [
+    {
+      "placementIndex": 0,
+      "asset": "pack5:079",
+      "at": [
+        3,
+        2,
+        10
+      ],
+      "missing": [
+        "explicit-four-way-orientation",
+        "authored-variant"
+      ]
+    },
+    {
+      "placementIndex": 1,
+      "asset": "pack5:079",
+      "at": [
+        3,
+        3,
+        10
+      ],
+      "missing": [
+        "explicit-four-way-orientation",
+        "authored-variant"
+      ]
+    },
+    {
+      "placementIndex": 2,
+      "asset": "pack5:079",
+      "at": [
+        3,
+        4,
+        10
+      ],
+      "missing": [
+        "explicit-four-way-orientation",
+        "authored-variant"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "variant": "chalk-lime",
+      "artPartCount": 8,
+      "physicalBounds": [
+        0.025,
+        0.025,
+        0.025,
+        0.975,
+        0.975,
+        0.141
+      ]
+    },
+    {
+      "variant": "hand-troweled",
+      "artPartCount": 12,
+      "physicalBounds": [
+        0.025,
+        0.025,
+        0.025,
+        0.975,
+        0.975,
+        0.164
+      ]
+    }
+  ],
+  "archivedSourceReads": 0,
+  "verifiedTransferReads": 1,
+  "terrainWorlds": 0,
+  "browserRuns": 0,
+  "productionQualified": false,
+  "results": [
+    {
+      "canonicalId": "r3:watchtower:temperate:small:2",
+      "sourceVersion": "8532e25c3bddfde459f6daf934a8ffc4f96c54c6eb925f6bcc188292ef365786",
+      "state": "exception",
+      "failedCheck": "authored-fixture-source",
+      "reason": "Three original Pack 5 :079 cells omit explicit orientation and authored material variant. Their original adjoining cells do not provide an authored north backing. The two registered variants have different original shapes and collision depths.",
+      "affectedCells": [
+        [
+          3,
+          2,
+          10
+        ],
+        [
+          3,
+          3,
+          10
+        ],
+        [
+          3,
+          4,
+          10
+        ]
+      ],
+      "expectedEvidence": [
+        "Exact original orientation and allowed original variant for each cell",
+        "Original solid backing and contact through the stock fixture owner",
+        "Lossless exact native and applicable installed checks after original source resolution"
+      ],
+      "producer": {
+        "path": "src/building-pool/roadmap-3b/m2-watchtower-variant2-first.mjs",
+        "blob": "7007760e21a76443101602823af0285564419ffa"
+      }
+    }
+  ],
+  "elapsedMilliseconds": 235
+}

@@ -1,0 +1,408 @@
+// Single offline continuation of the copied, already installed profile. No service worker setup or new layout.
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {createRequire} from 'node:module'
+import {resolve} from 'node:path'
+import {readdirSync,readFileSync as read,writeFileSync as put,appendFileSync as append,mkdirSync} from 'node:fs'
+import {gunzipSync} from 'node:zlib'
+import {openVillagePlacementStage,consecutiveVillageRoadStages} from './repo/src/civilization/placement-stage.mjs'
+import {physicalRegionAt} from './repo/src/world-height.mjs'
+import {walkStockStopBatch,aimStockVoxel} from './repo/tests/helpers/aetherwilds-stock-walk.mjs'
+const {chromium}=createRequire(import.meta.url)('playwright')
+const eq=assert.deepEqual,sha=b=>createHash('sha256').update(b).digest('hex'),hash=o=>sha(JSON.stringify(o)),load=f=>JSON.parse(read(f))
+const custody=load('custody.json'),pins=custody.pins,prior=load('original/browser/report.json'),t=load('original/targets.json')
+const sourceReport=sha(read('original/browser/report.json'))
+eq(sourceReport,'0ac8dff52ebf3356d60edcb32b67c604af7575a2ac677d7207218b8f6d3bb9b0')
+eq(sha(read('repo/tests/civ-prestige-initial-road-browser.mjs')),pins.launcherSha256)
+eq(sha(read('original/targets.json')),pins.routePin)
+eq(sha(read('input/check/plan/pair.json')),pins.pairPin)
+const {scope,placement,paving,planBytes}=load('input/check/plan/pair.json'),plan=JSON.parse(planBytes)
+const R=openVillagePlacementStage(paving,scope).stage,P=openVillagePlacementStage(placement,scope).stage
+assert(consecutiveVillageRoadStages(placement,paving,scope))
+eq(P.staged,R.before);eq(P.plots,[prior.plot]);eq(R.plots,P.plots);eq(R.road,plan.road.cells)
+eq(sha(planBytes),prior.planSha256);eq(hash(P.before),prior.beforeSha256)
+eq(prior.expectedBanks,Object.fromEntries(Object.entries(R.staged).map(([k,v])=>[k,hash(v)])))
+const original=JSON.parse(gunzipSync(read('input/'+t.sourceVersion+'.json.gz')))
+eq(hash(original),t.sourceVersion);eq(hash(original.placements),t.staticSha256)
+const route=t.inward,threshold=t.threshold,expected=prior.expected,identity=prior.identity,features=prior.before.features
+eq(route,prior.route);eq(t.outward,route.toReversed())
+eq(route.slice(8,11).map(a=>a.map(Math.floor)),[[1223,14,-1196],[1223,14,-1195],[1223,14,-1194]])
+eq(route[0],[1223.5,11,-1202.5]);eq(threshold.at,[1223,14,-1195])
+const globalAt=local=>local.map((n,i)=>n+plan.pose.origin[i])
+const display=features.find(f=>f.purpose==='winter-root-display-no-harvest'),beacon=undefined
+const {assets}=load('repo/nonblock-stage-assets.json')
+eq(sha(read('repo/nonblock-stage-assets.json')),prior.manifestPin)
+const origin=new URL(load('original/navigation.json').events.find(x=>x.url?.endsWith('/?alpha-preview')).url).origin
+eq(origin,'http://127.0.0.1:37105')
+const out=resolve('result'),profile=resolve('private/profile')
+assert(process.env.PRESTIGE_NATIVE_GPU!=='1')
+mkdirSync(out)
+const started=performance.now(),stamp=()=>({utc:new Date().toISOString(),ms:+(performance.now()-started).toFixed(3)})
+const write=(name,v)=>put(resolve(out,name),JSON.stringify(v,null,2)+'\n',{flag:'wx'})
+const report={kind:'Snowbud continuation on existing disposable profile',continuationSha256:sha(read('continuation.mjs')),
+ sourceReport,originalRefusal:custody.refusalSha256,originalLauncherSha256:pins.launcherSha256,
+ profileCopy:custody.copy,head:pins.head,manifestPin:prior.manifestPin,release:prior.release,scope,identity,plot:prior.plot,
+ pairPin:pins.pairPin,planSha256:prior.planSha256,overlaySha256:t.overlaySha256,targetsPin:pins.routePin,beforeSha256:prior.beforeSha256,
+ expected,expectedBanks:prior.expectedBanks,route,threshold,origin,errors:[],elapsed:{},timeLog:[],connections:[],contexts:[],started:stamp(),
+ originalStockReport:false,catalogApproval:false,settlementApproval:false,ok:false}
+const log=(event,details={})=>append(resolve(out,'events.ndjson'),JSON.stringify({...stamp(),event,...details})+'\n')
+let phase='preflight',active
+const progress=async key=>{
+ const ts=stamp();report.elapsed[key]=ts.ms;report.timeLog.push({key,...ts});log(key)
+ put(resolve(out,'progress.json'),JSON.stringify(report,null,2)+'\n')
+ console.log(ts.utc,key,ts.ms)
+}
+const savePhase=key=>{phase=key;log('start',{phase})}
+async function off(when){
+ const a={when,...stamp()}
+ await assert.rejects(fetch(origin,{signal:AbortSignal.timeout(3000)}),e=>{a.result=e.cause?.code;return a.result==='ECONNREFUSED'})
+ report.connections.push(a);log('origin-probe',a)
+}
+let context,page
+// Opt-in for local machines with a real GPU. The same sealed application,
+// viewport, inputs and movement deadlines run in both independent launches.
+const nativeGpu = process.env.PRESTIGE_NATIVE_GPU==='1';
+async function launch(label){
+  context=await chromium.launchPersistentContext(profile,{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,
+    offline:true,headless:true,viewport:{width:932,height:430},isMobile:true,hasTouch:true,
+    args:nativeGpu ? ['--enable-gpu','--disable-crash-reporter'] : ['--log-net-log='+resolve('private',label+'-net.json'),'--net-log-capture-mode=Default','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-crash-reporter']});
+  const preview=origin+'/?alpha-preview'
+  if(context.pages().length>1&&!context.pages().some(p=>p.url()===preview)){
+    await Promise.race(context.pages().map(p=>p.waitForURL(preview,{timeout:4500,waitUntil:'commit'}).catch(()=>null)))
+  }
+  page=context.pages().find(p=>p.url()===preview)??context.pages()[0]??await context.newPage()
+  await page.bringToFront()
+  page.on('pageerror',e=>report.errors.push(e.message));
+  page.on('crash',()=>report.errors.push('renderer crashed'));
+  page.on('dialog',d=>d.accept());
+  page.setDefaultTimeout(120000);
+}
+async function boot(){
+  await context.setOffline(true);
+  active.restored=page.url()===origin+'/?alpha-preview'
+  if(!active.restored){
+   const response=await page.goto(origin+'/?alpha-preview',{waitUntil:'domcontentloaded'});
+   assert.ok(response.fromServiceWorker());
+   active.htmlSha256=sha(await response.body())
+   assert.equal(active.htmlSha256,assets['./'])
+  }else{
+   await page.waitForLoadState('domcontentloaded')
+   active.timing=await page.evaluate(()=>performance.getEntriesByType('navigation')[0]?.toJSON())
+   assert(active.timing?.workerStart>0 && active.timing.responseStatus===200)
+   const offlineBody=await page.evaluate(async name=>{
+     const c=await caches.open(name),r=await c.match(location.origin+'/')
+     return [...new Uint8Array(await crypto.subtle.digest('SHA-256',await r.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('')
+   },'mythwrought-m5-shell-'+prior.release)
+   assert.equal(offlineBody,assets['./'])
+   active.cachedHtmlSha256=offlineBody
+   log('observed-restored-navigation',{label:active.label,navigation:active.timing})
+  }
+  await page.waitForFunction(s=>{
+    const t=window.__mythwroughtTest,p=t?.fourBiomeProfile();
+    return p?.seed===s.seed&&p.generator===s.generator&&t.ordinarySettlementStatus().saveLease;
+  },scope);
+  if(nativeGpu) {
+    const gpu=await page.evaluate(()=>{
+      const gl=document.querySelector('#scene').getContext('webgl2');
+      const info=gl?.getExtension('WEBGL_debug_renderer_info');
+      return info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : 'unknown';
+    });
+    (report.renderers??=[]).push(gpu);
+  }
+  if(await page.locator('#closeHelp').isVisible())await page.locator('#closeHelp').tap();
+}
+async function inspect(){
+  const result=await page.evaluate(async ({scope,road,features})=>{
+    const [{inspectCombinedVillagePlacement},{mountainV8Storage},{readVillagePlacementSave},
+      {settlementStageDigest:sha},{readOrdinarySettlementIndex,verifyOrdinarySettlementLocation}]=await Promise.all([
+      import('/src/civilization/service-placement.mjs'),import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'),
+      import('/src/civilization/placement-save-repair.mjs'),import('/src/civilization/combined-settlement-region.mjs'),
+      import('/src/civilization/ordinary-settlement-index.mjs')]);
+    const t=window.__mythwroughtTest, storage=mountainV8Storage(localStorage);
+    const isCurrent=s=>{
+      const p=t.fourBiomeProfile();
+      return p?.seed===scope.seed&&p.generator===scope.generator&&(!s||s.seed===p.seed&&s.generator===p.generator&&(!s.site||s.site===scope.site));
+    };
+    const journal=await inspectCombinedVillagePlacement({indexedDB,identity:scope,isCurrent,includePaving:true});
+    const image=readVillagePlacementSave(storage,scope.seed,{includePack3:true});
+    const row=readOrdinarySettlementIndex(storage,scope.seed,scope.generator)?.sites.find(r=>r.scope.site===scope.site);
+    if(!row||!await verifyOrdinarySettlementLocation(indexedDB,row,isCurrent))throw Error('ordinary owner did not reopen');
+    return {revisions:[journal.receipt?.revision,journal.paving?.revision,journal.revision],
+      expected:[journal.placementSha256,journal.pavedStageSha256],name:row.name,roads:row.roads,
+      blocks:road.map(({at})=>t.block(...at)),faults:t.gpuUploadFaults(),
+      features:features.map(f=>({...f,id:t.block(...f.at)})),
+      banks:Object.fromEntries(await Promise.all(Object.entries(image).map(async([k,v])=>[k,await sha(JSON.stringify(v))])))};
+  },{scope,road:R.road,features});
+  assert.deepEqual(result,{revisions:[1,2,2],expected,name:identity.name,roads:R.road.map(c=>c.at.join(',')),
+    blocks:R.road.map(()=>71),features,faults:[],banks:report.expectedBanks});
+  return result;
+}
+async function startProfile(label){
+ await off('before-'+label)
+ await launch(label)
+ active={label,...stamp(),version:context.browser()?.version(),navigations:[],failed:[],priorPages:context.pages().map(p=>p.url())}
+ report.contexts.push(active)
+ const session=await context.newCDPSession(page)
+ active.pid=null
+ if(!active.pid&&context.browser()){
+  const sys=await context.browser().newBrowserCDPSession().catch(()=>null)
+  if(sys){const info=await sys.send('SystemInfo.getProcessInfo').catch(()=>null)
+    active.pid=info?.processInfo.find(x=>x.type==='browser')?.id??null;await sys.detach()}
+ }
+ await session.send('Network.enable')
+ // This separate observer attached after Playwright configured the target.
+ // Apply Playwright's exact offline conditions to this session as well.
+ const conditions={offline:true,latency:0,downloadThroughput:-1,uploadThroughput:-1}
+ await session.send('Network.emulateNetworkConditions',conditions)
+ log('observer-offline',{label,conditions})
+ const documents=new Set()
+ session.on('Network.requestWillBeSent',e=>{
+  if(e.type!=='Document')return
+  documents.add(e.requestId)
+  const row={...stamp(),url:e.request.url,requestId:e.requestId,method:e.request.method}
+  active.navigations.push(row);log('document-request',{label,...row})
+ })
+ session.on('Network.responseReceived',e=>{
+  if(e.type!=='Document')return
+  const row={...stamp(),url:e.response.url,requestId:e.requestId,status:e.response.status,serviceWorker:e.response.fromServiceWorker}
+  active.navigations.push(row);log('document-response',{label,...row})
+ })
+ session.on('Network.loadingFailed',e=>{
+  const row={...stamp(),requestId:e.requestId,error:e.errorText,type:e.type,canceled:e.canceled,document:documents.has(e.requestId)}
+  active.failed.push(row);log('request-failure',{label,...row})
+ })
+ assert(active.priorPages.every(v=>v==='about:blank'||v===origin+'/?alpha-preview'))
+ await boot()
+ active.page=await page.evaluate(async release=>{
+  const sw=navigator.serviceWorker.controller,port=new MessageChannel()
+  const version=await new Promise((ok,no)=>{
+   const timer=setTimeout(()=>no(Error('No worker response')),9000)
+   port.port1.onmessage=e=>{clearTimeout(timer);ok(e.data)}
+   sw.postMessage('mythwrought-worker-release',[port.port2])
+  })
+  const name='mythwrought-m5-shell-'+release
+  const count=(await caches.keys()).includes(name)?(await (await caches.open(name)).keys()).length:0
+  const canvas=document.querySelector('#scene'),gl=canvas.getContext('webgl2'),info=gl?.getExtension('WEBGL_debug_renderer_info')
+  const t=window.__mythwroughtTest
+  return {online:navigator.onLine,document:location.href,worker:sw.scriptURL,workerState:sw.state,release:version,count,
+   timeOrigin:performance.timeOrigin,pose:t.m5ObservedPose(),renderer:info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):null,
+   viewport:[innerWidth,innerHeight],canvas:[canvas.width,canvas.height]}
+ },prior.release)
+ eq(active.page.online,false);eq(active.page.release,prior.release);eq(active.page.count,prior.worker.count)
+ eq(active.page.document,origin+'/?alpha-preview');eq(active.page.worker,origin+'/sw-m5.js')
+ eq(active.page.workerState,'activated')
+ if(!active.restored){
+ assert(active.navigations.length===2&&active.navigations.every(r=>r.url===origin+'/?alpha-preview'))
+ assert(active.navigations[1].serviceWorker&&active.navigations[1].status===200)
+ eq(active.navigations[0].requestId,active.navigations[1].requestId)
+ }
+ await off('ready-'+label)
+ log('profile-opened',{label,details:active.page,pid:active.pid})
+}
+async function closeProfile(){
+ await context.close();context=null;page=null
+ active.closed=stamp();log('closed',{label:active.label,pid:active.pid})
+}
+const currentPose=()=>page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose())
+try{
+ savePhase('resume')
+ await startProfile('resume')
+ report.before=await inspect()
+ eq(report.before,prior.before)
+ eq(report.errors,[])
+ await progress('resumed')
+ savePhase('camera')
+ const [x,y,z]=route[0]
+ put('camera-once.utc',new Date().toISOString()+'\n',{flag:'wx'})
+ const initial=await currentPose()
+ report.camera={initial,stockRoad:route[0],stockAim:threshold.at,aimHeight:1.8}
+ const atCamera=Math.hypot(initial.x-x,initial.z-z)<.001&&Math.abs(initial.feet-y)<.025
+ report.camera.restoredByProfile=atCamera
+ if(!atCamera){
+  await page.evaluate(([x,y,z])=>window.__mythwroughtTest.teleportCave(Math.floor(x),Math.ceil(y),Math.floor(z)),[x,y,z]);
+ }
+  await page.waitForFunction(([x,y,z])=>{
+    const t=window.__mythwroughtTest,p=t.m5ObservedPose();
+    return t.flightInfo().resident&&p.onGround&&!p.creative&&Math.hypot(p.x-x,p.z-z)<.06&&Math.abs(p.feet-y)<.025;
+  },[x,y,z]);
+  await aimStockVoxel(page,threshold.at,1.8);
+  // Flight readiness covers the player, not every authored section in the
+  // road view. Wait for the actual in-window owners, including the lower
+  // walls beneath the roof. An incomplete exterior must fail with evidence.
+  const owners=new Set();
+  for(const row of original.placements){
+    const cell=physicalRegionAt(...globalAt(row.at));
+    assert(cell);
+    if(Math.abs(cell.cx-Math.floor(x/16))<=2&&Math.abs(cell.cz-Math.floor(z/16))<=2)owners.add(cell.key);
+  }
+  assert(owners.size>0);
+ eq([...owners].sort(),prior.frontResidency.keys)
+ report.camera.aimed=await currentPose()
+ const aimed=report.camera.aimed
+ eq(aimed.seed,scope.seed)
+ assert(aimed.onGround&&!aimed.creative&&Math.abs(aimed.x-x)<.001&&Math.abs(aimed.z-z)<.001&&Math.abs(aimed.feet-y)<.025)
+ assert(Math.abs(aimed.yaw)<.001)
+ report.camera.derivedPitch=Math.atan2(threshold.at[1]+1.8-aimed.feet-1.55,Math.hypot(threshold.at[0]+.5-aimed.x,threshold.at[2]+.5-aimed.z))
+ await progress('camera')
+ // Stock readiness predicate. Only the first observation window is extended. Bound its post-capture sample by the same 32 s clock.
+ const exterior=async({keys,road,frames,begin,budget,strictPose})=>{
+   const t=window.__mythwroughtTest,d=document.querySelector('#scene').dataset
+   const start=begin??performance.now()
+   let consecutive=0,previous=-1,last,first
+   const samples=[]
+   for(let i=0;i<480;i++){
+     const remaining=budget-(performance.now()-start)
+     if(remaining<=0)break
+     const tick=await new Promise(ok=>{
+       const frame=requestAnimationFrame(()=>{clearTimeout(timer);ok(true)})
+       const timer=setTimeout(()=>{cancelAnimationFrame(frame);ok(false)},Math.ceil(remaining))
+     })
+     if(!tick||performance.now()-start>budget)break
+     const s=t.snapshot(),pose=t.m5ObservedPose(),frame=Number(d.renderedFrames)
+     const missing=keys.filter(k=>!s.chunks.includes(k)),pending=keys.filter(k=>s.pending.includes(k))
+     const faults=t.gpuUploadFaults()
+     const ready=!missing.length&&!pending.length&&!faults.length&&!s.graphics.lost&&s.graphics.shaderReady&&
+       pose.onGround&&!pose.creative&&Math.hypot(pose.x-road[0],pose.z-road[2])<=.18&&Math.abs(pose.feet-road[1])<=.025
+     const stationary=!strictPose||(Math.abs(pose.x-strictPose.x)<1e-6&&Math.abs(pose.z-strictPose.z)<1e-6&&Math.abs(pose.yaw-strictPose.yaw)<1e-6)
+     const ms=performance.now()-start
+     if(!ready||!stationary||ms>budget)consecutive=0
+     else if(frame>previous)consecutive++
+     previous=frame
+     last={frame,ms,missing,pending,faults,lost:s.graphics.lost,shaderReady:s.graphics.shaderReady,pose,ready,stationary,consecutive}
+     samples.push(last)
+     first??=last
+     if(consecutive>=frames||ms>=budget||!stationary||faults.length||s.graphics.lost||frames===1)break
+   }
+   return {start,budget,first,last,consecutive,ok:consecutive>=frames,samples,closedMs:performance.now()-start}
+ }
+ async function takeExterior(name,file){
+  const keys=[...owners].sort(),budget=name==='front'?32000:16000
+  const input={keys,road:route[0],budget,strictPose:name==='front'?aimed:null}
+  const capture=report[name+'Residency']={keys}
+  capture.before=await page.evaluate(exterior,{...input,frames:4})
+  const check=(sample,stage)=>{
+    if(!sample.ok){
+      const s=sample.last??{missing:[],pending:[],frame:null,ms:null,consecutive:0}
+      report.firstRefusal={stage,firstMissing:s.missing[0]??s.pending[0]??null,frame:s.frame,ms:s.ms,missing:s.missing,pending:s.pending,
+      readyStreak:s.consecutive,lost:s.lost,faults:s.faults,stationary:s.stationary,shaderReady:s.shaderReady,pose:s.pose}
+      throw Error('Exterior did not qualify: '+JSON.stringify(report.firstRefusal))
+    }
+  }
+  check(capture.before,name+'-before')
+  const available=Math.floor(budget-capture.before.last.ms)
+  assert(available>0)
+  const bytes=await page.screenshot({path:resolve(out,file),timeout:available})
+  capture.after=await page.evaluate(exterior,{...input,frames:1,begin:capture.before.start})
+  check(capture.after,name+'-after')
+  assert(capture.after.last.frame>capture.before.last.frame)
+  return sha(bytes)
+ }
+ savePhase('front')
+ report.front=await takeExterior('front','front.png')
+ await progress('front')
+  // A large original can span more owners than the renderer keeps at once.
+  // Observe only the existing grounded walk. Never move the player for this.
+  const allKeys=[...new Set(original.placements.map(row=>physicalRegionAt(...globalAt(row.at)).key))].sort();
+  const coverage=page.evaluate(async keys=>{
+    const t=window.__mythwroughtTest, canvas=document.querySelector('#scene');
+    const streak=new Map(), hits=new Map();
+    const start=performance.now();
+    let previous=-1;
+    while(performance.now()-start<205000 && hits.size<keys.length){
+      await new Promise(requestAnimationFrame);
+      const frame=Number(canvas.dataset.renderedFrames);
+      if(frame===previous)continue;
+      previous=frame;
+      const s=t.snapshot(), pose=t.m5ObservedPose();
+      if(s.graphics.lost||t.gpuUploadFaults().length)throw Error('Invalid rendering during approach');
+      for(const k of keys){
+        if(hits.has(k))continue;
+        const ready=s.graphics.shaderReady&&s.chunks.includes(k)&&!s.pending.includes(k);
+        const count=ready?(streak.get(k)??0)+1:0;
+        streak.set(k,count);
+        if(count>=4&&pose.onGround&&!pose.creative)hits.set(k,{key:k,frame,count,x:pose.x,feet:pose.feet,z:pose.z});
+      }
+    }
+    return {keys,hits:[...hits.values()],elapsedMs:performance.now()-start};
+  },allKeys).catch(e=>({error:String(e)}));
+
+ for(const [key,points] of [['inward',route],['outward',route.toReversed()]]){
+  savePhase(key)
+  report[key]=await walkStockStopBatch(page,points,0,210000)
+  await progress(key)
+  eq(report[key].completed.length,points.length,JSON.stringify(report[key].blocked))
+  eq(report[key].completed.map(c=>c.point),points)
+  for(const {point:[u,v,w],reached:q} of report[key].completed)
+    assert(q.seed===scope.seed&&q.onGround&&q.creative===false&&Math.abs(q.feet-v)<=.025&&Math.hypot(q.x-u,q.z-w)<=.18,JSON.stringify({u,v,w,q}))
+  if(key==='inward'){
+   savePhase('inside')
+   await aimStockVoxel(page,display.at)
+   await page.waitForTimeout(500)
+   report.inside=sha(await page.screenshot({path:resolve(out,'inside.png')}))
+   await progress('inside')
+  }
+ }
+ savePhase('returned')
+  await aimStockVoxel(page,threshold.at,2);
+  report.returnView=await takeExterior('return','returned.png');
+  report.ownerCoverage=await coverage;
+  assert(!report.ownerCoverage.error,report.ownerCoverage.error);
+  assert.deepEqual(report.ownerCoverage.hits.map(r=>r.key).sort(),allKeys);
+ await progress('returned')
+ savePhase('save')
+  await page.locator('#menu').tap();
+  if(await page.locator('#advancedMenu').getAttribute('open')===null)await page.locator('#advancedMenu summary').first().tap();
+  await page.locator('#save').tap();
+  await page.getByText('World edits verified and saved',{exact:true}).waitFor();
+  report.settingsSave='World edits verified and saved';
+  report.saved=await inspect();
+ eq(report.saved,prior.before)
+ report.savedPose=await currentPose()
+ await progress('saved')
+ savePhase('shutdown')
+ await closeProfile()
+ await off('after-save')
+ report.originClosed='ECONNREFUSED'
+ await progress('shutdown')
+ savePhase('cold')
+ await startProfile('cold')
+ report.cold=await inspect()
+ eq(report.cold,report.saved)
+ eq(report.errors,[])
+ assert(report.contexts[1].page.timeOrigin!==report.contexts[0].page.timeOrigin)
+ if(report.contexts.every(s=>s.pid))assert.notEqual(report.contexts[0].pid,report.contexts[1].pid)
+ report.coldPose=await currentPose()
+ await off('after-cold-readback')
+ await progress('cold')
+ savePhase('cache')
+ const cacheName='mythwrought-m5-shell-'+prior.release
+ const cache=await page.evaluate(async name=>{
+  if(!(await caches.keys()).includes(name))return []
+  const cache=await caches.open(name),keys=await cache.keys(),out=[]
+  for(let i=0;i<keys.length;i+=12){
+    out.push(...await Promise.all(keys.slice(i,i+12).map(async k=>{
+     const r=await cache.match(k)
+     if(!r)return {key:k.url,status:null}
+     const bytes=await r.arrayBuffer(),sha=await crypto.subtle.digest('SHA-256',bytes)
+     return {key:k.url.startsWith(location.origin+'/')?'.'+k.url.slice(location.origin.length):'[other origin]',status:r.status,bytes:bytes.byteLength,sha256:[...new Uint8Array(sha)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+    })))
+  }
+  return out
+ },cacheName)
+ write('cache.json',cache)
+ report.cache={count:cache.length,distinct:new Set(cache.map(v=>v.key)).size,mismatches:cache.filter(r=>r.status!==200||assets[r.key]!==r.sha256).map(v=>v.key)}
+ eq(report.cache,{count:prior.worker.count,distinct:prior.worker.count,mismatches:[]})
+ eq(report.errors,[])
+ await progress('cache')
+ report.ok=true
+}catch(e){
+ report.failedPhase=phase
+ report.error=String(e).slice(0,1800)
+ report.failureUTC=stamp()
+ console.error(phase,report.error)
+ process.exitCode=1
+}finally{
+ if(context)await closeProfile().catch(e=>{report.closeError=String(e);report.ok=false})
+ report.end=stamp()
+ write('report.json',report)
+}

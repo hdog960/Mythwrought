@@ -1,0 +1,85 @@
+{
+  "schema": "mythwrought.prestige-paired-manifest.v1",
+  "subject": {
+    "canonicalId": "r1:tavern:snow:small:001",
+    "sourceVersion": "b8c5ce3276c99413493356438de6e5253a12f94e4fec4a924802919c099f4224",
+    "role": "innkeeper",
+    "placementContractSha256": "7558a933130c88a6097a7576cdd57e162e691bf18ce1a8b3194cc3bad25c4939",
+    "prefabDependenciesSha256": "d534837b69dbd24ce4a571a8c680f7f219dce40959e1e3ec7d455db53adda2b8"
+  },
+  "sealSha256": "1101b8fdad379e6c05fa9c95d0455d31a8d2ce090415aab6cc794e2e267f3a7e",
+  "sites": [
+    {
+      "scope": {
+        "seed": 38612,
+        "generator": "mythwrought-world-ascension-v120",
+        "site": "civ:surface-v1:38612:-4:2",
+        "classification": "village",
+        "biome": "snow",
+        "origin": [
+          -2694,
+          6,
+          1801
+        ],
+        "turns": 0,
+        "baselineSha256": "a9a24ad168e61dbb8a2d835f68b4fd5e39bc2164cce30e43f43e2d61bea3a6b1",
+        "runtimeDependenciesSha256": "47e60d2942087d8b0f9cc21f7e9ce38d45fef6d82629a05a61a7daa012a20466",
+        "placementAuthority": "prestige",
+        "servicePath": "ordinary",
+        "prestigeBeforeSha256": "a9a24ad168e61dbb8a2d835f68b4fd5e39bc2164cce30e43f43e2d61bea3a6b1",
+        "prestigePlanSha256": "d2e36a859e81790d6a636cb68030e19d3d54eb97db51eebd7415ad41e084771d",
+        "placementSha256": "3cc93ef7f8a0ae2fd16d357e35bdf53d84cab493824c90fbfd9ea7572a8408b0",
+        "pavingSha256": "8d0a0e3dbf3e39e4071c0fbf24f7061d2927b8209a7b114322c0ddc73a5c7948"
+      },
+      "artifactPins": {
+        "plan": "d2e36a859e81790d6a636cb68030e19d3d54eb97db51eebd7415ad41e084771d",
+        "nativeCold": "068399b9002ccc4d846688d8645be1083c1d331c677f0d6a05f4b5a20f36d407",
+        "browserWarm": "77a1bd92359b2d25947efc344747263534875949d4abf8e9bfedd39811a1d060",
+        "browserCold": "7fc12a82a36f701f750907997a9e24e1c21ee099f7f997055fbedf42098ce8d5",
+        "stagePair": "feb481a4662d94cf1cc56bdebbefe74f7416ee70cd5471ade72659ba3e992449"
+      },
+      "gameplay": {
+        "protocol": "grounded-worker-v1",
+        "citizenId": "civ:surface-v1:38612:-4:2:frostmug-hearth:innkeeper",
+        "intent": "serve-at-counter",
+        "markerLabel": "Frostmug Hearth"
+      }
+    },
+    {
+      "scope": {
+        "seed": 27193,
+        "generator": "mythwrought-world-ascension-v120",
+        "site": "civ:surface-v1:27193:-8:-5",
+        "classification": "village",
+        "biome": "snow",
+        "origin": [
+          -5865,
+          7,
+          -3428
+        ],
+        "turns": 0,
+        "baselineSha256": "a5e59a8c71e90b441b4a6f2c33032cb21b06fbe8ccf6dc3e4b2eba4343c5f293",
+        "runtimeDependenciesSha256": "47e60d2942087d8b0f9cc21f7e9ce38d45fef6d82629a05a61a7daa012a20466",
+        "placementAuthority": "prestige",
+        "servicePath": "ordinary",
+        "prestigeBeforeSha256": "a5e59a8c71e90b441b4a6f2c33032cb21b06fbe8ccf6dc3e4b2eba4343c5f293",
+        "prestigePlanSha256": "d4e27b90b261f83746819cc17cec7de61e159a89c1b61fc04e5806f76589c253",
+        "placementSha256": "400b9cc12de70436cafe49e585891048839f1339ea98304798281e5235b54f91",
+        "pavingSha256": "3852569535dcbb6c70a9d17bffbf408a489a0c02bf0018272fd3a7de63c5e7ea"
+      },
+      "artifactPins": {
+        "plan": "d4e27b90b261f83746819cc17cec7de61e159a89c1b61fc04e5806f76589c253",
+        "nativeCold": "f2f8ee5bfe59f87639facb6950d896b37e1e7081d0b791889b22b3c59cb33a8a",
+        "browserWarm": "fa7f2f0f7c66be8a526d63815881d695c6fc6e09a9c2803ed33a3cdc358431d2",
+        "browserCold": "b2b88f387a5ec09384466933241dd056a1f09a16541fdb479b174b0fc572b725",
+        "stagePair": "daf6ecb18e8327c7acd4162349e17d2f525e9f544d822a795426ac364b437184"
+      },
+      "gameplay": {
+        "protocol": "grounded-worker-v1",
+        "citizenId": "civ:surface-v1:27193:-8:-5:frostmug-hearth:innkeeper",
+        "intent": "serve-at-counter",
+        "markerLabel": "Frostmug Hearth"
+      }
+    }
+  ]
+}

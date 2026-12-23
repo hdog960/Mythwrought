@@ -1,0 +1,571 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1467945716:3:-1",
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:market-square:desert:large:03",
+    "sourceVersion": "13aaea4fa2acf070720c84cdbad9f95ea3ecc95bbdf93cfc126329a8179875e2",
+    "origin": [
+      2717,
+      11,
+      -347
+    ],
+    "turns": 1
+  },
+  "stageFile": "original-sunbarter-v1276-city-current-stalls-native.stage.json.gz",
+  "stageSha256": "e4abb4dabd7e6bd3245b4599b71c0ee679a027e31a66de47dd3df9c8be5796b3",
+  "stageGzipSha256": "0ed6b0d4a1e503e19d5b8ed977305ba85c03d85cf0068872d4d05b32b67fc90b",
+  "priorFile": "original-sunbarter-v1276-city-current-stalls-native.json",
+  "priorReportSha256": "7dc8a8d0fbe0c64a4507f6749f335873a721096bc055d040b268bf2a77adb40e",
+  "nativeFixtureOnly": true,
+  "stockBrowserRun": false,
+  "elapsedMilliseconds": 12771,
+  "firstStockCompatibility": [
+    {
+      "name": "Western shaded stalls",
+      "allGroundedStances": true,
+      "refusedEdges": [
+        [
+          [
+            8,
+            2,
+            22
+          ],
+          [
+            9,
+            2,
+            21
+          ]
+        ],
+        [
+          [
+            11,
+            2,
+            18
+          ],
+          [
+            12,
+            2,
+            17
+          ]
+        ]
+      ],
+      "completeRoute": false
+    },
+    {
+      "name": "Eastern shaded stalls",
+      "allGroundedStances": true,
+      "refusedEdges": [
+        [
+          [
+            37,
+            2,
+            20
+          ],
+          [
+            38,
+            2,
+            19
+          ]
+        ],
+        [
+          [
+            38,
+            2,
+            19
+          ],
+          [
+            37,
+            2,
+            18
+          ]
+        ],
+        [
+          [
+            34,
+            2,
+            15
+          ],
+          [
+            33,
+            2,
+            14
+          ]
+        ],
+        [
+          [
+            33,
+            2,
+            14
+          ],
+          [
+            32,
+            2,
+            15
+          ]
+        ]
+      ],
+      "completeRoute": false
+    }
+  ],
+  "stalls": [
+    {
+      "appearance": "aw:seed-trader",
+      "visitor": {
+        "name": "Western shaded stalls",
+        "cell": [
+          12,
+          2,
+          19
+        ],
+        "floor": 4
+      },
+      "staff": {
+        "name": "dried produce display",
+        "cell": [
+          6,
+          2,
+          23
+        ]
+      },
+      "station": [
+        12,
+        2,
+        17
+      ],
+      "route": [
+        [
+          15.5,
+          2,
+          6.5
+        ],
+        [
+          15.5,
+          2,
+          7.5
+        ],
+        [
+          15.5,
+          2,
+          8.5
+        ],
+        [
+          16.5,
+          2,
+          9.5
+        ],
+        [
+          17.5,
+          2,
+          9.5
+        ],
+        [
+          18.5,
+          2,
+          9.5
+        ],
+        [
+          19.5,
+          2,
+          10.5
+        ],
+        [
+          20.5,
+          2,
+          11.5
+        ],
+        [
+          21.5,
+          2,
+          11.5
+        ],
+        [
+          21.5,
+          2,
+          12.5
+        ]
+      ],
+      "verifiedMovementTicks": [
+        332,
+        332
+      ],
+      "sourceAnchors": {
+        "counter": [
+          12,
+          2,
+          18
+        ],
+        "stock": [
+          6,
+          2,
+          22
+        ]
+      },
+      "localRoute": [
+        [
+          6,
+          2,
+          23
+        ],
+        [
+          7,
+          2,
+          23
+        ],
+        [
+          8,
+          2,
+          23
+        ],
+        [
+          9,
+          2,
+          22
+        ],
+        [
+          9,
+          2,
+          21
+        ],
+        [
+          9,
+          2,
+          20
+        ],
+        [
+          10,
+          2,
+          19
+        ],
+        [
+          11,
+          2,
+          18
+        ],
+        [
+          11,
+          2,
+          17
+        ],
+        [
+          12,
+          2,
+          17
+        ]
+      ],
+      "fixtures": [
+        {
+          "at": [
+            12,
+            2,
+            18
+          ],
+          "asset": "pack5:086",
+          "orientation": 0,
+          "variant": "ledger-service"
+        },
+        {
+          "at": [
+            6,
+            2,
+            22
+          ],
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": "stepped-market-tray"
+        }
+      ]
+    },
+    {
+      "appearance": "aw:seed-trader",
+      "visitor": {
+        "name": "Eastern shaded stalls",
+        "cell": [
+          32,
+          2,
+          17
+        ],
+        "floor": 4
+      },
+      "staff": {
+        "name": "eastern vendor display",
+        "cell": [
+          37,
+          2,
+          20
+        ]
+      },
+      "station": [
+        32,
+        2,
+        15
+      ],
+      "route": [
+        [
+          18.5,
+          2,
+          37.5
+        ],
+        [
+          18.5,
+          2,
+          36.5
+        ],
+        [
+          18.5,
+          2,
+          35.5
+        ],
+        [
+          18.5,
+          2,
+          34.5
+        ],
+        [
+          19.5,
+          2,
+          33.5
+        ],
+        [
+          20.5,
+          2,
+          32.5
+        ],
+        [
+          21.5,
+          2,
+          31.5
+        ],
+        [
+          22.5,
+          2,
+          31.5
+        ],
+        [
+          23.5,
+          2,
+          31.5
+        ],
+        [
+          23.5,
+          2,
+          32.5
+        ]
+      ],
+      "verifiedMovementTicks": [
+        334,
+        334
+      ],
+      "sourceAnchors": {
+        "counter": [
+          32,
+          2,
+          16
+        ],
+        "stock": [
+          37,
+          2,
+          19
+        ]
+      },
+      "localRoute": [
+        [
+          37,
+          2,
+          20
+        ],
+        [
+          36,
+          2,
+          20
+        ],
+        [
+          35,
+          2,
+          20
+        ],
+        [
+          34,
+          2,
+          20
+        ],
+        [
+          33,
+          2,
+          19
+        ],
+        [
+          32,
+          2,
+          18
+        ],
+        [
+          31,
+          2,
+          17
+        ],
+        [
+          31,
+          2,
+          16
+        ],
+        [
+          31,
+          2,
+          15
+        ],
+        [
+          32,
+          2,
+          15
+        ]
+      ],
+      "fixtures": [
+        {
+          "at": [
+            32,
+            2,
+            16
+          ],
+          "asset": "pack5:086",
+          "orientation": 0,
+          "variant": "ledger-service"
+        },
+        {
+          "at": [
+            37,
+            2,
+            19
+          ],
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": "stepped-market-tray"
+        }
+      ]
+    }
+  ],
+  "currentStockCompatibility": [
+    {
+      "name": "Western shaded stalls",
+      "worldStops": [
+        [
+          2732.5,
+          13,
+          -340.5
+        ],
+        [
+          2732.5,
+          13,
+          -339.5
+        ],
+        [
+          2732.5,
+          13,
+          -338.5
+        ],
+        [
+          2733.5,
+          13,
+          -337.5
+        ],
+        [
+          2734.5,
+          13,
+          -337.5
+        ],
+        [
+          2735.5,
+          13,
+          -337.5
+        ],
+        [
+          2736.5,
+          13,
+          -336.5
+        ],
+        [
+          2737.5,
+          13,
+          -335.5
+        ],
+        [
+          2738.5,
+          13,
+          -335.5
+        ],
+        [
+          2738.5,
+          13,
+          -334.5
+        ]
+      ],
+      "publicCell": [
+        2736,
+        13,
+        -335
+      ]
+    },
+    {
+      "name": "Eastern shaded stalls",
+      "worldStops": [
+        [
+          2735.5,
+          13,
+          -309.5
+        ],
+        [
+          2735.5,
+          13,
+          -310.5
+        ],
+        [
+          2735.5,
+          13,
+          -311.5
+        ],
+        [
+          2735.5,
+          13,
+          -312.5
+        ],
+        [
+          2736.5,
+          13,
+          -313.5
+        ],
+        [
+          2737.5,
+          13,
+          -314.5
+        ],
+        [
+          2738.5,
+          13,
+          -315.5
+        ],
+        [
+          2739.5,
+          13,
+          -315.5
+        ],
+        [
+          2740.5,
+          13,
+          -315.5
+        ],
+        [
+          2740.5,
+          13,
+          -314.5
+        ]
+      ],
+      "publicCell": [
+        2738,
+        13,
+        -315
+      ]
+    }
+  ]
+}

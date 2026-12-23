@@ -1,0 +1,87 @@
+{
+  "engine": "Chromium",
+  "version": "156.0.8078.79",
+  "build": "20261211-veilreach-nearby-rec20-rc1",
+  "seed": -88,
+  "generator": "mythwrought-world-ascension-v45",
+  "market": {
+    "moving": {
+      "worker": {
+        "id": "citizen:cinnabar:-88:-9:10:market-worker",
+        "registrationRevision": 1,
+        "placementRevision": 4,
+        "intent": "walk-to-market-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-1z141wo-1",
+          "position": [
+            -6594.5,
+            13,
+            8091.677991111117
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "glError": 0,
+      "contextLost": false
+    },
+    "saved": {
+      "id": "citizen:cinnabar:-88:-9:10:market-worker",
+      "registrationRevision": 1,
+      "placementRevision": 4,
+      "intent": "walk-to-market-court",
+      "restored": false,
+      "actor": {
+        "id": "mob-1z141wo-1",
+        "position": [
+          -6594.5,
+          13,
+          8091.033562304795
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "savedMovement": {
+      "shift": 0,
+      "waypoint": 2,
+      "wait": 0,
+      "position": [
+        -6594.5,
+        13,
+        8091.033562304795
+      ]
+    },
+    "restored": {
+      "id": "citizen:cinnabar:-88:-9:10:market-worker",
+      "registrationRevision": 1,
+      "placementRevision": 4,
+      "intent": "walk-to-market-court",
+      "restored": true,
+      "actor": {
+        "id": "mob-1z141wo-2",
+        "position": [
+          -6594.5,
+          13,
+          8090.972228971462
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "walkedLandmark": {
+      "id": "cinnabar-market--88--9-10",
+      "kind": "institution",
+      "x": -6584.5,
+      "y": 13,
+      "z": 8083.5,
+      "label": "Cinnabar Split Yard Exchange"
+    },
+    "offlineColdLandmarkExact": true,
+    "offlineWorkdayBytesExact": true
+  },
+  "normalColdOfflineWorld": true,
+  "historicalSaveExact": true,
+  "renderPreset": "economy"
+}

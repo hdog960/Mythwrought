@@ -1,0 +1,105 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "id": "r3:gatehouse:temperate:small:1",
+  "version": "012edd5fbbda042dd59aa2451dccf2f231c4b4327cdebbc3b0880caaace6b4f1",
+  "origin": [
+    12,
+    17,
+    12
+  ],
+  "cells": 5508,
+  "ownerCounts": {
+    "base": 1307,
+    "manual14": 3839,
+    "pack2": 32,
+    "pack3": 330
+  },
+  "originalStaticCache": {
+    "name": "supply cache",
+    "position": [
+      31,
+      2,
+      14
+    ],
+    "assetRef": "pack4:057"
+  },
+  "unresolved": {
+    "name": "future movable gate",
+    "position": [
+      19,
+      2,
+      32
+    ],
+    "assetRef": null,
+    "unresolvedDependency": "Gate actuator and guard staffing are not implemented"
+  },
+  "scope": "Complete original source and exact physical phase in a detached air-world fixture",
+  "measured": {
+    "key": "sky:2,1,0",
+    "stockRefusal": {
+      "name": "RangeError",
+      "message": "Indexed upper terrain exceeds the staging budget"
+    },
+    "compositorSha256": "4b7b4eeeec87d5801e6ac6a5effdc38a3e68a024fe52d11f03a7def7249a2802",
+    "inputs": {
+      "scalar": 269568,
+      "manualOpaque": 427680,
+      "manualIndexed": null,
+      "manualPacked": null,
+      "roofRaw": 573480,
+      "roofPacked": null,
+      "furniture": 0,
+      "water": 0,
+      "manualTransparent": 0
+    },
+    "staging": [
+      {
+        "retainedBytes": 1270728,
+        "outputBytes": 70596,
+        "totalBytes": 1341324
+      },
+      {
+        "retainedBytes": 1270728,
+        "outputBytes": 1060308,
+        "totalBytes": 2331036
+      }
+    ],
+    "measuredIndexCount": 35298,
+    "measuredOutputVertices": 27492,
+    "inheritedStagingBytes": 2097152,
+    "stagingOverage": 233884,
+    "completeProjectedUploadBytes": 1060308,
+    "inheritedPerSectionUploadBytes": 884736,
+    "palette": {
+      "vertexCount": 27492,
+      "elementCount": 35298,
+      "rgbEntries": 49,
+      "materialEntries": 3,
+      "retainedInputBytes": 1270728,
+      "paletteBackingBytes": 5120,
+      "uploadBytes": 731200,
+      "stagingBytes": 2006252,
+      "rebuiltSourceRows": 35298,
+      "exactAllNineFieldBits": true,
+      "stockElementSha256": "755c639ea00d35e873cceeb1369bdc9923416f3df4905bb2d1cbd1f8eaf40843",
+      "refusedExtraFloatOutputAllocated": false,
+      "rowBytes": 24,
+      "packedVertexBytes": 659808,
+      "elementBytes": 70596,
+      "alignedRgbBytes": 784,
+      "materialBytes": 12,
+      "sectionUploadHeadroom": 153536,
+      "sectionStagingHeadroom": 90900,
+      "elapsedMs": 12,
+      "composedMs": 25
+    },
+    "exactFullVertexEquality": {
+      "uniqueRows": 25828,
+      "unchangedIndexCount": 35298,
+      "indexedOutputBytes": 1000404,
+      "inputAndOutputBytes": 2271132,
+      "uploadBytes": 1000404
+    }
+  },
+  "elapsedMs": 407
+}

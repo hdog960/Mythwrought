@@ -1,0 +1,1079 @@
+{
+  "pins": {
+    "release-main": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
+    "forgotten-sands": "3cf82cd153f1aaf330f89ee6aea34026560ed9ab",
+    "frostbound": "9546093f7681f1dafc960318e369d0b9af0b43e2",
+    "enchanted-wilds": "8f21be228ce21c210cc7151956ed72284363fc17",
+    "shattered-peaks": "e6ef54b62b1b41aae1a6f443e22633a295ca3019",
+    "underworld": "64af010997bd71fa48702890944b24b088483fa7"
+  },
+  "worlds": [
+    {
+      "seed": -743,
+      "witnesses": [
+        {
+          "region": "desert",
+          "point": [
+            1688,
+            15,
+            -2209
+          ],
+          "before": 0,
+          "after": 262,
+          "key": "105,-139",
+          "bytes": 97200
+        },
+        {
+          "region": "snow",
+          "point": [
+            -3259,
+            19,
+            1040
+          ],
+          "before": 0,
+          "after": 275,
+          "key": "-204,65",
+          "bytes": 477144
+        },
+        {
+          "region": "enchanted",
+          "point": [
+            -187,
+            7,
+            -584
+          ],
+          "before": 0,
+          "after": 400,
+          "key": "-12,-37",
+          "bytes": 337392
+        },
+        {
+          "region": "mountain",
+          "point": [
+            -405,
+            27,
+            -165
+          ],
+          "before": 0,
+          "after": 505,
+          "key": "sky:-26,-11,0",
+          "bytes": 85968
+        },
+        {
+          "region": "underworld",
+          "point": [
+            -264,
+            -126,
+            -86
+          ],
+          "before": 8,
+          "after": 0,
+          "key": "-17,-6,-8",
+          "bytes": 23976
+        }
+      ],
+      "transitions": [
+        {
+          "region": "desert",
+          "plainsEdge": [
+            283,
+            0
+          ],
+          "unchangedPlainsCells": 100
+        },
+        {
+          "region": "snow",
+          "plainsEdge": [
+            0,
+            227
+          ],
+          "unchangedPlainsCells": 100
+        },
+        {
+          "region": "enchanted",
+          "plainsEdge": [
+            0,
+            -225
+          ],
+          "unchangedPlainsCells": 100
+        },
+        {
+          "region": "mountain",
+          "plainsEdge": [
+            -297,
+            0
+          ],
+          "unchangedPlainsCells": 100
+        }
+      ],
+      "caveSourceCells": 204,
+      "caveStations": 17,
+      "features": {
+        "twinMaw": 118,
+        "frost": 125,
+        "runestoneCircle": 20,
+        "echoingHall": 149,
+        "chamberSourceCells": 204,
+        "duneCells": 14921,
+        "lostTemple": 252,
+        "sandstoneArch": 136,
+        "fallenStoneGiant": 1364,
+        "stoneVault": 243,
+        "dragonspineRidge": 134,
+        "sleepingColossus": 342,
+        "worldscar": 537,
+        "surfaceEntranceCuts": 713,
+        "surfaceEntranceStations": 85
+      },
+      "protectedSourceConflicts": 0,
+      "releaseSaveByteExact": true,
+      "placements": [
+        {
+          "name": "Twin-Maw Sentinel",
+          "point": [
+            1691,
+            9,
+            -2208
+          ],
+          "tile": [
+            13,
+            -18
+          ],
+          "probes": 7
+        },
+        {
+          "name": "Shattered Spire",
+          "point": [
+            -3261,
+            6,
+            1041
+          ],
+          "tile": [
+            -26,
+            8
+          ],
+          "probes": 117
+        },
+        {
+          "name": "Runestone Circle",
+          "point": [
+            -185,
+            6,
+            -587
+          ],
+          "chunk": [
+            -12,
+            -37
+          ]
+        },
+        {
+          "name": "The Echoing Hall",
+          "point": [
+            -402,
+            28,
+            -162
+          ],
+          "tile": [
+            -4,
+            -2
+          ],
+          "probes": 296
+        },
+        {
+          "name": "Lost Temple",
+          "point": [
+            1734,
+            8,
+            1184
+          ],
+          "tile": [
+            13,
+            9
+          ],
+          "probes": 19
+        },
+        {
+          "name": "Sandstone Arch",
+          "point": [
+            1732,
+            10,
+            1059
+          ],
+          "tile": [
+            13,
+            8
+          ],
+          "probes": 8
+        },
+        {
+          "name": "Fallen Stone Giant",
+          "point": [
+            1429,
+            9,
+            859
+          ],
+          "tile": [
+            11,
+            6
+          ],
+          "probes": 76
+        },
+        {
+          "name": "The Vault of Stone",
+          "point": [
+            -391,
+            34,
+            -148
+          ],
+          "tile": [
+            -4,
+            -2
+          ],
+          "probes": 350
+        },
+        {
+          "name": "Dragonspine Ridge",
+          "point": [
+            -672,
+            31,
+            -141
+          ],
+          "tile": [
+            -6,
+            -2
+          ],
+          "probes": 1620
+        },
+        {
+          "name": "The Sleeping Colossus",
+          "point": [
+            878,
+            47,
+            -1124
+          ],
+          "tile": [
+            6,
+            -9
+          ],
+          "probes": 911
+        },
+        {
+          "name": "The Worldscar",
+          "point": [
+            1088,
+            26,
+            -1179
+          ],
+          "tile": [
+            8,
+            -10
+          ],
+          "probes": 4491
+        },
+        {
+          "name": "Natural Underworld entrance",
+          "point": [
+            120,
+            5,
+            45
+          ],
+          "region": [
+            0,
+            0
+          ],
+          "biome": "plains",
+          "probes": 19
+        },
+        {
+          "name": "Cross-region gallery",
+          "point": [
+            -256,
+            -126,
+            -84
+          ],
+          "cells": 866
+        }
+      ],
+      "regionalWalks": [
+        {
+          "name": "Twin-Maw Sentinel first passage",
+          "stations": 13,
+          "forwardFrames": 171,
+          "reverseFrames": 188
+        },
+        {
+          "name": "Twin-Maw Sentinel second passage",
+          "stations": 13,
+          "forwardFrames": 171,
+          "reverseFrames": 190
+        },
+        {
+          "name": "Shattered Spire",
+          "stations": 15,
+          "forwardFrames": 256,
+          "reverseFrames": 199
+        },
+        {
+          "name": "Runestone Circle",
+          "stations": 7,
+          "forwardFrames": 87,
+          "reverseFrames": 87
+        },
+        {
+          "name": "The Echoing Hall",
+          "stations": 13,
+          "forwardFrames": 191,
+          "reverseFrames": 171
+        },
+        {
+          "name": "Lost Temple",
+          "stations": 17,
+          "forwardFrames": 303,
+          "reverseFrames": 228
+        },
+        {
+          "name": "Sandstone Arch",
+          "stations": 17,
+          "forwardFrames": 247,
+          "reverseFrames": 228
+        },
+        {
+          "name": "Fallen Stone Giant",
+          "stations": 25,
+          "forwardFrames": 397,
+          "reverseFrames": 398
+        },
+        {
+          "name": "The Vault of Stone",
+          "stations": 17,
+          "forwardFrames": 246,
+          "reverseFrames": 245
+        },
+        {
+          "name": "Dragonspine Ridge",
+          "stations": 21,
+          "forwardFrames": 284,
+          "reverseFrames": 303
+        },
+        {
+          "name": "The Sleeping Colossus",
+          "stations": 23,
+          "forwardFrames": 312,
+          "reverseFrames": 312
+        },
+        {
+          "name": "The Worldscar",
+          "stations": 25,
+          "forwardFrames": 473,
+          "reverseFrames": 492
+        },
+        {
+          "name": "Natural Underworld entrance",
+          "stations": 85,
+          "forwardFrames": 1363,
+          "reverseFrames": 1938
+        }
+      ],
+      "candidateProfileReplay": {
+        "editCount": 5,
+        "savedSha256": "6a9be8f61e70adb81a1e012783a232e4ec8d33db132c34234ae2185d3df10a0a",
+        "baseUnchanged": true
+      },
+      "originalGame": [],
+      "stockMenuRehearsal": {
+        "originalSeed": 179,
+        "newSeed": -743,
+        "usedStockNewWorld": true,
+        "coldReopened": true,
+        "historicalSha256": "a7baaae3faaa8d656cfb5e2d60a892eefe8d1815e423e1086d9f76a0b3262680",
+        "releaseSaveSha256": "f5a493e006e9832b803c6aaf0e5f6fd0fed882eb805765c3a0170b8daf1fc2bd",
+        "proofReceiptSha256": "10cf091993fabe51f45370c074a4b88c50e4fefe30cc735c5416a29925ac6e1a"
+      },
+      "candidateInstallation": {
+        "prior": {
+          "revision": "20261129-veilreach-corrective-v2",
+          "assets": 371
+        },
+        "candidate": {
+          "revision": "20261129-veilreach-corrective-v2-wa-loopback-29f6adfca3",
+          "assets": 866
+        },
+        "addedAssets": 495,
+        "addedPathsSha256": "008bd203794f3776bfdca1b0dcf9d9056c6c9f4a11909eb41cdc3bbe6176694c",
+        "manifest": {
+          "display": "standalone",
+          "scope": "./",
+          "workerScope": "/"
+        },
+        "priorCacheRetained": true,
+        "originSevered": true,
+        "gameplay": {
+          "observed": [
+            {
+              "name": "Twin-Maw Sentinel",
+              "point": [
+                1686,
+                11,
+                -2209
+              ],
+              "camera": [
+                1688,
+                11,
+                -2212
+              ],
+              "id": 261,
+              "replace": false,
+              "settledId": 0,
+              "batches": 1,
+              "editOwners": [
+                "105,-139",
+                "105,-138"
+              ],
+              "owners": 25,
+              "upperOwners": 0,
+              "error": 0
+            },
+            {
+              "name": "Shattered Spire",
+              "point": [
+                -3261,
+                7,
+                1039
+              ],
+              "camera": [
+                -3262,
+                7,
+                1037
+              ],
+              "id": 276,
+              "replace": false,
+              "settledId": 0,
+              "batches": 2,
+              "editOwners": [
+                "-204,64",
+                "-204,65"
+              ],
+              "owners": 25,
+              "upperOwners": 0,
+              "error": 0
+            },
+            {
+              "name": "Runestone Circle",
+              "point": [
+                -187,
+                7,
+                -584
+              ],
+              "camera": [
+                -190,
+                7,
+                -586
+              ],
+              "id": 400,
+              "replace": false,
+              "settledId": 0,
+              "batches": 3,
+              "editOwners": [
+                "-12,-37"
+              ],
+              "owners": 25,
+              "upperOwners": 0,
+              "error": 0
+            },
+            {
+              "name": "The Sleeping Colossus",
+              "point": [
+                879,
+                50,
+                -1116
+              ],
+              "camera": [
+                882,
+                51,
+                -1117
+              ],
+              "id": 504,
+              "replace": true,
+              "settledId": 3,
+              "batches": 5,
+              "editOwners": [
+                "sky:54,-70,1",
+                "sky:55,-70,1"
+              ],
+              "owners": 25,
+              "upperOwners": 8,
+              "error": 0
+            },
+            {
+              "name": "Cross-region gallery",
+              "point": [
+                -264,
+                -126,
+                -85
+              ],
+              "camera": [
+                -263,
+                -126,
+                -85
+              ],
+              "aim": [
+                -264,
+                -127,
+                -85
+              ],
+              "id": 0,
+              "placeOnly": true,
+              "settledId": 3,
+              "batches": 6,
+              "editOwners": [
+                "-17,-6,-8"
+              ],
+              "owners": 25,
+              "upperOwners": 0,
+              "error": 0
+            }
+          ],
+          "editCount": 5,
+          "coldReopened": true,
+          "historicalSwitchRoundTrip": true,
+          "saveSha256": "db480c39b83091d300fd20ecdc81c7d98bfe5ee9e95e33fda8a53d27e7837f48"
+        },
+        "admission": {
+          "originalSeed": 179,
+          "newSeed": -743,
+          "usedStockNewWorld": true,
+          "coldReopened": true,
+          "historicalSha256": "a7baaae3faaa8d656cfb5e2d60a892eefe8d1815e423e1086d9f76a0b3262680",
+          "releaseSaveSha256": "f5a493e006e9832b803c6aaf0e5f6fd0fed882eb805765c3a0170b8daf1fc2bd",
+          "proofReceiptSha256": "10cf091993fabe51f45370c074a4b88c50e4fefe30cc735c5416a29925ac6e1a"
+        },
+        "blockedOriginRequests": [
+          "/sw-m5.js"
+        ]
+      }
+    },
+    {
+      "seed": 10301,
+      "witnesses": [
+        {
+          "region": "desert",
+          "point": [
+            1605,
+            14,
+            1372
+          ],
+          "before": 0,
+          "after": 262,
+          "key": "100,85",
+          "bytes": 168264
+        },
+        {
+          "region": "snow",
+          "point": [
+            -2714,
+            20,
+            1379
+          ],
+          "before": 0,
+          "after": 275,
+          "key": "sky:-170,86,0",
+          "bytes": 3888
+        },
+        {
+          "region": "enchanted",
+          "point": [
+            -199,
+            10,
+            -585
+          ],
+          "before": 0,
+          "after": 400,
+          "key": "-13,-37",
+          "bytes": 249264
+        },
+        {
+          "region": "mountain",
+          "point": [
+            -394,
+            68,
+            -57
+          ],
+          "before": 0,
+          "after": 504,
+          "key": "sky:-25,-4,3",
+          "bytes": 68256
+        },
+        {
+          "region": "underworld",
+          "point": [
+            -264,
+            -124,
+            -108
+          ],
+          "before": 8,
+          "after": 0,
+          "key": "-17,-7,-8",
+          "bytes": 23976
+        }
+      ],
+      "transitions": [
+        {
+          "region": "desert",
+          "plainsEdge": [
+            236,
+            0
+          ],
+          "unchangedPlainsCells": 100
+        },
+        {
+          "region": "snow",
+          "plainsEdge": [
+            0,
+            277
+          ],
+          "unchangedPlainsCells": 100
+        },
+        {
+          "region": "enchanted",
+          "plainsEdge": [
+            0,
+            -304
+          ],
+          "unchangedPlainsCells": 100
+        },
+        {
+          "region": "mountain",
+          "plainsEdge": [
+            -229,
+            0
+          ],
+          "unchangedPlainsCells": 100
+        }
+      ],
+      "caveSourceCells": 204,
+      "caveStations": 17,
+      "features": {
+        "twinMaw": 123,
+        "frost": 506,
+        "runestoneCircle": 20,
+        "echoingHall": 153,
+        "chamberSourceCells": 204,
+        "duneCells": 16202,
+        "lostTemple": 244,
+        "obsidianCrown": 47,
+        "sandstoneArch": 140,
+        "fallenStoneGiant": 1364,
+        "crystalSanctuary": 56,
+        "sleepingColossus": 345,
+        "surfaceEntranceCuts": 540,
+        "surfaceEntranceStations": 64
+      },
+      "protectedSourceConflicts": 0,
+      "releaseSaveByteExact": true,
+      "placements": [
+        {
+          "name": "Twin-Maw Sentinel",
+          "point": [
+            1608,
+            8,
+            1373
+          ],
+          "tile": [
+            12,
+            10
+          ],
+          "probes": 10
+        },
+        {
+          "name": "Hollow Glacier",
+          "point": [
+            -2714,
+            8,
+            1379
+          ],
+          "tile": [
+            -22,
+            10
+          ],
+          "probes": 185
+        },
+        {
+          "name": "Runestone Circle",
+          "point": [
+            -201,
+            9,
+            -582
+          ],
+          "chunk": [
+            -13,
+            -37
+          ]
+        },
+        {
+          "name": "The Echoing Hall",
+          "point": [
+            -391,
+            61,
+            -54
+          ],
+          "tile": [
+            -4,
+            -1
+          ],
+          "probes": 424
+        },
+        {
+          "name": "Lost Temple",
+          "point": [
+            1559,
+            8,
+            1336
+          ],
+          "tile": [
+            12,
+            10
+          ],
+          "probes": 33
+        },
+        {
+          "name": "The Obsidian Crown",
+          "point": [
+            -538,
+            27,
+            -156
+          ],
+          "tile": [
+            -5,
+            -2
+          ],
+          "probes": 3446
+        },
+        {
+          "name": "Sandstone Arch",
+          "point": [
+            1484,
+            8,
+            1643
+          ],
+          "tile": [
+            11,
+            12
+          ],
+          "probes": 1
+        },
+        {
+          "name": "Fallen Stone Giant",
+          "point": [
+            2501,
+            8,
+            1883
+          ],
+          "tile": [
+            19,
+            14
+          ],
+          "probes": 17
+        },
+        {
+          "name": "The Crystal Sanctuary",
+          "point": [
+            -392,
+            53,
+            -21
+          ],
+          "tile": [
+            -4,
+            -1
+          ],
+          "probes": 1018
+        },
+        {
+          "name": "The Sleeping Colossus",
+          "point": [
+            624,
+            31,
+            666
+          ],
+          "tile": [
+            4,
+            5
+          ],
+          "probes": 1138
+        },
+        {
+          "name": "Natural Underworld entrance",
+          "point": [
+            123,
+            5,
+            209
+          ],
+          "region": [
+            0,
+            0
+          ],
+          "biome": "snow",
+          "probes": 8
+        },
+        {
+          "name": "Cross-region gallery",
+          "point": [
+            -256,
+            -124,
+            -106
+          ],
+          "cells": 693
+        }
+      ],
+      "regionalWalks": [
+        {
+          "name": "Twin-Maw Sentinel first passage",
+          "stations": 13,
+          "forwardFrames": 171,
+          "reverseFrames": 171
+        },
+        {
+          "name": "Twin-Maw Sentinel second passage",
+          "stations": 13,
+          "forwardFrames": 188,
+          "reverseFrames": 171
+        },
+        {
+          "name": "Hollow Glacier",
+          "stations": 21,
+          "forwardFrames": 304,
+          "reverseFrames": 321
+        },
+        {
+          "name": "Runestone Circle",
+          "stations": 8,
+          "forwardFrames": 101,
+          "reverseFrames": 101
+        },
+        {
+          "name": "The Echoing Hall",
+          "stations": 13,
+          "forwardFrames": 247,
+          "reverseFrames": 171
+        },
+        {
+          "name": "Lost Temple",
+          "stations": 17,
+          "forwardFrames": 303,
+          "reverseFrames": 228
+        },
+        {
+          "name": "The Obsidian Crown",
+          "stations": 15,
+          "forwardFrames": 199,
+          "reverseFrames": 219
+        },
+        {
+          "name": "Sandstone Arch",
+          "stations": 17,
+          "forwardFrames": 228,
+          "reverseFrames": 246
+        },
+        {
+          "name": "Fallen Stone Giant",
+          "stations": 25,
+          "forwardFrames": 360,
+          "reverseFrames": 378
+        },
+        {
+          "name": "The Crystal Sanctuary",
+          "stations": 17,
+          "forwardFrames": 322,
+          "reverseFrames": 228
+        },
+        {
+          "name": "The Sleeping Colossus",
+          "stations": 23,
+          "forwardFrames": 331,
+          "reverseFrames": 312
+        },
+        {
+          "name": "Natural Underworld entrance",
+          "stations": 64,
+          "forwardFrames": 980,
+          "reverseFrames": 1495
+        }
+      ],
+      "candidateProfileReplay": {
+        "editCount": 5,
+        "savedSha256": "282b9dde8f494b756e685f418f006466cf029a1315520248a855ae1c1ff64fde",
+        "baseUnchanged": true
+      },
+      "originalGame": [],
+      "stockMenuRehearsal": {
+        "originalSeed": 179,
+        "newSeed": 10301,
+        "usedStockNewWorld": true,
+        "coldReopened": true,
+        "historicalSha256": "a7baaae3faaa8d656cfb5e2d60a892eefe8d1815e423e1086d9f76a0b3262680",
+        "releaseSaveSha256": "32002179643c71c8d672c33befed586d289ac7f7d3ca04134abc685e40c6588b",
+        "proofReceiptSha256": "c0ea8352e75337cfc7efee535b6d6e835c8a059a7bfc2c86dcfc90075a980c7b"
+      },
+      "candidateInstallation": {
+        "prior": {
+          "revision": "20261129-veilreach-corrective-v2",
+          "assets": 371
+        },
+        "candidate": {
+          "revision": "20261129-veilreach-corrective-v2-wa-loopback-7d6eda93b3",
+          "assets": 866
+        },
+        "addedAssets": 495,
+        "addedPathsSha256": "008bd203794f3776bfdca1b0dcf9d9056c6c9f4a11909eb41cdc3bbe6176694c",
+        "manifest": {
+          "display": "standalone",
+          "scope": "./",
+          "workerScope": "/"
+        },
+        "priorCacheRetained": true,
+        "originSevered": true,
+        "gameplay": {
+          "observed": [
+            {
+              "name": "Twin-Maw Sentinel",
+              "point": [
+                1603,
+                9,
+                1372
+              ],
+              "camera": [
+                1605,
+                9,
+                1369
+              ],
+              "id": 261,
+              "replace": false,
+              "settledId": 0,
+              "batches": 1,
+              "editOwners": [
+                "100,85"
+              ],
+              "owners": 25,
+              "upperOwners": 0,
+              "error": 0
+            },
+            {
+              "name": "Hollow Glacier",
+              "point": [
+                -2711,
+                13,
+                1374
+              ],
+              "camera": [
+                -2714,
+                9,
+                1379
+              ],
+              "id": 276,
+              "replace": false,
+              "settledId": 0,
+              "batches": 2,
+              "editOwners": [
+                "-170,85"
+              ],
+              "owners": 25,
+              "upperOwners": 0,
+              "error": 0
+            },
+            {
+              "name": "Runestone Circle",
+              "point": [
+                -199,
+                10,
+                -585
+              ],
+              "camera": [
+                -195,
+                10,
+                -583
+              ],
+              "id": 400,
+              "replace": false,
+              "settledId": 0,
+              "batches": 3,
+              "editOwners": [
+                "-13,-37"
+              ],
+              "owners": 25,
+              "upperOwners": 0,
+              "error": 0
+            },
+            {
+              "name": "The Sleeping Colossus",
+              "point": [
+                632,
+                31,
+                668
+              ],
+              "camera": [
+                631,
+                29,
+                670
+              ],
+              "id": 505,
+              "replace": true,
+              "settledId": 3,
+              "batches": 5,
+              "editOwners": [
+                "sky:39,41,0"
+              ],
+              "owners": 25,
+              "upperOwners": 8,
+              "error": 0
+            },
+            {
+              "name": "Cross-region gallery",
+              "point": [
+                -264,
+                -124,
+                -107
+              ],
+              "camera": [
+                -263,
+                -124,
+                -107
+              ],
+              "aim": [
+                -264,
+                -125,
+                -107
+              ],
+              "id": 0,
+              "placeOnly": true,
+              "settledId": 3,
+              "batches": 6,
+              "editOwners": [
+                "-17,-7,-8"
+              ],
+              "owners": 25,
+              "upperOwners": 0,
+              "error": 0
+            }
+          ],
+          "editCount": 5,
+          "coldReopened": true,
+          "historicalSwitchRoundTrip": true,
+          "saveSha256": "10e28c2e5ce43c4dc5fbe0ce60d13ec01003ae05d3e4dcf537a3313799e9a30d"
+        },
+        "admission": {
+          "originalSeed": 179,
+          "newSeed": 10301,
+          "usedStockNewWorld": true,
+          "coldReopened": true,
+          "historicalSha256": "a7baaae3faaa8d656cfb5e2d60a892eefe8d1815e423e1086d9f76a0b3262680",
+          "releaseSaveSha256": "32002179643c71c8d672c33befed586d289ac7f7d3ca04134abc685e40c6588b",
+          "proofReceiptSha256": "c0ea8352e75337cfc7efee535b6d6e835c8a059a7bfc2c86dcfc90075a980c7b"
+        },
+        "blockedOriginRequests": [
+          "/sw-m5.js",
+          "/sw-m5.js",
+          "/sw-m5.js"
+        ]
+      }
+    }
+  ]
+}

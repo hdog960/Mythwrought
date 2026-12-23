@@ -1,0 +1,235 @@
+{
+  "ok": true,
+  "state": "detached-ordinary-theater",
+  "metrics": {
+    "poses": 7133,
+    "columns": 4065,
+    "bearingRequests": 8142,
+    "supported": 0,
+    "scored": 0,
+    "checks": 1,
+    "waterColumns": 4455,
+    "refusals": {
+      "plot-reserved": 4800,
+      "foundation-depth": 2321,
+      "protected-outlet": 11
+    },
+    "staticClaims": {
+      "district-tree": 155,
+      "landmark": 158
+    },
+    "hardFootprintPreflight": {
+      "noRoom": false,
+      "turns": 1,
+      "poses": 9409,
+      "ms": 22
+    },
+    "snowTheaterTrees": {
+      "sourceProofs": 53,
+      "denied": 2
+    },
+    "footprintSpace": {
+      "afterStatic": {
+        "0": 3605,
+        "1": 3648,
+        "2": 3605,
+        "3": 3648
+      },
+      "deniedColumns": {
+        "noBearing": 2,
+        "water": 0,
+        "ownerOrBuffer": 0
+      },
+      "deniedColumnSamples": [
+        {
+          "at": [
+            -1135,
+            4978
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            -1144,
+            4954
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        }
+      ],
+      "afterObservedColumns": {
+        "0": 3527,
+        "1": 3509,
+        "2": 3527,
+        "3": 3509
+      }
+    },
+    "maskRefusals": 4798,
+    "reservationReads": 4065,
+    "repairedBearingColumns": [
+      {
+        "at": [
+          -1181,
+          4955
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          -1182,
+          4955
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          -1181,
+          4954
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          -1183,
+          4955
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          -1182,
+          4954
+        ],
+        "fills": 5
+      }
+    ],
+    "roadOutletRefusals": {}
+  },
+  "selectedContract": {
+    "basis": "single-trade-constructor",
+    "turnBasisSha256": "0a42ff6eead1497f78521adb61dcb03ca6f97b58f37c49e9e6c0b0e8b441c464",
+    "placementContractSha256": "359af2663288103e4787e236b9e13538959f5c621d624e2d599e3e42d1588d68",
+    "turns": 0
+  },
+  "pose": {
+    "origin": [
+      -1188,
+      12,
+      4962
+    ],
+    "turns": 0
+  },
+  "foundationCells": 2935,
+  "contacts": 1155,
+  "approaches": [
+    [
+      [
+        -1172,
+        13,
+        4961
+      ],
+      [
+        -1172,
+        12,
+        4960
+      ],
+      [
+        -1172,
+        11,
+        4959
+      ],
+      [
+        -1172,
+        11,
+        4958
+      ],
+      [
+        -1172,
+        11,
+        4957
+      ]
+    ]
+  ],
+  "route": [
+    [
+      -1172,
+      11,
+      4954
+    ],
+    [
+      -1172,
+      11,
+      4955
+    ],
+    [
+      -1172,
+      11,
+      4956
+    ],
+    [
+      -1172,
+      11,
+      4957
+    ]
+  ],
+  "entrances": [
+    {
+      "door": {
+        "index": 0,
+        "at": [
+          -1172,
+          14,
+          4962
+        ],
+        "facing": "north"
+      },
+      "forward": true,
+      "reverse": true
+    }
+  ],
+  "pendingTheater": {
+    "canonicalId": "r2:theater:snow:medium:01",
+    "sourceVersion": "b28c0a060899950b33b3730aebff6313031ce8b5628a163c7790a42c7daf96f2",
+    "placementContractSha256": "359af2663288103e4787e236b9e13538959f5c621d624e2d599e3e42d1588d68",
+    "turnBasisSha256": "0a42ff6eead1497f78521adb61dcb03ca6f97b58f37c49e9e6c0b0e8b441c464",
+    "biome": "snow",
+    "size": "medium",
+    "sourceBlob": "9797e29905072171b5408f8a80940e4c98a4c99d",
+    "targets": 5
+  },
+  "theaterSetupMs": 687,
+  "ordinarySha256": "691ba44138b65fc693dd66d48f46a3b25195e708fefaf6c92999d4315f52a12a",
+  "inputSha256": "3e57c46311dab3bc3b9f92a04400f977f9d5b173c07034638597ae57075053b8",
+  "beforeSha256": "769e557ebeb81cc5e8a4be4a9241be2d69459a1da4d7e8b9a1596bcd82fb61dd",
+  "source": {
+    "canonicalId": "r2:theater:snow:medium:01",
+    "sourceVersion": "b28c0a060899950b33b3730aebff6313031ce8b5628a163c7790a42c7daf96f2",
+    "placementContractSha256": "359af2663288103e4787e236b9e13538959f5c621d624e2d599e3e42d1588d68",
+    "turnContracts": [
+      {
+        "turns": 0,
+        "placementContractSha256": "359af2663288103e4787e236b9e13538959f5c621d624e2d599e3e42d1588d68"
+      },
+      {
+        "turns": 1,
+        "placementContractSha256": "3cc1bb97126ab827eda2d50e84ce6b5da0dff0b9b45e4dc01520d560cbeafebc"
+      },
+      {
+        "turns": 2,
+        "placementContractSha256": "c63e551db976e595045727cb6185b918b20f9a2187e3f113336ae766fcad5fc3"
+      },
+      {
+        "turns": 3,
+        "placementContractSha256": "8195d37938f755c9aaf61ce846789cbda08054db3a5779e86b927cb535721e5e"
+      }
+    ]
+  },
+  "siteSha256": "4bcf9186d36aee59fc0f8dc0d48f890f902ea68e1c60e535782296f78e302bfd",
+  "sourceUnchanged": true,
+  "milliseconds": 26275,
+  "authority": "detached-only",
+  "admitted": false
+}

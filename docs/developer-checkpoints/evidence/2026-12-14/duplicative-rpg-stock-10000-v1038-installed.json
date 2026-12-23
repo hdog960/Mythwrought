@@ -1,0 +1,31 @@
+{
+  "scope": "Installed stock Alpha with generated historical workloads on Linux Chromium",
+  "release": "20261214-duplicative-rpg-archive-restore-rc1",
+  "seed": 1775983142,
+  "cases": [
+    {
+      "count": 10000,
+      "stage": "all historical lives completed playback in the stock installation",
+      "errors": [],
+      "archive": {
+        "revision": 3,
+        "bytes": 21932500,
+        "events": 670000
+      },
+      "offlineBootMilliseconds": 28355.176978000003,
+      "replay": {
+        "frames": 388,
+        "wallMilliseconds": 69363.79999999999,
+        "canonicalMilliseconds": 1410,
+        "p95FrameMilliseconds": 200,
+        "maxFrameMilliseconds": 23082.300000000003,
+        "playingMilliseconds": 46281.49999999999,
+        "playingP95FrameMilliseconds": 183.40000000000146,
+        "backlogFrames": 342,
+        "peakVisibleActors": 8,
+        "peakSampledJsHeap": 193443188,
+        "materializedColumns": 106
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Gatehouse exact geometry WebGL2 witness
+
+The browser decoded the signed v1280 stock shaders and atlas, then tested the original Gatehouse in a separate WebGL2 context. The source was `r3:gatehouse:temperate:small:1`, version `012edd5fbbda042dd59aa2451dccf2f231c4b4327cdebbc3b0880caaace6b4f1`, north origin `[12,17,12]`, section `sky:2,1,0`. The input fixture SHA-256 was `96f1688deece01914a7f3a8b1656920540b3682277898d1084cf1d1d4faa2a9a`. It used recovered compositor commit `cc549d316a2b6be0672bc09ee8a73001a1931b52` with the measured pinned v1280 manifest.
+
+Roof, facade, distance fog, alternate ambient and economy all recorded byte-identical RGBA, zero silhouette differences and zero maximum RGB error. The alternate GPU upload used 731,200 bytes and staged 2,006,252 bytes, within the existing 884,736 and 2,097,152 limits. The 35,298 ordered source rows reconstructed exactly. WebGL bindings restored correctly and the browser recorded no page errors. The optics driver omitted an exact elapsed measurement. [Exact capture](business-v1280-gatehouse-webgl-optics.json) · [Native reproduction](business-v1280-gatehouse-exact-native.json)
+
+This witness isolates the exact drawing program and upload using stock inputs. The scoped page blocked service workers. Whole-stock physical and nearby ownership, construction replacement, natural placement, cold offline recovery, catalog admission and physical iPhone remain open.

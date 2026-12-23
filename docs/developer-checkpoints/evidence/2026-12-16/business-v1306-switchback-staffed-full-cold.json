@@ -1,0 +1,1006 @@
+{
+  "candidate": "20261216-switchback-wool-receiving-rc3",
+  "origin": "http://127.0.0.1:4526/",
+  "manifestPin": "5059b55940a518d00926e6d8891813d5e2d4ba4019fbb4b921453a18c491bf4b",
+  "workerPin": "512a5080592c5f218eea8b2c6e792f84408ce1c0907999e1d9938c91cd04a979",
+  "evidencePin": "a4efcb5c0ebd695aa35b95e5a83f36c82f4ee592efc1036504c97dde00f0b0b9",
+  "scope": {
+    "site": "civ:surface-v1:1518278573:0:-4",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:market-square:mountain:medium:01",
+    "sourceVersion": "e0cab7bbb2e597132777d6a1ff1d398503c0331f5156247aeab0d6c8a996b8e5",
+    "origin": [
+      178,
+      11,
+      -2853
+    ],
+    "turns": 0
+  },
+  "receipts": [
+    "2bddfaf1eeeb7d66a4b9e1fe47b3252f3b0b61491172c54e182a1dea440c3430",
+    "39a0d464b53c2a46f730ed7f9aded49d0373756baba2dbed43121cee7d4dd33f"
+  ],
+  "workers": [
+    {
+      "id": "civ:surface-v1:1518278573:0:-4:switchback-cliff-ore-counter:market-vendor",
+      "stall": "cliff-ore",
+      "item": "Cliff Ore",
+      "label": "Cliff Ore Counter",
+      "itemId": "artifice:material:cliff-ore",
+      "merchantId": "r2:market-square:mountain:medium:01/stall/cliff-ore",
+      "registryKey": "[\"world:1518278573:civ:surface-v1:1518278573:0:-4\",\"mythwrought-world-ascension-v120\",\"civ-mountain-village-market-vendor\"]",
+      "scheduleKey": "mythwrought-civ-civ:surface-v1:1518278573:0:-4:switchback-cliff-ore-counter-workday-v1:1518278573",
+      "retail": [
+        182.5,
+        13,
+        -2845.5
+      ],
+      "station": [
+        182.5,
+        13,
+        -2844.5
+      ],
+      "home": [
+        184.5,
+        13,
+        -2844.5
+      ],
+      "intent": "staff-cliff-ore-counter",
+      "landmark": "civ_0_-4_switchback-cliff-ore-counter"
+    },
+    {
+      "id": "civ:surface-v1:1518278573:0:-4:switchback-cliff-wool-counter:market-vendor",
+      "stall": "cliff-wool",
+      "item": "Cliff Wool",
+      "label": "Cliff Wool Counter",
+      "itemId": "artifice:material:cliff-wool",
+      "merchantId": "r2:market-square:mountain:medium:01/stall/cliff-wool",
+      "registryKey": "[\"world:1518278573:civ:surface-v1:1518278573:0:-4\",\"mythwrought-world-ascension-v120\",\"civ-mountain-switchback-cliff-wool-vendor\"]",
+      "scheduleKey": "mythwrought-civ-civ:surface-v1:1518278573:0:-4:switchback-cliff-wool-counter-workday-v1:1518278573",
+      "retail": [
+        208.5,
+        13,
+        -2845.5
+      ],
+      "station": [
+        208.5,
+        13,
+        -2844.5
+      ],
+      "home": [
+        210.5,
+        13,
+        -2844.5
+      ],
+      "intent": "staff-cliff-wool-counter",
+      "landmark": "civ_0_-4_switchback-cliff-wool-counter"
+    }
+  ],
+  "priorRelease": "20261215-switchback-cliff-ore-rc1",
+  "cacheUrls": 1512,
+  "workerKeyset": "3d18cde085c609aa4d61d5ab438977e418ce6910ace359e65ae9e1fbe9b5be19",
+  "originalSale": {
+    "revision": 6,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "civ:commerce:action",
+      "sourceRevision": "0",
+      "attemptId": "bd162338-f522-4851-b7ba-6e2dce0173b5:action",
+      "expectedRevision": 5,
+      "evidence": "{\"scope\":{\"worldId\":\"world:1518278573:civ:surface-v1:1518278573:0:-4\",\"profileId\":\"mythwrought-world-ascension-v120\",\"generation\":\"combined-civ-placement-v1\",\"actorId\":\"civ-builder\"},\"attemptId\":\"bd162338-f522-4851-b7ba-6e2dce0173b5:action\",\"itemId\":\"artifice:material:cliff-ore\",\"merchantId\":\"r2:market-square:mountain:medium:01/stall/cliff-ore\",\"side\":\"buy\",\"quantity\":1,\"expectedAggregateRevision\":5,\"expectedStockRevision\":1,\"expectedCatalogRevision\":\"civ:switchback-cliff-ore:wares-v1\",\"expectedValuationRevision\":\"adventure:ad5:switchback-cliff-ore-v1\",\"expectedStockPolicyRevision\":\"adventure:ad6:switchback-cliff-ore-workday-v1\",\"expectedCurrencyRef\":\"adventure:coin\",\"expectedTotalUnits\":120}"
+    },
+    "claim": "bd162338-f522-4851-b7ba-6e2dce0173b5:action",
+    "outcome": "{\"kind\":\"adventure-trade\",\"pendingRevision\":\"bd162338-f522-4851-b7ba-6e2dce0173b5\",\"quoteId\":\"bd162338-f522-4851-b7ba-6e2dce0173b5\",\"merchantId\":\"r2:market-square:mountain:medium:01/stall/cliff-ore\",\"itemId\":\"artifice:material:cliff-ore\",\"side\":\"buy\",\"quantity\":1,\"currencyRef\":\"adventure:coin\",\"totalUnits\":120}"
+  },
+  "routes": [
+    {
+      "stall": "cliff-wool",
+      "points": [
+        [
+          182.5,
+          13,
+          -2847.5
+        ],
+        [
+          183.5,
+          13,
+          -2847.5
+        ],
+        [
+          184.5,
+          13,
+          -2847.5
+        ],
+        [
+          185.5,
+          13,
+          -2847.5
+        ],
+        [
+          186.5,
+          13,
+          -2847.5
+        ],
+        [
+          187.5,
+          13,
+          -2847.5
+        ],
+        [
+          188.5,
+          13,
+          -2847.5
+        ],
+        [
+          189.5,
+          13,
+          -2847.5
+        ],
+        [
+          190.5,
+          13,
+          -2847.5
+        ],
+        [
+          191.5,
+          13,
+          -2847.5
+        ],
+        [
+          192.5,
+          13,
+          -2847.5
+        ],
+        [
+          193.5,
+          13,
+          -2847.5
+        ],
+        [
+          194.5,
+          13,
+          -2847.5
+        ],
+        [
+          195.5,
+          13,
+          -2847.5
+        ],
+        [
+          196.5,
+          13,
+          -2847.5
+        ],
+        [
+          197.5,
+          13,
+          -2847.5
+        ],
+        [
+          198.5,
+          13,
+          -2847.5
+        ],
+        [
+          199.5,
+          13,
+          -2847.5
+        ],
+        [
+          200.5,
+          13,
+          -2847.5
+        ],
+        [
+          201.5,
+          13,
+          -2847.5
+        ],
+        [
+          202.5,
+          13,
+          -2847.5
+        ],
+        [
+          203.5,
+          13,
+          -2847.5
+        ],
+        [
+          204.5,
+          13,
+          -2847.5
+        ],
+        [
+          205.5,
+          13,
+          -2847.5
+        ],
+        [
+          206.5,
+          13,
+          -2847.5
+        ],
+        [
+          207.5,
+          13,
+          -2847.5
+        ],
+        [
+          208.5,
+          13,
+          -2847.5
+        ],
+        [
+          208.5,
+          13,
+          -2846.5
+        ],
+        [
+          208.5,
+          13,
+          -2845.5
+        ]
+      ]
+    }
+  ],
+  "guardrails": {
+    "tradeActionMs": 8000,
+    "restoredWorkerMs": 120000
+  },
+  "stage": "full original cold road approach and staffed Wool venue verified on the unchanged paid owner",
+  "errors": [],
+  "installed": false,
+  "ordinaryTownQualified": false,
+  "elapsedMilliseconds": 156716,
+  "upgradeController": {
+    "release": "20261216-switchback-wool-receiving-rc3",
+    "url": "http://127.0.0.1:4526/sw-m5.js",
+    "candidateCache": true,
+    "priorCache": false,
+    "offline": false
+  },
+  "coldTransport": "net::ERR_INTERNET_DISCONNECTED",
+  "coldCache": {
+    "worker": {
+      "release": "20261216-switchback-wool-receiving-rc3",
+      "url": "http://127.0.0.1:4526/sw-m5.js",
+      "candidateCache": true,
+      "priorCache": false,
+      "offline": true
+    },
+    "cache": {
+      "files": 1512,
+      "keyset": "3d18cde085c609aa4d61d5ab438977e418ce6910ace359e65ae9e1fbe9b5be19",
+      "pins": {
+        "./index.html": "9bb4f2f3ae8c5bbfb41e08cd0df3420b363cb7cb0eba4ff83b02fbd01bcba2cf",
+        "./src/main.mjs": "01eb3939db79eb8f3788e80431e6d709efac48fe8ea42198a4eeb45d1847b6de",
+        "./src/app-update.mjs": "06837214ee3e3f53cc773982c1101168112eda7c918d6b5b39e9785be8684004",
+        "./src/physics.mjs": "bdfd703f1aadf19fba9d55c8d5d1082d8d453d09c0f5d8d7dc0f06bf2d1c27e0",
+        "./src/mobs/live-game.mjs": "90857e1562f4f8b90ced7cce05c182c178b7ff1f27a866430de4e446f3258af6",
+        "./src/civilization/original-mountain-market-workday.mjs": "158bef61ed12d3e73e43411371f76e9df3dd5f47af804fd2be00d77af3800e63",
+        "./src/civilization/market-stall-identity.mjs": "01a251616b13424405fe627ebbc3ff33fcfeb73ea7f76029175f15215977a0f9",
+        "./src/civilization/original-shop-wares.mjs": "32e93b8fa2b1c91a6cc4faa625cd56d367135fdcb4aa3c54900fc8867b699efd",
+        "./src/civilization/ordinary-desert-village.mjs": "b0a8f6612ca87db1939c1b77ddc478ccdd252fde5f49427894ef30f3c144e4b2",
+        "./src/civilization/desert-village-workplaces.mjs": "8f274ba98c9846137f72371cac179d176e3836076813df3c9459892c1bb2a17f",
+        "./src/civilization/workplace-citizen.mjs": "4d089c5df0c194de22048a1df5e5ada8902ac634fc6e12f2ebb2daab3d221521",
+        "./src/civilization/grounded-service-visit.mjs": "b6f6ecc8ab3de9c65b1d3ca56a513106e20fd458a72273a9f8fe142b4a194075",
+        "./src/civilization/stock-settlement-commerce.mjs": "1fc284428a5e58ec690340283c636b57a0f0f8bc8827afd4d9b99f1fc243879c",
+        "./src/age-of-integration/private-roster-adoption.mjs": "4c6445df357d1a388f414d03416631b35a5766f543808f797fc5270d48032a66",
+        "./src/age-of-discovery/commerce-interface.mjs": "fc3459a7136c79d9d9959081de65a77b13f9560bd76eff819d1ad8805e0b4e66",
+        "./src/civilization/service-placement.mjs": "53305577da5e68dc1dac77ded1d6b41a209feedf5a0560d24b426bbbbf25e5d2",
+        "./src/manual-biomes/m5-offline-registration.mjs": "dd42b7b74444ce688a0246a7ae492f3ced66073ecdd32188a8636c050156e001",
+        "./src/manual-biomes/mountain-v8-isolated-storage.mjs": "faa3c54207803a60d2f2c9fb85199565468fb63b27b392804047cbe83a7d5fe0"
+      }
+    }
+  },
+  "claims": {
+    "revision": 12,
+    "originalSalePreserved": true,
+    "sales": [
+      {
+        "revision": 11,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "civ:commerce:action",
+          "sourceRevision": "0",
+          "attemptId": "07638d89-c3af-4f5f-8f14-caba5078f61c:action",
+          "expectedRevision": 10,
+          "evidence": "{\"scope\":{\"worldId\":\"world:1518278573:civ:surface-v1:1518278573:0:-4\",\"profileId\":\"mythwrought-world-ascension-v120\",\"generation\":\"combined-civ-placement-v1\",\"actorId\":\"civ-builder\"},\"attemptId\":\"07638d89-c3af-4f5f-8f14-caba5078f61c:action\",\"itemId\":\"artifice:material:cliff-wool\",\"merchantId\":\"r2:market-square:mountain:medium:01/stall/cliff-wool\",\"side\":\"buy\",\"quantity\":1,\"expectedAggregateRevision\":10,\"expectedStockRevision\":1,\"expectedCatalogRevision\":\"civ:switchback-cliff-wool:wares-v1\",\"expectedValuationRevision\":\"adventure:ad5:switchback-cliff-wool-v1\",\"expectedStockPolicyRevision\":\"adventure:ad6:switchback-cliff-wool-workday-v1\",\"expectedCurrencyRef\":\"adventure:coin\",\"expectedTotalUnits\":120}"
+        },
+        "claim": "07638d89-c3af-4f5f-8f14-caba5078f61c:action",
+        "outcome": "{\"kind\":\"adventure-trade\",\"pendingRevision\":\"07638d89-c3af-4f5f-8f14-caba5078f61c\",\"quoteId\":\"07638d89-c3af-4f5f-8f14-caba5078f61c\",\"merchantId\":\"r2:market-square:mountain:medium:01/stall/cliff-wool\",\"itemId\":\"artifice:material:cliff-wool\",\"side\":\"buy\",\"quantity\":1,\"currencyRef\":\"adventure:coin\",\"totalUnits\":120}"
+      }
+    ],
+    "deliveries": [
+      {
+        "revision": 9,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "civ:commerce:restock",
+          "attemptId": "supply:r2:market-square:mountain:medium:01/stall/cliff-wool:1:restock",
+          "expectedRevision": 8,
+          "sourceRevision": "0",
+          "evidence": "{\"merchantId\":\"r2:market-square:mountain:medium:01/stall/cliff-wool\",\"cycle\":1}"
+        },
+        "claim": "supply:r2:market-square:mountain:medium:01/stall/cliff-wool:1:restock",
+        "outcome": "{\"kind\":\"adventure-merchant-restock\",\"merchantId\":\"r2:market-square:mountain:medium:01/stall/cliff-wool\",\"itemId\":\"artifice:material:cliff-wool\",\"cycle\":1,\"quantity\":1}"
+      }
+    ],
+    "wallet": 760
+  },
+  "coldOwnersExact": true,
+  "coldFrom": {
+    "x": 182.5,
+    "z": -2847.5,
+    "feet": 13.000996249999998,
+    "yaw": 3.141592653589793,
+    "seed": 1518278573,
+    "creative": false,
+    "onGround": true
+  },
+  "coldVisits": [
+    {
+      "stall": "cliff-wool",
+      "movement": [
+        {
+          "completed": [
+            {
+              "point": [
+                183.5,
+                13,
+                -2847.5
+              ],
+              "reached": {
+                "x": 183.478417273502,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 7,
+              "rearms": 0
+            },
+            {
+              "point": [
+                184.5,
+                13,
+                -2847.5
+              ],
+              "reached": {
+                "x": 184.36971327484895,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 6,
+              "rearms": 0
+            },
+            {
+              "point": [
+                185.5,
+                13,
+                -2847.5
+              ],
+              "reached": {
+                "x": 185.41093778365837,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 7,
+              "rearms": 0
+            },
+            {
+              "point": [
+                186.5,
+                13,
+                -2847.5
+              ],
+              "reached": {
+                "x": 186.45218750312176,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 7,
+              "rearms": 0
+            },
+            {
+              "point": [
+                187.5,
+                13,
+                -2847.5
+              ],
+              "reached": {
+                "x": 187.4934375000343,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 7,
+              "rearms": 0
+            },
+            {
+              "point": [
+                188.5,
+                13,
+                -2847.5
+              ],
+              "reached": {
+                "x": 188.38593750000067,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 6,
+              "rearms": 0
+            },
+            {
+              "point": [
+                189.5,
+                13,
+                -2847.5
+              ],
+              "reached": {
+                "x": 189.42718749999986,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 7,
+              "rearms": 0
+            },
+            {
+              "point": [
+                190.5,
+                13,
+                -2847.5
+              ],
+              "reached": {
+                "x": 190.4684374999995,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 7,
+              "rearms": 0
+            },
+            {
+              "point": [
+                191.5,
+                13,
+                -2847.5
+              ],
+              "reached": {
+                "x": 191.3609374999992,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 6,
+              "rearms": 0
+            },
+            {
+              "point": [
+                192.5,
+                13,
+                -2847.5
+              ],
+              "reached": {
+                "x": 192.40218749999886,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 7,
+              "rearms": 0
+            },
+            {
+              "point": [
+                193.5,
+                13,
+                -2847.5
+              ],
+              "reached": {
+                "x": 193.4434374999985,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 7,
+              "rearms": 0
+            },
+            {
+              "point": [
+                194.5,
+                13,
+                -2847.5
+              ],
+              "reached": {
+                "x": 194.48468749999816,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 7,
+              "rearms": 0
+            },
+            {
+              "point": [
+                195.5,
+                13,
+                -2847.5
+              ],
+              "reached": {
+                "x": 195.37718749999786,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 6,
+              "rearms": 0
+            },
+            {
+              "point": [
+                196.5,
+                13,
+                -2847.5
+              ],
+              "reached": {
+                "x": 196.4184374999975,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 7,
+              "rearms": 0
+            },
+            {
+              "point": [
+                197.5,
+                13,
+                -2847.5
+              ],
+              "reached": {
+                "x": 197.45968749999716,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 7,
+              "rearms": 0
+            },
+            {
+              "point": [
+                198.5,
+                13,
+                -2847.5
+              ],
+              "reached": {
+                "x": 198.5009374999968,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 7,
+              "rearms": 0
+            }
+          ],
+          "stalls": [],
+          "events": [
+            {
+              "kind": "keydown",
+              "elapsedMs": 472,
+              "pose": {
+                "x": 182.5,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "focused": true,
+              "hidden": false,
+              "activeElement": "BODY",
+              "settingsHidden": true,
+              "commerceOpen": false,
+              "online": false,
+              "trusted": true,
+              "code": "KeyW",
+              "repeat": false,
+              "target": "BODY"
+            },
+            {
+              "kind": "keyup",
+              "elapsedMs": 47346,
+              "pose": {
+                "x": 198.5009374999968,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "focused": true,
+              "hidden": false,
+              "activeElement": "BODY",
+              "settingsHidden": true,
+              "commerceOpen": false,
+              "online": false,
+              "trusted": true,
+              "code": "KeyW",
+              "repeat": false,
+              "target": "BODY"
+            }
+          ]
+        },
+        {
+          "completed": [
+            {
+              "point": [
+                199.5,
+                13,
+                -2847.5
+              ],
+              "reached": {
+                "x": 199.48264346397497,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 7,
+              "rearms": 0
+            },
+            {
+              "point": [
+                200.5,
+                13,
+                -2847.5
+              ],
+              "reached": {
+                "x": 200.3739394653219,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 6,
+              "rearms": 0
+            },
+            {
+              "point": [
+                201.5,
+                13,
+                -2847.5
+              ],
+              "reached": {
+                "x": 201.41516397413133,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 7,
+              "rearms": 0
+            },
+            {
+              "point": [
+                202.5,
+                13,
+                -2847.5
+              ],
+              "reached": {
+                "x": 202.45641369359473,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 7,
+              "rearms": 0
+            },
+            {
+              "point": [
+                203.5,
+                13,
+                -2847.5
+              ],
+              "reached": {
+                "x": 203.49766369050727,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 7,
+              "rearms": 0
+            },
+            {
+              "point": [
+                204.5,
+                13,
+                -2847.5
+              ],
+              "reached": {
+                "x": 204.39016369047363,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 6,
+              "rearms": 0
+            },
+            {
+              "point": [
+                205.5,
+                13,
+                -2847.5
+              ],
+              "reached": {
+                "x": 205.43141369047282,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 7,
+              "rearms": 0
+            },
+            {
+              "point": [
+                206.5,
+                13,
+                -2847.5
+              ],
+              "reached": {
+                "x": 206.47266369047247,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 7,
+              "rearms": 0
+            },
+            {
+              "point": [
+                207.5,
+                13,
+                -2847.5
+              ],
+              "reached": {
+                "x": 207.36516369047217,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 6,
+              "rearms": 0
+            },
+            {
+              "point": [
+                208.5,
+                13,
+                -2847.5
+              ],
+              "reached": {
+                "x": 208.40641369047182,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 7,
+              "rearms": 0
+            },
+            {
+              "point": [
+                208.5,
+                13,
+                -2846.5
+              ],
+              "reached": {
+                "x": 208.51952809580504,
+                "z": -2846.5324233458955,
+                "feet": 13.000996249999998,
+                "yaw": -0.2809564021814731,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 8,
+              "rearms": 0
+            },
+            {
+              "point": [
+                208.5,
+                13,
+                -2845.5
+              ],
+              "reached": {
+                "x": 208.49525194438118,
+                "z": -2845.499254333055,
+                "feet": 13.000996249999998,
+                "yaw": 0.09371584853089558,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "frames": 7,
+              "rearms": 0
+            }
+          ],
+          "stalls": [],
+          "events": [
+            {
+              "kind": "keydown",
+              "elapsedMs": 732,
+              "pose": {
+                "x": 198.50422619047296,
+                "z": -2847.5,
+                "feet": 13.000996249999998,
+                "yaw": 1.5707963267948966,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "focused": true,
+              "hidden": false,
+              "activeElement": "BODY",
+              "settingsHidden": true,
+              "commerceOpen": false,
+              "online": false,
+              "trusted": true,
+              "code": "KeyW",
+              "repeat": false,
+              "target": "BODY"
+            },
+            {
+              "kind": "keyup",
+              "elapsedMs": 32594,
+              "pose": {
+                "x": 208.49525194438118,
+                "z": -2845.499254333055,
+                "feet": 13.000996249999998,
+                "yaw": 0.09371584853089558,
+                "seed": 1518278573,
+                "creative": false,
+                "onGround": true
+              },
+              "focused": true,
+              "hidden": false,
+              "activeElement": "BODY",
+              "settingsHidden": true,
+              "commerceOpen": false,
+              "online": false,
+              "trusted": true,
+              "code": "KeyW",
+              "repeat": false,
+              "target": "BODY"
+            }
+          ]
+        }
+      ],
+      "staffed": {
+        "actor": {
+          "id": "mob-p3xz8t-m",
+          "species": "civ:surface-v1:1518278573:0:-4:switchback-cliff-wool-counter:market-vendor",
+          "grounded": true,
+          "position": [
+            208.53415303075647,
+            13,
+            -2844.585939079474
+          ],
+          "visual": "staff-cliff-wool-counter"
+        },
+        "pose": {
+          "x": 208.49547772307182,
+          "z": -2845.4959763565216,
+          "feet": 13.000996249999998,
+          "yaw": 0.09371584853089558,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "schedule": {
+          "version": 1,
+          "id": "civ:surface-v1:1518278573:0:-4:switchback-cliff-wool-counter:market-vendor",
+          "placement": "2bddfaf1eeeb7d66a4b9e1fe47b3252f3b0b61491172c54e182a1dea440c3430",
+          "movement": {
+            "shift": 0,
+            "waypoint": 0,
+            "wait": 0,
+            "position": [
+              210.47418214383768,
+              13,
+              -2844.6127967821994
+            ],
+            "completedCycles": 2
+          }
+        }
+      }
+    }
+  ],
+  "lastCompletedLeg": {
+    "phase": "cold full frontage",
+    "stall": "cliff-wool",
+    "stops": 28
+  },
+  "originalColdStaffingPassed": true
+}

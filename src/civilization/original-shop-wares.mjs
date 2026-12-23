@@ -1,0 +1,62 @@
+import { findHarvestItem } from '../age-of-harvest/item-catalog.mjs';
+import { fourWindsEastWinterwearStall, fourWindsEastWoolStall, fourWindsWestCoalStall, fourWindsWestFishStall,
+  sunbarterWesternProduceStall, switchbackCliffOreStall, switchbackCliffWoolStall,
+  switchbackMountainProvisionsStall } from './market-stall-identity.mjs';
+
+const desertTravelVolume = Object.freeze({
+  id: 'artifice:material:desert-travel-volume', name: 'Desert Travel Volume', stackMax: 16,
+});
+
+// The frozen western tray names dried produce and leaves individual crops unspecified.
+export const sunbarterWesternProduceWare = Object.freeze({ canonicalId: sunbarterWesternProduceStall.canonicalId,
+  stall: sunbarterWesternProduceStall, policy: 'adventure:ad6:sunbarter-western-produce-workday-v1',
+  item: Object.freeze({ id: 'artifice:material:dried-produce', name: 'Dried Produce', stackMax: 16 }), capacity: 8 });
+
+// The frozen counter names Cliff Ore without specifying a mineral species.
+export const switchbackCliffOreWare = Object.freeze({ canonicalId: switchbackCliffOreStall.canonicalId,
+  stall: switchbackCliffOreStall, policy: 'adventure:ad6:switchback-cliff-ore-workday-v1',
+  item: Object.freeze({ id: 'artifice:material:cliff-ore', name: 'Cliff Ore', stackMax: 16 }), capacity: 8 });
+
+export const switchbackCliffWoolWare = Object.freeze({ canonicalId: switchbackCliffWoolStall.canonicalId,
+  stall: switchbackCliffWoolStall, policy: 'adventure:ad6:switchback-cliff-wool-workday-v1',
+  item: Object.freeze({ id: 'artifice:material:cliff-wool', name: 'Cliff Wool', stackMax: 16 }), capacity: 8 });
+
+export const switchbackMountainProvisionsWare = Object.freeze({ canonicalId: switchbackMountainProvisionsStall.canonicalId,
+  stall: switchbackMountainProvisionsStall, policy: 'adventure:ad6:switchback-mountain-provisions-workday-v1',
+  item: Object.freeze({ id: 'artifice:material:mountain-provisions', name: 'Mountain Provisions', stackMax: 16 }), capacity: 8 });
+
+// Four-Winds Winter Trade Lodge stalls, as Hunter approved on 2026-12-22: each sells one ware at the shared coin terms
+// (120 buy, 80 sell), holds 8, and is topped back up to 8 once after each completed attendant workday. The Oasis Perch
+// and Cliff Wool items are the existing ones; Switchback's own Cliff Wool policy and finite stock stay as they are.
+// Coal is a plain inventory commodity and the coat is a tradable item only, with no equip or heat mechanics.
+const oasisPerch = findHarvestItem('artifice:material:oasis-perch');
+const fourWindsWare = (stall, item) => Object.freeze({ canonicalId: stall.canonicalId, stall,
+  policy: 'adventure:ad6:four-winds-' + stall.name + '-daily-v1', item, capacity: 8, dailyTopUp: true });
+export const fourWindsWares = Object.freeze([
+  fourWindsWare(fourWindsWestFishStall, Object.freeze({ id: oasisPerch.id, name: oasisPerch.name, stackMax: oasisPerch.stackMax })),
+  fourWindsWare(fourWindsEastWoolStall, switchbackCliffWoolWare.item),
+  fourWindsWare(fourWindsWestCoalStall, Object.freeze({ id: 'artifice:material:coal', name: 'Coal', stackMax: 16 })),
+  fourWindsWare(fourWindsEastWinterwearStall,
+    Object.freeze({ id: 'artifice:material:wool-winter-coat', name: 'Wool Winter Coat', stackMax: 16 })),
+]);
+
+// Each original shop or stall owns its workday stock. Both bookshops have travel shelves.
+export const originalShopWares = Object.freeze([
+  Object.freeze({ canonicalId: 'r2:bookshop:desert:medium:04', policy: 'adventure:ad6:ochreprint-workday-v1',
+    item: desertTravelVolume, capacity: 8 }),
+  Object.freeze({ canonicalId: 'r2:jeweler:desert:medium:04', policy: 'adventure:ad6:ochrefacet-workday-v1',
+    item: Object.freeze({ id: 'artifice:material:desert-bead-strand', name: 'Desert Bead Strand', stackMax: 16 }), capacity: 8 }),
+  Object.freeze({ canonicalId: 'r2:bookshop:desert:large:03', policy: 'adventure:ad6:duneleaf-workday-v1',
+    item: desertTravelVolume, capacity: 8 }),
+  Object.freeze({ canonicalId: 'r2:jeweler:desert:large:03', policy: 'adventure:ad6:brassscarab-workday-v1',
+    item: Object.freeze({ id: 'artifice:material:desert-scarab-ornament', name: 'Desert Scarab Ornament', stackMax: 16 }), capacity: 8 }),
+  Object.freeze({ canonicalId: 'r2:butcher:desert:large:03', policy: 'adventure:ad6:carmineford-workday-v1',
+    item: Object.freeze({ id: 'artifice:material:salted-provisions', name: 'Salted Provisions', stackMax: 16 }), capacity: 8 }),
+  Object.freeze({ canonicalId: 'r2:tailor:desert:large:03', policy: 'adventure:ad6:sandhem-workday-v1',
+    item: Object.freeze({ id: 'artifice:material:sandhem-finished-robe', name: 'Sandhem Finished Robe', stackMax: 16 }), capacity: 8 }),
+  sunbarterWesternProduceWare,
+  switchbackCliffOreWare,
+  switchbackCliffWoolWare,
+  switchbackMountainProvisionsWare,
+  ...fourWindsWares,
+]);

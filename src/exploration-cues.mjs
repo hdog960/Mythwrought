@@ -1,11 +1,20 @@
 // A quiet discovery cue only when the player physically reaches a natural cave corridor.
 // Uses the current world and original seeded base; never creates entrances or edits terrain.
-import {BLOCK,baseBlock,collides} from './voxel.mjs';
+import {BLOCK,baseBlock,collides,worldKey} from './voxel.mjs';
 
 const DIRECTIONS=[[1,0],[-1,0],[0,1],[0,-1]];
+function untouchedPassageColumn(world,x,y,z,roof){
+  for(let py=y-1;py<=y+(roof?2:1);py++){
+    const key=worldKey(x,py,z),at=[x,py,z];
+    if(world.edits?.has(key)||world.pack2Cells?.has(key)||world.pack3Runtime?.get?.(at)||
+       world.manual14Layer?.get?.(at)||world.pack5Layer?.cell?.(at))return false;
+  }
+  return true;
+}
 function underworldPassage(world,base,x,y,z){
   const open=(a,c)=>base.naturalUnderworldCutAt(a,y,c)&&
     world.get(a,y,c)===BLOCK.AIR&&world.get(a,y+1,c)===BLOCK.AIR&&
+    untouchedPassageColumn(world,a,y,c,false)&&
     collides(world,a+.5,y-.02,c+.5)&&!collides(world,a+.5,y,c+.5);
   if(!open(x,z))return false;
   return DIRECTIONS.some(([dx,dz])=>{
@@ -20,15 +29,16 @@ export function naturalCaveCorridor(world,position){
   const base=world.base??world;
   if(y<0&&base.naturalUnderworldCutAt&&underworldPassage(world,base,x,y,z))return true;
   const naturalAir=(a,b,c)=>baseBlock(a,b,c,world.seed)===BLOCK.AIR&&world.get(a,b,c)===BLOCK.AIR;
-  const safeFloor=(a,c)=>world.get(a,y-1,c)!==BLOCK.AIR;
-  const roof=(a,c)=>world.get(a,y+2,c)!==BLOCK.AIR;
-  if(!naturalAir(x,y,z)||!naturalAir(x,y+1,z)||!safeFloor(x,z)||!roof(x,z))return false;
+  const open=(a,c)=>naturalAir(a,y,c)&&naturalAir(a,y+1,c)&&
+    world.get(a,y-1,c)!==BLOCK.AIR&&world.get(a,y+2,c)!==BLOCK.AIR&&
+    untouchedPassageColumn(world,a,y,c,true);
+  if(!open(x,z))return false;
   // Require a real, walkable two-block-high passage continuing beyond this cell.
   // One-cell recesses, painted cliffs and isolated holes cannot trigger discovery.
   return DIRECTIONS.some(([dx,dz])=>{
     for(let i=1;i<=3;i++){
       const a=x+dx*i,c=z+dz*i;
-      if(!naturalAir(a,y,c)||!naturalAir(a,y+1,c)||!safeFloor(a,c)||!roof(a,c))return false;
+      if(!open(a,c))return false;
     }
     return true;
   });

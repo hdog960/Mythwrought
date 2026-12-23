@@ -1,0 +1,117 @@
+{
+  "release": "20261204-fd-v41-discovered-map-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v41",
+  "offlineAssets": 697,
+  "source": {
+    "id": "fd:v1:180:-1:0",
+    "graph": "fd1:ea34827bc9b99ae0",
+    "entrance": [
+      445,
+      -121,
+      124
+    ],
+    "hub": [
+      475,
+      -121,
+      124
+    ],
+    "socket": [
+      434,
+      -121,
+      124
+    ],
+    "theme": "sunken-treasury",
+    "architecture": 6,
+    "closedGates": 18
+  },
+  "poses": [
+    {
+      "x": 445.3281251928631,
+      "z": 124.5,
+      "feet": -120.99900375,
+      "yaw": 1.5707963267948966,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 475.40665019286854,
+      "z": 124.5,
+      "feet": -120.99900375,
+      "yaw": 1.5707963267948966,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    },
+    {
+      "x": 445.28502000516266,
+      "z": 124.5,
+      "feet": -120.99900375,
+      "yaw": 1.5707963267948966,
+      "seed": 180,
+      "creative": false,
+      "onGround": true
+    }
+  ],
+  "observations": [
+    {
+      "scope": {
+        "worldId": "world:180",
+        "profileId": "mythwrought-world-ascension-v41",
+        "generation": "fd-v41-relocated-candidate-r2",
+        "actorId": "player:forgotten-depths"
+      },
+      "sourceRevision": "fd1:ea34827bc9b99ae0",
+      "semanticId": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.0",
+      "kind": "dungeon-room-observed",
+      "sourceType": "dungeon-room"
+    },
+    {
+      "scope": {
+        "worldId": "world:180",
+        "profileId": "mythwrought-world-ascension-v41",
+        "generation": "fd-v41-relocated-candidate-r2",
+        "actorId": "player:forgotten-depths"
+      },
+      "sourceRevision": "fd1:ea34827bc9b99ae0",
+      "semanticId": "fd:v1:180:-1:0/fd1:ea34827bc9b99ae0/r0.1",
+      "kind": "dungeon-room-observed",
+      "sourceType": "dungeon-room"
+    }
+  ],
+  "dungeon": {
+    "schema": 1,
+    "seed": 180,
+    "profile": "mythwrought-world-ascension-v41",
+    "sourceVersion": "fd-v41-relocated-candidate-r2",
+    "dungeonId": "fd:v1:180:-1:0",
+    "layoutVersion": 1,
+    "layoutDigest": "fd1:ea34827bc9b99ae0",
+    "discovered": [
+      "r0.0",
+      "r0.1"
+    ],
+    "openDoors": [],
+    "disarmedTraps": [],
+    "solvedPuzzles": [],
+    "defeatedBosses": [],
+    "claimedRewards": []
+  },
+  "revision": 2,
+  "mapBefore": {
+    "rooms": "r0.0,r0.1",
+    "links": "e0",
+    "summary": "Dungeon floor 1 · 2 discovered rooms",
+    "dungeonPixels": 64
+  },
+  "mapAfter": {
+    "rooms": "r0.0,r0.1",
+    "links": "e0",
+    "summary": "Dungeon floor 1 · 2 discovered rooms",
+    "dungeonPixels": 64
+  },
+  "unchangedAfterOfflineReentry": true,
+  "unchangedWorld": true
+}

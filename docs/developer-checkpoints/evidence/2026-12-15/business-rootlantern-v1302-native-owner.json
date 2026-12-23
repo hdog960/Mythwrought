@@ -1,0 +1,118 @@
+{
+  "scope": "Source-exact registered Rootlantern native shelter owner and fixed-phase cold reproduction",
+  "id": "r1:stable:enchanted-forest:medium:002",
+  "nativeSnapshot": "de22986503b703f29e569f8ea20ca7208808163fc7e36fab0b6fd0eee9e4a92d",
+  "controlSnapshot": "a27cad4b3e7103c26eb6a5f018cd5221ace90772c600de780a701cabb70417fc",
+  "elapsedMilliseconds": 1411,
+  "cpuMilliseconds": 2193,
+  "hostTerrain": "existing detached fixed-phase proof",
+  "roofSearches": 0,
+  "transferReads": 2,
+  "archiveReads": 0,
+  "cowBody": {
+    "radius": 0.47,
+    "height": 1.45,
+    "collision": "aabb"
+  },
+  "coverage": [
+    {
+      "room": "west-front",
+      "stance": [
+        2,
+        1,
+        3
+      ],
+      "position": [
+        7.5,
+        13,
+        10.5
+      ],
+      "signedColumns": 25
+    },
+    {
+      "room": "east-front",
+      "stance": [
+        11,
+        1,
+        3
+      ],
+      "position": [
+        16.5,
+        13,
+        10.5
+      ],
+      "signedColumns": 25
+    },
+    {
+      "room": "west-rear",
+      "stance": [
+        2,
+        1,
+        9
+      ],
+      "position": [
+        7.5,
+        13,
+        16.5
+      ],
+      "signedColumns": 25
+    },
+    {
+      "room": "east-rear",
+      "stance": [
+        11,
+        1,
+        9
+      ],
+      "position": [
+        16.5,
+        13,
+        16.5
+      ],
+      "signedColumns": 25
+    }
+  ],
+  "totalColumns": 100,
+  "shortestDifferentPenGap": 2,
+  "refusedBoundary": {
+    "position": [
+      11.75,
+      13,
+      12.5
+    ],
+    "footprint": [
+      {
+        "cell": [
+          6,
+          5
+        ],
+        "pen": 0
+      },
+      {
+        "cell": [
+          7,
+          5
+        ],
+        "pen": null
+      }
+    ]
+  },
+  "heldOut": "r1:stable:snow:medium:002",
+  "refusalControls": [
+    "wrong source",
+    "wrong turn",
+    "closed owner lease",
+    "unauthorized pen boundary",
+    "missing registered roof",
+    "authored Snow holdout"
+  ],
+  "missingRoof": [
+    7,
+    20,
+    10
+  ],
+  "unchangedStoredBytes": true,
+  "unchangedPriorRegistry": true,
+  "ordinaryPlacementQualified": false,
+  "productionQualified": false
+}

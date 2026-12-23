@@ -1,0 +1,1074 @@
+{
+  "release": "20261212-garden-court-city-healer-rc1",
+  "native": {
+    "sourceId": "95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e",
+    "footprint": {
+      "width": 22,
+      "height": 10,
+      "depth": 22
+    },
+    "wards": [
+      {
+        "source": "2026-12-12/v563-temperate-town-native-stage.json.gz",
+        "scope": {
+          "site": "civ:surface-v1:27193:-2:-4",
+          "seed": 27193,
+          "generator": "mythwrought-world-ascension-v55"
+        },
+        "placementSha256": "990c7049c2b2edd5526eccd4334af02846e254e6f19ad1c6ad37ba8563e3dfe9",
+        "pavedStageSha256": "9617b12d022b4e16e1d84fdf3618b51dd9a98c30dcd683b3de1c0d59aade2dfb",
+        "plan": {
+          "scope": {
+            "site": "civ:surface-v1:27193:-2:-4",
+            "seed": 27193,
+            "generator": "mythwrought-world-ascension-v55"
+          },
+          "digest": "990c7049c2b2edd5526eccd4334af02846e254e6f19ad1c6ad37ba8563e3dfe9",
+          "healerId": "citizen:temperate-town:27193:-2:-4:garden-court-healer",
+          "plot": {
+            "canonicalId": "r4:healers-house:temperate:medium:01",
+            "sourceVersion": "95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e",
+            "origin": [
+              -1094,
+              9,
+              -2697
+            ],
+            "turns": 2
+          },
+          "course": [
+            [
+              -1083.5,
+              11,
+              -2680.5
+            ],
+            [
+              -1083.5,
+              11,
+              -2681.5
+            ],
+            [
+              -1082.5,
+              11,
+              -2681.5
+            ],
+            [
+              -1081.5,
+              11,
+              -2681.6
+            ],
+            [
+              -1080.5,
+              11,
+              -2681.5
+            ],
+            [
+              -1079.5,
+              11,
+              -2681.5
+            ],
+            [
+              -1078.5,
+              11,
+              -2681.5
+            ],
+            [
+              -1077.5,
+              11,
+              -2681.5
+            ]
+          ],
+          "patientPoint": [
+            -1079,
+            11,
+            -2682
+          ],
+          "fixtures": [
+            [
+              -1076,
+              12,
+              -2677,
+              159
+            ],
+            [
+              -1078,
+              12,
+              -2677,
+              159
+            ],
+            [
+              -1089,
+              12,
+              -2677,
+              159
+            ],
+            [
+              -1091,
+              12,
+              -2677,
+              159
+            ],
+            [
+              -1074,
+              12,
+              -2682,
+              159
+            ],
+            [
+              -1093,
+              12,
+              -2682,
+              159
+            ],
+            [
+              -1083,
+              11,
+              -2678,
+              171
+            ],
+            [
+              -1085,
+              11,
+              -2678,
+              172
+            ]
+          ],
+          "placementReference": "{\"site\":\"civ:surface-v1:27193:-2:-4\",\"seed\":27193,\"generator\":\"mythwrought-world-ascension-v55\",\"digest\":\"990c7049c2b2edd5526eccd4334af02846e254e6f19ad1c6ad37ba8563e3dfe9\"}",
+          "pavingReference": "{\"site\":\"civ:surface-v1:27193:-2:-4\",\"seed\":27193,\"generator\":\"mythwrought-world-ascension-v55\",\"digest\":\"9617b12d022b4e16e1d84fdf3618b51dd9a98c30dcd683b3de1c0d59aade2dfb\",\"kind\":\"road\"}"
+        },
+        "fixtures": [
+          {
+            "point": [
+              -1076,
+              12,
+              -2677
+            ],
+            "numericId": 159
+          },
+          {
+            "point": [
+              -1078,
+              12,
+              -2677
+            ],
+            "numericId": 159
+          },
+          {
+            "point": [
+              -1089,
+              12,
+              -2677
+            ],
+            "numericId": 159
+          },
+          {
+            "point": [
+              -1091,
+              12,
+              -2677
+            ],
+            "numericId": 159
+          },
+          {
+            "point": [
+              -1074,
+              12,
+              -2682
+            ],
+            "numericId": 159
+          },
+          {
+            "point": [
+              -1093,
+              12,
+              -2682
+            ],
+            "numericId": 159
+          },
+          {
+            "point": [
+              -1083,
+              11,
+              -2678
+            ],
+            "numericId": 171
+          },
+          {
+            "point": [
+              -1085,
+              11,
+              -2678
+            ],
+            "numericId": 172
+          }
+        ],
+        "forward": {
+          "ok": true,
+          "frames": 106,
+          "reached": 8,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 109,
+          "reached": 8,
+          "reason": null
+        },
+        "treatmentTick": 115,
+        "waitingTick": 381
+      },
+      {
+        "source": "2026-12-10/v392-negative88-temperate-city.stage.json.gz",
+        "scope": {
+          "site": "civ:surface-v1:-88:3:1",
+          "seed": -88,
+          "generator": "mythwrought-world-ascension-v45"
+        },
+        "placementSha256": "9e719c2178e40fab144196538b9f7808349f72e2be13c66b465b3fd77a0d1359",
+        "pavedStageSha256": "72ab8feac301f98f8fcee2142581fccd44ceadac4f9955c810deb2d850a38e9e",
+        "plan": {
+          "scope": {
+            "site": "civ:surface-v1:-88:3:1",
+            "seed": -88,
+            "generator": "mythwrought-world-ascension-v45"
+          },
+          "digest": "9e719c2178e40fab144196538b9f7808349f72e2be13c66b465b3fd77a0d1359",
+          "healerId": "citizen:temperate-city:-88:3:1:garden-court-healer",
+          "plot": {
+            "canonicalId": "r4:healers-house:temperate:medium:01",
+            "sourceVersion": "95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e",
+            "origin": [
+              2397,
+              7,
+              929
+            ],
+            "turns": 0
+          },
+          "course": [
+            [
+              2408.5,
+              9,
+              934.5
+            ],
+            [
+              2408.5,
+              9,
+              935.5
+            ],
+            [
+              2407.5,
+              9,
+              935.5
+            ],
+            [
+              2406.5,
+              9,
+              935.6
+            ],
+            [
+              2405.5,
+              9,
+              935.5
+            ],
+            [
+              2404.5,
+              9,
+              935.5
+            ],
+            [
+              2403.5,
+              9,
+              935.5
+            ],
+            [
+              2402.5,
+              9,
+              935.5
+            ]
+          ],
+          "patientPoint": [
+            2403,
+            9,
+            935
+          ],
+          "fixtures": [
+            [
+              2400,
+              10,
+              930,
+              159
+            ],
+            [
+              2402,
+              10,
+              930,
+              159
+            ],
+            [
+              2413,
+              10,
+              930,
+              159
+            ],
+            [
+              2415,
+              10,
+              930,
+              159
+            ],
+            [
+              2398,
+              10,
+              935,
+              159
+            ],
+            [
+              2417,
+              10,
+              935,
+              159
+            ],
+            [
+              2407,
+              9,
+              931,
+              171
+            ],
+            [
+              2409,
+              9,
+              931,
+              172
+            ]
+          ],
+          "placementReference": "{\"site\":\"civ:surface-v1:-88:3:1\",\"seed\":-88,\"generator\":\"mythwrought-world-ascension-v45\",\"digest\":\"9e719c2178e40fab144196538b9f7808349f72e2be13c66b465b3fd77a0d1359\"}",
+          "pavingReference": "{\"site\":\"civ:surface-v1:-88:3:1\",\"seed\":-88,\"generator\":\"mythwrought-world-ascension-v45\",\"digest\":\"72ab8feac301f98f8fcee2142581fccd44ceadac4f9955c810deb2d850a38e9e\",\"kind\":\"road\"}"
+        },
+        "fixtures": [
+          {
+            "point": [
+              2400,
+              10,
+              930
+            ],
+            "numericId": 159
+          },
+          {
+            "point": [
+              2402,
+              10,
+              930
+            ],
+            "numericId": 159
+          },
+          {
+            "point": [
+              2413,
+              10,
+              930
+            ],
+            "numericId": 159
+          },
+          {
+            "point": [
+              2415,
+              10,
+              930
+            ],
+            "numericId": 159
+          },
+          {
+            "point": [
+              2398,
+              10,
+              935
+            ],
+            "numericId": 159
+          },
+          {
+            "point": [
+              2417,
+              10,
+              935
+            ],
+            "numericId": 159
+          },
+          {
+            "point": [
+              2407,
+              9,
+              931
+            ],
+            "numericId": 171
+          },
+          {
+            "point": [
+              2409,
+              9,
+              931
+            ],
+            "numericId": 172
+          }
+        ],
+        "forward": {
+          "ok": true,
+          "frames": 106,
+          "reached": 8,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 109,
+          "reached": 8,
+          "reason": null
+        },
+        "treatmentTick": 115,
+        "waitingTick": 381
+      }
+    ]
+  },
+  "installedCity": {
+    "browser": "159.0.8154.58",
+    "scope": {
+      "site": "civ:surface-v1:-88:3:1",
+      "seed": -88,
+      "generator": "mythwrought-world-ascension-v45"
+    },
+    "placementSha256": "9e719c2178e40fab144196538b9f7808349f72e2be13c66b465b3fd77a0d1359",
+    "pavedStageSha256": "72ab8feac301f98f8fcee2142581fccd44ceadac4f9955c810deb2d850a38e9e",
+    "startupProbe": {
+      "deadlineMs": 180000,
+      "timings": [
+        {
+          "seed": -88,
+          "elapsedMs": 8550
+        },
+        {
+          "seed": -88,
+          "elapsedMs": 5285
+        },
+        {
+          "seed": -88,
+          "elapsedMs": 5098
+        }
+      ]
+    },
+    "runs": {
+      "recoveredInstalledArchive": {
+        "seed": -88,
+        "generator": "mythwrought-world-ascension-v45",
+        "digest": "94aabcb35d2a297f65e6fc4aa6cdd8db51b5b62341078b58a6871f6251f2c31f",
+        "receipts": [
+          1,
+          2
+        ],
+        "buildings": 20,
+        "witnessRetired": true,
+        "reviewedPairsReplayed": 1,
+        "freshGeneration": false,
+        "coldReopenExact": true
+      }
+    },
+    "gardenCourt": {
+      "patientPoint": [
+        2403,
+        9,
+        935
+      ],
+      "hit": {
+        "version": 1,
+        "kind": "damage",
+        "healthBefore": 100,
+        "healthAfter": 93,
+        "healthMax": 100,
+        "healthRevision": "health:3",
+        "cooldownUntilMs": 1789,
+        "down": false
+      },
+      "treatment": {
+        "version": 1,
+        "kind": "heal",
+        "healthBefore": 93,
+        "healthAfter": 100,
+        "healthMax": 100,
+        "healthRevision": "health:5",
+        "cooldownUntilMs": 1789,
+        "down": false
+      },
+      "receipt": {
+        "revision": 5,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "civ:garden-court-aid",
+          "sourceRevision": "health:3",
+          "attemptId": "5",
+          "expectedRevision": 4,
+          "evidence": "{\"clinic\":\"r4:healers-house:temperate:medium:01\",\"sourceVersion\":\"95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e\",\"healerId\":\"citizen:temperate-city:-88:3:1:garden-court-healer\",\"registrationRevision\":1,\"placement\":\"9e719c2178e40fab144196538b9f7808349f72e2be13c66b465b3fd77a0d1359\",\"sourceRevision\":0,\"point\":[2403,9,935]}"
+        },
+        "claim": "civ:garden-court-aid:5",
+        "outcome": "{\"version\":1,\"kind\":\"heal\",\"healthBefore\":93,\"healthAfter\":100,\"healthMax\":100,\"healthRevision\":\"health:5\",\"cooldownUntilMs\":1789,\"down\":false}"
+      },
+      "witness": {
+        "clinic": "r4:healers-house:temperate:medium:01",
+        "sourceVersion": "95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e",
+        "healerId": "citizen:temperate-city:-88:3:1:garden-court-healer",
+        "registrationRevision": 1,
+        "placement": "9e719c2178e40fab144196538b9f7808349f72e2be13c66b465b3fd77a0d1359",
+        "sourceRevision": 0,
+        "point": [
+          2403,
+          9,
+          935
+        ]
+      },
+      "neighboringStanceRefused": true,
+      "duplicateAidRefused": true,
+      "exactOfflineHealth": true
+    }
+  },
+  "installedTown": {
+    "scope": {
+      "site": "civ:surface-v1:27193:-2:-4",
+      "seed": 27193,
+      "generator": "mythwrought-world-ascension-v55"
+    },
+    "chromium": "159.0.8154.58",
+    "errors": [],
+    "stage": "reopen the same town and library save offline",
+    "build": "20261212-garden-court-city-healer-rc1",
+    "libraryPose": {
+      "x": -890.6006848500273,
+      "z": -2469.5000000143027,
+      "feet": 11.001535642000002,
+      "yaw": 1.5707962139191634,
+      "seed": 27193,
+      "creative": false,
+      "onGround": true
+    },
+    "services": {
+      "library": {
+        "neighboring": {
+          "citizen": {
+            "id": "citizen:temperate-town-library:27193:-2:-4:librarian",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "tend-reading-room",
+            "restored": false,
+            "actor": {
+              "id": "mob-kzd-1",
+              "position": [
+                -890.6138451141836,
+                11,
+                -2469.4999994298178
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          },
+          "witness": null
+        },
+        "staffed": {
+          "citizen": {
+            "id": "citizen:temperate-town-library:27193:-2:-4:librarian",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "tend-reading-room",
+            "restored": false,
+            "actor": {
+              "id": "mob-kzd-1",
+              "position": [
+                -890.6138451141836,
+                11,
+                -2469.4999994298178
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          },
+          "witness": {
+            "id": "temperate-town-athenaeum",
+            "label": "Twin-Wing Athenaeum",
+            "sourceRevision": 0,
+            "point": [
+              -891,
+              11,
+              -2470
+            ]
+          }
+        }
+      },
+      "treatment": {
+        "neighboring": {
+          "citizen": {
+            "id": "citizen:temperate-town:27193:-2:-4:garden-court-healer",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "staff-treatment",
+            "restored": false,
+            "actor": {
+              "id": "mob-kzd-3",
+              "position": [
+                -1077.583211216815,
+                11,
+                -2681.50000805311
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          },
+          "witness": null
+        },
+        "staffed": {
+          "citizen": {
+            "id": "citizen:temperate-town:27193:-2:-4:garden-court-healer",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "staff-treatment",
+            "restored": false,
+            "actor": {
+              "id": "mob-kzd-3",
+              "position": [
+                -1077.583211216815,
+                11,
+                -2681.50000805311
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          },
+          "witness": {
+            "clinic": "r4:healers-house:temperate:medium:01",
+            "sourceVersion": "95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e",
+            "healerId": "citizen:temperate-town:27193:-2:-4:garden-court-healer",
+            "registrationRevision": 1,
+            "placement": "990c7049c2b2edd5526eccd4334af02846e254e6f19ad1c6ad37ba8563e3dfe9",
+            "sourceRevision": 0,
+            "point": [
+              -1079,
+              11,
+              -2682
+            ]
+          }
+        }
+      },
+      "workdays": {
+        "library": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"citizen:temperate-town-library:27193:-2:-4:librarian\\\",\\\"placement\\\":\\\"990c7049c2b2edd5526eccd4334af02846e254e6f19ad1c6ad37ba8563e3dfe9\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":7,\\\"wait\\\":0.4666666666666666,\\\"position\\\":[-890.6138451141836,11,-2469.4999994298178]}}\",\"checksum\":\"bd924323\"}",
+        "treatment": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"citizen:temperate-town:27193:-2:-4:garden-court-healer\\\",\\\"placement\\\":\\\"990c7049c2b2edd5526eccd4334af02846e254e6f19ad1c6ad37ba8563e3dfe9\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":6,\\\"wait\\\":1.166666666666667,\\\"position\\\":[-1077.583211216815,11,-2681.50000805311]}}\",\"checksum\":\"a74c9caf\"}"
+      },
+      "restored": {
+        "library": {
+          "neighboring": {
+            "citizen": {
+              "id": "citizen:temperate-town-library:27193:-2:-4:librarian",
+              "registrationRevision": 1,
+              "placementRevision": 1,
+              "intent": "tend-reading-room",
+              "restored": true,
+              "actor": {
+                "id": "mob-kzd-7",
+                "position": [
+                  -890.6138451141836,
+                  11,
+                  -2469.4999994298178
+                ],
+                "state": "idle",
+                "grounded": true
+              }
+            },
+            "witness": null
+          },
+          "staffed": {
+            "citizen": {
+              "id": "citizen:temperate-town-library:27193:-2:-4:librarian",
+              "registrationRevision": 1,
+              "placementRevision": 1,
+              "intent": "tend-reading-room",
+              "restored": true,
+              "actor": {
+                "id": "mob-kzd-7",
+                "position": [
+                  -890.6138451141836,
+                  11,
+                  -2469.4999994298178
+                ],
+                "state": "idle",
+                "grounded": true
+              }
+            },
+            "witness": {
+              "id": "temperate-town-athenaeum",
+              "label": "Twin-Wing Athenaeum",
+              "sourceRevision": 0,
+              "point": [
+                -891,
+                11,
+                -2470
+              ]
+            }
+          }
+        },
+        "treatment": {
+          "neighboring": {
+            "citizen": {
+              "id": "citizen:temperate-town:27193:-2:-4:garden-court-healer",
+              "registrationRevision": 1,
+              "placementRevision": 1,
+              "intent": "staff-treatment",
+              "restored": true,
+              "actor": {
+                "id": "mob-kzd-9",
+                "position": [
+                  -1077.583211216815,
+                  11,
+                  -2681.50000805311
+                ],
+                "state": "idle",
+                "grounded": true
+              }
+            },
+            "witness": null
+          },
+          "staffed": {
+            "citizen": {
+              "id": "citizen:temperate-town:27193:-2:-4:garden-court-healer",
+              "registrationRevision": 1,
+              "placementRevision": 1,
+              "intent": "staff-treatment",
+              "restored": true,
+              "actor": {
+                "id": "mob-kzd-9",
+                "position": [
+                  -1077.583211216815,
+                  11,
+                  -2681.50000805311
+                ],
+                "state": "idle",
+                "grounded": true
+              }
+            },
+            "witness": {
+              "clinic": "r4:healers-house:temperate:medium:01",
+              "sourceVersion": "95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e",
+              "healerId": "citizen:temperate-town:27193:-2:-4:garden-court-healer",
+              "registrationRevision": 1,
+              "placement": "990c7049c2b2edd5526eccd4334af02846e254e6f19ad1c6ad37ba8563e3dfe9",
+              "sourceRevision": 0,
+              "point": [
+                -1079,
+                11,
+                -2682
+              ]
+            }
+          }
+        }
+      },
+      "exactColdWorkdays": true
+    },
+    "healing": {
+      "hit": {
+        "version": 1,
+        "kind": "damage",
+        "healthBefore": 100,
+        "healthAfter": 93,
+        "healthMax": 100,
+        "healthRevision": "health:3",
+        "cooldownUntilMs": 6885,
+        "down": false
+      },
+      "receipt": {
+        "revision": 5,
+        "request": {
+          "actorId": "ordinary-player",
+          "source": "civ:garden-court-aid",
+          "sourceRevision": "health:3",
+          "attemptId": "5",
+          "expectedRevision": 4,
+          "evidence": "{\"clinic\":\"r4:healers-house:temperate:medium:01\",\"sourceVersion\":\"95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e\",\"healerId\":\"citizen:temperate-town:27193:-2:-4:garden-court-healer\",\"registrationRevision\":1,\"placement\":\"990c7049c2b2edd5526eccd4334af02846e254e6f19ad1c6ad37ba8563e3dfe9\",\"sourceRevision\":0,\"point\":[-1079,11,-2682]}"
+        },
+        "claim": "civ:garden-court-aid:5",
+        "outcome": "{\"version\":1,\"kind\":\"heal\",\"healthBefore\":93,\"healthAfter\":100,\"healthMax\":100,\"healthRevision\":\"health:5\",\"cooldownUntilMs\":6885,\"down\":false}"
+      },
+      "healed": {
+        "version": 1,
+        "scope": "[\"world:27193\",\"mythwrought-world-ascension-v55\",\"civ:temperate-town-player-health\"]",
+        "revision": 5,
+        "state": "{\"settlement\":\"civ:surface-v1:27193:-2:-4\",\"health\":{\"health\":100,\"healthMax\":100,\"healthRevision\":\"health:5\",\"lastActiveMs\":6185,\"cooldownUntilMs\":6885},\"healthPending\":null}",
+        "receipts": [
+          {
+            "revision": 1,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "temperate-town:initialize-health",
+              "sourceRevision": "legacy-player-health",
+              "attemptId": "temperate-town:initialize-health",
+              "expectedRevision": 0,
+              "evidence": "100"
+            },
+            "claim": "temperate-town-health-initialized",
+            "outcome": "{\"health\":100,\"healthMax\":100,\"healthRevision\":\"health:1\",\"lastActiveMs\":0,\"cooldownUntilMs\":0}"
+          },
+          {
+            "revision": 2,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "health:reserve",
+              "sourceRevision": "health:1",
+              "attemptId": "health:reserve:1",
+              "expectedRevision": 1,
+              "evidence": "{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:1\",\"attemptId\":\"temperate-town:damage:1\",\"expectedRevision\":2,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":7,\\\"source\\\":\\\"mob-kzd-2\\\",\\\"activeMs\\\":6185}\"}}"
+            },
+            "claim": "health-reserve:1",
+            "outcome": "{\"version\":1,\"kind\":\"health-reservation\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:1\",\"attemptId\":\"temperate-town:damage:1\",\"expectedRevision\":2,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":7,\\\"source\\\":\\\"mob-kzd-2\\\",\\\"activeMs\\\":6185}\"}}}"
+          },
+          {
+            "revision": 3,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "health:event",
+              "sourceRevision": "health:1",
+              "attemptId": "temperate-town:damage:1",
+              "expectedRevision": 2,
+              "evidence": "{\"kind\":\"damage\",\"amount\":7,\"source\":\"mob-kzd-2\",\"activeMs\":6185}"
+            },
+            "claim": "temperate-town-health:temperate-town:damage:1",
+            "outcome": "{\"version\":1,\"kind\":\"damage\",\"healthBefore\":100,\"healthAfter\":93,\"healthMax\":100,\"healthRevision\":\"health:3\",\"cooldownUntilMs\":6885,\"down\":false}"
+          },
+          {
+            "revision": 4,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "health:clear",
+              "sourceRevision": "health:1",
+              "attemptId": "health:clear:3",
+              "expectedRevision": 3,
+              "evidence": "[\"ordinary-player\",\"health:event\",\"health:1\",\"temperate-town:damage:1\",2,\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":7,\\\"source\\\":\\\"mob-kzd-2\\\",\\\"activeMs\\\":6185}\"]"
+            },
+            "claim": "health-clear:3",
+            "outcome": "{\"version\":1,\"kind\":\"health-clearance\",\"pending\":{\"version\":1,\"kind\":\"damage\",\"request\":{\"actorId\":\"ordinary-player\",\"source\":\"health:event\",\"sourceRevision\":\"health:1\",\"attemptId\":\"temperate-town:damage:1\",\"expectedRevision\":2,\"evidence\":\"{\\\"kind\\\":\\\"damage\\\",\\\"amount\\\":7,\\\"source\\\":\\\"mob-kzd-2\\\",\\\"activeMs\\\":6185}\"}}}"
+          },
+          {
+            "revision": 5,
+            "request": {
+              "actorId": "ordinary-player",
+              "source": "civ:garden-court-aid",
+              "sourceRevision": "health:3",
+              "attemptId": "5",
+              "expectedRevision": 4,
+              "evidence": "{\"clinic\":\"r4:healers-house:temperate:medium:01\",\"sourceVersion\":\"95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e\",\"healerId\":\"citizen:temperate-town:27193:-2:-4:garden-court-healer\",\"registrationRevision\":1,\"placement\":\"990c7049c2b2edd5526eccd4334af02846e254e6f19ad1c6ad37ba8563e3dfe9\",\"sourceRevision\":0,\"point\":[-1079,11,-2682]}"
+            },
+            "claim": "civ:garden-court-aid:5",
+            "outcome": "{\"version\":1,\"kind\":\"heal\",\"healthBefore\":93,\"healthAfter\":100,\"healthMax\":100,\"healthRevision\":\"health:5\",\"cooldownUntilMs\":6885,\"down\":false}"
+          }
+        ]
+      },
+      "neighborRefused": true,
+      "fullHealthRefused": true,
+      "exactColdHealth": true
+    },
+    "residents": {
+      "registered": 19,
+      "awake": 2,
+      "moving": {
+        "id": "citizen:temperate-town:27193:-2:-4:medium-011-bedroom-east",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-home-door",
+        "restored": false,
+        "actor": {
+          "id": "mob-kzd-4",
+          "position": [
+            -1046.4007364757974,
+            9,
+            -2675.624042111528
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "workday": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"citizen:temperate-town:27193:-2:-4:medium-011-bedroom-east\\\",\\\"placement\\\":\\\"990c7049c2b2edd5526eccd4334af02846e254e6f19ad1c6ad37ba8563e3dfe9\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":9,\\\"wait\\\":0,\\\"position\\\":[-1046.5534969717364,9,-2675.5527966081527]}}\",\"checksum\":\"24b3f361\"}",
+      "savedPosition": [
+        -1046.5534969717364,
+        9,
+        -2675.5527966081527
+      ],
+      "restored": {
+        "id": "citizen:temperate-town:27193:-2:-4:medium-011-bedroom-east",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-home-door",
+        "restored": true,
+        "actor": {
+          "id": "mob-kzd-a",
+          "position": [
+            -1046.6147351082218,
+            9,
+            -2675.5493807016005
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "exactColdWorkday": true
+    },
+    "placements": 14,
+    "exactColdOrdinarySave": true,
+    "placementSha256": "990c7049c2b2edd5526eccd4334af02846e254e6f19ad1c6ad37ba8563e3dfe9",
+    "pavedStageSha256": "9617b12d022b4e16e1d84fdf3618b51dd9a98c30dcd683b3de1c0d59aade2dfb",
+    "pass": true
+  },
+  "earlierCityRuns": [
+    {
+      "result": "Exited while the harness read the health authority before the active creature session mounted. The wait now handles the normal pending state."
+    },
+    {
+      "result": "The prepared Goblin was refused from the library interior before the test had verified that the adjacent target chunk was resident. The final test uses a native surveyed exterior stance and waits for resident terrain."
+    }
+  ],
+  "nativeDamageStances": [
+    {
+      "player": [
+        2801.5,
+        12,
+        1508.5
+      ],
+      "grounded": true,
+      "leading": [
+        {
+          "yaw": -1.5707963267948966,
+          "radius": 1.75,
+          "at": [
+            2799.5,
+            12,
+            1508.5
+          ]
+        },
+        {
+          "yaw": -1.5707963267948966,
+          "radius": 2.6,
+          "at": [
+            2798.5,
+            12,
+            1508.5
+          ]
+        },
+        {
+          "yaw": 1.5707963267948966,
+          "radius": 1.75,
+          "at": [
+            2803.5,
+            12,
+            1508.5
+          ]
+        },
+        {
+          "yaw": 1.5707963267948966,
+          "radius": 2.6,
+          "at": [
+            2804.5,
+            12,
+            1508.5
+          ]
+        }
+      ],
+      "options": 9
+    },
+    {
+      "player": [
+        0.5,
+        7,
+        0.5
+      ],
+      "grounded": true,
+      "leading": [
+        {
+          "yaw": -1.5707963267948966,
+          "radius": 1.25,
+          "at": [
+            -0.5,
+            7,
+            0.5
+          ]
+        },
+        {
+          "yaw": -1.5707963267948966,
+          "radius": 1.75,
+          "at": [
+            -1.5,
+            7,
+            0.5
+          ]
+        },
+        {
+          "yaw": -1.5707963267948966,
+          "radius": 2.6,
+          "at": [
+            -2.5,
+            7,
+            0.5
+          ]
+        },
+        {
+          "yaw": 1.5707963267948966,
+          "radius": 1.25,
+          "at": [
+            1.5,
+            7,
+            0.5
+          ]
+        }
+      ],
+      "options": 12
+    },
+    {
+      "player": [
+        2801.5,
+        9,
+        1502.5
+      ],
+      "grounded": true,
+      "leading": [
+        {
+          "yaw": -1.5707963267948966,
+          "radius": 1.25,
+          "at": [
+            2800.5,
+            9,
+            1502.5
+          ]
+        },
+        {
+          "yaw": -1.5707963267948966,
+          "radius": 1.75,
+          "at": [
+            2799.5,
+            9,
+            1502.5
+          ]
+        },
+        {
+          "yaw": -1.5707963267948966,
+          "radius": 2.6,
+          "at": [
+            2798.5,
+            9,
+            1502.5
+          ]
+        },
+        {
+          "yaw": 1.5707963267948966,
+          "radius": 1.25,
+          "at": [
+            2802.5,
+            10,
+            1502.5
+          ]
+        }
+      ],
+      "options": 10
+    }
+  ],
+  "combat": {
+    "passed": 5,
+    "failed": 0
+  },
+  "manifestAssets": 1246
+}

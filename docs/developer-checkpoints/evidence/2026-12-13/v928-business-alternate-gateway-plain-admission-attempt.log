@@ -1,0 +1,12 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 180000ms exceeded.
+    at wait (/workspace/Mythwrought/tests/aetherwilds-surveyed-gateway-browser.mjs:122:27)
+    at waitForWorld (/workspace/Mythwrought/tests/aetherwilds-surveyed-gateway-browser.mjs:165:9)
+    at /workspace/Mythwrought/tests/aetherwilds-surveyed-gateway-browser.mjs:1460:9 {
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.3

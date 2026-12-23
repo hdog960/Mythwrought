@@ -1,0 +1,75 @@
+{
+  "release": "20261214-sunbreak-sunharp-private-catalog-rc1",
+  "errors": [],
+  "pendingCanonicalReview": true,
+  "productionQualified": false,
+  "stockWorld": {
+    "seed": -1763390187,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "catalog": {
+    "checked": [
+      {
+        "canonicalId": "r1:farm-barn:desert:medium:002",
+        "sourceVersion": "e044287890473f66c6ff745a61108b8da08580d52c7a42ec5708087341f7d9e6",
+        "classes": [
+          "village"
+        ],
+        "turns": [
+          0
+        ],
+        "rooms": 0
+      },
+      {
+        "canonicalId": "r1:bathhouse:desert:small:002",
+        "sourceVersion": "501559c83313776b1ab4a4bbac5b2468ba0e5a3a25b4869e56f8ae8e996141b4",
+        "classes": [
+          "village"
+        ],
+        "turns": [
+          0
+        ],
+        "rooms": 0
+      }
+    ],
+    "offline": true,
+    "qualifiedVersions": 193,
+    "originalVersions": 3030,
+    "village": {
+      "biome": "desert",
+      "classification": "village",
+      "originalSizes": [
+        6,
+        8
+      ],
+      "minimumResidents": 8,
+      "qualifiedVersions": 25,
+      "uniqueBuildingCapacity": 21,
+      "missingRoles": [],
+      "byCount": [
+        {
+          "count": 6,
+          "possibleBeds": 8,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 7,
+          "possibleBeds": 10,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 8,
+          "possibleBeds": 12,
+          "state": "ready-for-terrain-survey"
+        }
+      ]
+    },
+    "fetched": [
+      "/assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+      "/assets/civilization/ordinary-desert-production/catalog.json.gz",
+      "/assets/civilization/ordinary-desert-production/services/e044287890473f66c6ff745a61108b8da08580d52c7a42ec5708087341f7d9e6.json.gz",
+      "/assets/civilization/ordinary-desert-production/services/501559c83313776b1ab4a4bbac5b2468ba0e5a3a25b4869e56f8ae8e996141b4.json.gz"
+    ]
+  },
+  "stage": "exact original Village catalog and building payloads verified offline"
+}

@@ -1,0 +1,103 @@
+{
+  "release": "20261211-polish-ambience-rc1",
+  "testedHead": "04753b61883c60c67c904fced3f215661a066c5a",
+  "canonicalRuntimeHead": "ab7a188fa8d9bf2d437c0a5727310bb78692e494",
+  "source": {
+    "originalUnityHead": "57a119b6dd37ebb531ec53d6c6faa1bfce64d11d",
+    "cues": "0d2feed79c7c2a4401888658dad1304b74fede1c",
+    "loops": "8c89ae8e76f1ef6b1817d3ac02b831762c244dc3"
+  },
+  "manifestSha256": "82ed2c54b20250fdd16b7edc0a49951e7805c214891ca319cef82c6dbd01c530",
+  "cacheSources": 926,
+  "publicAssets": 924,
+  "recorderSha256": "43236373ec509133238c0f36a417f8cf018da77de5ee26a30030aaf9a3a7e891",
+  "focusedTestsPassed": 53,
+  "installedAudio": {
+    "release": "20261211-polish-ambience-rc1",
+    "chromium": "156.0.8078.79",
+    "loopFingerprints": {
+      "plains": 343015143,
+      "desert": 3998763764,
+      "cave": 1286437632
+    },
+    "initialJourney": {
+      "contexts": [
+        "running"
+      ],
+      "starts": [
+        343015143,
+        3998763764,
+        1286437632
+      ],
+      "active": [
+        1286437632
+      ],
+      "peak": 1
+    },
+    "cavePose": {
+      "x": 150.5,
+      "feet": -30.99,
+      "z": 128.5
+    },
+    "menuSuspended": true,
+    "ambientMuteSilentWithEffectsEnabled": true,
+    "ambientRearmedWithEffectsMuted": true,
+    "saveBytesPreserved": true,
+    "saveSha256": "bc6308709db42396e143af72c7a10d7be616953fc9150b1e4836441f09b46994"
+  },
+  "installationRehearsal": {
+    "priorRelease": "20261211-polish-edit-sound-rc1",
+    "release": "20261211-polish-ambience-rc1",
+    "chromium": "156.0.8078.79",
+    "withheldAsset": "src/polish/ambience/loops.mjs",
+    "historicalGenerator": "mythwrought-world-ascension-v41",
+    "retainedPreviousAssets": 922,
+    "verifiedCandidateAssets": 924,
+    "incompleteCandidateRefused": true,
+    "previousColdOfflineBoot": true,
+    "updatedColdOfflineBoot": true,
+    "lunarRenderer": "refined",
+    "historicalBytesPreserved": true,
+    "offlineRecControls": 1,
+    "offlineConfiguredSeconds": 30,
+    "media": {
+      "canvasStream": true,
+      "recorder": true,
+      "mp4": true,
+      "webm": true
+    }
+  },
+  "reproduce": [
+    "node scripts/ci/build-stage-cache-manifest.mjs --check",
+    "node --test tests/polish/ambience-loops.test.mjs tests/polish/sound/*.test.mjs tests/gameplay-recorder.test.mjs tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs",
+    "Serve this exact checkout over loopback HTTP, then run node tests/polish/ambience-browser.mjs with optional MYTHWROUGHT_AMBIENCE_URL."
+  ],
+  "scope": [
+    "Chromium ran the native Web Audio source, menu and storage paths with an installed, offline application.",
+    "The retained native tests cover six PCM loops, four occasional cues, and the two-loop crossfade bound.",
+    "The live route used local-only test positions in the real seed-180 terrain. The active loop peak observed on that route was one.",
+    "Actual playback and REC duration on physical iPhone remain open."
+  ],
+  "verifiedEditSoundReplay": {
+    "release": "20261211-polish-ambience-rc1",
+    "chromium": "156.0.8078.79",
+    "persistedEvents": [
+      0.13441666666666666,
+      0.09241666666666666
+    ],
+    "storedWorldSha256": "8de267b29611ae562901ab7ddbd8d2b73830e8dcb81b2245c7591f1f572ff3fd",
+    "saveAfterReloadExact": true,
+    "trustedAudioContexts": 1,
+    "rejectedEditSilent": true,
+    "mutedEditSilent": true,
+    "recorder": {
+      "fps": 24,
+      "audioTracks": 0,
+      "videoTracks": 1,
+      "dimensions": [
+        596,
+        369
+      ]
+    }
+  }
+}

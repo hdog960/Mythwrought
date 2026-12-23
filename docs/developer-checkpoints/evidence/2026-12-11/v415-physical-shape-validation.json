@@ -1,0 +1,210 @@
+{
+  "release": "20261211-voxel-shape-validation-rc1",
+  "runtimeHead": "fcdf7247c7a52508f7ca008a9731ea3ab89593ce",
+  "cacheManifestSha256": "21d3ee82b85ac929ae5939715e3a85a9e539f3ad35b4e0a0933993593b3d1f32",
+  "verifiedManifestEntries": 918,
+  "nativeTestsPassed": 67,
+  "exactNativeStage": true,
+  "descriptorBenchmark": {
+    "descriptorsPerSample": 204800,
+    "legacyMs": [
+      86,
+      32,
+      31,
+      44
+    ],
+    "numericMs": [
+      32,
+      35,
+      16,
+      21
+    ],
+    "acceptedDescriptorsUnchanged": true,
+    "sparseDescriptorsRefused": true
+  },
+  "chromiumTown": {
+    "release": "20261211-voxel-shape-validation-rc1",
+    "chromium": "156.0.8078.79",
+    "site": "civ:surface-v1:180:3:3",
+    "seed": 180,
+    "generator": "mythwrought-world-ascension-v45",
+    "placementSha256": "6910f145d82ba4f15375a3e80c2bc950bad9cd16af2e64b1927a72eaa97fb668",
+    "placementReceiptRevision": 1,
+    "entrances": [
+      {
+        "id": "r1:tavern:desert:large:002",
+        "anchor": {
+          "at": [
+            2542,
+            13,
+            2704
+          ],
+          "facing": "north",
+          "road": true
+        }
+      }
+    ],
+    "exactColdWorld": true,
+    "road": {
+      "receiptRevision": 2,
+      "pavingCells": 870,
+      "walk": {
+        "from": [
+          2544,
+          11,
+          2698
+        ],
+        "to": [
+          2545,
+          12,
+          2698
+        ]
+      },
+      "witnessStorageBytes": 248572,
+      "retainedApproachWalk": {
+        "from": [
+          2694,
+          13,
+          2694
+        ],
+        "to": [
+          2693,
+          14,
+          2694
+        ]
+      }
+    },
+    "dunefluteTown": {
+      "exactColdSidecars": true,
+      "exactPavingAfterStockSave": true,
+      "exactRoadReceiptRetry": true
+    },
+    "primaryPlacementIdentities": {
+      "recordedPlacements": [
+        {
+          "canonicalId": "r1:tavern:desert:large:002",
+          "sourceVersion": "bc09cf4463eb94efe17346a5394f074f1a596462af9dcf7a8cdbe5944ca40b04",
+          "origin": [
+            2532,
+            12,
+            2703
+          ],
+          "turns": 0
+        },
+        {
+          "canonicalId": "r1:house:desert:medium:011",
+          "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+          "origin": [
+            2479,
+            8,
+            2717
+          ],
+          "turns": 2
+        },
+        {
+          "canonicalId": "r1:house:desert:medium:010",
+          "sourceVersion": "36770197b6debcb95140b6f3c8c6b39d0031c56874f15b0a5435be211e6ce2fc",
+          "origin": [
+            2581,
+            12,
+            2620
+          ],
+          "turns": 0
+        },
+        {
+          "canonicalId": "r2:butcher:desert:small:01",
+          "sourceVersion": "dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b",
+          "origin": [
+            2618,
+            13,
+            2713
+          ],
+          "turns": 1
+        },
+        {
+          "canonicalId": "r1:house:desert:medium:019",
+          "sourceVersion": "d2d49f26517d9c94aa7b74225de49e63c9963f437924bbd2514b3a997904ee0b",
+          "origin": [
+            2542,
+            11,
+            2600
+          ],
+          "turns": 0
+        },
+        {
+          "canonicalId": "r2:market-square:desert:medium:04",
+          "sourceVersion": "24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38",
+          "origin": [
+            2541,
+            13,
+            2645
+          ],
+          "turns": 2
+        },
+        {
+          "canonicalId": "r1:house:desert:medium:015",
+          "sourceVersion": "b256f2e8b47e266823c8c33e2ceec5c7d4c23a42524473cb0745fb31105744e2",
+          "origin": [
+            2545,
+            13,
+            2553
+          ],
+          "turns": 1
+        },
+        {
+          "canonicalId": "r1:stable:desert:medium:001",
+          "sourceVersion": "586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d",
+          "origin": [
+            2675,
+            10,
+            2728
+          ],
+          "turns": 1
+        },
+        {
+          "canonicalId": "r1:house:desert:medium:018",
+          "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+          "origin": [
+            2731,
+            11,
+            2725
+          ],
+          "turns": 3
+        },
+        {
+          "canonicalId": "r2:theater:desert:small:01",
+          "sourceVersion": "d7bb48c36fb0d6ddcd626468380217b9741044378cda9f87a2831b3257ba1cc4",
+          "origin": [
+            2610,
+            9,
+            2676
+          ],
+          "turns": 2
+        },
+        {
+          "canonicalId": "r2:temple:desert:small:03",
+          "sourceVersion": "d5e3680e2e4f388ac9e639deddfb076de5eea070258547847331330bea515ff0",
+          "origin": [
+            2654,
+            14,
+            2678
+          ],
+          "turns": 1
+        },
+        {
+          "canonicalId": "r1:house:desert:small:011",
+          "sourceVersion": "b5e99f21e34862c4285010c1b2c853158833096b994dc92cfbb2af3973858c84",
+          "origin": [
+            2573,
+            10,
+            2731
+          ],
+          "turns": 3
+        }
+      ],
+      "foreignPoseRefused": true,
+      "exactLegacyRetry": true
+    }
+  },
+  "recorderEvidence": "v415-offline-recorder.json"
+}

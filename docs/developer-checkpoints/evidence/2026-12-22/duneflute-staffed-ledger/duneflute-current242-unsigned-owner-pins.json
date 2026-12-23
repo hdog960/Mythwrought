@@ -1,0 +1,183 @@
+{
+  "unsigned": true,
+  "head": "4f630608e51b5d706e457b3fa028dd7b6c6dfb29",
+  "base": "e088b69d44df619eece607bc84eaa7d588e4808b",
+  "baselineSha256": "1da5eb64eb2d4badca93e1c1f2e9ad24cf5472469ab38aeba28d778b93af4f2d",
+  "subject": {
+    "canonicalId": "r1:tavern:desert:large:002",
+    "sourceVersion": "bc09cf4463eb94efe17346a5394f074f1a596462af9dcf7a8cdbe5944ca40b04",
+    "role": "staffed-ledger",
+    "placementContractSha256": "35cd7de025bc4a80ef218a2c878e7ba8b697aedeec43780d4ac6bba88b58fcd6",
+    "prefabDependenciesSha256": "1b54d493083bf7987bd02671cf4f79fb64e1f73835e4028bf013ec6ac38125fa"
+  },
+  "decision": "a8bf548f29d3777de602c7b6f5e07dbb20dff9ce9879ab8335a3203b84be47df",
+  "proofs": [
+    {
+      "scope": {
+        "site": "civ:surface-v1:1467945716:3:-1",
+        "seed": 1467945716,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "warm": "dd40ae4e10bc094e33a8f5e588d39134b8a0261251f3e46cd9989acbe766cf9e",
+      "cold": "59cc31542241e9bfda9d5e2e08dfba5269736e18e8f4ebeaaea458673e6fc113",
+      "workday": "23dea64ce095ebe90163789d9e2da2eebbc56e11f843bee3d354d62b5d7b02e8"
+    },
+    {
+      "scope": {
+        "site": "civ:surface-v1:1417612859:0:-4",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120"
+      },
+      "fullInstalled": "33ec7b276fd5ad80f993039cb1c16026d51e280703ef286b7895e6190b791316",
+      "workday": "7db47286beae27cc30a9a168191db7e60bcabf4f4fa61a41f9db55247fae3b91"
+    }
+  ],
+  "visual": "4b5adab58767df48c8f2f469a361736e8cca7342d6e6102522e75d5b0c5a3db7",
+  "documents": [
+    {
+      "schema": "mythwrought.production-qualification-receipt.v1",
+      "kind": "prefab",
+      "subject": {
+        "canonicalId": "r1:tavern:desert:large:002",
+        "sourceVersion": "bc09cf4463eb94efe17346a5394f074f1a596462af9dcf7a8cdbe5944ca40b04",
+        "role": "staffed-ledger",
+        "placementContractSha256": "35cd7de025bc4a80ef218a2c878e7ba8b697aedeec43780d4ac6bba88b58fcd6",
+        "prefabDependenciesSha256": "1b54d493083bf7987bd02671cf4f79fb64e1f73835e4028bf013ec6ac38125fa"
+      },
+      "evidence": {
+        "structure": {
+          "assertion": "structure",
+          "artifactSha256": "bc09cf4463eb94efe17346a5394f074f1a596462af9dcf7a8cdbe5944ca40b04"
+        },
+        "collision": {
+          "assertion": "collision",
+          "artifactSha256": "469664d8d3752e465c7271e368bcfef578ab34142da0ac463b340480b0e0d464"
+        },
+        "entrance": {
+          "assertion": "entrance",
+          "artifactSha256": "469664d8d3752e465c7271e368bcfef578ab34142da0ac463b340480b0e0d464"
+        },
+        "foundationContract": {
+          "assertion": "foundationContract",
+          "artifactSha256": "469664d8d3752e465c7271e368bcfef578ab34142da0ac463b340480b0e0d464"
+        },
+        "renderBudget": {
+          "assertion": "renderBudget",
+          "artifactSha256": "469664d8d3752e465c7271e368bcfef578ab34142da0ac463b340480b0e0d464"
+        },
+        "visual": {
+          "assertion": "visual",
+          "artifactSha256": "4b5adab58767df48c8f2f469a361736e8cca7342d6e6102522e75d5b0c5a3db7"
+        },
+        "authoredRole": {
+          "assertion": "authoredRole",
+          "artifactSha256": "469664d8d3752e465c7271e368bcfef578ab34142da0ac463b340480b0e0d464"
+        }
+      }
+    },
+    {
+      "schema": "mythwrought.production-qualification-receipt.v1",
+      "kind": "site",
+      "subject": {
+        "canonicalId": "r1:tavern:desert:large:002",
+        "sourceVersion": "bc09cf4463eb94efe17346a5394f074f1a596462af9dcf7a8cdbe5944ca40b04",
+        "role": "staffed-ledger",
+        "placementContractSha256": "35cd7de025bc4a80ef218a2c878e7ba8b697aedeec43780d4ac6bba88b58fcd6",
+        "prefabDependenciesSha256": "1b54d493083bf7987bd02671cf4f79fb64e1f73835e4028bf013ec6ac38125fa"
+      },
+      "scope": {
+        "site": "civ:surface-v1:1467945716:3:-1",
+        "seed": 1467945716,
+        "generator": "mythwrought-world-ascension-v120",
+        "classification": "city",
+        "biome": "desert",
+        "turns": 0,
+        "origin": [
+          2712,
+          11,
+          -342
+        ],
+        "baselineSha256": "1da5eb64eb2d4badca93e1c1f2e9ad24cf5472469ab38aeba28d778b93af4f2d",
+        "runtimeDependenciesSha256": "daf4be349c024d2fb2871e1e45df7506e69ed33c6d239fc5c6ca850089a5c2b8",
+        "placementSha256": "40de628e49f0e7239c79e3f5b77344e4e6cda7ddeba70e50fb02ac03ca0ef988",
+        "pavingSha256": "4749e585a721235d2abc50870df73330bf0e1c515e8dda6403b8215cae12a45d",
+        "placementAuthority": "ordinary",
+        "servicePath": "ordinary"
+      },
+      "evidence": {
+        "bearing": {
+          "assertion": "bearing",
+          "artifactSha256": "c0056a8d85e912ad2269f8e24f2dbcafb138517647cc9abcc6badd3e8a3da75f"
+        },
+        "road": {
+          "assertion": "road",
+          "artifactSha256": "27ddd9fe2216023f447eea13e00eb6bddc24af819fcee5050e0bd64f255eb6fc"
+        },
+        "gameplay": {
+          "assertion": "gameplay",
+          "artifactSha256": "dd40ae4e10bc094e33a8f5e588d39134b8a0261251f3e46cd9989acbe766cf9e"
+        },
+        "settingsSave": {
+          "assertion": "settingsSave",
+          "artifactSha256": "dd40ae4e10bc094e33a8f5e588d39134b8a0261251f3e46cd9989acbe766cf9e"
+        },
+        "offlineRecovery": {
+          "assertion": "offlineRecovery",
+          "artifactSha256": "59cc31542241e9bfda9d5e2e08dfba5269736e18e8f4ebeaaea458673e6fc113"
+        }
+      }
+    },
+    {
+      "schema": "mythwrought.production-qualification-receipt.v1",
+      "kind": "site",
+      "subject": {
+        "canonicalId": "r1:tavern:desert:large:002",
+        "sourceVersion": "bc09cf4463eb94efe17346a5394f074f1a596462af9dcf7a8cdbe5944ca40b04",
+        "role": "staffed-ledger",
+        "placementContractSha256": "35cd7de025bc4a80ef218a2c878e7ba8b697aedeec43780d4ac6bba88b58fcd6",
+        "prefabDependenciesSha256": "1b54d493083bf7987bd02671cf4f79fb64e1f73835e4028bf013ec6ac38125fa"
+      },
+      "scope": {
+        "site": "civ:surface-v1:1417612859:0:-4",
+        "seed": 1417612859,
+        "generator": "mythwrought-world-ascension-v120",
+        "classification": "city",
+        "biome": "desert",
+        "turns": 0,
+        "origin": [
+          425,
+          10,
+          -2753
+        ],
+        "baselineSha256": "1da5eb64eb2d4badca93e1c1f2e9ad24cf5472469ab38aeba28d778b93af4f2d",
+        "runtimeDependenciesSha256": "6e72e2a1dca760444432aa31796bf686b3915bd84d9e4b76faa6cf23b1f27902",
+        "placementSha256": "30d6161e9453982fcdd3d76515f18e0f7bd855fe58883a1e1da1e47aea983db7",
+        "pavingSha256": "b40cd63eba72ddf539e319a111af449dc5b4ea2e5525828a9d95ac074a7bed5a",
+        "placementAuthority": "ordinary",
+        "servicePath": "ordinary"
+      },
+      "evidence": {
+        "bearing": {
+          "assertion": "bearing",
+          "artifactSha256": "64e2f3f3d69888d7e32def4863eec96160bf67cdb5db76b4d41a74acfc52eb88"
+        },
+        "road": {
+          "assertion": "road",
+          "artifactSha256": "50040bf72557faf7441e278bace2136553e7170cb520c845d738abe804cb8c0d"
+        },
+        "gameplay": {
+          "assertion": "gameplay",
+          "artifactSha256": "33ec7b276fd5ad80f993039cb1c16026d51e280703ef286b7895e6190b791316"
+        },
+        "settingsSave": {
+          "assertion": "settingsSave",
+          "artifactSha256": "33ec7b276fd5ad80f993039cb1c16026d51e280703ef286b7895e6190b791316"
+        },
+        "offlineRecovery": {
+          "assertion": "offlineRecovery",
+          "artifactSha256": "33ec7b276fd5ad80f993039cb1c16026d51e280703ef286b7895e6190b791316"
+        }
+      }
+    }
+  ]
+}

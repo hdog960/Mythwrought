@@ -1,0 +1,67 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 189,
+  "newlyAdmitted": 1,
+  "entries": [
+    {
+      "canonicalId": "r1:inn:enchanted-forest:small:004",
+      "sourceVersion": "0ded9d0a23362ca62507d4192258f6fe5dca041db84e2683a9cdfb9afdb4dac4",
+      "turns": 3,
+      "status": "pending-canonical-review",
+      "native": "sha256:167314ddf793845ce36d4b754a5fc76624ab1e45a059a2afed09371f0a13c278#r1:inn:enchanted-forest:small:004",
+      "functional": "sha256:ff705f91dacac91bd4fcc4e4eb86d1b762463498b66166014d42e1d9c011a145#r1:inn:enchanted-forest:small:004",
+      "natural": [
+        {
+          "scope": {
+            "seed": -1928978366,
+            "generator": "mythwrought-world-ascension-v120",
+            "site": "civ:surface-v1:-1928978366:-2:-4"
+          },
+          "origin": [
+            -973,
+            11,
+            -2790
+          ],
+          "foundations": 1261,
+          "stageSha256": "bea7cfe3e6c4274404ac10cef4cdf795d88d8103666001ec2b7b0190d7a64dcf",
+          "pavedStageSha256": "e78ba3c515370f4fa4aa4821659e68d2415353d6f7c483aed558e5f16e61848f",
+          "evidence": "sha256:4762594a041f6d81ef41bdb54d7f2ed162fedb24f760a06464bcde06000e9cbb#r1:inn:enchanted-forest:small:004"
+        },
+        {
+          "scope": {
+            "seed": 167826651,
+            "generator": "mythwrought-world-ascension-v120",
+            "site": "civ:surface-v1:167826651:-1:-1"
+          },
+          "origin": [
+            -295,
+            10,
+            -419
+          ],
+          "foundations": 1197,
+          "stageSha256": "356718e7c9d6d3c87bc82195b71a7829625c67b8a2052908aa65529e37b83bd4",
+          "pavedStageSha256": "f13d284fdb1a3b7d23858522072e746a30788d20658e997c383736ffff4ce358",
+          "evidence": "sha256:bab4cb932c40c6c6fdbe83215f5ec64059736160eaa23f7610aaecba687816f0#r1:inn:enchanted-forest:small:004"
+        }
+      ],
+      "roof": {
+        "asset": "live:wood",
+        "cells": 753
+      },
+      "classes": [
+        "village"
+      ],
+      "role": "staffed paid lodging",
+      "source": {
+        "path": "src/building-pool/unified/hospitality-courtyards.mjs",
+        "blob": "d6c776ac79d4e41190366ac735f989632618edc1"
+      },
+      "nativeSnapshot": "74c64fde02bbd3daefda91c052f4b74cdb7319fdd1d033dcdc3c071111cea9a7",
+      "guestRooms": 2,
+      "originalVisual": "sha256:d9ae9dd37abeb76e0d99ac2642b8c42f1f0beacaed0a4fa834c358dc78409e15#r1:inn:enchanted-forest:small:004",
+      "placementContractSha256": "4031c0d2a19097d4791432dcc874c12d94d3ca2d5e18498087d23f2def4a14a5"
+    }
+  ]
+}

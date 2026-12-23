@@ -1,0 +1,179 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v78",
+  "release": "20261214-desert-town-recovery-and-return-rc1",
+  "hollowRelease": "20261214-windcut-crossing-and-bearing-cache-rc1",
+  "stage": "stock Return Route resumed at the original south landing and recovered offline",
+  "errors": [],
+  "groundStops": [],
+  "resume": {
+    "revision": 23,
+    "south": {
+      "x": 282.50000045442886,
+      "z": 531.6267958047202,
+      "feet": 9,
+      "yaw": 0.0000013332207395093651,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "receipts": [
+      {
+        "source": "adventure:quest:accept",
+        "claim": "discovery:quest:frontier-survey-return-route",
+        "revision": 1,
+        "outcome": {
+          "quest": "discovery:quest:frontier-survey-return-route"
+        }
+      },
+      {
+        "source": "frontier-crossing-completed",
+        "claim": "gleamstep-north-to-south",
+        "revision": 2,
+        "outcome": {
+          "id": "gleamstep-north-to-south",
+          "from": [
+            282,
+            9,
+            486
+          ],
+          "to": [
+            282,
+            9,
+            531
+          ]
+        }
+      }
+    ]
+  },
+  "landings": [
+    {
+      "x": 282.49999999552114,
+      "z": 486.2625268311563,
+      "feet": 9,
+      "yaw": -3.1415926435641817,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    }
+  ],
+  "completed": {
+    "completionClaim": "discovery:quest:frontier-survey-return-route:complete",
+    "stage": 1,
+    "status": "completed"
+  },
+  "saved": {
+    "revision": 28,
+    "original": {
+      "seed": 27206,
+      "generator": "mythwrought-world-ascension-v78",
+      "dimension": "overworld",
+      "startTime": 720000000,
+      "spawn": {
+        "x": 0.5,
+        "y": 6,
+        "z": 0.5,
+        "yaw": 3.141592653589793,
+        "pitch": -0.12
+      },
+      "profile": {
+        "generator": "mythwrought-world-ascension-v78",
+        "kind": "mythwrought-generation-profile",
+        "seed": 27206,
+        "version": 1
+      }
+    },
+    "player": {
+      "id": 1,
+      "dimension": "overworld",
+      "pose": {
+        "x": 282.49999999552114,
+        "y": 9,
+        "z": 486.2625268311563,
+        "yaw": -3.1415926435641817,
+        "pitch": -0.22
+      }
+    },
+    "statistics": {
+      "lifetime": 1,
+      "historicalLives": 0,
+      "currentTime": 358770000,
+      "totalTime": 358770000,
+      "activeHistoricalLives": 0,
+      "fastestSuccessful": null,
+      "bossTimes": {},
+      "discoveredColumns": 2436,
+      "materializedColumns": 2436
+    },
+    "paused": false,
+    "replayBacklog": false,
+    "health": 100,
+    "inventory": {}
+  },
+  "receipts": [
+    {
+      "source": "adventure:quest:accept",
+      "claim": "discovery:quest:frontier-survey-return-route",
+      "revision": 1,
+      "outcome": {
+        "quest": "discovery:quest:frontier-survey-return-route"
+      }
+    },
+    {
+      "source": "frontier-crossing-completed",
+      "claim": "gleamstep-north-to-south",
+      "revision": 2,
+      "outcome": {
+        "id": "gleamstep-north-to-south",
+        "from": [
+          282,
+          9,
+          486
+        ],
+        "to": [
+          282,
+          9,
+          531
+        ]
+      }
+    },
+    {
+      "source": "frontier-crossing-completed",
+      "claim": "gleamstep-south-to-north",
+      "revision": 3,
+      "outcome": {
+        "id": "gleamstep-south-to-north",
+        "from": [
+          282,
+          9,
+          531
+        ],
+        "to": [
+          282,
+          9,
+          486
+        ]
+      }
+    },
+    {
+      "source": "adventure:quest:complete",
+      "claim": "discovery:quest:frontier-survey-return-route:complete",
+      "revision": 4,
+      "outcome": {
+        "questId": "discovery:quest:frontier-survey-return-route",
+        "definitionVersion": 1,
+        "attempt": 1,
+        "scope": {
+          "worldId": "world:27206",
+          "profileId": "mythwrought-world-ascension-v78",
+          "generation": "adventure:gleamstep-return-route",
+          "actorId": "player:veilreach"
+        },
+        "objectiveCounts": {
+          "discovery:objective:frontier-survey-north-to-south": 1,
+          "discovery:objective:frontier-survey-south-to-north": 1
+        }
+      }
+    }
+  ]
+}

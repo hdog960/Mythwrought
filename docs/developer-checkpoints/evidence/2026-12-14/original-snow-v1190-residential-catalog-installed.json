@@ -1,0 +1,118 @@
+{
+  "release": "20261214-ordinary-city-catalog-cache-rc1",
+  "errors": [],
+  "stockWorld": {
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v56"
+  },
+  "catalog": {
+    "checked": [
+      {
+        "canonicalId": "r1:house:snow:medium:003",
+        "sourceVersion": "7e54ae979037a9ecb556f011cc2ab05b136cd3d03a239b07874174b2bf381612",
+        "classes": [
+          "city",
+          "town",
+          "village"
+        ],
+        "turns": [
+          0
+        ],
+        "rooms": 1
+      },
+      {
+        "canonicalId": "r1:house:snow:medium:005",
+        "sourceVersion": "3f0ff99c7f1b4f22002f89f6d037ebf016d375018c0c91241fa89a603bd61ca7",
+        "classes": [
+          "city",
+          "town",
+          "village"
+        ],
+        "turns": [
+          0
+        ],
+        "rooms": 1
+      },
+      {
+        "canonicalId": "r1:house:snow:medium:006",
+        "sourceVersion": "6e67f2fe8657698efc4e77d5776b101bcae457d3082f2bf8fac62b761e4eacfd",
+        "classes": [
+          "city",
+          "town",
+          "village"
+        ],
+        "turns": [
+          0
+        ],
+        "rooms": 1
+      },
+      {
+        "canonicalId": "r1:house:snow:small:010",
+        "sourceVersion": "05a7a3303d9773d1747c298fb944ec855e818f1f9d04b58e0eaab3c028e02bb8",
+        "classes": [
+          "town",
+          "village"
+        ],
+        "turns": [
+          0
+        ],
+        "rooms": 1
+      }
+    ],
+    "offline": true,
+    "qualifiedVersions": 168,
+    "originalVersions": 3030,
+    "town": {
+      "biome": "snow",
+      "classification": "town",
+      "originalSizes": [
+        12,
+        16
+      ],
+      "minimumResidents": 16,
+      "qualifiedVersions": 28,
+      "uniqueBuildingCapacity": 28,
+      "missingRoles": [
+        "market",
+        "craft",
+        "specialized-trade"
+      ],
+      "byCount": [
+        {
+          "count": 12,
+          "possibleBeds": 24,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 13,
+          "possibleBeds": 27,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 14,
+          "possibleBeds": 29,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 15,
+          "possibleBeds": 31,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 16,
+          "possibleBeds": 33,
+          "state": "insufficient-settlement-functions"
+        }
+      ]
+    },
+    "fetched": [
+      "/assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+      "/assets/civilization/ordinary-desert-production/catalog.json.gz",
+      "/assets/civilization/ordinary-desert-production/housing/7e54ae979037a9ecb556f011cc2ab05b136cd3d03a239b07874174b2bf381612.json.gz",
+      "/assets/civilization/ordinary-desert-production/housing/3f0ff99c7f1b4f22002f89f6d037ebf016d375018c0c91241fa89a603bd61ca7.json.gz",
+      "/assets/civilization/ordinary-desert-production/housing/6e67f2fe8657698efc4e77d5776b101bcae457d3082f2bf8fac62b761e4eacfd.json.gz",
+      "/assets/civilization/ordinary-desert-production/housing/05a7a3303d9773d1747c298fb944ec855e818f1f9d04b58e0eaab3c028e02bb8.json.gz"
+    ]
+  },
+  "stage": "exact original Town catalog and building payloads verified offline"
+}

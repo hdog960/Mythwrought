@@ -1,0 +1,174 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1467945716,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1467945716:3:-1",
+    "classification": "city",
+    "biome": "desert",
+    "center": [
+      2719,
+      8,
+      -333
+    ],
+    "radius": 48,
+    "minY": 5,
+    "maxY": 10,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      260,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 2,
+  "archiveReads": 2,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r1:bathhouse:desert:medium:001",
+      "sourceVersion": "819f017cbe1057b9b16bc9d2eabd2072f72cdbd9a126a8294f90ef02550319f0",
+      "role": "auxiliary",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 10,
+      "indexedRefusals": 0,
+      "refusals": {
+        "entrance": 6,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          2719,
+          10,
+          -341
+        ],
+        "turns": 0,
+        "foundations": 700,
+        "stageSha256": "71248ee6057f3ba2fd9d10ec8f0009dee62d764a7d119a8232455c44f40d5747",
+        "mountedEntrances": [
+          {
+            "at": [
+              2729,
+              11,
+              -340
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "occupation": "bath-attendant",
+          "route": [
+            [
+              2724.5,
+              11,
+              -335.5
+            ],
+            [
+              2724.5,
+              11,
+              -333.5
+            ],
+            [
+              2724.5,
+              11,
+              -330.5
+            ],
+            [
+              2724.5,
+              11,
+              -328.5
+            ]
+          ],
+          "publicCell": [
+            2726,
+            11,
+            -331
+          ]
+        }
+      }
+    },
+    {
+      "canonicalId": "r1:farm-barn:desert:medium:001",
+      "sourceVersion": "62f4d20c7d167e1000331b68c227dca707a8a03af9fc05af2cdc9cca864298be",
+      "role": "auxiliary",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 496,
+      "indexedRefusals": 165,
+      "refusals": {
+        "entrance": 297,
+        "plot-surface": 132,
+        "foundation-depth": 39,
+        "surface-rise": 24,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          2737,
+          10,
+          -335
+        ],
+        "turns": 0,
+        "foundations": 1494,
+        "stageSha256": "b077c5d666cd14975a841dea801575670f79622a6069e905dc2d4c346afa4df0",
+        "mountedEntrances": [
+          {
+            "at": [
+              2749,
+              11,
+              -334
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "occupation": "barn-worker",
+          "route": [
+            [
+              2749.5,
+              11,
+              -331.5
+            ],
+            [
+              2749.5,
+              11,
+              -326.5
+            ],
+            [
+              2749.5,
+              11,
+              -325.5
+            ],
+            [
+              2749.5,
+              11,
+              -321.5
+            ],
+            [
+              2749.5,
+              11,
+              -317.5
+            ]
+          ],
+          "publicCell": [
+            2751,
+            11,
+            -331
+          ]
+        }
+      }
+    }
+  ],
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 17829
+}

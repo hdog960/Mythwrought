@@ -1,0 +1,174 @@
+{
+  "scope": "Controlled native upper terrain composition of three independently mounted authenticated roofs. Installation, physical-device performance, complete structures, and catalog admission remain outstanding for the new owner.",
+  "publishedBase": "625a81422d585c970bed9a85673cd724f42693be",
+  "publishedRuntime": "v1239",
+  "world": {
+    "seed": 180,
+    "generator": "mythwrought-upper-veilreach-v2",
+    "owner": [
+      5,
+      4,
+      8
+    ],
+    "top": 147,
+    "terrainBytes": 549720,
+    "waterBytes": 0
+  },
+  "bounds": {
+    "stageBytes": 2097152,
+    "ownerUploadBytes": 884736,
+    "roofVertices": 12000,
+    "roofIndices": 24000,
+    "roofBytes": 432000
+  },
+  "nativeMethod": "Each exact compressed source payload was checked against its frozen source version. Fixtures were translated independently over the same untouched natural owner without overlap. The baseline executes the published composer and indexer blobs. Candidate final bytes matched the independent concatenation of the baseline indexer results with the same Pack 3 suffix. The retained backing bound sums distinct source buffers and the two final draw buffers. It measures typed array backing bytes.",
+  "candidateSourceSha256": {
+    "src/indexed-terrain-geometry.mjs": "5d72dab6e44aaff19b3670d5451e0c63fbd8b9ee83119c94ad0713a1557b7b4a",
+    "src/terrain-mesh-composition.mjs": "375911b48aac100cf343be580e68e4ade805bf83f07843ccb97d469cbeab3bd3"
+  },
+  "witnesses": [
+    {
+      "id": "r1:house:desert:medium:005",
+      "version": "14a3ebea74e6b547f83734000a1bc113b29dcd366aaedf658bc020f4c9ea555f",
+      "cells": 84,
+      "terrain": "2bd96585ff7839c3eff8dca55940b4c21d663ad642a570356898976357d40008",
+      "refusal": "Indexed upper terrain exceeds the staging budget",
+      "previousBackingBytes": 2271096,
+      "currentBackingBytes": 1690836,
+      "drawBytes": 769068,
+      "vertices": 19234,
+      "indices": 38322,
+      "vertexSha256": "40162da83b1ddcad559d54f7946aece9d9cdf69449c5f8a7ebf66bfc33e1281c",
+      "indexSha256": "aac403612c20707e692034a81e2a9d8c622a6c1066126665d84660f882efb076"
+    },
+    {
+      "id": "r1:house:enchanted-forest:small:002",
+      "version": "cc6667ba5280b4e2dffa446aaa90cfb62998b2491902c6da73c065237e5ca844",
+      "cells": 66,
+      "terrain": "2bd96585ff7839c3eff8dca55940b4c21d663ad642a570356898976357d40008",
+      "refusal": "Indexed upper terrain exceeds the staging budget",
+      "previousBackingBytes": 2271480,
+      "currentBackingBytes": 1691220,
+      "drawBytes": 769260,
+      "vertices": 19222,
+      "indices": 38634,
+      "vertexSha256": "afe0f7b60986e103c291674658b062a20d82fc4e76347bf7cae3c934d2915264",
+      "indexSha256": "bcddcdbca01b35a41eb7aab3214e32709ab45682f6a7213e2ca0da6073804e6c"
+    },
+    {
+      "id": "r1:house:snow:large:002",
+      "version": "0dfd04ab52434257ce104837c349692102b4d2070eee646ea3c71f8a23b236a0",
+      "cells": 72,
+      "terrain": "2bd96585ff7839c3eff8dca55940b4c21d663ad642a570356898976357d40008",
+      "refusal": "Indexed upper terrain exceeds the staging budget",
+      "previousBackingBytes": 2161176,
+      "currentBackingBytes": 1580916,
+      "drawBytes": 714108,
+      "vertices": 17884,
+      "indices": 35142,
+      "vertexSha256": "df48074fa88ce40606d1cc50db3eb3e8a2db9fe7f052e5d8bfcaeb2b12bec448",
+      "indexSha256": "ecee9a650e0491e8df2de9c02028ba53299a15846437e1ecc73fbe638c0e6759"
+    }
+  ],
+  "controlDigests": {
+    "vertices": "34783deb608791f27cf4c4296f1c627fcfbce71be7b9efa861e821cfcb63d799",
+    "indices": "40e6bfc23c8fb126e1294f8e87572d8c378bd600db66fd2bcfaf83be49d23234"
+  },
+  "warmRuns": {
+    "owner": [
+      2,
+      2,
+      6
+    ],
+    "compositionsPerSample": 8,
+    "prior": [
+      {
+        "wallMs": 68.5,
+        "cpuMs": 63
+      },
+      {
+        "wallMs": 78.267,
+        "cpuMs": 31
+      },
+      {
+        "wallMs": 89.039,
+        "cpuMs": 79
+      },
+      {
+        "wallMs": 61.057,
+        "cpuMs": 31
+      },
+      {
+        "wallMs": 63.908,
+        "cpuMs": 47
+      },
+      {
+        "wallMs": 44.74,
+        "cpuMs": 31
+      },
+      {
+        "wallMs": 57.726,
+        "cpuMs": 16
+      },
+      {
+        "wallMs": 45.129,
+        "cpuMs": 31
+      },
+      {
+        "wallMs": 73.369,
+        "cpuMs": 31
+      }
+    ],
+    "candidate": [
+      {
+        "wallMs": 68.776,
+        "cpuMs": 62
+      },
+      {
+        "wallMs": 64.117,
+        "cpuMs": 15
+      },
+      {
+        "wallMs": 57.17,
+        "cpuMs": 46
+      },
+      {
+        "wallMs": 38.199,
+        "cpuMs": 32
+      },
+      {
+        "wallMs": 59.724,
+        "cpuMs": 47
+      },
+      {
+        "wallMs": 48.07,
+        "cpuMs": 16
+      },
+      {
+        "wallMs": 50.042,
+        "cpuMs": 62
+      },
+      {
+        "wallMs": 82.528,
+        "cpuMs": 16
+      },
+      {
+        "wallMs": 36.859,
+        "cpuMs": 47
+      }
+    ],
+    "medianBeforeWallMs": 63.908,
+    "medianAfterWallMs": 57.17,
+    "medianBeforeCpuMs": 31,
+    "medianAfterCpuMs": 46
+  },
+  "timingScope": "Windows Node 26.15.0 on the shared development host, warmed paired composition, alternating order, one warmup per route, comparable exact control input. Mixed results and coarse CPU timer. Qualification throughput and physical-device runtime remain unmeasured.",
+  "regression": {
+    "command": "node --test tests/upper-compact-roof-staging.test.mjs tests/pack3-dense-builder-budget.test.mjs tests/shared-world-height-h3-budget.test.mjs tests/shared-world-height-h7-pages.test.mjs tests/pack3-literal-roof.test.mjs tests/pack3-runtime-stage.test.mjs tests/civ-pack3-placement-owner.test.mjs tests/pack5-integration-live.test.mjs tests/pack3-live.test.mjs",
+    "passed": 84,
+    "failed": 0,
+    "elapsedMs": 51354.311
+  },
+  "negativeControls": "An exact 2 MiB backing bound passes. Four excess backing bytes refuse before the final vertex allocation. A larger input refuses before the index allocation. The separate known overlapping Wood and Slate cases remain refused.",
+  "firstIteration": "The unchanged v1239 harness initially expected an allocation refusal at the old-copy bound. The revised negative control calculates the exact new final backing and exercises both allocation guards."
+}

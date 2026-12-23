@@ -1,0 +1,360 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { gunzipSync, gzipSync } from 'node:zlib';
+import { createBuildingCatalog } from '../../assets/civilization/seed42/catalog-runtime.mjs';
+import { openProductionBoundedSettlementCatalog } from '../../src/civilization/bounded-building-source.mjs';
+import { requireNewAlphaBuilding } from '../../src/civilization/alpha-building-scope.mjs';
+import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
+import { assessOriginalProductionIntake } from './production-qualification-receipts.mjs';
+import { requirePrestigeHandback } from './prestige-site-handback.mjs';
+
+const handbackGuards = new WeakMap();
+const passiveReceivingPlans=new WeakMap();
+const approvedAlphaRows = new WeakMap();
+const forestTownBathId='r1:bathhouse:enchanted-forest:large:001';
+const approvedForestTownBathRows=new WeakSet();
+const forestFiberBarnId='r1:farm-barn:enchanted-forest:large:001';
+const approvedForestFiberBarnRows=new WeakSet();
+const forestLumberyardId='r3:lumberyard:enchanted-forest:small:1';
+const approvedForestLumberyardRows=new WeakSet();
+const fourWindsMarketId='r2:market-square:snow:medium:01';
+const approvedFourWindsMarketRows=new WeakSet();
+const athenaeumLibraryId='r4:library:temperate:medium:01';
+const approvedAthenaeumLibraryRows=new WeakSet();
+const gardenCourtId='r4:healers-house:temperate:medium:01';
+const approvedGardenCourtRows=new WeakSet();
+const approvedResidenceRows=new WeakMap();
+const rootlanternId='r1:stable:enchanted-forest:medium:002';
+const verifiedStableRows=new WeakMap();
+const hoarcurveId='r1:stable:snow:small:002';
+const approvedHoarcurveRows=new WeakSet();
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+
+export function originalServiceReceiptReferences(entry, decisionSha256) {
+  return {
+    structural: entry.native,
+    functional: entry.functional,
+    visual: entry.originalVisual ?? entry.functional,
+    placement: entry.placementReceipt ?? entry.native,
+    approval: 'sha256:' + decisionSha256 + '#' + entry.canonicalId,
+  };
+}
+
+export async function openOriginalServiceProduction(directory, { builderHead, builderTree }) {
+  const [{ pins }, catalogBytes, approvalBytes] = await Promise.all([
+    import(pathToFileURL(resolve(directory, 'catalog-pins.mjs'))),
+    readFile(resolve(directory, 'catalog.json.gz')).then(gunzipSync),
+    readFile(resolve(directory, 'production-approvals.json.gz')).then(gunzipSync),
+  ]);
+  assert.deepEqual([builderHead, catalogBytes.length, sha(catalogBytes), approvalBytes.length, sha(approvalBytes)],
+    [pins.expectedBuilderHead, pins.expectedIndexBytes, pins.expectedIndexSha256, pins.expectedApprovalBytes, pins.expectedApprovalSha256]);
+  const catalog = JSON.parse(catalogBytes), packet = JSON.parse(approvalBytes);
+  assert.deepEqual([catalog.geometry.builderTree, packet.indexSha256], [builderTree, pins.expectedIndexSha256]);
+  return { catalog, packet, geometry: { ...pins.geometry } };
+}
+
+/** Authenticate the assembled catalog through the live reader and write a reproducible service packet. */
+export async function writeOriginalServiceProduction({ output, builderHead, builderTree, catalog, packet, geometry, entries, payloads,
+  candidateReceiving, candidateOnly = false }) {
+  for(const entry of entries)if(entry.canonicalId===athenaeumLibraryId&&!candidateOnly)
+    assert.ok(approvedAthenaeumLibraryRows.has(entry),'Twin-Wing Athenaeum requires the typed exact two-site librarian owner writer');
+  for(const entry of entries)if(entry.canonicalId===gardenCourtId&&!candidateOnly)
+    assert.ok(approvedGardenCourtRows.has(entry),'Garden-Court requires the typed two-site Temperate Town treatment owner writer');
+  for(const entry of entries)if(entry.canonicalId===fourWindsMarketId&&!candidateOnly)
+    assert.ok(approvedFourWindsMarketRows.has(entry),'Four-Winds requires the typed exact two-site Snow City four-vendor owner writer');
+  for(const entry of entries)if(entry.canonicalId===forestTownBathId&&!candidateOnly)
+    assert.ok(approvedForestTownBathRows.has(entry),'Elderwillow requires typed exact two-site Forest Town bath owner writer');
+  for(const entry of entries)if(entry.canonicalId===forestFiberBarnId&&!candidateOnly)
+    assert.ok(approvedForestFiberBarnRows.has(entry),'Briarhall requires the typed two-site Forest Town barn owner writer');
+  for(const entry of entries)if((entry.canonicalId===forestLumberyardId||entry.role==='lumber-worker')&&!candidateOnly)
+    assert.ok(approvedForestLumberyardRows.has(entry),'Forest Lumberyard requires the typed two-site Forest Town sale owner writer');
+  for (const entry of entries) if (Object.hasOwn(entry, 'alphaSingleSitePolicySha256'))
+    assert.ok(approvedAlphaRows.has(entry) && approvedAlphaRows.get(entry) === entry.alphaSingleSitePolicySha256 && !candidateOnly && !candidateReceiving,
+      'Alpha single-site shortcut requires the typed owner writer');
+  for(const entry of entries)if(entry.residentCapacity!==undefined)assert.equal(approvedResidenceRows.get(entry),entry.residentCapacity,'Residential capacity requires the typed owner writer');
+  for(const entry of entries)if(entry.role==='lighthouse-signal'&&!candidateOnly)
+    assert.ok(approvedLighthouseRows.has(entry),'Lighthouse roles require the typed owner writer');
+  for(const entry of entries)if(entry.canonicalId===sandhemId&&!candidateOnly)
+    assert.ok(approvedSandhemRows.has(entry),'Sandhem requires the typed staffed City owner writer');
+  for(const entry of entries)if(entry.canonicalId===snowCivicHallId&&!candidateOnly)
+    assert.ok(approvedSnowCivicHallRows.has(entry),'Snow Civic Hall requires the typed two-site clerk owner writer');
+  for(const entry of entries)if(entry.canonicalId===snowLibraryId&&!candidateOnly)
+    assert.ok(approvedSnowLibraryRows.has(entry),'Snow Library requires the typed two-site librarian owner writer');
+  for(const entry of entries)if(entry.canonicalId===snowForgeId&&!candidateOnly)
+    assert.ok(approvedSnowForgeRows.has(entry),'Snow Forge requires the typed two-site worker and stock owner writer');
+  for(const entry of entries)if(entry.canonicalId===barracksId&&!candidateOnly)
+    assert.ok(approvedBarracksRows.has(entry),'Barracks requires the typed exact two-site guard owner writer');
+  for(const entry of entries)if(entry.canonicalId===temperateGatehouseId&&!candidateOnly)
+    assert.ok(approvedTemperateGatehouseRows.has(entry),'Original Gatehouse requires the typed two-site guard and gate owner writer');
+  for(const entry of entries)if(entry.canonicalId===rootlanternId&&!candidateOnly)assert(verifiedStableRows.has(entry),'Rootlantern requires exact typed two-site animal evidence');
+  for(const entry of entries)if(entry.canonicalId===hoarcurveId&&!candidateOnly)assert(approvedHoarcurveRows.has(entry),'Hoarcurve requires exact typed two-site animal evidence');
+  const before = packet.admissions.length;
+  const pending = candidateOnly || Boolean(candidateReceiving);
+  if (pending) assert.ok(entries.every(entry => entry.originalVisual), 'A receiving candidate requires its own visual receipt');
+  else entries.forEach(requireNewAlphaBuilding);
+  const parityPlans=pending?[]:entries.flatMap(e=>passiveReceivingPlans.has(e)?[passiveReceivingPlans.get(e)]:[]);
+  const receivingGate=parityPlans.length?await import('./passive-production-receiving-parity.mjs'):null;
+  const decisions = entries.map(row=>{const {placement,...entry}=row,proof=passiveReceivingPlans.get(row);return {...entry,placementContractSha256:sha(JSON.stringify(placement)),...(receivingGate&&proof&&{productionReceivingParity:receivingGate.receivingExpectation(row,proof.mounted)})};});
+  const decision = JSON.stringify({ schema: 'mythwrought.original-service-production.v1', builderHead, builderTree,
+    priorProductionVersions: before, ...(pending ? { status: 'pending-canonical-review', candidateVersions: decisions.length } :
+      { newlyAdmitted: decisions.length }), entries: decisions }, null, 2) + '\n';
+  const decisionSha256 = sha(decision);
+  const index = JSON.stringify(catalog);
+  packet.indexSha256 = sha(index);
+  for (const entry of entries) {
+    packet.admissions.push({ canonicalId: entry.canonicalId, sourceVersion: entry.sourceVersion,
+      settlements: entry.classes, placement: entry.placement, ...(entry.residentCapacity!==undefined&&{residentCapacity:entry.residentCapacity}), receipts: originalServiceReceiptReferences(entry, decisionSha256),
+      ...(approvedLighthouseRows.has(entry)&&{lighthouseSignalRole:approvedLighthouseRows.get(entry)}) });
+  }
+  const approvals = JSON.stringify(packet);
+  const pins = { expectedBuilderHead: builderHead, expectedIndexBytes: Buffer.byteLength(index), expectedIndexSha256: sha(index),
+    expectedApprovalBytes: Buffer.byteLength(approvals), expectedApprovalSha256: sha(approvals), geometry };
+  let geometryReads = 0;
+  const candidateGeometry = new Map(), candidateVersions = new Set(entries.map(entry=>entry.sourceVersion));
+  const reopened = await openProductionBoundedSettlementCatalog('http://localhost/original-services/', { ...pins, createBuildingCatalog,
+    fetchGeometry(url) {
+      const name = url.pathname.split('/').at(-1);
+      if (name === 'catalog.json') return new Response(index);
+      if (name === 'production-approvals.json') return new Response(approvals);
+      const version = name.slice(0, -5);
+      assert(candidateVersions.has(version),'Unexpected non-candidate geometry read');
+      // Placement and receiving parity independently consume the same immutable
+      // candidate bytes. Count and fetch each exact payload once, not each reader.
+      if (!candidateGeometry.has(version)) {
+        candidateGeometry.set(version,payloads.get(version)); geometryReads++;
+      }
+      return new Response(candidateGeometry.get(version));
+    },
+  });
+  assert.equal(reopened.qualifiedVersions, before + entries.length);
+  assert.equal(reopened.catalog.query({}).length, 3030);
+  assert.equal(geometryReads, 0);
+  for (const { canonicalId, classes } of entries) {
+    const { size } = reopened.catalog.get(canonicalId);
+    assert.ok(classes.length && classes.every(classification => isSettlementSizeEligible(classification, size)),
+      'Original building size has no selection weight for a requested production class: ' + canonicalId);
+  }
+  for (const entry of entries) assert.ok(await reopened.catalog.inspectPlacementSource(entry.canonicalId, entry.sourceVersion));
+  let receivingParity;
+  if(!pending){
+    const {requiresPassiveReceivingParity,stagePassiveReceivingParity}=await import('./passive-production-receiving-parity.mjs');
+    for(const entry of entries)if(requiresPassiveReceivingParity(entry))assert(passiveReceivingPlans.has(entry),'New passive lighthouse requires authenticated frozen production receiving parity');
+    if(parityPlans.length)receivingParity=await stagePassiveReceivingParity({catalog:reopened.catalog,plans:parityPlans});
+  }
+  assert.equal(geometryReads, entries.length);
+  if(receivingParity)assert.deepEqual(receivingParity.verified,decisions.flatMap(d=>d.productionReceivingParity?[d.productionReceivingParity]:[]),'Staged receiving parity differs from bound decision');
+  for (const entry of entries) handbackGuards.get(entry)?.();
+  const stableFixtures=entries.filter(e=>verifiedStableRows.has(e)).map(e=>[e.canonicalId,verifiedStableRows.get(e)]);
+  let outputFixtures=candidateReceiving??receivingParity?.fixtures;
+  if(stableFixtures.length){
+    const {fixtureOverlays}=await import('../../assets/civilization/ordinary-desert-production/service-receiving.mjs');
+    outputFixtures={...fixtureOverlays,...outputFixtures};
+    for(const [id,fixture] of stableFixtures){assert(!Object.hasOwn(outputFixtures,id));outputFixtures[id]=fixture;}
+  }
+  await mkdir(output);
+  const transferred = [...payloads].filter(([version]) => geometry[version] === 'ordinary-desert-production/services');
+  if (transferred.length) {
+    const target = resolve(output, 'services');
+    await mkdir(target);
+    await Promise.all(transferred.map(([version, payload]) =>
+      writeFile(resolve(target, version + '.json.gz'), gzipSync(payload), { flag: 'wx' })));
+  }
+  await Promise.all([writeFile(resolve(output, 'catalog.json.gz'), gzipSync(index)),
+    writeFile(resolve(output, 'production-approvals.json.gz'), gzipSync(approvals)),
+    writeFile(resolve(output, 'catalog-pins.mjs'), 'export const pins = ' + JSON.stringify(pins, null, 2) + ';\n'),
+    writeFile(resolve(output, 'decision.json'), decision),
+    ...(outputFixtures&&(stableFixtures.length||candidateReceiving||receivingParity?.changed.length) ? [writeFile(resolve(output, 'service-receiving.mjs'),
+      'export const fixtureOverlays = ' + JSON.stringify(outputFixtures, null, 2) + ';\n')] : [])]);
+  const counts = pending ? { candidateVersions: entries.length } :
+    { newlyAdmitted: entries.length, qualifiedVersions: reopened.qualifiedVersions };
+  return { ...counts, geometryReads, decisionSha256, ...(receivingParity&&{productionReceivingParity:receivingParity.verified,receivingFixtureChanges:receivingParity.changed}) };
+}
+
+/** Only the receiving owner calls this after reviewing typed, independently pinned evidence. */
+const approvedLighthouseRows=new WeakMap();
+const approvedSandhemRows=new WeakMap();
+const approvedTemperateGatehouseRows=new WeakSet();
+const temperateGatehouseId='r3:gatehouse:temperate:small:1';
+const approvedSnowLibraryRows=new WeakSet();
+const approvedSnowForgeRows=new WeakSet();
+const snowForgeId='r3:blacksmith:snow:medium:1';
+const snowLibraryId='r4:library:snow:medium:01';
+const approvedSnowCivicHallRows=new WeakSet();
+const approvedBarracksRows=new WeakSet();
+const barracksId='r3:barracks:temperate:small:1';
+const snowCivicHallId='r4:civic-hall:snow:medium:01';
+const sandhemId='r2:tailor:desert:large:03';
+export async function writeQualifiedOriginalServiceProduction({ expectedApprovalSha256, reviewedEntries, ...ports }) {
+  assert.equal(sha(JSON.stringify(ports.packet)), expectedApprovalSha256, 'Production baseline changed before owner intake');
+  const current = new Map(ports.packet.admissions.map(entry => [entry.canonicalId, entry]));
+  assert.equal(current.size, ports.packet.admissions.length, 'Existing catalog contains duplicate identities');
+  const entries = [];
+  const seen = new Set();
+  let pending;
+  if (ports.pendingBuilder !== undefined) {
+    const { bindPendingWriterSources } = await import('./prestige-qualification-flow.mjs');
+    pending = await bindPendingWriterSources({ root: ports.root ?? process.cwd(), builder: ports.pendingBuilder,
+      entries: reviewedEntries.map(review => review.entry) });
+    assert.equal(expectedApprovalSha256, pending.approvalsSha256, 'Pending source catalog baseline changed');
+    assert.deepEqual([ports.builderHead, ports.builderTree], [pending.builderHead, pending.builderTree]);
+  }
+  for (const [index, review] of reviewedEntries.entries()) {
+    const { prefab, sites, expectedScopes, alphaSingleSitePolicy, reviewedBoulderfallCrossBuild } = review;
+    const entry = pending ? { ...review.entry, ...pending.bound[index] } : review.entry;
+    assert.ok(!seen.has(entry.canonicalId), 'Duplicate reviewed original: ' + entry.canonicalId);
+    seen.add(entry.canonicalId);
+    const result = assessOriginalProductionIntake({ entry, prefab, sites, expectedScopes, alphaSingleSitePolicy, reviewedBoulderfallCrossBuild, existing: current.get(entry.canonicalId) });
+    if (result.state === 'existing') continue;
+    assert.equal(result.state, 'ready-for-owner-write', JSON.stringify(result));
+    assert.ok(!Object.hasOwn(entry, 'alphaSingleSitePolicySha256'), 'Candidate entry cannot supply an Alpha policy decision');
+    assert(!Object.hasOwn(entry,'residentCapacity'),'Caller cannot supply residential capacity');
+    const row = { ...entry, ...result.writerEvidence, prefabQualificationReceiptSha256: result.prefabReceiptSha256,
+      siteQualificationReceiptsSha256: result.siteReceiptSha256, ...(result.reviewedCrossBuildSha256&&{reviewedCrossBuildSha256:result.reviewedCrossBuildSha256}) };
+    if(entry.role==='lighthouse-signal'){
+      assert(/^r1:lighthouse:[a-z-]+:(small|medium|large):\d+$/.test(entry.canonicalId));
+      assert.equal(result.siteReceiptSha256.length,2);
+      assert(row.classes.includes('village')&&!result.alphaSingleSitePolicySha256);
+      approvedLighthouseRows.set(row,{role:entry.role,canonicalId:entry.canonicalId,sourceVersion:entry.sourceVersion,
+        prefabReceiptSha256:result.prefabReceiptSha256,siteReceiptSha256:result.siteReceiptSha256});
+    }
+    if (result.alphaSingleSitePolicySha256) {
+      row.alphaSingleSitePolicySha256 = result.alphaSingleSitePolicySha256;
+      approvedAlphaRows.set(row, result.alphaSingleSitePolicySha256);
+    }
+    const prestige = sites.filter(site => site.scope.placementAuthority === 'prestige');
+    if (prestige.length) {
+      const { guard } = requirePrestigeHandback({ sites: prestige, prefab, approvals: expectedApprovalSha256,
+        siteReviews: ports.siteReviews, verifySite: ports.verifySite });
+      handbackGuards.set(row, guard);
+    }
+    if(entry.canonicalId===sandhemId){
+      const {verifySandhemStaffedTrial}=await import('./reviewed-sandhem-staffed-trial.mjs');
+      assert.equal(result.siteReceiptSha256.length,2);
+      assert.ok(!result.alphaSingleSitePolicySha256);
+      const verified=verifySandhemStaffedTrial({...review.sandhemTrial,entry});
+      assert.deepEqual(sites.map(s=>s.scope.site).sort(),verified.map(p=>p.site).sort());
+      for(const proof of verified){
+        const s=sites.find(x=>x.scope.site===proof.site);
+        assert.deepEqual([s.scope.placementAuthority,s.scope.servicePath,s.scope.classification,s.scope.biome,s.scope.turns,
+          s.scope.placementSha256,s.scope.pavingSha256,s.evidence.gameplay.artifactSha256,
+          s.evidence.settingsSave.artifactSha256,s.evidence.offlineRecovery.artifactSha256],
+          ['ordinary','ordinary','city','desert',1,proof.placement,proof.paving,proof.warm,proof.warm,proof.cold]);
+      }
+      row.staffedJobEvidenceSha256=verified.flatMap(p=>[p.warm,p.cold]);
+      approvedSandhemRows.set(row,verified);
+    }
+    if(entry.canonicalId===snowCivicHallId){
+      const {verifyReviewedSnowCivicHall}=await import('./reviewed-snow-civic-hall.mjs');
+      assert(!result.alphaSingleSitePolicySha256 && result.siteReceiptSha256.length===2);
+      const pins=verifyReviewedSnowCivicHall({entry,sites,readArtifact:review.readSnowCivicHallArtifact});
+      row.staffedJobEvidenceSha256=pins.flat();
+      approvedSnowCivicHallRows.add(row);
+    }
+    if(entry.canonicalId===snowLibraryId){
+      const {verifyReviewedSnowLibrary}=await import('./reviewed-snow-library-job.mjs');
+      assert(!result.alphaSingleSitePolicySha256 && result.siteReceiptSha256.length===2);
+      const pins=verifyReviewedSnowLibrary({entry,sites,readArtifact:review.readSnowLibraryArtifact});
+      row.staffedJobEvidenceSha256=pins;
+      approvedSnowLibraryRows.add(row);
+    }
+    if(entry.canonicalId===snowForgeId){
+      const {verifyReviewedSnowForgeWorker}=await import('./reviewed-snow-forge-successor-receiver.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const pins=verifyReviewedSnowForgeWorker({entry,sites,readArtifact:review.readSnowForgeArtifact,proofs:review.snowForgeProofs});
+      row.staffedJobEvidenceSha256=pins;
+      row.functional='sha256:'+pins[0]+'#'+entry.canonicalId;
+      approvedSnowForgeRows.add(row);
+    }
+    if(entry.canonicalId===barracksId){
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const {assertReviewedBarracksTypedSites}=await import('./reviewed-barracks-candidate-qa.mjs');
+      row.staffedJobEvidenceSha256=assertReviewedBarracksTypedSites({entry,sites,readArtifact:review.readBarracksArtifact});
+      approvedBarracksRows.add(row);
+    }
+    if(entry.canonicalId===temperateGatehouseId){
+      const {verifyReviewedTemperateVillageGatehouse}=await import('./reviewed-temperate-gatehouse-job.mjs');
+      assert(!result.alphaSingleSitePolicySha256 && result.siteReceiptSha256.length===2);
+      const pins=verifyReviewedTemperateVillageGatehouse({entry,sites,readArtifact:review.readGatehouseArtifact});
+      row.staffedJobEvidenceSha256=pins.flat();
+      approvedTemperateGatehouseRows.add(row);
+    }
+    if(entry.role==='bath-attendant'){
+      const verifier=entry.canonicalId===forestTownBathId ? (await import('./reviewed-forest-town-bath-job.mjs')).verifyReviewedForestTownBath : (await import('./reviewed-snow-bath-job.mjs')).verifyReviewedSnowBath;
+      const jobPins=await verifier({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
+      if(entry.canonicalId===forestTownBathId)approvedForestTownBathRows.add(row);
+      row.staffedJobEvidenceSha256=jobPins;
+      row.functional="sha256:"+jobPins[0]+"#"+entry.canonicalId;
+    }
+    if(entry.role==='barn-worker'){
+      const verifier=entry.canonicalId===forestFiberBarnId ? (await import('./reviewed-forest-fiber-barn-job.mjs')).verifyReviewedForestFiberBarn : (await import('./reviewed-snow-barn-job.mjs')).verifyReviewedSnowBarn;
+      const jobPins=await verifier({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
+      if(entry.canonicalId===forestFiberBarnId)approvedForestFiberBarnRows.add(row);
+      row.staffedJobEvidenceSha256=jobPins;
+      row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
+    }
+    if(entry.canonicalId===forestLumberyardId||entry.role==='lumber-worker'){
+      const {verifyReviewedForestLumberyard}=await import('./reviewed-forest-lumberyard-job.mjs');
+      const jobPins=await verifyReviewedForestLumberyard({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
+      approvedForestLumberyardRows.add(row);
+      row.staffedJobEvidenceSha256=jobPins;
+      row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
+    }
+    if(entry.canonicalId===athenaeumLibraryId){
+      const {verifyReviewedAthenaeum}=await import('./reviewed-athenaeum-librarian-job.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const jobPins=await verifyReviewedAthenaeum({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
+      approvedAthenaeumLibraryRows.add(row);
+      row.staffedJobEvidenceSha256=jobPins;
+      row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
+    }
+    if(entry.canonicalId===gardenCourtId){
+      const {verifyReviewedGardenCourt}=await import('./reviewed-garden-court-healer-job.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const jobPins=await verifyReviewedGardenCourt({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
+      approvedGardenCourtRows.add(row);
+      row.staffedJobEvidenceSha256=jobPins;
+      row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
+    }
+    if(entry.canonicalId===fourWindsMarketId){
+      const {verifyReviewedFourWinds}=await import('./reviewed-four-winds-market-job.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const jobPins=await verifyReviewedFourWinds({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
+      approvedFourWindsMarketRows.add(row);
+      row.staffedJobEvidenceSha256=jobPins;
+      row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
+    }
+    if(entry.canonicalId===hoarcurveId){
+      const {verifyReviewedHoarcurve}=await import('./reviewed-hoarcurve-stable.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      row.stableEvidenceSha256=await verifyReviewedHoarcurve({entry,prefab,sites,readArtifact:review.readStableArtifact});
+      approvedHoarcurveRows.add(row);
+    }
+    if(entry.canonicalId===rootlanternId){
+      const {verifyReviewedRootlantern}=await import('./reviewed-rootlantern-stable.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const verified=await verifyReviewedRootlantern({entry,prefab,sites,readArtifact:review.readStableArtifact,builder:ports.pendingBuilder});
+      verifiedStableRows.set(row,verified.fixture);
+      row.stableEvidenceSha256=verified.pins;
+    }
+    if(entry.role==='residence'){
+      const {reviewedResidentialCapacity}=await import('./reviewed-residential-capacity.mjs');
+      row.residentCapacity=await reviewedResidentialCapacity({entry,prefab,sites,readArtifact:review.readResidentialArtifact});
+      approvedResidenceRows.set(row,row.residentCapacity);
+    }
+    if(entry.role==='passive-public-access'&&pending?.receivingMounts[index])passiveReceivingPlans.set(row,{entry:row,sites,mounted:pending.receivingMounts[index]});
+    entries.push(row);
+  }
+  if (entries.length === 0) return { newlyAdmitted: 0, qualifiedVersions: current.size, geometryReads: 0 };
+  const { catalog, geometry, payloads } = pending ? pending.prepareTransfer(ports) : ports;
+  const packet = structuredClone(ports.packet);
+  assert.equal(sha(JSON.stringify(packet)), expectedApprovalSha256, 'Production baseline changed during owner intake');
+  return writeOriginalServiceProduction({
+    output: ports.output, builderHead: ports.builderHead, builderTree: ports.builderTree,
+    catalog, packet, geometry, payloads, entries,
+  });
+}
+
+

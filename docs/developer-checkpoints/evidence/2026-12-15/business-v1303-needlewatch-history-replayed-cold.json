@@ -1,0 +1,1290 @@
+{
+  "pass": true,
+  "seed": 27206,
+  "due": 1768640000,
+  "manifestSha": "2740538fc58f11d2be9211ed7df3658e68796f3e8252d2006ac3af8e6b82c68c",
+  "workerSha": "ca7298ca1e716aa08e859e11f7f29065c5f1a481e8c8ad1b8892db3fd4e55bed",
+  "source": "d673671a8bad04f3d9b707e60885208389e59be060f04470ff51e6b4a0390e08",
+  "release": "20261216-original-receiving-rc1",
+  "errors": [],
+  "confirmations": [],
+  "stage": "Both first-life awards replayed and independently reopened while lifetime two stayed unearned",
+  "before": {
+    "revision": 182,
+    "original": {
+      "seed": 27206,
+      "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+      "dimension": "overworld",
+      "startTime": 720000000,
+      "spawn": {
+        "x": 0.5,
+        "y": 6,
+        "z": 0.5,
+        "yaw": 3.141592653589793,
+        "pitch": -0.12
+      },
+      "profile": {
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "kind": "mythwrought-generation-profile",
+        "seed": 27206,
+        "version": 1
+      }
+    },
+    "player": {
+      "id": 1,
+      "dimension": "overworld",
+      "pose": {
+        "x": 214.49999999999997,
+        "y": 147.00077038085936,
+        "z": 264.3898118055429,
+        "yaw": 3.1415926535896417,
+        "pitch": -0.22
+      }
+    },
+    "statistics": {
+      "lifetime": 1,
+      "historicalLives": 0,
+      "currentTime": 1769110000,
+      "totalTime": 1769110000,
+      "activeHistoricalLives": 0,
+      "fastestSuccessful": null,
+      "bossTimes": {},
+      "discoveredColumns": 4731,
+      "materializedColumns": 4731
+    },
+    "paused": false,
+    "replayBacklog": false,
+    "health": 100,
+    "inventory": {}
+  },
+  "bootInventoryBeforeJournal": {
+    "artifice:material:cordage": 1,
+    "artifice:tool:bound-wedge": 1,
+    "artifice:material:flint-flake": 1,
+    "artifice:material:frontier-survey-marker-plates": 1,
+    "artifice:material:wooden-peg": 1,
+    "artifice:tool:frontier-wind-reader": 1,
+    "artifice:material:frontier-spirit-level-bearing": 1
+  },
+  "expectedOriginalInventory": {
+    "artifice:material:cordage": 1,
+    "artifice:tool:bound-wedge": 1,
+    "artifice:material:flint-flake": 1,
+    "artifice:material:frontier-survey-marker-plates": 1,
+    "artifice:material:wooden-peg": 1,
+    "artifice:tool:frontier-wind-reader": 1,
+    "artifice:material:frontier-spirit-level-bearing": 1
+  },
+  "beforeJournal": [
+    true,
+    true
+  ],
+  "goblin": {
+    "speciesId": "goblin",
+    "entityId": "mob-kzq-z",
+    "position": [
+      214.5,
+      148,
+      263.5
+    ],
+    "camera": [
+      3.141592653589761,
+      0.23944622729016424
+    ],
+    "worldSeed": 27206,
+    "schema": 1
+  },
+  "firstObservedWound": 93,
+  "respawn": {
+    "revision": 197,
+    "original": {
+      "seed": 27206,
+      "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+      "dimension": "overworld",
+      "startTime": 720000000,
+      "spawn": {
+        "x": 0.5,
+        "y": 6,
+        "z": 0.5,
+        "yaw": 3.141592653589793,
+        "pitch": -0.12
+      },
+      "profile": {
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "kind": "mythwrought-generation-profile",
+        "seed": 27206,
+        "version": 1
+      }
+    },
+    "player": {
+      "id": 2,
+      "dimension": "overworld",
+      "pose": {
+        "x": 0.5,
+        "y": 6,
+        "z": 0.5,
+        "yaw": 3.141592653589793,
+        "pitch": -0.12
+      }
+    },
+    "statistics": {
+      "lifetime": 2,
+      "historicalLives": 1,
+      "currentTime": 310000,
+      "totalTime": 1808580000,
+      "activeHistoricalLives": 1,
+      "fastestSuccessful": null,
+      "bossTimes": {},
+      "discoveredColumns": 4731,
+      "materializedColumns": 9
+    },
+    "paused": false,
+    "replayBacklog": false,
+    "health": 100,
+    "inventory": {}
+  },
+  "archiveInitial": {
+    "originalPrefix": "a2966c39ad3f54de130b00524a702c216d958296c031cd0681e12e2ec2f8974b",
+    "receiptRows": [
+      {
+        "at": 1768640000,
+        "kind": "action",
+        "receipt": {
+          "domain": "quest",
+          "operation": "frontier-quest-achievement",
+          "inventory": [],
+          "equipment": [],
+          "outcome": {
+            "achievementId": "veilreach:achievement:both-directions",
+            "evidence": {
+              "claim": "discovery:quest:frontier-survey-return-route:complete",
+              "questId": "discovery:quest:frontier-survey-return-route",
+              "requirements": [
+                "adventure:gleamstep-return-route:4"
+              ],
+              "revision": 4,
+              "sourceGeneration": "adventure:gleamstep-return-route"
+            }
+          },
+          "provenance": {
+            "actor": "player:veilreach",
+            "attempt": "veilreach:achievement:both-directions",
+            "claim": "veilreach:achievement:both-directions",
+            "ledger": "gi2:adventure:frontier-achievements",
+            "revision": 1,
+            "source": "adventure:achievement:claim",
+            "sourceRevision": "adventure:gleamstep-return-route:4"
+          }
+        }
+      },
+      {
+        "at": 1768640000,
+        "kind": "action",
+        "receipt": {
+          "domain": "quest",
+          "operation": "frontier-quest-achievement",
+          "inventory": [],
+          "equipment": [],
+          "outcome": {
+            "achievementId": "veilreach:achievement:a-steady-reading",
+            "evidence": {
+              "claim": "discovery:quest:frontier-survey-needlewatch-level:complete",
+              "questId": "discovery:quest:frontier-survey-needlewatch-level",
+              "requirements": [
+                "adventure:needlewatch-level:5"
+              ],
+              "revision": 5,
+              "sourceGeneration": "adventure:needlewatch-level"
+            }
+          },
+          "provenance": {
+            "actor": "player:veilreach",
+            "attempt": "veilreach:achievement:a-steady-reading",
+            "claim": "veilreach:achievement:a-steady-reading",
+            "ledger": "gi2:adventure:frontier-achievements",
+            "revision": 2,
+            "source": "adventure:achievement:claim",
+            "sourceRevision": "adventure:needlewatch-level:5"
+          }
+        }
+      }
+    ],
+    "healthRows": [],
+    "last": {
+      "at": 1808270000,
+      "kind": "death",
+      "cause": "combat"
+    },
+    "count": 161565,
+    "bytes": 2935782
+  },
+  "saved": {
+    "current": {
+      "revision": 198,
+      "identity": {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "dimension": "overworld",
+        "startTime": 720000000,
+        "spawn": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        },
+        "profile": {
+          "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "kind": "mythwrought-generation-profile",
+          "seed": 27206,
+          "version": 1
+        }
+      },
+      "clock": 2600000,
+      "lives": 1,
+      "runtime": {
+        "health": 100,
+        "movement": {
+          "coyote": 0.09,
+          "jumpBuffer": 0,
+          "onGround": true,
+          "vX": 0,
+          "vY": 0,
+          "vZ": 0
+        },
+        "pending": null,
+        "stepTarget": null
+      },
+      "sha": "bf1a565c2b3a28e9c627e785fe6d865da3f1a004ccbe5d286b4c2e8a1b583ffb",
+      "metadataSha": "54215418bfce28afb4ec5ada805eba3876b5386545f41a3d99ace01f160710f2"
+    },
+    "previous": {
+      "revision": 197,
+      "identity": {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "dimension": "overworld",
+        "startTime": 720000000,
+        "spawn": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        },
+        "profile": {
+          "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "kind": "mythwrought-generation-profile",
+          "seed": 27206,
+          "version": 1
+        }
+      },
+      "clock": 0,
+      "lives": 1,
+      "runtime": {
+        "health": 100,
+        "movement": {
+          "coyote": 0,
+          "jumpBuffer": 0,
+          "onGround": false,
+          "vX": 0,
+          "vY": 0,
+          "vZ": 0
+        },
+        "pending": null,
+        "stepTarget": null
+      },
+      "sha": "bf1a565c2b3a28e9c627e785fe6d865da3f1a004ccbe5d286b4c2e8a1b583ffb",
+      "metadataSha": "2e8db62081f5099ef09889aded2125be0d1bf81a81781a108dac4216ef2f5a9b"
+    },
+    "retired": [
+      {
+        "recording": {
+          "metadata": {
+            "id": 1,
+            "count": 161565,
+            "last": 1808270000,
+            "complete": true,
+            "hash": 2474860128
+          },
+          "bytes": 2935782,
+          "sha": "5d5a375519dc8093c1d6bc6c11769f431f1d374acd6b3696e3782d3bf47ed678"
+        },
+        "owners": {
+          "lifetime": 1,
+          "ledgers": [
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:frontier-achievements\"]",
+              "bytes": 1891,
+              "sha": "f89396611a8c18b0cdce64bcee360e5160ace4c7cc97968ec43b4ba02f4de336"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:gleamstep-crew-cordage\"]",
+              "bytes": 4590,
+              "sha": "154696cee9d82349b0da35d2163750cfa26040d8ec903a029784d21f6a0aae1f"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:gleamstep-return-route\"]",
+              "bytes": 3290,
+              "sha": "7e5fce293e159e3ef82c863420cdb3937816f68c0671d38407c331a96142786e"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:needlewatch-level\"]",
+              "bytes": 4362,
+              "sha": "e05ee33b9fb27bdc8757caeb7b752f6da64f8369564c90419a9c75057d89eacd"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:needlewatch-reading\"]",
+              "bytes": 3512,
+              "sha": "1000d513ecb7268e00ad6ea9efd380ef745a5d74235e9863464434c2150bd348"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:needlewatch-register\"]",
+              "bytes": 3405,
+              "sha": "40c89740e3775f000bf1d16ca023f1e337ce1b36bc25c4058cf2cd9f27a40e23"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:needlewatch-return-mark\"]",
+              "bytes": 3524,
+              "sha": "dc2751c022dfde516d684d3772170665647c673558ffc5719797f85b6f5e253c"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:windcut-first-ascent\"]",
+              "bytes": 3070,
+              "sha": "3bf83de7bc5a854b58d6847c888650bf24422b22f9b22420306ef7b35c262a42"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:windcut-under-crown\"]",
+              "bytes": 3196,
+              "sha": "3d4e26649e05f57a1fc624a2015c8951c1b08b72c5740de3ae188a43b3ba5cd6"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"frontier-survival-v1\"]",
+              "bytes": 27128,
+              "sha": "9b3fb88cfda62102077ea8fb2c0a86b81392e733e0c26419b85c1e6b30156196"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"needlewalk-survey-vault-v1\"]",
+              "bytes": 5949,
+              "sha": "ff11c052290695fd65de9c99b36f23bab5524157fd18ea5129fe557ebad8b670"
+            }
+          ]
+        }
+      }
+    ],
+    "active": {
+      "recording": {
+        "metadata": {
+          "id": 2,
+          "count": 0,
+          "last": 0,
+          "complete": false,
+          "hash": 2599611822
+        },
+        "bytes": 4,
+        "sha": "bf1a565c2b3a28e9c627e785fe6d865da3f1a004ccbe5d286b4c2e8a1b583ffb"
+      },
+      "owners": {
+        "lifetime": 2,
+        "ledgers": [
+          {
+            "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:windcut-first-ascent\"]",
+            "bytes": 184,
+            "sha": "80e2fb912380ceb281680edf46697addff5555870a4182a3fa9bdeb895ec8f1a"
+          },
+          {
+            "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"frontier-survival-v1\"]",
+            "bytes": 162,
+            "sha": "9e3b74ee69bf51daae82593a4fb98cd11b3947ffab0803bd518c8a09f7436f41"
+          },
+          {
+            "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"needlewalk-survey-vault-v1\"]",
+            "bytes": 294,
+            "sha": "7f8026e2e9a00a929ebc5dabc35d063756dde2c97a9850af32177187d92551f8"
+          }
+        ]
+      }
+    },
+    "actor": {
+      "inventory": {},
+      "equipment": {}
+    },
+    "stock": {},
+    "legacy": [
+      [
+        "mythwrought-v002-world-179",
+        "{\"schema\":1,\"seed\":179,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-180",
+        "{\"schema\":1,\"seed\":180,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world--743",
+        "{\"schema\":1,\"seed\":-743,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-19",
+        "{\"schema\":1,\"seed\":19,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world--88",
+        "{\"schema\":1,\"seed\":-88,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-27051",
+        "{\"schema\":1,\"seed\":27051,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-27193",
+        "{\"schema\":1,\"seed\":27193,\"edits\":[]}"
+      ]
+    ]
+  },
+  "predecessor": {
+    "sha256": "42adf15099138401aaaac5bf96d7dd1964257ae8094307d5ed8f34a3c446a1f4",
+    "elapsedMs": 394858.72892100003,
+    "failure": "cdpSession.send: Target page, context or browser has been closed\n    at disconnectFromOrigin (/dev/shm/mw-v1303-next-life.eroC0WUb/needlewatch-history-ready.mjs:168:15)\n    at async file:///dev/shm/mw-v1303-next-life.eroC0WUb/needlewatch-history-ready.mjs:246:26"
+  },
+  "coldTransport": {
+    "origin": "ECONNREFUSED",
+    "independentHttp": "ECONNREFUSED",
+    "browserOnline": false
+  },
+  "coldState": {
+    "revision": 198,
+    "original": {
+      "seed": 27206,
+      "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+      "dimension": "overworld",
+      "startTime": 720000000,
+      "spawn": {
+        "x": 0.5,
+        "y": 6,
+        "z": 0.5,
+        "yaw": 3.141592653589793,
+        "pitch": -0.12
+      },
+      "profile": {
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "kind": "mythwrought-generation-profile",
+        "seed": 27206,
+        "version": 1
+      }
+    },
+    "player": {
+      "id": 2,
+      "dimension": "overworld",
+      "pose": {
+        "x": 0.5,
+        "y": 6,
+        "z": 0.5,
+        "yaw": 3.141592653589793,
+        "pitch": -0.12
+      }
+    },
+    "statistics": {
+      "lifetime": 2,
+      "historicalLives": 1,
+      "currentTime": 2600000,
+      "totalTime": 1810870000,
+      "activeHistoricalLives": 1,
+      "fastestSuccessful": null,
+      "bossTimes": {},
+      "discoveredColumns": 4731,
+      "materializedColumns": 46
+    },
+    "paused": false,
+    "replayBacklog": false,
+    "health": 100,
+    "inventory": {}
+  },
+  "cold": {
+    "current": {
+      "revision": 198,
+      "identity": {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "dimension": "overworld",
+        "startTime": 720000000,
+        "spawn": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        },
+        "profile": {
+          "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "kind": "mythwrought-generation-profile",
+          "seed": 27206,
+          "version": 1
+        }
+      },
+      "clock": 2600000,
+      "lives": 1,
+      "runtime": {
+        "health": 100,
+        "movement": {
+          "coyote": 0.09,
+          "jumpBuffer": 0,
+          "onGround": true,
+          "vX": 0,
+          "vY": 0,
+          "vZ": 0
+        },
+        "pending": null,
+        "stepTarget": null
+      },
+      "sha": "bf1a565c2b3a28e9c627e785fe6d865da3f1a004ccbe5d286b4c2e8a1b583ffb",
+      "metadataSha": "54215418bfce28afb4ec5ada805eba3876b5386545f41a3d99ace01f160710f2"
+    },
+    "previous": {
+      "revision": 197,
+      "identity": {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "dimension": "overworld",
+        "startTime": 720000000,
+        "spawn": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        },
+        "profile": {
+          "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "kind": "mythwrought-generation-profile",
+          "seed": 27206,
+          "version": 1
+        }
+      },
+      "clock": 0,
+      "lives": 1,
+      "runtime": {
+        "health": 100,
+        "movement": {
+          "coyote": 0,
+          "jumpBuffer": 0,
+          "onGround": false,
+          "vX": 0,
+          "vY": 0,
+          "vZ": 0
+        },
+        "pending": null,
+        "stepTarget": null
+      },
+      "sha": "bf1a565c2b3a28e9c627e785fe6d865da3f1a004ccbe5d286b4c2e8a1b583ffb",
+      "metadataSha": "2e8db62081f5099ef09889aded2125be0d1bf81a81781a108dac4216ef2f5a9b"
+    },
+    "retired": [
+      {
+        "recording": {
+          "metadata": {
+            "id": 1,
+            "count": 161565,
+            "last": 1808270000,
+            "complete": true,
+            "hash": 2474860128
+          },
+          "bytes": 2935782,
+          "sha": "5d5a375519dc8093c1d6bc6c11769f431f1d374acd6b3696e3782d3bf47ed678"
+        },
+        "owners": {
+          "lifetime": 1,
+          "ledgers": [
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:frontier-achievements\"]",
+              "bytes": 1891,
+              "sha": "f89396611a8c18b0cdce64bcee360e5160ace4c7cc97968ec43b4ba02f4de336"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:gleamstep-crew-cordage\"]",
+              "bytes": 4590,
+              "sha": "154696cee9d82349b0da35d2163750cfa26040d8ec903a029784d21f6a0aae1f"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:gleamstep-return-route\"]",
+              "bytes": 3290,
+              "sha": "7e5fce293e159e3ef82c863420cdb3937816f68c0671d38407c331a96142786e"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:needlewatch-level\"]",
+              "bytes": 4362,
+              "sha": "e05ee33b9fb27bdc8757caeb7b752f6da64f8369564c90419a9c75057d89eacd"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:needlewatch-reading\"]",
+              "bytes": 3512,
+              "sha": "1000d513ecb7268e00ad6ea9efd380ef745a5d74235e9863464434c2150bd348"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:needlewatch-register\"]",
+              "bytes": 3405,
+              "sha": "40c89740e3775f000bf1d16ca023f1e337ce1b36bc25c4058cf2cd9f27a40e23"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:needlewatch-return-mark\"]",
+              "bytes": 3524,
+              "sha": "dc2751c022dfde516d684d3772170665647c673558ffc5719797f85b6f5e253c"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:windcut-first-ascent\"]",
+              "bytes": 3070,
+              "sha": "3bf83de7bc5a854b58d6847c888650bf24422b22f9b22420306ef7b35c262a42"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:windcut-under-crown\"]",
+              "bytes": 3196,
+              "sha": "3d4e26649e05f57a1fc624a2015c8951c1b08b72c5740de3ae188a43b3ba5cd6"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"frontier-survival-v1\"]",
+              "bytes": 27128,
+              "sha": "9b3fb88cfda62102077ea8fb2c0a86b81392e733e0c26419b85c1e6b30156196"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"needlewalk-survey-vault-v1\"]",
+              "bytes": 5949,
+              "sha": "ff11c052290695fd65de9c99b36f23bab5524157fd18ea5129fe557ebad8b670"
+            }
+          ]
+        }
+      }
+    ],
+    "active": {
+      "recording": {
+        "metadata": {
+          "id": 2,
+          "count": 0,
+          "last": 0,
+          "complete": false,
+          "hash": 2599611822
+        },
+        "bytes": 4,
+        "sha": "bf1a565c2b3a28e9c627e785fe6d865da3f1a004ccbe5d286b4c2e8a1b583ffb"
+      },
+      "owners": {
+        "lifetime": 2,
+        "ledgers": [
+          {
+            "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:windcut-first-ascent\"]",
+            "bytes": 184,
+            "sha": "80e2fb912380ceb281680edf46697addff5555870a4182a3fa9bdeb895ec8f1a"
+          },
+          {
+            "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"frontier-survival-v1\"]",
+            "bytes": 162,
+            "sha": "9e3b74ee69bf51daae82593a4fb98cd11b3947ffab0803bd518c8a09f7436f41"
+          },
+          {
+            "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"needlewalk-survey-vault-v1\"]",
+            "bytes": 294,
+            "sha": "7f8026e2e9a00a929ebc5dabc35d063756dde2c97a9850af32177187d92551f8"
+          }
+        ]
+      }
+    },
+    "actor": {
+      "inventory": {},
+      "equipment": {}
+    },
+    "stock": {},
+    "legacy": [
+      [
+        "mythwrought-v002-world-179",
+        "{\"schema\":1,\"seed\":179,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-180",
+        "{\"schema\":1,\"seed\":180,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world--743",
+        "{\"schema\":1,\"seed\":-743,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-19",
+        "{\"schema\":1,\"seed\":19,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world--88",
+        "{\"schema\":1,\"seed\":-88,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-27051",
+        "{\"schema\":1,\"seed\":27051,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-27193",
+        "{\"schema\":1,\"seed\":27193,\"edits\":[]}"
+      ]
+    ]
+  },
+  "coldBeforeReplay": {
+    "current": [],
+    "prior": [],
+    "state": {
+      "revision": 198,
+      "original": {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "dimension": "overworld",
+        "startTime": 720000000,
+        "spawn": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        },
+        "profile": {
+          "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "kind": "mythwrought-generation-profile",
+          "seed": 27206,
+          "version": 1
+        }
+      },
+      "player": {
+        "id": 2,
+        "dimension": "overworld",
+        "pose": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        }
+      },
+      "statistics": {
+        "lifetime": 2,
+        "historicalLives": 1,
+        "currentTime": 4690000,
+        "totalTime": 1812960000,
+        "activeHistoricalLives": 1,
+        "fastestSuccessful": null,
+        "bossTimes": {},
+        "discoveredColumns": 4731,
+        "materializedColumns": 76
+      },
+      "paused": false,
+      "replayBacklog": false,
+      "health": 100,
+      "inventory": {}
+    }
+  },
+  "archivePass": true,
+  "playback": {
+    "elapsed": 1923937.659961,
+    "clock": 1776000000,
+    "backlog": false
+  },
+  "replayed": {
+    "current": [],
+    "prior": [
+      "veilreach:achievement:a-steady-reading",
+      "veilreach:achievement:both-directions"
+    ],
+    "state": {
+      "revision": 198,
+      "original": {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "dimension": "overworld",
+        "startTime": 720000000,
+        "spawn": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        },
+        "profile": {
+          "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "kind": "mythwrought-generation-profile",
+          "seed": 27206,
+          "version": 1
+        }
+      },
+      "player": {
+        "id": 2,
+        "dimension": "overworld",
+        "pose": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        }
+      },
+      "statistics": {
+        "lifetime": 2,
+        "historicalLives": 1,
+        "currentTime": 1776000000,
+        "totalTime": 3584270000,
+        "activeHistoricalLives": 1,
+        "fastestSuccessful": null,
+        "bossTimes": {},
+        "discoveredColumns": 4731,
+        "materializedColumns": 4731
+      },
+      "paused": false,
+      "replayBacklog": false,
+      "health": 100,
+      "inventory": {}
+    }
+  },
+  "finalSave": {
+    "current": {
+      "revision": 199,
+      "identity": {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "dimension": "overworld",
+        "startTime": 720000000,
+        "spawn": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        },
+        "profile": {
+          "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "kind": "mythwrought-generation-profile",
+          "seed": 27206,
+          "version": 1
+        }
+      },
+      "clock": 1776320000,
+      "lives": 1,
+      "runtime": {
+        "health": 100,
+        "movement": {
+          "coyote": 0.09,
+          "jumpBuffer": 0,
+          "onGround": true,
+          "vX": 0,
+          "vY": 0,
+          "vZ": 0
+        },
+        "pending": null,
+        "stepTarget": null
+      },
+      "sha": "bf1a565c2b3a28e9c627e785fe6d865da3f1a004ccbe5d286b4c2e8a1b583ffb",
+      "metadataSha": "260e47744a2ad23ac3d7a0d8b2f1cbb41e91feddf5374109f555d2f60b714458"
+    },
+    "previous": {
+      "revision": 198,
+      "identity": {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "dimension": "overworld",
+        "startTime": 720000000,
+        "spawn": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        },
+        "profile": {
+          "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "kind": "mythwrought-generation-profile",
+          "seed": 27206,
+          "version": 1
+        }
+      },
+      "clock": 2600000,
+      "lives": 1,
+      "runtime": {
+        "health": 100,
+        "movement": {
+          "coyote": 0.09,
+          "jumpBuffer": 0,
+          "onGround": true,
+          "vX": 0,
+          "vY": 0,
+          "vZ": 0
+        },
+        "pending": null,
+        "stepTarget": null
+      },
+      "sha": "bf1a565c2b3a28e9c627e785fe6d865da3f1a004ccbe5d286b4c2e8a1b583ffb",
+      "metadataSha": "54215418bfce28afb4ec5ada805eba3876b5386545f41a3d99ace01f160710f2"
+    },
+    "retired": [
+      {
+        "recording": {
+          "metadata": {
+            "id": 1,
+            "count": 161565,
+            "last": 1808270000,
+            "complete": true,
+            "hash": 2474860128
+          },
+          "bytes": 2935782,
+          "sha": "5d5a375519dc8093c1d6bc6c11769f431f1d374acd6b3696e3782d3bf47ed678"
+        },
+        "owners": {
+          "lifetime": 1,
+          "ledgers": [
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:frontier-achievements\"]",
+              "bytes": 1891,
+              "sha": "f89396611a8c18b0cdce64bcee360e5160ace4c7cc97968ec43b4ba02f4de336"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:gleamstep-crew-cordage\"]",
+              "bytes": 4590,
+              "sha": "154696cee9d82349b0da35d2163750cfa26040d8ec903a029784d21f6a0aae1f"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:gleamstep-return-route\"]",
+              "bytes": 3290,
+              "sha": "7e5fce293e159e3ef82c863420cdb3937816f68c0671d38407c331a96142786e"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:needlewatch-level\"]",
+              "bytes": 4362,
+              "sha": "e05ee33b9fb27bdc8757caeb7b752f6da64f8369564c90419a9c75057d89eacd"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:needlewatch-reading\"]",
+              "bytes": 3512,
+              "sha": "1000d513ecb7268e00ad6ea9efd380ef745a5d74235e9863464434c2150bd348"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:needlewatch-register\"]",
+              "bytes": 3405,
+              "sha": "40c89740e3775f000bf1d16ca023f1e337ce1b36bc25c4058cf2cd9f27a40e23"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:needlewatch-return-mark\"]",
+              "bytes": 3524,
+              "sha": "dc2751c022dfde516d684d3772170665647c673558ffc5719797f85b6f5e253c"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:windcut-first-ascent\"]",
+              "bytes": 3070,
+              "sha": "3bf83de7bc5a854b58d6847c888650bf24422b22f9b22420306ef7b35c262a42"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:windcut-under-crown\"]",
+              "bytes": 3196,
+              "sha": "3d4e26649e05f57a1fc624a2015c8951c1b08b72c5740de3ae188a43b3ba5cd6"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"frontier-survival-v1\"]",
+              "bytes": 27128,
+              "sha": "9b3fb88cfda62102077ea8fb2c0a86b81392e733e0c26419b85c1e6b30156196"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"needlewalk-survey-vault-v1\"]",
+              "bytes": 5949,
+              "sha": "ff11c052290695fd65de9c99b36f23bab5524157fd18ea5129fe557ebad8b670"
+            }
+          ]
+        }
+      }
+    ],
+    "active": {
+      "recording": {
+        "metadata": {
+          "id": 2,
+          "count": 0,
+          "last": 0,
+          "complete": false,
+          "hash": 2599611822
+        },
+        "bytes": 4,
+        "sha": "bf1a565c2b3a28e9c627e785fe6d865da3f1a004ccbe5d286b4c2e8a1b583ffb"
+      },
+      "owners": {
+        "lifetime": 2,
+        "ledgers": [
+          {
+            "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:windcut-first-ascent\"]",
+            "bytes": 184,
+            "sha": "80e2fb912380ceb281680edf46697addff5555870a4182a3fa9bdeb895ec8f1a"
+          },
+          {
+            "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"frontier-survival-v1\"]",
+            "bytes": 162,
+            "sha": "9e3b74ee69bf51daae82593a4fb98cd11b3947ffab0803bd518c8a09f7436f41"
+          },
+          {
+            "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"needlewalk-survey-vault-v1\"]",
+            "bytes": 294,
+            "sha": "7f8026e2e9a00a929ebc5dabc35d063756dde2c97a9850af32177187d92551f8"
+          }
+        ]
+      }
+    },
+    "actor": {
+      "inventory": {},
+      "equipment": {}
+    },
+    "stock": {},
+    "legacy": [
+      [
+        "mythwrought-v002-world-179",
+        "{\"schema\":1,\"seed\":179,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-180",
+        "{\"schema\":1,\"seed\":180,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world--743",
+        "{\"schema\":1,\"seed\":-743,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-19",
+        "{\"schema\":1,\"seed\":19,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world--88",
+        "{\"schema\":1,\"seed\":-88,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-27051",
+        "{\"schema\":1,\"seed\":27051,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-27193",
+        "{\"schema\":1,\"seed\":27193,\"edits\":[]}"
+      ]
+    ]
+  },
+  "finalTransport": {
+    "origin": "ECONNREFUSED",
+    "independentHttp": "ECONNREFUSED",
+    "browserOnline": false
+  },
+  "finalCold": {
+    "current": {
+      "revision": 199,
+      "identity": {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "dimension": "overworld",
+        "startTime": 720000000,
+        "spawn": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        },
+        "profile": {
+          "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "kind": "mythwrought-generation-profile",
+          "seed": 27206,
+          "version": 1
+        }
+      },
+      "clock": 1776320000,
+      "lives": 1,
+      "runtime": {
+        "health": 100,
+        "movement": {
+          "coyote": 0.09,
+          "jumpBuffer": 0,
+          "onGround": true,
+          "vX": 0,
+          "vY": 0,
+          "vZ": 0
+        },
+        "pending": null,
+        "stepTarget": null
+      },
+      "sha": "bf1a565c2b3a28e9c627e785fe6d865da3f1a004ccbe5d286b4c2e8a1b583ffb",
+      "metadataSha": "260e47744a2ad23ac3d7a0d8b2f1cbb41e91feddf5374109f555d2f60b714458"
+    },
+    "previous": {
+      "revision": 198,
+      "identity": {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "dimension": "overworld",
+        "startTime": 720000000,
+        "spawn": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        },
+        "profile": {
+          "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+          "kind": "mythwrought-generation-profile",
+          "seed": 27206,
+          "version": 1
+        }
+      },
+      "clock": 2600000,
+      "lives": 1,
+      "runtime": {
+        "health": 100,
+        "movement": {
+          "coyote": 0.09,
+          "jumpBuffer": 0,
+          "onGround": true,
+          "vX": 0,
+          "vY": 0,
+          "vZ": 0
+        },
+        "pending": null,
+        "stepTarget": null
+      },
+      "sha": "bf1a565c2b3a28e9c627e785fe6d865da3f1a004ccbe5d286b4c2e8a1b583ffb",
+      "metadataSha": "54215418bfce28afb4ec5ada805eba3876b5386545f41a3d99ace01f160710f2"
+    },
+    "retired": [
+      {
+        "recording": {
+          "metadata": {
+            "id": 1,
+            "count": 161565,
+            "last": 1808270000,
+            "complete": true,
+            "hash": 2474860128
+          },
+          "bytes": 2935782,
+          "sha": "5d5a375519dc8093c1d6bc6c11769f431f1d374acd6b3696e3782d3bf47ed678"
+        },
+        "owners": {
+          "lifetime": 1,
+          "ledgers": [
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:frontier-achievements\"]",
+              "bytes": 1891,
+              "sha": "f89396611a8c18b0cdce64bcee360e5160ace4c7cc97968ec43b4ba02f4de336"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:gleamstep-crew-cordage\"]",
+              "bytes": 4590,
+              "sha": "154696cee9d82349b0da35d2163750cfa26040d8ec903a029784d21f6a0aae1f"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:gleamstep-return-route\"]",
+              "bytes": 3290,
+              "sha": "7e5fce293e159e3ef82c863420cdb3937816f68c0671d38407c331a96142786e"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:needlewatch-level\"]",
+              "bytes": 4362,
+              "sha": "e05ee33b9fb27bdc8757caeb7b752f6da64f8369564c90419a9c75057d89eacd"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:needlewatch-reading\"]",
+              "bytes": 3512,
+              "sha": "1000d513ecb7268e00ad6ea9efd380ef745a5d74235e9863464434c2150bd348"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:needlewatch-register\"]",
+              "bytes": 3405,
+              "sha": "40c89740e3775f000bf1d16ca023f1e337ce1b36bc25c4058cf2cd9f27a40e23"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:needlewatch-return-mark\"]",
+              "bytes": 3524,
+              "sha": "dc2751c022dfde516d684d3772170665647c673558ffc5719797f85b6f5e253c"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:windcut-first-ascent\"]",
+              "bytes": 3070,
+              "sha": "3bf83de7bc5a854b58d6847c888650bf24422b22f9b22420306ef7b35c262a42"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:windcut-under-crown\"]",
+              "bytes": 3196,
+              "sha": "3d4e26649e05f57a1fc624a2015c8951c1b08b72c5740de3ae188a43b3ba5cd6"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"frontier-survival-v1\"]",
+              "bytes": 27128,
+              "sha": "9b3fb88cfda62102077ea8fb2c0a86b81392e733e0c26419b85c1e6b30156196"
+            },
+            {
+              "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"needlewalk-survey-vault-v1\"]",
+              "bytes": 5949,
+              "sha": "ff11c052290695fd65de9c99b36f23bab5524157fd18ea5129fe557ebad8b670"
+            }
+          ]
+        }
+      }
+    ],
+    "active": {
+      "recording": {
+        "metadata": {
+          "id": 2,
+          "count": 0,
+          "last": 0,
+          "complete": false,
+          "hash": 2599611822
+        },
+        "bytes": 4,
+        "sha": "bf1a565c2b3a28e9c627e785fe6d865da3f1a004ccbe5d286b4c2e8a1b583ffb"
+      },
+      "owners": {
+        "lifetime": 2,
+        "ledgers": [
+          {
+            "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"adventure:windcut-first-ascent\"]",
+            "bytes": 184,
+            "sha": "80e2fb912380ceb281680edf46697addff5555870a4182a3fa9bdeb895ec8f1a"
+          },
+          {
+            "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"frontier-survival-v1\"]",
+            "bytes": 162,
+            "sha": "9e3b74ee69bf51daae82593a4fb98cd11b3947ffab0803bd518c8a09f7436f41"
+          },
+          {
+            "key": "[\"world:27206\",\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"needlewalk-survey-vault-v1\"]",
+            "bytes": 294,
+            "sha": "7f8026e2e9a00a929ebc5dabc35d063756dde2c97a9850af32177187d92551f8"
+          }
+        ]
+      }
+    },
+    "actor": {
+      "inventory": {},
+      "equipment": {}
+    },
+    "stock": {},
+    "legacy": [
+      [
+        "mythwrought-v002-world-179",
+        "{\"schema\":1,\"seed\":179,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-180",
+        "{\"schema\":1,\"seed\":180,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world--743",
+        "{\"schema\":1,\"seed\":-743,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-19",
+        "{\"schema\":1,\"seed\":19,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world--88",
+        "{\"schema\":1,\"seed\":-88,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-27051",
+        "{\"schema\":1,\"seed\":27051,\"edits\":[]}"
+      ],
+      [
+        "mythwrought-v002-world-27193",
+        "{\"schema\":1,\"seed\":27193,\"edits\":[]}"
+      ]
+    ]
+  },
+  "elapsedMs": 1953464.143909
+}

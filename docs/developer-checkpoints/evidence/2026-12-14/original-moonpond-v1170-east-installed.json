@@ -1,0 +1,69 @@
+{
+  "identity": {
+    "site": "civ:surface-v1:17666723:-1:-1",
+    "seed": 17666723,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "canonicalId": "r1:bathhouse:enchanted-forest:medium:001",
+  "sourceVersion": "3db690a28990c3504e35be788cdb4decf688c8a3cf72c899eb2a5654e8aed54b",
+  "stageSha256": "312f1e3714748d86e0bdee8c0ce7a30280eabe7509384396e7be304949c5a45d",
+  "scope": "Representative installed Forest bathhouse on original generated terrain",
+  "stage": "original Forest bathhouse staffed, served its visitor and recovered offline",
+  "errors": [],
+  "release": "20261214-civilization-foundation-roof-screen-rc1",
+  "workday": {
+    "citizen": {
+      "id": "civ:surface-v1:17666723:-1:-1:moonpond-cloister-baths:bath-attendant",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-bathing-court",
+      "restored": false,
+      "actor": {
+        "id": "mob-ainqb-1",
+        "position": [
+          -301.50000834616037,
+          10,
+          -261.404576015706
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "ticks": 86,
+    "visit": {
+      "id": "civ_-1_-1_moonpond-cloister-baths",
+      "label": "Moonpond Cloister Baths",
+      "canonicalId": "r1:bathhouse:enchanted-forest:medium:001",
+      "sourceVersion": "3db690a28990c3504e35be788cdb4decf688c8a3cf72c899eb2a5654e8aed54b",
+      "service": "bathhouse",
+      "sourceRevision": 0,
+      "point": [
+        -303,
+        10,
+        -262
+      ]
+    },
+    "worldExact": true,
+    "ledgerKey": "[\"world:17666723:civ:surface-v1:17666723:-1:-1\",\"mythwrought-world-ascension-v120\",\"combined-civ-placement-v1\"]",
+    "scheduleKey": "mythwrought-civ-civ:surface-v1:17666723:-1:-1:moonpond-cloister-baths-workday-v1:17666723"
+  },
+  "cold": {
+    "exactLedger": true,
+    "exactWorkday": true,
+    "offline": true
+  },
+  "visual": {
+    "position": [
+      -302.5,
+      10.000996249999998,
+      -261.5
+    ],
+    "stockResident": true,
+    "offline": true,
+    "manual14PhysicalBlocks": 8,
+    "pack3PhysicalBlocks": 0,
+    "glError": 0,
+    "contextLost": false,
+    "exactConstruction": true
+  }
+}

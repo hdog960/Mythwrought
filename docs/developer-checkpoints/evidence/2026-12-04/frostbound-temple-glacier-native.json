@@ -1,0 +1,571 @@
+{
+  "sourceHead": "9546093f7681f1dafc960318e369d0b9af0b43e2",
+  "generator": "mythwrought-world-ascension-v24",
+  "previous": "mythwrought-world-ascension-v23",
+  "retained": [
+    [
+      24,
+      65,
+      10,
+      620,
+      276
+    ],
+    [
+      20,
+      113,
+      14,
+      606,
+      276
+    ]
+  ],
+  "cases": [
+    {
+      "family": "Sunken Temple",
+      "version": 16,
+      "seed": 86,
+      "tile": [
+        0,
+        3
+      ],
+      "origin": [
+        112,
+        7,
+        406
+      ],
+      "probes": 95,
+      "cells": 39,
+      "crest": [
+        112,
+        13,
+        406,
+        275
+      ],
+      "layoutSha256": "a7f839b48a5f8d2fbc8b6aec0401f1f93c74c9fb1c17a2c1eee2d766a22e24c0",
+      "originalWalk": {
+        "forward": 143,
+        "reverse": 143
+      },
+      "swims": [
+        {
+          "start": [
+            107,
+            8,
+            406
+          ],
+          "end": [
+            117,
+            8,
+            406
+          ],
+          "frames": 191,
+          "immersion": 0.5617977528089363
+        },
+        {
+          "start": [
+            117,
+            8,
+            406
+          ],
+          "end": [
+            107,
+            8,
+            406
+          ],
+          "frames": 191,
+          "immersion": 0.5617977528089363
+        }
+      ],
+      "water": 60,
+      "waterMeshes": [
+        {
+          "owner": "6,25",
+          "cells": 24,
+          "bytes": 29376,
+          "sha256": "d21138064fe712d75209c6c953c463c5978e034aeb9ae995252d05c72674c70b"
+        },
+        {
+          "owner": "7,25",
+          "cells": 36,
+          "bytes": 43632,
+          "sha256": "c30eab5e48655d3c02a1024ee088f84a465a2bf596f22ebf6cc24e4eb861736e"
+        }
+      ],
+      "bankSteps": [
+        [
+          108,
+          6,
+          406
+        ],
+        [
+          116,
+          6,
+          406
+        ]
+      ],
+      "persistedWaterRemoval": [
+        109,
+        6,
+        404
+      ],
+      "meshes": [
+        {
+          "owner": "6,25",
+          "section": 0,
+          "bytes": 131760,
+          "sha256": "6ef90a32c2fc7bbae5181068587fcca88025dab1ee6900e9a65390eddac371ec"
+        },
+        {
+          "owner": "7,25",
+          "section": 0,
+          "bytes": 174312,
+          "sha256": "5ab9ae61d8abe9306ab6e57ed7f241554cb6c592047af0697a3f8ed4ea0be5bf"
+        }
+      ],
+      "residents": 25
+    },
+    {
+      "family": "Sunken Temple",
+      "version": 16,
+      "seed": -31,
+      "tile": [
+        1,
+        3
+      ],
+      "origin": [
+        154,
+        9,
+        440
+      ],
+      "probes": 569,
+      "cells": 32,
+      "crest": [
+        154,
+        15,
+        440,
+        275
+      ],
+      "layoutSha256": "d54964c899a0acd90b02194a429e53fc7ac0c5a118f01287d7ea4739e4eca38a",
+      "originalWalk": {
+        "forward": 87,
+        "reverse": 87
+      },
+      "swims": [
+        {
+          "start": [
+            154,
+            10,
+            437
+          ],
+          "end": [
+            154,
+            10,
+            443
+          ],
+          "frames": 99,
+          "immersion": 0.5617261918097994
+        },
+        {
+          "start": [
+            154,
+            10,
+            443
+          ],
+          "end": [
+            154,
+            10,
+            437
+          ],
+          "frames": 99,
+          "immersion": 0.5617261918097994
+        }
+      ],
+      "water": 19,
+      "waterMeshes": [
+        {
+          "owner": "9,27",
+          "cells": 19,
+          "bytes": 25704,
+          "sha256": "f08487e595279b046bf92469d7a000c9ffec15cc9bd68a32d374519c995281e1"
+        }
+      ],
+      "bankSteps": [
+        [
+          154,
+          8,
+          438
+        ],
+        [
+          154,
+          8,
+          442
+        ]
+      ],
+      "persistedWaterRemoval": [
+        156,
+        8,
+        441
+      ],
+      "meshes": [
+        {
+          "owner": "9,27",
+          "section": 0,
+          "bytes": 228528,
+          "sha256": "3df0be32c08830b99c1ed6514eee1ab26054375deb8e56603b3267df59221539"
+        }
+      ],
+      "residents": 25
+    },
+    {
+      "family": "Hollow Glacier",
+      "version": 17,
+      "seed": 5,
+      "tile": [
+        -1,
+        2
+      ],
+      "origin": [
+        -108,
+        9,
+        363
+      ],
+      "probes": 417,
+      "cells": 513,
+      "crest": [
+        -108,
+        21,
+        363,
+        275
+      ],
+      "layoutSha256": "c91fd5b169863fe94db5ed1d4479460c8bcdb33a9e17a9566b03ac859e04cc1a",
+      "originalWalk": {
+        "forward": 284,
+        "reverse": 285
+      },
+      "route": [
+        [
+          -118,
+          9,
+          363
+        ],
+        [
+          -117,
+          9,
+          363
+        ],
+        [
+          -116,
+          10,
+          363
+        ],
+        [
+          -115,
+          10,
+          363
+        ],
+        [
+          -114,
+          10,
+          363
+        ],
+        [
+          -113,
+          10,
+          363
+        ],
+        [
+          -112,
+          11,
+          363
+        ],
+        [
+          -111,
+          11,
+          363
+        ],
+        [
+          -110,
+          11,
+          363
+        ],
+        [
+          -109,
+          11,
+          363
+        ],
+        [
+          -108,
+          10,
+          363
+        ],
+        [
+          -107,
+          10,
+          363
+        ],
+        [
+          -106,
+          10,
+          363
+        ],
+        [
+          -105,
+          10,
+          363
+        ],
+        [
+          -104,
+          9,
+          363
+        ],
+        [
+          -103,
+          9,
+          363
+        ],
+        [
+          -102,
+          9,
+          363
+        ],
+        [
+          -101,
+          8,
+          363
+        ],
+        [
+          -100,
+          8,
+          363
+        ],
+        [
+          -99,
+          8,
+          363
+        ],
+        [
+          -98,
+          9,
+          363
+        ]
+      ],
+      "forward": {
+        "ok": true,
+        "frames": 341,
+        "reached": 21,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 342,
+        "reached": 21,
+        "reason": null
+      },
+      "meshes": [
+        {
+          "owner": "-8,22",
+          "section": 0,
+          "bytes": 185976,
+          "sha256": "e254181c110ba3b19b3c5bf97a3e833b3c799da7bad44182adbf03dc1e13ceda"
+        },
+        {
+          "owner": "-7,22",
+          "section": 0,
+          "bytes": 539784,
+          "sha256": "ba42869ec4149bb5199c17ff1fc896e94e318210525fadf25b7a286d9560f4e8"
+        },
+        {
+          "owner": "-8,23",
+          "section": 0,
+          "bytes": 335880,
+          "sha256": "0f92d6f19da5cadaa1ffb7599615ec2333e468958635c273cceb28bc5ae4f42d"
+        },
+        {
+          "owner": "-7,23",
+          "section": 0,
+          "bytes": 437832,
+          "sha256": "63f72bca09d20ce43015c67dfe9904ec1cd81075af26e56f8a98e23629a36bab"
+        },
+        {
+          "owner": "sky:-7,22,0",
+          "section": 1,
+          "bytes": 18576,
+          "sha256": "5a82d7b6229613641bf86df3b320df6b1b967845092a7c56f8fedeca4537d842"
+        }
+      ],
+      "residents": 25
+    },
+    {
+      "family": "Hollow Glacier",
+      "version": 17,
+      "seed": -84,
+      "tile": [
+        -2,
+        3
+      ],
+      "origin": [
+        -183,
+        11,
+        471
+      ],
+      "probes": 142,
+      "cells": 531,
+      "crest": [
+        -183,
+        23,
+        471,
+        275
+      ],
+      "layoutSha256": "ca30875d50843222d2cdb17b8538ee45634eb75742c0f94a52364d446a78526a",
+      "originalWalk": {
+        "forward": 284,
+        "reverse": 284
+      },
+      "route": [
+        [
+          -183,
+          11,
+          461
+        ],
+        [
+          -183,
+          11,
+          462
+        ],
+        [
+          -183,
+          11,
+          463
+        ],
+        [
+          -183,
+          11,
+          464
+        ],
+        [
+          -183,
+          11,
+          465
+        ],
+        [
+          -183,
+          11,
+          466
+        ],
+        [
+          -183,
+          11,
+          467
+        ],
+        [
+          -183,
+          11,
+          468
+        ],
+        [
+          -183,
+          11,
+          469
+        ],
+        [
+          -183,
+          12,
+          470
+        ],
+        [
+          -183,
+          12,
+          471
+        ],
+        [
+          -183,
+          12,
+          472
+        ],
+        [
+          -183,
+          12,
+          473
+        ],
+        [
+          -183,
+          13,
+          474
+        ],
+        [
+          -183,
+          13,
+          475
+        ],
+        [
+          -183,
+          12,
+          476
+        ],
+        [
+          -183,
+          12,
+          477
+        ],
+        [
+          -183,
+          12,
+          478
+        ],
+        [
+          -183,
+          12,
+          479
+        ],
+        [
+          -183,
+          12,
+          480
+        ],
+        [
+          -183,
+          12,
+          481
+        ]
+      ],
+      "forward": {
+        "ok": true,
+        "frames": 304,
+        "reached": 21,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 323,
+        "reached": 21,
+        "reason": null
+      },
+      "meshes": [
+        {
+          "owner": "-12,28",
+          "section": 0,
+          "bytes": 190512,
+          "sha256": "29b0e9cf8c9d7980fd897838eded0510e377947d4fda399e83e33b895ad8938f"
+        },
+        {
+          "owner": "-12,29",
+          "section": 0,
+          "bytes": 678240,
+          "sha256": "d6cce4a7e1f8022d727e0338ae4dd343a4f47108d09a62490074ab07d312829b"
+        },
+        {
+          "owner": "-11,29",
+          "section": 0,
+          "bytes": 170208,
+          "sha256": "bf5e5e1aae7653ce3d9f7ebce3e3dffd5eaaa32fc0f6ed46b330b02ee0aa635a"
+        },
+        {
+          "owner": "sky:-12,29,0",
+          "section": 1,
+          "bytes": 97632,
+          "sha256": "9416795c95ba666be345fe7f5f845afc8663027857c85eb30b31dba3c577da8c"
+        }
+      ],
+      "residents": 25
+    }
+  ]
+}

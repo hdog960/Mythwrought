@@ -1,0 +1,1201 @@
+{
+  "build": "v895",
+  "release": "20261212-original-module-settlement-rc1",
+  "scope": "One original Desert lumberyard and a separate native compound draft on seed 30231 v55",
+  "historicalReference": "docs/developer-checkpoints/evidence/2026-12-12/v876-pack1-lumberyard/native-lumberyard-compact.json.gz",
+  "native": {
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "id": "r3:lumberyard:desert:small:1",
+    "version": "51ea72d02a87ddbd20e283b8602f95780c22e606c22c2249f1e211e0c24877c6",
+    "symbols": {
+      "builtin:stone": 572,
+      "pack1:007": 282,
+      "biome130:006": 390,
+      "pack1:002": 450,
+      "pack1:010": 28,
+      "pack2:015": 18,
+      "pack2:013": 18,
+      "builtin:wood": 48
+    },
+    "protectedSourceUnchanged": true,
+    "nativePlacementPassed": true,
+    "sourceDefaultOrientationPending": true,
+    "productionAdmitted": false,
+    "exactPoseRefusals": {},
+    "sharedMaterializer": {
+      "matchesV876NativeAndCold": true,
+      "coldTriangleOrderIndependent": true,
+      "unadmittedVersionRefused": true,
+      "rotatedSourceRefused": true,
+      "unresolvedMaterialRefused": true,
+      "recordSha256": "0f3d47ecc98183ce734814184a3f4c1d0ae32a01c3693e13ce6b8ac2706e7fc1"
+    },
+    "compound": {
+      "state": "native-compound-draft",
+      "priorPavingSha256": "6b3c31ed9a3cb9095e11a67544a0e7c8ffbc13998bca0472981e6dcc2543778c",
+      "priorRoadCells": 44,
+      "sourcePlots": [
+        {
+          "canonicalId": "r1:inn:desert:small:004",
+          "sourceVersion": "862051aa1c7d94e58916dc48caedacea4254907f02fcb3da9010d9e6c13d162d",
+          "origin": [
+            -2651,
+            9,
+            1192
+          ],
+          "turns": 3
+        },
+        {
+          "canonicalId": "r3:lumberyard:desert:small:1",
+          "sourceVersion": "51ea72d02a87ddbd20e283b8602f95780c22e606c22c2249f1e211e0c24877c6",
+          "origin": [
+            -2630,
+            11,
+            1151
+          ],
+          "turns": 0
+        }
+      ],
+      "refusals": [],
+      "newRoadCells": 28,
+      "roadRoute": [
+        [
+          -2618,
+          8,
+          1177
+        ],
+        [
+          -2619,
+          8,
+          1177
+        ],
+        [
+          -2620,
+          8,
+          1177
+        ],
+        [
+          -2621,
+          8,
+          1177
+        ],
+        [
+          -2622,
+          8,
+          1177
+        ],
+        [
+          -2623,
+          8,
+          1177
+        ],
+        [
+          -2624,
+          8,
+          1177
+        ],
+        [
+          -2625,
+          8,
+          1177
+        ],
+        [
+          -2626,
+          7,
+          1177
+        ],
+        [
+          -2627,
+          7,
+          1177
+        ],
+        [
+          -2628,
+          7,
+          1177
+        ],
+        [
+          -2629,
+          7,
+          1177
+        ],
+        [
+          -2630,
+          7,
+          1177
+        ],
+        [
+          -2631,
+          7,
+          1177
+        ],
+        [
+          -2632,
+          8,
+          1177
+        ],
+        [
+          -2633,
+          8,
+          1177
+        ],
+        [
+          -2634,
+          8,
+          1177
+        ],
+        [
+          -2635,
+          9,
+          1177
+        ],
+        [
+          -2636,
+          9,
+          1177
+        ],
+        [
+          -2637,
+          9,
+          1177
+        ],
+        [
+          -2638,
+          10,
+          1177
+        ],
+        [
+          -2639,
+          11,
+          1177
+        ],
+        [
+          -2639,
+          10,
+          1178
+        ],
+        [
+          -2639,
+          10,
+          1179
+        ],
+        [
+          -2639,
+          9,
+          1180
+        ],
+        [
+          -2639,
+          8,
+          1181
+        ],
+        [
+          -2639,
+          8,
+          1182
+        ],
+        [
+          -2639,
+          8,
+          1183
+        ],
+        [
+          -2639,
+          7,
+          1184
+        ],
+        [
+          -2640,
+          7,
+          1184
+        ]
+      ],
+      "vertices": [
+        [
+          "-163,71,0",
+          11520
+        ],
+        [
+          "-163,72,0",
+          2880
+        ],
+        [
+          "-163,73,0",
+          1440
+        ],
+        [
+          "-164,71,0",
+          3132
+        ],
+        [
+          "-164,72,0",
+          5556
+        ],
+        [
+          "-164,72,1",
+          1980
+        ],
+        [
+          "-164,73,0",
+          2520
+        ],
+        [
+          "-164,74,0",
+          180
+        ],
+        [
+          "-164,75,0",
+          360
+        ],
+        [
+          "-165,71,0",
+          1296
+        ],
+        [
+          "-165,72,0",
+          7536
+        ],
+        [
+          "-165,72,1",
+          1188
+        ],
+        [
+          "-165,73,0",
+          1800
+        ],
+        [
+          "-165,74,0",
+          360
+        ],
+        [
+          "-165,75,0",
+          1440
+        ],
+        [
+          "-165,76,0",
+          1692
+        ],
+        [
+          "-166,74,0",
+          972
+        ],
+        [
+          "-166,75,0",
+          2736
+        ],
+        [
+          "-166,76,0",
+          180
+        ]
+      ],
+      "preservedArchive": {
+        "baseEdits": 6741,
+        "pack2Cells": 71,
+        "manual14": 20
+      },
+      "recordSha256": "ac5d84fd3cd2394ee610ee81f02d87ff564092980c54a8b0ecb88aabc87f3ad6",
+      "productionAdmitted": false
+    },
+    "reference": {
+      "scope": {
+        "seed": 30231,
+        "generator": "mythwrought-world-ascension-v55",
+        "site": "civ:surface-v1:30231:-4:1"
+      },
+      "origin": [
+        -2630,
+        11,
+        1151
+      ],
+      "bounds": {
+        "min": [
+          -2631,
+          11,
+          1150
+        ],
+        "max": [
+          -2603,
+          28,
+          1174
+        ]
+      },
+      "exactCells": 1806,
+      "manualRows": 760,
+      "foundationCells": 1062,
+      "route": [
+        [
+          -2618,
+          8,
+          1177
+        ],
+        [
+          -2618,
+          9,
+          1176
+        ],
+        [
+          -2618,
+          10,
+          1175
+        ],
+        [
+          -2618,
+          11,
+          1174
+        ],
+        [
+          -2618,
+          12,
+          1173
+        ],
+        [
+          -2618,
+          13,
+          1172
+        ],
+        [
+          -2618,
+          13,
+          1171
+        ],
+        [
+          -2618,
+          13,
+          1170
+        ],
+        [
+          -2618,
+          13,
+          1169
+        ],
+        [
+          -2618,
+          13,
+          1168
+        ],
+        [
+          -2618,
+          13,
+          1167
+        ],
+        [
+          -2618,
+          13,
+          1166
+        ],
+        [
+          -2618,
+          13,
+          1165
+        ],
+        [
+          -2618,
+          12.5,
+          1164
+        ],
+        [
+          -2618,
+          12.5,
+          1163
+        ],
+        [
+          -2618,
+          12.5,
+          1162
+        ],
+        [
+          -2618,
+          12.5,
+          1161
+        ]
+      ],
+      "forward": {
+        "ok": true,
+        "frames": 241,
+        "reached": 17,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 320,
+        "reached": 17,
+        "reason": null
+      },
+      "meshes": [
+        {
+          "key": "-163,71,0",
+          "vertices": 11520,
+          "compact": false,
+          "instances": 20,
+          "hash": "1e2f2758fcf49c44b1b23bbe323282d315605e582dee69d529bcc181e89b4d93"
+        },
+        {
+          "key": "-163,72,0",
+          "vertices": 2880,
+          "compact": true,
+          "instances": 80,
+          "hash": "b2ff885e2b6017349dd73a788e21be4747e21b20077ddd67133bbc415b020a21"
+        },
+        {
+          "key": "-163,73,0",
+          "vertices": 1440,
+          "compact": true,
+          "instances": 40,
+          "hash": "7295dde7ae512d1842652db925caf6aa0f4b63b400f0e21beb80dcf17408f98a"
+        },
+        {
+          "key": "-164,71,0",
+          "vertices": 3132,
+          "compact": true,
+          "instances": 87,
+          "hash": "9fbe15d4368a1209d9a9d242f2cec564f244f080edae178ffe79147454d1e72e"
+        },
+        {
+          "key": "-164,72,0",
+          "vertices": 5556,
+          "compact": true,
+          "instances": 117,
+          "hash": "965996d782aac8d3c5dadc3bf6dfb71d10952a146b9171580bf5bfcb80db51a0"
+        },
+        {
+          "key": "-164,72,1",
+          "vertices": 1980,
+          "compact": true,
+          "instances": 55,
+          "hash": "fdfe105d85db756b3b39b5bc99046aec9601f071cc7f54dc936c31e83258146d"
+        },
+        {
+          "key": "-164,73,0",
+          "vertices": 2520,
+          "compact": true,
+          "instances": 70,
+          "hash": "f0fa5f074c25f41cd38f44fa281c66c4e457bc50b0de8c4f9e9a7a9ebdee7fd9"
+        },
+        {
+          "key": "-165,71,0",
+          "vertices": 1296,
+          "compact": true,
+          "instances": 36,
+          "hash": "f2ace75f392315457ed508aea5255c6038ec8a1c7ce61b804aeb1932be5f82e0"
+        },
+        {
+          "key": "-165,72,0",
+          "vertices": 7536,
+          "compact": true,
+          "instances": 172,
+          "hash": "35b7b94599b7bb68ef364362285e5c2d454224be11e50213df736adb222d8244"
+        },
+        {
+          "key": "-165,72,1",
+          "vertices": 1188,
+          "compact": true,
+          "instances": 33,
+          "hash": "aba5d017cea62347b82f13c12e98cea3e722fade561d9fb627f5cd8276efc2b9"
+        },
+        {
+          "key": "-165,73,0",
+          "vertices": 1800,
+          "compact": true,
+          "instances": 50,
+          "hash": "3a6cfad6062bb6295789ea5697abe340f6e71e6c637657049b3ad376973ef672"
+        }
+      ]
+    },
+    "savedOwnerDigests": {
+      "base": "279d729c71f08733db12bf69d80434c01035d400208ad3b84283fa51a5c27d20",
+      "pack2": "9894e95d31dbabc0c1f23d4744e26bba2974e110f1ef3aec6c70d003bc45df2b",
+      "manual14": "c46e881e62ae326eef776f02f04e53ead1648958a534ba0bb4b10b6c495ed5b7"
+    }
+  },
+  "initialAttempts": {
+    "coldMeshRawBufferOrder": "Five opaque streams had different raw ordering after native readback sorted placements by coordinates. The warm buffer hashes matched all eleven archived hashes. Every cold triangle matched the original warm triangle attributes and winding, independent of submission order.",
+    "compoundBeforeCobbleSupportFix": [
+      {
+        "end": [
+          -2640,
+          7,
+          1184
+        ],
+        "state": "native-connection",
+        "forward": {
+          "ok": false,
+          "frames": 615,
+          "reached": 29,
+          "reason": "TARGET_NOT_REACHED",
+          "blockedAt": {
+            "x": -2640,
+            "feet": 7,
+            "z": 1184
+          }
+        },
+        "reverse": {
+          "ok": false,
+          "frames": 0,
+          "reached": 0,
+          "reason": "INITIAL_SUPPORT"
+        }
+      },
+      {
+        "end": [
+          -2641,
+          8,
+          1184
+        ],
+        "state": "native-connection",
+        "forward": {
+          "ok": false,
+          "frames": 613,
+          "reached": 30,
+          "reason": "TARGET_NOT_REACHED",
+          "blockedAt": {
+            "x": -2641,
+            "feet": 8,
+            "z": 1184
+          }
+        },
+        "reverse": {
+          "ok": false,
+          "frames": 0,
+          "reached": 0,
+          "reason": "INITIAL_SUPPORT"
+        }
+      },
+      {
+        "end": [
+          -2642,
+          8,
+          1184
+        ],
+        "state": "native-connection",
+        "forward": {
+          "ok": false,
+          "frames": 627,
+          "reached": 31,
+          "reason": "TARGET_NOT_REACHED",
+          "blockedAt": {
+            "x": -2642,
+            "feet": 8,
+            "z": 1184
+          }
+        },
+        "reverse": {
+          "ok": false,
+          "frames": 0,
+          "reached": 0,
+          "reason": "INITIAL_SUPPORT"
+        }
+      },
+      {
+        "end": [
+          -2643,
+          8,
+          1184
+        ],
+        "state": "native-connection",
+        "forward": {
+          "ok": false,
+          "frames": 641,
+          "reached": 32,
+          "reason": "TARGET_NOT_REACHED",
+          "blockedAt": {
+            "x": -2643,
+            "feet": 8,
+            "z": 1184
+          }
+        },
+        "reverse": {
+          "ok": false,
+          "frames": 0,
+          "reached": 0,
+          "reason": "INITIAL_SUPPORT"
+        }
+      },
+      {
+        "end": [
+          -2644,
+          8,
+          1184
+        ],
+        "state": "native-connection",
+        "forward": {
+          "ok": false,
+          "frames": 655,
+          "reached": 33,
+          "reason": "TARGET_NOT_REACHED",
+          "blockedAt": {
+            "x": -2644,
+            "feet": 8,
+            "z": 1184
+          }
+        },
+        "reverse": {
+          "ok": false,
+          "frames": 0,
+          "reached": 0,
+          "reason": "INITIAL_SUPPORT"
+        }
+      },
+      {
+        "end": [
+          -2644,
+          8,
+          1185
+        ],
+        "state": "native-connection",
+        "forward": {
+          "ok": false,
+          "frames": 686,
+          "reached": 34,
+          "reason": "TARGET_NOT_REACHED",
+          "blockedAt": {
+            "x": -2644,
+            "feet": 8,
+            "z": 1185
+          }
+        },
+        "reverse": {
+          "ok": false,
+          "frames": 0,
+          "reached": 0,
+          "reason": "INITIAL_SUPPORT"
+        }
+      },
+      {
+        "end": [
+          -2644,
+          8,
+          1186
+        ],
+        "state": "native-connection",
+        "forward": {
+          "ok": false,
+          "frames": 702,
+          "reached": 35,
+          "reason": "TARGET_NOT_REACHED",
+          "blockedAt": {
+            "x": -2644,
+            "feet": 8,
+            "z": 1186
+          }
+        },
+        "reverse": {
+          "ok": false,
+          "frames": 0,
+          "reached": 0,
+          "reason": "INITIAL_SUPPORT"
+        }
+      },
+      {
+        "end": [
+          -2644,
+          8,
+          1187
+        ],
+        "state": "native-connection",
+        "forward": {
+          "ok": false,
+          "frames": 716,
+          "reached": 36,
+          "reason": "TARGET_NOT_REACHED",
+          "blockedAt": {
+            "x": -2644,
+            "feet": 8,
+            "z": 1187
+          }
+        },
+        "reverse": {
+          "ok": false,
+          "frames": 0,
+          "reached": 0,
+          "reason": "INITIAL_SUPPORT"
+        }
+      },
+      {
+        "end": [
+          -2644,
+          8,
+          1188
+        ],
+        "state": "native-connection",
+        "forward": {
+          "ok": false,
+          "frames": 730,
+          "reached": 37,
+          "reason": "TARGET_NOT_REACHED",
+          "blockedAt": {
+            "x": -2644,
+            "feet": 8,
+            "z": 1188
+          }
+        },
+        "reverse": {
+          "ok": false,
+          "frames": 0,
+          "reached": 0,
+          "reason": "INITIAL_SUPPORT"
+        }
+      },
+      {
+        "end": [
+          -2645,
+          8,
+          1188
+        ],
+        "state": "native-connection",
+        "forward": {
+          "ok": false,
+          "frames": 774,
+          "reached": 40,
+          "reason": "TARGET_NOT_REACHED",
+          "blockedAt": {
+            "x": -2645,
+            "feet": 8,
+            "z": 1188
+          }
+        },
+        "reverse": {
+          "ok": false,
+          "frames": 0,
+          "reached": 0,
+          "reason": "INITIAL_SUPPORT"
+        }
+      },
+      {
+        "end": [
+          -2646,
+          8,
+          1188
+        ],
+        "state": "native-connection",
+        "forward": {
+          "ok": false,
+          "frames": 788,
+          "reached": 41,
+          "reason": "TARGET_NOT_REACHED",
+          "blockedAt": {
+            "x": -2646,
+            "feet": 8,
+            "z": 1188
+          }
+        },
+        "reverse": {
+          "ok": false,
+          "frames": 0,
+          "reached": 0,
+          "reason": "INITIAL_SUPPORT"
+        }
+      },
+      {
+        "end": [
+          -2647,
+          8,
+          1188
+        ],
+        "state": "native-connection",
+        "forward": {
+          "ok": false,
+          "frames": 802,
+          "reached": 42,
+          "reason": "TARGET_NOT_REACHED",
+          "blockedAt": {
+            "x": -2647,
+            "feet": 8,
+            "z": 1188
+          }
+        },
+        "reverse": {
+          "ok": false,
+          "frames": 0,
+          "reached": 0,
+          "reason": "INITIAL_SUPPORT"
+        }
+      }
+    ]
+  },
+  "installedLumberyard": {
+    "scope": {
+      "seed": 30231,
+      "generator": "mythwrought-world-ascension-v55",
+      "site": "civ:surface-v1:30231:-4:1"
+    },
+    "origin": [
+      -2630,
+      11,
+      1151
+    ],
+    "sourceVersion": "51ea72d02a87ddbd20e283b8602f95780c22e606c22c2249f1e211e0c24877c6",
+    "errors": [],
+    "consoleErrors": [],
+    "stage": "complete",
+    "release": "20261212-original-module-settlement-rc1",
+    "pose": {
+      "x": -2617.5,
+      "z": 1161.87523978441,
+      "feet": 12.500000301189422,
+      "yaw": 3.141592653589793,
+      "seed": 30231,
+      "creative": false,
+      "onGround": true
+    },
+    "installedOwners": [
+      {
+        "key": "-163,71,0",
+        "vertices": 11520,
+        "compact": false,
+        "instances": 20,
+        "hash": "1e2f2758fcf49c44b1b23bbe323282d315605e582dee69d529bcc181e89b4d93"
+      },
+      {
+        "key": "-163,72,0",
+        "vertices": 2880,
+        "compact": true,
+        "instances": 80,
+        "hash": "b2ff885e2b6017349dd73a788e21be4747e21b20077ddd67133bbc415b020a21"
+      },
+      {
+        "key": "-163,73,0",
+        "vertices": 1440,
+        "compact": true,
+        "instances": 40,
+        "hash": "7295dde7ae512d1842652db925caf6aa0f4b63b400f0e21beb80dcf17408f98a"
+      },
+      {
+        "key": "-164,71,0",
+        "vertices": 3132,
+        "compact": true,
+        "instances": 87,
+        "hash": "9fbe15d4368a1209d9a9d242f2cec564f244f080edae178ffe79147454d1e72e"
+      },
+      {
+        "key": "-164,72,0",
+        "vertices": 5556,
+        "compact": true,
+        "instances": 117,
+        "hash": "965996d782aac8d3c5dadc3bf6dfb71d10952a146b9171580bf5bfcb80db51a0"
+      },
+      {
+        "key": "-164,72,1",
+        "vertices": 1980,
+        "compact": true,
+        "instances": 55,
+        "hash": "fdfe105d85db756b3b39b5bc99046aec9601f071cc7f54dc936c31e83258146d"
+      },
+      {
+        "key": "-164,73,0",
+        "vertices": 2520,
+        "compact": true,
+        "instances": 70,
+        "hash": "f0fa5f074c25f41cd38f44fa281c66c4e457bc50b0de8c4f9e9a7a9ebdee7fd9"
+      },
+      {
+        "key": "-165,71,0",
+        "vertices": 1296,
+        "compact": true,
+        "instances": 36,
+        "hash": "f2ace75f392315457ed508aea5255c6038ec8a1c7ce61b804aeb1932be5f82e0"
+      },
+      {
+        "key": "-165,72,0",
+        "vertices": 7536,
+        "compact": true,
+        "instances": 172,
+        "hash": "35b7b94599b7bb68ef364362285e5c2d454224be11e50213df736adb222d8244"
+      },
+      {
+        "key": "-165,72,1",
+        "vertices": 1188,
+        "compact": true,
+        "instances": 33,
+        "hash": "aba5d017cea62347b82f13c12e98cea3e722fade561d9fb627f5cd8276efc2b9"
+      },
+      {
+        "key": "-165,73,0",
+        "vertices": 1800,
+        "compact": true,
+        "instances": 50,
+        "hash": "3a6cfad6062bb6295789ea5697abe340f6e71e6c637657049b3ad376973ef672"
+      }
+    ],
+    "groundedApproachPositions": 17,
+    "actualSourceCells": 1806,
+    "manualCount": 760,
+    "primarySha256": "279d729c71f08733db12bf69d80434c01035d400208ad3b84283fa51a5c27d20",
+    "sidecarSha256": "c46e881e62ae326eef776f02f04e53ead1648958a534ba0bb4b10b6c495ed5b7",
+    "resident": 760,
+    "meshVertices": 40848,
+    "gpuRetries": 0,
+    "exactColdRecovery": true
+  },
+  "installedReviewedBrassfanAndIcehook": {
+    "scope": {
+      "site": "civ:surface-v1:30231:-4:1",
+      "seed": 30231,
+      "generator": "mythwrought-world-ascension-v55"
+    },
+    "stage": "complete",
+    "errors": [],
+    "rooms": [
+      {
+        "id": "west-guest",
+        "pose": {
+          "x": -2624.5,
+          "z": 1218.5,
+          "feet": 10.001535641999995,
+          "yaw": 3.141592653589793,
+          "seed": 30231,
+          "creative": false,
+          "onGround": true
+        },
+        "anchor": [
+          -2625,
+          10,
+          1217
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 3
+      },
+      {
+        "id": "middle-guest",
+        "pose": {
+          "x": -2624.5,
+          "z": 1209.5,
+          "feet": 10.01,
+          "yaw": 3.141592653589793,
+          "seed": 30231,
+          "creative": false,
+          "onGround": true
+        },
+        "anchor": [
+          -2625,
+          10,
+          1208
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 3
+      },
+      {
+        "id": "east-guest",
+        "pose": {
+          "x": -2624.5,
+          "z": 1201.5,
+          "feet": 10.01,
+          "yaw": 3.141592653589793,
+          "seed": 30231,
+          "creative": false,
+          "onGround": true
+        },
+        "anchor": [
+          -2625,
+          10,
+          1200
+        ],
+        "variant": "wanderer-quilt",
+        "rotation": 3
+      }
+    ],
+    "build": "20261212-original-module-settlement-rc1",
+    "paved": 44,
+    "snow": {
+      "scope": {
+        "seed": 30231,
+        "site": "civ:surface-v1:30231:-3:1",
+        "generator": "mythwrought-world-ascension-v55"
+      },
+      "cobbles": 297,
+      "buildings": [
+        {
+          "canonicalId": "r1:house:snow:small:014",
+          "title": "Ivorybirch Snowbreak House",
+          "stance": [
+            -2048.5,
+            11,
+            1285.5
+          ],
+          "sight": [
+            -2054,
+            14,
+            1311
+          ]
+        },
+        {
+          "canonicalId": "r1:farm-barn:snow:small:001",
+          "title": "Snowroot Frostproof Provision Barn",
+          "stance": [
+            -1910.5,
+            12,
+            1294.5
+          ],
+          "sight": [
+            -1916,
+            16,
+            1313
+          ]
+        },
+        {
+          "canonicalId": "r1:fishing-lodge:snow:small:001",
+          "title": "Icehook Snow-Net Return Lodge",
+          "stance": [
+            -1942.5,
+            12,
+            1289.5
+          ],
+          "sight": [
+            -1947,
+            15,
+            1308
+          ]
+        },
+        {
+          "canonicalId": "r1:bathhouse:snow:small:001",
+          "title": "Hearthfrost Winter Baths",
+          "stance": [
+            -1982.5,
+            10,
+            1306.5
+          ],
+          "sight": [
+            -1988,
+            14,
+            1325
+          ]
+        },
+        {
+          "canonicalId": "r1:tavern:snow:small:001",
+          "title": "Frostmug Hearth",
+          "stance": [
+            -1832.5,
+            11,
+            1303.5
+          ],
+          "sight": [
+            -1839,
+            15,
+            1322
+          ]
+        },
+        {
+          "canonicalId": "r1:house:snow:small:001",
+          "title": "Rimepine Shelter",
+          "stance": [
+            -2038.5,
+            12,
+            1274.5
+          ],
+          "sight": [
+            -2034,
+            17,
+            1293
+          ]
+        }
+      ]
+    },
+    "reception": {
+      "moving": {
+        "id": "citizen:brassfan:30231:innkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-brassfan-reception",
+        "restored": false,
+        "actor": {
+          "id": "mob-nbr-5",
+          "position": [
+            -2635.404859333505,
+            10,
+            1217.2976179506056
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "serving": {
+        "workday": {
+          "id": "citizen:brassfan:30231:innkeeper",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-brassfan-reception",
+          "restored": false,
+          "actor": {
+            "id": "mob-nbr-5",
+            "position": [
+              -2644.384744951844,
+              10,
+              1212.4999462425094
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "access": {
+          "id": "brassfan-reception-30231",
+          "label": "Brassfan Caravan Court Reception",
+          "sourceRevision": 0,
+          "point": [
+            -2645,
+            10,
+            1211
+          ]
+        }
+      },
+      "saved": {
+        "version": 1,
+        "id": "citizen:brassfan:30231:innkeeper",
+        "placement": "a43895e606814e297466d5507c87a5ef7476ad798f5998ffe879527d2161af1a",
+        "movement": {
+          "shift": 0,
+          "waypoint": 20,
+          "wait": 0.16666666666666666,
+          "position": [
+            -2644.384744951844,
+            10,
+            1212.4999462425094
+          ]
+        }
+      },
+      "samePlacementAndPaving": true,
+      "restored": {
+        "id": "citizen:brassfan:30231:innkeeper",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-brassfan-reception",
+        "restored": true,
+        "actor": {
+          "id": "mob-nbr-6",
+          "position": [
+            -2644.384744951844,
+            10,
+            1212.4999462425094
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "exactColdWorkday": true
+    },
+    "pass": true,
+    "exactOfflineRecovery": true,
+    "placementSha256": "a43895e606814e297466d5507c87a5ef7476ad798f5998ffe879527d2161af1a",
+    "pavedStageSha256": "6b3c31ed9a3cb9095e11a67544a0e7c8ffbc13998bca0472981e6dcc2543778c",
+    "nativeApproachPositions": 46,
+    "oldSavePreserved": true
+  },
+  "cleanRecovery": {
+    "testedHead": "b3a6b77b8b2c6820d7e51ce88b5ec1c25288fab4",
+    "clone": "GitHub shallow branch with core.autocrlf=false. Clean before and after both native runs.",
+    "node": "v26.15.0",
+    "assetsVerified": 1247,
+    "exactV894SurveySha256": "8105b4e5ed2bf2e00cd71834b1c278a9a6409f1979793508040d29f8e48b0668",
+    "exactV894AuditSha256": "073c7014050cec31c6aa261c6d0c1caef75766223c276862a7bb5f9fad5abcea",
+    "businessAccountAccessVerified": false
+  },
+  "nativeRegression": {
+    "passed": 16,
+    "failed": 0,
+    "command": "node --test tests/civ-village-connection.test.mjs tests/civ-settlement-composition.test.mjs tests/civ-pack3-placement-owner.test.mjs tests/civ-plot-surface-kind.test.mjs"
+  },
+  "open": [
+    "Authored permission for production orientations",
+    "Installed compound profile and populated lumberyard",
+    "Ordinary admission and release qualification",
+    "Physical iPhone"
+  ]
+}

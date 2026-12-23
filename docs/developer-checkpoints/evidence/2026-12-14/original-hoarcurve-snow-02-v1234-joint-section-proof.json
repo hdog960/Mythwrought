@@ -1,0 +1,109 @@
+{
+  "scope": "Exact north-facing Manual Pack 1/4 joint alignment and cold native construction of Hoarcurve Fold-Back Mule Yard",
+  "testedHead": "400547b8b6b059fc2294380fce8c4c87e944e51d",
+  "canonicalId": "r1:stable:snow:small:002",
+  "sourceVersion": "6e3ad71bfdbce5e24871a64866328bdfac0b7deb1f734e1a6b3d14e2baed645f",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "prior": {
+    "file": "mythwrought-v1198-original-hearth-runtime-binding-final-native.json.gz",
+    "sha256": "107bee8ad28fea8533bccb572f80808d6ec21840004f72130b776dfbcfdf597d",
+    "origin": [
+      2,
+      6,
+      9
+    ],
+    "reason": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: 2,1,1",
+    "normalBusiestSection": [
+      "2,1,1",
+      16020
+    ],
+    "normalRefusedSection": [
+      "2,1,1",
+      16020
+    ],
+    "compactAlsoRefused": true
+  },
+  "current": {
+    "file": "original-hoarcurve-snow-02-v1234-native-alignment.json.gz",
+    "sha256": "44307c55f92c359b2c1ffbf8295b007e41a4105196404c44b1c0872a5105b9c7",
+    "origin": [
+      13,
+      7,
+      11
+    ],
+    "roof": {
+      "roofCells": 248,
+      "count": 989,
+      "origin": [
+        13,
+        7,
+        11
+      ],
+      "peak": 11592,
+      "manualBudgetRefusals": 19
+    },
+    "manual14": {
+      "instances": 124,
+      "chunkSections": 10,
+      "busiestVertices": 11340,
+      "maxVertices": 12000,
+      "allSectionsWithinBudget": true
+    },
+    "sectionVertices": [
+      [
+        "2,1,1",
+        11340
+      ],
+      [
+        "2,2,1",
+        4320
+      ],
+      [
+        "3,1,1",
+        3960
+      ],
+      [
+        "3,2,1",
+        1440
+      ],
+      [
+        "2,1,0",
+        576
+      ],
+      [
+        "1,3,0",
+        360
+      ],
+      [
+        "1,0,0",
+        180
+      ],
+      [
+        "2,0,0",
+        180
+      ],
+      [
+        "1,2,0",
+        180
+      ],
+      [
+        "3,1,0",
+        180
+      ]
+    ],
+    "ordinaryDefaultMilliseconds": 1464,
+    "allowCompactPack1Milliseconds": 1579,
+    "sameNativeSnapshot": "36d505a54ec6ce524eaa4f966a0b91ce00e701bd74113d5a497fee71af993d67",
+    "compactPack1Sections": [],
+    "geometryReads": 0,
+    "verifiedTransferReads": 2,
+    "walkableCellsChecked": 814
+  },
+  "replay": [
+    "node tools/civilization/qualify-original-building-families.mjs PINNED_BUILDER OUTPUT --selected-hearth-services --sources=r1:stable:snow:small:002",
+    "Repeat with --compact-pack1 and optionally point --transfers at the first OUTPUT.geometry directory."
+  ],
+  "followUp": "Prove source-specific pen routes and shelter binding, then find natural terrain at a compatible alignment and complete installed qualification.",
+  "productionQualified": false
+}
