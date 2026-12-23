@@ -1,0 +1,217 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:-3:2",
+    "classification": "village",
+    "biome": "desert",
+    "center": [
+      -1880,
+      10,
+      1895
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 10,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      258,
+      260,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 96,
+  "villageInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:healers-house:desert:small:01",
+      "sourceVersion": "fbd0c2c4ca05ef355625fc8a5e9ed2ce890b58034f52a5f2dcbd17d7c54e9d29",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 4,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          -1936,
+          11,
+          1903
+        ],
+        "turns": 0,
+        "foundations": 303,
+        "stageSha256": "02e4fe5b8d8902ff431008215394803f3fc0e657b928ac5a2f10fb9e0e0d602d",
+        "mountedEntrances": [
+          {
+            "at": [
+              -1927,
+              13,
+              1906
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "treatment",
+              "entranceToRoom": 13,
+              "forward": 13,
+              "reverse": 13
+            },
+            {
+              "kind": "recovery",
+              "entranceToRoom": 14,
+              "forward": 14,
+              "reverse": 14
+            },
+            {
+              "kind": "waiting",
+              "entranceToRoom": 3,
+              "forward": 3,
+              "reverse": 3
+            },
+            {
+              "kind": "herb-storage",
+              "entranceToRoom": 20,
+              "forward": 20,
+              "reverse": 20
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                -1931,
+                14,
+                1906
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1934,
+                14,
+                1907
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1934,
+                14,
+                1910
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1934,
+                14,
+                1911
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1924,
+                14,
+                1912
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1934,
+                14,
+                1914
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1924,
+                14,
+                1915
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1934,
+                14,
+                1917
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1934,
+                14,
+                1918
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1934,
+                14,
+                1921
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1928,
+                14,
+                1921
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1922,
+                14,
+                1921
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1921,
+                13,
+                1910
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                -1922,
+                13,
+                1917
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "pavedStageSha256": "4b82ebdb98fd625f36752989fa01f63c8d9649aff02c81304d8ce6b8c3f9e2d6"
+      }
+    }
+  ],
+  "worldMilliseconds": 6870,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 19284
+}
