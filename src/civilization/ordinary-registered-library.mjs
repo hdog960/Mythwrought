@@ -559,6 +559,398 @@ export const registeredLibrarySources=freeze([{
     "doorway": null,
     "floorAsset": "live:wood"
   }
+},
+{
+  "canonicalId": "r4:library:temperate:medium:02",
+  "sourceVersion": "e21ff87fbbe645e6d2b052d861d6a1db7a6f3e7b425f9ad375f88ea1ce1500c4",
+  "biome": "temperate",
+  "size": "medium",
+  "settlement": "town",
+  "key": "r4-library-temperate-medium-02",
+  "building": "Temperate Town Library 02",
+  "displayName": "Town Librarian",
+  "placementContractSha256": "44c1244aea119cd95e5e5af8a98ff758b96b889b4d5b324a078088e12543493b",
+  "station": {
+    "extents": {
+      "x": 33,
+      "z": 31
+    },
+    "course": [
+      [
+        16.5,
+        2,
+        5.5
+      ],
+      [
+        16.5,
+        2,
+        6.5
+      ],
+      [
+        16.5,
+        2,
+        7.5
+      ],
+      [
+        16.5,
+        2,
+        8.5
+      ],
+      [
+        16.5,
+        2,
+        9.5
+      ],
+      [
+        16.5,
+        2,
+        10.5
+      ],
+      [
+        16.5,
+        2,
+        11.5
+      ],
+      [
+        16.5,
+        2,
+        12.5
+      ],
+      [
+        17.5,
+        2,
+        12.5
+      ],
+      [
+        18.5,
+        2,
+        12.5
+      ],
+      [
+        19.5,
+        2,
+        12.5
+      ],
+      [
+        20.5,
+        2,
+        12.5
+      ],
+      [
+        21.5,
+        2,
+        12.5
+      ],
+      [
+        22.5,
+        2,
+        12.5
+      ],
+      [
+        23.5,
+        2,
+        12.5
+      ]
+    ],
+    "publicCell": [
+      23,
+      2,
+      12
+    ],
+    "entrance": {
+      "at": [
+        16,
+        2,
+        1
+      ],
+      "facing": "north"
+    },
+    "entry": [
+      [
+        16,
+        2,
+        1
+      ],
+      [
+        16,
+        2,
+        2
+      ],
+      [
+        16,
+        2,
+        3
+      ],
+      [
+        16,
+        2,
+        4
+      ],
+      [
+        16,
+        2,
+        5
+      ]
+    ],
+    "doorway": null,
+    "floorAsset": "live:wood"
+  }
+},
+{
+  "canonicalId": "r4:library:temperate:large:01",
+  "sourceVersion": "6265b4a54698f6f5b32698eafc8ed621fe17f24b84b2d1ab3f51297f37d1e324",
+  "biome": "temperate",
+  "size": "large",
+  "settlement": "town",
+  "key": "r4-library-temperate-large-01",
+  "building": "Temperate Town Library 01",
+  "displayName": "Town Librarian",
+  "placementContractSha256": "1fb92f0f049ef01026740c03a01585a9088dbfcdd2e95beaea9c633587b66b7c",
+  "station": {
+    "extents": {
+      "x": 30,
+      "z": 33
+    },
+    "course": [
+      [
+        15.5,
+        2,
+        5.5
+      ],
+      [
+        15.5,
+        2,
+        6.5
+      ],
+      [
+        16.5,
+        2,
+        6.5
+      ],
+      [
+        17.5,
+        2,
+        6.5
+      ],
+      [
+        18.5,
+        2,
+        6.5
+      ],
+      [
+        19.5,
+        2,
+        6.5
+      ],
+      [
+        20.5,
+        2,
+        6.5
+      ],
+      [
+        21.5,
+        2,
+        6.5
+      ],
+      [
+        22.5,
+        2,
+        6.5
+      ],
+      [
+        23.5,
+        2,
+        6.5
+      ]
+    ],
+    "publicCell": [
+      23,
+      2,
+      6
+    ],
+    "entrance": {
+      "at": [
+        15,
+        2,
+        1
+      ],
+      "facing": "north"
+    },
+    "entry": [
+      [
+        15,
+        2,
+        1
+      ],
+      [
+        15,
+        2,
+        2
+      ],
+      [
+        15,
+        2,
+        3
+      ],
+      [
+        15,
+        2,
+        4
+      ],
+      [
+        15,
+        2,
+        5
+      ]
+    ],
+    "doorway": {
+      "kind": "door",
+      "at": [
+        17,
+        2,
+        6
+      ],
+      "facing": "east",
+      "plannedClosure": "pack2:020"
+    },
+    "floorAsset": "live:wood"
+  }
+},
+{
+  "canonicalId": "r4:library:temperate:large:02",
+  "sourceVersion": "e9acd445b8eb67bea1b191f3ff04dec0b0561a4fdb22d206ebcecabd9c769f9b",
+  "biome": "temperate",
+  "size": "large",
+  "settlement": "town",
+  "key": "r4-library-temperate-large-02",
+  "building": "Temperate Town Library 02",
+  "displayName": "Town Librarian",
+  "placementContractSha256": "4bc52588a6a34aab67582866bd58ef6695d1629a67e1f20a804b941fd3ee4ab6",
+  "station": {
+    "extents": {
+      "x": 38,
+      "z": 35
+    },
+    "course": [
+      [
+        18.5,
+        2,
+        6.5
+      ],
+      [
+        18.5,
+        2,
+        7.5
+      ],
+      [
+        18.5,
+        2,
+        8.5
+      ],
+      [
+        19.5,
+        2,
+        8.5
+      ],
+      [
+        19.5,
+        2,
+        9.5
+      ],
+      [
+        20.5,
+        2,
+        9.5
+      ],
+      [
+        21.5,
+        2,
+        9.5
+      ],
+      [
+        22.5,
+        2,
+        9.5
+      ],
+      [
+        23.5,
+        2,
+        9.5
+      ],
+      [
+        24.5,
+        2,
+        9.5
+      ],
+      [
+        25.5,
+        2,
+        9.5
+      ],
+      [
+        26.5,
+        2,
+        9.5
+      ],
+      [
+        27.5,
+        2,
+        9.5
+      ],
+      [
+        28.5,
+        2,
+        9.5
+      ]
+    ],
+    "publicCell": [
+      28,
+      2,
+      9
+    ],
+    "entrance": {
+      "at": [
+        18,
+        2,
+        1
+      ],
+      "facing": "north"
+    },
+    "entry": [
+      [
+        18,
+        2,
+        1
+      ],
+      [
+        18,
+        2,
+        2
+      ],
+      [
+        18,
+        2,
+        3
+      ],
+      [
+        18,
+        2,
+        4
+      ],
+      [
+        18,
+        2,
+        5
+      ],
+      [
+        18,
+        2,
+        6
+      ]
+    ],
+    "doorway": null,
+    "floorAsset": "live:wood"
+  }
 }]);
 export const registeredLibraryFor=plot=>registeredLibrarySources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot?.sourceVersion)??null;
 export const includesRegisteredLibrary=plots=>plots?.some(p=>p.turns===0&&registeredLibraryFor(p))===true;
