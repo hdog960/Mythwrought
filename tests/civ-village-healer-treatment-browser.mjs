@@ -120,8 +120,30 @@ try {
   report.warm = { startedMs: warm.startedMs, commute: (await warm.meet(intents.travel[0])).healer };
   step('the healer is walking the derived route to the treatment room');
 
-  report.warm.goblin = (await page.evaluate(() => window.__mythwroughtTest.mobAcceptanceFixture('goblin', { freeze: false, preserveCitizens: true }))).entityId;
-  await warm.wait(() => { const { health } = window.__mythwroughtTest.mobStatus(); return health > 0 && health < 100; });
+  // A valid placement is not a promise that a randomly chosen nearby creature can
+  // reach the patient. Use the real grounded road positions already authenticated
+  // for this site, and bound the time spent waiting on the actual stock attack.
+  const woundStart = approach[0], woundPositions = approach.slice(1).filter(([x,y,z]) =>
+    Math.abs(y-woundStart[1]) <= .25 && Math.hypot(x-woundStart[0],z-woundStart[2]) >= .9 &&
+    Math.hypot(x-woundStart[0],z-woundStart[2]) <= 2.5).slice(0,3);
+  report.warm.goblinAttempts = [];
+  for (const position of [...woundPositions, undefined]) {
+    let fixture;
+    try {
+      fixture = await page.evaluate(position => window.__mythwroughtTest.mobAcceptanceFixture('goblin',
+        { freeze: false, preserveCitizens: true, ...(position ? { position } : {}) }), position);
+      report.warm.goblin = fixture.entityId;
+      await warm.wait(() => { const { health } = window.__mythwroughtTest.mobStatus(); return health > 0 && health < 100; }, undefined, 15000);
+      report.warm.goblinAttempts.push({ position: fixture.position, landed: true });
+      break;
+    } catch (error) {
+      report.warm.goblinAttempts.push({ position: fixture?.position ?? position ?? null, landed: false, reason: error.message });
+      const health = await page.evaluate(() => window.__mythwroughtTest.mobStatus().health);
+      if (fixture && health > 0 && health < 100) { report.warm.goblinAttempts.at(-1).landed=true; break; }
+      assert(health === 100, 'Unexpected patient damage or death during stock attack setup');
+    }
+  }
+  assert(report.warm.goblinAttempts.at(-1)?.landed, 'No real stock goblin attack from connected road positions');
   await page.evaluate(() => window.__mythwroughtTest.mobAcceptanceFixture('rabbit', { freeze: false, preserveCitizens: true }));
   step('a stock goblin wounded the patient on the road');
   await warm.stand(approach[0]);

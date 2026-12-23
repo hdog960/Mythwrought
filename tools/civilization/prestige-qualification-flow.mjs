@@ -152,8 +152,9 @@ async function readProduction(root) {
 export function preparePendingSources(input) { return pendingBatch(input); }
 
 async function pendingBatch({root,builder,ids},transfers) {
+  const {ordinaryVillageHealerSources}=await import('../../src/civilization/ordinary-village-healer.mjs');
   const started=performance.now();
-  check(ids.length>0 && ids.length<=6 && ids.length===new Set(ids).size && ids.every(id=>/^r[1-3]:[a-z0-9:-]{1,100}$/.test(id) || id==='r4:civic-hall:snow:medium:01' || id==='r4:library:snow:medium:01' || id==='r4:library:temperate:medium:01' || id==='r4:healers-house:snow:medium:01' || id==='r4:healers-house:temperate:medium:01' || id==='r4:healers-house:temperate:small:01'),
+  check(ids.length>0 && ids.length<=6 && ids.length===new Set(ids).size && ids.every(id=>/^r[1-3]:[a-z0-9:-]{1,100}$/.test(id) || id==='r4:civic-hall:snow:medium:01' || id==='r4:library:snow:medium:01' || id==='r4:library:temperate:medium:01' || id==='r4:healers-house:snow:medium:01' || id==='r4:healers-house:temperate:medium:01' || ordinaryVillageHealerSources.some(source=>source.canonicalId===id)),
     'Expected 1 to 6 distinct original IDs');
   const {openPendingPrestigeSources}=await import('./pending-prestige-source.mjs');
   root=await realpath(root);

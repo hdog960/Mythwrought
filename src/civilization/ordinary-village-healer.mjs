@@ -42,6 +42,107 @@ export const ordinaryVillageHealerSources = freeze([{
     patient: [3, 2, 6], extents: { x: 19, z: 18 }, entrance: { at: [9, 2, 1], facing: 'north' },
     entry: [[9, 1], [9, 2], [9, 3], [8, 3]], doorway: null,
   },
+},
+{
+  "canonicalId": "r4:healers-house:snow:small:01",
+  "sourceVersion": "cedee7a8c606a60f4c7b3ef825d2559a5a155c7bb96ec4b6eb2f2e962ddb611d",
+  "biome": "snow",
+  "size": "small",
+  "key": "snow-small-healers-house-01",
+  "building": "Snow Village Healer's House",
+  "displayName": "Village Healer",
+  "placementContractSha256": "a1cf9f1a053e4b567a4d3de548d3707abaf1adce5483a3591b29885c11f7c2b9",
+  "station": {
+    "waitingRoom": "arrival-waiting",
+    "treatmentRoom": "examination-suite",
+    "level": 2,
+    "floor": 4,
+    "course": [
+      [
+        8.5,
+        2,
+        5.5
+      ],
+      [
+        8.5,
+        2,
+        6.5
+      ],
+      [
+        7.5,
+        2,
+        6.5
+      ],
+      [
+        6.5,
+        2,
+        6.5
+      ],
+      [
+        5.5,
+        2,
+        6.5
+      ],
+      [
+        4.5,
+        2,
+        6.5
+      ],
+      [
+        3.5,
+        2,
+        6.5
+      ]
+    ],
+    "patient": [
+      4,
+      2,
+      6
+    ],
+    "extents": {
+      "x": 16,
+      "z": 17
+    },
+    "entrance": {
+      "at": [
+        8,
+        2,
+        1
+      ],
+      "facing": "north"
+    },
+    "entry": [
+      [
+        8,
+        1
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        8,
+        5
+      ]
+    ],
+    "doorway": {
+      "at": [
+        6,
+        2,
+        6
+      ],
+      "facing": "east",
+      "plannedClosure": "pack2:020"
+    }
+  }
 }]);
 
 export const ordinaryVillageHealerFor = row => ordinaryVillageHealerSources.find(source =>

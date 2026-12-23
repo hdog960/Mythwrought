@@ -253,13 +253,15 @@ export async function openPendingPrestigeSources(builder,production) {
     }
     // Source-bound village healer. Registry is pinned, but real installed treatment, Save
     // and independent site proof remain required before any approval.
-    if(!fixture && canonicalId==='r4:healers-house:temperate:small:01') {
-      check(sourceVersion==='6772f4f2c0dfe51362bff7f3b805534cdc89488e838d57b411ebbfb780b471db' &&
-        category==='healers-house'&&biome==='temperate'&&size==='small'&&eligibleClasses.includes('village'),'unsupported-village-healer-source');
+    const {ordinaryVillageHealerFor}=await import('../../src/civilization/ordinary-village-healer.mjs');
+    const villageHealer=ordinaryVillageHealerFor({canonicalId,sourceVersion});
+    if(!fixture && villageHealer) {
+      check(sourceVersion===villageHealer.sourceVersion &&
+        category==='healers-house'&&biome===villageHealer.biome&&size===villageHealer.size&&eligibleClasses.includes('village'),'unsupported-village-healer-source');
       const {prepareOriginalInstitution}=await import('./original-institution-placement.mjs');
       const {contract,overlay}=prepareOriginalInstitution(blueprint,sourceVersion,createPlacementContract);
       const placement=createPlacementContract({...contract,orientations:[0]});
-      check(hash(placement)==='1356f5be7a06345897376434cabfa0685b9d032a345bb7f34712aca61d3440d2'&&
+      check(hash(placement)===villageHealer.placementContractSha256&&
         contract.entrances.length===1&&overlay.staticPlacements.length===original.placements,'incompatible-village-healer-contract');
       return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,
         sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256:hash(placement),

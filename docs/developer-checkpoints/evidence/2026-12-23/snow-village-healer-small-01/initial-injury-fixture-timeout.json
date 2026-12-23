@@ -1,0 +1,59 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1775983142:-3:2",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r4:healers-house:snow:small:01",
+    "sourceVersion": "cedee7a8c606a60f4c7b3ef825d2559a5a155c7bb96ec4b6eb2f2e962ddb611d",
+    "origin": [
+      -1811,
+      8,
+      1989
+    ],
+    "turns": 0
+  },
+  "pairSha256": "b928df796b5bfd4d60e284c23c6bc86606138f20ca56b1b5623c8aa5770fb18d",
+  "manifestSha256": "d10b525b326caa81f90a7ba25ce7079423e4aa68799f7d2c67afe975cb598074",
+  "candidateOnly": true,
+  "installed": false,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "message": "the pinned build is installed for offline use",
+      "seconds": 6.183
+    },
+    {
+      "message": "the stock placement owner signed the exact healers-house and road; no wound yet",
+      "seconds": 24.666
+    },
+    {
+      "message": "the healer is walking the derived route to the treatment room",
+      "seconds": 25.202
+    }
+  ],
+  "warm": {
+    "startedMs": 1798011551001,
+    "commute": {
+      "id": "civ:surface-v1:1775983142:-3:2:snow-small-healers-house-01:healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-treatment",
+      "restored": false,
+      "actor": {
+        "id": "mob-tddhd2-1",
+        "position": [
+          -1802.5,
+          10,
+          1994.6226666666666
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "goblin": "mob-tddhd2-2"
+  },
+  "failure": "page.waitForFunction: Timeout 240000ms exceeded.\n    at Object.wait (C:\\Users\\Hunter\\AppData\\Local\\Temp\\Mythwrought-SnowHealer286-Candidate-DOT\\tests\\civ-village-healer-treatment-browser.mjs:64:59)\n    at C:\\Users\\Hunter\\AppData\\Local\\Temp\\Mythwrought-SnowHealer286-Candidate-DOT\\tests\\civ-village-healer-treatment-browser.mjs:124:14"
+}

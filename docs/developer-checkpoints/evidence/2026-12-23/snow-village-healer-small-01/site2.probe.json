@@ -1,0 +1,168 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:4:0",
+    "classification": "village",
+    "biome": "snow",
+    "center": [
+      3518,
+      8,
+      326
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 10,
+    "bearingSamples": 21,
+    "surfaceMaterials": [
+      272
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 192,
+  "villageInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:healers-house:snow:small:01",
+      "sourceVersion": "cedee7a8c606a60f4c7b3ef825d2559a5a155c7bb96ec4b6eb2f2e962ddb611d",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 5,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3,
+        "road": 1
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          3592,
+          7,
+          253
+        ],
+        "turns": 0,
+        "foundations": 231,
+        "stageSha256": "d1293fe98b3cbe825901f5ec81a29b03302e95d2993e657ef740927d365e8573",
+        "mountedEntrances": [
+          {
+            "at": [
+              3600,
+              9,
+              254
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "treatment",
+              "entranceToRoom": 11,
+              "forward": 11,
+              "reverse": 11
+            },
+            {
+              "kind": "recovery",
+              "entranceToRoom": 11,
+              "forward": 11,
+              "reverse": 11
+            },
+            {
+              "kind": "waiting",
+              "entranceToRoom": 5,
+              "forward": 5,
+              "reverse": 5
+            },
+            {
+              "kind": "warm-supplies",
+              "entranceToRoom": 16,
+              "forward": 16,
+              "reverse": 16
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                3595,
+                10,
+                254
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                3597,
+                10,
+                254
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                3602,
+                10,
+                254
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                3604,
+                10,
+                254
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                3593,
+                10,
+                259
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                3606,
+                10,
+                259
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                3599,
+                9,
+                255
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                3601,
+                9,
+                255
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "pavedStageSha256": "a2f466f4b9fd31c7b54c7918311a8730a754d4de8d221062573e495597ddab27"
+      }
+    }
+  ],
+  "worldMilliseconds": 6786,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 31190
+}
