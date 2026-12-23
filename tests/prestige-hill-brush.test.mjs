@@ -76,3 +76,11 @@ test('unsupported decorative skirt is clipped but the pad and required shoulder 
  const shoulder=planPrestigeHillBrush({...mountain,shoulders:[[-2,4]],readCell:voidAt(-2,4)});
  assert.equal(shoulder.reason,'no-solid-contact');assert.deepEqual(shoulder.edits,[]);
 });
+test('retained pad cap over authenticated shallow void is supported without replacing cap',()=>{
+ const cap=(x,y,z)=>x===2&&z===3&&y===6?{kind:'solid',id:3}:terrain(x,y,z);
+ const fill=planPrestigeHillBrush({...opts,readCell:cap,inspectFill:()=> 'clear'});
+ assert.ok(fill.ok,JSON.stringify(fill));
+ assert.deepEqual(fill.edits.filter(e=>e.at[0]===2&&e.at[2]===3).map(e=>e.at[1]),[1,2,3,4,5]);
+ assert.ok(fill.edits.filter(e=>e.at[0]===2&&e.at[2]===3).every(e=>e.state.id===fill.palette.subsurface));
+ assert.equal(planPrestigeHillBrush({...opts,readCell:cap,inspectFill:(x,y,z)=>x===2&&z===3&&y===5?'protected':'clear'}).reason,'protected-fill');
+});

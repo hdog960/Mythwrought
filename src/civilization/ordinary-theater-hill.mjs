@@ -92,7 +92,7 @@ function derive(world,input){
  const brush=planPrestigeHillBrush({scope:{...scope,beforeSha256},biome:site.biome,footprint:{min:[x,z],max:[x+width,z+depth]},
    padY:y-1,clearHeight:h,current,
    readCell(a,b,c){const id=view.get(a,b,c);return {id,kind:id===76||view.getPack2State(a,b,c)?.id===76?'water':
-     reservedAt(a,b,c)!==false?'protected':id===BLOCK.AIR?'empty':(isCandidateGeologyMaterial(id)||site.biome==='mountain'&&mountainV8Material(id)?.terrain===true)&&collides(view,a+.5,b+.99,c+.5)?'solid':'protected'};},
+     reservedAt(a,b,c)!==false?'protected':id===BLOCK.AIR?'empty':(isCandidateGeologyMaterial(id)||site.biome==='mountain'&&mountainV8Material(id)?.terrain===true||id===BLOCK.ORE&&b<y-1&&world.get(a,b,c)===id&&world.base.naturalAndLandmarkBlock(a,b,c)===id)&&collides(view,a+.5,b+.99,c+.5)?'solid':'protected'};},
    inspectFill(a,b,c){const at=[a,b,c],id=world.get(...at);if(id!==BLOCK.AIR&&cleared.get(key(at))!==id)return 'protected';
      const plain=inspectTerrainPreparationCell(view,at,'fill',{reservedAt});
      const grove=plain.reason==='district-feature'&&trees.proofs?.find(p=>p.has(key(plain.at)));

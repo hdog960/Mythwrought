@@ -84,11 +84,14 @@ export function planPrestigeHillBrush({scope,biome,footprint,padY,clearHeight,sh
       const near=waterNear(x,z),start=read(x,topY,z);
       if(near<2&&core)throw {reason:'water-halo',at:[x,topY,z]};
       if(near<2)continue; // preserve the river and its full horizontal halo
-      if(start.kind==='solid')continue; // cut nothing; existing stock floor remains
+      const capped=start.kind==='solid';
+      // A retained natural pad cap can conceal a shallow void after excavation.
+      // Keep the cap itself, but use the same bounded authenticated fill directly beneath it.
+      if(capped&&(!core||read(x,topY-1,z).kind==='solid'))continue;
       // A covered fringe stays exactly as generated; this is not a burial path.
       if(!core&&read(x,topY+1,z).kind!=='empty')continue;
       const next=[];
-      for(let y=topY;y>=low;y--){
+      for(let y=capped?topY-1:topY;y>=low;y--){
         const r=read(x,y,z);
         if(r.kind==='solid')break;
         if(!core&&r.kind==='protected'){clipped.add(col);continue column;}
