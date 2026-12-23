@@ -4,7 +4,7 @@ const dir = {north:[0,-1], east:[1,0], south:[0,1], west:[-1,0]};
 const point = p => Array.isArray(p) && [...p].every(Number.isSafeInteger);
 
 /** A bounded set of distinct same-frontage outlets. This does not grade, pave or issue approval. */
-export function rankLocalRoadOutlets({world, site, start, preferred, facing, column, reserved, blocked, isCurrent, route = scanVillageConnection}) {
+export function rankLocalRoadOutlets({world, site, start, preferred, facing, column, reserved, blocked, isCurrent, route = scanVillageConnection, acceptRoute}) {
   if (!point(start) || start.length !== 3 || !point(preferred) || preferred.length !== 2 || !Object.hasOwn(dir,facing) ||
       ![column,reserved,blocked,isCurrent].every(x=>typeof x==='function')) throw new TypeError('Invalid local outlet inputs');
   const [dx,dz]=dir[facing], [ax,az]=preferred;
@@ -39,6 +39,8 @@ export function rankLocalRoadOutlets({world, site, start, preferred, facing, col
        link.route.some(([x,y,z],i)=>i>0&&(reserved(x,z)!==false||blocked(x,y-1,z)!==false))){
       outcomes.push({at,reason:'no-verified-two-way-road'});continue;
     }
+    const accepted=acceptRoute?.(link);
+    if(acceptRoute&&accepted!==true){outcomes.push({at,reason:typeof accepted==='string'?accepted:'stock-route-refused'});continue;}
     outcomes.push({at,reason:'verified-route'});
     return {state:'verified-route',end,link,outcomes};
   }

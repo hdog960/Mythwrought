@@ -36,6 +36,7 @@ import { maxPrestigeTerrainCutDepth, prestigeFootprintCutBudget, prepareHillside
 import { maxSettlementFootprintCuts } from '../../src/civilization/settlement-footprint-cuts.mjs';
 import { discoverProceduralSettlementSite, settlementBiomeAt, settlementCellProtected, settlementRegionAt,
   settlementRegionContains, readSettlementPlotBearing } from '../../src/civilization/site-discovery.mjs';
+import { retainDisjointTheaterGrove } from './theater-grove-selection.mjs';
 import { inspectTemperateGrove, inspectTemperateGroveBatch } from '../../src/civilization/terrain-preparation-protection.mjs';
 import { endpointConflict, pavingProtection } from '../../src/civilization/prestige-road-detour.mjs';
 import { prepareCityRoad, prepareTownRoad, prepareVillageRoad } from '../../src/civilization/village-road.mjs';
@@ -884,7 +885,7 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
   });
   let hillChoice;
   onPhase?.('paired-theater-stock-survey');
-  let result=surveyPairedTheater({input:original,site,world:cleared,reservedAt,blockedXZ,bounds,metrics,lotBudget,roadBiomeAllowed,roadReservedAt,
+  let result=surveyPairedTheater({input:original,site,world:cleared,pavingWorld:world,reservedAt,blockedXZ,bounds,metrics,lotBudget,roadBiomeAllowed,roadReservedAt,
     onFootingRefused:forest?(pose,contract)=>{hillChoice??={pose,contract};}:undefined,repairBearing:(x,z)=>planPrestigeBearingGap(world,site,x,z,{reservedAt,view:cleared})});
   let firstFailure;
   while(result.candidate){
@@ -907,12 +908,22 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
       (!basis || hash(source.turnContracts)===handle.turnBasisSha256);
     if(!currentSource())return {ok:false,state:'changed-source-or-before',metrics};
     try {
-      // Every released tree must stand on this plot, one of its lanes or its street end. Never clear a bystander.
+      // A surveyed tree release is optional. Retain every authenticated tree if
+      // the selected exact footprint, lanes, road and proposed gap fills are disjoint.
+      // Restoring its raw collision and claims is mandatory before any recheck/write.
+      const retained=retainDisjointTheaterGrove({grove,candidate,road,setbacks:placement.setbacks,gapFills:result.gapFills});
+      const selectedGrove=retained?undefined:grove,selectedContacts=retained?undefined:contacts;
+      const selectedReservedAt=retained?(x,y,z)=>retained.has(key(x,z))||reservedAt(x,y,z):reservedAt;
+      const selectedRoadReservedAt=retained?(x,y,z)=>retained.has(key(x,z))||roadReservedAt(x,y,z):roadReservedAt;
+      const selectedRoadReserved=retained?(x,z)=>retained.has(key(x,z))||road.reserved(x,z):road.reserved;
+      if(retained)metrics.retainedUnrelatedGroveColumns=(metrics.retainedUnrelatedGroveColumns??0)+retained.size;
+      // Every actually released tree must stand on this plot, its lanes or street end.
+      // Mixed/ambiguous groups retain the original strict unrelated-tree refusal.
       const {min,max}=plan.bounds, s=placement.setbacks, lanes=new Set([...approaches.flat(),...road.route].map(([a,,b])=>key(a,b)));
-      for(const at of contacts??[])assert((contacts.length===1?grove.record.cells:world.base.liveDistrictAt(at[0],at[2]).trees.find(t=>
+      for(const at of selectedContacts??[])assert((selectedContacts.length===1?selectedGrove.record.cells:world.base.liveDistrictAt(at[0],at[2]).trees.find(t=>
         t.cells.some(([a,b,c])=>a===at[0]&&b===at[1]&&c===at[2])).cells).some(([a,,b])=>lanes.has(key(a,b)) ||
         a>=min[0]-s && a<max[0]+s && b>=min[2]-s && b<max[2]+s),'unrelated-grove');
-      let exactWorld=cleared, forestTrees;
+      let exactWorld=retained?world:cleared, forestTrees;
       if(forest){
         const {min,max}=plan.bounds, edge=placement.setbacks, lanes=[...approaches.flat(),...road.route];
         const laneKeys=new Set(lanes.map(([a,,b])=>key(a,b)));
@@ -928,34 +939,39 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
       }
       let ordinaryTheaterCave;
       if(useCave){
-        assert(!grove,'mixed-temperate-grove-and-cave');
-        const proven=rederivePrestigeBearingGaps(world,site,result.gapFills,{reservedAt,view:exactWorld});
+        assert(!selectedGrove,'mixed-temperate-grove-and-cave');
+        const proven=rederivePrestigeBearingGaps(world,site,result.gapFills,{reservedAt:selectedReservedAt,view:exactWorld});
         assert(proven,'stale-theater-cave-fill');
-        ordinaryTheaterCave={...proven,before:JSON.stringify(before),reservedAt};
+        ordinaryTheaterCave={...proven,before:JSON.stringify(before),reservedAt:selectedReservedAt};
         exactWorld=prestigeBearingGapView(exactWorld,proven.fills);
       }
-      checkTheaterSupport(exactWorld,candidate,reservedAt,grove?.inspectFill);
+      checkTheaterSupport(exactWorld,candidate,selectedReservedAt,selectedGrove?.inspectFill);
       const exactBearing=(x,z)=>readSettlementPlotBearing(exactWorld,x,z,settlementBiomeAt(x,z,world.seed));
       const exactReserved=(x,z,road=false)=>{
         const foreign=settlementBiomeAt(x,z,world.seed)!==site.biome;
         if(foreign&&(!road||roadBiomeAllowed(x,z)!==true))return true;
         const col=exactBearing(x,z);
-        return !col||col.water||(foreign?roadReservedAt:reservedAt)(x,col.topY,z)!==false;
+        return !col||col.water||(foreign?selectedRoadReservedAt:selectedReservedAt)(x,col.topY,z)!==false;
       };
-      const replay=forest||useCave?{...options,bearingColumnAt:exactBearing,isReserved:exactReserved,
+      const replay=forest||useCave||retained?{...options,bearingColumnAt:exactBearing,isReserved:exactReserved,
         approachReserved:(x,z)=>exactReserved(x,z,true),approachSurfaceAt:(x,z)=>exactReserved(x,z,true)?null:
           {topY:exactBearing(x,z).topY,bearing:true,kind:settlementBiomeAt(x,z,world.seed)}}:options;
       // Re-evaluate the exact selected threshold, footprint and outlet without remote trial trees.
-      if(forest||useCave)assert(road.route.every(([a,b,c])=>!endpointConflict(exactWorld,site,[a,b,c],false,
-          (x,y,z)=>settlementBiomeAt(x,z,world.seed)===site.biome?reservedAt(x,y,z):roadReservedAt(x,y,z),roadBiomeAllowed)) &&
-        verifyPavedVillageConnections(exactWorld,[road.route]).ok,'forest-exact-road-refused');
+      if(forest||useCave||retained)assert(road.route.every(([a,b,c])=>!endpointConflict(exactWorld,site,[a,b,c],false,
+          (x,y,z)=>settlementBiomeAt(x,z,world.seed)===site.biome?selectedReservedAt(x,y,z):selectedRoadReservedAt(x,y,z),roadBiomeAllowed)) &&
+        verifyPavedVillageConnections(exactWorld,[road.route]).ok,'theater-exact-road-refused');
+      if(retained){
+        const rawRoad=prepareVillageRoad(world,{site,routes:[road.route],retainNaturalApproaches:true,reserved:selectedRoadReserved,roadBiomeAllowed:road.roadBiomeAllowed});
+        assert(rawRoad?.isCurrent()&&rawRoad.cells.every(c=>!pavingProtection(world,c.at)),'retained-grove-raw-road-refused');
+        assert.deepEqual(rawRoad.cells,road.cells,'retained-grove-changed-paving');
+      }
       const fresh=prepareHearthVillagePlacement(()=>exactWorld,site,placement,planBuildingPlacement,candidate,replay);
       assert(fresh.ok,fresh.reason);
       const stable=()=>currentSource() && !fresh.checkRevision();
       onPhase?.('theater-stock-materializer');
-      const materializer=await prepareSettlementMaterializer({world,...(!grove && !forestTrees && !ordinaryTheaterCave && {priorSave:before}),
+      const materializer=await prepareSettlementMaterializer({world,...(!selectedGrove && !forestTrees && !ordinaryTheaterCave && {priorSave:before}),
         survey:{site,plots:[{candidate}],isCurrent:stable,
-          ...(grove && {trees:{contacts,reservedAt,record:JSON.stringify(grove.record),before:JSON.stringify(before)}}),...(forestTrees && {trees:forestTrees}),...(ordinaryTheaterCave&&{ordinaryTheaterCave})},
+          ...(selectedGrove && {trees:{contacts:selectedContacts,reservedAt:selectedReservedAt,record:JSON.stringify(selectedGrove.record),before:JSON.stringify(before)}}),...(forestTrees && {trees:forestTrees}),...(ordinaryTheaterCave&&{ordinaryTheaterCave})},
         catalog:{get:id=>id===source.canonicalId?{sourceVersion:source.sourceVersion,placement}:null,loadBlueprint:async(id,o)=>id===source.canonicalId && o.version===source.sourceVersion &&
           o.settlement==='village'?blueprint:null}});
       if(lotBudget.expired(lot)||lotBudget.overallExpired()){result=advanceTimedOut();continue;}
@@ -976,11 +992,16 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
       assert.deepEqual(stage.plots,[{canonicalId:source.canonicalId,sourceVersion:source.sourceVersion,origin:plan.origin,turns:plan.turns}]);
       onPhase?.('theater-stock-road');
       const paved=prepareVillageRoadPlacement({getWorld:()=>loaded,storage:bank,site,plots:[plan],
-        routes:[road.route],retainNaturalApproaches:true,verifyNavigation:true,retainPack3Owner:true,reserved:road.reserved,roadBiomeAllowed:road.roadBiomeAllowed});
+        routes:[road.route],retainNaturalApproaches:true,verifyNavigation:true,retainPack3Owner:true,reserved:selectedRoadReserved,roadBiomeAllowed:road.roadBiomeAllowed});
       assert(paved.ok,paved.state);
       assert(consecutiveVillageRoadStages(record,paved.record,scope));
       const final=reopen(paved.record);
       assert.deepEqual(final.stage.road,road.cells);
+      if(retained)for(const [x,y,z] of grove.record.cells){
+        assert.equal(final.loaded.get(x,y,z),world.get(x,y,z),'retained-grove-physical-cell-changed');
+        assert(!final.loaded.base.edits.has(worldKey(x,y,z))&&!final.loaded.edits.has(worldKey(x,y,z)),
+          'retained-grove-was-edited');
+      }
       if(ordinaryTheaterCave)for(const {at,fill} of ordinaryTheaterCave.fills)
         assert.equal(final.loaded.get(...at),fill,'lost theater cave fill on cold reopen');
       const walks=verifyMountedTheater(final.loaded,input,candidate,road.route);
