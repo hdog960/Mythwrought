@@ -2,41 +2,37 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 333,
+  "priorProductionVersions": 334,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r2:general-store:mountain:small:01",
-      "sourceVersion": "a966f81a4a9aec8321808e464f85a021b2ee846e269b807858c6cb7a67584ceb",
-      "biome": "mountain",
+      "canonicalId": "r4:civic-hall:enchanted-forest:small:01",
+      "sourceVersion": "1dbb51b764673db5289ea8dfe06bc209a7fa0666bdab8db808c5ee31ba08726c",
+      "biome": "enchanted-forest",
       "source": {
-        "path": "src/building-pool/roadmap-2a/m1-general-stores.mjs",
-        "blob": "b4f54484ea0ec088d262c7bb46f23aaa30b793e1"
+        "path": "src/building-pool/roadmap-4/m1-blueprints.mjs",
+        "blob": "14ecb6fcfbe5cfeea97976670d14afb93bc6fe45"
       },
-      "role": "shopkeeper",
-      "placementContractSha256": "f692afd74c28b714dd628e06835ac3d0b172dfcc85ef9e5650abcb88daacca7a",
-      "prefabDependenciesSha256": "0b752409f979e70f1da2b86e67707516ed4575b7606beebca5a4a5deb7e9ffbd",
+      "role": "municipal-clerk",
+      "placementContractSha256": "5ee9338601bbbfdac986d8b004e73085eae2cd1d635f7b92e77fcd06078707e8",
+      "prefabDependenciesSha256": "ee9ca1d2e548bb1db0298e475cd2b8519187e6f14b5b2277fd1660c0d5cba49f",
       "classes": [
         "village"
       ],
-      "native": "sha256:1ff102c77e136157b2e84baa00664f02f6bef1a5dbf0fd93dfe6290ce7df42c6#r2:general-store:mountain:small:01",
-      "originalVisual": "sha256:1ff102c77e136157b2e84baa00664f02f6bef1a5dbf0fd93dfe6290ce7df42c6#r2:general-store:mountain:small:01",
-      "functional": "sha256:b384cf102928304d4b389e31bffbdf868c5eedb4c94f8494c672838925de01f1#r2:general-store:mountain:small:01",
-      "placementReceipt": "sha256:b31b0c5bc851c0966b44836548dcf6a2219c36d97daa77f10e3a4101a2986fe8#r2:general-store:mountain:small:01",
-      "prefabQualificationReceiptSha256": "b9a72ac8d5aac00b7ef7c015ce16311f94f223d817048aa1e007df5bb41ca22a",
+      "native": "sha256:2b2405c3f75a0d4f421ed23b67e19fe937ff407d496059e465289a8477cbdb04#r4:civic-hall:enchanted-forest:small:01",
+      "originalVisual": "sha256:800ac82edc4d4daca87a09b3868de6329a4e60e185d915c3f0b96b2ebeb3d46e#r4:civic-hall:enchanted-forest:small:01",
+      "functional": "sha256:677b936f020aba78a35c5edd3dfd1ae1a457bfe16f19fade79fd52675df71af2#r4:civic-hall:enchanted-forest:small:01",
+      "placementReceipt": "sha256:7f06646e02f80192c0aa9521c5360a99f89d3a02da19b9a555cdb5d498359ad1#r4:civic-hall:enchanted-forest:small:01",
+      "prefabQualificationReceiptSha256": "d7410a2d3c30a9ad51d4fc42523a6f589757b327a4f8dad1e2bbcd89865baa9e",
       "siteQualificationReceiptsSha256": [
-        "b31b0c5bc851c0966b44836548dcf6a2219c36d97daa77f10e3a4101a2986fe8",
-        "1f2e7b857c092760dddfe8e85f54c946e076122aa33065e894657710ffaa3505"
+        "7f06646e02f80192c0aa9521c5360a99f89d3a02da19b9a555cdb5d498359ad1",
+        "73f77874cee176cfc12553a08be125780ad9e58fd4f7c34c53f041b00bafc80d"
       ],
       "staffedJobEvidenceSha256": [
-        "b384cf102928304d4b389e31bffbdf868c5eedb4c94f8494c672838925de01f1",
-        "21a0dd5f2a64cadb09c93ea3a2e3b8143cd1375a845a9860b663000bd0fb5490",
-        "03b9494468150716b6385fbaaee1c50e1fcf554653eb611cee3d0b72b1d93db3",
-        "ff73fedb07c2da8f0be924e0c7e23855937dea6bf8a6be2763c9d5f38106cef7",
-        "40de769a62a58de3c7deb9b132cad95628e398f7cb3fdfb89d1d6dba7b74af38",
-        "9d9eff98f481f8f584d549e89e59ac9fad461dd9288be95089c19558ec9523ab",
-        "0b029af7082561ce2cee84391dbf5584b76bb9fa0c70edb12d84f0c341024671",
-        "13f21e57c1ab00e674b82e0687cc390524c8a08cf44939314c6820e028d98c11"
+        "677b936f020aba78a35c5edd3dfd1ae1a457bfe16f19fade79fd52675df71af2",
+        "83f24921d402933f626904f9187a78427e354538a1556246f451523f0118f552",
+        "f8583fd4ce26f214893f992822b8bfe5a7bcac7145b48726f5b851e7597d18f8",
+        "9cf88af93727538d88ea776778f3e30f17f7e8a9361360419acdcbc5162c6110"
       ]
     }
   ]
