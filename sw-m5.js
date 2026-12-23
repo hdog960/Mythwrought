@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261223-alpha-granitebell-catalog-dev-a';
-const ASSET_RELEASE='20261223-alpha-granitebell-catalog-dev-a';
+const CACHE_NAME=CACHE_PREFIX+'20261223-alpha-village-healer-job-dev-a';
+const ASSET_RELEASE='20261223-alpha-village-healer-job-dev-a';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/f5a79625e042728bd735bbc61ad4e9de5208910de662410696654febef817fbd.json.gz",
   "./assets/civilization/ordinary-desert-production/services/5211a182e38544f070b609601486e919034156edbb57771d4ab145fdbce0a27e.json.gz",
@@ -842,6 +842,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/temperate-town-library.mjs",
   "./src/civilization/desert-village-residents.mjs",
   "./src/civilization/ordinary-desert-village.mjs",
+  "./src/civilization/ordinary-village-healer.mjs",
   "./src/civilization/ordinary-athenaeum-librarian.mjs",
   "./src/civilization/ordinary-garden-court-healer.mjs",
   "./src/civilization/ordinary-frostmug.mjs",

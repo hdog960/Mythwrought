@@ -29,16 +29,18 @@ export async function verifyReviewedVillageHealer({ entry, prefab, sites, readAr
   };
   const open = async artifact => JSON.parse(await read(artifact));
 
+  // Two strict shapes: the typed institutional receipt is the source itself, with all three installed pins the same treatment run; the Prestige receipt keeps its distinct visual walk.
+  const authored = prefab.evidence.authoredRole.artifactSha256, typedRole = authored === source.sourceVersion;
+  const witness = typedRole ? null : (await open(authored)).reservedWitness ?? {};
+  if (!typedRole) assert.equal(witness.healerSourceSha256, source.sourceVersion, 'The authored role must carry the exact original bytes');
   // The station comes from the original bytes themselves, never from a report.
-  const proof = await open(prefab.evidence.authoredRole.artifactSha256), witness = proof.reservedWitness ?? {};
-  assert.equal(witness.healerSourceSha256, source.sourceVersion, 'The authored role must carry the exact original bytes');
   const station = deriveHealerStation(JSON.parse(await read(source.sourceVersion)));
   const { canonicalId, waitingRoom, treatmentRoom, level, floor, course, patient, extents, entrance, entry: walkIn, doorway } = station;
   assert.deepEqual({ waitingRoom, treatmentRoom, level, floor, course, patient, extents, entrance, entry: walkIn, doorway },
     JSON.parse(JSON.stringify(source.station)), 'The registered station differs from the one these bytes derive');
   assert.equal(canonicalId, source.canonicalId);
 
-  const records = witness.healerTreatmentReports;
+  const records = typedRole ? sites.map(({ evidence }) => evidence.gameplay?.artifactSha256) : witness.healerTreatmentReports;
   assert.ok(Array.isArray(records) && records.length === 2 && new Set(records).size === 2, 'Two distinct treatment reports are required');
   assert.equal(new Set(sites.map(({ scope }) => scope.seed)).size, 2, 'The two Villages must be in different worlds');
   const pins = [];
@@ -52,8 +54,12 @@ export async function verifyReviewedVillageHealer({ entry, prefab, sites, readAr
     assert.deepEqual([s.site, s.seed, s.generator, s.origin, s.placementSha256, s.pavingSha256],
       [received.scope.site, received.scope.seed, received.scope.generator, received.plot.origin, received.placementSha256, received.pavedStageSha256],
       'The site receipt differs from its pair');
-    const walk = await open(evidence.gameplay.artifactSha256);
-    assert.ok(walk.ok === true && walk.manifestPin === s.runtimeDependenciesSha256, 'The visual walk must pass on this site\'s sealed build');
+    const gameplay = evidence.gameplay.artifactSha256;
+    if (typedRole) assert.deepEqual([evidence.settingsSave?.artifactSha256, evidence.offlineRecovery?.artifactSha256], [gameplay, gameplay], 'The treatment, Save and offline recovery must come from one installed run');
+    else {
+      const walk = await open(gameplay);
+      assert.ok(walk.ok === true && walk.manifestPin === s.runtimeDependenciesSha256, 'The visual walk must pass on this site\'s sealed build');
+    }
     const matches = [];
     for (const record of records) {
       const report = await open(record);
@@ -61,6 +67,7 @@ export async function verifyReviewedVillageHealer({ entry, prefab, sites, readAr
     }
     assert.equal(matches.length, 1, 'Exactly one treatment report must name ' + s.site);
     const [[reportSha256, report]] = matches;
+    assert.ok(!typedRole || reportSha256 === gameplay, 'The site receipt names another site\'s treatment run');
     assert.equal(report.manifestSha256, s.runtimeDependenciesSha256, 'The treatment ran on a different build than the site receipt');
     verifyVillageHealerTreatment({ report, journal: (await read(report.warm.journalSha256)).toString(), received });
     pins.push(reportSha256, report.warm.journalSha256, pairSha256);

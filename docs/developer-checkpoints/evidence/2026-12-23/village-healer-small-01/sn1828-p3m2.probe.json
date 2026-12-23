@@ -1,0 +1,170 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": -1828312652,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:-1828312652:3:-2",
+    "classification": "village",
+    "biome": "temperate",
+    "center": [
+      2724,
+      4,
+      -1102
+    ],
+    "radius": 16,
+    "minY": 3,
+    "maxY": 6,
+    "bearingSamples": 23,
+    "surfaceMaterials": [
+      1,
+      3
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 192,
+  "villageInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:healers-house:temperate:small:01",
+      "sourceVersion": "6772f4f2c0dfe51362bff7f3b805534cdc89488e838d57b411ebbfb780b471db",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 7,
+      "indexedRefusals": 3,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "surface-rise": 1,
+        "unconnected-plot": 3,
+        "foundation-depth": 2
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          2710,
+          8,
+          -1151
+        ],
+        "turns": 0,
+        "foundations": 310,
+        "stageSha256": "6613cdf9bc67a3f549045f71cf950c3dbb5688f09a275475fba1c2e8f63abf8c",
+        "mountedEntrances": [
+          {
+            "at": [
+              2719,
+              10,
+              -1150
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "treatment",
+              "entranceToRoom": 13,
+              "forward": 13,
+              "reverse": 13
+            },
+            {
+              "kind": "recovery",
+              "entranceToRoom": 11,
+              "forward": 11,
+              "reverse": 11
+            },
+            {
+              "kind": "waiting",
+              "entranceToRoom": 4,
+              "forward": 4,
+              "reverse": 4
+            },
+            {
+              "kind": "herb-storage",
+              "entranceToRoom": 16,
+              "forward": 16,
+              "reverse": 16
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                2713,
+                11,
+                -1150
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2725,
+                11,
+                -1150
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2711,
+                11,
+                -1145
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2727,
+                11,
+                -1145
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2717,
+                11,
+                -1135
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2721,
+                11,
+                -1135
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2713,
+                10,
+                -1141
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                2724,
+                10,
+                -1141
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "pavedStageSha256": "5327d715a9b2368cad3776cd0b2ee6432dc632a7ce2e67b98829833f3eb8ffce"
+      }
+    }
+  ],
+  "worldMilliseconds": 15833,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 41427
+}
