@@ -1,0 +1,201 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 167826651,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:167826651:0:-1",
+    "classification": "village",
+    "biome": "mountain",
+    "center": [
+      384,
+      17,
+      -264
+    ],
+    "radius": 16,
+    "minY": 11,
+    "maxY": 17,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      401,
+      402,
+      502,
+      504,
+      505,
+      506
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 64,
+  "terrainCenter": [
+    383,
+    -264
+  ],
+  "villageInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:library:mountain:small:02",
+      "sourceVersion": "fe44da15d9512531e6881cf32c837d3c231ad5c3a32ffada14f313f081d539e2",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 5,
+      "indexedRefusals": 1,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3,
+        "surface-rise": 1
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          371,
+          18,
+          -279
+        ],
+        "turns": 0,
+        "foundations": 257,
+        "stageSha256": "d53cc3448b31126779b2e1aed45cc0fd3da25b55317ed5bcfb7d01114e817dd1",
+        "mountedEntrances": [
+          {
+            "at": [
+              382,
+              20,
+              -278
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "catalogue",
+              "entranceToRoom": 5,
+              "forward": 5,
+              "reverse": 5
+            },
+            {
+              "kind": "collections",
+              "entranceToRoom": 15,
+              "forward": 15,
+              "reverse": 15
+            },
+            {
+              "kind": "reading-room",
+              "entranceToRoom": 22,
+              "forward": 22,
+              "reverse": 22
+            },
+            {
+              "kind": "book-vault",
+              "entranceToRoom": 24,
+              "forward": 24,
+              "reverse": 24
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                384,
+                21,
+                -275
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                376,
+                21,
+                -272
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                375,
+                21,
+                -269
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                375,
+                21,
+                -267
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                376,
+                21,
+                -264
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                380,
+                21,
+                -262
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                382,
+                21,
+                -259
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                384,
+                21,
+                -257
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                390,
+                21,
+                -257
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                387,
+                20,
+                -269
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                378,
+                20,
+                -264
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "pavedStageSha256": "10d98faab93b4e92b70172e5fdbf45f77fb7caff8db591106618aa6d02028bd3"
+      }
+    }
+  ],
+  "worldMilliseconds": 12857,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 38823
+}
