@@ -2,40 +2,44 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 297,
+  "priorProductionVersions": 298,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r4:healers-house:desert:medium:02",
-      "sourceVersion": "7217eee90bf18252414401b3cac82d72e53ba3aff5bed8659ddea967eb243c3d",
-      "role": "healer",
-      "placementContractSha256": "d20ee2a50a79838559b8d6661d35d6e1f13586e4c09954b9f9a071f475f43c82",
+      "canonicalId": "r1:greenhouse:snow:large:002",
+      "sourceVersion": "5649715e2eec21de724e6e1665ef8f2b900bd22cb52eb3bcc58f3161a112585e",
+      "role": "passive-public-access",
+      "biome": "snow",
       "classes": [
-        "village"
+        "town"
       ],
-      "biome": "desert",
+      "prefabDependenciesSha256": "014fb254a574c6e783a6908ef592c863da80699f6de656324c5d93d7a144332f",
       "source": {
-        "path": "src/building-pool/roadmap-4b/m2-variant02-expansion.mjs",
-        "blob": "ca346ebb4a5621a678d92a2b92a69a1c4a8fd9d5"
+        "path": "src/building-pool/roadmap-1b/m2l-regional-source.mjs",
+        "blob": "e8094e02ed588b0ce57503e98bdc7dfca9a8c2ad"
       },
-      "prefabDependenciesSha256": "b46fb486ebf6fcdda06460b68ae00a7d65d5179db1b8351f37ad415d95193bb6",
-      "native": "sha256:cdeea4da12225c611609b8c7c5ba1a2f74e7b960a493ba37eaf9c041819ceccc#r4:healers-house:desert:medium:02",
-      "originalVisual": "sha256:cdeea4da12225c611609b8c7c5ba1a2f74e7b960a493ba37eaf9c041819ceccc#r4:healers-house:desert:medium:02",
-      "functional": "sha256:34d67365fba5b0d88db288d2c0a2f8aa09fd199a752d93428c467249e9b5752d#r4:healers-house:desert:medium:02",
-      "placementReceipt": "sha256:5afa5d5067365e3ded61e82b8a043928d766f7899fcd65a11bbd2a18a566c65c#r4:healers-house:desert:medium:02",
-      "prefabQualificationReceiptSha256": "60be6b6ad39c0997d9f64c3750bf928022980114fcbd65e4b9f459ae5dcaffae",
+      "native": "sha256:e85951f9bed3989583738ebd3297f4bc71d31526a7ba1fa257018d88a8dced33#r1:greenhouse:snow:large:002",
+      "originalVisual": "sha256:e85951f9bed3989583738ebd3297f4bc71d31526a7ba1fa257018d88a8dced33#r1:greenhouse:snow:large:002",
+      "functional": "sha256:4ce7bb7973fd27735c2d9c818fae16ce1ca1ae3090180d8317b46619a1e91b59#r1:greenhouse:snow:large:002",
+      "placementReceipt": "sha256:292c64fcceb52db20ddee6a1c8852f462c7a7783b449936bc529bc732887939f#r1:greenhouse:snow:large:002",
+      "prefabQualificationReceiptSha256": "ed3d59e1aba963e2f9450715b59b295e831478c188d2b96ad4832a9beddbb393",
       "siteQualificationReceiptsSha256": [
-        "5afa5d5067365e3ded61e82b8a043928d766f7899fcd65a11bbd2a18a566c65c",
-        "dc12d9383e8fd58f45bf1f738d42be19f39e174cae8422933fe68660811dbc88"
+        "292c64fcceb52db20ddee6a1c8852f462c7a7783b449936bc529bc732887939f",
+        "d9c0d7f913a51b12f4bde0723cdf68bf48a07ed673bc68866e266a4390f57848"
       ],
-      "staffedJobEvidenceSha256": [
-        "34d67365fba5b0d88db288d2c0a2f8aa09fd199a752d93428c467249e9b5752d",
-        "2b3f14974c25ac29a6b3ccc7a7d7e36e8b7690e33564cff31ef2921dd431dbd0",
-        "d69ea2f8b783475dfe1ba83e019672529925bf6bc45dd5c7bd3f7034031e80a5",
-        "6979c636a693c208d3e25fe6b8d08b727035cffdd90f122012a1be9a0b00553e",
-        "52950253478f16ed4bfcf204a6a65ccddff8dee024487e81b3130a83edaf0bed",
-        "e761ce7cfbc1f062c9f4502b9a041033869617d93d3ee05820b712d3ad76aa52"
-      ]
+      "placementContractSha256": "8333c85c0e69db0309d49a0f756010bc5c3045300332699e05da61567745cc54",
+      "productionReceivingParity": {
+        "canonicalId": "r1:greenhouse:snow:large:002",
+        "sourceVersion": "5649715e2eec21de724e6e1665ef8f2b900bd22cb52eb3bcc58f3161a112585e",
+        "classes": [
+          "town"
+        ],
+        "turns": [
+          0
+        ],
+        "doorSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "overlaySha256": "50063f85bef3e6e51623c92acb09a8f58a9f12af2489c37c47d3ce83f3f8f9df"
+      }
     }
   ]
 }
