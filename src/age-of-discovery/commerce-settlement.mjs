@@ -52,12 +52,14 @@ const staffedDeliveries = new Map([
     [forestLumberyardStockPolicy, 'r3:lumberyard:enchanted-forest:small:1']].map(([policy, canonicalId]) =>
     [policy, Object.freeze({ canonicalId, itemId: 'artifice:material:splitwood-slat', capacity: 8 })]),
   ...blacksmithDeliveries,
-  ...originalShopWares.map(({ canonicalId, policy, item, capacity, stall }) => {
+  ...originalShopWares.map(({ canonicalId, policy, item, capacity, stall, dailyTopUp }) => {
     const owner = stall ? { merchantId: originalStallMerchantId(canonicalId, stall.sourceVersion, stall.name) } : { canonicalId };
-    return [policy, Object.freeze({ ...owner, itemId: item.id, capacity })];
+    return [policy, Object.freeze({ ...owner, itemId: item.id, capacity, ...(dailyTopUp && { dailyTopUp: true }) })];
   }),
 ]);
 export const deliveryStockForPolicy = policy => staffedDeliveries.get(policy) ?? barnProduction.get(policy);
+/** The last workday a policy can still deliver for, or Infinity for a daily top-up stall. */
+export const lastDeliveryCycle = production => production.dailyTopUp ? Infinity : production.foundingLots ?? production.capacity;
 export const allowsRegisteredMerchantWare = terms => Boolean(terms.originalStall) ||
   deliveryStockForPolicy(terms.stockPolicyRevision)?.itemId === terms.itemId;
 export const isWorkdayStockPolicy = policy => policy === saffroncupStockPolicy || policy === redwashStockPolicy ||
@@ -66,6 +68,8 @@ export const isWorkdayStockPolicy = policy => policy === saffroncupStockPolicy |
 export function merchantRestockQuantity(offer, stock, priorCycle = 0, completedCycle = 0) {
   // Each completed workday delivers one lot from a finite founding delivery.
   const production = deliveryStockForPolicy(offer.stockPolicyRevision);
+  // A daily stall is topped back up to its capacity once for each later completed workday, without a lifetime limit.
+  if (production?.dailyTopUp) return completedCycle > priorCycle ? offer.stockCapacity - stock : 0;
   if (production) {
     const lots = Math.min(completedCycle, production.foundingLots ?? production.capacity) - priorCycle;
     const quantity = lots * (production.crafting?.outputs[0].quantity ?? 1);

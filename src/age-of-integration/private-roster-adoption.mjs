@@ -2,7 +2,7 @@ import { createAdventureCommitGuard } from '../age-of-discovery/adventure-commit
 import { planPendingClear, planPendingReservation, tradeActionReference } from '../age-of-discovery/pending-trade-plan.mjs';
 import { planReservedTrade } from '../age-of-discovery/reserved-commerce.mjs';
 import { allowsRegisteredMerchantWare, isWorkdayStockPolicy, merchantRestockQuantity, planCommerceSettlement,
-  deliveryStockForPolicy } from '../age-of-discovery/commerce-settlement.mjs';
+  deliveryStockForPolicy, lastDeliveryCycle } from '../age-of-discovery/commerce-settlement.mjs';
 import { priceQuote } from '../age-of-discovery/commerce-quote.mjs';
 import { planEconomicTransfer } from '../age-of-discovery/economic-transfer.mjs';
 import { createCanonicalRosterOwner } from './canonical-roster-owner.mjs';
@@ -129,7 +129,7 @@ function validMerchantBalance(account, terms) {
         !natural(treasury) || treasury > terms.productionFunding.treasury)) ||
       (lastSupplyCycle !== undefined && (!isWorkdayStockPolicy(terms.stockPolicyRevision) ||
         !natural(lastSupplyCycle) || lastSupplyCycle === 0 ||
-        production && lastSupplyCycle > (production.foundingLots ?? production.capacity)))) return false;
+        production && lastSupplyCycle > lastDeliveryCycle(production)))) return false;
   return [account.wallet, account.funds, account.stock, account.revision].every(natural) &&
     account.stock <= terms.stockCapacity;
 }
@@ -159,7 +159,7 @@ const fundingEvidence = craft => JSON.stringify({ claim: craft.claim, revision: 
 const restockClaim = (cycle, merchantId) => 'supply:' + (merchantId ? merchantId + ':' : '') + cycle + ':restock';
 const restockEvidence = (cycle, merchantId) => merchantId ? JSON.stringify({ merchantId, cycle }) : String(cycle);
 
-function planSharedMerchantRestock({ terms, account, pending, request, primary = true }) {
+export function planSharedMerchantRestock({ terms, account, pending, request, primary = true }) {
   const merchantId = primary ? undefined : terms.merchantId;
   const cycle = primary ? Number(request.evidence) : JSON.parse(request.evidence).cycle;
   const claim = restockClaim(cycle, merchantId);
@@ -170,7 +170,7 @@ function planSharedMerchantRestock({ terms, account, pending, request, primary =
       request.actorId !== actorId || request.source !== sharedRestockSource || request.attemptId !== claim ||
       !natural(account.revision + 1)) return null;
   const production = deliveryStockForPolicy(terms.stockPolicyRevision);
-  if (production && cycle > (production.foundingLots ?? production.capacity)) return null;
+  if (production && cycle > lastDeliveryCycle(production)) return null;
   const priorCycle = account.lastSupplyCycle ?? 0;
   const quantity = merchantRestockQuantity(terms, account.stock, priorCycle, cycle);
   if (quantity <= 0) return null;

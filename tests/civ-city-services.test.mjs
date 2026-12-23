@@ -161,8 +161,8 @@ test('the exact Snow library opens beside other Snow roles, whether they open or
 });
 
 test('Snow City role list exposes exactly real channels; wrong approval/turn/site and stale leases refuse independently', async () => {
-  const declared = snowCityServices.map(({canonicalId,sourceVersion,turns}) => ({canonicalId,sourceVersion,turns:turns[0]}));
-  assert.deepEqual(declared.map(x=>x.canonicalId.split(':')[1]).sort(), ['blacksmith','civic-hall','healers-house','library']);
+  const declared = [...new Map(snowCityServices.map(row=>[row.canonicalId,row])).values()].map(({canonicalId,sourceVersion,turns}) => ({canonicalId,sourceVersion,turns:turns[0]}));
+  assert.deepEqual(declared.map(x=>x.canonicalId.split(':')[1]).sort(), ['blacksmith','civic-hall','healers-house','library','market-square','temple']);
   const site='civ:surface-v1:-743:3:4', scope={site,seed:-743,generator:'mythwrought-world-ascension-v120'};
   const reference=villagePlacementReceiptReference(scope,'c'.repeat(64),'placement');
   const plots=declared.map((row,i)=>({...row,origin:[i*80,8,0]}));
@@ -170,7 +170,7 @@ test('Snow City role list exposes exactly real channels; wrong approval/turn/sit
     request:{source:'civ:placement',evidence:reference},outcome:JSON.stringify({reference,placements:rows})}});
   const approval=new Map(declared.map(q=>[q.canonicalId,{sourceVersion:q.sourceVersion,settlements:['city'],placement:{orientations:[q.turns]}}]));
   const channels={library:{libraryLesson:{}},'civic-hall':{civicLesson:{}},blacksmith:{blacksmith:{},venues:[{label:'forge'}]},
-    'healers-house':{clinic:{}}};
+    'healers-house':{clinic:{}},'market-square':{venues:[{label:'Four-Winds stalls'}]}};
   let current=true,opened=[];
   // Test doubles isolate registry/receipt fault handling; real library and role-specific native cases are above/in the service suites.
   const services=snowCityServices.map(s=>({...s,open:async(_p,_r,[q])=>{const kind=q.canonicalId.split(':')[1];opened.push(kind);
@@ -179,7 +179,7 @@ test('Snow City role list exposes exactly real channels; wrong approval/turn/sit
   const open=(receipts=receipt())=>openCityServices({isCurrent:()=>current},receipts,{get:id=>approval.get(id)},{biome:'snow',services});
   const all=await open();
   assert.deepEqual(Object.keys(all.fields).sort(),['blacksmith','civicLesson','clinic','libraryLesson']);
-  assert.equal(all.venues.length,1);assert.equal(all.citizens.length,4);
+  assert.equal(all.venues.length,2);assert.equal(all.citizens.length,6);
   const forge=declared.find(q=>q.canonicalId.includes(':blacksmith:'));
   approval.set(forge.canonicalId,{...approval.get(forge.canonicalId),sourceVersion:'f'.repeat(64)});
   assert.equal((await open()).fields.blacksmith,undefined);

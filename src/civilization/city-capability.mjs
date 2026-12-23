@@ -61,8 +61,21 @@ const industry = [snowBlacksmithSource, snowBlacksmithSupportedSource].map(sourc
 }));
 
 // Market
-// No service in stock yet.
-const market = [];
+// The Four-Winds Winter Trade Lodge: four authored stalls, each with its own attendant and daily stock.
+const market = [{
+  canonicalId: 'r2:market-square:snow:medium:01',
+  sourceVersion: '25d9fea5d2a6aebfe58ed136b7aa324b28fcb8df4d55bc05d6dafdc137be5aaa', turns: [0],
+  async inspect(...draft) {
+    const { inspectPlacedFourWindsMarket } = await import('./original-four-winds-market.mjs');
+    return inspectPlacedFourWindsMarket(...draft);
+  },
+  async open(ports, receipts, plots) {
+    const { openFourWindsMarketStaff } = await import('./original-four-winds-market.mjs');
+    const stalls = await openFourWindsMarketStaff(ports, receipts, plots);
+    return stalls.length ? { citizens: stalls.map(({ citizen }) => citizen), venues: stalls.map(({ commerce }) => commerce).filter(Boolean),
+      observe: () => stalls.reduce((visit, stall) => visit ?? stall.observe(), null) } : null;
+  },
+}];
 
 // Exact source only; discovery is self-service and does not register a temple worker.
 const religion = [{

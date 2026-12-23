@@ -20,6 +20,8 @@ const forestFiberBarnId='r1:farm-barn:enchanted-forest:large:001';
 const approvedForestFiberBarnRows=new WeakSet();
 const forestLumberyardId='r3:lumberyard:enchanted-forest:small:1';
 const approvedForestLumberyardRows=new WeakSet();
+const fourWindsMarketId='r2:market-square:snow:medium:01';
+const approvedFourWindsMarketRows=new WeakSet();
 const approvedResidenceRows=new WeakMap();
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
@@ -49,6 +51,8 @@ export async function openOriginalServiceProduction(directory, { builderHead, bu
 /** Authenticate the assembled catalog through the live reader and write a reproducible service packet. */
 export async function writeOriginalServiceProduction({ output, builderHead, builderTree, catalog, packet, geometry, entries, payloads,
   candidateReceiving, candidateOnly = false }) {
+  for(const entry of entries)if(entry.canonicalId===fourWindsMarketId&&!candidateOnly)
+    assert.ok(approvedFourWindsMarketRows.has(entry),'Four-Winds requires the typed exact two-site Snow City four-vendor owner writer');
   for(const entry of entries)if(entry.canonicalId===forestTownBathId&&!candidateOnly)
     assert.ok(approvedForestTownBathRows.has(entry),'Elderwillow requires typed exact two-site Forest Town bath owner writer');
   for(const entry of entries)if(entry.canonicalId===forestFiberBarnId&&!candidateOnly)
@@ -267,6 +271,14 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       const {verifyReviewedForestLumberyard}=await import('./reviewed-forest-lumberyard-job.mjs');
       const jobPins=await verifyReviewedForestLumberyard({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
       approvedForestLumberyardRows.add(row);
+      row.staffedJobEvidenceSha256=jobPins;
+      row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
+    }
+    if(entry.canonicalId===fourWindsMarketId){
+      const {verifyReviewedFourWinds}=await import('./reviewed-four-winds-market-job.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const jobPins=await verifyReviewedFourWinds({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
+      approvedFourWindsMarketRows.add(row);
       row.staffedJobEvidenceSha256=jobPins;
       row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
     }

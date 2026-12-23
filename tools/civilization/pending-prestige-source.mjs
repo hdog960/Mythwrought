@@ -224,6 +224,21 @@ export async function openPendingPrestigeSources(builder,production) {
         cells:overlay.staticPlacements.length,state:'source-bound-only',basis:'frozen-original-institution',
         requires:['prefab-receipt','site-evidence','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
     }
+    // The exact authored four-vendor market is a Trade source, not a Hearth portal.
+    // This only transports frozen source and contract; the writer requires both real jobs.
+    if(canonicalId==='r2:market-square:snow:medium:01'){
+      check(sourceVersion==='25d9fea5d2a6aebfe58ed136b7aa324b28fcb8df4d55bc05d6dafdc137be5aaa'&&
+        original.sourceBlob==='1c6c44ae340dd57d04ffd27df6ab71aac1a0eec2'&&category==='market-square'&&biome==='snow'&&
+        size==='medium'&&eligibleClasses.includes('city'),'incompatible-four-winds-source');
+      const {createTradeFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');
+      const placement=createTradeFixtureContract(blueprint,{sourceVersion,turns:0,maxFoundationCells:3000});
+      const contractSha256=hash(placement);
+      check(contractSha256==='ee8f55702e1b9932fd0c8918f7c0584b3cab06ef8025525d41c6900610f6af34','incompatible-four-winds-contract');
+      return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,
+        sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256,dimensions:placement.dimensions,
+        contacts:placement.foundations.length,turns:0,state:'source-bound-only',basis:'frozen-original-four-vendor-market',
+        requires:['prefab-receipt','two-installed-snow-city-jobs','owner-review']},retainedRefusal:'requires-stock-snow-city-market-receiver'};
+    }
     const portals=blueprint.portals?.filter(p=>p.from==='outside');
     const deep=!fixture && isOpenRecess(blueprint);
     // Two authored outside doors keep both. The native constructor reads each side, or this source stays refused.

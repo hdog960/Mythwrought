@@ -1,0 +1,1231 @@
+{
+  "scope": {
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:1775983142:-12:-10"
+  },
+  "plot": {
+    "canonicalId": "r2:market-square:snow:medium:01",
+    "sourceVersion": "25d9fea5d2a6aebfe58ed136b7aa324b28fcb8df4d55bc05d6dafdc137be5aaa",
+    "origin": [
+      -8876,
+      8,
+      -7329
+    ],
+    "turns": 0
+  },
+  "pairSha256": "98f827cb5bdc357018456a1e02f3a0b2c70d337e5fece9c896e0095284e1772f",
+  "manifestSha256": "3bbe692ddc4b0978fd3398d09b5dd440d43e2e6e6412df46ae26e5cb792a7ae8",
+  "candidateOnly": true,
+  "installed": true,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "message": "exact sealed native market and physical paved street recovered",
+      "seconds": 17.8398247
+    },
+    {
+      "message": "all four exact worker identities registered",
+      "seconds": 18.498859799999998
+    },
+    {
+      "message": "Oasis Perch actual worker shift, buy120 sell80 buy120 verified; stock7 remains for next day",
+      "seconds": 36.716272700000005
+    },
+    {
+      "message": "Cliff Wool actual worker shift, buy120 sell80 buy120 verified; stock7 remains for next day",
+      "seconds": 38.233302800000004
+    },
+    {
+      "message": "Coal actual worker shift, buy120 sell80 buy120 verified; stock7 remains for next day",
+      "seconds": 39.86722880000001
+    },
+    {
+      "message": "Wool Winter Coat actual worker shift, buy120 sell80 buy120 verified; stock7 remains for next day",
+      "seconds": 41.368801700000006
+    },
+    {
+      "message": "Oasis Perch actual later finished workday topped stock to 8",
+      "seconds": 50.1012056
+    },
+    {
+      "message": "Cliff Wool actual later finished workday topped stock to 8",
+      "seconds": 51.801965700000004
+    },
+    {
+      "message": "Coal actual later finished workday topped stock to 8",
+      "seconds": 52.2494912
+    },
+    {
+      "message": "Wool Winter Coat actual later finished workday topped stock to 8",
+      "seconds": 52.751019
+    },
+    {
+      "message": "normal Settings Save and four actual paid/restocked ledgers persisted",
+      "seconds": 53.451398100000006
+    },
+    {
+      "message": "independent stopped-origin offline four exact workers and paid ledger recovered",
+      "seconds": 60.932920900000006
+    }
+  ],
+  "trades": [
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "2b91c74f-654f-45d6-a269-5d73693de082",
+        "quoteId": "2b91c74f-654f-45d6-a269-5d73693de082",
+        "merchantId": "r2:market-square:snow:medium:01/stall/west-fish",
+        "itemId": "artifice:material:oasis-perch",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Oasis Perch\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "02267ba6857106bbc710e86ee83b5fb404bd29fe4ecd5a39749648e786a33e8a",
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-12:-10:four-winds-west-fish-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-west-fish-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            -8871.465846969297,
+            10,
+            -7321.585939078641
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "3a3862a9-a536-4b07-a625-c41f9e499b04",
+        "quoteId": "3a3862a9-a536-4b07-a625-c41f9e499b04",
+        "merchantId": "r2:market-square:snow:medium:01/stall/west-fish",
+        "itemId": "artifice:material:oasis-perch",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "quote": "Commerce\nClose\nBuy Oasis Perch\nReview offer\nSell Oasis Perch\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "bafec9d88b4eb49c5e5f1010c354014ff51387ffdc1d4d6010e33d2da7b48c1d",
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-12:-10:four-winds-west-fish-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-west-fish-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            -8871.465846969297,
+            10,
+            -7321.585939078641
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "f98488a0-7940-413f-a0b7-a22a3368c93b",
+        "quoteId": "f98488a0-7940-413f-a0b7-a22a3368c93b",
+        "merchantId": "r2:market-square:snow:medium:01/stall/west-fish",
+        "itemId": "artifice:material:oasis-perch",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Oasis Perch\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "630e21f0fa02914c1fa4bb8e0223a93cc71faa9424215b6849604742143390b8",
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-12:-10:four-winds-west-fish-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-west-fish-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            -8871.465846969297,
+            10,
+            -7321.585939078641
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "b0ce408c-ef66-434c-8694-1bff2fbadeb9",
+        "quoteId": "b0ce408c-ef66-434c-8694-1bff2fbadeb9",
+        "merchantId": "r2:market-square:snow:medium:01/stall/east-wool",
+        "itemId": "artifice:material:cliff-wool",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Cliff Wool\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "1d249420715e9aa2c53755a9f685eb1e32afbc71d22bb3e9426804f6a9f9e188",
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-12:-10:four-winds-east-wool-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-east-wool-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-3",
+          "position": [
+            -8843.465846969297,
+            10,
+            -7321.585939078641
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "e55fe073-db7b-4df1-8546-1530e108b869",
+        "quoteId": "e55fe073-db7b-4df1-8546-1530e108b869",
+        "merchantId": "r2:market-square:snow:medium:01/stall/east-wool",
+        "itemId": "artifice:material:cliff-wool",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "quote": "Commerce\nClose\nBuy Cliff Wool\nReview offer\nSell Cliff Wool\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "98b96ca399a23edeef0800fa9519c3c7e7d569a582a57910399f3811db31fe0d",
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-12:-10:four-winds-east-wool-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-east-wool-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-3",
+          "position": [
+            -8843.465846969297,
+            10,
+            -7321.585939078641
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "926cdb18-1997-4d38-b068-06538d7fcbb5",
+        "quoteId": "926cdb18-1997-4d38-b068-06538d7fcbb5",
+        "merchantId": "r2:market-square:snow:medium:01/stall/east-wool",
+        "itemId": "artifice:material:cliff-wool",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Cliff Wool\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "ca4f5fa543ab4813d099d62561781ce7ec3cd25465b7cbc148a2ce85fe6556cb",
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-12:-10:four-winds-east-wool-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-east-wool-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-3",
+          "position": [
+            -8843.465846969297,
+            10,
+            -7321.585939078641
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "ad1077c6-c928-4c12-9926-c9411007c0ba",
+        "quoteId": "ad1077c6-c928-4c12-9926-c9411007c0ba",
+        "merchantId": "r2:market-square:snow:medium:01/stall/west-coal",
+        "itemId": "artifice:material:coal",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Coal\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "fe2d5971116bdcc6ef653f99333db1587f5bb729485fd43557e6a3a2670fea28",
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-12:-10:four-winds-west-coal-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-west-coal-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-2",
+          "position": [
+            -8871.465846969297,
+            10,
+            -7301.585939078641
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "715c5c83-b315-4a97-a38d-8f970a7692b5",
+        "quoteId": "715c5c83-b315-4a97-a38d-8f970a7692b5",
+        "merchantId": "r2:market-square:snow:medium:01/stall/west-coal",
+        "itemId": "artifice:material:coal",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "quote": "Commerce\nClose\nBuy Coal\nReview offer\nSell Coal\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "04fdfc76d75dbf071f5f2d3e333c45395e6aebe07859357352b32d3e40bca67a",
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-12:-10:four-winds-west-coal-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-west-coal-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-2",
+          "position": [
+            -8871.465846969297,
+            10,
+            -7301.585939078641
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "dfb460a9-3da7-4547-8b7f-320d45318d01",
+        "quoteId": "dfb460a9-3da7-4547-8b7f-320d45318d01",
+        "merchantId": "r2:market-square:snow:medium:01/stall/west-coal",
+        "itemId": "artifice:material:coal",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Coal\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "329681bcfb09cb021b6d7455ebe7c96161e8504a40fd4cfc964a9c95a880276a",
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-12:-10:four-winds-west-coal-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-west-coal-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-2",
+          "position": [
+            -8871.465846969297,
+            10,
+            -7301.585939078641
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "b62141ac-f69a-49be-b93f-51890043ad26",
+        "quoteId": "b62141ac-f69a-49be-b93f-51890043ad26",
+        "merchantId": "r2:market-square:snow:medium:01/stall/east-winterwear",
+        "itemId": "artifice:material:wool-winter-coat",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Wool Winter Coat\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "36b69c37df9a86b36d3b4e3dd7515222609e3e95e489874b2d1d839508a7878b",
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-12:-10:four-winds-east-winterwear-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-east-winterwear-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-4",
+          "position": [
+            -8843.465846969297,
+            10,
+            -7301.585939078641
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "0bf2d9c8-6e1f-4254-91de-e23334120e71",
+        "quoteId": "0bf2d9c8-6e1f-4254-91de-e23334120e71",
+        "merchantId": "r2:market-square:snow:medium:01/stall/east-winterwear",
+        "itemId": "artifice:material:wool-winter-coat",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      "quote": "Commerce\nClose\nBuy Wool Winter Coat\nReview offer\nSell Wool Winter Coat\nReview offer\n\n80 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "d4d12941e41c22a2d51c3042b1a223557052b3427524e3d81360d0b4b43b47c6",
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-12:-10:four-winds-east-winterwear-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-east-winterwear-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-4",
+          "position": [
+            -8843.465846969297,
+            10,
+            -7301.585939078641
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    },
+    {
+      "actual": {
+        "kind": "adventure-trade",
+        "pendingRevision": "60e21a1a-56f7-4aaa-b818-2d15ed20be48",
+        "quoteId": "60e21a1a-56f7-4aaa-b818-2d15ed20be48",
+        "merchantId": "r2:market-square:snow:medium:01/stall/east-winterwear",
+        "itemId": "artifice:material:wool-winter-coat",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      "quote": "Commerce\nClose\nBuy Wool Winter Coat\nReview offer\n\n120 coins — confirm to trade.\n\nConfirm trade\nRecover trade",
+      "ledgerSha256": "31713ccdbcd93eda3b5061a78eb3efb8d9751d67e5bd67ff5b0a2db5e9534c6c",
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-12:-10:four-winds-east-winterwear-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-east-winterwear-counter",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-4",
+          "position": [
+            -8843.465846969297,
+            10,
+            -7301.585939078641
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    }
+  ],
+  "refills": [
+    {
+      "merchantId": "r2:market-square:snow:medium:01/stall/west-fish",
+      "cycle": 2,
+      "priorCycle": 1,
+      "stock": 8,
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-12:-10:four-winds-west-fish-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-west-fish-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-tddhd2-1",
+          "position": [
+            -8871.465846969244,
+            10,
+            -7321.585939079473
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "ledgerSha256": "6fe951e7d44aedda5210f269ac59af50baa099ddf85de052eb7826bb88833327"
+    },
+    {
+      "merchantId": "r2:market-square:snow:medium:01/stall/east-wool",
+      "cycle": 2,
+      "priorCycle": 1,
+      "stock": 8,
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-12:-10:four-winds-east-wool-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-east-wool-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-tddhd2-3",
+          "position": [
+            -8843.465846969244,
+            10,
+            -7321.585939079473
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "ledgerSha256": "1f33bf7d2c8320ffedb1265b53dc19977464edd6fd7e630bb7ee216ed15aaa5c"
+    },
+    {
+      "merchantId": "r2:market-square:snow:medium:01/stall/west-coal",
+      "cycle": 2,
+      "priorCycle": 1,
+      "stock": 8,
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-12:-10:four-winds-west-coal-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-west-coal-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-tddhd2-2",
+          "position": [
+            -8871.465846969244,
+            10,
+            -7301.585939079473
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "ledgerSha256": "8b0d5df979190ea8bbf40c42cd3334e6127809e0968e860cfac79aa94ce9c0b0"
+    },
+    {
+      "merchantId": "r2:market-square:snow:medium:01/stall/east-winterwear",
+      "cycle": 2,
+      "priorCycle": 1,
+      "stock": 8,
+      "worker": {
+        "id": "civ:surface-v1:1775983142:-12:-10:four-winds-east-winterwear-counter:market-vendor",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-east-winterwear-counter",
+        "restored": false,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-tddhd2-4",
+          "position": [
+            -8843.465846969244,
+            10,
+            -7301.585939079473
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "ledgerSha256": "c46dc6382172430153218a176036df7fd2ac21399336c19c1d081e874d33b66b"
+    }
+  ],
+  "nativeVerified": true,
+  "activation": {
+    "ok": true,
+    "release": "20261222-alpha-four-winds-second-city-trial-a",
+    "count": 1630,
+    "pins": {
+      "./": "fc50edb1bd31f2b0075ea4acefc47e31b943931edf6069ba65887bd949553d75",
+      "./index.html": "fc50edb1bd31f2b0075ea4acefc47e31b943931edf6069ba65887bd949553d75",
+      "./src/main.mjs": "68b964400d58839d02f2ed9a99a6ff70fbb53f0e155ac48b636ccef206075131",
+      "./src/civilization/city-capability.mjs": "69d776dc657859414323b9430fae0f2687895e54f2611e4e0c812b97b98fed11",
+      "./src/civilization/original-four-winds-market.mjs": "9487a87aea63fbb9a82f1b8f975562f0adf7a0149637401e668259639118c118"
+    }
+  },
+  "held": {
+    "receipt": {
+      "placementSha256": "f059519fd50abaef4fb6b99ebe05e60a4040ba901d78b221114303c1db78b378",
+      "pavedStageSha256": "dcf36a331c9fafdae66dd34563682653badca1adc9fd08ea331c869fcc8a8de7",
+      "plots": [
+        {
+          "canonicalId": "r2:market-square:snow:medium:01",
+          "sourceVersion": "25d9fea5d2a6aebfe58ed136b7aa324b28fcb8df4d55bc05d6dafdc137be5aaa",
+          "origin": [
+            -8876,
+            8,
+            -7329
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "physical": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "fixtures": [
+      {
+        "at": [
+          -8872,
+          10,
+          -7321
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 2,
+        "anchor": [
+          -8872,
+          10,
+          -7321
+        ]
+      },
+      {
+        "at": [
+          -8873,
+          10,
+          -7322
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 2,
+        "anchor": [
+          -8873,
+          10,
+          -7322
+        ]
+      },
+      {
+        "at": [
+          -8871,
+          10,
+          -7322
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -8844,
+          10,
+          -7321
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 2,
+        "anchor": [
+          -8844,
+          10,
+          -7321
+        ]
+      },
+      {
+        "at": [
+          -8845,
+          10,
+          -7322
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 2,
+        "anchor": [
+          -8845,
+          10,
+          -7322
+        ]
+      },
+      {
+        "at": [
+          -8843,
+          10,
+          -7322
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -8872,
+          10,
+          -7301
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 2,
+        "anchor": [
+          -8872,
+          10,
+          -7301
+        ]
+      },
+      {
+        "at": [
+          -8873,
+          10,
+          -7302
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 2,
+        "anchor": [
+          -8873,
+          10,
+          -7302
+        ]
+      },
+      {
+        "at": [
+          -8871,
+          10,
+          -7302
+        ],
+        "numericId": 170,
+        "orientation": 0
+      },
+      {
+        "at": [
+          -8844,
+          10,
+          -7301
+        ],
+        "asset": "pack5:086",
+        "variant": "ledger-service",
+        "orientation": 2,
+        "anchor": [
+          -8844,
+          10,
+          -7301
+        ]
+      },
+      {
+        "at": [
+          -8845,
+          10,
+          -7302
+        ],
+        "asset": "pack5:087",
+        "variant": "stepped-market-tray",
+        "orientation": 2,
+        "anchor": [
+          -8845,
+          10,
+          -7302
+        ]
+      },
+      {
+        "at": [
+          -8843,
+          10,
+          -7302
+        ],
+        "numericId": 170,
+        "orientation": 0
+      }
+    ],
+    "owners": {
+      "base": "e3020eee81d88170c32307ca5c876cd29e09f0b936ea8bf077b95981135aed54",
+      "profile": "9c2a7bc482cf8c54fc095616581596243484ded8db1b325a5d3de72d84e72472",
+      "pack2": "8919e8301b41dd690119c8edd5e03dc92e6663359f09d54d505c7670225c2013",
+      "manual14": "9f7928bfaa9803c20099d3e999e79a11b8b43671228d59453073ed3ce09a104e",
+      "pack5": "1c5d4f9af7fec7479dd2edf0db7a2c11c2cf47a316ad40baab79c09c3241731f",
+      "pack3": "a26dd1453154955cd3e427a1d9827d986b47b6297872c4ed445574c44fede77e"
+    }
+  },
+  "frontage": {
+    "paver": [
+      -8854,
+      8,
+      -7349
+    ],
+    "camera": {
+      "x": -8853.5,
+      "z": -7348.5,
+      "feet": 7.929990025463225,
+      "yaw": -0.10768987083282068,
+      "seed": 1775983142,
+      "creative": false,
+      "onGround": true
+    },
+    "sha256": "727473e998ccebc623e33c63105959b576bf6b2ec49dddd79cfe4fea6a331af2"
+  },
+  "warm": {
+    "startedMs": 1797984314772,
+    "workers": [
+      {
+        "p": {
+          "x": -8871.5,
+          "z": -7322.5,
+          "feet": 10.001469247,
+          "yaw": -0.10768987083282068,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:1775983142:-12:-10:four-winds-west-fish-counter:market-vendor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-west-fish-counter",
+          "restored": false,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-tddhd2-1",
+            "position": [
+              -8871.465846969297,
+              10,
+              -7321.585939078641
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "available": true
+      },
+      {
+        "p": {
+          "x": -8843.5,
+          "z": -7322.5,
+          "feet": 10.001667549999999,
+          "yaw": -0.10768987083282068,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:1775983142:-12:-10:four-winds-east-wool-counter:market-vendor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-east-wool-counter",
+          "restored": false,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-tddhd2-3",
+            "position": [
+              -8843.465846969297,
+              10,
+              -7321.585939078641
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "available": true
+      },
+      {
+        "p": {
+          "x": -8871.5,
+          "z": -7302.5,
+          "feet": 10.001535642000002,
+          "yaw": -0.10768987083282068,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:1775983142:-12:-10:four-winds-west-coal-counter:market-vendor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-west-coal-counter",
+          "restored": false,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-tddhd2-2",
+            "position": [
+              -8871.465846969297,
+              10,
+              -7301.585939078641
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "available": true
+      },
+      {
+        "p": {
+          "x": -8843.5,
+          "z": -7302.5,
+          "feet": 10.001667549999999,
+          "yaw": -0.10768987083282068,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:1775983142:-12:-10:four-winds-east-winterwear-counter:market-vendor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-east-winterwear-counter",
+          "restored": false,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-tddhd2-4",
+            "position": [
+              -8843.465846969297,
+              10,
+              -7301.585939078641
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "available": true
+      }
+    ],
+    "ledgerSha256": "c46dc6382172430153218a176036df7fd2ac21399336c19c1d081e874d33b66b",
+    "workdaySha256": [
+      "d62b812355dc21d033f28edc181676f715270d7f42703465fa06438c8ffaf5f7",
+      "ebb193673be5c02a08eac540db14bf88978df61bda7bb16da2a1930bfe86ea16",
+      "6c24d6a7f86299bc896913d7bbd6fcd799a0960415630c40564a48569f066770",
+      "bfe21dc8c690cc69d26794a2f407b192c8d793610a49f89cc11b2e7fe10b7257"
+    ],
+    "closedMs": 1797984368373
+  },
+  "saved": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "startedMs": 1797984368384,
+    "fromServiceWorker": true,
+    "workers": [
+      {
+        "p": {
+          "x": -8871.5,
+          "z": -7322.5,
+          "feet": 10.001601743,
+          "yaw": 3.141592653589793,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:1775983142:-12:-10:four-winds-west-fish-counter:market-vendor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-west-fish-counter",
+          "restored": true,
+          "completedCycles": 2,
+          "actor": {
+            "id": "mob-tddhd2-9",
+            "position": [
+              -8871.465846969244,
+              10,
+              -7321.585939079473
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "available": true
+      },
+      {
+        "p": {
+          "x": -8843.5,
+          "z": -7322.5,
+          "feet": 10.001535642,
+          "yaw": 3.141592653589793,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:1775983142:-12:-10:four-winds-east-wool-counter:market-vendor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-east-wool-counter",
+          "restored": true,
+          "completedCycles": 2,
+          "actor": {
+            "id": "mob-tddhd2-a",
+            "position": [
+              -8843.465846969244,
+              10,
+              -7321.585939079473
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "available": true
+      },
+      {
+        "p": {
+          "x": -8871.5,
+          "z": -7302.5,
+          "feet": 10.001601743,
+          "yaw": 3.141592653589793,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:1775983142:-12:-10:four-winds-west-coal-counter:market-vendor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-west-coal-counter",
+          "restored": true,
+          "completedCycles": 2,
+          "actor": {
+            "id": "mob-tddhd2-b",
+            "position": [
+              -8871.465846969244,
+              10,
+              -7301.585939079473
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "available": true
+      },
+      {
+        "p": {
+          "x": -8843.5,
+          "z": -7302.5,
+          "feet": 10.001601743,
+          "yaw": 3.141592653589793,
+          "seed": 1775983142,
+          "creative": false,
+          "onGround": true
+        },
+        "w": {
+          "id": "civ:surface-v1:1775983142:-12:-10:four-winds-east-winterwear-counter:market-vendor",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-east-winterwear-counter",
+          "restored": true,
+          "completedCycles": 2,
+          "actor": {
+            "id": "mob-tddhd2-c",
+            "position": [
+              -8843.465846969244,
+              10,
+              -7301.585939079473
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "health": 100,
+        "status": "Move, look, mine and place · ☰ for help",
+        "available": true
+      }
+    ],
+    "ledgerSha256": "c46dc6382172430153218a176036df7fd2ac21399336c19c1d081e874d33b66b",
+    "workdaySha256": [
+      "d62b812355dc21d033f28edc181676f715270d7f42703465fa06438c8ffaf5f7",
+      "ebb193673be5c02a08eac540db14bf88978df61bda7bb16da2a1930bfe86ea16",
+      "6c24d6a7f86299bc896913d7bbd6fcd799a0960415630c40564a48569f066770",
+      "bfe21dc8c690cc69d26794a2f407b192c8d793610a49f89cc11b2e7fe10b7257"
+    ],
+    "glError": 0,
+    "contextLost": false
+  },
+  "verified": true,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:53100",
+    "profileAbsentMs": 1797984314772,
+    "launcherSha256": "607fa3d6d77fe39e445c53e551db5e762ab32623015d768f1d1776e4e50fa6f6",
+    "helperSha256": "8410b48e6751d304b5cec87fc6481ccc46f5602ff5b8fb29f0afcc1ec66cb628",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1797984315337,
+        "requests": [
+          {
+            "requestId": "B34E37A002FA080BB14CE7B6F61E3544",
+            "method": "GET",
+            "url": "http://127.0.0.1:53100/preboot",
+            "ms": 1797984315346
+          },
+          {
+            "requestId": "C84E64C869157EA5947AC9CD57933C79",
+            "method": "GET",
+            "url": "http://127.0.0.1:53100/?alpha-preview",
+            "ms": 1797984325167
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "B34E37A002FA080BB14CE7B6F61E3544",
+            "url": "http://127.0.0.1:53100/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1797984315352
+          },
+          {
+            "requestId": "C84E64C869157EA5947AC9CD57933C79",
+            "url": "http://127.0.0.1:53100/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1797984325169
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:53100/preboot",
+            "ms": 1797984315355
+          },
+          {
+            "url": "http://127.0.0.1:53100/?alpha-preview",
+            "ms": 1797984325172
+          }
+        ],
+        "closedMs": 1797984368373,
+        "sessions": [
+          {
+            "name": "Session_13442457917640942",
+            "bytes": 12321,
+            "sha256": "98e03dce81e2ca10fb0864789ca65c8ac3535af50564a8183d85d5f1c3811892",
+            "createdMs": 1797984317640.8904,
+            "modifiedMs": 1797984368254.905,
+            "visits": [
+              "http://127.0.0.1:53100/preboot",
+              "http://127.0.0.1:53100/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1797984368887,
+        "requests": [
+          {
+            "requestId": "E0B82EF415164F597C63F03404F34812",
+            "method": "GET",
+            "url": "http://127.0.0.1:53100/?alpha-preview",
+            "ms": 1797984368895
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "E0B82EF415164F597C63F03404F34812",
+            "url": "http://127.0.0.1:53100/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1797984368914
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:53100/?alpha-preview",
+            "ms": 1797984368918
+          }
+        ],
+        "closedMs": 1797984375875,
+        "sessions": [
+          {
+            "name": "Session_13442457917640942",
+            "bytes": 12321,
+            "sha256": "98e03dce81e2ca10fb0864789ca65c8ac3535af50564a8183d85d5f1c3811892",
+            "createdMs": 1797984317640.8904,
+            "modifiedMs": 1797984368254.905,
+            "visits": [
+              "http://127.0.0.1:53100/preboot",
+              "http://127.0.0.1:53100/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442457971217516",
+            "bytes": 10612,
+            "sha256": "8d7a7710a34e864afe08981d5e5cf7181869a796beca6cd2781dd8705ce9bf9e",
+            "createdMs": 1797984371217.6797,
+            "modifiedMs": 1797984375775.9177,
+            "visits": [
+              "http://127.0.0.1:53100/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "366c99a525857d457f254b629932ccf2c21f0994089fb8f94a3db14a1cca6c2d"
+      }
+    ]
+  },
+  "wallSeconds": 61.1089319
+}

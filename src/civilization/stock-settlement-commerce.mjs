@@ -1,10 +1,13 @@
+import { deliveryStockForPolicy } from '../age-of-discovery/commerce-settlement.mjs';
 import { adoptAndOpenSharedMerchantCommerce, openSharedMerchantCommerce } from '../age-of-integration/private-roster-adoption.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { combinedVillagePlacementScope } from './service-placement.mjs';
 
 /** A placed workplace offers its registered stock only after a real delivery. */
 export function openWorkdaySettlementCommerce(ports, { scope, placement }, workplace, { label, terms, atomicFirstDelivery = false }) {
-  const readSupplyCycle = () => Math.min(workplace.citizen.readCompletedCycles() ?? 0, terms.stockCapacity);
+  const daily = deliveryStockForPolicy(terms.stockPolicyRevision)?.dailyTopUp === true;
+  const readSupplyCycle = () => daily ? workplace.citizen.readCompletedCycles() ?? 0 :
+    Math.min(workplace.citizen.readCompletedCycles() ?? 0, terms.stockCapacity);
   return openStockSettlementCommerce({
     indexedDB: mountainV8DatabaseFactory(ports.indexedDB), scope: combinedVillagePlacementScope(scope), seed: scope.seed,
     isCurrent: ports.isCurrent, readSupplyCycle,

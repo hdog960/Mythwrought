@@ -1,4 +1,6 @@
-import { sunbarterWesternProduceStall, switchbackCliffOreStall, switchbackCliffWoolStall,
+import { findHarvestItem } from '../age-of-harvest/item-catalog.mjs';
+import { fourWindsEastWinterwearStall, fourWindsEastWoolStall, fourWindsWestCoalStall, fourWindsWestFishStall,
+  sunbarterWesternProduceStall, switchbackCliffOreStall, switchbackCliffWoolStall,
   switchbackMountainProvisionsStall } from './market-stall-identity.mjs';
 
 const desertTravelVolume = Object.freeze({
@@ -23,6 +25,21 @@ export const switchbackMountainProvisionsWare = Object.freeze({ canonicalId: swi
   stall: switchbackMountainProvisionsStall, policy: 'adventure:ad6:switchback-mountain-provisions-workday-v1',
   item: Object.freeze({ id: 'artifice:material:mountain-provisions', name: 'Mountain Provisions', stackMax: 16 }), capacity: 8 });
 
+// Four-Winds Winter Trade Lodge stalls, as Hunter approved on 2026-12-22: each sells one ware at the shared coin terms
+// (120 buy, 80 sell), holds 8, and is topped back up to 8 once after each completed attendant workday. The Oasis Perch
+// and Cliff Wool items are the existing ones; Switchback's own Cliff Wool policy and finite stock stay as they are.
+// Coal is a plain inventory commodity and the coat is a tradable item only, with no equip or heat mechanics.
+const oasisPerch = findHarvestItem('artifice:material:oasis-perch');
+const fourWindsWare = (stall, item) => Object.freeze({ canonicalId: stall.canonicalId, stall,
+  policy: 'adventure:ad6:four-winds-' + stall.name + '-daily-v1', item, capacity: 8, dailyTopUp: true });
+export const fourWindsWares = Object.freeze([
+  fourWindsWare(fourWindsWestFishStall, Object.freeze({ id: oasisPerch.id, name: oasisPerch.name, stackMax: oasisPerch.stackMax })),
+  fourWindsWare(fourWindsEastWoolStall, switchbackCliffWoolWare.item),
+  fourWindsWare(fourWindsWestCoalStall, Object.freeze({ id: 'artifice:material:coal', name: 'Coal', stackMax: 16 })),
+  fourWindsWare(fourWindsEastWinterwearStall,
+    Object.freeze({ id: 'artifice:material:wool-winter-coat', name: 'Wool Winter Coat', stackMax: 16 })),
+]);
+
 // Each original shop or stall owns its workday stock. Both bookshops have travel shelves.
 export const originalShopWares = Object.freeze([
   Object.freeze({ canonicalId: 'r2:bookshop:desert:medium:04', policy: 'adventure:ad6:ochreprint-workday-v1',
@@ -41,4 +58,5 @@ export const originalShopWares = Object.freeze([
   switchbackCliffOreWare,
   switchbackCliffWoolWare,
   switchbackMountainProvisionsWare,
+  ...fourWindsWares,
 ]);

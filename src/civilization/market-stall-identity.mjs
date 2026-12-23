@@ -8,6 +8,14 @@ export const switchbackCliffOreStall = Object.freeze({ canonicalId: 'r2:market-s
   sourceVersion: 'e0cab7bbb2e597132777d6a1ff1d398503c0331f5156247aeab0d6c8a996b8e5', name: 'cliff-ore' });
 
 export const switchbackCliffWoolStall = Object.freeze({ ...switchbackCliffOreStall, name: 'cliff-wool' });
+
+// Four-Winds Winter Trade Lodge: Builder adcdef73 unified catalog inspectBlueprint('r2:market-square:snow:medium:01', version).
+const fourWindsLodge = Object.freeze({ canonicalId: 'r2:market-square:snow:medium:01',
+  sourceVersion: '25d9fea5d2a6aebfe58ed136b7aa324b28fcb8df4d55bc05d6dafdc137be5aaa' });
+export const fourWindsWestFishStall = Object.freeze({ ...fourWindsLodge, name: 'west-fish' });
+export const fourWindsEastWoolStall = Object.freeze({ ...fourWindsLodge, name: 'east-wool' });
+export const fourWindsWestCoalStall = Object.freeze({ ...fourWindsLodge, name: 'west-coal' });
+export const fourWindsEastWinterwearStall = Object.freeze({ ...fourWindsLodge, name: 'east-winterwear' });
 export const switchbackMountainProvisionsStall = Object.freeze({ ...switchbackCliffOreStall, name: 'mountain-provisions' });
 
 // Original stall names and exact versions from the verified native market family ledger and authored counter checks.
@@ -21,9 +29,8 @@ const originalMarkets = [
   ["r2:market-square:mountain:small:02", "3fb5657f941f4237728f96d316316fcecd8dbc6b7e4e58d43c114cc2cbbed0b9", [
     "ore", "wool", "herbs", "traveler"
   ]],
-  ["r2:market-square:snow:medium:01", "25d9fea5d2a6aebfe58ed136b7aa324b28fcb8df4d55bc05d6dafdc137be5aaa", [
-    "west-fish", "east-wool", "west-coal", "east-winterwear"
-  ]],
+  [fourWindsLodge.canonicalId, fourWindsLodge.sourceVersion, [fourWindsWestFishStall.name, fourWindsEastWoolStall.name,
+    fourWindsWestCoalStall.name, fourWindsEastWinterwearStall.name]],
   ["r2:market-square:desert:large:01", "079aae7a3b3154a090e411e8a2a84f9796178375a5a632de79fa90b41fa91fa5", [
     "west-salt", "east-textiles", "west-grain", "east-pottery", "north-scrolls", "north-metals"
   ]],
