@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {reviewedTheaterClosedPocket} from './reviewed-theater-circulation.mjs';
 import {openPendingTheater,theaterInputs} from './paired-theater-frontage.mjs';
 import {exactCurrentBuild} from './compile-passive-admission-ticket.mjs';
-import {verifyTheaterFastSourceBound} from './theater-fast-route-complement.mjs';
+import {verifyTheaterFastSourceBound,flatTheaterAudience,theaterFastSourceChoices} from './theater-fast-route-complement.mjs';
 import {readPreparedInactiveTheaterFixtures} from '../../src/civilization/original-trade-shop-fixtures.mjs';
 import {readOriginalTradeRouteTargets,tradePlacementTransform} from '../../src/civilization/trade-materializer.mjs';
 import {physicalRegionAt} from '../../src/world-height.mjs';
@@ -26,6 +26,7 @@ async function exactTheaterBuild(){
 export function theaterAudience(blueprint){
  assert(blueprint.category==='theater'&&blueprint.features.includes('audience-area'));
  const matches=readOriginalTradeRouteTargets(blueprint).filter(t=>/^(?:spectators|spectator seats|north-audience|audience-center)$/.test(t.name));
+ if(!matches.length){const exact=flatTheaterAudience(blueprint);if(exact)return exact;}
  assert.equal(matches.length,1,'Expected one source-authored spectator area');
  return matches[0];
 }
@@ -78,7 +79,7 @@ function bindSlot(bytes,pin){
 }
 
 const fastPolicy='native-full-plus-installed-representative-v1';
-function movementObligation(source,policy){if(policy===undefined)return {};assert.equal(policy,fastPolicy);assert(source.blueprint.id==='r2:theater:enchanted-forest:medium:01'&&source.fastStairs?.length===2,'No independently supported fast proof for this source');return {movementPolicy:fastPolicy};}
+function movementObligation(source,policy){if(policy===undefined)return {};assert.equal(policy,fastPolicy);theaterFastSourceChoices(source.blueprint,source.fastStairs);return {movementPolicy:fastPolicy};}
 export async function compileOrdinaryTheaterTicket({builder,requests,movementPolicy}){
  assert(requests?.length===2,'Two authentic bound Village requests required');
  const [a,b]=requests.map(({bytes,sha256})=>bindSlot(bytes,sha256));

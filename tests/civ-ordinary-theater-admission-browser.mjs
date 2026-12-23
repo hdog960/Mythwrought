@@ -79,7 +79,7 @@ const mounted=await inspectSavedVillageStage(paving,async world=>{
   assert(inside.length<=256,'bounded spectator route overflow');
   const stairs=exactStairs.map((stair,index)=>{const expected=expectedStairs[index],row=world.manual14Layer?.get(expected.at);assert.deepEqual([row?.asset,row?.numericId,row?.orientation,row?.variant],[expected.asset,expected.numericId,expected.orientation,expected.variant]);const clear=checkStageStairRoute(world,globalAt,stair,true);assert(clear.forward&&clear.reverse,'authored stage stair obstructed');return {...expected,lower:globalAt(stair.lowerTarget,0),upper:globalAt(stair.upperTarget,0),clear};});
   const extraRoutes=[];
-  if(fastMode&&exactStairs.length){for(const target of input.targets){const destination=[target.x,target.y,target.z];if(key(destination)===key(goal))continue;
+  if(fastMode){for(const target of input.targets){const destination=[target.x,target.y,target.z];if(key(destination)===key(goal))continue;
     assert(clear(destination),'Missing current authored standing target '+target.name);const q=[goal],visited=new Map([[key(goal),null]]);
     for(const next of q){if(key(next)===key(destination))break;for(const [dx,dz] of [[0,1],[1,0],[-1,0],[0,-1]]){const p=[next[0]+dx,next[1],next[2]+dz];if(visited.has(key(p))||!clear(p))continue;const a=center(next),b=center(p);if(!Array.from({length:9},(_,i)=>i*.125).every(t=>!collides(world,...a.map((v,i)=>v+(b[i]-v)*t))))continue;visited.set(key(p),next);q.push(p);}}
     assert(visited.has(key(destination)),'No genuine grounded audience-to-target route: '+target.name);const points=[];for(let p=destination;p;p=visited.get(key(p)))points.unshift(center(p));extraRoutes.push({name:target.name,points});}}
@@ -289,7 +289,7 @@ try{
   if(fastMode){
     const {walkRepresentativeSegments}=await import('./helpers/civ-fast-representative.mjs');
     const atOwners=([x,,z])=>new Set(authoredCells.map(at=>physicalRegionAt(...globalAt(at))).filter(k=>Math.abs(k.cx-Math.floor(x/16))<=2&&Math.abs(k.cz-Math.floor(z/16))<=2).map(k=>k.key));
-    Object.assign(report,await walkRepresentativeSegments(page,{segments:mounted.fast.segments,route,owners:allKeys,atOwners,view:async segment=>{
+    Object.assign(report,await walkRepresentativeSegments(page,{segments:mounted.fast.segments,route:[...route,...mounted.fast.interiorRoutes.flatMap(r=>r.points),...mounted.fast.stairRoutes.flatMap(r=>r.points)],owners:allKeys,atOwners,view:async segment=>{
       if(segment.kind==='authored-spectator-floor'){await aimStockVoxel(page,threshold.at);report.inside=sha(await page.screenshot({path:resolve(out,'inside.png')}));}
     }}));
     await progress('representative');

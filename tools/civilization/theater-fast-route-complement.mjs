@@ -4,6 +4,34 @@ import {tradePlacementTransform,readOriginalTradeRouteTargets} from '../../src/c
 import {replayStockGroundedStops} from './native-lighthouse-route-replay.mjs';
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const same=(a,b)=>hash(a)===hash(b);
+const flatSources=new Map([
+ ['r2:theater:enchanted-forest:small:02',{version:'c7ca3f6112f5b2f90caf18ad5d193e66c80917b721e94c1f0d44de4cb5a03875',names:['public audience','mask work','prop reserves','stagehands','east musicians']}],
+ ['r2:theater:mountain:medium:02',{version:'72121466ba8f2331fbd19d9f0e2e3f78f67103fdc0bac5908aa59939b5bd9826',names:['public audience','west rock masks','east musicians','private backstage','western prop vault']}],
+ ['r2:theater:temperate:medium:02',{version:'d9ee328fe7f5a1d1428f8ec5fe829be5e3f64edd539fb4f1a45c89f3e1bfb38c',names:['audience','west-studio','music','backstage','storage']}],
+]);
+/** Exact source-declared names only. This does not turn public branches into seats,
+ * approve fixture functionality or claim a grounded installed route. */
+export function flatTheaterAudience(blueprint){
+ const row=flatSources.get(blueprint?.id);if(!row)return null;
+ assert.equal(hash(blueprint),row.version,'Changed authenticated flat theater source');
+ assert(blueprint.category==='theater'&&blueprint.features.includes('audience-area')&&blueprint.openings.filter(o=>o.type==='entrance').length===1);
+ assert(!blueprint.voxels.some(v=>v.operational||v.workingMechanics||v.commerce||v.job||v.shapeRotationStatus==='unresolved-symbolic'),'Functional or unresolved symbolic source needs its own exact receiver');
+ assert(!blueprint.symbolicStairApproaches?.length,'Unverified stage stairs');
+ const targets=readOriginalTradeRouteTargets(blueprint);assert.deepEqual(targets.map(t=>t.name),row.names);
+ const [audience]=targets,rooms=blueprint.rooms.filter(r=>r.uses.includes('audience-area'));
+ assert(rooms.some(({bounds:b})=>audience.x>=b.x0&&audience.x<=b.x1&&audience.z>=b.z0&&audience.z<=b.z1),'Audience target is outside its real authored room');
+ const cells=new Map(blueprint.voxels.map(v=>[[v.x,v.y,v.z].join(),v]));
+ for(const {x,y,z} of targets)assert(y===audience.y&&cells.get([x,y-1,z].join())?.kind==='floor'&&!cells.has([x,y,z].join())&&!cells.has([x,y+1,z].join()),'Unproved flat authored standing target');
+ return audience;
+}
+export function theaterFastSourceChoices(blueprint,choices){
+ if(blueprint.id==='r2:theater:enchanted-forest:medium:01'){
+  assert.equal(choices?.length,2,'Exact authored stair source required');return choices;
+ }
+ assert(flatTheaterAudience(blueprint),'No exact flat theater fast role');
+ assert(!choices?.length,'Unexpected stair role');return [];
+}
+
 export function compileTheaterFastRoute({world,road,walk,inside,audience,threshold,stairs=[],extraRoutes=[]}){
  const doorway=walk.course.map(({x,feet,z})=>[x+.5,feet,z+.5]);
  const route=road.concat(doorway,inside.filter((p,i)=>i!==0||!p.every((n,j)=>Math.abs(n-doorway.at(-1)[j])<.04)));
@@ -59,8 +87,8 @@ export function verifyTheaterFastMovement({proof,report}){
 
 export function verifyTheaterFastSourceBound({blueprint,deposit,report,audience,choices}){
  const proof=report.mounted.fast;verifyTheaterFastMovement({proof,report});
- assert.equal(blueprint.id,'r2:theater:enchanted-forest:medium:01','Fast deep theater proof requires actual supported authored stair source');
- const at=tradePlacementTransform(blueprint,deposit.plot);assert.equal(choices?.length,2);
+ choices=theaterFastSourceChoices(blueprint,choices);
+ const at=tradePlacementTransform(blueprint,deposit.plot);
  const expectedStairs=choices.map(c=>({at:at(c.at),asset:c.asset,numericId:16,orientation:(c.orientation+deposit.plot.turns)%4,variant:c.variant}));
  for(const state of [report.before,report.saved,report.cold])assert.deepEqual(state.stairs,expectedStairs);
  const center=p=>at([p.x+.5,p.y,p.z+.5],0),goal=center(audience);
@@ -77,6 +105,7 @@ export function verifyTheaterFastSourceBound({blueprint,deposit,report,audience,
  assert.equal(proof.stairRoutes.length,choices.length);
  for(const [i,c] of choices.entries()){const r=proof.stairRoutes[i];assert.deepEqual(r.at,expectedStairs[i].at);assert.deepEqual(r.points[0],at(c.lowerTarget,0));assert.deepEqual(r.points.at(-1),at(c.upperTarget,0));assert.deepEqual(proof.segments[i+2],{kind:'authored-stage-stair-'+i,points:r.points});}
  assert.equal(proof.segments.length,2+choices.length);
- for(const p of report.targetedCoverage)assert(route.some(a=>same(a,p)));
+ const allNative=[...route,...proof.interiorRoutes.flatMap(r=>r.points),...proof.stairRoutes.flatMap(r=>r.points)];
+ for(const p of report.targetedCoverage)assert(allNative.some(a=>same(a,p)));
  return {movementKind:'native-full-plus-installed-representative-v1',nativeRouteSha256:report.nativeRouteSha256,authority:false};
 }
