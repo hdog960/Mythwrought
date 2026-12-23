@@ -1718,6 +1718,158 @@ export const ordinaryVillageHealerSources = freeze([{
   }
 },
 {
+  "canonicalId": "r4:healers-house:temperate:large:02",
+  "sourceVersion": "874fb0db42609fcbca37c34be582bea0e4d37b19c15828263f7700b4a4a60682",
+  "biome": "temperate",
+  "size": "large",
+  "settlement": "town",
+  "key": "temperate-large-healers-house-02",
+  "building": "Temperate Large Town Healer's House",
+  "displayName": "Town Healer",
+  "placementContractSha256": "e7c88e485bb9dfcc2dc89c36bbc1f01a77190c4d838801a0915344ea69fc7142",
+  "station": {
+    "waitingRoom": "waiting-0",
+    "treatmentRoom": "treatment-1",
+    "level": 2,
+    "floor": 4,
+    "course": [
+      [
+        19.5,
+        2,
+        5.5
+      ],
+      [
+        19.5,
+        2,
+        6.5
+      ],
+      [
+        19.5,
+        2,
+        7.5
+      ],
+      [
+        19.5,
+        2,
+        8.5
+      ],
+      [
+        19.5,
+        2,
+        9.5
+      ],
+      [
+        19.5,
+        2,
+        10.5
+      ],
+      [
+        19.5,
+        2,
+        11.5
+      ],
+      [
+        18.5,
+        2,
+        11.5
+      ],
+      [
+        17.5,
+        2,
+        11.5
+      ],
+      [
+        16.5,
+        2,
+        11.5
+      ],
+      [
+        15.5,
+        2,
+        11.5
+      ],
+      [
+        14.5,
+        2,
+        11.5
+      ],
+      [
+        13.5,
+        2,
+        11.5
+      ],
+      [
+        12.5,
+        2,
+        11.5
+      ],
+      [
+        11.5,
+        2,
+        11.5
+      ],
+      [
+        10.5,
+        2,
+        11.5
+      ],
+      [
+        9.5,
+        2,
+        11.5
+      ]
+    ],
+    "patient": [
+      10,
+      2,
+      11
+    ],
+    "extents": {
+      "x": 41,
+      "z": 38
+    },
+    "entrance": {
+      "at": [
+        19,
+        2,
+        1
+      ],
+      "facing": "north"
+    },
+    "entry": [
+      [
+        19,
+        1
+      ],
+      [
+        19,
+        2
+      ],
+      [
+        19,
+        3
+      ],
+      [
+        19,
+        4
+      ],
+      [
+        19,
+        5
+      ]
+    ],
+    "doorway": {
+      "at": [
+        13,
+        2,
+        11
+      ],
+      "facing": "east",
+      "plannedClosure": "pack2:020"
+    }
+  }
+},
+{
   "canonicalId": "r4:healers-house:desert:large:01",
   "sourceVersion": "023e2a5d5e7e8f9535f1391391b881041c48a6baf39145e836cdeda2b9d7a85b",
   "biome": "desert",
