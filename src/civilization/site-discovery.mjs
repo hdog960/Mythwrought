@@ -220,6 +220,11 @@ export function* proceduralSettlementSites(world, regionX, regionZ, onVillagePri
   if (primary) yield primary;
   yield* forestVillageAlternates(world, regionX, regionZ, !primary);
   if (!primary) {
+    const snow = readSnowVillageAlternate(world, regionX, regionZ);
+    if (snow) {
+      yield snow;
+      return;
+    }
     const mountain = readMountainAlternate(world, regionX, regionZ);
     if (mountain) {
       yield mountain;
@@ -276,6 +281,26 @@ export function surveyMountainSettlementAlternate(world, regionX, regionZ) {
   return readMountainAlternate(world, regionX, regionZ);
 }
 
+// A refused ordinary Snow Village may try nearby centers, but the successful
+// stock primary and every other biome/profile stay exactly unchanged. No water
+// or biome crossing is accepted; actual full footprint and brush still decide.
+function readSnowVillageAlternate(world, regionX, regionZ) {
+  const base=world.base??world,{seed}=base;
+  if(base.generationProfile?.generator!==WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR ||
+     !Number.isSafeInteger(regionX)||!Number.isSafeInteger(regionZ)||
+     Math.abs(regionX)>1000000||Math.abs(regionZ)>1000000||
+     settlementClassAtRegion(seed,regionX,regionZ)!=='village'||
+     settlementBiomeAt(...primarySettlementCenter(seed,regionX,regionZ),seed)!=='snow')return null;
+  let best=null;
+  for(const [x,z] of mountainSettlementCenters(regionX,regionZ)){
+    if(settlementBiomeAt(x,z,seed)!=='snow')continue;
+    const candidate=readSettlementSite(world,seed,regionX,regionZ,'village',x,z);
+    if(!candidate||candidate.waterSamples!==0)continue;
+    if(candidate.bearingSamples===25)return candidate;
+    if(!best||candidate.bearingSamples>best.bearingSamples)best=candidate;
+  }
+  return best;
+}
 function readMountainAlternate(world, regionX, regionZ) {
   const base = world.base ?? world, { seed } = base;
   if (!isConnectedUnderworldGenerator(base.generationProfile?.generator) ||

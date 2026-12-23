@@ -47,3 +47,10 @@ test('a plain audience name counts only for its exact listed source, and never o
  }
  assert.throws(()=>theaterFastSourceChoices(snowveil,[]),/No exact flat/);
 });
+
+test('qualified audience names use an exact public authored audience room, never a lobby or ambiguity',()=>{
+ const audience={name:'winter audience',x:16,y:2,z:11},other={name:'west stage path',x:6,y:2,z:23};
+ const source={category:'theater',features:['audience-area'],routeTargets:[audience,other],rooms:[{uses:['audience-area','public-circulation'],bounds:{x0:1,x1:31,z0:4,z1:19}}]};
+ assert.deepEqual(theaterAudience(source),audience);
+ for(const change of [s=>{s.routeTargets[0].z=25;},s=>{s.routeTargets[0].name='winter lobby';},s=>{s.rooms[0].uses=['audience-area'];},s=>{s.routeTargets.push({...audience,name:'second audience'});},s=>{s.rooms.push(structuredClone(s.rooms[0]));}]){const b=structuredClone(source);change(b);assert.throws(()=>theaterAudience(b),/one source-authored/);}
+});

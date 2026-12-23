@@ -1,3 +1,4 @@
+import {generatedTreeClearanceView} from '../src/civilization/prestige-generated-trees.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {inspectActualTheaterPaving} from '../tools/civilization/theater-paving-owner.mjs';
@@ -33,4 +34,13 @@ test('real protected floor remains refused and original-only mutation is detecte
  world.surfaceLandmarkReserved=(x,y,z)=>[x,y,z].join()===at.join();
  assert.deepEqual(inspectActualTheaterPaving(projected,world,cells),{reason:'settlement-protection',at});
  markMobSourceMutation(world);assert.notEqual(rev(),initial);
+});
+
+test('authentic read-only canopy view can preview real unchanged paving floors; changed floor and foreign source fail',()=>{
+ const {world}=fixture(),foreign=fixture().world;const view=generatedTreeClearanceView(world,[{at:[at[0],at[1]+1,at[2]],material:4}]);
+ assert.equal(inspectActualTheaterPaving(view,world,cells),null);
+ const removed=generatedTreeClearanceView(world,[{at,material:3}]);assert.equal(inspectActualTheaterPaving(removed,world,cells).reason,'unmounted-paving-floor');
+ assert.equal(inspectActualTheaterPaving(view,foreign,cells).reason,'foreign-paving-owner');
+ world.surfaceLandmarkReserved=(x,y,z)=>[x,y,z].join()===at.join();assert.equal(inspectActualTheaterPaving(view,world,cells).reason,'settlement-protection');
+ world.manual14Layer=Object.freeze({world,get:()=>null,supportsLegacyCell:()=>false});assert.equal(inspectActualTheaterPaving(view,world,cells).reason,'foreign-paving-owner');
 });

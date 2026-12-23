@@ -1,3 +1,4 @@
+import {planSnowTreeClearance} from './prestige-snow-bearing.mjs';
 import {prepareAuthoredStageStairs, requiresAuthoredStageStairs} from './authored-stage-stair-receiving.mjs';
 import {rederiveOrdinaryTheaterHill} from './ordinary-theater-hill.mjs';
 import { generatedTreeClearanceView, planGeneratedTreeClearance } from './prestige-generated-trees.mjs';
@@ -555,19 +556,19 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
   const mixedOwners = positioned.some(place => place.overlay && hearthUsesPack3(place));
   if (hillside && terrainCandidates.length)
     throw new SettlementLayoutRefusal('Hillside receiver needs its own terrain-preparation draft');
-  if(trees?.kind==='ordinary-forest-theater'||ordinaryTheaterCave){
+  if(['ordinary-forest-theater','ordinary-snow-theater'].includes(trees?.kind)||ordinaryTheaterCave){
     const {blueprint,plan,approaches}=positioned[0]??{}, contract=plan&&catalog.get?.(plan.canonicalId)?.placement;
     const edge=contract?.setbacks, basis=approaches?.[0]?.at(-1), direction=plan&&[[0,-1],[1,0],[0,1],[-1,0]][plan.turns];
-    if(trees?.kind==='ordinary-forest-theater'&&site.biome!=='enchanted-forest'||site.classification!=='village'||blueprint?.category!=='theater'||
+    if(trees?.kind==='ordinary-forest-theater'&&site.biome!=='enchanted-forest'||trees?.kind==='ordinary-snow-theater'&&site.biome!=='snow'||site.classification!=='village'||blueprint?.category!=='theater'||
       contract?.sourceVersion!==plan?.sourceVersion||!Number.isInteger(edge)||edge<0||edge>8||!basis||!direction)
       throw new SettlementLayoutRefusal('Unverified ordinary theater terrain preparation');
     const lanes=new Set([...approaches.flat(),...Array.from({length:3},(_,i)=>[basis[0]+direction[0]*(i+1),0,basis[2]+direction[1]*(i+1)])].map(([x,,z])=>x+','+z));
     const {min,max}=plan.bounds;
     const inScope=at=>Array.isArray(at)&&at.length===3&&at.every(Number.isSafeInteger)&&
       (lanes.has(at[0]+','+at[2])||at[0]>=min[0]-edge&&at[0]<max[0]+edge&&at[2]>=min[2]-edge&&at[2]<max[2]+edge);
-    if(trees?.kind==='ordinary-forest-theater'&&(!Array.isArray(trees.contacts)||!trees.contacts.length||trees.contacts.some(at=>!inScope(at))))
+    if(['ordinary-forest-theater','ordinary-snow-theater'].includes(trees?.kind)&&(!Array.isArray(trees.contacts)||!trees.contacts.length||trees.contacts.some(at=>!inScope(at))))
       throw new SettlementLayoutRefusal('Unrelated Forest theater clearance');
-    if(ordinaryTheaterCave&&(hillside||priorSave||positioned.length!==1||trees&&trees.kind!=='ordinary-forest-theater'||snowCityBearing||
+    if(ordinaryTheaterCave&&(hillside||priorSave||positioned.length!==1||trees&&!['ordinary-forest-theater','ordinary-snow-theater'].includes(trees.kind)||snowCityBearing||
       typeof ordinaryTheaterCave.before!=='string'||!Array.isArray(ordinaryTheaterCave.fills)||!ordinaryTheaterCave.fills.length||
       ordinaryTheaterCave.fills.some(f=>!inScope(f?.at))))throw new SettlementLayoutRefusal('Unrelated theater cave preparation');
   }
@@ -657,9 +658,11 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
         }
       }
       // Prove the same whole trees again on the untouched draft, before any preparation changes a neighbor.
+      const autoSnow=trees?.kind === 'ordinary-snow-theater';
       const autoForest=trees?.kind === 'ordinary-forest-theater';
-      const plan=autoForest && planGeneratedTreeClearance(candidateWorld,{probes:trees.contacts,reservedAt:trees.reservedAt});
-      const proof=autoForest ? {...plan,record:plan.ok && {trees:plan.trees,cells:plan.cells.map(({at,material})=>[...at,material])}} :
+      const autoNatural=autoForest||autoSnow;
+      const plan=autoSnow?planSnowTreeClearance(candidateWorld,site,{probes:trees.contacts,reservedAt:trees.reservedAt}):autoForest&&planGeneratedTreeClearance(candidateWorld,{probes:trees.contacts,reservedAt:trees.reservedAt});
+      const proof=autoNatural ? {...plan,record:plan.ok && {...(autoSnow?{groups:plan.groups}:{trees:plan.trees}),cells:plan.cells.map(({at,material})=>[...at,material])}} :
         trees && (trees.contacts.length === 1 ? inspectTemperateGrove(candidateWorld, site, trees.contacts[0], trees.reservedAt) :
           inspectTemperateGroveBatch(candidateWorld, site, trees.contacts, trees.reservedAt));
       if (trees && (!proof.ok || JSON.stringify(proof.record) !== trees.record))
@@ -669,11 +672,11 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
         const before=detachedDrafts.get(candidateWorld);
         if(!before||JSON.stringify(before)!==ordinaryTheaterCave.before)
           throw new SettlementLayoutRefusal('Different theater cave before-image');
-        const view=autoForest?generatedTreeClearanceView(candidateWorld,plan.cells):candidateWorld;
+        const view=autoNatural?generatedTreeClearanceView(candidateWorld,plan.cells):candidateWorld;
         cave=rederivePrestigeBearingGaps(candidateWorld,site,ordinaryTheaterCave.fills,{reservedAt:ordinaryTheaterCave.reservedAt,view});
         if(!cave)throw new SettlementLayoutRefusal('Theater cave fill source changed');
       }
-      if(autoForest) removeGrove(candidateWorld,proof.record.cells,trees.before,[],new Set(),cleared);
+      if(autoNatural) removeGrove(candidateWorld,proof.record.cells,trees.before,[],new Set(),cleared);
       if(cave){
         const size=candidateWorld.edits.size;
         for(const {at,material,fill} of cave.fills){
@@ -687,7 +690,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
       const otherAir = applyPreparedSettlementTerrain(candidateWorld, site, terrainCandidates,
         layers.pack3 === null ? { knownEmptyOwners: ['pack3'] } : undefined);
       if(otherAir){preparedFoundationAir??=new Set();for(const key of otherAir)preparedFoundationAir.add(key);}
-      if (trees && !autoForest) removeGrove(candidateWorld, proof.record.cells, trees.before, [], new Set(), cleared);
+      if (trees && !autoNatural) removeGrove(candidateWorld, proof.record.cells, trees.before, [], new Set(), cleared);
     }
     if (mixedOwners) placeHouses(candidateWorld, layers, positioned.filter(plot => plot.overlay), preparedFoundationAir, cleared);
     const mounted = positioned.map(plot => {

@@ -1,3 +1,4 @@
+import {keepLegacyGroveTree} from '../../src/manual-biomes/environment-v7.mjs';
 import {deepPairedRecess} from '../../src/civilization/deep-paired-recess.mjs';
 import {highpassAuthoredPassage,highpassRecessCellBlocks} from '../../src/civilization/highpass-passage.mjs';
 import {attachCanopyGateTreeReservation} from './prestige-canopy-gate-tree-volume.mjs';
@@ -7,7 +8,7 @@ import {planExactForestFillRetry} from './plan-exact-forest-fill-retry.mjs';
 import {createPrestigeLotBudget} from './prestige-lot-budget.mjs';
 import {planPrestigeBearingGap,prestigeBearingGapView,readPrestigeOpenDryGround,rederivePrestigeBearingGaps} from '../../src/civilization/prestige-bearing-gap.mjs';
 import {createGeneratedTreeBearingReader,planGeneratedTreeClearance,generatedTreeClearanceView,isSuppressedForestGrove,isForestCanopyClearanceMaterial} from '../../src/civilization/prestige-generated-trees.mjs';
-import {createSnowTreeBearingReader,planSnowTreeClearance} from '../../src/civilization/prestige-snow-bearing.mjs';
+import {createSnowTreeBearingReader,inspectPrestigeSnowBearing,planSnowTreeClearance} from '../../src/civilization/prestige-snow-bearing.mjs';
 import {FourRegionWorld} from '../../src/manual-biomes/profile-world.mjs';
 import {Pack2LiveWorld} from '../../src/pack2-world.mjs';
 import {planVoxelTree,TREE_VARIANTS} from '../../src/voxel-trees.mjs';
@@ -82,6 +83,45 @@ function suppressedGrove(world, district, tree) {
   } catch { return false; }
 }
 
+export function snowLegacyGroveSuppressedByClimate(seed,tree) {
+ return tree?.seed===seed&&Array.isArray(tree.origin)&&Array.isArray(tree.cells)&&
+  settlementBiomeAt(tree.origin[0],tree.origin[2],seed)==='snow'&&!keepLegacyGroveTree(seed,tree);
+}
+
+/** Snow's strong climate source suppresses some legacy groves. Do
+ * not equate missing cells with absence: require regenerated exact old rows
+ * and the live stock source to expose no matching tree or other owner. */
+export function suppressedSnowLegacyGrove(world,district,tree) {
+ try {
+  const base=world?.base;
+  if(!(world instanceof Pack2LiveWorld)||!(base instanceof FourRegionWorld)||
+     base.generationProfile?.generator!=='mythwrought-world-ascension-v120'||base.authoredTerrain||
+     world.seed!==base.seed||district.seed!==base.seed||!district.trees.includes(tree)||
+     !TREE_VARIANTS.includes(tree.variant)||tree.blockCount!==tree.cells.length||tree.seed!==base.seed||
+     !snowLegacyGroveSuppressedByClimate(base.seed,tree)||
+     base.edits.size||world.edits.size||world.pack2Cells.size||world.manual14Layer?.size()!==0||
+     world.pack3Runtime?.size()!==0||world.pack5Layer?.snapshot().entries.length!==0)return false;
+  const fresh=planVoxelTree({seed:base.seed,get:(...at)=>base.legacyBlockAt(...at)},tree.origin[0],tree.origin[2],
+    {variant:tree.variant,leafId:tree.leafId});
+  if(!fresh||JSON.stringify(fresh.origin)!==JSON.stringify(tree.origin)||JSON.stringify(fresh.cells)!==JSON.stringify(tree.cells))return false;
+  for(const [x,y,z,id] of fresh.cells){
+   const at=[x,y,z], legacy=base.legacyBlockAt(...at);
+   if(legacy!==BLOCK.AIR||baseBlock(...at,base.seed)!==BLOCK.AIR||district.get(...at,legacy)!==id||
+      district.trees.some(t=>t!==tree&&t.cells?.some(([a,b,c])=>a===x&&b===y&&c===z))||
+      landmarks.some(k=>district[k]?.cells?.some(([a,b,c])=>a===x&&b===y&&c===z))||
+      settlementBiomeAt(x,z,base.seed)!=='snow'||settlementCellProtected(world,...at)||world.getPack2State(...at)!==null||
+      world.manual14Layer.supportsLegacyCell(at)!==false||world.pack5Layer.supportsLegacyCell(at)!==false)
+      return false;
+   const dungeon=world.ownsForgottenDepthsConstructionCell?.(...at);
+   if(dungeon!==false&&(dungeon!==undefined||world.forgottenDepthsSource))return false;
+   const live=world.get(...at);
+   if(live===id||live!==base.naturalAndLandmarkBlock(...at)||
+      live!==BLOCK.AIR&&!isCandidateGeologyMaterial(live))return false;
+  }
+  return true;
+ }catch{return false;}
+}
+
 // Cheap conservative rejection only. A claimed district column cannot be a shortcut through an unseen crown.
 export function claimedColumns(base, x0, z0, x1, z1, world, owners, released, suppressedLegacy=false, claimRecords) {
   const districts = new Set(), blocked = new Set();
@@ -95,7 +135,7 @@ export function claimedColumns(base, x0, z0, x1, z1, world, owners, released, su
       if (released?.has(String(tree.origin))) continue;
       if (suppressedLegacy && world?.base===base && isSuppressedForestGrove(base,district,tree)) continue;
       if (world && world.base===base && tree.cells.some(([a,,b])=>a>=x0&&a<=x1&&b>=z0&&b<=z1) &&
-          suppressedGrove(world,district,tree)) continue;
+          (suppressedGrove(world,district,tree)||suppressedSnowLegacyGrove(world,district,tree))) continue;
       for (const [x,,z] of tree.cells) claim(x,z,'district-tree',{kind:'district-tree',plan:tree});
     }
     for (const kind of landmarks) {
@@ -128,7 +168,7 @@ export function theaterReservationIndex(base,site,placement,radius,world,release
   const [x,,z]=site.center, [w,,d]=placement.dimensions;
   const extent=Math.ceil(Math.max(w,d)/2)+radius+placement.setbacks+8;
   // Desert retains its existing stricter live-grove proof; Forest and Mountain use exact source suppression.
-  const owners=new Map(), claimed=claimedColumns(base,x-extent,z-extent,x+extent,z+extent,(site.biome==='desert'||suppressedLegacyMask(site))?world:undefined,owners,released,suppressedLegacyMask(site));
+  const owners=new Map(), claimed=claimedColumns(base,x-extent,z-extent,x+extent,z+extent,(site.biome==='desert'||site.biome==='snow'&&site.classification==='village'||suppressedLegacyMask(site))?world:undefined,owners,released,suppressedLegacyMask(site));
   if(!claimed)return null;
   const {regionX,regionZ}=settlementRegionAt(x,z);
   const reasons=new Map();
@@ -874,15 +914,29 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
   const {theaterInputs,surveyPairedTheater,checkTheaterSupport,verifyMountedTheater,describePairedTheaterStageRefusal}=await import('./paired-theater-frontage.mjs');
   const original=theaterInputs(handle,source,site);
   const {planBuildingPlacement,blueprint}=original;
+  const snow=site.biome==='snow' && !grove;
   const forest=site.biome==='enchanted-forest' && !grove;
+  const naturalTrees=forest||snow;
+  const snowProbes=new Map();
   const forestProofs=new Map(), forestDenied=new Set();
-  const forestMetrics=forest&&(metrics.forestTheaterTrees={sourceProofs:0,denied:0});
+  const forestMetrics=naturalTrees&&(metrics[ snow?'snowTheaterTrees':'forestTheaterTrees' ]={sourceProofs:0,denied:0});
   // Lazily query exact source provenance only for trees contacted by evaluated parcels.
   // The survey is read-only and never exports these broad cached air projections.
-  const cleared=grove ? treesCleared(world,grove.has) : !forest ? world : generatedTreeClearanceView(world,(x,y,z)=>{
+  const cleared=grove ? treesCleared(world,grove.has) : !naturalTrees ? world : generatedTreeClearanceView(world,(x,y,z)=>{
     const k=worldKey(x,y,z);
     if(forestProofs.has(k))return true;
-    if(forestDenied.has(k)||!isForestCanopyClearanceMaterial(world.get(x,y,z),world,x,y,z))return false;
+    if(forestDenied.has(k))return false;
+    if(snow){
+      const id=world.get(x,y,z);
+      if(![BLOCK.WOOD,271,273,274,281,283,306,369,370,371,372,406,407,408].includes(id)&&!isForestCanopyClearanceMaterial(id,world,x,y,z))return false;
+      const row=inspectPrestigeSnowBearing(world,site,x,z,{reservedAt,cutAt:[x,y,z]});
+      if(!row.ok||!row.plan?.cells?.length){forestDenied.add(k);forestMetrics.denied++;return false;}
+      snowProbes.set(k,[x,y,z]);
+      for(const {at} of row.plan.cells)forestProofs.set(worldKey(...at),at);
+      forestMetrics.sourceProofs++;
+      return forestProofs.has(k);
+    }
+    if(!isForestCanopyClearanceMaterial(world.get(x,y,z),world,x,y,z))return false;
     const proof=planGeneratedTreeClearance(world,{probes:[[x,y,z]],reservedAt});
     if(!proof.ok||!proof.cells.length){forestDenied.add(k);forestMetrics.denied++;return false;}
     for(const {at} of proof.cells)forestProofs.set(worldKey(...at),at);
@@ -931,17 +985,17 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
         t.cells.some(([a,b,c])=>a===at[0]&&b===at[1]&&c===at[2])).cells).some(([a,,b])=>lanes.has(key(a,b)) ||
         a>=min[0]-s && a<max[0]+s && b>=min[2]-s && b<max[2]+s),'unrelated-grove');
       let exactWorld=retained?world:cleared, forestTrees;
-      if(forest){
+      if(naturalTrees){
         const {min,max}=plan.bounds, edge=placement.setbacks, lanes=[...approaches.flat(),...road.route];
         const laneKeys=new Set(lanes.map(([a,,b])=>key(a,b)));
         const inScope=(a,b,c)=>(a>=min[0]-edge&&a<max[0]+edge&&c>=min[2]-edge&&c<max[2]+edge)||laneKeys.has(key(a,c));
-        const contacts=[...forestProofs.values()].filter(at=>inScope(...at));
+        const contacts=[...(snow?snowProbes:forestProofs).values()].filter(at=>inScope(...at));
         if(contacts.length){
-          const p=planGeneratedTreeClearance(world,{probes:contacts,reservedAt});
+          const p=snow?planSnowTreeClearance(world,site,{probes:contacts,reservedAt}):planGeneratedTreeClearance(world,{probes:contacts,reservedAt});
           assert(p.ok && p.cells.length,p.reason??'missing-selected-forest-proof');
           exactWorld=generatedTreeClearanceView(world,p.cells);
-          forestTrees={kind:'ordinary-forest-theater',contacts,reservedAt,
-            record:JSON.stringify({trees:p.trees,cells:p.cells.map(({at,material})=>[...at,material])}),before:JSON.stringify(before)};
+          forestTrees={kind:snow?'ordinary-snow-theater':'ordinary-forest-theater',contacts,reservedAt,
+            record:JSON.stringify({...(snow?{groups:p.groups}:{trees:p.trees}),cells:p.cells.map(({at,material})=>[...at,material])}),before:JSON.stringify(before)};
         }else exactWorld=world;
       }
       let ordinaryTheaterCave;
@@ -960,11 +1014,11 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
         const col=exactBearing(x,z);
         return !col||col.water||(foreign?selectedRoadReservedAt:selectedReservedAt)(x,col.topY,z)!==false;
       };
-      const replay=forest||useCave||retained?{...options,bearingColumnAt:exactBearing,isReserved:exactReserved,
+      const replay=naturalTrees||useCave||retained?{...options,bearingColumnAt:exactBearing,isReserved:exactReserved,
         approachReserved:(x,z)=>exactReserved(x,z,true),approachSurfaceAt:(x,z)=>exactReserved(x,z,true)?null:
           {topY:exactBearing(x,z).topY,bearing:true,kind:settlementBiomeAt(x,z,world.seed)}}:options;
       // Re-evaluate the exact selected threshold, footprint and outlet without remote trial trees.
-      if(forest||useCave||retained)assert(road.route.every(([a,b,c])=>!endpointConflict(exactWorld,site,[a,b,c],false,
+      if(naturalTrees||useCave||retained)assert(road.route.every(([a,b,c])=>!endpointConflict(exactWorld,site,[a,b,c],false,
           (x,y,z)=>settlementBiomeAt(x,z,world.seed)===site.biome?selectedReservedAt(x,y,z):selectedRoadReservedAt(x,y,z),roadBiomeAllowed)) &&
         verifyPavedVillageConnections(exactWorld,[road.route]).ok,'theater-exact-road-refused');
       if(retained){

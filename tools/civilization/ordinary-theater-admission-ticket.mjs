@@ -39,7 +39,17 @@ function plainTheaterAudience(blueprint){
 export function theaterAudience(blueprint){
  assert(blueprint.category==='theater'&&blueprint.features.includes('audience-area'));
  const matches=readOriginalTradeRouteTargets(blueprint).filter(t=>/^(?:spectators|spectator seats|north-audience|audience-center)$/.test(t.name));
- if(!matches.length){const exact=flatTheaterAudience(blueprint)??plainTheaterAudience(blueprint);if(exact)return exact;}
+ if(!matches.length){
+  const exact=flatTheaterAudience(blueprint)??plainTheaterAudience(blueprint);if(exact)return exact;
+  // Authenticated original authors may name a public spectator point after the
+  // setting, e.g. winter audience. Require one real public audience room and
+  // one explicitly audience-named target inside it; never guess a lobby point.
+  const rooms=(blueprint.rooms??[]).filter(r=>r.uses?.includes('audience-area')&&r.uses?.includes('public-circulation'));
+  if(rooms.length===1){const b=rooms[0].bounds;
+   const eligible=readOriginalTradeRouteTargets(blueprint).filter(t=>/^[a-z]+(?:[ -][a-z]+)*[ -]audience$/i.test(t.name)&&t.x>=b.x0&&t.x<=b.x1&&t.z>=b.z0&&t.z<=b.z1);
+   if(eligible.length===1)return eligible[0];
+  }
+ }
  assert.equal(matches.length,1,'Expected one source-authored spectator area');
  return matches[0];
 }

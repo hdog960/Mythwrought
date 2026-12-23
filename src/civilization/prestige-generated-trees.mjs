@@ -201,6 +201,12 @@ export function planGeneratedTreeClearance(world, { probes, reservedAt, maxTrees
 /** Read-only planning view: the world as if the generator had never grown the
  * planned trees. Those cells read as natural air in both the live and natural
  * readers; every other read, edit and owner passes through unchanged. */
+const issuedClearanceViews=new WeakMap();
+/** Only a view minted by this module over the exact raw owner may support a read-only road preview. */
+export function isGeneratedTreeClearanceViewOf(view,world) {
+ const row=issuedClearanceViews.get(view);
+ return row?.world===world&&row.base===(world.base??world)&&row.owners.every(([name,owner])=>world[name]===owner);
+}
 export function generatedTreeClearanceView(world, cells) {
   const cleared = typeof cells === 'function' ? null : new Set(cells.map(({ at }) => worldKey(...at)));
   if (cleared && !cleared.size) return world;
@@ -242,6 +248,7 @@ export function generatedTreeClearanceView(world, cells) {
     if (prop === 'manual14Layer' || prop === 'pack3Runtime' || prop === 'pack5Layer') return ownerView(Reflect.get(target, prop, target));
     return pass(target, prop);
   } });
+  issuedClearanceViews.set(view,{world,base:sourceBase,owners:['manual14Layer','pack3Runtime','pack5Layer'].map(name=>[name,world[name]])});
   return view;
 }
 
