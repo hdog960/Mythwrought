@@ -64,6 +64,7 @@ export class PopulationManager {
   #species;
   #seed;
   #isProtected;
+  #keepResidentActive;
   #spawnOnFirstVisit;
   #cursor = 0;
   #regions = new Map();
@@ -72,8 +73,8 @@ export class PopulationManager {
   #next = INTERVAL;
 
   constructor(engine, world, { seed = 179, species = implementedIds,
-    isProtected = () => false, spawnOnFirstVisit = false } = {}) {
-    if (typeof isProtected !== 'function' ||
+    isProtected = () => false, keepResidentActive=()=>false, spawnOnFirstVisit = false } = {}) {
+    if (typeof isProtected !== 'function' || typeof keepResidentActive !== 'function' ||
         typeof spawnOnFirstVisit !== 'boolean' ||
         !Number.isSafeInteger(seed) || !Array.isArray(species) ||
         !species.length || species.length > 40 || new Set(species).size !== species.length)
@@ -86,6 +87,7 @@ export class PopulationManager {
     // a bonding-only important identity (checkpoint validation rejects that).
     // The gameplay host supplies the original AnimalInteractions ownership.
     this.#isProtected = isProtected;
+    this.#keepResidentActive=keepResidentActive;
     this.#spawnOnFirstVisit = spawnOnFirstVisit;
     this.#species = species.map(id => {
       const entry = getSpecies(id);
@@ -100,7 +102,7 @@ export class PopulationManager {
       live.add(mob.id);
       const nearby = distanceTo(observer, mob.position) <= ACTIVE_RADIUS;
       const resident = this.#world.residentAt(mob.position);
-      if (nearby && resident) {
+      if (resident && (nearby || this.#keepResidentActive(mob)===true)) {
         this.#away.delete(mob.id);
         if (mob.state === 'dormant') this.#engine.transition(mob.id, 'idle');
         continue;

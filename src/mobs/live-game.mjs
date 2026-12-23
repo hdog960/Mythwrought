@@ -491,6 +491,9 @@ export function createLiveMobSession({
     // Protect it from six-second ecology GC without elevating a horse to a
     // bonded-only MobEngine.important checkpoint bit.
     // A native habitat slot also retains its own actor while it is dormant.
+    // A source-verified ordinary workday must not freeze at the wildlife activity radius.
+    // Physical residency, live route authority, engine capacity and collision remain mandatory.
+    keepResidentActive:mob=>{const c=citizenActors.get(mob.id);return c?.owner.ordinaryResidentClock===true&&!c.owner.watchHostiles&&c.owner.isCurrent()===true;},
     isProtected:mob=>mob.encounter===true||citizenActors.has(mob.id)||faunaActors.has(mob.id)||
       creativeSpawnIds.has(mob.id)||animals.isTamed(mob.id,{id:OWNER})
   });
