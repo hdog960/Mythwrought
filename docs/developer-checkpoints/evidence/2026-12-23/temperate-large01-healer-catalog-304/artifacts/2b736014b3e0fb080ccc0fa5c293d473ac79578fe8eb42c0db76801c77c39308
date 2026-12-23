@@ -1,0 +1,173 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 27193,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:27193:-6:5",
+    "classification": "town",
+    "biome": "temperate",
+    "center": [
+      -4225,
+      9,
+      4244
+    ],
+    "radius": 30,
+    "minY": 5,
+    "maxY": 10,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      1
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 64,
+  "townInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:healers-house:temperate:large:01",
+      "sourceVersion": "51eefc2231c9d1ef6a66c05765ebe2b329b017334ef915f28c6db87e3abad768",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 4,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          -4261,
+          10,
+          4215
+        ],
+        "turns": 0,
+        "foundations": 730,
+        "stageSha256": "d06022f937fed0a0c732ebabd07c6fab951b4d7b02652fedb260a6833d95969c",
+        "mountedEntrances": [
+          {
+            "at": [
+              -4248,
+              12,
+              4216
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "treatment",
+              "entranceToRoom": 13,
+              "forward": 13,
+              "reverse": 13
+            },
+            {
+              "kind": "recovery",
+              "entranceToRoom": 14,
+              "forward": 14,
+              "reverse": 14
+            },
+            {
+              "kind": "waiting",
+              "entranceToRoom": 5,
+              "forward": 5,
+              "reverse": 5
+            },
+            {
+              "kind": "outpatient-services",
+              "entranceToRoom": 28,
+              "forward": 28,
+              "reverse": 28
+            },
+            {
+              "kind": "private-rest-ward",
+              "entranceToRoom": 26,
+              "forward": 26,
+              "reverse": 26
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                -4258,
+                13,
+                4216
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -4256,
+                13,
+                4216
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -4240,
+                13,
+                4216
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -4238,
+                13,
+                4216
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -4260,
+                13,
+                4221
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -4236,
+                13,
+                4221
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -4249,
+                12,
+                4217
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                -4247,
+                12,
+                4217
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "pavedStageSha256": "6a3794d1647cecd47ac16885fa177ac9681c8f155a36db0bc7666cab709024e9"
+      }
+    }
+  ],
+  "worldMilliseconds": 5824,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 12420
+}
