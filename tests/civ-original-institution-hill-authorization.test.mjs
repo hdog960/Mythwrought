@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {originalInstitutionPlacement} from '../src/civilization/original-institution.mjs';
-import {planInstitutionHillCuts,authorizeOrdinaryInstitutionHill,prepareOrdinaryInstitutionHill,rederiveOrdinaryInstitutionHill} from '../src/civilization/ordinary-theater-hill.mjs';
+import {planInstitutionHillCuts,authorizeOrdinaryInstitutionHill,prepareOrdinaryInstitutionHill,rederiveOrdinaryInstitutionHill,ordinaryInstitutionHillProbeCeiling,readOrdinaryInstitutionHillTreeProbe} from '../src/civilization/ordinary-theater-hill.mjs';
 
 test('ordinary institution hill authorizes exact source and authored contract only; owned terrain and forged receipts cannot enter',async()=>{
  const blueprint={schema:'mythwrought.building-pool.roadmap-4b.v1',id:'r4:library:enchanted-forest:medium:01',
@@ -45,4 +45,38 @@ test('an unrelated reserved intermediate cannot borrow the natural road start ex
  const legal=(reserved)=>(x,y,z)=>String([x,y+1,z])!==String(reserved);
  assert.equal(clear(route,legal(route[0])),true);
  assert.equal(clear(route,legal(route[2])),false);
+});test('Temperate institution brush accepts only exact sources, not towns or foreign biomes',async()=>{
+ const blueprint={schema:'mythwrought.building-pool.roadmap-4b.v1',id:'r4:schoolhouse:temperate:medium:01',
+   type:'schoolhouse',biome:'temperate',bounds:[3,4,3],dependencies:[],
+   openings:[{kind:'entrance',facing:'north',at:[1,1,0]}],navigation:[{mode:'walk',at:[1,1,0]}],
+   cells:[{role:'foundation',at:[1,0,0],asset:'live:wood'}]};
+ const sourceVersion=createHash('sha256').update(JSON.stringify(blueprint)).digest('hex');
+ const {placement:contract}=originalInstitutionPlacement(blueprint,sourceVersion);
+ const site={id:'civ:surface-v1:1:0:0',classification:'village',biome:'temperate'};
+ assert.ok(await authorizeOrdinaryInstitutionHill(site,blueprint,contract));
+ assert.equal(await authorizeOrdinaryInstitutionHill(site,{...blueprint,rooms:[]},contract),null);
+ assert.equal(await authorizeOrdinaryInstitutionHill({...site,biome:'snow'},blueprint,contract),null);
+ assert.equal(await authorizeOrdinaryInstitutionHill({...site,classification:'town'},blueprint,contract),null);
+ assert.equal(await authorizeOrdinaryInstitutionHill(site,blueprint,{...contract,maxFoundationDepth:10}),null);
+ const world={seed:1,base:{generationProfile:{generator:'mythwrought-world-ascension-v120'},edits:new Map([['1,1,1',1]])}};
+ const r=await prepareOrdinaryInstitutionHill(world,{scope:{site:site.id,seed:1,generator:'mythwrought-world-ascension-v120'},before:'{}',site,blueprint,contract,pose:{origin:[0,2,0],turns:0},probes:[],reservedAt:()=>false,current:()=>true});
+ assert.match(r.reason,/unverified-pristine/);
+});
+
+test('ordinary road lane ignores untouched above-body canopy, but detects lower tree obstruction',()=>{
+ const pose={origin:[-4325,6,-1976],turns:0},contract={dimensions:[43,15,40],entrances:[{at:[20,2,1],facing:'north'}],orientations:[0]};
+ const [x,z]=[-4305,-1981],high=[x,17,z].join(','),low=[x,9,z].join(','),ground=[x,5,z].join(',');
+ const cells=new Map([[high,7],[ground,1]]);const world={get:(...a)=>cells.get(a.join(','))??0};
+ assert(ordinaryInstitutionHillProbeCeiling(contract,pose,x,z)<17);
+ assert.equal(readOrdinaryInstitutionHillTreeProbe(world,'temperate',contract,pose,x,z),null);
+ assert.equal(cells.get(high),7);
+ cells.set(low,4);
+ assert.deepEqual(readOrdinaryInstitutionHillTreeProbe(world,'temperate',contract,pose,x,z),[x,9,z]);
+ for(const protectedMaterial of [76,30]){
+  cells.set(low,protectedMaterial);
+  assert.equal(readOrdinaryInstitutionHillTreeProbe(world,'temperate',contract,pose,x,z),null);
+  assert.equal(cells.get(low),protectedMaterial);
+ }
+ assert.equal(ordinaryInstitutionHillProbeCeiling(contract,pose,x,-1976),20);
+ assert.equal(ordinaryInstitutionHillProbeCeiling(contract,pose,0,0),null);
 });

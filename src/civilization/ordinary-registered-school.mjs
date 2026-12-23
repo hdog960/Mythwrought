@@ -16,12 +16,14 @@ import { readVillageCohortPlacements, villagePlacementReceiptReference, villageP
 import { VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
 
 const versions = new Map([
+  ["r4:schoolhouse:temperate:medium:01","0d6a41f713622607cf6c177324349370d3f6919de838143745b98503b2dc6feb"],
   ["r4:schoolhouse:snow:small:01","87d28bc2cbbd762b898d50d534403f0bb21408d377389a1b223d82f8fa4faddf"],
   ["r4:schoolhouse:temperate:small:01","5f4ada121937a61ef813dc0aaf0d5c2a4db168d7f30023e079e8906c35f42766"],
   ['r4:schoolhouse:desert:small:01', 'e39f70b11eb10f5e28e68b64258338fd967d324013ad90f8e18f76cc926052a2'],
   ['r4:schoolhouse:desert:small:02', 'c3fda9217a84b479ecb9d289e970fb077f59393ae3692cbd4a617c21cd0f6b8e'],
 ]);
 const authored = new Map([
+  ["r4:schoolhouse:temperate:medium:01",{"digest":"7dffc1115c56055b0794ba2d05e4c47c836ef8228cd7ee8629aaebf516e53751","course":[[20.5,2,6.5],[20.5,2,7.5],[20.5,2,8.5],[20.5,2,9.5],[20.5,2,10.5],[20.5,2,11.5],[20.5,2,12.5],[20.5,2,13.5],[20.5,2,14.5],[20.5,2,15.5],[19.5,2,15.5],[18.5,2,15.5],[17.5,2,15.5],[16.5,2,15.5],[15.5,2,15.5],[14.5,2,15.5],[13.5,2,15.5],[12.5,2,15.5],[11.5,2,15.5],[10.5,2,15.5],[9.5,2,15.5]],"doorway":null}],
   ["r4:schoolhouse:snow:small:01",{"digest":"e8918b964d25e764ef1cd6d72eaaaec364e8c3bbb612a6520d5b171f7885bfb8","course":[[17.5,2,6.5],[17.5,2,7.5],[17.5,2,8.5],[17.5,2,9.5],[17.5,2,10.5],[17.5,2,11.5],[17.5,2,12.5],[17.5,2,13.5],[16.5,2,13.5],[15.5,2,13.5],[14.5,2,13.5],[13.5,2,13.5],[12.5,2,13.5],[11.5,2,13.5],[10.5,2,13.5],[9.5,2,13.5],[8.5,2,13.5]],"doorway":null}],
   ["r4:schoolhouse:temperate:small:01",{"digest":"64d79c5bd38527bfc29c94056eba37d5eb34cd9a0dcd58faa1fe6c03b402544e","course":[[19.5,2,7.5],[19.5,2,8.5],[19.5,2,9.5],[19.5,2,10.5],[19.5,2,11.5],[19.5,2,12.5],[19.5,2,13.5],[19.5,2,14.5],[18.5,2,14.5],[17.5,2,14.5],[16.5,2,14.5],[15.5,2,14.5],[14.5,2,14.5],[13.5,2,14.5],[12.5,2,14.5],[11.5,2,14.5],[10.5,2,14.5],[9.5,2,14.5]],"doorway":null}],
   [
@@ -252,6 +254,7 @@ const authored = new Map([
   ]
 ]);
 const nativeContracts = new Map([
+  ["r4:schoolhouse:temperate:medium:01","49140e5d4fc4284221554aef15755008244cce25794e14fc5c993559d03f8c42"],
   ["r4:schoolhouse:snow:small:01","9a85b65e88a2a223a7bc0911fc78be351fd0eca7550a60fdbc8503ff59854233"],
   ["r4:schoolhouse:temperate:small:01","9912c18e3b7c14fb2e59ec092459c739dfd867adb99a9759149be746ea47552f"],
   ['r4:schoolhouse:desert:small:01','2126edd700d8314b9322f2475ba86a46e24fd3a032b6789c7811d4f63c9ff0dd'],

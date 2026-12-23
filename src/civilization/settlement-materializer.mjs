@@ -1,7 +1,7 @@
 import {prepareReviewedGeneralStore,generalStoreSources} from './original-general-store.mjs';
 import {planSnowTreeClearance} from './prestige-snow-bearing.mjs';
 import {prepareAuthoredStageStairs, requiresAuthoredStageStairs} from './authored-stage-stair-receiving.mjs';
-import {rederiveOrdinaryInstitutionHill,rederiveOrdinaryTheaterHill} from './ordinary-theater-hill.mjs';
+import {rederiveOrdinaryInstitutionHill,rederiveOrdinaryTheaterHill,supportsOrdinaryInstitutionHillBiome} from './ordinary-theater-hill.mjs';
 import { generatedTreeClearanceView, planGeneratedTreeClearance } from './prestige-generated-trees.mjs';
 import { rederivePrestigeBearingGaps } from './prestige-bearing-gap.mjs';
 import { frostwardExactCityHillDimensions } from './frostward-temple.mjs';
@@ -592,7 +592,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     throw new SettlementLayoutRefusal('Grove removal requires its single detached site');
   if(ordinaryInstitutionHill&&(ordinaryTheaterHill||ordinaryTheaterCave||hillside||trees||snowCityBearing||priorSave||
     positioned.length!==1||!institutionHillBlueprint||site.classification!=='village'||
-    !['enchanted-forest','mountain'].includes(site.biome)))
+    !supportsOrdinaryInstitutionHillBiome(site.biome)))
     throw new SettlementLayoutRefusal('Unrelated ordinary institution hill');
   const includePack3 = mixedOwners || Boolean((hillside || trees || snowCityBearing || ordinaryTheaterCave || ordinaryTheaterHill || ordinaryInstitutionHill) && world.pack3Runtime) || positioned.some(place => place.blueprint?.voxels.some(cell => cell.material.startsWith('pack3:'))) ||
     Boolean(priorSave && Object.hasOwn(priorSave, 'pack3'));

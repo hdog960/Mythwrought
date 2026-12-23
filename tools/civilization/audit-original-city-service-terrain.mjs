@@ -1,10 +1,10 @@
+import {inspectRegisteredSchool} from '../../src/civilization/ordinary-registered-school.mjs';
 import {generalStoreSources,prepareReviewedGeneralStore} from '../../src/civilization/original-general-store.mjs';
 import {reviewedGeneralStoreStreet} from '../../src/civilization/ordinary-reviewed-general-store.mjs';
 import {institutionRoadIntermediatesClear} from './rank-local-road-outlets.mjs';
-import {prepareOrdinaryInstitutionHill,ordinaryTheaterHillDoorLanes} from '../../src/civilization/ordinary-theater-hill.mjs';
+import {prepareOrdinaryInstitutionHill,ordinaryTheaterHillDoorLanes,supportsOrdinaryInstitutionHillBiome,readOrdinaryInstitutionHillTreeProbe} from '../../src/civilization/ordinary-theater-hill.mjs';
 import {readVillagePlacementSave,draftVillagePlacementStorage} from '../../src/civilization/placement-save-repair.mjs';
 import {settlementCellProtected} from '../../src/civilization/site-discovery.mjs';
-import {isPrestigeHillTreeContact} from '../../src/civilization/prestige-generated-trees.mjs';
 import {WORLD_MAX_Y} from '../../src/depth.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -52,7 +52,7 @@ import { createM7MobCollisionReader } from '../../src/mobs/ecosystem-world-geome
 import { createWorldQuery } from '../../src/mobs/world-query.mjs';
 import { ELDERWOOD_WORKERS } from '../../src/world-ascension/aetherwilds-workplace-actors.mjs';
 import { collides } from '../../src/voxel.mjs';
-import { physicalCellY } from '../../src/world-height.mjs';
+import { physicalCellY,runtimeSectionForY } from '../../src/world-height.mjs';
 import { prepareOriginalInstitution, verifyOriginalInstitution } from './original-institution-placement.mjs';
 import { captureCityAuditEntranceCourse } from './capture-city-audit-entrance-course.mjs';
 import { originalModulePlacement, verifyOriginalModuleNavigation } from './original-module-placement.mjs';
@@ -687,7 +687,7 @@ for (const canonicalId of ids) {
   const mountedRefusals = [];
   const institutionHillRefusals = [], hillProofs = new WeakMap();
   if (!promising.length && villageInstitutionProbe && institution && !fixedPose && !retainedWorld &&
-      generator === 'mythwrought-world-ascension-v120' && ['enchanted-forest','mountain'].includes(site.biome)) {
+      generator === 'mythwrought-world-ascension-v120' && supportsOrdinaryInstitutionHillBiome(site.biome)) {
     if(!world.pack3Runtime)mountSettlementConstruction(world,storage,{allowCompactPack1:true,includePack3:true});
     const image=readVillagePlacementSave(storage,seed,{allowCompactPack1:true,includePack3:true});
     const serialized=JSON.stringify(image), beforeSha256=createHash('sha256').update(serialized).digest('hex');
@@ -710,12 +710,8 @@ for (const canonicalId of ids) {
           if(performance.now()>=deadline)break;
           const [a,c]=key.split(',').map(Number);
           if(outsideSearch(a,c))continue;
-          for(let y=WORLD_MAX_Y;y>=0;y--){
-            const id=world.get(a,y,c);
-            if(id===0)continue;
-            if(isPrestigeHillTreeContact(world,site.biome,a,y,c))probes.push([a,y,c]);
-            break;
-          }
+          const probe=readOrdinaryInstitutionHillTreeProbe(world,site.biome,contract,pose,a,c);
+          if(probe)probes.push(probe);
         }
         const proof=await prepareOrdinaryInstitutionHill(world,{scope,before:serialized,beforeSha256,site,pose,contract,blueprint,probes,reservedAt,current});
         if(!proof.ok){institutionHillRefusals.push({pose,reason:proof.reason,at:proof.at});continue;}
@@ -888,6 +884,19 @@ for (const canonicalId of ids) {
           assert.ok(verifyPavedVillageConnections(reopened.world,[course]).ok,'Cold institution whole road is not bidirectional');
           verifyOriginalInstitution(reopened.world,blueprint,institution,plan,hearthsDoorCrossing);
           assert.ok(hill.current(),'Institution hill deadline or source changed');
+        }
+        if(villageInstitutionProbe&&canonicalId==='r4:schoolhouse:temperate:medium:01'){
+          assert.equal(sourceVersion,'0d6a41f713622607cf6c177324349370d3f6919de838143745b98503b2dc6feb');
+          assert(scopedRoad.ok&&consecutiveVillageRoadStages(stage.record,scopedRoad.record,stage.scope),'Cloverbridge teacher requires exact cold public road bank');
+          const paved=openVillagePlacementStage(scopedRoad.record,stage.scope).stage,bank=draftVillagePlacementStorage(seed,paved.staged),reopened=openM2World(bank,planM2WorldChoice(seedText));
+          assert.equal(reopened.source,'primary');mountSettlementConstruction(reopened.world,bank,{allowCompactPack1:true,includePack3:true,expandedManual14Store});
+          assert(hasWalkableSettlementEntrance(reopened.world,candidate),'Cold Cloverbridge public approach refused');
+          const plot={canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns},work=inspectRegisteredSchool(reopened.world,blueprint,plot);
+          assert(work?.hasOriginalFittings(reopened.world),'Exact mounted teacher classroom/fixtures/collision route refused');
+          const query=createWorldQuery(createM7MobCollisionReader(reopened.world),{resident:()=>true,sectionAt:runtimeSectionForY}),{species}=ELDERWOOD_WORKERS.find(row=>row.id==='aw:root-archivist');
+          const outbound=walkResidentRoute(query,work.route,seed,species),returning=walkResidentRoute(query,work.route.toReversed(),seed,species);
+          assert(outbound.ok&&returning.ok,JSON.stringify({reason:'Cloverbridge-stock-teacher-course',outbound,returning}));
+          placementEvidence.registeredTeacher={visit:work.visit,route:work.route,outbound,returning,exactOriginalFixtures:true};
         }
         if(general){
           assert(scopedRoad.ok&&consecutiveVillageRoadStages(stage.record,scopedRoad.record,stage.scope),'Merchant road did not stage');
