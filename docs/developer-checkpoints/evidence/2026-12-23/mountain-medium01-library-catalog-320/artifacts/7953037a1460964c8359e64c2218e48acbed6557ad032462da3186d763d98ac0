@@ -1,0 +1,180 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:-2:0",
+    "classification": "village",
+    "biome": "mountain",
+    "center": [
+      -1272,
+      8,
+      504
+    ],
+    "radius": 16,
+    "minY": 6,
+    "maxY": 8,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      1,
+      3,
+      401
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 64,
+  "terrainCenter": [
+    -1285,
+    495
+  ],
+  "villageInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:library:mountain:medium:01",
+      "sourceVersion": "b5719e006840608ba0ca4e79c8049e9fdaa8af80247eb1a829ba035e31db0c52",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 15,
+      "attempts": 5,
+      "indexedRefusals": 1,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3,
+        "plot-surface": 1
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          -1302,
+          9,
+          481
+        ],
+        "turns": 0,
+        "foundations": 515,
+        "stageSha256": "f036ee82568ef1d48e97e2251039bfab1f521508efceb982da854b25f4fff2a2",
+        "mountedEntrances": [
+          {
+            "at": [
+              -1287,
+              11,
+              482
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "collections",
+              "entranceToRoom": 14,
+              "forward": 14,
+              "reverse": 14
+            },
+            {
+              "kind": "reading-room",
+              "entranceToRoom": 14,
+              "forward": 14,
+              "reverse": 14
+            },
+            {
+              "kind": "catalogue",
+              "entranceToRoom": 5,
+              "forward": 5,
+              "reverse": 5
+            },
+            {
+              "kind": "sealed-book-vault",
+              "entranceToRoom": 35,
+              "forward": 35,
+              "reverse": 35
+            },
+            {
+              "kind": "ridge-observatory-reading",
+              "entranceToRoom": 31,
+              "forward": 31,
+              "reverse": 31
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                -1299,
+                12,
+                482
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1297,
+                12,
+                482
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1278,
+                12,
+                482
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1276,
+                12,
+                482
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1301,
+                12,
+                487
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1274,
+                12,
+                487
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1288,
+                11,
+                483
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                -1286,
+                11,
+                483
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "pavedStageSha256": "d07e722f49fcfa03853c9acea7df26f0a7ac84916052158bff2a3062032038d7"
+      }
+    }
+  ],
+  "worldMilliseconds": 8735,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 19512
+}

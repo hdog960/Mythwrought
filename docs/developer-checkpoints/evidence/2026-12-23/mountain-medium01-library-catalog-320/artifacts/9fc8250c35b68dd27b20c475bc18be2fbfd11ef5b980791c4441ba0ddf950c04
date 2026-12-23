@@ -1,0 +1,184 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 167826651,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:167826651:0:-1",
+    "classification": "village",
+    "biome": "mountain",
+    "center": [
+      384,
+      17,
+      -264
+    ],
+    "radius": 16,
+    "minY": 11,
+    "maxY": 17,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      401,
+      402,
+      502,
+      504,
+      505,
+      506
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 64,
+  "terrainCenter": [
+    383,
+    -264
+  ],
+  "villageInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:library:mountain:medium:01",
+      "sourceVersion": "b5719e006840608ba0ca4e79c8049e9fdaa8af80247eb1a829ba035e31db0c52",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 70,
+      "indexedRefusals": 66,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "surface-rise": 31,
+        "foundation-depth": 35,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          368,
+          18,
+          -283
+        ],
+        "turns": 0,
+        "foundations": 628,
+        "stageSha256": "fa96659ce73b65afbdc5a986fa15c91f55bf75f1d59899246011da49ae1617f2",
+        "mountedEntrances": [
+          {
+            "at": [
+              383,
+              20,
+              -282
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "collections",
+              "entranceToRoom": 14,
+              "forward": 14,
+              "reverse": 14
+            },
+            {
+              "kind": "reading-room",
+              "entranceToRoom": 14,
+              "forward": 14,
+              "reverse": 14
+            },
+            {
+              "kind": "catalogue",
+              "entranceToRoom": 5,
+              "forward": 5,
+              "reverse": 5
+            },
+            {
+              "kind": "sealed-book-vault",
+              "entranceToRoom": 35,
+              "forward": 35,
+              "reverse": 35
+            },
+            {
+              "kind": "ridge-observatory-reading",
+              "entranceToRoom": 31,
+              "forward": 31,
+              "reverse": 31
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                371,
+                21,
+                -282
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                373,
+                21,
+                -282
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                392,
+                21,
+                -282
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                394,
+                21,
+                -282
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                369,
+                21,
+                -277
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                396,
+                21,
+                -277
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                382,
+                20,
+                -281
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                384,
+                20,
+                -281
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "pavedStageSha256": "e8c629b9666ca6a816b9e1c393cdf6abe19584ff2380ae3fb7aa0e3efb04a6ef"
+      }
+    }
+  ],
+  "worldMilliseconds": 13249,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 22233
+}
