@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { pack4BuilderAsset } from '../../src/block-packs/pack-4/builder-handoff.mjs';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
-import { prepareHearthDoorFixtureInput } from '../../src/civilization/reviewed-hearth-overlay.mjs';
+import { prepareHearthDoorFixtureInput, approvedStableDividerLayout } from '../../src/civilization/reviewed-hearth-overlay.mjs';
 import { PACK5_FIRED_BRICK } from '../../src/pack5-integration/construction-layer.mjs';
 
 const facings = ['north', 'east', 'south', 'west'];
@@ -65,7 +65,7 @@ function authoredLampMount(cell, occupied, blueprint, entrance, allowOriginalPla
   return candidates[0] ?? null;
 }
 
-export function nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, auditM1PhysicalSources, mount, pairedDoors }) {
+export function nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, auditM1PhysicalSources, mount, pairedDoors, reviewedDividerLayout }) {
   const entrance = blueprint.portals.find(portal => portal.from === 'outside');
   let authored = { original: blueprint, staticPlacements: blueprint.placements, doors: [] };
   const overrides = [];
@@ -101,7 +101,11 @@ export function nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, audi
   }]));
   const fixtureVariants = new Map([...glazing, ...originalStableTroughs(blueprint)]);
   const occupied = new Map(authored.staticPlacements.map(cell => [cell.at.join(','), cell]));
-  const sourceAudit = auditM1PhysicalSources(fixtureVariants.size ? { ...blueprint, placements: blueprint.placements.map(cell =>
+  // Exact reviewed partitions are independently revalidated by stock replay; the pinned old builder
+  // cannot express the new single rail. Every other cell still runs its original physical audit.
+  if(reviewedDividerLayout)assert.deepEqual(reviewedDividerLayout,approvedStableDividerLayout(blueprint.id,createHash('sha256').update(JSON.stringify(blueprint)).digest('hex')),'Unapproved reviewed divider layout');
+  const dividerKeys=new Set(reviewedDividerLayout?[...reviewedDividerLayout.pairs.flat(),...reviewedDividerLayout.singles].map(p=>p.join(',')):[]);
+  const sourceAudit = auditM1PhysicalSources(fixtureVariants.size||dividerKeys.size ? { ...blueprint, placements: blueprint.placements.filter(cell=>!dividerKeys.has(cell.at.join(','))).map(cell =>
     fixtureVariants.has(cell.at.join(',')) ? { ...cell, ...fixtureVariants.get(cell.at.join(',')) } : cell) } : blueprint);
   assert.equal(sourceAudit.errors.length, 0,
     sourceAudit.errors.map(({ asset, at, reason }) => `${asset} at ${at.join(',')} ${reason}`).join('; '));
@@ -115,7 +119,7 @@ export function nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, audi
     assert.deepEqual(fixture.supportOffsets.map(offset => mount.at.map((n, i) => n + offset[i])), [mount.wallAt]);
   }
   const staticPlacements = authored.staticPlacements.map((cell, index) => {
-    if (mountedForPortal.has(index)) return cell;
+    if (mountedForPortal.has(index)||dividerKeys.has(cell.at.join(','))) return cell;
     const fixture = fixtureVariants.get(cell.at.join(','));
     if (fixture) {
       assert.ok(cell.asset === 'pack4:031' || cell.asset === 'pack5:096');

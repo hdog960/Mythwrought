@@ -95,9 +95,9 @@ export async function openPendingPrestigeSources(builder,production) {
     const ordinaryClasses=eligibleClasses.filter(classification=>production.acceptsSite({biome,classification}));
     // The approved original stall-divider receipt pairs these authored cells. Reopen
     // that receipt instead of asking the generic single-cell resolver to guess.
-    if(canonicalId==='r1:stable:enchanted-forest:medium:002'){
+    if(canonicalId==='r1:stable:enchanted-forest:medium:002'||canonicalId==='r1:stable:desert:medium:002'){
       const {openPendingStable}=await import('./prepare-initial-stable.mjs');
-      const contractSha256='a29c12bad982df23cb1c76450095b6f6cf477a742d4b09df6279ed1f5a8fa5ed';
+      const contractSha256=canonicalId==='r1:stable:desert:medium:002'?'95eb1a98bbe1faca5a820a98574c33f09f42850e496a9d8c6645af1ca1e2ad34':'a29c12bad982df23cb1c76450095b6f6cf477a742d4b09df6279ed1f5a8fa5ed';
       const reviewed=await openPendingStable(builder,{...subject,placementContractSha256:contractSha256});
       const placement=reviewed.catalog.get(canonicalId).placement;
       const mounted=reviewed.mount(blueprint);

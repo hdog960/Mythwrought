@@ -14,6 +14,7 @@ import {draftVillagePlacementStorage,readVillagePlacementSave} from '../../src/c
 import {consecutiveVillageRoadStages,openVillagePlacementStage} from '../../src/civilization/placement-stage.mjs';
 import {buildReviewedHearthOverlay} from '../../src/civilization/reviewed-hearth-overlay.mjs';
 import {housePositions} from '../../src/civilization/hearth-materializer.mjs';
+import {inspectPrimarySettlementSite,matchesPrimarySettlementBiome,settlementClassAtRegion} from '../../src/civilization/site-discovery.mjs';
 import {mountSettlementConstruction} from '../../src/civilization/settlement-materializer.mjs';
 import {openM2World,planM2WorldChoice} from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import {verifyOriginalStableShelter} from './original-stable-shelter.mjs';
@@ -34,6 +35,10 @@ export const reviewedStables=Object.freeze({'r1:stable:enchanted-forest:medium:0
 
 /** The exact frozen original with its reviewed fixtures, its stock contract and the pens that the game already registers. */
 export async function openPendingStable(builder,{canonicalId,sourceVersion,placementContractSha256}){
+  if(canonicalId==='r1:stable:desert:medium:002'){
+    const {openSandwayStable}=await import('./pending-sandway-stable-source.mjs');
+    return openSandwayStable(builder,{canonicalId,sourceVersion,placementContractSha256});
+  }
   if(canonicalId==='r1:stable:desert:medium:001'){
     const {openOchreshadePairedStable}=await import('./pending-ochreshade-stable-source.mjs');
     return openOchreshadePairedStable(builder,{canonicalId,sourceVersion,placementContractSha256});
@@ -83,13 +88,13 @@ export function verifiedStablePenColumns({overlay,plot,certified,expected}){
  return true;
 }
 /** The whole shelter on the real staged ground: every registered floor and roof cell, and a cow's walk into each pen and back. */
-export async function inspectStagedStable({blueprint,policy,mount},{paving,scope},onCheck=()=>{}){
+export async function inspectStagedStable({blueprint,policy,mount,explicitPolicy:sourcePolicy},{paving,scope},onCheck=()=>{}){
   onCheck('verify-stable-plot-identity');
   const {stage:{plots}}=openVillagePlacementStage(paving,scope),[plot]=plots;
   assert(plots.length===1&&plot.canonicalId===policy.canonicalId&&plot.sourceVersion===policy.sourceVersion&&plot.turns===policy.turns);
   onCheck('verify-stable-saved-world');
   return inspectSavedVillageStage(paving,world=>{
-    const explicitPolicy=policy.canonicalId==='r1:stable:desert:small:004'&&policy.sourceVersion==='0cbaafe910ea32b4c6bda36abae6166f21fdfb1cf45a2d1d7a61cdaecdb1f1e1'||policy.canonicalId==='r1:stable:desert:medium:001'&&policy.sourceVersion==='586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d';
+    const explicitPolicy=sourcePolicy===true||policy.canonicalId==='r1:stable:desert:small:004'&&policy.sourceVersion==='0cbaafe910ea32b4c6bda36abae6166f21fdfb1cf45a2d1d7a61cdaecdb1f1e1'||policy.canonicalId==='r1:stable:desert:medium:001'&&policy.sourceVersion==='586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d';
     onCheck('verify-stable-stock-shelter-owner');
     const stockShelter=explicitPolicy?openStandaloneStableShelter(world,plot,()=>true,policy):inspectRegionalStableShelter(world,plots);
     assert(stockShelter,'The stock shelter owner does not find every floor and roof cell');
@@ -140,25 +145,46 @@ async function run(){
   phase('verify-input-and-catalog');
   const bytes=await readFile(file);
   assert.equal(sha(bytes),pin);
-  const {seed,before,beforeSha256,site,siteSha256,source,bounds}=JSON.parse(bytes);
-  assert.deepEqual([hash(before),hash(site)],[beforeSha256,siteSha256]);
+  const request=JSON.parse(bytes);
+  const {seed,before,beforeSha256,source,bounds}=request;
+  let {site,siteSha256}=request;
+  const prospect=request.schema==='mythwrought.sandway-stock-prospect.v1';
+  assert.equal(hash(before),beforeSha256);
+  if(prospect){
+    assert.equal(source.canonicalId,'r1:stable:desert:medium:002');assert.equal(site,undefined);assert.equal(siteSha256,undefined);
+    assert.equal(request.baseline,'ca9ad7d00081864eb95ed57f7f8fbb1e95a3dc75');
+    assert.equal(sha(await readFile(new URL('assets/civilization/ordinary-desert-production/production-approvals.json.gz',root))),request.approvalPin);
+    assert(request.region.length===2&&request.region.every(Number.isSafeInteger));
+    assert.equal(request.siteId,'civ:surface-v1:'+ [seed,...request.region].join(':'));
+    assert.equal(settlementClassAtRegion(seed,...request.region),'village');
+    assert(matchesPrimarySettlementBiome(seed,...request.region,'desert'));
+  }else assert.equal(hash(site),siteSha256);
   assert.deepEqual(Object.keys(before).sort(),['base','manual14','pack2','pack3','pack5','profile']);
   const assets=new URL('assets/civilization/',root);
   const stock=await openOrdinaryDesertProduction({assets:new URL('http://localhost/'),
     fetcher:async path=>new Response(await readFile(new URL(new URL(path).pathname.slice(1),assets)))});
   const base=stock.catalog.get(source.canonicalId);
-  assert(site.classification==='village'&&stock.acceptsSite(site)&&stock.allowsNewAlphaBuilding(source));
+  assert(stock.allowsNewAlphaBuilding(source));
   assert(base&&!base.sourceVersion&&!base.settlements.length,'Already offered');
   phase('verify-frozen-source');
   const stable=await openPendingStable(builder,source);
+  if(prospect) assert.equal(stable.sourceBindingSha256,request.sourceBindingSha256);
   phase('open-and-mount-world');
   const storage=draftVillagePlacementStorage(seed,before),{world,source:bank}=openM2World(storage,planM2WorldChoice(String(seed)));
   assert(bank==='primary'&&world.seed===seed);
+  if(prospect){
+    phase('inspect-stock-primary-desert-village');
+    const actual=inspectPrimarySettlementSite(world,...request.region);
+    if(!actual.site){await mkdir(output);const refused={ok:false,state:'stock-primary-desert-village-refused',refusal:actual.refusal,siteId:request.siteId,inputSha256:pin,authority:'detached-only',admitted:false};await writeFile(join(output,'summary.json'),JSON.stringify(refused,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify(refused));process.exitCode=1;return;}
+    site=actual.site;assert.equal(site.id,request.siteId);assert.equal(site.biome,'desert');siteSha256=hash(site);
+  }
+  assert(site.classification==='village'&&stock.acceptsSite(site));
   mountSettlementConstruction(world,storage,{includePack3:true,allowCompactPack1:true});
   const {pair,...summary}=await planInitialPrestigeFrontage({world,storage,site,siteSha256,source,catalog:stable.catalog,beforeSha256,bounds,
     stageVillageHill:true,onPhase:phase,lotBudget:createPrestigeLotBudget(()=>performance.now(),start+budget),buildHearthsDoorSuccessor:stable.mount});
   phase('verify-and-seal-detached-result');
   await sealStableNativeResult({pair,summary,output,before,verifyBefore:()=>readVillagePlacementSave(storage,seed,{includePack3:true}),inspect:(p,onCheck)=>inspectStagedStable(stable,p,onCheck),phase});
+  if(prospect) await writeFile(join(output,'stock-descriptor.json'),JSON.stringify({site,siteSha256,inputSha256:pin})+'\n',{flag:'wx'});
   Object.assign(summary,{inputSha256:pin,beforeSha256,siteSha256,source,...(stable.sourceBindingSha256?{sourceBindingSha256:stable.sourceBindingSha256}:{dividerReceiptSha256:reviewedStables[source.canonicalId].sha256}),
     fixtureSha256:hash(stable.fixture),milliseconds:Math.round(performance.now()-start),authority:'detached-only',admitted:false});
   await writeFile(join(output,'summary.json'),JSON.stringify(summary,null,2)+'\n',{flag:'wx'});

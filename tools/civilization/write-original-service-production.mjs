@@ -34,6 +34,7 @@ const approvedReviewedGeneralStoreRows=new WeakSet();
 const approvedResidenceRows=new WeakMap();
 const rootlanternId='r1:stable:enchanted-forest:medium:002';
 const verifiedStableRows=new WeakMap();
+const sandwayId='r1:stable:desert:medium:002';
 const ochreshadeId='r1:stable:desert:medium:001',approvedOchreshadeRows=new WeakSet();
 const duneshadeFourBayId='r1:stable:desert:small:004',approvedDuneshadeFourBayRows=new WeakSet();
 const brambleclaspId='r1:stable:enchanted-forest:medium:005',approvedBrambleclaspRows=new WeakSet();
@@ -133,6 +134,7 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
   for(const entry of entries)if(entry.canonicalId===brambleclaspId&&!candidateOnly)assert(approvedBrambleclaspRows.has(entry),'Brambleclasp requires exact typed two-site animal evidence');
   for(const entry of entries)if(entry.canonicalId===duneshadeFourBayId&&!candidateOnly)assert(approvedDuneshadeFourBayRows.has(entry),'Duneshade requires exact typed two-site animal evidence');
   for(const entry of entries)if(entry.canonicalId===ochreshadeId&&!candidateOnly)assert(approvedOchreshadeRows.has(entry),'Ochreshade requires exact typed two-site folding livestock evidence');
+  for(const entry of entries)if(entry.canonicalId===sandwayId&&!candidateOnly)assert(verifiedStableRows.has(entry),'Sandway requires exact two-site controlled animal evidence');
   const before = packet.admissions.length;
   const pending = candidateOnly || Boolean(candidateReceiving);
   if (pending) assert.ok(entries.every(entry => entry.originalVisual), 'A receiving candidate requires its own visual receipt');
@@ -283,7 +285,12 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       approvedAlphaRows.set(row, result.alphaSingleSitePolicySha256);
     }
     const prestige = sites.filter(site => site.scope.placementAuthority === 'prestige');
-    if (prestige.length) {
+    if(entry.canonicalId===sandwayId){
+      const {verifyReviewedSandway}=await import('./reviewed-sandway-stable.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&sites.length===2&&prestige.length===2);
+      const verified=await verifyReviewedSandway({entry,prefab,sites,builder:ports.pendingBuilder,readArtifact:review.readStableArtifact,approvalSha256:expectedApprovalSha256});
+      verifiedStableRows.set(row,verified.fixture);row.stableEvidenceSha256=verified.pins;handbackGuards.set(row,verified.guard);
+    }else if (prestige.length) {
       const { guard } = requirePrestigeHandback({ sites: prestige, prefab, approvals: expectedApprovalSha256,
         siteReviews: ports.siteReviews, verifySite: ports.verifySite });
       handbackGuards.set(row, guard);

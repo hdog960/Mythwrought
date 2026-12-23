@@ -424,7 +424,2308 @@ export const fixtureOverlays = {
         ]
       ]
     ]
+  },
+  "r1:stable:desert:medium:001": {
+    "sourceVersion": "586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d",
+    "overrides": [],
+    "pairedDoors": [
+      {
+        "id": "r1:stable:desert:medium:001#portal:21,1,1",
+        "portalAt": [
+          21,
+          1,
+          1
+        ],
+        "axis": [
+          0,
+          1
+        ],
+        "cells": [
+          [
+            21,
+            1,
+            1
+          ],
+          [
+            21,
+            2,
+            1
+          ]
+        ],
+        "yaw": 0,
+        "openOffset": 0,
+        "asset": "pack2:020",
+        "initialOpen": true,
+        "from": "outside",
+        "to": "arrival",
+        "variant": "folding-livestock"
+      },
+      {
+        "id": "r1:stable:desert:medium:001#portal:17,1,8",
+        "portalAt": [
+          17,
+          1,
+          8
+        ],
+        "axis": [
+          1,
+          0
+        ],
+        "cells": [
+          [
+            17,
+            1,
+            8
+          ],
+          [
+            17,
+            2,
+            8
+          ]
+        ],
+        "yaw": 1,
+        "openOffset": 0,
+        "asset": "pack2:020",
+        "initialOpen": true,
+        "from": "arrival",
+        "to": "west-aisle",
+        "variant": "folding-livestock"
+      },
+      {
+        "id": "r1:stable:desert:medium:001#portal:5,1,14",
+        "portalAt": [
+          5,
+          1,
+          14
+        ],
+        "axis": [
+          0,
+          1
+        ],
+        "cells": [
+          [
+            5,
+            1,
+            14
+          ],
+          [
+            5,
+            2,
+            14
+          ]
+        ],
+        "yaw": 0,
+        "openOffset": 0,
+        "asset": "pack2:020",
+        "initialOpen": true,
+        "from": "west-aisle",
+        "to": "quiet-stall",
+        "variant": "folding-livestock"
+      },
+      {
+        "id": "r1:stable:desert:medium:001#portal:13,1,14",
+        "portalAt": [
+          13,
+          1,
+          14
+        ],
+        "axis": [
+          0,
+          1
+        ],
+        "cells": [
+          [
+            13,
+            1,
+            14
+          ],
+          [
+            13,
+            2,
+            14
+          ]
+        ],
+        "yaw": 0,
+        "openOffset": 0,
+        "asset": "pack2:020",
+        "initialOpen": true,
+        "from": "west-aisle",
+        "to": "rest-stall",
+        "variant": "folding-livestock"
+      },
+      {
+        "id": "r1:stable:desert:medium:001#portal:12,1,20",
+        "portalAt": [
+          12,
+          1,
+          20
+        ],
+        "axis": [
+          0,
+          1
+        ],
+        "cells": [
+          [
+            12,
+            1,
+            20
+          ],
+          [
+            12,
+            2,
+            20
+          ]
+        ],
+        "yaw": 0,
+        "openOffset": 0.1,
+        "asset": "pack2:020",
+        "initialOpen": true,
+        "from": "rest-stall",
+        "to": "tack"
+      },
+      {
+        "id": "r1:stable:desert:medium:001#portal:22,1,13",
+        "portalAt": [
+          22,
+          1,
+          13
+        ],
+        "axis": [
+          0,
+          1
+        ],
+        "cells": [
+          [
+            22,
+            1,
+            13
+          ],
+          [
+            22,
+            2,
+            13
+          ]
+        ],
+        "yaw": 0,
+        "openOffset": 0.1,
+        "asset": "pack2:020",
+        "initialOpen": true,
+        "from": "arrival",
+        "to": "exercise-yard"
+      },
+      {
+        "id": "r1:stable:desert:medium:001#portal:26,1,18",
+        "portalAt": [
+          26,
+          1,
+          18
+        ],
+        "axis": [
+          1,
+          0
+        ],
+        "cells": [
+          [
+            26,
+            1,
+            18
+          ],
+          [
+            26,
+            2,
+            18
+          ]
+        ],
+        "yaw": 1,
+        "openOffset": 0.1,
+        "asset": "pack2:020",
+        "initialOpen": true,
+        "from": "exercise-yard",
+        "to": "wash"
+      },
+      {
+        "id": "r1:stable:desert:medium:001#portal:36,1,16",
+        "portalAt": [
+          36,
+          1,
+          16
+        ],
+        "axis": [
+          0,
+          1
+        ],
+        "cells": [
+          [
+            36,
+            1,
+            16
+          ],
+          [
+            36,
+            2,
+            16
+          ]
+        ],
+        "yaw": 0,
+        "openOffset": 0.1,
+        "asset": "pack2:020",
+        "initialOpen": true,
+        "from": "wash",
+        "to": "fodder"
+      }
+    ]
+  },
+  "r1:stable:desert:medium:002": {
+    "sourceVersion": "7bb465fa62c3ab7c5b4c23497694a489b3c114df9c9689f71f90eb21b6b4ac6e",
+    "overrides": [
+      [
+        323,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        324,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        325,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        326,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        327,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        328,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        329,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        330,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        331,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        332,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        333,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        334,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        335,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        336,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        337,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        338,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        339,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        340,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        341,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        342,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        343,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        344,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        345,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        346,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        347,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        348,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        349,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        350,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        351,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        352,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        353,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        354,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        355,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        356,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        357,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        358,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        359,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        360,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        361,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        362,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        363,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        364,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        365,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        366,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        367,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        368,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        369,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        370,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        371,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        372,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        373,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        374,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        375,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        376,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        377,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        378,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        379,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        380,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        381,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        382,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        383,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        384,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        385,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        386,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        387,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        388,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        389,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        390,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        391,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        392,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        393,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        394,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        395,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        396,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        397,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        398,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        399,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        400,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        401,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        402,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        403,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        404,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        405,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        406,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        407,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        408,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        409,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        410,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        411,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        412,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        413,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        414,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        415,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        416,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        417,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        418,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        419,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        420,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        421,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        422,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        423,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        424,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        425,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        426,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        427,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        428,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        429,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        430,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        431,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        432,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        433,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        434,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        435,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        436,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        437,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        438,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        439,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        440,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        441,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        442,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        443,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        444,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        445,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        446,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        447,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        448,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        449,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        450,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        451,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        452,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        453,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        454,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        455,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        456,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        457,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        458,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        459,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        460,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        461,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        462,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        463,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        464,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        465,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        466,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        467,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        468,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        469,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        470,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        471,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        472,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        473,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        474,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        475,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        476,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        477,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        478,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        479,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        480,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        481,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        482,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        483,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        484,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        485,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        486,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        487,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        488,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        489,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        490,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        491,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        492,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        493,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        494,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        495,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        496,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        497,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        498,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        499,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        500,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        501,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        502,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        503,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        504,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        505,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        506,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        507,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        508,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        509,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        510,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        511,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        512,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        513,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        514,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        515,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        516,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        517,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        518,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        519,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        520,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        521,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        522,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        523,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        524,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        525,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        526,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        527,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        528,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        529,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        530,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        531,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        532,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        533,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        534,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        535,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        536,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        537,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        538,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        539,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        540,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        541,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        542,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        543,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        544,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        545,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        546,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        547,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        548,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        549,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        550,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        551,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        552,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        553,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        554,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        555,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        556,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        557,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        558,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        559,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        560,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        561,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        562,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        563,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        564,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        565,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        566,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        567,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        568,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        569,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        570,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        571,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        572,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        573,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        574,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        575,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        576,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        577,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        578,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        579,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        580,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        581,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        582,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        583,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        584,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        585,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        586,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        587,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        588,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        589,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        590,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        591,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        592,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        593,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        594,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        595,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        596,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        597,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        598,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        599,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        600,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        601,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        602,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        603,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        604,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        605,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        606,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        607,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        608,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        609,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        610,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        611,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        612,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        613,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        614,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        615,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        616,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        617,
+        {
+          "numericId": 160
+        }
+      ],
+      [
+        618,
+        {
+          "numericId": 160
+        }
+      ],
+      [
+        619,
+        {
+          "numericId": 160
+        }
+      ],
+      [
+        620,
+        {
+          "numericId": 160
+        }
+      ],
+      [
+        1042,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1043,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1044,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1045,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1046,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1047,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1048,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1049,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1050,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1051,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1052,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1053,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1054,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1055,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1056,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1057,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1058,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1059,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1060,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1061,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1062,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1063,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1064,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1065,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1066,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1067,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1068,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1069,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1070,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1071,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1072,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1073,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ],
+      [
+        1074,
+        {
+          "variant": "stone-feed-trough"
+        }
+      ],
+      [
+        1075,
+        {
+          "variant": "stone-feed-trough"
+        }
+      ],
+      [
+        1076,
+        {
+          "variant": "stone-feed-trough"
+        }
+      ],
+      [
+        1077,
+        {
+          "variant": "stone-feed-trough"
+        }
+      ],
+      [
+        1078,
+        {
+          "variant": "pantry-cupboard"
+        }
+      ]
+    ],
+    "dividerPairs": [
+      [
+        [
+          7,
+          1,
+          8
+        ],
+        [
+          7,
+          1,
+          9
+        ]
+      ],
+      [
+        [
+          11,
+          1,
+          8
+        ],
+        [
+          11,
+          1,
+          9
+        ]
+      ]
+    ],
+    "dividerSingles": [
+      [
+        7,
+        1,
+        10
+      ],
+      [
+        11,
+        1,
+        10
+      ]
+    ]
   }
-,
-  "r1:stable:desert:medium:001": {"sourceVersion":"586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d","overrides":[],"pairedDoors":[{"id":"r1:stable:desert:medium:001#portal:21,1,1","portalAt":[21,1,1],"axis":[0,1],"cells":[[21,1,1],[21,2,1]],"yaw":0,"openOffset":0,"asset":"pack2:020","initialOpen":true,"from":"outside","to":"arrival","variant":"folding-livestock"},{"id":"r1:stable:desert:medium:001#portal:17,1,8","portalAt":[17,1,8],"axis":[1,0],"cells":[[17,1,8],[17,2,8]],"yaw":1,"openOffset":0,"asset":"pack2:020","initialOpen":true,"from":"arrival","to":"west-aisle","variant":"folding-livestock"},{"id":"r1:stable:desert:medium:001#portal:5,1,14","portalAt":[5,1,14],"axis":[0,1],"cells":[[5,1,14],[5,2,14]],"yaw":0,"openOffset":0,"asset":"pack2:020","initialOpen":true,"from":"west-aisle","to":"quiet-stall","variant":"folding-livestock"},{"id":"r1:stable:desert:medium:001#portal:13,1,14","portalAt":[13,1,14],"axis":[0,1],"cells":[[13,1,14],[13,2,14]],"yaw":0,"openOffset":0,"asset":"pack2:020","initialOpen":true,"from":"west-aisle","to":"rest-stall","variant":"folding-livestock"},{"id":"r1:stable:desert:medium:001#portal:12,1,20","portalAt":[12,1,20],"axis":[0,1],"cells":[[12,1,20],[12,2,20]],"yaw":0,"openOffset":0.1,"asset":"pack2:020","initialOpen":true,"from":"rest-stall","to":"tack"},{"id":"r1:stable:desert:medium:001#portal:22,1,13","portalAt":[22,1,13],"axis":[0,1],"cells":[[22,1,13],[22,2,13]],"yaw":0,"openOffset":0.1,"asset":"pack2:020","initialOpen":true,"from":"arrival","to":"exercise-yard"},{"id":"r1:stable:desert:medium:001#portal:26,1,18","portalAt":[26,1,18],"axis":[1,0],"cells":[[26,1,18],[26,2,18]],"yaw":1,"openOffset":0.1,"asset":"pack2:020","initialOpen":true,"from":"exercise-yard","to":"wash"},{"id":"r1:stable:desert:medium:001#portal:36,1,16","portalAt":[36,1,16],"axis":[0,1],"cells":[[36,1,16],[36,2,16]],"yaw":0,"openOffset":0.1,"asset":"pack2:020","initialOpen":true,"from":"wash","to":"fodder"}]}
 };

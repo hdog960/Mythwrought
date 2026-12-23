@@ -153,6 +153,12 @@ function stable(variant){
   }
   return physical('pack5:096','Stable Stall Partitions & Troughs',variant,'floor',[{cell:[0,0,0],art:a}]);
 }
+/** Creator-reviewed one-cell rail: the exact same supported kickboard/rail geometry as the first half of the original divider. */
+export function reviewedSingleStallDividerDescriptor(){
+ const base=stable('oak-stall-divider');
+ const d={...base,variant:'oak-stall-divider-single',parts:[base.parts[0]],art:[base.art[0]]};
+ validatePhysicalDescriptor(d);return d;
+}
 export const SPECIALTY_VARIANTS=Object.freeze({
  'pack5:094':['citadel-ironbound-leaves','falling-portcullis-grille'],
  'pack5:095':['suncrown-eightarm','prismatic-starrack'],
@@ -166,6 +172,7 @@ export function getSpecialtyFixture(id,variant){
 export const SPECIALTY_FIXTURES=Object.freeze(Object.entries(SPECIALTY_VARIANTS).flatMap(([id,vs])=>vs.map(v=>getSpecialtyFixture(id,v))));
 export const SPECIALTY_FAMILIES=Object.freeze(Object.keys(SPECIALTY_VARIANTS).map(id=>{
  const variants=SPECIALTY_VARIANTS[id].map(v=>getSpecialtyFixture(id,v));
+ if(id==='pack5:096')variants.push(reviewedSingleStallDividerDescriptor());
  return {...variants[0],variants:variants.slice(1).map(v=>({variant:v.variant,parts:v.parts,art:v.art}))};
 }));
 const faces=[

@@ -9,7 +9,7 @@ import {RESIDENTIAL_FAMILIES,RESIDENTIAL_FURNITURE,furnitureBoxMesh} from '../bl
 import {SHOP_FAMILIES,SHOP_FIXTURES,shopBoxMesh,reviewedCurioStackDescriptor} from '../block-packs/pack-5/shop-workshop.mjs';
 import {WORKSHOP_FAMILIES,WORKSHOP_FIXTURES,workshopBoxMesh} from '../block-packs/pack-5/workshop-fixtures.mjs';
 import {CIVIC_FAMILIES,CIVIC_INTERIORS,civicBoxMesh} from '../block-packs/pack-5/civic-interiors.mjs';
-import {SPECIALTY_FAMILIES,SPECIALTY_FIXTURES,specialtyBoxMesh} from '../block-packs/pack-5/fortified-specialties.mjs';
+import {SPECIALTY_FAMILIES,SPECIALTY_FIXTURES,specialtyBoxMesh,reviewedSingleStallDividerDescriptor} from '../block-packs/pack-5/fortified-specialties.mjs';
 
 const groups=[
   [PACK5_SURFACE_FAMILIES,PACK5_SURFACES,surfaceBoxMesh,reviewedSolidChalkLimeDescriptor,reviewedMoonwovenSandstoneFloorDescriptor],
@@ -47,7 +47,7 @@ export function resolvePack5BuilderAsset(symbolicId,variant=null){
   const entry=registered.get(symbolicId);
   if(!entry)throw Error('Unknown Pack 5 builder family');
   const chosen=variant===null?entry.variants[0]:variant;
-  const descriptor=entry.descriptors.find(d=>d.variant===chosen)??(symbolicId==='pack5:087'&&chosen==='curio-arcade-stack'?reviewedCurioStackDescriptor():symbolicId==='pack5:086'&&chosen==='festival-curio-stack'?reviewedCurioStackDescriptor(true):symbolicId==='pack5:079'&&chosen==='chalk-lime-oak-backed'?reviewedSolidChalkLimeDescriptor():symbolicId==='pack5:081'&&chosen==='moonwoven-glaze-sandstone-backed'?reviewedMoonwovenSandstoneFloorDescriptor():null);
+  const descriptor=entry.descriptors.find(d=>d.variant===chosen)??(symbolicId==='pack5:096'&&chosen==='oak-stall-divider-single'?reviewedSingleStallDividerDescriptor():symbolicId==='pack5:087'&&chosen==='curio-arcade-stack'?reviewedCurioStackDescriptor():symbolicId==='pack5:086'&&chosen==='festival-curio-stack'?reviewedCurioStackDescriptor(true):symbolicId==='pack5:079'&&chosen==='chalk-lime-oak-backed'?reviewedSolidChalkLimeDescriptor():symbolicId==='pack5:081'&&chosen==='moonwoven-glaze-sandstone-backed'?reviewedMoonwovenSandstoneFloorDescriptor():null);
   if(!descriptor)throw Error('Unknown Pack 5 builder variant');
   return {descriptor,mesh:entry.mesh,variant:chosen,entry};
 }

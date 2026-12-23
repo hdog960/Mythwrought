@@ -40,10 +40,26 @@ export function prepareHearthDoorFixtureInput(blueprint, overrides) {
   return walkable.length === blueprint.walkable.length ? blueprint : { ...blueprint, placements, walkable };
 }
 
-function replayReviewedStableDividers(blueprint, staticPlacements, pairs) {
+const singleDividerSources=Object.freeze({
+ 'r1:stable:desert:medium:002':'7bb465fa62c3ab7c5b4c23497694a489b3c114df9c9689f71f90eb21b6b4ac6e',
+ 'r1:stable:snow:medium:002':'1a3a22744498f95c4abab5274138f97fd6f2c450d4542a7668248d5408376a0a',
+ 'r1:stable:enchanted-forest:small:001':'39bd556eab26ff32da3e1a3c405db1ed0544d914a6b79f8b9cedcf4682eefe7b'
+});
+const exactSingleLayouts=Object.freeze({
+ 'r1:stable:desert:medium:002':{pairs:[[[7,1,8],[7,1,9]],[[11,1,8],[11,1,9]]],singles:[[7,1,10],[11,1,10]]},
+ 'r1:stable:snow:medium:002':{pairs:[[[7,1,5],[7,1,6]],[[11,1,5],[11,1,6]]],singles:[[7,1,7],[7,1,12],[11,1,7],[11,1,12]]},
+ 'r1:stable:enchanted-forest:small:001':{pairs:[],singles:[[4,1,9],[8,1,9]]}
+});
+export function approvedStableDividerLayout(id,version){
+ if(singleDividerSources[id]!==version)return null;
+ return structuredClone(exactSingleLayouts[id]);
+}
+function replayReviewedStableDividers(blueprint, staticPlacements, pairs, singles, sourceVersion) {
   const fail = () => { throw Error('Reviewed stable divider footprint changed'); };
   if (blueprint.schema !== 'mythwrought.building-pool.roadmap-1.v1' || blueprint.category !== 'stable' ||
-      blueprint.architecturalIdentity?.plan !== 'stable' || !Array.isArray(pairs) || !pairs.length) fail();
+      blueprint.architecturalIdentity?.plan !== 'stable' || !Array.isArray(pairs) || (!pairs.length && !singles?.length)) fail();
+  if(singles!==undefined){const approved=approvedStableDividerLayout(blueprint.id,sourceVersion);
+    if(!approved||JSON.stringify(approved.pairs)!==JSON.stringify(pairs)||JSON.stringify(approved.singles)!==JSON.stringify(singles))fail();}
   const unresolved = cell => cell?.asset === 'pack5:096' && cell.role === 'partition' &&
     cell.orientation === 'north' && cell.variant === undefined && cell.occupancy?.kind === 'unresolved';
   const at = new Map(blueprint.placements.map(cell => [cellKey(cell.at), cell]));
@@ -71,12 +87,19 @@ function replayReviewedStableDividers(blueprint, staticPlacements, pairs) {
     anchors.add(cellKey(anchor));
     covered.add(cellKey(extension));
   }
+  const singleKeys=new Set();
+  for(const point of singles??[]){
+    const key=cellKey(point),floor=at.get(cellKey([point[0],point[1]-1,point[2]]));
+    const one=resolveManualFivePackAsset('pack5:096',{orientation:'north',variant:'oak-stall-divider-single'});
+    if(one.occupiedOffsets.length!==1||one.occupiedOffsets[0].join()!=='0,0,0'||claimed.has(key)||walk.has(key)||portals.has(key)||reserved.has(key)||!unresolved(at.get(key))||!unresolved(placement.get(key))||!['foundation','floor'].includes(floor?.role)||(floor.occupancy?.kind!=='full-cell'&&floor.asset!=='pack2:013'))fail();
+    claimed.add(key);singleKeys.add(key);
+  }
   if (blueprint.placements.some(cell => cell.asset === 'pack5:096' && cell.role === 'partition' &&
       cell.variant === undefined && !claimed.has(cellKey(cell.at)))) fail();
   return staticPlacements.flatMap(cell => {
     const key = cellKey(cell.at);
     if (covered.has(key)) return [];
-    return [anchors.has(key) ? { ...cell, variant } : cell];
+    return [anchors.has(key) ? { ...cell, variant } : singleKeys.has(key)?{...cell,variant:'oak-stall-divider-single'}:cell];
   });
 }
 
@@ -96,5 +119,5 @@ export function buildReviewedHearthOverlay(blueprint, sourceVersion, review, bui
     staticPlacements[index] = { ...staticPlacements[index], ...patch };
   }
   return { ...authored, staticPlacements: fixture.dividerPairs === undefined ? staticPlacements :
-    replayReviewedStableDividers(blueprint, staticPlacements, fixture.dividerPairs) };
+    replayReviewedStableDividers(blueprint, staticPlacements, fixture.dividerPairs, fixture.dividerSingles, sourceVersion) };
 }
