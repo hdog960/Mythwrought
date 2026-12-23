@@ -1156,6 +1156,151 @@ export const ordinaryVillageHealerSources = freeze([{
     ],
     "doorway": null
   }
+},{
+  "canonicalId": "r4:healers-house:temperate:medium:02",
+  "sourceVersion": "f3d7cdcdfd1c84d9f7317b330b4bacc4f0153352ddc1491cf44718f7581a3ead",
+  "biome": "temperate",
+  "size": "medium",
+  "key": "temperate-medium-healers-house-02",
+  "building": "Temperate Medium Village Healer 02's House",
+  "displayName": "Village Healer",
+  "placementContractSha256": "d8344b0d4f2fd6c11f249212bea9eb7a0bd5dfafe0461f8b61ab26cf6c0d6d7c",
+  "station": {
+    "waitingRoom": "waiting-0",
+    "treatmentRoom": "treatment-1",
+    "level": 2,
+    "floor": 4,
+    "course": [
+      [
+        14.5,
+        2,
+        5.5
+      ],
+      [
+        14.5,
+        2,
+        6.5
+      ],
+      [
+        14.5,
+        2,
+        7.5
+      ],
+      [
+        14.5,
+        2,
+        8.5
+      ],
+      [
+        14.5,
+        2,
+        9.5
+      ],
+      [
+        14.5,
+        2,
+        10.5
+      ],
+      [
+        14.5,
+        2,
+        11.5
+      ],
+      [
+        14.5,
+        2,
+        12.5
+      ],
+      [
+        14.5,
+        2,
+        13.5
+      ],
+      [
+        13.5,
+        2,
+        13.5
+      ],
+      [
+        12.5,
+        2,
+        13.5
+      ],
+      [
+        11.5,
+        2,
+        13.5
+      ],
+      [
+        10.5,
+        2,
+        13.5
+      ],
+      [
+        9.5,
+        2,
+        13.5
+      ],
+      [
+        8.5,
+        2,
+        13.5
+      ],
+      [
+        7.5,
+        2,
+        13.5
+      ]
+    ],
+    "patient": [
+      8,
+      2,
+      13
+    ],
+    "extents": {
+      "x": 29,
+      "z": 29
+    },
+    "entrance": {
+      "at": [
+        14,
+        2,
+        1
+      ],
+      "facing": "north"
+    },
+    "entry": [
+      [
+        14,
+        1
+      ],
+      [
+        14,
+        2
+      ],
+      [
+        14,
+        3
+      ],
+      [
+        14,
+        4
+      ],
+      [
+        14,
+        5
+      ]
+    ],
+    "doorway": {
+      "at": [
+        14,
+        2,
+        11
+      ],
+      "facing": "north",
+      "plannedClosure": "pack2:020"
+    }
+  }
 }]);
 
 export const ordinaryVillageHealerFor = row => ordinaryVillageHealerSources.find(source =>
