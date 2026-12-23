@@ -25,6 +25,7 @@ const approvedFourWindsMarketRows=new WeakSet();
 const athenaeumLibraryId='r4:library:temperate:medium:01';
 const approvedAthenaeumLibraryRows=new WeakSet();
 const approvedRegisteredLibraryRows=new WeakSet();
+const approvedRegisteredSchoolRows=new WeakSet();
 const gardenCourtId='r4:healers-house:temperate:medium:01';
 const approvedGardenCourtRows=new WeakSet();
 const approvedVillageHealerRows=new WeakSet();
@@ -67,6 +68,11 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     const {registeredLibrarySources}=await import('../../src/civilization/ordinary-registered-library.mjs');
     for(const entry of entries)if(registeredLibrarySources.some(source=>source.canonicalId===entry.canonicalId))
       assert.ok(approvedRegisteredLibraryRows.has(entry),'Registered Library requires actual two-site librarian owner verification before catalog');
+  }
+  if(!candidateOnly){
+    const {registeredSchoolFor}=await import('../../src/civilization/ordinary-registered-school.mjs');
+    for(const entry of entries)if(registeredSchoolFor({...entry,turns:0}))
+      assert.ok(approvedRegisteredSchoolRows.has(entry),'Registered School requires actual two-site teacher owner verification before catalog');
   }
   if(!candidateOnly){
     const {ordinaryVillageHealerSources}=await import('../../src/civilization/ordinary-village-healer.mjs');
@@ -330,6 +336,12 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       const pins=await verifyReviewedRegisteredLibrary({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
       approvedRegisteredLibraryRows.add(row);row.staffedJobEvidenceSha256=pins;row.functional='sha256:'+pins[0]+'#'+entry.canonicalId;
     }
+    if(entry.role==='teacher'&&(await import('../../src/civilization/ordinary-registered-school.mjs')).registeredSchoolFor({...entry,turns:0})){
+      const {verifyReviewedRegisteredSchool}=await import('./reviewed-registered-school-job.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const pins=await verifyReviewedRegisteredSchool({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
+      approvedRegisteredSchoolRows.add(row);row.staffedJobEvidenceSha256=pins;row.functional='sha256:'+pins[0]+'#'+entry.canonicalId;
+    }
     if(entry.canonicalId===athenaeumLibraryId){
       const {verifyReviewedAthenaeum}=await import('./reviewed-athenaeum-librarian-job.mjs');
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
@@ -384,5 +396,6 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
     catalog, packet, geometry, payloads, entries,
   });
 }
+
 
 

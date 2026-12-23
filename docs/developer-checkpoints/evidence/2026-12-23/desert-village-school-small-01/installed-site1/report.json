@@ -1,0 +1,1002 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1417612859:1:5",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "source": {
+    "canonicalId": "r4:schoolhouse:desert:small:01",
+    "sourceVersion": "e39f70b11eb10f5e28e68b64258338fd967d324013ad90f8e18f76cc926052a2",
+    "biome": "desert",
+    "size": "small",
+    "settlement": "village",
+    "key": "r4-schoolhouse-desert-small-01",
+    "building": "Desert Village Schoolhouse 01",
+    "displayName": "Village Teacher",
+    "placementContractSha256": "f0fddd099c8982af39aa20a34635258ec6940d0eb574b238770e7b8a4541c316",
+    "station": {
+      "extents": {
+        "x": 24,
+        "z": 20
+      },
+      "course": [
+        [
+          13.5,
+          2,
+          6.5
+        ],
+        [
+          12.5,
+          2,
+          6.5
+        ],
+        [
+          11.5,
+          2,
+          6.5
+        ],
+        [
+          10.5,
+          2,
+          6.5
+        ],
+        [
+          9.5,
+          2,
+          6.5
+        ],
+        [
+          8.5,
+          2,
+          6.5
+        ],
+        [
+          7.5,
+          2,
+          6.5
+        ],
+        [
+          6.5,
+          2,
+          6.5
+        ],
+        [
+          5.5,
+          2,
+          6.5
+        ],
+        [
+          4.5,
+          2,
+          6.5
+        ],
+        [
+          3.5,
+          2,
+          6.5
+        ],
+        [
+          2.5,
+          2,
+          6.5
+        ]
+      ],
+      "publicCell": [
+        2,
+        2,
+        6
+      ],
+      "entrance": {
+        "at": [
+          11,
+          2,
+          1
+        ],
+        "facing": "north"
+      },
+      "entry": [
+        [
+          11,
+          2,
+          1
+        ],
+        [
+          11,
+          2,
+          2
+        ],
+        [
+          12,
+          2,
+          2
+        ],
+        [
+          12,
+          2,
+          3
+        ],
+        [
+          12,
+          2,
+          4
+        ],
+        [
+          12,
+          2,
+          5
+        ],
+        [
+          12,
+          2,
+          6
+        ],
+        [
+          13,
+          2,
+          6
+        ]
+      ],
+      "doorway": {
+        "kind": "door",
+        "at": [
+          11,
+          2,
+          6
+        ],
+        "facing": "east",
+        "plannedClosure": "pack2:020"
+      },
+      "floorAsset": "live:wood"
+    }
+  },
+  "plot": {
+    "canonicalId": "r4:schoolhouse:desert:small:01",
+    "sourceVersion": "e39f70b11eb10f5e28e68b64258338fd967d324013ad90f8e18f76cc926052a2",
+    "origin": [
+      1184,
+      10,
+      4275
+    ],
+    "turns": 0
+  },
+  "savedKey": "mythwrought-civ-civ:surface-v1:1417612859:1:5:r4-schoolhouse-desert-small-01:teacher-workday-v1:1417612859",
+  "visitId": "civ_1_5_r4-schoolhouse-desert-small-01",
+  "placementSha256": "489b428b207a63865e6b5971c85218c9749d5cfc008478d28624ab7f4031833c",
+  "pavingSha256": "4539da07029360afa5d70542c4ceb40986086f818dfb6dee68f6698974a8a143",
+  "pairSha256": "c4463140129f21f2c9f227bec35d4cac84544cf354e58b9b7d466ffe3f987507",
+  "version": "20261223-v1562990",
+  "manifestSha256": "6998b9efd0f74e020b89063c65fcf1c7bea2c9fe547766c90ee191837df1cc51",
+  "authority": "isolated-candidate-only",
+  "admitted": false,
+  "steps": [
+    {
+      "phase": "exact ordinary land and road reopened in installed game",
+      "elapsedMs": 24395
+    },
+    {
+      "phase": "actual road, original entrance and visitor route walked",
+      "elapsedMs": 33008
+    },
+    {
+      "phase": "grounded original teacher served a genuine free visit",
+      "elapsedMs": 33024
+    },
+    {
+      "phase": "visitor left the service cell by normal movement",
+      "elapsedMs": 33288
+    },
+    {
+      "phase": "actual worker completed the public shift and returned; live visitor landmark persisted",
+      "elapsedMs": 42941
+    },
+    {
+      "phase": "normal Settings Save retained exact worker schedule and real visitor record",
+      "elapsedMs": 43603
+    },
+    {
+      "phase": "independent stopped-origin cold restored same worker, visit and six owner banks",
+      "elapsedMs": 54363
+    }
+  ],
+  "errors": [],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:51232",
+    "profileAbsentMs": 1798028379193,
+    "launcherSha256": "e2f282f0dbb3ecfa6ac5f7d9bfa9ddfae01b07c4dad1f8f4cae2006129c512ae",
+    "helperSha256": "8410b48e6751d304b5cec87fc6481ccc46f5602ff5b8fb29f0afcc1ec66cb628",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798028379779,
+        "requests": [
+          {
+            "requestId": "B2FBD76F1043675D6990638FFDE35D1F",
+            "method": "GET",
+            "url": "http://127.0.0.1:51232/preboot",
+            "ms": 1798028379795
+          },
+          {
+            "requestId": "59E66C146B569544C7A988D1A5ED5349",
+            "method": "GET",
+            "url": "http://127.0.0.1:51232/?alpha-preview",
+            "ms": 1798028392395
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "B2FBD76F1043675D6990638FFDE35D1F",
+            "url": "http://127.0.0.1:51232/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798028379836
+          },
+          {
+            "requestId": "59E66C146B569544C7A988D1A5ED5349",
+            "url": "http://127.0.0.1:51232/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798028392398
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:51232/preboot",
+            "ms": 1798028379839
+          },
+          {
+            "url": "http://127.0.0.1:51232/?alpha-preview",
+            "ms": 1798028392401
+          }
+        ],
+        "closedMs": 1798028423185,
+        "sessions": [
+          {
+            "name": "Session_13442501982076160",
+            "bytes": 12321,
+            "sha256": "64c53ac7c40a7a03a025af9a64513c62af6d2bdc56c6bf8c5bd54319b48d6511",
+            "createdMs": 1798028382075.4424,
+            "modifiedMs": 1798028422849.8794,
+            "visits": [
+              "http://127.0.0.1:51232/preboot",
+              "http://127.0.0.1:51232/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798028423715,
+        "requests": [
+          {
+            "requestId": "9891C57BD2640169010DD9058FA79F57",
+            "method": "GET",
+            "url": "http://127.0.0.1:51232/?alpha-preview",
+            "ms": 1798028423726
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "9891C57BD2640169010DD9058FA79F57",
+            "url": "http://127.0.0.1:51232/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798028423748
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:51232/?alpha-preview",
+            "ms": 1798028423751
+          }
+        ],
+        "closedMs": 1798028433880,
+        "sessions": [
+          {
+            "name": "Session_13442501982076160",
+            "bytes": 12321,
+            "sha256": "64c53ac7c40a7a03a025af9a64513c62af6d2bdc56c6bf8c5bd54319b48d6511",
+            "createdMs": 1798028382075.4424,
+            "modifiedMs": 1798028422849.8794,
+            "visits": [
+              "http://127.0.0.1:51232/preboot",
+              "http://127.0.0.1:51232/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442502026052562",
+            "bytes": 10612,
+            "sha256": "3a45be1754e7ac5d1a9414fbd60d28a74f4e5d9e53f2cd831a3fc7f109b34ea1",
+            "createdMs": 1798028426052.889,
+            "modifiedMs": 1798028433645.1243,
+            "visits": [
+              "http://127.0.0.1:51232/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "c7261da6178b222552ae594736a24812ec6500bbcb611cc6eca0033120394991"
+      }
+    ]
+  },
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "489b428b207a63865e6b5971c85218c9749d5cfc008478d28624ab7f4031833c",
+      "pavedStageSha256": "4539da07029360afa5d70542c4ceb40986086f818dfb6dee68f6698974a8a143",
+      "plots": [
+        {
+          "canonicalId": "r4:schoolhouse:desert:small:01",
+          "sourceVersion": "e39f70b11eb10f5e28e68b64258338fd967d324013ad90f8e18f76cc926052a2",
+          "origin": [
+            1184,
+            10,
+            4275
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "banks": {
+      "base": "6b6a3c9de727343270d88b79b1de793d05213e9cb593b54848bf62242ad1d9a9",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "c2c2e202fbce52572d2997d058f3aa3e730f186f66d27294fb02349c2263e231",
+      "manual14": "ccf1e2c0aadb8579da0ad088071bc3df3e9c1a6f417d32e784cc305f3ea577c2",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "phase": "independent stopped-origin cold restored same worker, visit and six owner banks",
+  "roadStart": {
+    "x": 1195.5,
+    "z": 4266.5,
+    "feet": 8.929990167687045,
+    "yaw": 3.141592653589793,
+    "seed": 1417612859,
+    "creative": false,
+    "onGround": true
+  },
+  "exterior": "0e37149c7761f89607a48fde869f59a19242e58617e1735ececefd7c37bd43ad",
+  "outsideNoService": null,
+  "openLeafs": [
+    {
+      "at": [
+        1195,
+        12,
+        4276
+      ],
+      "rotation": 0,
+      "open": true,
+      "stockCenteredClear": false,
+      "lateralAxis": 0,
+      "lateralOffset": 0.59
+    },
+    {
+      "at": [
+        1195,
+        12,
+        4281
+      ],
+      "rotation": 1,
+      "open": true,
+      "stockCenteredClear": false,
+      "lateralAxis": 2,
+      "lateralOffset": 0.59
+    }
+  ],
+  "realWalking": {
+    "completed": [
+      {
+        "point": [
+          1195.5,
+          8.93017578125,
+          4267.5
+        ],
+        "reached": {
+          "x": 1195.5,
+          "z": 4267.4312988691945,
+          "feet": 8.930709764694756,
+          "yaw": 0,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1195.5,
+          8.93017578125,
+          4268.5
+        ],
+        "reached": {
+          "x": 1195.5,
+          "z": 4268.402445626768,
+          "feet": 8.930709753785266,
+          "yaw": 0,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1195.5,
+          8.93017578125,
+          4269.5
+        ],
+        "reached": {
+          "x": 1195.5,
+          "z": 4269.399744875727,
+          "feet": 8.930709744885625,
+          "yaw": 0,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1195.5,
+          8.93017578125,
+          4270.5
+        ],
+        "reached": {
+          "x": 1195.5,
+          "z": 4270.3674235733,
+          "feet": 8.930733929448126,
+          "yaw": 0,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1195.5,
+          8,
+          4271.5
+        ],
+        "reached": {
+          "x": 1195.5,
+          "z": 4271.533413668117,
+          "feet": 7.9999901355685346,
+          "yaw": 3.141592653589793,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1195.5,
+          9,
+          4272.5
+        ],
+        "reached": {
+          "x": 1195.5,
+          "z": 4272.467611379938,
+          "feet": 9.000626854318535,
+          "yaw": 0,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1195.5,
+          9,
+          4273.5
+        ],
+        "reached": {
+          "x": 1195.5,
+          "z": 4273.3870998615175,
+          "feet": 9.000626854318535,
+          "yaw": 0,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1195.5,
+          10,
+          4274.5
+        ],
+        "reached": {
+          "x": 1195.5,
+          "z": 4274.379446730594,
+          "feet": 10.000770409006035,
+          "yaw": 0,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1195.59,
+          11,
+          4275.5
+        ],
+        "reached": {
+          "x": 1195.5745164427728,
+          "z": 4275.366947052271,
+          "feet": 11.000913963693536,
+          "yaw": 0.11189544729986202,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1195.59,
+          12,
+          4276.5
+        ],
+        "reached": {
+          "x": 1195.5925151156391,
+          "z": 4276.427780008471,
+          "feet": 12.000564354318536,
+          "yaw": -0.02574599301196983,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1195.59,
+          12,
+          4277.5
+        ],
+        "reached": {
+          "x": 1195.5895123357404,
+          "z": 4277.420101180714,
+          "feet": 12.000564354318536,
+          "yaw": 0.0045007546129656965,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1196.5,
+          12,
+          4277.5
+        ],
+        "reached": {
+          "x": 1196.4287231209846,
+          "z": 4277.529519791195,
+          "feet": 12.000564354318536,
+          "yaw": 1.8892537572093282,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1196.5,
+          12,
+          4278.5
+        ],
+        "reached": {
+          "x": 1196.5313353977,
+          "z": 4278.3903170043395,
+          "feet": 12.000564354318536,
+          "yaw": -0.24815216021509992,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1196.5,
+          12,
+          4279.5
+        ],
+        "reached": {
+          "x": 1196.4937298577402,
+          "z": 4279.37665166081,
+          "feet": 12.000564354318536,
+          "yaw": 0.04118665576285734,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1196.5,
+          12,
+          4280.5
+        ],
+        "reached": {
+          "x": 1196.5004631132895,
+          "z": 4280.367976558329,
+          "feet": 12.000564354318536,
+          "yaw": -0.0024681788912416496,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1196.5,
+          12,
+          4281.5
+        ],
+        "reached": {
+          "x": 1196.5000174261802,
+          "z": 4281.4300484127125,
+          "feet": 12.000564354318536,
+          "yaw": -0.0002804367943165622,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1197.5,
+          12,
+          4281.5
+        ],
+        "reached": {
+          "x": 1197.4091233254735,
+          "z": 4281.530306183826,
+          "feet": 12.000564354318536,
+          "yaw": 1.8501494383661548,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1196.5,
+          12,
+          4281.59
+        ],
+        "reached": {
+          "x": 1196.6287071264667,
+          "z": 4281.57542400188,
+          "feet": 12.000564354318536,
+          "yaw": -1.4607656902259356,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1195.5,
+          12,
+          4281.59
+        ],
+        "reached": {
+          "x": 1195.5697708741052,
+          "z": 4281.592537867253,
+          "feet": 12.000564354318536,
+          "yaw": -1.5975745075111614,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1194.5,
+          12,
+          4281.59
+        ],
+        "reached": {
+          "x": 1194.5787524764842,
+          "z": 4281.589471961142,
+          "feet": 12.000564354318536,
+          "yaw": -1.5658346925052733,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1193.5,
+          12,
+          4281.5
+        ],
+        "reached": {
+          "x": 1193.5899465410712,
+          "z": 4281.51166409213,
+          "feet": 12.000564354318536,
+          "yaw": -1.6920082911650765,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1192.5,
+          12,
+          4281.5
+        ],
+        "reached": {
+          "x": 1192.6002922778378,
+          "z": 4281.495857548976,
+          "feet": 12.000564354318536,
+          "yaw": -1.5373635618618036,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1191.5,
+          12,
+          4281.5
+        ],
+        "reached": {
+          "x": 1191.608860429431,
+          "z": 4281.500628858729,
+          "feet": 12.000564354318536,
+          "yaw": -1.575243740029794,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1190.5,
+          12,
+          4281.5
+        ],
+        "reached": {
+          "x": 1190.6169128622082,
+          "z": 4281.500000354472,
+          "feet": 12.000564354318536,
+          "yaw": -1.5707993587303088,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1189.5,
+          12,
+          4281.5
+        ],
+        "reached": {
+          "x": 1189.6253878962825,
+          "z": 4281.50000003816,
+          "feet": 12.000564354318536,
+          "yaw": -1.5707966311219426,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1188.5,
+          12,
+          4281.5
+        ],
+        "reached": {
+          "x": 1188.6334378967556,
+          "z": 4281.50000000436,
+          "feet": 12.000564354318536,
+          "yaw": -1.5707963594738155,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1187.5,
+          12,
+          4281.5
+        ],
+        "reached": {
+          "x": 1187.5713628967621,
+          "z": 4281.500000000265,
+          "feet": 12.000564354318536,
+          "yaw": -1.5707963304927877,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          1186.5,
+          12,
+          4281.5
+        ],
+        "reached": {
+          "x": 1186.5789878967619,
+          "z": 4281.500000000017,
+          "feet": 12.000564354318536,
+          "yaw": -1.5707963270192942,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "commute": {
+    "id": "civ:surface-v1:1417612859:1:5:r4-schoolhouse-desert-small-01:teacher",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "walk-to-classroom",
+    "restored": false,
+    "actor": {
+      "id": "mob-ng0d2z-1",
+      "position": [
+        1197.3779421046675,
+        12,
+        4281.512205789533
+      ],
+      "state": "active",
+      "grounded": true
+    }
+  },
+  "staffed": {
+    "id": "civ:surface-v1:1417612859:1:5:r4-schoolhouse-desert-small-01:teacher",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "teach-in-classroom",
+    "restored": false,
+    "actor": {
+      "id": "mob-ng0d2z-1",
+      "position": [
+        1186.619869056133,
+        12,
+        4281.500000000426
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "visit": {
+    "id": "civ_1_5_r4-schoolhouse-desert-small-01",
+    "label": "Desert Village School",
+    "sourceRevision": 0,
+    "point": [
+      1186,
+      12,
+      4281
+    ]
+  },
+  "liveLandmark": {
+    "id": "civ_1_5_r4-schoolhouse-desert-small-01",
+    "kind": "institution",
+    "x": 1186.5,
+    "y": 12,
+    "z": 4281.5,
+    "label": "Desert Village School"
+  },
+  "visitorSteppedOff": {
+    "point": [
+      1187.5,
+      12,
+      4281.5
+    ],
+    "reached": {
+      "x": 1187.4234302952834,
+      "z": 4281.500000000001,
+      "feet": 12.000564354318536,
+      "yaw": 1.5707963268135954,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "returned": {
+    "id": "civ:surface-v1:1417612859:1:5:r4-schoolhouse-desert-small-01:teacher",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "prepare-at-teacher-area",
+    "restored": false,
+    "actor": {
+      "id": "mob-ng0d2z-1",
+      "position": [
+        1197.4147816744407,
+        12,
+        4281.507788114556
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "hud": "bef9990522276ec17ab54a916a2884365c682a1c1a8ecdfa577bacee6c44577d",
+  "saved": {
+    "workday": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:1417612859:1:5:r4-schoolhouse-desert-small-01:teacher\\\",\\\"placement\\\":\\\"489b428b207a63865e6b5971c85218c9749d5cfc008478d28624ab7f4031833c\\\",\\\"movement\\\":{\\\"shift\\\":1,\\\"waypoint\\\":10,\\\"wait\\\":0.3333333333333333,\\\"position\\\":[1197.4147816744407,12,4281.507788114556]}}\",\"checksum\":\"22ddad9e\"}",
+    "landmark": {
+      "id": "civ_1_5_r4-schoolhouse-desert-small-01",
+      "kind": "institution",
+      "x": 1186.5,
+      "y": 12,
+      "z": 4281.5,
+      "label": "Desert Village School"
+    }
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldOwners": {
+    "receipt": {
+      "placementSha256": "489b428b207a63865e6b5971c85218c9749d5cfc008478d28624ab7f4031833c",
+      "pavedStageSha256": "4539da07029360afa5d70542c4ceb40986086f818dfb6dee68f6698974a8a143",
+      "plots": [
+        {
+          "canonicalId": "r4:schoolhouse:desert:small:01",
+          "sourceVersion": "e39f70b11eb10f5e28e68b64258338fd967d324013ad90f8e18f76cc926052a2",
+          "origin": [
+            1184,
+            10,
+            4275
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "banks": {
+      "base": "6b6a3c9de727343270d88b79b1de793d05213e9cb593b54848bf62242ad1d9a9",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "c2c2e202fbce52572d2997d058f3aa3e730f186f66d27294fb02349c2263e231",
+      "manual14": "ccf1e2c0aadb8579da0ad088071bc3df3e9c1a6f417d32e784cc305f3ea577c2",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "cold": {
+    "workday": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:1417612859:1:5:r4-schoolhouse-desert-small-01:teacher\\\",\\\"placement\\\":\\\"489b428b207a63865e6b5971c85218c9749d5cfc008478d28624ab7f4031833c\\\",\\\"movement\\\":{\\\"shift\\\":1,\\\"waypoint\\\":10,\\\"wait\\\":0.3333333333333333,\\\"position\\\":[1197.4147816744407,12,4281.507788114556]}}\",\"checksum\":\"22ddad9e\"}",
+    "landmark": {
+      "id": "civ_1_5_r4-schoolhouse-desert-small-01",
+      "kind": "institution",
+      "x": 1186.5,
+      "y": 12,
+      "z": 4281.5,
+      "label": "Desert Village School"
+    }
+  },
+  "coldActors": {
+    "site": {
+      "site": "civ:surface-v1:1417612859:1:5",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120",
+      "isolated": true
+    },
+    "name": "Copperfold",
+    "phase": "reopened",
+    "citizens": [
+      "civ:surface-v1:1417612859:1:5:r4-schoolhouse-desert-small-01:teacher"
+    ],
+    "tradeAvailable": false
+  },
+  "ok": true,
+  "elapsedMs": 54698
+}

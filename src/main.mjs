@@ -9212,6 +9212,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             gardenCourtHealth?'garden-court':avalancheHealth?'preview-fixture':null}):null;
       },
       rimecroftFeedStatus(){return rimecroftPreview?{bound:!!rimecroftFeedBinding,result:rimecroftFeedResult,recovery:rimecroftFeedRecovery}:null;},
+      ordinaryRegisteredSchoolVisit(site){const visit=ordinaryStock.find(owner=>owner.site===site)?.observe?.()??null;return visit?.id?.includes('r4-schoolhouse-desert-small-')?visit:null;},
       ordinaryRegisteredLibraryVisit(site){const visit=ordinaryStock.find(owner=>owner.site===site)?.observe?.()??null;return visit?.service==='library-visit'?visit:null;},
       ordinaryVillageWorkday(occupation,site){
         const owners=site===undefined?ordinaryStock:ordinaryStock.filter(owner=>owner.site===site);

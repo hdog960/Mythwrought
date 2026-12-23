@@ -1,0 +1,165 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1775983142,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1775983142:-1:-6",
+    "classification": "village",
+    "biome": "desert",
+    "center": [
+      -385,
+      10,
+      -4193
+    ],
+    "radius": 16,
+    "minY": 7,
+    "maxY": 13,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 144,
+  "terrainCenter": [
+    -381,
+    -4231
+  ],
+  "villageInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:schoolhouse:desert:small:01",
+      "sourceVersion": "e39f70b11eb10f5e28e68b64258338fd967d324013ad90f8e18f76cc926052a2",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 4,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          -445,
+          8,
+          -4230
+        ],
+        "turns": 0,
+        "foundations": 192,
+        "stageSha256": "a5746df81308a20feb77ad9339344998324cd2d4417b213f9d800e727404cd33",
+        "mountedEntrances": [
+          {
+            "at": [
+              -434,
+              10,
+              -4229
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "classroom",
+              "entranceToRoom": 15,
+              "forward": 15,
+              "reverse": 15
+            },
+            {
+              "kind": "teacher-area",
+              "entranceToRoom": 8,
+              "forward": 8,
+              "reverse": 8
+            },
+            {
+              "kind": "shared-study",
+              "entranceToRoom": 17,
+              "forward": 17,
+              "reverse": 17
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                -441,
+                11,
+                -4229
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -426,
+                11,
+                -4229
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -444,
+                11,
+                -4224
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -423,
+                11,
+                -4224
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -438,
+                11,
+                -4212
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -429,
+                11,
+                -4212
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -443,
+                10,
+                -4228
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                -424,
+                10,
+                -4228
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "pavedStageSha256": "570e01c463d9545703b4bcdacf33a0f874706690281c9f784076b0768cb6c1a6"
+      }
+    }
+  ],
+  "worldMilliseconds": 6141,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 20096
+}
