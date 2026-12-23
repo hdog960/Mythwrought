@@ -2,44 +2,40 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 298,
+  "priorProductionVersions": 299,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r1:greenhouse:snow:large:002",
-      "sourceVersion": "5649715e2eec21de724e6e1665ef8f2b900bd22cb52eb3bcc58f3161a112585e",
-      "role": "passive-public-access",
-      "biome": "snow",
+      "canonicalId": "r4:healers-house:temperate:medium:02",
+      "sourceVersion": "f3d7cdcdfd1c84d9f7317b330b4bacc4f0153352ddc1491cf44718f7581a3ead",
+      "role": "healer",
+      "placementContractSha256": "d8344b0d4f2fd6c11f249212bea9eb7a0bd5dfafe0461f8b61ab26cf6c0d6d7c",
       "classes": [
-        "town"
+        "village"
       ],
-      "prefabDependenciesSha256": "014fb254a574c6e783a6908ef592c863da80699f6de656324c5d93d7a144332f",
+      "biome": "temperate",
       "source": {
-        "path": "src/building-pool/roadmap-1b/m2l-regional-source.mjs",
-        "blob": "e8094e02ed588b0ce57503e98bdc7dfca9a8c2ad"
+        "path": "src/building-pool/roadmap-4b/m2-variant02.mjs",
+        "blob": "d9edd7205fc439eeb96260d8b9f85b1574b9b36e"
       },
-      "native": "sha256:e85951f9bed3989583738ebd3297f4bc71d31526a7ba1fa257018d88a8dced33#r1:greenhouse:snow:large:002",
-      "originalVisual": "sha256:e85951f9bed3989583738ebd3297f4bc71d31526a7ba1fa257018d88a8dced33#r1:greenhouse:snow:large:002",
-      "functional": "sha256:4ce7bb7973fd27735c2d9c818fae16ce1ca1ae3090180d8317b46619a1e91b59#r1:greenhouse:snow:large:002",
-      "placementReceipt": "sha256:292c64fcceb52db20ddee6a1c8852f462c7a7783b449936bc529bc732887939f#r1:greenhouse:snow:large:002",
-      "prefabQualificationReceiptSha256": "ed3d59e1aba963e2f9450715b59b295e831478c188d2b96ad4832a9beddbb393",
+      "prefabDependenciesSha256": "428a75b31c32f877702e38434656b6eb7e2f66576a748fa684adc6db4dd02ee8",
+      "native": "sha256:062580d630c62007ce33320cf36c784cd297aa4c844aee51f9d4e1129174799b#r4:healers-house:temperate:medium:02",
+      "originalVisual": "sha256:062580d630c62007ce33320cf36c784cd297aa4c844aee51f9d4e1129174799b#r4:healers-house:temperate:medium:02",
+      "functional": "sha256:9847576d9b6e3e06063f419de482ec4c56f2c1915fc332efd19a221dce2989e2#r4:healers-house:temperate:medium:02",
+      "placementReceipt": "sha256:1feed0815c05e0255dc309c7fa40e0768f1433aed366b2674f34bef42945877e#r4:healers-house:temperate:medium:02",
+      "prefabQualificationReceiptSha256": "768cafa867a5df7035cacc3963d7358cb557afcf1c04dc15250e511a64f068e6",
       "siteQualificationReceiptsSha256": [
-        "292c64fcceb52db20ddee6a1c8852f462c7a7783b449936bc529bc732887939f",
-        "d9c0d7f913a51b12f4bde0723cdf68bf48a07ed673bc68866e266a4390f57848"
+        "1feed0815c05e0255dc309c7fa40e0768f1433aed366b2674f34bef42945877e",
+        "a4b9d3f6d85a9a53b87a5c75852937311429564ab242ed29da13bf620aeb87d2"
       ],
-      "placementContractSha256": "8333c85c0e69db0309d49a0f756010bc5c3045300332699e05da61567745cc54",
-      "productionReceivingParity": {
-        "canonicalId": "r1:greenhouse:snow:large:002",
-        "sourceVersion": "5649715e2eec21de724e6e1665ef8f2b900bd22cb52eb3bcc58f3161a112585e",
-        "classes": [
-          "town"
-        ],
-        "turns": [
-          0
-        ],
-        "doorSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "overlaySha256": "50063f85bef3e6e51623c92acb09a8f58a9f12af2489c37c47d3ce83f3f8f9df"
-      }
+      "staffedJobEvidenceSha256": [
+        "9847576d9b6e3e06063f419de482ec4c56f2c1915fc332efd19a221dce2989e2",
+        "bce8ade03bae6e6ce0d7c74c4ec3b6ea65303dc8dacc115719758dff518b3635",
+        "3e725dc98168e2c56e66d24d5fea1cb989b53602037c1007cb07254628dbeae0",
+        "f80ecd44c0bc2848cdfe08b78dd86d1b199057d2a3865563549568fd07d79d61",
+        "4cb55516fd02aae9288972d26c55081405308f5819136ec0baba24d0e46d67e0",
+        "bd3d066450e42ef676a39b9161d1f4973f1784812cdc013d149d62df760228b4"
+      ]
     }
   ]
 }
