@@ -1,0 +1,250 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:-1:1",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      -385,
+      8,
+      1156
+    ],
+    "radius": 16,
+    "minY": 6,
+    "maxY": 8,
+    "bearingSamples": 20,
+    "surfaceMaterials": [
+      403,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 144,
+  "terrainCenter": [
+    -328,
+    1176
+  ],
+  "villageInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:library:enchanted-forest:medium:01",
+      "sourceVersion": "017ee28a21216a5e37abfa6a624302cca9621f9fa4b225cfd7ec589fae30c0a8",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 1,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          -301,
+          10,
+          1146
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "153562b130b17c4dc24ee2343e14e94c2adf3454fb72349a4b7660fd7963dac5",
+        "mountedEntrances": [
+          {
+            "at": [
+              -292,
+              12,
+              1151
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "collections",
+              "entranceToRoom": 6,
+              "forward": 6,
+              "reverse": 6
+            },
+            {
+              "kind": "reading-room",
+              "entranceToRoom": 26,
+              "forward": 26,
+              "reverse": 26
+            },
+            {
+              "kind": "catalogue",
+              "entranceToRoom": 16,
+              "forward": 16,
+              "reverse": 16
+            },
+            {
+              "kind": "oral-history",
+              "entranceToRoom": 12,
+              "forward": 12,
+              "reverse": 12
+            },
+            {
+              "kind": "scribe-studio",
+              "entranceToRoom": 28,
+              "forward": 28,
+              "reverse": 28
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                -279,
+                13,
+                1152
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -296,
+                13,
+                1153
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -281,
+                13,
+                1154
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -283,
+                13,
+                1155
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -270,
+                13,
+                1157
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -270,
+                13,
+                1160
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -282,
+                13,
+                1161
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -296,
+                13,
+                1163
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -293,
+                13,
+                1164
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -277,
+                13,
+                1164
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -294,
+                12,
+                1157
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                -297,
+                12,
+                1160
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "institutionRoad": {
+          "end": [
+            -294,
+            10,
+            1144
+          ],
+          "counts": {
+            "reserved": 3
+          },
+          "course": [
+            [
+              -292,
+              10,
+              1146
+            ],
+            [
+              -292,
+              10,
+              1145
+            ],
+            [
+              -292,
+              10,
+              1144
+            ],
+            [
+              -293,
+              10,
+              1144
+            ],
+            [
+              -294,
+              10,
+              1144
+            ]
+          ],
+          "retainedStart": [
+            -292,
+            10,
+            1145
+          ]
+        },
+        "pavedStageSha256": "67042bd7c9b3abc0699ce9366b5a8c7408817f74bebfea605b4a07bf504fae79"
+      }
+    }
+  ],
+  "worldMilliseconds": 7971,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 23209
+}
