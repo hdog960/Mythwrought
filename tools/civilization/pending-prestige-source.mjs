@@ -12,7 +12,7 @@ import { orientFoundationContact } from '../../src/civilization/settlement-found
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hearth-overlay.mjs';
 import { isHearthLiveMaterial, resolveHearthCell } from '../../src/civilization/hearth-materializer.mjs';
-import { authenticatePinnedBlueprint, openPinnedBuilderSources, readPinnedHearthDoors } from './pinned-builder-sources.mjs';
+import { authenticatePinnedBlueprint, openPinnedBuilderSources, readPinnedHearthDoors, readPinnedBlueprint } from './pinned-builder-sources.mjs';
 import { inspectPack5SourceAdmissibility } from './prestige-pack5-source-precheck.mjs';
 import { isTwoDoorOriginal, twoDoorContract } from './two-door-plan.mjs';
 
@@ -71,7 +71,7 @@ export function checkAuthoredUpperRoute(blueprint,mounted,turns) {
 }
 
 // Run once per batch. All code loaded below comes from the pinned checkout, never an input export name.
-export async function openPendingPrestigeSources(builder,production) {
+export async function openPendingPrestigeSources(builder,production,{geometryDirectory}={}) {
   const frozen=await openPinnedBuilderSources(builder);
   check(frozen.builderHead===pins.expectedBuilderHead,'foreign-builder');
   const load=name=>import(pathToFileURL(resolve(builder,name)));
@@ -85,7 +85,17 @@ export async function openPendingPrestigeSources(builder,production) {
     requireNewAlphaBuilding(subject);
     check(!registered.sourceVersion && !registered.placement && registered.settlements.length===0,'occupied-production-row');
     check(frozen.git('rev-parse',frozen.builderHead+':'+original.sourcePath)===original.sourceBlob,'changed-producer');
-    const inspected=await frozen.inherited.inspectPlacementSource(canonicalId,sourceVersion);
+    let inspected;
+    if(geometryDirectory&&original.versionBasis!=='compiled-cells-and-source'&&canonicalId.startsWith('r4:schoolhouse:')){
+      const entry=frozen.inherited.get(canonicalId),fixturePath='docs/building-pool/unified/qualification/fixture-placement-candidates.json'; check(frozen.git('hash-object',fixturePath)===frozen.git('rev-parse',frozen.builderHead+':'+fixturePath),'changed-fixture-index'); const fixtureIndex=JSON.parse(await readFile(resolve(builder,fixturePath),'utf8'));
+      check(fixtureIndex.schema==='mythwrought.unified-fixture-placement-candidates.v1'&&Array.isArray(fixtureIndex.rows),'unverified-fixture-index');
+      const matching=fixtureIndex.rows.filter(r=>r.canonicalId===canonicalId&&r.sourceVersion===sourceVersion);
+      if(entry?.sourceVersion===sourceVersion&&entry.category==='schoolhouse'&&!matching.length){
+        const {blueprint}=await readPinnedBlueprint(frozen.inherited,original,geometryDirectory);
+        inspected={entry,fixture:null,blueprint};
+      }
+    }
+    inspected??=await frozen.inherited.inspectPlacementSource(canonicalId,sourceVersion);
     const {entry,fixture,blueprint}=inspected;
     const payloadSha256=authenticatePinnedBlueprint(blueprint,original);check(original.versionBasis==='compiled-cells-and-source'||payloadSha256===sourceVersion,'requires-separate-payload-version');
     const readTransfer=()=>({original:structuredClone(original),payload:Buffer.from(JSON.stringify(blueprint)),payloadSha256});

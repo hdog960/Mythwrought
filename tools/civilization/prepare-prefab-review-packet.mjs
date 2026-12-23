@@ -49,7 +49,7 @@ const builderDigests = a => [a.native, a.builderVisuals, a.installedPaintAndSilh
   a.archivedPhysicalSha256].filter(value => digest.test(value ?? ''));
 
 /** Deterministic unsigned owner-review packet, or exact per-candidate refusals. No approvals, pins or writes. */
-export async function preparePrefabReviewPacket({ root, manifest, builderEvidence, pendingBuilder, frozenBuilder = pendingBuilder ?? process.env.BUILDER, read = readFile }) {
+export async function preparePrefabReviewPacket({ root, manifest, builderEvidence, pendingBuilder, geometryDirectory, frozenBuilder = pendingBuilder ?? process.env.BUILDER, read = readFile }) {
   if (manifest?.schema !== 'mythwrought.prefab-review-manifest.v1' || !Array.isArray(manifest.candidates))
     throw Error('Expected a mythwrought.prefab-review-manifest.v1 manifest');
   // Compare real current Git-tracked bytes before constructing any proof pins.
@@ -67,7 +67,7 @@ export async function preparePrefabReviewPacket({ root, manifest, builderEvidenc
     const { bindPendingWriterSources } = await import('./prestige-qualification-flow.mjs');
     const entries = await Promise.all(manifest.candidates.map(async candidate => typeof candidate.placement === 'string' ?
       { ...candidate, placement: JSON.parse(await tryRead(candidate.placement) ?? 'null') } : candidate));
-    pending = await bindPendingWriterSources({ root, builder: pendingBuilder, entries });
+    pending = await bindPendingWriterSources({ root, builder: pendingBuilder, entries, geometryDirectory });
     if (sha(approvalsBytes) !== pending.approvalsSha256) throw Error('Pending source catalog baseline changed');
   }
   const seenSubjects = new Map();

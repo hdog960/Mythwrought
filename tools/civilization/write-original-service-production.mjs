@@ -253,7 +253,7 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
     const { bindPendingWriterSources } = await import('./prestige-qualification-flow.mjs');
     const bindStarted=performance.now();
     counts.writerSourceBinds++;
-    pending = await bindPendingWriterSources({ root: ports.root ?? process.cwd(), builder: ports.pendingBuilder,
+    pending = await bindPendingWriterSources({ root: ports.root ?? process.cwd(), builder: ports.pendingBuilder, geometryDirectory: ports.geometryDirectory,
       entries: reviewedEntries.map(review => review.entry) });
     assert.equal(expectedApprovalSha256, pending.approvalsSha256, 'Pending source catalog baseline changed');
     assert.deepEqual([ports.builderHead, ports.builderTree], [pending.builderHead, pending.builderTree]);

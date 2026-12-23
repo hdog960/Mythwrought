@@ -153,7 +153,7 @@ async function readProduction(root) {
 // Precursor needs no road, save, pose or installed site. Reports are never read back as authority.
 export function preparePendingSources(input) { return pendingBatch(input); }
 
-async function pendingBatch({root,builder,ids},transfers) {
+async function pendingBatch({root,builder,ids,geometryDirectory},transfers) {
   const {ordinaryVillageHealerSources}=await import('../../src/civilization/ordinary-village-healer.mjs');
   const {registeredLibrarySources}=await import('../../src/civilization/ordinary-registered-library.mjs');
   const {villageCivicHallSources}=await import('../../src/civilization/original-civic-hall.mjs');
@@ -163,7 +163,7 @@ async function pendingBatch({root,builder,ids},transfers) {
   const {openPendingPrestigeSources}=await import('./pending-prestige-source.mjs');
   root=await realpath(root);
   const {production}=await readProduction(root);
-  const opened=await openPendingPrestigeSources(resolve(root,builder),production);
+  const opened=await openPendingPrestigeSources(resolve(root,builder),production,{geometryDirectory});
   const setupMs=Math.round(performance.now()-started);
   const records=[];
   for(const id of ids){
@@ -185,9 +185,9 @@ async function pendingBatch({root,builder,ids},transfers) {
 
 // Both the unsigned packet and the owner's writer re-open the frozen source. A serialized
 // report is never an input. Never infer classes, role, evidence or an approval from a binding.
-export async function bindPendingWriterSources({root,builder,entries}){
+export async function bindPendingWriterSources({root,builder,entries,geometryDirectory}){
   const transfers=[];
-  const batch=await pendingBatch({root,builder,ids:entries.map(e=>e.canonicalId)},transfers);
+  const batch=await pendingBatch({root,builder,ids:entries.map(e=>e.canonicalId),geometryDirectory},transfers);
   const bound=entries.map((entry,i)=>{
     const record=batch.records[i], exact=record.writerSource;
     check(exact && exact.canonicalId===entry.canonicalId && exact.sourceVersion===entry.sourceVersion &&
