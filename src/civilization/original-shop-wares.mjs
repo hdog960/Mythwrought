@@ -44,7 +44,9 @@ export const fourWindsWares = Object.freeze([
 // and a genuine live workday remain independently required.
 export const reviewedGeneralStoreWares=Object.freeze([
  Object.freeze({canonicalId:'r2:general-store:temperate:small:01',policy:'adventure:ad6:hearthlane-dried-produce-daily-v1',item:sunbarterWesternProduceWare.item,capacity:8,dailyTopUp:true}),
- Object.freeze({canonicalId:'r2:general-store:mountain:small:01',policy:'adventure:ad6:highcrag-provisions-daily-v1',item:switchbackMountainProvisionsWare.item,capacity:8,dailyTopUp:true})
+ Object.freeze({canonicalId:'r2:general-store:mountain:small:01',policy:'adventure:ad6:highcrag-provisions-daily-v1',item:switchbackMountainProvisionsWare.item,capacity:8,dailyTopUp:true}),
+ Object.freeze({canonicalId:'r2:general-store:mountain:small:02',policy:'adventure:ad6:cragberry-east-gate-daily-v1',item:switchbackMountainProvisionsWare.item,capacity:8,dailyTopUp:true}),
+ Object.freeze({canonicalId:'r2:general-store:temperate:small:04',policy:'adventure:ad6:maplebrook-crossway-daily-v1',item:sunbarterWesternProduceWare.item,capacity:8,dailyTopUp:true})
 ]);
 // Each original shop or stall owns its workday stock. Both bookshops have travel shelves.
 export const originalShopWares = Object.freeze([

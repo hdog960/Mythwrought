@@ -201,9 +201,11 @@ async function attachReviewedGeneralStore(ports,scope,{catalog,readCatalog,roads
   if(world?.seed!==scope.seed||!isCurrent())return settlement;
   const {receipt:placement,paving,placementSha256,pavedStageSha256}=await inspectCombinedVillagePlacement({indexedDB:ports.indexedDB,identity:scope,isCurrent,includePaving:true});
   const plots=paving&&isCurrent()?readVillageCohortPlacements(placement.request.evidence,placement.outcome):null;
-  if(!plots?.some(p=>p.canonicalId==='r2:general-store:mountain:small:01'||p.canonicalId==='r2:general-store:temperate:small:01'))return settlement;
+  if(!plots?.length)return settlement;
+  const receiver=await import('./ordinary-reviewed-general-store.mjs').catch(()=>null);
+  if(!receiver||!isCurrent()||!plots.some(receiver.reviewedGeneralStoreSourceForPlot))return settlement;
   const actualCatalog=catalog??await Promise.resolve().then(readCatalog).catch(()=>null);
-  const store=await import('./ordinary-reviewed-general-store.mjs').then(m=>m.openReviewedGeneralStore({...ports,isCurrent},{scope,placement,paving,placementSha256,pavedStageSha256},{roads,catalog:actualCatalog})).catch(()=>null);
+  const store=await receiver.openReviewedGeneralStore({...ports,isCurrent},{scope,placement,paving,placementSha256,pavedStageSha256},{roads,catalog:actualCatalog}).catch(()=>null);
   if(!store||!isCurrent())return settlement;
   const previous=settlement?.observe,trade=routeStockSettlementVenues([...(settlement?.isTradeAvailable&&settlement?.openCommerce?[settlement]:[]),store.venue]);
   const descriptors=settlement?Object.getOwnPropertyDescriptors(settlement):{};

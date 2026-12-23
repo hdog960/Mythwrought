@@ -1,3 +1,4 @@
+import {mayInspectNamedFeatureFaceNeighbor} from './named-feature-face-reservation.mjs';
 import { isBiome130BlockId } from '../biome130-registry.mjs';
 import { LEGACY_WORLD_MIN_Y, WORLD_MAX_Y } from '../depth.mjs';
 import { keepLegacyGroveTree } from '../manual-biomes/environment-v7.mjs';
@@ -293,7 +294,8 @@ function inspectNaturalCell(world, at, action, { reservedAt = null, knownEmptyOw
     for (const [dx, dy, dz] of neighbors) {
       const cell = [at[0] + dx, at[1] + dy, at[2] + dz];
       if (!validCell(cell)) return blocked('unknown-neighbor', cell, material);
-      const reason = placedSourceAt(world, base, readers, cell, reservedAt) ?? protectedTerrainAt(world, base, cell, action, allowOrdinaryCaveFill,
+      const faceReservation = action==='fill'&&dy===0&&(dx!==0||dz!==0)&&mayInspectNamedFeatureFaceNeighbor(world,at,cell,reservedAt)?null:reservedAt;
+      const reason = placedSourceAt(world, base, readers, cell, faceReservation) ?? protectedTerrainAt(world, base, cell, action, allowOrdinaryCaveFill,
         naturalCaveStoneNeighbor===true&&(dy===-1||dy===0&&(dx!==0||dz!==0)||
           dy===1&&allowVerifiedCaveShelfAbove===true&&isPrestigeOrdinaryCaveStoneShelf(world,cell,{reservedAt,knownEmptyOwners})),
         action==='fill'&&dy===-1, snowTreeCut&&action==='cut'&&Boolean(dx||dy||dz),snowHillCut&&action==='cut',snowHillFillNeighbor&&action==='fill'&&Boolean(dx||dy||dz));

@@ -1,8 +1,12 @@
-import {inspectRegisteredSchool} from '../../src/civilization/ordinary-registered-school.mjs';
-import {generalStoreSources,prepareReviewedGeneralStore} from '../../src/civilization/original-general-store.mjs';
+import {inspectRegisteredSchool} from "../../src/civilization/ordinary-registered-school.mjs";
+import {fitAuthoredWorkerDoorways} from '../../src/civilization/worker-doorway-course.mjs';
+import {waterImmersion} from '../../src/physics.mjs';
+import {projectMountainMerchantFootprint} from '../../src/civilization/mountain-merchant-tree-projection.mjs';
+import {claimedColumns} from './plan-initial-prestige-frontage.mjs';
+import {generalStoreSources,prepareReviewedGeneralStore,reviewedGeneralStorePlacement} from '../../src/civilization/original-general-store.mjs';
 import {reviewedGeneralStoreStreet} from '../../src/civilization/ordinary-reviewed-general-store.mjs';
 import {institutionRoadIntermediatesClear} from './rank-local-road-outlets.mjs';
-import {prepareOrdinaryInstitutionHill,ordinaryTheaterHillDoorLanes,supportsOrdinaryInstitutionHillBiome,readOrdinaryInstitutionHillTreeProbe} from '../../src/civilization/ordinary-theater-hill.mjs';
+import {prepareOrdinaryInstitutionHill,prepareOrdinaryMerchantHill,chooseMerchantHillBase,ordinaryTheaterHillDoorLanes,supportsOrdinaryInstitutionHillBiome,readOrdinaryInstitutionHillTreeProbe} from '../../src/civilization/ordinary-theater-hill.mjs';
 import {readVillagePlacementSave,draftVillagePlacementStorage} from '../../src/civilization/placement-save-repair.mjs';
 import {settlementCellProtected} from '../../src/civilization/site-discovery.mjs';
 import {WORLD_MAX_Y} from '../../src/depth.mjs';
@@ -110,6 +114,16 @@ const storeBankOption=selection.find(v=>v.startsWith('--village-general-store-ba
 const villageGeneralStoreProbe=Boolean(storeBankOption);
 const storeBankRaw=storeBankOption&&await readFile(storeBankOption.slice('--village-general-store-bank='.length));
 const storeBank=storeBankRaw&&JSON.parse(storeBankRaw);
+let retainedMerchantHill;
+if(storeBank?.retainedMerchantHill){
+  const {path,sha256}=storeBank.retainedMerchantHill,raw=await readFile(path);assert.equal(createHash('sha256').update(raw).digest('hex'),sha256,'Changed actual retained merchant hill evidence');
+  const old=JSON.parse(raw),row=old.results.find(r=>r.canonicalId===storeBank.source.canonicalId&&r.sourceVersion===storeBank.source.sourceVersion);
+  assert.deepEqual(old.site,storeBank.site);assert.equal(old.saveUnchanged,true);assert.equal(row.state,'exception');
+  assert.equal(row.mountedRefusals.length,1);assert(['Builder orientation must be north/east/south/west or 0..3','Mounted merchant workplace and exact fixtures/route refused'].includes(row.mountedRefusals[0].reason));
+  const {origin,turns}=row.mountedRefusals[0];assert.equal(turns,0);assert.deepEqual([origin[0],origin[2]],storeBank.preflight.mountainTreeOrigin);
+  assert(row.merchantHillMeasurement?.grade?.courses.length===2&&row.merchantTreeProjection?.contacts.length>0);
+  retainedMerchantHill={origin,measurement:row.merchantHillMeasurement,tree:row.merchantTreeProjection,sha256};
+}
 let storeRetry;
 if(storeBank?.retry){const {path,sha256,origin}=storeBank.retry,raw=await readFile(path);assert.equal(createHash('sha256').update(raw).digest('hex'),sha256,'Changed causal merchant refusal evidence');const old=JSON.parse(raw),row=old.results.find(r=>r.canonicalId===storeBank.source.canonicalId&&r.sourceVersion===storeBank.source.sourceVersion),failure=row?.mountedRefusals?.find(r=>JSON.stringify(r.origin)===JSON.stringify(origin));
  assert.deepEqual(old.site,storeBank.site);assert.equal(old.saveUnchanged,true);assert.equal(row.state,'exception');assert.equal(failure?.turns,0);assert.equal(failure?.reason,'Missing certified structural mount at '+origin.map((v,i)=>v+[2,4,3][i]).join(','));storeRetry=origin;
@@ -347,11 +361,25 @@ function prepareScopedAccess(world, storage, survey, candidate, expandedManual14
     // The first reserved exterior cell stays natural. Only this exact,
     // mounted, bidirectional step may seed the remaining public road.
     let roadStart=start, naturalPrefix=[];
+    if(hill.merchantGrade){
+      // The exact installed merchant hill already owns two stock-verified
+      // exterior grade courses. Preserve the actual grade as a natural
+      // approach rather than treating fresh, authenticated brush support as
+      // an unrelated saved reservation when expanding the public road.
+      const courses=hill.merchantGrade.courses;
+      if(!Array.isArray(courses)||courses.length!==2||courses.some(c=>!Array.isArray(c)||c.length<3||c.some(([a,,b])=>outsideSearch(a,b)||water(a,b)))||!verifyPavedVillageConnections(world,courses).ok)return {ok:false,state:'merchant-grade-prefix-unverified',counts};
+      const matching=courses.find(c=>c.some(p=>p.join()===start.join())||Math.abs(c[0][0]-start[0])+Math.abs(c[0][2]-start[2])===1&&verifyPavedVillageConnections(world,[[start,c[0]]]).ok);
+      if(!matching)return {ok:false,state:'merchant-grade-prefix-not-at-mounted-entrance',counts,start,courses};
+      const i=matching.findIndex(p=>p.join()===start.join());
+      const prefix=i>=0?matching.slice(i):[start,...matching];
+      if(!verifyPavedVillageConnections(world,[prefix]).ok)return {ok:false,state:'merchant-grade-prefix-not-bidirectional',counts};
+      roadStart=prefix.at(-1);naturalPrefix=prefix.slice(0,-1);
+    }
     const facing=candidate.plan.entrances[0]?.facing;
     const dir={north:[0,-1],east:[1,0],south:[0,1],west:[-1,0]}[facing];
     const [ox,,oz]=candidate.plan.origin,[w,,d]=hill.dimensions;
     const [wx,wz]=candidate.plan.turns%2?[d,w]:[w,d];
-    if(dir){
+    if(dir&&!hill.merchantGrade){
       const u=x+dir[0],v=z+dir[1],ground=column(u,v);
       const exterior=u===ox-1&&facing==='west'||u===ox+wx&&facing==='east'||
         v===oz-1&&facing==='north'||v===oz+wz&&facing==='south';
@@ -369,7 +397,7 @@ function prepareScopedAccess(world, storage, survey, candidate, expandedManual14
     offsets.sort((a,b)=>a.distance-b.distance||a.dx-b.dx||a.dz-b.dz);
     for(const {dx,dz} of offsets){
       if(!hill.current())return {ok:false,state:'institution-road-deadline',counts};
-      const u=x+dx,v=z+dz;
+      const u=(hill.merchantGrade?roadStart[0]:x)+dx,v=(hill.merchantGrade?roadStart[2]:z)+dz;
       if(own(u,v)){tally('reserved');continue;}
       const bearing=column(u,v);
       if(!bearing||bearing.water){tally(bearing?.water?'water':'no-bearing');continue;}
@@ -456,7 +484,7 @@ for (const canonicalId of ids) {
     if (institutionProbe && !isOriginalInstitutionBlueprint(blueprint)) throw Error('Expected an original ' + classification + ' institution');
     if(generalSource){
       assert.deepEqual(storeBank.source,{canonicalId,sourceVersion,placementContractSha256:generalSource.placementSha256});assert.equal(sourceVersion,generalSource.sourceVersion);general=await prepareReviewedGeneralStore(blueprint,sourceVersion);assert(general);
-      contract=createTradeFixtureContract(blueprint,{sourceVersion,turns:0,maxFoundationCells:blueprint.voxels.filter(v=>v.kind==='foundation').length*4});
+      contract=await reviewedGeneralStorePlacement(blueprint,sourceVersion,createTradeFixtureContract(blueprint,{sourceVersion,turns:0,maxFoundationCells:blueprint.voxels.filter(v=>v.kind==='foundation').length*4}),createPlacementContract);assert(contract);
       assert.equal(createHash('sha256').update(JSON.stringify(contract)).digest('hex'),generalSource.placementSha256);
       assert.deepEqual([site.biome,storeBank.site.biome],[generalSource.biome,generalSource.biome]);
     } else if (scopedService) {
@@ -608,7 +636,22 @@ for (const canonicalId of ids) {
   const fixedOrigins = retained ? [retained.origin] : general&&storeRetry?[storeRetry]:moduleRetryOrigins;
   const fixedPose = fixedOrigins.length > 0;
   const isFixedOrigin = origin => fixedOrigins.some(fixed => fixed.every((coordinate, axis) => coordinate === origin[axis]));
-  if (!terrain && !fixedPose) {
+  let merchantTreeProjection, merchantTreeOrigin;
+  if(general&&storeBank?.preflight?.mountainTreeOrigin){
+    assert.equal(site.biome,'mountain');merchantTreeOrigin=storeBank.preflight.mountainTreeOrigin;
+    assert(Array.isArray(merchantTreeOrigin)&&merchantTreeOrigin.length===2&&merchantTreeOrigin.every(Number.isSafeInteger));
+    const [x,z]=merchantTreeOrigin,[w,,d]=contract.dimensions;
+    assert(terrainReach>=32&&surveySite.center[0]===x+Math.floor(w/2)&&surveySite.center[2]===z+Math.floor(d/2));
+    if(!world.pack3Runtime)mountSettlementConstruction(world,storage,{allowCompactPack1:true,includePack3:true});
+    const claimRecords=new Map(),claimed=claimedColumns(world.base,x-16,z-16,x+w+16,z+d+16,world,undefined,undefined,true,claimRecords);
+    assert(claimed,'Mountain merchant owner coverage missing');
+    const independentReservedAt=(a,_y,b)=>outsideRegion(a,b)||occupiedLot(a,b)||a<x-16||a>x+w+16||b<z-16||b>z+d+16;
+    const reservedAt=(a,y,b)=>independentReservedAt(a,y,b)||claimed.has(a+','+b);
+    const deadline=performance.now()+55000;
+    merchantTreeProjection=projectMountainMerchantFootprint(world,site,generalSource,contract,merchantTreeOrigin,{reservedAt,independentReservedAt,claimRecords,current:()=>performance.now()<deadline});
+    if(!merchantTreeProjection.ok){const refusal={canonicalId,sourceVersion,role,state:'exception',attempts:0,merchantTreeRefusal:{reason:merchantTreeProjection.reason,at:merchantTreeProjection.at}};results.push(refusal);console.log(JSON.stringify(refusal));continue;}
+  }
+  if (!terrain && !fixedPose&&!merchantTreeProjection) {
     const scan = scanVillageBearingTerrain(world, surveySite, bearing, () => true, terrainReach ?? (wideSurvey ? 256 : 192));
     let step = scan.next();
     while (!step.done) step = scan.next();
@@ -616,7 +659,8 @@ for (const canonicalId of ids) {
   }
   const [width, , depth] = contract.dimensions;
   const [extentX, extentZ] = contract.orientations[0] % 2 ? [depth, width] : [width, depth];
-  const centers = fixedPose ? fixedOrigins.map(([x, y, z]) =>
+  if(retainedMerchantHill){assert.deepEqual(merchantTreeProjection.contacts,retainedMerchantHill.tree.contacts);assert.deepEqual(merchantTreeProjection.plan.trees,retainedMerchantHill.tree.trees);assert.deepEqual(merchantTreeProjection.tops,retainedMerchantHill.tree.tops);}
+  const centers = merchantTreeProjection?[surveySite.center]:fixedPose ? fixedOrigins.map(([x, y, z]) =>
     [x + Math.floor(extentX / 2), y, z + Math.floor(extentZ / 2)]) :
     rankExactVillageFoundationCenters(surveySite, contract, terrain, (wideSurvey || terrainReachFlag) ? outsideSearch : () => false,
       [], terrainReach ?? (wideSurvey ? 320 : 240), Boolean(hearthEntry));
@@ -653,19 +697,20 @@ for (const canonicalId of ids) {
     return materialAlignments.get(alignment);
   }
   let attempts = 0, indexedRefusals = 0, screenedPoseRefusals = 0, footingProbes = 0, impossibleFootings = 0;
-  for (let offset = 0; offset < centers.length && promising.length < 4; offset += 8) {
-    const search = scanHearthPlot(world, site, contract, planBuildingPlacement, classification, {
+  for (let offset = 0; !retainedMerchantHill&&offset < centers.length && promising.length < 4; offset += 8) {
+    const search = scanHearthPlot(merchantTreeProjection?.view??world, site, contract, planBuildingPlacement, classification, {
       centers: centers.slice(offset, offset + 8), radius: fixedPose ? 1 : homeReport ? 16 : 8, stride: 1, tradeApproach: !hearthEntry,
       supportApproach: Boolean(hearthEntry), detourApproach: Boolean(hearthEntry),
       adaptFootingTerrain: boundedFooting,
       ...(boundedFooting && !fixedPose && { screenFootingFoundation: (x, z, turns, fills) =>
         screenIndexedFoundation(terrain, contract, x, z, turns, fills) }),
       ...((wideSurvey || terrainReachFlag) && { isReserved: outsideSearch }),
-      screenFoundation: (x, z, turns) => fixedPose ?
+      screenFoundation: (x, z, turns) => merchantTreeProjection?(x===merchantTreeOrigin[0]&&z===merchantTreeOrigin[1]&&turns===0?undefined:'different-retained-merchant-tree-pose'):fixedPose ?
         fixedOrigins.some(([originX, , originZ]) => x === originX && z === originZ) ? undefined : 'different-retained-pose' :
         screenIndexedFoundation(terrain, contract, x, z, turns),
       screenPose: screenMaterialBudget,
       acceptPlacement(candidate) {
+        if (merchantTreeProjection&&(candidate.plan.origin[0]!==merchantTreeOrigin[0]||candidate.plan.origin[2]!==merchantTreeOrigin[1]))return 'changed-merchant-tree-pose';
         if (fixedPose && !isFixedOrigin(candidate.plan.origin)) return 'changed-retained-foundation';
         const key = [candidate.plan.turns, ...candidate.plan.origin].join(',');
         if (seenPlots.has(key)) return 'already-tested-pose';
@@ -685,7 +730,7 @@ for (const canonicalId of ids) {
     for (const [reason, count] of Object.entries(step.value.refusals)) refusals[reason] = (refusals[reason] ?? 0) + count;
   }
   const mountedRefusals = [];
-  const institutionHillRefusals = [], hillProofs = new WeakMap();
+  const institutionHillRefusals = [], hillProofs = new WeakMap();let merchantHillMeasurement;
   if (!promising.length && villageInstitutionProbe && institution && !fixedPose && !retainedWorld &&
       generator === 'mythwrought-world-ascension-v120' && supportsOrdinaryInstitutionHillBiome(site.biome)) {
     if(!world.pack3Runtime)mountSettlementConstruction(world,storage,{allowCompactPack1:true,includePack3:true});
@@ -729,14 +774,33 @@ for (const canonicalId of ids) {
       if(promising.length)break;
     }
   }
+  // This is the one exact previously admitted tree-projection footprint, not a new search.
+  // A stock 5-cell cut/10-cell grounded natural hill may solve the real depth refusal.
+  if(!promising.length&&merchantTreeProjection&&storeBank.preflight.allowStockMerchantHill===true&&(retainedMerchantHill||refusals['foundation-depth'])){
+    const selection=chooseMerchantHillBase(merchantTreeProjection.tops),[x,z]=merchantTreeOrigin;
+    if(!selection)institutionHillRefusals.push({reason:'merchant-hill-depth-envelope',tops:merchantTreeProjection.tops});
+    else {
+      const pose={origin:[x,selection.baseY,z],turns:0},scope={seed,generator,site:site.id},serialized=JSON.stringify(storeBank.before),deadline=performance.now()+55000;
+      const current=()=>performance.now()<deadline;
+      const proof=await prepareOrdinaryMerchantHill(world,{scope,before:serialized,beforeSha256:storeBank.beforeSha256,site,pose,contract,blueprint,probes:merchantTreeProjection.contacts,reservedAt:merchantTreeProjection.reservedAt,current});
+      if(!proof.ok)institutionHillRefusals.push({pose,selection,reason:proof.reason,at:proof.at});
+      else {
+        merchantHillMeasurement={trees:proof.rows.trees.cells.length,cuts:proof.rows.cuts.length,brush:proof.rows.brush.edits.length,grade:proof.rows.merchantGrade};
+        if(retainedMerchantHill){assert.deepEqual(pose.origin,retainedMerchantHill.origin);assert.deepEqual(merchantHillMeasurement,retainedMerchantHill.measurement);}
+        const scan=scanHearthPlot(proof.view,site,contract,planBuildingPlacement,classification,{centers:[[surveySite.center[0],selection.baseY,surveySite.center[2]]],radius:1,stride:1,tradeApproach:true,isReserved:outsideSearch,screenPose:screenMaterialBudget,screenFoundation:(a,b,t)=>a===x&&b===z&&t===0?undefined:'different-merchant-hill-pose',acceptPlacement(candidate){if(JSON.stringify(candidate.plan.origin)!==JSON.stringify(pose.origin))return 'different-merchant-hill-height';promising.push(candidate);hillProofs.set(candidate,{proof:proof.proof,current,dimensions:contract.dimensions,merchant:true,merchantGrade:proof.rows.merchantGrade});return true;}});
+        let step;do{step=scan.next();}while(!step.done&&current());
+        if(!promising.length)institutionHillRefusals.push({pose,selection,reason:'no-projected-merchant-native-fit',refusals:step.done?step.value.refusals:null});
+      }
+    }
+  }
   let accepted, diagnosedApproach = false;
   for (const candidate of promising) {
-    const { plan } = candidate;
+    const { plan } = candidate;let capturedMerchantPlacement;
     try {
       const hill=hillProofs.get(candidate);
-      const survey = { site, plots: [{ candidate }], isCurrent: hill?.current ?? (() => true), ...(hill && {ordinaryInstitutionHill:hill.proof}) };
+      const survey = { site, plots: [{ candidate }], isCurrent: hill?.current ?? (() => true), ...(hill && (hill.merchant?{ordinaryMerchantHill:hill.proof}:{ordinaryInstitutionHill:hill.proof})),...(!hill&&merchantTreeProjection?.contacts.length&&{trees:{kind:'ordinary-mountain-merchant',contacts:merchantTreeProjection.contacts,reservedAt:merchantTreeProjection.reservedAt,record:merchantTreeProjection.record,before:JSON.stringify(storeBank.before)}}) };
       const catalog = { loadBlueprint: (id, scope) => id === canonicalId && scope.version === sourceVersion &&
-        scope.settlement === classification ? blueprint : null, ...(hill && {get:id=>id===canonicalId?{canonicalId,sourceVersion,placement:contract,settlements:[classification]}:null}) };
+        scope.settlement === classification ? blueprint : null, ...((hill||merchantTreeProjection) && {get:id=>id===canonicalId?{canonicalId,sourceVersion,placement:contract,settlements:[classification]}:null}) };
       const resolveManual14Source = moduleCells && (source => resolveOriginalManual14Construction({
         ...catalog,
         get: id => id === canonicalId ? { canonicalId, sourceVersion, placement: contract, settlements: [classification] } : null,
@@ -746,6 +810,7 @@ for (const canonicalId of ids) {
       let readback;
       const stage = await writer.stageForWorld(storage, { resolveManual14Source }, value => { readback = value; });
       assert.ok(stage.ok && readback.reopened?.source === 'primary');
+      if(general)capturedMerchantPlacement={scope:stage.scope,placement:stage.record};
       const { world: cold } = readback.reopened;
       const { expandedManual14Store } = readback;
       mountSettlementConstruction(cold, readback.storage, { allowCompactPack1: readback.allowCompactPack1, expandedManual14Store });
@@ -852,10 +917,21 @@ for (const canonicalId of ids) {
         }
       } else if(general){
         const plot={canonicalId,sourceVersion,origin:plan.origin,turns:plan.turns};
-        const [workday]=inspectVillageWorkplaces(cold,[plot],[general.role]);assert(workday?.publicCell,'Mounted merchant workplace and exact fixtures/route refused');
-        const transform=tradePlacementTransform(blueprint,plan),local=generalSource.key==='highcrag-exchange'?[[6,2,1],[7,2,1],[8,2,1],[8,2,2]]:[[6,2,1],[6,2,2],[6,2,3],[6,2,4]],course=local.map(at=>{const [x,feet,z]=transform(at);return {x,feet,z};});
-        const forward=traverseRetainedDescent(cold,course),reverse=traverseRetainedDescent(cold,course.toReversed());assert(forward.ok&&reverse.ok,'Mounted public source corridor refused');
-        interiors={role:'shopkeeper',nativeWorkday:{route:workday.route,publicCell:workday.publicCell,fixtures:general.role.fixtures,sourceOwnedUpper:general.skip,lanternMoves:general.moves,lanternSupports:general.supports},publicCourse:{forward,reverse}};
+        const workplaceRefusals=[],[workday]=inspectVillageWorkplaces(cold,[plot],[general.role],{onRefusal:r=>workplaceRefusals.push(r)});
+        if(!workday?.publicCell){await writeFile(output+'.'+canonicalId.replaceAll(':','-')+'.unaccepted-merchant-workplace-diagnostic.json',JSON.stringify({authority:false,scope:stage.scope,plot,placement:stage.record,workplaceRefusals})+'\n',{flag:'wx'});}
+        assert(workday?.publicCell,JSON.stringify({reason:'Mounted merchant workplace and exact fixtures/route refused',workplaceRefusals}));
+        const transform=tradePlacementTransform(blueprint,plan),locals=generalSource.paired?.publicCourses.map(c=>c.route)??[generalSource.key==='highcrag-exchange'?[[6,2,1],[7,2,1],[8,2,1],[8,2,2]]:[[6,2,1],[6,2,2],[6,2,3],[6,2,4]]];
+        const publicCourses=locals.map(local=>{
+          let course=local.map(at=>{const [x,feet,z]=transform(at);return {x,feet,z};});
+          if(generalSource.paired){
+            const centered=local.map(([x,y,z])=>[x+.5,y,z+.5]),doorways=generalSource.paired.doors.filter(d=>local.some(at=>at.join(',')===d.at.join(','))).map(d=>({...d,plannedClosure:'pack2:020'}));
+            const fitted=fitAuthoredWorkerDoorways(cold,{local:centered,doorways,turns:plan.turns,at:transform,playerAt:p=>transform(p,0),certifiedEndpoints:true,check:([x,feet,z])=>!collides(cold,x,feet,z)&&collides(cold,x,feet-.002,z)&&waterImmersion(cold,{x,feet,z})===0});
+            assert(fitted,'Mounted original public paired doorway fit refused');course=fitted.map(([x,feet,z])=>({x:x-.5,feet,z:z-.5}));
+          }
+          const forward=traverseRetainedDescent(cold,course),reverse=traverseRetainedDescent(cold,course.toReversed());assert(forward.ok&&reverse.ok,JSON.stringify({reason:'Mounted public source corridor refused',forward,reverse}));return{forward,reverse,...(generalSource.paired&&{course})};
+        });
+        if(generalSource.paired)assert(plan.entrances.every(e=>hasWalkableSettlementEntrance(cold,candidate,e)),'Both exact original paired leaves must have real access');
+        interiors={role:'shopkeeper',nativeWorkday:{route:workday.route,publicCell:workday.publicCell,fixtures:general.role.fixtures,sourceOwnedUpper:general.skip,lanternMoves:general.moves,lanternSupports:general.supports},publicCourse:publicCourses[0],...(generalSource.paired&&{pairedPublicCourses:publicCourses})};
       } else if (isOriginalModuleBlueprint(blueprint)) interiors = verifyOriginalModuleNavigation(cold, blueprint, plan);
       else if (Array.isArray(blueprint.voxels)) {
         const at = tradePlacementTransform(blueprint, plan);
@@ -882,7 +958,7 @@ for (const canonicalId of ids) {
           const {course,retainedStart}=scopedRoad.institutionRoad;
           if(retainedStart)assert.ok(!paved.road.some(({at})=>at[0]===retainedStart[0]&&at[2]===retainedStart[2]),'Institution natural approach was paved');
           assert.ok(verifyPavedVillageConnections(reopened.world,[course]).ok,'Cold institution whole road is not bidirectional');
-          verifyOriginalInstitution(reopened.world,blueprint,institution,plan,hearthsDoorCrossing);
+          if(!hill.merchant)verifyOriginalInstitution(reopened.world,blueprint,institution,plan,hearthsDoorCrossing);
           assert.ok(hill.current(),'Institution hill deadline or source changed');
         }
         if(villageInstitutionProbe&&canonicalId==='r4:schoolhouse:temperate:medium:01'){
@@ -934,6 +1010,7 @@ for (const canonicalId of ids) {
       accepted = placementEvidence;
       break;
     } catch (error) {
+      if(capturedMerchantPlacement)await writeFile(output+'.'+canonicalId.replaceAll(':','-')+'.unaccepted-mounted-stage.json',JSON.stringify({authority:false,...capturedMerchantPlacement,refusal:error.message})+'\n',{flag:'wx'});
       mountedRefusals.push({ origin: plan.origin, turns: plan.turns, type: error.name, reason: error.message,
         ...(error.sectionKey && { sectionKey: error.sectionKey }) });
     }
@@ -942,7 +1019,7 @@ for (const canonicalId of ids) {
     state: accepted ? 'native-placement' : 'exception', centers: centers.length,
     attempts, indexedRefusals, screenedPoseRefusals, ...(boundedFooting && { footingProbes, impossibleFootings }), refusals, mountedRefusals, ...(institutionHillRefusals.length&&{institutionHillRefusals}),
     ...(retryModuleBatch && { retriedModuleOrigins: moduleRetryOrigins, sectionRefusals: [...retrySectionRefusals.values()] }),
-    ...(refusedTurns.length && { refusedTurns }), accepted };
+    ...(refusedTurns.length && { refusedTurns }),...(retainedMerchantHill&&{retainedMerchantHillEvidenceSha256:retainedMerchantHill.sha256}),...(merchantHillMeasurement&&{merchantHillMeasurement}),...(merchantTreeProjection&&{merchantTreeProjection:{contacts:merchantTreeProjection.contacts,trees:merchantTreeProjection.plan?.trees??[],cells:merchantTreeProjection.plan?.cells.length??0,tops:merchantTreeProjection.tops}}), accepted };
   results.push(result);
   console.log(JSON.stringify(result));
 }

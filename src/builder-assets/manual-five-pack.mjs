@@ -51,7 +51,7 @@ export const MANUAL_FIVE_PACK_COUNTS=Object.freeze({packs:5,families:96,numericV
 const directions=Object.freeze({north:0,east:1,south:2,west:3});
 const coordinate=x=>Array.isArray(x)&&x.length===3&&x.every(Number.isSafeInteger);
 const plus=(a,b)=>a.map((v,i)=>v+b[i]);
-function turn(value){
+export function normalizeBuilderOrientation(value){
   if(Number.isInteger(value)&&value>=0&&value<4)return value;
   if(typeof value==='string'&&Object.hasOwn(directions,value))return directions[value];
   throw RangeError('Builder orientation must be north/east/south/west or 0..3');
@@ -83,7 +83,7 @@ export function resolveManualFivePackAsset(symbol,{
     throw Error('Ambiguous manual family; choose numericId: '+symbol);
   const meta=numericId===null?choices[0]:choices.find(x=>x.numericId===numericId);
   if(!meta)throw RangeError('ID does not belong to manual family '+symbol);
-  const yaw=turn(orientation);
+  const yaw=normalizeBuilderOrientation(orientation);
   if(!state||typeof state!=='object'||Array.isArray(state))
     throw TypeError('Invalid manual construction state');
   let visible=[],selection=[],collision=[],occupied=[[0,0,0]],supports=[],supportPolicy='none',chosen=variant;

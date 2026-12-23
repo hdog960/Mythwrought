@@ -1,3 +1,5 @@
+import {prepareReviewedGeneralStore,generalStoreSources} from './original-general-store.mjs';
+import {mountainMerchantContactInScope} from './mountain-merchant-tree-projection.mjs';
 import {readSettlementPlotBearing,settlementCellProtected} from './site-discovery.mjs';
 import {verifyPavedVillageConnections} from './village-connection.mjs';
 import {PHYSICAL_MAX_Y} from '../world-height.mjs';
@@ -86,7 +88,13 @@ function derive(world,input){
      return plain.ok||inspectPrestigeOrdinaryCaveFill(view,at,{reservedAt}).ok?'clear':'protected';}});
  if(!brush.ok)return brush;
  if(!brush.edits.length&&!excavation.cuts.length||brush.edits.length+trees.cells.length+excavation.cuts.length>maxPrestigeBrushEdits)return fail('invalid-theater-hill-work');
- const raised=prestigeBearingGapView(view,brush.edits.map(e=>({at:e.at,fill:e.state.id})));
+ let merchantGrade,raised=prestigeBearingGapView(view,brush.edits.map(e=>({at:e.at,fill:e.state.id})));
+ if(input.merchant){
+   const grade=planMerchantExteriorRamps(world,raised,site,{pose,contract,reservedAt,current,existingFills:brush.edits});
+   if(!grade.ok)return grade;
+   if(brush.edits.length+excavation.cuts.length+trees.cells.length+grade.rows.length>maxPrestigeBrushEdits)return fail('merchant-road-grade-budget');
+   brush.edits.push(...grade.rows);raised=grade.view;merchantGrade={courses:grade.courses,addedRows:grade.rows.length};
+ }
  if(input.exteriorGrade){
    const {course,facing}=input.exteriorGrade,entry=contract.entrances[0];
    const [ex,ez]=orientFoundationContact(entry.at[0],entry.at[2],w,d,pose.turns);
@@ -100,7 +108,7 @@ function derive(world,input){
    if(brush.edits.length+excavation.cuts.length+trees.cells.length+grade.rows.length>maxPrestigeBrushEdits)return fail('institution-grade-budget');
    return {ok:true,rows:{trees,cuts:excavation.cuts,brush:{...brush,edits:[...brush.edits,...grade.rows]},roadCourse:course},view:grade.view};
  }
- return {ok:true,rows:{trees,brush,...(input.institution&&{cuts:excavation.cuts})},view:raised};
+ return {ok:true,rows:{trees,brush,...(input.institution&&{cuts:excavation.cuts}),...(merchantGrade&&{merchantGrade})},view:raised};
 }
 
 // Only an authenticated single entrance or the original adjacent pair may
@@ -154,18 +162,18 @@ export function readOrdinaryInstitutionHillTreeProbe(world,biome,contract,pose,x
 /** This read-only proof does not survive serialization; original bytes and whole
  * terrain source are independently checked on the eventual pristine draft. */
 export function prepareOrdinaryTheaterHill(world,input){return prepareHill(world,input,false);}
-function prepareHill(world,input,institution){
+function prepareHill(world,input,institution,merchantSource){
  const {scope,before,site,pose,contract,probes,reservedAt,current}=input??{};
  if(!scope||scope.site!==site?.id||scope.generator!=='mythwrought-world-ascension-v120'||typeof before!=='string'||
     !Array.isArray(pose?.origin)||pose.origin.length!==3||!pose.origin.every(Number.isSafeInteger)||
     !contract?.orientations?.includes(pose.turns)||!Array.isArray(probes)||
     typeof reservedAt!=='function'||typeof current!=='function')return fail('invalid-theater-hill-receipt');
  const [x,,z]=pose.origin,[w,,d]=contract.dimensions,[width,depth]=pose.turns%2?[d,w]:[w,d];
- const lanes=ordinaryTheaterHillDoorLanes(contract,pose);
- if(!lanes||probes.some(at=>!Array.isArray(at)||at.length!==3||
+ const lanes=merchantSource?new Set():ordinaryTheaterHillDoorLanes(contract,pose);
+ if(merchantSource?probes.some(at=>!mountainMerchantContactInScope(site,merchantSource,contract,[x,z],at)):!lanes||probes.some(at=>!Array.isArray(at)||at.length!==3||
    !at.every(Number.isSafeInteger)||institution&&(ordinaryInstitutionHillProbeCeiling(contract,pose,at[0],at[2])??-Infinity)<at[1]||!lanes.has([at[0],at[2]].join(','))&&
    !(at[0]>=x-1&&at[0]<x+width+1&&at[2]>=z-1&&at[2]<z+depth+1)))return fail('unrelated-theater-hill-canopy');
- const selected={...structuredClone({scope,before,site,pose,contract,probes,beforeSha256:input.beforeSha256,exteriorGrade:institution?input.exteriorGrade:undefined}),reservedAt,current,institution};
+ const selected={...structuredClone({scope,before,site,pose,contract,probes,beforeSha256:input.beforeSha256,exteriorGrade:institution?input.exteriorGrade:undefined}),reservedAt,current,institution,merchant:Boolean(merchantSource)};
  const r=derive(world,selected);if(!r.ok)return r;
  const proof=Object.freeze({schema:'ordinary-theater-native-hill-v1'});
  issued.set(proof,{input:selected,rows:js(r.rows)});
@@ -270,4 +278,69 @@ export function planInstitutionExteriorGrade(world,view,site,{course,facing,rese
  const projected=prestigeBearingGapView(view,rows.map(({at,state})=>({at,fill:state.id})));
  if(!verifyPavedVillageConnections(projected,[course]).ok)return fail('institution-road-projected-walk-refused');
  return {ok:true,rows,view:projected};
+}
+// Source-bound merchant hill. Arithmetic only nominates a pad; every actual
+// cut/fill, original physical cell and natural support still passes stock derive.
+export function chooseMerchantHillBase({low,high}={}){
+ if(!Number.isSafeInteger(low)||!Number.isSafeInteger(high)||low>high)return null;
+ const baseY=Math.max(low+1,high-4),padY=baseY-1;
+ return high-padY<=5&&padY-low<=10?{baseY,padY,maxCut:Math.max(0,high-padY),maxFill:Math.max(0,padY-low)}:null;
+}
+const merchantIssued=new WeakMap();
+export async function prepareOrdinaryMerchantHill(world,input){
+ const {site,blueprint,contract}=input??{},source=generalStoreSources.find(s=>s.canonicalId===blueprint?.id&&s.sourceVersion===contract?.sourceVersion);
+ if(!source||source.biome!=='mountain'||site?.classification!=='village'||site.biome!==source.biome||!await prepareReviewedGeneralStore(blueprint,source.sourceVersion))return fail('unverified-original-merchant-source');
+ const bytes=js(contract),hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(bytes)))].map(v=>v.toString(16).padStart(2,'0')).join('');
+ if(hash!==source.placementSha256||bytes!==js(contract)||input.exteriorGrade!==undefined)return fail('unverified-original-merchant-contract');
+ const outcome=prepareHill(world,input,true,source);if(!outcome.ok)return outcome;
+ const proof=Object.freeze({schema:'ordinary-merchant-native-hill-v1'});merchantIssued.set(proof,{source:js(blueprint),contract:bytes,terrain:outcome.proof});return {...outcome,proof};
+}
+export function rederiveOrdinaryMerchantHill(proof,world,{blueprint,...expected}){
+ const entry=merchantIssued.get(proof);if(!entry||entry.source!==js(blueprint)||entry.contract!==js(expected.contract))return null;
+ return rederiveOrdinaryTheaterHill(entry.terrain,world,expected);
+}
+
+/** Minimal additive height profile between immutable grounded endpoints.
+ * Input is exact projected terrain, never an authority or a cut permit. */
+export function merchantGradeProfile(columns){
+ if(!Array.isArray(columns)||columns.length<3||columns.length>9||columns.some(c=>!Number.isSafeInteger(c.feet)||c.clear!==true))return null;
+ const n=columns.length-1,a=columns[0].feet,b=columns[n].feet;
+ if(Math.abs(a-b)>n)return null;
+ const target=columns.map((c,i)=>Math.max(c.feet,a-i,b-(n-i),...columns.map((p,j)=>p.feet-Math.abs(i-j))));
+ if(target[0]!==a||target[n]!==b||target.some((h,i)=>h-columns[i].feet>10||i>0&&Math.abs(h-target[i-1])>1))return null;
+ return target;
+}
+/** Two actual original exterior rays may receive bounded, real AIR hill support.
+ * The existing stock grade authorizer verifies the support, owner, water and
+ * bidirectional physics. Neither source openings nor paver proof is changed. */
+function planMerchantExteriorRamps(world,view,site,{pose,contract,reservedAt,current,existingFills}){
+ const [x,y,z]=pose.origin,[w,,d]=contract.dimensions,dirs={north:[0,-1],east:[1,0],south:[0,1],west:[-1,0]},rows=[],courses=[];
+ let projected=view;
+ for(const entry of contract.entrances){
+  const [u,,v]=entry.at,dir=dirs[entry.facing];if(!dir||!current())return fail('unverified-merchant-road-direction');
+  const [dx,dz]=dir,edge=entry.facing==='east'?[x+w,z+v]:entry.facing==='west'?[x-1,z+v]:entry.facing==='north'?[x+u,z-1]:[x+u,z+d];
+  const cols=[];let chosen;
+  for(let i=0;i<9;i++){
+   const a=edge[0]+dx*i,b=edge[1]+dz*i,p=readSettlementPlotBearing(projected,a,b,site.biome),old=readSettlementPlotBearing(world,a,b,site.biome);
+   if(!p||p.water||reservedAt(a,p.topY,b)!==false||settlementCellProtected(world,a,p.topY,b))break;
+   cols.push({at:[a,p.topY+1,b],feet:p.topY+1,clear:true,old});
+   if(i<2||!old||old.water||old.topY!==p.topY||old.id!==p.id)continue;
+   const heights=merchantGradeProfile(cols);if(!heights)continue;
+   if(heights.every((feet,j)=>feet===cols[j].feet)){chosen={ok:true,rows:[],view:projected,course:cols.map(c=>c.at)};break;}
+   // Only the contiguous gap needing new support is sent to stock exterior
+   // grade. Existing unchanged intermediates remain real grounded endpoints.
+   let lo=1;while(lo<i&&heights[lo]===cols[lo].feet)lo++;
+   let hi=i-1;while(hi>0&&heights[hi]===cols[hi].feet)hi--;
+   if(lo>hi||hi>=i||lo<=0||heights.slice(lo,hi+1).some((h,j)=>h===cols[lo+j].feet))continue;
+   const lane=cols.map((r,j)=>[r.at[0],heights[j],r.at[2]]),segment=lane.slice(lo-1,hi+2);
+   const grade=planInstitutionExteriorGrade(world,projected,site,{course:segment,facing:entry.facing,reservedAt,current,existingFills:[...existingFills,...rows]});
+   if(!grade.ok)continue;
+   if(!verifyPavedVillageConnections(grade.view,[lane]).ok)continue;
+   chosen={...grade,course:lane};break;
+  }
+  if(!chosen)return fail('no-supported-merchant-exterior-ramp',[edge[0],y,edge[1]]);
+  rows.push(...chosen.rows);projected=chosen.view;courses.push(chosen.course);
+ }
+ if(!verifyPavedVillageConnections(projected,courses).ok)return fail('merchant-exterior-ramp-not-bidirectional');
+ return {ok:true,rows,view:projected,courses};
 }

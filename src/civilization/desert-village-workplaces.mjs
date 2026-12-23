@@ -1,3 +1,5 @@
+import {fitAuthoredWorkerDoorways} from './worker-doorway-course.mjs';
+import {generalStoreSources} from './original-general-store.mjs';
 import { originalDesertHearthWorkplaces } from '../../assets/civilization/ordinary-desert-production/hearth-workplaces.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { createM7MobCollisionReader } from '../mobs/ecosystem-world-geometry.mjs';
@@ -63,43 +65,52 @@ function supportedFloor(world, point, floor) {
 
 export const inspectDesertVillageWorkplaces = (world, plots) => inspectVillageWorkplaces(world, plots, workplaces);
 
-export function inspectVillageWorkplaces(world, plots, contracts) {
+export function inspectVillageWorkplaces(world, plots, contracts, {onRefusal}={}) {
   const query = createWorldQuery(createM7MobCollisionReader(world), {
     resident: () => true, sectionAt: runtimeSectionForY,
     observe: ([x, feet, z]) => ({ hazard: waterImmersion(world, { x, feet, z }) > 0 }),
   });
   return contracts.flatMap(contract => {
+    const refuse=(reason,details={})=>{onRefusal?.({canonicalId:contract.canonicalId,reason,...details});return [];};
     const plot = plots.find(candidate => candidate.canonicalId === contract.canonicalId);
     const worker = groundedWorkers.get(contract.appearance ?? appearance);
-    if (!worker || plot?.sourceVersion !== contract.sourceVersion || plot.turns !== contract.turns) return [];
+    if (!worker || plot?.sourceVersion !== contract.sourceVersion || plot.turns !== contract.turns) return refuse('source-or-worker');
     const at = tradePlacementTransform(contract, plot);
     for (const fixture of contract.fixtures ?? (contract.fixture ? [contract.fixture] : [])) {
       const { asset, block, pack2, open, variant, numericId, orientation } = fixture;
       const point = at(fixture.at), facing = (orientation + plot.turns) % 4;
       if (Number.isInteger(block)) {
-        if (world.get(...point) !== block) return [];
+        if (world.get(...point) !== block) return refuse('block-fixture',{fixture,point,actual:world.get(...point)});
       } else if (pack2) {
         const state = world.getPack2State(...point);
-        if (state?.id !== numericId || state.rotation !== facing || open !== undefined && state.open !== open) return [];
+        if (state?.id !== numericId || state.rotation !== facing || open !== undefined && state.open !== open) return refuse('pack2-fixture',{fixture,point,facing,actual:state});
       } else if (asset?.startsWith('pack5:')) {
         const original = world.pack5Layer?.cell(point);
         if (original?.symbolicId !== asset || original.variant !== variant || original.rotation !== facing ||
-          !original.anchor?.every((coordinate, axis) => coordinate === point[axis])) return [];
+          !original.anchor?.every((coordinate, axis) => coordinate === point[axis])) return refuse('pack5-fixture',{fixture,point,facing,actual:original});
       } else {
         const original = world.manual14Layer?.get(point);
         if (original?.numericId !== numericId || original.orientation !== facing ||
-            variant !== undefined && original.variant !== variant) return [];
+            variant !== undefined && original.variant !== variant) return refuse('manual14-fixture',{fixture,point,facing,actual:original});
       }
     }
     const center = ([x, feet, z]) => [x + .5, feet, z + .5];
-    const route = contract.routeOffset ? contract.routeOffset.map(point => at(point, 0)) :
+    let route = contract.routeOffset ? contract.routeOffset.map(point => at(point, 0)) :
       contract.route.map(local => center(at(local)));
     const publicCell = contract.publicCell && at(contract.publicCell);
     const floor = contract.floor ?? BLOCK.STONE;
-    if (!route.every(point => supportedFloor(world, point, floor)) || publicCell && !supportedFloor(world, center(publicCell), floor)) return [];
+    const pairedStore=generalStoreSources.find(s=>s.paired&&s.canonicalId===contract.canonicalId&&s.sourceVersion===contract.sourceVersion);
+    if(pairedStore){
+      if(contract.routeOffset||plot.turns!==0||JSON.stringify(contract.route)!==JSON.stringify(pairedStore.route)||JSON.stringify(contract.paired)!==JSON.stringify(pairedStore.paired)||JSON.stringify(contract.extents)!==JSON.stringify(pairedStore.extents))return refuse('unverified-paired-merchant-route');
+      const local=contract.route.map(center),doorways=pairedStore.paired.doors.filter(d=>local.some(p=>p.map(Math.floor).join(',')===d.at.join(','))).map(d=>({...d,plannedClosure:'pack2:020'}));
+      const fitted=fitAuthoredWorkerDoorways(world,{local,doorways,turns:plot.turns,at,playerAt:p=>at(p,0),check:p=>supportedFloor(world,p,floor)&&query.grounded(p,worker.body)});
+      if(!fitted)return refuse('paired-merchant-doorway-fit',{doors:doorways});route=fitted;
+    }
+    const unsupported=route.find(point=>!supportedFloor(world,point,floor))??(publicCell&&!supportedFloor(world,center(publicCell),floor)?center(publicCell):null);
+    if(unsupported)return refuse('worker-floor',{point:unsupported,expectedFloor:floor,actualFloor:world.get(Math.floor(unsupported[0]),Math.ceil(unsupported[1])-1,Math.floor(unsupported[2])),floorMatches:matchesServiceFloor(world,unsupported,floor),bodyClear:!collides(world,...unsupported),grounded:collides(world,unsupported[0],unsupported[1]-.002,unsupported[2])});
     const traversable = (from, to) => {
       const leg = findRoute(query, worker, from, to, { quota: 8, radius: 5 });
-      return leg.status === 'complete' && leg.nodes.length === 1;
+      const ok=leg.status==='complete'&&leg.nodes.length===1;if(!ok)onRefusal?.({canonicalId:contract.canonicalId,reason:'worker-route-leg',from,to,status:leg.status,nodes:leg.nodes,fromGrounded:query.grounded(from,worker.body),toGrounded:query.grounded(to,worker.body)});return ok;
     };
     if (!route.slice(1).every((point, index) => traversable(route[index], point) && traversable(point, route[index]))) return [];
     return [{ contract, route, publicCell }];

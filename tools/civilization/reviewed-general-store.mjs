@@ -17,8 +17,22 @@ export async function verifyReviewedGeneralStore({entry,prefab,sites,artifacts,r
   const pair=await open(a.pairSha256),scope=villagePlacementStageScope(pair.placement);assert(consecutiveVillageRoadStages(pair.placement,pair.paving,scope));const P=openVillagePlacementStage(pair.placement,scope).stage,R=openVillagePlacementStage(pair.paving,scope).stage,plot=P.plots[0];assert.deepEqual([P.plots,R.plots,scope.site,scope.seed,scope.generator,plot.canonicalId,plot.sourceVersion,plot.origin,plot.turns],[ [plot],[plot],s.site,s.seed,s.generator,source.canonicalId,source.sourceVersion,s.origin,s.turns]);assert.deepEqual([sha(pair.placement),sha(pair.paving)],[s.placementSha256,s.pavingSha256]);
   const reportPin=e.gameplay.artifactSha256,r=await open(reportPin);assert.deepEqual([e.settingsSave.artifactSha256,e.offlineRecovery.artifactSha256],[reportPin,reportPin]);assert.deepEqual([r.scope,r.plot,r.pairSha256,r.reportPin,r.manifestSha256,r.candidateOnly,r.installed,r.verified,r.admitted,r.errors],[scope,plot,a.pairSha256,e.bearing.artifactSha256,s.runtimeDependenciesSha256,true,true,true,false,[]]);await read(s.runtimeDependenciesSha256);
   const offset=([x,y,z])=>[x+plot.origin[0],y+plot.origin[1],z+plot.origin[2]],route=role.route.map(p=>offset(p).map((n,i)=>n+(i===1?0:.5))),counter=offset(role.publicCell),station=route.at(-1),workerId=scope.site+':'+role.key+':'+role.occupation;
-  assert.deepEqual([n.accepted.interiors.nativeWorkday.route,n.accepted.interiors.nativeWorkday.publicCell,n.accepted.interiors.nativeWorkday.fixtures],[route,counter,role.fixtures]);
-  const fixtures=role.fixtures.map(f=>{const at=offset(f.at);return f.block!==undefined?{at,block:f.block}:f.asset.startsWith('pack5:')?{at,asset:f.asset,variant:f.variant,orientation:f.orientation,anchor:at}:{at,numericId:f.numericId,orientation:f.orientation};});
+  const mountedRoute=n.accepted.interiors.nativeWorkday.route;
+  if(source.paired){
+    // Only offsets inside the exact authored three-cell doorway crossing are
+    // legal. Preserve the source-cell sequence, height and all other centers.
+    assert.equal(mountedRoute.length,route.length);const permitted=new Map();
+    for(const door of source.paired.doors.filter(d=>!d.external)){
+      const i=role.route.findIndex(p=>p.join()===door.at.join());if(i<1||i>role.route.length-2)continue;
+      const axis=['north','south'].includes(door.facing)?2:0,lateral=axis===0?2:0,pts=role.route.slice(i-1,i+2);
+      if(pts[0][axis]+pts[2][axis]!==2*pts[1][axis]||Math.abs(pts[0][axis]-pts[2][axis])!==2||!pts.every(p=>p[1]===door.at[1]&&p[lateral]===door.at[lateral]))continue;
+      for(const k of [i-1,i,i+1])permitted.set(k,{i,lateral});
+    }
+    const deltas=new Map();for(const [i,p] of mountedRoute.entries()){const expected=route[i],delta=p.map((v,k)=>v-expected[k]);assert(p.every(Number.isFinite)&&p.every((v,k)=>Math.floor(v)===Math.floor(expected[k])));const rule=permitted.get(i);for(const [axis,d] of delta.entries())assert(Math.abs(d)<1e-7||rule&&axis===rule.lateral&&Math.abs(d)<=.2500001,'Unverified merchant route offset');if(rule){const d=delta[rule.lateral];if(deltas.has(rule.i))assert(Math.abs(d-deltas.get(rule.i))<1e-7,'Inconsistent three-cell doorway offset');else deltas.set(rule.i,d);}}
+  }else assert.deepEqual(mountedRoute,route);
+  assert.deepEqual([n.accepted.interiors.nativeWorkday.publicCell,n.accepted.interiors.nativeWorkday.fixtures],[counter,role.fixtures]);
+  if(source.paired)assert(n.accepted.interiors.pairedPublicCourses?.length===2&&n.accepted.interiors.pairedPublicCourses.every(c=>c.forward.ok&&c.reverse.ok));
+  const fixtures=role.fixtures.map(f=>{const at=offset(f.at);return f.block!==undefined?{at,block:f.block}:f.pack2?{at,...(source.paired&&{pack2:true}),numericId:f.numericId,rotation:f.orientation,open:f.open}:f.asset.startsWith('pack5:')?{at,asset:f.asset,variant:f.variant,orientation:f.orientation,anchor:at}:{at,numericId:f.numericId,orientation:f.orientation};});
   assert.deepEqual(r.held,{receipt:{placementSha256:s.placementSha256,pavedStageSha256:s.pavingSha256,plots:[plot]},physical:R.road.map(()=>71),fixtures,owners:{base:hash(baseCanonical(R.staged.base[0])),...Object.fromEntries(Object.entries(R.staged).filter(([k])=>k!=='base').map(([k,v])=>[k,hash(v)]))}});
   function worker(w){assert.equal(w.id,workerId);assert.deepEqual([w.registrationRevision,w.placementRevision,w.intent,w.actor?.grounded],[1,1,role.intents.rest[0],true]);assert(w.completedCycles>=1&&Math.hypot(w.actor.position[0]-station[0],w.actor.position[2]-station[2])<=.18&&Math.abs(w.actor.position[1]-station[1])<=.025);}
   function customer(p){assert(p.onGround&&!p.creative&&p.seed===scope.seed&&Math.floor(p.x)===counter[0]&&Math.floor(p.z)===counter[2]&&Math.abs(p.feet-counter[1])<=.025);}
@@ -35,7 +49,20 @@ export async function verifyReviewedGeneralStore({entry,prefab,sites,artifacts,r
   const departure=movement.walk.completed.at(-1).reached;assert(Math.floor(departure.x)!==counter[0]&&departure.onGround&&!departure.creative);customer(movement.back.completed.at(-1).reached);
   assert.deepEqual([r.saved,r.originClosed,r.warm.ledgerSha256,r.cold.ledgerSha256,r.cold.fromServiceWorker,r.cold.glError,r.cold.contextLost],[ 'World edits verified and saved','ECONNREFUSED',a.ledgerSha256,a.ledgerSha256,true,0,false]);assert(r.cold.startedMs>r.warm.closedMs);
   const workdays=await open(a.workdaysSha256);assert.equal(workdays.length,1);assert.deepEqual([r.warm.workdaySha256,r.cold.workdaySha256],[[sha(workdays[0])],[sha(workdays[0])]]);const work=JSON.parse(JSON.parse(workdays[0]).payload);assert.deepEqual([work.id,work.placement,work.movement.completedCycles],[workerId,s.placementSha256,refill.cycle]);assert(r.cold.workers[0].w.restored);
-  const front=r.frontage;assert.equal(front.sha256,a.frontSha256);const keys=[...new Set(bp.voxels.map(v=>physicalRegionAt(plot.origin[0]+v.x,plot.origin[1]+v.y,plot.origin[2]+v.z).key))].sort();assert.deepEqual(front.required,keys);assert(front.witness.ready&&front.witness.n>=4&&!front.witness.missing.length&&!front.witness.pending.length&&!front.witness.faults.length);
+  if(r.catalogVisualPending===true){
+    // This exact paired merchant was qualified in a sheltered paid-job run,
+    // then reviewed outdoors in a separate immutable cold profile clone.
+    // Never substitute the supplemental screenshot for the job evidence.
+    assert.equal(source.key,'cragberry-east-gate');assert.equal(r.jobReady,true);assert.equal(r.frontage.verified,false);
+    const v=await open(a.facadeReportSha256);assert.deepEqual([v.scope,v.plot,v.jobReportSha256,v.manifestSha256,v.pairSha256,v.origin,v.visualOnly,v.verified,v.admitted,v.errors,v.held,v.exactOriginalColdLedgerSha256,v.glError,v.contextLost],[scope,plot,reportPin,r.manifestSha256,a.pairSha256,r.custody.origin,true,true,false,[],r.held,a.ledgerSha256,0,false]);
+    const front=v.frontage,view=front.witness,frontRows=bp.voxels.filter(p=>p.x>=28),keys=[...new Set(frontRows.map(p=>physicalRegionAt(plot.origin[0]+p.x,plot.origin[1]+p.y,plot.origin[2]+p.z).key))].sort();
+    assert.equal(front.frontageRows,frontRows.length);assert.equal(front.fullBankReadback,true);assert.equal(front.sha256,a.frontSha256);
+    assert(view.ready&&view.legal&&view.aimed&&view.fresh&&view.healthy&&view.expected.length>0&&Number.isSafeInteger(view.frame)&&view.frame>8);
+    assert([view.ineligible,view.missing,view.pending,view.notDrawn].every(a=>Array.isArray(a)&&a.length===0));assert.deepEqual([...new Set([...view.expected,...view.offscreen])].sort(),keys);
+    result.push(a.facadeReportSha256,a.frontSha256);
+  }else{
+    const front=r.frontage;assert.equal(front.sha256,a.frontSha256);const keys=[...new Set(bp.voxels.map(v=>physicalRegionAt(plot.origin[0]+v.x,plot.origin[1]+v.y,plot.origin[2]+v.z).key))].sort();assert.deepEqual(front.required,keys);assert(front.witness.ready&&front.witness.n>=4&&!front.witness.missing.length&&!front.witness.pending.length&&!front.witness.faults.length);
+  }
   await read(a.frontSha256);await read(a.counterSha256);await read(a.coldCounterSha256);
   const audit=await open(a.coldAuditSha256);
   if(r.continuation){
@@ -49,5 +76,5 @@ export async function verifyReviewedGeneralStore({entry,prefab,sites,artifacts,r
   }else checkColdCustody(r.custody,audit);
   result.push(reportPin,a.ledgerSha256,a.workdaysSha256,a.coldAuditSha256);
  }
- assert.equal(new Set(result).size,8);return result;
+ assert.equal(new Set(result).size,result.length);assert(result.length===8||source.key==="cragberry-east-gate"&&result.length===12);return result;
 }

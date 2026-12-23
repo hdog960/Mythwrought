@@ -1,7 +1,8 @@
+import {mountainMerchantContactInScope} from './mountain-merchant-tree-projection.mjs';
 import {prepareReviewedGeneralStore,generalStoreSources} from './original-general-store.mjs';
 import {planSnowTreeClearance} from './prestige-snow-bearing.mjs';
 import {prepareAuthoredStageStairs, requiresAuthoredStageStairs} from './authored-stage-stair-receiving.mjs';
-import {rederiveOrdinaryInstitutionHill,rederiveOrdinaryTheaterHill,supportsOrdinaryInstitutionHillBiome} from './ordinary-theater-hill.mjs';
+import {rederiveOrdinaryMerchantHill,rederiveOrdinaryInstitutionHill,rederiveOrdinaryTheaterHill,supportsOrdinaryInstitutionHillBiome} from './ordinary-theater-hill.mjs';
 import { generatedTreeClearanceView, planGeneratedTreeClearance } from './prestige-generated-trees.mjs';
 import { rederivePrestigeBearingGaps } from './prestige-bearing-gap.mjs';
 import { frostwardExactCityHillDimensions } from './frostward-temple.mjs';
@@ -474,7 +475,7 @@ export function applyPreparedSettlementTerrain(world, site, candidates, protecti
 }
 
 export async function prepareSettlementMaterializer({ world, survey, catalog, buildHearthsDoorSuccessor, priorSave }) {
-  const { site, trees, snowCityBearing, ordinaryTheaterCave, ordinaryTheaterHill, ordinaryInstitutionHill } = survey;
+  const { site, trees, snowCityBearing, ordinaryTheaterCave, ordinaryTheaterHill, ordinaryInstitutionHill, ordinaryMerchantHill } = survey;
   const requireCurrent = () => {
     if (!survey.isCurrent()) throw Error('Source changed during settlement materialization');
   };
@@ -588,13 +589,21 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
   if(ordinaryTheaterHill&&(hillside||trees||ordinaryTheaterCave||snowCityBearing||priorSave||positioned.length!==1||
       positioned[0].blueprint?.category!=='theater'||!['enchanted-forest','mountain'].includes(site.biome)||site.classification!=='village'))
     throw new SettlementLayoutRefusal('Unrelated ordinary theater hill');
+  if(trees?.kind==='ordinary-mountain-merchant'){
+    const {blueprint,plan}=positioned[0]??{},contract=plan&&catalog.get?.(plan.canonicalId)?.placement;
+    const source=generalStoreSources.find(s=>s.canonicalId===plan?.canonicalId&&s.sourceVersion===plan?.sourceVersion);
+    if(blueprint?.category!=='general-store'||!source||!contract||!Array.isArray(trees.contacts)||!trees.contacts.length||
+      trees.contacts.some(at=>!mountainMerchantContactInScope(site,source,contract,[plan.origin[0],plan.origin[2]],at)))
+      throw new SettlementLayoutRefusal('Unrelated Mountain merchant clearance');
+  }
   if (trees && (hillside || positioned.length !== 1 || priorSave))
     throw new SettlementLayoutRefusal('Grove removal requires its single detached site');
   if(ordinaryInstitutionHill&&(ordinaryTheaterHill||ordinaryTheaterCave||hillside||trees||snowCityBearing||priorSave||
     positioned.length!==1||!institutionHillBlueprint||site.classification!=='village'||
     !supportsOrdinaryInstitutionHillBiome(site.biome)))
     throw new SettlementLayoutRefusal('Unrelated ordinary institution hill');
-  const includePack3 = mixedOwners || Boolean((hillside || trees || snowCityBearing || ordinaryTheaterCave || ordinaryTheaterHill || ordinaryInstitutionHill) && world.pack3Runtime) || positioned.some(place => place.blueprint?.voxels.some(cell => cell.material.startsWith('pack3:'))) ||
+  if(ordinaryMerchantHill&&(ordinaryInstitutionHill||ordinaryTheaterHill||ordinaryTheaterCave||hillside||trees||snowCityBearing||priorSave||positioned.length!==1||site.classification!=='village'||site.biome!=='mountain'||!generalStoreSources.some(s=>s.canonicalId===positioned[0].plan.canonicalId&&s.sourceVersion===positioned[0].plan.sourceVersion)))throw new SettlementLayoutRefusal('Unrelated ordinary merchant hill');
+  const includePack3 = mixedOwners || Boolean((hillside || trees || snowCityBearing || ordinaryTheaterCave || ordinaryTheaterHill || ordinaryInstitutionHill || ordinaryMerchantHill) && world.pack3Runtime) || positioned.some(place => place.blueprint?.voxels.some(cell => cell.material.startsWith('pack3:'))) ||
     Boolean(priorSave && Object.hasOwn(priorSave, 'pack3'));
   const additions = settlementOverlayAdditions(positioned);
   const allowCompactPack1 = world.manual14Layer?.allowCompactPack1 === true;
@@ -663,10 +672,10 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
             throw new SettlementLayoutRefusal('Snow City bearing write refused');
         }
       }
-      if(ordinaryTheaterHill||ordinaryInstitutionHill){
+      if(ordinaryTheaterHill||ordinaryInstitutionHill||ordinaryMerchantHill){
         const bank=detachedDrafts.get(candidateWorld), plan=positioned[0].plan;
-        const replay=ordinaryInstitutionHill?rederiveOrdinaryInstitutionHill:rederiveOrdinaryTheaterHill;
-        const bound=bank&&replay(ordinaryInstitutionHill??ordinaryTheaterHill,candidateWorld,{before:JSON.stringify(bank),site,blueprint:institutionHillBlueprint,
+        const replay=ordinaryMerchantHill?rederiveOrdinaryMerchantHill:ordinaryInstitutionHill?rederiveOrdinaryInstitutionHill:rederiveOrdinaryTheaterHill;
+        const bound=bank&&replay(ordinaryMerchantHill??ordinaryInstitutionHill??ordinaryTheaterHill,candidateWorld,{before:JSON.stringify(bank),site,blueprint:ordinaryMerchantHill?positioned[0].blueprint:institutionHillBlueprint,
           pose:{origin:plan.origin,turns:plan.turns},contract:catalog.get?.(plan.canonicalId)?.placement});
         if(!bound)throw new SettlementLayoutRefusal('Ordinary theater hill source changed');
         removeGrove(candidateWorld,[...bound.trees.cells,...(bound.cuts??[])].map(({at,material})=>[...at,material]),JSON.stringify(bank),[],new Set(),cleared);
@@ -678,8 +687,9 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
       // Prove the same whole trees again on the untouched draft, before any preparation changes a neighbor.
       const autoSnow=trees?.kind === 'ordinary-snow-theater';
       const autoForest=trees?.kind === 'ordinary-forest-theater';
-      const autoNatural=autoForest||autoSnow;
-      const plan=autoSnow?planSnowTreeClearance(candidateWorld,site,{probes:trees.contacts,reservedAt:trees.reservedAt}):autoForest&&planGeneratedTreeClearance(candidateWorld,{probes:trees.contacts,reservedAt:trees.reservedAt});
+      const autoMountainMerchant=trees?.kind==='ordinary-mountain-merchant';
+      const autoNatural=autoForest||autoSnow||autoMountainMerchant;
+      const plan=autoSnow?planSnowTreeClearance(candidateWorld,site,{probes:trees.contacts,reservedAt:trees.reservedAt}):(autoForest||autoMountainMerchant)&&planGeneratedTreeClearance(candidateWorld,{probes:trees.contacts,reservedAt:trees.reservedAt,biome:autoMountainMerchant?'mountain':'enchanted-forest'});
       const proof=autoNatural ? {...plan,record:plan.ok && {...(autoSnow?{groups:plan.groups}:{trees:plan.trees}),cells:plan.cells.map(({at,material})=>[...at,material])}} :
         trees && (trees.contacts.length === 1 ? inspectTemperateGrove(candidateWorld, site, trees.contacts[0], trees.reservedAt) :
           inspectTemperateGroveBatch(candidateWorld, site, trees.contacts, trees.reservedAt));
@@ -764,7 +774,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
         (layers.pack3 && (world.pack3Runtime ? layers.pack3.runtime.serialize() !== world.pack3Runtime.serialize() :
           layers.pack3.runtime.size() !== 0)))
       return { ok: false, state: 'unsaved-source' };
-    if (hillside || trees || snowCityBearing || ordinaryTheaterCave || ordinaryTheaterHill || ordinaryInstitutionHill) detachedDrafts.set(candidate, before);
+    if (hillside || trees || snowCityBearing || ordinaryTheaterCave || ordinaryTheaterHill || ordinaryInstitutionHill || ordinaryMerchantHill) detachedDrafts.set(candidate, before);
     const reopened = saveNative(draft, candidate, layers, Boolean(takeReadback));
     requireCurrent();
     const scope = Object.freeze({ seed, generator, site: site.id });

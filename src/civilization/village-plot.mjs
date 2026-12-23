@@ -1,3 +1,4 @@
+import {reviewedGeneralStoreApproachLength} from './original-general-store.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { STEP_HEIGHT } from '../physics.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
@@ -56,12 +57,13 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
   bearingColumnAt = (x, z) => readSettlementPlotBearing(world, x, z, site.biome), screenPose, screenHigherPose = screenPose,
   clearance = createPlotClearanceCache(world), adaptEntranceTerrain = false, canAdaptFooting = () => false,
   maxGradeCells = maxSettlementFootingFills, canAdaptFootprint = () => false, maxFootprintCuts = maxSettlementFootprintCuts,
-  approachSurfaceAt, approachReserved, snowHillApproach,
+  approachSurfaceAt, approachReserved, snowHillApproach, onApproachRefusal, inspectApproachClosure,
 } = {}) {
   const surfaces = new Map();
   const readRevision = createMobSourceRevision(world);
   let revision = readRevision();
   const gradeApproach = tradeApproach || supportApproach;
+  const sourceApproachLength=reviewedGeneralStoreApproachLength(contract,approachLength);
   const surfaceKind = builderSurfaceKind(site.biome, contract);
   function surfaceAt(x, z) {
     if (isReserved(x, z)) return null;
@@ -93,6 +95,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     const terrain = grade?.world ?? world;
     const readSurface = grade?.surfaceAt ?? surfaceAt;
     const prepared = cutKeys ? previewSettlementEntranceCuts(terrain, cutKeys) : terrain;
+    const refused=(reason,at,fields={})=>onApproachRefusal?.({anchor:{at:[x,y,z],facing},length,route:structuredClone(route),reason,at,...fields});
     let previousY = y;
     let previousWasFilled = false;
     // Hearth lanes start beyond the exterior threshold. Trade lanes start
@@ -107,23 +110,26 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
       const pz = row?.[1] ?? z + forward * dz - lateral * side * dx;
       const foreign = settlementBiomeAt(px,pz,world.seed) !== site.biome;
       const surface = foreign ? approachSurfaceAt?.(px,pz) : readSurface(px,pz);
-      if (!surface || (!foreign && surface.kind !== surfaceKind)) break;
+      if (!surface || (!foreign && surface.kind !== surfaceKind)){refused('no-road-bearing-or-biome',[px,pz],{surface,foreign});break;}
       const fromY = surface.topY + 1;
       // Continue an existing Hearth descent only until it can meet the natural landing.
       const continueDescent = supportApproach && !tradeApproach && previousWasFilled && step < length - 1;
       const gradedY = gradeApproach && offset < 4 ? y - offset + first - 1 :
         continueDescent ? previousY - 1 : fromY;
       let feetY = Math.max(fromY, gradedY);
-      if(foreign && feetY!==fromY)break; // Cross only a natural, already grounded tread outside the building biome.
+      if(foreign && feetY!==fromY){refused('foreign-grade',[px,feetY,pz],{fromY,previousY});break;} // Cross only a natural, already grounded tread outside the building biome.
       if (feetY - previousY > STEP_HEIGHT && !foreign && canCut?.(px, pz, step)) {
         feetY = previousY + 1;
         const planned = planSettlementEntranceCut(world, prepared, cutKeys, site, px, pz, feetY, fromY,
           maxSettlementEntranceCuts - cuts.length);
-        if (!planned) break;
+        if (!planned){refused('entrance-cut-refused',[px,feetY,pz],{fromY,previousY});break;}
         cuts.push(...planned);
-      } else if (Math.abs(feetY - previousY) > STEP_HEIGHT ||
-          feetY - fromY > 4 || !isClear({ min: [px, fromY, pz], max: [px + 1, feetY + 2, pz + 1] }, grade, foreign ? approachReserved : isReserved) ||
-          collides(terrain, px + .5, feetY, pz + .5)) break;
+      } else {
+        const reason=Math.abs(feetY-previousY)>STEP_HEIGHT?'road-grade':feetY-fromY>4?'road-support-depth':
+          !isClear({min:[px,fromY,pz],max:[px+1,feetY+2,pz+1]},grade,foreign?approachReserved:isReserved)?'road-clearance':
+          collides(terrain,px+.5,feetY,pz+.5)?'road-collision':null;
+        if(reason){refused(reason,[px,feetY,pz],{fromY,previousY,step,offset});break;}
+      }
       route.push([px, feetY, pz]);
       previousWasFilled = feetY > fromY;
       if (previousWasFilled) fill.push({ x: px, z: pz, fromY, toYExclusive: feetY });
@@ -189,13 +195,14 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
 
   function approach(anchor, length, inPlot, sourceBaseY, grade) {
     const natural = naturalApproach(anchor, length, inPlot, sourceBaseY, grade);
-    if (!adaptEntranceTerrain || !gradeApproach || length !== approachLength || natural.route.length === length) return natural;
+    if (!adaptEntranceTerrain || !gradeApproach || length !== sourceApproachLength || natural.route.length === length) return natural;
     // Keep the original threshold and the natural street connection unchanged.
     const adapted = traceApproach(anchor, length, length, 0, 0,
       (px, pz, step) => step > 0 && step < length - 1 && !inPlot(px, pz), grade);
     return adapted.route.length === length && adapted.cuts.length ? adapted : natural;
   }
 
+  inspectApproachClosure?.((anchor,inPlot,sourceBaseY)=>approach(anchor,sourceApproachLength,inPlot,sourceBaseY));
   return (x, z, turns) => {
     const current = readRevision();
     if (current !== revision) {
@@ -237,7 +244,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     const planAt = (pose, bearing = surfaceAt, grade) => planBuildingPlacement(contract, pose, {
       isClear: bounds => isClear(bounds, grade), surfaceAt: bearing,
       canUseEntrance: anchor => approach(anchor, 1, inPlot, undefined, grade).route.length === 1,
-      canConnectRoad: anchor => approach(anchor, approachLength, inPlot, undefined, grade).route.length === approachLength,
+      canConnectRoad: anchor => approach(anchor, sourceApproachLength, inPlot, undefined, grade).route.length === sourceApproachLength,
     });
     let plan, grading, footprint, grade;
     if (vegetation) {
@@ -313,7 +320,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     if (!plan.ok) return plan;
     if (footprint?.vegetation && plan.foundationCells + vegetation.length > contract.maxFoundationCells)
       return { ok: false, reason: 'footing-terrain-budget' };
-    const lanes = plan.entrances.map(anchor => approach(anchor, approachLength, inPlot, plan.origin[1], grade));
+    const lanes = plan.entrances.map(anchor => approach(anchor, sourceApproachLength, inPlot, plan.origin[1], grade));
     const entranceCuts = lanes.flatMap(lane => lane.cuts);
     if (entranceCuts.length > maxSettlementEntranceCuts ||
         new Set(entranceCuts.map(({ at }) => at.join(','))).size !== entranceCuts.length)
@@ -521,4 +528,13 @@ function prepareHearthPlacement(getWorld, site, contract, planBuildingPlacement,
   }
   const initial = recheck();
   return initial.ok ? Object.freeze({ ok: true, recheck, checkRevision }) : initial;
+}
+
+/** Read-only exact turn-zero trade approach trace, using the same stock planner
+ * closure as placement. It grants neither a prospective pose nor paving. */
+export function inspectExactTradePlotApproaches(world,site,contract,pose,{isReserved=()=>false,onApproachRefusal}={}){
+ if(!Array.isArray(pose?.origin)||pose.origin.length!==3||!pose.origin.every(Number.isSafeInteger)||pose.turns!==0||!contract?.orientations?.includes(0)||!Array.isArray(contract.entrances))return null;
+ const [x,y,z]=pose.origin,[w,,d]=contract.dimensions,s=contract.setbacks,inPlot=(a,b)=>a>=x-s&&a<x+w+s&&b>=z-s&&b<z+d+s;let inspect;
+ createPlotPlanner(world,site,contract,()=>{throw Error('No placement in approach diagnostic');},'village',{isReserved,tradeApproach:true,onApproachRefusal,inspectApproachClosure:fn=>{inspect=fn;}});
+ return contract.entrances.map(({at,facing})=>{const anchor={at:at.map((v,i)=>v+pose.origin[i]),facing};return {anchor,...inspect(anchor,inPlot,y)};});
 }

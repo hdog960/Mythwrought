@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261223-alpha-snow-detail-source-dev-a';
-const ASSET_RELEASE='20261223-alpha-snow-detail-source-dev-a';
+const CACHE_NAME=CACHE_PREFIX+'20261223-alpha-cragberry-store-catalog-dev-a';
+const ASSET_RELEASE='20261223-alpha-cragberry-store-catalog-dev-a';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/f5a79625e042728bd735bbc61ad4e9de5208910de662410696654febef817fbd.json.gz",
   "./assets/civilization/ordinary-desert-production/services/5211a182e38544f070b609601486e919034156edbb57771d4ab145fdbce0a27e.json.gz",
@@ -786,6 +786,9 @@ const SOURCE_ASSETS=[
   "./src/civilization/original-four-winds-market.mjs",
   "./src/civilization/original-shop-wares.mjs",
   "./src/civilization/original-general-store.mjs",
+  "./src/civilization/paired-reviewed-store-street.mjs",
+  "./src/civilization/mountain-merchant-tree-projection.mjs",
+  "./src/civilization/named-feature-face-reservation.mjs",
   "./src/civilization/ordinary-reviewed-general-store.mjs",
   "./src/civilization/original-library-service.mjs",
   "./src/civilization/settlement-oasis-access.mjs",
@@ -870,6 +873,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/alpha-building-scope.mjs",
   "./assets/civilization/alpha-1515-scope.mjs",
   "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+  "./assets/civilization/ordinary-desert-production/services/65c5bbe3d8398bbaf9ae73b824d49e5129a2a00761d348ee5a62de64d303d559.json.gz",
   "./assets/civilization/ordinary-desert-production/services/7bb465fa62c3ab7c5b4c23497694a489b3c114df9c9689f71f90eb21b6b4ac6e.json.gz",
   "./assets/civilization/ordinary-desert-production/services/0d6a41f713622607cf6c177324349370d3f6919de838143745b98503b2dc6feb.json.gz",
   "./assets/civilization/ordinary-desert-production/services/586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d.json.gz",

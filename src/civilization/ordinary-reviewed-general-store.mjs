@@ -1,3 +1,4 @@
+import {pairedReviewedStoreStreet} from './paired-reviewed-store-street.mjs';
 import {createMobSourceRevision} from '../mobs/source-edit-epoch.mjs';
 import {collides} from '../voxel.mjs';
 import {WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR as generator} from '../environment-ground.mjs';
@@ -13,10 +14,12 @@ import {openWorkdaySettlementCommerce} from './stock-settlement-commerce.mjs';
 import {generalStoreSources,prepareReviewedGeneralStore} from './original-general-store.mjs';
 const hash=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value)))),n=>n.toString(16).padStart(2,'0')).join('');
 const validPin=v=>/^[a-f0-9]{64}$/.test(v??'');
-const candidateSource=plot=>generalStoreSources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot.sourceVersion&&plot.turns===0);
+export const reviewedGeneralStoreSourceForPlot=plot=>generalStoreSources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot.sourceVersion&&plot.turns===0);
+const candidateSource=reviewedGeneralStoreSourceForPlot;
 /** Stock bidirectional physics, exact north entrance and live paved receiver. */
 export function reviewedGeneralStoreStreet(world,scope,plot,roads){
- if(!Array.isArray(roads)||!roads.length||roads.length>4096||!candidateSource(plot))return false;
+ const source=candidateSource(plot);if(!Array.isArray(roads)||!roads.length||roads.length>4096||!source)return false;
+ if(source.paired)return pairedReviewedStoreStreet(world,scope,plot,roads,source);
  const [seed,rx,rz]=scope.site.split(':').slice(2).map(Number),inside=(x,z)=>settlementRegionContains(rx,rz,x,z);
  if(seed!==scope.seed)return false;
  const [sx,sy,sz]=plot.origin.map((n,i)=>n+[6,2,0][i]),start=[sx,sy,sz];if(!inside(sx,sz))return false;

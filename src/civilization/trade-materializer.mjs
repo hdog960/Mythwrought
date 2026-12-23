@@ -1,7 +1,7 @@
 import {readPreparedGeneralStore,generalStoreSources} from './original-general-store.mjs';
 import { readPreparedSunveilStructuralFloor, requiresSunveilStaging } from './sunveil-sanctuary-source-receiving.mjs';
 import {readPreparedAuthoredStageStairs, requiresAuthoredStageStairs} from './authored-stage-stair-receiving.mjs';
-import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
+import { resolveManualFivePackAsset,normalizeBuilderOrientation } from '../builder-assets/manual-five-pack.mjs';
 import { resolveAuthoredPack3Asset } from '../builder-assets/pack3.mjs';
 import { biome130Block } from '../biome130-registry.mjs';
 import { BLOCK } from '../voxel.mjs';
@@ -60,10 +60,10 @@ export function tradeNativeMaterialOverrides(blueprint) {
 // original north-facing roof the existing authored sidecar rotates every part,
 // including collision. The free-building Pack 3 resolver stays north-only.
 export function orientedTradeShape(material, orientation, turns, variant) {
-  const yaw = (turns + orientation) % 4;
-  if (material === 'pack2:013' || (material === 'pack2:022' && orientation === 0))
+  const sourceYaw=normalizeBuilderOrientation(orientation), yaw=(normalizeBuilderOrientation(turns)+sourceYaw)%4;
+  if (material === 'pack2:013' || (material === 'pack2:022' && sourceYaw === 0))
     return resolveManualFivePackAsset(material, { orientation: 0, variant });
-  if (turns && orientation === 0 && material.startsWith('pack3:')) {
+  if (turns && sourceYaw === 0 && material.startsWith('pack3:')) {
     const source = resolveManualFivePackAsset(material, { orientation, variant });
     const rotated = resolveAuthoredPack3Asset(material, yaw);
     requirePlacement(source.numericId === rotated.blockId, 'Trade roof identity changed');
@@ -111,7 +111,7 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
     }
     const fixture = fixtures.get(key);
     if (material.startsWith('biome130:')) {
-      const yaw = (plan.turns + (fixture?.orientation ?? orientation)) % 4;
+      const yaw = (normalizeBuilderOrientation(plan.turns) + normalizeBuilderOrientation(fixture?.orientation ?? orientation)) % 4;
       const block = biome130Block(material);
       requirePlacement(world.set(...at, block.blockId, yaw), 'Original regional voxel was refused');
       continue;
@@ -155,13 +155,19 @@ export function placeVillageTrade(world, { manual14, pack3, pack5, registerUpper
     const placed = pack5.layer.place(material, at, orientation, variant);
     requirePlacement(placed.ok, placed.reason);
   }
-  const state = { rotation: plan.turns, open: true };
-  const panel = resolveManualFivePackAsset('pack2:020', { orientation: plan.turns, state });
-  const doors = blueprint.openings.filter(opening => opening.type === 'entrance');
-  const doorCells = doors.flatMap(({ x, y, z }) => [[x, y, z], [x, y + 1, z]].map(at => orient(at)));
-  for (const at of doorCells) {
-    requirePlacement(world.placePack2(...at, panel.numericId, state), 'Service door placement was refused');
-    registerUpperTradeCell?.(...at);
+  const doors=blueprint.openings.filter(opening=>opening.type==='entrance');
+  const doorCells=[];
+  const sourceDoors=general?.doors??doors.map(({x,y,z})=>({at:[x,y,z],facing:'north',external:true}));
+  for(const d of sourceDoors){
+    const authoredFacing=['north','east','south','west'].indexOf(d.facing);
+    requirePlacement(authoredFacing>=0,'Unknown authenticated source door facing');
+    const rotation=(authoredFacing+plan.turns)%4,state={rotation,open:true};
+    const panel=resolveManualFivePackAsset('pack2:020',{orientation:rotation,state});
+    for(const dy of [0,1]){
+      const at=orient(d.at.map((v,i)=>v+(i===1?dy:0)));
+      requirePlacement(world.placePack2(...at,panel.numericId,state),'Service door placement was refused');
+      doorCells.push(at);registerUpperTradeCell?.(...at);
+    }
   }
   for(const row of general?.supports??[]){const at=orient(row.at),below=orient(row.lower),anchor=orient(row.fixtureAnchor),placed=pack5.layer.cell(below);
     requirePlacement(world.get(...at)===BLOCK.WOOD&&placed?.variant===row.variant&&placed.anchor.every((v,i)=>v===anchor[i]),'Lantern wood backing lacks its exact mounted stack');
