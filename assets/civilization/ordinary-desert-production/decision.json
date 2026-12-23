@@ -2,40 +2,31 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 270,
+  "priorProductionVersions": 271,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r1:stable:snow:small:002",
-      "sourceVersion": "6e3ad71bfdbce5e24871a64866328bdfac0b7deb1f734e1a6b3d14e2baed645f",
-      "role": "owned animal shelter",
-      "placementContractSha256": "1f7cd4610aa199fbe2ef75d64146c05d20ba11a9190f530aa0d7f72f785af886",
-      "prefabDependenciesSha256": "9aff35fe19a86c2169c38ebb2dd83fc08293c3582bdeda5fb48a61b4c2acfecf",
-      "source": {
-        "path": "src/building-pool/roadmap-1b/m2s-regional-stables.mjs",
-        "blob": "47c8f4d22a6fff29001c326e7af56937dfb2dbbf"
-      },
+      "canonicalId": "r2:theater:snow:medium:01",
+      "sourceVersion": "b28c0a060899950b33b3730aebff6313031ce8b5628a163c7790a42c7daf96f2",
+      "role": "passive-public-access",
+      "placementContractSha256": "359af2663288103e4787e236b9e13538959f5c621d624e2d599e3e42d1588d68",
+      "prefabDependenciesSha256": "a3f4079294be88c072b469e956ad98f52967305491fa288cfe5e62736023e103",
       "biome": "snow",
       "classes": [
         "village"
       ],
-      "native": "sha256:2e75bde6642a7c3300c468caf0b6636c8acaff349c2ee71de0ed6fa9d60d0c25#r1:stable:snow:small:002",
-      "originalVisual": "sha256:2e75bde6642a7c3300c468caf0b6636c8acaff349c2ee71de0ed6fa9d60d0c25#r1:stable:snow:small:002",
-      "functional": "sha256:17c180d2677dd5941dcb3f258e51a382335b8dd1244bb5f19b5ff5e3750dec0e#r1:stable:snow:small:002",
-      "placementReceipt": "sha256:75855b6972fb76f3ca90af8e5e76e412cd78e2da60ac253d2f9176172375ec55#r1:stable:snow:small:002",
-      "prefabQualificationReceiptSha256": "10dd1a951692e2b9b2c51b3229b6a750f4053edde5586e5caf421315c5149d07",
+      "source": {
+        "path": "src/building-pool/roadmap-2b/m1-cliff-and-festival.mjs",
+        "blob": "9797e29905072171b5408f8a80940e4c98a4c99d"
+      },
+      "native": "sha256:ed758ecc4d82dd5e0a442b285145630db9deaa2d2b24ff5215fe71648573feae#r2:theater:snow:medium:01",
+      "originalVisual": "sha256:ed758ecc4d82dd5e0a442b285145630db9deaa2d2b24ff5215fe71648573feae#r2:theater:snow:medium:01",
+      "functional": "sha256:9733a6c775a9f6336be85a32c3ea0afdeada6f8af666b20a4d8b5d2fb2d9e60a#r2:theater:snow:medium:01",
+      "placementReceipt": "sha256:8653c4aa7601dfa4887be886c40e68795fbd5d101b7cc2c0523452bb908c3f78#r2:theater:snow:medium:01",
+      "prefabQualificationReceiptSha256": "fd615a1aea6d5e502058f731a3d7ab020936a0cc5446923cf660d360d2c5819f",
       "siteQualificationReceiptsSha256": [
-        "75855b6972fb76f3ca90af8e5e76e412cd78e2da60ac253d2f9176172375ec55",
-        "da4052fa5d6d55084effccf5c44439d7eb8ae056e3e9b43b4bb97f02fb2ba98e"
-      ],
-      "stableEvidenceSha256": [
-        "0a3c29fc8bc5e60e4902da9dd092094ed731958f7a14dcc7de14c47a87366184",
-        "d2392a55635fdee5e7dc396b80309231d883463282e6f489bf0486f45108f2f9",
-        "e88f9a92b0df46e2063beee521e65f4d8c45e9b1c29e9fe8bfc21a676758d3e6",
-        "17c180d2677dd5941dcb3f258e51a382335b8dd1244bb5f19b5ff5e3750dec0e",
-        "c4ee12706856935060bf241c5d7a5ee4d8140f2fe6acf35115e6812643f4fa5c",
-        "fa1f74c7debdd29f09fc14358ae50352bedfa65a9be51880789696b212cd7a13",
-        "4a0da23f9f9f88361c02d51c146d40aff746a82601c971a814679774eec82b70"
+        "8653c4aa7601dfa4887be886c40e68795fbd5d101b7cc2c0523452bb908c3f78",
+        "fcb250f764d417d8e59addc18dcdebc651e0c44afb9aea24b5be7255688af877"
       ]
     }
   ]
