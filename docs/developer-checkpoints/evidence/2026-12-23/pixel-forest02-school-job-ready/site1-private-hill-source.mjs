@@ -1,0 +1,348 @@
+import {prepareReviewedGeneralStore,generalStoreSources} from './original-general-store.mjs';
+import {mountainMerchantContactInScope} from './mountain-merchant-tree-projection.mjs';
+import {readSettlementPlotBearing,settlementCellProtected} from './site-discovery.mjs';
+import {verifyPavedVillageConnections} from './village-connection.mjs';
+import {PHYSICAL_MAX_Y} from '../world-height.mjs';
+import {originalInstitutionPlacement} from './original-institution.mjs';
+import {orientFoundationContact} from './settlement-foundation-centers.mjs';
+import {mountainV8Material} from '../manual-biomes/mountain-v8-materials.mjs';
+import {BLOCK,BODY_HEIGHT,collides} from '../voxel.mjs';
+import {isCandidateGeologyMaterial} from '../living-underworld/protected-entrance-envelope.mjs';
+import {generatedTreeClearanceView,isPrestigeHillTreeContact,planGeneratedTreeClearance} from './prestige-generated-trees.mjs';
+import {inspectTerrainPreparationCell,inspectPrestigeOrdinaryCaveFill,inspectTemperateGrove} from './terrain-preparation-protection.mjs';
+import {planPrestigeHillBrush,maxPrestigeBrushEdits} from './prestige-hill-brush.mjs';
+import {prestigeBearingGapView} from './prestige-bearing-gap.mjs';
+
+const issued=new WeakMap(),js=JSON.stringify,key=at=>at.join(',');
+const fail=(reason,at)=>({ok:false,reason,at});
+// Shared institution allowlist; do not broaden the separate theater path.
+export const supportsOrdinaryInstitutionHillBiome=biome=>['enchanted-forest','mountain','temperate'].includes(biome);
+export const isOrdinaryInstitutionHillTreeContact=(world,biome,x,y,z)=>biome==='temperate'?
+ [BLOCK.WOOD,BLOCK.LEAVES].includes(world.get(x,y,z)):isPrestigeHillTreeContact(world,biome,x,y,z);
+function planInstitutionTemperateTrees(world,site,probes,reservedAt,current){
+ const trees=[],cells=[],owners=new Set(),seen=new Set();
+ for(const at of probes){
+  if(!current())return fail('stale-institution-tree',at);
+  if(seen.has(key(at)))continue;
+  const proof=inspectTemperateGrove(world,site,at,reservedAt);
+  if(!proof.ok)return proof;
+  const {origin,variant,cells:whole}=proof.record;
+  if(owners.has(key(origin))||whole.some(([x,y,z])=>seen.has(key([x,y,z]))))return fail('overlapping-institution-grove',at);
+  if(cells.length+whole.length>maxPrestigeBrushEdits)return fail('institution-grove-budget',at);
+  owners.add(key(origin));trees.push({origin,variant,count:whole.length});
+  for(const [x,y,z,material] of whole){const p=[x,y,z];seen.add(key(p));cells.push({at:p,material});}
+ }
+ return {ok:true,trees,cells};
+}
+
+// Brush core includes the stock one-cell setback; no cuts on the outer slope
+// or approach. The stock terrain classifier retains ownership of every cell.
+export function planInstitutionHillCuts(world,{x,y,z,width,depth,height,reservedAt,current}){
+ const cuts=[],waterColumns=new Map();
+ function wet(a,c){
+  const k=key([a,c]);
+  if(!waterColumns.has(k)){
+   let found=false;
+   for(let b=y-11;b<y+height;b++){
+    const id=world.get(a,b,c);
+    if(!Number.isSafeInteger(id)||id===76||world.getPack2State?.(a,b,c)?.id===76){found=true;break;}
+   }
+   waterColumns.set(k,found);
+  }
+  return waterColumns.get(k);
+ }
+ for(let a=x-1;a<=x+width;a++)for(let c=z-1;c<=z+depth;c++){
+  if(!current())return fail('stale-institution-cut',[a,c]);
+  for(let b=y;b<y+height;b++){
+   const at=[a,b,c],id=world.get(...at);
+   if(id===BLOCK.AIR)continue;
+   if(b-y>=5)return fail('institution-cut-depth',at);
+   for(let u=a-1;u<=a+1;u++)for(let v=c-1;v<=c+1;v++)if(wet(u,v))return fail('water-halo',at);
+   const checked=inspectTerrainPreparationCell(world,at,'cut',{reservedAt});
+   if(!checked.ok||checked.material!==id)return fail(checked.reason??'changed-institution-cut',checked.at??at);
+   cuts.push({at,material:id});
+   if(cuts.length>maxPrestigeBrushEdits)return fail('institution-cut-budget',at);
+  }
+ }
+ return {ok:true,cuts};
+}
+function derive(world,input){
+ const {scope,beforeSha256,site,pose,contract,probes,reservedAt,current}=input;
+ const [x,y,z]=pose.origin,[w,h,d]=contract.dimensions,[width,depth]=pose.turns%2?[d,w]:[w,d];
+ if(current()!==true||!(input.institution?supportsOrdinaryInstitutionHillBiome(site.biome):['enchanted-forest','mountain'].includes(site.biome))||site.classification!=='village'||world.base.authoredTerrain||
+    world.base.generationProfile.generator!==scope.generator||world.seed!==scope.seed||world.base.edits.size||world.edits.size||world.pack2Cells.size||
+    world.manual14Layer?.size()!==0||world.pack3Runtime?.size()!==0||world.pack5Layer?.snapshot().entries.length!==0)return fail('unverified-pristine-theater-hill');
+ const trees=input.institution&&site.biome==='temperate'?
+   planInstitutionTemperateTrees(world,site,probes,reservedAt,current):planGeneratedTreeClearance(world,{probes,reservedAt,biome:site.biome});
+ if(!trees.ok)return trees;
+ const treeView=generatedTreeClearanceView(world,trees.cells);
+ const excavation=input.institution?planInstitutionHillCuts(treeView,{x,y,z,width,depth,height:h,reservedAt,current}):{ok:true,cuts:[]};
+ if(!excavation.ok)return excavation;
+ const view=generatedTreeClearanceView(treeView,excavation.cuts),cleared=new Map(trees.cells.map(e=>[key(e.at),e.material]));
+ const brush=planPrestigeHillBrush({scope:{...scope,beforeSha256},biome:site.biome,footprint:{min:[x,z],max:[x+width,z+depth]},
+   padY:y-1,clearHeight:h,current,
+   readCell(a,b,c){const id=view.get(a,b,c);return {id,kind:id===76||view.getPack2State(a,b,c)?.id===76?'water':
+     reservedAt(a,b,c)!==false?'protected':id===BLOCK.AIR?'empty':(isCandidateGeologyMaterial(id)||site.biome==='mountain'&&mountainV8Material(id)?.terrain===true)&&collides(view,a+.5,b+.99,c+.5)?'solid':'protected'};},
+   inspectFill(a,b,c){const at=[a,b,c],id=world.get(...at);if(id!==BLOCK.AIR&&cleared.get(key(at))!==id)return 'protected';
+     const plain=inspectTerrainPreparationCell(view,at,'fill',{reservedAt});
+     return plain.ok||inspectPrestigeOrdinaryCaveFill(view,at,{reservedAt}).ok?'clear':'protected';}});
+ if(!brush.ok)return brush;
+ if(!brush.edits.length&&!excavation.cuts.length||brush.edits.length+trees.cells.length+excavation.cuts.length>maxPrestigeBrushEdits)return fail('invalid-theater-hill-work');
+ let merchantGrade,raised=prestigeBearingGapView(view,brush.edits.map(e=>({at:e.at,fill:e.state.id})));
+ if(input.merchant){
+   const grade=planMerchantExteriorRamps(world,raised,site,{pose,contract,reservedAt,current,existingFills:brush.edits});
+   if(!grade.ok)return grade;
+   if(brush.edits.length+excavation.cuts.length+trees.cells.length+grade.rows.length>maxPrestigeBrushEdits)return fail('merchant-road-grade-budget');
+   brush.edits.push(...grade.rows);raised=grade.view;merchantGrade={courses:grade.courses,addedRows:grade.rows.length};
+ }
+ if(input.exteriorGrade){
+   const {course,facing}=input.exteriorGrade,entry=contract.entrances[0];
+   const [ex,ez]=orientFoundationContact(entry.at[0],entry.at[2],w,d,pose.turns);
+   const expectedFacing=['north','east','south','west'][pose.turns];
+   const [sx,sy,sz]=course[0]??[];
+   const edge=facing==='north'?sz===z&&sx===x+ex:facing==='east'?sx===x+width-1&&sz===z+ez:
+     facing==='south'?sz===z+depth-1&&sx===x+ex:facing==='west'&&sx===x&&sz===z+ez;
+   if(facing!==expectedFacing||!edge||sy!==y)return fail('unmatched-institution-road-threshold');
+   const grade=planInstitutionExteriorGrade(world,raised,site,{course,facing,reservedAt,current,existingFills:brush.edits});
+   if(!grade.ok)return grade;
+   if(brush.edits.length+excavation.cuts.length+trees.cells.length+grade.rows.length>maxPrestigeBrushEdits)return fail('institution-grade-budget');
+   return {ok:true,rows:{trees,cuts:excavation.cuts,brush:{...brush,edits:[...brush.edits,...grade.rows]},roadCourse:course},view:grade.view};
+ }
+ return {ok:true,rows:{trees,brush,...(input.institution&&{cuts:excavation.cuts}),...(merchantGrade&&{merchantGrade})},view:raised};
+}
+
+// Only an authenticated single entrance or the original adjacent pair may
+// contribute hill clearance probes. Both five-step road approaches remain verified.
+export function ordinaryTheaterHillDoorLanes(contract,pose){
+ const doors=contract?.entrances,origin=pose?.origin,[w,,d]=contract?.dimensions??[];
+ if(!Array.isArray(doors)||![1,2].includes(doors.length)||!Array.isArray(origin)||origin.length!==3||!origin.every(Number.isSafeInteger)||
+    !Number.isSafeInteger(w)||!Number.isSafeInteger(d)||!contract.orientations?.includes(pose.turns)||
+    !doors.every(q=>Array.isArray(q.at)&&q.at.length===3&&q.at.every(Number.isSafeInteger)))return null;
+ if(doors.length===2){const [a,b]=doors.map(q=>q.at);if(a[1]!==b[1]||a[2]!==b[2]||Math.abs(a[0]-b[0])!==1)return null;}
+ const [dx,dz]=[[0,-1],[1,0],[0,1],[-1,0]][pose.turns]??[];if(!Number.isSafeInteger(dx)||!Number.isSafeInteger(dz))return null;
+ const [x,,z]=origin,lanes=new Set();
+ for(const {at:[u,,v]} of doors){const [a,b]=orientFoundationContact(u,v,w,d,pose.turns);
+   for(let i=1;i<=8;i++)lanes.add([x+a+dx*i,z+b+dz*i].join(','));}
+ return lanes;
+}
+/** Only a cell that can intersect the exact institution envelope may seed a
+ * tree-removal proof. Road lanes can rise at most one step per column from
+ * their authored door; the stock routed body/head check remains authoritative. */
+export function ordinaryInstitutionHillProbeCeiling(contract,pose,x,z) {
+ const lanes=ordinaryTheaterHillDoorLanes(contract,pose);
+ if(!lanes||!Number.isSafeInteger(x)||!Number.isSafeInteger(z))return null;
+ const [ox,oy,oz]=pose.origin,[w,h,d]=contract.dimensions;
+ if(!Number.isSafeInteger(h)||h<1)return null;
+ const [width,depth]=pose.turns%2?[d,w]:[w,d];
+ if(x>=ox-1&&x<=ox+width&&z>=oz-1&&z<=oz+depth)return Math.min(PHYSICAL_MAX_Y,oy+h-1);
+ if(!lanes.has(key([x,z])))return null;
+ const [dx,dz]=[[0,-1],[1,0],[0,1],[-1,0]][pose.turns];
+ let top=-Infinity;
+ for(const {at:[a,y,b]} of contract.entrances){
+  const [ex,ez]=orientFoundationContact(a,b,w,d,pose.turns), rx=x-ox-ex,rz=z-oz-ez;
+  const steps=rx*dx+rz*dz;
+  if(steps<1||steps>8||rx!==steps*dx||rz!==steps*dz)continue;
+  top=Math.max(top,Math.floor(oy+y+steps+BODY_HEIGHT-.000001));
+ }
+ return Number.isFinite(top)?Math.min(PHYSICAL_MAX_Y,top):null;
+}
+
+/** Read only the highest actual obstruction inside that envelope. Non-tree
+ * water/structure is not altered or peeled away: normal terrain/road proof
+ * still observes it. Overhead leaves do not infer or claim any owner. */
+export function readOrdinaryInstitutionHillTreeProbe(world,biome,contract,pose,x,z) {
+ const hi=ordinaryInstitutionHillProbeCeiling(contract,pose,x,z);
+ if(hi===null)return null;
+ for(let y=hi;y>=0;y--){
+  if(world.get(x,y,z)===BLOCK.AIR)continue;
+  return isOrdinaryInstitutionHillTreeContact(world,biome,x,y,z)?[x,y,z]:null;
+ }
+ return null;
+}
+/** This read-only proof does not survive serialization; original bytes and whole
+ * terrain source are independently checked on the eventual pristine draft. */
+export function prepareOrdinaryTheaterHill(world,input){return prepareHill(world,input,false);}
+function prepareHill(world,input,institution,merchantSource){
+ const {scope,before,site,pose,contract,probes,reservedAt,current}=input??{};
+ if(!scope||scope.site!==site?.id||scope.generator!=='mythwrought-world-ascension-v120'||typeof before!=='string'||
+    !Array.isArray(pose?.origin)||pose.origin.length!==3||!pose.origin.every(Number.isSafeInteger)||
+    !contract?.orientations?.includes(pose.turns)||!Array.isArray(probes)||
+    typeof reservedAt!=='function'||typeof current!=='function')return fail('invalid-theater-hill-receipt');
+ const [x,,z]=pose.origin,[w,,d]=contract.dimensions,[width,depth]=pose.turns%2?[d,w]:[w,d];
+ const lanes=merchantSource?new Set():ordinaryTheaterHillDoorLanes(contract,pose);
+ if(merchantSource?probes.some(at=>!mountainMerchantContactInScope(site,merchantSource,contract,[x,z],at)):!lanes||probes.some(at=>!Array.isArray(at)||at.length!==3||
+   !at.every(Number.isSafeInteger)||institution&&(ordinaryInstitutionHillProbeCeiling(contract,pose,at[0],at[2])??-Infinity)<at[1]||!lanes.has([at[0],at[2]].join(','))&&
+   !(at[0]>=x-1&&at[0]<x+width+1&&at[2]>=z-1&&at[2]<z+depth+1)))return fail('unrelated-theater-hill-canopy');
+ const selected={...structuredClone({scope,before,site,pose,contract,probes,beforeSha256:input.beforeSha256,exteriorGrade:institution?input.exteriorGrade:undefined}),reservedAt,current,institution,merchant:Boolean(merchantSource)};
+ const r=derive(world,selected);if(!r.ok)return r;
+ const proof=Object.freeze({schema:'ordinary-theater-native-hill-v1'});
+ issued.set(proof,{input:selected,rows:js(r.rows)});
+ return {ok:true,proof,view:r.view,rows:structuredClone(r.rows)};
+}
+export function rederiveOrdinaryTheaterHill(proof,world,{before,site,pose,contract}){
+ const row=issued.get(proof);
+ if(!row||row.input.before!==before||js(row.input.site)!==js(site)||js(row.input.pose)!==js(pose)||js(row.input.contract)!==js(contract))return null;
+ const fresh=derive(world,row.input);
+ return fresh.ok&&js(fresh.rows)===row.rows?fresh.rows:null;
+}
+
+// Institution receipts are distinct from theater receipts and cannot be serialized.
+// The stock authored contract is reconstructed before any terrain is inspected.
+const institutionIssued=new WeakMap();
+// Pinned compiled-cell source version and exact full authenticated payload digest; no shape or authoring bypass.
+const compiledInstitutionPayloads=new Map([['r4:schoolhouse:enchanted-forest:small:02|bf5a68b04d66ad6a4e4d1edcce320ca58111b8ec89344642ffa25480c3a6ddc1','a8c6423095154ea956dabfe38809b9e30ccc958e0cfab4db07b87decde40672f']]);
+export async function authorizeOrdinaryInstitutionHill(site,blueprint,contract){
+ if(site?.classification!=='village'||!supportsOrdinaryInstitutionHillBiome(site.biome)||
+    blueprint?.biome!==site.biome||!contract||!(/^[a-f0-9]{64}$/).test(contract.sourceVersion))return null;
+ const serialized=js(blueprint), expectedContract=js(contract);
+ try{
+  const original=originalInstitutionPlacement(JSON.parse(serialized),contract.sourceVersion).placement;
+  if(Object.keys(original).some(k=>k!=='orientations'&&js(original[k])!==js(contract[k]))||
+     !Array.isArray(contract.orientations)||!contract.orientations.length||
+     js(contract.orientations)!==js(original.orientations.filter(turn=>contract.orientations.includes(turn))))return null;
+  const bytes=await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(serialized));
+  const hash=[...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  return (hash===original.sourceVersion||compiledInstitutionPayloads.get(blueprint.id+'|'+original.sourceVersion)===hash)&&expectedContract===js(contract)&&serialized===js(blueprint)
+   ?{source:serialized,contract:expectedContract}:null;
+ }catch{return null;}
+}
+export async function prepareOrdinaryInstitutionHill(world,input){
+ const {site,blueprint,contract}=input??{};
+ const binding=await authorizeOrdinaryInstitutionHill(site,blueprint,contract);
+ if(!binding)return fail('unverified-original-institution-source');
+ const outcome=prepareHill(world,input,true);
+ if(!outcome.ok)return outcome;
+ const proof=Object.freeze({schema:'ordinary-institution-native-hill-v1'});
+ institutionIssued.set(proof,{binding,terrain:outcome.proof});
+ return {...outcome,proof};
+}
+export function rederiveOrdinaryInstitutionHill(proof,world,{blueprint,...expected}){
+ const entry=institutionIssued.get(proof);
+ if(!entry||entry.binding.source!==js(blueprint)||entry.binding.contract!==js(expected.contract))return null;
+ return rederiveOrdinaryTheaterHill(entry.terrain,world,expected);
+}
+// Read-only road grades are literal coordinates on one exterior ray. Nothing
+// here installs road or issues a paving token.
+export function planInstitutionExteriorGrade(world,view,site,{course,facing,reservedAt,current,existingFills=[]}){
+ const delta={north:[0,-1],east:[1,0],south:[0,1],west:[-1,0]}[facing];
+ if(!delta||!supportsOrdinaryInstitutionHillBiome(site?.biome)||!Array.isArray(course)||course.length<3||course.length>9||
+    typeof reservedAt!=='function'||typeof current!=='function'||course.some(p=>!Array.isArray(p)||p.length!==3||!p.every(Number.isSafeInteger)))
+   return fail('invalid-institution-exterior-grade');
+ const owned=new Map(existingFills.map(r=>[key(r.at),r]));
+ const rows=[],wet=new Map(),surface=site.biome==='mountain'?402:405,subsoil=site.biome==='mountain'?400:403;
+ for(let i=1;i<course.length;i++){
+   const [x,feet,z]=course[i],prior=course[i-1],at=[x,feet-1,z];
+   if(!current()||x-prior[0]!==delta[0]||z-prior[2]!==delta[1]||Math.abs(feet-prior[1])>1||reservedAt(...at)!==false)
+     return fail('reserved-or-discontinuous-institution-grade',at);
+   for(let a=x-1;a<=x+1;a++)for(let c=z-1;c<=z+1;c++){
+     const k=key([a,c,feet-11]);
+     if(!wet.has(k)){
+       let unsafe=false;
+       for(let y=feet-11;y<=PHYSICAL_MAX_Y;y++){
+         const id=world.get(a,y,c);
+         if(!Number.isSafeInteger(id)||id===76||world.getPack2State?.(a,y,c)?.id===76){unsafe=true;break;}
+       }
+       wet.set(k,unsafe);
+     }
+     if(wet.get(k))return fail('institution-road-water-halo',at);
+   }
+   if(i===course.length-1){
+     const natural=readSettlementPlotBearing(world,x,z,site.biome);
+     if(!natural||natural.water||natural.topY!==at[1]||view.get(...at)!==natural.id||settlementCellProtected(world,...at))
+       return fail('missing-natural-institution-outlet',at);
+     continue;
+   }
+   if(world.get(...at)!==BLOCK.AIR)return fail('institution-road-would-overwrite',at);
+   let ground;
+   for(let y=feet-2;y>=feet-11;y--){
+     const id=world.get(x,y,z);
+     if(id===BLOCK.AIR)continue;
+     const below=world.get(x,y-1,z),solid=id=>isCandidateGeologyMaterial(id)||site.biome==='mountain'&&mountainV8Material(id)?.terrain===true;
+     if(!solid(id)||!solid(below)||reservedAt(x,y,z)!==false||settlementCellProtected(world,x,y,z)||
+        reservedAt(x,y-1,z)!==false||settlementCellProtected(world,x,y-1,z))
+       return fail('missing-grounded-institution-road',at);
+     ground=y;break;
+   }
+   if(ground===undefined)return fail('institution-road-fill-depth',at);
+   for(let y=ground+1;y<feet;y++){
+     const at=[x,y,z];
+     const id=y===feet-1?surface:subsoil, existing=owned.get(key(at));
+     if(view.get(...at)!==BLOCK.AIR){
+       if(existing?.prior===BLOCK.AIR&&[surface,subsoil].includes(existing.state.id)&&view.get(...at)===existing.state.id)continue;
+       return fail('institution-road-foreign-projection',at);
+     }
+     const standard=inspectTerrainPreparationCell(world,at,'fill',{reservedAt});
+     const check=standard.ok?standard:inspectPrestigeOrdinaryCaveFill(world,at,{reservedAt});
+     if(!check.ok)return fail(check.reason,check.at??at);
+     rows.push({at,prior:BLOCK.AIR,state:{id:y===feet-1?surface:subsoil,rotation:0}});
+   }
+ }
+ const projected=prestigeBearingGapView(view,rows.map(({at,state})=>({at,fill:state.id})));
+ if(!verifyPavedVillageConnections(projected,[course]).ok)return fail('institution-road-projected-walk-refused');
+ return {ok:true,rows,view:projected};
+}
+// Source-bound merchant hill. Arithmetic only nominates a pad; every actual
+// cut/fill, original physical cell and natural support still passes stock derive.
+export function chooseMerchantHillBase({low,high}={}){
+ if(!Number.isSafeInteger(low)||!Number.isSafeInteger(high)||low>high)return null;
+ const baseY=Math.max(low+1,high-4),padY=baseY-1;
+ return high-padY<=5&&padY-low<=10?{baseY,padY,maxCut:Math.max(0,high-padY),maxFill:Math.max(0,padY-low)}:null;
+}
+const merchantIssued=new WeakMap();
+export async function prepareOrdinaryMerchantHill(world,input){
+ const {site,blueprint,contract}=input??{},source=generalStoreSources.find(s=>s.canonicalId===blueprint?.id&&s.sourceVersion===contract?.sourceVersion);
+ if(!source||source.biome!=='mountain'||site?.classification!=='village'||site.biome!==source.biome||!await prepareReviewedGeneralStore(blueprint,source.sourceVersion))return fail('unverified-original-merchant-source');
+ const bytes=js(contract),hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(bytes)))].map(v=>v.toString(16).padStart(2,'0')).join('');
+ if(hash!==source.placementSha256||bytes!==js(contract)||input.exteriorGrade!==undefined)return fail('unverified-original-merchant-contract');
+ const outcome=prepareHill(world,input,true,source);if(!outcome.ok)return outcome;
+ const proof=Object.freeze({schema:'ordinary-merchant-native-hill-v1'});merchantIssued.set(proof,{source:js(blueprint),contract:bytes,terrain:outcome.proof});return {...outcome,proof};
+}
+export function rederiveOrdinaryMerchantHill(proof,world,{blueprint,...expected}){
+ const entry=merchantIssued.get(proof);if(!entry||entry.source!==js(blueprint)||entry.contract!==js(expected.contract))return null;
+ return rederiveOrdinaryTheaterHill(entry.terrain,world,expected);
+}
+
+/** Minimal additive height profile between immutable grounded endpoints.
+ * Input is exact projected terrain, never an authority or a cut permit. */
+export function merchantGradeProfile(columns){
+ if(!Array.isArray(columns)||columns.length<3||columns.length>9||columns.some(c=>!Number.isSafeInteger(c.feet)||c.clear!==true))return null;
+ const n=columns.length-1,a=columns[0].feet,b=columns[n].feet;
+ if(Math.abs(a-b)>n)return null;
+ const target=columns.map((c,i)=>Math.max(c.feet,a-i,b-(n-i),...columns.map((p,j)=>p.feet-Math.abs(i-j))));
+ if(target[0]!==a||target[n]!==b||target.some((h,i)=>h-columns[i].feet>10||i>0&&Math.abs(h-target[i-1])>1))return null;
+ return target;
+}
+/** Two actual original exterior rays may receive bounded, real AIR hill support.
+ * The existing stock grade authorizer verifies the support, owner, water and
+ * bidirectional physics. Neither source openings nor paver proof is changed. */
+function planMerchantExteriorRamps(world,view,site,{pose,contract,reservedAt,current,existingFills}){
+ const [x,y,z]=pose.origin,[w,,d]=contract.dimensions,dirs={north:[0,-1],east:[1,0],south:[0,1],west:[-1,0]},rows=[],courses=[];
+ let projected=view;
+ for(const entry of contract.entrances){
+  const [u,,v]=entry.at,dir=dirs[entry.facing];if(!dir||!current())return fail('unverified-merchant-road-direction');
+  const [dx,dz]=dir,edge=entry.facing==='east'?[x+w,z+v]:entry.facing==='west'?[x-1,z+v]:entry.facing==='north'?[x+u,z-1]:[x+u,z+d];
+  const cols=[];let chosen;
+  for(let i=0;i<9;i++){
+   const a=edge[0]+dx*i,b=edge[1]+dz*i,p=readSettlementPlotBearing(projected,a,b,site.biome),old=readSettlementPlotBearing(world,a,b,site.biome);
+   if(!p||p.water||reservedAt(a,p.topY,b)!==false||settlementCellProtected(world,a,p.topY,b))break;
+   cols.push({at:[a,p.topY+1,b],feet:p.topY+1,clear:true,old});
+   if(i<2||!old||old.water||old.topY!==p.topY||old.id!==p.id)continue;
+   const heights=merchantGradeProfile(cols);if(!heights)continue;
+   if(heights.every((feet,j)=>feet===cols[j].feet)){chosen={ok:true,rows:[],view:projected,course:cols.map(c=>c.at)};break;}
+   // Only the contiguous gap needing new support is sent to stock exterior
+   // grade. Existing unchanged intermediates remain real grounded endpoints.
+   let lo=1;while(lo<i&&heights[lo]===cols[lo].feet)lo++;
+   let hi=i-1;while(hi>0&&heights[hi]===cols[hi].feet)hi--;
+   if(lo>hi||hi>=i||lo<=0||heights.slice(lo,hi+1).some((h,j)=>h===cols[lo+j].feet))continue;
+   const lane=cols.map((r,j)=>[r.at[0],heights[j],r.at[2]]),segment=lane.slice(lo-1,hi+2);
+   const grade=planInstitutionExteriorGrade(world,projected,site,{course:segment,facing:entry.facing,reservedAt,current,existingFills:[...existingFills,...rows]});
+   if(!grade.ok)continue;
+   if(!verifyPavedVillageConnections(grade.view,[lane]).ok)continue;
+   chosen={...grade,course:lane};break;
+  }
+  if(!chosen)return fail('no-supported-merchant-exterior-ramp',[edge[0],y,edge[1]]);
+  rows.push(...chosen.rows);projected=chosen.view;courses.push(chosen.course);
+ }
+ if(!verifyPavedVillageConnections(projected,courses).ok)return fail('merchant-exterior-ramp-not-bidirectional');
+ return {ok:true,rows,view:projected,courses};
+}

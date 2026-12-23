@@ -1,0 +1,351 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:167826651:-13:4",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "source": {
+    "canonicalId": "r4:schoolhouse:enchanted-forest:small:02",
+    "sourceVersion": "bf5a68b04d66ad6a4e4d1edcce320ca58111b8ec89344642ffa25480c3a6ddc1",
+    "biome": "enchanted-forest",
+    "size": "small",
+    "settlement": "village",
+    "placementContractSha256": "732c50989404922a70e5182f651cfdf1df3eafd88bc905c0fd9042caa73d0cc8",
+    "station": {
+      "extents": {
+        "x": 49,
+        "z": 51
+      },
+      "course": [
+        [
+          23.5,
+          2,
+          8.5
+        ],
+        [
+          23.5,
+          2,
+          9.5
+        ],
+        [
+          23.5,
+          2,
+          10.5
+        ],
+        [
+          23.5,
+          2,
+          11.5
+        ],
+        [
+          23.5,
+          2,
+          12.5
+        ],
+        [
+          23.5,
+          2,
+          13.5
+        ],
+        [
+          23.5,
+          2,
+          14.5
+        ],
+        [
+          23.5,
+          2,
+          15.5
+        ],
+        [
+          23.5,
+          2,
+          16.5
+        ],
+        [
+          22.5,
+          2,
+          16.5
+        ],
+        [
+          21.5,
+          2,
+          16.5
+        ],
+        [
+          20.5,
+          2,
+          16.5
+        ],
+        [
+          19.5,
+          2,
+          16.5
+        ],
+        [
+          18.5,
+          2,
+          16.5
+        ],
+        [
+          17.5,
+          2,
+          16.5
+        ],
+        [
+          16.5,
+          2,
+          16.5
+        ],
+        [
+          15.5,
+          2,
+          16.5
+        ],
+        [
+          14.5,
+          2,
+          16.5
+        ],
+        [
+          13.5,
+          2,
+          16.5
+        ],
+        [
+          12.5,
+          2,
+          16.5
+        ],
+        [
+          11.5,
+          2,
+          16.5
+        ]
+      ],
+      "publicCell": [
+        11,
+        2,
+        16
+      ],
+      "entrance": {
+        "at": [
+          23,
+          2,
+          1
+        ],
+        "facing": "north"
+      },
+      "entry": [
+        [
+          23,
+          2,
+          1
+        ],
+        [
+          23,
+          2,
+          2
+        ],
+        [
+          23,
+          2,
+          3
+        ],
+        [
+          23,
+          2,
+          4
+        ],
+        [
+          23,
+          2,
+          5
+        ],
+        [
+          23,
+          2,
+          6
+        ],
+        [
+          23,
+          2,
+          7
+        ],
+        [
+          23,
+          2,
+          8
+        ]
+      ],
+      "doorway": null,
+      "floorAsset": "live:wood"
+    }
+  },
+  "plot": {
+    "canonicalId": "r4:schoolhouse:enchanted-forest:small:02",
+    "sourceVersion": "bf5a68b04d66ad6a4e4d1edcce320ca58111b8ec89344642ffa25480c3a6ddc1",
+    "origin": [
+      -9432,
+      9,
+      3623
+    ],
+    "turns": 0
+  },
+  "savedKey": "mythwrought-civ-civ:surface-v1:167826651:-13:4:r4-schoolhouse-enchanted-forest-small-02:teacher-workday-v1:167826651",
+  "visitId": "civ_-d_4_r4-schoolhouse-enchanted-forest-small-02",
+  "placementSha256": "32991e7eb92a449b4cde1132b1606e90ba6be2c6e1ac7a46a8bf61217c0daeeb",
+  "pavingSha256": "1c3006ea1e0ac41c0badc8db4cbd366cb3f259882f6904406205e60d68c5158a",
+  "pairSha256": "dea18cc5d3b22227966563a5e938a7876403c1e2d17da507249424e4b4432350",
+  "version": "20261223-v1562147",
+  "manifestSha256": "06511ef3c38c9055b378ea25b3ae2adf9b27d479486ce01970dec4c8adb1dbf2",
+  "authority": "isolated-candidate-only",
+  "admitted": false,
+  "steps": [
+    {
+      "phase": "new visual-only frontage, no replay of worker proof",
+      "elapsedMs": 26932
+    }
+  ],
+  "errors": [],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:60357",
+    "profileAbsentMs": 1798059325514,
+    "launcherSha256": "8e05f93abc37108869a285d331bf3022ee4ade101b3149612dfe87e7c1f342f8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798059325913,
+        "requests": [
+          {
+            "requestId": "9A254FBB40CEB4D09DF2C838E29B2A0A",
+            "method": "GET",
+            "url": "http://127.0.0.1:60357/preboot",
+            "ms": 1798059325923
+          },
+          {
+            "requestId": "99741E054248414461CF354C2D51ED04",
+            "method": "GET",
+            "url": "http://127.0.0.1:60357/?alpha-preview",
+            "ms": 1798059338259
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "9A254FBB40CEB4D09DF2C838E29B2A0A",
+            "url": "http://127.0.0.1:60357/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798059325929
+          },
+          {
+            "requestId": "99741E054248414461CF354C2D51ED04",
+            "url": "http://127.0.0.1:60357/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798059338263
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:60357/preboot",
+            "ms": 1798059325932
+          },
+          {
+            "url": "http://127.0.0.1:60357/?alpha-preview",
+            "ms": 1798059338268
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:60357/preboot",
+            "ms": 1798059325916
+          },
+          {
+            "url": "http://127.0.0.1:60357/?alpha-preview",
+            "ms": 1798059338254
+          }
+        ]
+      }
+    ]
+  },
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "32991e7eb92a449b4cde1132b1606e90ba6be2c6e1ac7a46a8bf61217c0daeeb",
+      "pavedStageSha256": "1c3006ea1e0ac41c0badc8db4cbd366cb3f259882f6904406205e60d68c5158a",
+      "plots": [
+        {
+          "canonicalId": "r4:schoolhouse:enchanted-forest:small:02",
+          "sourceVersion": "bf5a68b04d66ad6a4e4d1edcce320ca58111b8ec89344642ffa25480c3a6ddc1",
+          "origin": [
+            -9432,
+            9,
+            3623
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71
+    ],
+    "banks": {
+      "base": "cfb54cf3811b38a97b811603a3baabe900bf418e35324eff20a964d185b1fbf8",
+      "profile": "0ea9f92ef256038645acc8099f30bf01102dc2b3b9a9cfd891ec0cd478f5e22a",
+      "pack2": "47d3abec1bf232e41a352d91bc95f4a8c09c15f0d0977e0143c207ba0534adeb",
+      "manual14": "cccb20ce9ff025531fca6275f14e23b03e3fd25cf13b924429c9536e21ab5063",
+      "pack5": "2172d3cf879c17ef3dd6d724c4577fec0a7866111ac1da45b5bdc1f2ecca2e8a",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "camera": {
+    "at": [
+      -9408,
+      9,
+      3588
+    ],
+    "target": [
+      -9407.5,
+      17,
+      3624.5
+    ],
+    "blocked": 0,
+    "score": 15.573248420122596
+  },
+  "witness": {
+    "ready": true,
+    "reason": "capture-for-review",
+    "expected": [
+      "-588,226",
+      "-589,226"
+    ],
+    "offscreen": [],
+    "ineligible": [],
+    "missing": [],
+    "pending": [],
+    "notDrawn": [],
+    "aimError": {
+      "yaw": 0,
+      "pitch": 0.00022604186088420744
+    },
+    "legal": true,
+    "aimed": true,
+    "fresh": true,
+    "healthy": true,
+    "frame": 109
+  },
+  "occupancy": {
+    "count": 128,
+    "roof": 24,
+    "failures": [],
+    "ok": true
+  },
+  "frontage": "33948629600b0bbcf8eb4ea663d4edabf9214648cb8abc0c1f9f9f0c8c974dad",
+  "phase": "new visual-only frontage, no replay of worker proof",
+  "ok": true,
+  "elapsedMs": 27110
+}

@@ -99,7 +99,18 @@ export function auditCatalogRelease({root=process.cwd(),base,commit,promptUtc,pr
   for(const row of added){
     const directory=pins.geometry[row.sourceVersion], path='assets/civilization/'+directory+'/'+row.sourceVersion+'.json.gz';
     assert(safe(directory)&&Object.hasOwn(assets,'./'+path),'New catalog geometry not included in offline manifest');
-    assert.equal(sha(gunzipSync(exact(path))),row.sourceVersion,'New geometry payload does not match certified original');
+    const payload=gunzipSync(exact(path)),source=catalog.sources.find(s=>s.canonicalId===row.canonicalId&&s.version===row.sourceVersion),record=catalog.geometry.records.find(s=>s.canonicalId===row.canonicalId&&s.version===row.sourceVersion);
+    assert(source&&record,'Missing exact new source / geometry record');
+    if(source.versionBasis==='compiled-cells-and-source'){
+      assert.equal(record.sourceBlob,source.sourceBlob,'Compiled original source blob differs');
+      assert.equal(record.sourcePath,source.sourcePath,'Compiled original source path differs');
+      assert(/^[a-f0-9]{64}$/.test(record.payloadSha256??''),'Missing certified compiled payload SHA');
+      assert.equal(sha(payload),record.payloadSha256,'New compiled geometry payload does not match certified original');
+      const blueprint=JSON.parse(payload),cells=blueprint.cells??blueprint.voxels??blueprint.placements;
+      assert.equal(blueprint.id,source.producerId??row.canonicalId);assert(Array.isArray(cells),'Missing compiled original cells');
+      const signature=sha(JSON.stringify(cells));assert.equal(signature,source.signature,'Compiled cell signature differs');
+      assert.equal(sha(source.sourceBlob+'\n'+signature),row.sourceVersion,'Compiled source version differs');
+    }else assert.equal(sha(payload),row.sourceVersion,'New geometry payload does not match certified original');
   }
   const localAdmissionCommitUtc=commit&&!unchangedCatalog?new Date(git('show','-s','--format=%cI',commit).toString().trim()).toISOString():null;
   const promptToLocalAdmissionMs=promptUtc&&localAdmissionCommitUtc?Date.parse(localAdmissionCommitUtc)-Date.parse(promptUtc):null;
