@@ -81,3 +81,13 @@ test('an untouched save means all six banks, with nothing built in any of them',
   }))assert.equal(isUntouchedTownSave(value,seed),false,why);
   assert.equal(isUntouchedTownSave(save,seed+1),false);
 });
+test('the exact Thorncrown passive greenhouse is scoped to ordinary Forest Towns',async()=>{
+  const thorn=desertTownPassiveOriginals.find(o=>o.canonicalId==='r1:greenhouse:enchanted-forest:large:001');
+  const forestTown={id:'civ:surface-v1:1417612859:6:-5',classification:'town',biome:'enchanted-forest',center:[5125,8,-3559],radius:30,minY:5,maxY:11,bearingSamples:20,surfaceMaterials:[3,403,405],waterSamples:0};
+  const pending={...row,canonicalId:thorn.canonicalId,biome:'enchanted-forest'};
+  const exact={canonicalId:thorn.canonicalId,sourceVersion:thorn.sourceVersion,placementContractSha256:thorn.placementContractSha256};
+  const open=change=>openDesertTownPassiveReview({builder:'not-read',stock:stock(pending,false),site:forestTown,source:exact,...change});
+  await assert.rejects(open(),'exact Forest source reaches Builder');
+  for(const change of [{site:temperateTown},{site:{...forestTown,classification:'village'}},{site:{...forestTown,center:[0,9,0]}},{source:{...exact,sourceVersion:'0'.repeat(64)}},{source:{...exact,placementContractSha256:'0'.repeat(64)}},{stock:stock({...pending,settlements:['town']},false)}])assert.equal(await open(change),null);
+  assert.deepEqual(thorn.inert,['biomeMagic','plantsHarvestable','growthSimulation']);
+});

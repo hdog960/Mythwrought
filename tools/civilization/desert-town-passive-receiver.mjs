@@ -29,6 +29,10 @@ export const desertTownPassiveOriginals=Object.freeze([
     sourceVersion:'b2b77d45d6434021ae5dd9e4cdd9c2dd9ef0fa6042c44257e2aa731c566064cc',
     placementContractSha256:'1e2d81e31995bc73c4c3b296a21336b9fcf622b0817168d4fbeb1150c200931e',
     inert:Object.freeze(['growSimulation','waterMechanics'])}),
+  Object.freeze({canonicalId:'r1:greenhouse:enchanted-forest:large:001',category:'greenhouse',size:'large',turns:0,biome:'enchanted-forest',generated:false,
+    sourceVersion:'d36d78145d8cd39c643e632da3e99e165907067da327ef6d41c5278682ad4799',
+    placementContractSha256:'9905dc4adc13fdaa897a5874a5b9d08593b53c4b17576a7b5c35c8565beb3a32',
+    inert:Object.freeze(['biomeMagic','plantsHarvestable','growthSimulation'])}),
 ]);
 
 function ordinaryTown(site,biome){
