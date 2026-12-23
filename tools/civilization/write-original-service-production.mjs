@@ -33,6 +33,7 @@ const approvedVillageCivicClerkRows=new WeakSet();
 const approvedResidenceRows=new WeakMap();
 const rootlanternId='r1:stable:enchanted-forest:medium:002';
 const verifiedStableRows=new WeakMap();
+const duneshadeFourBayId='r1:stable:desert:small:004',approvedDuneshadeFourBayRows=new WeakSet();
 const brambleclaspId='r1:stable:enchanted-forest:medium:005',approvedBrambleclaspRows=new WeakSet();
 const hoarcurveId='r1:stable:snow:small:002';
 const approvedHoarcurveRows=new WeakSet();
@@ -117,6 +118,7 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
   for(const entry of entries)if(entry.canonicalId===rootlanternId&&!candidateOnly)assert(verifiedStableRows.has(entry),'Rootlantern requires exact typed two-site animal evidence');
   for(const entry of entries)if(entry.canonicalId===hoarcurveId&&!candidateOnly)assert(approvedHoarcurveRows.has(entry),'Hoarcurve requires exact typed two-site animal evidence');
   for(const entry of entries)if(entry.canonicalId===brambleclaspId&&!candidateOnly)assert(approvedBrambleclaspRows.has(entry),'Brambleclasp requires exact typed two-site animal evidence');
+  for(const entry of entries)if(entry.canonicalId===duneshadeFourBayId&&!candidateOnly)assert(approvedDuneshadeFourBayRows.has(entry),'Duneshade requires exact typed two-site animal evidence');
   const before = packet.admissions.length;
   const pending = candidateOnly || Boolean(candidateReceiving);
   if (pending) assert.ok(entries.every(entry => entry.originalVisual), 'A receiving candidate requires its own visual receipt');
@@ -406,6 +408,12 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       const verified=await verifyReviewedRootlantern({entry,prefab,sites,readArtifact:review.readStableArtifact,builder:ports.pendingBuilder});
       verifiedStableRows.set(row,verified.fixture);
       row.stableEvidenceSha256=verified.pins;
+    }
+    if(entry.canonicalId===duneshadeFourBayId){
+      const {verifyReviewedDuneshadeFourBay}=await import('./reviewed-duneshade-four-bay-stable.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      row.stableEvidenceSha256=await verifyReviewedDuneshadeFourBay({entry,prefab,sites,readArtifact:review.readStableArtifact,builder:ports.pendingBuilder});
+      approvedDuneshadeFourBayRows.add(row);
     }
     if(entry.canonicalId===brambleclaspId){
       const {verifyReviewedBrambleclasp}=await import('./reviewed-brambleclasp-stable.mjs');

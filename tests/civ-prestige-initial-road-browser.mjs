@@ -66,7 +66,7 @@ const raw=await readFile(sourceFile);
 const original=JSON.parse(sourceFile.endsWith('.gz')?gunzipSync(raw):raw);
 assert.equal(hash(original),plan.original.sourceVersion);
 assert.equal(original.id,plan.original.canonicalId);
-assert.ok(beaconMode||functionalMode ? original.category==='lighthouse' : (['house','greenhouse','theater','bathhouse'].includes(original.category) || original.category==='farm-barn' && original.id==='r1:farm-barn:snow:small:003' || original.category==='stable' && original.id==='r1:stable:enchanted-forest:medium:005' && plan.original.sourceVersion==='a4856d0aa4c958f408acb35e7649c102dfcf94566c63a69699aa98caad3a2044' && plan.pose.turns===0));
+assert.ok(beaconMode||functionalMode ? original.category==='lighthouse' : (['house','greenhouse','theater','bathhouse'].includes(original.category) || original.category==='farm-barn' && original.id==='r1:farm-barn:snow:small:003' || original.category==='stable' && ((original.id==='r1:stable:enchanted-forest:medium:005'&&plan.original.sourceVersion==='a4856d0aa4c958f408acb35e7649c102dfcf94566c63a69699aa98caad3a2044')||(original.id==='r1:stable:desert:small:004'&&plan.original.sourceVersion==='0cbaafe910ea32b4c6bda36abae6166f21fdfb1cf45a2d1d7a61cdaecdb1f1e1')) && plan.pose.turns===0));
 const identity=describeProceduralSettlement({id:scope.site,biome:original.biome,classification:'village'});
 assert.ok(identity);
 // Pending light towers and quarter-turned houses bring their own pinned native evidence.
@@ -167,9 +167,11 @@ if(!twoDoor){
   assert(plan.pose.turns===0 || facesDoor(lane.at(-1)),'The road does not leave from the authored door');
 }
 const brambleclaspNativeOnly=out==='-'&&original.id==='r1:stable:enchanted-forest:medium:005'&&plan.original.sourceVersion==='a4856d0aa4c958f408acb35e7649c102dfcf94566c63a69699aa98caad3a2044';
-const stableGroundStops=brambleclaspNativeOnly?JSON.parse(extraStops):null;
-const stableReplay=brambleclaspNativeOnly?(await import('../tools/civilization/native-lighthouse-route-replay.mjs')).replayStockGroundedStops:null;
-if(stableGroundStops){assert(stableGroundStops.length===25&&stableGroundStops.every(p=>original.walkable.some(at=>at.every((n,i)=>n===Math.floor(p[i])))));}
+const duneshadeNativeOnly=out==='-'&&original.id==='r1:stable:desert:small:004'&&plan.original.sourceVersion==='0cbaafe910ea32b4c6bda36abae6166f21fdfb1cf45a2d1d7a61cdaecdb1f1e1';
+const stableNativeOnly=brambleclaspNativeOnly||duneshadeNativeOnly;
+const stableGroundStops=stableNativeOnly?JSON.parse(extraStops):null;
+const stableReplay=stableNativeOnly?(await import('../tools/civilization/native-lighthouse-route-replay.mjs')).replayStockGroundedStops:null;
+if(stableGroundStops){assert((brambleclaspNativeOnly?stableGroundStops.length===25:hash(stableGroundStops)==='713ec1e4445d0b783d51f6f090282a2f95158899376ea756705258ac6d15a494')&&stableGroundStops.every(p=>original.walkable.some(at=>at.every((n,i)=>n===Math.floor(p[i])))));}
 const mounted=await inspectSavedVillageStage(paving,world=>{
   if(twoDoor){
     const {walks,through}=walkTwoDoors(world,plan,original,twoDoor.contract);
@@ -240,9 +242,9 @@ const report={scope,identity,plot:P.plots[0],orientation:{...orientation,roadEnd
   settlementApproval:false,catalogApproval:false};
 if(beacon)report.beacon=beacon;
 if(fastPlan)Object.assign(report,{schema:'mythwrought.lighthouse-fast-representative-browser.v1',planSha256:fastPlanSha256,nativeSha256:fastPlan.nativeSha256,routeSha256:fastPlan.routeSha256,build:fastPlan.build,pairSha256:pairPin,sourceVersion:fastPlan.sourceVersion,turns:fastPlan.turns,admitted:false,placementAuthority:false,segments:[]});
-if(brambleclaspNativeOnly){
+if(stableNativeOnly){
   assert.equal(mounted.stableNative.routeSha256,hash(route));
-  report.schema='mythwrought.brambleclasp-native-player-route.v1';
+  report.schema=duneshadeNativeOnly?'mythwrought.duneshade-four-bay-native-player-route.v1':'mythwrought.brambleclasp-native-player-route.v1';
   report.nativeRoute=mounted.stableNative;
   report.ok=mounted.stableNative.ok;
 }

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { resolvePack3BuilderAsset } from '../../src/builder-assets/pack3.mjs';
 import { housePositions } from '../../src/civilization/hearth-materializer.mjs';
-import { openRegionalAnimalShelter } from '../../src/civilization/icetrail-animal-shelter.mjs';
+import { openRegionalAnimalShelter, openStandaloneStableShelter } from '../../src/civilization/icetrail-animal-shelter.mjs';
 import { originalRegionalStableShelters } from '../../src/civilization/original-stable-shelters.mjs';
 import { createM7MobCollisionReader } from '../../src/mobs/ecosystem-world-geometry.mjs';
 import { findRoute } from '../../src/mobs/navigation.mjs';
@@ -20,12 +20,17 @@ const facings = ['north', 'east', 'south', 'west'];
 const center = ([x, feet, z]) => [x + .5, feet, z + .5];
 const distanceTo = (point, target) => point.reduce((sum, value, axis) => sum + Math.abs(value - target[axis]), 0);
 
-export function verifyOriginalStableShelter(world, blueprint, plan, overlay) {
+export function verifyOriginalStableShelter(world, blueprint, plan, overlay, reviewedPolicy) {
   const legacyPlan = blueprint.architecturalIdentity?.plan === 'stable';
   if (blueprint.category !== 'stable') return undefined;
   const brambleclasp = blueprint.id === 'r1:stable:enchanted-forest:medium:005';
-  const linkedPolicy = originalRegionalStableShelters.find(policy => policy.canonicalId === blueprint.id &&
+  const registeredPolicy = originalRegionalStableShelters.find(policy => policy.canonicalId === blueprint.id &&
     policy.sourceVersion === plan.sourceVersion && policy.turns === plan.turns && policy.linkedPenAisle);
+  if(reviewedPolicy){
+    assert.deepEqual([reviewedPolicy.canonicalId,reviewedPolicy.sourceVersion,reviewedPolicy.turns],[blueprint.id,plan.sourceVersion,plan.turns]);
+    if(registeredPolicy)assert.deepEqual(reviewedPolicy,registeredPolicy);
+  }
+  const linkedPolicy = registeredPolicy??reviewedPolicy;
   const linkedPens = brambleclasp || Boolean(linkedPolicy);
   const authoredPens = legacyPlan ? penNames : brambleclasp ? brambleclaspPens :
     linkedPolicy ? new Set(linkedPolicy.penNames) : null;
@@ -140,7 +145,7 @@ export function verifyOriginalStableShelter(world, blueprint, plan, overlay) {
     reachedRooms.set(room.id, playerAt(center(stance.at)));
     pens.push({ room: room.id, stance: stance.at, certified, ...((side || linked) && { via: side?.id ?? linked.from }) });
   }
-  const inspect = openRegionalAnimalShelter(world, [{ ...plan, canonicalId: blueprint.id }], () => true);
+  const inspect = reviewedPolicy ? openStandaloneStableShelter(world, { ...plan, canonicalId: blueprint.id }, () => true, reviewedPolicy) : openRegionalAnimalShelter(world, [{ ...plan, canonicalId: blueprint.id }], () => true);
   if (inspect) for (const { stance } of pens) {
     const position = playerAt(center(stance));
     const response = inspect({ position, species: animal }, query);

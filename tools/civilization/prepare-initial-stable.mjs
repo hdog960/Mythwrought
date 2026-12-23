@@ -7,7 +7,7 @@ import {join,resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {pins} from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
 import {buildHearthsDoorSuccessor} from '../../assets/civilization/seed42/catalog-runtime.mjs';
-import {inspectRegionalStableShelter} from '../../src/civilization/icetrail-animal-shelter.mjs';
+import {inspectRegionalStableShelter,openStandaloneStableShelter} from '../../src/civilization/icetrail-animal-shelter.mjs';
 import {openOrdinaryDesertProduction} from '../../src/civilization/ordinary-desert-production.mjs';
 import {originalRegionalStableShelters} from '../../src/civilization/original-stable-shelters.mjs';
 import {draftVillagePlacementStorage,readVillagePlacementSave} from '../../src/civilization/placement-save-repair.mjs';
@@ -33,6 +33,10 @@ export const reviewedStables=Object.freeze({'r1:stable:enchanted-forest:medium:0
 
 /** The exact frozen original with its reviewed fixtures, its stock contract and the pens that the game already registers. */
 export async function openPendingStable(builder,{canonicalId,sourceVersion,placementContractSha256}){
+  if(canonicalId==='r1:stable:desert:small:004'){
+    const {openDuneshadeFourBaySource}=await import('./pending-duneshade-four-bay-source.mjs');
+    return openDuneshadeFourBaySource(builder,{canonicalId,sourceVersion,placementContractSha256});
+  }
   if(canonicalId==='r1:stable:enchanted-forest:medium:005'){
     const {openBrambleclaspSource}=await import('./pending-brambleclasp-source.mjs');
     return openBrambleclaspSource(builder,{canonicalId,sourceVersion,placementContractSha256});
@@ -70,8 +74,9 @@ export async function inspectStagedStable({blueprint,policy,mount},{paving,scope
   const {stage:{plots}}=openVillagePlacementStage(paving,scope),[plot]=plots;
   assert(plots.length===1&&plot.canonicalId===policy.canonicalId&&plot.sourceVersion===policy.sourceVersion&&plot.turns===policy.turns);
   return inspectSavedVillageStage(paving,world=>{
-    assert(inspectRegionalStableShelter(world,plots),'The stock shelter owner does not find every floor and roof cell');
-    const shelter=verifyOriginalStableShelter(world,blueprint,{...plot,entrances:[{facing:'north'}]},mount(blueprint));
+    const stockShelter=policy.canonicalId==='r1:stable:desert:small:004'&&policy.sourceVersion==='0cbaafe910ea32b4c6bda36abae6166f21fdfb1cf45a2d1d7a61cdaecdb1f1e1'?openStandaloneStableShelter(world,plot,()=>true,policy):inspectRegionalStableShelter(world,plots);
+    assert(stockShelter,'The stock shelter owner does not find every floor and roof cell');
+    const shelter=verifyOriginalStableShelter(world,blueprint,{...plot,entrances:[{facing:'north'}]},mount(blueprint),policy.canonicalId==='r1:stable:desert:small:004'?policy:undefined);
     assert(shelter.liveCoverage&&shelter.pens.length===policy.penNames.length);
     const pens=policy.penNames.map((name,i)=>{
       const {stance,certified}=shelter.pens.find(pen=>pen.room===name);

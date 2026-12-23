@@ -1,0 +1,310 @@
+{
+  "schema": "mythwrought.installed-regional-stable-controlled-receipt.v1",
+  "animalOrigin": "stock-controlled-acceptance-fixture-not-natural",
+  "scope": {
+    "site": "civ:surface-v1:1417612859:4:-6",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:stable:desert:small:004",
+    "sourceVersion": "0cbaafe910ea32b4c6bda36abae6166f21fdfb1cf45a2d1d7a61cdaecdb1f1e1",
+    "origin": [
+      3385,
+      10,
+      -4260
+    ],
+    "turns": 0
+  },
+  "pairSha256": "17683ca65fa654567168ec5d99704c0a0c50e5b2534dffa5ad0ab5cf152803a0",
+  "animalPlanSha256": "f6d804b1f4777ccb2120b45c4bb9e0e8eac647fdb0ac8e608d9926f57f99c2e8",
+  "manifestSha256": "3a7ae1b4e7eb3f886f26759f919a6c27f0bafb1dfd5643f77db92a4690e93741",
+  "release": "20261223-alpha-duneshade-four-bay-shelter-reader-candidate-dot",
+  "expected": [
+    "c838df69083bcc6edd9543e86e00c37c00b3b034713ae247527775a693c980b1",
+    "5df0591f6309aefc08544fac4cae1e3ab80dfeec435ee992968c5ee1478fa0fc"
+  ],
+  "browserDependency": {
+    "version": "1.58.2",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "718c91812946dcfbb4b724cfa0084ee3be205c571df09094f218bc4571f43c2b",
+    "executableSha256": "7f26a37051ac798bbe82b870f1eb7743634ae79902c635f30235c96451b203d4"
+  },
+  "errors": [],
+  "elapsed": {
+    "installed": 18047,
+    "verifiedPriorVisual": 18053,
+    "sheltered": 24588,
+    "saved": 26885,
+    "cold": 40503
+  },
+  "installed": true,
+  "browserCustody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:63101",
+    "profileAbsentMs": 1798035624274,
+    "launcherSha256": "8e05f93abc37108869a285d331bf3022ee4ade101b3149612dfe87e7c1f342f8",
+    "helperSha256": "8410b48e6751d304b5cec87fc6481ccc46f5602ff5b8fb29f0afcc1ec66cb628",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798035624751,
+        "requests": [
+          {
+            "requestId": "C3F721873EBD47D90894F8585CA99EA0",
+            "method": "GET",
+            "url": "http://127.0.0.1:63101/preboot",
+            "ms": 1798035624759
+          },
+          {
+            "requestId": "2A6CE293CB0CAA106B5C4CB155521A86",
+            "method": "GET",
+            "url": "http://127.0.0.1:63101/?alpha-preview",
+            "ms": 1798035633845
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "C3F721873EBD47D90894F8585CA99EA0",
+            "url": "http://127.0.0.1:63101/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798035624766
+          },
+          {
+            "requestId": "2A6CE293CB0CAA106B5C4CB155521A86",
+            "url": "http://127.0.0.1:63101/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798035633847
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:63101/preboot",
+            "ms": 1798035624768
+          },
+          {
+            "url": "http://127.0.0.1:63101/?alpha-preview",
+            "ms": 1798035633849
+          }
+        ],
+        "closedMs": 1798035650730,
+        "sessions": [
+          {
+            "name": "Session_13442509227050319",
+            "bytes": 16077,
+            "sha256": "41d934cfc6ed5d07e0bd6a2578b7ab88f14beed511a5812730651663330342c0",
+            "createdMs": 1798035627050.0845,
+            "modifiedMs": 1798035650199.778,
+            "visits": [
+              "http://127.0.0.1:63101/preboot",
+              "http://127.0.0.1:63101/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798035651155,
+        "requests": [
+          {
+            "requestId": "D30DD7EC9C2CFEC261802EDD7568EAAE",
+            "method": "GET",
+            "url": "http://127.0.0.1:63101/?alpha-preview",
+            "ms": 1798035651183
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "D30DD7EC9C2CFEC261802EDD7568EAAE",
+            "url": "http://127.0.0.1:63101/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798035651200
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:63101/?alpha-preview",
+            "ms": 1798035651202
+          }
+        ],
+        "closedMs": 1798035664348,
+        "sessions": [
+          {
+            "name": "Session_13442509227050319",
+            "bytes": 16077,
+            "sha256": "41d934cfc6ed5d07e0bd6a2578b7ab88f14beed511a5812730651663330342c0",
+            "createdMs": 1798035627050.0845,
+            "modifiedMs": 1798035650199.778,
+            "visits": [
+              "http://127.0.0.1:63101/preboot",
+              "http://127.0.0.1:63101/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442509253496280",
+            "bytes": 13395,
+            "sha256": "7c9435ec4a01393b1758ff608056067befa8d832f567003715fa108815ec01e4",
+            "createdMs": 1798035653495.7793,
+            "modifiedMs": 1798035661401.785,
+            "visits": [
+              "http://127.0.0.1:63101/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "e52e6fa8aa52b2ce7b9f3fb66393bbf73e2a97ca4c6f908ec12ccdc61661abc4"
+      }
+    ]
+  },
+  "installedPair": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "c838df69083bcc6edd9543e86e00c37c00b3b034713ae247527775a693c980b1",
+      "5df0591f6309aefc08544fac4cae1e3ab80dfeec435ee992968c5ee1478fa0fc"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "d67f0e465d0fceea4e528ba1e10f2a0414c9efabcc4a37a662e071d64cf7f61c",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "f4ecedbd2cee426d2d21cf6f0dfbcfd142beeb9c13dbdeba734c8441c4e07df7",
+      "manual14": "e821e6704050011d49d50cdda8efbbb9b8594a3a4387fdfcb05d8cab4e403941",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "nativePlayerRouteSha256": "4095ed33334f571863e03d3b80d1a2e02aeff869bb927b94553e98cfd9b43537",
+  "nativeCompatibilitySha256": "18e8da696321834c553a043b4d32736a45165eae2a59ecda55d802cdfd93d502",
+  "priorVisualReceiptSha256": "39252cc558fb57f077ad5aab249f79fdbd78ac97f2f59493e8db81eb48b8eb94",
+  "visualReuse": {
+    "originalSeal": "61a747aa41c5cac41411bd63e7c4413536252a46132d688112e08aaf8cd9eda1",
+    "currentSeal": "3a7ae1b4e7eb3f886f26759f919a6c27f0bafb1dfd5643f77db92a4690e93741",
+    "compatibilitySha256": "18e8da696321834c553a043b4d32736a45165eae2a59ecda55d802cdfd93d502",
+    "originalReport": "39252cc558fb57f077ad5aab249f79fdbd78ac97f2f59493e8db81eb48b8eb94"
+  },
+  "animal": {
+    "id": "mob-ng0d2z-1",
+    "position": [
+      3388.5,
+      11,
+      -4254.5
+    ]
+  },
+  "animalInPen": {
+    "position": [
+      3388.5,
+      11,
+      -4254.5
+    ],
+    "insideAuthoredPen": true
+  },
+  "warmStatus": "40 authored species · 1 present · 1 active · 0 companions · health 100/100 · Cow sheltered at Duneshade Four-Bay Rest Stable",
+  "warmRoster": {
+    "engine": {
+      "seed": 1417612859,
+      "next": 1,
+      "maxEntities": 32,
+      "maxActive": 8,
+      "entities": [
+        {
+          "id": "mob-ng0d2z-1",
+          "species": "cow",
+          "origin": [
+            3388.5,
+            11,
+            -4254.5
+          ],
+          "position": [
+            3388.5,
+            11,
+            -4254.5
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "state": "idle",
+          "health": 31,
+          "homeChunk": null,
+          "important": false,
+          "juvenile": false,
+          "randomState": 3393746818
+        }
+      ]
+    },
+    "companions": {
+      "capacity": 2,
+      "slots": []
+    },
+    "tamed": [
+      [
+        "mob-ng0d2z-1",
+        "player"
+      ]
+    ],
+    "stayingTames": [
+      "mob-ng0d2z-1"
+    ]
+  },
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "c838df69083bcc6edd9543e86e00c37c00b3b034713ae247527775a693c980b1",
+      "5df0591f6309aefc08544fac4cae1e3ab80dfeec435ee992968c5ee1478fa0fc"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "d67f0e465d0fceea4e528ba1e10f2a0414c9efabcc4a37a662e071d64cf7f61c",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "f4ecedbd2cee426d2d21cf6f0dfbcfd142beeb9c13dbdeba734c8441c4e07df7",
+      "manual14": "e821e6704050011d49d50cdda8efbbb9b8594a3a4387fdfcb05d8cab4e403941",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "c838df69083bcc6edd9543e86e00c37c00b3b034713ae247527775a693c980b1",
+      "5df0591f6309aefc08544fac4cae1e3ab80dfeec435ee992968c5ee1478fa0fc"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "d67f0e465d0fceea4e528ba1e10f2a0414c9efabcc4a37a662e071d64cf7f61c",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "f4ecedbd2cee426d2d21cf6f0dfbcfd142beeb9c13dbdeba734c8441c4e07df7",
+      "manual14": "e821e6704050011d49d50cdda8efbbb9b8594a3a4387fdfcb05d8cab4e403941",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "coldAnimal": {
+    "position": [
+      3388.5,
+      11,
+      -4254.5
+    ],
+    "insideAuthoredPen": true
+  },
+  "coldStatus": "40 authored species · 1 present · 1 active · 0 companions · health 100/100 · Cow sheltered at Duneshade Four-Bay Rest Stable"
+}

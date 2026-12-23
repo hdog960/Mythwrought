@@ -22,7 +22,7 @@ import { ordinaryTheaterBrowserDependency } from '../tools/civilization/ordinary
 import { retireSavedTab, startColdCustody } from './helpers/civ-prestige-cold-custody.mjs';
 import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
-const [pairFile, pairPin, animalFile, animalPin, manifestPin, out] = process.argv.slice(2);
+const [pairFile, pairPin, animalFile, animalPin, manifestPin, out,nativeFile,nativePin,sourceFile,compatFile,compatPin,priorVisualFile] = process.argv.slice(2);
 assert.ok(out, 'usage: PAIR PAIR_SHA256 ANIMAL_PLAN ANIMAL_SHA256 MANIFEST_SHA256 OUT_DIR');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const started = performance.now();
@@ -46,6 +46,24 @@ const stable = P.plots.find(plot => originalRegionalStableShelters.some(p => p.c
 assert.ok(stable, 'no exact registered stable in the initial roster');
 const policy = originalRegionalStableShelters.find(p => p.canonicalId === stable.canonicalId);
 const expected = [sha(placement), sha(paving)];
+let nativeVisual;
+if(nativeFile){
+ const [nb,sb]=await Promise.all([readFile(nativeFile),readFile(sourceFile)]),native=JSON.parse(nb),original=JSON.parse(sb);
+ assert.equal(sha(nb),nativePin);assert.equal(sha(JSON.stringify(original)),stable.sourceVersion);
+ assert.equal(stable.canonicalId,'r1:stable:desert:small:004');
+ let compatibility,priorVisual;
+ if(compatFile){
+   const bytes=await readFile(compatFile);assert.equal(sha(bytes),compatPin);assert.equal(compatPin,'18e8da696321834c553a043b4d32736a45165eae2a59ecda55d802cdfd93d502');
+   compatibility=JSON.parse(bytes);assert.deepEqual([compatibility.oldSeal,compatibility.newSeal,compatibility.sourceVersion,compatibility.authority],[native.manifestPin,manifestPin,stable.sourceVersion,false]);assert(compatibility.originalNativePlayerRoutes.includes(nativePin));
+   const oldBytes=Buffer.from(compatibility.oldManifestBase64,'base64');assert.equal(sha(oldBytes),native.manifestPin);const old=JSON.parse(oldBytes);assert.deepEqual(Object.keys(old.assets).sort(),Object.keys(assets).sort());
+   assert.deepEqual(Object.keys(assets).filter(k=>old.assets[k]!==assets[k]).sort(),compatibility.changed);
+   if(priorVisualFile){const vb=await readFile(priorVisualFile);assert.equal(sha(vb),compatibility.priorVisualReceiptSha256);priorVisual=JSON.parse(vb);assert.deepEqual([priorVisual.scope,priorVisual.plot,priorVisual.pairSha256,priorVisual.manifestSha256,priorVisual.nativePlayerRouteSha256],[scope,stable,pairPin,native.manifestPin,nativePin]);assert(priorVisual.warmVisual.ok&&priorVisual.errors.length===0);assert.deepEqual(priorVisual.afterVisual,priorVisual.installedPair);}
+ }
+ assert.deepEqual([native.schema,native.readOnly,native.installed,native.ok,native.pairPin,native.manifestPin,native.scope,native.plot,native.expected],['mythwrought.duneshade-four-bay-native-player-route.v1',true,false,true,pairPin,compatibility?compatibility.oldSeal:manifestPin,scope,stable,expected]);
+ assert.equal(native.nativeRoute.routeSha256,sha(JSON.stringify(native.route)));
+ for(const [trip,points] of [[native.nativeRoute.inward,native.route],[native.nativeRoute.outward,native.route.toReversed()]])assert(trip.ok&&!trip.blocked&&trip.completed.length===points.length&&trip.completed.every((r,i)=>sha(JSON.stringify(r.point))===sha(JSON.stringify(points[i]))));
+ nativeVisual={native,original,compatibility,priorVisual};
+}
 const [ox, floorY, oz] = stable.origin;
 const penColumns = new Set(policy.columns.map(([x, z]) => (ox + x) + ',' + (oz + z)));
 
@@ -181,6 +199,21 @@ try {
   report.installedPair = await inspect();
   assert.deepEqual([report.installedPair.verified, report.installedPair.pair], [true, expected]);
   await progress('installed');
+  if(nativeVisual){
+    const {observeStableWarmVisual}=await import('./helpers/stock-stable-warm-visual.mjs');
+    report.nativePlayerRouteSha256=nativePin;
+    if(nativeVisual.compatibility)report.nativeCompatibilitySha256=compatPin;
+    if(nativeVisual.priorVisual){
+      assert.deepEqual(report.installedPair,nativeVisual.priorVisual.installedPair);
+      report.priorVisualReceiptSha256=nativeVisual.compatibility.priorVisualReceiptSha256;
+      report.visualReuse={originalSeal:nativeVisual.compatibility.oldSeal,currentSeal:manifestPin,compatibilitySha256:compatPin,originalReport:report.priorVisualReceiptSha256};
+      await progress('verifiedPriorVisual');
+    }else{
+      report.warmVisual=await observeStableWarmVisual({page,...nativeVisual,out,frontDoor:[9,1,1],insidePoint:[9.5,1,5.5],insideTarget:[9,1,12]});
+      report.afterVisual=await inspect();assert.deepEqual(report.afterVisual,report.installedPair);
+      await progress('warmVisual');
+    }
+  }
   // For plain native pairs capture real mounted road-facing geometry, not a synthetic preview.
   if(!explicitScope){
     const [x,y,z]=R.road[0].at;

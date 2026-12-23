@@ -42,6 +42,12 @@ import { openReviewedTownServices } from './town-citizens.mjs';
 import { openVillageLodging } from './village-lodging.mjs';
 import { openPlacedWallGateActuator } from './wall-gate-actuator.mjs';
 
+/** Ordinary Desert Village stock shelter policies use the same exact live pen reader as other Village biomes. The independently reviewed Town shelter remains separate. */
+export function openOrdinaryDesertAnimalShelter({world,receipts,plots,isCurrent,classification}){
+  if(classification==='village')return openRegionalAnimalShelter(world,plots,isCurrent);
+  if(classification==='town')return openReviewedOchreshadeShelter(world,receipts,plots,isCurrent);
+  return null;
+}
 export async function openDesertSettlementWorkplaces(ports, receipts) {
   const workplaces = await openDesertVillageWorkplaces(ports, receipts);
   const barns = workplaces.filter(workplace => workplace.occupation === 'barn-worker');
@@ -494,6 +500,6 @@ async function openOrdinarySettlementRoles(ports, scope, { catalog, readCatalog,
     get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
     openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable,
     readWarmRoom: auxiliary.readWarmRoom,
-    readAnimalShelter: desertTown ? openReviewedOchreshadeShelter(world, receipts, plots, isCurrent) : null,
+    readAnimalShelter: openOrdinaryDesertAnimalShelter({world,receipts,plots,isCurrent,classification}),
     readLodgingOffer: lodging?.readOffer, readGuestRest: lodging?.readRest, observe, isCurrent });
 }
