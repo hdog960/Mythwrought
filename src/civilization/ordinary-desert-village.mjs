@@ -356,7 +356,7 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
       get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
       openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable,
       readLodgingOffer: lodging?.readOffer, readGuestRest: lodging?.readRest,
-      readWarmRoom: services?.readWarmRoom, readAnimalShelter });
+      readWarmRoom: services?.readWarmRoom, readAnimalShelter, rimecroftFeed:services?.rimecroftFeed });
   }
   const thistle = classification === 'village' && biome === 'temperate' &&
     plots.some(plot => plot.canonicalId === 'r1:tavern:temperate:small:001');

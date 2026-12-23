@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261222-alpha-frostverse-catalog-dev-a';
-const ASSET_RELEASE='20261222-alpha-frostverse-catalog-dev-a';
+const CACHE_NAME=CACHE_PREFIX+'20261222-alpha-rimecroft-feed-dev-a';
+const ASSET_RELEASE='20261222-alpha-rimecroft-feed-dev-a';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/f5a79625e042728bd735bbc61ad4e9de5208910de662410696654febef817fbd.json.gz",
   "./assets/civilization/ordinary-desert-production/services/5211a182e38544f070b609601486e919034156edbb57771d4ab145fdbce0a27e.json.gz",
@@ -861,6 +861,15 @@ const SOURCE_ASSETS=[
   "./src/civilization/alpha-building-scope.mjs",
   "./assets/civilization/alpha-1515-scope.mjs",
   "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+  "./src/mobs/leased-feed-roster-recovery.mjs",
+  "./src/civilization/rimecroft-feed-live.mjs",
+  "./src/age-of-integration/livestock-feed-intent.mjs",
+  "./src/age-of-integration/livestock-feed-pending.mjs",
+  "./src/age-of-integration/stock-livestock-feed-journal.mjs",
+  "./src/civilization/rimecroft-feed-commerce.mjs",
+  "./src/civilization/rimecroft-feed-stock.mjs",
+  "./src/civilization/rimecroft-feed-workday.mjs",
+  "./src/mobs/livestock-feed-roster-draft.mjs",
   "./assets/civilization/ordinary-desert-production/services/c8298d69043d76c2a189038624f7948582b436f2c784700906033dc33ab298b9.json.gz",
   "./assets/civilization/ordinary-desert-production/services/f16ad70dcd049ba5d861dc7690da544ab7fb965c6abab60d07926bbf45544772.json.gz",
   "./assets/civilization/ordinary-desert-production/services/b28c0a060899950b33b3730aebff6313031ce8b5628a163c7790a42c7daf96f2.json.gz",

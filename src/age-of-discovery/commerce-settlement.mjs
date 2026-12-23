@@ -1,3 +1,4 @@
+import {rimecroftFeedPolicy,rimecroftFeedProduction} from '../civilization/rimecroft-feed-stock.mjs';
 // AD5/AD6 pure trade proposal. The host must authenticate the quote, access, actual item/denomination, balances and inventory and atomically commit all deltas with replay protection; no settlement authority here.
 import {originalDesertHearthWorkplaces} from '../../assets/civilization/ordinary-desert-production/hearth-workplaces.mjs';
 import {priceQuote} from './commerce-quote.mjs';
@@ -32,6 +33,7 @@ const grainBarns = new Map([
 ]);
 export const grainBarnForStockPolicy = policy => grainBarns.get(policy);
 const barnProduction = new Map([
+  [rimecroftFeedPolicy,rimecroftFeedProduction],
   ...Array.from(grainBarns, ([policy, canonicalId]) => [policy, { canonicalId, itemId: 'artifice:material:threshed-grain', capacity: saltwindDeliveryLots }]),
   ...originalFiberBarns.map(({ stockPolicyRevision, canonicalId }) =>
     [stockPolicyRevision, { canonicalId, itemId: 'artifice:material:plant-fiber', capacity: 8 }]),

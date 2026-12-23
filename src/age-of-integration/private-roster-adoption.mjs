@@ -19,6 +19,8 @@ import { originalStallMerchantId } from '../civilization/market-stall-identity.m
 import { planPrivateOasisCatch, privateFishingCatchSource, validPrivateOasisCatch } from './private-oasis-catch.mjs';
 import { readSettledStarterDamage } from './durable-attack-reservation.mjs';
 import { isLodgingSource, lodgingCheckInSource, lodgingRestSource, planSharedLodging, validLodgingAccount } from './shared-lodging-plan.mjs';
+import {livestockFeedSource,replayRimecroftFeedInventory} from './livestock-feed-intent.mjs';
+import {rimecroftFeedWorkplace} from '../civilization/rimecroft-feed-stock.mjs';
 import { validWorldHealth } from './world-health-owner.mjs';
 
 const adoptionSource = 'mob:adopt-legacy-roster';
@@ -848,6 +850,13 @@ function rosterReceiptMatches(receipts, adoption, births, { original, checksum, 
         expectedInventory = { ...expectedInventory, stock, revision: outcome.inventoryRevision };
         current = outcome.rosterAfter;
         defeated.add(birth.id);
+        break;
+      }
+      case livestockFeedSource: {
+        const terms=merchantSlot(merchantState,rimecroftFeedWorkplace.canonicalId)?.binding.terms;
+        const next=replayRimecroftFeedInventory({scope,settlement,terms,inventory:expectedInventory,receipt,actorId});
+        if(!next)return false;
+        expectedInventory=next;
         break;
       }
       case privateFishingCatchSource: {

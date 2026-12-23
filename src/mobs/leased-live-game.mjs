@@ -4,7 +4,7 @@ import { createLiveMobSession, mobSaveKey } from './live-game.mjs';
 // The lock follows the actual save key, including its namespace and world
 // kind. Generator or generation changes cannot open a second lock on it.
 // Older callers that do not acquire this lock still require retirement.
-export async function openLeasedLiveMobSession({ locks, storage, isolated, loadCanonicalRoster, loadProtectedCitizens, ...options } = {}) {
+export async function openLeasedLiveMobSession({ locks, storage, isolated, loadCanonicalRoster, loadProtectedCitizens, recoverFeedBeforeOpen, recoverSiteFeedBeforeOpen, ...options } = {}) {
   if (typeof locks?.request !== 'function' || typeof isolated !== 'boolean')
     throw Error('Creature writer lock is unavailable');
   const key = mobSaveKey(options.seed, options.worldKind);
@@ -25,7 +25,12 @@ export async function openLeasedLiveMobSession({ locks, storage, isolated, loadC
     try {
       const isHeld = () => held;
       const canonicalRoster = loadCanonicalRoster ? await loadCanonicalRoster(scope, isHeld) : options.canonicalRoster;
+      // A canonical projection has retired this legacy writer. Never apply a feed to its old primary.
+      if (recoverFeedBeforeOpen && await recoverFeedBeforeOpen({ storage: scope, primaryKey: key, isHeld, canonicalRoster }) !== true)
+        throw Error('Livestock feed recovery required before creature session');
       const protectedCitizens = loadProtectedCitizens ? await loadProtectedCitizens(scope, isHeld) : options.protectedCitizens;
+      if (recoverSiteFeedBeforeOpen && await recoverSiteFeedBeforeOpen({ storage: scope, primaryKey: key, isHeld, canonicalRoster,
+        protectedCitizens }) !== true) throw Error('Livestock feed recovery required before creature session');
       session = createLiveMobSession({ ...options, storage: scope, canonicalRoster, protectedCitizens,
         allowWrites: () => held && allowWrites() === true });
       admit(Object.freeze({ session, isCurrent: () => held, close }));

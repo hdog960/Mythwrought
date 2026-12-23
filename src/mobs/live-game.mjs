@@ -79,7 +79,7 @@ export function createLiveMobSession({
   encounterAuthority=null,frontierEncounter=null,persistEncounterActors=true,readEquipment=null,onWeaponImpact=()=>{},
   consumeDungeonTrap=null,nativeFauna=null,allowNativeFauna=()=>true,allowGatheringSettlementRead=()=>false,
   nativeFaunaCombat=null,
-  allowLivestockGrowth=()=>false,onLivestockBirth=()=>{},
+  allowLivestockGrowth=()=>false,onLivestockBirth=()=>{},allowFeedObservation=()=>false,
   onNativeDefense=null
 }={}){
   if(!world||typeof world.get!=='function'||(world.seed!==undefined&&world.seed!==seed)||
@@ -193,6 +193,7 @@ export function createLiveMobSession({
   // and eye ray. No mob can spawn on an unloaded or unknown physical surface.
   let engine,behavior,combat,companions,animals;
   const creativeSpawnIds=new Set();
+  let livestockFeedReceipt;
   const raw=projection?canonicalRoster:storage.getItem(key);
   if(projection&&typeof raw!=='string')throw Error('Missing committed creature roster');
   if(raw!==null){
@@ -201,6 +202,7 @@ export function createLiveMobSession({
       ({engine,behavior,combat,companions,animals}=restored);
       for(const id of restored.creativeSpawnIds)creativeSpawnIds.add(id);
       lastStored=raw;
+      livestockFeedReceipt=restored.livestockFeedReceipt;
     }catch(error){
       if(projection)throw error;
       readOnly=true;
@@ -792,6 +794,15 @@ export function createLiveMobSession({
     if(result==='no-source')return command==='graze'?'Bring the animal onto natural grass':'Bring the animal beside reachable natural water';
     return 'Livestock care needs a nearby owned cow or horse';
   }
+  function readFeedTarget(eye,forward) {
+    if((!canAct()&&!canUseHost(allowFeedObservation))||!player.alive)return null;
+    const mob=aimedMob(eye,forward);
+    if(!mob||mob.health<=0||creativeSpawnIds.has(mob.id)||!['cow','horse'].includes(mob.species.id)||
+       !animals.isTamed(mob.id,player)||!queryResident(mob.position)||
+       !query.grounded(mob.position,mob.species.body)||query.environment(mob.position).hazard||
+       animals.careState(mob.id).graze>0||lastStored===null||storage.getItem(key)!==lastStored)return null;
+    return Object.freeze({animalId:mob.id,ownerId:player.id,sourceRevision:String(query.revision()),position:[...mob.position]});
+  }
   function ownedAnimalCare(eye,forward){
     const mob=aimedMob(eye,forward);
     if(!mob||!animals.isTamed(mob.id,player)||!['cow','horse'].includes(mob.species.id))return null;
@@ -1058,7 +1069,7 @@ export function createLiveMobSession({
         const state=engine.checkpoint();
         return {...state,entities:state.entities.filter(mob=>!faunaActors.has(mob.id)&&!citizenActors.has(mob.id)&&(persistEncounterActors||mob.encounter!==true))};
       }}:engine;
-      value=serializeRoster({engine:savedEngine,companions,animals,creativeSpawnIds:[...creativeSpawnIds]});
+      value=serializeRoster({engine:savedEngine,companions,animals,creativeSpawnIds:[...creativeSpawnIds],livestockFeedReceipt});
       // Revalidate the authoritative source before both early-return and
       // write. This guards observable mutation, not external atomicity.
       if(storage.getItem(key)!==previous)
@@ -1103,7 +1114,7 @@ export function createLiveMobSession({
   const rosterView=projection?Object.freeze({checkpoint:()=>engine.checkpoint()}):engine;
   const physicalBodies=()=>disposed?null:engine.all().map(({position:[x,y,z],species:{body:{radius,height}}})=>
     [x-radius,y,z-radius,x+radius,y+height,z+radius]);
-  const session={advance,drawEntities,attack,aimedMob,ownedAnimalShelter,careForAnimal,ownedAnimalCare,interact,spawnCreative,save,dispose,status,revive,useCanonicalHealth,settleDamage,
+  const session={advance,drawEntities,attack,aimedMob,ownedAnimalShelter,careForAnimal,readFeedTarget,ownedAnimalCare,interact,spawnCreative,save,dispose,status,revive,useCanonicalHealth,settleDamage,
     ...(combatFauna?{readNativeEncounterStrike,applyNativeEncounterStrike}:{}),
     ...(moltOwner?{nearbyFaunaMolt:request=>canReadFaunaWitness(request)?moltOwner.nearbyMolt(query,player.position):[]}:{}),
     ...(faunaSlots.length?{

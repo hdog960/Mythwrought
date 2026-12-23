@@ -1244,6 +1244,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let frontierLiveArena=null,frontierArenaOwner=null,frontierArenaOwnerWorld=null;
   let mobAcceptanceFrozen=false,mobAcceptanceHidden=false,mobRuntimeError=null;
   let mobWriter=null,mobWriterPending=null,mobWriterEpoch=0,mobAdoptionPending=false;
+  const rimecroftPreview=alphaPreview&&launchOptions.get('rimecroft-paid-feed')==='v1';
+  let rimecroftFeedBinding=null,rimecroftFeedInFlight=false,rimecroftFeedRecovery=false,rimecroftFeedResult=null;
   const usesMobWriterLease=()=>!developmentHost&&isolatedMountain&&!caveSession&&
     (world.base?.generationProfile?.generator===WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR||
       world.base?.generationProfile?.generator===WORLD_ASCENSION_DEEP_STAIR_GENERATOR||
@@ -1397,6 +1399,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       playerGrounded:()=>player.onGround,
       allowWrites:()=>!storageReadOnly&&!temporalReset&&!temporalSlot?.inputBlocked&&
         (!connectAvalancheHospital||avalancheHealth?.health.isCurrent()===true),
+      allowFeedObservation:()=>rimecroftPreview&&!storageReadOnly&&!nativeDimension&&!g2CreativeEnabled,
       onPlayerDamage:event=>{
         if(temporalSlot){
           if(event.down){temporalReset=true;cancelAllPointers();}
@@ -1434,14 +1437,46 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     canvas.dataset.mobWriter='pending';
     mobWriterPending=Promise.resolve(mobWriterPending).then(async()=>{
       if(epoch!==mobWriterEpoch)return;
-      let population=null,settlement=null,ordinary=[],shelters=[],walls=[],coppermarket=null,enabled=false,signals=[];
-      const writer=await openLeasedLiveMobSession({...options,locks:navigator.locks,storage:rawStorage,isolated:true,
+      let population=null,settlement=null,ordinary=[],shelters=[],walls=[],coppermarket=null,enabled=false,signals=[],feedBinding=null;
+      const writer=await openLeasedLiveMobSession({...options,allowWrites:()=>!rimecroftFeedInFlight&&options.allowWrites(),
+        locks:navigator.locks,storage:rawStorage,isolated:true,
         async loadCanonicalRoster(storage,isHeld){
           const result=await readOrdinaryCreatureRoster({indexedDB:databaseFactory,world:ownerWorld,storage,
             isCurrent:()=>epoch===mobWriterEpoch&&isHeld()});
           if(!result.ok)throw Error('Ordinary creature roster needs recovery: '+result.state);
           return result.roster??undefined;
         },
+        ...(rimecroftPreview?{async recoverSiteFeedBeforeOpen(lease){
+          const generator=ownerWorld.base?.generationProfile?.generator;
+          if(generator!=='mythwrought-world-ascension-v120')return true;
+          const {rimecroftPendingSites}=await import('./civilization/rimecroft-feed-live.mjs');
+          const pendingSites=rimecroftPendingSites(lease.storage,ownerWorld.seed);
+          const venues=ordinary.map(({owner})=>owner.rimecroftFeed).filter(Boolean);
+          const current=()=>lease.isHeld()&&epoch===mobWriterEpoch&&world===ownerWorld&&!storageReadOnly;
+          if(!current())return false;
+          if(venues.length!==1||lease.canonicalRoster!==undefined||pendingSites.some(site=>site!==venues[0]?.site)){
+            rimecroftFeedRecovery=pendingSites.length>0;
+            return !rimecroftFeedRecovery;
+          }
+          const bind=()=>venues[0].bind({...lease,locks:navigator.locks,isCurrent:current,validateRoster(raw){
+            try{
+              const validation=createLiveMobSession({...options,storage:lease.storage,canonicalRoster:raw,
+                protectedCitizens:lease.protectedCitizens,spawnOnFirstVisit:false,allowWrites:()=>false});
+              const good=!validation.status().damaged;
+              validation.dispose();
+              return good;
+            }catch{return false;}
+          }});
+          const feed=await bind();
+          if(!feed){rimecroftFeedRecovery=pendingSites.length>0;return !rimecroftFeedRecovery;}
+          let recovered;
+          try{recovered=await feed.recover();}finally{feed.close();}
+          rimecroftFeedRecovery=!['none','not-debited','applied','already-applied'].includes(recovered);
+          if(rimecroftFeedRecovery)return false;
+          feedBinding=bind;
+          if(recovered!=='none')rimecroftFeedResult=recovered;
+          return current();
+        }}:{}),
         async loadProtectedCitizens(storage,isHeld){
           const lease=villagePlayLease;
           if(!lease?.isCurrent())return civCitizens;
@@ -1450,6 +1485,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             lease.isCurrent()&&isHeld()&&!storageReadOnly;
           const ports={indexedDB:rawDatabase,storage,getWorld:()=>world,readPlayer:shrinePlayer,readSchoolPlayer,
             readCitizen:id=>mobSession?.citizenStatus?.(id),enableTreatment:alphaPreview,enableSchool:alphaPreview,
+            enableRimecroftFeed:rimecroftPreview,
             canTrade:()=>!nativeDimension&&!g2CreativeEnabled&&mobSession?.status().health>0,isCurrent:current};
           const index=readOrdinarySettlementIndex(storage,ownerWorld.seed,generator);
           enabled=Boolean(index);
@@ -1569,6 +1605,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       stockDesertCity=population;
       stockSettlement=settlement;
       ordinaryStock=ordinary.map(row=>row.owner);
+      rimecroftFeedBinding=feedBinding;
       ordinaryShelters=shelters;
       stockCoppermarketShelter=coppermarket;
       lighthouseSignals=signals;
@@ -1591,6 +1628,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }).catch(error=>{if(epoch===mobWriterEpoch)unavailable(error);});
   }
   function releaseLiveMobSession(save){
+    rimecroftFeedBinding=null;
+    rimecroftFeedRecovery=false;
     closeStockCommerce();
     stockCityInventory?.dispose();
     stockCityInventory=null;
@@ -1716,6 +1755,37 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       message(mobInfo.textContent);
     };
     mobActions.querySelector('.helpbuttons').append(button);
+  }
+  if(rimecroftPreview){
+    const feed=document.createElement('button');
+    feed.type='button';feed.textContent='FEED OWNED ANIMAL';
+    feed.onclick=async()=>{
+      const bind=rimecroftFeedBinding,writer=mobWriter,session=mobSession,ownerWorld=world;
+      if(!bind||!writer?.isCurrent()||rimecroftFeedRecovery||rimecroftFeedInFlight||g2CreativeEnabled||nativeDimension||
+         !mobRenderer||!session.save())return;
+      const observe=()=>session.readFeedTarget(eye(),facing());
+      const target=observe();
+      if(!target){message('Look at a nearby hungry owned cow or horse');return;}
+      const current=()=>mobWriter===writer&&writer.isCurrent()&&world===ownerWorld&&!storageReadOnly;
+      rimecroftFeedInFlight=true;
+      let host,result='feed-recovery-needed';
+      try{
+        host=await bind();
+        if(host&&current())result=await host.feed(target,observe);
+        if(current()){
+          rimecroftFeedResult=result;
+          message(['applied','already-applied'].includes(result)?'Livestock fed':
+            result==='buy-feed-first'||result==='not-debited'?'Buy livestock feed at Rimecroft first':'Livestock feed could not be completed');
+        }
+      }catch{if(current())rimecroftFeedResult='feed-recovery-needed';}
+      finally{
+        host?.close();
+        rimecroftFeedInFlight=false;
+        if(current()&&['applied','already-applied','feed-recovery-needed','pending-roster','pending-journal','foreign-receipt'].includes(result))
+          resetLiveMobSession();
+      }
+    };
+    mobActions.querySelector('.helpbuttons').append(feed);
   }
   mobActions.querySelector('#mobStatus').onclick=()=>{
     const state=mobSession?.status();
@@ -6419,6 +6489,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   function jump(){if(!g2Active()&&help.hidden&&!exploration.isOpen()&&!document.hidden&&!graphicsLost)jumpQueued=true;}
   let windcutPrompt=null;
   function move(dt){
+    if(rimecroftFeedRecovery||rimecroftFeedInFlight)return;
     const strafe=(keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0)+joystick.x;
     const forward=(keys.has('KeyW')?1:0)-(keys.has('KeyS')?1:0)-joystick.y;
     let ordinaryMotion=false;
@@ -9125,6 +9196,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           health:ordinaryClinicHealth?.health.project()??null,owner:ordinaryClinicHealth?'ordinary-clinic':
             gardenCourtHealth?'garden-court':avalancheHealth?'preview-fixture':null}):null;
       },
+      rimecroftFeedStatus(){return rimecroftPreview?{bound:!!rimecroftFeedBinding,result:rimecroftFeedResult,recovery:rimecroftFeedRecovery}:null;},
       ordinaryVillageWorkday(occupation,site){
         const owners=site===undefined?ordinaryStock:ordinaryStock.filter(owner=>owner.site===site);
         const citizen=owners.flatMap(owner=>owner.citizens).find(owner=>owner.id.endsWith(':'+occupation));

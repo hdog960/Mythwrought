@@ -1,3 +1,4 @@
+import {livestockFeedItem} from '../civilization/rimecroft-feed-stock.mjs';
 import { tradeActionReference } from '../age-of-discovery/pending-trade-plan.mjs';
 import { allowsRegisteredMerchantWare } from '../age-of-discovery/commerce-settlement.mjs';
 import { originalShopWares } from '../civilization/original-shop-wares.mjs';
@@ -94,7 +95,7 @@ const gatheredItems=[...extractedItems,frontierNeedlebeakFeather,frontierBellflo
 const threshedGrain=Object.freeze({id:'artifice:material:threshed-grain',name:'Threshed Grain',stackMax:32});
 const shopItems=[...new Map(originalShopWares.filter(({ item })=>item.id!==privateOasisPerch.id).map(({ item })=>[item.id,item])).values()];
 export const privateInventoryItems = Object.freeze([...catalog, ...fishingItems, privateOasisPerch,
-  ...botanicalItems, privateWeatherSealant, privateSurveyMarkerPlates, ...gatheredItems,...instrumentParts,threshedGrain,...shopItems]);
+  ...botanicalItems, privateWeatherSealant, privateSurveyMarkerPlates, ...gatheredItems,...instrumentParts,threshedGrain,livestockFeedItem,...shopItems]);
 const materials = new Map(privateInventoryItems.map(item => [item.id, item.stackMax]));
 const privateCraftItems = Object.freeze([...craftItems, ...fishingItems.map(item => item.id),
   ...[...botanicalItems,privateWeatherSealant,privateSurveyMarkerPlates,...gatheredItems,...instrumentParts].map(item=>item.id)]);
@@ -111,6 +112,7 @@ const outputLimits = new Map([...recipesById.values()].flatMap(recipe =>
 outputLimits.set(privateOasisPerch.id, privateOasisPerch.stackMax);
 outputLimits.set(frontierKiteQuill.id,frontierKiteQuill.stackMax);
 outputLimits.set(threshedGrain.id, threshedGrain.stackMax);
+outputLimits.set(livestockFeedItem.id,livestockFeedItem.stackMax);
 for (const { id, stackMax } of [...botanicalItems,...gatheredItems,...shopItems]) outputLimits.set(id, stackMax);
 for (const { id, stackMax } of forgottenDepthsRelics) outputLimits.set(id, stackMax);
 export const privateHandcraftRecipe = id => recipesById.get(id);

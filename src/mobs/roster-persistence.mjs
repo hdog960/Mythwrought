@@ -7,8 +7,13 @@ import { AnimalInteractions } from './animal-interactions.mjs';
 
 const SCHEMA = 1;
 const MAX_LENGTH = 256_000;
+const feedId=value=>typeof value==='string'&&/^[A-Za-z0-9:._/-]{1,128}$/.test(value);
+function validFeedMarker(m){
+  return m&&Array.isArray(m.scope)&&m.scope.length===3&&m.scope.every(feedId)&&
+    Number.isSafeInteger(m.revision)&&m.revision>0&&feedId(m.attemptId);
+}
 
-export function serializeRoster({engine,companions,animals,creativeSpawnIds=[]}) {
+export function serializeRoster({engine,companions,animals,creativeSpawnIds=[],livestockFeedReceipt}) {
   if(!Array.isArray(creativeSpawnIds)||creativeSpawnIds.length>32||
       new Set(creativeSpawnIds).size!==creativeSpawnIds.length||
       creativeSpawnIds.some(id=>typeof id!=='string'||id.length>64))
@@ -28,6 +33,10 @@ export function serializeRoster({engine,companions,animals,creativeSpawnIds=[]})
   if(livestockCare?.length)state.livestockCare=livestockCare;
   const gestations=animals.gestationCheckpoint?.().filter(([id,mate])=>live.has(id)&&live.has(mate));
   if(gestations?.length)state.gestations=gestations;
+  if(livestockFeedReceipt!==undefined){
+    if(!validFeedMarker(livestockFeedReceipt))throw TypeError('Invalid feed receipt marker');
+    state.livestockFeedReceipt=livestockFeedReceipt;
+  }
   const payload = JSON.stringify(state);
   const text=JSON.stringify({schema:SCHEMA,payload,checksum:saveFingerprint(payload)});
   if (text.length>MAX_LENGTH) throw RangeError('Mob snapshot exceeds staging bounds');
@@ -52,5 +61,8 @@ export function restoreRoster(text,world,objectAccess=null,combatOptions=undefin
   const combat=new MobCombat(engine,world,behavior,objectAccess,combatOptions);
   const companions=CompanionManager.fromCheckpoint(engine,world,combat,snapshot.companions);
   const animals=AnimalInteractions.fromCheckpoint(engine,world,snapshot.tamed,snapshot.breedingCooldowns,snapshot.stayingTames,snapshot.livestockCare,snapshot.gestations);
-  return {engine,behavior,combat,companions,animals,creativeSpawnIds:Object.freeze([...marked])};
+  const livestockFeedReceipt=snapshot.livestockFeedReceipt;
+  if(livestockFeedReceipt!==undefined&&!validFeedMarker(livestockFeedReceipt))throw TypeError('Invalid feed receipt marker');
+  return {engine,behavior,combat,companions,animals,creativeSpawnIds:Object.freeze([...marked]),
+    ...(livestockFeedReceipt!==undefined&&{livestockFeedReceipt})};
 }

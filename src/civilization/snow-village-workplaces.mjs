@@ -1,3 +1,4 @@
+import {openRimecroftFeedVenue} from './rimecroft-feed-commerce.mjs';
 import { snowrootGrainStockPolicy } from '../age-of-discovery/commerce-settlement.mjs';
 import { openBarnStockCommerce } from './barn-stock-commerce.mjs';
 import { inspectVillageWorkplaces, openVillageWorkplaces } from './desert-village-workplaces.mjs';
@@ -42,8 +43,11 @@ export const inspectSnowVillageWorkplaces = (world, plots) => inspectVillageWork
 
 export async function openSnowVillageWorkplaces(ports, receipts) {
   const workplaces = await openVillageWorkplaces(ports, receipts, { biome: 'snow', contracts });
-  if (!ports.isCurrent() || !workplaces.length) return null;
+  if (!ports.isCurrent()) return null;
   const barn = workplaces.find(workplace => workplace.occupation === 'barn-worker');
+  // Stock village rosters allow one farm-barn. Never replace an existing grain merchant.
+  const feed=barn||ports.enableRimecroftFeed!==true?null:await openRimecroftFeedVenue(ports,receipts);
+  if(!workplaces.length&&!feed)return null;
   const baths = workplaces.find(workplace => workplace.occupation === 'bath-attendant');
   const reception = workplaces.find(workplace => workplace.occupation === 'innkeeper');
   const original = barn && originalSnowHearthWorkplaces.find(({ canonicalId }) => canonicalId === barn.canonicalId);
@@ -51,9 +55,10 @@ export async function openSnowVillageWorkplaces(ports, receipts) {
   const commerce = barn ? await openBarnStockCommerce(ports, receipts, barn, {
     label: original?.building ?? 'Snowroot Provision Barn', catalogRevision: 'civ:' + key + ':wares-v1',
     valuationRevision: 'adventure:ad5:' + key + '-v1', stockPolicyRevision: original?.stockPolicyRevision ?? snowrootGrainStockPolicy,
-  }) : null;
+  }) : feed?.commerce??null;
   return ports.isCurrent() ? {
-    citizens: workplaces.map(workplace => workplace.citizen), commerce, reception,
+    citizens: [...workplaces.map(workplace => workplace.citizen),...(feed?[feed.citizen]:[])], commerce, reception,
+    rimecroftFeed:feed?.feed,
     readWarmRoom: () => ports.canTrade?.() === true ? baths?.observe() ?? null : null,
   } : null;
 }

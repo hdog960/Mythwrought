@@ -1,0 +1,1539 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-6:-1",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "version": "20261222-v1562025",
+  "manifest": "a0ddf1651f6491ae74c6e871b26a658d6d3841f0ca2f9cf32940bc815d727a9c",
+  "pair": "bfa2a0743c99a43ccd0f5f5d70dc6a88437ece7b932448eb2a8dbb58a62bc53b",
+  "placementSha256": "9c2ebf4c6c2040678020042b8030cba32e85aef9109e921fc5280e7190531f39",
+  "pavingSha256": "435d92eeb701588be70a388c0f58701d5bfab2a6d30688cb7f540cc173d2a2b5",
+  "plot": {
+    "canonicalId": "r1:farm-barn:snow:medium:002",
+    "sourceVersion": "ffbe15c44f832289421aff6e8dcfec5c72623bd59e927372f37011f2cae73048",
+    "origin": [
+      -4158,
+      9,
+      -399
+    ],
+    "turns": 0
+  },
+  "errors": [],
+  "steps": [
+    {
+      "phase": "install sealed ordinary role",
+      "ms": 14
+    },
+    {
+      "phase": "walk exact native road and authored counter route",
+      "ms": 23507
+    },
+    {
+      "phase": "await actual grounded worker and completed founding delivery",
+      "ms": 27465
+    },
+    {
+      "phase": "normal Settings Save and independent stopped-origin cold reopen",
+      "ms": 100131
+    }
+  ],
+  "approval": false,
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:60416",
+    "profileAbsentMs": 1797996362269,
+    "launcherSha256": "607fa3d6d77fe39e445c53e551db5e762ab32623015d768f1d1776e4e50fa6f6",
+    "helperSha256": "8410b48e6751d304b5cec87fc6481ccc46f5602ff5b8fb29f0afcc1ec66cb628",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1797996363053,
+        "requests": [
+          {
+            "requestId": "41B04EB7E07FD427209AFC83905F1294",
+            "method": "GET",
+            "url": "http://127.0.0.1:60416/preboot",
+            "ms": 1797996363064
+          },
+          {
+            "requestId": "17B2A9BDBBC55AF6B661083A4545BCDA",
+            "method": "GET",
+            "url": "unexpected",
+            "ms": 1797996374686
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "41B04EB7E07FD427209AFC83905F1294",
+            "url": "http://127.0.0.1:60416/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1797996363070
+          },
+          {
+            "requestId": "17B2A9BDBBC55AF6B661083A4545BCDA",
+            "url": "unexpected",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1797996374689
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:60416/preboot",
+            "ms": 1797996363074
+          },
+          {
+            "url": "unexpected",
+            "ms": 1797996374693
+          }
+        ]
+      }
+    ]
+  },
+  "phase": "normal Settings Save and independent stopped-origin cold reopen",
+  "warm": {
+    "receipts": {
+      "placementSha256": "9c2ebf4c6c2040678020042b8030cba32e85aef9109e921fc5280e7190531f39",
+      "pavedStageSha256": "435d92eeb701588be70a388c0f58701d5bfab2a6d30688cb7f540cc173d2a2b5",
+      "plots": [
+        {
+          "canonicalId": "r1:farm-barn:snow:medium:002",
+          "sourceVersion": "ffbe15c44f832289421aff6e8dcfec5c72623bd59e927372f37011f2cae73048",
+          "origin": [
+            -4158,
+            9,
+            -399
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "physical": [
+      71,
+      71,
+      71
+    ],
+    "owners": {
+      "base": "5da23b586086164ce2be5c0f60e66734e39444ffe2adcfa1c60cbd9ceef5b8c0",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "c5ed875b16c7acd1400f3693ee0d92740e6601b9ab070600c311e8620c0804bd",
+      "manual14": "56353b6b321234e1b399e78857c6b0e238f2119e97bf9776644dd231591da335",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "44d5545d32fb9dba835f4ca9dff3a5b7690b91428cde867a2c0d3943ad02ab15"
+    }
+  },
+  "correctedRoadTargets": [
+    [
+      -4140.5,
+      7.93,
+      -403.5
+    ],
+    [
+      -4140.5,
+      7.93,
+      -402.5
+    ],
+    [
+      -4140.5,
+      8,
+      -401.5
+    ]
+  ],
+  "roadStart": {
+    "x": -4140.5,
+    "z": -404.5,
+    "feet": 7.929990021805572,
+    "yaw": 3.141592653589793,
+    "seed": 1417612859,
+    "creative": false,
+    "onGround": true
+  },
+  "walk": {
+    "completed": [
+      {
+        "point": [
+          -4140.5,
+          7.93,
+          -403.5
+        ],
+        "reached": {
+          "x": -4140.5,
+          "z": -403.5973009918431,
+          "feet": 7.930709734539794,
+          "yaw": 0,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -4140.5,
+          7.93,
+          -402.5
+        ],
+        "reached": {
+          "x": -4140.5,
+          "z": -402.5260492222139,
+          "feet": 7.930709759614013,
+          "yaw": 0,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -4140.5,
+          8,
+          -401.5
+        ],
+        "reached": {
+          "x": -4140.5,
+          "z": -401.5227995292033,
+          "feet": 8.000745892426513,
+          "yaw": 0,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -4140.5,
+          9,
+          -400.5
+        ],
+        "reached": {
+          "x": -4140.5,
+          "z": -400.60245731559166,
+          "feet": 9.000889447114014,
+          "yaw": 0,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -4140.5,
+          9,
+          -399.5
+        ],
+        "reached": {
+          "x": -4140.5,
+          "z": -399.52551126992796,
+          "feet": 9.000889447114014,
+          "yaw": 0,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -4140.5,
+          10,
+          -398.5
+        ],
+        "reached": {
+          "x": -4140.5,
+          "z": -398.58328630732007,
+          "feet": 10.000539837739014,
+          "yaw": 0,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -4140.5,
+          10,
+          -397.5
+        ],
+        "reached": {
+          "x": -4140.5,
+          "z": -397.5917613079616,
+          "feet": 10.000539837739014,
+          "yaw": 0,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -4140.5,
+          10,
+          -396.5
+        ],
+        "reached": {
+          "x": -4140.5,
+          "z": -396.6006613079705,
+          "feet": 10.000539837739014,
+          "yaw": 0,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -4140.5,
+          10,
+          -395.5
+        ],
+        "reached": {
+          "x": -4140.5,
+          "z": -395.60828630797045,
+          "feet": 10.000539837739014,
+          "yaw": 0,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -4140.5,
+          10,
+          -394.5
+        ],
+        "reached": {
+          "x": -4140.5,
+          "z": -394.6159113079703,
+          "feet": 10.000539837739014,
+          "yaw": 0,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -4140.5,
+          10,
+          -393.5
+        ],
+        "reached": {
+          "x": -4140.5,
+          "z": -393.62481130797045,
+          "feet": 10.000539837739014,
+          "yaw": 0,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          -4141.5,
+          10,
+          -393.5
+        ],
+        "reached": {
+          "x": -4141.41426775332,
+          "z": -393.47556469300974,
+          "feet": 10.000539837739014,
+          "yaw": -1.8006327500156722,
+          "seed": 1417612859,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "workerBefore": {
+    "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "walk-to-feed-reception",
+    "restored": false,
+    "completedCycles": 0,
+    "actor": {
+      "id": "mob-ng0d2z-1",
+      "position": [
+        -4145.499263676084,
+        10,
+        -369.4743889935311
+      ],
+      "state": "active",
+      "grounded": true
+    }
+  },
+  "custodyBefore": {
+    "health": 100,
+    "hostiles": []
+  },
+  "workerTrace": [
+    {
+      "elapsedMs": 4,
+      "stage": "first-public-stop",
+      "milestone": null,
+      "observation": {
+        "worker": {
+          "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "walk-to-feed-reception",
+          "restored": false,
+          "completedCycles": 0,
+          "actor": {
+            "id": "mob-ng0d2z-1",
+            "position": [
+              -4145.499307709532,
+              10,
+              -369.5357223110578
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "savedHomeCycle": null,
+        "health": 100,
+        "hostiles": [],
+        "trade": false,
+        "feed": {
+          "bound": true,
+          "result": null,
+          "recovery": false
+        },
+        "frames": 210
+      }
+    },
+    {
+      "elapsedMs": 4213,
+      "stage": "first-public-stop",
+      "milestone": null,
+      "observation": {
+        "worker": {
+          "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "walk-to-feed-reception",
+          "restored": false,
+          "completedCycles": 0,
+          "actor": {
+            "id": "mob-ng0d2z-1",
+            "position": [
+              -4148.126933511901,
+              10,
+              -374.4960460670145
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "savedHomeCycle": null,
+        "health": 100,
+        "hostiles": [],
+        "trade": false,
+        "feed": {
+          "bound": true,
+          "result": null,
+          "recovery": false
+        },
+        "frames": 463
+      }
+    },
+    {
+      "elapsedMs": 8450,
+      "stage": "first-public-stop",
+      "milestone": null,
+      "observation": {
+        "worker": {
+          "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "walk-to-feed-reception",
+          "restored": false,
+          "completedCycles": 0,
+          "actor": {
+            "id": "mob-ng0d2z-1",
+            "position": [
+              -4148.499999996612,
+              10,
+              -381.65231258883233
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "savedHomeCycle": null,
+        "health": 100,
+        "hostiles": [],
+        "trade": false,
+        "feed": {
+          "bound": true,
+          "result": null,
+          "recovery": false
+        },
+        "frames": 717
+      }
+    },
+    {
+      "elapsedMs": 12706,
+      "stage": "first-public-stop",
+      "milestone": null,
+      "observation": {
+        "worker": {
+          "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "walk-to-feed-reception",
+          "restored": false,
+          "completedCycles": 0,
+          "actor": {
+            "id": "mob-ng0d2z-1",
+            "position": [
+              -4148.499999999999,
+              10,
+              -389.36602085068085
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "savedHomeCycle": null,
+        "health": 100,
+        "hostiles": [],
+        "trade": false,
+        "feed": {
+          "bound": true,
+          "result": null,
+          "recovery": false
+        },
+        "frames": 972
+      }
+    },
+    {
+      "elapsedMs": 16945,
+      "stage": "first-public-stop",
+      "milestone": null,
+      "observation": {
+        "worker": {
+          "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "walk-to-feed-reception",
+          "restored": false,
+          "completedCycles": 0,
+          "actor": {
+            "id": "mob-ng0d2z-1",
+            "position": [
+              -4141.725634767832,
+              10,
+              -390.49999985980355
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "savedHomeCycle": null,
+        "health": 100,
+        "hostiles": [
+          {
+            "id": "mob-ng0d2z-4",
+            "species": "wraith",
+            "state": "active",
+            "d": 4.8
+          }
+        ],
+        "trade": false,
+        "feed": {
+          "bound": true,
+          "result": null,
+          "recovery": false
+        },
+        "frames": 1227
+      }
+    },
+    {
+      "elapsedMs": 19345,
+      "stage": "durable-first-cycle",
+      "milestone": {
+        "event": "initial-public-arrival",
+        "elapsedMs": 19345,
+        "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+        "actor": "mob-ng0d2z-1",
+        "position": [
+          -4140.500078690096,
+          10,
+          -393.38434234354503
+        ],
+        "intent": "attend-feed-reception",
+        "completedCycles": 0
+      },
+      "observation": {
+        "worker": {
+          "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "attend-feed-reception",
+          "restored": false,
+          "completedCycles": 0,
+          "actor": {
+            "id": "mob-ng0d2z-1",
+            "position": [
+              -4140.500078690096,
+              10,
+              -393.38434234354503
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "savedHomeCycle": null,
+        "health": 100,
+        "hostiles": [
+          {
+            "id": "mob-ng0d2z-4",
+            "species": "wraith",
+            "state": "idle",
+            "d": 1.46
+          }
+        ],
+        "trade": false,
+        "feed": {
+          "bound": true,
+          "result": null,
+          "recovery": false
+        },
+        "frames": 1371
+      }
+    },
+    {
+      "elapsedMs": 23483,
+      "stage": "durable-first-cycle",
+      "milestone": null,
+      "observation": {
+        "worker": {
+          "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "attend-feed-reception",
+          "restored": false,
+          "completedCycles": 0,
+          "actor": {
+            "id": "mob-ng0d2z-1",
+            "position": [
+              -4140.500078690096,
+              10,
+              -393.38434234354503
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "savedHomeCycle": null,
+        "health": 84,
+        "hostiles": [
+          {
+            "id": "mob-ng0d2z-6",
+            "species": "wraith",
+            "state": "idle",
+            "d": 16.54
+          }
+        ],
+        "trade": false,
+        "feed": {
+          "bound": true,
+          "result": null,
+          "recovery": false
+        },
+        "frames": 1589
+      }
+    },
+    {
+      "elapsedMs": 27737,
+      "stage": "durable-first-cycle",
+      "milestone": null,
+      "observation": {
+        "worker": {
+          "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "return-to-feed-store",
+          "restored": false,
+          "completedCycles": 0,
+          "actor": {
+            "id": "mob-ng0d2z-1",
+            "position": [
+              -4143.332492110828,
+              10,
+              -390.50014520949316
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "savedHomeCycle": null,
+        "health": 84,
+        "hostiles": [
+          {
+            "id": "mob-ng0d2z-6",
+            "species": "wraith",
+            "state": "idle",
+            "d": 17.33
+          }
+        ],
+        "trade": false,
+        "feed": {
+          "bound": true,
+          "result": null,
+          "recovery": false
+        },
+        "frames": 1844
+      }
+    },
+    {
+      "elapsedMs": 31961,
+      "stage": "durable-first-cycle",
+      "milestone": null,
+      "observation": {
+        "worker": {
+          "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "return-to-feed-store",
+          "restored": false,
+          "completedCycles": 0,
+          "actor": {
+            "id": "mob-ng0d2z-1",
+            "position": [
+              -4148.497392949787,
+              10,
+              -387.7501235074782
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "savedHomeCycle": null,
+        "health": 84,
+        "hostiles": [
+          {
+            "id": "mob-ng0d2z-6",
+            "species": "wraith",
+            "state": "idle",
+            "d": 14.57
+          }
+        ],
+        "trade": false,
+        "feed": {
+          "bound": true,
+          "result": null,
+          "recovery": false
+        },
+        "frames": 2098
+      }
+    },
+    {
+      "elapsedMs": 36194,
+      "stage": "durable-first-cycle",
+      "milestone": null,
+      "observation": {
+        "worker": {
+          "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "return-to-feed-store",
+          "restored": false,
+          "completedCycles": 0,
+          "actor": {
+            "id": "mob-ng0d2z-1",
+            "position": [
+              -4148.499999999974,
+              10,
+              -380.1225321747324
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "savedHomeCycle": null,
+        "health": 84,
+        "hostiles": [
+          {
+            "id": "mob-ng0d2z-6",
+            "species": "wraith",
+            "state": "idle",
+            "d": 14.57
+          }
+        ],
+        "trade": false,
+        "feed": {
+          "bound": true,
+          "result": null,
+          "recovery": false
+        },
+        "frames": 2352
+      }
+    },
+    {
+      "elapsedMs": 40434,
+      "stage": "durable-first-cycle",
+      "milestone": null,
+      "observation": {
+        "worker": {
+          "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "return-to-feed-store",
+          "restored": false,
+          "completedCycles": 0,
+          "actor": {
+            "id": "mob-ng0d2z-1",
+            "position": [
+              -4146.58681673396,
+              10,
+              -374.5007404008405
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "savedHomeCycle": null,
+        "health": 84,
+        "hostiles": [
+          {
+            "id": "mob-ng0d2z-6",
+            "species": "wraith",
+            "state": "idle",
+            "d": 15.34
+          }
+        ],
+        "trade": false,
+        "feed": {
+          "bound": true,
+          "result": null,
+          "recovery": false
+        },
+        "frames": 2605
+      }
+    },
+    {
+      "elapsedMs": 44501,
+      "stage": "durable-first-cycle",
+      "milestone": null,
+      "observation": {
+        "worker": {
+          "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "return-to-feed-store",
+          "restored": false,
+          "completedCycles": 0,
+          "actor": {
+            "id": "mob-ng0d2z-1",
+            "position": [
+              -4145.5000004810745,
+              10,
+              -368.27763211018606
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "savedHomeCycle": null,
+        "health": 84,
+        "hostiles": [
+          {
+            "id": "mob-ng0d2z-6",
+            "species": "wraith",
+            "state": "idle",
+            "d": 16.01
+          }
+        ],
+        "trade": false,
+        "feed": {
+          "bound": true,
+          "result": null,
+          "recovery": false
+        },
+        "frames": 2849
+      }
+    },
+    {
+      "elapsedMs": 48745,
+      "stage": "durable-first-cycle",
+      "milestone": null,
+      "observation": {
+        "worker": {
+          "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "work-in-feed-store",
+          "restored": false,
+          "completedCycles": 0,
+          "actor": {
+            "id": "mob-ng0d2z-1",
+            "position": [
+              -4144.601816655605,
+              10,
+              -367.5115983232216
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "savedHomeCycle": null,
+        "health": 84,
+        "hostiles": [
+          {
+            "id": "mob-ng0d2z-6",
+            "species": "wraith",
+            "state": "idle",
+            "d": 17.95
+          }
+        ],
+        "trade": false,
+        "feed": {
+          "bound": true,
+          "result": null,
+          "recovery": false
+        },
+        "frames": 3104
+      }
+    },
+    {
+      "elapsedMs": 50837,
+      "stage": "ready-public-return",
+      "milestone": {
+        "event": "first-cycle-durably-read-at-home",
+        "elapsedMs": 50837,
+        "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+        "actor": "mob-ng0d2z-1",
+        "position": [
+          -4144.969785977827,
+          10,
+          -367.5068467018947
+        ],
+        "intent": "walk-to-feed-reception",
+        "completedCycles": 1
+      },
+      "observation": {
+        "worker": {
+          "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "walk-to-feed-reception",
+          "restored": false,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-ng0d2z-1",
+            "position": [
+              -4144.969785977827,
+              10,
+              -367.5068467018947
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "savedHomeCycle": {
+          "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+          "completedCycles": 1,
+          "position": [
+            -4144.601816655605,
+            10,
+            -367.5115983232216
+          ]
+        },
+        "health": 84,
+        "hostiles": [
+          {
+            "id": "mob-ng0d2z-6",
+            "species": "wraith",
+            "state": "idle",
+            "d": 17.95
+          }
+        ],
+        "trade": false,
+        "feed": {
+          "bound": true,
+          "result": null,
+          "recovery": false
+        },
+        "frames": 3229
+      }
+    },
+    {
+      "elapsedMs": 55039,
+      "stage": "ready-public-return",
+      "milestone": null,
+      "observation": {
+        "worker": {
+          "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "walk-to-feed-reception",
+          "restored": false,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-ng0d2z-1",
+            "position": [
+              -4146.410493078368,
+              10,
+              -373.6104985952975
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "savedHomeCycle": {
+          "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+          "completedCycles": 1,
+          "position": [
+            -4144.601816655605,
+            10,
+            -367.5115983232216
+          ]
+        },
+        "health": 84,
+        "hostiles": [
+          {
+            "id": "mob-ng0d2z-6",
+            "species": "wraith",
+            "state": "idle",
+            "d": 15.44
+          }
+        ],
+        "trade": false,
+        "feed": {
+          "bound": true,
+          "result": null,
+          "recovery": false
+        },
+        "frames": 3481
+      }
+    },
+    {
+      "elapsedMs": 59291,
+      "stage": "ready-public-return",
+      "milestone": null,
+      "observation": {
+        "worker": {
+          "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "walk-to-feed-reception",
+          "restored": false,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-ng0d2z-1",
+            "position": [
+              -4148.499998595473,
+              10,
+              -379.26452599169744
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "savedHomeCycle": {
+          "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+          "completedCycles": 1,
+          "position": [
+            -4144.601816655605,
+            10,
+            -367.5115983232216
+          ]
+        },
+        "health": 84,
+        "hostiles": [
+          {
+            "id": "mob-ng0d2z-6",
+            "species": "wraith",
+            "state": "idle",
+            "d": 15.59
+          }
+        ],
+        "trade": false,
+        "feed": {
+          "bound": true,
+          "result": null,
+          "recovery": false
+        },
+        "frames": 3736
+      }
+    },
+    {
+      "elapsedMs": 63298,
+      "stage": "ready-public-return",
+      "milestone": null,
+      "observation": {
+        "worker": {
+          "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "walk-to-feed-reception",
+          "restored": false,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-ng0d2z-1",
+            "position": [
+              -4148.499999999999,
+              10,
+              -386.46799490563524
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "savedHomeCycle": {
+          "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+          "completedCycles": 1,
+          "position": [
+            -4144.601816655605,
+            10,
+            -367.5115983232216
+          ]
+        },
+        "health": 84,
+        "hostiles": [
+          {
+            "id": "mob-ng0d2z-6",
+            "species": "wraith",
+            "state": "idle",
+            "d": 15.59
+          }
+        ],
+        "trade": false,
+        "feed": {
+          "bound": true,
+          "result": null,
+          "recovery": false
+        },
+        "frames": 3977
+      }
+    },
+    {
+      "elapsedMs": 67561,
+      "stage": "ready-public-return",
+      "milestone": null,
+      "observation": {
+        "worker": {
+          "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "walk-to-feed-reception",
+          "restored": false,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-ng0d2z-1",
+            "position": [
+              -4144.55705646844,
+              10,
+              -390.49990297112083
+            ],
+            "state": "active",
+            "grounded": true
+          }
+        },
+        "savedHomeCycle": {
+          "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+          "completedCycles": 1,
+          "position": [
+            -4144.601816655605,
+            10,
+            -367.5115983232216
+          ]
+        },
+        "health": 84,
+        "hostiles": [
+          {
+            "id": "mob-ng0d2z-6",
+            "species": "wraith",
+            "state": "active",
+            "d": 14.36
+          },
+          {
+            "id": "mob-ng0d2z-c",
+            "species": "wraith",
+            "state": "active",
+            "d": 15.21
+          }
+        ],
+        "trade": false,
+        "feed": {
+          "bound": true,
+          "result": null,
+          "recovery": false
+        },
+        "frames": 4233
+      }
+    },
+    {
+      "elapsedMs": 71503,
+      "stage": "proved",
+      "milestone": {
+        "event": "staffed-public-return",
+        "elapsedMs": 71503,
+        "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+        "actor": "mob-ng0d2z-1",
+        "position": [
+          -4140.500078690096,
+          10,
+          -393.38434234354503
+        ],
+        "intent": "attend-feed-reception",
+        "completedCycles": 1
+      },
+      "observation": {
+        "worker": {
+          "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "attend-feed-reception",
+          "restored": false,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-ng0d2z-1",
+            "position": [
+              -4140.500078690096,
+              10,
+              -393.38434234354503
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "savedHomeCycle": {
+          "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+          "completedCycles": 1,
+          "position": [
+            -4144.601816655605,
+            10,
+            -367.5115983232216
+          ]
+        },
+        "health": 84,
+        "hostiles": [
+          {
+            "id": "mob-ng0d2z-6",
+            "species": "wraith",
+            "state": "idle",
+            "d": 14.36
+          },
+          {
+            "id": "mob-ng0d2z-c",
+            "species": "wraith",
+            "state": "idle",
+            "d": 14.92
+          }
+        ],
+        "trade": true,
+        "feed": {
+          "bound": true,
+          "result": null,
+          "recovery": false
+        },
+        "frames": 4469
+      }
+    }
+  ],
+  "defense": [
+    {
+      "ms": 46929,
+      "event": "observed-hit",
+      "from": 100,
+      "health": 92,
+      "attacker": {
+        "id": "mob-ng0d2z-4",
+        "species": "wraith",
+        "d": 1.47
+      },
+      "nearest": {
+        "id": "mob-ng0d2z-4",
+        "species": "wraith",
+        "d": 1.47,
+        "clear": true
+      }
+    },
+    {
+      "ms": 47531,
+      "event": "swing",
+      "id": "mob-ng0d2z-4",
+      "species": "wraith",
+      "d": 1.47,
+      "before": 26,
+      "after": 18,
+      "status": "Hit Wraith · 18 health",
+      "hit": true
+    },
+    {
+      "ms": 48250,
+      "event": "swing",
+      "id": "mob-ng0d2z-4",
+      "species": "wraith",
+      "d": 1.47,
+      "before": 18,
+      "after": 10,
+      "status": "Hit Wraith · 10 health",
+      "hit": true
+    },
+    {
+      "ms": 49004,
+      "event": "swing",
+      "id": "mob-ng0d2z-4",
+      "species": "wraith",
+      "d": 1.47,
+      "before": 10,
+      "after": 2,
+      "status": "Hit Wraith · 2 health",
+      "hit": true
+    },
+    {
+      "ms": 49484,
+      "event": "observed-hit",
+      "from": 92,
+      "health": 84,
+      "attacker": {
+        "id": "mob-ng0d2z-4",
+        "species": "wraith",
+        "d": 1.47
+      },
+      "nearest": {
+        "id": "mob-ng0d2z-4",
+        "species": "wraith",
+        "d": 1.47,
+        "clear": true
+      }
+    },
+    {
+      "ms": 49783,
+      "event": "swing",
+      "id": "mob-ng0d2z-4",
+      "species": "wraith",
+      "d": 1.47,
+      "before": 2,
+      "after": 0,
+      "status": "Hit Wraith · 0 health",
+      "hit": true
+    },
+    {
+      "ms": 49998,
+      "event": "attacker-gone",
+      "id": "mob-ng0d2z-4"
+    }
+  ],
+  "workProof": {
+    "ok": true,
+    "elapsedMs": 71503,
+    "observations": [
+      {
+        "event": "initial-public-arrival",
+        "elapsedMs": 19345,
+        "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+        "actor": "mob-ng0d2z-1",
+        "position": [
+          -4140.500078690096,
+          10,
+          -393.38434234354503
+        ],
+        "intent": "attend-feed-reception",
+        "completedCycles": 0
+      },
+      {
+        "event": "first-cycle-durably-read-at-home",
+        "elapsedMs": 50837,
+        "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+        "actor": "mob-ng0d2z-1",
+        "position": [
+          -4144.969785977827,
+          10,
+          -367.5068467018947
+        ],
+        "intent": "walk-to-feed-reception",
+        "completedCycles": 1
+      },
+      {
+        "event": "staffed-public-return",
+        "elapsedMs": 71503,
+        "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+        "actor": "mob-ng0d2z-1",
+        "position": [
+          -4140.500078690096,
+          10,
+          -393.38434234354503
+        ],
+        "intent": "attend-feed-reception",
+        "completedCycles": 1
+      }
+    ],
+    "last": {
+      "worker": {
+        "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "attend-feed-reception",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -4140.500078690096,
+            10,
+            -393.38434234354503
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "savedHomeCycle": {
+        "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+        "completedCycles": 1,
+        "position": [
+          -4144.601816655605,
+          10,
+          -367.5115983232216
+        ]
+      },
+      "health": 84,
+      "hostiles": [
+        {
+          "id": "mob-ng0d2z-6",
+          "species": "wraith",
+          "state": "idle",
+          "d": 14.36
+        },
+        {
+          "id": "mob-ng0d2z-c",
+          "species": "wraith",
+          "state": "idle",
+          "d": 14.92
+        }
+      ],
+      "trade": true,
+      "feed": {
+        "bound": true,
+        "result": null,
+        "recovery": false
+      },
+      "frames": 4469
+    }
+  },
+  "worker": {
+    "id": "civ:surface-v1:1417612859:-6:-1:r1-farm-barn-snow-medium-002:barn-worker",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "attend-feed-reception",
+    "restored": false,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-ng0d2z-1",
+      "position": [
+        -4140.500078690096,
+        10,
+        -393.38434234354503
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "initialPanel": "Commerce\nClose\nBuy Livestock Feed\nReview offer\n\nChoose an offer.\n\nConfirm trade\nRecover trade",
+  "paid": {
+    "stock": [
+      {
+        "kind": "adventure-merchant-restock",
+        "merchantId": "r1:farm-barn:snow:medium:002",
+        "itemId": "artifice:material:livestock-feed",
+        "cycle": 1,
+        "quantity": 1
+      }
+    ],
+    "paidRows": [
+      {
+        "kind": "adventure-trade",
+        "pendingRevision": "c6e5ab98-d9e5-40ef-9519-8ac27711e75e",
+        "quoteId": "c6e5ab98-d9e5-40ef-9519-8ac27711e75e",
+        "merchantId": "r1:farm-barn:snow:medium:002",
+        "itemId": "artifice:material:livestock-feed",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      {
+        "kind": "adventure-trade",
+        "pendingRevision": "7eeeac11-27a9-4c99-8cc5-a1dd40b358b7",
+        "quoteId": "7eeeac11-27a9-4c99-8cc5-a1dd40b358b7",
+        "merchantId": "r1:farm-barn:snow:medium:002",
+        "itemId": "artifice:material:livestock-feed",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      },
+      {
+        "kind": "adventure-trade",
+        "pendingRevision": "b8127fcc-c4d8-4f8a-b28e-357c2567ba73",
+        "quoteId": "b8127fcc-c4d8-4f8a-b28e-357c2567ba73",
+        "merchantId": "r1:farm-barn:snow:medium:002",
+        "itemId": "artifice:material:livestock-feed",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      }
+    ],
+    "revision": 13
+  },
+  "feedConsumptionQualified": false,
+  "saved": {
+    "receipts": {
+      "placementSha256": "9c2ebf4c6c2040678020042b8030cba32e85aef9109e921fc5280e7190531f39",
+      "pavedStageSha256": "435d92eeb701588be70a388c0f58701d5bfab2a6d30688cb7f540cc173d2a2b5",
+      "plots": [
+        {
+          "canonicalId": "r1:farm-barn:snow:medium:002",
+          "sourceVersion": "ffbe15c44f832289421aff6e8dcfec5c72623bd59e927372f37011f2cae73048",
+          "origin": [
+            -4158,
+            9,
+            -399
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "physical": [
+      71,
+      71,
+      71
+    ],
+    "owners": {
+      "base": "5da23b586086164ce2be5c0f60e66734e39444ffe2adcfa1c60cbd9ceef5b8c0",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "c5ed875b16c7acd1400f3693ee0d92740e6601b9ab070600c311e8620c0804bd",
+      "manual14": "56353b6b321234e1b399e78857c6b0e238f2119e97bf9776644dd231591da335",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "44d5545d32fb9dba835f4ca9dff3a5b7690b91428cde867a2c0d3943ad02ab15"
+    }
+  },
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'http://127.0.0.1:60416/?alpha-preview&rimecroft-paid-feed=v1'\n- 'http://127.0.0.1:60416/?alpha-preview'\n",
+  "ok": false,
+  "diagnostic": {
+    "pose": {
+      "x": -4141.419534783385,
+      "z": -393.47648935162186,
+      "feet": 10.000539837739014,
+      "yaw": 1.596358739083369,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "rimecroft": {
+      "bound": true,
+      "result": null,
+      "recovery": false
+    },
+    "writer": "active",
+    "trade": [],
+    "status": "World edits verified and saved"
+  }
+}
