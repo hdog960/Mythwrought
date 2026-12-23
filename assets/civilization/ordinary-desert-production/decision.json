@@ -2,43 +2,43 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 322,
+  "priorProductionVersions": 323,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r4:schoolhouse:desert:small:01",
-      "sourceVersion": "e39f70b11eb10f5e28e68b64258338fd967d324013ad90f8e18f76cc926052a2",
+      "canonicalId": "r4:schoolhouse:desert:small:02",
+      "sourceVersion": "c3fda9217a84b479ecb9d289e970fb077f59393ae3692cbd4a617c21cd0f6b8e",
       "role": "teacher",
       "classes": [
         "village"
       ],
       "biome": "desert",
       "source": {
-        "path": "src/building-pool/roadmap-4b/m1-exemplars.mjs",
-        "blob": "d6b64c19f2a76099fbeb80954e644d57d09d076b"
+        "path": "src/building-pool/roadmap-d/d1-original-institutions-wave2.mjs",
+        "blob": "25ce3eb34b2399654200d8937155fad9bb166730"
       },
-      "placementContractSha256": "f0fddd099c8982af39aa20a34635258ec6940d0eb574b238770e7b8a4541c316",
+      "placementContractSha256": "1c47d7c8615be9e6a02f0a634f3c9f3994a2b6c32343f9610cbb69b64cf0629a",
       "prefabDependenciesSha256": "4437379138a06bf4a149c0591dc523d5de9bdf0a200ad7661e32aec6030cfcb5",
-      "native": "sha256:3caf84231f73a002f1c0e2ccb836ca8518776bdfd9ea0e3cf530192c159736ac#r4:schoolhouse:desert:small:01",
-      "originalVisual": "sha256:3caf84231f73a002f1c0e2ccb836ca8518776bdfd9ea0e3cf530192c159736ac#r4:schoolhouse:desert:small:01",
-      "functional": "sha256:66dccd693d0157d88890724a277dd058896461c60a3b988f99c4a038a0a826f4#r4:schoolhouse:desert:small:01",
-      "placementReceipt": "sha256:227b66931a6cef8bd7f01166a87f08a23085d45fecdec3d6b805fccaa04268be#r4:schoolhouse:desert:small:01",
-      "prefabQualificationReceiptSha256": "b87a333dc735281ca7c3375c7739f0a61ab6db5df34b1f6a3e17f5a316288fde",
+      "native": "sha256:e0a2e1dc19a5485cef639c39c1be0e7f88999b8e789a509784ca710fd837a47c#r4:schoolhouse:desert:small:02",
+      "originalVisual": "sha256:e0a2e1dc19a5485cef639c39c1be0e7f88999b8e789a509784ca710fd837a47c#r4:schoolhouse:desert:small:02",
+      "functional": "sha256:0e845e9ea927d698da32bcbd18d6bdfe17b7b2ef654a3399629a9b7b3ed93f53#r4:schoolhouse:desert:small:02",
+      "placementReceipt": "sha256:76f956500e79c09006d0579bc5c89d43155390ec5a4bec277c6874f3131ca901#r4:schoolhouse:desert:small:02",
+      "prefabQualificationReceiptSha256": "0bbeac7cb9611a62e2314018fd22255ded2d331b58f03d02fc258d221ddd3714",
       "siteQualificationReceiptsSha256": [
-        "227b66931a6cef8bd7f01166a87f08a23085d45fecdec3d6b805fccaa04268be",
-        "a64143d082e6f782a03410cd46d7f3fa659ceb853cb41884d193ab00120394c3"
+        "76f956500e79c09006d0579bc5c89d43155390ec5a4bec277c6874f3131ca901",
+        "50469910708899ccfdd084dbd0ff728e40a257564d0656a154c6d185bb8a0460"
       ],
       "staffedJobEvidenceSha256": [
-        "66dccd693d0157d88890724a277dd058896461c60a3b988f99c4a038a0a826f4",
-        "c4463140129f21f2c9f227bec35d4cac84544cf354e58b9b7d466ffe3f987507",
+        "0e845e9ea927d698da32bcbd18d6bdfe17b7b2ef654a3399629a9b7b3ed93f53",
+        "ffd298db2dddc6880c188e2177b82bfb1ca948ca8531fd864fa8f942a27e4f1a",
         "6998b9efd0f74e020b89063c65fcf1c7bea2c9fe547766c90ee191837df1cc51",
-        "0e37149c7761f89607a48fde869f59a19242e58617e1735ececefd7c37bd43ad",
-        "bef9990522276ec17ab54a916a2884365c682a1c1a8ecdfa577bacee6c44577d",
-        "f92331a58a444f39fb1baba15e710d075433f9e002f965ae52e44afdddd05ea2",
-        "dafdfeaf83b432881c9de5ece304dd4e5b6c71f1a39154656648135592d5dd8c",
+        "dd72d9cdbcadefe5105859cc3fa20ed8ef17190a0c9092c9176bad605b1ed96a",
+        "0fc53a897c741c9186b065f2959c42b30af58084e5bcf69e6fa2867e05a2cf74",
+        "b71663e39812b0ea2bab246b72bcf547db5970ec8ac47a97e5af681961714a55",
+        "d58c797645d09077e44a4a959b1889a0c5ca7726b775dd1bec876ef9b1acb81e",
         "6998b9efd0f74e020b89063c65fcf1c7bea2c9fe547766c90ee191837df1cc51",
-        "aecdcee298bf8acd8a6850c8ccc67b4f3accb44f7792e9943486040b27cca69b",
-        "86a291e517d14e8808f5d2b5ef4644e17c79a36cb902e5bd1b8e7ea66e2213fa"
+        "efaf3edbc61d15a93e9be89365ef1d545ef47a341a88046400a5a35c5663ae03",
+        "aa2f055873712ad373fd95e06027616f715815d2a22efedb40c53e0d9e84fc1d"
       ]
     }
   ]
