@@ -248,9 +248,10 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   const seed = world?.seed, generator = world?.base?.generationProfile?.generator;
   const town = desertTownPassive ? inspectDesertTownPassiveReview(desertTownPassive,{world,site,catalog,source}) :
     forestTownCandidate ? inspectForestTownCandidateReview(forestTownCandidate,{world,site,catalog,source}) : null;
-  if(desertTownPassive&&(!town||forestTownCandidate||cityFirstRoad||pendingTheater||nativeUpperReview||stageVillageHill))
+  const reviewedResidentialTown=Boolean(town&&desertTownPassive?.role==='residence');
+  if(desertTownPassive&&(!town||forestTownCandidate||cityFirstRoad||pendingTheater||nativeUpperReview||stageVillageHill&&!reviewedResidentialTown))
     return refuse('unverified-desert-town-passive');
-  if(forestTownCandidate&&!town || town&&(cityFirstRoad||pendingTheater||nativeUpperReview||stageVillageHill))return refuse('unverified-forest-town-candidate');
+  if(forestTownCandidate&&!town || town&&(cityFirstRoad||pendingTheater||nativeUpperReview||stageVillageHill&&!reviewedResidentialTown))return refuse('unverified-forest-town-candidate');
   if (typeof buildHearthsDoorSuccessor !== 'function' || !world?.base?.edits || !world?.edits || !world?.manual14Layer || !world.pack3Runtime || !world.pack5Layer ||
       !storage || world.base.authoredTerrain || generator !== 'mythwrought-world-ascension-v120' ||
       !Array.isArray(site?.center) || site.classification !== (town ? 'town' : cityFirstRoad ? 'city' : 'village') || cityFirstRoad && (site.biome !== 'desert' || pendingTheater) || hash(site) !== siteSha256)
@@ -364,8 +365,13 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   if (deepEntry && Array.from({length:inset},(_,step)=>onDoorway(step)).some(open=>blueprint.placements.some(({at})=>open(at)&&
       highpassRecessCellBlocks(authoredPassage,at))))
     return refuse('occupied-recess');
-  const x0 = cx-Math.floor(w/2), z0 = cz-Math.floor(d/2), pad = radius+s;
-  const desertWorld=site.biome==='desert'?world:undefined;
+  const searchCenter=bounds.searchCenter??[cx,cz];
+  if(bounds.searchCenter!==undefined&&(!reviewedResidentialTown||!Array.isArray(searchCenter)||searchCenter.length!==2||
+      !searchCenter.every(Number.isSafeInteger)||!settlementRegionContains(regionX,regionZ,...searchCenter)))
+    return refuse('invalid-reviewed-town-search-center');
+  const [searchX,searchZ]=searchCenter;
+  const x0 = searchX-Math.floor(w/2), z0 = searchZ-Math.floor(d/2), pad = radius+s;
+  const desertWorld=site.biome==='desert'||site.biome==='snow'?world:undefined; // prove extinct legacy Snow trees in every eligible class; never release a live tree
   claimed = claimedColumns(world.base,x0-pad+Math.min(0,7*ox),z0-pad+Math.min(0,7*oz),x0+w+pad+Math.max(0,7*ox),z0+d+pad+Math.max(0,7*oz),suppressedLegacyMask(site)?world:desertWorld,undefined,undefined,suppressedLegacyMask(site),site.biome==='enchanted-forest'?treeClaimRecords:undefined);
   if (!claimed) return refuse('unknown-district');
   // Candidate reservations only add protections; generated owners and water remain stock checks.
@@ -387,7 +393,8 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       let observed=inside(x,z) ? readSettlementPlotBearing(world,x,z,site.biome) : null;
       if(!observed&&forestSurvey&&inside(x,z)&&!claimed.has(k)&&!lotBudget.overallExpired()){
         const repair=forestSurvey.read(x,z);
-        if(repair.ok&&repair.plan){observed=repair.bearing;forestRepairs.set(k,repair.probe);}
+        if(repair.ok&&repair.plan){observed=repair.bearing;forestRepairs.set(k,repair.probes??[repair.probe]);}
+        else if(!repair.ok){const counts=metrics.treeRefusalReasons??={};counts[repair.reason]=(counts[repair.reason]??0)+1;const samples=metrics.treeRefusalSamples??=[];if(samples.length<12&&repair.reason!=='no-ordinary-tree-bearing')samples.push({column:[x,z],reason:repair.reason,at:repair.at,probe:repair.probe});}
       }
       if(!observed&&inside(x,z)&&!claimed.has(k)&&!lotBudget.overallExpired()){
         const result=planPrestigeBearingGap(world,site,x,z,{reservedAt});
@@ -478,7 +485,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   // Apply it before sparse bearing reads so a protected footprint does not spend
   // thousands of probes on trees or terrain it can never use.
   const {theaterFootprintMask}=await import('./paired-theater-frontage.mjs');
-  const parcelMask=theaterFootprintMask({...contract,orientations:[turns]},site.center,radius,(a,b)=>claimed.has(key(a,b))||!inside(a,b));
+  const parcelMask=theaterFootprintMask({...contract,orientations:[turns]},[searchX,site.center[1],searchZ],radius,(a,b)=>claimed.has(key(a,b))||!inside(a,b));
   const laneColumns=[1].map(offset=>column(-offset)), laneClaimed=(x,z)=>laneColumns.some(([a,b])=>claimed.has(key(x+a,z+b)));
   const order0=offsets.filter(({x,z})=>!parcelMask.refuses(x,z,turns)&&!laneClaimed(x,z));
   metrics.coarseParcelRefusals=offsets.length-order0.length;metrics.coarseParcelSurvivors=order0.length;
@@ -584,7 +591,12 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     let brushOnly = false;
     for (const [dx,dz] of foundations) {
       const feet = bearing(x+dx,z+dz);
-      if(feet===null) { brushOnly=brushHints.has(key(x+dx,z+dz)); break; }
+      if(feet===null) { brushOnly=brushHints.has(key(x+dx,z+dz));
+        const [u,v]=[x+dx,z+dz],samples=metrics.unreadContactSamples??=[];
+        if(samples.length<12&&!samples.some(r=>r.at[0]===u&&r.at[2]===v)){
+          let top;for(let y=PHYSICAL_MAX_Y;y>=0;y--){const id=world.get(u,y,v);if(id!==BLOCK.AIR){top={y,id,below:world.get(u,y-1,v),protected:settlementCellProtected(world,u,y,v),reserved:reservedAt(u,y,v)};break;}}
+          samples.push({at:[u,top?.y??null,v],top,claimed:claimed.has(key(u,v)),inside:inside(u,v),native:columns.get(key(u,v))??null,treeProbe:forestRepairs.has(key(u,v)),caveProbe:caveRepairs.has(key(u,v)),brushOnly});
+        }break;}
       heights.push(feet);
     }
     if(lotBudget.expired(lot,'rank'))continue;
@@ -662,7 +674,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       reject('same-protected-fill'); continue;
     }
     metrics.checks++; if(bent)detour.checks++;
-    const forestContacts=[...new Map(foundations.map(([a,b])=>[key(x+a,z+b),forestRepairs.get(key(x+a,z+b))]).concat(lane.map(([a,,b])=>[key(a,b),forestRepairs.get(key(a,b))])).filter(([,at])=>at)).values()];
+    const forestContacts=[...new Map(foundations.map(([a,b])=>[key(x+a,z+b),forestRepairs.get(key(x+a,z+b))]).concat(lane.map(([a,,b])=>[key(a,b),forestRepairs.get(key(a,b))])).filter(([,at])=>at)).values()].flat();
     let forestPlan=forestContacts.length?planTrees(forestContacts):null;
     if(forestPlan&&!forestPlan.ok){reject(forestPlan.reason);continue;}
     const caveColumns=[...new Map(foundations.map(([a,b])=>[key(x+a,z+b),[x+a,z+b]]).concat(lane.map(([a,,b])=>[key(a,b),[a,b]]))).entries()].filter(([k])=>caveRepairs.has(k)).map(([,at])=>at);
@@ -886,11 +898,11 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
         const hillPreview=outcome.proposal;
         row.proposalSha256=hash(hillPreview);if(hillPreview.detour)row.detour=hillPreview.detour.kind;
         onPhase?.('grade-or-hill-road');
-        if (stageVillageHill && site.classification==='village' && !hillPreview.snowCover) {
+        if (stageVillageHill && (site.classification==='village'||reviewedResidentialTown) && !hillPreview.snowCover) {
           const {stageInitialPrestigeHill}=await import('./stage-initial-prestige-hill.mjs');
           const stage=await stageInitialPrestigeHill({world,storage,site,catalog,preview:hillPreview,buildHearthsDoorSuccessor});
           if(!stable())return refuse('stale-frontage');
-          if(stage.ok && !lotBudget.overallExpired() && !lotBudget.expired(lot))
+          if(stage.ok && (!reviewedResidentialTown||verifyDesertTownPassiveStagePair(desertTownPassive,{scope:stage.scope,planBytes:stage.planBytes,placement:stage.placement,paving:stage.paving},beforeSha256)) && !lotBudget.overallExpired() && !lotBudget.expired(lot))
             return {ok:true,state:stage.state,metrics,planSha256:stage.planSha256,hill:stage.hill,hillPreview,
               pair:{scope:stage.scope,proposal:stage.proposal,planBytes:stage.planBytes,placement:stage.placement,paving:stage.paving}};
           const mountRefusals=brush.mountRefusals??=[];

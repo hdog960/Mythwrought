@@ -33,6 +33,8 @@ export const desertTownPassiveOriginals=Object.freeze([
     sourceVersion:'d36d78145d8cd39c643e632da3e99e165907067da327ef6d41c5278682ad4799',
     placementContractSha256:'9905dc4adc13fdaa897a5874a5b9d08593b53c4b17576a7b5c35c8565beb3a32',
     inert:Object.freeze(['biomeMagic','plantsHarvestable','growthSimulation'])}),
+  Object.freeze({...{"canonicalId":"r1:greenhouse:snow:large:002","category":"greenhouse","size":"large","turns":0,"biome":"snow","generated":false,"sourceVersion":"5649715e2eec21de724e6e1665ef8f2b900bd22cb52eb3bcc58f3161a112585e","placementContractSha256":"8333c85c0e69db0309d49a0f756010bc5c3045300332699e05da61567745cc54"},inert:Object.freeze(["worldInteractionsEnabled","actualPlantGrowth","fishHarvestEnabled","customsEconomy","signalLightEnabled"])}),
+  Object.freeze({...{"canonicalId":"r1:greenhouse:mountain:large:002","category":"greenhouse","size":"large","turns":0,"biome":"mountain","generated":false,"sourceVersion":"c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031","placementContractSha256":"e2d499ec9c4d7d6f878b4b39aabbf4da7f20aa0bffaa1aa349bc7e8813a6a608"},inert:Object.freeze(["worldInteractionsEnabled","actualPlantGrowth","fishHarvestEnabled","customsEconomy","signalLightEnabled"])}),
 ]);
 
 function ordinaryTown(site,biome){
@@ -153,4 +155,39 @@ export function verifyDesertTownPassiveStagePair(handle,pair,beforeSha256){
     !heldLots.some(([a,b,c,d])=>x>=a&&x<c&&z>=b&&z<d);
   for(let z=near;z<far;z++)for(let x=left;x<right;x++)if(!free(x,z))return false;
   return cells.every(({at})=>steps.has(at.join())&&free(at[0],at[2])&&!yard(at[0],at[2]));
+}
+
+// Detached residential Town receiver: authenticate the exact original and its independently
+// certified orientation. This is separate from passive-public-access policy and grants no admission.
+export async function openTownResidentialReview({builder,stock,site,source,intrinsic,heldLots=[]}={}){
+  const {canonicalId:id,sourceVersion:version,placementContractSha256,turns=0}=source??{};
+  const base=stock?.catalog?.get(id),region=ordinaryTown(site,base?.biome);
+  if(!region||typeof builder!=='string'||!validLots(heldLots,region)||!id?.startsWith('r1:house:')||
+    base?.category!=='house'||base.sourceVersion||base.placement||base.settlements?.length||
+    !isSettlementSizeEligible(classification,base.size)||!allowsNewAlphaBuilding({canonicalId:id,sourceVersion:version}))return null;
+  const frozen=await openPinnedBuilderSources(builder),original=frozen.sources.get(id),meta=frozen.inherited.get(id);
+  const evidence=await assessIntrinsicReuse({root:fileURLToPath(new URL('../../',import.meta.url)),builder:await builderIdentity(builder),
+    approvedBuilderHead:frozen.builderHead,reportBytes:intrinsic?.reportBytes,reportSha256:intrinsic?.reportSha256,
+    request:{canonicalId:id,sourceVersion:version,placementContractSha256,turns,mode:'--selected-houses'}});
+  assert.equal(evidence.decision,'reuse',JSON.stringify(evidence.reasons));
+  const {row}=evidence,{blueprint}=await readPinnedBlueprint(frozen.inherited,original);
+  assert.deepEqual([original.version,hash(blueprint),blueprint.id,blueprint.category,blueprint.biome,meta.size],
+    [version,version,id,'house',base.biome,base.size]);
+  assert(row.rooms?.length>0&&!row.workday&&row.nativeAccess?.walkableCellsChecked>0);
+  const {prepareResidentialReceiving}=await import('./residential-receiving-input.mjs');
+  const canonical=evidence.baseRow??row;
+  await prepareResidentialReceiving({blueprint,result:canonical,fixtureSha256:hash(canonical.fixtureOverrides),
+    contractSha256:hash(canonical.placement),orientations:turns?[0,turns]:[0]});
+  const placement=row.placement;
+  assert.equal(hash(placement),placementContractSha256);assert.deepEqual(placement.orientations,[turns]);
+  const load=name=>import(pathToFileURL(resolve(builder,name)));
+  const {planBuildingPlacement}=await load('src/building-pool/unified/placement.mjs');
+  const entry=Object.freeze({canonicalId:id,sourceVersion:version,biome:base.biome,category:'house',size:base.size,placement,settlements:Object.freeze([classification])});
+  const exact=(key,o)=>key===id&&o?.version===version&&o.settlement===classification;
+  const catalog=Object.freeze({get:key=>key===id?entry:null,loadBlueprint:async(key,o)=>exact(key,o)?structuredClone(blueprint):null,
+    planPlacement:(key,o,ground)=>exact(key,o)&&o.turns===turns?planBuildingPlacement(placement,{origin:o.origin,turns},ground):null});
+  const handle=Object.freeze({role:'residence',source:Object.freeze({canonicalId:id,sourceVersion:version,placementContractSha256,turns}),catalog,
+    scope:Object.freeze({site:site.id,seed:region.seed,generator}),fixtureOverrides:structuredClone(row.fixtureOverrides),grantsAuthority:false,admitted:false});
+  handles.set(handle,{site:structuredClone(site),region,biome:base.biome,blueprint,placement,heldLots:structuredClone(heldLots)});
+  return handle;
 }

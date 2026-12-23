@@ -183,7 +183,8 @@ const mounted=await inspectSavedVillageStage(paving,world=>{
 const entrance=mounted.walk.course.map(({x,feet,z})=>[x+.5,feet,z+.5]);
 const route=twoDoor ? mounted.circuit.route : mounted.road.concat(entrance);
 const interior=JSON.parse(extraStops);
-assert.ok(Array.isArray(interior)&&interior.length<=32);
+// A real authored residence may need more stops to observe every occupied owner. Each stop and actual traversal remain validated.
+assert.ok(Array.isArray(interior)&&interior.length<=(original.category==='house'?Math.max(32,original.walkable.length):32));
 if(twoDoor){
   assert(!interior.length,'Two authored doors use the authored way between them. Pass [] for interior stops.');
   assert([...plan.road.routes.flat(),...plan.approaches.flat(),...mounted.through.cells].every(at=>circuitCovers(route,at)),'The planned walk skips a door, lane or road');
@@ -396,8 +397,9 @@ try{
     const capture=report[name+'Residency']={method:'stock-frustum-draw-witness-v1',target};
     await page.evaluate(()=>window.__mythwroughtTest.startCivVisualWitness());
     async function observe(frames){
-      const started=Date.now();let previous=-1,consecutive=0,last,first,lastKeys;
-      while(Date.now()-started<16000){
+      const started=Date.now();let previous=-1,consecutive=0,last,first,lastKeys,deadline=started+16000,least=Infinity;
+      // A large source may still be progressively uploading. Bound the wait but renew only on actual missing-owner progress.
+      while(Date.now()<deadline){
         const frame=await page.evaluate(()=>window.__mythwroughtTest.civVisualWitnessFrame());
         if(!frame||frame.frame===previous){await new Promise(r=>setTimeout(r,70));continue;}
         const evidence=visualFrameHandoff(visualRows,frame,{target,priorFrame:0}),p=frame.pose;
@@ -409,6 +411,8 @@ try{
         const ready=selectedReady&&grounded,keys=JSON.stringify([evidence.expected??[],evidence.ineligible??[]]);
         last={...evidence,ready,frame:frame.frame,faults:frame.graphics?.faults??[],camera:frame.camera,pose:p,wanted:frame.wanted,resident:frame.resident,drawn:frame.drawn};
         first??=last;
+        const outstanding=new Set([...(evidence.missing??[]),...(evidence.pending??[]),...(evidence.notDrawn??[])]).size;
+        if(outstanding<least){if(Number.isFinite(least))deadline=Math.min(started+45000,Math.max(deadline,Date.now()+12000));least=outstanding;}
         consecutive=ready?(keys===lastKeys?consecutive+1:1):0;lastKeys=keys;previous=frame.frame;
         if(consecutive>=frames)return {first,last,consecutive,ok:true};
         if(!evidence.healthy&&evidence.reason==='graphics')break;

@@ -334,8 +334,9 @@ export async function prepare({indexFile,indexPin,control=false,siteReviews,veri
   const entry=JSON.parse(data(spec.entry));
   const {canonicalId:id,sourceVersion:version,classes,placement}=entry;
   // Only a reviewed passive Town original is offered to Towns, and only under its exact contract and role.
-  const town=desertTownPassiveOriginals.find(o=>o.canonicalId===id&&o.sourceVersion===version);
-  assert.deepEqual(classes,[town?'town':'village']);
+  const town=desertTownPassiveOriginals.find(o=>o.canonicalId===id&&o.sourceVersion===version); 
+  const residentialTown=entry.role==='residence'&&id.startsWith('r1:house:')&&classes.length===1&&classes[0]==='town';
+  assert.deepEqual(classes,[town||residentialTown?'town':'village']);
   if(town)assert.deepEqual([hash(placement),entry.role],[town.placementContractSha256,'passive-public-access'],'not the reviewed Town original');
   requireNewAlphaBuilding(entry);
   assert(['residence','passive-public-access','bath-attendant','barn-worker','healer'].includes(entry.role),'use the dedicated job verifier');
@@ -396,7 +397,7 @@ export async function prepare({indexFile,indexPin,control=false,siteReviews,veri
     const inspected=occupiedReview ? await inspectReviewedOccupiedPrestigeEvidence({receipt:site,receiptBytes:bytes,receiptPin:row.sha256,artifact,entry,mounted,launch:row.launch,seen,review:occupiedReview}) :
       firstRoadReview ? await inspectReviewedFirstRoadPrestigeEvidence({receipt:site,receiptBytes:bytes,receiptPin:row.sha256,artifact,entry,mounted,launch:row.launch,seen,review:firstRoadReview}) : inspectInstalledPrestigeEvidence(site,artifact,entry,mounted,row.launch,seen,launcher,control);
     const {report:r,launcher:tested}=inspected;
-    if(town&&!control)assert.equal(JSON.parse(artifact(row.launch)).executedLauncherSha256,sha(townRunnerBytes(read(stockRunner))),'a Town run needs the exact Town copy of the stock runner');
+    if((town||residentialTown)&&!control)assert.equal(JSON.parse(artifact(row.launch)).executedLauncherSha256,sha(townRunnerBytes(read(stockRunner))),'a Town run needs the exact Town copy of the stock runner');
     assert.equal(site.scope.runtimeDependenciesSha256,row.seal);
     assert(mixed?selectNativeTurnProof(nativeReport,{canonicalId:id,sourceVersion:version,contract:perTurn(site.scope.turns),turns:site.scope.turns}):site.scope.turns===native.turns,'the native run proved a different turn');
     if(!control&&!occupiedReview&&!firstRoadReview)assert.equal(tested,launcher,'changed launcher');

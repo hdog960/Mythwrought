@@ -16,7 +16,7 @@ const js=JSON.stringify, sha=value=>createHash('sha256').update(value).digest('h
 const fail=(state,detail)=>({ok:false,state,...(detail&&{detail}),grantsAuthority:false});
 
 export async function stageInitialPrestigeHill({world,storage,site,catalog,preview,buildHearthsDoorSuccessor}={}) {
-  if(site?.classification!=='village'||preview?.snowCover)return fail('unsupported-first-additive-hill');
+  if(!['village','town'].includes(site?.classification)||preview?.snowCover)return fail('unsupported-first-additive-hill');
   const read=port=>readVillagePlacementSave(port,world.seed,{includePack3:true}), before=read(storage);
   const reviewed=readInitialHillReview(preview,world,before);
   if(!reviewed)return fail('unreviewed-first-hill');

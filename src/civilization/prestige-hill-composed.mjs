@@ -5,7 +5,7 @@ import {createMobSourceRevision} from '../mobs/source-edit-epoch.mjs';
 import {readVillagePlacementSave} from './placement-save-repair.mjs';
 import {openVillagePlacementStage} from './placement-stage.mjs';
 import {inspectTerrainPreparationCell} from './terrain-preparation-protection.mjs';
-import {settlementCellProtected,readSettlementPlotBearing,discoverProceduralSettlementSite} from './site-discovery.mjs';
+import {settlementCellProtected,readSettlementPlotBearing,discoverProceduralSettlementSite,proceduralSettlementSites} from './site-discovery.mjs';
 import {inspectWalkableSettlementEntrance,verifyPavedVillageConnections} from './village-connection.mjs';
 import {planPrestigeHillBrush} from './prestige-hill-brush.mjs';
 import {reviewedHillFootingStamp,isReviewedHillFooting,readReviewedRaisedHill} from './reviewed-hill-footing.mjs';
@@ -62,7 +62,8 @@ export async function openInitialHillJointRoad({originalWorld,originalStorage,ra
       after=readVillagePlacementSave(raisedStorage,scope.seed,{includePack3:true});
     const proof=readReviewedRaisedHill(footing,{scope,original,pose,before,raised:after});
     const [rx,rz]=site.id.split(':').slice(-2).map(Number);
-    if(!proof||site.classification!=='village'||!same(site,discoverProceduralSettlementSite(originalWorld,rx,rz))||
+    const stockSite=site.classification==='village'?same(site,discoverProceduralSettlementSite(originalWorld,rx,rz)):site.classification==='town'&&[...proceduralSettlementSites(originalWorld,rx,rz)].slice(0,3).some(s=>same(site,s));
+    if(!proof||!stockSite||
        originalWorld.base.edits.size||originalWorld.edits.size||originalWorld.pack2Snapshot().cells.length||
        !['pack2','manual14','pack5','pack3'].every(k=>before[k].every(v=>v===null))||
        before.base[0]!==bytes(originalWorld.save())||after.base[0]!==bytes(raised.save())||

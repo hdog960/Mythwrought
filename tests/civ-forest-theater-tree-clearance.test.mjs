@@ -23,8 +23,12 @@ test('Forest theater uses whole-source trees for a real dry column without clear
   const protectedCell=found.plan.cells.find(c=>c.at.join()!==at.join()).at;
   const refuse=planGeneratedTreeClearance(world,{probes:[at],reservedAt:(...c)=>reserved(...c)||c.join()===protectedCell.join()});
   assert.equal(refuse.ok,false);
-  const ambiguous=planGeneratedTreeClearance(world,{probes:[[1071,19,-1167]],reservedAt:reserved});
-  assert.equal(ambiguous.cells?.length??0,0);
+  // The former ambiguity is an actual unedited, source-owned Titanveil, not a landmark.
+  const fungusProbe=[1071,19,-1167],fungus=planGeneratedTreeClearance(world,{probes:[fungusProbe],reservedAt:reserved});
+  assert.equal(fungus.ok,true);assert.equal(fungus.trees[0].family,'Titanveil');assert.equal(fungus.cells.length,804);
+  assert(fungus.cells.every(({at,material})=>world.get(...at)===material&&world.base.naturalAndLandmarkBlock(...at)===material&&!reserved(...at)));
+  const held=planGeneratedTreeClearance(world,{probes:[fungusProbe],reservedAt:(...c)=>reserved(...c)||c.join()===fungusProbe.join()});
+  assert.equal(held.ok,false);
   assert.equal(world.get(...at),410);
   assert.equal(JSON.stringify(world.save()),before);
   assert.equal(world.edits.size,0);

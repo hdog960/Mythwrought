@@ -22,8 +22,9 @@ export const isEnchantedTreeMaterial = id => enchantedTreeMaterials.has(id);
 export const isForestCanopyClearanceMaterial = (id,world,...at) => isEnchantedTreeMaterial(id) || id===BLOCK.CRYSTAL ||
   id===G.gneiss&&(world?.base??world)?.wildsCanopyCellAt?.(...at)===id;
 const decorativeCanopy=tree=>tree.owner==='wilds-canopy'&&tree.kind==='fungus'&&
-  (tree.familyId===5&&tree.family==='Lumenspire'||tree.familyId===6&&tree.family==='Velvet Umbrella');
+  WILDS_FAMILIES[tree.familyId]?.kind==='fungus'&&WILDS_FAMILIES[tree.familyId]?.name===tree.family;
 const amethystCrown=tree=>tree.owner==='wilds-canopy'&&tree.kind==='tree'&&tree.familyId===3&&tree.family==='Amethyst Crown';
+const ordinaryCanopyTree=tree=>tree.owner==='wilds-canopy'&&tree.kind==='tree'&&WILDS_FAMILIES[tree.familyId]?.kind==='tree'&&WILDS_FAMILIES[tree.familyId]?.name===tree.family;
 const unsupportedCanopy=tree=>tree.owner==='wilds-canopy'&&tree.kind!=='tree'&&!decorativeCanopy(tree);
 const mountainTreeMaterials=new Set([BLOCK.WOOD,G.coldNeedles]);
 const treeMaterial=(id,biome)=>biome==='mountain'?mountainTreeMaterials.has(id):isEnchantedTreeMaterial(id);
@@ -127,7 +128,7 @@ export function planGeneratedTreeClearance(world, { probes, reservedAt, maxTrees
     if (owners.some(unsupportedCanopy) || new Set(owners.map(t=>t.owner)).size !== 1)
       return refuse('ambiguous-tree-provenance', at);
     if([BLOCK.CRYSTAL,G.gneiss].includes(world.get(...at))&&!owners.every(decorativeCanopy)&&
-       !(world.get(...at)===BLOCK.CRYSTAL&&owners.length===1&&amethystCrown(owners[0])))
+       !(world.get(...at)===BLOCK.CRYSTAL&&owners.length===1&&ordinaryCanopyTree(owners[0])&&source.base.generationProfile?.generator==='mythwrought-world-ascension-v120'&&!source.base.authoredTerrain&&source.base.wildsCanopyHasEmptyBackground?.(...at)===true))
       return refuse('not-source-owned-decorative-accent',at);
     if (!owners.some(tree => claims(tree, at).some(row=>row[3]===world.get(...at)))) return refuse('changed-generated-tree', at);
     for (const tree of owners) chosen.set(treeKey(tree), tree);
@@ -184,10 +185,11 @@ export function planGeneratedTreeClearance(world, { probes, reservedAt, maxTrees
     if(amethystClaims.length&&(source.base.generationProfile?.generator!=='mythwrought-world-ascension-v120'||
        source.base.authoredTerrain||source.base.wildsCanopyHasEmptyBackground?.(...at)!==true))
       return refuse('nonempty-amethyst-crown-background',at);
-    const uniqueAmethystCrystal=material===BLOCK.CRYSTAL&&cellClaims.length===1&&amethystClaims.length===1;
+    const uniqueOrdinaryCanopyCrystal=material===BLOCK.CRYSTAL&&cellClaims.length===1&&ordinaryCanopyTree(cellClaims[0].tree)&&
+      source.base.generationProfile?.generator==='mythwrought-world-ascension-v120'&&!source.base.authoredTerrain&&source.base.wildsCanopyHasEmptyBackground?.(...at)===true;
     const sourceMaterial=c=>c.material===material&&c.tree.live(...at)===material&&
       (treeMaterial(material,biome)||[BLOCK.CRYSTAL,G.gneiss].includes(material)&&decorativeCanopy(c.tree)||
-       uniqueAmethystCrystal&&amethystCrown(c.tree));
+       uniqueOrdinaryCanopyCrystal&&ordinaryCanopyTree(c.tree));
     if(source.base.naturalAndLandmarkBlock(...at)!==material||!cellClaims.some(sourceMaterial))return refuse('changed-generated-tree',at);
     const reserved=group?reservedAt.generatedTreeCell(world,at,group):reservedAt(...at);
     if(reserved!==false)return refuse('reserved-generated-tree',at);
@@ -296,8 +298,19 @@ export function createGeneratedTreeBearingReader(world,{reservedAt,biome='enchan
       entry={plan,view:generatedTreeClearanceView(world,plan.cells)};
       for(const row of plan.cells)byCell.set(worldKey(...row.at),entry);
     }
-    const repaired=readSettlementPlotBearing(entry.view,x,z,biome);
-    const row=repaired&&!repaired.water?{ok:true,bearing:repaired,plan:entry.plan,probe}:refuse('tree-dependent-bearing-still-refused',probe);
+    let repaired=readSettlementPlotBearing(entry.view,x,z,biome);
+    const probes=[probe];
+    // Distinct non-overlapping trees can stack in one bearing column. Re-prove the combined actual groups on the unedited world.
+    // The first group remains cached alone so nearby columns do not inherit an unrelated second tree.
+    while(!repaired&&probes.length<maxGeneratedTreeClearanceTrees){
+      let lower;for(let y=WORLD_MAX_Y;y>=0;y--){const id=entry.view.get(x,y,z);if(id===BLOCK.AIR)continue;
+        if(biome==='mountain'?treeMaterial(id,biome):isForestCanopyClearanceMaterial(id,entry.view,x,y,z))lower=[x,y,z];break;}
+      if(!lower||probes.some(at=>worldKey(...at)===worldKey(...lower)))break;
+      probes.push(lower);metrics.nativeProofs++;const plan=planGeneratedTreeClearance(world,{probes,reservedAt,biome});
+      if(!plan.ok){const row={...plan,probe,probes};columns.set(key,row);return row;}
+      entry={plan,view:generatedTreeClearanceView(world,plan.cells)};repaired=readSettlementPlotBearing(entry.view,x,z,biome);
+    }
+    const row=repaired&&!repaired.water?{ok:true,bearing:repaired,plan:entry.plan,probe,probes}:refuse('tree-dependent-bearing-still-refused',probe);
     columns.set(key,row);return row;
   }
   return Object.freeze({read,metrics});

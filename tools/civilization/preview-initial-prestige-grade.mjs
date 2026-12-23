@@ -12,7 +12,7 @@ import { mountSettlementConstruction } from '../../src/civilization/settlement-m
 import { draftVillagePlacementStorage } from '../../src/civilization/placement-save-repair.mjs';
 import { prepareHillsideReceiver } from '../../src/civilization/settlement-hillside.mjs';
 import { readSettlementPlotBearing } from '../../src/civilization/site-discovery.mjs';
-import { prepareCityRoad, prepareVillageRoad } from '../../src/civilization/village-road.mjs';
+import { prepareCityRoad, prepareTownRoad, prepareVillageRoad } from '../../src/civilization/village-road.mjs';
 import { inspectWalkableSettlementEntrance, verifyPavedVillageConnections } from '../../src/civilization/village-connection.mjs';
 import { endpointConflict, pavingProtection } from '../../src/civilization/prestige-road-detour.mjs';
 import { orientPrestigeContract } from './prestige-turn.mjs';
@@ -134,7 +134,7 @@ export function previewInitialHill({world,site,source,contract,catalog,blueprint
   if(!found.ok)return found;
   const {path,head,detour}=found;
   const route=detour?.stockRoute?.route.map(at=>[...at])??path.slice(head-1);
-  const road=detour?.stockRoute?{cells:detour.stockRoute.paving,isCurrent:current}:(site.classification==='city'?prepareCityRoad:prepareVillageRoad)(grade,{site,routes:[route],retainNaturalApproaches:true,
+  const road=detour?.stockRoute?{cells:detour.stockRoute.paving,isCurrent:current}:(site.classification==='city'?prepareCityRoad:site.classification==='town'?prepareTownRoad:prepareVillageRoad)(grade,{site,routes:[route],retainNaturalApproaches:true,
     reserved:(a,c)=>{const b=bearing(a,c);return !b||b.water||blocked(a,b.topY,c);}});
   if(!road?.cells.length||!road.isCurrent())return fail('hill-paving-refused',route);
   // The stock hill route paves only air that this pad itself fills. Every other road stays on original ground.

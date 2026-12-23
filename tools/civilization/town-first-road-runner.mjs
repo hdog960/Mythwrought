@@ -34,7 +34,7 @@ async function launchRecord(out,stock,runner){
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
   const args=process.argv.slice(2),[,,,,out]=args;
-  assert(out&&args.length<=6,'PAIR PAIR_SHA256 ORIGINAL_JSON_OR_GZ MANIFEST_SHA256 NEW_OUTPUT [INTERIOR_STOPS]. Use output - for the read-only preflight.');
+  assert(out&&(args.length<=6||args.length===10&&args[6]==='--pending-turned-house'),'PAIR PAIR_SHA256 ORIGINAL_JSON_OR_GZ MANIFEST_SHA256 NEW_OUTPUT [INTERIOR_STOPS]. Use output - for the read-only preflight.');
   const stock=await readFile(stockRunner),runner='tests/.town-first-road-'+process.pid+'.mjs';
   await writeFile(runner,townRunnerBytes(stock),{flag:'wx'});
   try{
