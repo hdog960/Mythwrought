@@ -356,6 +356,119 @@ export const ordinaryVillageHealerSources = freeze([{
     ],
     "doorway": null
   }
+},{
+  "canonicalId": "r4:healers-house:temperate:small:02",
+  "sourceVersion": "ca378121e0212634a95c4af50d5545a4069f70d27cba9af48b6c1a4dc2a1dcf3",
+  "biome": "temperate",
+  "size": "small",
+  "key": "temperate-small-healers-house-02",
+  "building": "Temperate Village Healer's House",
+  "displayName": "Village Healer",
+  "placementContractSha256": "bc73fb3464b4497d6f9df35eb9b4dc0d52773a758bd9c9cb6d20a0073bb7c6b2",
+  "station": {
+    "waitingRoom": "waiting-0",
+    "treatmentRoom": "treatment-1",
+    "level": 2,
+    "floor": 4,
+    "course": [
+      [
+        11.5,
+        2,
+        4.5
+      ],
+      [
+        11.5,
+        2,
+        5.5
+      ],
+      [
+        11.5,
+        2,
+        6.5
+      ],
+      [
+        10.5,
+        2,
+        6.5
+      ],
+      [
+        10.5,
+        2,
+        7.5
+      ],
+      [
+        9.5,
+        2,
+        7.5
+      ],
+      [
+        9.5,
+        2,
+        8.5
+      ],
+      [
+        9.5,
+        2,
+        9.5
+      ],
+      [
+        9.5,
+        2,
+        10.5
+      ],
+      [
+        8.5,
+        2,
+        10.5
+      ],
+      [
+        7.5,
+        2,
+        10.5
+      ],
+      [
+        6.5,
+        2,
+        10.5
+      ]
+    ],
+    "patient": [
+      7,
+      2,
+      10
+    ],
+    "extents": {
+      "x": 22,
+      "z": 23
+    },
+    "entrance": {
+      "at": [
+        11,
+        2,
+        1
+      ],
+      "facing": "north"
+    },
+    "entry": [
+      [
+        11,
+        1
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        11,
+        3
+      ],
+      [
+        11,
+        4
+      ]
+    ],
+    "doorway": null
+  }
 }]);
 
 export const ordinaryVillageHealerFor = row => ordinaryVillageHealerSources.find(source =>

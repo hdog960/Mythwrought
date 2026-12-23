@@ -1,0 +1,245 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-4:-1",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r4:healers-house:temperate:small:02",
+    "sourceVersion": "ca378121e0212634a95c4af50d5545a4069f70d27cba9af48b6c1a4dc2a1dcf3",
+    "origin": [
+      -2624,
+      10,
+      -390
+    ],
+    "turns": 0
+  },
+  "pairSha256": "4e64b316c151f52f19fb7f8c2da5a9f3006067639fe3e89f6761fcdf70d2f021",
+  "manifestSha256": "04725a32f4e1f3f4857fa7d06bc74035fca07df844e626c3d9ba95e7d70dd114",
+  "candidateOnly": true,
+  "installed": true,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "message": "the pinned build is installed for offline use",
+      "seconds": 5.835
+    },
+    {
+      "message": "the stock placement owner signed the exact healers-house and road; no wound yet",
+      "seconds": 24.79
+    },
+    {
+      "message": "the healer is walking the derived route to the treatment room",
+      "seconds": 25.103
+    },
+    {
+      "message": "a stock goblin wounded the patient on the road",
+      "seconds": 26.214
+    },
+    {
+      "message": "one cell from the healer there is no treatment",
+      "seconds": 32.322
+    },
+    {
+      "message": "the healer treated the patient once",
+      "seconds": 33.528
+    },
+    {
+      "message": "the patient walked back to the road and the healer finished the shift",
+      "seconds": 41.955
+    },
+    {
+      "message": "the normal Settings Save confirmed",
+      "seconds": 42.602
+    },
+    {
+      "message": "a separate offline browser recovered the same healer, workday and treatment",
+      "seconds": 65.36
+    }
+  ],
+  "warm": {
+    "startedMs": 1798014989853,
+    "commute": {
+      "id": "civ:surface-v1:1417612859:-4:-1:temperate-small-healers-house-02:healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-treatment",
+      "restored": false,
+      "actor": {
+        "id": "mob-ng0d2z-1",
+        "position": [
+          -2612.5,
+          12,
+          -385.13200000000006
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "goblinAttempts": [
+      {
+        "position": [
+          -2612.5,
+          7.93017578125,
+          -398.5
+        ],
+        "landed": true
+      }
+    ],
+    "goblin": "mob-ng0d2z-2",
+    "walkedIn": 25,
+    "beside": {
+      "healer": {
+        "id": "civ:surface-v1:1417612859:-4:-1:temperate-small-healers-house-02:healer",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-treatment",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            -2617.383786539984,
+            12,
+            -379.5001029440029
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "treatment": null,
+      "pose": {
+        "x": -2615.4137467716273,
+        "z": -379.47511833793004,
+        "feet": 12.000651617065628,
+        "yaw": -1.804454787190705,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 93,
+      "offered": false
+    },
+    "aid": "Village Healer restored 7 health.",
+    "again": "Your health is already full.",
+    "healer": {
+      "id": "civ:surface-v1:1417612859:-4:-1:temperate-small-healers-house-02:healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-treatment",
+      "restored": false,
+      "actor": {
+        "id": "mob-ng0d2z-1",
+        "position": [
+          -2617.383786539984,
+          12,
+          -379.5001029440029
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "pose": {
+      "x": -2616.4095479495877,
+      "z": -379.49799317072825,
+      "feet": 12.000651617065628,
+      "yaw": -1.5929808981573268,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "health": 100,
+    "walkedOut": 25,
+    "returned": {
+      "id": "civ:surface-v1:1417612859:-4:-1:temperate-small-healers-house-02:healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-waiting",
+      "restored": false,
+      "actor": {
+        "id": "mob-ng0d2z-1",
+        "position": [
+          -2612.500970600071,
+          12,
+          -385.4088373298122
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "journalSha256": "9442e66f38cd8701fa5a0726a399bc80e2882f004290eac405a725312432c941",
+    "workdaySha256": "ab2f50a18c184e7c81c4c59c0d02164b020329da054b2cd0162f7ad1a4a74828",
+    "receipt": {
+      "placementSha256": "ba9fdc6e3843dc8ba474e5565126efc8971959aabb74ed81d0f0b404ffdc31a9",
+      "pavedStageSha256": "e1b2e23a5b8a74198b4cd84898bc04a838c168324ab87163f4a595ec9a3e616a",
+      "plots": [
+        {
+          "canonicalId": "r4:healers-house:temperate:small:02",
+          "sourceVersion": "ca378121e0212634a95c4af50d5545a4069f70d27cba9af48b6c1a4dc2a1dcf3",
+          "origin": [
+            -2624,
+            10,
+            -390
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "closedMs": 1798015032455
+  },
+  "saved": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "startedMs": 1798015032485,
+    "fromServiceWorker": true,
+    "journalSha256": "9442e66f38cd8701fa5a0726a399bc80e2882f004290eac405a725312432c941",
+    "workdaySha256": "ab2f50a18c184e7c81c4c59c0d02164b020329da054b2cd0162f7ad1a4a74828",
+    "receipt": {
+      "placementSha256": "ba9fdc6e3843dc8ba474e5565126efc8971959aabb74ed81d0f0b404ffdc31a9",
+      "pavedStageSha256": "e1b2e23a5b8a74198b4cd84898bc04a838c168324ab87163f4a595ec9a3e616a",
+      "plots": [
+        {
+          "canonicalId": "r4:healers-house:temperate:small:02",
+          "sourceVersion": "ca378121e0212634a95c4af50d5545a4069f70d27cba9af48b6c1a4dc2a1dcf3",
+          "origin": [
+            -2624,
+            10,
+            -390
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "healer": {
+      "id": "civ:surface-v1:1417612859:-4:-1:temperate-small-healers-house-02:healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-treatment",
+      "restored": true,
+      "actor": {
+        "id": "mob-ng0d2z-8",
+        "position": [
+          -2617.3837858919273,
+          12,
+          -379.50010296928014
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "pose": {
+      "x": -2616.5,
+      "z": -379.5,
+      "feet": 12.001601743,
+      "yaw": 3.141592653589793,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "health": 100,
+    "again": "Your health is already full.",
+    "glError": 0,
+    "contextLost": false
+  },
+  "verified": true
+}
