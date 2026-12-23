@@ -48,6 +48,27 @@ function snapshot(build) {
   return {get,assets,version,pins,catalog,ledger};
 }
 
+/** Parse the exact two data exports, never execute historical JS. An authored
+ * residence append may add only that source's new rooms and fixtures. */
+export function checkResidentialReceiverAppend(before,after,id,version) {
+  const parse=bytes=>{
+    const m=/^export const templates = ([\s\S]+?);\r?\n(?:\r?\n)?export const fixtureOverlays = ([\s\S]+?);\r?\n?$/.exec(bytes.toString());
+    need(m,'unknown residential receiver representation');
+    const templates=JSON.parse(m[1]),fixtures=JSON.parse(m[2]);
+    need(Array.isArray(templates)&&fixtures&&typeof fixtures==='object'&&!Array.isArray(fixtures),'invalid residential receiver');
+    return {templates,fixtures};
+  };
+  const a=parse(before),b=parse(after);
+  need(!a.templates.some(x=>x.house===id||x.sourceVersion===version)&&!Object.hasOwn(a.fixtures,id),'residential source already in receiver');
+  const extra=b.templates.slice(a.templates.length);
+  same(b.templates.slice(0,a.templates.length),a.templates,'changed earlier residential templates');
+  need(extra.length>0&&extra.every(x=>x.house===id&&x.sourceVersion===version&&typeof x.room==='string')&&new Set(extra.map(x=>x.room)).size===extra.length,'foreign or duplicate residential templates');
+  const {[id]:fixture,...others}=b.fixtures;
+  same(others,a.fixtures,'changed earlier residential fixtures');
+  need(fixture?.sourceVersion===version&&Array.isArray(fixture.overrides),'missing exact new residential fixture data');
+  return true;
+}
+
 function appendOnly(a,b,subject) {
   function extra(first,last,name) {
     need(last.length===first.length+1&&hash(last.slice(0,-1))===hash(first),'changed earlier '+name);
@@ -73,6 +94,13 @@ function appendOnly(a,b,subject) {
 
   const shell=['index.html','src/app-update.mjs','sw-m5.js','sw-nonblock-stage.js'];
   const data=[area+'catalog-pins.mjs',area+'catalog.json.gz',area+'production-approvals.json.gz',service];
+  const residence=area+'residential-receiving.mjs';
+  if(a.assets['./'+residence]!==b.assets['./'+residence]){
+    need(d.entries[0].role==='residence'&&JSON.parse(bytes).category==='house','non-residence changed residential receiver');
+    checkResidentialReceiverAppend(checked(a.get(residence),a.assets['./'+residence],residence),
+      checked(b.get(residence),b.assets['./'+residence],residence),id,v);
+    data.push(residence);
+  }
   const keys=[...new Set([...Object.keys(a.assets),...Object.keys(b.assets)])].filter(k=>a.assets[k]!==b.assets[k]);
   same(keys.sort(),['./',...[...shell,...data].map(p=>'./'+p)].sort(),'shared runtime change');
   for(const s of [a,b]) for(const k of keys) {
