@@ -217,6 +217,11 @@ export function checkCapturedAppendChain(from,to,subject,scope) {
   need(additions>0,'capture chain contains no append');
   return additions;
 }
+// The legacy aggregate checker is only for an adjacent release. A single append
+// followed or preceded by a developer-only commit must verify the entire chain too.
+export function needsCapturedAppendChain(from,to,delta) {
+  return delta>1 || (delta===1 && git('rev-parse',to.commit+'^1').toString().trim()!==from.commit);
+}
 function capturedReview(input,site,prefab,approvals,current,verifySite) {
   const body=JSON.parse(checked(input.bytes,input.expectedSha256,'owner capture pin'));
   const {from,to,owner,capture}=body;
@@ -225,7 +230,7 @@ function capturedReview(input,site,prefab,approvals,current,verifySite) {
   need(owner?.operator&&owner.session,'owner identity');same(JSON.parse(git('cat-file','blob',to.commit+':'+active)).active,owner,'owner mismatch');
   git('merge-base','--is-ancestor',from.commit,to.commit);
   const a=snapshot(from),b=snapshot(to);
-  const chain=b.ledger.admissions.length>a.ledger.admissions.length+1;
+  const chain=needsCapturedAppendChain(from,to,b.ledger.admissions.length-a.ledger.admissions.length);
   if(chain){
     checkCapturedAppendChain(from,to,prefab.subject,site.scope);
   } else {
