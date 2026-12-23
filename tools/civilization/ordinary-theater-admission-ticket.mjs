@@ -119,9 +119,9 @@ export async function compileOrdinaryTheaterTicket({builder,requests,movementPol
  assert.deepEqual(a.request.source,b.request.source);
  const inspected=await inspectOrdinaryPassiveTheaterSource(builder,a.request);const {handle,turns,audience,props,closedPocket}=inspected;
  assert.deepEqual([b.request.site.biome,b.request.producer],[a.request.site.biome,a.request.producer]);
- const {canonicalId,sourceVersion,placementContractSha256,turnBasisSha256,sourceBlob,biome}=handle;
+ const {canonicalId,sourceVersion,placementContractSha256,turnBasisSha256,sourceBlob,biome,evidenceSha256}=handle;
  return {schema:ordinaryTheaterTicketSchema,
-  subject:{canonicalId,sourceVersion,placementContractSha256,sourceBlob,turnBasisSha256,turnContracts:turns,
+  subject:{canonicalId,sourceVersion,placementContractSha256,...(sourceBlob?{sourceBlob,turnBasisSha256}:{evidenceSha256}),turnContracts:turns,
    classification:'village',biome,role},build:await exactTheaterBuild(),
   obligations:{audience,inactiveFixtures:props,...(closedPocket&&{closedPocket}),...movementObligation(inspected,movementPolicy),receiptAuthority:'ordinary',roadBothWays:true,settingsSave:true,offlineRecovery:true},
   siteSlots:[a.slot,b.slot]};
@@ -137,7 +137,7 @@ export async function verifyOrdinaryTheaterDispatch({builder,ticketBytes,ticketS
  const source=await inspectOrdinaryPassiveTheaterSource(builder,request);
  const h=source.handle;
  assert.deepEqual(ticket.subject,{canonicalId:h.canonicalId,sourceVersion:h.sourceVersion,placementContractSha256:h.placementContractSha256,
-  sourceBlob:h.sourceBlob,turnBasisSha256:h.turnBasisSha256,turnContracts:source.turns,classification:'village',biome:h.biome,role});
+  ...(h.sourceBlob?{sourceBlob:h.sourceBlob,turnBasisSha256:h.turnBasisSha256}:{evidenceSha256:h.evidenceSha256}),turnContracts:source.turns,classification:'village',biome:h.biome,role});
  assert.deepEqual(ticket.obligations,{audience:source.audience,inactiveFixtures:source.props,...(source.closedPocket&&{closedPocket:source.closedPocket}),...movementObligation(source,ticket.obligations.movementPolicy),receiptAuthority:'ordinary',
   roadBothWays:true,settingsSave:true,offlineRecovery:true});
  return {ticket,slot,request,ticketSha256,slotIndex,source};
