@@ -1,0 +1,266 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 167826651,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:167826651:0:-1",
+    "classification": "village",
+    "biome": "mountain",
+    "center": [
+      384,
+      17,
+      -264
+    ],
+    "radius": 16,
+    "minY": 11,
+    "maxY": 17,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      401,
+      402,
+      502,
+      504,
+      505,
+      506
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 64,
+  "terrainCenter": [
+    383,
+    -264
+  ],
+  "villageInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:library:mountain:medium:02",
+      "sourceVersion": "e0414258783d815152bc4cf4bb1b6b839747c82c96a560458f40decc883a1769",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 51,
+      "indexedRefusals": 47,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "surface-rise": 22,
+        "foundation-depth": 25,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          364,
+          18,
+          -285
+        ],
+        "turns": 0,
+        "foundations": 473,
+        "stageSha256": "a4c9f9355b9c17e9be2f22dfaa906dac99c7b7a71ec3e3ac4ac883e0a577a4ba",
+        "mountedEntrances": [
+          {
+            "at": [
+              380,
+              20,
+              -284
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "catalogue",
+              "entranceToRoom": 5,
+              "forward": 5,
+              "reverse": 5
+            },
+            {
+              "kind": "collections",
+              "entranceToRoom": 22,
+              "forward": 22,
+              "reverse": 22
+            },
+            {
+              "kind": "reading-room",
+              "entranceToRoom": 31,
+              "forward": 31,
+              "reverse": 31
+            },
+            {
+              "kind": "archive",
+              "entranceToRoom": 24,
+              "forward": 24,
+              "reverse": 24
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                377,
+                21,
+                -282
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                377,
+                21,
+                -279
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                377,
+                21,
+                -276
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                370,
+                21,
+                -275
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                376,
+                21,
+                -275
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                366,
+                21,
+                -272
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                366,
+                21,
+                -269
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                372,
+                21,
+                -269
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                377,
+                21,
+                -268
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                390,
+                21,
+                -268
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                396,
+                21,
+                -268
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                396,
+                21,
+                -265
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                396,
+                21,
+                -262
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                387,
+                21,
+                -260
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                393,
+                21,
+                -260
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                377,
+                21,
+                -258
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                381,
+                21,
+                -257
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                377,
+                20,
+                -271
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                387,
+                20,
+                -265
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "pavedStageSha256": "49139fd8ab7ca3e6dbbe52e0cdbdf123bab2f590dfc109286e66ee50a8a3945f"
+      }
+    }
+  ],
+  "worldMilliseconds": 13154,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 27686
+}
