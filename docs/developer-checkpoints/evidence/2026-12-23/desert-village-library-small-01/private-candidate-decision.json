@@ -1,0 +1,46 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 307,
+  "status": "pending-canonical-review",
+  "candidateVersions": 2,
+  "entries": [
+    {
+      "canonicalId": "r4:library:desert:small:01",
+      "sourceVersion": "a538999d0f05ddf4c0accdd8de7c978d1b3cce69b5d55d51da958733a81a53ee",
+      "biome": "desert",
+      "source": {
+        "path": "src/building-pool/roadmap-4b/m2-healing-library.mjs",
+        "blob": "fe3bd70477c9dc87ba02c5b2b3430cc69112fee1"
+      },
+      "role": "librarian",
+      "classes": [
+        "village"
+      ],
+      "turns": 0,
+      "native": "sha256:24625cfb6328a30bb94cb6327823e22f5165af1f60b3bb5fcaf38ff797083e0a#r4:library:desert:small:01",
+      "functional": "sha256:24625cfb6328a30bb94cb6327823e22f5165af1f60b3bb5fcaf38ff797083e0a#pending-installed-run",
+      "originalVisual": "sha256:48d953bb63190ecedf09efe56ca8116cca19647ffed0e084c1505b440c125a9c#pending-installed-run",
+      "placementContractSha256": "fbe3fb6d29fb9eec7e3f15ef0c0e7449af8570b97c545c775e0624a7ee6cba71"
+    },
+    {
+      "canonicalId": "r4:library:desert:small:02",
+      "sourceVersion": "6b61032230324b1587f77c7a3178ef54400e9fb97cfd3359a368211a86fc9c4b",
+      "biome": "desert",
+      "source": {
+        "path": "src/building-pool/roadmap-4b/m2-variant02.mjs",
+        "blob": "d9edd7205fc439eeb96260d8b9f85b1574b9b36e"
+      },
+      "role": "librarian",
+      "classes": [
+        "village"
+      ],
+      "turns": 0,
+      "native": "sha256:c06240bd91ccfd96b59ed50b9661ac229f3fa76cf02fb955867dddcd43aefa90#r4:library:desert:small:02",
+      "functional": "sha256:c06240bd91ccfd96b59ed50b9661ac229f3fa76cf02fb955867dddcd43aefa90#pending-installed-run",
+      "originalVisual": "sha256:e9beeaa6f7aef608cffdafab4a28152e2afe906923d0237949da01c55a170946#pending-installed-run",
+      "placementContractSha256": "6b05d45b28a9acd4db6840b02191ca37a13f8c4717eb89a5ed05130f4376fedf"
+    }
+  ]
+}

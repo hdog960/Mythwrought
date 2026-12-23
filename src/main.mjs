@@ -9212,6 +9212,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             gardenCourtHealth?'garden-court':avalancheHealth?'preview-fixture':null}):null;
       },
       rimecroftFeedStatus(){return rimecroftPreview?{bound:!!rimecroftFeedBinding,result:rimecroftFeedResult,recovery:rimecroftFeedRecovery}:null;},
+      ordinaryRegisteredLibraryVisit(site){const visit=ordinaryStock.find(owner=>owner.site===site)?.observe?.()??null;return visit?.service==='library-visit'?visit:null;},
       ordinaryVillageWorkday(occupation,site){
         const owners=site===undefined?ordinaryStock:ordinaryStock.filter(owner=>owner.site===site);
         const citizen=owners.flatMap(owner=>owner.citizens).find(owner=>owner.id.endsWith(':'+occupation));

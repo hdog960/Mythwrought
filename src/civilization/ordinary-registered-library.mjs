@@ -1,0 +1,318 @@
+// Exact registered original libraries; route and authoring are source-bound. No catalog admission or placement authority.
+import {BLOCK,collides} from '../voxel.mjs';
+import {WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR as generator} from '../environment-ground.mjs';
+import {inspectVillageWorkplaces,openVillageWorkplaces} from './desert-village-workplaces.mjs';
+import {settlementClassForSite} from './settlement-identity.mjs';
+import {settlementRegionContains} from './site-discovery.mjs';
+import {readVillageCohortPlacements,villagePlacementReceiptReference,villagePlacementReceiptRoute} from './placement-stage.mjs';
+import {VILLAGE_ROAD_PAVING_ID} from './village-road.mjs';
+import {fitAuthoredWorkerDoorway} from './worker-doorway-course.mjs';
+import {tradePlacementTransform} from './trade-materializer.mjs';
+import {createM7MobCollisionReader} from '../mobs/ecosystem-world-geometry.mjs';
+import {createWorldQuery} from '../mobs/world-query.mjs';
+import {ELDERWOOD_WORKERS} from '../world-ascension/aetherwilds-workplace-actors.mjs';
+import {runtimeSectionForY} from '../world-height.mjs';
+import {waterImmersion} from '../physics.mjs';
+const freeze=value=>{if(value&&typeof value==='object'&&!Object.isFrozen(value)){Object.values(value).forEach(freeze);Object.freeze(value)}return value};
+const sha=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value)))),v=>v.toString(16).padStart(2,'0')).join('');
+export const registeredLibrarySources=freeze([{
+  "canonicalId": "r4:library:desert:small:01",
+  "sourceVersion": "a538999d0f05ddf4c0accdd8de7c978d1b3cce69b5d55d51da958733a81a53ee",
+  "biome": "desert",
+  "size": "small",
+  "settlement": "village",
+  "key": "r4-library-desert-small-01",
+  "building": "Desert Village Library 01",
+  "displayName": "Village Librarian",
+  "placementContractSha256": "fbe3fb6d29fb9eec7e3f15ef0c0e7449af8570b97c545c775e0624a7ee6cba71",
+  "station": {
+    "extents": {
+      "x": 19,
+      "z": 21
+    },
+    "course": [
+      [
+        9.5,
+        2,
+        5.5
+      ],
+      [
+        9.5,
+        2,
+        6.5
+      ],
+      [
+        10.5,
+        2,
+        6.5
+      ],
+      [
+        11.5,
+        2,
+        6.5
+      ],
+      [
+        12.5,
+        2,
+        6.5
+      ],
+      [
+        13.5,
+        2,
+        6.5
+      ],
+      [
+        14.5,
+        2,
+        6.5
+      ],
+      [
+        15.5,
+        2,
+        6.5
+      ]
+    ],
+    "publicCell": [
+      15,
+      2,
+      6
+    ],
+    "entrance": {
+      "at": [
+        9,
+        2,
+        1
+      ],
+      "facing": "north"
+    },
+    "entry": [
+      [
+        9,
+        2,
+        1
+      ],
+      [
+        9,
+        2,
+        2
+      ],
+      [
+        9,
+        2,
+        3
+      ],
+      [
+        9,
+        2,
+        4
+      ],
+      [
+        9,
+        2,
+        5
+      ]
+    ],
+    "doorway": {
+      "kind": "door",
+      "at": [
+        11,
+        2,
+        6
+      ],
+      "facing": "east",
+      "plannedClosure": "pack2:020"
+    },
+    "floorAsset": "live:wood"
+  }
+},{
+  "canonicalId": "r4:library:desert:small:02",
+  "sourceVersion": "6b61032230324b1587f77c7a3178ef54400e9fb97cfd3359a368211a86fc9c4b",
+  "biome": "desert",
+  "size": "small",
+  "settlement": "village",
+  "key": "r4-library-desert-small-02",
+  "building": "Desert Village Library 02",
+  "displayName": "Village Librarian",
+  "placementContractSha256": "6b05d45b28a9acd4db6840b02191ca37a13f8c4717eb89a5ed05130f4376fedf",
+  "station": {
+    "extents": {
+      "x": 27,
+      "z": 27
+    },
+    "course": [
+      [
+        11.5,
+        2,
+        5.5
+      ],
+      [
+        11.5,
+        2,
+        6.5
+      ],
+      [
+        11.5,
+        2,
+        7.5
+      ],
+      [
+        11.5,
+        2,
+        8.5
+      ],
+      [
+        11.5,
+        2,
+        9.5
+      ],
+      [
+        12.5,
+        2,
+        9.5
+      ],
+      [
+        13.5,
+        2,
+        9.5
+      ],
+      [
+        13.5,
+        2,
+        10.5
+      ],
+      [
+        13.5,
+        2,
+        11.5
+      ],
+      [
+        13.5,
+        2,
+        12.5
+      ],
+      [
+        13.5,
+        2,
+        13.5
+      ],
+      [
+        13.5,
+        2,
+        14.5
+      ],
+      [
+        13.5,
+        2,
+        15.5
+      ],
+      [
+        13.5,
+        2,
+        16.5
+      ],
+      [
+        13.5,
+        2,
+        17.5
+      ],
+      [
+        13.5,
+        2,
+        18.5
+      ],
+      [
+        14.5,
+        2,
+        18.5
+      ],
+      [
+        15.5,
+        2,
+        18.5
+      ],
+      [
+        16.5,
+        2,
+        18.5
+      ],
+      [
+        17.5,
+        2,
+        18.5
+      ],
+      [
+        18.5,
+        2,
+        18.5
+      ],
+      [
+        19.5,
+        2,
+        18.5
+      ]
+    ],
+    "publicCell": [
+      19,
+      2,
+      18
+    ],
+    "entrance": {
+      "at": [
+        11,
+        2,
+        1
+      ],
+      "facing": "north"
+    },
+    "entry": [
+      [
+        11,
+        2,
+        1
+      ],
+      [
+        11,
+        2,
+        2
+      ],
+      [
+        11,
+        2,
+        3
+      ],
+      [
+        11,
+        2,
+        4
+      ],
+      [
+        11,
+        2,
+        5
+      ]
+    ],
+    "doorway": {
+      "kind": "door",
+      "at": [
+        13,
+        2,
+        10
+      ],
+      "facing": "north",
+      "plannedClosure": "pack2:020"
+    },
+    "floorAsset": "live:wood"
+  }
+}]);
+export const registeredLibraryFor=plot=>registeredLibrarySources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot?.sourceVersion)??null;
+export const includesRegisteredLibrary=plots=>plots?.some(p=>p.turns===0&&registeredLibraryFor(p))===true;
+const appearance='aw:root-archivist',occupation='librarian',intents=freeze({travel:['walk-to-reading-room','walk-to-catalogue'],rest:['tend-reading-room','tend-catalogue']});
+export function registeredLibraryWorkday(source){const {canonicalId,sourceVersion,key,building,displayName,station}=source;const d=station.doorway;return freeze({canonicalId,sourceVersion,key,building,displayName,occupation,appearance,extents:station.extents,turns:0,routeOffset:station.course,publicCell:station.publicCell,publicShift:0,floor:BLOCK.WOOD,publicService:'library-visit',registryGeneration:'civ-'+source.biome+'-'+source.settlement+'-'+key,fixtures:d?[2,3].map(y=>({at:[d.at[0],y,d.at[2]],numericId:67,orientation:['north','east','south','west'].indexOf(d.facing),pack2:true,open:true})):[],intents});}
+function stage(scope,pin,receipt,kind){if(!/^[a-f0-9]{64}$/.test(pin??''))return false;const ref=villagePlacementReceiptReference(scope,pin,kind),{source,claim}=villagePlacementReceiptRoute(ref);return receipt?.request?.source===source&&receipt.request.evidence===ref&&receipt.claim===claim&&Number.isSafeInteger(receipt.revision)&&receipt.revision>0&&(kind!=='road'||receipt.outcome===ref);}
+export async function readRegisteredLibraryCustody({world,receipts,roads,catalog,isCurrent}={}){const {scope,placement,paving,placementSha256,pavedStageSha256}=receipts??{};if(isCurrent?.()!==true||scope?.generator!==generator||world?.seed!==scope.seed||world.base?.generationProfile?.generator!==generator||!stage(scope,placementSha256,placement,'placement')||!stage(scope,pavedStageSha256,paving,'road')||paving.revision!==placement.revision+1)return [];
+const [seed,rx,rz]=scope.site.split(':').slice(2).map(Number),classification=settlementClassForSite(scope.site),plots=readVillageCohortPlacements(placement.request.evidence,placement.outcome);if(seed!==scope.seed||!plots||!['village','town'].includes(classification)||!roads?.some(k=>{const at=typeof k==='string'&&/^-?\d+,-?\d+,-?\d+$/.test(k)?k.split(',').map(Number):null;return at&&settlementRegionContains(rx,rz,at[0],at[2])&&world.get(...at)===VILLAGE_ROAD_PAVING_ID&&world.getPack2State?.(...at)?.id===VILLAGE_ROAD_PAVING_ID}))return [];
+const results=[];for(const plot of plots){const source=registeredLibraryFor(plot),entry=source&&catalog?.get?.(source.canonicalId);if(!source||plot.turns!==0||source.settlement!==classification||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||plots.some(p=>p.canonicalId.split(':')[2]!==source.biome)||entry?.category!=='library'||entry.canonicalId!==source.canonicalId||entry.sourceVersion!==source.sourceVersion||entry.biome!==source.biome||entry.size!==source.size||!entry.settlements?.includes(classification)||await sha(entry.placement)!==source.placementContractSha256||!isCurrent())continue;results.push({plot,source})}return results;
+}
+export function inspectRegisteredLibraryRoute(world,plot){const source=plot?.turns===0&&registeredLibraryFor(plot),worker=ELDERWOOD_WORKERS.find(x=>x.id===appearance)?.species;if(!source||!worker)return null;let workday=registeredLibraryWorkday(source);const {course,doorway}=source.station;if(doorway){const at=tradePlacementTransform(workday,plot),q=createWorldQuery(createM7MobCollisionReader(world),{resident:()=>true,sectionAt:runtimeSectionForY,observe:([x,feet,z])=>({hazard:waterImmersion(world,{x,feet,z})>0})});const points=fitAuthoredWorkerDoorway(world,{local:course,doorway,turns:plot.turns,at,playerAt:p=>at(p,0),check:([x,feet,z])=>q.grounded([x,feet,z],worker.body)&&!collides(world,x,feet,z)&&collides(world,x,feet-.002,z)&&waterImmersion(world,{x,feet,z})===0});if(!points)return null;workday=freeze({...workday,routeOffset:points.map(p=>p.map((v,i)=>v-plot.origin[i]))});}return inspectVillageWorkplaces(world,[plot],[workday]).length===1?workday:null;}
+export async function openRegisteredLibraries(ports,receipts,{roads,catalog}={}){const world=ports.getWorld(),isCurrent=()=>ports.isCurrent()&&ports.getWorld()===world,rows=await readRegisteredLibraryCustody({world,receipts,roads,catalog,isCurrent});const result=[];for(const {plot,source} of rows){const contract=inspectRegisteredLibraryRoute(world,plot);if(!contract||!isCurrent())continue;const [owner]=await openVillageWorkplaces({...ports,isCurrent},receipts,{biome:source.biome,contracts:[contract]});if(owner&&isCurrent())result.push(Object.freeze({citizen:owner.citizen,observe:()=>isCurrent()&&ports.canTrade?.()===true&&['active','idle'].includes(ports.readCitizen(owner.citizen.id)?.actor?.state)?owner.observe():null}));}return result;}
+

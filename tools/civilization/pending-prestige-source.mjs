@@ -269,6 +269,22 @@ export async function openPendingPrestigeSources(builder,production) {
         cells:overlay.staticPlacements.length,state:'source-bound-only',basis:'frozen-original-institution',
         requires:['prefab-receipt','two-installed-'+(villageHealer.settlement??'village')+'-healer-jobs','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
     }
+    const {registeredLibraryFor}=await import('../../src/civilization/ordinary-registered-library.mjs');
+    const registeredLibrary=registeredLibraryFor({canonicalId,sourceVersion});
+    if(!fixture && registeredLibrary) {
+      check(sourceVersion===registeredLibrary.sourceVersion &&
+        category==='library'&&biome===registeredLibrary.biome&&size===registeredLibrary.size&&eligibleClasses.includes(registeredLibrary.settlement??'village'),'unsupported-registered-library-source');
+      const {prepareOriginalInstitution}=await import('./original-institution-placement.mjs');
+      const {contract,overlay}=prepareOriginalInstitution(blueprint,sourceVersion,createPlacementContract);
+      const placement=createPlacementContract({...contract,orientations:[0]});
+      check(hash(placement)===registeredLibrary.placementContractSha256&&
+        contract.entrances.length===1&&overlay.staticPlacements.length===original.placements,'incompatible-registered-library-contract');
+      return {placement,readTransfer,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,
+        sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256:hash(placement),
+        dimensions:placement.dimensions,contacts:placement.foundations.length,turns:0,
+        cells:overlay.staticPlacements.length,state:'source-bound-only',basis:'frozen-original-institution',
+        requires:['prefab-receipt','two-installed-'+(registeredLibrary.settlement??'village')+'-librarian-jobs','owner-review']},retainedRefusal:'requires-institution-placement-receiver'};
+    }
     // The exact frozen Garden-Court Town infirmary source; no authority or job admission is implied.
     if(!fixture && canonicalId==='r4:healers-house:temperate:medium:01') {
       check(sourceVersion==='95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e' &&

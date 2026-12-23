@@ -162,9 +162,25 @@ export async function openForestSettlementServices(ports, receipts, plots, class
 /** Attach an actual generated settlement to the existing actor and trade owners. */
 export async function openOrdinarySettlement(ports, scope, options = {}) {
   const settlement = await openOrdinarySettlementRoles(ports, scope, options);
-  return ['village','town'].includes(settlementClassForSite(scope?.site)) ? attachOrdinaryVillageHealer(ports, scope, options, settlement) : settlement;
+  if (!['village','town'].includes(settlementClassForSite(scope?.site))) return settlement;
+  const withHealer=await attachOrdinaryVillageHealer(ports,scope,options,settlement);
+  return attachRegisteredLibraries(ports,scope,options,withHealer);
 }
 
+async function attachRegisteredLibraries(ports,scope,{catalog,readCatalog,roads},settlement){
+  const world=ports.getWorld(),isCurrent=()=>ports.isCurrent()&&ports.getWorld()===world;
+  if(world?.seed!==scope.seed||!isCurrent())return settlement;
+  const {receipt:placement,paving,placementSha256,pavedStageSha256}=await inspectCombinedVillagePlacement({indexedDB:ports.indexedDB,identity:scope,isCurrent,includePaving:true});
+  const plots=paving&&isCurrent()?readVillageCohortPlacements(placement.request.evidence,placement.outcome):null;
+  const module=plots&&await import('./ordinary-registered-library.mjs');
+  if(!module?.includesRegisteredLibrary(plots))return settlement;
+  const libraries=await module.openRegisteredLibraries({...ports,isCurrent},{scope,placement,paving,placementSha256,pavedStageSha256},{roads,catalog:catalog??await Promise.resolve().then(readCatalog).catch(()=>null)}).catch(()=>[]);
+  if(!libraries.length||!isCurrent())return settlement;
+  const observe=()=>libraries.reduce((visit,role)=>visit??role.observe(),null),citizens=libraries.map(x=>x.citizen);
+  if(!settlement)return Object.freeze({site:scope.site,citizens,isCurrent,observe,isTradeAvailable:()=>false});
+  const descriptors=Object.getOwnPropertyDescriptors(settlement),previous=settlement.observe;
+  return Object.freeze(Object.defineProperties({}, {...descriptors,citizens:{enumerable:true,value:Object.freeze([...settlement.citizens??[],...citizens])},observe:{enumerable:true,value:()=>previous?.()??observe()}}));
+}
 // An exact registered healers-house adds its healer and ward to whatever the Village already opened.
 // It never replaces a stock clinic, and a healer that cannot open never costs the Village its other roles.
 async function attachOrdinaryVillageHealer(ports, scope, { catalog, readCatalog, roads }, settlement) {
