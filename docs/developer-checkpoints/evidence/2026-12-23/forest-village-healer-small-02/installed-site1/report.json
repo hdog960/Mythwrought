@@ -1,0 +1,245 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1417612859:1:-2",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r4:healers-house:enchanted-forest:small:02",
+    "sourceVersion": "3dee72f13f8af4f7a96e80d9ef2f4bca3a3416f493196df0ade7a9cc911ca187",
+    "origin": [
+      1072,
+      8,
+      -1215
+    ],
+    "turns": 0
+  },
+  "pairSha256": "1572ba5be14b5713b4241f5b7f0a3a5086395bef2ef84ea4e58211b897da7533",
+  "manifestSha256": "00f7f31d523201d3649c5206a6816dd412fd64d1a468bca0786bfc3eec152b9a",
+  "candidateOnly": true,
+  "installed": true,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "message": "the pinned build is installed for offline use",
+      "seconds": 4.909
+    },
+    {
+      "message": "the stock placement owner signed the exact healers-house and road; no wound yet",
+      "seconds": 27.79
+    },
+    {
+      "message": "the healer is walking the derived route to the treatment room",
+      "seconds": 28.394
+    },
+    {
+      "message": "a stock goblin wounded the patient on the road",
+      "seconds": 30.234
+    },
+    {
+      "message": "one cell from the healer there is no treatment",
+      "seconds": 36.431
+    },
+    {
+      "message": "the healer treated the patient once",
+      "seconds": 37.668
+    },
+    {
+      "message": "the patient walked back to the road and the healer finished the shift",
+      "seconds": 46.204
+    },
+    {
+      "message": "the normal Settings Save confirmed",
+      "seconds": 47.371
+    },
+    {
+      "message": "a separate offline browser recovered the same healer, workday and treatment",
+      "seconds": 69.643
+    }
+  ],
+  "warm": {
+    "startedMs": 1798029927274,
+    "commute": {
+      "id": "civ:surface-v1:1417612859:1:-2:enchanted-forest-small-healers-house-02:healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-treatment",
+      "restored": false,
+      "actor": {
+        "id": "mob-ng0d2z-2",
+        "position": [
+          1083.5,
+          10,
+          -1209.3773333333334
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "goblinAttempts": [
+      {
+        "position": [
+          1080.5,
+          8.93017578125,
+          -1218.5
+        ],
+        "landed": true
+      }
+    ],
+    "goblin": "mob-ng0d2z-3",
+    "walkedIn": 23,
+    "beside": {
+      "healer": {
+        "id": "civ:surface-v1:1417612859:1:-2:enchanted-forest-small-healers-house-02:healer",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-treatment",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-2",
+          "position": [
+            1079.5954669237824,
+            10,
+            -1203.5000095940647
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "treatment": null,
+      "pose": {
+        "x": 1081.5907003981379,
+        "z": -1203.5060837634314,
+        "feet": 10.000770912623192,
+        "yaw": -1.5187669698218114,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 93,
+      "offered": false
+    },
+    "aid": "Village Healer restored 7 health.",
+    "again": "Your health is already full.",
+    "healer": {
+      "id": "civ:surface-v1:1417612859:1:-2:enchanted-forest-small-healers-house-02:healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-treatment",
+      "restored": false,
+      "actor": {
+        "id": "mob-ng0d2z-2",
+        "position": [
+          1079.5954669237824,
+          10,
+          -1203.5000095940647
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "pose": {
+      "x": 1080.5943884387675,
+      "z": -1203.500513257501,
+      "feet": 10.000770912623192,
+      "yaw": -1.5653584113216585,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "health": 100,
+    "walkedOut": 23,
+    "returned": {
+      "id": "civ:surface-v1:1417612859:1:-2:enchanted-forest-small-healers-house-02:healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-waiting",
+      "restored": false,
+      "actor": {
+        "id": "mob-ng0d2z-2",
+        "position": [
+          1083.5000723973926,
+          10,
+          -1209.3850959730696
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "journalSha256": "e8e1ae6865e3e3048d9a3ba8176d004a6128f36e0274fa7199e2b0dc37cbd21d",
+    "workdaySha256": "e6f047d3b1705fb657619ee4ee3e6927e2adc254f743f2ede9ac0e9569ff5caf",
+    "receipt": {
+      "placementSha256": "2737982fbd484fcae31cdeca792042edcc1775081572f15809068903f2b2c96a",
+      "pavedStageSha256": "1a7cba66257f974bd07eeca93f8c240ad4647f3aa659e5d5353116e690320c50",
+      "plots": [
+        {
+          "canonicalId": "r4:healers-house:enchanted-forest:small:02",
+          "sourceVersion": "3dee72f13f8af4f7a96e80d9ef2f4bca3a3416f493196df0ade7a9cc911ca187",
+          "origin": [
+            1072,
+            8,
+            -1215
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "closedMs": 1798029974645
+  },
+  "saved": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "startedMs": 1798029974673,
+    "fromServiceWorker": true,
+    "journalSha256": "e8e1ae6865e3e3048d9a3ba8176d004a6128f36e0274fa7199e2b0dc37cbd21d",
+    "workdaySha256": "e6f047d3b1705fb657619ee4ee3e6927e2adc254f743f2ede9ac0e9569ff5caf",
+    "receipt": {
+      "placementSha256": "2737982fbd484fcae31cdeca792042edcc1775081572f15809068903f2b2c96a",
+      "pavedStageSha256": "1a7cba66257f974bd07eeca93f8c240ad4647f3aa659e5d5353116e690320c50",
+      "plots": [
+        {
+          "canonicalId": "r4:healers-house:enchanted-forest:small:02",
+          "sourceVersion": "3dee72f13f8af4f7a96e80d9ef2f4bca3a3416f493196df0ade7a9cc911ca187",
+          "origin": [
+            1072,
+            8,
+            -1215
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "healer": {
+      "id": "civ:surface-v1:1417612859:1:-2:enchanted-forest-small-healers-house-02:healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-treatment",
+      "restored": true,
+      "actor": {
+        "id": "mob-ng0d2z-8",
+        "position": [
+          1079.5954724010583,
+          10,
+          -1203.5000096228555
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "pose": {
+      "x": 1080.5,
+      "z": -1203.5,
+      "feet": 10.001535642,
+      "yaw": 3.141592653589793,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "health": 100,
+    "again": "Your health is already full.",
+    "glError": 0,
+    "contextLost": false
+  },
+  "verified": true
+}

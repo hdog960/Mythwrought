@@ -33,6 +33,126 @@ const freeze = value => Array.isArray(value) ? Object.freeze(value.map(freeze)) 
  * placement contract for the row; it stays null until the owner pins it, and every reader refuses null.
  */
 export const ordinaryVillageHealerSources = freeze([{
+  "canonicalId": "r4:healers-house:enchanted-forest:small:02",
+  "sourceVersion": "3dee72f13f8af4f7a96e80d9ef2f4bca3a3416f493196df0ade7a9cc911ca187",
+  "biome": "enchanted-forest",
+  "size": "small",
+  "key": "enchanted-forest-small-healers-house-02",
+  "building": "Enchanted Forest Village Healer's House",
+  "displayName": "Village Healer",
+  "placementContractSha256": "f5c9c57b4fcb3c85304e31c92b0a77521255cd8b7fc3840f65ca96d3e00de8fa",
+  "station": {
+    "waitingRoom": "waiting-0",
+    "treatmentRoom": "treatment-1",
+    "level": 2,
+    "floor": 4,
+    "course": [
+      [
+        11.5,
+        2,
+        5.5
+      ],
+      [
+        11.5,
+        2,
+        6.5
+      ],
+      [
+        11.5,
+        2,
+        7.5
+      ],
+      [
+        11.5,
+        2,
+        8.5
+      ],
+      [
+        11.5,
+        2,
+        9.5
+      ],
+      [
+        11.5,
+        2,
+        10.5
+      ],
+      [
+        11.5,
+        2,
+        11.5
+      ],
+      [
+        10.5,
+        2,
+        11.5
+      ],
+      [
+        9.5,
+        2,
+        11.5
+      ],
+      [
+        8.5,
+        2,
+        11.5
+      ],
+      [
+        7.5,
+        2,
+        11.5
+      ]
+    ],
+    "patient": [
+      8,
+      2,
+      11
+    ],
+    "extents": {
+      "x": 24,
+      "z": 24
+    },
+    "entrance": {
+      "at": [
+        11,
+        2,
+        1
+      ],
+      "facing": "north"
+    },
+    "entry": [
+      [
+        11,
+        1
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        11,
+        3
+      ],
+      [
+        11,
+        4
+      ],
+      [
+        11,
+        5
+      ]
+    ],
+    "doorway": {
+      "at": [
+        11,
+        2,
+        9
+      ],
+      "facing": "north",
+      "plannedClosure": "pack2:020"
+    }
+  }
+},{
   canonicalId: 'r4:healers-house:temperate:small:01',
   sourceVersion: '6772f4f2c0dfe51362bff7f3b805534cdc89488e838d57b411ebbfb780b471db',
   biome: 'temperate', size: 'small', key: 'temperate-small-healers-house-01',
@@ -2238,3 +2358,4 @@ export async function openOrdinaryVillageHealer(ports, receipts, { roads, catalo
   return Object.freeze({ citizen, observe, readTreatment, createTreatment, healthSite: receipts.scope.site, label: contract.displayName,
     ward: villageHealerWard(source.biome, healerSettlementFor(source)), canonicalId: source.canonicalId });
 }
+
