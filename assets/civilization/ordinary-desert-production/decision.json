@@ -2,33 +2,44 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 280,
+  "priorProductionVersions": 281,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r1:house:enchanted-forest:medium:014",
-      "sourceVersion": "020581a380dcee4494138db912448a84d9ab751eabd571113de0d4ded3997303",
-      "role": "residence",
-      "biome": "enchanted-forest",
+      "canonicalId": "r1:greenhouse:temperate:large:001",
+      "sourceVersion": "b2b77d45d6434021ae5dd9e4cdd9c2dd9ef0fa6042c44257e2aa731c566064cc",
+      "role": "passive-public-access",
+      "biome": "temperate",
       "classes": [
-        "village"
+        "town"
       ],
       "prefabDependenciesSha256": "714124d40e90d7830c803c3e46a157583942e1ea29b13198c533657dfb707b6b",
       "source": {
-        "path": "src/building-pool/builder-b-hearths/session13-houses.mjs",
-        "blob": "71b4ed539a5eb1633bb4773b8b35149df4afdedc"
+        "path": "src/building-pool/roadmap-1b/m2-grove-harbor.mjs",
+        "blob": "574619bf7c3f9aa89eb2d8922359db6b6f30455d"
       },
-      "native": "sha256:8296fe7f9203446d1637c7180df962f783acf4ab63f0fba191530a7b4282af8e#r1:house:enchanted-forest:medium:014",
-      "originalVisual": "sha256:8296fe7f9203446d1637c7180df962f783acf4ab63f0fba191530a7b4282af8e#r1:house:enchanted-forest:medium:014",
-      "functional": "sha256:d07226849a722f2202ddef6a9b2c26000d2b794b05685261b8f8afc682feaa4a#r1:house:enchanted-forest:medium:014",
-      "placementReceipt": "sha256:a97f200c08e37a41743b0f834102f3c18d4941013f8bac75b7536e625463967f#r1:house:enchanted-forest:medium:014",
-      "prefabQualificationReceiptSha256": "f1125696c6a7b421a76a4d14cabcab2e936664214f2d2b3a5b6c2eb5588ae976",
+      "native": "sha256:36ee25e7812a1225fad817450b99193924a5d5896387fdba3e04add47d593c29#r1:greenhouse:temperate:large:001",
+      "originalVisual": "sha256:36ee25e7812a1225fad817450b99193924a5d5896387fdba3e04add47d593c29#r1:greenhouse:temperate:large:001",
+      "functional": "sha256:3812f67e6e60a598156fdf3592bc39893e35fa0dac5945c88ed333b6ac07a0e0#r1:greenhouse:temperate:large:001",
+      "placementReceipt": "sha256:867f48852891aad24b76ae17f904ae4591be6e700c31f21345ccf0ec88b8bc6c#r1:greenhouse:temperate:large:001",
+      "prefabQualificationReceiptSha256": "2c70f7c7335106874282a0bec0b650f1717cc91fd4c08d8b2b5053c84688072e",
       "siteQualificationReceiptsSha256": [
-        "a97f200c08e37a41743b0f834102f3c18d4941013f8bac75b7536e625463967f",
-        "c15765a9374b32855cac5ad06684b090f2a54688c2e62826c0019bf1c531bace"
+        "867f48852891aad24b76ae17f904ae4591be6e700c31f21345ccf0ec88b8bc6c",
+        "fc399b318a38a2afd5fb852512107eb731e3f3b7549bf854bc20f04db9b29e4e"
       ],
-      "residentCapacity": 2,
-      "placementContractSha256": "a48c2ea266e3fbc43bf28ff9445d11fa08905969c81cb5f20ad84f6fca4317b0"
+      "placementContractSha256": "1e2d81e31995bc73c4c3b296a21336b9fcf622b0817168d4fbeb1150c200931e",
+      "productionReceivingParity": {
+        "canonicalId": "r1:greenhouse:temperate:large:001",
+        "sourceVersion": "b2b77d45d6434021ae5dd9e4cdd9c2dd9ef0fa6042c44257e2aa731c566064cc",
+        "classes": [
+          "town"
+        ],
+        "turns": [
+          0
+        ],
+        "doorSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "overlaySha256": "1da153ab793c6815e9b218b4292eb6b23c8b5a924c93c38dc7ae5d60a7cf29d5"
+      }
     }
   ]
 }
