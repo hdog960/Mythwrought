@@ -33,6 +33,7 @@ const approvedVillageCivicClerkRows=new WeakSet();
 const approvedResidenceRows=new WeakMap();
 const rootlanternId='r1:stable:enchanted-forest:medium:002';
 const verifiedStableRows=new WeakMap();
+const brambleclaspId='r1:stable:enchanted-forest:medium:005',approvedBrambleclaspRows=new WeakSet();
 const hoarcurveId='r1:stable:snow:small:002';
 const approvedHoarcurveRows=new WeakSet();
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -115,6 +116,7 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     assert.ok(approvedTemperateGatehouseRows.has(entry),'Original Gatehouse requires the typed two-site guard and gate owner writer');
   for(const entry of entries)if(entry.canonicalId===rootlanternId&&!candidateOnly)assert(verifiedStableRows.has(entry),'Rootlantern requires exact typed two-site animal evidence');
   for(const entry of entries)if(entry.canonicalId===hoarcurveId&&!candidateOnly)assert(approvedHoarcurveRows.has(entry),'Hoarcurve requires exact typed two-site animal evidence');
+  for(const entry of entries)if(entry.canonicalId===brambleclaspId&&!candidateOnly)assert(approvedBrambleclaspRows.has(entry),'Brambleclasp requires exact typed two-site animal evidence');
   const before = packet.admissions.length;
   const pending = candidateOnly || Boolean(candidateReceiving);
   if (pending) assert.ok(entries.every(entry => entry.originalVisual), 'A receiving candidate requires its own visual receipt');
@@ -404,6 +406,12 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       const verified=await verifyReviewedRootlantern({entry,prefab,sites,readArtifact:review.readStableArtifact,builder:ports.pendingBuilder});
       verifiedStableRows.set(row,verified.fixture);
       row.stableEvidenceSha256=verified.pins;
+    }
+    if(entry.canonicalId===brambleclaspId){
+      const {verifyReviewedBrambleclasp}=await import('./reviewed-brambleclasp-stable.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      row.stableEvidenceSha256=await verifyReviewedBrambleclasp({entry,prefab,sites,readArtifact:review.readStableArtifact,builder:ports.pendingBuilder});
+      approvedBrambleclaspRows.add(row);
     }
     if(entry.role==='residence'){
       const {reviewedResidentialCapacity}=await import('./reviewed-residential-capacity.mjs');

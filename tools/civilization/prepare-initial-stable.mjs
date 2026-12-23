@@ -33,6 +33,10 @@ export const reviewedStables=Object.freeze({'r1:stable:enchanted-forest:medium:0
 
 /** The exact frozen original with its reviewed fixtures, its stock contract and the pens that the game already registers. */
 export async function openPendingStable(builder,{canonicalId,sourceVersion,placementContractSha256}){
+  if(canonicalId==='r1:stable:enchanted-forest:medium:005'){
+    const {openBrambleclaspSource}=await import('./pending-brambleclasp-source.mjs');
+    return openBrambleclaspSource(builder,{canonicalId,sourceVersion,placementContractSha256});
+  }
   const reviewed=reviewedStables[canonicalId];
   const policy=originalRegionalStableShelters.find(row=>row.canonicalId===canonicalId&&row.sourceVersion===sourceVersion&&row.turns===0);
   assert(reviewed&&policy,'No reviewed dividers and registered pens for this exact stable');
@@ -113,7 +117,7 @@ async function run(){
     await writeFile(join(output,'pair.json'),data,{flag:'wx'});
     Object.assign(summary,{pairSha256:sha(data),proposal:pair.proposal});
   }
-  Object.assign(summary,{inputSha256:pin,beforeSha256,siteSha256,source,dividerReceiptSha256:reviewedStables[source.canonicalId].sha256,
+  Object.assign(summary,{inputSha256:pin,beforeSha256,siteSha256,source,...(stable.sourceBindingSha256?{sourceBindingSha256:stable.sourceBindingSha256}:{dividerReceiptSha256:reviewedStables[source.canonicalId].sha256}),
     fixtureSha256:hash(stable.fixture),milliseconds:Math.round(performance.now()-start),authority:'detached-only',admitted:false});
   await writeFile(join(output,'summary.json'),JSON.stringify(summary,null,2)+'\n',{flag:'wx'});
   console.log(JSON.stringify(summary));

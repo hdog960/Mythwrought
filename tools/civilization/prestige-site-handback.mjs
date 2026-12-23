@@ -5,6 +5,7 @@ import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {gunzipSync} from 'node:zlib';
 import {isDeepStrictEqual as equal} from 'node:util';
+import {inspectBrambleclaspCandidateHandback} from './reviewed-brambleclasp-candidate-handback.mjs';
 import {inspectHighpassHandback} from './reviewed-highpass-handback.mjs';
 import {inspectFunctionalLighthouseHandback} from './reviewed-functional-lighthouse-handback.mjs';
 import {inspectForest003OpticalHandback} from './reviewed-forest003-optical-handback.mjs';
@@ -438,6 +439,12 @@ export function assessPrestigeHandback({sites,prefab,approvals,siteReviews,verif
     const checking=side=>field=>{step=side+'.'+field};
     try {
       const input=siteReviews?.get(site.sha256);
+      if(input&&JSON.parse(checked(input.bytes,input.expectedSha256,'owner pin')).schema==='prestige-owner-brambleclasp-candidate-site-review-v1'){
+        const body=JSON.parse(checked(input.bytes,input.expectedSha256,'Brambleclasp owner pin'));
+        inspectBrambleclaspCandidateHandback({body,input,site,prefab,approvals,current,
+          ops:{head,git,checked,same,need,snapshot,hash,sha,area,active,manifest}});
+        return {...d,from:body.from.base,owner:body.owner,review:input.expectedSha256,state:'verified-unchanged',capturedChain:true};
+      }
       if(input&&JSON.parse(checked(input.bytes,input.expectedSha256,'owner pin')).schema==='prestige-owner-highpass-site-review-v1'){
         const body=JSON.parse(checked(input.bytes,input.expectedSha256,'Highpass owner pin'));
         inspectHighpassHandback({body,input,site,prefab,approvals,current,
