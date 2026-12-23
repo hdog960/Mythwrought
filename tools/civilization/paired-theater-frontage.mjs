@@ -586,3 +586,43 @@ export function checkTheaterSupport(world,candidate,reservedAt,inspectFill=(at)=
     }
   }
 }
+
+// Diagnostics for an already-empty coarse window. Counts overlap intentionally.
+// This does not change stock rejection, ownership, or perform any bearing/grade reads.
+export function summarizeEmptyParcelMask({placement,center,radius,offsets,causeAt,approachOffsets,expired=()=>false}){
+  const [turns]=placement.orientations,[width,,depth]=placement.dimensions,s=placement.setbacks;
+  const {max:[w,d]}=settlementFootprintBounds({width,depth},{origin:[0,0,0],turns});
+  const masks=new Map(),counts={};
+  let steps=0;
+  const cutoff=()=>((steps++&63)===0)&&expired();
+  const incomplete=()=>({incomplete:true,reason:"diagnostic-budget",waterAndBearingChecked:false});
+  const x0=center[0]-Math.floor(w/2)-radius,z0=center[2]-Math.floor(d/2)-radius;
+  for(let z=z0-s;z<z0+2*radius+d+s;z++)for(let x=x0-s;x<x0+2*radius+w+s;x++){
+    if(cutoff())return incomplete();
+    for(const reason of causeAt(x,z)){
+      if(!masks.has(reason))masks.set(reason,theaterFootprintMask(placement,center,radius));
+      masks.get(reason).exclude(x,z);
+    }
+  }
+  for(const [reason,mask] of masks){
+    let total=0;
+    for(const {x,z} of offsets){if(cutoff())return incomplete();total+=Number(mask.refuses(x,z,turns));}
+    counts[reason]=total;
+  }
+  let approachClaim=0;
+  for(const {x,z} of offsets){
+    if(cutoff())return incomplete();
+    if(approachOffsets.some(([dx,dz])=>causeAt(x+dx,z+dz).some(reason=>reason!=='outside-region'&&reason!=='outside-biome')))approachClaim++;
+  }
+  const first=offsets[0];
+  let witness=null;
+  if(first)outer:for(let z=first.z-s;z<first.z+d+s;z++)for(let x=first.x-s;x<first.x+w+s;x++){
+    if(cutoff())return incomplete();
+    const reasons=causeAt(x,z);if(reasons.length){witness={origin:[first.x,first.z],at:[x,z],reasons};break outer;}
+  }
+  if(first&&!witness)for(const [dx,dz] of approachOffsets){
+    const x=first.x+dx,z=first.z+dz,reasons=causeAt(x,z).filter(reason=>reason!=='outside-region'&&reason!=='outside-biome');
+    if(reasons.length){witness={origin:[first.x,first.z],at:[x,z],reasons,approach:true};break;}
+  }
+  return {overlappingCounts:counts,approachClaim,witness,waterAndBearingChecked:false};
+}

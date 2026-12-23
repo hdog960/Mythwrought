@@ -23,6 +23,9 @@ export const desertBlacksmithStockPolicy = canonicalId => blacksmithPolicies.get
 // The exact Snow medium forge keeps the Desert smithy's recipe, founding lots and capacity under its own merchant id.
 const snowBlacksmithPolicies = new Map([['r3:blacksmith:snow:medium:1', 'adventure:ad6:snow-blacksmith-medium-workday-v1']]);
 export const snowBlacksmithStockPolicy = canonicalId => snowBlacksmithPolicies.get(canonicalId);
+// Exact original approved Temperate forge: same finite recipe delivery, own merchant identity.
+const temperateBlacksmithPolicies = new Map([['r3:blacksmith:temperate:small:1', 'adventure:ad6:temperate-blacksmith-small-workday-v1']]);
+export const temperateBlacksmithStockPolicy = canonicalId => temperateBlacksmithPolicies.get(canonicalId);
 export const saltwindDeliveryLots = 8;
 const grainBarns = new Map([
   [saltwindGrainStockPolicy, 'r1:farm-barn:desert:medium:001'],
@@ -45,7 +48,7 @@ const cinnabarDelivery = Object.freeze({
 });
 const flintRecipe = artificeRecipes.find(recipe => recipe.id === 'artifice:recipe:flint-flake');
 const foundingForgeLots = 4;
-const blacksmithDeliveries = [...blacksmithPolicies, ...snowBlacksmithPolicies].map(([canonicalId, policy]) =>
+const blacksmithDeliveries = [...blacksmithPolicies, ...snowBlacksmithPolicies, ...temperateBlacksmithPolicies].map(([canonicalId, policy]) =>
   [policy, Object.freeze({ canonicalId, itemId: flintRecipe.outputs[0].itemId, crafting: flintRecipe,
     foundingLots: foundingForgeLots, capacity: foundingForgeLots * flintRecipe.outputs[0].quantity })]);
 const staffedDeliveries = new Map([

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {fork} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {lstat,mkdtemp,readFile,rename,rm,writeFile} from 'node:fs/promises';
+import {lstat,mkdtemp,readFile,rename,rm,writeFile,stat} from 'node:fs/promises';
 import {basename,dirname,join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {LOT_DEADLINE_MS} from './prestige-lot-budget.mjs';
@@ -98,6 +98,13 @@ export async function runSupervisedInitialPrestige(raw,{file=worker,onPhase,disp
    if(summary[field])assert(summary.ok&&sha(await readFile(path))===summary[field],'Unsealed detached pair');
    else assert(await absent(path),'Unreported detached pair');
   }
+  const failedPath=join(folder,'failed-stage-candidate.json');
+  if(summary.diagnosticFailedPairSha256){
+   assert(!summary.ok&&!summary.pairSha256&&!summary.ordinarySha256&&summary.state==='stable-final-verification-refused','Failed stage diagnostic is never a qualified pair');
+   assert((await stat(failedPath)).size<=bufferLimit,'Oversized failed stage diagnostic');
+   const raw=await readFile(failedPath);assert.equal(sha(raw),summary.diagnosticFailedPairSha256,'Unsealed failed stage diagnostic');
+   const d=JSON.parse(raw);assert(d.schema==='mythwrought.stable-failed-stage-diagnostic.v1'&&d.authority===false&&d.admitted===false&&d.check===summary.diagnosticFailure?.check&&/^verify-stable-[a-z-]{1,34}$/.test(d.check)&&d.materializerResult?.scope&&d.materializerResult?.placement&&d.materializerResult?.paving,'Foreign failed stage diagnostic');
+  }else assert(await absent(failedPath),'Unreported failed stage diagnostic');
   if(summary.ok)assert(summary.pairSha256||summary.ordinarySha256,'Incomplete successful lot');
   const finalTiming={...timing,elapsedMs:elapsed()};
   await writeFile(join(folder,'supervisor-timing.json'),JSON.stringify(finalTiming,null,2)+'\n',{flag:'wx'});

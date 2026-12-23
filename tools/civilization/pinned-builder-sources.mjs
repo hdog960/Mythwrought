@@ -25,13 +25,27 @@ const doorFamilies=new Map([
   ['src/building-pool/unified/woodland-and-highland-services.mjs','buildWoodlandAndHighlandOverlays'],
   ['src/building-pool/unified/regional-lighthouses.mjs','buildRegionalLighthouseOverlays'],
 ]);
-export async function readPinnedHearthDoors(original,blueprint,load,cache=new Map()) {
+// Some frozen repaired sources expose one original-specific paired overlay instead of an array family.
+// Only the two audited exporters belonging to this exact pinned repair module are accepted.
+const singularDoorFamilies=new Map([
+  ['src/building-pool/unified/regional-service-furnishing-repairs.mjs',new Set([
+    'buildOchreshadeFurnishingRepairOverlay','buildReedglassFurnishingRepairOverlay',
+  ])],
+]);export async function readPinnedHearthDoors(original,blueprint,load,cache=new Map()) {
   const {canonicalId:id,sourcePath,pairedDoorOverlay:paired}=original;
-  const exporter=doorFamilies.get(sourcePath);
+  const singular=singularDoorFamilies.get(sourcePath);
+  const exporter=doorFamilies.get(sourcePath)??(singular?.has(paired?.sourceExport)?paired.sourceExport:undefined);
   assert(exporter && paired,'missing-pinned-door-producer');
   assert.equal(authenticatePinnedBlueprint(blueprint,original),original.version);
-  if(!cache.has(exporter))cache.set(exporter,(await load(sourcePath))[exporter]());
-  const matching=cache.get(exporter).filter(o=>o.original.id===id);
+  const cacheKey=singular?sourcePath+'#'+exporter:exporter;
+  if(!cache.has(cacheKey)){
+    const producer=(await load(sourcePath))[exporter];
+    assert.equal(typeof producer,'function','missing-pinned-door-producer');
+    const output=producer();
+    assert(singular?!Array.isArray(output)&&output?.original:Array.isArray(output),'unexpected-pinned-door-producer-shape');
+    cache.set(cacheKey,singular?[output]:output);
+  }
+  const matching=cache.get(cacheKey).filter(o=>o.original.id===id);
   assert.equal(matching.length,1,'ambiguous-door-source');
   const [{doors,original:base,staticPlacements}]=matching;
   const hash=o=>createHash('sha256').update(JSON.stringify(o)).digest('hex');

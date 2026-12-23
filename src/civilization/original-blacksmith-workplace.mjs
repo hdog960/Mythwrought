@@ -1,4 +1,8 @@
-import { deliveryStockForPolicy, desertBlacksmithStockPolicy, snowBlacksmithStockPolicy } from '../age-of-discovery/commerce-settlement.mjs';
+import { deliveryStockForPolicy, desertBlacksmithStockPolicy, snowBlacksmithStockPolicy, temperateBlacksmithStockPolicy } from '../age-of-discovery/commerce-settlement.mjs';
+import { WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR } from '../environment-ground.mjs';
+import { VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
+import { hasWalkableSettlementEntrance, verifyPavedVillageConnections } from './village-connection.mjs';
+import { settlementRegionContains } from './site-discovery.mjs';
 import { PAIRED_STONE_SLAB } from '../block-packs/pack-1/stone-shapes.mjs';
 import { OPEN_FLUE_MASONRY } from '../block-packs/pack-4/hearth-civic.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
@@ -11,7 +15,7 @@ import { collides } from '../voxel.mjs';
 import { ELDERWOOD_WORKERS } from '../world-ascension/aetherwilds-workplace-actors.mjs';
 import { matchesServiceFloor, observeGroundedService } from './grounded-service-visit.mjs';
 import { hasOriginalBlacksmithHearth, isSupportedSnowBlacksmithSource, snowBlacksmithSource } from './original-blacksmith-hearth.mjs';
-import { readVillageCohortPlacements, readVillageExtensionPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
+import { readVillageCohortPlacements, readVillageExtensionPlacements, villagePlacementReceiptReference, villagePlacementReceiptRoute } from './placement-stage.mjs';
 import { redwashTerms } from './redwash-stock-commerce.mjs';
 import { combinedVillagePlacementScope, readCombinedVillagePlacementReceipt } from './service-placement.mjs';
 import { settlementClassForSite, settlementLandmarkId } from './settlement-identity.mjs';
@@ -29,6 +33,7 @@ const smallDesertForge = 'r3:blacksmith:desert:small:1';
 // The one Snow original whose authored forge bay, stock bay, anvil and hearth match the Desert smithy course.
 export const snowMediumForge = snowBlacksmithSource.canonicalId;
 const smithBiomes = {
+  temperate: { registryGeneration: 'civ-temperate-blacksmith', label: 'Temperate Blacksmith', stockPolicy: temperateBlacksmithStockPolicy },
   desert: { registryGeneration: 'civ-desert-blacksmith', label: 'Desert Blacksmith', stockPolicy: desertBlacksmithStockPolicy },
   snow: { registryGeneration: 'civ-snow-blacksmith', label: 'Snow Blacksmith', stockPolicy: snowBlacksmithStockPolicy },
 };
@@ -151,6 +156,115 @@ function registerOriginalBlacksmith(ports, { scope, placement, placementSha256 }
   });
 }
 
+// Exact authored original; normal receipt and mounted fixture checks are required before any owner opens.
+export const temperateSmallForgeCandidate = Object.freeze({
+  canonicalId: 'r3:blacksmith:temperate:small:1',
+  sourceVersion: '5286d94566be0da942364102b5b42b937f212f347eda4baa52a080c06e3f8dd9',
+  biome: 'temperate', classification: 'village', turns: 0,
+  placementContractSha256: '8723b88df61a77a9e9af5a4f30773a9e5669901f87b4356c76cbf5515a93b5ed',
+});
+// Approved finite founding delivery using actual Artifice recipe and existing AD5 spread.
+export const temperateForgeTerms = Object.freeze({
+  itemId: 'artifice:material:flint-flake', buyCoins: 120, sellCoins: 80,
+  start: 0, perCompletedShift: 2, foundingShifts: 4, capacity: 8,
+});
+const hashSource = async value => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',
+  new TextEncoder().encode(JSON.stringify(value)))), byte => byte.toString(16).padStart(2,'0')).join('');
+const staged = (scope,pin,receipt,kind) => {
+  if(!/^[a-f0-9]{64}$/.test(pin??''))return false;
+  const ref=villagePlacementReceiptReference(scope,pin,kind);
+  const route=villagePlacementReceiptRoute(ref);
+  return receipt?.request?.source===route.source&&receipt.request.evidence===ref&&receipt.claim===route.claim&&
+    Number.isSafeInteger(receipt.revision)&&receipt.revision>0&&(kind!=='road'||receipt.outcome===ref);
+};
+export async function readTemperateSmallForgeCustody({world,receipts,catalog,roads,isCurrent}={}) {
+  const wanted=temperateSmallForgeCandidate;
+  const {scope,placement,paving,placementSha256,pavedStageSha256}=receipts??{};
+  if(isCurrent?.()!==true||scope?.generator!==WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR||
+    world?.seed!==scope.seed||world.base?.generationProfile?.generator!==scope.generator||
+    settlementClassForSite(scope.site)!==wanted.classification||
+    !staged(scope,placementSha256,placement,'placement')||!staged(scope,pavedStageSha256,paving,'road')||
+    paving.revision!==placement.revision+1)return null;
+  const plots=readVillageCohortPlacements(placement.request.evidence,placement.outcome);
+  const [seed,rx,rz]=scope.site.split(':').slice(2).map(Number);
+  if(seed!==scope.seed||!plots||plots.some(p=>p.canonicalId.split(':')[2]!==wanted.biome))return null;
+  const matches=plots.filter(p=>p.canonicalId===wanted.canonicalId);
+  if(matches.length!==1)return null;
+  const [plot]=matches, entry=catalog?.get?.(wanted.canonicalId);
+  if(plot.sourceVersion!==wanted.sourceVersion||plot.turns!==wanted.turns||
+    !settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||
+    entry?.canonicalId!==wanted.canonicalId||entry.sourceVersion!==wanted.sourceVersion||
+    entry.category!=='blacksmith'||entry.biome!==wanted.biome||entry.size!=='small'||
+    !entry.settlements?.includes(wanted.classification)||!entry.placement||
+    await hashSource(entry.placement)!==wanted.placementContractSha256||!isCurrent())return null;
+  const blueprint=await catalog?.inspectBlueprint?.(wanted.canonicalId,wanted.sourceVersion);
+  if(!blueprint||await hashSource(blueprint)!==wanted.sourceVersion||!isCurrent()||
+     !temperateForgePavedApproach(world,scope,plot,entry.placement,roads))return null;
+  return {plot,blueprint};
+}
+
+/** Actual road custody, bounded to the exact authored south-facing entrance. A remote paver alone is not a grant. */
+export function temperateForgePavedApproach(world,scope,plot,placement,roads){
+  const wanted=temperateSmallForgeCandidate;
+  if(plot?.canonicalId!==wanted.canonicalId||plot.sourceVersion!==wanted.sourceVersion||plot.turns!==0||
+     placement?.entrances?.length!==1||JSON.stringify(placement.entrances[0])!==JSON.stringify({at:[6,2,15],facing:'south',road:true})||
+     !Array.isArray(roads)||!roads.length||roads.length>4096)return false;
+  const [,rx,rz]=scope.site.split(':').slice(2).map(Number),inside=(x,z)=>settlementRegionContains(rx,rz,x,z);
+  const [sx,sy,sz]=placement.entrances[0].at.map((v,i)=>v+plot.origin[i]);
+  if(!inside(sx,sz))return false;
+  const pavers=new Map(),key=p=>p.join(','),dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+  for(const row of roads){
+    if(typeof row!=='string'||! /^-?\d+,-?\d+,-?\d+$/.test(row))return false;
+    const [x,y,z]=row.split(',').map(Number);
+    if(![x,y,z].every(Number.isSafeInteger)||!inside(x,z))return false;
+    if(z>sz&&Math.abs(x-sx)+Math.abs(z-sz)<=10&&world.get(x,y,z)===VILLAGE_ROAD_PAVING_ID&&world.getPack2State?.(x,y,z)?.id===VILLAGE_ROAD_PAVING_ID)
+      pavers.set(x+','+z,[x,y+1,z]);
+  }
+  if(pavers.size<2)return false;
+  const entrance={at:[sx,sy,sz],facing:'south'},plan={entrances:[entrance]};
+  const queue=[],seen=new Set();
+  for(const y of [sy,sy-1,sy+1]){
+    const first=[sx,y,sz+1];
+    if(inside(sx,sz+1)&&hasWalkableSettlementEntrance(world,{plan,approaches:[[first]]},entrance)){
+      queue.push([first]);seen.add(key(first));
+    }
+  }
+  for(const path of queue){
+    const [x,y,z]=path.at(-1),paver=pavers.get(x+','+z);
+    if(paver?.[1]===y)for(const [dx,dz] of dirs){
+      const neighbor=pavers.get((x+dx)+','+(z+dz));
+      if(neighbor&&verifyPavedVillageConnections(world,[[paver,neighbor]]).ok&&
+        hasWalkableSettlementEntrance(world,{plan,approaches:[path]},entrance))return true;
+    }
+    if(path.length>=12)continue;
+    for(const [dx,dz] of dirs)for(const h of [y,y+1,y-1]){
+      const nx=x+dx,nz=z+dz,next=[nx,h,nz];
+      if(seen.has(key(next))||nz<=sz||Math.abs(nx-sx)+Math.abs(nz-sz)>10||!inside(nx,nz))continue;
+      if(!verifyPavedVillageConnections(world,[[path.at(-1),next]]).ok)continue;
+      seen.add(key(next));queue.push(path.concat([next]));
+    }
+  }
+  return false;
+}
+
+export async function openPlacedTemperateSmallForge(ports,receipts,{catalog,roads}={}) {
+  if(ports?.isCurrent?.()!==true)return null;
+  const world=ports.getWorld(), isCurrent=()=>ports.isCurrent()===true&&ports.getWorld()===world;
+  const proof=await readTemperateSmallForgeCustody({world,receipts,catalog,roads,isCurrent});
+  if(!proof)return null;
+  const mounted=await openOriginalBlacksmithCourse({...ports,isCurrent},proof.plot,()=>proof.blueprint);
+  if(!mounted||!isCurrent())return null;
+  // Recheck the real door-to-road course if the world geometry changes while the worker is open.
+  const sourceRevision=createMobSourceRevision(world);let revision=sourceRevision(),roadClear=true;
+  const participates=()=>{
+    if(!mounted.participates())return false;
+    const next=sourceRevision();
+    if(next!==revision){roadClear=temperateForgePavedApproach(world,receipts.scope,proof.plot,catalog.get(proof.plot.canonicalId).placement,roads);revision=next;}
+    return roadClear&&revision===sourceRevision();
+  };
+  return openBlacksmithVenue(ports,receipts,proof.plot,{...mounted,participates},catalog);
+}
+
 /** Register the original Small Town forge's physical workday. */
 export async function openPlacedDesertSmallBlacksmithWorker(ports, receipts, plots, catalog) {
   const { scope, placement, placementSha256 } = receipts;
@@ -243,7 +357,8 @@ async function openBlacksmithVenue(ports, receipts, plot, mounted, catalog) {
     readCounter: () => ports.canTrade?.() === true && readSupplyCycle() > 0 ? observe() : null,
   }, { label, placementReference: placement.request.evidence,
     terms: { ...redwashTerms, merchantId: supply.canonicalId, itemId: supply.itemId, placementVersion: sourceVersion,
-      catalogRevision: 'civ:desert-blacksmith:wares-v1', valuationRevision: 'adventure:ad5:desert-blacksmith-v1',
+      catalogRevision: biome==='temperate'?'civ:temperate-blacksmith:wares-v1':'civ:desert-blacksmith:wares-v1',
+      valuationRevision: biome==='temperate'?'adventure:ad5:temperate-blacksmith-v1':'adventure:ad5:desert-blacksmith-v1',
       stockPolicyRevision, stockCapacity: supply.capacity, stock: 0 } });
   return commerce ? { citizen, observe, commerce } : null;
 }

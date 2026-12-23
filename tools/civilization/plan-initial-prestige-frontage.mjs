@@ -373,7 +373,8 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   const [searchX,searchZ]=searchCenter;
   const x0 = searchX-Math.floor(w/2), z0 = searchZ-Math.floor(d/2), pad = radius+s;
   const desertWorld=site.biome==='desert'||site.biome==='snow'?world:undefined; // prove extinct legacy Snow trees in every eligible class; never release a live tree
-  claimed = claimedColumns(world.base,x0-pad+Math.min(0,7*ox),z0-pad+Math.min(0,7*oz),x0+w+pad+Math.max(0,7*ox),z0+d+pad+Math.max(0,7*oz),suppressedLegacyMask(site)?world:desertWorld,undefined,undefined,suppressedLegacyMask(site),site.biome==='enchanted-forest'?treeClaimRecords:undefined);
+  const coarseOwners=new Map();
+  claimed = claimedColumns(world.base,x0-pad+Math.min(0,7*ox),z0-pad+Math.min(0,7*oz),x0+w+pad+Math.max(0,7*ox),z0+d+pad+Math.max(0,7*oz),suppressedLegacyMask(site)?world:desertWorld,coarseOwners,undefined,suppressedLegacyMask(site),site.biome==='enchanted-forest'?treeClaimRecords:undefined);
   if (!claimed) return refuse('unknown-district');
   // Candidate reservations only add protections; generated owners and water remain stock checks.
   if(town)addHeldForestTownReservations(claimed,town.heldLots);
@@ -485,11 +486,25 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   // Exact same coarse reservation check already required before full placement.
   // Apply it before sparse bearing reads so a protected footprint does not spend
   // thousands of probes on trees or terrain it can never use.
-  const {theaterFootprintMask}=await import('./paired-theater-frontage.mjs');
+  const {theaterFootprintMask,summarizeEmptyParcelMask}=await import('./paired-theater-frontage.mjs');
   const parcelMask=theaterFootprintMask({...contract,orientations:[turns]},[searchX,site.center[1],searchZ],radius,(a,b)=>claimed.has(key(a,b))||!inside(a,b));
   const laneColumns=[1].map(offset=>column(-offset)), laneClaimed=(x,z)=>laneColumns.some(([a,b])=>claimed.has(key(x+a,z+b)));
   const order0=offsets.filter(({x,z})=>!parcelMask.refuses(x,z,turns)&&!laneClaimed(x,z));
   metrics.coarseParcelRefusals=offsets.length-order0.length;metrics.coarseParcelSurvivors=order0.length;
+  if(!order0.length&&offsets.length&&!lotBudget.overallExpired()){
+    const causeAt=(x,z)=>{
+      const k=key(x,z),causes=[];
+      if(!settlementRegionContains(regionX,regionZ,x,z))causes.push('outside-region');
+      else if(!inside(x,z))causes.push('outside-biome');
+      if(claimed.has(k))causes.push(coarseOwners.get(k)??'held-reservation');
+      return causes;
+    };
+    const diagnosticEnds=performance.now()+75;
+    metrics.coarseParcelCauseDetail=summarizeEmptyParcelMask({
+      placement:{...contract,orientations:[turns]},center:[searchX,site.center[1],searchZ],radius,
+      offsets,causeAt,approachOffsets:laneColumns,expired:()=>performance.now()>=diagnosticEnds||lotBudget.overallExpired(),
+    });
+  }
   let order = order0.sort((a,b)=>a.dist-b.dist);
   const edge = column(0);
   if (needsLanding && contract.foundations.length >= 64) {
@@ -1144,4 +1159,3 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
   return lotBudget.overallExpired()?{ok:false,state:'search-timed-out',metrics}:lotBudget.timedOut.size?{ok:false,state:'lot-timed-out',metrics}:
     firstFailure??{ok:false,state:'no-paired-theater-frontage',metrics};
 }
-

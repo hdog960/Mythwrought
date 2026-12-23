@@ -13,6 +13,7 @@ import {originalRegionalStableShelters} from '../../src/civilization/original-st
 import {draftVillagePlacementStorage,readVillagePlacementSave} from '../../src/civilization/placement-save-repair.mjs';
 import {consecutiveVillageRoadStages,openVillagePlacementStage} from '../../src/civilization/placement-stage.mjs';
 import {buildReviewedHearthOverlay} from '../../src/civilization/reviewed-hearth-overlay.mjs';
+import {housePositions} from '../../src/civilization/hearth-materializer.mjs';
 import {mountSettlementConstruction} from '../../src/civilization/settlement-materializer.mjs';
 import {openM2World,planM2WorldChoice} from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import {verifyOriginalStableShelter} from './original-stable-shelter.mjs';
@@ -33,6 +34,10 @@ export const reviewedStables=Object.freeze({'r1:stable:enchanted-forest:medium:0
 
 /** The exact frozen original with its reviewed fixtures, its stock contract and the pens that the game already registers. */
 export async function openPendingStable(builder,{canonicalId,sourceVersion,placementContractSha256}){
+  if(canonicalId==='r1:stable:desert:medium:001'){
+    const {openOchreshadePairedStable}=await import('./pending-ochreshade-stable-source.mjs');
+    return openOchreshadePairedStable(builder,{canonicalId,sourceVersion,placementContractSha256});
+  }
   if(canonicalId==='r1:stable:desert:small:004'){
     const {openDuneshadeFourBaySource}=await import('./pending-duneshade-four-bay-source.mjs');
     return openDuneshadeFourBaySource(builder,{canonicalId,sourceVersion,placementContractSha256});
@@ -69,22 +74,63 @@ export async function openPendingStable(builder,{canonicalId,sourceVersion,place
       planPlacement:(id,o,ground)=>exact(id,o)&&o.turns===0?planBuildingPlacement(placement,{origin:o.origin,turns:0},ground):null})};
 }
 
+/** Compare the authored certified local cells through the same stock Hearth transform as actual placement. */
+export function verifiedStablePenColumns({overlay,plot,certified,expected}){
+ const facing=['north','east','south','west'][plot.turns];assert(facing);
+ const {at}=housePositions(overlay,{...plot,entrances:[{facing}]});
+ const rotated=certified.map(r=>{const [x,,z]=at(r.at);return column([x-plot.origin[0],z-plot.origin[2]]);}).sort();
+ assert.deepEqual(rotated,expected.map(column).sort(),'Incomplete or wrong-turn authored pen');
+ return true;
+}
 /** The whole shelter on the real staged ground: every registered floor and roof cell, and a cow's walk into each pen and back. */
-export async function inspectStagedStable({blueprint,policy,mount},{paving,scope}){
+export async function inspectStagedStable({blueprint,policy,mount},{paving,scope},onCheck=()=>{}){
+  onCheck('verify-stable-plot-identity');
   const {stage:{plots}}=openVillagePlacementStage(paving,scope),[plot]=plots;
   assert(plots.length===1&&plot.canonicalId===policy.canonicalId&&plot.sourceVersion===policy.sourceVersion&&plot.turns===policy.turns);
+  onCheck('verify-stable-saved-world');
   return inspectSavedVillageStage(paving,world=>{
-    const stockShelter=policy.canonicalId==='r1:stable:desert:small:004'&&policy.sourceVersion==='0cbaafe910ea32b4c6bda36abae6166f21fdfb1cf45a2d1d7a61cdaecdb1f1e1'?openStandaloneStableShelter(world,plot,()=>true,policy):inspectRegionalStableShelter(world,plots);
+    const explicitPolicy=policy.canonicalId==='r1:stable:desert:small:004'&&policy.sourceVersion==='0cbaafe910ea32b4c6bda36abae6166f21fdfb1cf45a2d1d7a61cdaecdb1f1e1'||policy.canonicalId==='r1:stable:desert:medium:001'&&policy.sourceVersion==='586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d';
+    onCheck('verify-stable-stock-shelter-owner');
+    const stockShelter=explicitPolicy?openStandaloneStableShelter(world,plot,()=>true,policy):inspectRegionalStableShelter(world,plots);
     assert(stockShelter,'The stock shelter owner does not find every floor and roof cell');
-    const shelter=verifyOriginalStableShelter(world,blueprint,{...plot,entrances:[{facing:'north'}]},mount(blueprint),policy.canonicalId==='r1:stable:desert:small:004'?policy:undefined);
+    onCheck('verify-stable-native-animal-route');
+    const overlay=mount(blueprint),facing=['north','east','south','west'][plot.turns];
+    const shelter=verifyOriginalStableShelter(world,blueprint,{...plot,entrances:[{facing}]},overlay,explicitPolicy?policy:undefined);
+    onCheck('verify-stable-complete-pen-coverage');
     assert(shelter.liveCoverage&&shelter.pens.length===policy.penNames.length);
     const pens=policy.penNames.map((name,i)=>{
       const {stance,certified}=shelter.pens.find(pen=>pen.room===name);
-      assert.deepEqual(certified.map(({at:[x,,z]})=>column([x,z])).sort(),policy.columnsByPen[i].map(column).sort(),'Incomplete pen '+name);
+      verifiedStablePenColumns({overlay,plot,certified,expected:policy.columnsByPen[i]});
       return {name,columns:certified.length,stance};
     });
     return {animal:shelter.animal,pens,columns:pens.reduce((sum,pen)=>sum+pen.columns,0)};
   },{allowCompactPack1:true});
+}
+
+/** A failed post-placement assertion is separately retained for the owner, never an eligible pair. */
+export async function sealStableNativeResult({pair,summary,output,before,verifyBefore,inspect,phase=()=>{}}){
+  await mkdir(output);
+  let check='verify-stable-before-banks';
+  const onCheck=name=>{check=name;phase(name);};
+  try{
+    onCheck(check);assert.deepEqual(verifyBefore(),before);
+    if(pair){
+      onCheck('verify-stable-consecutive-stage-chain');assert(consecutiveVillageRoadStages(pair.placement,pair.paving,pair.scope));
+      onCheck('verify-stable-plan-digest');assert.equal(sha(pair.planBytes),summary.planSha256);
+      summary.shelter=await inspect(pair,onCheck);
+      const data=JSON.stringify(pair)+'\n';
+      await writeFile(join(output,'pair.json'),data,{flag:'wx'});
+      Object.assign(summary,{pairSha256:sha(data),proposal:pair.proposal});
+    }
+  }catch(error){
+    // Keep failed materializer bytes only as a pinned diagnostic; NEVER an accepted pair.
+    // No raw stack, message or save appears in the emitted summary.
+    if(error.code!=='ERR_ASSERTION')throw error;
+    const reasons=[['The stock shelter owner does not find every floor and roof cell','stock-shelter-owner-incomplete'],['No reversible native cow route to the original covered pen','no-reversible-cow-pen-route'],['No grounded livestock stance inside the original aisle','no-grounded-cow-aisle'],['No reached authored passage to the original covered pen','unreached-authored-pen-portal'],['The native pen does not meet the live shelter contract','live-shelter-contract-mismatch'],['Incomplete or wrong-turn authored pen','wrong-turn-or-incomplete-pen']];
+    const reason=reasons.find(([message])=>error.message.startsWith(message))?.[1]??'assertion-refused';
+    Object.assign(summary,{ok:false,state:'stable-final-verification-refused',diagnosticFailure:{check,reason,code:error.code}});
+    if(pair){const data=JSON.stringify({schema:'mythwrought.stable-failed-stage-diagnostic.v1',authority:false,admitted:false,check,materializerResult:pair})+'\n';if(Buffer.byteLength(data)<=8*1024*1024){await writeFile(join(output,'failed-stage-candidate.json'),data,{flag:'wx'});summary.diagnosticFailedPairSha256=sha(data);}}
+  }
 }
 
 async function run(){
@@ -112,16 +158,7 @@ async function run(){
   const {pair,...summary}=await planInitialPrestigeFrontage({world,storage,site,siteSha256,source,catalog:stable.catalog,beforeSha256,bounds,
     stageVillageHill:true,onPhase:phase,lotBudget:createPrestigeLotBudget(()=>performance.now(),start+budget),buildHearthsDoorSuccessor:stable.mount});
   phase('verify-and-seal-detached-result');
-  assert.deepEqual(readVillagePlacementSave(storage,seed,{includePack3:true}),before);
-  await mkdir(output);
-  if(pair){
-    assert(consecutiveVillageRoadStages(pair.placement,pair.paving,pair.scope));
-    assert.equal(sha(pair.planBytes),summary.planSha256);
-    summary.shelter=await inspectStagedStable(stable,pair);
-    const data=JSON.stringify(pair)+'\n';
-    await writeFile(join(output,'pair.json'),data,{flag:'wx'});
-    Object.assign(summary,{pairSha256:sha(data),proposal:pair.proposal});
-  }
+  await sealStableNativeResult({pair,summary,output,before,verifyBefore:()=>readVillagePlacementSave(storage,seed,{includePack3:true}),inspect:(p,onCheck)=>inspectStagedStable(stable,p,onCheck),phase});
   Object.assign(summary,{inputSha256:pin,beforeSha256,siteSha256,source,...(stable.sourceBindingSha256?{sourceBindingSha256:stable.sourceBindingSha256}:{dividerReceiptSha256:reviewedStables[source.canonicalId].sha256}),
     fixtureSha256:hash(stable.fixture),milliseconds:Math.round(performance.now()-start),authority:'detached-only',admitted:false});
   await writeFile(join(output,'summary.json'),JSON.stringify(summary,null,2)+'\n',{flag:'wx'});

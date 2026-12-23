@@ -1,0 +1,425 @@
+{
+  "schema": "mythwrought.private-temperate-forge-job-v1",
+  "scope": {
+    "site": "civ:surface-v1:1518278573:-2:-6",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:blacksmith:temperate:small:1",
+    "sourceVersion": "5286d94566be0da942364102b5b42b937f212f347eda4baa52a080c06e3f8dd9",
+    "origin": [
+      -1226,
+      7,
+      -4311
+    ],
+    "turns": 0
+  },
+  "expected": [
+    "b58ed3d7c9d3b81eafeac3fbbf5e8784eaff978c30f3ad0099ba314711f8caa0",
+    "d8e28a979176fe9bb967f090e3c8062a82f515d24b1ff38d4b35239f6a4ff0d0"
+  ],
+  "pairSha256": "5f2eb1a96d23dd73e9914a2eb09a8ea2cdf8bd320b02499714068c25a131b55c",
+  "manifestSha256": "dc4d393117b92b203aeaf1350792de7ebe3034ff6e3b1ca170838775fe150d61",
+  "release": "20261223-alpha-temperate-forge-job-private-334-a",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": true,
+  "errors": [],
+  "trades": [
+    {
+      "side": "buy",
+      "coins": 120
+    },
+    {
+      "side": "sell",
+      "coins": 80
+    }
+  ],
+  "cycles": [
+    {
+      "id": "civ:surface-v1:1518278573:-2:-6:blacksmith",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "work-at-anvil",
+      "restored": true,
+      "completedCycles": 2,
+      "actor": {
+        "id": "mob-p3xz8t-s",
+        "position": [
+          -1216.6161385332232,
+          8.5,
+          -4300.499899333622
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    }
+  ],
+  "elapsed": {
+    "observedActor": 24626,
+    "buy-quote-pending": 26829,
+    "buy-quote-quote": 27123,
+    "buy-trade-pending": 27879,
+    "buy-trade-committed": 28172,
+    "paidBuy": 28174,
+    "sell-quote-pending": 28583,
+    "sell-quote-quote": 28903,
+    "sell-trade-pending": 30076,
+    "sell-trade-committed": 30784,
+    "paidSell": 30786,
+    "firstPaid": 31655,
+    "actualFirstPaid": 31657,
+    "saved": 33971,
+    "verified": 59696
+  },
+  "retained": {
+    "failedReportSha256": "2aa9e05032e6482b204052ef438225cf3f4ed13f77b70b294fab35f82430e84b",
+    "workdayRecordSha256": "c09f154f42301114aee2715b5006e8aa767efde8f533afc51c64fcad0af2e096",
+    "ledgerSha256": "eb689e6c31b2b2d9bf2c9a0fdb53a017094cd68e1308d95b9cfcb2ae3114f235",
+    "actualCompletedCycles": 2,
+    "actualInitialStock": 4,
+    "beforeInitSha256": "c09f154f42301114aee2715b5006e8aa767efde8f533afc51c64fcad0af2e096"
+  },
+  "browserDependency": {
+    "version": "1.58.2",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "718c91812946dcfbb4b724cfa0084ee3be205c571df09094f218bc4571f43c2b",
+    "executableSha256": "7f26a37051ac798bbe82b870f1eb7743634ae79902c635f30235c96451b203d4"
+  },
+  "continuationOrigin": "http://127.0.0.1:57659",
+  "originWasStopped": true,
+  "actorSamples": [
+    {
+      "ms": 14,
+      "actor": {
+        "id": "civ:surface-v1:1518278573:-2:-6:blacksmith",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "work-at-anvil",
+        "restored": true,
+        "completedCycles": 2,
+        "actor": {
+          "id": "mob-p3xz8t-s",
+          "position": [
+            -1216.6161385332232,
+            8.5,
+            -4300.499899333622
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "venue": {
+        "site": {
+          "site": "civ:surface-v1:1518278573:-2:-6",
+          "seed": 1518278573,
+          "generator": "mythwrought-world-ascension-v120",
+          "isolated": true
+        },
+        "name": "Meadowacre",
+        "phase": "reopened",
+        "citizens": [
+          "civ:surface-v1:1518278573:-2:-6:blacksmith"
+        ],
+        "tradeAvailable": true
+      },
+      "pose": {
+        "x": -1215.5,
+        "z": -4299.5,
+        "feet": 8.50000002977346,
+        "yaw": 3.141592653589793,
+        "seed": 1518278573,
+        "creative": false,
+        "onGround": true
+      },
+      "flight": {
+        "creativeEnabled": false,
+        "active": false,
+        "profile": "off",
+        "position": {
+          "x": -1215.5,
+          "y": 8.50000002977346,
+          "z": -4299.5
+        },
+        "blocked": false,
+        "reason": "off",
+        "controlsPaused": true,
+        "heldKeys": [],
+        "token": "1518278573#0",
+        "pendingPlans": 0,
+        "minY": -210,
+        "maxY": 255.22,
+        "bodyClear": true,
+        "resident": true,
+        "residentChunks": 4
+      },
+      "health": 100,
+      "visibility": "visible",
+      "frame": {
+        "frames": 37,
+        "simulationUpperSeconds": 1.018700000000004,
+        "last": 23948.9,
+        "first": 25.600000023841858,
+        "visible": 37,
+        "elapsedMs": 24010.100000023842,
+        "viewport": [
+          356,
+          305
+        ],
+        "preset": "balanced"
+      }
+    }
+  ],
+  "launches": [
+    {
+      "label": "retained-warm",
+      "startedMs": 1798039457293,
+      "url": "http://127.0.0.1:57659/?alpha-preview",
+      "serviceWorker": true,
+      "closedMs": 1798039491254
+    },
+    {
+      "label": "cold",
+      "startedMs": 1798039491256,
+      "url": "http://127.0.0.1:57659/?alpha-preview",
+      "serviceWorker": true,
+      "closedMs": 1798039516980
+    }
+  ],
+  "commerceStatuses": [
+    {
+      "side": "buy",
+      "phase": "quote",
+      "elapsedMs": 9,
+      "rawText": "Checking offer…",
+      "state": "pending",
+      "text": "Checking offer…"
+    },
+    {
+      "side": "buy",
+      "phase": "quote",
+      "elapsedMs": 303,
+      "rawText": "120 coins — confirm to trade.",
+      "state": "quote",
+      "amount": 120,
+      "currency": "coins",
+      "text": "120 coins — confirm to trade."
+    },
+    {
+      "side": "buy",
+      "phase": "trade",
+      "elapsedMs": 4,
+      "rawText": "Checking trade…",
+      "state": "pending",
+      "text": "Checking trade…"
+    },
+    {
+      "side": "buy",
+      "phase": "trade",
+      "elapsedMs": 297,
+      "rawText": "Trade confirmed.",
+      "state": "committed",
+      "text": "Trade confirmed."
+    },
+    {
+      "side": "sell",
+      "phase": "quote",
+      "elapsedMs": 5,
+      "rawText": "Checking offer…",
+      "state": "pending",
+      "text": "Checking offer…"
+    },
+    {
+      "side": "sell",
+      "phase": "quote",
+      "elapsedMs": 325,
+      "rawText": "80 coins — confirm to trade.",
+      "state": "quote",
+      "amount": 80,
+      "currency": "coins",
+      "text": "80 coins — confirm to trade."
+    },
+    {
+      "side": "sell",
+      "phase": "trade",
+      "elapsedMs": 2,
+      "rawText": "Checking trade…",
+      "state": "pending",
+      "text": "Checking trade…"
+    },
+    {
+      "side": "sell",
+      "phase": "trade",
+      "elapsedMs": 710,
+      "rawText": "Trade confirmed.",
+      "state": "committed",
+      "text": "Trade confirmed."
+    }
+  ],
+  "retainedWarmCycle": 2,
+  "initial": {
+    "receiptSources": [
+      "civ:placement",
+      "civ:road",
+      "civ:merchant-offer",
+      "civ:commerce:restock",
+      "civ:commerce:restock"
+    ],
+    "merchant": {
+      "terms": {
+        "itemId": "artifice:material:flint-flake",
+        "currencyRef": "adventure:coin",
+        "currencyLabel": "coins",
+        "catalogRevision": "civ:temperate-blacksmith:wares-v1",
+        "valuationRevision": "adventure:ad5:temperate-blacksmith-v1",
+        "stockPolicyRevision": "adventure:ad6:temperate-blacksmith-small-workday-v1",
+        "stockCapacity": 8,
+        "stock": 0,
+        "items": 0,
+        "playerFunds": 1000,
+        "merchantFunds": 1000,
+        "baseUnits": 100,
+        "regionBps": 10000,
+        "rarityBps": 10000,
+        "conditionBps": 10000,
+        "merchantId": "r3:blacksmith:temperate:small:1",
+        "placementVersion": "5286d94566be0da942364102b5b42b937f212f347eda4baa52a080c06e3f8dd9"
+      },
+      "placementReference": "{\"site\":\"civ:surface-v1:1518278573:-2:-6\",\"seed\":1518278573,\"generator\":\"mythwrought-world-ascension-v120\",\"digest\":\"b58ed3d7c9d3b81eafeac3fbbf5e8784eaff978c30f3ad0099ba314711f8caa0\"}"
+    },
+    "account": {
+      "wallet": 1000,
+      "funds": 1000,
+      "stock": 4,
+      "revision": 2,
+      "lastSupplyCycle": 2
+    }
+  },
+  "firstPaid": {
+    "offer": {
+      "terms": {
+        "itemId": "artifice:material:flint-flake",
+        "currencyRef": "adventure:coin",
+        "currencyLabel": "coins",
+        "catalogRevision": "civ:temperate-blacksmith:wares-v1",
+        "valuationRevision": "adventure:ad5:temperate-blacksmith-v1",
+        "stockPolicyRevision": "adventure:ad6:temperate-blacksmith-small-workday-v1",
+        "stockCapacity": 8,
+        "stock": 0,
+        "items": 0,
+        "playerFunds": 1000,
+        "merchantFunds": 1000,
+        "baseUnits": 100,
+        "regionBps": 10000,
+        "rarityBps": 10000,
+        "conditionBps": 10000,
+        "merchantId": "r3:blacksmith:temperate:small:1",
+        "placementVersion": "5286d94566be0da942364102b5b42b937f212f347eda4baa52a080c06e3f8dd9"
+      },
+      "placementReference": "{\"site\":\"civ:surface-v1:1518278573:-2:-6\",\"seed\":1518278573,\"generator\":\"mythwrought-world-ascension-v120\",\"digest\":\"b58ed3d7c9d3b81eafeac3fbbf5e8784eaff978c30f3ad0099ba314711f8caa0\"}"
+    },
+    "account": {
+      "wallet": 960,
+      "funds": 1040,
+      "stock": 4,
+      "revision": 4,
+      "lastSupplyCycle": 2
+    },
+    "receipts": [
+      {
+        "kind": "adventure-trade",
+        "pendingRevision": "67a9a992-5dff-4bc2-8ead-bb38dc672842",
+        "quoteId": "67a9a992-5dff-4bc2-8ead-bb38dc672842",
+        "merchantId": "r3:blacksmith:temperate:small:1",
+        "itemId": "artifice:material:flint-flake",
+        "side": "buy",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 120
+      },
+      {
+        "kind": "adventure-trade",
+        "pendingRevision": "cd006e70-f204-4c78-a547-d97cb3c900b2",
+        "quoteId": "cd006e70-f204-4c78-a547-d97cb3c900b2",
+        "merchantId": "r3:blacksmith:temperate:small:1",
+        "itemId": "artifice:material:flint-flake",
+        "side": "sell",
+        "quantity": 1,
+        "currencyRef": "adventure:coin",
+        "totalUnits": 80
+      }
+    ]
+  },
+  "restock": [
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:blacksmith:temperate:small:1",
+      "itemId": "artifice:material:flint-flake",
+      "cycle": 1,
+      "quantity": 2,
+      "recipeId": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r3:blacksmith:temperate:small:1",
+      "itemId": "artifice:material:flint-flake",
+      "cycle": 2,
+      "quantity": 2,
+      "recipeId": "artifice:recipe:flint-flake",
+      "consumed": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "capacityPolicy": {
+    "cap": 8,
+    "actualStock": 4,
+    "actualCompletedDeliveries": 2,
+    "capReached": false
+  },
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "ledgerSha256": "bb59febc09d158aefa05fc5945d249bfd78eaf51c4aab6a4b44d611b3de34a86",
+    "workdaySha256": "cc7308f4f6775f3a9386c459950926a15ebd49247e3617c57a1f82229dc9fa8b",
+    "cycle": 2,
+    "ownership": [
+      "b58ed3d7c9d3b81eafeac3fbbf5e8784eaff978c30f3ad0099ba314711f8caa0",
+      "d8e28a979176fe9bb967f090e3c8062a82f515d24b1ff38d4b35239f6a4ff0d0"
+    ]
+  },
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "exactLedger": true,
+    "exactWorkday": true,
+    "offline": true,
+    "restored": {
+      "id": "civ:surface-v1:1518278573:-2:-6:blacksmith",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "work-at-anvil",
+      "restored": true,
+      "completedCycles": 2,
+      "actor": {
+        "id": "mob-p3xz8t-v",
+        "position": [
+          -1216.6161385332232,
+          8.5,
+          -4300.499899333622
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    }
+  },
+  "verified": true
+}

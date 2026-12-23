@@ -1,0 +1,88 @@
+{
+  "firstPrivateManifest": "dc4d393117b92b203aeaf1350792de7ebe3034ff6e3b1ca170838775fe150d61",
+  "secondPrivateManifest": "35f1cec16db6b87452ac902dfcbe2b7beeba4aee985a457d71841650bd3bfc4a",
+  "firstReportSha256": "222c5eb4b3841cdee3a85249c77054f947bbda5c78994b8f8eca00a9c0811d0d",
+  "exactRoleCriticalFiles": [
+    {
+      "p": "src/civilization/original-blacksmith-workplace.mjs",
+      "sha256": "64e00edb7e4193301028ec13473b5b8a5c4548c011cf3905e5f4f8c93071c8fe"
+    },
+    {
+      "p": "src/civilization/service-placement.mjs",
+      "sha256": "09a5c342d0e9e4d1a65a1c3ada943ba0865837588dc5e3abf0310b00b08d3440"
+    },
+    {
+      "p": "src/civilization/placement-stage.mjs",
+      "sha256": "0b48eb01fa021ebe022ed2f01261e3eb0fd74f3669a56a3cc7a9bf5811091a28"
+    },
+    {
+      "p": "src/age-of-integration/gameplay-transactions.mjs",
+      "sha256": "448f308895ede6b672b031b5445ffbe8869cf916f6bee1aa68d5133639fa30e2"
+    }
+  ],
+  "commerceEqualNormalized": true,
+  "wrapperOnlyChangesExactOtherTempleBranch": true,
+  "unchangedPriorOfficialRows": 334,
+  "sameForgeSourceContract": true,
+  "changedRuntimeAssets": [
+    "./src/age-of-integration/private-temple-discovery.mjs",
+    "./src/age-of-discovery/commerce-settlement.mjs",
+    "./src/civilization/original-civic-hall.mjs",
+    "./src/civilization/ordinary-desert-village.mjs",
+    "./src/civilization/alpha-building-scope.mjs",
+    "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+    "./assets/civilization/ordinary-desert-production/catalog.json.gz",
+    "./assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+    "./",
+    "./index.html",
+    "./src/app-update.mjs",
+    "./sw-m5.js",
+    "./sw-nonblock-stage.js",
+    "./src/civilization/ordinary-hearth-sanctuary.mjs",
+    "./src/civilization/hearth-open-passages-receiving.mjs",
+    "./assets/civilization/ordinary-desert-production/services/e33b2a9446b1cd6ba1d9ec0420c6680ad4263292f34f85a4dfe6efcaaf4054fa.json.gz",
+    "./assets/civilization/ordinary-desert-production/services/1dbb51b764673db5289ea8dfe06bc209a7fa0666bdab8db808c5ee31ba08726c.json.gz"
+  ],
+  "head337": "a42ffa4a3eca9e091e3895b927c7d941b75c49b2",
+  "diff337": [
+    "assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+    "assets/civilization/ordinary-desert-production/catalog.json.gz",
+    "assets/civilization/ordinary-desert-production/decision.json",
+    "assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+    "assets/civilization/ordinary-desert-production/services/e43bf5745d584cccf97221ee79e5e622b437ddd44d0e123ee41b8b33e851009e.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-23/hearthlane-catalog-337/artifacts/0d0c665e40c6cfab218acb2d4f35f8a51ad506034160215acffed52c9b642c61",
+    "docs/developer-checkpoints/evidence/2026-12-23/hearthlane-catalog-337/artifacts/285afdcba2f53d11abe7cbb173b36bbd114a315e3a9da7e60d9534be7242c5b0",
+    "docs/developer-checkpoints/evidence/2026-12-23/hearthlane-catalog-337/artifacts/29d363f8924ac693aad61c0282d5d7541284848fec4099467a4045b0dbad57d5",
+    "docs/developer-checkpoints/evidence/2026-12-23/hearthlane-catalog-337/artifacts/36631506cc813f071116fbd3061b0afeba2e1f3e146b3b86641dc647b62aeff7",
+    "docs/developer-checkpoints/evidence/2026-12-23/hearthlane-catalog-337/artifacts/382467114d36eab4794d83ec848c19a50aecbe83dcc4c2a2d1316f563c27b469",
+    "docs/developer-checkpoints/evidence/2026-12-23/hearthlane-catalog-337/artifacts/43f49ffd77a9e31c5537016f28dae73ff1219db3b33dee9bedd959077d1fd62a",
+    "docs/developer-checkpoints/evidence/2026-12-23/hearthlane-catalog-337/artifacts/492a4df4fc48a0db1e53bdd0f3a2cb6f2ca3d3e0728aac03e5df3dd3f042296f",
+    "docs/developer-checkpoints/evidence/2026-12-23/hearthlane-catalog-337/artifacts/4d14949703de33c8e0e01c9769d1a394e6f4b1d76b82367e39e9c415bdf30983",
+    "docs/developer-checkpoints/evidence/2026-12-23/hearthlane-catalog-337/artifacts/5451275a36d9a88bde295855707ff9fc1ed1a459c92f3fe4c2799ef680f41872",
+    "docs/developer-checkpoints/evidence/2026-12-23/hearthlane-catalog-337/artifacts/604abdd011e7aacc8286c94660cb626ee9bad60a2e93da3bdbf40dff05b1e9a9",
+    "docs/developer-checkpoints/evidence/2026-12-23/hearthlane-catalog-337/artifacts/96873a264f5b6c07434dcc30114a9c745b1f6095b85611cd12559c4cc9ff4f96",
+    "docs/developer-checkpoints/evidence/2026-12-23/hearthlane-catalog-337/artifacts/9868b09a1ac38a6121c08d3f69abd755f4d17bfc6e6abca4124b37619531f3cf",
+    "docs/developer-checkpoints/evidence/2026-12-23/hearthlane-catalog-337/artifacts/ad2f261ecfa946cbc516db7e723429253b53dfa31340a1b1fb3d08e722ed9628",
+    "docs/developer-checkpoints/evidence/2026-12-23/hearthlane-catalog-337/artifacts/afe94a82a947bd1d63e2110e91b5352a20b2e216215c77e27bc56569d03fe947",
+    "docs/developer-checkpoints/evidence/2026-12-23/hearthlane-catalog-337/artifacts/c95d547b1c9e53ae117f65957ae4ef675fc9a0cc88f916bec7d9e56dae293500",
+    "docs/developer-checkpoints/evidence/2026-12-23/hearthlane-catalog-337/artifacts/ca4527ea558cbe70c1ea048d64f5775efa1b3cb17ec0f59ead72f9f55b22eb55",
+    "docs/developer-checkpoints/evidence/2026-12-23/hearthlane-catalog-337/artifacts/cb023bb1b764746729f5a276b56039fd52d982a35877e1d5c1ae041a6954f709",
+    "docs/developer-checkpoints/evidence/2026-12-23/hearthlane-catalog-337/artifacts/d1db61779c4005fb77f01116c8bb40c3ad7b3c2931960e8061cec353ed6772b7",
+    "docs/developer-checkpoints/evidence/2026-12-23/hearthlane-catalog-337/artifacts/dede7eadc285a73c2f153757b23ea3f24796aefb49b007e72c28aa4c6fe14cbe",
+    "docs/developer-checkpoints/evidence/2026-12-23/hearthlane-catalog-337/artifacts/e43bf5745d584cccf97221ee79e5e622b437ddd44d0e123ee41b8b33e851009e",
+    "docs/developer-checkpoints/evidence/2026-12-23/hearthlane-catalog-337/artifacts/f1cf080a55f505574e6e21518a7b1c672ea798cd877ac014e785a6b108e50e5f",
+    "docs/developer-checkpoints/evidence/2026-12-23/hearthlane-catalog-337/artifacts/fe2ac3360eab4704860c2a202759a9431de864dd12cb275814fd4565aae618e6",
+    "docs/developer-checkpoints/evidence/2026-12-23/hearthlane-catalog-337/entry.json",
+    "docs/developer-checkpoints/evidence/2026-12-23/hearthlane-catalog-337/prefab.json",
+    "docs/developer-checkpoints/evidence/2026-12-23/hearthlane-catalog-337/review.json",
+    "docs/developer-checkpoints/evidence/2026-12-23/hearthlane-catalog-337/site1.json",
+    "docs/developer-checkpoints/evidence/2026-12-23/hearthlane-catalog-337/site2.json",
+    "index.html",
+    "nonblock-stage-assets.json",
+    "recover.html",
+    "src/app-update.mjs",
+    "sw-m5.js",
+    "sw-nonblock-stage.js"
+  ],
+  "conclusion": "Disjoint original-source/placement/role closure; no claim of actual second game until installed proof."
+}

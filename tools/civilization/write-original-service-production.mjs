@@ -119,6 +119,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     assert.ok(approvedSnowLibraryRows.has(entry),'Snow Library requires the typed two-site librarian owner writer');
   for(const entry of entries)if(entry.canonicalId===snowForgeId&&!candidateOnly)
     assert.ok(approvedSnowForgeRows.has(entry),'Snow Forge requires the typed two-site worker and stock owner writer');
+  for(const entry of entries)if(entry.canonicalId===temperateSmallForgeId&&!candidateOnly)
+    assert.ok(approvedTemperateSmallForgeRows.has(entry),'Temperate Small Forge requires genuine typed two-site workday and stock owner review');
   for(const entry of entries)if(entry.canonicalId===barracksId&&!candidateOnly)
     assert.ok(approvedBarracksRows.has(entry),'Barracks requires the typed exact two-site guard owner writer');
   for(const entry of entries)if(entry.canonicalId===temperateGatehouseId&&!candidateOnly)
@@ -218,6 +220,7 @@ const approvedSnowLibraryRows=new WeakSet();
 const approvedHearthReligionRows=new WeakSet();
 const approvedSnowForgeRows=new WeakSet();
 const snowForgeId='r3:blacksmith:snow:medium:1';
+const temperateSmallForgeId='r3:blacksmith:temperate:small:1',approvedTemperateSmallForgeRows=new WeakSet();
 const snowLibraryId='r4:library:snow:medium:01';
 const approvedSnowCivicHallRows=new WeakSet();
 const approvedBarracksRows=new WeakSet();
@@ -337,6 +340,13 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       recordRole(row,pins);
       row.functional='sha256:'+pins[0]+'#'+entry.canonicalId;
       approvedSnowForgeRows.add(row);
+    }
+    if(entry.canonicalId===temperateSmallForgeId){
+      const {verifyReviewedTemperateSmallForge}=await import('./reviewed-temperate-small-forge-job.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const pins=verifyReviewedTemperateSmallForge({entry,sites,artifacts:review.temperateForgeArtifacts,readArtifact:review.readStaffedArtifact,closureSha256:review.temperateForgeClosureSha256});
+      recordRole(row,pins);row.functional='sha256:'+review.temperateForgeArtifacts[0].report+'#'+entry.canonicalId;
+      approvedTemperateSmallForgeRows.add(row);
     }
     if(entry.canonicalId===barracksId){
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);

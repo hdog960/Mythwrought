@@ -171,7 +171,28 @@ export async function openOrdinarySettlement(ports, scope, options = {}) {
   if (!['village','town'].includes(settlementClassForSite(scope?.site))) return settlement;
   const withHealer=await attachOrdinaryVillageHealer(ports,scope,options,settlement);
   const withInstitutions=await attachRegisteredLibraries(ports,scope,options,withHealer);
-  return attachReviewedGeneralStore(ports,scope,options,withInstitutions);
+  const withStore=await attachReviewedGeneralStore(ports,scope,options,withInstitutions);
+  return attachTemperateSmallForge(ports,scope,options,withStore);
+}
+
+// Exact placed Village forge still works with other ordinary roles and their live venues.
+async function attachTemperateSmallForge(ports,scope,{catalog,readCatalog,roads},settlement){
+  if(settlementClassForSite(scope.site)!=='village')return settlement;
+  const world=ports.getWorld(),isCurrent=()=>ports.isCurrent()&&ports.getWorld()===world;
+  if(world?.seed!==scope.seed||!isCurrent())return settlement;
+  const {receipt:placement,paving,placementSha256,pavedStageSha256}=await inspectCombinedVillagePlacement({indexedDB:ports.indexedDB,identity:scope,isCurrent,includePaving:true});
+  const plots=paving&&isCurrent()?readVillageCohortPlacements(placement.request.evidence,placement.outcome):null;
+  if(!plots?.some(plot=>plot.canonicalId==='r3:blacksmith:temperate:small:1'))return settlement;
+  const {openPlacedTemperateSmallForge}=await import('./original-blacksmith-workplace.mjs');
+  const forge=await openPlacedTemperateSmallForge({...ports,isCurrent},{scope,placement,paving,placementSha256,pavedStageSha256},{roads,catalog:catalog??await Promise.resolve().then(readCatalog).catch(()=>null)}).catch(()=>null);
+  if(!forge||!isCurrent())return settlement;
+  const trade=routeStockSettlementVenues([...(settlement?.openCommerce?[settlement]:[]),forge.commerce]);
+  const descriptors=settlement?Object.getOwnPropertyDescriptors(settlement):{},previous=settlement?.observe;
+  return Object.freeze(Object.defineProperties({}, {...descriptors,site:{enumerable:true,value:scope.site},isCurrent:{enumerable:true,value:isCurrent},
+    citizens:{enumerable:true,value:Object.freeze([...settlement?.citizens??[],forge.citizen])},
+    blacksmith:{enumerable:true,value:forge},observe:{enumerable:true,value:()=>previous?.()??forge.observe()},
+    commerce:{enumerable:true,get:()=>trade.commerce},commerceLabel:{enumerable:true,get:()=>trade.commerceLabel},
+    openCommerce:{enumerable:true,value:trade.openCommerce},isTradeAvailable:{enumerable:true,value:trade.isTradeAvailable}}));
 }
 
 async function attachReviewedGeneralStore(ports,scope,{catalog,readCatalog,roads},settlement){
