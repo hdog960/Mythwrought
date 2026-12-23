@@ -54,3 +54,26 @@ test('qualified audience names use an exact public authored audience room, never
  assert.deepEqual(theaterAudience(source),audience);
  for(const change of [s=>{s.routeTargets[0].z=25;},s=>{s.routeTargets[0].name='winter lobby';},s=>{s.rooms[0].uses=['audience-area'];},s=>{s.routeTargets.push({...audience,name:'second audience'});},s=>{s.rooms.push(structuredClone(s.rooms[0]));}]){const b=structuredClone(source);change(b);assert.throws(()=>theaterAudience(b),/one source-authored/);}
 });
+test('matching the one authored audience-room name permits an exact spectator target, never an arbitrary room',()=>{
+ const audience={name:'Cross-aisle auditorium',x:16,y:2,z:18};
+ const room={name:audience.name,uses:['audience-area'],bounds:{x0:7,x1:28,z0:11,z1:23}};
+ const source={category:'theater',features:['audience-area'],rooms:[room],routeTargets:[audience]};
+ assert.deepEqual(theaterAudience(source),audience);
+ assert.throws(()=>theaterAudience({...source,routeTargets:[{...audience,z:24}]}));
+ assert.throws(()=>theaterAudience({...source,routeTargets:[audience,{...audience,x:17}]}));
+ assert.throws(()=>theaterAudience({...source,rooms:[{...room,uses:['backstage']}]}));
+});
+test('paired reviewer demands both exact door identities and complete grounded roundtrips',{skip:!process.env.BUILDER},async()=>{
+ const {openPendingTheater,theaterInputs}=await import('../tools/civilization/paired-theater-frontage.mjs');
+ const {verifyPairedTheaterDoorTrips}=await import('../tools/civilization/ordinary-theater-admission-ticket.mjs');
+ const {tradePlacementTransform}=await import('../src/civilization/trade-materializer.mjs');
+ const src={canonicalId:'r2:theater:enchanted-forest:medium:02',sourceVersion:'f16ad70dcd049ba5d861dc7690da544ab7fb965c6abab60d07926bbf45544772',placementContractSha256:'5242a31f28a86994f723f8729c7f876f20f567222948afe531bbdb6e1fa91461'};
+ const h=await openPendingTheater(process.env.BUILDER,src),source=theaterInputs(h,src,{classification:'village',biome:h.biome}),plot={origin:[10,10,20],turns:1};
+ const at=tradePlacementTransform(source.blueprint,plot),goal=at([19.5,2,21.5],0),start=[100.5,10,200.5];
+ const doors=source.placement.entrances.map(d=>at(d.at)),center=([x,y,z])=>[x+.5,y,z+.5];
+ assert.deepEqual(theaterSpectatorRouteEndpoints(source.blueprint,1).from,[20,2,2]);
+ const route=i=>[start,center(doors[i]),goal],trip=points=>({completed:points.map(point=>({point,reached:{x:point[0],feet:point[1],z:point[2],seed:3,onGround:true,creative:false}}))});
+ const r={orientation:{originalDoor:doors[0],facing:'east'},route:route(0),inward:trip(route(0)),outward:trip(route(0).toReversed()),extraDoorTrips:[{doorIndex:1,door:{at:doors[1],facing:'east'},route:route(1),inward:trip(route(1)),outward:trip(route(1).toReversed())}]};
+ verifyPairedTheaterDoorTrips(source,plot,r,3,goal);
+ for(const change of [q=>q.extraDoorTrips=[],q=>q.extraDoorTrips[0].door.at=doors[0],q=>{q.extraDoorTrips[0].route=route(0);q.extraDoorTrips[0].inward=trip(route(0));q.extraDoorTrips[0].outward=trip(route(0).toReversed());},q=>q.extraDoorTrips[0].outward.completed.pop(),q=>q.extraDoorTrips[0].inward.completed[1].reached.onGround=false]){const bad=structuredClone(r);change(bad);assert.throws(()=>verifyPairedTheaterDoorTrips(source,plot,bad,3,goal));}
+});

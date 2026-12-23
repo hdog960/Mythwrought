@@ -1,13 +1,12 @@
 // Developer-only stock detached ordinary theater hill: actual six-bank stages, no approval.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {prepareOrdinaryTheaterHill} from '../../src/civilization/ordinary-theater-hill.mjs';
+import {prepareOrdinaryTheaterHill,ordinaryTheaterHillDoorLanes} from '../../src/civilization/ordinary-theater-hill.mjs';
 import {draftVillagePlacementStorage} from '../../src/civilization/placement-save-repair.mjs';
 import {mountSettlementConstruction,prepareSettlementMaterializer} from '../../src/civilization/settlement-materializer.mjs';
 import {openM2World,planM2WorldChoice} from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import {consecutiveVillageRoadStages,encodeVillagePlacementStage,openVillagePlacementStage} from '../../src/civilization/placement-stage.mjs';
 import {prepareVillageRoadPlacement} from '../../src/civilization/road-placement.mjs';
-import {tradePlacementTransform} from '../../src/civilization/trade-materializer.mjs';
 import {surveyPairedTheater,checkTheaterSupport,verifyMountedTheater} from './paired-theater-frontage.mjs';
 const js=JSON.stringify, hash=x=>createHash('sha256').update(js(x)).digest('hex'), key=at=>at.join(',');
 const same=(a,b)=>js(a)===js(b),fail=(reason,at)=>({ok:false,reason,at});
@@ -16,14 +15,14 @@ export async function stageOrdinaryTheaterHill({world,site,before,source,handle,
   current,reservedAt,blockedXZ,roadBiomeAllowed,roadReservedAt,bounds,lotBudget}){
  const [x,y,z]=pose.origin,[w,h,d]=contract.dimensions,[width,depth]=pose.turns%2?[d,w]:[w,d],lot=x+','+z;
  const scope={site:site.id,seed:world.seed,generator:world.base.generationProfile.generator},beforeSha256=hash(before);
- const footprint={min:[x,z],max:[x+width,z+depth]};
+ const basis=Array.isArray(input.placements)?source.turnContracts?.find(r=>r.turns===pose.turns)?.placementContractSha256:source.placementContractSha256;
+ const choices=input.placements??[input.placement];
+ const course=ordinaryTheaterHillDoorLanes(contract,pose);
  const fresh=()=>current()&&!lotBudget.overallExpired()&&!lotBudget.expired(lot);
  if(!fresh()||site.classification!=='village'||!['enchanted-forest','mountain'].includes(site.biome)||scope.generator!=='mythwrought-world-ascension-v120'||
    contract.orientations.length!==1||contract.orientations[0]!==pose.turns||
-   !input.placements?.includes(contract)||contract.entrances.length!==1||input.blueprint.category!=='theater'||
-   !source.turnContracts?.some(r=>r.turns===pose.turns&&r.placementContractSha256===hash(contract)))return fail('invalid-ordinary-theater-hill');
- const front=tradePlacementTransform(input.blueprint,pose)(contract.entrances[0].at),[dx,dz]=[[0,-1],[1,0],[0,1],[-1,0]][pose.turns];
- const course=new Set(Array.from({length:8},(_,i)=>[front[0]+dx*(i+1),front[2]+dz*(i+1)].join(',')));
+   !choices.includes(contract)||!course||input.blueprint.category!=='theater'||
+   basis!==hash(contract)||!input.placements&&handle.turns!==pose.turns)return fail('invalid-ordinary-theater-hill');
  const probes=[...forestProofs.values()].filter(([a,b,c])=>a>=x-1&&a<x+width+1&&c>=z-1&&c<z+depth+1||course.has([a,c].join(',')));
  const planned=prepareOrdinaryTheaterHill(world,{scope,before:js(before),beforeSha256,site,pose,contract,probes,reservedAt,current:fresh});
  if(!planned.ok)return planned;
@@ -36,7 +35,7 @@ export async function stageOrdinaryTheaterHill({world,site,before,source,handle,
    assert.equal(loaded.source,'primary');assert.equal(loaded.world.base.generationProfile.generator,scope.generator);
    mountSettlementConstruction(loaded.world,port,{includePack3:true,allowCompactPack1:true});return loaded.world;};
  const detached=draftVillagePlacementStorage(scope.seed,before),{brush,trees}=planned.rows;
- const readSource=()=>fresh()&&hash(input.blueprint)===source.sourceVersion&&hash(contract)===source.turnContracts.find(p=>p.turns===pose.turns)?.placementContractSha256;
+ const readSource=()=>fresh()&&hash(input.blueprint)===source.sourceVersion&&hash(contract)===basis;
  checkTheaterSupport(planned.view,candidate,reservedAt);
  const materializer=await prepareSettlementMaterializer({world,survey:{site,plots:[{candidate}],isCurrent:readSource,ordinaryTheaterHill:planned.proof},
    catalog:{get:id=>id===source.canonicalId?{sourceVersion:source.sourceVersion,placement:contract}:null,
@@ -54,8 +53,8 @@ export async function stageOrdinaryTheaterHill({world,site,before,source,handle,
  const replacedByRoad=new Set(final.road.map(c=>key(c.at)));
  for(const {at,state} of brush.edits)if(!replacedByRoad.has(key(at))&&reopened.get(...at)!==state.id)return fail('theater-hill-fill-lost',at);
  const walks=verifyMountedTheater(reopened,{...input,placement:contract},candidate,road.route);
- return {ok:true,state:'detached-ordinary-theater',metrics,selectedContract:{basis:'single-trade-constructor',turnBasisSha256:handle.turnBasisSha256,
-   placementContractSha256:hash(contract),turns:pose.turns},pose,foundationCells:candidate.plan.foundationCells,contacts:contract.foundations.length,
+ return {ok:true,state:'detached-ordinary-theater',metrics,...(input.placements&&{selectedContract:{basis:'single-trade-constructor',turnBasisSha256:handle.turnBasisSha256,
+   placementContractSha256:hash(contract),turns:pose.turns}}),pose,foundationCells:candidate.plan.foundationCells,contacts:contract.foundations.length,
    approaches:candidate.approaches,route:road.route,hill:{fills:brush.edits.length,authenticCanopyCells:trees.cells.length,brushSha256:hash(brush)},
    entrances:walks.map(w=>({door:w.entrance,forward:w.forward.ok,reverse:w.reverse.ok})),ordinary:{placement,paving:paved.record,scope}};
 }

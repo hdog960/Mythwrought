@@ -10,3 +10,20 @@ test('real source-suppressed Snow legacy owners never authorize a coarse mask re
   assert.equal(snowLegacyGroveSuppressedByClimate(seed,tree),true);assert.equal(snowLegacyGroveSuppressedByClimate(-1,tree),false);assert.equal(suppressedSnowLegacyGrove({seed},district,tree),false);
  }
 });
+test('Winterglass source district releases an actually suppressed tree but retains a real neighboring Snow grove',async()=>{
+ const {FourRegionWorld,fourRegionProfile}=await import('../src/manual-biomes/profile-world.mjs');
+ const {Pack2LiveWorld}=await import('../src/pack2-world.mjs');
+ const {mountSettlementConstruction}=await import('../src/civilization/settlement-materializer.mjs');
+ const seed=1417612859,base=new FourRegionWorld(seed,fourRegionProfile(seed,'mythwrought-world-ascension-v120')),world=new Pack2LiveWorld(base),m=new Map();
+ mountSettlementConstruction(world,{getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)},{includePack3:true,allowCompactPack1:true});
+ const before=JSON.stringify(world.save());
+ const district=liveVoxelDistrict(seed,-27,-70,(...a)=>base.legacyBlockAt(...a));
+ const tree=district.trees.find(t=>t.origin.join()===('-3443,7,-8910'));assert.equal(tree.cells.length,58);
+ assert(tree.cells.every(([x,y,z,id])=>world.get(x,y,z)!==id));
+ assert.equal(suppressedSnowLegacyGrove(world,district,tree),true);
+ const neighbor=liveVoxelDistrict(seed,-28,-70,(...a)=>base.legacyBlockAt(...a));
+ const retained=neighbor.trees.find(t=>t.origin.join()===('-3575,4,-8943'));assert.equal(retained.cells.length,65);
+ assert(retained.cells.every(([x,y,z,id])=>world.get(x,y,z)===id));
+ assert.equal(suppressedSnowLegacyGrove(world,neighbor,retained),false);
+ assert.equal(JSON.stringify(world.save()),before);assert.equal(world.edits.size,0);
+});

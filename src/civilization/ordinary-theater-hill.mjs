@@ -29,19 +29,31 @@ function derive(world,input){
  return {ok:true,rows:{trees,brush},view:prestigeBearingGapView(view,brush.edits.map(e=>({at:e.at,fill:e.state.id})))};
 }
 
+// Only an authenticated single entrance or the original adjacent pair may
+// contribute hill clearance probes. Both five-step road approaches remain verified.
+export function ordinaryTheaterHillDoorLanes(contract,pose){
+ const doors=contract?.entrances,origin=pose?.origin,[w,,d]=contract?.dimensions??[];
+ if(!Array.isArray(doors)||![1,2].includes(doors.length)||!Array.isArray(origin)||origin.length!==3||!origin.every(Number.isSafeInteger)||
+    !Number.isSafeInteger(w)||!Number.isSafeInteger(d)||!contract.orientations?.includes(pose.turns)||
+    !doors.every(q=>Array.isArray(q.at)&&q.at.length===3&&q.at.every(Number.isSafeInteger)))return null;
+ if(doors.length===2){const [a,b]=doors.map(q=>q.at);if(a[1]!==b[1]||a[2]!==b[2]||Math.abs(a[0]-b[0])!==1)return null;}
+ const [dx,dz]=[[0,-1],[1,0],[0,1],[-1,0]][pose.turns]??[];if(!Number.isSafeInteger(dx)||!Number.isSafeInteger(dz))return null;
+ const [x,,z]=origin,lanes=new Set();
+ for(const {at:[u,,v]} of doors){const [a,b]=orientFoundationContact(u,v,w,d,pose.turns);
+   for(let i=1;i<=8;i++)lanes.add([x+a+dx*i,z+b+dz*i].join(','));}
+ return lanes;
+}
 /** This read-only proof does not survive serialization; original bytes and whole
  * terrain source are independently checked on the eventual pristine draft. */
 export function prepareOrdinaryTheaterHill(world,input){
  const {scope,before,site,pose,contract,probes,reservedAt,current}=input??{};
  if(!scope||scope.site!==site?.id||scope.generator!=='mythwrought-world-ascension-v120'||typeof before!=='string'||
     !Array.isArray(pose?.origin)||pose.origin.length!==3||!pose.origin.every(Number.isSafeInteger)||
-    !contract?.orientations?.includes(pose.turns)||contract.entrances.length!==1||!Array.isArray(probes)||
+    !contract?.orientations?.includes(pose.turns)||!Array.isArray(probes)||
     typeof reservedAt!=='function'||typeof current!=='function')return fail('invalid-theater-hill-receipt');
  const [x,,z]=pose.origin,[w,,d]=contract.dimensions,[width,depth]=pose.turns%2?[d,w]:[w,d];
- const [dx,dz]=[[0,-1],[1,0],[0,1],[-1,0]][pose.turns]??[];
- const [doorX,,doorZ]=contract.entrances[0].at,[u,v]=orientFoundationContact(doorX,doorZ,w,d,pose.turns);
- const lanes=new Set(Array.from({length:8},(_,i)=>[x+u+dx*(i+1),z+v+dz*(i+1)].join(',')));
- if(!Number.isSafeInteger(dx)||!Number.isSafeInteger(dz)||probes.some(at=>!Array.isArray(at)||at.length!==3||
+ const lanes=ordinaryTheaterHillDoorLanes(contract,pose);
+ if(!lanes||probes.some(at=>!Array.isArray(at)||at.length!==3||
    !at.every(Number.isSafeInteger)||!lanes.has([at[0],at[2]].join(','))&&
    !(at[0]>=x-1&&at[0]<x+width+1&&at[2]>=z-1&&at[2]<z+depth+1)))return fail('unrelated-theater-hill-canopy');
  const selected={...structuredClone({scope,before,site,pose,contract,probes,beforeSha256:input.beforeSha256}),reservedAt,current};

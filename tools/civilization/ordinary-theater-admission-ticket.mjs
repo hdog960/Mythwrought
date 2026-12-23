@@ -44,6 +44,14 @@ export function theaterAudience(blueprint){
   // Authenticated original authors may name a public spectator point after the
   // setting, e.g. winter audience. Require one real public audience room and
   // one explicitly audience-named target inside it; never guess a lobby point.
+  // Some exact originals describe the public spectator destination by the
+  // room's authored name (auditorium, three-bay room, etc.), not a magic word.
+  const namedRooms=(blueprint.rooms??[]).filter(r=>r.uses?.includes('audience-area'));
+  if(namedRooms.length===1&&typeof namedRooms[0].name==='string'&&namedRooms[0].name.length){
+   const room=namedRooms[0],b=room.bounds;
+   const named=readOriginalTradeRouteTargets(blueprint).filter(t=>t.name===room.name&&t.x>=b.x0&&t.x<=b.x1&&t.z>=b.z0&&t.z<=b.z1);
+   if(named.length===1)return named[0];
+  }
   const rooms=(blueprint.rooms??[]).filter(r=>r.uses?.includes('audience-area')&&r.uses?.includes('public-circulation'));
   if(rooms.length===1){const b=rooms[0].bounds;
    const eligible=readOriginalTradeRouteTargets(blueprint).filter(t=>/^[a-z]+(?:[ -][a-z]+)*[ -]audience$/i.test(t.name)&&t.x>=b.x0&&t.x<=b.x1&&t.z>=b.z0&&t.z<=b.z1);
@@ -54,11 +62,11 @@ export function theaterAudience(blueprint){
  return matches[0];
 }
 
-export function theaterSpectatorRouteEndpoints(blueprint){
+export function theaterSpectatorRouteEndpoints(blueprint,doorIndex=0){
  const audience=theaterAudience(blueprint);
  const doors=blueprint.openings.filter(o=>o.type==='entrance');
- assert.equal(doors.length,1,'Expected one exact theater entrance');
- const [door]=doors;
+ assert([1,2].includes(doors.length)&&Number.isSafeInteger(doorIndex)&&doorIndex>=0&&doorIndex<doors.length,'Expected exact theater entrance');
+ const door=doors[doorIndex];
  const from=[door.x,door.y,door.z+1],goal=[audience.x,audience.y,audience.z];
  const cells=new Map(blueprint.voxels.map(v=>[[v.x,v.y,v.z].join(),v]));
  for(const [x,y,z] of [from,goal]){
@@ -72,8 +80,9 @@ export async function inspectOrdinaryPassiveTheaterSource(builder,request){
  assert.equal(request.producer,'frozen-builder');
  const handle=await openPendingTheater(builder,source);
  const input=theaterInputs(handle,source,site),{blueprint,placement}=input;
- assert.equal(placement.entrances.length,1,'This installed protocol currently covers one authored theater door');
+ assert([1,2].includes(placement.entrances.length),'Expected authenticated single or adjacent paired theater doors');
  const {audience}=theaterSpectatorRouteEndpoints(blueprint);
+ if(placement.entrances.length===2)theaterSpectatorRouteEndpoints(blueprint,1);
  const props=readPreparedInactiveTheaterFixtures(blueprint,source.sourceVersion)??[];
  assert(!blueprint.voxels.some(v=>v.operational||v.workingMechanics||v.commerce||v.job),
   'A functional authored fixture needs its role-specific receiver');
@@ -102,7 +111,7 @@ function bindSlot(bytes,pin){
 }
 
 const fastPolicy='native-full-plus-installed-representative-v1';
-function movementObligation(source,policy){if(policy===undefined)return {};assert.equal(policy,fastPolicy);theaterFastSourceChoices(source.blueprint,source.fastStairs);return {movementPolicy:fastPolicy};}
+function movementObligation(source,policy){if(policy===undefined)return {};assert.equal(policy,fastPolicy);assert.equal(source.placement.entrances.length,1);theaterFastSourceChoices(source.blueprint,source.fastStairs);return {movementPolicy:fastPolicy};}
 export async function compileOrdinaryTheaterTicket({builder,requests,movementPolicy}){
  assert(requests?.length===2,'Two authentic bound Village requests required');
  const [a,b]=requests.map(({bytes,sha256})=>bindSlot(bytes,sha256));
@@ -153,12 +162,31 @@ export function verifyOrdinaryTheaterNative(binding,pairBytes,summaryBytes){
  assert.deepEqual(summary.pose,{origin:plot.origin,turns:plot.turns});
  if(ticket.subject.turnBasisSha256)assert.deepEqual(summary.selectedContract,{basis:'single-trade-constructor',
   turns:plot.turns,turnBasisSha256:ticket.subject.turnBasisSha256,placementContractSha256:selected.placementContractSha256});
- assert(paved.road.length&&summary.entrances?.length===1&&summary.entrances.every(e=>e.forward&&e.reverse));
+ assert(paved.road.length&&summary.entrances?.length===source.placement.entrances.length&&summary.entrances.every(e=>e.forward&&e.reverse));
  return {schema:'mythwrought.ordinary-theater-native-deposit.v1',ticketSha256,slotIndex,requestSha256:slot.requestSha256,
   ordinarySha256:sha(pairBytes),summarySha256:sha(summaryBytes),stages:[sha(placement),sha(paving)],scope,plot,selected,
   roads:paved.road.map(c=>c.at.join(',')),banks:Object.fromEntries(Object.entries(paved.staged).map(([k,v])=>[k,hash(v)])),authority:false};
 }
 
+// For adjacent paired entrances require both actual grounded roundtrips, source
+// identity, the shared road start and the authored audience endpoint. A report
+// with two copies of the first door cannot qualify a source with two leaves.
+export function verifyPairedTheaterDoorTrips(source,plot,report,seed,goal){
+ const expected=source.placement.entrances.map(d=>tradePlacementTransform(source.blueprint,plot)(d.at));
+ if(expected.length===1){assert(!report.extraDoorTrips?.length);return;}
+ assert.equal(expected.length,2);assert.equal(report.extraDoorTrips?.length,1);
+ const facing=['north','east','south','west'][plot.turns];
+ const trips=[{doorIndex:0,door:{at:report.orientation.originalDoor,facing:report.orientation.facing},route:report.route,inward:report.inward,outward:report.outward},...report.extraDoorTrips];
+ for(const [i,t] of trips.entries()){
+  assert.equal(t.doorIndex,i);assert.deepEqual(t.door.at,expected[i]);assert.equal(t.door.facing,facing);
+  assert.deepEqual(t.route[0],report.route[0]);assert.deepEqual(t.route.at(-1),goal);
+  assert(t.route.some(([x,y,z])=>Math.floor(x)===expected[i][0]&&Math.floor(z)===expected[i][2]&&Math.abs(y-expected[i][1])<=.1),'Route never crossed exact authored door');
+  for(const [trip,points] of [[t.inward,t.route],[t.outward,t.route.toReversed()]]){
+   assert.deepEqual(trip.completed.map(s=>s.point),points);
+   for(const {point:[x,y,z],reached:r} of trip.completed)assert(r.seed===seed&&r.onGround&&r.creative===false&&Math.abs(r.feet-y)<=.025&&Math.hypot(r.x-x,r.z-z)<=.18);
+  }
+ }
+}
 /** Verifies the actual browser result and its original audience target before an unsigned ordinary site handoff. */
 export function verifyOrdinaryTheaterInstalled(binding,deposit,reportBytes,{front,inside,returned}){
  const report=JSON.parse(reportBytes),{ticket,source}=binding;
@@ -178,6 +206,7 @@ export function verifyOrdinaryTheaterInstalled(binding,deposit,reportBytes,{fron
   for(const {point:[x,y,z],reached:r} of trip.completed)assert(r.seed===deposit.scope.seed&&r.onGround&&r.creative===false&&
    Math.abs(r.feet-y)<=.025&&Math.hypot(r.x-x,r.z-z)<=.18);
  }
+ verifyPairedTheaterDoorTrips(source,deposit.plot,report,deposit.scope.seed,goal);
  const at=tradePlacementTransform(source.blueprint,deposit.plot);
  const sections=[...new Set(source.blueprint.voxels.map(v=>physicalRegionAt(...at([v.x,v.y,v.z])).key))].sort();
  assert.deepEqual(report.ownerCoverage.keys,sections);

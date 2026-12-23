@@ -43,7 +43,7 @@ const P=openVillagePlacementStage(placement,scope).stage,R=openVillagePlacementS
 const pose=P.plots[0], handle=await openPendingTheater(builder,source),input=theaterInputs(handle,source,site),original=input.blueprint;
 assert.equal(original.category,'theater');
 const identity=describeProceduralSettlement(site);
-assert(identity&&prepared.review.entrances.length===1);
+assert(identity&&[1,2].includes(prepared.review.entrances.length)&&(!fastMode||prepared.review.entrances.length===1));
 const threshold=prepared.review.entrances[0], lane=data.approaches[0], globalAt=tradePlacementTransform(original,pose);
 const authoredCells=original.voxels.map(v=>[v.x,v.y,v.z]);
 const exactStairs=requiresAuthoredStageStairs(original)?readPreparedAuthoredStageStairs(original,source.sourceVersion):[];assert(Array.isArray(exactStairs));
@@ -58,10 +58,12 @@ const mounted=await inspectSavedVillageStage(paving,async world=>{
   assert.ok(walk?.forward.ok&&walk.reverse.ok);
   const road=data.route.slice(0,-1).map(([x,y,z])=>[x+.5,world.get(x,y-1,z)===71?pavedRoadPosition(world,x,y,z).feet:y,z+.5]);
   // Reach the real authored spectator area, not merely an empty cell beside the door.
-  const {from,goal}=theaterSpectatorRouteEndpoints(original);
+  const {goal}=theaterSpectatorRouteEndpoints(original);
   const key=at=>at.join(','), authoredFloor=new Set(original.voxels.filter(v=>v.kind==='floor').map(v=>key([v.x,v.y+1,v.z])));
   const center=([x,y,z])=>globalAt([x+.5,y,z+.5],0);
   const clear=at=>{const [x,y,z]=center(at);return authoredFloor.has(key(at))&&!collides(world,x,y,z)&&collides(world,x,y-.002,z);};
+  const insideFor=doorIndex=>{
+  const {from}=theaterSpectatorRouteEndpoints(original,doorIndex);
   assert(clear(from)&&clear(goal),'not grounded on the authored spectator floor');
   const queue=[from], seen=new Map([[key(from),null]]);
   for(const next of queue){
@@ -77,18 +79,29 @@ const mounted=await inspectSavedVillageStage(paving,async world=>{
   assert(seen.has(key(goal)),'no grounded route to original spectators');
   const inside=[];for(let at=goal;at;at=seen.get(key(at)))inside.unshift(center(at));
   assert(inside.length<=256,'bounded spectator route overflow');
+  return inside;};
+  const inside=insideFor(0);
+  const extraDoors=prepared.review.entrances.slice(1).map((door,i)=>{
+    const doorIndex=i+1,walk=inspectWalkableSettlementEntrance(world,{plan:{entrances:[door]},approaches:[data.approaches[doorIndex]]},door);
+    assert(walk?.forward.ok&&walk.reverse.ok);
+    const [x,y,z]=data.route.at(-1),tip=[x+.5,world.get(x,y-1,z)===71?pavedRoadPosition(world,x,y,z).feet:y,z+.5];
+    return {doorIndex,door,walk,road:[...road,tip],inside:insideFor(doorIndex)};});
   const stairs=exactStairs.map((stair,index)=>{const expected=expectedStairs[index],row=world.manual14Layer?.get(expected.at);assert.deepEqual([row?.asset,row?.numericId,row?.orientation,row?.variant],[expected.asset,expected.numericId,expected.orientation,expected.variant]);const clear=checkStageStairRoute(world,globalAt,stair,true);assert(clear.forward&&clear.reverse,'authored stage stair obstructed');return {...expected,lower:globalAt(stair.lowerTarget,0),upper:globalAt(stair.upperTarget,0),clear};});
   const extraRoutes=[];
   if(fastMode){for(const target of input.targets){const destination=[target.x,target.y,target.z];if(key(destination)===key(goal))continue;
     assert(clear(destination),'Missing current authored standing target '+target.name);const q=[goal],visited=new Map([[key(goal),null]]);
     for(const next of q){if(key(next)===key(destination))break;for(const [dx,dz] of [[0,1],[1,0],[-1,0],[0,-1]]){const p=[next[0]+dx,next[1],next[2]+dz];if(visited.has(key(p))||!clear(p))continue;const a=center(next),b=center(p);if(!Array.from({length:9},(_,i)=>i*.125).every(t=>!collides(world,...a.map((v,i)=>v+(b[i]-v)*t))))continue;visited.set(key(p),next);q.push(p);}}
     assert(visited.has(key(destination)),'No genuine grounded audience-to-target route: '+target.name);const points=[];for(let p=destination;p;p=visited.get(key(p)))points.unshift(center(p));extraRoutes.push({name:target.name,points});}}
-  const result={walk,road,inside,audience:center(goal),stairs,extraRoutes};
+  const result={walk,road,inside,audience:center(goal),stairs,extraRoutes,...(extraDoors.length&&{extraDoors})};
   if(fastMode){const {compileTheaterFastRoute}=await import('../tools/civilization/theater-fast-route-complement.mjs');result.fast=compileTheaterFastRoute({world,...result,threshold});}
   return result;
 },{allowCompactPack1:true});
 const doorway=mounted.walk.course.map(({x,feet,z})=>[x+.5,feet,z+.5]);
 const route=mounted.road.concat(doorway,mounted.inside.filter((p,i)=>i!==0||!p.every((n,j)=>Math.abs(n-doorway.at(-1)[j])<.04)));
+const extraDoorRoutes=(mounted.extraDoors??[]).map(({doorIndex,door,walk,road,inside})=>{
+ const points=walk.course.map(({x,feet,z})=>[x+.5,feet,z+.5]);
+ return {doorIndex,door,route:road.concat(points,inside.filter((p,i)=>i!==0||!p.every((v,j)=>Math.abs(v-points.at(-1)[j])<.04)))};
+});
 const expected=[sha(placement),sha(paving)];
 const banks=image=>Object.fromEntries(Object.entries(image).map(([k,v])=>[k,hash(v)]));
 // The road's far end is where the front view is taken. A bent road may end beside the building, so that is only recorded.
@@ -312,6 +325,13 @@ try{
       report.inside=sha(await page.screenshot({path:resolve(out,'inside.png')}));
     }
   }
+  if(extraDoorRoutes.length){report.extraDoorTrips=[];for(const d of extraDoorRoutes){
+    const inward=await walkStockStopBatch(page,d.route,0,210000);
+    assert.equal(inward.completed.length,d.route.length,JSON.stringify(inward.blocked));
+    const outward=await walkStockStopBatch(page,d.route.toReversed(),0,210000);
+    assert.equal(outward.completed.length,d.route.length,JSON.stringify(outward.blocked));
+    report.extraDoorTrips.push({...d,inward,outward});await progress('extra-door-'+d.doorIndex);
+  }}
   await aimStockVoxel(page,threshold.at,2);
   report.returnView=await takeExterior('return','returned.png');
   if(!fastMode)report.ownerCoverage=await coverage;
