@@ -1,0 +1,178 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1775983142,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1775983142:-2:-6",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      -1118,
+      10,
+      -4247
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 11,
+    "bearingSamples": 21,
+    "surfaceMaterials": [
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 192,
+  "villageInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:library:enchanted-forest:small:01",
+      "sourceVersion": "c38ffbe5b3907690b01906ea9a2cf044ee28cd34a73e5e15582a0cb5b87f124f",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 4,
+      "attempts": 894,
+      "indexedRefusals": 805,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "clearance": 83,
+        "plot-surface": 805,
+        "unconnected-plot": 3,
+        "road": 2
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          -1088,
+          13,
+          -4269
+        ],
+        "turns": 0,
+        "foundations": 96,
+        "stageSha256": "6ddac96616daa518244f751a09e8cbc17fe9fd5febb0cdabfae879ec22235829",
+        "mountedEntrances": [
+          {
+            "at": [
+              -1078,
+              15,
+              -4268
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "reading-room",
+              "entranceToRoom": 5,
+              "forward": 5,
+              "reverse": 5
+            },
+            {
+              "kind": "collections",
+              "entranceToRoom": 15,
+              "forward": 15,
+              "reverse": 15
+            },
+            {
+              "kind": "catalogue",
+              "entranceToRoom": 15,
+              "forward": 15,
+              "reverse": 15
+            },
+            {
+              "kind": "lore-archive",
+              "entranceToRoom": 17,
+              "forward": 17,
+              "reverse": 17
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                -1075,
+                16,
+                -4265
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1072,
+                16,
+                -4263
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1071,
+                16,
+                -4260
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1071,
+                16,
+                -4257
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1072,
+                16,
+                -4254
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1073,
+                16,
+                -4252
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1075,
+                16,
+                -4251
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1084,
+                15,
+                -4260
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                -1074,
+                15,
+                -4256
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "pavedStageSha256": "c07b84a564b6a7e7a66753260600740f72173ef709231299f9ac393901f8bc2d"
+      }
+    }
+  ],
+  "worldMilliseconds": 7529,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 58889
+}

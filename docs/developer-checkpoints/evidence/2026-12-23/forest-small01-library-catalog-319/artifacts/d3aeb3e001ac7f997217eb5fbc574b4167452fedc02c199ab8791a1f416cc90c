@@ -1,0 +1,180 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:-1:1",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      -385,
+      8,
+      1156
+    ],
+    "radius": 16,
+    "minY": 6,
+    "maxY": 8,
+    "bearingSamples": 20,
+    "surfaceMaterials": [
+      403,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 192,
+  "villageInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:library:enchanted-forest:small:01",
+      "sourceVersion": "c38ffbe5b3907690b01906ea9a2cf044ee28cd34a73e5e15582a0cb5b87f124f",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 13,
+      "attempts": 615,
+      "indexedRefusals": 568,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "clearance": 28,
+        "plot-surface": 568,
+        "unconnected-plot": 3,
+        "road": 14,
+        "entrance": 1
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          -328,
+          14,
+          1176
+        ],
+        "turns": 0,
+        "foundations": 247,
+        "stageSha256": "1cc838b5c6145102dfaf5747106cc8b837756514dbc4a53cfcc8a68255a68d91",
+        "mountedEntrances": [
+          {
+            "at": [
+              -318,
+              16,
+              1177
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "reading-room",
+              "entranceToRoom": 5,
+              "forward": 5,
+              "reverse": 5
+            },
+            {
+              "kind": "collections",
+              "entranceToRoom": 15,
+              "forward": 15,
+              "reverse": 15
+            },
+            {
+              "kind": "catalogue",
+              "entranceToRoom": 15,
+              "forward": 15,
+              "reverse": 15
+            },
+            {
+              "kind": "lore-archive",
+              "entranceToRoom": 17,
+              "forward": 17,
+              "reverse": 17
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                -315,
+                17,
+                1180
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -312,
+                17,
+                1182
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -311,
+                17,
+                1185
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -311,
+                17,
+                1188
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -312,
+                17,
+                1191
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -313,
+                17,
+                1193
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -315,
+                17,
+                1194
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -324,
+                16,
+                1185
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                -314,
+                16,
+                1189
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "pavedStageSha256": "4e76885ef6391d5e12760cd4f4b3f9bfaf9ee6f710b2a788e1f7465d47a338d7"
+      }
+    }
+  ],
+  "worldMilliseconds": 8348,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 43135
+}
