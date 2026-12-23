@@ -1,0 +1,206 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 167826651,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:167826651:0:-1",
+    "classification": "village",
+    "biome": "mountain",
+    "center": [
+      384,
+      17,
+      -264
+    ],
+    "radius": 16,
+    "minY": 11,
+    "maxY": 17,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      401,
+      402,
+      502,
+      504,
+      505,
+      506
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 96,
+  "villageInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:healers-house:mountain:small:01",
+      "sourceVersion": "c857423b15d1cd8d2eb5245e667c77617b8e869f94bf0c88270ccd90a81b98b0",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 7,
+      "indexedRefusals": 3,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "surface-rise": 1,
+        "unconnected-plot": 3,
+        "foundation-depth": 2
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          371,
+          18,
+          -277
+        ],
+        "turns": 0,
+        "foundations": 238,
+        "stageSha256": "ba613c6a2f01b50c0c8cab0b1a3c2259794e3c228e7b49fb2736abd9fd52bd30",
+        "mountedEntrances": [
+          {
+            "at": [
+              382,
+              20,
+              -276
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "waiting",
+              "entranceToRoom": 4,
+              "forward": 4,
+              "reverse": 4
+            },
+            {
+              "kind": "treatment",
+              "entranceToRoom": 15,
+              "forward": 15,
+              "reverse": 15
+            },
+            {
+              "kind": "recovery",
+              "entranceToRoom": 21,
+              "forward": 21,
+              "reverse": 21
+            },
+            {
+              "kind": "medicine-cabinet",
+              "entranceToRoom": 18,
+              "forward": 18,
+              "reverse": 18
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                385,
+                21,
+                -274
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                385,
+                21,
+                -271
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                378,
+                21,
+                -270
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                373,
+                21,
+                -267
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                375,
+                21,
+                -265
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                386,
+                21,
+                -264
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                379,
+                21,
+                -263
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                379,
+                21,
+                -260
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                389,
+                21,
+                -259
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                380,
+                21,
+                -257
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                384,
+                20,
+                -267
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                386,
+                20,
+                -263
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "pavedStageSha256": "cc2fd48f70c89f33f6de96112f414b4c796420afcac8b94659eef7756d395df7"
+      }
+    }
+  ],
+  "worldMilliseconds": 12128,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 24683
+}
