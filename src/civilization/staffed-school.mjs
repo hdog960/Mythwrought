@@ -1,3 +1,4 @@
+import { runtimeSectionForY } from '../world-height.mjs';
 import { createM7MobCollisionReader } from '../mobs/ecosystem-world-geometry.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { createWorldQuery } from '../mobs/world-query.mjs';
@@ -18,7 +19,7 @@ export async function openStaffedSchool({ indexedDB, storage, scope, getWorld, r
   const world = getWorld();
   const current = () => getWorld() === world && isCurrent();
   if (!current()) return null;
-  const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true });
+  const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true, sectionAt: runtimeSectionForY });
   const readRevision = createMobSourceRevision(world);
   const [x, feet, z] = visit.point;
   const floor = world.get(x, feet - 1, z);

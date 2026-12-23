@@ -1,0 +1,385 @@
+import { runtimeSectionForY } from '../world-height.mjs';
+import { fitAuthoredWorkerDoorway } from './worker-doorway-course.mjs';
+import { createM7MobCollisionReader } from '../mobs/ecosystem-world-geometry.mjs';
+import { createWorldQuery } from '../mobs/world-query.mjs';
+import { ELDERWOOD_WORKERS } from '../world-ascension/aetherwilds-workplace-actors.mjs';
+import { BLOCK } from '../voxel.mjs';
+import { WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR as generator } from '../environment-ground.mjs';
+import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
+import { housePositions, resolveHearthCell } from './hearth-materializer.mjs';
+import { originalInstitutionPlacement } from './original-institution.mjs';
+import { inspectOriginalGroundedInstitutionCourse } from './original-library-course.mjs';
+import { matchesServiceFloor } from './grounded-service-visit.mjs';
+import { openStaffedSchool } from './staffed-school.mjs';
+import { settlementClassForSite, settlementLandmarkId } from './settlement-identity.mjs';
+import { settlementBiomeAt, settlementRegionContains } from './site-discovery.mjs';
+import { readVillageCohortPlacements, villagePlacementReceiptReference, villagePlacementReceiptRoute } from './placement-stage.mjs';
+import { VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
+
+const versions = new Map([
+  ["r4:schoolhouse:snow:small:02","9b673919b476bc79a71cd90a73a317b7327bbb5cc8b5bc397e30edcc05bdae3e"],
+  ["r4:schoolhouse:mountain:small:01","e63899c9a4f85f9ab708a4fa703e596aaa1f17391759ababa09cd36151f0bbc0"],
+  ["r4:schoolhouse:enchanted-forest:small:02","bf5a68b04d66ad6a4e4d1edcce320ca58111b8ec89344642ffa25480c3a6ddc1"],
+  ["r4:schoolhouse:temperate:small:02","b7f45e751501e7bb7061dc9a432fb4e8d1fbe2781cb126ade852166d374a553a"],
+  ["r4:schoolhouse:mountain:small:02","b0a8003344c4528f0e941bc6df9abb69698b6e00e4ebdb71e4de5f39cba316d4"],
+  ["r4:schoolhouse:temperate:medium:01","0d6a41f713622607cf6c177324349370d3f6919de838143745b98503b2dc6feb"],
+  ["r4:schoolhouse:snow:small:01","87d28bc2cbbd762b898d50d534403f0bb21408d377389a1b223d82f8fa4faddf"],
+  ["r4:schoolhouse:temperate:small:01","5f4ada121937a61ef813dc0aaf0d5c2a4db168d7f30023e079e8906c35f42766"],
+  ['r4:schoolhouse:desert:small:01', 'e39f70b11eb10f5e28e68b64258338fd967d324013ad90f8e18f76cc926052a2'],
+  ['r4:schoolhouse:desert:small:02', 'c3fda9217a84b479ecb9d289e970fb077f59393ae3692cbd4a617c21cd0f6b8e'],
+]);
+const authored = new Map([
+  ["r4:schoolhouse:snow:small:02",{"digest":"c66bccf50d17e73d67c776fdf3082ecbfdf2f91367902dbb5136885275b2912a","course":[[29.5,2,8.5],[29.5,2,9.5],[29.5,2,10.5],[29.5,2,11.5],[29.5,2,12.5],[29.5,2,13.5],[29.5,2,14.5],[29.5,2,15.5],[29.5,2,16.5],[29.5,2,17.5],[29.5,2,18.5],[28.5,2,18.5],[27.5,2,18.5],[26.5,2,18.5],[25.5,2,18.5],[24.5,2,18.5],[23.5,2,18.5],[22.5,2,18.5],[21.5,2,18.5],[20.5,2,18.5],[19.5,2,18.5],[18.5,2,18.5],[17.5,2,18.5],[16.5,2,18.5],[15.5,2,18.5],[14.5,2,18.5]],"doorway":{"kind":"door","at":[25,2,18],"facing":"east","plannedClosure":"pack2:020"}}],
+  ["r4:schoolhouse:mountain:small:01",{"digest":"3fd1f3c05d81ef61a1f344bc2570a9f9d950e74dad24bd791c0df7dea6c84fcc","course":[[11.5,2,6.5],[12.5,2,6.5],[13.5,2,6.5],[14.5,2,6.5],[15.5,2,6.5],[15.5,2,7.5],[15.5,2,8.5],[15.5,2,9.5],[15.5,2,10.5],[15.5,2,11.5],[15.5,2,12.5],[15.5,2,13.5],[16.5,2,13.5],[16.5,2,14.5],[17.5,2,14.5],[18.5,2,14.5],[19.5,2,14.5],[19.5,2,15.5],[19.5,2,16.5],[19.5,2,17.5]],"doorway":null}],
+  ["r4:schoolhouse:enchanted-forest:small:02",{"digest":"732c50989404922a70e5182f651cfdf1df3eafd88bc905c0fd9042caa73d0cc8","course":[[23.5,2,8.5],[23.5,2,9.5],[23.5,2,10.5],[23.5,2,11.5],[23.5,2,12.5],[23.5,2,13.5],[23.5,2,14.5],[23.5,2,15.5],[23.5,2,16.5],[22.5,2,16.5],[21.5,2,16.5],[20.5,2,16.5],[19.5,2,16.5],[18.5,2,16.5],[17.5,2,16.5],[16.5,2,16.5],[15.5,2,16.5],[14.5,2,16.5],[13.5,2,16.5],[12.5,2,16.5],[11.5,2,16.5]],"doorway":{"kind":"door","at":[20,2,16],"facing":"east","plannedClosure":"pack2:020"}}],
+  ["r4:schoolhouse:temperate:small:02",{"digest":"be63bda29815fb6e84fd4c41ea4989565d68ed026fe625ef545137eba8acb244","course":[[29.5,2,9.5],[29.5,2,10.5],[29.5,2,11.5],[29.5,2,12.5],[29.5,2,13.5],[29.5,2,14.5],[29.5,2,15.5],[29.5,2,16.5],[29.5,2,17.5],[29.5,2,18.5],[29.5,2,19.5],[28.5,2,19.5],[27.5,2,19.5],[26.5,2,19.5],[25.5,2,19.5],[24.5,2,19.5],[23.5,2,19.5],[23.5,2,20.5],[23.5,2,21.5],[23.5,2,22.5],[23.5,2,23.5],[23.5,2,24.5],[22.5,2,24.5],[21.5,2,24.5],[20.5,2,24.5],[19.5,2,24.5],[18.5,2,24.5],[17.5,2,24.5],[16.5,2,24.5],[15.5,2,24.5]],"doorway":{"kind":"door","at":[24,2,19],"facing":"east","plannedClosure":"pack2:020"}}],
+  ["r4:schoolhouse:mountain:small:02",{"digest":"ad0594a203c4037b5cc57a3321c8153c556f93e372f75708cb8c2d59fe2c9f7c","course":[[27.5,2,8.5],[27.5,2,9.5],[27.5,2,10.5],[27.5,2,11.5],[27.5,2,12.5],[27.5,2,13.5],[27.5,2,14.5],[27.5,2,15.5],[27.5,2,16.5],[27.5,2,17.5],[27.5,2,18.5],[27.5,2,19.5],[27.5,2,20.5],[26.5,2,20.5],[25.5,2,20.5],[24.5,2,20.5],[23.5,2,20.5],[22.5,2,20.5],[22.5,2,21.5],[22.5,2,22.5],[21.5,2,22.5],[20.5,2,22.5],[19.5,2,22.5],[18.5,2,22.5],[17.5,2,22.5],[16.5,2,22.5],[15.5,2,22.5],[14.5,2,22.5],[13.5,2,22.5]],"doorway":{"kind":"door","at":[23,2,20],"facing":"east","plannedClosure":"pack2:020"}}],
+  ["r4:schoolhouse:temperate:medium:01",{"digest":"7dffc1115c56055b0794ba2d05e4c47c836ef8228cd7ee8629aaebf516e53751","course":[[20.5,2,6.5],[20.5,2,7.5],[20.5,2,8.5],[20.5,2,9.5],[20.5,2,10.5],[20.5,2,11.5],[20.5,2,12.5],[20.5,2,13.5],[20.5,2,14.5],[20.5,2,15.5],[19.5,2,15.5],[18.5,2,15.5],[17.5,2,15.5],[16.5,2,15.5],[15.5,2,15.5],[14.5,2,15.5],[13.5,2,15.5],[12.5,2,15.5],[11.5,2,15.5],[10.5,2,15.5],[9.5,2,15.5]],"doorway":null}],
+  ["r4:schoolhouse:snow:small:01",{"digest":"e8918b964d25e764ef1cd6d72eaaaec364e8c3bbb612a6520d5b171f7885bfb8","course":[[17.5,2,6.5],[17.5,2,7.5],[17.5,2,8.5],[17.5,2,9.5],[17.5,2,10.5],[17.5,2,11.5],[17.5,2,12.5],[17.5,2,13.5],[16.5,2,13.5],[15.5,2,13.5],[14.5,2,13.5],[13.5,2,13.5],[12.5,2,13.5],[11.5,2,13.5],[10.5,2,13.5],[9.5,2,13.5],[8.5,2,13.5]],"doorway":null}],
+  ["r4:schoolhouse:temperate:small:01",{"digest":"64d79c5bd38527bfc29c94056eba37d5eb34cd9a0dcd58faa1fe6c03b402544e","course":[[19.5,2,7.5],[19.5,2,8.5],[19.5,2,9.5],[19.5,2,10.5],[19.5,2,11.5],[19.5,2,12.5],[19.5,2,13.5],[19.5,2,14.5],[18.5,2,14.5],[17.5,2,14.5],[16.5,2,14.5],[15.5,2,14.5],[14.5,2,14.5],[13.5,2,14.5],[12.5,2,14.5],[11.5,2,14.5],[10.5,2,14.5],[9.5,2,14.5]],"doorway":null}],
+  [
+    "r4:schoolhouse:desert:small:01",
+    {
+      "digest": "f0fddd099c8982af39aa20a34635258ec6940d0eb574b238770e7b8a4541c316",
+      "course": [
+        [
+          13.5,
+          2,
+          6.5
+        ],
+        [
+          12.5,
+          2,
+          6.5
+        ],
+        [
+          11.5,
+          2,
+          6.5
+        ],
+        [
+          10.5,
+          2,
+          6.5
+        ],
+        [
+          9.5,
+          2,
+          6.5
+        ],
+        [
+          8.5,
+          2,
+          6.5
+        ],
+        [
+          7.5,
+          2,
+          6.5
+        ],
+        [
+          6.5,
+          2,
+          6.5
+        ],
+        [
+          5.5,
+          2,
+          6.5
+        ],
+        [
+          4.5,
+          2,
+          6.5
+        ],
+        [
+          3.5,
+          2,
+          6.5
+        ],
+        [
+          2.5,
+          2,
+          6.5
+        ]
+      ],
+      "doorway": {
+        "kind": "door",
+        "at": [
+          11,
+          2,
+          6
+        ],
+        "facing": "east",
+        "plannedClosure": "pack2:020"
+      }
+    }
+  ],
+  [
+    "r4:schoolhouse:desert:small:02",
+    {
+      "digest": "1c47d7c8615be9e6a02f0a634f3c9f3994a2b6c32343f9610cbb69b64cf0629a",
+      "course": [
+        [
+          26.5,
+          2,
+          8.5
+        ],
+        [
+          26.5,
+          2,
+          9.5
+        ],
+        [
+          26.5,
+          2,
+          10.5
+        ],
+        [
+          26.5,
+          2,
+          11.5
+        ],
+        [
+          26.5,
+          2,
+          12.5
+        ],
+        [
+          26.5,
+          2,
+          13.5
+        ],
+        [
+          26.5,
+          2,
+          14.5
+        ],
+        [
+          26.5,
+          2,
+          15.5
+        ],
+        [
+          26.5,
+          2,
+          16.5
+        ],
+        [
+          26.5,
+          2,
+          17.5
+        ],
+        [
+          26.5,
+          2,
+          18.5
+        ],
+        [
+          26.5,
+          2,
+          19.5
+        ],
+        [
+          25.5,
+          2,
+          19.5
+        ],
+        [
+          24.5,
+          2,
+          19.5
+        ],
+        [
+          23.5,
+          2,
+          19.5
+        ],
+        [
+          22.5,
+          2,
+          19.5
+        ],
+        [
+          21.5,
+          2,
+          19.5
+        ],
+        [
+          20.5,
+          2,
+          19.5
+        ],
+        [
+          19.5,
+          2,
+          19.5
+        ],
+        [
+          18.5,
+          2,
+          19.5
+        ],
+        [
+          17.5,
+          2,
+          19.5
+        ],
+        [
+          16.5,
+          2,
+          19.5
+        ],
+        [
+          15.5,
+          2,
+          19.5
+        ],
+        [
+          14.5,
+          2,
+          19.5
+        ],
+        [
+          13.5,
+          2,
+          19.5
+        ],
+        [
+          12.5,
+          2,
+          19.5
+        ]
+      ],
+      "doorway": {
+        "kind": "door",
+        "at": [
+          23,
+          2,
+          19
+        ],
+        "facing": "east",
+        "plannedClosure": "pack2:020"
+      }
+    }
+  ]
+]);
+const nativeContracts = new Map([
+  ["r4:schoolhouse:snow:small:02","09e908bd816b61b54aec0fe0e35860e4e4e716ada6f839415382e51c414174f6"],
+  ["r4:schoolhouse:mountain:small:01","32eb680c96fca008160e407b51e281c336345db2f4afeeb1b3fdf73ae34cad08"],
+  ["r4:schoolhouse:enchanted-forest:small:02","57b4f8acabcbc75bf938956ad4741aa69b40ceeb567d74bcb9ecd131cfc7b207"],
+  ["r4:schoolhouse:temperate:small:02","f5c39e7a305873510749ce158993784f12681a28fdc86af14f4163d9aa0e04d6"],
+  ["r4:schoolhouse:mountain:small:02","05a8bd1c5ab0c90936a8aa9c7e937d3b2c18b3ad5b7a176868596af3c8a564d7"],
+  ["r4:schoolhouse:temperate:medium:01","49140e5d4fc4284221554aef15755008244cce25794e14fc5c993559d03f8c42"],
+  ["r4:schoolhouse:snow:small:01","9a85b65e88a2a223a7bc0911fc78be351fd0eca7550a60fdbc8503ff59854233"],
+  ["r4:schoolhouse:temperate:small:01","9912c18e3b7c14fb2e59ec092459c739dfd867adb99a9759149be746ea47552f"],
+  ['r4:schoolhouse:desert:small:01','2126edd700d8314b9322f2475ba86a46e24fd3a032b6789c7811d4f63c9ff0dd'],
+  ['r4:schoolhouse:desert:small:02','c385f5341635b835bcbd98975878ebb4ef141ce91cd0085a8398b80e7f0b5f9c'],
+]);
+const facings = ['north', 'east', 'south', 'west'];
+export const registeredSchoolFor = plot => versions.get(plot?.canonicalId) === plot?.sourceVersion &&
+  versions.has(plot?.canonicalId) && Number.isInteger(plot.turns) && plot.turns >= 0 && plot.turns < 4;
+export function registeredSchoolSource(plot) {
+  if (!registeredSchoolFor(plot)) return null;
+  const [, , biome, size] = plot.canonicalId.split(':');
+  return {biome, size, settlement:'village', placementContractSha256:authored.get(plot.canonicalId).digest};
+}
+export const isRegisteredSchoolId = id => versions.has(id);
+export const isRegisteredSchoolVisit = (site, visitId) => [...versions.keys()].some(id =>
+  visitId===settlementLandmarkId(site,id.replaceAll(':','-')));
+const sha = async value => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',
+  new TextEncoder().encode(JSON.stringify(value)))), byte => byte.toString(16).padStart(2, '0')).join('');
+
+export function inspectRegisteredSchool(world, blueprint, plot) {
+  const source=registeredSchoolSource(plot);
+  if (!source || blueprint?.id !== plot.canonicalId || blueprint.type !== 'schoolhouse' ||
+      blueprint.biome !== source.biome || blueprint.size !== source.size) return null;
+  const {overlay, placement} = originalInstitutionPlacement(blueprint, plot.sourceVersion);
+  const {at,playerAt} = housePositions(overlay, { ...plot, entrances: [{facing:facings[plot.turns]}] });
+  const rooms = blueprint.spaces.map(({access}) => at(access));
+  const fittings = overlay.staticPlacements.filter(cell => /^pack[1-4]:/.test(cell.asset)).map(cell => {
+    const {numericId, orientation, variant} = resolveHearthCell(cell);
+    return {point:at(cell.at), numericId, orientation:(orientation+plot.turns)%4, variant};
+  });
+  if (!rooms.length || !fittings.length) return null;
+  const hasOriginalFittings = mounted => rooms.every(point =>
+    matchesServiceFloor(mounted, point, BLOCK.WOOD) || matchesServiceFloor(mounted, point, BLOCK.STONE)) &&
+    fittings.every(({point,numericId,orientation,variant}) => {
+      const actual = mounted.manual14Layer?.get(point);
+      return actual?.numericId === numericId && actual.orientation === orientation && actual.variant === variant;
+    });
+  if (!hasOriginalFittings(world)) return null;
+  const {course,doorway} = authored.get(plot.canonicalId);
+  const worker=ELDERWOOD_WORKERS.find(row=>row.id==='aw:root-archivist').species;
+  const query=createWorldQuery(createM7MobCollisionReader(world),{resident:()=>true,sectionAt:runtimeSectionForY});
+  const grounded=point=>query.grounded(point,worker.body);
+  const centers=doorway===null?course.map(playerAt):null;
+  const route=centers ? centers.every((point,i)=>grounded(point)&&(!i||
+    Array.from({length:15},(_,j)=>(j+1)/16).every(t=>grounded(point.map((v,k)=>centers[i-1][k]+(v-centers[i-1][k])*t))))) ? centers : null
+    : fitAuthoredWorkerDoorway(world,{local:course,doorway,turns:plot.turns,at,playerAt,check:grounded});
+  if(!route) return null;
+  const reverse=inspectOriginalGroundedInstitutionCourse(world,blueprint,plot,'teacher-area','classroom',
+    route.map((_,index)=>course[index]));
+  const from=blueprint.spaces.find(room=>room.kind==='teacher-area')?.access;
+  const to=blueprint.spaces.find(room=>room.kind==='classroom')?.access;
+  const nav=new Set(blueprint.navigation.map(row=>row.at.join(',')));
+  const key=p=>p?.map(Math.floor).join(',');
+  if(doorway===null&&!reverse)return null;
+  if(!reverse&&(key(from)!==key(course[0])||key(to)!==key(course.at(-1))||
+      !course.every(point=>nav.has(key(point)))))return null;
+  return {placement, route, hasOriginalFittings, visit:route.at(-1).map(Math.floor)};
+}
+
+function reference(scope, pin, receipt, kind) {
+  if (!/^[a-f0-9]{64}$/.test(pin??'')) return null;
+  const ref = villagePlacementReceiptReference(scope,pin,kind), {source,claim}=villagePlacementReceiptRoute(ref);
+  return receipt?.request?.source===source && receipt.request.evidence===ref && receipt.claim===claim &&
+    Number.isSafeInteger(receipt.revision) && receipt.revision>0 && (kind!=='road'||receipt.outcome===ref) ? ref : null;
+}
+export function readRegisteredSchoolCustody({world,scope,placement,paving,placementSha256,pavedStageSha256,roads,isCurrent}) {
+  if (isCurrent?.()!==true || scope?.generator!==generator || settlementClassForSite(scope.site)!=='village' ||
+      world?.seed!==scope.seed || world.base?.generationProfile?.generator!==generator) return [];
+  const ref=reference(scope,placementSha256,placement,'placement');
+  if(!ref || !reference(scope,pavedStageSha256,paving,'road') || paving.revision!==placement.revision+1) return [];
+  const [seed,rx,rz]=scope.site.split(':').slice(2).map(Number), plots=readVillageCohortPlacements(ref,placement.outcome);
+  if(seed!==scope.seed || !plots ||
+      !roads?.some(key=>{
+        const point=typeof key==='string' && /^-?\d+,-?\d+,-?\d+$/.test(key) ? key.split(',').map(Number) : null;
+        return point && settlementRegionContains(rx,rz,point[0],point[2]) &&
+          world.get(...point)===VILLAGE_ROAD_PAVING_ID && world.getPack2State?.(...point)?.id===VILLAGE_ROAD_PAVING_ID;
+      })) return [];
+  return plots.filter(plot=>{
+    const source=registeredSchoolSource(plot);
+    if(!source || settlementClassForSite(scope.site)!==source.settlement ||
+        plots.some(row=>row.canonicalId.split(':')[2]!==source.biome) ||
+        !settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2]))return false;
+    return source.biome==='desert'||settlementBiomeAt(plot.origin[0],plot.origin[2],seed)===source.biome;
+  })
+    .map(plot=>({plot,ref}));
+}
+
+export async function openRegisteredSchools(ports, receipts, {roads,catalog}={}) {
+  const world=ports.getWorld(),isCurrent=()=>ports.isCurrent()&&ports.getWorld()===world;
+  const {scope,placement,placementSha256}=receipts, result=[];
+  for(const {plot,ref} of readRegisteredSchoolCustody({world,...receipts,roads,isCurrent})){
+    const source=registeredSchoolSource(plot), entry=catalog?.get?.(plot.canonicalId);
+    if(entry?.canonicalId!==plot.canonicalId || entry.sourceVersion!==plot.sourceVersion ||
+        entry.category!=='schoolhouse' || entry.biome!==source.biome || entry.size!==source.size ||
+        !entry.settlements?.includes(source.settlement) || !entry.placement?.orientations?.includes(plot.turns)) continue;
+    const blueprint=await catalog.loadBlueprint(plot.canonicalId,{settlement:source.settlement,version:plot.sourceVersion});
+    if(!isCurrent()) return [];
+    const inspected=inspectRegisteredSchool(world,blueprint,plot);
+    if(!inspected || await sha(inspected.placement)!==nativeContracts.get(plot.canonicalId) || await sha(entry.placement)!==authored.get(plot.canonicalId).digest || !isCurrent()) continue;
+    const id=plot.canonicalId.replaceAll(':','-');
+    const owner=await openStaffedSchool({...ports,indexedDB:mountainV8DatabaseFactory(ports.indexedDB),
+      isCurrent,scope:{worldId:'world:'+scope.seed,profileId:scope.generator},
+      readPlayer:ports.readSchoolPlayer??ports.readPlayer},{
+      placement:{scope,digest:placementSha256},reference:ref,placementReceipt:placement,
+      teacherId:scope.site+':'+id+':teacher',displayName:'Village Teacher',biome:source.biome,scopeToSite:true,
+      route:inspected.route,hasOriginalFittings:inspected.hasOriginalFittings,
+      visit:{id:settlementLandmarkId(scope.site,id),label:entry.title??(source.biome==='desert'?'Desert Village School':'Village School'),point:inspected.visit}
+    });
+    if(owner&&isCurrent())result.push(owner);
+  }
+  return result;
+}
