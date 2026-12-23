@@ -1,0 +1,2 @@
+# Mothlight theater admission 263
+Two independent Forest Village sites; genuine native all five named source targets, actual representative door/audience and all rendered owner sections, normal Save, independent stopped-origin cold checks. Raw actual runtime seal preserved; later ticket binds exact retrospective transport, not claimed as prior dispatch. Current exact runtime unchanged. First scope exact historic held owners disjoint. Raw SHA-256 artifact names.
