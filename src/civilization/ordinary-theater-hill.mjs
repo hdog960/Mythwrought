@@ -1,3 +1,6 @@
+import {readSettlementPlotBearing,settlementCellProtected} from './site-discovery.mjs';
+import {verifyPavedVillageConnections} from './village-connection.mjs';
+import {PHYSICAL_MAX_Y} from '../world-height.mjs';
 import {originalInstitutionPlacement} from './original-institution.mjs';
 import {orientFoundationContact} from './settlement-foundation-centers.mjs';
 import {mountainV8Material} from '../manual-biomes/mountain-v8-materials.mjs';
@@ -62,7 +65,21 @@ function derive(world,input){
      return plain.ok||inspectPrestigeOrdinaryCaveFill(view,at,{reservedAt}).ok?'clear':'protected';}});
  if(!brush.ok)return brush;
  if(!brush.edits.length&&!excavation.cuts.length||brush.edits.length+trees.cells.length+excavation.cuts.length>maxPrestigeBrushEdits)return fail('invalid-theater-hill-work');
- return {ok:true,rows:{trees,brush,...(input.institution&&{cuts:excavation.cuts})},view:prestigeBearingGapView(view,brush.edits.map(e=>({at:e.at,fill:e.state.id})))};
+ const raised=prestigeBearingGapView(view,brush.edits.map(e=>({at:e.at,fill:e.state.id})));
+ if(input.exteriorGrade){
+   const {course,facing}=input.exteriorGrade,entry=contract.entrances[0];
+   const [ex,ez]=orientFoundationContact(entry.at[0],entry.at[2],w,d,pose.turns);
+   const expectedFacing=['north','east','south','west'][pose.turns];
+   const [sx,sy,sz]=course[0]??[];
+   const edge=facing==='north'?sz===z&&sx===x+ex:facing==='east'?sx===x+width-1&&sz===z+ez:
+     facing==='south'?sz===z+depth-1&&sx===x+ex:facing==='west'&&sx===x&&sz===z+ez;
+   if(facing!==expectedFacing||!edge||sy!==y)return fail('unmatched-institution-road-threshold');
+   const grade=planInstitutionExteriorGrade(world,raised,site,{course,facing,reservedAt,current,existingFills:brush.edits});
+   if(!grade.ok)return grade;
+   if(brush.edits.length+excavation.cuts.length+trees.cells.length+grade.rows.length>maxPrestigeBrushEdits)return fail('institution-grade-budget');
+   return {ok:true,rows:{trees,cuts:excavation.cuts,brush:{...brush,edits:[...brush.edits,...grade.rows]},roadCourse:course},view:grade.view};
+ }
+ return {ok:true,rows:{trees,brush,...(input.institution&&{cuts:excavation.cuts})},view:raised};
 }
 
 // Only an authenticated single entrance or the original adjacent pair may
@@ -93,7 +110,7 @@ function prepareHill(world,input,institution){
  if(!lanes||probes.some(at=>!Array.isArray(at)||at.length!==3||
    !at.every(Number.isSafeInteger)||!lanes.has([at[0],at[2]].join(','))&&
    !(at[0]>=x-1&&at[0]<x+width+1&&at[2]>=z-1&&at[2]<z+depth+1)))return fail('unrelated-theater-hill-canopy');
- const selected={...structuredClone({scope,before,site,pose,contract,probes,beforeSha256:input.beforeSha256}),reservedAt,current,institution};
+ const selected={...structuredClone({scope,before,site,pose,contract,probes,beforeSha256:input.beforeSha256,exteriorGrade:institution?input.exteriorGrade:undefined}),reservedAt,current,institution};
  const r=derive(world,selected);if(!r.ok)return r;
  const proof=Object.freeze({schema:'ordinary-theater-native-hill-v1'});
  issued.set(proof,{input:selected,rows:js(r.rows)});
@@ -138,4 +155,64 @@ export function rederiveOrdinaryInstitutionHill(proof,world,{blueprint,...expect
  const entry=institutionIssued.get(proof);
  if(!entry||entry.binding.source!==js(blueprint)||entry.binding.contract!==js(expected.contract))return null;
  return rederiveOrdinaryTheaterHill(entry.terrain,world,expected);
+}
+// Read-only road grades are literal coordinates on one exterior ray. Nothing
+// here installs road or issues a paving token.
+export function planInstitutionExteriorGrade(world,view,site,{course,facing,reservedAt,current,existingFills=[]}){
+ const delta={north:[0,-1],east:[1,0],south:[0,1],west:[-1,0]}[facing];
+ if(!delta||!['enchanted-forest','mountain'].includes(site?.biome)||!Array.isArray(course)||course.length<3||course.length>9||
+    typeof reservedAt!=='function'||typeof current!=='function'||course.some(p=>!Array.isArray(p)||p.length!==3||!p.every(Number.isSafeInteger)))
+   return fail('invalid-institution-exterior-grade');
+ const owned=new Map(existingFills.map(r=>[key(r.at),r]));
+ const rows=[],wet=new Map(),surface=site.biome==='mountain'?402:405,subsoil=site.biome==='mountain'?400:403;
+ for(let i=1;i<course.length;i++){
+   const [x,feet,z]=course[i],prior=course[i-1],at=[x,feet-1,z];
+   if(!current()||x-prior[0]!==delta[0]||z-prior[2]!==delta[1]||Math.abs(feet-prior[1])>1||reservedAt(...at)!==false)
+     return fail('reserved-or-discontinuous-institution-grade',at);
+   for(let a=x-1;a<=x+1;a++)for(let c=z-1;c<=z+1;c++){
+     const k=key([a,c,feet-11]);
+     if(!wet.has(k)){
+       let unsafe=false;
+       for(let y=feet-11;y<=PHYSICAL_MAX_Y;y++){
+         const id=world.get(a,y,c);
+         if(!Number.isSafeInteger(id)||id===76||world.getPack2State?.(a,y,c)?.id===76){unsafe=true;break;}
+       }
+       wet.set(k,unsafe);
+     }
+     if(wet.get(k))return fail('institution-road-water-halo',at);
+   }
+   if(i===course.length-1){
+     const natural=readSettlementPlotBearing(world,x,z,site.biome);
+     if(!natural||natural.water||natural.topY!==at[1]||view.get(...at)!==natural.id||settlementCellProtected(world,...at))
+       return fail('missing-natural-institution-outlet',at);
+     continue;
+   }
+   if(world.get(...at)!==BLOCK.AIR)return fail('institution-road-would-overwrite',at);
+   let ground;
+   for(let y=feet-2;y>=feet-11;y--){
+     const id=world.get(x,y,z);
+     if(id===BLOCK.AIR)continue;
+     const below=world.get(x,y-1,z),solid=id=>isCandidateGeologyMaterial(id)||site.biome==='mountain'&&mountainV8Material(id)?.terrain===true;
+     if(!solid(id)||!solid(below)||reservedAt(x,y,z)!==false||settlementCellProtected(world,x,y,z)||
+        reservedAt(x,y-1,z)!==false||settlementCellProtected(world,x,y-1,z))
+       return fail('missing-grounded-institution-road',at);
+     ground=y;break;
+   }
+   if(ground===undefined)return fail('institution-road-fill-depth',at);
+   for(let y=ground+1;y<feet;y++){
+     const at=[x,y,z];
+     const id=y===feet-1?surface:subsoil, existing=owned.get(key(at));
+     if(view.get(...at)!==BLOCK.AIR){
+       if(existing?.prior===BLOCK.AIR&&[surface,subsoil].includes(existing.state.id)&&view.get(...at)===existing.state.id)continue;
+       return fail('institution-road-foreign-projection',at);
+     }
+     const standard=inspectTerrainPreparationCell(world,at,'fill',{reservedAt});
+     const check=standard.ok?standard:inspectPrestigeOrdinaryCaveFill(world,at,{reservedAt});
+     if(!check.ok)return fail(check.reason,check.at??at);
+     rows.push({at,prior:BLOCK.AIR,state:{id:y===feet-1?surface:subsoil,rotation:0}});
+   }
+ }
+ const projected=prestigeBearingGapView(view,rows.map(({at,state})=>({at,fill:state.id})));
+ if(!verifyPavedVillageConnections(projected,[course]).ok)return fail('institution-road-projected-walk-refused');
+ return {ok:true,rows,view:projected};
 }

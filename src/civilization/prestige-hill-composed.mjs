@@ -1,3 +1,4 @@
+import {rederiveOrdinaryInstitutionHill} from './ordinary-theater-hill.mjs';
 import {BLOCK,collides,worldKey} from '../voxel.mjs';
 import {isCandidateGeologyMaterial} from '../living-underworld/protected-entrance-envelope.mjs';
 import {mountainV8Material} from '../manual-biomes/mountain-v8-materials.mjs';
@@ -242,4 +243,48 @@ export async function openPrestigeHillComposed({before,storage,site,beforeSha256
   }
   return Object.freeze({ok:true,world,readOwnedSupport,current,planRoad,planJointRoad,grantsAuthority:false});
  }catch{return fail('unproved-composed-input');}
+}
+
+// Separate institution issuer: never constructs or accepts a reviewed footing stamp.
+// The common bearing reader sees only the exact newly filled exterior columns.
+export function openInstitutionHillJointRoad({proof,originalWorld,originalStorage,mounted,mountedStorage,placementRecord,
+  blueprint,contract,site,pose,current,reservedAt,pavingCourse}={}){
+ try{
+  if(current?.()!==true||typeof reservedAt!=='function'||originalWorld===mounted)return null;
+  const scope=scopeOf(originalWorld,site),before=readVillagePlacementSave(originalStorage,scope.seed,{includePack3:true});
+  const observed=readVillagePlacementSave(mountedStorage,scope.seed,{includePack3:true});
+  const stage=openVillagePlacementStage(placementRecord,scope).stage;
+  if(!stage||stage.road||stage.service||stage.extension||stage.plots.length!==1||!same(stage.before,before)||
+     !same(stage.staged,observed)||stage.staged.base[0]!==bytes(mounted.save())||
+     stage.before.base[0]!==bytes(originalWorld.save())||mounted.seed!==scope.seed||
+     mounted.base?.generationProfile?.generator!==scope.generator)return null;
+  const plot=stage.plots[0];
+  if(plot.canonicalId!==contract.canonicalId||plot.sourceVersion!==contract.sourceVersion||
+     !same(plot.origin,pose.origin)||plot.turns!==pose.turns)return null;
+  const exact=rederiveOrdinaryInstitutionHill(proof,originalWorld,{before:bytes(before),site,pose,contract,blueprint});
+  const course=exact?.roadCourse;
+  if(!course||!verifyPavedVillageConnections(mounted,[course]).ok)return null;
+  const end=course.at(-1),natural=readSettlementPlotBearing(originalWorld,end[0],end[2],site.biome);
+  if(!natural||natural.water||natural.topY!==end[1]-1||reservedAt(end[0],end[1]-1,end[2])!==false||
+     mounted.get(end[0],end[1]-1,end[2])!==natural.id)return null;
+  const road=pavingCourse??course;if(!same(road,course)&&!same(road,course.slice(1)))return null;
+  const additions=new Map(),pavers=new Map(),fills=new Map(exact.brush.edits.map(r=>[key(r.at),r.state.id]));
+  for(const [x,feet,z] of road.slice(1,-1)){
+   const top=feet-1;
+   if(reservedAt(x,top,z)!==false||!fills.has(key([x,top,z])))return null;
+   pavers.set(key([x,z]),top);
+   for(let y=top-2;y<=top+2;y++){
+     const at=[x,y,z],k=key(at);
+     if(!fills.has(k))continue;
+     const id=fills.get(k);
+     if(originalWorld.get(...at)!==BLOCK.AIR||mounted.get(...at)!==id||
+        mounted.base.edits.get(worldKey(...at))!==id||mounted.getPack2State(...at)!==null)return null;
+     additions.set(k,id);
+   }
+  }
+  const revision=createMobSourceRevision(mounted),stamp=revision(), token=Object.freeze({schema:'ordinary-institution-hill-joint-road-v1'});
+  jointRoads.set(token,{scope,biome:site.biome,originalWorld,composed:mounted,additions,pavers,
+    current:()=>current()&&revision()===stamp});
+  return Object.freeze({token,course:Object.freeze(course.map(at=>Object.freeze([...at])))});
+ }catch{return null;}
 }
