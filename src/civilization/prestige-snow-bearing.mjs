@@ -58,7 +58,11 @@ export function planSnowTreeClearance(world,site,{probes,reservedAt,maxTrees=50,
  if(!Array.isArray(probes)||!probes.length||typeof reservedAt!=='function'||probes.some(p=>!Array.isArray(p)||p.length!==3||!p.every(Number.isSafeInteger)))return {ok:false,reason:'invalid-snow-tree-contacts'};
  const groups=new Map(),cells=new Map();
  for(const at of probes){
-  const key=worldKey(...at);if(cells.has(key))continue;
+  const key=worldKey(...at);if(cells.has(key)){
+   // Shared canopy clearance is not proof that this column's lower detail is gone.
+   const bearing=readSettlementPlotBearing(generatedTreeClearanceView(world,[...cells.values()]),at[0],at[2],'snow');
+   if(bearing&&!bearing.water)continue;
+  }
   let result=inspectPrestigeSnowBearing(world,site,at[0],at[2],{reservedAt,cityService});
   if(!result.ok||!result.probe.every((v,i)=>v===at[i]))result=inspectPrestigeSnowBearing(world,site,at[0],at[2],{reservedAt,cutAt:at,cityService});
   if(!result.ok||!result.probe.every((v,i)=>v===at[i]))return {ok:false,reason:result.reason??'changed-snow-contact',at};

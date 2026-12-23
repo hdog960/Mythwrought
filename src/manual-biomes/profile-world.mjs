@@ -78,7 +78,8 @@ import {createAscensionFrostboundLandmarks} from '../world-ascension/frostbound-
 import {createAscensionFrostboundGroundDetails} from '../world-ascension/frostbound-ground-details.mjs';
 import {M8_MOUNTAIN_GENERATOR,planMountainV8RegisteredTerrain} from './mountain-v8-runtime-terrain.mjs';
 import {mountainV8ConifersForChunk,MOUNTAIN_V8_PINE} from './mountain-v8-runtime-conifers.mjs';
-import {MOUNTAIN_V8_MATERIAL as M,isMountainV8Material} from './mountain-v8-materials.mjs';
+import {MOUNTAIN_V8_MATERIAL as M,isMountainV8Material,mountainV8Material} from './mountain-v8-materials.mjs';
+import {isCandidateGeologyMaterial} from '../living-underworld/protected-entrance-envelope.mjs';
 import {mountainV8TileRoot} from './mountain-v8-source-adapter.mjs';
 import {MOUNTAIN_V8_PLANT_PATTERNS} from './mountain-v8-vegetation-cells.mjs';
 import {LIVE_DISTRICT_SIZE} from '../live-voxel-world.mjs';
@@ -865,6 +866,22 @@ export class FourRegionWorld extends VoxelWorld{
     return this.profile.generator===WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR&&!this.#authoredTerrain&&
       [x,y,z].every(Number.isSafeInteger)&&[272,276,278,279].includes(id)&&!this.surfaceLandmarkReserved(x,y,z)&&
       this._columnPlan(x,z).get(y)===id&&this.naturalAndLandmarkBlock(x,y,z)===id;
+  }
+  // Confirm the exact winning Mountain column, not merely the same numeric
+  // material. A higher-priority landmark/peak/cave must not acquire ordinary
+  // terrain authority when it happens to match a column's material ID.
+  isWinningNaturalMountainHillCell(x,y,z,id){
+    if(this.#groveSourceProbe||this.profile.generator!==WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR||
+       this.#authoredTerrain||![x,y,z].every(Number.isSafeInteger)||
+       v6BiomeAt(x,z,this.seed)?.name!=='mountain'||id===BLOCK.AIR||
+       !(isCandidateGeologyMaterial(id)||mountainV8Material(id)?.terrain===true)||
+       this.edits.has(worldKey(x,y,z))||this.surfaceLandmarkReserved(x,y,z)||
+       this.shatteredPeaksDiscoveryReserves(x,y,z)||this.naturalUnderworldCutAt(x,y,z)||
+       this.environmentCaves.get(x,y,z)!==undefined||this._columnPlan(x,z).get(y)!==id)return false;
+    const probe={x,y,z,entered:false,ordinary:false};
+    this.#groveSourceProbe=probe;
+    try{return this.naturalAndLandmarkBlock(x,y,z)===id&&probe.ordinary;}
+    finally{this.#groveSourceProbe=undefined;}
   }
   isNaturalSnowPowderAt(x,y,z){return this.isNaturalSnowDetailAt(x,y,z,271);}
   isNaturalSnowDetailAt(x,y,z,id){

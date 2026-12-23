@@ -13,6 +13,13 @@ async function fixture(t){
  import {mkdirSync,writeFileSync} from 'node:fs';
  import {join} from 'node:path';import {createHash} from 'node:crypto';
  const [kind,,output]=process.argv.slice(2),pair='exact synthetic bytes';
+ if(kind==='--discover'){
+  process.send({phase:'discover-site'});
+  process.send({discoveryRefusal:{reason:process.argv[3]==='known'?'center-water':'secret/path',
+    observed:{reason:'center-water',x:314,z:-201,biome:'snow',site:'secret owner',stack:'C:/Users/private/secret.json',minY:'secret'}}});
+  console.error('ERR_ASSERTION private secret stack');
+  process.exitCode=1;
+ }else{
  process.send({phase:'stock-materializer-and-road'});
  mkdirSync(output);
  if(kind!=='refused')writeFileSync(join(output,'pair.json'),pair);
@@ -22,6 +29,7 @@ async function fixture(t){
   ...(ok&&{pairSha256:kind==='corrupt'?'0'.repeat(64):createHash('sha256').update(pair).digest('hex')})};
  writeFileSync(join(output,'summary.json'),JSON.stringify(summary));
  if(!ok)process.exitCode=1;
+ }
  `);
  return {root,worker,run:(kind,name,ms)=>runSupervisedInitialPrestige(['--deadline-ms='+ms,kind,'pin',join(root,name)],{file:worker})};
 }
@@ -48,4 +56,17 @@ test('blocked event-loop child is killed at the process deadline; no partial res
  assert.deepEqual(await readdir(root),['worker.mjs']);
  const next=await run('ok','independent',2500);assert.equal(next.code,0);
  assert.equal(await readFile(join(root,'independent','pair.json'),'utf8'),'exact synthetic bytes');
+});
+
+test('only typed discovery details are exposed; failures publish no artifact',async t=>{
+ const {root,worker}=await fixture(t);
+ const request=(name,kind)=>runSupervisedInitialPrestige(['--deadline-ms=2500','--discover',kind,'pin',join(root,name)],{file:worker});
+ const known=await request('known','known');
+ assert.equal(known.state,'site-discovery-refused');
+ assert.deepEqual(known.discoveryRefusal,{reason:'center-water',x:314,z:-201,biome:'snow'});
+ assert.doesNotMatch(JSON.stringify(known),/private|secret|Users/);
+ const unknown=await request('unknown','unknown');
+ assert.equal(unknown.state,'worker-failed');assert(!unknown.discoveryRefusal);
+ assert.doesNotMatch(JSON.stringify(unknown),/private|secret|Users/);
+ assert.deepEqual(await readdir(root),['worker.mjs']);
 });

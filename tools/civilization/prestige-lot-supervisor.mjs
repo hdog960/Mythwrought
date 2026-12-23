@@ -10,6 +10,22 @@ const worker=fileURLToPath(new URL('./prepare-initial-prestige-worker.mjs',impor
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const absent=path=>lstat(path).then(()=>false,e=>{if(e.code==='ENOENT')return true;throw e;});
 const bufferLimit=8*1024*1024;
+const discoveryCodes=new Set(['world-open-refused','wrong-world-generator','nonpristine-world','changed-six-banks',
+ 'no-stock-descriptor','wrong-descriptor-class-or-biome','biome-mismatch','center-water','center-bearing-missing',
+ 'insufficient-dry-bearing','excess-relief']);
+const biomeNames=new Set(['temperate','desert','snow','enchanted-forest','mountain']);
+function sanitizedDiscoveryRefusal(value){
+ if(!discoveryCodes.has(value?.reason))return null;
+ const out={reason:value.reason}, expected=value.observed;
+ if(expected?.reason!==value.reason)return out;
+ // Intentionally whitelist fields and types; never echo messages, paths,
+ // stack, serialized saves, or arbitrary object keys.
+ for(const k of ['x','z','minY','maxY','maximumRelief','bearingSamples','minimumBearingSamples'])
+  if(Number.isSafeInteger(expected[k])&&Math.abs(expected[k])<=800000000)out[k]=expected[k];
+ for(const k of ['biome','expectedBiome','actualBiome'])
+  if(biomeNames.has(expected[k]))out[k]=expected[k];
+ return out;
+}
 
 /** Supervise one detached attempt, including module startup and artifact sealing. */
 export async function runSupervisedInitialPrestige(raw,{file=worker,onPhase,dispatchStart=performance.now()}={}){
@@ -30,7 +46,7 @@ export async function runSupervisedInitialPrestige(raw,{file=worker,onPhase,disp
  const timing={budgetMs:budget,phases:[]};
  const stage=phase=>{const record={phase,atMs:elapsed()};timing.phases.push(record);onPhase?.(record);};
  stage('worker-startup');
- let child, timer, timedOut=false, interrupted=false, badOutput=false;
+ let child, timer, discoveryRefusal, timedOut=false, interrupted=false, badOutput=false;
  const onInterrupt=()=>{interrupted=true;child?.kill('SIGKILL');};
  const stderr=[],stdout=[];
  try{
@@ -48,6 +64,8 @@ export async function runSupervisedInitialPrestige(raw,{file=worker,onPhase,disp
    child.on('message',message=>{
     if(typeof message?.phase==='string'&&/^[a-z-]{1,48}$/.test(message.phase)&&timing.phases.length<128)
       stage(message.phase);
+    if(discover&&!discoveryRefusal&&timing.phases.at(-1)?.phase==='discover-site')
+      discoveryRefusal=sanitizedDiscoveryRefusal(message?.discoveryRefusal)??undefined;
    });
    child.once('error',reject);
    child.once('close',(code,signal)=>done({code,signal}));
@@ -68,7 +86,10 @@ export async function runSupervisedInitialPrestige(raw,{file=worker,onPhase,disp
   }
   const folder=discover?join(provisional,'plan'):provisional;
   const summaryPath=join(folder,'summary.json');
-  if(await absent(summaryPath))return {code:ended.code||1,state:'worker-failed',stderr:errors,timing:finished};
+  if(await absent(summaryPath)){
+    if(ended.code!==0&&discoveryRefusal)return {code:ended.code||1,state:'site-discovery-refused',discoveryRefusal,timing:finished};
+    return {code:ended.code||1,state:'worker-failed',stderr:errors,timing:finished};
+  }
   const summary=JSON.parse(await readFile(summaryPath));
   assert.equal(summary.ok,ended.code===0,'Incomplete or inconsistent lot result');
   assert(summary.authority==='detached-only'&&summary.admitted===false);

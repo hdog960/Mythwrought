@@ -1,6 +1,7 @@
 import {isOpenRecess,openRecessPlacement} from './open-hearth-recess.mjs';
 // Run one detached first-building + real paving pair. No world writes or site grants.
 import assert from 'node:assert/strict';
+import {isDeepStrictEqual} from 'node:util';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
@@ -90,14 +91,21 @@ if(discover){
   assert.equal(settlementClassAtRegion(seed,...region),'village');
   assert(mayHaveSettlementBiome(seed,...region,biome,false));
   phase('discover-site');
-  world=reopen();
+  const stop=async (reason,observed)=>{
+    await new Promise(done=>process.send({discoveryRefusal:{reason,...(observed&&{observed})}},done));
+    throw Error('Stock settlement discovery refused');
+  };
+  try{world=reopen();}catch{await stop('world-open-refused');}
   const generator=world.base.generationProfile.generator;
-  assert.equal(generator,'mythwrought-world-ascension-v120');
-  assert.deepEqual(world.save().edits,[]);
+  if(generator!=='mythwrought-world-ascension-v120')await stop('wrong-world-generator');
+  const edits=world.save().edits;
+  if(!Array.isArray(edits)||edits.length)await stop('nonpristine-world');
   let refusal;
   site=discoverProceduralSettlementSite(world,...region,0,r=>{refusal=r;});
-  assert.deepEqual(readVillagePlacementSave(storage,seed,{includePack3:true}),before);
-  assert(site&&site.classification==='village'&&site.biome===biome,JSON.stringify(refusal??'No matching stock descriptor'));
+  if(!isDeepStrictEqual(readVillagePlacementSave(storage,seed,{includePack3:true}),before))
+    await stop('changed-six-banks');
+  if(!site)await stop(refusal?.reason??'no-stock-descriptor',refusal);
+  if(site.classification!=='village'||site.biome!==biome)await stop('wrong-descriptor-class-or-biome');
   siteSha256=sha(JSON.stringify(site));
   const bound=JSON.stringify({seed,before,beforeSha256,site,siteSha256,source,producer,bounds},null,2)+'\n';
   pin=sha(bound);

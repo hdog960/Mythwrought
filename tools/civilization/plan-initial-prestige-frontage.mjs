@@ -83,7 +83,7 @@ function suppressedGrove(world, district, tree) {
 }
 
 // Cheap conservative rejection only. A claimed district column cannot be a shortcut through an unseen crown.
-export function claimedColumns(base, x0, z0, x1, z1, world, owners, released, forest=false, claimRecords) {
+export function claimedColumns(base, x0, z0, x1, z1, world, owners, released, suppressedLegacy=false, claimRecords) {
   const districts = new Set(), blocked = new Set();
   const claim = (x,z,why,record) => { const k=key(x,z); blocked.add(k); if (owners && owners.get(k)!=='landmark') owners.set(k,why);
     if(claimRecords){const rows=claimRecords.get(k)??[];if(!rows.some(r=>r.kind===record.kind&&r.plan===record.plan))rows.push(record);claimRecords.set(k,rows);} };
@@ -93,7 +93,7 @@ export function claimedColumns(base, x0, z0, x1, z1, world, owners, released, fo
     for (const tree of district.trees) {
       if (!Array.isArray(tree?.cells)) return null;
       if (released?.has(String(tree.origin))) continue;
-      if (forest && world?.base===base && isSuppressedForestGrove(base,district,tree)) continue;
+      if (suppressedLegacy && world?.base===base && isSuppressedForestGrove(base,district,tree)) continue;
       if (world && world.base===base && tree.cells.some(([a,,b])=>a>=x0&&a<=x1&&b>=z0&&b<=z1) &&
           suppressedGrove(world,district,tree)) continue;
       for (const [x,,z] of tree.cells) claim(x,z,'district-tree',{kind:'district-tree',plan:tree});
@@ -116,13 +116,19 @@ export function claimedColumns(base, x0, z0, x1, z1, world, owners, released, fo
   return blocked;
 }
 
+// v120 Mountain Villages use the same source-owned legacy-grove suppression as Forest.
+// This removes only the extinct seeded owner from the coarse mask; actual new
+// conifers, named landmarks, water, saved owners and per-cell collision remain
+// the native receiver's independent checks.
+const mountainLegacyMask=site=>site.biome==='mountain'&&site.classification==='village';
+const suppressedLegacyMask=site=>site.biome==='enchanted-forest'||mountainLegacyMask(site);
 // Same district owners as reservedAt. This index can only exclude columns.
 // Neither bearing, water nor height-dependent owner state is inferred here.
 export function theaterReservationIndex(base,site,placement,radius,world,released) {
   const [x,,z]=site.center, [w,,d]=placement.dimensions;
   const extent=Math.ceil(Math.max(w,d)/2)+radius+placement.setbacks+8;
-  // Same rule as the Hearth path: release only a Desert grove proven absent from the live world.
-  const owners=new Map(), claimed=claimedColumns(base,x-extent,z-extent,x+extent,z+extent,['desert','enchanted-forest'].includes(site.biome)?world:undefined,owners,released,site.biome==='enchanted-forest');
+  // Desert retains its existing stricter live-grove proof; Forest and Mountain use exact source suppression.
+  const owners=new Map(), claimed=claimedColumns(base,x-extent,z-extent,x+extent,z+extent,(site.biome==='desert'||suppressedLegacyMask(site))?world:undefined,owners,released,suppressedLegacyMask(site));
   if(!claimed)return null;
   const {regionX,regionZ}=settlementRegionAt(x,z);
   const reasons=new Map();
@@ -160,9 +166,9 @@ export async function rankResidentialTurns(world,site,contracts,bounds) {
   assert(inRange(radius,48) && contracts.length && contracts.length<=4);
   const [cx,,cz]=site.center, {regionX,regionZ}=settlementRegionAt(cx,cz);
   const extent=radius+8+Math.max(...contracts.map(c=>Math.ceil(Math.max(c.dimensions[0],c.dimensions[2])/2)+c.setbacks));
-  const hasGeneratedOwners=['desert','enchanted-forest'].includes(site.biome);
+  const hasGeneratedOwners=site.biome==='desert'||suppressedLegacyMask(site);
   const claimed=claimedColumns(world.base,cx-extent,cz-extent,cx+extent,cz+extent,hasGeneratedOwners?world:undefined,
-    undefined,undefined,site.biome==='enchanted-forest');
+    undefined,undefined,suppressedLegacyMask(site));
   if(!claimed)return [];
   const {theaterFootprintMask}=await import('./paired-theater-frontage.mjs');
   const seen=new Map(),blocked=(a,b)=>{
@@ -319,7 +325,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     return refuse('occupied-recess');
   const x0 = cx-Math.floor(w/2), z0 = cz-Math.floor(d/2), pad = radius+s;
   const desertWorld=site.biome==='desert'?world:undefined;
-  claimed = claimedColumns(world.base,x0-pad+Math.min(0,7*ox),z0-pad+Math.min(0,7*oz),x0+w+pad+Math.max(0,7*ox),z0+d+pad+Math.max(0,7*oz),site.biome==='enchanted-forest'?world:desertWorld,undefined,undefined,site.biome==='enchanted-forest',site.biome==='enchanted-forest'?treeClaimRecords:undefined);
+  claimed = claimedColumns(world.base,x0-pad+Math.min(0,7*ox),z0-pad+Math.min(0,7*oz),x0+w+pad+Math.max(0,7*ox),z0+d+pad+Math.max(0,7*oz),suppressedLegacyMask(site)?world:desertWorld,undefined,undefined,suppressedLegacyMask(site),site.biome==='enchanted-forest'?treeClaimRecords:undefined);
   if (!claimed) return refuse('unknown-district');
   // Candidate reservations only add protections; generated owners and water remain stock checks.
   if(town)addHeldForestTownReservations(claimed,town.heldLots);
@@ -828,7 +834,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       attempts.push(row);
       // Include the whole Snow emitter envelope and each cell's face neighbors.
       const r=site.biome==='snow'?17:7;
-      const district=claimedColumns(world.base,x-r+Math.min(0,ox),z-r+Math.min(0,oz),x+w+r+Math.max(0,ox),z+d+r+Math.max(0,oz),desertWorld);
+      const district=claimedColumns(world.base,x-r+Math.min(0,ox),z-r+Math.min(0,oz),x+w+r+Math.max(0,ox),z+d+r+Math.max(0,oz),mountainLegacyMask(site)?world:desertWorld,undefined,undefined,mountainLegacyMask(site));
       if (!district) return refuse('unknown-district');
       const outcome=previewInitialHill({world,site,source,contract,catalog,blueprint,before,beforeSha256,pose,ways,...(!level&&{lane}),
         reservedAt:(a,b,c)=>district.has(key(a,c)) || reservedAt(a,b,c),current:()=>revision()===epoch});

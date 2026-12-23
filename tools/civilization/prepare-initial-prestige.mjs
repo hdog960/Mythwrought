@@ -27,7 +27,7 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
     }
     if(result.stderr)process.stderr.write(result.stderr);
     if(result.stdout)process.stdout.write(result.stdout);
-    else console.log(JSON.stringify({ok:false,state:result.state,timing:result.timing}));
+    else console.log(JSON.stringify({ok:false,state:result.state,timing:result.timing,...(result.discoveryRefusal&&{discoveryRefusal:result.discoveryRefusal})}));
     process.exitCode=result.code;
   }
 }

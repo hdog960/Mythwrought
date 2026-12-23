@@ -79,6 +79,26 @@ function legacySourceAt(base, [x, y, z], action, allowOrdinaryCaveFill = false, 
         districtLandmarks.every(name=>!district[name] ||
           Array.isArray(district[name].cells) && !district[name].cells.some(here))) return null;
   }
+  // A stock v120 Mountain legacy grove may be suppressed by the current
+  // climate. Accept genuine AIR or an independently proven winning ordinary
+  // Mountain geology cell at the exact single old owner; never conifers, named
+  // geometry or cave material.
+  // inspectNaturalCell still independently rejects a cut target that is AIR,
+  // any saved/placed owner, or a mismatch between live and natural occupancy.
+  if ((action === 'fill' || action === 'cut') && legacy === BLOCK.AIR &&
+      (generated === BLOCK.WOOD || generated === BLOCK.LEAVES) &&
+      settlementBiomeAt(x,z,base.seed) === 'mountain' &&
+      (base.naturalAndLandmarkBlock(x,y,z) === BLOCK.AIR ||
+       isOrdinarySolid(base.naturalAndLandmarkBlock(x,y,z)) &&
+       base.isWinningNaturalMountainHillCell?.(x,y,z,base.naturalAndLandmarkBlock(x,y,z))===true) &&
+      district.caveMaterialAt?.(x,y,z,legacy) === BLOCK.AIR && Array.isArray(district.trees)) {
+    const here=([a,b,c])=>a===x&&b===y&&c===z;
+    const owners=district.trees.filter(tree=>Array.isArray(tree.cells)&&tree.cells.some(here));
+    if (owners.length===1 && owners[0].cells.filter(here).length===1 &&
+        owners[0].cells.find(here)[3]===generated && isSuppressedForestGrove(base,district,owners[0]) &&
+        districtLandmarks.every(name=>!district[name] ||
+          Array.isArray(district[name].cells) && !district[name].cells.some(here))) return null;
+  }
   // Named source geometry can use the same numeric stone as the natural
   // baseline; a material equality check alone does not prove ownership.
   if (!districtSourceCells.has(district)) {
