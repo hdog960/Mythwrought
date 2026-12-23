@@ -1,0 +1,68 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1775983142,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1775983142:-2:-6",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      -1118,
+      10,
+      -4247
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 11,
+    "bearingSamples": 21,
+    "surfaceMaterials": [
+      405
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 128,
+  "villageInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:library:enchanted-forest:medium:01",
+      "sourceVersion": "017ee28a21216a5e37abfa6a624302cca9621f9fa4b225cfd7ec589fae30c0a8",
+      "role": "optional-institution",
+      "state": "exception",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "institutionHillRefusals": [
+        {
+          "pose": {
+            "origin": [
+              -1135,
+              10,
+              -4260
+            ],
+            "turns": 0
+          },
+          "reason": "institution-cut-depth",
+          "at": [
+            -1115,
+            17,
+            -4245
+          ]
+        }
+      ]
+    }
+  ],
+  "reservedLotsEvidenceSha256": "ecc8e38861fc5873975fa37065092a8f8fe0fbc41718dac4e541e142f40b65c6",
+  "worldMilliseconds": 5612,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 25146
+}

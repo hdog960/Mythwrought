@@ -316,3 +316,5 @@ export function createGeneratedTreeBearingReader(world,{reservedAt,biome='enchan
   return Object.freeze({read,metrics});
 }
 
+
+export const isPrestigeHillTreeContact=(world,biome,x,y,z)=>biome==='mountain'?treeMaterial(world.get(x,y,z),biome):isForestCanopyClearanceMaterial(world.get(x,y,z),world,x,y,z);

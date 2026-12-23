@@ -46,3 +46,6 @@ export function rankLocalRoadOutlets({world, site, start, preferred, facing, col
   }
   return {state:eligible.length>4?'bounded-route-no-fit':'no-verified-outlet',outcomes};
 }
+
+// The already-mounted natural seed is index 0 only; every later node needs ordinary authority.
+export const institutionRoadIntermediatesClear=(route,legal)=>route.every(([x,y,z],i)=>i===0||legal(x,y-1,z)===true);

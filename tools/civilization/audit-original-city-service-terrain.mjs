@@ -1,3 +1,9 @@
+import {institutionRoadIntermediatesClear} from './rank-local-road-outlets.mjs';
+import {prepareOrdinaryInstitutionHill,ordinaryTheaterHillDoorLanes} from '../../src/civilization/ordinary-theater-hill.mjs';
+import {readVillagePlacementSave,draftVillagePlacementStorage} from '../../src/civilization/placement-save-repair.mjs';
+import {settlementCellProtected} from '../../src/civilization/site-discovery.mjs';
+import {isPrestigeHillTreeContact} from '../../src/civilization/prestige-generated-trees.mjs';
+import {WORLD_MAX_Y} from '../../src/depth.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -34,7 +40,7 @@ import { rankExactVillageFoundationCenters, scanVillageBearingTerrain, screenInd
 import { isOriginalModuleBlueprint, mountSettlementConstruction, originalModuleStaticPlacements, prepareSettlementMaterializer } from '../../src/civilization/settlement-materializer.mjs';
 import { discoverProceduralSettlementSite, readSettlementPlotBearing, settlementRegionContains } from '../../src/civilization/site-discovery.mjs';
 import { readOriginalTradeRouteTargets, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
-import { findVillageConnection, hasWalkableSettlementEntrance } from '../../src/civilization/village-connection.mjs';
+import { findVillageConnection, scanVillageConnection, verifyPavedVillageConnections, hasWalkableSettlementEntrance } from '../../src/civilization/village-connection.mjs';
 import { inspectVillageGuestRooms } from '../../src/civilization/village-lodging.mjs';
 import { hearthPlotReservation, scanHearthPlot } from '../../src/civilization/village-plot.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
@@ -301,13 +307,72 @@ const catalogRoot = new URL('http://localhost/assets/civilization/');
 let terrain, production, archiveReads = 0, transferReads = 0, rejectedBeforeRead = 0;
 const results = [], producerBlobs = new Map();
 
-function prepareScopedAccess(world, storage, survey, candidate, expandedManual14Store) {
+function prepareScopedAccess(world, storage, survey, candidate, expandedManual14Store, hill) {
   const { site } = survey;
   const ownReservation = hearthPlotReservation(candidate);
   const reserved = (x, z) => ownReservation(x, z) || occupiedLot(x, z);
   const start = candidate.approaches[0].at(-1);
   const [x, , z] = start;
   let refusal = { ok: false, state: 'no-walkable-exterior-road' };
+  if(hill){
+    const columns=new Map(),counts={},tally=k=>{counts[k]=(counts[k]??0)+1;};
+    const column=(x,z)=>{
+      const key=[x,z].join(',');
+      if(!columns.has(key))columns.set(key,readSettlementPlotBearing(world,x,z,site.biome));
+      return columns.get(key);
+    };
+    const own=(x,z)=>outsideSearch(x,z)||reserved(x,z);
+    const water=(x,z)=>{
+      for(let a=x-1;a<=x+1;a++)for(let c=z-1;c<=z+1;c++)if(column(a,c)?.water)return true;
+      return false;
+    };
+    const legal=(x,y,z)=>!own(x,z)&&!water(x,z)&&!settlementCellProtected(world,x,y,z);
+    // The first reserved exterior cell stays natural. Only this exact,
+    // mounted, bidirectional step may seed the remaining public road.
+    let roadStart=start, naturalPrefix=[];
+    const facing=candidate.plan.entrances[0]?.facing;
+    const dir={north:[0,-1],east:[1,0],south:[0,1],west:[-1,0]}[facing];
+    const [ox,,oz]=candidate.plan.origin,[w,,d]=hill.dimensions;
+    const [wx,wz]=candidate.plan.turns%2?[d,w]:[w,d];
+    if(dir){
+      const u=x+dir[0],v=z+dir[1],ground=column(u,v);
+      const exterior=u===ox-1&&facing==='west'||u===ox+wx&&facing==='east'||
+        v===oz-1&&facing==='north'||v===oz+wz&&facing==='south';
+      if(exterior&&ownReservation(u,v)&&!outsideSearch(u,v)&&!water(u,v)&&ground&&!ground.water&&
+        !settlementCellProtected(world,u,ground.topY,v)){
+        const next=[u,ground.topY+1,v];
+        if(verifyPavedVillageConnections(world,[[start,next]]).ok){roadStart=next;naturalPrefix=[start];}
+      }
+    }
+    const offsets=[];
+    for(let dx=-16;dx<=16;dx++)for(let dz=-16;dz<=16;dz++){
+      const distance=Math.abs(dx)+Math.abs(dz);
+      if(distance>=4&&distance<=16)offsets.push({dx,dz,distance});
+    }
+    offsets.sort((a,b)=>a.distance-b.distance||a.dx-b.dx||a.dz-b.dz);
+    for(const {dx,dz} of offsets){
+      if(!hill.current())return {ok:false,state:'institution-road-deadline',counts};
+      const u=x+dx,v=z+dz;
+      if(own(u,v)){tally('reserved');continue;}
+      const bearing=column(u,v);
+      if(!bearing||bearing.water){tally(bearing?.water?'water':'no-bearing');continue;}
+      if(!legal(u,bearing.topY,v)){tally('protected-or-water-buffer');continue;}
+      const end=[u,bearing.topY+1,v];
+      const search=scanVillageConnection(world,site,roadStart,end,(a,c)=>own(a,c)||water(a,c),{
+        bearingColumnAt:column,isCurrent:hill.current,detourMargin:12,
+        canUseStep:(_from,[a,b,c])=>legal(a,b-1,c),
+      });
+      let step=search.next();while(!step.done&&hill.current())step=search.next();
+      const link=step.done&&step.value;
+      if(!link?.forward.ok||!link.reverse.ok||link.route.at(-1)?.join()!==end.join()||
+        !institutionRoadIntermediatesClear(link.route,legal)){tally('no-verified-two-way-route');continue;}
+      const {plan}=prepareSurveyedRoadPlacement({survey:{...survey,links:[link.route]},world,storage,
+        retainNaturalApproaches:true,verifyNavigation:true,expandedManual14Store,retainPack3Owner:true,isReserved:(a,c)=>outsideSearch(a,c)||water(a,c)});
+      if(plan.ok)return {...plan,institutionRoad:{end,counts,course:[...naturalPrefix,...link.route],retainedStart:naturalPrefix.length?roadStart:null}};
+      tally(plan.state);
+    }
+    return {ok:false,state:'institution-no-walkable-outlet',counts};
+  }
   for (const distance of [6, 10]) for (const [dx, dz] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) {
     const targetX = x + dx * distance, targetZ = z + dz * distance;
     if (reserved(targetX, targetZ)) continue;
@@ -597,13 +662,62 @@ for (const canonicalId of ids) {
     for (const [reason, count] of Object.entries(step.value.refusals)) refusals[reason] = (refusals[reason] ?? 0) + count;
   }
   const mountedRefusals = [];
+  const institutionHillRefusals = [], hillProofs = new WeakMap();
+  if (!promising.length && villageInstitutionProbe && institution && !fixedPose && !retainedWorld &&
+      generator === 'mythwrought-world-ascension-v120' && ['enchanted-forest','mountain'].includes(site.biome)) {
+    if(!world.pack3Runtime)mountSettlementConstruction(world,storage,{allowCompactPack1:true,includePack3:true});
+    const image=readVillagePlacementSave(storage,seed,{allowCompactPack1:true,includePack3:true});
+    const serialized=JSON.stringify(image), beforeSha256=createHash('sha256').update(serialized).digest('hex');
+    const scope={site:site.id,seed,generator}, deadline=performance.now()+90000;
+    const current=()=>performance.now()<deadline&&snapshot()===before;
+    const reservedAt=(x,y,z)=>outsideSearch(x,z)||Boolean(settlementCellProtected(world,x,y,z));
+    for(const center of (centers.length?centers:[surveySite.center]).slice(0,2)){
+      if(!current())break;
+      for(const turns of contract.orientations.slice(0,4)){
+        if(!current()||promising.length)break;
+        const [w,d]=turns%2?[depth,width]:[width,depth], [cx,,cz]=center;
+        const ground=bearing(cx,cz);
+        if(!ground||ground.water)continue;
+        const pose={origin:[cx-Math.floor(w/2),ground.topY+1,cz-Math.floor(d/2)],turns};
+        const [x,,z]=pose.origin, lanes=ordinaryTheaterHillDoorLanes(contract,pose), probes=[];
+        if(!lanes)continue;
+        const columns=new Set(lanes);
+        for(let a=x-1;a<=x+w;a++)for(let c=z-1;c<=z+d;c++)columns.add([a,c].join(','));
+        for(const key of columns){
+          if(performance.now()>=deadline)break;
+          const [a,c]=key.split(',').map(Number);
+          if(outsideSearch(a,c))continue;
+          for(let y=WORLD_MAX_Y;y>=0;y--){
+            const id=world.get(a,y,c);
+            if(id===0)continue;
+            if(isPrestigeHillTreeContact(world,site.biome,a,y,c))probes.push([a,y,c]);
+            break;
+          }
+        }
+        const proof=await prepareOrdinaryInstitutionHill(world,{scope,before:serialized,beforeSha256,site,pose,contract,blueprint,probes,reservedAt,current});
+        if(!proof.ok){institutionHillRefusals.push({pose,reason:proof.reason,at:proof.at});continue;}
+        const scan=scanHearthPlot(proof.view,site,contract,planBuildingPlacement,classification,{
+          centers:[[cx,pose.origin[1],cz]],radius:1,stride:1,tradeApproach:true,isReserved:outsideSearch,screenPose:screenMaterialBudget,
+          screenFoundation:(a,c,t)=>a===x&&c===z&&t===turns?undefined:'different-hill-pose',
+          acceptPlacement(candidate){
+            if(JSON.stringify(candidate.plan.origin)!==JSON.stringify(pose.origin))return 'changed-hill-base';
+            promising.push(candidate);hillProofs.set(candidate,{proof:proof.proof,current,dimensions:contract.dimensions});return true;
+          },
+        });
+        let step;do{step=scan.next();}while(!step.done&&current());
+        if(!promising.length)institutionHillRefusals.push({pose,reason:'no-projected-native-fit',refusals:step.done?step.value.refusals:null});
+      }
+      if(promising.length)break;
+    }
+  }
   let accepted, diagnosedApproach = false;
   for (const candidate of promising) {
     const { plan } = candidate;
     try {
-      const survey = { site, plots: [{ candidate }], isCurrent: () => true };
+      const hill=hillProofs.get(candidate);
+      const survey = { site, plots: [{ candidate }], isCurrent: hill?.current ?? (() => true), ...(hill && {ordinaryInstitutionHill:hill.proof}) };
       const catalog = { loadBlueprint: (id, scope) => id === canonicalId && scope.version === sourceVersion &&
-        scope.settlement === classification ? blueprint : null };
+        scope.settlement === classification ? blueprint : null, ...(hill && {get:id=>id===canonicalId?{canonicalId,sourceVersion,placement:contract,settlements:[classification]}:null}) };
       const resolveManual14Source = moduleCells && (source => resolveOriginalManual14Construction({
         ...catalog,
         get: id => id === canonicalId ? { canonicalId, sourceVersion, placement: contract, settlements: [classification] } : null,
@@ -731,11 +845,26 @@ for (const canonicalId of ids) {
         stageSha256: createHash('sha256').update(stage.record).digest('hex'), mountedEntrances: plan.entrances, interiors, ...capturedApproach };
       if (retained) assert.equal(placementEvidence.stageSha256, retained.stageSha256, 'Retained placement bytes changed before road qualification');
       if (shelterReport || retainedWorkplace || inn || paveWorkplaces || townModuleProbe || institutionProbe) {
-        const scopedRoad = prepareScopedAccess(cold, readback.storage, survey, candidate, expandedManual14Store);
+        const scopedRoad = prepareScopedAccess(cold, readback.storage, survey, candidate, expandedManual14Store, hill);
+        if (hill) {
+          assert.ok(scopedRoad.ok && consecutiveVillageRoadStages(stage.record,scopedRoad.record,stage.scope),JSON.stringify({state:scopedRoad.state??"nonconsecutive-institution-road-banks",counts:scopedRoad.counts}));
+          const paved=openVillagePlacementStage(scopedRoad.record,stage.scope).stage;
+          const bank=draftVillagePlacementStorage(seed,paved.staged);
+          const reopened=openM2World(bank,planM2WorldChoice(seedText));
+          assert.equal(reopened.source,'primary');
+          mountSettlementConstruction(reopened.world,bank,{allowCompactPack1:true,includePack3:true,expandedManual14Store});
+          assert.ok(hasWalkableSettlementEntrance(reopened.world,candidate),'Paved institution public approach is unusable');
+          const {course,retainedStart}=scopedRoad.institutionRoad;
+          if(retainedStart)assert.ok(!paved.road.some(({at})=>at[0]===retainedStart[0]&&at[2]===retainedStart[2]),'Institution natural approach was paved');
+          assert.ok(verifyPavedVillageConnections(reopened.world,[course]).ok,'Cold institution whole road is not bidirectional');
+          verifyOriginalInstitution(reopened.world,blueprint,institution,plan,hearthsDoorCrossing);
+          assert.ok(hill.current(),'Institution hill deadline or source changed');
+        }
         if (scopedRoad.ok) {
           await writeFile(artifact + (shelterReport ? '.shelter.json' : inn ? '.inn.json' : townModuleProbe ? '.module.json' :
             institutionProbe ? '.institution.json' : '.workplace.json'),
             JSON.stringify({ placement: stage.record, paving: scopedRoad.record }) + '\n', { flag: 'wx' });
+          if(hill)placementEvidence.institutionRoad=scopedRoad.institutionRoad;
           placementEvidence.pavedStageSha256 = createHash('sha256').update(scopedRoad.record).digest('hex');
           if (capturedApproach && consecutiveVillageRoadStages(stage.record, scopedRoad.record, stage.scope))
             capturedApproach.publicApproachCourse.companionPavingSha256 = placementEvidence.pavedStageSha256;
@@ -751,7 +880,7 @@ for (const canonicalId of ids) {
   }
   const result = { canonicalId, sourceVersion, ...producer, role, ...(authoredTrade && { authoredTrade: authoredTrade.evidence }),
     state: accepted ? 'native-placement' : 'exception', centers: centers.length,
-    attempts, indexedRefusals, screenedPoseRefusals, ...(boundedFooting && { footingProbes, impossibleFootings }), refusals, mountedRefusals,
+    attempts, indexedRefusals, screenedPoseRefusals, ...(boundedFooting && { footingProbes, impossibleFootings }), refusals, mountedRefusals, ...(institutionHillRefusals.length&&{institutionHillRefusals}),
     ...(retryModuleBatch && { retriedModuleOrigins: moduleRetryOrigins, sectionRefusals: [...retrySectionRefusals.values()] }),
     ...(refusedTurns.length && { refusedTurns }), accepted };
   results.push(result);

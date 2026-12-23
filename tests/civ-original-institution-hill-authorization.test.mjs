@@ -1,0 +1,48 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {originalInstitutionPlacement} from '../src/civilization/original-institution.mjs';
+import {planInstitutionHillCuts,authorizeOrdinaryInstitutionHill,prepareOrdinaryInstitutionHill,rederiveOrdinaryInstitutionHill} from '../src/civilization/ordinary-theater-hill.mjs';
+
+test('ordinary institution hill authorizes exact source and authored contract only; owned terrain and forged receipts cannot enter',async()=>{
+ const blueprint={schema:'mythwrought.building-pool.roadmap-4b.v1',id:'r4:library:enchanted-forest:medium:01',
+   type:'library',biome:'enchanted-forest',bounds:[3,4,3],dependencies:[],
+   openings:[{kind:'entrance',facing:'north',at:[1,1,0]}],navigation:[{mode:'walk',at:[1,1,0]}],
+   cells:[{role:'foundation',at:[1,0,0],asset:'live:wood'}]};
+ const sourceVersion=createHash('sha256').update(JSON.stringify(blueprint)).digest('hex');
+ const {placement:contract}=originalInstitutionPlacement(blueprint,sourceVersion);
+ const site={id:'exact',classification:'village',biome:blueprint.biome},generator='mythwrought-world-ascension-v120';
+ assert.ok(await authorizeOrdinaryInstitutionHill(site,blueprint,contract));
+ assert.equal(await authorizeOrdinaryInstitutionHill(site,{...blueprint,navigation:[]},contract),null);
+ assert.equal(await authorizeOrdinaryInstitutionHill(site,blueprint,{...contract,setbacks:2}),null);
+ assert.equal(await authorizeOrdinaryInstitutionHill({...site,classification:'town'},blueprint,contract),null);
+ const world={seed:1,base:{generationProfile:{generator},edits:new Map([['2,2,2',1]])}};
+ const req={scope:{site:site.id,seed:1,generator},before:'{}',site,blueprint,contract,
+   pose:{origin:[0,1,0],turns:0},probes:[],reservedAt:()=>false,current:()=>true};
+ assert.match((await prepareOrdinaryInstitutionHill(world,req)).reason,/unverified-pristine/);
+ assert.equal(rederiveOrdinaryInstitutionHill({schema:'ordinary-institution-native-hill-v1'},world,req),null);
+});
+
+test('actual Forest Library protrusion is removable turf, while reservation and depth remain hard checks',async()=>{
+ const {FourRegionWorld,fourRegionProfile}=await import('../src/manual-biomes/profile-world.mjs');
+ const {Pack2LiveWorld}=await import('../src/pack2-world.mjs');
+ const {mountSettlementConstruction}=await import('../src/civilization/settlement-materializer.mjs');
+ const seed=1417612859,world=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,'mythwrought-world-ascension-v120'))),bank=new Map();
+ mountSettlementConstruction(world,{getItem:k=>bank.get(k)??null,setItem:(k,v)=>bank.set(k,v),removeItem:k=>bank.delete(k)},{includePack3:true,allowCompactPack1:true});
+ const at=[-299,10,1145], [x,y,z]=at, opts={x,y,z,width:1,depth:1,height:1,current:()=>true,reservedAt:()=>false};
+ assert.equal(world.get(...at),405);
+ const cut=planInstitutionHillCuts(world,opts);
+ assert.ok(cut.ok,JSON.stringify(cut));
+ assert.deepEqual(cut.cuts.find(c=>String(c.at)===String(at)),{at,material:405});
+ assert.equal(planInstitutionHillCuts(world,{...opts,reservedAt:(...p)=>String(p)===String(at)}).reason,'reserved');
+ assert.equal(planInstitutionHillCuts({get:(a,b,c)=>a===x&&b===y+5&&c===z?405:0},{...opts,height:6}).reason,'institution-cut-depth');
+ assert.equal(planInstitutionHillCuts({get:(a,b,c)=>c===z&&b===y&&a===x?405:c===z&&b===y&&a===x+1?76:0},{...opts}).reason,'water-halo');
+ assert.equal(world.get(...at),405);
+});
+test('an unrelated reserved intermediate cannot borrow the natural road start exception',async()=>{
+ const {institutionRoadIntermediatesClear:clear}=await import('../tools/civilization/rank-local-road-outlets.mjs');
+ const route=[[-292,10,1145],[-292,10,1144],[-293,10,1144],[-294,10,1144]];
+ const legal=(reserved)=>(x,y,z)=>String([x,y+1,z])!==String(reserved);
+ assert.equal(clear(route,legal(route[0])),true);
+ assert.equal(clear(route,legal(route[2])),false);
+});
