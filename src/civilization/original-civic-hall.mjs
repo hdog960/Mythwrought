@@ -1,28 +1,46 @@
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
-import { observeGroundedService } from './grounded-service-visit.mjs';
-import { housePositions, resolveHearthCell } from './hearth-materializer.mjs';
-import { originalInstitutionPlacement } from './original-institution.mjs';
-import { inspectOriginalGroundedInstitutionCourse } from './original-library-course.mjs';
-import { settlementClassForSite, settlementLandmarkId } from './settlement-identity.mjs';
-import { openWorkplaceCitizen } from './workplace-citizen.mjs';
-import { readVillageCohortPlacements,villagePlacementReceiptReference } from './placement-stage.mjs';
-import { settlementRegionContains } from './site-discovery.mjs';
-import { verifyPavedVillageConnections } from './village-connection.mjs';
-import { VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
+import { observeGroundedService } from '../civilization/grounded-service-visit.mjs';
+import { housePositions, resolveHearthCell } from '../civilization/hearth-materializer.mjs';
+import { originalInstitutionPlacement } from '../civilization/original-institution.mjs';
+import { inspectOriginalGroundedInstitutionCourse } from '../civilization/original-library-course.mjs';
+import { settlementClassForSite, settlementLandmarkId } from '../civilization/settlement-identity.mjs';
+import { openWorkplaceCitizen } from '../civilization/workplace-citizen.mjs';
+import { readVillageCohortPlacements,villagePlacementReceiptReference } from '../civilization/placement-stage.mjs';
+import { settlementRegionContains } from '../civilization/site-discovery.mjs';
+import { verifyPavedVillageConnections } from '../civilization/village-connection.mjs';
+import { VILLAGE_ROAD_PAVING_ID } from '../civilization/village-road.mjs';
 import { traverseRetainedDescent } from '../living-underworld/retained-switchback-descent-route.mjs';
 import { WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR as generator } from '../environment-ground.mjs';
 export const villageCivicHallSources=Object.freeze([
  Object.freeze({canonicalId:'r4:civic-hall:temperate:small:01',sourceVersion:'660a7f9b405c6ec758bb154ea1b4102506131e106a280d7847c13d47eb7b6a86',biome:'temperate',placementSha256:'cabbef6485e2273370471c6bf348c19dc8b2b41ce5381414ea755dc94b2072e4'}),
  Object.freeze({canonicalId:'r4:civic-hall:snow:small:01',sourceVersion:'5d17ae1c4c6a9ec1c8f090c493245895797641ba243a404ba39f540cdaf738c2',biome:'snow',placementSha256:'fdc64f26289871c304b6f4ac332c656b48ceecd070b0d57c97637473a51f3e38'}),
- Object.freeze({canonicalId:'r4:civic-hall:desert:small:01',sourceVersion:'52c5ef95e27f25670350194c3c51a7fc2131b71a669fb1c559140caad0f44061',biome:'desert',placementSha256:'c7ddf19bf6603b1d011ad12e64dec12d1ea64a5b7f8e630312ed6b7c671d5a96'})
+ Object.freeze({canonicalId:'r4:civic-hall:desert:small:01',sourceVersion:'52c5ef95e27f25670350194c3c51a7fc2131b71a669fb1c559140caad0f44061',biome:'desert',placementSha256:'c7ddf19bf6603b1d011ad12e64dec12d1ea64a5b7f8e630312ed6b7c671d5a96'}),
+ Object.freeze({"canonicalId":"r4:civic-hall:enchanted-forest:small:01","sourceVersion":"1dbb51b764673db5289ea8dfe06bc209a7fa0666bdab8db808c5ee31ba08726c","biome":"enchanted-forest","placementSha256":"5ee9338601bbbfdac986d8b004e73085eae2cd1d635f7b92e77fcd06078707e8"}),
+ Object.freeze({"canonicalId":"r4:civic-hall:mountain:small:01","sourceVersion":"a7796a04bc584e3af30265011c36e12a4657570054e56ebf8978a43064917939","biome":"mountain","placementSha256":"f3fdb7bb47f21d105ffb578f56c4039d9ce7c8bf0fe3f10365768eff82970d51"})
 ]);
 const villageSource=plot=>villageCivicHallSources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot.sourceVersion&&plot.turns===0);
 const digest=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value)))),v=>v.toString(16).padStart(2,'0')).join('');
 
 
 const facings = ['north', 'east', 'south', 'west'];
+const roadVectors = [[0,-1],[1,0],[0,1],[-1,0]];
+// Road direction is the stock placed contract's exterior vector. A legacy
+// raw civic opening faces inward and cannot authorize street custody.
+export function civicVillageRoadDirection(localOutward,turns) {
+  const facing=facings.indexOf(localOutward);
+  if(facing<0||!Number.isInteger(turns)||turns<0||turns>3)return null;
+  return roadVectors[(facing+turns)%4].slice();
+}
+export function civicVillageRoadThreshold(blueprint,plot) {
+  const {overlay,placement}=originalInstitutionPlacement(blueprint,plot.sourceVersion);
+  const exterior=placement.entrances[0];
+  const outward=civicVillageRoadDirection(exterior?.facing,plot.turns);
+  if(!outward)return null;
+  const {at}=housePositions(overlay,{...plot,entrances:[{facing:facings[plot.turns]}]});
+  return {start:at(exterior.at),outward};
+}
 const intents = { travel: ['walk-to-council', 'return-to-records'], rest: ['attend-council', 'staff-municipal-records'] };
 
 // One authored Snow original whose records and council rooms match the Desert clerk's course.
@@ -80,16 +98,16 @@ export const openPlacedSnowCivicHall = (ports, receipts, plots, catalog) =>
 export function civicVillageStreet(world,scope,plot,blueprint,roads){
  if(!Array.isArray(roads)||roads.length>4096||!roads.length)return false;
  const [,rx,rz]=scope.site.split(':').slice(2).map(Number),inside=(x,z)=>settlementRegionContains(rx,rz,x,z);
- const {overlay,placement}=originalInstitutionPlacement(blueprint,plot.sourceVersion);
- const {at}=housePositions(overlay,{...plot,entrances:[{facing:facings[plot.turns]}]});
- const start=at(placement.entrances[0].at),[sx,sy,sz]=start;
- if(!inside(sx,sz))return false;
+ const threshold=civicVillageRoadThreshold(blueprint,plot);if(!threshold)return false;
+ const {start,outward:[dxOut,dzOut]}=threshold,[sx,sy,sz]=start;
+ const frontage=(x,z)=>inside(x,z)&&(x-sx)*dxOut+(z-sz)*dzOut>=0&&Math.abs(x-sx)+Math.abs(z-sz)<=10;
+ if(!frontage(sx,sz))return false;
  const pavers=new Map();
  for(const row of roads){
   if(typeof row!=='string'||!/^[-]?\d+,[-]?\d+,[-]?\d+$/.test(row))return false;
   const [x,y,z]=row.split(',').map(Number);
   if(![x,y,z].every(Number.isSafeInteger)||!inside(x,z))return false;
-  if(Math.abs(x-sx)+Math.abs(z-sz)<=10&&world.get(x,y,z)===VILLAGE_ROAD_PAVING_ID&&world.getPack2State?.(x,y,z)?.id===VILLAGE_ROAD_PAVING_ID)pavers.set(x+','+z,[x,y+1,z]);
+  if(frontage(x,z)&&world.get(x,y,z)===VILLAGE_ROAD_PAVING_ID&&world.getPack2State?.(x,y,z)?.id===VILLAGE_ROAD_PAVING_ID)pavers.set(x+','+z,[x,y+1,z]);
  }
  const dirs=[[1,0],[-1,0],[0,1],[0,-1]],key=p=>p.join(',');
  const queue=[[start]],seen=new Set([key(start)]);
@@ -97,12 +115,12 @@ export function civicVillageStreet(world,scope,plot,blueprint,roads){
   const [x,y,z]=path.at(-1),paver=pavers.get(x+','+z);
   if(paver&&paver[1]===y)for(const [dx,dz] of dirs){
    const neighbor=pavers.get((x+dx)+','+(z+dz));
-   if(neighbor&&verifyPavedVillageConnections(world,[path.concat([neighbor])]).ok)return true;
+   if(neighbor&&frontage(neighbor[0],neighbor[2])&&verifyPavedVillageConnections(world,[path.concat([neighbor])]).ok)return true;
   }
   if(path.length>=12)continue;
   for(const [dx,dz] of dirs)for(const h of [y,y+1,y-1]){
    const nx=x+dx,nz=z+dz,next=[nx,h,nz];
-   if(seen.has(key(next))||nz>sz||Math.abs(nx-sx)+Math.abs(nz-sz)>10||!inside(nx,nz))continue;
+   if(seen.has(key(next))||!frontage(nx,nz))continue;
    if(!pavers.has(nx+','+nz)&&(collides(world,nx+.5,h,nz+.5)||!collides(world,nx+.5,h-.002,nz+.5)))continue;
    if(!verifyPavedVillageConnections(world,[[path.at(-1),next]]).ok)continue;
    seen.add(key(next));queue.push(path.concat([next]));

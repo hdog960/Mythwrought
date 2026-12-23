@@ -9,27 +9,27 @@ import {draftVillagePlacementStorage,readVillagePlacementSave} from '../../src/c
 import {buildReviewedHearthOverlay} from '../../src/civilization/reviewed-hearth-overlay.mjs';
 import {mountSettlementConstruction} from '../../src/civilization/settlement-materializer.mjs';
 import {openM2World,planM2WorldChoice} from '../../src/manual-biomes/m2-runtime-bridge.mjs';
-import {describeDesertTownPassiveSite,isUntouchedTownSave,openTownResidentialReview,verifyDesertTownPassiveStagePair}
+import {describeDesertTownPassiveSite,verifyDesertTownPassiveStagePair}
   from './desert-town-passive-receiver.mjs';
+import {prepareTownResidentialDispatch} from './preflight-town-residential-dispatch.mjs';
 import {planInitialPrestigeFrontage} from './plan-initial-prestige-frontage.mjs';
 
 const start=performance.now(),sha=bytes=>createHash('sha256').update(bytes).digest('hex'),hash=value=>sha(JSON.stringify(value));
 const [requestPath,requestPin,output,builder,reportPath,reportSha256,mode,...extra]=process.argv.slice(2);
-assert(reportSha256&&!extra.length&&(mode===undefined||mode==='--describe-site'),
-  'REQUEST.json REQUEST_SHA256 FRESH_OUTPUT_DIR BUILDER INTRINSIC_REPORT INTRINSIC_SHA256 [--describe-site]');
-const requestBytes=await readFile(requestPath);
-assert.equal(sha(requestBytes),requestPin);
-const {seed,before,beforeSha256,site,siteSha256,source,bounds,heldLots}=JSON.parse(requestBytes);
-assert.equal(hash(before),beforeSha256);
-assert.equal(hash(site),siteSha256);
-assert(isUntouchedTownSave(before,seed),'Needs all six banks of an untouched save');
-
+assert(reportSha256&&!extra.length&&(mode===undefined||mode==='--describe-site'||mode==='--dispatch-readiness'),
+  'REQUEST.json REQUEST_SHA256 FRESH_OUTPUT_DIR BUILDER INTRINSIC_REPORT INTRINSIC_SHA256 [--describe-site|--dispatch-readiness]');
 const assets=new URL('../../assets/civilization/',import.meta.url);
 const stock=await openOrdinaryDesertProduction({assets:new URL('http://localhost/'),
   fetcher:async path=>new Response(await readFile(new URL(new URL(path).pathname.slice(1),assets)))});
-const handle=await openTownResidentialReview({builder,stock,site,source,heldLots,
-  intrinsic:{reportBytes:await readFile(reportPath),reportSha256}});
-assert(handle&&handle.scope.seed===seed,'Not an independently certified original residence on an ordinary Town');
+const {handle,request,receipt}=await prepareTownResidentialDispatch({
+  builder,stock,requestBytes:await readFile(requestPath),requestSha256:requestPin,
+  intrinsicBytes:await readFile(reportPath),intrinsicSha256:reportSha256,
+});
+if(!handle||mode==='--dispatch-readiness'){
+  await new Promise(resolve=>process.stdout.write(JSON.stringify(receipt)+'\n',resolve));
+  process.exit(handle?0:1);
+}
+const {seed,before,beforeSha256,site,siteSha256,bounds}=request;
 const storage=draftVillagePlacementStorage(seed,before),{world,source:bank}=openM2World(storage,planM2WorldChoice(String(seed)));
 assert.equal(bank,'primary');
 mountSettlementConstruction(world,storage,{includePack3:true,allowCompactPack1:true});
