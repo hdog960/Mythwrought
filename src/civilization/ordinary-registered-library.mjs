@@ -951,6 +951,571 @@ export const registeredLibrarySources=freeze([{
     "doorway": null,
     "floorAsset": "live:wood"
   }
+},
+{
+  "canonicalId": "r4:library:snow:small:01",
+  "sourceVersion": "3edcf8d45dbfd71729d91e15959e669e4db4e5148c1f4d55b69aeeaa29f3d778",
+  "biome": "snow",
+  "size": "small",
+  "settlement": "village",
+  "key": "r4-library-snow-small-01",
+  "building": "Snow Village Library 01",
+  "displayName": "Village Librarian",
+  "placementContractSha256": "c4643f410e0e9b6a6b397be05654b8cdefcac001bf271f9df74f7d0fd291e1ec",
+  "station": {
+    "extents": {
+      "x": 19,
+      "z": 20
+    },
+    "course": [
+      [
+        9.5,
+        2,
+        5.5
+      ],
+      [
+        9.5,
+        2,
+        6.5
+      ],
+      [
+        10.5,
+        2,
+        6.5
+      ],
+      [
+        11.5,
+        2,
+        6.5
+      ],
+      [
+        12.5,
+        2,
+        6.5
+      ],
+      [
+        13.5,
+        2,
+        6.5
+      ],
+      [
+        14.5,
+        2,
+        6.5
+      ],
+      [
+        15.5,
+        2,
+        6.5
+      ]
+    ],
+    "publicCell": [
+      15,
+      2,
+      6
+    ],
+    "entrance": {
+      "at": [
+        9,
+        2,
+        1
+      ],
+      "facing": "north"
+    },
+    "entry": [
+      [
+        9,
+        2,
+        1
+      ],
+      [
+        9,
+        2,
+        2
+      ],
+      [
+        9,
+        2,
+        3
+      ],
+      [
+        9,
+        2,
+        4
+      ],
+      [
+        9,
+        2,
+        5
+      ]
+    ],
+    "doorway": {
+      "kind": "door",
+      "at": [
+        11,
+        2,
+        6
+      ],
+      "facing": "east",
+      "plannedClosure": "pack2:020"
+    },
+    "floorAsset": "live:wood"
+  }
+},
+{
+  "canonicalId": "r4:library:snow:small:02",
+  "sourceVersion": "87ab46ec1c9e8f1a0f86251a5bbf02d8ff21c5b829552e5d0100000674cfb439",
+  "biome": "snow",
+  "size": "small",
+  "settlement": "village",
+  "key": "r4-library-snow-small-02",
+  "building": "Snow Village Library 02",
+  "displayName": "Village Librarian",
+  "placementContractSha256": "82c6ef4c85f8be95abcc2dd895f628f1a425a07d3f71396258e2044b19ca86d9",
+  "station": {
+    "extents": {
+      "x": 24,
+      "z": 25
+    },
+    "course": [
+      [
+        11.5,
+        2,
+        5.5
+      ],
+      [
+        11.5,
+        2,
+        6.5
+      ],
+      [
+        11.5,
+        2,
+        7.5
+      ],
+      [
+        11.5,
+        2,
+        8.5
+      ],
+      [
+        11.5,
+        2,
+        9.5
+      ],
+      [
+        12.5,
+        2,
+        9.5
+      ],
+      [
+        12.5,
+        2,
+        10.5
+      ],
+      [
+        12.5,
+        2,
+        11.5
+      ],
+      [
+        12.5,
+        2,
+        12.5
+      ],
+      [
+        13.5,
+        2,
+        12.5
+      ],
+      [
+        14.5,
+        2,
+        12.5
+      ],
+      [
+        15.5,
+        2,
+        12.5
+      ],
+      [
+        16.5,
+        2,
+        12.5
+      ]
+    ],
+    "publicCell": [
+      16,
+      2,
+      12
+    ],
+    "entrance": {
+      "at": [
+        11,
+        2,
+        1
+      ],
+      "facing": "north"
+    },
+    "entry": [
+      [
+        11,
+        2,
+        1
+      ],
+      [
+        11,
+        2,
+        2
+      ],
+      [
+        11,
+        2,
+        3
+      ],
+      [
+        11,
+        2,
+        4
+      ],
+      [
+        11,
+        2,
+        5
+      ]
+    ],
+    "doorway": {
+      "kind": "door",
+      "at": [
+        12,
+        2,
+        10
+      ],
+      "facing": "north",
+      "plannedClosure": "pack2:020"
+    },
+    "floorAsset": "live:wood"
+  }
+},
+{
+  "canonicalId": "r4:library:mountain:small:01",
+  "sourceVersion": "86cc53b6b9967510c9c0a38c81d113fd57761dbf25294827f3da768be8b8dfe7",
+  "biome": "mountain",
+  "size": "small",
+  "settlement": "village",
+  "key": "r4-library-mountain-small-01",
+  "building": "Mountain Village Library 01",
+  "displayName": "Village Librarian",
+  "placementContractSha256": "ed7e54492115886874c2e8a22a6967bb050a4e70638386bbfb4c54e843dffd26",
+  "station": {
+    "extents": {
+      "x": 25,
+      "z": 25
+    },
+    "course": [
+      [
+        11.5,
+        2,
+        5.5
+      ],
+      [
+        11.5,
+        2,
+        6.5
+      ],
+      [
+        11.5,
+        2,
+        7.5
+      ],
+      [
+        11.5,
+        2,
+        8.5
+      ],
+      [
+        11.5,
+        2,
+        9.5
+      ],
+      [
+        11.5,
+        2,
+        10.5
+      ],
+      [
+        11.5,
+        2,
+        11.5
+      ],
+      [
+        11.5,
+        2,
+        12.5
+      ],
+      [
+        11.5,
+        2,
+        13.5
+      ],
+      [
+        11.5,
+        2,
+        14.5
+      ],
+      [
+        12.5,
+        2,
+        14.5
+      ],
+      [
+        13.5,
+        2,
+        14.5
+      ],
+      [
+        14.5,
+        2,
+        14.5
+      ],
+      [
+        15.5,
+        2,
+        14.5
+      ],
+      [
+        15.5,
+        2,
+        15.5
+      ],
+      [
+        16.5,
+        2,
+        15.5
+      ],
+      [
+        17.5,
+        2,
+        15.5
+      ],
+      [
+        18.5,
+        2,
+        15.5
+      ]
+    ],
+    "publicCell": [
+      18,
+      2,
+      15
+    ],
+    "entrance": {
+      "at": [
+        11,
+        2,
+        1
+      ],
+      "facing": "north"
+    },
+    "entry": [
+      [
+        11,
+        2,
+        1
+      ],
+      [
+        11,
+        2,
+        2
+      ],
+      [
+        11,
+        2,
+        3
+      ],
+      [
+        11,
+        2,
+        4
+      ],
+      [
+        11,
+        2,
+        5
+      ]
+    ],
+    "doorway": {
+      "kind": "door",
+      "at": [
+        11,
+        2,
+        12
+      ],
+      "facing": "north",
+      "plannedClosure": "pack2:020"
+    },
+    "floorAsset": "live:wood"
+  }
+},
+{
+  "canonicalId": "r4:library:mountain:small:02",
+  "sourceVersion": "fe44da15d9512531e6881cf32c837d3c231ad5c3a32ffada14f313f081d539e2",
+  "biome": "mountain",
+  "size": "small",
+  "settlement": "village",
+  "key": "r4-library-mountain-small-02",
+  "building": "Mountain Village Library 02",
+  "displayName": "Village Librarian",
+  "placementContractSha256": "6a3f94e7c271f76a9ce993ece378d544b0d6757cc740aa0e143e7a1509c6ed80",
+  "station": {
+    "extents": {
+      "x": 25,
+      "z": 26
+    },
+    "course": [
+      [
+        11.5,
+        2,
+        5.5
+      ],
+      [
+        11.5,
+        2,
+        6.5
+      ],
+      [
+        11.5,
+        2,
+        7.5
+      ],
+      [
+        11.5,
+        2,
+        8.5
+      ],
+      [
+        11.5,
+        2,
+        9.5
+      ],
+      [
+        11.5,
+        2,
+        10.5
+      ],
+      [
+        12.5,
+        2,
+        10.5
+      ],
+      [
+        13.5,
+        2,
+        10.5
+      ],
+      [
+        14.5,
+        2,
+        10.5
+      ],
+      [
+        14.5,
+        2,
+        11.5
+      ],
+      [
+        14.5,
+        2,
+        12.5
+      ],
+      [
+        14.5,
+        2,
+        13.5
+      ],
+      [
+        14.5,
+        2,
+        14.5
+      ],
+      [
+        14.5,
+        2,
+        15.5
+      ],
+      [
+        14.5,
+        2,
+        16.5
+      ],
+      [
+        15.5,
+        2,
+        16.5
+      ],
+      [
+        16.5,
+        2,
+        16.5
+      ],
+      [
+        17.5,
+        2,
+        16.5
+      ]
+    ],
+    "publicCell": [
+      17,
+      2,
+      16
+    ],
+    "entrance": {
+      "at": [
+        11,
+        2,
+        1
+      ],
+      "facing": "north"
+    },
+    "entry": [
+      [
+        11,
+        2,
+        1
+      ],
+      [
+        11,
+        2,
+        2
+      ],
+      [
+        11,
+        2,
+        3
+      ],
+      [
+        11,
+        2,
+        4
+      ],
+      [
+        11,
+        2,
+        5
+      ]
+    ],
+    "doorway": {
+      "kind": "door",
+      "at": [
+        14,
+        2,
+        11
+      ],
+      "facing": "north",
+      "plannedClosure": "pack2:020"
+    },
+    "floorAsset": "live:wood"
+  }
 }]);
 export const registeredLibraryFor=plot=>registeredLibrarySources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot?.sourceVersion)??null;
 export const includesRegisteredLibrary=plots=>plots?.some(p=>p.turns===0&&registeredLibraryFor(p))===true;
