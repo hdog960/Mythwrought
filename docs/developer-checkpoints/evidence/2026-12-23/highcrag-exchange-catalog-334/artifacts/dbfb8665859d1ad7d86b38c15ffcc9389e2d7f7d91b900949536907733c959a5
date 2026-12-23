@@ -1,0 +1,358 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1518278573,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1518278573:6:10",
+    "classification": "village",
+    "biome": "mountain",
+    "center": [
+      4872,
+      8,
+      8184
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 15,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      400,
+      401,
+      402,
+      504,
+      506
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 32,
+  "terrainCenter": [
+    4867,
+    8184
+  ],
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r2:general-store:mountain:small:01",
+      "sourceVersion": "a966f81a4a9aec8321808e464f85a021b2ee846e269b807858c6cb7a67584ceb",
+      "role": "commerce",
+      "state": "native-placement",
+      "centers": 1,
+      "attempts": 1,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          4856,
+          9,
+          8170
+        ],
+        "turns": 0,
+        "foundations": 93,
+        "stageSha256": "7f38fa7f1302a0fe8b88a9e4ef6201943f9d474902316afc2b3aac8b23c8cd13",
+        "mountedEntrances": [
+          {
+            "at": [
+              4862,
+              11,
+              8170
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "role": "shopkeeper",
+          "nativeWorkday": {
+            "route": [
+              [
+                4863.5,
+                11,
+                8179.5
+              ],
+              [
+                4863.5,
+                11,
+                8178.5
+              ],
+              [
+                4864.5,
+                11,
+                8178.5
+              ],
+              [
+                4864.5,
+                11,
+                8177.5
+              ],
+              [
+                4864.5,
+                11,
+                8176.5
+              ],
+              [
+                4864.5,
+                11,
+                8175.5
+              ],
+              [
+                4864.5,
+                11,
+                8174.5
+              ]
+            ],
+            "publicCell": [
+              4864,
+              11,
+              8172
+            ],
+            "fixtures": [
+              {
+                "at": [
+                  8,
+                  2,
+                  3
+                ],
+                "asset": "pack5:086",
+                "variant": "festival-fascia",
+                "orientation": 2,
+                "authoredUse": "service-counter"
+              },
+              {
+                "at": [
+                  9,
+                  2,
+                  3
+                ],
+                "asset": "pack5:086",
+                "variant": "festival-curio-stack",
+                "orientation": 2,
+                "authoredUse": "service-counter"
+              },
+              {
+                "at": [
+                  2,
+                  2,
+                  3
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade-stack",
+                "orientation": 3,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  2,
+                  2,
+                  5
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade-stack",
+                "orientation": 3,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  9,
+                  2,
+                  5
+                ],
+                "asset": "pack5:087",
+                "variant": "curio-arcade-stack",
+                "orientation": 1,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  2,
+                  2,
+                  9
+                ],
+                "asset": "pack4:037",
+                "numericId": 167,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  9,
+                  2,
+                  9
+                ],
+                "asset": "pack4:037",
+                "numericId": 167,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  2,
+                  4,
+                  3
+                ],
+                "block": 4,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  2,
+                  5,
+                  3
+                ],
+                "asset": "pack4:037",
+                "numericId": 167,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  9,
+                  4,
+                  3
+                ],
+                "block": 4,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  9,
+                  5,
+                  3
+                ],
+                "asset": "pack4:037",
+                "numericId": 167,
+                "orientation": 0
+              }
+            ],
+            "sourceOwnedUpper": [
+              [
+                9,
+                3,
+                3
+              ],
+              [
+                2,
+                3,
+                3
+              ],
+              [
+                2,
+                3,
+                5
+              ],
+              [
+                9,
+                3,
+                5
+              ]
+            ],
+            "lanternMoves": [
+              {
+                "from": [
+                  2,
+                  5,
+                  9
+                ],
+                "to": [
+                  2,
+                  2,
+                  9
+                ],
+                "asset": "pack4:037",
+                "reason": "creator-approved-move-to-authored-solid-floor"
+              },
+              {
+                "from": [
+                  9,
+                  5,
+                  9
+                ],
+                "to": [
+                  9,
+                  2,
+                  9
+                ],
+                "asset": "pack4:037",
+                "reason": "creator-approved-move-to-authored-solid-floor"
+              }
+            ],
+            "lanternSupports": [
+              {
+                "at": [
+                  2,
+                  4,
+                  3
+                ],
+                "lantern": [
+                  2,
+                  5,
+                  3
+                ],
+                "lower": [
+                  2,
+                  3,
+                  3
+                ],
+                "fixtureAnchor": [
+                  2,
+                  2,
+                  3
+                ],
+                "variant": "curio-arcade-stack",
+                "asset": "live:wood",
+                "reason": "creator-approved-solid-wood-under-original-lantern"
+              },
+              {
+                "at": [
+                  9,
+                  4,
+                  3
+                ],
+                "lantern": [
+                  9,
+                  5,
+                  3
+                ],
+                "lower": [
+                  9,
+                  3,
+                  3
+                ],
+                "fixtureAnchor": [
+                  9,
+                  2,
+                  3
+                ],
+                "variant": "festival-curio-stack",
+                "asset": "live:wood",
+                "reason": "creator-approved-solid-wood-under-original-lantern"
+              }
+            ]
+          },
+          "publicCourse": {
+            "forward": {
+              "ok": true,
+              "frames": 46,
+              "reached": 4,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 46,
+              "reached": 4,
+              "reason": null
+            }
+          }
+        },
+        "pavedStageSha256": "0a70725989326715eb18ed87d8f09ed090139b3db6ead1c3eab89326b360ca86"
+      }
+    }
+  ],
+  "worldMilliseconds": 22338,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 26105
+}
