@@ -180,8 +180,9 @@ function prepareHill(world,input,institution,merchantSource){
     !contract?.orientations?.includes(pose.turns)||!Array.isArray(probes)||
     typeof reservedAt!=='function'||typeof current!=='function')return fail('invalid-theater-hill-receipt');
  const [x,,z]=pose.origin,[w,,d]=contract.dimensions,[width,depth]=pose.turns%2?[d,w]:[w,d];
- const lanes=merchantSource?new Set():ordinaryTheaterHillDoorLanes(contract,pose);
- if(merchantSource?probes.some(at=>!mountainMerchantContactInScope(site,merchantSource,contract,[x,z],at)):!lanes||probes.some(at=>!Array.isArray(at)||at.length!==3||
+ const mountainMerchant=merchantSource?.biome==="mountain";
+ const lanes=mountainMerchant?new Set():ordinaryTheaterHillDoorLanes(contract,pose);
+ if(mountainMerchant?probes.some(at=>!mountainMerchantContactInScope(site,merchantSource,contract,[x,z],at)):!lanes||probes.some(at=>!Array.isArray(at)||at.length!==3||
    !at.every(Number.isSafeInteger)||institution&&(ordinaryInstitutionHillProbeCeiling(contract,pose,at[0],at[2])??-Infinity)<at[1]||!lanes.has([at[0],at[2]].join(','))&&
    !(at[0]>=x-1&&at[0]<x+width+1&&at[2]>=z-1&&at[2]<z+depth+1)))return fail('unrelated-theater-hill-canopy');
  const selected={...structuredClone({scope,before,site,pose,contract,probes,beforeSha256:input.beforeSha256,exteriorGrade:institution?input.exteriorGrade:undefined}),reservedAt,current,institution,merchant:Boolean(merchantSource)};
@@ -303,7 +304,7 @@ export function chooseMerchantHillBase({low,high}={}){
 const merchantIssued=new WeakMap();
 export async function prepareOrdinaryMerchantHill(world,input){
  const {site,blueprint,contract}=input??{},source=generalStoreSources.find(s=>s.canonicalId===blueprint?.id&&s.sourceVersion===contract?.sourceVersion);
- if(!source||source.biome!=='mountain'||site?.classification!=='village'||site.biome!==source.biome||!await prepareReviewedGeneralStore(blueprint,source.sourceVersion))return fail('unverified-original-merchant-source');
+ if(!source||!['mountain','temperate'].includes(source.biome)||site?.classification!=='village'||site.biome!==source.biome||!await prepareReviewedGeneralStore(blueprint,source.sourceVersion))return fail('unverified-original-merchant-source');
  const bytes=js(contract),hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(bytes)))].map(v=>v.toString(16).padStart(2,'0')).join('');
  if(hash!==source.placementSha256||bytes!==js(contract)||input.exteriorGrade!==undefined)return fail('unverified-original-merchant-contract');
  const outcome=prepareHill(world,input,true,source);if(!outcome.ok)return outcome;

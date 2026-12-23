@@ -1,3 +1,4 @@
+import {chooseInstitutionHillBase} from '../../src/civilization/institution-hill-base-pick.mjs';
 import {inspectRegisteredSchool} from "../../src/civilization/ordinary-registered-school.mjs";
 import {fitAuthoredWorkerDoorways} from '../../src/civilization/worker-doorway-course.mjs';
 import {waterImmersion} from '../../src/physics.mjs';
@@ -369,11 +370,23 @@ function prepareScopedAccess(world, storage, survey, candidate, expandedManual14
       const courses=hill.merchantGrade.courses;
       if(!Array.isArray(courses)||courses.length!==2||courses.some(c=>!Array.isArray(c)||c.length<3||c.some(([a,,b])=>outsideSearch(a,b)||water(a,b)))||!verifyPavedVillageConnections(world,courses).ok)return {ok:false,state:'merchant-grade-prefix-unverified',counts};
       const matching=courses.find(c=>c.some(p=>p.join()===start.join())||Math.abs(c[0][0]-start[0])+Math.abs(c[0][2]-start[2])===1&&verifyPavedVillageConnections(world,[[start,c[0]]]).ok);
-      if(!matching)return {ok:false,state:'merchant-grade-prefix-not-at-mounted-entrance',counts,start,courses};
-      const i=matching.findIndex(p=>p.join()===start.join());
-      const prefix=i>=0?matching.slice(i):[start,...matching];
-      if(!verifyPavedVillageConnections(world,[prefix]).ok)return {ok:false,state:'merchant-grade-prefix-not-bidirectional',counts};
-      roadStart=prefix.at(-1);naturalPrefix=prefix.slice(0,-1);
+      if(!matching){
+        // Recessed original merchants have a longer stock approach. Its already
+        // authenticated tail can lie beyond the hill grade's shorter exterior ray.
+        // Retain the actual mounted approaches only when both exact grade ends
+        // occur on distinct corresponding physical routes, and both are walkable.
+        const actual=candidate.approaches;
+        if(actual.length!==2||!courses.every((c,k)=>{
+          const ix=actual[k].findIndex(p=>p.join()===c.at(-1).join());
+          return ix>=0&&ix<actual[k].length-1&&verifyPavedVillageConnections(world,[actual[k].slice(ix)]).ok;
+        })||outsideSearch(start[0],start[2])||water(start[0],start[2]))
+          return {ok:false,state:'merchant-grade-prefix-not-at-mounted-entrance',counts,start,courses,actual};
+      }else{
+        const i=matching.findIndex(p=>p.join()===start.join());
+        const prefix=i>=0?matching.slice(i):[start,...matching];
+        if(!verifyPavedVillageConnections(world,[prefix]).ok)return {ok:false,state:'merchant-grade-prefix-not-bidirectional',counts};
+        roadStart=prefix.at(-1);naturalPrefix=prefix.slice(0,-1);
+      }
     }
     const facing=candidate.plan.entrances[0]?.facing;
     const dir={north:[0,-1],east:[1,0],south:[0,1],west:[-1,0]}[facing];
@@ -731,7 +744,7 @@ for (const canonicalId of ids) {
   }
   const mountedRefusals = [];
   const institutionHillRefusals = [], hillProofs = new WeakMap();let merchantHillMeasurement;
-  if (!promising.length && villageInstitutionProbe && institution && !fixedPose && !retainedWorld &&
+  if (!promising.length && ((villageInstitutionProbe && institution)||(villageGeneralStoreProbe && generalSource?.biome==="temperate")) && !fixedPose && !retainedWorld &&
       generator === 'mythwrought-world-ascension-v120' && supportsOrdinaryInstitutionHillBiome(site.biome)) {
     if(!world.pack3Runtime)mountSettlementConstruction(world,storage,{allowCompactPack1:true,includePack3:true});
     const image=readVillagePlacementSave(storage,seed,{allowCompactPack1:true,includePack3:true});
@@ -739,14 +752,18 @@ for (const canonicalId of ids) {
     const scope={site:site.id,seed,generator}, deadline=performance.now()+90000;
     const current=()=>performance.now()<deadline&&snapshot()===before;
     const reservedAt=(x,y,z)=>outsideSearch(x,z)||Boolean(settlementCellProtected(world,x,y,z));
-    for(const center of (centers.length?centers:[surveySite.center]).slice(0,2)){
+    for(const center of (terrainCenterFlag?[surveySite.center,...centers.filter(c=>c[0]!==surveySite.center[0]||c[2]!==surveySite.center[2])]:centers.length?centers:[surveySite.center]).slice(0,2)){
       if(!current())break;
       for(const turns of contract.orientations.slice(0,4)){
         if(!current()||promising.length)break;
         const [w,d]=turns%2?[depth,width]:[width,depth], [cx,,cz]=center;
         const ground=bearing(cx,cz);
         if(!ground||ground.water)continue;
-        const pose={origin:[cx-Math.floor(w/2),ground.topY+1,cz-Math.floor(d/2)],turns};
+        const x0=cx-Math.floor(w/2),z0=cz-Math.floor(d/2);
+        const selection=chooseInstitutionHillBase(terrain,{x:x0,z:z0,width:w,depth:d,preferredBaseY:ground.topY+1,permitSparse:["snow","enchanted-forest","temperate","mountain"].includes(site.biome)});
+        if(!selection){institutionHillRefusals.push({pose:{origin:[x0,ground.topY+1,z0],turns},reason:'no-authorized-bearing-base'});continue;}
+        const pose={origin:[x0,selection.baseY,z0],turns};
+        console.log(JSON.stringify({institutionHillHeightPick:{pose,selection}}));
         const [x,,z]=pose.origin, lanes=ordinaryTheaterHillDoorLanes(contract,pose), probes=[];
         if(!lanes)continue;
         const columns=new Set(lanes);
@@ -758,14 +775,14 @@ for (const canonicalId of ids) {
           const probe=readOrdinaryInstitutionHillTreeProbe(world,site.biome,contract,pose,a,c);
           if(probe)probes.push(probe);
         }
-        const proof=await prepareOrdinaryInstitutionHill(world,{scope,before:serialized,beforeSha256,site,pose,contract,blueprint,probes,reservedAt,current});
+        const merchant=villageGeneralStoreProbe&&generalSource?.biome==="temperate"; const proof=await (merchant?prepareOrdinaryMerchantHill:prepareOrdinaryInstitutionHill)(world,{scope,before:serialized,beforeSha256,site,pose,contract,blueprint,probes,reservedAt,current});
         if(!proof.ok){institutionHillRefusals.push({pose,reason:proof.reason,at:proof.at});continue;}
         const scan=scanHearthPlot(proof.view,site,contract,planBuildingPlacement,classification,{
           centers:[[cx,pose.origin[1],cz]],radius:1,stride:1,tradeApproach:true,isReserved:outsideSearch,screenPose:screenMaterialBudget,
           screenFoundation:(a,c,t)=>a===x&&c===z&&t===turns?undefined:'different-hill-pose',
           acceptPlacement(candidate){
             if(JSON.stringify(candidate.plan.origin)!==JSON.stringify(pose.origin))return 'changed-hill-base';
-            promising.push(candidate);hillProofs.set(candidate,{proof:proof.proof,current,dimensions:contract.dimensions});return true;
+            promising.push(candidate);hillProofs.set(candidate,{proof:proof.proof,current,dimensions:contract.dimensions,...(merchant&&{merchant:true,merchantGrade:proof.rows.merchantGrade})});return true;
           },
         });
         let step;do{step=scan.next();}while(!step.done&&current());
@@ -948,7 +965,7 @@ for (const canonicalId of ids) {
       if (shelterReport || retainedWorkplace || inn || paveWorkplaces || townModuleProbe || institutionProbe || villageGeneralStoreProbe) {
         const scopedRoad = prepareScopedAccess(cold, readback.storage, survey, candidate, expandedManual14Store, hill);
         if (hill) {
-          assert.ok(scopedRoad.ok && consecutiveVillageRoadStages(stage.record,scopedRoad.record,stage.scope),JSON.stringify({state:scopedRoad.state??"nonconsecutive-institution-road-banks",counts:scopedRoad.counts}));
+          assert.ok(scopedRoad.ok && consecutiveVillageRoadStages(stage.record,scopedRoad.record,stage.scope),JSON.stringify({state:scopedRoad.state??"nonconsecutive-institution-road-banks",counts:scopedRoad.counts,start:scopedRoad.start,courses:scopedRoad.courses,actual:scopedRoad.actual}));
           const paved=openVillagePlacementStage(scopedRoad.record,stage.scope).stage;
           const bank=draftVillagePlacementStorage(seed,paved.staged);
           const reopened=openM2World(bank,planM2WorldChoice(seedText));
