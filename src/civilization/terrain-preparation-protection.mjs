@@ -440,7 +440,9 @@ export function inspectSettlementSnowPowder(world,at,options) {
 
 export function inspectSettlementSnowDetail(world,at,id,options) {
   if(![271,273,274,281,283,306,370].includes(id))return blocked('unverified-snow-detail',at,id);
-  const result=inspectNaturalCell(world,at,'cut',options,material=>material===id);
+  // Exact winning Snow decoration may have a genuinely absent suppressed grove neighbor.
+  // Keep all actual owner, water, root, and head clearance guards.
+  const result=inspectNaturalCell(world,at,'cut',options,material=>material===id,undefined,true);
   if(!result.ok)return result;
   const [x,y,z]=at, ground=[x,y-1,z], head=[x,y+1,z];
   const floor=inspectTerrainPreparationCell(world,ground,'cut',options);
