@@ -9,3 +9,13 @@ const encode=(t,f)=>Buffer.from('export const templates = '+JSON.stringify(t)+';
 test('actual unrelated theater and exact residential receiver append retain Temperate proofs',()=>assert.equal(checkCapturedAppendChain(from,to,subject,{biome:'temperate',classification:'village'}),2));
 test('same relevant Forest Village pool still refuses',()=>assert.throws(()=>checkCapturedAppendChain(from,to,subject,{biome:'enchanted-forest',classification:'village'}),/changes captured site pool/));
 test('actual residence appends only the new source; previous room or fixture changes refuse',()=>{assert(checkResidentialReceiverAppend(a,b,id,v));let[t,f]=decode(b);t[0].room='changed';assert.throws(()=>checkResidentialReceiverAppend(a,encode(t,f),id,v),/changed earlier residential templates/);[t,f]=decode(b);const k=Object.keys(f).find(k=>k!==id);f[k].sourceVersion=v;assert.throws(()=>checkResidentialReceiverAppend(a,encode(t,f),id,v),/changed earlier residential fixtures/);[t,f]=decode(b);t.at(-1).sourceVersion='0'.repeat(64);assert.throws(()=>checkResidentialReceiverAppend(a,encode(t,f),id,v),/foreign or duplicate/);assert.throws(()=>checkResidentialReceiverAppend(a,Buffer.concat([b,Buffer.from('console.log(1)')]),id,v),/unknown residential receiver/);});
+
+test('an exact residence with no fixture overrides adds only its own room records; foreign fixture changes still refuse',()=>{
+  const [oldTemplates,oldFixtures]=decode(a),[newTemplates,newFixtures]=decode(b);
+  const {[id]:unused,...noOverride}=newFixtures;
+  assert.deepEqual(noOverride,oldFixtures);
+  assert(checkResidentialReceiverAppend(a,encode(newTemplates,noOverride),id,v));
+  const foreign=structuredClone(noOverride);foreign['wrong-house']={sourceVersion:v,overrides:[]};
+  assert.throws(()=>checkResidentialReceiverAppend(a,encode(newTemplates,foreign),id,v),/changed earlier residential fixtures/);
+  assert.throws(()=>checkResidentialReceiverAppend(a,encode(newTemplates,{...noOverride,[id]:{sourceVersion:'0'.repeat(64),overrides:[]}}),id,v),/wrong residential fixture/);
+});

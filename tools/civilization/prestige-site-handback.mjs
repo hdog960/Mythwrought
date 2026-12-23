@@ -65,7 +65,10 @@ export function checkResidentialReceiverAppend(before,after,id,version) {
   need(extra.length>0&&extra.every(x=>x.house===id&&x.sourceVersion===version&&typeof x.room==='string')&&new Set(extra.map(x=>x.room)).size===extra.length,'foreign or duplicate residential templates');
   const {[id]:fixture,...others}=b.fixtures;
   same(others,a.fixtures,'changed earlier residential fixtures');
-  need(fixture?.sourceVersion===version&&Array.isArray(fixture.overrides),'missing exact new residential fixture data');
+  // The stock residential receiver omits an overlay when its exact native source
+  // needs no overrides. The earlier fixture map must still match completely;
+  // if a new overlay exists it must be bound to this precise original.
+  need(fixture===undefined||fixture?.sourceVersion===version&&Array.isArray(fixture.overrides),'wrong residential fixture data');
   return true;
 }
 
