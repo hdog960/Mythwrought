@@ -572,7 +572,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
       ordinaryTheaterCave.fills.some(f=>!inScope(f?.at))))throw new SettlementLayoutRefusal('Unrelated theater cave preparation');
   }
   if(ordinaryTheaterHill&&(hillside||trees||ordinaryTheaterCave||snowCityBearing||priorSave||positioned.length!==1||
-      positioned[0].blueprint?.category!=='theater'||site.biome!=='enchanted-forest'||site.classification!=='village'))
+      positioned[0].blueprint?.category!=='theater'||!['enchanted-forest','mountain'].includes(site.biome)||site.classification!=='village'))
     throw new SettlementLayoutRefusal('Unrelated ordinary theater hill');
   if (trees && (hillside || positioned.length !== 1 || priorSave))
     throw new SettlementLayoutRefusal('Grove removal requires its single detached site');

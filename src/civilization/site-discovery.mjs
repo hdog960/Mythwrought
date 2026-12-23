@@ -291,15 +291,20 @@ function readMountainAlternate(world, regionX, regionZ) {
         settlementBiomeAt(...primarySettlementCenter(seed, regionX, regionZ), seed) !== 'mountain') return null;
   }
 
+  let reliefFallback = null;
   for (const [x, z] of mountainSettlementCenters(regionX, regionZ)) {
     if (settlementBiomeAt(x, z, seed) !== 'mountain') continue;
-    const candidate = readSettlementSite(world, seed, regionX, regionZ, classification, x, z);
-    // A newly discovered village clearing must be fully dry on its stock
-    // sampled descriptor; actual full footprint, protected owner, road and
-    // placement admission remain separate. District alternate logic unchanged.
-    if (candidate && (!village || candidate.bearingSamples === 25 && candidate.waterSamples === 0)) return candidate;
+    const candidate = readSettlementSite(world, seed, regionX, regionZ, classification, x, z, undefined, village);
+    // Keep every previously valid primary and strict alternate unchanged.
+    // On a previously refused v120 Mountain Village only, a fully dry broader
+    // descriptor may be tried by the normal lot brush. The region-wide relief
+    // is not the relief of a single local building pad. Never weaken plot,
+    // footing, cut/fill, road, ownership or biome checks in the actual planner.
+    if (!candidate || village && (candidate.bearingSamples !== 25 || candidate.waterSamples !== 0)) continue;
+    if (!village || candidate.maxY-candidate.minY <= siteLimits.village.relief+2) return candidate;
+    if (!reliefFallback || candidate.maxY-candidate.minY < reliefFallback.maxY-reliefFallback.minY) reliefFallback=candidate;
   }
-  return null;
+  return reliefFallback;
 }
 
 function notifyPrimaryRefusal(observe, seed, regionX, regionZ, biome, reason, evidence) {
@@ -316,7 +321,7 @@ function* settlementSamplePositions(x, z, radius) {
   for (const dz of offsets) for (const dx of offsets) yield [x + dx, z + dz];
 }
 
-function readSettlementSite(world, seed, regionX, regionZ, classification, x, z, observe) {
+function readSettlementSite(world, seed, regionX, regionZ, classification, x, z, observe, allowReliefFallback=false) {
   const { radius, relief } = siteLimits[classification];
   const biome = settlementBiomeAt(x, z, seed);
   const positions = [];
@@ -351,7 +356,7 @@ function readSettlementSite(world, seed, regionX, regionZ, classification, x, z,
   const top = bearing.map(column => column.topY);
   const minY = Math.min(...top), maxY = Math.max(...top);
   const maximumRelief = relief + (biome === 'mountain' ? 2 : 0);
-  if (maxY - minY > maximumRelief) {
+  if (maxY - minY > maximumRelief && !allowReliefFallback) {
     if (observe) notifyPrimaryRefusal(observe, seed, regionX, regionZ, biome, 'excess-relief',
       { minY, maxY, maximumRelief });
     return null;

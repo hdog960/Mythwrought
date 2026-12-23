@@ -18,7 +18,7 @@ export async function stageOrdinaryTheaterHill({world,site,before,source,handle,
  const scope={site:site.id,seed:world.seed,generator:world.base.generationProfile.generator},beforeSha256=hash(before);
  const footprint={min:[x,z],max:[x+width,z+depth]};
  const fresh=()=>current()&&!lotBudget.overallExpired()&&!lotBudget.expired(lot);
- if(!fresh()||site.classification!=='village'||site.biome!=='enchanted-forest'||scope.generator!=='mythwrought-world-ascension-v120'||
+ if(!fresh()||site.classification!=='village'||!['enchanted-forest','mountain'].includes(site.biome)||scope.generator!=='mythwrought-world-ascension-v120'||
    contract.orientations.length!==1||contract.orientations[0]!==pose.turns||
    !input.placements?.includes(contract)||contract.entrances.length!==1||input.blueprint.category!=='theater'||
    !source.turnContracts?.some(r=>r.turns===pose.turns&&r.placementContractSha256===hash(contract)))return fail('invalid-ordinary-theater-hill');

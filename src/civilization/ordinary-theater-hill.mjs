@@ -1,4 +1,5 @@
 import {orientFoundationContact} from './settlement-foundation-centers.mjs';
+import {mountainV8Material} from '../manual-biomes/mountain-v8-materials.mjs';
 import {BLOCK,collides} from '../voxel.mjs';
 import {isCandidateGeologyMaterial} from '../living-underworld/protected-entrance-envelope.mjs';
 import {generatedTreeClearanceView,planGeneratedTreeClearance} from './prestige-generated-trees.mjs';
@@ -11,15 +12,15 @@ const fail=(reason,at)=>({ok:false,reason,at});
 function derive(world,input){
  const {scope,beforeSha256,site,pose,contract,probes,reservedAt,current}=input;
  const [x,y,z]=pose.origin,[w,h,d]=contract.dimensions,[width,depth]=pose.turns%2?[d,w]:[w,d];
- if(current()!==true||site.biome!=='enchanted-forest'||site.classification!=='village'||world.base.authoredTerrain||
+ if(current()!==true||!['enchanted-forest','mountain'].includes(site.biome)||site.classification!=='village'||world.base.authoredTerrain||
     world.base.generationProfile.generator!==scope.generator||world.seed!==scope.seed||world.base.edits.size||world.edits.size||world.pack2Cells.size||
     world.manual14Layer?.size()!==0||world.pack3Runtime?.size()!==0||world.pack5Layer?.snapshot().entries.length!==0)return fail('unverified-pristine-theater-hill');
- const trees=planGeneratedTreeClearance(world,{probes,reservedAt});if(!trees.ok)return trees;
+ const trees=planGeneratedTreeClearance(world,{probes,reservedAt,biome:site.biome});if(!trees.ok)return trees;
  const view=generatedTreeClearanceView(world,trees.cells),cleared=new Map(trees.cells.map(e=>[key(e.at),e.material]));
  const brush=planPrestigeHillBrush({scope:{...scope,beforeSha256},biome:site.biome,footprint:{min:[x,z],max:[x+width,z+depth]},
    padY:y-1,clearHeight:h,current,
    readCell(a,b,c){const id=view.get(a,b,c);return {id,kind:id===76||view.getPack2State(a,b,c)?.id===76?'water':
-     reservedAt(a,b,c)!==false?'protected':id===BLOCK.AIR?'empty':isCandidateGeologyMaterial(id)&&collides(view,a+.5,b+.99,c+.5)?'solid':'protected'};},
+     reservedAt(a,b,c)!==false?'protected':id===BLOCK.AIR?'empty':(isCandidateGeologyMaterial(id)||site.biome==='mountain'&&mountainV8Material(id)?.terrain===true)&&collides(view,a+.5,b+.99,c+.5)?'solid':'protected'};},
    inspectFill(a,b,c){const at=[a,b,c],id=world.get(...at);if(id!==BLOCK.AIR&&cleared.get(key(at))!==id)return 'protected';
      const plain=inspectTerrainPreparationCell(view,at,'fill',{reservedAt});
      return plain.ok||inspectPrestigeOrdinaryCaveFill(view,at,{reservedAt}).ok?'clear':'protected';}});

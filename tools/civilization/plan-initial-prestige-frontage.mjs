@@ -889,10 +889,11 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
     forestMetrics.sourceProofs++;
     return forestProofs.has(k);
   });
-  let hillChoice;
+  const hillChoices=[];
+  const canTryHill=forest||site.biome==='mountain';
   onPhase?.('paired-theater-stock-survey');
   let result=surveyPairedTheater({input:original,site,world:cleared,pavingWorld:world,reservedAt,blockedXZ,bounds,metrics,lotBudget,roadBiomeAllowed,roadReservedAt,
-    onFootingRefused:forest?(pose,contract)=>{hillChoice??={pose,contract};}:undefined,repairBearing:(x,z)=>planPrestigeBearingGap(world,site,x,z,{reservedAt,view:cleared})});
+    onFootingRefused:canTryHill?(pose,contract)=>{if(hillChoices.length<(forest?1:4)&&!hillChoices.some(c=>Math.hypot(c.pose.origin[0]-pose.origin[0],c.pose.origin[2]-pose.origin[2])<8))hillChoices.push({pose,contract});}:undefined,repairBearing:(x,z)=>planPrestigeBearingGap(world,site,x,z,{reservedAt,view:cleared})});
   let firstFailure;
   while(result.candidate){
     const {candidate,road,options,placement}=result;
@@ -1027,13 +1028,14 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
       result=result.next();
     }
   }
-  if(hillChoice&&!lotBudget.overallExpired()){
+  for(const hillChoice of hillChoices){
+    if(lotBudget.overallExpired())break;
     try{
       const {stageOrdinaryTheaterHill}=await import('./stage-ordinary-theater-hill.mjs');
       const hill=await stageOrdinaryTheaterHill({world,site,before,source,handle,input:original,...hillChoice,forestProofs,
         current,reservedAt,blockedXZ,roadBiomeAllowed,roadReservedAt,bounds,lotBudget});
       if(hill.ok)return {...hill,metrics:{...metrics,ordinaryTheaterHill:hill.metrics}};
-      metrics.ordinaryTheaterHill={reason:hill.reason,at:hill.at};
+      (metrics.ordinaryTheaterHillAttempts??=[]).push({origin:hillChoice.pose.origin,reason:hill.reason,at:hill.at});metrics.ordinaryTheaterHill={reason:hill.reason,at:hill.at};
     }catch(e){metrics.ordinaryTheaterHill={reason:e.message};}
   }
   return lotBudget.overallExpired()?{ok:false,state:'search-timed-out',metrics}:lotBudget.timedOut.size?{ok:false,state:'lot-timed-out',metrics}:
