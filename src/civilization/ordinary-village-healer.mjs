@@ -1716,6 +1716,123 @@ export const ordinaryVillageHealerSources = freeze([{
       "plannedClosure": "pack2:020"
     }
   }
+},
+{
+  "canonicalId": "r4:healers-house:desert:large:01",
+  "sourceVersion": "023e2a5d5e7e8f9535f1391391b881041c48a6baf39145e836cdeda2b9d7a85b",
+  "biome": "desert",
+  "size": "large",
+  "settlement": "town",
+  "key": "desert-large-healers-house-01",
+  "building": "Desert Large Town Healer's House",
+  "displayName": "Town Healer",
+  "placementContractSha256": "a8af2dd6fae66ef2390bc2df31dbf4afe6576982914b19c0b98436bc810f06e4",
+  "station": {
+    "waitingRoom": "arrival-waiting",
+    "treatmentRoom": "examination-suite",
+    "level": 2,
+    "floor": 4,
+    "course": [
+      [
+        15.5,
+        2,
+        5.5
+      ],
+      [
+        15.5,
+        2,
+        6.5
+      ],
+      [
+        14.5,
+        2,
+        6.5
+      ],
+      [
+        13.5,
+        2,
+        6.5
+      ],
+      [
+        12.5,
+        2,
+        6.5
+      ],
+      [
+        11.5,
+        2,
+        6.5
+      ],
+      [
+        10.5,
+        2,
+        6.5
+      ],
+      [
+        9.5,
+        2,
+        6.5
+      ],
+      [
+        8.5,
+        2,
+        6.5
+      ],
+      [
+        7.5,
+        2,
+        6.5
+      ]
+    ],
+    "patient": [
+      8,
+      2,
+      6
+    ],
+    "extents": {
+      "x": 30,
+      "z": 34
+    },
+    "entrance": {
+      "at": [
+        15,
+        2,
+        1
+      ],
+      "facing": "north"
+    },
+    "entry": [
+      [
+        15,
+        1
+      ],
+      [
+        15,
+        2
+      ],
+      [
+        15,
+        3
+      ],
+      [
+        15,
+        4
+      ],
+      [
+        15,
+        5
+      ]
+    ],
+    "doorway": {
+      "at": [
+        13,
+        2,
+        6
+      ],
+      "facing": "east",
+      "plannedClosure": "pack2:020"
+    }
+  }
 }]);
 
 export const ordinaryVillageHealerFor = row => ordinaryVillageHealerSources.find(source =>

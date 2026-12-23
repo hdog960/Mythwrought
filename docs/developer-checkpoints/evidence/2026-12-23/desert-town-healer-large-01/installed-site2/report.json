@@ -1,0 +1,245 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:2131249359:5:-1",
+    "seed": 2131249359,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r4:healers-house:desert:large:01",
+    "sourceVersion": "023e2a5d5e7e8f9535f1391391b881041c48a6baf39145e836cdeda2b9d7a85b",
+    "origin": [
+      4387,
+      11,
+      -453
+    ],
+    "turns": 0
+  },
+  "pairSha256": "c610407c10d20711056ecac143bb52d574488d6b9d1e46cdf33e3bdae9b21975",
+  "manifestSha256": "25ed246ed6980c3dcfcae204865f3775864e60889d44079579e7c04938af4539",
+  "candidateOnly": true,
+  "installed": true,
+  "admitted": false,
+  "errors": [],
+  "steps": [
+    {
+      "message": "the pinned build is installed for offline use",
+      "seconds": 6.291
+    },
+    {
+      "message": "the stock placement owner signed the exact healers-house and road; no wound yet",
+      "seconds": 41.804
+    },
+    {
+      "message": "the healer is walking the derived route to the treatment room",
+      "seconds": 42.305
+    },
+    {
+      "message": "a stock goblin wounded the patient on the road",
+      "seconds": 43.418
+    },
+    {
+      "message": "one cell from the healer there is no treatment",
+      "seconds": 49.279
+    },
+    {
+      "message": "the healer treated the patient once",
+      "seconds": 50.485
+    },
+    {
+      "message": "the patient walked back to the road and the healer finished the shift",
+      "seconds": 57.929
+    },
+    {
+      "message": "the normal Settings Save confirmed",
+      "seconds": 58.621
+    },
+    {
+      "message": "a separate offline browser recovered the same healer, workday and treatment",
+      "seconds": 88.068
+    }
+  ],
+  "warm": {
+    "startedMs": 1798023174756,
+    "commute": {
+      "id": "civ:surface-v1:2131249359:5:-1:desert-large-healers-house-01:healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-treatment",
+      "restored": false,
+      "actor": {
+        "id": "mob-z8w2j3-1",
+        "position": [
+          4402.5,
+          13,
+          -447.37733333333335
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "goblinAttempts": [
+      {
+        "position": [
+          4402.5,
+          8.93017578125,
+          -461.5
+        ],
+        "landed": true
+      }
+    ],
+    "goblin": "mob-z8w2j3-2",
+    "walkedIn": 24,
+    "beside": {
+      "healer": {
+        "id": "civ:surface-v1:2131249359:5:-1:desert-large-healers-house-01:healer",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-treatment",
+        "restored": false,
+        "actor": {
+          "id": "mob-z8w2j3-1",
+          "position": [
+            4394.583463472351,
+            13,
+            -446.4999995389849
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "treatment": null,
+      "pose": {
+        "x": 4396.628646546171,
+        "z": -446.49952563114067,
+        "feet": 13.000798299061344,
+        "yaw": -1.5735760748307084,
+        "seed": 2131249359,
+        "creative": false,
+        "onGround": true
+      },
+      "health": 93,
+      "offered": false
+    },
+    "aid": "Town Healer restored 7 health.",
+    "again": "Your health is already full.",
+    "healer": {
+      "id": "civ:surface-v1:2131249359:5:-1:desert-large-healers-house-01:healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-treatment",
+      "restored": false,
+      "actor": {
+        "id": "mob-z8w2j3-1",
+        "position": [
+          4394.583463472351,
+          13,
+          -446.4999995389849
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "pose": {
+      "x": 4395.633939269502,
+      "z": -446.4999441999296,
+      "feet": 13.000798299061344,
+      "yaw": -1.5712129375357884,
+      "seed": 2131249359,
+      "creative": false,
+      "onGround": true
+    },
+    "health": 100,
+    "walkedOut": 24,
+    "returned": {
+      "id": "civ:surface-v1:2131249359:5:-1:desert-large-healers-house-01:healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-waiting",
+      "restored": false,
+      "actor": {
+        "id": "mob-z8w2j3-1",
+        "position": [
+          4402.487424664367,
+          13,
+          -447.3906764936829
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "journalSha256": "471bdc2cf7568352151b80e8d10f98f2ad240125bc32c8cba487c4a69d65cbbd",
+    "workdaySha256": "9ca3404ad7d5f33078b3b589435c739a92f40690789934b1a748304803392517",
+    "receipt": {
+      "placementSha256": "2802ec345da2ae3e968403122aa5b2e901207fb9ce54662860345a451908261a",
+      "pavedStageSha256": "da429025db0ebaf622440e17deede11bc479327067e1ef7401244d766914a32a",
+      "plots": [
+        {
+          "canonicalId": "r4:healers-house:desert:large:01",
+          "sourceVersion": "023e2a5d5e7e8f9535f1391391b881041c48a6baf39145e836cdeda2b9d7a85b",
+          "origin": [
+            4387,
+            11,
+            -453
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "closedMs": 1798023233376
+  },
+  "saved": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "startedMs": 1798023233406,
+    "fromServiceWorker": true,
+    "journalSha256": "471bdc2cf7568352151b80e8d10f98f2ad240125bc32c8cba487c4a69d65cbbd",
+    "workdaySha256": "9ca3404ad7d5f33078b3b589435c739a92f40690789934b1a748304803392517",
+    "receipt": {
+      "placementSha256": "2802ec345da2ae3e968403122aa5b2e901207fb9ce54662860345a451908261a",
+      "pavedStageSha256": "da429025db0ebaf622440e17deede11bc479327067e1ef7401244d766914a32a",
+      "plots": [
+        {
+          "canonicalId": "r4:healers-house:desert:large:01",
+          "sourceVersion": "023e2a5d5e7e8f9535f1391391b881041c48a6baf39145e836cdeda2b9d7a85b",
+          "origin": [
+            4387,
+            11,
+            -453
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "healer": {
+      "id": "civ:surface-v1:2131249359:5:-1:desert-large-healers-house-01:healer",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-treatment",
+      "restored": true,
+      "actor": {
+        "id": "mob-z8w2j3-5",
+        "position": [
+          4394.583464500871,
+          13,
+          -446.4999995389168
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "pose": {
+      "x": 4395.5,
+      "z": -446.5,
+      "feet": 13.001535642,
+      "yaw": 3.141592653589793,
+      "seed": 2131249359,
+      "creative": false,
+      "onGround": true
+    },
+    "health": 100,
+    "again": "Your health is already full.",
+    "glError": 0,
+    "contextLost": false
+  },
+  "verified": true
+}
