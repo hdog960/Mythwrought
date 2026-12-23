@@ -1,0 +1,982 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:27051:4:-3",
+    "seed": 27051,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "source": {
+    "canonicalId": "r4:library:temperate:large:02",
+    "sourceVersion": "e9acd445b8eb67bea1b191f3ff04dec0b0561a4fdb22d206ebcecabd9c769f9b",
+    "biome": "temperate",
+    "size": "large",
+    "settlement": "town",
+    "key": "r4-library-temperate-large-02",
+    "building": "Temperate Town Library 02",
+    "displayName": "Town Librarian",
+    "placementContractSha256": "4bc52588a6a34aab67582866bd58ef6695d1629a67e1f20a804b941fd3ee4ab6",
+    "station": {
+      "extents": {
+        "x": 38,
+        "z": 35
+      },
+      "course": [
+        [
+          18.5,
+          2,
+          6.5
+        ],
+        [
+          18.5,
+          2,
+          7.5
+        ],
+        [
+          18.5,
+          2,
+          8.5
+        ],
+        [
+          19.5,
+          2,
+          8.5
+        ],
+        [
+          19.5,
+          2,
+          9.5
+        ],
+        [
+          20.5,
+          2,
+          9.5
+        ],
+        [
+          21.5,
+          2,
+          9.5
+        ],
+        [
+          22.5,
+          2,
+          9.5
+        ],
+        [
+          23.5,
+          2,
+          9.5
+        ],
+        [
+          24.5,
+          2,
+          9.5
+        ],
+        [
+          25.5,
+          2,
+          9.5
+        ],
+        [
+          26.5,
+          2,
+          9.5
+        ],
+        [
+          27.5,
+          2,
+          9.5
+        ],
+        [
+          28.5,
+          2,
+          9.5
+        ]
+      ],
+      "publicCell": [
+        28,
+        2,
+        9
+      ],
+      "entrance": {
+        "at": [
+          18,
+          2,
+          1
+        ],
+        "facing": "north"
+      },
+      "entry": [
+        [
+          18,
+          2,
+          1
+        ],
+        [
+          18,
+          2,
+          2
+        ],
+        [
+          18,
+          2,
+          3
+        ],
+        [
+          18,
+          2,
+          4
+        ],
+        [
+          18,
+          2,
+          5
+        ],
+        [
+          18,
+          2,
+          6
+        ]
+      ],
+      "doorway": null,
+      "floorAsset": "live:wood"
+    }
+  },
+  "plot": {
+    "canonicalId": "r4:library:temperate:large:02",
+    "sourceVersion": "e9acd445b8eb67bea1b191f3ff04dec0b0561a4fdb22d206ebcecabd9c769f9b",
+    "origin": [
+      3519,
+      9,
+      -1890
+    ],
+    "turns": 0
+  },
+  "placementSha256": "eaa2cf0636cc01b766e81ea28e127646b134abff16627ae24ecf35f959dd02f0",
+  "pavingSha256": "05dd6bbb8f5005f1e5a55ed5c864a40e8d5982f2db3a291910c1e66091d1b1c8",
+  "pairSha256": "497718bd2f3fb8eb19d0b8064fe0ba361ce79f1721f0bddaa4c72c1f544b6aab",
+  "version": "20261223-v1562094021",
+  "manifestSha256": "ba7759016318d3651124fd0ea7b0aaf0cee0d1e62b306154560e2fa438a32d62",
+  "authority": "isolated-candidate-only",
+  "admitted": false,
+  "steps": [
+    {
+      "phase": "exact ordinary land and road reopened in installed game",
+      "elapsedMs": 26422
+    },
+    {
+      "phase": "actual road, original entrance and visitor route walked",
+      "elapsedMs": 34818
+    },
+    {
+      "phase": "grounded original librarian served a genuine free visit",
+      "elapsedMs": 35305
+    },
+    {
+      "phase": "visitor left the service cell by normal movement",
+      "elapsedMs": 35565
+    },
+    {
+      "phase": "actual worker completed the public shift and returned; live visitor landmark persisted",
+      "elapsedMs": 47450
+    },
+    {
+      "phase": "normal Settings Save retained exact worker schedule and real visitor record",
+      "elapsedMs": 48273
+    },
+    {
+      "phase": "independent stopped-origin cold restored same worker, visit and six owner banks",
+      "elapsedMs": 59757
+    }
+  ],
+  "errors": [],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:55475",
+    "profileAbsentMs": 1798025790730,
+    "launcherSha256": "e2f282f0dbb3ecfa6ac5f7d9bfa9ddfae01b07c4dad1f8f4cae2006129c512ae",
+    "helperSha256": "8410b48e6751d304b5cec87fc6481ccc46f5602ff5b8fb29f0afcc1ec66cb628",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798025791510,
+        "requests": [
+          {
+            "requestId": "A60E0F0BBB16C318C9A4C40AA7E9004E",
+            "method": "GET",
+            "url": "http://127.0.0.1:55475/preboot",
+            "ms": 1798025791522
+          },
+          {
+            "requestId": "0C92134D61D9ECD301E1443FFBC0E6DB",
+            "method": "GET",
+            "url": "http://127.0.0.1:55475/?alpha-preview",
+            "ms": 1798025803984
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "A60E0F0BBB16C318C9A4C40AA7E9004E",
+            "url": "http://127.0.0.1:55475/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798025791529
+          },
+          {
+            "requestId": "0C92134D61D9ECD301E1443FFBC0E6DB",
+            "url": "http://127.0.0.1:55475/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798025803994
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:55475/preboot",
+            "ms": 1798025791532
+          },
+          {
+            "url": "http://127.0.0.1:55475/?alpha-preview",
+            "ms": 1798025804005
+          }
+        ],
+        "closedMs": 1798025839282,
+        "sessions": [
+          {
+            "name": "Session_13442499393716421",
+            "bytes": 16093,
+            "sha256": "82a0c422ff7a7df738d971d9063712d318714d47bdf021f565116fc96c953af0",
+            "createdMs": 1798025793715.8796,
+            "modifiedMs": 1798025839055.393,
+            "visits": [
+              "http://127.0.0.1:55475/preboot",
+              "http://127.0.0.1:55475/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1798025840272,
+        "requests": [
+          {
+            "requestId": "84012544E1738C62912407C5D4CB044C",
+            "method": "GET",
+            "url": "http://127.0.0.1:55475/?alpha-preview",
+            "ms": 1798025840290
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "84012544E1738C62912407C5D4CB044C",
+            "url": "http://127.0.0.1:55475/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798025840333
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:55475/?alpha-preview",
+            "ms": 1798025840337
+          }
+        ],
+        "closedMs": 1798025850684,
+        "sessions": [
+          {
+            "name": "Session_13442499393716421",
+            "bytes": 16093,
+            "sha256": "82a0c422ff7a7df738d971d9063712d318714d47bdf021f565116fc96c953af0",
+            "createdMs": 1798025793715.8796,
+            "modifiedMs": 1798025839055.393,
+            "visits": [
+              "http://127.0.0.1:55475/preboot",
+              "http://127.0.0.1:55475/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442499442433612",
+            "bytes": 10612,
+            "sha256": "d046c8443edff1d58cf88093b36fcb00ee000be06451863bb6fc68814b38c313",
+            "createdMs": 1798025842433.1924,
+            "modifiedMs": 1798025850558.1084,
+            "visits": [
+              "http://127.0.0.1:55475/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "362151b66197e86b0bb42fa6792dd2bb15676b36311dd49aa3c9674aee4a66eb"
+      }
+    ]
+  },
+  "warmOwners": {
+    "receipt": {
+      "placementSha256": "eaa2cf0636cc01b766e81ea28e127646b134abff16627ae24ecf35f959dd02f0",
+      "pavedStageSha256": "05dd6bbb8f5005f1e5a55ed5c864a40e8d5982f2db3a291910c1e66091d1b1c8",
+      "plots": [
+        {
+          "canonicalId": "r4:library:temperate:large:02",
+          "sourceVersion": "e9acd445b8eb67bea1b191f3ff04dec0b0561a4fdb22d206ebcecabd9c769f9b",
+          "origin": [
+            3519,
+            9,
+            -1890
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "banks": {
+      "base": "c63967690cc4f58396f9693b63b6d8a74e7a9f8f2764089dae245dc4cb1a5cdc",
+      "profile": "27a808878a747f3082d73eda7968eaeb23ab5700189f8dd31df1b6e6b1ec691a",
+      "pack2": "712737dfc21bd49f7e55153aabb2a1fda8e8c0153723990268df8b4ed04bc5ed",
+      "manual14": "b489e9e9df03dfbe79581f3eebdf485c5144a50592758e2ad014db3eac8a626b",
+      "pack5": "ce1545002ef3cfca86a62e2d2faa86222a978606752ea27310829d2d90dabb83",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "phase": "independent stopped-origin cold restored same worker, visit and six owner banks",
+  "roadStart": {
+    "x": 3537.5,
+    "z": -1898.5,
+    "feet": 6.929990167687044,
+    "yaw": 3.141592653589793,
+    "seed": 27051,
+    "creative": false,
+    "onGround": true
+  },
+  "exterior": "e9e277fb3aec8c7cc6cd485dd24640ba49f819c39b3839032a2148646b056722",
+  "outsideNoService": null,
+  "openLeafs": [
+    {
+      "at": [
+        3537,
+        11,
+        -1889
+      ],
+      "rotation": 0,
+      "open": true,
+      "stockCenteredClear": false,
+      "lateralAxis": 0,
+      "lateralOffset": 0.59
+    }
+  ],
+  "realWalking": {
+    "completed": [
+      {
+        "point": [
+          3537.5,
+          6.93017578125,
+          -1897.5
+        ],
+        "reached": {
+          "x": 3537.5,
+          "z": -1897.5326813357742,
+          "feet": 6.930709768656465,
+          "yaw": 0,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          3537.5,
+          6.93017578125,
+          -1896.5
+        ],
+        "reached": {
+          "x": 3537.5,
+          "z": -1896.595528833314,
+          "feet": 6.930709816264284,
+          "yaw": 0,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          3537.5,
+          6.93017578125,
+          -1895.5
+        ],
+        "reached": {
+          "x": 3537.5,
+          "z": -1895.5974648614745,
+          "feet": 6.930709798768555,
+          "yaw": 0,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          3537.5,
+          6.93017578125,
+          -1894.5
+        ],
+        "reached": {
+          "x": 3537.5,
+          "z": -1894.6033861985225,
+          "feet": 6.930881914331055,
+          "yaw": 0,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          3537.5,
+          7,
+          -1893.5
+        ],
+        "reached": {
+          "x": 3537.5,
+          "z": -1893.6367769641329,
+          "feet": 7.000918047143554,
+          "yaw": 0,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          3537.5,
+          7,
+          -1892.5
+        ],
+        "reached": {
+          "x": 3537.5,
+          "z": -1892.5746237830647,
+          "feet": 7.000918047143554,
+          "yaw": 0,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          3537.5,
+          8,
+          -1891.5
+        ],
+        "reached": {
+          "x": 3537.5,
+          "z": -1891.5831023066119,
+          "feet": 8.000568437768555,
+          "yaw": 0,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          3537.5,
+          9,
+          -1890.5
+        ],
+        "reached": {
+          "x": 3537.5,
+          "z": -1890.5915773555464,
+          "feet": 9.000711992456056,
+          "yaw": 0,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          3537.59,
+          10,
+          -1889.5
+        ],
+        "reached": {
+          "x": 3537.57714076673,
+          "z": -1889.6034842556953,
+          "feet": 10.000855547143557,
+          "yaw": 0.11770215948315628,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          3537.59,
+          11,
+          -1888.5
+        ],
+        "reached": {
+          "x": 3537.5940385980075,
+          "z": -1888.6137444591166,
+          "feet": 11.000505937768557,
+          "yaw": -0.02924947014245977,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          3537.59,
+          11,
+          -1887.5
+        ],
+        "reached": {
+          "x": 3537.589664678985,
+          "z": -1887.536444623427,
+          "feet": 11.000505937768557,
+          "yaw": 0.0031948892361005053,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          3537.5,
+          11,
+          -1886.5
+        ],
+        "reached": {
+          "x": 3537.516045886888,
+          "z": -1886.6193596738594,
+          "feet": 11.000505937768557,
+          "yaw": -0.12643169382971506,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          3537.5,
+          11,
+          -1885.5
+        ],
+        "reached": {
+          "x": 3537.4959671736638,
+          "z": -1885.6289009154464,
+          "feet": 11.000505937768557,
+          "yaw": 0.025977973491939192,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          3537.5,
+          11,
+          -1884.5
+        ],
+        "reached": {
+          "x": 3537.5003266503477,
+          "z": -1884.6378649724459,
+          "feet": 11.000505937768557,
+          "yaw": -0.0017284102572823722,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          3537.5,
+          11,
+          -1883.5
+        ],
+        "reached": {
+          "x": 3537.5000103238967,
+          "z": -1883.574516039467,
+          "feet": 11.000505937768557,
+          "yaw": -0.00016580796608702556,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          3537.5,
+          11,
+          -1882.5
+        ],
+        "reached": {
+          "x": 3537.500000725163,
+          "z": -1882.583416053853,
+          "feet": 11.000505937768557,
+          "yaw": -0.00000869332918812939,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          3537.5,
+          11,
+          -1881.5
+        ],
+        "reached": {
+          "x": 3537.5000000575815,
+          "z": -1881.5914660540611,
+          "feet": 11.000505937768557,
+          "yaw": -6.295343293417573e-7,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          3538.5,
+          11,
+          -1881.5
+        ],
+        "reached": {
+          "x": 3538.411258278186,
+          "z": -1881.4720742893521,
+          "feet": 11.000505937768557,
+          "yaw": 1.8309164502813506,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          3538.5,
+          11,
+          -1880.5
+        ],
+        "reached": {
+          "x": 3538.5289334561367,
+          "z": -1880.6024714975308,
+          "feet": 11.000505937768557,
+          "yaw": -0.2405782124268323,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          3539.5,
+          11,
+          -1880.5
+        ],
+        "reached": {
+          "x": 3539.4022117617164,
+          "z": -1880.4730360819149,
+          "feet": 11.000505937768557,
+          "yaw": 1.802453796168738,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          3540.5,
+          11,
+          -1880.5
+        ],
+        "reached": {
+          "x": 3540.3881776452054,
+          "z": -1880.5056604841411,
+          "feet": 11.000505937768557,
+          "yaw": 1.5303397173418065,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          3541.5,
+          11,
+          -1880.5
+        ],
+        "reached": {
+          "x": 3541.3786689730273,
+          "z": -1880.4994469665878,
+          "feet": 11.000505937768557,
+          "yaw": 1.5741637937272759,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          3542.5,
+          11,
+          -1880.5
+        ],
+        "reached": {
+          "x": 3542.37104079948,
+          "z": -1880.499993079992,
+          "feet": 11.000505937768557,
+          "yaw": 1.5709010580561154,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          3543.5,
+          11,
+          -1880.5
+        ],
+        "reached": {
+          "x": 3543.3625657524767,
+          "z": -1880.4999992779822,
+          "feet": 11.000505937768557,
+          "yaw": 1.570801580344774,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          3544.5,
+          11,
+          -1880.5
+        ],
+        "reached": {
+          "x": 3544.425065751818,
+          "z": -1880.4999999541944,
+          "feet": 11.000505937768557,
+          "yaw": 1.57079693807433,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          3545.5,
+          11,
+          -1880.5
+        ],
+        "reached": {
+          "x": 3545.4165907518104,
+          "z": -1880.499999996683,
+          "feet": 11.000505937768557,
+          "yaw": 1.5707963665603777,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          3546.5,
+          11,
+          -1880.5
+        ],
+        "reached": {
+          "x": 3546.4085407518082,
+          "z": -1880.4999999997367,
+          "feet": 11.000505937768557,
+          "yaw": 1.5707963296756624,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          3547.5,
+          11,
+          -1880.5
+        ],
+        "reached": {
+          "x": 3547.406440751808,
+          "z": -1880.4999999999786,
+          "feet": 11.000505937768557,
+          "yaw": 1.570796327024296,
+          "seed": 27051,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ]
+  },
+  "commute": {
+    "id": "civ:surface-v1:27051:4:-3:r4-library-temperate-large-02:librarian",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "walk-to-reading-room",
+    "restored": false,
+    "actor": {
+      "id": "mob-kvf-1",
+      "position": [
+        3537.5,
+        11,
+        -1883.5
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "staffed": {
+    "id": "civ:surface-v1:27051:4:-3:r4-library-temperate-large-02:librarian",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "tend-reading-room",
+    "restored": false,
+    "actor": {
+      "id": "mob-kvf-1",
+      "position": [
+        3547.3868019851648,
+        11,
+        -1880.5000000000468
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "visit": {
+    "id": "civ_4_-3_r4-library-temperate-large-02",
+    "label": "Temperate Town Library 02",
+    "canonicalId": "r4:library:temperate:large:02",
+    "sourceVersion": "e9acd445b8eb67bea1b191f3ff04dec0b0561a4fdb22d206ebcecabd9c769f9b",
+    "service": "library-visit",
+    "sourceRevision": 0,
+    "point": [
+      3547,
+      11,
+      -1881
+    ]
+  },
+  "liveLandmark": {
+    "id": "civ_4_-3_r4-library-temperate-large-02",
+    "kind": "institution",
+    "x": 3547.5,
+    "y": 11,
+    "z": -1880.5,
+    "label": "Temperate Town Library 02"
+  },
+  "visitorSteppedOff": {
+    "point": [
+      3546.5,
+      11,
+      -1880.5
+    ],
+    "reached": {
+      "x": 3546.6315599821023,
+      "z": -1880.499999999998,
+      "feet": 11.000505937768557,
+      "yaw": -1.5707963268118255,
+      "seed": 27051,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "returned": {
+    "id": "civ:surface-v1:27051:4:-3:r4-library-temperate-large-02:librarian",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "tend-catalogue",
+    "restored": false,
+    "actor": {
+      "id": "mob-kvf-1",
+      "position": [
+        3537.500963020328,
+        11,
+        -1883.4091109804097
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "hud": "47a0d59b44e4642465f5d4476140a6467072e5176abe653a3168dec662ec0210",
+  "saved": {
+    "workday": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:27051:4:-3:r4-library-temperate-large-02:librarian\\\",\\\"placement\\\":\\\"eaa2cf0636cc01b766e81ea28e127646b134abff16627ae24ecf35f959dd02f0\\\",\\\"movement\\\":{\\\"shift\\\":1,\\\"waypoint\\\":12,\\\"wait\\\":0.36666666666666664,\\\"position\\\":[3537.500963020328,11,-1883.4091109804097]}}\",\"checksum\":\"10a14d7d\"}",
+    "landmark": {
+      "id": "civ_4_-3_r4-library-temperate-large-02",
+      "kind": "institution",
+      "x": 3547.5,
+      "y": 11,
+      "z": -1880.5,
+      "label": "Temperate Town Library 02"
+    }
+  },
+  "originClosed": "ECONNREFUSED",
+  "coldOwners": {
+    "receipt": {
+      "placementSha256": "eaa2cf0636cc01b766e81ea28e127646b134abff16627ae24ecf35f959dd02f0",
+      "pavedStageSha256": "05dd6bbb8f5005f1e5a55ed5c864a40e8d5982f2db3a291910c1e66091d1b1c8",
+      "plots": [
+        {
+          "canonicalId": "r4:library:temperate:large:02",
+          "sourceVersion": "e9acd445b8eb67bea1b191f3ff04dec0b0561a4fdb22d206ebcecabd9c769f9b",
+          "origin": [
+            3519,
+            9,
+            -1890
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "road": [
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "banks": {
+      "base": "c63967690cc4f58396f9693b63b6d8a74e7a9f8f2764089dae245dc4cb1a5cdc",
+      "profile": "27a808878a747f3082d73eda7968eaeb23ab5700189f8dd31df1b6e6b1ec691a",
+      "pack2": "712737dfc21bd49f7e55153aabb2a1fda8e8c0153723990268df8b4ed04bc5ed",
+      "manual14": "b489e9e9df03dfbe79581f3eebdf485c5144a50592758e2ad014db3eac8a626b",
+      "pack5": "ce1545002ef3cfca86a62e2d2faa86222a978606752ea27310829d2d90dabb83",
+      "pack3": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    }
+  },
+  "cold": {
+    "workday": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"civ:surface-v1:27051:4:-3:r4-library-temperate-large-02:librarian\\\",\\\"placement\\\":\\\"eaa2cf0636cc01b766e81ea28e127646b134abff16627ae24ecf35f959dd02f0\\\",\\\"movement\\\":{\\\"shift\\\":1,\\\"waypoint\\\":12,\\\"wait\\\":0.36666666666666664,\\\"position\\\":[3537.500963020328,11,-1883.4091109804097]}}\",\"checksum\":\"10a14d7d\"}",
+    "landmark": {
+      "id": "civ_4_-3_r4-library-temperate-large-02",
+      "kind": "institution",
+      "x": 3547.5,
+      "y": 11,
+      "z": -1880.5,
+      "label": "Temperate Town Library 02"
+    }
+  },
+  "coldActors": {
+    "site": {
+      "site": "civ:surface-v1:27051:4:-3",
+      "seed": 27051,
+      "generator": "mythwrought-world-ascension-v120",
+      "isolated": true
+    },
+    "name": "Willowford",
+    "phase": "reopened",
+    "citizens": [
+      "civ:surface-v1:27051:4:-3:r4-library-temperate-large-02:librarian"
+    ],
+    "tradeAvailable": false
+  },
+  "ok": true,
+  "elapsedMs": 59966
+}
