@@ -1244,7 +1244,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let frontierLiveArena=null,frontierArenaOwner=null,frontierArenaOwnerWorld=null;
   let mobAcceptanceFrozen=false,mobAcceptanceHidden=false,mobRuntimeError=null;
   let mobWriter=null,mobWriterPending=null,mobWriterEpoch=0,mobAdoptionPending=false;
-  const rimecroftPreview=alphaPreview&&launchOptions.get('rimecroft-paid-feed')==='v1';
+  // Rimecroft livestock feed is part of normal Alpha (no extra launch flag); canonical-roster worlds stay refused below.
+  const rimecroftPreview=alphaPreview;
   let rimecroftFeedBinding=null,rimecroftFeedInFlight=false,rimecroftFeedRecovery=false,rimecroftFeedResult=null;
   const usesMobWriterLease=()=>!developmentHost&&isolatedMountain&&!caveSession&&
     (world.base?.generationProfile?.generator===WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR||
@@ -1449,16 +1450,21 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         ...(rimecroftPreview?{async recoverSiteFeedBeforeOpen(lease){
           const generator=ownerWorld.base?.generationProfile?.generator;
           if(generator!=='mythwrought-world-ascension-v120')return true;
-          const {rimecroftPendingSites}=await import('./civilization/rimecroft-feed-live.mjs');
+          const [{rimecroftPendingSites,openSiteLivestockFeed},{recoverRimecroftSiteFeeds,rimecroftVenueFor},
+            {combinedVillagePlacementScope}]=await Promise.all([import('./civilization/rimecroft-feed-live.mjs'),
+            import('./civilization/rimecroft-feed-receiving.mjs'),import('./civilization/service-placement.mjs')]);
           const pendingSites=rimecroftPendingSites(lease.storage,ownerWorld.seed);
-          const venues=ordinary.map(({owner})=>owner.rimecroftFeed).filter(Boolean);
           const current=()=>lease.isHeld()&&epoch===mobWriterEpoch&&world===ownerWorld&&!storageReadOnly;
           if(!current())return false;
-          if(venues.length!==1||lease.canonicalRoster!==undefined||pendingSites.some(site=>site!==venues[0]?.site)){
+          // A canonical projection has retired the legacy primary and its session is read-only. Feeding there needs
+          // a livestock-feed plan in the canonical roster owner; never write the retired primary instead.
+          if(lease.canonicalRoster!==undefined){
             rimecroftFeedRecovery=pendingSites.length>0;
+            rimecroftFeedResult=pendingSites.length?'canonical-feed-owner-required':null;
             return !rimecroftFeedRecovery;
           }
-          const bind=()=>venues[0].bind({...lease,locks:navigator.locks,isCurrent:current,validateRoster(raw){
+          const venues=ordinary.map(({owner})=>owner.rimecroftFeed).filter(Boolean);
+          const host={...lease,locks:navigator.locks,isCurrent:current,validateRoster(raw){
             try{
               const validation=createLiveMobSession({...options,storage:lease.storage,canonicalRoster:raw,
                 protectedCitizens:lease.protectedCitizens,spawnOnFirstVisit:false,allowWrites:()=>false});
@@ -1466,15 +1472,18 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
               validation.dispose();
               return good;
             }catch{return false;}
-          }});
-          const feed=await bind();
-          if(!feed){rimecroftFeedRecovery=pendingSites.length>0;return !rimecroftFeedRecovery;}
-          let recovered;
-          try{recovered=await feed.recover();}finally{feed.close();}
-          rimecroftFeedRecovery=!['none','not-debited','applied','already-applied'].includes(recovered);
-          if(rimecroftFeedRecovery)return false;
-          feedBinding=bind;
-          if(recovered!=='none')rimecroftFeedResult=recovered;
+          }};
+          // Each pending site settles through its own site-scoped journal, loaded venue or not, one at a time.
+          const openPending=site=>venues.find(venue=>venue.site===site)?.bind(host)??openSiteLivestockFeed({...host,
+            indexedDB:mountainV8DatabaseFactory(rawDatabase),scope:combinedVillagePlacementScope({seed:ownerWorld.seed,generator,site}),
+            seed:ownerWorld.seed,site,siteCurrent:current});
+          const recovery=await recoverRimecroftSiteFeeds({sites:pendingSites,open:openPending,isCurrent:current});
+          if(!recovery.ok){rimecroftFeedRecovery=true;rimecroftFeedResult=recovery.reason;return false;}
+          rimecroftFeedRecovery=false;
+          // A new feed binds only the loaded venue that owns the target animal's region.
+          feedBinding=venues.length?position=>rimecroftVenueFor(venues,ownerWorld.seed,position)?.bind(host)??null:null;
+          const last=recovery.results.at(-1)?.result;
+          if(last&&last!=='none')rimecroftFeedResult=last;
           return current();
         }}:{}),
         async loadProtectedCitizens(storage,isHeld){
@@ -1761,21 +1770,27 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     feed.type='button';feed.textContent='FEED OWNED ANIMAL';
     feed.onclick=async()=>{
       const bind=rimecroftFeedBinding,writer=mobWriter,session=mobSession,ownerWorld=world;
-      if(!bind||!writer?.isCurrent()||rimecroftFeedRecovery||rimecroftFeedInFlight||g2CreativeEnabled||nativeDimension||
+      if(rimecroftFeedRecovery){message('Livestock feed recovery is needed before feeding');return;}
+      if(!bind){message(rimecroftFeedResult==='canonical-feed-owner-required'?'Livestock feed is not available for this creature roster':
+        'Livestock feed is sold at a loaded Rimecroft barn');return;}
+      if(!writer?.isCurrent()||rimecroftFeedInFlight||g2CreativeEnabled||nativeDimension||
          !mobRenderer||!session.save())return;
       const observe=()=>session.readFeedTarget(eye(),facing());
       const target=observe();
       if(!target){message('Look at a nearby hungry owned cow or horse');return;}
+      const bindSite=()=>bind(target.position);
       const current=()=>mobWriter===writer&&writer.isCurrent()&&world===ownerWorld&&!storageReadOnly;
       rimecroftFeedInFlight=true;
       let host,result='feed-recovery-needed';
       try{
-        host=await bind();
-        if(host&&current())result=await host.feed(target,observe);
+        host=await bindSite();
+        if(!host)result='no-site-venue';
+        else if(current())result=await host.feed(target,observe);
         if(current()){
           rimecroftFeedResult=result;
           message(['applied','already-applied'].includes(result)?'Livestock fed':
-            result==='buy-feed-first'||result==='not-debited'?'Buy livestock feed at Rimecroft first':'Livestock feed could not be completed');
+            result==='buy-feed-first'||result==='not-debited'?'Buy livestock feed at Rimecroft first':
+            result==='no-site-venue'||result==='foreign-target'?'Feed the animal inside the Rimecroft site that sold the feed':'Livestock feed could not be completed');
         }
       }catch{if(current())rimecroftFeedResult='feed-recovery-needed';}
       finally{

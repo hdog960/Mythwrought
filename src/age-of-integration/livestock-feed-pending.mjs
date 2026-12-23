@@ -1,6 +1,14 @@
 import {readLivestockFeedIntent,reconcileLivestockFeed} from './livestock-feed-intent.mjs';
 
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+export const livestockFeedPendingPrefix='mythwrought:livestock-feed:pending:';
+/** True when any site's feed is pending (or the storage cannot be listed, which also refuses). */
+export function hasLivestockFeedPending(storage){
+  try{
+    for(let i=0;i<storage.length;i++)if(storage.key(i)?.startsWith(livestockFeedPendingPrefix))return true;
+    return false;
+  }catch{return true;}
+}
 
 // The live owner must run *all* relevant roster/ownership writes under the
 // same origin-wide lock while feed is pending. This port has no fallback to
@@ -9,7 +17,7 @@ export function openLivestockFeedPending({scope,storage,locks,isCurrent,journal,
   if(!scope?.worldId||!scope?.profileId||!scope?.generation||!storage||typeof locks?.request!=='function'||
      typeof isCurrent!=='function'||typeof journal?.recover!=='function'||typeof journal?.commit!=='function'||
      typeof roster?.applyVerifiedFeed!=='function')return null;
-  const key='mythwrought:livestock-feed:pending:'+JSON.stringify([scope.worldId,scope.profileId,scope.generation]);
+  const key=livestockFeedPendingPrefix+JSON.stringify([scope.worldId,scope.profileId,scope.generation]);
   const read=()=>{
     const raw=storage.getItem(key);
     if(raw===null)return {raw,request:null};

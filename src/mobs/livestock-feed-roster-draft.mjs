@@ -13,10 +13,14 @@ export function draftLivestockFeedRoster(raw,{intent,receiptRevision},scope,owne
     const envelope=JSON.parse(raw);
     if(envelope.schema!==1||typeof envelope.payload!=='string'||saveFingerprint(envelope.payload)!==envelope.checksum)return null;
     const state=JSON.parse(envelope.payload), marker=state.livestockFeedReceipt;
-    if(marker!==undefined&&(!same(marker.scope,scope)||!Number.isSafeInteger(marker.revision)||marker.revision<1||!id(marker.attemptId)))return null;
-    if(marker?.revision===receiptRevision)
+    if(marker!==undefined&&(!Array.isArray(marker.scope)||marker.scope.length!==3||!marker.scope.every(id)||
+       !Number.isSafeInteger(marker.revision)||marker.revision<1||!id(marker.attemptId)))return null;
+    // Each site journal numbers its own receipts, so revisions compare only within one site. A marker from another
+    // site is replaced: the host settles every pending site serially before any new feed can start.
+    const own=marker!==undefined&&same(marker.scope,scope);
+    if(own&&marker.revision===receiptRevision)
       return marker.attemptId===intent.attemptId?{alreadyApplied:true,raw}:null;
-    if(marker?.revision>receiptRevision)return null;
+    if(own&&marker.revision>receiptRevision)return null;
     const creature=state.engine.entities.find(m=>m.id===intent.animalId);
     if(!creature||!['cow','horse'].includes(creature.species)||creature.health<=0||
        !state.tamed.some(([id,owner])=>id===intent.animalId&&owner===ownerId)||

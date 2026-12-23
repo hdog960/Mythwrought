@@ -5,6 +5,8 @@ import { saveFingerprint } from '../persistence.mjs';
 import { createCanonicalRosterOwner } from './canonical-roster-owner.mjs';
 import { openGameplayTransactions } from './gameplay-transactions.mjs';
 import { retireOriginalMobWriter } from './original-mob-writer-retirement.mjs';
+import { hasLivestockFeedPending } from './livestock-feed-pending.mjs';
+import { mountainV8Storage } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 
 const source = 'mob:adopt-legacy-roster';
 const claim = 'mob:legacy-roster-adopted';
@@ -76,6 +78,8 @@ export async function adoptOrdinaryCreatureRoster({ indexedDB, world, storage, w
   const scope = realmScope(world);
   if (!scope) return fail('world-profile');
   if (typeof isCurrent !== 'function' || writer?.isCurrent() !== true || isCurrent() !== true) return fail('write-authority');
+  // A pending livestock feed may already be debited. Its roster marker must land before the legacy writer retires.
+  if (hasLivestockFeedPending(storage) || hasLivestockFeedPending(mountainV8Storage(storage))) return fail('livestock-feed-pending');
   const { seed } = world, { session } = writer;
   const revision = session.query.revision();
   const current = () => writer.isCurrent() === true && isCurrent() === true && revision === session.query.revision();

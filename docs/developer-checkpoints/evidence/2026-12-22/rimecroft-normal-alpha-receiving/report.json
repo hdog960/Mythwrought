@@ -1,0 +1,198 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1417612859:-6:-1",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "manifest": "6553b80d1c0bafd3b541ac085385ab219a84efe6ed16e3934b8044b3d35f5c02",
+  "priorManifest": "a0ddf1651f6491ae74c6e871b26a658d6d3841f0ca2f9cf32940bc815d727a9c",
+  "normalAlphaWithoutExtraFlag": true,
+  "pair": "bfa2a0743c99a43ccd0f5f5d70dc6a88437ece7b932448eb2a8dbb58a62bc53b",
+  "originalReport": "8ecab4866e060afc289035e8f64798c5cf142bef681c55a7f4421ba4e2e126d1",
+  "errors": [],
+  "horseLog": [],
+  "horseDefense": [],
+  "steps": [
+    {
+      "phase": "upgrade isolated existing naturally tamed horse custody and verify normal Alpha feed receiving",
+      "ms": 2
+    },
+    {
+      "phase": "new normal Alpha release installed without feed flag",
+      "ms": 8443
+    },
+    {
+      "phase": "ordinary approach and feed same owned horse in actual Rimecroft region",
+      "ms": 18790
+    },
+    {
+      "phase": "independent stopped-origin cold recovery",
+      "ms": 21358
+    }
+  ],
+  "approval": false,
+  "fullRoleQualified": true,
+  "cacheProof": {
+    "ok": true,
+    "hash": "543f54d33fe13721f0b77fcf64576677c89aafa5c3700275fef4ab9c19b466ee",
+    "count": 1656
+  },
+  "upgradedRelease": "20261222-alpha-rimecroft-receiving-dev-a",
+  "launches": [
+    {
+      "url": "http://127.0.0.1:60416/?alpha-preview",
+      "status": 200,
+      "fromServiceWorker": true,
+      "sha": "543f54d33fe13721f0b77fcf64576677c89aafa5c3700275fef4ab9c19b466ee",
+      "expected": "543f54d33fe13721f0b77fcf64576677c89aafa5c3700275fef4ab9c19b466ee",
+      "releaseMarker": "20261222-alpha-rimecroft-receiving-dev-a",
+      "first": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"
+    },
+    {
+      "url": "http://127.0.0.1:60416/?alpha-preview",
+      "status": 200,
+      "fromServiceWorker": true,
+      "sha": "543f54d33fe13721f0b77fcf64576677c89aafa5c3700275fef4ab9c19b466ee",
+      "expected": "543f54d33fe13721f0b77fcf64576677c89aafa5c3700275fef4ab9c19b466ee",
+      "releaseMarker": "20261222-alpha-rimecroft-receiving-dev-a",
+      "first": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"
+    }
+  ],
+  "preowned": {
+    "entity": {
+      "id": "mob-ng0d2z-10",
+      "species": "horse",
+      "alive": true,
+      "origin": [
+        -4107.5,
+        17.000627334256706,
+        -831.5
+      ],
+      "homeChunk": "-257,-52,0"
+    },
+    "owner": "player",
+    "creative": false,
+    "receipt": null,
+    "care": null
+  },
+  "savedHorsePosition": [
+    -4109.49999999999,
+    4.000025598145584,
+    -755.4800323577207
+  ],
+  "initialPlayerSetup": {
+    "method": "restore player at genuinely reached grounded route waypoint 28 after cold spawn reset, no animal moved",
+    "before": {
+      "x": 0.5,
+      "z": 0.5,
+      "feet": 11,
+      "yaw": 3.141592653589793,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "after": {
+      "x": -4109.5,
+      "z": -760.5,
+      "feet": 4.001469247,
+      "yaw": 3.141592653589793,
+      "seed": 1417612859,
+      "creative": false,
+      "onGround": true
+    },
+    "noCreatureMoved": true
+  },
+  "actualReachedHorse": [
+    -4109.49999999999,
+    4.000025598145584,
+    -755.6466990243872
+  ],
+  "ownedSaved": {
+    "entity": {
+      "id": "mob-ng0d2z-10",
+      "species": "horse",
+      "alive": true,
+      "origin": [
+        -4107.5,
+        17.000627334256706,
+        -831.5
+      ],
+      "homeChunk": "-257,-52,0"
+    },
+    "owner": "player",
+    "creative": false,
+    "receipt": {
+      "scope": [
+        "world:1417612859:civ:surface-v1:1417612859:-6:-1",
+        "mythwrought-world-ascension-v120",
+        "combined-civ-placement-v1"
+      ],
+      "revision": 14,
+      "attemptId": "feed-84ded924-f907-4f59-9c8f-bd46ab2b6b45"
+    },
+    "care": {
+      "graze": 120000,
+      "drink": 0
+    }
+  },
+  "afterLedger": "{\"version\":1,\"scope\":\"[\\\"world:1417612859:civ:surface-v1:1417612859:-6:-1\\\",\\\"mythwrought-world-ascension-v120\\\",\\\"combined-civ-placement-v1\\\"]\",\"revision\":14,\"state\":\"{\\\"settlement\\\":\\\"civ:surface-v1:1417612859:-6:-1\\\",\\\"merchantOffer\\\":{\\\"terms\\\":{\\\"itemId\\\":\\\"artifice:material:livestock-feed\\\",\\\"currencyRef\\\":\\\"adventure:coin\\\",\\\"currencyLabel\\\":\\\"coins\\\",\\\"catalogRevision\\\":\\\"civ:rimecroft:feed-wares-v1\\\",\\\"valuationRevision\\\":\\\"adventure:ad5:rimecroft-feed-v1\\\",\\\"stockPolicyRevision\\\":\\\"adventure:ad6:r1-farm-barn-snow-medium-002-feed-v1\\\",\\\"stockCapacity\\\":8,\\\"stock\\\":0,\\\"items\\\":0,\\\"playerFunds\\\":1000,\\\"merchantFunds\\\":1000,\\\"baseUnits\\\":100,\\\"regionBps\\\":10000,\\\"rarityBps\\\":10000,\\\"conditionBps\\\":10000,\\\"merchantId\\\":\\\"r1:farm-barn:snow:medium:002\\\",\\\"placementVersion\\\":\\\"ffbe15c44f832289421aff6e8dcfec5c72623bd59e927372f37011f2cae73048\\\"},\\\"placementReference\\\":\\\"{\\\\\\\"site\\\\\\\":\\\\\\\"civ:surface-v1:1417612859:-6:-1\\\\\\\",\\\\\\\"seed\\\\\\\":1417612859,\\\\\\\"generator\\\\\\\":\\\\\\\"mythwrought-world-ascension-v120\\\\\\\",\\\\\\\"digest\\\\\\\":\\\\\\\"9c2ebf4c6c2040678020042b8030cba32e85aef9109e921fc5280e7190531f39\\\\\\\"}\\\"},\\\"merchantAccount\\\":{\\\"wallet\\\":840,\\\"funds\\\":1160,\\\"stock\\\":0,\\\"revision\\\":4,\\\"lastSupplyCycle\\\":1},\\\"adventure\\\":{\\\"pendingTrade\\\":null},\\\"inventory\\\":{\\\"revision\\\":4,\\\"stock\\\":{},\\\"capacity\\\":{\\\"artifice:equipment:flint-dirk\\\":100,\\\"artifice:equipment:flint-knife\\\":100,\\\"artifice:equipment:splitwood-sword\\\":100,\\\"artifice:equipment:stoneback-seax\\\":100,\\\"artifice:material:clay-lump\\\":100,\\\"artifice:material:dry-twig\\\":100,\\\"artifice:material:flint-shard\\\":100,\\\"artifice:material:plant-fiber\\\":100,\\\"artifice:tool:bound-wedge\\\":100,\\\"artifice:tool:clay-faced-mallet\\\":100,\\\"artifice:tool:flint-edge-chisel\\\":100,\\\"artifice:tool:flint-point-pick\\\":100,\\\"artifice:material:livestock-feed\\\":32}}}\",\"receipts\":[{\"revision\":1,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"civ:placement\",\"sourceRevision\":\"0\",\"attemptId\":\"civ:surface-v1:1417612859:-6:-1\",\"expectedRevision\":0,\"evidence\":\"{\\\"site\\\":\\\"civ:surface-v1:1417612859:-6:-1\\\",\\\"seed\\\":1417612859,\\\"generator\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"digest\\\":\\\"9c2ebf4c6c2040678020042b8030cba32e85aef9109e921fc5280e7190531f39\\\"}\"},\"claim\":\"civ:surface-v1:1417612859:-6:-1\",\"outcome\":\"{\\\"reference\\\":\\\"{\\\\\\\"site\\\\\\\":\\\\\\\"civ:surface-v1:1417612859:-6:-1\\\\\\\",\\\\\\\"seed\\\\\\\":1417612859,\\\\\\\"generator\\\\\\\":\\\\\\\"mythwrought-world-ascension-v120\\\\\\\",\\\\\\\"digest\\\\\\\":\\\\\\\"9c2ebf4c6c2040678020042b8030cba32e85aef9109e921fc5280e7190531f39\\\\\\\"}\\\",\\\"placements\\\":[{\\\"canonicalId\\\":\\\"r1:farm-barn:snow:medium:002\\\",\\\"sourceVersion\\\":\\\"ffbe15c44f832289421aff6e8dcfec5c72623bd59e927372f37011f2cae73048\\\",\\\"origin\\\":[-4158,9,-399],\\\"turns\\\":0}]}\"},{\"revision\":2,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"civ:road\",\"sourceRevision\":\"0\",\"attemptId\":\"civ:surface-v1:1417612859:-6:-1:road\",\"expectedRevision\":1,\"evidence\":\"{\\\"site\\\":\\\"civ:surface-v1:1417612859:-6:-1\\\",\\\"seed\\\":1417612859,\\\"generator\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"digest\\\":\\\"435d92eeb701588be70a388c0f58701d5bfab2a6d30688cb7f540cc173d2a2b5\\\",\\\"kind\\\":\\\"road\\\"}\"},\"claim\":\"civ:surface-v1:1417612859:-6:-1:road\",\"outcome\":\"{\\\"site\\\":\\\"civ:surface-v1:1417612859:-6:-1\\\",\\\"seed\\\":1417612859,\\\"generator\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"digest\\\":\\\"435d92eeb701588be70a388c0f58701d5bfab2a6d30688cb7f540cc173d2a2b5\\\",\\\"kind\\\":\\\"road\\\"}\"},{\"revision\":3,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"civ:merchant-offer\",\"sourceRevision\":\"0\",\"attemptId\":\"offer:r1:farm-barn:snow:medium:002\",\"expectedRevision\":2,\"evidence\":\"{\\\"terms\\\":{\\\"itemId\\\":\\\"artifice:material:livestock-feed\\\",\\\"currencyRef\\\":\\\"adventure:coin\\\",\\\"currencyLabel\\\":\\\"coins\\\",\\\"catalogRevision\\\":\\\"civ:rimecroft:feed-wares-v1\\\",\\\"valuationRevision\\\":\\\"adventure:ad5:rimecroft-feed-v1\\\",\\\"stockPolicyRevision\\\":\\\"adventure:ad6:r1-farm-barn-snow-medium-002-feed-v1\\\",\\\"stockCapacity\\\":8,\\\"stock\\\":0,\\\"items\\\":0,\\\"playerFunds\\\":1000,\\\"merchantFunds\\\":1000,\\\"baseUnits\\\":100,\\\"regionBps\\\":10000,\\\"rarityBps\\\":10000,\\\"conditionBps\\\":10000,\\\"merchantId\\\":\\\"r1:farm-barn:snow:medium:002\\\",\\\"placementVersion\\\":\\\"ffbe15c44f832289421aff6e8dcfec5c72623bd59e927372f37011f2cae73048\\\"},\\\"placementReference\\\":\\\"{\\\\\\\"site\\\\\\\":\\\\\\\"civ:surface-v1:1417612859:-6:-1\\\\\\\",\\\\\\\"seed\\\\\\\":1417612859,\\\\\\\"generator\\\\\\\":\\\\\\\"mythwrought-world-ascension-v120\\\\\\\",\\\\\\\"digest\\\\\\\":\\\\\\\"9c2ebf4c6c2040678020042b8030cba32e85aef9109e921fc5280e7190531f39\\\\\\\"}\\\"}\"},\"claim\":\"offer:r1:farm-barn:snow:medium:002\",\"outcome\":\"{\\\"kind\\\":\\\"civ-merchant-offer\\\",\\\"binding\\\":{\\\"terms\\\":{\\\"itemId\\\":\\\"artifice:material:livestock-feed\\\",\\\"currencyRef\\\":\\\"adventure:coin\\\",\\\"currencyLabel\\\":\\\"coins\\\",\\\"catalogRevision\\\":\\\"civ:rimecroft:feed-wares-v1\\\",\\\"valuationRevision\\\":\\\"adventure:ad5:rimecroft-feed-v1\\\",\\\"stockPolicyRevision\\\":\\\"adventure:ad6:r1-farm-barn-snow-medium-002-feed-v1\\\",\\\"stockCapacity\\\":8,\\\"stock\\\":0,\\\"items\\\":0,\\\"playerFunds\\\":1000,\\\"merchantFunds\\\":1000,\\\"baseUnits\\\":100,\\\"regionBps\\\":10000,\\\"rarityBps\\\":10000,\\\"conditionBps\\\":10000,\\\"merchantId\\\":\\\"r1:farm-barn:snow:medium:002\\\",\\\"placementVersion\\\":\\\"ffbe15c44f832289421aff6e8dcfec5c72623bd59e927372f37011f2cae73048\\\"},\\\"placementReference\\\":\\\"{\\\\\\\"site\\\\\\\":\\\\\\\"civ:surface-v1:1417612859:-6:-1\\\\\\\",\\\\\\\"seed\\\\\\\":1417612859,\\\\\\\"generator\\\\\\\":\\\\\\\"mythwrought-world-ascension-v120\\\\\\\",\\\\\\\"digest\\\\\\\":\\\\\\\"9c2ebf4c6c2040678020042b8030cba32e85aef9109e921fc5280e7190531f39\\\\\\\"}\\\"}}\"},{\"revision\":4,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"civ:commerce:restock\",\"attemptId\":\"supply:1:restock\",\"expectedRevision\":3,\"sourceRevision\":\"0\",\"evidence\":\"1\"},\"claim\":\"supply:1:restock\",\"outcome\":\"{\\\"kind\\\":\\\"adventure-merchant-restock\\\",\\\"merchantId\\\":\\\"r1:farm-barn:snow:medium:002\\\",\\\"itemId\\\":\\\"artifice:material:livestock-feed\\\",\\\"cycle\\\":1,\\\"quantity\\\":1}\"},{\"revision\":5,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"civ:commerce:reserve\",\"sourceRevision\":\"0\",\"attemptId\":\"c6e5ab98-d9e5-40ef-9519-8ac27711e75e:reserve\",\"expectedRevision\":4,\"evidence\":\"c6e5ab98-d9e5-40ef-9519-8ac27711e75e\"},\"claim\":\"c6e5ab98-d9e5-40ef-9519-8ac27711e75e:reserve\",\"outcome\":\"{\\\"kind\\\":\\\"trade-pending\\\",\\\"pendingRevision\\\":\\\"c6e5ab98-d9e5-40ef-9519-8ac27711e75e\\\",\\\"attemptId\\\":\\\"c6e5ab98-d9e5-40ef-9519-8ac27711e75e:action\\\",\\\"version\\\":1,\\\"pending\\\":{\\\"scope\\\":{\\\"worldId\\\":\\\"world:1417612859:civ:surface-v1:1417612859:-6:-1\\\",\\\"profileId\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"generation\\\":\\\"combined-civ-placement-v1\\\"},\\\"actionKind\\\":\\\"trade\\\",\\\"quoteId\\\":\\\"c6e5ab98-d9e5-40ef-9519-8ac27711e75e\\\",\\\"pendingRevision\\\":\\\"c6e5ab98-d9e5-40ef-9519-8ac27711e75e\\\",\\\"request\\\":{\\\"actorId\\\":\\\"civ-builder\\\",\\\"source\\\":\\\"civ:commerce:action\\\",\\\"sourceRevision\\\":\\\"0\\\",\\\"attemptId\\\":\\\"c6e5ab98-d9e5-40ef-9519-8ac27711e75e:action\\\",\\\"expectedRevision\\\":5,\\\"evidence\\\":\\\"{\\\\\\\"scope\\\\\\\":{\\\\\\\"worldId\\\\\\\":\\\\\\\"world:1417612859:civ:surface-v1:1417612859:-6:-1\\\\\\\",\\\\\\\"profileId\\\\\\\":\\\\\\\"mythwrought-world-ascension-v120\\\\\\\",\\\\\\\"generation\\\\\\\":\\\\\\\"combined-civ-placement-v1\\\\\\\",\\\\\\\"actorId\\\\\\\":\\\\\\\"civ-builder\\\\\\\"},\\\\\\\"attemptId\\\\\\\":\\\\\\\"c6e5ab98-d9e5-40ef-9519-8ac27711e75e:action\\\\\\\",\\\\\\\"itemId\\\\\\\":\\\\\\\"artifice:material:livestock-feed\\\\\\\",\\\\\\\"merchantId\\\\\\\":\\\\\\\"r1:farm-barn:snow:medium:002\\\\\\\",\\\\\\\"side\\\\\\\":\\\\\\\"buy\\\\\\\",\\\\\\\"quantity\\\\\\\":1,\\\\\\\"expectedAggregateRevision\\\\\\\":5,\\\\\\\"expectedStockRevision\\\\\\\":1,\\\\\\\"expectedCatalogRevision\\\\\\\":\\\\\\\"civ:rimecroft:feed-wares-v1\\\\\\\",\\\\\\\"expectedValuationRevision\\\\\\\":\\\\\\\"adventure:ad5:rimecroft-feed-v1\\\\\\\",\\\\\\\"expectedStockPolicyRevision\\\\\\\":\\\\\\\"adventure:ad6:r1-farm-barn-snow-medium-002-feed-v1\\\\\\\",\\\\\\\"expectedCurrencyRef\\\\\\\":\\\\\\\"adventure:coin\\\\\\\",\\\\\\\"expectedTotalUnits\\\\\\\":120}\\\"}}}\"},{\"revision\":6,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"civ:commerce:action\",\"sourceRevision\":\"0\",\"attemptId\":\"c6e5ab98-d9e5-40ef-9519-8ac27711e75e:action\",\"expectedRevision\":5,\"evidence\":\"{\\\"scope\\\":{\\\"worldId\\\":\\\"world:1417612859:civ:surface-v1:1417612859:-6:-1\\\",\\\"profileId\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"generation\\\":\\\"combined-civ-placement-v1\\\",\\\"actorId\\\":\\\"civ-builder\\\"},\\\"attemptId\\\":\\\"c6e5ab98-d9e5-40ef-9519-8ac27711e75e:action\\\",\\\"itemId\\\":\\\"artifice:material:livestock-feed\\\",\\\"merchantId\\\":\\\"r1:farm-barn:snow:medium:002\\\",\\\"side\\\":\\\"buy\\\",\\\"quantity\\\":1,\\\"expectedAggregateRevision\\\":5,\\\"expectedStockRevision\\\":1,\\\"expectedCatalogRevision\\\":\\\"civ:rimecroft:feed-wares-v1\\\",\\\"expectedValuationRevision\\\":\\\"adventure:ad5:rimecroft-feed-v1\\\",\\\"expectedStockPolicyRevision\\\":\\\"adventure:ad6:r1-farm-barn-snow-medium-002-feed-v1\\\",\\\"expectedCurrencyRef\\\":\\\"adventure:coin\\\",\\\"expectedTotalUnits\\\":120}\"},\"claim\":\"c6e5ab98-d9e5-40ef-9519-8ac27711e75e:action\",\"outcome\":\"{\\\"kind\\\":\\\"adventure-trade\\\",\\\"pendingRevision\\\":\\\"c6e5ab98-d9e5-40ef-9519-8ac27711e75e\\\",\\\"quoteId\\\":\\\"c6e5ab98-d9e5-40ef-9519-8ac27711e75e\\\",\\\"merchantId\\\":\\\"r1:farm-barn:snow:medium:002\\\",\\\"itemId\\\":\\\"artifice:material:livestock-feed\\\",\\\"side\\\":\\\"buy\\\",\\\"quantity\\\":1,\\\"currencyRef\\\":\\\"adventure:coin\\\",\\\"totalUnits\\\":120}\"},{\"revision\":7,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"civ:commerce:clear\",\"sourceRevision\":\"0\",\"attemptId\":\"c6e5ab98-d9e5-40ef-9519-8ac27711e75e:clear\",\"expectedRevision\":6,\"evidence\":\"trade-action:6\"},\"claim\":\"c6e5ab98-d9e5-40ef-9519-8ac27711e75e:clear\",\"outcome\":\"{\\\"kind\\\":\\\"trade-pending-cleared\\\",\\\"pendingRevision\\\":\\\"c6e5ab98-d9e5-40ef-9519-8ac27711e75e\\\",\\\"status\\\":\\\"committed\\\",\\\"attemptId\\\":\\\"c6e5ab98-d9e5-40ef-9519-8ac27711e75e:action\\\",\\\"version\\\":1,\\\"reservationRevision\\\":5,\\\"actionRevision\\\":6}\"},{\"revision\":8,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"civ:commerce:reserve\",\"sourceRevision\":\"0\",\"attemptId\":\"7eeeac11-27a9-4c99-8cc5-a1dd40b358b7:reserve\",\"expectedRevision\":7,\"evidence\":\"7eeeac11-27a9-4c99-8cc5-a1dd40b358b7\"},\"claim\":\"7eeeac11-27a9-4c99-8cc5-a1dd40b358b7:reserve\",\"outcome\":\"{\\\"kind\\\":\\\"trade-pending\\\",\\\"pendingRevision\\\":\\\"7eeeac11-27a9-4c99-8cc5-a1dd40b358b7\\\",\\\"attemptId\\\":\\\"7eeeac11-27a9-4c99-8cc5-a1dd40b358b7:action\\\",\\\"version\\\":1,\\\"pending\\\":{\\\"scope\\\":{\\\"worldId\\\":\\\"world:1417612859:civ:surface-v1:1417612859:-6:-1\\\",\\\"profileId\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"generation\\\":\\\"combined-civ-placement-v1\\\"},\\\"actionKind\\\":\\\"trade\\\",\\\"quoteId\\\":\\\"7eeeac11-27a9-4c99-8cc5-a1dd40b358b7\\\",\\\"pendingRevision\\\":\\\"7eeeac11-27a9-4c99-8cc5-a1dd40b358b7\\\",\\\"request\\\":{\\\"actorId\\\":\\\"civ-builder\\\",\\\"source\\\":\\\"civ:commerce:action\\\",\\\"sourceRevision\\\":\\\"0\\\",\\\"attemptId\\\":\\\"7eeeac11-27a9-4c99-8cc5-a1dd40b358b7:action\\\",\\\"expectedRevision\\\":8,\\\"evidence\\\":\\\"{\\\\\\\"scope\\\\\\\":{\\\\\\\"worldId\\\\\\\":\\\\\\\"world:1417612859:civ:surface-v1:1417612859:-6:-1\\\\\\\",\\\\\\\"profileId\\\\\\\":\\\\\\\"mythwrought-world-ascension-v120\\\\\\\",\\\\\\\"generation\\\\\\\":\\\\\\\"combined-civ-placement-v1\\\\\\\",\\\\\\\"actorId\\\\\\\":\\\\\\\"civ-builder\\\\\\\"},\\\\\\\"attemptId\\\\\\\":\\\\\\\"7eeeac11-27a9-4c99-8cc5-a1dd40b358b7:action\\\\\\\",\\\\\\\"itemId\\\\\\\":\\\\\\\"artifice:material:livestock-feed\\\\\\\",\\\\\\\"merchantId\\\\\\\":\\\\\\\"r1:farm-barn:snow:medium:002\\\\\\\",\\\\\\\"side\\\\\\\":\\\\\\\"sell\\\\\\\",\\\\\\\"quantity\\\\\\\":1,\\\\\\\"expectedAggregateRevision\\\\\\\":8,\\\\\\\"expectedStockRevision\\\\\\\":2,\\\\\\\"expectedCatalogRevision\\\\\\\":\\\\\\\"civ:rimecroft:feed-wares-v1\\\\\\\",\\\\\\\"expectedValuationRevision\\\\\\\":\\\\\\\"adventure:ad5:rimecroft-feed-v1\\\\\\\",\\\\\\\"expectedStockPolicyRevision\\\\\\\":\\\\\\\"adventure:ad6:r1-farm-barn-snow-medium-002-feed-v1\\\\\\\",\\\\\\\"expectedCurrencyRef\\\\\\\":\\\\\\\"adventure:coin\\\\\\\",\\\\\\\"expectedTotalUnits\\\\\\\":80}\\\"}}}\"},{\"revision\":9,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"civ:commerce:action\",\"sourceRevision\":\"0\",\"attemptId\":\"7eeeac11-27a9-4c99-8cc5-a1dd40b358b7:action\",\"expectedRevision\":8,\"evidence\":\"{\\\"scope\\\":{\\\"worldId\\\":\\\"world:1417612859:civ:surface-v1:1417612859:-6:-1\\\",\\\"profileId\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"generation\\\":\\\"combined-civ-placement-v1\\\",\\\"actorId\\\":\\\"civ-builder\\\"},\\\"attemptId\\\":\\\"7eeeac11-27a9-4c99-8cc5-a1dd40b358b7:action\\\",\\\"itemId\\\":\\\"artifice:material:livestock-feed\\\",\\\"merchantId\\\":\\\"r1:farm-barn:snow:medium:002\\\",\\\"side\\\":\\\"sell\\\",\\\"quantity\\\":1,\\\"expectedAggregateRevision\\\":8,\\\"expectedStockRevision\\\":2,\\\"expectedCatalogRevision\\\":\\\"civ:rimecroft:feed-wares-v1\\\",\\\"expectedValuationRevision\\\":\\\"adventure:ad5:rimecroft-feed-v1\\\",\\\"expectedStockPolicyRevision\\\":\\\"adventure:ad6:r1-farm-barn-snow-medium-002-feed-v1\\\",\\\"expectedCurrencyRef\\\":\\\"adventure:coin\\\",\\\"expectedTotalUnits\\\":80}\"},\"claim\":\"7eeeac11-27a9-4c99-8cc5-a1dd40b358b7:action\",\"outcome\":\"{\\\"kind\\\":\\\"adventure-trade\\\",\\\"pendingRevision\\\":\\\"7eeeac11-27a9-4c99-8cc5-a1dd40b358b7\\\",\\\"quoteId\\\":\\\"7eeeac11-27a9-4c99-8cc5-a1dd40b358b7\\\",\\\"merchantId\\\":\\\"r1:farm-barn:snow:medium:002\\\",\\\"itemId\\\":\\\"artifice:material:livestock-feed\\\",\\\"side\\\":\\\"sell\\\",\\\"quantity\\\":1,\\\"currencyRef\\\":\\\"adventure:coin\\\",\\\"totalUnits\\\":80}\"},{\"revision\":10,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"civ:commerce:clear\",\"sourceRevision\":\"0\",\"attemptId\":\"7eeeac11-27a9-4c99-8cc5-a1dd40b358b7:clear\",\"expectedRevision\":9,\"evidence\":\"trade-action:9\"},\"claim\":\"7eeeac11-27a9-4c99-8cc5-a1dd40b358b7:clear\",\"outcome\":\"{\\\"kind\\\":\\\"trade-pending-cleared\\\",\\\"pendingRevision\\\":\\\"7eeeac11-27a9-4c99-8cc5-a1dd40b358b7\\\",\\\"status\\\":\\\"committed\\\",\\\"attemptId\\\":\\\"7eeeac11-27a9-4c99-8cc5-a1dd40b358b7:action\\\",\\\"version\\\":1,\\\"reservationRevision\\\":8,\\\"actionRevision\\\":9}\"},{\"revision\":11,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"civ:commerce:reserve\",\"sourceRevision\":\"0\",\"attemptId\":\"b8127fcc-c4d8-4f8a-b28e-357c2567ba73:reserve\",\"expectedRevision\":10,\"evidence\":\"b8127fcc-c4d8-4f8a-b28e-357c2567ba73\"},\"claim\":\"b8127fcc-c4d8-4f8a-b28e-357c2567ba73:reserve\",\"outcome\":\"{\\\"kind\\\":\\\"trade-pending\\\",\\\"pendingRevision\\\":\\\"b8127fcc-c4d8-4f8a-b28e-357c2567ba73\\\",\\\"attemptId\\\":\\\"b8127fcc-c4d8-4f8a-b28e-357c2567ba73:action\\\",\\\"version\\\":1,\\\"pending\\\":{\\\"scope\\\":{\\\"worldId\\\":\\\"world:1417612859:civ:surface-v1:1417612859:-6:-1\\\",\\\"profileId\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"generation\\\":\\\"combined-civ-placement-v1\\\"},\\\"actionKind\\\":\\\"trade\\\",\\\"quoteId\\\":\\\"b8127fcc-c4d8-4f8a-b28e-357c2567ba73\\\",\\\"pendingRevision\\\":\\\"b8127fcc-c4d8-4f8a-b28e-357c2567ba73\\\",\\\"request\\\":{\\\"actorId\\\":\\\"civ-builder\\\",\\\"source\\\":\\\"civ:commerce:action\\\",\\\"sourceRevision\\\":\\\"0\\\",\\\"attemptId\\\":\\\"b8127fcc-c4d8-4f8a-b28e-357c2567ba73:action\\\",\\\"expectedRevision\\\":11,\\\"evidence\\\":\\\"{\\\\\\\"scope\\\\\\\":{\\\\\\\"worldId\\\\\\\":\\\\\\\"world:1417612859:civ:surface-v1:1417612859:-6:-1\\\\\\\",\\\\\\\"profileId\\\\\\\":\\\\\\\"mythwrought-world-ascension-v120\\\\\\\",\\\\\\\"generation\\\\\\\":\\\\\\\"combined-civ-placement-v1\\\\\\\",\\\\\\\"actorId\\\\\\\":\\\\\\\"civ-builder\\\\\\\"},\\\\\\\"attemptId\\\\\\\":\\\\\\\"b8127fcc-c4d8-4f8a-b28e-357c2567ba73:action\\\\\\\",\\\\\\\"itemId\\\\\\\":\\\\\\\"artifice:material:livestock-feed\\\\\\\",\\\\\\\"merchantId\\\\\\\":\\\\\\\"r1:farm-barn:snow:medium:002\\\\\\\",\\\\\\\"side\\\\\\\":\\\\\\\"buy\\\\\\\",\\\\\\\"quantity\\\\\\\":1,\\\\\\\"expectedAggregateRevision\\\\\\\":11,\\\\\\\"expectedStockRevision\\\\\\\":3,\\\\\\\"expectedCatalogRevision\\\\\\\":\\\\\\\"civ:rimecroft:feed-wares-v1\\\\\\\",\\\\\\\"expectedValuationRevision\\\\\\\":\\\\\\\"adventure:ad5:rimecroft-feed-v1\\\\\\\",\\\\\\\"expectedStockPolicyRevision\\\\\\\":\\\\\\\"adventure:ad6:r1-farm-barn-snow-medium-002-feed-v1\\\\\\\",\\\\\\\"expectedCurrencyRef\\\\\\\":\\\\\\\"adventure:coin\\\\\\\",\\\\\\\"expectedTotalUnits\\\\\\\":120}\\\"}}}\"},{\"revision\":12,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"civ:commerce:action\",\"sourceRevision\":\"0\",\"attemptId\":\"b8127fcc-c4d8-4f8a-b28e-357c2567ba73:action\",\"expectedRevision\":11,\"evidence\":\"{\\\"scope\\\":{\\\"worldId\\\":\\\"world:1417612859:civ:surface-v1:1417612859:-6:-1\\\",\\\"profileId\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"generation\\\":\\\"combined-civ-placement-v1\\\",\\\"actorId\\\":\\\"civ-builder\\\"},\\\"attemptId\\\":\\\"b8127fcc-c4d8-4f8a-b28e-357c2567ba73:action\\\",\\\"itemId\\\":\\\"artifice:material:livestock-feed\\\",\\\"merchantId\\\":\\\"r1:farm-barn:snow:medium:002\\\",\\\"side\\\":\\\"buy\\\",\\\"quantity\\\":1,\\\"expectedAggregateRevision\\\":11,\\\"expectedStockRevision\\\":3,\\\"expectedCatalogRevision\\\":\\\"civ:rimecroft:feed-wares-v1\\\",\\\"expectedValuationRevision\\\":\\\"adventure:ad5:rimecroft-feed-v1\\\",\\\"expectedStockPolicyRevision\\\":\\\"adventure:ad6:r1-farm-barn-snow-medium-002-feed-v1\\\",\\\"expectedCurrencyRef\\\":\\\"adventure:coin\\\",\\\"expectedTotalUnits\\\":120}\"},\"claim\":\"b8127fcc-c4d8-4f8a-b28e-357c2567ba73:action\",\"outcome\":\"{\\\"kind\\\":\\\"adventure-trade\\\",\\\"pendingRevision\\\":\\\"b8127fcc-c4d8-4f8a-b28e-357c2567ba73\\\",\\\"quoteId\\\":\\\"b8127fcc-c4d8-4f8a-b28e-357c2567ba73\\\",\\\"merchantId\\\":\\\"r1:farm-barn:snow:medium:002\\\",\\\"itemId\\\":\\\"artifice:material:livestock-feed\\\",\\\"side\\\":\\\"buy\\\",\\\"quantity\\\":1,\\\"currencyRef\\\":\\\"adventure:coin\\\",\\\"totalUnits\\\":120}\"},{\"revision\":13,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"civ:commerce:clear\",\"sourceRevision\":\"0\",\"attemptId\":\"b8127fcc-c4d8-4f8a-b28e-357c2567ba73:clear\",\"expectedRevision\":12,\"evidence\":\"trade-action:12\"},\"claim\":\"b8127fcc-c4d8-4f8a-b28e-357c2567ba73:clear\",\"outcome\":\"{\\\"kind\\\":\\\"trade-pending-cleared\\\",\\\"pendingRevision\\\":\\\"b8127fcc-c4d8-4f8a-b28e-357c2567ba73\\\",\\\"status\\\":\\\"committed\\\",\\\"attemptId\\\":\\\"b8127fcc-c4d8-4f8a-b28e-357c2567ba73:action\\\",\\\"version\\\":1,\\\"reservationRevision\\\":11,\\\"actionRevision\\\":12}\"},{\"revision\":14,\"request\":{\"actorId\":\"civ-builder\",\"source\":\"livestock:feed-v1\",\"sourceRevision\":\"fd1:69f0549d3487301c/1\",\"attemptId\":\"feed-84ded924-f907-4f59-9c8f-bd46ab2b6b45\",\"expectedRevision\":13,\"evidence\":\"[[\\\"world:1417612859:civ:surface-v1:1417612859:-6:-1\\\",\\\"mythwrought-world-ascension-v120\\\",\\\"combined-civ-placement-v1\\\"],\\\"mob-ng0d2z-10\\\"]\"},\"claim\":\"feed:feed-84ded924-f907-4f59-9c8f-bd46ab2b6b45\",\"outcome\":\"{\\\"intent\\\":{\\\"animalId\\\":\\\"mob-ng0d2z-10\\\",\\\"actorId\\\":\\\"civ-builder\\\",\\\"attemptId\\\":\\\"feed-84ded924-f907-4f59-9c8f-bd46ab2b6b45\\\",\\\"sourceRevision\\\":\\\"fd1:69f0549d3487301c/1\\\",\\\"scope\\\":[\\\"world:1417612859:civ:surface-v1:1417612859:-6:-1\\\",\\\"mythwrought-world-ascension-v120\\\",\\\"combined-civ-placement-v1\\\"]},\\\"itemId\\\":\\\"artifice:material:livestock-feed\\\",\\\"units\\\":1,\\\"inventoryRevision\\\":4}\"}]}",
+  "savedHeld": {
+    "receipts": {
+      "placementSha256": "9c2ebf4c6c2040678020042b8030cba32e85aef9109e921fc5280e7190531f39",
+      "pavedStageSha256": "435d92eeb701588be70a388c0f58701d5bfab2a6d30688cb7f540cc173d2a2b5",
+      "plots": [
+        {
+          "canonicalId": "r1:farm-barn:snow:medium:002",
+          "sourceVersion": "ffbe15c44f832289421aff6e8dcfec5c72623bd59e927372f37011f2cae73048",
+          "origin": [
+            -4158,
+            9,
+            -399
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    "physical": [
+      71,
+      71,
+      71
+    ],
+    "owners": {
+      "base": "5da23b586086164ce2be5c0f60e66734e39444ffe2adcfa1c60cbd9ceef5b8c0",
+      "profile": "9c58cc806496d5e9c717251dc93599d1629431f7fddfac744f5cbb90c987c110",
+      "pack2": "c5ed875b16c7acd1400f3693ee0d92740e6601b9ab070600c311e8620c0804bd",
+      "manual14": "56353b6b321234e1b399e78857c6b0e238f2119e97bf9776644dd231591da335",
+      "pack5": "02d8b8e5955072ee6d2a409c48da6861938829c7d8734ce51df2bca57c5ea642",
+      "pack3": "44d5545d32fb9dba835f4ca9dff3a5b7690b91428cde867a2c0d3943ad02ab15"
+    }
+  },
+  "ownedCold": {
+    "entity": {
+      "id": "mob-ng0d2z-10",
+      "species": "horse",
+      "alive": true,
+      "origin": [
+        -4107.5,
+        17.000627334256706,
+        -831.5
+      ],
+      "homeChunk": "-257,-52,0"
+    },
+    "owner": "player",
+    "creative": false,
+    "receipt": {
+      "scope": [
+        "world:1417612859:civ:surface-v1:1417612859:-6:-1",
+        "mythwrought-world-ascension-v120",
+        "combined-civ-placement-v1"
+      ],
+      "revision": 14,
+      "attemptId": "feed-84ded924-f907-4f59-9c8f-bd46ab2b6b45"
+    },
+    "care": {
+      "graze": 120000,
+      "drink": 0
+    }
+  }
+}
