@@ -2,44 +2,40 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 284,
+  "priorProductionVersions": 285,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r1:greenhouse:enchanted-forest:large:001",
-      "sourceVersion": "d36d78145d8cd39c643e632da3e99e165907067da327ef6d41c5278682ad4799",
-      "role": "passive-public-access",
-      "biome": "enchanted-forest",
+      "canonicalId": "r4:healers-house:snow:small:01",
+      "sourceVersion": "cedee7a8c606a60f4c7b3ef825d2559a5a155c7bb96ec4b6eb2f2e962ddb611d",
+      "role": "healer",
+      "placementContractSha256": "a1cf9f1a053e4b567a4d3de548d3707abaf1adce5483a3591b29885c11f7c2b9",
       "classes": [
-        "town"
+        "village"
       ],
-      "prefabDependenciesSha256": "714124d40e90d7830c803c3e46a157583942e1ea29b13198c533657dfb707b6b",
+      "biome": "snow",
       "source": {
-        "path": "src/building-pool/roadmap-1b/m2-beacon-regions.mjs",
-        "blob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809"
+        "path": "src/building-pool/roadmap-4b/m2-healing-library.mjs",
+        "blob": "fe3bd70477c9dc87ba02c5b2b3430cc69112fee1"
       },
-      "native": "sha256:8d93b337a800ee3c7e9ab61e29f35dbcad4d10662785dd2b5735bdb9bec6eb10#r1:greenhouse:enchanted-forest:large:001",
-      "originalVisual": "sha256:8d93b337a800ee3c7e9ab61e29f35dbcad4d10662785dd2b5735bdb9bec6eb10#r1:greenhouse:enchanted-forest:large:001",
-      "functional": "sha256:2ccc33b70e4cae1c4df773b8bef624f9c781c048be0560c85a62ccf556c9c104#r1:greenhouse:enchanted-forest:large:001",
-      "placementReceipt": "sha256:00c82e5f437f16a4f640bec77648146484a357fe5c456eb8261d2468227a0053#r1:greenhouse:enchanted-forest:large:001",
-      "prefabQualificationReceiptSha256": "727237ff69d12125d8689fe067521208a2d39dbcf6438d9d6950c40fe8d63869",
+      "prefabDependenciesSha256": "42a017170d6e81f54e98c048a78716f2f46aa2d6e364f15c9df3515a4627cd6a",
+      "native": "sha256:6c53ad6910f61ef9760fe2a7f5651a4684dfafcf7db608cc4c41e9aab9784559#r4:healers-house:snow:small:01",
+      "originalVisual": "sha256:6c53ad6910f61ef9760fe2a7f5651a4684dfafcf7db608cc4c41e9aab9784559#r4:healers-house:snow:small:01",
+      "functional": "sha256:b0ecaf6224c54b78077406c1cd6af5e6e1e3b64687b1f6674e9275f4c03ef51c#r4:healers-house:snow:small:01",
+      "placementReceipt": "sha256:db530c6b8c6b3c72b4bb81162e69307c474492d61281e02a241f4e182544fcfd#r4:healers-house:snow:small:01",
+      "prefabQualificationReceiptSha256": "4861b5c4be069c480b9f1bb6a6f09421c3b0013239c1dec3ffd723188903eab9",
       "siteQualificationReceiptsSha256": [
-        "00c82e5f437f16a4f640bec77648146484a357fe5c456eb8261d2468227a0053",
-        "ac938bf5d8e10da79bd72200cfcffa6163036dbaae558adfc9deb047f4534f50"
+        "db530c6b8c6b3c72b4bb81162e69307c474492d61281e02a241f4e182544fcfd",
+        "338599c03457fb1373656bd516518dc2a2621ba5c2cc46b2a358beb635d0a3e4"
       ],
-      "placementContractSha256": "9905dc4adc13fdaa897a5874a5b9d08593b53c4b17576a7b5c35c8565beb3a32",
-      "productionReceivingParity": {
-        "canonicalId": "r1:greenhouse:enchanted-forest:large:001",
-        "sourceVersion": "d36d78145d8cd39c643e632da3e99e165907067da327ef6d41c5278682ad4799",
-        "classes": [
-          "town"
-        ],
-        "turns": [
-          0
-        ],
-        "doorSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "overlaySha256": "fa3230b99c398fc504791179928b7e6d9532f118503620aba4d2e3172695a2b6"
-      }
+      "staffedJobEvidenceSha256": [
+        "b0ecaf6224c54b78077406c1cd6af5e6e1e3b64687b1f6674e9275f4c03ef51c",
+        "02d08010cb532aa88021636533fbaac786aa58e124609e4883fdb61de5307551",
+        "b928df796b5bfd4d60e284c23c6bc86606138f20ca56b1b5623c8aa5770fb18d",
+        "cfe855cba59849775330c30a371a6bbe6f04b1ccc1755809a2580e3efb839557",
+        "e90bb2647ae243ee4bf5da1cad5bfa266ea782b0e8199f27ea45dc9b527c9939",
+        "689f34ce4a7c2635ffdaa726765d4c873032e71a6922cf19c6bd197430f4d7a3"
+      ]
     }
   ]
 }
