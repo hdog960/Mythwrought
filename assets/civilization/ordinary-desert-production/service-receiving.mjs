@@ -315,5 +315,114 @@ export const fixtureOverlays = {
         "to": "keeper-hall"
       }
     ]
+  },
+  "r1:stable:enchanted-forest:medium:002": {
+    "sourceVersion": "3021817f15ab060400324d67f5fc1641e67eaa91bf79344ffb08314d323a4d37",
+    "overrides": [
+      [
+        646,
+        {
+          "numericId": 160
+        }
+      ],
+      [
+        647,
+        {
+          "numericId": 160
+        }
+      ],
+      [
+        648,
+        {
+          "numericId": 160
+        }
+      ],
+      [
+        649,
+        {
+          "numericId": 160
+        }
+      ],
+      [
+        1205,
+        {
+          "variant": "stone-feed-trough"
+        }
+      ],
+      [
+        1206,
+        {
+          "variant": "stone-feed-trough"
+        }
+      ],
+      [
+        1207,
+        {
+          "variant": "stone-feed-trough"
+        }
+      ],
+      [
+        1208,
+        {
+          "variant": "stone-feed-trough"
+        }
+      ],
+      [
+        1209,
+        {
+          "variant": "pantry-cupboard"
+        }
+      ]
+    ],
+    "dividerPairs": [
+      [
+        [
+          7,
+          1,
+          5
+        ],
+        [
+          7,
+          1,
+          6
+        ]
+      ],
+      [
+        [
+          7,
+          1,
+          11
+        ],
+        [
+          7,
+          1,
+          12
+        ]
+      ],
+      [
+        [
+          11,
+          1,
+          5
+        ],
+        [
+          11,
+          1,
+          6
+        ]
+      ],
+      [
+        [
+          11,
+          1,
+          11
+        ],
+        [
+          11,
+          1,
+          12
+        ]
+      ]
+    ]
   }
 };

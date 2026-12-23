@@ -93,6 +93,20 @@ export async function openPendingPrestigeSources(builder,production) {
     assert.deepEqual([registered.category,registered.biome,registered.size,entry.sourceVersion],[category,biome,size,sourceVersion]);
     const eligibleClasses=classes.filter(c=>isSettlementSizeEligible(c,size));
     const ordinaryClasses=eligibleClasses.filter(classification=>production.acceptsSite({biome,classification}));
+    // The approved original stall-divider receipt pairs these authored cells. Reopen
+    // that receipt instead of asking the generic single-cell resolver to guess.
+    if(canonicalId==='r1:stable:enchanted-forest:medium:002'){
+      const {openPendingStable}=await import('./prepare-initial-stable.mjs');
+      const contractSha256='a29c12bad982df23cb1c76450095b6f6cf477a742d4b09df6279ed1f5a8fa5ed';
+      const reviewed=await openPendingStable(builder,{...subject,placementContractSha256:contractSha256});
+      const placement=reviewed.catalog.get(canonicalId).placement;
+      const mounted=reviewed.mount(blueprint);
+      check(hash(placement)===contractSha256&&ordinaryClasses.includes('village'),'incompatible-reviewed-stable-contract');
+      return {placement,readTransfer,mounted,report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,
+        sourcePath:original.sourcePath,sourceBlob:original.sourceBlob,contractSha256,dimensions:placement.dimensions,
+        contacts:placement.foundations.length,turns:0,state:'source-bound-only',basis:'reviewed-original-stall-dividers',
+        requires:['prefab-receipt','two-installed-stable-witnesses','owner-review']},retainedRefusal:'requires-stock-stable-receiver'};
+    }
     if(category==='theater' && fixture && ordinaryClasses.includes('village')){
       const {hasArchivedAdjacentTheaterLeaves,openPendingTheater,theaterInputs}=await import('./paired-theater-frontage.mjs');
       if(hasArchivedAdjacentTheaterLeaves(blueprint,fixture.placement)){

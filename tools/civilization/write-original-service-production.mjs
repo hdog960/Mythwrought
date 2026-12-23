@@ -27,6 +27,8 @@ const approvedAthenaeumLibraryRows=new WeakSet();
 const gardenCourtId='r4:healers-house:temperate:medium:01';
 const approvedGardenCourtRows=new WeakSet();
 const approvedResidenceRows=new WeakMap();
+const rootlanternId='r1:stable:enchanted-forest:medium:002';
+const verifiedStableRows=new WeakMap();
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
 export function originalServiceReceiptReferences(entry, decisionSha256) {
@@ -85,6 +87,7 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     assert.ok(approvedBarracksRows.has(entry),'Barracks requires the typed exact two-site guard owner writer');
   for(const entry of entries)if(entry.canonicalId===temperateGatehouseId&&!candidateOnly)
     assert.ok(approvedTemperateGatehouseRows.has(entry),'Original Gatehouse requires the typed two-site guard and gate owner writer');
+  for(const entry of entries)if(entry.canonicalId===rootlanternId&&!candidateOnly)assert(verifiedStableRows.has(entry),'Rootlantern requires exact typed two-site animal evidence');
   const before = packet.admissions.length;
   const pending = candidateOnly || Boolean(candidateReceiving);
   if (pending) assert.ok(entries.every(entry => entry.originalVisual), 'A receiving candidate requires its own visual receipt');
@@ -134,6 +137,13 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
   assert.equal(geometryReads, entries.length);
   if(receivingParity)assert.deepEqual(receivingParity.verified,decisions.flatMap(d=>d.productionReceivingParity?[d.productionReceivingParity]:[]),'Staged receiving parity differs from bound decision');
   for (const entry of entries) handbackGuards.get(entry)?.();
+  const stableFixtures=entries.filter(e=>verifiedStableRows.has(e)).map(e=>[e.canonicalId,verifiedStableRows.get(e)]);
+  let outputFixtures=candidateReceiving??receivingParity?.fixtures;
+  if(stableFixtures.length){
+    const {fixtureOverlays}=await import('../../assets/civilization/ordinary-desert-production/service-receiving.mjs');
+    outputFixtures={...fixtureOverlays,...outputFixtures};
+    for(const [id,fixture] of stableFixtures){assert(!Object.hasOwn(outputFixtures,id));outputFixtures[id]=fixture;}
+  }
   await mkdir(output);
   const transferred = [...payloads].filter(([version]) => geometry[version] === 'ordinary-desert-production/services');
   if (transferred.length) {
@@ -146,8 +156,8 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
     writeFile(resolve(output, 'production-approvals.json.gz'), gzipSync(approvals)),
     writeFile(resolve(output, 'catalog-pins.mjs'), 'export const pins = ' + JSON.stringify(pins, null, 2) + ';\n'),
     writeFile(resolve(output, 'decision.json'), decision),
-    ...(candidateReceiving||receivingParity?.changed.length ? [writeFile(resolve(output, 'service-receiving.mjs'),
-      'export const fixtureOverlays = ' + JSON.stringify(candidateReceiving??receivingParity.fixtures, null, 2) + ';\n')] : [])]);
+    ...(outputFixtures&&(stableFixtures.length||candidateReceiving||receivingParity?.changed.length) ? [writeFile(resolve(output, 'service-receiving.mjs'),
+      'export const fixtureOverlays = ' + JSON.stringify(outputFixtures, null, 2) + ';\n')] : [])]);
   const counts = pending ? { candidateVersions: entries.length } :
     { newlyAdmitted: entries.length, qualifiedVersions: reopened.qualifiedVersions };
   return { ...counts, geometryReads, decisionSha256, ...(receivingParity&&{productionReceivingParity:receivingParity.verified,receivingFixtureChanges:receivingParity.changed}) };
@@ -305,6 +315,13 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       approvedFourWindsMarketRows.add(row);
       row.staffedJobEvidenceSha256=jobPins;
       row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
+    }
+    if(entry.canonicalId===rootlanternId){
+      const {verifyReviewedRootlantern}=await import('./reviewed-rootlantern-stable.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      const verified=await verifyReviewedRootlantern({entry,prefab,sites,readArtifact:review.readStableArtifact,builder:ports.pendingBuilder});
+      verifiedStableRows.set(row,verified.fixture);
+      row.stableEvidenceSha256=verified.pins;
     }
     if(entry.role==='residence'){
       const {reviewedResidentialCapacity}=await import('./reviewed-residential-capacity.mjs');
