@@ -6,7 +6,7 @@ import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {gunzipSync} from 'node:zlib';
-import {desertTownPassiveOriginals} from './desert-town-passive-receiver.mjs';
+import {desertTownPassiveOriginals,authoredPassiveTownDeclaration} from './desert-town-passive-receiver.mjs';
 import {openPinnedBuilderSources,readPinnedBlueprint} from './pinned-builder-sources.mjs';
 import {prefabChecks} from './prepare-prefab-review-packet.mjs';
 import {stockRunner,townRunnerBytes} from './town-first-road-runner.mjs';
@@ -26,7 +26,7 @@ export async function assembleTownPassivePacket({frozen,nativeBytes,runner,runs,
   assert.deepEqual([native.builderHead,native.builderTree],[frozen.builderHead,frozen.builderTree],'native report from another Builder');
   assert(runs.length===2&&typeof seen==='string'&&/\S/.test(seen),'needs two runs and a sentence from whoever looked at the pictures');
   const record=frozen.sources.get(canonicalId),{blueprint}=await readPinnedBlueprint(frozen.inherited,record),payload=json(blueprint);
-  assert.equal(sha(payload),sourceVersion);
+  assert.equal(sha(payload),sourceVersion);assert(authoredPassiveTownDeclaration(policy,blueprint));
   const files=new Map(),store=bytes=>{files.set(sha(bytes),bytes);return sha(bytes)};
   store(payload);
   const report=store(nativeBytes),executed=store(runner),sites=[];
@@ -53,7 +53,7 @@ export async function assembleTownPassivePacket({frozen,nativeBytes,runner,runs,
     exportedVisuals:{sha256:views,views:Object.keys(pictures).length},installedPaintAndSilhouette:pins.report,
     groundedRoleWitness:[report,...sites.map(site=>site.pins.report)],
     reservedWitness:{service:role,work:'none',authoredProgram:blueprint.architecturalIdentity.program,authoredPortals:blueprint.portals,
-      switchedOff:Object.fromEntries(policy.inert.map(name=>[name,blueprint.architecturalIdentity[name]])),roomsWalked:blueprint.rooms.map(room=>room.id)},
+      switchedOff:Object.fromEntries(policy.inert.map(name=>[name,blueprint.architecturalIdentity[name]])),...(policy.passiveProgram&&{sourceProgram:policy.passiveProgram,liveIntegration:blueprint.liveIntegration}),roomsWalked:blueprint.rooms.map(room=>room.id)},
     currentRun:{reportSha256:report,mode:native.scopeMode,turns,nativeSnapshot:row.nativeSnapshot}}));
   const documents={'entry.unsigned.json':json({...original,role,biome:blueprint.biome,classes:['town'],placement,
     prefabDependenciesSha256:subject.prefabDependenciesSha256}),

@@ -91,3 +91,17 @@ test('the exact Thorncrown passive greenhouse is scoped to ordinary Forest Towns
   for(const change of [{site:temperateTown},{site:{...forestTown,classification:'village'}},{site:{...forestTown,center:[0,9,0]}},{source:{...exact,sourceVersion:'0'.repeat(64)}},{source:{...exact,placementContractSha256:'0'.repeat(64)}},{stock:stock({...pending,settlements:['town']},false)}])assert.equal(await open(change),null);
   assert.deepEqual(thorn.inert,['biomeMagic','plantsHarvestable','growthSimulation']);
 });
+
+test('legacy passive programs are exact, and enabled integration or switches are refused',async()=>{
+  const {authoredPassiveTownDeclaration}=await import('../tools/civilization/desert-town-passive-receiver.mjs');
+  const policy=desertTownPassiveOriginals.find(x=>x.canonicalId==='r1:greenhouse:snow:medium:002');
+  const blueprint={liveIntegration:false,architecturalIdentity:{program:policy.passiveProgram}};
+  assert(authoredPassiveTownDeclaration(policy,blueprint));
+  assert(!authoredPassiveTownDeclaration(policy,{...blueprint,liveIntegration:true}));
+  assert(!authoredPassiveTownDeclaration(policy,{...blueprint,architecturalIdentity:{program:'different'}}));
+  const forest=desertTownPassiveOriginals.find(x=>x.canonicalId==='r1:greenhouse:enchanted-forest:medium:003');
+  const flags=Object.fromEntries(forest.inert.map(x=>[x,false]));
+  const b={liveIntegration:false,architecturalIdentity:{program:forest.passiveProgram,...flags}};
+  assert(authoredPassiveTownDeclaration(forest,b));
+  assert(!authoredPassiveTownDeclaration(forest,{...b,architecturalIdentity:{...b.architecturalIdentity,growingCrops:true}}));
+});

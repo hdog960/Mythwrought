@@ -239,7 +239,7 @@ function prepareHillsideReceiverCore({ world, site, catalog, blueprint, canonica
   const lip = [threshold[0] + dx, threshold[1], threshold[2] + dz];
   const recessed = local(lip[0], lip[2]);
   const authoredPassage=prestige&&deferredRoad&&!reviewedHillFooting&&!sharedYardEdge&&!pavedRoute&&site.classification==='village'?highpassAuthoredPassage(blueprint,contract,turns):null;
-  const pairedSource=prestige&&deferredRoad&&!reviewedHillFooting&&!sharedYardEdge&&!pavedRoute&&site.classification==='village'&&turns===0&&dx===0&&dz===-1?deepPairedRecess(blueprint):null;
+  const pairedSource=prestige&&deferredRoad&&!reviewedHillFooting&&!sharedYardEdge&&!pavedRoute&&(site.classification==='village'||site.classification==='town'&&entry.category==='greenhouse')&&turns===0&&dx===0&&dz===-1?deepPairedRecess(blueprint):null;
   const pairedDeep=pairedSource&&same(toWorld(pairedSource.at),threshold);
   let pairedTreads;
   let recessProof;
@@ -277,7 +277,7 @@ function prepareHillsideReceiverCore({ world, site, catalog, blueprint, canonica
       while (local(outside[0], outside[2])) {
         const [a,,b] = outside;
         if (!prestige || !deferredRoad || reviewedHillFooting || sharedYardEdge ||
-            site.classification !== 'village' || outerTreads.length>=(pairedDeep?3:2) ||
+            (site.classification !== 'village' && !(site.classification==='town'&&pairedDeep&&entry.category==='greenhouse')) || outerTreads.length>=(pairedDeep?3:2) ||
             (!pairedDeep && outerTreads.length===1 && (entry.category!=='greenhouse' || turns!==0 || dx!==0 || dz!==-1 ||
               threshold[1]!==y+1 || threshold[2]!==z+3 || blueprint.walkable.some(at=>{
                 const [px,,pz]=toWorld(at);return px===a&&pz>=z&&pz<threshold[2];

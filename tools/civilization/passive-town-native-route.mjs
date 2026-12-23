@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {inspectPrestigeCandidatePair} from './prestige-candidate-pair.mjs';
 import {orientPrestigeOriginal} from './prestige-pose.mjs';
-import {desertTownPassiveOriginals} from './desert-town-passive-receiver.mjs';
+import {desertTownPassiveOriginals,authoredPassiveTownDeclaration} from './desert-town-passive-receiver.mjs';
 import {inspectSavedVillageStage} from './village-plot-replay.mjs';
 import {replayStockGroundedStops} from './native-lighthouse-route-replay.mjs';
 import {inspectWalkableSettlementEntrance,verifyPavedVillageConnections} from '../../src/civilization/village-connection.mjs';
@@ -19,7 +19,7 @@ export async function buildPassiveTownNativeRoute({pairBytes,pairSha256,sourceBy
  assert(policy&&policy.turns===0&&native.results.length===1&&native.scopeMode==='--selected-hearth-services');
  assert.deepEqual([row.canonicalId,row.sourceVersion,row.state,row.turns],[original.id,sourceVersion,'native-compatible',0]);
  assert(!Object.hasOwn(row,'workday')&&row.fixtureOverrides.length===0&&hash(row.placement)===policy.placementContractSha256);
- assert(policy.inert.every(name=>original.architecturalIdentity?.[name]===false)&&original.placements.every(p=>!p.operational&&!p.workingMechanics));
+ assert(authoredPassiveTownDeclaration(policy,original)&&original.placements.every(p=>!p.operational&&!p.workingMechanics));
  assert(original.portals.every(p=>p.passable===true)&&original.portals.filter(p=>p.from==='outside').length===1);
  const checked=inspectPrestigeCandidatePair(pairBytes,pairSha256,{canonicalId:original.id,sourceVersion,placement:row.placement}),pair=JSON.parse(pairBytes),plan=JSON.parse(pair.planBytes),pose=orientPrestigeOriginal(original,checked.plot,row.placement);
  assert.equal(plan.kind,'mythwrought.settlement-prestige.v1');assert.equal(checked.plot.turns,0);

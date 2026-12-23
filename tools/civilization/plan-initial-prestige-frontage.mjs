@@ -249,6 +249,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
   const town = desertTownPassive ? inspectDesertTownPassiveReview(desertTownPassive,{world,site,catalog,source}) :
     forestTownCandidate ? inspectForestTownCandidateReview(forestTownCandidate,{world,site,catalog,source}) : null;
   const reviewedResidentialTown=Boolean(town&&desertTownPassive?.role==='residence');
+  const reviewedPassiveTown=Boolean(town&&desertTownPassive?.role==='passive-public-access');
   if(desertTownPassive&&(!town||forestTownCandidate||cityFirstRoad||pendingTheater||nativeUpperReview||stageVillageHill&&!reviewedResidentialTown))
     return refuse('unverified-desert-town-passive');
   if(forestTownCandidate&&!town || town&&(cityFirstRoad||pendingTheater||nativeUpperReview||stageVillageHill&&!reviewedResidentialTown))return refuse('unverified-forest-town-candidate');
@@ -366,7 +367,7 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       highpassRecessCellBlocks(authoredPassage,at))))
     return refuse('occupied-recess');
   const searchCenter=bounds.searchCenter??[cx,cz];
-  if(bounds.searchCenter!==undefined&&(!reviewedResidentialTown||!Array.isArray(searchCenter)||searchCenter.length!==2||
+  if(bounds.searchCenter!==undefined&&(!(reviewedResidentialTown||reviewedPassiveTown)||!Array.isArray(searchCenter)||searchCenter.length!==2||
       !searchCenter.every(Number.isSafeInteger)||!settlementRegionContains(regionX,regionZ,...searchCenter)))
     return refuse('invalid-reviewed-town-search-center');
   const [searchX,searchZ]=searchCenter;

@@ -7,6 +7,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {openPinnedBuilderSources,readPinnedBlueprint} from './pinned-builder-sources.mjs';
 import {assessIntrinsicReuse,builderIdentity} from './prefab-intrinsic-reuse.mjs';
 import {orientPrestigeOriginal} from './prestige-pose.mjs';
+import {intrinsicHearthContract} from './qualify-residential-building-family.mjs';
 import {allowsNewAlphaBuilding} from '../../src/civilization/alpha-building-scope.mjs';
 import {isSettlementSizeEligible} from '../../src/civilization/settlement-catalog-offer.mjs';
 import {openVillagePlacementStage,consecutiveVillageRoadStages} from '../../src/civilization/placement-stage.mjs';
@@ -35,6 +36,14 @@ export const desertTownPassiveOriginals=Object.freeze([
     inert:Object.freeze(['biomeMagic','plantsHarvestable','growthSimulation'])}),
   Object.freeze({...{"canonicalId":"r1:greenhouse:snow:large:002","category":"greenhouse","size":"large","turns":0,"biome":"snow","generated":false,"sourceVersion":"5649715e2eec21de724e6e1665ef8f2b900bd22cb52eb3bcc58f3161a112585e","placementContractSha256":"8333c85c0e69db0309d49a0f756010bc5c3045300332699e05da61567745cc54"},inert:Object.freeze(["worldInteractionsEnabled","actualPlantGrowth","fishHarvestEnabled","customsEconomy","signalLightEnabled"])}),
   Object.freeze({...{"canonicalId":"r1:greenhouse:mountain:large:002","category":"greenhouse","size":"large","turns":0,"biome":"mountain","generated":false,"sourceVersion":"c31d71fb58035b50155bd2dfc6d8b9d5208d06bfdd13be30223f35c4ae42a031","placementContractSha256":"e2d499ec9c4d7d6f878b4b39aabbf4da7f20aa0bffaa1aa349bc7e8813a6a608"},inert:Object.freeze(["worldInteractionsEnabled","actualPlantGrowth","fishHarvestEnabled","customsEconomy","signalLightEnabled"])}),
+  Object.freeze({...{"canonicalId":"r1:greenhouse:enchanted-forest:large:003","category":"greenhouse","size":"large","turns":0,"biome":"enchanted-forest","generated":false,"sourceVersion":"0fb5b43a8e64cef4911fefc8a4f4b3666e397c115318db7e13304915f73226ed","placementContractSha256":"0905b624d7918cc1ed594ec9dbf60bca7dae64b8143a72c4e8b4a1b206bed594","passiveProgram":"Tall north-south seed spine with staggered western propagation courts and two offset eastern growing galleries. Distinct asymmetric wings preserve exposed garden courts. Dry cultivation infrastructure only; no water, plant or harvest simulation."},inert:Object.freeze([])}),
+  Object.freeze({...{"canonicalId":"r1:greenhouse:enchanted-forest:medium:003","category":"greenhouse","size":"medium","turns":0,"biome":"enchanted-forest","generated":false,"sourceVersion":"eafa15a9329a833c403513b14000599f16960c4dcd05fdf47f4bfbc17027e79a","placementContractSha256":"f4ccead8bc97877975228f69c44d6032c4da35579de2339365281c1d3608dc95","passiveProgram":"Original enchanted medium greenhouse with eight uneven supported timber roof wings, two independent 156- and 72-cell genuinely paved WALKABLE roofless growing courts, braced walking galleries and three-tier upright framed Pack4 external glazing; magical lighting, plants, water and crop growth all deferred."},inert:Object.freeze(["liveFlowers","growingCrops","magicalLightingEnabled","functioningIrrigation"])}),
+  Object.freeze({...{"canonicalId":"r1:greenhouse:enchanted-forest:medium:004","category":"greenhouse","size":"medium","turns":0,"biome":"enchanted-forest","generated":false,"sourceVersion":"127b4ed38a1cea28086dd73d64a9609cf30ea35fe6d02d177249839d91421461","placementContractSha256":"14c3f2d0a80f50983d2b5645dce42bd4d8c4b5ab94f22faaae81582edf58884a","passiveProgram":"Rootbound lantern greenhouse with a long braided central glass promenade, two truly open pollinator courts, side fungal glass wings and a rear seed library; live plant growth inactive."},inert:Object.freeze([])}),
+  Object.freeze({...{"canonicalId":"r1:greenhouse:mountain:large:003","category":"greenhouse","size":"large","turns":0,"biome":"mountain","generated":false,"sourceVersion":"105099ebe8487756053854e557250d7d9d0604e5178c4692c97c1e8b550325fe","placementContractSha256":"5d6d3eb7a7983e653d4bba5dd179cc52e3ea504f69f42c063fc3d5d3a21e37b5","passiveProgram":"Broad east-west gallery, two staggered north propagation halls, deep south-east seed nursery and shallow southern potting terrace. Inert dry beds, no growing simulation."},inert:Object.freeze([])}),
+  Object.freeze({...{"canonicalId":"r1:greenhouse:mountain:medium:002","category":"greenhouse","size":"medium","turns":0,"biome":"mountain","generated":false,"sourceVersion":"d040f50f9d5cde4c7516fba17b50e0295da56ca5bb56fe485151817dfdfc150c","placementContractSha256":"aa807e2d1de6903d00f10aea846b4cf69d98b07227a240e549c68cacb3216336","passiveProgram":"Offset uphill propagation and potting wings linked by two transverse protected galleries, with three staggered inert cultivation courts, dry source architecture only."},inert:Object.freeze([])}),
+  Object.freeze({...{"canonicalId":"r1:greenhouse:snow:large:004","category":"greenhouse","size":"large","turns":0,"biome":"snow","generated":false,"sourceVersion":"9e4cbfb9774688f9fd7756714a7c5bb4757b82fa4c15df0f7f0b8fb2233e4f42","placementContractSha256":"b0bd6d46a02b8ac7229621deea1c44e49dfdcc02d80e69313956647ca0da758c","passiveProgram":"Long north-south propagation gallery with four staggered winter growing wings, seed archive, potting hall and rear sheltered sorting room. Glazed wall openings only; no live crops, irrigation or climate system."},inert:Object.freeze([])}),
+  Object.freeze({...{"canonicalId":"r1:greenhouse:snow:medium:002","category":"greenhouse","size":"medium","turns":0,"biome":"snow","generated":false,"sourceVersion":"1ab851027ee3237d854c775ba021c608aabdada12a6bd7e1c71bba48fe83abff","placementContractSha256":"ac25a3a274605cf13fed40e2f8f079a4cb3425a3b05766c084f46502d7f78ba3","passiveProgram":"Protected north intake and a long central seed hall, two offset sheltered growing wings and separate southern propagation and tool rooms. Dry inert planting beds; no crop simulation."},inert:Object.freeze([])}),
+  Object.freeze({...{"canonicalId":"r1:greenhouse:temperate:large:004","category":"greenhouse","size":"large","turns":0,"biome":"temperate","generated":false,"sourceVersion":"78c579d5135769dccfa87d8f34c6e3a4ff5c1fef64bf1caae42549846053b22d","placementContractSha256":"e91466aef926083d3a83063ada826587de0401737f80f56577532605d520fe4e","passiveProgram":"three growing galleries around a long south-facing open garden, central propagation room, east potting room, west seed archive, separate north arrival and storage bays; inert dry soil beds only"},inert:Object.freeze([])}),
 ]);
 
 function ordinaryTown(site,biome){
@@ -62,11 +71,17 @@ export function isUntouchedTownSave(before,seed){
   }catch{return false;}
 }
 
+// Exact inspected author programs cover legacy sources with no dedicated boolean system switches.
+export function authoredPassiveTownDeclaration(policy,blueprint){
+  return policy.inert.every(name=>blueprint.architecturalIdentity?.[name]===false)&&
+    (policy.passiveProgram===undefined||blueprint.liveIntegration===false&&blueprint.architecturalIdentity?.program===policy.passiveProgram);
+}
+
 // The authored source has to say it is passive, and the native run must not have found a workday in it.
 function assertPassive(policy,blueprint,row){
   assert(!Object.hasOwn(row,'workday'),'A staffed original needs its own job review');
   assert.deepEqual(row.fixtureOverrides,[]);
-  assert(policy.inert.every(name=>blueprint.architecturalIdentity?.[name]===false),'The source does not declare itself inert');
+  assert(authoredPassiveTownDeclaration(policy,blueprint),'The source does not declare itself inert');
   assert(blueprint.placements.every(p=>!p.operational&&!p.workingMechanics),'The source has working fixtures');
   assert(blueprint.portals.every(p=>p.passable===true)&&blueprint.portals.filter(p=>p.from==='outside').length===1);
   assert.equal(row.nativeAccess.walkableCellsChecked,blueprint.walkable.length);
@@ -94,10 +109,9 @@ export async function openDesertTownPassiveReview({builder,stock,site,source,int
     [version,version,id,category,biome,size]);
   assertPassive(policy,blueprint,row);
   const load=name=>import(pathToFileURL(resolve(builder,name)));
-  const {planBuildingPlacement}=await load('src/building-pool/unified/placement.mjs');
+  const {planBuildingPlacement,createPlacementContract}=await load('src/building-pool/unified/placement.mjs');
   const {createHearthFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');
-  const placement=createHearthFixtureContract(blueprint,{sourceVersion:version,turns,
-    maxFoundationCells:blueprint.placements.filter(p=>p.role==='foundation').length*4});
+  const placement=intrinsicHearthContract(blueprint,version,turns,createHearthFixtureContract,createPlacementContract);
   assert.deepEqual(placement,row.placement);
   assert.equal(hash(placement),placementContractSha256);
   const entry=Object.freeze({canonicalId:id,sourceVersion:version,biome,category,size,placement,settlements:Object.freeze([classification])});
@@ -181,7 +195,7 @@ export async function openTownResidentialReview({builder,stock,site,source,intri
   const placement=row.placement;
   assert.equal(hash(placement),placementContractSha256);assert.deepEqual(placement.orientations,[turns]);
   const load=name=>import(pathToFileURL(resolve(builder,name)));
-  const {planBuildingPlacement}=await load('src/building-pool/unified/placement.mjs');
+  const {planBuildingPlacement,createPlacementContract}=await load('src/building-pool/unified/placement.mjs');
   const entry=Object.freeze({canonicalId:id,sourceVersion:version,biome:base.biome,category:'house',size:base.size,placement,settlements:Object.freeze([classification])});
   const exact=(key,o)=>key===id&&o?.version===version&&o.settlement===classification;
   const catalog=Object.freeze({get:key=>key===id?entry:null,loadBlueprint:async(key,o)=>exact(key,o)?structuredClone(blueprint):null,
