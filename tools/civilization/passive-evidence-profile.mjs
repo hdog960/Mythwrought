@@ -30,25 +30,29 @@ const keystone = canonicalId==='r1:greenhouse:mountain:small:001' &&
 const talus = canonicalId==='r1:greenhouse:mountain:medium:001' &&
   sourceVersion==='0d065a4743ce0f9759fba298ddc35bbeea9b75fde6f438b46d86ca48c7ae969f';
 const mountainDisplay = keystone || talus;
+// Flat inactive direct greenhouse with exact reviewed archived pairs: six same-floor two-high openings,
+// six inert wood exhibits and the original pack2 fern base. Its receipt room is the authored side study.
+const wispglass = direct && canonicalId==='r1:greenhouse:enchanted-forest:medium:002' &&
+  sourceVersion==='011f4ebe38b55c1ee786fa8f8d8120b1820657d3c2fd9e44fde5c5324afe9085';
 const paired = direct && Boolean(deepPairedRecess(source));
 // A single witness is archival only. A pair must go through both
 // complete site checks, including their own session and photograph digests.
-assert.equal(direct,lighthouse || nursery || alder || mountainDisplay || paired,'No existing passive receipt profile for this frozen source');
+assert.equal(direct,lighthouse || nursery || alder || mountainDisplay || paired || wispglass,'No existing passive receipt profile for this frozen source');
 const recessed = winter || gallery || nursery || alder || mountainDisplay;
  const doors=source.portals.filter(p=>p.from==='outside');
  assert.equal(doors.length,1,'Passive review needs exactly one authored outside portal');
- const roomId=paired ? doors[0].to : talus ? 'descending-glazed-plant-wing' : keystone ? 'rear-left-coldframe-drying-turn' : alder ? 'low-west-shade-appendix' : nursery ? 'front-moss-glass-gallery' : gallery ? 'west-shaded-plant-wing' : winter ? 'rear-stem-winter-growing-nave' : 'potting-workroom';
+ const roomId=paired ? doors[0].to : wispglass ? 'southeast-side-study' : talus ? 'descending-glazed-plant-wing' : keystone ? 'rear-left-coldframe-drying-turn' : alder ? 'low-west-shade-appendix' : nursery ? 'front-moss-glass-gallery' : gallery ? 'west-shaded-plant-wing' : winter ? 'rear-stem-winter-growing-nave' : 'potting-workroom';
  const authoredRoom=lighthouse?source.architecturalIdentity?.beaconRoom:source.rooms?.find(r=>r.id===roomId);
  assert(authoredRoom,'Passive receipt target room is missing from source');
  return {historicLighthouse,currentLighthouse,lighthouse,paired,winter,gallery,nursery,alder,keystone,talus,
-   mountainDisplay,recessed,roomId,authoredRoom,doors,sourceVersion};
+   mountainDisplay,recessed,wispglass,roomId,authoredRoom,doors,sourceVersion};
 }
 
 /** Compile only the declaration/receipt obligations that can be known before terrain exists. */
 export function compilePassiveAccess(source,profile){
- const {doors,paired,lighthouse,authoredRoom,recessed,alder,nursery}=profile;
+ const {doors,paired,lighthouse,authoredRoom,recessed,alder,nursery,wispglass}=profile;
  const internal=source.portals.filter(p=>p.from!=='outside');
- const exhibits=recessed&&!paired?source.placements.filter(p=>alder?p.asset==='pack4:059':
+ const exhibits=wispglass?source.placements.filter(p=>p.role==='furnishing'):recessed&&!paired?source.placements.filter(p=>alder?p.asset==='pack4:059':
    p.purpose&&(p.role==='furnishing'||nursery&&p.purpose==='timber-trim-source-candidate')):[];
  return {browserPortals:paired?doors:source.portals,indoorBrowserPortals:paired?[]:internal,
    nativeInterior:paired?internal:[],declaredAdjacent:exhibits.map(p=>p.at), room:authoredRoom,

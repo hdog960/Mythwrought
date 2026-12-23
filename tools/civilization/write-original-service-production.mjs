@@ -113,13 +113,20 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
   const pins = { expectedBuilderHead: builderHead, expectedIndexBytes: Buffer.byteLength(index), expectedIndexSha256: sha(index),
     expectedApprovalBytes: Buffer.byteLength(approvals), expectedApprovalSha256: sha(approvals), geometry };
   let geometryReads = 0;
+  const candidateGeometry = new Map(), candidateVersions = new Set(entries.map(entry=>entry.sourceVersion));
   const reopened = await openProductionBoundedSettlementCatalog('http://localhost/original-services/', { ...pins, createBuildingCatalog,
     fetchGeometry(url) {
       const name = url.pathname.split('/').at(-1);
       if (name === 'catalog.json') return new Response(index);
       if (name === 'production-approvals.json') return new Response(approvals);
-      geometryReads++;
-      return new Response(payloads.get(name.slice(0, -5)));
+      const version = name.slice(0, -5);
+      assert(candidateVersions.has(version),'Unexpected non-candidate geometry read');
+      // Placement and receiving parity independently consume the same immutable
+      // candidate bytes. Count and fetch each exact payload once, not each reader.
+      if (!candidateGeometry.has(version)) {
+        candidateGeometry.set(version,payloads.get(version)); geometryReads++;
+      }
+      return new Response(candidateGeometry.get(version));
     },
   });
   assert.equal(reopened.qualifiedVersions, before + entries.length);

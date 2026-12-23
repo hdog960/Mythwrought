@@ -1,0 +1,668 @@
+{
+  "ok": true,
+  "metrics": {
+    "poses": 1,
+    "columns": 1374,
+    "bearingRequests": 1528,
+    "supported": 1,
+    "scored": 2,
+    "checks": 1,
+    "waterColumns": 2477,
+    "refusals": {},
+    "forestTreeSurvey": {
+      "nativeProofs": 11,
+      "proofReuses": 68
+    },
+    "detour": {
+      "natural": 0,
+      "scored": 0,
+      "checks": 0
+    },
+    "coarseParcelRefusals": 0,
+    "coarseParcelSurvivors": 1,
+    "sampledColumns": 148,
+    "sampleSurvivors": 1,
+    "supportSamples": [
+      {
+        "x": -3478,
+        "z": -1944,
+        "min": 6,
+        "max": 10,
+        "front": 8,
+        "landing": 8,
+        "lowest": 7,
+        "highest": 8
+      }
+    ],
+    "rankMs": 3293,
+    "caveRepairColumns": 0,
+    "brushHintColumns": 0,
+    "receiverMs": 19328
+  },
+  "planSha256": "d095a3c481bfe92456b4e3293ae5544ff634e94497daedd55e6df6fdf2527787",
+  "nativeUpperMeasurement": {
+    "planSha256": "d095a3c481bfe92456b4e3293ae5544ff634e94497daedd55e6df6fdf2527787",
+    "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+    "sourceVersion": "011f4ebe38b55c1ee786fa8f8d8120b1820657d3c2fd9e44fde5c5324afe9085",
+    "budget": 2097152,
+    "sections": [
+      {
+        "section": "sky:-215,-119,0",
+        "sourceOwnedRows": 12,
+        "bytes": 7344
+      },
+      {
+        "section": "sky:-215,-120,0",
+        "sourceOwnedRows": 33,
+        "bytes": 73008
+      },
+      {
+        "section": "sky:-215,-121,0",
+        "sourceOwnedRows": 21,
+        "bytes": 146880
+      },
+      {
+        "section": "sky:-216,-119,0",
+        "sourceOwnedRows": 24,
+        "bytes": 143424
+      },
+      {
+        "section": "sky:-216,-120,0",
+        "sourceOwnedRows": 121,
+        "bytes": 366768
+      },
+      {
+        "section": "sky:-216,-121,0",
+        "sourceOwnedRows": 164,
+        "bytes": 932400
+      },
+      {
+        "section": "sky:-216,-122,0",
+        "sourceOwnedRows": 28,
+        "bytes": 363096
+      },
+      {
+        "section": "sky:-217,-120,0",
+        "sourceOwnedRows": 124,
+        "bytes": 226584
+      },
+      {
+        "section": "sky:-217,-121,0",
+        "sourceOwnedRows": 181,
+        "bytes": 888840
+      },
+      {
+        "section": "sky:-217,-122,0",
+        "sourceOwnedRows": 56,
+        "bytes": 204960
+      },
+      {
+        "section": "sky:-218,-120,0",
+        "sourceOwnedRows": 58,
+        "bytes": 94392
+      },
+      {
+        "section": "sky:-218,-121,0",
+        "sourceOwnedRows": 31,
+        "bytes": 108216
+      }
+    ],
+    "expectedSections": 12,
+    "complete": true,
+    "exceptionalSections": 2,
+    "exceptionalBytes": 1821240,
+    "bytes": 3555912,
+    "staging": {
+      "phases": [
+        {
+          "bytes": 2055168,
+          "sections": [
+            "sky:-216,-121,0",
+            "sky:-217,-121,0",
+            "sky:-217,-120,0",
+            "sky:-215,-119,0"
+          ]
+        },
+        {
+          "bytes": 1500744,
+          "sections": [
+            "sky:-216,-120,0",
+            "sky:-216,-122,0",
+            "sky:-217,-122,0",
+            "sky:-215,-121,0",
+            "sky:-216,-119,0",
+            "sky:-218,-121,0",
+            "sky:-218,-120,0",
+            "sky:-215,-120,0"
+          ]
+        }
+      ],
+      "residentBytes": 3555912,
+      "residentOwners": 12,
+      "residentOwnerLimit": 12,
+      "residentByteLimit": 10616832,
+      "stagingByteLimit": 2097152
+    },
+    "nativeColdReadback": true
+  },
+  "pendingIntrinsic": {
+    "sha256": "1492f957931910353b1a139e8739aa23a04f89035cbf7985fd6ccff688e81e40",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "settlement": "village"
+  },
+  "pairSha256": "63c134db4d86f8f5a966c3f29bdd8082455800990c085a3ab26bc758f154e40a",
+  "proposal": {
+    "kind": "mythwrought.settlement-prestige.v1",
+    "scope": {
+      "site": "civ:surface-v1:1417612859:-5:-3",
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+    "original": {
+      "canonicalId": "r1:greenhouse:enchanted-forest:medium:002",
+      "sourceVersion": "011f4ebe38b55c1ee786fa8f8d8120b1820657d3c2fd9e44fde5c5324afe9085"
+    },
+    "pose": {
+      "origin": [
+        -3478,
+        8,
+        -1944
+      ],
+      "turns": 0
+    },
+    "road": {
+      "route": [
+        [
+          -3458,
+          8,
+          -1947
+        ],
+        [
+          -3458,
+          8,
+          -1948
+        ],
+        [
+          -3458,
+          8,
+          -1949
+        ],
+        [
+          -3458,
+          8,
+          -1950
+        ],
+        [
+          -3458,
+          8,
+          -1951
+        ]
+      ],
+      "cells": [
+        {
+          "at": [
+            -3458,
+            7,
+            -1948
+          ],
+          "prior": 404,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -3458,
+            7,
+            -1949
+          ],
+          "prior": 404,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        },
+        {
+          "at": [
+            -3458,
+            7,
+            -1950
+          ],
+          "prior": 404,
+          "state": {
+            "id": 71,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "approach": [
+      [
+        -3458,
+        8,
+        -1945
+      ],
+      [
+        -3458,
+        8,
+        -1946
+      ],
+      [
+        -3458,
+        8,
+        -1947
+      ]
+    ],
+    "forestTreeContacts": [
+      [
+        -3477,
+        16,
+        -1926
+      ],
+      [
+        -3471,
+        15,
+        -1916
+      ],
+      [
+        -3470,
+        16,
+        -1916
+      ],
+      [
+        -3469,
+        15,
+        -1918
+      ],
+      [
+        -3469,
+        16,
+        -1917
+      ],
+      [
+        -3469,
+        16,
+        -1916
+      ],
+      [
+        -3469,
+        16,
+        -1915
+      ],
+      [
+        -3469,
+        15,
+        -1914
+      ],
+      [
+        -3468,
+        16,
+        -1916
+      ],
+      [
+        -3467,
+        15,
+        -1916
+      ],
+      [
+        -3467,
+        17,
+        -1907
+      ],
+      [
+        -3466,
+        15,
+        -1933
+      ],
+      [
+        -3466,
+        16,
+        -1930
+      ],
+      [
+        -3466,
+        15,
+        -1929
+      ],
+      [
+        -3466,
+        16,
+        -1907
+      ],
+      [
+        -3464,
+        18,
+        -1942
+      ],
+      [
+        -3464,
+        18,
+        -1934
+      ],
+      [
+        -3464,
+        18,
+        -1931
+      ],
+      [
+        -3464,
+        17,
+        -1926
+      ],
+      [
+        -3463,
+        19,
+        -1942
+      ],
+      [
+        -3463,
+        19,
+        -1934
+      ],
+      [
+        -3463,
+        17,
+        -1926
+      ],
+      [
+        -3462,
+        19,
+        -1943
+      ],
+      [
+        -3462,
+        19,
+        -1942
+      ],
+      [
+        -3462,
+        19,
+        -1941
+      ],
+      [
+        -3462,
+        18,
+        -1940
+      ],
+      [
+        -3462,
+        18,
+        -1939
+      ],
+      [
+        -3462,
+        18,
+        -1936
+      ],
+      [
+        -3462,
+        19,
+        -1935
+      ],
+      [
+        -3462,
+        19,
+        -1934
+      ],
+      [
+        -3462,
+        19,
+        -1933
+      ],
+      [
+        -3462,
+        18,
+        -1932
+      ],
+      [
+        -3462,
+        18,
+        -1931
+      ],
+      [
+        -3462,
+        19,
+        -1926
+      ],
+      [
+        -3461,
+        19,
+        -1942
+      ],
+      [
+        -3461,
+        19,
+        -1941
+      ],
+      [
+        -3461,
+        19,
+        -1934
+      ],
+      [
+        -3461,
+        19,
+        -1933
+      ],
+      [
+        -3461,
+        17,
+        -1926
+      ],
+      [
+        -3460,
+        18,
+        -1942
+      ],
+      [
+        -3460,
+        18,
+        -1934
+      ],
+      [
+        -3460,
+        17,
+        -1926
+      ],
+      [
+        -3460,
+        17,
+        -1901
+      ],
+      [
+        -3459,
+        18,
+        -1942
+      ],
+      [
+        -3459,
+        18,
+        -1934
+      ],
+      [
+        -3459,
+        17,
+        -1901
+      ],
+      [
+        -3458,
+        19,
+        -1901
+      ],
+      [
+        -3457,
+        17,
+        -1901
+      ],
+      [
+        -3456,
+        17,
+        -1901
+      ],
+      [
+        -3454,
+        15,
+        -1923
+      ],
+      [
+        -3453,
+        16,
+        -1923
+      ],
+      [
+        -3453,
+        16,
+        -1900
+      ],
+      [
+        -3452,
+        15,
+        -1925
+      ],
+      [
+        -3452,
+        16,
+        -1924
+      ],
+      [
+        -3452,
+        16,
+        -1923
+      ],
+      [
+        -3452,
+        16,
+        -1922
+      ],
+      [
+        -3452,
+        15,
+        -1921
+      ],
+      [
+        -3452,
+        16,
+        -1900
+      ],
+      [
+        -3451,
+        16,
+        -1923
+      ],
+      [
+        -3451,
+        18,
+        -1900
+      ],
+      [
+        -3450,
+        15,
+        -1923
+      ],
+      [
+        -3450,
+        16,
+        -1900
+      ],
+      [
+        -3449,
+        16,
+        -1900
+      ],
+      [
+        -3447,
+        16,
+        -1910
+      ],
+      [
+        -3446,
+        17,
+        -1910
+      ],
+      [
+        -3445,
+        16,
+        -1912
+      ],
+      [
+        -3445,
+        17,
+        -1911
+      ],
+      [
+        -3445,
+        17,
+        -1910
+      ],
+      [
+        -3445,
+        17,
+        -1909
+      ],
+      [
+        -3445,
+        16,
+        -1908
+      ],
+      [
+        -3444,
+        17,
+        -1910
+      ],
+      [
+        -3443,
+        16,
+        -1910
+      ],
+      [
+        -3440,
+        13,
+        -1907
+      ],
+      [
+        -3439,
+        14,
+        -1907
+      ],
+      [
+        -3438,
+        13,
+        -1909
+      ],
+      [
+        -3438,
+        14,
+        -1908
+      ],
+      [
+        -3438,
+        14,
+        -1907
+      ],
+      [
+        -3438,
+        14,
+        -1906
+      ],
+      [
+        -3438,
+        13,
+        -1905
+      ]
+    ]
+  },
+  "inputSha256": "13d5b98de0a05021dbcd0171161585aa37447da843c0e58e0e57ff42af824f0f",
+  "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+  "source": {
+    "canonicalId": "r1:greenhouse:enchanted-forest:medium:002",
+    "sourceVersion": "011f4ebe38b55c1ee786fa8f8d8120b1820657d3c2fd9e44fde5c5324afe9085",
+    "placementContractSha256": "f2788ff00b3e05c8074b384b1920b9d131cc1564641885755fbf544e3f58a187"
+  },
+  "siteSha256": "6eec1e6a609ed4575297549a34cf2fa27c8e2a0c5bd19715a1c4778c0fe73270",
+  "sourceUnchanged": true,
+  "milliseconds": 43521,
+  "authority": "detached-only",
+  "admitted": false
+}

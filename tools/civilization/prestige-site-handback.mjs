@@ -86,9 +86,11 @@ function appendOnly(a,b,subject) {
   for(const file of [...shell,'recover.html']) {
     let text=b.get(file).toString();
     if(file==='sw-m5.js'){
-      const line='  "./'+service+'",\n';
-      need(text.split(line).length===2,'service cache entry');
-      text=text.replace(line,'');
+      // Windows releases retain CRLF in the exact committed cache list. Remove only
+      // the single authenticated new service line, then compare every remaining byte.
+      const lines=['\n','\r\n'].map(eol=>'  "./'+service+'",'+eol).filter(line=>text.includes(line));
+      need(lines.length===1&&text.split(lines[0]).length===2,'service cache entry');
+      text=text.replace(lines[0],'');
     }
     const expected=a.get(file).toString().replaceAll(old,next).replaceAll(a.version,b.version);
     // The stock staging release updates its fallback pointer to the exact just-replaced seal.
