@@ -2,43 +2,37 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 328,
+  "priorProductionVersions": 329,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r4:schoolhouse:temperate:small:01",
-      "sourceVersion": "5f4ada121937a61ef813dc0aaf0d5c2a4db168d7f30023e079e8906c35f42766",
-      "role": "teacher",
+      "canonicalId": "r4:civic-hall:snow:small:01",
+      "sourceVersion": "5d17ae1c4c6a9ec1c8f090c493245895797641ba243a404ba39f540cdaf738c2",
+      "biome": "snow",
+      "source": {
+        "path": "src/building-pool/roadmap-4a/m1-blueprints.mjs",
+        "blob": "14ecb6fcfbe5cfeea97976670d14afb93bc6fe45"
+      },
+      "role": "municipal-clerk",
+      "placementContractSha256": "fdc64f26289871c304b6f4ac332c656b48ceecd070b0d57c97637473a51f3e38",
+      "prefabDependenciesSha256": "44a6a7f6f466c80df82a5a537840fcad376621e96c76e0a9d225fb28484f8107",
       "classes": [
         "village"
       ],
-      "biome": "temperate",
-      "source": {
-        "path": "src/building-pool/roadmap-4b/m3-schoolhouses-second5.mjs",
-        "blob": "f2819fbc00be2055efa4e866e8c8e95d28671b2a"
-      },
-      "placementContractSha256": "64d79c5bd38527bfc29c94056eba37d5eb34cd9a0dcd58faa1fe6c03b402544e",
-      "prefabDependenciesSha256": "182f10ae3ea85081b9648818516eb69233d07c502957798a6466cc36a6dd4058",
-      "native": "sha256:414436beef8b0248b7a604cb8b91a3e4acba131b29147219ee9e070d765ac7bd#r4:schoolhouse:temperate:small:01",
-      "originalVisual": "sha256:414436beef8b0248b7a604cb8b91a3e4acba131b29147219ee9e070d765ac7bd#r4:schoolhouse:temperate:small:01",
-      "functional": "sha256:dea69dc28cd12505759dbc5b8e78dbda2508a0bb9a590ca197c46862030c2802#r4:schoolhouse:temperate:small:01",
-      "placementReceipt": "sha256:89f212326cbee517501dd3f3e4cded7c065f59df8e2cff60392a7338bc7099e9#r4:schoolhouse:temperate:small:01",
-      "prefabQualificationReceiptSha256": "bc099b19d894226620e348297d0b46b5702832bad2c14dd7cfd10d3ef2ec1e40",
+      "native": "sha256:d2ee243894d79e766e59ff8be77ef1b08ab0c96f2e117fcf9e205dd7e3734a12#r4:civic-hall:snow:small:01",
+      "originalVisual": "sha256:d2ee243894d79e766e59ff8be77ef1b08ab0c96f2e117fcf9e205dd7e3734a12#r4:civic-hall:snow:small:01",
+      "functional": "sha256:7d813b4196f29e5f435b9cb32e470a86aaf2b880deac6d2abe81c9d55086b479#r4:civic-hall:snow:small:01",
+      "placementReceipt": "sha256:c0a35cb281c0a732eae3f51da29f9ab181025c36eee28a03b8cc9f8a2dc82415#r4:civic-hall:snow:small:01",
+      "prefabQualificationReceiptSha256": "ed3a9522a1ea65f1bad60aa1eac054a63b9f2256768f70ea4336642f150eb0bb",
       "siteQualificationReceiptsSha256": [
-        "89f212326cbee517501dd3f3e4cded7c065f59df8e2cff60392a7338bc7099e9",
-        "16f919721b694598217aecc25a6639c1ce68f7efe2440e2b9552616fdf62a423"
+        "c0a35cb281c0a732eae3f51da29f9ab181025c36eee28a03b8cc9f8a2dc82415",
+        "335c41ed9623eefb39bdab5e1cd1a656c7dbe75d18d02ee478d41db0652c5fe4"
       ],
       "staffedJobEvidenceSha256": [
-        "dea69dc28cd12505759dbc5b8e78dbda2508a0bb9a590ca197c46862030c2802",
-        "41feeef2b2b688c091a31d2104146a654732f6cab723dbd9eea3b6139ee4c093",
-        "c4022934a72ccc3045cfc629859970c7aec7033b932ca8a41032135acd8b0a0b",
-        "9408f3510c6daeefecbfe90794a87030cda7f5be592eafc332737bf4b97ba15e",
-        "a53ad70bc4a5b6b33db83a08f70ffe474f7646ced9056127164f1f3ab957b938",
-        "f1d311b14bd1f4583d72b057767c7aaa6cc4686d6cf48ffd0f269cdd267b0e55",
-        "cf622264983aaf667fe94fc5db5b2cf09c72441a06efe105e854510acf9b5f18",
-        "c4022934a72ccc3045cfc629859970c7aec7033b932ca8a41032135acd8b0a0b",
-        "b344e423784de1198ac4a0e68f778f02f89fd2f60df9454049cac40c479ffa2c",
-        "8ff369a8658657982c3b4b609be4ad274b7d349085e6c94e24e68448c693d3f4"
+        "7d813b4196f29e5f435b9cb32e470a86aaf2b880deac6d2abe81c9d55086b479",
+        "304c8365452732cff711020e428ed615505e1ec66a63bb58e24400852bcfb7cb",
+        "2e258f257564a43c89c780435ba9b5bc68b255c5e0af959461b6329d6eb3fde1",
+        "b144bb5865c84872e4dac52f14a7c924ff5c3d7d11ec779aa675af39924297bf"
       ]
     }
   ]
