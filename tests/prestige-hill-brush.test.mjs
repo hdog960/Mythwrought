@@ -62,3 +62,17 @@ test('a stock neighbor veto clips only known protected slope, never an uncertain
  assert.equal(run(-1,4,'protected').reason,'protected-fill');
  assert.equal(run(-2,4,'unverified').reason,'unverified-fill');
 });
+
+test('unsupported decorative skirt is clipped but the pad and required shoulder still need solid contact',()=>{
+ const mountain={...opts,biome:'mountain'};
+ const voidAt=(tx,tz)=>(x,y,z)=>x===tx&&z===tz?{kind:'empty',id:0}:terrain(x,y,z);
+ const result=planPrestigeHillBrush({...mountain,readCell:voidAt(-2,4)});
+ assert.ok(result.ok);assert.ok(!result.columns.some(c=>c.xz.join(',')==='-2,4'));
+ assert.ok(!result.edits.some(e=>e.at[0]===-2&&e.at[2]===4));
+ for(const [x,z] of [[-1,4],[1,4]]){
+   const bad=planPrestigeHillBrush({...mountain,readCell:voidAt(x,z)});
+   assert.equal(bad.reason,'no-solid-contact');assert.deepEqual(bad.edits,[]);
+ }
+ const shoulder=planPrestigeHillBrush({...mountain,shoulders:[[-2,4]],readCell:voidAt(-2,4)});
+ assert.equal(shoulder.reason,'no-solid-contact');assert.deepEqual(shoulder.edits,[]);
+});

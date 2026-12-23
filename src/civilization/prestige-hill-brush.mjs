@@ -92,7 +92,12 @@ export function planPrestigeHillBrush({scope,biome,footprint,padY,clearHeight,sh
         const r=read(x,y,z);
         if(r.kind==='solid')break;
         if(!core&&r.kind==='protected'){clipped.add(col);continue column;}
-        if(y===low)throw {reason:'no-solid-contact',at:[x,y,z]};
+        // An optional decorative skirt may taper off above a deep void instead
+        // of turning a supported platform into a rejected lot. Never float fill.
+        if(y===low){
+          if(!core){clipped.add(col);continue column;}
+          throw {reason:'no-solid-contact',at:[x,y,z]};
+        }
         if(r.kind==='local-cave'&&!r.bounded)throw {reason:'unverified-local-cave',at:[x,y,z]};
         if(!['empty','local-cave'].includes(r.kind))throw {reason:'protected-fill',at:[x,y,z]};
         if(inspectFill){

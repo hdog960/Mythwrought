@@ -1,3 +1,4 @@
+import {addTheaterHillChoice,rankTheaterHillChoices} from './theater-hill-choice.mjs';
 import {keepLegacyGroveTree} from '../../src/manual-biomes/environment-v7.mjs';
 import {deepPairedRecess} from '../../src/civilization/deep-paired-recess.mjs';
 import {highpassAuthoredPassage,highpassRecessCellBlocks} from '../../src/civilization/highpass-passage.mjs';
@@ -947,7 +948,7 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
   const canTryHill=forest||site.biome==='mountain';
   onPhase?.('paired-theater-stock-survey');
   let result=surveyPairedTheater({input:original,site,world:cleared,pavingWorld:world,reservedAt,blockedXZ,bounds,metrics,lotBudget,roadBiomeAllowed,roadReservedAt,
-    onFootingRefused:canTryHill?(pose,contract)=>{if(hillChoices.length<(forest?1:4)&&!hillChoices.some(c=>Math.hypot(c.pose.origin[0]-pose.origin[0],c.pose.origin[2]-pose.origin[2])<8))hillChoices.push({pose,contract});}:undefined,repairBearing:(x,z)=>planPrestigeBearingGap(world,site,x,z,{reservedAt,view:cleared})});
+    onFootingRefused:canTryHill?(pose,contract)=>addTheaterHillChoice(hillChoices,pose,contract,4*(2*(bounds.radius??48)+1)**2):undefined,repairBearing:(x,z)=>planPrestigeBearingGap(world,site,x,z,{reservedAt,view:cleared})});
   let firstFailure;
   while(result.candidate){
     const {candidate,road,options,placement}=result;
@@ -1082,7 +1083,8 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
       result=result.next();
     }
   }
-  for(const hillChoice of hillChoices){
+  metrics.hillCandidateCount=hillChoices.length;
+  for(const hillChoice of rankTheaterHillChoices(hillChoices,forest?4:8)){
     if(lotBudget.overallExpired())break;
     try{
       const {stageOrdinaryTheaterHill}=await import('./stage-ordinary-theater-hill.mjs');
