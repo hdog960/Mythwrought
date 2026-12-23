@@ -1,4 +1,5 @@
 import { createM7MobCollisionReader } from '../mobs/ecosystem-world-geometry.mjs';
+import { runtimeSectionForY } from '../world-height.mjs';
 import { createWorldQuery } from '../mobs/world-query.mjs';
 import { ELDERWOOD_WORKERS } from '../world-ascension/aetherwilds-workplace-actors.mjs';
 import { housePositions } from './hearth-materializer.mjs';
@@ -19,7 +20,7 @@ export function inspectOriginalGroundedInstitutionCourse(world, original, plot, 
   const facing = facings[(facings.indexOf(placement.entrances[0].facing) + plot.turns) % 4];
   const { playerAt } = housePositions(overlay, { ...plot, entrances: [{ facing }] });
   const place = ([x, y, z]) => playerAt([x + .5, y, z + .5]);
-  const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true });
+  const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true, sectionAt: runtimeSectionForY });
   const waypoints = new Set(original.navigation.map(({ at }) => key(at)));
   if (!waypoints.has(key(first)) || !waypoints.has(key(destination)) ||
       !query.grounded(place(first), species.body) || !query.grounded(place(destination), species.body)) return null;

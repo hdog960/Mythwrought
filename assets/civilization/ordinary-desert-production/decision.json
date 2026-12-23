@@ -2,31 +2,37 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 338,
+  "priorProductionVersions": 339,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r2:temple:desert:small:01",
-      "sourceVersion": "5ca9737558377becb8c85707abf2926ac3b97c8d7fb96636878d78052391cfa0",
-      "role": "self-service Astral Communion sanctuary",
-      "placementContractSha256": "09436143b691ee882d9e552e9446eb307242f531c23bdc7483e65edbb92e4890",
-      "prefabDependenciesSha256": "62136c535eb1e56ac09166c9b84ca0408d9fde1f4c8fea97c372793e59c79b4b",
+      "canonicalId": "r4:civic-hall:mountain:small:01",
+      "sourceVersion": "a7796a04bc584e3af30265011c36e12a4657570054e56ebf8978a43064917939",
+      "biome": "mountain",
+      "source": {
+        "path": "src/building-pool/roadmap-4/m1-blueprints.mjs",
+        "blob": "14ecb6fcfbe5cfeea97976670d14afb93bc6fe45"
+      },
+      "role": "municipal-clerk",
+      "placementContractSha256": "f3fdb7bb47f21d105ffb578f56c4039d9ce7c8bf0fe3f10365768eff82970d51",
+      "prefabDependenciesSha256": "c7a652d3dcfae7fca9848c21256392cfdf2dd6b15e5f19b2c4c4565cee94ec80",
       "classes": [
         "village"
       ],
-      "biome": "desert",
-      "source": {
-        "path": "src/building-pool/roadmap-2b/legacy-temples.mjs",
-        "blob": "a041465355bc18ed61856715bba4b2861426aef1"
-      },
-      "native": "sha256:1f32a3793aaf077b0f6674bee2a4b8b78cb2422cb14284f66a023a3b23b2c585#r2:temple:desert:small:01",
-      "originalVisual": "sha256:876a0766ee7da5e9eceb7b3ee365d04149ffa1a37a5baea7ced0a46d184c9285#r2:temple:desert:small:01",
-      "functional": "sha256:124b2a93324e794389165805793bf29cbe06a426cac5c347f6be6442fd8ea2ce#r2:temple:desert:small:01",
-      "placementReceipt": "sha256:aafb61816db6736551b12bbe397637ba0a8742e7d1fea3a286d9888cd1d519e2#r2:temple:desert:small:01",
-      "prefabQualificationReceiptSha256": "092621eb32eb76b46db773c977f17e5dce6b69a31045be2aa91f2129d1b52276",
+      "native": "sha256:adc0bfef35015a6af542e623886197b9a51f12e14e62fe39cbd1d27d13a8b803#r4:civic-hall:mountain:small:01",
+      "originalVisual": "sha256:adc0bfef35015a6af542e623886197b9a51f12e14e62fe39cbd1d27d13a8b803#r4:civic-hall:mountain:small:01",
+      "functional": "sha256:5ade8929ec5cd76642f49255642137967aaa021f9633aad55f7162f6898e8efa#r4:civic-hall:mountain:small:01",
+      "placementReceipt": "sha256:c7beaa7912aba26a4fceedc300302396ab773a80abf2d2e2c36098e4d0a0211d#r4:civic-hall:mountain:small:01",
+      "prefabQualificationReceiptSha256": "b5967efc95b34e0772b9a38541748cb82fe655aa0c28ca2d14cc9effb428c870",
       "siteQualificationReceiptsSha256": [
-        "aafb61816db6736551b12bbe397637ba0a8742e7d1fea3a286d9888cd1d519e2",
-        "fc8461b995fe348da16d15488f0724a65f6986c624873a54775122f85d0865b1"
+        "c7beaa7912aba26a4fceedc300302396ab773a80abf2d2e2c36098e4d0a0211d",
+        "0d568e4d5eb35d558a3a702f30edf88782e7b8ad9239492ea7bed550ee651921"
+      ],
+      "staffedJobEvidenceSha256": [
+        "5ade8929ec5cd76642f49255642137967aaa021f9633aad55f7162f6898e8efa",
+        "ae6510fac78b11fbcbe97b5e42b6c93cedae239260289607dee3649baf3475f8",
+        "f76eaa2db6497968365bf5addd55b1f05d0ccd06713474a8ee45fa73672febcb",
+        "d7baccc552494868d718557eef6bfbf0f5174303777146938008a8a33efc0b3b"
       ]
     }
   ]

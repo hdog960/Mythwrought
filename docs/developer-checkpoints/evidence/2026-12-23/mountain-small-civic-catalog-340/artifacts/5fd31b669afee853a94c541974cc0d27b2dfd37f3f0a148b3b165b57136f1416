@@ -1,0 +1,133 @@
+{
+  "source": "r4:civic-hall:mountain:small:01",
+  "version": "a7796a04bc584e3af30265011c36e12a4657570054e56ebf8978a43064917939",
+  "scope": "civ:surface-v1:1518278573:9:8",
+  "meetingRoom": "council-hall",
+  "camera": [
+    {
+      "name": "council-room",
+      "feet": [
+        5.5,
+        1,
+        13.5
+      ],
+      "target": [
+        5.5,
+        2.3,
+        7.5
+      ],
+      "rays": [
+        {
+          "at": [
+            7,
+            2,
+            9
+          ],
+          "distance": 4.575,
+          "material": "base:stone"
+        },
+        {
+          "at": [
+            6,
+            2,
+            4
+          ],
+          "distance": 8.625,
+          "material": "pack1:002"
+        },
+        {
+          "at": [
+            5,
+            2,
+            4
+          ],
+          "distance": 8.55,
+          "material": "pack1:002"
+        },
+        {
+          "at": [
+            4,
+            2,
+            6
+          ],
+          "distance": 6.6,
+          "material": "pack1:002"
+        },
+        {
+          "distance": 9
+        }
+      ]
+    },
+    {
+      "name": "council-window",
+      "feet": [
+        5.5,
+        1,
+        7.5
+      ],
+      "target": [
+        2.5,
+        2.3,
+        7.5
+      ],
+      "rays": [
+        {
+          "at": [
+            4,
+            2,
+            6
+          ],
+          "distance": 1.575,
+          "material": "pack1:002"
+        },
+        {
+          "at": [
+            2,
+            2,
+            7
+          ],
+          "distance": 2.55,
+          "material": "pack4:030"
+        },
+        {
+          "at": [
+            2,
+            2,
+            7
+          ],
+          "distance": 2.55,
+          "material": "pack4:030"
+        },
+        {
+          "at": [
+            2,
+            2,
+            7
+          ],
+          "distance": 2.55,
+          "material": "pack4:030"
+        },
+        {
+          "at": [
+            2,
+            2,
+            8
+          ],
+          "distance": 2.7,
+          "material": "pack1:002"
+        }
+      ]
+    }
+  ],
+  "stockFixture": {
+    "name": "Clear Glass Pane",
+    "id": 159,
+    "local": [
+      2,
+      2,
+      7
+    ]
+  },
+  "installedGuard": "stock headroom, live five rays with same authored obstacle targets, exact captured fixture + signed banks, sustained GPU draw and current manifest; use cold-only supplement not warm/gameplay replay if separate still needed",
+  "actualInstalled": false
+}
