@@ -26,6 +26,7 @@ const athenaeumLibraryId='r4:library:temperate:medium:01';
 const approvedAthenaeumLibraryRows=new WeakSet();
 const gardenCourtId='r4:healers-house:temperate:medium:01';
 const approvedGardenCourtRows=new WeakSet();
+const approvedVillageHealerRows=new WeakSet();
 const approvedResidenceRows=new WeakMap();
 const rootlanternId='r1:stable:enchanted-forest:medium:002';
 const verifiedStableRows=new WeakMap();
@@ -61,6 +62,11 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
   candidateReceiving, candidateOnly = false }) {
   for(const entry of entries)if(entry.canonicalId===athenaeumLibraryId&&!candidateOnly)
     assert.ok(approvedAthenaeumLibraryRows.has(entry),'Twin-Wing Athenaeum requires the typed exact two-site librarian owner writer');
+  if(!candidateOnly){
+    const {ordinaryVillageHealerSources}=await import('../../src/civilization/ordinary-village-healer.mjs');
+    for(const entry of entries)if(ordinaryVillageHealerSources.some(source=>source.canonicalId===entry.canonicalId))
+      assert.ok(approvedVillageHealerRows.has(entry),'Village healer requires the typed two-site treatment owner writer');
+  }
   for(const entry of entries)if(entry.canonicalId===gardenCourtId&&!candidateOnly)
     assert.ok(approvedGardenCourtRows.has(entry),'Garden-Court requires the typed two-site Temperate Town treatment owner writer');
   for(const entry of entries)if(entry.canonicalId===fourWindsMarketId&&!candidateOnly)
@@ -301,6 +307,7 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       const {verifyReviewedVillageHealer}=await import('./reviewed-village-healer-job.mjs');
       assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
       const jobPins=await verifyReviewedVillageHealer({entry,prefab,sites,readArtifact:review.readStaffedArtifact});
+      approvedVillageHealerRows.add(row);
       row.staffedJobEvidenceSha256=jobPins;
       row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
     }
