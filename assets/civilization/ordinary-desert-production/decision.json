@@ -2,33 +2,32 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 266,
+  "priorProductionVersions": 267,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r1:house:temperate:medium:001",
-      "sourceVersion": "378a1aa74ef229d82e18884e7018f28d153085dc8f6ee6ef1a957b8346faa238",
-      "role": "residence",
-      "biome": "temperate",
+      "canonicalId": "r2:theater:snow:small:01",
+      "sourceVersion": "d3ee9f1d063f0d960004cf1540cab8bef16cceee9c9aa6c9beca8e6fc30fffa2",
+      "role": "passive-public-access",
+      "placementContractSha256": "d2614b704d28904ec376950f67cb684d4b85d5fe129963db768cc75a98eff5b6",
+      "prefabDependenciesSha256": "c169e00bfea42bc3253cce70f5633c2e1e8dd93cada97e5b58bca28c2c74c0d1",
+      "biome": "snow",
       "classes": [
         "village"
       ],
-      "prefabDependenciesSha256": "3efe29cef8d8a483635e3a24f77c73fe8859f8257cc4b0afdbd3b39608ec49d6",
       "source": {
-        "path": "src/building-pool/builder-b-hearths/session14-houses.mjs",
-        "blob": "04ce307f7895b8d5b0ca22499fff814693bbbbdb"
+        "path": "src/building-pool/roadmap-2b/m1-specialty-courts.mjs",
+        "blob": "1ef444752a5fe1823964b9573e03f6b7a73bfbf8"
       },
-      "native": "sha256:f1b4372e83ceab536ca2dccd29d1a0c396963157e48bcaa484dcb83b3b22d619#r1:house:temperate:medium:001",
-      "originalVisual": "sha256:f1b4372e83ceab536ca2dccd29d1a0c396963157e48bcaa484dcb83b3b22d619#r1:house:temperate:medium:001",
-      "functional": "sha256:2436eb62118946b78e600664f2ef3b5e29b2af2359920519f876f2b82d079c3c#r1:house:temperate:medium:001",
-      "placementReceipt": "sha256:4ada6df7cafb9ddb9b4c9477e3d3ddf600e2712ce02a94b0b366247eb588a928#r1:house:temperate:medium:001",
-      "prefabQualificationReceiptSha256": "6eda8f0579acc2dbbb865d460e5a32db7b5959fdd80e3ba0c439d10c935e5e58",
+      "native": "sha256:bed4af2859fb3b7478c65937a0408c9a391dcb79d15a7f8de1641f191106be4e#r2:theater:snow:small:01",
+      "originalVisual": "sha256:bed4af2859fb3b7478c65937a0408c9a391dcb79d15a7f8de1641f191106be4e#r2:theater:snow:small:01",
+      "functional": "sha256:a326a8124d3db9b7eb00836adaf6fe1b8e3d90ceceb8b458b4c3cec73c08597e#r2:theater:snow:small:01",
+      "placementReceipt": "sha256:c9cfd804548b30d96fdc8419f2ff2411a7e3ceb63994db5dd5bad23d2a4f5d84#r2:theater:snow:small:01",
+      "prefabQualificationReceiptSha256": "add3b9d0793b4f96aa6af323ae1681605d7994761cb165f07535f6689281b9db",
       "siteQualificationReceiptsSha256": [
-        "4ada6df7cafb9ddb9b4c9477e3d3ddf600e2712ce02a94b0b366247eb588a928",
-        "0db9a0267b750b9f50a7a9a90ffe8366e4c5dbb48e5195f0166796f06399eab1"
-      ],
-      "residentCapacity": 2,
-      "placementContractSha256": "4b15464f7e69d977ec88655d2494faecdba6b226091c856ef6319b69ddce04cc"
+        "c9cfd804548b30d96fdc8419f2ff2411a7e3ceb63994db5dd5bad23d2a4f5d84",
+        "52d1be7a13c9bff7cc66bd04b8d5d35dc3ec63ee67baa6086aec2d11d61aa97b"
+      ]
     }
   ]
 }

@@ -23,10 +23,23 @@ async function exactTheaterBuild(){
 }
 
 
+// An original can name its one spectator target plainly. Only the exact sources listed here may, on the full route only.
+const plainAudiences=new Map([['r2:theater:snow:small:01','d3ee9f1d063f0d960004cf1540cab8bef16cceee9c9aa6c9beca8e6fc30fffa2']]);
+function plainTheaterAudience(blueprint){
+ const version=plainAudiences.get(blueprint.id);if(!version)return null;
+ assert.equal(hash(blueprint),version,'Changed authenticated theater source');
+ const [audience,...others]=readOriginalTradeRouteTargets(blueprint).filter(t=>t.name==='audience');
+ const rooms=blueprint.rooms.filter(r=>r.uses.includes('audience-area'));
+ assert(audience&&!others.length&&rooms.length===1,'Expected one source-authored spectator area');
+ const {x0,x1,z0,z1}=rooms[0].bounds;
+ assert(audience.x>=x0&&audience.x<=x1&&audience.z>=z0&&audience.z<=z1,'Audience target is outside its real authored room');
+ return audience;
+}
+
 export function theaterAudience(blueprint){
  assert(blueprint.category==='theater'&&blueprint.features.includes('audience-area'));
  const matches=readOriginalTradeRouteTargets(blueprint).filter(t=>/^(?:spectators|spectator seats|north-audience|audience-center)$/.test(t.name));
- if(!matches.length){const exact=flatTheaterAudience(blueprint);if(exact)return exact;}
+ if(!matches.length){const exact=flatTheaterAudience(blueprint)??plainTheaterAudience(blueprint);if(exact)return exact;}
  assert.equal(matches.length,1,'Expected one source-authored spectator area');
  return matches[0];
 }
