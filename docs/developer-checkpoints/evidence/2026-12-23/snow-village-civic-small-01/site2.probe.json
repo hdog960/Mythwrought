@@ -1,0 +1,114 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:1:3",
+    "classification": "village",
+    "biome": "snow",
+    "center": [
+      1077,
+      8,
+      2622
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 10,
+    "bearingSamples": 24,
+    "surfaceMaterials": [
+      272,
+      279
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 48,
+  "terrainCenter": [
+    1263,
+    2403
+  ],
+  "villageInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:civic-hall:snow:small:01",
+      "sourceVersion": "5d17ae1c4c6a9ec1c8f090c493245895797641ba243a404ba39f540cdaf738c2",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 4,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          1265,
+          8,
+          2405
+        ],
+        "turns": 0,
+        "foundations": 97,
+        "stageSha256": "3ac00a0340bf0b326b3fa1cc1711fa8383c99c2fc896351ecbddf1dd4e211308",
+        "mountedEntrances": [
+          {
+            "at": [
+              1273,
+              9,
+              2405
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "meeting",
+              "entranceToRoom": 10,
+              "steps": 0,
+              "forward": 131,
+              "reverse": 131
+            },
+            {
+              "kind": "administration",
+              "entranceToRoom": 10,
+              "steps": 0,
+              "forward": 140,
+              "reverse": 140
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                1267,
+                10,
+                2413
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                1279,
+                10,
+                2413
+              ],
+              "id": 159
+            }
+          ]
+        },
+        "pavedStageSha256": "c4b39681a2f042c02e87623238acbc83e4f412087474b5cebebac5d30880925c"
+      }
+    }
+  ],
+  "worldMilliseconds": 7639,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 12653
+}
