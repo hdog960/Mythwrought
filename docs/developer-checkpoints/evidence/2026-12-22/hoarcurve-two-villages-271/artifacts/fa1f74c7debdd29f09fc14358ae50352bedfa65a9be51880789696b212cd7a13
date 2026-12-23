@@ -1,0 +1,86 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1775983142,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1775983142:5:-6",
+    "classification": "village",
+    "biome": "snow",
+    "center": [
+      4154,
+      5,
+      -4144
+    ],
+    "radius": 16,
+    "minY": 3,
+    "maxY": 8,
+    "bearingSamples": 19,
+    "surfaceMaterials": [
+      272,
+      279
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 64,
+  "terrainCenter": [
+    4298,
+    -4115
+  ],
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r1:stable:snow:small:002",
+      "sourceVersion": "6e3ad71bfdbce5e24871a64866328bdfac0b7deb1f734e1a6b3d14e2baed645f",
+      "role": "auxiliary",
+      "state": "native-placement",
+      "centers": 1,
+      "attempts": 289,
+      "indexedRefusals": 164,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 2,
+        "plot-surface": 164,
+        "surface-rise": 8,
+        "clearance": 4,
+        "plot-reserved": 106,
+        "foundation-depth": 5
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          4321,
+          9,
+          -4138
+        ],
+        "turns": 0,
+        "foundations": 2227,
+        "stageSha256": "bbe7b73d2d533c0fbc60ac93a86e4a7db42fe7232e3ad7c1199af0ff41a44b9c",
+        "mountedEntrances": [
+          {
+            "at": [
+              4340,
+              10,
+              -4136
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "shelter": "cow",
+          "exactColdShelter": true
+        },
+        "pavedStageSha256": "5de99ae82b438c4bef5f83a2ccb6567f433d783b51f1a71844b3a4a7c788c3b8"
+      }
+    }
+  ],
+  "worldMilliseconds": 6615,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 12859
+}

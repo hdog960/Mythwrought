@@ -1,0 +1,300 @@
+{
+  "schema": "mythwrought.installed-regional-stable-controlled-receipt.v1",
+  "animalOrigin": "stock-controlled-acceptance-fixture-not-natural",
+  "scope": {
+    "site": "civ:surface-v1:1775983142:5:-6",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:stable:snow:small:002",
+    "sourceVersion": "6e3ad71bfdbce5e24871a64866328bdfac0b7deb1f734e1a6b3d14e2baed645f",
+    "origin": [
+      4321,
+      9,
+      -4138
+    ],
+    "turns": 0
+  },
+  "pairSha256": "c4ee12706856935060bf241c5d7a5ee4d8140f2fe6acf35115e6812643f4fa5c",
+  "animalPlanSha256": "2a0d817af0bcfa6039be156fd6a3e6995d0414a3cad252c6af9ca867f5215947",
+  "manifestSha256": "d102129bff17422c5f22659ebacc14185fcda27eb52b5af8ba0245964ad9cd26",
+  "release": "20261222-alpha-rootlantern-catalog-dev-a",
+  "expected": [
+    "bbe7b73d2d533c0fbc60ac93a86e4a7db42fe7232e3ad7c1199af0ff41a44b9c",
+    "5de99ae82b438c4bef5f83a2ccb6567f433d783b51f1a71844b3a4a7c788c3b8"
+  ],
+  "browserDependency": {
+    "version": "1.58.2",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "718c91812946dcfbb4b724cfa0084ee3be205c571df09094f218bc4571f43c2b",
+    "executableSha256": "7f26a37051ac798bbe82b870f1eb7743634ae79902c635f30235c96451b203d4"
+  },
+  "errors": [],
+  "elapsed": {
+    "installed": 21076,
+    "sheltered": 30877,
+    "saved": 33092,
+    "cold": 48068
+  },
+  "installed": true,
+  "browserCustody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:51931",
+    "profileAbsentMs": 1797995654156,
+    "launcherSha256": "d1e980b6c0e589772e8a7b0165226077ba49e2d8119e76dfbb2167b1aecbece7",
+    "helperSha256": "8410b48e6751d304b5cec87fc6481ccc46f5602ff5b8fb29f0afcc1ec66cb628",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1797995654816,
+        "requests": [
+          {
+            "requestId": "1057FAE7336684F8440038D794003B85",
+            "method": "GET",
+            "url": "http://127.0.0.1:51931/preboot",
+            "ms": 1797995654825
+          },
+          {
+            "requestId": "88C8E6DBBDCB0D00A0F3F4C92588A274",
+            "method": "GET",
+            "url": "http://127.0.0.1:51931/?alpha-preview",
+            "ms": 1797995665731
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "1057FAE7336684F8440038D794003B85",
+            "url": "http://127.0.0.1:51931/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1797995654839
+          },
+          {
+            "requestId": "88C8E6DBBDCB0D00A0F3F4C92588A274",
+            "url": "http://127.0.0.1:51931/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1797995665734
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:51931/preboot",
+            "ms": 1797995654842
+          },
+          {
+            "url": "http://127.0.0.1:51931/?alpha-preview",
+            "ms": 1797995665736
+          }
+        ],
+        "closedMs": 1797995686427,
+        "sessions": [
+          {
+            "name": "Session_13442469257071120",
+            "bytes": 16077,
+            "sha256": "b75e70957b2eb2652cc717e2c9ab990b8a837745776edf211da6b9b11a9cc8a5",
+            "createdMs": 1797995657071.3032,
+            "modifiedMs": 1797995685565.005,
+            "visits": [
+              "http://127.0.0.1:51931/preboot",
+              "http://127.0.0.1:51931/?alpha-preview"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "cold",
+        "startedMs": 1797995687083,
+        "requests": [
+          {
+            "requestId": "3453C2DA7BDA285046E5830AB0C06FAC",
+            "method": "GET",
+            "url": "http://127.0.0.1:51931/?alpha-preview",
+            "ms": 1797995687091
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "3453C2DA7BDA285046E5830AB0C06FAC",
+            "url": "http://127.0.0.1:51931/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1797995687111
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:51931/?alpha-preview",
+            "ms": 1797995687114
+          }
+        ],
+        "closedMs": 1797995701407,
+        "sessions": [
+          {
+            "name": "Session_13442469257071120",
+            "bytes": 16077,
+            "sha256": "b75e70957b2eb2652cc717e2c9ab990b8a837745776edf211da6b9b11a9cc8a5",
+            "createdMs": 1797995657071.3032,
+            "modifiedMs": 1797995685565.005,
+            "visits": [
+              "http://127.0.0.1:51931/preboot",
+              "http://127.0.0.1:51931/?alpha-preview"
+            ]
+          },
+          {
+            "name": "Session_13442469289382238",
+            "bytes": 9623,
+            "sha256": "69c642c000c950d7f13ca4e963620228a36ebabbdb003d84442cfa5daefa3f1d",
+            "createdMs": 1797995689382.179,
+            "modifiedMs": 1797995696503.9475,
+            "visits": [
+              "http://127.0.0.1:51931/?alpha-preview"
+            ]
+          }
+        ],
+        "historySha256": "7a70d3777187ff021d84dc1ddfda8db07483e781ed8ee7b1cb6e1d4448296484"
+      }
+    ]
+  },
+  "installedPair": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "bbe7b73d2d533c0fbc60ac93a86e4a7db42fe7232e3ad7c1199af0ff41a44b9c",
+      "5de99ae82b438c4bef5f83a2ccb6567f433d783b51f1a71844b3a4a7c788c3b8"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "7a23c762bbfcb3af8a6eab6de38430d6da26287f5706ba2af0a5cc9eba7860a5",
+      "profile": "9c2a7bc482cf8c54fc095616581596243484ded8db1b325a5d3de72d84e72472",
+      "pack2": "480940ac41ea5b8ac2f183c548c81105c0e0e48d27f5c85bbeac7a43d297f120",
+      "manual14": "47107a5c20e76270ed8b7dda60ceee10b42156465f0cd7a6b6da5989a4c81537",
+      "pack5": "3bf97010b0e9554be03c777ca326eb61175fde45816ff109257691b5d5f74b18",
+      "pack3": "13ff473dfc66b03fce22327b2a1578e8bdaaf17bd2da531fb86faac15ff84010"
+    }
+  },
+  "animal": {
+    "id": "mob-tddhd2-1",
+    "position": [
+      4325.5,
+      10,
+      -4127.5
+    ]
+  },
+  "animalInPen": {
+    "position": [
+      4325.5,
+      10,
+      -4127.5
+    ],
+    "insideAuthoredPen": true
+  },
+  "warmStatus": "40 authored species · 1 present · 1 active · 0 companions · health 100/100 · Cow sheltered at Hoarcurve Fold-Back Mule Yard",
+  "warmRoster": {
+    "engine": {
+      "seed": 1775983142,
+      "next": 1,
+      "maxEntities": 32,
+      "maxActive": 8,
+      "entities": [
+        {
+          "id": "mob-tddhd2-1",
+          "species": "cow",
+          "origin": [
+            4325.5,
+            10,
+            -4127.5
+          ],
+          "position": [
+            4325.5,
+            10,
+            -4127.5
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "state": "idle",
+          "health": 31,
+          "homeChunk": null,
+          "important": false,
+          "juvenile": false,
+          "randomState": 4159447967
+        }
+      ]
+    },
+    "companions": {
+      "capacity": 2,
+      "slots": []
+    },
+    "tamed": [
+      [
+        "mob-tddhd2-1",
+        "player"
+      ]
+    ],
+    "stayingTames": [
+      "mob-tddhd2-1"
+    ]
+  },
+  "settingsSave": "World edits verified and saved",
+  "saved": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "bbe7b73d2d533c0fbc60ac93a86e4a7db42fe7232e3ad7c1199af0ff41a44b9c",
+      "5de99ae82b438c4bef5f83a2ccb6567f433d783b51f1a71844b3a4a7c788c3b8"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "7a23c762bbfcb3af8a6eab6de38430d6da26287f5706ba2af0a5cc9eba7860a5",
+      "profile": "9c2a7bc482cf8c54fc095616581596243484ded8db1b325a5d3de72d84e72472",
+      "pack2": "480940ac41ea5b8ac2f183c548c81105c0e0e48d27f5c85bbeac7a43d297f120",
+      "manual14": "47107a5c20e76270ed8b7dda60ceee10b42156465f0cd7a6b6da5989a4c81537",
+      "pack5": "3bf97010b0e9554be03c777ca326eb61175fde45816ff109257691b5d5f74b18",
+      "pack3": "13ff473dfc66b03fce22327b2a1578e8bdaaf17bd2da531fb86faac15ff84010"
+    }
+  },
+  "originClosed": "ECONNREFUSED",
+  "cold": {
+    "verified": true,
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "pair": [
+      "bbe7b73d2d533c0fbc60ac93a86e4a7db42fe7232e3ad7c1199af0ff41a44b9c",
+      "5de99ae82b438c4bef5f83a2ccb6567f433d783b51f1a71844b3a4a7c788c3b8"
+    ],
+    "faults": [],
+    "banks": {
+      "base": "7a23c762bbfcb3af8a6eab6de38430d6da26287f5706ba2af0a5cc9eba7860a5",
+      "profile": "9c2a7bc482cf8c54fc095616581596243484ded8db1b325a5d3de72d84e72472",
+      "pack2": "480940ac41ea5b8ac2f183c548c81105c0e0e48d27f5c85bbeac7a43d297f120",
+      "manual14": "47107a5c20e76270ed8b7dda60ceee10b42156465f0cd7a6b6da5989a4c81537",
+      "pack5": "3bf97010b0e9554be03c777ca326eb61175fde45816ff109257691b5d5f74b18",
+      "pack3": "13ff473dfc66b03fce22327b2a1578e8bdaaf17bd2da531fb86faac15ff84010"
+    }
+  },
+  "coldAnimal": {
+    "position": [
+      4325.5,
+      10,
+      -4127.5
+    ],
+    "insideAuthoredPen": true
+  },
+  "coldStatus": "40 authored species · 1 present · 1 active · 0 companions · health 100/100 · Cow sheltered at Hoarcurve Fold-Back Mule Yard"
+}

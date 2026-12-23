@@ -29,6 +29,8 @@ const approvedGardenCourtRows=new WeakSet();
 const approvedResidenceRows=new WeakMap();
 const rootlanternId='r1:stable:enchanted-forest:medium:002';
 const verifiedStableRows=new WeakMap();
+const hoarcurveId='r1:stable:snow:small:002';
+const approvedHoarcurveRows=new WeakSet();
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
 export function originalServiceReceiptReferences(entry, decisionSha256) {
@@ -88,6 +90,7 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
   for(const entry of entries)if(entry.canonicalId===temperateGatehouseId&&!candidateOnly)
     assert.ok(approvedTemperateGatehouseRows.has(entry),'Original Gatehouse requires the typed two-site guard and gate owner writer');
   for(const entry of entries)if(entry.canonicalId===rootlanternId&&!candidateOnly)assert(verifiedStableRows.has(entry),'Rootlantern requires exact typed two-site animal evidence');
+  for(const entry of entries)if(entry.canonicalId===hoarcurveId&&!candidateOnly)assert(approvedHoarcurveRows.has(entry),'Hoarcurve requires exact typed two-site animal evidence');
   const before = packet.admissions.length;
   const pending = candidateOnly || Boolean(candidateReceiving);
   if (pending) assert.ok(entries.every(entry => entry.originalVisual), 'A receiving candidate requires its own visual receipt');
@@ -315,6 +318,12 @@ export async function writeQualifiedOriginalServiceProduction({ expectedApproval
       approvedFourWindsMarketRows.add(row);
       row.staffedJobEvidenceSha256=jobPins;
       row.functional='sha256:'+jobPins[0]+'#'+entry.canonicalId;
+    }
+    if(entry.canonicalId===hoarcurveId){
+      const {verifyReviewedHoarcurve}=await import('./reviewed-hoarcurve-stable.mjs');
+      assert(!result.alphaSingleSitePolicySha256&&result.siteReceiptSha256.length===2);
+      row.stableEvidenceSha256=await verifyReviewedHoarcurve({entry,prefab,sites,readArtifact:review.readStableArtifact});
+      approvedHoarcurveRows.add(row);
     }
     if(entry.canonicalId===rootlanternId){
       const {verifyReviewedRootlantern}=await import('./reviewed-rootlantern-stable.mjs');

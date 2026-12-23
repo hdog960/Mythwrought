@@ -2,41 +2,40 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 269,
+  "priorProductionVersions": 270,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r1:stable:enchanted-forest:medium:002",
-      "sourceVersion": "3021817f15ab060400324d67f5fc1641e67eaa91bf79344ffb08314d323a4d37",
+      "canonicalId": "r1:stable:snow:small:002",
+      "sourceVersion": "6e3ad71bfdbce5e24871a64866328bdfac0b7deb1f734e1a6b3d14e2baed645f",
       "role": "owned animal shelter",
-      "placementContractSha256": "a29c12bad982df23cb1c76450095b6f6cf477a742d4b09df6279ed1f5a8fa5ed",
+      "placementContractSha256": "1f7cd4610aa199fbe2ef75d64146c05d20ba11a9190f530aa0d7f72f785af886",
       "prefabDependenciesSha256": "9aff35fe19a86c2169c38ebb2dd83fc08293c3582bdeda5fb48a61b4c2acfecf",
       "source": {
-        "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
-        "blob": "7fc6a9ff83b8668b605911596e18d6d0e973b7c8"
+        "path": "src/building-pool/roadmap-1b/m2s-regional-stables.mjs",
+        "blob": "47c8f4d22a6fff29001c326e7af56937dfb2dbbf"
       },
-      "biome": "enchanted-forest",
+      "biome": "snow",
       "classes": [
         "village"
       ],
-      "native": "sha256:273cf270c8010203fe8bcb47e4517ea4416894eef7f49ee3027212885f95291f#r1:stable:enchanted-forest:medium:002",
-      "originalVisual": "sha256:273cf270c8010203fe8bcb47e4517ea4416894eef7f49ee3027212885f95291f#r1:stable:enchanted-forest:medium:002",
-      "functional": "sha256:247845a7e3d53b08987dd0c71c2c5d6bfeaab2b3397fbbaaf4ff5145b0ed8394#r1:stable:enchanted-forest:medium:002",
-      "placementReceipt": "sha256:025af19b3b21961d1d15bddf85b50cd31fa7b39f704d3865f4df3a27729da9d8#r1:stable:enchanted-forest:medium:002",
-      "prefabQualificationReceiptSha256": "3e1cdcb1f846df720264bc6854b7e0938d99f898d0b6f4e61c8bc860bf77bf81",
+      "native": "sha256:2e75bde6642a7c3300c468caf0b6636c8acaff349c2ee71de0ed6fa9d60d0c25#r1:stable:snow:small:002",
+      "originalVisual": "sha256:2e75bde6642a7c3300c468caf0b6636c8acaff349c2ee71de0ed6fa9d60d0c25#r1:stable:snow:small:002",
+      "functional": "sha256:17c180d2677dd5941dcb3f258e51a382335b8dd1244bb5f19b5ff5e3750dec0e#r1:stable:snow:small:002",
+      "placementReceipt": "sha256:75855b6972fb76f3ca90af8e5e76e412cd78e2da60ac253d2f9176172375ec55#r1:stable:snow:small:002",
+      "prefabQualificationReceiptSha256": "10dd1a951692e2b9b2c51b3229b6a750f4053edde5586e5caf421315c5149d07",
       "siteQualificationReceiptsSha256": [
-        "025af19b3b21961d1d15bddf85b50cd31fa7b39f704d3865f4df3a27729da9d8",
-        "aaa4a4e970b359c341ec9cd94ae293218696c7f9f00dd91973d26ab99be65944"
+        "75855b6972fb76f3ca90af8e5e76e412cd78e2da60ac253d2f9176172375ec55",
+        "da4052fa5d6d55084effccf5c44439d7eb8ae056e3e9b43b4bb97f02fb2ba98e"
       ],
       "stableEvidenceSha256": [
-        "747ae74fa5267ffa9d4c566b34334d80cb9f069bd812ab66ba66797ba1bcfae4",
-        "247845a7e3d53b08987dd0c71c2c5d6bfeaab2b3397fbbaaf4ff5145b0ed8394",
-        "686015bec3c1e297043b1d0389b59d8ed608420aa7a4905f64124d9de0fd9366",
-        "b0d14821c7c709c57a035c23c44caa0c614873c1f644b9733b52a1bb7a16ef67",
-        "07ad2abee854334875e25940ebde83063c1ae2a63a1e5b31e3ceee0c708ad788",
-        "f3f214797579933a95fdd5b053281f7cd38e38eb238a8a05c6bb0365da33100b",
-        "b5e4ef645b07870340c21c103c58418fffad481d82081205c01226b9c00a1fc6",
-        "2cf95be914bf7e1d8b090de2499b1e9ae543e1b4622e22c6e1c4cab13f0bcd91"
+        "0a3c29fc8bc5e60e4902da9dd092094ed731958f7a14dcc7de14c47a87366184",
+        "d2392a55635fdee5e7dc396b80309231d883463282e6f489bf0486f45108f2f9",
+        "e88f9a92b0df46e2063beee521e65f4d8c45e9b1c29e9fe8bfc21a676758d3e6",
+        "17c180d2677dd5941dcb3f258e51a382335b8dd1244bb5f19b5ff5e3750dec0e",
+        "c4ee12706856935060bf241c5d7a5ee4d8140f2fe6acf35115e6812643f4fa5c",
+        "fa1f74c7debdd29f09fc14358ae50352bedfa65a9be51880789696b212cd7a13",
+        "4a0da23f9f9f88361c02d51c146d40aff746a82601c971a814679774eec82b70"
       ]
     }
   ]
