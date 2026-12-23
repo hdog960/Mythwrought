@@ -2,33 +2,40 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 282,
+  "priorProductionVersions": 283,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r1:house:mountain:medium:001",
-      "sourceVersion": "fbadce45ceeb3911da542cb54935d1b90f332ad48b5ed0afc0536ebc902a8e10",
-      "role": "residence",
-      "biome": "mountain",
+      "canonicalId": "r4:healers-house:temperate:small:01",
+      "sourceVersion": "6772f4f2c0dfe51362bff7f3b805534cdc89488e838d57b411ebbfb780b471db",
+      "role": "healer",
+      "placementContractSha256": "1356f5be7a06345897376434cabfa0685b9d032a345bb7f34712aca61d3440d2",
       "classes": [
         "village"
       ],
-      "prefabDependenciesSha256": "714124d40e90d7830c803c3e46a157583942e1ea29b13198c533657dfb707b6b",
+      "biome": "temperate",
       "source": {
-        "path": "src/building-pool/builder-b-hearths/session14-houses.mjs",
-        "blob": "04ce307f7895b8d5b0ca22499fff814693bbbbdb"
+        "path": "src/building-pool/roadmap-4b/m1-exemplars.mjs",
+        "blob": "d6b64c19f2a76099fbeb80954e644d57d09d076b"
       },
-      "native": "sha256:ed6b3f57ac424faaa891b24bc29cecb5d6597b909227b78560cdef0c0c5604d0#r1:house:mountain:medium:001",
-      "originalVisual": "sha256:ed6b3f57ac424faaa891b24bc29cecb5d6597b909227b78560cdef0c0c5604d0#r1:house:mountain:medium:001",
-      "functional": "sha256:8d566c20d8ca7401a3836772dab087498e9240b89bb526d295d205f6619f9902#r1:house:mountain:medium:001",
-      "placementReceipt": "sha256:2fd0b0d751081625d4224352d6c15d7145d2dee6809ef42856a7e27c253a7ca4#r1:house:mountain:medium:001",
-      "prefabQualificationReceiptSha256": "99db8e9da49e600dbdb14626fdf341145bb204ea53cebe464e727562cbe9489a",
+      "prefabDependenciesSha256": "d07aa3b9a84261ab3793f4e22ec190d5e8b9989002f42324a996d07bd6ace85a",
+      "native": "sha256:a3c9bfd073fecaf0a3f02348eedb5bd52e8bc782ea9fbb74bd290db119cac5a6#r4:healers-house:temperate:small:01",
+      "originalVisual": "sha256:a3c9bfd073fecaf0a3f02348eedb5bd52e8bc782ea9fbb74bd290db119cac5a6#r4:healers-house:temperate:small:01",
+      "functional": "sha256:99d2d07202a1f9644fa74631c616892c978f93b6408ae9bd2283cd99718af15a#r4:healers-house:temperate:small:01",
+      "placementReceipt": "sha256:5a9269bfe84952b7376078760891007228a61718325493b1da536b448869a259#r4:healers-house:temperate:small:01",
+      "prefabQualificationReceiptSha256": "ba5c4dbd379bb1ede064cb1c3046cec6d114456105281de440278ab515d00621",
       "siteQualificationReceiptsSha256": [
-        "2fd0b0d751081625d4224352d6c15d7145d2dee6809ef42856a7e27c253a7ca4",
-        "77525ff7878ec8c89e52fb82309f972a2fe80cfab55e352db56cedb813bf4a56"
+        "5a9269bfe84952b7376078760891007228a61718325493b1da536b448869a259",
+        "f7bd0f8005534b9bd40a9f63eca3e750b66a4acd04f538175f5ccd6b8f4063dc"
       ],
-      "residentCapacity": 2,
-      "placementContractSha256": "af4d0589d5496868c7ac91a1c08e52e256a1f1a9b73eb7f8661b7255e6f2da23"
+      "staffedJobEvidenceSha256": [
+        "99d2d07202a1f9644fa74631c616892c978f93b6408ae9bd2283cd99718af15a",
+        "be1ed26461e97e655f2c18cd2ab8ebe288f3a1109eadece8b5694ae8c346c395",
+        "d3d9a5bb46888527df5e6712bccbf12881f09d0e7f9b3c28e21e03ac9b2ab817",
+        "2770188ee9b1fd1b467097e6c8ab89a4d1508f1a74475a71a3a269d42bcbdd4f",
+        "0f46875c016e60ffe3b63d9c5171a8e28f1cd94eaf414a3636af3fbbca858682",
+        "5aedc7445d069faecf7c4c1ae12cd1bdcaec55d78c381958450b1f52baa8c6db"
+      ]
     }
   ]
 }
