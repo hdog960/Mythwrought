@@ -1,0 +1,176 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1417612859,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1417612859:-2:0",
+    "classification": "village",
+    "biome": "mountain",
+    "center": [
+      -1272,
+      8,
+      504
+    ],
+    "radius": 16,
+    "minY": 6,
+    "maxY": 8,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      1,
+      3,
+      401
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 96,
+  "villageInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:healers-house:mountain:medium:01",
+      "sourceVersion": "6bc6bc6a8ba5f5b14e9cdd8db034db6b19a1f751fe54e47db28a4d0928601eb1",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 5,
+      "indexedRefusals": 1,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "unconnected-plot": 3,
+        "plot-surface": 1
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          -1300,
+          9,
+          483
+        ],
+        "turns": 0,
+        "foundations": 392,
+        "stageSha256": "27f62c442350a92dbca15592139549c942c77b7e5310c890ced3e91991032ea1",
+        "mountedEntrances": [
+          {
+            "at": [
+              -1286,
+              11,
+              484
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "treatment",
+              "entranceToRoom": 14,
+              "forward": 14,
+              "reverse": 14
+            },
+            {
+              "kind": "recovery",
+              "entranceToRoom": 14,
+              "forward": 14,
+              "reverse": 14
+            },
+            {
+              "kind": "waiting",
+              "entranceToRoom": 5,
+              "forward": 5,
+              "reverse": 5
+            },
+            {
+              "kind": "supplies-alcove",
+              "entranceToRoom": 31,
+              "forward": 31,
+              "reverse": 31
+            },
+            {
+              "kind": "viewing-recuperation-wing",
+              "entranceToRoom": 25,
+              "forward": 25,
+              "reverse": 25
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                -1297,
+                12,
+                484
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1295,
+                12,
+                484
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1278,
+                12,
+                484
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1276,
+                12,
+                484
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1299,
+                12,
+                489
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1274,
+                12,
+                489
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                -1287,
+                11,
+                485
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                -1285,
+                11,
+                485
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "pavedStageSha256": "957dff2ec1a99f2123a22e376a44a8a1ff4e242991e3013ded2b77486a57ed16"
+      }
+    }
+  ],
+  "worldMilliseconds": 8784,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 23790
+}

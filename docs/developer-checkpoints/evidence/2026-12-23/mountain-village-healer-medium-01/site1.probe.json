@@ -1,0 +1,180 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 167826651,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:167826651:0:-1",
+    "classification": "village",
+    "biome": "mountain",
+    "center": [
+      384,
+      17,
+      -264
+    ],
+    "radius": 16,
+    "minY": 11,
+    "maxY": 17,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      401,
+      402,
+      502,
+      504,
+      505,
+      506
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 96,
+  "villageInstitutionProbe": true,
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:healers-house:mountain:medium:01",
+      "sourceVersion": "6bc6bc6a8ba5f5b14e9cdd8db034db6b19a1f751fe54e47db28a4d0928601eb1",
+      "role": "optional-institution",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 38,
+      "indexedRefusals": 34,
+      "screenedPoseRefusals": 0,
+      "refusals": {
+        "surface-rise": 6,
+        "foundation-depth": 28,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          368,
+          18,
+          -278
+        ],
+        "turns": 0,
+        "foundations": 503,
+        "stageSha256": "4d16fcf43dd9240fd91dcd8707bd2377cdef6ee52a0ba4ae95b5764cd40a3285",
+        "mountedEntrances": [
+          {
+            "at": [
+              382,
+              20,
+              -277
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "treatment",
+              "entranceToRoom": 14,
+              "forward": 14,
+              "reverse": 14
+            },
+            {
+              "kind": "recovery",
+              "entranceToRoom": 14,
+              "forward": 14,
+              "reverse": 14
+            },
+            {
+              "kind": "waiting",
+              "entranceToRoom": 5,
+              "forward": 5,
+              "reverse": 5
+            },
+            {
+              "kind": "supplies-alcove",
+              "entranceToRoom": 31,
+              "forward": 31,
+              "reverse": 31
+            },
+            {
+              "kind": "viewing-recuperation-wing",
+              "entranceToRoom": 25,
+              "forward": 25,
+              "reverse": 25
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                371,
+                21,
+                -277
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                373,
+                21,
+                -277
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                390,
+                21,
+                -277
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                392,
+                21,
+                -277
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                369,
+                21,
+                -272
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                394,
+                21,
+                -272
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                381,
+                20,
+                -276
+              ],
+              "id": 171
+            },
+            {
+              "at": [
+                383,
+                20,
+                -276
+              ],
+              "id": 172
+            }
+          ]
+        },
+        "pavedStageSha256": "1d109856479844ecb319385efda5a72a3ea66f6f539763641f1688e7d2914918"
+      }
+    }
+  ],
+  "worldMilliseconds": 13079,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 24923
+}
