@@ -2,40 +2,44 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 299,
+  "priorProductionVersions": 300,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r4:healers-house:temperate:medium:02",
-      "sourceVersion": "f3d7cdcdfd1c84d9f7317b330b4bacc4f0153352ddc1491cf44718f7581a3ead",
-      "role": "healer",
-      "placementContractSha256": "d8344b0d4f2fd6c11f249212bea9eb7a0bd5dfafe0461f8b61ab26cf6c0d6d7c",
+      "canonicalId": "r1:greenhouse:snow:medium:002",
+      "sourceVersion": "1ab851027ee3237d854c775ba021c608aabdada12a6bd7e1c71bba48fe83abff",
+      "role": "passive-public-access",
+      "biome": "snow",
       "classes": [
-        "village"
+        "town"
       ],
-      "biome": "temperate",
+      "prefabDependenciesSha256": "007eb6675b1512f950ce83878b828fd4dc169e4d39300de9a652f137cf7946e2",
       "source": {
-        "path": "src/building-pool/roadmap-4b/m2-variant02.mjs",
-        "blob": "d9edd7205fc439eeb96260d8b9f85b1574b9b36e"
+        "path": "src/building-pool/builder-2/session06-services.mjs",
+        "blob": "011bae7ed4b4bae1a8a62bb5e0e83edad874d60c"
       },
-      "prefabDependenciesSha256": "428a75b31c32f877702e38434656b6eb7e2f66576a748fa684adc6db4dd02ee8",
-      "native": "sha256:062580d630c62007ce33320cf36c784cd297aa4c844aee51f9d4e1129174799b#r4:healers-house:temperate:medium:02",
-      "originalVisual": "sha256:062580d630c62007ce33320cf36c784cd297aa4c844aee51f9d4e1129174799b#r4:healers-house:temperate:medium:02",
-      "functional": "sha256:9847576d9b6e3e06063f419de482ec4c56f2c1915fc332efd19a221dce2989e2#r4:healers-house:temperate:medium:02",
-      "placementReceipt": "sha256:1feed0815c05e0255dc309c7fa40e0768f1433aed366b2674f34bef42945877e#r4:healers-house:temperate:medium:02",
-      "prefabQualificationReceiptSha256": "768cafa867a5df7035cacc3963d7358cb557afcf1c04dc15250e511a64f068e6",
+      "native": "sha256:1e3c8e7ef817b8a83e3868ce1d42f9dfd43c89d6dc1b6ef19d39efd4d1beb32e#r1:greenhouse:snow:medium:002",
+      "originalVisual": "sha256:1e3c8e7ef817b8a83e3868ce1d42f9dfd43c89d6dc1b6ef19d39efd4d1beb32e#r1:greenhouse:snow:medium:002",
+      "functional": "sha256:4b6ff90da6aed4cf3d8352e90a5a517decdbd0baa8ca55ecc6f88b9d9f028022#r1:greenhouse:snow:medium:002",
+      "placementReceipt": "sha256:90b0ebd0d5cd17effeed73fc2b654a4973bd84b767ca99a60bd359f1adfe211a#r1:greenhouse:snow:medium:002",
+      "prefabQualificationReceiptSha256": "a0842bcf25fd3a2621517532f7bc9354fac2bce6babf4c2279c2aebaa3023f53",
       "siteQualificationReceiptsSha256": [
-        "1feed0815c05e0255dc309c7fa40e0768f1433aed366b2674f34bef42945877e",
-        "a4b9d3f6d85a9a53b87a5c75852937311429564ab242ed29da13bf620aeb87d2"
+        "90b0ebd0d5cd17effeed73fc2b654a4973bd84b767ca99a60bd359f1adfe211a",
+        "04b8252a4c1bd16f6a08c9e555fc4b1920d009f9d3c2940fbf1855be41bfcf21"
       ],
-      "staffedJobEvidenceSha256": [
-        "9847576d9b6e3e06063f419de482ec4c56f2c1915fc332efd19a221dce2989e2",
-        "bce8ade03bae6e6ce0d7c74c4ec3b6ea65303dc8dacc115719758dff518b3635",
-        "3e725dc98168e2c56e66d24d5fea1cb989b53602037c1007cb07254628dbeae0",
-        "f80ecd44c0bc2848cdfe08b78dd86d1b199057d2a3865563549568fd07d79d61",
-        "4cb55516fd02aae9288972d26c55081405308f5819136ec0baba24d0e46d67e0",
-        "bd3d066450e42ef676a39b9161d1f4973f1784812cdc013d149d62df760228b4"
-      ]
+      "placementContractSha256": "ac25a3a274605cf13fed40e2f8f079a4cb3425a3b05766c084f46502d7f78ba3",
+      "productionReceivingParity": {
+        "canonicalId": "r1:greenhouse:snow:medium:002",
+        "sourceVersion": "1ab851027ee3237d854c775ba021c608aabdada12a6bd7e1c71bba48fe83abff",
+        "classes": [
+          "town"
+        ],
+        "turns": [
+          0
+        ],
+        "doorSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "overlaySha256": "f73089661dc8e22e422fae9d70d6684352ef3e9ffdaf54d8572cfd0f6faef1e5"
+      }
     }
   ]
 }
