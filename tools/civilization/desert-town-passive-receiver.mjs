@@ -1,4 +1,4 @@
-// Receives one exact passive original into an ordinary Desert Town as a detached first building with its own road.
+// Receives one exact passive original into an ordinary Town of its own biome as a detached first building with its own road.
 // Passive means public floor only: no worker, job, stock or working fixture. Briarhall keeps its own Forest receiver.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -14,19 +14,24 @@ import {proceduralSettlementSites,settlementBiomeAt,settlementClassAtRegion,sett
 
 const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-const generator='mythwrought-world-ascension-v120',classification='town',biome='desert',role='passive-public-access';
+const generator='mythwrought-world-ascension-v120',classification='town',role='passive-public-access';
 const handles=new WeakMap();
 
 /** Closed list. One row is one reviewed original, bound to its exact source and contract. `inert` names the functions
- * that the original's own source must declare switched off. Another building needs its own row and its own review. */
+ * that the original's own source must declare switched off. Another building needs its own row and its own review.
+ * `generated` marks a biome whose Towns ordinary production already builds, so production must accept the site as well. */
 export const desertTownPassiveOriginals=Object.freeze([
-  Object.freeze({canonicalId:'r1:greenhouse:desert:large:001',category:'greenhouse',size:'large',turns:0,
+  Object.freeze({canonicalId:'r1:greenhouse:desert:large:001',category:'greenhouse',size:'large',turns:0,biome:'desert',generated:true,
     sourceVersion:'5211a182e38544f070b609601486e919034156edbb57771d4ab145fdbce0a27e',
     placementContractSha256:'c551ef04ac3a75df672faddeb254a6d88d66f272c3b41c49e4d0d1da03359ff3',
     inert:Object.freeze(['irrigation','plantGrowth','cisternFunctional'])}),
+  Object.freeze({canonicalId:'r1:greenhouse:temperate:large:001',category:'greenhouse',size:'large',turns:0,biome:'temperate',generated:false,
+    sourceVersion:'b2b77d45d6434021ae5dd9e4cdd9c2dd9ef0fa6042c44257e2aa731c566064cc',
+    placementContractSha256:'1e2d81e31995bc73c4c3b296a21336b9fcf622b0817168d4fbeb1150c200931e',
+    inert:Object.freeze(['growSimulation','waterMechanics'])}),
 ]);
 
-function ordinaryTown(site){
+function ordinaryTown(site,biome){
   const match=/^civ:surface-v1:(-?\d+):(-?\d+):(-?\d+)$/.exec(site?.id??'');
   if(!match||site.classification!==classification||site.biome!==biome||!Array.isArray(site.center)||site.center.length!==3||
     !site.center.every(Number.isSafeInteger))return null;
@@ -64,10 +69,11 @@ function assertPassive(policy,blueprint,row){
 /** Candidate only. Returns null when the site, the original or its roster row is not exactly the reviewed one, before the
  * Builder is read. A handle carries the exact source and a one-building Town catalog. It never carries approval. */
 export async function openDesertTownPassiveReview({builder,stock,site,source,intrinsic,heldLots=[]}={}){
-  const region=ordinaryTown(site),policy=desertTownPassiveOriginals.find(p=>p.canonicalId===source?.canonicalId&&
+  const policy=desertTownPassiveOriginals.find(p=>p.canonicalId===source?.canonicalId&&
     p.sourceVersion===source.sourceVersion&&p.placementContractSha256===source.placementContractSha256&&p.turns===(source.turns??0));
-  if(!region||!policy||typeof builder!=='string'||!validLots(heldLots,region)||stock?.acceptsSite?.(site)!==true)return null;
-  const {canonicalId:id,sourceVersion:version,placementContractSha256,category,size,turns}=policy,base=stock.catalog.get(id);
+  const region=policy&&ordinaryTown(site,policy.biome);
+  if(!region||typeof builder!=='string'||!validLots(heldLots,region)||policy.generated&&stock?.acceptsSite?.(site)!==true)return null;
+  const {canonicalId:id,sourceVersion:version,placementContractSha256,category,size,turns,biome}=policy,base=stock?.catalog?.get(id);
   // Only the untouched roster row. An original that is already offered anywhere has its own route.
   if(!base||base.canonicalId!==id||base.biome!==biome||base.category!==category||base.size!==size||base.sourceVersion||base.placement||
     !Array.isArray(base.settlements)||base.settlements.length||!isSettlementSizeEligible(classification,size)||
@@ -94,7 +100,7 @@ export async function openDesertTownPassiveReview({builder,stock,site,source,int
     planPlacement:(key,o,ground)=>exact(key,o)&&o.turns===turns?planBuildingPlacement(placement,{origin:o.origin,turns},ground):null});
   const handle=Object.freeze({role,source:Object.freeze({canonicalId:id,sourceVersion:version,placementContractSha256,turns}),catalog,
     scope:Object.freeze({site:site.id,seed:region.seed,generator}),grantsAuthority:false,admitted:false});
-  handles.set(handle,{site:structuredClone(site),region,blueprint,placement,heldLots:structuredClone(heldLots)});
+  handles.set(handle,{site:structuredClone(site),region,biome,blueprint,placement,heldLots:structuredClone(heldLots)});
   return handle;
 }
 
@@ -124,7 +130,7 @@ const paving=({pack2:[bytes]})=>bytes===null?[]:JSON.parse(bytes).cells.map(cell
 export function verifyDesertTownPassiveStagePair(handle,pair,beforeSha256){
   const saved=handles.get(handle),scope=handle?.scope;
   if(!saved||!same(pair?.scope,scope)||!consecutiveVillageRoadStages(pair.placement,pair.paving,scope))return false;
-  const {region,blueprint,placement:contract,heldLots}=saved,{canonicalId,sourceVersion,turns}=handle.source,original={canonicalId,sourceVersion};
+  const {region,biome,blueprint,placement:contract,heldLots}=saved,{canonicalId,sourceVersion,turns}=handle.source,original={canonicalId,sourceVersion};
   const built=openVillagePlacementStage(pair.placement,scope).stage,paved=openVillagePlacementStage(pair.paving,scope).stage;
   const [plot]=built.plots,pose={origin:plot.origin,turns};
   if(built.plots.length!==1||!same(plot,{...original,...pose})||hash(built.before)!==beforeSha256||

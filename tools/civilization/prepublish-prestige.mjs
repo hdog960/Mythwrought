@@ -25,6 +25,7 @@ import {continuationAuditSchema,inspectInstalledContinuation} from './inspect-in
 import {requireNewAlphaBuilding} from '../../src/civilization/alpha-building-scope.mjs';
 import {inspectOccupiedConnector,authenticateRunner,runnerAllowlistSchema} from './inspect-occupied-connector-evidence.mjs';
 import {desertTownPassiveOriginals} from './desert-town-passive-receiver.mjs';
+import {stockRunner,townRunnerBytes} from './town-first-road-runner.mjs';
 
 // Pinned stock launcher before cold custody. Only historical continuation controls can use it.
 const legacyLauncher='c6840949b73ae86337254abd00759f9e92ebb313b50f8c4fb43471f0e7ec3899';
@@ -371,6 +372,7 @@ export async function prepare({indexFile,indexPin,control=false,siteReviews,veri
     const inspected=occupiedReview ? await inspectReviewedOccupiedPrestigeEvidence({receipt:site,receiptBytes:bytes,receiptPin:row.sha256,artifact,entry,mounted,launch:row.launch,seen,review:occupiedReview}) :
       firstRoadReview ? await inspectReviewedFirstRoadPrestigeEvidence({receipt:site,receiptBytes:bytes,receiptPin:row.sha256,artifact,entry,mounted,launch:row.launch,seen,review:firstRoadReview}) : inspectInstalledPrestigeEvidence(site,artifact,entry,mounted,row.launch,seen,launcher,control);
     const {report:r,launcher:tested}=inspected;
+    if(town&&!control)assert.equal(JSON.parse(artifact(row.launch)).executedLauncherSha256,sha(townRunnerBytes(read(stockRunner))),'a Town run needs the exact Town copy of the stock runner');
     assert.equal(site.scope.runtimeDependenciesSha256,row.seal);
     assert.equal(site.scope.turns,native.turns,'the native run proved a different turn');
     if(!control&&!occupiedReview&&!firstRoadReview)assert.equal(tested,launcher,'changed launcher');

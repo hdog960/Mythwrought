@@ -42,6 +42,22 @@ test('only the exact original on an ordinary Desert Town gets as far as the Buil
   ])assert.equal(await open(change),null,JSON.stringify(change));
 });
 
+// Yarrowcross, as stock discovery describes it. Ordinary production does not build Temperate Towns by itself yet.
+const temperateTown={id:'civ:surface-v1:27193:-6:5',classification:'town',biome:'temperate',center:[-4225,9,4244],radius:30,minY:5,maxY:10,
+  bearingSamples:24,surfaceMaterials:[1],waterSamples:0};
+test('the Temperate greenhouse gets as far as the Builder in its own biome only',async()=>{
+  const branchglass=desertTownPassiveOriginals.find(o=>o.canonicalId==='r1:greenhouse:temperate:large:001'),pending={...row,canonicalId:branchglass.canonicalId,biome:'temperate'};
+  const exact={canonicalId:branchglass.canonicalId,sourceVersion:branchglass.sourceVersion,placementContractSha256:branchglass.placementContractSha256};
+  const open=change=>openDesertTownPassiveReview({builder:'not-read',stock:stock(pending,false),site:temperateTown,source:exact,...change});
+  await assert.rejects(open(),'the exact input goes on to read the Builder');
+  for(const change of [
+    {site},{site:{...temperateTown,biome:'desert'}},{site:{...temperateTown,classification:'village'}},{site:{...temperateTown,classification:'city'}},
+    {site:{...temperateTown,id:'civ:surface-v1:27193:-6:4'}},{site:{...temperateTown,center:[0,9,0]}},{source},{source:{...exact,turns:1}},
+    {source:{...exact,sourceVersion}},{source:{...exact,placementContractSha256}},{stock:undefined},{heldLots:[[0,0,10,10]]},
+    ...[{biome:'desert'},{category:'inn'},{size:'medium'},{sourceVersion},{placement:{}},{settlements:['town']}].map(o=>({stock:stock({...pending,...o},false)})),
+  ])assert.equal(await open(change),null,JSON.stringify(change));
+});
+
 test('a made-up review never reaches the world',async()=>{
   const world=new Proxy({},{get(){throw Error('world read past the gate');}});
   const fake={role:'passive-public-access',source,scope:{site:site.id,seed,generator:'mythwrought-world-ascension-v120'},grantsAuthority:false};

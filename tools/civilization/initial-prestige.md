@@ -40,7 +40,7 @@ When a pad has no straight lane, or stands more than three blocks above it, the 
 
 `hill-proposal-needs-independent-review` keeps `ok: false`, exits with code 1 and emits no `pair.json`. The hash in the successful brush attempt binds the compact JSON serialization of `hillPreview`. Keep the request and summary together for independent review. A proposal carries no installation rights.
 
-### A passive original in an ordinary Desert Town
+### A passive original in an ordinary Town
 
 A large original has no Village weight, so its first class is a Town. `prepare-desert-town-passive.mjs` prepares one there when the building needs no worker. The Village command keeps its Village rule, and Briarhall keeps its own Forest receiver.
 
@@ -52,6 +52,18 @@ node tools/civilization/prepare-desert-town-passive.mjs $request $requestSha $ne
 The request has the Village fields without `producer`: `seed`, `before`, `beforeSha256`, `site`, `siteSha256`, `source`, `bounds`, and optional `heldLots` as `[minX, minZ, maxX, maxZ]` rows that must stay free. Add `--describe-site` to check the site against the stock survey without reading any lot. A changed site is refused, and `summary.json` lists what stock offers now.
 
 `desertTownPassiveOriginals` is a closed list. Each row names one exact source and contract, and the functions that the source itself declares switched off. The receiver also refuses a source with working fixtures, or a native report that found a workday. A row is not an approval. The result is a detached pair, and the building still needs two independent Towns, installed checks and owner review.
+
+A row may name another biome. Ordinary production does not build Temperate Towns by itself yet, so that row relies on the stock survey of the Town alone. Its site is still the one that stock discovery offers.
+
+For the installed run, use the Town form of the stock runner. It takes the same arguments, and `-` as the output is the read-only preflight. It also saves `launch.json`. The interior stops must stand in every authored room.
+
+```powershell
+node tools/civilization/town-first-road-runner.mjs $pair $pairSha $originalJsonOrGz $seal $newOutput $stops
+node tools/civilization/prepare-town-passive-review.mjs $builder $report $reportSha $newPacket "WHO LOOKED AT THE PICTURES AND WHAT THEY SHOW" $pair1 $run1 $pair2 $run2
+node tools/civilization/passive-catalog-handoff.mjs $newPacket/index.json $indexSha
+```
+
+The second command files two finished runs for the third, which only checks them. On a newer build, run the qualifier and the second command again there. The browser runs stay as they are, and the owner supplies the captured site reviews.
 
 ## Derive a pending Village contract from the frozen original
 
