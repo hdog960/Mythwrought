@@ -1,0 +1,809 @@
+{
+  "ok": true,
+  "state": "detached-ordinary-theater",
+  "metrics": {
+    "poses": 7779,
+    "columns": 5094,
+    "bearingRequests": 12522,
+    "supported": 0,
+    "scored": 0,
+    "checks": 2,
+    "waterColumns": 5652,
+    "refusals": {
+      "plot-reserved": 7474,
+      "clearance": 219,
+      "foundation-depth": 84
+    },
+    "staticClaims": {
+      "district-tree": 348,
+      "outside-biome": 322,
+      "landmark": 204
+    },
+    "hardFootprintPreflight": {
+      "noRoom": false,
+      "turns": 1,
+      "poses": 9409,
+      "ms": 25
+    },
+    "snowTheaterTrees": {
+      "sourceProofs": 71,
+      "denied": 26
+    },
+    "footprintSpace": {
+      "afterStatic": {
+        "1": 1415
+      },
+      "deniedColumns": {
+        "noBearing": 6,
+        "water": 0,
+        "ownerOrBuffer": 0
+      },
+      "deniedColumnSamples": [
+        {
+          "at": [
+            7384,
+            -3496
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            7384,
+            -3448
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            7348,
+            -3481
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            7348,
+            -3480
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            7348,
+            -3479
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        },
+        {
+          "at": [
+            7351,
+            -3478
+          ],
+          "reason": "noBearing",
+          "biome": "snow",
+          "top": null
+        }
+      ],
+      "afterObservedColumns": {
+        "1": 528
+      }
+    },
+    "maskRefusals": 7468,
+    "reservationReads": 5089,
+    "repairedBearingColumns": [
+      {
+        "at": [
+          7392,
+          -3505
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7393,
+          -3505
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7394,
+          -3505
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7395,
+          -3505
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7391,
+          -3504
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7392,
+          -3504
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7393,
+          -3504
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7394,
+          -3504
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7395,
+          -3504
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7396,
+          -3500
+        ],
+        "fills": 2
+      },
+      {
+        "at": [
+          7391,
+          -3499
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7392,
+          -3499
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7391,
+          -3498
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7392,
+          -3498
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7393,
+          -3498
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7394,
+          -3498
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7388,
+          -3497
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          7389,
+          -3497
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          7390,
+          -3497
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          7391,
+          -3497
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7392,
+          -3497
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7393,
+          -3497
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7394,
+          -3497
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7395,
+          -3497
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7387,
+          -3495
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          7388,
+          -3495
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          7389,
+          -3495
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          7390,
+          -3495
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          7391,
+          -3495
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7392,
+          -3495
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7393,
+          -3495
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7394,
+          -3495
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7395,
+          -3495
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7387,
+          -3494
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          7388,
+          -3494
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          7389,
+          -3494
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          7390,
+          -3494
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          7391,
+          -3494
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7392,
+          -3494
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7393,
+          -3494
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7394,
+          -3494
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7395,
+          -3494
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7387,
+          -3493
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          7388,
+          -3493
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          7389,
+          -3493
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          7390,
+          -3493
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          7391,
+          -3493
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7392,
+          -3493
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7393,
+          -3493
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7394,
+          -3493
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7395,
+          -3493
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7401,
+          -3507
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          7402,
+          -3507
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          7403,
+          -3507
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          7404,
+          -3507
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          7401,
+          -3506
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          7402,
+          -3506
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          7403,
+          -3506
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          7404,
+          -3506
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          7401,
+          -3505
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          7402,
+          -3505
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          7403,
+          -3505
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          7404,
+          -3505
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          7401,
+          -3504
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          7402,
+          -3504
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          7403,
+          -3504
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          7404,
+          -3504
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          7401,
+          -3503
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          7402,
+          -3503
+        ],
+        "fills": 5
+      },
+      {
+        "at": [
+          7387,
+          -3496
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          7388,
+          -3496
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          7389,
+          -3496
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          7390,
+          -3496
+        ],
+        "fills": 4
+      },
+      {
+        "at": [
+          7391,
+          -3496
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7392,
+          -3496
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7393,
+          -3496
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7394,
+          -3496
+        ],
+        "fills": 3
+      },
+      {
+        "at": [
+          7395,
+          -3496
+        ],
+        "fills": 3
+      }
+    ],
+    "roadOutletRefusals": {},
+    "stageRefusals": [
+      {
+        "reason": "plot-reserved",
+        "pose": {
+          "origin": [
+            7391,
+            10,
+            -3500
+          ],
+          "turns": 1
+        }
+      }
+    ]
+  },
+  "pose": {
+    "origin": [
+      7392,
+      10,
+      -3501
+    ],
+    "turns": 1
+  },
+  "foundationCells": 2664,
+  "contacts": 1034,
+  "approaches": [
+    [
+      [
+        7430,
+        11,
+        -3491
+      ],
+      [
+        7431,
+        10,
+        -3491
+      ],
+      [
+        7432,
+        9,
+        -3491
+      ],
+      [
+        7433,
+        8,
+        -3491
+      ],
+      [
+        7434,
+        8,
+        -3491
+      ]
+    ],
+    [
+      [
+        7430,
+        11,
+        -3490
+      ],
+      [
+        7431,
+        10,
+        -3490
+      ],
+      [
+        7432,
+        9,
+        -3490
+      ],
+      [
+        7433,
+        8,
+        -3490
+      ],
+      [
+        7434,
+        8,
+        -3490
+      ]
+    ]
+  ],
+  "route": [
+    [
+      7437,
+      8,
+      -3491
+    ],
+    [
+      7436,
+      8,
+      -3491
+    ],
+    [
+      7435,
+      8,
+      -3491
+    ],
+    [
+      7434,
+      8,
+      -3491
+    ]
+  ],
+  "caveFill": {
+    "columns": 39,
+    "cells": 125
+  },
+  "entrances": [
+    {
+      "door": {
+        "index": 0,
+        "at": [
+          7429,
+          12,
+          -3491
+        ],
+        "facing": "east"
+      },
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "door": {
+        "index": 1,
+        "at": [
+          7429,
+          12,
+          -3490
+        ],
+        "facing": "east"
+      },
+      "forward": true,
+      "reverse": true
+    }
+  ],
+  "pendingTheater": {
+    "canonicalId": "r2:theater:snow:medium:02",
+    "sourceVersion": "c8298d69043d76c2a189038624f7948582b436f2c784700906033dc33ab298b9",
+    "placementContractSha256": "7796c23d53e90777948ad34cc9df760883d5a9228b24eb5024f6852bcbc497b1",
+    "turns": 1,
+    "biome": "snow",
+    "size": "medium",
+    "evidenceSha256": "9c74b1cbc9afbf6781e53095ac937e5d99bc30eb59f77829be98e9f6f42dfbc9"
+  },
+  "theaterSetupMs": 557,
+  "ordinarySha256": "f674fa82ea886e7c948d6bb975592ac1177bde113dc410a35f2e4d5281b4f335",
+  "inputSha256": "1f57f6d85a57084db4a0db269a2f4c655c91a9f66b117c72c9206ab4f41d9bab",
+  "beforeSha256": "7989f6716eb86f56426712a69e843e888c556b70fc411fb49fc452f1e11cafae",
+  "source": {
+    "canonicalId": "r2:theater:snow:medium:02",
+    "sourceVersion": "c8298d69043d76c2a189038624f7948582b436f2c784700906033dc33ab298b9",
+    "placementContractSha256": "7796c23d53e90777948ad34cc9df760883d5a9228b24eb5024f6852bcbc497b1"
+  },
+  "siteSha256": "5dd24382f41878b7a128563ee1fe8213b3d27088a35f501f46a3e1953d0c60ed",
+  "sourceUnchanged": true,
+  "milliseconds": 34390,
+  "authority": "detached-only",
+  "admitted": false
+}
