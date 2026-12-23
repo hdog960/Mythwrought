@@ -138,7 +138,7 @@ export async function openPendingPrestigeSources(builder,production) {
       }
     }
     if(category==='theater' && !fixture && ordinaryClasses.includes('village')) {
-      const {singleTheaterContract}=await import('./paired-theater-frontage.mjs');
+      const {nativeTheaterContract}=await import('./paired-theater-frontage.mjs');
       const {createTradeFixtureContract}=await load('tools/building-pool/fixture-placement-contracts.mjs');
       const {traceTradeNavigation}=await load('tools/building-pool/trace-trade-navigation.mjs');
       if(blueprint.voxels.some(v=>v.material==='pack5:086'&&!v.physicalVariant)) {
@@ -148,7 +148,7 @@ export async function openPendingPrestigeSources(builder,production) {
       const {prepareAuthoredStageStairs,readPreparedAuthoredStageStairs,requiresAuthoredStageStairs}=await import('../../src/civilization/authored-stage-stair-receiving.mjs');
       if(requiresAuthoredStageStairs(blueprint))
         check(await prepareAuthoredStageStairs(blueprint,sourceVersion),'unverified-authored-stage-stairs');
-      const {placement,targets,turnContracts,refusedTurns}=singleTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation);
+      const {placement,targets,turnContracts,refusedTurns}=nativeTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation);
       // Symbolic stage stairs do not declare a traversable upper route. Keep
       // the actual authored targets intact and expose the ambiguity to authors.
       const symbolic=blueprint.voxels.filter(v=>v.shapeRotationStatus==='unresolved-symbolic'&&
@@ -178,9 +178,9 @@ export async function openPendingPrestigeSources(builder,production) {
       return {...((!symbolic.length||exactResolvedStairTransfer)&&{placement,readTransfer}),report:{...subject,category,biome,size,eligibleClasses,ordinaryClasses,sourcePath:original.sourcePath,
         sourceBlob:original.sourceBlob,contractSha256,turns:placement.orientations[0],turnContracts,refusedTurns,
         dimensions:placement.dimensions,contacts:placement.foundations.length,
-        entrance:placement.entrances[0],targets,voxels:blueprint.voxels.length,state:'pending-source-derived',
+        entrance:placement.entrances[0],...(placement.entrances.length>1&&{entrances:placement.entrances}),targets,voxels:blueprint.voxels.length,state:'pending-source-derived',
         ...(authorFeedback&&{authorFeedback}),
-        basis:'single-trade-constructor',initialRequest:{producer:'frozen-builder',source:{...subject,placementContractSha256:contractSha256,turnContracts}},
+        basis:placement.entrances.length===2?'derived-recessed-paired-trade-frontage':'single-trade-constructor',initialRequest:{producer:'frozen-builder',source:{...subject,placementContractSha256:contractSha256,turnContracts}},
         receiver:'--pending-theater',requires:['prefab-receipt','site-evidence','owner-review']},
         retainedRefusal:'requires-initial-theater-receiver'};
     }

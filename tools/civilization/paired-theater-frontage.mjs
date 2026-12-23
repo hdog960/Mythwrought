@@ -78,8 +78,20 @@ export function hasArchivedAdjacentTheaterLeaves(blueprint,placement) {
       JSON.stringify(d.at)===JSON.stringify([doors[i].x,doors[i].y,doors[i].z])));
 }
 
+export function hasDerivedRecessedTheaterPair(blueprint) {
+  const doors=blueprint?.openings?.filter(o=>o.type==='entrance');
+  return !!(blueprint?.category==='theater'&&doors?.length===2&&doors.every(d=>d.z===2&&d.clearHeightCells>=3)&&
+    Math.abs(doors[0].x-doors[1].x)===1&&doors.every(d=>hasSingleTheaterEntrance({...blueprint,openings:[d]})));
+}
 export function singleTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation) {
-  assert(hasSingleTheaterEntrance(blueprint),'invalid or obstructed single Y2 north theater entrance');
+  return deriveTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation,false);
+}
+export function nativeTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation) {
+  const paired=hasDerivedRecessedTheaterPair(blueprint)&&digest(blueprint)===original.version;
+  return deriveTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation,paired);
+}
+function deriveTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation,paired) {
+  assert(paired||hasSingleTheaterEntrance(blueprint),'invalid or obstructed original Y2 north theater entrance');
   assert(!blueprint.nativeMaterialOverrides?.length && blueprint.voxels.length===original.placements);
   const placements=[],turnContracts=[],refusedTurns=[];
   assert(blueprint.routeTargets?.length,'missing original route targets');
@@ -101,6 +113,7 @@ export function singleTheaterContract(blueprint,original,createTradeFixtureContr
   }
   for(const turns of [0,1,2,3]){
     const placement=createDerivedTradeContract(blueprint,original.version,turns,createTradeFixtureContract);
+    if(paired)assert.deepEqual(placement.entrances,blueprint.openings.filter(o=>o.type==='entrance').map(d=>({at:[d.x,d.y,d.z],facing:'north',road:true})));
     assert.deepEqual(placement.dimensions,original.dimensions);
     assert.deepEqual(placement.orientations,[turns]);
     const failures=[];
@@ -177,7 +190,7 @@ export async function openPendingTheater(builder, source) {
     if(requiresAuthoredStageStairs(blueprint))assert(await prepareAuthoredStageStairs(blueprint,version),'Unverified authored stage stairs');
     assert.equal(frozen.git('rev-parse',frozen.builderHead+':'+original.sourcePath),original.sourceBlob);
     if(blueprint.voxels.some(v=>v.material==='pack5:086'&&!v.physicalVariant)) await prepareReviewedInactiveTheaterFixtures(blueprint,version);
-    const {placement,placements,targets,turnContracts}=singleTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation);
+    const {placement,placements,targets,turnContracts}=nativeTheaterContract(blueprint,original,createTradeFixtureContract,traceTradeNavigation);
     assert.equal(digest(placement),placementContractSha256);
     // No widening of a prior fixed request. The precursor supplies the exact
     // ordered set for a new search. Re-derive it before opening any world.

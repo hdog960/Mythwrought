@@ -2,31 +2,31 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 274,
+  "priorProductionVersions": 275,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r2:theater:mountain:small:02",
-      "sourceVersion": "11302f61e276761a697faf6740fc2dd886874df056531d187fb175b5af8c9119",
+      "canonicalId": "r2:theater:snow:small:02",
+      "sourceVersion": "807b885ca51c7415232e94e75d274a33b4f93d482394435e2cce80ed98f2c086",
       "role": "passive-public-access",
-      "placementContractSha256": "a1bb0f0493b81251917ff7fd501e9cb89be67ec7f777007e96751797ac05fe79",
-      "prefabDependenciesSha256": "ffe45eb7e14fa764fe24674389c2a9badee8c694e140bbd6e118380feaeaf93c",
-      "biome": "mountain",
+      "placementContractSha256": "ab20550e8a1367c3b2269cf64db7e93d8090c4112b1047cb46cf446fbced11c8",
+      "prefabDependenciesSha256": "27e8367de97ab88529552c100bcf604e0bf631a717150061a102a44eb7c99e44",
+      "biome": "snow",
       "classes": [
         "village"
       ],
       "source": {
-        "path": "src/building-pool/unified/trade-native-timber.mjs",
-        "blob": "8f0e3b57d93a7968fab3bc96d00296f777e95a28"
+        "path": "src/building-pool/builder-d-enlightenment/en03-theaters.mjs",
+        "blob": "76f030a6d7aad5b8f6eb2c3353a08ac3fd460299"
       },
-      "native": "sha256:57d474847c5743ef1ddcc176dc6c1243e906179901e2ce97a8a638ff28480be4#r2:theater:mountain:small:02",
-      "originalVisual": "sha256:57d474847c5743ef1ddcc176dc6c1243e906179901e2ce97a8a638ff28480be4#r2:theater:mountain:small:02",
-      "functional": "sha256:465a96e1d2fd05956c7056f7c162d7e74d4b0a4dd82a2c9a110c43ecbcce55f1#r2:theater:mountain:small:02",
-      "placementReceipt": "sha256:4baf41a1200bffa448653177b409810e5fc589c86228bb858d14169675be80f5#r2:theater:mountain:small:02",
-      "prefabQualificationReceiptSha256": "ad94e3525544876fc6af683953add2480349fffefbdaf074e644f8ca4a479868",
+      "native": "sha256:d79825d853c17ea6982806b3287d3c5ad8dbda078cfcfed53991c22f37bbb07a#r2:theater:snow:small:02",
+      "originalVisual": "sha256:d79825d853c17ea6982806b3287d3c5ad8dbda078cfcfed53991c22f37bbb07a#r2:theater:snow:small:02",
+      "functional": "sha256:8ad039d450b5254167c64ca2b2e97ace2dddf66c7bda53fbcca3672655dba831#r2:theater:snow:small:02",
+      "placementReceipt": "sha256:11fe014cdb3b2f685011f4bf1bc7d97b7a0ef4f6cfa965f7eb5c3403562001f9#r2:theater:snow:small:02",
+      "prefabQualificationReceiptSha256": "d5c06df6e62735659cf99ce1b222e02325bd4487cd7415d02d965ba877c0ea37",
       "siteQualificationReceiptsSha256": [
-        "4baf41a1200bffa448653177b409810e5fc589c86228bb858d14169675be80f5",
-        "ba310ffa67ffdeca4116f87e7d506160cc3d6ffdee31fc2da65896cd77f8022a"
+        "11fe014cdb3b2f685011f4bf1bc7d97b7a0ef4f6cfa965f7eb5c3403562001f9",
+        "765c37f0a54a03c9c31c528b393fab63e8fc12213bff7e8116171164c28448e7"
       ]
     }
   ]
